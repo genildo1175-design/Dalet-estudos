@@ -1,0 +1,102 @@
+import type { ComponentType, LazyExoticComponent } from 'react';
+import type { DaletIconName } from '../ui/DaletIcons';
+
+export type DaletModuleId =
+  | 'inicio'
+  | 'leitura-biblica'
+  | 'comparador-traducoes'
+  | 'biblioteca-biblica'
+  | 'pesquisa-avancada'
+  | 'concordancia-biblica'
+  | 'dicionario-strong'
+  | 'laboratorio-idiomas'
+  | 'hebraico-biblico'
+  | 'lexico-hebraico'
+  | 'grego-biblico'
+  | 'lexico-grego'
+  | 'analise-morfologica'
+  | 'analise-sintatica'
+  | 'biblia-interlinear'
+  | 'exegese'
+  | 'laboratorio-exegese'
+  | 'laboratorio-hermeneutica'
+  | 'referencias-cruzadas'
+  | 'simbolismo-tipologia'
+  | 'assistente-investigacao'
+  | 'biblioteca-comentarios'
+  | 'atlas-biblico'
+  | 'arqueologia-biblica'
+  | 'cronologia-biblica'
+  | 'calendario-festas'
+  | 'tabernaculo-templo'
+  | 'genealogias-biblicas'
+  | 'enciclopedia-personagens'
+  | 'povos-civilizacoes'
+  | 'notas-estudo'
+  | 'sistema-visual'
+  | 'biblioteca-modulos';
+
+export interface DaletToolItem {
+  id: string;
+  code: string;
+  title: string;
+  category: string;
+  summary: string;
+  availabilityLabel: string;
+  iconName: DaletIconName;
+  targetModuleId?: DaletModuleId;
+  contextNotes: string[];
+}
+
+export interface DaletStudyInstrument {
+  id: string;
+  moduleId: DaletModuleId;
+  code: string;
+  title: string;
+  discipline: string;
+  description: string;
+  iconName: DaletIconName;
+  keywords: string[];
+  contextNotes: string[];
+}
+
+export interface DaletRecentStudy {
+  id: string;
+  title: string;
+  reference: string;
+  discipline: string;
+  moduleId: DaletModuleId;
+  timeLabel: string;
+}
+
+export interface DaletReadingContinuity {
+  bookAndChapter: string;
+  translationLabel: string;
+  sectionTitle: string;
+  progressLabel: string;
+  moduleId: DaletModuleId;
+}
+
+export interface DaletModuleDefinition {
+  id: DaletModuleId;
+  label: string;
+  shortLabel: string;
+  group: 'principal' | 'instrumentos';
+  description: string;
+  iconName: DaletIconName;
+  supportsContextPanel: boolean;
+  defaultContextTitle: string;
+  component: LazyExoticComponent<ComponentType<DaletModuleProps>>;
+}
+
+export interface DaletModuleProps {
+  activeModule: DaletModuleDefinition;
+  selectedTool: DaletToolItem | null;
+  onSelectTool: (tool: DaletToolItem | null) => void;
+  onNavigateModule: (moduleId: DaletModuleId) => void;
+  onOpenContextPanel: () => void;
+  favoriteInstrumentIds: string[];
+  onToggleFavoriteInstrument: (instrumentId: string) => void;
+  recentStudies: DaletRecentStudy[];
+  readingContinuity: DaletReadingContinuity;
+}

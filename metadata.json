@@ -1,0 +1,6 @@
+{
+  "name": "DALET ESTUDOS",
+  "description": "Plataforma acadêmica e modular de estudos bíblicos com identidade visual própria em marfim, branco, verde-oliva e dourado discreto.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

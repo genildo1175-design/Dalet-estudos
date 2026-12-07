@@ -1,0 +1,170 @@
+import { useState } from 'react';
+import {
+  DALET_HOME_INSTRUMENTS,
+  INITIAL_FAVORITE_INSTRUMENT_IDS,
+  INITIAL_READING_CONTINUITY,
+  INITIAL_RECENT_STUDIES,
+} from '../data/structuralCatalog';
+import type { DaletNavToolItem } from '../navigation/navigationMenuData';
+import { getDaletModuleById } from '../registry/modulesRegistry';
+import type {
+  DaletModuleId,
+  DaletRecentStudy,
+  DaletToolItem,
+} from '../types/navigation';
+import { CentralWorkspace } from './CentralWorkspace';
+import { ContextualPanel } from './ContextualPanel';
+import { DaletNavigationMenu } from './DaletNavigationMenu';
+import { WorkspaceHeader } from './WorkspaceHeader';
+
+/**
+ * Estrutura visual e responsiva principal da plataforma DALET ESTUDOS.
+ * Integra o menu de navegação independente de 6 categorias, cabeçalho,
+ * área central com carregamento sob demanda e painel contextual direito.
+ */
+export function DaletShell() {
+  const [activeModuleId, setActiveModuleId] = useState<DaletModuleId>('inicio');
+  const [activeNavItemId, setActiveNavItemId] = useState<string | null>(null);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [contextPanelOpen, setContextPanelOpen] = useState(false);
+  const [selectedTool, setSelectedTool] = useState<DaletToolItem | null>(null);
+  const [favoriteInstrumentIds, setFavoriteInstrumentIds] = useState<string[]>(
+    INITIAL_FAVORITE_INSTRUMENT_IDS,
+  );
+  const [recentStudies, setRecentStudies] = useState<DaletRecentStudy[]>(
+    INITIAL_RECENT_STUDIES,
+  );
+
+  const activeModule = getDaletModuleById(activeModuleId);
+
+  const recordRecentStudy = (title: string, discipline: string, moduleId: DaletModuleId) => {
+    setRecentStudies((prev) => {
+      const entry: DaletRecentStudy = {
+        id: `session-${moduleId}-${title}`,
+        title,
+        reference: `${discipline} · Acesso na sessão`,
+        discipline,
+        moduleId,
+        timeLabel: 'Agora',
+      };
+      const withoutSame = prev.filter((item) => item.moduleId !== moduleId);
+      return [entry, ...withoutSame].slice(0, 4);
+    });
+  };
+
+  const handleNavigateModule = (id: DaletModuleId) => {
+    setActiveModuleId(id);
+    setActiveNavItemId(null);
+    setSelectedTool(null);
+
+    const matchedInstrument = DALET_HOME_INSTRUMENTS.find((item) => item.moduleId === id);
+    if (matchedInstrument) {
+      recordRecentStudy(matchedInstrument.title, matchedInstrument.discipline, id);
+    }
+  };
+
+  const handleSelectNavItem = (item: DaletNavToolItem) => {
+    setActiveModuleId(item.targetModuleId);
+    setActiveNavItemId(item.id);
+
+    const targetModule = getDaletModuleById(item.targetModuleId);
+    const isSubFocusTool =
+      item.label.toLowerCase() !== targetModule.label.toLowerCase() &&
+      item.targetModuleId !== 'inicio';
+
+    if (isSubFocusTool) {
+      setSelectedTool({
+        id: item.id,
+        code: item.categoryLabel.toUpperCase(),
+        title: item.label,
+        category: item.categoryLabel,
+        summary: item.description,
+        availabilityLabel: `Vinculado a ${targetModule.label}`,
+        iconName: item.iconName,
+        targetModuleId: item.targetModuleId,
+        contextNotes: [
+          `Ferramenta organizada na categoria ${item.categoryLabel}.`,
+          `Navega para a estrutura existente de ${targetModule.label} sem duplicação de módulos.`,
+          'Painel contextual pronto para exibir parâmetros específicos quando conectado a dados.',
+        ],
+      });
+    } else {
+      setSelectedTool(null);
+    }
+
+    if (item.targetModuleId !== 'inicio') {
+      recordRecentStudy(item.label, item.categoryLabel, item.targetModuleId);
+    }
+
+    if (item.anchorSectionId) {
+      window.setTimeout(() => {
+        const el = document.getElementById(item.anchorSectionId!);
+        el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 80);
+    }
+  };
+
+  const handleSelectTool = (tool: DaletToolItem | null) => {
+    setSelectedTool(tool);
+    if (tool) {
+      setContextPanelOpen(true);
+    }
+  };
+
+  const handleToggleFavoriteInstrument = (instrumentId: string) => {
+    setFavoriteInstrumentIds((prev) =>
+      prev.includes(instrumentId)
+        ? prev.filter((id) => id !== instrumentId)
+        : [...prev, instrumentId],
+    );
+  };
+
+  return (
+    <div className="flex h-dvh w-full overflow-hidden bg-[var(--dalet-ivory)] text-[var(--dalet-ink)]">
+      <DaletNavigationMenu
+        activeModuleId={activeModuleId}
+        activeNavItemId={activeNavItemId}
+        onSelectHome={() => handleNavigateModule('inicio')}
+        onSelectNavItem={handleSelectNavItem}
+        onSelectSystemModule={(id) => handleNavigateModule(id)}
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={() => setSidebarCollapsed((prev) => !prev)}
+        mobileOpen={mobileMenuOpen}
+        onCloseMobile={() => setMobileMenuOpen(false)}
+      />
+
+      <div className="flex flex-1 min-w-0 flex-col">
+        <WorkspaceHeader
+          activeModule={activeModule}
+          contextPanelOpen={contextPanelOpen}
+          onToggleContextPanel={() => setContextPanelOpen((prev) => !prev)}
+          onOpenMobileMenu={() => setMobileMenuOpen(true)}
+          onNavigateHome={() => handleNavigateModule('inicio')}
+        />
+
+        <div className="flex flex-1 min-h-0 overflow-hidden">
+          <CentralWorkspace
+            activeModule={activeModule}
+            selectedTool={selectedTool}
+            onSelectTool={handleSelectTool}
+            onNavigateModule={handleNavigateModule}
+            onOpenContextPanel={() => setContextPanelOpen(true)}
+            favoriteInstrumentIds={favoriteInstrumentIds}
+            onToggleFavoriteInstrument={handleToggleFavoriteInstrument}
+            recentStudies={recentStudies}
+            readingContinuity={INITIAL_READING_CONTINUITY}
+          />
+
+          <ContextualPanel
+            isOpen={contextPanelOpen && activeModule.supportsContextPanel}
+            onClose={() => setContextPanelOpen(false)}
+            activeModule={activeModule}
+            selectedTool={selectedTool}
+            onClearSelection={() => setSelectedTool(null)}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}

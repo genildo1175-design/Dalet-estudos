@@ -1,0 +1,69 @@
+import { Suspense } from 'react';
+import type {
+  DaletModuleDefinition,
+  DaletModuleId,
+  DaletReadingContinuity,
+  DaletRecentStudy,
+  DaletToolItem,
+} from '../types/navigation';
+import { LoadingState } from '../ui/LoadingState';
+
+interface CentralWorkspaceProps {
+  activeModule: DaletModuleDefinition;
+  selectedTool: DaletToolItem | null;
+  onSelectTool: (tool: DaletToolItem | null) => void;
+  onNavigateModule: (moduleId: DaletModuleId) => void;
+  onOpenContextPanel: () => void;
+  favoriteInstrumentIds: string[];
+  onToggleFavoriteInstrument: (instrumentId: string) => void;
+  recentStudies: DaletRecentStudy[];
+  readingContinuity: DaletReadingContinuity;
+}
+
+/**
+ * Área central de trabalho responsável por montar os módulos independentes
+ * sob demanda via React.Suspense sobre o fundo marfim principal (#F5F5F0).
+ */
+export function CentralWorkspace({
+  activeModule,
+  selectedTool,
+  onSelectTool,
+  onNavigateModule,
+  onOpenContextPanel,
+  favoriteInstrumentIds,
+  onToggleFavoriteInstrument,
+  recentStudies,
+  readingContinuity,
+}: CentralWorkspaceProps) {
+  const ModuleComponent = activeModule.component;
+
+  return (
+    <main
+      id="dalet-workspace"
+      className="flex-1 min-w-0 overflow-y-auto bg-[var(--dalet-ivory)]"
+    >
+      <div className="mx-auto w-full max-w-[1160px] px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-9">
+        <Suspense
+          fallback={
+            <LoadingState
+              title={`Carregando ${activeModule.label}`}
+              description="O módulo está sendo carregado sob demanda na área central."
+            />
+          }
+        >
+          <ModuleComponent
+            activeModule={activeModule}
+            selectedTool={selectedTool}
+            onSelectTool={onSelectTool}
+            onNavigateModule={onNavigateModule}
+            onOpenContextPanel={onOpenContextPanel}
+            favoriteInstrumentIds={favoriteInstrumentIds}
+            onToggleFavoriteInstrument={onToggleFavoriteInstrument}
+            recentStudies={recentStudies}
+            readingContinuity={readingContinuity}
+          />
+        </Suspense>
+      </div>
+    </main>
+  );
+}

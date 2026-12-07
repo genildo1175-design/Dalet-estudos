@@ -1,0 +1,134 @@
+import { useMemo } from 'react';
+import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
+import { ExegesisLabView } from '../exegesis/ExegesisLabView';
+import type {
+  ExegesisBookOption,
+  ExegesisHostBridge,
+} from '../exegesis/contracts';
+import { createExegesisProvider } from '../exegesis/exegesisProvider';
+import type { DaletModuleProps } from '../types/navigation';
+
+/**
+ * Adaptador fino do micronúcleo independente Laboratório de Exegese.
+ * Comunica-se exclusivamente por contratos sem alterar o CORE ou outros módulos.
+ */
+export default function LaboratorioExegeseModule({
+  onSelectTool,
+  onNavigateModule,
+  onOpenContextPanel,
+}: DaletModuleProps) {
+  const provider = useMemo(() => createExegesisProvider(), []);
+
+  const books = useMemo<ExegesisBookOption[]>(
+    () =>
+      BIBLICAL_BOOKS.map((book) => ({
+        id: book.id,
+        order: book.order,
+        name: book.name,
+        abbr: book.abbr,
+        testament: book.testament,
+        chapters: book.chapters,
+      })),
+    [],
+  );
+
+  const hostBridge = useMemo<ExegesisHostBridge>(
+    () => ({
+      openVerseInReader: ({ bookName, chapter, verse, strongCode }) => {
+        onSelectTool({
+          id: `exegese-leitor-${bookName}-${chapter}-${verse}`,
+          code: strongCode ?? 'EXE-REF',
+          title: `${bookName} ${chapter}:${verse}`,
+          category: 'Laboratório de Exegese',
+          summary: `Leitura contextual de ${bookName} ${chapter}:${verse} acionada a partir do estudo exegético.`,
+          availabilityLabel: 'Via Laboratório de Exegese',
+          iconName: 'book',
+          targetModuleId: 'leitura-biblica',
+          contextNotes: [
+            `Referência em estudo: ${bookName} ${chapter}:${verse}`,
+            strongCode ? `Código Strong: ${strongCode}` : 'Texto completo.',
+          ],
+        });
+        onOpenContextPanel();
+        onNavigateModule('leitura-biblica');
+      },
+      openStrongEntry: (strongCode, surfaceForm) => {
+        onSelectTool({
+          id: `exegese-strong-${strongCode}`,
+          code: strongCode,
+          title: `Strong ${strongCode} (${surfaceForm})`,
+          category: 'Dicionário Strong',
+          summary: `Consulta lexical Strong ${strongCode} aberta pelo Laboratório de Exegese.`,
+          availabilityLabel: 'Via Laboratório de Exegese',
+          iconName: 'book-marked',
+          targetModuleId: 'dicionario-strong',
+          contextNotes: [
+            `Código Strong: ${strongCode}`,
+            `Termo selecionado: ${surfaceForm}`,
+          ],
+        });
+        onOpenContextPanel();
+        onNavigateModule('dicionario-strong');
+      },
+      openLexicon: (language, lemma, strongCode) => {
+        const target =
+          language === 'hebraico' ? 'lexico-hebraico' : 'lexico-grego';
+        onSelectTool({
+          id: `exegese-lexico-${strongCode}`,
+          code: strongCode,
+          title: `${lemma} (${strongCode})`,
+          category: language === 'hebraico' ? 'Léxico Hebraico' : 'Léxico Grego',
+          summary: `Investigação lexical de ${lemma} solicitada a partir do Laboratório de Exegese.`,
+          availabilityLabel: 'Via Laboratório de Exegese',
+          iconName: language === 'hebraico' ? 'scroll' : 'lexicon',
+          targetModuleId: target,
+          contextNotes: [`Lema: ${lemma}`, `Strong: ${strongCode}`],
+        });
+        onOpenContextPanel();
+        onNavigateModule(target);
+      },
+      openMorphology: (surfaceForm, strongCode) => {
+        onSelectTool({
+          id: `exegese-morf-${strongCode}`,
+          code: strongCode || surfaceForm,
+          title: `${surfaceForm} (${strongCode})`,
+          category: 'Análise Morfológica',
+          summary: `Análise morfológica detalhada de "${surfaceForm}" solicitada pela Exegese.`,
+          availabilityLabel: 'Via Laboratório de Exegese',
+          iconName: 'sliders',
+          targetModuleId: 'analise-morfologica',
+          contextNotes: [`Forma original: ${surfaceForm}`, `Strong: ${strongCode}`],
+        });
+        onOpenContextPanel();
+        onNavigateModule('analise-morfologica');
+      },
+      openSyntax: (reference) => {
+        onSelectTool({
+          id: `exegese-sintaxe-${reference}`,
+          code: 'EXE-SINT',
+          title: reference,
+          category: 'Análise Sintática',
+          summary: `Estrutura de orações e dependências de ${reference} aberta pelo Laboratório de Exegese.`,
+          availabilityLabel: 'Via Laboratório de Exegese',
+          iconName: 'git-fork',
+          targetModuleId: 'analise-sintatica',
+          contextNotes: [`Passagem de origem: ${reference}`],
+        });
+        onOpenContextPanel();
+        onNavigateModule('analise-sintatica');
+      },
+    }),
+    [onNavigateModule, onOpenContextPanel, onSelectTool],
+  );
+
+  return (
+    <ExegesisLabView
+      books={books}
+      provider={provider}
+      hostBridge={hostBridge}
+      initialBookId="gen"
+      initialChapter={1}
+      initialVerse={1}
+    />
+  );
+}

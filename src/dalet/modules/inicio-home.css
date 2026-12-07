@@ -1,0 +1,73 @@
+/* Estilos exclusivos da página inicial (InicioModule.tsx).
+ * Isolados sob .dalet-home-scope para não interferir em nenhuma outra página ou componente do CORE. */
+
+.dalet-home-scope {
+  --home-bg: #F8F6EF;
+  --home-surface: #FFFFFF;
+  --home-surface-soft: #F2EFE4;
+  --home-nav-bg: rgba(255, 255, 255, 0.96);
+  --home-border: #DFD9C9;
+  --home-ink: #141A16;
+  --home-ink-muted: #3A433D;
+  --home-ink-subtle: #4E5851;
+  --home-teal: #1A524F;
+  --home-teal-deep: #133E3C;
+  --home-blue: #224B79;
+  --home-blue-soft: #E9F0F8;
+  --home-gold: #C69B3A;
+  --home-gold-ink: #5E430A;
+  --home-purple: #6B4C9A;
+  --home-purple-soft: #F2EDF9;
+  --home-input-bg: #FFFFFF;
+  --home-input-ink: #141A16;
+  --home-input-placeholder: #505953;
+  --home-input-border: rgba(255, 255, 255, 0.35);
+  --home-quiz-correct-bg: #E6F1EC;
+  --home-quiz-correct-border: #1A524F;
+  --home-quiz-correct-ink: #113836;
+  --home-quiz-wrong-bg: #F8EAE6;
+  --home-quiz-wrong-border: #9B4436;
+  --home-quiz-wrong-ink: #642117;
+  background-color: var(--home-bg);
+  color: var(--home-ink);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.dalet-home-scope[data-home-theme='dark'] {
+  --home-bg: #151916;
+  --home-surface: #1E2420;
+  --home-surface-soft: #272E2A;
+  --home-nav-bg: rgba(30, 36, 32, 0.96);
+  --home-border: #36403A;
+  --home-ink: #F3F0E8;
+  --home-ink-muted: #C7CDC8;
+  --home-ink-subtle: #A3ACA5;
+  --home-teal: #1B524E;
+  --home-teal-deep: #123937;
+  --home-blue: #20446C;
+  --home-blue-soft: #1B2C3F;
+  --home-gold: #D5AA4A;
+  --home-gold-ink: #F2CF7E;
+  --home-purple: #B092E6;
+  --home-purple-soft: #2B233B;
+  --home-input-bg: #1A211E;
+  --home-input-ink: #F3F0E8;
+  --home-input-placeholder: #9EA8A1;
+  --home-input-border: rgba(255, 255, 255, 0.18);
+  --home-quiz-correct-bg: #183630;
+  --home-quiz-correct-border: #3B8279;
+  --home-quiz-correct-ink: #D8F3EC;
+  --home-quiz-wrong-bg: #3B201C;
+  --home-quiz-wrong-border: #B45A4A;
+  --home-quiz-wrong-ink: #FADCD7;
+}
+
+.dalet-home-card {
+  background-color: var(--home-surface);
+  border: 1px solid var(--home-border);
+  border-radius: 1.25rem;
+}
+
+.dalet-home-serif {
+  font-family: var(--dalet-font-display, 'Cormorant Garamond', Georgia, serif);
+}

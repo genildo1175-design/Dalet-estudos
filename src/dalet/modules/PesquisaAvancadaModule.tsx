@@ -1,0 +1,477 @@
+import { useMemo, useState, type FormEvent } from 'react';
+import { AdvancedSearchResultsPreview } from '../components/AdvancedSearchResultsPreview';
+import { SearchHistoryPanel } from '../components/SearchHistoryPanel';
+import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
+import {
+  DEFAULT_SEARCH_FILTERS,
+  SEARCH_TOOLS,
+  SEARCH_TRANSLATION_SLOTS,
+  executeAdvancedSearch,
+  getLayoutSpecimenResults,
+  isSupabaseSearchConfigured,
+  type AdvancedSearchFilters,
+  type AdvancedSearchResponse,
+  type AdvancedSearchResultItem,
+  type OriginalLanguageFilter,
+  type SearchHistoryEntry,
+  type SearchToolId,
+} from '../services/advancedSearchService';
+import type { DaletModuleProps } from '../types/navigation';
+import { DaletButton, DaletIcon, DaletSearchInput, EmptyState } from '../ui';
+
+const PAGE_SIZE = 10;
+
+function summarizeFilters(filters: AdvancedSearchFilters): string {
+  const parts: string[] = [];
+  if (filters.testament === 'AT') parts.push('Antigo Testamento');
+  else if (filters.testament === 'NT') parts.push('Novo Testamento');
+  else parts.push('Todos os testamentos');
+
+  if (filters.bookId !== 'ALL') {
+    const book = BIBLICAL_BOOKS.find((b) => b.id === filters.bookId);
+    if (book) parts.push(book.name);
+  }
+  if (filters.originalLanguage !== 'ALL') {
+    parts.push(`Idioma: ${filters.originalLanguage}`);
+  }
+  if (filters.exactMatch) parts.push('Correspondência exata');
+  if (filters.includeRelated) parts.push('Ocorrências relacionadas');
+  return parts.join(' · ');
+}
+
+export default function PesquisaAvancadaModule({
+  onSelectTool,
+  onNavigateModule,
+}: DaletModuleProps) {
+  const [selectedToolId, setSelectedToolId] = useState<SearchToolId>('palavra');
+  const [query, setQuery] = useState('');
+  const [filters, setFilters] = useState<AdvancedSearchFilters>(DEFAULT_SEARCH_FILTERS);
+  const [lastResponse, setLastResponse] = useState<AdvancedSearchResponse | null>(null);
+  const [showLayoutSpecimen, setShowLayoutSpecimen] = useState<boolean>(true);
+  const [specimenPage, setSpecimenPage] = useState<number>(1);
+  const [history, setHistory] = useState<SearchHistoryEntry[]>([]);
+
+  const activeTool =
+    SEARCH_TOOLS.find((item) => item.id === selectedToolId) ?? SEARCH_TOOLS[0];
+
+  const availableBooks = useMemo(() => {
+    if (filters.testament === 'ALL') return BIBLICAL_BOOKS;
+    return BIBLICAL_BOOKS.filter((b) => b.testament === filters.testament);
+  }, [filters.testament]);
+
+  const specimenData = useMemo(
+    () => getLayoutSpecimenResults(query, selectedToolId, specimenPage),
+    [query, selectedToolId, specimenPage],
+  );
+
+  const supabaseConnected = isSupabaseSearchConfigured();
+
+  const handleTestamentFilter = (testament: 'ALL' | 'AT' | 'NT') => {
+    setFilters((prev) => {
+      const currentBook = BIBLICAL_BOOKS.find((b) => b.id === prev.bookId);
+      const keepBook =
+        testament === 'ALL' ||
+        prev.bookId === 'ALL' ||
+        currentBook?.testament === testament;
+      return {
+        ...prev,
+        testament,
+        bookId: keepBook ? prev.bookId : 'ALL',
+      };
+    });
+  };
+
+  const handleSubmitSearch = async (event: FormEvent) => {
+    event.preventDefault();
+    const trimmed = query.trim();
+    if (!trimmed) return;
+
+    const response = await executeAdvancedSearch({
+      query: trimmed,
+      tool: selectedToolId,
+      filters,
+      page: 1,
+      pageSize: PAGE_SIZE,
+    });
+
+    setLastResponse(response);
+    setSpecimenPage(1);
+
+    const now = new Date();
+    const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(
+      now.getMinutes(),
+    ).padStart(2, '0')}`;
+
+    const entry: SearchHistoryEntry = {
+      id: `hist-${Date.now()}`,
+      query: trimmed,
+      tool: selectedToolId,
+      toolLabel: activeTool.label,
+      filters: { ...filters },
+      filterSummary: summarizeFilters(filters),
+      timestampLabel: timeStr,
+    };
+
+    setHistory((prev) => [entry, ...prev].slice(0, 8));
+  };
+
+  const handleApplyHistoryEntry = (entry: SearchHistoryEntry) => {
+    setSelectedToolId(entry.tool);
+    setQuery(entry.query);
+    setFilters(entry.filters);
+  };
+
+  const handleInspectResultContext = (item: AdvancedSearchResultItem) => {
+    onSelectTool({
+      id: item.id,
+      code: item.strongCode ?? 'PESQUISA',
+      title: item.reference,
+      category: `${activeTool.label} · ${item.originalLanguage}`,
+      summary: item.text,
+      availabilityLabel: 'Acesso ao contexto',
+      iconName: activeTool.iconName,
+      targetModuleId: 'leitura-biblica',
+      contextNotes: [
+        `Ferramenta ativa: ${activeTool.label}.`,
+        `Palavra destacada: "${item.highlightedTerm}".`,
+        `Filtros preparados: ${summarizeFilters(filters)}.`,
+        'Este contexto será alimentado diretamente pelo registro retornado do Supabase.',
+      ],
+    });
+  };
+
+  const handleResetFilters = () => {
+    setFilters(DEFAULT_SEARCH_FILTERS);
+  };
+
+  return (
+    <div className="space-y-7">
+      {/* Cabeçalho da Pesquisa Avançada */}
+      <header className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-6 sm:p-8 space-y-5">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl space-y-2">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-medium text-[var(--dalet-gold-700)]">
+              <span>PESQUISA AVANÇADA</span>
+              <span aria-hidden="true">·</span>
+              <span>
+                {supabaseConnected
+                  ? 'Supabase configurado'
+                  : 'Integração Supabase preparada (sem banco conectado)'}
+              </span>
+            </div>
+
+            <h2 className="font-dalet-display text-3xl sm:text-4xl font-semibold text-[var(--dalet-olive-950)]">
+              Instrumento de investigação textual
+            </h2>
+
+            <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--dalet-ink-muted)]">
+              Combine dez modos de pesquisa e filtros estruturais. Enquanto nenhuma base Supabase estiver conectada, o sistema não simula consultas reais.
+            </p>
+          </div>
+        </div>
+
+        {/* 10 Ferramentas de Pesquisa */}
+        <div className="space-y-2.5 pt-2 border-t border-[var(--dalet-border)]">
+          <p className="text-xs font-medium text-[var(--dalet-olive-900)]">
+            Modo de pesquisa
+          </p>
+
+          <div
+            role="tablist"
+            aria-label="Ferramentas de pesquisa avançada"
+            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2"
+          >
+            {SEARCH_TOOLS.map((tool) => {
+              const active = tool.id === selectedToolId;
+              return (
+                <button
+                  key={tool.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setSelectedToolId(tool.id)}
+                  className={`min-h-[40px] flex items-center gap-2 rounded-md border px-3 py-2 text-left text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                    active
+                      ? 'bg-[var(--dalet-olive-900)] border-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                      : 'bg-[var(--dalet-ivory)]/70 border-[var(--dalet-border)] text-[var(--dalet-ink)] hover:border-[var(--dalet-olive-700)]'
+                  }`}
+                >
+                  <DaletIcon
+                    name={tool.iconName}
+                    size={15}
+                    className={
+                      active ? 'text-[var(--dalet-gold-300)]' : 'text-[var(--dalet-olive-700)]'
+                    }
+                  />
+                  <span className="truncate">{tool.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <p className="text-xs text-[var(--dalet-ink-muted)]">
+            {activeTool.description}
+          </p>
+        </div>
+
+        {/* Formulário de busca + Filtros */}
+        <form onSubmit={handleSubmitSearch} className="space-y-5 pt-2">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <DaletSearchInput
+              value={query}
+              onChange={setQuery}
+              placeholder={activeTool.placeholder}
+              aria-label={`Campo de pesquisa: ${activeTool.label}`}
+              containerClassName="flex-1"
+            />
+            <DaletButton
+              type="submit"
+              variant="primary"
+              size="lg"
+              disabled={!query.trim()}
+              leadingIcon={<DaletIcon name="search" size={16} />}
+            >
+              Pesquisar
+            </DaletButton>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--dalet-ink-subtle)]">
+            <span>Exemplo para testar estrutura:</span>
+            <button
+              type="button"
+              onClick={() => setQuery(activeTool.exampleHint)}
+              className="font-medium text-[var(--dalet-olive-800)] hover:text-[var(--dalet-gold-700)] hover:underline cursor-pointer"
+            >
+              {activeTool.exampleHint}
+            </button>
+          </div>
+
+          {/* 7 Filtros combinados */}
+          <div className="pt-4 border-t border-[var(--dalet-border)] space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold tracking-[0.04em] text-[var(--dalet-olive-900)]">
+                Filtros de pesquisa
+              </p>
+              <button
+                type="button"
+                onClick={handleResetFilters}
+                className="text-xs text-[var(--dalet-ink-subtle)] hover:text-[var(--dalet-ink)] cursor-pointer"
+              >
+                Restaurar padrões
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3.5">
+              {/* Filtro Antigo / Novo Testamento */}
+              <div className="space-y-1.5">
+                <span className="block text-xs text-[var(--dalet-ink-muted)]">
+                  Testamento
+                </span>
+                <div
+                  role="group"
+                  aria-label="Filtrar por testamento"
+                  className="grid grid-cols-3 gap-1 rounded-md bg-[var(--dalet-ivory)] border border-[var(--dalet-border)] p-1"
+                >
+                  {[
+                    { id: 'ALL' as const, label: 'Todos' },
+                    { id: 'AT' as const, label: 'AT' },
+                    { id: 'NT' as const, label: 'NT' },
+                  ].map((tab) => {
+                    const active = filters.testament === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => handleTestamentFilter(tab.id)}
+                        aria-pressed={active}
+                        className={`py-1.5 rounded text-xs font-medium transition-colors cursor-pointer ${
+                          active
+                            ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                            : 'text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Filtro Livro específico */}
+              <label className="space-y-1.5 block">
+                <span className="block text-xs text-[var(--dalet-ink-muted)]">
+                  Livro específico
+                </span>
+                <select
+                  value={filters.bookId}
+                  onChange={(e) =>
+                    setFilters((prev) => ({ ...prev, bookId: e.target.value }))
+                  }
+                  className="w-full min-h-[38px] rounded-md bg-[var(--dalet-surface)] border border-[var(--dalet-border-strong)] px-3 text-xs font-medium text-[var(--dalet-ink)] focus:outline-none focus:border-[var(--dalet-olive-700)]"
+                >
+                  <option value="ALL">
+                    Todos os livros ({availableBooks.length})
+                  </option>
+                  {availableBooks.map((book) => (
+                    <option key={book.id} value={book.id}>
+                      {book.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              {/* Filtro Idioma original */}
+              <label className="space-y-1.5 block">
+                <span className="block text-xs text-[var(--dalet-ink-muted)]">
+                  Idioma original
+                </span>
+                <select
+                  value={filters.originalLanguage}
+                  onChange={(e) =>
+                    setFilters((prev) => ({
+                      ...prev,
+                      originalLanguage: e.target.value as OriginalLanguageFilter,
+                    }))
+                  }
+                  className="w-full min-h-[38px] rounded-md bg-[var(--dalet-surface)] border border-[var(--dalet-border-strong)] px-3 text-xs font-medium text-[var(--dalet-ink)] focus:outline-none focus:border-[var(--dalet-olive-700)]"
+                >
+                  <option value="ALL">Todos os idiomas</option>
+                  <option value="hebraico">Hebraico</option>
+                  <option value="grego">Grego</option>
+                  <option value="aramaico">Aramaico</option>
+                </select>
+              </label>
+
+              {/* Filtro Tradução */}
+              <label className="space-y-1.5 block">
+                <span className="block text-xs text-[var(--dalet-ink-muted)]">
+                  Tradução / Edição
+                </span>
+                <select
+                  value={filters.translationId}
+                  onChange={(e) =>
+                    setFilters((prev) => ({ ...prev, translationId: e.target.value }))
+                  }
+                  className="w-full min-h-[38px] rounded-md bg-[var(--dalet-surface)] border border-[var(--dalet-border-strong)] px-3 text-xs font-medium text-[var(--dalet-ink)] focus:outline-none focus:border-[var(--dalet-olive-700)]"
+                >
+                  {SEARCH_TRANSLATION_SLOTS.map((slot) => (
+                    <option key={slot.id} value={slot.id}>
+                      {slot.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+
+            {/* Opções booleanas: Correspondência exata e Ocorrências relacionadas */}
+            <div className="flex flex-wrap items-center gap-5 pt-1">
+              <label className="inline-flex items-center gap-2 text-xs font-medium text-[var(--dalet-ink)] cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={filters.exactMatch}
+                  onChange={(e) =>
+                    setFilters((prev) => ({ ...prev, exactMatch: e.target.checked }))
+                  }
+                  className="h-4 w-4 rounded border-[var(--dalet-border-strong)] accent-[var(--dalet-olive-900)]"
+                />
+                <span>Correspondência exata</span>
+              </label>
+
+              <label className="inline-flex items-center gap-2 text-xs font-medium text-[var(--dalet-ink)] cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={filters.includeRelated}
+                  onChange={(e) =>
+                    setFilters((prev) => ({
+                      ...prev,
+                      includeRelated: e.target.checked,
+                    }))
+                  }
+                  className="h-4 w-4 rounded border-[var(--dalet-border-strong)] accent-[var(--dalet-olive-900)]"
+                />
+                <span>Ocorrências relacionadas</span>
+              </label>
+            </div>
+          </div>
+        </form>
+      </header>
+
+      {/* Estado transparente da execução preparada para Supabase */}
+      {lastResponse && (
+        <section
+          aria-live="polite"
+          className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-gold-300)] p-5 sm:p-6 space-y-3"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs font-semibold text-[var(--dalet-gold-700)]">
+              Adaptador Supabase · Consulta real não executada
+            </span>
+            <span className="font-dalet-mono text-xs text-[var(--dalet-ink-subtle)]">
+              Modo: {activeTool.label}
+            </span>
+          </div>
+
+          <p className="text-sm leading-relaxed text-[var(--dalet-ink)]">
+            {lastResponse.message}
+          </p>
+
+          <div className="rounded-md bg-[var(--dalet-ivory)] border border-[var(--dalet-border)] px-3.5 py-2.5 text-xs text-[var(--dalet-ink-muted)] font-dalet-mono break-words">
+            termo=&quot;{lastResponse.payload.query}&quot; · ferramenta={lastResponse.payload.tool} · filtros=({summarizeFilters(lastResponse.payload.filters)})
+          </div>
+        </section>
+      )}
+
+      {/* Resultados (modelo visual estrutural) + Histórico de pesquisas */}
+      <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.4fr)_1fr] gap-6 items-start">
+        <section aria-labelledby="results-section-heading" className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3
+                id="results-section-heading"
+                className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]"
+              >
+                Estrutura dos resultados
+              </h3>
+              <p className="text-xs text-[var(--dalet-ink-muted)]">
+                Cartões com referência bíblica, texto, destaque da palavra, acesso ao contexto e paginação.
+              </p>
+            </div>
+
+            <DaletButton
+              variant="subtle"
+              size="sm"
+              onClick={() => setShowLayoutSpecimen((prev) => !prev)}
+            >
+              {showLayoutSpecimen ? 'Ocultar modelo visual' : 'Exibir modelo visual'}
+            </DaletButton>
+          </div>
+
+          {showLayoutSpecimen ? (
+            <AdvancedSearchResultsPreview
+              items={specimenData.items}
+              page={specimenPage}
+              totalPages={specimenData.totalPages}
+              totalCount={specimenData.totalCount}
+              onPageChange={setSpecimenPage}
+              onInspectContext={handleInspectResultContext}
+              onOpenReader={() => onNavigateModule('leitura-biblica')}
+            />
+          ) : (
+            <EmptyState
+              title="Aguardando conexão com Supabase"
+              description="Nenhuma consulta simulada está sendo exibida. Conecte a base bíblica no Supabase ou reative o modelo visual para inspecionar o layout dos resultados."
+              actionLabel="Exibir modelo visual"
+              onAction={() => setShowLayoutSpecimen(true)}
+            />
+          )}
+        </section>
+
+        <SearchHistoryPanel
+          history={history}
+          onApplyHistoryEntry={handleApplyHistoryEntry}
+          onClearHistory={() => setHistory([])}
+        />
+      </div>
+    </div>
+  );
+}

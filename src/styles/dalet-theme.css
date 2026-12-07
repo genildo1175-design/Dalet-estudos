@@ -1,0 +1,69 @@
+:root {
+  /* Superfícies e fundo principal */
+  --dalet-ivory: #F5F5F0;
+  --dalet-ivory-soft: #ECECE4;
+  --dalet-surface: #FFFFFF;
+  --dalet-surface-subtle: #FAFAF7;
+
+  /* Verde-oliva escuro (elementos principais) */
+  --dalet-olive-950: #1F2A1A;
+  --dalet-olive-900: #2C3B24;
+  --dalet-olive-800: #36472D;
+  --dalet-olive-700: #465A3B;
+  --dalet-olive-100: #E9EDE5;
+  --dalet-olive-50: #F2F5EF;
+
+  /* Dourado discreto (detalhes e acentos finos) */
+  --dalet-gold-700: #8B6B2B;
+  --dalet-gold-600: #A6843E;
+  --dalet-gold-500: #BC9B54;
+  --dalet-gold-300: #D9C494;
+  --dalet-gold-100: #F4EFE2;
+
+  /* Tipografia e bordas */
+  --dalet-ink: #1C2119;
+  --dalet-ink-muted: #525A4D;
+  --dalet-ink-subtle: #6E7669;
+  --dalet-border: #DFDFD6;
+  --dalet-border-strong: #C9C9BE;
+
+  /* Tipografia */
+  --dalet-font-display: 'Cormorant Garamond', Georgia, serif;
+  --dalet-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --dalet-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--dalet-ivory);
+    color: var(--dalet-ink);
+    font-family: var(--dalet-font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--dalet-olive-100);
+    color: var(--dalet-olive-950);
+  }
+}
+
+.font-dalet-display {
+  font-family: var(--dalet-font-display);
+}
+
+.font-dalet-sans {
+  font-family: var(--dalet-font-sans);
+}
+
+.font-dalet-mono {
+  font-family: var(--dalet-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dalet-animate-pulse {
+    animation: none !important;
+  }
+}

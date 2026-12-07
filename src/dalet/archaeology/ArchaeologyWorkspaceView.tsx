@@ -1,0 +1,403 @@
+import { useCallback, useEffect, useState } from 'react';
+import { ChevronLeft, ChevronRight, Landmark, Search } from 'lucide-react';
+import { ARCHAEOLOGY_CATALOG } from './archaeologyData';
+import { ArchaeologyDossierPanel } from './ArchaeologyDossierPanel';
+import { ArchaeologyTimelineBar } from './ArchaeologyTimelineBar';
+import { LazyArtifactImage } from './LazyArtifactImage';
+import type {
+  ArchaeologyArtifactCategory,
+  ArchaeologyArtifactRecord,
+  ArchaeologyDataProvider,
+  ArchaeologyHostBridge,
+  ArchaeologyPagedResult,
+  ArchaeologyRegionFilter,
+  ArchaeologyTestamentScope,
+} from './contracts';
+
+interface ArchaeologyWorkspaceViewProps {
+  provider: ArchaeologyDataProvider;
+  hostBridge: ArchaeologyHostBridge;
+}
+
+const TESTAMENT_OPTIONS: Array<{ id: ArchaeologyTestamentScope; label: string }> = [
+  { id: 'todos', label: 'Todos os Testamentos' },
+  { id: 'AT', label: 'Antigo Testamento' },
+  { id: 'NT', label: 'Novo Testamento' },
+];
+
+const REGION_OPTIONS: Array<{ id: ArchaeologyRegionFilter; label: string }> = [
+  { id: 'todas', label: 'Todas as regiões' },
+  { id: 'Egito', label: 'Egito' },
+  { id: 'Israel', label: 'Israel' },
+  { id: 'Judá', label: 'Judá' },
+  { id: 'Babilônia', label: 'Babilônia' },
+  { id: 'Assíria', label: 'Assíria' },
+  { id: 'Pérsia', label: 'Pérsia' },
+  { id: 'Grécia', label: 'Grécia' },
+  { id: 'Roma', label: 'Roma' },
+];
+
+const CATEGORY_OPTIONS: Array<{ id: ArchaeologyArtifactCategory; label: string }> = [
+  { id: 'todos', label: 'Todas as categorias' },
+  { id: 'inscricao', label: 'Inscrições' },
+  { id: 'manuscrito', label: 'Manuscritos' },
+  { id: 'ceramica', label: 'Cerâmicas' },
+  { id: 'moeda', label: 'Moedas' },
+  { id: 'monumento', label: 'Monumentos' },
+  { id: 'ruina', label: 'Ruínas' },
+  { id: 'objeto', label: 'Objetos' },
+];
+
+const PAGE_SIZE = 6;
+
+export function ArchaeologyWorkspaceView({
+  provider,
+  hostBridge,
+}: ArchaeologyWorkspaceViewProps) {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [testament, setTestament] = useState<ArchaeologyTestamentScope>('todos');
+  const [region, setRegion] = useState<ArchaeologyRegionFilter>('todas');
+  const [category, setCategory] = useState<ArchaeologyArtifactCategory>('todos');
+  const [page, setPage] = useState(1);
+
+  const [result, setResult] = useState<ArchaeologyPagedResult>({
+    items: [],
+    timelineItems: [],
+    total: 0,
+    page: 1,
+    pageSize: PAGE_SIZE,
+    totalPages: 1,
+    fromCache: false,
+    supabaseConnected: false,
+    notice: '',
+  });
+  const [isLoading, setIsLoading] = useState(true);
+  const [selectedArtifact, setSelectedArtifact] =
+    useState<ArchaeologyArtifactRecord | null>(() => ARCHAEOLOGY_CATALOG[1] ?? ARCHAEOLOGY_CATALOG[0] ?? null);
+
+  useEffect(() => {
+    let cancelled = false;
+    setIsLoading(true);
+
+    provider
+      .queryArtifacts({
+        searchQuery,
+        testament,
+        region,
+        category,
+        page,
+        pageSize: PAGE_SIZE,
+      })
+      .then((res) => {
+        if (cancelled) return;
+        setResult(res);
+        setIsLoading(false);
+        if (
+          res.items.length > 0 &&
+          (!selectedArtifact ||
+            !res.timelineItems.some((item) => item.id === selectedArtifact.id))
+        ) {
+          setSelectedArtifact(res.items[0]);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [category, page, provider, region, searchQuery, selectedArtifact, testament]);
+
+  const handleSelectTestament = useCallback((value: ArchaeologyTestamentScope) => {
+    setTestament(value);
+    setPage(1);
+  }, []);
+
+  const handleSelectRegion = useCallback((value: ArchaeologyRegionFilter) => {
+    setRegion(value);
+    setPage(1);
+  }, []);
+
+  const handleSelectCategory = useCallback((value: ArchaeologyArtifactCategory) => {
+    setCategory(value);
+    setPage(1);
+  }, []);
+
+  const handleSearchChange = useCallback((value: string) => {
+    setSearchQuery(value);
+    setPage(1);
+  }, []);
+
+  const handleSelectArtifact = useCallback((artifact: ArchaeologyArtifactRecord) => {
+    setSelectedArtifact(artifact);
+  }, []);
+
+  const startIndex = result.total === 0 ? 0 : (result.page - 1) * result.pageSize + 1;
+  const endIndex = Math.min(result.total, result.page * result.pageSize);
+
+  return (
+    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+      {/* Cabeçalho curatorial */}
+      <header className="bg-white border border-[#E6E4DC] rounded-xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-[#A6843E]">
+              <Landmark className="w-3.5 h-3.5" />
+              <span>Acervo Arqueológico & Epigráfico</span>
+            </div>
+            <h1 className="font-serif text-3xl sm:text-4xl text-[#1D2618] tracking-tight text-balance">
+              Arqueologia Bíblica
+            </h1>
+            <p className="text-sm text-[#5C6458] max-w-3xl leading-relaxed">
+              Catálogo documental de inscrições, manuscritos, cerâmicas, moedas,
+              monumentos e ruínas do mundo bíblico, distinguindo rigorosamente evidência
+              material, hipótese acadêmica e interpretação religiosa.
+            </p>
+          </div>
+
+          <div className="w-full lg:w-80">
+            <label htmlFor="archaeology-search" className="sr-only">
+              Pesquisar descoberta, local, museu ou livro bíblico
+            </label>
+            <div className="relative">
+              <Search className="w-4 h-4 text-[#6B7267] absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                id="archaeology-search"
+                type="search"
+                value={searchQuery}
+                onChange={(e) => handleSearchChange(e.target.value)}
+                placeholder="Buscar artefato, museu, local ou livro..."
+                className="w-full pl-9 pr-3 py-2 text-sm bg-[#FAFAF7] border border-[#D8D4C8] rounded-lg text-[#1D2618] placeholder:text-[#7B8276] focus:outline-none focus:border-[#2C3B24] focus:bg-white"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Filtros: Testamentos + Regiões/Civilizações */}
+        <div className="pt-3 border-t border-[#E6E4DC] space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {TESTAMENT_OPTIONS.map((opt) => {
+                const active = testament === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => handleSelectTestament(opt.id)}
+                    className={`px-3 py-1.5 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 ${
+                      active
+                        ? 'bg-[#2C3B24] text-[#F5F5F0] border-[#2C3B24]'
+                        : 'bg-[#FAFAF7] text-[#5C6458] border-[#E0DDD3] hover:border-[#2C3B24]/40'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              {CATEGORY_OPTIONS.map((cat) => {
+                const active = category === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => handleSelectCategory(cat.id)}
+                    className={`px-2.5 py-1 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 ${
+                      active
+                        ? 'bg-[#A6843E]/15 text-[#2C3B24] border-[#A6843E]'
+                        : 'bg-white text-[#5C6458] border-[#E0DDD3] hover:border-[#A6843E]/60'
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 8 civilizações e regiões históricas */}
+          <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#F0EEE6]">
+            <span className="text-xs font-medium text-[#5C6458] mr-1">
+              Regiões e civilizações:
+            </span>
+            {REGION_OPTIONS.map((reg) => {
+              const active = region === reg.id;
+              return (
+                <button
+                  key={reg.id}
+                  type="button"
+                  onClick={() => handleSelectRegion(reg.id)}
+                  className={`px-2.5 py-1 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 ${
+                    active
+                      ? 'bg-[#2C3B24] text-[#F5F5F0] border-[#2C3B24]'
+                      : 'bg-[#FAFAF7] text-[#5C6458] border-[#E0DDD3] hover:border-[#2C3B24]/40'
+                  }`}
+                >
+                  {reg.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </header>
+
+      {/* Linha histórica cronológica dos achados */}
+      <ArchaeologyTimelineBar
+        items={result.timelineItems}
+        selectedId={selectedArtifact?.id ?? null}
+        onSelect={handleSelectArtifact}
+      />
+
+      {/* Grid principal: Catálogo paginado (esquerda) + Ficha museológica (direita) */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        <div className="xl:col-span-7 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5C6458]">
+            <p className="tabular-nums">
+              {isLoading
+                ? 'Carregando acervo arqueológico...'
+                : `Exibindo ${startIndex}–${endIndex} de ${result.total} descobertas`}
+            </p>
+            <p className="text-[11px] text-[#6B7267]">
+              {result.fromCache ? 'Consulta servida do cache local' : result.notice}
+            </p>
+          </div>
+
+          {result.items.length === 0 ? (
+            <div className="bg-white border border-[#E6E4DC] rounded-xl p-8 text-center space-y-2">
+              <p className="font-serif text-xl text-[#1D2618]">
+                Nenhuma descoberta encontrada para os filtros atuais
+              </p>
+              <p className="text-sm text-[#5C6458]">
+                Ajuste a região, categoria ou termo de pesquisa para visualizar os achados.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setTestament('todos');
+                  setRegion('todas');
+                  setCategory('todos');
+                  setPage(1);
+                }}
+                className="mt-2 px-4 py-2 text-xs font-medium rounded-md bg-[#2C3B24] text-[#F5F5F0]"
+              >
+                Limpar filtros
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {result.items.map((item) => {
+                const isSelected = selectedArtifact?.id === item.id;
+                return (
+                  <article
+                    key={item.id}
+                    className={`group bg-white rounded-xl border overflow-hidden transition-colors cursor-pointer flex flex-col ${
+                      isSelected
+                        ? 'border-[#2C3B24] ring-1 ring-[#2C3B24]'
+                        : 'border-[#E6E4DC] hover:border-[#A6843E]'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => handleSelectArtifact(item)}
+                      className="text-left flex-1 flex flex-col"
+                    >
+                      <LazyArtifactImage artifact={item} aspectClassName="aspect-[4/3]" />
+
+                      <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
+                        <div className="space-y-1.5">
+                          <div className="flex items-center gap-1.5 text-[11px] text-[#5C6458]">
+                            <span className="font-mono text-[#A6843E]">
+                              {item.catalogCode}
+                            </span>
+                            <span aria-hidden="true">·</span>
+                            <span>{item.categoryLabel}</span>
+                            <span aria-hidden="true">·</span>
+                            <span className="tabular-nums">{item.testament}</span>
+                          </div>
+
+                          <h3 className="font-serif text-xl text-[#1D2618] leading-snug">
+                            {item.title}
+                          </h3>
+
+                          <p className="text-xs font-mono text-[#5C6458] tabular-nums">
+                            {item.datingLabel}
+                          </p>
+
+                          <p className="text-xs text-[#5C6458] line-clamp-3 leading-relaxed">
+                            {item.description}
+                          </p>
+                        </div>
+
+                        <div className="pt-2.5 border-t border-[#F0EEE6] flex items-center justify-between gap-2 text-[11px] text-[#6B7267]">
+                          <span className="truncate">{item.museumOrInstitution}</span>
+                          <span className="shrink-0 font-medium text-[#2C3B24]">
+                            Abrir ficha
+                          </span>
+                        </div>
+                      </div>
+                    </button>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Paginação */}
+          {result.totalPages > 1 && (
+            <nav
+              aria-label="Paginação do catálogo arqueológico"
+              className="flex items-center justify-between bg-white border border-[#E6E4DC] rounded-xl px-4 py-3"
+            >
+              <button
+                type="button"
+                disabled={result.page <= 1}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-md border border-[#D8D4C8] text-[#2C3B24] disabled:opacity-40 hover:bg-[#FAFAF7]"
+              >
+                <ChevronLeft className="w-3.5 h-3.5" />
+                Anterior
+              </button>
+
+              <div className="flex items-center gap-1 font-mono text-xs tabular-nums">
+                {Array.from({ length: result.totalPages }, (_, i) => i + 1).map(
+                  (pageNum) => (
+                    <button
+                      key={`pg-${pageNum}`}
+                      type="button"
+                      onClick={() => setPage(pageNum)}
+                      className={`w-8 h-8 rounded-md transition-colors ${
+                        pageNum === result.page
+                          ? 'bg-[#2C3B24] text-[#F5F5F0] font-semibold'
+                          : 'text-[#5C6458] hover:bg-[#FAFAF7]'
+                      }`}
+                    >
+                      {pageNum}
+                    </button>
+                  ),
+                )}
+              </div>
+
+              <button
+                type="button"
+                disabled={result.page >= result.totalPages}
+                onClick={() => setPage((p) => Math.min(result.totalPages, p + 1))}
+                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-md border border-[#D8D4C8] text-[#2C3B24] disabled:opacity-40 hover:bg-[#FAFAF7]"
+              >
+                Próxima
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </nav>
+          )}
+        </div>
+
+        <div className="xl:col-span-5">
+          <ArchaeologyDossierPanel
+            artifact={selectedArtifact}
+            hostBridge={hostBridge}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}

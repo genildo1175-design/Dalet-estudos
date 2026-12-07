@@ -1,0 +1,63 @@
+import { useMemo } from 'react';
+import { AssistantWorkspaceView } from '../assistant/AssistantWorkspaceView';
+import type { AssistantHostBridge } from '../assistant/contracts';
+import type { DaletModuleProps } from '../types/navigation';
+
+/**
+ * Adaptador fino do micronúcleo independente Assistente de Investigação Bíblica.
+ * Comunica-se com o restante da plataforma apenas por contratos, sem modificar CORE.
+ */
+export default function AssistenteInvestigacaoModule({
+  onSelectTool,
+  onNavigateModule,
+  onOpenContextPanel,
+}: DaletModuleProps) {
+  const hostBridge = useMemo<AssistantHostBridge>(
+    () => ({
+      openVerseInReader: ({
+        bookName,
+        chapter,
+        verse,
+        investigationTitle,
+      }) => {
+        onSelectTool({
+          id: `ast-ref-${bookName}-${chapter}-${verse}`,
+          code: 'AST-REF',
+          title: `${bookName} ${chapter}:${verse}`,
+          category: 'Assistente de Investigação',
+          summary: `Passagem vinculada à investigação "${investigationTitle}" aberta no Leitor Bíblico.`,
+          availabilityLabel: 'Via Assistente de Investigação',
+          iconName: 'compass',
+          targetModuleId: 'leitura-biblica',
+          contextNotes: [
+            `Investigação: ${investigationTitle}`,
+            `Referência verificada: ${bookName} ${chapter}:${verse}`,
+          ],
+        });
+        onOpenContextPanel();
+        onNavigateModule('leitura-biblica');
+      },
+      openStrongEntry: (strongCode, contextTerm) => {
+        onSelectTool({
+          id: `ast-strong-${strongCode}`,
+          code: strongCode,
+          title: `Strong ${strongCode}`,
+          category: 'Assistente de Investigação',
+          summary: `Consulta de ${strongCode} originada de "${contextTerm}".`,
+          availabilityLabel: 'Via Assistente de Investigação',
+          iconName: 'book-marked',
+          targetModuleId: 'dicionario-strong',
+          contextNotes: [
+            `Código Strong selecionado: ${strongCode}`,
+            `Contexto de origem: ${contextTerm}`,
+          ],
+        });
+        onOpenContextPanel();
+        onNavigateModule('dicionario-strong');
+      },
+    }),
+    [onNavigateModule, onOpenContextPanel, onSelectTool],
+  );
+
+  return <AssistantWorkspaceView hostBridge={hostBridge} />;
+}

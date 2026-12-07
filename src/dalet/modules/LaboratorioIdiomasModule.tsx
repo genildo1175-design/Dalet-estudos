@@ -1,0 +1,802 @@
+import { useMemo, useState } from 'react';
+import { LanguageItemDetailView } from '../components/LanguageItemDetailView';
+import {
+  GREEK_ALPHABET,
+  GREEK_DIACRITICS,
+  GREEK_GRAMMAR_STRUCTURES,
+  HEBREW_ALPHABET,
+  HEBREW_FINAL_LETTERS,
+  HEBREW_MASORETIC_SIGNS,
+  HEBREW_ROOTS_DEMO,
+  HEBREW_VOWELS_NIQQUD,
+  LAB_SAMPLE_WORDS,
+  buildAllLabDetailItems,
+  type LanguageLabArea,
+} from '../data/originalLanguagesData';
+import type { DaletModuleProps } from '../types/navigation';
+import { DaletIcon, DaletSearchInput, EmptyState } from '../ui';
+
+type GreekGrammarFilter = 'Todos' | 'Substantivo' | 'Verbo' | 'Flexão';
+
+export default function LaboratorioIdiomasModule({
+  onNavigateModule,
+}: DaletModuleProps) {
+  const [activeArea, setActiveArea] = useState<LanguageLabArea>('hebraico');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [greekGrammarFilter, setGreekGrammarFilter] =
+    useState<GreekGrammarFilter>('Todos');
+  const [selectedDetailId, setSelectedDetailId] = useState<string | null>(null);
+
+  const allDetailItems = useMemo(() => buildAllLabDetailItems(), []);
+  const areaDetailItems = useMemo(
+    () => allDetailItems.filter((item) => item.area === activeArea),
+    [allDetailItems, activeArea],
+  );
+
+  const selectedDetailIndex = areaDetailItems.findIndex(
+    (item) => item.id === selectedDetailId,
+  );
+  const selectedDetailItem =
+    selectedDetailIndex >= 0 ? areaDetailItems[selectedDetailIndex] : null;
+
+  const q = searchQuery.trim().toLowerCase();
+
+  // Filtros Hebraico
+  const filteredHebrewLetters = useMemo(() => {
+    if (!q) return HEBREW_ALPHABET;
+    return HEBREW_ALPHABET.filter(
+      (l) =>
+        l.name.toLowerCase().includes(q) ||
+        l.glyph.includes(searchQuery.trim()) ||
+        (l.finalGlyph && l.finalGlyph.includes(searchQuery.trim())) ||
+        l.transliteration.toLowerCase().includes(q) ||
+        l.pronunciation.toLowerCase().includes(q),
+    );
+  }, [q, searchQuery]);
+
+  const filteredVowels = useMemo(() => {
+    if (!q) return HEBREW_VOWELS_NIQQUD;
+    return HEBREW_VOWELS_NIQQUD.filter(
+      (v) =>
+        v.name.toLowerCase().includes(q) ||
+        v.classType.toLowerCase().includes(q) ||
+        v.transliteration.toLowerCase().includes(q),
+    );
+  }, [q]);
+
+  const filteredMasoretic = useMemo(() => {
+    if (!q) return HEBREW_MASORETIC_SIGNS;
+    return HEBREW_MASORETIC_SIGNS.filter(
+      (m) =>
+        m.name.toLowerCase().includes(q) ||
+        m.category.toLowerCase().includes(q) ||
+        m.functionSummary.toLowerCase().includes(q),
+    );
+  }, [q]);
+
+  const filteredHebrewRoots = useMemo(() => {
+    if (!q) return HEBREW_ROOTS_DEMO;
+    return HEBREW_ROOTS_DEMO.filter(
+      (r) =>
+        r.root.includes(searchQuery.trim()) ||
+        r.transliteration.toLowerCase().includes(q) ||
+        r.demoGloss.toLowerCase().includes(q),
+    );
+  }, [q, searchQuery]);
+
+  // Filtros Grego
+  const filteredGreekLetters = useMemo(() => {
+    if (!q) return GREEK_ALPHABET;
+    return GREEK_ALPHABET.filter(
+      (g) =>
+        g.name.toLowerCase().includes(q) ||
+        g.uppercase.toLowerCase().includes(q) ||
+        g.lowercase.toLowerCase().includes(q) ||
+        g.transliteration.toLowerCase().includes(q) ||
+        g.pronunciation.toLowerCase().includes(q),
+    );
+  }, [q]);
+
+  const filteredDiacritics = useMemo(() => {
+    if (!q) return GREEK_DIACRITICS;
+    return GREEK_DIACRITICS.filter(
+      (d) =>
+        d.name.toLowerCase().includes(q) ||
+        d.category.toLowerCase().includes(q) ||
+        d.functionSummary.toLowerCase().includes(q),
+    );
+  }, [q]);
+
+  const filteredGreekGrammar = useMemo(() => {
+    return GREEK_GRAMMAR_STRUCTURES.filter((row) => {
+      const catMatch =
+        greekGrammarFilter === 'Todos' || row.category === greekGrammarFilter;
+      const textMatch =
+        !q ||
+        row.topic.toLowerCase().includes(q) ||
+        row.paradigmElements.toLowerCase().includes(q) ||
+        row.structuralNotes.toLowerCase().includes(q);
+      return catMatch && textMatch;
+    });
+  }, [greekGrammarFilter, q]);
+
+  const filteredWords = useMemo(() => {
+    return LAB_SAMPLE_WORDS.filter((w) => {
+      if (w.area !== activeArea) return false;
+      if (!q) return true;
+      return (
+        w.word.toLowerCase().includes(q) ||
+        w.transliteration.toLowerCase().includes(q) ||
+        w.demoGloss.toLowerCase().includes(q) ||
+        w.grammarHint.toLowerCase().includes(q)
+      );
+    });
+  }, [activeArea, q]);
+
+  if (selectedDetailItem) {
+    return (
+      <LanguageItemDetailView
+        item={selectedDetailItem}
+        hasPrev={selectedDetailIndex > 0}
+        hasNext={selectedDetailIndex < areaDetailItems.length - 1}
+        onPrev={() => setSelectedDetailId(areaDetailItems[selectedDetailIndex - 1].id)}
+        onNext={() => setSelectedDetailId(areaDetailItems[selectedDetailIndex + 1].id)}
+        onBack={() => setSelectedDetailId(null)}
+        onOpenStrongModule={() => onNavigateModule('dicionario-strong')}
+      />
+    );
+  }
+
+  const hasAnyHebrewMatches =
+    filteredHebrewLetters.length > 0 ||
+    filteredVowels.length > 0 ||
+    filteredMasoretic.length > 0 ||
+    filteredHebrewRoots.length > 0 ||
+    filteredWords.length > 0;
+
+  const hasAnyGreekMatches =
+    filteredGreekLetters.length > 0 ||
+    filteredDiacritics.length > 0 ||
+    filteredGreekGrammar.length > 0 ||
+    filteredWords.length > 0;
+
+  return (
+    <div className="space-y-8">
+      {/* Cabeçalho e alternância entre Hebraico Bíblico e Grego Bíblico */}
+      <header className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-6 sm:p-8 space-y-6">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl space-y-2">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-medium text-[var(--dalet-gold-700)]">
+              <span>LABORATÓRIO DE IDIOMAS ORIGINAIS</span>
+              <span aria-hidden="true">·</span>
+              <span>HEBRAICO &amp; GREGO BÍBLICO</span>
+            </div>
+
+            <h2 className="font-dalet-display text-3xl sm:text-4xl font-semibold text-[var(--dalet-olive-950)]">
+              Estudo estrutural das línguas bíblicas
+            </h2>
+
+            <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--dalet-ink-muted)]">
+              Consulte cartões de letras, tabelas interativas de pontuação e morfologia, pesquise elementos e abra páginas individuais. Amostras de raízes e palavras são identificadas como demonstrativas até a conexão de bases linguísticas confiáveis.
+            </p>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Áreas do Laboratório de Idiomas Originais"
+            className="inline-flex items-center gap-1 rounded-md bg-[var(--dalet-ivory)] border border-[var(--dalet-border)] p-1 self-start shrink-0"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeArea === 'hebraico'}
+              onClick={() => {
+                setActiveArea('hebraico');
+                setSearchQuery('');
+              }}
+              className={`px-4 py-2 rounded text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                activeArea === 'hebraico'
+                  ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                  : 'text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
+              }`}
+            >
+              Hebraico Bíblico (22 letras)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeArea === 'grego'}
+              onClick={() => {
+                setActiveArea('grego');
+                setSearchQuery('');
+              }}
+              className={`px-4 py-2 rounded text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                activeArea === 'grego'
+                  ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                  : 'text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
+              }`}
+            >
+              Grego Bíblico (24 letras)
+            </button>
+          </div>
+        </div>
+
+        <DaletSearchInput
+          value={searchQuery}
+          onChange={setSearchQuery}
+          placeholder={
+            activeArea === 'hebraico'
+              ? 'Pesquisar letra (ex.: Dalet, Kaf), vogal, sinal massorético ou raiz...'
+              : 'Pesquisar letra (ex.: Alfa, Sigma), acento, espírito, declinação ou verbo...'
+          }
+          containerClassName="max-w-xl"
+        />
+      </header>
+
+      {/* ÁREA 1: HEBRAICO BÍBLICO */}
+      {activeArea === 'hebraico' && (
+        <div className="space-y-8">
+          {!hasAnyHebrewMatches && (
+            <EmptyState
+              title="Nenhum elemento hebraico encontrado"
+              description="Limpe a pesquisa para visualizar as 22 letras, formas finais, niqqud, sinais massoréticos e amostras."
+              actionLabel="Mostrar tudo"
+              onAction={() => setSearchQuery('')}
+            />
+          )}
+
+          {/* 1, 2, 4, 5, 6. Cartões das 22 letras do alfabeto hebraico */}
+          {filteredHebrewLetters.length > 0 && (
+            <section aria-labelledby="heb-alphabet-heading" className="space-y-4">
+              <div className="flex flex-wrap items-end justify-between gap-2 pb-2 border-b border-[var(--dalet-border)]">
+                <div>
+                  <h3
+                    id="heb-alphabet-heading"
+                    className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]"
+                  >
+                    Alfabeto hebraico (22 letras)
+                  </h3>
+                  <p className="text-xs text-[var(--dalet-ink-muted)]">
+                    Clique em qualquer cartão de letra para abrir sua página individual completa.
+                  </p>
+                </div>
+                <span className="font-dalet-mono text-xs text-[var(--dalet-ink-subtle)]">
+                  {filteredHebrewLetters.length} letras
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                {filteredHebrewLetters.map((letter) => {
+                  const isDalet = letter.name === 'Dalet';
+                  return (
+                    <button
+                      key={letter.id}
+                      type="button"
+                      onClick={() => setSelectedDetailId(letter.id)}
+                      className={`group rounded-lg border p-4 text-left transition-all duration-150 flex flex-col justify-between gap-3 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                        isDalet
+                          ? 'bg-[var(--dalet-surface-subtle)] border-[var(--dalet-gold-600)]'
+                          : 'bg-[var(--dalet-surface)] border-[var(--dalet-border)] hover:border-[var(--dalet-olive-700)] hover:-translate-y-[1px]'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2 w-full">
+                        <span className="font-dalet-mono text-[11px] text-[var(--dalet-ink-subtle)]">
+                          {String(letter.order).padStart(2, '0')}
+                        </span>
+                        {letter.finalGlyph && (
+                          <span className="font-dalet-mono text-xs text-[var(--dalet-gold-700)]">
+                            Sofit: {letter.finalGlyph}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="py-1 text-center">
+                        <span
+                          dir="rtl"
+                          lang="he"
+                          className="text-4xl font-semibold text-[var(--dalet-olive-950)] group-hover:text-[var(--dalet-olive-800)]"
+                        >
+                          {letter.glyph}
+                        </span>
+                      </div>
+
+                      <div className="pt-2 border-t border-[var(--dalet-border)] space-y-0.5">
+                        <p className="text-sm font-semibold text-[var(--dalet-olive-950)]">
+                          {letter.name}
+                        </p>
+                        <p className="text-xs italic text-[var(--dalet-ink-muted)] truncate">
+                          {letter.transliteration}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
+          {/* 3. Formas finais (Sofit) */}
+          {!q && (
+            <section aria-labelledby="heb-sofit-heading" className="space-y-3">
+              <div>
+                <h3
+                  id="heb-sofit-heading"
+                  className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]"
+                >
+                  Formas finais das letras (Sofit)
+                </h3>
+                <p className="text-xs text-[var(--dalet-ink-muted)]">
+                  Cinco consoantes hebraicas assumem grafia distinta ao final da palavra.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                {HEBREW_FINAL_LETTERS.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setSelectedDetailId(item.id)}
+                    className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-4 text-left hover:border-[var(--dalet-olive-700)] transition-colors cursor-pointer"
+                  >
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-xs font-medium text-[var(--dalet-gold-700)]">
+                        {item.name} final
+                      </span>
+                      <span className="font-dalet-mono text-[11px] text-[var(--dalet-ink-subtle)]">
+                        {item.transliteration}
+                      </span>
+                    </div>
+                    <div className="mt-2 flex items-center justify-center gap-3 text-2xl font-semibold text-[var(--dalet-olive-950)]">
+                      <span>{item.glyph}</span>
+                      <span className="text-xs text-[var(--dalet-ink-subtle)]">→</span>
+                      <span className="text-[var(--dalet-olive-800)]">{item.finalGlyph}</span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* 8. Tabela interativa de vogais e pontuação (Niqqud) */}
+          {filteredVowels.length > 0 && (
+            <section aria-labelledby="heb-vowels-heading" className="space-y-3">
+              <div>
+                <h3
+                  id="heb-vowels-heading"
+                  className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]"
+                >
+                  Vogais e pontuação (Niqqud)
+                </h3>
+                <p className="text-xs text-[var(--dalet-ink-muted)]">
+                  Tabela interativa — clique em qualquer linha para abrir a ficha detalhada.
+                </p>
+              </div>
+
+              <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] overflow-x-auto">
+                <table className="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr className="border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 text-xs text-[var(--dalet-ink-muted)]">
+                      <th className="py-3 px-4 font-semibold">Símbolo</th>
+                      <th className="py-3 px-4 font-semibold">Nome</th>
+                      <th className="py-3 px-4 font-semibold">Classe</th>
+                      <th className="py-3 px-4 font-semibold">Transliteração</th>
+                      <th className="py-3 px-4 font-semibold">Pronúncia</th>
+                      <th className="py-3 px-4 font-semibold text-right">Ficha</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--dalet-border)]">
+                    {filteredVowels.map((vowel) => (
+                      <tr
+                        key={vowel.id}
+                        onClick={() => setSelectedDetailId(vowel.id)}
+                        className="hover:bg-[var(--dalet-ivory)]/65 transition-colors cursor-pointer"
+                      >
+                        <td className="py-3 px-4 text-xl font-semibold text-[var(--dalet-olive-950)]">
+                          {vowel.symbol}
+                        </td>
+                        <td className="py-3 px-4 font-medium text-[var(--dalet-olive-950)]">
+                          {vowel.name}
+                        </td>
+                        <td className="py-3 px-4 text-xs text-[var(--dalet-ink-muted)]">
+                          {vowel.classType}
+                        </td>
+                        <td className="py-3 px-4 italic text-[var(--dalet-ink)]">
+                          {vowel.transliteration}
+                        </td>
+                        <td className="py-3 px-4 text-xs text-[var(--dalet-ink-muted)]">
+                          {vowel.pronunciation}
+                        </td>
+                        <td className="py-3 px-4 text-right">
+                          <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--dalet-gold-700)]">
+                            Abrir
+                            <DaletIcon name="chevron-right" size={14} />
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          {/* 7. Sinais massoréticos */}
+          {filteredMasoretic.length > 0 && (
+            <section aria-labelledby="heb-masoretic-heading" className="space-y-3">
+              <div>
+                <h3
+                  id="heb-masoretic-heading"
+                  className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]"
+                >
+                  Sinais massoréticos
+                </h3>
+              </div>
+
+              <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] overflow-x-auto">
+                <table className="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr className="border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 text-xs text-[var(--dalet-ink-muted)]">
+                      <th className="py-3 px-4 font-semibold">Sinal</th>
+                      <th className="py-3 px-4 font-semibold">Nome</th>
+                      <th className="py-3 px-4 font-semibold">Categoria</th>
+                      <th className="py-3 px-4 font-semibold">Função</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--dalet-border)]">
+                    {filteredMasoretic.map((sign) => (
+                      <tr
+                        key={sign.id}
+                        onClick={() => setSelectedDetailId(sign.id)}
+                        className="hover:bg-[var(--dalet-ivory)]/65 transition-colors cursor-pointer"
+                      >
+                        <td className="py-3 px-4 text-xl font-semibold text-[var(--dalet-olive-950)]">
+                          {sign.symbol}
+                        </td>
+                        <td className="py-3 px-4 font-medium text-[var(--dalet-olive-950)] whitespace-nowrap">
+                          {sign.name}
+                        </td>
+                        <td className="py-3 px-4 text-xs text-[var(--dalet-gold-700)] whitespace-nowrap">
+                          {sign.category}
+                        </td>
+                        <td className="py-3 px-4 text-xs text-[var(--dalet-ink-muted)] leading-relaxed">
+                          {sign.functionSummary}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          {/* 9 & 10. Raízes hebraicas e Exemplos de palavras bíblicas (Demonstração) */}
+          {(filteredHebrewRoots.length > 0 || filteredWords.length > 0) && (
+            <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {filteredHebrewRoots.length > 0 && (
+                <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] overflow-hidden">
+                  <div className="px-5 py-4 border-b border-[var(--dalet-border)]">
+                    <h3 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
+                      Raízes hebraicas (Demonstração)
+                    </h3>
+                    <p className="text-xs text-[var(--dalet-ink-muted)]">
+                      Preparado para integração com base morfológica hebraica confiável.
+                    </p>
+                  </div>
+                  <div className="divide-y divide-[var(--dalet-border)]">
+                    {filteredHebrewRoots.map((root) => (
+                      <button
+                        key={root.id}
+                        type="button"
+                        onClick={() => setSelectedDetailId(root.id)}
+                        className="w-full px-5 py-3.5 flex items-center justify-between gap-4 text-left hover:bg-[var(--dalet-ivory)]/65 transition-colors cursor-pointer"
+                      >
+                        <div>
+                          <div className="flex items-baseline gap-2.5">
+                            <span dir="rtl" lang="he" className="text-lg font-semibold text-[var(--dalet-olive-950)]">
+                              {root.root}
+                            </span>
+                            <span className="text-xs italic text-[var(--dalet-ink-muted)]">
+                              {root.transliteration}
+                            </span>
+                          </div>
+                          <p className="text-xs text-[var(--dalet-ink-muted)] mt-0.5">
+                            {root.demoGloss}
+                          </p>
+                        </div>
+                        <DaletIcon name="chevron-right" size={15} className="text-[var(--dalet-ink-subtle)]" />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {filteredWords.length > 0 && (
+                <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] overflow-hidden">
+                  <div className="px-5 py-4 border-b border-[var(--dalet-border)]">
+                    <h3 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
+                      Exemplos de palavras bíblicas (Demonstração)
+                    </h3>
+                    <p className="text-xs text-[var(--dalet-ink-muted)]">
+                      Amostras estruturais aguardando integração com base lexical confiável.
+                    </p>
+                  </div>
+                  <div className="divide-y divide-[var(--dalet-border)]">
+                    {filteredWords.map((w) => (
+                      <button
+                        key={w.id}
+                        type="button"
+                        onClick={() => setSelectedDetailId(w.id)}
+                        className="w-full px-5 py-3.5 flex items-center justify-between gap-4 text-left hover:bg-[var(--dalet-ivory)]/65 transition-colors cursor-pointer"
+                      >
+                        <div>
+                          <div className="flex items-baseline gap-2.5">
+                            <span dir="rtl" lang="he" className="text-lg font-semibold text-[var(--dalet-olive-950)]">
+                              {w.word}
+                            </span>
+                            <span className="text-xs italic text-[var(--dalet-ink-muted)]">
+                              {w.transliteration}
+                            </span>
+                          </div>
+                          <p className="text-xs text-[var(--dalet-ink-muted)] mt-0.5">
+                            {w.demoGloss} · {w.demoReference}
+                          </p>
+                        </div>
+                        <DaletIcon name="chevron-right" size={15} className="text-[var(--dalet-ink-subtle)]" />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </section>
+          )}
+        </div>
+      )}
+
+      {/* ÁREA 2: GREGO BÍBLICO */}
+      {activeArea === 'grego' && (
+        <div className="space-y-8">
+          {!hasAnyGreekMatches && (
+            <EmptyState
+              title="Nenhum elemento grego encontrado"
+              description="Limpe a pesquisa para visualizar as 24 letras, acentos, espíritos e estruturas gramaticais."
+              actionLabel="Mostrar tudo"
+              onAction={() => setSearchQuery('')}
+            />
+          )}
+
+          {/* 1, 2, 3, 4. Cartões das 24 letras gregas (maiúsculas e minúsculas) */}
+          {filteredGreekLetters.length > 0 && (
+            <section aria-labelledby="gre-alphabet-heading" className="space-y-4">
+              <div className="flex flex-wrap items-end justify-between gap-2 pb-2 border-b border-[var(--dalet-border)]">
+                <div>
+                  <h3
+                    id="gre-alphabet-heading"
+                    className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]"
+                  >
+                    Alfabeto grego (maiúsculas e minúsculas)
+                  </h3>
+                  <p className="text-xs text-[var(--dalet-ink-muted)]">
+                    Clique em qualquer cartão de letra para abrir sua página individual completa.
+                  </p>
+                </div>
+                <span className="font-dalet-mono text-xs text-[var(--dalet-ink-subtle)]">
+                  {filteredGreekLetters.length} letras
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                {filteredGreekLetters.map((letter) => (
+                  <button
+                    key={letter.id}
+                    type="button"
+                    onClick={() => setSelectedDetailId(letter.id)}
+                    className="group rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-4 text-left transition-all duration-150 flex flex-col justify-between gap-3 hover:border-[var(--dalet-olive-700)] hover:-translate-y-[1px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+                  >
+                    <div className="flex items-start justify-between gap-2 w-full">
+                      <span className="font-dalet-mono text-[11px] text-[var(--dalet-ink-subtle)]">
+                        {String(letter.order).padStart(2, '0')}
+                      </span>
+                      {letter.finalForm && (
+                        <span className="font-dalet-mono text-xs text-[var(--dalet-gold-700)]">
+                          Final: {letter.finalForm}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="py-1 text-center">
+                      <span
+                        lang="el"
+                        className="font-dalet-display text-3xl font-semibold text-[var(--dalet-olive-950)] group-hover:text-[var(--dalet-olive-800)]"
+                      >
+                        {letter.uppercase} {letter.lowercase}
+                      </span>
+                    </div>
+
+                    <div className="pt-2 border-t border-[var(--dalet-border)] space-y-0.5">
+                      <p className="text-sm font-semibold text-[var(--dalet-olive-950)]">
+                        {letter.name}
+                      </p>
+                      <p className="text-xs italic text-[var(--dalet-ink-muted)] truncate">
+                        {letter.transliteration}
+                      </p>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* 5 & 6. Acentos e Espíritos */}
+          {filteredDiacritics.length > 0 && (
+            <section aria-labelledby="gre-diacritics-heading" className="space-y-3">
+              <div>
+                <h3
+                  id="gre-diacritics-heading"
+                  className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]"
+                >
+                  Acentos e espíritos
+                </h3>
+                <p className="text-xs text-[var(--dalet-ink-muted)]">
+                  Tabela interativa de diacríticos politônicos — clique em uma linha para detalhamento.
+                </p>
+              </div>
+
+              <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] overflow-x-auto">
+                <table className="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr className="border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 text-xs text-[var(--dalet-ink-muted)]">
+                      <th className="py-3 px-4 font-semibold">Exemplo</th>
+                      <th className="py-3 px-4 font-semibold">Nome</th>
+                      <th className="py-3 px-4 font-semibold">Tipo</th>
+                      <th className="py-3 px-4 font-semibold">Função</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--dalet-border)]">
+                    {filteredDiacritics.map((dia) => (
+                      <tr
+                        key={dia.id}
+                        onClick={() => setSelectedDetailId(dia.id)}
+                        className="hover:bg-[var(--dalet-ivory)]/65 transition-colors cursor-pointer"
+                      >
+                        <td lang="el" className="py-3 px-4 text-lg font-semibold text-[var(--dalet-olive-950)]">
+                          {dia.symbol}
+                        </td>
+                        <td className="py-3 px-4 font-medium text-[var(--dalet-olive-950)] whitespace-nowrap">
+                          {dia.name}
+                        </td>
+                        <td className="py-3 px-4 text-xs text-[var(--dalet-gold-700)] whitespace-nowrap">
+                          {dia.category}
+                        </td>
+                        <td className="py-3 px-4 text-xs text-[var(--dalet-ink-muted)] leading-relaxed">
+                          {dia.functionSummary}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          {/* 7, 8, 9. Substantivos, Verbos e Flexões gramaticais */}
+          {filteredGreekGrammar.length > 0 && (
+            <section aria-labelledby="gre-grammar-heading" className="space-y-3">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <h3
+                    id="gre-grammar-heading"
+                    className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]"
+                  >
+                    Substantivos, verbos e flexões gramaticais
+                  </h3>
+                  <p className="text-xs text-[var(--dalet-ink-muted)]">
+                    Estrutura morfossintática preparada para análise do grego koiné.
+                  </p>
+                </div>
+
+                <div
+                  role="group"
+                  aria-label="Filtrar gramática grega"
+                  className="inline-flex items-center gap-1 rounded-md bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-1 self-start"
+                >
+                  {(['Todos', 'Substantivo', 'Verbo', 'Flexão'] as const).map((cat) => {
+                    const active = greekGrammarFilter === cat;
+                    return (
+                      <button
+                        key={cat}
+                        type="button"
+                        onClick={() => setGreekGrammarFilter(cat)}
+                        aria-pressed={active}
+                        className={`px-3 py-1 rounded text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                          active
+                            ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                            : 'text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
+                        }`}
+                      >
+                        {cat}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] overflow-x-auto">
+                <table className="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr className="border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 text-xs text-[var(--dalet-ink-muted)]">
+                      <th className="py-3 px-4 font-semibold">Categoria</th>
+                      <th className="py-3 px-4 font-semibold">Tópico</th>
+                      <th className="py-3 px-4 font-semibold">Elementos</th>
+                      <th className="py-3 px-4 font-semibold">Notas estruturais</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--dalet-border)]">
+                    {filteredGreekGrammar.map((row) => (
+                      <tr
+                        key={row.id}
+                        onClick={() => setSelectedDetailId(row.id)}
+                        className="hover:bg-[var(--dalet-ivory)]/65 transition-colors cursor-pointer"
+                      >
+                        <td className="py-3 px-4 text-xs font-semibold text-[var(--dalet-gold-700)] whitespace-nowrap">
+                          {row.category}
+                        </td>
+                        <td className="py-3 px-4 font-medium text-[var(--dalet-olive-950)] whitespace-nowrap">
+                          {row.topic}
+                        </td>
+                        <td className="py-3 px-4 text-xs text-[var(--dalet-ink)] leading-relaxed">
+                          {row.paradigmElements}
+                        </td>
+                        <td className="py-3 px-4 text-xs text-[var(--dalet-ink-muted)] leading-relaxed">
+                          {row.structuralNotes}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          {/* 10. Exemplos de palavras bíblicas gregas (Demonstração) */}
+          {filteredWords.length > 0 && (
+            <section className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] overflow-hidden">
+              <div className="px-5 py-4 border-b border-[var(--dalet-border)]">
+                <h3 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
+                  Exemplos de palavras bíblicas (Demonstração)
+                </h3>
+                <p className="text-xs text-[var(--dalet-ink-muted)]">
+                  Amostras demonstrativas preparadas para integração com bases morfológicas confiáveis do Novo Testamento.
+                </p>
+              </div>
+              <div className="divide-y divide-[var(--dalet-border)]">
+                {filteredWords.map((w) => (
+                  <button
+                    key={w.id}
+                    type="button"
+                    onClick={() => setSelectedDetailId(w.id)}
+                    className="w-full px-5 py-3.5 flex items-center justify-between gap-4 text-left hover:bg-[var(--dalet-ivory)]/65 transition-colors cursor-pointer"
+                  >
+                    <div>
+                      <div className="flex items-baseline gap-2.5">
+                        <span lang="el" className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
+                          {w.word}
+                        </span>
+                        <span className="text-xs italic text-[var(--dalet-ink-muted)]">
+                          {w.transliteration}
+                        </span>
+                      </div>
+                      <p className="text-xs text-[var(--dalet-ink-muted)] mt-0.5">
+                        {w.demoGloss} · {w.demoReference}
+                      </p>
+                    </div>
+                    <DaletIcon name="chevron-right" size={15} className="text-[var(--dalet-ink-subtle)]" />
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
