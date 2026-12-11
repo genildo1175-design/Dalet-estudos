@@ -40,8 +40,19 @@ export const HEBREW_MAX_ID = 8674;
 export const GREEK_MAX_ID = 5624;
 
 /**
- * Amostras estruturais identificadas explicitamente como conteúdo demonstrativo,
- * sem atribuição de definições proprietárias ou não verificadas.
+ * FONTE PRIMÁRIA (desde dez/2026): base Strong real no Supabase
+ * (`strong_entries`, 14.197 verbetes) via RPCs `dalet_hebrew_lexicon_search`
+ * e `dalet_greek_lexicon_search` — ver `fetchStrongEntryFromSupabase` e
+ * `searchStrongEntriesFromSupabase` abaixo.
+ *
+ * As amostras abaixo são APENAS FALLBACK: usadas somente quando o Supabase
+ * NÃO está configurado (sem VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY)
+ * ou quando a RPC falha (rede/HTTP). Nunca são a fonte principal quando
+ * a base real está disponível. Ver AJUSTE-BASE-NOVA.md.
+ *
+ * Amostras estruturais identificadas explicitamente como conteúdo
+ * demonstrativo, sem atribuição de definições proprietárias ou não
+ * verificadas.
  */
 const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
   // Hebraico (H0001 - H8674)
@@ -414,9 +425,214 @@ export function parseStrongCode(
 }
 
 /**
+ * Acesso à base Strong REAL no Supabase (RPCs criadas em
+ * `supabase/migrations/002_strong_rpcs.sql`). Lê apenas as variáveis
+ * públicas VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY — nunca service_role.
+ * Lança erro em falha de rede/HTTP para que o chamador caia para o
+ * acervo demonstrativo (fallback) — um RPC que responde com 0 itens NÃO
+ * é erro: significa apenas que não há resultado para a busca.
+ */
+interface SupabaseEnvConfig {
+  url: string;
+  anonKey: string;
+}
+
+function readSupabaseConfig(): SupabaseEnvConfig | null {
+  const env = (import.meta as { env?: Record<string, string | undefined> }).env;
+  const url = env?.VITE_SUPABASE_URL?.trim();
+  const anonKey = env?.VITE_SUPABASE_ANON_KEY?.trim();
+  if (!url || !anonKey) return null;
+  return { url: url.replace(/\/+$/, ''), anonKey };
+}
+
+export function isSupabaseConfigured(): boolean {
+  return readSupabaseConfig() !== null;
+}
+
+interface RpcLexiconItem {
+  id: string;
+  hebrewWord?: string;
+  greekWord?: string;
+  transliteration?: string;
+  pronunciation?: string;
+  root?: {
+    consonants?: string;
+    transliteration?: string;
+    status?: string;
+    note?: string;
+    identifiable?: boolean;
+    rootForm?: string;
+  };
+  lexicalDefinitions?: string[];
+  partOfSpeech?: string;
+  derivedWords?: Array<{
+    hebrewWord?: string;
+    greekWord?: string;
+    transliteration?: string;
+    strongNumber?: string;
+    relationNote?: string;
+  }>;
+  strongNumbers?: string[];
+  lexicalSource?: {
+    sourceName?: string;
+    licenseType?: string;
+    verificationNote?: string;
+    isDemonstrativeSpecimen?: boolean;
+  };
+  lexicalSources?: Array<{ sourceName?: string; summaryNote?: string }>;
+}
+
+function mapRpcItemToEntry(item: RpcLexiconItem): StrongLexicalEntry {
+  const code = item.id.toUpperCase();
+  const area: StrongLexiconArea = code.startsWith('G') ? 'grego' : 'hebraico';
+  const originalWord = item.hebrewWord ?? item.greekWord ?? code;
+  const pronunciation = item.pronunciation?.trim()
+    ? item.pronunciation
+    : 'Pronúncia não informada';
+  const root = item.root;
+  const rootInfo =
+    root?.consonants?.trim()
+      ? `Raiz ${root.consonants}${root.transliteration ? ` (${root.transliteration})` : ''}`
+      : (root?.note ?? 'Raiz ainda não mapeada nesta base.');
+  // A RPC monta `derivedWords` a partir de root_code; o derivado cuja
+  // nota é de raiz/derivação carrega o código da raiz.
+  const rootDerived = item.derivedWords?.find((d) =>
+    (d.relationNote ?? '').startsWith('Raiz/derivação'),
+  );
+  const verificationNote =
+    item.lexicalSource?.verificationNote ??
+    item.lexicalSources?.[0]?.summaryNote ??
+    '';
+  const sourceName =
+    item.lexicalSource?.sourceName ??
+    item.lexicalSources?.[0]?.sourceName ??
+    'Strong — Open Scriptures (domínio público)';
+  const definition =
+    item.lexicalDefinitions?.[0] ?? 'Definição não disponível nesta edição.';
+  return {
+    code,
+    numericId: Number(code.slice(1)) || 0,
+    area,
+    originalWord,
+    scriptText: originalWord,
+    transliteration: item.transliteration ?? '',
+    pronunciation,
+    rootInfo,
+    rootCode: rootDerived?.strongNumber,
+    partOfSpeech: item.partOfSpeech ?? 'Não classificado',
+    definition,
+    occurrences: [],
+    derivedWords: (item.derivedWords ?? []).map((d) => ({
+      code: d.strongNumber ?? '',
+      originalWord: d.hebrewWord ?? d.greekWord ?? '',
+      transliteration: d.transliteration ?? '',
+      relationLabel: d.relationNote ?? '',
+    })),
+    isDemonstrativeSample: false,
+    // A definição vem em inglês (definition_pt é NULL até tradução
+    // revisada); o aviso da RPC é exibido na ficha, sem inventar tradução.
+    sourceNotice: verificationNote
+      ? `${verificationNote} Fonte: ${sourceName}.`
+      : `Fonte: ${sourceName}. Definição original em inglês (Strong); tradução para o português ainda não revisada.`,
+  };
+}
+
+async function callLexiconRpc(
+  area: StrongLexiconArea,
+  term: string,
+  mode: string,
+  limit: number,
+  offset: number,
+): Promise<{ items: RpcLexiconItem[]; totalCount: number }> {
+  const config = readSupabaseConfig();
+  if (!config) throw new Error('Supabase não configurado.');
+  const rpc =
+    area === 'hebraico'
+      ? 'dalet_hebrew_lexicon_search'
+      : 'dalet_greek_lexicon_search';
+  const res = await fetch(`${config.url}/rest/v1/rpc/${rpc}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: config.anonKey,
+      Authorization: `Bearer ${config.anonKey}`,
+    },
+    body: JSON.stringify({
+      p_term: term.trim(),
+      p_mode: mode,
+      p_pos: null,
+      p_limit: limit,
+      p_offset: offset,
+    }),
+  });
+  if (!res.ok) {
+    throw new Error(`RPC ${rpc} retornou HTTP ${res.status}.`);
+  }
+  const payload = (await res.json()) as {
+    items?: RpcLexiconItem[];
+    total_count?: number;
+  };
+  const items = Array.isArray(payload?.items) ? payload.items : [];
+  return {
+    items,
+    totalCount:
+      typeof payload?.total_count === 'number' ? payload.total_count : items.length,
+  };
+}
+
+/**
+ * Busca UM verbete na base Strong real, por código (ex.: 'H1254', 'G3056').
+ * Lança erro se o Supabase não estiver configurado ou a RPC falhar.
+ * Retorna null quando o código é válido mas não existe na base
+ * (ex.: números gregos nunca atribuídos por Strong, como G2717).
+ */
+export async function fetchStrongEntryFromSupabase(
+  code: string,
+): Promise<StrongLexicalEntry | null> {
+  const parsed = parseStrongCode(code);
+  if (!parsed) return null;
+  const { items } = await callLexiconRpc(parsed.area, parsed.code, 'strong', 1, 0);
+  const found = items.find((item) => item.id.toUpperCase() === parsed.code);
+  return found ? mapRpcItemToEntry(found) : null;
+}
+
+/**
+ * Pesquisa na base Strong real. O modo do Dicionário é traduzido para o
+ * modo da RPC: 'code' -> 'strong', 'original' -> 'hebrew'/'greek',
+ * 'portuguese' -> 'portuguese', 'all' -> 'all'. Lança erro se o Supabase
+ * não estiver configurado ou a RPC falhar (para o chamador usar o
+ * fallback demonstrativo); 0 resultados NÃO é erro.
+ */
+export async function searchStrongEntriesFromSupabase(
+  area: StrongLexiconArea,
+  query: string,
+  mode: StrongSearchMode,
+  pageSize = 20,
+): Promise<{ entries: StrongLexicalEntry[]; totalCount: number }> {
+  const rpcMode =
+    mode === 'code'
+      ? 'strong'
+      : mode === 'original'
+        ? area === 'hebraico'
+          ? 'hebrew'
+          : 'greek'
+        : mode;
+  const { items, totalCount } = await callLexiconRpc(
+    area,
+    query,
+    rpcMode,
+    pageSize,
+    0,
+  );
+  return { entries: items.map(mapRpcItemToEntry), totalCount };
+}
+
+/**
  * Retorna a entrada lexical demonstrativa se disponível, ou constrói a ficha estrutural
  * transparente para qualquer código válido dentro de H0001–H8674 ou G0001–G5624,
  * sem inventar definições sem fonte.
+ * FALLBACK APENAS: use `fetchStrongEntryFromSupabase` primeiro quando o
+ * Supabase estiver configurado; esta função só é fonte quando não há base.
  */
 export function resolveStrongEntry(code: string): StrongLexicalEntry | null {
   const parsed = parseStrongCode(code);
@@ -455,6 +671,9 @@ export function getDemonstrativeEntriesByArea(
 
 /**
  * Pesquisa nas amostras demonstrativas por código Strong, palavra original ou significado em português.
+ * FALLBACK APENAS: use `searchStrongEntriesFromSupabase` primeiro quando o
+ * Supabase estiver configurado; esta função só é fonte quando não há base
+ * ou quando a RPC falha.
  */
 export function searchStrongEntries(
   area: StrongLexiconArea,
