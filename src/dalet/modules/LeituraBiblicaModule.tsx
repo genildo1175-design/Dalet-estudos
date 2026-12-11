@@ -5,6 +5,14 @@ import {
   type VerseAnnotation,
 } from '../components/VerseStudyPanel';
 import {
+  WordStudySheet,
+  type WordStudyContext,
+} from '../components/WordStudySheet';
+import {
+  fetchVerseStrongOccurrences,
+  type VerseStrongOccurrence,
+} from '../services/wordStudyService';
+import {
   BIBLICAL_BOOKS,
   VERSE_HIGHLIGHT_OPTIONS,
   type BiblicalBook,
@@ -116,6 +124,16 @@ export default function LeituraBiblicaModule({
   const [shareNotice, setShareNotice] = useState<string | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [selectedTerm, setSelectedTerm] = useState<string>('');
+  // Estudo da palavra clicada (bottom sheet de baixo para cima).
+  const [wordStudy, setWordStudy] = useState<
+    (WordStudyContext & { initialStrongCode?: string | null }) | null
+  >(null);
+  // Ocorrências dos Strong do versículo selecionado (painel de estudo).
+  const [verseOccurrences, setVerseOccurrences] = useState<
+    VerseStrongOccurrence[] | undefined
+  >(undefined);
+  const [verseOccurrencesLoading, setVerseOccurrencesLoading] =
+    useState<boolean>(false);
 
   const hasSeededInitialHistoryRef = useRef(false);
 
@@ -406,6 +424,77 @@ export default function LeituraBiblicaModule({
       return normalized;
     }
     return '';
+  };
+
+  // Quando o painel de estudo abre, carrega as ocorrências dos Strong
+  // do versículo em toda a Bíblia (contagem de strong_entries + amostras
+  // da concordância). É o "assunto do versículo" pedido por Genildo:
+  // cada palavra com Strong do versículo, com seu total na Bíblia.
+  useEffect(() => {
+    if (!studyPanelOpen || !selectedVerse) {
+      setVerseOccurrences(undefined);
+      return;
+    }
+    let active = true;
+    setVerseOccurrencesLoading(true);
+    fetchVerseStrongOccurrences(currentBook.id, currentChapter, selectedVerse.number)
+      .then(({ occurrences }) => {
+        if (active) setVerseOccurrences(occurrences);
+      })
+      .catch(() => {
+        if (active) setVerseOccurrences([]);
+      })
+      .finally(() => {
+        if (active) setVerseOccurrencesLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [studyPanelOpen, selectedVerse, currentBook.id, currentChapter]);
+
+  /**
+   * Clicar no NÚMERO do versículo: abre o painel de estudo do versículo
+   * (sempre abre — não alterna como o toque no texto, para o número
+   * nunca "desselecionar" e parecer morto).
+   */
+  const handleVerseNumberClick = (verseNumber: number) => {
+    setSelectedVerseNumber(verseNumber);
+    setSelectedTerm('');
+    setStudyPanelOpen(true);
+    const posRes = persistReaderPosition({
+      bookId: currentBook.id,
+      chapter: currentChapter,
+      translationId: selectedEditionId,
+      selectedVerseNumber: verseNumber,
+      fontSizePx,
+    });
+    reportWriteResult(posRes.result);
+  };
+
+  /**
+   * Clicar numa PALAVRA do versículo: abre o bottom sheet de estudo da
+   * palavra (ocorrências na Bíblia, Strong no original, estudos
+   * relacionados). Seleção de texto (toque longo) não abre o sheet.
+   */
+  const openWordStudy = (
+    rawWord: string,
+    verseNumber: number,
+    verseText: string,
+    initialStrongCode?: string,
+  ) => {
+    const selection = window.getSelection();
+    if (selection && !selection.isCollapsed) return;
+    setSelectedVerseNumber(verseNumber);
+    setWordStudy({
+      word: rawWord,
+      bookId: currentBook.id,
+      bookName: currentBook.name,
+      chapter: currentChapter,
+      verse: verseNumber,
+      verseText,
+      translationLabel: currentEdition.shortLabel,
+      initialStrongCode: initialStrongCode ?? null,
+    });
   };
 
   const handleSelectVerse = (verseNumber: number) => {
@@ -1149,10 +1238,55 @@ export default function LeituraBiblicaModule({
                         className={`font-serif ${verseDensityClasses.line} text-[var(--dalet-ink)]`}
                         style={{ fontSize: `${fontSizePx}px` }}
                       >
-                        <sup className="mr-1.5 font-dalet-mono text-[0.64em] font-medium text-[var(--dalet-gold-700)]/85 align-super select-none">
+                        {/*
+                          Número do versículo clicável: abre o painel de
+                          estudo com as ocorrências dos assuntos do
+                          versículo em toda a Bíblia.
+                        */}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleVerseNumberClick(verse.number);
+                          }}
+                          aria-label={`Estudar o versículo ${verse.number} — ocorrências em toda a Bíblia`}
+                          title="Ver ocorrências deste versículo em toda a Bíblia"
+                          className="mr-1.5 font-dalet-mono text-[0.64em] font-medium text-[var(--dalet-gold-700)]/85 align-super select-none cursor-pointer rounded px-0.5 hover:bg-[var(--dalet-gold-100)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+                        >
                           {verse.number}
-                        </sup>
-                        <span className="select-text">{verse.text}</span>
+                        </button>
+                        {/*
+                          Palavras clicáveis: cada palavra do versículo
+                          abre o sheet de estudo da palavra (ocorrências
+                          na Bíblia, Strong no original, estudos
+                          relacionados). Espaços e pontuação ficam fora
+                          dos botões para não quebrar a seleção de texto.
+                        */}
+                        <span className="select-text">
+                          {verse.text.split(/(\s+)/).map((part, idx) => {
+                            if (/^\s+$/.test(part)) return <span key={idx}>{part}</span>;
+                            const clean = part.replace(
+                              /^[^A-Za-zÀ-ÖØ-öø-ÿ]+|[^A-Za-zÀ-ÖØ-öø-ÿ]+$/g,
+                              '',
+                            );
+                            if (!clean) return <span key={idx}>{part}</span>;
+                            return (
+                              <button
+                                key={idx}
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  openWordStudy(clean, verse.number, verse.text);
+                                }}
+                                aria-label={`Estudar a palavra ${clean}`}
+                                title={`Estudar “${clean}” — ocorrências em toda a Bíblia`}
+                                className="cursor-pointer rounded-sm hover:bg-[var(--dalet-gold-100)] hover:text-[var(--dalet-olive-950)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+                              >
+                                {part}
+                              </button>
+                            );
+                          })}
+                        </span>
                         {showInlineMarkers && (isFav || note) && (
                           <span className="ml-2 inline-flex items-center gap-1 align-middle text-[var(--dalet-gold-700)] select-none">
                             {isFav && (
@@ -1323,6 +1457,13 @@ export default function LeituraBiblicaModule({
           onNavigateModule={onNavigateModule}
           onOpenStudyTool={handleOpenStudyTool}
           onOpenBookSelector={openBookSelector}
+          verseOccurrences={verseOccurrences}
+          verseOccurrencesLoading={verseOccurrencesLoading}
+          onOpenStrongStudy={(code) => {
+            if (!selectedVerse) return;
+            setStudyPanelOpen(false);
+            openWordStudy(code, selectedVerse.number, selectedVerse.text, code);
+          }}
           selectedTerm={selectedTerm}
           onChangeSelectedTerm={setSelectedTerm}
           favoriteReferences={favoriteList}
@@ -1449,6 +1590,46 @@ export default function LeituraBiblicaModule({
             </div>
           )}
         </div>
+      </DaletBottomSheet>
+
+      {/* Bottom Sheet de estudo da palavra clicada no versículo */}
+      <DaletBottomSheet
+        isOpen={wordStudy !== null}
+        onClose={() => setWordStudy(null)}
+        size="lg"
+        layer="top"
+        subtitle={
+          wordStudy
+            ? `${wordStudy.bookName} ${wordStudy.chapter}:${wordStudy.verse} · ${wordStudy.translationLabel}`
+            : undefined
+        }
+        title={
+          wordStudy?.initialStrongCode
+            ? `Estudo Strong ${wordStudy.initialStrongCode.toUpperCase()}`
+            : wordStudy
+              ? `“${wordStudy.word}” na Bíblia`
+              : 'Estudo da palavra'
+        }
+        ariaLabel="Estudo da palavra clicada"
+        contentClassName="p-4 sm:p-5"
+      >
+        {wordStudy && (
+          <WordStudySheet
+            context={wordStudy}
+            initialStrongCode={wordStudy.initialStrongCode ?? null}
+            onJumpToReference={(bookId, chapterNum, verseNum) => {
+              const targetBook = BIBLICAL_BOOKS.find((b) => b.id === bookId);
+              if (targetBook) {
+                setWordStudy(null);
+                handleSelectLocation(targetBook, chapterNum, verseNum);
+              }
+            }}
+            onOpenDictionary={(moduleId, term) => {
+              setWordStudy(null);
+              handleOpenStudyTool(moduleId, term);
+            }}
+          />
+        )}
       </DaletBottomSheet>
 
       {/* Bottom Sheet de seleção dos 66 livros, capítulos e versículos */}
