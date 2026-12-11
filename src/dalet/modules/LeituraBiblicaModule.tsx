@@ -44,6 +44,17 @@ function makeVerseKey(bookId: string, chapter: number, verse: number): string {
   return `${bookId}:${chapter}:${verse}`;
 }
 
+/**
+ * Texto compartilhado de um versículo: o texto do versículo seguido da
+ * referência. Antes o compartilhamento copiava só a referência
+ * ("Gênesis 1:1 (ARC) — DALET ESTUDOS"), sem o texto do versículo, e nunca
+ * abria o compartilhamento nativo do celular — parecia não funcionar.
+ */
+export function buildVerseShareText(reference: string, verseText: string): string {
+  const text = verseText.trim();
+  return text ? `"${text}"\n${reference}` : reference;
+}
+
 export default function LeituraBiblicaModule({
   selectedTool,
   onSelectTool,
@@ -102,6 +113,7 @@ export default function LeituraBiblicaModule({
     loadReaderHistory(),
   );
   const [storageNotice, setStorageNotice] = useState<string | null>(null);
+  const [shareNotice, setShareNotice] = useState<string | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [selectedTerm, setSelectedTerm] = useState<string>('');
 
@@ -408,6 +420,15 @@ export default function LeituraBiblicaModule({
     setSelectedVerseNumber(nextSelected);
     setSelectedTerm(hasTextSelection ? capturedTerm : '');
 
+    // Toque simples num versículo abre o painel "Estudo do Versículo"
+    // (Marcação, compartilhar, favoritos, anotação). Antes o toque só
+    // marcava o versículo e mostrava uma micro-barra discreta — no celular
+    // parecia que nada acontecia. Seleção de texto (toque longo) não abre
+    // o painel, para não atrapalhar quem está copiando o texto.
+    if (nextSelected !== null && !hasTextSelection) {
+      setStudyPanelOpen(true);
+    }
+
     const posRes = persistReaderPosition({
       bookId: currentBook.id,
       chapter: currentChapter,
@@ -548,21 +569,53 @@ export default function LeituraBiblicaModule({
   };
 
   const handleShare = async (verseToShare?: number) => {
+    const verse = verseToShare
+      ? verses.find((v) => v.number === verseToShare)
+      : undefined;
     const refText = verseToShare
       ? `${currentBook.name} ${currentChapter}:${verseToShare} (${currentEdition.name}) — DALET ESTUDOS`
       : `${currentBook.name} ${currentChapter} (${currentEdition.name}) — DALET ESTUDOS`;
+    const fullText = verse ? buildVerseShareText(refText, verse.text) : refText;
     const copyId = verseToShare ? `verse-${verseToShare}` : 'chapter';
+    const showShareNotice = (message: string) => {
+      setShareNotice(message);
+      window.setTimeout(() => setShareNotice(null), 2600);
+    };
 
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(refText);
+    // 1) Compartilhamento nativo do celular (WhatsApp, etc.), quando disponível.
+    if (typeof navigator !== 'undefined' && 'share' in navigator) {
+      try {
+        await navigator.share({ title: 'DALET ESTUDOS', text: fullText });
+        setCopiedKey(copyId);
+        window.setTimeout(() => setCopiedKey(null), 1800);
+        showShareNotice(
+          verseToShare ? 'Versículo compartilhado.' : 'Capítulo compartilhado.',
+        );
+        return;
+      } catch (err) {
+        // Usuário cancelou o painel de compartilhar: não é erro, não faz nada.
+        if (err instanceof DOMException && err.name === 'AbortError') return;
+        // Sem suporte ou falha: cai para o copiar abaixo.
       }
-    } catch {
-      // Fallback silencioso em ambientes sem permissão de área de transferência
     }
 
-    setCopiedKey(copyId);
-    window.setTimeout(() => setCopiedKey(null), 1800);
+    // 2) Fallback: copia o texto completo do versículo + referência.
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(fullText);
+        setCopiedKey(copyId);
+        window.setTimeout(() => setCopiedKey(null), 1800);
+        showShareNotice(
+          verseToShare
+            ? 'Versículo copiado — cole onde quiser.'
+            : 'Referência copiada — cole onde quiser.',
+        );
+      } else {
+        showShareNotice('Não foi possível compartilhar neste aparelho.');
+      }
+    } catch {
+      showShareNotice('Não foi possível compartilhar neste aparelho.');
+    }
   };
 
   const updateFontSize = (nextSize: number) => {
@@ -576,6 +629,17 @@ export default function LeituraBiblicaModule({
       fontSizePx: clamped,
     });
     reportWriteResult(posRes.result);
+  };
+
+  // Abrir o seletor de livros fecha qualquer outro painel do Leitor
+  // (estudo, pesquisa, tipografia, configurações): só um painel por vez,
+  // e o seletor — camada máxima, por portal — fica por cima de tudo.
+  const openBookSelector = () => {
+    setTypographyOpen(false);
+    setSettingsOpen(false);
+    setStudyPanelOpen(false);
+    setChapterSearchOpen(false);
+    setBookSelectorOpen(true);
   };
 
   const openPanelTab = (
@@ -636,13 +700,7 @@ export default function LeituraBiblicaModule({
           <div className="flex flex-wrap items-center gap-1.5 min-w-0">
             <button
               type="button"
-              onClick={() => {
-                setTypographyOpen(false);
-                setSettingsOpen(false);
-                setStudyPanelOpen(false);
-                setChapterSearchOpen(false);
-                setBookSelectorOpen(true);
-              }}
+              onClick={openBookSelector}
               aria-label="Selecionar livro e capítulo"
               className="min-h-[38px] inline-flex items-center gap-1.5 rounded-md bg-[var(--dalet-olive-900)] px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium text-[var(--dalet-ivory)] hover:bg-[var(--dalet-olive-800)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
             >
@@ -991,6 +1049,15 @@ export default function LeituraBiblicaModule({
         </div>
       )}
 
+      {shareNotice && (
+        <div
+          role="status"
+          className="rounded-md bg-[#F1F5EE] dark:bg-[#1A2A25] border border-[#B9C9AE] dark:border-[#3D5A45] px-3.5 py-2 text-xs text-[var(--dalet-olive-900)] dark:text-[#CFE3C8]"
+        >
+          {shareNotice}
+        </div>
+      )}
+
       {/* Área principal sempre centrada no texto bíblico */}
       <div className="grid grid-cols-1 items-start">
         {/* Folha editorial do texto bíblico */}
@@ -1048,8 +1115,17 @@ export default function LeituraBiblicaModule({
                     className={`rounded-md transition-colors duration-150 ${verseDensityClasses.row} ${
                       highlightOption?.surfaceClass || ''
                     } ${
+                      // O fundo marfim do versículo selecionado cobria a cor
+                      // do destaque: a cor escolhida sumia justo enquanto o
+                      // versículo estava selecionado. Selecionado agora só
+                      // ganha o anel dourado; o fundo marfim só aparece
+                      // quando não há destaque.
                       isSelected
-                        ? 'ring-1 ring-[var(--dalet-gold-600)] bg-[var(--dalet-ivory)]/70'
+                        ? `ring-1 ring-[var(--dalet-gold-600)] ${
+                            highlightTone === 'none'
+                              ? 'bg-[var(--dalet-ivory)]/70'
+                              : ''
+                          }`
                         : 'hover:bg-[var(--dalet-ivory)]/40'
                     }`}
                   >
@@ -1130,7 +1206,7 @@ export default function LeituraBiblicaModule({
                                 aria-pressed={active}
                                 aria-label={opt.label}
                                 title={opt.label}
-                                className={`h-5 w-5 rounded-full border transition-transform cursor-pointer ${opt.swatchClass} ${
+                                className={`h-7 w-7 rounded-full border transition-transform cursor-pointer ${opt.swatchClass} ${
                                   active
                                     ? 'ring-2 ring-[var(--dalet-olive-900)] scale-110'
                                     : 'hover:scale-110'
@@ -1153,7 +1229,7 @@ export default function LeituraBiblicaModule({
                             type="button"
                             onClick={() => handleShare(verse.number)}
                             aria-label="Compartilhar versículo"
-                            title="Copiar versículo"
+                            title="Compartilhar versículo"
                             className="inline-flex h-8 w-8 items-center justify-center rounded text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-surface)] cursor-pointer"
                           >
                             <DaletIcon
@@ -1246,6 +1322,7 @@ export default function LeituraBiblicaModule({
           }
           onNavigateModule={onNavigateModule}
           onOpenStudyTool={handleOpenStudyTool}
+          onOpenBookSelector={openBookSelector}
           selectedTerm={selectedTerm}
           onChangeSelectedTerm={setSelectedTerm}
           favoriteReferences={favoriteList}

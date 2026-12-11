@@ -136,6 +136,9 @@ export function ReaderBookSelector({
       isOpen={isOpen}
       onClose={onClose}
       size="xl"
+      // Camada máxima: o seletor tem que ficar POR CIMA de qualquer outro
+      // painel aberto (Estudo do Versículo, pesquisa, menu lateral).
+      layer="top"
       subtitle={`Cânon bíblico · 66 livros (${translationId})`}
       title="Selecionar livro e capítulo"
       ariaLabel="Selecionar livro, capítulo e versículo"
@@ -183,7 +186,7 @@ export function ReaderBookSelector({
         {/* Two-column body: Books list + Chapters & Verses grid */}
         <div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-[1.1fr_1fr] divide-y md:divide-y-0 md:divide-x divide-[var(--dalet-border)] md:overflow-hidden">
           {/* Books column */}
-          <div className="max-h-[34dvh] md:max-h-none overflow-y-auto overscroll-contain p-4 space-y-2">
+          <div className="max-h-[40dvh] md:max-h-none overflow-y-auto overscroll-contain p-4 space-y-2">
             {filteredBooks.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                 {filteredBooks.map((book) => {
@@ -197,6 +200,17 @@ export function ReaderBookSelector({
                         setDraftChapter(
                           book.id === selectedBook.id ? selectedChapter : 1,
                         );
+                        // No celular a grade de capítulos fica abaixo da
+                        // lista de livros: ao tocar no livro, rola o painel
+                        // até os capítulos, para o fluxo livro → capítulo
+                        // → versículo não exigir procurar a grade na tela.
+                        if (window.innerWidth < 768) {
+                          window.setTimeout(() => {
+                            document
+                              .getElementById('dalet-book-selector-chapters')
+                              ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                          }, 60);
+                        }
                       }}
                       aria-pressed={isActive}
                       className={`w-full min-h-[40px] flex items-center justify-between gap-2 rounded-md px-3 py-2 text-left text-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
@@ -231,7 +245,10 @@ export function ReaderBookSelector({
           </div>
 
           {/* Chapters & quick verse jump column */}
-          <div className="md:overflow-y-auto overscroll-contain p-5 space-y-6 bg-[var(--dalet-surface-subtle)]">
+          <div
+            id="dalet-book-selector-chapters"
+            className="md:overflow-y-auto overscroll-contain p-5 space-y-6 bg-[var(--dalet-surface-subtle)]"
+          >
             <div className="space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>

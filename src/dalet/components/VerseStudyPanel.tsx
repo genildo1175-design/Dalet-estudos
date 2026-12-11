@@ -66,6 +66,8 @@ interface VerseStudyPanelProps {
   onClearHistory?: () => void;
   onClearSelectedVerse: () => void;
   onClosePanel?: () => void;
+  /** Abre o seletor de livros (66 livros → capítulo → versículo). */
+  onOpenBookSelector?: () => void;
   tabRequest?: {
     tab: 'contexto' | 'salvos' | 'historico';
     focusNote?: boolean;
@@ -105,6 +107,7 @@ export function VerseStudyPanel({
   onClearHistory,
   onClearSelectedVerse,
   onClosePanel,
+  onOpenBookSelector,
   tabRequest,
 }: VerseStudyPanelProps) {
   const [activeTab, setActiveTab] = useState<StudyPanelTab>('contexto');
@@ -316,6 +319,25 @@ export function VerseStudyPanel({
         )}
       </div>
 
+      {/* Trocar de livro sem sair do estudo: o botão do cabeçalho do Leitor
+          fica atrás do scrim enquanto este painel está aberto, então o
+          seletor de livros (66 livros → capítulo → versículo) também abre
+          daqui, por cima de tudo. */}
+      {onOpenBookSelector && (
+        <div className="border-b border-[var(--dalet-border)] px-3.5 py-2 bg-[var(--dalet-surface)]">
+          <button
+            type="button"
+            onClick={onOpenBookSelector}
+            className="w-full min-h-[40px] inline-flex items-center justify-center gap-2 rounded-md bg-[var(--dalet-olive-900)] px-3 py-2 text-xs font-medium text-[var(--dalet-ivory)] hover:bg-[var(--dalet-olive-800)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+          >
+            <DaletIcon name="book" size={15} className="text-[var(--dalet-gold-300)]" />
+            <span>
+              Trocar livro · {book.name} {chapter} — ver os 66 livros
+            </span>
+          </button>
+        </div>
+      )}
+
       {activeTab === 'contexto' ? (
         <div className="p-3.5 space-y-4">
           {selectedVerse ? (
@@ -364,7 +386,7 @@ export function VerseStudyPanel({
                     <button
                       type="button"
                       onClick={onShareVerse}
-                      aria-label={copiedFeedback ? 'Referência copiada' : 'Compartilhar versículo'}
+                      aria-label={copiedFeedback ? 'Versículo copiado' : 'Compartilhar versículo'}
                       title={copiedFeedback ? 'Copiado' : 'Compartilhar'}
                       className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-[var(--dalet-ivory)] border border-[var(--dalet-border)] text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer"
                     >
@@ -400,7 +422,7 @@ export function VerseStudyPanel({
                         aria-pressed={active}
                         aria-label={opt.label}
                         title={opt.label}
-                        className={`h-6 w-6 rounded-full border flex items-center justify-center transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${opt.swatchClass} ${
+                        className={`h-7 w-7 rounded-full border flex items-center justify-center transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${opt.swatchClass} ${
                           active ? 'ring-2 ring-[var(--dalet-olive-900)] scale-110' : 'hover:scale-105'
                         }`}
                       >

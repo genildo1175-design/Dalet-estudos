@@ -5,9 +5,19 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react';
+import { createPortal } from 'react-dom';
 import { DaletIcon } from './DaletIcons';
 
 export type DaletBottomSheetSize = 'sm' | 'md' | 'lg' | 'xl';
+
+/**
+ * Camada de empilhamento do sheet. 'sheet' é o padrão (z-50, acima do
+ * conteúdo e dos painéis laterais do shell). 'top' (z-80) é para o
+ * seletor de livros do Leitor: ele tem que ficar POR CIMA de qualquer
+ * outro painel aberto (Estudo do Versículo, pesquisa, menu), nunca
+ * escondido atrás de outra tela.
+ */
+export type DaletBottomSheetLayer = 'sheet' | 'top';
 
 export interface DaletBottomSheetProps {
   isOpen: boolean;
@@ -20,6 +30,7 @@ export interface DaletBottomSheetProps {
   headerExtra?: ReactNode;
   footer?: ReactNode;
   contentClassName?: string;
+  layer?: DaletBottomSheetLayer;
   children: ReactNode;
 }
 
@@ -47,6 +58,7 @@ export function DaletBottomSheet({
   headerExtra,
   footer,
   contentClassName = 'p-4 sm:p-5',
+  layer = 'sheet',
   children,
 }: DaletBottomSheetProps) {
   const [expanded, setExpanded] = useState(defaultExpanded);
@@ -142,10 +154,20 @@ export function DaletBottomSheet({
     ? 'h-[94dvh] max-h-[94dvh]'
     : 'max-h-[84dvh] sm:max-h-[82dvh]';
 
-  return (
+  // O sheet é renderizado por portal direto no <body>: antes ele nascia
+  // dentro da área rolável do módulo (main#dalet-workspace, com
+  // overflow-y-auto / overflow-x-hidden), então o `fixed inset-0`
+  // dependia de nenhum ancestral criar contexto de empilhamento — no
+  // celular o painel podia nascer preso/atrás de outra tela. No portal,
+  // o `fixed` é sempre relativo à janela e o z-index vale de verdade.
+  // `layer="top"` (z-80) fica acima de qualquer outro sheet (z-50),
+  // do painel contextual (z-40) e do menu lateral (z-40).
+  const layerClass = layer === 'top' ? 'z-[80]' : 'z-50';
+
+  return createPortal(
     <div
       data-dalet-bottom-sheet="true"
-      className="fixed inset-0 z-50 flex items-end justify-center overflow-x-hidden sm:px-4"
+      className={`fixed inset-0 ${layerClass} flex items-end justify-center overflow-x-hidden sm:px-4`}
       role="dialog"
       aria-modal="true"
       aria-label={ariaLabel ?? title ?? 'Painel contextual'}
@@ -238,6 +260,7 @@ export function DaletBottomSheet({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
