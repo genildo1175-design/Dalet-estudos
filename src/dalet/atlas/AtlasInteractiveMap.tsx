@@ -226,12 +226,12 @@ export function AtlasInteractiveMap({
   const graticuleLongitudes = [15, 20, 25, 30, 35, 40, 45];
 
   return (
-    <div className="bg-white border border-[#E6E4DC] rounded-xl shadow-[0_12px_36px_-18px_rgba(44,59,36,0.16)] overflow-hidden">
+    <div className="bg-white dark:bg-[#1D2320] border border-[#E6E4DC] dark:border-[#323B36] rounded-xl shadow-[0_12px_36px_-18px_rgba(44,59,36,0.16)] overflow-hidden">
       {/* Barra superior: camadas & enquadramentos regionais */}
-      <div className="px-4 py-3 border-b border-[#E6E4DC] bg-[#FAFAF7] flex flex-wrap items-center justify-between gap-3">
+      <div className="px-4 py-3 border-b border-[#E6E4DC] dark:border-[#323B36] bg-[#FAFAF7] dark:bg-[#242B27] flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.16em] text-[#5C6458] mr-1">
-            <Layers className="w-3.5 h-3.5 text-[#A6843E]" />
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.16em] text-[#5C6458] dark:text-[#A4ADA6] mr-1">
+            <Layers className="w-3.5 h-3.5 text-[#A6843E] dark:text-[#DFB85C]" />
             Camadas
           </span>
           {LAYER_LABELS.map((layer) => {
@@ -243,8 +243,8 @@ export function AtlasInteractiveMap({
                 onClick={() => onToggleLayer(layer.id)}
                 className={`px-2.5 py-1 text-xs font-medium rounded-md border transition-colors ${
                   active
-                    ? 'bg-[#2C3B24] text-[#F5F5F0] border-[#2C3B24]'
-                    : 'bg-white text-[#5C6458] border-[#E0DDD3] hover:border-[#2C3B24]/40'
+                    ? 'bg-[#2C3B24] dark:bg-[#6BC2B2] text-[#F5F5F0] dark:text-[#131715] border-[#2C3B24] dark:border-[#6BC2B2]'
+                    : 'bg-white dark:bg-[#1D2320] text-[#5C6458] dark:text-[#B5BDB6] border-[#E0DDD3] dark:border-[#3B453F] hover:border-[#2C3B24]/40 dark:hover:border-[#6BC2B2]/60'
                 }`}
               >
                 {layer.label}
@@ -259,7 +259,7 @@ export function AtlasInteractiveMap({
               key={preset.id}
               type="button"
               onClick={() => handleApplyPreset(preset)}
-              className="px-2.5 py-1 text-[11px] font-medium rounded-md border border-[#E0DDD3] bg-white text-[#2C3B24] hover:border-[#A6843E] hover:bg-[#F5F5F0] transition-colors"
+              className="px-2.5 py-1 text-[11px] font-medium rounded-md border border-[#E0DDD3] dark:border-[#3B453F] bg-white dark:bg-[#1D2320] text-[#2C3B24] dark:text-[#82D0C2] hover:border-[#A6843E] dark:hover:border-[#DFB85C] hover:bg-[#F5F5F0] dark:hover:bg-[#2A322E] transition-colors"
             >
               {preset.label}
             </button>
@@ -268,7 +268,7 @@ export function AtlasInteractiveMap({
       </div>
 
       {/* Área do mapa cartográfico */}
-      <div className="relative bg-[#DCE6EA] select-none">
+      <div className="relative bg-[#DCE6EA] dark:bg-[#182228] select-none">
         <svg
           ref={svgRef}
           viewBox={`${viewBox.vx} ${viewBox.vy} ${viewBox.vw} ${viewBox.vh}`}
@@ -287,12 +287,24 @@ export function AtlasInteractiveMap({
               height={16 * s}
               patternUnits="userSpaceOnUse"
             >
-              <circle cx={4 * s} cy={4 * s} r={0.6 * s} fill="#9DB4BE" opacity="0.35" />
+              <circle
+                cx={4 * s}
+                cy={4 * s}
+                r={0.6 * s}
+                className="fill-[#9DB4BE] dark:fill-[#314550]"
+                opacity="0.35"
+              />
             </pattern>
           </defs>
 
           {/* Fundo marítimo */}
-          <rect x={-200} y={-200} width={SVG_WIDTH + 400} height={SVG_HEIGHT + 400} fill="#DCE6EA" />
+          <rect
+            x={-200}
+            y={-200}
+            width={SVG_WIDTH + 400}
+            height={SVG_HEIGHT + 400}
+            className="fill-[#DCE6EA] dark:fill-[#182228]"
+          />
           <rect
             x={-200}
             y={-200}
@@ -307,8 +319,7 @@ export function AtlasInteractiveMap({
               <polygon
                 key={`land-${idx}`}
                 points={coordsToSvgPoints(polygon)}
-                fill="#F3EFE4"
-                stroke="#C5BEAA"
+                className="fill-[#F3EFE4] stroke-[#C5BEAA] dark:fill-[#262C26] dark:stroke-[#485449]"
                 strokeWidth={1.1 * s}
                 strokeLinejoin="round"
               />
@@ -316,7 +327,7 @@ export function AtlasInteractiveMap({
           </g>
 
           {/* Grade de coordenadas cartográficas (graticule) */}
-          <g pointerEvents="none" opacity={0.35}>
+          <g pointerEvents="none" opacity={0.4}>
             {graticuleLatitudes.map((lat) => {
               const { y } = projectLatLon(lat, LON_MIN);
               return (
@@ -326,7 +337,7 @@ export function AtlasInteractiveMap({
                     y1={y}
                     x2={SVG_WIDTH}
                     y2={y}
-                    stroke="#8C999E"
+                    className="stroke-[#8C999E] dark:stroke-[#546770]"
                     strokeWidth={0.6 * s}
                     strokeDasharray={`${3 * s} ${4 * s}`}
                   />
@@ -335,7 +346,7 @@ export function AtlasInteractiveMap({
                     y={y - 3 * s}
                     fontSize={9 * s}
                     fontFamily="JetBrains Mono, monospace"
-                    fill="#5C6458"
+                    className="fill-[#5C6458] dark:fill-[#93A3A8]"
                   >
                     {lat}°N
                   </text>
@@ -351,7 +362,7 @@ export function AtlasInteractiveMap({
                     y1={0}
                     x2={x}
                     y2={SVG_HEIGHT}
-                    stroke="#8C999E"
+                    className="stroke-[#8C999E] dark:stroke-[#546770]"
                     strokeWidth={0.6 * s}
                     strokeDasharray={`${3 * s} ${4 * s}`}
                   />
@@ -360,7 +371,7 @@ export function AtlasInteractiveMap({
                     y={viewBox.vy + 14 * s}
                     fontSize={9 * s}
                     fontFamily="JetBrains Mono, monospace"
-                    fill="#5C6458"
+                    className="fill-[#5C6458] dark:fill-[#93A3A8]"
                   >
                     {lon}°E
                   </text>
@@ -401,7 +412,10 @@ export function AtlasInteractiveMap({
                       fontFamily="Cormorant Garamond, Georgia, serif"
                       letterSpacing={`${0.8 * s}px`}
                       fill={territory.strokeColor}
-                      opacity={0.9}
+                      strokeWidth={2 * s}
+                      paintOrder="stroke"
+                      className="stroke-transparent dark:stroke-[#1B211C] dark:fill-[#EAE4D2]"
+                      opacity={0.92}
                     >
                       {territory.name.toUpperCase()}
                     </text>
@@ -431,8 +445,11 @@ export function AtlasInteractiveMap({
                     >
                       <polygon
                         points={coordsToSvgPoints(feature.coords)}
-                        fill={isSelected ? '#779EB2' : '#96B8C9'}
-                        stroke={isSelected ? '#2C3B24' : '#4E7587'}
+                        className={
+                          isSelected
+                            ? 'fill-[#779EB2] stroke-[#2C3B24] dark:fill-[#497B92] dark:stroke-[#6BC2B2]'
+                            : 'fill-[#96B8C9] stroke-[#4E7587] dark:fill-[#2D5062] dark:stroke-[#628EA4]'
+                        }
                         strokeWidth={(isSelected ? 1.8 : 1.1) * s}
                       />
                       <text
@@ -441,7 +458,7 @@ export function AtlasInteractiveMap({
                         fontSize={8.5 * s}
                         fontStyle="italic"
                         fontFamily="Plus Jakarta Sans, sans-serif"
-                        fill="#2E4C59"
+                        className="fill-[#2E4C59] dark:fill-[#9ED0E3]"
                       >
                         {feature.name}
                       </text>
@@ -461,7 +478,11 @@ export function AtlasInteractiveMap({
                     <polyline
                       points={coordsToSvgPoints(feature.coords)}
                       fill="none"
-                      stroke={isSelected ? '#2C3B24' : '#58869B'}
+                      className={
+                        isSelected
+                          ? 'stroke-[#2C3B24] dark:stroke-[#6BC2B2]'
+                          : 'stroke-[#58869B] dark:stroke-[#4F839B]'
+                      }
                       strokeWidth={(isSelected ? 3.2 : 2) * s}
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -472,7 +493,7 @@ export function AtlasInteractiveMap({
                       fontSize={8.5 * s}
                       fontStyle="italic"
                       fontFamily="Plus Jakarta Sans, sans-serif"
-                      fill="#355563"
+                      className="fill-[#355563] dark:fill-[#9ED0E3]"
                     >
                       {feature.name}
                     </text>
@@ -483,7 +504,7 @@ export function AtlasInteractiveMap({
           )}
 
           {/* Rótulos geográficos de referência marítima */}
-          <g pointerEvents="none" opacity={0.55}>
+          <g pointerEvents="none" opacity={0.65}>
             <text
               x={projectLatLon(33.8, 22.0).x}
               y={projectLatLon(33.8, 22.0).y}
@@ -491,7 +512,7 @@ export function AtlasInteractiveMap({
               fontFamily="Cormorant Garamond, Georgia, serif"
               fontStyle="italic"
               letterSpacing={`${2 * s}px`}
-              fill="#46626E"
+              className="fill-[#46626E] dark:fill-[#8CB3C4]"
             >
               MAR MEDITERRÂNEO (MAR GRANDE)
             </text>
@@ -501,7 +522,7 @@ export function AtlasInteractiveMap({
               fontSize={9 * s}
               fontFamily="Cormorant Garamond, Georgia, serif"
               fontStyle="italic"
-              fill="#46626E"
+              className="fill-[#46626E] dark:fill-[#8CB3C4]"
             >
               Mar Vermelho
             </text>
@@ -549,7 +570,7 @@ export function AtlasInteractiveMap({
                       cx={pos.x}
                       cy={pos.y}
                       r={7 * s}
-                      fill="#FFFFFF"
+                      className="fill-[#FFFFFF] dark:fill-[#1D2320]"
                       stroke={activeRoute.strokeColor}
                       strokeWidth={1.6 * s}
                     />
@@ -643,19 +664,23 @@ export function AtlasInteractiveMap({
                       r={4.6 * s}
                       fill={fillColor}
                       stroke={strokeColor}
+                      className={
+                        isSelected
+                          ? 'dark:fill-[#DFB85C] dark:stroke-[#6BC2B2]'
+                          : 'dark:fill-[#1D2320] dark:stroke-[#6BC2B2]'
+                      }
                       strokeWidth={1.8 * s}
                     />
                   )}
 
-                  {/* Rótulo da localidade com halo branco para leitura limpa */}
+                  {/* Rótulo da localidade com halo adaptativo */}
                   <text
                     x={pos.x + 7 * s}
                     y={pos.y + 3 * s}
                     fontSize={9.5 * s}
                     fontWeight={isSelected ? 700 : 600}
                     fontFamily="Plus Jakarta Sans, sans-serif"
-                    fill="#1D2618"
-                    stroke="#F3EFE4"
+                    className="fill-[#1D2618] stroke-[#F3EFE4] dark:fill-[#F0EDE4] dark:stroke-[#1B211C]"
                     strokeWidth={2.5 * s}
                     paintOrder="stroke"
                   >
@@ -668,13 +693,13 @@ export function AtlasInteractiveMap({
         </svg>
 
         {/* Controles flutuantes de zoom e reset */}
-        <div className="absolute top-3 right-3 flex flex-col gap-1 bg-white/95 backdrop-blur-sm border border-[#E6E4DC] rounded-lg p-1 shadow-sm">
+        <div className="absolute top-3 right-3 flex flex-col gap-1 bg-white/95 dark:bg-[#1D2320]/95 backdrop-blur-sm border border-[#E6E4DC] dark:border-[#323B36] rounded-lg p-1 shadow-sm">
           <button
             type="button"
             onClick={handleZoomIn}
             title="Aproximar mapa"
             aria-label="Aproximar mapa"
-            className="p-1.5 rounded hover:bg-[#F5F5F0] text-[#2C3B24] transition-colors"
+            className="p-1.5 rounded hover:bg-[#F5F5F0] dark:hover:bg-[#2A322E] text-[#2C3B24] dark:text-[#82D0C2] transition-colors"
           >
             <ZoomIn className="w-4 h-4" />
           </button>
@@ -683,30 +708,30 @@ export function AtlasInteractiveMap({
             onClick={handleZoomOut}
             title="Afastar mapa"
             aria-label="Afastar mapa"
-            className="p-1.5 rounded hover:bg-[#F5F5F0] text-[#2C3B24] transition-colors"
+            className="p-1.5 rounded hover:bg-[#F5F5F0] dark:hover:bg-[#2A322E] text-[#2C3B24] dark:text-[#82D0C2] transition-colors"
           >
             <ZoomOut className="w-4 h-4" />
           </button>
-          <div className="h-px bg-[#E6E4DC] mx-1" />
+          <div className="h-px bg-[#E6E4DC] dark:bg-[#323B36] mx-1" />
           <button
             type="button"
             onClick={() => handleApplyPreset(ATLAS_CAMERA_PRESETS[0])}
             title="Enquadramento completo"
             aria-label="Enquadramento completo"
-            className="p-1.5 rounded hover:bg-[#F5F5F0] text-[#5C6458] hover:text-[#2C3B24] transition-colors"
+            className="p-1.5 rounded hover:bg-[#F5F5F0] dark:hover:bg-[#2A322E] text-[#5C6458] dark:text-[#A4ADA6] hover:text-[#2C3B24] dark:hover:text-[#F0EDE4] transition-colors"
           >
             <RotateCcw className="w-4 h-4" />
           </button>
         </div>
 
         {/* Rosa dos ventos e zoom numérico */}
-        <div className="absolute top-3 left-3 flex items-center gap-2 bg-white/90 backdrop-blur-sm border border-[#E6E4DC] rounded-md px-2.5 py-1.5 text-[11px] font-mono text-[#2C3B24]">
-          <Compass className="w-3.5 h-3.5 text-[#A6843E]" />
+        <div className="absolute top-3 left-3 flex items-center gap-2 bg-white/90 dark:bg-[#1D2320]/90 backdrop-blur-sm border border-[#E6E4DC] dark:border-[#323B36] rounded-md px-2.5 py-1.5 text-[11px] font-mono text-[#2C3B24] dark:text-[#82D0C2]">
+          <Compass className="w-3.5 h-3.5 text-[#A6843E] dark:text-[#DFB85C]" />
           <span className="tabular-nums">Zoom {zoom.toFixed(1)}×</span>
           {hoveredLabel && (
             <>
-              <span className="text-[#C8C3B4]">|</span>
-              <span className="font-sans font-medium text-[#1D2618] truncate max-w-[220px]">
+              <span className="text-[#C8C3B4] dark:text-[#4D5852]">|</span>
+              <span className="font-sans font-medium text-[#1D2618] dark:text-[#F0EDE4] truncate max-w-[220px]">
                 {hoveredLabel}
               </span>
             </>
@@ -714,32 +739,32 @@ export function AtlasInteractiveMap({
         </div>
 
         {/* Escala cartográfica + legenda de símbolos */}
-        <div className="px-4 py-2.5 bg-[#FAFAF7] border-t border-[#E6E4DC] flex flex-wrap items-center justify-between gap-3 text-[11px] text-[#5C6458]">
+        <div className="px-4 py-2.5 bg-[#FAFAF7] dark:bg-[#242B27] border-t border-[#E6E4DC] dark:border-[#323B36] flex flex-wrap items-center justify-between gap-3 text-[11px] text-[#5C6458] dark:text-[#B5BDB6]">
           <div className="flex flex-wrap items-center gap-4">
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full border-2 border-[#2C3B24] bg-white inline-block" />
+              <span className="w-2.5 h-2.5 rounded-full border-2 border-[#2C3B24] dark:border-[#6BC2B2] bg-white dark:bg-[#1D2320] inline-block" />
               Cidade
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Mountain className="w-3.5 h-3.5 text-[#5B6C4E]" />
+              <Mountain className="w-3.5 h-3.5 text-[#5B6C4E] dark:text-[#8BB07B]" />
               Monte / Relevo
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Swords className="w-3.5 h-3.5 text-[#8B4A39]" />
+              <Swords className="w-3.5 h-3.5 text-[#8B4A39] dark:text-[#E2907E]" />
               Batalha
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Navigation className="w-3.5 h-3.5 text-[#A6843E]" />
+              <Navigation className="w-3.5 h-3.5 text-[#A6843E] dark:text-[#DFB85C]" />
               Acontecimento / Rota
             </span>
           </div>
 
           <div className="flex items-center gap-2 font-mono tabular-nums">
-            <Maximize2 className="w-3 h-3 text-[#A6843E]" />
+            <Maximize2 className="w-3 h-3 text-[#A6843E] dark:text-[#DFB85C]" />
             <span>Escala aprox.:</span>
             <div className="flex items-center gap-1.5">
               <span
-                className="h-1.5 bg-[#2C3B24] inline-block"
+                className="h-1.5 bg-[#2C3B24] dark:bg-[#6BC2B2] inline-block"
                 style={{ width: `${Math.max(28, Math.round(scaleBar.barPercent * 2.4))}px` }}
               />
               <span>{scaleBar.barKm} km</span>

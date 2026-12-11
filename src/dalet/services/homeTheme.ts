@@ -1,6 +1,7 @@
 import { useCallback, useSyncExternalStore } from 'react';
 
 export type DaletHomeTheme = 'light' | 'dark';
+export type DaletTheme = DaletHomeTheme;
 
 const STORAGE_KEY = 'dalet-home-theme';
 
@@ -14,7 +15,17 @@ export function getStoredHomeTheme(): DaletHomeTheme {
   }
 }
 
+function applyThemeToDocument(theme: DaletHomeTheme): void {
+  if (typeof document === 'undefined') return;
+  const root = document.documentElement;
+  root.classList.toggle('dark', theme === 'dark');
+  root.setAttribute('data-dalet-theme', theme);
+  root.style.colorScheme = theme;
+}
+
 let currentTheme: DaletHomeTheme = getStoredHomeTheme();
+applyThemeToDocument(currentTheme);
+
 const listeners = new Set<() => void>();
 
 function notifyListeners(): void {
@@ -23,6 +34,7 @@ function notifyListeners(): void {
 
 export function setStoredHomeTheme(nextTheme: DaletHomeTheme): void {
   currentTheme = nextTheme;
+  applyThemeToDocument(nextTheme);
   if (typeof window !== 'undefined') {
     try {
       window.localStorage.setItem(STORAGE_KEY, nextTheme);
@@ -45,6 +57,7 @@ function subscribe(listener: () => void): () => void {
   const handleStorage = (event: StorageEvent) => {
     if (event.key === STORAGE_KEY) {
       currentTheme = event.newValue === 'dark' ? 'dark' : 'light';
+      applyThemeToDocument(currentTheme);
       notifyListeners();
     }
   };
@@ -65,9 +78,9 @@ function getServerSnapshot(): DaletHomeTheme {
 }
 
 /**
- * Hook isolado na fronteira do DALET baseado em useSyncExternalStore
- * para sincronizar o tema da tela inicial entre o cabeçalho e a página inicial
- * sem atualizar outro componente durante a renderização.
+ * Hook global único do DALET ESTUDOS baseado em useSyncExternalStore
+ * para sincronizar o tema claro/escuro entre cabeçalho, documento raiz,
+ * página inicial e todos os módulos e micronúcleos.
  */
 export function useDaletHomeTheme(): [DaletHomeTheme, () => void] {
   const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
@@ -79,3 +92,5 @@ export function useDaletHomeTheme(): [DaletHomeTheme, () => void] {
 
   return [theme, toggleTheme];
 }
+
+export const useDaletTheme = useDaletHomeTheme;

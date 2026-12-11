@@ -575,7 +575,7 @@ export function HermeneuticsLabView({
               <button
                 type="button"
                 onClick={handleDownloadMarkdown}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-3.5 py-1.5 text-xs font-medium text-[#F5F5F0] hover:bg-[var(--dalet-olive-deep)]"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-3.5 py-1.5 text-xs font-medium text-[var(--dalet-on-olive)] hover:bg-[var(--dalet-olive-deep)]"
               >
                 <Download className="h-3.5 w-3.5" strokeWidth={1.75} />
                 <span>Exportar (.md)</span>
@@ -657,7 +657,7 @@ export function HermeneuticsLabView({
             <button
               type="submit"
               disabled={isLoadingDossier}
-              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-4 text-xs font-medium text-[#F5F5F0] hover:bg-[var(--dalet-olive-deep)] disabled:opacity-50"
+              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-4 text-xs font-medium text-[var(--dalet-on-olive)] hover:bg-[var(--dalet-olive-deep)] disabled:opacity-50"
             >
               {isLoadingDossier ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -729,7 +729,7 @@ export function HermeneuticsLabView({
                       verse: dossier.verse,
                     })
                   }
-                  className="inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] px-3 py-1.5 text-xs font-medium text-[var(--dalet-olive)] hover:bg-[var(--dalet-olive)] hover:text-[#F5F5F0]"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] px-3 py-1.5 text-xs font-medium text-[var(--dalet-olive)] hover:bg-[var(--dalet-olive)] hover:text-[var(--dalet-on-olive)]"
                 >
                   <BookOpen className="h-3.5 w-3.5" strokeWidth={1.75} />
                   <span>Abrir no Leitor</span>
@@ -813,7 +813,7 @@ export function HermeneuticsLabView({
                   onClick={() => setDeviceFilter('all')}
                   className={`rounded-md border px-2.5 py-1 text-xs font-medium whitespace-nowrap ${
                     deviceFilter === 'all'
-                      ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[#F5F5F0]'
+                      ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[var(--dalet-on-olive)]'
                       : 'border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] text-[var(--dalet-text-muted)] hover:border-[var(--dalet-olive)]'
                   }`}
                 >
@@ -831,7 +831,7 @@ export function HermeneuticsLabView({
                         onClick={() => setDeviceFilter(devKey)}
                         className={`rounded-md border px-2.5 py-1 text-xs font-medium whitespace-nowrap ${
                           deviceFilter === devKey
-                            ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[#F5F5F0]'
+                            ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[var(--dalet-on-olive)]'
                             : 'border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] text-[var(--dalet-text-muted)] hover:border-[var(--dalet-olive)]'
                         }`}
                       >
@@ -935,7 +935,7 @@ export function HermeneuticsLabView({
                             verse: rel.targetVerse,
                           })
                         }
-                        className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] px-3 py-1 text-xs font-medium text-[var(--dalet-olive)] hover:bg-[var(--dalet-olive)] hover:text-[#F5F5F0]"
+                        className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] px-3 py-1 text-xs font-medium text-[var(--dalet-olive)] hover:bg-[var(--dalet-olive)] hover:text-[var(--dalet-on-olive)]"
                       >
                         <BookOpen className="h-3 w-3" />
                         <span>Ler passagem</span>
@@ -1171,7 +1171,7 @@ export function HermeneuticsLabView({
                   <button
                     type="submit"
                     disabled={!newTitle.trim() || !newDescription.trim()}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-3.5 py-1.5 text-xs font-medium text-[#F5F5F0] hover:bg-[var(--dalet-olive-deep)] disabled:opacity-45"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-3.5 py-1.5 text-xs font-medium text-[var(--dalet-on-olive)] hover:bg-[var(--dalet-olive-deep)] disabled:opacity-45"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Registrar Possibilidade</span>
@@ -1186,7 +1186,7 @@ export function HermeneuticsLabView({
                   onClick={() => setTierFilter('all')}
                   className={`rounded-md border px-2.5 py-1 text-xs font-medium whitespace-nowrap tabular-nums ${
                     tierFilter === 'all'
-                      ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[#F5F5F0]'
+                      ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[var(--dalet-on-olive)]'
                       : 'border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] text-[var(--dalet-text-muted)] hover:border-[var(--dalet-olive)]'
                   }`}
                 >
@@ -1203,7 +1203,7 @@ export function HermeneuticsLabView({
                       onClick={() => setTierFilter(tier.id)}
                       className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium whitespace-nowrap tabular-nums ${
                         tierFilter === tier.id
-                          ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[#F5F5F0]'
+                          ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[var(--dalet-on-olive)]'
                           : 'border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] text-[var(--dalet-text-muted)] hover:border-[var(--dalet-olive)]'
                       }`}
                     >

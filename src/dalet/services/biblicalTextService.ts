@@ -155,6 +155,10 @@ export function getCvcBookKey(book: BiblicalBook): string {
   return CVC_BOOK_NAME_OVERRIDES[book.id] ?? normalizeText(book.name);
 }
 
+function escapeIlikePattern(value: string): string {
+  return value.replace(/[\\%_]/g, '\\$&');
+}
+
 const SESSION_CACHE_KEY = 'dalet_bible_chapters_cache_v1';
 const MAX_MEMORY_CHAPTERS = 120;
 const MAX_SESSION_CHAPTERS = 24;
@@ -575,7 +579,7 @@ class SupabaseBiblicalTextService implements BiblicalTextService {
     const page = Math.max(1, params.page ?? 1);
     const pageSize = Math.min(50, Math.max(5, params.pageSize ?? 20));
     const offset = (page - 1) * pageSize;
-    const trimmed = params.query.trim();
+    const trimmed = params.query.trim().slice(0, 120);
 
     if (!trimmed) {
       return {
@@ -588,6 +592,7 @@ class SupabaseBiblicalTextService implements BiblicalTextService {
       };
     }
 
+    const escapedQuery = escapeIlikePattern(trimmed);
     const client = getSupabaseClient();
     const targetBook = params.bookIdOrName
       ? this.resolveBook(params.bookIdOrName)
@@ -610,7 +615,7 @@ class SupabaseBiblicalTextService implements BiblicalTextService {
         .from('verses')
         .select('book,chapter,verse,text', { count: 'exact' })
         .eq('version', 'ARC')
-        .ilike('text', `%${trimmed}%`);
+        .ilike('text', `%${escapedQuery}%`);
 
       if (targetBook) {
         queryBuilder = queryBuilder.eq('book', targetBook.name);
@@ -652,7 +657,7 @@ class SupabaseBiblicalTextService implements BiblicalTextService {
     let queryBuilder = client
       .from('verses_cvc')
       .select('book,chapter,verse,text', { count: 'exact' })
-      .ilike('text', `%${trimmed}%`);
+      .ilike('text', `%${escapedQuery}%`);
 
     if (targetBook) {
       queryBuilder = queryBuilder.eq('book', getCvcBookKey(targetBook));

@@ -1,4 +1,5 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { StudyContextBanner } from '../components/StudyContextBanner';
 import { CrossReferencesWorkspaceView } from '../cross-references/CrossReferencesWorkspaceView';
 import type {
   CrossRefBookOption,
@@ -6,6 +7,10 @@ import type {
 } from '../cross-references/contracts';
 import { createCrossRefProvider } from '../cross-references/crossRefProvider';
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
+import {
+  readStudyHandoffForModule,
+  type StudyHandoffContext,
+} from '../services/studyContextBridge';
 import type { DaletModuleProps } from '../types/navigation';
 
 /**
@@ -13,10 +18,30 @@ import type { DaletModuleProps } from '../types/navigation';
  * Comunica-se exclusivamente por contratos sem alterar o CORE ou outros módulos.
  */
 export default function ReferenciasCruzadasModule({
+  selectedTool,
   onSelectTool,
   onNavigateModule,
   onOpenContextPanel,
 }: DaletModuleProps) {
+  const [incomingContext, setIncomingContext] =
+    useState<StudyHandoffContext | null>(() =>
+      readStudyHandoffForModule('referencias-cruzadas', selectedTool),
+    );
+  const [keywordRequest, setKeywordRequest] = useState<{
+    term: string;
+    nonce: number;
+  } | null>(null);
+
+  useEffect(() => {
+    const nextCtx = readStudyHandoffForModule(
+      'referencias-cruzadas',
+      selectedTool,
+    );
+    if (nextCtx) {
+      setIncomingContext(nextCtx);
+    }
+  }, [selectedTool]);
+
   const books = useMemo<CrossRefBookOption[]>(
     () =>
       BIBLICAL_BOOKS.map((book) => ({
@@ -35,6 +60,7 @@ export default function ReferenciasCruzadasModule({
   const hostBridge = useMemo<CrossRefHostBridge>(
     () => ({
       openVerseInReader: ({ bookName, chapter, verse, relationLabel }) => {
+        onNavigateModule('leitura-biblica');
         onSelectTool({
           id: `xref-leitor-${bookName}-${chapter}-${verse}`,
           code: 'XREF-LEITOR',
@@ -50,20 +76,46 @@ export default function ReferenciasCruzadasModule({
           ].filter(Boolean),
         });
         onOpenContextPanel();
-        onNavigateModule('leitura-biblica');
       },
     }),
     [onNavigateModule, onOpenContextPanel, onSelectTool],
   );
 
   return (
-    <CrossReferencesWorkspaceView
-      books={books}
-      provider={provider}
-      hostBridge={hostBridge}
-      initialBookId="gen"
-      initialChapter={3}
-      initialVerse={null}
-    />
+    <div className="space-y-4">
+      {incomingContext && (
+        <StudyContextBanner
+          context={incomingContext}
+          onApplyTerm={(term) =>
+            setKeywordRequest({ term, nonce: Date.now() })
+          }
+          onReturnToReader={() => {
+            onNavigateModule('leitura-biblica');
+            onSelectTool({
+              id: `return-reader-${incomingContext.handoffId}`,
+              code: incomingContext.translationId,
+              title: incomingContext.reference,
+              category: 'Leitura Bíblica',
+              summary: `Retorno à passagem ${incomingContext.reference} (${incomingContext.translationId}).`,
+              availabilityLabel: 'Retorno de Referências Cruzadas',
+              iconName: 'book',
+              targetModuleId: 'leitura-biblica',
+              contextNotes: [`Passagem: ${incomingContext.reference}`],
+            });
+          }}
+          onDismiss={() => setIncomingContext(null)}
+        />
+      )}
+
+      <CrossReferencesWorkspaceView
+        books={books}
+        provider={provider}
+        hostBridge={hostBridge}
+        initialBookId={incomingContext?.bookId ?? 'gen'}
+        initialChapter={incomingContext?.chapter ?? 3}
+        initialVerse={incomingContext?.verse ?? null}
+        keywordRequest={keywordRequest}
+      />
+    </div>
   );
 }

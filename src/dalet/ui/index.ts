@@ -1,4 +1,9 @@
 export { BookLibraryCard } from './BookLibraryCard';
+export {
+  DaletBottomSheet,
+  type DaletBottomSheetProps,
+  type DaletBottomSheetSize,
+} from './DaletBottomSheet';
 export { DaletBrandMark } from './DaletBrandMark';
 export { DaletButton, type DaletButtonSize, type DaletButtonVariant } from './DaletButton';
 export { DaletIcon, type DaletIconName } from './DaletIcons';

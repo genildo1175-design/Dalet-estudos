@@ -1,4 +1,5 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { StudyContextBanner } from '../components/StudyContextBanner';
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
 import { ExegesisLabView } from '../exegesis/ExegesisLabView';
 import type {
@@ -6,6 +7,10 @@ import type {
   ExegesisHostBridge,
 } from '../exegesis/contracts';
 import { createExegesisProvider } from '../exegesis/exegesisProvider';
+import {
+  readStudyHandoffForModule,
+  type StudyHandoffContext,
+} from '../services/studyContextBridge';
 import type { DaletModuleProps } from '../types/navigation';
 
 /**
@@ -13,11 +18,23 @@ import type { DaletModuleProps } from '../types/navigation';
  * Comunica-se exclusivamente por contratos sem alterar o CORE ou outros módulos.
  */
 export default function LaboratorioExegeseModule({
+  selectedTool,
   onSelectTool,
   onNavigateModule,
   onOpenContextPanel,
 }: DaletModuleProps) {
   const provider = useMemo(() => createExegesisProvider(), []);
+  const [incomingContext, setIncomingContext] =
+    useState<StudyHandoffContext | null>(() =>
+      readStudyHandoffForModule('laboratorio-exegese', selectedTool),
+    );
+
+  useEffect(() => {
+    const nextCtx = readStudyHandoffForModule('laboratorio-exegese', selectedTool);
+    if (nextCtx) {
+      setIncomingContext(nextCtx);
+    }
+  }, [selectedTool]);
 
   const books = useMemo<ExegesisBookOption[]>(
     () =>
@@ -35,6 +52,7 @@ export default function LaboratorioExegeseModule({
   const hostBridge = useMemo<ExegesisHostBridge>(
     () => ({
       openVerseInReader: ({ bookName, chapter, verse, strongCode }) => {
+        onNavigateModule('leitura-biblica');
         onSelectTool({
           id: `exegese-leitor-${bookName}-${chapter}-${verse}`,
           code: strongCode ?? 'EXE-REF',
@@ -50,9 +68,9 @@ export default function LaboratorioExegeseModule({
           ],
         });
         onOpenContextPanel();
-        onNavigateModule('leitura-biblica');
       },
       openStrongEntry: (strongCode, surfaceForm) => {
+        onNavigateModule('dicionario-strong');
         onSelectTool({
           id: `exegese-strong-${strongCode}`,
           code: strongCode,
@@ -68,11 +86,11 @@ export default function LaboratorioExegeseModule({
           ],
         });
         onOpenContextPanel();
-        onNavigateModule('dicionario-strong');
       },
       openLexicon: (language, lemma, strongCode) => {
         const target =
           language === 'hebraico' ? 'lexico-hebraico' : 'lexico-grego';
+        onNavigateModule(target);
         onSelectTool({
           id: `exegese-lexico-${strongCode}`,
           code: strongCode,
@@ -85,9 +103,9 @@ export default function LaboratorioExegeseModule({
           contextNotes: [`Lema: ${lemma}`, `Strong: ${strongCode}`],
         });
         onOpenContextPanel();
-        onNavigateModule(target);
       },
       openMorphology: (surfaceForm, strongCode) => {
+        onNavigateModule('analise-morfologica');
         onSelectTool({
           id: `exegese-morf-${strongCode}`,
           code: strongCode || surfaceForm,
@@ -100,9 +118,9 @@ export default function LaboratorioExegeseModule({
           contextNotes: [`Forma original: ${surfaceForm}`, `Strong: ${strongCode}`],
         });
         onOpenContextPanel();
-        onNavigateModule('analise-morfologica');
       },
       openSyntax: (reference) => {
+        onNavigateModule('analise-sintatica');
         onSelectTool({
           id: `exegese-sintaxe-${reference}`,
           code: 'EXE-SINT',
@@ -115,20 +133,43 @@ export default function LaboratorioExegeseModule({
           contextNotes: [`Passagem de origem: ${reference}`],
         });
         onOpenContextPanel();
-        onNavigateModule('analise-sintatica');
       },
     }),
     [onNavigateModule, onOpenContextPanel, onSelectTool],
   );
 
   return (
-    <ExegesisLabView
-      books={books}
-      provider={provider}
-      hostBridge={hostBridge}
-      initialBookId="gen"
-      initialChapter={1}
-      initialVerse={1}
-    />
+    <div className="space-y-4">
+      {incomingContext && (
+        <StudyContextBanner
+          context={incomingContext}
+          onReturnToReader={() => {
+            onNavigateModule('leitura-biblica');
+            onSelectTool({
+              id: `return-reader-${incomingContext.handoffId}`,
+              code: incomingContext.translationId,
+              title: incomingContext.reference,
+              category: 'Leitura Bíblica',
+              summary: `Retorno à passagem ${incomingContext.reference} (${incomingContext.translationId}).`,
+              availabilityLabel: 'Retorno do Laboratório de Exegese',
+              iconName: 'book',
+              targetModuleId: 'leitura-biblica',
+              contextNotes: [`Passagem: ${incomingContext.reference}`],
+            });
+          }}
+          onDismiss={() => setIncomingContext(null)}
+        />
+      )}
+
+      <ExegesisLabView
+        books={books}
+        provider={provider}
+        hostBridge={hostBridge}
+        initialBookId={incomingContext?.bookId ?? 'gen'}
+        initialChapter={incomingContext?.chapter ?? 1}
+        initialVerse={incomingContext?.verse ?? 1}
+        initialTranslationId={incomingContext?.translationId}
+      />
+    </div>
   );
 }

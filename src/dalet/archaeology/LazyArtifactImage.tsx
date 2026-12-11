@@ -37,7 +37,7 @@ function ArchivalVectorPlate({
                 : Sparkles;
 
   return (
-    <div className="w-full h-full bg-[#EFECE3] flex flex-col justify-between p-4 text-[#2C3B24] relative overflow-hidden">
+    <div className="w-full h-full bg-[#EFECE3] flex flex-col justify-between p-4 text-[#2C3B24] relative overflow-hidden dark:bg-[#19201D] dark:text-[#82D0C2]">
       {/* Grade museológica sutil */}
       <svg
         className="absolute inset-0 w-full h-full opacity-20 pointer-events-none"
@@ -51,32 +51,32 @@ function ArchivalVectorPlate({
           width="372"
           height="272"
           fill="none"
-          stroke="#A6843E"
+          className="stroke-[#A6843E] dark:stroke-[#DFB85C]"
           strokeWidth="1"
           strokeDasharray="4 4"
         />
-        <line x1="14" y1="64" x2="386" y2="64" stroke="#C5BEAA" strokeWidth="0.75" />
-        <line x1="14" y1="242" x2="386" y2="242" stroke="#C5BEAA" strokeWidth="0.75" />
+        <line x1="14" y1="64" x2="386" y2="64" className="stroke-[#C5BEAA] dark:stroke-[#424E47]" strokeWidth="0.75" />
+        <line x1="14" y1="242" x2="386" y2="242" className="stroke-[#C5BEAA] dark:stroke-[#424E47]" strokeWidth="0.75" />
       </svg>
 
-      <div className="relative flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.16em] text-[#5C6458]">
+      <div className="relative flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.16em] text-[#5C6458] dark:text-[#9AA39C]">
         <span>{artifact.catalogCode}</span>
         <span>{artifact.testament}</span>
       </div>
 
       <div className="relative my-auto flex flex-col items-center text-center px-3 py-2">
-        <div className="w-11 h-11 rounded-lg bg-[#F8F6F0] border border-[#D4CEBE] flex items-center justify-center mb-2.5">
-          <Icon className="w-5 h-5 text-[#A6843E]" />
+        <div className="w-11 h-11 rounded-lg bg-[#F8F6F0] border border-[#D4CEBE] flex items-center justify-center mb-2.5 dark:bg-[#242B27] dark:border-[#3A453F]">
+          <Icon className="w-5 h-5 text-[#A6843E] dark:text-[#DFB85C]" />
         </div>
-        <p className="font-serif text-base font-semibold text-[#1D2618] leading-snug line-clamp-2">
+        <p className="font-serif text-base font-semibold text-[#1D2618] leading-snug line-clamp-2 dark:text-[#F0EDE4]">
           {artifact.title}
         </p>
-        <p className="text-[11px] font-mono text-[#5C6458] mt-1 tabular-nums">
+        <p className="text-[11px] font-mono text-[#5C6458] mt-1 tabular-nums dark:text-[#C2C7C0]">
           {artifact.datingLabel.split('(')[0].trim()}
         </p>
       </div>
 
-      <div className="relative flex items-center justify-between text-[10px] text-[#5C6458] truncate">
+      <div className="relative flex items-center justify-between text-[10px] text-[#5C6458] truncate dark:text-[#9AA39C]">
         <span className="truncate">{artifact.museumOrInstitution}</span>
       </div>
     </div>
@@ -127,7 +127,7 @@ export function LazyArtifactImage({
   return (
     <div
       ref={containerRef}
-      className={`${aspectClassName} w-full bg-[#ECE8DE] overflow-hidden relative border-b border-[#E6E4DC]`}
+      className={`${aspectClassName} w-full bg-[#ECE8DE] overflow-hidden relative border-b border-[#E6E4DC] dark:bg-[#19201D] dark:border-[#323B36]`}
     >
       {showPhoto ? (
         <img

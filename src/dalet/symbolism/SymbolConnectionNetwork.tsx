@@ -27,8 +27,8 @@ export function SymbolConnectionNetwork({
 }: SymbolConnectionNetworkProps) {
   if (!entry) {
     return (
-      <section className="rounded-xl border border-[#E5E3DC] bg-white p-8 text-center">
-        <p className="font-serif text-lg font-semibold text-[#1E241C]">
+      <section className="rounded-xl border border-[#E5E3DC] bg-white p-8 text-center dark:border-[#323B36] dark:bg-[#1D2320]">
+        <p className="font-serif text-lg font-semibold text-[#1E241C] dark:text-[#F0EDE4]">
           Selecione um símbolo ou número para visualizar sua rede de conexões.
         </p>
       </section>
@@ -60,26 +60,26 @@ export function SymbolConnectionNetwork({
       {/* Grafo interativo de relações temáticas */}
       <section
         aria-labelledby="rede-conexoes-heading"
-        className="rounded-xl border border-[#E5E3DC] bg-white p-5 space-y-4"
+        className="rounded-xl border border-[#E5E3DC] bg-white p-5 space-y-4 dark:border-[#323B36] dark:bg-[#1D2320]"
       >
         <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A6843E]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A6843E] dark:text-[#DFB85C]">
               Rede Visual de Conexões
             </p>
             <h2
               id="rede-conexoes-heading"
-              className="mt-1 font-serif text-2xl font-semibold text-[#1E241C]"
+              className="mt-1 font-serif text-2xl font-semibold text-[#1E241C] dark:text-[#F0EDE4]"
             >
               Relações Temáticas e Tipológicas
             </h2>
           </div>
-          <span className="text-xs text-[#6B6F66]">
+          <span className="text-xs text-[#6B6F66] dark:text-[#9AA39C]">
             Clique em um nó conectado para navegar entre símbolos relacionados
           </span>
         </div>
 
-        <div className="overflow-x-auto rounded-lg border border-[#DFD9C9] bg-[#FBF9F4] p-2">
+        <div className="overflow-x-auto rounded-lg border border-[#DFD9C9] bg-[#FBF9F4] p-2 dark:border-[#3A453F] dark:bg-[#171C19]">
           <svg
             viewBox="0 0 720 330"
             className="mx-auto w-full min-w-[540px] max-w-[720px] select-none"
@@ -94,7 +94,7 @@ export function SymbolConnectionNetwork({
                 y1={centerY}
                 x2={node.x}
                 y2={node.y}
-                stroke="#B8AE97"
+                stroke="var(--dalet-border-strong)"
                 strokeWidth="1.5"
                 strokeDasharray="5 3"
               />
@@ -115,8 +115,8 @@ export function SymbolConnectionNetwork({
                     width="168"
                     height="48"
                     rx="8"
-                    fill="#FFFFFF"
-                    stroke="#1A524F"
+                    fill="var(--dalet-surface)"
+                    stroke="var(--dalet-olive)"
                     strokeWidth="1.5"
                   />
                   <text
@@ -124,7 +124,7 @@ export function SymbolConnectionNetwork({
                     y={node.y - 4}
                     fontSize="11.5"
                     fontWeight="600"
-                    fill="#1E241C"
+                    fill="var(--dalet-text)"
                     textAnchor="middle"
                   >
                     {shortTitle}
@@ -133,7 +133,7 @@ export function SymbolConnectionNetwork({
                     x={node.x}
                     y={node.y + 13}
                     fontSize="10"
-                    fill="#1A524F"
+                    fill="var(--dalet-olive)"
                     textAnchor="middle"
                   >
                     Abrir conexão →
@@ -150,8 +150,8 @@ export function SymbolConnectionNetwork({
                 width="216"
                 height="64"
                 rx="10"
-                fill="#2C3B24"
-                stroke="#C69B3A"
+                fill="var(--dalet-teal-showcase)"
+                stroke="var(--dalet-gold)"
                 strokeWidth="2"
               />
               <text
@@ -169,7 +169,7 @@ export function SymbolConnectionNetwork({
                 y={centerY + 14}
                 fontSize="12.5"
                 fontWeight="700"
-                fill="#FFFFFF"
+                fill="#F5F5F0"
                 textAnchor="middle"
               >
                 {entry.title.split('(')[0].trim()}
@@ -182,19 +182,19 @@ export function SymbolConnectionNetwork({
       {/* Trajetória Canônica de Gênesis até Apocalipse */}
       <section
         aria-labelledby="trajetoria-canonica-heading"
-        className="rounded-xl border border-[#E5E3DC] bg-white p-5 space-y-4"
+        className="rounded-xl border border-[#E5E3DC] bg-white p-5 space-y-4 dark:border-[#323B36] dark:bg-[#1D2320]"
       >
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A6843E]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A6843E] dark:text-[#DFB85C]">
             Arco Bíblico Completo
           </p>
           <h2
             id="trajetoria-canonica-heading"
-            className="mt-1 font-serif text-2xl font-semibold text-[#1E241C]"
+            className="mt-1 font-serif text-2xl font-semibold text-[#1E241C] dark:text-[#F0EDE4]"
           >
             Ocorrências e Contexto: de Gênesis a Apocalipse
           </h2>
-          <p className="mt-1 text-sm text-[#52564E]">
+          <p className="mt-1 text-sm text-[#52564E] dark:text-[#C2C7C0]">
             Distribuição progressiva do motivo pelos blocos canônicos, distinguindo uso literal/narrativo de emprego simbólico ou tipológico.
           </p>
         </div>
@@ -207,14 +207,14 @@ export function SymbolConnectionNetwork({
             return (
               <div
                 key={stage}
-                className="flex flex-col justify-between rounded-xl border border-[#E5E3DC] bg-[#FCFAF6] p-3.5"
+                className="flex flex-col justify-between rounded-xl border border-[#E5E3DC] bg-[#FCFAF6] p-3.5 dark:border-[#323B36] dark:bg-[#242B27]"
               >
                 <div>
-                  <div className="flex items-center justify-between border-b border-[#ECE8DD] pb-2">
-                    <span className="text-xs font-semibold text-[#2C3B24]">
+                  <div className="flex items-center justify-between border-b border-[#ECE8DD] pb-2 dark:border-[#3A453F]">
+                    <span className="text-xs font-semibold text-[#2C3B24] dark:text-[#82D0C2]">
                       0{idx + 1}. {stage}
                     </span>
-                    <span className="font-mono text-[11px] tabular-nums text-[#787B72]">
+                    <span className="font-mono text-[11px] tabular-nums text-[#787B72] dark:text-[#9AA39C]">
                       {stageOccurrences.length} reg.
                     </span>
                   </div>
@@ -224,7 +224,7 @@ export function SymbolConnectionNetwork({
                       {stageOccurrences.map((occ) => (
                         <div
                           key={`${stage}-${occ.bookId}-${occ.chapter}-${occ.verse}`}
-                          className="rounded-lg border border-[#E5E3DC] bg-white p-2.5 text-xs"
+                          className="rounded-lg border border-[#E5E3DC] bg-white p-2.5 text-xs dark:border-[#323B36] dark:bg-[#1D2320]"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <button
@@ -238,22 +238,22 @@ export function SymbolConnectionNetwork({
                                   symbolTitle: entry.title,
                                 })
                               }
-                              className="font-semibold text-[#1A524F] hover:underline cursor-pointer"
+                              className="font-semibold text-[#1A524F] hover:underline cursor-pointer dark:text-[#6BC2B2]"
                             >
                               {occ.bookName} {occ.chapter}:{occ.verse} →
                             </button>
                           </div>
-                          <p className="mt-1 leading-relaxed text-[#383C34]">
+                          <p className="mt-1 leading-relaxed text-[#383C34] dark:text-[#D5DAD2]">
                             {occ.contextSummary}
                           </p>
-                          <p className="mt-1 text-[11px] italic text-[#6B6F66]">
+                          <p className="mt-1 text-[11px] italic text-[#6B6F66] dark:text-[#9AA39C]">
                             {occ.literalOrSymbolicNote}
                           </p>
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <p className="mt-3 text-xs italic text-[#8A8D84]">
+                    <p className="mt-3 text-xs italic text-[#8A8D84] dark:text-[#8A948D]">
                       Sem ocorrência destacada neste bloco na seleção resumida.
                     </p>
                   )}

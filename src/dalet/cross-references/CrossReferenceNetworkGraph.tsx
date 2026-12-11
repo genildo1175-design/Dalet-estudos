@@ -21,44 +21,44 @@ export const NATURE_META: Record<
 > = {
   citacao_direta: {
     label: 'Citação direta',
-    stroke: '#2C3B24',
+    stroke: 'var(--dalet-olive-700)',
   },
   alusao_textual: {
     label: 'Alusão textual',
-    stroke: '#A6843E',
+    stroke: 'var(--dalet-gold)',
     dashArray: '6 4',
   },
   relacao_tipologica: {
     label: 'Relação tipológica',
-    stroke: '#3F5663',
+    stroke: '#4B8299',
   },
   relacao_profetica: {
     label: 'Relação profética',
-    stroke: '#8B4A39',
+    stroke: '#B86B57',
     dashArray: '2 4',
   },
   paralelo_narrativo: {
     label: 'Paralelo narrativo',
-    stroke: '#6B665B',
+    stroke: 'var(--dalet-text-muted)',
     dashArray: '8 3 2 3',
   },
   relacao_tematica: {
     label: 'Relação temática',
-    stroke: '#7B745F',
+    stroke: '#8D8468',
     dashArray: '4 4',
   },
   relacao_lexical: {
     label: 'Relação por palavra',
-    stroke: '#5B6C4E',
+    stroke: '#6D8A5E',
   },
   personagem_comum: {
     label: 'Personagem comum',
-    stroke: '#7A6342',
+    stroke: '#A48358',
     dashArray: '5 3',
   },
   acontecimento_relacionado: {
     label: 'Acontecimento',
-    stroke: '#545B66',
+    stroke: '#727D8C',
     dashArray: '3 3',
   },
 };
@@ -114,7 +114,7 @@ export function CrossReferenceNetworkGraph({
               rx={275}
               ry={148}
               fill="none"
-              stroke="#E2DFD5"
+              stroke="var(--dalet-border)"
               strokeWidth={1}
               strokeDasharray="3 5"
             />
@@ -138,7 +138,7 @@ export function CrossReferenceNetworkGraph({
                     y2={ny}
                     stroke={meta.stroke}
                     strokeWidth={isSelected ? 2.5 : 1.4}
-                    strokeOpacity={isSelected ? 1 : 0.65}
+                    strokeOpacity={isSelected ? 1 : 0.7}
                     strokeDasharray={meta.dashArray}
                   />
                 </g>
@@ -178,8 +178,14 @@ export function CrossReferenceNetworkGraph({
                     width={boxW}
                     height={boxH}
                     rx={6}
-                    fill={isSelected ? '#2C3B24' : '#FFFFFF'}
-                    stroke={isSelected ? '#2C3B24' : meta.stroke}
+                    fill={
+                      isSelected
+                        ? 'var(--dalet-olive-900)'
+                        : 'var(--dalet-surface)'
+                    }
+                    stroke={
+                      isSelected ? 'var(--dalet-olive-900)' : meta.stroke
+                    }
                     strokeWidth={isSelected ? 2 : 1.25}
                   />
                   <text
@@ -188,7 +194,9 @@ export function CrossReferenceNetworkGraph({
                     textAnchor="middle"
                     fontSize={11.5}
                     fontWeight={600}
-                    fill={isSelected ? '#F5F5F0' : '#1F241C'}
+                    fill={
+                      isSelected ? 'var(--dalet-on-olive)' : 'var(--dalet-text)'
+                    }
                   >
                     {conn.targetVerseLabel.length > 22
                       ? `${conn.targetVerseLabel.slice(0, 21)}…`
@@ -199,7 +207,8 @@ export function CrossReferenceNetworkGraph({
                     y={33}
                     textAnchor="middle"
                     fontSize={9.5}
-                    fill={isSelected ? '#E6DFCC' : meta.stroke}
+                    fill={isSelected ? 'var(--dalet-on-olive)' : meta.stroke}
+                    opacity={isSelected ? 0.85 : 1}
                   >
                     {meta.label} · {conn.targetTestament}
                   </text>
@@ -213,8 +222,8 @@ export function CrossReferenceNetworkGraph({
                 width={176}
                 height={56}
                 rx={8}
-                fill="#F5F5F0"
-                stroke="#A6843E"
+                fill="var(--dalet-surface-subtle)"
+                stroke="var(--dalet-gold)"
                 strokeWidth={2}
               />
               <text
@@ -223,7 +232,7 @@ export function CrossReferenceNetworkGraph({
                 textAnchor="middle"
                 fontSize={13}
                 fontWeight={700}
-                fill="#1F241C"
+                fill="var(--dalet-text)"
               >
                 {anchorLabel.length > 22
                   ? `${anchorLabel.slice(0, 21)}…`
@@ -235,7 +244,7 @@ export function CrossReferenceNetworkGraph({
                 textAnchor="middle"
                 fontSize={10}
                 fontWeight={600}
-                fill="#A6843E"
+                fill="var(--dalet-gold)"
               >
                 Passagem Âncora · {anchorTestament}
               </text>

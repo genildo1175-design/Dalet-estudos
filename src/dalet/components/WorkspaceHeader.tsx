@@ -25,7 +25,7 @@ export function WorkspaceHeader({
   onNavigateHome,
 }: WorkspaceHeaderProps) {
   const [homeTheme, toggleHomeTheme] = useDaletHomeTheme();
-  const isHomeDark = activeModule.id === 'inicio' && homeTheme === 'dark';
+  const isHomeDark = homeTheme === 'dark';
 
   return (
     <header

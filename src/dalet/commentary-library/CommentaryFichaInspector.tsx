@@ -192,7 +192,7 @@ export function CommentaryFichaInspector({
                   workTitle: entry.workTitle,
                 })
               }
-              className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-3 py-2 text-xs font-medium text-[#F5F5F0] hover:bg-[var(--dalet-olive-deep)]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-3 py-2 text-xs font-medium text-[var(--dalet-on-olive)] hover:bg-[var(--dalet-olive-deep)]"
             >
               <BookOpen className="h-3.5 w-3.5" />
               <span>Abrir {entry.passageScopeLabel} no Leitor</span>

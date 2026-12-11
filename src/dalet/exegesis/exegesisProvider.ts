@@ -1,3 +1,8 @@
+import {
+  getBiblicalTextService,
+  type BibleTranslationId,
+} from '../services/biblicalTextService';
+import { getBookIdLookupCandidates } from '../services/studyContextBridge';
 import type {
   ExegesisBookOption,
   ExegesisDataProvider,
@@ -432,9 +437,26 @@ export function createExegesisProvider(): ExegesisDataProvider {
       book: ExegesisBookOption,
       chapter: number,
       verse: number,
+      translationId?: BibleTranslationId,
     ): Promise<ExegesisPassageDossier> {
       const config = readSupabaseConfig();
-      const key = `${book.id}:${chapter}:${verse}`;
+      const candidates = getBookIdLookupCandidates(book.id);
+
+      let officialVerseText: string | null = null;
+      const activeTranslation: BibleTranslationId = translationId ?? 'ARC';
+      try {
+        const fetched = await getBiblicalTextService().getVerse(
+          book.id,
+          chapter,
+          verse,
+          activeTranslation,
+        );
+        if (fetched?.text) {
+          officialVerseText = fetched.text;
+        }
+      } catch {
+        // Prossegue sem bloquear o dossiê exegético
+      }
 
       if (config) {
         try {
@@ -461,24 +483,48 @@ export function createExegesisProvider(): ExegesisDataProvider {
             }
           }
         } catch {
-          // Segue para modelo estrutural honesto sem fabricar dados
+          // Segue para amostra documentada ou modelo estrutural
         }
       }
 
-      const specimen = SPECIMEN_DOSSIERS[key];
+      const specimen = candidates
+        .map((cand) => SPECIMEN_DOSSIERS[`${cand}:${chapter}:${verse}`])
+        .find((entry): entry is Omit<ExegesisPassageDossier, 'supabaseConnected'> =>
+          Boolean(entry),
+        );
+
       if (specimen) {
         return {
           ...specimen,
+          bookId: book.id,
+          bookName: book.name,
+          reference: `${book.name} ${chapter}:${verse}`,
+          passageText: officialVerseText
+            ? `[${activeTranslation}] ${officialVerseText}`
+            : specimen.passageText,
+          textNotice: officialVerseText
+            ? `Texto bíblico oficial (${activeTranslation}) carregado do Supabase; aparato e análise estrutural em caráter demonstrativo.`
+            : specimen.textNotice,
           supabaseConnected: Boolean(config),
         };
       }
 
-      return buildStructuralTemplateDossier(
+      const template = buildStructuralTemplateDossier(
         book,
         chapter,
         verse,
         Boolean(config),
       );
+
+      if (officialVerseText) {
+        return {
+          ...template,
+          passageText: `[${activeTranslation}] ${officialVerseText}`,
+          textNotice: `Texto bíblico oficial (${activeTranslation}) carregado do Supabase para ${book.name} ${chapter}:${verse}. Utilize os 7 passos abaixo para registrar sua análise exegética.`,
+        };
+      }
+
+      return template;
     },
 
     async requestGeminiAssist({

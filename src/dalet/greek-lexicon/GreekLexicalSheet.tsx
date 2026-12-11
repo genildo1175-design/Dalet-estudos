@@ -113,7 +113,7 @@ export function GreekLexicalSheet({
                   strongCode: primaryStrong,
                 })
               }
-              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-3.5 py-2 text-xs font-medium text-[#F5F5F0] transition-colors hover:bg-[var(--dalet-olive-deep)]"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-3.5 py-2 text-xs font-medium text-[var(--dalet-on-olive)] transition-colors hover:bg-[var(--dalet-olive-deep)]"
             >
               <Search className="h-3.5 w-3.5" strokeWidth={1.75} />
               <span>Localizar na Concordância</span>
@@ -422,7 +422,7 @@ export function GreekLexicalSheet({
                     strongCode: primaryStrong,
                   })
                 }
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] px-3 py-1.5 text-xs font-medium text-[var(--dalet-olive)] transition-colors hover:bg-[var(--dalet-olive)] hover:text-[#F5F5F0]"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] px-3 py-1.5 text-xs font-medium text-[var(--dalet-olive)] transition-colors hover:bg-[var(--dalet-olive)] hover:text-[var(--dalet-on-olive)]"
               >
                 <BookOpen className="h-3.5 w-3.5" strokeWidth={1.75} />
                 <span>Abrir no Leitor Bíblico</span>

@@ -159,7 +159,7 @@ export function SidebarNav({
           aria-label="Menu de navegação"
         >
           <div
-            className="fixed inset-0 bg-[var(--dalet-olive-950)]/35 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-[var(--dalet-scrim)] backdrop-blur-[1px]"
             onClick={onCloseMobile}
             aria-hidden="true"
           />

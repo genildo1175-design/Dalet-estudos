@@ -16,6 +16,8 @@ import {
   ScrollText,
   SlidersHorizontal,
 } from 'lucide-react';
+import type { BibleTranslationId } from '../services/biblicalTextService';
+import { normalizeCanonicalBookId } from '../services/studyContextBridge';
 import { ExegesisGeminiPanel } from './ExegesisGeminiPanel';
 import type {
   ExegesisBookOption,
@@ -33,6 +35,7 @@ export interface ExegesisLabViewProps {
   initialBookId?: string;
   initialChapter?: number;
   initialVerse?: number;
+  initialTranslationId?: BibleTranslationId;
 }
 
 const EMPTY_NOTES: ExegesisResearcherNotes = {
@@ -201,15 +204,17 @@ export function ExegesisLabView({
   initialBookId = 'gen',
   initialChapter = 1,
   initialVerse = 1,
+  initialTranslationId,
 }: ExegesisLabViewProps) {
-  const [selectedBookId, setSelectedBookId] = useState(initialBookId);
+  const normalizedInitialBookId = normalizeCanonicalBookId(initialBookId);
+  const [selectedBookId, setSelectedBookId] = useState(normalizedInitialBookId);
   const [chapterInput, setChapterInput] = useState(initialChapter);
   const [verseInput, setVerseInput] = useState(initialVerse);
 
   const [isLoadingDossier, setIsLoadingDossier] = useState(false);
   const [dossier, setDossier] = useState<ExegesisPassageDossier | null>(null);
   const [notes, setNotes] = useState<ExegesisResearcherNotes>(() =>
-    readStoredNotes(initialBookId, initialChapter, initialVerse),
+    readStoredNotes(normalizedInitialBookId, initialChapter, initialVerse),
   );
 
   const [geminiResult, setGeminiResult] =
@@ -224,8 +229,15 @@ export function ExegesisLabView({
   );
 
   const loadPassage = useCallback(
-    async (bookId: string, chapter: number, verse: number) => {
-      const targetBook = books.find((b) => b.id === bookId) ?? books[0];
+    async (
+      bookId: string,
+      chapter: number,
+      verse: number,
+      translationId?: BibleTranslationId,
+    ) => {
+      const canonicalId = normalizeCanonicalBookId(bookId);
+      const targetBook =
+        books.find((b) => b.id === canonicalId || b.id === bookId) ?? books[0];
       if (!targetBook) return;
       const safeChapter = Math.min(Math.max(1, chapter), targetBook.chapters);
       const safeVerse = Math.max(1, verse);
@@ -243,22 +255,36 @@ export function ExegesisLabView({
           targetBook,
           safeChapter,
           safeVerse,
+          translationId ?? initialTranslationId,
         );
         setDossier(loaded);
       } finally {
         setIsLoadingDossier(false);
       }
     },
-    [books, provider],
+    [books, initialTranslationId, provider],
   );
 
   useEffect(() => {
-    void loadPassage(initialBookId, initialChapter, initialVerse);
-  }, [initialBookId, initialChapter, initialVerse, loadPassage]);
+    void loadPassage(
+      initialBookId,
+      initialChapter,
+      initialVerse,
+      initialTranslationId,
+    );
+  }, [
+    initialBookId,
+    initialChapter,
+    initialVerse,
+    initialTranslationId,
+    loadPassage,
+  ]);
 
   const handleBookChange = (nextBookId: string) => {
-    const targetBook = books.find((b) => b.id === nextBookId) ?? books[0];
-    setSelectedBookId(nextBookId);
+    const canonicalId = normalizeCanonicalBookId(nextBookId);
+    const targetBook =
+      books.find((b) => b.id === canonicalId || b.id === nextBookId) ?? books[0];
+    setSelectedBookId(targetBook?.id ?? canonicalId);
     if (targetBook && chapterInput > targetBook.chapters) {
       setChapterInput(1);
     }
@@ -377,7 +403,7 @@ export function ExegesisLabView({
               <button
                 type="button"
                 onClick={handleDownloadMarkdown}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-3.5 py-1.5 text-xs font-medium text-[#F5F5F0] hover:bg-[var(--dalet-olive-deep)]"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-3.5 py-1.5 text-xs font-medium text-[var(--dalet-on-olive)] hover:bg-[var(--dalet-olive-deep)]"
               >
                 <Download className="h-3.5 w-3.5" strokeWidth={1.75} />
                 <span>Exportar (.md)</span>
@@ -456,7 +482,7 @@ export function ExegesisLabView({
             <button
               type="submit"
               disabled={isLoadingDossier}
-              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-4 text-xs font-medium text-[#F5F5F0] hover:bg-[var(--dalet-olive-deep)] disabled:opacity-50"
+              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-4 text-xs font-medium text-[var(--dalet-on-olive)] hover:bg-[var(--dalet-olive-deep)] disabled:opacity-50"
             >
               {isLoadingDossier ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -476,8 +502,8 @@ export function ExegesisLabView({
           {(
             [
               { bookId: 'gen', chapter: 1, verse: 1, label: 'Gênesis 1:1 (AT)' },
-              { bookId: 'jhn', chapter: 1, verse: 1, label: 'João 1:1 (NT)' },
-              { bookId: 'eph', chapter: 2, verse: 8, label: 'Efésios 2:8 (NT)' },
+              { bookId: 'joa', chapter: 1, verse: 1, label: 'João 1:1 (NT)' },
+              { bookId: 'efe', chapter: 2, verse: 8, label: 'Efésios 2:8 (NT)' },
             ] as const
           ).map((sample) => (
             <button
@@ -528,7 +554,7 @@ export function ExegesisLabView({
                       verse: dossier.verse,
                     })
                   }
-                  className="inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] px-3 py-1.5 text-xs font-medium text-[var(--dalet-olive)] hover:bg-[var(--dalet-olive)] hover:text-[#F5F5F0]"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] px-3 py-1.5 text-xs font-medium text-[var(--dalet-olive)] hover:bg-[var(--dalet-olive)] hover:text-[var(--dalet-on-olive)]"
                 >
                   <BookOpen className="h-3.5 w-3.5" strokeWidth={1.75} />
                   <span>Abrir no Leitor</span>
@@ -834,7 +860,7 @@ export function ExegesisLabView({
                             verse: cr.verse,
                           })
                         }
-                        className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] px-3 py-1 text-xs font-medium text-[var(--dalet-olive)] hover:bg-[var(--dalet-olive)] hover:text-[#F5F5F0]"
+                        className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] px-3 py-1 text-xs font-medium text-[var(--dalet-olive)] hover:bg-[var(--dalet-olive)] hover:text-[var(--dalet-on-olive)]"
                       >
                         <BookOpen className="h-3 w-3" />
                         <span>Ler passagem</span>

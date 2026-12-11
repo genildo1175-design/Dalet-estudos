@@ -11,6 +11,7 @@ import {
   RotateCcw,
   Search,
 } from 'lucide-react';
+import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { MorphologicalWordPanel } from './MorphologicalWordPanel';
 import type {
   MorphologicalAnalysisRecord,
@@ -75,6 +76,7 @@ export function MorphologyWorkspaceView({
   const [passages, setPassages] = useState<MorphologyPassageSpecimen[]>([]);
   const [selectedRecord, setSelectedRecord] =
     useState<MorphologicalAnalysisRecord | null>(null);
+  const [detailSheetOpen, setDetailSheetOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [response, setResponse] = useState<MorphologySearchResponse | null>(
     null,
@@ -115,6 +117,7 @@ export function MorphologyWorkspaceView({
         .then((match) => {
           if (active && match) {
             setSelectedRecord(match);
+            setDetailSheetOpen(true);
           }
         });
     }
@@ -236,7 +239,7 @@ export function MorphologyWorkspaceView({
                 className={[
                   'rounded-md border px-3 py-1.5 text-xs font-medium transition-colors',
                   active
-                    ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[#F5F5F0]'
+                    ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[var(--dalet-on-olive)]'
                     : 'border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] text-[var(--dalet-text)] hover:border-[var(--dalet-border-strong)]',
                 ].join(' ')}
               >
@@ -268,7 +271,7 @@ export function MorphologyWorkspaceView({
               <button
                 type="submit"
                 disabled={isLoading}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-5 text-sm font-medium text-[#F5F5F0] transition-colors hover:bg-[var(--dalet-olive-deep)] disabled:opacity-50"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-5 text-sm font-medium text-[var(--dalet-on-olive)] transition-colors hover:bg-[var(--dalet-olive-deep)] disabled:opacity-50"
               >
                 {isLoading ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -304,7 +307,7 @@ export function MorphologyWorkspaceView({
                   className={[
                     'rounded border px-2.5 py-1 text-xs font-medium transition-colors',
                     selected
-                      ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[#F5F5F0]'
+                      ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[var(--dalet-on-olive)]'
                       : 'border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-text-muted)] hover:border-[var(--dalet-border-strong)] hover:text-[var(--dalet-text)]',
                   ].join(' ')}
                 >
@@ -332,9 +335,9 @@ export function MorphologyWorkspaceView({
         </div>
       )}
 
-      {/* Área em 2 colunas: Seleção Interlinear + Lista à esquerda | Painel Independente à direita */}
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-        <div className="space-y-6 xl:col-span-7">
+      {/* Área principal ampla com abertura de detalhes morfológicos em Bottom Sheet */}
+      <div className="space-y-6">
+        <div className="space-y-6">
           {/* Seleção interlinear direta */}
           <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6">
             <div className="border-b border-[var(--dalet-border)] pb-3">
@@ -373,11 +376,14 @@ export function MorphologyWorkspaceView({
                           <button
                             key={token.id}
                             type="button"
-                            onClick={() => setSelectedRecord(token)}
+                            onClick={() => {
+                              setSelectedRecord(token);
+                              setDetailSheetOpen(true);
+                            }}
                             className={[
                               'flex flex-col items-center rounded-md border px-3 py-2 text-center transition-colors',
                               isSelected
-                                ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[#F5F5F0]'
+                                ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[var(--dalet-on-olive)]'
                                 : 'border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] text-[var(--dalet-text)] hover:border-[var(--dalet-border-strong)]',
                             ].join(' ')}
                           >
@@ -391,7 +397,7 @@ export function MorphologyWorkspaceView({
                               className={[
                                 'mt-0.5 text-[11px]',
                                 isSelected
-                                  ? 'text-[#F5F5F0]/85'
+                                  ? 'text-[var(--dalet-on-olive)]/85'
                                   : 'text-[var(--dalet-text-muted)]',
                               ].join(' ')}
                             >
@@ -401,7 +407,7 @@ export function MorphologyWorkspaceView({
                               className={[
                                 'mt-0.5 font-mono text-[10px]',
                                 isSelected
-                                  ? 'text-[#F5F5F0]/75'
+                                  ? 'text-[var(--dalet-on-olive)]/75'
                                   : 'text-[var(--dalet-text-subtle)]',
                               ].join(' ')}
                             >
@@ -456,7 +462,10 @@ export function MorphologyWorkspaceView({
                     <li key={item.id} className="py-3 first:pt-2 last:pb-0">
                       <button
                         type="button"
-                        onClick={() => setSelectedRecord(item)}
+                        onClick={() => {
+                          setSelectedRecord(item);
+                          setDetailSheetOpen(true);
+                        }}
                         className="group flex w-full items-center justify-between gap-3 text-left"
                       >
                         <div>
@@ -537,15 +546,28 @@ export function MorphologyWorkspaceView({
           </section>
         </div>
 
-        {/* Painel independente de Análise Morfológica */}
-        <div className="xl:col-span-5">
-          <div className="xl:sticky xl:top-6">
-            <MorphologicalWordPanel
-              record={selectedRecord}
-              hostBridge={hostBridge}
-            />
-          </div>
-        </div>
+        <DaletBottomSheet
+          isOpen={detailSheetOpen && Boolean(selectedRecord)}
+          onClose={() => setDetailSheetOpen(false)}
+          size="lg"
+          subtitle={
+            selectedRecord
+              ? `${selectedRecord.reference} · ${selectedRecord.grammaticalCode}`
+              : undefined
+          }
+          title={
+            selectedRecord
+              ? `${selectedRecord.surfaceForm} (${selectedRecord.transliteration})`
+              : 'Análise Morfológica'
+          }
+          ariaLabel="Painel de análise morfológica"
+          contentClassName="p-4 sm:p-5"
+        >
+          <MorphologicalWordPanel
+            record={selectedRecord}
+            hostBridge={hostBridge}
+          />
+        </DaletBottomSheet>
       </div>
     </div>
   );

@@ -15,6 +15,8 @@ import {
   Loader2,
   Search,
 } from 'lucide-react';
+import { normalizeCanonicalBookId } from '../services/studyContextBridge';
+import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import {
   CrossReferenceNetworkGraph,
   NATURE_META,
@@ -38,6 +40,7 @@ export interface CrossReferencesWorkspaceViewProps {
   initialBookId?: string;
   initialChapter?: number;
   initialVerse?: number | null;
+  keywordRequest?: { term: string; nonce: number } | null;
 }
 
 const SEARCH_MODES: Array<{ id: CrossRefSearchMode; label: string }> = [
@@ -66,9 +69,11 @@ export function CrossReferencesWorkspaceView({
   initialBookId = 'gen',
   initialChapter = 3,
   initialVerse = null,
+  keywordRequest = null,
 }: CrossReferencesWorkspaceViewProps) {
+  const normalizedInitialBookId = normalizeCanonicalBookId(initialBookId);
   const [mode, setMode] = useState<CrossRefSearchMode>('versiculo');
-  const [bookId, setBookId] = useState(initialBookId);
+  const [bookId, setBookId] = useState(normalizedInitialBookId);
   const [chapter, setChapter] = useState(initialChapter);
   const [verseInput, setVerseInput] = useState<string>(
     initialVerse !== null ? String(initialVerse) : '',
@@ -86,6 +91,7 @@ export function CrossReferencesWorkspaceView({
   const [result, setResult] = useState<CrossRefQueryResult | null>(null);
   const [selectedConnection, setSelectedConnection] =
     useState<CrossReferenceConnection | null>(null);
+  const [connectionSheetOpen, setConnectionSheetOpen] = useState(false);
   const [history, setHistory] = useState<HistoryJumpItem[]>([]);
 
   const currentBook = useMemo(
@@ -127,9 +133,16 @@ export function CrossReferencesWorkspaceView({
   );
 
   useEffect(() => {
+    const nextBookId = normalizeCanonicalBookId(initialBookId);
+    setMode('versiculo');
+    setBookId(nextBookId);
+    setChapter(initialChapter);
+    setVerseInput(initialVerse !== null ? String(initialVerse) : '');
+    setPage(1);
+
     const initialQuery: CrossRefQuery = {
       mode: 'versiculo',
-      bookId: initialBookId,
+      bookId: nextBookId,
       chapter: initialChapter,
       verse: initialVerse,
       keywordQuery: '',
@@ -140,6 +153,29 @@ export function CrossReferencesWorkspaceView({
     };
     void runQuery(initialQuery, true);
   }, [initialBookId, initialChapter, initialVerse, runQuery]);
+
+  useEffect(() => {
+    if (!keywordRequest || !keywordRequest.term.trim()) return;
+    const term = keywordRequest.term.trim();
+    setMode('palavra');
+    setKeywordQuery(term);
+    setPage(1);
+    void runQuery(
+      {
+        mode: 'palavra',
+        bookId,
+        chapter,
+        verse: null,
+        keywordQuery: term,
+        natureFilter: 'all',
+        testamentBridge: 'all',
+        page: 1,
+        pageSize,
+      },
+      true,
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [keywordRequest?.nonce]);
 
   const buildCurrentQuery = (overrides: Partial<CrossRefQuery> = {}): CrossRefQuery => {
     const parsedVerse = verseInput.trim()
@@ -210,8 +246,10 @@ export function CrossReferencesWorkspaceView({
   };
 
   const handlePivotToPassage = (conn: CrossReferenceConnection) => {
+    setConnectionSheetOpen(false);
+    const targetId = normalizeCanonicalBookId(conn.targetBookId);
     setMode('versiculo');
-    setBookId(conn.targetBookId);
+    setBookId(targetId);
     setChapter(conn.targetChapter);
     setVerseInput('');
     setKeywordQuery('');
@@ -221,7 +259,7 @@ export function CrossReferencesWorkspaceView({
     void runQuery(
       {
         mode: 'versiculo',
-        bookId: conn.targetBookId,
+        bookId: targetId,
         chapter: conn.targetChapter,
         verse: null,
         keywordQuery: '',
@@ -273,7 +311,7 @@ export function CrossReferencesWorkspaceView({
               onClick={() => handleSelectMode(item.id)}
               className={`rounded-md border px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
                 mode === item.id
-                  ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[#F5F5F0]'
+                  ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[var(--dalet-on-olive)]'
                   : 'border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] text-[var(--dalet-text-muted)] hover:border-[var(--dalet-olive)] hover:text-[var(--dalet-text)]'
               }`}
             >
@@ -400,7 +438,7 @@ export function CrossReferencesWorkspaceView({
             <button
               type="submit"
               disabled={isLoading}
-              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-4 text-xs font-medium text-[#F5F5F0] hover:bg-[var(--dalet-olive-deep)] disabled:opacity-50"
+              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-4 text-xs font-medium text-[var(--dalet-on-olive)] hover:bg-[var(--dalet-olive-deep)] disabled:opacity-50"
             >
               {isLoading ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -524,15 +562,18 @@ export function CrossReferencesWorkspaceView({
       )}
 
       {!isLoading && result && (
-        <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-          {/* Coluna principal: Rede visual + Lista paginada */}
-          <div className="space-y-6 xl:col-span-8">
+        <div className="space-y-6">
+          {/* Coluna principal em largura total: Rede visual + Lista paginada */}
+          <div className="space-y-6">
             <CrossReferenceNetworkGraph
               anchorLabel={result.anchorLabel}
               anchorTestament={result.anchorTestament}
               connections={result.items}
               selectedConnectionId={selectedConnection?.id ?? null}
-              onSelectConnection={(conn) => setSelectedConnection(conn)}
+              onSelectConnection={(conn) => {
+                setSelectedConnection(conn);
+                setConnectionSheetOpen(true);
+              }}
             />
 
             {/* Lista estruturada e paginada das conexões */}
@@ -588,8 +629,11 @@ export function CrossReferencesWorkspaceView({
                               <ArrowRight className="inline h-3 w-3 text-[var(--dalet-text-subtle)]" />
                               <button
                                 type="button"
-                                onClick={() => setSelectedConnection(conn)}
-                                className="text-sm font-semibold text-[var(--dalet-olive)] hover:underline"
+                                onClick={() => {
+                                  setSelectedConnection(conn);
+                                  setConnectionSheetOpen(true);
+                                }}
+                                className="text-sm font-semibold text-[var(--dalet-olive)] hover:underline cursor-pointer"
                               >
                                 {conn.targetVerseLabel}
                               </button>
@@ -633,7 +677,7 @@ export function CrossReferencesWorkspaceView({
                                     relationLabel: meta.label,
                                   })
                                 }
-                                className="inline-flex items-center gap-1 rounded border border-[var(--dalet-olive)] px-2.5 py-1 text-[11px] font-medium text-[var(--dalet-olive)] hover:bg-[var(--dalet-olive)] hover:text-[#F5F5F0]"
+                                className="inline-flex items-center gap-1 rounded border border-[var(--dalet-olive)] px-2.5 py-1 text-[11px] font-medium text-[var(--dalet-olive)] hover:bg-[var(--dalet-olive)] hover:text-[var(--dalet-on-olive)]"
                               >
                                 <BookOpen className="h-3 w-3" />
                                 <span>Ler</span>
@@ -709,149 +753,144 @@ export function CrossReferencesWorkspaceView({
             </section>
           </div>
 
-          {/* Inspetor lateral da conexão selecionada */}
-          <div className="xl:col-span-4">
-            <aside
-              aria-label="Detalhes da conexão intertextual"
-              className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5 space-y-4 xl:sticky xl:top-6"
-            >
-              <div className="border-b border-[var(--dalet-border)] pb-3">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--dalet-gold)]">
-                  Inspetor de Conexão
-                </p>
-                <h3 className="dalet-serif mt-0.5 text-xl font-semibold text-[var(--dalet-text)]">
-                  {selectedConnection
-                    ? selectedConnection.targetVerseLabel
-                    : 'Selecione um nó na rede'}
-                </h3>
-              </div>
+          {/* Bottom Sheet de inspeção detalhada da conexão selecionada */}
+          <DaletBottomSheet
+            isOpen={connectionSheetOpen && Boolean(selectedConnection)}
+            onClose={() => setConnectionSheetOpen(false)}
+            size="lg"
+            subtitle={
+              selectedConnection
+                ? `Conexão Intertextual · ${NATURE_META[selectedConnection.nature].label}`
+                : undefined
+            }
+            title={
+              selectedConnection
+                ? selectedConnection.targetVerseLabel
+                : 'Inspetor de Conexão'
+            }
+            ariaLabel="Detalhes da conexão intertextual"
+            contentClassName="p-4 sm:p-5"
+          >
+            {selectedConnection && (
+              <div className="space-y-4 text-xs">
+                <div className="rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] p-3 space-y-1">
+                  <p className="font-semibold text-[var(--dalet-olive)]">
+                    Natureza: {NATURE_META[selectedConnection.nature].label}
+                  </p>
+                  <p className="text-[var(--dalet-text-muted)]">
+                    {selectedConnection.sourceVerseLabel} →{' '}
+                    {selectedConnection.targetVerseLabel} (
+                    {selectedConnection.sourceTestament} →{' '}
+                    {selectedConnection.targetTestament})
+                  </p>
+                </div>
 
-              {!selectedConnection ? (
-                <p className="text-xs leading-relaxed text-[var(--dalet-text-muted)]">
-                  Clique em qualquer passagem no grafo ou na lista ao lado para
-                  inspecionar a natureza do vínculo, a justificativa textual, os
-                  eixos compartilhados e a fonte documental.
-                </p>
-              ) : (
-                <div className="space-y-4 text-xs">
-                  <div className="rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] p-3 space-y-1">
-                    <p className="font-semibold text-[var(--dalet-olive)]">
-                      Natureza: {NATURE_META[selectedConnection.nature].label}
-                    </p>
-                    <p className="text-[var(--dalet-text-muted)]">
-                      {selectedConnection.sourceVerseLabel} →{' '}
-                      {selectedConnection.targetVerseLabel} (
-                      {selectedConnection.sourceTestament} →{' '}
-                      {selectedConnection.targetTestament})
-                    </p>
-                  </div>
+                <div>
+                  <h4 className="font-semibold uppercase tracking-[0.06em] text-[var(--dalet-olive)]">
+                    Justificativa Textual
+                  </h4>
+                  <p className="mt-1 leading-relaxed text-[var(--dalet-text)]">
+                    {selectedConnection.textualJustification}
+                  </p>
+                </div>
 
-                  <div>
-                    <h4 className="font-semibold uppercase tracking-[0.06em] text-[var(--dalet-olive)]">
-                      Justificativa Textual
-                    </h4>
-                    <p className="mt-1 leading-relaxed text-[var(--dalet-text)]">
-                      {selectedConnection.textualJustification}
-                    </p>
-                  </div>
+                <div className="rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] p-3">
+                  <h4 className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--dalet-gold)]">
+                    Distinção Metodológica
+                  </h4>
+                  <p className="mt-1 leading-relaxed text-[var(--dalet-text-muted)]">
+                    {selectedConnection.methodologicalNote}
+                  </p>
+                </div>
 
-                  <div className="rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] p-3">
-                    <h4 className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--dalet-gold)]">
-                      Distinção Metodológica
-                    </h4>
-                    <p className="mt-1 leading-relaxed text-[var(--dalet-text-muted)]">
-                      {selectedConnection.methodologicalNote}
-                    </p>
-                  </div>
-
-                  <dl className="divide-y divide-[var(--dalet-border)]">
-                    {selectedConnection.sharedKeywords.length > 0 && (
-                      <div className="py-2.5 first:pt-0">
-                        <dt className="font-semibold text-[var(--dalet-text)]">
-                          Palavras compartilhadas
-                        </dt>
-                        <dd className="mt-0.5 text-[var(--dalet-text-muted)]">
-                          {selectedConnection.sharedKeywords.join(' · ')}
-                        </dd>
-                      </div>
-                    )}
-                    {selectedConnection.themes.length > 0 && (
-                      <div className="py-2.5">
-                        <dt className="font-semibold text-[var(--dalet-text)]">
-                          Temas relacionados
-                        </dt>
-                        <dd className="mt-0.5 text-[var(--dalet-text-muted)]">
-                          {selectedConnection.themes.join(' · ')}
-                        </dd>
-                      </div>
-                    )}
-                    {selectedConnection.characters.length > 0 && (
-                      <div className="py-2.5">
-                        <dt className="font-semibold text-[var(--dalet-text)]">
-                          Personagens
-                        </dt>
-                        <dd className="mt-0.5 text-[var(--dalet-text-muted)]">
-                          {selectedConnection.characters.join(' · ')}
-                        </dd>
-                      </div>
-                    )}
-                    {selectedConnection.events.length > 0 && (
-                      <div className="py-2.5">
-                        <dt className="font-semibold text-[var(--dalet-text)]">
-                          Acontecimentos
-                        </dt>
-                        <dd className="mt-0.5 text-[var(--dalet-text-muted)]">
-                          {selectedConnection.events.join(' · ')}
-                        </dd>
-                      </div>
-                    )}
-                    <div className="pt-2.5">
+                <dl className="divide-y divide-[var(--dalet-border)]">
+                  {selectedConnection.sharedKeywords.length > 0 && (
+                    <div className="py-2.5 first:pt-0">
                       <dt className="font-semibold text-[var(--dalet-text)]">
-                        Fonte / Aparato
+                        Palavras compartilhadas
                       </dt>
                       <dd className="mt-0.5 text-[var(--dalet-text-muted)]">
-                        {selectedConnection.sourceCitation}
+                        {selectedConnection.sharedKeywords.join(' · ')}
                       </dd>
                     </div>
-                  </dl>
-
-                  <div className="flex flex-col gap-2 border-t border-[var(--dalet-border)] pt-3">
-                    <button
-                      type="button"
-                      onClick={() => handlePivotToPassage(selectedConnection)}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-3 py-2 text-xs font-medium text-[#F5F5F0] hover:bg-[var(--dalet-olive-deep)]"
-                    >
-                      <GitFork className="h-3.5 w-3.5" />
-                      <span>
-                        Explorar conexões de {selectedConnection.targetBookName}{' '}
-                        {selectedConnection.targetChapter}
-                      </span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() =>
-                        hostBridge.openVerseInReader({
-                          bookId: selectedConnection.targetBookId,
-                          bookName: selectedConnection.targetBookName,
-                          chapter: selectedConnection.targetChapter,
-                          verse: selectedConnection.targetVerse,
-                          relationLabel:
-                            NATURE_META[selectedConnection.nature].label,
-                        })
-                      }
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-[var(--dalet-border-strong)] bg-[var(--dalet-surface-subtle)] px-3 py-2 text-xs font-medium text-[var(--dalet-text)] hover:border-[var(--dalet-olive)] hover:text-[var(--dalet-olive)]"
-                    >
-                      <BookOpen className="h-3.5 w-3.5" />
-                      <span>
-                        Abrir {selectedConnection.targetVerseLabel} no Leitor
-                      </span>
-                    </button>
+                  )}
+                  {selectedConnection.themes.length > 0 && (
+                    <div className="py-2.5">
+                      <dt className="font-semibold text-[var(--dalet-text)]">
+                        Temas relacionados
+                      </dt>
+                      <dd className="mt-0.5 text-[var(--dalet-text-muted)]">
+                        {selectedConnection.themes.join(' · ')}
+                      </dd>
+                    </div>
+                  )}
+                  {selectedConnection.characters.length > 0 && (
+                    <div className="py-2.5">
+                      <dt className="font-semibold text-[var(--dalet-text)]">
+                        Personagens
+                      </dt>
+                      <dd className="mt-0.5 text-[var(--dalet-text-muted)]">
+                        {selectedConnection.characters.join(' · ')}
+                      </dd>
+                    </div>
+                  )}
+                  {selectedConnection.events.length > 0 && (
+                    <div className="py-2.5">
+                      <dt className="font-semibold text-[var(--dalet-text)]">
+                        Acontecimentos
+                      </dt>
+                      <dd className="mt-0.5 text-[var(--dalet-text-muted)]">
+                        {selectedConnection.events.join(' · ')}
+                      </dd>
+                    </div>
+                  )}
+                  <div className="pt-2.5">
+                    <dt className="font-semibold text-[var(--dalet-text)]">
+                      Fonte / Aparato
+                    </dt>
+                    <dd className="mt-0.5 text-[var(--dalet-text-muted)]">
+                      {selectedConnection.sourceCitation}
+                    </dd>
                   </div>
+                </dl>
+
+                <div className="flex flex-col sm:flex-row gap-2 border-t border-[var(--dalet-border)] pt-3">
+                  <button
+                    type="button"
+                    onClick={() => handlePivotToPassage(selectedConnection)}
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-3 py-2 text-xs font-medium text-[var(--dalet-on-olive)] hover:bg-[var(--dalet-olive-deep)] cursor-pointer"
+                  >
+                    <GitFork className="h-3.5 w-3.5" />
+                    <span>
+                      Explorar conexões de {selectedConnection.targetBookName}{' '}
+                      {selectedConnection.targetChapter}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setConnectionSheetOpen(false);
+                      hostBridge.openVerseInReader({
+                        bookId: selectedConnection.targetBookId,
+                        bookName: selectedConnection.targetBookName,
+                        chapter: selectedConnection.targetChapter,
+                        verse: selectedConnection.targetVerse,
+                        relationLabel:
+                          NATURE_META[selectedConnection.nature].label,
+                      });
+                    }}
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-md border border-[var(--dalet-border-strong)] bg-[var(--dalet-surface-subtle)] px-3 py-2 text-xs font-medium text-[var(--dalet-text)] hover:border-[var(--dalet-olive)] hover:text-[var(--dalet-olive)] cursor-pointer"
+                  >
+                    <BookOpen className="h-3.5 w-3.5" />
+                    <span>
+                      Abrir {selectedConnection.targetVerseLabel} no Leitor
+                    </span>
+                  </button>
                 </div>
-              )}
-            </aside>
-          </div>
+              </div>
+            )}
+          </DaletBottomSheet>
         </div>
       )}
     </div>

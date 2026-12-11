@@ -1,27 +1,474 @@
 import 'dotenv/config';
-import express, { type Request, type Response } from 'express';
+import express, {
+  type NextFunction,
+  type Request,
+  type Response,
+} from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { GoogleGenAI, Type } from '@google/genai';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { BIBLICAL_BOOKS } from './src/dalet/data/biblicalBooks';
+import { BIBLICAL_BOOKS } from './src/dalet/data/biblicalBooks.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT || 3000);
 const isProduction = process.env.NODE_ENV === 'production';
 
-interface ExegesisAssistRequestBody {
-  reference?: string;
-  bookName?: string;
+// Rate limiting em memória por IP para as rotas Gemini.
+// LIMITAÇÃO CONHECIDA: este controle protege cada instância individual do servidor
+// em memória e não é compartilhado/global entre múltiplas instâncias horizontais.
+const GEMINI_RATE_LIMIT_WINDOW_MS = 60_000;
+const GEMINI_RATE_LIMIT_MAX_REQUESTS = 15;
+const GEMINI_RATE_LIMIT_MAX_BUCKETS = 5_000;
+const GEMINI_JSON_BODY_LIMIT = '32kb';
+
+interface RateLimitBucket {
+  count: number;
+  resetAt: number;
+}
+
+const geminiRateLimitBuckets = new Map<string, RateLimitBucket>();
+
+function pruneExpiredRateLimits(now: number): void {
+  for (const [ip, bucket] of geminiRateLimitBuckets) {
+    if (bucket.resetAt <= now) {
+      geminiRateLimitBuckets.delete(ip);
+    }
+  }
+}
+
+const rateLimitCleanupTimer = setInterval(() => {
+  pruneExpiredRateLimits(Date.now());
+}, GEMINI_RATE_LIMIT_WINDOW_MS);
+rateLimitCleanupTimer.unref();
+
+function extractClientIp(req: Request): string {
+  const rawIp = req.ip || req.socket.remoteAddress || 'unknown';
+  return rawIp.startsWith('::ffff:') ? rawIp.slice(7) : rawIp;
+}
+
+function geminiRateLimitMiddleware(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): void {
+  const now = Date.now();
+  const clientIp = extractClientIp(req);
+
+  let bucket = geminiRateLimitBuckets.get(clientIp);
+  if (!bucket || bucket.resetAt <= now) {
+    if (!bucket && geminiRateLimitBuckets.size >= GEMINI_RATE_LIMIT_MAX_BUCKETS) {
+      pruneExpiredRateLimits(now);
+      if (geminiRateLimitBuckets.size >= GEMINI_RATE_LIMIT_MAX_BUCKETS) {
+        const oldestKey = geminiRateLimitBuckets.keys().next().value;
+        if (oldestKey) geminiRateLimitBuckets.delete(oldestKey);
+      }
+    }
+    bucket = { count: 0, resetAt: now + GEMINI_RATE_LIMIT_WINDOW_MS };
+  }
+
+  if (bucket.count >= GEMINI_RATE_LIMIT_MAX_REQUESTS) {
+    const retryAfterSeconds = Math.max(
+      1,
+      Math.ceil((bucket.resetAt - now) / 1000),
+    );
+    res.setHeader('Retry-After', String(retryAfterSeconds));
+    res.setHeader('X-RateLimit-Limit', String(GEMINI_RATE_LIMIT_MAX_REQUESTS));
+    res.setHeader('X-RateLimit-Remaining', '0');
+    res.setHeader(
+      'X-RateLimit-Reset',
+      String(Math.ceil(bucket.resetAt / 1000)),
+    );
+    res.status(429).json({
+      error:
+        'Limite de requisições de assistência atingido temporariamente. Aguarde alguns segundos antes de tentar novamente.',
+    });
+    return;
+  }
+
+  bucket.count += 1;
+  // Renova inserção para manter ordem aproximada de uso caso o teto de buckets seja atingido
+  geminiRateLimitBuckets.delete(clientIp);
+  geminiRateLimitBuckets.set(clientIp, bucket);
+
+  const remaining = Math.max(0, GEMINI_RATE_LIMIT_MAX_REQUESTS - bucket.count);
+  res.setHeader('X-RateLimit-Limit', String(GEMINI_RATE_LIMIT_MAX_REQUESTS));
+  res.setHeader('X-RateLimit-Remaining', String(remaining));
+  res.setHeader('X-RateLimit-Reset', String(Math.ceil(bucket.resetAt / 1000)));
+  next();
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+interface ValidationErrorResult {
+  ok: false;
+  status: 400 | 413;
+  error: string;
+}
+
+interface ValidationSuccessResult<T> {
+  ok: true;
+  data: T;
+}
+
+type ValidationResult<T> = ValidationErrorResult | ValidationSuccessResult<T>;
+
+function readValidatedString(
+  obj: Record<string, unknown>,
+  field: string,
+  options: { required?: boolean; maxLength: number; fieldLabel: string },
+): ValidationResult<string> {
+  const raw = obj[field];
+  if (raw === undefined) {
+    if (options.required) {
+      return {
+        ok: false,
+        status: 400,
+        error: `O campo "${options.fieldLabel}" é obrigatório.`,
+      };
+    }
+    return { ok: true, data: '' };
+  }
+
+  if (typeof raw !== 'string') {
+    return {
+      ok: false,
+      status: 400,
+      error: `Tipo inválido para o campo "${options.fieldLabel}": esperado texto.`,
+    };
+  }
+
+  if (raw.length > options.maxLength) {
+    return {
+      ok: false,
+      status: 413,
+      error: `O campo "${options.fieldLabel}" excede o tamanho máximo permitido (${options.maxLength} caracteres).`,
+    };
+  }
+
+  const trimmed = raw.trim();
+  if (options.required && !trimmed) {
+    return {
+      ok: false,
+      status: 400,
+      error: `O campo "${options.fieldLabel}" não pode estar vazio.`,
+    };
+  }
+
+  return { ok: true, data: trimmed };
+}
+
+function readOptionalPositiveInt(
+  obj: Record<string, unknown>,
+  field: string,
+  maxValue: number,
+  fieldLabel: string,
+): ValidationResult<number | undefined> {
+  const raw = obj[field];
+  if (raw === undefined) {
+    return { ok: true, data: undefined };
+  }
+  if (typeof raw !== 'number' || !Number.isInteger(raw) || raw < 1 || raw > maxValue) {
+    return {
+      ok: false,
+      status: 400,
+      error: `Valor inválido para "${fieldLabel}".`,
+    };
+  }
+  return { ok: true, data: raw };
+}
+
+interface ValidatedExegesisBody {
+  reference: string;
+  bookName: string;
   chapter?: number;
   verse?: number;
-  literaryGenre?: string;
-  documentedContextSummary?: string;
-  researcherNotesSummary?: string;
-  researcherFocus?: string;
+  literaryGenre: string;
+  documentedContextSummary: string;
+  researcherNotesSummary: string;
+  researcherFocus: string;
+}
+
+function validateExegesisBody(body: unknown): ValidationResult<ValidatedExegesisBody> {
+  if (!isPlainObject(body)) {
+    return {
+      ok: false,
+      status: 400,
+      error: 'Corpo da requisição inválido: esperado um objeto JSON.',
+    };
+  }
+
+  if (Object.keys(body).length > 16) {
+    return {
+      ok: false,
+      status: 400,
+      error: 'Quantidade excessiva de campos na requisição.',
+    };
+  }
+
+  const reference = readValidatedString(body, 'reference', {
+    required: true,
+    maxLength: 120,
+    fieldLabel: 'reference',
+  });
+  if (!reference.ok) return reference;
+
+  const bookName = readValidatedString(body, 'bookName', {
+    maxLength: 80,
+    fieldLabel: 'bookName',
+  });
+  if (!bookName.ok) return bookName;
+
+  const chapter = readOptionalPositiveInt(body, 'chapter', 150, 'chapter');
+  if (!chapter.ok) return chapter;
+
+  const verse = readOptionalPositiveInt(body, 'verse', 200, 'verse');
+  if (!verse.ok) return verse;
+
+  const literaryGenre = readValidatedString(body, 'literaryGenre', {
+    maxLength: 200,
+    fieldLabel: 'literaryGenre',
+  });
+  if (!literaryGenre.ok) return literaryGenre;
+
+  const documentedContextSummary = readValidatedString(body, 'documentedContextSummary', {
+    maxLength: 4500,
+    fieldLabel: 'documentedContextSummary',
+  });
+  if (!documentedContextSummary.ok) return documentedContextSummary;
+
+  const researcherNotesSummary = readValidatedString(body, 'researcherNotesSummary', {
+    maxLength: 3500,
+    fieldLabel: 'researcherNotesSummary',
+  });
+  if (!researcherNotesSummary.ok) return researcherNotesSummary;
+
+  const researcherFocus = readValidatedString(body, 'researcherFocus', {
+    maxLength: 800,
+    fieldLabel: 'researcherFocus',
+  });
+  if (!researcherFocus.ok) return researcherFocus;
+
+  return {
+    ok: true,
+    data: {
+      reference: reference.data,
+      bookName: bookName.data,
+      chapter: chapter.data,
+      verse: verse.data,
+      literaryGenre: literaryGenre.data,
+      documentedContextSummary: documentedContextSummary.data,
+      researcherNotesSummary: researcherNotesSummary.data,
+      researcherFocus: researcherFocus.data,
+    },
+  };
+}
+
+interface ValidatedHermeneuticsBody {
+  reference: string;
+  literaryGenre: string;
+  contextSummary: string;
+  possibilitiesSummary: string;
+  researcherSummary: string;
+  researcherFocus: string;
+}
+
+function validateHermeneuticsBody(
+  body: unknown,
+): ValidationResult<ValidatedHermeneuticsBody> {
+  if (!isPlainObject(body)) {
+    return {
+      ok: false,
+      status: 400,
+      error: 'Corpo da requisição inválido: esperado um objeto JSON.',
+    };
+  }
+
+  if (Object.keys(body).length > 16) {
+    return {
+      ok: false,
+      status: 400,
+      error: 'Quantidade excessiva de campos na requisição.',
+    };
+  }
+
+  const reference = readValidatedString(body, 'reference', {
+    required: true,
+    maxLength: 120,
+    fieldLabel: 'reference',
+  });
+  if (!reference.ok) return reference;
+
+  const literaryGenre = readValidatedString(body, 'literaryGenre', {
+    maxLength: 200,
+    fieldLabel: 'literaryGenre',
+  });
+  if (!literaryGenre.ok) return literaryGenre;
+
+  const contextSummary = readValidatedString(body, 'contextSummary', {
+    maxLength: 4500,
+    fieldLabel: 'contextSummary',
+  });
+  if (!contextSummary.ok) return contextSummary;
+
+  const possibilitiesSummary = readValidatedString(body, 'possibilitiesSummary', {
+    maxLength: 4000,
+    fieldLabel: 'possibilitiesSummary',
+  });
+  if (!possibilitiesSummary.ok) return possibilitiesSummary;
+
+  const researcherSummary = readValidatedString(body, 'researcherSummary', {
+    maxLength: 3500,
+    fieldLabel: 'researcherSummary',
+  });
+  if (!researcherSummary.ok) return researcherSummary;
+
+  const researcherFocus = readValidatedString(body, 'researcherFocus', {
+    maxLength: 800,
+    fieldLabel: 'researcherFocus',
+  });
+  if (!researcherFocus.ok) return researcherFocus;
+
+  return {
+    ok: true,
+    data: {
+      reference: reference.data,
+      literaryGenre: literaryGenre.data,
+      contextSummary: contextSummary.data,
+      possibilitiesSummary: possibilitiesSummary.data,
+      researcherSummary: researcherSummary.data,
+      researcherFocus: researcherFocus.data,
+    },
+  };
+}
+
+interface ValidatedAssistantBody {
+  mode: string;
+  modeLabel: string;
+  query: string;
+  reference: string;
+  strongCode: string;
+  verifiedContext: string;
+  researcherNotes: string;
+}
+
+function validateAssistantBody(body: unknown): ValidationResult<ValidatedAssistantBody> {
+  if (!isPlainObject(body)) {
+    return {
+      ok: false,
+      status: 400,
+      error: 'Corpo da requisição inválido: esperado um objeto JSON.',
+    };
+  }
+
+  if (Object.keys(body).length > 16) {
+    return {
+      ok: false,
+      status: 400,
+      error: 'Quantidade excessiva de campos na requisição.',
+    };
+  }
+
+  const mode = readValidatedString(body, 'mode', {
+    maxLength: 60,
+    fieldLabel: 'mode',
+  });
+  if (!mode.ok) return mode;
+
+  const modeLabel = readValidatedString(body, 'modeLabel', {
+    maxLength: 120,
+    fieldLabel: 'modeLabel',
+  });
+  if (!modeLabel.ok) return modeLabel;
+
+  const query = readValidatedString(body, 'query', {
+    maxLength: 1200,
+    fieldLabel: 'query',
+  });
+  if (!query.ok) return query;
+
+  const reference = readValidatedString(body, 'reference', {
+    maxLength: 120,
+    fieldLabel: 'reference',
+  });
+  if (!reference.ok) return reference;
+
+  const strongCode = readValidatedString(body, 'strongCode', {
+    maxLength: 24,
+    fieldLabel: 'strongCode',
+  });
+  if (!strongCode.ok) return strongCode;
+
+  const verifiedContext = readValidatedString(body, 'verifiedContext', {
+    maxLength: 6000,
+    fieldLabel: 'verifiedContext',
+  });
+  if (!verifiedContext.ok) return verifiedContext;
+
+  const researcherNotes = readValidatedString(body, 'researcherNotes', {
+    maxLength: 1500,
+    fieldLabel: 'researcherNotes',
+  });
+  if (!researcherNotes.ok) return researcherNotes;
+
+  if (!query.data && !reference.data && !strongCode.data) {
+    return {
+      ok: false,
+      status: 400,
+      error:
+        'Informe uma pergunta, referência bíblica ou código Strong para iniciar a investigação.',
+    };
+  }
+
+  const resolvedMode = mode.data || 'passagens';
+  return {
+    ok: true,
+    data: {
+      mode: resolvedMode,
+      modeLabel: modeLabel.data || resolvedMode,
+      query: query.data,
+      reference: reference.data,
+      strongCode: strongCode.data,
+      verifiedContext: verifiedContext.data,
+      researcherNotes: researcherNotes.data,
+    },
+  };
+}
+
+function escapeIlikePattern(value: string): string {
+  return value.replace(/[\\%_]/g, '\\$&');
+}
+
+function isAllowedApiOrigin(originHeader: string, req: Request): boolean {
+  let parsed: URL;
+  try {
+    parsed = new URL(originHeader);
+  } catch {
+    return false;
+  }
+
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+    return false;
+  }
+
+  const hostname = parsed.hostname.toLowerCase();
+  if (hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '::1') {
+    return true;
+  }
+
+  const forwardedHost = req.get('x-forwarded-host')?.split(',')[0]?.trim();
+  const requestHost = (forwardedHost || req.get('host') || '').toLowerCase();
+  const requestHostname = requestHost.split(':')[0];
+
+  return Boolean(
+    requestHost &&
+      (parsed.host.toLowerCase() === requestHost || hostname === requestHostname),
+  );
 }
 
 function createGeminiClient() {
@@ -66,42 +513,78 @@ function getCvcBookName(bookId: string, bookName: string): string {
 
 async function startServer() {
   const app = express();
-  app.use(express.json({ limit: '1mb' }));
+  app.disable('x-powered-by');
+  app.set('trust proxy', 1);
 
-  app.post('/api/exegesis/gemini-assist', async (req: Request, res: Response) => {
-    const ai = createGeminiClient();
-    if (!ai) {
-      res.status(503).json({
-        error:
-          'Serviço Gemini não configurado neste ambiente. Verifique a chave GEMINI_API_KEY em Settings > Secrets.',
-      });
-      return;
+  // Headers básicos de segurança compatíveis com iframe do preview e carregamento do Vite
+  app.use((_req: Request, res: Response, next: NextFunction) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('X-DNS-Prefetch-Control', 'off');
+    res.setHeader('X-Permitted-Cross-Domain-Policies', 'none');
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+    next();
+  });
+
+  // Verificação de Origin em rotas /api/* sem wildcard CORS
+  app.use('/api', (req: Request, res: Response, next: NextFunction) => {
+    const origin = req.get('origin');
+    if (origin) {
+      if (!isAllowedApiOrigin(origin, req)) {
+        res.status(403).json({
+          error: 'Origem não autorizada para acessar esta API.',
+        });
+        return;
+      }
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+      if (req.method === 'OPTIONS') {
+        res.status(204).end();
+        return;
+      }
     }
+    next();
+  });
 
-    const body = (req.body ?? {}) as ExegesisAssistRequestBody;
-    const reference = String(body.reference ?? '').trim();
-    if (!reference) {
-      res.status(400).json({
-        error: 'Informe a referência bíblica (livro, capítulo e versículo) para organizar a assistência exegética.',
-      });
-      return;
-    }
+  const geminiJsonParser = express.json({ limit: GEMINI_JSON_BODY_LIMIT });
 
-    const promptText = [
-      `Passagem bíblica selecionada: ${reference}`,
-      body.literaryGenre ? `Gênero literário indicado: ${body.literaryGenre}` : '',
-      body.documentedContextSummary
-        ? `Dados e contexto documentados fornecidos pelo módulo:\n${body.documentedContextSummary}`
-        : '',
-      body.researcherNotesSummary
-        ? `Observações atuais do pesquisador:\n${body.researcherNotesSummary}`
-        : '',
-      body.researcherFocus
-        ? `Foco específico solicitado pelo pesquisador:\n${body.researcherFocus}`
-        : 'Foco: organizar perguntas metodológicas e hipóteses interpretativas preliminares.',
-    ]
-      .filter(Boolean)
-      .join('\n\n');
+  app.post(
+    '/api/exegesis/gemini-assist',
+    geminiRateLimitMiddleware,
+    geminiJsonParser,
+    async (req: Request, res: Response) => {
+      const validation = validateExegesisBody(req.body);
+      if (!validation.ok) {
+        res.status(validation.status).json({ error: validation.error });
+        return;
+      }
+
+      const ai = createGeminiClient();
+      if (!ai) {
+        res.status(503).json({
+          error: 'Serviço de assistência Gemini não configurado neste ambiente.',
+        });
+        return;
+      }
+
+      const body = validation.data;
+      const promptText = [
+        `Passagem bíblica selecionada: ${body.reference}`,
+        body.literaryGenre ? `Gênero literário indicado: ${body.literaryGenre}` : '',
+        body.documentedContextSummary
+          ? `Dados e contexto documentados fornecidos pelo módulo:\n${body.documentedContextSummary}`
+          : '',
+        body.researcherNotesSummary
+          ? `Observações atuais do pesquisador:\n${body.researcherNotesSummary}`
+          : '',
+        body.researcherFocus
+          ? `Foco específico solicitado pelo pesquisador:\n${body.researcherFocus}`
+          : 'Foco: organizar perguntas metodológicas e hipóteses interpretativas preliminares.',
+      ]
+        .filter(Boolean)
+        .join('\n\n');
 
     try {
       const response = await ai.models.generateContent({
@@ -184,70 +667,80 @@ async function startServer() {
       const rawJson = (response.text ?? '').trim();
       if (!rawJson) {
         res.status(502).json({
-          error: 'O modelo Gemini retornou uma resposta vazia.',
+          error: 'A assistência retornou uma resposta vazia.',
         });
         return;
       }
 
-      const parsed = JSON.parse(rawJson);
+      let parsed: Record<string, unknown>;
+      try {
+        const candidate = JSON.parse(rawJson);
+        if (!isPlainObject(candidate)) {
+          res.status(502).json({
+            error: 'Não foi possível interpretar o retorno estruturado da assistência.',
+          });
+          return;
+        }
+        parsed = candidate;
+      } catch {
+        res.status(502).json({
+          error: 'Não foi possível interpretar o retorno estruturado da assistência.',
+        });
+        return;
+      }
+
       res.json({
         model: 'gemini-4-hydrogen',
         provenance: 'ai_assisted',
         ...parsed,
       });
     } catch (err) {
-      const message =
-        err instanceof Error ? err.message : 'Erro desconhecido na API Gemini.';
+      console.error(
+        '[gemini-assist:exegesis]',
+        err instanceof Error ? err.name : 'UnknownError',
+      );
       res.status(502).json({
-        error: `Falha ao consultar assistência Gemini: ${message}`,
+        error: 'Falha temporária ao processar a solicitação de assistência.',
       });
     }
   });
 
-  app.post('/api/hermeneutics/gemini-assist', async (req: Request, res: Response) => {
-    const ai = createGeminiClient();
-    if (!ai) {
-      res.status(503).json({
-        error:
-          'Serviço Gemini não configurado neste ambiente. Verifique a chave GEMINI_API_KEY em Settings > Secrets.',
-      });
-      return;
-    }
+  app.post(
+    '/api/hermeneutics/gemini-assist',
+    geminiRateLimitMiddleware,
+    geminiJsonParser,
+    async (req: Request, res: Response) => {
+      const validation = validateHermeneuticsBody(req.body);
+      if (!validation.ok) {
+        res.status(validation.status).json({ error: validation.error });
+        return;
+      }
 
-    const body = (req.body ?? {}) as {
-      reference?: string;
-      literaryGenre?: string;
-      contextSummary?: string;
-      possibilitiesSummary?: string;
-      researcherSummary?: string;
-      researcherFocus?: string;
-    };
+      const ai = createGeminiClient();
+      if (!ai) {
+        res.status(503).json({
+          error: 'Serviço de assistência Gemini não configurado neste ambiente.',
+        });
+        return;
+      }
 
-    const reference = String(body.reference ?? '').trim();
-    if (!reference) {
-      res.status(400).json({
-        error:
-          'Informe a referência bíblica para organizar a investigação hermenêutica.',
-      });
-      return;
-    }
-
-    const promptText = [
-      `Passagem bíblica em análise: ${reference}`,
-      body.literaryGenre ? `Gênero literário indicado: ${body.literaryGenre}` : '',
-      body.contextSummary ? `Contextos e recursos registrados:\n${body.contextSummary}` : '',
-      body.possibilitiesSummary
-        ? `Possibilidades interpretativas já mapeadas:\n${body.possibilitiesSummary}`
-        : '',
-      body.researcherSummary
-        ? `Anotações atuais do pesquisador:\n${body.researcherSummary}`
-        : '',
-      body.researcherFocus
-        ? `Foco solicitado pelo pesquisador:\n${body.researcherFocus}`
-        : 'Foco: organizar hipóteses nos 4 níveis epistêmicos e perguntas comparativas entre escolas interpretativas.',
-    ]
-      .filter(Boolean)
-      .join('\n\n');
+      const body = validation.data;
+      const promptText = [
+        `Passagem bíblica em análise: ${body.reference}`,
+        body.literaryGenre ? `Gênero literário indicado: ${body.literaryGenre}` : '',
+        body.contextSummary ? `Contextos e recursos registrados:\n${body.contextSummary}` : '',
+        body.possibilitiesSummary
+          ? `Possibilidades interpretativas já mapeadas:\n${body.possibilitiesSummary}`
+          : '',
+        body.researcherSummary
+          ? `Anotações atuais do pesquisador:\n${body.researcherSummary}`
+          : '',
+        body.researcherFocus
+          ? `Foco solicitado pelo pesquisador:\n${body.researcherFocus}`
+          : 'Foco: organizar hipóteses nos 4 níveis epistêmicos e perguntas comparativas entre escolas interpretativas.',
+      ]
+        .filter(Boolean)
+        .join('\n\n');
 
     try {
       const response = await ai.models.generateContent({
@@ -337,66 +830,85 @@ async function startServer() {
       const rawJson = (response.text ?? '').trim();
       if (!rawJson) {
         res.status(502).json({
-          error: 'O modelo Gemini retornou uma resposta vazia.',
+          error: 'A assistência retornou uma resposta vazia.',
         });
         return;
       }
 
-      const parsed = JSON.parse(rawJson);
+      let parsed: Record<string, unknown>;
+      try {
+        const candidate = JSON.parse(rawJson);
+        if (!isPlainObject(candidate)) {
+          res.status(502).json({
+            error: 'Não foi possível interpretar o retorno estruturado da assistência.',
+          });
+          return;
+        }
+        parsed = candidate;
+      } catch {
+        res.status(502).json({
+          error: 'Não foi possível interpretar o retorno estruturado da assistência.',
+        });
+        return;
+      }
+
       res.json({
         model: 'gemini-4-hydrogen',
         provenance: 'ai_assisted',
         ...parsed,
       });
     } catch (err) {
-      const message =
-        err instanceof Error ? err.message : 'Erro desconhecido na API Gemini.';
+      console.error(
+        '[gemini-assist:hermeneutics]',
+        err instanceof Error ? err.name : 'UnknownError',
+      );
       res.status(502).json({
-        error: `Falha ao consultar assistência Gemini: ${message}`,
+        error: 'Falha temporária ao processar a solicitação de assistência.',
       });
     }
   });
 
-  app.post('/api/assistant/investigate', async (req: Request, res: Response) => {
-    const ai = createGeminiClient();
-    if (!ai) {
-      res.status(503).json({
-        error:
-          'Serviço Gemini não configurado neste ambiente. Verifique a chave GEMINI_API_KEY em Settings > Secrets.',
-      });
-      return;
-    }
+  app.post(
+    '/api/assistant/investigate',
+    geminiRateLimitMiddleware,
+    geminiJsonParser,
+    async (req: Request, res: Response) => {
+      const validation = validateAssistantBody(req.body);
+      if (!validation.ok) {
+        res.status(validation.status).json({ error: validation.error });
+        return;
+      }
 
-    const rawBody = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<string, unknown>;
-    const mode = typeof rawBody.mode === 'string' ? rawBody.mode.trim().slice(0, 60) : 'passagens';
-    const modeLabel = typeof rawBody.modeLabel === 'string' ? rawBody.modeLabel.trim().slice(0, 100) : mode;
-    const query = typeof rawBody.query === 'string' ? rawBody.query.trim().slice(0, 800) : '';
-    const reference = typeof rawBody.reference === 'string' ? rawBody.reference.trim().slice(0, 120) : '';
-    const strongCode = typeof rawBody.strongCode === 'string' ? rawBody.strongCode.trim().slice(0, 24) : '';
-    const verifiedContext =
-      typeof rawBody.verifiedContext === 'string' ? rawBody.verifiedContext.trim().slice(0, 4200) : '';
-    const researcherNotes =
-      typeof rawBody.researcherNotes === 'string' ? rawBody.researcherNotes.trim().slice(0, 1200) : '';
+      const ai = createGeminiClient();
+      if (!ai) {
+        res.status(503).json({
+          error: 'Serviço de assistência Gemini não configurado neste ambiente.',
+        });
+        return;
+      }
 
-    if (!query && !reference && !strongCode) {
-      res.status(400).json({
-        error: 'Informe uma pergunta, referência bíblica ou código Strong para iniciar a investigação.',
-      });
-      return;
-    }
+      const {
+        mode,
+        modeLabel,
+        query,
+        reference,
+        strongCode,
+        verifiedContext,
+        researcherNotes,
+      } = validation.data;
 
-    const promptSections = [
-      `Eixo de investigação selecionado: ${modeLabel} (${mode})`,
-      reference ? `Referência bíblica em foco: ${reference}` : '',
-      strongCode ? `Código Strong consultado: ${strongCode}` : '',
-      query ? `Solicitação do pesquisador:\n${query}` : '',
-      verifiedContext
-        ? `FONTES VERIFICÁVEIS CONSULTADAS SOB DEMANDA (contexto limitado):\n${verifiedContext}`
-        : 'FONTES VERIFICÁVEIS CONSULTADAS SOB DEMANDA: Nenhum registro correspondente foi localizado nas bases locais para este filtro.',
-      researcherNotes ? `Notas prévias do pesquisador:\n${researcherNotes}` : '',
-    ]
-      .filter(Boolean)
-      .join('\n\n');
+      const promptSections = [
+        `Eixo de investigação selecionado: ${modeLabel} (${mode})`,
+        reference ? `Referência bíblica em foco: ${reference}` : '',
+        strongCode ? `Código Strong consultado: ${strongCode}` : '',
+        query ? `Solicitação do pesquisador:\n${query}` : '',
+        verifiedContext
+          ? `FONTES VERIFICÁVEIS CONSULTADAS SOB DEMANDA (contexto limitado):\n${verifiedContext}`
+          : 'FONTES VERIFICÁVEIS CONSULTADAS SOB DEMANDA: Nenhum registro correspondente foi localizado nas bases locais para este filtro.',
+        researcherNotes ? `Notas prévias do pesquisador:\n${researcherNotes}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n\n');
 
     try {
       const response = await ai.models.generateContent({
@@ -528,17 +1040,24 @@ async function startServer() {
       const rawJson = (response.text ?? '').trim();
       if (!rawJson) {
         res.status(502).json({
-          error: 'O modelo Gemini retornou uma resposta vazia.',
+          error: 'A assistência retornou uma resposta vazia.',
         });
         return;
       }
 
       let parsed: Record<string, unknown>;
       try {
-        parsed = JSON.parse(rawJson) as Record<string, unknown>;
+        const candidate = JSON.parse(rawJson);
+        if (!isPlainObject(candidate)) {
+          res.status(502).json({
+            error: 'Não foi possível interpretar o retorno estruturado da assistência.',
+          });
+          return;
+        }
+        parsed = candidate;
       } catch {
         res.status(502).json({
-          error: 'Não foi possível interpretar o retorno estruturado da API Gemini.',
+          error: 'Não foi possível interpretar o retorno estruturado da assistência.',
         });
         return;
       }
@@ -549,10 +1068,12 @@ async function startServer() {
         ...parsed,
       });
     } catch (err) {
-      const message =
-        err instanceof Error ? err.message : 'Erro desconhecido na API Gemini.';
+      console.error(
+        '[gemini-assist:assistant]',
+        err instanceof Error ? err.name : 'UnknownError',
+      );
       res.status(502).json({
-        error: `Falha ao consultar o Assistente Gemini: ${message}`,
+        error: 'Falha temporária ao processar a solicitação de investigação.',
       });
     }
   });
@@ -598,7 +1119,10 @@ async function startServer() {
 
       const { data, error } = await query;
       if (error) {
-        res.status(502).json({ error: error.message });
+        console.error('[bible:chapter]', error.code ?? 'supabase_error');
+        res.status(502).json({
+          error: 'Não foi possível consultar os versículos solicitados no momento.',
+        });
         return;
       }
 
@@ -643,8 +1167,12 @@ async function startServer() {
         source: 'api_proxy',
       });
     } catch (err) {
+      console.error(
+        '[bible:chapter]',
+        err instanceof Error ? err.name : 'UnknownError',
+      );
       res.status(502).json({
-        error: err instanceof Error ? err.message : 'Erro ao consultar Supabase.',
+        error: 'Erro temporário ao consultar o texto bíblico.',
       });
     }
   });
@@ -670,6 +1198,7 @@ async function startServer() {
       return;
     }
 
+    const escapedQuery = escapeIlikePattern(q);
     const targetBook = bookId ? BIBLICAL_BOOKS.find((b) => b.id === bookId) ?? null : null;
 
     try {
@@ -679,7 +1208,7 @@ async function startServer() {
               let qb = supabase
                 .from('verses_cvc')
                 .select('book,chapter,verse,text', { count: 'exact' })
-                .ilike('text', `%${q}%`);
+                .ilike('text', `%${escapedQuery}%`);
               if (targetBook) {
                 qb = qb.eq('book', getCvcBookName(targetBook.id, targetBook.name));
               }
@@ -690,7 +1219,7 @@ async function startServer() {
                 .from('verses')
                 .select('book,chapter,verse,text', { count: 'exact' })
                 .eq('version', 'ARC')
-                .ilike('text', `%${q}%`);
+                .ilike('text', `%${escapedQuery}%`);
               if (targetBook) {
                 qb = qb.eq('book', targetBook.name);
               }
@@ -699,7 +1228,10 @@ async function startServer() {
 
       const { data, count, error } = await builder;
       if (error) {
-        res.status(502).json({ error: error.message });
+        console.error('[bible:search]', error.code ?? 'supabase_error');
+        res.status(502).json({
+          error: 'Não foi possível concluir a pesquisa bíblica no momento.',
+        });
         return;
       }
 
@@ -733,8 +1265,12 @@ async function startServer() {
         translationId: version,
       });
     } catch (err) {
+      console.error(
+        '[bible:search]',
+        err instanceof Error ? err.name : 'UnknownError',
+      );
       res.status(502).json({
-        error: err instanceof Error ? err.message : 'Erro ao pesquisar no Supabase.',
+        error: 'Erro temporário ao pesquisar no texto bíblico.',
       });
     }
   });
@@ -758,6 +1294,42 @@ async function startServer() {
       }
     });
   }
+
+  // Tratamento seguro de erros de parsing JSON, payloads grandes ou falhas inesperadas sem expor stack traces
+  app.use((err: unknown, _req: Request, res: Response, next: NextFunction) => {
+    if (res.headersSent) {
+      next(err);
+      return;
+    }
+
+    const errObj = err as { type?: string; status?: number; statusCode?: number };
+    if (
+      errObj?.type === 'entity.too.large' ||
+      errObj?.status === 413 ||
+      errObj?.statusCode === 413
+    ) {
+      res.status(413).json({
+        error: 'Payload excede o tamanho máximo permitido pelo servidor (32 KB).',
+      });
+      return;
+    }
+
+    if (
+      err instanceof SyntaxError ||
+      errObj?.type === 'entity.parse.failed' ||
+      errObj?.status === 400
+    ) {
+      res.status(400).json({
+        error: 'Corpo JSON malformado ou inválido.',
+      });
+      return;
+    }
+
+    console.error('[server:error]', err instanceof Error ? err.name : 'UnknownError');
+    res.status(500).json({
+      error: 'Erro interno ao processar a requisição.',
+    });
+  });
 
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`DALET ESTUDOS server listening on port ${PORT}`);

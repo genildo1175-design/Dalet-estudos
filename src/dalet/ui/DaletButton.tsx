@@ -12,7 +12,7 @@ interface DaletButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<DaletButtonVariant, string> = {
   primary:
-    'bg-[var(--dalet-olive-900)] text-[var(--dalet-surface)] border border-[var(--dalet-olive-900)] hover:bg-[var(--dalet-olive-800)] active:bg-[var(--dalet-olive-950)]',
+    'bg-[var(--dalet-olive-900)] text-[var(--dalet-surface)] border border-[var(--dalet-olive-900)] hover:bg-[var(--dalet-olive-800)] active:bg-[var(--dalet-olive-700)]',
   secondary:
     'bg-[var(--dalet-surface)] text-[var(--dalet-ink)] border border-[var(--dalet-border-strong)] hover:bg-[var(--dalet-ivory)] hover:border-[var(--dalet-olive-700)]',
   subtle:

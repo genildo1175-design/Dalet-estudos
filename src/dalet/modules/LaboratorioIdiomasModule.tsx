@@ -14,7 +14,7 @@ import {
   type LanguageLabArea,
 } from '../data/originalLanguagesData';
 import type { DaletModuleProps } from '../types/navigation';
-import { DaletIcon, DaletSearchInput, EmptyState } from '../ui';
+import { DaletBottomSheet, DaletIcon, DaletSearchInput, EmptyState } from '../ui';
 
 type GreekGrammarFilter = 'Todos' | 'Substantivo' | 'Verbo' | 'Flexão';
 
@@ -132,20 +132,6 @@ export default function LaboratorioIdiomasModule({
       );
     });
   }, [activeArea, q]);
-
-  if (selectedDetailItem) {
-    return (
-      <LanguageItemDetailView
-        item={selectedDetailItem}
-        hasPrev={selectedDetailIndex > 0}
-        hasNext={selectedDetailIndex < areaDetailItems.length - 1}
-        onPrev={() => setSelectedDetailId(areaDetailItems[selectedDetailIndex - 1].id)}
-        onNext={() => setSelectedDetailId(areaDetailItems[selectedDetailIndex + 1].id)}
-        onBack={() => setSelectedDetailId(null)}
-        onOpenStrongModule={() => onNavigateModule('dicionario-strong')}
-      />
-    );
-  }
 
   const hasAnyHebrewMatches =
     filteredHebrewLetters.length > 0 ||
@@ -797,6 +783,35 @@ export default function LaboratorioIdiomasModule({
           )}
         </div>
       )}
+
+      <DaletBottomSheet
+        isOpen={Boolean(selectedDetailItem)}
+        onClose={() => setSelectedDetailId(null)}
+        size="lg"
+        subtitle={
+          selectedDetailItem
+            ? `${selectedDetailItem.area === 'hebraico' ? 'Hebraico Bíblico' : 'Grego Bíblico'} · ${selectedDetailItem.classification}`
+            : undefined
+        }
+        title={selectedDetailItem?.title}
+        ariaLabel="Ficha detalhada de idioma original"
+        contentClassName="p-4 sm:p-6"
+      >
+        {selectedDetailItem && (
+          <LanguageItemDetailView
+            item={selectedDetailItem}
+            hasPrev={selectedDetailIndex > 0}
+            hasNext={selectedDetailIndex < areaDetailItems.length - 1}
+            onPrev={() => setSelectedDetailId(areaDetailItems[selectedDetailIndex - 1].id)}
+            onNext={() => setSelectedDetailId(areaDetailItems[selectedDetailIndex + 1].id)}
+            onBack={() => setSelectedDetailId(null)}
+            onOpenStrongModule={() => {
+              setSelectedDetailId(null);
+              onNavigateModule('dicionario-strong');
+            }}
+          />
+        )}
+      </DaletBottomSheet>
     </div>
   );
 }

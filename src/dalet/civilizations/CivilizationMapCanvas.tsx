@@ -168,14 +168,14 @@ export function CivilizationMapCanvas({
   };
 
   return (
-    <section className="bg-white border border-[#E6E4DC] rounded-xl p-4 sm:p-5 shadow-sm space-y-3.5">
+    <section className="bg-white dark:bg-[#1D2320] border border-[#E6E4DC] dark:border-[#323B36] rounded-xl p-4 sm:p-5 shadow-sm space-y-3.5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-0.5">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#A6843E]">
+          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#A6843E] dark:text-[#DFB85C]">
             <Compass className="w-3.5 h-3.5" />
             <span>Mapa Histórico-Geográfico das Civilizações</span>
           </div>
-          <p className="text-xs text-[#5C6458]">
+          <p className="text-xs text-[#5C6458] dark:text-[#B5BDB6]">
             Clique em qualquer território ou marcador no mapa para abrir a ficha completa do povo.
           </p>
         </div>
@@ -185,7 +185,7 @@ export function CivilizationMapCanvas({
             type="button"
             onClick={() => handleZoom(0.75)}
             aria-label="Aproximar mapa"
-            className="p-1.5 rounded-lg border border-[#D8D4C8] bg-[#FAFAF7] text-[#2C3B24] hover:border-[#2C3B24] cursor-pointer"
+            className="p-1.5 rounded-lg border border-[#D8D4C8] dark:border-[#3B453F] bg-[#FAFAF7] dark:bg-[#242B27] text-[#2C3B24] dark:text-[#82D0C2] hover:border-[#2C3B24] dark:hover:border-[#6BC2B2] cursor-pointer"
           >
             <ZoomIn className="w-4 h-4" />
           </button>
@@ -193,7 +193,7 @@ export function CivilizationMapCanvas({
             type="button"
             onClick={() => handleZoom(1.33)}
             aria-label="Afastar mapa"
-            className="p-1.5 rounded-lg border border-[#D8D4C8] bg-[#FAFAF7] text-[#2C3B24] hover:border-[#2C3B24] cursor-pointer"
+            className="p-1.5 rounded-lg border border-[#D8D4C8] dark:border-[#3B453F] bg-[#FAFAF7] dark:bg-[#242B27] text-[#2C3B24] dark:text-[#82D0C2] hover:border-[#2C3B24] dark:hover:border-[#6BC2B2] cursor-pointer"
           >
             <ZoomOut className="w-4 h-4" />
           </button>
@@ -201,7 +201,7 @@ export function CivilizationMapCanvas({
             type="button"
             onClick={() => setCamera(CAMERA_PRESETS[0].viewBox)}
             aria-label="Redefinir enquadramento"
-            className="p-1.5 rounded-lg border border-[#D8D4C8] bg-[#FAFAF7] text-[#2C3B24] hover:border-[#2C3B24] cursor-pointer"
+            className="p-1.5 rounded-lg border border-[#D8D4C8] dark:border-[#3B453F] bg-[#FAFAF7] dark:bg-[#242B27] text-[#2C3B24] dark:text-[#82D0C2] hover:border-[#2C3B24] dark:hover:border-[#6BC2B2] cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" />
           </button>
@@ -215,20 +215,20 @@ export function CivilizationMapCanvas({
             key={preset.id}
             type="button"
             onClick={() => setCamera(preset.viewBox)}
-            className="px-2.5 py-1 text-[11px] font-medium rounded-md border border-[#E0DDD3] bg-[#FAFAF7] text-[#3E4738] hover:border-[#A6843E] cursor-pointer"
+            className="px-2.5 py-1 text-[11px] font-medium rounded-md border border-[#E0DDD3] dark:border-[#3B453F] bg-[#FAFAF7] dark:bg-[#242B27] text-[#3E4738] dark:text-[#C2C7C0] hover:border-[#A6843E] dark:hover:border-[#DFB85C] cursor-pointer"
           >
             {preset.label}
           </button>
         ))}
         {hoveredName && (
-          <span className="ml-auto text-xs font-medium text-[#2C3B24] px-2 py-1">
+          <span className="ml-auto text-xs font-medium text-[#2C3B24] dark:text-[#82D0C2] px-2 py-1">
             Em foco: {hoveredName}
           </span>
         )}
       </div>
 
       {/* Canvas SVG cartográfico */}
-      <div className="relative rounded-xl overflow-hidden border border-[#D8D4C8] bg-[#DCE7EA]">
+      <div className="relative rounded-xl overflow-hidden border border-[#D8D4C8] dark:border-[#323B36] bg-[#DCE7EA] dark:bg-[#182228]">
         <svg
           viewBox={`${camera.x} ${camera.y} ${camera.w} ${camera.h}`}
           className="w-full h-[300px] sm:h-[360px] block select-none"
@@ -240,8 +240,7 @@ export function CivilizationMapCanvas({
             <polygon
               key={`land-${idx}`}
               points={toPoints(poly)}
-              fill="#F3EFE2"
-              stroke="#C9C3B0"
+              className="fill-[#F3EFE2] stroke-[#C9C3B0] dark:fill-[#262C26] dark:stroke-[#485449]"
               strokeWidth={1.1}
             />
           ))}
@@ -252,7 +251,7 @@ export function CivilizationMapCanvas({
               key={river.name}
               d={toPolyline(river.path)}
               fill="none"
-              stroke="#84AEBE"
+              className="stroke-[#84AEBE] dark:stroke-[#4F839B]"
               strokeWidth={1.6}
               strokeLinecap="round"
             />
@@ -294,7 +293,11 @@ export function CivilizationMapCanvas({
                 <circle
                   r={isSelected ? 7.5 : 5}
                   fill={isSelected ? '#2C3B24' : civ.territoryColor}
-                  stroke="#FFFFFF"
+                  className={
+                    isSelected
+                      ? 'dark:fill-[#6BC2B2] stroke-[#FFFFFF] dark:stroke-[#181D1A]'
+                      : 'stroke-[#FFFFFF] dark:stroke-[#181D1A]'
+                  }
                   strokeWidth={1.8}
                 />
                 <text
@@ -302,8 +305,11 @@ export function CivilizationMapCanvas({
                   y={3.5}
                   fontSize={isSelected ? 11.5 : 9.5}
                   fontWeight={isSelected ? '700' : '600'}
-                  fill={isSelected ? '#1D2618' : '#3C4437'}
-                  stroke="#F5F5F0"
+                  className={
+                    isSelected
+                      ? 'fill-[#1D2618] stroke-[#F5F5F0] dark:fill-[#82D0C2] dark:stroke-[#1A201B]'
+                      : 'fill-[#3C4437] stroke-[#F5F5F0] dark:fill-[#E6E2D5] dark:stroke-[#1A201B]'
+                  }
                   strokeWidth={2.5}
                   paintOrder="stroke"
                 >

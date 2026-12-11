@@ -325,7 +325,7 @@ export function MorphologicalWordPanel({
               strongCode: record.strongCode,
             })
           }
-          className="inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] px-3 py-1.5 text-xs font-medium text-[var(--dalet-olive)] hover:bg-[var(--dalet-olive)] hover:text-[#F5F5F0]"
+          className="inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] px-3 py-1.5 text-xs font-medium text-[var(--dalet-olive)] hover:bg-[var(--dalet-olive)] hover:text-[var(--dalet-on-olive)]"
         >
           <BookOpen className="h-3.5 w-3.5" strokeWidth={1.75} />
           <span>Abrir no Leitor</span>

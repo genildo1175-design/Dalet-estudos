@@ -32,7 +32,7 @@ export function DaletBrandMark({
           <div className="flex items-baseline gap-1.5 whitespace-nowrap">
             <span
               className={`font-dalet-display text-[1.28rem] font-semibold tracking-[0.06em] ${
-                isLight ? 'text-[var(--dalet-ivory)]' : 'text-[var(--dalet-olive-950)]'
+                isLight ? 'text-[var(--dalet-on-dark)]' : 'text-[var(--dalet-olive-950)]'
               }`}
             >
               DALET
@@ -40,7 +40,7 @@ export function DaletBrandMark({
             {showBrandSuffix && (
               <span
                 className={`font-dalet-sans text-[0.72rem] font-semibold tracking-[0.18em] ${
-                  isLight ? 'text-[var(--dalet-gold-300)]' : 'text-[var(--dalet-gold-700)]'
+                  isLight ? 'text-[var(--dalet-gold-on-dark)]' : 'text-[var(--dalet-gold-700)]'
                 }`}
               >
                 ESTUDOS
@@ -51,7 +51,7 @@ export function DaletBrandMark({
           {showSubtitle && (
             <p
               className={`mt-1 text-[11px] tracking-[0.02em] truncate ${
-                isLight ? 'text-[var(--dalet-ivory-soft)]/80' : 'text-[var(--dalet-ink-subtle)]'
+                isLight ? 'text-[var(--dalet-on-dark)]/80' : 'text-[var(--dalet-ink-subtle)]'
               }`}
             >
               Plataforma de Estudos Bíblicos

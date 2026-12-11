@@ -75,7 +75,7 @@ function renderHighlightedText(
       return (
         <>
           {before}
-          <mark className="rounded-xs bg-[#E8DFC5] px-1 text-[var(--dalet-text)]">
+          <mark className="rounded-xs bg-[var(--dalet-gold-100)] px-1 text-[var(--dalet-text)]">
             {match}
           </mark>
           {after}
@@ -103,7 +103,7 @@ function renderHighlightedText(
       return (
         <mark
           key={`${idx}-${part}`}
-          className="rounded-xs bg-[#E8DFC5] px-0.5 font-semibold text-[var(--dalet-text)]"
+          className="rounded-xs bg-[var(--dalet-gold-100)] px-0.5 font-semibold text-[var(--dalet-text)]"
         >
           {part}
         </mark>
@@ -421,7 +421,7 @@ export function TranslationComparatorView({
               <button
                 type="button"
                 onClick={handleExportMarkdown}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-3.5 py-1.5 text-xs font-medium text-[#F5F5F0] hover:bg-[var(--dalet-olive-deep)]"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-3.5 py-1.5 text-xs font-medium text-[var(--dalet-on-olive)] hover:bg-[var(--dalet-olive-deep)]"
               >
                 <Download className="h-3.5 w-3.5" strokeWidth={1.75} />
                 <span>Exportar (.md)</span>
@@ -521,7 +521,7 @@ export function TranslationComparatorView({
             <button
               type="submit"
               disabled={isLoading}
-              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-4 text-xs font-medium text-[#F5F5F0] hover:bg-[var(--dalet-olive-deep)] disabled:opacity-50"
+              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-4 text-xs font-medium text-[var(--dalet-on-olive)] hover:bg-[var(--dalet-olive-deep)] disabled:opacity-50"
             >
               {isLoading ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -588,7 +588,7 @@ export function TranslationComparatorView({
                 onClick={() => setViewMode(m.id)}
                 className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
                   viewMode === m.id
-                    ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[#F5F5F0]'
+                    ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[var(--dalet-on-olive)]'
                     : 'border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] text-[var(--dalet-text-muted)] hover:border-[var(--dalet-olive)] hover:text-[var(--dalet-text)]'
                 }`}
               >

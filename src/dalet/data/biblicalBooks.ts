@@ -49,26 +49,26 @@ export const VERSE_HIGHLIGHT_OPTIONS: {
   {
     id: 'gold',
     label: 'Dourado suave',
-    swatchClass: 'bg-[#F4EBD0] border-[#C4A259]',
-    surfaceClass: 'bg-[#FBF6E6]',
+    swatchClass: 'bg-[#F4EBD0] border-[#C4A259] dark:bg-[#3A2F16] dark:border-[#C69B3A]',
+    surfaceClass: 'bg-[#FBF6E6] dark:bg-[#2A2416]',
   },
   {
     id: 'olive',
     label: 'Oliva claro',
-    swatchClass: 'bg-[#E5ECE0] border-[#7B916E]',
-    surfaceClass: 'bg-[#F1F5EE]',
+    swatchClass: 'bg-[#E5ECE0] border-[#7B916E] dark:bg-[#1E332D] dark:border-[#5FB2A3]',
+    surfaceClass: 'bg-[#F1F5EE] dark:bg-[#1A2A25]',
   },
   {
     id: 'ivory',
     label: 'Âmbar marfim',
-    swatchClass: 'bg-[#F3E5D8] border-[#C49A76]',
-    surfaceClass: 'bg-[#FAF2EB]',
+    swatchClass: 'bg-[#F3E5D8] border-[#C49A76] dark:bg-[#36261E] dark:border-[#B68259]',
+    surfaceClass: 'bg-[#FAF2EB] dark:bg-[#291F19]',
   },
   {
     id: 'slate',
     label: 'Ardósia suave',
-    swatchClass: 'bg-[#E6EAEF] border-[#8D99A8]',
-    surfaceClass: 'bg-[#F2F5F8]',
+    swatchClass: 'bg-[#E6EAEF] border-[#8D99A8] dark:bg-[#202A36] dark:border-[#6A829E]',
+    surfaceClass: 'bg-[#F2F5F8] dark:bg-[#1D252E]',
   },
 ];
 

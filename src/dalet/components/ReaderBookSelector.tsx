@@ -4,6 +4,11 @@ import {
   type BiblicalBook,
   type BiblicalTestament,
 } from '../data/biblicalBooks';
+import {
+  getBiblicalTextService,
+  type BibleTranslationId,
+} from '../services/biblicalTextService';
+import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { DaletIcon } from '../ui/DaletIcons';
 import { DaletSearchInput } from '../ui/DaletSearchInput';
 import { EmptyState } from '../ui/EmptyState';
@@ -13,8 +18,9 @@ interface ReaderBookSelectorProps {
   onClose: () => void;
   selectedBook: BiblicalBook;
   selectedChapter: number;
+  translationId?: BibleTranslationId;
   onSelectLocation: (book: BiblicalBook, chapter: number, verse?: number) => void;
-  demoVerseCount: number;
+  demoVerseCount?: number;
   verseCount?: number;
 }
 
@@ -22,20 +28,28 @@ type TestamentFilter = 'ALL' | BiblicalTestament;
 
 /**
  * Seletor completo dos 66 livros bíblicos, capítulos e salto rápido de versículo.
+ * Calcula dinamicamente a quantidade real de versículos do livro e capítulo em foco.
  */
 export function ReaderBookSelector({
   isOpen,
   onClose,
   selectedBook,
   selectedChapter,
+  translationId = 'ARC',
   onSelectLocation,
-  demoVerseCount,
   verseCount,
 }: ReaderBookSelectorProps) {
+  const bibleService = useMemo(() => getBiblicalTextService(), []);
   const [query, setQuery] = useState('');
   const [testamentFilter, setTestamentFilter] = useState<TestamentFilter>('ALL');
   const [draftBook, setDraftBook] = useState<BiblicalBook>(selectedBook);
   const [draftChapter, setDraftChapter] = useState<number>(selectedChapter);
+  const [resolvedVerseCount, setResolvedVerseCount] = useState<number | null>(
+    null,
+  );
+  const [loadingVerseCount, setLoadingVerseCount] = useState<boolean>(false);
+  const [verseCountError, setVerseCountError] = useState<string | null>(null);
+  const [reloadNonce, setReloadNonce] = useState<number>(0);
 
   useEffect(() => {
     if (isOpen) {
@@ -46,14 +60,58 @@ export function ReaderBookSelector({
 
   useEffect(() => {
     if (!isOpen) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose();
-      }
+
+    if (
+      draftBook.id === selectedBook.id &&
+      draftChapter === selectedChapter &&
+      verseCount &&
+      verseCount > 0
+    ) {
+      setResolvedVerseCount(verseCount);
+      setLoadingVerseCount(false);
+      setVerseCountError(null);
+      return;
+    }
+
+    let active = true;
+    setLoadingVerseCount(true);
+    setVerseCountError(null);
+    setResolvedVerseCount(null);
+
+    bibleService
+      .getChapterVerses(draftBook.id, draftChapter, translationId)
+      .then((result) => {
+        if (!active) return;
+        const count = result.verseCount > 0 ? result.verseCount : result.verses.length;
+        setResolvedVerseCount(count);
+      })
+      .catch((err) => {
+        if (!active) return;
+        setResolvedVerseCount(null);
+        setVerseCountError(
+          err instanceof Error
+            ? err.message
+            : 'Não foi possível obter os versículos deste capítulo.',
+        );
+      })
+      .finally(() => {
+        if (active) setLoadingVerseCount(false);
+      });
+
+    return () => {
+      active = false;
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [
+    isOpen,
+    bibleService,
+    draftBook.id,
+    draftChapter,
+    translationId,
+    selectedBook.id,
+    selectedChapter,
+    verseCount,
+    reloadNonce,
+  ]);
 
   const filteredBooks = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -69,49 +127,22 @@ export function ReaderBookSelector({
     });
   }, [query, testamentFilter]);
 
-  if (!isOpen) return null;
-
-  const totalVerses = verseCount && verseCount > 0 ? verseCount : demoVerseCount;
+  const totalVerses = resolvedVerseCount ?? 0;
   const chaptersArray = Array.from({ length: draftBook.chapters }, (_, i) => i + 1);
   const versesArray = Array.from({ length: totalVerses }, (_, i) => i + 1);
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Selecionar livro, capítulo e versículo"
+    <DaletBottomSheet
+      isOpen={isOpen}
+      onClose={onClose}
+      size="xl"
+      subtitle={`Cânon bíblico · 66 livros (${translationId})`}
+      title="Selecionar livro e capítulo"
+      ariaLabel="Selecionar livro, capítulo e versículo"
+      contentClassName="p-0 flex flex-col"
     >
-      <div
-        className="fixed inset-0 bg-[var(--dalet-olive-950)]/40 backdrop-blur-[1px]"
-        onClick={onClose}
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10 flex w-full max-w-4xl max-h-[88vh] flex-col rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] overflow-hidden">
-        {/* Header */}
-        <div className="flex items-center justify-between gap-4 border-b border-[var(--dalet-border)] px-5 py-4">
-          <div>
-            <p className="text-[11px] font-medium tracking-[0.06em] text-[var(--dalet-gold-700)]">
-              Cânon bíblico · 66 livros
-            </p>
-            <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">
-              Selecionar livro e capítulo
-            </h3>
-          </div>
-
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Fechar seletor bíblico"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-ink)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-          >
-            <DaletIcon name="close" size={18} />
-          </button>
-        </div>
-
-        {/* Search + Testament filter */}
-        <div className="border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 px-5 py-3.5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      {/* Search + Testament filter */}
+      <div className="shrink-0 border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 px-4 py-3 sm:px-5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
           <DaletSearchInput
             value={query}
             onChange={setQuery}
@@ -150,9 +181,9 @@ export function ReaderBookSelector({
         </div>
 
         {/* Two-column body: Books list + Chapters & Verses grid */}
-        <div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-[1.1fr_1fr] divide-y md:divide-y-0 md:divide-x divide-[var(--dalet-border)] overflow-hidden">
+        <div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-[1.1fr_1fr] divide-y md:divide-y-0 md:divide-x divide-[var(--dalet-border)] md:overflow-hidden">
           {/* Books column */}
-          <div className="overflow-y-auto p-4 space-y-2">
+          <div className="max-h-[34dvh] md:max-h-none overflow-y-auto overscroll-contain p-4 space-y-2">
             {filteredBooks.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                 {filteredBooks.map((book) => {
@@ -163,7 +194,9 @@ export function ReaderBookSelector({
                       type="button"
                       onClick={() => {
                         setDraftBook(book);
-                        setDraftChapter(1);
+                        setDraftChapter(
+                          book.id === selectedBook.id ? selectedChapter : 1,
+                        );
                       }}
                       aria-pressed={isActive}
                       className={`w-full min-h-[40px] flex items-center justify-between gap-2 rounded-md px-3 py-2 text-left text-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
@@ -198,19 +231,33 @@ export function ReaderBookSelector({
           </div>
 
           {/* Chapters & quick verse jump column */}
-          <div className="overflow-y-auto p-5 space-y-6 bg-[var(--dalet-surface-subtle)]">
+          <div className="md:overflow-y-auto overscroll-contain p-5 space-y-6 bg-[var(--dalet-surface-subtle)]">
             <div className="space-y-2">
-              <div className="flex items-baseline justify-between gap-2">
-                <h4 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
-                  {draftBook.name}
-                </h4>
-                <span className="text-xs text-[var(--dalet-ink-subtle)]">
-                  {draftBook.testament === 'AT' ? 'Antigo Testamento' : 'Novo Testamento'} · {draftBook.category}
-                </span>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
+                    {draftBook.name} {draftChapter}
+                  </h4>
+                  <span className="text-xs text-[var(--dalet-ink-subtle)]">
+                    {draftBook.testament === 'AT' ? 'Antigo Testamento' : 'Novo Testamento'} · {draftBook.category}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    onSelectLocation(draftBook, draftChapter);
+                    onClose();
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[var(--dalet-olive-900)] px-3 py-2 text-xs font-medium text-[var(--dalet-ivory)] hover:bg-[var(--dalet-olive-800)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+                >
+                  <span>Abrir {draftBook.abbr} {draftChapter}</span>
+                  <DaletIcon name="arrow-right" size={14} />
+                </button>
               </div>
 
               <p className="text-xs font-medium text-[var(--dalet-ink-muted)]">
-                Selecione o capítulo (1–{draftBook.chapters})
+                Selecione o capítulo (1–{draftBook.chapters}) — clique para ver os versículos ou duas vezes para abrir
               </p>
 
               <div className="grid grid-cols-5 sm:grid-cols-6 gap-1.5 pt-1">
@@ -222,15 +269,19 @@ export function ReaderBookSelector({
                     <button
                       key={chap}
                       type="button"
-                      onClick={() => {
-                        setDraftChapter(chap);
+                      aria-label={`Capítulo ${chap}`}
+                      aria-pressed={isDraft}
+                      onClick={() => setDraftChapter(chap)}
+                      onDoubleClick={() => {
                         onSelectLocation(draftBook, chap);
                         onClose();
                       }}
                       className={`h-9 rounded-md font-dalet-mono text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
-                        isCurrent || isDraft
+                        isDraft
                           ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)] border border-[var(--dalet-olive-900)]'
-                          : 'bg-[var(--dalet-surface)] text-[var(--dalet-ink)] border border-[var(--dalet-border)] hover:border-[var(--dalet-olive-700)]'
+                          : isCurrent
+                            ? 'bg-[var(--dalet-surface)] text-[var(--dalet-olive-950)] border-2 border-[var(--dalet-gold-600)]'
+                            : 'bg-[var(--dalet-surface)] text-[var(--dalet-ink)] border border-[var(--dalet-border)] hover:border-[var(--dalet-olive-700)]'
                       }`}
                     >
                       {chap}
@@ -242,27 +293,53 @@ export function ReaderBookSelector({
 
             <div className="pt-4 border-t border-[var(--dalet-border)] space-y-2">
               <p className="text-xs font-medium text-[var(--dalet-ink-muted)]">
-                Ir diretamente para o versículo no capítulo {draftChapter} ({totalVerses} versículos)
+                {loadingVerseCount
+                  ? `Consultando versículos reais de ${draftBook.name} ${draftChapter}...`
+                  : verseCountError
+                    ? `Falha ao consultar versículos de ${draftBook.name} ${draftChapter}`
+                    : `Ir diretamente para o versículo no capítulo ${draftChapter} (${totalVerses} versículos)`}
               </p>
-              <div className="grid grid-cols-6 gap-1.5">
-                {versesArray.map((vNum) => (
+
+              {loadingVerseCount ? (
+                <div className="rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-3 py-4 text-xs text-[var(--dalet-ink-subtle)]">
+                  Carregando grade real de versículos ({translationId})...
+                </div>
+              ) : verseCountError ? (
+                <div className="rounded-md border border-[#DFC7BE] dark:border-[#6A3B31] bg-[#FCF6F3] dark:bg-[#2E1B18] px-3 py-3 text-xs text-[#844332] dark:text-[#F4BFB4] flex items-center justify-between gap-2">
+                  <span>{verseCountError}</span>
                   <button
-                    key={vNum}
                     type="button"
-                    onClick={() => {
-                      onSelectLocation(draftBook, draftChapter, vNum);
-                      onClose();
-                    }}
-                    className="h-8 rounded bg-[var(--dalet-surface)] border border-[var(--dalet-border)] font-dalet-mono text-xs text-[var(--dalet-ink-muted)] hover:border-[var(--dalet-gold-600)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+                    onClick={() => setReloadNonce((n) => n + 1)}
+                    className="underline font-medium shrink-0 cursor-pointer"
                   >
-                    {vNum}
+                    Tentar novamente
                   </button>
-                ))}
-              </div>
+                </div>
+              ) : (
+                <div
+                  className="grid grid-cols-6 gap-1.5"
+                  role="region"
+                  aria-label={`Versículos de ${draftBook.name} ${draftChapter}`}
+                >
+                  {versesArray.map((vNum) => (
+                    <button
+                      key={vNum}
+                      type="button"
+                      aria-label={`Versículo ${vNum}`}
+                      onClick={() => {
+                        onSelectLocation(draftBook, draftChapter, vNum);
+                        onClose();
+                      }}
+                      className="h-8 rounded bg-[var(--dalet-surface)] border border-[var(--dalet-border)] font-dalet-mono text-xs text-[var(--dalet-ink-muted)] hover:border-[var(--dalet-gold-600)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+                    >
+                      {vNum}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>
-      </div>
-    </div>
+    </DaletBottomSheet>
   );
 }

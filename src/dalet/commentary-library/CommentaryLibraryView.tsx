@@ -16,6 +16,7 @@ import {
   Star,
   X,
 } from 'lucide-react';
+import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { CommentaryFichaInspector } from './CommentaryFichaInspector';
 import type {
   CommentaryBookOption,
@@ -123,6 +124,7 @@ export function CommentaryLibraryView({
   );
   const [selectedEntry, setSelectedEntry] =
     useState<CommentaryCatalogEntry | null>(null);
+  const [entrySheetOpen, setEntrySheetOpen] = useState(false);
   const [compareList, setCompareList] = useState<CommentaryCatalogEntry[]>([]);
   const [showComparator, setShowComparator] = useState(false);
 
@@ -339,7 +341,7 @@ export function CommentaryLibraryView({
               onClick={() => setShowComparator((v) => !v)}
               className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium whitespace-nowrap ${
                 showComparator
-                  ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[#F5F5F0]'
+                  ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[var(--dalet-on-olive)]'
                   : 'border-[var(--dalet-border-strong)] bg-[var(--dalet-surface-subtle)] text-[var(--dalet-text)] hover:border-[var(--dalet-olive)]'
               }`}
             >
@@ -382,7 +384,7 @@ export function CommentaryLibraryView({
               onClick={() => handleCategoryChange(cat.id)}
               className={`rounded-md border px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
                 category === cat.id
-                  ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[#F5F5F0]'
+                  ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[var(--dalet-on-olive)]'
                   : 'border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] text-[var(--dalet-text-muted)] hover:border-[var(--dalet-olive)] hover:text-[var(--dalet-text)]'
               }`}
             >
@@ -506,7 +508,7 @@ export function CommentaryLibraryView({
             <button
               type="submit"
               disabled={isLoading}
-              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-4 text-xs font-medium text-[#F5F5F0] hover:bg-[var(--dalet-olive-deep)] disabled:opacity-50"
+              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-4 text-xs font-medium text-[var(--dalet-on-olive)] hover:bg-[var(--dalet-olive-deep)] disabled:opacity-50"
             >
               {isLoading ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -653,8 +655,11 @@ export function CommentaryLibraryView({
 
                   <button
                     type="button"
-                    onClick={() => setSelectedEntry(item)}
-                    className="w-full rounded border border-[var(--dalet-border)] bg-[var(--dalet-surface)] py-1.5 text-center text-[11px] font-medium text-[var(--dalet-olive)] hover:border-[var(--dalet-olive)]"
+                    onClick={() => {
+                      setSelectedEntry(item);
+                      setEntrySheetOpen(true);
+                    }}
+                    className="w-full rounded border border-[var(--dalet-border)] bg-[var(--dalet-surface)] py-1.5 text-center text-[11px] font-medium text-[var(--dalet-olive)] hover:border-[var(--dalet-olive)] cursor-pointer"
                   >
                     Abrir Ficha Completa
                   </button>
@@ -674,10 +679,10 @@ export function CommentaryLibraryView({
         </div>
       )}
 
-      {/* Área principal: Acervo / Autores / Bibliografia + Ficha lateral */}
+      {/* Área principal em largura ampla: Acervo / Autores / Bibliografia (Ficha abre em Bottom Sheet) */}
       {!isLoading && result && (
-        <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-          <div className="space-y-4 xl:col-span-8">
+        <div className="space-y-4">
+          <div className="space-y-4">
             {/* Visão 1: Diretório de Autores e Pesquisadores */}
             {category === 'autor' ? (
               <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
@@ -726,7 +731,7 @@ export function CommentaryLibraryView({
                             category: 'todos',
                           });
                         }}
-                        className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] px-3 py-1.5 text-xs font-medium text-[var(--dalet-olive)] hover:bg-[var(--dalet-olive)] hover:text-[#F5F5F0]"
+                        className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] px-3 py-1.5 text-xs font-medium text-[var(--dalet-olive)] hover:bg-[var(--dalet-olive)] hover:text-[var(--dalet-on-olive)]"
                       >
                         <BookMarked className="h-3.5 w-3.5" />
                         <span>Ver obras</span>
@@ -764,7 +769,7 @@ export function CommentaryLibraryView({
                     <button
                       type="button"
                       onClick={handleDownloadBibliography}
-                      className="inline-flex items-center gap-1.5 rounded border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-3 py-1.5 text-xs font-medium text-[#F5F5F0] hover:bg-[var(--dalet-olive-deep)]"
+                      className="inline-flex items-center gap-1.5 rounded border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-3 py-1.5 text-xs font-medium text-[var(--dalet-on-olive)] hover:bg-[var(--dalet-olive-deep)]"
                     >
                       <Download className="h-3.5 w-3.5" />
                       <span>Exportar (.md)</span>
@@ -792,8 +797,11 @@ export function CommentaryLibraryView({
                       </div>
                       <button
                         type="button"
-                        onClick={() => setSelectedEntry(item)}
-                        className="shrink-0 text-xs font-medium text-[var(--dalet-olive)] hover:underline"
+                        onClick={() => {
+                          setSelectedEntry(item);
+                          setEntrySheetOpen(true);
+                        }}
+                        className="shrink-0 text-xs font-medium text-[var(--dalet-olive)] hover:underline cursor-pointer"
                       >
                         Abrir ficha
                       </button>
@@ -855,8 +863,11 @@ export function CommentaryLibraryView({
 
                                 <button
                                   type="button"
-                                  onClick={() => setSelectedEntry(item)}
-                                  className="dalet-serif text-left text-lg font-semibold text-[var(--dalet-text)] hover:text-[var(--dalet-olive)]"
+                                  onClick={() => {
+                                    setSelectedEntry(item);
+                                    setEntrySheetOpen(true);
+                                  }}
+                                  className="dalet-serif text-left text-lg font-semibold text-[var(--dalet-text)] hover:text-[var(--dalet-olive)] cursor-pointer"
                                 >
                                   {item.workTitle}
                                 </button>
@@ -886,7 +897,7 @@ export function CommentaryLibraryView({
                                   onClick={() => handleToggleCompare(item)}
                                   className={`inline-flex h-8 items-center gap-1 rounded border px-2.5 text-[11px] font-medium ${
                                     isInCompare
-                                      ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[#F5F5F0]'
+                                      ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[var(--dalet-on-olive)]'
                                       : 'border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-text)] hover:border-[var(--dalet-olive)]'
                                   }`}
                                 >
@@ -896,8 +907,11 @@ export function CommentaryLibraryView({
 
                                 <button
                                   type="button"
-                                  onClick={() => setSelectedEntry(item)}
-                                  className="inline-flex h-8 items-center rounded border border-[var(--dalet-olive)] px-2.5 text-[11px] font-medium text-[var(--dalet-olive)] hover:bg-[var(--dalet-olive)] hover:text-[#F5F5F0]"
+                                  onClick={() => {
+                                    setSelectedEntry(item);
+                                    setEntrySheetOpen(true);
+                                  }}
+                                  className="inline-flex h-8 items-center rounded border border-[var(--dalet-olive)] px-2.5 text-[11px] font-medium text-[var(--dalet-olive)] hover:bg-[var(--dalet-olive)] hover:text-[var(--dalet-on-olive)] cursor-pointer"
                                 >
                                   Ficha & Notas
                                 </button>
@@ -917,8 +931,19 @@ export function CommentaryLibraryView({
             )}
           </div>
 
-          {/* Ficha bibliográfica e anotações à direita */}
-          <div className="xl:col-span-4">
+          <DaletBottomSheet
+            isOpen={entrySheetOpen && Boolean(selectedEntry)}
+            onClose={() => setEntrySheetOpen(false)}
+            size="lg"
+            subtitle={
+              selectedEntry
+                ? `${selectedEntry.authorName} · ${selectedEntry.passageScopeLabel}`
+                : undefined
+            }
+            title={selectedEntry?.workTitle}
+            ariaLabel="Ficha bibliográfica e anotações do comentário"
+            contentClassName="p-4 sm:p-5"
+          >
             <CommentaryFichaInspector
               entry={selectedEntry}
               isFavorite={
@@ -929,7 +954,7 @@ export function CommentaryLibraryView({
               onUpdateAnnotation={handleUpdateAnnotation}
               hostBridge={hostBridge}
             />
-          </div>
+          </DaletBottomSheet>
         </div>
       )}
     </div>

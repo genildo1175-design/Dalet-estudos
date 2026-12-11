@@ -111,7 +111,7 @@ export function HermeneuticsGeminiPanel({
         <button
           type="submit"
           disabled={isLoading}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-4 py-2 text-xs font-medium text-[#F5F5F0] transition-colors hover:bg-[var(--dalet-olive-deep)] disabled:opacity-50"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-4 py-2 text-xs font-medium text-[var(--dalet-on-olive)] transition-colors hover:bg-[var(--dalet-olive-deep)] disabled:opacity-50"
         >
           {isLoading ? (
             <Loader2 className="h-3.5 w-3.5 animate-spin" />

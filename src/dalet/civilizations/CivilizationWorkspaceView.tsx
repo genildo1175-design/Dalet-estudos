@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Globe, MapPin, Search, ShieldCheck, X } from 'lucide-react';
+import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { CivilizationDossierPanel } from './CivilizationDossierPanel';
 import { CivilizationMapCanvas } from './CivilizationMapCanvas';
 import type {
@@ -30,8 +31,14 @@ export function CivilizationWorkspaceView({
   const [region, setRegion] = useState<CivilizationMacroRegion>('todas');
   const [civilizations, setCivilizations] = useState<BiblicalCivilizationEntry[]>([]);
   const [selectedCiv, setSelectedCiv] = useState<BiblicalCivilizationEntry | null>(null);
+  const [dossierOpen, setDossierOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState('');
+
+  const handleOpenCivilization = (civ: BiblicalCivilizationEntry) => {
+    setSelectedCiv(civ);
+    setDossierOpen(true);
+  };
 
   useEffect(() => {
     let active = true;
@@ -63,25 +70,25 @@ export function CivilizationWorkspaceView({
   return (
     <div className="space-y-6">
       {/* Cabeçalho e filtros */}
-      <section className="bg-white border border-[#E6E4DC] rounded-xl p-5 sm:p-6 shadow-sm space-y-4">
+      <section className="bg-white dark:bg-[#1D2320] border border-[#E6E4DC] dark:border-[#323B36] rounded-xl p-5 sm:p-6 shadow-sm space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1 max-w-3xl">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#A6843E]">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#A6843E] dark:text-[#DFB85C]">
               <Globe className="w-3.5 h-3.5" />
               <span>História Comparada do Antigo Oriente Próximo e Mediterrâneo</span>
             </div>
-            <h2 className="font-serif text-3xl text-[#1D2618] leading-tight">
+            <h2 className="font-serif text-3xl text-[#1D2618] dark:text-[#F0EDE4] leading-tight">
               Povos e Civilizações Bíblicas
             </h2>
-            <p className="text-sm text-[#5C6458] leading-relaxed">
+            <p className="text-sm text-[#5C6458] dark:text-[#B5BDB6] leading-relaxed">
               Estudo integrado dos 15 povos que interagiram com Israel e a igreja primitiva,
               articulando mapas territoriais, religião, economia, governantes, fontes
               arqueológicas e distinção rigorosa de evidências.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FAFAF7] border border-[#E6E4DC] text-xs text-[#5C6458] shrink-0">
-            <span className="font-mono tabular-nums font-semibold text-[#1D2618]">
+          <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FAFAF7] dark:bg-[#242B27] border border-[#E6E4DC] dark:border-[#323B36] text-xs text-[#5C6458] dark:text-[#B5BDB6] shrink-0">
+            <span className="font-mono tabular-nums font-semibold text-[#1D2618] dark:text-[#F0EDE4]">
               {civilizations.length}
             </span>
             <span>povo(s) exibido(s)</span>
@@ -90,20 +97,20 @@ export function CivilizationWorkspaceView({
 
         {/* Pesquisa */}
         <div className="relative">
-          <Search className="w-4 h-4 text-[#6B7267] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[#6B7267] dark:text-[#9AA39C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Buscar povo, capital (Nínive, Tiro, Dibom), deus (Quemos, Marduque), governante ou fonte..."
-            className="w-full pl-10 pr-9 py-2.5 text-sm rounded-xl border border-[#D8D4C8] bg-[#FAFAF7] text-[#1D2618] placeholder:text-[#7E857A] focus:outline-none focus:border-[#2C3B24] focus:bg-white transition-colors"
+            className="w-full pl-10 pr-9 py-2.5 text-sm rounded-xl border border-[#D8D4C8] dark:border-[#424E47] bg-[#FAFAF7] dark:bg-[#161B18] text-[#1D2618] dark:text-[#F0EDE4] placeholder:text-[#7E857A] dark:placeholder:text-[#8A948D] focus:outline-none focus:border-[#2C3B24] dark:focus:border-[#6BC2B2] focus:bg-white dark:focus:bg-[#1D2320] transition-colors"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
               aria-label="Limpar pesquisa"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7267] hover:text-[#1D2618] cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7267] dark:text-[#9AA39C] hover:text-[#1D2618] dark:hover:text-[#F0EDE4] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -121,8 +128,8 @@ export function CivilizationWorkspaceView({
                 onClick={() => setRegion(opt.id)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#2C3B24] text-[#F5F5F0] border-[#2C3B24]'
-                    : 'bg-[#FAFAF7] text-[#495244] border-[#E0DDD3] hover:border-[#A6843E]'
+                    ? 'bg-[#2C3B24] dark:bg-[#6BC2B2] text-[#F5F5F0] dark:text-[#131715] border-[#2C3B24] dark:border-[#6BC2B2]'
+                    : 'bg-[#FAFAF7] dark:bg-[#242B27] text-[#495244] dark:text-[#B5BDB6] border-[#E0DDD3] dark:border-[#3B453F] hover:border-[#A6843E] dark:hover:border-[#DFB85C]'
                 }`}
               >
                 {opt.label}
@@ -131,8 +138,8 @@ export function CivilizationWorkspaceView({
           })}
         </div>
 
-        <div className="flex items-start gap-2.5 p-3 rounded-lg bg-[#F4F6F2] border border-[#D8E0D2] text-xs text-[#2A3324]">
-          <ShieldCheck className="w-4 h-4 text-[#2C3B24] shrink-0 mt-0.5" />
+        <div className="flex items-start gap-2.5 p-3 rounded-lg bg-[#F4F6F2] dark:bg-[#192824] border border-[#D8E0D2] dark:border-[#314A43] text-xs text-[#2A3324] dark:text-[#D5DAD2]">
+          <ShieldCheck className="w-4 h-4 text-[#2C3B24] dark:text-[#6BC2B2] shrink-0 mt-0.5" />
           <p className="leading-relaxed">
             {notice ||
               'Cada ficha diferencia explicitamente relatos bíblicos, documentos históricos/arqueológicos e hipóteses acadêmicas em aberto.'}
@@ -140,41 +147,40 @@ export function CivilizationWorkspaceView({
         </div>
       </section>
 
-      {/* Mapa + Catálogo + Ficha */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-        <div className="xl:col-span-7 space-y-6">
-          <CivilizationMapCanvas
-            civilizations={civilizations}
-            selectedId={selectedCiv?.id ?? null}
-            onSelectCivilization={setSelectedCiv}
-          />
+      {/* Mapa + Catálogo */}
+      <div className="space-y-6">
+        <CivilizationMapCanvas
+          civilizations={civilizations}
+          selectedId={selectedCiv?.id ?? null}
+          onSelectCivilization={handleOpenCivilization}
+        />
 
-          {loading ? (
-            <div className="bg-white border border-[#E6E4DC] rounded-xl p-8 text-center text-sm text-[#5C6458]">
-              Carregando catálogo das civilizações...
-            </div>
-          ) : civilizations.length === 0 ? (
-            <div className="bg-white border border-[#E6E4DC] rounded-xl p-8 text-center space-y-2">
-              <p className="font-serif text-xl text-[#1D2618]">
-                Nenhuma civilização encontrada para esta busca
-              </p>
-              <p className="text-sm text-[#5C6458]">
-                Limpe o termo de pesquisa ou selecione "Todos os povos".
-              </p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              {civilizations.map((civ) => {
-                const isSelected = selectedCiv?.id === civ.id;
-                return (
-                  <button
-                    key={civ.id}
-                    type="button"
-                    onClick={() => setSelectedCiv(civ)}
+        {loading ? (
+          <div className="bg-white dark:bg-[#1D2320] border border-[#E6E4DC] dark:border-[#323B36] rounded-xl p-8 text-center text-sm text-[#5C6458] dark:text-[#B5BDB6]">
+            Carregando catálogo das civilizações...
+          </div>
+        ) : civilizations.length === 0 ? (
+          <div className="bg-white dark:bg-[#1D2320] border border-[#E6E4DC] dark:border-[#323B36] rounded-xl p-8 text-center space-y-2">
+            <p className="font-serif text-xl text-[#1D2618] dark:text-[#F0EDE4]">
+              Nenhuma civilização encontrada para esta busca
+            </p>
+            <p className="text-sm text-[#5C6458] dark:text-[#B5BDB6]">
+              Limpe o termo de pesquisa ou selecione "Todos os povos".
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            {civilizations.map((civ) => {
+              const isSelected = selectedCiv?.id === civ.id;
+              return (
+                <button
+                  key={civ.id}
+                  type="button"
+                  onClick={() => handleOpenCivilization(civ)}
                     className={`text-left rounded-xl border overflow-hidden transition-colors cursor-pointer flex flex-col ${
                       isSelected
-                        ? 'bg-[#2C3B24] text-[#F5F5F0] border-[#2C3B24] shadow-sm'
-                        : 'bg-white text-[#1D2618] border-[#E6E4DC] hover:border-[#A6843E]'
+                        ? 'bg-[#2C3B24] dark:bg-[#24322D] text-[#F5F5F0] dark:text-[#F0EDE4] border-[#2C3B24] dark:border-[#6BC2B2] shadow-sm'
+                        : 'bg-white dark:bg-[#1D2320] text-[#1D2618] dark:text-[#F0EDE4] border-[#E6E4DC] dark:border-[#323B36] hover:border-[#A6843E] dark:hover:border-[#DFB85C]'
                     }`}
                   >
                     <img
@@ -187,7 +193,7 @@ export function CivilizationWorkspaceView({
                       <div>
                         <p
                           className={`text-[10px] font-mono uppercase tracking-[0.12em] ${
-                            isSelected ? 'text-[#E3C988]' : 'text-[#A6843E]'
+                            isSelected ? 'text-[#E3C988] dark:text-[#DFB85C]' : 'text-[#A6843E] dark:text-[#DFB85C]'
                           }`}
                         >
                           {civ.regionLabel}
@@ -197,7 +203,7 @@ export function CivilizationWorkspaceView({
                         </h3>
                         <p
                           className={`text-xs mt-1 line-clamp-2 leading-relaxed ${
-                            isSelected ? 'text-[#DCE0D7]' : 'text-[#4A5344]'
+                            isSelected ? 'text-[#DCE0D7] dark:text-[#C8D1CC]' : 'text-[#4A5344] dark:text-[#B5BDB6]'
                           }`}
                         >
                           {civ.relationsWithIsrael}
@@ -207,12 +213,12 @@ export function CivilizationWorkspaceView({
                       <div
                         className={`pt-2 border-t flex items-center justify-between gap-2 text-[11px] ${
                           isSelected
-                            ? 'border-[#3E5134] text-[#D6DBCF]'
-                            : 'border-[#ECEAE2] text-[#5C6458]'
+                            ? 'border-[#3E5134] dark:border-[#3B524A] text-[#D6DBCF] dark:text-[#B5C9C2]'
+                            : 'border-[#ECEAE2] dark:border-[#323B36] text-[#5C6458] dark:text-[#A4ADA6]'
                         }`}
                       >
                         <span className="inline-flex items-center gap-1 truncate">
-                          <MapPin className="w-3 h-3 shrink-0 text-[#A6843E]" />
+                          <MapPin className="w-3 h-3 shrink-0 text-[#A6843E] dark:text-[#DFB85C]" />
                           <span className="truncate">
                             {civ.keyCapitalsOrCenters[0]}
                           </span>
@@ -223,16 +229,27 @@ export function CivilizationWorkspaceView({
                       </div>
                     </div>
                   </button>
-                );
-              })}
-            </div>
-          )}
-        </div>
-
-        <div className="xl:col-span-5">
-          <CivilizationDossierPanel civilization={selectedCiv} hostBridge={hostBridge} />
-        </div>
+              );
+            })}
+          </div>
+        )}
       </div>
+
+      <DaletBottomSheet
+        isOpen={dossierOpen && Boolean(selectedCiv)}
+        onClose={() => setDossierOpen(false)}
+        size="xl"
+        subtitle={
+          selectedCiv
+            ? `${selectedCiv.regionLabel}${selectedCiv.keyCapitalsOrCenters[0] ? ` · ${selectedCiv.keyCapitalsOrCenters[0]}` : ''}`
+            : undefined
+        }
+        title={selectedCiv?.name}
+        ariaLabel="Ficha da civilização bíblica"
+        contentClassName="p-4 sm:p-5"
+      >
+        <CivilizationDossierPanel civilization={selectedCiv} hostBridge={hostBridge} />
+      </DaletBottomSheet>
     </div>
   );
 }

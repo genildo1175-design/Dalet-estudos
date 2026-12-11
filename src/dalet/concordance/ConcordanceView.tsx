@@ -97,7 +97,7 @@ function HighlightedText({
     part.toLowerCase() === trimmed.toLowerCase() ? (
       <mark
         key={`${part}-${idx}`}
-        className="rounded-[2px] bg-[#F4EBD0] px-1 py-0.5 font-medium text-[var(--dalet-text)]"
+        className="rounded-[2px] bg-[var(--dalet-gold-100)] px-1 py-0.5 font-medium text-[var(--dalet-text)]"
       >
         {part}
       </mark>
@@ -380,7 +380,7 @@ export function ConcordanceView({
                 className={[
                   'rounded-md border px-3 py-1.5 text-xs font-medium transition-colors',
                   active
-                    ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[#F5F5F0]'
+                    ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[var(--dalet-on-olive)]'
                     : 'border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] text-[var(--dalet-text)] hover:border-[var(--dalet-border-strong)]',
                 ].join(' ')}
               >
@@ -416,7 +416,7 @@ export function ConcordanceView({
               <button
                 type="submit"
                 disabled={!canSubmit || isLoading}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-5 text-sm font-medium text-[#F5F5F0] transition-colors hover:bg-[var(--dalet-olive-deep)] disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-5 text-sm font-medium text-[var(--dalet-on-olive)] transition-colors hover:bg-[var(--dalet-olive-deep)] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isLoading ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -466,7 +466,7 @@ export function ConcordanceView({
                       className={[
                         'rounded px-2 py-1.5 text-xs font-medium transition-colors',
                         selected
-                          ? 'bg-[var(--dalet-olive)] text-[#F5F5F0]'
+                          ? 'bg-[var(--dalet-olive)] text-[var(--dalet-on-olive)]'
                           : 'text-[var(--dalet-text-muted)] hover:text-[var(--dalet-text)]',
                       ].join(' ')}
                     >
@@ -847,7 +847,7 @@ export function ConcordanceView({
                     v. alvo:
                   </span>
                   [Texto do versículo localizado com{' '}
-                  <mark className="rounded-[2px] bg-[#F4EBD0] px-1 py-0.5 font-medium text-[var(--dalet-text)]">
+                  <mark className="rounded-[2px] bg-[var(--dalet-gold-100)] px-1 py-0.5 font-medium text-[var(--dalet-text)]">
                     {term.trim() || 'termo destacado'}
                   </mark>{' '}
                   e vinculação morfológica]
@@ -889,7 +889,7 @@ export function ConcordanceView({
                       strongCodes: [],
                     })
                   }
-                  className="inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] px-3 py-1.5 text-xs font-medium text-[var(--dalet-olive)] transition-colors hover:bg-[var(--dalet-olive)] hover:text-[#F5F5F0]"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] px-3 py-1.5 text-xs font-medium text-[var(--dalet-olive)] transition-colors hover:bg-[var(--dalet-olive)] hover:text-[var(--dalet-on-olive)]"
                 >
                   <BookOpen className="h-3.5 w-3.5" strokeWidth={1.75} />
                   <span>Abrir no Leitor Bíblico</span>
@@ -1053,7 +1053,7 @@ function OccurrenceCard({
         <button
           type="button"
           onClick={onOpenReader}
-          className="inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] px-3 py-1.5 text-xs font-medium text-[var(--dalet-olive)] transition-colors hover:bg-[var(--dalet-olive)] hover:text-[#F5F5F0]"
+          className="inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] px-3 py-1.5 text-xs font-medium text-[var(--dalet-olive)] transition-colors hover:bg-[var(--dalet-olive)] hover:text-[var(--dalet-on-olive)]"
         >
           <BookOpen className="h-3.5 w-3.5" strokeWidth={1.75} />
           <span>Abrir no Leitor Bíblico</span>

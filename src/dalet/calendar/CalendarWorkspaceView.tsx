@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { CalendarAnnualTimeline } from './CalendarAnnualTimeline';
 import { CalendarSystemComparisonView } from './CalendarSystemComparisonView';
 import { CalendarVisualGrid } from './CalendarVisualGrid';
@@ -37,6 +38,12 @@ export function CalendarWorkspaceView({
   const [selectedFeast, setSelectedFeast] = useState<BiblicalFeastEntry | null>(
     null,
   );
+  const [feastSheetOpen, setFeastSheetOpen] = useState(false);
+
+  const handleOpenFeast = (feast: BiblicalFeastEntry) => {
+    setSelectedFeast(feast);
+    setFeastSheetOpen(true);
+  };
 
   useEffect(() => {
     let active = true;
@@ -70,16 +77,16 @@ export function CalendarWorkspaceView({
   return (
     <div className="mx-auto max-w-[1440px] space-y-5 px-4 py-6 sm:px-6 lg:px-8">
       {/* Cabeçalho do micronúcleo */}
-      <header className="rounded-xl border border-[#E5E3DC] bg-white p-5 sm:p-6">
+      <header className="rounded-xl border border-[#E5E3DC] dark:border-[#323B36] bg-white dark:bg-[#1D2320] p-5 sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A6843E]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A6843E] dark:text-[#DFB85C]">
               Micronúcleo de Cronologia Litúrgica &amp; Agrícola
             </p>
-            <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-[#1E241C]">
+            <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-[#1E241C] dark:text-[#F0EDE4]">
               Calendário e Festas Bíblicas
             </h1>
-            <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-[#52564E]">
+            <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-[#52564E] dark:text-[#B5BDB6]">
               Investigação dos doze meses lunissolares, estações naturais da Terra de Israel,
               ciclo agrícola, festas de Levítico 23 e ciclos sabáticos de Levítico 25 —
               diferenciando o texto bíblico, a sistematização rabínica e o calendário gregoriano.
@@ -92,8 +99,8 @@ export function CalendarWorkspaceView({
               onClick={() => setViewMode('calendario')}
               className={`rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
                 viewMode === 'calendario'
-                  ? 'border-[#2C3B24] bg-[#2C3B24] text-white'
-                  : 'border-[#DCD8CD] bg-[#FAF9F5] text-[#2C3B24] hover:border-[#A6843E]'
+                  ? 'border-[#2C3B24] dark:border-[#6BC2B2] bg-[#2C3B24] dark:bg-[#6BC2B2] text-white dark:text-[#131715]'
+                  : 'border-[#DCD8CD] dark:border-[#3B453F] bg-[#FAF9F5] dark:bg-[#242B27] text-[#2C3B24] dark:text-[#82D0C2] hover:border-[#A6843E] dark:hover:border-[#DFB85C]'
               }`}
             >
               Calendário Visual (12 Meses)
@@ -103,8 +110,8 @@ export function CalendarWorkspaceView({
               onClick={() => setViewMode('linha_tempo')}
               className={`rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
                 viewMode === 'linha_tempo'
-                  ? 'border-[#2C3B24] bg-[#2C3B24] text-white'
-                  : 'border-[#DCD8CD] bg-[#FAF9F5] text-[#2C3B24] hover:border-[#A6843E]'
+                  ? 'border-[#2C3B24] dark:border-[#6BC2B2] bg-[#2C3B24] dark:bg-[#6BC2B2] text-white dark:text-[#131715]'
+                  : 'border-[#DCD8CD] dark:border-[#3B453F] bg-[#FAF9F5] dark:bg-[#242B27] text-[#2C3B24] dark:text-[#82D0C2] hover:border-[#A6843E] dark:hover:border-[#DFB85C]'
               }`}
             >
               Linha do Tempo Anual
@@ -114,8 +121,8 @@ export function CalendarWorkspaceView({
               onClick={() => setViewMode('sistemas')}
               className={`rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
                 viewMode === 'sistemas'
-                  ? 'border-[#1A524F] bg-[#1A524F] text-white'
-                  : 'border-[#DCD8CD] bg-[#FAF9F5] text-[#1A524F] hover:border-[#1A524F]'
+                  ? 'border-[#1A524F] dark:border-[#6BC2B2] bg-[#1A524F] dark:bg-[#6BC2B2] text-white dark:text-[#131715]'
+                  : 'border-[#DCD8CD] dark:border-[#3B453F] bg-[#FAF9F5] dark:bg-[#242B27] text-[#1A524F] dark:text-[#6BC2B2] hover:border-[#1A524F] dark:hover:border-[#6BC2B2]'
               }`}
             >
               Bíblico vs. Rabínico vs. Gregoriano
@@ -124,7 +131,7 @@ export function CalendarWorkspaceView({
         </div>
 
         {/* Barra de pesquisa e filtros */}
-        <div className="mt-5 flex flex-col gap-3 border-t border-[#EFECE4] pt-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-5 flex flex-col gap-3 border-t border-[#EFECE4] dark:border-[#323B36] pt-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative w-full lg:max-w-md">
             <label htmlFor="calendar-search-input" className="sr-only">
               Pesquisar festas, meses, termos em hebraico ou culturas agrícolas
@@ -135,7 +142,7 @@ export function CalendarWorkspaceView({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar festa, mês (Abibe, Tisri), cevada, shofar, Lv 23..."
-              className="w-full rounded-lg border border-[#D9D5C9] bg-[#FAF9F5] px-3.5 py-2 text-sm text-[#1E241C] placeholder:text-[#8A8D84] focus:border-[#1A524F] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#D9D5C9] dark:border-[#424E47] bg-[#FAF9F5] dark:bg-[#161B18] px-3.5 py-2 text-sm text-[#1E241C] dark:text-[#F0EDE4] placeholder:text-[#8A8D84] dark:placeholder:text-[#8A948D] focus:border-[#1A524F] dark:focus:border-[#6BC2B2] focus:bg-white dark:focus:bg-[#1D2320] focus:outline-none"
             />
           </div>
 
@@ -149,8 +156,8 @@ export function CalendarWorkspaceView({
                   onClick={() => setCategory(item.id)}
                   className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
                     active
-                      ? 'border-[#1A524F] bg-[#1A524F] text-white'
-                      : 'border-[#E2DFD6] bg-white text-[#4A4E46] hover:border-[#A6843E] hover:text-[#1E241C]'
+                      ? 'border-[#1A524F] dark:border-[#6BC2B2] bg-[#1A524F] dark:bg-[#6BC2B2] text-white dark:text-[#131715]'
+                      : 'border-[#E2DFD6] dark:border-[#3B453F] bg-white dark:bg-[#1D2320] text-[#4A4E46] dark:text-[#B5BDB6] hover:border-[#A6843E] dark:hover:border-[#DFB85C] hover:text-[#1E241C] dark:hover:text-[#F0EDE4]'
                   }`}
                 >
                   {item.label}
@@ -162,8 +169,8 @@ export function CalendarWorkspaceView({
 
         {/* Índice rápido das 10 festas/ciclos */}
         {feasts.length > 0 && viewMode !== 'sistemas' && (
-          <div className="mt-3.5 flex flex-wrap items-center gap-1.5 border-t border-[#F2EFE8] pt-3">
-            <span className="mr-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#787B72]">
+          <div className="mt-3.5 flex flex-wrap items-center gap-1.5 border-t border-[#F2EFE8] dark:border-[#2C342F] pt-3">
+            <span className="mr-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#787B72] dark:text-[#9AA39C]">
               Fichas ({feasts.length}):
             </span>
             {feasts.map((feast) => {
@@ -172,11 +179,11 @@ export function CalendarWorkspaceView({
                 <button
                   key={`chip-${feast.id}`}
                   type="button"
-                  onClick={() => setSelectedFeast(feast)}
-                  className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+                  onClick={() => handleOpenFeast(feast)}
+                  className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                     active
-                      ? 'border-[#A6843E] bg-[#FBF6E8] font-semibold text-[#6F5114]'
-                      : 'border-[#E5E3DC] bg-[#FCFAF6] text-[#4A4E46] hover:border-[#C69B3A] hover:text-[#1E241C]'
+                      ? 'border-[#A6843E] dark:border-[#DFB85C] bg-[#FBF6E8] dark:bg-[#282215] font-semibold text-[#6F5114] dark:text-[#DFB85C]'
+                      : 'border-[#E5E3DC] dark:border-[#3B453F] bg-[#FCFAF6] dark:bg-[#242B27] text-[#4A4E46] dark:text-[#B5BDB6] hover:border-[#C69B3A] dark:hover:border-[#DFB85C] hover:text-[#1E241C] dark:hover:text-[#F0EDE4]'
                   }`}
                 >
                   {feast.name}
@@ -189,35 +196,47 @@ export function CalendarWorkspaceView({
 
       {/* Área principal */}
       {loading && !dataset ? (
-        <div className="rounded-xl border border-[#E5E3DC] bg-white p-10 text-center text-sm text-[#6B6F66]">
+        <div className="rounded-xl border border-[#E5E3DC] dark:border-[#323B36] bg-white dark:bg-[#1D2320] p-10 text-center text-sm text-[#6B6F66] dark:text-[#A4ADA6]">
           Carregando calendário bíblico e fichas de solenidades...
         </div>
       ) : viewMode === 'sistemas' ? (
         <CalendarSystemComparisonView systems={systemComparisons} />
       ) : (
-        <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1.45fr)_minmax(360px,1fr)]">
-          <div className="min-w-0">
-            {viewMode === 'calendario' ? (
-              <CalendarVisualGrid
-                months={months}
-                allFeasts={feasts}
-                selectedFeastId={selectedFeast?.id ?? ''}
-                onSelectFeast={setSelectedFeast}
-                hostBridge={hostBridge}
-              />
-            ) : (
-              <CalendarAnnualTimeline
-                months={months}
-                allFeasts={feasts}
-                selectedFeastId={selectedFeast?.id ?? ''}
-                onSelectFeast={setSelectedFeast}
-              />
-            )}
-          </div>
-
-          <FeastDossierPanel feast={selectedFeast} hostBridge={hostBridge} />
+        <div className="min-w-0">
+          {viewMode === 'calendario' ? (
+            <CalendarVisualGrid
+              months={months}
+              allFeasts={feasts}
+              selectedFeastId={selectedFeast?.id ?? ''}
+              onSelectFeast={handleOpenFeast}
+              hostBridge={hostBridge}
+            />
+          ) : (
+            <CalendarAnnualTimeline
+              months={months}
+              allFeasts={feasts}
+              selectedFeastId={selectedFeast?.id ?? ''}
+              onSelectFeast={handleOpenFeast}
+            />
+          )}
         </div>
       )}
+
+      <DaletBottomSheet
+        isOpen={feastSheetOpen && Boolean(selectedFeast)}
+        onClose={() => setFeastSheetOpen(false)}
+        size="xl"
+        subtitle={
+          selectedFeast
+            ? `${selectedFeast.categoryLabel} · ${selectedFeast.transliteration}`
+            : undefined
+        }
+        title={selectedFeast?.name}
+        ariaLabel="Ficha da solenidade bíblica"
+        contentClassName="p-4 sm:p-5"
+      >
+        <FeastDossierPanel feast={selectedFeast} hostBridge={hostBridge} />
+      </DaletBottomSheet>
     </div>
   );
 }

@@ -1,7 +1,12 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { StudyContextBanner } from '../components/StudyContextBanner';
 import { HebrewLexiconView } from '../hebrew-lexicon/HebrewLexiconView';
 import type { HebrewLexiconHostBridge } from '../hebrew-lexicon/contracts';
 import { createHebrewLexiconProvider } from '../hebrew-lexicon/lexiconProvider';
+import {
+  readStudyHandoffForModule,
+  type StudyHandoffContext,
+} from '../services/studyContextBridge';
 import type { DaletModuleProps } from '../types/navigation';
 
 /**
@@ -9,15 +14,33 @@ import type { DaletModuleProps } from '../types/navigation';
  * Comunica-se com o restante da plataforma apenas pelos contratos de navegação.
  */
 export default function LexicoHebraicoModule({
+  selectedTool,
   onSelectTool,
   onNavigateModule,
   onOpenContextPanel,
 }: DaletModuleProps) {
   const provider = useMemo(() => createHebrewLexiconProvider(), []);
+  const [incomingContext, setIncomingContext] =
+    useState<StudyHandoffContext | null>(() =>
+      readStudyHandoffForModule('lexico-hebraico', selectedTool),
+    );
+  const [appliedTerm, setAppliedTerm] = useState<string | undefined>(
+    () =>
+      readStudyHandoffForModule('lexico-hebraico', selectedTool)?.selectedTerm,
+  );
+
+  useEffect(() => {
+    const nextCtx = readStudyHandoffForModule('lexico-hebraico', selectedTool);
+    if (nextCtx) {
+      setIncomingContext(nextCtx);
+      setAppliedTerm(nextCtx.selectedTerm);
+    }
+  }, [selectedTool]);
 
   const hostBridge = useMemo<HebrewLexiconHostBridge>(
     () => ({
       openStrongEntry: (strongCode, hebrewWord) => {
+        onNavigateModule('dicionario-strong');
         onSelectTool({
           id: `lexico-hebraico-strong-${strongCode}`,
           code: strongCode,
@@ -33,7 +56,6 @@ export default function LexicoHebraicoModule({
           ],
         });
         onOpenContextPanel();
-        onNavigateModule('dicionario-strong');
       },
       openVerseInReader: ({
         bookName,
@@ -42,6 +64,7 @@ export default function LexicoHebraicoModule({
         hebrewWord,
         strongCode,
       }) => {
+        onNavigateModule('leitura-biblica');
         onSelectTool({
           id: `lexico-hebraico-leitor-${bookName}-${chapter}-${verse}`,
           code: strongCode ?? 'LEX-HEB',
@@ -57,9 +80,9 @@ export default function LexicoHebraicoModule({
           ],
         });
         onOpenContextPanel();
-        onNavigateModule('leitura-biblica');
       },
       openConcordanceForWord: ({ hebrewWord, strongCode }) => {
+        onNavigateModule('concordancia-biblica');
         onSelectTool({
           id: `lexico-hebraico-conc-${hebrewWord}`,
           code: strongCode ?? 'CONC-HEB',
@@ -77,17 +100,41 @@ export default function LexicoHebraicoModule({
           ],
         });
         onOpenContextPanel();
-        onNavigateModule('concordancia-biblica');
       },
     }),
     [onNavigateModule, onOpenContextPanel, onSelectTool],
   );
 
   return (
-    <HebrewLexiconView
-      provider={provider}
-      hostBridge={hostBridge}
-      pageSize={12}
-    />
+    <div className="space-y-4">
+      {incomingContext && (
+        <StudyContextBanner
+          context={incomingContext}
+          onApplyTerm={(term) => setAppliedTerm(term)}
+          onReturnToReader={() => {
+            onNavigateModule('leitura-biblica');
+            onSelectTool({
+              id: `return-reader-${incomingContext.handoffId}`,
+              code: incomingContext.translationId,
+              title: incomingContext.reference,
+              category: 'Leitura Bíblica',
+              summary: `Retorno à passagem ${incomingContext.reference} (${incomingContext.translationId}).`,
+              availabilityLabel: 'Retorno do Léxico Hebraico',
+              iconName: 'book',
+              targetModuleId: 'leitura-biblica',
+              contextNotes: [`Passagem: ${incomingContext.reference}`],
+            });
+          }}
+          onDismiss={() => setIncomingContext(null)}
+        />
+      )}
+
+      <HebrewLexiconView
+        provider={provider}
+        hostBridge={hostBridge}
+        initialStrongOrTerm={appliedTerm}
+        pageSize={12}
+      />
+    </div>
   );
 }

@@ -15,6 +15,7 @@ import {
   Search,
   Trash2,
 } from 'lucide-react';
+import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { GreekLexicalSheet } from './GreekLexicalSheet';
 import type {
   GreekLexiconEntry,
@@ -160,9 +161,11 @@ export function GreekLexiconView({
   );
 
   useEffect(() => {
+    const nextTerm = initialStrongOrTerm?.trim() ?? '';
+    setTerm(nextTerm);
     void executeQuery(
       {
-        term: initialStrongOrTerm?.trim() ?? '',
+        term: nextTerm,
         mode: 'all',
         partOfSpeech: 'ALL',
         page: 1,
@@ -231,17 +234,6 @@ export function GreekLexiconView({
     }
   };
 
-  if (selectedEntry) {
-    return (
-      <GreekLexicalSheet
-        entry={selectedEntry}
-        hostBridge={hostBridge}
-        onBackToList={() => setSelectedEntry(null)}
-        onSelectEntryByStrong={(code) => void handleSelectEntryByStrong(code)}
-      />
-    );
-  }
-
   return (
     <div className="space-y-6">
       {/* Cabeçalho e painel de busca */}
@@ -292,7 +284,7 @@ export function GreekLexiconView({
                 className={[
                   'rounded-md border px-3 py-1.5 text-xs font-medium transition-colors',
                   active
-                    ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[#F5F5F0]'
+                    ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[var(--dalet-on-olive)]'
                     : 'border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] text-[var(--dalet-text)] hover:border-[var(--dalet-border-strong)]',
                 ].join(' ')}
               >
@@ -324,7 +316,7 @@ export function GreekLexiconView({
               <button
                 type="submit"
                 disabled={isLoading}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-5 text-sm font-medium text-[#F5F5F0] transition-colors hover:bg-[var(--dalet-olive-deep)] disabled:opacity-50"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-5 text-sm font-medium text-[var(--dalet-on-olive)] transition-colors hover:bg-[var(--dalet-olive-deep)] disabled:opacity-50"
               >
                 {isLoading ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -383,7 +375,7 @@ export function GreekLexiconView({
                   className={[
                     'rounded border px-2.5 py-1 text-xs font-medium transition-colors',
                     selected
-                      ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[#F5F5F0]'
+                      ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[var(--dalet-on-olive)]'
                       : 'border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-text-muted)] hover:border-[var(--dalet-border-strong)] hover:text-[var(--dalet-text)]',
                   ].join(' ')}
                 >
@@ -436,7 +428,7 @@ export function GreekLexiconView({
               <button
                 type="button"
                 onClick={handleReset}
-                className="mt-4 inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] px-3.5 py-1.5 text-xs font-medium text-[var(--dalet-olive)] hover:bg-[var(--dalet-olive)] hover:text-[#F5F5F0]"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] px-3.5 py-1.5 text-xs font-medium text-[var(--dalet-olive)] hover:bg-[var(--dalet-olive)] hover:text-[var(--dalet-on-olive)]"
               >
                 <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
                 <span>Ver todos os verbetes demonstrativos</span>
@@ -505,7 +497,7 @@ export function GreekLexiconView({
                     <button
                       type="button"
                       onClick={() => setSelectedEntry(entry)}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[var(--dalet-olive)] px-3 py-1.5 text-xs font-medium text-[var(--dalet-olive)] transition-colors hover:bg-[var(--dalet-olive)] hover:text-[#F5F5F0]"
+                      className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[var(--dalet-olive)] px-3 py-1.5 text-xs font-medium text-[var(--dalet-olive)] transition-colors hover:bg-[var(--dalet-olive)] hover:text-[var(--dalet-on-olive)]"
                     >
                       <BookOpen className="h-3.5 w-3.5" strokeWidth={1.75} />
                       <span>Ficha Individual</span>
@@ -642,6 +634,33 @@ export function GreekLexiconView({
           </div>
         </aside>
       </div>
+
+      <DaletBottomSheet
+        isOpen={Boolean(selectedEntry)}
+        onClose={() => setSelectedEntry(null)}
+        size="xl"
+        subtitle={
+          selectedEntry
+            ? `Léxico Grego · ${selectedEntry.strongNumbers.join(', ')}`
+            : undefined
+        }
+        title={
+          selectedEntry
+            ? `${selectedEntry.greekWord} (${selectedEntry.transliteration})`
+            : 'Ficha Lexical Grega'
+        }
+        ariaLabel="Ficha lexical grega"
+        contentClassName="p-4 sm:p-6"
+      >
+        {selectedEntry && (
+          <GreekLexicalSheet
+            entry={selectedEntry}
+            hostBridge={hostBridge}
+            onBackToList={() => setSelectedEntry(null)}
+            onSelectEntryByStrong={(code) => void handleSelectEntryByStrong(code)}
+          />
+        )}
+      </DaletBottomSheet>
     </div>
   );
 }

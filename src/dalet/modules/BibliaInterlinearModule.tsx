@@ -10,6 +10,7 @@ import {
   type InterlinearWordToken,
 } from '../data/interlinearData';
 import type { DaletModuleProps } from '../types/navigation';
+import { DaletBottomSheet } from '../ui';
 
 export default function BibliaInterlinearModule({
   onNavigateModule,
@@ -21,6 +22,7 @@ export default function BibliaInterlinearModule({
   const [showMorphology, setShowMorphology] = useState(true);
   const [selectedTokenId, setSelectedTokenId] = useState<string>('at-1');
   const [panelFocusTab, setPanelFocusTab] = useState<WordPanelFocusTab>('lexical');
+  const [wordSheetOpen, setWordSheetOpen] = useState(false);
 
   const passage = INTERLINEAR_DEMO_PASSAGES[testament];
 
@@ -42,6 +44,7 @@ export default function BibliaInterlinearModule({
     const nextFirst = INTERLINEAR_DEMO_PASSAGES[next].tokens[0];
     setSelectedTokenId(nextFirst.id);
     setPanelFocusTab('lexical');
+    setWordSheetOpen(false);
   };
 
   const handleOpenStrongCode = (code: string, token: InterlinearWordToken) => {
@@ -212,8 +215,8 @@ export default function BibliaInterlinearModule({
         {passage.sourceNotice}
       </div>
 
-      {/* Área principal: Blocos alinhados + Painel de detalhes */}
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.4fr)_340px] gap-6 items-start">
+      {/* Área principal: Blocos alinhados em tela ampla (detalhes abrem em Bottom Sheet) */}
+      <div className="space-y-5">
         <div className="space-y-5">
           {/* Comparação entre tradução portuguesa e ordem do texto original */}
           <section
@@ -300,6 +303,7 @@ export default function BibliaInterlinearModule({
                       onClick={() => {
                         setSelectedTokenId(token.id);
                         setPanelFocusTab('linguistic');
+                        setWordSheetOpen(true);
                       }}
                       title="Visualizar informações linguísticas"
                       className="py-1 text-left cursor-pointer focus-visible:outline-none focus-visible:underline"
@@ -319,6 +323,7 @@ export default function BibliaInterlinearModule({
                       onClick={() => {
                         setSelectedTokenId(token.id);
                         setPanelFocusTab('lexical');
+                        setWordSheetOpen(true);
                       }}
                       className="text-left space-y-1 pt-2 border-t border-[var(--dalet-border)] cursor-pointer focus-visible:outline-none"
                     >
@@ -349,18 +354,43 @@ export default function BibliaInterlinearModule({
           </section>
         </div>
 
-        {/* Painel de detalhes da palavra selecionada */}
-        <div className="lg:sticky lg:top-4">
+        {/* Bottom Sheet de análise lexical e morfológica da palavra selecionada */}
+        <DaletBottomSheet
+          isOpen={wordSheetOpen && Boolean(selectedToken)}
+          onClose={() => setWordSheetOpen(false)}
+          size="lg"
+          subtitle={
+            selectedToken
+              ? `${passage.reference} · ${selectedToken.strongCode}`
+              : undefined
+          }
+          title={
+            selectedToken
+              ? `${selectedToken.originalWord} — ${selectedToken.portugueseText}`
+              : 'Análise de Palavra'
+          }
+          ariaLabel="Detalhes da palavra no texto interlinear"
+          contentClassName="p-4 sm:p-5"
+        >
           <InterlinearWordDetailPanel
             token={selectedToken}
             testament={testament}
             focusTab={panelFocusTab}
             onChangeFocusTab={setPanelFocusTab}
-            onOpenStrongCode={handleOpenStrongCode}
-            onOpenLanguagesLab={() => onNavigateModule('laboratorio-idiomas')}
-            onOpenReferenceInReader={handleOpenReferenceInReader}
+            onOpenStrongCode={(code, token) => {
+              setWordSheetOpen(false);
+              handleOpenStrongCode(code, token);
+            }}
+            onOpenLanguagesLab={() => {
+              setWordSheetOpen(false);
+              onNavigateModule('laboratorio-idiomas');
+            }}
+            onOpenReferenceInReader={(reference, token) => {
+              setWordSheetOpen(false);
+              handleOpenReferenceInReader(reference, token);
+            }}
           />
-        </div>
+        </DaletBottomSheet>
       </div>
     </div>
   );

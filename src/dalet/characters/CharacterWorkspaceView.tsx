@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Search, ShieldCheck, Users, X } from 'lucide-react';
+import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { CharacterDirectoryGrid } from './CharacterDirectoryGrid';
 import { CharacterDossierInspector } from './CharacterDossierInspector';
 import { CHARACTER_CATEGORY_LABELS } from './characterData';
@@ -50,6 +51,7 @@ export function CharacterWorkspaceView({
   const [totalPages, setTotalPages] = useState(1);
   const [selectedCharacter, setSelectedCharacter] =
     useState<BiblicalCharacterEntry | null>(null);
+  const [dossierOpen, setDossierOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState('');
 
@@ -101,31 +103,32 @@ export function CharacterWorkspaceView({
     const target = provider.getCharacterById(id);
     if (target) {
       setSelectedCharacter(target);
+      setDossierOpen(true);
     }
   };
 
   return (
     <div className="space-y-6">
       {/* Cabeçalho de pesquisa e filtros */}
-      <section className="bg-white border border-[#E6E4DC] rounded-xl p-5 sm:p-6 shadow-sm space-y-4">
+      <section className="bg-white dark:bg-[#1D2320] border border-[#E6E4DC] dark:border-[#323B36] rounded-xl p-5 sm:p-6 shadow-sm space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1 max-w-3xl">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#A6843E]">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#A6843E] dark:text-[#DFB85C]">
               <Users className="w-3.5 h-3.5" />
               <span>Acervo Biográfico & Prosopografia Bíblica</span>
             </div>
-            <h2 className="font-serif text-3xl text-[#1D2618] leading-tight">
+            <h2 className="font-serif text-3xl text-[#1D2618] dark:text-[#F0EDE4] leading-tight">
               Enciclopédia de Personagens
             </h2>
-            <p className="text-sm text-[#5C6458] leading-relaxed">
+            <p className="text-sm text-[#5C6458] dark:text-[#B5BDB6] leading-relaxed">
               Pesquise personagens do Antigo e Novo Testamento com nome no idioma original,
               etimologia documentada, árvore familiar, linha de vida, contexto histórico e
               desambiguação de homônimos.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FAFAF7] border border-[#E6E4DC] text-xs text-[#5C6458] shrink-0">
-            <span className="font-mono tabular-nums font-semibold text-[#1D2618]">
+          <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FAFAF7] dark:bg-[#242B27] border border-[#E6E4DC] dark:border-[#323B36] text-xs text-[#5C6458] dark:text-[#B5BDB6] shrink-0">
+            <span className="font-mono tabular-nums font-semibold text-[#1D2618] dark:text-[#F0EDE4]">
               {total}
             </span>
             <span>personagem(ns) catalogado(s)</span>
@@ -134,20 +137,20 @@ export function CharacterWorkspaceView({
 
         {/* Pesquisa por nome, idioma original, local ou termo */}
         <div className="relative">
-          <Search className="w-4 h-4 text-[#6B7267] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[#6B7267] dark:text-[#9AA39C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={searchQuery}
             onChange={(e) => handleSearchChange(e.target.value)}
             placeholder="Pesquisar por nome (ex: Abraão, Débora, Pilatos), Strong, local ou homônimo..."
-            className="w-full pl-10 pr-9 py-2.5 text-sm rounded-xl border border-[#D8D4C8] bg-[#FAFAF7] text-[#1D2618] placeholder:text-[#7E857A] focus:outline-none focus:border-[#2C3B24] focus:bg-white transition-colors"
+            className="w-full pl-10 pr-9 py-2.5 text-sm rounded-xl border border-[#D8D4C8] dark:border-[#424E47] bg-[#FAFAF7] dark:bg-[#161B18] text-[#1D2618] dark:text-[#F0EDE4] placeholder:text-[#7E857A] dark:placeholder:text-[#8A948D] focus:outline-none focus:border-[#2C3B24] dark:focus:border-[#6BC2B2] focus:bg-white dark:focus:bg-[#1D2320] transition-colors"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => handleSearchChange('')}
               aria-label="Limpar pesquisa"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7267] hover:text-[#1D2618] cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7267] dark:text-[#9AA39C] hover:text-[#1D2618] dark:hover:text-[#F0EDE4] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -165,8 +168,8 @@ export function CharacterWorkspaceView({
                 onClick={() => handleCategoryChange(opt.id)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#2C3B24] text-[#F5F5F0] border-[#2C3B24]'
-                    : 'bg-[#FAFAF7] text-[#495244] border-[#E0DDD3] hover:border-[#A6843E]'
+                    ? 'bg-[#2C3B24] dark:bg-[#6BC2B2] text-[#F5F5F0] dark:text-[#131715] border-[#2C3B24] dark:border-[#6BC2B2]'
+                    : 'bg-[#FAFAF7] dark:bg-[#242B27] text-[#495244] dark:text-[#B5BDB6] border-[#E0DDD3] dark:border-[#3B453F] hover:border-[#A6843E] dark:hover:border-[#DFB85C]'
                 }`}
               >
                 {opt.label}
@@ -175,8 +178,8 @@ export function CharacterWorkspaceView({
           })}
         </div>
 
-        <div className="flex items-start gap-2.5 p-3 rounded-lg bg-[#F4F6F2] border border-[#D8E0D2] text-xs text-[#2A3324]">
-          <ShieldCheck className="w-4 h-4 text-[#2C3B24] shrink-0 mt-0.5" />
+        <div className="flex items-start gap-2.5 p-3 rounded-lg bg-[#F4F6F2] dark:bg-[#192824] border border-[#D8E0D2] dark:border-[#314A43] text-xs text-[#2A3324] dark:text-[#D5DAD2]">
+          <ShieldCheck className="w-4 h-4 text-[#2C3B24] dark:text-[#6BC2B2] shrink-0 mt-0.5" />
           <p className="leading-relaxed">
             {notice ||
               'Rigor documental: biografias, parentescos e etimologias seguem exclusivamente fontes bíblicas e históricas verificadas.'}
@@ -184,29 +187,42 @@ export function CharacterWorkspaceView({
         </div>
       </section>
 
-      {/* Grid paginado + Ficha enciclopédica lateral */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-        <div className="xl:col-span-7">
-          <CharacterDirectoryGrid
-            items={items}
-            selectedId={selectedCharacter?.id ?? null}
-            page={page}
-            totalPages={totalPages}
-            total={total}
-            loading={loading}
-            onSelectCharacter={setSelectedCharacter}
-            onPageChange={setPage}
-          />
-        </div>
-
-        <div className="xl:col-span-5">
-          <CharacterDossierInspector
-            character={selectedCharacter}
-            onSelectCharacterById={handleSelectCharacterById}
-            hostBridge={hostBridge}
-          />
-        </div>
+      {/* Grid paginado em largura ampla (dossiê abre em Bottom Sheet) */}
+      <div>
+        <CharacterDirectoryGrid
+          items={items}
+          selectedId={selectedCharacter?.id ?? null}
+          page={page}
+          totalPages={totalPages}
+          total={total}
+          loading={loading}
+          onSelectCharacter={(char) => {
+            setSelectedCharacter(char);
+            setDossierOpen(true);
+          }}
+          onPageChange={setPage}
+        />
       </div>
+
+      <DaletBottomSheet
+        isOpen={dossierOpen && Boolean(selectedCharacter)}
+        onClose={() => setDossierOpen(false)}
+        size="xl"
+        subtitle={
+          selectedCharacter
+            ? `Enciclopédia de Personagens · ${selectedCharacter.originalName.language}`
+            : undefined
+        }
+        title={selectedCharacter?.name}
+        ariaLabel="Ficha enciclopédica do personagem bíblico"
+        contentClassName="p-4 sm:p-5"
+      >
+        <CharacterDossierInspector
+          character={selectedCharacter}
+          onSelectCharacterById={handleSelectCharacterById}
+          hostBridge={hostBridge}
+        />
+      </DaletBottomSheet>
     </div>
   );
 }

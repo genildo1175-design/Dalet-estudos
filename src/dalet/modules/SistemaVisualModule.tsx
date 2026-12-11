@@ -81,9 +81,9 @@ export default function SistemaVisualModule({
             </div>
           </div>
 
-          <div className="rounded-md bg-[var(--dalet-olive-900)] border border-[var(--dalet-olive-950)] p-6 flex flex-col justify-between gap-6">
+          <div className="rounded-md bg-[var(--dalet-teal-showcase)] border border-[#172113] p-6 flex flex-col justify-between gap-6">
             <DaletBrandMark size="lg" tone="ivory" showSubtitle />
-            <div className="flex items-center justify-between pt-4 border-t border-[var(--dalet-olive-700)] text-xs text-[var(--dalet-ivory-soft)]/85">
+            <div className="flex items-center justify-between pt-4 border-t border-white/15 text-xs text-[#E8EAE4]/85">
               <span>Aplicação institucional em oliva escuro</span>
               <DaletSymbol size="sm" tone="ivory" />
             </div>
@@ -114,7 +114,7 @@ export default function SistemaVisualModule({
               >
                 <span
                   className={`font-dalet-mono text-xs font-medium ${
-                    token.darkText ? 'text-[var(--dalet-ink)]' : 'text-[var(--dalet-ivory)]'
+                    token.darkText ? 'text-[#1C2119]' : 'text-[#F5F5F0]'
                   }`}
                 >
                   {token.hex}

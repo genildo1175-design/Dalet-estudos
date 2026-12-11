@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { AdvancedSearchResultsPreview } from '../components/AdvancedSearchResultsPreview';
 import { SearchHistoryPanel } from '../components/SearchHistoryPanel';
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
@@ -16,8 +16,9 @@ import {
   type SearchHistoryEntry,
   type SearchToolId,
 } from '../services/advancedSearchService';
+import { readStudyHandoffForModule } from '../services/studyContextBridge';
 import type { DaletModuleProps } from '../types/navigation';
-import { DaletButton, DaletIcon, DaletSearchInput, EmptyState } from '../ui';
+import { DaletBottomSheet, DaletButton, DaletIcon, DaletSearchInput, EmptyState } from '../ui';
 
 const PAGE_SIZE = 10;
 
@@ -40,6 +41,7 @@ function summarizeFilters(filters: AdvancedSearchFilters): string {
 }
 
 export default function PesquisaAvancadaModule({
+  selectedTool,
   onSelectTool,
   onNavigateModule,
 }: DaletModuleProps) {
@@ -50,6 +52,15 @@ export default function PesquisaAvancadaModule({
   const [showLayoutSpecimen, setShowLayoutSpecimen] = useState<boolean>(true);
   const [specimenPage, setSpecimenPage] = useState<number>(1);
   const [history, setHistory] = useState<SearchHistoryEntry[]>([]);
+  const [inspectedItem, setInspectedItem] =
+    useState<AdvancedSearchResultItem | null>(null);
+
+  useEffect(() => {
+    const handoff = readStudyHandoffForModule('pesquisa-avancada', selectedTool);
+    if (handoff?.selectedTerm) {
+      setQuery(handoff.selectedTerm);
+    }
+  }, [selectedTool]);
 
   const activeTool =
     SEARCH_TOOLS.find((item) => item.id === selectedToolId) ?? SEARCH_TOOLS[0];
@@ -122,6 +133,7 @@ export default function PesquisaAvancadaModule({
   };
 
   const handleInspectResultContext = (item: AdvancedSearchResultItem) => {
+    setInspectedItem(item);
     onSelectTool({
       id: item.id,
       code: item.strongCode ?? 'PESQUISA',
@@ -472,6 +484,101 @@ export default function PesquisaAvancadaModule({
           onClearHistory={() => setHistory([])}
         />
       </div>
+
+      {/* Bottom Sheet de contexto completo do resultado */}
+      <DaletBottomSheet
+        isOpen={Boolean(inspectedItem)}
+        onClose={() => setInspectedItem(null)}
+        size="md"
+        subtitle={
+          inspectedItem
+            ? `${activeTool.label} · ${inspectedItem.originalLanguage}${inspectedItem.strongCode ? ` · ${inspectedItem.strongCode}` : ''}`
+            : undefined
+        }
+        title={inspectedItem?.reference ?? 'Contexto da Passagem'}
+        ariaLabel="Contexto completo da ocorrência bíblica"
+        contentClassName="p-4 sm:p-5 space-y-4"
+        footer={
+          inspectedItem && (
+            <div className="flex flex-wrap items-center justify-end gap-2">
+              {inspectedItem.strongCode && (
+                <DaletButton
+                  variant="secondary"
+                  size="sm"
+                  leadingIcon={<DaletIcon name="book-marked" size={14} />}
+                  onClick={() => {
+                    onSelectTool({
+                      id: `search-strong-${inspectedItem.id}`,
+                      code: inspectedItem.strongCode ?? 'STRONG',
+                      title: `${inspectedItem.strongCode} · ${inspectedItem.highlightedTerm}`,
+                      category: 'Dicionário Strong',
+                      summary: `Consulta aberta a partir de ${inspectedItem.reference}.`,
+                      availabilityLabel: 'Pesquisa Avançada',
+                      iconName: 'book-marked',
+                      targetModuleId: 'dicionario-strong',
+                      contextNotes: [`Passagem: ${inspectedItem.reference}`],
+                    });
+                    setInspectedItem(null);
+                    onNavigateModule('dicionario-strong');
+                  }}
+                >
+                  Abrir {inspectedItem.strongCode}
+                </DaletButton>
+              )}
+              <DaletButton
+                variant="primary"
+                size="sm"
+                leadingIcon={<DaletIcon name="book" size={14} />}
+                onClick={() => {
+                  onSelectTool({
+                    id: `search-reader-${inspectedItem.id}`,
+                    code: inspectedItem.strongCode ?? 'PESQUISA',
+                    title: inspectedItem.reference,
+                    category: 'Leitura Bíblica',
+                    summary: inspectedItem.text,
+                    availabilityLabel: 'Pesquisa Avançada',
+                    iconName: 'book',
+                    targetModuleId: 'leitura-biblica',
+                    contextNotes: [`Termo pesquisado: ${inspectedItem.highlightedTerm}`],
+                  });
+                  setInspectedItem(null);
+                  onNavigateModule('leitura-biblica');
+                }}
+              >
+                Abrir no Leitor Bíblico
+              </DaletButton>
+            </div>
+          )
+        }
+      >
+        {inspectedItem && (
+          <div className="space-y-4">
+            <blockquote className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/75 p-4 font-serif text-base leading-relaxed text-[var(--dalet-ink)]">
+              {inspectedItem.text}
+            </blockquote>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div className="rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] p-3 space-y-1">
+                <p className="font-semibold text-[var(--dalet-gold-700)]">
+                  Termo destacado
+                </p>
+                <p className="font-medium text-[var(--dalet-olive-950)]">
+                  &ldquo;{inspectedItem.highlightedTerm}&rdquo;
+                </p>
+              </div>
+
+              <div className="rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] p-3 space-y-1">
+                <p className="font-semibold text-[var(--dalet-olive-900)]">
+                  Filtros ativos
+                </p>
+                <p className="text-[var(--dalet-ink-muted)]">
+                  {summarizeFilters(filters)}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+      </DaletBottomSheet>
     </div>
   );
 }

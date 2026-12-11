@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Landmark, Search } from 'lucide-react';
+import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { ARCHAEOLOGY_CATALOG } from './archaeologyData';
 import { ArchaeologyDossierPanel } from './ArchaeologyDossierPanel';
 import { ArchaeologyTimelineBar } from './ArchaeologyTimelineBar';
@@ -74,6 +75,7 @@ export function ArchaeologyWorkspaceView({
   const [isLoading, setIsLoading] = useState(true);
   const [selectedArtifact, setSelectedArtifact] =
     useState<ArchaeologyArtifactRecord | null>(() => ARCHAEOLOGY_CATALOG[1] ?? ARCHAEOLOGY_CATALOG[0] ?? null);
+  const [artifactSheetOpen, setArtifactSheetOpen] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -128,6 +130,7 @@ export function ArchaeologyWorkspaceView({
 
   const handleSelectArtifact = useCallback((artifact: ArchaeologyArtifactRecord) => {
     setSelectedArtifact(artifact);
+    setArtifactSheetOpen(true);
   }, []);
 
   const startIndex = result.total === 0 ? 0 : (result.page - 1) * result.pageSize + 1;
@@ -136,17 +139,17 @@ export function ArchaeologyWorkspaceView({
   return (
     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       {/* Cabeçalho curatorial */}
-      <header className="bg-white border border-[#E6E4DC] rounded-xl p-5 sm:p-6 shadow-sm space-y-4">
+      <header className="bg-white border border-[#E6E4DC] rounded-xl p-5 sm:p-6 shadow-sm space-y-4 dark:bg-[#1D2320] dark:border-[#323B36]">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-[#A6843E]">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-[#A6843E] dark:text-[#DFB85C]">
               <Landmark className="w-3.5 h-3.5" />
               <span>Acervo Arqueológico & Epigráfico</span>
             </div>
-            <h1 className="font-serif text-3xl sm:text-4xl text-[#1D2618] tracking-tight text-balance">
+            <h1 className="font-serif text-3xl sm:text-4xl text-[#1D2618] tracking-tight text-balance dark:text-[#F0EDE4]">
               Arqueologia Bíblica
             </h1>
-            <p className="text-sm text-[#5C6458] max-w-3xl leading-relaxed">
+            <p className="text-sm text-[#5C6458] max-w-3xl leading-relaxed dark:text-[#C2C7C0]">
               Catálogo documental de inscrições, manuscritos, cerâmicas, moedas,
               monumentos e ruínas do mundo bíblico, distinguindo rigorosamente evidência
               material, hipótese acadêmica e interpretação religiosa.
@@ -158,21 +161,21 @@ export function ArchaeologyWorkspaceView({
               Pesquisar descoberta, local, museu ou livro bíblico
             </label>
             <div className="relative">
-              <Search className="w-4 h-4 text-[#6B7267] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#6B7267] absolute left-3 top-1/2 -translate-y-1/2 dark:text-[#9AA39C]" />
               <input
                 id="archaeology-search"
                 type="search"
                 value={searchQuery}
                 onChange={(e) => handleSearchChange(e.target.value)}
                 placeholder="Buscar artefato, museu, local ou livro..."
-                className="w-full pl-9 pr-3 py-2 text-sm bg-[#FAFAF7] border border-[#D8D4C8] rounded-lg text-[#1D2618] placeholder:text-[#7B8276] focus:outline-none focus:border-[#2C3B24] focus:bg-white"
+                className="w-full pl-9 pr-3 py-2 text-sm bg-[#FAFAF7] border border-[#D8D4C8] rounded-lg text-[#1D2618] placeholder:text-[#7B8276] focus:outline-none focus:border-[#2C3B24] focus:bg-white dark:bg-[#161B18] dark:border-[#424E47] dark:text-[#F0EDE4] dark:placeholder:text-[#8A948D] dark:focus:border-[#6BC2B2] dark:focus:bg-[#1D2320]"
               />
             </div>
           </div>
         </div>
 
         {/* Filtros: Testamentos + Regiões/Civilizações */}
-        <div className="pt-3 border-t border-[#E6E4DC] space-y-3">
+        <div className="pt-3 border-t border-[#E6E4DC] space-y-3 dark:border-[#323B36]">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-1.5">
               {TESTAMENT_OPTIONS.map((opt) => {
@@ -184,8 +187,8 @@ export function ArchaeologyWorkspaceView({
                     onClick={() => handleSelectTestament(opt.id)}
                     className={`px-3 py-1.5 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 ${
                       active
-                        ? 'bg-[#2C3B24] text-[#F5F5F0] border-[#2C3B24]'
-                        : 'bg-[#FAFAF7] text-[#5C6458] border-[#E0DDD3] hover:border-[#2C3B24]/40'
+                        ? 'bg-[#2C3B24] text-[#F5F5F0] border-[#2C3B24] dark:bg-[#6BC2B2] dark:text-[#131715] dark:border-[#6BC2B2]'
+                        : 'bg-[#FAFAF7] text-[#5C6458] border-[#E0DDD3] hover:border-[#2C3B24]/40 dark:bg-[#242B27] dark:text-[#C2C7C0] dark:border-[#3A453F] dark:hover:border-[#6BC2B2]'
                     }`}
                   >
                     {opt.label}
@@ -204,8 +207,8 @@ export function ArchaeologyWorkspaceView({
                     onClick={() => handleSelectCategory(cat.id)}
                     className={`px-2.5 py-1 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 ${
                       active
-                        ? 'bg-[#A6843E]/15 text-[#2C3B24] border-[#A6843E]'
-                        : 'bg-white text-[#5C6458] border-[#E0DDD3] hover:border-[#A6843E]/60'
+                        ? 'bg-[#A6843E]/15 text-[#2C3B24] border-[#A6843E] dark:bg-[#DFB85C]/20 dark:text-[#DFB85C] dark:border-[#DFB85C]'
+                        : 'bg-white text-[#5C6458] border-[#E0DDD3] hover:border-[#A6843E]/60 dark:bg-[#242B27] dark:text-[#C2C7C0] dark:border-[#3A453F] dark:hover:border-[#DFB85C]'
                     }`}
                   >
                     {cat.label}
@@ -216,8 +219,8 @@ export function ArchaeologyWorkspaceView({
           </div>
 
           {/* 8 civilizações e regiões históricas */}
-          <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#F0EEE6]">
-            <span className="text-xs font-medium text-[#5C6458] mr-1">
+          <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#F0EEE6] dark:border-[#323B36]">
+            <span className="text-xs font-medium text-[#5C6458] mr-1 dark:text-[#9AA39C]">
               Regiões e civilizações:
             </span>
             {REGION_OPTIONS.map((reg) => {
@@ -229,8 +232,8 @@ export function ArchaeologyWorkspaceView({
                   onClick={() => handleSelectRegion(reg.id)}
                   className={`px-2.5 py-1 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-[#2C3B24] text-[#F5F5F0] border-[#2C3B24]'
-                      : 'bg-[#FAFAF7] text-[#5C6458] border-[#E0DDD3] hover:border-[#2C3B24]/40'
+                      ? 'bg-[#2C3B24] text-[#F5F5F0] border-[#2C3B24] dark:bg-[#6BC2B2] dark:text-[#131715] dark:border-[#6BC2B2]'
+                      : 'bg-[#FAFAF7] text-[#5C6458] border-[#E0DDD3] hover:border-[#2C3B24]/40 dark:bg-[#242B27] dark:text-[#C2C7C0] dark:border-[#3A453F] dark:hover:border-[#6BC2B2]'
                   }`}
                 >
                   {reg.label}
@@ -248,26 +251,26 @@ export function ArchaeologyWorkspaceView({
         onSelect={handleSelectArtifact}
       />
 
-      {/* Grid principal: Catálogo paginado (esquerda) + Ficha museológica (direita) */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-        <div className="xl:col-span-7 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5C6458]">
+      {/* Catálogo em largura ampla (ficha museológica abre em Bottom Sheet) */}
+      <div className="space-y-5">
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5C6458] dark:text-[#C2C7C0]">
             <p className="tabular-nums">
               {isLoading
                 ? 'Carregando acervo arqueológico...'
                 : `Exibindo ${startIndex}–${endIndex} de ${result.total} descobertas`}
             </p>
-            <p className="text-[11px] text-[#6B7267]">
+            <p className="text-[11px] text-[#6B7267] dark:text-[#9AA39C]">
               {result.fromCache ? 'Consulta servida do cache local' : result.notice}
             </p>
           </div>
 
           {result.items.length === 0 ? (
-            <div className="bg-white border border-[#E6E4DC] rounded-xl p-8 text-center space-y-2">
-              <p className="font-serif text-xl text-[#1D2618]">
+            <div className="bg-white border border-[#E6E4DC] rounded-xl p-8 text-center space-y-2 dark:bg-[#1D2320] dark:border-[#323B36]">
+              <p className="font-serif text-xl text-[#1D2618] dark:text-[#F0EDE4]">
                 Nenhuma descoberta encontrada para os filtros atuais
               </p>
-              <p className="text-sm text-[#5C6458]">
+              <p className="text-sm text-[#5C6458] dark:text-[#C2C7C0]">
                 Ajuste a região, categoria ou termo de pesquisa para visualizar os achados.
               </p>
               <button
@@ -279,7 +282,7 @@ export function ArchaeologyWorkspaceView({
                   setCategory('todos');
                   setPage(1);
                 }}
-                className="mt-2 px-4 py-2 text-xs font-medium rounded-md bg-[#2C3B24] text-[#F5F5F0]"
+                className="mt-2 px-4 py-2 text-xs font-medium rounded-md bg-[#2C3B24] text-[#F5F5F0] dark:bg-[#6BC2B2] dark:text-[#131715]"
               >
                 Limpar filtros
               </button>
@@ -291,10 +294,10 @@ export function ArchaeologyWorkspaceView({
                 return (
                   <article
                     key={item.id}
-                    className={`group bg-white rounded-xl border overflow-hidden transition-colors cursor-pointer flex flex-col ${
+                    className={`group bg-white rounded-xl border overflow-hidden transition-colors cursor-pointer flex flex-col dark:bg-[#1D2320] ${
                       isSelected
-                        ? 'border-[#2C3B24] ring-1 ring-[#2C3B24]'
-                        : 'border-[#E6E4DC] hover:border-[#A6843E]'
+                        ? 'border-[#2C3B24] ring-1 ring-[#2C3B24] dark:border-[#6BC2B2] dark:ring-[#6BC2B2]'
+                        : 'border-[#E6E4DC] hover:border-[#A6843E] dark:border-[#323B36] dark:hover:border-[#DFB85C]'
                     }`}
                   >
                     <button
@@ -306,8 +309,8 @@ export function ArchaeologyWorkspaceView({
 
                       <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                         <div className="space-y-1.5">
-                          <div className="flex items-center gap-1.5 text-[11px] text-[#5C6458]">
-                            <span className="font-mono text-[#A6843E]">
+                          <div className="flex items-center gap-1.5 text-[11px] text-[#5C6458] dark:text-[#9AA39C]">
+                            <span className="font-mono text-[#A6843E] dark:text-[#DFB85C]">
                               {item.catalogCode}
                             </span>
                             <span aria-hidden="true">·</span>
@@ -316,22 +319,22 @@ export function ArchaeologyWorkspaceView({
                             <span className="tabular-nums">{item.testament}</span>
                           </div>
 
-                          <h3 className="font-serif text-xl text-[#1D2618] leading-snug">
+                          <h3 className="font-serif text-xl text-[#1D2618] leading-snug dark:text-[#F0EDE4]">
                             {item.title}
                           </h3>
 
-                          <p className="text-xs font-mono text-[#5C6458] tabular-nums">
+                          <p className="text-xs font-mono text-[#5C6458] tabular-nums dark:text-[#9AA39C]">
                             {item.datingLabel}
                           </p>
 
-                          <p className="text-xs text-[#5C6458] line-clamp-3 leading-relaxed">
+                          <p className="text-xs text-[#5C6458] line-clamp-3 leading-relaxed dark:text-[#C2C7C0]">
                             {item.description}
                           </p>
                         </div>
 
-                        <div className="pt-2.5 border-t border-[#F0EEE6] flex items-center justify-between gap-2 text-[11px] text-[#6B7267]">
+                        <div className="pt-2.5 border-t border-[#F0EEE6] flex items-center justify-between gap-2 text-[11px] text-[#6B7267] dark:border-[#323B36] dark:text-[#9AA39C]">
                           <span className="truncate">{item.museumOrInstitution}</span>
-                          <span className="shrink-0 font-medium text-[#2C3B24]">
+                          <span className="shrink-0 font-medium text-[#2C3B24] dark:text-[#6BC2B2]">
                             Abrir ficha
                           </span>
                         </div>
@@ -347,13 +350,13 @@ export function ArchaeologyWorkspaceView({
           {result.totalPages > 1 && (
             <nav
               aria-label="Paginação do catálogo arqueológico"
-              className="flex items-center justify-between bg-white border border-[#E6E4DC] rounded-xl px-4 py-3"
+              className="flex items-center justify-between bg-white border border-[#E6E4DC] rounded-xl px-4 py-3 dark:bg-[#1D2320] dark:border-[#323B36]"
             >
               <button
                 type="button"
                 disabled={result.page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-md border border-[#D8D4C8] text-[#2C3B24] disabled:opacity-40 hover:bg-[#FAFAF7]"
+                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-md border border-[#D8D4C8] text-[#2C3B24] disabled:opacity-40 hover:bg-[#FAFAF7] dark:border-[#3A453F] dark:text-[#82D0C2] dark:hover:bg-[#242B27]"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 Anterior
@@ -368,8 +371,8 @@ export function ArchaeologyWorkspaceView({
                       onClick={() => setPage(pageNum)}
                       className={`w-8 h-8 rounded-md transition-colors ${
                         pageNum === result.page
-                          ? 'bg-[#2C3B24] text-[#F5F5F0] font-semibold'
-                          : 'text-[#5C6458] hover:bg-[#FAFAF7]'
+                          ? 'bg-[#2C3B24] text-[#F5F5F0] font-semibold dark:bg-[#6BC2B2] dark:text-[#131715]'
+                          : 'text-[#5C6458] hover:bg-[#FAFAF7] dark:text-[#C2C7C0] dark:hover:bg-[#242B27]'
                       }`}
                     >
                       {pageNum}
@@ -382,7 +385,7 @@ export function ArchaeologyWorkspaceView({
                 type="button"
                 disabled={result.page >= result.totalPages}
                 onClick={() => setPage((p) => Math.min(result.totalPages, p + 1))}
-                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-md border border-[#D8D4C8] text-[#2C3B24] disabled:opacity-40 hover:bg-[#FAFAF7]"
+                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-md border border-[#D8D4C8] text-[#2C3B24] disabled:opacity-40 hover:bg-[#FAFAF7] dark:border-[#3A453F] dark:text-[#82D0C2] dark:hover:bg-[#242B27]"
               >
                 Próxima
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -391,12 +394,24 @@ export function ArchaeologyWorkspaceView({
           )}
         </div>
 
-        <div className="xl:col-span-5">
+        <DaletBottomSheet
+          isOpen={artifactSheetOpen && Boolean(selectedArtifact)}
+          onClose={() => setArtifactSheetOpen(false)}
+          size="xl"
+          subtitle={
+            selectedArtifact
+              ? `${selectedArtifact.catalogCode} · ${selectedArtifact.categoryLabel}`
+              : undefined
+          }
+          title={selectedArtifact?.title}
+          ariaLabel="Ficha museológica e arqueológica"
+          contentClassName="p-4 sm:p-5"
+        >
           <ArchaeologyDossierPanel
             artifact={selectedArtifact}
             hostBridge={hostBridge}
           />
-        </div>
+        </DaletBottomSheet>
       </div>
     </div>
   );

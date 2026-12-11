@@ -23,9 +23,9 @@ const TONE_MAP: Record<DaletSymbolTone, { stroke: string; accent: string; bg: st
     bg: 'var(--dalet-surface)',
   },
   ivory: {
-    stroke: 'var(--dalet-ivory)',
-    accent: 'var(--dalet-gold-300)',
-    bg: 'var(--dalet-olive-900)',
+    stroke: 'var(--dalet-on-dark)',
+    accent: 'var(--dalet-gold-on-dark)',
+    bg: 'var(--dalet-teal-showcase)',
   },
   gold: {
     stroke: 'var(--dalet-gold-600)',

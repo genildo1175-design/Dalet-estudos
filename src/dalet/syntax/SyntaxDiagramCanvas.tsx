@@ -191,7 +191,7 @@ export function SyntaxDiagramCanvas({
                 className={[
                   'flex flex-col justify-between rounded-md border p-3 text-left transition-colors',
                   isSelected
-                    ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[#F5F5F0]'
+                    ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[var(--dalet-on-olive)]'
                     : isRelated
                       ? 'border-[var(--dalet-gold)] bg-[var(--dalet-surface-subtle)] text-[var(--dalet-text)]'
                       : 'border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-text)] hover:border-[var(--dalet-border-strong)]',
@@ -201,7 +201,7 @@ export function SyntaxDiagramCanvas({
                   <span
                     className={
                       isSelected
-                        ? 'font-mono text-[#F5F5F0]/80'
+                        ? 'font-mono text-[var(--dalet-on-olive)]/80'
                         : 'font-mono text-[var(--dalet-text-subtle)]'
                     }
                   >
@@ -210,7 +210,7 @@ export function SyntaxDiagramCanvas({
                   <span
                     className={
                       isSelected
-                        ? 'font-medium text-[#F5F5F0]'
+                        ? 'font-medium text-[var(--dalet-on-olive)]'
                         : 'font-medium text-[var(--dalet-gold)]'
                     }
                   >
@@ -230,7 +230,7 @@ export function SyntaxDiagramCanvas({
                   <p
                     className={
                       isSelected
-                        ? 'font-medium text-[#F5F5F0]'
+                        ? 'font-medium text-[var(--dalet-on-olive)]'
                         : 'font-medium text-[var(--dalet-text)]'
                     }
                   >
@@ -239,7 +239,7 @@ export function SyntaxDiagramCanvas({
                   <p
                     className={
                       isSelected
-                        ? 'font-mono text-[10px] text-[#F5F5F0]/75'
+                        ? 'font-mono text-[10px] text-[var(--dalet-on-olive)]/75'
                         : 'font-mono text-[10px] text-[var(--dalet-text-subtle)]'
                     }
                   >

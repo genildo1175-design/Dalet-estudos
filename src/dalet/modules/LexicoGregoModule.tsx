@@ -1,7 +1,12 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { StudyContextBanner } from '../components/StudyContextBanner';
 import { GreekLexiconView } from '../greek-lexicon/GreekLexiconView';
 import type { GreekLexiconHostBridge } from '../greek-lexicon/contracts';
 import { createGreekLexiconProvider } from '../greek-lexicon/lexiconProvider';
+import {
+  readStudyHandoffForModule,
+  type StudyHandoffContext,
+} from '../services/studyContextBridge';
 import type { DaletModuleProps } from '../types/navigation';
 
 /**
@@ -9,15 +14,33 @@ import type { DaletModuleProps } from '../types/navigation';
  * Comunica-se exclusivamente por contratos de navegação, sem dependências circulares.
  */
 export default function LexicoGregoModule({
+  selectedTool,
   onSelectTool,
   onNavigateModule,
   onOpenContextPanel,
 }: DaletModuleProps) {
   const provider = useMemo(() => createGreekLexiconProvider(), []);
+  const [incomingContext, setIncomingContext] =
+    useState<StudyHandoffContext | null>(() =>
+      readStudyHandoffForModule('lexico-grego', selectedTool),
+    );
+  const [appliedTerm, setAppliedTerm] = useState<string | undefined>(
+    () =>
+      readStudyHandoffForModule('lexico-grego', selectedTool)?.selectedTerm,
+  );
+
+  useEffect(() => {
+    const nextCtx = readStudyHandoffForModule('lexico-grego', selectedTool);
+    if (nextCtx) {
+      setIncomingContext(nextCtx);
+      setAppliedTerm(nextCtx.selectedTerm);
+    }
+  }, [selectedTool]);
 
   const hostBridge = useMemo<GreekLexiconHostBridge>(
     () => ({
       openStrongEntry: (strongCode, greekWord) => {
+        onNavigateModule('dicionario-strong');
         onSelectTool({
           id: `lexico-grego-strong-${strongCode}`,
           code: strongCode,
@@ -33,7 +56,6 @@ export default function LexicoGregoModule({
           ],
         });
         onOpenContextPanel();
-        onNavigateModule('dicionario-strong');
       },
       openVerseInReader: ({
         bookName,
@@ -42,6 +64,7 @@ export default function LexicoGregoModule({
         greekWord,
         strongCode,
       }) => {
+        onNavigateModule('leitura-biblica');
         onSelectTool({
           id: `lexico-grego-leitor-${bookName}-${chapter}-${verse}`,
           code: strongCode ?? 'LEX-GR',
@@ -57,9 +80,9 @@ export default function LexicoGregoModule({
           ],
         });
         onOpenContextPanel();
-        onNavigateModule('leitura-biblica');
       },
       openConcordanceForWord: ({ greekWord, strongCode }) => {
+        onNavigateModule('concordancia-biblica');
         onSelectTool({
           id: `lexico-grego-conc-${greekWord}`,
           code: strongCode ?? 'CONC-GR',
@@ -77,17 +100,41 @@ export default function LexicoGregoModule({
           ],
         });
         onOpenContextPanel();
-        onNavigateModule('concordancia-biblica');
       },
     }),
     [onNavigateModule, onOpenContextPanel, onSelectTool],
   );
 
   return (
-    <GreekLexiconView
-      provider={provider}
-      hostBridge={hostBridge}
-      pageSize={12}
-    />
+    <div className="space-y-4">
+      {incomingContext && (
+        <StudyContextBanner
+          context={incomingContext}
+          onApplyTerm={(term) => setAppliedTerm(term)}
+          onReturnToReader={() => {
+            onNavigateModule('leitura-biblica');
+            onSelectTool({
+              id: `return-reader-${incomingContext.handoffId}`,
+              code: incomingContext.translationId,
+              title: incomingContext.reference,
+              category: 'Leitura Bíblica',
+              summary: `Retorno à passagem ${incomingContext.reference} (${incomingContext.translationId}).`,
+              availabilityLabel: 'Retorno do Léxico Grego',
+              iconName: 'book',
+              targetModuleId: 'leitura-biblica',
+              contextNotes: [`Passagem: ${incomingContext.reference}`],
+            });
+          }}
+          onDismiss={() => setIncomingContext(null)}
+        />
+      )}
+
+      <GreekLexiconView
+        provider={provider}
+        hostBridge={hostBridge}
+        initialStrongOrTerm={appliedTerm}
+        pageSize={12}
+      />
+    </div>
   );
 }

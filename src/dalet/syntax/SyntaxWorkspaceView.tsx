@@ -12,6 +12,7 @@ import {
   RotateCcw,
   Search,
 } from 'lucide-react';
+import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { SyntaxContextInspector } from './SyntaxContextInspector';
 import {
   SyntaxDiagramCanvas,
@@ -44,6 +45,7 @@ export function SyntaxWorkspaceView({
   const [activePassageId, setActivePassageId] = useState<string>('');
   const [selectedElement, setSelectedElement] =
     useState<SelectedSyntaxElement | null>(null);
+  const [inspectorOpen, setInspectorOpen] = useState(false);
 
   const supabaseConnected = useMemo(
     () => provider.isSupabaseConfigured(),
@@ -53,6 +55,7 @@ export function SyntaxWorkspaceView({
   const runQuery = useCallback(
     async (query: SyntaxQuery) => {
       setIsLoading(true);
+      setInspectorOpen(false);
       try {
         const res = await provider.queryPassages(query);
         setResponse(res);
@@ -92,6 +95,7 @@ export function SyntaxWorkspaceView({
 
   const handleSelectPassage = (passage: SyntaxPassageAnalysis) => {
     setActivePassageId(passage.id);
+    setInspectorOpen(false);
     setSelectedElement(
       passage.tokens[0]
         ? { kind: 'token', token: passage.tokens[0] }
@@ -171,7 +175,7 @@ export function SyntaxWorkspaceView({
                 className={[
                   'rounded-md border px-3 py-1.5 text-xs font-medium transition-colors',
                   active
-                    ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[#F5F5F0]'
+                    ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[var(--dalet-on-olive)]'
                     : 'border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] text-[var(--dalet-text)] hover:border-[var(--dalet-border-strong)]',
                 ].join(' ')}
               >
@@ -201,7 +205,7 @@ export function SyntaxWorkspaceView({
             <button
               type="submit"
               disabled={isLoading}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-5 text-sm font-medium text-[#F5F5F0] hover:bg-[var(--dalet-olive-deep)] disabled:opacity-50"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-5 text-sm font-medium text-[var(--dalet-on-olive)] hover:bg-[var(--dalet-olive-deep)] disabled:opacity-50"
             >
               {isLoading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -238,7 +242,7 @@ export function SyntaxWorkspaceView({
                   className={[
                     'rounded border px-3 py-1 text-xs font-medium transition-colors',
                     selected
-                      ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[#F5F5F0]'
+                      ? 'border-[var(--dalet-olive)] bg-[var(--dalet-olive)] text-[var(--dalet-on-olive)]'
                       : 'border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] text-[var(--dalet-text)] hover:border-[var(--dalet-border-strong)]',
                   ].join(' ')}
                 >
@@ -322,14 +326,16 @@ export function SyntaxWorkspaceView({
             </div>
           </section>
 
-          {/* Diagrama + Inspetor contextual */}
-          <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-            <div className="space-y-6 xl:col-span-8">
-              <SyntaxDiagramCanvas
-                passage={activePassage}
-                selected={selectedElement}
-                onSelect={setSelectedElement}
-              />
+          {/* Diagrama + Comparação estrutural */}
+          <div className="space-y-6">
+            <SyntaxDiagramCanvas
+              passage={activePassage}
+              selected={selectedElement}
+              onSelect={(element) => {
+                setSelectedElement(element);
+                setInspectorOpen(true);
+              }}
+            />
 
               {/* Comparação entre ordem original e tradução portuguesa */}
               <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6">
@@ -386,18 +392,31 @@ export function SyntaxWorkspaceView({
                   {activePassage.portugueseTranslationNote}
                 </p>
               </section>
-            </div>
-
-            <div className="xl:col-span-4">
-              <div className="xl:sticky xl:top-6">
-                <SyntaxContextInspector
-                  passage={activePassage}
-                  selected={selectedElement}
-                  hostBridge={hostBridge}
-                />
-              </div>
-            </div>
           </div>
+
+          <DaletBottomSheet
+            isOpen={inspectorOpen && Boolean(selectedElement)}
+            onClose={() => setInspectorOpen(false)}
+            size="lg"
+            subtitle={`Explicação Contextual · ${activePassage.reference}`}
+            title={
+              selectedElement?.kind === 'token'
+                ? selectedElement.token.surfaceForm
+                : selectedElement?.kind === 'relation'
+                  ? selectedElement.relation.relationLabel
+                  : selectedElement?.kind === 'clause'
+                    ? selectedElement.clause.title
+                    : 'Análise Sintática'
+            }
+            ariaLabel="Explicação contextual da análise sintática"
+            contentClassName="p-4 sm:p-5"
+          >
+            <SyntaxContextInspector
+              passage={activePassage}
+              selected={selectedElement}
+              hostBridge={hostBridge}
+            />
+          </DaletBottomSheet>
         </>
       )}
     </div>

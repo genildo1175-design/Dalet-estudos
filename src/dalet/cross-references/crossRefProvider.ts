@@ -1,3 +1,4 @@
+import { normalizeCanonicalBookId } from '../services/studyContextBridge';
 import { CrossRefQueryCache } from './cache';
 import type {
   CrossRefBookOption,
@@ -566,7 +567,12 @@ function matchesQueryAxes(
 
   switch (query.mode) {
     case 'versiculo': {
-      if (item.sourceBookId !== query.bookId) return false;
+      if (
+        normalizeCanonicalBookId(item.sourceBookId) !==
+        normalizeCanonicalBookId(query.bookId)
+      ) {
+        return false;
+      }
       if (item.sourceChapter !== query.chapter) return false;
       if (query.verse !== null) {
         // Verifica se o versículo aparece na etiqueta ou representa o capítulo inteiro
@@ -677,7 +683,9 @@ export function createCrossRefProvider(
       }
 
       const config = readSupabaseConfig();
-      const anchorBook = bookMap.get(query.bookId) ?? books[0];
+      const canonicalQueryBookId = normalizeCanonicalBookId(query.bookId);
+      const anchorBook =
+        bookMap.get(canonicalQueryBookId) ?? bookMap.get(query.bookId) ?? books[0];
       const anchorLabel =
         query.mode === 'versiculo'
           ? query.verse !== null

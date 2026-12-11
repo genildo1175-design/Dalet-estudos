@@ -103,12 +103,15 @@ export interface ExegesisGeminiAssistResult {
   interpretiveHypotheses: ExegesisGeminiHypothesis[];
 }
 
+import type { BibleTranslationId } from '../services/biblicalTextService';
+
 export interface ExegesisDataProvider {
   isSupabaseConfigured: () => boolean;
   loadPassageDossier: (
     book: ExegesisBookOption,
     chapter: number,
     verse: number,
+    translationId?: BibleTranslationId,
   ) => Promise<ExegesisPassageDossier>;
   requestGeminiAssist: (payload: {
     dossier: ExegesisPassageDossier;

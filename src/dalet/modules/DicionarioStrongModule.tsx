@@ -1,5 +1,6 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { StrongEntryDetailView } from '../components/StrongEntryDetailView';
+import { StudyContextBanner } from '../components/StudyContextBanner';
 import {
   GREEK_MAX_ID,
   HEBREW_MAX_ID,
@@ -11,8 +12,12 @@ import {
   type StrongOccurrenceItem,
   type StrongSearchMode,
 } from '../services/strongLexiconService';
+import {
+  readStudyHandoffForModule,
+  type StudyHandoffContext,
+} from '../services/studyContextBridge';
 import type { DaletModuleProps } from '../types/navigation';
-import { DaletButton, DaletIcon, DaletSearchInput, EmptyState } from '../ui';
+import { DaletBottomSheet, DaletButton, DaletIcon, DaletSearchInput, EmptyState } from '../ui';
 
 const SEARCH_MODES: { id: StrongSearchMode; label: string; placeholder: string }[] = [
   {
@@ -38,13 +43,41 @@ const SEARCH_MODES: { id: StrongSearchMode; label: string; placeholder: string }
 ];
 
 export default function DicionarioStrongModule({
+  selectedTool,
   onNavigateModule,
   onSelectTool,
 }: DaletModuleProps) {
-  const [activeArea, setActiveArea] = useState<StrongLexiconArea>('hebraico');
+  const [incomingContext, setIncomingContext] =
+    useState<StudyHandoffContext | null>(() =>
+      readStudyHandoffForModule('dicionario-strong', selectedTool),
+    );
+  const [activeArea, setActiveArea] = useState<StrongLexiconArea>(() =>
+    incomingContext?.testament === 'NT' ? 'grego' : 'hebraico',
+  );
   const [searchMode, setSearchMode] = useState<StrongSearchMode>('all');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCode, setSelectedCode] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState(
+    () => incomingContext?.selectedTerm ?? '',
+  );
+  const [selectedCode, setSelectedCode] = useState<string | null>(() => {
+    if (!incomingContext?.selectedTerm) return null;
+    const area: StrongLexiconArea =
+      incomingContext.testament === 'NT' ? 'grego' : 'hebraico';
+    return parseStrongCode(incomingContext.selectedTerm, area)?.code ?? null;
+  });
+
+  useEffect(() => {
+    const nextCtx = readStudyHandoffForModule('dicionario-strong', selectedTool);
+    if (!nextCtx) return;
+    const nextArea: StrongLexiconArea =
+      nextCtx.testament === 'NT' ? 'grego' : 'hebraico';
+    setIncomingContext(nextCtx);
+    setActiveArea(nextArea);
+    if (nextCtx.selectedTerm) {
+      setSearchQuery(nextCtx.selectedTerm);
+      const parsed = parseStrongCode(nextCtx.selectedTerm, nextArea);
+      setSelectedCode(parsed ? parsed.code : null);
+    }
+  }, [selectedTool]);
 
   const selectedEntry = useMemo(
     () => (selectedCode ? resolveStrongEntry(selectedCode) : null),
@@ -98,19 +131,37 @@ export default function DicionarioStrongModule({
     onNavigateModule('leitura-biblica');
   };
 
-  if (selectedEntry) {
-    return (
-      <StrongEntryDetailView
-        entry={selectedEntry}
-        onBackToIndex={() => setSelectedCode(null)}
-        onSelectStrongCode={handleOpenCode}
-        onOpenVerseInReader={handleOpenVerseInReader}
-      />
-    );
-  }
-
   return (
     <div className="space-y-7">
+      {incomingContext && (
+        <StudyContextBanner
+          context={incomingContext}
+          onApplyTerm={(term) => {
+            setSearchQuery(term);
+            const parsed = parseStrongCode(term, activeArea);
+            if (parsed) {
+              setActiveArea(parsed.area);
+              setSelectedCode(parsed.code);
+            }
+          }}
+          onReturnToReader={() => {
+            onNavigateModule('leitura-biblica');
+            onSelectTool({
+              id: `return-reader-${incomingContext.handoffId}`,
+              code: incomingContext.translationId,
+              title: incomingContext.reference,
+              category: 'Leitura Bíblica',
+              summary: `Retorno à passagem ${incomingContext.reference} (${incomingContext.translationId}).`,
+              availabilityLabel: 'Retorno do Dicionário Strong',
+              iconName: 'book',
+              targetModuleId: 'leitura-biblica',
+              contextNotes: [`Passagem: ${incomingContext.reference}`],
+            });
+          }}
+          onDismiss={() => setIncomingContext(null)}
+        />
+      )}
+
       {/* Cabeçalho e seletor das duas áreas: Hebraico e Grego */}
       <header className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-6 sm:p-8 space-y-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
@@ -327,6 +378,36 @@ export default function DicionarioStrongModule({
           />
         )}
       </section>
+
+      <DaletBottomSheet
+        isOpen={Boolean(selectedEntry)}
+        onClose={() => setSelectedCode(null)}
+        size="xl"
+        subtitle={
+          selectedEntry
+            ? `Dicionário Strong · ${selectedEntry.area === 'hebraico' ? 'Hebraico' : 'Grego'} (${selectedEntry.code})`
+            : undefined
+        }
+        title={
+          selectedEntry
+            ? `${selectedEntry.originalWord} (${selectedEntry.transliteration})`
+            : 'Entrada Strong'
+        }
+        ariaLabel="Ficha lexical Strong"
+        contentClassName="p-4 sm:p-6"
+      >
+        {selectedEntry && (
+          <StrongEntryDetailView
+            entry={selectedEntry}
+            onBackToIndex={() => setSelectedCode(null)}
+            onSelectStrongCode={handleOpenCode}
+            onOpenVerseInReader={(occurrence, entry) => {
+              setSelectedCode(null);
+              handleOpenVerseInReader(occurrence, entry);
+            }}
+          />
+        )}
+      </DaletBottomSheet>
     </div>
   );
 }

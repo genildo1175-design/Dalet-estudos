@@ -1,11 +1,13 @@
 :root {
-  /* Superfícies e fundo principal */
+  color-scheme: light;
+
+  /* Superfícies e fundo principal (Tema Claro) */
   --dalet-ivory: #F5F5F0;
   --dalet-ivory-soft: #ECECE4;
   --dalet-surface: #FFFFFF;
   --dalet-surface-subtle: #FAFAF7;
 
-  /* Verde-oliva escuro (elementos principais) */
+  /* Verde-oliva / verde-petróleo escuro (elementos principais) */
   --dalet-olive-950: #1F2A1A;
   --dalet-olive-900: #2C3B24;
   --dalet-olive-800: #36472D;
@@ -27,10 +29,75 @@
   --dalet-border: #DFDFD6;
   --dalet-border-strong: #C9C9BE;
 
+  /* Aliases semânticos compartilhados pelos micronúcleos */
+  --dalet-text: var(--dalet-ink);
+  --dalet-text-muted: var(--dalet-ink-muted);
+  --dalet-text-subtle: var(--dalet-ink-subtle);
+  --dalet-olive: #2C3B24;
+  --dalet-olive-deep: #1F2A1A;
+  --dalet-on-olive: #F5F5F0;
+  --dalet-gold: #A6843E;
+  --dalet-danger: #9B3A2E;
+
+  /* Tokens invariantes para superfícies escuras institucionais e modais */
+  --dalet-on-dark: #F5F5F0;
+  --dalet-gold-on-dark: #E0BA61;
+  --dalet-teal-showcase: #2C3B24;
+  --dalet-scrim: rgba(20, 26, 22, 0.45);
+
   /* Tipografia */
   --dalet-font-display: 'Cormorant Garamond', Georgia, serif;
   --dalet-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --dalet-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html.dark,
+html[data-dalet-theme='dark'] {
+  color-scheme: dark;
+
+  /* Superfícies em grafite profundo e cinza-escuro (Tema Escuro) */
+  --dalet-ivory: #141816;
+  --dalet-ivory-soft: #1B211E;
+  --dalet-surface: #1D2320;
+  --dalet-surface-subtle: #252C28;
+
+  /* Verde-petróleo adaptado para boa visibilidade em fundo escuro */
+  --dalet-olive-950: #F2EFE6;
+  --dalet-olive-900: #6BC2B2;
+  --dalet-olive-800: #82D0C2;
+  --dalet-olive-700: #5FB2A3;
+  --dalet-olive-100: #1D3531;
+  --dalet-olive-50: #182926;
+
+  /* Dourado preservado como destaque elegante */
+  --dalet-gold-700: #DFB85C;
+  --dalet-gold-600: #D5AA4A;
+  --dalet-gold-500: #C69B3A;
+  --dalet-gold-300: #5C461B;
+  --dalet-gold-100: #302715;
+
+  /* Textos suaves e bordas discretas */
+  --dalet-ink: #F0EDE4;
+  --dalet-ink-muted: #C2C7C0;
+  --dalet-ink-subtle: #9AA39C;
+  --dalet-border: #323B36;
+  --dalet-border-strong: #46534C;
+
+  /* Aliases semânticos compartilhados pelos micronúcleos */
+  --dalet-text: var(--dalet-ink);
+  --dalet-text-muted: var(--dalet-ink-muted);
+  --dalet-text-subtle: var(--dalet-ink-subtle);
+  --dalet-olive: #6BC2B2;
+  --dalet-olive-deep: #82D0C2;
+  --dalet-on-olive: #131715;
+  --dalet-gold: #E0BA61;
+  --dalet-danger: #E88477;
+
+  /* Tokens invariantes para superfícies escuras institucionais e modais */
+  --dalet-on-dark: #F5F5F0;
+  --dalet-gold-on-dark: #E0BA61;
+  --dalet-teal-showcase: #1B524E;
+  --dalet-scrim: rgba(6, 9, 7, 0.72);
 }
 
 @layer base {
@@ -41,11 +108,18 @@
     font-family: var(--dalet-font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 180ms ease, color 180ms ease;
   }
 
   ::selection {
     background-color: var(--dalet-olive-100);
     color: var(--dalet-olive-950);
+  }
+
+  html.dark select option,
+  html[data-dalet-theme='dark'] select option {
+    background-color: var(--dalet-surface);
+    color: var(--dalet-ink);
   }
 }
 
@@ -62,8 +136,39 @@
   font-variant-numeric: tabular-nums;
 }
 
+@keyframes daletBottomSheetSlideUp {
+  from {
+    opacity: 0.65;
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes daletScrimFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.dalet-bottom-sheet-panel {
+  animation: daletBottomSheetSlideUp 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.dalet-bottom-sheet-scrim {
+  animation: daletScrimFadeIn 180ms ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .dalet-animate-pulse {
+  .dalet-animate-pulse,
+  .dalet-bottom-sheet-panel,
+  .dalet-bottom-sheet-scrim {
     animation: none !important;
   }
 }
