@@ -27,7 +27,7 @@ export function DaletSearchInput({
   };
 
   return (
-    <div className={`relative flex items-center w-full ${containerClassName}`}>
+    <div className={`relative flex min-w-0 items-center w-full ${containerClassName}`}>
       <span className="pointer-events-none absolute left-3.5 text-[var(--dalet-ink-subtle)] flex items-center">
         <DaletIcon name="search" size={16} />
       </span>

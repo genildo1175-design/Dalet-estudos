@@ -228,7 +228,7 @@ export default function DicionarioStrongModule({
   };
 
   return (
-    <div className="space-y-7">
+    <div className="w-full min-w-0 space-y-7">
       {incomingContext && (
         <StudyContextBanner
           context={incomingContext}
@@ -259,9 +259,9 @@ export default function DicionarioStrongModule({
       )}
 
       {/* Cabeçalho e seletor das duas áreas: Hebraico e Grego */}
-      <header className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-6 sm:p-8 space-y-6">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl space-y-2">
+      <header className="min-w-0 rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-4 sm:p-8 space-y-6">
+        <div className="flex min-w-0 flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0 max-w-2xl space-y-2">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-medium text-[var(--dalet-gold-700)]">
               <span>DICIONÁRIO STRONG</span>
               <span aria-hidden="true">·</span>
@@ -270,11 +270,11 @@ export default function DicionarioStrongModule({
               </span>
             </div>
 
-            <h2 className="font-dalet-display text-3xl sm:text-4xl font-semibold text-[var(--dalet-olive-950)]">
+            <h2 className="font-dalet-display text-3xl sm:text-4xl font-semibold break-words text-[var(--dalet-olive-950)]">
               Léxico estrutural hebraico e grego
             </h2>
 
-            <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--dalet-ink-muted)]">
+            <p className="text-sm sm:text-[15px] leading-relaxed break-words text-[var(--dalet-ink-muted)]">
               Pesquise por código Strong, palavra original ou significado em português.{' '}
               {usingSupabase
                 ? 'Base Strong completa conectada (14.197 verbetes, hebraico e grego). As definições são as originais em inglês de Strong; a tradução para o português ainda está em revisão.'
@@ -282,18 +282,21 @@ export default function DicionarioStrongModule({
             </p>
           </div>
 
-          {/* Seletor das duas áreas */}
+          {/* Seletor das duas áreas — em grade de 2 colunas no celular: as
+              duas abas juntas (com `whitespace-nowrap`) somavam ~366px e
+              estouravam a largura da tela (~328px úteis), criando a
+              rolagem lateral vista no print. */}
           <div
             role="tablist"
             aria-label="Áreas do Dicionário Strong"
-            className="inline-flex items-center gap-1 rounded-md bg-[var(--dalet-ivory)] border border-[var(--dalet-border)] p-1 self-start shrink-0"
+            className="grid w-full grid-cols-2 gap-1 rounded-md bg-[var(--dalet-ivory)] border border-[var(--dalet-border)] p-1 self-start sm:w-auto sm:inline-flex sm:items-center shrink-0"
           >
             <button
               type="button"
               role="tab"
               aria-selected={activeArea === 'hebraico'}
               onClick={() => setActiveArea('hebraico')}
-              className={`px-4 py-2 rounded text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+              className={`min-w-0 px-3 py-2 rounded text-xs font-semibold text-center transition-colors cursor-pointer ${
                 activeArea === 'hebraico'
                   ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
                   : 'text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
@@ -306,7 +309,7 @@ export default function DicionarioStrongModule({
               role="tab"
               aria-selected={activeArea === 'grego'}
               onClick={() => setActiveArea('grego')}
-              className={`px-4 py-2 rounded text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+              className={`min-w-0 px-3 py-2 rounded text-xs font-semibold text-center transition-colors cursor-pointer ${
                 activeArea === 'grego'
                   ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
                   : 'text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
@@ -380,8 +383,8 @@ export default function DicionarioStrongModule({
 
       {/* Acesso direto a qualquer código válido dentro da faixa H0001–H8674 / G0001–G5624 */}
       {directParsedEntry && !entries.some((e) => e.code === directParsedEntry.code) && (
-        <section className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-gold-300)] p-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="space-y-1">
+        <section className="min-w-0 rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-gold-300)] p-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0 space-y-1">
             <p className="font-dalet-mono text-xs font-semibold text-[var(--dalet-gold-700)]">
               Identificador válido encontrado: {directParsedEntry.code}
             </p>
@@ -419,7 +422,7 @@ export default function DicionarioStrongModule({
             </h3>
           </div>
 
-          <span className="font-dalet-mono text-xs text-[var(--dalet-ink-subtle)]">
+          <span className="min-w-0 font-dalet-mono text-xs break-words text-[var(--dalet-ink-subtle)]">
             {entries.length} {entries.length === 1 ? 'entrada' : 'entradas'}{' '}
             {usingSupabase ? 'na base' : 'na amostra'}
             {remoteNotice ? ` · ${remoteNotice}` : ''}
@@ -433,10 +436,10 @@ export default function DicionarioStrongModule({
               return (
                 <article
                   key={entry.code}
-                  className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-5 flex flex-col justify-between gap-4 hover:border-[var(--dalet-olive-700)]/70 transition-colors"
+                  className="min-w-0 rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-5 flex flex-col justify-between gap-4 hover:border-[var(--dalet-olive-700)]/70 transition-colors"
                 >
-                  <div className="space-y-2.5">
-                    <div className="flex items-baseline justify-between gap-3">
+                  <div className="min-w-0 space-y-2.5">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
                       <span className="font-dalet-mono text-xs font-semibold text-[var(--dalet-gold-700)]">
                         {entry.code}
                       </span>
@@ -445,30 +448,30 @@ export default function DicionarioStrongModule({
                       </span>
                     </div>
 
-                    <div className="flex items-baseline gap-3">
+                    <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
                       <h4
                         dir={isHebrew ? 'rtl' : 'ltr'}
                         lang={isHebrew ? 'he' : 'el'}
-                        className="font-dalet-display text-3xl font-semibold text-[var(--dalet-olive-950)]"
+                        className="min-w-0 font-dalet-display text-3xl font-semibold break-words text-[var(--dalet-olive-950)]"
                       >
                         {entry.originalWord}
                       </h4>
-                      <span className="text-sm italic text-[var(--dalet-ink-muted)]">
+                      <span className="min-w-0 text-sm italic break-words text-[var(--dalet-ink-muted)]">
                         {entry.transliteration}
                       </span>
                     </div>
 
-                    <p className="text-xs text-[var(--dalet-ink-subtle)]">
+                    <p className="text-xs break-words text-[var(--dalet-ink-subtle)]">
                       Raiz: {entry.rootInfo}
                     </p>
 
-                    <p className="text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
+                    <p className="text-sm leading-relaxed break-words text-[var(--dalet-ink-muted)]">
                       {entry.definition}
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-[var(--dalet-border)] flex items-center justify-between gap-3">
-                    <span className="font-dalet-mono text-xs text-[var(--dalet-ink-subtle)]">
+                  <div className="pt-3 border-t border-[var(--dalet-border)] flex flex-wrap items-center justify-between gap-3">
+                    <span className="min-w-0 font-dalet-mono text-xs break-words text-[var(--dalet-ink-subtle)]">
                       {entry.occurrences.length}{' '}
                       {entry.occurrences.length === 1 ? 'ocorrência' : 'ocorrências'}
                       {entry.isDemonstrativeSample ? ' demo' : ''}

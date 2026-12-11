@@ -109,6 +109,35 @@ html[data-dalet-theme='dark'] {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     transition: background-color 180ms ease, color 180ms ease;
+    /* Nenhuma tela do app pode rolar para os lados no celular: trava a
+       rolagem horizontal na raiz. `clip` (quando suportado) evita criar
+       um novo contexto de rolagem; `hidden` é o fallback. */
+    overflow-x: hidden;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+  }
+
+  /* Textos longos (definições em inglês, códigos, transliterações) nunca
+     podem estourar a largura da tela: quebram dentro do cartão. */
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  dd,
+  dt,
+  li {
+    overflow-wrap: break-word;
+  }
+
+  .font-dalet-mono {
+    overflow-wrap: anywhere;
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100%;
   }
 
   ::selection {

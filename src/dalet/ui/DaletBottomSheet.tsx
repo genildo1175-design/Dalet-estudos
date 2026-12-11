@@ -145,7 +145,7 @@ export function DaletBottomSheet({
   return (
     <div
       data-dalet-bottom-sheet="true"
-      className="fixed inset-0 z-50 flex items-end justify-center sm:px-4"
+      className="fixed inset-0 z-50 flex items-end justify-center overflow-x-hidden sm:px-4"
       role="dialog"
       aria-modal="true"
       aria-label={ariaLabel ?? title ?? 'Painel contextual'}
@@ -159,7 +159,7 @@ export function DaletBottomSheet({
 
       {/* Painel inferior responsivo */}
       <div
-        className={`dalet-bottom-sheet-panel relative z-10 flex w-full ${SIZE_CLASSES[size]} ${heightClasses} flex-col rounded-t-2xl bg-[var(--dalet-surface)] border-t border-x border-[var(--dalet-border-strong)] shadow-2xl overflow-hidden ${
+        className={`dalet-bottom-sheet-panel relative z-10 flex w-full min-w-0 ${SIZE_CLASSES[size]} ${heightClasses} flex-col rounded-t-2xl bg-[var(--dalet-surface)] border-t border-x border-[var(--dalet-border-strong)] shadow-2xl overflow-hidden ${
           isDragging
             ? 'transition-none'
             : 'transition-[transform,height,max-height] duration-200 ease-out'
@@ -227,7 +227,7 @@ export function DaletBottomSheet({
 
         {/* Área de conteúdo com rolagem interna independente */}
         <div
-          className={`flex-1 min-h-0 overflow-y-auto overscroll-contain ${contentClassName}`}
+          className={`flex-1 min-h-0 min-w-0 overflow-y-auto overflow-x-hidden overscroll-contain ${contentClassName}`}
         >
           {children}
         </div>
