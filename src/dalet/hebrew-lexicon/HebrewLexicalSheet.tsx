@@ -35,7 +35,7 @@ export function HebrewLexicalSheet({
   const primaryStrong = entry.strongNumbers[0];
 
   return (
-    <article className="space-y-6">
+    <article className="min-w-0 space-y-6">
       {/* Navegação superior da ficha */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
@@ -57,9 +57,9 @@ export function HebrewLexicalSheet({
       </div>
 
       {/* Cabeçalho principal do verbete */}
-      <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 sm:p-8">
-        <div className="flex flex-col gap-6 border-b border-[var(--dalet-border)] pb-6 lg:flex-row lg:items-end lg:justify-between">
-          <div>
+      <section className="min-w-0 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 sm:p-8">
+        <div className="flex min-w-0 flex-col gap-6 border-b border-[var(--dalet-border)] pb-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0">
             <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold)]">
               {entry.partOfSpeech} · Antigo Testamento
             </p>
@@ -67,7 +67,7 @@ export function HebrewLexicalSheet({
               <h2
                 dir="rtl"
                 lang="he"
-                className="dalet-serif text-4xl font-semibold tracking-wide text-[var(--dalet-text)] sm:text-5xl"
+                className="dalet-serif min-w-0 text-4xl font-semibold tracking-wide break-words text-[var(--dalet-text)] sm:text-5xl"
               >
                 {entry.hebrewWord}
               </h2>
@@ -193,7 +193,7 @@ export function HebrewLexicalSheet({
             {entry.lexicalDefinitions.map((def, idx) => (
               <li
                 key={def}
-                className="flex items-baseline gap-3 text-sm leading-relaxed text-[var(--dalet-text)]"
+                className="flex min-w-0 items-baseline gap-3 break-words text-sm leading-relaxed text-[var(--dalet-text)]"
               >
                 <span className="font-mono text-xs font-semibold tabular-nums text-[var(--dalet-gold)]">
                   0{idx + 1}.
@@ -375,8 +375,8 @@ export function HebrewLexicalSheet({
             <ul className="mt-3 divide-y divide-[var(--dalet-border)]">
               {entry.derivedWords.map((rel) => (
                 <li key={rel.strongNumber} className="py-3 first:pt-1 last:pb-0">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <div className="flex items-baseline gap-2.5">
+                  <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-2">
+                    <div className="flex min-w-0 flex-wrap items-baseline gap-2.5">
                       <span dir="rtl" lang="he" className="dalet-serif text-lg font-semibold text-[var(--dalet-text)]">
                         {rel.hebrewWord}
                       </span>

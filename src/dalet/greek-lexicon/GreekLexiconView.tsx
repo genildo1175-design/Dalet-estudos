@@ -235,11 +235,11 @@ export function GreekLexiconView({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="w-full min-w-0 space-y-6">
       {/* Cabeçalho e painel de busca */}
-      <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--dalet-border)] pb-4">
-          <div className="max-w-2xl">
+      <section className="min-w-0 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 sm:p-6">
+        <div className="flex min-w-0 flex-wrap items-start justify-between gap-4 border-b border-[var(--dalet-border)] pb-4">
+          <div className="min-w-0 max-w-2xl">
             <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold)]">
               Idiomas Originais · Novo Testamento
             </p>
@@ -296,7 +296,7 @@ export function GreekLexiconView({
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-3">
           <div className="flex flex-col gap-3 sm:flex-row">
-            <div className="relative flex-1">
+            <div className="relative min-w-0 flex-1">
               <Search
                 className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--dalet-text-subtle)]"
                 strokeWidth={1.75}
@@ -404,8 +404,8 @@ export function GreekLexiconView({
       )}
 
       {/* Resultados e painel lateral */}
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-        <div className="space-y-4 xl:col-span-8">
+      <div className="grid min-w-0 grid-cols-1 gap-6 xl:grid-cols-12">
+        <div className="min-w-0 space-y-4 xl:col-span-8">
           {isLoading && (
             <div className="flex flex-col items-center justify-center rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-6 py-12 text-center">
               <Loader2 className="h-6 w-6 animate-spin text-[var(--dalet-olive)]" />
@@ -441,22 +441,22 @@ export function GreekLexiconView({
               {response.items.map((entry) => (
                 <article
                   key={entry.id}
-                  className="flex flex-col justify-between rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5 transition-colors hover:border-[var(--dalet-border-strong)]"
+                  className="flex min-w-0 flex-col justify-between rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5 transition-colors hover:border-[var(--dalet-border-strong)]"
                 >
                   <div>
-                    <div className="flex items-start justify-between gap-3 border-b border-[var(--dalet-border)] pb-3">
+                    <div className="flex min-w-0 flex-wrap items-start justify-between gap-3 border-b border-[var(--dalet-border)] pb-3">
                       <div>
                         <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--dalet-gold)]">
                           {entry.partOfSpeech}
                         </span>
-                        <div className="mt-1 flex items-baseline gap-2.5">
+                        <div className="mt-1 flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
                           <h3
                             lang="el"
-                            className="dalet-serif text-2xl font-semibold text-[var(--dalet-text)]"
+                            className="dalet-serif min-w-0 text-2xl font-semibold break-words text-[var(--dalet-text)]"
                           >
                             {entry.greekWord}
                           </h3>
-                          <span className="text-sm italic text-[var(--dalet-text-muted)]">
+                          <span className="min-w-0 text-sm italic break-words text-[var(--dalet-text-muted)]">
                             {entry.transliteration}
                           </span>
                         </div>
@@ -474,10 +474,10 @@ export function GreekLexiconView({
                       <p className="text-[var(--dalet-text-subtle)]">
                         Pronúncia: {entry.pronunciation}
                       </p>
-                      <p className="text-sm leading-relaxed text-[var(--dalet-text)]">
+                      <p className="text-sm leading-relaxed break-words text-[var(--dalet-text)]">
                         {entry.lexicalDefinitions[0]}
                       </p>
-                      <p className="text-[var(--dalet-text-muted)]">
+                      <p className="break-words text-[var(--dalet-text-muted)]">
                         {entry.root.identifiable
                           ? `Raiz: ${entry.root.rootForm}`
                           : 'Raiz sem consenso'}
@@ -489,7 +489,7 @@ export function GreekLexiconView({
                     </div>
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--dalet-border)] pt-3">
+                  <div className="mt-4 flex min-w-0 flex-wrap items-center justify-between gap-2 border-t border-[var(--dalet-border)] pt-3">
                     <span className="truncate text-[11px] text-[var(--dalet-text-subtle)]">
                       Thayer / Abbott-Smith (slot)
                     </span>
@@ -558,7 +558,7 @@ export function GreekLexiconView({
         </div>
 
         {/* Coluna lateral: Histórico e Preparação de Léxicos */}
-        <aside className="space-y-4 xl:col-span-4">
+        <aside className="min-w-0 space-y-4 xl:col-span-4">
           <div className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5">
             <div className="flex items-center justify-between gap-2 border-b border-[var(--dalet-border)] pb-3">
               <div className="flex items-center gap-2">

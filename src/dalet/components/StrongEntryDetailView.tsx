@@ -39,9 +39,9 @@ export function StrongEntryDetailView({
       : null;
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-6">
       {/* Barra superior de retorno e navegação sequencial entre identificadores */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
         <DaletButton
           variant="ghost"
           size="sm"
@@ -87,9 +87,9 @@ export function StrongEntryDetailView({
       </div>
 
       {/* Ficha principal da entrada lexical */}
-      <article className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-6 sm:p-8 space-y-6">
-        <header className="flex flex-col gap-4 pb-6 border-b border-[var(--dalet-border)] sm:flex-row sm:items-end sm:justify-between">
-          <div className="space-y-2">
+      <article className="min-w-0 rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-4 sm:p-8 space-y-6">
+        <header className="flex min-w-0 flex-col gap-4 pb-6 border-b border-[var(--dalet-border)] sm:flex-row sm:items-end sm:justify-between">
+          <div className="min-w-0 space-y-2">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--dalet-ink-subtle)]">
               <span className="font-medium text-[var(--dalet-gold-700)]">
                 {isHebrew ? 'Hebraico Bíblico (H0001–H8674)' : 'Grego Bíblico (G0001–G5624)'}
@@ -109,23 +109,23 @@ export function StrongEntryDetailView({
             <h2
               dir={isHebrew ? 'rtl' : 'ltr'}
               lang={isHebrew ? 'he' : 'el'}
-              className="font-dalet-display text-4xl sm:text-5xl font-semibold text-[var(--dalet-olive-950)]"
+              className="font-dalet-display text-4xl sm:text-5xl font-semibold break-words text-[var(--dalet-olive-950)]"
             >
               {entry.originalWord}
             </h2>
           </div>
 
-          <div className="text-left sm:text-right space-y-0.5">
+          <div className="min-w-0 text-left sm:text-right space-y-0.5">
             <p className="text-xs text-[var(--dalet-ink-subtle)]">Transliteração</p>
-            <p className="text-lg font-medium italic text-[var(--dalet-olive-900)]">
+            <p className="text-lg font-medium italic break-words text-[var(--dalet-olive-900)]">
               {entry.transliteration}
             </p>
           </div>
         </header>
 
         {/* Grade estruturada dos campos lexicais obrigatórios */}
-        <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5 text-sm">
-          <div className="space-y-1 pb-4 border-b border-[var(--dalet-border)]">
+        <dl className="grid min-w-0 grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5 text-sm">
+          <div className="min-w-0 space-y-1 pb-4 border-b border-[var(--dalet-border)]">
             <dt className="text-xs font-medium text-[var(--dalet-ink-subtle)]">
               Palavra original
             </dt>
@@ -138,7 +138,7 @@ export function StrongEntryDetailView({
             </dd>
           </div>
 
-          <div className="space-y-1 pb-4 border-b border-[var(--dalet-border)]">
+          <div className="min-w-0 space-y-1 pb-4 border-b border-[var(--dalet-border)]">
             <dt className="text-xs font-medium text-[var(--dalet-ink-subtle)]">
               {isHebrew ? 'Escrita hebraica' : 'Escrita grega'}
             </dt>
@@ -151,25 +151,25 @@ export function StrongEntryDetailView({
             </dd>
           </div>
 
-          <div className="space-y-1 pb-4 border-b border-[var(--dalet-border)]">
+          <div className="min-w-0 space-y-1 pb-4 border-b border-[var(--dalet-border)]">
             <dt className="text-xs font-medium text-[var(--dalet-ink-subtle)]">
               Transliteração
             </dt>
-            <dd className="italic text-[var(--dalet-ink)]">{entry.transliteration}</dd>
+            <dd className="italic break-words text-[var(--dalet-ink)]">{entry.transliteration}</dd>
           </div>
 
-          <div className="space-y-1 pb-4 border-b border-[var(--dalet-border)]">
+          <div className="min-w-0 space-y-1 pb-4 border-b border-[var(--dalet-border)]">
             <dt className="text-xs font-medium text-[var(--dalet-ink-subtle)]">
               Pronúncia
             </dt>
-            <dd className="text-[var(--dalet-ink)]">{entry.pronunciation}</dd>
+            <dd className="break-words text-[var(--dalet-ink)]">{entry.pronunciation}</dd>
           </div>
 
-          <div className="space-y-1 pb-4 border-b border-[var(--dalet-border)]">
+          <div className="min-w-0 space-y-1 pb-4 border-b border-[var(--dalet-border)]">
             <dt className="text-xs font-medium text-[var(--dalet-ink-subtle)]">
               Raiz
             </dt>
-            <dd className="flex flex-wrap items-center gap-2 text-[var(--dalet-ink)]">
+            <dd className="flex min-w-0 flex-wrap items-center gap-2 break-words text-[var(--dalet-ink)]">
               <span>{entry.rootInfo}</span>
               {entry.rootCode && (
                 <button
@@ -183,18 +183,18 @@ export function StrongEntryDetailView({
             </dd>
           </div>
 
-          <div className="space-y-1 pb-4 border-b border-[var(--dalet-border)]">
+          <div className="min-w-0 space-y-1 pb-4 border-b border-[var(--dalet-border)]">
             <dt className="text-xs font-medium text-[var(--dalet-ink-subtle)]">
               Classe gramatical
             </dt>
             <dd className="text-[var(--dalet-ink)]">{entry.partOfSpeech}</dd>
           </div>
 
-          <div className="md:col-span-2 space-y-1.5">
+          <div className="min-w-0 md:col-span-2 space-y-1.5">
             <dt className="text-xs font-medium text-[var(--dalet-ink-subtle)]">
               Definição
             </dt>
-            <dd className="text-[15px] leading-relaxed text-[var(--dalet-ink)]">
+            <dd className="text-[15px] leading-relaxed break-words text-[var(--dalet-ink)]">
               {entry.definition}
             </dd>
           </div>
@@ -206,11 +206,11 @@ export function StrongEntryDetailView({
         aria-labelledby="occurrences-heading"
         className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] overflow-hidden"
       >
-        <div className="px-6 py-4 border-b border-[var(--dalet-border)] flex items-center justify-between gap-3">
-          <div>
+        <div className="px-4 sm:px-6 py-4 border-b border-[var(--dalet-border)] flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0">
             <h3
               id="occurrences-heading"
-              className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]"
+              className="font-dalet-display text-2xl font-semibold break-words text-[var(--dalet-olive-950)]"
             >
               Ocorrências bíblicas
             </h3>
@@ -230,13 +230,13 @@ export function StrongEntryDetailView({
             {entry.occurrences.map((occ) => (
               <div
                 key={occ.id}
-                className="px-6 py-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+                className="px-4 sm:px-6 py-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
               >
-                <div className="space-y-1">
-                  <p className="font-dalet-display text-lg font-semibold text-[var(--dalet-olive-950)]">
+                <div className="min-w-0 space-y-1">
+                  <p className="font-dalet-display text-lg font-semibold break-words text-[var(--dalet-olive-950)]">
                     {occ.reference}
                   </p>
-                  <p className="text-xs text-[var(--dalet-ink-muted)]">
+                  <p className="text-xs break-words text-[var(--dalet-ink-muted)]">
                     {occ.snippetNote}
                   </p>
                 </div>
@@ -285,20 +285,20 @@ export function StrongEntryDetailView({
                 key={rel.code}
                 type="button"
                 onClick={() => onSelectStrongCode(rel.code)}
-                className="rounded-md bg-[var(--dalet-ivory)]/80 border border-[var(--dalet-border)] p-4 text-left hover:border-[var(--dalet-olive-700)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+                className="min-w-0 rounded-md bg-[var(--dalet-ivory)]/80 border border-[var(--dalet-border)] p-4 text-left hover:border-[var(--dalet-olive-700)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
               >
-                <div className="flex items-baseline justify-between gap-2">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
                   <span className="font-dalet-mono text-xs font-medium text-[var(--dalet-gold-700)]">
                     {rel.code}
                   </span>
-                  <span className="text-lg font-semibold text-[var(--dalet-olive-950)]">
+                  <span className="min-w-0 text-lg font-semibold break-words text-[var(--dalet-olive-950)]">
                     {rel.originalWord}
                   </span>
                 </div>
-                <p className="text-xs italic text-[var(--dalet-ink-muted)] mt-1">
+                <p className="text-xs italic break-words text-[var(--dalet-ink-muted)] mt-1">
                   {rel.transliteration}
                 </p>
-                <p className="text-xs text-[var(--dalet-ink)] mt-1.5">
+                <p className="text-xs break-words text-[var(--dalet-ink)] mt-1.5">
                   {rel.relationLabel}
                 </p>
               </button>

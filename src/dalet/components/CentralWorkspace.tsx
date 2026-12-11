@@ -40,7 +40,7 @@ export function CentralWorkspace({
   return (
     <main
       id="dalet-workspace"
-      className="flex-1 min-w-0 overflow-y-auto bg-[var(--dalet-ivory)]"
+      className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden bg-[var(--dalet-ivory)]"
     >
       <div className="mx-auto w-full max-w-[1160px] px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-9">
         <Suspense
