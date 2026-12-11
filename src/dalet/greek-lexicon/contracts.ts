@@ -15,7 +15,13 @@ export type GreekPartOfSpeechFilter =
   | 'Substantivo'
   | 'Verbo'
   | 'Adjetivo'
-  | 'Partícula';
+  | 'Partícula'
+  // A base Strong real (Supabase, strong_entries) não traz classe
+  // gramatical: a RPC devolve 'Não classificado' quando pos_category é
+  // NULL. Aceito aqui para que o TypeScript não rejeite os verbetes
+  // reais; 'Não classificado' nunca é enviado como filtro à RPC
+  // (o provedor o trata como 'ALL'). Ver AJUSTE-BASE-NOVA.md.
+  | 'Não classificado';
 
 export interface GreekRootInfo {
   identifiable: boolean;

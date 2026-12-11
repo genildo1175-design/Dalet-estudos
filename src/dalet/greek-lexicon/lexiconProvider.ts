@@ -993,6 +993,52 @@ function matchesEntry(
 }
 
 /**
+ * FALLBACK APENAS — acervo demonstrativo (7 verbetes). Usado somente quando
+ * o Supabase NÃO está configurado ou quando a RPC falha. A fonte primária
+ * é a base Strong real (`strong_entries`, 14.197 verbetes) via RPC
+ * `dalet_greek_lexicon_search`. Ver AJUSTE-BASE-NOVA.md.
+ */
+function searchDemonstrativeEntries(
+  query: GreekLexiconQuery,
+  notice: string,
+  supabaseConnected: boolean,
+): GreekLexiconSearchResponse {
+  const filtered = DEMONSTRATIVE_GREEK_LEXICON.filter((entry) =>
+    matchesEntry(entry, query),
+  );
+  const totalCount = filtered.length;
+  const totalPages = totalCount > 0 ? Math.ceil(totalCount / query.pageSize) : 0;
+  const start = (Math.max(1, query.page) - 1) * query.pageSize;
+  const pageItems = filtered.slice(start, start + query.pageSize);
+
+  return {
+    status: 'demonstrative_only',
+    supabaseConnected,
+    totalCount,
+    page: query.page,
+    pageSize: query.pageSize,
+    totalPages,
+    fromCache: false,
+    items: pageItems,
+    notice,
+  };
+}
+
+/**
+ * Normaliza um verbete vindo da RPC: a fonte grega de Strong NÃO traz
+ * pronúncia — a RPC devolve '' — exibir 'Pronúncia não informada' em
+ * vez de vazio. Nada é inventado aqui.
+ */
+function normalizeRpcEntry(entry: GreekLexiconEntry): GreekLexiconEntry {
+  return {
+    ...entry,
+    pronunciation: entry.pronunciation?.trim()
+      ? entry.pronunciation
+      : 'Pronúncia não informada',
+  };
+}
+
+/**
  * Provedor independente e otimizado do Léxico Grego (NT):
  * - Usa RPC paginada no Supabase (`dalet_greek_lexicon_search`) quando configurado;
  * - Caso contrário, consulta o acervo demonstrativo de referência aberta preparado
@@ -1035,7 +1081,13 @@ export function createGreekLexiconProvider(): GreekLexiconProvider {
               body: JSON.stringify({
                 p_term: query.term.trim(),
                 p_mode: query.mode,
-                p_pos: query.partOfSpeech === 'ALL' ? null : query.partOfSpeech,
+                // 'Não classificado' não é filtro válido na RPC
+                // (pos_category é NULL nesses verbetes): trata como 'ALL'.
+                p_pos:
+                  query.partOfSpeech === 'ALL' ||
+                  query.partOfSpeech === 'Não classificado'
+                    ? null
+                    : query.partOfSpeech,
                 p_limit: query.pageSize,
                 p_offset: offset,
               }),
@@ -1043,24 +1095,24 @@ export function createGreekLexiconProvider(): GreekLexiconProvider {
           );
 
           if (!res.ok) {
-            return {
-              status: 'error',
-              supabaseConnected: true,
-              totalCount: 0,
-              page: query.page,
-              pageSize: query.pageSize,
-              totalPages: 0,
-              fromCache: false,
-              items: [],
-              notice: `Erro ao consultar o Léxico Grego no Supabase (HTTP ${res.status}).`,
-            };
+            // RPC falhou: fallback para o acervo demonstrativo (o erro
+            // não é escondido — o aviso explica que a base não respondeu).
+            const fallback = searchDemonstrativeEntries(
+              query,
+              `A base Strong não respondeu (HTTP ${res.status}); exibindo acervo demonstrativo como fallback.`,
+              true,
+            );
+            cache.setSearch(query, fallback);
+            return fallback;
           }
 
           const payload = (await res.json()) as {
             items?: GreekLexiconEntry[];
             total_count?: number;
           };
-          const items = Array.isArray(payload?.items) ? payload.items : [];
+          const items = (Array.isArray(payload?.items) ? payload.items : []).map(
+            normalizeRpcEntry,
+          );
           const totalCount =
             typeof payload?.total_count === 'number'
               ? payload.total_count
@@ -1084,41 +1136,22 @@ export function createGreekLexiconProvider(): GreekLexiconProvider {
           cache.setSearch(query, response);
           return response;
         } catch {
-          return {
-            status: 'error',
-            supabaseConnected: true,
-            totalCount: 0,
-            page: query.page,
-            pageSize: query.pageSize,
-            totalPages: 0,
-            fromCache: false,
-            items: [],
-            notice:
-              'Falha de conexão ao consultar a base lexical grega no Supabase.',
-          };
+          // Falha de rede: fallback para o acervo demonstrativo.
+          const fallback = searchDemonstrativeEntries(
+            query,
+            'Falha de rede ao consultar a base lexical grega no Supabase; exibindo acervo demonstrativo como fallback.',
+            true,
+          );
+          cache.setSearch(query, fallback);
+          return fallback;
         }
       }
 
-      const filtered = DEMONSTRATIVE_GREEK_LEXICON.filter((entry) =>
-        matchesEntry(entry, query),
+      const response = searchDemonstrativeEntries(
+        query,
+        'Exibindo amostras demonstrativas preparadas para integração futura com Thayer e Abbott-Smith (Domínio Público / XML aberto) via Supabase.',
+        false,
       );
-      const totalCount = filtered.length;
-      const totalPages = totalCount > 0 ? Math.ceil(totalCount / query.pageSize) : 0;
-      const start = (Math.max(1, query.page) - 1) * query.pageSize;
-      const pageItems = filtered.slice(start, start + query.pageSize);
-
-      const response: GreekLexiconSearchResponse = {
-        status: 'demonstrative_only',
-        supabaseConnected: false,
-        totalCount,
-        page: query.page,
-        pageSize: query.pageSize,
-        totalPages,
-        fromCache: false,
-        items: pageItems,
-        notice:
-          'Exibindo amostras demonstrativas preparadas para integração futura com Thayer e Abbott-Smith (Domínio Público / XML aberto) via Supabase.',
-      };
 
       cache.setSearch(query, response);
       return response;
@@ -1126,9 +1159,66 @@ export function createGreekLexiconProvider(): GreekLexiconProvider {
 
     async getEntryById(idOrStrong: string): Promise<GreekLexiconEntry | null> {
       const cached = cache.getEntry(idOrStrong);
-      if (cached) return cached;
+      // O cache é pré-carregado com as amostras demonstrativas: quando a
+      // base real está configurada, uma entrada demonstrativa em cache
+      // NÃO vale — a RPC precisa ser consultada primeiro.
+      const supabaseConfigured = readSupabaseConfig() !== null;
+      const cachedIsDemo = cached?.lexicalSources.some(
+        (source) => source.integrationState === 'demonstrative_reference',
+      );
+      if (cached && (!supabaseConfigured || !cachedIsDemo)) {
+        return cached;
+      }
 
       const normalized = idOrStrong.trim().toUpperCase();
+
+      // Fonte primária: base Strong real via RPC (busca por código).
+      if (supabaseConfigured) {
+        const config = readSupabaseConfig();
+        if (config) {
+          try {
+            const res = await fetch(
+              `${config.url}/rest/v1/rpc/dalet_greek_lexicon_search`,
+              {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  apikey: config.anonKey,
+                  Authorization: `Bearer ${config.anonKey}`,
+                },
+                body: JSON.stringify({
+                  p_term: normalized,
+                  p_mode: 'strong',
+                  p_pos: null,
+                  p_limit: 1,
+                  p_offset: 0,
+                }),
+              },
+            );
+            if (res.ok) {
+              const payload = (await res.json()) as {
+                items?: GreekLexiconEntry[];
+                total_count?: number;
+              };
+              const found = (payload.items ?? []).find(
+                (item) => item.id.toUpperCase() === normalized,
+              );
+              if (found) {
+                const entry = normalizeRpcEntry(found);
+                cache.setEntry(entry);
+                return entry;
+              }
+              // Código válido mas ausente na base real (ex.: números
+              // gregos nunca atribuídos, como G2717): null honesto,
+              // sem cair no demo.
+              return null;
+            }
+          } catch {
+            // RPC indisponível: segue para o fallback demonstrativo.
+          }
+        }
+      }
+
       const found = DEMONSTRATIVE_GREEK_LEXICON.find(
         (item) =>
           item.id.toUpperCase() === normalized ||
