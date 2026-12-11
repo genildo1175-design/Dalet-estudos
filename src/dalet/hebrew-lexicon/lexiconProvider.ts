@@ -1024,6 +1024,54 @@ function matchesEntry(
 }
 
 /**
+ * FALLBACK APENAS — acervo demonstrativo (8 verbetes). Usado somente quando
+ * o Supabase NÃO está configurado ou quando a RPC falha. A fonte primária
+ * é a base Strong real (`strong_entries`, 14.197 verbetes) via RPC
+ * `dalet_hebrew_lexicon_search`. Ver AJUSTE-BASE-NOVA.md.
+ */
+function searchDemonstrativeEntries(
+  query: HebrewLexiconQuery,
+  notice: string,
+  supabaseConnected: boolean,
+): HebrewLexiconSearchResponse {
+  const filtered = DEMONSTRATIVE_HEBREW_LEXICON.filter((entry) =>
+    matchesEntry(entry, query),
+  );
+  const totalCount = filtered.length;
+  const totalPages = totalCount > 0 ? Math.ceil(totalCount / query.pageSize) : 0;
+  const start = (Math.max(1, query.page) - 1) * query.pageSize;
+  const pageItems = filtered.slice(start, start + query.pageSize);
+
+  return {
+    status: 'demonstrative_only',
+    supabaseConnected,
+    totalCount,
+    page: query.page,
+    pageSize: query.pageSize,
+    totalPages,
+    fromCache: false,
+    items: pageItems,
+    notice,
+  };
+}
+
+/**
+ * Normaliza um verbete vindo da RPC: a base real nem sempre traz
+ * pronúncia (a fonte grega/hebraica de Strong não a inclui em todos os
+ * casos) — exibir 'Pronúncia não informada' em vez de vazio. A raiz
+ * vazia com status 'debated' e o aviso de definição em inglês já vêm
+ * da RPC e são preservados como estão (nada é inventado aqui).
+ */
+function normalizeRpcEntry(entry: HebrewLexiconEntry): HebrewLexiconEntry {
+  return {
+    ...entry,
+    pronunciation: entry.pronunciation?.trim()
+      ? entry.pronunciation
+      : 'Pronúncia não informada',
+  };
+}
+
+/**
  * Provedor independente e otimizado do Léxico Hebraico:
  * - Usa RPC paginada no Supabase (`dalet_hebrew_lexicon_search`) quando configurado;
  * - Caso contrário, consulta somente o acervo demonstrativo de referência aberta,
@@ -1066,7 +1114,13 @@ export function createHebrewLexiconProvider(): HebrewLexiconProvider {
               body: JSON.stringify({
                 p_term: query.term.trim(),
                 p_mode: query.mode,
-                p_pos: query.partOfSpeech === 'ALL' ? null : query.partOfSpeech,
+                // 'Não classificado' não é filtro válido na RPC
+                // (pos_category é NULL nesses verbetes): trata como 'ALL'.
+                p_pos:
+                  query.partOfSpeech === 'ALL' ||
+                  query.partOfSpeech === 'Não classificado'
+                    ? null
+                    : query.partOfSpeech,
                 p_limit: query.pageSize,
                 p_offset: offset,
               }),
@@ -1074,24 +1128,24 @@ export function createHebrewLexiconProvider(): HebrewLexiconProvider {
           );
 
           if (!res.ok) {
-            return {
-              status: 'error',
-              supabaseConnected: true,
-              totalCount: 0,
-              page: query.page,
-              pageSize: query.pageSize,
-              totalPages: 0,
-              fromCache: false,
-              items: [],
-              notice: `Erro ao consultar o Léxico Hebraico no Supabase (HTTP ${res.status}).`,
-            };
+            // RPC falhou: fallback para o acervo demonstrativo (o erro
+            // não é escondido — o aviso explica que a base não respondeu).
+            const fallback = searchDemonstrativeEntries(
+              query,
+              `A base Strong não respondeu (HTTP ${res.status}); exibindo acervo demonstrativo como fallback.`,
+              true,
+            );
+            cache.setSearch(query, fallback);
+            return fallback;
           }
 
           const payload = (await res.json()) as {
             items?: HebrewLexiconEntry[];
             total_count?: number;
           };
-          const items = Array.isArray(payload?.items) ? payload.items : [];
+          const items = (Array.isArray(payload?.items) ? payload.items : []).map(
+            normalizeRpcEntry,
+          );
           const totalCount =
             typeof payload?.total_count === 'number'
               ? payload.total_count
@@ -1115,41 +1169,22 @@ export function createHebrewLexiconProvider(): HebrewLexiconProvider {
           cache.setSearch(query, response);
           return response;
         } catch {
-          return {
-            status: 'error',
-            supabaseConnected: true,
-            totalCount: 0,
-            page: query.page,
-            pageSize: query.pageSize,
-            totalPages: 0,
-            fromCache: false,
-            items: [],
-            notice:
-              'Falha de rede ao consultar a base lexical hebraica no Supabase.',
-          };
+          // Falha de rede: fallback para o acervo demonstrativo.
+          const fallback = searchDemonstrativeEntries(
+            query,
+            'Falha de rede ao consultar a base lexical hebraica no Supabase; exibindo acervo demonstrativo como fallback.',
+            true,
+          );
+          cache.setSearch(query, fallback);
+          return fallback;
         }
       }
 
-      const filtered = DEMONSTRATIVE_HEBREW_LEXICON.filter((entry) =>
-        matchesEntry(entry, query),
+      const response = searchDemonstrativeEntries(
+        query,
+        'Exibindo acervo demonstrativo de referência aberta (OSHB / BDB domínio público). A consulta completa dos ~8.674 verbetes será ativada com a integração ao Supabase.',
+        false,
       );
-      const totalCount = filtered.length;
-      const totalPages = totalCount > 0 ? Math.ceil(totalCount / query.pageSize) : 0;
-      const start = (Math.max(1, query.page) - 1) * query.pageSize;
-      const pageItems = filtered.slice(start, start + query.pageSize);
-
-      const response: HebrewLexiconSearchResponse = {
-        status: 'demonstrative_only',
-        supabaseConnected: false,
-        totalCount,
-        page: query.page,
-        pageSize: query.pageSize,
-        totalPages,
-        fromCache: false,
-        items: pageItems,
-        notice:
-          'Exibindo acervo demonstrativo de referência aberta (OSHB / BDB domínio público). A consulta completa dos ~8.674 verbetes será ativada com a integração ao Supabase.',
-      };
 
       cache.setSearch(query, response);
       return response;
@@ -1157,9 +1192,62 @@ export function createHebrewLexiconProvider(): HebrewLexiconProvider {
 
     async getEntryById(idOrStrong: string): Promise<HebrewLexiconEntry | null> {
       const cached = cache.getEntry(idOrStrong);
-      if (cached) return cached;
+      // O cache é pré-carregado com as amostras demonstrativas: quando a
+      // base real está configurada, uma entrada demonstrativa em cache
+      // NÃO vale — a RPC precisa ser consultada primeiro.
+      const supabaseConfigured = readSupabaseConfig() !== null;
+      if (cached && (!supabaseConfigured || !cached.lexicalSource.isDemonstrativeSpecimen)) {
+        return cached;
+      }
 
       const normalized = idOrStrong.trim().toUpperCase();
+
+      // Fonte primária: base Strong real via RPC (busca por código).
+      if (supabaseConfigured) {
+        const config = readSupabaseConfig();
+        if (config) {
+          try {
+            const res = await fetch(
+              `${config.url}/rest/v1/rpc/dalet_hebrew_lexicon_search`,
+              {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  apikey: config.anonKey,
+                  Authorization: `Bearer ${config.anonKey}`,
+                },
+                body: JSON.stringify({
+                  p_term: normalized,
+                  p_mode: 'strong',
+                  p_pos: null,
+                  p_limit: 1,
+                  p_offset: 0,
+                }),
+              },
+            );
+            if (res.ok) {
+              const payload = (await res.json()) as {
+                items?: HebrewLexiconEntry[];
+                total_count?: number;
+              };
+              const found = (payload.items ?? []).find(
+                (item) => item.id.toUpperCase() === normalized,
+              );
+              if (found) {
+                const entry = normalizeRpcEntry(found);
+                cache.setEntry(entry);
+                return entry;
+              }
+              // Código válido mas ausente na base real (ex.: números
+              // gregos nunca atribuídos): null honesto, sem cair no demo.
+              return null;
+            }
+          } catch {
+            // RPC indisponível: segue para o fallback demonstrativo.
+          }
+        }
+      }
+
       const found = DEMONSTRATIVE_HEBREW_LEXICON.find(
         (item) =>
           item.id.toUpperCase() === normalized ||

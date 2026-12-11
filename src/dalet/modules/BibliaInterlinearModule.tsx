@@ -1,37 +1,108 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   InterlinearWordDetailPanel,
   type WordPanelFocusTab,
 } from '../components/InterlinearWordDetailPanel';
+import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
 import {
   INTERLINEAR_DEMO_PASSAGES,
   type InterlinearOrderMode,
   type InterlinearTestament,
   type InterlinearWordToken,
 } from '../data/interlinearData';
+import {
+  createInterlinearProvider,
+  type InterlinearVerseResult,
+} from '../interlinear/interlinearProvider';
 import type { DaletModuleProps } from '../types/navigation';
 import { DaletBottomSheet } from '../ui';
+
+const PORTUGUESE_UNAVAILABLE_LABEL = 'Tradução por palavra indisponível';
 
 export default function BibliaInterlinearModule({
   onNavigateModule,
   onSelectTool,
 }: DaletModuleProps) {
-  const [testament, setTestament] = useState<InterlinearTestament>('AT');
+  const provider = useMemo(() => createInterlinearProvider(), []);
+  const [bookId, setBookId] = useState('gen');
+  const [chapter, setChapter] = useState(1);
+  const [verse, setVerse] = useState(1);
   const [orderMode, setOrderMode] = useState<InterlinearOrderMode>('original');
   const [showPronunciation, setShowPronunciation] = useState(true);
   const [showMorphology, setShowMorphology] = useState(true);
   const [selectedTokenId, setSelectedTokenId] = useState<string>('at-1');
   const [panelFocusTab, setPanelFocusTab] = useState<WordPanelFocusTab>('lexical');
   const [wordSheetOpen, setWordSheetOpen] = useState(false);
+  const [result, setResult] = useState<InterlinearVerseResult | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [retryNonce, setRetryNonce] = useState(0);
 
-  const passage = INTERLINEAR_DEMO_PASSAGES[testament];
+  const book = BIBLICAL_BOOKS.find((b) => b.id === bookId) ?? BIBLICAL_BOOKS[0];
+  const testament: InterlinearTestament = book.testament;
+
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    provider
+      .getVerse({ bookId, chapter, verse })
+      .then((res) => {
+        if (!cancelled) setResult(res);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [provider, bookId, chapter, verse, retryNonce]);
+
+  const isLive = result?.status === 'ready' && result.tokens.length > 0;
+  const demoPassage = INTERLINEAR_DEMO_PASSAGES[testament];
+
+  /**
+   * Passagem exibida: tokens reais do Supabase quando disponíveis;
+   * os 2 trechos demonstrativos SÓ como fallback (Supabase não
+   * configurado, erro de rede ou versículo sem tokens no banco).
+   */
+  const passage = useMemo(() => {
+    if (isLive && result) {
+      const tokens = result.tokens;
+      return {
+        id: `live-${result.bookId}-${result.chapter}-${result.verse}`,
+        testament: result.testament,
+        languageLabel: result.languageLabel,
+        reference: result.reference,
+        demoPortugueseSentence: result.portugueseTranslationAvailable
+          ? tokens.map((t) => t.portugueseText).join(' ')
+          : 'Tradução por palavra em português ainda não disponível (Fase 2b) — cada palavra abaixo traz o significado lexical em inglês.',
+        demoOriginalOrderSentence: tokens.map((t) => t.originalWord).join(' · '),
+        isDemonstrative: false as const,
+        sourceNotice: result.notice,
+        tokens,
+      };
+    }
+    return demoPassage;
+  }, [isLive, result, demoPassage]);
 
   const orderedTokens = useMemo(() => {
     const list = [...passage.tokens];
-    return orderMode === 'original'
-      ? list.sort((a, b) => a.originalOrder - b.originalOrder)
-      : list.sort((a, b) => a.portugueseOrder - b.portugueseOrder);
-  }, [passage.tokens, orderMode]);
+    // A ordem portuguesa só existe quando portuguese_order vem do banco
+    // (hoje é NULL em todos os tokens — Fase 2b): sem ela, a "ordem em
+    // português" cai para a ordem original e o aviso é exibido.
+    if (orderMode === 'portuguese' && isLive && result?.portugueseOrderAvailable) {
+      return list.sort((a, b) => a.portugueseOrder - b.portugueseOrder);
+    }
+    return list.sort((a, b) => a.originalOrder - b.originalOrder);
+  }, [passage.tokens, orderMode, isLive, result?.portugueseOrderAvailable]);
+
+  // Ao trocar de versículo, selecionar a primeira palavra do novo trecho.
+  useEffect(() => {
+    if (orderedTokens.length > 0) {
+      setSelectedTokenId(orderedTokens[0].id);
+      setPanelFocusTab('lexical');
+      setWordSheetOpen(false);
+    }
+  }, [passage.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const selectedToken = useMemo(
     () =>
@@ -39,21 +110,24 @@ export default function BibliaInterlinearModule({
     [passage.tokens, selectedTokenId],
   );
 
-  const handleSwitchTestament = (next: InterlinearTestament) => {
-    setTestament(next);
-    const nextFirst = INTERLINEAR_DEMO_PASSAGES[next].tokens[0];
-    setSelectedTokenId(nextFirst.id);
-    setPanelFocusTab('lexical');
-    setWordSheetOpen(false);
+  const handleChangeBook = (nextBookId: string) => {
+    setBookId(nextBookId);
+    setChapter(1);
+    setVerse(1);
+  };
+
+  const handleChangeChapter = (nextChapter: number) => {
+    setChapter(Math.min(Math.max(1, nextChapter), book.chapters));
   };
 
   const handleOpenStrongCode = (code: string, token: InterlinearWordToken) => {
+    if (!code) return;
     onSelectTool({
       id: `interlinear-strong-${token.id}`,
       code,
       title: `${code} · ${token.originalWord}`,
       category: `Bíblia Interlinear · ${passage.languageLabel}`,
-      summary: `Acesso ao Dicionário Strong a partir de "${token.portugueseText}" (${passage.reference}).`,
+      summary: `Acesso ao Dicionário Strong a partir de "${token.portugueseText || PORTUGUESE_UNAVAILABLE_LABEL}" (${passage.reference}).`,
       availabilityLabel: 'Integração Interlinear',
       iconName: 'book-marked',
       targetModuleId: 'dicionario-strong',
@@ -88,10 +162,12 @@ export default function BibliaInterlinearModule({
   };
 
   const isRtlDisplay = testament === 'AT' && orderMode === 'original';
+  const showPortugueseOrderWarning =
+    orderMode === 'portuguese' && isLive && !result?.portugueseOrderAvailable;
 
   return (
     <div className="space-y-6">
-      {/* Cabeçalho de controle: Hebraico/Grego, Ordem original/portuguesa e opções */}
+      {/* Cabeçalho de controle: referência, ordem e opções */}
       <header className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-6 sm:p-8 space-y-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl space-y-2">
@@ -109,40 +185,65 @@ export default function BibliaInterlinearModule({
               Investigue cada palavra no idioma original alinhada à tradução portuguesa, consulte números Strong e compare a ordem sintática original.
             </p>
           </div>
+        </div>
 
-          {/* Alternar entre Hebraico (AT) e Grego (NT) */}
-          <div
-            role="tablist"
-            aria-label="Selecionar idioma por testamento"
-            className="inline-flex items-center gap-1 rounded-md bg-[var(--dalet-ivory)] border border-[var(--dalet-border)] p-1 self-start shrink-0"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={testament === 'AT'}
-              onClick={() => handleSwitchTestament('AT')}
-              className={`px-3.5 py-2 rounded text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                testament === 'AT'
-                  ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
-                  : 'text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
-              }`}
+        {/* Seletor de referência: livro, capítulo e versículo */}
+        <div className="flex flex-wrap items-end gap-3">
+          <label className="flex flex-col gap-1 text-xs font-medium text-[var(--dalet-ink-muted)]">
+            Livro
+            <select
+              value={bookId}
+              onChange={(e) => handleChangeBook(e.target.value)}
+              className="rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-ivory)] px-3 py-2 text-sm text-[var(--dalet-ink)] cursor-pointer"
             >
-              AT · Hebraico
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={testament === 'NT'}
-              onClick={() => handleSwitchTestament('NT')}
-              className={`px-3.5 py-2 rounded text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                testament === 'NT'
-                  ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
-                  : 'text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
-              }`}
+              <optgroup label="Antigo Testamento">
+                {BIBLICAL_BOOKS.filter((b) => b.testament === 'AT').map((b) => (
+                  <option key={b.id} value={b.id}>
+                    {b.name}
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label="Novo Testamento">
+                {BIBLICAL_BOOKS.filter((b) => b.testament === 'NT').map((b) => (
+                  <option key={b.id} value={b.id}>
+                    {b.name}
+                  </option>
+                ))}
+              </optgroup>
+            </select>
+          </label>
+
+          <label className="flex flex-col gap-1 text-xs font-medium text-[var(--dalet-ink-muted)]">
+            Capítulo
+            <select
+              value={chapter}
+              onChange={(e) => handleChangeChapter(Number(e.target.value))}
+              className="rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-ivory)] px-3 py-2 text-sm text-[var(--dalet-ink)] cursor-pointer"
             >
-              NT · Grego
-            </button>
-          </div>
+              {Array.from({ length: book.chapters }, (_, i) => i + 1).map((n) => (
+                <option key={n} value={n}>
+                  {n}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className="flex flex-col gap-1 text-xs font-medium text-[var(--dalet-ink-muted)]">
+            Versículo
+            <input
+              type="number"
+              min={1}
+              value={verse}
+              onChange={(e) => setVerse(Math.max(1, Number(e.target.value) || 1))}
+              className="w-24 rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-ivory)] px-3 py-2 text-sm text-[var(--dalet-ink)]"
+            />
+          </label>
+
+          {loading && (
+            <span className="pb-2 text-xs text-[var(--dalet-ink-muted)]">
+              Carregando versículo…
+            </span>
+          )}
         </div>
 
         {/* Comparador de ordem sintática e visibilidade */}
@@ -181,6 +282,11 @@ export default function BibliaInterlinearModule({
                 Ordem em português
               </button>
             </div>
+            {showPortugueseOrderWarning && (
+              <span className="text-[11px] text-[var(--dalet-gold-700)]">
+                Ordem portuguesa ainda não disponível no banco (Fase 2b) — exibindo a ordem original.
+              </span>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--dalet-ink)]">
@@ -207,13 +313,39 @@ export default function BibliaInterlinearModule({
         </div>
       </header>
 
-      {/* Aviso transparente de conteúdo demonstrativo */}
-      <div className="rounded-md bg-[var(--dalet-surface-subtle)] border border-[var(--dalet-gold-300)]/80 px-4 py-3 text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
-        <strong className="font-semibold text-[var(--dalet-gold-700)]">
-          Conteúdo demonstrativo:
-        </strong>{' '}
-        {passage.sourceNotice}
-      </div>
+      {/* Aviso de fonte: base real ou conteúdo demonstrativo */}
+      {passage.isDemonstrative ? (
+        <div className="rounded-md bg-[var(--dalet-surface-subtle)] border border-[var(--dalet-gold-300)]/80 px-4 py-3 text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
+          <strong className="font-semibold text-[var(--dalet-gold-700)]">
+            Conteúdo demonstrativo:
+          </strong>{' '}
+          {passage.sourceNotice}
+        </div>
+      ) : (
+        <div className="rounded-md bg-[var(--dalet-surface-subtle)] border border-[var(--dalet-border)] px-4 py-3 text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
+          <strong className="font-semibold text-[var(--dalet-olive-800)]">
+            Interlinear completo · Supabase:
+          </strong>{' '}
+          {passage.sourceNotice}
+        </div>
+      )}
+
+      {/* Erro honesto ao consultar o banco, com nova tentativa */}
+      {result?.status === 'error' && (
+        <div className="rounded-md bg-[var(--dalet-surface-subtle)] border border-red-300 px-4 py-3 text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
+          <strong className="font-semibold text-red-700">
+            Não foi possível carregar o interlinear:
+          </strong>{' '}
+          {result.notice}{' '}
+          <button
+            type="button"
+            onClick={() => setRetryNonce((n) => n + 1)}
+            className="font-semibold text-[var(--dalet-olive-900)] underline cursor-pointer"
+          >
+            Tentar novamente
+          </button>
+        </div>
+      )}
 
       {/* Área principal: Blocos alinhados em tela ampla (detalhes abrem em Bottom Sheet) */}
       <div className="space-y-5">
@@ -235,7 +367,9 @@ export default function BibliaInterlinearModule({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
               <div className="space-y-1">
                 <p className="text-xs font-medium text-[var(--dalet-gold-700)]">
-                  Tradução portuguesa (demonstrativa)
+                  {passage.isDemonstrative
+                    ? 'Tradução portuguesa (demonstrativa)'
+                    : 'Tradução portuguesa'}
                 </p>
                 <p className="text-[var(--dalet-ink)] leading-relaxed">
                   {passage.demoPortugueseSentence}
@@ -266,91 +400,109 @@ export default function BibliaInterlinearModule({
               </span>
             </div>
 
-            <div
-              dir={isRtlDisplay ? 'rtl' : 'ltr'}
-              className="flex flex-wrap gap-3"
-            >
-              {orderedTokens.map((token) => {
-                const isSelected = selectedToken?.id === token.id;
-                return (
-                  <article
-                    key={token.id}
-                    dir="ltr"
-                    className={`min-w-[148px] max-w-[210px] flex-1 rounded-md border p-3.5 flex flex-col justify-between gap-2 transition-all duration-150 ${
-                      isSelected
-                        ? 'bg-[var(--dalet-surface-subtle)] border-[var(--dalet-gold-600)] ring-1 ring-[var(--dalet-gold-500)]/45'
-                        : 'bg-[var(--dalet-ivory)]/75 border-[var(--dalet-border)] hover:border-[var(--dalet-olive-700)]/65'
-                    }`}
-                  >
-                    {/* Linha 1: Posição e número Strong clicável */}
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-dalet-mono text-[11px] text-[var(--dalet-ink-subtle)]">
-                        #{orderMode === 'original' ? token.originalOrder : token.portugueseOrder}
-                      </span>
+            {loading && orderedTokens.length === 0 ? (
+              <p className="text-sm text-[var(--dalet-ink-muted)]">
+                Carregando palavras do interlinear…
+              </p>
+            ) : (
+              <div
+                dir={isRtlDisplay ? 'rtl' : 'ltr'}
+                className="flex flex-wrap gap-3"
+              >
+                {orderedTokens.map((token) => {
+                  const isSelected = selectedToken?.id === token.id;
+                  return (
+                    <article
+                      key={token.id}
+                      dir="ltr"
+                      className={`min-w-[148px] max-w-[210px] flex-1 rounded-md border p-3.5 flex flex-col justify-between gap-2 transition-all duration-150 ${
+                        isSelected
+                          ? 'bg-[var(--dalet-surface-subtle)] border-[var(--dalet-gold-600)] ring-1 ring-[var(--dalet-gold-500)]/45'
+                          : 'bg-[var(--dalet-ivory)]/75 border-[var(--dalet-border)] hover:border-[var(--dalet-olive-700)]/65'
+                      }`}
+                    >
+                      {/* Linha 1: Posição e número Strong clicável */}
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-dalet-mono text-[11px] text-[var(--dalet-ink-subtle)]">
+                          #{orderMode === 'original' ? token.originalOrder : token.portugueseOrder}
+                        </span>
+                        {token.strongCode ? (
+                          <button
+                            type="button"
+                            onClick={() => handleOpenStrongCode(token.strongCode, token)}
+                            title={`Abrir ${token.strongCode} no Dicionário Strong`}
+                            className="font-dalet-mono text-xs font-semibold text-[var(--dalet-gold-700)] hover:underline cursor-pointer focus-visible:outline-none focus-visible:underline"
+                          >
+                            {token.strongCode}
+                          </button>
+                        ) : (
+                          <span className="font-dalet-mono text-xs text-[var(--dalet-ink-subtle)]">
+                            Sem Strong
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Linha 2: Palavra original clicável (abre dados linguísticos) */}
                       <button
                         type="button"
-                        onClick={() => handleOpenStrongCode(token.strongCode, token)}
-                        title={`Abrir ${token.strongCode} no Dicionário Strong`}
-                        className="font-dalet-mono text-xs font-semibold text-[var(--dalet-gold-700)] hover:underline cursor-pointer focus-visible:outline-none focus-visible:underline"
+                        onClick={() => {
+                          setSelectedTokenId(token.id);
+                          setPanelFocusTab('linguistic');
+                          setWordSheetOpen(true);
+                        }}
+                        title="Visualizar informações linguísticas"
+                        className="py-1 text-left cursor-pointer focus-visible:outline-none focus-visible:underline"
                       >
-                        {token.strongCode}
+                        <span
+                          dir={testament === 'AT' ? 'rtl' : 'ltr'}
+                          lang={testament === 'AT' ? 'he' : 'el'}
+                          className="block font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)] hover:text-[var(--dalet-olive-700)] transition-colors"
+                        >
+                          {token.originalWord}
+                        </span>
                       </button>
-                    </div>
 
-                    {/* Linha 2: Palavra original clicável (abre dados linguísticos) */}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedTokenId(token.id);
-                        setPanelFocusTab('linguistic');
-                        setWordSheetOpen(true);
-                      }}
-                      title="Visualizar informações linguísticas"
-                      className="py-1 text-left cursor-pointer focus-visible:outline-none focus-visible:underline"
-                    >
-                      <span
-                        dir={testament === 'AT' ? 'rtl' : 'ltr'}
-                        lang={testament === 'AT' ? 'he' : 'el'}
-                        className="block font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)] hover:text-[var(--dalet-olive-700)] transition-colors"
+                      {/* Linha 3: Transliteração, pronúncia e tradução alinhada clicável (abre ficha lexical) */}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedTokenId(token.id);
+                          setPanelFocusTab('lexical');
+                          setWordSheetOpen(true);
+                        }}
+                        className="text-left space-y-1 pt-2 border-t border-[var(--dalet-border)] cursor-pointer focus-visible:outline-none"
                       >
-                        {token.originalWord}
-                      </span>
-                    </button>
-
-                    {/* Linha 3: Transliteração, pronúncia e tradução alinhada clicável (abre ficha lexical) */}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedTokenId(token.id);
-                        setPanelFocusTab('lexical');
-                        setWordSheetOpen(true);
-                      }}
-                      className="text-left space-y-1 pt-2 border-t border-[var(--dalet-border)] cursor-pointer focus-visible:outline-none"
-                    >
-                      <p className="text-xs italic text-[var(--dalet-ink-muted)] truncate">
-                        {token.transliteration}
-                      </p>
-
-                      {showPronunciation && (
-                        <p className="text-[11px] text-[var(--dalet-ink-subtle)] truncate">
-                          {token.pronunciation}
+                        <p className="text-xs italic text-[var(--dalet-ink-muted)] truncate">
+                          {token.transliteration}
                         </p>
-                      )}
 
-                      <p className="text-sm font-semibold text-[var(--dalet-olive-900)]">
-                        {token.portugueseText}
-                      </p>
+                        {showPronunciation && token.pronunciation && (
+                          <p className="text-[11px] text-[var(--dalet-ink-subtle)] truncate">
+                            {token.pronunciation}
+                          </p>
+                        )}
 
-                      {showMorphology && (
-                        <p className="text-[11px] leading-snug text-[var(--dalet-ink-subtle)] pt-0.5">
-                          {token.partOfSpeech}
+                        <p
+                          className={`text-sm font-semibold ${
+                            token.portugueseText
+                              ? 'text-[var(--dalet-olive-900)]'
+                              : 'text-[var(--dalet-ink-subtle)] italic font-normal'
+                          }`}
+                        >
+                          {token.portugueseText || PORTUGUESE_UNAVAILABLE_LABEL}
                         </p>
-                      )}
-                    </button>
-                  </article>
-                );
-              })}
-            </div>
+
+                        {showMorphology && (
+                          <p className="text-[11px] leading-snug text-[var(--dalet-ink-subtle)] pt-0.5">
+                            {token.partOfSpeech}
+                          </p>
+                        )}
+                      </button>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
           </section>
         </div>
 
@@ -361,12 +513,12 @@ export default function BibliaInterlinearModule({
           size="lg"
           subtitle={
             selectedToken
-              ? `${passage.reference} · ${selectedToken.strongCode}`
+              ? `${passage.reference} · ${selectedToken.strongCode || 'Sem Strong'}`
               : undefined
           }
           title={
             selectedToken
-              ? `${selectedToken.originalWord} — ${selectedToken.portugueseText}`
+              ? `${selectedToken.originalWord} — ${selectedToken.portugueseText || PORTUGUESE_UNAVAILABLE_LABEL}`
               : 'Análise de Palavra'
           }
           ariaLabel="Detalhes da palavra no texto interlinear"
