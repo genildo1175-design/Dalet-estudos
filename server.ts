@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import dotenv from 'dotenv';
 import express, {
   type NextFunction,
   type Request,
@@ -14,6 +14,16 @@ import { BIBLICAL_BOOKS } from './src/dalet/data/biblicalBooks.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+// Carrega variáveis locais de desenvolvimento: .env.local tem prioridade
+// sobre .env, e as variáveis já presentes no ambiente (produção / Vercel /
+// Render) nunca são sobrescritas — dotenv não substitui o que já existe.
+// Antes, só 'dotenv/config' era carregado (apenas .env), então rodar com
+// .env.local devolvia 503 "Credenciais do Supabase não configuradas".
+// Arquivo inexistente é ignorado silenciosamente pelo dotenv.
+dotenv.config({ path: path.resolve(__dirname, '.env.local') });
+dotenv.config({ path: path.resolve(__dirname, '.env') });
+
 const PORT = Number(process.env.PORT || 3000);
 const isProduction = process.env.NODE_ENV === 'production';
 

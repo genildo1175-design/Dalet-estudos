@@ -8,9 +8,26 @@ interface AdvancedSearchResultsPreviewProps {
   page: number;
   totalPages: number;
   totalCount: number;
+  /** false = resultados reais do Supabase; true (padrão) = modelo visual. */
+  isSpecimen?: boolean;
   onPageChange: (page: number) => void;
   onInspectContext: (item: AdvancedSearchResultItem) => void;
   onOpenReader: () => void;
+}
+
+/** Janela compacta de páginas: 1 … p-1 p p+1 … N (evita 388 botões). */
+function visiblePages(page: number, totalPages: number): (number | '…')[] {
+  if (totalPages <= 7) {
+    return Array.from({ length: totalPages }, (_, i) => i + 1);
+  }
+  const pages = new Set<number>([1, totalPages, page, page - 1, page + 1]);
+  const sorted = [...pages].filter((p) => p >= 1 && p <= totalPages).sort((a, b) => a - b);
+  const out: (number | '…')[] = [];
+  for (let i = 0; i < sorted.length; i++) {
+    if (i > 0 && sorted[i] > sorted[i - 1] + 1) out.push('…');
+    out.push(sorted[i]);
+  }
+  return out;
 }
 
 /**
@@ -47,20 +64,24 @@ export function AdvancedSearchResultsPreview({
   page,
   totalPages,
   totalCount,
+  isSpecimen = true,
   onPageChange,
   onInspectContext,
   onOpenReader,
 }: AdvancedSearchResultsPreviewProps) {
-  const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+  const pages = visiblePages(page, totalPages);
 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--dalet-ink-muted)]">
         <span>
-          Modelo visual de resultado (sem consulta real ao banco)
+          {isSpecimen
+            ? 'Modelo visual de resultado (sem consulta real ao banco)'
+            : 'Resultados reais · Supabase (ARC)'}
         </span>
         <span className="font-dalet-mono">
-          Página {page} de {totalPages} · {totalCount} itens de modelo
+          Página {page} de {totalPages} · {totalCount}{' '}
+          {isSpecimen ? 'itens de modelo' : 'ocorrências'}
         </span>
       </div>
 
@@ -129,24 +150,30 @@ export function AdvancedSearchResultsPreview({
         </DaletButton>
 
         <div className="inline-flex items-center gap-1 rounded-md bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-1">
-          {pages.map((p) => {
-            const active = p === page;
-            return (
+          {pages.map((p, idx) =>
+            p === '…' ? (
+              <span
+                key={`ellipsis-${idx}`}
+                className="h-8 min-w-[32px] px-2 inline-flex items-center justify-center font-dalet-mono text-xs text-[var(--dalet-ink-subtle)]"
+              >
+                …
+              </span>
+            ) : (
               <button
                 key={p}
                 type="button"
                 onClick={() => onPageChange(p)}
-                aria-current={active ? 'page' : undefined}
+                aria-current={p === page ? 'page' : undefined}
                 className={`h-8 min-w-[32px] px-2 rounded font-dalet-mono text-xs font-medium transition-colors cursor-pointer ${
-                  active
+                  p === page
                     ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
                     : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-ink)]'
                 }`}
               >
                 {p}
               </button>
-            );
-          })}
+            ),
+          )}
         </div>
 
         <DaletButton

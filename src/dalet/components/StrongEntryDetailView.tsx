@@ -102,7 +102,7 @@ export function StrongEntryDetailView({
               <span>
                 {entry.isDemonstrativeSample
                   ? 'Amostra demonstrativa'
-                  : 'Estrutura lexical aguardando fonte'}
+                  : 'Base Strong · Supabase'}
               </span>
             </div>
 
@@ -215,7 +215,9 @@ export function StrongEntryDetailView({
               Ocorrências bíblicas
             </h3>
             <p className="text-xs text-[var(--dalet-ink-muted)]">
-              Lista demonstrativa de passagens com acesso direto ao Leitor Bíblico.
+              {entry.isDemonstrativeSample
+                ? 'Lista demonstrativa de passagens com acesso direto ao Leitor Bíblico.'
+                : 'Passagens onde o verbete ocorre — a contagem por número Strong depende do interlinear completo (Fase 2).'}
             </p>
           </div>
           <span className="font-dalet-mono text-xs text-[var(--dalet-ink-subtle)]">
@@ -252,7 +254,9 @@ export function StrongEntryDetailView({
           </div>
         ) : (
           <div className="px-6 py-8 text-sm text-[var(--dalet-ink-muted)]">
-            A lista completa de ocorrências bíblicas para <strong>{entry.code}</strong> será preenchida após a integração da concordância léxica licenciada.
+            {entry.isDemonstrativeSample
+              ? <>A lista completa de ocorrências bíblicas para <strong>{entry.code}</strong> será preenchida após a integração da concordância léxica licenciada.</>
+              : <>As ocorrências de <strong>{entry.code}</strong> por número Strong ainda não estão disponíveis: dependem do interlinear completo (Fase 2). Use a Concordância para buscar o termo no texto bíblico.</>}
           </div>
         )}
       </section>

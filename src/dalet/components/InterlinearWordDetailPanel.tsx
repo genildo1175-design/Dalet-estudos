@@ -96,13 +96,19 @@ export function InterlinearWordDetailPanel({
         {/* Cabeçalho da palavra */}
         <div className="pb-4 border-b border-[var(--dalet-border)] space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <button
-              type="button"
-              onClick={() => onOpenStrongCode(token.strongCode, token)}
-              className="font-dalet-mono text-xs font-semibold text-[var(--dalet-gold-700)] hover:underline cursor-pointer"
-            >
-              {token.strongCode}
-            </button>
+            {token.strongCode ? (
+              <button
+                type="button"
+                onClick={() => onOpenStrongCode(token.strongCode, token)}
+                className="font-dalet-mono text-xs font-semibold text-[var(--dalet-gold-700)] hover:underline cursor-pointer"
+              >
+                {token.strongCode}
+              </button>
+            ) : (
+              <span className="font-dalet-mono text-xs text-[var(--dalet-ink-subtle)]">
+                Sem Strong
+              </span>
+            )}
             <span className="font-dalet-mono text-[11px] text-[var(--dalet-ink-subtle)]">
               Pos. original {token.originalOrder} · PT {token.portugueseOrder}
             </span>
@@ -117,7 +123,9 @@ export function InterlinearWordDetailPanel({
           </p>
 
           <p className="text-sm font-medium text-[var(--dalet-olive-900)]">
-            Tradução alinhada: &ldquo;{token.portugueseText}&rdquo;
+            {token.portugueseText
+              ? `Tradução alinhada: “${token.portugueseText}”`
+              : 'Tradução por palavra em português ainda não disponível (Fase 2b).'}
           </p>
         </div>
 
@@ -151,16 +159,18 @@ export function InterlinearWordDetailPanel({
               <dd className="text-[var(--dalet-ink)] font-medium">{token.rootWord}</dd>
             </div>
 
-            <div className="pt-1 flex flex-wrap gap-2">
-              <DaletButton
-                variant="primary"
-                size="sm"
-                leadingIcon={<DaletIcon name="book-marked" size={14} />}
-                onClick={() => onOpenStrongCode(token.strongCode, token)}
-              >
-                Abrir {token.strongCode} no Dicionário
-              </DaletButton>
-            </div>
+            {token.strongCode && (
+              <div className="pt-1 flex flex-wrap gap-2">
+                <DaletButton
+                  variant="primary"
+                  size="sm"
+                  leadingIcon={<DaletIcon name="book-marked" size={14} />}
+                  onClick={() => onOpenStrongCode(token.strongCode, token)}
+                >
+                  Abrir {token.strongCode} no Dicionário
+                </DaletButton>
+              </div>
+            )}
           </dl>
         ) : (
           <div className="space-y-4 text-sm">
@@ -187,7 +197,8 @@ export function InterlinearWordDetailPanel({
                 Nota linguística estrutural
               </p>
               <p className="text-[var(--dalet-ink-muted)] leading-relaxed">
-                {token.linguisticNotes}
+                {token.linguisticNotes ||
+                  'Nota linguística não disponível para este token.'}
               </p>
             </div>
 
