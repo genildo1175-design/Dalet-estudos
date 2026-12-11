@@ -7,6 +7,8 @@ import {
 } from '../data/biblicalBooks';
 import type { DaletModuleId } from '../types/navigation';
 import type { ReaderHistoryEntry } from '../services/readerPersistenceService';
+import { parseBibleReference } from '../services/advancedSearchService';
+import type { VerseStrongOccurrence } from '../services/wordStudyService';
 import { DaletButton } from '../ui/DaletButton';
 import { DaletIcon } from '../ui/DaletIcons';
 
@@ -68,6 +70,16 @@ interface VerseStudyPanelProps {
   onClosePanel?: () => void;
   /** Abre o seletor de livros (66 livros → capítulo → versículo). */
   onOpenBookSelector?: () => void;
+  /**
+   * Ocorrências dos Strong deste versículo em toda a Bíblia (contagem de
+   * strong_entries + até 3 referências de amostra por código). Quando
+   * undefined, a seção ainda não carregou; quando lista vazia, o
+   * versículo não tem tokens interlineares com Strong.
+   */
+  verseOccurrences?: VerseStrongOccurrence[];
+  verseOccurrencesLoading?: boolean;
+  /** Abre o estudo da palavra/Strong (sheet de baixo para cima no Leitor). */
+  onOpenStrongStudy?: (code: string) => void;
   tabRequest?: {
     tab: 'contexto' | 'salvos' | 'historico';
     focusNote?: boolean;
@@ -108,6 +120,9 @@ export function VerseStudyPanel({
   onClearSelectedVerse,
   onClosePanel,
   onOpenBookSelector,
+  verseOccurrences,
+  verseOccurrencesLoading = false,
+  onOpenStrongStudy,
   tabRequest,
 }: VerseStudyPanelProps) {
   const [activeTab, setActiveTab] = useState<StudyPanelTab>('contexto');
@@ -437,6 +452,82 @@ export function VerseStudyPanel({
                     );
                   })}
                 </div>
+              </div>
+
+              {/* Ocorrências dos assuntos deste versículo em toda a Bíblia */}
+              <div className="space-y-2 pt-2.5 border-t border-[var(--dalet-border)]">
+                <p className="text-xs font-medium text-[var(--dalet-olive-950)]">
+                  Ocorrências neste versículo — em toda a Bíblia
+                </p>
+                {verseOccurrencesLoading ? (
+                  <p className="text-xs text-[var(--dalet-ink-muted)]">
+                    Consultando os Strong deste versículo…
+                  </p>
+                ) : verseOccurrences === undefined ? (
+                  <p className="text-xs text-[var(--dalet-ink-muted)]">
+                    Toque no número do versículo para ver as ocorrências dos
+                    assuntos deste versículo.
+                  </p>
+                ) : verseOccurrences.length === 0 ? (
+                  <p className="text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
+                    Este versículo não tem palavras com número Strong no
+                    interlinear — por isso não há contagem de ocorrências
+                    para ele. Nenhum assunto foi inventado.
+                  </p>
+                ) : (
+                  <div className="space-y-2">
+                    {verseOccurrences.map((occ) => (
+                      <div
+                        key={occ.code}
+                        className="rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/50 px-3 py-2.5"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => onOpenStrongStudy?.(occ.code)}
+                          className="w-full text-left cursor-pointer"
+                        >
+                          <span className="flex items-baseline justify-between gap-2">
+                            <span className="font-dalet-mono text-xs font-semibold text-[var(--dalet-gold-700)]">
+                              {occ.code}
+                            </span>
+                            <span className="text-[11px] text-[var(--dalet-ink-muted)] shrink-0">
+                              {occ.count.toLocaleString('pt-BR')} ocorrências
+                            </span>
+                          </span>
+                          <span className="block font-serif text-base text-[var(--dalet-olive-950)] mt-0.5 break-words">
+                            {occ.originalWord}
+                            {occ.transliteration ? ` · ${occ.transliteration}` : ''}
+                          </span>
+                          <span className="block text-[11px] text-[var(--dalet-ink-subtle)] mt-0.5">
+                            Toque para ver todas as ocorrências →
+                          </span>
+                        </button>
+                        {occ.samples.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5 mt-2">
+                            {occ.samples.map((sample) => (
+                              <button
+                                key={sample.id}
+                                type="button"
+                                onClick={() => {
+                                  const ref = parseBibleReference(sample.reference);
+                                  if (!ref || ref.chapter === null) return;
+                                  onJumpToReference(
+                                    ref.bookId,
+                                    ref.chapter,
+                                    ref.verse ?? 1,
+                                  );
+                                }}
+                                className="rounded border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-2 py-1 font-dalet-mono text-[11px] text-[var(--dalet-olive-900)] hover:border-[var(--dalet-gold-500)] cursor-pointer"
+                              >
+                                {sample.reference}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               {/* Ferramentas exegéticas e painéis complementares */}
