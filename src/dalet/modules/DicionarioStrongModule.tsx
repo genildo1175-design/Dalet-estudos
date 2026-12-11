@@ -4,9 +4,12 @@ import { StudyContextBanner } from '../components/StudyContextBanner';
 import {
   GREEK_MAX_ID,
   HEBREW_MAX_ID,
+  fetchStrongEntryFromSupabase,
+  isSupabaseConfigured,
   parseStrongCode,
   resolveStrongEntry,
   searchStrongEntries,
+  searchStrongEntriesFromSupabase,
   type StrongLexicalEntry,
   type StrongLexiconArea,
   type StrongOccurrenceItem,
@@ -38,7 +41,7 @@ const SEARCH_MODES: { id: StrongSearchMode; label: string; placeholder: string }
   {
     id: 'portuguese',
     label: 'Significado em português',
-    placeholder: 'Buscar no significado demonstrativo (ex.: palavra, amor, graça)...',
+    placeholder: 'Buscar no significado (tradução PT em revisão — poucos resultados por enquanto)...',
   },
 ];
 
@@ -79,15 +82,108 @@ export default function DicionarioStrongModule({
     }
   }, [selectedTool]);
 
-  const selectedEntry = useMemo(
-    () => (selectedCode ? resolveStrongEntry(selectedCode) : null),
-    [selectedCode],
-  );
+  // Fonte primária: base Strong real no Supabase (14.197 verbetes) via
+  // RPC. Os 8 verbetes demo (síncronos, abaixo) são FALLBACK APENAS:
+  // usados quando o Supabase não está configurado ou a RPC falha.
+  // Ver AJUSTE-BASE-NOVA.md.
+  const [remoteEntries, setRemoteEntries] = useState<StrongLexicalEntry[] | null>(null);
+  const [remoteDirectEntry, setRemoteDirectEntry] = useState<StrongLexicalEntry | null>(null);
+  const [remoteSelectedEntry, setRemoteSelectedEntry] = useState<StrongLexicalEntry | null>(null);
+  const [remoteSelectedMissing, setRemoteSelectedMissing] = useState(false);
+  const [isLoadingRemote, setIsLoadingRemote] = useState(false);
+  const [dataSource, setDataSource] = useState<'supabase' | 'demo'>('demo');
+  const [remoteNotice, setRemoteNotice] = useState<string | null>(null);
 
-  const { entries, directParsedEntry } = useMemo(
+  const demoResult = useMemo(
     () => searchStrongEntries(activeArea, searchQuery, searchMode),
     [activeArea, searchQuery, searchMode],
   );
+
+  useEffect(() => {
+    if (!isSupabaseConfigured()) {
+      setRemoteEntries(null);
+      setRemoteDirectEntry(null);
+      setDataSource('demo');
+      setRemoteNotice(null);
+      return;
+    }
+    let cancelled = false;
+    setIsLoadingRemote(true);
+    searchStrongEntriesFromSupabase(activeArea, searchQuery, searchMode)
+      .then(({ entries, totalCount }) => {
+        if (cancelled) return;
+        setRemoteEntries(entries);
+        setDataSource('supabase');
+        setRemoteNotice(
+          `${totalCount.toLocaleString('pt-BR')} ${totalCount === 1 ? 'verbete' : 'verbetes'} na base Strong.`,
+        );
+        // Código digitado que não veio na página: busca direta na base.
+        const parsed = parseStrongCode(searchQuery, activeArea);
+        if (parsed && !entries.some((e) => e.code === parsed.code)) {
+          fetchStrongEntryFromSupabase(parsed.code)
+            .then((entry) => {
+              if (!cancelled && entry) setRemoteDirectEntry(entry);
+            })
+            .catch(() => {
+              // Sem entrada direta: o fallback demo cobre abaixo.
+            });
+        } else {
+          setRemoteDirectEntry(null);
+        }
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setRemoteEntries(null);
+        setRemoteDirectEntry(null);
+        setDataSource('demo');
+        setRemoteNotice(
+          'A base Strong não respondeu; exibindo as amostras demonstrativas como fallback.',
+        );
+      })
+      .finally(() => {
+        if (!cancelled) setIsLoadingRemote(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeArea, searchQuery, searchMode]);
+
+  useEffect(() => {
+    if (!selectedCode) {
+      setRemoteSelectedEntry(null);
+      setRemoteSelectedMissing(false);
+      return;
+    }
+    if (!isSupabaseConfigured()) {
+      setRemoteSelectedEntry(null);
+      setRemoteSelectedMissing(false);
+      return;
+    }
+    let cancelled = false;
+    fetchStrongEntryFromSupabase(selectedCode)
+      .then((entry) => {
+        if (cancelled) return;
+        setRemoteSelectedEntry(entry);
+        // RPC respondeu sem o verbete: número válido, mas nunca
+        // atribuído por Strong (ex.: G2717) — não cair no demo.
+        setRemoteSelectedMissing(entry === null);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setRemoteSelectedEntry(null);
+        setRemoteSelectedMissing(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedCode]);
+
+  const usingSupabase = dataSource === 'supabase';
+  const entries = remoteEntries ?? demoResult.entries;
+  const directParsedEntry = remoteDirectEntry ?? demoResult.directParsedEntry;
+  const selectedEntry = remoteSelectedMissing
+    ? null
+    : (remoteSelectedEntry ?? (selectedCode ? resolveStrongEntry(selectedCode) : null));
 
   const activeModeMeta =
     SEARCH_MODES.find((m) => m.id === searchMode) ?? SEARCH_MODES[0];
@@ -179,7 +275,10 @@ export default function DicionarioStrongModule({
             </h2>
 
             <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--dalet-ink-muted)]">
-              Pesquise por código Strong, palavra original ou significado em português. Entradas exibem amostras demonstrativas identificadas até a integração com dicionários licenciados.
+              Pesquise por código Strong, palavra original ou significado em português.{' '}
+              {usingSupabase
+                ? 'Base Strong completa conectada (14.197 verbetes, hebraico e grego). As definições são as originais em inglês de Strong; a tradução para o português ainda está em revisão.'
+                : 'Entradas exibem amostras demonstrativas identificadas até a integração com a base Strong.'}
             </p>
           </div>
 
@@ -261,6 +360,24 @@ export default function DicionarioStrongModule({
         </form>
       </header>
 
+      {isLoadingRemote && (
+        <p className="text-xs text-[var(--dalet-ink-muted)]" role="status">
+          Consultando a base Strong…
+        </p>
+      )}
+
+      {remoteSelectedMissing && selectedCode && (
+        <section className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-5">
+          <p className="text-sm text-[var(--dalet-ink-muted)]">
+            <span className="font-dalet-mono font-semibold text-[var(--dalet-gold-700)]">
+              {selectedCode}
+            </span>{' '}
+            é um código válido, mas não existe na base Strong — esse número
+            nunca foi atribuído por Strong (ex.: G2717 e G3203–G3302).
+          </p>
+        </section>
+      )}
+
       {/* Acesso direto a qualquer código válido dentro da faixa H0001–H8674 / G0001–G5624 */}
       {directParsedEntry && !entries.some((e) => e.code === directParsedEntry.code) && (
         <section className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-gold-300)] p-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -269,7 +386,9 @@ export default function DicionarioStrongModule({
               Identificador válido encontrado: {directParsedEntry.code}
             </p>
             <p className="text-sm text-[var(--dalet-ink-muted)]">
-              Abra a página individual estrutural para {directParsedEntry.code} (aguardando dicionário licenciado, sem definição inventada).
+              {usingSupabase
+                ? `Abrir a ficha completa de ${directParsedEntry.code} na base Strong.`
+                : `Abra a página individual estrutural para ${directParsedEntry.code} (aguardando dicionário licenciado, sem definição inventada).`}
             </p>
           </div>
           <DaletButton
@@ -296,12 +415,14 @@ export default function DicionarioStrongModule({
               id="strong-entries-heading"
               className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]"
             >
-              Entradas lexicais demonstrativas
+              {usingSupabase ? 'Entradas lexicais' : 'Entradas lexicais demonstrativas'}
             </h3>
           </div>
 
           <span className="font-dalet-mono text-xs text-[var(--dalet-ink-subtle)]">
-            {entries.length} {entries.length === 1 ? 'entrada' : 'entradas'} na amostra
+            {entries.length} {entries.length === 1 ? 'entrada' : 'entradas'}{' '}
+            {usingSupabase ? 'na base' : 'na amostra'}
+            {remoteNotice ? ` · ${remoteNotice}` : ''}
           </span>
         </div>
 
@@ -349,7 +470,8 @@ export default function DicionarioStrongModule({
                   <div className="pt-3 border-t border-[var(--dalet-border)] flex items-center justify-between gap-3">
                     <span className="font-dalet-mono text-xs text-[var(--dalet-ink-subtle)]">
                       {entry.occurrences.length}{' '}
-                      {entry.occurrences.length === 1 ? 'ocorrência' : 'ocorrências'} demo
+                      {entry.occurrences.length === 1 ? 'ocorrência' : 'ocorrências'}
+                      {entry.isDemonstrativeSample ? ' demo' : ''}
                     </span>
 
                     <DaletButton

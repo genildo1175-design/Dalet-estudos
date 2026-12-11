@@ -132,6 +132,17 @@ export default function PesquisaAvancadaModule({
     setFilters(entry.filters);
   };
 
+  const handleRealPageChange = async (page: number) => {
+    if (!lastResponse || lastResponse.status !== 'ready') return;
+    const response = await executeAdvancedSearch({
+      ...lastResponse.payload,
+      page,
+    });
+    setLastResponse(response);
+  };
+
+  const showingRealResults = lastResponse?.status === 'ready';
+
   const handleInspectResultContext = (item: AdvancedSearchResultItem) => {
     setInspectedItem(item);
     onSelectTool({
@@ -177,7 +188,7 @@ export default function PesquisaAvancadaModule({
             </h2>
 
             <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--dalet-ink-muted)]">
-              Combine dez modos de pesquisa e filtros estruturais. Enquanto nenhuma base Supabase estiver conectada, o sistema não simula consultas reais.
+              Combine dez modos de pesquisa e filtros estruturais. Com o Supabase conectado, os resultados vêm da base bíblica real; sem base para um modo (tema e referências cruzadas), o sistema informa e não simula resultados.
             </p>
           </div>
         </div>
@@ -416,7 +427,11 @@ export default function PesquisaAvancadaModule({
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-semibold text-[var(--dalet-gold-700)]">
-              Adaptador Supabase · Consulta real não executada
+              {lastResponse.status === 'ready'
+                ? 'Consulta real · Supabase'
+                : lastResponse.status === 'error'
+                  ? 'Consulta com erro · Supabase'
+                  : 'Adaptador Supabase · Consulta real não executada'}
             </span>
             <span className="font-dalet-mono text-xs text-[var(--dalet-ink-subtle)]">
               Modo: {activeTool.label}
@@ -442,10 +457,12 @@ export default function PesquisaAvancadaModule({
                 id="results-section-heading"
                 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]"
               >
-                Estrutura dos resultados
+                {showingRealResults ? 'Resultados' : 'Estrutura dos resultados'}
               </h3>
               <p className="text-xs text-[var(--dalet-ink-muted)]">
-                Cartões com referência bíblica, texto, destaque da palavra, acesso ao contexto e paginação.
+                {showingRealResults
+                  ? 'Cartões com referência bíblica, texto real do Supabase, destaque da palavra, acesso ao contexto e paginação.'
+                  : 'Cartões com referência bíblica, texto, destaque da palavra, acesso ao contexto e paginação.'}
               </p>
             </div>
 
@@ -458,7 +475,18 @@ export default function PesquisaAvancadaModule({
             </DaletButton>
           </div>
 
-          {showLayoutSpecimen ? (
+          {showingRealResults && lastResponse ? (
+            <AdvancedSearchResultsPreview
+              items={lastResponse.items}
+              page={lastResponse.payload.page}
+              totalPages={lastResponse.totalPages}
+              totalCount={lastResponse.totalCount}
+              isSpecimen={false}
+              onPageChange={handleRealPageChange}
+              onInspectContext={handleInspectResultContext}
+              onOpenReader={() => onNavigateModule('leitura-biblica')}
+            />
+          ) : showLayoutSpecimen ? (
             <AdvancedSearchResultsPreview
               items={specimenData.items}
               page={specimenPage}
