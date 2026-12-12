@@ -1,356 +1,229 @@
-import { useMemo, useState, type CSSProperties, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
-  ArrowRight,
-  BookOpen,
-  BookText,
-  Compass,
-  FileText,
-  HelpCircle,
-  History,
-  Languages,
-  Layers,
-  Library,
-  PlayCircle,
-  Search,
-  Sparkles,
-  Star,
+  ArrowRight, BookMarked, BookOpen, Compass, Flame, Headphones, HelpCircle,
+  History, Languages, Layers, NotebookPen, Search, Sparkles, Star,
 } from 'lucide-react';
-import { DALET_HOME_INSTRUMENTS } from '../data/structuralCatalog';
+import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
+import { loadStudyNotes } from '../notes/studyNotesStore';
+import { getBiblicalTextService } from '../services/biblicalTextService';
+import { fetchFeaturedDiscoverWords, type DiscoverWord } from '../services/discoverService';
 import { useDaletHomeTheme } from '../services/homeTheme';
+import {
+  loadReaderFavorites, loadReaderHighlights, loadReaderHistory, loadReaderPosition,
+} from '../services/readerPersistenceService';
 import type { DaletModuleId, DaletModuleProps } from '../types/navigation';
 import './inicio-home.css';
 
-const IMG_EDITORIAL_BANNER = '/src/assets/images/home_editorial_banner_1796657051635.jpg';
-const IMG_PRAYER_REFLECTION = '/src/assets/images/home_prayer_reflection_1796657051512.jpg';
-const IMG_WORD_TODAY = '/src/assets/images/home_word_today_1796657052308.jpg';
-const IMG_DISCOVER_HISTORY = '/src/assets/images/home_discover_history_1796657052900.jpg';
-const IMG_TUTORIAL_LANGUAGES = '/src/assets/images/home_tutorial_languages_1796657052552.jpg';
-const IMG_DISCOVER_STUDY = '/src/assets/images/home_discover_study_1796657053411.jpg';
+/**
+ * Tela inicial do Dalet Estudos — colorida, com imagens e seções que o
+ * scroll revela, no espírito pedido por Genildo a partir dos prints do
+ * Strong, mas só com dados reais do Dalet:
+ * - busca abre o Descobrir com o termo;
+ * - "Continue lendo" usa a posição real salva no aparelho;
+ * - Palavra de hoje é um versículo real (ARC, Supabase), escolhido de
+ *   forma determinística pelo dia do ano;
+ * - cartões do original vêm da vitrine real do Descobrir (Strong PT);
+ * - quiz é gerado das palavras reais da vitrine;
+ * - "Sua semana" usa o histórico real de leitura do aparelho;
+ * - marcações/notas são as reais do aparelho.
+ * O que ainda não existe (comunidade, cursos, harpa) aparece como
+ * "em preparação", sem fingir conteúdo nem contagens.
+ * Imagens: arte clássica em domínio público via Wikimedia Commons,
+ * com crédito visível; se a imagem não carregar, o gradiente sustenta
+ * o cartão.
+ */
 
-type TodayFilterId = 'tudo' | 'palavra' | 'jornada' | 'artigos';
+const WIKI = (file: string, width = 1000) =>
+  `https://commons.wikimedia.org/wiki/Special:FilePath/${file}?width=${width}`;
 
-interface TodayItem {
-  id: string;
-  filter: Exclude<TodayFilterId, 'tudo'>;
-  kicker: string;
-  title: string;
-  subtitle: string;
-  meta: string;
-  moduleId: DaletModuleId;
-}
+const ART = {
+  criacao: {
+    src: WIKI('Creation_of_Adam.jpg', 1400),
+    credit: 'Michelangelo, A Criação de Adão · domínio público',
+  },
+  prodigo: {
+    src: WIKI('Rembrandt_-_The_Return_of_the_Prodigal_Son_-_WGA19133.jpg', 900),
+    credit: 'Rembrandt, O Filho Pródigo · domínio público',
+  },
+  sinai: {
+    src: WIKI('038.The_Giving_of_the_Law_on_Mount_Sinai.jpg', 900),
+    credit: 'Gustave Doré, A Lei no Sinai (1866) · domínio público',
+  },
+  mateus: {
+    src: WIKI('The_Calling_of_Saint_Matthew-Caravaggo_(1599-1600).jpg', 900),
+    credit: 'Caravaggio, A Vocação de Mateus · domínio público',
+  },
+  tempestade: {
+    src: WIKI('Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg', 900),
+    credit: 'Rembrandt, Cristo na Tempestade · domínio público',
+  },
+  davi: {
+    src: WIKI('David_with_the_Head_of_Goliath-Caravaggio_(1610).jpg', 900),
+    credit: 'Caravaggio, Davi e Golias · domínio público',
+  },
+  sermao: {
+    src: WIKI('Bloch-SermonOnTheMount.jpg', 900),
+    credit: 'Carl Bloch, O Sermão do Monte · domínio público',
+  },
+};
 
-const TODAY_ITEMS: TodayItem[] = [
-  {
-    id: 'today-word',
-    filter: 'palavra',
-    kicker: 'Leitura Bíblica',
-    title: 'Meditação no texto sagrado',
-    subtitle: 'Retome o capítulo em andamento com texto limpo e notas contextuais.',
-    meta: '5 min · Leitor Bíblico',
-    moduleId: 'leitura-biblica',
-  },
-  {
-    id: 'today-journey',
-    filter: 'jornada',
-    kicker: 'Jornada Exegética',
-    title: 'Roteiro de observação e contexto',
-    subtitle: 'Investigue contexto histórico, termos originais e estrutura da perícope.',
-    meta: '10 min · Lab. de Exegese',
-    moduleId: 'laboratorio-exegese',
-  },
-  {
-    id: 'today-article',
-    filter: 'artigos',
-    kicker: 'Biblioteca de Comentários',
-    title: 'Leituras comparadas e obras clássicas',
-    subtitle: 'Consulte comentários históricos e exegéticos por passagem bíblica.',
-    meta: '7 min · Comentários',
-    moduleId: 'biblioteca-comentarios',
-  },
-  {
-    id: 'today-herm',
-    filter: 'jornada',
-    kicker: 'Hermenêutica',
-    title: 'Gêneros literários e linguagem figurada',
-    subtitle: 'Distinga evidência textual, inferência e leitura teológica.',
-    meta: '8 min · Hermenêutica',
-    moduleId: 'laboratorio-hermeneutica',
-  },
+/** Referências da Palavra de hoje (texto real buscado no Supabase). */
+const DAILY_VERSES: Array<{ bookId: string; chapter: number; verse: number }> = [
+  { bookId: 'sal', chapter: 119, verse: 105 },
+  { bookId: 'isa', chapter: 40, verse: 31 },
+  { bookId: 'pro', chapter: 3, verse: 5 },
+  { bookId: 'jos', chapter: 1, verse: 9 },
+  { bookId: 'sal', chapter: 23, verse: 1 },
+  { bookId: 'rom', chapter: 8, verse: 28 },
+  { bookId: 'fil', chapter: 4, verse: 13 },
+  { bookId: 'lam', chapter: 3, verse: 23 },
+  { bookId: 'sal', chapter: 46, verse: 1 },
+  { bookId: 'isa', chapter: 41, verse: 10 },
+  { bookId: 'joa', chapter: 1, verse: 1 },
+  { bookId: 'gen', chapter: 1, verse: 1 },
+  { bookId: 'sal', chapter: 19, verse: 1 },
+  { bookId: 'heb', chapter: 11, verse: 1 },
 ];
 
-interface QuickAccessCard {
-  id: string;
-  label: string;
-  subtitle: string;
-  moduleId: DaletModuleId;
-  accent: 'teal' | 'blue' | 'gold' | 'neutral';
-  icon: typeof BookOpen;
+function dayOfYear(date: Date): number {
+  const start = new Date(date.getFullYear(), 0, 0);
+  return Math.floor((date.getTime() - start.getTime()) / 86400000);
 }
 
-const QUICK_ACCESS_ITEMS: QuickAccessCard[] = [
-  {
-    id: 'qa-biblia',
-    label: 'Bíblia',
-    subtitle: 'Leitura contínua',
-    moduleId: 'leitura-biblica',
-    accent: 'teal',
-    icon: BookOpen,
-  },
-  {
-    id: 'qa-livros',
-    label: 'Livros',
-    subtitle: '66 livros canônicos',
-    moduleId: 'biblioteca-biblica',
-    accent: 'blue',
-    icon: Library,
-  },
-  {
-    id: 'qa-artigos',
-    label: 'Artigos',
-    subtitle: 'Comentários e obras',
-    moduleId: 'biblioteca-comentarios',
-    accent: 'neutral',
-    icon: FileText,
-  },
-  {
-    id: 'qa-estudos',
-    label: 'Estudos',
-    subtitle: 'Lab. de Exegese',
-    moduleId: 'laboratorio-exegese',
-    accent: 'gold',
-    icon: Compass,
-  },
-  {
-    id: 'qa-hebraico',
-    label: 'Hebraico',
-    subtitle: 'Léxico e raízes AT',
-    moduleId: 'lexico-hebraico',
-    accent: 'neutral',
-    icon: Languages,
-  },
-  {
-    id: 'qa-grego',
-    label: 'Grego',
-    subtitle: 'Léxico koiné NT',
-    moduleId: 'lexico-grego',
-    accent: 'neutral',
-    icon: BookText,
-  },
-  {
-    id: 'qa-strong',
-    label: 'Dicionário Strong',
-    subtitle: 'Verbetes H e G',
-    moduleId: 'dicionario-strong',
-    accent: 'blue',
-    icon: Sparkles,
-  },
-  {
-    id: 'qa-interlinear',
-    label: 'Bíblia Interlinear',
-    subtitle: 'Original alinhado',
-    moduleId: 'biblia-interlinear',
-    accent: 'teal',
-    icon: Layers,
-  },
+function greeting(date: Date): string {
+  const h = date.getHours();
+  if (h < 6) return 'Boa madrugada';
+  if (h < 12) return 'Bom dia';
+  if (h < 18) return 'Boa tarde';
+  return 'Boa noite';
+}
+
+const SHORTCUTS: Array<{
+  label: string; subtitle: string; moduleId: DaletModuleId;
+  icon: typeof BookOpen; bg: string; ink: string;
+}> = [
+  { label: 'Bíblia', subtitle: 'Leitor com áudio', moduleId: 'leitura-biblica', icon: BookOpen, bg: '#1A524F', ink: '#fff' },
+  { label: 'Interlinear', subtitle: 'Original alinhado', moduleId: 'biblia-interlinear', icon: Layers, bg: '#6B4C9A', ink: '#fff' },
+  { label: 'Strong', subtitle: 'Dicionário em PT', moduleId: 'dicionario-strong', icon: BookMarked, bg: '#9B4436', ink: '#fff' },
+  { label: 'Descobrir', subtitle: 'Buscar e explorar', moduleId: 'descobrir', icon: Compass, bg: '#224B79', ink: '#fff' },
+  { label: 'Pesquisa', subtitle: 'Busca avançada', moduleId: 'pesquisa-avancada', icon: Search, bg: '#C69B3A', ink: '#141A16' },
+  { label: 'Caderno', subtitle: 'Suas anotações', moduleId: 'notas-estudo', icon: NotebookPen, bg: '#3E6B35', ink: '#fff' },
+  { label: 'Ouvir', subtitle: 'Áudio do capítulo', moduleId: 'leitura-biblica', icon: Headphones, bg: '#7A2E4D', ink: '#fff' },
+  { label: 'Morfologia', subtitle: 'Forma das palavras', moduleId: 'analise-morfologica', icon: Languages, bg: '#0F5E6B', ink: '#fff' },
 ];
 
-interface QuizQuestion {
-  id: string;
-  question: string;
-  reference: string;
-  options: string[];
-  correctIndex: number;
-  explanation: string;
-}
-
-const QUIZ_QUESTIONS: QuizQuestion[] = [
-  {
-    id: 'quiz-1',
-    question:
-      'Qual termo hebraico de Gênesis 1:1 corresponde ao código Strong H1254 para a ação criadora exclusiva de Deus?',
-    reference: 'Gênesis 1:1',
-    options: ['בָּרָא (Bara)', 'עָשָׂה (Asah)', 'יָצַר (Yatsar)', 'דָּבָר (Davar)'],
-    correctIndex: 0,
-    explanation:
-      'O verbo בָּרָא (bara, H1254) é usado no Antigo Testamento tendo exclusivamente Deus como sujeito da ação criadora.',
-  },
-  {
-    id: 'quiz-2',
-    question:
-      'Qual inscrição arqueológica do século I d.C. permite datar o ministério de Paulo em Corinto (Atos 18:12)?',
-    reference: 'Atos 18:12',
-    options: [
-      'Estela de Tel Dã',
-      'Inscrição de Gálio em Delfos',
-      'Cilindro de Ciro',
-      'Prisma de Senaqueribe',
-    ],
-    correctIndex: 1,
-    explanation:
-      'A carta imperial de Cláudio encontrada em Delfos menciona Lúcio Júnio Gálio como procônsul da Acaia em 51–52 d.C.',
-  },
-  {
-    id: 'quiz-3',
-    question:
-      'Na abertura do Evangelho de João (1:1), qual vocábulo grego traduzido por "Verbo" ou "Palavra" aparece no texto original?',
-    reference: 'João 1:1',
-    options: ['Ῥῆμα (Rhema)', 'Γραφή (Graphe)', 'Λόγος (Logos)', 'Νόμος (Nomos)'],
-    correctIndex: 2,
-    explanation:
-      'João 1:1 inicia com "Ἐν ἀρχῇ ἦν ὁ λόγος" (No princípio era o Logos), conceito-chave do prólogo joanino.',
-  },
-];
-
-interface TutorialCardItem {
-  id: string;
-  title: string;
-  duration: string;
-  moduleId: DaletModuleId;
-  imageUrl?: string;
-}
-
-const TUTORIAL_ITEMS: TutorialCardItem[] = [
-  {
-    id: 'tut-strong',
-    title: 'Consultar verbetes hebraicos e gregos no Strong',
-    duration: '3 min',
-    moduleId: 'dicionario-strong',
-    imageUrl: IMG_TUTORIAL_LANGUAGES,
-  },
-  {
-    id: 'tut-interlinear',
-    title: 'Ler o texto original na Bíblia Interlinear',
-    duration: '4 min',
-    moduleId: 'biblia-interlinear',
-  },
-  {
-    id: 'tut-exegese',
-    title: 'Estruturar uma perícope no Lab. de Exegese',
-    duration: '6 min',
-    moduleId: 'laboratorio-exegese',
-  },
-  {
-    id: 'tut-comparador',
-    title: 'Comparar traduções e diferenças vocabulares',
-    duration: '4 min',
-    moduleId: 'comparador-traducoes',
-  },
-  {
-    id: 'tut-atlas',
-    title: 'Explorar rotas, cidades e achados no Atlas',
-    duration: '5 min',
-    moduleId: 'atlas-biblico',
-  },
-];
-
-interface DiscoverItem {
-  id: string;
-  category: string;
-  title: string;
-  summary: string;
-  readTime: string;
-  moduleId: DaletModuleId;
-  imageUrl: string;
-}
-
-const DISCOVER_ITEMS: DiscoverItem[] = [
-  {
-    id: 'disc-articles',
-    category: 'Artigos bíblicos',
-    title: 'Tradição exegética e comentários clássicos',
-    summary: 'Consulte obras de referência e análises históricas organizadas por livro e versículo.',
-    readTime: '6 min de leitura',
-    moduleId: 'biblioteca-comentarios',
-    imageUrl: IMG_DISCOVER_STUDY,
-  },
-  {
-    id: 'disc-archaeology',
-    category: 'História e arqueologia',
-    title: 'Inscrições, manuscritos e testemunhos materiais',
-    summary: 'Compare evidência arqueológica, hipóteses acadêmicas e contexto bíblico.',
-    readTime: '7 min de leitura',
-    moduleId: 'arqueologia-biblica',
-    imageUrl: IMG_DISCOVER_HISTORY,
-  },
-  {
-    id: 'disc-thoughts',
-    category: 'Pensamentos bíblicos',
-    title: 'Gêneros literários, metáforas e tipologia',
-    summary: 'Princípios de hermenêutica para interpretar poesia, profecia e narrativas com equilíbrio.',
-    readTime: '5 min de leitura',
-    moduleId: 'laboratorio-hermeneutica',
-    imageUrl: IMG_WORD_TODAY,
-  },
-  {
-    id: 'disc-characters',
-    category: 'Personagens bíblicos',
-    title: 'Perfis biográficos, linhagens e história',
-    summary: 'Investigue personagens do Antigo e Novo Testamento, famílias e contexto histórico.',
-    readTime: '5 min de leitura',
-    moduleId: 'enciclopedia-personagens',
-    imageUrl: IMG_PRAYER_REFLECTION,
-  },
+const ART_CARDS: Array<{
+  kicker: string; title: string; reference: string;
+  art: typeof ART.criacao; gradient: string;
+}> = [
+  { kicker: 'GÊNESIS', title: 'No princípio, Deus', reference: 'Gênesis 1:1', art: ART.criacao, gradient: 'linear-gradient(135deg,#3B2A5D,#7A2E4D)' },
+  { kicker: 'PARÁBOLA', title: 'O pai que corre ao encontro', reference: 'Lucas 15:20', art: ART.prodigo, gradient: 'linear-gradient(135deg,#5D3A1A,#9B4436)' },
+  { kicker: 'ÊXODO', title: 'A Lei dada no Sinai', reference: 'Êxodo 20:1', art: ART.sinai, gradient: 'linear-gradient(135deg,#1A3A4F,#224B79)' },
+  { kicker: 'EVANGELHO', title: 'Segue-me', reference: 'Mateus 9:9', art: ART.mateus, gradient: 'linear-gradient(135deg,#2A2A2A,#5D4A1A)' },
+  { kicker: 'FÉ NA TEMPESTADE', title: 'Quem é este?', reference: 'Marcos 4:41', art: ART.tempestade, gradient: 'linear-gradient(135deg,#0F3B4C,#1A524F)' },
+  { kicker: 'HISTÓRIA', title: 'Davi diante de Golias', reference: '1 Samuel 17:45', art: ART.davi, gradient: 'linear-gradient(135deg,#4A1F1F,#7A2E2E)' },
+  { kicker: 'SERMÃO DO MONTE', title: 'Bem-aventurados', reference: 'Mateus 5:3', art: ART.sermao, gradient: 'linear-gradient(135deg,#3E6B35,#1A524F)' },
 ];
 
 export default function InicioModule({
   onNavigateModule,
   onSelectTool,
   favoriteInstrumentIds,
-  onToggleFavoriteInstrument,
   recentStudies,
   readingContinuity,
 }: DaletModuleProps) {
   const [homeTheme] = useDaletHomeTheme();
   const [searchQuery, setSearchQuery] = useState('');
-  const [todayFilter, setTodayFilter] = useState<TodayFilterId>('tudo');
-  const [quizIndex, setQuizIndex] = useState(0);
-  const [selectedQuizOption, setSelectedQuizOption] = useState<number | null>(null);
+  const [words, setWords] = useState<DiscoverWord[]>([]);
+  const [wordsError, setWordsError] = useState(false);
+  const [dailyText, setDailyText] = useState<string | null>(null);
+  const [quizRound, setQuizRound] = useState(0);
+  const [quizPicked, setQuizPicked] = useState<number | null>(null);
 
-  // Mantém o mecanismo de pesquisa existente sobre os instrumentos de estudo
-  const filteredInstruments = useMemo(() => {
-    const normalized = searchQuery.trim().toLowerCase();
-    if (!normalized) return [];
+  const now = useMemo(() => new Date(), []);
+  const daily = DAILY_VERSES[dayOfYear(now) % DAILY_VERSES.length];
+  const dailyBook = BIBLICAL_BOOKS.find((b) => b.id === daily.bookId);
+  const dailyReference = `${dailyBook?.name ?? ''} ${daily.chapter}:${daily.verse}`;
 
-    return DALET_HOME_INSTRUMENTS.filter((item) => {
-      return (
-        item.title.toLowerCase().includes(normalized) ||
-        item.discipline.toLowerCase().includes(normalized) ||
-        item.description.toLowerCase().includes(normalized) ||
-        item.code.toLowerCase().includes(normalized) ||
-        item.keywords.some((kw) => kw.toLowerCase().includes(normalized))
-      );
-    });
-  }, [searchQuery]);
+  const position = useMemo(() => loadReaderPosition(), []);
+  const positionBook = BIBLICAL_BOOKS.find((b) => b.id === position.bookId);
+  const continueLabel = positionBook
+    ? `${positionBook.name} ${position.chapter}`
+    : readingContinuity.bookAndChapter;
 
-  const favoriteInstruments = useMemo(
-    () =>
-      DALET_HOME_INSTRUMENTS.filter((item) => favoriteInstrumentIds.includes(item.id)),
-    [favoriteInstrumentIds],
-  );
+  const highlights = useMemo(() => loadReaderHighlights(), []);
+  const favorites = useMemo(() => loadReaderFavorites(), []);
+  const notes = useMemo(() => loadStudyNotes(), []);
+  const history = useMemo(() => loadReaderHistory(), []);
 
-  const visibleTodayItems = useMemo(() => {
-    if (todayFilter === 'tudo') return TODAY_ITEMS;
-    return TODAY_ITEMS.filter((item) => item.filter === todayFilter);
-  }, [todayFilter]);
+  const week = useMemo(() => {
+    const days: Array<{ label: string; active: boolean; today: boolean }> = [];
+    const labels = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+    const readDays = new Set(
+      history.map((h) => new Date(h.visitedAt).toDateString()),
+    );
+    const sunday = new Date(now);
+    sunday.setDate(now.getDate() - now.getDay());
+    for (let i = 0; i < 7; i += 1) {
+      const d = new Date(sunday);
+      d.setDate(sunday.getDate() + i);
+      days.push({
+        label: labels[i],
+        active: readDays.has(d.toDateString()),
+        today: d.toDateString() === now.toDateString(),
+      });
+    }
+    return days;
+  }, [history, now]);
+  const weekActiveCount = week.filter((d) => d.active).length;
 
-  const currentQuiz = QUIZ_QUESTIONS[quizIndex];
+  useEffect(() => {
+    let alive = true;
+    fetchFeaturedDiscoverWords()
+      .then((w) => { if (alive) setWords(w); })
+      .catch(() => { if (alive) setWordsError(true); });
+    getBiblicalTextService()
+      .getVerse(daily.bookId, daily.chapter, daily.verse, 'ARC')
+      .then((v) => { if (alive && v) setDailyText(v.text); })
+      .catch(() => undefined);
+    return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  const openDiscoverSearch = (rawQuery: string) => {
-    const term = rawQuery.trim();
+  const openDiscoverSearch = (raw: string) => {
+    const term = raw.trim();
     onNavigateModule('descobrir');
     if (term) {
       onSelectTool({
-        id: `inicio-descobrir-${Date.now()}`,
-        code: term,
-        title: `Buscar “${term}”`,
-        category: 'Descobrir',
+        id: `inicio-descobrir-${Date.now()}`, code: term,
+        title: `Buscar “${term}”`, category: 'Descobrir',
         summary: 'Busca na Bíblia e no acervo a partir da página inicial.',
-        availabilityLabel: 'Descobrir',
-        iconName: 'search',
-        targetModuleId: 'descobrir',
-        contextNotes: [`Termo buscado: ${term}`],
+        availabilityLabel: 'Descobrir', iconName: 'search',
+        targetModuleId: 'descobrir', contextNotes: [`Termo buscado: ${term}`],
       });
     }
+  };
+
+  const openVerse = (reference: string) => {
+    onNavigateModule('leitura-biblica');
+    onSelectTool({
+      id: `inicio-verse-${Date.now()}`, code: reference, title: reference,
+      category: 'Página inicial', summary: `Passagem ${reference} aberta a partir da página inicial.`,
+      availabilityLabel: 'ARC', iconName: 'book', targetModuleId: 'leitura-biblica',
+      contextNotes: [`Referência: ${reference}`],
+    });
+  };
+
+  const openWord = (word: DiscoverWord) => {
+    onNavigateModule('dicionario-strong');
+    onSelectTool({
+      id: `inicio-strong-${word.code}-${Date.now()}`, code: word.code,
+      title: `${word.code} · ${word.originalWord}`, category: 'No original',
+      summary: `Verbete ${word.code} (${word.transliteration}) aberto a partir da página inicial.`,
+      availabilityLabel: 'Base Strong · Supabase', iconName: 'book-marked',
+      targetModuleId: 'dicionario-strong',
+      contextNotes: [`Código Strong: ${word.code}`, `Palavra original: ${word.originalWord}`],
+    });
   };
 
   const handleSearchSubmit = (event: FormEvent) => {
@@ -358,706 +231,309 @@ export default function InicioModule({
     openDiscoverSearch(searchQuery);
   };
 
-  const handleNextQuiz = () => {
-    setSelectedQuizOption(null);
-    setQuizIndex((prev) => (prev + 1) % QUIZ_QUESTIONS.length);
-  };
+  // Quiz gerado das palavras reais da vitrine: significado -> palavra.
+  const quiz = useMemo(() => {
+    if (words.length < 4) return null;
+    const base = (dayOfYear(now) + quizRound * 7) % words.length;
+    const correct = words[base];
+    const others = [1, 2, 3].map((i) => words[(base + i * 5) % words.length]);
+    const options = [...others];
+    options.splice(base % 4, 0, correct);
+    return { correct, options, correctIndex: base % 4 };
+  }, [words, quizRound, now]);
+
+  const sectionTitle = 'dalet-home-serif text-[1.65rem] sm:text-[1.95rem] font-semibold text-[var(--home-ink)]';
 
   return (
-    <div
-      data-home-theme={homeTheme}
-      className="dalet-home-scope -m-4 sm:-m-6 lg:-m-8 p-4 sm:p-6 lg:p-8 pb-24 lg:pb-10 min-h-full"
-    >
-      <div className="max-w-6xl mx-auto space-y-7">
-        {/* ÁREA 2 — PESQUISA EM DESTAQUE (Cartão verde-petróleo) */}
-        <section
-          aria-labelledby="home-library-heading"
-          className="rounded-3xl p-6 sm:p-8 text-white shadow-sm relative overflow-hidden"
-          style={{
-            background:
-              'linear-gradient(135deg, var(--home-teal) 0%, var(--home-teal-deep) 100%)',
-          }}
-        >
+    <div data-home-theme={homeTheme} className="dalet-home-scope -m-4 sm:-m-6 lg:-m-8 p-4 sm:p-6 lg:p-8 pb-24 lg:pb-10 min-h-full overflow-x-clip">
+      <div className="max-w-6xl mx-auto space-y-8">
+        {/* Saudação + busca */}
+        <section aria-labelledby="home-search-heading" className="rounded-3xl p-6 sm:p-8 text-white shadow-md relative overflow-hidden" style={{ background: 'linear-gradient(135deg,#0F4C4A 0%,#1A524F 45%,#3B2A5D 100%)' }}>
           <div className="relative space-y-5 max-w-3xl">
             <div className="space-y-1.5">
-              <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#E4C77B]">
-                BIBLIOTECA DALET
-              </p>
-              <h2
-                id="home-library-heading"
-                className="dalet-home-serif text-3xl sm:text-[2.35rem] font-semibold leading-tight text-white"
-                style={{ textWrap: 'balance' }}
-              >
-                O que você quer estudar hoje?
+              <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#E4C77B]">Biblioteca Dalet</p>
+              <h2 id="home-search-heading" className="dalet-home-serif text-3xl sm:text-[2.35rem] font-semibold leading-tight" style={{ textWrap: 'balance' }}>
+                {greeting(now)}. O que você quer estudar hoje?
               </h2>
-              <p className="text-[15px] text-white/90 leading-relaxed">
-                Pesquise as Escrituras, palavras originais, estudos e conhecimentos bíblicos.
-              </p>
+              <p className="text-[15px] text-white/90">Estudos, palavras no original, dicionário Strong em português e a Bíblia completa — pergunte com as suas palavras.</p>
             </div>
-
-            <form
-              onSubmit={handleSearchSubmit}
-              role="search"
-              aria-label="Pesquisa na Biblioteca Dalet"
-              className="flex flex-col sm:flex-row gap-2.5"
-            >
-              <div className="relative flex-1">
-                <Search className="w-4 h-4 text-[var(--home-input-placeholder)] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="search"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Buscar na Bíblia e no acervo"
-                  aria-label="Campo principal de pesquisa da Biblioteca Dalet"
-                  className="w-full min-h-[48px] pl-11 pr-4 py-3 rounded-xl bg-[var(--home-input-bg)] text-[var(--home-input-ink)] placeholder:text-[var(--home-input-placeholder)] text-[15px] border border-[var(--home-input-border)] focus:outline-none focus:ring-2 focus:ring-[#E4C77B]"
-                />
+            <form onSubmit={handleSearchSubmit} role="search" aria-label="Pesquisa na Biblioteca Dalet" className="flex gap-2.5">
+              <div className="relative flex-1 min-w-0">
+                <Search className="w-4 h-4 text-[#505953] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input type="search" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Ex.: quem foram os filisteus? · graça · Romanos 8:1" aria-label="Campo principal de pesquisa" className="w-full min-h-[52px] pl-11 pr-4 py-3 rounded-full bg-white text-[#141A16] placeholder:text-[#505953] text-[15px] focus:outline-none focus:ring-2 focus:ring-[#E4C77B]" />
               </div>
-
-              <button
-                type="submit"
-                className="min-h-[48px] px-6 py-3 rounded-xl font-semibold text-[15px] text-[#141A16] transition-transform active:scale-[0.99] cursor-pointer inline-flex items-center justify-center gap-2 shrink-0"
-                style={{ backgroundColor: 'var(--home-gold)' }}
-              >
-                <Search className="w-4 h-4" />
-                <span>Pesquisar</span>
+              <button type="submit" aria-label="Pesquisar" className="min-h-[52px] min-w-[52px] rounded-full font-semibold text-[#141A16] inline-flex items-center justify-center shrink-0 cursor-pointer" style={{ backgroundColor: 'var(--home-gold)' }}>
+                <ArrowRight className="w-5 h-5" />
               </button>
             </form>
-
-            {/* Resultados instantâneos ao digitar preservando o filtro existente */}
-            {searchQuery.trim().length > 0 && (
-              <div className="rounded-2xl bg-black/25 border border-white/15 p-3 space-y-2">
-                {filteredInstruments.length > 0 ? (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {filteredInstruments.map((item) => (
-                      <button
-                        key={`sr-${item.id}`}
-                        type="button"
-                        onClick={() => onNavigateModule(item.moduleId)}
-                        className="text-left px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition-colors flex items-center justify-between gap-2 cursor-pointer"
-                      >
-                        <div className="min-w-0">
-                          <p className="text-[15px] font-semibold text-white truncate">
-                            {item.title}
-                          </p>
-                          <p className="text-[13px] text-white/80 truncate">
-                            {item.discipline}
-                          </p>
-                        </div>
-                        <ArrowRight className="w-4 h-4 text-[#E4C77B] shrink-0" />
-                      </button>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="flex flex-wrap items-center justify-between gap-2 px-1 py-1 text-[13px] text-white/90">
-                    <span>
-                      Nenhum módulo rápido corresponde a &ldquo;{searchQuery}&rdquo;.
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => openDiscoverSearch(searchQuery)}
-                      className="font-semibold text-[#E4C77B] underline underline-offset-4 cursor-pointer"
-                    >
-                      Buscar na Bíblia e no acervo →
-                    </button>
-                  </div>
-                )}
-              </div>
-            )}
           </div>
         </section>
 
-        {/* ÁREA 3 — DESTAQUE EDITORIAL */}
-        <section aria-label="Destaque editorial">
-          <div className="rounded-3xl overflow-hidden border border-[var(--home-border)] bg-[var(--home-surface)] relative">
-            <div className="relative aspect-[16/9] sm:aspect-[21/9] max-h-[340px] w-full bg-[#243028]">
-              <img
-                src={IMG_EDITORIAL_BANNER}
-                alt="Bíblia aberta em hebraico e grego sobre mesa de estudos"
-                loading="lazy"
-                decoding="async"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/15" />
+        {/* Continue lendo + próximo passo */}
+        <section aria-label="Continue lendo" className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <button type="button" onClick={() => onNavigateModule('leitura-biblica')} className="rounded-3xl p-5 sm:p-6 text-left text-white cursor-pointer shadow-sm" style={{ background: 'linear-gradient(135deg,#7A2E4D,#9B4436)' }}>
+            <p className="text-xs font-semibold tracking-[0.16em] uppercase text-white/80">Seu próximo passo</p>
+            <h3 className="dalet-home-serif text-2xl font-semibold mt-1">Continue em {continueLabel}</h3>
+            <p className="text-[14px] text-white/90 mt-1">Retome exatamente de onde parou, com áudio e anotações.</p>
+            <span className="inline-flex mt-4 min-h-[42px] items-center rounded-full bg-white px-5 text-sm font-semibold text-[#7A2E4D]">Continuar</span>
+          </button>
+          <button type="button" onClick={() => onNavigateModule('descobrir')} className="rounded-3xl p-5 sm:p-6 text-left text-white cursor-pointer shadow-sm" style={{ background: 'linear-gradient(135deg,#224B79,#0F5E6B)' }}>
+            <p className="text-xs font-semibold tracking-[0.16em] uppercase text-white/80">Descobrir</p>
+            <h3 className="dalet-home-serif text-2xl font-semibold mt-1">Palavras no original, em português</h3>
+            <p className="text-[14px] text-white/90 mt-1">Hebraico e grego com Strong, ocorrências e referências cruzadas reais.</p>
+            <span className="inline-flex mt-4 min-h-[42px] items-center rounded-full bg-[#E4C77B] px-5 text-sm font-semibold text-[#141A16]">Explorar</span>
+          </button>
+        </section>
 
-              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div className="space-y-1.5 max-w-2xl">
-                  <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#E4C77B]">
-                    Destaque Editorial · Estudos · Cursos · Publicações
-                  </p>
-                  <h3 className="dalet-home-serif text-2xl sm:text-3xl font-semibold text-white leading-snug">
-                    Investigação bíblica com profundidade acadêmica e leitura serena
-                  </h3>
-                  <p className="text-[13px] sm:text-[15px] text-white/90">
-                    Estudos bíblicos · Artigos · Temas teológicos · Cursos de línguas · Publicações especiais
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-2 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => onNavigateModule('laboratorio-exegese')}
-                    className="min-h-[42px] px-4 py-2 rounded-xl text-[13px] font-semibold text-[#141A16] cursor-pointer transition-opacity hover:opacity-95"
-                    style={{ backgroundColor: 'var(--home-gold)' }}
-                  >
-                    Abrir Estudos
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onNavigateModule('biblioteca-comentarios')}
-                    className="min-h-[42px] px-4 py-2 rounded-xl text-[13px] font-semibold text-white bg-white/15 hover:bg-white/25 border border-white/25 cursor-pointer transition-colors"
-                  >
-                    Artigos e Obras
-                  </button>
-                </div>
+        {/* Palavra de hoje */}
+        <section aria-labelledby="palavra-hoje-heading" className="space-y-4">
+          <h2 id="palavra-hoje-heading" className={sectionTitle}>Palavra de hoje</h2>
+          <div className="rounded-3xl overflow-hidden relative text-white shadow-md" style={{ background: 'linear-gradient(135deg,#241A3D,#7A2E4D)' }}>
+            <img src={ART.criacao.src} alt="A Criação de Adão, de Michelangelo" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover opacity-45" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+            <div className="relative p-6 sm:p-8 space-y-3">
+              <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#E4C77B]">Versículo do dia · {dailyReference} · ARC</p>
+              <blockquote className="dalet-home-serif text-[1.7rem] sm:text-4xl font-semibold leading-snug max-w-3xl" style={{ textWrap: 'balance' }}>
+                {dailyText ? `“${dailyText}”` : 'Carregando o versículo de hoje…'}
+              </blockquote>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <button type="button" onClick={() => openVerse(dailyReference)} className="min-h-[44px] rounded-full bg-white px-5 text-sm font-semibold text-[#241A3D] cursor-pointer">Abrir no Leitor</button>
+                <span className="text-xs text-white/75">{ART.criacao.credit}</span>
               </div>
             </div>
           </div>
         </section>
 
-        {/* ÁREA 4 — PARA HOJE */}
-        <section aria-labelledby="para-hoje-heading" className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div>
-              <h2
-                id="para-hoje-heading"
-                className="dalet-home-serif text-[1.65rem] sm:text-[1.95rem] font-semibold text-[var(--home-ink)]"
-              >
-                Para hoje
-              </h2>
-              <p className="text-[15px] text-[var(--home-ink-muted)]">
-                Sua casa para caminhar na Palavra.
-              </p>
-            </div>
-
-            <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[var(--home-surface-soft)] border border-[var(--home-border)] self-start">
-              {(
-                [
-                  { id: 'tudo', label: 'Tudo' },
-                  { id: 'palavra', label: 'Palavra' },
-                  { id: 'jornada', label: 'Jornada' },
-                  { id: 'artigos', label: 'Artigos' },
-                ] as const
-              ).map((tab) => {
-                const active = todayFilter === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setTodayFilter(tab.id)}
-                    className={`min-h-[36px] px-3.5 py-1.5 text-[13px] font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                      active
-                        ? 'bg-[var(--home-surface)] text-[var(--home-ink)] shadow-sm'
-                        : 'text-[var(--home-ink-muted)] hover:text-[var(--home-ink)]'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {visibleTodayItems.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onNavigateModule(item.moduleId)}
-                className="dalet-home-card p-5 text-left hover:border-[var(--home-gold)] transition-colors cursor-pointer flex items-center justify-between gap-4"
-              >
-                <div className="space-y-1.5 min-w-0">
-                  <p className="text-[13px] text-[var(--home-gold-ink)] font-semibold">
-                    {item.kicker}
-                  </p>
-                  <h3 className="dalet-home-serif text-[1.35rem] font-semibold text-[var(--home-ink)] leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="text-[13px] text-[var(--home-ink-muted)] leading-relaxed">
-                    {item.subtitle}
-                  </p>
-                  <p className="text-xs text-[var(--home-ink-subtle)] pt-1">
-                    {item.meta}
-                  </p>
-                </div>
-                <ArrowRight className="w-4 h-4 text-[var(--home-teal)] shrink-0" />
-              </button>
-            ))}
-          </div>
-        </section>
-
-        {/* ÁREA 5 — CARTÃO DE DESTAQUE (Banner azul ilustrado para oração, reflexão e estudo diário) */}
-        <section aria-label="Reflexão e oração diária">
-          <div
-            className="rounded-3xl overflow-hidden text-white grid grid-cols-1 lg:grid-cols-12 items-stretch"
-            style={{ backgroundColor: 'var(--home-blue)' }}
-          >
-            <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-4">
-              <div className="space-y-2">
-                <p className="text-xs uppercase tracking-[0.16em] text-[#D7E6F7] font-medium">
-                  Oração, Reflexão e Estudo Diário
-                </p>
-                <h3 className="dalet-home-serif text-2xl sm:text-3xl font-semibold leading-snug text-white">
-                  Separe um momento tranquilo para contemplar o texto e anotar suas percepções
-                </h3>
-                <p className="text-[15px] text-white/90 leading-relaxed">
-                  Retome sua leitura contínua em {readingContinuity.bookAndChapter} ou
-                  registre reflexões no seu Caderno de Estudos.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-2.5 pt-1">
-                <button
-                  type="button"
-                  onClick={() => onNavigateModule(readingContinuity.moduleId)}
-                  className="min-h-[44px] px-5 py-2.5 rounded-xl text-[13px] font-semibold text-[#141A16] cursor-pointer"
-                  style={{ backgroundColor: 'var(--home-gold)' }}
-                >
-                  Continuar em {readingContinuity.bookAndChapter}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigateModule('notas-estudo')}
-                  className="min-h-[44px] px-4 py-2.5 rounded-xl text-[13px] font-medium text-white bg-white/15 hover:bg-white/25 transition-colors cursor-pointer"
-                >
-                  Abrir Caderno de Estudos
-                </button>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 aspect-[16/9] lg:aspect-auto min-h-[190px] bg-[#193657]">
-              <img
-                src={IMG_PRAYER_REFLECTION}
-                alt="Oliveiras nas colinas da Judeia ao amanhecer"
-                loading="lazy"
-                decoding="async"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* ÁREA 6 — ACESSOS RÁPIDOS */}
-        <section aria-labelledby="acessos-rapidos-heading" className="space-y-4">
-          <div className="flex items-end justify-between gap-3">
-            <div>
-              <h2
-                id="acessos-rapidos-heading"
-                className="dalet-home-serif text-[1.65rem] sm:text-[1.95rem] font-semibold text-[var(--home-ink)]"
-              >
-                Acessos rápidos
-              </h2>
-              <p className="text-[15px] text-[var(--home-ink-muted)]">
-                Entre diretamente nas ferramentas principais de estudo.
-              </p>
-            </div>
-          </div>
-
+        {/* Atalhos */}
+        <section aria-labelledby="atalhos-heading" className="space-y-4">
+          <h2 id="atalhos-heading" className={sectionTitle}>Para hoje</h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-            {QUICK_ACCESS_ITEMS.map((item) => {
+            {SHORTCUTS.map((item) => {
               const Icon = item.icon;
-              const isBlue = item.accent === 'blue';
-              const isTeal = item.accent === 'teal';
               return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => onNavigateModule(item.moduleId)}
-                  className="dalet-home-card p-4 sm:p-5 text-left hover:border-[var(--home-gold)] transition-colors cursor-pointer flex flex-col justify-between gap-3.5 min-h-[120px]"
-                >
-                  <div
-                    className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                    style={{
-                      backgroundColor: isBlue
-                        ? 'var(--home-blue-soft)'
-                        : isTeal
-                          ? 'rgba(26, 82, 79, 0.14)'
-                          : 'var(--home-surface-soft)',
-                      color: isBlue
-                        ? 'var(--home-blue)'
-                        : isTeal
-                          ? 'var(--home-teal)'
-                          : 'var(--home-gold-ink)',
-                    }}
-                  >
-                    <Icon className="w-5 h-5" />
-                  </div>
-
-                  <div className="min-w-0">
-                    <p className="text-[15px] font-semibold text-[var(--home-ink)] leading-snug">
-                      {item.label}
-                    </p>
-                    <p className="text-[13px] text-[var(--home-ink-muted)] mt-0.5 leading-snug">
-                      {item.subtitle}
-                    </p>
-                  </div>
+                <button key={item.label} type="button" onClick={() => onNavigateModule(item.moduleId)} className="rounded-3xl p-4 sm:p-5 text-left cursor-pointer shadow-sm min-h-[118px] flex flex-col justify-between gap-3" style={{ backgroundColor: item.bg, color: item.ink }}>
+                  <Icon className="w-7 h-7" />
+                  <span>
+                    <span className="block text-[17px] font-semibold leading-snug">{item.label}</span>
+                    <span className="block text-[13px] opacity-85">{item.subtitle}</span>
+                  </span>
                 </button>
               );
             })}
           </div>
         </section>
 
-        {/* ÁREA 7 & ÁREA 9 — QUIZ BÍBLICO + PALAVRA DE HOJE */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          {/* ÁREA 7 — QUIZ BÍBLICO */}
-          <div className="lg:col-span-6 dalet-home-card p-5 sm:p-6 flex flex-col justify-between space-y-4">
-            <div className="space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-[13px] font-semibold text-[var(--home-blue)]">
-                  <HelpCircle className="w-4 h-4" />
-                  <span>Quiz Bíblico</span>
-                </div>
-                <span className="text-[13px] font-dalet-mono text-[var(--home-ink-subtle)] tabular-nums">
-                  {quizIndex + 1} / {QUIZ_QUESTIONS.length}
-                </span>
-              </div>
-
-              <h3 className="dalet-home-serif text-[1.35rem] sm:text-2xl font-semibold text-[var(--home-ink)] leading-snug">
-                {currentQuiz.question}
-              </h3>
-
-              <div className="space-y-2 pt-1">
-                {currentQuiz.options.map((opt, idx) => {
-                  const isAnswered = selectedQuizOption !== null;
-                  const isPicked = selectedQuizOption === idx;
-                  const isCorrect = idx === currentQuiz.correctIndex;
-
-                  let optionStyle: CSSProperties = {
-                    backgroundColor: 'var(--home-surface-soft)',
-                    borderColor: 'var(--home-border)',
-                    color: 'var(--home-ink)',
-                  };
-
-                  if (isAnswered && isCorrect) {
-                    optionStyle = {
-                      backgroundColor: 'var(--home-quiz-correct-bg)',
-                      borderColor: 'var(--home-quiz-correct-border)',
-                      color: 'var(--home-quiz-correct-ink)',
-                      fontWeight: 600,
-                    };
-                  } else if (isAnswered && isPicked && !isCorrect) {
-                    optionStyle = {
-                      backgroundColor: 'var(--home-quiz-wrong-bg)',
-                      borderColor: 'var(--home-quiz-wrong-border)',
-                      color: 'var(--home-quiz-wrong-ink)',
-                    };
-                  }
-
-                  return (
-                    <button
-                      key={opt}
-                      type="button"
-                      onClick={() => setSelectedQuizOption(idx)}
-                      style={optionStyle}
-                      className="w-full min-h-[44px] px-4 py-2.5 rounded-xl border text-left text-[13px] sm:text-[15px] transition-colors cursor-pointer hover:border-[var(--home-gold)]"
-                    >
-                      {opt}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {selectedQuizOption !== null && (
-                <div className="p-3 rounded-xl bg-[var(--home-surface-soft)] border border-[var(--home-border)] text-[13px] text-[var(--home-ink-muted)] leading-relaxed">
-                  {currentQuiz.explanation}
-                </div>
-              )}
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--home-border)]">
-              <button
-                type="button"
-                onClick={() => onNavigateModule('leitura-biblica')}
-                className="text-[13px] font-semibold text-[var(--home-teal)] hover:underline cursor-pointer"
-              >
-                Conferir em {currentQuiz.reference} →
-              </button>
-              <button
-                type="button"
-                onClick={handleNextQuiz}
-                className="min-h-[40px] px-4 py-2 rounded-xl text-[13px] font-semibold text-[#141A16] cursor-pointer"
-                style={{ backgroundColor: 'var(--home-gold)' }}
-              >
-                Próxima pergunta
-              </button>
-            </div>
-          </div>
-
-          {/* ÁREA 9 — PALAVRA DE HOJE */}
-          <div className="lg:col-span-6 dalet-home-card overflow-hidden flex flex-col justify-between">
-            <div className="aspect-[16/9] max-h-[210px] w-full bg-[var(--home-surface-soft)] relative">
-              <img
-                src={IMG_WORD_TODAY}
-                alt="Escrituras abertas em pedra clara sob luz suave"
-                loading="lazy"
-                decoding="async"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
-              />
-            </div>
-
-            <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
-              <div className="space-y-2">
-                <div className="flex items-center gap-2 text-[13px] text-[var(--home-gold-ink)] font-semibold">
-                  <span>Palavra de hoje</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Salmos 119:105</span>
-                </div>
-                <blockquote className="dalet-home-serif text-[1.4rem] sm:text-2xl italic text-[var(--home-ink)] leading-snug">
-                  &ldquo;Lâmpada para os meus pés é a tua palavra e luz, para os meus caminhos.&rdquo;
-                </blockquote>
-                <p className="text-[13px] sm:text-[15px] text-[var(--home-ink-muted)] leading-relaxed">
-                  Em continuidade com sua leitura em {readingContinuity.bookAndChapter}: o
-                  estudo atento ilumina decisões cotidianas quando lido no contexto histórico
-                  e literário.
-                </p>
-              </div>
-
-              <div className="flex items-center justify-between gap-3 pt-2 border-t border-[var(--home-border)]">
-                <span className="text-[13px] text-[var(--home-ink-subtle)] truncate">
-                  {readingContinuity.sectionTitle}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => onNavigateModule('leitura-biblica')}
-                  className="min-h-[42px] px-4 py-2 rounded-xl text-[13px] font-semibold text-white shrink-0 cursor-pointer"
-                  style={{ backgroundColor: 'var(--home-teal)' }}
-                >
-                  Abrir Leitor
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ÁREA 8 — TUTORIAIS (Faixa horizontal ilustrada) */}
-        <section aria-labelledby="tutoriais-heading" className="space-y-4">
+        {/* No original */}
+        <section aria-labelledby="original-heading" className="space-y-4">
           <div className="flex items-end justify-between gap-3">
             <div>
-              <h2
-                id="tutoriais-heading"
-                className="dalet-home-serif text-[1.65rem] sm:text-[1.95rem] font-semibold text-[var(--home-ink)]"
-              >
-                Tutoriais e guias rápidos
-              </h2>
-              <p className="text-[15px] text-[var(--home-ink-muted)]">
-                Aprenda a extrair o máximo de cada instrumento do DALET ESTUDOS.
-              </p>
+              <h2 id="original-heading" className={sectionTitle}>No original</h2>
+              <p className="text-[15px] text-[var(--home-ink-muted)]">Toque numa palavra para abrir a ficha Strong em português.</p>
             </div>
+            <button type="button" onClick={() => onNavigateModule('descobrir')} className="text-sm font-semibold text-[var(--home-teal)] shrink-0 cursor-pointer">Ver todas →</button>
           </div>
-
-          <div className="overflow-x-auto pb-2">
-            <div className="flex items-stretch gap-3.5 min-w-max">
-              {TUTORIAL_ITEMS.map((tut, idx) => (
-                <button
-                  key={tut.id}
-                  type="button"
-                  onClick={() => onNavigateModule(tut.moduleId)}
-                  className="dalet-home-card w-64 shrink-0 overflow-hidden text-left hover:border-[var(--home-gold)] transition-colors cursor-pointer flex flex-col"
-                >
-                  <div className="aspect-[16/9] w-full bg-[var(--home-surface-soft)] relative overflow-hidden">
-                    {tut.imageUrl ? (
-                      <img
-                        src={tut.imageUrl}
-                        alt={tut.title}
-                        loading="lazy"
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <div
-                        className="w-full h-full flex items-center justify-between px-4"
-                        style={{
-                          background:
-                            idx % 2 === 0
-                              ? 'linear-gradient(135deg, var(--home-teal), var(--home-teal-deep))'
-                              : 'linear-gradient(135deg, var(--home-blue), #163354)',
-                        }}
-                      >
-                        <span className="dalet-home-serif text-3xl text-white/35 font-bold">
-                          0{idx + 1}
-                        </span>
-                        <PlayCircle className="w-8 h-8 text-[#E4C77B]" />
-                      </div>
+          {wordsError ? (
+            <p className="dalet-home-card p-5 text-[15px] text-[var(--home-ink-muted)]">Não foi possível carregar as palavras agora. Confira a conexão e tente de novo.</p>
+          ) : words.length === 0 ? (
+            <p className="dalet-home-card p-5 text-[15px] text-[var(--home-ink-muted)]">Carregando palavras do original…</p>
+          ) : (
+            <div className="overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0">
+              <div className="flex gap-3.5 min-w-max">
+                {words.slice(0, 14).map((word, i) => (
+                  <button key={word.code} type="button" onClick={() => openWord(word)} className="w-52 shrink-0 rounded-3xl p-5 text-left text-white cursor-pointer shadow-sm" style={{ background: ['linear-gradient(150deg,#1A524F,#0F3B4C)','linear-gradient(150deg,#6B4C9A,#3B2A5D)','linear-gradient(150deg,#9B4436,#7A2E4D)','linear-gradient(150deg,#224B79,#0F5E6B)'][i % 4] }}>
+                    <span className="text-xs font-semibold tracking-wider text-white/75">{word.code} · {word.language === 'hebrew' ? 'Hebraico' : 'Grego'} · PT · IA</span>
+                    <span className="block text-[2.6rem] leading-tight font-semibold mt-2" dir={word.language === 'hebrew' ? 'rtl' : 'ltr'}>{word.originalWord}</span>
+                    <span className="block italic text-[15px] text-white/90">{word.transliteration}</span>
+                    <span className="block text-[15px] font-medium mt-1">{word.shortDefinitionPt}</span>
+                    {word.occurrencesCount !== null && (
+                      <span className="block text-[13px] text-white/75 mt-2">{word.occurrencesCount.toLocaleString('pt-BR')} ocorrências</span>
                     )}
-                  </div>
-
-                  <div className="p-4 flex-1 flex flex-col justify-between gap-2">
-                    <h3 className="text-[15px] font-semibold text-[var(--home-ink)] leading-snug">
-                      {tut.title}
-                    </h3>
-                    <p className="text-[13px] text-[var(--home-ink-subtle)]">
-                      Guia prático · {tut.duration}
-                    </p>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ÁREA 10 — DESCOBRIR */}
-        <section aria-labelledby="descobrir-heading" className="space-y-4">
-          <div>
-            <h2
-              id="descobrir-heading"
-              className="dalet-home-serif text-[1.65rem] sm:text-[1.95rem] font-semibold text-[var(--home-ink)]"
-            >
-              Descobrir
-            </h2>
-            <p className="text-[15px] text-[var(--home-ink-muted)]">
-              Artigos bíblicos, pensamentos, história, arqueologia e personagens.
-            </p>
-            <button
-              type="button"
-              onClick={() => onNavigateModule('descobrir')}
-              className="mt-3 inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[var(--home-ink)] px-4 text-sm font-semibold text-[var(--home-bg)] cursor-pointer"
-            >
-              Abrir Descobrir
-              <span aria-hidden="true">→</span>
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {DISCOVER_ITEMS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onNavigateModule(item.moduleId)}
-                className="dalet-home-card overflow-hidden text-left hover:border-[var(--home-gold)] transition-colors cursor-pointer flex flex-col"
-              >
-                <div className="aspect-[4/3] w-full bg-[var(--home-surface-soft)]">
-                  <img
-                    src={item.imageUrl}
-                    alt={item.title}
-                    loading="lazy"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="p-4 flex-1 flex flex-col justify-between space-y-2.5">
-                  <div className="space-y-1">
-                    <p className="text-[13px] font-semibold text-[var(--home-gold-ink)]">
-                      {item.category}
-                    </p>
-                    <h3 className="dalet-home-serif text-[1.3rem] font-semibold text-[var(--home-ink)] leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="text-[13px] text-[var(--home-ink-muted)] leading-relaxed">
-                      {item.summary}
-                    </p>
-                  </div>
-                  <p className="text-xs text-[var(--home-ink-subtle)] pt-1.5 border-t border-[var(--home-border)]">
-                    {item.readTime}
-                  </p>
-                </div>
-              </button>
-            ))}
-          </div>
-        </section>
-
-        {/* ÁREA PRESERVADA: ESTUDOS RECENTES & FAVORITOS (Minha Atividade) */}
-        <section
-          id="minha-atividade-dalet"
-          aria-label="Estudos recentes e favoritos"
-          className="grid grid-cols-1 lg:grid-cols-2 gap-5"
-        >
-          <div className="dalet-home-card overflow-hidden">
-            <div className="px-5 py-4 border-b border-[var(--home-border)] flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <History className="w-4 h-4 text-[var(--home-teal)]" />
-                <h3
-                  id="recentes-heading"
-                  className="dalet-home-serif text-[1.3rem] font-semibold text-[var(--home-ink)]"
-                >
-                  Estudos recentes
-                </h3>
+                  </button>
+                ))}
               </div>
-              <span className="text-[13px] font-dalet-mono text-[var(--home-ink-subtle)] tabular-nums">
-                {recentStudies.length}
+            </div>
+          )}
+        </section>
+
+        {/* Quiz + Sua semana */}
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+          <div className="dalet-home-card p-5 sm:p-6 space-y-4">
+            <div className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-wider text-[#6B4C9A]">
+              <HelpCircle className="w-4 h-4" /> Quiz do original
+            </div>
+            {quiz ? (
+              <>
+                <h3 className="dalet-home-serif text-[1.45rem] font-semibold text-[var(--home-ink)] leading-snug">
+                  Qual palavra no original significa “{quiz.correct.shortDefinitionPt}”?
+                </h3>
+                <div className="space-y-2">
+                  {quiz.options.map((opt, idx) => {
+                    const answered = quizPicked !== null;
+                    const isCorrect = idx === quiz.correctIndex;
+                    const isPicked = idx === quizPicked;
+                    return (
+                      <button key={opt.code} type="button" onClick={() => setQuizPicked(idx)} className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl border text-left cursor-pointer flex items-center justify-between gap-3" style={{
+                        backgroundColor: answered && isCorrect ? 'var(--home-quiz-correct-bg)' : answered && isPicked ? 'var(--home-quiz-wrong-bg)' : 'var(--home-surface-soft)',
+                        borderColor: answered && isCorrect ? 'var(--home-quiz-correct-border)' : answered && isPicked ? 'var(--home-quiz-wrong-border)' : 'var(--home-border)',
+                        color: 'var(--home-ink)',
+                      }}>
+                        <span className="text-[15px]"><strong className="text-[1.15rem]">{opt.originalWord}</strong> <em>{opt.transliteration}</em></span>
+                        <span className="text-[13px] text-[var(--home-ink-subtle)]">{opt.code}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                {quizPicked !== null && (
+                  <p className="text-[14px] text-[var(--home-ink-muted)]">
+                    {quizPicked === quiz.correctIndex ? 'Isso mesmo! ' : 'Não foi dessa vez. '}
+                    <button type="button" onClick={() => openWord(quiz.correct)} className="font-semibold text-[var(--home-teal)] underline underline-offset-4 cursor-pointer">
+                      Abrir {quiz.correct.code} no Dicionário
+                    </button>
+                  </p>
+                )}
+                <button type="button" onClick={() => { setQuizPicked(null); setQuizRound((r) => r + 1); }} className="min-h-[42px] px-4 rounded-full text-sm font-semibold text-white cursor-pointer" style={{ backgroundColor: '#6B4C9A' }}>
+                  Outra pergunta
+                </button>
+              </>
+            ) : (
+              <p className="text-[15px] text-[var(--home-ink-muted)]">{wordsError ? 'Quiz indisponível sem conexão com a base Strong.' : 'Preparando a pergunta de hoje…'}</p>
+            )}
+          </div>
+
+          <div className="dalet-home-card p-5 sm:p-6 space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-[13px] font-semibold uppercase tracking-wider text-[var(--home-ink-muted)]">Sua semana</h3>
+              <span className="text-sm font-semibold text-[#C2512C]">
+                {weekActiveCount > 0 ? `${weekActiveCount} ${weekActiveCount === 1 ? 'dia' : 'dias'} de leitura` : 'Comece hoje'}
               </span>
             </div>
-
-            <div className="divide-y divide-[var(--home-border)]">
-              {recentStudies.map((study) => (
-                <button
-                  key={study.id}
-                  type="button"
-                  onClick={() => onNavigateModule(study.moduleId)}
-                  className="w-full px-5 py-3.5 text-left hover:bg-[var(--home-surface-soft)] transition-colors flex items-center justify-between gap-3 cursor-pointer"
-                >
-                  <div className="min-w-0">
-                    <p className="text-[15px] font-medium text-[var(--home-ink)] truncate">
-                      {study.title}
-                    </p>
-                    <p className="text-[13px] text-[var(--home-ink-muted)] truncate">
-                      {study.reference}
-                    </p>
+            <div className="grid grid-cols-7 gap-1.5 text-center">
+              {week.map((day) => (
+                <div key={day.label} className="space-y-1.5">
+                  <p className={`text-[13px] ${day.today ? 'font-bold text-[#C2512C]' : 'text-[var(--home-ink-muted)]'}`}>{day.label}</p>
+                  <div className="mx-auto w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center" style={{
+                    backgroundColor: day.active ? '#FDEBD7' : 'var(--home-surface-soft)',
+                    outline: day.today ? '2px solid #E06A2C' : 'none',
+                  }}>
+                    {day.active
+                      ? <Flame className="w-5 h-5 text-[#E06A2C]" />
+                      : <span className="w-2 h-2 rounded-full bg-[var(--home-border)]" />}
                   </div>
-                  <span className="text-[13px] text-[var(--home-ink-subtle)] shrink-0">
-                    {study.timeLabel}
+                </div>
+              ))}
+            </div>
+            <p className="text-[14px] text-[var(--home-ink-muted)]">
+              {history.length > 0
+                ? 'Dias marcados a partir do seu histórico real de leitura neste aparelho.'
+                : 'Ainda não há leitura registrada neste aparelho. Abra o Leitor e o dia de hoje acende aqui.'}
+            </p>
+            <button type="button" onClick={() => onNavigateModule('leitura-biblica')} className="min-h-[42px] px-4 rounded-full text-sm font-semibold text-white cursor-pointer" style={{ backgroundColor: '#C2512C' }}>
+              Ler agora
+            </button>
+          </div>
+        </section>
+
+        {/* Descobrir com arte clássica */}
+        <section aria-labelledby="arte-heading" className="space-y-4">
+          <div>
+            <h2 id="arte-heading" className={sectionTitle}>Descobrir</h2>
+            <p className="text-[15px] text-[var(--home-ink-muted)]">Passagens que marcaram a arte clássica — toque para ler no Leitor.</p>
+          </div>
+          <div className="overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0">
+            <div className="flex gap-4 min-w-max">
+              {ART_CARDS.map((card) => (
+                <button key={card.reference} type="button" onClick={() => openVerse(card.reference)} className="w-72 sm:w-80 shrink-0 rounded-3xl overflow-hidden relative text-left text-white cursor-pointer shadow-md aspect-[4/3]" style={{ background: card.gradient }}>
+                  <img src={card.art.src} alt={card.art.credit} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                  <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+                  <span className="relative flex h-full flex-col justify-end p-5 space-y-1">
+                    <span className="text-xs font-semibold tracking-[0.16em] uppercase text-[#E4C77B]">{card.kicker}</span>
+                    <span className="dalet-home-serif text-2xl font-semibold leading-snug">{card.title}</span>
+                    <span className="text-sm text-white/90">{card.reference} · Abrir no Leitor →</span>
+                    <span className="text-[11px] text-white/70">{card.art.credit}</span>
                   </span>
                 </button>
               ))}
             </div>
           </div>
+        </section>
 
-          <div className="dalet-home-card overflow-hidden">
-            <div className="px-5 py-4 border-b border-[var(--home-border)] flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Star className="w-4 h-4 text-[var(--home-gold)]" />
-                <h3
-                  id="favoritos-heading"
-                  className="dalet-home-serif text-[1.3rem] font-semibold text-[var(--home-ink)]"
-                >
-                  Favoritos
-                </h3>
-              </div>
-              <span className="text-[13px] font-dalet-mono text-[var(--home-ink-subtle)] tabular-nums">
-                {favoriteInstruments.length}
-              </span>
+        {/* Retome de onde parou: marcações, notas, favoritos */}
+        <section aria-labelledby="retome-heading" className="space-y-4">
+          <h2 id="retome-heading" className={sectionTitle}>Retome de onde parou</h2>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <button type="button" onClick={() => onNavigateModule('leitura-biblica')} className="dalet-home-card p-5 text-left cursor-pointer min-h-[118px]">
+              <BookOpen className="w-6 h-6 text-[#1A524F]" />
+              <p className="font-semibold text-[var(--home-ink)] mt-3">Na Bíblia</p>
+              <p className="text-[13px] text-[var(--home-ink-muted)]">{continueLabel}</p>
+            </button>
+            <button type="button" onClick={() => onNavigateModule('notas-estudo')} className="dalet-home-card p-5 text-left cursor-pointer min-h-[118px]">
+              <NotebookPen className="w-6 h-6 text-[#6B4C9A]" />
+              <p className="font-semibold text-[var(--home-ink)] mt-3">Caderno</p>
+              <p className="text-[13px] text-[var(--home-ink-muted)]">{notes.length === 0 ? 'Nenhuma nota ainda' : `${notes.length} ${notes.length === 1 ? 'nota' : 'notas'} neste aparelho`}</p>
+            </button>
+            <button type="button" onClick={() => onNavigateModule('leitura-biblica')} className="dalet-home-card p-5 text-left cursor-pointer min-h-[118px]">
+              <Sparkles className="w-6 h-6 text-[#C69B3A]" />
+              <p className="font-semibold text-[var(--home-ink)] mt-3">Marcações</p>
+              <p className="text-[13px] text-[var(--home-ink-muted)]">{Object.keys(highlights).length === 0 ? 'Nenhuma marcação ainda' : `${Object.keys(highlights).length} versículos marcados`}</p>
+            </button>
+            <button type="button" onClick={() => onNavigateModule('leitura-biblica')} className="dalet-home-card p-5 text-left cursor-pointer min-h-[118px]">
+              <Star className="w-6 h-6 text-[#9B4436]" />
+              <p className="font-semibold text-[var(--home-ink)] mt-3">Favoritos</p>
+              <p className="text-[13px] text-[var(--home-ink-muted)]">{Object.keys(favorites).length === 0 ? 'Nenhum favorito ainda' : `${Object.keys(favorites).length} versículos favoritos`}</p>
+            </button>
+          </div>
+          {notes.length > 0 && (
+            <div className="dalet-home-card divide-y divide-[var(--home-border)] overflow-hidden">
+              {notes.slice(0, 3).map((note) => (
+                <button key={note.id} type="button" onClick={() => onNavigateModule('notas-estudo')} className="w-full px-5 py-3.5 text-left cursor-pointer hover:bg-[var(--home-surface-soft)]">
+                  <p className="text-[15px] font-medium text-[var(--home-ink)]">{note.title || 'Nota sem título'}</p>
+                  <p className="text-[13px] text-[var(--home-ink-muted)]">{note.reference || 'Sem referência'}</p>
+                </button>
+              ))}
             </div>
-
-            {favoriteInstruments.length > 0 ? (
+          )}
+          {recentStudies.length > 0 && (
+            <div className="dalet-home-card overflow-hidden">
+              <div className="px-5 py-3.5 border-b border-[var(--home-border)] flex items-center gap-2">
+                <History className="w-4 h-4 text-[var(--home-teal)]" />
+                <h3 className="font-semibold text-[var(--home-ink)]">Estudos recentes</h3>
+              </div>
               <div className="divide-y divide-[var(--home-border)]">
-                {favoriteInstruments.map((fav) => (
-                  <div
-                    key={fav.id}
-                    className="px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-[var(--home-surface-soft)] transition-colors"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => onNavigateModule(fav.moduleId)}
-                      className="text-left min-w-0 flex-1 cursor-pointer"
-                    >
-                      <p className="text-[15px] font-medium text-[var(--home-ink)] truncate">
-                        {fav.title}
-                      </p>
-                      <p className="text-[13px] text-[var(--home-ink-muted)] truncate">
-                        {fav.discipline}
-                      </p>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => onToggleFavoriteInstrument(fav.id)}
-                      aria-label={`Remover ${fav.title} dos favoritos`}
-                      className="min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded-lg text-[var(--home-gold)] hover:bg-black/5 cursor-pointer"
-                    >
-                      <Star className="w-4 h-4 fill-current" />
-                    </button>
-                  </div>
+                {recentStudies.slice(0, 4).map((study) => (
+                  <button key={study.id} type="button" onClick={() => onNavigateModule(study.moduleId)} className="w-full px-5 py-3.5 text-left cursor-pointer hover:bg-[var(--home-surface-soft)] flex items-center justify-between gap-3">
+                    <span className="min-w-0">
+                      <span className="block text-[15px] font-medium text-[var(--home-ink)] truncate">{study.title}</span>
+                      <span className="block text-[13px] text-[var(--home-ink-muted)] truncate">{study.reference}</span>
+                    </span>
+                    <span className="text-[13px] text-[var(--home-ink-subtle)] shrink-0">{study.timeLabel}</span>
+                  </button>
                 ))}
               </div>
-            ) : (
-              <p className="px-5 py-6 text-[13px] text-[var(--home-ink-muted)]">
-                Nenhum instrumento favoritado no momento.
-              </p>
-            )}
+            </div>
+          )}
+        </section>
+
+        {/* Em preparação — honesto */}
+        <section aria-labelledby="preparacao-heading" className="space-y-4">
+          <div>
+            <h2 id="preparacao-heading" className={sectionTitle}>Em preparação</h2>
+            <p className="text-[15px] text-[var(--home-ink-muted)]">O que vem a seguir no Dalet — ainda sem conteúdo, sem fingir que já existe.</p>
           </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {[
+              { title: 'Comunidade', text: 'Estudos e esboços compartilhados pela comunidade Dalet.', bg: 'linear-gradient(135deg,#3B2A5D,#6B4C9A)' },
+              { title: 'Cursos', text: 'Aulas de hebraico, grego e exegese, passo a passo.', bg: 'linear-gradient(135deg,#7A2E4D,#C2512C)' },
+              { title: 'Harpa e louvor', text: 'Hinos e cânticos para acompanhar a leitura.', bg: 'linear-gradient(135deg,#0F5E6B,#1A524F)' },
+            ].map((item) => (
+              <div key={item.title} className="rounded-3xl p-5 text-white shadow-sm" style={{ background: item.bg }}>
+                <span className="inline-block rounded-full bg-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider">Em preparação</span>
+                <h3 className="dalet-home-serif text-2xl font-semibold mt-3">{item.title}</h3>
+                <p className="text-[14px] text-white/90 mt-1">{item.text}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-[13px] text-[var(--home-ink-subtle)]">
+            Favoritos de ferramentas: {favoriteInstrumentIds.length}. Imagens de arte clássica em domínio público via Wikimedia Commons, com crédito em cada cartão.
+          </p>
         </section>
       </div>
     </div>
