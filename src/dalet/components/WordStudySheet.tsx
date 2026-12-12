@@ -382,10 +382,10 @@ export function WordStudySheet({
       onClick={() => jumpToItem(item)}
       className="w-full text-left rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/50 hover:bg-[var(--dalet-ivory)] hover:border-[var(--dalet-gold-500)] px-3 py-2.5 transition-colors cursor-pointer"
     >
-      <span className="font-dalet-mono text-xs font-semibold text-[var(--dalet-gold-700)]">
+      <span className="font-dalet-mono text-sm font-semibold text-[var(--dalet-gold-700)]">
         {item.reference}
       </span>
-      <span className="block font-serif text-sm text-[var(--dalet-ink)] leading-relaxed mt-0.5 line-clamp-2">
+      <span className="block font-serif text-[17px] text-[var(--dalet-ink)] leading-relaxed mt-0.5 line-clamp-2">
         {item.text}
       </span>
     </button>
@@ -402,12 +402,12 @@ export function WordStudySheet({
       <header className="text-center pt-1">
         <h3
           className={`font-serif text-[var(--dalet-olive-950)] break-words ${
-            mode === 'strong' ? 'text-xl font-medium' : 'text-3xl'
+            mode === 'strong' ? 'text-xl font-medium' : 'text-4xl'
           }`}
         >
           {word}
         </h3>
-        <p className="text-xs text-[var(--dalet-ink-muted)] mt-1">
+        <p className="text-sm text-[var(--dalet-ink-muted)] mt-1">
           Palavra clicada em {reference} · {context.translationLabel}
         </p>
       </header>
@@ -418,7 +418,7 @@ export function WordStudySheet({
           type="button"
           onClick={() => setMode('word')}
           aria-pressed={mode === 'word'}
-          className={`min-h-[36px] rounded px-2 text-xs font-medium transition-colors cursor-pointer ${
+          className={`min-h-[44px] rounded px-2 text-sm font-medium transition-colors cursor-pointer ${
             mode === 'word'
               ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
               : 'text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
@@ -440,7 +440,7 @@ export function WordStudySheet({
           }}
           aria-pressed={mode === 'strong'}
           disabled={verseTokens.length === 0 && !verseTokensLoading}
-          className={`min-h-[36px] rounded px-2 text-xs font-medium transition-colors cursor-pointer disabled:opacity-40 ${
+          className={`min-h-[44px] rounded px-2 text-sm font-medium transition-colors cursor-pointer disabled:opacity-40 ${
             mode === 'strong'
               ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
               : 'text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
@@ -450,17 +450,6 @@ export function WordStudySheet({
         </button>
       </div>
 
-      {/* Trocar de livro sem fechar o estudo: abre o seletor de livros
-          por cima deste sheet (camada máxima). */}
-      {onOpenBookSelector && (
-        <button
-          type="button"
-          onClick={onOpenBookSelector}
-          className="w-full rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 px-3 py-2 text-xs font-medium text-[var(--dalet-olive-900)] hover:border-[var(--dalet-gold-500)] transition-colors cursor-pointer"
-        >
-          Trocar livro · ver os 66 livros
-        </button>
-      )}
 
       {mode === 'word' ? (
         <>
@@ -474,16 +463,16 @@ export function WordStudySheet({
             traz sua contagem na Bíblia.
           */}
           <section className="space-y-2">
-            <h4 className="text-xs font-medium text-[var(--dalet-olive-950)]">
+            <h4 className="text-sm font-medium text-[var(--dalet-olive-950)]">
               Palavras deste versículo no original
             </h4>
             {verseTokensLoading ? (
-              <p className="text-xs text-[var(--dalet-ink-muted)]">
+              <p className="text-sm text-[var(--dalet-ink-muted)]">
                 Consultando o interlinear…
               </p>
             ) : verseTokensError ? (
               <div className="space-y-2">
-                <p className="text-xs leading-relaxed text-[#844332]">
+                <p className="text-sm leading-relaxed text-[#844332]">
                   {verseTokensError}
                 </p>
                 <DaletButton
@@ -495,7 +484,7 @@ export function WordStudySheet({
                 </DaletButton>
               </div>
             ) : verseOccurrences.length === 0 ? (
-              <p className="text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
+              <p className="text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
                 Este versículo não tem palavras com número Strong no
                 interlinear.
               </p>
@@ -509,14 +498,14 @@ export function WordStudySheet({
                     className="w-full text-left rounded-md border border-[var(--dalet-border-strong)] bg-[var(--dalet-surface)] px-3.5 py-2.5 hover:border-[var(--dalet-gold-500)] transition-colors cursor-pointer"
                   >
                     <span className="flex items-baseline justify-between gap-2">
-                      <span className="font-dalet-mono text-sm font-semibold text-[var(--dalet-gold-700)]">
+                      <span className="font-dalet-mono text-base font-semibold text-[var(--dalet-gold-700)]">
                         {occ.code}
                       </span>
-                      <span className="text-xs text-[var(--dalet-ink-muted)] shrink-0">
+                      <span className="text-sm text-[var(--dalet-ink-muted)] shrink-0">
                         {occ.count.toLocaleString('pt-BR')} ocorrências
                       </span>
                     </span>
-                    <span className="block font-serif text-base text-[var(--dalet-olive-950)] mt-0.5 break-words">
+                    <span className="block font-serif text-lg text-[var(--dalet-olive-950)] mt-0.5 break-words">
                       {occ.originalWord}
                       {occ.transliteration ? ` · ${occ.transliteration}` : ''}
                     </span>
@@ -524,7 +513,7 @@ export function WordStudySheet({
                 ))}
               </div>
             )}
-            <p className="text-[11px] leading-relaxed text-[var(--dalet-ink-subtle)]">
+            <p className="text-[13px] leading-relaxed text-[var(--dalet-ink-subtle)]">
               Toque num Strong para ver a ficha e todas as ocorrências dele
               em toda a Bíblia.
             </p>
@@ -534,10 +523,10 @@ export function WordStudySheet({
           {/* Ocorrências da palavra em toda a Bíblia */}
           <section className="space-y-2">
             <div className="flex items-baseline justify-between gap-2">
-              <h4 className="text-xs font-medium text-[var(--dalet-olive-950)]">
+              <h4 className="text-sm font-medium text-[var(--dalet-olive-950)]">
                 Ocorrências de “{word}” em toda a Bíblia
               </h4>
-              <span className="font-dalet-mono text-xs text-[var(--dalet-gold-700)] shrink-0">
+              <span className="font-dalet-mono text-sm text-[var(--dalet-gold-700)] shrink-0">
                 {wordLoading && wordItems.length === 0
                   ? 'consultando…'
                   : `${wordTotal.toLocaleString('pt-BR')} ${wordTotal === 1 ? 'ocorrência' : 'ocorrências'}`}
@@ -545,9 +534,9 @@ export function WordStudySheet({
             </div>
 
             {wordError ? (
-              <p className="text-xs text-[#844332]">{wordError}</p>
+              <p className="text-sm text-[#844332]">{wordError}</p>
             ) : wordItems.length === 0 && !wordLoading ? (
-              <p className="text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
+              <p className="text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
                 {wordMessage ||
                   `Nenhuma ocorrência exata de “${word}” na Bíblia (ARC).`}
               </p>
@@ -568,7 +557,7 @@ export function WordStudySheet({
               </DaletButton>
             )}
             {wordItems.length > 0 && wordPage >= wordPages && (
-              <p className="text-[11px] text-[var(--dalet-ink-subtle)]">
+              <p className="text-[13px] text-[var(--dalet-ink-subtle)]">
                 Fim da lista — {wordTotal.toLocaleString('pt-BR')} ocorrências no total.
               </p>
             )}
@@ -576,7 +565,7 @@ export function WordStudySheet({
 
           {/* Estudos relacionados — só o que já existe de verdade */}
           <section className="space-y-2 pt-3 border-t border-[var(--dalet-border)]">
-            <h4 className="text-xs font-medium text-[var(--dalet-olive-950)]">
+            <h4 className="text-sm font-medium text-[var(--dalet-olive-950)]">
               Estudos relacionados a “{word}”
             </h4>
             <div className="flex flex-wrap gap-1.5">
@@ -605,7 +594,7 @@ export function WordStudySheet({
                 Dicionário Strong
               </DaletButton>
             </div>
-            <p className="text-[11px] leading-relaxed text-[var(--dalet-ink-subtle)]">
+            <p className="text-[13px] leading-relaxed text-[var(--dalet-ink-subtle)]">
               Comentários, referências cruzadas e temas sobre esta palavra ainda
               não têm base de dados no Supabase — nada foi inventado aqui. O
               interlinear e a concordância acima são os dados reais
@@ -624,13 +613,13 @@ export function WordStudySheet({
             referências inventadas (ver cada seção).
           */}
           {!strongCode ? (
-            <p className="text-center text-sm text-[var(--dalet-ink-muted)] py-6">
+            <p className="text-center text-base text-[var(--dalet-ink-muted)] py-6">
               {verseTokensLoading
                 ? 'Consultando o original…'
                 : 'Este versículo não tem palavras com número Strong no interlinear. Volte à aba da palavra para ver as ocorrências.'}
             </p>
           ) : strongEntryLoading ? (
-            <p className="text-center text-sm text-[var(--dalet-ink-muted)] py-6">
+            <p className="text-center text-base text-[var(--dalet-ink-muted)] py-6">
               Carregando ficha…
             </p>
           ) : strongEntry ? (
@@ -657,13 +646,13 @@ export function WordStudySheet({
                 </button>
               )}
               {strongEntry.transliteration && (
-                <p className="font-serif italic text-xl text-[var(--dalet-gold-700)] break-words">
+                <p className="font-serif italic text-2xl text-[var(--dalet-gold-700)] break-words">
                   {strongEntry.transliteration}
                 </p>
               )}
             </header>
           ) : (
-            <p className="text-center text-sm text-[var(--dalet-ink-muted)] py-6">
+            <p className="text-center text-base text-[var(--dalet-ink-muted)] py-6">
               Ficha não encontrada na base Strong para {strongCode}.
             </p>
           )}
@@ -671,7 +660,7 @@ export function WordStudySheet({
           {strongEntry && (
             <>
               {/* Dados da ficha */}
-              <div className="space-y-1 text-sm text-[var(--dalet-ink)]">
+              <div className="space-y-1.5 text-[17px] leading-relaxed text-[var(--dalet-ink)]">
                 <p className="break-words">
                   <span className="font-dalet-mono font-semibold">
                     {strongCode}
@@ -694,8 +683,8 @@ export function WordStudySheet({
                   {strongEntry.partOfSpeech}
                 </p>
                 {strongEntry.partOfSpeech === 'Não classificado' && (
-                  <p className="text-[11px] text-[var(--dalet-ink-subtle)]">
-                    Classe gramatical ainda não mapeada nesta base.
+                  <p className="text-[13px] text-[var(--dalet-ink-subtle)]">
+                    Sem ocorrência no interlinear para este verbete — categoria não registrada.
                   </p>
                 )}
                 <p className="break-words">
@@ -703,6 +692,16 @@ export function WordStudySheet({
                     Raiz:{' '}
                   </span>
                   {strongEntry.rootInfo}
+                  {strongEntry.rootCode &&
+                    strongEntry.rootCode !== strongCode && (
+                      <button
+                        type="button"
+                        onClick={() => openStrong(strongEntry.rootCode!)}
+                        className="ml-2 font-dalet-mono text-sm font-semibold text-[var(--dalet-gold-700)] hover:underline cursor-pointer"
+                      >
+                        Abrir {strongEntry.rootCode}
+                      </button>
+                    )}
                 </p>
                 <p>
                   <span className="text-[var(--dalet-ink-muted)]">
@@ -715,7 +714,7 @@ export function WordStudySheet({
               </div>
               {suggestedStrongCode !== null &&
                 strongCode === suggestedStrongCode && (
-                  <p className="text-[11px] leading-relaxed text-[var(--dalet-ink-subtle)]">
+                  <p className="text-[13px] leading-relaxed text-[var(--dalet-ink-subtle)]">
                     Strong sugerido pela posição da palavra “{word}” no
                     versículo — aproximação; o alinhamento palavra por
                     palavra ainda não foi revisado (Fase 2b).
@@ -725,7 +724,7 @@ export function WordStudySheet({
               {/* Outros Strong deste versículo — trocar de ficha */}
               {verseTokens.length > 1 && (
                 <section className="space-y-2">
-                  <h4 className="text-xs font-medium text-[var(--dalet-olive-950)]">
+                  <h4 className="text-sm font-medium text-[var(--dalet-olive-950)]">
                     Neste versículo
                   </h4>
                   <div className="flex flex-wrap gap-1.5">
@@ -735,7 +734,7 @@ export function WordStudySheet({
                         type="button"
                         onClick={() => openStrong(t.code)}
                         aria-pressed={t.code === strongCode}
-                        className={`rounded-md border px-2.5 py-1.5 font-dalet-mono text-xs font-medium cursor-pointer ${
+                        className={`rounded-md border px-2.5 py-1.5 font-dalet-mono text-sm font-medium cursor-pointer ${
                           t.code === strongCode
                             ? 'border-[var(--dalet-gold-500)] bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
                             : 'border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 text-[var(--dalet-olive-900)] hover:border-[var(--dalet-gold-500)]'
@@ -763,10 +762,10 @@ export function WordStudySheet({
                   <DaletIcon name="book" size={20} />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-serif text-xl text-[var(--dalet-olive-950)]">
+                  <span className="block font-serif text-2xl text-[var(--dalet-olive-950)]">
                     Palavra Viva
                   </span>
-                  <span className="block text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
+                  <span className="block text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
                     Ver o estudo completo desta palavra no Dicionário
                   </span>
                 </span>
@@ -782,16 +781,16 @@ export function WordStudySheet({
                   senão no inglês original; ver splitDefinitionIntoSenses):
                   mesma informação, segmentada; nada inventado. */}
               <section className="space-y-2 pt-1">
-                <h4 className="text-sm font-semibold tracking-[0.08em] text-[var(--dalet-olive-950)]">
+                <h4 className="text-base font-semibold tracking-[0.08em] text-[var(--dalet-olive-950)]">
                   SIGNIFICADOS
                 </h4>
                 {splitDefinitionIntoSenses(strongEntry.definition).length ===
                 0 ? (
-                  <p className="text-sm text-[var(--dalet-ink-muted)]">
+                  <p className="text-base text-[var(--dalet-ink-muted)]">
                     Definição não disponível nesta edição.
                   </p>
                 ) : (
-                  <ol className="list-decimal space-y-1.5 pl-5 font-serif text-base leading-relaxed text-[var(--dalet-ink)]">
+                  <ol className="list-decimal space-y-1.5 pl-5 font-serif text-lg leading-relaxed text-[var(--dalet-ink)]">
                     {splitDefinitionIntoSenses(strongEntry.definition).map(
                       (sense, i) => (
                         <li key={i} className="break-words">
@@ -801,7 +800,7 @@ export function WordStudySheet({
                     )}
                   </ol>
                 )}
-                <p className="text-[11px] leading-relaxed text-[var(--dalet-ink-subtle)]">
+                <p className="text-[13px] leading-relaxed text-[var(--dalet-ink-subtle)]">
                   {strongEntry.definitionPtStatus === 'ia'
                     ? 'Sentidos extraídos da definição em português, traduzida por IA a partir do original em inglês de Strong — ainda não revisada por especialista.'
                     : strongEntry.definitionPtStatus === 'revisada'
@@ -814,10 +813,10 @@ export function WordStudySheet({
                   teológicas do aplicativo Strong não fazem parte desta
                   base; nenhum texto foi criado para preencher a seção. */}
               <section className="space-y-1.5 pt-1">
-                <h4 className="text-sm font-semibold tracking-[0.08em] text-[var(--dalet-olive-950)]">
+                <h4 className="text-base font-semibold tracking-[0.08em] text-[var(--dalet-olive-950)]">
                   NOTAS
                 </h4>
-                <p className="text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
+                <p className="text-base leading-relaxed text-[var(--dalet-ink-muted)]">
                   Ainda não há notas de estudo revisadas para esta palavra
                   na base do Dalet.
                 </p>
@@ -826,7 +825,7 @@ export function WordStudySheet({
               {/* OCORRÊNCIAS do Strong em toda a Bíblia */}
               <section className="space-y-2">
                 <div className="flex items-baseline justify-between gap-2">
-                  <h4 className="text-sm font-semibold tracking-[0.08em] text-[var(--dalet-olive-950)]">
+                  <h4 className="text-base font-semibold tracking-[0.08em] text-[var(--dalet-olive-950)]">
                     OCORRÊNCIAS (
                     {strongLoading && strongItems.length === 0
                       ? '…'
@@ -835,9 +834,9 @@ export function WordStudySheet({
                   </h4>
                 </div>
                 {strongError ? (
-                  <p className="text-xs text-[#844332]">{strongError}</p>
+                  <p className="text-sm text-[#844332]">{strongError}</p>
                 ) : strongItems.length === 0 && !strongLoading ? (
-                  <p className="text-xs text-[var(--dalet-ink-muted)]">
+                  <p className="text-sm text-[var(--dalet-ink-muted)]">
                     Nenhuma ocorrência de {strongCode} no interlinear.
                   </p>
                 ) : (
@@ -866,16 +865,16 @@ export function WordStudySheet({
                   ocorre, com o aviso explícito. Nada copiado de outro
                   app, nada inventado. */}
               <section className="space-y-2 pt-3 border-t border-[var(--dalet-border)]">
-                <h4 className="text-sm font-semibold tracking-[0.08em] text-[var(--dalet-olive-950)]">
+                <h4 className="text-base font-semibold tracking-[0.08em] text-[var(--dalet-olive-950)]">
                   REFERÊNCIAS CRUZADAS
                 </h4>
-                <p className="text-[11px] leading-relaxed text-[var(--dalet-ink-subtle)]">
+                <p className="text-[13px] leading-relaxed text-[var(--dalet-ink-subtle)]">
                   A base de referências cruzadas ainda não existe no
                   Supabase. Por enquanto, estas são passagens onde este
                   mesmo Strong ocorre — toque para abrir.
                 </p>
                 {strongItems.length === 0 ? (
-                  <p className="text-xs text-[var(--dalet-ink-muted)]">
+                  <p className="text-sm text-[var(--dalet-ink-muted)]">
                     {strongLoading
                       ? 'Consultando…'
                       : `Nenhuma ocorrência de ${strongCode} no interlinear.`}
@@ -893,7 +892,7 @@ export function WordStudySheet({
                           key={item.id}
                           type="button"
                           onClick={() => jumpToItem(item)}
-                          className="rounded-full border border-[var(--dalet-gold-500)] px-3 py-1.5 font-dalet-mono text-xs font-medium text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] cursor-pointer"
+                          className="rounded-full border border-[var(--dalet-gold-500)] px-3 py-1.5 font-dalet-mono text-sm font-medium text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] cursor-pointer"
                         >
                           {item.reference}
                         </button>
@@ -901,7 +900,7 @@ export function WordStudySheet({
                   </div>
                 )}
                 {strongPage < strongPages && (
-                  <p className="text-[11px] text-[var(--dalet-ink-subtle)]">
+                  <p className="text-[13px] text-[var(--dalet-ink-subtle)]">
                     Carregue mais ocorrências acima para ver mais
                     referências aqui.
                   </p>
@@ -910,6 +909,19 @@ export function WordStudySheet({
             </>
           )}
         </>
+      )}
+
+      {/* Trocar de livro: no fim do painel, para a palavra original
+          gigante ficar visível no topo ao abrir (pedido do Genildo).
+          Abre o seletor de livros por cima deste sheet. */}
+      {onOpenBookSelector && (
+        <button
+          type="button"
+          onClick={onOpenBookSelector}
+          className="w-full rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 px-3 py-3 text-base font-medium text-[var(--dalet-olive-900)] hover:border-[var(--dalet-gold-500)] transition-colors cursor-pointer"
+        >
+          Trocar livro · ver os 66 livros
+        </button>
       )}
     </div>
   );
