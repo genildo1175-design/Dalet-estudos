@@ -1,4 +1,8 @@
 import { BIBLICAL_BOOKS, type BiblicalTestament } from '../data/biblicalBooks';
+import {
+  CROSS_REFERENCES_ATTRIBUTION,
+  fetchCrossReferencesForVerse,
+} from './crossReferencesService';
 import type { DaletIconName } from '../ui/DaletIcons';
 
 export type SearchToolId =
@@ -636,11 +640,60 @@ export async function executeAdvancedSearch(
           `O tema "${query}" ainda não tem base de dados no Supabase (não há índice de temas). Nenhum resultado foi inventado.`,
         );
 
-      case 'referencias-cruzadas':
-        return emptyReadyResponse(
-          payload,
-          `As referências cruzadas de "${query}" ainda não têm base de dados no Supabase. Nenhuma conexão foi inventada.`,
+      case 'referencias-cruzadas': {
+        // Base real: dalet_cross_references (OpenBible.info/TSK,
+        // CC BY 4.0), ordenada pelos votos da comunidade.
+        const ref = parseBibleReference(query);
+        if (!ref || ref.chapter === null || ref.verse === null) {
+          return emptyReadyResponse(
+            payload,
+            `Não entendi a referência "${query}". Use o formato "Livro capítulo:versículo" (ex.: Gn 1:1, Romanos 8:28).`,
+          );
+        }
+        const result = await fetchCrossReferencesForVerse(
+          ref.bookId,
+          ref.chapter,
+          ref.verse,
+          limit,
+          offset,
         );
+        const items: AdvancedSearchResultItem[] = result.items.map(
+          (item) => ({
+            id: `xref-${item.bookId}-${item.chapter}-${item.verseStart}-${item.chapterEnd}-${item.verseEnd}`,
+            reference: `${item.bookName} ${item.chapter}:${item.verseStart}${
+              item.chapterEnd !== item.chapter
+                ? `–${item.chapterEnd}:${item.verseEnd}`
+                : item.verseEnd !== item.verseStart
+                  ? `–${item.verseEnd}`
+                  : ''
+            }`,
+            bookName: item.bookName,
+            chapter: item.chapter,
+            verse: item.verseStart,
+            text: item.text,
+            highlightedTerm: `${item.votes.toLocaleString('pt-BR')} votos`,
+            originalLanguage:
+              item.testament === 'AT' ? 'Hebraico' : 'Grego',
+            translationLabel: 'ARC · Supabase',
+            isLayoutSpecimen: false,
+          }),
+        );
+        return {
+          status: 'ready',
+          provider: 'supabase',
+          message:
+            result.totalCount === 0
+              ? `Nenhuma referência cruzada registrada para "${query}" na base. Nenhuma conexão foi inventada.`
+              : `${result.totalCount.toLocaleString('pt-BR')} referências cruzadas de "${query}", das mais relevantes para as menos. ${CROSS_REFERENCES_ATTRIBUTION}`,
+          payload,
+          items,
+          totalCount: result.totalCount,
+          totalPages:
+            result.totalCount === 0
+              ? 0
+              : Math.max(1, Math.ceil(result.totalCount / limit)),
+        };
+      }
 
       case 'numero-strong': {
         const defaultPrefix =
