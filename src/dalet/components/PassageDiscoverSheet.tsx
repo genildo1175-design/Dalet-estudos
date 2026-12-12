@@ -2,9 +2,8 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
 import { BOOK_INTRODUCTIONS } from '../data/bookIntroductions';
 import {
-  CLASSIC_COMMENTARY_CREDIT,
   CLASSIC_COMMENTARY_SEAL,
-  classicCommentaryFor,
+  classicCommentariesFor,
 } from '../data/classicCommentary';
 import { CROSS_REFERENCES_ATTRIBUTION } from '../services/crossReferencesService';
 import {
@@ -56,10 +55,19 @@ export function PassageDiscoverSheet({
 
   const book = bookId ? BIBLICAL_BOOKS.find((b) => b.id === bookId) : null;
   const intro = bookId ? BOOK_INTRODUCTIONS[bookId] : undefined;
-  const commentary =
+  const commentaries =
     bookId && chapter && verse
-      ? classicCommentaryFor(bookId, chapter, verse)
-      : null;
+      ? classicCommentariesFor(bookId, chapter, verse)
+      : [];
+  // Acordeão de comentaristas: um aberto por vez, Matthew Henry primeiro.
+  const [openCommentaryAuthor, setOpenCommentaryAuthor] = useState<
+    string | null
+  >(null);
+  useEffect(() => {
+    setOpenCommentaryAuthor(commentaries[0]?.author.id ?? null);
+    // Reinicia o acordeão quando a passagem muda.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reference]);
 
   useEffect(() => {
     if (!reference || !bookId || !chapter || !verse) {
@@ -179,29 +187,76 @@ export function PassageDiscoverSheet({
           )}
         </section>
 
-        {/* Comentário clássico da passagem */}
+        {/* Comentários clássicos da passagem, em acordeão por autor */}
         <section className="space-y-3">
           <SectionTitle>Comentário</SectionTitle>
-          {commentary ? (
+          {commentaries.length > 0 ? (
             <>
-              <p className="text-[var(--dalet-ink-muted)]">
-                {commentary.textPt}
+              <p className="text-sm text-[var(--dalet-ink-muted)]">
+                Comentaristas clássicos em domínio público sobre esta
+                passagem. Toque num nome para abrir o comentário dele.
               </p>
-              <p className="text-xs text-[var(--dalet-ink-subtle)]">
-                {CLASSIC_COMMENTARY_CREDIT} · sobre {book.name}{' '}
-                {commentary.chapter}:{commentary.verseStart}
-                {commentary.verseEnd > commentary.verseStart
-                  ? `–${commentary.verseEnd}`
-                  : ''}
-                . {CLASSIC_COMMENTARY_SEAL}.
-              </p>
+              <div className="overflow-hidden rounded-xl border border-[var(--dalet-border)]">
+                {commentaries.map(({ author, section }, index) => {
+                  const isOpen = openCommentaryAuthor === author.id;
+                  return (
+                    <div
+                      key={author.id}
+                      className={
+                        index > 0
+                          ? 'border-t border-[var(--dalet-border)]'
+                          : undefined
+                      }
+                    >
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() =>
+                          setOpenCommentaryAuthor(isOpen ? null : author.id)
+                        }
+                        className="flex w-full min-h-[52px] items-center justify-between gap-3 px-4 py-3 text-left cursor-pointer"
+                      >
+                        <span className="min-w-0">
+                          <span className="block font-semibold text-[var(--dalet-olive-950)]">
+                            {author.name}
+                          </span>
+                          <span className="block text-xs text-[var(--dalet-ink-subtle)]">
+                            {author.years} · {author.work}
+                          </span>
+                        </span>
+                        <span
+                          aria-hidden
+                          className="shrink-0 text-lg text-[var(--dalet-gold-700)]"
+                        >
+                          {isOpen ? '▾' : '▸'}
+                        </span>
+                      </button>
+                      {isOpen ? (
+                        <div className="space-y-2 px-4 pb-4">
+                          <p className="text-[var(--dalet-ink-muted)]">
+                            {section.textPt}
+                          </p>
+                          <p className="text-xs text-[var(--dalet-ink-subtle)]">
+                            {author.credit} · sobre {book.name}{' '}
+                            {section.chapter}:{section.verseStart}
+                            {section.verseEnd > section.verseStart
+                              ? `–${section.verseEnd}`
+                              : ''}
+                            . {CLASSIC_COMMENTARY_SEAL}.
+                          </p>
+                        </div>
+                      ) : null}
+                    </div>
+                  );
+                })}
+              </div>
             </>
           ) : (
             <p className="text-[var(--dalet-ink-muted)]">
               O comentário clássico para esta passagem ainda está em
-              preparação. Estamos traduzindo, seção a seção, um comentário
-              clássico em domínio público — sem inventar texto enquanto ele
-              não chega aqui.
+              preparação. Estamos traduzindo, seção a seção, comentários
+              clássicos em domínio público — sem inventar texto enquanto eles
+              não chegam aqui.
             </p>
           )}
         </section>
