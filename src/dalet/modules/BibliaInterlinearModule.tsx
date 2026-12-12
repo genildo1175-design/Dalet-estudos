@@ -324,7 +324,7 @@ export default function BibliaInterlinearModule({
       ) : (
         <div className="rounded-md bg-[var(--dalet-surface-subtle)] border border-[var(--dalet-border)] px-4 py-3 text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
           <strong className="font-semibold text-[var(--dalet-olive-800)]">
-            Interlinear completo · Supabase:
+            Interlinear completo:
           </strong>{' '}
           {passage.sourceNotice}
         </div>
