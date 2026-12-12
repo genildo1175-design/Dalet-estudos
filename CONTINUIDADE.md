@@ -1,0 +1,183 @@
+# Dalet Estudos — Documento de Continuidade
+
+**Última atualização:** 12 dez 2026
+**Para quem é este documento:** qualquer IA ou desenvolvedor que for continuar o Dalet Estudos — aqui, no Google AI Studio (onde o app começou) ou em qualquer outro lugar. Leia este arquivo inteiro antes de mexer no código. Ele resume o que o app é, onde está tudo, o que já funciona com dados reais, o que ainda é demonstração, as regras combinadas com o dono do projeto e o roteiro do que falta, na ordem.
+
+> **Regra de ouro deste projeto:** nada de conteúdo inventado apresentado como pronto. Onde não há base real, a tela mostra estado honesto ("ainda não há…"). Toda contagem citada aqui foi verificada no servidor. Se algum número não bater com o que você encontrar, confie na verificação ao vivo (seção 8) e corrija este documento.
+
+---
+
+## 1. O que é o Dalet Estudos
+
+Aplicativo completo de **estudo bíblico e exegese**, inspirado no aplicativo **Bíblia Strong**, voltado para estudantes e professores da Bíblia. A visão do dono, Genildo: ter todas as funcionalidades do Strong e mais — textos originais (hebraico e grego), interlinear palavra por palavra, léxico com números Strong em português, referências cruzadas, mapas, comentários, áudio, estudos e ferramentas de exegese — funcionando **offline no celular e também na rede**, e publicado na **Play Store**.
+
+O projeto começou no Google AI Studio (Gemini) e foi trazido para continuar com Muse como projetista/desenvolvedor responsável por arquitetura, segurança e desempenho. Genildo trabalha pelo celular, em português, muitas vezes por voz transcrita ("sopa base" = Supabase, "get rubi" = GitHub). Comunicação com ele: português, passos pequenos, um arquivo SQL por vez quando houver importação, e aprovação dele antes de cada publicação no link.
+
+## 2. Onde está tudo
+
+| O quê | Onde |
+|---|---|
+| Código-fonte | GitHub: `https://github.com/genildo1175-design/Dalet-estudos.git`, branch `main` (repositório público em dez/2026) |
+| App no ar (link de teste/produção) | https://dalet-estudos.vercel.app/ |
+| Hospedagem | Vercel, projeto `dalet-estudos` na conta de Genildo (plano hobby, framework Vite, build `npm run build`, saída `dist/`, install `npm install`) |
+| Banco de dados | Supabase de Genildo: `https://yfldmwwdhitdqfglkuaq.supabase.co` |
+| Relatórios de cada etapa | Arquivos `*.md` na raiz do projeto (ver seção 5.4) |
+| Roteiro completo | `ROADMAP-STRONG.md` (atenção: escrito em 11 dez 2026, **antes** da tradução PT e das referências cruzadas — onde ele diz "falta", confira a seção 4 deste documento) |
+
+**Chaves — leia com atenção:**
+- A chave **anon** do Supabase é pública de leitura, vai dentro do app e fica nas variáveis de ambiente da Vercel (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`). Ela não está escrita neste documento de propósito; quem precisar dela a encontra nas configurações do projeto na Vercel/Supabase.
+- **Nunca** peça, receba ou guarde `service_role`, senha do banco, login do Supabase ou chave de IA no chat, no código ou em arquivos. Escrita no banco é feita **só** por Genildo rodando SQL no SQL Editor do Supabase. Chave de IA, quando existir, fica **só no servidor**.
+
+### Estrutura do código
+
+```
+dalet-estudos/
+├── CONTINUIDADE.md          ← este documento (leia primeiro)
+├── ROADMAP-STRONG.md        ← roteiro para o nível do Strong
+├── DEPLOY.md                ← guia de deploy (parte dele já foi cumprida)
+├── *.md                     ← um relatório por etapa/correção (seção 5.4)
+├── package.json             ← scripts: dev, build, lint (tsc), preview
+├── server.ts                ← servidor Express (proxy /api/bible/* + IA); NÃO roda no deploy atual
+├── index.html, vite.config.ts, tsconfig.json
+├── src/
+│   └── dalet/
+│       ├── modules/         ← as telas (Leitor, Dicionário, Descobrir, Pesquisa…)
+│       ├── components/      ← painéis e folhas (WordStudySheet, VerseStudyPanel, ReaderBookSelector…)
+│       ├── services/        ← acesso a dados (Supabase via REST/RPC)
+│       ├── ui/              ← DaletBottomSheet (painéis de baixo para cima, com camadas)
+│       ├── navigation/, registry/, types/
+│       └── (pastas por domínio: exegesis/, interlinear/, morphology/,
+│            hebrew-lexicon/, greek-lexicon/, notes/, cross-references/…)
+└── supabase/
+    ├── migrations/          ← 001 (base Strong), 002 (RPCs)
+    ├── data/                ← lotes de importação do Strong (15 arquivos)
+    ├── phase2-interlinear/  ← 003, 004 + lotes do interlinear + gerador Python
+    ├── phase1-pt/           ← 005, 006, 007 + lotes da tradução PT
+    └── cross-references/    ← 008 + 18 lotes de referências cruzadas + gerador
+```
+
+## 3. Arquitetura
+
+- **Frontend:** React 19 + Vite + TypeScript + Tailwind. É um app web de página única com ~33 módulos/telas.
+- **Dados:** o frontend fala **direto com o Supabase via REST/RPC** usando a chave anon de leitura. Não há backend próprio no caminho normal.
+- **Servidor Express (`server.ts`):** só faz o proxy `/api/bible/*` (fallback quando as variáveis `VITE_*` não estão no build) e as rotas de IA (`/api/assistant/investigate`, `/api/exegesis/gemini-assist`, `/api/hermeneutics/gemini-assist`, modelo Gemini, rate limit em memória por IP). **Ele não roda no deploy atual.**
+- **Deploy atual:** só-estático na Vercel, a partir do GitHub. Funciona quase tudo (leitura, Strong, interlinear, morfologia, concordância, pesquisa, Descobrir, referências cruzadas, exegese com dados reais, Caderno). Só a IA precisa do servidor Node; sem ele, responde erro limpo (503 gracioso) e nada quebra.
+- **IA dentro do app (desejo de Genildo, ainda desligada):** para ligar faltam (1) o servidor rodando em produção — adaptar o Express para Vercel Functions (`api/index.ts` + `vercel.json`) ou hospedar o Node em outro lugar — e (2) um provedor/modelo gratuito escolhido (opções já levantadas: Google Gemini API free tier, Groq, OpenRouter `:free`, Cloudflare Workers AI) com a chave **só no servidor**. A IA deve responder fundamentada primeiro nos dados bíblicos do Supabase (RAG), não inventando. Muse não pode ser embutido gratuitamente no app.
+- **Offline + online (arquitetura pretendida, ainda não implementada):** Supabase como fonte na nuvem e banco/cache local no aparelho, com sincronização. Hoje **não há offline de verdade**: sem rede, só funcionam os dados salvos em `localStorage` (notas, destaques, favoritos, posição de leitura, tamanho da fonte). Não há service worker, manifest/PWA, SQLite local nem login.
+- **Identificadores de livro:** `book_id` são strings curtas em português (`gen`, `mat`, `mar`, `luc`, `joa`, `ato`, `rom`, `1co`, `efe`, `fil`, `tia`, `apo`…), não números. Antes de presumir um novo, confira em `dalet_books` ou no código. As referências cruzadas usam `book_order` 1–66 de `dalet_books`.
+
+## 4. Estado atual (números verificados no servidor)
+
+### Bases de dados no Supabase
+
+| Base | Estado verificado |
+|---|---|
+| Bíblia ARC | `verses` = 31.107 versículos |
+| Bíblia CVC | `verses_cvc` = 32.661 versículos |
+| Strong completo | `strong_entries` = **14.197** verbetes (hebraico 8.674 + grego 5.523; 101 números gregos nunca foram atribuídos por Strong, ex.: G2717 — código válido sem verbete mostra aviso honesto) |
+| Strong em português | **14.178 verbetes com `definition_pt`**, status `'ia'`, selo "traduzida por IA — não revisada"; **19 sem tradução** porque a fonte não traz definição (nada inventado). Tradução feita a partir do original de Strong (1890/1894, domínio público) com glossário. A tradução da SBB é protegida: **nunca copiar nem consultar para conferir** |
+| Categoria gramatical | **13.748 verbetes** com categoria real derivada da morfologia dos tokens (ex.: H7225 = "Substantivo feminino"); 449 sem, porque não aparecem no interlinear |
+| Raiz/derivação | **11.231 verbetes** com `root_code`; derivação exibida em português ("da mesma raiz que H7218") |
+| Interlinear completo | `interlinear_words` = **443.061 tokens** (AT 305.507, NT 137.554), 31.069 versículos, 98,54% com Strong. Fontes: MorphHB/WLC e MorphGNT/SBLGNT. `portuguese_text`/`portuguese_order` **NULL em todos** (tradução PT por palavra ainda não existe — Fase 2b) |
+| Referências cruzadas | `dalet_cross_references` = **344.799** referências (OpenBible.info, CC BY 4.0, base clássica do Treasury of Scripture Knowledge, ordenadas por votos; atribuição exibida no app). Gn 1:1 tem 61, topo João 1:1–3 |
+| Livros | `dalet_books` = 66 |
+
+Contagens de ocorrência por verbete já foram calculadas (`occurrences_count`): H1254 = 54, G3056 = 330, G3588 = 19.769, H0430 = 2.598. Concordância: "Deus" (palavra exata) = 3.880.
+
+### Telas que funcionam com dados reais
+
+- **Leitor bíblico** (ARC/CVC): abre em Gênesis 1 na primeira vez e depois lembra a última posição; seletor de livros em etapas (livros em grade → capítulos → versículos) por cima de tudo; tocar no título do livro abre o seletor; tocar no versículo abre as propriedades (favoritar, cores de destaque, anotar, compartilhar com texto completo); tocar numa palavra abre o painel da palavra; tocar no número do versículo mostra as ocorrências dos assuntos daquele versículo. Fonte padrão 18px, ajustável pelo controle Aa (15–24) e salva no aparelho.
+- **Painel da palavra** (modelo Strong): abre direto na ficha, palavra original gigante no topo com áudio por síntese de voz do aparelho, transliteração, Strong, pronúncia, categoria, raiz/derivação em português, ocorrências totais, SIGNIFICADOS em português, ocorrências com "carregar mais" e REFERÊNCIAS CRUZADAS reais no final — tudo revelado pelo scroll vertical.
+- **Dicionário Strong, Léxico hebraico, Léxico grego, Morfologia, Concordância:** reais, via RPCs.
+- **Bíblia interlinear:** real, versículo a versículo do banco (Gn 1:1 = 7 tokens, Jo 1:1 = 17). "Ordem em português" cai para a ordem original com aviso, porque não há tradução por palavra.
+- **Descobrir/Busca:** campo "Buscar na Bíblia e no acervo", abas Para você / Esboços / Original / Estudos, 29 cartões de vitrine do original com tradução PT e ocorrências reais, busca real por palavra PT, referência ("Romanos 8:1"), código Strong, transliteração e significado PT. Esboços/Estudos mostram só notas reais do usuário, senão estado honesto.
+- **Pesquisa Avançada:** real (palavra, expressão, número Strong, referência com parser em português, raízes via morfologia, referências cruzadas). Ferramenta "tema" segue sem base (0 itens, mensagem honesta).
+- **Estudo & Exegese / Laboratório de Exegese:** real para qualquer versículo — texto e comparação ARC × CVC, todas as palavras no original com morfologia/categoria/significado PT/ocorrências, referências cruzadas reais, sequência morfológica. A parte de IA e o gênero/contexto editorial mostram estado honesto onde não há base.
+- **Caderno de Estudos:** real, salvo em `localStorage` no aparelho (criar/editar/buscar/excluir, referência com parser PT, "Abrir no Leitor"). Sem sincronização na nuvem (precisa de login).
+- **Referências Cruzadas (módulo):** real via RPC. A base não classifica a natureza da ligação (citação/alusão/tipologia), então tudo sai como relação temática com justificativa explícita — não inventar classificação.
+
+### O que ainda é demonstração ou estado honesto (não fingir que está pronto)
+
+- **Comentários bíblicos** (módulo e aba do painel): sem base; RPC `dalet_commentary_library_search` não existe.
+- **Mapas/Atlas, História/Cronologia, Arqueologia, Personagens, Calendário, Civilizações, Genealogias, Tabernáculo, Simbolismo:** módulos existem, RPCs não; caem para dados demonstrativos embutidos ou estado honesto.
+- **Sintaxe:** sem treebank (MorphHB/MorphGNT não trazem); a RPC `dalet_syntax_analyze` não foi criada de propósito.
+- **NOTAS do painel da palavra, tema na Pesquisa Avançada, estudos/aulas/esboços/perguntas/raio-X prontos:** não existem; conteúdo editorial é trabalho de pessoas (Fase 4 do roteiro).
+- **IA do app:** desligada (ver seção 3).
+- **Offline, login, sincronização, app de loja:** não existem (ver seção 7).
+- Detalhes menores conhecidos: mapeamento palavra clicada → Strong é aproximação por posição + glossário (exato só com a Fase 2b); 121 definições de Strong vieram truncadas da fonte e foram traduzidas como estão; busca por expressão é substring ("amor" casa "amorreu").
+
+## 5. Como trabalhar no projeto
+
+### 5.1 Rodar local
+
+```bash
+npm install        # puro, sem --legacy-peer-deps (esbuild ^0.28.0, ver CORRECAO-NPM-INSTALL.md)
+npm run dev        # tsx server.ts — Vite em middleware + /api no mesmo processo
+npm run lint       # tsc --noEmit (tem que dar 0 erros)
+npm run build      # vite build → dist/
+```
+
+Variáveis locais em `.env.local` (nunca commitar): `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` e, para o servidor, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `GEMINI_API_KEY` (opcional). O `server.ts` carrega `.env.local` antes de `.env`. Sem as `VITE_*`, a leitura quebra no deploy estático — elas são embutidas no JavaScript **na hora do build**.
+
+### 5.2 Publicar no link
+
+Fluxo estabelecido e aprovado por Genildo (ele aprova cada publicação):
+
+1. Conferir o código: `npm run lint` (0 erros) e `npm run build` OK.
+2. Push dos arquivos alterados/novos para o GitHub (`main`). **Não** subir `node_modules/`, `dist/`, `.env`, chaves nem os lotes grandes de dados (seção 5.3).
+3. Deploy na Vercel a partir do Git (projeto `dalet-estudos`). As variáveis `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` já estão configuradas para production + preview; se um dia mudarem, é preciso rebuild.
+4. Aguardar o deploy ficar READY e **verificar ao vivo** antes de reportar: página responde, e a funcionalidade alterada funciona (ex.: Gn 1:1, H1254, busca). Declarar a largura de tela verificada — o teste de toque no celular de verdade é feito por Genildo no aparelho dele.
+
+### 5.3 Importar dados no Supabase (disciplina que funcionou)
+
+1. Prepare a migration SQL **idempotente** (rodar duas vezes não quebra nem duplica) e os lotes de dados em arquivos pequenos o bastante para o SQL Editor no celular. Lotes de ~550–600 KB / 20.000 linhas simples funcionaram; tokens do interlinear precisaram de arquivos de 2.000 linhas. Um lote grande demais pode mostrar "Success" no celular **sem importar nada** — já aconteceu.
+2. Entregue **um arquivo por vez** para Genildo rodar no SQL Editor, dizendo a contagem total esperada depois dele.
+3. **Verifique a contagem e a fronteira no servidor** (leitura via anon: `GET /rest/v1/<tabela>?select=...` com `Prefer: count=exact`, lendo `Content-Range`; RPCs via `POST /rest/v1/rpc/<nome>`) antes de entregar o próximo. Nunca confie só no "Ok"/"Success" do celular.
+4. Migrations já aplicadas, em ordem: `001` base Strong, `002` RPCs, `003` interlinear, `004` correção de desempenho da morfologia, `005` status da tradução PT, `006` exibição PT nas RPCs, `007` categoria/raiz/derivação, `008` referências cruzadas. A próxima é a `009`.
+
+**O que NÃO está no GitHub:** os lotes grandes de dados — interlinear (~160 MB nos 45 lotes originais; a pasta local `supabase/phase2-interlinear/data/` é ainda maior com os arquivos divididos), e por tamanho também ficaram fora outros lotes e o `package-lock.json` regenerado. Para regenerar: `supabase/phase2-interlinear/import_interlinear.py` (interlinear, a partir de MorphHB/MorphGNT), `supabase/cross-references/generate_cross_references.py` (OpenBible.info), `supabase/import_strong.mjs` (Strong), geradores em `supabase/phase1-pt/`. Os dados já estão no Supabase; os lotes só são necessários para recriar o banco do zero — nesse caso, suba-os via Release do GitHub ou Git LFS, não no repositório comum.
+
+### 5.4 Relatórios (leia o da etapa antes de mexer nela)
+
+Na raiz: `ANALISE-DALET.md` (análise inicial), `TESTE-APP.md`, `ROADMAP-STRONG.md`, `DEPLOY.md`, `FASE1-PT-PLANO.md`, `DESCOBRIR-BUSCA.md`, `ESTUDO-EXEGESE.md`, `REVISAO-PAINEL-PALAVRA.md`, `PESQUISA-AVANCADA.md`, `CADERNO-ESTUDOS.md`, `LIGACAO-INTERLINEAR.md`, `AJUSTE-BASE-NOVA.md`, `CORRECAO-NPM-INSTALL.md` e os `LEITOR-*.md` (destaque/compartilhar, seletor de livros, palavra clicada, modelo Strong, topo limpo, abertura, etapas, grade/fonte 18). Em `supabase/`: `README_SUPABASE_STRONG.md`, `RESUMO_STRONG.md`, `phase2-interlinear/README_FASE2.md`, `phase1-pt/README_FASE1_PT.md`, `cross-references/README_REFERENCIAS_CRUZADAS.md`. Validadores locais (PGlite) acompanham cada base: `validate_*.mjs`.
+
+## 6. Decisões e regras combinadas com Genildo
+
+Estas regras vieram de testes reais dele no celular. Não as desfaça sem ele pedir:
+
+1. **Telas firmes:** nenhuma rolagem horizontal no celular, em nenhuma tela. Conteúdo quebra linha e cabe na largura.
+2. **Painéis abrem de baixo para cima** (bottom sheet), por cima de tudo quando preciso (camadas do `DaletBottomSheet`: `sheet` z-50, `top` z-80, `max` z-100, com portal no body). O seletor de livros fica na camada máxima.
+3. **Seletor de livros em etapas e grade:** tocar no título do livro abre os 66 livros em grade de cartões (como capítulos/versículos), depois capítulos, depois versículos. Áreas de toque grandes (≥48px).
+4. **Fontes grandes e legíveis**, com padrão de leitura **18px ajustável pelo usuário** (Aa) e salvo no aparelho. A palavra original no painel é gigante; o português, menor acima dela.
+5. **Nenhum item sem resposta:** nada de "não categorizado" quando o dado existe; e onde o dado não existe, dizer isso honestamente em vez de inventar.
+6. **Tudo da palavra na tela, revelado pelo scroll:** ao abrir o painel, a palavra original gigante já está visível no topo; descendo vêm significados, ocorrências e referências cruzadas no final, sem nada cortado nem escondido.
+7. **Topo do Leitor limpo:** propriedades do versículo só aparecem ao tocar no versículo; nada duplicado na barra fixa.
+8. **Nada de conteúdo inventado como pronto:** estudos, comentários, notas e classificações só entram com base real e fonte/licença verificadas; demonstração tem que estar rotulada como demonstração.
+9. **Tradução da SBB nunca copiar nem consultar** para conferir tradução. Fontes usadas são domínio público ou licença aberta, com atribuição quando exigida (ex.: OpenBible.info CC BY 4.0).
+10. **Segurança:** chaves secretas nunca no chat, no código ou em relatórios; escrita no banco só via SQL rodado por Genildo; IA só com chave no servidor.
+11. **O app final mantém todas as telas** das fotos do Google AI Studio (Início, Bíblia, Curso, Esboços, Estudos, Eu; menu lateral completo; painel Estudo do Versículo). A prévia de 4 abas feita no caminho não é o app final.
+12. **Publicação com aprovação:** propor a mudança, Genildo aprova, publica e verifica ao vivo antes de reportar.
+
+## 7. Roteiro do que falta (na ordem; detalhe em ROADMAP-STRONG.md)
+
+Já concluídos do roteiro original: **Fase 1** (verbetes em português — falta a parte por palavra e a revisão humana), **Fase 2** (tela Descobrir/Busca) e as **referências cruzadas** (que estavam na Fase 7). Próximos passos, na ordem combinada:
+
+1. **Áudio do capítulo (Fase 3A):** narração com a síntese de voz do aparelho (grátis, imediata, offline): play/pause, velocidade, versículo destacado. Depois, se Genildo quiser, áudio gravado por voz humana com licença (Fase 3B — não existe gravação aberta gratuita da ARC completa para redistribuir).
+2. **Conteúdo editorial (Fase 4):** comentários de domínio público primeiro (Matthew Henry — verificar a licença da tradução em português antes de usar; a obra original é livre, a tradução pode não ser), depois estudos/aulas/esboços/perguntas/raio-X próprios com formato fixo, autor e revisão. Decisões de Genildo: qual comentário importar, quem escreve e quem revisa, ritmo de produção. É a fase mais longa e depende de pessoas, não de código.
+3. **Offline completo (Fase 5):** banco local SQLite com Bíblia + Strong + interlinear baixáveis por livro/testamento, service worker na web (offline parcial), sincronização de notas/favoritos/destaques com login (decidir: e-mail/senha ou social; Supabase Auth é o caminho natural).
+4. **Play Store (Fase 6):** empacotar com Capacitor (o código já é Vite/React), conta de desenvolvedor Google Play (US$ 25, pagamento único), ícone, política de privacidade, classificação etária, build assinado. Android primeiro; iOS depois, se quiser.
+5. **IA ligada (Fase 7):** servidor em produção + provedor gratuito escolhido + chave só no servidor, respostas fundamentadas nos dados do Supabase (ver seção 3).
+6. **Tradução palavra por palavra (Fase 2b):** preencher `portuguese_text`/`portuguese_order` nos 443.061 tokens — destrava alinhamento exato palavra PT → Strong e "Ordem em português" no interlinear. Não existe fonte aberta pronta; é trabalho de tradução/alinhamento com revisão.
+7. **Revisão humana da tradução dos verbetes:** amostra dos mais frequentes primeiro; quem revisa ainda não foi definido. Sem revisor, tudo fica com o selo "traduzida por IA — não revisada".
+8. **Bases restantes:** atlas/mapas, arqueologia, personagens, cronologia, calendário, civilizações, genealogias, tabernáculo, simbolismo, sintaxe (exige treebank), comparação com mais traduções (cada uma com sua licença), tema na Pesquisa Avançada. Cada uma com fonte aberta verificada e importação na disciplina da seção 5.3 — ou esconder o módulo até ter base.
+
+## 8. Como retomar (instruções para a próxima IA/desenvolvedor)
+
+1. **Leia, nesta ordem:** este documento, `ROADMAP-STRONG.md` (lembrando o aviso da seção 2) e o relatório da área em que for mexer.
+2. **Verifique o estado antes de mexer:** abra https://dalet-estudos.vercel.app/ e confira Leitor (Gn 1:1), Dicionário (H1254 em português), Descobrir e um painel de palavra com referências cruzadas. Confira as contagens no Supabase via leitura anon (seção 4) — `strong_entries` 14.197, `interlinear_words` 443.061, `dalet_cross_references` 344.799. Se algo divergir, investigue antes de construir em cima.
+3. **Rode local:** `npm install`, crie `.env.local` com as variáveis `VITE_*` (seção 5.1), `npm run lint` tem que dar 0 erros e `npm run build` tem que passar antes de qualquer mudança sua.
+4. **Trabalhe em passos pequenos com Genildo:** proponha, ele aprova, você publica e verifica ao vivo (seção 5.2). Importação de dados: um SQL por vez, com contagem esperada e verificação no servidor (seção 5.3).
+5. **Respeite as regras da seção 6** — principalmente telas firmes, painéis de baixo para cima, fontes legíveis, nada inventado e nenhuma chave secreta no chat/código.
+6. **Atualize este documento** a cada etapa concluída (números, estado das telas, próximo passo) e escreva o relatório da etapa na raiz, no padrão dos existentes. É assim que o próximo — humano ou IA — pega o trabalho do ponto exato.
+
+**Ponto exato onde o trabalho parou (12 dez 2026):** app publicado e verificado no link, com Strong em português, interlinear, Descobrir, referências cruzadas e Estudo & Exegese reais. Próximo passo do roteiro: **áudio do capítulo com a voz do aparelho (Fase 3A)**, aguardando o "continue" de Genildo.
