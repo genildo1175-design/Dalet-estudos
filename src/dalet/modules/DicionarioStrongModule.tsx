@@ -54,14 +54,21 @@ export default function DicionarioStrongModule({
     useState<StudyHandoffContext | null>(() =>
       readStudyHandoffForModule('dicionario-strong', selectedTool),
     );
+  const directSelectedCode =
+    selectedTool?.targetModuleId === 'dicionario-strong'
+      ? (parseStrongCode(selectedTool.code)?.code ?? null)
+      : null;
   const [activeArea, setActiveArea] = useState<StrongLexiconArea>(() =>
-    incomingContext?.testament === 'NT' ? 'grego' : 'hebraico',
+    directSelectedCode?.startsWith('G') || incomingContext?.testament === 'NT'
+      ? 'grego'
+      : 'hebraico',
   );
   const [searchMode, setSearchMode] = useState<StrongSearchMode>('all');
   const [searchQuery, setSearchQuery] = useState(
-    () => incomingContext?.selectedTerm ?? '',
+    () => directSelectedCode ?? incomingContext?.selectedTerm ?? '',
   );
   const [selectedCode, setSelectedCode] = useState<string | null>(() => {
+    if (directSelectedCode) return directSelectedCode;
     if (!incomingContext?.selectedTerm) return null;
     const area: StrongLexiconArea =
       incomingContext.testament === 'NT' ? 'grego' : 'hebraico';
@@ -69,6 +76,19 @@ export default function DicionarioStrongModule({
   });
 
   useEffect(() => {
+    // Cartões do Descobrir (e outras telas) podem abrir a ficha direto
+    // pelo código Strong da ferramenta selecionada, sem depender de um
+    // contexto de versículo do Leitor.
+    if (selectedTool?.targetModuleId === 'dicionario-strong') {
+      const parsed = parseStrongCode(selectedTool.code);
+      if (parsed) {
+        setActiveArea(parsed.area);
+        setSearchQuery(parsed.code);
+        setSelectedCode(parsed.code);
+        return;
+      }
+    }
+
     const nextCtx = readStudyHandoffForModule('dicionario-strong', selectedTool);
     if (!nextCtx) return;
     const nextArea: StrongLexiconArea =

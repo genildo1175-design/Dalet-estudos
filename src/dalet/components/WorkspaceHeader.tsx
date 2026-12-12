@@ -11,6 +11,7 @@ interface WorkspaceHeaderProps {
   onToggleContextPanel: () => void;
   onOpenMobileMenu: () => void;
   onNavigateHome: (id: DaletModuleId) => void;
+  onOpenDiscover: () => void;
 }
 
 /**
@@ -23,13 +24,14 @@ export function WorkspaceHeader({
   onToggleContextPanel,
   onOpenMobileMenu,
   onNavigateHome,
+  onOpenDiscover,
 }: WorkspaceHeaderProps) {
   const [homeTheme, toggleHomeTheme] = useDaletHomeTheme();
   const isHomeDark = homeTheme === 'dark';
 
   return (
     <header
-      className={`sticky top-0 z-20 h-16 shrink-0 backdrop-blur-sm border-b px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 transition-colors ${
+      className={`sticky top-0 z-20 h-16 shrink-0 backdrop-blur-sm border-b px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 transition-colors ${
         isHomeDark
           ? 'bg-[#1D221F]/95 border-[#36403A] text-[#F3F0E8]'
           : 'bg-[var(--dalet-surface)]/95 border-[var(--dalet-border)] text-[var(--dalet-ink)]'
@@ -81,6 +83,23 @@ export function WorkspaceHeader({
       </div>
 
       <div className="flex items-center gap-2.5 shrink-0">
+        <button
+          type="button"
+          onClick={onOpenDiscover}
+          aria-label="Abrir busca e Descobrir"
+          title="Buscar na Bíblia e no acervo"
+          aria-current={activeModule.id === 'descobrir' ? 'page' : undefined}
+          className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+            activeModule.id === 'descobrir'
+              ? 'border-[var(--dalet-olive-900)] bg-[var(--dalet-olive-900)] text-white'
+              : isHomeDark
+                ? 'border-[#36403A] bg-[#242A27] text-[#F3F0E8] hover:border-[#D5AA4A]'
+                : 'border-[var(--dalet-border)] bg-[var(--dalet-ivory)] text-[var(--dalet-olive-900)] hover:border-[var(--dalet-gold-600)]'
+          }`}
+        >
+          <DaletIcon name="search" size={18} />
+        </button>
+
         {activeModule.supportsContextPanel && (
           <DaletButton
             variant={contextPanelOpen ? 'subtle' : 'secondary'}

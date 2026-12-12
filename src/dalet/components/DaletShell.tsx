@@ -141,6 +141,7 @@ export function DaletShell() {
           onToggleContextPanel={() => setContextPanelOpen((prev) => !prev)}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
           onNavigateHome={() => handleNavigateModule('inicio')}
+          onOpenDiscover={() => handleNavigateModule('descobrir')}
         />
 
         <div className="flex flex-1 min-h-0 overflow-hidden">
