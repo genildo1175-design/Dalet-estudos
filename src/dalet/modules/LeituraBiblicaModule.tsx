@@ -1900,7 +1900,7 @@ export default function LeituraBiblicaModule({
                   <div key={verse.number}>
                     {sectionHeading && (
                       <h3
-                        className={`font-serif font-semibold text-[var(--dalet-olive-900)] dark:text-[var(--dalet-gold-400)] ${
+                        className={`font-serif font-semibold text-[var(--dalet-wine)] ${
                           verse.number === verses[0]?.number
                             ? 'mt-1 mb-2'
                             : 'mt-5 mb-2'
