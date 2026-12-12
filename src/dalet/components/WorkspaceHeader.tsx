@@ -2,13 +2,10 @@ import { Moon, Sun } from 'lucide-react';
 import { useDaletHomeTheme } from '../services/homeTheme';
 import type { DaletModuleDefinition, DaletModuleId } from '../types/navigation';
 import { DaletBrandMark } from '../ui/DaletBrandMark';
-import { DaletButton } from '../ui/DaletButton';
 import { DaletIcon } from '../ui/DaletIcons';
 
 interface WorkspaceHeaderProps {
   activeModule: DaletModuleDefinition;
-  contextPanelOpen: boolean;
-  onToggleContextPanel: () => void;
   onOpenMobileMenu: () => void;
   onNavigateHome: (id: DaletModuleId) => void;
   onOpenDiscover: () => void;
@@ -16,12 +13,10 @@ interface WorkspaceHeaderProps {
 
 /**
  * Cabeçalho profissional com logotipo DALET (símbolo ד + nome DALET),
- * trilha contextual da seção ativa, alternador do painel direito e botão circular de tema.
+ * trilha da seção ativa e botão circular de tema.
  */
 export function WorkspaceHeader({
   activeModule,
-  contextPanelOpen,
-  onToggleContextPanel,
   onOpenMobileMenu,
   onNavigateHome,
   onOpenDiscover,
@@ -100,37 +95,6 @@ export function WorkspaceHeader({
           <DaletIcon name="search" size={18} />
         </button>
 
-        {activeModule.supportsContextPanel && (
-          <DaletButton
-            variant={contextPanelOpen ? 'subtle' : 'secondary'}
-            size="sm"
-            aria-expanded={contextPanelOpen}
-            aria-label={contextPanelOpen ? 'Ocultar painel contextual' : 'Abrir painel contextual'}
-            className={
-              isHomeDark
-                ? '!bg-[#242A27] !border-[#36403A] !text-[#F3F0E8] hover:!border-[#D5AA4A]'
-                : ''
-            }
-            leadingIcon={
-              <DaletIcon
-                name={contextPanelOpen ? 'panel-close' : 'panel-open'}
-                size={16}
-                className={
-                  contextPanelOpen
-                    ? isHomeDark
-                      ? 'text-[#D5AA4A]'
-                      : 'text-[var(--dalet-gold-700)]'
-                    : ''
-                }
-              />
-            }
-            onClick={onToggleContextPanel}
-          >
-            <span className="hidden sm:inline">
-              {contextPanelOpen ? 'Ocultar painel' : 'Painel contextual'}
-            </span>
-          </DaletButton>
-        )}
 
         {/* Botão circular de alternância de tema no extremo direito */}
         <button

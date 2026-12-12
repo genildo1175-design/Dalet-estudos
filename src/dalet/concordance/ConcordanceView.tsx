@@ -232,7 +232,7 @@ export function ConcordanceView({
             result.status === 'ready'
               ? `${result.totalOccurrences} ocorrências`
               : result.status === 'not_connected'
-                ? 'Aguardando Supabase'
+                ? 'Aguardando conexão'
                 : 'Erro na consulta';
 
           const entry: ConcordanceHistoryItem = {
@@ -340,7 +340,7 @@ export function ConcordanceView({
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--dalet-border)] pb-4">
           <div className="max-w-2xl">
             <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold)]">
-              Pesquisa Lexical & Textual · Micronúcleo Independente
+              Pesquisa Lexical & Textual
             </p>
             <h2 className="dalet-serif mt-1 text-2xl font-semibold text-[var(--dalet-text)]">
               Concordância Bíblica
@@ -356,8 +356,8 @@ export function ConcordanceView({
             <span className="inline-flex items-center gap-1.5">
               <Database className="h-3.5 w-3.5 text-[var(--dalet-olive)]" strokeWidth={1.75} />
               {isConfigured
-                ? 'Supabase conectado (consulta paginada)'
-                : 'Supabase não configurado'}
+                ? 'Base bíblica conectada'
+                : 'Base bíblica indisponível'}
             </span>
             <span aria-hidden="true">·</span>
             <span className="font-mono tabular-nums text-[var(--dalet-text-subtle)]">
@@ -652,7 +652,7 @@ export function ConcordanceView({
             <div className="flex flex-col items-center justify-center rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-6 py-12 text-center">
               <Loader2 className="h-6 w-6 animate-spin text-[var(--dalet-olive)]" />
               <p className="mt-3 text-sm font-medium text-[var(--dalet-text)]">
-                Consultando índice paginado no Supabase...
+                Consultando a base bíblica...
               </p>
               <p className="mt-1 text-xs text-[var(--dalet-text-muted)]">
                 Carregando somente a página solicitada ({pageSize} registros).
@@ -671,7 +671,7 @@ export function ConcordanceView({
                 grego, ou selecione um livro/capítulo acima para consultar o índice.
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-[var(--dalet-border)] pt-4 text-xs text-[var(--dalet-text-subtle)]">
-                <span>Paginação estrita via RPC dalet_concordance_search</span>
+                <span>Resultados por página, na ordem da Bíblia</span>
                 <span aria-hidden="true">·</span>
                 <span>Cache LRU em sessão</span>
                 <span aria-hidden="true">·</span>
@@ -700,7 +700,7 @@ export function ConcordanceView({
                   </p>
                   <h3 className="dalet-serif mt-1 text-xl font-semibold text-[var(--dalet-text)]">
                     {response.status === 'not_connected'
-                      ? 'Nenhuma ocorrência simulada sem conexão Supabase'
+                      ? 'Nenhuma ocorrência sem conexão com a base bíblica'
                       : 'Não foi possível concluir a consulta'}
                   </h3>
                 </div>
@@ -713,7 +713,7 @@ export function ConcordanceView({
               {lastExecutedQuery && (
                 <div className="mt-4 rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] p-3.5 text-xs">
                   <p className="font-semibold text-[var(--dalet-text)]">
-                    Parâmetros preparados para consulta paginada (RPC dalet_concordance_search):
+                    Consulta preparada:
                   </p>
                   <p className="mt-1 font-mono text-[11px] text-[var(--dalet-text-muted)]">
                     termo=&quot;{lastExecutedQuery.term || '—'}&quot; · modo=

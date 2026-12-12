@@ -597,7 +597,7 @@ export function WordStudySheet({
             </div>
             <p className="text-[13px] leading-relaxed text-[var(--dalet-ink-subtle)]">
               Comentários, referências cruzadas e temas sobre esta palavra ainda
-              não têm base de dados no Supabase — nada foi inventado aqui. O
+              ainda não têm base de dados no Dalet — nada foi inventado aqui. O
               interlinear e a concordância acima são os dados reais
               disponíveis até agora.
             </p>
