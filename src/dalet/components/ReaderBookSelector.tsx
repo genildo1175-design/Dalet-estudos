@@ -55,6 +55,11 @@ export function ReaderBookSelector({
     if (isOpen) {
       setDraftBook(selectedBook);
       setDraftChapter(selectedChapter);
+      // Abre sempre mostrando os 66 livros: sem isto, uma busca ou um
+      // filtro de testamento de uma abertura anterior ficava guardado
+      // e o seletor reabria "sem os livros".
+      setQuery('');
+      setTestamentFilter('ALL');
     }
   }, [isOpen, selectedBook, selectedChapter]);
 
@@ -171,7 +176,7 @@ export function ReaderBookSelector({
                   type="button"
                   onClick={() => setTestamentFilter(tab.id)}
                   aria-pressed={active}
-                  className={`px-3 py-1.5 rounded text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`min-h-[44px] px-2.5 sm:px-3 py-2 rounded text-sm font-medium whitespace-nowrap transition-colors cursor-pointer touch-manipulation ${
                     active
                       ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
                       : 'text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
@@ -214,7 +219,7 @@ export function ReaderBookSelector({
                         }
                       }}
                       aria-pressed={isActive}
-                      className={`w-full min-h-[40px] flex items-center justify-between gap-2 rounded-md px-3 py-2 text-left text-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                      className={`w-full min-h-[50px] flex items-center justify-between gap-2 rounded-md px-3.5 py-2.5 text-left text-base transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                         isActive
                           ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)] font-medium'
                           : 'bg-[var(--dalet-ivory)]/45 text-[var(--dalet-ink)] hover:bg-[var(--dalet-ivory)]'
@@ -267,14 +272,14 @@ export function ReaderBookSelector({
                     onSelectLocation(draftBook, draftChapter);
                     onClose();
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-[var(--dalet-olive-900)] px-3 py-2 text-xs font-medium text-[var(--dalet-ivory)] hover:bg-[var(--dalet-olive-800)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+                  className="min-h-[48px] inline-flex items-center gap-1.5 rounded-md bg-[var(--dalet-olive-900)] px-4 py-2.5 text-sm font-semibold touch-manipulation text-[var(--dalet-ivory)] hover:bg-[var(--dalet-olive-800)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
                 >
                   <span>Abrir {draftBook.abbr} {draftChapter}</span>
                   <DaletIcon name="arrow-right" size={14} />
                 </button>
               </div>
 
-              <p className="text-xs font-medium text-[var(--dalet-ink-muted)]">
+              <p className="text-sm font-medium text-[var(--dalet-ink-muted)]">
                 Selecione o capítulo (1–{draftBook.chapters}) — clique para ver os versículos ou duas vezes para abrir
               </p>
 
@@ -294,7 +299,7 @@ export function ReaderBookSelector({
                         onSelectLocation(draftBook, chap);
                         onClose();
                       }}
-                      className={`h-9 rounded-md font-dalet-mono text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                      className={`h-11 rounded-md font-dalet-mono text-sm font-medium touch-manipulation transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                         isDraft
                           ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)] border border-[var(--dalet-olive-900)]'
                           : isCurrent
@@ -310,7 +315,7 @@ export function ReaderBookSelector({
             </div>
 
             <div className="pt-4 border-t border-[var(--dalet-border)] space-y-2">
-              <p className="text-xs font-medium text-[var(--dalet-ink-muted)]">
+              <p className="text-sm font-medium text-[var(--dalet-ink-muted)]">
                 {loadingVerseCount
                   ? `Consultando versículos reais de ${draftBook.name} ${draftChapter}...`
                   : verseCountError
@@ -348,7 +353,7 @@ export function ReaderBookSelector({
                         onSelectLocation(draftBook, draftChapter, vNum);
                         onClose();
                       }}
-                      className="h-8 rounded bg-[var(--dalet-surface)] border border-[var(--dalet-border)] font-dalet-mono text-xs text-[var(--dalet-ink-muted)] hover:border-[var(--dalet-gold-600)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+                      className="h-11 rounded bg-[var(--dalet-surface)] border border-[var(--dalet-border)] font-dalet-mono text-sm touch-manipulation text-[var(--dalet-ink-muted)] hover:border-[var(--dalet-gold-600)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
                     >
                       {vNum}
                     </button>

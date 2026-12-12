@@ -70,6 +70,11 @@ export function DaletBottomSheet({
   const [isDragging, setIsDragging] = useState(false);
 
   const dragStartRef = useRef<{ y: number; time: number } | null>(null);
+  // Só fecha pelo fundo se o toque COMEÇOU no fundo. Sem isto, o toque
+  // que abre o sheet no celular pode gerar um clique sintético logo em
+  // seguida já com o fundo montado debaixo do dedo — o sheet abre e
+  // fecha no mesmo gesto, parecendo que não abriu.
+  const scrimPointerDownRef = useRef(false);
 
   useEffect(() => {
     if (isOpen) {
@@ -181,7 +186,14 @@ export function DaletBottomSheet({
       {/* Fundo escurecido e levemente desfocado mantendo a tela anterior visível */}
       <div
         className="dalet-bottom-sheet-scrim fixed inset-0 bg-[var(--dalet-scrim)] backdrop-blur-[2px]"
-        onClick={onClose}
+        onPointerDown={() => {
+          scrimPointerDownRef.current = true;
+        }}
+        onClick={() => {
+          if (!scrimPointerDownRef.current) return;
+          scrimPointerDownRef.current = false;
+          onClose();
+        }}
         aria-hidden="true"
       />
 

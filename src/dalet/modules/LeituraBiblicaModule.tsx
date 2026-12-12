@@ -809,14 +809,15 @@ export default function LeituraBiblicaModule({
             <button
               type="button"
               onClick={openBookSelector}
-              aria-label="Selecionar livro e capítulo"
-              className="min-h-[38px] inline-flex items-center gap-1.5 rounded-md bg-[var(--dalet-olive-900)] px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium text-[var(--dalet-ivory)] hover:bg-[var(--dalet-olive-800)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              aria-label={`Selecionar livro e capítulo — atual: ${currentBook.name} ${currentChapter}`}
+              aria-haspopup="dialog"
+              className="min-h-[48px] inline-flex items-center gap-2 rounded-md bg-[var(--dalet-olive-900)] px-3.5 py-2 text-base font-semibold text-[var(--dalet-ivory)] hover:bg-[var(--dalet-olive-800)] active:bg-[var(--dalet-olive-800)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
             >
-              <DaletIcon name="book" size={15} className="text-[var(--dalet-gold-300)]" />
-              <span className="truncate max-w-[130px] sm:max-w-none whitespace-nowrap">
+              <DaletIcon name="book" size={18} className="text-[var(--dalet-gold-300)] shrink-0" />
+              <span className="truncate max-w-[150px] sm:max-w-none whitespace-nowrap">
                 {currentBook.name} {currentChapter}
               </span>
-              <DaletIcon name="chevron-down" size={14} />
+              <DaletIcon name="chevron-down" size={18} className="shrink-0" />
             </button>
 
             <select
@@ -1095,16 +1096,35 @@ export default function LeituraBiblicaModule({
       <div className="grid grid-cols-1 items-start">
         {/* Folha editorial do texto bíblico */}
         <article className="mx-auto w-full max-w-[820px] rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] px-4 py-6 sm:px-10 sm:py-9">
-          <header className="mx-auto max-w-[66ch] pb-4 border-b border-[var(--dalet-border)] flex items-baseline justify-between gap-3">
-            <div>
-              <p className="text-[11px] font-medium tracking-[0.05em] text-[var(--dalet-gold-700)]">
+          <header className="mx-auto max-w-[66ch] pb-4 border-b border-[var(--dalet-border)] flex items-center justify-between gap-3">
+            {/* O título grande do livro TAMBÉM abre o seletor: é nele que
+                o dedo toca primeiro no celular (antes era só um <h2> sem
+                clique, e parecia que o seletor não abria). */}
+            <button
+              type="button"
+              onClick={openBookSelector}
+              aria-label={`Selecionar livro e capítulo — atual: ${currentBook.name} ${currentChapter}. Toque para ver os 66 livros`}
+              aria-haspopup="dialog"
+              className="min-h-[52px] min-w-0 flex-1 rounded-md px-2 py-1 -ml-2 text-left cursor-pointer touch-manipulation hover:bg-[var(--dalet-ivory)]/70 active:bg-[var(--dalet-ivory)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+            >
+              <span className="block text-xs font-medium tracking-[0.05em] text-[var(--dalet-gold-700)]">
                 {currentBook.testament === 'AT' ? 'Antigo Testamento' : 'Novo Testamento'} ·{' '}
                 {currentEdition.shortLabel}
-              </p>
-              <h2 className="font-dalet-display text-2xl sm:text-3xl font-semibold text-[var(--dalet-olive-950)] mt-0.5">
-                {currentBook.name} {currentChapter}
-              </h2>
-            </div>
+              </span>
+              <span className="mt-0.5 flex items-center gap-1.5 font-dalet-display text-2xl sm:text-3xl font-semibold text-[var(--dalet-olive-950)]">
+                <span className="truncate">
+                  {currentBook.name} {currentChapter}
+                </span>
+                <DaletIcon
+                  name="chevron-down"
+                  size={22}
+                  className="shrink-0 text-[var(--dalet-gold-700)]"
+                />
+              </span>
+              <span className="block text-xs text-[var(--dalet-ink-subtle)]">
+                Toque para escolher outro livro
+              </span>
+            </button>
 
             <span className="font-dalet-mono text-[11px] text-[var(--dalet-ink-subtle)] shrink-0">
               {loadingChapter ? '...' : `${verses.length} v.`}
