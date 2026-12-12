@@ -35,6 +35,15 @@ const FALLBACK_HISTORY_ENTRIES = 10;
 const MIN_FONT_SIZE = 15;
 const MAX_FONT_SIZE = 24;
 
+/**
+ * Tamanho padrão do texto de leitura: 18px (pedido de Genildo — um
+ * ponto menor que o tamanho que ele achou grande). O usuário aumenta
+ * ou diminui pelo controle "Aa" do Leitor, de 1 em 1px entre
+ * MIN_FONT_SIZE e MAX_FONT_SIZE, e a escolha fica salva no aparelho
+ * junto da posição de leitura.
+ */
+export const READER_DEFAULT_FONT_SIZE_PX = 18;
+
 export interface ReaderFavoriteEntry {
   bookId: string;
   chapter: number;
@@ -99,7 +108,7 @@ export function getDefaultReaderPosition(): ReaderPositionState {
     chapter: 1,
     translationId: 'ARC',
     selectedVerseNumber: 1,
-    fontSizePx: 18,
+    fontSizePx: READER_DEFAULT_FONT_SIZE_PX,
   };
 }
 

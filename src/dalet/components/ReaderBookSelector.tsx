@@ -223,7 +223,15 @@ export function ReaderBookSelector({
             }`}
           >
             {filteredBooks.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              /*
+                Livros em GRADE de cartões, no mesmo estilo da grade de
+                capítulos/versículos (pedido de Genildo: não um abaixo
+                do outro). Celular: 2 colunas — "1 Tessalonicenses" e
+                "Deuteronômio" cabem inteiros, quebrando em duas linhas
+                se precisar, sem corte. Desktop: 2 colunas, 3 em telas
+                largas, onde a coluna de livros tem espaço.
+              */
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-2">
                 {filteredBooks.map((book) => {
                   const isActive = draftBook.id === book.id;
                   return (
@@ -242,15 +250,17 @@ export function ReaderBookSelector({
                         }
                       }}
                       aria-pressed={isActive}
-                      className={`w-full min-h-[54px] flex items-center justify-between gap-2 rounded-md px-3.5 py-2.5 text-left text-[17px] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                      className={`w-full min-h-[68px] flex flex-col items-center justify-center gap-0.5 rounded-md border px-2 py-2.5 text-center transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                         isActive
-                          ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)] font-medium'
-                          : 'bg-[var(--dalet-ivory)]/45 text-[var(--dalet-ink)] hover:bg-[var(--dalet-ivory)]'
+                          ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)] border-[var(--dalet-olive-900)] font-medium'
+                          : 'bg-[var(--dalet-surface)] text-[var(--dalet-ink)] border-[var(--dalet-border)] hover:border-[var(--dalet-olive-700)]'
                       }`}
                     >
-                      <span className="truncate">{book.name}</span>
+                      <span className="text-[16px] leading-snug break-words">
+                        {book.name}
+                      </span>
                       <span
-                        className={`font-dalet-mono text-[11px] shrink-0 ${
+                        className={`font-dalet-mono text-[11px] ${
                           isActive ? 'text-[var(--dalet-gold-300)]' : 'text-[var(--dalet-ink-subtle)]'
                         }`}
                       >

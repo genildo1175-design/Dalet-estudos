@@ -27,6 +27,7 @@ import {
   type BibleTranslationId,
 } from '../services/biblicalTextService';
 import {
+  READER_DEFAULT_FONT_SIZE_PX,
   READER_STORAGE_KEYS,
   loadReaderFavorites,
   loadReaderHighlights,
@@ -967,9 +968,9 @@ export default function LeituraBiblicaModule({
           <div
             role="dialog"
             aria-label="Controle tipográfico Aa"
-            className="absolute right-0 mt-1.5 z-30 w-60 rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border-strong)] p-3.5 shadow-lg space-y-2.5"
+            className="absolute right-0 mt-1.5 z-30 w-64 max-w-[calc(100vw-2rem)] rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border-strong)] p-3.5 shadow-lg space-y-2.5"
           >
-            <div className="flex items-center justify-between text-xs">
+            <div className="flex items-center justify-between text-sm">
               <span className="font-medium text-[var(--dalet-olive-950)]">
                 Tamanho da fonte
               </span>
@@ -985,13 +986,13 @@ export default function LeituraBiblicaModule({
                 disabled={fontSizePx <= MIN_FONT_SIZE}
                 aria-label="Diminuir tamanho da fonte"
                 title="Diminuir fonte"
-                className="inline-flex h-9 flex-1 items-center justify-center gap-1 rounded text-xs font-medium text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-surface)] disabled:opacity-40 cursor-pointer"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1 rounded text-sm font-medium text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-surface)] disabled:opacity-40 cursor-pointer touch-manipulation"
               >
-                <DaletIcon name="minus" size={14} />
+                <DaletIcon name="minus" size={15} />
                 <span>A-</span>
               </button>
 
-              <span className="font-dalet-mono text-xs text-[var(--dalet-ink-muted)] px-1">
+              <span className="font-dalet-mono text-sm text-[var(--dalet-ink-muted)] px-1">
                 {fontSizePx}
               </span>
 
@@ -1001,12 +1002,32 @@ export default function LeituraBiblicaModule({
                 disabled={fontSizePx >= MAX_FONT_SIZE}
                 aria-label="Aumentar tamanho da fonte"
                 title="Aumentar fonte"
-                className="inline-flex h-9 flex-1 items-center justify-center gap-1 rounded text-xs font-medium text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-surface)] disabled:opacity-40 cursor-pointer"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1 rounded text-sm font-medium text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-surface)] disabled:opacity-40 cursor-pointer touch-manipulation"
               >
                 <span>A+</span>
-                <DaletIcon name="plus" size={14} />
+                <DaletIcon name="plus" size={15} />
               </button>
             </div>
+
+            {/*
+              Padrão 18px (pedido de Genildo): quem aumentou ou diminuiu
+              volta ao padrão num toque. A escolha fica salva no
+              aparelho junto da posição de leitura.
+            */}
+            <button
+              type="button"
+              onClick={() => updateFontSize(READER_DEFAULT_FONT_SIZE_PX)}
+              disabled={fontSizePx === READER_DEFAULT_FONT_SIZE_PX}
+              className="w-full min-h-[44px] rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-3 py-2 text-sm font-medium text-[var(--dalet-olive-950)] hover:border-[var(--dalet-olive-700)] disabled:opacity-40 cursor-pointer touch-manipulation"
+            >
+              {fontSizePx === READER_DEFAULT_FONT_SIZE_PX
+                ? `Padrão (${READER_DEFAULT_FONT_SIZE_PX}px)`
+                : `Voltar ao padrão (${READER_DEFAULT_FONT_SIZE_PX}px)`}
+            </button>
+
+            <p className="text-xs text-[var(--dalet-ink-subtle)]">
+              Vale para o texto dos versículos e fica salvo neste aparelho.
+            </p>
           </div>
         )}
 
