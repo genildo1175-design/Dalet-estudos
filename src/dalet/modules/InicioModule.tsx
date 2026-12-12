@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
-  ArrowRight, BookMarked, BookOpen, Compass, Flame, Headphones, HelpCircle,
+  ArrowRight, BookMarked, BookOpen, Compass, Flame, Headphones,
   History, Languages, Layers, NotebookPen, Search, Sparkles, Star,
 } from 'lucide-react';
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
@@ -11,6 +11,7 @@ import { useDaletHomeTheme } from '../services/homeTheme';
 import {
   loadReaderFavorites, loadReaderHighlights, loadReaderHistory, loadReaderPosition,
 } from '../services/readerPersistenceService';
+import QuizBiblico from '../components/QuizBiblico';
 import type { DaletModuleId, DaletModuleProps } from '../types/navigation';
 import './inicio-home.css';
 
@@ -23,7 +24,8 @@ import './inicio-home.css';
  * - Palavra de hoje é um versículo real (ARC, Supabase), escolhido de
  *   forma determinística pelo dia do ano;
  * - cartões do original vêm da vitrine real do Descobrir (Strong PT);
- * - quiz é gerado das palavras reais da vitrine;
+ * - quiz bíblico em português, em 3 níveis (baixo/médio/avançado),
+ *   com perguntas sorteadas das bases reais a cada rodada;
  * - "Sua semana" usa o histórico real de leitura do aparelho;
  * - marcações/notas são as reais do aparelho.
  * O que ainda não existe (comunidade, cursos, harpa) aparece como
@@ -137,8 +139,6 @@ export default function InicioModule({
   const [words, setWords] = useState<DiscoverWord[]>([]);
   const [wordsError, setWordsError] = useState(false);
   const [dailyText, setDailyText] = useState<string | null>(null);
-  const [quizRound, setQuizRound] = useState(0);
-  const [quizPicked, setQuizPicked] = useState<number | null>(null);
 
   const now = useMemo(() => new Date(), []);
   const daily = DAILY_VERSES[dayOfYear(now) % DAILY_VERSES.length];
@@ -231,16 +231,6 @@ export default function InicioModule({
     openDiscoverSearch(searchQuery);
   };
 
-  // Quiz gerado das palavras reais da vitrine: significado -> palavra.
-  const quiz = useMemo(() => {
-    if (words.length < 4) return null;
-    const base = (dayOfYear(now) + quizRound * 7) % words.length;
-    const correct = words[base];
-    const others = [1, 2, 3].map((i) => words[(base + i * 5) % words.length]);
-    const options = [...others];
-    options.splice(base % 4, 0, correct);
-    return { correct, options, correctIndex: base % 4 };
-  }, [words, quizRound, now]);
 
   const sectionTitle = 'dalet-home-serif text-[1.65rem] sm:text-[1.95rem] font-semibold text-[var(--home-ink)]';
 
@@ -354,49 +344,10 @@ export default function InicioModule({
           )}
         </section>
 
-        {/* Quiz + Sua semana */}
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
-          <div className="dalet-home-card p-5 sm:p-6 space-y-4">
-            <div className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-wider text-[#6B4C9A]">
-              <HelpCircle className="w-4 h-4" /> Quiz do original
-            </div>
-            {quiz ? (
-              <>
-                <h3 className="dalet-home-serif text-[1.45rem] font-semibold text-[var(--home-ink)] leading-snug">
-                  Qual palavra no original significa “{quiz.correct.shortDefinitionPt}”?
-                </h3>
-                <div className="space-y-2">
-                  {quiz.options.map((opt, idx) => {
-                    const answered = quizPicked !== null;
-                    const isCorrect = idx === quiz.correctIndex;
-                    const isPicked = idx === quizPicked;
-                    return (
-                      <button key={opt.code} type="button" onClick={() => setQuizPicked(idx)} className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl border text-left cursor-pointer flex items-center justify-between gap-3" style={{
-                        backgroundColor: answered && isCorrect ? 'var(--home-quiz-correct-bg)' : answered && isPicked ? 'var(--home-quiz-wrong-bg)' : 'var(--home-surface-soft)',
-                        borderColor: answered && isCorrect ? 'var(--home-quiz-correct-border)' : answered && isPicked ? 'var(--home-quiz-wrong-border)' : 'var(--home-border)',
-                        color: 'var(--home-ink)',
-                      }}>
-                        <span className="text-[15px]"><strong className="text-[1.15rem]">{opt.originalWord}</strong> <em>{opt.transliteration}</em></span>
-                        <span className="text-[13px] text-[var(--home-ink-subtle)]">{opt.code}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-                {quizPicked !== null && (
-                  <p className="text-[14px] text-[var(--home-ink-muted)]">
-                    {quizPicked === quiz.correctIndex ? 'Isso mesmo! ' : 'Não foi dessa vez. '}
-                    <button type="button" onClick={() => openWord(quiz.correct)} className="font-semibold text-[var(--home-teal)] underline underline-offset-4 cursor-pointer">
-                      Abrir {quiz.correct.code} no Dicionário
-                    </button>
-                  </p>
-                )}
-                <button type="button" onClick={() => { setQuizPicked(null); setQuizRound((r) => r + 1); }} className="min-h-[42px] px-4 rounded-full text-sm font-semibold text-white cursor-pointer" style={{ backgroundColor: '#6B4C9A' }}>
-                  Outra pergunta
-                </button>
-              </>
-            ) : (
-              <p className="text-[15px] text-[var(--home-ink-muted)]">{wordsError ? 'Quiz indisponível sem conexão com a base Strong.' : 'Preparando a pergunta de hoje…'}</p>
-            )}
+        {/* Quiz bíblico em português (3 níveis) + Sua semana */}
+        <section className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+          <div className="lg:col-span-2">
+            <QuizBiblico onOpenVerse={openVerse} />
           </div>
 
           <div className="dalet-home-card p-5 sm:p-6 space-y-4">
