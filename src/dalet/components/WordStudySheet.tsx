@@ -4,6 +4,7 @@ import {
   enrichOccurrencesWithSamples,
   fetchStrongEntry,
   fetchVerseStrongTokens,
+  firstContentTokenCode,
   mapClickedWordToStrong,
   searchStrongOccurrences,
   searchWordOccurrences,
@@ -45,6 +46,8 @@ interface WordStudySheetProps {
   onOpenDictionary: (moduleId: DaletModuleId, term?: string) => void;
   /** Quando informado, o sheet já abre na aba do Strong com este código. */
   initialStrongCode?: string | null;
+  /** Abre o seletor de livros (por cima deste sheet). */
+  onOpenBookSelector?: () => void;
 }
 
 const PAGE_SIZE = 10;
@@ -58,6 +61,7 @@ export function WordStudySheet({
   onJumpToReference,
   onOpenDictionary,
   initialStrongCode = null,
+  onOpenBookSelector,
 }: WordStudySheetProps) {
   const word = useMemo(() => cleanWord(context.word), [context.word]);
   const reference = `${context.bookName} ${context.chapter}:${context.verse}`;
@@ -99,14 +103,17 @@ export function WordStudySheet({
   const [speaking, setSpeaking] = useState(false);
 
   // Trocar de palavra/versículo reseta tudo.
+  // A abertura padrão é SEMPRE a ficha do Strong da palavra clicada
+  // (modelo do Strong: português menorzinho acima, original gigante
+  // abaixo) — a aba "A palavra" continua existindo, mas nunca é a
+  // abertura. O Strong é definido quando os tokens chegam (efeito de
+  // sugestão abaixo); até lá, strongCode fica null e a seção mostra
+  // "Consultando o original…".
   useEffect(() => {
-    if (initialStrongCode) {
-      setMode('strong');
-      setStrongCode(initialStrongCode.toUpperCase());
-    } else {
-      setMode('word');
-      setStrongCode(null);
-    }
+    setMode('strong');
+    setStrongCode(
+      initialStrongCode ? initialStrongCode.toUpperCase() : null,
+    );
     setStrongEntry(null);
     setWordItems([]);
     setWordTotal(0);
@@ -202,43 +209,12 @@ export function WordStudySheet({
     };
   }, [context.bookId, context.chapter, context.verse, verseTokensReload]);
 
-  // Strong sugerido pela posição da palavra clicada. Só quando o
-  // painel NÃO foi aberto com um Strong explícito (ex.: pelo painel
-  // de estudo do versículo) e quando o mapeamento por posição passa
-  // nas travas — senão, null e o comportamento atual (1º Strong).
-  useEffect(() => {
-    if (initialStrongCode) {
-      setSuggestedStrongCode(null);
-      return;
-    }
-    if (context.wordContentIndex === null || context.wordContentIndex === undefined) {
-      setSuggestedStrongCode(null);
-      return;
-    }
-    if (orderedTokens.length === 0) {
-      setSuggestedStrongCode(null);
-      return;
-    }
-    setSuggestedStrongCode(
-      mapClickedWordToStrong({
-        verseText: context.verseText,
-        wordContentIndex: context.wordContentIndex,
-        clickedWord: word,
-        tokens: orderedTokens,
-      }),
-    );
-  }, [
-    orderedTokens,
-    context.wordContentIndex,
-    context.verseText,
-    word,
-    initialStrongCode,
-  ]);
-
-  // Quando há um Strong sugerido pela palavra clicada, o painel já
-  // abre direto na ficha dele (modelo do Strong) — não é preciso tocar
-  // na aba "No original". Só dispara quando o sugerido muda; se o
-  // usuário voltar para a aba da palavra, não reabre sozinho.
+  // Strong da palavra clicada, quando os tokens do versículo chegam.
+  // Abertura padrão é a ficha dele (modelo do Strong). Se o mapeamento
+  // falhar, abre o 1º token de CONTEÚDO — nunca o 1º token do
+  // versículo, que pode ser um artigo (Rm 7:2: "lei" abria G3588).
+  // Só abre quando o código muda; se o usuário trocar de Strong
+  // manualmente, não reabre sozinho.
   //
   // CORRIGIDO (ficha sumia na 1ª abertura): este efeito zerava
   // strongEntry TODA vez que o sugerido chegava — inclusive quando o
@@ -248,20 +224,46 @@ export function WordStudySheet({
   // "Ficha não encontrada". Agora, se a ficha desse Strong já está
   // aberta, só marca como auto-aberta e não zera nada.
   useEffect(() => {
-    if (initialStrongCode) return;
-    if (!suggestedStrongCode) return;
-    if (autoOpenedStrong === suggestedStrongCode) return;
-    setAutoOpenedStrong(suggestedStrongCode);
-    if (mode === 'strong' && strongCode === suggestedStrongCode) return;
-    setStrongCode(suggestedStrongCode);
+    if (initialStrongCode) {
+      setSuggestedStrongCode(null);
+      return;
+    }
+    if (orderedTokens.length === 0) {
+      setSuggestedStrongCode(null);
+      return;
+    }
+    const suggested =
+      context.wordContentIndex === null ||
+      context.wordContentIndex === undefined
+        ? null
+        : mapClickedWordToStrong({
+            verseText: context.verseText,
+            wordContentIndex: context.wordContentIndex,
+            clickedWord: word,
+            tokens: orderedTokens,
+          });
+    setSuggestedStrongCode(suggested);
+    const code = suggested ?? firstContentTokenCode(orderedTokens);
+    if (!code) return;
+    if (autoOpenedStrong === code) return;
+    setAutoOpenedStrong(code);
+    if (mode === 'strong' && strongCode === code) return;
+    setStrongCode(code);
     setStrongEntry(null);
+    setStrongEntryLoading(true);
     setStrongItems([]);
     setStrongTotal(0);
     setStrongPages(0);
     setStrongPage(1);
     setMode('strong');
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [suggestedStrongCode, initialStrongCode, mode, strongCode]);
+  }, [
+    orderedTokens,
+    context.wordContentIndex,
+    context.verseText,
+    word,
+    initialStrongCode,
+  ]);
 
   /** Lê a palavra original com a síntese de voz do aparelho. */
   const speakOriginal = (text: string, area: 'hebraico' | 'grego') => {
@@ -358,6 +360,7 @@ export function WordStudySheet({
     if (mode === 'strong' && strongCode === normalized) return;
     setStrongCode(normalized);
     setStrongEntry(null);
+    setStrongEntryLoading(true);
     setStrongItems([]);
     setStrongTotal(0);
     setStrongPages(0);
@@ -390,9 +393,18 @@ export function WordStudySheet({
 
   return (
     <div className="space-y-5 min-w-0">
-      {/* Palavra clicada — título grande, como no modelo do Strong */}
+      {/*
+        Modelo do Strong: a palavra em português fica MENORZINHA acima
+        e a palavra no original GIGANTE logo abaixo (na seção do Strong).
+        Na aba da palavra, o português continua grande; na ficha do
+        Strong, ele encolhe para dar lugar ao original gigante.
+      */}
       <header className="text-center pt-1">
-        <h3 className="font-serif text-3xl text-[var(--dalet-olive-950)] break-words">
+        <h3
+          className={`font-serif text-[var(--dalet-olive-950)] break-words ${
+            mode === 'strong' ? 'text-xl font-medium' : 'text-3xl'
+          }`}
+        >
           {word}
         </h3>
         <p className="text-xs text-[var(--dalet-ink-muted)] mt-1">
@@ -417,10 +429,12 @@ export function WordStudySheet({
         <button
           type="button"
           onClick={() => {
-            // Abre já no Strong da palavra clicada quando o mapeamento
-            // por posição passou nas travas; senão, no 1º Strong.
+            // Abre no Strong da palavra clicada quando o mapeamento
+            // passou nas travas; senão, no 1º token de CONTEÚDO —
+            // nunca no 1º token do versículo (que pode ser um artigo).
             const code =
               suggestedStrongCode ??
+              firstContentTokenCode(orderedTokens) ??
               (verseTokens.length > 0 ? verseTokens[0].code : null);
             if (code) openStrong(code);
           }}
@@ -435,6 +449,18 @@ export function WordStudySheet({
           No original (Strong)
         </button>
       </div>
+
+      {/* Trocar de livro sem fechar o estudo: abre o seletor de livros
+          por cima deste sheet (camada máxima). */}
+      {onOpenBookSelector && (
+        <button
+          type="button"
+          onClick={onOpenBookSelector}
+          className="w-full rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 px-3 py-2 text-xs font-medium text-[var(--dalet-olive-900)] hover:border-[var(--dalet-gold-500)] transition-colors cursor-pointer"
+        >
+          Trocar livro · ver os 66 livros
+        </button>
+      )}
 
       {mode === 'word' ? (
         <>
@@ -597,7 +623,13 @@ export function WordStudySheet({
             Tudo com dados reais: nada de significados, notas ou
             referências inventadas (ver cada seção).
           */}
-          {strongEntryLoading ? (
+          {!strongCode ? (
+            <p className="text-center text-sm text-[var(--dalet-ink-muted)] py-6">
+              {verseTokensLoading
+                ? 'Consultando o original…'
+                : 'Este versículo não tem palavras com número Strong no interlinear. Volte à aba da palavra para ver as ocorrências.'}
+            </p>
+          ) : strongEntryLoading ? (
             <p className="text-center text-sm text-[var(--dalet-ink-muted)] py-6">
               Carregando ficha…
             </p>

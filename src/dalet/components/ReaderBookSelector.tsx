@@ -136,9 +136,10 @@ export function ReaderBookSelector({
       isOpen={isOpen}
       onClose={onClose}
       size="xl"
-      // Camada máxima: o seletor tem que ficar POR CIMA de qualquer outro
-      // painel aberto (Estudo do Versículo, pesquisa, menu lateral).
-      layer="top"
+      // Camada máxima (z-100): o seletor tem que ficar POR CIMA de
+      // qualquer outro painel aberto — inclusive do estudo da palavra,
+      // que também é 'top' (z-80) e disputava a mesma camada com ele.
+      layer="max"
       subtitle={`Cânon bíblico · 66 livros (${translationId})`}
       title="Selecionar livro e capítulo"
       ariaLabel="Selecionar livro, capítulo e versículo"
