@@ -492,8 +492,8 @@ export default function DicionarioStrongModule({
 
                   <div className="pt-3 border-t border-[var(--dalet-border)] flex flex-wrap items-center justify-between gap-3">
                     <span className="min-w-0 font-dalet-mono text-xs break-words text-[var(--dalet-ink-subtle)]">
-                      {entry.occurrences.length}{' '}
-                      {entry.occurrences.length === 1 ? 'ocorrência' : 'ocorrências'}
+                      {(entry.occurrencesCount ?? entry.occurrences.length).toLocaleString('pt-BR')}{' '}
+                      {(entry.occurrencesCount ?? entry.occurrences.length) === 1 ? 'ocorrência' : 'ocorrências'}
                       {entry.isDemonstrativeSample ? ' demo' : ''}
                     </span>
 

@@ -35,6 +35,9 @@ export interface StrongLexicalEntry {
    * sem tradução, definição no inglês original de Strong. */
   definitionPtStatus?: 'ia' | 'revisada' | null;
   occurrences: StrongOccurrenceItem[];
+  /** Total real de ocorrências no interlinear (occurrences_count da
+   * base, via RPC ot/ntOccurrencesCount). Ausente nas amostras demo. */
+  occurrencesCount?: number;
   derivedWords: StrongDerivedRelation[];
   isDemonstrativeSample: boolean;
   sourceNotice: string;
@@ -470,6 +473,8 @@ interface RpcLexiconItem {
   lexicalDefinitions?: string[];
   definitionPtStatus?: 'ia' | 'revisada' | null;
   partOfSpeech?: string;
+  otOccurrencesCount?: number;
+  ntOccurrencesCount?: number;
   derivedWords?: Array<{
     hebrewWord?: string;
     greekWord?: string;
@@ -528,6 +533,7 @@ function mapRpcItemToEntry(item: RpcLexiconItem): StrongLexicalEntry {
     definition,
     definitionPtStatus: item.definitionPtStatus ?? null,
     occurrences: [],
+    occurrencesCount: item.otOccurrencesCount ?? item.ntOccurrencesCount,
     derivedWords: (item.derivedWords ?? []).map((d) => ({
       code: d.strongNumber ?? '',
       originalWord: d.hebrewWord ?? d.greekWord ?? '',
