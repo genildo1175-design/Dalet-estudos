@@ -194,6 +194,7 @@ export function DaletShell() {
             onSelectTool={handleSelectTool}
             onNavigateModule={handleNavigateModule}
             onOpenContextPanel={() => setContextPanelOpen(true)}
+            onOpenMobileMenu={() => setMobileMenuOpen(true)}
             favoriteInstrumentIds={favoriteInstrumentIds}
             onToggleFavoriteInstrument={handleToggleFavoriteInstrument}
             recentStudies={recentStudies}

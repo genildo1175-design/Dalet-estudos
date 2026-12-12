@@ -199,6 +199,21 @@ export function VerseScopeSheet({
       {activeTab === 'resumo' ? (
         pilot ? (
           <div className="space-y-4">
+            <div
+              role="note"
+              className="rounded-xl border border-amber-300 bg-amber-50 dark:border-amber-800/60 dark:bg-amber-950/30 px-3.5 py-2.5 space-y-1"
+            >
+              <span className="inline-flex items-center rounded-full bg-amber-200/80 dark:bg-amber-900/60 px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.05em] text-amber-900 dark:text-amber-200">
+                Piloto editorial · não revisado
+              </span>
+              <p className="text-xs leading-relaxed text-amber-900/90 dark:text-amber-100/90">
+                Os cartões abaixo são redação editorial piloto, escrita à mão
+                só para Gênesis 1:1, João 1:1 e Efésios 2:8, ainda sem
+                revisão. As provas reais das bases (original, Strong em
+                português, ARC × CVC e referências cruzadas) ficam na aba
+                “Ver as provas” — são coisas separadas.
+              </p>
+            </div>
             {/* Cartões 1 a 5 — igual à referência visual */}
             {pilot.steps.map((step) => {
               const style = STEP_STYLE_BY_TONE[step.tone];
@@ -312,10 +327,10 @@ export function VerseScopeSheet({
               <DaletIcon name="chevron-right" size={16} />
             </button>
 
-            {/* Evidências do piloto */}
+            {/* Fontes citadas pela redação do piloto (não sustentam sozinhas os cartões) */}
             <footer className="pt-3 border-t border-[var(--dalet-border)] space-y-2.5">
               <p className="text-[11px] font-bold uppercase tracking-[0.07em] text-[var(--dalet-ink-muted)]">
-                Evidências do piloto
+                Fontes citadas pela redação do piloto (não sustentam sozinhas os cartões)
               </p>
               <ul className="space-y-1 text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
                 {pilot.pilotSources.map((src) => (
