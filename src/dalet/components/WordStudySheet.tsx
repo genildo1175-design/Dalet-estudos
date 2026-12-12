@@ -18,6 +18,7 @@ import {
   type AdvancedSearchResultItem,
 } from '../services/advancedSearchService';
 import type { StrongLexicalEntry } from '../services/strongLexiconService';
+import { CrossReferencesList } from './CrossReferencesList';
 import type { DaletModuleId } from '../types/navigation';
 import { DaletButton, DaletIcon } from '../ui';
 
@@ -857,54 +858,26 @@ export function WordStudySheet({
               </section>
 
               {/* REFERÊNCIAS CRUZADAS — última seção, como no modelo.
-                  A base de referências cruzadas NÃO existe no Supabase
-                  (tabela cross_references com 0 linhas; RPC
-                  dalet_cross_references_search não existe): por isso
-                  as pílulas abaixo NÃO são referências cruzadas
-                  teológicas — são passagens onde este mesmo Strong
-                  ocorre, com o aviso explícito. Nada copiado de outro
-                  app, nada inventado. */}
+                  Base real no Supabase (dalet_cross_references,
+                  OpenBible.info/TSK, CC BY 4.0): referências DESTE
+                  versículo, ordenadas pelos votos da comunidade.
+                  Tocar abre o versículo no Leitor. */}
               <section className="space-y-2 pt-3 border-t border-[var(--dalet-border)]">
                 <h4 className="text-base font-semibold tracking-[0.08em] text-[var(--dalet-olive-950)]">
                   REFERÊNCIAS CRUZADAS
                 </h4>
-                <p className="text-[13px] leading-relaxed text-[var(--dalet-ink-subtle)]">
-                  A base de referências cruzadas ainda não existe no
-                  Supabase. Por enquanto, estas são passagens onde este
-                  mesmo Strong ocorre — toque para abrir.
+                <p className="text-[15px] leading-relaxed text-[var(--dalet-ink-subtle)]">
+                  Passagens ligadas a {reference} na base clássica de
+                  referências cruzadas, das mais relevantes para as
+                  menos.
                 </p>
-                {strongItems.length === 0 ? (
-                  <p className="text-sm text-[var(--dalet-ink-muted)]">
-                    {strongLoading
-                      ? 'Consultando…'
-                      : `Nenhuma ocorrência de ${strongCode} no interlinear.`}
-                  </p>
-                ) : (
-                  <div className="flex flex-wrap gap-1.5">
-                    {Array.from(
-                      new Map(
-                        strongItems.map((item) => [item.reference, item]),
-                      ).values(),
-                    )
-                      .slice(0, 24)
-                      .map((item) => (
-                        <button
-                          key={item.id}
-                          type="button"
-                          onClick={() => jumpToItem(item)}
-                          className="rounded-full border border-[var(--dalet-gold-500)] px-3 py-1.5 font-dalet-mono text-sm font-medium text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] cursor-pointer"
-                        >
-                          {item.reference}
-                        </button>
-                      ))}
-                  </div>
-                )}
-                {strongPage < strongPages && (
-                  <p className="text-[13px] text-[var(--dalet-ink-subtle)]">
-                    Carregue mais ocorrências acima para ver mais
-                    referências aqui.
-                  </p>
-                )}
+                <CrossReferencesList
+                  bookId={context.bookId}
+                  chapter={context.chapter}
+                  verse={context.verse}
+                  onJumpToReference={onJumpToReference}
+                  pageSize={10}
+                />
               </section>
             </>
           )}

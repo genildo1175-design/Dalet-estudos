@@ -11,6 +11,7 @@ import { parseBibleReference } from '../services/advancedSearchService';
 import type { VerseStrongOccurrence } from '../services/wordStudyService';
 import { DaletButton } from '../ui/DaletButton';
 import { DaletIcon } from '../ui/DaletIcons';
+import { CrossReferencesList } from './CrossReferencesList';
 
 export interface VerseAnnotation {
   key: string;
@@ -528,6 +529,21 @@ export function VerseStudyPanel({
                     ))}
                   </div>
                 )}
+              </div>
+
+              {/* Referências cruzadas reais deste versículo
+                  (base OpenBible.info/TSK no Supabase) */}
+              <div className="space-y-2 pt-2.5 border-t border-[var(--dalet-border)]">
+                <p className="text-base font-semibold text-[var(--dalet-olive-950)]">
+                  Referências cruzadas
+                </p>
+                <CrossReferencesList
+                  bookId={book.id}
+                  chapter={chapter}
+                  verse={selectedVerse.number}
+                  onJumpToReference={onJumpToReference}
+                  pageSize={10}
+                />
               </div>
 
               {/* Ferramentas exegéticas e painéis complementares */}

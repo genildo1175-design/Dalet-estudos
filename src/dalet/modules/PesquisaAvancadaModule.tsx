@@ -188,7 +188,7 @@ export default function PesquisaAvancadaModule({
             </h2>
 
             <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--dalet-ink-muted)]">
-              Combine dez modos de pesquisa e filtros estruturais. Com o Supabase conectado, os resultados vêm da base bíblica real; sem base para um modo (tema e referências cruzadas), o sistema informa e não simula resultados.
+              Combine dez modos de pesquisa e filtros estruturais. Com o Supabase conectado, os resultados vêm da base bíblica real; sem base para um modo (tema), o sistema informa e não simula resultados. Referências cruzadas vêm da base OpenBible.info (CC BY 4.0).
             </p>
           </div>
         </div>
