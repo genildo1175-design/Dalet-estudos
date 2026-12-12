@@ -40,12 +40,14 @@ import {
   loadReaderHistory,
   loadReaderNotes,
   loadReaderPosition,
+  loadReaderWordHighlights,
   persistClearHistory,
   persistFavoriteToggle,
   persistHighlightChange,
   persistHistoryVisit,
   persistNoteChange,
   persistReaderPosition,
+  persistWordHighlightChange,
   type ReaderFavoriteEntry,
   type ReaderHistoryEntry,
   type ReaderPositionState,
@@ -72,6 +74,15 @@ import { DaletBottomSheet, DaletButton, DaletIcon, DaletSearchInput } from '../u
 const MIN_FONT_SIZE = 15;
 const MAX_FONT_SIZE = 24;
 
+/** Fundo do destaque por palavra (modo de anotações, modelo Strong). */
+const WORD_HIGHLIGHT_CLASS: Record<VerseHighlightTone, string> = {
+  none: '',
+  gold: 'bg-[#F7E7A8]/85 dark:bg-[#6B5716]/70 rounded-[3px] px-[1px]',
+  olive: 'bg-[#CFE3C0]/90 dark:bg-[#33502E]/75 rounded-[3px] px-[1px]',
+  ivory: 'bg-[#F5D9BE]/90 dark:bg-[#6B4526]/75 rounded-[3px] px-[1px]',
+  slate: 'bg-[#C9D9EC]/90 dark:bg-[#33506E]/75 rounded-[3px] px-[1px]',
+};
+
 function makeVerseKey(bookId: string, chapter: number, verse: number): string {
   return `${bookId}:${chapter}:${verse}`;
 }
@@ -91,6 +102,7 @@ export default function LeituraBiblicaModule({
   selectedTool,
   onSelectTool,
   onNavigateModule,
+  onOpenMobileMenu,
 }: DaletModuleProps) {
   const [homeTheme, toggleHomeTheme] = useDaletHomeTheme();
   const bibleService = useMemo(() => getBiblicalTextService(), []);
@@ -137,6 +149,30 @@ export default function LeituraBiblicaModule({
   const [highlightsByKey, setHighlightsByKey] = useState<
     Record<string, VerseHighlightTone>
   >(() => loadReaderHighlights());
+  const [wordHighlightsByKey, setWordHighlightsByKey] = useState<
+    Record<string, VerseHighlightTone>
+  >(() => loadReaderWordHighlights());
+  // Modo de anotações (modelo Strong): barra de ferramentas escura no
+  // topo, marcador/borracha/desfazer e anotação escrita, com o texto
+  // visível. Tudo fica neste aparelho, sem sincronização.
+  const [annotationMode, setAnnotationMode] = useState<boolean>(false);
+  const [annotationTool, setAnnotationTool] = useState<
+    'marker' | 'eraser' | 'note'
+  >('marker');
+  const [annotationTone, setAnnotationTone] =
+    useState<VerseHighlightTone>('gold');
+  const [annotationHelpOpen, setAnnotationHelpOpen] = useState<boolean>(false);
+  const [annotationNoteVerse, setAnnotationNoteVerse] = useState<number | null>(
+    null,
+  );
+  const [annotationNoteDraft, setAnnotationNoteDraft] = useState<string>('');
+  const [annotationUndoStack, setAnnotationUndoStack] = useState<
+    Array<
+      | { kind: 'verse-highlight'; key: string; previousTone: VerseHighlightTone }
+      | { kind: 'word-highlight'; key: string; previousTone: VerseHighlightTone }
+      | { kind: 'note'; verseNumber: number; previousText: string }
+    >
+  >([]);
   const [favoritesByKey, setFavoritesByKey] = useState<
     Record<string, ReaderFavoriteEntry>
   >(() => loadReaderFavorites());
@@ -264,6 +300,8 @@ export default function LeituraBiblicaModule({
         setFavoritesByKey(loadReaderFavorites());
       } else if (event.key === READER_STORAGE_KEYS.notes) {
         setNotesByKey(loadReaderNotes());
+      } else if (event.key === 'dalet_reader_word_highlights_v1') {
+        setWordHighlightsByKey(loadReaderWordHighlights());
       } else if (event.key === READER_STORAGE_KEYS.history) {
         setReadingHistory(loadReaderHistory());
       }
@@ -962,6 +1000,140 @@ export default function LeituraBiblicaModule({
     reportWriteResult(result);
   };
 
+  // ----- Modo de anotações (modelo Strong) -----
+  const makeWordKey = (verseNumber: number, wordIndex: number) =>
+    `${currentBook.id}:${currentChapter}:${verseNumber}:${selectedEditionId}:${wordIndex}`;
+
+  const pushAnnotationUndo = (
+    entry: (typeof annotationUndoStack)[number],
+  ) => {
+    setAnnotationUndoStack((prev) => [...prev.slice(-49), entry]);
+  };
+
+  const enterAnnotationMode = () => {
+    setTypographyOpen(false);
+    setSettingsOpen(false);
+    setStudyPanelOpen(false);
+    setVerseScopeOpen(false);
+    setChapterSearchOpen(false);
+    setWordStudy(null);
+    setAnnotationMode(true);
+  };
+
+  const exitAnnotationMode = () => {
+    setAnnotationMode(false);
+    setAnnotationNoteVerse(null);
+    setAnnotationHelpOpen(false);
+  };
+
+  const applyVerseAnnotation = (verseNumber: number) => {
+    const key = makeVerseKey(currentBook.id, currentChapter, verseNumber);
+    if (annotationTool === 'note') {
+      setSelectedVerseNumber(verseNumber);
+      setAnnotationNoteVerse(verseNumber);
+      setAnnotationNoteDraft(notesByKey[key]?.text ?? '');
+      return;
+    }
+    const previousTone = highlightsByKey[key] ?? 'none';
+    const nextTone =
+      annotationTool === 'eraser' || previousTone === annotationTone
+        ? 'none'
+        : annotationTone;
+    if (nextTone === previousTone) return;
+    pushAnnotationUndo({ kind: 'verse-highlight', key, previousTone });
+    handleChangeHighlight(nextTone, key);
+    setSelectedVerseNumber(verseNumber);
+  };
+
+  const applyWordAnnotation = (verseNumber: number, wordIndex: number) => {
+    if (annotationTool === 'note') {
+      applyVerseAnnotation(verseNumber);
+      return;
+    }
+    const key = makeWordKey(verseNumber, wordIndex);
+    const previousTone = wordHighlightsByKey[key] ?? 'none';
+    const nextTone =
+      annotationTool === 'eraser' || previousTone === annotationTone
+        ? 'none'
+        : annotationTone;
+    if (nextTone === previousTone) return;
+    pushAnnotationUndo({ kind: 'word-highlight', key, previousTone });
+    const { next, result } = persistWordHighlightChange(
+      key,
+      nextTone,
+      wordHighlightsByKey,
+    );
+    setWordHighlightsByKey(next);
+    reportWriteResult(result);
+    setSelectedVerseNumber(verseNumber);
+  };
+
+  const saveAnnotationNote = () => {
+    if (annotationNoteVerse === null) return;
+    const key = makeVerseKey(
+      currentBook.id,
+      currentChapter,
+      annotationNoteVerse,
+    );
+    const previousText = notesByKey[key]?.text ?? '';
+    const trimmed = annotationNoteDraft.trim();
+    if (trimmed !== previousText) {
+      pushAnnotationUndo({
+        kind: 'note',
+        verseNumber: annotationNoteVerse,
+        previousText,
+      });
+      const { next, result } = persistNoteChange(
+        key,
+        trimmed
+          ? {
+              key,
+              reference: `${currentBook.name} ${currentChapter}:${annotationNoteVerse}`,
+              text: trimmed,
+              updatedAt: new Date().toISOString(),
+            }
+          : null,
+        notesByKey,
+      );
+      setNotesByKey(next);
+      reportWriteResult(result);
+    }
+    setAnnotationNoteVerse(null);
+  };
+
+  const undoAnnotation = () => {
+    const last = annotationUndoStack[annotationUndoStack.length - 1];
+    if (!last) return;
+    setAnnotationUndoStack((prev) => prev.slice(0, -1));
+    if (last.kind === 'verse-highlight') {
+      handleChangeHighlight(last.previousTone, last.key);
+    } else if (last.kind === 'word-highlight') {
+      const { next, result } = persistWordHighlightChange(
+        last.key,
+        last.previousTone,
+        wordHighlightsByKey,
+      );
+      setWordHighlightsByKey(next);
+      reportWriteResult(result);
+    } else {
+      const key = makeVerseKey(currentBook.id, currentChapter, last.verseNumber);
+      const { next, result } = persistNoteChange(
+        key,
+        last.previousText
+          ? {
+              key,
+              reference: `${currentBook.name} ${currentChapter}:${last.verseNumber}`,
+              text: last.previousText,
+              updatedAt: new Date().toISOString(),
+            }
+          : null,
+        notesByKey,
+      );
+      setNotesByKey(next);
+      reportWriteResult(result);
+    }
+  };
+
   const handleClearHistory = () => {
     const { next, result } = persistClearHistory();
     setReadingHistory(next);
@@ -1136,6 +1308,17 @@ export default function LeituraBiblicaModule({
         >
           {/* Linha 1: Livro/Capítulo à esquerda + Original (א), Tradução e Ajustes à direita */}
           <div className="flex items-center justify-between gap-2">
+            {onOpenMobileMenu && (
+              <button
+                type="button"
+                onClick={onOpenMobileMenu}
+                aria-label="Abrir menu completo"
+                title="Menu completo"
+                className="lg:hidden inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-ivory)] text-[var(--dalet-olive-900)] hover:border-[var(--dalet-olive-700)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              >
+                <DaletIcon name="menu" size={19} />
+              </button>
+            )}
             <button
               type="button"
               onClick={openBookSelector}
@@ -1159,6 +1342,15 @@ export default function LeituraBiblicaModule({
             </button>
 
             <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => onNavigateModule('descobrir')}
+                aria-label="Abrir busca e Descobrir"
+                title="Buscar na Bíblia e no acervo (Descobrir)"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--dalet-border-strong)] bg-[var(--dalet-ivory)] text-[var(--dalet-olive-900)] hover:border-[var(--dalet-gold-600)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              >
+                <DaletIcon name="compass" size={17} />
+              </button>
               <button
                 type="button"
                 onClick={() => handleOpenStudyTool('biblia-interlinear')}
@@ -1226,13 +1418,10 @@ export default function LeituraBiblicaModule({
 
             <button
               type="button"
-              onClick={() =>
-                selectedVerse
-                  ? openPanelTab('contexto', { focusNote: true })
-                  : openPanelTab('salvos')
-              }
-              aria-label="Anotações e estudo"
-              title="Anotações"
+              onClick={enterAnnotationMode}
+              aria-pressed={annotationMode}
+              aria-label="Abrir modo de anotações"
+              title="Anotações — marcar e anotar no texto"
               className="inline-flex h-10 flex-1 max-w-[48px] items-center justify-center rounded-full text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
             >
               <DaletIcon name="notes" size={18} />
@@ -1500,6 +1689,143 @@ export default function LeituraBiblicaModule({
         )}
       </div>
 
+      {annotationMode && (
+        <div className="sticky top-2 z-30 space-y-1.5">
+          <div
+            role="toolbar"
+            aria-label="Ferramentas de anotações"
+            className="flex items-center justify-between gap-1 rounded-xl bg-[#23272B] px-2 py-1.5 shadow-lg text-[#F3F0E8]"
+          >
+            <button
+              type="button"
+              onClick={exitAnnotationMode}
+              aria-label="Sair do modo de anotações"
+              title="Voltar à leitura"
+              className="inline-flex h-11 w-10 shrink-0 items-center justify-center rounded-full hover:bg-white/10 cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-500)]"
+            >
+              <DaletIcon name="arrow-left" size={20} />
+            </button>
+            <button
+              type="button"
+              onClick={() => setAnnotationTool('marker')}
+              aria-pressed={annotationTool === 'marker'}
+              aria-label="Marcador — tocar numa palavra ou no número do versículo destaca"
+              title="Marcador"
+              className={`inline-flex h-11 w-10 shrink-0 items-center justify-center rounded-full cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-500)] ${
+                annotationTool === 'marker'
+                  ? 'bg-white/20 text-white'
+                  : 'hover:bg-white/10'
+              }`}
+            >
+              <DaletIcon name="highlighter" size={20} />
+            </button>
+            <div
+              className="flex items-center gap-1.5 px-0.5"
+              role="group"
+              aria-label="Cor do marcador"
+            >
+              {VERSE_HIGHLIGHT_OPTIONS.filter((opt) => opt.id !== 'none').map(
+                (opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => {
+                      setAnnotationTone(opt.id);
+                      setAnnotationTool('marker');
+                    }}
+                    aria-pressed={
+                      annotationTool === 'marker' && annotationTone === opt.id
+                    }
+                    aria-label={`Cor ${opt.label}`}
+                    title={opt.label}
+                    className={`h-7 w-7 shrink-0 rounded-full border cursor-pointer touch-manipulation ${opt.swatchClass} ${
+                      annotationTool === 'marker' && annotationTone === opt.id
+                        ? 'ring-2 ring-white scale-110'
+                        : 'hover:scale-110'
+                    }`}
+                  />
+                ),
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => setAnnotationTool('eraser')}
+              aria-pressed={annotationTool === 'eraser'}
+              aria-label="Borracha — tocar numa palavra ou versículo apaga a marcação"
+              title="Borracha"
+              className={`inline-flex h-11 w-10 shrink-0 items-center justify-center rounded-full cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-500)] ${
+                annotationTool === 'eraser'
+                  ? 'bg-white/20 text-white'
+                  : 'hover:bg-white/10'
+              }`}
+            >
+              <DaletIcon name="eraser" size={20} />
+            </button>
+            <button
+              type="button"
+              onClick={undoAnnotation}
+              disabled={annotationUndoStack.length === 0}
+              aria-label="Desfazer última anotação"
+              title="Desfazer"
+              className="inline-flex h-11 w-10 shrink-0 items-center justify-center rounded-full hover:bg-white/10 disabled:opacity-35 disabled:pointer-events-none cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-500)]"
+            >
+              <DaletIcon name="undo" size={20} />
+            </button>
+            <button
+              type="button"
+              onClick={() => setAnnotationTool('note')}
+              aria-pressed={annotationTool === 'note'}
+              aria-label="Anotação escrita — tocar num versículo escreve a nota"
+              title="Anotação escrita"
+              className={`inline-flex h-11 w-10 shrink-0 items-center justify-center rounded-full cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-500)] ${
+                annotationTool === 'note'
+                  ? 'bg-white/20 text-white'
+                  : 'hover:bg-white/10'
+              }`}
+            >
+              <DaletIcon name="notes" size={20} />
+            </button>
+            <button
+              type="button"
+              onClick={() => setAnnotationHelpOpen((prev) => !prev)}
+              aria-expanded={annotationHelpOpen}
+              aria-label="Como funciona o modo de anotações"
+              title="Mais opções e ajuda"
+              className="inline-flex h-11 w-10 shrink-0 items-center justify-center rounded-full hover:bg-white/10 cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-500)]"
+            >
+              <DaletIcon name="more" size={20} />
+            </button>
+          </div>
+          <p className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] px-3 py-1.5 text-[13px] leading-snug text-[var(--dalet-ink-muted)]">
+            {annotationTool === 'marker'
+              ? 'Marcador: toque numa palavra para destacar só ela, ou no número para destacar o versículo inteiro. Tocar de novo na mesma cor apaga.'
+              : annotationTool === 'eraser'
+                ? 'Borracha: toque numa palavra destacada ou no número do versículo para apagar a marcação.'
+                : 'Anotação escrita: toque num versículo para escrever ou editar a nota dele.'}{' '}
+            Fica neste aparelho, sem sincronização.
+          </p>
+          {annotationHelpOpen && (
+            <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] px-3 py-2 text-[13px] leading-relaxed text-[var(--dalet-ink-muted)] space-y-1.5">
+              <p>
+                As marcações e notas são salvas neste aparelho (sem login e
+                sem sincronização na nuvem). A seta volta à leitura normal
+                sem perder a posição nem o áudio.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  exitAnnotationMode();
+                  openPanelTab('salvos');
+                }}
+                className="font-semibold text-[var(--dalet-olive-900)] underline underline-offset-2 cursor-pointer"
+              >
+                Ver favoritos e anotações salvas
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+
       {storageNotice && (
         <div
           role="status"
@@ -1586,7 +1912,11 @@ export default function LeituraBiblicaModule({
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
-                            handleVerseNumberClick(verse.number);
+                            if (annotationMode) {
+                              applyVerseAnnotation(verse.number);
+                            } else {
+                              handleVerseNumberClick(verse.number);
+                            }
                           }}
                           aria-label={`Estudar o versículo ${verse.number} — ocorrências em toda a Bíblia`}
                           title="Estudar este versículo e ver propriedades"
@@ -1613,14 +1943,24 @@ export default function LeituraBiblicaModule({
                       <div
                         role="button"
                         tabIndex={0}
-                        onClick={() => handleSelectVerse(verse.number)}
+                        onClick={() => {
+                          if (annotationMode) {
+                            if (annotationTool === 'note') {
+                              applyVerseAnnotation(verse.number);
+                            }
+                            return;
+                          }
+                          handleSelectVerse(verse.number);
+                        }}
                         onMouseUp={() => handleCaptureVerseSelection(verse.number)}
                         onTouchEnd={() => handleCaptureVerseSelection(verse.number)}
                         onKeyUp={() => handleCaptureVerseSelection(verse.number)}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault();
-                            handleSelectVerse(verse.number);
+                            if (!annotationMode) {
+                              handleSelectVerse(verse.number);
+                            }
                           }
                         }}
                         aria-pressed={isSelected}
@@ -1647,7 +1987,39 @@ export default function LeituraBiblicaModule({
                           <span className="select-text">
                             {splitVerseWords(verse.text).map((part, idx) => {
                               if (part.isSpace) return <span key={idx}>{part.text}</span>;
-                              if (!part.clean) return <span key={idx}>{part.text}</span>;
+                              const wordTone =
+                                wordHighlightsByKey[
+                                  makeWordKey(verse.number, idx)
+                                ] ?? 'none';
+                              const wordClass = WORD_HIGHLIGHT_CLASS[wordTone];
+                              if (annotationMode) {
+                                return (
+                                  <button
+                                    key={idx}
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      applyWordAnnotation(verse.number, idx);
+                                    }}
+                                    aria-label={
+                                      annotationTool === 'note'
+                                        ? `Anotar o versículo ${verse.number}`
+                                        : annotationTool === 'eraser'
+                                          ? `Apagar marcação de ${part.text}`
+                                          : `Destacar a palavra ${part.text}`
+                                    }
+                                    className={`cursor-pointer rounded-sm hover:outline hover:outline-1 hover:outline-[var(--dalet-gold-600)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${wordClass}`}
+                                  >
+                                    {part.text}
+                                  </button>
+                                );
+                              }
+                              if (!part.clean)
+                                return (
+                                  <span key={idx} className={wordClass}>
+                                    {part.text}
+                                  </span>
+                                );
                               return (
                                 <button
                                   key={idx}
@@ -1664,7 +2036,7 @@ export default function LeituraBiblicaModule({
                                   }}
                                   aria-label={`Estudar a palavra ${part.clean}`}
                                   title={`Estudar “${part.clean}” — ocorrências em toda a Bíblia`}
-                                  className="cursor-pointer rounded-sm hover:bg-[var(--dalet-gold-100)] hover:text-[var(--dalet-olive-950)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+                                  className={`cursor-pointer rounded-sm hover:bg-[var(--dalet-gold-100)] hover:text-[var(--dalet-olive-950)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${wordClass}`}
                                 >
                                   {part.text}
                                 </button>
@@ -1694,7 +2066,7 @@ export default function LeituraBiblicaModule({
                     </div>
 
                     {/* Micro-barra discreta de ações rápidas no versículo selecionado */}
-                    {isSelected && (
+                    {isSelected && !annotationMode && (
                       <div className="mt-2 pt-1.5 border-t border-[var(--dalet-border)]/70 flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-1">
                           <button
@@ -2114,6 +2486,63 @@ export default function LeituraBiblicaModule({
       </DaletBottomSheet>
 
       {/* Bottom Sheet de seleção dos 66 livros, capítulos e versículos */}
+      {/* Editor da anotação escrita do modo de anotações */}
+      <DaletBottomSheet
+        isOpen={annotationNoteVerse !== null}
+        onClose={() => setAnnotationNoteVerse(null)}
+        size="md"
+        subtitle="ANOTAÇÃO · NESTE APARELHO, SEM SINCRONIZAÇÃO"
+        title={
+          annotationNoteVerse !== null
+            ? `${currentBook.name} ${currentChapter}:${annotationNoteVerse}`
+            : 'Anotação'
+        }
+        ariaLabel="Editar anotação do versículo"
+        contentClassName="p-4 sm:p-5 space-y-3"
+        footer={
+          <div className="flex items-center justify-between gap-2">
+            <DaletButton
+              variant="secondary"
+              size="sm"
+              onClick={() => setAnnotationNoteVerse(null)}
+            >
+              Cancelar
+            </DaletButton>
+            <DaletButton variant="primary" size="sm" onClick={saveAnnotationNote}>
+              Salvar anotação
+            </DaletButton>
+          </div>
+        }
+      >
+        {annotationNoteVerse !== null && (
+          <>
+            <p className="font-serif text-base leading-relaxed text-[var(--dalet-ink)]">
+              {verses.find((v) => v.number === annotationNoteVerse)?.text}
+            </p>
+            <label
+              htmlFor="annotation-note-input"
+              className="block text-xs font-semibold uppercase tracking-[0.06em] text-[var(--dalet-gold-700)]"
+            >
+              Sua anotação
+            </label>
+            <textarea
+              id="annotation-note-input"
+              rows={5}
+              value={annotationNoteDraft}
+              onChange={(e) => setAnnotationNoteDraft(e.target.value)}
+              placeholder="Escreva sua anotação para este versículo…"
+              className="w-full rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border-strong)] p-3 text-base leading-relaxed text-[var(--dalet-ink)] placeholder:text-[var(--dalet-ink-subtle)] focus:outline-none focus:border-[var(--dalet-olive-700)] focus:ring-2 focus:ring-[var(--dalet-gold-500)]/30"
+            />
+            <p className="text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
+              Salva neste aparelho e aparece de novo ao voltar ao versículo
+              (ícone de nota no texto e em Salvos). Sem login, ainda não há
+              sincronização na nuvem. Apagar o texto e salvar remove a
+              anotação.
+            </p>
+          </>
+        )}
+      </DaletBottomSheet>
+
       <ReaderBookSelector
         isOpen={bookSelectorOpen}
         onClose={() => setBookSelectorOpen(false)}
