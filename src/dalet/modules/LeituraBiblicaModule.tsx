@@ -75,7 +75,7 @@ export default function LeituraBiblicaModule({
 
   const initialBook =
     BIBLICAL_BOOKS.find((b) => b.id === initialPosition.bookId) ??
-    BIBLICAL_BOOKS.find((b) => b.id === 'rom') ??
+    BIBLICAL_BOOKS.find((b) => b.id === 'gen') ??
     BIBLICAL_BOOKS[0];
 
   const [currentBook, setCurrentBook] = useState<BiblicalBook>(initialBook);
@@ -736,13 +736,17 @@ export default function LeituraBiblicaModule({
   };
 
   // Abrir o seletor de livros fecha qualquer outro painel do Leitor
-  // (estudo, pesquisa, tipografia, configurações): só um painel por vez,
-  // e o seletor — camada máxima, por portal — fica por cima de tudo.
+  // (estudo, palavra clicada, pesquisa, tipografia, configurações):
+  // só um painel por vez, e o seletor — camada máxima, por portal —
+  // fica por cima de tudo. Antes, o estudo da palavra NÃO era fechado
+  // aqui: ele ficava aberto na mesma camada (z-80) e o seletor não
+  // aparecia por cima dele.
   const openBookSelector = () => {
     setTypographyOpen(false);
     setSettingsOpen(false);
     setStudyPanelOpen(false);
     setChapterSearchOpen(false);
+    setWordStudy(null);
     setBookSelectorOpen(true);
   };
 
@@ -1562,6 +1566,7 @@ export default function LeituraBiblicaModule({
           <WordStudySheet
             context={wordStudy}
             initialStrongCode={wordStudy.initialStrongCode ?? null}
+            onOpenBookSelector={openBookSelector}
             onJumpToReference={(bookId, chapterNum, verseNum) => {
               const targetBook = BIBLICAL_BOOKS.find((b) => b.id === bookId);
               if (targetBook) {
