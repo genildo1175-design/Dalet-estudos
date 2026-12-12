@@ -344,7 +344,7 @@ export function VerseStudyPanel({
           <button
             type="button"
             onClick={onOpenBookSelector}
-            className="w-full min-h-[40px] inline-flex items-center justify-center gap-2 rounded-md bg-[var(--dalet-olive-900)] px-3 py-2 text-xs font-medium text-[var(--dalet-ivory)] hover:bg-[var(--dalet-olive-800)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+            className="w-full min-h-[50px] inline-flex items-center justify-center gap-2 rounded-md bg-[var(--dalet-olive-900)] px-3 py-2.5 text-base font-semibold touch-manipulation text-[var(--dalet-ivory)] hover:bg-[var(--dalet-olive-800)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
           >
             <DaletIcon name="book" size={15} className="text-[var(--dalet-gold-300)]" />
             <span>

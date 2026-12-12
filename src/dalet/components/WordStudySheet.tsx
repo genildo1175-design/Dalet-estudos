@@ -891,7 +891,7 @@ export function WordStudySheet({
         <button
           type="button"
           onClick={onOpenBookSelector}
-          className="w-full rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 px-3 py-3 text-base font-medium text-[var(--dalet-olive-900)] hover:border-[var(--dalet-gold-500)] transition-colors cursor-pointer"
+          className="w-full min-h-[52px] rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 px-3 py-3 text-base font-semibold touch-manipulation text-[var(--dalet-olive-900)] hover:border-[var(--dalet-gold-500)] transition-colors cursor-pointer"
         >
           Trocar livro · ver os 66 livros
         </button>
