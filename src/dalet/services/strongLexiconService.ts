@@ -30,6 +30,10 @@ export interface StrongLexicalEntry {
   rootCode?: string;
   partOfSpeech: string;
   definition: string;
+  /** Origem da definição em português (Fase 1-PT): 'ia' = traduzida por IA,
+   * não revisada; 'revisada' = revisada por especialista; null/ausente =
+   * sem tradução, definição no inglês original de Strong. */
+  definitionPtStatus?: 'ia' | 'revisada' | null;
   occurrences: StrongOccurrenceItem[];
   derivedWords: StrongDerivedRelation[];
   isDemonstrativeSample: boolean;
@@ -464,6 +468,7 @@ interface RpcLexiconItem {
     rootForm?: string;
   };
   lexicalDefinitions?: string[];
+  definitionPtStatus?: 'ia' | 'revisada' | null;
   partOfSpeech?: string;
   derivedWords?: Array<{
     hebrewWord?: string;
@@ -521,6 +526,7 @@ function mapRpcItemToEntry(item: RpcLexiconItem): StrongLexicalEntry {
     rootCode: rootDerived?.strongNumber,
     partOfSpeech: item.partOfSpeech ?? 'Não classificado',
     definition,
+    definitionPtStatus: item.definitionPtStatus ?? null,
     occurrences: [],
     derivedWords: (item.derivedWords ?? []).map((d) => ({
       code: d.strongNumber ?? '',
@@ -529,8 +535,9 @@ function mapRpcItemToEntry(item: RpcLexiconItem): StrongLexicalEntry {
       relationLabel: d.relationNote ?? '',
     })),
     isDemonstrativeSample: false,
-    // A definição vem em inglês (definition_pt é NULL até tradução
-    // revisada); o aviso da RPC é exibido na ficha, sem inventar tradução.
+    // Com definition_pt (Fase 1-PT), a RPC devolve a definição em
+    // português e o status dela; sem PT, devolve o inglês original.
+    // O aviso honesto da RPC é exibido na ficha nos dois casos.
     sourceNotice: verificationNote
       ? `${verificationNote} Fonte: ${sourceName}.`
       : `Fonte: ${sourceName}. Definição original em inglês (Strong); tradução para o português ainda não revisada.`,

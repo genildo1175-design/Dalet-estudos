@@ -277,7 +277,7 @@ export default function DicionarioStrongModule({
             <p className="text-sm sm:text-[15px] leading-relaxed break-words text-[var(--dalet-ink-muted)]">
               Pesquise por código Strong, palavra original ou significado em português.{' '}
               {usingSupabase
-                ? 'Base Strong completa conectada (14.197 verbetes, hebraico e grego). As definições são as originais em inglês de Strong; a tradução para o português ainda está em revisão.'
+                ? 'Base Strong completa conectada (14.197 verbetes, hebraico e grego). Os verbetes já traduzidos mostram a definição em português com o selo “traduzida por IA — não revisada”; os demais seguem no inglês original de Strong.'
                 : 'Entradas exibem amostras demonstrativas identificadas até a integração com a base Strong.'}
             </p>
           </div>

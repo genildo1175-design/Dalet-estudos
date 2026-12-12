@@ -247,7 +247,8 @@ export async function fetchStrongEntry(
 // honesta, sem traduzir nem inventar)
 // ---------------------------------------------------------------------------
 //
-// A base só tem a definição em inglês (definition_pt é NULL). A seção
+// A definição vem em português quando definition_pt existe (Fase 1-PT,
+// selo 'ia'/'revisada') e no inglês original nos demais verbetes. A seção
 // SIGNIFICADOS do painel segmenta ESSA MESMA definição em sentidos,
 // sem traduzir nada: primeiro por ";" no nível superior (fora de
 // parênteses) e, se houver um só trecho, por ", " fora de parênteses —
@@ -261,8 +262,8 @@ export async function fetchStrongEntry(
 //   sometimes as a superlative" → 4 sentidos por ";"
 // - H1254 "(absolutely) to create; (qualified) to cut down (a wood),
 //   select, feed (as formative processes)" → 2 sentidos por ";"
-// A lista numerada é apresentada em inglês, com o aviso de que a
-// tradução para o português ainda não foi revisada. Não é tradução.
+// A lista numerada segue o idioma da definição, com o aviso honesto
+// do status (traduzida por IA / revisada / ainda em inglês).
 
 function splitTopLevel(text: string, separator: string): string[] {
   const parts: string[] = [];
