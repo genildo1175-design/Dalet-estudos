@@ -14,6 +14,8 @@ import type {
 } from '../types/navigation';
 import { CentralWorkspace } from './CentralWorkspace';
 import { ContextualPanel } from './ContextualPanel';
+import { PassageDiscoverSheet } from './PassageDiscoverSheet';
+import { parseBibleReference } from '../services/advancedSearchService';
 import { DaletBottomNav, type DaletBottomTabId } from './DaletBottomNav';
 import { DaletNavigationMenu } from './DaletNavigationMenu';
 import { WorkspaceHeader } from './WorkspaceHeader';
@@ -111,9 +113,55 @@ export function DaletShell() {
 
   const handleSelectTool = (tool: DaletToolItem | null) => {
     setSelectedTool(tool);
-    if (tool) {
+    if (!tool) return;
+    if (tool.discoverReference) {
       setContextPanelOpen(true);
+      return;
     }
+    // Seleção que só abre uma passagem/verbete em outra tela
+    // ("Passagem X aberta a partir de...") não abre painel nenhum:
+    // o painel vazio de bastidor não aparece mais para o usuário.
+    if (/abert[oa] a partir/i.test(tool.summary)) {
+      setContextPanelOpen(false);
+      return;
+    }
+    setContextPanelOpen(true);
+  };
+
+  const discoverParsed = selectedTool?.discoverReference
+    ? parseBibleReference(selectedTool.discoverReference)
+    : null;
+
+  const handleOpenDiscoverInReader = (reference: string) => {
+    setContextPanelOpen(false);
+    handleNavigateModule('leitura-biblica');
+    setSelectedTool({
+      id: `descobrir-verse-${Date.now()}`,
+      code: reference,
+      title: reference,
+      category: 'Descobrir',
+      summary: `Passagem ${reference} aberta a partir do Descobrir.`,
+      availabilityLabel: 'ARC',
+      iconName: 'book',
+      targetModuleId: 'leitura-biblica',
+      contextNotes: [`Referência: ${reference}`],
+    });
+  };
+
+  const handleOpenDiscoverStrong = (code: string, originalWord: string) => {
+    setContextPanelOpen(false);
+    handleNavigateModule('dicionario-strong');
+    setSelectedTool({
+      id: `descobrir-strong-${code}-${Date.now()}`,
+      code,
+      title: `${code} · ${originalWord}`,
+      category: 'No original',
+      summary: `Verbete ${code} aberto a partir do Descobrir.`,
+      availabilityLabel: 'Base Strong',
+      iconName: 'book-marked',
+      targetModuleId: 'dicionario-strong',
+      contextNotes: [`Código Strong: ${code}`],
+    });
   };
 
   const handleToggleFavoriteInstrument = (instrumentId: string) => {
@@ -199,8 +247,24 @@ export function DaletShell() {
             readingContinuity={INITIAL_READING_CONTINUITY}
           />
 
+          {contextPanelOpen && discoverParsed && selectedTool?.discoverReference ? (
+            <PassageDiscoverSheet
+              reference={selectedTool.discoverReference}
+              bookId={discoverParsed.bookId}
+              chapter={discoverParsed.chapter ?? 1}
+              verse={discoverParsed.verse ?? 1}
+              onClose={() => setContextPanelOpen(false)}
+              onOpenInReader={handleOpenDiscoverInReader}
+              onOpenStrong={handleOpenDiscoverStrong}
+            />
+          ) : null}
+
           <ContextualPanel
-            isOpen={contextPanelOpen && activeModule.supportsContextPanel}
+            isOpen={
+              contextPanelOpen &&
+              !selectedTool?.discoverReference &&
+              activeModule.supportsContextPanel
+            }
             onClose={() => setContextPanelOpen(false)}
             activeModule={activeModule}
             selectedTool={selectedTool}

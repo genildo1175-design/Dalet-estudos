@@ -7,6 +7,7 @@ import {
 import type { DaletModuleId } from '../types/navigation';
 import { DaletBrandMark } from '../ui/DaletBrandMark';
 import { DaletIcon } from '../ui/DaletIcons';
+import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 
 interface DaletNavigationMenuProps {
   activeModuleId: DaletModuleId;
@@ -339,41 +340,24 @@ export function DaletNavigationMenu({
         </div>
       </aside>
 
-      {/* Tablet & Mobile Drawer */}
-      {mobileOpen && (
-        <div
-          className="fixed inset-0 z-40 flex lg:hidden"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Menu de navegação"
-        >
-          <div
-            className="fixed inset-0 bg-[var(--dalet-olive-950)]/35 backdrop-blur-[1px]"
-            onClick={onCloseMobile}
-            aria-hidden="true"
-          />
-
-          <aside className="relative z-50 flex w-[296px] max-w-[86vw] flex-col bg-[var(--dalet-surface)] border-r border-[var(--dalet-border)] h-full">
-            <div className="h-16 shrink-0 flex items-center justify-between gap-3 border-b border-[var(--dalet-border)] px-4">
-              <DaletBrandMark size="sm" tone="olive" />
-              <button
-                type="button"
-                onClick={onCloseMobile}
-                aria-label="Fechar menu"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-md text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-ink)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-              >
-                <DaletIcon name="close" size={18} />
-              </button>
-            </div>
-
-            {renderNavigationBody(false)}
-
-            <div className="shrink-0 border-t border-[var(--dalet-border)] px-5 py-3 text-xs text-[var(--dalet-ink-subtle)]">
-              DALET ESTUDOS · Estudos Bíblicos
-            </div>
-          </aside>
+      {/* Celular/tablet: menu sobe de baixo para cima, nunca de lado */}
+      <DaletBottomSheet
+        isOpen={mobileOpen}
+        onClose={onCloseMobile}
+        title="Menu"
+        subtitle="Todas as ferramentas do Dalet Estudos"
+        ariaLabel="Menu de navegação"
+        size="md"
+        defaultExpanded
+        contentClassName="p-0"
+      >
+        <div className="flex flex-col">
+          {renderNavigationBody(false)}
+          <div className="shrink-0 border-t border-[var(--dalet-border)] px-5 py-3 text-xs text-[var(--dalet-ink-subtle)]">
+            DALET ESTUDOS · Estudos Bíblicos
+          </div>
         </div>
-      )}
+      </DaletBottomSheet>
     </>
   );
 }

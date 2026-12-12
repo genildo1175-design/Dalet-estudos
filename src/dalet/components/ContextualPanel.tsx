@@ -1,8 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import type { DaletModuleDefinition, DaletToolItem } from '../types/navigation';
-import { DaletButton } from '../ui/DaletButton';
 import { DaletIcon } from '../ui/DaletIcons';
 import { DaletSymbol } from '../ui/DaletSymbol';
+import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 
 interface ContextualPanelProps {
   isOpen: boolean;
@@ -13,16 +13,26 @@ interface ContextualPanelProps {
 }
 
 /**
- * Painel contextual à direita exibido somente quando necessário.
- * Em telas grandes ocupa uma coluna lateral fixa; em tablets e celulares abre como painel sobreposto.
+ * Detalhes da ferramenta selecionada. Regra combinada: nenhum painel
+ * abre de lado no celular — abaixo de xl é bottom sheet, de baixo
+ * para cima, com scroll vertical. Só em telas grandes (xl+) ocupa a
+ * coluna lateral fixa do desktop.
  */
 export function ContextualPanel({
   isOpen,
   onClose,
   activeModule,
   selectedTool,
-  onClearSelection,
 }: ContextualPanelProps) {
+  const [isDesktop, setIsDesktop] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth >= 1280,
+  );
+  useEffect(() => {
+    const onResize = () => setIsDesktop(window.innerWidth >= 1280);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
   useEffect(() => {
     if (!isOpen) return;
 
@@ -40,29 +50,8 @@ export function ContextualPanel({
     return null;
   }
 
-  const panelBody = (
-    <div className="flex h-full flex-col bg-[var(--dalet-surface)]">
-      <div className="h-16 shrink-0 flex items-center justify-between gap-3 border-b border-[var(--dalet-border)] px-5">
-        <div className="min-w-0">
-          <p className="text-[11px] font-medium tracking-[0.06em] text-[var(--dalet-gold-700)]">
-            Detalhes
-          </p>
-          <h2 className="text-sm font-semibold text-[var(--dalet-olive-950)] truncate">
-            {selectedTool ? selectedTool.title : activeModule.defaultContextTitle}
-          </h2>
-        </div>
-
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Fechar detalhes"
-          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-ink)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-        >
-          <DaletIcon name="close" size={16} />
-        </button>
-      </div>
-
-      <div className="flex-1 overflow-y-auto p-5 space-y-6">
+  const panelContent = (
+        <div className="space-y-6">
         {selectedTool ? (
           <>
             <div className="space-y-3 pb-5 border-b border-[var(--dalet-border)]">
@@ -103,17 +92,6 @@ export function ContextualPanel({
                 ))}
               </ul>
             </div>
-
-            <div className="pt-4 border-t border-[var(--dalet-border)]">
-              <DaletButton
-                variant="subtle"
-                size="sm"
-                className="w-full"
-                onClick={onClearSelection}
-              >
-                Limpar seleção
-              </DaletButton>
-            </div>
           </>
         ) : (
           <div className="space-y-5">
@@ -143,13 +121,42 @@ export function ContextualPanel({
             </div>
           </div>
         )}
+        </div>
+  );
+
+  const panelBody = (
+    <div className="flex h-full flex-col bg-[var(--dalet-surface)]">
+      <div className="h-16 shrink-0 flex items-center justify-between gap-3 border-b border-[var(--dalet-border)] px-5">
+        <div className="min-w-0">
+          <p className="text-[11px] font-medium tracking-[0.06em] text-[var(--dalet-gold-700)]">
+            Detalhes
+          </p>
+          <h2 className="text-sm font-semibold text-[var(--dalet-olive-950)] truncate">
+            {selectedTool ? selectedTool.title : activeModule.defaultContextTitle}
+          </h2>
+        </div>
+
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Fechar detalhes"
+          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-ink)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+        >
+          <DaletIcon name="close" size={16} />
+        </button>
       </div>
+
+      <div className="flex-1 overflow-y-auto p-5">{panelContent}</div>
     </div>
   );
 
+  const title = selectedTool
+    ? selectedTool.title
+    : activeModule.defaultContextTitle;
+
   return (
     <>
-      {/* Desktop contextual column */}
+      {/* Desktop (xl+): coluna lateral fixa */}
       <aside
         aria-label="Detalhes"
         className="hidden xl:block w-[320px] shrink-0 border-l border-[var(--dalet-border)] bg-[var(--dalet-surface)]"
@@ -157,22 +164,19 @@ export function ContextualPanel({
         {panelBody}
       </aside>
 
-      {/* Mobile / Tablet / Laptop slide-over */}
-      <div
-        className="fixed inset-0 z-40 flex justify-end xl:hidden"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Detalhes"
-      >
-        <div
-          className="fixed inset-0 bg-[var(--dalet-olive-950)]/30 backdrop-blur-[1px]"
-          onClick={onClose}
-          aria-hidden="true"
-        />
-        <aside className="relative z-50 w-[340px] max-w-[90vw] h-full border-l border-[var(--dalet-border)] bg-[var(--dalet-surface)]">
-          {panelBody}
-        </aside>
-      </div>
+      {/* Celular/tablet: de baixo para cima, nunca de lado */}
+      {!isDesktop && (
+        <DaletBottomSheet
+          isOpen={isOpen}
+          onClose={onClose}
+          title={title}
+          subtitle="Detalhes"
+          ariaLabel="Detalhes"
+          size="md"
+        >
+          {panelContent}
+        </DaletBottomSheet>
+      )}
     </>
   );
 }
