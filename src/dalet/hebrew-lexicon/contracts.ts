@@ -90,6 +90,8 @@ export interface HebrewLexiconEntry {
   pronunciation: string;
   root: HebrewRootInfo;
   lexicalDefinitions: string[];
+  /** Fase 1-PT: 'ia' | 'revisada' quando a definição está em português. */
+  definitionPtStatus?: 'ia' | 'revisada' | null;
   contextualMeanings: HebrewContextualSense[];
   partOfSpeech: string;
   partOfSpeechCategory: Exclude<HebrewPartOfSpeechFilter, 'ALL'>;

@@ -777,10 +777,10 @@ export function WordStudySheet({
                 />
               </button>
 
-              {/* SIGNIFICADOS — sentidos extraídos da definição original
-                  em inglês de Strong (ver splitDefinitionIntoSenses):
-                  mesma informação, segmentada; nada traduzido, nada
-                  inventado. */}
+              {/* SIGNIFICADOS — sentidos extraídos da definição de
+                  Strong (em português quando definition_pt existe,
+                  senão no inglês original; ver splitDefinitionIntoSenses):
+                  mesma informação, segmentada; nada inventado. */}
               <section className="space-y-2 pt-1">
                 <h4 className="text-sm font-semibold tracking-[0.08em] text-[var(--dalet-olive-950)]">
                   SIGNIFICADOS
@@ -802,8 +802,11 @@ export function WordStudySheet({
                   </ol>
                 )}
                 <p className="text-[11px] leading-relaxed text-[var(--dalet-ink-subtle)]">
-                  Sentidos extraídos da definição original em inglês
-                  (Strong); tradução para o português ainda não revisada.
+                  {strongEntry.definitionPtStatus === 'ia'
+                    ? 'Sentidos extraídos da definição em português, traduzida por IA a partir do original em inglês de Strong — ainda não revisada por especialista.'
+                    : strongEntry.definitionPtStatus === 'revisada'
+                      ? 'Sentidos extraídos da definição em português revisada (original em inglês de Strong).'
+                      : 'Sentidos extraídos da definição original em inglês (Strong); tradução para o português ainda não revisada.'}
                 </p>
               </section>
 

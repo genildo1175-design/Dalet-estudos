@@ -181,6 +181,16 @@ export function GreekLexicalSheet({
           <h3 className="dalet-serif text-xl font-semibold text-[var(--dalet-text)]">
             Definição Lexical
           </h3>
+          {entry.definitionPtStatus === 'ia' && (
+            <p className="mt-2 inline-block rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] px-2 py-0.5 text-[10px] font-semibold text-[var(--dalet-gold)]">
+              Português · traduzida por IA — não revisada
+            </p>
+          )}
+          {entry.definitionPtStatus === 'revisada' && (
+            <p className="mt-2 inline-block rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] px-2 py-0.5 text-[10px] font-semibold text-[var(--dalet-gold)]">
+              Português · revisada
+            </p>
+          )}
           <ol className="mt-4 space-y-2.5 border-t border-[var(--dalet-border)] pt-4">
             {entry.lexicalDefinitions.map((def, idx) => (
               <li

@@ -191,8 +191,18 @@ export function StrongEntryDetailView({
           </div>
 
           <div className="min-w-0 md:col-span-2 space-y-1.5">
-            <dt className="text-xs font-medium text-[var(--dalet-ink-subtle)]">
+            <dt className="flex flex-wrap items-center gap-2 text-xs font-medium text-[var(--dalet-ink-subtle)]">
               Definição
+              {entry.definitionPtStatus === 'ia' && (
+                <span className="rounded-full border border-[var(--dalet-gold-300)] bg-[var(--dalet-surface-subtle)] px-2 py-0.5 text-[10px] font-semibold text-[var(--dalet-gold-700)]">
+                  Português · traduzida por IA — não revisada
+                </span>
+              )}
+              {entry.definitionPtStatus === 'revisada' && (
+                <span className="rounded-full border border-[var(--dalet-gold-300)] bg-[var(--dalet-surface-subtle)] px-2 py-0.5 text-[10px] font-semibold text-[var(--dalet-gold-700)]">
+                  Português · revisada
+                </span>
+              )}
             </dt>
             <dd className="text-[15px] leading-relaxed break-words text-[var(--dalet-ink)]">
               {entry.definition}

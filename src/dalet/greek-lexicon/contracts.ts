@@ -92,6 +92,8 @@ export interface GreekLexiconEntry {
   lexicalForm: string;
   root: GreekRootInfo;
   lexicalDefinitions: string[];
+  /** Fase 1-PT: 'ia' | 'revisada' quando a definição está em português. */
+  definitionPtStatus?: 'ia' | 'revisada' | null;
   senses: GreekSenseItem[];
   partOfSpeech: string;
   partOfSpeechCategory: Exclude<GreekPartOfSpeechFilter, 'ALL'>;
