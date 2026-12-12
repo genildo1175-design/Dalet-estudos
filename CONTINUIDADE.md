@@ -5,6 +5,8 @@
 
 > **Regra de ouro deste projeto:** nada de conteúdo inventado apresentado como pronto. Onde não há base real, a tela mostra estado honesto ("ainda não há…"). Toda contagem citada aqui foi verificada no servidor. Se algum número não bater com o que você encontrar, confie na verificação ao vivo (seção 8) e corrija este documento.
 
+> **Este documento é vivo (pedido de Genildo em 12 dez 2026):** a cada etapa concluída e publicada — nova base importada, nova tela, correção importante, decisão nova — atualize este arquivo na mesma publicação: a data no topo, os números da seção 4, o que saiu da lista de demonstração, e o próximo passo da seção 8. Quem continuar o projeto, aqui ou no Google AI Studio, tem que encontrar este documento sempre no estado atual.
+
 ---
 
 ## 1. O que é o Dalet Estudos
