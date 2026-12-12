@@ -375,7 +375,7 @@ export function TranslationComparatorView({
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--dalet-border)] pb-4">
           <div className="max-w-3xl">
             <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold)]">
-              Bíblia · Micronúcleo Independente
+              Bíblia
             </p>
             <h2 className="dalet-serif mt-1 text-2xl font-semibold text-[var(--dalet-text)]">
               Comparador de Traduções

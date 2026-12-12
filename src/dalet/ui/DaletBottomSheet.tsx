@@ -185,7 +185,7 @@ export function DaletBottomSheet({
       className={`fixed inset-0 ${layerClass} flex items-end justify-center overflow-x-hidden sm:px-4`}
       role="dialog"
       aria-modal="true"
-      aria-label={ariaLabel ?? title ?? 'Painel contextual'}
+      aria-label={ariaLabel ?? title ?? 'Detalhes'}
     >
       {/* Fundo escurecido e levemente desfocado mantendo a tela anterior visível */}
       <div
