@@ -125,9 +125,19 @@ export default function LeituraBiblicaModule({
     initialPosition.translationId,
   );
   const [fontSizePx, setFontSizePx] = useState<number>(initialPosition.fontSizePx);
+  // O Leitor abre limpo, só com o texto (pedido de Genildo, 12 dez 2026):
+  // nenhum versículo vem pré-selecionado mostrando propriedades/barra de
+  // ações. selectedVerseNumber só nasce do toque do usuário no versículo
+  // ou no número dele. focusedVerseNumber é só o destaque de chegada
+  // (busca, ocorrência, Descobrir, seletor): rola até o versículo e o
+  // realça, sem abrir painel nem barra de propriedades.
   const [selectedVerseNumber, setSelectedVerseNumber] = useState<number | null>(
-    initialPosition.selectedVerseNumber,
+    null,
   );
+  const [focusedVerseNumber, setFocusedVerseNumber] = useState<number | null>(
+    null,
+  );
+  const pendingFocusScrollRef = useRef<number | null>(null);
   const [bookSelectorOpen, setBookSelectorOpen] = useState<boolean>(false);
   const [studyPanelOpen, setStudyPanelOpen] = useState<boolean>(false);
   const [verseScopeOpen, setVerseScopeOpen] = useState<boolean>(false);
@@ -287,7 +297,11 @@ export default function LeituraBiblicaModule({
 
     setCurrentBook(resolved.book);
     setCurrentChapter(resolved.chapter);
-    setSelectedVerseNumber(resolved.verse);
+    setSelectedVerseNumber(null);
+    setFocusedVerseNumber(resolved.verse);
+    pendingFocusScrollRef.current = resolved.verse;
+    setStudyPanelOpen(false);
+    setVerseScopeOpen(false);
 
     const posRes = persistReaderPosition({
       bookId: resolved.book.id,
@@ -354,10 +368,24 @@ export default function LeituraBiblicaModule({
         }));
         setVerses(mapped);
         setChapterFromCache(chapterResult.fromCache);
-        setSelectedVerseNumber((prev) => {
-          if (prev && mapped.some((v) => v.number === prev)) return prev;
-          return mapped[0]?.number ?? null;
-        });
+        // Nunca pré-selecionar versículo ao carregar o capítulo: a tela
+        // abre só com o texto. Só limpa seleção/foco que não existam
+        // neste capítulo (ex.: troca de tradução).
+        setSelectedVerseNumber((prev) =>
+          prev && mapped.some((v) => v.number === prev) ? prev : null,
+        );
+        setFocusedVerseNumber((prev) =>
+          prev && mapped.some((v) => v.number === prev) ? prev : null,
+        );
+        if (pendingFocusScrollRef.current !== null) {
+          const target = pendingFocusScrollRef.current;
+          pendingFocusScrollRef.current = null;
+          window.setTimeout(() => {
+            document
+              .getElementById(`dalet-verse-${target}`)
+              ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 60);
+        }
         if (!hasSeededInitialHistoryRef.current && mapped.length > 0) {
           hasSeededInitialHistoryRef.current = true;
           const existing = loadReaderHistory();
@@ -582,7 +610,8 @@ export default function LeituraBiblicaModule({
       return;
     }
 
-    const startVerse = selectedVerseNumber ?? verses[0]?.number ?? 1;
+    const startVerse =
+      selectedVerseNumber ?? focusedVerseNumber ?? verses[0]?.number ?? 1;
     const startIdx = verses.findIndex((v) => v.number === startVerse);
     speakVerseAtIndex(startIdx >= 0 ? startIdx : 0);
   };
@@ -593,7 +622,8 @@ export default function LeituraBiblicaModule({
       pauseChapterAudio();
       return;
     }
-    const targetVerse = audioVerseNumber ?? selectedVerseNumber ?? verses[0]?.number ?? 1;
+    const targetVerse =
+      audioVerseNumber ?? selectedVerseNumber ?? focusedVerseNumber ?? verses[0]?.number ?? 1;
     const idx = verses.findIndex((v) => v.number === targetVerse);
     speakVerseAtIndex(idx >= 0 ? idx : 0);
   };
@@ -705,16 +735,28 @@ export default function LeituraBiblicaModule({
     const targetVerse = verse ?? null;
     setCurrentBook(book);
     setCurrentChapter(chapter);
-    setSelectedVerseNumber(targetVerse);
+    // Chegar a um versículo (seletor, busca, ocorrência, Descobrir,
+    // favoritos/histórico) só destaca e rola até ele — propriedades só
+    // aparecem quando Genildo toca no versículo.
+    setSelectedVerseNumber(null);
+    setFocusedVerseNumber(targetVerse);
+    setStudyPanelOpen(false);
+    setVerseScopeOpen(false);
     if (editionOverride) {
       setSelectedEditionId(editionOverride);
     }
     commitLocationAndHistory(book, chapter, targetVerse, targetEdition);
 
     if (verse) {
+      // Se o capítulo já está carregado, rola agora; senão, o efeito de
+      // carregamento consome o pedido quando os versículos chegarem.
+      pendingFocusScrollRef.current = verse;
       window.setTimeout(() => {
         const el = document.getElementById(`dalet-verse-${verse}`);
-        el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (el) {
+          pendingFocusScrollRef.current = null;
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
       }, 60);
     }
   };
@@ -725,6 +767,8 @@ export default function LeituraBiblicaModule({
       const nextChap = currentChapter - 1;
       setCurrentChapter(nextChap);
       setSelectedVerseNumber(null);
+      setFocusedVerseNumber(null);
+      setStudyPanelOpen(false);
       commitLocationAndHistory(currentBook, nextChap, null);
       return;
     }
@@ -735,6 +779,8 @@ export default function LeituraBiblicaModule({
       setCurrentBook(prevBook);
       setCurrentChapter(prevBook.chapters);
       setSelectedVerseNumber(null);
+      setFocusedVerseNumber(null);
+      setStudyPanelOpen(false);
       commitLocationAndHistory(prevBook, prevBook.chapters, null);
     }
   };
@@ -745,6 +791,8 @@ export default function LeituraBiblicaModule({
       const nextChap = currentChapter + 1;
       setCurrentChapter(nextChap);
       setSelectedVerseNumber(null);
+      setFocusedVerseNumber(null);
+      setStudyPanelOpen(false);
       commitLocationAndHistory(currentBook, nextChap, null);
       return;
     }
@@ -755,6 +803,8 @@ export default function LeituraBiblicaModule({
       setCurrentBook(nextBook);
       setCurrentChapter(1);
       setSelectedVerseNumber(null);
+      setFocusedVerseNumber(null);
+      setStudyPanelOpen(false);
       commitLocationAndHistory(nextBook, 1, null);
     }
   };
@@ -825,6 +875,7 @@ export default function LeituraBiblicaModule({
    */
   const handleVerseNumberClick = (verseNumber: number) => {
     setSelectedVerseNumber(verseNumber);
+    setFocusedVerseNumber(verseNumber);
     setSelectedTerm('');
     setStudyPanelOpen(true);
     const posRes = persistReaderPosition({
@@ -854,7 +905,10 @@ export default function LeituraBiblicaModule({
   ) => {
     const selection = window.getSelection();
     if (selection && !selection.isCollapsed) return;
-    setSelectedVerseNumber(verseNumber);
+    // Palavra clicada abre o original dela — não as propriedades do
+    // versículo. O versículo fica só em foco (destaque) ao fechar.
+    setSelectedVerseNumber(null);
+    setFocusedVerseNumber(verseNumber);
     setWordStudy({
       word: rawWord,
       bookId: currentBook.id,
@@ -872,12 +926,13 @@ export default function LeituraBiblicaModule({
     const capturedTerm = extractVerseSelectedTerm(verseNumber);
     const hasTextSelection = capturedTerm.length > 0;
     const nextSelected = hasTextSelection
-      ? verseNumber
+      ? selectedVerseNumber
       : selectedVerseNumber === verseNumber
         ? null
         : verseNumber;
 
     setSelectedVerseNumber(nextSelected);
+    setFocusedVerseNumber(nextSelected);
     setSelectedTerm(hasTextSelection ? capturedTerm : '');
 
     // Toque simples num versículo abre o painel "Estudo do Versículo"
@@ -918,8 +973,10 @@ export default function LeituraBiblicaModule({
     if (!capturedTerm) return;
 
     setSelectedTerm(capturedTerm);
-    if (typeof verseNumber === 'number' && selectedVerseNumber !== verseNumber) {
-      setSelectedVerseNumber(verseNumber);
+    // Selecionar texto (toque longo) não abre propriedades: o versículo
+    // fica só em foco para as ferramentas saberem o contexto.
+    if (typeof verseNumber === 'number' && focusedVerseNumber !== verseNumber) {
+      setFocusedVerseNumber(verseNumber);
       const posRes = persistReaderPosition({
         bookId: currentBook.id,
         chapter: currentChapter,
@@ -947,7 +1004,11 @@ export default function LeituraBiblicaModule({
     targetModuleId: DaletModuleId,
     explicitTerm?: string,
   ) => {
-    if (!selectedVerse) {
+    const contextVerse =
+      selectedVerse ??
+      verses.find((v) => v.number === focusedVerseNumber) ??
+      null;
+    if (!contextVerse) {
       onNavigateModule(targetModuleId);
       return;
     }
@@ -961,11 +1022,11 @@ export default function LeituraBiblicaModule({
       bookAbbr: currentBook.abbr,
       testament: currentBook.testament,
       chapter: currentChapter,
-      verse: selectedVerse.number,
-      reference: `${currentBook.name} ${currentChapter}:${selectedVerse.number}`,
+      verse: contextVerse.number,
+      reference: `${currentBook.name} ${currentChapter}:${contextVerse.number}`,
       translationId: selectedEditionId,
       translationName: currentEdition.name,
-      verseText: selectedVerse.text,
+      verseText: contextVerse.text,
       selectedTerm: cleanTerm || undefined,
     });
 
@@ -1033,6 +1094,7 @@ export default function LeituraBiblicaModule({
   };
 
   const enterAnnotationMode = () => {
+    setSelectedVerseNumber(null);
     setTypographyOpen(false);
     setSettingsOpen(false);
     setStudyPanelOpen(false);
@@ -1051,7 +1113,6 @@ export default function LeituraBiblicaModule({
   const applyVerseAnnotation = (verseNumber: number) => {
     const key = makeVerseKey(currentBook.id, currentChapter, verseNumber);
     if (annotationTool === 'note') {
-      setSelectedVerseNumber(verseNumber);
       setAnnotationNoteVerse(verseNumber);
       setAnnotationNoteDraft(notesByKey[key]?.text ?? '');
       return;
@@ -1064,7 +1125,6 @@ export default function LeituraBiblicaModule({
     if (nextTone === previousTone) return;
     pushAnnotationUndo({ kind: 'verse-highlight', key, previousTone });
     handleChangeHighlight(nextTone, key);
-    setSelectedVerseNumber(verseNumber);
   };
 
   const applyWordAnnotation = (verseNumber: number, wordIndex: number) => {
@@ -1087,7 +1147,6 @@ export default function LeituraBiblicaModule({
     );
     setWordHighlightsByKey(next);
     reportWriteResult(result);
-    setSelectedVerseNumber(verseNumber);
   };
 
   const saveAnnotationNote = () => {
@@ -1251,7 +1310,7 @@ export default function LeituraBiblicaModule({
       bookId: currentBook.id,
       chapter: currentChapter,
       translationId: selectedEditionId,
-      selectedVerseNumber,
+      selectedVerseNumber: selectedVerseNumber ?? focusedVerseNumber,
       fontSizePx: clamped,
     });
     reportWriteResult(posRes.result);
@@ -1363,7 +1422,7 @@ export default function LeituraBiblicaModule({
                   commitLocationAndHistory(
                     currentBook,
                     currentChapter,
-                    selectedVerseNumber,
+                    selectedVerseNumber ?? focusedVerseNumber,
                     nextEdition,
                   );
                 }}
@@ -1611,11 +1670,12 @@ export default function LeituraBiblicaModule({
               </label>
               <select
                 id="reader-verse-jump-select"
-                value={selectedVerseNumber ?? ''}
+                value={selectedVerseNumber ?? focusedVerseNumber ?? ''}
                 onChange={(e) => {
                   const val = Number(e.target.value);
                   if (val) {
-                    setSelectedVerseNumber(val);
+                    setSelectedVerseNumber(null);
+                    setFocusedVerseNumber(val);
                     setSettingsOpen(false);
                     commitLocationAndHistory(currentBook, currentChapter, val);
                     const el = document.getElementById(`dalet-verse-${val}`);
@@ -1883,6 +1943,8 @@ export default function LeituraBiblicaModule({
               verses.map((verse) => {
                 const key = makeVerseKey(currentBook.id, currentChapter, verse.number);
                 const isSelected = selectedVerseNumber === verse.number;
+                const isFocused =
+                  !isSelected && focusedVerseNumber === verse.number;
                 const isNarrated =
                   audioOpen &&
                   audioVerseNumber === verse.number &&
@@ -1923,7 +1985,7 @@ export default function LeituraBiblicaModule({
                               ? 'bg-[var(--dalet-gold-100)]/65'
                               : ''
                           }`
-                        : isSelected
+                        : isSelected || isFocused
                           ? `ring-1 ring-[var(--dalet-gold-600)] ${
                               highlightTone === 'none'
                                 ? 'bg-[var(--dalet-surface)]/90'
@@ -1950,7 +2012,7 @@ export default function LeituraBiblicaModule({
                           className={`inline-flex items-center justify-center cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                             highlightTone !== 'none' && highlightOption
                               ? `h-6 w-6 rounded-full border text-xs font-bold text-[var(--dalet-olive-950)] ${highlightOption.swatchClass}`
-                              : isSelected
+                              : isSelected || isFocused
                                 ? 'h-6 w-6 rounded-full bg-[var(--dalet-gold-100)] text-xs font-bold text-[var(--dalet-olive-950)]'
                                 : 'min-h-[24px] min-w-[24px] rounded-full text-[13px] font-medium text-[#6D3BB3]/85 dark:text-[var(--dalet-gold-400)] hover:bg-[var(--dalet-gold-100)]'
                           }`}
@@ -2328,6 +2390,7 @@ export default function LeituraBiblicaModule({
           onClearHistory={handleClearHistory}
           onClearSelectedVerse={() => {
             setSelectedVerseNumber(null);
+            setFocusedVerseNumber(null);
             setSelectedTerm('');
             const posRes = persistReaderPosition({
               bookId: currentBook.id,
