@@ -81,7 +81,7 @@ export function CalendarWorkspaceView({
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A6843E] dark:text-[#DFB85C]">
-              Micronúcleo de Cronologia Litúrgica &amp; Agrícola
+              Cronologia litúrgica e agrícola
             </p>
             <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-[#1E241C] dark:text-[#F0EDE4]">
               Calendário e Festas Bíblicas

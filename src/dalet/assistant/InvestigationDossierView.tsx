@@ -64,7 +64,7 @@ export function InvestigationDossierView({
           Selecione um dos 15 eixos e execute a consulta
         </h2>
         <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-[#52564E] dark:text-[#C2C7C0]">
-          O assistente consulta primeiro os micronúcleos verificáveis sob demanda (Strong, Léxicos,
+          O assistente consulta primeiro as bases verificáveis do Dalet (Strong, Léxicos,
           Comparador, Referências Cruzadas, Arqueologia, Genealogias, Cronologia e Comentários),
           limita o contexto enviado ao Gemini e separa fatos, hipóteses e interpretações.
         </p>

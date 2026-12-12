@@ -160,6 +160,7 @@ Estas regras vieram de testes reais dele no celular. Não as desfaça sem ele pe
 10. **Segurança:** chaves secretas nunca no chat, no código ou em relatórios; escrita no banco só via SQL rodado por Genildo; IA só com chave no servidor.
 11. **O app final mantém todas as telas** das fotos do Google AI Studio (Início, Bíblia, Curso, Esboços, Estudos, Eu; menu lateral completo; painel Estudo do Versículo). A prévia de 4 abas feita no caminho não é o app final.
 12. **Publicação com aprovação:** propor a mudança, Genildo aprova, publica e verifica ao vivo antes de reportar.
+13. **Nada de bastidor na tela (12 dez 2026):** elemento interno de sistema/desenvolvimento não aparece para o usuário — saiu o botão "Painel contextual" do topo (o painel de detalhes continua abrindo ao selecionar uma ferramenta), o menu não tem mais "Sistema Visual"/"Ambiente & sistema"/"Arquitetura modular" e os textos visíveis não citam Supabase, RPC nem "micronúcleo". Selos de honestidade ("PT · IA", "Piloto editorial · não revisado", "Em preparação") ficam.
 
 ## 7. Roteiro do que falta (na ordem; detalhe em ROADMAP-STRONG.md)
 
