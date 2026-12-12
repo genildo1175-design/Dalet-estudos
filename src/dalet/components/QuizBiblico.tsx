@@ -20,10 +20,26 @@ import {
 
 type Phase = 'choose' | 'loading' | 'playing' | 'finished' | 'error';
 
-const LEVEL_STYLES: Record<QuizLevel, { bg: string; ink: string }> = {
-  baixo: { bg: 'linear-gradient(135deg,#3E6B35,#1A524F)', ink: '#fff' },
-  medio: { bg: 'linear-gradient(135deg,#224B79,#0F5E6B)', ink: '#fff' },
-  avancado: { bg: 'linear-gradient(135deg,#6B4C9A,#3B2A5D)', ink: '#fff' },
+const WIKI = (file: string, width = 700) =>
+  `https://commons.wikimedia.org/wiki/Special:FilePath/${file}?width=${width}`;
+
+/** Imagem de fundo por nível — domínio público, com crédito no cartão;
+ *  se falhar, o gradiente sustenta. */
+const LEVEL_STYLES: Record<QuizLevel, {
+  bg: string; ink: string; art: { src: string; credit: string };
+}> = {
+  baixo: {
+    bg: 'linear-gradient(135deg,#3E6B35,#1A524F)', ink: '#fff',
+    art: { src: WIKI('David_with_the_Head_of_Goliath-Caravaggio_(1610).jpg'), credit: 'Caravaggio, Davi e Golias · domínio público' },
+  },
+  medio: {
+    bg: 'linear-gradient(135deg,#224B79,#0F5E6B)', ink: '#fff',
+    art: { src: WIKI('Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg'), credit: 'Rembrandt, Cristo na Tempestade · domínio público' },
+  },
+  avancado: {
+    bg: 'linear-gradient(135deg,#6B4C9A,#3B2A5D)', ink: '#fff',
+    art: { src: WIKI('Codex_Sinaiticus.jpg'), credit: 'Códice Sinaítico, British Library · domínio público' },
+  },
 };
 
 export default function QuizBiblico({
@@ -103,16 +119,21 @@ export default function QuizBiblico({
                 key={info.id}
                 type="button"
                 onClick={() => void start(info.id)}
-                className="rounded-3xl p-4 text-left cursor-pointer shadow-sm min-h-[118px] flex flex-col justify-between gap-2"
+                className="relative overflow-hidden rounded-3xl p-4 pb-7 text-left cursor-pointer shadow-sm min-h-[132px] flex flex-col justify-between gap-2"
                 style={{ background: LEVEL_STYLES[info.id].bg, color: LEVEL_STYLES[info.id].ink }}
               >
-                <span>
+                <img src={LEVEL_STYLES[info.id].art.src} alt="" aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer"
+                  className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.42 }}
+                  onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                <span aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(160deg,rgba(0,0,0,0.42),rgba(0,0,0,0.66))' }} />
+                <span className="absolute bottom-1.5 right-2.5 text-[10px] leading-tight text-white/70 pointer-events-none">{LEVEL_STYLES[info.id].art.credit}</span>
+                <span className="relative">
                   <span className="block text-[19px] font-semibold leading-snug">{info.label}</span>
                   <span className="block text-[13px] font-semibold uppercase tracking-wider opacity-85">
                     {info.audience}
                   </span>
                 </span>
-                <span className="block text-[13px] opacity-90">{info.description}</span>
+                <span className="relative block text-[13px] opacity-90">{info.description}</span>
               </button>
             ))}
           </div>
