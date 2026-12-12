@@ -76,7 +76,7 @@ interface VerseStudyPanelProps {
   onClearHistory?: () => void;
   onClearSelectedVerse: () => void;
   onClosePanel?: () => void;
-  /** Mantido por compatibilidade de contrato (seleção de livros fica no ícone do cabeçalho). */
+  /** Botão textual "Trocar livro · ver os 66 livros" no topo do painel. */
   onOpenBookSelector?: () => void;
   verseOccurrences?: VerseStrongOccurrence[];
   verseOccurrencesLoading?: boolean;
@@ -126,6 +126,7 @@ export function VerseStudyPanel({
   onClearHistory,
   onClearSelectedVerse,
   onClosePanel,
+  onOpenBookSelector,
   verseOccurrences,
   verseOccurrencesLoading = false,
   onOpenStrongStudy,
@@ -373,6 +374,20 @@ export function VerseStudyPanel({
           )}
         </div>
       </div>
+
+      {onOpenBookSelector && (
+        <div className="shrink-0 px-4 pt-3 sm:px-5">
+          <button
+            type="button"
+            onClick={onOpenBookSelector}
+            aria-label="Trocar livro — ver os 66 livros"
+            className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--dalet-border-strong)] bg-[var(--dalet-ivory)] px-3 py-2 text-[15px] font-semibold text-[var(--dalet-olive-950)] hover:border-[var(--dalet-olive-700)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+          >
+            <DaletIcon name="book" size={17} />
+            <span>Trocar livro · ver os 66 livros</span>
+          </button>
+        </div>
+      )}
 
       {/* Área central rolável com conteúdo real */}
       <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain">
