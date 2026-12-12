@@ -1,0 +1,357 @@
+[
+ {
+  "chapter": 1,
+  "verse": 1,
+  "title": "João Batista"
+ },
+ {
+  "chapter": 1,
+  "verse": 9,
+  "title": "O batismo e tentação de Jesus"
+ },
+ {
+  "chapter": 1,
+  "verse": 14,
+  "title": "Vocação dos primeiros apóstolos"
+ },
+ {
+  "chapter": 1,
+  "verse": 21,
+  "title": "A cura do endemoninhado de Cafarnaum"
+ },
+ {
+  "chapter": 1,
+  "verse": 29,
+  "title": "A cura da sogra de Pedro"
+ },
+ {
+  "chapter": 1,
+  "verse": 40,
+  "title": "A cura de um leproso"
+ },
+ {
+  "chapter": 2,
+  "verse": 1,
+  "title": "O paralítico de Cafarnaum"
+ },
+ {
+  "chapter": 2,
+  "verse": 13,
+  "title": "A vocação de Levi"
+ },
+ {
+  "chapter": 2,
+  "verse": 18,
+  "title": "O jejum"
+ },
+ {
+  "chapter": 2,
+  "verse": 23,
+  "title": "Jesus é Senhor do sábado"
+ },
+ {
+  "chapter": 3,
+  "verse": 1,
+  "title": "A cura de um que tinha uma das mãos mirrada"
+ },
+ {
+  "chapter": 3,
+  "verse": 13,
+  "title": "A eleição dos doze"
+ },
+ {
+  "chapter": 3,
+  "verse": 20,
+  "title": "A blasfêmia dos escribas"
+ },
+ {
+  "chapter": 3,
+  "verse": 31,
+  "title": "A família de Jesus"
+ },
+ {
+  "chapter": 4,
+  "verse": 1,
+  "title": "A parábola do semeador"
+ },
+ {
+  "chapter": 4,
+  "verse": 21,
+  "title": "A parábola da candeia"
+ },
+ {
+  "chapter": 4,
+  "verse": 26,
+  "title": "A parábola da semente"
+ },
+ {
+  "chapter": 4,
+  "verse": 30,
+  "title": "A parábola do grão de mostarda"
+ },
+ {
+  "chapter": 4,
+  "verse": 35,
+  "title": "Jesus apazigua a tempestade"
+ },
+ {
+  "chapter": 5,
+  "verse": 1,
+  "title": "O endemoninhado gadareno"
+ },
+ {
+  "chapter": 5,
+  "verse": 21,
+  "title": "A filha de Jairo. A mulher que tinha um fluxo de sangue"
+ },
+ {
+  "chapter": 6,
+  "verse": 1,
+  "title": "Jesus retira-se para Nazaré"
+ },
+ {
+  "chapter": 6,
+  "verse": 14,
+  "title": "A morte de João Batista"
+ },
+ {
+  "chapter": 6,
+  "verse": 30,
+  "title": "A primeira multiplicação dos pães"
+ },
+ {
+  "chapter": 6,
+  "verse": 45,
+  "title": "Jesus anda por cima do mar"
+ },
+ {
+  "chapter": 7,
+  "verse": 1,
+  "title": "A tradição dos anciões"
+ },
+ {
+  "chapter": 7,
+  "verse": 24,
+  "title": "A mulher cananeia"
+ },
+ {
+  "chapter": 7,
+  "verse": 31,
+  "title": "Cura de um surdo e gago de Decápolis"
+ },
+ {
+  "chapter": 8,
+  "verse": 1,
+  "title": "Segunda multiplicação dos pães"
+ },
+ {
+  "chapter": 8,
+  "verse": 10,
+  "title": "O fermento dos fariseus"
+ },
+ {
+  "chapter": 8,
+  "verse": 22,
+  "title": "Cura de um cego de Betsaida"
+ },
+ {
+  "chapter": 8,
+  "verse": 27,
+  "title": "A confissão de Pedro"
+ },
+ {
+  "chapter": 8,
+  "verse": 34,
+  "title": "Cada um deve levar a sua própria cruz"
+ },
+ {
+  "chapter": 9,
+  "verse": 2,
+  "title": "A transfiguração"
+ },
+ {
+  "chapter": 9,
+  "verse": 14,
+  "title": "O joven lunático"
+ },
+ {
+  "chapter": 9,
+  "verse": 30,
+  "title": "O maior no reino dos céus"
+ },
+ {
+  "chapter": 9,
+  "verse": 38,
+  "title": "Quem não é contra nós é por nós"
+ },
+ {
+  "chapter": 9,
+  "verse": 42,
+  "title": "Os escândalos"
+ },
+ {
+  "chapter": 10,
+  "verse": 1,
+  "title": "O divórcio"
+ },
+ {
+  "chapter": 10,
+  "verse": 13,
+  "title": "Jesus abençoa os meninos"
+ },
+ {
+  "chapter": 10,
+  "verse": 17,
+  "title": "O mancebo rico"
+ },
+ {
+  "chapter": 10,
+  "verse": 32,
+  "title": "O pedido dos filhos de Zebedeu"
+ },
+ {
+  "chapter": 10,
+  "verse": 46,
+  "title": "O cego de Jericó"
+ },
+ {
+  "chapter": 11,
+  "verse": 1,
+  "title": "A entrada triunfal de Jesus em Jerusalém"
+ },
+ {
+  "chapter": 11,
+  "verse": 12,
+  "title": "A figueira seca: a purificação do templo"
+ },
+ {
+  "chapter": 11,
+  "verse": 27,
+  "title": "Interrogação acerca do batismo de João"
+ },
+ {
+  "chapter": 12,
+  "verse": 1,
+  "title": "Parábola dos lavradores malvados"
+ },
+ {
+  "chapter": 12,
+  "verse": 13,
+  "title": "Interrogação acerca do tributo"
+ },
+ {
+  "chapter": 12,
+  "verse": 18,
+  "title": "Os saduceus e a ressurreição"
+ },
+ {
+  "chapter": 12,
+  "verse": 28,
+  "title": "O primeiro de todos os mandamentos"
+ },
+ {
+  "chapter": 12,
+  "verse": 35,
+  "title": "O Cristo, Filho de Davi"
+ },
+ {
+  "chapter": 12,
+  "verse": 38,
+  "title": "Jesus censura os escribas"
+ },
+ {
+  "chapter": 12,
+  "verse": 41,
+  "title": "A oferta da viúva pobre"
+ },
+ {
+  "chapter": 13,
+  "verse": 1,
+  "title": "O sermão profético: o princípio de dores"
+ },
+ {
+  "chapter": 13,
+  "verse": 14,
+  "title": "O sermão profético contínua: a grande tribulação"
+ },
+ {
+  "chapter": 13,
+  "verse": 24,
+  "title": "O sermão profético continua: A vinda do Filho do homem"
+ },
+ {
+  "chapter": 13,
+  "verse": 32,
+  "title": "O sermão profético continua: a vigilância"
+ },
+ {
+  "chapter": 14,
+  "verse": 1,
+  "title": "A consulta dos sacerdotes"
+ },
+ {
+  "chapter": 14,
+  "verse": 3,
+  "title": "O jantar em Betânia"
+ },
+ {
+  "chapter": 14,
+  "verse": 10,
+  "title": "O preço da traição"
+ },
+ {
+  "chapter": 14,
+  "verse": 12,
+  "title": "A última Páscoa: a santa ceia"
+ },
+ {
+  "chapter": 14,
+  "verse": 27,
+  "title": "Pedro é avisado"
+ },
+ {
+  "chapter": 14,
+  "verse": 32,
+  "title": "Jesus em Getsêmani"
+ },
+ {
+  "chapter": 14,
+  "verse": 43,
+  "title": "Jesus é preso"
+ },
+ {
+  "chapter": 14,
+  "verse": 53,
+  "title": "Jesus perante o sinédrio"
+ },
+ {
+  "chapter": 14,
+  "verse": 66,
+  "title": "Pedro nega a Jesus"
+ },
+ {
+  "chapter": 15,
+  "verse": 1,
+  "title": "Jesus perante Pilatos"
+ },
+ {
+  "chapter": 15,
+  "verse": 21,
+  "title": "A crucifixão"
+ },
+ {
+  "chapter": 15,
+  "verse": 42,
+  "title": "A sepultura de Jesus"
+ },
+ {
+  "chapter": 16,
+  "verse": 1,
+  "title": "A ressurreição"
+ },
+ {
+  "chapter": 16,
+  "verse": 9,
+  "title": "Aparições de Jesus depois da sua ressurreição"
+ }
+]

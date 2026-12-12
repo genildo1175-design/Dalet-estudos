@@ -1,0 +1,607 @@
+[
+ {
+  "chapter": 1,
+  "verse": 1,
+  "title": "Prefácio"
+ },
+ {
+  "chapter": 1,
+  "verse": 5,
+  "title": "Anúncio do nascimento de João"
+ },
+ {
+  "chapter": 1,
+  "verse": 26,
+  "title": "Anúncio do nascimento de Jesus"
+ },
+ {
+  "chapter": 1,
+  "verse": 39,
+  "title": "Maria visita Isabel"
+ },
+ {
+  "chapter": 1,
+  "verse": 46,
+  "title": "O cântico de Maria"
+ },
+ {
+  "chapter": 1,
+  "verse": 57,
+  "title": "O nascimento de João Batista"
+ },
+ {
+  "chapter": 1,
+  "verse": 67,
+  "title": "O cântico de Zacarias"
+ },
+ {
+  "chapter": 2,
+  "verse": 1,
+  "title": "O nascimento de Jesus"
+ },
+ {
+  "chapter": 2,
+  "verse": 8,
+  "title": "Os pastores de Belém"
+ },
+ {
+  "chapter": 2,
+  "verse": 21,
+  "title": "A circuncisão e apresentação de Jesus"
+ },
+ {
+  "chapter": 2,
+  "verse": 25,
+  "title": "Simeão e Ana"
+ },
+ {
+  "chapter": 2,
+  "verse": 39,
+  "title": "O menino Jesus no meio dos doutores"
+ },
+ {
+  "chapter": 3,
+  "verse": 1,
+  "title": "A pregação de João Batista"
+ },
+ {
+  "chapter": 3,
+  "verse": 21,
+  "title": "O batismo de Jesus"
+ },
+ {
+  "chapter": 3,
+  "verse": 23,
+  "title": "Genealogia de Jesus"
+ },
+ {
+  "chapter": 4,
+  "verse": 1,
+  "title": "A tentação de Jesus"
+ },
+ {
+  "chapter": 4,
+  "verse": 14,
+  "title": "Jesus é expulso de Nazaré"
+ },
+ {
+  "chapter": 4,
+  "verse": 33,
+  "title": "Cura de um endemoninhado"
+ },
+ {
+  "chapter": 4,
+  "verse": 37,
+  "title": "A cura da sogra de Pedro"
+ },
+ {
+  "chapter": 5,
+  "verse": 1,
+  "title": "A pesca maravilhosa: os primeiros discípulos"
+ },
+ {
+  "chapter": 5,
+  "verse": 12,
+  "title": "Cura de um leproso"
+ },
+ {
+  "chapter": 5,
+  "verse": 17,
+  "title": "Cura de um paralítico"
+ },
+ {
+  "chapter": 5,
+  "verse": 27,
+  "title": "A vocação de Levi"
+ },
+ {
+  "chapter": 5,
+  "verse": 33,
+  "title": "Acerca do jejum"
+ },
+ {
+  "chapter": 6,
+  "verse": 1,
+  "title": "Jesus é Senhor do sábado"
+ },
+ {
+  "chapter": 6,
+  "verse": 6,
+  "title": "Cura de um homem que tinha uma das mãos mirrada"
+ },
+ {
+  "chapter": 6,
+  "verse": 12,
+  "title": "Eleição dos doze"
+ },
+ {
+  "chapter": 6,
+  "verse": 17,
+  "title": "O sermão da montanha"
+ },
+ {
+  "chapter": 7,
+  "verse": 1,
+  "title": "O centurião de Cafarnaum"
+ },
+ {
+  "chapter": 7,
+  "verse": 11,
+  "title": "O filho da viúva de Naim"
+ },
+ {
+  "chapter": 7,
+  "verse": 18,
+  "title": "João envia dois discípulos seus a Jesus"
+ },
+ {
+  "chapter": 7,
+  "verse": 36,
+  "title": "A pecadora que ungiu os pés de Jesus"
+ },
+ {
+  "chapter": 8,
+  "verse": 1,
+  "title": "As mulheres que serviam a Jesus com os seus bens"
+ },
+ {
+  "chapter": 8,
+  "verse": 4,
+  "title": "A parábola do semeador"
+ },
+ {
+  "chapter": 8,
+  "verse": 16,
+  "title": "A parábola da candeia"
+ },
+ {
+  "chapter": 8,
+  "verse": 19,
+  "title": "A família de Jesus"
+ },
+ {
+  "chapter": 8,
+  "verse": 22,
+  "title": "Jesus apazigua a tempestade"
+ },
+ {
+  "chapter": 8,
+  "verse": 26,
+  "title": "O endemoninhado gadareno"
+ },
+ {
+  "chapter": 8,
+  "verse": 40,
+  "title": "A filha de Jairo: a mulher que tinha um fluxo de sangue"
+ },
+ {
+  "chapter": 9,
+  "verse": 1,
+  "title": "A missão dos doze"
+ },
+ {
+  "chapter": 9,
+  "verse": 7,
+  "title": "Herodes o tetrarcha e João Batista"
+ },
+ {
+  "chapter": 9,
+  "verse": 10,
+  "title": "A primeira multiplicação dos pães"
+ },
+ {
+  "chapter": 9,
+  "verse": 18,
+  "title": "A confissão de Pedro"
+ },
+ {
+  "chapter": 9,
+  "verse": 23,
+  "title": "Cada um deve levar a sua cruz"
+ },
+ {
+  "chapter": 9,
+  "verse": 28,
+  "title": "A transfiguração"
+ },
+ {
+  "chapter": 9,
+  "verse": 37,
+  "title": "Cura de um joven lunático"
+ },
+ {
+  "chapter": 9,
+  "verse": 46,
+  "title": "O maior no reino dos céus"
+ },
+ {
+  "chapter": 9,
+  "verse": 49,
+  "title": "Quem não é contra nós é por nós"
+ },
+ {
+  "chapter": 9,
+  "verse": 51,
+  "title": "Os samaritanos não recebem a Jesus"
+ },
+ {
+  "chapter": 9,
+  "verse": 57,
+  "title": "Acerca dos que seguem a Jesus"
+ },
+ {
+  "chapter": 10,
+  "verse": 1,
+  "title": "A missão dos setenta discípulos"
+ },
+ {
+  "chapter": 10,
+  "verse": 25,
+  "title": "A parábola do bom samaritano"
+ },
+ {
+  "chapter": 10,
+  "verse": 38,
+  "title": "Marta e Maria"
+ },
+ {
+  "chapter": 11,
+  "verse": 1,
+  "title": "A oração dominical"
+ },
+ {
+  "chapter": 11,
+  "verse": 5,
+  "title": "Parábola do amigo importuno"
+ },
+ {
+  "chapter": 11,
+  "verse": 14,
+  "title": "A blasfêmia dos fariseus"
+ },
+ {
+  "chapter": 11,
+  "verse": 29,
+  "title": "O sinal do profeta Jonas"
+ },
+ {
+  "chapter": 11,
+  "verse": 33,
+  "title": "A candeia do corpo"
+ },
+ {
+  "chapter": 11,
+  "verse": 37,
+  "title": "Jesus censura os fariseus e os escribas"
+ },
+ {
+  "chapter": 12,
+  "verse": 4,
+  "title": "Não devemos temer os homens"
+ },
+ {
+  "chapter": 12,
+  "verse": 13,
+  "title": "A parábola do rico louco"
+ },
+ {
+  "chapter": 12,
+  "verse": 22,
+  "title": "Solicitude pela nossa vida"
+ },
+ {
+  "chapter": 12,
+  "verse": 35,
+  "title": "Parábola do servo vigilante"
+ },
+ {
+  "chapter": 12,
+  "verse": 49,
+  "title": "Jesus traz fogo e dissensão à terra"
+ },
+ {
+  "chapter": 12,
+  "verse": 54,
+  "title": "Os sinais dos tempos"
+ },
+ {
+  "chapter": 13,
+  "verse": 1,
+  "title": "A mortandade dos galileus e a queda da torre em Siloé"
+ },
+ {
+  "chapter": 13,
+  "verse": 6,
+  "title": "A parábola da figueira estéril"
+ },
+ {
+  "chapter": 13,
+  "verse": 10,
+  "title": "Cura de uma mulher paralítica"
+ },
+ {
+  "chapter": 13,
+  "verse": 18,
+  "title": "Parábolas, do grão de mostarda e do fermento"
+ },
+ {
+  "chapter": 13,
+  "verse": 22,
+  "title": "A porta estreita"
+ },
+ {
+  "chapter": 13,
+  "verse": 31,
+  "title": "Jesus é avisado do ódio de Herodes"
+ },
+ {
+  "chapter": 14,
+  "verse": 1,
+  "title": "Cura de um hidrópico"
+ },
+ {
+  "chapter": 14,
+  "verse": 7,
+  "title": "Parábola dos primeiros assentos e dos convidados"
+ },
+ {
+  "chapter": 14,
+  "verse": 15,
+  "title": "Parábola da grande ceia"
+ },
+ {
+  "chapter": 14,
+  "verse": 25,
+  "title": "Parábola acerca da providência"
+ },
+ {
+  "chapter": 15,
+  "verse": 1,
+  "title": "Parábolas, da ovelha e da dracma perdidas"
+ },
+ {
+  "chapter": 15,
+  "verse": 11,
+  "title": "Parábola do filho pródigo"
+ },
+ {
+  "chapter": 16,
+  "verse": 1,
+  "title": "Parábola do mordomo infiel"
+ },
+ {
+  "chapter": 16,
+  "verse": 14,
+  "title": "A autoridade da lei"
+ },
+ {
+  "chapter": 16,
+  "verse": 19,
+  "title": "A parábola do rico e Lázaro"
+ },
+ {
+  "chapter": 17,
+  "verse": 1,
+  "title": "Acerca dos escândalos, do perdão, do poder da fé e dos servos inúteis"
+ },
+ {
+  "chapter": 17,
+  "verse": 11,
+  "title": "Cura de dez leprosos"
+ },
+ {
+  "chapter": 17,
+  "verse": 20,
+  "title": "A vinda súbita do reino de Deus"
+ },
+ {
+  "chapter": 18,
+  "verse": 1,
+  "title": "A parábola do juiz iníquo"
+ },
+ {
+  "chapter": 18,
+  "verse": 9,
+  "title": "A parábola do fariseu e do publicano"
+ },
+ {
+  "chapter": 18,
+  "verse": 15,
+  "title": "Jesus abençoa os meninos"
+ },
+ {
+  "chapter": 18,
+  "verse": 18,
+  "title": "O mancebo de qualidade"
+ },
+ {
+  "chapter": 18,
+  "verse": 31,
+  "title": "Jesus anuncia a sua paixão"
+ },
+ {
+  "chapter": 18,
+  "verse": 35,
+  "title": "O cego de Jericó"
+ },
+ {
+  "chapter": 19,
+  "verse": 1,
+  "title": "Zaqueu o publicano"
+ },
+ {
+  "chapter": 19,
+  "verse": 11,
+  "title": "Parábola dos dez servos e das dez minas"
+ },
+ {
+  "chapter": 19,
+  "verse": 28,
+  "title": "A entrada triunfal de Jesus em Jerusalém"
+ },
+ {
+  "chapter": 19,
+  "verse": 45,
+  "title": "A purificação do templo"
+ },
+ {
+  "chapter": 20,
+  "verse": 1,
+  "title": "O batismo de João"
+ },
+ {
+  "chapter": 20,
+  "verse": 9,
+  "title": "Parábola dos lavradores maus"
+ },
+ {
+  "chapter": 20,
+  "verse": 19,
+  "title": "A questão do tributo"
+ },
+ {
+  "chapter": 20,
+  "verse": 27,
+  "title": "Os saduceus e a ressurreição"
+ },
+ {
+  "chapter": 20,
+  "verse": 41,
+  "title": "O Cristo Filho de Davi"
+ },
+ {
+  "chapter": 20,
+  "verse": 45,
+  "title": "Jesus censura os escribas"
+ },
+ {
+  "chapter": 21,
+  "verse": 1,
+  "title": "A pequena oferta da viúva pobre"
+ },
+ {
+  "chapter": 21,
+  "verse": 5,
+  "title": "O sermão profético: o princípio das dores"
+ },
+ {
+  "chapter": 21,
+  "verse": 20,
+  "title": "O sermão profético continua: a grande tribulação"
+ },
+ {
+  "chapter": 21,
+  "verse": 25,
+  "title": "O sermão profético continua: a volta do Filho do homem"
+ },
+ {
+  "chapter": 21,
+  "verse": 34,
+  "title": "O sermão profético continua: a vigilância"
+ },
+ {
+  "chapter": 21,
+  "verse": 37,
+  "title": "O pacto da traição"
+ },
+ {
+  "chapter": 22,
+  "verse": 7,
+  "title": "A última Páscoa: a santa ceia"
+ },
+ {
+  "chapter": 22,
+  "verse": 24,
+  "title": "O maior será como o menor"
+ },
+ {
+  "chapter": 22,
+  "verse": 31,
+  "title": "Pedro é avisado"
+ },
+ {
+  "chapter": 22,
+  "verse": 35,
+  "title": "As duas espadas"
+ },
+ {
+  "chapter": 22,
+  "verse": 39,
+  "title": "Jesus em Getsêmani"
+ },
+ {
+  "chapter": 22,
+  "verse": 47,
+  "title": "Jesus é preso"
+ },
+ {
+  "chapter": 22,
+  "verse": 54,
+  "title": "Pedro nega a Jesus"
+ },
+ {
+  "chapter": 22,
+  "verse": 63,
+  "title": "Jesus perante o sinédrio"
+ },
+ {
+  "chapter": 23,
+  "verse": 1,
+  "title": "Jesus perante Pilatos e perante Herodes"
+ },
+ {
+  "chapter": 23,
+  "verse": 26,
+  "title": "Jesus no caminho do Gólgota"
+ },
+ {
+  "chapter": 23,
+  "verse": 33,
+  "title": "A crucifixão"
+ },
+ {
+  "chapter": 23,
+  "verse": 49,
+  "title": "A sepultura de Jesus"
+ },
+ {
+  "chapter": 24,
+  "verse": 1,
+  "title": "A ressurreição"
+ },
+ {
+  "chapter": 24,
+  "verse": 13,
+  "title": "Dois discípulos no caminho de Emaús"
+ },
+ {
+  "chapter": 24,
+  "verse": 36,
+  "title": "Aparição de Jesus entre os doze"
+ },
+ {
+  "chapter": 24,
+  "verse": 50,
+  "title": "A ascensão"
+ }
+]
