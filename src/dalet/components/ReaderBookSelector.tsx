@@ -27,6 +27,12 @@ interface ReaderBookSelectorProps {
 type TestamentFilter = 'ALL' | BiblicalTestament;
 
 /**
+ * Etapa do seletor no celular: uma coisa por vez, tela firme.
+ * No desktop as colunas ficam lado a lado e a etapa é ignorada.
+ */
+type SelectorStep = 'books' | 'chapters' | 'verses';
+
+/**
  * Seletor completo dos 66 livros bíblicos, capítulos e salto rápido de versículo.
  * Calcula dinamicamente a quantidade real de versículos do livro e capítulo em foco.
  */
@@ -50,6 +56,7 @@ export function ReaderBookSelector({
   const [loadingVerseCount, setLoadingVerseCount] = useState<boolean>(false);
   const [verseCountError, setVerseCountError] = useState<string | null>(null);
   const [reloadNonce, setReloadNonce] = useState<number>(0);
+  const [step, setStep] = useState<SelectorStep>('books');
 
   useEffect(() => {
     if (isOpen) {
@@ -60,6 +67,9 @@ export function ReaderBookSelector({
       // e o seletor reabria "sem os livros".
       setQuery('');
       setTestamentFilter('ALL');
+      // No celular abre sempre na etapa dos LIVROS: é a lista dos 66
+      // que Genildo quer ver primeiro para escolher para onde ir.
+      setStep('books');
     }
   }, [isOpen, selectedBook, selectedChapter]);
 
@@ -151,7 +161,11 @@ export function ReaderBookSelector({
       contentClassName="p-0 flex flex-col"
     >
       {/* Search + Testament filter */}
-      <div className="shrink-0 border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 px-4 py-3 sm:px-5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+      <div
+        className={`shrink-0 border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 px-4 py-3 sm:px-5 flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between ${
+          step === 'books' ? 'flex' : 'hidden md:flex'
+        }`}
+      >
           <DaletSearchInput
             value={query}
             onChange={setQuery}
@@ -189,10 +203,25 @@ export function ReaderBookSelector({
           </div>
         </div>
 
-        {/* Two-column body: Books list + Chapters & Verses grid */}
-        <div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-[1.1fr_1fr] divide-y md:divide-y-0 md:divide-x divide-[var(--dalet-border)] md:overflow-hidden">
-          {/* Books column */}
-          <div className="max-h-[40dvh] md:max-h-none overflow-y-auto overscroll-contain p-4 space-y-2">
+        {/*
+          Corpo do seletor.
+          Celular: ETAPAS, uma coisa por vez (livros → capítulos →
+          versículos), cada etapa em largura total com rolagem vertical
+          própria. Antes era uma grade de uma coluna com a lista de
+          livros (max-h + rolagem) em cima do painel de capítulos (sem
+          rolagem no celular): o painel de capítulos, com conteúdo
+          enorme, espremia a lista de livros até virar uma faixa escura
+          de poucos pixels — os livros "não apareciam" e só sobrava a
+          grade de capítulos de Gênesis.
+          Desktop (md+): duas colunas lado a lado, como já funcionava.
+        */}
+        <div className="flex-1 min-h-0 flex flex-col md:grid md:grid-cols-[1.1fr_1fr] md:divide-x divide-[var(--dalet-border)] overflow-hidden">
+          {/* Books column / etapa LIVROS */}
+          <div
+            className={`flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 space-y-2 ${
+              step === 'books' ? '' : 'hidden md:block'
+            }`}
+          >
             {filteredBooks.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                 {filteredBooks.map((book) => {
@@ -206,20 +235,14 @@ export function ReaderBookSelector({
                         setDraftChapter(
                           book.id === selectedBook.id ? selectedChapter : 1,
                         );
-                        // No celular a grade de capítulos fica abaixo da
-                        // lista de livros: ao tocar no livro, rola o painel
-                        // até os capítulos, para o fluxo livro → capítulo
-                        // → versículo não exigir procurar a grade na tela.
+                        // No celular, tocar no livro avança para a etapa
+                        // de capítulos daquele livro.
                         if (window.innerWidth < 768) {
-                          window.setTimeout(() => {
-                            document
-                              .getElementById('dalet-book-selector-chapters')
-                              ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                          }, 60);
+                          setStep('chapters');
                         }
                       }}
                       aria-pressed={isActive}
-                      className={`w-full min-h-[50px] flex items-center justify-between gap-2 rounded-md px-3.5 py-2.5 text-left text-base transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                      className={`w-full min-h-[54px] flex items-center justify-between gap-2 rounded-md px-3.5 py-2.5 text-left text-[17px] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                         isActive
                           ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)] font-medium'
                           : 'bg-[var(--dalet-ivory)]/45 text-[var(--dalet-ink)] hover:bg-[var(--dalet-ivory)]'
@@ -250,12 +273,28 @@ export function ReaderBookSelector({
             )}
           </div>
 
-          {/* Chapters & quick verse jump column */}
+          {/* Chapters & verses column / etapas CAPÍTULOS e VERSÍCULOS */}
           <div
             id="dalet-book-selector-chapters"
-            className="md:overflow-y-auto overscroll-contain p-5 space-y-6 bg-[var(--dalet-surface-subtle)]"
+            className={`flex-1 min-h-0 overflow-y-auto overscroll-contain p-5 space-y-6 bg-[var(--dalet-surface-subtle)] ${
+              step === 'books' ? 'hidden md:block' : ''
+            }`}
           >
-            <div className="space-y-2">
+            {/* Voltar (só celular): capítulos → livros; versículos → capítulos */}
+            <button
+              type="button"
+              onClick={() =>
+                setStep(step === 'verses' ? 'chapters' : 'books')
+              }
+              className="md:hidden min-h-[48px] inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 py-2.5 text-base font-medium text-[var(--dalet-ink)] touch-manipulation cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+            >
+              <DaletIcon name="chevron-left" size={16} />
+              <span>{step === 'verses' ? 'Capítulos' : 'Livros'}</span>
+            </button>
+
+            <div
+              className={`space-y-2 ${step === 'verses' ? 'hidden md:block' : ''}`}
+            >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h4 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
@@ -279,8 +318,13 @@ export function ReaderBookSelector({
                 </button>
               </div>
 
-              <p className="text-sm font-medium text-[var(--dalet-ink-muted)]">
-                Selecione o capítulo (1–{draftBook.chapters}) — clique para ver os versículos ou duas vezes para abrir
+              <p className="text-base font-medium text-[var(--dalet-ink-muted)]">
+                <span className="md:hidden">
+                  Toque no capítulo (1–{draftBook.chapters}) para escolher o versículo
+                </span>
+                <span className="hidden md:inline">
+                  Selecione o capítulo (1–{draftBook.chapters}) — clique para ver os versículos ou duas vezes para abrir
+                </span>
               </p>
 
               <div className="grid grid-cols-5 sm:grid-cols-6 gap-1.5 pt-1">
@@ -294,12 +338,19 @@ export function ReaderBookSelector({
                       type="button"
                       aria-label={`Capítulo ${chap}`}
                       aria-pressed={isDraft}
-                      onClick={() => setDraftChapter(chap)}
+                      onClick={() => {
+                        setDraftChapter(chap);
+                        // No celular, tocar no capítulo avança para a
+                        // etapa de versículos.
+                        if (window.innerWidth < 768) {
+                          setStep('verses');
+                        }
+                      }}
                       onDoubleClick={() => {
                         onSelectLocation(draftBook, chap);
                         onClose();
                       }}
-                      className={`h-11 rounded-md font-dalet-mono text-sm font-medium touch-manipulation transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                      className={`h-12 rounded-md font-dalet-mono text-base font-medium touch-manipulation transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                         isDraft
                           ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)] border border-[var(--dalet-olive-900)]'
                           : isCurrent
@@ -314,8 +365,30 @@ export function ReaderBookSelector({
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[var(--dalet-border)] space-y-2">
-              <p className="text-sm font-medium text-[var(--dalet-ink-muted)]">
+            <div
+              className={`pt-4 border-t border-[var(--dalet-border)] space-y-2 ${
+                step === 'chapters' ? 'hidden md:block' : ''
+              }`}
+            >
+              {/* Cabeçalho da etapa de versículos (só celular) */}
+              <div className="md:hidden flex flex-wrap items-center justify-between gap-2 pb-1">
+                <h4 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
+                  {draftBook.name} {draftChapter}
+                </h4>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onSelectLocation(draftBook, draftChapter);
+                    onClose();
+                  }}
+                  className="min-h-[48px] inline-flex items-center gap-1.5 rounded-md bg-[var(--dalet-olive-900)] px-4 py-2.5 text-sm font-semibold touch-manipulation text-[var(--dalet-ivory)] hover:bg-[var(--dalet-olive-800)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+                >
+                  <span>Abrir {draftBook.abbr} {draftChapter}</span>
+                  <DaletIcon name="arrow-right" size={14} />
+                </button>
+              </div>
+
+              <p className="text-base font-medium text-[var(--dalet-ink-muted)]">
                 {loadingVerseCount
                   ? `Consultando versículos reais de ${draftBook.name} ${draftChapter}...`
                   : verseCountError
@@ -353,7 +426,7 @@ export function ReaderBookSelector({
                         onSelectLocation(draftBook, draftChapter, vNum);
                         onClose();
                       }}
-                      className="h-11 rounded bg-[var(--dalet-surface)] border border-[var(--dalet-border)] font-dalet-mono text-sm touch-manipulation text-[var(--dalet-ink-muted)] hover:border-[var(--dalet-gold-600)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+                      className="h-12 rounded bg-[var(--dalet-surface)] border border-[var(--dalet-border)] font-dalet-mono text-base touch-manipulation text-[var(--dalet-ink-muted)] hover:border-[var(--dalet-gold-600)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
                     >
                       {vNum}
                     </button>
