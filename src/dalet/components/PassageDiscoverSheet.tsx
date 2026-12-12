@@ -1,6 +1,11 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
 import { BOOK_INTRODUCTIONS } from '../data/bookIntroductions';
+import {
+  CLASSIC_COMMENTARY_CREDIT,
+  CLASSIC_COMMENTARY_SEAL,
+  classicCommentaryFor,
+} from '../data/classicCommentary';
 import { CROSS_REFERENCES_ATTRIBUTION } from '../services/crossReferencesService';
 import {
   fetchPassageDiscovery,
@@ -51,6 +56,10 @@ export function PassageDiscoverSheet({
 
   const book = bookId ? BIBLICAL_BOOKS.find((b) => b.id === bookId) : null;
   const intro = bookId ? BOOK_INTRODUCTIONS[bookId] : undefined;
+  const commentary =
+    bookId && chapter && verse
+      ? classicCommentaryFor(bookId, chapter, verse)
+      : null;
 
   useEffect(() => {
     if (!reference || !bookId || !chapter || !verse) {
@@ -166,6 +175,33 @@ export function PassageDiscoverSheet({
           ) : (
             <p className="text-[var(--dalet-ink-muted)]">
               A ficha introdutória deste livro ainda está em preparação.
+            </p>
+          )}
+        </section>
+
+        {/* Comentário clássico da passagem */}
+        <section className="space-y-3">
+          <SectionTitle>Comentário</SectionTitle>
+          {commentary ? (
+            <>
+              <p className="text-[var(--dalet-ink-muted)]">
+                {commentary.textPt}
+              </p>
+              <p className="text-xs text-[var(--dalet-ink-subtle)]">
+                {CLASSIC_COMMENTARY_CREDIT} · sobre {book.name}{' '}
+                {commentary.chapter}:{commentary.verseStart}
+                {commentary.verseEnd > commentary.verseStart
+                  ? `–${commentary.verseEnd}`
+                  : ''}
+                . {CLASSIC_COMMENTARY_SEAL}.
+              </p>
+            </>
+          ) : (
+            <p className="text-[var(--dalet-ink-muted)]">
+              O comentário clássico para esta passagem ainda está em
+              preparação. Estamos traduzindo, seção a seção, um comentário
+              clássico em domínio público — sem inventar texto enquanto ele
+              não chega aqui.
             </p>
           )}
         </section>
