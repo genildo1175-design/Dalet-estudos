@@ -262,7 +262,7 @@ export function HebrewLexiconView({
             />
             <span>
               {supabaseConnected
-                ? 'Base lexical Supabase ativa'
+                ? 'Base lexical completa'
                 : 'Acervo demonstrativo aberto (OSHB / BDB)'}
             </span>
           </div>
