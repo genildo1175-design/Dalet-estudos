@@ -89,8 +89,8 @@ export function DaletShell() {
         targetModuleId: item.targetModuleId,
         contextNotes: [
           `Ferramenta organizada na categoria ${item.categoryLabel}.`,
-          `Navega para a estrutura existente de ${targetModule.label} sem duplicação de módulos.`,
-          'Painel contextual pronto para exibir parâmetros específicos quando conectado a dados.',
+          `Abre a tela de ${targetModule.label}.`,
+          'Ferramenta de estudo do Dalet Estudos.',
         ],
       });
     } else {
@@ -179,8 +179,6 @@ export function DaletShell() {
         {showWorkspaceHeader && (
           <WorkspaceHeader
             activeModule={activeModule}
-            contextPanelOpen={contextPanelOpen}
-            onToggleContextPanel={() => setContextPanelOpen((prev) => !prev)}
             onOpenMobileMenu={() => setMobileMenuOpen(true)}
             onNavigateHome={() => handleNavigateModule('inicio')}
             onOpenDiscover={() => handleNavigateModule('descobrir')}

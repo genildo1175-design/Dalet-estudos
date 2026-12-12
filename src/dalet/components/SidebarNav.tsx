@@ -93,9 +93,9 @@ export function SidebarNav({
       aria-label="Navegação principal"
       className="flex-1 px-3 py-4 space-y-5 overflow-y-auto"
     >
-      {renderGroup('Plataforma', principalModules.slice(0, 1), isCompact)}
-      {renderGroup('Instrumentos bíblicos', instrumentModules, isCompact)}
-      {renderGroup('Ambiente & sistema', principalModules.slice(1), isCompact)}
+      {renderGroup('Início', principalModules.slice(0, 1), isCompact)}
+      {renderGroup('Ferramentas de estudo', instrumentModules, isCompact)}
+      {renderGroup('Seu espaço', principalModules.slice(1), isCompact)}
     </nav>
   );
 
@@ -143,7 +143,7 @@ export function SidebarNav({
             </button>
           ) : (
             <div className="px-2 py-1.5 flex items-center justify-between text-xs text-[var(--dalet-ink-subtle)]">
-              <span>Arquitetura modular</span>
+              <span>Dalet Estudos</span>
               <span className="font-dalet-mono text-[11px] text-[var(--dalet-gold-700)]">ד</span>
             </div>
           )}

@@ -102,7 +102,7 @@ export function StrongEntryDetailView({
               <span>
                 {entry.isDemonstrativeSample
                   ? 'Amostra demonstrativa'
-                  : 'Base Strong · Supabase'}
+                  : 'Base Strong completa'}
               </span>
             </div>
 

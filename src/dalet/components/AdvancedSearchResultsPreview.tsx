@@ -77,7 +77,7 @@ export function AdvancedSearchResultsPreview({
         <span>
           {isSpecimen
             ? 'Modelo visual de resultado (sem consulta real ao banco)'
-            : 'Resultados reais · Supabase (ARC)'}
+            : 'Resultados reais · Bíblia ARC'}
         </span>
         <span className="font-dalet-mono">
           Página {page} de {totalPages} · {totalCount}{' '}

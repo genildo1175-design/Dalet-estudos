@@ -255,40 +255,16 @@ export function DaletNavigationMenu({
       <div className="pt-3 border-t border-[var(--dalet-border)] space-y-1">
         {!isCompact && (
           <p className="px-2.5 pb-1 text-[11px] font-medium tracking-[0.05em] text-[var(--dalet-ink-subtle)]">
-            Sistema
+            Mais
           </p>
         )}
 
-        <button
-          type="button"
-          onClick={() => handleUtilityClick('sistema-visual')}
-          aria-current={activeModuleId === 'sistema-visual' ? 'page' : undefined}
-          title={isCompact ? 'Sistema Visual' : undefined}
-          className={`w-full min-h-[38px] flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-[13px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
-            isCompact ? 'justify-center px-2' : ''
-          } ${
-            activeModuleId === 'sistema-visual'
-              ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)] font-medium'
-              : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)]'
-          }`}
-        >
-          <DaletIcon
-            name="palette"
-            size={15}
-            className={
-              activeModuleId === 'sistema-visual'
-                ? 'text-[var(--dalet-gold-300)]'
-                : 'text-[var(--dalet-olive-700)]'
-            }
-          />
-          {!isCompact && <span className="truncate whitespace-nowrap">Sistema Visual</span>}
-        </button>
 
         <button
           type="button"
           onClick={() => handleUtilityClick('biblioteca-modulos')}
           aria-current={activeModuleId === 'biblioteca-modulos' && !activeNavItemId ? 'page' : undefined}
-          title={isCompact ? 'Módulos registrados' : undefined}
+          title={isCompact ? 'Todas as ferramentas' : undefined}
           className={`w-full min-h-[38px] flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-[13px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
             isCompact ? 'justify-center px-2' : ''
           } ${
@@ -306,7 +282,7 @@ export function DaletNavigationMenu({
                 : 'text-[var(--dalet-olive-700)]'
             }
           />
-          {!isCompact && <span className="truncate whitespace-nowrap">Módulos</span>}
+          {!isCompact && <span className="truncate whitespace-nowrap">Todas as ferramentas</span>}
         </button>
       </div>
     </nav>

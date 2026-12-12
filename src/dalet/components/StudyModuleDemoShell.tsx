@@ -54,7 +54,7 @@ export function StudyModuleDemoShell({
           leadingIcon={<DaletIcon name="panel-open" size={15} />}
           onClick={onOpenContextPanel}
         >
-          Painel contextual
+          Detalhes
         </DaletButton>
       </div>
 
@@ -70,7 +70,7 @@ export function StudyModuleDemoShell({
                 <span aria-hidden="true">·</span>
                 <span className="font-dalet-mono">{code}</span>
                 <span aria-hidden="true">·</span>
-                <span>Página demonstrativa</span>
+                <span>Em preparação</span>
               </div>
               <h2 className="font-dalet-display text-3xl sm:text-4xl font-semibold text-[var(--dalet-olive-950)] mt-0.5">
                 {title}

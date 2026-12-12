@@ -45,7 +45,7 @@ export function ContextualPanel({
       <div className="h-16 shrink-0 flex items-center justify-between gap-3 border-b border-[var(--dalet-border)] px-5">
         <div className="min-w-0">
           <p className="text-[11px] font-medium tracking-[0.06em] text-[var(--dalet-gold-700)]">
-            Painel contextual
+            Detalhes
           </p>
           <h2 className="text-sm font-semibold text-[var(--dalet-olive-950)] truncate">
             {selectedTool ? selectedTool.title : activeModule.defaultContextTitle}
@@ -55,7 +55,7 @@ export function ContextualPanel({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Fechar painel contextual"
+          aria-label="Fechar detalhes"
           className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-ink)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
         >
           <DaletIcon name="close" size={16} />
@@ -86,7 +86,7 @@ export function ContextualPanel({
 
             <div className="space-y-3">
               <h4 className="text-xs font-semibold tracking-[0.04em] text-[var(--dalet-olive-900)]">
-                Diretrizes estruturais do item
+                Sobre esta ferramenta
               </h4>
               <ul className="space-y-2.5 text-sm text-[var(--dalet-ink-muted)]">
                 {selectedTool.contextNotes.map((note, idx) => (
@@ -124,7 +124,7 @@ export function ContextualPanel({
                   {activeModule.label}
                 </p>
                 <p className="text-xs text-[var(--dalet-ink-subtle)]">
-                  Espaço contextual reservado
+                  Ferramenta de estudo
                 </p>
               </div>
             </div>
@@ -135,10 +135,10 @@ export function ContextualPanel({
 
             <div className="pt-4 border-t border-[var(--dalet-border)] space-y-2">
               <p className="text-xs font-medium text-[var(--dalet-olive-900)]">
-                Comportamento sob demanda
+                Como usar
               </p>
               <p className="text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
-                Este painel lateral aparece apenas quando solicitado pelo usuário ou ao selecionar um cartão ou referência para inspeção.
+                Toque numa ferramenta ou referência para ver os detalhes dela aqui.
               </p>
             </div>
           </div>
@@ -151,7 +151,7 @@ export function ContextualPanel({
     <>
       {/* Desktop contextual column */}
       <aside
-        aria-label="Painel contextual à direita"
+        aria-label="Detalhes"
         className="hidden xl:block w-[320px] shrink-0 border-l border-[var(--dalet-border)] bg-[var(--dalet-surface)]"
       >
         {panelBody}
@@ -162,7 +162,7 @@ export function ContextualPanel({
         className="fixed inset-0 z-40 flex justify-end xl:hidden"
         role="dialog"
         aria-modal="true"
-        aria-label="Painel contextual"
+        aria-label="Detalhes"
       >
         <div
           className="fixed inset-0 bg-[var(--dalet-olive-950)]/30 backdrop-blur-[1px]"
