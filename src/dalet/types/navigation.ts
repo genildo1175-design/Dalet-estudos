@@ -3,6 +3,7 @@ import type { DaletIconName } from '../ui/DaletIcons';
 
 export type DaletModuleId =
   | 'inicio'
+  | 'descobrir'
   | 'leitura-biblica'
   | 'comparador-traducoes'
   | 'biblioteca-biblica'

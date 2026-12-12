@@ -299,6 +299,7 @@ const DISCOVER_ITEMS: DiscoverItem[] = [
 
 export default function InicioModule({
   onNavigateModule,
+  onSelectTool,
   favoriteInstrumentIds,
   onToggleFavoriteInstrument,
   recentStudies,
@@ -340,15 +341,27 @@ export default function InicioModule({
 
   const currentQuiz = QUIZ_QUESTIONS[quizIndex];
 
+  const openDiscoverSearch = (rawQuery: string) => {
+    const term = rawQuery.trim();
+    onNavigateModule('descobrir');
+    if (term) {
+      onSelectTool({
+        id: `inicio-descobrir-${Date.now()}`,
+        code: term,
+        title: `Buscar “${term}”`,
+        category: 'Descobrir',
+        summary: 'Busca na Bíblia e no acervo a partir da página inicial.',
+        availabilityLabel: 'Descobrir',
+        iconName: 'search',
+        targetModuleId: 'descobrir',
+        contextNotes: [`Termo buscado: ${term}`],
+      });
+    }
+  };
+
   const handleSearchSubmit = (event: FormEvent) => {
     event.preventDefault();
-    if (filteredInstruments.length >= 1) {
-      onNavigateModule(filteredInstruments[0].moduleId);
-      return;
-    }
-    if (searchQuery.trim().length > 0) {
-      onNavigateModule('pesquisa-avancada');
-    }
+    openDiscoverSearch(searchQuery);
   };
 
   const handleNextQuiz = () => {
@@ -400,7 +413,7 @@ export default function InicioModule({
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Ex.: Strong, Hebraico, Grego, Exegese, Atlas..."
+                  placeholder="Buscar na Bíblia e no acervo"
                   aria-label="Campo principal de pesquisa da Biblioteca Dalet"
                   className="w-full min-h-[48px] pl-11 pr-4 py-3 rounded-xl bg-[var(--home-input-bg)] text-[var(--home-input-ink)] placeholder:text-[var(--home-input-placeholder)] text-[15px] border border-[var(--home-input-border)] focus:outline-none focus:ring-2 focus:ring-[#E4C77B]"
                 />
@@ -447,10 +460,10 @@ export default function InicioModule({
                     </span>
                     <button
                       type="button"
-                      onClick={() => onNavigateModule('pesquisa-avancada')}
+                      onClick={() => openDiscoverSearch(searchQuery)}
                       className="font-semibold text-[#E4C77B] underline underline-offset-4 cursor-pointer"
                     >
-                      Buscar nas Escrituras →
+                      Buscar na Bíblia e no acervo →
                     </button>
                   </div>
                 )}
@@ -903,6 +916,14 @@ export default function InicioModule({
             <p className="text-[15px] text-[var(--home-ink-muted)]">
               Artigos bíblicos, pensamentos, história, arqueologia e personagens.
             </p>
+            <button
+              type="button"
+              onClick={() => onNavigateModule('descobrir')}
+              className="mt-3 inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[var(--home-ink)] px-4 text-sm font-semibold text-[var(--home-bg)] cursor-pointer"
+            >
+              Abrir Descobrir
+              <span aria-hidden="true">→</span>
+            </button>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

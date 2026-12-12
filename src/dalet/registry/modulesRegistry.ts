@@ -18,6 +18,18 @@ export const DALET_MODULES: DaletModuleDefinition[] = [
     component: lazy(() => import('../modules/InicioModule')),
   },
   {
+    id: 'descobrir',
+    label: 'Descobrir',
+    shortLabel: 'Descobrir',
+    group: 'principal',
+    description:
+      'Busca na Bíblia e no acervo, palavras do original em português e atalhos para as ferramentas reais de estudo.',
+    iconName: 'search',
+    supportsContextPanel: false,
+    defaultContextTitle: 'Descobrir',
+    component: lazy(() => import('../modules/BuscaDescobrirModule')),
+  },
+  {
     id: 'leitura-biblica',
     label: 'Leitor Bíblico',
     shortLabel: 'Leitor',
