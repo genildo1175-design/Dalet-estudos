@@ -47,6 +47,11 @@ export interface DaletToolItem {
   iconName: DaletIconName;
   targetModuleId?: DaletModuleId;
   contextNotes: string[];
+  /**
+   * Quando presente, selecionar este item abre a folha "Descobrir"
+   * da passagem (de baixo para cima), em vez do painel de detalhes.
+   */
+  discoverReference?: string;
 }
 
 export interface DaletStudyInstrument {

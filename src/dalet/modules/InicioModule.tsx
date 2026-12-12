@@ -214,6 +214,17 @@ export default function InicioModule({
     });
   };
 
+  const openDiscover = (reference: string) => {
+    onSelectTool({
+      id: `inicio-descobrir-${Date.now()}`, code: reference, title: reference,
+      category: 'Descobrir', summary: `Descobrir ${reference}`,
+      availabilityLabel: 'ARC', iconName: 'compass',
+      targetModuleId: 'leitura-biblica',
+      contextNotes: [`Referência: ${reference}`],
+      discoverReference: reference,
+    });
+  };
+
   const openWord = (word: DiscoverWord) => {
     onNavigateModule('dicionario-strong');
     onSelectTool({
@@ -392,7 +403,7 @@ export default function InicioModule({
           <div className="overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0">
             <div className="flex gap-4 min-w-max">
               {ART_CARDS.map((card) => (
-                <button key={card.reference} type="button" onClick={() => openVerse(card.reference)} className="w-72 sm:w-80 shrink-0 rounded-3xl overflow-hidden relative text-left text-white cursor-pointer shadow-md aspect-[4/3]" style={{ background: card.gradient }}>
+                <button key={card.reference} type="button" onClick={() => openDiscover(card.reference)} className="w-72 sm:w-80 shrink-0 rounded-3xl overflow-hidden relative text-left text-white cursor-pointer shadow-md aspect-[4/3]" style={{ background: card.gradient }}>
                   <img src={card.art.src} alt={card.art.credit} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                   <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
                   <span className="relative flex h-full flex-col justify-end p-5 space-y-1">
