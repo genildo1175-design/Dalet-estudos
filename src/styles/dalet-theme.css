@@ -37,6 +37,9 @@
   --dalet-olive-deep: #1F2A1A;
   --dalet-on-olive: #F5F5F0;
   --dalet-gold: #A6843E;
+  /* Vinho/bordô: cor dos subtítulos de seção no Leitor — diferencia
+     claramente o subtítulo (editorial) do texto bíblico (tinta). */
+  --dalet-wine: #7A2434;
   --dalet-danger: #9B3A2E;
 
   /* Tokens invariantes para superfícies escuras institucionais e modais */
@@ -91,6 +94,8 @@ html[data-dalet-theme='dark'] {
   --dalet-olive-deep: #82D0C2;
   --dalet-on-olive: #131715;
   --dalet-gold: #E0BA61;
+  /* Vinho claro para o subtítulo continuar legível no fundo escuro. */
+  --dalet-wine: #E8A3AD;
   --dalet-danger: #E88477;
 
   /* Tokens invariantes para superfícies escuras institucionais e modais */
