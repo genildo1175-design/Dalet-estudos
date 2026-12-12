@@ -102,7 +102,6 @@ export default function LeituraBiblicaModule({
   selectedTool,
   onSelectTool,
   onNavigateModule,
-  onOpenMobileMenu,
 }: DaletModuleProps) {
   const [homeTheme, toggleHomeTheme] = useDaletHomeTheme();
   const bibleService = useMemo(() => getBiblicalTextService(), []);
@@ -1306,19 +1305,8 @@ export default function LeituraBiblicaModule({
           aria-label="Controles do Leitor Bíblico"
           className="bg-[var(--dalet-surface)] border-b border-[var(--dalet-border)] sm:rounded-xl sm:border px-4 pt-2.5 pb-2 sm:px-5"
         >
-          {/* Linha 1: Livro/Capítulo à esquerda + Original (א), Tradução e Ajustes à direita */}
+          {/* Linha 1: nome do livro inteiro e tocável (seletor) + Tradução e Ajustes. Sem hambúrguer na tela do texto (decisão de Genildo, 12 dez 2026): o menu completo abre pela navegação inferior/Início e nas outras telas. */}
           <div className="flex items-center justify-between gap-2">
-            {onOpenMobileMenu && (
-              <button
-                type="button"
-                onClick={onOpenMobileMenu}
-                aria-label="Abrir menu completo"
-                title="Menu completo"
-                className="lg:hidden inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-ivory)] text-[var(--dalet-olive-900)] hover:border-[var(--dalet-olive-700)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-              >
-                <DaletIcon name="menu" size={19} />
-              </button>
-            )}
             <button
               type="button"
               onClick={openBookSelector}
@@ -1326,8 +1314,8 @@ export default function LeituraBiblicaModule({
               aria-haspopup="dialog"
               className="min-h-[44px] min-w-0 flex-1 text-left rounded-md py-0.5 pr-2 hover:opacity-85 transition-opacity cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
             >
-              <span className="flex items-center gap-1.5 font-dalet-display text-2xl sm:text-[26px] font-semibold leading-tight text-[var(--dalet-olive-950)]">
-                <span className="truncate">
+              <span className="flex items-center gap-1.5 font-dalet-display text-[22px] sm:text-[26px] font-semibold leading-tight text-[var(--dalet-olive-950)]">
+                <span className="break-words">
                   {currentBook.name} {currentChapter}
                 </span>
                 <DaletIcon
@@ -1336,31 +1324,12 @@ export default function LeituraBiblicaModule({
                   className="text-[var(--dalet-gold-700)] shrink-0"
                 />
               </span>
-              <span className="block text-[11px] sm:text-xs text-[var(--dalet-ink-muted)] truncate">
+              <span className="block text-[11px] sm:text-xs text-[var(--dalet-ink-muted)]">
                 {currentEdition.shortLabel} · toque para escolher livro
               </span>
             </button>
 
             <div className="flex items-center gap-1.5 shrink-0">
-              <button
-                type="button"
-                onClick={() => onNavigateModule('descobrir')}
-                aria-label="Abrir busca e Descobrir"
-                title="Buscar na Bíblia e no acervo (Descobrir)"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--dalet-border-strong)] bg-[var(--dalet-ivory)] text-[var(--dalet-olive-900)] hover:border-[var(--dalet-gold-600)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-              >
-                <DaletIcon name="compass" size={17} />
-              </button>
-              <button
-                type="button"
-                onClick={() => handleOpenStudyTool('biblia-interlinear')}
-                aria-label="Abrir Bíblia Interlinear no original"
-                title="Estudar este capítulo no original (Hebraico/Grego)"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--dalet-border-strong)] bg-[var(--dalet-ivory)] font-serif text-base font-semibold text-[var(--dalet-olive-950)] hover:border-[var(--dalet-gold-600)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-              >
-                א
-              </button>
-
               <select
                 aria-label="Selecionar edição ou tradução"
                 title={currentEdition.name}
@@ -1411,7 +1380,7 @@ export default function LeituraBiblicaModule({
               onClick={() => openPanelTab('salvos')}
               aria-label="Favoritos e versículos salvos"
               title="Favoritos e salvos"
-              className="inline-flex h-10 flex-1 max-w-[48px] items-center justify-center rounded-full text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              className="inline-flex h-10 flex-1 max-w-[44px] items-center justify-center rounded-full text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
             >
               <DaletIcon name="star" size={18} />
             </button>
@@ -1422,7 +1391,7 @@ export default function LeituraBiblicaModule({
               aria-pressed={annotationMode}
               aria-label="Abrir modo de anotações"
               title="Anotações — marcar e anotar no texto"
-              className="inline-flex h-10 flex-1 max-w-[48px] items-center justify-center rounded-full text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              className="inline-flex h-10 flex-1 max-w-[44px] items-center justify-center rounded-full text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
             >
               <DaletIcon name="notes" size={18} />
             </button>
@@ -1440,7 +1409,7 @@ export default function LeituraBiblicaModule({
               aria-expanded={chapterSearchOpen}
               aria-label="Pesquisar no capítulo ou nas Escrituras"
               title="Pesquisar"
-              className={`inline-flex h-10 flex-1 max-w-[48px] items-center justify-center rounded-full transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+              className={`inline-flex h-10 flex-1 max-w-[44px] items-center justify-center rounded-full transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                 chapterSearchOpen
                   ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
                   : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)]'
@@ -1451,11 +1420,31 @@ export default function LeituraBiblicaModule({
 
             <button
               type="button"
+              onClick={() => onNavigateModule('descobrir')}
+              aria-label="Abrir busca e Descobrir"
+              title="Buscar na Bíblia e no acervo (Descobrir)"
+              className="inline-flex h-10 flex-1 max-w-[44px] items-center justify-center rounded-full text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+            >
+              <DaletIcon name="compass" size={17} />
+            </button>
+            <button
+              type="button"
+              onClick={() => handleOpenStudyTool('biblia-interlinear')}
+              aria-label="Abrir Bíblia Interlinear no original"
+              title="Estudar este capítulo no original (Hebraico/Grego)"
+              className="inline-flex h-10 flex-1 max-w-[44px] items-center justify-center rounded-full font-serif text-base font-semibold text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+            >
+              א
+            </button>
+
+
+            <button
+              type="button"
               disabled={isAtBeginning}
               onClick={handlePreviousChapter}
               aria-label="Capítulo anterior"
               title="Capítulo anterior"
-              className="inline-flex h-10 flex-1 max-w-[48px] items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              className="inline-flex h-10 flex-1 max-w-[44px] items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
             >
               <DaletIcon name="chevron-left" size={19} />
             </button>
@@ -1466,7 +1455,7 @@ export default function LeituraBiblicaModule({
               onClick={handleNextChapter}
               aria-label="Próximo capítulo"
               title="Próximo capítulo"
-              className="inline-flex h-10 flex-1 max-w-[48px] items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              className="inline-flex h-10 flex-1 max-w-[44px] items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
             >
               <DaletIcon name="chevron-right" size={19} />
             </button>
@@ -1486,7 +1475,7 @@ export default function LeituraBiblicaModule({
                   ? 'Pausar áudio do capítulo'
                   : 'Ouvir capítulo'
               }
-              className={`inline-flex h-10 flex-1 max-w-[48px] items-center justify-center rounded-full transition-colors cursor-pointer touch-manipulation disabled:opacity-35 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+              className={`inline-flex h-10 flex-1 max-w-[44px] items-center justify-center rounded-full transition-colors cursor-pointer touch-manipulation disabled:opacity-35 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                 audioOpen
                   ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
                   : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)]'
@@ -1504,7 +1493,7 @@ export default function LeituraBiblicaModule({
               aria-expanded={typographyOpen}
               aria-label="Tamanho da fonte"
               title={`Tamanho da fonte (${fontSizePx}px)`}
-              className={`inline-flex h-10 flex-1 max-w-[48px] items-center justify-center rounded-full text-sm font-serif font-bold tracking-tight transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+              className={`inline-flex h-10 flex-1 max-w-[44px] items-center justify-center rounded-full text-sm font-serif font-bold tracking-tight transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                 typographyOpen
                   ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
                   : 'text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-ivory)]'
