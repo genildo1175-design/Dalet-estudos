@@ -260,7 +260,7 @@ export function GreekLexiconView({
             />
             <span>
               {supabaseConnected
-                ? 'Base lexical grega Supabase ativa'
+                ? 'Base lexical grega completa'
                 : 'Pronto para Thayer & Abbott-Smith'}
             </span>
           </div>

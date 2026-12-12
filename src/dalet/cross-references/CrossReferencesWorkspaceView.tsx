@@ -289,7 +289,7 @@ export function CrossReferencesWorkspaceView({
       <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-5">
         <div className="border-b border-[var(--dalet-border)] pb-4">
           <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold)]">
-            Pesquisa · Micronúcleo Independente
+            Pesquisa
           </p>
           <h2 className="dalet-serif mt-1 text-2xl font-semibold text-[var(--dalet-text)]">
             Referências Cruzadas & Rede Intertextual
