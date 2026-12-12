@@ -67,6 +67,11 @@ import {
   type ChapterAudioPreferences,
 } from '../services/chapterAudioService';
 import { useDaletHomeTheme } from '../services/homeTheme';
+import {
+  headingsForChapter,
+  loadSectionHeadings,
+  type SectionHeading,
+} from '../services/sectionHeadingsService';
 import { publishStudyHandoff } from '../services/studyContextBridge';
 import type { DaletModuleId, DaletModuleProps } from '../types/navigation';
 import { DaletBottomSheet, DaletButton, DaletIcon, DaletSearchInput } from '../ui';
@@ -140,6 +145,24 @@ export default function LeituraBiblicaModule({
   const toolbarPopoversRef = useRef<HTMLDivElement | null>(null);
 
   const [verses, setVerses] = useState<ReaderVerse[]>([]);
+  // Subtítulos de seção (Almeida 1911, domínio público, ortografia
+  // atualizada), carregados por livro sob demanda.
+  const [sectionHeadings, setSectionHeadings] = useState<SectionHeading[]>(
+    [],
+  );
+  useEffect(() => {
+    let active = true;
+    loadSectionHeadings(currentBook.id).then((headings) => {
+      if (active) setSectionHeadings(headings);
+    });
+    return () => {
+      active = false;
+    };
+  }, [currentBook.id]);
+  const chapterHeadings = useMemo(
+    () => headingsForChapter(sectionHeadings, currentChapter),
+    [sectionHeadings, currentChapter],
+  );
   const [loadingChapter, setLoadingChapter] = useState<boolean>(true);
   const [chapterError, setChapterError] = useState<string | null>(null);
   const [chapterFromCache, setChapterFromCache] = useState<boolean>(false);
@@ -1872,9 +1895,24 @@ export default function LeituraBiblicaModule({
                 const note = notesByKey[key];
                 const hasVerseMarker = isFav || !!note || highlightTone !== 'none';
 
+                const sectionHeading = chapterHeadings.get(verse.number);
                 return (
+                  <div key={verse.number}>
+                    {sectionHeading && (
+                      <h3
+                        className={`font-serif font-semibold text-[var(--dalet-olive-900)] dark:text-[var(--dalet-gold-400)] ${
+                          verse.number === verses[0]?.number
+                            ? 'mt-1 mb-2'
+                            : 'mt-5 mb-2'
+                        } pl-9 sm:pl-11 pr-1 leading-snug`}
+                        style={{
+                          fontSize: `${Math.max(15, fontSizePx - 1)}px`,
+                        }}
+                      >
+                        {sectionHeading}
+                      </h3>
+                    )}
                   <div
-                    key={verse.number}
                     id={`dalet-verse-${verse.number}`}
                     className={`rounded-lg ${verseDensityClasses.row} transition-colors duration-150 ${
                       highlightOption?.surfaceClass || ''
@@ -2132,10 +2170,18 @@ export default function LeituraBiblicaModule({
                       </div>
                     )}
                   </div>
+                  </div>
                 );
               })
             )}
           </div>
+
+          {chapterHeadings.size > 0 && (
+            <p className="mx-auto max-w-[66ch] pt-1 pb-2 text-[11px] text-[var(--dalet-ink-subtle)]">
+              Subtítulos de seção: Almeida 1911 (domínio público), com a
+              ortografia atualizada. Não fazem parte do texto bíblico.
+            </p>
+          )}
 
           {/* Navegação inferior enxuta entre capítulos */}
           <footer className="mx-auto max-w-[66ch] pt-4 border-t border-[var(--dalet-border)] flex items-center justify-between gap-2">
