@@ -20,6 +20,14 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
+import {
+  CLASSIC_CONTENT_SEAL,
+  CLASSIC_SERMON_OUTLINES,
+  CLASSIC_STUDIES,
+  classicContentOfDay,
+  type ClassicContentItem,
+} from '../data/classicSermonsStudies';
+import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { loadStudyNotes, type StudyNote } from '../notes/studyNotesStore';
 import {
   DEFAULT_SEARCH_FILTERS,
@@ -266,6 +274,131 @@ function NoteCard({
   );
 }
 
+
+function ClassicContentCard({
+  item,
+  index,
+  onOpen,
+}: {
+  item: ClassicContentItem;
+  index: number;
+  onOpen: (item: ClassicContentItem) => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(item)}
+      aria-label={`Abrir ${item.kind === 'esboco' ? 'esboço' : 'estudo'} ${item.titlePt}, de ${item.author}`}
+      className={`flex min-h-[190px] min-w-0 flex-col rounded-3xl p-4 text-left shadow-sm transition-transform active:scale-[0.99] sm:min-h-[215px] sm:p-5 ${CARD_BACKGROUNDS[index % CARD_BACKGROUNDS.length]}`}
+    >
+      <span className="flex min-w-0 items-start justify-between gap-2 text-[10px] font-bold tracking-[0.16em] uppercase opacity-80">
+        <span className="truncate">
+          {item.kind === 'esboco' ? 'Esboço' : 'Estudo'} · {item.reference}
+        </span>
+        <span className="shrink-0 rounded-full border border-white/35 px-1.5 py-0.5 text-[9px] tracking-normal normal-case">
+          Domínio público
+        </span>
+      </span>
+      <span className="mt-4 line-clamp-3 block break-words font-dalet-display text-2xl font-semibold leading-tight">
+        {item.titlePt}
+      </span>
+      <span className="mt-2 line-clamp-3 break-words text-sm leading-snug opacity-90">
+        {item.introPt}
+      </span>
+      <span className="mt-auto flex min-w-0 items-end justify-between gap-2 pt-4 text-[11px] opacity-85">
+        <span className="truncate">
+          {item.author} ({item.authorYears})
+        </span>
+        <ArrowRight className="h-4 w-4 shrink-0" />
+      </span>
+    </button>
+  );
+}
+
+function ClassicContentSheet({
+  item,
+  onClose,
+  onOpenInReader,
+}: {
+  item: ClassicContentItem | null;
+  onClose: () => void;
+  onOpenInReader: (item: ClassicContentItem) => void;
+}) {
+  return (
+    <DaletBottomSheet
+      isOpen={item !== null}
+      onClose={onClose}
+      title={item ? item.titlePt : ''}
+      subtitle={
+        item
+          ? `${item.kind === 'esboco' ? 'Esboço clássico' : 'Estudo clássico'} · ${item.reference}`
+          : undefined
+      }
+      size="lg"
+      defaultExpanded
+      footer={
+        item ? (
+          <button
+            type="button"
+            onClick={() => onOpenInReader(item)}
+            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[var(--dalet-olive-900)] px-5 text-sm font-semibold text-white"
+          >
+            <BookOpen className="h-4 w-4" />
+            Abrir {item.reference} no Leitor
+          </button>
+        ) : undefined
+      }
+    >
+      {item && (
+        <div className="min-w-0 space-y-5 pb-2">
+          <p className="text-base leading-relaxed text-[var(--dalet-ink)]">
+            {item.introPt}
+          </p>
+
+          <div className="space-y-3">
+            <h3 className="text-xs font-semibold tracking-[0.08em] uppercase text-[var(--dalet-gold-700)]">
+              {item.kind === 'esboco' ? 'Estrutura do esboço' : 'Tópicos do estudo'}
+            </h3>
+            <ol className="space-y-3">
+              {item.pointsPt.map((point) => (
+                <li
+                  key={point}
+                  className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 text-[15px] leading-relaxed text-[var(--dalet-ink)]"
+                >
+                  {point}
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="space-y-2">
+            <h3 className="text-xs font-semibold tracking-[0.08em] uppercase text-[var(--dalet-gold-700)]">
+              Conclusão e aplicação
+            </h3>
+            <p className="text-base leading-relaxed text-[var(--dalet-ink)]">
+              {item.conclusionPt}
+            </p>
+          </div>
+
+          <div className="space-y-2">
+            <h3 className="text-xs font-semibold tracking-[0.08em] uppercase text-[var(--dalet-gold-700)]">
+              Para conferir na Bíblia
+            </h3>
+            <p className="text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
+              {item.supportRefs.join(' · ')}
+            </p>
+          </div>
+
+          <p className="border-t border-[var(--dalet-border)] pt-4 text-xs leading-relaxed text-[var(--dalet-ink-subtle)]">
+            {item.author} ({item.authorYears}) · {item.work} · original em
+            inglês em domínio público. {CLASSIC_CONTENT_SEAL}.
+          </p>
+        </div>
+      )}
+    </DaletBottomSheet>
+  );
+}
+
 export default function BuscaDescobrirModule({
   selectedTool,
   onSelectTool,
@@ -285,6 +418,9 @@ export default function BuscaDescobrirModule({
   const [searchState, setSearchState] = useState<SearchState | null>(null);
   const [searchLoading, setSearchLoading] = useState(false);
   const [notes] = useState<StudyNote[]>(() => loadStudyNotes());
+  const [selectedClassic, setSelectedClassic] =
+    useState<ClassicContentItem | null>(null);
+  const classicOfDay = useMemo(() => classicContentOfDay(), []);
   const [readerPosition] = useState(() => loadReaderPosition());
   const searchSequence = useRef(0);
 
@@ -424,6 +560,24 @@ export default function BuscaDescobrirModule({
         `Palavra original: ${word.originalWord}`,
         `Transliteração: ${word.transliteration}`,
       ],
+    });
+  };
+
+  const openClassicInReader = (item: ClassicContentItem) => {
+    setSelectedClassic(null);
+    onNavigateModule('leitura-biblica');
+    onSelectTool({
+      id: `descobrir-classico-${item.id}-${Date.now()}`,
+      code: item.reference,
+      title: item.reference,
+      category: 'Descobrir',
+      summary: `Passagem ${item.reference} aberta a partir de ${
+        item.kind === 'esboco' ? 'esboço' : 'estudo'
+      } de ${item.author}.`,
+      availabilityLabel: 'Domínio público',
+      iconName: 'book',
+      targetModuleId: 'leitura-biblica',
+      contextNotes: [`Referência: ${item.reference}`, item.titlePt],
     });
   };
 
@@ -695,6 +849,24 @@ export default function BuscaDescobrirModule({
             ))}
           </div>
 
+          <div className="space-y-3">
+            <div>
+              <h2 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">
+                {classicOfDay.kind === 'esboco' ? 'Esboço' : 'Estudo'} clássico do dia
+              </h2>
+              <p className="text-sm text-[var(--dalet-ink-muted)]">
+                Autores em domínio público, com crédito e resumo nosso.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <ClassicContentCard
+                item={classicOfDay}
+                index={2}
+                onOpen={setSelectedClassic}
+              />
+            </div>
+          </div>
+
           {wordsLoading && (
             <p className="text-sm text-[var(--dalet-ink-muted)]" role="status">
               Carregando palavras do original…
@@ -822,33 +994,57 @@ export default function BuscaDescobrirModule({
         <section className="min-w-0 space-y-5">
           <div>
             <h2 className="font-dalet-display text-3xl font-semibold text-[var(--dalet-olive-950)]">
-              Esboços
+              Esboços clássicos
             </h2>
             <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
-              Ainda não há uma biblioteca de esboços prontos no Dalet. Esta
-              aba mostra somente anotações suas identificadas como esboço,
-              sermão, pregação ou mensagem.
+              Esboços de sermões de pregadores clássicos — Spurgeon, Wesley,
+              Moody e Finney — resumidos/traduzidos do original em domínio
+              público, com crédito do autor. Toque num cartão para ver a
+              estrutura completa.
             </p>
           </div>
 
-          {outlineNotes.length > 0 ? (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {outlineNotes.map((note) => (
-                <NoteCard
-                  key={note.id}
-                  note={note}
-                  onOpen={() => onNavigateModule('notas-estudo')}
-                />
-              ))}
-            </div>
-          ) : (
-            <EmptyState
-              title="Esboços em preparação"
-              description="Nenhum esboço pronto foi cadastrado ainda, e nenhuma anotação deste aparelho foi identificada como esboço. Você já pode criar e organizar os seus no Caderno de Estudos."
-              actionLabel="Abrir o Caderno"
-              onAction={() => onNavigateModule('notas-estudo')}
-            />
-          )}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {CLASSIC_SERMON_OUTLINES.map((item, index) => (
+              <ClassicContentCard
+                key={item.id}
+                item={item}
+                index={index}
+                onOpen={setSelectedClassic}
+              />
+            ))}
+          </div>
+
+          <p className="text-xs leading-relaxed text-[var(--dalet-ink-subtle)]">
+            {CLASSIC_CONTENT_SEAL}. O acervo cresce em lotes: os sermões
+            completos desses autores estão em domínio público (Spurgeon:
+            Metropolitan Tabernacle Pulpit; Wesley: 141 sermões; Moody e
+            Finney: coletâneas no Internet Archive/CCEL).
+          </p>
+
+          <div className="space-y-3">
+            <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">
+              Seus esboços
+            </h3>
+            {outlineNotes.length > 0 ? (
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {outlineNotes.map((note) => (
+                  <NoteCard
+                    key={note.id}
+                    note={note}
+                    onOpen={() => onNavigateModule('notas-estudo')}
+                  />
+                ))}
+              </div>
+            ) : (
+              <EmptyState
+                title="Nenhum esboço seu ainda"
+                description="Anotações suas identificadas como esboço, sermão, pregação ou mensagem aparecem aqui. Você pode criar e organizar os seus no Caderno de Estudos."
+                actionLabel="Abrir o Caderno"
+                onAction={() => onNavigateModule('notas-estudo')}
+              />
+            )}
+          </div>
         </section>
       ) : (
         <section className="min-w-0 space-y-7">
@@ -857,11 +1053,31 @@ export default function BuscaDescobrirModule({
               Estudos
             </h2>
             <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
-              Estudos, aulas, perguntas e raio-X prontos ainda estão em
-              preparação. Abaixo ficam apenas suas anotações e ferramentas
-              reais que já podem ser usadas hoje.
+              Estudos bíblicos clássicos de autores em domínio público —
+              Torrey, Andrew Murray, Spurgeon, Moody, Finney, Wesley, Nave
+              e Easton — resumidos/traduzidos do original, com crédito.
+              Abaixo também ficam suas anotações e as ferramentas do Dalet.
             </p>
           </div>
+
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {CLASSIC_STUDIES.map((item, index) => (
+              <ClassicContentCard
+                key={item.id}
+                item={item}
+                index={index + 1}
+                onOpen={setSelectedClassic}
+              />
+            ))}
+          </div>
+
+          <p className="text-xs leading-relaxed text-[var(--dalet-ink-subtle)]">
+            {CLASSIC_CONTENT_SEAL}. Fontes livres conferidas: Torrey, "What
+            the Bible Teaches" (1898); Murray, "Abide in Christ" e "With
+            Christ in the School of Prayer"; Spurgeon, "Morning and Evening"
+            (732 leituras); Nave, "Topical Bible" (mais de 20 mil temas);
+            Easton, dicionário bíblico (1897) — todos em domínio público.
+          </p>
 
           {notes.length > 0 && (
             <div className="space-y-3">
@@ -908,17 +1124,23 @@ export default function BuscaDescobrirModule({
             <Compass className="mt-0.5 h-6 w-6 shrink-0 text-[var(--dalet-gold-700)]" />
             <div className="min-w-0">
               <h3 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
-                Conteúdo editorial em preparação
+                O acervo continua crescendo
               </h3>
               <p className="mt-1 text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
-                Quando estudos e aulas forem cadastrados com autor e revisão,
-                eles aparecerão aqui. Até lá, nenhum cartão demonstrativo é
-                apresentado como conteúdo pronto.
+                Aulas, perguntas e raio-X ainda estão em preparação. Os
+                estudos clássicos acima são a cobertura inicial honesta — o
+                acervo cresce em lotes, sempre com autor, crédito e selo de
+                resumo não revisado.
               </p>
             </div>
           </div>
         </section>
       )}
+      <ClassicContentSheet
+        item={selectedClassic}
+        onClose={() => setSelectedClassic(null)}
+        onOpenInReader={openClassicInReader}
+      />
     </div>
   );
 }
