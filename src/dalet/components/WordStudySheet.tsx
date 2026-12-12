@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Volume2 } from 'lucide-react';
 import {
   enrichOccurrencesWithSamples,
   fetchStrongEntry,
@@ -6,6 +7,7 @@ import {
   mapClickedWordToStrong,
   searchStrongOccurrences,
   searchWordOccurrences,
+  splitDefinitionIntoSenses,
   type OrderedInterlinearToken,
   type VerseStrongOccurrence,
   type VerseTokenStrong,
@@ -88,6 +90,13 @@ export function WordStudySheet({
   const [verseTokensReload, setVerseTokensReload] = useState(0);
   /** Strong sugerido pela posição da palavra clicada (ou null). */
   const [suggestedStrongCode, setSuggestedStrongCode] = useState<string | null>(null);
+  /** Strong já aberto automaticamente para a palavra atual (evita reabrir). */
+  const [autoOpenedStrong, setAutoOpenedStrong] = useState<string | null>(null);
+  /** Síntese de voz do aparelho disponível (para ouvir a palavra original). */
+  const [speechSupported] = useState(
+    () => typeof window !== 'undefined' && 'speechSynthesis' in window,
+  );
+  const [speaking, setSpeaking] = useState(false);
 
   // Trocar de palavra/versículo reseta tudo.
   useEffect(() => {
@@ -113,6 +122,7 @@ export function WordStudySheet({
     setVerseTokensLoading(false);
     setVerseTokensError(null);
     setSuggestedStrongCode(null);
+    setAutoOpenedStrong(null);
   }, [word, context.bookId, context.chapter, context.verse, initialStrongCode]);
 
   // Ocorrências da palavra em toda a Bíblia (exact_word).
@@ -225,6 +235,41 @@ export function WordStudySheet({
     initialStrongCode,
   ]);
 
+  // Quando há um Strong sugerido pela palavra clicada, o painel já
+  // abre direto na ficha dele (modelo do Strong) — não é preciso tocar
+  // na aba "No original". Só dispara quando o sugerido muda; se o
+  // usuário voltar para a aba da palavra, não reabre sozinho.
+  useEffect(() => {
+    if (initialStrongCode) return;
+    if (!suggestedStrongCode) return;
+    if (autoOpenedStrong === suggestedStrongCode) return;
+    setAutoOpenedStrong(suggestedStrongCode);
+    setStrongCode(suggestedStrongCode);
+    setStrongEntry(null);
+    setStrongItems([]);
+    setStrongTotal(0);
+    setStrongPages(0);
+    setStrongPage(1);
+    setMode('strong');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [suggestedStrongCode, initialStrongCode]);
+
+  /** Lê a palavra original com a síntese de voz do aparelho. */
+  const speakOriginal = (text: string, area: 'hebraico' | 'grego') => {
+    if (!speechSupported || !text) return;
+    try {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = area === 'hebraico' ? 'he-IL' : 'el-GR';
+      utterance.onend = () => setSpeaking(false);
+      utterance.onerror = () => setSpeaking(false);
+      setSpeaking(true);
+      window.speechSynthesis.speak(utterance);
+    } catch {
+      setSpeaking(false);
+    }
+  };
+
   // Ocorrências do Strong selecionado.
   useEffect(() => {
     if (mode !== 'strong' || !strongCode) return;
@@ -328,15 +373,15 @@ export function WordStudySheet({
 
   return (
     <div className="space-y-5 min-w-0">
-      {/* Versículo de origem */}
-      <div className="rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 px-3.5 py-3">
-        <p className="text-[11px] font-medium tracking-[0.05em] text-[var(--dalet-gold-700)]">
-          PALAVRA CLICADA EM {reference} · {context.translationLabel}
+      {/* Palavra clicada — título grande, como no modelo do Strong */}
+      <header className="text-center pt-1">
+        <h3 className="font-serif text-3xl text-[var(--dalet-olive-950)] break-words">
+          {word}
+        </h3>
+        <p className="text-xs text-[var(--dalet-ink-muted)] mt-1">
+          Palavra clicada em {reference} · {context.translationLabel}
         </p>
-        <p className="font-serif text-sm leading-relaxed text-[var(--dalet-ink)] mt-1">
-          “{context.verseText}”
-        </p>
-      </div>
+      </header>
 
       {/* Alternância palavra / Strong */}
       <div className="grid grid-cols-2 gap-1 rounded-md bg-[var(--dalet-ivory)] border border-[var(--dalet-border)] p-1">
@@ -527,111 +572,290 @@ export function WordStudySheet({
         </>
       ) : (
         <>
-          {/* Ficha do Strong selecionado */}
-          <section className="space-y-2">
-            <h4 className="text-xs font-medium text-[var(--dalet-olive-950)]">
-              Ficha Strong {strongCode}
-            </h4>
-            {suggestedStrongCode !== null && strongCode === suggestedStrongCode && (
-              <p className="text-[11px] leading-relaxed text-[var(--dalet-ink-subtle)]">
-                Strong sugerido pela posição da palavra “{word}” no
-                versículo — aproximação; o alinhamento palavra por palavra
-                ainda não foi revisado (Fase 2b). Toque em “Outros Strong
-                deste versículo” abaixo para trocar.
-              </p>
-            )}
-            {strongEntryLoading ? (
-              <p className="text-xs text-[var(--dalet-ink-muted)]">Carregando ficha…</p>
-            ) : strongEntry ? (
-              <div className="rounded-md border border-[var(--dalet-border-strong)] bg-[var(--dalet-surface)] px-3.5 py-3 space-y-1">
-                <p className="font-serif text-xl text-[var(--dalet-olive-950)] break-words">
-                  {strongEntry.originalWord}
-                  {strongEntry.transliteration ? ` · ${strongEntry.transliteration}` : ''}
-                </p>
-                <p className="text-xs text-[var(--dalet-ink-muted)] break-words">
-                  {strongEntry.pronunciation}
-                  {strongEntry.partOfSpeech && strongEntry.partOfSpeech !== 'Não classificado'
-                    ? ` · ${strongEntry.partOfSpeech}`
-                    : ''}
-                </p>
-                <p className="text-xs leading-relaxed text-[var(--dalet-ink)] break-words">
-                  {strongEntry.definition}
-                </p>
-                <p className="text-[11px] text-[var(--dalet-ink-subtle)]">
-                  Definição original em inglês (Strong); tradução para o
-                  português ainda não revisada.
-                </p>
-                <DaletButton
-                  variant="primary"
-                  size="sm"
-                  onClick={() => onOpenDictionary('dicionario-strong', strongCode ?? undefined)}
-                >
-                  Abrir ficha completa no Dicionário
-                </DaletButton>
-              </div>
-            ) : (
-              <p className="text-xs text-[var(--dalet-ink-muted)]">
-                Ficha não encontrada na base Strong para {strongCode}.
-              </p>
-            )}
-          </section>
-
-          {/* Ocorrências do Strong em toda a Bíblia */}
-          <section className="space-y-2">
-            <div className="flex items-baseline justify-between gap-2">
-              <h4 className="text-xs font-medium text-[var(--dalet-olive-950)]">
-                Ocorrências de {strongCode} em toda a Bíblia
-              </h4>
-              <span className="font-dalet-mono text-xs text-[var(--dalet-gold-700)] shrink-0">
-                {strongLoading && strongItems.length === 0
-                  ? 'consultando…'
-                  : `${strongTotal.toLocaleString('pt-BR')} ocorrências`}
-              </span>
-            </div>
-            {strongError ? (
-              <p className="text-xs text-[#844332]">{strongError}</p>
-            ) : strongItems.length === 0 && !strongLoading ? (
-              <p className="text-xs text-[var(--dalet-ink-muted)]">
-                Nenhuma ocorrência de {strongCode} no interlinear.
-              </p>
-            ) : (
-              <div className="space-y-1.5">
-                {strongItems.map(renderOccurrence)}
-              </div>
-            )}
-            {strongPage < strongPages && (
-              <DaletButton
-                variant="secondary"
-                size="sm"
-                onClick={loadMoreStrong}
-                disabled={strongLoading}
+          {/*
+            Modelo do Strong, na mesma ordem dos prints, com rolagem
+            vertical do próprio sheet: palavra original ENORME,
+            transliteração, dados da ficha, Palavra Viva, SIGNIFICADOS,
+            NOTAS, OCORRÊNCIAS e, no final, REFERÊNCIAS CRUZADAS.
+            Tudo com dados reais: nada de significados, notas ou
+            referências inventadas (ver cada seção).
+          */}
+          {strongEntryLoading ? (
+            <p className="text-center text-sm text-[var(--dalet-ink-muted)] py-6">
+              Carregando ficha…
+            </p>
+          ) : strongEntry ? (
+            <header className="text-center space-y-1">
+              <p
+                dir={strongEntry.area === 'hebraico' ? 'rtl' : 'ltr'}
+                lang={strongEntry.area === 'hebraico' ? 'he' : 'el'}
+                className="font-serif text-[64px] leading-[1.15] text-[#8c2f2e] break-words"
               >
-                {strongLoading ? 'Carregando…' : 'Carregar mais ocorrências'}
-              </DaletButton>
-            )}
-          </section>
+                {strongEntry.originalWord}
+              </p>
+              {speechSupported && (
+                <button
+                  type="button"
+                  aria-label="Ouvir a palavra original"
+                  title="Ouvir a palavra original (síntese de voz do aparelho)"
+                  onClick={() =>
+                    speakOriginal(strongEntry.originalWord, strongEntry.area)
+                  }
+                  className="inline-flex items-center justify-center rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 p-2 text-[var(--dalet-olive-900)] hover:border-[var(--dalet-gold-500)] cursor-pointer"
+                >
+                  <Volume2 size={22} />
+                  <span className="sr-only">Ouvir</span>
+                </button>
+              )}
+              {strongEntry.transliteration && (
+                <p className="font-serif italic text-xl text-[var(--dalet-gold-700)] break-words">
+                  {strongEntry.transliteration}
+                </p>
+              )}
+            </header>
+          ) : (
+            <p className="text-center text-sm text-[var(--dalet-ink-muted)] py-6">
+              Ficha não encontrada na base Strong para {strongCode}.
+            </p>
+          )}
 
-          {/* Outros Strong deste versículo */}
-          {verseTokens.length > 1 && (
-            <section className="space-y-2 pt-3 border-t border-[var(--dalet-border)]">
-              <h4 className="text-xs font-medium text-[var(--dalet-olive-950)]">
-                Outros Strong deste versículo
-              </h4>
-              <div className="flex flex-wrap gap-1.5">
-                {verseTokens
-                  .filter((t) => t.code !== strongCode)
-                  .map((t) => (
-                    <button
-                      key={t.code}
-                      type="button"
-                      onClick={() => openStrong(t.code)}
-                      className="rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 px-2.5 py-1.5 font-dalet-mono text-xs font-medium text-[var(--dalet-olive-900)] hover:border-[var(--dalet-gold-500)] cursor-pointer"
-                    >
-                      {t.code} · {t.originalWord}
-                    </button>
-                  ))}
+          {strongEntry && (
+            <>
+              {/* Dados da ficha */}
+              <div className="space-y-1 text-sm text-[var(--dalet-ink)]">
+                <p className="break-words">
+                  <span className="font-dalet-mono font-semibold">
+                    {strongCode}
+                  </span>
+                  {' · '}
+                  {strongEntry.area === 'hebraico' ? 'Hebraico' : 'Grego'}
+                </p>
+                <p className="break-words">
+                  <span className="text-[var(--dalet-ink-muted)]">
+                    Pronúncia:{' '}
+                  </span>
+                  <span className="font-semibold text-[var(--dalet-gold-700)]">
+                    {strongEntry.pronunciation}
+                  </span>
+                </p>
+                <p className="break-words">
+                  <span className="text-[var(--dalet-ink-muted)]">
+                    Categoria:{' '}
+                  </span>
+                  {strongEntry.partOfSpeech}
+                </p>
+                {strongEntry.partOfSpeech === 'Não classificado' && (
+                  <p className="text-[11px] text-[var(--dalet-ink-subtle)]">
+                    Classe gramatical ainda não mapeada nesta base.
+                  </p>
+                )}
+                <p className="break-words">
+                  <span className="text-[var(--dalet-ink-muted)]">
+                    Raiz:{' '}
+                  </span>
+                  {strongEntry.rootInfo}
+                </p>
+                <p>
+                  <span className="text-[var(--dalet-ink-muted)]">
+                    Ocorrências em toda a Bíblia:{' '}
+                  </span>
+                  {strongLoading && strongItems.length === 0
+                    ? 'consultando…'
+                    : strongTotal.toLocaleString('pt-BR')}
+                </p>
               </div>
-            </section>
+              {suggestedStrongCode !== null &&
+                strongCode === suggestedStrongCode && (
+                  <p className="text-[11px] leading-relaxed text-[var(--dalet-ink-subtle)]">
+                    Strong sugerido pela posição da palavra “{word}” no
+                    versículo — aproximação; o alinhamento palavra por
+                    palavra ainda não foi revisado (Fase 2b).
+                  </p>
+                )}
+
+              {/* Outros Strong deste versículo — trocar de ficha */}
+              {verseTokens.length > 1 && (
+                <section className="space-y-2">
+                  <h4 className="text-xs font-medium text-[var(--dalet-olive-950)]">
+                    Neste versículo
+                  </h4>
+                  <div className="flex flex-wrap gap-1.5">
+                    {verseTokens.map((t) => (
+                      <button
+                        key={t.code}
+                        type="button"
+                        onClick={() => openStrong(t.code)}
+                        aria-pressed={t.code === strongCode}
+                        className={`rounded-md border px-2.5 py-1.5 font-dalet-mono text-xs font-medium cursor-pointer ${
+                          t.code === strongCode
+                            ? 'border-[var(--dalet-gold-500)] bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                            : 'border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 text-[var(--dalet-olive-900)] hover:border-[var(--dalet-gold-500)]'
+                        }`}
+                      >
+                        {t.code} · {t.originalWord}
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {/* Palavra Viva — porta de entrada para o estudo completo.
+                  Não há texto de estudo curto próprio no app para esta
+                  palavra (nada inventado): o cartão abre a ficha
+                  completa no Dicionário Strong. */}
+              <button
+                type="button"
+                onClick={() =>
+                  onOpenDictionary('dicionario-strong', strongCode ?? undefined)
+                }
+                className="w-full flex items-center gap-3 rounded-2xl bg-[#ece7f8] px-4 py-3.5 text-left cursor-pointer"
+              >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--dalet-gold-500)] text-white">
+                  <DaletIcon name="book" size={20} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-serif text-xl text-[var(--dalet-olive-950)]">
+                    Palavra Viva
+                  </span>
+                  <span className="block text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
+                    Ver o estudo completo desta palavra no Dicionário
+                  </span>
+                </span>
+                <DaletIcon
+                  name="chevron-right"
+                  size={20}
+                  className="shrink-0 text-[var(--dalet-olive-900)]"
+                />
+              </button>
+
+              {/* SIGNIFICADOS — sentidos extraídos da definição original
+                  em inglês de Strong (ver splitDefinitionIntoSenses):
+                  mesma informação, segmentada; nada traduzido, nada
+                  inventado. */}
+              <section className="space-y-2 pt-1">
+                <h4 className="text-sm font-semibold tracking-[0.08em] text-[var(--dalet-olive-950)]">
+                  SIGNIFICADOS
+                </h4>
+                {splitDefinitionIntoSenses(strongEntry.definition).length ===
+                0 ? (
+                  <p className="text-sm text-[var(--dalet-ink-muted)]">
+                    Definição não disponível nesta edição.
+                  </p>
+                ) : (
+                  <ol className="list-decimal space-y-1.5 pl-5 font-serif text-base leading-relaxed text-[var(--dalet-ink)]">
+                    {splitDefinitionIntoSenses(strongEntry.definition).map(
+                      (sense, i) => (
+                        <li key={i} className="break-words">
+                          {sense}
+                        </li>
+                      ),
+                    )}
+                  </ol>
+                )}
+                <p className="text-[11px] leading-relaxed text-[var(--dalet-ink-subtle)]">
+                  Sentidos extraídos da definição original em inglês
+                  (Strong); tradução para o português ainda não revisada.
+                </p>
+              </section>
+
+              {/* NOTAS — sem base real: estado honesto. As notas
+                  teológicas do aplicativo Strong não fazem parte desta
+                  base; nenhum texto foi criado para preencher a seção. */}
+              <section className="space-y-1.5 pt-1">
+                <h4 className="text-sm font-semibold tracking-[0.08em] text-[var(--dalet-olive-950)]">
+                  NOTAS
+                </h4>
+                <p className="text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
+                  Ainda não há notas de estudo revisadas para esta palavra
+                  na base do Dalet.
+                </p>
+              </section>
+
+              {/* OCORRÊNCIAS do Strong em toda a Bíblia */}
+              <section className="space-y-2">
+                <div className="flex items-baseline justify-between gap-2">
+                  <h4 className="text-sm font-semibold tracking-[0.08em] text-[var(--dalet-olive-950)]">
+                    OCORRÊNCIAS (
+                    {strongLoading && strongItems.length === 0
+                      ? '…'
+                      : strongTotal.toLocaleString('pt-BR')}
+                    )
+                  </h4>
+                </div>
+                {strongError ? (
+                  <p className="text-xs text-[#844332]">{strongError}</p>
+                ) : strongItems.length === 0 && !strongLoading ? (
+                  <p className="text-xs text-[var(--dalet-ink-muted)]">
+                    Nenhuma ocorrência de {strongCode} no interlinear.
+                  </p>
+                ) : (
+                  <div className="space-y-1.5">
+                    {strongItems.map(renderOccurrence)}
+                  </div>
+                )}
+                {strongPage < strongPages && (
+                  <DaletButton
+                    variant="secondary"
+                    size="sm"
+                    onClick={loadMoreStrong}
+                    disabled={strongLoading}
+                  >
+                    {strongLoading ? 'Carregando…' : 'Carregar mais ocorrências'}
+                  </DaletButton>
+                )}
+              </section>
+
+              {/* REFERÊNCIAS CRUZADAS — última seção, como no modelo.
+                  A base de referências cruzadas NÃO existe no Supabase
+                  (tabela cross_references com 0 linhas; RPC
+                  dalet_cross_references_search não existe): por isso
+                  as pílulas abaixo NÃO são referências cruzadas
+                  teológicas — são passagens onde este mesmo Strong
+                  ocorre, com o aviso explícito. Nada copiado de outro
+                  app, nada inventado. */}
+              <section className="space-y-2 pt-3 border-t border-[var(--dalet-border)]">
+                <h4 className="text-sm font-semibold tracking-[0.08em] text-[var(--dalet-olive-950)]">
+                  REFERÊNCIAS CRUZADAS
+                </h4>
+                <p className="text-[11px] leading-relaxed text-[var(--dalet-ink-subtle)]">
+                  A base de referências cruzadas ainda não existe no
+                  Supabase. Por enquanto, estas são passagens onde este
+                  mesmo Strong ocorre — toque para abrir.
+                </p>
+                {strongItems.length === 0 ? (
+                  <p className="text-xs text-[var(--dalet-ink-muted)]">
+                    {strongLoading
+                      ? 'Consultando…'
+                      : `Nenhuma ocorrência de ${strongCode} no interlinear.`}
+                  </p>
+                ) : (
+                  <div className="flex flex-wrap gap-1.5">
+                    {Array.from(
+                      new Map(
+                        strongItems.map((item) => [item.reference, item]),
+                      ).values(),
+                    )
+                      .slice(0, 24)
+                      .map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => jumpToItem(item)}
+                          className="rounded-full border border-[var(--dalet-gold-500)] px-3 py-1.5 font-dalet-mono text-xs font-medium text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] cursor-pointer"
+                        >
+                          {item.reference}
+                        </button>
+                      ))}
+                  </div>
+                )}
+                {strongPage < strongPages && (
+                  <p className="text-[11px] text-[var(--dalet-ink-subtle)]">
+                    Carregue mais ocorrências acima para ver mais
+                    referências aqui.
+                  </p>
+                )}
+              </section>
+            </>
           )}
         </>
       )}

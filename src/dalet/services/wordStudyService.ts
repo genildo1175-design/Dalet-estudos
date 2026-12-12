@@ -243,6 +243,66 @@ export async function fetchStrongEntry(
 }
 
 // ---------------------------------------------------------------------------
+// SIGNIFICADOS: definição de Strong dividida em sentidos (segmentação
+// honesta, sem traduzir nem inventar)
+// ---------------------------------------------------------------------------
+//
+// A base só tem a definição em inglês (definition_pt é NULL). A seção
+// SIGNIFICADOS do painel segmenta ESSA MESMA definição em sentidos,
+// sem traduzir nada: primeiro por ";" no nível superior (fora de
+// parênteses) e, se houver um só trecho, por ", " fora de parênteses —
+// só quando o resultado tem 2–5 trechos curtos. Exemplos reais:
+// - H7225 "the first, in place, time, order or rank (specifically, a
+//   firstfruit)" → ["the first", "in place", "time", "order or rank
+//   (specifically, a firstfruit)"]
+// - H0430 "gods in the ordinary sense; but specifically used (in the
+//   plural thus, especially with the article) of the supreme God;
+//   occasionally applied by way of deference to magistrates; and
+//   sometimes as a superlative" → 4 sentidos por ";"
+// - H1254 "(absolutely) to create; (qualified) to cut down (a wood),
+//   select, feed (as formative processes)" → 2 sentidos por ";"
+// A lista numerada é apresentada em inglês, com o aviso de que a
+// tradução para o português ainda não foi revisada. Não é tradução.
+
+function splitTopLevel(text: string, separator: string): string[] {
+  const parts: string[] = [];
+  let depth = 0;
+  let current = '';
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if (ch === '(') depth += 1;
+    if (ch === ')') depth = Math.max(0, depth - 1);
+    if (depth === 0 && text.startsWith(separator, i)) {
+      parts.push(current);
+      current = '';
+      i += separator.length - 1;
+      continue;
+    }
+    current += ch;
+  }
+  parts.push(current);
+  return parts
+    .map((p) => p.trim().replace(/\s+/g, ' ').replace(/[.]+$/, ''))
+    .filter((p) => p.length > 0);
+}
+
+export function splitDefinitionIntoSenses(definition: string): string[] {
+  const clean = (definition ?? '').trim();
+  if (!clean) return [];
+  const bySemicolon = splitTopLevel(clean, ';');
+  if (bySemicolon.length > 1) return bySemicolon;
+  const byComma = splitTopLevel(clean, ', ');
+  if (
+    byComma.length >= 2 &&
+    byComma.length <= 5 &&
+    byComma.every((p) => p.split(' ').length <= 10)
+  ) {
+    return byComma;
+  }
+  return [clean.replace(/[.]+$/, '')];
+}
+
+// ---------------------------------------------------------------------------
 // Mapeamento palavra clicada → Strong por POSIÇÃO (aproximação honesta)
 // ---------------------------------------------------------------------------
 //
