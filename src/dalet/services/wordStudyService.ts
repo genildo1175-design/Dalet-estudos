@@ -119,22 +119,78 @@ export interface VerseTokenStrong {
   lexicalMeaning: string;
 }
 
+/** Token do interlinear na ordem original, para o mapeamento por posição. */
+export interface OrderedInterlinearToken {
+  code: string;
+  partOfSpeech: string;
+  lexicalMeaning: string;
+}
+
+/** Uma promessa que nunca fica pendurada: estoura para o fallback. */
+function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<T>((resolve) => {
+    timer = setTimeout(() => resolve(fallback), ms);
+  });
+  return Promise.race([promise, timeout]).finally(() => {
+    if (timer !== undefined) clearTimeout(timer);
+  });
+}
+
 /**
- * Strong de um versículo: tokens do interlinear + contagem de
- * ocorrências de cada código em toda a Bíblia + até 3 referências de
- * amostra por código. Sem token interlinear, retorna lista vazia.
+ * Amostras (até `limit`) de um código Strong, com teto de 8 s: se a
+ * concordância demorar (ex.: H0853, com 10.978 ocorrências), devolve
+ * lista vazia em vez de travar a tela.
  */
-export async function fetchVerseStrongOccurrences(
+export async function fetchStrongSamples(
+  code: string,
+  limit = 3,
+): Promise<AdvancedSearchResultItem[]> {
+  try {
+    const res = await withTimeout(
+      searchStrongOccurrences(code, 1, limit),
+      8000,
+      null,
+    );
+    return res && res.status === 'ready' ? res.items : [];
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Strong de um versículo — CAMINHO RÁPIDO: tokens do interlinear +
+ * contagem de ocorrências de cada código em toda a Bíblia, SEM as
+ * amostras da concordância. As amostras chegam depois, em segundo
+ * plano (ver enrichOccurrencesWithSamples).
+ *
+ * Motivo: a versão anterior esperava TODAS as buscas de amostra (uma
+ * por Strong) antes de devolver qualquer coisa — a mais lenta (H0853,
+ * ~3,5 s) travava a seção "Palavras deste versículo no original" em
+ * "Consultando o interlinear…" sem timeout e sem botão de tentar de
+ * novo. Sem token interlinear, retorna lista vazia.
+ */
+export async function fetchVerseStrongTokens(
   bookId: string,
   chapter: number,
   verse: number,
-): Promise<{ tokens: VerseTokenStrong[]; occurrences: VerseStrongOccurrence[] }> {
+): Promise<{
+  tokens: VerseTokenStrong[];
+  occurrences: VerseStrongOccurrence[];
+  orderedTokens: OrderedInterlinearToken[];
+}> {
   const provider = createInterlinearProvider();
   const result = await provider.getVerse({ bookId, chapter, verse });
+  const orderedTokens: OrderedInterlinearToken[] = [];
   const byCode = new Map<string, VerseTokenStrong>();
   for (const token of result.tokens) {
     const code = (token.strongCode ?? '').trim().toUpperCase();
     if (!code) continue;
+    orderedTokens.push({
+      code,
+      partOfSpeech: token.partOfSpeech ?? '',
+      lexicalMeaning: token.lexicalMeaning ?? '',
+    });
     if (!byCode.has(code)) {
       byCode.set(code, {
         code,
@@ -145,27 +201,34 @@ export async function fetchVerseStrongOccurrences(
     }
   }
   const tokens = [...byCode.values()];
-  if (tokens.length === 0) return { tokens, occurrences: [] };
+  if (tokens.length === 0) return { tokens, occurrences: [], orderedTokens };
 
   const counts = await fetchStrongOccurrenceCounts(tokens.map((t) => t.code));
-  const samples = await Promise.all(
-    tokens.map(async (token) => {
-      try {
-        const res = await searchStrongOccurrences(token.code, 1, 3);
-        return res.status === 'ready' ? res.items : [];
-      } catch {
-        return [] as AdvancedSearchResultItem[];
-      }
-    }),
-  );
-  const occurrences: VerseStrongOccurrence[] = tokens.map((token, idx) => ({
+  const occurrences: VerseStrongOccurrence[] = tokens.map((token) => ({
     code: token.code,
     originalWord: token.originalWord,
     transliteration: token.transliteration,
     count: counts[token.code] ?? 0,
-    samples: samples[idx] ?? [],
+    samples: [],
   }));
-  return { tokens, occurrences };
+  return { tokens, occurrences, orderedTokens };
+}
+
+/**
+ * Preenche as amostras de cada ocorrência em segundo plano. Cada
+ * código tem seu próprio teto de 8 s; quem estourar fica sem amostras,
+ * sem bloquear os demais nem a tela.
+ */
+export async function enrichOccurrencesWithSamples(
+  occurrences: VerseStrongOccurrence[],
+): Promise<VerseStrongOccurrence[]> {
+  const enriched = await Promise.all(
+    occurrences.map(async (occ) => ({
+      ...occ,
+      samples: await fetchStrongSamples(occ.code, 3),
+    })),
+  );
+  return enriched;
 }
 
 /** Ficha de um verbete Strong (palavra original, transliteração, definição). */
@@ -177,4 +240,219 @@ export async function fetchStrongEntry(
   } catch {
     return null;
   }
+}
+
+// ---------------------------------------------------------------------------
+// Mapeamento palavra clicada → Strong por POSIÇÃO (aproximação honesta)
+// ---------------------------------------------------------------------------
+//
+// O banco NÃO tem alinhamento palavra PT → Strong: portuguese_text é
+// NULL em todos os tokens (Fase 2b) e a RPC exact_word não devolve
+// strong_codes. O que existe é a posição: a n-ésima palavra de
+// conteúdo do versículo em português corresponde, na maioria dos
+// versículos, ao n-ésimo token de conteúdo do interlinear. Isso é uma
+// APROXIMAÇÃO, não um alinhamento revisado — por isso ela só é usada
+// quando passa nas duas travas abaixo; se falhar qualquer uma, devolve
+// null e o painel cai para o comportamento atual (primeiro Strong).
+//
+// Trava 1 — contagens iguais: nº de palavras de conteúdo em PT tem que
+// ser igual ao nº de tokens de conteúdo (com Strong, sem marcadores
+// como H0853 'ēt e sem classes puramente funcionais: artigo,
+// conjunção, preposição, partícula). Rm 8:28, por exemplo, falha aqui
+// ("todas as coisas" = 2 palavras para 1 token panta), então não mapeia.
+// Trava 2 — glossário: o significado lexical em inglês do token
+// mapeado tem que conter a tradução em inglês da palavra clicada
+// (dicionário curto abaixo). Jo 1:1, por exemplo, tem as contagens
+// iguais, mas o 2º "Deus" cairia em logos — o glossário rejeita, porque
+// "god" não está no gloss de logos.
+//
+// Validado ao vivo contra o Supabase (11 dez 2026):
+// - Gn 1:1 "Deus" → H0430 ✓ · "princípio" → H7225 ✓ · "criou" → H1254 ✓
+//   · "céus" → H8064 ✓ · "terra" → H0776 ✓
+// - Jo 1:1 "Deus" (1ª) → G2316 ✓ · "Verbo" (1º) → G3056 ✓ ·
+//   "princípio" → G0746 ✓ · 2º "Deus" e 3º "Verbo" rejeitados (ordem
+//   grega invertida: "theos ēn ho logos") → caem para o 1º Strong.
+// - Rm 8:28 "Deus" → null (contagens 10 ≠ 9) → cai para o 1º Strong.
+
+function normalizePtWord(raw: string): string {
+  return raw
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/^[^a-z]+|[^a-z]+$/g, '');
+}
+
+/** Palavras que não correspondem a um token de conteúdo (artigos,
+ *  preposições, conjunções, pronomes, advérbios de ligação). Formas
+ *  conjugadas de ser/estar (era, estava, são) NÃO estão aqui: são
+ *  verbos e correspondem a tokens (G1510 ēn, "são" = ousin). */
+const PORTUGUESE_FUNCTION_WORDS = new Set([
+  'o', 'a', 'os', 'as', 'um', 'uma', 'uns', 'umas',
+  'de', 'do', 'da', 'dos', 'das', 'em', 'no', 'na', 'nos', 'nas',
+  'por', 'pelo', 'pela', 'pelos', 'pelas', 'para', 'com', 'sem',
+  'sob', 'sobre', 'entre', 'ate', 'ao', 'aos', 'as', 'a',
+  'e', 'ou', 'mas', 'que', 'se', 'como', 'quando', 'onde', 'entao',
+  'pois', 'logo', 'ja', 'nao', 'sim',
+  'me', 'te', 'lhe', 'vos', 'lhes',
+  'meu', 'minha', 'meus', 'minhas', 'seu', 'sua', 'seus', 'suas',
+  'nosso', 'nossa', 'nossos', 'nossas', 'vosso', 'vossa',
+  'este', 'esta', 'isto', 'esse', 'essa', 'isso',
+  'aquele', 'aquela', 'aqueles', 'aquelas',
+  'daquele', 'daquela', 'daqueles', 'daquelas',
+  'deste', 'desta', 'desse', 'dessa',
+  'quem', 'qual', 'quais', 'cada', 'todo', 'toda', 'todos', 'todas',
+  'muito', 'muita', 'muitos', 'muitas', 'mais', 'menos',
+  'apenas', 'so', 'tambem', 'porem', 'contudo', 'entretanto',
+  'portanto', 'assim', 'agora', 'hoje', 'ontem', 'amanha',
+  'aqui', 'ali', 'la', 'antes', 'depois', 'durante', 'contra',
+  'desde', 'perante', 'apos', 'atraves', 'segundo', 'nem', 'ora',
+  'quer', 'seja', 'pela', 'pelo',
+]);
+
+export function isPortugueseFunctionWord(cleanWord: string): boolean {
+  return PORTUGUESE_FUNCTION_WORDS.has(normalizePtWord(cleanWord));
+}
+
+/** Palavra em PT → palavras-chave em inglês do glossário curto de
+ *  Strong (lexical_meaning). Só as mais frequentes na Bíblia; palavra
+ *  fora daqui não é mapeada — cai para o 1º Strong. */
+const PT_TO_EN_GLOSS: Record<string, string[]> = {
+  deus: ['god'],
+  senhor: ['lord'],
+  jesus: ['jesus'],
+  cristo: ['christ', 'anointed'],
+  espirito: ['spirit'],
+  ceu: ['heaven'],
+  ceus: ['heaven'],
+  terra: ['earth', 'land'],
+  principio: ['beginning'],
+  verbo: ['word'],
+  palavra: ['word'],
+  criar: ['create'],
+  criou: ['create'],
+  filho: ['son'],
+  pai: ['father'],
+  mae: ['mother'],
+  homem: ['man'],
+  mulher: ['woman'],
+  rei: ['king'],
+  reino: ['kingdom'],
+  fe: ['faith'],
+  amor: ['love'],
+  amam: ['love'],
+  amar: ['love'],
+  paz: ['peace'],
+  vida: ['life'],
+  morte: ['death'],
+  dia: ['day'],
+  noite: ['night'],
+  agua: ['water'],
+  pao: ['bread'],
+  luz: ['light'],
+  trevas: ['darkness'],
+  pecado: ['sin'],
+  justica: ['righteousness'],
+  graca: ['grace'],
+  igreja: ['church'],
+  templo: ['temple'],
+  altar: ['altar'],
+  sacrificio: ['sacrifice'],
+  sangue: ['blood'],
+  coracao: ['heart'],
+  alma: ['soul'],
+  anjo: ['angel'],
+  demonio: ['devil', 'demon'],
+  profeta: ['prophet'],
+  sacerdote: ['priest'],
+  povo: ['people'],
+  casa: ['house'],
+  era: ['was', 'am', 'is'],
+  estava: ['was'],
+  sao: ['are'],
+  foi: ['was'],
+  sabemos: ['know'],
+  todas: ['all'],
+  todo: ['all'],
+  bem: ['good'],
+  chamados: ['called', 'call'],
+  proposito: ['purpose', 'proposal'],
+};
+
+export interface VerseWordPart {
+  text: string;
+  isSpace: boolean;
+  /** Palavra limpa (sem pontuação), vazia para espaços/pontuação pura. */
+  clean: string;
+  /** Índice entre as palavras de conteúdo (0-based); null se não for. */
+  contentIndex: number | null;
+}
+
+function cleanVerseWord(raw: string): string {
+  return raw.replace(/^[^A-Za-zÀ-ÖØ-öø-ÿ]+|[^A-Za-zÀ-ÖØ-öø-ÿ]+$/g, '').trim();
+}
+
+/**
+ * Divide o texto do versículo em partes clicáveis, marcando o índice
+ * de cada palavra de conteúdo. Mesma divisão que o Leitor já usava
+ * (espaços fora dos botões, para não quebrar a seleção de texto).
+ */
+export function splitVerseWords(verseText: string): VerseWordPart[] {
+  let contentCounter = -1;
+  return verseText.split(/(\s+)/).map((part) => {
+    if (/^\s+$/.test(part)) {
+      return { text: part, isSpace: true, clean: '', contentIndex: null };
+    }
+    const clean = cleanVerseWord(part);
+    if (!clean || isPortugueseFunctionWord(clean)) {
+      return { text: part, isSpace: false, clean, contentIndex: null };
+    }
+    contentCounter += 1;
+    return { text: part, isSpace: false, clean, contentIndex: contentCounter };
+  });
+}
+
+const CONTENT_POS = new Set([
+  'substantivo', 'verbo', 'adjetivo', 'adverbio', 'numeral', 'pronome',
+  'interjeicao', 'participio', 'gerundio', 'infinitivo',
+]);
+
+function isContentToken(token: OrderedInterlinearToken): boolean {
+  if (!token.code || token.code === 'H0853') return false;
+  const parts = token.partOfSpeech
+    .split('+')
+    .map((p) => normalizePtWord(p.trim()));
+  return parts.some((p) => CONTENT_POS.has(p));
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * Mapeia a palavra clicada ao Strong do token correspondente por
+ * posição (ver o bloco de comentário acima). Devolve o código ou null
+ * quando o mapeamento é ambíguo — nunca inventa correspondência.
+ */
+export function mapClickedWordToStrong(args: {
+  verseText: string;
+  wordContentIndex: number | null;
+  clickedWord: string;
+  tokens: OrderedInterlinearToken[];
+}): string | null {
+  const { verseText, wordContentIndex, clickedWord, tokens } = args;
+  if (wordContentIndex === null || wordContentIndex < 0) return null;
+  const contentWords = splitVerseWords(verseText).filter(
+    (p) => p.contentIndex !== null,
+  );
+  const contentTokens = tokens.filter(isContentToken);
+  if (contentWords.length !== contentTokens.length) return null;
+  const mapped = contentTokens[wordContentIndex];
+  if (!mapped) return null;
+  const keywords = PT_TO_EN_GLOSS[normalizePtWord(clickedWord)];
+  if (!keywords || keywords.length === 0) return null;
+  const gloss = (mapped.lexicalMeaning ?? '').toLowerCase();
+  const ok = keywords.some((kw) =>
+    new RegExp(`\\b${escapeRegExp(kw.toLowerCase())}\\b`, 'i').test(gloss),
+  );
+  return ok ? mapped.code.toUpperCase() : null;
 }

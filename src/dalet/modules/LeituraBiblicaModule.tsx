@@ -9,7 +9,9 @@ import {
   type WordStudyContext,
 } from '../components/WordStudySheet';
 import {
-  fetchVerseStrongOccurrences,
+  enrichOccurrencesWithSamples,
+  fetchVerseStrongTokens,
+  splitVerseWords,
   type VerseStrongOccurrence,
 } from '../services/wordStudyService';
 import {
@@ -430,6 +432,10 @@ export default function LeituraBiblicaModule({
   // do versículo em toda a Bíblia (contagem de strong_entries + amostras
   // da concordância). É o "assunto do versículo" pedido por Genildo:
   // cada palavra com Strong do versículo, com seu total na Bíblia.
+  //
+  // Em duas etapas, como no WordStudySheet: primeiro tokens + contagens
+  // (rápido) e depois as amostras em segundo plano — a seção não fica
+  // presa esperando a amostra mais lenta (H0853, ~3,5 s) sem timeout.
   useEffect(() => {
     if (!studyPanelOpen || !selectedVerse) {
       setVerseOccurrences(undefined);
@@ -437,15 +443,19 @@ export default function LeituraBiblicaModule({
     }
     let active = true;
     setVerseOccurrencesLoading(true);
-    fetchVerseStrongOccurrences(currentBook.id, currentChapter, selectedVerse.number)
+    fetchVerseStrongTokens(currentBook.id, currentChapter, selectedVerse.number)
       .then(({ occurrences }) => {
-        if (active) setVerseOccurrences(occurrences);
+        if (!active) return;
+        setVerseOccurrences(occurrences);
+        setVerseOccurrencesLoading(false);
+        enrichOccurrencesWithSamples(occurrences).then((enriched) => {
+          if (active) setVerseOccurrences(enriched);
+        });
       })
       .catch(() => {
-        if (active) setVerseOccurrences([]);
-      })
-      .finally(() => {
-        if (active) setVerseOccurrencesLoading(false);
+        if (!active) return;
+        setVerseOccurrences([]);
+        setVerseOccurrencesLoading(false);
       });
     return () => {
       active = false;
@@ -475,12 +485,16 @@ export default function LeituraBiblicaModule({
    * Clicar numa PALAVRA do versículo: abre o bottom sheet de estudo da
    * palavra (ocorrências na Bíblia, Strong no original, estudos
    * relacionados). Seleção de texto (toque longo) não abre o sheet.
+   * wordContentIndex é o índice da palavra entre as palavras de
+   * conteúdo do versículo — o sheet usa ele para sugerir o Strong
+   * correspondente por posição (ver mapClickedWordToStrong).
    */
   const openWordStudy = (
     rawWord: string,
     verseNumber: number,
     verseText: string,
     initialStrongCode?: string,
+    wordContentIndex?: number | null,
   ) => {
     const selection = window.getSelection();
     if (selection && !selection.isCollapsed) return;
@@ -494,6 +508,7 @@ export default function LeituraBiblicaModule({
       verseText,
       translationLabel: currentEdition.shortLabel,
       initialStrongCode: initialStrongCode ?? null,
+      wordContentIndex: wordContentIndex ?? null,
     });
   };
 
@@ -1263,26 +1278,31 @@ export default function LeituraBiblicaModule({
                           dos botões para não quebrar a seleção de texto.
                         */}
                         <span className="select-text">
-                          {verse.text.split(/(\s+)/).map((part, idx) => {
-                            if (/^\s+$/.test(part)) return <span key={idx}>{part}</span>;
-                            const clean = part.replace(
-                              /^[^A-Za-zÀ-ÖØ-öø-ÿ]+|[^A-Za-zÀ-ÖØ-öø-ÿ]+$/g,
-                              '',
-                            );
-                            if (!clean) return <span key={idx}>{part}</span>;
+                          {splitVerseWords(verse.text).map((part, idx) => {
+                            if (part.isSpace) return <span key={idx}>{part.text}</span>;
+                            if (!part.clean) return <span key={idx}>{part.text}</span>;
                             return (
                               <button
                                 key={idx}
                                 type="button"
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  openWordStudy(clean, verse.number, verse.text);
+                                  // contentIndex marca a posição da palavra
+                                  // entre as palavras de conteúdo — o sheet
+                                  // sugere o Strong correspondente por posição.
+                                  openWordStudy(
+                                    part.clean,
+                                    verse.number,
+                                    verse.text,
+                                    undefined,
+                                    part.contentIndex,
+                                  );
                                 }}
-                                aria-label={`Estudar a palavra ${clean}`}
-                                title={`Estudar “${clean}” — ocorrências em toda a Bíblia`}
+                                aria-label={`Estudar a palavra ${part.clean}`}
+                                title={`Estudar “${part.clean}” — ocorrências em toda a Bíblia`}
                                 className="cursor-pointer rounded-sm hover:bg-[var(--dalet-gold-100)] hover:text-[var(--dalet-olive-950)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
                               >
-                                {part}
+                                {part.text}
                               </button>
                             );
                           })}

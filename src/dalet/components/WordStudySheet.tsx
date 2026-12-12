@@ -1,9 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
+  enrichOccurrencesWithSamples,
   fetchStrongEntry,
-  fetchVerseStrongOccurrences,
+  fetchVerseStrongTokens,
+  mapClickedWordToStrong,
   searchStrongOccurrences,
   searchWordOccurrences,
+  type OrderedInterlinearToken,
   type VerseStrongOccurrence,
   type VerseTokenStrong,
 } from '../services/wordStudyService';
@@ -23,6 +26,13 @@ export interface WordStudyContext {
   verse: number;
   verseText: string;
   translationLabel: string;
+  /**
+   * Índice da palavra clicada entre as palavras de conteúdo do
+   * versículo (0-based; null quando não é palavra de conteúdo). Usado
+   * para sugerir o Strong correspondente por posição — aproximação,
+   * não alinhamento revisado (ver mapClickedWordToStrong).
+   */
+  wordContentIndex?: number | null;
 }
 
 interface WordStudySheetProps {
@@ -72,7 +82,12 @@ export function WordStudySheet({
 
   const [verseTokens, setVerseTokens] = useState<VerseTokenStrong[]>([]);
   const [verseOccurrences, setVerseOccurrences] = useState<VerseStrongOccurrence[]>([]);
+  const [orderedTokens, setOrderedTokens] = useState<OrderedInterlinearToken[]>([]);
   const [verseTokensLoading, setVerseTokensLoading] = useState(false);
+  const [verseTokensError, setVerseTokensError] = useState<string | null>(null);
+  const [verseTokensReload, setVerseTokensReload] = useState(0);
+  /** Strong sugerido pela posição da palavra clicada (ou null). */
+  const [suggestedStrongCode, setSuggestedStrongCode] = useState<string | null>(null);
 
   // Trocar de palavra/versículo reseta tudo.
   useEffect(() => {
@@ -94,6 +109,10 @@ export function WordStudySheet({
     setStrongPage(1);
     setVerseTokens([]);
     setVerseOccurrences([]);
+    setOrderedTokens([]);
+    setVerseTokensLoading(false);
+    setVerseTokensError(null);
+    setSuggestedStrongCode(null);
   }, [word, context.bookId, context.chapter, context.verse, initialStrongCode]);
 
   // Ocorrências da palavra em toda a Bíblia (exact_word).
@@ -135,27 +154,76 @@ export function WordStudySheet({
 
   // Tokens Strong do versículo (para a faixa "no original" e para o
   // painel de ocorrências do versículo).
+  //
+  // Carregamento em duas etapas, para a seção nunca ficar presa em
+  // "Consultando o interlinear…": primeiro os tokens + contagens
+  // (consulta rápida ao interlinear e a strong_entries) e SÓ DEPOIS as
+  // amostras da concordância, em segundo plano — cada uma com teto de
+  // 8 s. Antes, uma única Promise.all esperava a amostra mais lenta
+  // (H0853, ~3,5 s) sem timeout e sem botão de tentar de novo.
   useEffect(() => {
     let active = true;
     setVerseTokensLoading(true);
-    fetchVerseStrongOccurrences(context.bookId, context.chapter, context.verse)
-      .then(({ tokens, occurrences }) => {
+    setVerseTokensError(null);
+    fetchVerseStrongTokens(context.bookId, context.chapter, context.verse)
+      .then(({ tokens, occurrences, orderedTokens: ordered }) => {
         if (!active) return;
         setVerseTokens(tokens);
         setVerseOccurrences(occurrences);
+        setOrderedTokens(ordered);
+        setVerseTokensLoading(false);
+        // Amostras em segundo plano: não travam a seção.
+        enrichOccurrencesWithSamples(occurrences).then((enriched) => {
+          if (active) setVerseOccurrences(enriched);
+        });
       })
       .catch(() => {
         if (!active) return;
         setVerseTokens([]);
         setVerseOccurrences([]);
-      })
-      .finally(() => {
-        if (active) setVerseTokensLoading(false);
+        setOrderedTokens([]);
+        setVerseTokensError(
+          'Não foi possível consultar o interlinear para este versículo. Verifique a conexão e tente de novo.',
+        );
+        setVerseTokensLoading(false);
       });
     return () => {
       active = false;
     };
-  }, [context.bookId, context.chapter, context.verse]);
+  }, [context.bookId, context.chapter, context.verse, verseTokensReload]);
+
+  // Strong sugerido pela posição da palavra clicada. Só quando o
+  // painel NÃO foi aberto com um Strong explícito (ex.: pelo painel
+  // de estudo do versículo) e quando o mapeamento por posição passa
+  // nas travas — senão, null e o comportamento atual (1º Strong).
+  useEffect(() => {
+    if (initialStrongCode) {
+      setSuggestedStrongCode(null);
+      return;
+    }
+    if (context.wordContentIndex === null || context.wordContentIndex === undefined) {
+      setSuggestedStrongCode(null);
+      return;
+    }
+    if (orderedTokens.length === 0) {
+      setSuggestedStrongCode(null);
+      return;
+    }
+    setSuggestedStrongCode(
+      mapClickedWordToStrong({
+        verseText: context.verseText,
+        wordContentIndex: context.wordContentIndex,
+        clickedWord: word,
+        tokens: orderedTokens,
+      }),
+    );
+  }, [
+    orderedTokens,
+    context.wordContentIndex,
+    context.verseText,
+    word,
+    initialStrongCode,
+  ]);
 
   // Ocorrências do Strong selecionado.
   useEffect(() => {
@@ -287,7 +355,12 @@ export function WordStudySheet({
         <button
           type="button"
           onClick={() => {
-            if (verseTokens.length > 0) openStrong(verseTokens[0].code);
+            // Abre já no Strong da palavra clicada quando o mapeamento
+            // por posição passou nas travas; senão, no 1º Strong.
+            const code =
+              suggestedStrongCode ??
+              (verseTokens.length > 0 ? verseTokens[0].code : null);
+            if (code) openStrong(code);
           }}
           aria-pressed={mode === 'strong'}
           disabled={verseTokens.length === 0 && !verseTokensLoading}
@@ -305,10 +378,12 @@ export function WordStudySheet({
         <>
           {/*
             Palavras deste versículo no original: a tradução por palavra
-            em português ainda não existe (Fase 2b), então o app NÃO
-            adivinha qual Strong corresponde à palavra clicada — mostra
-            os tokens reais do versículo e o usuário toca no Strong que
-            quer estudar. Cada token já traz sua contagem na Bíblia.
+            em português ainda não existe (Fase 2b). A aba "No original"
+            abre no Strong sugerido pela posição da palavra clicada
+            quando o mapeamento passa nas travas (ver
+            mapClickedWordToStrong); quando não passa, abre no 1º Strong
+            e o usuário toca no Strong que quer estudar. Cada token já
+            traz sua contagem na Bíblia.
           */}
           <section className="space-y-2">
             <h4 className="text-xs font-medium text-[var(--dalet-olive-950)]">
@@ -318,6 +393,19 @@ export function WordStudySheet({
               <p className="text-xs text-[var(--dalet-ink-muted)]">
                 Consultando o interlinear…
               </p>
+            ) : verseTokensError ? (
+              <div className="space-y-2">
+                <p className="text-xs leading-relaxed text-[#844332]">
+                  {verseTokensError}
+                </p>
+                <DaletButton
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => setVerseTokensReload((n) => n + 1)}
+                >
+                  Tentar de novo
+                </DaletButton>
+              </div>
             ) : verseOccurrences.length === 0 ? (
               <p className="text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
                 Este versículo não tem palavras com número Strong no
@@ -444,6 +532,14 @@ export function WordStudySheet({
             <h4 className="text-xs font-medium text-[var(--dalet-olive-950)]">
               Ficha Strong {strongCode}
             </h4>
+            {suggestedStrongCode !== null && strongCode === suggestedStrongCode && (
+              <p className="text-[11px] leading-relaxed text-[var(--dalet-ink-subtle)]">
+                Strong sugerido pela posição da palavra “{word}” no
+                versículo — aproximação; o alinhamento palavra por palavra
+                ainda não foi revisado (Fase 2b). Toque em “Outros Strong
+                deste versículo” abaixo para trocar.
+              </p>
+            )}
             {strongEntryLoading ? (
               <p className="text-xs text-[var(--dalet-ink-muted)]">Carregando ficha…</p>
             ) : strongEntry ? (
