@@ -2,7 +2,17 @@ import {
   getBiblicalTextService,
   type BibleTranslationId,
 } from '../services/biblicalTextService';
+import {
+  CROSS_REFERENCES_ATTRIBUTION,
+  fetchCrossReferencesForVerse,
+} from '../services/crossReferencesService';
+import {
+  fetchStrongEntryFromSupabase,
+  type StrongLexicalEntry,
+} from '../services/strongLexiconService';
 import { getBookIdLookupCandidates } from '../services/studyContextBridge';
+import { splitDefinitionIntoSenses } from '../services/wordStudyService';
+import { createInterlinearProvider } from '../interlinear/interlinearProvider';
 import type {
   ExegesisBookOption,
   ExegesisDataProvider,
@@ -380,51 +390,31 @@ const SPECIMEN_DOSSIERS: Record<
   },
 };
 
-function buildStructuralTemplateDossier(
-  book: ExegesisBookOption,
-  chapter: number,
-  verse: number,
-  supabaseConnected: boolean,
-): ExegesisPassageDossier {
-  const language = book.testament === 'AT' ? 'hebraico' : 'grego';
-  const reference = `${book.name} ${chapter}:${verse}`;
-  return {
-    bookId: book.id,
-    bookName: book.name,
-    chapter,
-    verse,
-    reference,
-    language,
-    isDemonstrativeSpecimen: false,
-    supabaseConnected,
-    passageText: `Referência selecionada: ${reference} (${book.testament} · ${language === 'hebraico' ? 'Hebraico Bíblico' : 'Grego Koiné'}).`,
-    textNotice: supabaseConnected
-      ? 'Nenhum dossiê exegético pré-carregado foi retornado para este versículo no Supabase. Utilize os campos de pesquisa abaixo para registrar sua investigação.'
-      : 'Sem conexão com a base bíblica/exegética no Supabase, o Laboratório não inventa texto bíblico nem dados históricos para esta passagem. Selecione Gênesis 1:1, João 1:1 ou Efésios 2:8 para ver dossiês demonstrativos completos, ou redija sua pesquisa estruturada nos 7 passos abaixo.',
-    literaryGenre: `A identificar pelo pesquisador conforme o livro de ${book.name} (${book.testament})`,
-    genreGuidelines:
-      'Verifique se a perícope pertence a narrativa, poesia, profecia, literatura sapiencial, evangelho, epístola ou apocalíptica antes de concluir a interpretação.',
-    literaryContext:
-      'Delimite a perícope imediata (versículos anteriores e posteriores), conectivos de transição e posição no argumento do capítulo.',
-    historicalContext:
-      'Registre autoria, datação provável e situação histórica dos destinatários com base em fontes historiográficas verificadas.',
-    culturalContext:
-      'Documente costumes, instituições sociais, geografia ou práticas religiosas relevantes ao texto.',
-    textualObservations:
-      'Anote eventuais variantes textuais ou divisões massoréticas/parágrafos quando disponíveis em aparato crítico.',
-    syntacticOverview:
-      'Utilize os módulos independentes de Morfologia e Análise Sintática para investigar a estrutura da cláusula.',
-    originalWords: [],
-    translationComparisons: [],
-    crossReferences: [],
-    bibliographicSources: [
-      {
-        id: `bib-tpl-${book.id}`,
-        citation: `Espaço reservado para bibliografia exegética sobre ${book.name} ${chapter}:${verse}.`,
-        category: 'Registro do pesquisador',
-      },
-    ],
-  };
+const NO_EDITORIAL_BASE =
+  'Ainda não há base editorial de exegese (gênero, contexto histórico-cultural, comentários) no Dalet para este versículo — nada foi inventado aqui. O que este dossiê traz de real: texto nas traduções do Supabase, palavras no original com Strong e significados em português, morfologia dos tokens e referências cruzadas. Use os campos de pesquisa para registrar sua análise.';
+
+function realBibliographicSources(language: 'hebraico' | 'grego') {
+  return [
+    {
+      id: 'bib-strong-pt',
+      citation:
+        'Strong, J. Léxico hebraico/grego (1890/1894, domínio público), edição Open Scriptures; definições traduzidas para o português por IA — não revisadas (selo PT · IA nas fichas).',
+      category: 'Léxico de referência',
+    },
+    {
+      id: 'bib-interlinear',
+      citation:
+        language === 'hebraico'
+          ? 'MorphHB / Open Scriptures Hebrew Bible — texto WLC (domínio público), lema e morfologia CC BY 4.0 (interlinear do Dalet: 443.061 tokens).'
+          : 'MorphGNT / SBLGNT — texto CC BY 4.0, morfologia CC BY-SA 3.0 (interlinear do Dalet: 443.061 tokens).',
+      category: 'Base morfológica aberta',
+    },
+    {
+      id: 'bib-xref',
+      citation: CROSS_REFERENCES_ATTRIBUTION,
+      category: 'Referências cruzadas',
+    },
+  ];
 }
 
 export function createExegesisProvider(): ExegesisDataProvider {
@@ -441,51 +431,131 @@ export function createExegesisProvider(): ExegesisDataProvider {
     ): Promise<ExegesisPassageDossier> {
       const config = readSupabaseConfig();
       const candidates = getBookIdLookupCandidates(book.id);
-
-      let officialVerseText: string | null = null;
+      const language = book.testament === 'AT' ? 'hebraico' : 'grego';
+      const reference = `${book.name} ${chapter}:${verse}`;
       const activeTranslation: BibleTranslationId = translationId ?? 'ARC';
-      try {
-        const fetched = await getBiblicalTextService().getVerse(
-          book.id,
-          chapter,
-          verse,
-          activeTranslation,
-        );
-        if (fetched?.text) {
-          officialVerseText = fetched.text;
-        }
-      } catch {
-        // Prossegue sem bloquear o dossiê exegético
-      }
+      const otherTranslation: BibleTranslationId =
+        activeTranslation === 'ARC' ? 'CVC' : 'ARC';
+      const textService = getBiblicalTextService();
 
-      if (config) {
-        try {
-          const res = await fetch(
-            `${config.url}/rest/v1/rpc/dalet_exegesis_dossier`,
-            {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                apikey: config.anonKey,
-                Authorization: `Bearer ${config.anonKey}`,
-              },
-              body: JSON.stringify({
-                p_book_id: book.id,
-                p_chapter: chapter,
-                p_verse: verse,
-              }),
-            },
-          );
-          if (res.ok) {
-            const data = (await res.json()) as ExegesisPassageDossier | null;
-            if (data && data.reference) {
-              return { ...data, supabaseConnected: true };
-            }
-          }
-        } catch {
-          // Segue para amostra documentada ou modelo estrutural
+      // Bases reais em paralelo; cada uma falha sozinha sem derrubar o
+      // dossiê (estado honesto na seção correspondente).
+      const [verseActive, verseOther, interlinear, crossRefs] =
+        await Promise.allSettled([
+          textService.getVerse(book.id, chapter, verse, activeTranslation),
+          textService.getVerse(book.id, chapter, verse, otherTranslation),
+          createInterlinearProvider().getVerse({
+            bookId: book.id,
+            chapter,
+            verse,
+          }),
+          fetchCrossReferencesForVerse(book.id, chapter, verse, 12, 0),
+        ]);
+
+      const officialVerseText =
+        verseActive.status === 'fulfilled'
+          ? (verseActive.value?.text ?? null)
+          : null;
+      const otherVerseText =
+        verseOther.status === 'fulfilled'
+          ? (verseOther.value?.text ?? null)
+          : null;
+      const tokens =
+        interlinear.status === 'fulfilled' &&
+        interlinear.value.status === 'ready'
+          ? interlinear.value.tokens
+          : [];
+
+      // Fichas Strong reais (significado em PT, categoria, ocorrências)
+      // dos códigos únicos do versículo.
+      const uniqueCodes = Array.from(
+        new Set(tokens.map((t) => t.strongCode).filter(Boolean)),
+      );
+      const entryResults = await Promise.allSettled(
+        uniqueCodes.map((code) => fetchStrongEntryFromSupabase(code)),
+      );
+      const entriesByCode = new Map<string, StrongLexicalEntry>();
+      entryResults.forEach((result, index) => {
+        if (result.status === 'fulfilled' && result.value) {
+          entriesByCode.set(uniqueCodes[index], result.value);
         }
-      }
+      });
+
+      const originalWords = tokens.map((token) => {
+        const entry = token.strongCode
+          ? entriesByCode.get(token.strongCode)
+          : undefined;
+        const firstSense = entry
+          ? (splitDefinitionIntoSenses(entry.definition)[0] ?? '')
+          : '';
+        const occurrences =
+          entry?.occurrencesCount !== undefined
+            ? ` · ${entry.occurrencesCount.toLocaleString('pt-BR')} ocorrências`
+            : '';
+        return {
+          id: token.id,
+          surfaceForm: token.originalWord,
+          transliteration: token.transliteration,
+          lemma: entry?.scriptText || entry?.originalWord || token.rootWord || token.originalWord,
+          strongCode: token.strongCode,
+          partOfSpeech:
+            entry?.partOfSpeech && entry.partOfSpeech !== 'Não classificado'
+              ? entry.partOfSpeech
+              : token.partOfSpeech,
+          morphologySummary: token.morphology,
+          gloss: firstSense
+            ? `${firstSense}${occurrences}`
+            : token.lexicalMeaning
+              ? `${token.lexicalMeaning} (significado lexical em inglês da base interlinear)`
+              : 'sem significado mapeado nesta base',
+        };
+      });
+
+      const realCrossReferences =
+        crossRefs.status === 'fulfilled'
+          ? crossRefs.value.items.map((item) => ({
+              id: `xref-${item.bookId}-${item.chapter}-${item.verseStart}-${item.verseEnd}`,
+              bookId: item.bookId,
+              bookName: item.bookName,
+              chapter: item.chapter,
+              verse: item.verseStart,
+              relationType: `${item.reference} · ${item.votes.toLocaleString('pt-BR')} votos`,
+              note: item.text || 'Referência cruzada da base OpenBible.info.',
+            }))
+          : [];
+      const crossReferencesTotal =
+        crossRefs.status === 'fulfilled' ? crossRefs.value.totalCount : 0;
+
+      const translationComparisons = [
+        officialVerseText
+          ? {
+              id: `tr-${activeTranslation.toLowerCase()}`,
+              approachLabel: `Tradução ${activeTranslation} (Supabase)`,
+              rendering: `"${officialVerseText}"`,
+              note: 'Texto real carregado da base do Dalet.',
+            }
+          : null,
+        otherVerseText
+          ? {
+              id: `tr-${otherTranslation.toLowerCase()}`,
+              approachLabel: `Tradução ${otherTranslation} (Supabase)`,
+              rendering: `"${otherVerseText}"`,
+              note: 'Texto real carregado da base do Dalet, para comparar as escolhas de tradução.',
+            }
+          : null,
+      ].filter(
+        (item): item is NonNullable<typeof item> => item !== null,
+      );
+
+      const syntacticOverview =
+        tokens.length > 0
+          ? `Sequência real dos ${tokens.length} tokens do interlinear, na ordem do original: ${tokens
+              .map(
+                (t) =>
+                  `${t.originalWord}${t.strongCode ? ` (${t.strongCode})` : ''} — ${t.partOfSpeech}${t.morphology ? `, ${t.morphology}` : ''}`,
+              )
+              .join('; ')}. Ainda não há análise sintática em árvore (treebank) no Dalet — esta é a morfologia token a token da base, sem estrutura inventada.`
+          : 'Sem tokens interlineares para este versículo nesta base — nenhuma estrutura sintática foi inventada.';
 
       const specimen = candidates
         .map((cand) => SPECIMEN_DOSSIERS[`${cand}:${chapter}:${verse}`])
@@ -493,38 +563,77 @@ export function createExegesisProvider(): ExegesisDataProvider {
           Boolean(entry),
         );
 
+      const realDataNotice = [
+        officialVerseText
+          ? `texto ${activeTranslation} do Supabase`
+          : 'texto não carregado',
+        tokens.length > 0
+          ? `${tokens.length} palavras no original com Strong e significado em português`
+          : 'sem tokens interlineares',
+        realCrossReferences.length > 0
+          ? `${crossReferencesTotal.toLocaleString('pt-BR')} referências cruzadas reais (mostrando ${realCrossReferences.length})`
+          : 'sem referências cruzadas carregadas',
+      ].join(' · ');
+
       if (specimen) {
+        // Amostra editorial escrita à mão (gênero/contextos) + dados
+        // reais por cima: texto, palavras, traduções e referências
+        // cruzadas vêm das bases, não do texto fixo.
         return {
           ...specimen,
           bookId: book.id,
           bookName: book.name,
-          reference: `${book.name} ${chapter}:${verse}`,
+          reference,
           passageText: officialVerseText
             ? `[${activeTranslation}] ${officialVerseText}`
             : specimen.passageText,
-          textNotice: officialVerseText
-            ? `Texto bíblico oficial (${activeTranslation}) carregado do Supabase; aparato e análise estrutural em caráter demonstrativo.`
-            : specimen.textNotice,
+          textNotice: `Dados reais: ${realDataNotice}. Gênero e contextos abaixo são uma amostra editorial guiada deste versículo, não uma base completa de comentários.`,
+          originalWords:
+            originalWords.length > 0 ? originalWords : specimen.originalWords,
+          translationComparisons:
+            translationComparisons.length > 0
+              ? translationComparisons
+              : specimen.translationComparisons,
+          crossReferences:
+            realCrossReferences.length > 0
+              ? realCrossReferences
+              : specimen.crossReferences,
+          syntacticOverview:
+            tokens.length > 0 ? syntacticOverview : specimen.syntacticOverview,
+          bibliographicSources: realBibliographicSources(language),
           supabaseConnected: Boolean(config),
         };
       }
 
-      const template = buildStructuralTemplateDossier(
-        book,
+      return {
+        bookId: book.id,
+        bookName: book.name,
         chapter,
         verse,
-        Boolean(config),
-      );
-
-      if (officialVerseText) {
-        return {
-          ...template,
-          passageText: `[${activeTranslation}] ${officialVerseText}`,
-          textNotice: `Texto bíblico oficial (${activeTranslation}) carregado do Supabase para ${book.name} ${chapter}:${verse}. Utilize os 7 passos abaixo para registrar sua análise exegética.`,
-        };
-      }
-
-      return template;
+        reference,
+        language,
+        isDemonstrativeSpecimen: false,
+        supabaseConnected: Boolean(config),
+        passageText: officialVerseText
+          ? `[${activeTranslation}] ${officialVerseText}`
+          : `Referência selecionada: ${reference}. O texto não foi carregado do Supabase neste momento.`,
+        textNotice: `Dados reais: ${realDataNotice}.`,
+        literaryGenre: NO_EDITORIAL_BASE,
+        genreGuidelines:
+          'Verifique se a perícope pertence a narrativa, poesia, profecia, literatura sapiencial, evangelho, epístola ou apocalíptica antes de concluir a interpretação — registre sua identificação nos campos de pesquisa.',
+        literaryContext: NO_EDITORIAL_BASE,
+        historicalContext: NO_EDITORIAL_BASE,
+        culturalContext: NO_EDITORIAL_BASE,
+        textualObservations:
+          language === 'hebraico'
+            ? 'Texto do interlinear: WLC (MorphHB). Ainda não há aparato crítico de variantes no Dalet — nenhuma variante foi inventada aqui.'
+            : 'Texto do interlinear: SBLGNT (MorphGNT). Ainda não há aparato crítico de variantes no Dalet — nenhuma variante foi inventada aqui.',
+        syntacticOverview,
+        originalWords,
+        translationComparisons,
+        crossReferences: realCrossReferences,
+        bibliographicSources: realBibliographicSources(language),
+      };
     },
 
     async requestGeminiAssist({
@@ -560,7 +669,9 @@ export function createExegesisProvider(): ExegesisDataProvider {
         .filter(Boolean)
         .join('\n');
 
-      const res = await fetch('/api/exegesis/gemini-assist', {
+      let res: Response;
+      try {
+        res = await fetch('/api/exegesis/gemini-assist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -573,17 +684,23 @@ export function createExegesisProvider(): ExegesisDataProvider {
           researcherNotesSummary: researcherParts,
           researcherFocus: focus.trim(),
         }),
-      });
+        });
+      } catch {
+        throw new Error(
+          'A assistência de IA ainda não está ligada neste ambiente: falta o servidor do Dalet rodando com a chave de IA configurada só nele (nunca no app). O estudo com dados reais acima funciona sem IA.',
+        );
+      }
 
-      const data = (await res.json()) as
+      const data = (await res.json().catch(() => null)) as
         | ExegesisGeminiAssistResult
-        | { error?: string };
+        | { error?: string }
+        | null;
 
-      if (!res.ok) {
+      if (!res.ok || !data) {
         const message =
-          'error' in data && data.error
-            ? data.error
-            : `Erro HTTP ${res.status} ao consultar assistência Gemini.`;
+          data && 'error' in data && data.error
+            ? `${data.error} A chave de IA fica só no servidor do Dalet, nunca no app — o estudo com dados reais acima funciona sem IA.`
+            : 'A assistência de IA ainda não está ligada neste ambiente: falta o servidor do Dalet rodando com a chave de IA configurada só nele (nunca no app). O estudo com dados reais acima funciona sem IA.';
         throw new Error(message);
       }
 

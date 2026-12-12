@@ -494,10 +494,10 @@ export function ExegesisLabView({
           </div>
         </form>
 
-        {/* Dossiês demonstrativos completos */}
+        {/* Exemplos guiados com análise editorial */}
         <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--dalet-border)] pt-3.5 text-xs">
           <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--dalet-text-subtle)]">
-            Dossiês demonstrativos:
+            Exemplos guiados (com análise editorial):
           </span>
           {(
             [
@@ -709,6 +709,12 @@ export function ExegesisLabView({
                 {dossier.syntacticOverview}
               </p>
 
+              {dossier.originalWords.length === 0 && (
+                <p className="border-t border-[var(--dalet-border)] pt-3 text-xs leading-relaxed text-[var(--dalet-text-muted)]">
+                  Este versículo não tem tokens no interlinear do Dalet —
+                  nenhuma palavra foi inventada aqui.
+                </p>
+              )}
               {dossier.originalWords.length > 0 && (
                 <ul className="divide-y divide-[var(--dalet-border)] border-t border-[var(--dalet-border)]">
                   {dossier.originalWords.map((word) => (
@@ -740,6 +746,7 @@ export function ExegesisLabView({
                         </p>
                       </div>
 
+                      {word.strongCode ? (
                       <div className="flex flex-wrap gap-1.5 shrink-0">
                         <button
                           type="button"
@@ -782,6 +789,7 @@ export function ExegesisLabView({
                           <span>Morfologia</span>
                         </button>
                       </div>
+                      ) : null}
                     </li>
                   ))}
                 </ul>
@@ -831,6 +839,12 @@ export function ExegesisLabView({
                 </h3>
               </div>
 
+              {dossier.crossReferences.length === 0 && (
+                <p className="text-xs leading-relaxed text-[var(--dalet-text-muted)]">
+                  Nenhuma referência cruzada carregada para este versículo
+                  na base (OpenBible.info) — nenhuma conexão foi inventada.
+                </p>
+              )}
               {dossier.crossReferences.length > 0 && (
                 <ul className="divide-y divide-[var(--dalet-border)]">
                   {dossier.crossReferences.map((cr) => (
