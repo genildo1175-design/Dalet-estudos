@@ -239,11 +239,20 @@ export function WordStudySheet({
   // abre direto na ficha dele (modelo do Strong) — não é preciso tocar
   // na aba "No original". Só dispara quando o sugerido muda; se o
   // usuário voltar para a aba da palavra, não reabre sozinho.
+  //
+  // CORRIGIDO (ficha sumia na 1ª abertura): este efeito zerava
+  // strongEntry TODA vez que o sugerido chegava — inclusive quando o
+  // usuário já tinha aberto a aba "No original" manualmente e a ficha
+  // já estava carregada (ou carregando). Como mode/strongCode não
+  // mudavam, o efeito de busca NÃO re-disparava e a ficha ficava em
+  // "Ficha não encontrada". Agora, se a ficha desse Strong já está
+  // aberta, só marca como auto-aberta e não zera nada.
   useEffect(() => {
     if (initialStrongCode) return;
     if (!suggestedStrongCode) return;
     if (autoOpenedStrong === suggestedStrongCode) return;
     setAutoOpenedStrong(suggestedStrongCode);
+    if (mode === 'strong' && strongCode === suggestedStrongCode) return;
     setStrongCode(suggestedStrongCode);
     setStrongEntry(null);
     setStrongItems([]);
@@ -252,7 +261,7 @@ export function WordStudySheet({
     setStrongPage(1);
     setMode('strong');
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [suggestedStrongCode, initialStrongCode]);
+  }, [suggestedStrongCode, initialStrongCode, mode, strongCode]);
 
   /** Lê a palavra original com a síntese de voz do aparelho. */
   const speakOriginal = (text: string, area: 'hebraico' | 'grego') => {
@@ -339,7 +348,15 @@ export function WordStudySheet({
   };
 
   const openStrong = (code: string) => {
-    setStrongCode(code.toUpperCase());
+    const normalized = code.toUpperCase();
+    // Mesma corrida do efeito de auto-abertura: tocar duas vezes no
+    // mesmo Strong (aba "No original" ou chip "Neste versículo") zerava
+    // a ficha carregada sem re-disparar a busca — mode e strongCode não
+    // mudam, então o efeito [mode, strongCode] não roda de novo e a
+    // tela ficava em "Ficha não encontrada". Se já está aberto, não
+    // faz nada.
+    if (mode === 'strong' && strongCode === normalized) return;
+    setStrongCode(normalized);
     setStrongEntry(null);
     setStrongItems([]);
     setStrongTotal(0);

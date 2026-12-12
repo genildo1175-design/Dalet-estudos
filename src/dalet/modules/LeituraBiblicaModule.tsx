@@ -908,36 +908,16 @@ export default function LeituraBiblicaModule({
               <DaletIcon name="search" size={16} />
             </button>
 
-            <button
-              type="button"
-              onClick={() => openPanelTab('salvos')}
-              aria-label="Abrir favoritos e salvos"
-              title={`Favoritos (${favoriteList.length})`}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-transparent text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-            >
-              <DaletIcon
-                name="star"
-                size={16}
-                className={
-                  favoriteList.length > 0 ? 'text-[var(--dalet-gold-700)]' : ''
-                }
-              />
-            </button>
-
-            <button
-              type="button"
-              onClick={() =>
-                openPanelTab(selectedVerse ? 'contexto' : 'salvos', {
-                  focusNote: Boolean(selectedVerse),
-                })
-              }
-              aria-label="Abrir anotações"
-              title={`Anotações (${annotationsList.length})`}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-transparent text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-            >
-              <DaletIcon name="notes" size={16} />
-            </button>
-
+            {/*
+              Topo limpo (pedido de Genildo): favoritos, anotações,
+              compartilhar e o painel de estudo são propriedades DO
+              VERSÍCULO e já existem na micro-barra do versículo
+              selecionado e no painel "Estudo do Versículo" — por isso
+              saíram daqui. No topo ficam só navegação do capítulo e
+              controles de leitura (busca no capítulo, Aa, configurações).
+              Quem clica num versículo continua vendo todas as
+              propriedades dele.
+            */}
             <button
               type="button"
               onClick={() => {
@@ -974,61 +954,6 @@ export default function LeituraBiblicaModule({
               <DaletIcon name="sliders" size={16} />
             </button>
 
-            <button
-              type="button"
-              onClick={() => handleShare()}
-              aria-label={
-                copiedKey === 'chapter'
-                  ? 'Referência copiada'
-                  : 'Compartilhar capítulo'
-              }
-              title={
-                copiedKey === 'chapter'
-                  ? 'Referência copiada'
-                  : 'Compartilhar capítulo'
-              }
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-transparent text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-            >
-              <DaletIcon
-                name={copiedKey === 'chapter' ? 'check' : 'share'}
-                size={16}
-                className={
-                  copiedKey === 'chapter' ? 'text-[var(--dalet-gold-700)]' : ''
-                }
-              />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setTypographyOpen(false);
-                setSettingsOpen(false);
-                setBookSelectorOpen(false);
-                setChapterSearchOpen(false);
-                setStudyPanelOpen((prev) => !prev);
-              }}
-              aria-expanded={studyPanelOpen}
-              aria-label={
-                studyPanelOpen
-                  ? 'Ocultar painéis complementares'
-                  : 'Abrir painéis complementares e estudo'
-              }
-              title={
-                studyPanelOpen
-                  ? 'Ocultar ferramentas de estudo'
-                  : 'Painéis complementares e exegese'
-              }
-              className={`inline-flex h-9 w-9 items-center justify-center rounded-md border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
-                studyPanelOpen
-                  ? 'bg-[var(--dalet-gold-100)] border-[var(--dalet-gold-500)] text-[var(--dalet-olive-950)]'
-                  : 'bg-[var(--dalet-ivory)] border-[var(--dalet-border)] text-[var(--dalet-olive-900)] hover:border-[var(--dalet-olive-700)]'
-              }`}
-            >
-              <DaletIcon
-                name={studyPanelOpen ? 'panel-close' : 'panel-open'}
-                size={16}
-              />
-            </button>
           </div>
         </section>
 
