@@ -12,6 +12,8 @@ import {
   loadReaderFavorites, loadReaderHighlights, loadReaderHistory, loadReaderPosition,
 } from '../services/readerPersistenceService';
 import QuizBiblico from '../components/QuizBiblico';
+import DailyWordStory from '../components/DailyWordStory';
+import { dailyWordFor } from '../data/dailyWord';
 import type { DaletModuleId, DaletModuleProps } from '../types/navigation';
 import './inicio-home.css';
 
@@ -69,29 +71,6 @@ const ART = {
   },
 };
 
-/** Referências da Palavra de hoje (texto real buscado no Supabase). */
-const DAILY_VERSES: Array<{ bookId: string; chapter: number; verse: number }> = [
-  { bookId: 'sal', chapter: 119, verse: 105 },
-  { bookId: 'isa', chapter: 40, verse: 31 },
-  { bookId: 'pro', chapter: 3, verse: 5 },
-  { bookId: 'jos', chapter: 1, verse: 9 },
-  { bookId: 'sal', chapter: 23, verse: 1 },
-  { bookId: 'rom', chapter: 8, verse: 28 },
-  { bookId: 'fil', chapter: 4, verse: 13 },
-  { bookId: 'lam', chapter: 3, verse: 23 },
-  { bookId: 'sal', chapter: 46, verse: 1 },
-  { bookId: 'isa', chapter: 41, verse: 10 },
-  { bookId: 'joa', chapter: 1, verse: 1 },
-  { bookId: 'gen', chapter: 1, verse: 1 },
-  { bookId: 'sal', chapter: 19, verse: 1 },
-  { bookId: 'heb', chapter: 11, verse: 1 },
-];
-
-function dayOfYear(date: Date): number {
-  const start = new Date(date.getFullYear(), 0, 0);
-  return Math.floor((date.getTime() - start.getTime()) / 86400000);
-}
-
 function greeting(date: Date): string {
   const h = date.getHours();
   if (h < 6) return 'Boa madrugada';
@@ -139,9 +118,10 @@ export default function InicioModule({
   const [words, setWords] = useState<DiscoverWord[]>([]);
   const [wordsError, setWordsError] = useState(false);
   const [dailyText, setDailyText] = useState<string | null>(null);
+  const [storyOpen, setStoryOpen] = useState(false);
 
   const now = useMemo(() => new Date(), []);
-  const daily = DAILY_VERSES[dayOfYear(now) % DAILY_VERSES.length];
+  const daily = dailyWordFor(now);
   const dailyBook = BIBLICAL_BOOKS.find((b) => b.id === daily.bookId);
   const dailyReference = `${dailyBook?.name ?? ''} ${daily.chapter}:${daily.verse}`;
 
@@ -286,20 +266,20 @@ export default function InicioModule({
           </button>
         </section>
 
-        {/* Palavra de hoje */}
+        {/* Palavra de hoje — cartão que abre o story compartilhável */}
         <section aria-labelledby="palavra-hoje-heading" className="space-y-4">
           <h2 id="palavra-hoje-heading" className={sectionTitle}>Palavra de hoje</h2>
-          <div className="rounded-3xl overflow-hidden relative text-white shadow-md" style={{ background: 'linear-gradient(135deg,#241A3D,#7A2E4D)' }}>
-            <img src={ART.criacao.src} alt="A Criação de Adão, de Michelangelo" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover opacity-45" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
-            <div className="relative p-6 sm:p-8 space-y-3">
-              <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#E4C77B]">Versículo do dia · {dailyReference} · ARC</p>
-              <blockquote className="dalet-home-serif text-[1.7rem] sm:text-4xl font-semibold leading-snug max-w-3xl" style={{ textWrap: 'balance' }}>
-                {dailyText ? `“${dailyText}”` : 'Carregando o versículo de hoje…'}
-              </blockquote>
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <button type="button" onClick={() => openVerse(dailyReference)} className="min-h-[44px] rounded-full bg-white px-5 text-sm font-semibold text-[#241A3D] cursor-pointer">Abrir no Leitor</button>
-                <span className="text-xs text-white/75">{ART.criacao.credit}</span>
-              </div>
+          <div className="rounded-3xl overflow-hidden relative text-white shadow-md" style={{ background: daily.gradient }}>
+            <img src={daily.art.src} alt={daily.art.credit} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover opacity-50" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+            <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg,rgba(10,8,20,0.55),rgba(10,8,20,0.72))' }} />
+            <button type="button" onClick={() => setStoryOpen(true)} aria-label={`Abrir Palavra de hoje: ${daily.phrase} ${dailyReference}`} className="relative block w-full text-left p-6 sm:p-8 cursor-pointer">
+              <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#E4C77B]">Story do dia · {daily.theme}</p>
+              <p className="dalet-home-serif text-[1.9rem] sm:text-4xl font-bold leading-tight max-w-3xl mt-2" style={{ textWrap: 'balance' }}>{daily.phrase}</p>
+              <p className="text-[15px] text-white/90 mt-2">{dailyReference} · ARC — toque para ver e compartilhar</p>
+            </button>
+            <div className="relative px-6 sm:px-8 pb-6 flex flex-wrap items-center gap-3">
+              <button type="button" onClick={() => openVerse(dailyReference)} className="min-h-[44px] rounded-full bg-white px-5 text-sm font-semibold text-[#241A3D] cursor-pointer">Abrir no Leitor</button>
+              <span className="text-xs text-white/75">{daily.art.credit}</span>
             </div>
           </div>
         </section>
@@ -498,6 +478,15 @@ export default function InicioModule({
           </p>
         </section>
       </div>
+      {storyOpen && (
+        <DailyWordStory
+          entry={daily}
+          reference={dailyReference}
+          verseText={dailyText}
+          onClose={() => setStoryOpen(false)}
+          onOpenReader={() => { setStoryOpen(false); openVerse(dailyReference); }}
+        />
+      )}
     </div>
   );
 }
