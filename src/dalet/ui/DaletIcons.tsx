@@ -13,6 +13,7 @@ import {
   Clock,
   Columns2,
   Compass,
+  Eraser,
   Copy,
   FileText,
   FolderOpen,
@@ -32,6 +33,7 @@ import {
   Menu,
   MessageSquareText,
   Minus,
+  MoreHorizontal,
   Palette,
   PanelRightClose,
   PanelRightOpen,
@@ -47,6 +49,7 @@ import {
   SlidersHorizontal,
   Square,
   Star,
+  Undo2,
   Users,
   Volume2,
   X,
@@ -104,7 +107,10 @@ export type DaletIconName =
   | 'pause'
   | 'stop'
   | 'skip-back'
-  | 'skip-forward';
+  | 'skip-forward'
+  | 'eraser'
+  | 'undo'
+  | 'more';
 
 interface DaletIconProps extends Omit<LucideProps, 'ref'> {
   name: DaletIconName;
@@ -162,6 +168,9 @@ const ICON_COMPONENTS = {
   stop: Square,
   'skip-back': SkipBack,
   'skip-forward': SkipForward,
+  eraser: Eraser,
+  undo: Undo2,
+  more: MoreHorizontal,
 } as const;
 
 /**

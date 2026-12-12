@@ -96,6 +96,7 @@ export interface DaletModuleProps {
   onSelectTool: (tool: DaletToolItem | null) => void;
   onNavigateModule: (moduleId: DaletModuleId) => void;
   onOpenContextPanel: () => void;
+  onOpenMobileMenu?: () => void;
   favoriteInstrumentIds: string[];
   onToggleFavoriteInstrument: (instrumentId: string) => void;
   recentStudies: DaletRecentStudy[];

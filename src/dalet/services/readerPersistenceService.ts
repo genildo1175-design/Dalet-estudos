@@ -639,3 +639,65 @@ export function persistReaderPosition(
   const result = safeSetEnvelope(READER_STORAGE_KEYS.position, next);
   return { next, result };
 }
+
+/**
+ * Destaques por PALAVRA (modo de anotações do Leitor, modelo Strong).
+ * Chave: `bookId:chapter:verse:translationId:wordIndex`, onde wordIndex é
+ * a posição da palavra no texto do versículo naquela tradução (índice da
+ * parte em splitVerseWords). Fica só neste aparelho, sem sincronização —
+ * mesmo envelope versionado dos destaques de versículo.
+ */
+export const READER_WORD_HIGHLIGHTS_KEY = 'dalet_reader_word_highlights_v1';
+
+function sanitizeWordHighlights(
+  raw: unknown,
+): Record<string, VerseHighlightTone> {
+  if (!isPlainObject(raw)) return {};
+  const result: Record<string, VerseHighlightTone> = {};
+  for (const [key, tone] of Object.entries(raw)) {
+    const parts = key.split(':');
+    if (parts.length !== 5) continue;
+    const book = BOOK_BY_ID.get(parts[0].trim());
+    const chapter = Number.parseInt(parts[1], 10);
+    const verse = Number.parseInt(parts[2], 10);
+    const translationId = parts[3].trim();
+    const wordIndex = Number.parseInt(parts[4], 10);
+    if (!book || chapter < 1 || chapter > book.chapters || verse < 1) continue;
+    if (translationId !== 'ARC' && translationId !== 'CVC') continue;
+    if (!Number.isInteger(wordIndex) || wordIndex < 0) continue;
+    if (typeof tone === 'string' && VALID_TONES.has(tone as VerseHighlightTone)) {
+      const typedTone = tone as VerseHighlightTone;
+      if (typedTone !== 'none') {
+        result[`${book.id}:${chapter}:${verse}:${translationId}:${wordIndex}`] =
+          typedTone;
+      }
+    }
+  }
+  return result;
+}
+
+export function loadReaderWordHighlights(): Record<string, VerseHighlightTone> {
+  const raw = safeGetRawItem(READER_WORD_HIGHLIGHTS_KEY);
+  if (!raw.found) return {};
+  return sanitizeWordHighlights(unwrapPayload(raw.parsed));
+}
+
+export function persistWordHighlightChange(
+  wordKey: string,
+  tone: VerseHighlightTone,
+  fallbackCurrent: Record<string, VerseHighlightTone>,
+): { next: Record<string, VerseHighlightTone>; result: PersistenceWriteResult } {
+  const base = readCurrentSliceOrFallback(
+    READER_WORD_HIGHLIGHTS_KEY,
+    sanitizeWordHighlights,
+    sanitizeWordHighlights(fallbackCurrent),
+  );
+  const next = { ...base };
+  if (tone === 'none') {
+    delete next[wordKey];
+  } else {
+    next[wordKey] = tone;
+  }
+  const result = safeSetEnvelope(READER_WORD_HIGHLIGHTS_KEY, next);
+  return { next, result };
+}
