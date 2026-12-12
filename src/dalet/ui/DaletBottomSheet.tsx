@@ -16,8 +16,12 @@ export type DaletBottomSheetSize = 'sm' | 'md' | 'lg' | 'xl';
  * seletor de livros do Leitor: ele tem que ficar POR CIMA de qualquer
  * outro painel aberto (Estudo do Versículo, pesquisa, menu), nunca
  * escondido atrás de outra tela.
+ * 'max' (z-100) é só para o seletor de livros: o estudo da palavra
+ * também usa 'top' (z-80), e os dois disputavam a mesma camada — o
+ * seletor ficava atrás da tela que subiu. Com 'max', o seletor fica
+ * acima de qualquer painel aberto.
  */
-export type DaletBottomSheetLayer = 'sheet' | 'top';
+export type DaletBottomSheetLayer = 'sheet' | 'top' | 'max';
 
 export interface DaletBottomSheetProps {
   isOpen: boolean;
@@ -162,7 +166,9 @@ export function DaletBottomSheet({
   // o `fixed` é sempre relativo à janela e o z-index vale de verdade.
   // `layer="top"` (z-80) fica acima de qualquer outro sheet (z-50),
   // do painel contextual (z-40) e do menu lateral (z-40).
-  const layerClass = layer === 'top' ? 'z-[80]' : 'z-50';
+  // `layer="max"` (z-100) é só o seletor de livros, acima até do 'top'.
+  const layerClass =
+    layer === 'max' ? 'z-[100]' : layer === 'top' ? 'z-[80]' : 'z-50';
 
   return createPortal(
     <div

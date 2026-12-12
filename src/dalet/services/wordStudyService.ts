@@ -315,16 +315,20 @@ export function splitDefinitionIntoSenses(definition: string): string[] {
 // quando passa nas duas travas abaixo; se falhar qualquer uma, devolve
 // null e o painel cai para o comportamento atual (primeiro Strong).
 //
-// Trava 1 — contagens iguais: nº de palavras de conteúdo em PT tem que
-// ser igual ao nº de tokens de conteúdo (com Strong, sem marcadores
-// como H0853 'ēt e sem classes puramente funcionais: artigo,
-// conjunção, preposição, partícula). Rm 8:28, por exemplo, falha aqui
-// ("todas as coisas" = 2 palavras para 1 token panta), então não mapeia.
-// Trava 2 — glossário: o significado lexical em inglês do token
-// mapeado tem que conter a tradução em inglês da palavra clicada
+// Etapa 1 — posição com duas travas: nº de palavras de conteúdo em PT
+// igual ao nº de tokens de conteúdo (com Strong, sem marcadores como
+// H0853 'ēt e sem classes puramente funcionais: artigo, conjunção,
+// preposição, partícula) E o significado lexical em inglês do token
+// na posição tem que conter a tradução em inglês da palavra clicada
 // (dicionário curto abaixo). Jo 1:1, por exemplo, tem as contagens
 // iguais, mas o 2º "Deus" cairia em logos — o glossário rejeita, porque
 // "god" não está no gloss de logos.
+// Etapa 2 — busca por glossário: quando as contagens não batem (Rm 7:2:
+// 15 palavras de conteúdo em PT para 11 tokens), procura tokens cujo
+// gloss contém a palavra; um único código → ele; vários → o mais
+// próximo da posição clicada. Sem candidato, devolve null e o painel
+// abre no 1º token de conteúdo — nunca no 1º token do versículo, que
+// pode ser um artigo (G3588).
 //
 // Validado ao vivo contra o Supabase (11 dez 2026):
 // - Gn 1:1 "Deus" → H0430 ✓ · "princípio" → H7225 ✓ · "criou" → H1254 ✓
@@ -361,6 +365,9 @@ const PORTUGUESE_FUNCTION_WORDS = new Set([
   'daquele', 'daquela', 'daqueles', 'daquelas',
   'deste', 'desta', 'desse', 'dessa',
   'quem', 'qual', 'quais', 'cada', 'todo', 'toda', 'todos', 'todas',
+  'porque', 'enquanto', 'ele', 'ela', 'eles', 'elas', 'eu', 'tu',
+  'voce', 'voces', 'ainda', 'nenhum', 'nenhuma', 'nada', 'ninguem',
+  'nunca',
   'muito', 'muita', 'muitos', 'muitas', 'mais', 'menos',
   'apenas', 'so', 'tambem', 'porem', 'contudo', 'entretanto',
   'portanto', 'assim', 'agora', 'hoje', 'ontem', 'amanha',
@@ -370,6 +377,22 @@ const PORTUGUESE_FUNCTION_WORDS = new Set([
 ]);
 
 export function isPortugueseFunctionWord(cleanWord: string): boolean {
+  // 'está'/'estão' (verbo estar) colidem com 'esta' (demonstrativo)
+  // depois de remover o acento — por isso a checagem é feita COM o
+  // acento original, antes de normalizar. Formas de ser/estar são
+  // verbos e correspondem a tokens (G1510 eimi) — nunca funcionais.
+  // (Antes, 'está' virava 'esta' e caía no conjunto de funcionais, e
+  // 'é' virava 'e' — o que desalinhava o mapeamento em Rm 7:2.)
+  const lower = cleanWord.toLowerCase();
+  if (
+    [
+      'está', 'estão', 'estás', 'estamos', 'estais',
+      'é', 'sou', 'és', 'somos', 'sois', 'são',
+      'era', 'eram', 'fui', 'foi', 'fomos', 'foram', 'ser', 'estar',
+    ].includes(lower)
+  ) {
+    return false;
+  }
   return PORTUGUESE_FUNCTION_WORDS.has(normalizePtWord(cleanWord));
 }
 
@@ -436,6 +459,23 @@ const PT_TO_EN_GLOSS: Record<string, string[]> = {
   bem: ['good'],
   chamados: ['called', 'call'],
   proposito: ['purpose', 'proposal'],
+  lei: ['law'],
+  marido: ['husband', 'man'],
+  esposa: ['wife', 'woman'],
+  morto: ['dead', 'die', 'death'],
+  morrer: ['die', 'dead', 'death'],
+  viver: ['live', 'life', 'alive'],
+  vivo: ['live', 'alive'],
+  vivos: ['live', 'alive'],
+  livre: ['free', 'loose', 'deliver'],
+  ligado: ['bind', 'bound'],
+  ligada: ['bind', 'bound'],
+  esta: ['is', 'was', 'am', 'are', 'be'],
+  estao: ['are', 'is'],
+  sujeito: ['subject', 'subjection'],
+  sujeita: ['subject', 'subjection'],
+  fica: ['become', 'remain'],
+  ficar: ['become', 'remain'],
 };
 
 export interface VerseWordPart {
@@ -476,7 +516,7 @@ const CONTENT_POS = new Set([
   'interjeicao', 'participio', 'gerundio', 'infinitivo',
 ]);
 
-function isContentToken(token: OrderedInterlinearToken): boolean {
+export function isContentToken(token: OrderedInterlinearToken): boolean {
   if (!token.code || token.code === 'H0853') return false;
   const parts = token.partOfSpeech
     .split('+')
@@ -484,14 +524,37 @@ function isContentToken(token: OrderedInterlinearToken): boolean {
   return parts.some((p) => CONTENT_POS.has(p));
 }
 
+/**
+ * Primeiro token de conteúdo do versículo — nunca um artigo, conjunção
+ * ou outra classe puramente funcional. É o fallback honesto quando o
+ * mapeamento da palavra clicada falha: antes, a aba "No original"
+ * caía no 1º token do versículo, que em Rm 7:2 é G3588, o artigo "o".
+ */
+export function firstContentTokenCode(
+  tokens: OrderedInterlinearToken[],
+): string | null {
+  const found = tokens.find(isContentToken);
+  return found ? found.code.toUpperCase() : null;
+}
+
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 /**
- * Mapeia a palavra clicada ao Strong do token correspondente por
- * posição (ver o bloco de comentário acima). Devolve o código ou null
- * quando o mapeamento é ambíguo — nunca inventa correspondência.
+ * Mapeia a palavra clicada ao Strong do token correspondente. Devolve
+ * o código ou null quando o mapeamento é ambíguo — nunca inventa
+ * correspondência.
+ *
+ * Em duas etapas (ver o bloco de comentário acima):
+ * 1) Posição, quando as contagens batem e o glossário do token na
+ *    posição confirma a palavra clicada.
+ * 2) Busca por glossário: tokens cujo significado em inglês contém a
+ *    palavra. Um único código → ele. Vários códigos → o mais próximo
+ *    da posição clicada. Isso salva versículos em que as contagens não
+ *    batem (ex.: Rm 7:2, 15 palavras de conteúdo em PT para 11 tokens
+ *    — artigos e repetições desalinhavam a posição e a aba caía no 1º
+ *    token do versículo, G3588, o artigo "o", para "lei" e "marido").
  */
 export function mapClickedWordToStrong(args: {
   verseText: string;
@@ -501,18 +564,37 @@ export function mapClickedWordToStrong(args: {
 }): string | null {
   const { verseText, wordContentIndex, clickedWord, tokens } = args;
   if (wordContentIndex === null || wordContentIndex < 0) return null;
+  const keywords = PT_TO_EN_GLOSS[normalizePtWord(clickedWord)];
+  if (!keywords || keywords.length === 0) return null;
+  const contentTokens = tokens.filter(isContentToken);
+  if (contentTokens.length === 0) return null;
+  const matches = (token: OrderedInterlinearToken) => {
+    const gloss = (token.lexicalMeaning ?? '').toLowerCase();
+    return keywords.some((kw) =>
+      new RegExp(`\\b${escapeRegExp(kw.toLowerCase())}\\b`, 'i').test(gloss),
+    );
+  };
+  // 1) Posição, quando as contagens batem e o glossário confirma.
   const contentWords = splitVerseWords(verseText).filter(
     (p) => p.contentIndex !== null,
   );
-  const contentTokens = tokens.filter(isContentToken);
-  if (contentWords.length !== contentTokens.length) return null;
-  const mapped = contentTokens[wordContentIndex];
-  if (!mapped) return null;
-  const keywords = PT_TO_EN_GLOSS[normalizePtWord(clickedWord)];
-  if (!keywords || keywords.length === 0) return null;
-  const gloss = (mapped.lexicalMeaning ?? '').toLowerCase();
-  const ok = keywords.some((kw) =>
-    new RegExp(`\\b${escapeRegExp(kw.toLowerCase())}\\b`, 'i').test(gloss),
+  if (contentWords.length === contentTokens.length) {
+    const mapped = contentTokens[wordContentIndex];
+    if (mapped && matches(mapped)) return mapped.code.toUpperCase();
+  }
+  // 2) Busca por glossário, com desempate pela posição mais próxima.
+  const candidates = contentTokens
+    .map((token, index) => ({ token, index }))
+    .filter(({ token }) => matches(token));
+  if (candidates.length === 0) return null;
+  const distinct = new Set(
+    candidates.map(({ token }) => token.code.toUpperCase()),
   );
-  return ok ? mapped.code.toUpperCase() : null;
+  if (distinct.size === 1) return candidates[0].token.code.toUpperCase();
+  candidates.sort(
+    (a, b) =>
+      Math.abs(a.index - wordContentIndex) -
+        Math.abs(b.index - wordContentIndex) || a.index - b.index,
+  );
+  return candidates[0].token.code.toUpperCase();
 }

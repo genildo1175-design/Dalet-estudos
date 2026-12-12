@@ -86,11 +86,17 @@ const BOOK_BY_ID = new Map<string, BiblicalBook>(
   BIBLICAL_BOOKS.map((book) => [book.id, book]),
 );
 
+/**
+ * Posição da PRIMEIRA abertura do Leitor: Gênesis 1. Antes era
+ * Romanos 8 — por isso a Bíblia abria em Romanos mesmo na primeira
+ * vez. Depois da primeira leitura, a posição salva (último livro /
+ * capítulo / versículo lido) passa a valer — ver loadReaderPosition.
+ */
 export function getDefaultReaderPosition(): ReaderPositionState {
-  const defaultBook = BOOK_BY_ID.get('rom') ?? BIBLICAL_BOOKS[0];
+  const defaultBook = BOOK_BY_ID.get('gen') ?? BIBLICAL_BOOKS[0];
   return {
     bookId: defaultBook.id,
-    chapter: Math.min(8, defaultBook.chapters),
+    chapter: 1,
     translationId: 'ARC',
     selectedVerseNumber: 1,
     fontSizePx: 18,
