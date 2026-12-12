@@ -38,18 +38,20 @@ export function WorkspaceHeader({
       }`}
     >
       <div className="flex items-center gap-3 min-w-0">
-        <button
-          type="button"
-          onClick={onOpenMobileMenu}
-          aria-label="Abrir menu lateral"
-          className={`lg:hidden inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
-            isHomeDark
-              ? 'border-[#36403A] bg-[#242A27] text-[#F3F0E8] hover:border-[#D5AA4A]'
-              : 'border-[var(--dalet-border)] bg-[var(--dalet-ivory)] text-[var(--dalet-olive-900)] hover:border-[var(--dalet-olive-700)]'
-          }`}
-        >
-          <DaletIcon name="menu" size={18} />
-        </button>
+        {activeModule.id === 'inicio' && (
+          <button
+            type="button"
+            onClick={onOpenMobileMenu}
+            aria-label="Abrir menu lateral"
+            className={`lg:hidden inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+              isHomeDark
+                ? 'border-[#36403A] bg-[#242A27] text-[#F3F0E8] hover:border-[#D5AA4A]'
+                : 'border-[var(--dalet-border)] bg-[var(--dalet-ivory)] text-[var(--dalet-olive-900)] hover:border-[var(--dalet-olive-700)]'
+            }`}
+          >
+            <DaletIcon name="menu" size={18} />
+          </button>
+        )}
 
         {/* Símbolo DALET à esquerda + somente o nome DALET */}
         <button

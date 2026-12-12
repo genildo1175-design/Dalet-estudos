@@ -14,6 +14,7 @@ import type {
 } from '../types/navigation';
 import { CentralWorkspace } from './CentralWorkspace';
 import { ContextualPanel } from './ContextualPanel';
+import { DaletBottomNav, type DaletBottomTabId } from './DaletBottomNav';
 import { DaletNavigationMenu } from './DaletNavigationMenu';
 import { WorkspaceHeader } from './WorkspaceHeader';
 
@@ -25,6 +26,7 @@ import { WorkspaceHeader } from './WorkspaceHeader';
 export function DaletShell() {
   const [activeModuleId, setActiveModuleId] = useState<DaletModuleId>('inicio');
   const [activeNavItemId, setActiveNavItemId] = useState<string | null>(null);
+  const [bottomTabOverride, setBottomTabOverride] = useState<'eu' | null>(null);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [contextPanelOpen, setContextPanelOpen] = useState(false);
@@ -57,6 +59,7 @@ export function DaletShell() {
     setActiveModuleId(id);
     setActiveNavItemId(null);
     setSelectedTool(null);
+    setBottomTabOverride(null);
 
     const matchedInstrument = DALET_HOME_INSTRUMENTS.find((item) => item.moduleId === id);
     if (matchedInstrument) {
@@ -67,6 +70,7 @@ export function DaletShell() {
   const handleSelectNavItem = (item: DaletNavToolItem) => {
     setActiveModuleId(item.targetModuleId);
     setActiveNavItemId(item.id);
+    setBottomTabOverride(null);
 
     const targetModule = getDaletModuleById(item.targetModuleId);
     const isSubFocusTool =
@@ -120,12 +124,49 @@ export function DaletShell() {
     );
   };
 
+  const handleBottomHome = () => {
+    handleNavigateModule('inicio');
+    window.setTimeout(() => {
+      document.getElementById('dalet-workspace')?.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 40);
+  };
+
+  const handleBottomTab = (tab: Exclude<DaletBottomTabId, 'inicio'>) => {
+    if (tab === 'biblia') {
+      handleNavigateModule('leitura-biblica');
+      return;
+    }
+    if (tab === 'curso') {
+      handleNavigateModule('laboratorio-idiomas');
+      return;
+    }
+    if (tab === 'esbocos') {
+      handleNavigateModule('notas-estudo');
+      return;
+    }
+    if (tab === 'estudos') {
+      handleNavigateModule('laboratorio-exegese');
+      return;
+    }
+    if (tab === 'eu') {
+      handleNavigateModule('inicio');
+      setBottomTabOverride('eu');
+      window.setTimeout(() => {
+        document
+          .getElementById('minha-atividade-dalet')
+          ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    }
+  };
+
+  const showWorkspaceHeader = activeModuleId !== 'leitura-biblica';
+
   return (
     <div className="flex h-dvh w-full overflow-hidden bg-[var(--dalet-ivory)] text-[var(--dalet-ink)]">
       <DaletNavigationMenu
         activeModuleId={activeModuleId}
         activeNavItemId={activeNavItemId}
-        onSelectHome={() => handleNavigateModule('inicio')}
+        onSelectHome={handleBottomHome}
         onSelectNavItem={handleSelectNavItem}
         onSelectSystemModule={(id) => handleNavigateModule(id)}
         collapsed={sidebarCollapsed}
@@ -135,14 +176,16 @@ export function DaletShell() {
       />
 
       <div className="flex flex-1 min-w-0 flex-col">
-        <WorkspaceHeader
-          activeModule={activeModule}
-          contextPanelOpen={contextPanelOpen}
-          onToggleContextPanel={() => setContextPanelOpen((prev) => !prev)}
-          onOpenMobileMenu={() => setMobileMenuOpen(true)}
-          onNavigateHome={() => handleNavigateModule('inicio')}
-          onOpenDiscover={() => handleNavigateModule('descobrir')}
-        />
+        {showWorkspaceHeader && (
+          <WorkspaceHeader
+            activeModule={activeModule}
+            contextPanelOpen={contextPanelOpen}
+            onToggleContextPanel={() => setContextPanelOpen((prev) => !prev)}
+            onOpenMobileMenu={() => setMobileMenuOpen(true)}
+            onNavigateHome={() => handleNavigateModule('inicio')}
+            onOpenDiscover={() => handleNavigateModule('descobrir')}
+          />
+        )}
 
         <div className="flex flex-1 min-h-0 overflow-hidden">
           <CentralWorkspace
@@ -166,6 +209,13 @@ export function DaletShell() {
           />
         </div>
       </div>
+
+      <DaletBottomNav
+        activeModuleId={activeModuleId}
+        activeTabOverride={bottomTabOverride}
+        onSelectHome={handleBottomHome}
+        onSelectTab={handleBottomTab}
+      />
     </div>
   );
 }

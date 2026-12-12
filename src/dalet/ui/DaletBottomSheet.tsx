@@ -28,12 +28,14 @@ export interface DaletBottomSheetProps {
   onClose: () => void;
   title?: string;
   subtitle?: string;
+  subtitleClassName?: string;
   size?: DaletBottomSheetSize;
   defaultExpanded?: boolean;
   ariaLabel?: string;
   headerExtra?: ReactNode;
   footer?: ReactNode;
   contentClassName?: string;
+  bodyScroll?: boolean;
   layer?: DaletBottomSheetLayer;
   children: ReactNode;
 }
@@ -56,12 +58,14 @@ export function DaletBottomSheet({
   onClose,
   title,
   subtitle,
+  subtitleClassName,
   size = 'lg',
   defaultExpanded = false,
   ariaLabel,
   headerExtra,
   footer,
   contentClassName = 'p-4 sm:p-5',
+  bodyScroll = true,
   layer = 'sheet',
   children,
 }: DaletBottomSheetProps) {
@@ -228,7 +232,12 @@ export function DaletBottomSheet({
           <div className="flex items-center justify-between gap-3 px-4 pb-3 pt-1 sm:px-5">
             <div className="min-w-0 flex-1">
               {subtitle && (
-                <p className="text-[11px] font-medium tracking-[0.05em] text-[var(--dalet-gold-700)] truncate">
+                <p
+                  className={
+                    subtitleClassName ??
+                    'text-[11px] font-medium tracking-[0.05em] text-[var(--dalet-gold-700)] truncate'
+                  }
+                >
                   {subtitle}
                 </p>
               )}
@@ -267,7 +276,11 @@ export function DaletBottomSheet({
 
         {/* Área de conteúdo com rolagem interna independente */}
         <div
-          className={`flex-1 min-h-0 min-w-0 overflow-y-auto overflow-x-hidden overscroll-contain ${contentClassName}`}
+          className={`flex-1 min-h-0 min-w-0 ${
+            bodyScroll
+              ? 'overflow-y-auto overflow-x-hidden overscroll-contain'
+              : 'flex flex-col overflow-hidden'
+          } ${contentClassName}`}
         >
           {children}
         </div>

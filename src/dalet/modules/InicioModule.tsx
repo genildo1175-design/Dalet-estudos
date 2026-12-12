@@ -5,20 +5,15 @@ import {
   BookText,
   Compass,
   FileText,
-  GraduationCap,
   HelpCircle,
   History,
-  Home,
-  Landmark,
   Languages,
   Layers,
   Library,
-  NotebookPen,
   PlayCircle,
   Search,
   Sparkles,
   Star,
-  User,
 } from 'lucide-react';
 import { DALET_HOME_INSTRUMENTS } from '../data/structuralCatalog';
 import { useDaletHomeTheme } from '../services/homeTheme';
@@ -310,7 +305,6 @@ export default function InicioModule({
   const [todayFilter, setTodayFilter] = useState<TodayFilterId>('tudo');
   const [quizIndex, setQuizIndex] = useState(0);
   const [selectedQuizOption, setSelectedQuizOption] = useState<number | null>(null);
-  const [activeBottomTab, setActiveBottomTab] = useState<string>('inicio');
 
   // Mantém o mecanismo de pesquisa existente sobre os instrumentos de estudo
   const filteredInstruments = useMemo(() => {
@@ -372,7 +366,7 @@ export default function InicioModule({
   return (
     <div
       data-home-theme={homeTheme}
-      className="dalet-home-scope -m-4 sm:-m-6 lg:-m-8 p-4 sm:p-6 lg:p-8 pb-24 md:pb-10 min-h-full"
+      className="dalet-home-scope -m-4 sm:-m-6 lg:-m-8 p-4 sm:p-6 lg:p-8 pb-24 lg:pb-10 min-h-full"
     >
       <div className="max-w-6xl mx-auto space-y-7">
         {/* ÁREA 2 — PESQUISA EM DESTAQUE (Cartão verde-petróleo) */}
@@ -1066,100 +1060,6 @@ export default function InicioModule({
           </div>
         </section>
       </div>
-
-      {/* ÁREA 11 — NAVEGAÇÃO INFERIOR FIXA NO CELULAR (com indicador roxo discreto) */}
-      <nav
-        aria-label="Navegação inferior da página inicial"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-30 border-t border-[var(--home-border)] backdrop-blur-md"
-        style={{ backgroundColor: 'var(--home-nav-bg)' }}
-      >
-        <div className="grid grid-cols-6 h-14 items-center">
-          {(
-            [
-              {
-                id: 'inicio',
-                label: 'Início',
-                icon: Home,
-                onClick: () => {
-                  setActiveBottomTab('inicio');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                },
-              },
-              {
-                id: 'biblia',
-                label: 'Bíblia',
-                icon: BookOpen,
-                onClick: () => {
-                  setActiveBottomTab('biblia');
-                  onNavigateModule('leitura-biblica');
-                },
-              },
-              {
-                id: 'curso',
-                label: 'Curso',
-                icon: GraduationCap,
-                onClick: () => {
-                  setActiveBottomTab('curso');
-                  onNavigateModule('laboratorio-idiomas');
-                },
-              },
-              {
-                id: 'esbocos',
-                label: 'Esboços',
-                icon: NotebookPen,
-                onClick: () => {
-                  setActiveBottomTab('esbocos');
-                  onNavigateModule('notas-estudo');
-                },
-              },
-              {
-                id: 'estudos',
-                label: 'Estudos',
-                icon: Landmark,
-                onClick: () => {
-                  setActiveBottomTab('estudos');
-                  onNavigateModule('laboratorio-exegese');
-                },
-              },
-              {
-                id: 'eu',
-                label: 'Eu',
-                icon: User,
-                onClick: () => {
-                  setActiveBottomTab('eu');
-                  document
-                    .getElementById('minha-atividade-dalet')
-                    ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                },
-              },
-            ] as const
-          ).map((tab) => {
-            const Icon = tab.icon;
-            const isActive = activeBottomTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={tab.onClick}
-                className="relative h-full flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium cursor-pointer"
-                style={{
-                  color: isActive ? 'var(--home-purple)' : 'var(--home-ink-muted)',
-                }}
-              >
-                {isActive && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-0 inset-x-2 h-0.5 rounded-b"
-                    style={{ backgroundColor: 'var(--home-purple)' }}
-                  />
-                )}
-                <Icon className="w-4 h-4" />
-                <span className="truncate max-w-full px-0.5">{tab.label}</span>
-              </button>
-            );
-          })}
-        </div>
-      </nav>
     </div>
   );
 }

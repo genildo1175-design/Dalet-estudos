@@ -35,14 +35,20 @@ import {
   Palette,
   PanelRightClose,
   PanelRightOpen,
+  Pause,
+  Play,
   Plus,
   Scale,
   ScrollText,
   Search,
   Share2,
+  SkipBack,
+  SkipForward,
   SlidersHorizontal,
+  Square,
   Star,
   Users,
+  Volume2,
   X,
   type LucideProps,
 } from 'lucide-react';
@@ -92,7 +98,13 @@ export type DaletIconName =
   | 'chevron-down'
   | 'chevron-up'
   | 'panel-open'
-  | 'panel-close';
+  | 'panel-close'
+  | 'volume'
+  | 'play'
+  | 'pause'
+  | 'stop'
+  | 'skip-back'
+  | 'skip-forward';
 
 interface DaletIconProps extends Omit<LucideProps, 'ref'> {
   name: DaletIconName;
@@ -144,6 +156,12 @@ const ICON_COMPONENTS = {
   'chevron-up': ChevronUp,
   'panel-open': PanelRightOpen,
   'panel-close': PanelRightClose,
+  volume: Volume2,
+  play: Play,
+  pause: Pause,
+  stop: Square,
+  'skip-back': SkipBack,
+  'skip-forward': SkipForward,
 } as const;
 
 /**
