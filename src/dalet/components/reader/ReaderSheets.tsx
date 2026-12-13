@@ -6,7 +6,15 @@
  * conector tem limite de ~128 KB por chamada. Manter cada arquivo do
  * Leitor abaixo de ~90 KB para a publicação continuar funcionando.
  */
-import { lazy, Suspense, type Dispatch, type SetStateAction } from 'react';
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useState,
+  type Dispatch,
+  type SetStateAction,
+} from 'react';
+import { createPortal } from 'react-dom';
 import { ReaderBookSelector } from '../ReaderBookSelector';
 import {
   VerseStudyPanel,
@@ -152,6 +160,33 @@ export function ReaderSheets({
   verses,
   wordStudy,
 }: ReaderSheetsProps) {
+  // Ficha da palavra: no celular sobe de baixo para cima (sheet);
+  // na web/computador (lg, 1024px+) abre como página larga por cima
+  // do Leitor, no arranjo pedido por Genildo em 12 dez 2026. A página
+  // tem rolagem própria — o Leitor embaixo não se mexe, e "Voltar ao
+  // Leitor" retorna ao texto na mesma posição.
+  const [isWebWidth, setIsWebWidth] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(min-width: 1024px)').matches,
+  );
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 1024px)');
+    const onChange = (event: MediaQueryListEvent) =>
+      setIsWebWidth(event.matches);
+    setIsWebWidth(query.matches);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, []);
+  useEffect(() => {
+    if (!wordStudy || !isWebWidth) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setWordStudy(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [wordStudy, isWebWidth, setWordStudy]);
+
   return (
     <>
       {/* Bottom Sheet de painéis complementares, anotações, favoritos, destaques e exegese */}
@@ -346,9 +381,40 @@ export function ReaderSheets({
         </div>
       </DaletBottomSheet>
 
-      {/* Bottom Sheet de estudo da palavra clicada no versículo */}
+      {/* Estudo da palavra clicada: página larga na web, sheet no celular */}
+      {wordStudy &&
+        isWebWidth &&
+        createPortal(
+          <div
+            data-dalet-word-page="true"
+            className="fixed inset-0 z-[80] overflow-y-auto overflow-x-hidden bg-[var(--dalet-ivory)]"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Estudo da palavra clicada"
+          >
+            <WordStudySheet
+              layout="page"
+              context={wordStudy}
+              initialStrongCode={wordStudy.initialStrongCode ?? null}
+              onClose={() => setWordStudy(null)}
+              onOpenBookSelector={openBookSelector}
+              onJumpToReference={(bookId, chapterNum, verseNum) => {
+                const targetBook = BIBLICAL_BOOKS.find((b) => b.id === bookId);
+                if (targetBook) {
+                  setWordStudy(null);
+                  handleSelectLocation(targetBook, chapterNum, verseNum);
+                }
+              }}
+              onOpenDictionary={(moduleId, term) => {
+                setWordStudy(null);
+                handleOpenStudyTool(moduleId, term);
+              }}
+            />
+          </div>,
+          document.body,
+        )}
       <DaletBottomSheet
-        isOpen={wordStudy !== null}
+        isOpen={wordStudy !== null && !isWebWidth}
         onClose={() => setWordStudy(null)}
         size="lg"
         layer="top"
@@ -367,7 +433,7 @@ export function ReaderSheets({
         ariaLabel="Estudo da palavra clicada"
         contentClassName="p-4 sm:p-5"
       >
-        {wordStudy && (
+        {wordStudy && !isWebWidth && (
           <WordStudySheet
             context={wordStudy}
             initialStrongCode={wordStudy.initialStrongCode ?? null}

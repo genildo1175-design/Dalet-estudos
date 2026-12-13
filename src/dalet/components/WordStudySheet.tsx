@@ -1,14 +1,16 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Volume2 } from 'lucide-react';
 import {
   enrichOccurrencesWithSamples,
   fetchStrongEntry,
+  fetchStrongOccurrenceHighlights,
   fetchVerseStrongTokens,
   firstContentTokenCode,
   mapClickedWordToStrong,
   searchStrongOccurrences,
   searchWordOccurrences,
   splitDefinitionIntoSenses,
+  splitVerseWords,
   type OrderedInterlinearToken,
   type VerseStrongOccurrence,
   type VerseTokenStrong,
@@ -21,6 +23,7 @@ import type { StrongLexicalEntry } from '../services/strongLexiconService';
 import { CrossReferencesList } from './CrossReferencesList';
 import type { DaletModuleId } from '../types/navigation';
 import { DaletButton, DaletIcon } from '../ui';
+import { DaletBrandMark } from '../ui/DaletBrandMark';
 
 export interface WordStudyContext {
   word: string;
@@ -49,6 +52,17 @@ interface WordStudySheetProps {
   initialStrongCode?: string | null;
   /** Abre o seletor de livros (por cima deste sheet). */
   onOpenBookSelector?: () => void;
+  /**
+   * 'sheet' (padrão, celular): painel que sobe de baixo para cima.
+   * 'page' (web/computador): ficha da palavra em página larga, no
+   * arranjo pedido por Genildo em 12 dez 2026 — marca e voltar no
+   * topo, original gigante à esquerda, cartão SIGNIFICADOS à direita
+   * e OCORRÊNCIAS NA BÍBLIA em cartões abaixo. Mesma lógica e mesmos
+   * dados; só muda a apresentação.
+   */
+  layout?: 'sheet' | 'page';
+  /** Fecha a página web e volta ao Leitor na mesma posição. */
+  onClose?: () => void;
 }
 
 const PAGE_SIZE = 10;
@@ -63,6 +77,8 @@ export function WordStudySheet({
   onOpenDictionary,
   initialStrongCode = null,
   onOpenBookSelector,
+  layout = 'sheet',
+  onClose,
 }: WordStudySheetProps) {
   const word = useMemo(() => cleanWord(context.word), [context.word]);
   const reference = `${context.bookName} ${context.chapter}:${context.verse}`;
@@ -102,6 +118,15 @@ export function WordStudySheet({
     () => typeof window !== 'undefined' && 'speechSynthesis' in window,
   );
   const [speaking, setSpeaking] = useState(false);
+  /**
+   * Destaques confirmados nos cartões de ocorrência da página web,
+   * por `${strongCode}:${itemId}` → contentIndex das palavras que o
+   * mapeamento honesto liga a este Strong. Sem confirmação, sem
+   * destaque (ver fetchStrongOccurrenceHighlights).
+   */
+  const [occurrenceHighlights, setOccurrenceHighlights] = useState<
+    Record<string, number[]>
+  >({});
 
   // Trocar de palavra/versículo reseta tudo.
   // A abertura padrão é SEMPRE a ficha do Strong da palavra clicada
@@ -321,6 +346,43 @@ export function WordStudySheet({
     };
   }, [mode, strongCode]);
 
+  // Destaques das ocorrências — só na página web, em segundo plano:
+  // os cartões aparecem de imediato e a palavra correspondente ganha
+  // fundo claro quando o mapeamento confirma a correspondência.
+  useEffect(() => {
+    if (layout !== 'page' || mode !== 'strong' || !strongCode) return;
+    const targets = strongItems
+      .map((item) => {
+        const key = `${strongCode}:${item.id}`;
+        if (key in occurrenceHighlights) return null;
+        const ref = parseBibleReference(item.reference);
+        if (!ref || ref.chapter === null) return null;
+        return {
+          id: item.id,
+          bookId: ref.bookId,
+          chapter: ref.chapter,
+          verse: ref.verse ?? item.verse,
+          text: item.text,
+        };
+      })
+      .filter((t): t is NonNullable<typeof t> => t !== null);
+    if (targets.length === 0) return;
+    let active = true;
+    fetchStrongOccurrenceHighlights(targets, strongCode).then((found) => {
+      if (!active) return;
+      setOccurrenceHighlights((prev) => {
+        const next = { ...prev };
+        for (const [id, indexes] of Object.entries(found)) {
+          next[`${strongCode}:${id}`] = indexes;
+        }
+        return next;
+      });
+    });
+    return () => {
+      active = false;
+    };
+  }, [layout, mode, strongCode, strongItems, occurrenceHighlights]);
+
   const loadMoreWord = async () => {
     const nextPage = wordPage + 1;
     setWordLoading(true);
@@ -376,6 +438,17 @@ export function WordStudySheet({
     }
   };
 
+  // Abre no Strong da palavra clicada quando o mapeamento passou nas
+  // travas; senão, no 1º token de CONTEÚDO — nunca no 1º token do
+  // versículo (que pode ser um artigo).
+  const handleOpenOriginalTab = () => {
+    const code =
+      suggestedStrongCode ??
+      firstContentTokenCode(orderedTokens) ??
+      (verseTokens.length > 0 ? verseTokens[0].code : null);
+    if (code) openStrong(code);
+  };
+
   const renderOccurrence = (item: AdvancedSearchResultItem) => (
     <button
       key={item.id}
@@ -392,7 +465,117 @@ export function WordStudySheet({
     </button>
   );
 
-  return (
+  // ------------------------------------------------------------------
+  // Página web da palavra (layout 'page', larguras de computador).
+  // Arranjo pedido por Genildo a partir de print de referência: topo
+  // discreto com marca e voltar, original gigante à esquerda com
+  // transliteração + categoria, cartão SIGNIFICADOS à direita e
+  // OCORRÊNCIAS NA BÍBLIA em cartões abaixo. Identidade e bases do
+  // Dalet; nada copiado do modelo. No celular continua o sheet.
+  // ------------------------------------------------------------------
+  const senses = strongEntry
+    ? splitDefinitionIntoSenses(strongEntry.definition)
+    : [];
+  const definitionNote = !strongEntry
+    ? ''
+    : strongEntry.definitionPtStatus === 'ia'
+      ? 'Significados em português traduzidos por IA a partir do original em inglês de Strong — PT · IA, ainda não revisada por especialista.'
+      : strongEntry.definitionPtStatus === 'revisada'
+        ? 'Significados em português revisados, a partir do original em inglês de Strong.'
+        : 'Significados no inglês original de Strong; tradução para o português ainda não revisada.';
+
+  const renderOccurrenceCardWeb = (item: AdvancedSearchResultItem) => {
+    const confirmed = new Set(
+      strongCode
+        ? (occurrenceHighlights[`${strongCode}:${item.id}`] ?? [])
+        : [],
+    );
+    return (
+      <button
+        key={item.id}
+        type="button"
+        onClick={() => jumpToItem(item)}
+        title={`Abrir ${item.reference} no Leitor`}
+        className="relative block w-full overflow-hidden rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-7 py-6 text-left shadow-sm transition-colors hover:border-[var(--dalet-gold-500)] cursor-pointer"
+      >
+        <span
+          aria-hidden="true"
+          className="absolute inset-y-0 left-0 w-1 bg-[var(--dalet-wine)]"
+        />
+        <span className="block text-[15px] font-semibold text-[var(--dalet-wine)]">
+          {item.reference}
+        </span>
+        <span className="mt-2 block font-serif text-[22px] leading-relaxed text-[var(--dalet-ink)]">
+          {splitVerseWords(item.text).map((part, i) =>
+            part.contentIndex !== null && confirmed.has(part.contentIndex) ? (
+              <mark
+                key={i}
+                className="rounded bg-[var(--dalet-gold-100)] px-1 text-inherit"
+              >
+                {part.text}
+              </mark>
+            ) : (
+              <span key={i}>{part.text}</span>
+            ),
+          )}
+        </span>
+      </button>
+    );
+  };
+
+  const renderPageShell = (inner: ReactNode) => (
+    <div className="min-h-full bg-[var(--dalet-ivory)] text-[var(--dalet-ink)]">
+      <header className="sticky top-0 z-10 border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/95 backdrop-blur">
+        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-6">
+          <DaletBrandMark size="sm" tone="olive" />
+          <button
+            type="button"
+            onClick={onClose}
+            className="shrink-0 rounded-full border border-[var(--dalet-border-strong)] bg-[var(--dalet-surface)] px-5 py-2.5 text-[15px] font-medium text-[var(--dalet-olive-950)] transition-colors hover:border-[var(--dalet-gold-500)] cursor-pointer"
+          >
+            Voltar ao Leitor
+          </button>
+        </div>
+      </header>
+      <main className="mx-auto w-full max-w-6xl px-6 pb-16 pt-8 min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-[var(--dalet-ink-muted)]">
+            Palavra clicada em {reference} · {context.translationLabel}
+          </p>
+          <div className="flex gap-1 rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-1">
+            <button
+              type="button"
+              onClick={() => setMode('word')}
+              aria-pressed={mode === 'word'}
+              className={`min-h-[40px] rounded px-3 text-sm font-medium transition-colors cursor-pointer ${
+                mode === 'word'
+                  ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                  : 'text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
+              }`}
+            >
+              A palavra “{word}”
+            </button>
+            <button
+              type="button"
+              onClick={handleOpenOriginalTab}
+              aria-pressed={mode === 'strong'}
+              disabled={verseTokens.length === 0 && !verseTokensLoading}
+              className={`min-h-[40px] rounded px-3 text-sm font-medium transition-colors cursor-pointer disabled:opacity-40 ${
+                mode === 'strong'
+                  ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                  : 'text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
+              }`}
+            >
+              No original (Strong)
+            </button>
+          </div>
+        </div>
+        {inner}
+      </main>
+    </div>
+  );
+
+  const content = (
     <div className="space-y-5 min-w-0">
       {/*
         Modelo do Strong: a palavra em português fica MENORZINHA acima
@@ -400,7 +583,7 @@ export function WordStudySheet({
         Na aba da palavra, o português continua grande; na ficha do
         Strong, ele encolhe para dar lugar ao original gigante.
       */}
-      <header className="text-center pt-1">
+      <header className={`text-center pt-1 ${layout === 'page' ? 'hidden' : ''}`}>
         <h3
           className={`font-serif text-[var(--dalet-olive-950)] break-words ${
             mode === 'strong' ? 'text-xl font-medium' : 'text-4xl'
@@ -414,7 +597,7 @@ export function WordStudySheet({
       </header>
 
       {/* Alternância palavra / Strong */}
-      <div className="grid grid-cols-2 gap-1 rounded-md bg-[var(--dalet-ivory)] border border-[var(--dalet-border)] p-1">
+      <div className={`grid grid-cols-2 gap-1 rounded-md bg-[var(--dalet-ivory)] border border-[var(--dalet-border)] p-1 ${layout === 'page' ? 'hidden' : ''}`}>
         <button
           type="button"
           onClick={() => setMode('word')}
@@ -429,16 +612,7 @@ export function WordStudySheet({
         </button>
         <button
           type="button"
-          onClick={() => {
-            // Abre no Strong da palavra clicada quando o mapeamento
-            // passou nas travas; senão, no 1º token de CONTEÚDO —
-            // nunca no 1º token do versículo (que pode ser um artigo).
-            const code =
-              suggestedStrongCode ??
-              firstContentTokenCode(orderedTokens) ??
-              (verseTokens.length > 0 ? verseTokens[0].code : null);
-            if (code) openStrong(code);
-          }}
+          onClick={handleOpenOriginalTab}
           aria-pressed={mode === 'strong'}
           disabled={verseTokens.length === 0 && !verseTokensLoading}
           className={`min-h-[44px] rounded px-2 text-sm font-medium transition-colors cursor-pointer disabled:opacity-40 ${
@@ -897,5 +1071,319 @@ export function WordStudySheet({
         </button>
       )}
     </div>
+  );
+
+  if (layout !== 'page') return content;
+
+  // Aba da palavra, carregando ou ficha não encontrada: página com o
+  // mesmo conteúdo do painel, em coluna confortável — nenhuma função
+  // se perde na web.
+  if (mode !== 'strong' || !strongCode || !strongEntry) {
+    return renderPageShell(
+      <div className="mx-auto mt-8 w-full max-w-3xl">{content}</div>,
+    );
+  }
+
+  return renderPageShell(
+    <>
+      <div className="mt-10 grid items-start gap-12 lg:grid-cols-2">
+        {/* Coluna esquerda: rótulo, original gigante, transliteração,
+            categoria e significado principal */}
+        <section className="min-w-0">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--dalet-wine)]">
+            {strongEntry.area === 'hebraico'
+              ? 'Hebraico bíblico'
+              : 'Grego bíblico'}{' '}
+            · {strongCode}
+          </p>
+          <p
+            dir={strongEntry.area === 'hebraico' ? 'rtl' : 'ltr'}
+            lang={strongEntry.area === 'hebraico' ? 'he' : 'el'}
+            className="mt-4 text-left font-serif text-[104px] leading-[1.1] text-[var(--dalet-olive-950)] break-words"
+          >
+            {strongEntry.originalWord}
+          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            {strongEntry.transliteration && (
+              <span className="font-serif text-3xl italic text-[var(--dalet-olive-950)] break-words">
+                {strongEntry.transliteration}
+              </span>
+            )}
+            <span className="rounded-full bg-[var(--dalet-gold-100)] px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--dalet-wine)]">
+              {strongEntry.partOfSpeech}
+            </span>
+            {speechSupported && (
+              <button
+                type="button"
+                aria-label="Ouvir a palavra original"
+                title="Ouvir a palavra original (síntese de voz do aparelho)"
+                onClick={() =>
+                  speakOriginal(strongEntry.originalWord, strongEntry.area)
+                }
+                className="inline-flex items-center justify-center rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-2.5 text-[var(--dalet-olive-900)] transition-colors hover:border-[var(--dalet-gold-500)] cursor-pointer"
+              >
+                <Volume2 size={22} />
+                <span className="sr-only">Ouvir</span>
+              </button>
+            )}
+          </div>
+          {senses.length > 0 && (
+            <p className="mt-6 font-serif text-3xl leading-snug text-[var(--dalet-ink)] break-words">
+              {senses[0]}
+            </p>
+          )}
+          {strongEntry.partOfSpeech === 'Não classificado' && (
+            <p className="mt-2 text-[13px] text-[var(--dalet-ink-subtle)]">
+              Sem ocorrência no interlinear para este verbete — categoria
+              não registrada.
+            </p>
+          )}
+          {suggestedStrongCode !== null &&
+            strongCode === suggestedStrongCode && (
+              <p className="mt-3 max-w-md text-[13px] leading-relaxed text-[var(--dalet-ink-subtle)]">
+                Strong sugerido pela posição da palavra “{word}” no
+                versículo — aproximação; o alinhamento palavra por palavra
+                ainda não foi revisado (Fase 2b).
+              </p>
+            )}
+
+          {/* Dados da ficha que o painel já oferecia */}
+          <dl className="mt-8 space-y-2 text-[17px] leading-relaxed">
+            <div className="flex flex-wrap gap-x-2">
+              <dt className="text-[var(--dalet-ink-muted)]">Pronúncia:</dt>
+              <dd className="font-semibold text-[var(--dalet-gold-700)]">
+                {strongEntry.pronunciation}
+              </dd>
+            </div>
+            <div className="flex flex-wrap gap-x-2">
+              <dt className="text-[var(--dalet-ink-muted)]">Raiz:</dt>
+              <dd className="break-words">
+                {strongEntry.rootInfo}
+                {strongEntry.rootCode &&
+                  strongEntry.rootCode !== strongCode && (
+                    <button
+                      type="button"
+                      onClick={() => openStrong(strongEntry.rootCode!)}
+                      className="ml-2 font-dalet-mono text-sm font-semibold text-[var(--dalet-gold-700)] hover:underline cursor-pointer"
+                    >
+                      Abrir {strongEntry.rootCode}
+                    </button>
+                  )}
+              </dd>
+            </div>
+            <div className="flex flex-wrap gap-x-2">
+              <dt className="text-[var(--dalet-ink-muted)]">
+                Ocorrências em toda a Bíblia:
+              </dt>
+              <dd>
+                {strongLoading && strongItems.length === 0
+                  ? 'consultando…'
+                  : strongTotal.toLocaleString('pt-BR')}
+              </dd>
+            </div>
+          </dl>
+
+          {verseTokens.length > 1 && (
+            <section className="mt-8 space-y-2">
+              <h4 className="text-sm font-medium text-[var(--dalet-olive-950)]">
+                Neste versículo
+              </h4>
+              <div className="flex flex-wrap gap-1.5">
+                {verseTokens.map((t) => (
+                  <button
+                    key={t.code}
+                    type="button"
+                    onClick={() => openStrong(t.code)}
+                    aria-pressed={t.code === strongCode}
+                    className={`rounded-md border px-2.5 py-1.5 font-dalet-mono text-sm font-medium cursor-pointer ${
+                      t.code === strongCode
+                        ? 'border-[var(--dalet-gold-500)] bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                        : 'border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-olive-900)] hover:border-[var(--dalet-gold-500)]'
+                    }`}
+                  >
+                    {t.code} · {t.originalWord}
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <button
+            type="button"
+            onClick={() =>
+              onOpenDictionary('dicionario-strong', strongCode ?? undefined)
+            }
+            className="mt-8 flex w-full max-w-md items-center gap-3 rounded-2xl bg-[#ece7f8] px-4 py-3.5 text-left cursor-pointer"
+          >
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--dalet-gold-500)] text-white">
+              <DaletIcon name="book" size={20} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-serif text-2xl text-[var(--dalet-olive-950)]">
+                Palavra Viva
+              </span>
+              <span className="block text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
+                Ver o estudo completo desta palavra no Dicionário
+              </span>
+            </span>
+            <DaletIcon
+              name="chevron-right"
+              size={20}
+              className="shrink-0 text-[var(--dalet-olive-900)]"
+            />
+          </button>
+        </section>
+
+        {/* Coluna direita: cartão SIGNIFICADOS numerado */}
+        <section className="min-w-0 rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-7 shadow-sm">
+          <h4 className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--dalet-ink-muted)]">
+            Significados
+          </h4>
+          {senses.length === 0 ? (
+            <p className="mt-4 text-base text-[var(--dalet-ink-muted)]">
+              Definição não disponível nesta edição.
+            </p>
+          ) : (
+            <ol className="mt-2 divide-y divide-[var(--dalet-border)]">
+              {senses.map((sense, i) => (
+                <li key={i} className="flex items-baseline gap-4 py-4">
+                  <span className="shrink-0 font-serif text-lg text-[var(--dalet-wine)]">
+                    {i + 1}.
+                  </span>
+                  <span className="min-w-0 font-serif text-xl leading-relaxed text-[var(--dalet-ink)] break-words">
+                    {sense}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )}
+          <p className="mt-4 text-[13px] leading-relaxed text-[var(--dalet-ink-subtle)]">
+            {definitionNote}
+          </p>
+        </section>
+      </div>
+
+      {/* OCORRÊNCIAS NA BÍBLIA — cartões com a palavra correspondente
+          destacada só quando o mapeamento confirma */}
+      <section className="mt-14 space-y-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h4 className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--dalet-ink-muted)]">
+            Ocorrências na Bíblia
+          </h4>
+          <span className="font-dalet-mono text-sm text-[var(--dalet-gold-700)]">
+            {strongLoading && strongItems.length === 0
+              ? 'consultando…'
+              : `${strongTotal.toLocaleString('pt-BR')} ${
+                  strongTotal === 1 ? 'ocorrência' : 'ocorrências'
+                }`}
+          </span>
+        </div>
+        <p className="max-w-3xl text-[13px] leading-relaxed text-[var(--dalet-ink-subtle)]">
+          Toque num cartão para abrir o versículo no Leitor. A palavra
+          correspondente vem destacada apenas quando o mapeamento com o
+          original confirma a correspondência; sem confirmação, o
+          versículo aparece sem destaque.
+        </p>
+        {strongError ? (
+          <p className="text-sm text-[#844332]">{strongError}</p>
+        ) : strongItems.length === 0 && !strongLoading ? (
+          <p className="text-sm text-[var(--dalet-ink-muted)]">
+            Nenhuma ocorrência de {strongCode} no interlinear.
+          </p>
+        ) : (
+          <div className="space-y-4">
+            {strongItems.map(renderOccurrenceCardWeb)}
+          </div>
+        )}
+        {strongPage < strongPages && (
+          <DaletButton
+            variant="secondary"
+            size="sm"
+            onClick={loadMoreStrong}
+            disabled={strongLoading}
+          >
+            {strongLoading ? 'Carregando…' : 'Carregar mais ocorrências'}
+          </DaletButton>
+        )}
+        {strongItems.length > 0 && strongPage >= strongPages && (
+          <p className="text-[13px] text-[var(--dalet-ink-subtle)]">
+            Fim da lista — {strongTotal.toLocaleString('pt-BR')}{' '}
+            ocorrências no total.
+          </p>
+        )}
+      </section>
+
+      {/* NOTAS — sem base real: estado honesto, como no painel */}
+      <section className="mt-12 space-y-1.5">
+        <h4 className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--dalet-ink-muted)]">
+          Notas
+        </h4>
+        <p className="text-base leading-relaxed text-[var(--dalet-ink-muted)]">
+          Ainda não há notas de estudo revisadas para esta palavra na base
+          do Dalet.
+        </p>
+      </section>
+
+      {/* REFERÊNCIAS CRUZADAS do versículo de origem */}
+      <section className="mt-12 space-y-2 border-t border-[var(--dalet-border)] pt-6">
+        <h4 className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--dalet-ink-muted)]">
+          Referências cruzadas
+        </h4>
+        <p className="text-[15px] leading-relaxed text-[var(--dalet-ink-subtle)]">
+          Passagens ligadas a {reference} na base clássica de referências
+          cruzadas, das mais relevantes para as menos.
+        </p>
+        <CrossReferencesList
+          bookId={context.bookId}
+          chapter={context.chapter}
+          verse={context.verse}
+          onJumpToReference={onJumpToReference}
+          pageSize={10}
+        />
+      </section>
+
+      {/* Estudos relacionados — só o que já existe de verdade */}
+      <section className="mt-12 space-y-2 border-t border-[var(--dalet-border)] pt-6">
+        <h4 className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--dalet-ink-muted)]">
+          Estudos relacionados
+        </h4>
+        <div className="flex flex-wrap gap-1.5">
+          <DaletButton
+            variant="secondary"
+            size="sm"
+            leadingIcon={<DaletIcon name="search" size={14} />}
+            onClick={() => onOpenDictionary('pesquisa-avancada', word)}
+          >
+            Pesquisa Avançada
+          </DaletButton>
+          <DaletButton
+            variant="secondary"
+            size="sm"
+            leadingIcon={<DaletIcon name="book" size={14} />}
+            onClick={() => onOpenDictionary('concordancia-biblica', word)}
+          >
+            Concordância
+          </DaletButton>
+          <DaletButton
+            variant="secondary"
+            size="sm"
+            leadingIcon={<DaletIcon name="book-marked" size={14} />}
+            onClick={() => onOpenDictionary('dicionario-strong', word)}
+          >
+            Dicionário Strong
+          </DaletButton>
+        </div>
+      </section>
+
+      {onOpenBookSelector && (
+        <button
+          type="button"
+          onClick={onOpenBookSelector}
+          className="mt-12 min-h-[52px] w-full rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-3 py-3 text-base font-semibold text-[var(--dalet-olive-900)] transition-colors hover:border-[var(--dalet-gold-500)] cursor-pointer"
+        >
+          Trocar livro · ver os 66 livros
+        </button>
+      )}
+    </>,
   );
 }
