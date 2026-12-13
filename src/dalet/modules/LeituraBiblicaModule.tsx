@@ -16,7 +16,6 @@ import { ReaderVerseList } from '../components/reader/ReaderVerseList';
 import { ReaderToolsRail } from '../components/reader/ReaderToolsRail';
 import {
   ReaderChapterCards,
-  ReaderListenCard,
 } from '../components/reader/ReaderChapterCards';
 import { ReaderToolsMenu } from '../components/reader/ReaderToolsMenu';
 import { ReaderStudyPanel } from '../components/reader/ReaderStudyPanel';
@@ -1698,7 +1697,7 @@ export default function LeituraBiblicaModule({
           ficaria fora do fundo do bloco fixo e o texto vazaria por
           cima do cabeçalho ao rolar (print de Genildo, 13 dez 2026).
           O respiro superior mora dentro do bloco fixo, apertado
-          (pt-2/lg:pt-3) para o título ficar encostado no topo e o
+          (pt-1.5/lg:pt-2) para o título ficar encostado no topo e o
           texto ganhar altura de leitura (pedido de 13 dez 2026). */}
       <div className="relative min-w-0 flex-1 lg:overflow-y-auto lg:px-10 lg:pb-7 lg:pt-0 xl:px-14">
       <div
@@ -1728,12 +1727,12 @@ export default function LeituraBiblicaModule({
             : readerHeaderCollapsed
               ? // Recolhido + anotações: faixa do livro/capítulo e a
                 // barra escura logo abaixo, fundo opaco e linha.
-                'dalet-linen-texture border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)] pb-2.5 pt-1'
+                'dalet-linen-texture border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)] pb-1.5 pt-1'
               : // Expandido: fundo opaco do tema em toda a largura e
                 // altura do bloco (respiro superior apertado dentro
                 // do fundo, título encostado no topo), para o texto
                 // passar por baixo sem vazar por cima.
-                'dalet-linen-texture border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)] pb-2.5 pt-2 lg:pt-3'
+                'dalet-linen-texture border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)] pb-1.5 pt-1.5 lg:pb-2 lg:pt-2'
         }`}
       >
           <button
@@ -1869,7 +1868,7 @@ export default function LeituraBiblicaModule({
           !annotationMode &&
           !loadingChapter &&
           verses.length > 0 && (
-            <div className="mt-2">
+            <div className="mt-1.5">
               <ReaderChapterCards
                 currentBook={currentBook}
                 onOpenAtlas={() => onNavigateModule('atlas-biblico')}
@@ -1916,19 +1915,6 @@ export default function LeituraBiblicaModule({
               setStudyToolRequest(null);
               setVerseScopeOpen(true);
             }}
-          />
-        )}
-
-      {!readerHeaderCollapsed &&
-        !annotationMode &&
-        !loadingChapter &&
-        verses.length > 0 && (
-          <ReaderListenCard
-            currentBook={currentBook}
-            currentChapter={currentChapter}
-            playing={audioOpen && audioStatus === 'playing'}
-            disabled={loadingChapter || verses.length === 0}
-            onToggleListen={handleToggleAudioFromHeader}
           />
         )}
 
