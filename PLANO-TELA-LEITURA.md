@@ -66,7 +66,7 @@ Legenda: **Existe** = já funciona; **Parcial** = existe em outra tela/forma ou 
 | Modo Estudo | Existe na web | Pinta só palavras com ligação confirmada ao original. Fichamento/notas de margem/cartão do versículo são etapa posterior. |
 | Capítulo anterior/próximo | Existe | Navegação real entre capítulos/livros. |
 | Tocador de áudio completo | Parcial: áudio por voz do aparelho, versículo a versículo | Play/pausa, anterior/seguinte, velocidade e voz existem; progresso fino, tela cheia e áudio gravado são etapas posteriores/licença. |
-| Aa — letra, fonte e cores de leitura | Parcial: tamanho e temas | Fonte de leitura adicional precisa ser livre e leve; cores já são os três temas. |
+| Aa — menu LEITURA (tamanho, leitura limpa, letra, fundo, cor do original, espaço, marcadores) | **Feito localmente em 13 dez 2026, aguardando publicação** | Cartão flutuante na web, folha de baixo para cima no celular; escolhas salvas no aparelho (`readerDisplayPrefs.ts`). Fundo ganhou o tema **Preto** (app todo). Marcadores só onde há conteúdo real. |
 | Interlinear embaixo de cada versículo | Falta nessa forma | Tokens reais por capítulo; “escolher o que aparece” controla pronúncia/significado/gramática/Strong. Tradução PT por palavra depende da Fase 2b. |
 | Ferramentas (chave inglesa) | Parcial: atalhos no menu/barra | Modal reunindo ferramentas reais; item sem base entra apagado/“Em preparação”. |
 | Seletor de versão | Existe ARC/CVC | Novas versões só com licença/base própria. |
@@ -165,3 +165,17 @@ Legenda: **Existe** = já funciona; **Parcial** = existe em outra tela/forma ou 
 - Conteúdo clássico só de domínio público/licença verificada, com crédito; nunca copiar nem consultar tradução protegida para conferir.
 - Arquivos de código abaixo de ~90 KB por causa do limite de envio ao GitHub.
 - Cada etapa só publica com aprovação de Genildo e verificação antes do relatório.
+
+
+### Menu Aa "LEITURA" (13 dez 2026, local, aguardando publicação)
+
+Pedido de Genildo a partir de print do painel de leitura do modelo — só arranjo e funções, identidade do Dalet. Entregue localmente:
+
+- **Tamanho da letra** A−/A+ de 1 em 1 (15–24px), porcentagem em relação ao padrão 18px = 100% e "Voltar ao padrão".
+- **Leitura limpa** (interruptor): desliga a pintura das palavras ligadas ao original; o toque continua abrindo a ficha da palavra.
+- **Letra**: Clássica (Georgia serifada), Moderna (Plus Jakarta Sans) e Confortável (Lora com respiro entre letras, carregada no `index.html`) aplicadas ao texto e aos subtítulos.
+- **Fundo** Claro / Linho (pergaminho, o "sépia" do Dalet) / Escuro / **Preto** novo — tema global, vale para o app todo (tokens em `dalet-theme.css`, variante da tela inicial em `inicio-home.css`, ciclo dos botões de tema inclui o Preto), escolha salva.
+- **Cor do original**: amostras Aa em verde-petróleo (padrão), azul, roxo, verde, vinho e marrom, com variantes claras para Escuro/Preto e contraste acima de 4,5:1 conferido; a pintura continua só na web (Modo Estudo), como já era — no celular o texto segue limpo e a cor vale quando a pintura existir.
+- **Espaço entre linhas** Normal/Amplo.
+- **Marcadores nos números** (interruptor): pontinho vinho sob o número só onde há conteúdo extra real — comentário clássico cobrindo o versículo, esboço/estudo clássico com ele como texto-base (Versículo Vivo) ou piloto "Até onde o texto vai"; pontinho da cor do número para marcação do usuário (favorito/nota/destaque). Nada de sinal inventado.
+- Painel: cartão flutuante ancorado no cabeçalho na web (lg+), folha subindo de baixo para cima no celular, sem rolagem horizontal. As opções duplicadas saíram do popover de configurações (que ficou com ir para versículo e histórico). Preferências em `src/dalet/services/readerDisplayPrefs.ts` (`dalet_reader_display_prefs_v1`), painel em `ReaderReadingSettings.tsx`.
