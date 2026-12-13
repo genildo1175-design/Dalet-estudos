@@ -62,6 +62,38 @@
   --home-quiz-wrong-ink: #FADCD7;
 }
 
+/* Tema Linho / Pergaminho na tela inicial: mesma paleta quente do
+   Leitor (fundo pergaminho, tinta marrom, dourado/ocre e roxo-vinho),
+   para o tema valer de forma coerente no app inteiro. */
+.dalet-home-scope[data-home-theme='linen'] {
+  --home-bg: #FAF3E3;
+  --home-surface: #FFF9EC;
+  --home-surface-soft: #F3E8CF;
+  --home-nav-bg: rgba(255, 249, 236, 0.96);
+  --home-border: #E2D2B4;
+  --home-ink: #2E241B;
+  --home-ink-muted: #5E5042;
+  --home-ink-subtle: #6B5A49;
+  --home-teal: #1F5F5B;
+  --home-teal-deep: #174743;
+  --home-blue: #205E63;
+  --home-blue-soft: #E4EFEA;
+  --home-gold: #A97A2A;
+  --home-gold-ink: #6E4E10;
+  --home-purple: #5E2B6E;
+  --home-purple-soft: #F0E6F2;
+  --home-input-bg: #FFF9EC;
+  --home-input-ink: #2E241B;
+  --home-input-placeholder: #6B5A49;
+  --home-input-border: rgba(122, 85, 20, 0.35);
+  --home-quiz-correct-bg: #E7F0E4;
+  --home-quiz-correct-border: #1F5F5B;
+  --home-quiz-correct-ink: #174743;
+  --home-quiz-wrong-bg: #F7E8DC;
+  --home-quiz-wrong-border: #8C3524;
+  --home-quiz-wrong-ink: #642117;
+}
+
 .dalet-home-card {
   background-color: var(--home-surface);
   border: 1px solid var(--home-border);

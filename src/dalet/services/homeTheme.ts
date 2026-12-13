@@ -1,6 +1,25 @@
 import { useCallback, useSyncExternalStore } from 'react';
 
-export type DaletHomeTheme = 'light' | 'dark';
+export type DaletHomeTheme = 'light' | 'linen' | 'dark';
+
+/** Ordem do ciclo dos botões de tema: Claro → Linho → Escuro → Claro. */
+export const DALET_THEME_ORDER: DaletHomeTheme[] = ['light', 'linen', 'dark'];
+
+export const DALET_THEME_LABELS: Record<DaletHomeTheme, string> = {
+  light: 'Claro',
+  linen: 'Linho',
+  dark: 'Escuro',
+};
+
+export function getNextDaletTheme(theme: DaletHomeTheme): DaletHomeTheme {
+  const index = DALET_THEME_ORDER.indexOf(theme);
+  return DALET_THEME_ORDER[(index + 1) % DALET_THEME_ORDER.length];
+}
+
+function parseStoredTheme(value: string | null): DaletHomeTheme {
+  return value === 'dark' || value === 'linen' ? value : 'light';
+}
+
 export type DaletTheme = DaletHomeTheme;
 
 const STORAGE_KEY = 'dalet-home-theme';
@@ -9,7 +28,7 @@ export function getStoredHomeTheme(): DaletHomeTheme {
   if (typeof window === 'undefined') return 'light';
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    return saved === 'dark' ? 'dark' : 'light';
+    return parseStoredTheme(saved);
   } catch {
     return 'light';
   }
@@ -20,7 +39,8 @@ function applyThemeToDocument(theme: DaletHomeTheme): void {
   const root = document.documentElement;
   root.classList.toggle('dark', theme === 'dark');
   root.setAttribute('data-dalet-theme', theme);
-  root.style.colorScheme = theme;
+  // Linho é um tema claro quente (pergaminho): controles nativos claros.
+  root.style.colorScheme = theme === 'dark' ? 'dark' : 'light';
 }
 
 let currentTheme: DaletHomeTheme = getStoredHomeTheme();
@@ -56,7 +76,7 @@ function subscribe(listener: () => void): () => void {
 
   const handleStorage = (event: StorageEvent) => {
     if (event.key === STORAGE_KEY) {
-      currentTheme = event.newValue === 'dark' ? 'dark' : 'light';
+      currentTheme = parseStoredTheme(event.newValue);
       applyThemeToDocument(currentTheme);
       notifyListeners();
     }
@@ -79,18 +99,27 @@ function getServerSnapshot(): DaletHomeTheme {
 
 /**
  * Hook global único do DALET ESTUDOS baseado em useSyncExternalStore
- * para sincronizar o tema claro/escuro entre cabeçalho, documento raiz,
- * página inicial e todos os módulos e micronúcleos.
+ * para sincronizar o tema (Claro, Linho/pergaminho ou Escuro) entre
+ * cabeçalho, documento raiz, página inicial e todos os módulos.
+ * O segundo retorno avança no ciclo Claro → Linho → Escuro; o terceiro
+ * escolhe um tema específico. A escolha fica salva neste aparelho.
  */
-export function useDaletHomeTheme(): [DaletHomeTheme, () => void] {
+export function useDaletHomeTheme(): [
+  DaletHomeTheme,
+  () => void,
+  (theme: DaletHomeTheme) => void,
+] {
   const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   const toggleTheme = useCallback(() => {
-    const next: DaletHomeTheme = currentTheme === 'light' ? 'dark' : 'light';
-    setStoredHomeTheme(next);
+    setStoredHomeTheme(getNextDaletTheme(currentTheme));
   }, []);
 
-  return [theme, toggleTheme];
+  const setTheme = useCallback((nextTheme: DaletHomeTheme) => {
+    setStoredHomeTheme(nextTheme);
+  }, []);
+
+  return [theme, toggleTheme, setTheme];
 }
 
 export const useDaletTheme = useDaletHomeTheme;

@@ -17,7 +17,11 @@ import {
 import type { ChapterAudioStatus } from '../ChapterAudioBar';
 import { READER_DEFAULT_FONT_SIZE_PX } from '../../services/readerPersistenceService';
 import type { ReaderHistoryEntry } from '../../services/readerPersistenceService';
-import type { DaletHomeTheme } from '../../services/homeTheme';
+import {
+  DALET_THEME_LABELS,
+  DALET_THEME_ORDER,
+  type DaletHomeTheme,
+} from '../../services/homeTheme';
 import type { DaletModuleId } from '../../types/navigation';
 import { MAX_FONT_SIZE, MIN_FONT_SIZE } from './readerShared';
 
@@ -66,7 +70,7 @@ export interface ReaderChapterHeaderProps {
   settingsOpen: boolean;
   showInlineMarkers: boolean;
   studyMode: boolean;
-  toggleHomeTheme: () => void;
+  setHomeTheme: (theme: DaletHomeTheme) => void;
   toolbarPopoversRef: RefObject<HTMLDivElement | null>;
   typographyOpen: boolean;
   updateFontSize: (nextSize: number) => void;
@@ -119,7 +123,7 @@ export function ReaderChapterHeader({
   settingsOpen,
   showInlineMarkers,
   studyMode,
-  toggleHomeTheme,
+  setHomeTheme,
   toolbarPopoversRef,
   typographyOpen,
   updateFontSize,
@@ -676,15 +680,35 @@ export function ReaderChapterHeader({
               />
             </label>
 
-            <div className="flex items-center justify-between gap-2 text-xs text-[var(--dalet-ink)] pt-1 border-t border-[var(--dalet-border)]">
-              <span>Aparência</span>
-              <button
-                type="button"
-                onClick={toggleHomeTheme}
-                className="rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-ivory)] px-2.5 py-1 text-[11px] font-medium text-[var(--dalet-olive-950)] hover:border-[var(--dalet-gold-600)] cursor-pointer"
+            <div className="space-y-1.5 pt-1 border-t border-[var(--dalet-border)]">
+              <p className="text-xs font-medium text-[var(--dalet-olive-950)]">
+                Aparência
+              </p>
+              <div
+                role="group"
+                aria-label="Tema do aplicativo"
+                className="grid grid-cols-3 gap-1 rounded-md bg-[var(--dalet-ivory)] border border-[var(--dalet-border)] p-1"
               >
-                {homeTheme === 'light' ? 'Tema escuro' : 'Tema claro'}
-              </button>
+                {DALET_THEME_ORDER.map((themeOption) => (
+                  <button
+                    key={themeOption}
+                    type="button"
+                    onClick={() => setHomeTheme(themeOption)}
+                    aria-pressed={homeTheme === themeOption}
+                    className={`min-h-[44px] rounded px-1 text-[11px] font-medium transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                      homeTheme === themeOption
+                        ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                        : 'text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
+                    }`}
+                  >
+                    {DALET_THEME_LABELS[themeOption]}
+                  </button>
+                ))}
+              </div>
+              <p className="text-[11px] leading-snug text-[var(--dalet-ink-subtle)]">
+                Linho é o tema pergaminho de leitura. Vale para todo o app
+                e fica salvo neste aparelho.
+              </p>
             </div>
 
             <div className="pt-1 border-t border-[var(--dalet-border)] flex items-center justify-between text-xs">

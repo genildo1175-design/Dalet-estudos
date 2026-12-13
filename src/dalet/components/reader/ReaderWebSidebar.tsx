@@ -11,7 +11,11 @@ import { DaletBrandMark } from '../../ui/DaletBrandMark';
 import { DaletIcon } from '../../ui';
 import type { BiblicalBook } from '../../data/biblicalBooks';
 import type { BibleTranslationId } from '../../services/biblicalTextService';
-import type { DaletHomeTheme } from '../../services/homeTheme';
+import {
+  DALET_THEME_LABELS,
+  getNextDaletTheme,
+  type DaletHomeTheme,
+} from '../../services/homeTheme';
 import type { DaletModuleId } from '../../types/navigation';
 
 export interface ReaderWebSidebarProps {
@@ -66,7 +70,7 @@ export function ReaderWebSidebar({
       {/* ===== Menu lateral esquerdo — só na versão web (lg+) ===== */}
       <aside
         aria-label="Menu do Leitor"
-        className="hidden lg:flex w-[300px] shrink-0 flex-col border-r border-[var(--dalet-border)] bg-[var(--dalet-surface)]"
+        className="hidden lg:flex w-[300px] shrink-0 flex-col border-r border-[var(--dalet-border)] bg-[var(--dalet-reader-sidebar)]"
       >
         <div className="flex h-16 shrink-0 items-center border-b border-[var(--dalet-border)] px-4">
           <DaletBrandMark size="sm" tone="olive" />
@@ -329,10 +333,8 @@ export function ReaderWebSidebar({
           <button
             type="button"
             onClick={toggleHomeTheme}
-            aria-label={
-              homeTheme === 'light' ? 'Usar tema escuro' : 'Usar tema claro'
-            }
-            title={homeTheme === 'light' ? 'Tema escuro' : 'Tema claro'}
+            aria-label={`Tema atual: ${DALET_THEME_LABELS[homeTheme]}. Usar tema ${DALET_THEME_LABELS[getNextDaletTheme(homeTheme)]}`}
+            title={`Tema: ${DALET_THEME_LABELS[homeTheme]} · tocar para ${DALET_THEME_LABELS[getNextDaletTheme(homeTheme)]}`}
             className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--dalet-border)] text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
           >
             <DaletIcon name="palette" size={16} />

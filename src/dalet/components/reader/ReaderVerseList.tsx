@@ -206,7 +206,7 @@ export function ReaderVerseList({
                               ? `h-6 w-6 rounded-full border text-xs font-bold text-[var(--dalet-olive-950)] ${highlightOption.swatchClass}`
                               : isSelected || isFocused
                                 ? 'h-6 w-6 rounded-full bg-[var(--dalet-gold-100)] text-xs font-bold text-[var(--dalet-olive-950)] lg:h-7 lg:w-7 lg:bg-[var(--dalet-gold-600)] lg:text-white'
-                                : 'min-h-[24px] min-w-[24px] rounded-full text-[13px] font-medium text-[#6D3BB3]/85 dark:text-[var(--dalet-gold-400)] hover:bg-[var(--dalet-gold-100)]'
+                                : 'min-h-[24px] min-w-[24px] rounded-full text-[13px] font-medium text-[var(--dalet-verse-number)] hover:bg-[var(--dalet-gold-100)]'
                           }`}
                         >
                           {verse.number}
@@ -215,7 +215,7 @@ export function ReaderVerseList({
                         {showInlineMarkers && hasVerseMarker && (
                           <span
                             aria-hidden="true"
-                            className="h-1.5 w-1.5 rounded-full bg-[#6D3BB3] dark:bg-[var(--dalet-gold-400)]"
+                            className="h-1.5 w-1.5 rounded-full bg-[var(--dalet-verse-number)]"
                           />
                         )}
                       </div>
@@ -325,7 +325,7 @@ export function ReaderVerseList({
                                   title={`Estudar “${part.clean}” — ocorrências em toda a Bíblia`}
                                   className={`cursor-pointer rounded-sm hover:bg-[var(--dalet-gold-100)] hover:text-[var(--dalet-olive-950)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${wordClass} ${
                                     isLinkedWord
-                                      ? 'lg:text-[#2F5D62] dark:lg:text-[#8FD0C2]'
+                                      ? 'lg:text-[var(--dalet-linked-word)]'
                                       : ''
                                   }`}
                                 >

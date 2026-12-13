@@ -42,6 +42,14 @@
   --dalet-wine: #7A2434;
   --dalet-danger: #9B3A2E;
 
+  /* Leitor: números, palavras ligadas ao original e superfícies próprias */
+  --dalet-verse-number: #6D3BB3;
+  --dalet-linked-word: #2F5D62;
+  --dalet-reader-sidebar: #FFFFFF;
+  --dalet-annotation-bar-bg: #23272B;
+  --dalet-annotation-bar-text: #F3F0E8;
+  --dalet-original-word: #8C2F2E;
+
   /* Tokens invariantes para superfícies escuras institucionais e modais */
   --dalet-on-dark: #F5F5F0;
   --dalet-gold-on-dark: #E0BA61;
@@ -52,6 +60,96 @@
   --dalet-font-display: 'Cormorant Garamond', Georgia, serif;
   --dalet-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --dalet-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/*
+ * Tema Linho / Pergaminho (12 dez 2026, pedido de Genildo a partir de
+ * prints de referência): leitura em fundo marfim quente, tinta
+ * marrom-escura, dourado/ocre nos destaques, roxo-vinho nos subtítulos
+ * e números e verde-petróleo nas palavras ligadas ao original.
+ * Vale para o app inteiro pelos mesmos tokens — com força no Leitor
+ * (texto, cabeçalho, menu lateral web, barras e painéis). Contrastes
+ * conferidos sobre o fundo #FAF3E3: tinta 13,7:1, tinta suave 7,0:1,
+ * subtítulo/número 9,3:1, palavra ligada 6,7:1, dourado de texto 6,1:1
+ * e branco sobre o dourado do marcador 5,3:1.
+ */
+html[data-dalet-theme='linen'] {
+  color-scheme: light;
+
+  /* Fundo pergaminho e superfícies um pouco mais claras */
+  --dalet-ivory: #FAF3E3;
+  --dalet-ivory-soft: #F3E8CF;
+  --dalet-surface: #FFF9EC;
+  --dalet-surface-subtle: #F7ECD4;
+
+  /* Marrom quente no lugar do verde-oliva (títulos, botões, links) */
+  --dalet-olive-950: #2B2118;
+  --dalet-olive-900: #43301F;
+  --dalet-olive-800: #5A4028;
+  --dalet-olive-700: #735334;
+  --dalet-olive-100: #EADFC6;
+  --dalet-olive-50: #F5EBD7;
+
+  /* Dourado/ocre dos destaques e do marcador do versículo */
+  --dalet-gold-700: #7A5514;
+  --dalet-gold-600: #8F621B;
+  --dalet-gold-500: #A97A2A;
+  --dalet-gold-300: #D8B878;
+  --dalet-gold-100: #F3E3BC;
+
+  /* Tinta marrom-escura quente e bordas de pergaminho */
+  --dalet-ink: #2E241B;
+  --dalet-ink-muted: #5E5042;
+  --dalet-ink-subtle: #6B5A49;
+  --dalet-border: #E2D2B4;
+  --dalet-border-strong: #C9B183;
+
+  /* Aliases semânticos */
+  --dalet-text: var(--dalet-ink);
+  --dalet-text-muted: var(--dalet-ink-muted);
+  --dalet-text-subtle: var(--dalet-ink-subtle);
+  --dalet-olive: #43301F;
+  --dalet-olive-deep: #2B2118;
+  --dalet-on-olive: #FFF9EC;
+  --dalet-gold: #8A5F18;
+  /* Roxo-vinho: subtítulos de seção e números de versículo. */
+  --dalet-wine: #5E2B6E;
+  --dalet-danger: #8C3524;
+
+  /* Leitor: menu lateral um tom mais fundo que o texto, barra de
+     anotações em marrom escuro quente e palavra no original em roxo. */
+  --dalet-verse-number: #5E2B6E;
+  --dalet-linked-word: #1F5F5B;
+  --dalet-reader-sidebar: #F3E8CF;
+  --dalet-annotation-bar-bg: #33261B;
+  --dalet-annotation-bar-text: #FFF3D6;
+  --dalet-original-word: #5E2B6E;
+
+  --dalet-on-dark: #FFF9EC;
+  --dalet-gold-on-dark: #E8C476;
+  --dalet-teal-showcase: #43301F;
+  --dalet-scrim: rgba(62, 44, 24, 0.45);
+}
+
+/* Trama de linho bem discreta sobre o fundo pergaminho (só no tema
+   Linho): duas direções de fio em ocre quase transparente, sem
+   atrapalhar a leitura do texto por cima. */
+html[data-dalet-theme='linen'] .dalet-linen-texture {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(122, 85, 20, 0.028) 0,
+      rgba(122, 85, 20, 0.028) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(122, 85, 20, 0.022) 0,
+      rgba(122, 85, 20, 0.022) 1px,
+      transparent 1px,
+      transparent 4px
+    );
 }
 
 html.dark,
@@ -97,6 +195,14 @@ html[data-dalet-theme='dark'] {
   /* Vinho claro para o subtítulo continuar legível no fundo escuro. */
   --dalet-wine: #E8A3AD;
   --dalet-danger: #E88477;
+
+  /* Leitor no tema escuro */
+  --dalet-verse-number: #DFB85C;
+  --dalet-linked-word: #8FD0C2;
+  --dalet-reader-sidebar: #1D2320;
+  --dalet-annotation-bar-bg: #23272B;
+  --dalet-annotation-bar-text: #F3F0E8;
+  --dalet-original-word: #8C2F2E;
 
   /* Tokens invariantes para superfícies escuras institucionais e modais */
   --dalet-on-dark: #F5F5F0;
