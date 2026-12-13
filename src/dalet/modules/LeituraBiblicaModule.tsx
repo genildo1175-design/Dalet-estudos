@@ -1,4 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react';
+import { DaletIcon } from '../ui';
 import type { VerseAnnotation } from '../components/VerseStudyPanel';
 import type { WordStudyContext } from '../components/WordStudySheet';
 import { ReaderWebSidebar } from '../components/reader/ReaderWebSidebar';
@@ -187,6 +195,73 @@ export default function LeituraBiblicaModule({
     applyReaderLinkedColor(displayPrefs.linkedColor);
   }, [displayPrefs.linkedColor]);
   const toolbarPopoversRef = useRef<HTMLDivElement | null>(null);
+  // Bloco superior fixo (13 dez 2026, prints de Genildo): cabeçalho +
+  // cartões ficam parados no topo, com a linha divisória embaixo,
+  // enquanto o texto rola por baixo. A seta no topo direito recolhe
+  // o bloco e deixa só o texto; a escolha fica salva no aparelho.
+  // A altura medida alimenta o scroll-margin dos versículos, para a
+  // navegação nunca parar com o versículo escondido atrás do bloco.
+  const stickyHeaderRef = useRef<HTMLDivElement | null>(null);
+  const [stickyHeaderHeight, setStickyHeaderHeight] = useState<number>(0);
+  useEffect(() => {
+    const element = stickyHeaderRef.current;
+    if (!element) return;
+    const updateHeight = () => {
+      const nextHeight = Math.ceil(element.getBoundingClientRect().height);
+      setStickyHeaderHeight((prev) =>
+        prev === nextHeight ? prev : nextHeight,
+      );
+    };
+    updateHeight();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  const readerHeaderCollapsed = displayPrefs.headerCollapsed;
+  const pendingHeaderToggleScrollRef = useRef<{
+    scroller: HTMLElement;
+    scrollTop: number;
+    headerHeight: number;
+  } | null>(null);
+  const toggleReaderHeaderCollapsed = () => {
+    const element = stickyHeaderRef.current;
+    if (element) {
+      let scroller: HTMLElement | null = element.parentElement;
+      while (scroller) {
+        const overflowY = window.getComputedStyle(scroller).overflowY;
+        if (overflowY === 'auto' || overflowY === 'scroll') break;
+        scroller = scroller.parentElement;
+      }
+      const scrollElement =
+        scroller ??
+        (document.scrollingElement as HTMLElement | null) ??
+        document.documentElement;
+      pendingHeaderToggleScrollRef.current = {
+        scroller: scrollElement,
+        scrollTop: scrollElement.scrollTop,
+        headerHeight: element.getBoundingClientRect().height,
+      };
+    }
+    if (!readerHeaderCollapsed) {
+      setTypographyOpen(false);
+      setSettingsOpen(false);
+    }
+    updateDisplayPrefs({ headerCollapsed: !readerHeaderCollapsed });
+  };
+  useLayoutEffect(() => {
+    const pending = pendingHeaderToggleScrollRef.current;
+    const element = stickyHeaderRef.current;
+    if (!pending || !element) return;
+    pendingHeaderToggleScrollRef.current = null;
+    if (pending.scrollTop <= 0) return;
+    const heightDelta =
+      element.getBoundingClientRect().height - pending.headerHeight;
+    pending.scroller.scrollTop = Math.max(
+      0,
+      pending.scrollTop + heightDelta,
+    );
+  }, [readerHeaderCollapsed]);
 
   const [verses, setVerses] = useState<ReaderVerse[]>([]);
   // Subtítulos de seção (Almeida 1911, domínio público, ortografia
@@ -1602,7 +1677,53 @@ export default function LeituraBiblicaModule({
       />
 
       <div className="relative min-w-0 flex-1 lg:overflow-y-auto lg:px-10 lg:py-7 xl:px-14">
-      <div className="mx-auto w-full max-w-[800px] space-y-3 px-4 sm:px-6 lg:px-0">
+      <div
+        className="mx-auto w-full max-w-[800px] space-y-3 px-4 sm:px-6 lg:px-0"
+        style={
+          {
+            '--dalet-reader-sticky-height': `${stickyHeaderHeight}px`,
+          } as CSSProperties
+        }
+      >
+      {/* Bloco superior fixo: cabeçalho + cartões parados no topo,
+          linha divisória embaixo e texto rolando por baixo. A seta
+          no topo direito recolhe o bloco (só texto + seta) e traz
+          de volta; no modo de anotações a barra escura continua
+          visível mesmo com o cabeçalho recolhido. */}
+      <div
+        ref={stickyHeaderRef}
+        id="dalet-reader-fixed-header"
+        className={`dalet-linen-texture sticky top-0 z-40 -mx-4 border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)] px-4 pt-9 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 lg:pt-0 ${
+          readerHeaderCollapsed && !annotationMode
+            ? 'min-h-11 pb-2'
+            : 'pb-3'
+        }`}
+      >
+          <button
+            type="button"
+            onClick={toggleReaderHeaderCollapsed}
+            aria-expanded={!readerHeaderCollapsed}
+            aria-controls="dalet-reader-fixed-header"
+            aria-label={
+              readerHeaderCollapsed
+                ? 'Mostrar cabeçalho e cartões do capítulo'
+                : 'Recolher cabeçalho e cartões — ler só o texto'
+            }
+            title={
+              readerHeaderCollapsed
+                ? 'Mostrar cabeçalho'
+                : 'Recolher cabeçalho'
+            }
+            className="absolute right-4 top-0 inline-flex h-9 w-9 items-center justify-center rounded-full text-[var(--dalet-ink-muted)] transition-colors hover:bg-[var(--dalet-ivory-soft)] hover:text-[var(--dalet-olive-950)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] sm:right-6 lg:-right-9"
+          >
+            <DaletIcon
+              name={readerHeaderCollapsed ? 'chevron-down' : 'chevron-up'}
+              size={20}
+            />
+          </button>
+
+        {!readerHeaderCollapsed && (
+          <div className="mt-1">
       <ReaderChapterHeader
         annotationMode={annotationMode}
         audioOpen={audioOpen}
@@ -1653,7 +1774,11 @@ export default function LeituraBiblicaModule({
         verses={verses}
         webSearchInputRef={webSearchInputRef}
       />
+          </div>
+        )}
 
+        {annotationMode && (
+          <div className="mt-3">
       <ReaderAnnotationBar
         annotationHelpOpen={annotationHelpOpen}
         annotationMode={annotationMode}
@@ -1667,6 +1792,22 @@ export default function LeituraBiblicaModule({
         setAnnotationTool={setAnnotationTool}
         undoAnnotation={undoAnnotation}
       />
+          </div>
+        )}
+
+        {!readerHeaderCollapsed &&
+          !annotationMode &&
+          !loadingChapter &&
+          verses.length > 0 && (
+            <div className="mt-3">
+              <ReaderChapterCards
+                currentBook={currentBook}
+                onOpenAtlas={() => onNavigateModule('atlas-biblico')}
+                onOpenTool={setStudyToolRequest}
+              />
+            </div>
+          )}
+      </div>
 
       {storageNotice && (
         <div
@@ -1686,13 +1827,10 @@ export default function LeituraBiblicaModule({
         </div>
       )}
 
-      {!annotationMode && !loadingChapter && verses.length > 0 && (
-        <>
-          <ReaderChapterCards
-            currentBook={currentBook}
-            onOpenAtlas={() => onNavigateModule('atlas-biblico')}
-            onOpenTool={setStudyToolRequest}
-          />
+      {!readerHeaderCollapsed &&
+        !annotationMode &&
+        !loadingChapter &&
+        verses.length > 0 && (
           <ReaderToolsRail
             annotationMode={annotationMode}
             currentBook={currentBook}
@@ -1709,8 +1847,7 @@ export default function LeituraBiblicaModule({
               setVerseScopeOpen(true);
             }}
           />
-        </>
-      )}
+        )}
 
       <ReaderVerseList
         annotationMode={annotationMode}
