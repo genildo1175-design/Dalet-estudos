@@ -389,6 +389,7 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
   useEffect(() => {
     let cancelled = false;
     let map: MapLibreMap | null = null;
+    let resizeObserver: ResizeObserver | null = null;
     styleLoadedRef.current = false;
     failedModesRef.current = new Set();
     tileErrorTimestampsRef.current = [];
@@ -445,6 +446,18 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
           touchPitch: false,
         });
         mapRef.current = map;
+        // O CSS do MapLibre põe position:relative no recipiente e,
+        // por não estar numa camada do Tailwind, vence o absolute da
+        // tela: só com inset-0 a altura encolhia e o mapa desenhava
+        // numa faixa no topo (confirmado em computador e no celular
+        // de Genildo, 13 dez 2026). O recipiente tem largura/altura
+        // explícitas abaixo; aqui o mapa recalcula ao montar e sempre
+        // que a área mudar (rotação, barra do navegador, janela).
+        map.resize();
+        if (typeof ResizeObserver !== 'undefined' && mapHostRef.current) {
+          resizeObserver = new ResizeObserver(() => map?.resize());
+          resizeObserver.observe(mapHostRef.current);
+        }
         map.touchZoomRotate.disableRotation();
         map.on('zoom', () => {
           const z = map!.getZoom();
@@ -589,6 +602,7 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
     })();
     return () => {
       cancelled = true;
+      resizeObserver?.disconnect();
       window.clearTimeout(watchdog);
       if (eventTimerRef.current) window.clearTimeout(eventTimerRef.current);
       markersRef.current.forEach((marker) => marker.remove());
@@ -831,7 +845,7 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
         aria-label={`Atlas Bíblico: ${activeTitle}`}
         onClick={() => setOpenPanel(null)}
       >
-        <div ref={mapHostRef} className="absolute inset-0" />
+        <div ref={mapHostRef} className="absolute inset-0 h-full w-full" />
 
         {tilesFailed ? (
           <FallbackCoastline
