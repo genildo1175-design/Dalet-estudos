@@ -1,0 +1,1676 @@
+{
+ "bookId": "joa",
+ "chapter": 1,
+ "lexico": {
+  "intro": "João 1 apresenta Jesus antes de contar qualquer milagre: primeiro quem ele é (o Verbo junto de Deus), depois quem testemunha dele (João Batista) e quem começa a segui-lo. Repare nos verbos: do Verbo se diz que ele 'era'; das coisas criadas e de João, que 'vieram a existir' e 'surgiu'. Palavras como luz, vida, testemunho, crer, ver e permanecer voltam o capítulo inteiro e preparam todo o evangelho.",
+  "verses": [
+   {
+    "verse": 1,
+    "translation": "No princípio já existia o Verbo; o Verbo estava junto de Deus, e o Verbo era Deus.",
+    "keywords": [
+     {
+      "code": "G0746",
+      "original": "ἀρχή",
+      "transliteration": "archē",
+      "meaning": "princípio, origem",
+      "note": "A palavra abre o evangelho com eco deliberado do início da criação, mas aqui não marca o começo do Verbo. Ela situa o Verbo já presente antes de tudo o que viria a existir, como origem anterior ao tempo criado."
+     },
+     {
+      "code": "G3056",
+      "original": "λόγος",
+      "transliteration": "logos",
+      "meaning": "palavra, Verbo",
+      "note": "É o sujeito das três afirmações do versículo: já existia, estava junto de Deus e era Deus. Ao chamá-lo de Verbo, João o apresenta como a Palavra pessoal de Deus, por quem Deus se expressa e se dá a conhecer."
+     },
+     {
+      "code": "G4314",
+      "original": "πρός",
+      "transliteration": "pros",
+      "meaning": "junto de, em direção a",
+      "note": "Com o acusativo, πρός indica relação voltada para alguém, não simples proximidade espacial. O Verbo estava em comunhão viva e face a face com Deus, distinto dele e, ao mesmo tempo, intimamente ligado a ele."
+     }
+    ],
+    "structure": "Três frases curtas ligadas por 'e', em ritmo de hino, apresentam existência, relação e identidade do Verbo. Cada frase acrescenta um passo: já era, estava com Deus e era Deus."
+   },
+   {
+    "verse": 2,
+    "translation": "Ele já existia no princípio, junto de Deus.",
+    "keywords": [
+     {
+      "code": "G3778",
+      "original": "οὗτος",
+      "transliteration": "houtos",
+      "meaning": "este, ele",
+      "note": "O demonstrativo 'este' retoma o Verbo do versículo anterior e o coloca novamente diante do leitor. Funciona como resumo e ponte: tudo o que foi afirmado dele continua valendo antes de o texto falar da criação."
+     },
+     {
+      "code": "G0746",
+      "original": "ἀρχή",
+      "transliteration": "archē",
+      "meaning": "princípio",
+      "note": "A repetição de 'no princípio' fecha a abertura em forma de moldura e reforça a anterioridade do Verbo. Ele não surge com o mundo criado; já estava junto de Deus quando o princípio é mencionado."
+     }
+    ],
+    "structure": "Versículo-resumo que repete a abertura e fecha o primeiro movimento do prólogo. Só depois dessa moldura o texto passa a falar da criação e da luz."
+   },
+   {
+    "verse": 3,
+    "translation": "Tudo veio a existir por meio dele; e, sem ele, nada do que existe veio a existir.",
+    "keywords": [
+     {
+      "code": "G3956",
+      "original": "πᾶς",
+      "transliteration": "pas",
+      "meaning": "todo, tudo",
+      "note": "No neutro plural, 'todas as coisas' abrange a totalidade do que existe, sem deixar área fora da mediação do Verbo. O alcance universal prepara o contraste com a recusa que o mundo fará dele em [[1:10]]."
+     },
+     {
+      "code": "G1096",
+      "original": "γίνομαι",
+      "transliteration": "ginomai",
+      "meaning": "vir a existir, tornar-se",
+      "note": "O aoristo de γίνομαι descreve o que veio a existir, em contraste com o imperfeito 'era' dito do Verbo. As coisas criadas têm começo; o Verbo, não, e é por meio dele que elas passam a existir."
+     },
+     {
+      "code": "G5565",
+      "original": "χωρίς",
+      "transliteration": "chōris",
+      "meaning": "sem, à parte de",
+      "note": "A preposição sustenta a negação enfática da segunda metade: nada do que existe foi feito à parte dele. João afirma a mesma verdade pelo avesso, fechando qualquer exceção à obra criadora do Verbo."
+     }
+    ],
+    "structure": "Afirmação positiva seguida de negação reforçada, movimento típico do estilo de João. O que foi dito de um modo é selado pelo avesso, sem deixar exceção."
+   },
+   {
+    "verse": 4,
+    "translation": "Nele estava a vida, e a vida era a luz das pessoas.",
+    "keywords": [
+     {
+      "code": "G2222",
+      "original": "ζωή",
+      "transliteration": "zōē",
+      "meaning": "vida",
+      "note": "A vida estava nele como fonte própria, não como dom recebido de fora em algum momento. Por isso, ao longo do evangelho, quem se liga a ele recebe vida que não depende apenas da existência natural."
+     },
+     {
+      "code": "G5457",
+      "original": "φῶς",
+      "transliteration": "phōs",
+      "meaning": "luz",
+      "note": "A vida que há no Verbo não fica escondida: manifesta-se como luz para as pessoas. Luz aqui é revelação e orientação, a presença de Deus tornando-se visível e capaz de guiar a humanidade."
+     },
+     {
+      "code": "G0444",
+      "original": "ἄνθρωπος",
+      "transliteration": "anthrōpos",
+      "meaning": "ser humano",
+      "note": "O genitivo plural mostra o destino dessa luz: os seres humanos em geral, sem restrição a um povo. Desde o prólogo, o alcance do Verbo é universal, ainda que nem todos o reconheçam."
+     }
+    ],
+    "structure": "Duas afirmações encadeadas ligam vida e luz: a vida está nele e essa vida é luz para as pessoas. O versículo passa da fonte ao alcance universal do dom."
+   },
+   {
+    "verse": 5,
+    "translation": "A luz brilha na escuridão, e a escuridão não a venceu.",
+    "keywords": [
+     {
+      "code": "G5457",
+      "original": "φῶς",
+      "transliteration": "phōs",
+      "meaning": "luz",
+      "note": "Agora a luz é sujeito ativo e o verbo está no presente: ela brilha de modo contínuo dentro da escuridão. Não se trata de um clarão passado, mas de presença que continua agindo no mundo."
+     },
+     {
+      "code": "G4653",
+      "original": "σκοτία",
+      "transliteration": "skotia",
+      "meaning": "escuridão, trevas",
+      "note": "A escuridão é o ambiente hostil onde a luz brilha e que tenta resistir a ela. Em João, trevas não são só ausência de luz, mas a condição de quem se fecha à revelação de Deus."
+     },
+     {
+      "code": "G2638",
+      "original": "καταλαμβάνω",
+      "transliteration": "katalambanō",
+      "meaning": "alcançar, dominar, compreender",
+      "note": "O aoristo negado pode soar como 'dominar/vencer' e também 'compreender/apreender'. Nos dois sentidos a frase é forte: as trevas nem derrotaram a luz nem conseguiram contê-la ou entendê-la por completo."
+     }
+    ],
+    "structure": "O contraste entre luz e trevas, que atravessará todo o evangelho, aparece pela primeira vez. A luz age no presente e as trevas não obtêm a vitória."
+   },
+   {
+    "verse": 6,
+    "translation": "Surgiu um homem enviado por Deus; o nome dele era João.",
+    "keywords": [
+     {
+      "code": "G0649",
+      "original": "ἀποστέλλω",
+      "transliteration": "apostellō",
+      "meaning": "enviar com missão",
+      "note": "O particípio perfeito passivo indica alguém enviado com missão e que permanece nessa condição. João não aparece por iniciativa própria nem como centro da história; sua autoridade vem de Deus, que o enviou."
+     },
+     {
+      "code": "G3686",
+      "original": "ὄνομα",
+      "transliteration": "onoma",
+      "meaning": "nome",
+      "note": "O nome só é dado depois de se declarar de quem ele vem, e isso ordena a leitura da cena. Antes de ser 'João', ele é o enviado; sua identidade se define pela tarefa de testemunhar."
+     }
+    ],
+    "structure": "Saída do hino para a história: depois das afirmações eternas, entra a testemunha humana enviada por Deus. O nome de João só vem depois da sua missão."
+   },
+   {
+    "verse": 7,
+    "translation": "Ele veio para testemunhar a respeito da luz, a fim de que todos cressem por meio dele.",
+    "keywords": [
+     {
+      "code": "G3141",
+      "original": "μαρτυρία",
+      "transliteration": "martyria",
+      "meaning": "testemunho",
+      "note": "O substantivo define a missão de João antes de qualquer ação dele ser narrada. Testemunho, neste evangelho, é apontar para outro com base no que se viu, e não falar de si mesmo."
+     },
+     {
+      "code": "G3140",
+      "original": "μαρτυρέω",
+      "transliteration": "martyreō",
+      "meaning": "testemunhar, dar testemunho",
+      "note": "O verbo no subjuntivo, dentro da oração de finalidade, repete o substantivo e reforça a função dele. João veio 'para testemunhar': sua vinda inteira é explicada pelo alvo de indicar a luz."
+     },
+     {
+      "code": "G4100",
+      "original": "πιστεύω",
+      "transliteration": "pisteuō",
+      "meaning": "crer, confiar",
+      "note": "O aoristo subjuntivo 'para que todos cressem' mostra o objetivo final do testemunho. João não busca seguidores para si; por meio dele, todos são conduzidos a confiar naquele de quem ele fala."
+     }
+    ],
+    "structure": "A dupla finalidade, marcada por 'para que', organiza o versículo: testemunhar a respeito da luz e conduzir todos à fé. João é meio; o fim é a fé dos outros."
+   },
+   {
+    "verse": 8,
+    "translation": "Ele não era a luz; veio para testemunhar a respeito da luz.",
+    "keywords": [
+     {
+      "code": "G1565",
+      "original": "ἐκεῖνος",
+      "transliteration": "ekeinos",
+      "meaning": "aquele, ele",
+      "note": "O demonstrativo enfático 'aquele/ele' distingue João da luz de que ele fala. A correção é necessária porque o leitor poderia confundir a testemunha com a própria realidade testemunhada."
+     },
+     {
+      "code": "G5457",
+      "original": "φῶς",
+      "transliteration": "phōs",
+      "meaning": "luz",
+      "note": "A luz é negada a João e, ao mesmo tempo, afirmada como tema do testemunho dele. Ele não é a fonte; é a voz que aponta para a fonte, como o capítulo repetirá em [[1:20]] e [[3:28]]."
+     }
+    ],
+    "structure": "Negação e correção se sucedem: quem João não é, e para que ele veio. O versículo protege a distinção entre a testemunha e a luz testemunhada."
+   },
+   {
+    "verse": 9,
+    "translation": "A luz verdadeira, que ilumina toda pessoa, estava vindo ao mundo.",
+    "keywords": [
+     {
+      "code": "G0228",
+      "original": "ἀληθινός",
+      "transliteration": "alēthinos",
+      "meaning": "verdadeiro, genuíno",
+      "note": "ἀληθινός indica o genuíno e pleno, em contraste com cópias, sombras ou antecipações. A luz que vem não é uma luz entre outras, mas a luz verdadeira, à qual todas as demais se referem."
+     },
+     {
+      "code": "G5461",
+      "original": "φωτίζω",
+      "transliteration": "phōtizō",
+      "meaning": "iluminar, dar luz",
+      "note": "O presente 'ilumina' descreve ação contínua sobre cada pessoa que vem ao mundo. Ninguém fica fora do alcance dessa iluminação, embora a resposta de cada um à luz varie, como mostrará [[3:19]]."
+     },
+     {
+      "code": "G2889",
+      "original": "κόσμος",
+      "transliteration": "kosmos",
+      "meaning": "mundo",
+      "note": "O mundo é o destino da vinda da luz, o espaço humano onde ela se fará presente. Em João, κόσμος pode ser a criação amada por Deus e também a humanidade que resiste a ele."
+     }
+    ],
+    "structure": "O texto retoma a luz, agora chamada verdadeira, e prepara a entrada dela no mundo. É a ponte entre o testemunho de João e a rejeição narrada a seguir."
+   },
+   {
+    "verse": 10,
+    "translation": "Ele estava no mundo; o mundo veio a existir por meio dele, mas o mundo não o reconheceu.",
+    "keywords": [
+     {
+      "code": "G2889",
+      "original": "κόσμος",
+      "transliteration": "kosmos",
+      "meaning": "mundo",
+      "note": "Repetido três vezes, o mundo muda de papel a cada frase: lugar onde ele estava, obra feita por meio dele e sujeito que não o reconheceu. A repetição concentra a ironia trágica do versículo."
+     },
+     {
+      "code": "G1097",
+      "original": "γινώσκω",
+      "transliteration": "ginōskō",
+      "meaning": "conhecer, reconhecer",
+      "note": "O aoristo negado aponta uma falha concreta de reconhecimento, não simples falta de informação. O mundo não reconheceu o próprio Criador presente no meio dele, e essa cegueira prepara a recusa do versículo seguinte."
+     }
+    ],
+    "structure": "Ironia trágica em três frases curtas: ele estava no mundo, o mundo foi feito por ele e o mundo não o reconheceu. A repetição de 'mundo' aperta o contraste."
+   },
+   {
+    "verse": 11,
+    "translation": "Veio para o que era seu, e os seus não o acolheram.",
+    "keywords": [
+     {
+      "code": "G2398",
+      "original": "ἴδιος",
+      "transliteration": "idios",
+      "meaning": "próprio, seu",
+      "note": "A mesma raiz aparece no neutro, 'o que era seu', e no masculino, 'os seus'. O jogo de palavras mostra que ele veio para o seu próprio domínio e para o seu próprio povo."
+     },
+     {
+      "code": "G3880",
+      "original": "παραλαμβάνω",
+      "transliteration": "paralambanō",
+      "meaning": "receber, acolher junto de si",
+      "note": "παραλαμβάνω é acolher junto de si, receber em casa; o aoristo negado registra a recusa. Não foi falta de oportunidade: os seus não acolheram quem veio justamente para eles."
+     }
+    ],
+    "structure": "Paralelismo curto e doloroso: ele veio para os seus e os seus não o acolheram. A proximidade da relação torna a recusa ainda mais marcante."
+   },
+   {
+    "verse": 12,
+    "translation": "Mas a todos que o receberam, aos que creem no nome dele, ele deu o direito de se tornarem filhos de Deus.",
+    "keywords": [
+     {
+      "code": "G2983",
+      "original": "λαμβάνω",
+      "transliteration": "lambanō",
+      "meaning": "receber, acolher",
+      "note": "Receber, aqui, contrapõe-se diretamente à recusa de [[1:11]] e marca a virada do prólogo. O aoristo descreve quem o acolheu de fato, abrindo caminho para o dom de se tornarem filhos de Deus."
+     },
+     {
+      "code": "G1849",
+      "original": "ἐξουσία",
+      "transliteration": "exousia",
+      "meaning": "autoridade, direito",
+      "note": "ἐξουσία não é mera possibilidade nem esforço humano: é direito e autoridade concedidos por ele. Tornar-se filho de Deus é apresentado como dom autorizado pelo Verbo, não como conquista de quem crê."
+     },
+     {
+      "code": "G5043",
+      "original": "τέκνον",
+      "transliteration": "teknon",
+      "meaning": "filho, criança",
+      "note": "τέκνον nomeia a nova condição de quem o recebe: filho, criança gerada por Deus. A palavra prepara o versículo seguinte, que explicará essa filiação como nascimento que não vem de origem humana."
+     },
+     {
+      "code": "G4100",
+      "original": "πιστεύω",
+      "transliteration": "pisteuō",
+      "meaning": "crer, confiar",
+      "note": "O particípio presente 'os que creem' explica quem são os que o receberam. Receber e crer no nome dele são duas faces da mesma resposta: acolher a pessoa e confiar em quem ele é."
+     }
+    ],
+    "structure": "A virada começa com 'mas': da recusa ao dom dado a quem recebe e crê. O versículo abre a segunda metade do prólogo, centrada na nova filiação."
+   },
+   {
+    "verse": 13,
+    "translation": "Eles nasceram não de sangue, nem da vontade da carne, nem da vontade de um homem, mas de Deus.",
+    "keywords": [
+     {
+      "code": "G0129",
+      "original": "αἷμα",
+      "transliteration": "haima",
+      "meaning": "sangue",
+      "note": "'Sangues', no plural, é a primeira origem humana negada: a descendência natural. Ninguém se torna filho de Deus apenas por linhagem, herança familiar ou pertencimento étnico ao povo da aliança."
+     },
+     {
+      "code": "G2307",
+      "original": "θέλημα",
+      "transliteration": "thelēma",
+      "meaning": "vontade, desejo",
+      "note": "A vontade é mencionada duas vezes, a da carne e a do homem, fechando as vias humanas de geração. O contraste final é absoluto: essa vida nova não nasce de desejo humano, mas de Deus."
+     },
+     {
+      "code": "G4561",
+      "original": "σάρξ",
+      "transliteration": "sarx",
+      "meaning": "carne",
+      "note": "Carne, aqui, é a condição humana natural, com seus limites e impulsos, não apenas o corpo físico. O que a carne gera permanece no plano natural; por isso o nascimento decisivo precisa vir de Deus."
+     },
+     {
+      "code": "G1080",
+      "original": "γεννάω",
+      "transliteration": "gennaō",
+      "meaning": "gerar, nascer",
+      "note": "O aoristo passivo 'foram gerados' coloca Deus como agente do nascimento. Quem crê não se gera a si mesmo: é gerado por Deus, ideia que Jesus retomará com Nicodemos em [[3:3]]."
+     }
+    ],
+    "structure": "Três negações de origem humana preparam uma única afirmação final: nasceram de Deus. A estrutura de exclusão deixa a ação divina como única explicação."
+   },
+   {
+    "verse": 14,
+    "translation": "E o Verbo se fez carne e habitou entre nós; vimos a glória dele, glória como a do Filho único vindo do Pai, cheio de graça e de verdade.",
+    "keywords": [
+     {
+      "code": "G3056",
+      "original": "λόγος",
+      "transliteration": "logos",
+      "meaning": "palavra, Verbo",
+      "note": "O Verbo retorna como sujeito depois do trecho sobre João e a fé, e o prólogo chega ao seu centro. É o mesmo que estava junto de Deus no princípio, agora entrando na história humana."
+     },
+     {
+      "code": "G4561",
+      "original": "σάρξ",
+      "transliteration": "sarx",
+      "meaning": "carne",
+      "note": "Dizer que o Verbo se fez carne afirma humanidade real, com corpo, limites e mortalidade, sem que ele deixe de ser quem é. João não fala de aparência humana, mas de assumir de fato a nossa condição."
+     },
+     {
+      "code": "G4637",
+      "original": "σκηνόω",
+      "transliteration": "skēnoō",
+      "meaning": "armar tenda, habitar",
+      "note": "O verbo evoca armar tenda e habitar no meio do povo, como a presença de Deus no deserto. O Verbo não visita de longe: mora entre nós, e sua glória pode ser contemplada de perto."
+     },
+     {
+      "code": "G5485",
+      "original": "χάρις",
+      "transliteration": "charis",
+      "meaning": "graça, favor",
+      "note": "Graça, ao lado da verdade, descreve a plenitude do Filho único vindo do Pai. Não é favor vago, mas a bondade de Deus presente nele e comunicada a quem o recebe, como dirá [[1:16]]."
+     }
+    ],
+    "structure": "Centro do prólogo: encarnação, morada entre nós e glória contemplada pelas testemunhas. O 'nós' entra em cena e o Verbo eterno se torna visível na história."
+   },
+   {
+    "verse": 15,
+    "translation": "João testemunha a respeito dele e proclama: 'Este é aquele de quem eu disse: o que vem depois de mim passou à minha frente, porque já existia antes de mim.'",
+    "keywords": [
+     {
+      "code": "G3140",
+      "original": "μαρτυρέω",
+      "transliteration": "martyreō",
+      "meaning": "testemunhar",
+      "note": "O presente 'testemunha' faz a voz de João continuar ecoando dentro do prólogo, mesmo antes da narrativa começar. O testemunho dele não é episódio encerrado; acompanha a leitura de todo o capítulo."
+     },
+     {
+      "code": "G2896",
+      "original": "κράζω",
+      "transliteration": "krazō",
+      "meaning": "clamar, proclamar em voz alta",
+      "note": "κράζω indica proclamar em voz alta, com insistência pública, não sussurrar uma opinião. João anuncia diante de todos que aquele que vem depois dele já existia antes dele."
+     },
+     {
+      "code": "G4413",
+      "original": "πρῶτος",
+      "transliteration": "prōtos",
+      "meaning": "primeiro, anterior",
+      "note": "πρῶτος aqui vale como 'anterior', primeiro em existência, não apenas em importância. A precedência de Jesus sobre João se explica pela sua existência anterior, ligando o testemunho ao 'no princípio' de [[1:1]]."
+     }
+    ],
+    "structure": "O testemunho de João é inserido dentro do prólogo, ligando hino e narrativa. Sua voz confirma, já aqui, a anterioridade daquele que vem depois dele."
+   },
+   {
+    "verse": 16,
+    "translation": "Porque da plenitude dele todos nós recebemos, e graça sobre graça.",
+    "keywords": [
+     {
+      "code": "G4138",
+      "original": "πλήρωμα",
+      "transliteration": "plērōma",
+      "meaning": "plenitude, totalidade",
+      "note": "A plenitude é a totalidade abundante que há nele, da qual a comunidade recebe sem esgotá-la. O versículo muda o foco do 'ele' para o 'nós': o dom contemplado no prólogo chega aos crentes."
+     },
+     {
+      "code": "G5485",
+      "original": "χάρις",
+      "transliteration": "charis",
+      "meaning": "graça",
+      "note": "Graça repetida, com a preposição ἀντί, sugere uma graça nova sucedendo a anterior, como onda após onda. O recebimento é contínuo: não um favor único e encerrado, mas suprimento que se renova."
+     },
+     {
+      "code": "G0473",
+      "original": "ἀντί",
+      "transliteration": "anti",
+      "meaning": "em lugar de, em troca de",
+      "note": "ἀντί carrega a ideia de 'em lugar de' ou 'em troca de', e por isso a frase soa como graça tomando o lugar de graça. Cada dom recebido é seguido de outro, sem que a fonte se esgote."
+     }
+    ],
+    "structure": "Do 'ele' para o 'nós': a comunidade recebe da plenitude dele, graça sobre graça. O versículo explica como o dom contemplado chega à vida dos crentes."
+   },
+   {
+    "verse": 17,
+    "translation": "Porque a lei foi dada por meio de Moisés; a graça e a verdade vieram por meio de Jesus Cristo.",
+    "keywords": [
+     {
+      "code": "G3551",
+      "original": "νόμος",
+      "transliteration": "nomos",
+      "meaning": "lei",
+      "note": "A lei é apresentada como dom dado, não como invenção humana nem como peso sem origem. O verbo passivo 'foi dada' reconhece Deus como doador, ainda que a mediação tenha sido de Moisés."
+     },
+     {
+      "code": "G3475",
+      "original": "Μωϋσῆς",
+      "transliteration": "Mōysēs",
+      "meaning": "Moisés",
+      "note": "Moisés é o mediador por meio de quem a lei foi dada, em paralelismo com Jesus Cristo. O contraste não o diminui como pessoa; mostra que a mediação decisiva, de graça e verdade, é outra."
+     },
+     {
+      "code": "G0225",
+      "original": "ἀλήθεια",
+      "transliteration": "alētheia",
+      "meaning": "verdade",
+      "note": "A verdade, junto com a graça, caracteriza o que veio por meio de Jesus Cristo. Em João, verdade não é só informação correta, mas a realidade de Deus revelada e presente na pessoa do Filho."
+     },
+     {
+      "code": "G5547",
+      "original": "Χριστός",
+      "transliteration": "Christos",
+      "meaning": "Cristo, Ungido",
+      "note": "É a primeira nomeação completa, Jesus Cristo, depois de o prólogo falar do Verbo, da luz e do Filho único. O leitor agora sabe, sem rodeio, de quem toda a abertura estava falando."
+     }
+    ],
+    "structure": "Paralelismo de contrastes opõe Moisés a Jesus Cristo e o 'foi dada' ao 'vieram'. Lei e graça-verdade são colocadas lado a lado sem se anularem como dom."
+   },
+   {
+    "verse": 18,
+    "translation": "Ninguém jamais viu Deus; o Deus único, que está junto do Pai, foi quem o deu a conhecer.",
+    "keywords": [
+     {
+      "code": "G3708",
+      "original": "ὁράω",
+      "transliteration": "horaō",
+      "meaning": "ver",
+      "note": "O perfeito 'viu', negado com 'jamais', afirma que ninguém, em tempo algum, viu Deus diretamente. Essa invisibilidade não é o fim da frase: ela prepara a revelação feita pelo Filho único."
+     },
+     {
+      "code": "G3439",
+      "original": "μονογενής",
+      "transliteration": "monogenēs",
+      "meaning": "único, unigênito",
+      "note": "μονογενής indica o único da sua espécie, o Filho sem igual, aqui chamado também de Deus no texto da base. Ele não é um mensageiro entre outros; sua relação com o Pai é exclusiva."
+     },
+     {
+      "code": "G2859",
+      "original": "κόλπος",
+      "transliteration": "kolpos",
+      "meaning": "seio, colo, junto ao peito",
+      "note": "O seio ou colo é imagem de intimidade máxima, de estar junto ao peito do Pai. Quem revela Deus não fala de fora: conhece o Pai na proximidade mais profunda, como em [[1:1]] ele estava junto de Deus."
+     },
+     {
+      "code": "G1834",
+      "original": "ἐξηγέομαι",
+      "transliteration": "exēgeomai",
+      "meaning": "explicar, dar a conhecer",
+      "note": "ἐξηγέομαι é explicar, expor, dar a conhecer com clareza. O Filho 'explica' o Deus invisível: torna conhecido, em palavras e em vida, quem ninguém jamais viu."
+     }
+    ],
+    "structure": "O prólogo se fecha indo do Deus invisível ao Filho que o dá a conhecer. A última palavra da abertura é revelação, preparando o testemunho narrado a seguir."
+   },
+   {
+    "verse": 19,
+    "translation": "E este é o testemunho de João, quando os judeus de Jerusalém enviaram sacerdotes e levitas para lhe perguntar: 'Quem és tu?'",
+    "keywords": [
+     {
+      "code": "G3141",
+      "original": "μαρτυρία",
+      "transliteration": "martyria",
+      "meaning": "testemunho",
+      "note": "O narrador abre a parte histórica nomeando o que segue como o testemunho de João. O leitor deve ouvir o interrogatório não como curiosidade, mas como declaração pública sobre quem João é e quem ele anuncia."
+     },
+     {
+      "code": "G2409",
+      "original": "ἱερεύς",
+      "transliteration": "hiereus",
+      "meaning": "sacerdote",
+      "note": "Sacerdotes fazem parte da delegação oficial enviada de Jerusalém para identificar João. A pergunta vem do centro religioso, o que dá peso institucional à cena e às negativas que João dará."
+     },
+     {
+      "code": "G3019",
+      "original": "Λευίτης",
+      "transliteration": "Leuitēs",
+      "meaning": "levita",
+      "note": "Os levitas, auxiliares do templo, acompanham os sacerdotes na delegação. Sua presença reforça que se trata de uma apuração oficial sobre a identidade e a autoridade de João."
+     },
+     {
+      "code": "G2065",
+      "original": "ἐρωτάω",
+      "transliteration": "erōtaō",
+      "meaning": "perguntar, interrogar",
+      "note": "O verbo de perguntar, com a oração de finalidade, mostra que a missão deles era interrogar: 'Quem és tu?'. A identidade de João é a questão em jogo, e a resposta dele apontará para outro."
+     }
+    ],
+    "structure": "Início da narrativa histórica: delegação enviada, pergunta de identificação e expectativa no ar. O cenário sai do hino e entra num dia concreto junto ao Jordão."
+   },
+   {
+    "verse": 20,
+    "translation": "Ele confessou, e não negou; confessou: 'Eu não sou o Cristo.'",
+    "keywords": [
+     {
+      "code": "G3670",
+      "original": "ὁμολογέω",
+      "transliteration": "homologeō",
+      "meaning": "confessar, declarar abertamente",
+      "note": "Confessar, repetido duas vezes, sublinha declaração aberta e sem evasão. João não deixa margem para mal-entendido: afirma publicamente que não é o Cristo, recusando a honra que lhe oferecem."
+     },
+     {
+      "code": "G0720",
+      "original": "ἀρνέομαι",
+      "transliteration": "arneomai",
+      "meaning": "negar",
+      "note": "O aoristo 'não negou', emoldurando a confissão, mostra que ele não fugiu da pergunta nem se escondeu. A negativa sobre si mesmo é, na verdade, uma afirmação clara a serviço da verdade."
+     },
+     {
+      "code": "G5547",
+      "original": "χριστός",
+      "transliteration": "Christos",
+      "meaning": "Cristo, Ungido",
+      "note": "Cristo, o Ungido, é o título que João recusa para si logo na primeira resposta. Ao negá-lo, ele limpa o caminho para que a atenção se volte a quem realmente o é."
+     }
+    ],
+    "structure": "Tripla ênfase na confissão negativa de João: confessou, não negou, confessou. A repetição mostra que a recusa do título é parte central do testemunho."
+   },
+   {
+    "verse": 21,
+    "translation": "Perguntaram-lhe: 'Então, quem és? És Elias?' Ele disse: 'Não sou.' 'És o profeta?' Ele respondeu: 'Não.'",
+    "keywords": [
+     {
+      "code": "G2243",
+      "original": "Ἠλίας",
+      "transliteration": "Ēlias",
+      "meaning": "Elias",
+      "note": "Esperava-se o retorno de Elias antes da manifestação final de Deus, e a delegação testa essa possibilidade. João nega também esse papel, recusando cada título que pudesse desviar o foco de Jesus."
+     },
+     {
+      "code": "G4396",
+      "original": "προφήτης",
+      "transliteration": "prophētēs",
+      "meaning": "profeta",
+      "note": "O profeta, com artigo, aponta para a figura prometida semelhante a Moisés, esperada pelo povo. A terceira negativa fecha o cerco das identificações possíveis e força a pergunta seguinte da delegação."
+     },
+     {
+      "code": "G0611",
+      "original": "ἀποκρίνομαι",
+      "transliteration": "apokrinomai",
+      "meaning": "responder",
+      "note": "Responder aparece aqui e as falas de João ficam cada vez mais curtas: 'Não sou', 'Não'. A brevidade crescente mostra firmeza e recusa em alimentar expectativas sobre si mesmo."
+     }
+    ],
+    "structure": "Interrogatório em ritmo rápido, com perguntas encadeadas e negativas cada vez mais secas. Cada título proposto é recusado, estreitando o caminho até a autodefinição de João."
+   },
+   {
+    "verse": 22,
+    "translation": "Disseram-lhe, então: 'Quem és? Precisamos dar uma resposta a quem nos enviou. O que dizes de ti mesmo?'",
+    "keywords": [
+     {
+      "code": "G0612",
+      "original": "ἀπόκρισις",
+      "transliteration": "apokrisis",
+      "meaning": "resposta",
+      "note": "A delegação precisa de uma resposta apresentável a quem a enviou, e a pressão aumenta. Eles não buscam a verdade por si, mas um relatório que justifique a missão a Jerusalém."
+     },
+     {
+      "code": "G3992",
+      "original": "πέμπω",
+      "transliteration": "pempō",
+      "meaning": "enviar",
+      "note": "Quem os enviou aguarda prestação de contas, e isso explica a insistência do interrogatório. João, porém, não se define nos termos que eles esperam; definirá a si mesmo pela Escritura."
+     },
+     {
+      "code": "G4572",
+      "original": "σεαυτοῦ",
+      "transliteration": "seautou",
+      "meaning": "de ti mesmo",
+      "note": "'De ti mesmo' pede uma autodefinição: que João diga quem é com as próprias palavras. A resposta virá como citação profética, mostrando que ele se entende a partir da missão recebida."
+     }
+    ],
+    "structure": "A pressão da delegação cresce porque eles precisam responder a quem os enviou. A pergunta deixa de ser curiosidade e vira exigência de uma definição apresentável."
+   },
+   {
+    "verse": 23,
+    "translation": "Ele disse: 'Eu sou a voz de alguém que clama no deserto: Endireitai o caminho do Senhor', como disse o profeta Isaías.",
+    "keywords": [
+     {
+      "code": "G5456",
+      "original": "φωνή",
+      "transliteration": "phōnē",
+      "meaning": "voz",
+      "note": "João se define como voz, não como o centro nem como a palavra final. Uma voz existe para ser ouvida e depois sair de cena, apontando para aquele cujo caminho ela prepara."
+     },
+     {
+      "code": "G2048",
+      "original": "ἔρημος",
+      "transliteration": "erēmos",
+      "meaning": "deserto, lugar solitário",
+      "note": "O deserto é o cenário da pregação de João e da citação de Isaías. Longe do templo e da cidade, a voz clama num lugar solitário, e é para lá que as pessoas precisam sair."
+     },
+     {
+      "code": "G2116",
+      "original": "εὐθύνω",
+      "transliteration": "euthynō",
+      "meaning": "endireitar, tornar reto",
+      "note": "O imperativo 'endireitai' é ordem de preparar e tornar reto o caminho. Não é convite opcional: diante da vinda do Senhor, o povo é chamado a remover os obstáculos do caminho."
+     },
+     {
+      "code": "G3598",
+      "original": "ὁδός",
+      "transliteration": "hodos",
+      "meaning": "caminho, estrada",
+      "note": "O caminho é do Senhor, não de João; ele apenas o prepara. A imagem de estrada real sendo aplainada mostra que a missão de João é serviço a uma chegada maior que ele."
+     }
+    ],
+    "structure": "João se identifica por citação profética: voz que clama no deserto e prepara o caminho do Senhor. A Escritura, e não um título, define quem ele é."
+   },
+   {
+    "verse": 24,
+    "translation": "Os enviados eram dos fariseus.",
+    "keywords": [
+     {
+      "code": "G0649",
+      "original": "ἀποστέλλω",
+      "transliteration": "apostellō",
+      "meaning": "enviar",
+      "note": "O particípio 'enviados' retoma a delegação já apresentada e lembra que eles agem por ordem de outros. A nota do narrador prepara a pergunta mais afiada sobre o batismo de João."
+     },
+     {
+      "code": "G5330",
+      "original": "Φαρισαῖος",
+      "transliteration": "Pharisaios",
+      "meaning": "fariseu",
+      "note": "Os fariseus eram conhecidos pelo zelo pela lei e pelas tradições, e é desse grupo que vêm os enviados. Isso explica o interesse deles por autoridade, pureza e prática religiosa correta."
+     }
+    ],
+    "structure": "Nota breve do narrador identifica os enviados como fariseus e prepara a pergunta seguinte. O detalhe explica o foco deles em autoridade e prática religiosa."
+   },
+   {
+    "verse": 25,
+    "translation": "E perguntaram-lhe: 'Por que, então, batizas, se não és o Cristo, nem Elias, nem o profeta?'",
+    "keywords": [
+     {
+      "code": "G0907",
+      "original": "βαπτίζω",
+      "transliteration": "baptizō",
+      "meaning": "batizar, mergulhar",
+      "note": "Batizar é a prática de João que causa estranheza e motiva a pergunta. Se ele não é nenhuma das figuras esperadas, com que autoridade realiza um rito de purificação e arrependimento?"
+     },
+     {
+      "code": "G5547",
+      "original": "χριστός",
+      "transliteration": "Christos",
+      "meaning": "Cristo",
+      "note": "O título Cristo, primeiro recusado por João, é retomado na lógica da delegação. Para eles, sem um título reconhecido não há autoridade; João responderá apontando para alguém presente e desconhecido."
+     }
+    ],
+    "structure": "A lógica da delegação fica explícita: sem ser Cristo, Elias ou o profeta, por que batizas? A pergunta sobre o rito força João a apontar para outro."
+   },
+   {
+    "verse": 26,
+    "translation": "João respondeu: 'Eu batizo com água; no meio de vós está alguém que vós não conheceis.'",
+    "keywords": [
+     {
+      "code": "G0907",
+      "original": "βαπτίζω",
+      "transliteration": "baptizō",
+      "meaning": "batizar",
+      "note": "João assume o próprio batismo sem se defender com títulos, mas desloca o centro da conversa. 'Eu batizo' é só a primeira metade; a segunda aponta para alguém maior já presente entre eles."
+     },
+     {
+      "code": "G5204",
+      "original": "ὕδωρ",
+      "transliteration": "hydōr",
+      "meaning": "água",
+      "note": "A água é o elemento do batismo de João, sinal visível de arrependimento e purificação. Mais adiante, ele contrastará esse batismo com o batismo no Espírito Santo feito por Jesus, em [[1:33]]."
+     },
+     {
+      "code": "G3319",
+      "original": "μέσος",
+      "transliteration": "mesos",
+      "meaning": "meio, no meio de",
+      "note": "'No meio de vós' afirma presença já atual, não promessa distante. Aquele que a delegação procura identificar já está entre eles, embora ainda não reconhecido."
+     },
+     {
+      "code": "G1492",
+      "original": "οἶδα",
+      "transliteration": "oida",
+      "meaning": "saber, conhecer",
+      "note": "O perfeito de οἶδα indica saber estabelecido: eles não sabem quem está no meio deles. A ignorância da delegação contrasta com o testemunho de João, que sabe e aponta."
+     }
+    ],
+    "structure": "Contraste entre o batismo com água de João e alguém presente e desconhecido no meio deles. A resposta desvia o foco do precursor para o que já chegou."
+   },
+   {
+    "verse": 27,
+    "translation": "'É aquele que vem depois de mim, de quem não sou digno de desatar a correia da sandália.'",
+    "keywords": [
+     {
+      "code": "G0514",
+      "original": "ἄξιος",
+      "transliteration": "axios",
+      "meaning": "digno, merecedor",
+      "note": "João se declara não digno nem da tarefa mais baixa de servo diante do que vem. A comparação mede a grandeza de Jesus pela distância que o próprio precursor reconhece."
+     },
+     {
+      "code": "G3089",
+      "original": "λύω",
+      "transliteration": "lyō",
+      "meaning": "soltar, desatar",
+      "note": "Desatar a correia da sandália era serviço de escravo, feito aos pés do senhor. Ao dizer que nem isso merece fazer, João se coloca abaixo da função mais humilde."
+     },
+     {
+      "code": "G2438",
+      "original": "ἱμάντας",
+      "transliteration": "himantas",
+      "meaning": "correia, tira",
+      "note": "A correia é detalhe concreto que torna a humildade de João visível e quase tocável. Não é declaração abstrata de modéstia; é imagem doméstica de servidão recusada por indignidade."
+     },
+     {
+      "code": "G5266",
+      "original": "ὑπόδημα",
+      "transliteration": "hypodēma",
+      "meaning": "sandália, calçado",
+      "note": "A sandália completa a cena do servo ajoelhado diante do senhor que chega. Juntos, correia e sandália mostram que João não se compara a Jesus em nenhum nível de honra."
+     }
+    ],
+    "structure": "A imagem do servo que desata a sandália mede, por baixo, a grandeza do que vem depois de João. Quanto menor ele se declara, maior aparece aquele que anuncia."
+   },
+   {
+    "verse": 28,
+    "translation": "Isso aconteceu em Betânia, do outro lado do Jordão, onde João estava batizando.",
+    "keywords": [
+     {
+      "code": "G0963",
+      "original": "Βηθανία",
+      "transliteration": "Bēthania",
+      "meaning": "Betânia",
+      "note": "Esta Betânia, além do Jordão, é distinta da aldeia perto de Jerusalém ligada a Marta e Maria. O narrador situa a cena na margem oriental, onde João exercia seu batismo."
+     },
+     {
+      "code": "G4008",
+      "original": "πέραν",
+      "transliteration": "peran",
+      "meaning": "do outro lado, além",
+      "note": "'Do outro lado' coloca o episódio além do Jordão, fora do centro religioso de Jerusalém. É nesse lugar de margem que a delegação interrogou João e que Jesus será apresentado."
+     },
+     {
+      "code": "G2446",
+      "original": "Ἰορδάνης",
+      "transliteration": "Iordanēs",
+      "meaning": "Jordão",
+      "note": "O Jordão é rio de travessias decisivas na história de Israel e cenário do batismo de João. Suas águas ligam o arrependimento pregado ali à entrada numa vida nova."
+     }
+    ],
+    "structure": "Nota geográfica que fecha a cena da delegação e fixa o lugar: Betânia além do Jordão. O narrador encerra o interrogatório antes do anúncio do dia seguinte."
+   },
+   {
+    "verse": 29,
+    "translation": "No dia seguinte, João vê Jesus vindo em sua direção e diz: 'Eis o Cordeiro de Deus, que tira o pecado do mundo!'",
+    "keywords": [
+     {
+      "code": "G0286",
+      "original": "ἀμνός",
+      "transliteration": "amnos",
+      "meaning": "cordeiro",
+      "note": "Cordeiro de Deus é o título central dado a Jesus neste capítulo e resume sua missão. A imagem evoca sacrifício e entrega, e será repetida no dia seguinte diante dos discípulos, em [[1:36]]."
+     },
+     {
+      "code": "G0142",
+      "original": "αἴρω",
+      "transliteration": "airō",
+      "meaning": "levantar, tirar, carregar",
+      "note": "αἴρω pode significar levantar, carregar e tirar, e aqui as ideias se juntam. O Cordeiro carrega sobre si o pecado e, assim, o remove; não apenas o denuncia de longe."
+     },
+     {
+      "code": "G0266",
+      "original": "ἁμαρτία",
+      "transliteration": "hamartia",
+      "meaning": "pecado",
+      "note": "Pecado no singular, com artigo, aponta a realidade do pecado como um todo, não só atos isolados. O que o Cordeiro tira é a condição que separa o mundo de Deus."
+     },
+     {
+      "code": "G2889",
+      "original": "κόσμος",
+      "transliteration": "kosmos",
+      "meaning": "mundo",
+      "note": "O alcance da obra do Cordeiro é o mundo inteiro, o mesmo mundo que não o reconheceu em [[1:10]]. A missão anunciada por João já nasce com horizonte universal, não restrito a Israel."
+     }
+    ],
+    "structure": "Anúncio solene com 'Eis' apresenta identidade e missão de Jesus numa só frase. O Cordeiro de Deus tira o pecado do mundo, e o capítulo ganha seu centro."
+   },
+   {
+    "verse": 30,
+    "translation": "'Este é aquele de quem eu disse: depois de mim vem um homem que passou à minha frente, porque já existia antes de mim.'",
+    "keywords": [
+     {
+      "code": "G0435",
+      "original": "ἀνήρ",
+      "transliteration": "anēr",
+      "meaning": "homem, varão",
+      "note": "Jesus é apresentado como homem que vem depois de João na ordem pública do ministério. A humanidade dele é real, mas a frase seguinte mostrará que sua existência é anterior à do precursor."
+     },
+     {
+      "code": "G4413",
+      "original": "πρῶτος",
+      "transliteration": "prōtos",
+      "meaning": "primeiro, anterior",
+      "note": "Anterior em existência: ele já era antes de João nascer e pregar. Por isso passou à frente, e a precedência dele não depende de sucesso ou reconhecimento humano."
+     }
+    ],
+    "structure": "João repete, agora diante de Jesus presente, o dito já ouvido no prólogo. A repetição confirma que o anúncio anterior se referia a esta pessoa concreta."
+   },
+   {
+    "verse": 31,
+    "translation": "'Eu mesmo não o conhecia; mas vim batizar com água para que ele fosse manifestado a Israel.'",
+    "keywords": [
+     {
+      "code": "G1492",
+      "original": "οἶδα",
+      "transliteration": "oida",
+      "meaning": "saber, conhecer",
+      "note": "João confessa que ele mesmo não o conhecia antes da revelação recebida. Seu testemunho não nasce de intimidade prévia nem de combinação, mas do sinal que Deus lhe deu."
+     },
+     {
+      "code": "G5319",
+      "original": "φανερόω",
+      "transliteration": "phaneroō",
+      "meaning": "manifestar, tornar visível",
+      "note": "O subjuntivo passivo 'fosse manifestado' declara a finalidade do batismo de João. Batizar com água servia para tornar Jesus visível e reconhecível diante de Israel."
+     },
+     {
+      "code": "G2474",
+      "original": "Ἰσραήλ",
+      "transliteration": "Israēl",
+      "meaning": "Israel",
+      "note": "Israel é o povo a quem ele seria manifestado primeiro, destinatário das promessas. A apresentação pública de Jesus começa dentro da história da aliança, ainda que seu alcance seja o mundo."
+     }
+    ],
+    "structure": "Confissão e finalidade se juntam: João não o conhecia, mas veio batizar para que ele fosse manifestado a Israel. A ignorância inicial torna o testemunho mais confiável."
+   },
+   {
+    "verse": 32,
+    "translation": "João testemunhou, dizendo: 'Vi o Espírito descer do céu como pomba e pousar sobre ele.'",
+    "keywords": [
+     {
+      "code": "G4151",
+      "original": "πνεῦμα",
+      "transliteration": "pneuma",
+      "meaning": "Espírito, vento, sopro",
+      "note": "O Espírito desce e permanece sobre Jesus, marcando-o como aquele sobre quem Deus pousa de modo duradouro. Não é um toque passageiro, mas presença que fica e o capacita para a missão."
+     },
+     {
+      "code": "G2597",
+      "original": "καταβαίνω",
+      "transliteration": "katabainō",
+      "meaning": "descer",
+      "note": "O particípio 'descendo' descreve o movimento do céu para Jesus, visto por João. A iniciativa vem de cima: é Deus quem identifica e unge aquele que João anuncia."
+     },
+     {
+      "code": "G4058",
+      "original": "περιστερά",
+      "transliteration": "peristera",
+      "meaning": "pomba",
+      "note": "A forma de pomba torna visível a descida do Espírito para a testemunha. A imagem de mansidão e pouso combina com o verbo seguinte: ele desce e permanece sobre Jesus."
+     },
+     {
+      "code": "G3306",
+      "original": "μένω",
+      "transliteration": "menō",
+      "meaning": "permanecer, ficar",
+      "note": "Permanecer é palavra-chave deste evangelho e aqui indica que o Espírito não visita e parte. Ele pousa e fica sobre Jesus, sinal pelo qual João o reconheceria, conforme [[1:33]]."
+     }
+    ],
+    "structure": "Relato de visão em três movimentos: o Espírito desce, em forma de pomba, e permanece sobre Jesus. Cada detalhe prepara o sinal explicado no versículo seguinte."
+   },
+   {
+    "verse": 33,
+    "translation": "'Eu não o conhecia; mas quem me enviou a batizar com água me disse: aquele sobre quem vires o Espírito descer e pousar, esse é quem batiza com o Espírito Santo.'",
+    "keywords": [
+     {
+      "code": "G3992",
+      "original": "πέμπω",
+      "transliteration": "pempō",
+      "meaning": "enviar",
+      "note": "Quem enviou João a batizar é o mesmo que lhe deu previamente o sinal de reconhecimento. O testemunho dele se apoia numa palavra recebida e depois confirmada pelo que viu."
+     },
+     {
+      "code": "G0907",
+      "original": "βαπτίζω",
+      "transliteration": "baptizō",
+      "meaning": "batizar",
+      "note": "O mesmo verbo batizar é usado para João, com água, e para Jesus, com o Espírito Santo. O contraste mostra a diferença de nível entre a preparação e o dom que Jesus traz."
+     },
+     {
+      "code": "G4151",
+      "original": "πνεῦμα",
+      "transliteration": "pneuma",
+      "meaning": "Espírito",
+      "note": "O Espírito é ao mesmo tempo o sinal pelo qual João reconhece Jesus e o dom que Jesus comunicará. Quem recebe o Espírito de modo permanente é quem batiza com o Espírito."
+     },
+     {
+      "code": "G0040",
+      "original": "ἅγιος",
+      "transliteration": "hagios",
+      "meaning": "santo",
+      "note": "Santo qualifica o Espírito como o Espírito de Deus, separado e puro, não um espírito qualquer. O batismo de Jesus não é rito mais forte apenas; comunica a própria presença santa de Deus."
+     }
+    ],
+    "structure": "O sinal prometido por quem enviou João é lembrado e reconhecido como cumprido. Descer e permanecer identificam quem batiza com o Espírito Santo."
+   },
+   {
+    "verse": 34,
+    "translation": "'Eu vi e testemunhei que este é o Escolhido de Deus.'",
+    "keywords": [
+     {
+      "code": "G3708",
+      "original": "ὁράω",
+      "transliteration": "horaō",
+      "meaning": "ver",
+      "note": "O perfeito 'eu vi' apresenta a base do testemunho: João fala do que presenciou e cujo efeito permanece. Ver e testemunhar são os dois verbos que sustentam sua declaração final."
+     },
+     {
+      "code": "G3140",
+      "original": "μαρτυρέω",
+      "transliteration": "martyreō",
+      "meaning": "testemunhar",
+      "note": "O perfeito 'testemunhei' indica testemunho já dado e que continua válido diante do leitor. João não opina; deposita uma declaração que o evangelho inteiro vai confirmar."
+     },
+     {
+      "code": "G1588",
+      "original": "ἐκλεκτός",
+      "transliteration": "eklektos",
+      "meaning": "escolhido, eleito",
+      "note": "Escolhido de Deus é o título de Jesus no texto da base deste versículo, fechando o depoimento de João. Depois do Cordeiro e do Espírito que permanece, a identidade dele é declarada sem rodeio."
+     }
+    ],
+    "structure": "Conclusão do testemunho em cadeia curta: vi, testemunhei, este é o Escolhido de Deus. O depoimento de João chega ao veredito diante do leitor."
+   },
+   {
+    "verse": 35,
+    "translation": "No dia seguinte, João estava outra vez ali, com dois dos seus discípulos.",
+    "keywords": [
+     {
+      "code": "G1887",
+      "original": "ἐπαύριον",
+      "transliteration": "epaurion",
+      "meaning": "no dia seguinte",
+      "note": "'No dia seguinte' abre nova cena e marca o ritmo de dias que organiza o fim do capítulo. Cada dia traz um avanço: apresentação, seguimento e novas confissões sobre Jesus."
+     },
+     {
+      "code": "G2476",
+      "original": "ἵστημι",
+      "transliteration": "histēmi",
+      "meaning": "estar de pé, permanecer",
+      "note": "João está de pé, parado com dois discípulos, enquanto Jesus passará diante deles. A postura fixa do precursor contrasta com o movimento de Jesus e dos que começarão a segui-lo."
+     },
+     {
+      "code": "G3101",
+      "original": "μαθητής",
+      "transliteration": "mathētēs",
+      "meaning": "discípulo, aluno",
+      "note": "Dois discípulos de João entram em cena sem nome, ainda ligados ao mestre que os formou. Eles serão a ponte pela qual o testemunho se transforma em seguimento de Jesus."
+     }
+    ],
+    "structure": "Cenário simples de novo dia, com João parado e dois discípulos ao lado. A cena prepara a transferência silenciosa de discípulos do precursor para Jesus."
+   },
+   {
+    "verse": 36,
+    "translation": "Olhando para Jesus que passava, disse: 'Eis o Cordeiro de Deus!'",
+    "keywords": [
+     {
+      "code": "G1689",
+      "original": "ἐμβλέπω",
+      "transliteration": "emblepō",
+      "meaning": "olhar fixamente",
+      "note": "O olhar fixo de João precede a palavra e mostra atenção concentrada em Jesus que passa. Antes de anunciar, ele contempla; o testemunho nasce de quem sabe para onde olhar."
+     },
+     {
+      "code": "G4043",
+      "original": "περιπατέω",
+      "transliteration": "peripateō",
+      "meaning": "andar, caminhar",
+      "note": "Jesus passa caminhando diante deles, em movimento simples e cotidiano. É nesse passar que o anúncio acontece, e os discípulos terão de se levantar e ir atrás dele."
+     },
+     {
+      "code": "G0286",
+      "original": "ἀμνός",
+      "transliteration": "amnos",
+      "meaning": "cordeiro",
+      "note": "O título Cordeiro de Deus é repetido sem nova explicação, agora diante dos próprios discípulos de João. A repetição funciona como entrega: quem ouve deve deixar o precursor e seguir o Cordeiro."
+     }
+    ],
+    "structure": "O anúncio do Cordeiro é repetido, agora diante dos próprios discípulos de João. A brevidade da frase deixa o efeito para a reação narrada em seguida."
+   },
+   {
+    "verse": 37,
+    "translation": "Os dois discípulos ouviram-no falar e seguiram Jesus.",
+    "keywords": [
+     {
+      "code": "G0191",
+      "original": "ἀκούω",
+      "transliteration": "akouō",
+      "meaning": "ouvir, escutar",
+      "note": "Ouvir o testemunho gera movimento imediato nos dois discípulos. Neste evangelho, ouvir de verdade não termina em informação; conduz a seguir aquele de quem se ouviu falar."
+     },
+     {
+      "code": "G2980",
+      "original": "λαλέω",
+      "transliteration": "laleō",
+      "meaning": "falar",
+      "note": "O falar de João é o instrumento que aponta para Jesus e perde os próprios discípulos. Sua palavra cumpre a missão justamente quando os ouvintes deixam de ficar com ele."
+     },
+     {
+      "code": "G0190",
+      "original": "ἀκολουθέω",
+      "transliteration": "akoloutheō",
+      "meaning": "seguir, acompanhar",
+      "note": "Seguir é o primeiro seguimento de discípulos no evangelho e nasce do testemunho ouvido. O aoristo registra a decisão concreta de ir atrás de Jesus, que o capítulo desenvolverá em cadeia."
+     }
+    ],
+    "structure": "Causa e efeito em uma linha: ouviram João falar e seguiram Jesus. O testemunho cumpre seu papel quando os ouvintes se movem em direção a outro."
+   },
+   {
+    "verse": 38,
+    "translation": "Jesus voltou-se e, vendo que o seguiam, perguntou: 'O que buscais?' Eles disseram: 'Rabi — que, traduzido, quer dizer Mestre —, onde moras?'",
+    "keywords": [
+     {
+      "code": "G2212",
+      "original": "ζητέω",
+      "transliteration": "zēteō",
+      "meaning": "buscar, procurar",
+      "note": "'O que buscais?' é a primeira pergunta de Jesus no evangelho e vai ao desejo de quem o segue. Ele não pergunta apenas o que querem saber, mas o que procuram na vida."
+     },
+     {
+      "code": "G4461",
+      "original": "ῥαββί",
+      "transliteration": "rhabbi",
+      "meaning": "rabi, meu mestre",
+      "note": "Rabi, meu mestre, é tratamento respeitoso que reconhece autoridade de ensino em Jesus. Os discípulos se aproximam como alunos, mas a pergunta deles já busca mais que uma aula."
+     },
+     {
+      "code": "G1320",
+      "original": "διδάσκαλος",
+      "transliteration": "didaskalos",
+      "meaning": "mestre, professor",
+      "note": "O narrador traduz 'rabi' como mestre para leitores que não conheciam o termo. A explicação breve mostra o cuidado do evangelho em tornar Jesus compreensível a quem vem de fora."
+     },
+     {
+      "code": "G3306",
+      "original": "μένω",
+      "transliteration": "menō",
+      "meaning": "permanecer, morar",
+      "note": "Perguntar onde ele mora, com o verbo permanecer, é querer estar com ele e não só ouvi-lo de passagem. O desejo de permanência atravessa o capítulo e chegará ao 'ficaram com ele' de [[1:39]]."
+     }
+    ],
+    "structure": "Diálogo breve em três tempos: Jesus pergunta o que buscam, eles o chamam de Rabi e perguntam onde mora. A busca se revela desejo de permanência."
+   },
+   {
+    "verse": 39,
+    "translation": "Ele disse: 'Vinde e vede.' Foram, viram onde morava e ficaram com ele aquele dia; era cerca da décima hora.",
+    "keywords": [
+     {
+      "code": "G2064",
+      "original": "ἔρχομαι",
+      "transliteration": "erchomai",
+      "meaning": "vir, ir",
+      "note": "O imperativo 'vinde' é convite aberto, sem condições prévias nem interrogatório. Jesus responde à busca dos discípulos chamando-os para perto, e o seguimento começa como aproximação."
+     },
+     {
+      "code": "G3708",
+      "original": "ὁράω",
+      "transliteration": "horaō",
+      "meaning": "ver",
+      "note": "'E vede' acrescenta experiência ao convite: não basta ouvir falar, é preciso ver por si mesmo. Esse par, vir e ver, reaparecerá no convite de Filipe a Natanael em [[1:46]]."
+     },
+     {
+      "code": "G3306",
+      "original": "μένω",
+      "transliteration": "menō",
+      "meaning": "permanecer, ficar",
+      "note": "Ficaram com ele o resto daquele dia, e a permanência confirma que o encontro foi mais que curiosidade. Estar com Jesus é apresentado como o coração do discipulado desde o início."
+     },
+     {
+      "code": "G5610",
+      "original": "ὥρα",
+      "transliteration": "hōra",
+      "meaning": "hora",
+      "note": "A décima hora, cerca do fim da tarde, é detalhe de memória de quem viveu a cena. O dado concreto ancora o encontro na história e explica por que ficaram com ele aquele dia."
+     }
+    ],
+    "structure": "Convite, ida, visão e permanência se sucedem em frases curtas e encadeadas. O detalhe da hora fecha a cena com memória concreta de quem esteve lá."
+   },
+   {
+    "verse": 40,
+    "translation": "André, irmão de Simão Pedro, era um dos dois que ouviram João e seguiram Jesus.",
+    "keywords": [
+     {
+      "code": "G0406",
+      "original": "Ἀνδρέας",
+      "transliteration": "Andreas",
+      "meaning": "André",
+      "note": "Um dos dois discípulos é finalmente identificado pelo nome: André. A identificação prepara a cena seguinte, em que ele levará o próprio irmão a Jesus."
+     },
+     {
+      "code": "G0080",
+      "original": "ἀδελφός",
+      "transliteration": "adelphos",
+      "meaning": "irmão",
+      "note": "André é ligado a Simão Pedro como irmão, e essa relação será o canal do próximo encontro. Neste capítulo, a fé se espalha de pessoa para pessoa, começando pela família."
+     },
+     {
+      "code": "G0191",
+      "original": "ἀκούω",
+      "transliteration": "akouō",
+      "meaning": "ouvir",
+      "note": "O caminho de André é resumido em ouvir João e seguir Jesus. O narrador amarra a cena anterior e mostra o padrão que se repetirá: testemunho ouvido, movimento de seguimento."
+     }
+    ],
+    "structure": "Identificação retrospectiva nomeia André como um dos dois que ouviram e seguiram. O narrador amarra a cena anterior à próxima, em que ele trará o irmão."
+   },
+   {
+    "verse": 41,
+    "translation": "Ele encontra primeiro o próprio irmão, Simão, e diz: 'Achamos o Messias' — que, traduzido, é Cristo.",
+    "keywords": [
+     {
+      "code": "G2147",
+      "original": "εὑρίσκω",
+      "transliteration": "heuriskō",
+      "meaning": "achar, encontrar",
+      "note": "Achar é verbo repetido no capítulo: André achou o Messias e encontra primeiro o irmão. Quem encontra Jesus não guarda a descoberta; procura alguém para compartilhar a notícia."
+     },
+     {
+      "code": "G3323",
+      "original": "Μεσσίας",
+      "transliteration": "Messias",
+      "meaning": "Messias",
+      "note": "Messias é o título em forma transliterada do hebraico e aramaico, o Ungido esperado. André o anuncia com alegria, como quem reconhece o cumprimento de uma longa espera."
+     },
+     {
+      "code": "G5547",
+      "original": "χριστός",
+      "transliteration": "christos",
+      "meaning": "Cristo, Ungido",
+      "note": "O narrador traduz Messias pelo grego Cristo para os leitores do evangelho. A tradução liga a esperança de Israel ao título pelo qual Jesus será conhecido entre os povos."
+     },
+     {
+      "code": "G2398",
+      "original": "ἴδιος",
+      "transliteration": "idios",
+      "meaning": "próprio",
+      "note": "O próprio irmão é o primeiro procurado por André, antes de qualquer outra pessoa. O detalhe sublinha que o anúncio começa perto, com quem já faz parte da nossa vida."
+     }
+    ],
+    "structure": "Confissão em cadeia: quem acha o Messias anuncia primeiro ao próprio irmão. O padrão de um trazer o outro começa a formar o grupo de discípulos."
+   },
+   {
+    "verse": 42,
+    "translation": "Levou-o a Jesus. Olhando para ele, Jesus disse: 'Tu és Simão, filho de João; serás chamado Cefas' — que se traduz Pedro.",
+    "keywords": [
+     {
+      "code": "G1689",
+      "original": "ἐμβλέπω",
+      "transliteration": "emblepō",
+      "meaning": "olhar fixamente",
+      "note": "O olhar fixo de Jesus sobre Simão precede a palavra que lhe dará novo nome. Ele vê quem Simão é e, ao mesmo tempo, quem ele virá a ser."
+     },
+     {
+      "code": "G2564",
+      "original": "καλέω",
+      "transliteration": "kaleō",
+      "meaning": "chamar, nomear",
+      "note": "O futuro passivo 'serás chamado' apresenta o novo nome como vocação a ser cumprida. Simão recebe de Jesus uma identidade que ainda terá de crescer ao longo do caminho."
+     },
+     {
+      "code": "G2786",
+      "original": "Κηφᾶς",
+      "transliteration": "Kēphas",
+      "meaning": "Cefas",
+      "note": "Cefas é o nome aramaico dado a Simão por Jesus neste primeiro encontro. O nome novo marca início de uma história, não prêmio por algo que Simão já tenha feito."
+     },
+     {
+      "code": "G4074",
+      "original": "Πέτρος",
+      "transliteration": "Petros",
+      "meaning": "Pedro",
+      "note": "Pedro traduz Cefas e significa pedra, explicação dada pelo narrador aos leitores gregos. O nome aponta para firmeza futura, ainda que Simão tenha muito a aprender."
+     }
+    ],
+    "structure": "Encontro e novo nome resumem a cena: André leva Simão a Jesus, e Jesus o chama Cefas, Pedro. A identidade futura é dada já no primeiro olhar."
+   },
+   {
+    "verse": 43,
+    "translation": "No dia seguinte, Jesus quis partir para a Galileia; encontrou Filipe e disse: 'Segue-me.'",
+    "keywords": [
+     {
+      "code": "G2309",
+      "original": "θέλω",
+      "transliteration": "thelō",
+      "meaning": "querer, desejar",
+      "note": "A iniciativa de partir para a Galileia é de Jesus, expressa pelo verbo querer. Ele não é apenas encontrado pelos outros; também procura e chama, como fará com Filipe."
+     },
+     {
+      "code": "G1056",
+      "original": "Γαλιλαία",
+      "transliteration": "Galilaia",
+      "meaning": "Galileia",
+      "note": "A Galileia, região do norte, será cenário de grande parte do ministério de Jesus. A mudança de lugar amplia o círculo dos primeiros discípulos para além do Jordão."
+     },
+     {
+      "code": "G2147",
+      "original": "εὑρίσκω",
+      "transliteration": "heuriskō",
+      "meaning": "achar, encontrar",
+      "note": "Aqui é Jesus quem encontra Filipe, invertendo a busca dos versículos anteriores. O chamado não depende só de quem procura; o próprio Jesus toma a iniciativa de achar pessoas."
+     },
+     {
+      "code": "G0190",
+      "original": "ἀκολουθέω",
+      "transliteration": "akoloutheō",
+      "meaning": "seguir",
+      "note": "O imperativo presente 'segue-me' é chamado direto e contínuo, sem rodeios nem condições. Filipe é convidado a uma relação de acompanhamento que definirá sua vida daí em diante."
+     }
+    ],
+    "structure": "Novo dia e chamado direto de Jesus a Filipe, sem intermediários desta vez. A iniciativa alterna entre discípulos que trazem outros e o próprio Jesus que encontra."
+   },
+   {
+    "verse": 44,
+    "translation": "Filipe era de Betsaida, cidade de André e de Pedro.",
+    "keywords": [
+     {
+      "code": "G5376",
+      "original": "Φίλιππος",
+      "transliteration": "Philippos",
+      "meaning": "Filipe",
+      "note": "Filipe tem nome grego comum na região, sinal do ambiente cultural misto da Galileia. O detalhe aproxima o novo discípulo do mundo dos leitores do evangelho."
+     },
+     {
+      "code": "G0966",
+      "original": "Βηθσαϊδά",
+      "transliteration": "Bēthsaida",
+      "meaning": "Betsaida",
+      "note": "Betsaida, junto ao mar da Galileia, é a cidade de origem de Filipe, André e Pedro. A nota geográfica costura o grupo que se forma a partir de laços já existentes."
+     },
+     {
+      "code": "G4172",
+      "original": "πόλις",
+      "transliteration": "polis",
+      "meaning": "cidade",
+      "note": "Chamar Betsaida de cidade liga os três discípulos por origem comum. O grupo de Jesus nasce também de redes humanas concretas, não de pessoas isoladas sem história."
+     }
+    ],
+    "structure": "Nota geográfica liga Filipe a André e Pedro pela mesma cidade, Betsaida. O grupo que se forma tem raízes e laços anteriores ao chamado."
+   },
+   {
+    "verse": 45,
+    "translation": "Filipe encontra Natanael e diz: 'Achamos aquele de quem Moisés escreveu na lei, e também os profetas: Jesus, filho de José, de Nazaré.'",
+    "keywords": [
+     {
+      "code": "G3482",
+      "original": "Ναθαναήλ",
+      "transliteration": "Nathanaēl",
+      "meaning": "Natanael",
+      "note": "Natanael é o novo personagem trazido por Filipe, repetindo o padrão de um discípulo que procura outro. Sua entrada trará a confissão mais ampla do capítulo até aqui."
+     },
+     {
+      "code": "G1125",
+      "original": "γράφω",
+      "transliteration": "graphō",
+      "meaning": "escrever",
+      "note": "Moisés escreveu a respeito dele, diz Filipe, apoiando o anúncio nas Escrituras. Jesus não é apresentado como novidade sem raiz, mas como aquele de quem a lei já falava."
+     },
+     {
+      "code": "G3551",
+      "original": "νόμος",
+      "transliteration": "nomos",
+      "meaning": "lei",
+      "note": "A lei, ao lado dos profetas, é citada como testemunha que aponta para Jesus. Filipe resume a esperança de Israel em duas grandes partes das Escrituras."
+     },
+     {
+      "code": "G4396",
+      "original": "προφήτης",
+      "transliteration": "prophētēs",
+      "meaning": "profeta",
+      "note": "Os profetas são a segunda testemunha invocada por Filipe no anúncio a Natanael. Lei e profetas juntos formam a base escriturística da confissão que está para nascer."
+     }
+    ],
+    "structure": "O anúncio de Filipe a Natanael se apoia nas Escrituras: Moisés na lei e os profetas escreveram dele. A identidade de Jesus é apresentada como cumprimento esperado."
+   },
+   {
+    "verse": 46,
+    "translation": "Natanael disse: 'De Nazaré pode sair algo bom?' Filipe respondeu: 'Vem e vê.'",
+    "keywords": [
+     {
+      "code": "G1410",
+      "original": "δύναμαι",
+      "transliteration": "dynamai",
+      "meaning": "poder, ser capaz",
+      "note": "A dúvida de Natanael é sobre possibilidade: pode sair algo bom de Nazaré? O verbo poder expõe um preconceito que só a experiência direta de ver Jesus vai desfazer."
+     },
+     {
+      "code": "G0018",
+      "original": "ἀγαθός",
+      "transliteration": "agathos",
+      "meaning": "bom",
+      "note": "'Algo bom' resume, em duas palavras, o desprezo pela origem humilde de Jesus. Natanael julga pela procedência; Filipe responderá convidando-o a julgar pelo encontro."
+     },
+     {
+      "code": "G2064",
+      "original": "ἔρχομαι",
+      "transliteration": "erchomai",
+      "meaning": "vir",
+      "note": "Filipe repete o convite que Jesus fez aos primeiros discípulos: vem. Em vez de discutir o preconceito, ele propõe aproximação, porque certas verdades só se conhecem de perto."
+     },
+     {
+      "code": "G3708",
+      "original": "ὁράω",
+      "transliteration": "horaō",
+      "meaning": "ver",
+      "note": "Ver por si mesmo é o remédio contra o juízo apressado de Natanael. O imperativo 'vê' coloca a decisão nas mãos dele, diante da pessoa de Jesus."
+     }
+    ],
+    "structure": "O preconceito contra Nazaré é respondido não com discussão, mas com convite à experiência: vem e vê. Filipe repete as palavras do próprio Jesus."
+   },
+   {
+    "verse": 47,
+    "translation": "Jesus viu Natanael vindo em sua direção e disse a respeito dele: 'Eis um verdadeiro israelita, em quem não há falsidade.'",
+    "keywords": [
+     {
+      "code": "G0230",
+      "original": "ἀληθῶς",
+      "transliteration": "alēthōs",
+      "meaning": "verdadeiramente",
+      "note": "Verdadeiramente qualifica Natanael como israelita genuíno, sem fingimento religioso. O elogio de Jesus vem antes de qualquer palavra dele e mostra que ele já o conhece por dentro."
+     },
+     {
+      "code": "G2475",
+      "original": "Ἰσραηλίτης",
+      "transliteration": "Israēlitēs",
+      "meaning": "israelita",
+      "note": "Israelita nomeia a identidade do povo da aliança, à qual Natanael pertence de modo autêntico. Jesus reconhece nele o Israel que espera de coração sincero pelo cumprimento das promessas."
+     },
+     {
+      "code": "G1388",
+      "original": "δόλος",
+      "transliteration": "dolos",
+      "meaning": "engano, falsidade",
+      "note": "Dolo é engano, falsidade, coração com disfarce; em Natanael não há isso. A ausência de falsidade explica por que ele, mesmo duvidando, está pronto para reconhecer a verdade."
+     }
+    ],
+    "structure": "Jesus elogia Natanael antes mesmo de ele falar, chamando-o de verdadeiro israelita sem falsidade. O reconhecimento prévio prepara a perplexidade da pergunta seguinte."
+   },
+   {
+    "verse": 48,
+    "translation": "Natanael perguntou: 'De onde me conheces?' Jesus respondeu: 'Antes de Filipe te chamar, quando estavas debaixo da figueira, eu te vi.'",
+    "keywords": [
+     {
+      "code": "G4159",
+      "original": "πόθεν",
+      "transliteration": "pothen",
+      "meaning": "de onde",
+      "note": "'De onde me conheces?' pergunta pela origem do conhecimento que Jesus tem dele. Natanael percebe que foi conhecido antes de se apresentar, e isso o deixa perplexo."
+     },
+     {
+      "code": "G1097",
+      "original": "γινώσκω",
+      "transliteration": "ginōskō",
+      "meaning": "conhecer",
+      "note": "Jesus conhece Natanael antes do encontro, e o verbo conhecer aqui é conhecimento pessoal, não informação. O contraste com o mundo que não reconheceu o Criador, em [[1:10]], é evidente."
+     },
+     {
+      "code": "G4808",
+      "original": "συκῆ",
+      "transliteration": "sykē",
+      "meaning": "figueira",
+      "note": "A figueira é o detalhe concreto, lugar onde Natanael estava antes de ser chamado. Mencionar esse ponto escondido convence Natanael de que Jesus o viu de verdade."
+     },
+     {
+      "code": "G3708",
+      "original": "ὁράω",
+      "transliteration": "horaō",
+      "meaning": "ver",
+      "note": "'Eu te vi', no aoristo, afirma um olhar que alcançou Natanael onde ninguém o observava. Esse conhecimento sobrenatural é a ponte para a grande confissão do versículo seguinte."
+     }
+    ],
+    "structure": "Diálogo de reconhecimento: Natanael pergunta de onde Jesus o conhece, e ouve que foi visto debaixo da figueira. O detalhe escondido desfaz a dúvida inicial."
+   },
+   {
+    "verse": 49,
+    "translation": "Natanael respondeu: 'Rabi, tu és o Filho de Deus; tu és o Rei de Israel.'",
+    "keywords": [
+     {
+      "code": "G4461",
+      "original": "ῥαββί",
+      "transliteration": "rhabbi",
+      "meaning": "rabi, meu mestre",
+      "note": "Rabi abre a confissão de Natanael com respeito de discípulo diante do mestre. Mas o que segue ultrapassa o título de mestre e reconhece em Jesus muito mais."
+     },
+     {
+      "code": "G5207",
+      "original": "υἱός",
+      "transliteration": "huios",
+      "meaning": "filho",
+      "note": "Filho de Deus é título central do evangelho e declara a relação única de Jesus com o Pai. Na boca de Natanael, é reconhecimento de que aquele homem de Nazaré vem de Deus."
+     },
+     {
+      "code": "G0935",
+      "original": "βασιλεύς",
+      "transliteration": "basileus",
+      "meaning": "rei",
+      "note": "Rei de Israel expressa a expectativa messiânica do povo por um governante ungido. Junto com Filho de Deus, forma uma confissão dupla que coroa o capítulo dos primeiros encontros."
+     },
+     {
+      "code": "G2474",
+      "original": "Ἰσραήλ",
+      "transliteration": "Israēl",
+      "meaning": "Israel",
+      "note": "O reino esperado é o de Israel, e Natanael o liga diretamente à pessoa de Jesus. A esperança nacional e a fé pessoal se encontram nessa declaração breve e intensa."
+     }
+    ],
+    "structure": "Confissão dupla e crescente coroa o encontro: Rabi, Filho de Deus, Rei de Israel. Cada título amplia o anterior e resume a fé nascente de Natanael."
+   },
+   {
+    "verse": 50,
+    "translation": "Jesus respondeu: 'Crês porque te disse que te vi debaixo da figueira? Verás coisas maiores do que estas.'",
+    "keywords": [
+     {
+      "code": "G4100",
+      "original": "πιστεύω",
+      "transliteration": "pisteuō",
+      "meaning": "crer",
+      "note": "A fé de Natanael é reconhecida por Jesus e, ao mesmo tempo, desafiada a crescer. Crer por causa de um sinal é começo legítimo, mas não é o ponto final do caminho."
+     },
+     {
+      "code": "G3173",
+      "original": "μέγας",
+      "transliteration": "megas",
+      "meaning": "grande, maior",
+      "note": "Coisas maiores são prometidas a quem acabou de crer por um detalhe revelado. O comparativo abre o horizonte: o que Natanael viu é pequeno diante do que ainda verá."
+     },
+     {
+      "code": "G3708",
+      "original": "ὁράω",
+      "transliteration": "horaō",
+      "meaning": "ver",
+      "note": "O futuro 'verás' projeta a experiência de Natanael para adiante e prepara o versículo final. Ver, neste capítulo, é processo que cresce do primeiro encontro à visão do céu aberto."
+     }
+    ],
+    "structure": "Jesus reconhece a fé de Natanael e a desafia com promessa de coisas maiores. O sinal da figueira é só o começo do que ele ainda verá."
+   },
+   {
+    "verse": 51,
+    "translation": "E disse-lhe: 'Em verdade, em verdade vos digo: vereis o céu aberto e os anjos de Deus subindo e descendo sobre o Filho do Homem.'",
+    "keywords": [
+     {
+      "code": "G0281",
+      "original": "ἀμήν",
+      "transliteration": "amēn",
+      "meaning": "amém, em verdade",
+      "note": "Amém duplicado, 'em verdade, em verdade', marca solenidade máxima da declaração de Jesus. É fórmula que ele usa para afirmações decisivas, como fará diante de Nicodemos em [[3:3]]."
+     },
+     {
+      "code": "G3772",
+      "original": "οὐρανός",
+      "transliteration": "ouranos",
+      "meaning": "céu",
+      "note": "Céu aberto é imagem de acesso livre entre Deus e a terra, sem barreira. A promessa final do capítulo mostra que esse acesso se dá sobre a pessoa do Filho do Homem."
+     },
+     {
+      "code": "G0455",
+      "original": "ἀνοίγω",
+      "transliteration": "anoigō",
+      "meaning": "abrir",
+      "note": "O particípio perfeito indica céu já aberto, em estado permanente, não abertura momentânea. Os discípulos verão uma realidade já estabelecida na presença de Jesus entre eles."
+     },
+     {
+      "code": "G0444",
+      "original": "ἄνθρωπος",
+      "transliteration": "anthrōpos",
+      "meaning": "ser humano",
+      "note": "Filho do Homem é o título que Jesus usa para si mesmo ao fechar o capítulo. Sobre ele, como sobre a escada de Jacó, os anjos sobem e descem, ligando céu e terra."
+     }
+    ],
+    "structure": "A promessa final liga a escada de Jacó, o céu aberto e o Filho do Homem. O capítulo termina ampliando a visão dos discípulos para além do primeiro encontro."
+   }
+  ]
+ },
+ "hermeneutica": {
+  "intro": "O capítulo se lê em três movimentos: um hino sobre o Verbo, o testemunho de João Batista e os primeiros encontros com Jesus. Cada parte tem um tom próprio — poesia, interrogatório e diálogo — e juntas respondem à pergunta que atravessa o texto: quem é este Jesus?",
+  "sections": [
+   {
+    "title": "O Verbo se fez carne",
+    "range": "vv. 1–14",
+    "from": 1,
+    "to": 14,
+    "sounds": "Soa como hino ou poema solene, com frases curtas, repetições e contrastes: luz e trevas, receber e recusar, nascer da carne e nascer de Deus. O ritmo desacelera o leitor e pede leitura em voz alta, quase como uma confissão de fé. No meio do hino, a voz muda para 'nós': 'vimos a glória dele' [[1:14]].",
+    "happening": "O texto apresenta o Verbo existente desde o princípio, junto de Deus e sendo Deus, por meio de quem tudo foi feito. A luz vem ao mundo, é recusada por muitos e recebida por alguns, que se tornam filhos de Deus. O clímax é a encarnação: o Verbo se faz carne e habita entre nós [[1:14]].",
+    "connections": "A abertura retoma o 'no princípio' da criação [[gen 1:1|Gênesis 1:1]] e a palavra criadora de Deus. A morada do Verbo entre nós lembra a tenda onde Deus habitava com Israel [[exo 25:8|Êxodo 25:8]], e a glória contemplada remete à presença de Deus no meio do povo. O nascimento de Deus antecipa a conversa com Nicodemos [[3:3]].",
+    "context": "Leitores judeus conheciam a ideia da Palavra/Sabedoria de Deus atuando na criação; leitores gregos conheciam 'logos' como razão que ordena o mundo. João usa a palavra conhecida dos dois mundos, mas afirma algo novo: esse Verbo é uma pessoa, estava com Deus, era Deus e se fez carne. 'Carne' aqui é a condição humana completa, não apenas o corpo.",
+    "limits": "O hino não explica como o Verbo pode ser Deus e estar junto de Deus ao mesmo tempo; ele afirma os dois lados sem resolver o mistério em fórmula. Também não descreve nascimento ou infância de Jesus: a encarnação é declarada, não narrada. Leituras que transformam 'carne' em algo mau ou apenas aparente vão além do que o texto diz."
+   },
+   {
+    "title": "O testemunho de João Batista",
+    "range": "vv. 15–34",
+    "from": 15,
+    "to": 34,
+    "sounds": "Soa como depoimento e interrogatório: perguntas curtas, respostas cada vez mais breves e, depois, anúncios solenes com 'Eis'. O tom é de tribunal e de praça pública ao mesmo tempo: João é examinado pela delegação e, em seguida, aponta Jesus diante de todos [[1:29]].",
+    "happening": "João recusa os títulos de Cristo, Elias e o profeta, e se define como a voz que prepara o caminho. No dia seguinte, ele identifica Jesus como o Cordeiro de Deus que tira o pecado do mundo e relata o sinal do Espírito que desce e permanece sobre ele [[1:32]]. O testemunho termina com a declaração de que Jesus é o Escolhido de Deus [[1:34]].",
+    "connections": "A voz no deserto cita Isaías [[isa 40:3|Isaías 40:3]]. O cordeiro evoca o cordeiro pascal [[exo 12:13|Êxodo 12:13]] e o servo que carrega o pecado de muitos [[isa 53:7|Isaías 53:7]]. O Espírito que desce e pousa reaparece no batismo narrado nos outros evangelhos [[mat 3:16|Mateus 3:16]] e prepara o batismo com o Espírito Santo [[1:33]].",
+    "context": "Esperava-se, com base nas Escrituras, a vinda do Messias, o retorno de Elias e um profeta como Moisés; por isso a delegação pergunta por esses três títulos. Batizar era conhecido em ritos de purificação, mas João batiza judeus no Jordão como preparação, o que explica o estranhamento dos enviados. Sacerdotes e levitas representavam a autoridade do templo de Jerusalém.",
+    "limits": "O texto não conta o batismo de Jesus em si, apenas o sinal que João viu; quem procura a cena completa precisa dos outros evangelhos. Também não explica todos os sentidos de 'Cordeiro de Deus': o versículo liga o título a tirar o pecado do mundo, sem desenvolver cada imagem do Antigo Testamento. O título final segue o texto grego da base ('Escolhido de Deus'); outras cópias antigas trazem 'Filho de Deus', e a diferença deve ser tratada com honestidade, sem esconder a variante."
+   },
+   {
+    "title": "Os primeiros apóstolos de Jesus",
+    "range": "vv. 35–51",
+    "from": 35,
+    "to": 51,
+    "sounds": "Soa como uma cadeia de encontros e convites: 'Eis', 'o que buscais?', 'vinde e vede', 'achamos', 'vem e vê'. Os diálogos são curtos e vivos, com títulos de Jesus crescendo a cada cena, até a promessa solene do céu aberto [[1:51]].",
+    "happening": "Dois discípulos de João seguem Jesus e ficam com ele; André traz Simão, que recebe o nome Cefas/Pedro. Jesus chama Filipe, que traz Natanael, vencido o preconceito contra Nazaré. Natanael confessa Jesus como Filho de Deus e Rei de Israel, e Jesus promete coisas maiores: o céu aberto sobre o Filho do Homem [[1:51]].",
+    "connections": "O 'vinde e vede' de Jesus [[1:39]] é repetido por Filipe a Natanael [[1:46]]: quem encontra, convida. O céu aberto com anjos subindo e descendo retoma o sonho de Jacó [[gen 28:12|Gênesis 28:12]], agora centrado em Jesus. A confissão de Natanael antecipa outras confissões do evangelho, como a de Marta [[11:27]].",
+    "context": "Discípulos seguiam um mestre para aprender com ele e, muitas vezes, morar perto dele; por isso perguntam onde Jesus mora. Rabi era tratamento respeitoso para um mestre, e o evangelho traduz os termos hebraicos/aramaicos (rabi, Messias, Cefas) para leitores de língua grega. Nazaré era uma vila pequena da Galileia, sem fama nas Escrituras, o que explica a dúvida de Natanael.",
+    "limits": "O capítulo não lista os doze apóstolos nem conta como cada um foi chamado em definitivo; são primeiros encontros, não a formação completa do grupo. Também não explica o que Natanael fazia debaixo da figueira: o detalhe funciona como sinal para ele, e especulações sobre isso vão além do texto. A promessa do céu aberto é anunciada, mas seu cumprimento se desdobra ao longo do evangelho."
+   }
+  ]
+ },
+ "exegese": {
+  "central": [
+   "João 1 é a porta de entrada do evangelho e já entrega a tese inteira: Jesus é o Verbo eterno, junto de Deus e sendo Deus, por meio de quem tudo foi feito — e esse Verbo se fez carne e habitou entre nós [[1:14]]. Antes de qualquer sinal, o leitor sabe quem está em cena; por isso cada encontro do capítulo é lido à luz dessa identidade. A luz que brilha nas trevas [[1:5]] não é uma ideia, mas uma pessoa que pode ser recusada ou recebida, e recebê-la é nascer de Deus e tornar-se filho dele [[1:12]].",
+   "O capítulo também ensina como Jesus é conhecido: por testemunho e por encontro. João Batista não aponta para si, mas para o Cordeiro de Deus [[1:29]]; os primeiros discípulos ouvem, seguem, ficam com Jesus e trazem outros [[1:37]]. Os títulos se acumulam — Verbo, luz, Cordeiro, Messias, Filho de Deus, Rei de Israel, Filho do Homem — como se nenhuma palavra sozinha desse conta dele. E a promessa final, do céu aberto sobre Jesus [[1:51]], anuncia que nele Deus e a humanidade se encontram de modo definitivo."
+  ],
+  "application": [
+   "Comece por quem Jesus é, não só pelo que ele faz: o capítulo apresenta a identidade dele antes dos milagres.",
+   "Receber Jesus e crer no nome dele é o caminho para se tornar filho de Deus [[1:12]] — fé como acolhimento, não só informação.",
+   "Imite João Batista: testemunhar é apontar para Jesus, não para si mesmo.",
+   "Repita o convite de Jesus e de Filipe — 'vem e vê' [[1:46]] — em vez de vencer preconceitos só com argumentos.",
+   "Permaneça com Jesus, como os primeiros discípulos que ficaram com ele aquele dia [[1:39]]; conhecimento dele cresce na convivência.",
+   "Espere 'coisas maiores' [[1:50]]: a fé inicial é começo, não teto."
+  ]
+ },
+ "glossario": {
+  "intro": "Termos que sustentam João 1 e voltam ao longo do evangelho. As ocorrências de cada termo no capítulo são calculadas a partir dos tokens do interlinear.",
+  "terms": [
+   {
+    "code": "G3056",
+    "original": "λόγος",
+    "transliteration": "logos",
+    "meaning": "palavra, Verbo",
+    "explanation": "Título de Jesus no prólogo: a Palavra eterna de Deus, pessoal e criadora, que se fez carne. Não é um conceito abstrato, mas alguém que estava junto de Deus e era Deus."
+   },
+   {
+    "code": "G5457",
+    "original": "φῶς",
+    "transliteration": "phōs",
+    "meaning": "luz",
+    "explanation": "A vida do Verbo manifestada às pessoas. A luz brilha nas trevas, vem ao mundo e pode ser recusada ou recebida; o contraste luz × trevas estrutura o evangelho."
+   },
+   {
+    "code": "G2222",
+    "original": "ζωή",
+    "transliteration": "zōē",
+    "meaning": "vida",
+    "explanation": "A vida que está no Verbo como fonte. Em João, vida não é só existência biológica, mas a vida de Deus comunicada a quem crê."
+   },
+   {
+    "code": "G3141",
+    "original": "μαρτυρία",
+    "transliteration": "martyria",
+    "meaning": "testemunho",
+    "explanation": "O depoimento de quem viu e aponta para Jesus. João Batista é o modelo: testemunha para que outros creiam, sem tomar o lugar da luz."
+   },
+   {
+    "code": "G4100",
+    "original": "πιστεύω",
+    "transliteration": "pisteuō",
+    "meaning": "crer, confiar",
+    "explanation": "A resposta humana central do capítulo: receber Jesus e confiar no nome dele. Crer, em João, é relação e entrega, não apenas concordar com uma ideia."
+   },
+   {
+    "code": "G4561",
+    "original": "σάρξ",
+    "transliteration": "sarx",
+    "meaning": "carne",
+    "explanation": "A condição humana completa assumida pelo Verbo. Também aparece para a origem natural do nascimento humano, em contraste com nascer de Deus."
+   },
+   {
+    "code": "G5485",
+    "original": "χάρις",
+    "transliteration": "charis",
+    "meaning": "graça, favor",
+    "explanation": "O favor generoso de Deus manifestado em Jesus, cheio de graça e verdade. Da plenitude dele, os crentes recebem graça sobre graça."
+   },
+   {
+    "code": "G0286",
+    "original": "ἀμνός",
+    "transliteration": "amnos",
+    "meaning": "cordeiro",
+    "explanation": "Título dado por João Batista: o Cordeiro de Deus que tira o pecado do mundo. Evoca sacrifício e entrega em favor de outros."
+   },
+   {
+    "code": "G3439",
+    "original": "μονογενής",
+    "transliteration": "monogenēs",
+    "meaning": "único, unigênito",
+    "explanation": "Marca a relação singular de Jesus com o Pai: ele é o Filho único, sem igual, que dá a conhecer o Deus invisível."
+   },
+   {
+    "code": "G3306",
+    "original": "μένω",
+    "transliteration": "menō",
+    "meaning": "permanecer, ficar, morar",
+    "explanation": "Verbo de permanência: o Espírito pousa e fica sobre Jesus, e os discípulos ficam com ele. Em João, permanecer é a forma madura de crer."
+   },
+   {
+    "code": "G2889",
+    "original": "κόσμος",
+    "transliteration": "kosmos",
+    "meaning": "mundo",
+    "explanation": "O mundo criado por meio do Verbo e, ao mesmo tempo, o mundo que não o reconhece. O mesmo mundo é objeto do amor e da obra do Cordeiro."
+   },
+   {
+    "code": "G1391",
+    "original": "δόξα",
+    "transliteration": "doxa",
+    "meaning": "glória",
+    "explanation": "A manifestação visível da presença e do caráter de Deus. No Verbo feito carne, as testemunhas contemplaram a glória do Filho único."
+   }
+  ]
+ }
+}
