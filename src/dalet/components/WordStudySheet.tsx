@@ -628,7 +628,7 @@ export function WordStudySheet({
               <p
                 dir={strongEntry.area === 'hebraico' ? 'rtl' : 'ltr'}
                 lang={strongEntry.area === 'hebraico' ? 'he' : 'el'}
-                className="font-serif text-[64px] leading-[1.15] text-[#8c2f2e] break-words"
+                className="font-serif text-[64px] leading-[1.15] text-[var(--dalet-original-word)] break-words"
               >
                 {strongEntry.originalWord}
               </p>
