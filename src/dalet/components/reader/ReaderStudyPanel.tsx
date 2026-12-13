@@ -47,6 +47,7 @@ import { DaletBottomSheet } from '../../ui/DaletBottomSheet';
 import { DaletIcon } from '../../ui';
 import type { ReaderStudyToolRequest } from './readerShared';
 import { ReaderBookSummary } from './ReaderBookSummary';
+import { ReaderExegeticalKey } from './ReaderExegeticalKey';
 
 export interface ReaderStudyPanelProps {
   request: ReaderStudyToolRequest | null;
@@ -263,7 +264,16 @@ function ReaderStudyPanelContent(
     case 'palavra':
       return <WordPicker {...props} />;
     case 'chave-exegetica':
-      return <ExegeticalKey {...props} />;
+      return (
+        <ReaderExegeticalKey
+          currentBook={props.currentBook}
+          currentChapter={props.currentChapter}
+          contextVerse={props.contextVerse}
+          onOpenWord={props.onOpenWord}
+          onJumpToReference={props.onJumpToReference}
+          fallback={<ExegeticalKey {...props} />}
+        />
+      );
     case 'original':
       return <OriginalInterlinear {...props} />;
     case 'comparar':

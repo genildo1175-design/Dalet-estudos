@@ -53,10 +53,22 @@ export interface InterlinearVerseResult {
   error?: string;
 }
 
+export interface InterlinearChapterResult {
+  status: InterlinearVerseStatus;
+  /** Tokens do capítulo inteiro, indexados pelo número do versículo. */
+  tokensByVerse: Map<number, InterlinearWordToken[]>;
+  notice: string;
+}
+
 export interface InterlinearProvider {
   providerName: string;
   isSupabaseConfigured(): boolean;
   getVerse(ref: InterlinearVerseRef): Promise<InterlinearVerseResult>;
+  /** Capítulo inteiro numa consulta só (Chave Exegética, glossário). */
+  getChapter(
+    bookId: string,
+    chapter: number,
+  ): Promise<InterlinearChapterResult>;
 }
 
 /** Linha de public.interlinear_words (só os campos usados aqui). */
@@ -232,6 +244,67 @@ export function createInterlinearProvider(): InterlinearProvider {
           tokens: [],
           notice: `Falha de rede ao consultar o interlinear no Supabase para ${reference}.`,
           error: err instanceof Error ? err.message : 'Erro de rede desconhecido.',
+        };
+      }
+    },
+
+    async getChapter(
+      bookId: string,
+      chapter: number,
+    ): Promise<InterlinearChapterResult> {
+      const config = readSupabaseConfig();
+      if (!config) {
+        return {
+          status: 'not_configured',
+          tokensByVerse: new Map(),
+          notice:
+            'Supabase não configurado neste ambiente; tokens do capítulo indisponíveis.',
+        };
+      }
+      try {
+        const params = new URLSearchParams({
+          select: INTERLINEAR_COLUMNS,
+          book_id: `eq.${bookId}`,
+          chapter: `eq.${chapter}`,
+          order: 'verse.asc,token_order.asc',
+          limit: '3000',
+        });
+        const res = await fetch(
+          `${config.url}/rest/v1/interlinear_words?${params.toString()}`,
+          {
+            headers: {
+              apikey: config.anonKey,
+              Authorization: `Bearer ${config.anonKey}`,
+            },
+          },
+        );
+        if (!res.ok) {
+          return {
+            status: 'error',
+            tokensByVerse: new Map(),
+            notice: `A base interlinear não respondeu (HTTP ${res.status}).`,
+          };
+        }
+        const rows = (await res.json()) as InterlinearRow[];
+        const tokensByVerse = new Map<number, InterlinearWordToken[]>();
+        for (const row of rows) {
+          const list = tokensByVerse.get(row.verse) ?? [];
+          list.push(mapRowToToken(row));
+          tokensByVerse.set(row.verse, list);
+        }
+        return {
+          status: 'ready',
+          tokensByVerse,
+          notice:
+            rows.length === 0
+              ? 'Nenhum token interlinear encontrado para este capítulo na base.'
+              : '',
+        };
+      } catch {
+        return {
+          status: 'error',
+          tokensByVerse: new Map(),
+          notice: 'Falha de rede ao consultar o interlinear no Supabase.',
         };
       }
     },
