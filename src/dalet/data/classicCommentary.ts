@@ -45,12 +45,20 @@
  * Calvin Translation Society (1843–1855), com 24 seções em Gn 1,
  * Sl 23, Jo 1, Jo 3 e Rm 8 (classicCommentaryCalvin.ts). Total:
  * 133 seções, 7 autores.
+ *
+ * Fase 4, lote 3 (13 dez 2026): João 2 inteiro nos seis autores
+ * presentes (27 seções — classicCommentaryPhase4c.ts) e John Gill
+ * (1697–1771) entrou como autor novo, com 30 seções em Gn 1,
+ * Sl 23, Jo 1, Jo 2, Jo 3 e Rm 8 (classicCommentaryGill.ts).
+ * Total: 190 seções, 8 autores.
  */
 
 import { CLARKE_SECTIONS } from './classicCommentaryClarke';
 import { PHASE4_SECTIONS } from './classicCommentaryPhase4';
 import { PHASE4B_SECTIONS } from './classicCommentaryPhase4b';
 import { CALVIN_SECTIONS } from './classicCommentaryCalvin';
+import { PHASE4C_SECTIONS } from './classicCommentaryPhase4c';
+import { GILL_SECTIONS } from './classicCommentaryGill';
 
 export interface ClassicCommentaryAuthor {
   id: string;
@@ -395,6 +403,15 @@ export const CLASSIC_COMMENTARY_AUTHORS: ClassicCommentaryAuthor[] = [
       'João Calvino (1509–1564) · Comentários bíblicos · tradução inglesa antiga da Calvin Translation Society (1843–1855), em domínio público (CCEL)',
   },
   {
+    id: 'john-gill',
+    name: 'John Gill',
+    years: '1697–1771',
+    work: 'Exposição do Antigo e do Novo Testamento',
+    coverage: 'Bíblia inteira',
+    credit:
+      'John Gill (1697–1771) · Exposição do Antigo e do Novo Testamento (NT 1746–1748; AT 1748–1763) · original em inglês em domínio público (Internet Sacred Text Archive)',
+  },
+  {
     id: 'albert-barnes',
     name: 'Albert Barnes',
     years: '1798–1870',
@@ -430,6 +447,8 @@ const SECTIONS: ClassicCommentarySection[] = [
   ...PHASE4_SECTIONS,
   ...PHASE4B_SECTIONS,
   ...CALVIN_SECTIONS,
+  ...PHASE4C_SECTIONS,
+  ...GILL_SECTIONS,
 ];
 
 /**
