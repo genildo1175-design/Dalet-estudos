@@ -8,11 +8,13 @@
  * exato das estradas antigas: as linhas ligam as paradas na ordem do
  * relato bíblico, de forma esquemática.
  *
- * Fundos alternáveis: mapa limpo do OpenFreeMap (dados OpenStreetMap,
- * gratuito e sem chave; atribuição OpenFreeMap © OpenMapTiles · Dados ©
- * OpenStreetMap) e imagem de satélite Sentinel-2 cloudless 2016, EOX IT
- * Services GmbH (contém dados modificados do Copernicus Sentinel 2016),
- * CC BY 4.0 — crédito do fundo ativo exibido na tela do mapa.
+ * Três fundos alternáveis, gratuitos e sem chave, crédito do fundo
+ * ativo exibido na tela: Mapa limpo do OpenFreeMap (dados
+ * OpenStreetMap; OpenFreeMap © OpenMapTiles · Dados © OpenStreetMap),
+ * Relevo sombreado da EOX com camada de nomes/divisas (dados ©
+ * OpenStreetMap e outros, desenho © EOX) e Satélite Sentinel-2
+ * cloudless 2016, EOX IT Services GmbH (contém dados modificados do
+ * Copernicus Sentinel 2016), CC BY 4.0, também com nomes da EOX.
  */
 
 export interface MapStop {
@@ -211,4 +213,4 @@ export const ABRAHAM_MAP: JourneyMap = {
 export const OTHER_MAPS: JourneyMap[] = [EXODUS_MAP, JESUS_MAP, ABRAHAM_MAP];
 
 export const MAP_CREDIT =
-  'Fundo Mapa: OpenFreeMap © OpenMapTiles, dados © OpenStreetMap (uso gratuito, sem chave). Fundo Satélite: Sentinel-2 cloudless 2016 por EOX IT Services GmbH (contém dados modificados do Copernicus Sentinel 2016), CC BY 4.0. Coordenadas: OpenBible.info Bible Geocoding Data (CC BY 4.0) e Pleiades (CC BY 3.0). As linhas ligam as paradas na ordem do relato, com curva suave — traçado esquemático, não a estrada exata.';
+  'Fundos gratuitos, sem chave: Mapa — OpenFreeMap © OpenMapTiles, dados © OpenStreetMap. Relevo — terreno sombreado e nomes por EOX (dados © OpenStreetMap e outros, desenho © EOX). Satélite — Sentinel-2 cloudless 2016 por EOX IT Services GmbH (contém dados modificados do Copernicus Sentinel 2016), CC BY 4.0, com nomes da EOX. Coordenadas: OpenBible.info Bible Geocoding Data (CC BY 4.0) e Pleiades (CC BY 3.0). As linhas ligam as paradas na ordem do relato, com curva suave — traçado esquemático, não a estrada exata.';

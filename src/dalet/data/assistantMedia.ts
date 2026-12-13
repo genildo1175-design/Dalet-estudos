@@ -59,7 +59,7 @@ const EXODUS_MAP: AssistantMediaItem = {
   caption:
     'Mapa bíblico do Dalet, com a rota tradicional da caminhada do povo pelo deserto, do Egito até as planícies de Moabe. O traçado é esquemático: liga as paradas na ordem do relato.',
   credit:
-    'Atlas do Dalet Estudos · mapa OpenFreeMap/OpenStreetMap e satélite Sentinel-2 (EOX, CC BY 4.0) · coordenadas OpenBible.info (CC BY 4.0) e Pleiades (CC BY 3.0)',
+    'Atlas do Dalet Estudos · fundos Mapa (OpenFreeMap/OpenStreetMap), Relevo e Satélite Sentinel-2 (EOX, CC BY 4.0) · coordenadas OpenBible.info (CC BY 4.0) e Pleiades (CC BY 3.0)',
   atlasFocus: {
     mapId: 'exodo',
     lat: 30.5,
@@ -211,7 +211,7 @@ const TOPICS: AssistantMediaTopic[] = [
         caption:
           'Mapa bíblico do Dalet, com as rotas das viagens de Paulo narradas em Atos. O traçado é esquemático: liga as paradas na ordem do relato.',
         credit:
-          'Atlas do Dalet Estudos · mapa OpenFreeMap/OpenStreetMap e satélite Sentinel-2 (EOX, CC BY 4.0) · coordenadas OpenBible.info (CC BY 4.0) e Pleiades (CC BY 3.0)',
+          'Atlas do Dalet Estudos · fundos Mapa (OpenFreeMap/OpenStreetMap), Relevo e Satélite Sentinel-2 (EOX, CC BY 4.0) · coordenadas OpenBible.info (CC BY 4.0) e Pleiades (CC BY 3.0)',
         atlasFocus: {
           mapId: 'paulo',
           lat: 37.5,
@@ -236,7 +236,7 @@ const TOPICS: AssistantMediaTopic[] = [
         caption:
           'Mapa bíblico do Dalet, com os lugares do ministério de Jesus narrados nos Evangelhos. O traçado é esquemático.',
         credit:
-          'Atlas do Dalet Estudos · mapa OpenFreeMap/OpenStreetMap e satélite Sentinel-2 (EOX, CC BY 4.0) · coordenadas OpenBible.info (CC BY 4.0) e Pleiades (CC BY 3.0)',
+          'Atlas do Dalet Estudos · fundos Mapa (OpenFreeMap/OpenStreetMap), Relevo e Satélite Sentinel-2 (EOX, CC BY 4.0) · coordenadas OpenBible.info (CC BY 4.0) e Pleiades (CC BY 3.0)',
         atlasFocus: {
           mapId: 'jesus',
           lat: 32.3,
@@ -258,7 +258,7 @@ const TOPICS: AssistantMediaTopic[] = [
         caption:
           'Mapa bíblico do Dalet, com a jornada de Abraão narrada em Gênesis. O traçado é esquemático.',
         credit:
-          'Atlas do Dalet Estudos · mapa OpenFreeMap/OpenStreetMap e satélite Sentinel-2 (EOX, CC BY 4.0) · coordenadas OpenBible.info (CC BY 4.0) e Pleiades (CC BY 3.0)',
+          'Atlas do Dalet Estudos · fundos Mapa (OpenFreeMap/OpenStreetMap), Relevo e Satélite Sentinel-2 (EOX, CC BY 4.0) · coordenadas OpenBible.info (CC BY 4.0) e Pleiades (CC BY 3.0)',
         atlasFocus: {
           mapId: 'abraao',
           lat: 33.5,

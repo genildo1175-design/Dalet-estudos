@@ -47,7 +47,7 @@ function satelliteTileUrl(lat: number, lon: number, zoom: number): string {
   const y = Math.floor(
     (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * scale,
   );
-  return `https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2016_3857/default/g/${zoom}/${y}/${x}.jpg`;
+  return `https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/${zoom}/${y}/${x}.jpg`;
 }
 
 /** Texto com referências [[cap:vers]] / [[bookId cap:vers|Rótulo]] clicáveis. */
