@@ -484,7 +484,7 @@ export function HermeneuticsLabView({
       setGeminiError(
         err instanceof Error
           ? err.message
-          : 'Não foi possível concluir a solicitação ao Gemini.',
+          : 'Não foi possível concluir a solicitação à IA.',
       );
     } finally {
       setIsLoadingGemini(false);
