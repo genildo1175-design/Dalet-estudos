@@ -59,6 +59,13 @@
  * Lacuna honesta: Gill em Jo 5:43–47 ficou de fora (a leitura da
  * fonte foi limitada no v. 42; nada inventado) — a última seção
  * dele cobre Jo 5:41–42. Total: 261 seções, 8 autores.
+ *
+ * Fase 4, lote 5 (13 dez 2026): João 6 e João 7 inteiros nos
+ * sete autores que cobrem os capítulos (94 seções novas em
+ * classicCommentaryPhase4f.ts e classicCommentaryPhase4g.ts) e
+ * a lacuna do lote 4 foi completada — Gill em Jo 5:43–47
+ * conferido na fonte e incluído, sem sobreposição com a seção
+ * 41–42. Total: 355 seções, 8 autores.
  */
 
 import { CLARKE_SECTIONS } from './classicCommentaryClarke';
@@ -69,6 +76,8 @@ import { PHASE4C_SECTIONS } from './classicCommentaryPhase4c';
 import { GILL_SECTIONS } from './classicCommentaryGill';
 import { PHASE4D_SECTIONS } from './classicCommentaryPhase4d';
 import { PHASE4E_SECTIONS } from './classicCommentaryPhase4e';
+import { PHASE4F_SECTIONS } from './classicCommentaryPhase4f';
+import { PHASE4G_SECTIONS } from './classicCommentaryPhase4g';
 
 export interface ClassicCommentaryAuthor {
   id: string;
@@ -461,6 +470,8 @@ const SECTIONS: ClassicCommentarySection[] = [
   ...GILL_SECTIONS,
   ...PHASE4D_SECTIONS,
   ...PHASE4E_SECTIONS,
+  ...PHASE4F_SECTIONS,
+  ...PHASE4G_SECTIONS,
 ];
 
 /**
