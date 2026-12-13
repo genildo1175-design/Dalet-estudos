@@ -21,6 +21,7 @@ import {
   RotateCcw,
   Route as RouteIcon,
   Satellite,
+  Search,
   X,
 } from 'lucide-react';
 import type { Map as MapLibreMap, Marker, StyleSpecification } from 'maplibre-gl';
@@ -48,6 +49,16 @@ import {
   type AtlasEraId,
   type AtlasTimelineEvent,
 } from './atlasTimeline';
+import { BiblePlaceCard, BiblePlacesSearch } from './BiblePlacesPanels';
+import type { BiblePlace } from './biblePlacesData';
+import {
+  BIBLE_PLACE_DETAIL_FOCUS_ZOOM,
+  BIBLE_PLACE_FOCUS_ZOOM,
+  ensureBiblePlacesLayer,
+  findBiblePlaceAt,
+  setSelectedBiblePlace,
+  type AtlasSearchResult,
+} from './biblePlacesLayer';
 import {
   MAP_CREDIT,
   OTHER_MAPS,
@@ -246,7 +257,9 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
   const [notice, setNotice] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [sheetExpanded, setSheetExpanded] = useState(false);
-  const [openPanel, setOpenPanel] = useState<'camadas' | 'rotas' | null>(null);
+  const [openPanel, setOpenPanel] = useState<'busca' | 'camadas' | 'rotas' | null>(null);
+  const [selectedPlace, setSelectedPlace] = useState<BiblePlace | null>(null);
+  const [placeAnchor, setPlaceAnchor] = useState<{ x: number; y: number } | null>(null);
   const [zoomLevel, setZoomLevel] = useState((initialFocus?.zoom ?? 7) - 1);
   const [isWeb, setIsWeb] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches,
@@ -254,6 +267,8 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
   const [popupAnchor, setPopupAnchor] = useState<{ x: number; y: number } | null>(null);
   const selectedRef = useRef<SelectedStop | null>(null);
   selectedRef.current = selected;
+  const selectedPlaceRef = useRef<BiblePlace | null>(null);
+  selectedPlaceRef.current = selectedPlace;
 
   const mapHostRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
@@ -467,14 +482,41 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
           });
         });
         map.on('move', () => {
+          if (!map) return;
+          const track = (
+            lon: number,
+            lat: number,
+            set: React.Dispatch<React.SetStateAction<{ x: number; y: number } | null>>,
+          ) => {
+            const point = map!.project([lon, lat]);
+            set((prev) =>
+              prev && Math.abs(prev.x - point.x) < 2 && Math.abs(prev.y - point.y) < 2
+                ? prev
+                : { x: point.x, y: point.y },
+            );
+          };
           const current = selectedRef.current;
-          if (!current || !map) return;
-          const point = map.project([current.stop.lon, current.stop.lat]);
-          setPopupAnchor((prev) =>
-            prev && Math.abs(prev.x - point.x) < 2 && Math.abs(prev.y - point.y) < 2
-              ? prev
-              : { x: point.x, y: point.y },
-          );
+          if (current) track(current.stop.lon, current.stop.lat, setPopupAnchor);
+          const place = selectedPlaceRef.current;
+          if (place) track(place.lng, place.lat, setPlaceAnchor);
+        });
+        // Toque num ponto de lugar bíblico (área de toque grande, ver
+        // biblePlacesLayer.ts). Os marcadores das cidades são HTML por
+        // cima e param a propagação, então cidade da rota tem
+        // prioridade; tocar no vazio não faz nada.
+        map.on('click', (event) => {
+          if (!map) return;
+          // Toque que nasceu num marcador HTML (cidade da rota) é da
+          // cidade, mesmo se houver um ponto de lugar por baixo.
+          const target = event.originalEvent?.target;
+          if (target instanceof Element && target.closest('.maplibregl-marker')) return;
+          const place = findBiblePlaceAt(map, event.point);
+          if (!place) return;
+          const point = map.project([place.lng, place.lat]);
+          setPlaceAnchor({ x: point.x, y: point.y });
+          setSelected(null);
+          setSelectedPlace(place);
+          setOpenPanel(null);
         });
         map.on('error', (event) => {
           // Um ladrilho falhar não derruba o mapa. Só depois de muitas
@@ -579,6 +621,12 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
           }
           applyBasemap(basemapRef.current);
           drawRoutes();
+          // Pontos dos lugares bíblicos, na mesma montagem das rotas:
+          // a troca de fundo só liga/desliga imagens, sem recarregar o
+          // estilo, então a camada sobrevive do mesmo jeito. Desenhada
+          // no mapa, fica abaixo dos marcadores HTML das cidades.
+          ensureBiblePlacesLayer(map);
+          setSelectedBiblePlace(map, selectedPlaceRef.current?.id ?? null);
           // Se o vigia já tinha mostrado a reserva e o mapa carregou
           // depois, a reserva sai e o mapa de verdade aparece.
           setTilesFailed(false);
@@ -639,6 +687,13 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
     }
     applyBasemap(basemap);
   }, [basemap, applyBasemap, mapReady]);
+
+  // Anel do lugar bíblico escolhido.
+  useEffect(() => {
+    if (mapReady && mapRef.current) {
+      setSelectedBiblePlace(mapRef.current, selectedPlace?.id ?? null);
+    }
+  }, [selectedPlace, mapReady]);
 
   const uniqueStops = useMemo(() => {
     const seen = new Map<string, SelectedStop>();
@@ -729,6 +784,7 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
           event.stopPropagation();
           const point = mapRef.current?.project([stop.lon, stop.lat]);
           if (point) setPopupAnchor({ x: point.x, y: point.y });
+          setSelectedPlace(null);
           setSelected({ stop, journey });
           setSheetExpanded(true);
         });
@@ -750,6 +806,7 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
   ];
 
   const focusStop = (stop: MapStop, journey: JourneyMap) => {
+    setSelectedPlace(null);
     setSelected({ stop, journey });
     setSheetExpanded(true);
     const host = mapHostRef.current;
@@ -761,9 +818,52 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
     });
   };
 
+  /** Busca de lugar: leva o mapa até ele e abre o cartão. */
+  const focusPlace = (place: BiblePlace) => {
+    setSelected(null);
+    setSelectedPlace(place);
+    setOpenPanel(null);
+    const host = mapHostRef.current;
+    // No celular o cartão sobe de baixo: o lugar pousa acima do meio
+    // da tela, para não ficar escondido atrás do cartão.
+    const offsetY = isWeb ? 0 : -90;
+    if (host) {
+      setPlaceAnchor({ x: host.clientWidth / 2, y: host.clientHeight / 2 + offsetY });
+    }
+    mapRef.current?.flyTo({
+      center: [place.lng, place.lat],
+      zoom: place.detailOnly ? BIBLE_PLACE_DETAIL_FOCUS_ZOOM : BIBLE_PLACE_FOCUS_ZOOM,
+      offset: [0, offsetY],
+      duration: 900,
+    });
+  };
+
+  /**
+   * Resultado da busca: lugar novo abre o cartão simples; cidade das
+   * rotas leva o mapa ao ponto e abre o raio-X que já existe. Se a
+   * cidade não está na época/rota da tela, troca para a rota dela —
+   * marcando o enquadramento como já feito, para o efeito de troca de
+   * rota não reenquadrar a rota inteira por cima do voo até a cidade.
+   */
+  const focusSearchResult = (result: AtlasSearchResult) => {
+    if (result.type === 'place') {
+      focusPlace(result.place);
+      return;
+    }
+    setOpenPanel(null);
+    if (!visibleJourneys.some((journey) => journey.id === result.journey.id)) {
+      const nextEraId = eraForMapId(result.journey.id);
+      fittedForRef.current = `${nextEraId}:${result.journey.id}`;
+      setEraId(nextEraId);
+      setSelectedMapId(result.journey.id);
+    }
+    focusStop(result.stop, result.journey);
+  };
+
   const selectEra = (next: AtlasEra) => {
     setEraId(next.id);
     setSelected(null);
+    setSelectedPlace(null);
     setOpenPanel(null);
     if (next.mapIds[0]) setSelectedMapId(next.mapIds[0]);
   };
@@ -772,6 +872,7 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
     setSelectedMapId(mapId);
     setEraId(eraForMapId(mapId));
     setSelected(null);
+    setSelectedPlace(null);
     setOpenPanel(null);
   };
 
@@ -779,6 +880,7 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
   const openTimelineEvent = (event: AtlasTimelineEvent) => {
     setEraId(event.eraId);
     setSelectedMapId(event.mapId);
+    setSelectedPlace(null);
     setOpenPanel(null);
     mapRef.current?.flyTo({
       center: [event.lon, event.lat],
@@ -860,6 +962,7 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
             onSelect={(value) => {
               const host = mapHostRef.current;
               if (host) setPopupAnchor({ x: host.clientWidth / 2, y: host.clientHeight / 2 });
+              setSelectedPlace(null);
               setSelected(value);
               setSheetExpanded(true);
             }}
@@ -874,7 +977,14 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
           onClick={(event) => event.stopPropagation()}
         >
           <div className="flex items-start gap-2">
-            {openPanel ? (
+            {openPanel === 'busca' ? (
+              <BiblePlacesSearch
+                visibleJourneyIds={visibleJourneys.map((journey) => journey.id)}
+                onSelect={focusSearchResult}
+                onClose={() => setOpenPanel(null)}
+              />
+            ) : null}
+            {openPanel && openPanel !== 'busca' ? (
               <div
                 className="w-48 overflow-hidden rounded-2xl border p-1.5 shadow-lg"
                 style={{
@@ -951,6 +1061,11 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
 
             <div className="flex flex-col gap-2">
               {[
+                {
+                  id: 'busca' as const,
+                  label: 'Buscar um lugar bíblico pelo nome',
+                  icon: <Search size={20} aria-hidden />,
+                },
                 {
                   id: 'camadas' as const,
                   label: 'Tipos de mapa: Mapa, Relevo ou Satélite',
@@ -1519,6 +1634,18 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
             </p>
           </div>
         </section>
+
+        {selectedPlace ? (
+          <BiblePlaceCard
+            place={selectedPlace}
+            isWeb={isWeb}
+            anchor={placeAnchor}
+            hostWidth={mapHostRef.current?.clientWidth}
+            hostHeight={mapHostRef.current?.clientHeight}
+            onClose={() => setSelectedPlace(null)}
+            onOpenPassage={onOpenPassage}
+          />
+        ) : null}
       </div>
     </div>
   );
