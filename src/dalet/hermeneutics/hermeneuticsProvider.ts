@@ -938,15 +938,20 @@ export function createHermeneuticsProvider(): HermeneuticsDataProvider {
         }),
       });
 
-      const data = (await res.json()) as
+      const data = (await res.json().catch(() => null)) as
         | HermeneuticsGeminiAssistResult
-        | { error?: string };
+        | { error?: string }
+        | null;
 
-      if (!res.ok) {
+      if (!res.ok || !data) {
         const message =
-          'error' in data && data.error
+          data && 'error' in data && data.error
             ? data.error
-            : `Erro HTTP ${res.status} ao consultar a assistência de IA.`;
+            : res.status === 429
+              ? 'O limite de perguntas à IA foi atingido por agora. Tente de novo mais tarde.'
+              : res.status === 503
+                ? 'A IA ainda não está ligada neste ambiente. O restante do Dalet continua funcionando normalmente.'
+                : 'A IA não respondeu agora. Tente de novo em instantes; se continuar, avise quem cuida do app.';
         throw new Error(message);
       }
 
