@@ -29,7 +29,19 @@
  * passagem sem nenhum autor mostra o estado honesto — nada inventado.
  * Relação completa de comentaristas em domínio público e caminho
  * para crescer: COMENTARISTAS-DOMINIO-PUBLICO.md (raiz do projeto).
+ *
+ * Fase 4, lote 1 (13 dez 2026): entrou Adam Clarke (1762–1832),
+ * autor novo, com 20 seções (Gn 1, Sl 23, Jo 1, Jo 3, Rm 8 —
+ * classicCommentaryClarke.ts), e Henry/JFB/Barnes/Wesley ganharam
+ * João 3 inteiro e Romanos 8 inteiro (23 seções novas —
+ * classicCommentaryPhase4.ts). A mesma base alimenta o acordeão do
+ * Descobrir, o painel Comentários do Leitor (capítulo e versículo)
+ * e os marcadores nos números dos versículos. Método de lotes da
+ * Fase 4 registrado no PLANO-TELA-LEITURA.md (Etapa 5).
  */
+
+import { CLARKE_SECTIONS } from './classicCommentaryClarke';
+import { PHASE4_SECTIONS } from './classicCommentaryPhase4';
 
 export interface ClassicCommentaryAuthor {
   id: string;
@@ -355,6 +367,15 @@ export const CLASSIC_COMMENTARY_AUTHORS: ClassicCommentaryAuthor[] = [
       'Robert Jamieson, A. R. Fausset e David Brown (1871) · Comentário Crítico e Explicativo de toda a Bíblia · original em inglês em domínio público (edição eletrônica CCEL)',
   },
   {
+    id: 'adam-clarke',
+    name: 'Adam Clarke',
+    years: '1762–1832',
+    work: 'Comentário e Notas Críticas sobre a Bíblia',
+    coverage: 'Bíblia inteira',
+    credit:
+      'Adam Clarke (1762–1832) · Comentário e Notas Críticas sobre a Bíblia (1810–1826) · original em inglês em domínio público (Internet Sacred Text Archive)',
+  },
+  {
     id: 'albert-barnes',
     name: 'Albert Barnes',
     years: '1798–1870',
@@ -386,6 +407,8 @@ export const CLASSIC_COMMENTARY_AUTHORS: ClassicCommentaryAuthor[] = [
 const SECTIONS: ClassicCommentarySection[] = [
   ...HENRY_SECTIONS,
   ...OTHER_AUTHORS_SECTIONS,
+  ...CLARKE_SECTIONS,
+  ...PHASE4_SECTIONS,
 ];
 
 /**
