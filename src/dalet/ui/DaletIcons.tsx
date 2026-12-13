@@ -52,6 +52,9 @@ import {
   Undo2,
   Users,
   Volume2,
+  Wrench,
+  Headphones,
+  PenLine,
   X,
   type LucideProps,
 } from 'lucide-react';
@@ -110,7 +113,10 @@ export type DaletIconName =
   | 'skip-forward'
   | 'eraser'
   | 'undo'
-  | 'more';
+  | 'more'
+  | 'wrench'
+  | 'headphones'
+  | 'pencil';
 
 interface DaletIconProps extends Omit<LucideProps, 'ref'> {
   name: DaletIconName;
@@ -171,6 +177,9 @@ const ICON_COMPONENTS = {
   eraser: Eraser,
   undo: Undo2,
   more: MoreHorizontal,
+  wrench: Wrench,
+  headphones: Headphones,
+  pencil: PenLine,
 } as const;
 
 /**

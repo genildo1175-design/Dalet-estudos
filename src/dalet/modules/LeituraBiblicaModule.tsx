@@ -14,7 +14,11 @@ import { ReaderChapterHeader } from '../components/reader/ReaderChapterHeader';
 import { ReaderAnnotationBar } from '../components/reader/ReaderAnnotationBar';
 import { ReaderVerseList } from '../components/reader/ReaderVerseList';
 import { ReaderToolsRail } from '../components/reader/ReaderToolsRail';
-import { ReaderChapterCards } from '../components/reader/ReaderChapterCards';
+import {
+  ReaderChapterCards,
+  ReaderListenCard,
+} from '../components/reader/ReaderChapterCards';
+import { ReaderToolsMenu } from '../components/reader/ReaderToolsMenu';
 import { ReaderStudyPanel } from '../components/reader/ReaderStudyPanel';
 import { ReaderSheets } from '../components/reader/ReaderSheets';
 import {
@@ -150,6 +154,8 @@ export default function LeituraBiblicaModule({
   // para cima, na web abrem à direita.
   const [studyToolRequest, setStudyToolRequest] =
     useState<ReaderStudyToolRequest | null>(null);
+  // Menu da chave de boca (celular): todas as ferramentas de estudo.
+  const [toolsMenuOpen, setToolsMenuOpen] = useState<boolean>(false);
   const [chapterSearchOpen, setChapterSearchOpen] = useState<boolean>(false);
   const [chapterSearchQuery, setChapterSearchQuery] = useState<string>('');
   const [panelTabRequest, setPanelTabRequest] = useState<{
@@ -366,9 +372,9 @@ export default function LeituraBiblicaModule({
     setSidebarExpandedBookId(currentBook.id);
   }, [currentBook.id, currentBook.testament]);
 
-  // Modo Estudo (web): busca as palavras do capítulo com ligação
-  // confirmada ao original. Só em largura de computador — no celular
-  // nenhuma consulta extra e nenhuma pintura.
+  // Modo Estudo: busca as palavras do capítulo com ligação
+  // confirmada ao original e pinta só essas — na web e no celular
+  // (print de Genildo, 13 dez 2026). Leitura limpa desliga.
   useEffect(() => {
     if (
       !studyMode ||
@@ -377,12 +383,6 @@ export default function LeituraBiblicaModule({
       versesRef.current.length === 0
     ) {
       setLinkedWordKeys(new Set());
-      return;
-    }
-    if (
-      typeof window === 'undefined' ||
-      !window.matchMedia('(min-width: 1024px)').matches
-    ) {
       return;
     }
     let active = true;
@@ -1744,7 +1744,6 @@ export default function LeituraBiblicaModule({
         annotationMode={annotationMode}
         audioOpen={audioOpen}
         audioStatus={audioStatus}
-        chapterFromCache={chapterFromCache}
         chapterSearchOpen={chapterSearchOpen}
         commitLocationAndHistory={commitLocationAndHistory}
         copiedKey={copiedKey}
@@ -1765,10 +1764,10 @@ export default function LeituraBiblicaModule({
         displayPrefs={displayPrefs}
         onChangeDisplayPrefs={updateDisplayPrefs}
         loadingChapter={loadingChapter}
-        onNavigateModule={onNavigateModule}
+        onOpenToolsMenu={() => setToolsMenuOpen(true)}
+        toolsMenuHasExtra={livingVerseAvailable || verseScopeAvailable}
         openBookSelector={openBookSelector}
         openPanelTab={openPanelTab}
-        readingHistory={readingHistory}
         selectedEditionId={selectedEditionId}
         selectedVerseNumber={selectedVerseNumber}
         setBookSelectorOpen={setBookSelectorOpen}
@@ -1781,7 +1780,6 @@ export default function LeituraBiblicaModule({
         setStudyPanelOpen={setStudyPanelOpen}
         setTypographyOpen={setTypographyOpen}
         setVerseScopeOpen={setVerseScopeOpen}
-        settingsOpen={settingsOpen}
         setHomeTheme={setHomeTheme}
         studyMode={studyMode}
         toolbarPopoversRef={toolbarPopoversRef}
@@ -1864,6 +1862,69 @@ export default function LeituraBiblicaModule({
             }}
           />
         )}
+
+      {!readerHeaderCollapsed &&
+        !annotationMode &&
+        !loadingChapter &&
+        verses.length > 0 && (
+          <ReaderListenCard
+            currentBook={currentBook}
+            currentChapter={currentChapter}
+            playing={audioOpen && audioStatus === 'playing'}
+            disabled={loadingChapter || verses.length === 0}
+            onToggleListen={handleToggleAudioFromHeader}
+          />
+        )}
+
+      <ReaderToolsMenu
+        isOpen={toolsMenuOpen}
+        onClose={() => setToolsMenuOpen(false)}
+        currentBook={currentBook}
+        currentChapter={currentChapter}
+        contextVerseNumber={contextVerse?.number ?? null}
+        activeToolId={studyToolRequest?.id ?? null}
+        livingVerseAvailable={livingVerseAvailable}
+        verseScopeAvailable={verseScopeAvailable}
+        verseNumbers={verses.map((v) => v.number)}
+        historyCount={readingHistory.length}
+        onOpenTool={(request) => {
+          setToolsMenuOpen(false);
+          setStudyToolRequest(request);
+        }}
+        onOpenVerseScope={() => {
+          if (!contextVerse) return;
+          setToolsMenuOpen(false);
+          setSelectedVerseNumber(contextVerse.number);
+          setFocusedVerseNumber(contextVerse.number);
+          setStudyToolRequest(null);
+          setVerseScopeOpen(true);
+        }}
+        onOpenDiscover={() => {
+          setToolsMenuOpen(false);
+          onNavigateModule('descobrir');
+        }}
+        onOpenSaved={() => {
+          setToolsMenuOpen(false);
+          openPanelTab('salvos');
+        }}
+        onOpenHistory={() => {
+          setToolsMenuOpen(false);
+          openPanelTab('historico');
+        }}
+        onJumpToVerse={(verseNumber) => {
+          setToolsMenuOpen(false);
+          setSelectedVerseNumber(null);
+          setFocusedVerseNumber(verseNumber);
+          commitLocationAndHistory(currentBook, currentChapter, verseNumber);
+          document
+            .getElementById(`dalet-verse-${verseNumber}`)
+            ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }}
+        onShareChapter={() => {
+          setToolsMenuOpen(false);
+          void handleShare();
+        }}
+      />
 
       <ReaderVerseList
         annotationMode={annotationMode}

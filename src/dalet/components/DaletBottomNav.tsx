@@ -1,11 +1,4 @@
-import {
-  BookOpen,
-  GraduationCap,
-  Home,
-  Landmark,
-  NotebookPen,
-  User,
-} from 'lucide-react';
+import { Home } from 'lucide-react';
 import { useDaletHomeTheme } from '../services/homeTheme';
 import type { DaletModuleId } from '../types/navigation';
 
@@ -52,19 +45,19 @@ function resolveActiveTab(
 const BOTTOM_TABS: Array<{
   id: Exclude<DaletBottomTabId, 'inicio'>;
   label: string;
-  icon: typeof BookOpen;
 }> = [
-  { id: 'biblia', label: 'Bíblia', icon: BookOpen },
-  { id: 'curso', label: 'Curso', icon: GraduationCap },
-  { id: 'esbocos', label: 'Esboços', icon: NotebookPen },
-  { id: 'estudos', label: 'Estudos', icon: Landmark },
-  { id: 'eu', label: 'Eu', icon: User },
+  { id: 'biblia', label: 'Bíblia' },
+  { id: 'curso', label: 'Curso' },
+  { id: 'esbocos', label: 'Esboços' },
+  { id: 'estudos', label: 'Estudos' },
+  { id: 'eu', label: 'Eu' },
 ];
 
 /**
  * Barra de navegação inferior compartilhada para celular e tablet (< lg).
- * Mantém a casinha roxa de Início à esquerda e as abas principais
- * (Bíblia, Curso, Esboços, Estudos, Eu) visíveis inclusive durante a leitura bíblica.
+ * Botão circular de Início à esquerda e abas só com texto (Bíblia,
+ * Curso, Esboços, Estudos, Eu), no espírito do print mobile de
+ * Genildo (13 dez 2026), visíveis inclusive durante a leitura.
  */
 export function DaletBottomNav({
   activeModuleId,
@@ -112,7 +105,6 @@ export function DaletBottomNav({
 
         <div className="grid flex-1 grid-cols-5 items-center h-full min-w-0">
           {BOTTOM_TABS.map((tab) => {
-            const Icon = tab.icon;
             const isActive = activeTab === tab.id;
             return (
               <button
@@ -120,7 +112,7 @@ export function DaletBottomNav({
                 type="button"
                 onClick={() => onSelectTab(tab.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative flex h-full min-h-[44px] flex-col items-center justify-center gap-0.5 px-0.5 text-[11px] sm:text-xs transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C69B3A] ${
+                className={`relative flex h-full min-h-[44px] flex-col items-center justify-center gap-1 px-0.5 transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C69B3A] ${
                   isActive
                     ? isDark
                       ? 'font-semibold text-[#C6AEF2]'
@@ -134,8 +126,7 @@ export function DaletBottomNav({
                         : 'font-medium text-[#3A433D] hover:text-[#141A16]'
                 }`}
               >
-                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span className="max-w-full truncate whitespace-nowrap leading-none">
+                <span className="max-w-full truncate whitespace-nowrap text-[13px] leading-none">
                   {tab.label}
                 </span>
                 <span
