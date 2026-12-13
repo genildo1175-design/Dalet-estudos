@@ -1154,9 +1154,11 @@ export default function LeituraBiblicaModule({
   }, [studyPanelOpen, selectedVerse, currentBook.id, currentChapter]);
 
   /**
-   * Clicar no NÚMERO do versículo: abre o painel de estudo do versículo
-   * (sempre abre — não alterna como o toque no texto, para o número
-   * nunca "desselecionar" e parecer morto).
+   * Clicar no NÚMERO do versículo: abre as PROPRIEDADES do versículo
+   * (paleta de cores, compartilhar, copiar, favoritar, anotar e as
+   * opções de estudo) — nunca o estudo direto. Sempre abre — não
+   * alterna como o toque no texto, para o número nunca
+   * "desselecionar" e parecer morto.
    */
   const handleVerseNumberClick = (verseNumber: number) => {
     setSelectedVerseNumber(verseNumber);
@@ -1223,8 +1225,9 @@ export default function LeituraBiblicaModule({
     setFocusedVerseNumber(nextSelected);
     setSelectedTerm(hasTextSelection ? capturedTerm : '');
 
-    // Toque simples num versículo abre o painel "Estudo do Versículo"
-    // (Marcação, compartilhar, favoritos, anotação). Antes o toque só
+    // Toque simples na parte limpa do versículo abre as PROPRIEDADES
+    // do versículo (paleta de cores, compartilhar, copiar, favoritar,
+    // anotar; estudo só como opção dentro do painel). Antes o toque só
     // marcava o versículo e mostrava uma micro-barra discreta — no celular
     // parecia que nada acontecia. Seleção de texto (toque longo) não abre
     // o painel, para não atrapalhar quem está copiando o texto.
@@ -2031,6 +2034,7 @@ export default function LeituraBiblicaModule({
         chapterError={chapterError}
         chapterHeadings={chapterHeadings}
         copiedKey={copiedKey}
+        handleCopyVerse={handleCopyVerse}
         currentBook={currentBook}
         currentChapter={currentChapter}
         currentEdition={currentEdition}
