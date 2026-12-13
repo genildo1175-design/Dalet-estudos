@@ -122,7 +122,8 @@ Legenda: **Existe** = já funciona; **Parcial** = existe em outra tela/forma ou 
 
 ### Etapa 3 — Cabeçalho e navegação refinados
 
-- Recolher cabeçalho e recolher menu lateral web.
+- **Bloco superior fixo + recolher cabeçalho (13 dez 2026, local, aguardando publicação):** cabeçalho do capítulo + cartões (mini-mapa, Resumo, Chave Exegética, Comentários) ficam parados no topo da área de leitura, com a linha divisória embaixo dos cartões, enquanto o texto rola por baixo — fundo do tema (Claro/Linho/Escuro/Preto) para não misturar com o texto. Seta ∧ no topo direito da coluna recolhe o bloco e deixa só o texto + seta ∨ discreta para voltar; escolha salva no aparelho (`headerCollapsed` em `dalet_reader_display_prefs_v1`). Recolhido é só visual: Modo Estudo, Aa, áudio e ferramentas voltam ao expandir; a faixa/coluna de ferramentas some recolhida e a barra de anotações continua visível se o modo estiver aberto. Altura do bloco medida alimenta o `scroll-margin` dos versículos/subtítulos, e recolher/expandir compensa a rolagem para o texto não pular. Celular e web, sem rolagem horizontal, painéis de baixo para cima. Falta nesta etapa: recolher menu lateral web.
+- Recolher menu lateral web.
 - Título abrindo troca de livro/capítulo com cartões, informações do livro e ordem tradicional/cronológica rotulada.
 - Modal de Ferramentas reunindo atalhos reais.
 - Tocador de áudio completo: progresso por versículo, recolher, tela cheia e controles refinados sobre a voz do aparelho.
@@ -191,3 +192,12 @@ A pedido de Genildo (print da tela de João 3 do modelo: "a tela ficou com muita
 - **Cabeçalho enxuto**: celular sem caixa de fundo e sem "toque para escolher livro" (subtítulo virou "36 versículos · tradução", como na web); web com quebra graciosa em larguras médias.
 - **Menu lateral web limpo**: sem selos "Em preparação" repetidos (o aviso honesto continua ao clicar), atalhos duplicados (Caderno/Descobrir/Pesquisa/Dicionário/Interlinear) substituídos por **Prancheta, Telão e Torre de Oração** como no print — ainda em preparação, com aviso honesto ao clicar (Etapas 4/6); rodapé só "Entrar ou criar conta" + tema. Caderno/Dicionário/Pesquisa continuam acessíveis pelo menu do app, Ctrl K e barra de ferramentas.
 - Leitor abrindo limpo, fonte 18, temas Claro/Linho/Escuro/Preto e menu Aa intactos; painéis de baixo para cima no celular. Arquivos: `ReaderChapterCards.tsx`, `ReaderToolsRail.tsx`, `ReaderVerseList.tsx`, `ReaderChapterHeader.tsx`, `ReaderWebSidebar.tsx`, `LeituraBiblicaModule.tsx` — todos abaixo de ~90 KB.
+
+### Linha fixa + seta de recolher o cabeçalho (13 dez 2026, local, aguardando publicação)
+
+A pedido de Genildo (prints do Dalet em Gênesis 1 e do modelo em João 3: a linha abaixo de Chave Exegética/Comentários fica parada enquanto o texto passa, e a seta no topo direito recolhe a parte fixa deixando só o texto):
+
+- **Bloco superior fixo (sticky)** no topo da área de leitura: seta, cabeçalho do capítulo e cartões (mini-mapa, Resumo do livro, Chave Exegética, Comentários), com **linha divisória embaixo dos cartões** e fundo do tema (`--dalet-ivory` + textura no Linho), para o texto rolar por baixo sem misturar. A linha duplicada que havia embaixo do cabeçalho saiu — fica só a linha abaixo dos cartões, como no print.
+- **Seta ∧ no topo direito da coluna** recolhe cabeçalho, cartões e faixa/coluna de ferramentas, deixando só o texto e a seta ∨ discreta na faixa fina do topo; tocar de novo traz tudo de volta. Escolha salva no aparelho (`headerCollapsed` em `dalet_reader_display_prefs_v1`, serviço `readerDisplayPrefs.ts`). Recolhido é só visual: Modo Estudo, Aa, áudio, cartões e ferramentas voltam ao expandir, sem perder estado; se o modo de anotações estiver aberto, a barra escura continua visível mesmo recolhido.
+- **Versículo em foco nunca atrás do bloco:** altura do bloco fixo medida com `ResizeObserver` alimenta `--dalet-reader-sticky-height`, usada no `scroll-margin-top` de versículos e subtítulos; recolher/expandir compensa a rolagem pela diferença de altura para o texto não pular da posição de leitura.
+- Celular e web no mesmo espírito: bloco fixo enxuto, sem rolagem horizontal (a linha estende até as bordas da coluna no celular), painéis continuam de baixo para cima, Leitor abrindo limpo, fonte 18, temas Claro/Linho/Escuro/Preto pelos tokens. Arquivos: `LeituraBiblicaModule.tsx`, `ReaderChapterHeader.tsx`, `ReaderVerseList.tsx`, `readerDisplayPrefs.ts` — todos abaixo de ~90 KB.

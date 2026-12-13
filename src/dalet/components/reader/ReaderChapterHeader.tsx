@@ -162,7 +162,7 @@ export function ReaderChapterHeader({
         {/* Cabeçalho do capítulo — só na versão web (lg+) */}
         <section
           aria-label="Cabeçalho do capítulo"
-          className="hidden lg:flex flex-wrap items-start justify-between gap-x-6 gap-y-3 border-b border-[var(--dalet-border)] pb-3"
+          className="hidden lg:flex flex-wrap items-start justify-between gap-x-6 gap-y-3"
         >
           <div className="min-w-0">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--dalet-gold-700)]">
@@ -358,7 +358,7 @@ export function ReaderChapterHeader({
 
         <section
           aria-label="Controles do Leitor Bíblico"
-          className="border-b border-[var(--dalet-border)] pb-2 pt-1 lg:hidden"
+          className="pt-1 lg:hidden"
         >
           {/* Linha 1: nome do livro inteiro e tocável (seletor) + Tradução e Ajustes. Sem hambúrguer na tela do texto (decisão de Genildo, 12 dez 2026): o menu completo abre pela navegação inferior/Início e nas outras telas. */}
           <div className="flex items-center justify-between gap-2">

@@ -2,7 +2,8 @@
  * Preferências de exibição do Leitor (menu Aa "LEITURA", 13 dez 2026,
  * arranjo pedido por Genildo a partir de print de referência):
  * leitura limpa, família da letra, cor das palavras ligadas ao
- * original, espaço entre linhas e marcadores nos números.
+ * original, espaço entre linhas, marcadores nos números e o bloco
+ * superior fixo recolhido ou expandido.
  *
  * Tudo fica salvo neste aparelho (localStorage), sem sincronização —
  * o app ainda não tem login. O tamanho da letra continua salvo junto
@@ -28,6 +29,8 @@ export interface ReaderDisplayPrefs {
   linkedColor: ReaderLinkedColorId;
   /** Pontinho nos números dos versículos com conteúdo extra real. */
   verseMarkers: boolean;
+  /** Cabeçalho + cartões recolhidos, deixando só o texto e a seta. */
+  headerCollapsed: boolean;
 }
 
 export const READER_DISPLAY_PREFS_KEY = 'dalet_reader_display_prefs_v1';
@@ -38,6 +41,7 @@ export const DEFAULT_READER_DISPLAY_PREFS: ReaderDisplayPrefs = {
   lineSpacing: 'normal',
   linkedColor: 'petroleo',
   verseMarkers: true,
+  headerCollapsed: false,
 };
 
 /**
@@ -117,6 +121,7 @@ function sanitizePrefs(raw: unknown): ReaderDisplayPrefs {
       ? (value.linkedColor as ReaderLinkedColorId)
       : DEFAULT_READER_DISPLAY_PREFS.linkedColor,
     verseMarkers: value.verseMarkers !== false,
+    headerCollapsed: value.headerCollapsed === true,
   };
 }
 

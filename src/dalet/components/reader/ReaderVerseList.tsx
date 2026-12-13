@@ -174,6 +174,8 @@ export function ReaderVerseList({
                         } pl-[46px] sm:pl-[54px] pr-1 leading-snug`}
                         style={{
                           fontSize: `${Math.max(15, fontSizePx - 1)}px`,
+                          scrollMarginTop:
+                            'calc(var(--dalet-reader-sticky-height, 0px) + 16px)',
                           ...readerFontFamilyStyle(fontFamily),
                         }}
                       >
@@ -182,6 +184,10 @@ export function ReaderVerseList({
                     )}
                   <div
                     id={`dalet-verse-${verse.number}`}
+                    style={{
+                      scrollMarginTop:
+                        'calc(var(--dalet-reader-sticky-height, 0px) + 16px)',
+                    }}
                     className={`rounded-lg ${verseDensityClasses.row} transition-colors duration-150 ${
                       highlightOption?.surfaceClass || ''
                     } ${
