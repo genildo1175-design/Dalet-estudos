@@ -405,21 +405,33 @@ export default function LeituraBiblicaModule({
     selectedEditionId,
   ]);
 
+  // Busca do menu lateral web: com o menu recolhido, expande
+  // primeiro e foca o campo em seguida.
+  const focusWebSearch = () => {
+    if (displayPrefs.webSidebarCollapsed) {
+      updateDisplayPrefs({ webSidebarCollapsed: false });
+    }
+    window.setTimeout(() => {
+      const input = webSearchInputRef.current;
+      input?.focus();
+      input?.select();
+    }, 60);
+  };
+
   // Ctrl+K foca a busca do menu lateral web, como no modelo.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-        const input = webSearchInputRef.current;
-        if (input && input.offsetParent !== null) {
-          event.preventDefault();
-          input.focus();
-          input.select();
-        }
+        if (!window.matchMedia('(min-width: 1024px)').matches) return;
+        event.preventDefault();
+        focusWebSearch();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+    // updateDisplayPrefs é estável o bastante para este ouvinte.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [displayPrefs.webSidebarCollapsed]);
 
   const reportWriteResult = (result: { ok: boolean; error?: string }) => {
     if (!result.ok) {
@@ -1652,8 +1664,14 @@ export default function LeituraBiblicaModule({
   );
 
   return (
-    <div className="-mx-4 -mt-6 sm:mx-0 sm:-mt-3 lg:mx-0 lg:mt-0 lg:flex lg:h-full lg:min-h-0">
+    <div className="-mx-4 -mt-6 sm:mx-0 sm:-mt-8 lg:mx-0 lg:mt-0 lg:flex lg:h-full lg:min-h-0">
       <ReaderWebSidebar
+        collapsed={displayPrefs.webSidebarCollapsed}
+        onToggleCollapsed={() =>
+          updateDisplayPrefs({
+            webSidebarCollapsed: !displayPrefs.webSidebarCollapsed,
+          })
+        }
         currentBook={currentBook}
         currentChapter={currentChapter}
         goToQuery={goToQuery}
@@ -1679,7 +1697,9 @@ export default function LeituraBiblicaModule({
       {/* Sem respiro no topo da área que rola (lg:pt-0): respiro aqui
           ficaria fora do fundo do bloco fixo e o texto vazaria por
           cima do cabeçalho ao rolar (print de Genildo, 13 dez 2026).
-          O respiro superior mora dentro do bloco fixo (lg:pt-7). */}
+          O respiro superior mora dentro do bloco fixo, apertado
+          (pt-2/lg:pt-3) para o título ficar encostado no topo e o
+          texto ganhar altura de leitura (pedido de 13 dez 2026). */}
       <div className="relative min-w-0 flex-1 lg:overflow-y-auto lg:px-10 lg:pb-7 lg:pt-0 xl:px-14">
       <div
         className="mx-auto w-full max-w-[800px] space-y-3 px-4 sm:px-6 lg:px-0"
@@ -1691,7 +1711,8 @@ export default function LeituraBiblicaModule({
       >
       {/* Bloco superior fixo: cabeçalho + cartões parados no topo,
           linha divisória embaixo e texto rolando por baixo. A seta
-          no topo direito recolhe o bloco (só texto + seta) e traz
+          recolhe o bloco para uma faixa fina com livro/capítulo
+          fixos lá em cima (pedido de Genildo, 13 dez 2026) e traz
           de volta; no modo de anotações a barra escura continua
           visível mesmo com o cabeçalho recolhido. */}
       <div
@@ -1699,14 +1720,20 @@ export default function LeituraBiblicaModule({
         id="dalet-reader-fixed-header"
         className={`sticky top-0 z-40 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 ${
           readerHeaderCollapsed && !annotationMode
-            ? // Recolhido: nenhuma barra nem linha sobrando cortando o
-              // texto (print de Genildo, 13 dez 2026) — faixa fina
-              // transparente só com a seta discreta para expandir.
-              'h-9 bg-transparent'
-            : // Expandido: fundo opaco do tema em toda a largura e
-              // altura do bloco (respiro superior dentro do fundo),
-              // para o texto passar por baixo sem vazar por cima.
-              'dalet-linen-texture border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)] pb-3 pt-9 lg:pt-7'
+            ? // Recolhido: faixa fina com fundo opaco do tema e
+              // livro/capítulo fixos, SEM a linha divisória cortando
+              // o texto (print de Genildo, 13 dez 2026) — só uma
+              // sombra suave separa a faixa do texto que rola.
+              'dalet-linen-texture bg-[var(--dalet-ivory)] shadow-sm'
+            : readerHeaderCollapsed
+              ? // Recolhido + anotações: faixa do livro/capítulo e a
+                // barra escura logo abaixo, fundo opaco e linha.
+                'dalet-linen-texture border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)] pb-2.5 pt-1'
+              : // Expandido: fundo opaco do tema em toda a largura e
+                // altura do bloco (respiro superior apertado dentro
+                // do fundo, título encostado no topo), para o texto
+                // passar por baixo sem vazar por cima.
+                'dalet-linen-texture border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)] pb-2.5 pt-2 lg:pt-3'
         }`}
       >
           <button
@@ -1724,12 +1751,16 @@ export default function LeituraBiblicaModule({
                 ? 'Mostrar cabeçalho'
                 : 'Recolher cabeçalho'
             }
-            className={`absolute right-4 top-0 inline-flex h-9 w-9 items-center justify-center rounded-full text-[var(--dalet-ink-muted)] transition-colors hover:bg-[var(--dalet-ivory-soft)] hover:text-[var(--dalet-olive-950)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] sm:right-6 lg:-right-9 ${
-              readerHeaderCollapsed && !annotationMode
-                ? // Recolhido, a seta flutua sobre o texto: fundo do
-                  // tema só nela, para continuar legível sem barra.
-                  'bg-[var(--dalet-ivory)] shadow-sm ring-1 ring-[var(--dalet-border)]'
-                : ''
+            className={`absolute h-9 w-9 items-center justify-center rounded-full text-[var(--dalet-ink-muted)] transition-colors hover:bg-[var(--dalet-ivory-soft)] hover:text-[var(--dalet-olive-950)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+              readerHeaderCollapsed
+                ? // Recolhido: seta na faixa fina do livro/capítulo;
+                  // na web ela fica fora da coluna, flutuando sobre
+                  // a área de leitura com fundo do tema.
+                  'right-2 top-1 inline-flex sm:right-4 lg:-right-9 lg:bg-[var(--dalet-ivory)] lg:shadow-sm lg:ring-1 lg:ring-[var(--dalet-border)]'
+                : // Expandido: no celular a seta de recolher mora na
+                  // fileira de ícones do cabeçalho (título encostado
+                  // no topo); na web, no topo direito da coluna.
+                  'right-4 top-0 hidden sm:right-6 lg:-right-9 lg:inline-flex'
             }`}
           >
             <DaletIcon
@@ -1738,8 +1769,32 @@ export default function LeituraBiblicaModule({
             />
           </button>
 
+        {readerHeaderCollapsed && (
+          <div className="flex h-11 items-center">
+            <button
+              type="button"
+              onClick={openBookSelector}
+              aria-label={`Selecionar livro e capítulo — atual: ${currentBook.name} ${currentChapter}`}
+              aria-haspopup="dialog"
+              className="flex min-h-[44px] min-w-0 items-center gap-1.5 rounded-md pr-12 text-left cursor-pointer touch-manipulation hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] lg:pr-2"
+            >
+              <span className="truncate font-dalet-display text-lg font-semibold leading-none text-[var(--dalet-olive-950)]">
+                {currentBook.name}
+              </span>
+              <span className="font-dalet-display text-lg font-semibold leading-none text-[var(--dalet-gold-600)]">
+                {currentChapter}
+              </span>
+              <DaletIcon
+                name="chevron-down"
+                size={16}
+                className="shrink-0 text-[var(--dalet-gold-700)]"
+              />
+            </button>
+          </div>
+        )}
+
         {!readerHeaderCollapsed && (
-          <div className="mt-1">
+          <div>
       <ReaderChapterHeader
         annotationMode={annotationMode}
         audioOpen={audioOpen}
@@ -1765,6 +1820,8 @@ export default function LeituraBiblicaModule({
         onChangeDisplayPrefs={updateDisplayPrefs}
         loadingChapter={loadingChapter}
         onOpenToolsMenu={() => setToolsMenuOpen(true)}
+        onCollapseHeader={toggleReaderHeaderCollapsed}
+        onFocusWebSearch={focusWebSearch}
         toolsMenuHasExtra={livingVerseAvailable || verseScopeAvailable}
         openBookSelector={openBookSelector}
         openPanelTab={openPanelTab}
@@ -1786,13 +1843,12 @@ export default function LeituraBiblicaModule({
         typographyOpen={typographyOpen}
         updateFontSize={updateFontSize}
         verses={verses}
-        webSearchInputRef={webSearchInputRef}
       />
           </div>
         )}
 
         {annotationMode && (
-          <div className="mt-3">
+          <div className="mt-2">
       <ReaderAnnotationBar
         annotationHelpOpen={annotationHelpOpen}
         annotationMode={annotationMode}
@@ -1813,7 +1869,7 @@ export default function LeituraBiblicaModule({
           !annotationMode &&
           !loadingChapter &&
           verses.length > 0 && (
-            <div className="mt-3">
+            <div className="mt-2">
               <ReaderChapterCards
                 currentBook={currentBook}
                 onOpenAtlas={() => onNavigateModule('atlas-biblico')}
