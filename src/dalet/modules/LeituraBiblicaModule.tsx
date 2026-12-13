@@ -1676,7 +1676,11 @@ export default function LeituraBiblicaModule({
         webSidebarNotice={webSidebarNotice}
       />
 
-      <div className="relative min-w-0 flex-1 lg:overflow-y-auto lg:px-10 lg:py-7 xl:px-14">
+      {/* Sem respiro no topo da área que rola (lg:pt-0): respiro aqui
+          ficaria fora do fundo do bloco fixo e o texto vazaria por
+          cima do cabeçalho ao rolar (print de Genildo, 13 dez 2026).
+          O respiro superior mora dentro do bloco fixo (lg:pt-7). */}
+      <div className="relative min-w-0 flex-1 lg:overflow-y-auto lg:px-10 lg:pb-7 lg:pt-0 xl:px-14">
       <div
         className="mx-auto w-full max-w-[800px] space-y-3 px-4 sm:px-6 lg:px-0"
         style={
@@ -1693,10 +1697,16 @@ export default function LeituraBiblicaModule({
       <div
         ref={stickyHeaderRef}
         id="dalet-reader-fixed-header"
-        className={`dalet-linen-texture sticky top-0 z-40 -mx-4 border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)] px-4 pt-9 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 lg:pt-0 ${
+        className={`sticky top-0 z-40 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 ${
           readerHeaderCollapsed && !annotationMode
-            ? 'min-h-11 pb-2'
-            : 'pb-3'
+            ? // Recolhido: nenhuma barra nem linha sobrando cortando o
+              // texto (print de Genildo, 13 dez 2026) — faixa fina
+              // transparente só com a seta discreta para expandir.
+              'h-9 bg-transparent'
+            : // Expandido: fundo opaco do tema em toda a largura e
+              // altura do bloco (respiro superior dentro do fundo),
+              // para o texto passar por baixo sem vazar por cima.
+              'dalet-linen-texture border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)] pb-3 pt-9 lg:pt-7'
         }`}
       >
           <button
@@ -1714,7 +1724,13 @@ export default function LeituraBiblicaModule({
                 ? 'Mostrar cabeçalho'
                 : 'Recolher cabeçalho'
             }
-            className="absolute right-4 top-0 inline-flex h-9 w-9 items-center justify-center rounded-full text-[var(--dalet-ink-muted)] transition-colors hover:bg-[var(--dalet-ivory-soft)] hover:text-[var(--dalet-olive-950)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] sm:right-6 lg:-right-9"
+            className={`absolute right-4 top-0 inline-flex h-9 w-9 items-center justify-center rounded-full text-[var(--dalet-ink-muted)] transition-colors hover:bg-[var(--dalet-ivory-soft)] hover:text-[var(--dalet-olive-950)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] sm:right-6 lg:-right-9 ${
+              readerHeaderCollapsed && !annotationMode
+                ? // Recolhido, a seta flutua sobre o texto: fundo do
+                  // tema só nela, para continuar legível sem barra.
+                  'bg-[var(--dalet-ivory)] shadow-sm ring-1 ring-[var(--dalet-border)]'
+                : ''
+            }`}
           >
             <DaletIcon
               name={readerHeaderCollapsed ? 'chevron-down' : 'chevron-up'}
