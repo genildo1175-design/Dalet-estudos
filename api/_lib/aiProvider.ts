@@ -16,6 +16,7 @@ export { Type };
 
 export type AiErrorCode =
   | 'not_configured'
+  | 'invalid_api_key'
   | 'quota_exceeded'
   | 'provider_error'
   | 'empty_response'
@@ -77,6 +78,27 @@ function providerStatus(err: unknown): number | null {
   return match ? Number(match[1]) : null;
 }
 
+/**
+ * Chave recusada pelo provedor (apagada, errada, de outro projeto
+ * ou sem permissão). O Gemini responde 400 API_KEY_INVALID
+ * ("API key not valid") ou 401/403. A mensagem bruta nunca sai
+ * daqui — só o código, para a tela dizer o que conferir.
+ */
+function isInvalidKeyError(err: unknown): boolean {
+  const status = providerStatus(err);
+  const message =
+    err instanceof Error ? err.message.toLowerCase() : '';
+  if (
+    message.includes('api_key_invalid') ||
+    message.includes('api key not valid') ||
+    message.includes('api key expired') ||
+    message.includes('invalid api key')
+  ) {
+    return true;
+  }
+  return status === 401 || status === 403;
+}
+
 function isQuotaError(err: unknown): boolean {
   if (providerStatus(err) === 429) return true;
   const message =
@@ -125,6 +147,19 @@ class GeminiProvider implements AiProvider {
         },
       });
     } catch (err) {
+      if (isInvalidKeyError(err)) {
+        console.error(
+          '[ai:provider] chave recusada pelo provedor, status',
+          providerStatus(err) ?? '',
+        );
+        throw new AiProviderError(
+          'invalid_api_key',
+          'A chave da IA guardada no servidor foi recusada pelo provedor. ' +
+            'Quem cuida do app precisa conferir a chave no servidor ' +
+            '(nome GEMINI_API_KEY, ambiente Production, chave ativa do AI Studio). ' +
+            'O restante do Dalet continua funcionando.',
+        );
+      }
       if (isQuotaError(err)) {
         throw new AiProviderError(
           'quota_exceeded',

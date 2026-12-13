@@ -257,7 +257,23 @@ async function runAi(
   | { ok: true; model: string; data: Record<string, unknown> }
   | { ok: false; response: ApiResponseLike }
 > {
-  const provider = createAiProvider();
+  let provider;
+  try {
+    provider = createAiProvider();
+  } catch (err) {
+    console.error(
+      '[ai:provider] falha ao criar provedor',
+      err instanceof Error ? err.name : 'UnknownError',
+    );
+    return {
+      ok: false,
+      response: json(503, {
+        error:
+          'A IA não conseguiu iniciar neste ambiente. O restante do Dalet continua funcionando normalmente.',
+        code: 'ai_not_configured',
+      }),
+    };
+  }
   if (!provider) {
     return {
       ok: false,
@@ -277,7 +293,12 @@ async function runAi(
     return { ok: true, model: provider.model, data };
   } catch (err) {
     if (err instanceof AiProviderError) {
-      const status = err.code === 'quota_exceeded' ? 429 : 502;
+      const status =
+        err.code === 'quota_exceeded'
+          ? 429
+          : err.code === 'invalid_api_key' || err.code === 'not_configured'
+            ? 503
+            : 502;
       return {
         ok: false,
         response: json(
@@ -295,6 +316,41 @@ async function runAi(
         error: 'Falha temporária ao processar a solicitação à IA.',
         code: 'provider_error',
       }),
+    };
+  }
+}
+
+/**
+ * Fundamentação que nunca derruba a rota: se a consulta às bases
+ * falhar por qualquer motivo, a IA responde declarando o limite,
+ * em vez de a pergunta morrer num erro interno.
+ */
+async function safeGroundedContext(input: {
+  query: string;
+  reference: string;
+  strongCode: string;
+}) {
+  try {
+    return await buildGroundedContext(input);
+  } catch (err) {
+    console.error(
+      '[ai:grounding]',
+      err instanceof Error ? err.name : 'UnknownError',
+    );
+    return {
+      text:
+        'BASES DO DALET: a consulta às bases reais falhou neste momento. ' +
+        'Declare na resposta que não foi possível consultar as bases e ' +
+        'não invente versículos, códigos Strong nem citações.',
+      sources: [
+        {
+          sourceName: 'Bases do Dalet',
+          scopeOrEntry: 'Consulta indisponível no momento',
+          status: 'dados_insuficientes',
+        },
+      ],
+      references: [],
+      hasGrounding: false,
     };
   }
 }
@@ -398,7 +454,7 @@ async function handleAssistant(body: unknown): Promise<ApiResponseLike> {
 
   // Fundamentação no servidor, nas bases reais — o contexto que a
   // tela manda entra como complemento, nunca como única fonte.
-  const grounded = await buildGroundedContext({
+  const grounded = await safeGroundedContext({
     query: data.query,
     reference: data.reference,
     strongCode: data.strongCode,
@@ -486,7 +542,7 @@ async function handleExegesis(body: unknown): Promise<ApiResponseLike> {
   if (!validation.ok) return validation.response;
   const data = validation.data;
 
-  const grounded = await buildGroundedContext({
+  const grounded = await safeGroundedContext({
     query: data.researcherFocus,
     reference: data.reference,
     strongCode: '',
@@ -577,7 +633,7 @@ async function handleHermeneutics(body: unknown): Promise<ApiResponseLike> {
   if (!validation.ok) return validation.response;
   const data = validation.data;
 
-  const grounded = await buildGroundedContext({
+  const grounded = await safeGroundedContext({
     query: data.researcherFocus,
     reference: data.reference,
     strongCode: '',
@@ -647,7 +703,10 @@ export async function handleAiRoute(
       err instanceof Error ? err.name : 'UnknownError',
     );
     return json(500, {
-      error: 'Erro interno ao processar a solicitação à IA.',
+      error:
+        'Algo falhou no servidor do Dalet ao processar a pergunta. ' +
+        'Tente de novo em instantes; se continuar, avise quem cuida do app. ' +
+        'O restante do Dalet continua funcionando.',
       code: 'internal_error',
     });
   }

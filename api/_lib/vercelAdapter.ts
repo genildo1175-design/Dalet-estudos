@@ -93,7 +93,27 @@ export function aiFunctionHandler(
         return;
       }
     }
-    const response = await handle({ ...toApiRequest(req), body });
-    sendApiResponse(res, response);
+    try {
+      const response = await handle({ ...toApiRequest(req), body });
+      sendApiResponse(res, response);
+    } catch (err) {
+      // Última rede: nenhuma falha vira texto cru da plataforma
+      // (FUNCTION_INVOCATION_FAILED) na tela da pessoa.
+      console.error(
+        '[api:function]',
+        err instanceof Error ? err.name : 'UnknownError',
+      );
+      sendApiResponse(res, {
+        status: 500,
+        body: {
+          error:
+            'Algo falhou no servidor do Dalet ao processar a pergunta. ' +
+            'Tente de novo em instantes; se continuar, avise quem cuida do app. ' +
+            'O restante do Dalet continua funcionando.',
+          code: 'internal_error',
+        },
+        headers: {},
+      });
+    }
   };
 }

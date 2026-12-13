@@ -68,16 +68,21 @@
  * 41–42. Total: 355 seções, 8 autores.
  */
 
-import { CLARKE_SECTIONS } from './classicCommentaryClarke';
-import { PHASE4_SECTIONS } from './classicCommentaryPhase4';
-import { PHASE4B_SECTIONS } from './classicCommentaryPhase4b';
-import { CALVIN_SECTIONS } from './classicCommentaryCalvin';
-import { PHASE4C_SECTIONS } from './classicCommentaryPhase4c';
-import { GILL_SECTIONS } from './classicCommentaryGill';
-import { PHASE4D_SECTIONS } from './classicCommentaryPhase4d';
-import { PHASE4E_SECTIONS } from './classicCommentaryPhase4e';
-import { PHASE4F_SECTIONS } from './classicCommentaryPhase4f';
-import { PHASE4G_SECTIONS } from './classicCommentaryPhase4g';
+// ATENÇÃO (13 dez 2026): a extensão .ts nestes imports é obrigatória.
+// Este arquivo também é importado pelo servidor (api/_lib/grounding.ts,
+// Vercel Functions): lá o código vira .js e o Node ESM não resolve
+// import sem extensão — a Function morria ao carregar com
+// ERR_MODULE_NOT_FOUND e a tela mostrava "Erro HTTP 500".
+import { CLARKE_SECTIONS } from './classicCommentaryClarke.ts';
+import { PHASE4_SECTIONS } from './classicCommentaryPhase4.ts';
+import { PHASE4B_SECTIONS } from './classicCommentaryPhase4b.ts';
+import { CALVIN_SECTIONS } from './classicCommentaryCalvin.ts';
+import { PHASE4C_SECTIONS } from './classicCommentaryPhase4c.ts';
+import { GILL_SECTIONS } from './classicCommentaryGill.ts';
+import { PHASE4D_SECTIONS } from './classicCommentaryPhase4d.ts';
+import { PHASE4E_SECTIONS } from './classicCommentaryPhase4e.ts';
+import { PHASE4F_SECTIONS } from './classicCommentaryPhase4f.ts';
+import { PHASE4G_SECTIONS } from './classicCommentaryPhase4g.ts';
 
 export interface ClassicCommentaryAuthor {
   id: string;

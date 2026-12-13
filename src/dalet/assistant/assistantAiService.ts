@@ -94,9 +94,16 @@ export function createAssistantAiService(): AssistantAiService {
         | null;
 
       if (!response.ok || !payload) {
+        // Nunca mostrar "Erro HTTP N" cru: o servidor manda a
+        // mensagem honesta; se nem isso vier (falha da plataforma),
+        // a tela explica em linguagem simples.
         const errorMsg =
           payload?.error ||
-          `Erro HTTP ${response.status} ao consultar o Assistente de Investigação.`;
+          (response.status === 429
+            ? 'O limite de perguntas à IA foi atingido por agora. Tente de novo mais tarde — o estudo continua no texto.'
+            : response.status === 503
+              ? 'A IA ainda não está ligada neste ambiente. O restante do Dalet continua funcionando normalmente.'
+              : 'A IA não respondeu agora. Tente de novo em instantes; se continuar, avise quem cuida do app. O restante do Dalet continua funcionando.');
         throw new Error(errorMsg);
       }
 
