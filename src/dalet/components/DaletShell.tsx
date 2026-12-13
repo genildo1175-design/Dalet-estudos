@@ -210,7 +210,7 @@ export function DaletShell() {
   const showWorkspaceHeader = activeModuleId !== 'leitura-biblica';
 
   return (
-    <div className="flex h-dvh w-full overflow-hidden bg-[var(--dalet-ivory)] text-[var(--dalet-ink)]">
+    <div className="dalet-linen-texture flex h-dvh w-full overflow-hidden bg-[var(--dalet-ivory)] text-[var(--dalet-ink)]">
       <DaletNavigationMenu
         activeModuleId={activeModuleId}
         activeNavItemId={activeNavItemId}

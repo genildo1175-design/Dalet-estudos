@@ -1,5 +1,9 @@
-import { Moon, Sun } from 'lucide-react';
-import { useDaletHomeTheme } from '../services/homeTheme';
+import { Moon, ScrollText, Sun } from 'lucide-react';
+import {
+  DALET_THEME_LABELS,
+  getNextDaletTheme,
+  useDaletHomeTheme,
+} from '../services/homeTheme';
 import type { DaletModuleDefinition, DaletModuleId } from '../types/navigation';
 import { DaletBrandMark } from '../ui/DaletBrandMark';
 import { DaletIcon } from '../ui/DaletIcons';
@@ -23,6 +27,7 @@ export function WorkspaceHeader({
 }: WorkspaceHeaderProps) {
   const [homeTheme, toggleHomeTheme] = useDaletHomeTheme();
   const isHomeDark = homeTheme === 'dark';
+  const nextTheme = getNextDaletTheme(homeTheme);
 
   return (
     <header
@@ -100,15 +105,21 @@ export function WorkspaceHeader({
         <button
           type="button"
           onClick={toggleHomeTheme}
-          aria-label={homeTheme === 'light' ? 'Ativar tema escuro' : 'Ativar tema claro'}
-          title={homeTheme === 'light' ? 'Ativar tema escuro' : 'Ativar tema claro'}
+          aria-label={`Tema atual: ${DALET_THEME_LABELS[homeTheme]}. Ativar tema ${DALET_THEME_LABELS[nextTheme]}`}
+          title={`Tema: ${DALET_THEME_LABELS[homeTheme]} · tocar para ${DALET_THEME_LABELS[nextTheme]}`}
           className={`h-9 w-9 rounded-full border flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
             isHomeDark
               ? 'border-[#36403A] bg-[#242A27] text-[#D5AA4A] hover:border-[#D5AA4A]'
               : 'border-[var(--dalet-border)] bg-[var(--dalet-ivory)] text-[var(--dalet-olive-900)] hover:border-[var(--dalet-gold-600)]'
           }`}
         >
-          {homeTheme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+          {nextTheme === 'linen' ? (
+            <ScrollText size={16} />
+          ) : nextTheme === 'dark' ? (
+            <Moon size={16} />
+          ) : (
+            <Sun size={16} />
+          )}
         </button>
       </div>
     </header>

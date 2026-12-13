@@ -47,7 +47,7 @@ export function ReaderAnnotationBar({
           <div
             role="toolbar"
             aria-label="Ferramentas de anotações"
-            className="flex items-center justify-between gap-1 rounded-xl bg-[#23272B] px-2 py-1.5 shadow-lg text-[#F3F0E8]"
+            className="flex items-center justify-between gap-1 rounded-xl bg-[var(--dalet-annotation-bar-bg)] px-2 py-1.5 shadow-lg text-[var(--dalet-annotation-bar-text)]"
           >
             <button
               type="button"

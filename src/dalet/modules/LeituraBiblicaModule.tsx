@@ -88,7 +88,7 @@ export default function LeituraBiblicaModule({
   onSelectTool,
   onNavigateModule,
 }: DaletModuleProps) {
-  const [homeTheme, toggleHomeTheme] = useDaletHomeTheme();
+  const [homeTheme, toggleHomeTheme, setHomeTheme] = useDaletHomeTheme();
   const bibleService = useMemo(() => getBiblicalTextService(), []);
   const [initialPosition] = useState<ReaderPositionState>(() => loadReaderPosition());
 
@@ -1549,8 +1549,8 @@ export default function LeituraBiblicaModule({
         setVerseScopeOpen={setVerseScopeOpen}
         settingsOpen={settingsOpen}
         showInlineMarkers={showInlineMarkers}
+        setHomeTheme={setHomeTheme}
         studyMode={studyMode}
-        toggleHomeTheme={toggleHomeTheme}
         toolbarPopoversRef={toolbarPopoversRef}
         typographyOpen={typographyOpen}
         updateFontSize={updateFontSize}

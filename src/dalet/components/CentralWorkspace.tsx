@@ -42,7 +42,7 @@ export function CentralWorkspace({
   return (
     <main
       id="dalet-workspace"
-      className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden bg-[var(--dalet-ivory)]"
+      className="dalet-linen-texture flex-1 min-w-0 overflow-y-auto overflow-x-hidden bg-[var(--dalet-ivory)]"
     >
       <div
         className={`mx-auto w-full max-w-[1160px] px-4 pt-6 pb-24 sm:px-6 sm:pt-8 sm:pb-24 lg:px-10 lg:py-9 ${

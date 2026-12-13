@@ -74,6 +74,7 @@ export function DaletBottomNav({
 }: DaletBottomNavProps) {
   const [homeTheme] = useDaletHomeTheme();
   const isDark = homeTheme === 'dark';
+  const isLinen = homeTheme === 'linen';
   const activeTab = resolveActiveTab(activeModuleId, activeTabOverride);
 
   return (
@@ -82,7 +83,9 @@ export function DaletBottomNav({
       className={`lg:hidden fixed bottom-0 left-0 right-0 z-30 border-t backdrop-blur-md transition-colors ${
         isDark
           ? 'bg-[#1D221F]/95 border-[#36403A] shadow-[0_-4px_18px_rgba(0,0,0,0.35)]'
-          : 'bg-white/95 border-[#DFD9C9] shadow-[0_-4px_18px_rgba(20,26,22,0.06)]'
+          : isLinen
+            ? 'bg-[#FFF9EC]/95 border-[#E2D2B4] shadow-[0_-4px_18px_rgba(62,44,24,0.08)]'
+            : 'bg-white/95 border-[#DFD9C9] shadow-[0_-4px_18px_rgba(20,26,22,0.06)]'
       }`}
     >
       <div className="mx-auto flex h-14 max-w-2xl items-center gap-1.5 px-2.5">
@@ -92,12 +95,16 @@ export function DaletBottomNav({
           aria-label="Tela inicial"
           title="Início"
           aria-current={activeTab === 'inicio' ? 'page' : undefined}
-          className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#6B4C9A] text-white shadow-md transition-transform active:scale-95 cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C69B3A] ${
+          className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${isLinen ? 'bg-[#5E2B6E]' : 'bg-[#6B4C9A]'} text-white shadow-md transition-transform active:scale-95 cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C69B3A] ${
             activeTab === 'inicio'
               ? isDark
                 ? 'ring-2 ring-[#B092E6] ring-offset-2 ring-offset-[#1D221F]'
-                : 'ring-2 ring-[#6B4C9A]/35 ring-offset-2 ring-offset-white'
-              : 'hover:bg-[#5E418A]'
+                : isLinen
+                  ? 'ring-2 ring-[#5E2B6E]/35 ring-offset-2 ring-offset-[#FFF9EC]'
+                  : 'ring-2 ring-[#6B4C9A]/35 ring-offset-2 ring-offset-white'
+              : isLinen
+                ? 'hover:bg-[#4E235D]'
+                : 'hover:bg-[#5E418A]'
           }`}
         >
           <Home className="h-5 w-5" aria-hidden="true" />
@@ -117,10 +124,14 @@ export function DaletBottomNav({
                   isActive
                     ? isDark
                       ? 'font-semibold text-[#C6AEF2]'
-                      : 'font-semibold text-[#6B4C9A]'
+                      : isLinen
+                        ? 'font-semibold text-[#5E2B6E]'
+                        : 'font-semibold text-[#6B4C9A]'
                     : isDark
                       ? 'font-medium text-[#C7CDC8] hover:text-[#F3F0E8]'
-                      : 'font-medium text-[#3A433D] hover:text-[#141A16]'
+                      : isLinen
+                        ? 'font-medium text-[#5E5042] hover:text-[#2E241B]'
+                        : 'font-medium text-[#3A433D] hover:text-[#141A16]'
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -133,7 +144,9 @@ export function DaletBottomNav({
                     isActive
                       ? isDark
                         ? 'opacity-100 bg-[#C6AEF2]'
-                        : 'opacity-100 bg-[#6B4C9A]'
+                        : isLinen
+                          ? 'opacity-100 bg-[#5E2B6E]'
+                          : 'opacity-100 bg-[#6B4C9A]'
                       : 'opacity-0 bg-transparent'
                   }`}
                 />
