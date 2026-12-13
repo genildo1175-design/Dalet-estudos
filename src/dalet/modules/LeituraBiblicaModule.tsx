@@ -6,12 +6,21 @@ import { ReaderChapterHeader } from '../components/reader/ReaderChapterHeader';
 import { ReaderAnnotationBar } from '../components/reader/ReaderAnnotationBar';
 import { ReaderVerseList } from '../components/reader/ReaderVerseList';
 import { ReaderToolsRail } from '../components/reader/ReaderToolsRail';
+import { ReaderChapterCards } from '../components/reader/ReaderChapterCards';
+import { ReaderStudyPanel } from '../components/reader/ReaderStudyPanel';
 import { ReaderSheets } from '../components/reader/ReaderSheets';
 import {
   MAX_FONT_SIZE,
   MIN_FONT_SIZE,
   makeVerseKey,
+  type ReaderStudyToolRequest,
 } from '../components/reader/readerShared';
+import {
+  CLASSIC_SERMON_OUTLINES,
+  CLASSIC_STUDIES,
+} from '../data/classicSermonsStudies';
+import { findVerseScopePilot } from '../data/verseScopePilots';
+import { getBookIdLookupCandidates } from '../services/studyContextBridge';
 import {
   enrichOccurrencesWithSamples,
   fetchChapterLinkedWordKeys,
@@ -121,6 +130,11 @@ export default function LeituraBiblicaModule({
   const [bookSelectorOpen, setBookSelectorOpen] = useState<boolean>(false);
   const [studyPanelOpen, setStudyPanelOpen] = useState<boolean>(false);
   const [verseScopeOpen, setVerseScopeOpen] = useState<boolean>(false);
+  // Painéis da barra direita/cartões acima do texto (Etapa 1 do
+  // PLANO-TELA-LEITURA.md). Um por vez; no celular sobem de baixo
+  // para cima, na web abrem à direita.
+  const [studyToolRequest, setStudyToolRequest] =
+    useState<ReaderStudyToolRequest | null>(null);
   const [chapterSearchOpen, setChapterSearchOpen] = useState<boolean>(false);
   const [chapterSearchQuery, setChapterSearchQuery] = useState<string>('');
   const [panelTabRequest, setPanelTabRequest] = useState<{
@@ -738,6 +752,30 @@ export default function LeituraBiblicaModule({
     [verses, selectedVerseNumber],
   );
 
+  // Versículo de contexto das ferramentas da leitura: o selecionado,
+  // senão o em foco, senão o primeiro do capítulo. Abrir o Leitor
+  // continua limpo — isto não seleciona nem abre painel sozinho.
+  const contextVerse =
+    selectedVerse ??
+    verses.find((v) => v.number === focusedVerseNumber) ??
+    verses[0] ??
+    null;
+  const livingVerseAvailable =
+    contextVerse !== null &&
+    [...CLASSIC_SERMON_OUTLINES, ...CLASSIC_STUDIES].some(
+      (item) =>
+        item.bookId === currentBook.id &&
+        item.chapter === currentChapter &&
+        item.verse === contextVerse.number,
+    );
+  const verseScopeAvailable =
+    contextVerse !== null &&
+    findVerseScopePilot(
+      getBookIdLookupCandidates(currentBook.id),
+      currentChapter,
+      contextVerse.number,
+    ) !== null;
+
   const currentEdition =
     BIBLE_TRANSLATIONS.find((item) => item.id === selectedEditionId) ??
     BIBLE_TRANSLATIONS[0];
@@ -798,6 +836,7 @@ export default function LeituraBiblicaModule({
     setFocusedVerseNumber(targetVerse);
     setStudyPanelOpen(false);
     setVerseScopeOpen(false);
+    setStudyToolRequest(null);
     if (editionOverride) {
       setSelectedEditionId(editionOverride);
     }
@@ -1155,6 +1194,7 @@ export default function LeituraBiblicaModule({
     setSettingsOpen(false);
     setStudyPanelOpen(false);
     setVerseScopeOpen(false);
+    setStudyToolRequest(null);
     setChapterSearchOpen(false);
     setWordStudy(null);
     setAnnotationMode(true);
@@ -1383,6 +1423,7 @@ export default function LeituraBiblicaModule({
     setSettingsOpen(false);
     setStudyPanelOpen(false);
     setVerseScopeOpen(false);
+    setStudyToolRequest(null);
     setChapterSearchOpen(false);
     setWordStudy(null);
     setBookSelectorOpen(true);
@@ -1590,6 +1631,33 @@ export default function LeituraBiblicaModule({
         </div>
       )}
 
+      {!annotationMode && !loadingChapter && verses.length > 0 && (
+        <>
+          <ReaderChapterCards
+            currentBook={currentBook}
+            currentChapter={currentChapter}
+            onOpenAtlas={() => onNavigateModule('atlas-biblico')}
+            onOpenTool={setStudyToolRequest}
+          />
+          <ReaderToolsRail
+            annotationMode={annotationMode}
+            currentBook={currentBook}
+            enterAnnotationMode={enterAnnotationMode}
+            activeToolId={studyToolRequest?.id ?? null}
+            livingVerseAvailable={livingVerseAvailable}
+            verseScopeAvailable={verseScopeAvailable}
+            onOpenTool={setStudyToolRequest}
+            onOpenVerseScope={() => {
+              if (!contextVerse) return;
+              setSelectedVerseNumber(contextVerse.number);
+              setFocusedVerseNumber(contextVerse.number);
+              setStudyToolRequest(null);
+              setVerseScopeOpen(true);
+            }}
+          />
+        </>
+      )}
+
       <ReaderVerseList
         annotationMode={annotationMode}
         annotationTool={annotationTool}
@@ -1633,18 +1701,6 @@ export default function LeituraBiblicaModule({
         wordHighlightsByKey={wordHighlightsByKey}
       />
 
-      <ReaderToolsRail
-        annotationMode={annotationMode}
-        currentBook={currentBook}
-        enterAnnotationMode={enterAnnotationMode}
-        fontSizePx={fontSizePx}
-        handleOpenStudyTool={handleOpenStudyTool}
-        openPanelTab={openPanelTab}
-        setSettingsOpen={setSettingsOpen}
-        setTypographyOpen={setTypographyOpen}
-        typographyOpen={typographyOpen}
-      />
-
       {/* Player inferior compacto de áudio do capítulo (Fase 3A) */}
       <ChapterAudioBar
         isOpen={audioOpen}
@@ -1666,6 +1722,30 @@ export default function LeituraBiblicaModule({
         onRestartChapter={() => speakVerseAtIndex(0)}
         onCycleSpeed={handleCycleAudioSpeed}
         onSelectVoice={handleSelectAudioVoice}
+      />
+
+      <ReaderStudyPanel
+        request={studyToolRequest}
+        currentBook={currentBook}
+        currentChapter={currentChapter}
+        contextVerse={contextVerse}
+        chapterVerseCount={verses.length}
+        chapterHeadings={chapterHeadings}
+        onClose={() => setStudyToolRequest(null)}
+        onSelectChapter={(chapter) =>
+          handleSelectLocation(currentBook, chapter)
+        }
+        onOpenWord={(code, verse) => {
+          setStudyToolRequest(null);
+          openWordStudy(code, verse.number, verse.text, code);
+        }}
+        onJumpToReference={(bookId, chapterNum, verseNum) => {
+          const targetBook = BIBLICAL_BOOKS.find((b) => b.id === bookId);
+          if (targetBook) {
+            setStudyToolRequest(null);
+            handleSelectLocation(targetBook, chapterNum, verseNum);
+          }
+        }}
       />
 
       <ReaderSheets
