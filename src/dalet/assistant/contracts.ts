@@ -3,6 +3,9 @@
  * Comunicação com os demais módulos da plataforma feita exclusivamente por contratos.
  */
 
+/** Pergunta trazida da busca comum ("Perguntar à IA"), consumida uma vez. */
+export const ASSISTANT_PREFILL_KEY = 'dalet_assistant_prefill_v1';
+
 export type InvestigationModeId =
   | 'passagens'
   | 'hebraico'

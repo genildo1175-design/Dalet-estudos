@@ -46,6 +46,7 @@ import {
 import { loadReaderPosition } from '../services/readerPersistenceService';
 import { parseStrongCode } from '../services/strongLexiconService';
 import type { DaletModuleId, DaletModuleProps } from '../types/navigation';
+import { ASSISTANT_PREFILL_KEY } from '../assistant/contracts';
 import { EmptyState } from '../ui';
 
 type DiscoverTab = 'para-voce' | 'esbocos' | 'original' | 'estudos';
@@ -799,6 +800,37 @@ export default function BuscaDescobrirModule({
                       'Nenhuma ocorrência encontrada no texto bíblico.'}
                   </p>
                 )}
+
+                {searchState.words.length === 0 &&
+                  bibleItems.length === 0 &&
+                  searchState.bible?.status !== 'error' &&
+                  searchState.bible?.status !== 'not_connected' && (
+                    <div className="rounded-3xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5">
+                      <p className="text-base leading-relaxed text-[var(--dalet-ink-muted)]">
+                        A busca procura a expressão exata no texto e no dicionário.
+                        Para uma pergunta como essa, quem responde é a IA do
+                        Assistente, a partir das bases do Dalet.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          try {
+                            window.localStorage.setItem(
+                              ASSISTANT_PREFILL_KEY,
+                              query.trim(),
+                            );
+                          } catch {
+                            // sem localStorage, abre o Assistente mesmo assim
+                          }
+                          onNavigateModule('assistente-investigacao');
+                        }}
+                        className="mt-3 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[var(--dalet-olive-900)] px-5 py-2.5 text-base font-semibold text-[var(--dalet-on-olive)]"
+                      >
+                        <Sparkles className="h-5 w-5" aria-hidden />
+                        Perguntar à IA: “{query.trim()}”
+                      </button>
+                    </div>
+                  )}
 
                 {bibleTotal > bibleItems.length && (
                   <button
