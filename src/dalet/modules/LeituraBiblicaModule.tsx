@@ -1746,6 +1746,10 @@ export default function LeituraBiblicaModule({
             handleSelectLocation(targetBook, chapterNum, verseNum);
           }
         }}
+        onOpenAtlas={() => {
+          setStudyToolRequest(null);
+          onNavigateModule('atlas-biblico');
+        }}
       />
 
       <ReaderSheets
