@@ -221,6 +221,7 @@ export function DaletShell() {
         onToggleCollapse={() => setSidebarCollapsed((prev) => !prev)}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
+        desktopHidden={activeModuleId === 'leitura-biblica'}
       />
 
       <div className="flex flex-1 min-w-0 flex-col">
