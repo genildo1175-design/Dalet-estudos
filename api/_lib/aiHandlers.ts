@@ -285,18 +285,20 @@ async function runAi(
     };
   }
   try {
-    const data = await provider.generateStructured({
+    const result = await provider.generateStructured({
       systemInstruction,
       prompt,
       responseSchema,
     });
-    return { ok: true, model: provider.model, data };
+    return { ok: true, model: result.model, data: result.data };
   } catch (err) {
     if (err instanceof AiProviderError) {
       const status =
         err.code === 'quota_exceeded'
           ? 429
-          : err.code === 'invalid_api_key' || err.code === 'not_configured'
+          : err.code === 'invalid_api_key' ||
+              err.code === 'not_configured' ||
+              err.code === 'model_unavailable'
             ? 503
             : 502;
       return {

@@ -17,6 +17,7 @@ export { Type };
 export type AiErrorCode =
   | 'not_configured'
   | 'invalid_api_key'
+  | 'model_unavailable'
   | 'quota_exceeded'
   | 'provider_error'
   | 'empty_response'
@@ -42,21 +43,55 @@ export interface AiStructuredRequest {
   responseSchema: Record<string, unknown>;
 }
 
+export interface AiStructuredResult {
+  data: Record<string, unknown>;
+  /** Modelo que realmente respondeu (pode ser um reserva). */
+  model: string;
+}
+
 export interface AiProvider {
   readonly providerName: string;
   readonly model: string;
   generateStructured(
     request: AiStructuredRequest,
-  ): Promise<Record<string, unknown>>;
+  ): Promise<AiStructuredResult>;
+}
+
+/** Forma mínima do cliente, para teste local com stub (sem chave). */
+export interface AiGenerateClient {
+  models: {
+    generateContent(params: Record<string, unknown>): Promise<{
+      text?: string;
+      candidates?: { finishReason?: string }[];
+      promptFeedback?: { blockReason?: string };
+    }>;
+  };
 }
 
 /**
- * Modelo padrão do plano gratuito. O modelo antigo
- * ('gemini-4-hydrogen', do AI Studio) não é um modelo público da
- * API — fora de lá ele falharia. GEMINI_MODEL no servidor troca
- * sem precisar de novo deploy de código.
+ * Modelo padrão do plano gratuito (conferido em 13 dez 2026 na
+ * documentação oficial de modelos/preços da Gemini API).
+ *
+ * ATENÇÃO — causa do "A IA não respondeu agora" em 13 dez 2026:
+ * o padrão anterior, 'gemini-2.5-flash', foi aposentado para
+ * usuários/projetos novos (acesso limitado a usuários antigos
+ * desde set/2026 e descontinuado em nov/2026). Com a chave nova
+ * de Genildo, o provedor devolveu ApiError 404 (log de runtime
+ * da Vercel, POST /api/assistant/investigate) e a tela caiu na
+ * mensagem genérica. Não era a chave.
+ *
+ * GEMINI_MODEL no servidor troca sem precisar de novo deploy de
+ * código (só republicar para a variável valer). Se o modelo
+ * configurado responder 404/modelo indisponível, tentamos os
+ * reservas gratuitos abaixo, na ordem, antes de desistir — assim
+ * uma aposentadoria futura não derruba a IA de novo em silêncio.
  */
-export const DEFAULT_AI_MODEL = 'gemini-2.5-flash';
+export const DEFAULT_AI_MODEL = 'gemini-3.8-flash';
+
+export const FALLBACK_AI_MODELS = [
+  'gemini-3.5-flash-lite',
+  'gemini-4-hydrogen',
+] as const;
 
 function readModel(): string {
   return process.env.GEMINI_MODEL?.trim() || DEFAULT_AI_MODEL;
@@ -110,100 +145,181 @@ function isQuotaError(err: unknown): boolean {
   );
 }
 
-class GeminiProvider implements AiProvider {
+/**
+ * Modelo indisponível para esta chave/projeto (aposentado, nome
+ * errado ou fora do plano): o provedor responde 404 NOT_FOUND.
+ */
+function isModelUnavailableError(err: unknown): boolean {
+  if (providerStatus(err) === 404) return true;
+  const message =
+    err instanceof Error ? err.message.toLowerCase() : '';
+  return (
+    message.includes('not_found') ||
+    (message.includes('model') &&
+      (message.includes('not found') ||
+        message.includes('not supported') ||
+        message.includes('no longer available')))
+  );
+}
+
+/** Código de status textual conhecido, seguro para log (sem segredo). */
+function providerErrorTag(err: unknown): string {
+  const message = err instanceof Error ? err.message : '';
+  const match = message.match(
+    /\b(API_KEY_INVALID|NOT_FOUND|PERMISSION_DENIED|RESOURCE_EXHAUSTED|FAILED_PRECONDITION|INVALID_ARGUMENT|UNAVAILABLE|INTERNAL)\b/,
+  );
+  return match ? match[1] : '';
+}
+
+export class GeminiProvider implements AiProvider {
   readonly providerName = 'gemini';
   readonly model: string;
-  private readonly client: GoogleGenAI;
+  private readonly client: AiGenerateClient;
 
-  constructor(apiKey: string) {
+  constructor(apiKey: string, client?: AiGenerateClient) {
     this.model = readModel();
-    this.client = new GoogleGenAI({
-      apiKey,
-      httpOptions: {
-        timeout: 45_000,
-        headers: { 'User-Agent': 'dalet-estudos' },
-      },
-    });
+    this.client =
+      client ??
+      (new GoogleGenAI({
+        apiKey,
+        httpOptions: {
+          timeout: 45_000,
+          headers: { 'User-Agent': 'dalet-estudos' },
+        },
+      }) as unknown as AiGenerateClient);
+  }
+
+  /** Modelo configurado primeiro, depois os reservas gratuitos. */
+  private candidateModels(): string[] {
+    return [...new Set([this.model, ...FALLBACK_AI_MODELS])];
   }
 
   async generateStructured(
     request: AiStructuredRequest,
-  ): Promise<Record<string, unknown>> {
-    let response;
-    try {
-      response = await this.client.models.generateContent({
-        model: this.model,
-        contents: request.prompt,
-        config: {
-          systemInstruction: request.systemInstruction,
-          responseMimeType: 'application/json',
-          // O SDK tipa o schema de forma estrita; o nosso é montado
-          // com os mesmos Type.* e validado em tempo de execução.
-          responseSchema: request.responseSchema as never,
-          // Resposta de estudo, não conversa infinita: teto de saída
-          // protege o limite gratuito e mantém a resposta direta.
-          maxOutputTokens: 4096,
-          temperature: 0.4,
-        },
-      });
-    } catch (err) {
-      if (isInvalidKeyError(err)) {
+  ): Promise<AiStructuredResult> {
+    const candidates = this.candidateModels();
+
+    for (const model of candidates) {
+      let response;
+      try {
+        response = await this.client.models.generateContent({
+          model,
+          contents: request.prompt,
+          config: {
+            systemInstruction: request.systemInstruction,
+            responseMimeType: 'application/json',
+            // O SDK tipa o schema de forma estrita; o nosso é montado
+            // com os mesmos Type.* e validado em tempo de execução.
+            responseSchema: request.responseSchema as never,
+            // Resposta de estudo, não conversa infinita: teto de saída
+            // protege o limite gratuito e mantém a resposta direta.
+            // Sem temperature/top_p/top_k: parâmetros de amostragem
+            // foram descontinuados nas gerações atuais do modelo.
+            maxOutputTokens: 4096,
+          },
+        });
+      } catch (err) {
+        if (isInvalidKeyError(err)) {
+          console.error(
+            '[ai:provider] chave recusada pelo provedor, status',
+            providerStatus(err) ?? '',
+            providerErrorTag(err),
+          );
+          throw new AiProviderError(
+            'invalid_api_key',
+            'A chave da IA guardada no servidor foi recusada pelo provedor. ' +
+              'Quem cuida do app precisa conferir a chave no servidor ' +
+              '(nome GEMINI_API_KEY, ambiente Production, chave ativa do AI Studio). ' +
+              'O restante do Dalet continua funcionando.',
+          );
+        }
+        if (isQuotaError(err)) {
+          console.error(
+            '[ai:provider] limite do provedor, status',
+            providerStatus(err) ?? '',
+            providerErrorTag(err),
+          );
+          throw new AiProviderError(
+            'quota_exceeded',
+            'O limite gratuito da IA foi atingido por agora. ' +
+              'O restante do Dalet continua funcionando — tente de novo mais tarde.',
+          );
+        }
+        if (isModelUnavailableError(err)) {
+          // Modelo aposentado/indisponível para esta chave: tenta o
+          // próximo reserva gratuito antes de desistir. Nome do
+          // modelo não é segredo e ajuda no diagnóstico.
+          console.error(
+            '[ai:provider] modelo indisponível:',
+            model,
+            'status',
+            providerStatus(err) ?? '',
+            providerErrorTag(err),
+          );
+          continue;
+        }
+        // Nunca logar a mensagem bruta: ela pode ecoar trechos da
+        // requisição. Só nome do erro, status e código conhecido.
         console.error(
-          '[ai:provider] chave recusada pelo provedor, status',
+          '[ai:provider]',
+          err instanceof Error ? err.name : 'UnknownError',
           providerStatus(err) ?? '',
+          providerErrorTag(err),
         );
         throw new AiProviderError(
-          'invalid_api_key',
-          'A chave da IA guardada no servidor foi recusada pelo provedor. ' +
-            'Quem cuida do app precisa conferir a chave no servidor ' +
-            '(nome GEMINI_API_KEY, ambiente Production, chave ativa do AI Studio). ' +
-            'O restante do Dalet continua funcionando.',
+          'provider_error',
+          'A IA não respondeu agora. Tente de novo em instantes; ' +
+            'o restante do Dalet continua funcionando.',
         );
       }
-      if (isQuotaError(err)) {
+
+      const rawJson = (response.text ?? '').trim();
+      if (!rawJson) {
+        const blocked =
+          response.promptFeedback?.blockReason ||
+          response.candidates?.[0]?.finishReason;
         throw new AiProviderError(
-          'quota_exceeded',
-          'O limite gratuito da IA foi atingido por agora. ' +
-            'O restante do Dalet continua funcionando — tente de novo mais tarde.',
+          'empty_response',
+          blocked && blocked !== 'STOP'
+            ? 'A IA não conseguiu responder a esta pergunta (resposta vazia ou bloqueada pelo provedor). Tente reformular a pergunta.'
+            : 'A IA retornou uma resposta vazia. Tente reformular a pergunta.',
         );
       }
-      // Nunca logar a mensagem bruta: ela pode ecoar trechos da
-      // requisição. Só nome do erro e status.
-      console.error(
-        '[ai:provider]',
-        err instanceof Error ? err.name : 'UnknownError',
-        providerStatus(err) ?? '',
-      );
-      throw new AiProviderError(
-        'provider_error',
-        'A IA não respondeu agora. Tente de novo em instantes; ' +
-          'o restante do Dalet continua funcionando.',
-      );
+      try {
+        const parsed: unknown = JSON.parse(rawJson);
+        if (
+          typeof parsed !== 'object' ||
+          parsed === null ||
+          Array.isArray(parsed)
+        ) {
+          throw new Error('not-an-object');
+        }
+        if (model !== this.model) {
+          console.error(
+            '[ai:provider] respondeu o modelo reserva:',
+            model,
+            '(configurado:',
+            this.model + ')',
+          );
+        }
+        return { data: parsed as Record<string, unknown>, model };
+      } catch {
+        throw new AiProviderError(
+          'invalid_response',
+          'Não foi possível interpretar a resposta da IA. Tente de novo.',
+        );
+      }
     }
 
-    const rawJson = (response.text ?? '').trim();
-    if (!rawJson) {
-      throw new AiProviderError(
-        'empty_response',
-        'A IA retornou uma resposta vazia. Tente reformular a pergunta.',
-      );
-    }
-    try {
-      const parsed: unknown = JSON.parse(rawJson);
-      if (
-        typeof parsed !== 'object' ||
-        parsed === null ||
-        Array.isArray(parsed)
-      ) {
-        throw new Error('not-an-object');
-      }
-      return parsed as Record<string, unknown>;
-    } catch {
-      throw new AiProviderError(
-        'invalid_response',
-        'Não foi possível interpretar a resposta da IA. Tente de novo.',
-      );
-    }
+    // Todos os candidatos responderam modelo indisponível.
+    throw new AiProviderError(
+      'model_unavailable',
+      'O modelo de IA configurado no servidor não está disponível para ' +
+        'esta chave (pode ter sido aposentado pelo provedor). Quem cuida ' +
+        'do app precisa trocar a variável GEMINI_MODEL no servidor por ' +
+        'um modelo gratuito atual e republicar. O restante do Dalet ' +
+        'continua funcionando.',
+    );
   }
 }
 

@@ -27,10 +27,20 @@ inventar.
   engolir `/api/`.
 - **Provedor trocável** (`api/_lib/aiProvider.ts`): hoje Gemini via
   SDK oficial; Groq/OpenRouter/Cloudflare depois entram como outro
-  provedor, sem mexer nas telas. Modelo padrão **`gemini-2.5-flash`**
-  (plano gratuito) — o antigo `gemini-4-hydrogen` era do AI Studio e
-  não é modelo público da API. Troca sem código: variável
-  `GEMINI_MODEL` no servidor.
+  provedor, sem mexer nas telas. Modelo padrão
+  **`gemini-3.8-flash`** (plano gratuito, conferido em 13 dez 2026
+  na documentação oficial de modelos/preços da Gemini API).
+  **Não usar `gemini-2.5-flash`**: ele foi aposentado para
+  usuários/projetos novos e, com chave nova, o provedor devolve
+  **404** — foi exatamente o erro "A IA não respondeu agora" de
+  13 dez 2026 (log de runtime: `[ai:provider] ApiError 404` em
+  `POST /api/assistant/investigate`); não era a chave. Se o modelo
+  configurado responder 404/indisponível, o servidor tenta
+  automaticamente os reservas gratuitos `gemini-3.5-flash-lite` e
+  `gemini-4-hydrogen` antes de desistir; se todos falharem, a tela
+  mostra mensagem específica de modelo indisponível (503), não a
+  genérica. Troca sem código: variável `GEMINI_MODEL` no servidor
+  (ver "Trocar o modelo sem código" abaixo).
 - **Fundamentação no servidor** (`api/_lib/grounding.ts`): pela
   referência/pergunta/código Strong, consulta Supabase (chave anon de
   leitura, a mesma do app) — ARC ±2 versículos, CVC do versículo,
@@ -41,9 +51,15 @@ inventar.
   com teto de tamanho para proteger o limite gratuito. As fontes
   exibidas na tela são as que o servidor realmente consultou.
 - **Parada honesta**: sem chave → 503 com mensagem clara e o resto do
-  app normal; limite gratuito do provedor atingido (429) → mensagem
-  de limite, sem cobrança automática (sem cartão cadastrado não há
-  como cobrar); erro do provedor → 502 limpo, sem vazar detalhe.
+  app normal; chave recusada → 503 dizendo o que conferir; modelo
+  indisponível/aposentado (404 em todos os candidatos) → 503
+  específico pedindo troca do `GEMINI_MODEL`; limite gratuito do
+  provedor atingido (429) → mensagem de limite, sem cobrança
+  automática (sem cartão cadastrado não há como cobrar); resposta
+  vazia/bloqueada e JSON inválido têm mensagem própria; só o erro
+  desconhecido do provedor cai no 502 genérico, sem vazar detalhe.
+  No log do servidor vão só status e código conhecido do provedor
+  (ex.: `404 NOT_FOUND`), nunca a mensagem bruta nem a chave.
 - **Trava contra uso abusivo**: por IP, 8 perguntas/minuto e
   80/dia por padrão (variáveis `AI_RATE_LIMIT_PER_MINUTE` /
   `AI_RATE_LIMIT_PER_DAY`), só a origem do próprio app chama a IA,
@@ -100,3 +116,25 @@ Sem cartão cadastrado, não gera cobrança sozinho.
    (a IA é acréscimo, não mexe no resto).
 5. Se a chave estiver errada/ausente: mensagem limpa de IA não
    ligada, app normal — nunca tela quebrada.
+
+
+## Trocar o modelo sem código (quando o provedor aposentar um)
+
+1. Conferir os modelos gratuitos atuais na documentação oficial:
+   ai.google.dev/gemini-api/docs/models e a página de preços
+   (free tier) da Gemini API. Modelo aposentado para projetos
+   novos devolve **404** mesmo com a chave certa.
+2. Na Vercel, projeto **dalet-estudos** → **Environments →
+   Production → Environment Variables** (link direto:
+   vercel.com/genildo1175-2325s-projects/dalet-estudos/settings/environment-variables),
+   adicionar/editar **`GEMINI_MODEL`** com o nome exato do modelo
+   (ex.: `gemini-3.8-flash`), em **Production**, e salvar.
+   Atenção aos campos: **Key** é o nome da variável, **Value** é o
+   valor — a chave da IA vai no Value de `GEMINI_API_KEY`, nunca
+   no Key, e nunca em conversa/print.
+3. Republicar (a variável só vale em deploy novo) e testar no
+   Assistente. Sem `GEMINI_MODEL`, vale o padrão do código
+   (`gemini-3.8-flash`) com os reservas automáticos acima.
+4. Se a tela disser "modelo indisponível", o log de runtime da
+   Vercel mostra `[ai:provider] modelo indisponível: <modelo>
+   status 404 NOT_FOUND` para cada candidato tentado.
