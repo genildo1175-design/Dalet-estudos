@@ -1108,8 +1108,14 @@ function Commentaries(props: PanelProps) {
       ) : (
         <>
           <p className="text-sm text-[var(--dalet-ink-muted)]">
-            Comentaristas clássicos em domínio público. Toque num nome para
-            abrir o comentário dele; um aberto por vez.
+            Comentaristas clássicos em domínio público —{' '}
+            {groups.length}{' '}
+            {groups.length === 1 ? 'autor cobre' : 'autores cobrem'}{' '}
+            {request.scope === 'chapter'
+              ? `este capítulo de ${currentBook.name}`
+              : 'este versículo'}
+            . Toque num nome para abrir o comentário dele; um aberto por
+            vez.
           </p>
           <div className="overflow-hidden rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)]">
             {groups.map(({ author, sections }, index) => {
@@ -1143,13 +1149,24 @@ function Commentaries(props: PanelProps) {
                     <div className="space-y-4 px-4 pb-4">
                       {sections.map((section) => (
                         <div key={`${section.verseStart}-${section.verseEnd}`}>
-                          <p className="text-xs font-semibold text-[var(--dalet-wine)]">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              props.onJumpToReference(
+                                currentBook.id,
+                                section.chapter,
+                                section.verseStart,
+                              )
+                            }
+                            className="min-h-[32px] text-xs font-semibold text-[var(--dalet-wine)] underline-offset-2 cursor-pointer hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+                            aria-label={`Abrir ${currentBook.name} ${section.chapter}:${section.verseStart} no Leitor`}
+                          >
                             {currentBook.name} {section.chapter}:
                             {section.verseStart}
                             {section.verseEnd > section.verseStart
                               ? `–${section.verseEnd}`
                               : ''}
-                          </p>
+                          </button>
                           <p className="mt-1 text-[var(--dalet-ink-muted)]">
                             {section.textPt}
                           </p>
