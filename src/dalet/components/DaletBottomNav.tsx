@@ -81,14 +81,14 @@ export function DaletBottomNav({
             : 'bg-white/95 border-[#DFD9C9] shadow-[0_-4px_18px_rgba(20,26,22,0.06)]'
       }`}
     >
-      <div className="mx-auto flex h-14 max-w-2xl items-center gap-1.5 px-2.5">
+      <div className="mx-auto flex h-14 max-w-2xl items-center gap-1 px-2">
         <button
           type="button"
           onClick={onSelectHome}
           aria-label="Tela inicial"
           title="Início"
           aria-current={activeTab === 'inicio' ? 'page' : undefined}
-          className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${isLinen ? 'bg-[#5E2B6E]' : 'bg-[#6B4C9A]'} text-white shadow-md transition-transform active:scale-95 cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C69B3A] ${
+          className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${isLinen ? 'bg-[#5E2B6E]' : 'bg-[#6B4C9A]'} text-white shadow-md transition-transform active:scale-95 cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C69B3A] ${
             activeTab === 'inicio'
               ? isDark
                 ? 'ring-2 ring-[#B092E6] ring-offset-2 ring-offset-[#1D221F]'
@@ -126,7 +126,7 @@ export function DaletBottomNav({
                         : 'font-medium text-[#3A433D] hover:text-[#141A16]'
                 }`}
               >
-                <span className="max-w-full truncate whitespace-nowrap text-[13px] leading-none">
+                <span className="whitespace-nowrap text-xs leading-none min-[380px]:text-[13px]">
                   {tab.label}
                 </span>
                 <span

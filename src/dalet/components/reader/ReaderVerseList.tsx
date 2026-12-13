@@ -512,7 +512,7 @@ isNarrated && highlightTone === 'none'
                             onOpenToken={handleOpenInterlinearToken}
                           />
                         ) : (
-                          <p className="mt-2 border-l-2 border-[var(--dalet-gold-500)] pl-2.5 text-xs text-[var(--dalet-ink-subtle)] sm:pl-3">
+                          <p className="mt-1.5 text-xs text-[var(--dalet-ink-subtle)]">
                             Sem palavras do original na base para este
                             versículo.
                           </p>

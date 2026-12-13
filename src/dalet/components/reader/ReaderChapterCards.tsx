@@ -72,12 +72,22 @@ export function ReaderChapterCards({
   };
 
   const cardClass =
-    'flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-2.5 py-1 text-[13px] font-semibold leading-tight text-[var(--dalet-olive-950)] transition-colors hover:border-[var(--dalet-gold-500)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] sm:text-sm lg:min-h-[40px]';
+    'flex min-h-[38px] min-w-0 items-center justify-center gap-1 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-1.5 py-1 text-center text-xs font-semibold leading-[1.05] text-[var(--dalet-olive-950)] transition-colors hover:border-[var(--dalet-gold-500)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] sm:gap-1.5 sm:px-2.5 sm:text-sm lg:min-h-[40px]';
+  const mapShortLabel =
+    currentBook.id === 'gen'
+      ? 'Abraão'
+      : ['exo', 'lev', 'num', 'deu', 'jos'].includes(currentBook.id)
+        ? 'Êxodo'
+        : ['mat', 'mar', 'luc', 'joa'].includes(currentBook.id)
+          ? 'Jesus'
+          : currentBook.testament === 'NT'
+            ? 'Paulo'
+            : 'Israel';
 
   return (
     <section
       aria-label="Estudo do capítulo"
-      className="grid w-full grid-cols-[56px_minmax(0,1fr)] items-stretch gap-1.5 sm:grid-cols-[88px_minmax(0,1fr)]"
+      className="grid w-full grid-cols-[64px_minmax(0,1fr)] items-stretch gap-1.5 sm:grid-cols-[88px_minmax(0,1fr)]"
     >
       {/* Mini-mapa Atlas */}
       <button
@@ -93,13 +103,15 @@ export function ReaderChapterCards({
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+        <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
         <span className="relative flex h-full flex-col justify-end p-1.5 text-white">
-          <span className="text-[11px] font-semibold leading-tight">
-            {focus.label}
+          <span className="text-[11px] font-semibold leading-tight [text-shadow:0_1px_2px_rgba(0,0,0,0.65)]">
+            {mapShortLabel}
           </span>
-          <span className="text-[8px] leading-tight text-white/80">
-            Sentinel-2 · EOX (CC BY 4.0)
+          <span className="text-[8px] leading-[1.15] text-white/90 [text-shadow:0_1px_2px_rgba(0,0,0,0.65)]">
+            Sentinel-2
+            <br />
+            EOX · CC BY 4.0
           </span>
         </span>
       </button>
@@ -113,10 +125,10 @@ export function ReaderChapterCards({
         >
           <DaletIcon
             name="layers"
-            size={15}
+            size={14}
             className="shrink-0 text-[var(--dalet-gold-700)]"
           />
-          <span className="truncate">Resumo do livro</span>
+          <span className="min-w-0">Resumo do livro</span>
         </button>
 
         <div className="grid grid-cols-2 gap-1.5">
@@ -130,10 +142,10 @@ export function ReaderChapterCards({
           >
             <DaletIcon
               name="compass"
-              size={15}
+              size={14}
               className="shrink-0 text-[var(--dalet-gold-700)]"
             />
-            <span className="truncate">Chave Exegética</span>
+            <span className="min-w-0">Chave Exegética</span>
           </button>
 
           {/* Comentários do capítulo */}
@@ -144,10 +156,10 @@ export function ReaderChapterCards({
           >
             <DaletIcon
               name="commentary"
-              size={15}
+              size={14}
               className="shrink-0 text-[var(--dalet-gold-700)]"
             />
-            <span className="truncate">Comentários</span>
+            <span className="min-w-0">Comentários</span>
           </button>
         </div>
       </div>

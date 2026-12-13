@@ -4,17 +4,17 @@
  * de Genildo — só arranjo, identidade do Dalet).
  *
  * Por versículo, com o original ligado:
- * - cabeçalho da faixa: "HEBRAICO ∧ · da direita para a esquerda"
- *   (grego: "GREGO ∧ · da esquerda para a direita") e, à direita,
- *   dois botões redondos — recolher/expandir a faixa daquele
- *   versículo e o botão de ajustes (três tracinhos com pontinhos);
- * - cartões de palavra lado a lado, um por palavra do original, na
- *   ordem original (hebraico RTL: primeiro cartão à direita):
- *   original grande, transliteração em itálico, significado em
- *   português em cor e pontinho dourado quando há Strong. Tocar
- *   num cartão com Strong abre a ficha; token sem Strong fica sem
- *   pontinho e sem toque, honesto. Os cartões quebram em linhas —
- *   sem rolagem horizontal da página, no celular e na web;
+ * - sem nome da língua ocupando a faixa: só dois botões pequenos à
+ *   direita — recolher/expandir a faixa daquele versículo e o botão
+ *   de ajustes (três tracinhos com pontinhos);
+ * - cartões pequenos, uniformes e alinhados em grade (4 por linha
+ *   no celular), um por palavra do original, na ordem original
+ *   (hebraico RTL: primeiro cartão à direita): original,
+ *   transliteração em itálico, significado em português em cor e
+ *   pontinho dourado quando há Strong. Tocar num cartão com Strong
+ *   abre a ficha; token sem Strong fica sem pontinho e sem toque,
+ *   honesto. A grade é fixa: o conteúdo nunca alarga o cartão nem
+ *   cria rolagem horizontal da página;
  * - ajustes em pílulas ligadas/desligadas, com os nomes de Genildo:
  *   Pronúncia (transliteração), Significado, Gramática (morfologia),
  *   Strong e "Sempre aberto" (a faixa abre em todos os versículos
@@ -104,7 +104,7 @@ function ReaderInterlinearSettings({
   onChangeShow: (patch: Partial<ReaderDisplayPrefs>) => void;
 }) {
   return (
-    <div className="mt-2">
+    <div className="mt-1.5">
       <div className="flex flex-wrap items-center gap-1.5">
         {SHOW_OPTIONS.map((option) => (
           <button
@@ -116,7 +116,7 @@ function ReaderInterlinearSettings({
               e.stopPropagation();
               onChangeShow({ [option.prefKey]: !show[option.key] });
             }}
-            className={`min-h-[40px] rounded-full px-3.5 text-sm font-semibold cursor-pointer touch-manipulation transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+            className={`min-h-[34px] rounded-full px-3 text-[13px] font-semibold cursor-pointer touch-manipulation transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
               show[option.key]
                 ? 'border border-[var(--dalet-wine)] bg-[var(--dalet-wine)]/10 text-[var(--dalet-wine)]'
                 : 'border border-[var(--dalet-border)] text-[var(--dalet-ink-muted)]'
@@ -126,7 +126,7 @@ function ReaderInterlinearSettings({
           </button>
         ))}
       </div>
-      <p className="mt-1.5 text-xs leading-relaxed text-[var(--dalet-ink-subtle)]">
+      <p className="mt-1.5 text-[11px] leading-snug text-[var(--dalet-ink-subtle)]">
         Ordem do texto original ({testament === 'AT' ? 'MorphHB/WLC' : 'MorphGNT/SBLGNT'}).
         O significado em português é o do verbete Strong (traduzido por IA,
         não revisado), não a glosa exata da palavra neste versículo — a
@@ -173,48 +173,21 @@ export const ReaderInterlinearStrip = memo(function ReaderInterlinearStrip({
   onOpenToken,
 }: ReaderInterlinearStripProps) {
   const rtl = testament === 'AT';
-  const languageLabel = rtl ? 'HEBRAICO' : 'GREGO';
-  const directionLabel = rtl
-    ? 'da direita para a esquerda'
-    : 'da esquerda para a direita';
   const roundButtonClass =
-    'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border cursor-pointer touch-manipulation transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]';
+    'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border cursor-pointer touch-manipulation transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]';
 
   return (
     <div
-      className="mt-2 border-l-2 border-[var(--dalet-gold-500)] pl-2.5 sm:pl-3"
+      className="mt-1.5 w-full min-w-0"
       style={
         {
           contentVisibility: 'auto',
-          containIntrinsicSize: expanded ? 'auto 150px' : 'auto 44px',
+          containIntrinsicSize: expanded ? 'auto 132px' : 'auto 36px',
         } as CSSProperties
       }
     >
-      {/* Cabeçalho da faixa: língua + direção, recolher e ajustes. */}
-      <div className="flex items-center gap-2">
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            onToggleExpanded(verseNumber);
-          }}
-          aria-expanded={expanded}
-          aria-label={`${expanded ? 'Recolher' : 'Expandir'} o ${rtl ? 'hebraico' : 'grego'} do versículo ${verseNumber}`}
-          title={`${expanded ? 'Recolher' : 'Expandir'} a faixa deste versículo`}
-          className="flex min-w-0 flex-1 items-center gap-1.5 text-left cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] rounded"
-        >
-          <span className="shrink-0 text-[13px] font-bold uppercase tracking-[0.08em] text-[var(--dalet-wine)]">
-            {languageLabel}
-          </span>
-          <DaletIcon
-            name={expanded ? 'chevron-up' : 'chevron-down'}
-            size={15}
-            className="shrink-0 text-[var(--dalet-wine)]"
-          />
-          <span className="truncate text-[13px] text-[var(--dalet-ink-muted)]">
-            {directionLabel}
-          </span>
-        </button>
+      {/* Controles discretos da faixa: sem nome da língua. */}
+      <div className="flex h-8 items-center justify-end gap-1.5">
         <button
           type="button"
           onClick={(e) => {
@@ -228,7 +201,7 @@ export const ReaderInterlinearStrip = memo(function ReaderInterlinearStrip({
         >
           <DaletIcon
             name={expanded ? 'chevrons-up' : 'chevrons-down'}
-            size={18}
+            size={16}
           />
         </button>
         <button
@@ -246,7 +219,7 @@ export const ReaderInterlinearStrip = memo(function ReaderInterlinearStrip({
               : 'border-[var(--dalet-border)] text-[var(--dalet-wine)] hover:bg-[var(--dalet-gold-100)]'
           }`}
         >
-          <DaletIcon name="sliders" size={18} />
+          <DaletIcon name="sliders" size={16} />
         </button>
       </div>
 
@@ -261,7 +234,7 @@ export const ReaderInterlinearStrip = memo(function ReaderInterlinearStrip({
       {expanded && (
         <div
           dir={rtl ? 'rtl' : 'ltr'}
-          className="mt-2 flex flex-wrap items-stretch gap-1.5"
+          className="mt-1.5 grid w-full min-w-0 auto-rows-fr grid-cols-4 gap-1.5 sm:grid-cols-6 lg:grid-cols-8"
         >
           {tokens.map((token) => {
             const meaning = token.strongCode
@@ -272,19 +245,19 @@ export const ReaderInterlinearStrip = memo(function ReaderInterlinearStrip({
                 {token.strongCode && (
                   <span
                     aria-hidden="true"
-                    className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[var(--dalet-gold-500)]"
+                    className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-[var(--dalet-gold-500)]"
                   />
                 )}
                 <span
                   dir={rtl ? 'rtl' : 'ltr'}
-                  className="max-w-full font-serif text-[24px] leading-snug text-[var(--dalet-ink)] [overflow-wrap:anywhere]"
+                  className="w-full min-w-0 break-words font-serif text-[20px] leading-[1.15] text-[var(--dalet-ink)] [overflow-wrap:anywhere] sm:text-[22px]"
                 >
                   {token.originalWord}
                 </span>
                 {show.transliteration && token.transliteration && (
                   <span
                     dir="ltr"
-                    className="max-w-full text-[13px] italic leading-tight text-[var(--dalet-ink-muted)] [overflow-wrap:anywhere]"
+                    className="line-clamp-2 w-full min-w-0 break-words text-[11px] italic leading-[1.15] text-[var(--dalet-ink-muted)] [overflow-wrap:anywhere] sm:text-xs"
                   >
                     {token.transliteration}
                   </span>
@@ -292,7 +265,8 @@ export const ReaderInterlinearStrip = memo(function ReaderInterlinearStrip({
                 {show.meaning && (
                   <span
                     dir="ltr"
-                    className="max-w-[9rem] text-sm font-semibold leading-tight text-[var(--dalet-linked-word)]"
+                    title={meaning}
+                    className="line-clamp-2 w-full min-w-0 break-words text-xs font-semibold leading-[1.15] text-[var(--dalet-linked-word)] [overflow-wrap:anywhere] sm:text-[13px]"
                   >
                     {meaning ?? '—'}
                   </span>
@@ -300,7 +274,8 @@ export const ReaderInterlinearStrip = memo(function ReaderInterlinearStrip({
                 {show.morphology && (token.partOfSpeech || token.morphology) && (
                   <span
                     dir="ltr"
-                    className="max-w-[9rem] text-[11px] leading-tight text-[var(--dalet-ink-subtle)]"
+                    title={`${token.partOfSpeech ?? ''}${token.morphology ? ` · ${token.morphology}` : ''}`}
+                    className="line-clamp-3 w-full min-w-0 break-words text-[10px] leading-[1.15] text-[var(--dalet-ink-subtle)] [overflow-wrap:anywhere]"
                   >
                     {token.partOfSpeech}
                     {token.morphology ? ` · ${token.morphology}` : ''}
@@ -309,7 +284,7 @@ export const ReaderInterlinearStrip = memo(function ReaderInterlinearStrip({
                 {show.strong && token.strongCode && (
                   <span
                     dir="ltr"
-                    className="text-[11px] font-semibold leading-tight text-[var(--dalet-gold-700)]"
+                    className="w-full min-w-0 break-words text-[10px] font-semibold leading-[1.15] text-[var(--dalet-gold-700)] sm:text-[11px]"
                   >
                     {token.strongCode}
                   </span>
@@ -317,7 +292,7 @@ export const ReaderInterlinearStrip = memo(function ReaderInterlinearStrip({
               </>
             );
             const cardClass =
-              'relative inline-flex min-w-[64px] flex-col items-center justify-start gap-0.5 rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-2.5 py-2 text-center shadow-[0_1px_2px_rgba(0,0,0,0.04)]';
+              'relative flex h-full min-h-[76px] w-full min-w-0 flex-col items-center justify-start gap-0.5 overflow-hidden rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-1.5 py-1.5 text-center shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:min-h-[84px] sm:px-2';
             if (!token.strongCode) {
               return (
                 <span
