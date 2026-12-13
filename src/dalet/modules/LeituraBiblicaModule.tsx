@@ -1154,17 +1154,18 @@ export default function LeituraBiblicaModule({
   }, [studyPanelOpen, selectedVerse, currentBook.id, currentChapter]);
 
   /**
-   * Clicar no NÚMERO do versículo: abre as PROPRIEDADES do versículo
-   * (paleta de cores, compartilhar, copiar, favoritar, anotar e as
-   * opções de estudo) — nunca o estudo direto. Sempre abre — não
-   * alterna como o toque no texto, para o número nunca
-   * "desselecionar" e parecer morto.
+   * Clicar no NÚMERO do versículo: só seleciona o versículo e mostra
+   * a barrinha horizontal de propriedades logo abaixo dele (cores,
+   * compartilhar, copiar, favoritar, anotar e o ícone de estudo).
+   * NÃO abre aba/cartão subindo de baixo para cima — a tela de estudo
+   * só abre quando a pessoa toca no ícone de estudo da barrinha.
+   * Sempre seleciona — não alterna como o toque no texto, para o
+   * número nunca "desselecionar" e parecer morto.
    */
   const handleVerseNumberClick = (verseNumber: number) => {
     setSelectedVerseNumber(verseNumber);
     setFocusedVerseNumber(verseNumber);
     setSelectedTerm('');
-    setStudyPanelOpen(true);
     const posRes = persistReaderPosition({
       bookId: currentBook.id,
       chapter: currentChapter,
@@ -1225,15 +1226,14 @@ export default function LeituraBiblicaModule({
     setFocusedVerseNumber(nextSelected);
     setSelectedTerm(hasTextSelection ? capturedTerm : '');
 
-    // Toque simples na parte limpa do versículo abre as PROPRIEDADES
-    // do versículo (paleta de cores, compartilhar, copiar, favoritar,
-    // anotar; estudo só como opção dentro do painel). Antes o toque só
-    // marcava o versículo e mostrava uma micro-barra discreta — no celular
-    // parecia que nada acontecia. Seleção de texto (toque longo) não abre
-    // o painel, para não atrapalhar quem está copiando o texto.
-    if (nextSelected !== null && !hasTextSelection) {
-      setStudyPanelOpen(true);
-    }
+    // Toque simples na parte limpa do versículo só seleciona e mostra
+    // a barrinha horizontal de propriedades logo abaixo do versículo
+    // (cores, compartilhar, copiar, favoritar, anotar e o ícone de
+    // estudo) — pedido de Genildo em 13 dez 2026, corrigindo a versão
+    // anterior, que abria um cartão subindo de baixo para cima. A tela
+    // de estudo só abre ao tocar no ícone de estudo da barrinha.
+    // Seleção de texto (toque longo) não seleciona nem mostra a
+    // barrinha, para não atrapalhar quem está copiando o texto.
 
     const posRes = persistReaderPosition({
       bookId: currentBook.id,
