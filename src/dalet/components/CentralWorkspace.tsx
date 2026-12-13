@@ -45,10 +45,14 @@ export function CentralWorkspace({
       className="dalet-linen-texture flex-1 min-w-0 overflow-y-auto overflow-x-hidden bg-[var(--dalet-ivory)]"
     >
       <div
-        className={`mx-auto w-full max-w-[1160px] px-4 pt-6 pb-24 sm:px-6 sm:pt-8 sm:pb-24 lg:px-10 lg:py-9 ${
+        className={`mx-auto w-full ${
           activeModule.id === 'leitura-biblica'
-            ? 'lg:h-full lg:max-w-none lg:px-0 lg:py-0'
-            : ''
+            ? 'max-w-[1160px] px-4 pt-6 pb-24 sm:px-6 sm:pt-8 sm:pb-24 lg:h-full lg:max-w-none lg:px-0 lg:py-0'
+            : activeModule.id === 'assistente-investigacao'
+              ? // Assistente de margem a margem no celular e tela inteira na
+                // web (pedido de Genildo, 13 dez 2026): sem teto de largura.
+                'max-w-none px-3 pt-4 pb-24 sm:px-6 sm:pt-6 lg:px-10 lg:py-8'
+              : 'max-w-[1160px] px-4 pt-6 pb-24 sm:px-6 sm:pt-8 sm:pb-24 lg:px-10 lg:py-9'
         }`}
       >
         <Suspense

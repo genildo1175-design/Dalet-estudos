@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { Sparkles } from 'lucide-react';
+import { ChevronDown, Sparkles } from 'lucide-react';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { createAssistantAiService } from './assistantAiService';
 import { INVESTIGATION_MODES } from './verifiableSourcesRetriever';
@@ -18,12 +18,6 @@ import {
   loadSavedStudies,
   persistSavedStudies,
 } from './savedStudiesStore';
-
-const EXAMPLE_QUESTIONS = [
-  'O que são os serafins?',
-  'O que significa nascer de novo? (João 3)',
-  'Explique Romanos 8:28',
-];
 
 interface AssistantWorkspaceViewProps {
   initialMode?: InvestigationModeId;
@@ -227,43 +221,27 @@ export function AssistantWorkspaceView({
     'block text-sm font-semibold text-[var(--dalet-ink-muted)]';
 
   return (
-    <div className="mx-auto max-w-[920px] space-y-5 px-4 py-5 sm:px-6">
-      {/* Cabeçalho curto: a pergunta vem logo abaixo, sem nada no caminho */}
+    <div className="w-full min-w-0 space-y-4">
+      {/* Cabeçalho enxuto (pedido de Genildo, 13 dez 2026): título, frase
+          curta e acesso discreto aos estudos salvos — nada antes da pergunta */}
       <header>
-        <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--dalet-gold-700)]">
-          IA + fontes verificáveis
-        </p>
-        <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-[var(--dalet-olive-950)]">
+        <h1 className="font-serif text-[26px] font-semibold leading-tight tracking-tight text-[var(--dalet-olive-950)] sm:text-3xl">
           Assistente de Investigação
         </h1>
-        <p className="mt-1.5 text-base leading-relaxed text-[var(--dalet-ink-muted)]">
-          Pergunte qualquer coisa sobre a Bíblia. A IA consulta primeiro as bases do
-          Dalet — texto, Strong, interlinear, referências cruzadas e comentários
-          clássicos — e responde com as fontes e as referências para você conferir.
-        </p>
-
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-0.5 flex items-center justify-between gap-3">
+          <p className="min-w-0 text-base text-[var(--dalet-ink-muted)]">
+            Pergunte qualquer coisa sobre a Bíblia.
+          </p>
           <button
             type="button"
-            onClick={() => setActiveTab('perguntar')}
-            className={`min-h-[44px] whitespace-nowrap rounded-full border px-4 py-2 text-[15px] font-semibold transition-colors cursor-pointer ${
-              activeTab === 'perguntar'
-                ? 'border-[var(--dalet-olive-900)] bg-[var(--dalet-olive-900)] text-[var(--dalet-on-olive)]'
-                : 'border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-olive-950)]'
-            }`}
+            onClick={() =>
+              setActiveTab((tab) => (tab === 'salvos' ? 'perguntar' : 'salvos'))
+            }
+            className="min-h-[44px] shrink-0 whitespace-nowrap px-1 text-sm font-semibold text-[var(--dalet-linked-word)] underline-offset-4 hover:underline cursor-pointer"
           >
-            Perguntar
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('salvos')}
-            className={`min-h-[44px] whitespace-nowrap rounded-full border px-4 py-2 text-[15px] font-semibold transition-colors cursor-pointer ${
-              activeTab === 'salvos'
-                ? 'border-[var(--dalet-olive-900)] bg-[var(--dalet-olive-900)] text-[var(--dalet-on-olive)]'
-                : 'border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-olive-950)]'
-            }`}
-          >
-            Estudos salvos ({savedStudies.length})
+            {activeTab === 'salvos'
+              ? 'Voltar à pergunta'
+              : `Estudos salvos (${savedStudies.length})`}
           </button>
         </div>
       </header>
@@ -271,12 +249,12 @@ export function AssistantWorkspaceView({
       {activeTab === 'perguntar' ? (
         <>
           {/* Campo de pergunta: primeiro e grande, como Genildo pediu */}
-          <section className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 sm:p-5">
-            <form onSubmit={handleInvestigate} className="space-y-4">
+          <section className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-3.5 sm:p-5">
+            <form onSubmit={handleInvestigate} className="space-y-3.5">
               <div>
                 <label
                   htmlFor="assistant-query-input"
-                  className="block text-lg font-semibold text-[var(--dalet-olive-950)]"
+                  className="sr-only"
                 >
                   O que você quer perguntar?
                 </label>
@@ -285,22 +263,9 @@ export function AssistantWorkspaceView({
                   rows={3}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Ex.: O que são os serafins? · Explique Romanos 8:28 · O que significa nascer de novo?"
-                  className="mt-2 w-full rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] p-4 text-[17px] leading-relaxed text-[var(--dalet-ink)] placeholder:text-[var(--dalet-ink-subtle)] focus:border-[var(--dalet-linked-word)] focus:outline-none"
+                  placeholder="Escreva sua pergunta…"
+                  className="w-full rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] p-4 text-[17px] leading-relaxed text-[var(--dalet-ink)] placeholder:text-[var(--dalet-ink-subtle)] focus:border-[var(--dalet-linked-word)] focus:outline-none"
                 />
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                {EXAMPLE_QUESTIONS.map((example) => (
-                  <button
-                    key={example}
-                    type="button"
-                    onClick={() => setQuery(example)}
-                    className="min-h-[40px] rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] px-3.5 py-1.5 text-sm font-medium text-[var(--dalet-olive-950)] cursor-pointer"
-                  >
-                    {example}
-                  </button>
-                ))}
               </div>
 
               <button
@@ -309,14 +274,8 @@ export function AssistantWorkspaceView({
                 className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl border border-[var(--dalet-olive-900)] bg-[var(--dalet-olive-900)] px-6 py-3.5 text-[17px] font-semibold text-[var(--dalet-on-olive)] transition-opacity disabled:opacity-60 cursor-pointer sm:w-auto"
               >
                 <Sparkles className="h-5 w-5 shrink-0" aria-hidden />
-                {loadingAi ? 'Consultando as bases e perguntando à IA…' : 'Perguntar à IA'}
+                {loadingAi ? 'Perguntando à IA…' : 'Pergunte à IA'}
               </button>
-
-              {loadingAi && (
-                <p aria-live="polite" className="text-base text-[var(--dalet-ink-muted)]">
-                  Aguarde um pouco: a IA está lendo as fontes do Dalet antes de responder.
-                </p>
-              )}
 
               {errorMessage && (
                 <div
@@ -333,9 +292,14 @@ export function AssistantWorkspaceView({
                   type="button"
                   onClick={() => setShowOptions((v) => !v)}
                   aria-expanded={showOptions}
-                  className="min-h-[44px] text-[15px] font-semibold text-[var(--dalet-linked-word)] cursor-pointer"
+                  aria-label="Opções: passagem, Strong, tipo de investigação e notas"
+                  className="flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold text-[var(--dalet-linked-word)] cursor-pointer"
                 >
-                  {showOptions ? 'Ocultar opções' : 'Opções: passagem, Strong, tipo de investigação'}
+                  Opções
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 transition-transform ${showOptions ? 'rotate-180' : ''}`}
+                    aria-hidden
+                  />
                 </button>
 
                 {showOptions && (
@@ -376,7 +340,7 @@ export function AssistantWorkspaceView({
                       <p className="mt-1 text-[15px] leading-relaxed text-[var(--dalet-ink-muted)]">
                         {activeModeMeta.description}
                       </p>
-                      <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                      <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
                         {INVESTIGATION_MODES.map((m) => {
                           const active = m.id === selectedMode;
                           return (
@@ -443,7 +407,7 @@ export function AssistantWorkspaceView({
           </div>
 
           {/* Prévia transparente das fontes que serão enviadas à IA */}
-          <details className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 sm:p-5">
+          <details className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-3.5 sm:p-5">
             <summary className="min-h-[44px] cursor-pointer text-base font-semibold text-[var(--dalet-olive-950)]">
               Fontes do Dalet que acompanham a pergunta (
               {loadingPreview ? 'consultando…' : `${previewSnippets.length} registros`})
@@ -483,7 +447,7 @@ export function AssistantWorkspaceView({
         </>
       ) : (
         /* Estudos salvos */
-        <section className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 sm:p-5">
+        <section className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-3.5 sm:p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--dalet-border)] pb-3">
             <h2 className="font-serif text-2xl font-semibold text-[var(--dalet-olive-950)]">
               Estudos salvos
@@ -504,7 +468,7 @@ export function AssistantWorkspaceView({
               </p>
             </div>
           ) : (
-            <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
+            <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
               {savedStudies.map((study) => (
                 <article
                   key={study.id}

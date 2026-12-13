@@ -57,23 +57,19 @@ export function InvestigationDossierView({
   const [savedNotice, setSavedNotice] = useState(false);
 
   if (!result) {
+    // Tela limpa antes de perguntar (pedido de Genildo, 13 dez 2026):
+    // sem cartão de espera; só o estado de carregamento, compacto.
+    if (!loading) return null;
     return (
       <section
         aria-live="polite"
-        className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 text-center sm:p-8"
+        className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 text-center sm:p-5"
       >
-        <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--dalet-gold-700)]">
-          Resposta da IA
+        <p className="text-base font-semibold text-[var(--dalet-olive-950)]">
+          Consultando as bases e perguntando à IA…
         </p>
-        <h2 className="mt-1.5 font-serif text-2xl font-semibold text-[var(--dalet-olive-950)]">
-          {loading
-            ? 'Consultando as bases e perguntando à IA…'
-            : 'Escreva sua pergunta acima e toque em “Perguntar à IA”'}
-        </h2>
-        <p className="mx-auto mt-2 max-w-xl text-base leading-relaxed text-[var(--dalet-ink-muted)]">
-          {loading
-            ? 'A IA lê primeiro o texto, o Strong, o interlinear, as referências cruzadas e os comentários clássicos do Dalet. Isso leva alguns segundos.'
-            : 'A resposta aparece aqui, com selo de IA não revisada, as fontes consultadas e as referências bíblicas clicáveis para abrir no Leitor.'}
+        <p className="mt-1 text-[15px] leading-relaxed text-[var(--dalet-ink-muted)]">
+          A IA lê primeiro as fontes do Dalet. Isso leva alguns segundos.
         </p>
       </section>
     );
