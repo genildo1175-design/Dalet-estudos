@@ -53,6 +53,10 @@ export interface ReaderChapterHeaderProps {
   loadingChapter: boolean;
   /** Chave de boca (celular): abre o menu com todas as ferramentas. */
   onOpenToolsMenu: () => void;
+  /** Seta da fileira de ícones (celular): recolhe a barra fixa. */
+  onCollapseHeader: () => void;
+  /** Busca web: expande o menu lateral recolhido e foca o campo. */
+  onFocusWebSearch: () => void;
   /** Pontinho na chave: há conteúdo extra para o versículo em foco. */
   toolsMenuHasExtra: boolean;
   openBookSelector: () => void;
@@ -75,7 +79,6 @@ export interface ReaderChapterHeaderProps {
   typographyOpen: boolean;
   updateFontSize: (nextSize: number) => void;
   verses: ReaderVerse[];
-  webSearchInputRef: RefObject<HTMLInputElement | null>;
 }
 
 export function ReaderChapterHeader({
@@ -103,6 +106,8 @@ export function ReaderChapterHeader({
   onChangeDisplayPrefs,
   loadingChapter,
   onOpenToolsMenu,
+  onCollapseHeader,
+  onFocusWebSearch,
   toolsMenuHasExtra,
   openBookSelector,
   openPanelTab,
@@ -124,7 +129,6 @@ export function ReaderChapterHeader({
   typographyOpen,
   updateFontSize,
   verses,
-  webSearchInputRef,
 }: ReaderChapterHeaderProps) {
   // Menu Aa "LEITURA": cartão flutuante na web (lg+), folha subindo
   // de baixo para cima no celular — nunca painel de lado.
@@ -159,10 +163,10 @@ export function ReaderChapterHeader({
         {/* Cabeçalho do capítulo — só na versão web (lg+) */}
         <section
           aria-label="Cabeçalho do capítulo"
-          className="hidden lg:flex flex-wrap items-start justify-between gap-x-6 gap-y-3"
+          className="hidden lg:flex flex-wrap items-start justify-between gap-x-6 gap-y-2"
         >
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--dalet-gold-700)]">
+            <p className="text-[11px] font-semibold uppercase leading-tight tracking-[0.18em] text-[var(--dalet-gold-700)]">
               {currentBook.testament === 'NT'
                 ? 'Novo Testamento'
                 : 'Antigo Testamento'}{' '}
@@ -173,7 +177,7 @@ export function ReaderChapterHeader({
               onClick={openBookSelector}
               aria-label={`Selecionar livro e capítulo — atual: ${currentBook.name} ${currentChapter}`}
               aria-haspopup="dialog"
-              className="mt-1 flex items-baseline gap-2 rounded-md text-left cursor-pointer hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              className="mt-0.5 flex items-baseline gap-2 rounded-md text-left cursor-pointer hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
             >
               <span className="font-dalet-display text-5xl font-semibold leading-none text-[var(--dalet-olive-950)]">
                 {currentBook.name}
@@ -187,13 +191,13 @@ export function ReaderChapterHeader({
                 className="self-center text-[var(--dalet-gold-700)]"
               />
             </button>
-            <p className="mt-1.5 text-sm text-[var(--dalet-ink-muted)]">
+            <p className="mt-1 text-sm leading-snug text-[var(--dalet-ink-muted)]">
               {verses.length > 0 ? `${verses.length} versículos · ` : ''}
               {currentEdition.name}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             <button
               type="button"
               role="switch"
@@ -327,10 +331,7 @@ export function ReaderChapterHeader({
               </select>
               <button
                 type="button"
-                onClick={() => {
-                  webSearchInputRef.current?.focus();
-                  webSearchInputRef.current?.select();
-                }}
+                onClick={onFocusWebSearch}
                 aria-label="Buscar na Bíblia"
                 title="Buscar na Bíblia (Ctrl K)"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
@@ -355,7 +356,7 @@ export function ReaderChapterHeader({
 
         <section
           aria-label="Controles do Leitor Bíblico"
-          className="pt-1 lg:hidden"
+          className="lg:hidden"
         >
           {/* Topo mobile no espírito do print de Genildo (13 dez
               2026): livro/capítulo grande à esquerda; à direita as
@@ -386,7 +387,7 @@ export function ReaderChapterHeader({
               </span>
             </button>
 
-            <div className="flex items-center gap-1.5 shrink-0 pt-1">
+            <div className="flex items-center gap-1.5 shrink-0 pt-0.5">
               <button
                 type="button"
                 onClick={() => handleOpenStudyTool('biblia-interlinear')}
@@ -439,7 +440,7 @@ export function ReaderChapterHeader({
 
           {/* Fileira de ícones: favoritos, anotar, busca, capítulos,
               áudio e Aa — ações reais do Dalet. */}
-          <div className="mt-1 flex items-center justify-between gap-1">
+          <div className="flex items-center justify-between gap-0.5">
             <button
               type="button"
               onClick={() => openPanelTab('salvos')}
@@ -539,6 +540,22 @@ export function ReaderChapterHeader({
               }`}
             >
               Aa
+            </button>
+            {/* Recolher a barra fixa: no celular a seta mora na
+                fileira de ícones, para o título ficar encostado no
+                topo sem faixa reservada acima dele (13 dez 2026).
+                Recolhido, a faixa fina mostra livro/capítulo e a
+                seta de expandir. */}
+            <button
+              type="button"
+              onClick={onCollapseHeader}
+              aria-expanded="true"
+              aria-controls="dalet-reader-fixed-header"
+              aria-label="Recolher cabeçalho e cartões — ler só o texto"
+              title="Recolher cabeçalho"
+              className="inline-flex h-11 flex-1 max-w-[48px] items-center justify-center rounded-full text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+            >
+              <DaletIcon name="chevron-up" size={21} />
             </button>
           </div>
         </section>

@@ -29,8 +29,10 @@ export interface ReaderDisplayPrefs {
   linkedColor: ReaderLinkedColorId;
   /** Pontinho nos números dos versículos com conteúdo extra real. */
   verseMarkers: boolean;
-  /** Cabeçalho + cartões recolhidos, deixando só o texto e a seta. */
+  /** Cabeçalho + cartões recolhidos: faixa fina com livro/capítulo e a seta. */
   headerCollapsed: boolean;
+  /** Menu lateral web recolhido: faixa estreita só com símbolo e ícones. */
+  webSidebarCollapsed: boolean;
 }
 
 export const READER_DISPLAY_PREFS_KEY = 'dalet_reader_display_prefs_v1';
@@ -42,6 +44,7 @@ export const DEFAULT_READER_DISPLAY_PREFS: ReaderDisplayPrefs = {
   linkedColor: 'petroleo',
   verseMarkers: true,
   headerCollapsed: false,
+  webSidebarCollapsed: false,
 };
 
 /**
@@ -122,6 +125,7 @@ function sanitizePrefs(raw: unknown): ReaderDisplayPrefs {
       : DEFAULT_READER_DISPLAY_PREFS.linkedColor,
     verseMarkers: value.verseMarkers !== false,
     headerCollapsed: value.headerCollapsed === true,
+    webSidebarCollapsed: value.webSidebarCollapsed === true,
   };
 }
 
