@@ -44,7 +44,13 @@ export function CentralWorkspace({
       id="dalet-workspace"
       className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden bg-[var(--dalet-ivory)]"
     >
-      <div className="mx-auto w-full max-w-[1160px] px-4 pt-6 pb-24 sm:px-6 sm:pt-8 sm:pb-24 lg:px-10 lg:py-9">
+      <div
+        className={`mx-auto w-full max-w-[1160px] px-4 pt-6 pb-24 sm:px-6 sm:pt-8 sm:pb-24 lg:px-10 lg:py-9 ${
+          activeModule.id === 'leitura-biblica'
+            ? 'lg:h-full lg:max-w-none lg:px-0 lg:py-0'
+            : ''
+        }`}
+      >
         <Suspense
           fallback={
             <LoadingState

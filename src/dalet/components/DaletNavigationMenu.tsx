@@ -19,6 +19,12 @@ interface DaletNavigationMenuProps {
   onToggleCollapse: () => void;
   mobileOpen: boolean;
   onCloseMobile: () => void;
+  /**
+   * Na versão web do Leitor, o menu lateral é o do próprio Leitor
+   * (livros/capítulos ao lado do texto); o menu global some só no
+   * desktop dessa tela. No celular nada muda (bottom sheet).
+   */
+  desktopHidden?: boolean;
 }
 
 /**
@@ -36,6 +42,7 @@ export function DaletNavigationMenu({
   onToggleCollapse,
   mobileOpen,
   onCloseMobile,
+  desktopHidden = false,
 }: DaletNavigationMenuProps) {
   const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({
     'cat-biblia': true,
@@ -294,9 +301,13 @@ export function DaletNavigationMenu({
       {/* Desktop Collapsible Sidebar */}
       <aside
         aria-label="Menu lateral de navegação"
-        className={`hidden lg:flex flex-col shrink-0 bg-[var(--dalet-surface)] border-r border-[var(--dalet-border)] transition-[width] duration-200 ${
-          collapsed ? 'w-[76px]' : 'w-[280px]'
-        }`}
+        className={
+          desktopHidden
+            ? 'hidden'
+            : `hidden lg:flex flex-col shrink-0 bg-[var(--dalet-surface)] border-r border-[var(--dalet-border)] transition-[width] duration-200 ${
+                collapsed ? 'w-[76px]' : 'w-[280px]'
+              }`
+        }
       >
         <div
           className={`h-16 shrink-0 flex items-center border-b border-[var(--dalet-border)] px-4 ${
