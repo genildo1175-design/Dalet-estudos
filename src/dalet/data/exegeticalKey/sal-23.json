@@ -1,0 +1,345 @@
+{
+ "bookId": "sal",
+ "chapter": 23,
+ "lexico": {
+  "intro": "O Salmo 23 é curto — seis versículos — e construído sobre duas imagens que se completam: o SENHOR como pastor que conduz a ovelha (vv. 1–4) e como anfitrião que põe a mesa e recebe em casa (vv. 5–6). No centro, o vale de trevas muda a maneira de falar: Deus deixa de ser 'ele' e passa a ser 'tu'. A tradução de cada versículo abaixo é nossa, feita a partir do hebraico, e as palavras-chave mostram como cada imagem é montada.",
+  "verses": [
+   {
+    "verse": 1,
+    "translation": "Salmo de Davi. O SENHOR é o meu pastor: nada me faltará.",
+    "keywords": [
+     {
+      "code": "H4210",
+      "original": "מִזְמוֹר",
+      "transliteration": "mizmôr",
+      "meaning": "salmo, cântico com instrumento",
+      "note": "O título classifica o texto como cântico acompanhado de cordas e o liga a Davi; é a moldura de louvor de tudo o que segue."
+     },
+     {
+      "code": "H3068",
+      "original": "יְהוָה",
+      "transliteration": "YHWH",
+      "meaning": "o SENHOR (nome de Deus)",
+      "note": "O nome pessoal de Deus abre e fecha o salmo (vv. 1 e 6): não é um deus qualquer, é o SENHOR da aliança quem pastoreia."
+     },
+     {
+      "code": "H7462",
+      "original": "רָעָה",
+      "transliteration": "rāʿâ",
+      "meaning": "pastorear, apascentar",
+      "note": "'Meu pastor' é literalmente 'quem me pastoreia' (rōʿî): Deus é apresentado pelo que faz — conduz, alimenta e guarda — e com o 'meu' da relação pessoal."
+     },
+     {
+      "code": "H2637",
+      "original": "חָסֵר",
+      "transliteration": "ḥāsēr",
+      "meaning": "faltar, carecer",
+      "note": "'Nada me faltará' (lōʾ ʾeḥsār): a confiança não é ter tudo o que se quer, e sim não carecer do necessário sob o cuidado do pastor."
+     }
+    ],
+    "structure": "Título e confissão em uma frase: quem Deus é ('meu pastor') e a consequência ('nada me faltará'). Todo o salmo é o desdobramento dessa declaração."
+   },
+   {
+    "verse": 2,
+    "translation": "Ele me faz descansar em pastagens verdes; conduz-me a águas de descanso.",
+    "keywords": [
+     {
+      "code": "H4999",
+      "original": "נָאָה",
+      "transliteration": "nāʾâ",
+      "meaning": "pastagem, morada aprazível",
+      "note": "No plural, 'pastagens' (nəʾôt): lugares de capim bom onde o rebanho pode parar e comer sem pressa."
+     },
+     {
+      "code": "H7257",
+      "original": "רָבַץ",
+      "transliteration": "rābaṣ",
+      "meaning": "deitar-se, repousar",
+      "note": "'Me faz descansar' (yarbîṣēnî): ovelha só deita quando está saciada e sem medo — o descanso é fruto do cuidado, não da fuga."
+     },
+     {
+      "code": "H4496",
+      "original": "מְנוּחָה",
+      "transliteration": "mənûḥâ",
+      "meaning": "descanso, repouso",
+      "note": "'Águas de descanso' (mê mənûḥôt): água calma, onde se bebe sem correnteza que assuste — provisão tranquila, não agitada."
+     },
+     {
+      "code": "H5095",
+      "original": "נָהַל",
+      "transliteration": "nāhal",
+      "meaning": "conduzir com cuidado, guiar",
+      "note": "Verbo de conduzir devagar, como quem guia os fracos: o pastor não empurra o rebanho, leva-o no seu ritmo."
+     }
+    ],
+    "structure": "Duas imagens de provisão em paralelo — pasto verde e água calma. O pastor alimenta e dá descanso antes de qualquer caminho difícil aparecer."
+   },
+   {
+    "verse": 3,
+    "translation": "Ele restaura a minha vida; guia-me pelas trilhas da justiça, por amor do seu nome.",
+    "keywords": [
+     {
+      "code": "H5315",
+      "original": "נֶפֶשׁ",
+      "transliteration": "nepeš",
+      "meaning": "vida, alma, ser",
+      "note": "'Minha vida' (napšî) é a pessoa inteira: o que Deus restaura não é só o ânimo, é o ser todo."
+     },
+     {
+      "code": "H7725",
+      "original": "שׁוּב",
+      "transliteration": "šûb",
+      "meaning": "voltar, restaurar, fazer retornar",
+      "note": "Na forma yəšôbēb, 'faz voltar/restaura': Deus traz de volta a vida desgastada, como o pastor recolhe a ovelha cansada."
+     },
+     {
+      "code": "H4570",
+      "original": "מַעְגָּל",
+      "transliteration": "maʿgāl",
+      "meaning": "trilha, caminho batido",
+      "note": "As trilhas são os caminhos já pisados e seguros do rebanho — não atalhos perigosos nem trilhas de precipício."
+     },
+     {
+      "code": "H6664",
+      "original": "צֶדֶק",
+      "transliteration": "ṣedeq",
+      "meaning": "justiça, retidão",
+      "note": "'Trilhas da justiça': os caminhos certos, que levam ao destino sem desvio. E o motivo é 'por amor do seu nome' — a honra do próprio Deus está em jogo no cuidado."
+     }
+    ],
+    "structure": "Do descanso à caminhada: restauração por dentro e direção por fora. O versículo fecha a primeira parte, ainda falando de Deus na terceira pessoa ('ele')."
+   },
+   {
+    "verse": 4,
+    "translation": "Ainda que eu caminhe por um vale de trevas profundas, não temerei mal algum, porque tu estás comigo; o teu bordão e o teu cajado me consolam.",
+    "keywords": [
+     {
+      "code": "H6757",
+      "original": "צַלְמָוֶת",
+      "transliteration": "ṣalmāwet",
+      "meaning": "trevas profundas, sombra da morte",
+      "note": "Palavra de escuridão densa, lida tradicionalmente como 'sombra da morte': o vale é o lugar de maior perigo do salmo, mas é passagem, não destino."
+     },
+     {
+      "code": "H0859",
+      "original": "אַתָּה",
+      "transliteration": "ʾattâ",
+      "meaning": "tu",
+      "note": "A virada do salmo: até aqui Deus era 'ele'; no vale, vira 'tu' — 'porque tu estás comigo'. Na escuridão, a fala sobre Deus vira fala com Deus."
+     },
+     {
+      "code": "H7626",
+      "original": "שֵׁבֶט",
+      "transliteration": "šēbeṭ",
+      "meaning": "bordão, vara",
+      "note": "A vara curta do pastor, para defender o rebanho de predadores e corrigir o caminho: proteção que também disciplina."
+     },
+     {
+      "code": "H4938",
+      "original": "מִשְׁעֵנָה",
+      "transliteration": "mišʿēnâ",
+      "meaning": "cajado, apoio",
+      "note": "O cajado comprido, de apoio e resgate da ovelha caída: junto com o bordão, 'me consolam' — a presença do pastor é o consolo, não a ausência do vale."
+     }
+    ],
+    "structure": "Centro do salmo e seu ponto mais escuro: o vale aparece, o medo é negado e a pessoa do verbo muda de 'ele' para 'tu'. A confiança não nega o perigo; apoia-se na companhia."
+   },
+   {
+    "verse": 5,
+    "translation": "Preparas uma mesa diante de mim, na presença dos meus adversários; unges a minha cabeça com óleo, e o meu cálice transborda.",
+    "keywords": [
+     {
+      "code": "H7979",
+      "original": "שֻׁלְחָן",
+      "transliteration": "šulḥān",
+      "meaning": "mesa",
+      "note": "A imagem muda de pastor para anfitrião: Deus põe a mesa como quem recebe um hóspede de honra em sua casa."
+     },
+     {
+      "code": "H6887",
+      "original": "צָרַר",
+      "transliteration": "ṣārar",
+      "meaning": "adversário, opressor",
+      "note": "'Meus adversários' (ṣōrərāy) assistem à mesa sem poder impedi-la: a honra de Deus é pública, diante de quem perseguia."
+     },
+     {
+      "code": "H8081",
+      "original": "שֶׁמֶן",
+      "transliteration": "šemen",
+      "meaning": "óleo, azeite",
+      "note": "Ungir a cabeça com óleo era gesto de honra e refresco para o convidado — também cuidava das feridas das ovelhas."
+     },
+     {
+      "code": "H3563",
+      "original": "כּוֹס",
+      "transliteration": "kôs",
+      "meaning": "cálice, taça",
+      "note": "'Meu cálice transborda' (kôsî rəwāyâ, 'saturação'): a provisão do anfitrião passa da medida — não é o mínimo, é abundância."
+     }
+    ],
+    "structure": "Do vale à mesa: a cena muda do campo para a casa, e o perseguido vira convidado de honra. Os adversários não somem; perdem o poder de definir a cena."
+   },
+   {
+    "verse": 6,
+    "translation": "Certamente, a bondade e a fidelidade me perseguirão todos os dias da minha vida; e habitarei na casa do SENHOR por longos dias.",
+    "keywords": [
+     {
+      "code": "H2617",
+      "original": "חֶסֶד",
+      "transliteration": "ḥesed",
+      "meaning": "fidelidade, amor leal",
+      "note": "O ḥesed é o amor fiel da aliança, que não desiste: com a 'bondade' (ṭôb), forma a dupla que acompanha o salmista até o fim."
+     },
+     {
+      "code": "H7291",
+      "original": "רָדַף",
+      "transliteration": "rādap",
+      "meaning": "perseguir, correr atrás",
+      "note": "Verbo de perseguição virado do avesso: quem corria atrás eram os adversários; agora, bondade e fidelidade é que 'perseguem' o salmista."
+     },
+     {
+      "code": "H1004",
+      "original": "בַּיִת",
+      "transliteration": "bayit",
+      "meaning": "casa",
+      "note": "'Casa do SENHOR' é o santuário e, ao mesmo tempo, o lar de Deus: o destino do caminho é morar com o anfitrião."
+     },
+     {
+      "code": "H0753",
+      "original": "אֹרֶךְ",
+      "transliteration": "ʾōrek",
+      "meaning": "comprimento, duração",
+      "note": "'Por longos dias' (ləʾōrek yāmîm), literalmente 'pela duração dos dias': a morada com Deus não tem prazo curto — a expressão é lida também como 'para sempre'."
+     }
+    ],
+    "structure": "Fechamento que espelha a abertura: o SENHOR do v. 1 reaparece, e a confiança vira certeza ('certamente'). O salmo termina em casa, não no caminho."
+   }
+  ]
+ },
+ "hermeneutica": {
+  "intro": "No Dalet, o Salmo 23 tem um único subtítulo — 'A felicidade de termos o Senhor como nosso pastor' — cobrindo os vv. 1–6. Para o estudo, dividimos o salmo em três movimentos que o próprio texto sugere: o pastor que conduz (vv. 1–3), o vale e a presença (v. 4) e o anfitrião e a casa (vv. 5–6).",
+  "sections": [
+   {
+    "title": "O pastor que conduz",
+    "range": "vv. 1–3",
+    "from": 1,
+    "to": 3,
+    "sounds": "Soa como confissão calma, em frases curtas e paralelas: pastagens verdes e águas de descanso, vida restaurada e trilhas certas. Não há pedido nem lamento — é declaração de quem já conhece o pastor. O tom é de confiança serena, não de euforia.",
+    "happening": "O salmista confessa que o SENHOR o pastoreia e que, por isso, nada lhe falta. Descreve o cuidado em três gestos: fazer descansar e alimentar, restaurar a vida desgastada e guiar pelas trilhas da justiça. O motivo final não é o mérito da ovelha, e sim o nome — a honra — do próprio Deus.",
+    "connections": "Deus como pastor de Israel aparece em [[80:1]] e o povo como 'ovelhas do seu pasto' em [[95:7]]. Jacó já chamava Deus de 'o Deus que me pastoreou' em [[gen 48:15|Gênesis 48:15]], e Isaías o descreve apascentando o rebanho com o braço em [[isa 40:11|Isaías 40:11]]. No Novo Testamento, Jesus se apresenta como o bom pastor em [[joa 10:11|João 10:11]].",
+    "context": "Na terra de Israel, pastorear era trabalho de conduzir o rebanho entre pastos escassos e fontes distantes, defendendo-o de feras e ladrões. Reis do Oriente antigo também eram chamados de pastores do povo; o salmo transfere esse título ao SENHOR e coloca o rei — Davi, segundo o título — na posição de ovelha cuidada.",
+    "limits": "O título liga o salmo a Davi, mas a autoria davídica dos salmos é debatida: a expressão hebraica pode indicar autoria, dedicação ou coleção, e o texto não traz dados que encerrem a questão. Também 'nada me faltará' não é promessa de riqueza nem de ausência de necessidade — é confiança de provisão sob o cuidado do pastor, lida no conjunto do salmo, que inclui vale e adversários."
+   },
+   {
+    "title": "O vale e a presença",
+    "range": "v. 4",
+    "from": 4,
+    "to": 4,
+    "sounds": "O tom escurece e, ao mesmo tempo, aproxima: a frase fica mais longa, o perigo é nomeado sem rodeios e Deus passa a ser tratado por 'tu'. É o versículo central do salmo, em posição e em peso — a confiança é testada exatamente aqui.",
+    "happening": "O caminho passa por um vale de trevas profundas. O salmista não diz que o vale não existe nem que será desviado dele: diz que não temerá mal algum porque Deus está com ele. O bordão e o cajado — defesa e apoio do pastor — são o consolo concreto dessa presença.",
+    "connections": "A promessa 'estou contigo' atravessa a Bíblia, do chamado de Moisés em [[exo 3:12|Êxodo 3:12]] ao 'não temas' de [[isa 41:10|Isaías 41:10]]. O medo vencido pela presença de Deus aparece também em [[27:1]], onde o SENHOR é luz e salvação. A ovelha procurada e recolhida pelo pastor é a imagem de [[luc 15:4|Lucas 15:4]].",
+    "context": "Vales estreitos e sombrios faziam parte das rotas de transumância entre pastos: lugares de emboscada de feras e assaltantes, onde o rebanho dependia totalmente do pastor à frente. O bordão servia para afastar predadores; o cajado, para apoiar o pastor e puxar a ovelha caída.",
+    "limits": "A palavra ṣalmāwet é lida tradicionalmente como 'sombra da morte' e por muitos estudiosos como 'trevas profundas'; as duas leituras apontam para perigo extremo, e o salmo não detalha qual era o vale concreto do salmista. O texto também não promete livramento de todo mal sofrido — promete companhia e consolo dentro do vale."
+   },
+   {
+    "title": "O anfitrião e a casa",
+    "range": "vv. 5–6",
+    "from": 5,
+    "to": 6,
+    "sounds": "O tom vira festa contida: mesa posta, cabeça ungida, cálice transbordando. E fecha com certeza — 'certamente' — num versículo que olha para todos os dias da vida e para a morada final. É louvor de quem atravessou o vale e chegou em casa.",
+    "happening": "A imagem muda: Deus é agora o anfitrião que prepara a mesa diante dos adversários, unge o convidado com óleo e enche o cálice além da medida. Bondade e fidelidade passam a 'perseguir' o salmista todos os dias, e o caminho termina na casa do SENHOR, por longos dias.",
+    "connections": "A mesa preparada por Deus lembra a pergunta incrédula do deserto em [[78:19]] — 'poderá Deus preparar uma mesa?' — respondida aqui com um sim pessoal. Habitar na casa do SENHOR é também o desejo de [[27:4]]. O ḥesed que dura para sempre é o refrão de [[136:1]], e o Cordeiro que pastoreia e guia às fontes da vida aparece em [[apo 7:17|Apocalipse 7:17]].",
+    "context": "Na hospitalidade do Oriente antigo, receber alguém à mesa e ungir-lhe a cabeça era honra pública e compromisso de proteção: o hóspede estava sob a guarda do anfitrião. Fazer isso 'diante dos adversários' é vindicação — Deus declara, à vista de todos, de que lado o perseguido está.",
+    "limits": "A 'casa do SENHOR por longos dias' é lida como o santuário durante a vida e, na leitura cristã posterior, como a morada eterna com Deus; a expressão hebraica, literalmente 'pela duração dos dias', sustenta a ideia de permanência sem detalhar o além. O salmo também não diz que os adversários desaparecem — diz que a mesa é posta na presença deles."
+   }
+  ]
+ },
+ "exegese": {
+  "central": [
+   "O Salmo 23 confessa um Deus pessoal que cuida como pastor e recebe como anfitrião. A abertura resume tudo — 'o SENHOR é o meu pastor: nada me faltará' — e os versículos seguintes mostram esse cuidado em movimento: descanso e alimento, vida restaurada, direção pelas trilhas certas, companhia no vale escuro, mesa posta diante dos adversários e morada definitiva na casa de Deus. Nada é pedido no salmo; tudo é declarado, porque a confiança nasce de quem Deus é e do seu nome, não das circunstâncias.",
+   "A virada do v. 4 é o coração do texto: enquanto tudo vai bem, fala-se de Deus ('ele me faz descansar'); no vale, fala-se com Deus ('tu estás comigo'). O salmo não promete desvio do vale nem ausência de adversários — promete presença, consolo e honra pública. E fecha invertendo a perseguição: quem corre atrás do salmista, todos os dias, não são mais os inimigos, e sim a bondade e a fidelidade de Deus, até a casa do SENHOR."
+  ],
+  "application": [
+   "Confesse antes de sentir: comece o dia declarando quem Deus é ('o SENHOR é o meu pastor'), em vez de deixar as circunstâncias definirem a fé.",
+   "Aceite o descanso como cuidado: pastagens verdes e águas calmas fazem parte do pastoreio — parar não é preguiça, é ser cuidado.",
+   "No vale, troque o 'ele' pelo 'tu': transforme a fala sobre Deus em oração direta; a presença dele é o consolo, mesmo sem explicação do caminho.",
+   "Sente-se à mesa sem esperar os adversários sumirem: Deus honra e alimenta no meio da oposição, não só depois dela.",
+   "Olhe para trás e reconheça a perseguição boa: bondade e fidelidade têm corrido atrás de você todos os dias — e o destino é a casa do SENHOR."
+  ]
+ },
+ "glossario": {
+  "intro": "Dez palavras carregam o Salmo 23: o nome de Deus, os verbos do pastor, os instrumentos do vale e a fidelidade que persegue até a casa. Toque num termo para ver onde ele aparece no capítulo e em toda a Bíblia.",
+  "terms": [
+   {
+    "code": "H3068",
+    "original": "יְהוָה",
+    "transliteration": "YHWH",
+    "meaning": "o SENHOR (nome de Deus)",
+    "explanation": "O nome pessoal de Deus abre e fecha o salmo: o pastor e anfitrião é o SENHOR da aliança, conhecido pelo nome."
+   },
+   {
+    "code": "H7462",
+    "original": "רָעָה",
+    "transliteration": "rāʿâ",
+    "meaning": "pastorear, apascentar",
+    "explanation": "'Meu pastor' é 'quem me pastoreia': Deus definido pela ação de conduzir, alimentar e guardar, com o 'meu' da relação pessoal."
+   },
+   {
+    "code": "H4496",
+    "original": "מְנוּחָה",
+    "transliteration": "mənûḥâ",
+    "meaning": "descanso, repouso",
+    "explanation": "As 'águas de descanso' são águas calmas: provisão tranquila para beber sem medo, imagem do cuidado que não agita."
+   },
+   {
+    "code": "H5315",
+    "original": "נֶפֶשׁ",
+    "transliteration": "nepeš",
+    "meaning": "vida, alma, ser",
+    "explanation": "A 'minha vida' que Deus restaura é a pessoa inteira, não só o ânimo: restauração completa do ser desgastado."
+   },
+   {
+    "code": "H6664",
+    "original": "צֶדֶק",
+    "transliteration": "ṣedeq",
+    "meaning": "justiça, retidão",
+    "explanation": "As 'trilhas da justiça' são os caminhos certos e seguros, percorridos por amor do nome de Deus."
+   },
+   {
+    "code": "H6757",
+    "original": "צַלְמָוֶת",
+    "transliteration": "ṣalmāwet",
+    "meaning": "trevas profundas, sombra da morte",
+    "explanation": "O vale do v. 4: escuridão densa e perigo extremo, atravessado em companhia do pastor — passagem, não destino."
+   },
+   {
+    "code": "H7626",
+    "original": "שֵׁבֶט",
+    "transliteration": "šēbeṭ",
+    "meaning": "bordão, vara",
+    "explanation": "A vara de defesa do pastor contra predadores: proteção ativa de Deus no vale, que também corrige o caminho."
+   },
+   {
+    "code": "H4938",
+    "original": "מִשְׁעֵנָה",
+    "transliteration": "mišʿēnâ",
+    "meaning": "cajado, apoio",
+    "explanation": "O cajado de apoio e resgate: com o bordão, consola porque mostra o pastor perto, equipado para defender e levantar."
+   },
+   {
+    "code": "H2617",
+    "original": "חֶסֶד",
+    "transliteration": "ḥesed",
+    "meaning": "fidelidade, amor leal",
+    "explanation": "O amor fiel da aliança que, com a bondade, 'persegue' o salmista todos os dias — perseguição virada em cuidado."
+   },
+   {
+    "code": "H1004",
+    "original": "בַּיִת",
+    "transliteration": "bayit",
+    "meaning": "casa",
+    "explanation": "A casa do SENHOR é o destino do caminho: do pasto e do vale à mesa e à morada com Deus, por longos dias."
+   }
+  ]
+ }
+}

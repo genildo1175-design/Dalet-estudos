@@ -1,0 +1,1132 @@
+{
+ "bookId": "gen",
+ "chapter": 1,
+ "lexico": {
+  "intro": "Gênesis 1 é construído com poucos verbos repetidos de propósito: Deus diz, faz, cria, separa, chama pelo nome, vê que é bom e abençoa. Ler o capítulo palavra por palavra mostra esse ritmo: cada dia segue o mesmo compasso de ordem, cumprimento, avaliação e refrão ('houve tarde e houve manhã'), e a criação avança separando e nomeando, até encher os espaços formados com vida. A tradução de cada versículo abaixo é nossa, feita a partir do hebraico, e as palavras-chave destacam os termos que carregam a estrutura e o sentido do texto.",
+  "verses": [
+   {
+    "verse": 1,
+    "translation": "No princípio, Deus criou os céus e a terra.",
+    "keywords": [
+     {
+      "code": "H7225",
+      "original": "רֵאשִׁית",
+      "transliteration": "rēʾšît",
+      "meaning": "princípio, começo",
+      "note": "Abre o livro com a preposição 'em/no' colada à palavra: tudo o que segue acontece a partir desse começo, e o sujeito da frase é Deus, não o caos."
+     },
+     {
+      "code": "H1254",
+      "original": "בָּרָא",
+      "transliteration": "bārāʾ",
+      "meaning": "criar",
+      "note": "Verbo usado no Antigo Testamento só com Deus como sujeito: aqui marca a ação criadora originária, sem matéria-prima mencionada."
+     },
+     {
+      "code": "H0430",
+      "original": "אֱלֹהִים",
+      "transliteration": "ʾĕlōhîm",
+      "meaning": "Deus",
+      "note": "Forma plural com verbo no singular: o texto fala de um só Deus agindo, e é ele o sujeito de quase todos os verbos do capítulo."
+     },
+     {
+      "code": "H8064",
+      "original": "שָׁמַיִם",
+      "transliteration": "šāmayim",
+      "meaning": "céus",
+      "note": "Junto com 'terra', forma um par que abrange tudo o que existe: o céu acima e a terra abaixo, sem deixar nada fora."
+     }
+    ],
+    "structure": "Versículo-título do capítulo: sujeito, ação e objeto em sete palavras hebraicas. O par 'céus e terra' anuncia o cenário que os dias seguintes vão organizar."
+   },
+   {
+    "verse": 2,
+    "translation": "A terra era um vazio sem forma; trevas cobriam a face do abismo, e o Espírito de Deus pairava sobre a face das águas.",
+    "keywords": [
+     {
+      "code": "H8414",
+      "original": "תֹּהוּ",
+      "transliteration": "tōhû",
+      "meaning": "vazio, sem forma",
+      "note": "Descreve um estado sem ordem nem função, ainda não habitável. Com a palavra seguinte forma uma dupla sonora famosa: tōhû wābōhû."
+     },
+     {
+      "code": "H0922",
+      "original": "בֹּהוּ",
+      "transliteration": "bōhû",
+      "meaning": "vazio, desolação",
+      "note": "Reforça o tōhû: não é um mal ativo, e sim ausência de forma e de vida, à espera da palavra que ordena."
+     },
+     {
+      "code": "H2822",
+      "original": "חֹשֶׁךְ",
+      "transliteration": "ḥōšek",
+      "meaning": "trevas, escuridão",
+      "note": "Cobre o abismo antes de qualquer luz; no capítulo, as trevas não são criadas por uma ordem nem chamadas de boas — são apenas limitadas e nomeadas."
+     },
+     {
+      "code": "H7307",
+      "original": "רוּחַ",
+      "transliteration": "rûaḥ",
+      "meaning": "espírito, vento, sopro",
+      "note": "O rûaḥ de Deus 'paira' (mərāḥepet) sobre as águas: presença ativa e cuidadosa sobre o que ainda está sem forma, antes da primeira palavra."
+     }
+    ],
+    "structure": "Três frases de cenário — terra sem forma, trevas, Espírito sobre as águas — preparam o contraste com a primeira ordem de Deus no versículo seguinte."
+   },
+   {
+    "verse": 3,
+    "translation": "Deus disse: 'Haja luz!' E houve luz.",
+    "keywords": [
+     {
+      "code": "H0559",
+      "original": "אָמַר",
+      "transliteration": "ʾāmar",
+      "meaning": "dizer",
+      "note": "'E Deus disse' é o refrão que abre cada obra do capítulo: Deus cria falando, sem esforço e sem luta contra rivais."
+     },
+     {
+      "code": "H1961",
+      "original": "הָיָה",
+      "transliteration": "hāyâ",
+      "meaning": "haver, vir a ser",
+      "note": "Na forma yəhî ('haja'), é a ordem que faz existir; repetida em wayhî ('e houve'), mostra a obediência imediata da criação."
+     },
+     {
+      "code": "H0216",
+      "original": "אוֹר",
+      "transliteration": "ʾôr",
+      "meaning": "luz",
+      "note": "Primeira coisa chamada à existência pela palavra, antes mesmo dos luminares do quarto dia: a luz é dom de Deus, não divindade."
+     }
+    ],
+    "structure": "O versículo mais curto do padrão: ordem e cumprimento em duas frases espelhadas — 'haja luz' / 'e houve luz'."
+   },
+   {
+    "verse": 4,
+    "translation": "Deus viu que a luz era boa, e separou a luz das trevas.",
+    "keywords": [
+     {
+      "code": "H7200",
+      "original": "רָאָה",
+      "transliteration": "rāʾâ",
+      "meaning": "ver",
+      "note": "'Deus viu' é o refrão de avaliação do capítulo: Deus examina o que fez, como um artesão que confere a obra."
+     },
+     {
+      "code": "H2896",
+      "original": "טוֹב",
+      "transliteration": "ṭôb",
+      "meaning": "bom",
+      "note": "Não significa só 'bonito': é bom porque cumpre bem o seu propósito dentro da ordem criada."
+     },
+     {
+      "code": "H0914",
+      "original": "בָּדַל",
+      "transliteration": "bādal",
+      "meaning": "separar, distinguir",
+      "note": "Verbo-chave do capítulo: criar, aqui, é também separar e dar limites — luz de trevas, águas de águas, dia de noite."
+     }
+    ],
+    "structure": "Avaliação ('era boa') e separação: os dois gestos que vão se repetir ao longo dos seis dias aparecem juntos pela primeira vez."
+   },
+   {
+    "verse": 5,
+    "translation": "Deus chamou à luz 'dia' e às trevas chamou 'noite'. Houve tarde e houve manhã: primeiro dia.",
+    "keywords": [
+     {
+      "code": "H7121",
+      "original": "קָרָא",
+      "transliteration": "qārāʾ",
+      "meaning": "chamar, nomear",
+      "note": "Nomear é exercer senhorio e dar identidade: Deus nomeia dia, noite, céu, terra e mares ao longo do capítulo."
+     },
+     {
+      "code": "H3117",
+      "original": "יוֹם",
+      "transliteration": "yôm",
+      "meaning": "dia",
+      "note": "Aqui nomeia o período de luz; no fim do versículo, com tarde e manhã, nomeia o ciclo inteiro. Essa dupla função alimenta o debate sobre a duração dos 'dias'."
+     },
+     {
+      "code": "H6153",
+      "original": "עֶרֶב",
+      "transliteration": "ʿereb",
+      "meaning": "tarde, entardecer",
+      "note": "Com a manhã, forma o refrão de fechamento de cada dia: o tempo criado já nasce ritmado."
+     },
+     {
+      "code": "H1242",
+      "original": "בֹּקֶר",
+      "transliteration": "bōqer",
+      "meaning": "manhã",
+      "note": "Fecha o refrão 'houve tarde e houve manhã', que marca a fronteira de cada dia da semana da criação."
+     }
+    ],
+    "structure": "Nomear e fechar o dia: o versículo instala o refrão 'houve tarde e houve manhã' que pontua todo o capítulo."
+   },
+   {
+    "verse": 6,
+    "translation": "Deus disse: 'Haja um firmamento no meio das águas, que separe águas de águas.'",
+    "keywords": [
+     {
+      "code": "H7549",
+      "original": "רָקִיעַ",
+      "transliteration": "rāqîaʿ",
+      "meaning": "firmamento, abóbada",
+      "note": "A expansão que separa as águas de cima das de baixo; na visão de mundo antiga, é como uma abóbada firme sobre a terra."
+     },
+     {
+      "code": "H4325",
+      "original": "מַיִם",
+      "transliteration": "mayim",
+      "meaning": "águas",
+      "note": "As águas primordiais do v. 2 começam a ser ordenadas: nem eliminadas nem divinizadas, apenas postas em seu lugar."
+     },
+     {
+      "code": "H0914",
+      "original": "בָּדַל",
+      "transliteration": "bādal",
+      "meaning": "separar",
+      "note": "O firmamento existe para separar: de novo, a criação avança por distinções e limites bem postos."
+     }
+    ],
+    "structure": "Segundo dia, segunda separação: depois de luz/trevas, agora águas/águas. O padrão ordem–cumprimento se mantém."
+   },
+   {
+    "verse": 7,
+    "translation": "Deus fez o firmamento e separou as águas que estavam debaixo dele das que estavam acima. E assim foi.",
+    "keywords": [
+     {
+      "code": "H6213",
+      "original": "עָשָׂה",
+      "transliteration": "ʿāśâ",
+      "meaning": "fazer",
+      "note": "Verbo mais amplo que 'criar' (bārāʾ): Deus 'faz' o firmamento, como quem constrói e monta o que ordenou."
+     },
+     {
+      "code": "H7549",
+      "original": "רָקִיעַ",
+      "transliteration": "rāqîaʿ",
+      "meaning": "firmamento, abóbada",
+      "note": "O que foi ordenado no v. 6 agora é executado; o texto sublinha a correspondência exata entre palavra e obra."
+     },
+     {
+      "code": "H3651",
+      "original": "כֵּן",
+      "transliteration": "kēn",
+      "meaning": "assim",
+      "note": "'E assim foi' (wayhî-kēn) é o refrão do cumprimento: nada falta, nada sobra em relação à ordem dada."
+     }
+    ],
+    "structure": "Cumprimento detalhado da ordem anterior, fechado pelo refrão 'e assim foi'. Note que o segundo dia não recebe o 'era bom' — ele virá no terceiro."
+   },
+   {
+    "verse": 8,
+    "translation": "Deus chamou ao firmamento 'céus'. Houve tarde e houve manhã: segundo dia.",
+    "keywords": [
+     {
+      "code": "H7121",
+      "original": "קָרָא",
+      "transliteration": "qārāʾ",
+      "meaning": "chamar, nomear",
+      "note": "O firmamento recebe nome próprio, 'céus' — o mesmo termo do v. 1, agora como espaço ordenado sobre a terra."
+     },
+     {
+      "code": "H8064",
+      "original": "שָׁמַיִם",
+      "transliteration": "šāmayim",
+      "meaning": "céus",
+      "note": "Os céus nomeados aqui serão o palco dos luminares e das aves nos dias seguintes."
+     },
+     {
+      "code": "H8145",
+      "original": "שֵׁנִי",
+      "transliteration": "šēnî",
+      "meaning": "segundo",
+      "note": "Numeral ordinal que fecha o refrão do dia; a contagem ordenada reforça o ritmo de semana do capítulo."
+     }
+    ],
+    "structure": "Nomear e refrão de fechamento, como no primeiro dia — a estrutura repetida ensina o leitor a esperar o próximo passo."
+   },
+   {
+    "verse": 9,
+    "translation": "Deus disse: 'Juntem-se as águas debaixo dos céus num só lugar, e apareça a parte seca.' E assim foi.",
+    "keywords": [
+     {
+      "code": "H6960",
+      "original": "קָוָה",
+      "transliteration": "qāwâ",
+      "meaning": "juntar-se, reunir-se",
+      "note": "Na forma 'juntem-se' (yiqqāwû), as águas obedecem recolhendo-se; da mesma raiz vem 'ajuntamento' (miqwê) no v. 10."
+     },
+     {
+      "code": "H4725",
+      "original": "מָקוֹם",
+      "transliteration": "māqôm",
+      "meaning": "lugar",
+      "note": "'Num só lugar': a ordem criada dá endereço às coisas — cada elemento ganha o seu espaço próprio."
+     },
+     {
+      "code": "H3004",
+      "original": "יַבָּשָׁה",
+      "transliteration": "yabbāšâ",
+      "meaning": "parte seca, terra firme",
+      "note": "A terra seca 'aparece' quando as águas se recolhem: é o espaço onde a vida terrestre vai florescer."
+     }
+    ],
+    "structure": "Terceiro dia começa: as águas ganham limite e surge a terra seca — o cenário fica pronto para plantas, animais e gente."
+   },
+   {
+    "verse": 10,
+    "translation": "Deus chamou à parte seca 'terra' e ao ajuntamento das águas chamou 'mares'. E Deus viu que era bom.",
+    "keywords": [
+     {
+      "code": "H7121",
+      "original": "קָרָא",
+      "transliteration": "qārāʾ",
+      "meaning": "chamar, nomear",
+      "note": "Terra e mares recebem nome no mesmo gesto: o mundo habitável fica identificado e delimitado."
+     },
+     {
+      "code": "H0776",
+      "original": "אֶרֶץ",
+      "transliteration": "ʾereṣ",
+      "meaning": "terra",
+      "note": "A 'terra' do v. 1, antes sem forma, agora é a parte seca nomeada e aprovada."
+     },
+     {
+      "code": "H3220",
+      "original": "יָם",
+      "transliteration": "yām",
+      "meaning": "mar",
+      "note": "No plural, 'mares': as águas reunidas deixam de ser ameaça difusa e viram parte boa da ordem."
+     },
+     {
+      "code": "H2896",
+      "original": "טוֹב",
+      "transliteration": "ṭôb",
+      "meaning": "bom",
+      "note": "O 'era bom' volta depois de ausente no segundo dia, aprovando terra e mares juntos."
+     }
+    ],
+    "structure": "Nomear e avaliar: fecha a primeira obra do terceiro dia e prepara a segunda, a vegetação."
+   },
+   {
+    "verse": 11,
+    "translation": "Deus disse: 'Brote a terra vegetação: plantas que deem semente e árvores frutíferas que produzam fruto segundo a sua espécie, com a semente em si, sobre a terra.' E assim foi.",
+    "keywords": [
+     {
+      "code": "H1876",
+      "original": "דָּשָׁא",
+      "transliteration": "dāšāʾ",
+      "meaning": "brotar, verdejar",
+      "note": "'Brote a terra' (tadšēʾ): Deus ordena e a própria terra participa, produzindo o verde."
+     },
+     {
+      "code": "H2233",
+      "original": "זֶרַע",
+      "transliteration": "zeraʿ",
+      "meaning": "semente",
+      "note": "A semente dentro do fruto garante continuidade: a vida criada carrega em si o futuro das próximas gerações."
+     },
+     {
+      "code": "H6529",
+      "original": "פְּרִי",
+      "transliteration": "pərî",
+      "meaning": "fruto",
+      "note": "O fruto é alimento e semente ao mesmo tempo — provisão pensada para os seres que ainda virão."
+     },
+     {
+      "code": "H4327",
+      "original": "מִין",
+      "transliteration": "mîn",
+      "meaning": "espécie, tipo",
+      "note": "'Segundo a sua espécie' (ləmînô) é refrão do capítulo: há diversidade ordenada, cada ser conforme o seu tipo."
+     }
+    ],
+    "structure": "Segunda obra do terceiro dia: a terra vira jardim produtivo. Semente e espécie introduzem o tema da fecundidade que culmina na bênção dos vv. 22 e 28."
+   },
+   {
+    "verse": 12,
+    "translation": "A terra produziu vegetação: plantas que dão semente segundo a sua espécie e árvores que produzem fruto com a semente em si, segundo a sua espécie. E Deus viu que era bom.",
+    "keywords": [
+     {
+      "code": "H3318",
+      "original": "יָצָא",
+      "transliteration": "yāṣāʾ",
+      "meaning": "sair, produzir",
+      "note": "'A terra produziu' (wattôṣēʾ): a ordem do v. 11 é cumprida pela própria terra, sem novo comando."
+     },
+     {
+      "code": "H1877",
+      "original": "דֶּשֶׁא",
+      "transliteration": "dešeʾ",
+      "meaning": "vegetação, verde",
+      "note": "O verde que cobre a terra seca: primeiro sinal de vida e de alimento no mundo ordenado."
+     },
+     {
+      "code": "H4327",
+      "original": "מִין",
+      "transliteration": "mîn",
+      "meaning": "espécie, tipo",
+      "note": "Repetido duas vezes no versículo, sublinha que cada planta se reproduz conforme o seu tipo."
+     },
+     {
+      "code": "H2896",
+      "original": "טוֹב",
+      "transliteration": "ṭôb",
+      "meaning": "bom",
+      "note": "Terceiro 'era bom' do capítulo — o terceiro dia recebe a aprovação duas vezes (vv. 10 e 12)."
+     }
+    ],
+    "structure": "Cumprimento espelhando a ordem palavra por palavra, fechado pela avaliação. A repetição é o estilo do capítulo: ordem, execução, aprovação."
+   },
+   {
+    "verse": 13,
+    "translation": "Houve tarde e houve manhã: terceiro dia.",
+    "keywords": [
+     {
+      "code": "H6153",
+      "original": "עֶרֶב",
+      "transliteration": "ʿereb",
+      "meaning": "tarde, entardecer",
+      "note": "Abre o refrão de fechamento; o dia com duas obras termina como os anteriores."
+     },
+     {
+      "code": "H1242",
+      "original": "בֹּקֶר",
+      "transliteration": "bōqer",
+      "meaning": "manhã",
+      "note": "Com a tarde, marca o ciclo completo do terceiro dia."
+     },
+     {
+      "code": "H7992",
+      "original": "שְׁלִישִׁי",
+      "transliteration": "šəlîšî",
+      "meaning": "terceiro",
+      "note": "Fecha a primeira metade da semana: luz, céus e terra seca com plantas — os espaços estão prontos."
+     }
+    ],
+    "structure": "Versículo só de refrão: encerra os três primeiros dias, em que Deus forma os espaços que os três seguintes vão povoar."
+   },
+   {
+    "verse": 14,
+    "translation": "Deus disse: 'Haja luminares no firmamento dos céus, para separar o dia da noite; sirvam de sinais, para tempos determinados, dias e anos.'",
+    "keywords": [
+     {
+      "code": "H3974",
+      "original": "מָאוֹר",
+      "transliteration": "māʾôr",
+      "meaning": "luminar, fonte de luz",
+      "note": "Os astros são chamados simplesmente de 'luminares' — instrumentos a serviço da terra, não deuses como nas religiões vizinhas."
+     },
+     {
+      "code": "H0226",
+      "original": "אוֹת",
+      "transliteration": "ʾôt",
+      "meaning": "sinal",
+      "note": "Servem de sinais no céu: marcam estações e tempos de festa, ligando o calendário humano à ordem criada."
+     },
+     {
+      "code": "H4150",
+      "original": "מוֹעֵד",
+      "transliteration": "môʿēd",
+      "meaning": "tempo determinado, festa",
+      "note": "Os 'tempos determinados' incluem as festas do calendário de Israel: o céu ordena também o culto."
+     },
+     {
+      "code": "H0914",
+      "original": "בָּדַל",
+      "transliteration": "bādal",
+      "meaning": "separar",
+      "note": "Os luminares assumem a tarefa de separar dia e noite, que no primeiro dia foi feita diretamente por Deus."
+     }
+    ],
+    "structure": "Quarto dia espelha o primeiro: a luz do dia 1 ganha agora seus portadores. Começa a segunda metade da semana, que povoa os espaços formados."
+   },
+   {
+    "verse": 15,
+    "translation": "Sejam luminares no firmamento dos céus para iluminar a terra. E assim foi.",
+    "keywords": [
+     {
+      "code": "H3974",
+      "original": "מָאוֹר",
+      "transliteration": "māʾôr",
+      "meaning": "luminar, fonte de luz",
+      "note": "Repetido da ordem anterior: a função dos astros é servir de luz para a terra, não receber adoração."
+     },
+     {
+      "code": "H0215",
+      "original": "אוֹר",
+      "transliteration": "ʾôr",
+      "meaning": "iluminar, dar luz",
+      "note": "Na forma ləhāʾîr, 'para iluminar': o verbo mostra a tarefa contínua dos luminares sobre a terra."
+     },
+     {
+      "code": "H3651",
+      "original": "כֵּן",
+      "transliteration": "kēn",
+      "meaning": "assim",
+      "note": "'E assim foi' fecha a ordem antes da descrição detalhada dos vv. 16–18."
+     }
+    ],
+    "structure": "Versículo de transição: resume a função dos luminares e anuncia o cumprimento que os próximos versículos detalham."
+   },
+   {
+    "verse": 16,
+    "translation": "Deus fez os dois grandes luminares: o maior para governar o dia e o menor para governar a noite; e fez também as estrelas.",
+    "keywords": [
+     {
+      "code": "H6213",
+      "original": "עָשָׂה",
+      "transliteration": "ʿāśâ",
+      "meaning": "fazer",
+      "note": "Deus 'faz' os astros como fez o firmamento: são obra das suas mãos, não poderes independentes."
+     },
+     {
+      "code": "H1419",
+      "original": "גָּדוֹל",
+      "transliteration": "gādôl",
+      "meaning": "grande",
+      "note": "'Grandes' pelo tamanho e pela função, mas o texto evita chamá-los de sol e lua — nomes ligados a divindades dos povos vizinhos."
+     },
+     {
+      "code": "H4475",
+      "original": "מֶמְשָׁלָה",
+      "transliteration": "memšālā",
+      "meaning": "governo, domínio",
+      "note": "Governar dia e noite é uma função delegada e limitada: os luminares administram, Deus reina."
+     },
+     {
+      "code": "H3556",
+      "original": "כּוֹכָב",
+      "transliteration": "kôkāb",
+      "meaning": "estrela",
+      "note": "As estrelas entram quase de passagem — 'e também as estrelas' — sem destaque nem culto."
+     }
+    ],
+    "structure": "O cumprimento detalha a ordem: dois luminares com governos delimitados e as estrelas em segundo plano, bem diferente dos mitos astrais da época."
+   },
+   {
+    "verse": 17,
+    "translation": "Deus os colocou no firmamento dos céus para iluminarem a terra,",
+    "keywords": [
+     {
+      "code": "H5414",
+      "original": "נָתַן",
+      "transliteration": "nātan",
+      "meaning": "dar, colocar",
+      "note": "'Colocou' (wayyittēn): Deus posiciona os luminares como quem instala lâmpadas — cada um no seu posto."
+     },
+     {
+      "code": "H7549",
+      "original": "רָקִיעַ",
+      "transliteration": "rāqîaʿ",
+      "meaning": "firmamento, abóbada",
+      "note": "O firmamento do segundo dia recebe agora os seus moradores, ligando as duas metades da semana."
+     },
+     {
+      "code": "H0215",
+      "original": "אוֹר",
+      "transliteration": "ʾôr",
+      "meaning": "iluminar, dar luz",
+      "note": "A tarefa se repete: iluminar a terra. A luz do céu existe para o bem de quem vive embaixo."
+     }
+    ],
+    "structure": "A frase continua no v. 18: colocação e funções dos luminares são descritas numa só sentença longa."
+   },
+   {
+    "verse": 18,
+    "translation": "para governarem o dia e a noite e separarem a luz das trevas. E Deus viu que era bom.",
+    "keywords": [
+     {
+      "code": "H4910",
+      "original": "מָשַׁל",
+      "transliteration": "māšal",
+      "meaning": "governar, dominar",
+      "note": "Governo dos luminares é serviço dentro de limites: dia para um, noite para outro, sem invasão."
+     },
+     {
+      "code": "H0914",
+      "original": "בָּדַל",
+      "transliteration": "bādal",
+      "meaning": "separar",
+      "note": "Separar luz de trevas, tarefa do v. 4, é agora delegada aos astros — a ordem se sustenta por meios criados."
+     },
+     {
+      "code": "H2896",
+      "original": "טוֹב",
+      "transliteration": "ṭôb",
+      "meaning": "bom",
+      "note": "O 'era bom' aprova o céu povoado de luminares em suas funções."
+     }
+    ],
+    "structure": "Fecha a obra do quarto dia com a avaliação. O paralelo com o primeiro dia (luz) fica completo."
+   },
+   {
+    "verse": 19,
+    "translation": "Houve tarde e houve manhã: quarto dia.",
+    "keywords": [
+     {
+      "code": "H6153",
+      "original": "עֶרֶב",
+      "transliteration": "ʿereb",
+      "meaning": "tarde, entardecer",
+      "note": "Refrão de fechamento do quarto dia."
+     },
+     {
+      "code": "H1242",
+      "original": "בֹּקֶר",
+      "transliteration": "bōqer",
+      "meaning": "manhã",
+      "note": "Com a tarde, completa o ciclo medido agora pelos próprios luminares."
+     },
+     {
+      "code": "H7243",
+      "original": "רְבִיעִי",
+      "transliteration": "rəbîʿî",
+      "meaning": "quarto",
+      "note": "Abre a segunda metade da semana: espaços formados começam a ser povoados."
+     }
+    ],
+    "structure": "Versículo de refrão: encerra o dia dos luminares e mantém o ritmo da semana."
+   },
+   {
+    "verse": 20,
+    "translation": "Deus disse: 'Fervilhem as águas de seres vivos, e voem aves sobre a terra, diante do firmamento dos céus.'",
+    "keywords": [
+     {
+      "code": "H8317",
+      "original": "שָׁרַץ",
+      "transliteration": "šāraṣ",
+      "meaning": "fervilhar, multiplicar-se em enxame",
+      "note": "Verbo de abundância: as águas devem 'fervilhar' de vida — a criação não é escassa, é transbordante."
+     },
+     {
+      "code": "H5315",
+      "original": "נֶפֶשׁ",
+      "transliteration": "nepeš",
+      "meaning": "ser vivo, vida, alma",
+      "note": "'Seres vivos' (nepeš ḥayyâ): a mesma expressão descreverá os animais da terra e, em [[2:7]], o próprio ser humano."
+     },
+     {
+      "code": "H2416",
+      "original": "חַי",
+      "transliteration": "ḥay",
+      "meaning": "vivo",
+      "note": "Marca a novidade do quinto dia: pela primeira vez há vida que se move e se reproduz."
+     },
+     {
+      "code": "H5775",
+      "original": "עוֹף",
+      "transliteration": "ʿôp",
+      "meaning": "ave, ser que voa",
+      "note": "As aves povoam o espaço do firmamento, espelhando o segundo dia como os peixes espelham as águas reunidas."
+     }
+    ],
+    "structure": "Quinto dia povoa águas e céus, os espaços do segundo dia. A vida animal entra em cena com linguagem de abundância."
+   },
+   {
+    "verse": 21,
+    "translation": "Deus criou os grandes monstros marinhos e todos os seres vivos que se movem, dos quais as águas fervilham, segundo a sua espécie, e todas as aves aladas, segundo a sua espécie. E Deus viu que era bom.",
+    "keywords": [
+     {
+      "code": "H1254",
+      "original": "בָּרָא",
+      "transliteration": "bārāʾ",
+      "meaning": "criar",
+      "note": "O verbo bārāʾ reaparece depois do v. 1: a vida animal é um novo ato criador, não simples rearranjo."
+     },
+     {
+      "code": "H8577",
+      "original": "תַּנִּין",
+      "transliteration": "tannîn",
+      "meaning": "monstro marinho, grande criatura do mar",
+      "note": "Nos mitos vizinhos, monstros do mar eram inimigos dos deuses; aqui são criaturas de Deus, feitas e aprovadas como boas."
+     },
+     {
+      "code": "H3671",
+      "original": "כָּנָף",
+      "transliteration": "kānāp",
+      "meaning": "asa",
+      "note": "'Aves aladas' (ʿôp kānāp): o detalhe da asa classifica as aves pelo seu modo de se mover."
+     },
+     {
+      "code": "H4327",
+      "original": "מִין",
+      "transliteration": "mîn",
+      "meaning": "espécie, tipo",
+      "note": "Animais do mar e do céu, cada um 'segundo a sua espécie': diversidade com ordem."
+     }
+    ],
+    "structure": "Cumprimento e avaliação: até os temidos monstros do mar são criatura boa. O capítulo desarma o medo do caos."
+   },
+   {
+    "verse": 22,
+    "translation": "Deus os abençoou, dizendo: 'Frutificai, multiplicai-vos e enchei as águas dos mares; e as aves se multipliquem sobre a terra.'",
+    "keywords": [
+     {
+      "code": "H1288",
+      "original": "בָּרַךְ",
+      "transliteration": "bārak",
+      "meaning": "abençoar",
+      "note": "Primeira bênção do capítulo: Deus não só faz os seres, mas os capacita a florescer e se multiplicar."
+     },
+     {
+      "code": "H6509",
+      "original": "פָּרָה",
+      "transliteration": "pārâ",
+      "meaning": "frutificar, ser fecundo",
+      "note": "'Frutificai' (pərû): a fecundidade é dom e tarefa, ecoando o fruto com semente das plantas."
+     },
+     {
+      "code": "H7235",
+      "original": "רָבָה",
+      "transliteration": "rābâ",
+      "meaning": "multiplicar-se, tornar-se muitos",
+      "note": "Crescer em número faz parte do propósito criado, não é acidente."
+     },
+     {
+      "code": "H4390",
+      "original": "מָלֵא",
+      "transliteration": "mālēʾ",
+      "meaning": "encher",
+      "note": "Encher mares e terra: os espaços formados nos três primeiros dias devem ficar cheios de vida."
+     }
+    ],
+    "structure": "Primeira bênção e primeira fala dirigida a criaturas: a vida recebe missão de encher o mundo. O mesmo padrão voltará com o ser humano no v. 28."
+   },
+   {
+    "verse": 23,
+    "translation": "Houve tarde e houve manhã: quinto dia.",
+    "keywords": [
+     {
+      "code": "H6153",
+      "original": "עֶרֶב",
+      "transliteration": "ʿereb",
+      "meaning": "tarde, entardecer",
+      "note": "Refrão de fechamento do quinto dia."
+     },
+     {
+      "code": "H1242",
+      "original": "בֹּקֶר",
+      "transliteration": "bōqer",
+      "meaning": "manhã",
+      "note": "Completa o ciclo do dia em que águas e céus foram povoados."
+     },
+     {
+      "code": "H2549",
+      "original": "חֲמִישִׁי",
+      "transliteration": "ḥămîšî",
+      "meaning": "quinto",
+      "note": "Fecha a primeira seção do capítulo; resta a terra seca ser povoada no sexto dia."
+     }
+    ],
+    "structure": "Versículo de refrão: encerra a seção dos vv. 1–23 e prepara o clímax do sexto dia."
+   },
+   {
+    "verse": 24,
+    "translation": "Deus disse: 'Produza a terra seres vivos segundo a sua espécie: animais domésticos, répteis e animais selvagens da terra, segundo a sua espécie.' E assim foi.",
+    "keywords": [
+     {
+      "code": "H3318",
+      "original": "יָצָא",
+      "transliteration": "yāṣāʾ",
+      "meaning": "produzir, fazer sair",
+      "note": "'Produza a terra' (tôṣēʾ): como no v. 11, a terra participa da obra sob a palavra de Deus."
+     },
+     {
+      "code": "H5315",
+      "original": "נֶפֶשׁ",
+      "transliteration": "nepeš",
+      "meaning": "ser vivo, vida",
+      "note": "Os animais terrestres também são nepeš ḥayyâ, seres vivos — o ser humano compartilhará essa condição de criatura."
+     },
+     {
+      "code": "H0929",
+      "original": "בְּהֵמָה",
+      "transliteration": "bəhēmâ",
+      "meaning": "animal doméstico, gado",
+      "note": "Representa os animais próximos do ser humano, os de criação e trabalho."
+     },
+     {
+      "code": "H7431",
+      "original": "רֶמֶשׂ",
+      "transliteration": "remeś",
+      "meaning": "animal que rasteja, réptil",
+      "note": "Os pequenos que se movem rente ao chão entram na lista: nenhum tamanho fica fora do cuidado criador."
+     }
+    ],
+    "structure": "Sexto dia espelha o terceiro: a terra seca, que recebeu plantas, recebe agora os animais terrestres — e em seguida o ser humano."
+   },
+   {
+    "verse": 25,
+    "translation": "Deus fez os animais selvagens da terra segundo a sua espécie, os animais domésticos segundo a sua espécie e todos os répteis do solo segundo a sua espécie. E Deus viu que era bom.",
+    "keywords": [
+     {
+      "code": "H6213",
+      "original": "עָשָׂה",
+      "transliteration": "ʿāśâ",
+      "meaning": "fazer",
+      "note": "Deus 'faz' os animais terrestres; a alternância entre criar (bārāʾ) e fazer (ʿāśâ) percorre o capítulo sem oposição rígida."
+     },
+     {
+      "code": "H2416",
+      "original": "חַי",
+      "transliteration": "ḥay",
+      "meaning": "vivo",
+      "note": "'Animais selvagens' é literalmente 'seres vivos da terra' (ḥayyat hāʾāreṣ): vida em liberdade, fora do curral."
+     },
+     {
+      "code": "H0127",
+      "original": "אֲדָמָה",
+      "transliteration": "ʾădāmâ",
+      "meaning": "solo, terra cultivável",
+      "note": "O solo de onde, em [[2:7]], o ser humano será formado; animais e gente partilham a mesma terra."
+     },
+     {
+      "code": "H2896",
+      "original": "טוֹב",
+      "transliteration": "ṭôb",
+      "meaning": "bom",
+      "note": "Avaliação positiva dos animais terrestres, antes da chegada do ser humano."
+     }
+    ],
+    "structure": "Cumprimento e avaliação da primeira obra do sexto dia. O palco terrestre está completo; falta quem o represente e cuide dele."
+   },
+   {
+    "verse": 26,
+    "translation": "Deus disse: 'Façamos o ser humano à nossa imagem, conforme a nossa semelhança; e dominem sobre os peixes do mar, as aves dos céus, os animais domésticos, toda a terra e todos os répteis que rastejam sobre a terra.'",
+    "keywords": [
+     {
+      "code": "H0120",
+      "original": "אָדָם",
+      "transliteration": "ʾādām",
+      "meaning": "ser humano, humanidade",
+      "note": "Aqui ʾādām é a humanidade como um todo, não um indivíduo: macho e fêmea, como o v. 27 esclarece."
+     },
+     {
+      "code": "H6754",
+      "original": "צֶלֶם",
+      "transliteration": "ṣelem",
+      "meaning": "imagem, representação",
+      "note": "Palavra usada para estátuas que representam um rei: o ser humano representa Deus no mundo e age em seu nome."
+     },
+     {
+      "code": "H1823",
+      "original": "דְּמוּת",
+      "transliteration": "dəmût",
+      "meaning": "semelhança",
+      "note": "Reforça e ao mesmo tempo limita a imagem: parecidos com Deus, sem serem Deus."
+     },
+     {
+      "code": "H7287",
+      "original": "רָדָה",
+      "transliteration": "rādā",
+      "meaning": "dominar, governar",
+      "note": "O domínio é função de representante: governar os animais como Deus governa — com ordem e cuidado, não com violência."
+     }
+    ],
+    "structure": "A ordem muda de tom: 'façamos' no plural e deliberação solene marcam o clímax do capítulo. A imagem de Deus é dada a toda a humanidade."
+   },
+   {
+    "verse": 27,
+    "translation": "Deus criou o ser humano à sua imagem; à imagem de Deus o criou; macho e fêmea os criou.",
+    "keywords": [
+     {
+      "code": "H1254",
+      "original": "בָּרָא",
+      "transliteration": "bārāʾ",
+      "meaning": "criar",
+      "note": "Repetido três vezes no versículo: a criação do ser humano é o ato criador por excelência do capítulo."
+     },
+     {
+      "code": "H6754",
+      "original": "צֶלֶם",
+      "transliteration": "ṣelem",
+      "meaning": "imagem, representação",
+      "note": "'À imagem de Deus' é repetido para não deixar dúvida: a dignidade humana vem dessa origem."
+     },
+     {
+      "code": "H2145",
+      "original": "זָכָר",
+      "transliteration": "zākār",
+      "meaning": "macho, masculino",
+      "note": "Termo de sexo, usado também para animais: a humanidade é criada sexuada desde o princípio."
+     },
+     {
+      "code": "H5347",
+      "original": "נְקֵבָה",
+      "transliteration": "nəqēbâ",
+      "meaning": "fêmea, feminino",
+      "note": "Macho e fêmea, juntos, são a humanidade à imagem de Deus — nenhum dos dois sozinho esgota essa imagem."
+     }
+    ],
+    "structure": "Três frases paralelas, quase poesia: criou / à imagem / macho e fêmea. É o versículo mais denso e celebrado do capítulo."
+   },
+   {
+    "verse": 28,
+    "translation": "Deus os abençoou e lhes disse: 'Frutificai, multiplicai-vos, enchei a terra e sujeitai-a; dominai sobre os peixes do mar, as aves dos céus e todos os animais que se movem sobre a terra.'",
+    "keywords": [
+     {
+      "code": "H1288",
+      "original": "בָּרַךְ",
+      "transliteration": "bārak",
+      "meaning": "abençoar",
+      "note": "A bênção dos animais (v. 22) é repetida e ampliada para o ser humano, agora com palavra direta de Deus."
+     },
+     {
+      "code": "H4390",
+      "original": "מָלֵא",
+      "transliteration": "mālēʾ",
+      "meaning": "encher",
+      "note": "Encher a terra: a humanidade é chamada a povoar e cultivar o espaço preparado."
+     },
+     {
+      "code": "H3533",
+      "original": "כָּבַשׁ",
+      "transliteration": "kābaš",
+      "meaning": "sujeitar, subjugar",
+      "note": "Verbo forte, de pôr sob os pés: aplicado à terra, fala de torná-la habitável e produtiva; não autoriza destruí-la."
+     },
+     {
+      "code": "H7287",
+      "original": "רָדָה",
+      "transliteration": "rādā",
+      "meaning": "dominar, governar",
+      "note": "O domínio sobre os animais é mandato de governo responsável, exercido por quem representa Deus."
+     }
+    ],
+    "structure": "Bênção e mandato: fecundidade, povoamento e governo da criação. É a 'constituição' da humanidade no mundo de Deus."
+   },
+   {
+    "verse": 29,
+    "translation": "Deus disse: 'Eis que vos dou todas as plantas que dão semente sobre a face de toda a terra e todas as árvores que têm fruto com semente: serão o vosso alimento.'",
+    "keywords": [
+     {
+      "code": "H2009",
+      "original": "הִנֵּה",
+      "transliteration": "hinnē",
+      "meaning": "eis, vejam",
+      "note": "Partícula que chama a atenção: 'eis que vos dou' — a provisão é apresentada como dádiva solene."
+     },
+     {
+      "code": "H5414",
+      "original": "נָתַן",
+      "transliteration": "nātan",
+      "meaning": "dar",
+      "note": "Deus dá o alimento antes de qualquer trabalho humano: a mesa é posta pelo Criador."
+     },
+     {
+      "code": "H6212",
+      "original": "עֵשֶׂב",
+      "transliteration": "ʿēśeb",
+      "meaning": "planta, erva",
+      "note": "As plantas com semente do terceiro dia encontram agora o seu destino: alimentar a humanidade."
+     },
+     {
+      "code": "H0402",
+      "original": "אָכְלָה",
+      "transliteration": "ʾoklâ",
+      "meaning": "alimento, comida",
+      "note": "'Será para alimento' (ləʾoklâ): no mundo recém-criado, o cardápio humano é vegetal."
+     }
+    ],
+    "structure": "Provisão alimentar: o capítulo liga o terceiro dia (plantas) ao sexto (gente), mostrando um mundo pensado como casa abastecida."
+   },
+   {
+    "verse": 30,
+    "translation": "E a todos os animais da terra, a todas as aves dos céus e a todos os seres que rastejam sobre a terra, nos quais há vida, dou toda planta verde como alimento. E assim foi.",
+    "keywords": [
+     {
+      "code": "H3418",
+      "original": "יֶרֶק",
+      "transliteration": "yereq",
+      "meaning": "verde, planta verde",
+      "note": "'Toda planta verde' para os animais: também eles recebem provisão direta de Deus."
+     },
+     {
+      "code": "H5315",
+      "original": "נֶפֶשׁ",
+      "transliteration": "nepeš",
+      "meaning": "ser vivo, vida",
+      "note": "'Nos quais há vida' (nepeš ḥayyâ): a expressão une animais e humanidade como seres vivos sustentados por Deus."
+     },
+     {
+      "code": "H0402",
+      "original": "אָכְלָה",
+      "transliteration": "ʾoklâ",
+      "meaning": "alimento, comida",
+      "note": "O mesmo 'para alimento' do v. 29: gente e animais comem do que a terra produz, sem que uns devorem os outros."
+     },
+     {
+      "code": "H3651",
+      "original": "כֵּן",
+      "transliteration": "kēn",
+      "meaning": "assim",
+      "note": "'E assim foi' fecha a provisão e prepara a avaliação final do v. 31."
+     }
+    ],
+    "structure": "A provisão se estende a todos os seres vivos: o mundo criado é uma casa em que todos comem. Fecha com o refrão do cumprimento."
+   },
+   {
+    "verse": 31,
+    "translation": "Deus viu tudo o que tinha feito, e eis que era muito bom. Houve tarde e houve manhã: sexto dia.",
+    "keywords": [
+     {
+      "code": "H7200",
+      "original": "רָאָה",
+      "transliteration": "rāʾâ",
+      "meaning": "ver",
+      "note": "O olhar final abrange 'tudo': não mais obra por obra, mas o conjunto inteiro."
+     },
+     {
+      "code": "H3605",
+      "original": "כֹּל",
+      "transliteration": "kōl",
+      "meaning": "tudo, todo",
+      "note": "'Tudo o que tinha feito': nenhuma parte da criação fica fora da avaliação divina."
+     },
+     {
+      "code": "H2896",
+      "original": "טוֹב",
+      "transliteration": "ṭôb",
+      "meaning": "bom",
+      "note": "O 'bom' repetido ao longo do capítulo recebe aqui o seu grau máximo."
+     },
+     {
+      "code": "H3966",
+      "original": "מְאֹד",
+      "transliteration": "məʾōd",
+      "meaning": "muito, grandemente",
+      "note": "'Muito bom' (ṭôb məʾōd): a única vez em que o refrão é intensificado — o todo é melhor que a soma das partes."
+     }
+    ],
+    "structure": "Avaliação final e refrão do sexto dia: o capítulo termina com o mundo completo, ordenado e declarado muito bom, às portas do descanso do sétimo dia ([[2:1]])."
+   }
+  ]
+ },
+ "hermeneutica": {
+  "intro": "O capítulo se divide em duas grandes seções pelos subtítulos do Dalet: os vv. 1–23, da luz aos animais das águas e dos céus, e os vv. 24–31, dos animais da terra ao ser humano. Por trás das duas corre um desenho de semana: nos três primeiros dias Deus forma os espaços (luz, céus, terra seca com plantas) e nos três seguintes os povoa (luminares, aves e peixes, animais terrestres e gente). Entender esse desenho ajuda a ler cada versículo dentro do todo.",
+  "sections": [
+   {
+    "title": "A criação do céu e da terra e de tudo o que neles se contém",
+    "range": "vv. 1–23",
+    "from": 1,
+    "to": 23,
+    "sounds": "Soa como um hino ordenado, quase uma liturgia: frases curtas, repetições exatas e refrões que voltam como estribilho. Não há batalha nem suspense — a voz de Deus ordena e o mundo responde na hora. O tom é solene e sereno, feito para ser lido em voz alta e memorizado.",
+    "happening": "Deus cria os céus e a terra e vai pondo ordem no que estava sem forma: separa luz de trevas, águas de águas, mar de terra seca, e nomeia cada espaço. Depois povoa céus e águas com luminares, aves e seres do mar, abençoando a vida para que se multiplique e encha o mundo. Cada obra é examinada e declarada boa.",
+    "connections": "A abertura 'no princípio, Deus criou' ecoa em [[joa 1:1|João 1:1]], onde a Palavra estava com Deus no princípio, e a criação pela palavra é celebrada em [[sal 33:6|Salmo 33:6]]. O Deus que não se cansa nem dorme é o Criador de [[isa 40:28|Isaías 40:28]], e os céus como obra das suas mãos aparecem em [[sal 8:3|Salmo 8:3]]. A semana de seis dias fundamenta o descanso em [[exo 20:11|Êxodo 20:11]].",
+    "context": "Os povos vizinhos de Israel contavam a origem do mundo como luta entre deuses, com o mar e os monstros como inimigos vencidos. Gênesis 1 responde sem citar esses mitos: um só Deus, sem rival, cria falando; sol e lua nem são nomeados, para não serem adorados; monstros do mar são simples criaturas. A imagem do firmamento e das águas acima reflete a visão de mundo da época, usada como cenário da mensagem.",
+    "limits": "O texto não explica o mecanismo físico da criação nem responde perguntas de ciência moderna; seu interesse é quem criou e com que propósito. A duração dos 'dias' é debatida há séculos: há quem leia dias comuns de 24 horas, quem leia períodos longos e quem leia um esquema literário de semana — o capítulo, por si, não encerra esse debate. Também não se deve transformar cada detalhe do cenário antigo (firmamento, águas acima) em afirmação científica."
+   },
+   {
+    "title": "A criação dos seres viventes",
+    "range": "vv. 24–31",
+    "from": 24,
+    "to": 31,
+    "sounds": "O ritmo continua, mas o tom sobe no v. 26: a ordem vira deliberação ('façamos') e o v. 27 soa como poesia em três linhas paralelas. É o clímax do hino, e o capítulo termina com a nota mais alta: 'muito bom'.",
+    "happening": "A terra produz os animais terrestres e, em seguida, Deus cria o ser humano à sua imagem, macho e fêmea. A humanidade recebe bênção e mandato: frutificar, encher a terra e governar os animais. Deus provê alimento vegetal para gente e animais, examina tudo e declara o conjunto muito bom.",
+    "connections": "A imagem de Deus reaparece como fundamento da dignidade humana em [[9:6]] e é retomada por Jesus ao falar de macho e fêmea em [[mat 19:4|Mateus 19:4]]. O ser humano formado do solo e feito ser vivo está em [[2:7]], que detalha o que aqui é anunciado. O 'muito bom' contrasta com a terra amaldiçoada depois da queda, em [[3:17]].",
+    "context": "No mundo antigo, só o rei era chamado 'imagem' do deus e o representava diante do povo. Gênesis 1 democratiza essa honra: todo ser humano, macho e fêmea, carrega a imagem e recebe o governo da criação. Num tempo em que a fecundidade era atribuída a deuses da fertilidade, a bênção de frutificar vem diretamente do Criador.",
+    "limits": "O texto não define em que consiste exatamente a imagem de Deus — razão, relação, função de representar, ou tudo isso junto; as leituras variam e o capítulo não fecha a questão. O 'façamos' plural também é debatido (conselho celestial, plural de majestade, leitura cristã posterior como Trindade). E o domínio sobre a criação não é licença para destruí-la: o mandato é de governo de representante, dentro de um mundo declarado bom."
+   }
+  ]
+ },
+ "exegese": {
+  "central": [
+   "Gênesis 1 apresenta um só Deus que cria tudo pela palavra, sem luta, sem matéria-prima mencionada e sem rivais. O mundo não nasce do caos vencido, mas da ordem falada: Deus separa, nomeia, avalia e abençoa, transformando o vazio sem forma numa casa arrumada e cheia de vida. Cada elemento tem lugar e função — luz e trevas, céus e mares, plantas com semente, luminares que servem à terra — e tudo é declarado bom, porque cumpre o propósito para o qual foi feito.",
+   "O desenho da semana organiza a mensagem: três dias formando espaços, três dias povoando-os, em pares que se correspondem (luz/luminares, céus e águas/aves e peixes, terra seca com plantas/animais terrestres e gente). No clímax, o ser humano é criado à imagem de Deus, macho e fêmea, e recebe bênção e mandato de encher a terra e governar os animais como representante do Criador. A provisão de alimento para todos os seres vivos e o veredito final, 'muito bom', fecham o capítulo com um mundo em paz, pronto para o descanso do sétimo dia."
+  ],
+  "application": [
+   "Comece pelo Criador, não pelo caos: antes de qualquer problema, o capítulo põe Deus falando e ordenando — a fé lê a vida a partir dessa primeira palavra.",
+   "Receba o mundo como casa arrumada e boa: separar, nomear e cuidar dos espaços (casa, trabalho, natureza) imita o gesto criador de pôr ordem para a vida florescer.",
+   "Trate cada pessoa como imagem de Deus: macho e fêmea, sem exceção, carregam dignidade que não depende de função, força ou utilidade.",
+   "Exerça o domínio como serviço: governar animais, terra e recursos é representar Deus, não explorar — quem destrói a casa desonra o dono dela.",
+   "Confie na provisão e no ritmo: Deus põe a mesa antes do trabalho e marca o tempo com tarde e manhã; viver no ritmo dele inclui descansar."
+  ]
+ },
+ "glossario": {
+  "intro": "Os termos abaixo são as palavras que sustentam Gênesis 1: os verbos de criar, separar e abençoar, os nomes do cenário e a palavra que define o ser humano. Toque num termo para ver onde ele aparece no capítulo e em toda a Bíblia.",
+  "terms": [
+   {
+    "code": "H1254",
+    "original": "בָּרָא",
+    "transliteration": "bārāʾ",
+    "meaning": "criar",
+    "explanation": "Verbo reservado a Deus no Antigo Testamento. No capítulo marca os grandes começos: os céus e a terra, a vida animal e o ser humano."
+   },
+   {
+    "code": "H0430",
+    "original": "אֱלֹהִים",
+    "transliteration": "ʾĕlōhîm",
+    "meaning": "Deus",
+    "explanation": "O sujeito de quase todos os verbos do capítulo: é Deus quem diz, faz, separa, nomeia, vê e abençoa, sempre com verbo no singular."
+   },
+   {
+    "code": "H7307",
+    "original": "רוּחַ",
+    "transliteration": "rûaḥ",
+    "meaning": "espírito, vento, sopro",
+    "explanation": "O Espírito de Deus paira sobre as águas antes da primeira ordem: presença ativa sobre o que ainda está sem forma."
+   },
+   {
+    "code": "H8414",
+    "original": "תֹּהוּ",
+    "transliteration": "tōhû",
+    "meaning": "vazio, sem forma",
+    "explanation": "Com bōhû, descreve a terra ainda sem ordem nem função — o ponto de partida que a palavra de Deus vai organizar."
+   },
+   {
+    "code": "H7549",
+    "original": "רָקִיעַ",
+    "transliteration": "rāqîaʿ",
+    "meaning": "firmamento, abóbada",
+    "explanation": "A expansão que separa as águas de cima das de baixo e recebe os luminares: cenário do mundo antigo para a ordem criada."
+   },
+   {
+    "code": "H0914",
+    "original": "בָּדַל",
+    "transliteration": "bādal",
+    "meaning": "separar, distinguir",
+    "explanation": "Criar, neste capítulo, é também separar e dar limites: luz de trevas, águas de águas, dia de noite."
+   },
+   {
+    "code": "H2896",
+    "original": "טוֹב",
+    "transliteration": "ṭôb",
+    "meaning": "bom",
+    "explanation": "O veredito repetido de Deus sobre cada obra: bom é o que cumpre bem o seu propósito. No fim, o conjunto é 'muito bom'."
+   },
+   {
+    "code": "H4327",
+    "original": "מִין",
+    "transliteration": "mîn",
+    "meaning": "espécie, tipo",
+    "explanation": "'Segundo a sua espécie' percorre plantas e animais: diversidade ordenada, cada ser conforme o seu tipo, com semente para continuar."
+   },
+   {
+    "code": "H6754",
+    "original": "צֶלֶם",
+    "transliteration": "ṣelem",
+    "meaning": "imagem, representação",
+    "explanation": "O ser humano representa Deus no mundo, como a estátua representava o rei: dignidade e função dadas a macho e fêmea."
+   },
+   {
+    "code": "H1288",
+    "original": "בָּרַךְ",
+    "transliteration": "bārak",
+    "meaning": "abençoar",
+    "explanation": "Deus abençoa animais e gente com fecundidade: a vida criada recebe capacidade e missão de encher o mundo."
+   },
+   {
+    "code": "H3117",
+    "original": "יוֹם",
+    "transliteration": "yôm",
+    "meaning": "dia",
+    "explanation": "Nomeia tanto o período de luz quanto o ciclo de tarde e manhã que fecha cada etapa da semana da criação."
+   }
+  ]
+ }
+}
