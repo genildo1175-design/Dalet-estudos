@@ -33,6 +33,18 @@ export interface ReaderDisplayPrefs {
   headerCollapsed: boolean;
   /** Menu lateral web recolhido: faixa estreita só com símbolo e ícones. */
   webSidebarCollapsed: boolean;
+  /**
+   * Botão do original (א/α): ligado, cada versículo ganha embaixo a
+   * faixa interlinear (original na ordem original, transliteração e
+   * significado em português). Desligado por padrão — o Leitor abre
+   * limpo; a escolha fica lembrada neste aparelho.
+   */
+  interlinear: boolean;
+  /** "Escolher o que aparece" na faixa interlinear. */
+  interlinearTransliteration: boolean;
+  interlinearMeaning: boolean;
+  interlinearMorphology: boolean;
+  interlinearStrong: boolean;
 }
 
 export const READER_DISPLAY_PREFS_KEY = 'dalet_reader_display_prefs_v1';
@@ -45,6 +57,11 @@ export const DEFAULT_READER_DISPLAY_PREFS: ReaderDisplayPrefs = {
   verseMarkers: true,
   headerCollapsed: false,
   webSidebarCollapsed: false,
+  interlinear: false,
+  interlinearTransliteration: true,
+  interlinearMeaning: true,
+  interlinearMorphology: false,
+  interlinearStrong: true,
 };
 
 /**
@@ -126,6 +143,11 @@ function sanitizePrefs(raw: unknown): ReaderDisplayPrefs {
     verseMarkers: value.verseMarkers !== false,
     headerCollapsed: value.headerCollapsed === true,
     webSidebarCollapsed: value.webSidebarCollapsed === true,
+    interlinear: value.interlinear === true,
+    interlinearTransliteration: value.interlinearTransliteration !== false,
+    interlinearMeaning: value.interlinearMeaning !== false,
+    interlinearMorphology: value.interlinearMorphology === true,
+    interlinearStrong: value.interlinearStrong !== false,
   };
 }
 

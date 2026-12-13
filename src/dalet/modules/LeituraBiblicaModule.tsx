@@ -1,4 +1,5 @@
 import {
+  useCallback,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -46,6 +47,11 @@ import {
   type VerseStrongOccurrence,
 } from '../services/wordStudyService';
 import { parseBibleReference } from '../services/advancedSearchService';
+import {
+  fetchReaderInterlinearChapter,
+  type ReaderInterlinearChapter,
+} from '../services/readerInterlinearService';
+import { interlinearShowFromPrefs } from '../components/reader/ReaderInterlinearStrip';
 import {
   BIBLICAL_BOOKS,
   type BiblicalBook,
@@ -105,6 +111,10 @@ import type { DaletModuleId, DaletModuleProps } from '../types/navigation';
  * ("Gênesis 1:1 (ARC) — DALET ESTUDOS"), sem o texto do versículo, e nunca
  * abria o compartilhamento nativo do celular — parecia não funcionar.
  */
+/** Mapas vazios estáveis enquanto a faixa interlinear carrega. */
+const EMPTY_TOKENS_BY_VERSE = new Map();
+const EMPTY_MEANING_BY_CODE = new Map<string, string>();
+
 export function buildVerseShareText(reference: string, verseText: string): string {
   const text = verseText.trim();
   return text ? `"${text}"\n${reference}` : reference;
@@ -403,6 +413,41 @@ export default function LeituraBiblicaModule({
     currentChapter,
     selectedEditionId,
   ]);
+
+  // Botão do original (א/α): faixa interlinear embaixo de cada
+  // versículo. Capítulo inteiro numa carga só, com cache por
+  // capítulo (readerInterlinearService); desligado, nada é buscado
+  // e o texto fica limpo. A escolha fica salva no aparelho.
+  const [interlinearChapter, setInterlinearChapter] = useState<{
+    key: string;
+    data: ReaderInterlinearChapter;
+  } | null>(null);
+  const [interlinearRetryToken, setInterlinearRetryToken] =
+    useState<number>(0);
+  const interlinearKey = `${currentBook.id}:${currentChapter}`;
+  useEffect(() => {
+    if (!displayPrefs.interlinear) return;
+    let active = true;
+    fetchReaderInterlinearChapter(currentBook.id, currentChapter).then(
+      (data) => {
+        if (!active) return;
+        setInterlinearChapter({ key: interlinearKey, data });
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [
+    displayPrefs.interlinear,
+    currentBook.id,
+    currentChapter,
+    interlinearKey,
+    interlinearRetryToken,
+  ]);
+  const interlinearData =
+    interlinearChapter?.key === interlinearKey
+      ? interlinearChapter.data
+      : null;
 
   // Busca do menu lateral web: com o menu recolhido, expande
   // primeiro e foca o campo em seguida.
@@ -1136,13 +1181,14 @@ export default function LeituraBiblicaModule({
    * conteúdo do versículo — o sheet usa ele para sugerir o Strong
    * correspondente por posição (ver mapClickedWordToStrong).
    */
-  const openWordStudy = (
-    rawWord: string,
-    verseNumber: number,
-    verseText: string,
-    initialStrongCode?: string,
-    wordContentIndex?: number | null,
-  ) => {
+  const openWordStudy = useCallback(
+    (
+      rawWord: string,
+      verseNumber: number,
+      verseText: string,
+      initialStrongCode?: string,
+      wordContentIndex?: number | null,
+    ) => {
     const selection = window.getSelection();
     if (selection && !selection.isCollapsed) return;
     // Palavra clicada abre o original dela — não as propriedades do
@@ -1157,10 +1203,12 @@ export default function LeituraBiblicaModule({
       verse: verseNumber,
       verseText,
       translationLabel: currentEdition.shortLabel,
-      initialStrongCode: initialStrongCode ?? null,
-      wordContentIndex: wordContentIndex ?? null,
-    });
-  };
+        initialStrongCode: initialStrongCode ?? null,
+        wordContentIndex: wordContentIndex ?? null,
+      });
+    },
+    [currentBook.id, currentBook.name, currentChapter, currentEdition.shortLabel],
+  );
 
   const handleSelectVerse = (verseNumber: number) => {
     const capturedTerm = extractVerseSelectedTerm(verseNumber);
@@ -1822,6 +1870,10 @@ export default function LeituraBiblicaModule({
         onCollapseHeader={toggleReaderHeaderCollapsed}
         onFocusWebSearch={focusWebSearch}
         toolsMenuHasExtra={livingVerseAvailable || verseScopeAvailable}
+        interlinearOn={displayPrefs.interlinear}
+        onToggleInterlinear={() =>
+          updateDisplayPrefs({ interlinear: !displayPrefs.interlinear })
+        }
         openBookSelector={openBookSelector}
         openPanelTab={openPanelTab}
         selectedEditionId={selectedEditionId}
@@ -2007,6 +2059,26 @@ export default function LeituraBiblicaModule({
         showInlineMarkers={displayPrefs.verseMarkers}
         extraContentVerses={extraContentVerses}
         fontFamily={displayPrefs.fontFamily}
+        interlinearEnabled={displayPrefs.interlinear}
+        interlinearStatus={
+          !displayPrefs.interlinear
+            ? 'idle'
+            : interlinearData
+              ? interlinearData.status
+              : 'loading'
+        }
+        interlinearTokensByVerse={
+          interlinearData?.tokensByVerse ?? EMPTY_TOKENS_BY_VERSE
+        }
+        interlinearMeaningByCode={
+          interlinearData?.meaningByCode ?? EMPTY_MEANING_BY_CODE
+        }
+        interlinearNotice={interlinearData?.notice ?? ''}
+        interlinearShow={interlinearShowFromPrefs(displayPrefs)}
+        onChangeInterlinearShow={updateDisplayPrefs}
+        onRetryInterlinear={() =>
+          setInterlinearRetryToken((n) => n + 1)
+        }
         studyMode={studyMode && !displayPrefs.cleanReading}
         verseDensityClasses={verseDensityClasses}
         verses={verses}

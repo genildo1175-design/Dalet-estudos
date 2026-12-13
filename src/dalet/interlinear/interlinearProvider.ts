@@ -262,30 +262,41 @@ export function createInterlinearProvider(): InterlinearProvider {
         };
       }
       try {
-        const params = new URLSearchParams({
-          select: INTERLINEAR_COLUMNS,
-          book_id: `eq.${bookId}`,
-          chapter: `eq.${chapter}`,
-          order: 'verse.asc,token_order.asc',
-          limit: '3000',
-        });
-        const res = await fetch(
-          `${config.url}/rest/v1/interlinear_words?${params.toString()}`,
-          {
-            headers: {
-              apikey: config.anonKey,
-              Authorization: `Bearer ${config.anonKey}`,
+        // Capítulo inteiro numa carga só, paginando de 1.000 em 1.000:
+        // o PostgREST corta cada resposta nesse teto, e capítulos
+        // longos (Salmo 119 passa de 1.000 tokens) truncariam em
+        // silêncio com um limit maior.
+        const PAGE_SIZE = 1000;
+        const rows: InterlinearRow[] = [];
+        for (let offset = 0; ; offset += PAGE_SIZE) {
+          const params = new URLSearchParams({
+            select: INTERLINEAR_COLUMNS,
+            book_id: `eq.${bookId}`,
+            chapter: `eq.${chapter}`,
+            order: 'verse.asc,token_order.asc',
+            limit: String(PAGE_SIZE),
+            offset: String(offset),
+          });
+          const res = await fetch(
+            `${config.url}/rest/v1/interlinear_words?${params.toString()}`,
+            {
+              headers: {
+                apikey: config.anonKey,
+                Authorization: `Bearer ${config.anonKey}`,
+              },
             },
-          },
-        );
-        if (!res.ok) {
-          return {
-            status: 'error',
-            tokensByVerse: new Map(),
-            notice: `A base interlinear não respondeu (HTTP ${res.status}).`,
-          };
+          );
+          if (!res.ok) {
+            return {
+              status: 'error',
+              tokensByVerse: new Map(),
+              notice: `A base interlinear não respondeu (HTTP ${res.status}).`,
+            };
+          }
+          const page = (await res.json()) as InterlinearRow[];
+          rows.push(...page);
+          if (page.length < PAGE_SIZE) break;
         }
-        const rows = (await res.json()) as InterlinearRow[];
         const tokensByVerse = new Map<number, InterlinearWordToken[]>();
         for (const row of rows) {
           const list = tokensByVerse.get(row.verse) ?? [];
