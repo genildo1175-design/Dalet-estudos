@@ -1,0 +1,654 @@
+/**
+ * Rotas de IA do Dalet (Fase 7) — núcleo compartilhado entre as
+ * Vercel Functions (produção) e o Express local (desenvolvimento).
+ *
+ * Desenho combinado com Genildo:
+ * - a IA só responde o que é perguntado (sem notificação, feed,
+ *   rolagem infinita nem propaganda);
+ * - fundamentação primeiro nas bases reais (grounding.ts);
+ * - chave só no servidor; sem chave ou com o limite gratuito
+ *   acabado, erro limpo e o resto do app continua;
+ * - trava contra uso abusivo: limite por IP/minuto e por dia
+ *   (em memória por instância — em serverless cada instância tem
+ *   o seu contador; o teto real é o limite do provedor, tratado
+ *   com parada honesta).
+ */
+import {
+  AiProviderError,
+  createAiProvider,
+  Type,
+} from './aiProvider.ts';
+import { buildGroundedContext } from './grounding.ts';
+
+export interface ApiRequestLike {
+  method: string;
+  /** Cabeçalhos com nomes em minúsculas. */
+  headers: Record<string, string | undefined>;
+  body: unknown;
+  ip: string;
+}
+
+export interface ApiResponseLike {
+  status: number;
+  body: Record<string, unknown>;
+  headers: Record<string, string>;
+}
+
+function json(
+  status: number,
+  body: Record<string, unknown>,
+  headers: Record<string, string> = {},
+): ApiResponseLike {
+  return { status, body, headers };
+}
+
+// ----------------------------------------------------------------
+// Trava contra uso abusivo (por IP, em memória por instância)
+// ----------------------------------------------------------------
+
+const MINUTE_MS = 60_000;
+const DAY_MS = 24 * 60 * MINUTE_MS;
+const MAX_BUCKETS = 5_000;
+
+function envInt(name: string, fallback: number): number {
+  const value = Number(process.env[name]);
+  return Number.isInteger(value) && value > 0 ? value : fallback;
+}
+
+interface Bucket {
+  minuteCount: number;
+  minuteResetAt: number;
+  dayCount: number;
+  dayResetAt: number;
+}
+
+const buckets = new Map<string, Bucket>();
+
+function checkRateLimit(ip: string): ApiResponseLike | null {
+  const perMinute = envInt('AI_RATE_LIMIT_PER_MINUTE', 8);
+  const perDay = envInt('AI_RATE_LIMIT_PER_DAY', 80);
+  const now = Date.now();
+
+  let bucket = buckets.get(ip);
+  if (!bucket) {
+    if (buckets.size >= MAX_BUCKETS) {
+      for (const [key, value] of buckets) {
+        if (value.dayResetAt <= now) buckets.delete(key);
+      }
+      if (buckets.size >= MAX_BUCKETS) {
+        const oldest = buckets.keys().next().value;
+        if (oldest) buckets.delete(oldest);
+      }
+    }
+    bucket = {
+      minuteCount: 0,
+      minuteResetAt: now + MINUTE_MS,
+      dayCount: 0,
+      dayResetAt: now + DAY_MS,
+    };
+  }
+  if (bucket.minuteResetAt <= now) {
+    bucket.minuteCount = 0;
+    bucket.minuteResetAt = now + MINUTE_MS;
+  }
+  if (bucket.dayResetAt <= now) {
+    bucket.dayCount = 0;
+    bucket.dayResetAt = now + DAY_MS;
+  }
+
+  const limited = (resetAt: number, message: string): ApiResponseLike => {
+    const retryAfter = Math.max(1, Math.ceil((resetAt - now) / 1000));
+    return json(
+      429,
+      { error: message, code: 'rate_limited' },
+      { 'Retry-After': String(retryAfter) },
+    );
+  };
+
+  if (bucket.minuteCount >= perMinute) {
+    buckets.set(ip, bucket);
+    return limited(
+      bucket.minuteResetAt,
+      'Muitas perguntas em pouco tempo. Aguarde um instante e tente de novo — o estudo continua no texto.',
+    );
+  }
+  if (bucket.dayCount >= perDay) {
+    buckets.set(ip, bucket);
+    return limited(
+      bucket.dayResetAt,
+      'O limite diário de perguntas à IA deste aparelho foi atingido. Amanhã ela volta; o restante do Dalet continua funcionando.',
+    );
+  }
+
+  bucket.minuteCount += 1;
+  bucket.dayCount += 1;
+  buckets.delete(ip);
+  buckets.set(ip, bucket);
+  return null;
+}
+
+// ----------------------------------------------------------------
+// Origem: só o próprio app chama a IA (sem CORS aberto)
+// ----------------------------------------------------------------
+
+function checkOrigin(req: ApiRequestLike): ApiResponseLike | null {
+  const origin = req.headers.origin;
+  if (!origin) return null;
+  let parsed: URL;
+  try {
+    parsed = new URL(origin);
+  } catch {
+    return json(403, { error: 'Origem não autorizada para acessar esta API.' });
+  }
+  const hostname = parsed.hostname.toLowerCase();
+  if (hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '::1') {
+    return null;
+  }
+  const host = (req.headers['x-forwarded-host'] || req.headers.host || '')
+    .split(',')[0]
+    .trim()
+    .toLowerCase();
+  if (host && parsed.host.toLowerCase() === host) return null;
+  return json(403, { error: 'Origem não autorizada para acessar esta API.' });
+}
+
+// ----------------------------------------------------------------
+// Validação dos corpos (mesmos contratos das telas atuais)
+// ----------------------------------------------------------------
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+type FieldResult =
+  | { ok: true; data: string }
+  | { ok: false; response: ApiResponseLike };
+
+function readField(
+  body: Record<string, unknown>,
+  field: string,
+  maxLength: number,
+  required = false,
+): FieldResult {
+  const raw = body[field];
+  if (raw === undefined) {
+    if (required) {
+      return {
+        ok: false,
+        response: json(400, { error: `O campo "${field}" é obrigatório.` }),
+      };
+    }
+    return { ok: true, data: '' };
+  }
+  if (typeof raw !== 'string') {
+    return {
+      ok: false,
+      response: json(400, {
+        error: `Tipo inválido para o campo "${field}": esperado texto.`,
+      }),
+    };
+  }
+  if (raw.length > maxLength) {
+    return {
+      ok: false,
+      response: json(413, {
+        error: `O campo "${field}" excede o tamanho máximo permitido (${maxLength} caracteres).`,
+      }),
+    };
+  }
+  const trimmed = raw.trim();
+  if (required && !trimmed) {
+    return {
+      ok: false,
+      response: json(400, { error: `O campo "${field}" não pode estar vazio.` }),
+    };
+  }
+  return { ok: true, data: trimmed };
+}
+
+function readFields(
+  body: unknown,
+  spec: { field: string; maxLength: number; required?: boolean }[],
+): { ok: true; data: Record<string, string> } | { ok: false; response: ApiResponseLike } {
+  if (!isPlainObject(body)) {
+    return {
+      ok: false,
+      response: json(400, {
+        error: 'Corpo da requisição inválido: esperado um objeto JSON.',
+      }),
+    };
+  }
+  if (Object.keys(body).length > 16) {
+    return {
+      ok: false,
+      response: json(400, {
+        error: 'Quantidade excessiva de campos na requisição.',
+      }),
+    };
+  }
+  const data: Record<string, string> = {};
+  for (const item of spec) {
+    const result = readField(body, item.field, item.maxLength, item.required);
+    if (!result.ok) return result;
+    data[item.field] = result.data;
+  }
+  return { ok: true, data };
+}
+
+// ----------------------------------------------------------------
+// Instrução comum: honestidade e limites do desenho
+// ----------------------------------------------------------------
+
+const COMMON_RULES =
+  'REGRAS INVIOLÁVEIS: ' +
+  '1) Responda em português brasileiro, de forma direta e comedida, só ao que foi perguntado — sem convidar para conversa infinita, sem propaganda, sem vender nada. ' +
+  '2) Fundamente-se PRIMEIRO nas BASES DO DALET fornecidas no prompt (texto ARC/CVC, interlinear, Strong, referências cruzadas, comentários clássicos). Cite as referências bíblicas para a pessoa conferir no Leitor. ' +
+  '3) Nunca invente versículos, códigos Strong, citações de autores ou dados históricos. Código Strong só se estiver nas bases fornecidas ou tiver sido informado pela pessoa. ' +
+  '4) Se as bases não alcançarem a pergunta, declare isso com honestidade e não preencha a lacuna com invenção. ' +
+  '5) Separe fato documentado, hipótese e interpretação; nenhuma leitura teológica é apresentada como verdade absoluta nem com autoridade doutrinária. ' +
+  '6) Definições Strong em português e resumos de comentários clássicos são tradução/resumo por IA não revisados — quando usá-los, não os apresente como texto original dos autores. ' +
+  '7) Responda estritamente no JSON especificado.';
+
+async function runAi(
+  systemInstruction: string,
+  prompt: string,
+  responseSchema: Record<string, unknown>,
+): Promise<
+  | { ok: true; model: string; data: Record<string, unknown> }
+  | { ok: false; response: ApiResponseLike }
+> {
+  const provider = createAiProvider();
+  if (!provider) {
+    return {
+      ok: false,
+      response: json(503, {
+        error:
+          'A IA ainda não está ligada neste ambiente. O restante do Dalet continua funcionando normalmente.',
+        code: 'ai_not_configured',
+      }),
+    };
+  }
+  try {
+    const data = await provider.generateStructured({
+      systemInstruction,
+      prompt,
+      responseSchema,
+    });
+    return { ok: true, model: provider.model, data };
+  } catch (err) {
+    if (err instanceof AiProviderError) {
+      const status = err.code === 'quota_exceeded' ? 429 : 502;
+      return {
+        ok: false,
+        response: json(
+          status,
+          { error: err.message, code: err.code },
+          err.retryAfterSeconds
+            ? { 'Retry-After': String(err.retryAfterSeconds) }
+            : {},
+        ),
+      };
+    }
+    return {
+      ok: false,
+      response: json(502, {
+        error: 'Falha temporária ao processar a solicitação à IA.',
+        code: 'provider_error',
+      }),
+    };
+  }
+}
+
+// ----------------------------------------------------------------
+// Assistente de Investigação (/api/assistant/investigate)
+// ----------------------------------------------------------------
+
+const ASSISTANT_SCHEMA: Record<string, unknown> = {
+  type: Type.OBJECT,
+  properties: {
+    summaryTitle: { type: Type.STRING, description: 'Título objetivo da investigação.' },
+    directSynthesis: {
+      type: Type.STRING,
+      description: 'Síntese clara e comedida, fundamentada nas bases fornecidas, indicando limites.',
+    },
+    hasSufficientData: {
+      type: Type.BOOLEAN,
+      description: 'true se as bases fornecidas sustentam a resposta; false se faltar base.',
+    },
+    insufficientDataNotice: {
+      type: Type.STRING,
+      description: 'Onde faltam dados verificáveis (vazio apenas se completo).',
+    },
+    nonAuthoritativeNotice: {
+      type: Type.STRING,
+      description: 'Lembrete de que a resposta gerada por IA não tem autoridade doutrinária e não substitui o texto bíblico.',
+    },
+    biblicalReferences: {
+      type: Type.ARRAY,
+      items: {
+        type: Type.OBJECT,
+        properties: {
+          bookName: { type: Type.STRING, description: 'Nome do livro em português.' },
+          chapter: { type: Type.INTEGER },
+          verse: { type: Type.INTEGER },
+          relevanceNote: { type: Type.STRING, description: 'Por que esta passagem é relevante.' },
+        },
+        required: ['bookName', 'chapter', 'verse', 'relevanceNote'],
+      },
+    },
+    consultedSources: {
+      type: Type.ARRAY,
+      items: {
+        type: Type.OBJECT,
+        properties: {
+          sourceName: { type: Type.STRING },
+          scopeOrEntry: { type: Type.STRING },
+          status: {
+            type: Type.STRING,
+            description: 'verificada_no_contexto, referencia_canonica ou dados_insuficientes.',
+          },
+        },
+        required: ['sourceName', 'scopeOrEntry', 'status'],
+      },
+    },
+    textualAndHistoricalFacts: { type: Type.ARRAY, items: { type: Type.STRING } },
+    hypotheses: { type: Type.ARRAY, items: { type: Type.STRING } },
+    interpretations: { type: Type.ARRAY, items: { type: Type.STRING } },
+    studyOutline: {
+      type: Type.ARRAY,
+      items: {
+        type: Type.OBJECT,
+        properties: {
+          sectionTitle: { type: Type.STRING },
+          keyPoints: { type: Type.ARRAY, items: { type: Type.STRING } },
+          supportingRefs: { type: Type.STRING },
+        },
+        required: ['sectionTitle', 'keyPoints', 'supportingRefs'],
+      },
+    },
+    investigationQuestions: { type: Type.ARRAY, items: { type: Type.STRING } },
+  },
+  required: [
+    'summaryTitle', 'directSynthesis', 'hasSufficientData',
+    'insufficientDataNotice', 'nonAuthoritativeNotice',
+    'biblicalReferences', 'consultedSources',
+    'textualAndHistoricalFacts', 'hypotheses', 'interpretations',
+    'studyOutline', 'investigationQuestions',
+  ],
+};
+
+async function handleAssistant(body: unknown): Promise<ApiResponseLike> {
+  const validation = readFields(body, [
+    { field: 'mode', maxLength: 60 },
+    { field: 'modeLabel', maxLength: 120 },
+    { field: 'query', maxLength: 1200 },
+    { field: 'reference', maxLength: 120 },
+    { field: 'strongCode', maxLength: 24 },
+    { field: 'verifiedContext', maxLength: 6000 },
+    { field: 'researcherNotes', maxLength: 1500 },
+  ]);
+  if (!validation.ok) return validation.response;
+  const data = validation.data;
+  if (!data.query && !data.reference && !data.strongCode) {
+    return json(400, {
+      error:
+        'Informe uma pergunta, referência bíblica ou código Strong para iniciar a investigação.',
+    });
+  }
+
+  // Fundamentação no servidor, nas bases reais — o contexto que a
+  // tela manda entra como complemento, nunca como única fonte.
+  const grounded = await buildGroundedContext({
+    query: data.query,
+    reference: data.reference,
+    strongCode: data.strongCode,
+  });
+
+  const prompt = [
+    `Eixo de investigação: ${data.modeLabel || data.mode || 'passagens'}`,
+    data.reference ? `Referência em foco: ${data.reference}` : '',
+    data.strongCode ? `Código Strong consultado: ${data.strongCode}` : '',
+    data.query ? `Pergunta:\n${data.query}` : '',
+    `BASES DO DALET CONSULTADAS NO SERVIDOR:\n${grounded.text}`,
+    data.verifiedContext
+      ? `Contexto complementar enviado pela tela (tratar com cautela; as bases acima mandam):\n${data.verifiedContext}`
+      : '',
+    data.researcherNotes ? `Notas da pessoa:\n${data.researcherNotes}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+
+  const result = await runAi(
+    'Você é a IA de estudo do DALET ESTUDOS. ' + COMMON_RULES,
+    prompt,
+    ASSISTANT_SCHEMA,
+  );
+  if (!result.ok) return result.response;
+
+  // Fontes exibidas são as que o servidor realmente consultou —
+  // não as que o modelo alega ter consultado.
+  return json(200, {
+    model: result.model,
+    provenance: 'ai_assisted',
+    seal: 'Resposta gerada por IA a partir das bases do Dalet · não revisada',
+    ...result.data,
+    consultedSources: grounded.sources,
+    hasSufficientData:
+      grounded.hasGrounding && Boolean(result.data.hasSufficientData),
+  });
+}
+
+// ----------------------------------------------------------------
+// Exegese (/api/exegesis/gemini-assist — rota interna, nome mantido)
+// ----------------------------------------------------------------
+
+const EXEGESIS_SCHEMA: Record<string, unknown> = {
+  type: Type.OBJECT,
+  properties: {
+    documentedBoundaryNote: { type: Type.STRING },
+    guidingQuestions: {
+      type: Type.ARRAY,
+      items: {
+        type: Type.OBJECT,
+        properties: {
+          category: { type: Type.STRING },
+          question: { type: Type.STRING },
+          methodologicalPurpose: { type: Type.STRING },
+        },
+        required: ['category', 'question', 'methodologicalPurpose'],
+      },
+    },
+    interpretiveHypotheses: {
+      type: Type.ARRAY,
+      items: {
+        type: Type.OBJECT,
+        properties: {
+          hypothesisTitle: { type: Type.STRING },
+          supportingClues: { type: Type.STRING },
+          limitsAndCautions: { type: Type.STRING },
+        },
+        required: ['hypothesisTitle', 'supportingClues', 'limitsAndCautions'],
+      },
+    },
+  },
+  required: ['documentedBoundaryNote', 'guidingQuestions', 'interpretiveHypotheses'],
+};
+
+async function handleExegesis(body: unknown): Promise<ApiResponseLike> {
+  const validation = readFields(body, [
+    { field: 'reference', maxLength: 120, required: true },
+    { field: 'bookName', maxLength: 80 },
+    { field: 'literaryGenre', maxLength: 200 },
+    { field: 'documentedContextSummary', maxLength: 4500 },
+    { field: 'researcherNotesSummary', maxLength: 3500 },
+    { field: 'researcherFocus', maxLength: 800 },
+  ]);
+  if (!validation.ok) return validation.response;
+  const data = validation.data;
+
+  const grounded = await buildGroundedContext({
+    query: data.researcherFocus,
+    reference: data.reference,
+    strongCode: '',
+  });
+
+  const prompt = [
+    `Passagem em estudo: ${data.reference}`,
+    data.literaryGenre ? `Gênero literário indicado: ${data.literaryGenre}` : '',
+    `BASES DO DALET CONSULTADAS NO SERVIDOR:\n${grounded.text}`,
+    data.documentedContextSummary
+      ? `Contexto documentado enviado pela tela:\n${data.documentedContextSummary}`
+      : '',
+    data.researcherNotesSummary
+      ? `Observações da pessoa:\n${data.researcherNotesSummary}`
+      : '',
+    data.researcherFocus
+      ? `Foco solicitado:\n${data.researcherFocus}`
+      : 'Foco: organizar perguntas metodológicas e hipóteses interpretativas preliminares.',
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+
+  const result = await runAi(
+    'Você é um assistente metodológico de exegese bíblica. Ajude a organizar PERGUNTAS investigativas e HIPÓTESES testáveis, separando dado documentado de hipótese. ' +
+      COMMON_RULES,
+    prompt,
+    EXEGESIS_SCHEMA,
+  );
+  if (!result.ok) return result.response;
+  return json(200, {
+    model: result.model,
+    provenance: 'ai_assisted',
+    seal: 'Resposta gerada por IA a partir das bases do Dalet · não revisada',
+    ...result.data,
+  });
+}
+
+// ----------------------------------------------------------------
+// Hermenêutica (/api/hermeneutics/gemini-assist — rota interna)
+// ----------------------------------------------------------------
+
+const HERMENEUTICS_SCHEMA: Record<string, unknown> = {
+  type: Type.OBJECT,
+  properties: {
+    methodologicalCaution: { type: Type.STRING },
+    epistemicSuggestions: {
+      type: Type.ARRAY,
+      items: {
+        type: Type.OBJECT,
+        properties: {
+          tier: {
+            type: Type.STRING,
+            description:
+              'text_affirms, can_be_inferred, theological_interpretation ou remains_controversial.',
+          },
+          statement: { type: Type.STRING },
+          textualGrounding: { type: Type.STRING },
+          whyThisTier: { type: Type.STRING },
+        },
+        required: ['tier', 'statement', 'textualGrounding', 'whyThisTier'],
+      },
+    },
+    schoolComparisonPrompts: {
+      type: Type.ARRAY,
+      items: {
+        type: Type.OBJECT,
+        properties: {
+          schoolOrMethod: { type: Type.STRING },
+          guidingQuestion: { type: Type.STRING },
+          interpretiveRisk: { type: Type.STRING },
+        },
+        required: ['schoolOrMethod', 'guidingQuestion', 'interpretiveRisk'],
+      },
+    },
+  },
+  required: ['methodologicalCaution', 'epistemicSuggestions', 'schoolComparisonPrompts'],
+};
+
+async function handleHermeneutics(body: unknown): Promise<ApiResponseLike> {
+  const validation = readFields(body, [
+    { field: 'reference', maxLength: 120, required: true },
+    { field: 'literaryGenre', maxLength: 200 },
+    { field: 'contextSummary', maxLength: 4500 },
+    { field: 'possibilitiesSummary', maxLength: 4000 },
+    { field: 'researcherSummary', maxLength: 3500 },
+    { field: 'researcherFocus', maxLength: 800 },
+  ]);
+  if (!validation.ok) return validation.response;
+  const data = validation.data;
+
+  const grounded = await buildGroundedContext({
+    query: data.researcherFocus,
+    reference: data.reference,
+    strongCode: '',
+  });
+
+  const prompt = [
+    `Passagem em análise: ${data.reference}`,
+    data.literaryGenre ? `Gênero literário indicado: ${data.literaryGenre}` : '',
+    `BASES DO DALET CONSULTADAS NO SERVIDOR:\n${grounded.text}`,
+    data.contextSummary
+      ? `Contextos registrados enviados pela tela:\n${data.contextSummary}`
+      : '',
+    data.possibilitiesSummary
+      ? `Possibilidades já mapeadas:\n${data.possibilitiesSummary}`
+      : '',
+    data.researcherSummary
+      ? `Anotações da pessoa:\n${data.researcherSummary}`
+      : '',
+    data.researcherFocus
+      ? `Foco solicitado:\n${data.researcherFocus}`
+      : 'Foco: organizar hipóteses nos 4 níveis epistêmicos e perguntas comparativas entre escolas interpretativas.',
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+
+  const result = await runAi(
+    'Você é um assistente metodológico de hermenêutica bíblica. Organize possibilidades interpretativas sem apresentar opinião ou tradição como verdade textual absoluta; classifique cada sugestão em text_affirms, can_be_inferred, theological_interpretation ou remains_controversial (na dúvida, o nível mais cauteloso). ' +
+      COMMON_RULES,
+    prompt,
+    HERMENEUTICS_SCHEMA,
+  );
+  if (!result.ok) return result.response;
+  return json(200, {
+    model: result.model,
+    provenance: 'ai_assisted',
+    seal: 'Resposta gerada por IA a partir das bases do Dalet · não revisada',
+    ...result.data,
+  });
+}
+
+// ----------------------------------------------------------------
+// Entrada única das rotas de IA
+// ----------------------------------------------------------------
+
+export type AiRoute = 'assistant' | 'exegesis' | 'hermeneutics';
+
+export async function handleAiRoute(
+  route: AiRoute,
+  req: ApiRequestLike,
+): Promise<ApiResponseLike> {
+  if (req.method !== 'POST') {
+    return json(405, { error: 'Método não permitido.' }, { Allow: 'POST' });
+  }
+  const originError = checkOrigin(req);
+  if (originError) return originError;
+  const rateError = checkRateLimit(req.ip || 'unknown');
+  if (rateError) return rateError;
+
+  try {
+    if (route === 'assistant') return await handleAssistant(req.body);
+    if (route === 'exegesis') return await handleExegesis(req.body);
+    return await handleHermeneutics(req.body);
+  } catch (err) {
+    console.error(
+      '[ai:route]',
+      route,
+      err instanceof Error ? err.name : 'UnknownError',
+    );
+    return json(500, {
+      error: 'Erro interno ao processar a solicitação à IA.',
+      code: 'internal_error',
+    });
+  }
+}
