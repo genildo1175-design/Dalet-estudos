@@ -38,10 +38,19 @@
  * Descobrir, o painel Comentários do Leitor (capítulo e versículo)
  * e os marcadores nos números dos versículos. Método de lotes da
  * Fase 4 registrado no PLANO-TELA-LEITURA.md (Etapa 5).
+ *
+ * Fase 4, lote 2 (13 dez 2026): João 1:19–51 completado nos cinco
+ * autores presentes (20 seções — classicCommentaryPhase4b.ts) e
+ * João Calvino entrou como autor novo, só pela tradução antiga da
+ * Calvin Translation Society (1843–1855), com 24 seções em Gn 1,
+ * Sl 23, Jo 1, Jo 3 e Rm 8 (classicCommentaryCalvin.ts). Total:
+ * 133 seções, 7 autores.
  */
 
 import { CLARKE_SECTIONS } from './classicCommentaryClarke';
 import { PHASE4_SECTIONS } from './classicCommentaryPhase4';
+import { PHASE4B_SECTIONS } from './classicCommentaryPhase4b';
+import { CALVIN_SECTIONS } from './classicCommentaryCalvin';
 
 export interface ClassicCommentaryAuthor {
   id: string;
@@ -376,6 +385,16 @@ export const CLASSIC_COMMENTARY_AUTHORS: ClassicCommentaryAuthor[] = [
       'Adam Clarke (1762–1832) · Comentário e Notas Críticas sobre a Bíblia (1810–1826) · original em inglês em domínio público (Internet Sacred Text Archive)',
   },
   {
+    id: 'john-calvin',
+    name: 'João Calvino',
+    years: '1509–1564',
+    work: 'Comentários bíblicos',
+    coverage:
+      'Pentateuco, Josué, Salmos e profetas (Ezequiel até o cap. 20); Novo Testamento inteiro, exceto 2 e 3 João e Apocalipse',
+    credit:
+      'João Calvino (1509–1564) · Comentários bíblicos · tradução inglesa antiga da Calvin Translation Society (1843–1855), em domínio público (CCEL)',
+  },
+  {
     id: 'albert-barnes',
     name: 'Albert Barnes',
     years: '1798–1870',
@@ -409,6 +428,8 @@ const SECTIONS: ClassicCommentarySection[] = [
   ...OTHER_AUTHORS_SECTIONS,
   ...CLARKE_SECTIONS,
   ...PHASE4_SECTIONS,
+  ...PHASE4B_SECTIONS,
+  ...CALVIN_SECTIONS,
 ];
 
 /**
