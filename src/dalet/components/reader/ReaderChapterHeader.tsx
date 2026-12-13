@@ -162,7 +162,7 @@ export function ReaderChapterHeader({
         {/* Cabeçalho do capítulo — só na versão web (lg+) */}
         <section
           aria-label="Cabeçalho do capítulo"
-          className="hidden lg:flex items-start justify-between gap-6 border-b border-[var(--dalet-border)] pb-4"
+          className="hidden lg:flex flex-wrap items-start justify-between gap-x-6 gap-y-3 border-b border-[var(--dalet-border)] pb-3"
         >
           <div className="min-w-0">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--dalet-gold-700)]">
@@ -196,7 +196,7 @@ export function ReaderChapterHeader({
             </p>
           </div>
 
-          <div className="flex shrink-0 items-center gap-3 pt-2">
+          <div className="flex flex-wrap items-center gap-3 pt-2">
             <button
               type="button"
               role="switch"
@@ -358,7 +358,7 @@ export function ReaderChapterHeader({
 
         <section
           aria-label="Controles do Leitor Bíblico"
-          className="bg-[var(--dalet-surface)] border-b border-[var(--dalet-border)] sm:rounded-xl sm:border px-4 pt-2.5 pb-2 sm:px-5 lg:hidden"
+          className="border-b border-[var(--dalet-border)] pb-2 pt-1 lg:hidden"
         >
           {/* Linha 1: nome do livro inteiro e tocável (seletor) + Tradução e Ajustes. Sem hambúrguer na tela do texto (decisão de Genildo, 12 dez 2026): o menu completo abre pela navegação inferior/Início e nas outras telas. */}
           <div className="flex items-center justify-between gap-2">
@@ -380,7 +380,8 @@ export function ReaderChapterHeader({
                 />
               </span>
               <span className="block text-[11px] sm:text-xs text-[var(--dalet-ink-muted)]">
-                {currentEdition.shortLabel} · toque para escolher livro
+                {verses.length > 0 ? `${verses.length} versículos · ` : ''}
+                {currentEdition.name}
               </span>
             </button>
 

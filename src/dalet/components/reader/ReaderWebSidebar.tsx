@@ -22,7 +22,6 @@ export interface ReaderWebSidebarProps {
   currentBook: BiblicalBook;
   currentChapter: number;
   goToQuery: string;
-  handleOpenStudyTool: (targetModuleId: DaletModuleId, explicitTerm?: string) => void;
   handleSelectLocation: (book: BiblicalBook, chapter: number, verse?: number, editionOverride?: BibleTranslationId) => void;
   homeTheme: DaletHomeTheme;
   onNavigateModule: (moduleId: DaletModuleId) => void;
@@ -46,7 +45,6 @@ export function ReaderWebSidebar({
   currentBook,
   currentChapter,
   goToQuery,
-  handleOpenStudyTool,
   handleSelectLocation,
   homeTheme,
   onNavigateModule,
@@ -72,7 +70,7 @@ export function ReaderWebSidebar({
         aria-label="Menu do Leitor"
         className="hidden lg:flex w-[300px] shrink-0 flex-col border-r border-[var(--dalet-border)] bg-[var(--dalet-reader-sidebar)]"
       >
-        <div className="flex h-16 shrink-0 items-center border-b border-[var(--dalet-border)] px-4">
+        <div className="flex h-14 shrink-0 items-center px-4">
           <DaletBrandMark size="sm" tone="olive" />
         </div>
 
@@ -103,9 +101,6 @@ export function ReaderWebSidebar({
             >
               <DaletIcon name="scroll" size={17} className="text-[var(--dalet-olive-800)]" />
               Harpa Cristã
-              <span className="ml-auto rounded-full bg-[var(--dalet-gold-100)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[var(--dalet-gold-700)]">
-                Em preparação
-              </span>
             </button>
             <button
               type="button"
@@ -132,9 +127,6 @@ export function ReaderWebSidebar({
             >
               <DaletIcon name="theology" size={17} className="text-[var(--dalet-olive-800)]" />
               Curso de Teologia
-              <span className="ml-auto rounded-full bg-[var(--dalet-gold-100)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[var(--dalet-gold-700)]">
-                Em preparação
-              </span>
             </button>
             <button
               type="button"
@@ -147,9 +139,6 @@ export function ReaderWebSidebar({
             >
               <DaletIcon name="users" size={17} className="text-[var(--dalet-olive-800)]" />
               Minha conta
-              <span className="ml-auto rounded-full bg-[var(--dalet-gold-100)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[var(--dalet-gold-700)]">
-                Em preparação
-              </span>
             </button>
           </div>
 
@@ -179,18 +168,31 @@ export function ReaderWebSidebar({
           <div className="mt-3 space-y-0.5">
             {(
               [
-                { label: 'Caderno de Estudos', icon: 'notes', moduleId: 'notas-estudo' },
-                { label: 'Descobrir', icon: 'compass', moduleId: 'descobrir' },
-                { label: 'Pesquisa Avançada', icon: 'search', moduleId: 'pesquisa-avancada' },
-                { label: 'Dicionário Strong', icon: 'book-marked', moduleId: 'dicionario-strong' },
-                { label: 'Bíblia Interlinear', icon: 'columns', moduleId: 'biblia-interlinear' },
+                {
+                  label: 'Prancheta',
+                  icon: 'notes',
+                  notice:
+                    'Prancheta: em preparação — a mesa de preparo de esboços e estudos chega numa próxima etapa.',
+                },
+                {
+                  label: 'Telão',
+                  icon: 'columns',
+                  notice:
+                    'Telão: em preparação — a projeção de versículos chega numa próxima etapa.',
+                },
+                {
+                  label: 'Torre de Oração',
+                  icon: 'users',
+                  notice:
+                    'Torre de Oração: em preparação — depende de conta e comunidade, ainda sem login no app.',
+                },
               ] as const
             ).map((item) => (
               <button
-                key={item.moduleId}
+                key={item.label}
                 type="button"
-                onClick={() => handleOpenStudyTool(item.moduleId)}
-                className="flex min-h-[38px] w-full items-center gap-3 rounded-md border border-[var(--dalet-border)]/70 px-3 py-1.5 text-left text-[13px] text-[var(--dalet-ink)] hover:bg-[var(--dalet-ivory)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+                onClick={() => setWebSidebarNotice(item.notice)}
+                className="flex min-h-[38px] w-full items-center gap-3 rounded-lg border border-[var(--dalet-border)] px-3 py-1.5 text-left text-sm text-[var(--dalet-ink)] hover:bg-[var(--dalet-ivory)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
               >
                 <DaletIcon name={item.icon} size={15} className="text-[var(--dalet-olive-800)]" />
                 {item.label}
@@ -325,9 +327,6 @@ export function ReaderWebSidebar({
           >
             <span className="block text-sm font-semibold text-[var(--dalet-olive-950)]">
               Entrar ou criar conta
-            </span>
-            <span className="block text-[11px] text-[var(--dalet-ink-subtle)]">
-              Em preparação · sem login por enquanto
             </span>
           </button>
           <button
