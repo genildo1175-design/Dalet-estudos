@@ -1,5 +1,9 @@
-import { useCallback } from 'react';
-import { SatelliteAtlasView } from '../atlas/SatelliteAtlasView';
+import { useCallback, useMemo } from 'react';
+import {
+  SatelliteAtlasView,
+  type SatelliteAtlasInitialFocus,
+} from '../atlas/SatelliteAtlasView';
+import { READER_ATLAS_FOCUS_KEY } from '../components/reader/readerShared';
 import type { MapStop } from '../atlas/journeyMaps';
 import {
   loadReaderPosition,
@@ -28,5 +32,32 @@ export default function AtlasBiblicoModule({ onNavigateModule }: DaletModuleProp
     [onNavigateModule],
   );
 
-  return <SatelliteAtlasView onOpenPassage={openPassage} />;
+  // Mini-mapa do Leitor: abre já enquadrado na região do livro.
+  const initialFocus = useMemo<SatelliteAtlasInitialFocus | null>(() => {
+    try {
+      const raw = window.localStorage.getItem(READER_ATLAS_FOCUS_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw) as Partial<SatelliteAtlasInitialFocus>;
+      if (
+        typeof parsed.mapId === 'string' &&
+        typeof parsed.lat === 'number' &&
+        typeof parsed.lon === 'number' &&
+        typeof parsed.zoom === 'number'
+      ) {
+        return {
+          mapId: parsed.mapId,
+          lat: parsed.lat,
+          lon: parsed.lon,
+          zoom: parsed.zoom,
+        };
+      }
+    } catch {
+      // Sem foco salvo, o Atlas abre no enquadramento padrão.
+    }
+    return null;
+  }, []);
+
+  return (
+    <SatelliteAtlasView onOpenPassage={openPassage} initialFocus={initialFocus} />
+  );
 }

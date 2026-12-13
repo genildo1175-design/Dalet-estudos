@@ -425,3 +425,23 @@ export function classicCommentaryFor(
 
 /** Total de seções com comentário na cobertura atual (todos os autores). */
 export const CLASSIC_COMMENTARY_SECTION_COUNT = SECTIONS.length;
+
+/**
+ * Todas as seções de comentário clássico já cobertas num capítulo,
+ * agrupadas por autor na ordem do acordeão. Lista vazia = capítulo
+ * ainda sem cobertura (estado honesto).
+ */
+export function classicCommentariesForChapter(
+  bookId: string,
+  chapter: number,
+): { author: ClassicCommentaryAuthor; sections: ClassicCommentarySection[] }[] {
+  return CLASSIC_COMMENTARY_AUTHORS.flatMap((author) => {
+    const sections = SECTIONS.filter(
+      (s) =>
+        s.authorId === author.id &&
+        s.bookId === bookId &&
+        s.chapter === chapter,
+    ).sort((a, b) => a.verseStart - b.verseStart);
+    return sections.length > 0 ? [{ author, sections }] : [];
+  });
+}

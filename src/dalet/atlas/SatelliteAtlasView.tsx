@@ -25,8 +25,17 @@ import {
  * Se os tiles falharem (sem rede), cai para o contorno de costa desenhado.
  */
 
+export interface SatelliteAtlasInitialFocus {
+  mapId: string;
+  lat: number;
+  lon: number;
+  zoom: number;
+}
+
 export interface SatelliteAtlasViewProps {
   onOpenPassage: (stop: MapStop) => void;
+  /** Enquadramento vindo do mini-mapa do Leitor, quando houver. */
+  initialFocus?: SatelliteAtlasInitialFocus | null;
 }
 
 const TILE_SIZE = 256;
@@ -77,17 +86,20 @@ interface SelectedStop {
   journey: JourneyMap;
 }
 
-export function SatelliteAtlasView({ onOpenPassage }: SatelliteAtlasViewProps) {
-  const [selectedMapId, setSelectedMapId] = useState<string>('paulo');
+export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtlasViewProps) {
+  const [selectedMapId, setSelectedMapId] = useState<string>(initialFocus?.mapId ?? 'paulo');
   const [selected, setSelected] = useState<SelectedStop | null>(null);
-  const [center, setCenter] = useState<{ lat: number; lon: number }>({ lat: 37.5, lon: 27 });
-  const [zoom, setZoom] = useState(6);
+  const [center, setCenter] = useState<{ lat: number; lon: number }>(
+    initialFocus ? { lat: initialFocus.lat, lon: initialFocus.lon } : { lat: 37.5, lon: 27 },
+  );
+  const [zoom, setZoom] = useState(initialFocus?.zoom ?? 6);
   const [size, setSize] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
   const [tilesFailed, setTilesFailed] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const pointersRef = useRef(new Map<number, { x: number; y: number }>());
   const pinchRef = useRef<{ dist: number } | null>(null);
   const fittedForRef = useRef<string>('');
+  const focusAppliedRef = useRef<boolean>(false);
 
   const visibleJourneys = useMemo<JourneyMap[]>(() => {
     if (selectedMapId === 'paulo') return PAUL_JOURNEYS;
@@ -143,10 +155,17 @@ export function SatelliteAtlasView({ onOpenPassage }: SatelliteAtlasViewProps) {
   useEffect(() => {
     if (size.w === 0) return;
     const key = `${selectedMapId}:${size.w > 700 ? 'wide' : 'narrow'}`;
+    // Enquadramento vindo do Leitor: respeita o foco na primeira vez,
+    // sem o ajuste automático desfazer a região do livro.
+    if (initialFocus && !focusAppliedRef.current) {
+      focusAppliedRef.current = true;
+      fittedForRef.current = key;
+      return;
+    }
     if (fittedForRef.current === key) return;
     fittedForRef.current = key;
     fitToJourneys(visibleJourneys, size.w, size.h);
-  }, [selectedMapId, size, visibleJourneys, fitToJourneys]);
+  }, [selectedMapId, size, visibleJourneys, fitToJourneys, initialFocus]);
 
   const centerWorld = worldPx(center.lat, center.lon, zoom);
   const toScreen = useCallback(
