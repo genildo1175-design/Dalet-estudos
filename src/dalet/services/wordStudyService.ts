@@ -292,6 +292,93 @@ export async function fetchChapterLinkedWordKeys(
   }
 }
 
+export interface StrongOccurrenceHighlightTarget {
+  id: string;
+  bookId: string;
+  chapter: number;
+  verse: number;
+  text: string;
+}
+
+/**
+ * Palavra correspondente destacada nos cartões de ocorrência da ficha
+ * web da palavra. Para cada versículo de ocorrência, consulta os tokens
+ * do interlinear e passa cada palavra de conteúdo em português pelo
+ * mesmo mapeamento honesto do clique (mapClickedWordToStrong: posição +
+ * glossário). Só entra no retorno o contentIndex cuja palavra mapeia
+ * para ESTE Strong — sem correspondência confirmada, o versículo fica
+ * sem destaque (não há alinhamento PT por palavra no banco, Fase 2b;
+ * destacar pela palavra clicada seria inventar).
+ *
+ * Retorna, por id do item, os contentIndex confirmados (lista vazia
+ * quando nenhum). Sem configuração/rede, listas vazias.
+ */
+export async function fetchStrongOccurrenceHighlights(
+  targets: StrongOccurrenceHighlightTarget[],
+  strongCode: string,
+): Promise<Record<string, number[]>> {
+  const out: Record<string, number[]> = {};
+  for (const target of targets) out[target.id] = [];
+  const config = readSupabaseConfig();
+  const code = strongCode.trim().toUpperCase();
+  if (!config || targets.length === 0 || !code) return out;
+  await Promise.all(
+    targets.map(async (target) => {
+      try {
+        const params = new URLSearchParams({
+          select: 'token_order,strong_number,lexical_meaning,part_of_speech',
+          book_id: `eq.${target.bookId}`,
+          chapter: `eq.${target.chapter}`,
+          verse: `eq.${target.verse}`,
+          order: 'token_order.asc',
+          limit: '200',
+        });
+        const res = await fetch(
+          `${config.url}/rest/v1/interlinear_words?${params.toString()}`,
+          {
+            headers: {
+              apikey: config.anonKey,
+              Authorization: `Bearer ${config.anonKey}`,
+            },
+          },
+        );
+        if (!res.ok) return;
+        const rows = (await res.json()) as {
+          strong_number: string | null;
+          lexical_meaning: string | null;
+          part_of_speech: string | null;
+        }[];
+        const tokens: OrderedInterlinearToken[] = [];
+        for (const row of rows) {
+          const tokenCode = (row.strong_number ?? '').trim().toUpperCase();
+          if (!tokenCode) continue;
+          tokens.push({
+            code: tokenCode,
+            partOfSpeech: row.part_of_speech ?? '',
+            lexicalMeaning: row.lexical_meaning ?? '',
+          });
+        }
+        if (tokens.length === 0) return;
+        const confirmed: number[] = [];
+        for (const part of splitVerseWords(target.text)) {
+          if (part.contentIndex === null || !part.clean) continue;
+          const mapped = mapClickedWordToStrong({
+            verseText: target.text,
+            wordContentIndex: part.contentIndex,
+            clickedWord: part.clean,
+            tokens,
+          });
+          if (mapped === code) confirmed.push(part.contentIndex);
+        }
+        out[target.id] = confirmed;
+      } catch {
+        // Sem rede nesta ocorrência: fica sem destaque, sem travar a lista.
+      }
+    }),
+  );
+  return out;
+}
+
 /**
  * Preenche as amostras de cada ocorrência em segundo plano. Cada
  * código tem seu próprio teto de 8 s; quem estourar fica sem amostras,
