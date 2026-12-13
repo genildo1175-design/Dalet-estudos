@@ -1,0 +1,852 @@
+{
+ "bookId": "gen",
+ "oneLine": "Gênesis conta como tudo começou — o mundo criado bom, a humanidade caída e dispersa — e como Deus, em vez de desistir, chama Abraão e sua família para, por meio deles, abençoar todas as nações da terra.",
+ "structure": [
+  {
+   "label": "Origens",
+   "from": 1,
+   "to": 11,
+   "color": "#5E2B6E"
+  },
+  {
+   "label": "Abraão",
+   "from": 12,
+   "to": 25,
+   "color": "#9A6B1F"
+  },
+  {
+   "label": "Isaque e Jacó",
+   "from": 26,
+   "to": 36,
+   "color": "#14524F"
+  },
+  {
+   "label": "José",
+   "from": 37,
+   "to": 50,
+   "color": "#6E1F2E"
+  }
+ ],
+ "essencial": {
+  "intro": "O essencial de Gênesis em 104 seções, seguindo os subtítulos clássicos da Almeida 1911: das origens do mundo à morte de José no Egito. Cada resumo é curto e fiel ao trecho, para você percorrer o livro inteiro em poucos minutos e depois abrir o texto no Leitor.",
+  "parts": [
+   {
+    "title": "Origens: do jardim às nações",
+    "range": "caps. 1–11",
+    "sections": [
+     {
+      "chapter": 1,
+      "verse": 1,
+      "summary": "Deus cria céu e terra pela palavra em seis dias, ordenando luz, águas, terra e luminares, e declara tudo bom; no sexto dia o ser humano é feito à sua imagem [[1:27]]."
+     },
+     {
+      "chapter": 1,
+      "verse": 24,
+      "summary": "Da terra surgem os animais terrestres e, por fim, o homem e a mulher recebem domínio sobre a criação, alimento e a bênção de multiplicar-se; Deus descansa no sétimo dia."
+     },
+     {
+      "chapter": 2,
+      "verse": 4,
+      "summary": "O relato aproxima-se do jardim: o homem é formado do pó, recebe o sopro de vida e é posto no Éden para cultivá-lo e guardá-lo, com um único limite posto à sua liberdade."
+     },
+     {
+      "chapter": 2,
+      "verse": 18,
+      "summary": "Não é bom o homem estar só: depois de nomear os animais, ele recebe a mulher como ajudadora correspondente, e os dois tornam-se uma só carne, sem vergonha."
+     },
+     {
+      "chapter": 3,
+      "verse": 1,
+      "summary": "A serpente semeia desconfiança sobre a palavra de Deus; o casal come do fruto proibido, esconde-se envergonhado e ouve as sentenças — e a primeira promessa de vitória sobre o mal [[3:15]]."
+     },
+     {
+      "chapter": 4,
+      "verse": 1,
+      "summary": "Nascem Caim e Abel; Deus aceita a oferta de Abel e adverte Caim, dominado pelo ciúme, de que o pecado jaz à porta e precisa ser vencido."
+     },
+     {
+      "chapter": 4,
+      "verse": 8,
+      "summary": "Caim mata Abel no campo e, confrontado por Deus, recebe uma marca de proteção e parte errante; sua linhagem constrói cidades e desenvolve ofícios, mas também violência."
+     },
+     {
+      "chapter": 5,
+      "verse": 1,
+      "summary": "De Sete, filho dado em lugar de Abel, a genealogia chega a Noé passando por Enoque, que andou com Deus; a morte repete-se como refrão sobre cada geração."
+     },
+     {
+      "chapter": 6,
+      "verse": 1,
+      "summary": "A maldade humana enche a terra e entristece o coração de Deus, que anuncia juízo; Noé, porém, acha graça diante do Senhor [[6:8]]."
+     },
+     {
+      "chapter": 6,
+      "verse": 13,
+      "summary": "Deus instrui Noé a construir a arca de madeira e betume e a reunir animais e alimento, pois as águas cobririam a terra; Noé obedece a tudo."
+     },
+     {
+      "chapter": 7,
+      "verse": 1,
+      "summary": "Com a família e os animais a bordo, Noé entra na arca por ordem de Deus, e o próprio Senhor fecha a porta antes de as águas subirem."
+     },
+     {
+      "chapter": 7,
+      "verse": 17,
+      "summary": "Fontes do abismo e comportas do céu se rompem: as águas prevalecem sobre os montes e apagam a vida fora da arca, que flutua sobre o juízo."
+     },
+     {
+      "chapter": 8,
+      "verse": 1,
+      "summary": "Deus faz soprar um vento e as águas começam a baixar; a arca repousa sobre os montes de Ararate e os cumes aparecem pouco a pouco."
+     },
+     {
+      "chapter": 8,
+      "verse": 7,
+      "summary": "Noé solta um corvo, que vai e vem, e depois uma pomba, que por fim retorna com uma folha de oliveira e depois não volta mais: há terra seca outra vez."
+     },
+     {
+      "chapter": 8,
+      "verse": 15,
+      "summary": "Por ordem de Deus, a família e os animais saem da arca; Noé levanta um altar e oferece sacrifício, e Deus promete nunca mais amaldiçoar a terra assim."
+     },
+     {
+      "chapter": 9,
+      "verse": 1,
+      "summary": "Deus abençoa Noé e os filhos, estabelece normas para a vida humana e firma aliança com toda criatura, selada pelo arco nas nuvens [[9:13]]."
+     },
+     {
+      "chapter": 9,
+      "verse": 20,
+      "summary": "Já lavrador, Noé embriaga-se com o vinho de sua vinha; Cam expõe a nudez do pai, Sem e Jafé a cobrem, e sobre Canaã recai uma maldição."
+     },
+     {
+      "chapter": 10,
+      "verse": 1,
+      "summary": "A tabela das nações lista os descendentes de Jafé, Cam e Sem, espalhados pelas terras e línguas: é o mapa humano do mundo antigo segundo o relato."
+     },
+     {
+      "chapter": 11,
+      "verse": 1,
+      "summary": "Com uma só língua, os homens migram para Sinear e decidem construir uma cidade e uma torre que alcance o céu, para fazerem nome para si."
+     },
+     {
+      "chapter": 11,
+      "verse": 7,
+      "summary": "Deus desce, confunde a língua dos construtores e os espalha pela terra; a obra para e o lugar recebe o nome de Babel. A seguir, a linhagem de Sem conduz até Terá e Abrão."
+     }
+    ]
+   },
+   {
+    "title": "Abraão: a promessa ganha um nome",
+    "range": "caps. 12–25",
+    "sections": [
+     {
+      "chapter": 12,
+      "verse": 1,
+      "summary": "Deus chama Abrão a deixar terra e parentela rumo a uma terra que mostrará, prometendo grande nação, nome engrandecido e bênção para todas as famílias da terra [[12:3]]."
+     },
+     {
+      "chapter": 12,
+      "verse": 10,
+      "summary": "Uma fome leva Abrão ao Egito, onde, por medo, apresenta Sarai como irmã; Faraó a toma, pragas caem sobre sua casa e o casal é expulso com bens."
+     },
+     {
+      "chapter": 13,
+      "verse": 1,
+      "summary": "De volta a Canaã, Abrão retorna ao altar de Betel e invoca o nome do Senhor, rico em gado, prata e ouro, acompanhado de Ló."
+     },
+     {
+      "chapter": 13,
+      "verse": 7,
+      "summary": "Os rebanhos crescem e há contenda entre pastores; generoso, Abrão deixa Ló escolher, e este segue para o vale do Jordão, perto de Sodoma. Deus renova a promessa da terra."
+     },
+     {
+      "chapter": 14,
+      "verse": 1,
+      "summary": "Quatro reis do oriente derrotam cinco reis da planície, saqueiam Sodoma e Gomorra e levam bens e pessoas, no cenário das cidades do vale."
+     },
+     {
+      "chapter": 14,
+      "verse": 12,
+      "summary": "Entre os cativos está Ló; avisado, Abrão arma seus servos, persegue os reis até Dã e além e resgata o sobrinho, seus bens e os demais prisioneiros."
+     },
+     {
+      "chapter": 14,
+      "verse": 18,
+      "summary": "Melquisedeque, rei de Salém e sacerdote do Deus Altíssimo, abençoa Abrão com pão e vinho; Abrão lhe entrega o dízimo e recusa enriquecer à custa do rei de Sodoma."
+     },
+     {
+      "chapter": 15,
+      "verse": 1,
+      "summary": "Deus se apresenta como escudo e galardão de Abrão, promete descendência incontável como as estrelas e Abrão crê, o que lhe é imputado por justiça [[15:6]]."
+     },
+     {
+      "chapter": 15,
+      "verse": 17,
+      "summary": "Num rito de aliança com animais partidos, Deus passa entre as peças como fogo e garante a terra aos descendentes de Abrão, anunciando antes um tempo de aflição."
+     },
+     {
+      "chapter": 16,
+      "verse": 1,
+      "summary": "Cansada da espera, Sarai entrega sua serva Hagar a Abrão; grávida, Hagar despreza a senhora, foge, é encontrada pelo Anjo do Senhor e volta para gerar Ismael."
+     },
+     {
+      "chapter": 17,
+      "verse": 1,
+      "summary": "Deus se revela como o Todo-Poderoso, renova a aliança e muda o nome de Abrão para Abraão, pai de muitas nações, prometendo reis de sua linhagem."
+     },
+     {
+      "chapter": 17,
+      "verse": 15,
+      "summary": "Sarai passa a chamar-se Sara e recebe a promessa de um filho na velhice; Abraão ri, pede por Ismael e ouve que o filho da aliança se chamará Isaque."
+     },
+     {
+      "chapter": 17,
+      "verse": 23,
+      "summary": "A circuncisão é instituída como sinal da aliança para todo macho da casa; Abraão, Ismael e todos os servos são circuncidados no mesmo dia."
+     },
+     {
+      "chapter": 18,
+      "verse": 1,
+      "summary": "Três visitantes são acolhidos com hospitalidade por Abraão junto aos carvalhos de Manre; um deles anuncia que Sara terá um filho no ano seguinte, e ela ri."
+     },
+     {
+      "chapter": 18,
+      "verse": 17,
+      "summary": "Deus revela a Abraão o juízo que vem sobre Sodoma e Gomorra, cujo clamor é grande, e o inclui no discernimento do que fará."
+     },
+     {
+      "chapter": 18,
+      "verse": 23,
+      "summary": "Abraão intercede com ousadia e humildade: pouparia Deus a cidade por cinquenta justos? A negociação desce até dez, e o Senhor se retira."
+     },
+     {
+      "chapter": 19,
+      "verse": 1,
+      "summary": "Dois anjos chegam a Sodoma ao entardecer; Ló os hospeda, a multidão cerca a casa exigindo os visitantes e é ferida de cegueira, enquanto a família é apressada a fugir."
+     },
+     {
+      "chapter": 19,
+      "verse": 24,
+      "summary": "Fogo e enxofre destroem Sodoma e Gomorra; a mulher de Ló olha para trás e vira estátua de sal, e Abraão contempla a fumaça da planície."
+     },
+     {
+      "chapter": 20,
+      "verse": 1,
+      "summary": "Em Gerar, Abraão repete o engano sobre Sara; Deus adverte Abimeleque em sonho, Sara é devolvida e Abraão ora pela cura da casa do rei."
+     },
+     {
+      "chapter": 21,
+      "verse": 1,
+      "summary": "No tempo anunciado nasce Isaque, filho da promessa, e Sara ri de alegria; o menino é circuncidado e depois desmamado com grande festa."
+     },
+     {
+      "chapter": 21,
+      "verse": 14,
+      "summary": "Sara pede a expulsão de Hagar e Ismael; Deus consola Abraão, e no deserto de Berseba o Anjo socorre mãe e filho junto a um poço, prometendo futuro a Ismael."
+     },
+     {
+      "chapter": 21,
+      "verse": 22,
+      "summary": "Abimeleque e Abraão firmam pacto em Berseba por causa de um poço cavado pelos servos de Abraão, selado com ovelhas, bois e sete cordeiras."
+     },
+     {
+      "chapter": 22,
+      "verse": 1,
+      "summary": "No monte Moriá, Abraão obedece à ordem de oferecer Isaque até ser detido pelo Anjo; um carneiro é sacrificado no lugar e a promessa é confirmada com juramento [[22:18]]."
+     },
+     {
+      "chapter": 23,
+      "verse": 1,
+      "summary": "Sara morre em Hebrom, e Abraão compra de Efrom, por preço justo, a caverna de Macpela como sepultura da família — o primeiro pedaço da terra prometida em suas mãos."
+     },
+     {
+      "chapter": 24,
+      "verse": 1,
+      "summary": "Já velho, Abraão faz seu servo jurar que buscará esposa para Isaque entre sua parentela, e não entre as cananeias, confiando que Deus guiará o caminho."
+     },
+     {
+      "chapter": 24,
+      "verse": 15,
+      "summary": "Junto ao poço de Naor, o servo ora por um sinal e Rebeca, neta de Naor, oferece água a ele e aos camelos; a família reconhece a mão de Deus na proposta."
+     },
+     {
+      "chapter": 24,
+      "verse": 58,
+      "summary": "Consultada, Rebeca decide partir de imediato com o servo; em Canaã, Isaque a recebe como esposa e é consolado após a morte da mãe."
+     },
+     {
+      "chapter": 25,
+      "verse": 1,
+      "summary": "Abraão casa-se com Quetura e tem outros filhos, que envia para o oriente com presentes, deixando toda a herança a Isaque."
+     },
+     {
+      "chapter": 25,
+      "verse": 8,
+      "summary": "Abraão morre em boa velhice e é sepultado por Isaque e Ismael na caverna de Macpela, junto a Sara; Deus abençoa Isaque, que habita junto ao poço."
+     }
+    ]
+   },
+   {
+    "title": "Isaque e Jacó: a promessa em família",
+    "range": "caps. 25–36",
+    "sections": [
+     {
+      "chapter": 25,
+      "verse": 12,
+      "summary": "Os doze filhos de Ismael tornam-se príncipes de suas tribos, habitando do deserto em direção à Assíria, em cumprimento da promessa feita a Hagar."
+     },
+     {
+      "chapter": 25,
+      "verse": 19,
+      "summary": "Isaque ora pela esposa estéril e Rebeca concebe; a luta dos gêmeos no ventre recebe um oráculo: o maior servirá ao menor."
+     },
+     {
+      "chapter": 25,
+      "verse": 24,
+      "summary": "Nascem Esaú, ruivo e peludo, e Jacó, agarrado ao calcanhar do irmão; crescido, Esaú vende seu direito de primogenitura a Jacó por um prato de lentilhas."
+     },
+     {
+      "chapter": 26,
+      "verse": 1,
+      "summary": "Fome na terra leva Isaque a Gerar, onde Deus lhe renova a promessa feita a Abraão; ele prospera, reabre poços do pai e disputa águas com os pastores locais."
+     },
+     {
+      "chapter": 26,
+      "verse": 26,
+      "summary": "Abimeleque procura Isaque e os dois firmam pacto em Berseba; no mesmo dia os servos acham água, e o lugar guarda o nome ligado ao juramento."
+     },
+     {
+      "chapter": 27,
+      "verse": 1,
+      "summary": "Velho e quase cego, Isaque pede a Esaú uma caça e um guisado para abençoá-lo antes de morrer, sem saber do oráculo nem da venda da primogenitura."
+     },
+     {
+      "chapter": 27,
+      "verse": 6,
+      "summary": "Rebeca ouve o plano e prepara Jacó com peles de cabrito e o guisado; Jacó recebe, disfarçado, a bênção destinada ao irmão."
+     },
+     {
+      "chapter": 27,
+      "verse": 30,
+      "summary": "Esaú chega com sua caça e descobre o engano; Isaque treme, confirma a bênção dada e Esaú recebe palavras duras, passando a odiar Jacó e planejar matá-lo."
+     },
+     {
+      "chapter": 28,
+      "verse": 1,
+      "summary": "Para salvar Jacó, Rebeca e Isaque o enviam a Padã-Aram para casar-se entre os parentes, e Isaque lhe transmite a bênção de Abraão."
+     },
+     {
+      "chapter": 28,
+      "verse": 10,
+      "summary": "Fugitivo, Jacó dorme em Betel e sonha com uma escada entre terra e céu, com anjos subindo e descendo; Deus lhe promete terra, descendência e presença constante [[28:15]]."
+     },
+     {
+      "chapter": 28,
+      "verse": 18,
+      "summary": "Jacó ergue a pedra como coluna, unge-a com óleo e faz um voto: se Deus o guardar e trouxer de volta em paz, o Senhor será o seu Deus."
+     },
+     {
+      "chapter": 29,
+      "verse": 1,
+      "summary": "Jacó chega às terras de Harã e encontra pastores junto a um poço tampado por grande pedra, esperando reunir os rebanhos para dar-lhes de beber."
+     },
+     {
+      "chapter": 29,
+      "verse": 9,
+      "summary": "Raquel, filha de Labão, chega com as ovelhas; Jacó remove a pedra, dá de beber ao rebanho, beija Raquel e chora, contando-lhe quem é."
+     },
+     {
+      "chapter": 29,
+      "verse": 21,
+      "summary": "Após sete anos de serviço por Raquel, Jacó é enganado por Labão, que lhe entrega Lia, a filha mais velha, alegando o costume local."
+     },
+     {
+      "chapter": 29,
+      "verse": 28,
+      "summary": "Jacó serve outros sete anos e casa-se também com Raquel, amando-a mais que Lia — tensão que marcará toda a família."
+     },
+     {
+      "chapter": 29,
+      "verse": 32,
+      "summary": "Deus vê Lia desprezada e lhe dá filhos — Rúben, Simeão, Levi e Judá — enquanto Raquel permanece estéril e a rivalidade entre as irmãs cresce com servas e novos nascimentos."
+     },
+     {
+      "chapter": 30,
+      "verse": 27,
+      "summary": "Querendo partir, Jacó negocia com Labão um salário em animais manchados e salpicados do rebanho, e Labão tenta tirar-lhe vantagem separando os animais."
+     },
+     {
+      "chapter": 30,
+      "verse": 37,
+      "summary": "Com varas descascadas diante dos cochos, Jacó multiplica para si os animais fortes e manchados e enriquece muito, enquanto Labão muda seu salário repetidas vezes."
+     },
+     {
+      "chapter": 31,
+      "verse": 1,
+      "summary": "Deus ordena a Jacó voltar à terra dos pais; ele reúne família e bens e foge em segredo, enquanto Raquel furta os ídolos domésticos de Labão."
+     },
+     {
+      "chapter": 31,
+      "verse": 22,
+      "summary": "Labão persegue Jacó por sete dias, mas Deus o adverte em sonho a não falar mal; ele revista as tendas sem achar os ídolos escondidos por Raquel."
+     },
+     {
+      "chapter": 31,
+      "verse": 43,
+      "summary": "Em Galeede, Jacó e Labão levantam um montão de pedras como testemunha e firmam pacto de não se fazerem mal, despedindo-se em paz."
+     },
+     {
+      "chapter": 32,
+      "verse": 3,
+      "summary": "De volta a Canaã, Jacó envia mensageiros e presentes a Esaú, temendo sua vingança, e ora lembrando a Deus a promessa recebida."
+     },
+     {
+      "chapter": 32,
+      "verse": 22,
+      "summary": "Sozinho junto ao ribeiro de Jaboque, Jacó luta até o amanhecer com um homem misterioso, sai manco e recebe novo nome: Israel, pois lutou com Deus e com homens [[32:28]]."
+     },
+     {
+      "chapter": 33,
+      "verse": 1,
+      "summary": "Esaú corre ao encontro de Jacó e o abraça chorando; os irmãos se reconciliam, trocam presentes e seguem caminhos separados, Esaú para Seir e Jacó para Sucote."
+     },
+     {
+      "chapter": 33,
+      "verse": 18,
+      "summary": "Jacó chega a Siquém, compra um campo, levanta um altar e ali se estabelece com a família, já de volta à terra prometida."
+     },
+     {
+      "chapter": 34,
+      "verse": 1,
+      "summary": "Diná, filha de Jacó, é violentada por Siquém, filho do príncipe local, que depois pede casar-se com ela, gerando indignação entre os irmãos."
+     },
+     {
+      "chapter": 34,
+      "verse": 25,
+      "summary": "Simeão e Levi usam a circuncisão dos homens da cidade como armadilha e os matam à espada; Jacó repreende os filhos pelo perigo que trouxeram sobre a família."
+     },
+     {
+      "chapter": 35,
+      "verse": 1,
+      "summary": "Deus manda Jacó subir a Betel e levantar um altar; a família entrega os ídolos estrangeiros, purifica-se e Deus renova a Jacó o nome Israel e as promessas."
+     },
+     {
+      "chapter": 35,
+      "verse": 8,
+      "summary": "Débora, ama de Rebeca, morre e é sepultada debaixo de um carvalho junto a Betel, chamado carvalho do pranto."
+     },
+     {
+      "chapter": 35,
+      "verse": 16,
+      "summary": "No caminho para Efrata, Raquel morre ao dar à luz Benjamim e é sepultada ali; Jacó ergue uma coluna sobre seu túmulo e segue para Hebrom, onde Isaque morre."
+     },
+     {
+      "chapter": 36,
+      "verse": 1,
+      "summary": "A genealogia de Esaú, também chamado Edom, lista seus filhos, chefes e reis na terra de Seir, mostrando a nação irmã que dele descendeu."
+     }
+    ]
+   },
+   {
+    "title": "José: a promessa preservada no Egito",
+    "range": "caps. 37–50",
+    "sections": [
+     {
+      "chapter": 37,
+      "verse": 1,
+      "summary": "José, filho favorito de Jacó, conta sonhos em que os irmãos se curvam a ele; movidos por inveja, eles o vendem a mercadores ismaelitas rumo ao Egito e enganam o pai com a túnica ensanguentada."
+     },
+     {
+      "chapter": 38,
+      "verse": 1,
+      "summary": "Judá separa-se dos irmãos, casa-se e tem filhos; ao negar a Tamar o direito de levirato, é confrontado por ela e reconhece sua própria injustiça, e dela nascem gêmeos, entre eles Perez."
+     },
+     {
+      "chapter": 39,
+      "verse": 1,
+      "summary": "Vendido a Potifar, José prospera na casa do oficial egípcio até ser acusado falsamente pela esposa dele e lançado na prisão, onde Deus continua com ele."
+     },
+     {
+      "chapter": 40,
+      "verse": 1,
+      "summary": "Na prisão, José interpreta os sonhos do copeiro e do padeiro de Faraó: um seria restaurado e o outro executado, e tudo acontece como ele disse."
+     },
+     {
+      "chapter": 41,
+      "verse": 1,
+      "summary": "Dois anos depois, Faraó sonha com vacas e espigas e José interpreta: sete anos de fartura seguidos de sete de fome, propondo um plano de armazenamento."
+     },
+     {
+      "chapter": 41,
+      "verse": 38,
+      "summary": "Faraó reconhece a sabedoria de José, entrega-lhe o anel e o governo do Egito e lhe dá esposa; nos anos de fartura, José enche os celeiros e tem dois filhos."
+     },
+     {
+      "chapter": 42,
+      "verse": 1,
+      "summary": "Com fome em Canaã, Jacó envia dez filhos ao Egito por cereal; José os reconhece, acusa-os de espionagem e exige que tragam Benjamim, retendo Simeão."
+     },
+     {
+      "chapter": 42,
+      "verse": 25,
+      "summary": "Os irmãos voltam com cereal e, para espanto deles, o dinheiro devolvido nos sacos; Jacó recusa deixar Benjamim descer, temendo perder outro filho."
+     },
+     {
+      "chapter": 43,
+      "verse": 1,
+      "summary": "A fome aperta e Judá se oferece como fiador de Benjamim; Jacó cede, envia presentes e o dobro do dinheiro, e os irmãos descem outra vez."
+     },
+     {
+      "chapter": 43,
+      "verse": 15,
+      "summary": "José recebe os irmãos em sua casa com um banquete, emociona-se ao ver Benjamim e serve porções segundo a idade de cada um, deixando-os perplexos."
+     },
+     {
+      "chapter": 44,
+      "verse": 1,
+      "summary": "José manda esconder sua taça de prata no saco de Benjamim e, ao ser achada, declara que só o rapaz ficará como escravo, testando o coração dos irmãos."
+     },
+     {
+      "chapter": 44,
+      "verse": 16,
+      "summary": "Judá suplica com humildade, conta a dor do pai e se oferece para ficar no lugar de Benjamim, mostrando que os irmãos já não são os mesmos."
+     },
+     {
+      "chapter": 45,
+      "verse": 1,
+      "summary": "José não se contém, revela-se aos irmãos chorando e os consola: Deus o enviou adiante para preservar vidas durante a fome [[45:5]]."
+     },
+     {
+      "chapter": 45,
+      "verse": 15,
+      "summary": "Faraó, ao saber da família de José, convida todos a morar no Egito e envia carros; Jacó, ao ouvir que José vive, revive em espírito."
+     },
+     {
+      "chapter": 46,
+      "verse": 1,
+      "summary": "Jacó parte com toda a família, sacrifica em Berseba e ouve Deus em visão: não temas descer ao Egito, pois de lá farei de ti uma grande nação."
+     },
+     {
+      "chapter": 46,
+      "verse": 28,
+      "summary": "José sobe a Gósen ao encontro do pai, abraça-o chorando longamente, e Jacó diz que já pode morrer, pois viu o rosto do filho vivo."
+     },
+     {
+      "chapter": 47,
+      "verse": 1,
+      "summary": "José apresenta pai e irmãos a Faraó, que lhes concede a terra de Gósen; Jacó abençoa Faraó e resume seus anos como peregrinação."
+     },
+     {
+      "chapter": 47,
+      "verse": 13,
+      "summary": "Nos anos de fome, José recolhe dinheiro, gado e por fim a própria terra dos egípcios para Faraó, dando-lhes semente e estabelecendo um tributo permanente."
+     },
+     {
+      "chapter": 48,
+      "verse": 1,
+      "summary": "Idoso e doente, Jacó chama José e o faz jurar que o sepultará junto aos pais em Canaã, e não no Egito."
+     },
+     {
+      "chapter": 48,
+      "verse": 11,
+      "summary": "Jacó adota Efraim e Manassés como filhos e, cruzando as mãos, abençoa o mais novo acima do primogênito, apesar do protesto de José."
+     },
+     {
+      "chapter": 49,
+      "verse": 1,
+      "summary": "Jacó reúne os doze filhos e pronuncia sobre cada um palavras de bênção e destino — incluindo a promessa de governo ligada a Judá [[49:10]] — e morre."
+     },
+     {
+      "chapter": 50,
+      "verse": 1,
+      "summary": "José chora sobre o pai, manda embalsamá-lo e sobe com grande comitiva a Canaã para sepultá-lo na caverna de Macpela."
+     },
+     {
+      "chapter": 50,
+      "verse": 14,
+      "summary": "Após o enterro, os irmãos temem vingança; José os consola afirmando que o mal que intentaram Deus o tornou em bem, para salvar muitas vidas [[50:20]]."
+     },
+     {
+      "chapter": 50,
+      "verse": 22,
+      "summary": "José vê os filhos de Efraim, faz os irmãos jurarem levar seus ossos quando Deus os visitar e morre aos cento e dez anos, embalsamado no Egito — à espera do Êxodo."
+     }
+    ]
+   }
+  ]
+ },
+ "aprofundado": {
+  "intro": "Um passo além do resumo: o mundo antigo por trás do texto, o fio das promessas, a geografia da viagem patriarcal e os temas que amarram Gênesis do jardim ao Egito.",
+  "blocks": [
+   {
+    "type": "heading",
+    "kicker": "Contexto",
+    "title": "O mundo antigo por trás do texto",
+    "id": "mundo-antigo"
+   },
+   {
+    "type": "paragraph",
+    "text": "Gênesis respira o ar do Crescente Fértil. Os primeiros capítulos dialogam com tradições da Mesopotâmia — terra entre o Tigre e o Eufrates — onde também se contavam origens do mundo, um grande dilúvio e a construção de torres-templo como a de [[11:4]]. A diferença é o tom: aqui não há deuses rivais disputando o cosmos, mas um só Deus que cria pela palavra, abençoa e julga. Quando Abraão sai de Ur e Harã [[12:1]], ele deixa cidades antigas e rotas comerciais reais; quando José governa o Egito, o cenário é o de uma civilização de celeiros, escribas e faraós, onde uma fome de anos era catástrofe nacional. Ler Gênesis com esse pano de fundo ajuda a perceber que o livro não flutua fora da história: ele fala a língua do seu mundo para dizer algo novo sobre Deus e o ser humano."
+   },
+   {
+    "type": "image",
+    "file": "Creation_of_Adam.jpg",
+    "alt": "Detalhe do afresco em que a mão de Deus se estende em direção à mão de Adão",
+    "caption": "O gesto que resume Gênesis 1–2: vida recebida como dom, não conquistada.",
+    "credit": "Michelangelo, A Criação de Adão · domínio público"
+   },
+   {
+    "type": "heading",
+    "kicker": "Fio condutor",
+    "title": "As promessas e a aliança",
+    "id": "promessas-alianca"
+   },
+   {
+    "type": "paragraph",
+    "text": "Se Gênesis tem um coração, ele bate em [[12:1]]–3: terra, descendência e bênção para todas as famílias da terra. Deus repete e aprofunda essa promessa a cada geração — a Abraão no rito da aliança [[15:17]], a Isaque em Gerar [[26:3]] e a Jacó na escada de Betel [[28:13]] — mesmo quando os herdeiros falham, mentem ou fogem. A palavra aliança (berit) costura o livro: aliança com Noé e toda criatura [[9:9]], aliança com Abraão selada pela circuncisão [[17:10]] e promessas renovadas aos filhos. O leitor percebe o padrão: a história avança não porque os patriarcas sejam impecáveis, mas porque Deus insiste em cumprir o que prometeu."
+   },
+   {
+    "type": "heading",
+    "kicker": "Geografia",
+    "title": "Da Mesopotâmia ao Egito",
+    "id": "geografia"
+   },
+   {
+    "type": "map",
+    "lat": 33.5,
+    "lon": 42,
+    "zoom": 6,
+    "mapId": "abraao",
+    "label": "Jornada de Abraão",
+    "caption": "De Ur e Harã, na Mesopotâmia, até Canaã e o Egito: o arco geográfico de Gênesis."
+   },
+   {
+    "type": "heading",
+    "kicker": "Personagens",
+    "title": "Os patriarcas, suas famílias e os temas",
+    "id": "patriarcas"
+   },
+   {
+    "type": "list",
+    "items": [
+     {
+      "title": "Abraão e Sara",
+      "text": "O casal da promessa: ele crê e intercede, ela ri e espera. A fé dos dois convive com medo e atalhos, como Hagar [[16:3]], sem que Deus desista deles."
+     },
+     {
+      "title": "Isaque e Rebeca",
+      "text": "A geração da transição: Isaque reabre os poços do pai [[26:18]] e Rebeca, decisiva, conduz a bênção a Jacó — com consequências que a família colhe por anos."
+     },
+     {
+      "title": "Jacó, Lia e Raquel",
+      "text": "Doze filhos nascem numa casa marcada por amor desigual e rivalidade [[29:31]]; é dessa família imperfeita que sairão as tribos de Israel."
+     },
+     {
+      "title": "José e seus irmãos",
+      "text": "O favorito vendido vira governador; o arco de José mostra Deus transformando traição em preservação de vidas [[50:20]]."
+     }
+    ]
+   },
+   {
+    "type": "list",
+    "items": [
+     {
+      "title": "Bênção",
+      "text": "Deus abençoa a criação [[1:28]], Noé [[9:1]] e Abraão para que ele seja bênção [[12:2]]: em Gênesis, ser abençoado é ser enviado a abençoar."
+     },
+     {
+      "title": "Semente",
+      "text": "A descendência prometida atravessa o livro — da semente da mulher [[3:15]] às estrelas prometidas a Abraão [[15:5]] e aos doze filhos de Jacó."
+     },
+     {
+      "title": "Terra",
+      "text": "Canaã é prometida, percorrida e apenas ensaiada: altares, poços e uma caverna de sepultura são os primeiros sinais de posse."
+     },
+     {
+      "title": "Providência",
+      "text": "Sonhos, fomes e encontros em poços revelam um Deus que conduz a história por dentro, sem apagar a responsabilidade humana."
+     }
+    ]
+   },
+   {
+    "type": "heading",
+    "kicker": "Ponte",
+    "title": "Como Gênesis prepara o Êxodo",
+    "id": "prepara-exodo"
+   },
+   {
+    "type": "paragraph",
+    "text": "Gênesis termina com um caixão no Egito e uma promessa no ar: Deus certamente vos visitará [[50:24]]. A família que desceu com cerca de setenta pessoas [[46:27]] crescerá até virar povo; o Egito que acolheu José se tornará casa de escravidão, e o Deus de Abraão, Isaque e Jacó se revelará a Moisés como o Deus que ouve o clamor. Quem lê Gênesis até o fim entende por que o Êxodo começa lembrando nomes: a libertação é o capítulo seguinte da promessa. Veja também [[exo 20:11|Êx 20:11]], onde o sábado é fundamentado na criação narrada em [[2:2]]."
+   }
+  ]
+ },
+ "estudo": {
+  "intro": "Para quem estuda e ensina: autoria e debates com neutralidade, a estrutura das gerações, teologia, palavras-chave no hebraico, o argumento de cada parte e perguntas para aprofundar.",
+  "blocks": [
+   {
+    "type": "heading",
+    "kicker": "Estudo",
+    "title": "Autoria, data e debates",
+    "id": "autoria-data"
+   },
+   {
+    "type": "paragraph",
+    "text": "A tradição judaica e cristã atribui Gênesis a Moisés, como abertura do Pentateuco (a Torá), e a datação tradicional situa sua escrita cerca de 1446–1406 a.C., no período do êxodo e da peregrinação. A pesquisa acadêmica moderna debate a forma final do texto: muitos estudiosos propõem que tradições orais e escritas antigas — associadas a nomes como javista, eloísta e sacerdotal — foram reunidas e editadas ao longo de séculos, com redação final em época posterior, talvez no exílio ou depois dele. Outros defendem maior unidade e antiguidade substancial do material. O debate envolve estilo, nomes divinos, duplicações de relatos e arqueologia, e não há consenso fechado; o leitor pode estudar o livro reconhecendo a atribuição tradicional e, ao mesmo tempo, as perguntas legítimas sobre sua composição."
+   },
+   {
+    "type": "heading",
+    "kicker": "Estrutura",
+    "title": "As gerações (toledot)",
+    "id": "toledot"
+   },
+   {
+    "type": "paragraph",
+    "text": "Gênesis é costurado pela fórmula estas são as gerações de (toledot, em hebraico), que aparece em momentos-chave: céu e terra [[2:4]], Adão [[5:1]], Noé [[6:9]], filhos de Noé [[10:1]], Sem [[11:10]], Terá [[11:27]], Ismael [[25:12]], Isaque [[25:19]], Esaú [[36:1]] e Jacó [[37:2]]. Cada toledot abre uma nova etapa e estreita o foco: da humanidade inteira para uma família, e dessa família para os doze filhos que formarão Israel. Perceber essa espinha dorsal ajuda a ler genealogias não como interrupções, mas como dobradiças da narrativa."
+   },
+   {
+    "type": "heading",
+    "kicker": "Teologia",
+    "title": "O que Gênesis ensina sobre Deus e o homem",
+    "id": "teologia"
+   },
+   {
+    "type": "paragraph",
+    "text": "Gênesis apresenta um Deus único, criador pela palavra, que faz o ser humano à sua imagem [[1:27]] e o chama a cultivar e guardar. O pecado entra como desconfiança e ruptura, e suas consequências se espalham — morte, violência, dispersão — sem anular a graça que veste o casal [[3:21]], marca Caim, salva Noé e chama Abraão. Eleição e universalidade caminham juntas: um homem é escolhido para que todas as famílias da terra sejam abençoadas [[12:3]]. E a providência governa até o mal humano, como José declara aos irmãos [[50:20]], tema que o restante da Bíblia retomará muitas vezes."
+   },
+   {
+    "type": "heading",
+    "kicker": "Original",
+    "title": "Palavras-chave no hebraico",
+    "id": "palavras-chave"
+   },
+   {
+    "type": "keywords",
+    "items": [
+     {
+      "code": "H7225",
+      "original": "רֵאשִׁית",
+      "transliteration": "rēʾšîṯ",
+      "meaning": "princípio",
+      "note": "Primeira palavra do livro [[1:1]]; dá nome a Gênesis em hebraico, Bereshit."
+     },
+     {
+      "code": "H1254",
+      "original": "בָּרָא",
+      "transliteration": "bārāʾ",
+      "meaning": "criar",
+      "note": "Verbo usado só com Deus como sujeito no Antigo Testamento; marca a criação como ato exclusivamente divino."
+     },
+     {
+      "code": "H0430",
+      "original": "אֱלֹהִים",
+      "transliteration": "ʾĕlōhîm",
+      "meaning": "Deus",
+      "note": "Nome predominante no relato da criação; forma plural com verbos no singular ao falar do Deus único."
+     },
+     {
+      "code": "H0120",
+      "original": "אָדָם",
+      "transliteration": "ʾāḏām",
+      "meaning": "homem, humanidade",
+      "note": "Ligado a ʾăḏāmâ, terra: o humano vem do pó e a ele retorna [[3:19]]."
+     },
+     {
+      "code": "H1285",
+      "original": "בְּרִית",
+      "transliteration": "bərîṯ",
+      "meaning": "aliança",
+      "note": "Palavra central das promessas a Noé [[9:9]] e Abraão [[17:2]]; compromisso solene iniciado por Deus."
+     },
+     {
+      "code": "H2233",
+      "original": "זֶרַע",
+      "transliteration": "zeraʿ",
+      "meaning": "semente, descendência",
+      "note": "Da semente da mulher [[3:15]] à descendência como as estrelas [[15:5]], fio que atravessa o livro."
+     },
+     {
+      "code": "H1288",
+      "original": "בָּרַךְ",
+      "transliteration": "bāraḵ",
+      "meaning": "abençoar",
+      "note": "A bênção de Deus sobre criação, patriarcas e, por meio deles, sobre as nações [[12:3]]."
+     },
+     {
+      "code": "H3068",
+      "original": "יהוה",
+      "transliteration": "YHWH",
+      "meaning": "o SENHOR",
+      "note": "Nome pessoal de Deus, presente desde [[2:4]] e revelado com força no Êxodo ao Deus dos patriarcas."
+     }
+    ]
+   },
+   {
+    "type": "heading",
+    "kicker": "Comentário",
+    "title": "O argumento de cada parte",
+    "id": "comentario-partes"
+   },
+   {
+    "type": "list",
+    "items": [
+     {
+      "title": "Caps. 1–11 · Origens",
+      "text": "Criação boa, queda, violência crescente, dilúvio e dispersão: o problema humano é universal e nenhuma civilização o resolve sozinha. A genealogia de Sem prepara a resposta de Deus."
+     },
+     {
+      "title": "Caps. 12–25 · Abraão",
+      "text": "A promessa nasce e sobrevive a esterilidade, medo e atalhos. A fé que crê [[15:6]], a intercessão por Sodoma [[18:23]] e Moriá [[22:1]] formam o retrato clássico do pai da fé."
+     },
+     {
+      "title": "Caps. 25–36 · Isaque e Jacó",
+      "text": "A promessa passa por enganos e reconciliações: primogenitura vendida, bênção roubada, escada em Betel [[28:12]] e luta em Jaboque [[32:24]] transformam Jacó em Israel."
+     },
+     {
+      "title": "Caps. 37–50 · José",
+      "text": "Sonhos, prisão e governo no Egito mostram a providência conduzindo a família à preservação e ao perdão [[45:5]]; o livro fecha esperando o Êxodo."
+     }
+    ]
+   },
+   {
+    "type": "heading",
+    "kicker": "No app",
+    "title": "Comentários clássicos já cobertos",
+    "id": "comentarios-classicos"
+   },
+   {
+    "type": "paragraph",
+    "text": "Neste app, Gênesis já conta com comentário clássico em domínio público sobre o capítulo 1 inteiro [[1:1]]: Matthew Henry, em oito seções que acompanham os dias da criação, e Jamieson, Fausset e Brown, numa seção sobre todo o capítulo — ambos em resumo/tradução nossa, não revisado, com crédito junto ao texto. Os demais capítulos ainda não têm cobertura clássica no app e aparecem honestamente como em preparação, à medida que novas levas forem traduzidas."
+   },
+   {
+    "type": "heading",
+    "kicker": "Reflexão",
+    "title": "Perguntas de estudo",
+    "id": "perguntas"
+   },
+   {
+    "type": "questions",
+    "items": [
+     "O que significa ser criado à imagem de Deus [[1:27]] para o trabalho, o descanso e o cuidado com a criação?",
+     "Como a promessa de [[3:15]] se relaciona com a bênção prometida a Abraão em [[12:3]]?",
+     "Por que Deus repete a promessa a cada geração, mesmo após as falhas dos patriarcas?",
+     "O que a intercessão de Abraão por Sodoma [[18:23]] ensina sobre oração e justiça de Deus?",
+     "Como o engano de Jacó [[27:6]] e sua luta em Jaboque [[32:24]] mostram transformação de caráter?",
+     "De que maneiras a história de José ilustra a frase de [[50:20]] sobre Deus transformar o mal em bem?",
+     "Qual é o papel das genealogias e dos toledot na estrutura e na teologia do livro?",
+     "Como Gênesis prepara o leitor para o Êxodo e para o restante da Bíblia?"
+    ]
+   },
+   {
+    "type": "heading",
+    "kicker": "Ensino",
+    "title": "Caminho para pregar e ensinar",
+    "id": "pregar-ensinar"
+   },
+   {
+    "type": "paragraph",
+    "text": "Para ensinar Gênesis, uma rota segura é seguir as quatro grandes partes sem perder o fio da promessa: origens que diagnosticam o problema, Abraão que recebe a promessa, Jacó que é transformado por ela e José que a vê preservada. Em cada texto, pergunte onde a promessa aparece, como os personagens falham ou creem e como Deus age apesar deles. Evite transformar narrativas em fábulas morais isoladas: o livro quer ser lido como história da salvação em andamento, que aponta para além de si — do jardim perdido à bênção para todas as nações."
+   }
+  ]
+ }
+}
