@@ -95,7 +95,7 @@ export function ReaderToolsRail({
     <>
       <div
         aria-label="Ferramentas de estudo do versículo"
-        className="mx-auto flex w-full max-w-[880px] flex-wrap items-center justify-center gap-1 rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)]/95 px-2 py-1.5 shadow-sm xl:fixed xl:right-3 xl:top-32 xl:z-30 xl:w-auto xl:flex-col xl:px-1 xl:py-2"
+        className="grid w-full grid-cols-10 items-center xl:fixed xl:right-3 xl:top-32 xl:z-30 xl:flex xl:w-auto xl:flex-col xl:gap-1"
       >
         {items.map((item) => {
           const active = activeToolId === item.id;
@@ -108,7 +108,7 @@ export function ReaderToolsRail({
               aria-label={item.disabled ? item.disabledReason : item.label}
               aria-pressed={active}
               title={item.disabled ? item.disabledReason : item.label}
-              className={`inline-flex h-11 w-11 items-center justify-center rounded-full font-serif text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] xl:h-9 xl:w-9 ${
+              className={`inline-flex h-11 w-full items-center justify-center rounded-full xl:w-9 font-serif text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] xl:h-9 xl:w-9 ${
                 item.disabled
                   ? 'cursor-not-allowed text-[var(--dalet-ink-subtle)] opacity-40'
                   : active

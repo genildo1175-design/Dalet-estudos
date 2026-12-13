@@ -120,9 +120,9 @@ export function ReaderVerseList({
       {/* Área principal sempre centrada no texto bíblico — espaço máximo para leitura */}
       <div className="grid grid-cols-1 items-start">
         {/* Folha editorial do texto bíblico sem cabeçalho repetido acima */}
-        <article className="mx-auto w-full max-w-[820px] sm:rounded-xl sm:bg-[var(--dalet-surface)] sm:border sm:border-[var(--dalet-border)] px-3 pt-2 pb-6 sm:px-9 sm:py-7 lg:max-w-[880px] lg:border-transparent lg:bg-transparent lg:px-6 lg:py-8">
+        <article className="w-full pb-6 pt-1 sm:pb-7 lg:pb-8">
           {/* Lista integral dos versículos em coluna ampla e numeração discreta à esquerda */}
-          <div className={`mx-auto max-w-[66ch] pb-4 ${verseDensityClasses.list}`}>
+          <div className={`pb-4 ${verseDensityClasses.list}`}>
             {loadingChapter ? (
               <div className="py-12 text-center text-sm text-[var(--dalet-ink-muted)]">
                 Carregando {currentBook.name} {currentChapter} ({currentEdition.code})...
@@ -166,11 +166,12 @@ export function ReaderVerseList({
                   <div key={verse.number}>
                     {sectionHeading && (
                       <h3
+                        title="Subtítulo de seção: Almeida 1911 (domínio público), ortografia atualizada. Não faz parte do texto bíblico."
                         className={`font-serif font-semibold text-[var(--dalet-wine)] ${
                           verse.number === verses[0]?.number
                             ? 'mt-1 mb-2'
                             : 'mt-5 mb-2'
-                        } pl-9 sm:pl-11 pr-1 leading-snug`}
+                        } pl-[46px] sm:pl-[54px] pr-1 leading-snug`}
                         style={{
                           fontSize: `${Math.max(15, fontSizePx - 1)}px`,
                           ...readerFontFamilyStyle(fontFamily),
@@ -184,19 +185,9 @@ export function ReaderVerseList({
                     className={`rounded-lg ${verseDensityClasses.row} transition-colors duration-150 ${
                       highlightOption?.surfaceClass || ''
                     } ${
-                      isNarrated
-                        ? `ring-2 ring-[var(--dalet-gold-600)] ${
-                            highlightTone === 'none'
-                              ? 'bg-[var(--dalet-gold-100)]/65'
-                              : ''
-                          }`
-                        : isSelected || isFocused
-                          ? `ring-1 ring-[var(--dalet-gold-600)] ${
-                              highlightTone === 'none'
-                                ? 'bg-[var(--dalet-surface)]/90'
-                                : ''
-                            }`
-                          : 'hover:bg-[var(--dalet-surface)]/65'
+isNarrated && highlightTone === 'none'
+                        ? 'bg-[var(--dalet-gold-100)]/65'
+                        : ''
                     }`}
                   >
                     <div className="flex items-start gap-2.5 sm:gap-3.5">
@@ -218,7 +209,7 @@ export function ReaderVerseList({
                             highlightTone !== 'none' && highlightOption
                               ? `h-6 w-6 rounded-full border text-xs font-bold text-[var(--dalet-olive-950)] ${highlightOption.swatchClass}`
                               : isSelected || isFocused
-                                ? 'h-6 w-6 rounded-full bg-[var(--dalet-gold-100)] text-xs font-bold text-[var(--dalet-olive-950)] lg:h-7 lg:w-7 lg:bg-[var(--dalet-gold-600)] lg:text-white'
+                                ? 'h-6 w-6 rounded-full bg-[var(--dalet-gold-600)] text-xs font-bold text-white lg:h-7 lg:w-7'
                                 : 'min-h-[24px] min-w-[24px] rounded-full text-[13px] font-medium text-[var(--dalet-verse-number)] hover:bg-[var(--dalet-gold-100)]'
                           }`}
                         >
@@ -359,24 +350,6 @@ export function ReaderVerseList({
                               );
                             })}
                           </span>
-                          {showInlineMarkers && (isFav || note) && (
-                            <span className="ml-2 inline-flex items-center gap-1 align-middle text-[var(--dalet-gold-700)] select-none">
-                              {isFav && (
-                                <DaletIcon
-                                  name="star"
-                                  size={12}
-                                  className="fill-[var(--dalet-gold-500)]"
-                                />
-                              )}
-                              {note && (
-                                <DaletIcon
-                                  name="notes"
-                                  size={12}
-                                  className="text-[var(--dalet-olive-800)]"
-                                />
-                              )}
-                            </span>
-                          )}
                         </p>
                       </div>
                     </div>
@@ -465,25 +438,8 @@ export function ReaderVerseList({
             )}
           </div>
 
-          {chapterHeadings.size > 0 && (
-            <p className="mx-auto max-w-[66ch] pt-1 pb-2 text-[11px] text-[var(--dalet-ink-subtle)]">
-              Subtítulos de seção: Almeida 1911 (domínio público), com a
-              ortografia atualizada. Não fazem parte do texto bíblico.
-            </p>
-          )}
-
-          {studyMode && (
-            <p className="mx-auto hidden max-w-[66ch] pb-2 text-[11px] text-[var(--dalet-ink-subtle)] lg:block">
-              Modo Estudo: as palavras coloridas são as que têm
-              ligação confirmada com o original neste capítulo — clique
-              numa delas para estudar. As demais também abrem o estudo da
-              palavra; a ligação palavra por palavra ainda está sendo
-              completada.
-            </p>
-          )}
-
           {/* Navegação inferior enxuta entre capítulos */}
-          <footer className="mx-auto max-w-[66ch] pt-4 border-t border-[var(--dalet-border)] flex items-center justify-between gap-2">
+          <footer className="pt-4 border-t border-[var(--dalet-border)] flex items-center justify-between gap-2">
             <DaletButton
               variant="secondary"
               size="sm"
@@ -494,10 +450,6 @@ export function ReaderVerseList({
               <span className="sm:hidden">Anterior</span>
               <span className="hidden sm:inline">Capítulo anterior</span>
             </DaletButton>
-
-            <span className="font-dalet-mono text-xs text-[var(--dalet-ink-subtle)]">
-              {currentBook.abbr} {currentChapter} / {currentBook.chapters}
-            </span>
 
             <DaletButton
               variant="primary"

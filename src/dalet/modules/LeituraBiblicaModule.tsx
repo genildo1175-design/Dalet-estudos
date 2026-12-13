@@ -1582,7 +1582,6 @@ export default function LeituraBiblicaModule({
         currentBook={currentBook}
         currentChapter={currentChapter}
         goToQuery={goToQuery}
-        handleOpenStudyTool={handleOpenStudyTool}
         handleSelectLocation={handleSelectLocation}
         homeTheme={homeTheme}
         onNavigateModule={onNavigateModule}
@@ -1602,7 +1601,8 @@ export default function LeituraBiblicaModule({
         webSidebarNotice={webSidebarNotice}
       />
 
-      <div className="relative min-w-0 flex-1 space-y-2.5 sm:space-y-3.5 lg:overflow-y-auto lg:px-10 lg:py-7 xl:px-14">
+      <div className="relative min-w-0 flex-1 lg:overflow-y-auto lg:px-10 lg:py-7 xl:px-14">
+      <div className="mx-auto w-full max-w-[800px] space-y-3 px-4 sm:px-6 lg:px-0">
       <ReaderChapterHeader
         annotationMode={annotationMode}
         audioOpen={audioOpen}
@@ -1690,7 +1690,6 @@ export default function LeituraBiblicaModule({
         <>
           <ReaderChapterCards
             currentBook={currentBook}
-            currentChapter={currentChapter}
             onOpenAtlas={() => onNavigateModule('atlas-biblico')}
             onOpenTool={setStudyToolRequest}
           />
@@ -1757,6 +1756,8 @@ export default function LeituraBiblicaModule({
         verses={verses}
         wordHighlightsByKey={wordHighlightsByKey}
       />
+
+      </div>
 
       {/* Player inferior compacto de áudio do capítulo (Fase 3A) */}
       <ChapterAudioBar

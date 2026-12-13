@@ -9,8 +9,6 @@
  * estudo da leitura (ReaderStudyPanel).
  */
 import type { BiblicalBook } from '../../data/biblicalBooks';
-import { BOOK_INTRODUCTIONS } from '../../data/bookIntroductions';
-import { classicCommentariesForChapter } from '../../data/classicCommentary';
 import { DaletIcon } from '../../ui';
 import {
   READER_ATLAS_FOCUS_KEY,
@@ -50,24 +48,16 @@ function satelliteTileUrl(lat: number, lon: number, zoom: number): string {
 
 export interface ReaderChapterCardsProps {
   currentBook: BiblicalBook;
-  currentChapter: number;
   onOpenAtlas: () => void;
   onOpenTool: (request: ReaderStudyToolRequest) => void;
 }
 
 export function ReaderChapterCards({
   currentBook,
-  currentChapter,
   onOpenAtlas,
   onOpenTool,
 }: ReaderChapterCardsProps) {
-  const intro = BOOK_INTRODUCTIONS[currentBook.id];
   const focus = atlasFocusForBook(currentBook);
-  const chapterCommentaries = classicCommentariesForChapter(
-    currentBook.id,
-    currentChapter,
-  );
-  const commentaryAuthors = chapterCommentaries.length;
 
   const openAtlas = () => {
     try {
@@ -82,24 +72,20 @@ export function ReaderChapterCards({
   };
 
   const cardClass =
-    'group min-h-[104px] rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-3.5 text-left shadow-sm transition-colors hover:border-[var(--dalet-gold-500)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]';
-  const eyebrowClass =
-    'text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--dalet-gold-700)]';
-  const titleClass =
-    'mt-1 font-dalet-display text-lg leading-snug text-[var(--dalet-olive-950)]';
-  const bodyClass = 'mt-1 text-sm leading-relaxed text-[var(--dalet-ink-muted)]';
+    'flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-3 text-sm font-semibold text-[var(--dalet-olive-950)] transition-colors hover:border-[var(--dalet-gold-500)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]';
 
   return (
     <section
       aria-label="Estudo do capítulo"
-      className="mx-auto grid w-full max-w-[880px] grid-cols-2 gap-2.5 lg:grid-cols-5"
+      className="grid w-full grid-cols-[64px_minmax(0,1fr)] items-stretch gap-2 sm:grid-cols-[104px_minmax(0,1fr)]"
     >
       {/* Mini-mapa Atlas */}
       <button
         type="button"
         onClick={openAtlas}
         aria-label={`Abrir o Atlas Bíblico — ${focus.label}`}
-        className="relative col-span-2 min-h-[112px] overflow-hidden rounded-xl border border-[var(--dalet-border)] text-left shadow-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] lg:col-span-1 lg:row-span-2"
+        title={`${focus.label} · Satélite Sentinel-2, EOX (CC BY 4.0)`}
+        className="relative overflow-hidden rounded-lg border border-[var(--dalet-border)] text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
       >
         <img
           src={satelliteTileUrl(focus.lat, focus.lon, focus.zoom)}
@@ -107,76 +93,64 @@ export function ReaderChapterCards({
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
-        <span className="relative flex h-full min-h-[112px] flex-col justify-end p-3.5 text-white">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.08em]">
-            <DaletIcon name="map" size={14} /> Atlas
-          </span>
-          <span className="mt-1 font-dalet-display text-lg leading-snug">
+        <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+        <span className="relative flex h-full flex-col justify-end p-2 text-white">
+          <span className="text-[11px] font-semibold leading-tight">
             {focus.label}
           </span>
-          <span className="text-xs text-white/85">
-            Satélite Sentinel-2 · EOX (CC BY 4.0)
+          <span className="text-[8px] leading-tight text-white/80">
+            Sentinel-2 · EOX (CC BY 4.0)
           </span>
         </span>
       </button>
 
-      {/* Resumo do livro */}
-      <button
-        type="button"
-        onClick={() => onOpenTool({ id: 'resumo-livro', scope: 'chapter' })}
-        className={`${cardClass} col-span-2 lg:col-span-4`}
-      >
-        <span className={eyebrowClass}>Resumo do livro</span>
-        <span className={`${titleClass} block`}>
-          {currentBook.name} · {currentBook.chapters} capítulos
-        </span>
-        <span className={`${bodyClass} block`}>
-          {intro
-            ? intro.theme
-            : 'A ficha introdutória deste livro ainda está em preparação.'}
-        </span>
-        <span className="mt-2 block text-xs font-semibold text-[var(--dalet-gold-700)]">
-          Essencial · Aprofundado · Estudo
-        </span>
-      </button>
+      <div className="grid grid-rows-2 gap-2">
+        {/* Resumo do livro */}
+        <button
+          type="button"
+          onClick={() => onOpenTool({ id: 'resumo-livro', scope: 'chapter' })}
+          className={cardClass}
+        >
+          <DaletIcon
+            name="layers"
+            size={15}
+            className="shrink-0 text-[var(--dalet-gold-700)]"
+          />
+          Resumo do livro
+        </button>
 
-      {/* Chave Exegética do capítulo */}
-      <button
-        type="button"
-        onClick={() =>
-          onOpenTool({ id: 'chave-exegetica', scope: 'chapter' })
-        }
-        className={`${cardClass} lg:col-span-2`}
-      >
-        <span className={eyebrowClass}>Chave exegética</span>
-        <span className={`${titleClass} block`}>
-          {currentBook.name} {currentChapter} no original
-        </span>
-        <span className={`${bodyClass} block`}>
-          Léxico, hermenêutica, exegese e glossário com as bases reais do
-          Dalet.
-        </span>
-      </button>
+        <div className="grid grid-cols-2 gap-2">
+          {/* Chave Exegética do capítulo */}
+          <button
+            type="button"
+            onClick={() =>
+              onOpenTool({ id: 'chave-exegetica', scope: 'chapter' })
+            }
+            className={cardClass}
+          >
+            <DaletIcon
+              name="compass"
+              size={15}
+              className="shrink-0 text-[var(--dalet-gold-700)]"
+            />
+            <span className="truncate">Chave Exegética</span>
+          </button>
 
-      {/* Comentários do capítulo */}
-      <button
-        type="button"
-        onClick={() => onOpenTool({ id: 'comentarios', scope: 'chapter' })}
-        className={`${cardClass} lg:col-span-2`}
-      >
-        <span className={eyebrowClass}>Comentários</span>
-        <span className={`${titleClass} block`}>
-          {commentaryAuthors > 0
-            ? `${commentaryAuthors} comentarista${commentaryAuthors > 1 ? 's' : ''} clássico${commentaryAuthors > 1 ? 's' : ''} neste capítulo`
-            : 'Comentário clássico em preparação'}
-        </span>
-        <span className={`${bodyClass} block`}>
-          {commentaryAuthors > 0
-            ? chapterCommentaries.map((c) => c.author.name).join(' · ')
-            : 'Ainda não há seção traduzida para este capítulo — sem inventar texto.'}
-        </span>
-      </button>
+          {/* Comentários do capítulo */}
+          <button
+            type="button"
+            onClick={() => onOpenTool({ id: 'comentarios', scope: 'chapter' })}
+            className={cardClass}
+          >
+            <DaletIcon
+              name="commentary"
+              size={15}
+              className="shrink-0 text-[var(--dalet-gold-700)]"
+            />
+            <span className="truncate">Comentários</span>
+          </button>
+        </div>
+      </div>
     </section>
   );
 }
