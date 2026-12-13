@@ -143,6 +143,13 @@ export function createAssistantAiService(): AssistantAiService {
           ? payload.investigationQuestions
           : [],
         groundedSnippets: sourcesBundle.snippets,
+        classicCommentaries: Array.isArray(payload.classicCommentaries)
+          ? payload.classicCommentaries
+          : [],
+        originalWords: Array.isArray(payload.originalWords)
+          ? payload.originalWords
+          : [],
+        media: Array.isArray(payload.media) ? payload.media : [],
       };
 
       if (aiResponseCache.size >= MAX_AI_CACHE_ENTRIES) {

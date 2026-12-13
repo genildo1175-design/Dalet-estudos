@@ -21,7 +21,42 @@
  * já vai no app; nenhuma chave secreta aqui.
  */
 import { BIBLICAL_BOOKS, type BiblicalBook } from '../../src/dalet/data/biblicalBooks.ts';
-import { classicCommentariesFor } from '../../src/dalet/data/classicCommentary.ts';
+import {
+  classicCommentariesFor,
+  classicCommentariesForChapter,
+  CLASSIC_COMMENTARY_SEAL,
+} from '../../src/dalet/data/classicCommentary.ts';
+import {
+  matchAssistantMedia,
+  type AssistantMediaItem,
+} from '../../src/dalet/data/assistantMedia.ts';
+
+export type { AssistantMediaItem };
+
+/** Comentário clássico realmente consultado, para a tela exibir. */
+export interface GroundedCommentary {
+  authorName: string;
+  authorYears: string;
+  credit: string;
+  seal: string;
+  bookId: string;
+  bookName: string;
+  chapter: number;
+  verseStart: number;
+  verseEnd: number;
+  label: string;
+  excerpt: string;
+}
+
+/** Verbete Strong realmente consultado, para a tela exibir. */
+export interface GroundedOriginalWord {
+  code: string;
+  original: string;
+  transliteration: string;
+  language: 'hebraico' | 'grego';
+  definitionPt: string;
+  occurrences: number | null;
+}
 
 export interface GroundedContext {
   /** Texto pronto para o prompt, com fontes rotuladas. */
@@ -38,6 +73,12 @@ export interface GroundedContext {
   }[];
   /** true quando alguma base real respondeu com conteúdo. */
   hasGrounding: boolean;
+  /** Comentários clássicos consultados (seção "Nos comentários clássicos"). */
+  commentaries: GroundedCommentary[];
+  /** Verbetes no original consultados (seção "No original"). */
+  originalWords: GroundedOriginalWord[];
+  /** Imagens/mapas curados ligados ao tema (seção "Imagem e mapa"). */
+  media: AssistantMediaItem[];
 }
 
 interface SupabaseConfig {
@@ -280,10 +321,38 @@ interface StrongRow {
   occurrences_count: number | null;
 }
 
+function strongRowToWord(row: StrongRow): GroundedOriginalWord | null {
+  const definition = row.definition_pt?.trim() || row.definition_en?.trim();
+  if (!definition || !row.strong_number) return null;
+  return {
+    code: row.strong_number.toUpperCase(),
+    original: row.original_word ?? '',
+    transliteration: row.transliteration ?? '',
+    language: row.strong_number.toUpperCase().startsWith('G')
+      ? 'grego'
+      : 'hebraico',
+    definitionPt: clip(definition, 420),
+    occurrences: row.occurrences_count ?? null,
+  };
+}
+
+function strongWordsToLines(words: GroundedOriginalWord[]): string[] {
+  if (words.length === 0) return [];
+  return [
+    'Verbetes Strong no original (definição em português traduzida por IA, não revisada):',
+    ...words.map(
+      (word) =>
+        `  ${word.code} ${word.original} (${word.transliteration})` +
+        `${word.occurrences != null ? ` · ${word.occurrences} ocorrência(s)` : ''}` +
+        ` — ${clip(word.definitionPt, 320)}`,
+    ),
+  ];
+}
+
 async function fetchStrongEntries(
   config: SupabaseConfig,
   codes: string[],
-): Promise<string[]> {
+): Promise<GroundedOriginalWord[]> {
   const unique = [...new Set(codes.map((c) => c.toUpperCase()))].slice(0, 8);
   if (unique.length === 0) return [];
   const params = new URLSearchParams({
@@ -296,20 +365,95 @@ async function fetchStrongEntries(
     config,
     `strong_entries?${params.toString()}`,
   );
-  if (!rows || rows.length === 0) return [];
-  const lines = [
-    'Verbetes Strong (definição em português traduzida por IA, não revisada):',
-  ];
-  for (const row of rows) {
-    const definition = row.definition_pt?.trim() || row.definition_en?.trim();
-    if (!definition) continue;
-    lines.push(
-      `  ${row.strong_number} ${row.original_word ?? ''} (${row.transliteration ?? ''})` +
-        `${row.occurrences_count != null ? ` · ${row.occurrences_count} ocorrência(s)` : ''}` +
-        ` — ${clip(definition, 320)}`,
-    );
+  if (!rows) return [];
+  // Ordem pedida (código explícito/interlinear primeiro), sem duplicar.
+  const byCode = new Map(
+    rows
+      .map(strongRowToWord)
+      .filter((word): word is GroundedOriginalWord => word !== null)
+      .map((word) => [word.code, word]),
+  );
+  return unique
+    .map((code) => byCode.get(code))
+    .filter((word): word is GroundedOriginalWord => word !== undefined);
+}
+
+interface LexiconRpcItem {
+  id: string;
+  hebrewWord?: string;
+  greekWord?: string;
+  transliteration?: string;
+  lexicalDefinitions?: string[];
+  otOccurrencesCount?: number;
+  ntOccurrencesCount?: number;
+}
+
+/**
+ * Busca verbetes ligados aos termos da pergunta (ex.: "serafins" →
+ * H8314, "éden" → H5731) nas RPCs do dicionário, modo português.
+ * Só entra verbete cuja definição realmente contém o termo (ou o
+ * singular dele) — nada de verbete solto fingindo ligação.
+ */
+async function fetchStrongByKeywords(
+  config: SupabaseConfig,
+  keywords: string[],
+  excludeCodes: Set<string>,
+): Promise<GroundedOriginalWord[]> {
+  const found: GroundedOriginalWord[] = [];
+  for (const keyword of keywords.slice(0, 2)) {
+    // Singulares do português: serafins→serafim, corações→coração.
+    const variants = [
+      ...new Set([
+        keyword,
+        keyword.replace(/ns$/, 'm'),
+        keyword.replace(/oes$/, 'ao'),
+        keyword.replace(/s$/, ''),
+      ]),
+    ].filter((variant) => variant.length >= 4);
+    for (const variant of variants) {
+      for (const rpc of [
+        'dalet_hebrew_lexicon_search',
+        'dalet_greek_lexicon_search',
+      ]) {
+        const data = await supabaseFetch<{ items?: LexiconRpcItem[] }>(
+          config,
+          `rpc/${rpc}`,
+          {
+            method: 'POST',
+            body: {
+              p_term: variant,
+              p_mode: 'portuguese',
+              p_pos: null,
+              p_limit: 4,
+              p_offset: 0,
+            },
+          },
+        );
+        for (const item of data?.items ?? []) {
+          const code = item.id?.toUpperCase();
+          if (!code || excludeCodes.has(code)) continue;
+          const definition = (item.lexicalDefinitions ?? [])
+            .join(' ')
+            .trim();
+          if (!definition) continue;
+          if (!normalize(definition).includes(variant)) continue;
+          excludeCodes.add(code);
+          found.push({
+            code,
+            original: item.hebrewWord ?? item.greekWord ?? '',
+            transliteration: item.transliteration ?? '',
+            language: code.startsWith('G') ? 'grego' : 'hebraico',
+            definitionPt: clip(definition, 420),
+            occurrences:
+              item.otOccurrencesCount ?? item.ntOccurrencesCount ?? null,
+          });
+          if (found.length >= 3) return found;
+        }
+      }
+      if (found.length > 0) break;
+    }
   }
-  return lines.length > 1 ? lines : [];
+  return found;
 }
 
 interface CrossRefItem {
@@ -349,26 +493,64 @@ async function fetchCrossReferences(
   ];
 }
 
-function classicCommentaryLines(ref: ParsedReference): string[] {
-  if (ref.verse == null) return [];
-  const entries = classicCommentariesFor(ref.book.id, ref.chapter, ref.verse);
-  if (entries.length === 0) return [];
-  const lines = [
+/**
+ * Comentários clássicos da base interna ligados à passagem: pelo
+ * versículo em foco, pelo capítulo (quando a pergunta é do capítulo)
+ * ou pelos versículos que a concordância achou para o tema. Só
+ * entra o que a base realmente cobre — sem cobertura, lista vazia
+ * e a tela não mostra a seção.
+ */
+function collectCommentaries(
+  targets: { book: BiblicalBook; chapter: number; verse: number | null }[],
+): GroundedCommentary[] {
+  const collected: GroundedCommentary[] = [];
+  const seen = new Set<string>();
+  for (const target of targets) {
+    const entries =
+      target.verse != null
+        ? classicCommentariesFor(target.book.id, target.chapter, target.verse)
+        : classicCommentariesForChapter(target.book.id, target.chapter).flatMap(
+            ({ author, sections }) =>
+              sections[0] ? [{ author, section: sections[0] }] : [],
+          );
+    for (const { author, section } of entries) {
+      const key = `${author.id}:${section.bookId}:${section.chapter}:${section.verseStart}-${section.verseEnd}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      collected.push({
+        authorName: author.name,
+        authorYears: author.years,
+        credit: author.credit,
+        seal: CLASSIC_COMMENTARY_SEAL,
+        bookId: target.book.id,
+        bookName: target.book.name,
+        chapter: section.chapter,
+        verseStart: section.verseStart,
+        verseEnd: section.verseEnd,
+        label: `${target.book.abbr} ${section.chapter}:${section.verseStart}–${section.verseEnd}`,
+        excerpt: clip(section.textPt, 900),
+      });
+      if (collected.length >= 4) return collected;
+    }
+    if (collected.length > 0) break;
+  }
+  return collected;
+}
+
+function commentaryToLines(commentaries: GroundedCommentary[]): string[] {
+  if (commentaries.length === 0) return [];
+  return [
     'Comentários clássicos em domínio público já publicados no Dalet ' +
-      '(resumo/tradução nossa do original, não revisado):',
+      '(resumo/tradução nossa do original, não revisado). Ao usar o que ' +
+      'um comentarista diz, mencione-o pelo nome, sem inventar citação:',
+    // No máximo 3 autores no contexto: protege o limite gratuito.
+    ...commentaries
+      .slice(0, 3)
+      .map(
+        (item) =>
+          `  ${item.authorName} (${item.authorYears}) sobre ${item.label}: ${clip(item.excerpt, 700)}`,
+      ),
   ];
-  // No máximo 3 autores no contexto: protege o limite gratuito.
-  for (const { author, section } of entries.slice(0, 3)) {
-    lines.push(
-      `  ${author.name} (${author.years}) sobre ${ref.book.abbr} ${ref.chapter}:${section.verseStart}–${section.verseEnd}: ${clip(section.textPt, 700)}`,
-    );
-  }
-  if (entries.length > 3) {
-    lines.push(
-      `  (há ainda ${entries.length - 3} autor(es) clássico(s) cobrindo este versículo no app)`,
-    );
-  }
-  return lines;
 }
 
 const STOP_WORDS = new Set([
@@ -482,6 +664,9 @@ export async function buildGroundedContext(
     ),
   ];
 
+  // Mídia curada é lista local conferida: não depende do Supabase.
+  const media = matchAssistantMedia(input.query, input.reference);
+
   if (!config) {
     return {
       text:
@@ -497,6 +682,9 @@ export async function buildGroundedContext(
       ],
       references,
       hasGrounding: false,
+      commentaries: [],
+      originalWords: [],
+      media,
     };
   }
 
@@ -540,34 +728,17 @@ export async function buildGroundedContext(
         status: 'verificada_no_contexto',
       });
     }
-    const commentary = classicCommentaryLines(ref);
-    if (commentary.length > 0) {
-      blocks.push(commentary.join('\n'));
-      sources.push({
-        sourceName: 'Comentários clássicos (domínio público)',
-        scopeOrEntry: label,
-        status: 'verificada_no_contexto',
-      });
-    }
   }
 
-  if (strongCodes.length > 0) {
-    const strongLines = await fetchStrongEntries(config, strongCodes);
-    if (strongLines.length > 0) {
-      blocks.push(strongLines.join('\n'));
-      sources.push({
-        sourceName: 'Dicionário Strong (PT, IA não revisada)',
-        scopeOrEntry: [...new Set(strongCodes)].slice(0, 8).join(', '),
-        status: 'verificada_no_contexto',
-      });
-    }
-  }
-
+  // Sem referência na pergunta: concordância real pelos termos, e os
+  // versículos achados viram alvo dos comentários clássicos.
+  let concordanceReferences: GroundedContext['references'] = [];
   if (!ref && input.query.trim()) {
     const concordance = await fetchConcordance(config, input.query);
     if (concordance.lines.length > 0) {
       blocks.push(concordance.lines.join('\n'));
       references.push(...concordance.references);
+      concordanceReferences = concordance.references;
       sources.push({
         sourceName: 'Concordância ARC',
         scopeOrEntry: questionKeywords(input.query).join(', '),
@@ -576,7 +747,77 @@ export async function buildGroundedContext(
     }
   }
 
-  if (blocks.length === 0) {
+  // Comentários internos do app: pelo versículo/capítulo em foco ou
+  // pelos versículos do tema. Sem cobertura real, seção não aparece.
+  const commentaryTargets = ref
+    ? [{ book: ref.book, chapter: ref.chapter, verse: ref.verse }]
+    : concordanceReferences
+        .map((item) => {
+          const book = BIBLICAL_BOOKS.find((b) => b.id === item.bookId);
+          return book
+            ? { book, chapter: item.chapter, verse: item.verse }
+            : null;
+        })
+        .filter(
+          (
+            target,
+          ): target is { book: BiblicalBook; chapter: number; verse: number } =>
+            target !== null,
+        )
+        .slice(0, 4);
+  const commentaries = collectCommentaries(commentaryTargets);
+  if (commentaries.length > 0) {
+    blocks.push(commentaryToLines(commentaries).join('\n'));
+    sources.push({
+      sourceName: 'Comentários clássicos (domínio público)',
+      scopeOrEntry: commentaries
+        .map((item) => `${item.authorName} · ${item.label}`)
+        .join('; '),
+      status: 'verificada_no_contexto',
+    });
+  }
+
+  // No original: verbetes dos códigos em foco e, faltando ligação,
+  // verbetes ligados aos termos da pergunta (hebraico/grego).
+  const originalWords =
+    strongCodes.length > 0
+      ? await fetchStrongEntries(config, strongCodes)
+      : [];
+  if (originalWords.length < 3 && input.query.trim()) {
+    const byKeyword = await fetchStrongByKeywords(
+      config,
+      questionKeywords(input.query),
+      new Set(originalWords.map((word) => word.code)),
+    );
+    originalWords.push(...byKeyword);
+  }
+  const shownWords = originalWords.slice(0, 6);
+  if (shownWords.length > 0) {
+    blocks.push(strongWordsToLines(shownWords).join('\n'));
+    sources.push({
+      sourceName: 'Dicionário Strong (PT, IA não revisada)',
+      scopeOrEntry: shownWords.map((word) => word.code).join(', '),
+      status: 'verificada_no_contexto',
+    });
+  }
+
+  const hasBaseBlocks = blocks.length > 0;
+  if (media.length > 0) {
+    blocks.push(
+      'Imagem/mapa curado exibido abaixo da resposta (domínio público/' +
+        'licença aberta, com crédito na tela): ' +
+        media.map((item) => item.title).join('; ') +
+        '. Você pode mencioná-lo de passagem, sem descrever detalhes ' +
+        'que não estejam na legenda.',
+    );
+    sources.push({
+      sourceName: 'Imagem/mapa curado (domínio público)',
+      scopeOrEntry: media.map((item) => item.title).join('; '),
+      status: 'verificada_no_contexto',
+    });
+  }
+
+  if (!hasBaseBlocks) {
     return {
       text:
         'BASES DO DALET: nenhuma base real alcançou esta pergunta ' +
@@ -584,20 +825,39 @@ export async function buildGroundedContext(
         'ocorrência de concordância). Declare isso com honestidade ' +
         'na resposta, sem inventar versículos, códigos ou citações; ' +
         'oriente a pessoa a informar uma referência (ex.: Romanos 8:28) ' +
-        'ou um código Strong (ex.: G3056).',
+        'ou um código Strong (ex.: G3056).' +
+        (media.length > 0
+          ? `\n\nImagem/mapa curado exibido abaixo da resposta: ${media
+              .map((item) => item.title)
+              .join('; ')}.`
+          : ''),
       sources: [
         {
           sourceName: 'Bases do Dalet',
           scopeOrEntry: 'Nenhum registro correspondente localizado',
           status: 'dados_insuficientes',
         },
+        ...sources.filter((source) =>
+          source.sourceName.startsWith('Imagem/mapa'),
+        ),
       ],
       references,
       hasGrounding: false,
+      commentaries,
+      originalWords: shownWords,
+      media,
     };
   }
 
   // Teto de contexto: protege o limite gratuito (tokens por minuto).
   const text = blocks.join('\n\n').slice(0, 9_000);
-  return { text, sources, references, hasGrounding: true };
+  return {
+    text,
+    sources,
+    references,
+    hasGrounding: true,
+    commentaries,
+    originalWords: shownWords,
+    media,
+  };
 }

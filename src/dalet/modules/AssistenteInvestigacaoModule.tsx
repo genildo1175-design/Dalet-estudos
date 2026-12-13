@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { AssistantWorkspaceView } from '../assistant/AssistantWorkspaceView';
+import { READER_ATLAS_FOCUS_KEY } from '../components/reader/readerShared';
 import type { AssistantHostBridge } from '../assistant/contracts';
 import type { DaletModuleProps } from '../types/navigation';
 
@@ -54,6 +55,17 @@ export default function AssistenteInvestigacaoModule({
         });
         onOpenContextPanel();
         onNavigateModule('dicionario-strong');
+      },
+      openAtlas: (focus) => {
+        try {
+          window.localStorage.setItem(
+            READER_ATLAS_FOCUS_KEY,
+            JSON.stringify(focus),
+          );
+        } catch {
+          // Sem armazenamento, o Atlas abre no enquadramento padrão.
+        }
+        onNavigateModule('atlas-biblico');
       },
     }),
     [onNavigateModule, onOpenContextPanel, onSelectTool],

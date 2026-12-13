@@ -84,6 +84,43 @@ export function buildInvestigationMarkdown(params: {
     '',
   ].filter((line) => line !== '');
 
+  if ((result.classicCommentaries?.length ?? 0) > 0) {
+    lines.push('## Nos comentários clássicos');
+    for (const item of result.classicCommentaries!) {
+      lines.push(
+        `### ${item.authorName} (${item.authorYears}) sobre ${item.label}`,
+        item.excerpt,
+        `*${item.credit} · ${item.seal}*`,
+        '',
+      );
+    }
+  }
+
+  if ((result.originalWords?.length ?? 0) > 0) {
+    lines.push('## No original');
+    for (const word of result.originalWords!) {
+      lines.push(
+        `- **${word.original}** (${word.transliteration}, ${word.language}, Strong ${word.code}` +
+          `${word.occurrences != null ? `, ${word.occurrences} ocorrência(s)` : ''}) — ${word.definitionPt}`,
+      );
+    }
+    lines.push(
+      '*Definições em português traduzidas por IA a partir do verbete Strong · não revisadas.*',
+      '',
+    );
+  }
+
+  if ((result.media?.length ?? 0) > 0) {
+    lines.push('## Imagem e mapa');
+    for (const item of result.media!) {
+      lines.push(
+        `- **${item.title}** — ${item.caption} *${item.credit}*` +
+          (item.src ? ` (${item.src})` : ''),
+      );
+    }
+    lines.push('');
+  }
+
   if (result.biblicalReferences.length > 0) {
     lines.push('## Referências Bíblicas');
     for (const ref of result.biblicalReferences) {

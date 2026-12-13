@@ -67,6 +67,48 @@ export interface AssistantConsultedSource {
   status: string;
 }
 
+/** Comentário clássico interno realmente consultado pelo servidor. */
+export interface AssistantClassicCommentary {
+  authorName: string;
+  authorYears: string;
+  credit: string;
+  seal: string;
+  bookId: string;
+  bookName: string;
+  chapter: number;
+  verseStart: number;
+  verseEnd: number;
+  label: string;
+  excerpt: string;
+}
+
+/** Verbete Strong no original realmente consultado pelo servidor. */
+export interface AssistantOriginalWord {
+  code: string;
+  original: string;
+  transliteration: string;
+  language: 'hebraico' | 'grego';
+  definitionPt: string;
+  occurrences: number | null;
+}
+
+/** Imagem/mapa curado (domínio público/licença aberta, com crédito). */
+export interface AssistantMediaItem {
+  id: string;
+  kind: 'image' | 'map';
+  title: string;
+  caption: string;
+  credit: string;
+  src?: string;
+  atlasFocus?: {
+    mapId: string;
+    lat: number;
+    lon: number;
+    zoom: number;
+    label: string;
+  };
+}
+
 export interface AssistantStudyOutlineSection {
   sectionTitle: string;
   keyPoints: string[];
@@ -101,6 +143,12 @@ export interface AssistantInvestigationResult {
   studyOutline: AssistantStudyOutlineSection[];
   investigationQuestions: string[];
   groundedSnippets: GroundedSourceSnippet[];
+  /** Seção "Nos comentários clássicos" (vazia = não aparece). */
+  classicCommentaries?: AssistantClassicCommentary[];
+  /** Seção "No original" (vazia = não aparece). */
+  originalWords?: AssistantOriginalWord[];
+  /** Seção "Imagem e mapa" (vazia = não aparece). */
+  media?: AssistantMediaItem[];
 }
 
 export interface SavedInvestigationStudy {
@@ -126,4 +174,12 @@ export interface AssistantHostBridge {
     investigationTitle: string;
   }) => void;
   openStrongEntry: (strongCode: string, contextTerm: string) => void;
+  /** Abre o Atlas bíblico enquadrado na região do mapa curado. */
+  openAtlas: (focus: {
+    mapId: string;
+    lat: number;
+    lon: number;
+    zoom: number;
+    label: string;
+  }) => void;
 }

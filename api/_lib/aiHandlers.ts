@@ -247,7 +247,8 @@ const COMMON_RULES =
   '4) Se as bases não alcançarem a pergunta, declare isso com honestidade e não preencha a lacuna com invenção. ' +
   '5) Separe fato documentado, hipótese e interpretação; nenhuma leitura teológica é apresentada como verdade absoluta nem com autoridade doutrinária. ' +
   '6) Definições Strong em português e resumos de comentários clássicos são tradução/resumo por IA não revisados — quando usá-los, não os apresente como texto original dos autores. ' +
-  '7) Responda estritamente no JSON especificado.';
+  '7) A base é o que já existe no aplicativo (texto, comentários clássicos internos, dicionário Strong, referências cruzadas); a sua síntese é complemento e posição sobre essa base, não substituto dela. Quando usar o que um comentarista clássico diz, mencione-o pelo nome (ex.: "Matthew Henry observa que…"), sem inventar citação nem atribuir a ele o que não está nas bases fornecidas. Quando houver verbete no original ligado à pergunta, traga a palavra em hebraico/grego com transliteração e código Strong. ' +
+  '8) Responda estritamente no JSON especificado.';
 
 async function runAi(
   systemInstruction: string,
@@ -353,6 +354,9 @@ async function safeGroundedContext(input: {
       ],
       references: [],
       hasGrounding: false,
+      commentaries: [],
+      originalWords: [],
+      media: [],
     };
   }
 }
@@ -491,6 +495,12 @@ async function handleAssistant(body: unknown): Promise<ApiResponseLike> {
     seal: 'Resposta gerada por IA a partir das bases do Dalet · não revisada',
     ...result.data,
     consultedSources: grounded.sources,
+    // Seções estruturadas do que o servidor realmente consultou:
+    // comentários internos com autor citado, verbetes no original
+    // e imagem/mapa curado. Vazias = seção não aparece na tela.
+    classicCommentaries: grounded.commentaries,
+    originalWords: grounded.originalWords,
+    media: grounded.media,
     hasSufficientData:
       grounded.hasGrounding && Boolean(result.data.hasSufficientData),
   });

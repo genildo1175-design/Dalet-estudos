@@ -219,6 +219,149 @@ export function InvestigationDossierView({
         </div>
       </section>
 
+      {/* Base interna consultada: comentários clássicos com autor
+          citado, verbetes no original e imagem/mapa curado.
+          Seção vazia simplesmente não aparece (pedido de Genildo). */}
+      {(result.classicCommentaries?.length ?? 0) > 0 && (
+        <section className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5 space-y-3">
+          <h3 className="text-[15px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-olive-950)]">
+            Nos comentários clássicos
+          </h3>
+          <div className="space-y-3">
+            {result.classicCommentaries!.map((item, idx) => (
+              <article
+                key={`classic-${idx}`}
+                className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] p-4"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="font-serif text-lg font-semibold text-[var(--dalet-olive-950)]">
+                    {item.authorName}{' '}
+                    <span className="text-[15px] font-normal text-[var(--dalet-ink-muted)]">
+                      ({item.authorYears})
+                    </span>
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      hostBridge.openVerseInReader({
+                        bookId: item.bookId,
+                        bookName: item.bookName,
+                        chapter: item.chapter,
+                        verse: item.verseStart,
+                        investigationTitle: result.summaryTitle,
+                      })
+                    }
+                    className="min-h-[44px] font-semibold text-[var(--dalet-linked-word)] hover:underline cursor-pointer"
+                  >
+                    {item.label} — Abrir no Leitor →
+                  </button>
+                </div>
+                <p className="mt-1.5 text-base leading-relaxed text-[var(--dalet-ink)]">
+                  {item.excerpt}
+                </p>
+                <p className="mt-2 text-[13px] leading-relaxed text-[var(--dalet-ink-muted)]">
+                  {item.credit} · {item.seal}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {(result.originalWords?.length ?? 0) > 0 && (
+        <section className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5 space-y-3">
+          <h3 className="text-[15px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-olive-950)]">
+            No original
+          </h3>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {result.originalWords!.map((word) => (
+              <article
+                key={word.code}
+                className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] p-4"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <p
+                    className="font-serif text-3xl font-semibold text-[var(--dalet-olive-950)]"
+                    dir={word.language === 'hebraico' ? 'rtl' : 'ltr'}
+                  >
+                    {word.original}
+                  </p>
+                  <span className="text-[13px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-ink-muted)]">
+                    {word.language}
+                  </span>
+                </div>
+                <p className="mt-1 text-[15px] text-[var(--dalet-ink-muted)]">
+                  {word.transliteration}
+                  {word.occurrences != null &&
+                    ` · ${word.occurrences} ocorrência(s) na Bíblia`}
+                </p>
+                <p className="mt-1.5 text-base leading-relaxed text-[var(--dalet-ink)]">
+                  {word.definitionPt}
+                </p>
+                <button
+                  type="button"
+                  onClick={() =>
+                    hostBridge.openStrongEntry(word.code, result.summaryTitle)
+                  }
+                  className="mt-2 min-h-[44px] font-semibold text-[var(--dalet-linked-word)] hover:underline cursor-pointer"
+                >
+                  Strong {word.code} — abrir ficha →
+                </button>
+              </article>
+            ))}
+          </div>
+          <p className="text-[13px] leading-relaxed text-[var(--dalet-ink-muted)]">
+            Definições em português traduzidas por IA a partir do verbete
+            Strong · não revisadas.
+          </p>
+        </section>
+      )}
+
+      {(result.media?.length ?? 0) > 0 && (
+        <section className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5 space-y-3">
+          <h3 className="text-[15px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-olive-950)]">
+            Imagem e mapa
+          </h3>
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            {result.media!.map((item) => (
+              <figure
+                key={item.id}
+                className="overflow-hidden rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)]"
+              >
+                {item.kind === 'image' && item.src && (
+                  <img
+                    src={item.src}
+                    alt={item.title}
+                    loading="lazy"
+                    className="max-h-[420px] w-full object-cover"
+                  />
+                )}
+                <figcaption className="space-y-1.5 p-4">
+                  <p className="font-serif text-lg font-semibold text-[var(--dalet-olive-950)]">
+                    {item.title}
+                  </p>
+                  <p className="text-[15px] leading-relaxed text-[var(--dalet-ink)]">
+                    {item.caption}
+                  </p>
+                  <p className="text-[13px] leading-relaxed text-[var(--dalet-ink-muted)]">
+                    {item.credit}
+                  </p>
+                  {item.kind === 'map' && item.atlasFocus && (
+                    <button
+                      type="button"
+                      onClick={() => hostBridge.openAtlas(item.atlasFocus!)}
+                      className="min-h-[44px] font-semibold text-[var(--dalet-linked-word)] hover:underline cursor-pointer"
+                    >
+                      Abrir no Atlas bíblico →
+                    </button>
+                  )}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Separação obrigatória: Fatos vs Hipóteses vs Interpretações */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-olive-50)] p-4 space-y-2.5">
