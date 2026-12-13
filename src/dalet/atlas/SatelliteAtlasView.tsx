@@ -27,6 +27,15 @@ import type { Map as MapLibreMap, Marker, StyleSpecification } from 'maplibre-gl
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { COASTLINE_LAND_POLYGONS } from './atlasData';
 import {
+  ATLAS_ERAS,
+  ATLAS_EVENTS,
+  eraForMapId,
+  getCityProfile,
+  type AtlasEra,
+  type AtlasEraId,
+  type AtlasTimelineEvent,
+} from './atlasTimeline';
+import {
   MAP_CREDIT,
   OTHER_MAPS,
   PAUL_JOURNEYS,
@@ -119,6 +128,8 @@ interface SelectedStop {
   journey: JourneyMap;
 }
 
+const ALL_JOURNEYS: JourneyMap[] = [...PAUL_JOURNEYS, ...OTHER_MAPS];
+
 /**
  * Curva suave (Catmull-Rom) passando por todas as paradas, para a rota
  * não parecer régua quebrada. Continua esquemática: liga as paradas na
@@ -195,6 +206,9 @@ const FALLBACK_STYLE: StyleSpecification = {
 
 export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtlasViewProps) {
   const [selectedMapId, setSelectedMapId] = useState<string>(initialFocus?.mapId ?? 'paulo');
+  const [eraId, setEraId] = useState<AtlasEraId>(() =>
+    eraForMapId(initialFocus?.mapId ?? 'paulo'),
+  );
   const [selected, setSelected] = useState<SelectedStop | null>(null);
   const [basemap, setBasemap] = useState<BasemapMode>(() => {
     try {
@@ -211,6 +225,12 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
   const [sheetExpanded, setSheetExpanded] = useState(false);
   const [openPanel, setOpenPanel] = useState<'camadas' | 'rotas' | null>(null);
   const [zoomLevel, setZoomLevel] = useState((initialFocus?.zoom ?? 7) - 1);
+  const [isWeb, setIsWeb] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches,
+  );
+  const [popupAnchor, setPopupAnchor] = useState<{ x: number; y: number } | null>(null);
+  const selectedRef = useRef<SelectedStop | null>(null);
+  selectedRef.current = selected;
 
   const mapHostRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
@@ -221,25 +241,43 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
   const styleLoadedRef = useRef(false);
   const failedModesRef = useRef<Set<BasemapMode>>(new Set());
   const tileErrorCountRef = useRef(0);
+  const eventTimerRef = useRef<number | null>(null);
 
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 1024px)');
+    const onChange = () => setIsWeb(query.matches);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, []);
+
+  const era = ATLAS_ERAS.find((e) => e.id === eraId) ?? ATLAS_ERAS[5];
+  const eraRef = useRef<AtlasEra>(era);
+  eraRef.current = era;
   const visibleJourneys = useMemo<JourneyMap[]>(() => {
+    if (era.status === 'em-preparacao') return [];
     if (selectedMapId === 'paulo') return PAUL_JOURNEYS;
-    const found = [...PAUL_JOURNEYS, ...OTHER_MAPS].find((m) => m.id === selectedMapId);
+    const found = ALL_JOURNEYS.find((m) => m.id === selectedMapId);
     return found ? [found] : PAUL_JOURNEYS;
-  }, [selectedMapId]);
+  }, [selectedMapId, era.status]);
   const visibleJourneysRef = useRef(visibleJourneys);
   visibleJourneysRef.current = visibleJourneys;
 
   const activeTitle =
-    selectedMapId === 'paulo' ? 'Viagens missionárias de Paulo' : visibleJourneys[0].title;
+    era.status === 'em-preparacao'
+      ? era.label
+      : selectedMapId === 'paulo'
+        ? 'Viagens missionárias de Paulo'
+        : visibleJourneys[0].title;
   const activeSubtitle =
-    selectedMapId === 'paulo'
-      ? 'Atos 13–28 · As quatro viagens, cada uma na sua cor'
-      : visibleJourneys[0].subtitle;
+    era.status === 'em-preparacao'
+      ? `${era.dateLabel} · em preparação`
+      : selectedMapId === 'paulo'
+        ? 'Atos 13–28 · As quatro viagens, cada uma na sua cor'
+        : visibleJourneys[0].subtitle;
 
   const fitToJourneys = useCallback((journeys: JourneyMap[], animate = true) => {
     const map = mapRef.current;
-    if (!map) return;
+    if (!map || journeys.length === 0) return;
     const stops = journeys.flatMap((j) => j.stops);
     const lons = stops.map((s) => s.lon);
     const lats = stops.map((s) => s.lat);
@@ -380,6 +418,16 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
             return bucket(prev) === bucket(z) ? prev : z;
           });
         });
+        map.on('move', () => {
+          const current = selectedRef.current;
+          if (!current || !map) return;
+          const point = map.project([current.stop.lon, current.stop.lat]);
+          setPopupAnchor((prev) =>
+            prev && Math.abs(prev.x - point.x) < 2 && Math.abs(prev.y - point.y) < 2
+              ? prev
+              : { x: point.x, y: point.y },
+          );
+        });
         map.on('idle', () => {
           tileErrorCountRef.current = 0;
         });
@@ -469,7 +517,13 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
           drawRoutes();
           setMapReady(true);
           fittedForRef.current = selectedMapId;
-          if (!initialFocus) fitToJourneys(visibleJourneysRef.current, false);
+          if (!initialFocus) {
+            if (eraRef.current.status === 'em-preparacao') {
+              map.flyTo({ center: eraRef.current.center, zoom: eraRef.current.zoom, duration: 0 });
+            } else {
+              fitToJourneys(visibleJourneysRef.current, false);
+            }
+          }
         });
       } catch {
         if (!cancelled) setTilesFailed(true);
@@ -478,6 +532,7 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
     return () => {
       cancelled = true;
       window.clearTimeout(watchdog);
+      if (eventTimerRef.current) window.clearTimeout(eventTimerRef.current);
       markersRef.current.forEach((marker) => marker.remove());
       markersRef.current = [];
       map?.remove();
@@ -488,15 +543,21 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [attempt]);
 
-  // Troca de mapa/rota: redesenha e enquadra.
+  // Troca de época/rota: redesenha e enquadra (linha do tempo ligada
+  // ao mapa — arrastar a época muda rotas e enquadramento juntos).
   useEffect(() => {
     if (!mapReady) return;
     drawRoutes();
-    if (fittedForRef.current !== selectedMapId) {
-      fittedForRef.current = selectedMapId;
-      fitToJourneys(visibleJourneys);
+    const fitKey = `${eraId}:${selectedMapId}`;
+    if (fittedForRef.current !== fitKey) {
+      fittedForRef.current = fitKey;
+      if (era.status === 'em-preparacao') {
+        mapRef.current?.flyTo({ center: era.center, zoom: era.zoom, duration: 700 });
+      } else {
+        fitToJourneys(visibleJourneys);
+      }
     }
-  }, [selectedMapId, visibleJourneys, mapReady, drawRoutes, fitToJourneys]);
+  }, [eraId, era, selectedMapId, visibleJourneys, mapReady, drawRoutes, fitToJourneys]);
 
   useEffect(() => {
     try {
@@ -588,6 +649,8 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
             : '');
         el.addEventListener('click', (event) => {
           event.stopPropagation();
+          const point = mapRef.current?.project([stop.lon, stop.lat]);
+          if (point) setPopupAnchor({ x: point.x, y: point.y });
           setSelected({ stop, journey });
           setSheetExpanded(true);
         });
@@ -611,12 +674,70 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
   const focusStop = (stop: MapStop, journey: JourneyMap) => {
     setSelected({ stop, journey });
     setSheetExpanded(true);
+    const host = mapHostRef.current;
+    if (host) setPopupAnchor({ x: host.clientWidth / 2, y: host.clientHeight / 2 });
     mapRef.current?.flyTo({
       center: [stop.lon, stop.lat],
       zoom: Math.max(mapRef.current.getZoom(), 6.6),
       duration: 700,
     });
   };
+
+  const selectEra = (next: AtlasEra) => {
+    setEraId(next.id);
+    setSelected(null);
+    setOpenPanel(null);
+    if (next.mapIds[0]) setSelectedMapId(next.mapIds[0]);
+  };
+
+  const selectRoute = (mapId: string) => {
+    setSelectedMapId(mapId);
+    setEraId(eraForMapId(mapId));
+    setSelected(null);
+    setOpenPanel(null);
+  };
+
+  /** Evento da linha do tempo: enquadra o mapa e abre a passagem. */
+  const openTimelineEvent = (event: AtlasTimelineEvent) => {
+    setEraId(event.eraId);
+    setSelectedMapId(event.mapId);
+    setOpenPanel(null);
+    mapRef.current?.flyTo({
+      center: [event.lon, event.lat],
+      zoom: Math.max(mapRef.current.getZoom(), 6.4),
+      duration: 750,
+    });
+    const journey = ALL_JOURNEYS.find((j) => j.id === event.mapId);
+    const stop = journey?.stops.find(
+      (st) => st.bookId === event.bookId && st.chapter === event.chapter && st.verse === event.verse,
+    );
+    if (journey && stop) setSelected({ stop, journey });
+    if (eventTimerRef.current) window.clearTimeout(eventTimerRef.current);
+    eventTimerRef.current = window.setTimeout(() => {
+      onOpenPassage(
+        stop ?? {
+          name: event.title,
+          lat: event.lat,
+          lon: event.lon,
+          refLabel: event.refLabel,
+          bookId: event.bookId,
+          chapter: event.chapter,
+          verse: event.verse,
+          note: event.note,
+        },
+      );
+    }, 900);
+  };
+
+  const eraEvents = ATLAS_EVENTS.filter((event) => event.eraId === eraId);
+  const cityProfile = selected ? getCityProfile(selected.stop.name) : null;
+  const cityMoments = selected
+    ? ALL_JOURNEYS.flatMap((journey) =>
+        journey.stops
+          .filter((stop) => stop.name === selected.stop.name)
+          .map((stop) => ({ stop, journey })),
+      )
+    : [];
 
   const selectedIndex = selected
     ? selected.journey.stops.findIndex(
@@ -657,7 +778,10 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
         {tilesFailed ? (
           <FallbackCoastline
             journeys={visibleJourneys}
+            center={era.center}
             onSelect={(value) => {
+              const host = mapHostRef.current;
+              if (host) setPopupAnchor({ x: host.clientWidth / 2, y: host.clientHeight / 2 });
               setSelected(value);
               setSheetExpanded(true);
             }}
@@ -721,11 +845,7 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
                           type="button"
                           role="option"
                           aria-selected={active}
-                          onClick={() => {
-                            setSelectedMapId(chip.id);
-                            setSelected(null);
-                            setOpenPanel(null);
-                          }}
+                          onClick={() => selectRoute(chip.id)}
                           className="flex min-h-[44px] w-full items-center gap-2.5 rounded-xl px-3 text-left text-sm font-semibold"
                           style={{
                             background: active
@@ -834,7 +954,7 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
         {/* Crédito do fundo ativo: pequeno, no canto, sempre visível
             (o crédito completo fica no cartão inferior). */}
         <span
-          className={`absolute bottom-[74px] right-2 rounded px-1.5 py-0.5 text-[9.5px] leading-tight sm:bottom-2 ${
+          className={`absolute bottom-[156px] right-2 rounded px-1.5 py-0.5 text-[9.5px] leading-tight sm:bottom-2 ${
             sheetExpanded ? 'hidden sm:block' : ''
           }`}
           style={{
@@ -923,23 +1043,96 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
           </span>
         ) : null}
 
-        {/* Cartão inferior com as especificações bíblicas */}
+        {/* Celular: aba de baixo para cima. Web com cidade tocada:
+            pop-up ao lado do ponto clicado, sobre o mapa visível, sem
+            borrão e sem escurecer a tela (pedido de Genildo). */}
         <section
-          aria-label={selected ? `Cidade: ${selected.stop.name}` : `Rota: ${activeTitle}`}
-          className="absolute inset-x-0 bottom-0 flex flex-col rounded-t-[28px] border-t shadow-[0_-8px_30px_rgba(15,35,55,0.25)] transition-[max-height] duration-300 sm:inset-x-auto sm:bottom-3 sm:left-3 sm:w-[410px] sm:rounded-[28px] sm:border"
+          key={selected && isWeb ? `popup-${selected.stop.name}` : 'sheet'}
+          aria-label={selected ? `Raio-X da cidade: ${selected.stop.name}` : `Rota: ${activeTitle}`}
+          className={
+            selected && isWeb
+              ? 'dalet-atlas-popup absolute z-20 flex w-[400px] flex-col rounded-[24px] border shadow-[0_18px_50px_rgba(15,35,55,0.35)]'
+              : 'absolute inset-x-0 bottom-0 z-10 flex flex-col rounded-t-[28px] border-t shadow-[0_-8px_30px_rgba(15,35,55,0.25)] transition-[max-height] duration-300 sm:inset-x-auto sm:bottom-3 sm:left-3 sm:w-[410px] sm:rounded-[28px] sm:border'
+          }
           style={{
             background: 'var(--dalet-surface)',
             borderColor: 'var(--dalet-border)',
             color: 'var(--dalet-ink)',
-            maxHeight: sheetExpanded ? '52%' : '68px',
+            ...(selected && isWeb
+              ? (() => {
+                  const host = mapHostRef.current;
+                  const w = host?.clientWidth ?? 1200;
+                  const h = host?.clientHeight ?? 800;
+                  const anchor = popupAnchor ?? { x: w / 2, y: h / 2 };
+                  const width = 400;
+                  const left =
+                    anchor.x > w / 2
+                      ? Math.max(12, anchor.x - width - 20)
+                      : Math.min(anchor.x + 20, Math.max(12, w - width - 12));
+                  const top = Math.min(
+                    Math.max(12, anchor.y - 110),
+                    Math.max(12, h - 600),
+                  );
+                  return { left, top, maxHeight: 'min(78%, 640px)' };
+                })()
+              : { maxHeight: sheetExpanded ? (selected ? '78%' : '58%') : '148px' }),
           }}
+          onClick={(event) => event.stopPropagation()}
         >
+          {!(selected && isWeb) ? (
+            <div className="shrink-0 px-4 pt-2.5" aria-label="Linha do tempo">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="min-w-0 truncate text-[13px] font-bold">
+                  {era.label}
+                  {era.status === 'em-preparacao' ? (
+                    <span style={{ color: 'var(--dalet-ink-muted)' }}> · em preparação</span>
+                  ) : null}
+                </span>
+                <span
+                  className="shrink-0 text-[11px] font-medium"
+                  style={{ color: 'var(--dalet-ink-muted)' }}
+                >
+                  {era.dateLabel}
+                </span>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={ATLAS_ERAS.length - 1}
+                step={1}
+                value={ATLAS_ERAS.findIndex((e) => e.id === eraId)}
+                onChange={(event) => selectEra(ATLAS_ERAS[Number(event.target.value)])}
+                aria-label="Arrastar a linha do tempo por época"
+                className="mt-1 h-8 w-full accent-[#8B6B2B]"
+              />
+              <div className="flex gap-1 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {ATLAS_ERAS.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-pressed={item.id === eraId}
+                    onClick={() => selectEra(item)}
+                    className="min-h-[32px] shrink-0 rounded-full border px-2.5 text-[11.5px] font-semibold"
+                    style={{
+                      borderColor: 'var(--dalet-border)',
+                      background:
+                        item.id === eraId ? 'var(--dalet-olive-800, #36472D)' : 'transparent',
+                      color: item.id === eraId ? '#fff' : 'var(--dalet-ink-muted)',
+                      opacity: item.status === 'em-preparacao' && item.id !== eraId ? 0.65 : 1,
+                    }}
+                  >
+                    {item.shortLabel}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null}
           <button
             type="button"
             aria-expanded={sheetExpanded}
             aria-label={sheetExpanded ? 'Recolher o cartão' : 'Expandir o cartão'}
             onClick={() => setSheetExpanded((value) => !value)}
-            className="flex w-full shrink-0 flex-col items-center px-4 pb-1 pt-2"
+            className={`flex w-full shrink-0 flex-col items-center px-4 pb-1 pt-1 ${selected && isWeb ? 'hidden' : ''}`}
           >
             <span
               aria-hidden
@@ -952,7 +1145,7 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
                 style={{ color: 'var(--dalet-ink-muted)' }}
               >
                 <ChevronDown size={13} aria-hidden />
-                {selected ? 'Cidade selecionada' : 'Sobre esta rota'}
+                {selected ? 'Raio-X da cidade' : 'Sobre esta época'}
               </span>
             ) : (
               <span className="mt-1 flex w-full items-center justify-center gap-2">
@@ -971,7 +1164,7 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
             )}
           </button>
 
-          <div className={`min-h-0 overflow-y-auto px-4 pb-4 ${sheetExpanded ? '' : 'hidden'}`}>
+          <div className={`min-h-0 overflow-y-auto px-4 pb-4 ${sheetExpanded || (selected && isWeb) ? '' : 'hidden'}`}>
             {selected ? (
               <div>
                 <div className="flex items-start justify-between gap-3">
@@ -1004,6 +1197,80 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
                   </button>
                 </div>
                 <p className="mt-2 text-[15px] leading-relaxed">{selected.stop.note}</p>
+                {cityProfile ? (
+                  <div className="mt-3">
+                    {cityProfile.image ? (
+                      <figure>
+                        <img
+                          src={cityProfile.image.src}
+                          alt={cityProfile.image.caption}
+                          loading="lazy"
+                          className="aspect-[16/10] w-full rounded-2xl object-cover"
+                        />
+                        <figcaption
+                          className="mt-1.5 text-[11.5px] leading-snug"
+                          style={{ color: 'var(--dalet-ink-muted)' }}
+                        >
+                          {cityProfile.image.caption}{' '}
+                          <span className="font-medium">{cityProfile.image.credit}</span>
+                        </figcaption>
+                      </figure>
+                    ) : null}
+                    <p className="mt-3 text-[13px] font-semibold">
+                      Hoje: <span className="font-medium">{cityProfile.modernName}</span>
+                    </p>
+                    <p className="mt-1.5 text-[15px] leading-relaxed">{cityProfile.summary}</p>
+                    <div className="mt-2.5 flex flex-wrap gap-1.5" aria-label="Personagens ligados">
+                      {cityProfile.people.map((person) => (
+                        <span
+                          key={person}
+                          className="rounded-full border px-2.5 py-1 text-[12px] font-semibold"
+                          style={{ borderColor: 'var(--dalet-border)' }}
+                        >
+                          {person}
+                        </span>
+                      ))}
+                    </div>
+                    <h3 className="mt-4 text-[15px] font-semibold">
+                      Linha do tempo de {selected.stop.name}
+                    </h3>
+                    <ol className="mt-1.5 grid gap-1.5">
+                      {cityMoments.map(({ stop, journey }, index) => (
+                        <li key={`${journey.id}-${stop.refLabel}-${index}`}>
+                          <button
+                            type="button"
+                            onClick={() => onOpenPassage(stop)}
+                            className="flex w-full items-start gap-2.5 rounded-2xl border px-3 py-2 text-left"
+                            style={{ borderColor: 'var(--dalet-border)' }}
+                          >
+                            <span
+                              aria-hidden
+                              className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full"
+                              style={{ background: journey.color }}
+                            />
+                            <span className="min-w-0">
+                              <span className="block text-sm font-semibold leading-tight">
+                                {stop.refLabel} · {journey.shortTitle}
+                              </span>
+                              <span
+                                className="mt-0.5 block text-[13px] leading-snug"
+                                style={{ color: 'var(--dalet-ink-muted)' }}
+                              >
+                                {stop.note}
+                              </span>
+                            </span>
+                          </button>
+                        </li>
+                      ))}
+                    </ol>
+                    <p
+                      className="mt-3 text-[11px] font-medium"
+                      style={{ color: 'var(--dalet-ink-muted)' }}
+                    >
+                      Raio-X: resumo nosso · não revisado. Toque numa referência para abrir no Leitor.
+                    </p>
+                  </div>
+                ) : null}
                 <button
                   type="button"
                   onClick={() => onOpenPassage(selected.stop)}
@@ -1051,16 +1318,53 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
                   {activeTitle}
                 </h2>
                 <p className="mt-0.5 text-sm" style={{ color: 'var(--dalet-ink-muted)' }}>
-                  {activeSubtitle}. Toque numa cidade do mapa ou numa parada
-                  abaixo para ver a passagem.
+                  {activeSubtitle}.{' '}
+                  {era.status === 'em-preparacao'
+                    ? era.summary
+                    : 'Arraste a linha do tempo para mudar de época; toque numa cidade para o raio-X dela.'}
                 </p>
+                {era.status === 'pronto' ? (
+                  <p className="mt-1 text-[13px]" style={{ color: 'var(--dalet-ink-muted)' }}>
+                    {era.summary}
+                  </p>
+                ) : null}
+                {eraEvents.length > 0 ? (
+                  <div className="mt-3">
+                    <h3 className="text-[15px] font-semibold">Eventos da época</h3>
+                    <ol className="mt-1.5 grid gap-1.5">
+                      {eraEvents.map((event) => (
+                        <li key={event.id}>
+                          <button
+                            type="button"
+                            onClick={() => openTimelineEvent(event)}
+                            className="w-full rounded-2xl border px-3 py-2 text-left"
+                            style={{ borderColor: 'var(--dalet-border)' }}
+                          >
+                            <span className="block text-sm font-semibold leading-tight">
+                              {event.title}{' '}
+                              <span className="font-medium" style={{ color: 'var(--dalet-ink-muted)' }}>
+                                · {event.dateLabel} · {event.refLabel}
+                              </span>
+                            </span>
+                            <span
+                              className="mt-0.5 block text-[13px] leading-snug"
+                              style={{ color: 'var(--dalet-ink-muted)' }}
+                            >
+                              {event.note} Toque para enquadrar no mapa e abrir a passagem.
+                            </span>
+                          </button>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                ) : null}
 
                 <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1" aria-label="Legenda das rotas">
                   {visibleJourneys.map((journey) => (
                     <button
                       key={journey.id}
                       type="button"
-                      onClick={() => setSelectedMapId(journey.id)}
+                      onClick={() => selectRoute(journey.id)}
                       className="flex min-h-[32px] items-center gap-2 text-[13px] font-medium"
                     >
                       <span
@@ -1148,16 +1452,18 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
  */
 function FallbackCoastline({
   journeys,
+  center,
   onSelect,
 }: {
   journeys: JourneyMap[];
+  center: [number, number];
   onSelect: (selected: SelectedStop) => void;
 }) {
   const stops = journeys.flatMap((j) => j.stops);
-  const minLon = Math.min(...stops.map((s) => s.lon)) - 4;
-  const maxLon = Math.max(...stops.map((s) => s.lon)) + 4;
-  const minLat = Math.min(...stops.map((s) => s.lat)) - 3;
-  const maxLat = Math.max(...stops.map((s) => s.lat)) + 3;
+  const minLon = stops.length ? Math.min(...stops.map((s) => s.lon)) - 4 : center[0] - 18;
+  const maxLon = stops.length ? Math.max(...stops.map((s) => s.lon)) + 4 : center[0] + 18;
+  const minLat = stops.length ? Math.min(...stops.map((s) => s.lat)) - 3 : center[1] - 10;
+  const maxLat = stops.length ? Math.max(...stops.map((s) => s.lat)) + 3 : center[1] + 10;
   const project = (lat: number, lon: number) => ({
     x: ((lon - minLon) / (maxLon - minLon)) * 1000,
     y: ((maxLat - lat) / (maxLat - minLat)) * 620,
