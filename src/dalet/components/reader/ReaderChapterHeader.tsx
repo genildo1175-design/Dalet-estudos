@@ -59,6 +59,9 @@ export interface ReaderChapterHeaderProps {
   onFocusWebSearch: () => void;
   /** Pontinho na chave: há conteúdo extra para o versículo em foco. */
   toolsMenuHasExtra: boolean;
+  /** Botão do original (א/α): interruptor da faixa interlinear. */
+  interlinearOn: boolean;
+  onToggleInterlinear: () => void;
   openBookSelector: () => void;
   openPanelTab: (tab: 'contexto' | 'salvos' | 'historico', options?: { focusNote?: boolean }) => void;
   selectedEditionId: BibleTranslationId;
@@ -109,6 +112,8 @@ export function ReaderChapterHeader({
   onCollapseHeader,
   onFocusWebSearch,
   toolsMenuHasExtra,
+  interlinearOn,
+  onToggleInterlinear,
   openBookSelector,
   openPanelTab,
   selectedEditionId,
@@ -290,10 +295,23 @@ export function ReaderChapterHeader({
               </button>
               <button
                 type="button"
-                onClick={() => handleOpenStudyTool('biblia-interlinear')}
-                aria-label="Abrir Bíblia Interlinear no original"
-                title="Estudar este capítulo no original (hebraico/grego)"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full font-serif text-base font-semibold text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+                onClick={onToggleInterlinear}
+                aria-pressed={interlinearOn}
+                aria-label={
+                  interlinearOn
+                    ? 'Desligar o original embaixo de cada versículo'
+                    : 'Ligar o original embaixo de cada versículo, com transliteração e significado em português'
+                }
+                title={
+                  interlinearOn
+                    ? 'Original ligado — toque para voltar ao texto limpo'
+                    : `Original (${currentBook.testament === 'NT' ? 'grego' : 'hebraico'}) embaixo de cada versículo`
+                }
+                className={`inline-flex h-8 w-8 items-center justify-center rounded-full font-serif text-base font-semibold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                  interlinearOn
+                    ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                    : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)]'
+                }`}
               >
                 {currentBook.testament === 'NT' ? 'α' : 'א'}
               </button>
@@ -390,10 +408,23 @@ export function ReaderChapterHeader({
             <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
-                onClick={() => handleOpenStudyTool('biblia-interlinear')}
-                aria-label="Abrir Bíblia Interlinear no original"
-                title="Estudar este capítulo no original (hebraico/grego)"
-                className="inline-flex h-9 min-w-10 items-center justify-center rounded-full border border-[var(--dalet-border-strong)] bg-[var(--dalet-surface)] px-2.5 font-serif text-lg font-semibold text-[var(--dalet-olive-950)] hover:border-[var(--dalet-gold-600)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+                onClick={onToggleInterlinear}
+                aria-pressed={interlinearOn}
+                aria-label={
+                  interlinearOn
+                    ? 'Desligar o original embaixo de cada versículo'
+                    : 'Ligar o original embaixo de cada versículo, com transliteração e significado em português'
+                }
+                title={
+                  interlinearOn
+                    ? 'Original ligado — toque para voltar ao texto limpo'
+                    : `Original (${currentBook.testament === 'NT' ? 'grego' : 'hebraico'}) embaixo de cada versículo`
+                }
+                className={`inline-flex h-9 min-w-10 items-center justify-center rounded-full border px-2.5 font-serif text-lg font-semibold transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                  interlinearOn
+                    ? 'border-[var(--dalet-olive-900)] bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                    : 'border-[var(--dalet-border-strong)] bg-[var(--dalet-surface)] text-[var(--dalet-olive-950)] hover:border-[var(--dalet-gold-600)]'
+                }`}
               >
                 {currentBook.testament === 'NT' ? 'α' : 'א'}
               </button>

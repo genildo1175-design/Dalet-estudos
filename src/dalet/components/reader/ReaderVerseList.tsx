@@ -6,7 +6,7 @@
  * conector tem limite de ~128 KB por chamada. Manter cada arquivo do
  * Leitor abaixo de ~90 KB para a publicação continuar funcionando.
  */
-import type { Dispatch, SetStateAction } from 'react';
+import { useCallback, type Dispatch, type SetStateAction } from 'react';
 import { DaletButton, DaletIcon } from '../../ui';
 import {
   VERSE_HIGHLIGHT_OPTIONS,
@@ -21,8 +21,16 @@ import type { VerseAnnotation } from '../VerseStudyPanel';
 import { splitVerseWords } from '../../services/wordStudyService';
 import {
   readerFontFamilyStyle,
+  type ReaderDisplayPrefs,
   type ReaderFontFamily,
 } from '../../services/readerDisplayPrefs';
+import type { InterlinearWordToken } from '../../data/interlinearData';
+import type { ReaderInterlinearStatus } from '../../services/readerInterlinearService';
+import {
+  ReaderInterlinearControls,
+  ReaderInterlinearStrip,
+  type ReaderInterlinearShow,
+} from './ReaderInterlinearStrip';
 import { WORD_HIGHLIGHT_CLASS, makeVerseKey } from './readerShared';
 
 export interface ReaderVerseListProps {
@@ -65,6 +73,15 @@ export interface ReaderVerseListProps {
   /** Versículos com conteúdo extra real (comentário/estudo/piloto). */
   extraContentVerses: Set<number>;
   fontFamily: ReaderFontFamily;
+  /** Botão do original (א/α) ligado: faixa interlinear sob cada versículo. */
+  interlinearEnabled: boolean;
+  interlinearStatus: 'idle' | 'loading' | ReaderInterlinearStatus;
+  interlinearTokensByVerse: Map<number, InterlinearWordToken[]>;
+  interlinearMeaningByCode: Map<string, string>;
+  interlinearNotice: string;
+  interlinearShow: ReaderInterlinearShow;
+  onChangeInterlinearShow: (patch: Partial<ReaderDisplayPrefs>) => void;
+  onRetryInterlinear: () => void;
   studyMode: boolean;
   verseDensityClasses: { list: string; line: string; row: string };
   verses: ReaderVerse[];
@@ -110,17 +127,66 @@ export function ReaderVerseList({
   showInlineMarkers,
   extraContentVerses,
   fontFamily,
+  interlinearEnabled,
+  interlinearStatus,
+  interlinearTokensByVerse,
+  interlinearMeaningByCode,
+  interlinearNotice,
+  interlinearShow,
+  onChangeInterlinearShow,
+  onRetryInterlinear,
   studyMode,
   verseDensityClasses,
   verses,
   wordHighlightsByKey,
 }: ReaderVerseListProps) {
+  // Toque numa palavra da faixa interlinear abre a ficha Strong dela.
+  const handleOpenInterlinearToken = useCallback(
+    (token: InterlinearWordToken, verseNumber: number, verseText: string) => {
+      openWordStudy(token.originalWord, verseNumber, verseText, token.strongCode);
+    },
+    [openWordStudy],
+  );
+  const showInterlinear = interlinearEnabled && !annotationMode;
   return (
     <>
       {/* Área principal sempre centrada no texto bíblico — espaço máximo para leitura */}
       <div className="grid grid-cols-1 items-start">
         {/* Folha editorial do texto bíblico sem cabeçalho repetido acima */}
         <article className="w-full pb-6 pt-1 sm:pb-7 lg:pb-8">
+          {showInterlinear && !loadingChapter && !chapterError && (
+            <>
+              <ReaderInterlinearControls
+                testament={currentBook.testament}
+                show={interlinearShow}
+                onChangeShow={onChangeInterlinearShow}
+              />
+              {interlinearStatus === 'loading' && (
+                <p className="mb-3 text-sm text-[var(--dalet-ink-muted)]">
+                  Carregando o original do capítulo…
+                </p>
+              )}
+              {(interlinearStatus === 'error' ||
+                interlinearStatus === 'not_configured' ||
+                interlinearStatus === 'empty') && (
+                <div className="mb-3 flex flex-wrap items-center gap-2 text-sm text-[var(--dalet-ink-muted)]">
+                  <span>
+                    {interlinearNotice ||
+                      'O original deste capítulo não está disponível agora.'}
+                  </span>
+                  {interlinearStatus === 'error' && (
+                    <DaletButton
+                      variant="secondary"
+                      size="sm"
+                      onClick={onRetryInterlinear}
+                    >
+                      Tentar novamente
+                    </DaletButton>
+                  )}
+                </div>
+              )}
+            </>
+          )}
           {/* Lista integral dos versículos em coluna ampla e numeração discreta à esquerda */}
           <div className={`pb-4 ${verseDensityClasses.list}`}>
             {loadingChapter ? (
@@ -359,6 +425,36 @@ isNarrated && highlightTone === 'none'
                         </p>
                       </div>
                     </div>
+
+                    {/* Faixa interlinear (botão do original ligado):
+                        original, transliteração e significado em
+                        português embaixo do versículo. */}
+                    {showInterlinear && interlinearStatus === 'ready' && (
+                      <div className="pl-[38px] sm:pl-[42px]">
+                        {(interlinearTokensByVerse.get(verse.number)?.length ??
+                          0) > 0 ? (
+                          <ReaderInterlinearStrip
+                            tokens={
+                              interlinearTokensByVerse.get(verse.number) ?? []
+                            }
+                            meaningByCode={interlinearMeaningByCode}
+                            testament={currentBook.testament}
+                            verseNumber={verse.number}
+                            verseText={verse.text}
+                            showTransliteration={interlinearShow.transliteration}
+                            showMeaning={interlinearShow.meaning}
+                            showMorphology={interlinearShow.morphology}
+                            showStrong={interlinearShow.strong}
+                            onOpenToken={handleOpenInterlinearToken}
+                          />
+                        ) : (
+                          <p className="mt-1.5 border-t border-dashed border-[var(--dalet-border)] pt-1.5 text-xs text-[var(--dalet-ink-subtle)]">
+                            Sem palavras do original na base para este
+                            versículo.
+                          </p>
+                        )}
+                      </div>
+                    )}
 
                     {/* Micro-barra discreta de ações rápidas no versículo selecionado */}
                     {isSelected && !annotationMode && (
