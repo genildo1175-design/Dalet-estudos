@@ -45,6 +45,13 @@ export interface ReaderDisplayPrefs {
   interlinearMeaning: boolean;
   interlinearMorphology: boolean;
   interlinearStrong: boolean;
+  /**
+   * "Sempre aberto": ligado, ao acionar o botão do original a faixa
+   * abre em todos os versículos; desligado, cada versículo abre pela
+   * setinha do cabeçalho da faixa. Recolher/expandir um versículo
+   * continua possível nos dois modos.
+   */
+  interlinearAlwaysOpen: boolean;
 }
 
 export const READER_DISPLAY_PREFS_KEY = 'dalet_reader_display_prefs_v1';
@@ -62,6 +69,7 @@ export const DEFAULT_READER_DISPLAY_PREFS: ReaderDisplayPrefs = {
   interlinearMeaning: true,
   interlinearMorphology: false,
   interlinearStrong: true,
+  interlinearAlwaysOpen: true,
 };
 
 /**
@@ -148,6 +156,7 @@ function sanitizePrefs(raw: unknown): ReaderDisplayPrefs {
     interlinearMeaning: value.interlinearMeaning !== false,
     interlinearMorphology: value.interlinearMorphology === true,
     interlinearStrong: value.interlinearStrong !== false,
+    interlinearAlwaysOpen: value.interlinearAlwaysOpen !== false,
   };
 }
 

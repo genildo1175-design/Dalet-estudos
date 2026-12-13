@@ -10,6 +10,8 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronUp,
+  ChevronsDown,
+  ChevronsUp,
   Clock,
   Columns2,
   Compass,
@@ -103,6 +105,8 @@ export type DaletIconName =
   | 'chevron-right'
   | 'chevron-down'
   | 'chevron-up'
+  | 'chevrons-down'
+  | 'chevrons-up'
   | 'panel-open'
   | 'panel-close'
   | 'volume'
@@ -166,6 +170,8 @@ const ICON_COMPONENTS = {
   'chevron-right': ChevronRight,
   'chevron-down': ChevronDown,
   'chevron-up': ChevronUp,
+  'chevrons-down': ChevronsDown,
+  'chevrons-up': ChevronsUp,
   'panel-open': PanelRightOpen,
   'panel-close': PanelRightClose,
   volume: Volume2,

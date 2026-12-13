@@ -6,7 +6,15 @@
  * conector tem limite de ~128 KB por chamada. Manter cada arquivo do
  * Leitor abaixo de ~90 KB para a publicação continuar funcionando.
  */
-import { useCallback, type Dispatch, type SetStateAction } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type Dispatch,
+  type SetStateAction,
+} from 'react';
 import { DaletButton, DaletIcon } from '../../ui';
 import {
   VERSE_HIGHLIGHT_OPTIONS,
@@ -27,7 +35,6 @@ import {
 import type { InterlinearWordToken } from '../../data/interlinearData';
 import type { ReaderInterlinearStatus } from '../../services/readerInterlinearService';
 import {
-  ReaderInterlinearControls,
   ReaderInterlinearStrip,
   type ReaderInterlinearShow,
 } from './ReaderInterlinearStrip';
@@ -148,6 +155,61 @@ export function ReaderVerseList({
     [openWordStudy],
   );
   const showInterlinear = interlinearEnabled && !annotationMode;
+
+  // Faixa interlinear por versículo: "Sempre aberto" ligado abre
+  // todas ao ligar o original; desligado, cada versículo abre pela
+  // setinha. Recolher/expandir um versículo guarda uma exceção
+  // local (não salva), limpa ao trocar de capítulo ou ao alternar o
+  // "Sempre aberto". Os ajustes (pílulas) abrem num versículo por
+  // vez e valem para o capítulo todo.
+  const [interlinearOverrides, setInterlinearOverrides] = useState<
+    Record<number, boolean>
+  >({});
+  const [interlinearSettingsVerse, setInterlinearSettingsVerse] = useState<
+    number | null
+  >(null);
+  useEffect(() => {
+    setInterlinearOverrides({});
+    setInterlinearSettingsVerse(null);
+  }, [currentBook.id, currentChapter, interlinearEnabled]);
+  useEffect(() => {
+    setInterlinearOverrides({});
+  }, [interlinearShow.alwaysOpen]);
+  const alwaysOpenRef = useRef(interlinearShow.alwaysOpen);
+  alwaysOpenRef.current = interlinearShow.alwaysOpen;
+  const handleToggleInterlinearVerse = useCallback((verseNumber: number) => {
+    setInterlinearOverrides((prev) => {
+      const current = prev[verseNumber] ?? alwaysOpenRef.current;
+      return { ...prev, [verseNumber]: !current };
+    });
+  }, []);
+  const handleToggleInterlinearSettings = useCallback(
+    (verseNumber: number) => {
+      setInterlinearSettingsVerse((prev) =>
+        prev === verseNumber ? null : verseNumber,
+      );
+    },
+    [],
+  );
+  // Objeto estável para as faixas memoizadas não re-renderizarem à toa
+  // em capítulo longo (Salmo 119).
+  const stableInterlinearShow = useMemo<ReaderInterlinearShow>(
+    () => ({ ...interlinearShow }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [
+      interlinearShow.transliteration,
+      interlinearShow.meaning,
+      interlinearShow.morphology,
+      interlinearShow.strong,
+      interlinearShow.alwaysOpen,
+    ],
+  );
+  const onChangeShowRef = useRef(onChangeInterlinearShow);
+  onChangeShowRef.current = onChangeInterlinearShow;
+  const handleChangeInterlinearShow = useCallback(
+    (patch: Partial<ReaderDisplayPrefs>) => onChangeShowRef.current(patch),
+    [],
+  );
   return (
     <>
       {/* Área principal sempre centrada no texto bíblico — espaço máximo para leitura */}
@@ -156,11 +218,6 @@ export function ReaderVerseList({
         <article className="w-full pb-6 pt-1 sm:pb-7 lg:pb-8">
           {showInterlinear && !loadingChapter && !chapterError && (
             <>
-              <ReaderInterlinearControls
-                testament={currentBook.testament}
-                show={interlinearShow}
-                onChangeShow={onChangeInterlinearShow}
-              />
               {interlinearStatus === 'loading' && (
                 <p className="mb-3 text-sm text-[var(--dalet-ink-muted)]">
                   Carregando o original do capítulo…
@@ -441,14 +498,21 @@ isNarrated && highlightTone === 'none'
                             testament={currentBook.testament}
                             verseNumber={verse.number}
                             verseText={verse.text}
-                            showTransliteration={interlinearShow.transliteration}
-                            showMeaning={interlinearShow.meaning}
-                            showMorphology={interlinearShow.morphology}
-                            showStrong={interlinearShow.strong}
+                            show={stableInterlinearShow}
+                            expanded={
+                              interlinearOverrides[verse.number] ??
+                              stableInterlinearShow.alwaysOpen
+                            }
+                            onToggleExpanded={handleToggleInterlinearVerse}
+                            settingsOpen={
+                              interlinearSettingsVerse === verse.number
+                            }
+                            onToggleSettings={handleToggleInterlinearSettings}
+                            onChangeShow={handleChangeInterlinearShow}
                             onOpenToken={handleOpenInterlinearToken}
                           />
                         ) : (
-                          <p className="mt-1.5 border-t border-dashed border-[var(--dalet-border)] pt-1.5 text-xs text-[var(--dalet-ink-subtle)]">
+                          <p className="mt-2 border-l-2 border-[var(--dalet-gold-500)] pl-2.5 text-xs text-[var(--dalet-ink-subtle)] sm:pl-3">
                             Sem palavras do original na base para este
                             versículo.
                           </p>
