@@ -1,0 +1,1336 @@
+{
+ "bookId": "joa",
+ "chapter": 3,
+ "lexico": {
+  "intro": "João 3 junta duas conversas sobre o mesmo tema: quem vem do alto e como se entra no reino de Deus. Na primeira, Nicodemos visita Jesus de noite e ouve que é preciso nascer de novo — do alto. Na segunda, João Batista ensina seus discípulos a se alegrar com o crescimento de Jesus. Palavras como nascer, Espírito, crer, vida eterna, luz e testemunho costuram as duas cenas.",
+  "verses": [
+   {
+    "verse": 1,
+    "translation": "Havia um homem dos fariseus, chamado Nicodemos, uma autoridade dos judeus.",
+    "keywords": [
+     {
+      "code": "G5330",
+      "original": "Φαρισαῖος",
+      "transliteration": "Pharisaios",
+      "meaning": "fariseu",
+      "note": "Os fariseus eram o grupo zeloso pela lei e pelas tradições, e Nicodemos pertencia a ele. Isso o coloca entre os mais rigorosos na religião, justamente quem ouvirá que precisa nascer de novo."
+     },
+     {
+      "code": "G3530",
+      "original": "Νικόδημος",
+      "transliteration": "Nikodēmos",
+      "meaning": "Nicodemos",
+      "note": "Nicodemos é nome grego, comum entre judeus helenizados, dado ao visitante noturno. Ele voltará a aparecer defendendo Jesus e ajudando no sepultamento, mostrando um caminho lento de aproximação."
+     },
+     {
+      "code": "G0758",
+      "original": "ἄρχων",
+      "transliteration": "archōn",
+      "meaning": "autoridade, chefe, governante",
+      "note": "ἄρχων indica autoridade, chefe, alguém com posição de liderança entre os judeus. Nicodemos não é um curioso qualquer: fala de dentro da elite religiosa e política de Jerusalém."
+     },
+     {
+      "code": "G2453",
+      "original": "Ἰουδαῖος",
+      "transliteration": "Ioudaios",
+      "meaning": "judeu",
+      "note": "Os judeus, aqui, são o povo e suas lideranças em Jerusalém, contexto em que Nicodemos tem autoridade. A visita dele a Jesus acontece, portanto, com peso representativo, não só pessoal."
+     }
+    ],
+    "structure": "Apresentação do personagem em três pinceladas: grupo, nome e posição de autoridade. Cada dado aumenta o peso de quem procura Jesus na cena seguinte."
+   },
+   {
+    "verse": 2,
+    "translation": "Ele foi até Jesus de noite e disse: 'Rabi, sabemos que vieste de Deus como mestre, pois ninguém pode fazer estes sinais que tu fazes, se Deus não estiver com ele.'",
+    "keywords": [
+     {
+      "code": "G3571",
+      "original": "νύξ",
+      "transliteration": "nyx",
+      "meaning": "noite",
+      "note": "A visita de noite marca o tom reservado da conversa e contrasta com a luz de que Jesus falará no fim do capítulo. Nicodemos vem na escuridão, mas procura justamente aquele que é a luz."
+     },
+     {
+      "code": "G1492",
+      "original": "οἶδα",
+      "transliteration": "oida",
+      "meaning": "saber, conhecer",
+      "note": "O perfeito 'sabemos', no plural, mostra que Nicodemos fala também por outros que observaram os sinais. Ele traz uma conclusão de grupo, ainda que tenha vindo sozinho e de noite."
+     },
+     {
+      "code": "G1320",
+      "original": "διδάσκαλος",
+      "transliteration": "didaskalos",
+      "meaning": "mestre, professor",
+      "note": "Chamar Jesus de mestre vindo de Deus é reconhecimento real, mas ainda insuficiente diante do que Jesus revelará. Nicodemos o coloca como professor enviado; Jesus se apresentará como quem desceu do céu."
+     },
+     {
+      "code": "G4592",
+      "original": "σημεῖον",
+      "transliteration": "sēmeion",
+      "meaning": "sinal",
+      "note": "Sinais são os milagres enquanto apontam para além de si mesmos, para Deus que age por meio de Jesus. Nicodemos leu os sinais corretamente até certo ponto, mas Jesus o levará além deles."
+     }
+    ],
+    "structure": "Nicodemos abre com elogio baseado nos sinais, antes de qualquer pergunta. O reconhecimento é sincero, mas Jesus responderá indo muito além do que ele afirmou."
+   },
+   {
+    "verse": 3,
+    "translation": "Jesus respondeu: 'Em verdade, em verdade te digo: se alguém não nascer de novo — do alto —, não pode ver o reino de Deus.'",
+    "keywords": [
+     {
+      "code": "G1080",
+      "original": "γεννάω",
+      "transliteration": "gennaō",
+      "meaning": "gerar, nascer",
+      "note": "O aoristo passivo subjuntivo, 'nascer/ser gerado', coloca a ação fora do controle de quem nasce. Ninguém gera a si mesmo para o reino; esse nascimento é recebido, como já dizia [[1:13]]."
+     },
+     {
+      "code": "G0509",
+      "original": "ἄνωθεν",
+      "transliteration": "anōthen",
+      "meaning": "de novo, do alto, desde o princípio",
+      "note": "ἄνωθεν carrega duplo sentido: outra vez, de novo, e também do alto, de cima. O diálogo inteiro joga com os dois sentidos: Nicodemos ouve repetição; Jesus fala de origem celestial."
+     },
+     {
+      "code": "G0932",
+      "original": "βασιλεία",
+      "transliteration": "basileia",
+      "meaning": "reino, reinado",
+      "note": "O reino de Deus é o reinado de Deus em ação, e é ele que está em jogo na conversa. Não se trata de entrar num lugar distante, mas de participar da vida sob o governo de Deus."
+     },
+     {
+      "code": "G3708",
+      "original": "ὁράω",
+      "transliteration": "horaō",
+      "meaning": "ver",
+      "note": "Ver o reino, no infinitivo aoristo, é percebê-lo e dele participar, não apenas observá-lo de fora. Sem nascer do alto, nem sequer se enxerga essa realidade que Jesus anuncia."
+     }
+    ],
+    "structure": "A resposta de Jesus muda o rumo da conversa e coloca a condição decisiva logo no início. A fórmula solene 'em verdade, em verdade' marca o peso da declaração."
+   },
+   {
+    "verse": 4,
+    "translation": "Nicodemos disse: 'Como pode um homem nascer sendo velho? Pode entrar segunda vez no ventre da mãe e nascer?'",
+    "keywords": [
+     {
+      "code": "G4459",
+      "original": "πῶς",
+      "transliteration": "pōs",
+      "meaning": "como? de que modo?",
+      "note": "O 'como?' de Nicodemos expressa impossibilidade prática diante do que ouviu. Ele mede a palavra de Jesus pelas possibilidades humanas e conclui que aquilo não pode acontecer."
+     },
+     {
+      "code": "G1088",
+      "original": "γέρων",
+      "transliteration": "gerōn",
+      "meaning": "velho, idoso",
+      "note": "Ser velho torna o novo nascimento absurdo aos olhos de Nicodemos, que pensa em termos de corpo e idade. A objeção dele revela que entendeu 'de novo' apenas como repetição física."
+     },
+     {
+      "code": "G2836",
+      "original": "κοιλία",
+      "transliteration": "koilia",
+      "meaning": "ventre, barriga",
+      "note": "O ventre da mãe é a imagem literal a que Nicodemos recorre para testar a frase de Jesus. Ele entende o nascimento só no plano físico, e é esse mal-entendido que faz o diálogo avançar."
+     },
+     {
+      "code": "G1208",
+      "original": "δεύτερος",
+      "transliteration": "deuteros",
+      "meaning": "segundo, segunda vez",
+      "note": "Segunda vez é a leitura que Nicodemos faz de ἄνωθεν: repetir o nascimento natural. Jesus corrigirá mostrando que o sentido decisivo é outro: nascer do alto, da água e do Espírito."
+     }
+    ],
+    "structure": "Mal-entendido típico do evangelho de João: Nicodemos ouve o sentido físico e Jesus fala do sentido espiritual. A pergunta dele faz a explicação avançar para o passo seguinte."
+   },
+   {
+    "verse": 5,
+    "translation": "Jesus respondeu: 'Em verdade, em verdade te digo: se alguém não nascer da água e do Espírito, não pode entrar no reino de Deus.'",
+    "keywords": [
+     {
+      "code": "G5204",
+      "original": "ὕδωρ",
+      "transliteration": "hydōr",
+      "meaning": "água",
+      "note": "A água aparece ligada ao nascimento novo, ao lado do Espírito, sem ser separada dele. A imagem reúne purificação e vida nova, e ecoa o batismo que atravessa todo o capítulo."
+     },
+     {
+      "code": "G4151",
+      "original": "πνεῦμα",
+      "transliteration": "pneuma",
+      "meaning": "Espírito, vento, sopro",
+      "note": "O Espírito é o agente do novo nascimento, aquele que gera a vida que a carne não pode produzir. Sem ele, falar de nascer de novo seria apenas repetir a origem natural."
+     },
+     {
+      "code": "G1525",
+      "original": "εἰσέρχομαι",
+      "transliteration": "eiserchomai",
+      "meaning": "entrar",
+      "note": "De 'ver' o reino, em [[3:3]], Jesus passa a 'entrar' nele, intensificando a exigência. Não basta perceber de longe; é preciso entrar, e a porta é o nascimento da água e do Espírito."
+     },
+     {
+      "code": "G0932",
+      "original": "βασιλεία",
+      "transliteration": "basileia",
+      "meaning": "reino",
+      "note": "O reino volta como destino de quem nasce da água e do Espírito. A repetição da frase solene mostra que Jesus não muda de assunto: aprofunda a mesma condição anunciada antes."
+     }
+    ],
+    "structure": "Repetição solene da condição, agora explicada como nascer da água e do Espírito. Jesus não recua diante do mal-entendido; aprofunda a mesma verdade com outras palavras."
+   },
+   {
+    "verse": 6,
+    "translation": "'O que nasceu da carne é carne; o que nasceu do Espírito é espírito.'",
+    "keywords": [
+     {
+      "code": "G4561",
+      "original": "σάρξ",
+      "transliteration": "sarx",
+      "meaning": "carne",
+      "note": "Carne nomeia a origem natural e seu produto: o que nasce da carne é carne. A frase não despreza o corpo; afirma o limite de uma vida gerada apenas no plano humano."
+     },
+     {
+      "code": "G4151",
+      "original": "πνεῦμα",
+      "transliteration": "pneuma",
+      "meaning": "Espírito, espírito",
+      "note": "Espírito, com maiúscula como agente e minúscula como resultado, mostra correspondência de natureza. Quem é gerado pelo Espírito de Deus recebe vida espiritual, de outra ordem que a natural."
+     },
+     {
+      "code": "G1080",
+      "original": "γεννάω",
+      "transliteration": "gennaō",
+      "meaning": "gerar, nascer",
+      "note": "O particípio perfeito passivo, 'o que foi gerado', indica estado resultante da geração recebida. Cada nascimento carrega a natureza da sua origem, e é isso que o paralelismo quer gravar."
+     }
+    ],
+    "structure": "Paralelismo de origens: cada nascimento gera conforme a sua fonte, carne ou Espírito. A frase curta e simétrica grava o princípio que sustenta toda a conversa."
+   },
+   {
+    "verse": 7,
+    "translation": "'Não te admires de eu te dizer: é necessário que nasçais de novo — do alto.'",
+    "keywords": [
+     {
+      "code": "G2296",
+      "original": "θαυμάζω",
+      "transliteration": "thaumazō",
+      "meaning": "admirar-se, espantar-se",
+      "note": "Jesus antecipa o espanto de Nicodemos e pede que ele não se admire da exigência. O espanto é compreensível, mas não deve fechar os ouvidos para a necessidade anunciada."
+     },
+     {
+      "code": "G1210",
+      "original": "δεῖ",
+      "transliteration": "dei",
+      "meaning": "é necessário, deve",
+      "note": "δεῖ expressa necessidade, não opção nem conselho: é preciso nascer do alto. A palavra volta neste capítulo para a elevação do Filho do Homem e para o crescimento de Jesus, em [[3:14]] e [[3:30]]."
+     },
+     {
+      "code": "G0509",
+      "original": "ἄνωθεν",
+      "transliteration": "anōthen",
+      "meaning": "de novo, do alto",
+      "note": "ἄνωθεν é repetido agora com o verbo no plural, 'nasçais', ampliando o alcance da exigência. O que foi dito a Nicodemos vale para todos, inclusive para quem o enviou ou o acompanhava em pensamento."
+     }
+    ],
+    "structure": "Do singular ao plural, a exigência se amplia de Nicodemos para todos os que ele representa. O 'é necessário' impede tratar o novo nascimento como opção para alguns."
+   },
+   {
+    "verse": 8,
+    "translation": "'O vento sopra onde quer; ouves o seu som, mas não sabes de onde vem nem para onde vai. Assim é todo aquele que nasceu do Espírito.'",
+    "keywords": [
+     {
+      "code": "G4151",
+      "original": "πνεῦμα",
+      "transliteration": "pneuma",
+      "meaning": "vento, Espírito, sopro",
+      "note": "A mesma palavra significa vento, sopro e Espírito, e o trocadilho sustenta toda a imagem. Como o vento, o Espírito age com liberdade que não se controla nem se prevê por completo."
+     },
+     {
+      "code": "G4154",
+      "original": "πνέω",
+      "transliteration": "pneō",
+      "meaning": "soprar",
+      "note": "Soprar descreve a ação livre do vento, que se move sem pedir permissão. Aplicado ao Espírito, o verbo mostra que o novo nascimento não obedece a esquemas humanos de controle."
+     },
+     {
+      "code": "G2309",
+      "original": "θέλω",
+      "transliteration": "thelō",
+      "meaning": "querer, desejar",
+      "note": "'Onde quer' sublinha a liberdade do vento e, por analogia, a do Espírito. Deus não é administrado por instituições nem por expectativas; ele sopra onde quer e gera vida nova."
+     },
+     {
+      "code": "G5456",
+      "original": "φωνή",
+      "transliteration": "phōnē",
+      "meaning": "som, voz",
+      "note": "O som ou voz do vento é o que se ouve: percebem-se os efeitos sem dominar a origem nem o destino. Assim também se reconhece quem nasceu do Espírito pelos frutos, não pelo controle do processo."
+     }
+    ],
+    "structure": "A imagem do vento explica, por analogia, a liberdade e o mistério do agir do Espírito. Ouvem-se os efeitos, sem controlar origem nem destino, assim é quem nasceu do Espírito."
+   },
+   {
+    "verse": 9,
+    "translation": "Nicodemos respondeu: 'Como pode acontecer isso?'",
+    "keywords": [
+     {
+      "code": "G4459",
+      "original": "πῶς",
+      "transliteration": "pōs",
+      "meaning": "como?",
+      "note": "O 'como?' volta, agora mais curto e sem a imagem do ventre. Nicodemos já não argumenta com o absurdo físico; pergunta, perplexo, como tal coisa pode acontecer."
+     },
+     {
+      "code": "G1410",
+      "original": "δύναμαι",
+      "transliteration": "dynamai",
+      "meaning": "poder",
+      "note": "O verbo poder questiona a possibilidade mesma do novo nascimento. A pergunta expõe o limite de quem só conhece a geração natural e ainda não entendeu a ação do Espírito."
+     },
+     {
+      "code": "G1096",
+      "original": "γίνομαι",
+      "transliteration": "ginomai",
+      "meaning": "acontecer, vir a ser",
+      "note": "γίνομαι, vir a ser ou acontecer, é o verbo das coisas que passam a existir, como em [[1:3]]. Nicodemos pergunta como esse nascimento pode vir a ser, e Jesus responderá falando de testemunho e do Filho levantado."
+     }
+    ],
+    "structure": "Pergunta breve que expõe o limite do entendimento de Nicodemos diante do mistério. O diálogo chega ao ponto em que só o testemunho de quem desceu do céu pode responder."
+   },
+   {
+    "verse": 10,
+    "translation": "Jesus respondeu: 'Tu és o mestre de Israel e não entendes estas coisas?'",
+    "keywords": [
+     {
+      "code": "G1320",
+      "original": "διδάσκαλος",
+      "transliteration": "didaskalos",
+      "meaning": "mestre",
+      "note": "Com artigo definido, 'o mestre de Israel' indica o professor reconhecido e autorizado do povo. A ironia é forte: justamente quem ensina Israel não compreende o ensino sobre o novo nascimento."
+     },
+     {
+      "code": "G2474",
+      "original": "Ἰσραήλ",
+      "transliteration": "Israēl",
+      "meaning": "Israel",
+      "note": "Israel é o povo ensinado por Nicodemos e destinatário das promessas de Deus. Se o mestre de Israel não entende, a conversa expõe uma cegueira mais ampla das lideranças."
+     },
+     {
+      "code": "G1097",
+      "original": "γινώσκω",
+      "transliteration": "ginōskō",
+      "meaning": "conhecer, entender",
+      "note": "Conhecer, aqui, é compreender de fato, não acumular informação religiosa. A cobrança de Jesus é de entendimento vivo das Escrituras que Nicodemos já conhecia de cor."
+     }
+    ],
+    "structure": "Repreensão irônica: o mestre reconhecido de Israel não compreende o básico do reino. A frase expõe a distância entre posição religiosa e entendimento verdadeiro."
+   },
+   {
+    "verse": 11,
+    "translation": "'Em verdade, em verdade te digo: falamos do que sabemos e testemunhamos do que vimos, mas vós não recebeis o nosso testemunho.'",
+    "keywords": [
+     {
+      "code": "G1492",
+      "original": "οἶδα",
+      "transliteration": "oida",
+      "meaning": "saber",
+      "note": "Jesus fala no plural, 'sabemos', a partir de conhecimento direto e não de boato. O perfeito de οἶδα indica saber firme, de quem conhece o céu de onde veio."
+     },
+     {
+      "code": "G3708",
+      "original": "ὁράω",
+      "transliteration": "horaō",
+      "meaning": "ver",
+      "note": "Testemunhar o que se viu liga o ensino de Jesus à sua origem celestial. Ele não especula sobre Deus; fala do que viu junto do Pai, como já afirmava [[1:18]]."
+     },
+     {
+      "code": "G3140",
+      "original": "μαρτυρέω",
+      "transliteration": "martyreō",
+      "meaning": "testemunhar",
+      "note": "Dar testemunho é a atividade que atravessa o capítulo, de Jesus a João Batista. Aqui, o testemunho de Jesus sobre o novo nascimento esbarra na recusa dos ouvintes."
+     },
+     {
+      "code": "G3141",
+      "original": "μαρτυρία",
+      "transliteration": "martyria",
+      "meaning": "testemunho",
+      "note": "O testemunho não recebido mostra que o problema não é falta de evidência, mas de acolhimento. O plural 'vós' amplia a recusa para além de Nicodemos, alcançando suas lideranças."
+     }
+    ],
+    "structure": "Solenidade e contraste organizam o versículo: nós sabemos e testemunhamos, vós não recebeis. O problema passa a ser a recusa do testemunho, não a falta de prova."
+   },
+   {
+    "verse": 12,
+    "translation": "'Se vos falei das coisas terrenas e não credes, como crereis se vos falar das celestiais?'",
+    "keywords": [
+     {
+      "code": "G1919",
+      "original": "ἐπίγειος",
+      "transliteration": "epigeios",
+      "meaning": "terreno, da terra",
+      "note": "Coisas terrenas são as realidades do reino ilustradas com imagens da terra, como nascimento e vento. Se nem essas são cridas, o caminho para as celestiais fica ainda mais difícil."
+     },
+     {
+      "code": "G4100",
+      "original": "πιστεύω",
+      "transliteration": "pisteuō",
+      "meaning": "crer",
+      "note": "Crer aparece nos dois níveis da frase, no presente da incredulidade e no futuro da pergunta. A fé é o ponto decisivo: sem ela, nem o terreno nem o celestial são recebidos."
+     },
+     {
+      "code": "G2032",
+      "original": "ἐπουράνιος",
+      "transliteration": "epouranios",
+      "meaning": "celestial, do céu",
+      "note": "Coisas celestiais são as realidades próprias do céu, de onde o Filho desceu. Jesus prepara a revelação seguinte, sobre sua descida e elevação, que exige fé ainda maior."
+     }
+    ],
+    "structure": "Argumento do menor para o maior opõe coisas terrenas a coisas celestiais. Se o ilustrado com imagens da terra não é crido, o celestial exigirá ainda mais fé."
+   },
+   {
+    "verse": 13,
+    "translation": "'Ninguém subiu ao céu, senão aquele que desceu do céu: o Filho do Homem.'",
+    "keywords": [
+     {
+      "code": "G0305",
+      "original": "ἀναβαίνω",
+      "transliteration": "anabainō",
+      "meaning": "subir",
+      "note": "Subir ao céu representaria acesso próprio a Deus e conhecimento direto das coisas celestiais. O perfeito negado afirma que ninguém fez esse caminho por si mesmo."
+     },
+     {
+      "code": "G3772",
+      "original": "οὐρανός",
+      "transliteration": "ouranos",
+      "meaning": "céu",
+      "note": "O céu é origem e destino do Filho do Homem, o lugar de onde ele desceu e para onde voltará. A palavra costura o capítulo, do nascimento do alto ao dom dado do céu."
+     },
+     {
+      "code": "G2597",
+      "original": "καταβαίνω",
+      "transliteration": "katabainō",
+      "meaning": "descer",
+      "note": "Descer indica que a iniciativa é de cima para baixo: ele veio do céu aos homens. Não é o homem que sobe a Deus; é o Filho que desce para revelar e salvar."
+     },
+     {
+      "code": "G0444",
+      "original": "ἄνθρωπος",
+      "transliteration": "anthrōpos",
+      "meaning": "ser humano",
+      "note": "Filho do Homem é o título com que Jesus fala de si mesmo, unindo humanidade real e origem celestial. É ele a ponte entre céu e terra de que a conversa precisava."
+     }
+    ],
+    "structure": "A exclusividade do Filho do Homem como ponte entre céu e terra é afirmada sem rodeio. Ninguém subiu; ele desceu, e por isso pode falar das coisas celestiais."
+   },
+   {
+    "verse": 14,
+    "translation": "'E como Moisés levantou a serpente no deserto, assim é necessário que o Filho do Homem seja levantado,'",
+    "keywords": [
+     {
+      "code": "G3475",
+      "original": "Μωϋσῆς",
+      "transliteration": "Mōysēs",
+      "meaning": "Moisés",
+      "note": "Moisés, autoridade máxima das Escrituras para Nicodemos, é invocado por Jesus como precedente. A serpente levantada no deserto, sob Moisés, prefigura a elevação do Filho do Homem."
+     },
+     {
+      "code": "G5312",
+      "original": "ὑψόω",
+      "transliteration": "hypsoō",
+      "meaning": "levantar, erguer, exaltar",
+      "note": "ὑψόω significa levantar, erguer e também exaltar, e a mesma palavra serve para a serpente e para Jesus. Ser levantado na cruz será, paradoxalmente, sua exaltação diante do mundo."
+     },
+     {
+      "code": "G3789",
+      "original": "ὄφις",
+      "transliteration": "ophis",
+      "meaning": "serpente",
+      "note": "A serpente de bronze erguida no deserto era sinal de cura para quem a olhava com fé. Jesus usa essa memória conhecida de Nicodemos para explicar o sentido da própria morte."
+     },
+     {
+      "code": "G1210",
+      "original": "δεῖ",
+      "transliteration": "dei",
+      "meaning": "é necessário",
+      "note": "É necessário, outra vez: a elevação do Filho do Homem não é acidente nem derrota imprevista. Faz parte do plano de Deus para dar vida eterna a quem crê, como diz o versículo seguinte."
+     }
+    ],
+    "structure": "Comparação com Moisés no formato 'como... assim': a serpente levantada prefigura o Filho levantado. O versículo fica suspenso e se completa na finalidade do seguinte."
+   },
+   {
+    "verse": 15,
+    "translation": "'para que todo aquele que nele crê tenha vida eterna.'",
+    "keywords": [
+     {
+      "code": "G4100",
+      "original": "πιστεύω",
+      "transliteration": "pisteuō",
+      "meaning": "crer, confiar",
+      "note": "O particípio presente, todo aquele que crê, apresenta a fé como atitude contínua de confiança nele. A promessa não é para um grupo fechado, mas para todo o que nele crê."
+     },
+     {
+      "code": "G2192",
+      "original": "ἔχω",
+      "transliteration": "echō",
+      "meaning": "ter, possuir",
+      "note": "Ter vida eterna, no subjuntivo presente, é posse já iniciada e não apenas esperança distante. Quem crê já tem, desde agora, a vida que a elevação do Filho torna possível."
+     },
+     {
+      "code": "G2222",
+      "original": "ζωή",
+      "transliteration": "zōē",
+      "meaning": "vida",
+      "note": "Vida aqui é a vida de Deus comunicada ao crente, a mesma que estava no Verbo desde [[1:4]]. Não é só continuar existindo, mas participar da vida que vem do alto."
+     },
+     {
+      "code": "G0166",
+      "original": "αἰώνιος",
+      "transliteration": "aiōnios",
+      "meaning": "eterno, da era vindoura",
+      "note": "Eterno qualifica essa vida como a vida da era vindoura, com qualidade e duração sem fim. Ela começa agora pela fé e não é interrompida pela morte."
+     }
+    ],
+    "structure": "A finalidade da elevação é declarada: vida eterna para todo aquele que nele crê. A frase curta fecha o movimento iniciado na comparação com a serpente."
+   },
+   {
+    "verse": 16,
+    "translation": "'Porque Deus amou o mundo de tal maneira que deu o seu Filho único, para que todo aquele que nele crê não pereça, mas tenha vida eterna.'",
+    "keywords": [
+     {
+      "code": "G0025",
+      "original": "ἀγαπάω",
+      "transliteration": "agapaō",
+      "meaning": "amar",
+      "note": "O aoristo 'amou' apresenta o amor de Deus como ato concreto e decisivo, não sentimento vago. Desse amor nasce o dom do Filho, e a frase inteira se explica a partir dele."
+     },
+     {
+      "code": "G2889",
+      "original": "κόσμος",
+      "transliteration": "kosmos",
+      "meaning": "mundo",
+      "note": "O mundo inteiro é o objeto do amor de Deus, inclusive o mundo que resiste à luz. A amplitude do objeto mede a amplitude do dom: ninguém está fora do alcance desse amor."
+     },
+     {
+      "code": "G3439",
+      "original": "μονογενής",
+      "transliteration": "monogenēs",
+      "meaning": "único, unigênito",
+      "note": "O Filho dado é o único, μονογενής, sem igual em sua relação com o Pai. Dar o único mostra o custo do amor; não foi um mensageiro qualquer que Deus entregou."
+     },
+     {
+      "code": "G4100",
+      "original": "πιστεύω",
+      "transliteration": "pisteuō",
+      "meaning": "crer",
+      "note": "Quem nele crê é o destinatário da promessa, em contraste com perecer. A fé não compra a vida eterna; recebe o dom que o amor de Deus já ofereceu no Filho."
+     }
+    ],
+    "structure": "Centro do capítulo em uma única frase encadeada: amor, dom do Filho, fé e vida eterna. Cada elo depende do anterior e todos nascem do amor de Deus pelo mundo."
+   },
+   {
+    "verse": 17,
+    "translation": "'Porque Deus não enviou o Filho ao mundo para julgar o mundo, mas para que o mundo fosse salvo por meio dele.'",
+    "keywords": [
+     {
+      "code": "G0649",
+      "original": "ἀποστέλλω",
+      "transliteration": "apostellō",
+      "meaning": "enviar com missão",
+      "note": "O Filho é enviado por Deus ao mundo com missão definida, como João fora enviado a testemunhar. O envio mostra iniciativa do Pai e propósito claro para a vinda de Jesus."
+     },
+     {
+      "code": "G2919",
+      "original": "κρίνω",
+      "transliteration": "krinō",
+      "meaning": "julgar, condenar",
+      "note": "Julgar ou condenar é a finalidade negada da vinda do Filho nesta primeira vinda. Ele não veio como juiz executor, e essa negação prepara a definição de juízo em [[3:19]]."
+     },
+     {
+      "code": "G4982",
+      "original": "σῴζω",
+      "transliteration": "sōzō",
+      "meaning": "salvar, resgatar",
+      "note": "Salvar, resgatar, é a finalidade afirmada: que o mundo fosse salvo por meio dele. O subjuntivo aoristo passivo coloca o mundo como receptor de uma salvação que vem de fora dele."
+     },
+     {
+      "code": "G2889",
+      "original": "κόσμος",
+      "transliteration": "kosmos",
+      "meaning": "mundo",
+      "note": "Mundo é repetido três vezes: destino do envio, não julgado e salvo. A repetição martela que o alvo da missão é o mundo inteiro, e não apenas um círculo de escolhidos."
+     }
+    ],
+    "structure": "Negação e afirmação definem a missão: não para julgar o mundo, mas para salvá-lo. O paralelismo corrige qualquer leitura da vinda de Jesus como condenação imediata."
+   },
+   {
+    "verse": 18,
+    "translation": "'Quem nele crê não é julgado; quem não crê já está julgado, porque não creu no nome do Filho único de Deus.'",
+    "keywords": [
+     {
+      "code": "G4100",
+      "original": "πιστεύω",
+      "transliteration": "pisteuō",
+      "meaning": "crer",
+      "note": "Crer ou não crer no Filho decide, já agora, a situação da pessoa diante do juízo. O particípio presente descreve uma postura contínua, não um ato isolado do passado."
+     },
+     {
+      "code": "G2919",
+      "original": "κρίνω",
+      "transliteration": "krinō",
+      "meaning": "julgar",
+      "note": "Não é julgado, no presente, contrasta com já está julgado, no perfeito. A fé retira a condenação; a incredulidade mantém a pessoa sob sentença já em vigor."
+     },
+     {
+      "code": "G2235",
+      "original": "ἤδη",
+      "transliteration": "ēdē",
+      "meaning": "já",
+      "note": "'Já' é a palavra que torna a frase urgente: o juízo do incrédulo não espera o fim dos tempos. Ele já está em vigor enquanto a pessoa recusa crer no Filho."
+     },
+     {
+      "code": "G3686",
+      "original": "ὄνομα",
+      "transliteration": "onoma",
+      "meaning": "nome",
+      "note": "Crer no nome é confiar na pessoa e na autoridade de quem o nome representa. Não é crer numa palavra mágica, mas no Filho único de Deus, em tudo o que ele é."
+     }
+    ],
+    "structure": "Contraste presente entre quem crê e quem não crê diante do juízo. O 'já' desloca a sentença para o agora, sem esperar o fim dos tempos."
+   },
+   {
+    "verse": 19,
+    "translation": "'E este é o juízo: a luz veio ao mundo, e as pessoas amaram mais a escuridão do que a luz, porque as obras delas eram más.'",
+    "keywords": [
+     {
+      "code": "G2920",
+      "original": "κρίσις",
+      "transliteration": "krisis",
+      "meaning": "juízo, julgamento, crise",
+      "note": "Juízo, κρίσις, é definido aqui não primeiro como sentença futura, mas como reação presente à luz. A crise acontece quando a luz vem e as pessoas escolhem a escuridão."
+     },
+     {
+      "code": "G5457",
+      "original": "φῶς",
+      "transliteration": "phōs",
+      "meaning": "luz",
+      "note": "A luz veio ao mundo na pessoa de Jesus, retomando o tema do prólogo em [[1:9]]. Diante dessa presença, ninguém fica neutro: a resposta de cada um revela seu coração."
+     },
+     {
+      "code": "G4655",
+      "original": "σκότος",
+      "transliteration": "skotos",
+      "meaning": "escuridão, trevas",
+      "note": "A escuridão, σκότος, foi amada mais do que a luz por quem pratica o mal. A preferência não é ignorância inocente; é escolha que protege obras que não suportam exposição."
+     },
+     {
+      "code": "G2041",
+      "original": "ἔργον",
+      "transliteration": "ergon",
+      "meaning": "obra, ação",
+      "note": "As obras más são a razão declarada da preferência pelas trevas. O que a pessoa faz revela o que ela ama, e quem faz o mal foge da luz que o mostraria."
+     }
+    ],
+    "structure": "Definição do juízo como reação à luz vinda ao mundo: as pessoas amaram mais a escuridão. A causa é declarada no fim, as obras más que temem exposição."
+   },
+   {
+    "verse": 20,
+    "translation": "'Pois todo aquele que pratica o mal odeia a luz e não vem para a luz, para que as suas obras não sejam expostas.'",
+    "keywords": [
+     {
+      "code": "G5337",
+      "original": "φαῦλος",
+      "transliteration": "phaulos",
+      "meaning": "mau, vil, sem valor",
+      "note": "φαῦλος é o mau, vil, sem valor, praticado como hábito e não como deslize isolado. O particípio presente descreve um modo de vida que se alimenta da escuridão."
+     },
+     {
+      "code": "G3404",
+      "original": "μισέω",
+      "transliteration": "miseō",
+      "meaning": "odiar",
+      "note": "Odiar a luz é reação ativa de quem pratica o mal, não simples indiferença. A luz ameaça expor o que ele quer manter escondido, e por isso ele a rejeita."
+     },
+     {
+      "code": "G1651",
+      "original": "ἐλέγχω",
+      "transliteration": "elenchō",
+      "meaning": "expor, convencer, repreender",
+      "note": "ἐλέγχω é expor, convencer, mostrar pelo que é, como luz que revela o que estava oculto. O medo de ser exposto explica a fuga: ele não vem para a luz para não ser desmascarado."
+     },
+     {
+      "code": "G2041",
+      "original": "ἔργον",
+      "transliteration": "ergon",
+      "meaning": "obra",
+      "note": "As obras são justamente o que ele não quer ver exposto diante da luz. O versículo desce da preferência geral pelas trevas ao motivo concreto: proteger o próprio comportamento."
+     }
+    ],
+    "structure": "Explicação do comportamento de quem pratica o mal: odeia a luz e não vem para ela. O motivo é evitar que as obras sejam expostas pelo que são."
+   },
+   {
+    "verse": 21,
+    "translation": "'Mas quem pratica a verdade vem para a luz, para que se manifeste que as suas obras foram feitas em Deus.'",
+    "keywords": [
+     {
+      "code": "G4160",
+      "original": "ποιέω",
+      "transliteration": "poieō",
+      "meaning": "fazer, praticar",
+      "note": "Praticar a verdade, no particípio presente, é modo de vida e não declaração ocasional. Quem vive na verdade não teme a luz; pelo contrário, vem para ela de propósito."
+     },
+     {
+      "code": "G0225",
+      "original": "ἀλήθεια",
+      "transliteration": "alētheia",
+      "meaning": "verdade",
+      "note": "Verdade aqui é realidade vivida e praticada, não só doutrina afirmada com a boca. Ela combina com a graça e a verdade que vieram por Jesus, em [[1:17]]."
+     },
+     {
+      "code": "G5319",
+      "original": "φανερόω",
+      "transliteration": "phaneroō",
+      "meaning": "manifestar, tornar visível",
+      "note": "Manifestar é tornar visível o que já é real: as obras são mostradas na luz pelo que são. Quem pratica a verdade quer essa manifestação, em contraste direto com a fuga do versículo anterior."
+     },
+     {
+      "code": "G2038",
+      "original": "ἐργάζομαι",
+      "transliteration": "ergazomai",
+      "meaning": "trabalhar, realizar",
+      "note": "O particípio perfeito passivo indica obras realizadas em Deus, com ele e a partir dele. A luz revela não mérito próprio, mas uma vida trabalhada em comunhão com Deus."
+     }
+    ],
+    "structure": "Contraponto direto ao versículo anterior: quem pratica a verdade vem para a luz. A finalidade também se inverte, manifestar obras feitas em Deus em vez de escondê-las."
+   },
+   {
+    "verse": 22,
+    "translation": "Depois disso, Jesus foi com os seus discípulos para a terra da Judeia; ali permaneceu com eles e batizava.",
+    "keywords": [
+     {
+      "code": "G3101",
+      "original": "μαθητής",
+      "transliteration": "mathētēs",
+      "meaning": "discípulo",
+      "note": "Jesus agora anda com discípulos formados no capítulo 1, e o ministério ganha corpo comunitário. A cena muda de Jerusalém para a Judeia, preparando o encontro com o batismo de João."
+     },
+     {
+      "code": "G2453",
+      "original": "Ἰουδαία",
+      "transliteration": "Ioudaia",
+      "meaning": "Judeia",
+      "note": "A Judeia é a região ao redor de Jerusalém, onde Jesus permanece com os discípulos por um tempo. O deslocamento coloca os dois batismos, o dele e o de João, em proximidade visível."
+     },
+     {
+      "code": "G1304",
+      "original": "διατρίβω",
+      "transliteration": "diatribō",
+      "meaning": "permanecer, passar tempo",
+      "note": "Permanecer ou passar tempo indica estadia demorada, não passagem rápida pela região. Jesus fica ali com os discípulos, e é nesse período que o batismo do grupo acontece."
+     },
+     {
+      "code": "G0907",
+      "original": "βαπτίζω",
+      "transliteration": "baptizō",
+      "meaning": "batizar",
+      "note": "O imperfeito 'batizava' descreve atividade contínua do grupo de Jesus na Judeia. É esse batismo simultâneo ao de João que provocará a discussão e a queixa dos discípulos dele."
+     }
+    ],
+    "structure": "Transição geográfica e nova fase do ministério, com Jesus e os discípulos na Judeia batizando. A cena prepara o encontro com o ministério ainda ativo de João."
+   },
+   {
+    "verse": 23,
+    "translation": "João também estava batizando em Enom, perto de Salim, porque ali havia muitas águas; e as pessoas vinham e eram batizadas.",
+    "keywords": [
+     {
+      "code": "G0137",
+      "original": "Αἰνών",
+      "transliteration": "Ainōn",
+      "meaning": "Enom",
+      "note": "Enom é lugar de fontes, nome ligado à ideia de fontes de água abundantes. A geografia explica a escolha: onde há muitas águas, o batismo de João pode continuar."
+     },
+     {
+      "code": "G4530",
+      "original": "Σαλείμ",
+      "transliteration": "Saleim",
+      "meaning": "Salim",
+      "note": "Salim é a localidade próxima a Enom, dada como referência para situar a cena. O narrador ancora o episódio em lugares concretos, como fez com Betânia além do Jordão."
+     },
+     {
+      "code": "G5204",
+      "original": "ὕδωρ",
+      "transliteration": "hydōr",
+      "meaning": "água",
+      "note": "Muitas águas explicam por que João batizava ali e por que as pessoas continuavam vindo. A água, elemento do rito, volta a aparecer depois da conversa sobre nascer da água e do Espírito."
+     },
+     {
+      "code": "G4183",
+      "original": "πολύς",
+      "transliteration": "polys",
+      "meaning": "muito",
+      "note": "Muito, no plural, reforça a abundância de água disponível no lugar. O detalhe prático sustenta a cena paralela: dois batismos acontecendo ao mesmo tempo, sem falta de água para nenhum."
+     }
+    ],
+    "structure": "Cena paralela mostra João também batizando, em Enom, onde havia muitas águas. Os dois ministérios coexistem por um tempo, e é essa coexistência que gera tensão."
+   },
+   {
+    "verse": 24,
+    "translation": "Pois João ainda não tinha sido lançado na prisão.",
+    "keywords": [
+     {
+      "code": "G3768",
+      "original": "οὔπω",
+      "transliteration": "oupō",
+      "meaning": "ainda não",
+      "note": "Ainda não marca o momento anterior à prisão de João, situando a cena no tempo. O narrador avisa o leitor de que o precursor ainda está livre e atuante neste ponto."
+     },
+     {
+      "code": "G0906",
+      "original": "βάλλω",
+      "transliteration": "ballō",
+      "meaning": "lançar, jogar",
+      "note": "Ser lançado na prisão é imagem de violência e de poder que se impõe sobre João. O verbo antecipa, em uma palavra, o destino sombrio que aguarda a testemunha fiel."
+     },
+     {
+      "code": "G5438",
+      "original": "φυλακή",
+      "transliteration": "phylakē",
+      "meaning": "prisão",
+      "note": "A prisão é o destino futuro de João, ainda não ocorrido nesta altura do relato. A nota cronológica evita confusão e prepara o leitor para o fim do ministério dele."
+     }
+    ],
+    "structure": "Nota cronológica do narrador situa o episódio antes da prisão de João. O parêntese evita confusão de tempo e antecipa o fim próximo do precursor."
+   },
+   {
+    "verse": 25,
+    "translation": "Surgiu, então, uma discussão entre os discípulos de João e um judeu a respeito de purificação.",
+    "keywords": [
+     {
+      "code": "G1096",
+      "original": "γίνομαι",
+      "transliteration": "ginomai",
+      "meaning": "surgir, acontecer",
+      "note": "A discussão surge, vem a existir no meio da atividade de batizar, sem ser planejada. O verbo marca o aparecimento de um conflito que servirá de ponte para a queixa seguinte."
+     },
+     {
+      "code": "G2214",
+      "original": "ζήτησις",
+      "transliteration": "zētēsis",
+      "meaning": "discussão, debate, questão",
+      "note": "ζήτησις é discussão, debate, questão levantada sobre um ponto religioso. O debate não é sobre Jesus diretamente, mas sobre purificação, tema sensível para quem batiza."
+     },
+     {
+      "code": "G2512",
+      "original": "καθαρισμός",
+      "transliteration": "katharismos",
+      "meaning": "purificação",
+      "note": "Purificação é o tema do debate: ritos de pureza e o valor de cada batismo. A questão prepara o ciúme dos discípulos de João ao verem multidões indo para Jesus."
+     }
+    ],
+    "structure": "Um debate sobre purificação surge entre discípulos de João e um judeu. O conflito aparentemente teórico prepara a queixa ciumenta que virá em seguida."
+   },
+   {
+    "verse": 26,
+    "translation": "E foram até João e disseram: 'Rabi, aquele que estava contigo do outro lado do Jordão, de quem deste testemunho, eis que está batizando, e todos vão até ele.'",
+    "keywords": [
+     {
+      "code": "G4008",
+      "original": "πέραν",
+      "transliteration": "peran",
+      "meaning": "do outro lado, além",
+      "note": "Além do Jordão remete ao lugar onde Jesus foi apresentado por João no capítulo 1. Os discípulos lembram esse passado para contrastar com o sucesso atual de Jesus."
+     },
+     {
+      "code": "G3140",
+      "original": "μαρτυρέω",
+      "transliteration": "martyreō",
+      "meaning": "testemunhar",
+      "note": "Eles recordam o testemunho que o próprio João deu sobre Jesus, usando-o quase como cobrança. Sem perceber, confirmam que foi a palavra do mestre que apontou para aquele que agora batiza."
+     },
+     {
+      "code": "G0907",
+      "original": "βαπτίζω",
+      "transliteration": "baptizō",
+      "meaning": "batizar",
+      "note": "Jesus está batizando, no presente, e atraindo as multidões que antes iam a João. O verbo repetido coloca os dois batismos lado a lado e acende a comparação ciumenta."
+     },
+     {
+      "code": "G3956",
+      "original": "πᾶς",
+      "transliteration": "pas",
+      "meaning": "todo, todos",
+      "note": "'Todos vão até ele' é exagero de ciúme, não estatística precisa. O todos revela o sentimento de perda dos discípulos de João diante do crescimento de Jesus."
+     }
+    ],
+    "structure": "A queixa dos discípulos se disfarça de informação: aquele de quem deste testemunho batiza e todos vão a ele. O ciúme aparece nas entrelinhas de cada frase."
+   },
+   {
+    "verse": 27,
+    "translation": "João respondeu: 'Ninguém pode receber coisa alguma, se não lhe for dada do céu.'",
+    "keywords": [
+     {
+      "code": "G1410",
+      "original": "δύναμαι",
+      "transliteration": "dynamai",
+      "meaning": "poder",
+      "note": "Ninguém pode receber coisa alguma por conta própria, afirma João como princípio geral. O poder de ter um ministério, uma multidão ou uma missão não nasce da ambição humana."
+     },
+     {
+      "code": "G2983",
+      "original": "λαμβάνω",
+      "transliteration": "lambanō",
+      "meaning": "receber",
+      "note": "Receber é apresentado como dom acolhido, não como conquista arrancada dos outros. Essa lógica desarma o ciúme: cada um tem o que lhe foi dado, e isso basta."
+     },
+     {
+      "code": "G1325",
+      "original": "δίδωμι",
+      "transliteration": "didōmi",
+      "meaning": "dar",
+      "note": "O particípio perfeito passivo, 'dado', aponta para Deus como doador de tudo o que cada um recebe. A origem celestial do dom tira o espaço da competição entre servos."
+     },
+     {
+      "code": "G3772",
+      "original": "οὐρανός",
+      "transliteration": "ouranos",
+      "meaning": "céu",
+      "note": "Do céu vem tudo o que é recebido, inclusive a missão de João e a de Jesus. A palavra liga esta cena à conversa com Nicodemos sobre nascer do alto e descer do céu."
+     }
+    ],
+    "structure": "João responde com um princípio geral que desarma o ciúme pela raiz. Ninguém recebe coisa alguma se não lhe for dada do céu, inclusive cada ministério."
+   },
+   {
+    "verse": 28,
+    "translation": "'Vós mesmos me sois testemunhas de que eu disse: não sou o Cristo, mas fui enviado adiante dele.'",
+    "keywords": [
+     {
+      "code": "G3140",
+      "original": "μαρτυρέω",
+      "transliteration": "martyreō",
+      "meaning": "testemunhar",
+      "note": "Os próprios discípulos são testemunhas do que João disse desde o início, e ele os convoca a lembrar. A memória da confissão antiga deve corrigir o ciúme presente."
+     },
+     {
+      "code": "G5547",
+      "original": "χριστός",
+      "transliteration": "christos",
+      "meaning": "Cristo",
+      "note": "Cristo é o título que João recusou para si desde [[1:20]] e continua recusando. Sua identidade permanece a mesma: não é o Cristo, e é justamente nisso que está sua fidelidade."
+     },
+     {
+      "code": "G0649",
+      "original": "ἀποστέλλω",
+      "transliteration": "apostellō",
+      "meaning": "enviar",
+      "note": "Fui enviado adiante dele resume a função de precursor com o verbo da missão recebida. João não foi enviado para si mesmo, mas para preparar a chegada de outro maior."
+     },
+     {
+      "code": "G1715",
+      "original": "ἔμπροσθεν",
+      "transliteration": "emprosthen",
+      "meaning": "adiante, diante de",
+      "note": "Adiante, diante dele, é a posição de quem prepara o caminho e depois sai da frente. O lugar de João é à frente por um tempo, para que Jesus apareça depois dele."
+     }
+    ],
+    "structure": "João lembra aos discípulos a própria confissão antiga: não sou o Cristo, fui enviado adiante dele. A memória corrige a expectativa errada sobre o papel dele."
+   },
+   {
+    "verse": 29,
+    "translation": "'Quem tem a noiva é o noivo; o amigo do noivo, que está presente e o ouve, alegra-se muito com a voz do noivo. Essa é a minha alegria, e ela se completou.'",
+    "keywords": [
+     {
+      "code": "G3565",
+      "original": "νύμφη",
+      "transliteration": "nymphē",
+      "meaning": "noiva",
+      "note": "A noiva pertence ao noivo, e nessa imagem o povo que vai a Jesus é dele por direito. João não disputa a noiva; reconhece a quem ela pertence e se alegra."
+     },
+     {
+      "code": "G3566",
+      "original": "νυμφίος",
+      "transliteration": "nymphios",
+      "meaning": "noivo",
+      "note": "O noivo é Jesus na imagem do casamento, figura de aliança e de alegria festiva. Quem tem a noiva é ele, e isso explica por que todos vão até ele."
+     },
+     {
+      "code": "G5384",
+      "original": "φίλος",
+      "transliteration": "philos",
+      "meaning": "amigo",
+      "note": "Amigo do noivo é como João se vê: presente, ouvindo a voz do noivo, sem ocupar o lugar dele. A amizade verdadeira celebra a felicidade do outro em vez de invejá-la."
+     },
+     {
+      "code": "G5479",
+      "original": "χαρά",
+      "transliteration": "chara",
+      "meaning": "alegria",
+      "note": "A alegria de João se completou, no perfeito, ao ouvir a voz do noivo. O crescimento de Jesus não diminui sua alegria; é justamente o cumprimento dela."
+     }
+    ],
+    "structure": "Imagem de casamento organiza a resposta: noivo, noiva e amigo que se alegra com a voz do noivo. A alegria completa de João substitui qualquer rivalidade."
+   },
+   {
+    "verse": 30,
+    "translation": "'É necessário que ele cresça e que eu diminua.'",
+    "keywords": [
+     {
+      "code": "G1210",
+      "original": "δεῖ",
+      "transliteration": "dei",
+      "meaning": "é necessário",
+      "note": "É necessário, δεῖ, outra vez: o crescimento de Jesus e a diminuição de João fazem parte do plano de Deus. João reconhece essa necessidade com alegria, não com resignação amarga."
+     },
+     {
+      "code": "G0837",
+      "original": "αὐξάνω",
+      "transliteration": "auxanō",
+      "meaning": "crescer, aumentar",
+      "note": "Crescer, no infinitivo presente, descreve o aumento contínuo da presença e da obra de Jesus. Esse crescimento é o objetivo de todo o testemunho que João deu até aqui."
+     },
+     {
+      "code": "G1642",
+      "original": "ἐλαττόω",
+      "transliteration": "elattoō",
+      "meaning": "diminuir, tornar-se menor",
+      "note": "Diminuir, tornar-se menor, é aceito e até desejado por João como parte da missão cumprida. Sair de cena, para a testemunha fiel, é sinal de sucesso e não de fracasso."
+     }
+    ],
+    "structure": "Frase-resumo da missão de João em uma linha de contraste: ele cresça, eu diminua. O paralelismo curto grava a lógica de toda testemunha fiel."
+   },
+   {
+    "verse": 31,
+    "translation": "'Quem vem do alto está acima de todos; quem é da terra é terreno e fala das coisas da terra. Quem vem do céu está acima de todos.'",
+    "keywords": [
+     {
+      "code": "G0509",
+      "original": "ἄνωθεν",
+      "transliteration": "anōthen",
+      "meaning": "do alto, de cima",
+      "note": "Aqui ἄνωθεν significa claramente do alto, de cima, confirmando o sentido celestial da palavra usada com Nicodemos. Quem vem do alto traz origem e autoridade que ninguém da terra possui."
+     },
+     {
+      "code": "G1883",
+      "original": "ἐπάνω",
+      "transliteration": "epanō",
+      "meaning": "acima de, sobre",
+      "note": "Acima de todos expressa superioridade sem exceção sobre qualquer pessoa ou autoridade. A frase é repetida no versículo para selar a distância entre o que vem do céu e o terreno."
+     },
+     {
+      "code": "G1093",
+      "original": "γῆ",
+      "transliteration": "gē",
+      "meaning": "terra",
+      "note": "Da terra é a origem de quem fala apenas das coisas da terra, limitado ao horizonte humano. O contraste não despreza a terra; mostra o limite de quem não vem do alto."
+     },
+     {
+      "code": "G3772",
+      "original": "οὐρανός",
+      "transliteration": "ouranos",
+      "meaning": "céu",
+      "note": "Quem vem do céu está acima de todos, e o céu volta como origem decisiva de Jesus. O capítulo inteiro se organiza por esse eixo: do alto contra da terra, luz contra trevas."
+     }
+    ],
+    "structure": "Contraste de origens opõe quem vem do alto a quem é da terra. A repetição de 'acima de todos' emoldura a superioridade do que vem do céu."
+   },
+   {
+    "verse": 32,
+    "translation": "'Ele testemunha o que viu e ouviu, mas ninguém recebe o seu testemunho.'",
+    "keywords": [
+     {
+      "code": "G3708",
+      "original": "ὁράω",
+      "transliteration": "horaō",
+      "meaning": "ver",
+      "note": "Ele testemunha o que viu, com o perfeito indicando experiência direta e permanente junto do Pai. Seu testemunho não é opinião sobre Deus, mas relato de quem esteve com ele."
+     },
+     {
+      "code": "G0191",
+      "original": "ἀκούω",
+      "transliteration": "akouō",
+      "meaning": "ouvir",
+      "note": "E o que ouviu acrescenta a audição à visão, completando o testemunho celestial. Ver e ouvir, juntos, mostram conhecimento direto que nenhum mestre da terra poderia reivindicar."
+     },
+     {
+      "code": "G3141",
+      "original": "μαρτυρία",
+      "transliteration": "martyria",
+      "meaning": "testemunho",
+      "note": "O testemunho dele, apesar de vir do céu, é recusado pela maioria, como já acontecera em [[3:11]]. A recusa humana não diminui a verdade testemunhada; revela o coração de quem recusa."
+     },
+     {
+      "code": "G2983",
+      "original": "λαμβάνω",
+      "transliteration": "lambanō",
+      "meaning": "receber",
+      "note": "Ninguém recebe ecoa a queixa e a conversa com Nicodemos, com exagero que sublinha a recusa geral. O versículo seguinte abrirá a exceção de quem recebe e confirma."
+     }
+    ],
+    "structure": "Testemunho celestial e recusa humana se enfrentam numa frase só. Ele testemunha o que viu e ouviu, mas ninguém recebe o seu testemunho."
+   },
+   {
+    "verse": 33,
+    "translation": "'Quem recebe o seu testemunho confirma que Deus é verdadeiro.'",
+    "keywords": [
+     {
+      "code": "G2983",
+      "original": "λαμβάνω",
+      "transliteration": "lambanō",
+      "meaning": "receber",
+      "note": "Quem recebe faz a exceção à recusa geral e mostra que a porta continua aberta. Receber o testemunho é acolher a palavra de quem veio do céu como verdade de Deus."
+     },
+     {
+      "code": "G4972",
+      "original": "σφραγίζω",
+      "transliteration": "sphragizō",
+      "meaning": "selar, confirmar com selo",
+      "note": "Selar é confirmar com selo de autenticidade, como quem atesta um documento verdadeiro. Quem recebe o testemunho de Jesus atesta, com a própria fé, que Deus é verdadeiro."
+     },
+     {
+      "code": "G0227",
+      "original": "ἀληθής",
+      "transliteration": "alēthēs",
+      "meaning": "verdadeiro",
+      "note": "Deus é verdadeiro, ἀληθής, e o testemunho recebido confirma essa verdade na vida de quem crê. A fé não cria a verdade de Deus; reconhece e sela o que já é verdade."
+     }
+    ],
+    "structure": "A exceção à recusa geral é apresentada: quem recebe o testemunho confirma que Deus é verdadeiro. Receber vira selo de autenticidade posto pela fé."
+   },
+   {
+    "verse": 34,
+    "translation": "'Pois aquele que Deus enviou fala as palavras de Deus, porque ele dá o Espírito sem medida.'",
+    "keywords": [
+     {
+      "code": "G0649",
+      "original": "ἀποστέλλω",
+      "transliteration": "apostellō",
+      "meaning": "enviar",
+      "note": "Aquele que Deus enviou, no aoristo, é Jesus com missão recebida do Pai. Por ser o enviado, suas palavras não são invenção própria, mas as palavras de Deus."
+     },
+     {
+      "code": "G4487",
+      "original": "ῥῆμα",
+      "transliteration": "rhēma",
+      "meaning": "palavra, dito",
+      "note": "ῥῆμα são as palavras ditas, os ditos concretos de Deus na boca do enviado. Ouvir Jesus é ouvir Deus falando, e é por isso que recusar seu testemunho é tão grave."
+     },
+     {
+      "code": "G3358",
+      "original": "μέτρον",
+      "transliteration": "metron",
+      "meaning": "medida",
+      "note": "Sem medida indica dom ilimitado: o Espírito não é dado a Jesus em porção contada. A plenitude sem medida explica a autoridade única das palavras que ele fala."
+     },
+     {
+      "code": "G4151",
+      "original": "πνεῦμα",
+      "transliteration": "pneuma",
+      "meaning": "Espírito",
+      "note": "O Espírito dado em plenitude sobre Jesus é o mesmo que desceu e permaneceu sobre ele em [[1:32]]. Quem o recebeu sem medida é quem pode comunicá-lo a quem nasce de novo."
+     }
+    ],
+    "structure": "A autoridade do enviado é fundamentada em duas afirmações: fala as palavras de Deus e recebe o Espírito sem medida. O 'pois' inicial liga a explicação ao versículo anterior."
+   },
+   {
+    "verse": 35,
+    "translation": "'O Pai ama o Filho e entregou tudo nas mãos dele.'",
+    "keywords": [
+     {
+      "code": "G3962",
+      "original": "πατήρ",
+      "transliteration": "patēr",
+      "meaning": "Pai",
+      "note": "O Pai é Deus em relação ao Filho, nome que atravessa o evangelho inteiro. O amor e a entrega de tudo nascem dessa relação, e não de uma decisão fria."
+     },
+     {
+      "code": "G0025",
+      "original": "ἀγαπάω",
+      "transliteration": "agapaō",
+      "meaning": "amar",
+      "note": "O presente 'ama' descreve amor contínuo e permanente do Pai pelo Filho. Não é um ato passado isolado; é a relação viva da qual brotam o envio e a entrega."
+     },
+     {
+      "code": "G5207",
+      "original": "υἱός",
+      "transliteration": "huios",
+      "meaning": "Filho",
+      "note": "O Filho amado é também o Filho autorizado, a quem tudo foi entregue. Amor e autoridade caminham juntos: o Pai ama o Filho e confia tudo às mãos dele."
+     },
+     {
+      "code": "G5495",
+      "original": "χείρ",
+      "transliteration": "cheir",
+      "meaning": "mão",
+      "note": "Mão é imagem de autoridade, posse e poder de dispor das coisas. Tudo nas mãos do Filho significa que o destino do mundo e da vida eterna passa por ele."
+     }
+    ],
+    "structure": "Amor e autoridade se juntam no fecho: o Pai ama o Filho e entregou tudo nas mãos dele. Essa relação sustenta tudo o que foi dito."
+   },
+   {
+    "verse": 36,
+    "translation": "'Quem crê no Filho tem vida eterna; quem desobedece ao Filho não verá a vida, mas a ira de Deus permanece sobre ele.'",
+    "keywords": [
+     {
+      "code": "G4100",
+      "original": "πιστεύω",
+      "transliteration": "pisteuō",
+      "meaning": "crer",
+      "note": "Quem crê no Filho, no particípio presente, tem vida eterna já como posse atual. O capítulo termina onde a conversa com Nicodemos apontava: crer é receber a vida do alto."
+     },
+     {
+      "code": "G0544",
+      "original": "ἀπειθέω",
+      "transliteration": "apeitheō",
+      "meaning": "desobedecer, não se deixar persuadir",
+      "note": "ἀπειθέω é desobedecer, não se deixar persuadir, e mostra a incredulidade como rebeldia ativa. Não crer no Filho não é neutralidade; é recusar a palavra de quem veio do céu."
+     },
+     {
+      "code": "G3709",
+      "original": "ὀργή",
+      "transliteration": "orgē",
+      "meaning": "ira",
+      "note": "A ira de Deus é apresentada como realidade presente sobre quem desobedece, não só ameaça futura. Ela é a outra face do amor que deu o Filho para salvar o mundo."
+     },
+     {
+      "code": "G3306",
+      "original": "μένω",
+      "transliteration": "menō",
+      "meaning": "permanecer",
+      "note": "Permanecer fecha o capítulo com a mesma palavra usada para o Espírito sobre Jesus e para ficar com ele. Aqui, tristemente, é a ira que permanece sobre quem recusa o Filho."
+     }
+    ],
+    "structure": "Fecho em contraste definitivo entre vida eterna para quem crê e ira que permanece sobre quem desobedece. O capítulo termina com a decisão colocada diante de cada leitor."
+   }
+  ]
+ },
+ "hermeneutica": {
+  "intro": "O capítulo tem duas cenas ligadas pelo tema da origem celestial: a conversa noturna com Nicodemos e o último testemunho de João Batista. Nas duas, alguém precisa diminuir diante de Jesus — o mestre de Israel diante do novo nascimento, e o precursor diante do noivo.",
+  "sections": [
+   {
+    "title": "Jesus instrui Nicodemos acerca do novo nascimento",
+    "range": "vv. 1–21",
+    "from": 1,
+    "to": 21,
+    "sounds": "Soa como diálogo de mal-entendido, típico de João: Jesus fala em imagens com duplo sentido, Nicodemos entende no plano físico e pergunta 'como?'. A conversa começa respeitosa, ganha solenidade com o 'em verdade, em verdade' e termina em declarações amplas sobre amor, juízo, luz e trevas [[3:16]].",
+    "happening": "Nicodemos, fariseu e autoridade, procura Jesus de noite reconhecendo os sinais. Jesus responde que ninguém pode ver nem entrar no reino de Deus sem nascer de novo/do alto, da água e do Espírito [[3:5]]. Depois, apresenta-se como o Filho do Homem que desceu do céu e será levantado, para que quem crê tenha vida eterna, e explica o juízo como reação das pessoas à luz [[3:19]].",
+    "connections": "O novo nascimento retoma o nascer de Deus do prólogo [[1:13]]. A serpente levantada remete ao episódio de Moisés no deserto [[num 21:8|Números 21:8]], em que olhar para a serpente erguida trazia vida. Água e Espírito lembram a promessa de coração novo e Espírito derramado [[eze 36:25|Ezequiel 36:25]], e a luz que vem ao mundo continua o tema do capítulo 1 [[1:9]].",
+    "context": "Fariseus eram conhecidos pelo zelo pela lei e pelas tradições; um 'mestre de Israel' como Nicodemos ensinava o povo a partir das Escrituras. A visita de noite pode indicar cautela diante dos colegas, mas o texto não declara o motivo. 'Reino de Deus' era expectativa central: o reinado de Deus restaurando Israel e o mundo. Batismo e purificação com água eram práticas conhecidas no ambiente judaico da época.",
+    "limits": "A palavra grega para 'de novo/do alto' tem os dois sentidos, e o diálogo explora essa ambiguidade: Nicodemos ouve 'outra vez', Jesus aponta para a origem celestial; traduções precisam escolher ou anotar, e nenhuma escolha deve esconder o jogo de palavras. 'Água e Espírito' é interpretado de modos diferentes pelas tradições cristãs (batismo, palavra, purificação), e o versículo, sozinho, não encerra o debate. Também se discute onde termina a fala de Jesus e onde começa o comentário do narrador na segunda metade da seção, e o que exatamente afirma o versículo sobre subir e descer do céu [[3:13]]; o texto da base termina em 'Filho do Homem', sem a frase 'que está no céu' presente em algumas cópias e traduções."
+   },
+   {
+    "title": "Outro testemunho de João Batista",
+    "range": "vv. 22–36",
+    "from": 22,
+    "to": 36,
+    "sounds": "Soa como despedida serena: queixa ciumenta dos discípulos, resposta calma de João com imagem de casamento e, no fim, declarações solenes sobre o Filho. O tom passa do conflito de bastidores para a alegria de quem cumpre sua missão e sai de cena [[3:30]].",
+    "happening": "Jesus e seus discípulos batizam na Judeia, enquanto João batiza em Enom. Diante do ciúme dos discípulos, João lembra que nunca se disse o Cristo, compara-se ao amigo do noivo que se alegra com a voz dele e declara: 'é necessário que ele cresça e que eu diminua' [[3:30]]. A seção fecha afirmando que quem vem do alto está acima de todos, fala as palavras de Deus e recebe o Espírito sem medida [[3:34]].",
+    "connections": "João repete a confissão feita à delegação de Jerusalém [[1:20]] e o tema do testemunho recusado ou recebido [[3:32]]. A imagem do noivo retoma a linguagem de aliança entre Deus e seu povo [[isa 62:5|Isaías 62:5]] e reaparece na boca de Jesus [[mat 9:15|Mateus 9:15]]. O Espírito sem medida continua o sinal do Espírito que pousa e permanece sobre Jesus [[1:32]].",
+    "context": "Batizar discípulos era prática dos dois grupos naquele momento, e multidões se deslocavam entre os lugares de batismo, o que gerava comparação e rivalidade. No casamento judaico, o amigo do noivo tinha papel de honra: preparar, apresentar e alegrar-se, sem tomar o lugar do noivo. A nota de que João ainda não fora preso situa a cena antes dos relatos da prisão nos outros evangelhos.",
+    "limits": "Discute-se quem fala nos versículos finais da seção: João Batista, continuando seu discurso, ou o narrador comentando; o texto não traz marca explícita de troca de voz, e as duas leituras devem ser apresentadas com neutralidade. O capítulo também não detalha como o batismo dos discípulos de Jesus se relacionava com o batismo posterior dos cristãos; ele apenas registra a prática naquele momento. A frase sobre a ira que permanece [[3:36]] fecha o capítulo em contraste forte, sem desenvolver uma doutrina completa do juízo."
+   }
+  ]
+ },
+ "exegese": {
+  "central": [
+   "João 3 ensina que entrar no reino de Deus não é questão de nascimento natural, posição religiosa ou conhecimento acumulado — Nicodemos tinha tudo isso —, mas de um nascimento novo, do alto, operado pelo Espírito [[3:5]]. Como o vento, esse agir de Deus não se controla nem se prevê por completo, mas seus efeitos se percebem [[3:8]]. O centro da seção é o amor de Deus pelo mundo, que entrega o Filho único para que quem crê tenha vida eterna [[3:16]]; a fé, aqui, é a resposta que recebe esse dom, e o juízo aparece como a escolha de fugir da luz para proteger as próprias obras [[3:20]].",
+   "A segunda metade mostra a postura de quem entende seu lugar: João Batista não compete com Jesus, alegra-se como amigo do noivo e aceita diminuir para que ele cresça [[3:30]]. As duas cenas se completam: Nicodemos precisa nascer de novo; João precisa sair de cena. Nos dois casos, o caminho é o mesmo — deixar de confiar na própria origem, posição ou sucesso e apontar para o Filho, em quem crer é ter vida eterna [[3:36]]."
+  ],
+  "application": [
+   "Não confie só em origem, religião ou conhecimento: é preciso nascer de novo, do alto [[3:3]].",
+   "Receba o amor de Deus pelo mundo como dom pessoal: ele deu o Filho único para que você tenha vida eterna [[3:16]].",
+   "Venha para a luz em vez de fugir dela; obras feitas em Deus não temem ser manifestadas [[3:21]].",
+   "Trate o agir do Espírito com reverência: ele sopra onde quer, sem caber no nosso controle [[3:8]].",
+   "Aprenda com João Batista a se alegrar com o crescimento de Jesus e de outros, sem ciúme [[3:29]].",
+   "Examine a própria fé: crer no Filho é ter vida eterna já agora [[3:36]]."
+  ]
+ },
+ "glossario": {
+  "intro": "Termos que sustentam João 3, do novo nascimento ao testemunho de João Batista. As ocorrências de cada termo no capítulo são calculadas a partir dos tokens do interlinear.",
+  "terms": [
+   {
+    "code": "G0509",
+    "original": "ἄνωθεν",
+    "transliteration": "anōthen",
+    "meaning": "de novo, do alto",
+    "explanation": "Palavra-chave do capítulo, com duplo sentido: outra vez e de cima. Nicodemos ouve repetição física; Jesus fala de origem celestial. No fim do capítulo, descreve quem vem do alto."
+   },
+   {
+    "code": "G1080",
+    "original": "γεννάω",
+    "transliteration": "gennaō",
+    "meaning": "gerar, nascer",
+    "explanation": "Verbo do nascimento novo. Na voz passiva, sublinha que nascer do Espírito é algo que Deus faz na pessoa, não que a pessoa produz por si."
+   },
+   {
+    "code": "G4151",
+    "original": "πνεῦμα",
+    "transliteration": "pneuma",
+    "meaning": "Espírito, vento, sopro",
+    "explanation": "Mesma palavra para Espírito e vento. É o agente do novo nascimento e é dado ao Filho sem medida; sua liberdade é ilustrada pelo vento que sopra onde quer."
+   },
+   {
+    "code": "G0932",
+    "original": "βασιλεία",
+    "transliteration": "basileia",
+    "meaning": "reino, reinado",
+    "explanation": "O reino de Deus que ninguém pode ver nem entrar sem nascer do alto. Não é só um lugar futuro, mas o reinado de Deus que começa a ser experimentado."
+   },
+   {
+    "code": "G4100",
+    "original": "πιστεύω",
+    "transliteration": "pisteuō",
+    "meaning": "crer, confiar",
+    "explanation": "A resposta ao dom de Deus: crer no Filho. No capítulo, crer decide entre vida eterna e juízo, e é mais confiança e entrega do que simples concordância."
+   },
+   {
+    "code": "G2222",
+    "original": "ζωή",
+    "transliteration": "zōē",
+    "meaning": "vida",
+    "explanation": "A vida de Deus comunicada a quem crê no Filho. Aparece ligada a 'eterna': qualidade de vida da era de Deus, já presente no crente."
+   },
+   {
+    "code": "G0166",
+    "original": "αἰώνιος",
+    "transliteration": "aiōnios",
+    "meaning": "eterno, da era vindoura",
+    "explanation": "Qualifica a vida dada por Deus: vida da era vindoura, sem fim e de outra qualidade, recebida já pela fé."
+   },
+   {
+    "code": "G3439",
+    "original": "μονογενής",
+    "transliteration": "monogenēs",
+    "meaning": "único, unigênito",
+    "explanation": "O Filho único dado por Deus em amor ao mundo. Marca a singularidade de Jesus e o custo do dom."
+   },
+   {
+    "code": "G5312",
+    "original": "ὑψόω",
+    "transliteration": "hypsoō",
+    "meaning": "levantar, erguer, exaltar",
+    "explanation": "Usado para a serpente erguida por Moisés e para o Filho do Homem que será levantado. Em João, levantar aponta para a cruz como exaltação."
+   },
+   {
+    "code": "G2920",
+    "original": "κρίσις",
+    "transliteration": "krisis",
+    "meaning": "juízo, julgamento",
+    "explanation": "O juízo definido como reação à luz: quem ama a escuridão se julga ao fugir da luz. Não é só sentença futura, mas decisão presente diante de Jesus."
+   },
+   {
+    "code": "G3141",
+    "original": "μαρτυρία",
+    "transliteration": "martyria",
+    "meaning": "testemunho",
+    "explanation": "O depoimento de Jesus e de João Batista. Receber o testemunho é confirmar que Deus é verdadeiro; recusá-lo é permanecer no juízo."
+   },
+   {
+    "code": "G0025",
+    "original": "ἀγαπάω",
+    "transliteration": "agapaō",
+    "meaning": "amar",
+    "explanation": "Verbo do amor de Deus pelo mundo e do amor do Pai pelo Filho — e, em contraste, do amor humano pela escuridão. O capítulo é movido por amores em disputa."
+   }
+  ]
+ }
+}
