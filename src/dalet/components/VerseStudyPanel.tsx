@@ -96,9 +96,11 @@ const HIGHLIGHT_COLOR_SWATCHES = VERSE_HIGHLIGHT_OPTIONS.filter(
 );
 
 /**
- * Painel de estudo e propriedades do versículo (modelo limpo inspirado na
- * referência visual): topo leve sem barras verdes, conteúdo real rolável no
- * centro e propriedades do versículo fixadas no rodapé.
+ * Painel de PROPRIEDADES do versículo: tocar no versículo (parte limpa,
+ * número ou área) abre aqui — destaque com paleta de cores, favoritar,
+ * anotar, copiar e compartilhar primeiro; o estudo (Exegese, comentários,
+ * referências, ocorrências no original) entra como opção logo abaixo,
+ * nunca abrindo direto sem a pessoa escolher.
  */
 export function VerseStudyPanel({
   book,
@@ -213,13 +215,6 @@ export function VerseStudyPanel({
     }, 60);
   };
 
-  const handleJumpToCrossRefs = () => {
-    setActiveTab('contexto');
-    window.setTimeout(() => {
-      crossRefsSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 60);
-  };
-
   const studyAndComplementaryActions: {
     moduleId: DaletModuleId;
     label: string;
@@ -320,7 +315,7 @@ export function VerseStudyPanel({
                 : 'border-transparent text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
             }`}
           >
-            Estudo
+            Propriedades
           </button>
           <button
             type="button"
@@ -395,6 +390,156 @@ export function VerseStudyPanel({
           <div className="px-4 py-4 sm:px-5 space-y-5">
             {selectedVerse ? (
               <>
+                {/* Propriedades do versículo: é isto que o toque no
+                    versículo abre — paleta de cores e ações primeiro,
+                    estudo só como opção abaixo. */}
+                <div className="space-y-3">
+                  <p className="font-serif text-[17px] leading-relaxed text-[var(--dalet-ink)]">
+                    <span className="font-semibold text-[var(--dalet-gold-700)]">
+                      {book.name} {chapter}:{selectedVerse.number}
+                    </span>{' '}
+                    {selectedVerse.text}
+                  </p>
+
+                  <div className="space-y-2">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.07em] text-[var(--dalet-gold-700)]">
+                      Destaque · escolha a cor
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      {HIGHLIGHT_COLOR_SWATCHES.map((opt) => {
+                        const active = highlightTone === opt.id;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => onChangeHighlight(active ? 'none' : opt.id)}
+                            aria-pressed={active}
+                            aria-label={
+                              active ? `Remover marcação ${opt.label}` : `Marcar com ${opt.label}`
+                            }
+                            title={active ? `Remover ${opt.label}` : opt.label}
+                            className={`h-10 w-10 rounded-full border flex items-center justify-center transition-transform cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${opt.swatchClass} ${
+                              active
+                                ? 'ring-2 ring-[var(--dalet-olive-900)] scale-110'
+                                : 'hover:scale-105'
+                            }`}
+                          >
+                            {active && (
+                              <DaletIcon
+                                name="check"
+                                size={14}
+                                className="text-[var(--dalet-olive-950)]"
+                              />
+                            )}
+                          </button>
+                        );
+                      })}
+                      {highlightTone !== 'none' && (
+                        <button
+                          type="button"
+                          onClick={() => onChangeHighlight('none')}
+                          className="min-h-[40px] rounded-full border border-[var(--dalet-border-strong)] px-3 text-xs font-medium text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)] cursor-pointer touch-manipulation"
+                        >
+                          Sem marcação
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-4 gap-1">
+                    <button
+                      type="button"
+                      onClick={onToggleFavorite}
+                      aria-pressed={isFavorite}
+                      className="min-h-[52px] flex flex-col items-center justify-center gap-1 rounded-lg px-1 py-1.5 text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-ivory)] transition-colors cursor-pointer touch-manipulation"
+                    >
+                      <DaletIcon
+                        name="star"
+                        size={18}
+                        className={isFavorite ? 'fill-[var(--dalet-gold-500)] text-[var(--dalet-gold-600)]' : ''}
+                      />
+                      <span className="text-[11px] font-medium leading-none">
+                        {isFavorite ? 'Favoritado' : 'Favoritar'}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleFocusNoteEditor}
+                      className="min-h-[52px] flex flex-col items-center justify-center gap-1 rounded-lg px-1 py-1.5 text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-ivory)] transition-colors cursor-pointer touch-manipulation"
+                    >
+                      <DaletIcon name="highlighter" size={18} />
+                      <span className="text-[11px] font-medium leading-none">Anotar</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => (onCopyVerse ? onCopyVerse() : onShareVerse())}
+                      className="min-h-[52px] flex flex-col items-center justify-center gap-1 rounded-lg px-1 py-1.5 text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-ivory)] transition-colors cursor-pointer touch-manipulation"
+                    >
+                      <DaletIcon
+                        name={copiedFeedback ? 'check' : 'copy'}
+                        size={18}
+                        className={copiedFeedback ? 'text-[var(--dalet-gold-700)]' : ''}
+                      />
+                      <span className="text-[11px] font-medium leading-none">
+                        {copiedFeedback ? 'Copiado' : 'Copiar'}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={onShareVerse}
+                      className="min-h-[52px] flex flex-col items-center justify-center gap-1 rounded-lg px-1 py-1.5 text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-ivory)] transition-colors cursor-pointer touch-manipulation"
+                    >
+                      <DaletIcon name="share" size={18} />
+                      <span className="text-[11px] font-medium leading-none">Compartilhar</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Estudo como opção: a pessoa escolhe, nada abre direto. */}
+                <div className="space-y-2.5 pt-3 border-t border-[var(--dalet-border)]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.07em] text-[var(--dalet-gold-700)]">
+                    Estudar este versículo
+                  </p>
+                  {onChangeSelectedTerm && selectedTerm.trim().length > 0 && (
+                    <input
+                      id="verse-focus-term-input"
+                      aria-label="Termo em foco"
+                      type="text"
+                      value={selectedTerm}
+                      onChange={(e) => onChangeSelectedTerm(e.target.value)}
+                      placeholder="Termo em foco (ex.: Verbo, graça, G3056)..."
+                      className="w-full h-9 rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] px-3 text-xs text-[var(--dalet-ink)] placeholder:text-[var(--dalet-ink-subtle)] focus:outline-none focus:border-[var(--dalet-olive-700)]"
+                    />
+                  )}
+                  {renderComplementaryGrid()}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (onOpenVerseScope) {
+                        onOpenVerseScope();
+                      } else {
+                        triggerStudyNavigation('laboratorio-exegese');
+                      }
+                    }}
+                    className="w-full min-h-[48px] rounded-xl bg-[#5B2D90] hover:bg-[#4C2479] px-3.5 py-2.5 flex items-center justify-between gap-3 text-left text-white transition-colors cursor-pointer touch-manipulation"
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15">
+                        <DaletIcon name="compass" size={16} className="text-white" />
+                      </span>
+                      <div className="min-w-0">
+                        <span className="block text-sm font-semibold truncate">
+                          Até onde o texto vai
+                        </span>
+                        <span className="block text-[11px] text-white/85 truncate">
+                          Texto, original, tradução e interpretação — cada coisa no seu lugar
+                        </span>
+                      </div>
+                    </div>
+                    <DaletIcon name="chevron-right" size={17} className="shrink-0 text-white/90" />
+                  </button>
+                </div>
+
                 {/* Editor inline de Anotação — visível quando já há nota ou ao tocar em "Anotar" no rodapé */}
                 {noteEditorOpen && (
                   <div className="rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/55 p-3.5 space-y-2.5">
@@ -544,26 +689,6 @@ export function VerseStudyPanel({
                   />
                 </div>
 
-                {/* Outras ferramentas do Dalet */}
-                <div className="space-y-2.5 pt-3 border-t border-[var(--dalet-border)]">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.07em] text-[var(--dalet-gold-700)]">
-                    Ferramentas para este versículo
-                  </p>
-
-                  {onChangeSelectedTerm && selectedTerm.trim().length > 0 && (
-                    <input
-                      id="verse-focus-term-input"
-                      aria-label="Termo em foco"
-                      type="text"
-                      value={selectedTerm}
-                      onChange={(e) => onChangeSelectedTerm(e.target.value)}
-                      placeholder="Termo em foco (ex.: Verbo, graça, G3056)..."
-                      className="w-full h-9 rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] px-3 text-xs text-[var(--dalet-ink)] placeholder:text-[var(--dalet-ink-subtle)] focus:outline-none focus:border-[var(--dalet-olive-700)]"
-                    />
-                  )}
-
-                  {renderComplementaryGrid()}
-                </div>
               </>
             ) : (
               <div className="py-1 space-y-4">
@@ -733,154 +858,6 @@ export function VerseStudyPanel({
         )}
       </div>
 
-      {/* Rodapé fixo de propriedades e ações do versículo — igual ao modelo Strong */}
-      {selectedVerse && (
-        <div
-          aria-label="Propriedades e ações do versículo"
-          className="shrink-0 border-t border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 pt-2 pb-2.5 sm:px-5 space-y-2"
-        >
-          {/* Linha 1: cores de marcação à esquerda, favoritar e anotar à direita */}
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              {HIGHLIGHT_COLOR_SWATCHES.map((opt) => {
-                const active = highlightTone === opt.id;
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => onChangeHighlight(active ? 'none' : opt.id)}
-                    aria-pressed={active}
-                    aria-label={
-                      active ? `Remover marcação ${opt.label}` : `Marcar com ${opt.label}`
-                    }
-                    title={active ? `Remover ${opt.label}` : opt.label}
-                    className={`h-7 w-7 rounded-full border flex items-center justify-center transition-transform cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${opt.swatchClass} ${
-                      active
-                        ? 'ring-2 ring-[var(--dalet-olive-900)] scale-110'
-                        : 'hover:scale-105'
-                    }`}
-                  >
-                    {active && (
-                      <DaletIcon
-                        name="check"
-                        size={12}
-                        className="text-[var(--dalet-olive-950)]"
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex items-center gap-1 shrink-0">
-              <button
-                type="button"
-                onClick={onToggleFavorite}
-                aria-pressed={isFavorite}
-                aria-label={isFavorite ? 'Remover dos favoritos' : 'Favoritar versículo'}
-                title={isFavorite ? 'Favoritado' : 'Favoritar'}
-                className={`inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-md px-2 text-xs font-medium transition-colors cursor-pointer touch-manipulation ${
-                  isFavorite
-                    ? 'text-[var(--dalet-gold-700)] bg-[var(--dalet-gold-100)]/70'
-                    : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)]'
-                }`}
-              >
-                <DaletIcon
-                  name="star"
-                  size={16}
-                  className={isFavorite ? 'fill-[var(--dalet-gold-500)]' : ''}
-                />
-              </button>
-
-              <button
-                type="button"
-                onClick={handleFocusNoteEditor}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md px-2 text-xs font-medium text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-ivory)] transition-colors cursor-pointer touch-manipulation"
-              >
-                <DaletIcon
-                  name="highlighter"
-                  size={15}
-                  className="text-[var(--dalet-olive-800)]"
-                />
-                <span>Anotar</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Linha 2: 4 ações com ícone acima do texto (Copiar, Enviar, Conexões, Exegese) */}
-          <div className="grid grid-cols-4 gap-1 pt-1 border-t border-[var(--dalet-border)]/70">
-            <button
-              type="button"
-              onClick={() => (onCopyVerse ? onCopyVerse() : onShareVerse())}
-              className="min-h-[44px] flex flex-col items-center justify-center gap-1 rounded-lg px-1 py-1 text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-ivory)] transition-colors cursor-pointer touch-manipulation"
-            >
-              <DaletIcon
-                name={copiedFeedback ? 'check' : 'copy'}
-                size={16}
-                className={copiedFeedback ? 'text-[var(--dalet-gold-700)]' : ''}
-              />
-              <span className="text-[11px] font-medium leading-none">
-                {copiedFeedback ? 'Copiado' : 'Copiar'}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={onShareVerse}
-              className="min-h-[44px] flex flex-col items-center justify-center gap-1 rounded-lg px-1 py-1 text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-ivory)] transition-colors cursor-pointer touch-manipulation"
-            >
-              <DaletIcon name="share" size={16} />
-              <span className="text-[11px] font-medium leading-none">Enviar</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handleJumpToCrossRefs}
-              className="min-h-[44px] flex flex-col items-center justify-center gap-1 rounded-lg px-1 py-1 text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-ivory)] transition-colors cursor-pointer touch-manipulation"
-            >
-              <DaletIcon name="link" size={16} />
-              <span className="text-[11px] font-medium leading-none">Conexões</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => triggerStudyNavigation('laboratorio-exegese')}
-              className="min-h-[44px] flex flex-col items-center justify-center gap-1 rounded-lg px-1 py-1 text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-ivory)] transition-colors cursor-pointer touch-manipulation"
-            >
-              <DaletIcon name="book" size={16} />
-              <span className="text-[11px] font-medium leading-none">Exegese</span>
-            </button>
-          </div>
-
-          {/* Linha 3: cartão inferior "Até onde o texto vai" — igual ao modelo Strong */}
-          <button
-            type="button"
-            onClick={() => {
-              if (onOpenVerseScope) {
-                onOpenVerseScope();
-              } else {
-                triggerStudyNavigation('laboratorio-exegese');
-              }
-            }}
-            className="w-full min-h-[48px] rounded-xl bg-[#5B2D90] hover:bg-[#4C2479] px-3.5 py-2.5 flex items-center justify-between gap-3 text-left text-white transition-colors cursor-pointer touch-manipulation"
-          >
-            <div className="flex items-center gap-2.5 min-w-0">
-              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15">
-                <DaletIcon name="compass" size={16} className="text-white" />
-              </span>
-              <div className="min-w-0">
-                <span className="block text-sm font-semibold truncate">
-                  Até onde o texto vai
-                </span>
-                <span className="block text-[11px] text-white/85 truncate">
-                  Texto, original, tradução e interpretação — cada coisa no seu lugar
-                </span>
-              </div>
-            </div>
-            <DaletIcon name="chevron-right" size={17} className="shrink-0 text-white/90" />
-          </button>
-        </div>
-      )}
     </aside>
   );
 }

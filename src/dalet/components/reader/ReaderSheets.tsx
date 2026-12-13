@@ -196,7 +196,7 @@ export function ReaderSheets({
         size="md"
         subtitle={
           selectedVerse
-            ? `VERSÍCULO EM FOCO · ${currentEdition.shortLabel}`
+            ? `PROPRIEDADES DO VERSÍCULO · ${currentEdition.shortLabel}`
             : currentEdition.shortLabel
         }
         title={
@@ -204,7 +204,7 @@ export function ReaderSheets({
             ? `${currentBook.name} ${currentChapter}:${selectedVerse.number}`
             : 'Estudo, Salvos e Histórico'
         }
-        ariaLabel="Painel complementar de estudo"
+        ariaLabel="Propriedades do versículo"
         contentClassName="p-0"
         bodyScroll={false}
         headerExtra={

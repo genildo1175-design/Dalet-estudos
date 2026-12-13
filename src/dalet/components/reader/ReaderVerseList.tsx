@@ -59,6 +59,7 @@ export interface ReaderVerseListProps {
   fontSizePx: number;
   handleCaptureVerseSelection: (verseNumber?: number) => void;
   handleChangeHighlight: (tone: VerseHighlightTone, explicitVerseKey?: string) => void;
+  handleCopyVerse: (verseToCopy?: number) => Promise<void>;
   handleNextChapter: () => void;
   handlePreviousChapter: () => void;
   handleSelectVerse: (verseNumber: number) => void;
@@ -114,6 +115,7 @@ export function ReaderVerseList({
   fontSizePx,
   handleCaptureVerseSelection,
   handleChangeHighlight,
+  handleCopyVerse,
   handleNextChapter,
   handlePreviousChapter,
   handleSelectVerse,
@@ -332,8 +334,8 @@ isNarrated && highlightTone === 'none'
                               handleVerseNumberClick(verse.number);
                             }
                           }}
-                          aria-label={`Estudar o versículo ${verse.number} — ocorrências em toda a Bíblia${showInlineMarkers && hasExtraContent ? '. Tem comentário ou estudo ligado a ele' : ''}`}
-                          title="Estudar este versículo e ver propriedades"
+                          aria-label={`Propriedades do versículo ${verse.number} — destaque, compartilhar e opções de estudo${showInlineMarkers && hasExtraContent ? '. Tem comentário ou estudo ligado a ele' : ''}`}
+                          title="Propriedades deste versículo"
                           className={`inline-flex items-center justify-center cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                             highlightTone !== 'none' && highlightOption
                               ? `h-6 w-6 rounded-full border text-xs font-bold text-[var(--dalet-olive-950)] ${highlightOption.swatchClass}`
@@ -520,7 +522,7 @@ isNarrated && highlightTone === 'none'
                       </div>
                     )}
 
-                    {/* Micro-barra discreta de ações rápidas no versículo selecionado */}
+                    {/* Micro-barra de propriedades do versículo selecionado: paleta de cores, favoritar, anotar, copiar, compartilhar e Estudo como opção */}
                     {isSelected && !annotationMode && (
                       <div className="mt-2 pt-1.5 border-t border-[var(--dalet-border)]/70 flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-1">
@@ -573,17 +575,27 @@ isNarrated && highlightTone === 'none'
 
                           <button
                             type="button"
+                            onClick={() => handleCopyVerse(verse.number)}
+                            aria-label="Copiar versículo"
+                            title="Copiar versículo"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-surface)] cursor-pointer"
+                          >
+                            <DaletIcon
+                              name={
+                                copiedKey === `verse-${verse.number}` ? 'check' : 'copy'
+                              }
+                              size={14}
+                            />
+                          </button>
+
+                          <button
+                            type="button"
                             onClick={() => handleShare(verse.number)}
                             aria-label="Compartilhar versículo"
                             title="Compartilhar versículo"
                             className="inline-flex h-8 w-8 items-center justify-center rounded text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-surface)] cursor-pointer"
                           >
-                            <DaletIcon
-                              name={
-                                copiedKey === `verse-${verse.number}` ? 'check' : 'share'
-                              }
-                              size={14}
-                            />
+                            <DaletIcon name="share" size={14} />
                           </button>
                         </div>
 
