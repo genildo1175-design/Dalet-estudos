@@ -177,7 +177,7 @@ function buildExportMarkdown(
   if (assist) {
     lines.push(
       '---',
-      `## Anexo Metodológico — Assistência Gemini (${assist.model})`,
+      `## Anexo Metodológico — Assistência de IA (${assist.model})`,
       `_${assist.documentedBoundaryNote}_`,
       '',
       '### Perguntas Investigativas',
@@ -328,7 +328,7 @@ export function ExegesisLabView({
       setGeminiError(
         err instanceof Error
           ? err.message
-          : 'Não foi possível concluir a solicitação ao Gemini.',
+          : 'Não foi possível concluir a solicitação à IA.',
       );
     } finally {
       setIsLoadingGemini(false);

@@ -46,7 +46,7 @@ export function ExegesisGeminiPanel({
 
   return (
     <aside
-      aria-label="Assistência metodológica Gemini"
+      aria-label="Assistência metodológica de IA"
       className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5 space-y-4"
     >
       <div className="border-b border-[var(--dalet-border)] pb-3">
@@ -56,7 +56,7 @@ export function ExegesisGeminiPanel({
             strokeWidth={1.75}
           />
           <h3 className="dalet-serif text-xl font-semibold text-[var(--dalet-text)]">
-            Assistência Gemini · Método
+            Assistência de IA · Método
           </h3>
         </div>
         <p className="mt-1 text-xs leading-relaxed text-[var(--dalet-text-muted)]">
@@ -131,7 +131,8 @@ export function ExegesisGeminiPanel({
         <div className="space-y-4 border-t border-[var(--dalet-border)] pt-4">
           <div className="rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] p-3 text-[11px]">
             <p className="font-semibold uppercase tracking-[0.06em] text-[var(--dalet-gold)]">
-              Fronteira Metodológica · Conteúdo Assistido por IA ({assistResult.model})
+              {assistResult.seal ??
+                'Resposta gerada por IA a partir das bases do Dalet · não revisada'}
             </p>
             <p className="mt-1 leading-relaxed text-[var(--dalet-text-muted)]">
               {assistResult.documentedBoundaryNote}
