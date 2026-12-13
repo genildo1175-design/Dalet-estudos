@@ -94,6 +94,37 @@
   --home-quiz-wrong-ink: #642117;
 }
 
+/* Tema Preto na tela inicial: fundo preto de verdade, superfícies um
+   fio acima e texto claro quente (menu Aa "LEITURA", 13 dez 2026). */
+.dalet-home-scope[data-home-theme='black'] {
+  --home-bg: #000000;
+  --home-surface: #101010;
+  --home-surface-soft: #171716;
+  --home-nav-bg: rgba(10, 10, 10, 0.96);
+  --home-border: #2A2A28;
+  --home-ink: #F5F2EA;
+  --home-ink-muted: #CFC9BB;
+  --home-ink-subtle: #A8A294;
+  --home-teal: #14524C;
+  --home-teal-deep: #0E3B37;
+  --home-blue: #1D4066;
+  --home-blue-soft: #14263C;
+  --home-gold: #E8C476;
+  --home-gold-ink: #F2CF7E;
+  --home-purple: #C4A6F5;
+  --home-purple-soft: #241B33;
+  --home-input-bg: #0D0D0C;
+  --home-input-ink: #F5F2EA;
+  --home-input-placeholder: #A8A294;
+  --home-input-border: rgba(255, 255, 255, 0.18);
+  --home-quiz-correct-bg: #12302A;
+  --home-quiz-correct-border: #3B8279;
+  --home-quiz-correct-ink: #D8F3EC;
+  --home-quiz-wrong-bg: #331D18;
+  --home-quiz-wrong-border: #B45A4A;
+  --home-quiz-wrong-ink: #FADCD7;
+}
+
 .dalet-home-card {
   background-color: var(--home-surface);
   border: 1px solid var(--home-border);

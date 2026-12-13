@@ -20,6 +20,13 @@ import {
   CLASSIC_STUDIES,
 } from '../data/classicSermonsStudies';
 import { findVerseScopePilot } from '../data/verseScopePilots';
+import { classicCommentariesFor } from '../data/classicCommentary';
+import {
+  applyReaderLinkedColor,
+  loadReaderDisplayPrefs,
+  persistReaderDisplayPrefs,
+  type ReaderDisplayPrefs,
+} from '../services/readerDisplayPrefs';
 import { getBookIdLookupCandidates } from '../services/studyContextBridge';
 import {
   enrichOccurrencesWithSamples,
@@ -164,8 +171,21 @@ export default function LeituraBiblicaModule({
     string | null
   >(initialBook.id);
   const webSearchInputRef = useRef<HTMLInputElement | null>(null);
-  const [lineDensity, setLineDensity] = useState<'compacto' | 'confortavel' | 'amplo'>('confortavel');
-  const [showInlineMarkers, setShowInlineMarkers] = useState<boolean>(true);
+  // Menu Aa "LEITURA" (13 dez 2026): leitura limpa, letra, cor do
+  // original, espaço entre linhas e marcadores — salvos no aparelho.
+  const [displayPrefs, setDisplayPrefs] = useState<ReaderDisplayPrefs>(() =>
+    loadReaderDisplayPrefs(),
+  );
+  const updateDisplayPrefs = (patch: Partial<ReaderDisplayPrefs>) => {
+    setDisplayPrefs((prev) => {
+      const next = { ...prev, ...patch };
+      persistReaderDisplayPrefs(next);
+      return next;
+    });
+  };
+  useEffect(() => {
+    applyReaderLinkedColor(displayPrefs.linkedColor);
+  }, [displayPrefs.linkedColor]);
   const toolbarPopoversRef = useRef<HTMLDivElement | null>(null);
 
   const [verses, setVerses] = useState<ReaderVerse[]>([]);
@@ -275,7 +295,12 @@ export default function LeituraBiblicaModule({
   // confirmada ao original. Só em largura de computador — no celular
   // nenhuma consulta extra e nenhuma pintura.
   useEffect(() => {
-    if (!studyMode || loadingChapter || versesRef.current.length === 0) {
+    if (
+      !studyMode ||
+      displayPrefs.cleanReading ||
+      loadingChapter ||
+      versesRef.current.length === 0
+    ) {
       setLinkedWordKeys(new Set());
       return;
     }
@@ -298,6 +323,7 @@ export default function LeituraBiblicaModule({
     };
   }, [
     studyMode,
+    displayPrefs.cleanReading,
     loadingChapter,
     currentBook.id,
     currentChapter,
@@ -335,6 +361,10 @@ export default function LeituraBiblicaModule({
     if (!typographyOpen && !settingsOpen) return;
 
     const handlePointerDown = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      // A folha do menu Aa no celular vive num portal fora do
+      // cabeçalho: tocar nela não pode fechar o próprio menu.
+      if (target?.closest('[data-dalet-bottom-sheet]')) return;
       if (
         toolbarPopoversRef.current &&
         !toolbarPopoversRef.current.contains(event.target as Node)
@@ -775,6 +805,35 @@ export default function LeituraBiblicaModule({
       currentChapter,
       contextVerse.number,
     ) !== null;
+
+  // Marcadores nos números (menu Aa): pontinho só onde há conteúdo
+  // extra real — comentário clássico cobrindo o versículo, esboço/
+  // estudo clássico com ele como texto-base (Versículo Vivo) ou o
+  // piloto "Até onde o texto vai". Marcação do usuário entra na
+  // lista do texto (favorito/nota/destaque).
+  const extraContentVerses = useMemo(() => {
+    const result = new Set<number>();
+    for (const verse of verses) {
+      if (
+        classicCommentariesFor(currentBook.id, currentChapter, verse.number)
+          .length > 0 ||
+        [...CLASSIC_SERMON_OUTLINES, ...CLASSIC_STUDIES].some(
+          (item) =>
+            item.bookId === currentBook.id &&
+            item.chapter === currentChapter &&
+            item.verse === verse.number,
+        ) ||
+        findVerseScopePilot(
+          getBookIdLookupCandidates(currentBook.id),
+          currentChapter,
+          verse.number,
+        ) !== null
+      ) {
+        result.add(verse.number);
+      }
+    }
+    return result;
+  }, [verses, currentBook.id, currentChapter]);
 
   const currentEdition =
     BIBLE_TRANSLATIONS.find((item) => item.id === selectedEditionId) ??
@@ -1470,11 +1529,9 @@ export default function LeituraBiblicaModule({
   );
 
   const verseDensityClasses =
-    lineDensity === 'compacto'
-      ? { list: 'space-y-1', line: 'leading-[1.68]', row: 'px-2 py-1 sm:px-3' }
-      : lineDensity === 'amplo'
-        ? { list: 'space-y-3', line: 'leading-[2.02]', row: 'px-2 py-2.5 sm:px-3 sm:py-3' }
-        : { list: 'space-y-1.5', line: 'leading-[1.84]', row: 'px-2 py-1.5 sm:px-3 sm:py-2' };
+    displayPrefs.lineSpacing === 'amplo'
+      ? { list: 'space-y-3', line: 'leading-[2.02]', row: 'px-2 py-2.5 sm:px-3 sm:py-3' }
+      : { list: 'space-y-1.5', line: 'leading-[1.84]', row: 'px-2 py-1.5 sm:px-3 sm:py-2' };
 
   // ----- Menu lateral web: busca e "Ir para" com o parser real -----
   const goToReference = (raw: string): boolean => {
@@ -1568,7 +1625,8 @@ export default function LeituraBiblicaModule({
         homeTheme={homeTheme}
         isAtBeginning={isAtBeginning}
         isAtEnd={isAtEnd}
-        lineDensity={lineDensity}
+        displayPrefs={displayPrefs}
+        onChangeDisplayPrefs={updateDisplayPrefs}
         loadingChapter={loadingChapter}
         onNavigateModule={onNavigateModule}
         openBookSelector={openBookSelector}
@@ -1579,17 +1637,14 @@ export default function LeituraBiblicaModule({
         setBookSelectorOpen={setBookSelectorOpen}
         setChapterSearchOpen={setChapterSearchOpen}
         setFocusedVerseNumber={setFocusedVerseNumber}
-        setLineDensity={setLineDensity}
         setSelectedEditionId={setSelectedEditionId}
         setSelectedVerseNumber={setSelectedVerseNumber}
         setSettingsOpen={setSettingsOpen}
-        setShowInlineMarkers={setShowInlineMarkers}
         setStudyMode={setStudyMode}
         setStudyPanelOpen={setStudyPanelOpen}
         setTypographyOpen={setTypographyOpen}
         setVerseScopeOpen={setVerseScopeOpen}
         settingsOpen={settingsOpen}
-        showInlineMarkers={showInlineMarkers}
         setHomeTheme={setHomeTheme}
         studyMode={studyMode}
         toolbarPopoversRef={toolbarPopoversRef}
@@ -1694,8 +1749,10 @@ export default function LeituraBiblicaModule({
         openWordStudy={openWordStudy}
         selectedVerseNumber={selectedVerseNumber}
         setReloadToken={setReloadToken}
-        showInlineMarkers={showInlineMarkers}
-        studyMode={studyMode}
+        showInlineMarkers={displayPrefs.verseMarkers}
+        extraContentVerses={extraContentVerses}
+        fontFamily={displayPrefs.fontFamily}
+        studyMode={studyMode && !displayPrefs.cleanReading}
         verseDensityClasses={verseDensityClasses}
         verses={verses}
         wordHighlightsByKey={wordHighlightsByKey}

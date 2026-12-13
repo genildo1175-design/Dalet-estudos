@@ -73,7 +73,7 @@ export function DaletBottomNav({
   onSelectTab,
 }: DaletBottomNavProps) {
   const [homeTheme] = useDaletHomeTheme();
-  const isDark = homeTheme === 'dark';
+  const isDark = homeTheme === 'dark' || homeTheme === 'black';
   const isLinen = homeTheme === 'linen';
   const activeTab = resolveActiveTab(activeModuleId, activeTabOverride);
 

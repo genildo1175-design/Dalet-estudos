@@ -211,6 +211,95 @@ html[data-dalet-theme='dark'] {
   --dalet-scrim: rgba(6, 9, 7, 0.72);
 }
 
+
+/*
+ * Tema Preto (13 dez 2026, menu Aa "LEITURA" pedido por Genildo):
+ * fundo preto de verdade (#000), superfícies quase pretas e texto
+ * claro quente — para ler à noite sem o brilho do tema Escuro.
+ * Vale para o app inteiro pelos mesmos tokens. Contrastes sobre o
+ * fundo #000: tinta 18,8:1, tinta suave 12,7:1, dourado 12,6:1,
+ * subtítulo 11,0:1, palavra ligada 12,0:1.
+ */
+html[data-dalet-theme='black'] {
+  color-scheme: dark;
+
+  /* Preto de verdade e superfícies um fio acima */
+  --dalet-ivory: #000000;
+  --dalet-ivory-soft: #0D0D0C;
+  --dalet-surface: #101010;
+  --dalet-surface-subtle: #171716;
+
+  /* Verde-petróleo claro para títulos/botões sobre o preto */
+  --dalet-olive-950: #F5F2EA;
+  --dalet-olive-900: #7FC9B8;
+  --dalet-olive-800: #95D6C7;
+  --dalet-olive-700: #6BB8A6;
+  --dalet-olive-100: #14302A;
+  --dalet-olive-50: #0E2420;
+
+  /* Dourado luminoso, legível sobre o preto */
+  --dalet-gold-700: #E8C476;
+  --dalet-gold-600: #DDB25E;
+  --dalet-gold-500: #C69B3A;
+  --dalet-gold-300: #5C461B;
+  --dalet-gold-100: #2A2110;
+
+  /* Texto claro quente e bordas discretas */
+  --dalet-ink: #F5F2EA;
+  --dalet-ink-muted: #CFC9BB;
+  --dalet-ink-subtle: #A8A294;
+  --dalet-border: #2A2A28;
+  --dalet-border-strong: #3D3D3A;
+
+  /* Aliases semânticos */
+  --dalet-text: var(--dalet-ink);
+  --dalet-text-muted: var(--dalet-ink-muted);
+  --dalet-text-subtle: var(--dalet-ink-subtle);
+  --dalet-olive: #7FC9B8;
+  --dalet-olive-deep: #95D6C7;
+  --dalet-on-olive: #000000;
+  --dalet-gold: #E8C476;
+  /* Vinho claro para o subtítulo continuar legível no preto. */
+  --dalet-wine: #F0A8B8;
+  --dalet-danger: #F0907F;
+
+  /* Leitor no tema Preto */
+  --dalet-verse-number: #E8C476;
+  --dalet-linked-word: #8FD0C2;
+  --dalet-reader-sidebar: #050505;
+  --dalet-annotation-bar-bg: #1C1C1B;
+  --dalet-annotation-bar-text: #F5F2EA;
+  --dalet-original-word: #F0A8B8;
+
+  --dalet-on-dark: #F5F2EA;
+  --dalet-gold-on-dark: #E8C476;
+  --dalet-teal-showcase: #0E2420;
+  --dalet-scrim: rgba(0, 0, 0, 0.82);
+}
+
+/*
+ * Cor das palavras ligadas ao original escolhida no menu Aa
+ * (readerDisplayPrefs). Sem atributo = verde-petróleo padrão de cada
+ * tema. Nos temas claros (Claro/Linho) valem os tons profundos; no
+ * Escuro/Preto, as variantes claras — sempre acima de 4,5:1.
+ */
+html[data-dalet-linked-color='azul'] { --dalet-linked-word: #2456A6; }
+html[data-dalet-linked-color='roxo'] { --dalet-linked-word: #6D3BB3; }
+html[data-dalet-linked-color='verde'] { --dalet-linked-word: #2E6B34; }
+html[data-dalet-linked-color='vinho'] { --dalet-linked-word: #9C2B3F; }
+html[data-dalet-linked-color='marrom'] { --dalet-linked-word: #7A4A21; }
+
+html[data-dalet-theme='dark'][data-dalet-linked-color='azul'],
+html[data-dalet-theme='black'][data-dalet-linked-color='azul'] { --dalet-linked-word: #8FB4F0; }
+html[data-dalet-theme='dark'][data-dalet-linked-color='roxo'],
+html[data-dalet-theme='black'][data-dalet-linked-color='roxo'] { --dalet-linked-word: #C4A6F5; }
+html[data-dalet-theme='dark'][data-dalet-linked-color='verde'],
+html[data-dalet-theme='black'][data-dalet-linked-color='verde'] { --dalet-linked-word: #8FD69A; }
+html[data-dalet-theme='dark'][data-dalet-linked-color='vinho'],
+html[data-dalet-theme='black'][data-dalet-linked-color='vinho'] { --dalet-linked-word: #F0A3B0; }
+html[data-dalet-theme='dark'][data-dalet-linked-color='marrom'],
+html[data-dalet-theme='black'][data-dalet-linked-color='marrom'] { --dalet-linked-word: #E0B07F; }
+
 @layer base {
   html,
   body {
@@ -257,7 +346,8 @@ html[data-dalet-theme='dark'] {
   }
 
   html.dark select option,
-  html[data-dalet-theme='dark'] select option {
+  html[data-dalet-theme='dark'] select option,
+  html[data-dalet-theme='black'] select option {
     background-color: var(--dalet-surface);
     color: var(--dalet-ink);
   }

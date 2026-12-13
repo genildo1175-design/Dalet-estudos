@@ -1,14 +1,20 @@
 import { useCallback, useSyncExternalStore } from 'react';
 
-export type DaletHomeTheme = 'light' | 'linen' | 'dark';
+export type DaletHomeTheme = 'light' | 'linen' | 'dark' | 'black';
 
-/** Ordem do ciclo dos botões de tema: Claro → Linho → Escuro → Claro. */
-export const DALET_THEME_ORDER: DaletHomeTheme[] = ['light', 'linen', 'dark'];
+/** Ordem do ciclo dos botões de tema: Claro → Linho → Escuro → Preto → Claro. */
+export const DALET_THEME_ORDER: DaletHomeTheme[] = [
+  'light',
+  'linen',
+  'dark',
+  'black',
+];
 
 export const DALET_THEME_LABELS: Record<DaletHomeTheme, string> = {
   light: 'Claro',
   linen: 'Linho',
   dark: 'Escuro',
+  black: 'Preto',
 };
 
 export function getNextDaletTheme(theme: DaletHomeTheme): DaletHomeTheme {
@@ -17,7 +23,9 @@ export function getNextDaletTheme(theme: DaletHomeTheme): DaletHomeTheme {
 }
 
 function parseStoredTheme(value: string | null): DaletHomeTheme {
-  return value === 'dark' || value === 'linen' ? value : 'light';
+  return value === 'dark' || value === 'linen' || value === 'black'
+    ? value
+    : 'light';
 }
 
 export type DaletTheme = DaletHomeTheme;
@@ -37,10 +45,13 @@ export function getStoredHomeTheme(): DaletHomeTheme {
 function applyThemeToDocument(theme: DaletHomeTheme): void {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
-  root.classList.toggle('dark', theme === 'dark');
+  // Escuro e Preto são temas escuros: a classe `dark` liga as
+  // variantes dark: do Tailwind nos dois.
+  root.classList.toggle('dark', theme === 'dark' || theme === 'black');
   root.setAttribute('data-dalet-theme', theme);
   // Linho é um tema claro quente (pergaminho): controles nativos claros.
-  root.style.colorScheme = theme === 'dark' ? 'dark' : 'light';
+  root.style.colorScheme =
+    theme === 'dark' || theme === 'black' ? 'dark' : 'light';
 }
 
 let currentTheme: DaletHomeTheme = getStoredHomeTheme();
@@ -99,9 +110,10 @@ function getServerSnapshot(): DaletHomeTheme {
 
 /**
  * Hook global único do DALET ESTUDOS baseado em useSyncExternalStore
- * para sincronizar o tema (Claro, Linho/pergaminho ou Escuro) entre
+ * para sincronizar o tema (Claro, Linho/pergaminho, Escuro ou Preto) entre
  * cabeçalho, documento raiz, página inicial e todos os módulos.
- * O segundo retorno avança no ciclo Claro → Linho → Escuro; o terceiro
+ * O segundo retorno avança no ciclo Claro → Linho → Escuro → Preto;
+ * o terceiro
  * escolhe um tema específico. A escolha fica salva neste aparelho.
  */
 export function useDaletHomeTheme(): [

@@ -26,7 +26,7 @@ export function WorkspaceHeader({
   onOpenDiscover,
 }: WorkspaceHeaderProps) {
   const [homeTheme, toggleHomeTheme] = useDaletHomeTheme();
-  const isHomeDark = homeTheme === 'dark';
+  const isHomeDark = homeTheme === 'dark' || homeTheme === 'black';
   const nextTheme = getNextDaletTheme(homeTheme);
 
   return (
@@ -115,7 +115,7 @@ export function WorkspaceHeader({
         >
           {nextTheme === 'linen' ? (
             <ScrollText size={16} />
-          ) : nextTheme === 'dark' ? (
+          ) : nextTheme === 'dark' || nextTheme === 'black' ? (
             <Moon size={16} />
           ) : (
             <Sun size={16} />
