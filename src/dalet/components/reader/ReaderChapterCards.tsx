@@ -154,3 +154,61 @@ export function ReaderChapterCards({
     </section>
   );
 }
+
+export interface ReaderListenCardProps {
+  currentBook: BiblicalBook;
+  currentChapter: number;
+  playing: boolean;
+  disabled: boolean;
+  onToggleListen: () => void;
+}
+
+/**
+ * Cartão "Ouça este capítulo" (celular, no espírito do print de
+ * Genildo): áudio real com a voz do aparelho, título honesto — não
+ * é podcast nem gravação. Fica fora do bloco fixo para não engordar
+ * a parte parada no topo.
+ */
+export function ReaderListenCard({
+  currentBook,
+  currentChapter,
+  playing,
+  disabled,
+  onToggleListen,
+}: ReaderListenCardProps) {
+  return (
+    <button
+      type="button"
+      onClick={onToggleListen}
+      disabled={disabled}
+      aria-pressed={playing}
+      aria-label={
+        playing
+          ? `Pausar áudio de ${currentBook.name} ${currentChapter}`
+          : `Ouvir ${currentBook.name} ${currentChapter} com a voz do aparelho`
+      }
+      className="flex w-full items-center gap-3 rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-3 py-2.5 text-left transition-colors hover:border-[var(--dalet-gold-500)] disabled:opacity-45 disabled:pointer-events-none cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] lg:hidden"
+    >
+      <span
+        aria-hidden="true"
+        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--dalet-olive-900)] font-dalet-display text-lg font-semibold text-[var(--dalet-ivory)]"
+      >
+        {currentBook.name.charAt(0)}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--dalet-wine)]">
+          Ouça este capítulo · voz do aparelho
+        </span>
+        <span className="block truncate text-[15px] font-semibold leading-snug text-[var(--dalet-olive-950)]">
+          {currentBook.name} {currentChapter}
+        </span>
+      </span>
+      <span
+        aria-hidden="true"
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--dalet-wine)] text-white shadow-md"
+      >
+        <DaletIcon name={playing ? 'pause' : 'play'} size={19} />
+      </span>
+    </button>
+  );
+}

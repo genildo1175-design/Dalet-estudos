@@ -21,7 +21,6 @@ import {
   type BibleTranslationInfo,
 } from '../../services/biblicalTextService';
 import type { ChapterAudioStatus } from '../ChapterAudioBar';
-import type { ReaderHistoryEntry } from '../../services/readerPersistenceService';
 import type { DaletHomeTheme } from '../../services/homeTheme';
 import type { ReaderDisplayPrefs } from '../../services/readerDisplayPrefs';
 import { DaletBottomSheet } from '../../ui/DaletBottomSheet';
@@ -32,7 +31,6 @@ export interface ReaderChapterHeaderProps {
   annotationMode: boolean;
   audioOpen: boolean;
   audioStatus: ChapterAudioStatus;
-  chapterFromCache: boolean;
   chapterSearchOpen: boolean;
   commitLocationAndHistory: (book: BiblicalBook, chapter: number, verse: number | null, editionId?: BibleTranslationId, nextFontSize?: number) => void;
   copiedKey: string | null;
@@ -53,10 +51,12 @@ export interface ReaderChapterHeaderProps {
   displayPrefs: ReaderDisplayPrefs;
   onChangeDisplayPrefs: (patch: Partial<ReaderDisplayPrefs>) => void;
   loadingChapter: boolean;
-  onNavigateModule: (moduleId: DaletModuleId) => void;
+  /** Chave de boca (celular): abre o menu com todas as ferramentas. */
+  onOpenToolsMenu: () => void;
+  /** Pontinho na chave: há conteúdo extra para o versículo em foco. */
+  toolsMenuHasExtra: boolean;
   openBookSelector: () => void;
   openPanelTab: (tab: 'contexto' | 'salvos' | 'historico', options?: { focusNote?: boolean }) => void;
-  readingHistory: ReaderHistoryEntry[];
   selectedEditionId: BibleTranslationId;
   selectedVerseNumber: number | null;
   setBookSelectorOpen: Dispatch<SetStateAction<boolean>>;
@@ -69,7 +69,6 @@ export interface ReaderChapterHeaderProps {
   setStudyPanelOpen: Dispatch<SetStateAction<boolean>>;
   setTypographyOpen: Dispatch<SetStateAction<boolean>>;
   setVerseScopeOpen: Dispatch<SetStateAction<boolean>>;
-  settingsOpen: boolean;
   studyMode: boolean;
   setHomeTheme: (theme: DaletHomeTheme) => void;
   toolbarPopoversRef: RefObject<HTMLDivElement | null>;
@@ -83,7 +82,6 @@ export function ReaderChapterHeader({
   annotationMode,
   audioOpen,
   audioStatus,
-  chapterFromCache,
   chapterSearchOpen,
   commitLocationAndHistory,
   copiedKey,
@@ -104,10 +102,10 @@ export function ReaderChapterHeader({
   displayPrefs,
   onChangeDisplayPrefs,
   loadingChapter,
-  onNavigateModule,
+  onOpenToolsMenu,
+  toolsMenuHasExtra,
   openBookSelector,
   openPanelTab,
-  readingHistory,
   selectedEditionId,
   selectedVerseNumber,
   setBookSelectorOpen,
@@ -120,7 +118,6 @@ export function ReaderChapterHeader({
   setStudyPanelOpen,
   setTypographyOpen,
   setVerseScopeOpen,
-  settingsOpen,
   studyMode,
   setHomeTheme,
   toolbarPopoversRef,
@@ -360,32 +357,45 @@ export function ReaderChapterHeader({
           aria-label="Controles do Leitor Bíblico"
           className="pt-1 lg:hidden"
         >
-          {/* Linha 1: nome do livro inteiro e tocável (seletor) + Tradução e Ajustes. Sem hambúrguer na tela do texto (decisão de Genildo, 12 dez 2026): o menu completo abre pela navegação inferior/Início e nas outras telas. */}
-          <div className="flex items-center justify-between gap-2">
+          {/* Topo mobile no espírito do print de Genildo (13 dez
+              2026): livro/capítulo grande à esquerda; à direita as
+              pílulas do original e da versão e a CHAVE DE BOCA, que
+              guarda todas as ferramentas de estudo. Sem hambúrguer
+              na tela do texto e sem sino fingido (sem avisos reais). */}
+          <div className="flex items-start justify-between gap-2">
             <button
               type="button"
               onClick={openBookSelector}
               aria-label={`Selecionar livro e capítulo — atual: ${currentBook.name} ${currentChapter}. Toque para ver os 66 livros`}
               aria-haspopup="dialog"
-              className="min-h-[44px] min-w-0 flex-1 text-left rounded-md py-0.5 pr-2 hover:opacity-85 transition-opacity cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              className="min-h-[44px] min-w-0 flex-1 text-left rounded-md py-0.5 pr-1 hover:opacity-85 transition-opacity cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
             >
-              <span className="flex items-center gap-1.5 font-dalet-display text-[22px] sm:text-[26px] font-semibold leading-tight text-[var(--dalet-olive-950)]">
+              <span className="flex items-baseline gap-1.5 font-dalet-display text-[28px] font-semibold leading-tight text-[var(--dalet-olive-950)]">
                 <span className="break-words">
                   {currentBook.name} {currentChapter}
                 </span>
                 <DaletIcon
                   name="chevron-down"
                   size={18}
-                  className="text-[var(--dalet-gold-700)] shrink-0"
+                  className="self-center text-[var(--dalet-gold-700)] shrink-0"
                 />
               </span>
-              <span className="block text-[11px] sm:text-xs text-[var(--dalet-ink-muted)]">
-                {verses.length > 0 ? `${verses.length} versículos · ` : ''}
-                {currentEdition.name}
+              <span className="block truncate text-xs text-[var(--dalet-ink-muted)]">
+                {currentEdition.shortLabel} · toque para escolher livro
+                {verses.length > 0 ? ` · ${verses.length} versículos` : ''}
               </span>
             </button>
 
-            <div className="flex items-center gap-1.5 shrink-0">
+            <div className="flex items-center gap-1.5 shrink-0 pt-1">
+              <button
+                type="button"
+                onClick={() => handleOpenStudyTool('biblia-interlinear')}
+                aria-label="Abrir Bíblia Interlinear no original"
+                title="Estudar este capítulo no original (hebraico/grego)"
+                className="inline-flex h-10 min-w-11 items-center justify-center rounded-full border border-[var(--dalet-border-strong)] bg-[var(--dalet-surface)] px-2.5 font-serif text-lg font-semibold text-[var(--dalet-olive-950)] hover:border-[var(--dalet-gold-600)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              >
+                {currentBook.testament === 'NT' ? 'α' : 'א'}
+              </button>
               <select
                 aria-label="Selecionar edição ou tradução"
                 title={currentEdition.name}
@@ -400,7 +410,7 @@ export function ReaderChapterHeader({
                     nextEdition,
                   );
                 }}
-                className="h-9 rounded-full border border-[var(--dalet-border-strong)] bg-[var(--dalet-ivory)] px-2.5 text-xs font-semibold text-[var(--dalet-olive-950)] hover:border-[var(--dalet-gold-600)] focus:outline-none focus:border-[var(--dalet-olive-700)] cursor-pointer"
+                className="h-10 rounded-full border border-[var(--dalet-border-strong)] bg-[var(--dalet-surface)] px-2.5 text-[13px] font-bold text-[var(--dalet-olive-950)] hover:border-[var(--dalet-gold-600)] focus:outline-none focus:border-[var(--dalet-olive-700)] cursor-pointer"
               >
                 {BIBLE_TRANSLATIONS.map((opt) => (
                   <option key={opt.id} value={opt.id}>
@@ -408,50 +418,47 @@ export function ReaderChapterHeader({
                   </option>
                 ))}
               </select>
-
               <button
                 type="button"
-                onClick={() => {
-                  setTypographyOpen(false);
-                  setSettingsOpen((prev) => !prev);
-                }}
-                aria-expanded={settingsOpen}
-                aria-label="Configurações de leitura"
-                title="Configurações de leitura"
-                className={`inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
-                  settingsOpen
-                    ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)] border-[var(--dalet-olive-900)]'
-                    : 'border-transparent text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)]'
-                }`}
+                onClick={onOpenToolsMenu}
+                aria-haspopup="dialog"
+                aria-label="Ferramentas de estudo — Palavra, Chave Exegética, Original, Comparar, Comentários e mais"
+                title="Ferramentas de estudo"
+                className="relative inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-ivory)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
               >
-                <DaletIcon name="sliders" size={17} />
+                <DaletIcon name="wrench" size={21} />
+                {toolsMenuHasExtra && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[var(--dalet-gold-600)] ring-2 ring-[var(--dalet-ivory)]"
+                  />
+                )}
               </button>
             </div>
           </div>
 
-          {/* Linha 2: Barra única de ícones alinhados um ao lado do outro */}
-          <div className="mt-1.5 pt-1 flex items-center justify-between gap-1">
+          {/* Fileira de ícones: favoritos, anotar, busca, capítulos,
+              áudio e Aa — ações reais do Dalet. */}
+          <div className="mt-1 flex items-center justify-between gap-1">
             <button
               type="button"
               onClick={() => openPanelTab('salvos')}
               aria-label="Favoritos e versículos salvos"
               title="Favoritos e salvos"
-              className="inline-flex h-10 flex-1 max-w-[44px] items-center justify-center rounded-full text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              className="inline-flex h-11 flex-1 max-w-[48px] items-center justify-center rounded-full text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
             >
-              <DaletIcon name="star" size={18} />
+              <DaletIcon name="star" size={20} />
             </button>
-
             <button
               type="button"
               onClick={enterAnnotationMode}
               aria-pressed={annotationMode}
               aria-label="Abrir modo de anotações"
               title="Anotações — marcar e anotar no texto"
-              className="inline-flex h-10 flex-1 max-w-[44px] items-center justify-center rounded-full text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              className="inline-flex h-11 flex-1 max-w-[48px] items-center justify-center rounded-full text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
             >
-              <DaletIcon name="notes" size={18} />
+              <DaletIcon name="pencil" size={20} />
             </button>
-
             <button
               type="button"
               onClick={() => {
@@ -465,57 +472,34 @@ export function ReaderChapterHeader({
               aria-expanded={chapterSearchOpen}
               aria-label="Pesquisar no capítulo ou nas Escrituras"
               title="Pesquisar"
-              className={`inline-flex h-10 flex-1 max-w-[44px] items-center justify-center rounded-full transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+              className={`inline-flex h-11 flex-1 max-w-[48px] items-center justify-center rounded-full transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                 chapterSearchOpen
                   ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
                   : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)]'
               }`}
             >
-              <DaletIcon name="search" size={18} />
+              <DaletIcon name="search" size={20} />
             </button>
-
-            <button
-              type="button"
-              onClick={() => onNavigateModule('descobrir')}
-              aria-label="Abrir busca e Descobrir"
-              title="Buscar na Bíblia e no acervo (Descobrir)"
-              className="inline-flex h-10 flex-1 max-w-[44px] items-center justify-center rounded-full text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-            >
-              <DaletIcon name="compass" size={17} />
-            </button>
-            <button
-              type="button"
-              onClick={() => handleOpenStudyTool('biblia-interlinear')}
-              aria-label="Abrir Bíblia Interlinear no original"
-              title="Estudar este capítulo no original (Hebraico/Grego)"
-              className="inline-flex h-10 flex-1 max-w-[44px] items-center justify-center rounded-full font-serif text-base font-semibold text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-            >
-              א
-            </button>
-
-
             <button
               type="button"
               disabled={isAtBeginning}
               onClick={handlePreviousChapter}
               aria-label="Capítulo anterior"
               title="Capítulo anterior"
-              className="inline-flex h-10 flex-1 max-w-[44px] items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              className="inline-flex h-11 flex-1 max-w-[48px] items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
             >
-              <DaletIcon name="chevron-left" size={19} />
+              <DaletIcon name="chevron-left" size={21} />
             </button>
-
             <button
               type="button"
               disabled={isAtEnd}
               onClick={handleNextChapter}
               aria-label="Próximo capítulo"
               title="Próximo capítulo"
-              className="inline-flex h-10 flex-1 max-w-[44px] items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              className="inline-flex h-11 flex-1 max-w-[48px] items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
             >
-              <DaletIcon name="chevron-right" size={19} />
+              <DaletIcon name="chevron-right" size={21} />
             </button>
-
             <button
               type="button"
               onClick={handleToggleAudioFromHeader}
@@ -531,15 +515,14 @@ export function ReaderChapterHeader({
                   ? 'Pausar áudio do capítulo'
                   : 'Ouvir capítulo'
               }
-              className={`inline-flex h-10 flex-1 max-w-[44px] items-center justify-center rounded-full transition-colors cursor-pointer touch-manipulation disabled:opacity-35 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+              className={`inline-flex h-11 flex-1 max-w-[48px] items-center justify-center rounded-full transition-colors cursor-pointer touch-manipulation disabled:opacity-35 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                 audioOpen
                   ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
                   : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)]'
               }`}
             >
-              <DaletIcon name="volume" size={18} />
+              <DaletIcon name="headphones" size={20} />
             </button>
-
             <button
               type="button"
               onClick={() => {
@@ -549,7 +532,7 @@ export function ReaderChapterHeader({
               aria-expanded={typographyOpen}
               aria-label="Leitura — tamanho da letra e aparência"
               title={`Leitura · letra ${fontSizePx}px`}
-              className={`inline-flex h-10 flex-1 max-w-[44px] items-center justify-center rounded-full text-sm font-serif font-bold tracking-tight transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+              className={`inline-flex h-11 flex-1 max-w-[48px] items-center justify-center rounded-full text-base font-serif font-bold tracking-tight transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                 typographyOpen
                   ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
                   : 'text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-ivory)]'
@@ -582,66 +565,6 @@ export function ReaderChapterHeader({
           </DaletBottomSheet>
         )}
 
-        {/* Popover compacto de Configurações de leitura */}
-        {settingsOpen && (
-          <div
-            role="dialog"
-            aria-label="Configurações de leitura"
-            className="absolute right-2 sm:right-0 mt-1.5 z-30 w-64 rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border-strong)] p-3.5 shadow-lg space-y-3"
-          >
-            <div className="space-y-1.5">
-              <label
-                htmlFor="reader-verse-jump-select"
-                className="block text-xs font-medium text-[var(--dalet-olive-950)]"
-              >
-                Ir para versículo ({verses.length} v.)
-              </label>
-              <select
-                id="reader-verse-jump-select"
-                value={selectedVerseNumber ?? focusedVerseNumber ?? ''}
-                onChange={(e) => {
-                  const val = Number(e.target.value);
-                  if (val) {
-                    setSelectedVerseNumber(null);
-                    setFocusedVerseNumber(val);
-                    setSettingsOpen(false);
-                    commitLocationAndHistory(currentBook, currentChapter, val);
-                    const el = document.getElementById(`dalet-verse-${val}`);
-                    el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                  }
-                }}
-                className="w-full min-h-[38px] rounded-md bg-[var(--dalet-ivory)] border border-[var(--dalet-border)] px-2.5 font-dalet-mono text-xs font-medium text-[var(--dalet-olive-950)] focus:outline-none focus:border-[var(--dalet-olive-700)] cursor-pointer"
-              >
-                <option value="">Escolher versículo…</option>
-                {verses.map((v) => (
-                  <option key={v.number} value={v.number}>
-                    Versículo {v.number}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <p className="pt-2 border-t border-[var(--dalet-border)] text-[11px] leading-snug text-[var(--dalet-ink-subtle)]">
-              Tamanho da letra, fundo, cor do original e marcadores
-              ficam no botão Aa (Leitura).
-            </p>
-
-            <div className="pt-1 border-t border-[var(--dalet-border)] flex items-center justify-between text-xs">
-              <button
-                type="button"
-                onClick={() => openPanelTab('historico')}
-                className="inline-flex items-center gap-1.5 text-[var(--dalet-olive-900)] hover:underline cursor-pointer"
-              >
-                <DaletIcon name="history" size={14} />
-                <span>Histórico ({readingHistory.length})</span>
-              </button>
-              <span className="font-dalet-mono text-[11px] text-[var(--dalet-ink-subtle)]">
-                {currentEdition.shortLabel}
-                {chapterFromCache ? ' · cache' : ''}
-              </span>
-            </div>
-          </div>
-        )}
       </div>
     </>
   );

@@ -347,7 +347,7 @@ isNarrated && highlightTone === 'none'
                                   title={`Estudar “${part.clean}” — ocorrências em toda a Bíblia`}
                                   className={`cursor-pointer rounded-sm hover:bg-[var(--dalet-gold-100)] hover:text-[var(--dalet-olive-950)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${wordClass} ${
                                     isLinkedWord
-                                      ? 'lg:text-[var(--dalet-linked-word)]'
+                                      ? 'text-[var(--dalet-linked-word)]'
                                       : ''
                                   }`}
                                 >

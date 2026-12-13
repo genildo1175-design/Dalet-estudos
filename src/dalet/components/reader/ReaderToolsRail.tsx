@@ -1,13 +1,15 @@
 /**
- * Barra de ferramentas da tela de leitura — os 10 itens levantados:
+ * Ferramentas de estudo da tela de leitura — os 10 itens levantados:
  * Palavra, Chave Exegética, Original, Comparar, Quando foi isso,
  * Comentários, Versículo Vivo, Até onde o texto vai, Decorar e
  * Raio-X do livro.
  *
- * Na web (xl+) é a coluna vertical fixa à direita; abaixo disso é
- * uma faixa de botões que quebra em linhas acima do texto, sem
- * rolagem horizontal da página. Item sem conteúdo para o versículo
- * em foco fica apagado, com o motivo no título — nada inventado.
+ * Na web (lg+) é a fileira/coluna fina de ícones (xl+: coluna fixa à
+ * direita). No celular a fileira não aparece: as mesmas ferramentas
+ * moram dentro da chave de boca no topo, que abre o menu de baixo
+ * para cima (ReaderToolsMenu) — pedido de Genildo, 13 dez 2026.
+ * Item sem conteúdo para o versículo em foco fica apagado, com o
+ * motivo — nada inventado.
  */
 import { DaletIcon, type DaletIconName } from '../../ui';
 import type { BiblicalBook } from '../../data/biblicalBooks';
@@ -28,13 +30,101 @@ export interface ReaderToolsRailProps {
   onOpenVerseScope: () => void;
 }
 
-interface RailItem {
+export interface ReaderToolItem {
   id: ReaderStudyToolId;
   label: string;
+  /** Nome curto para o menu da chave de boca no celular. */
+  shortLabel: string;
+  description: string;
   icon?: DaletIconName;
   glyph?: string;
   disabled?: boolean;
   disabledReason?: string;
+}
+
+export function buildReaderToolItems(
+  currentBook: BiblicalBook,
+  livingVerseAvailable: boolean,
+  verseScopeAvailable: boolean,
+): ReaderToolItem[] {
+  return [
+    {
+      id: 'palavra',
+      label: 'Palavra no original (Strong)',
+      shortLabel: 'Palavra',
+      description: 'Palavras do versículo no original, com Strong',
+      glyph: currentBook.testament === 'NT' ? 'α' : 'א',
+    },
+    {
+      id: 'chave-exegetica',
+      label: 'Chave exegética',
+      shortLabel: 'Chave Exegética',
+      description: 'Léxico, hermenêutica, exegese e glossário',
+      icon: 'compass',
+    },
+    {
+      id: 'original',
+      label: 'Original · interlinear',
+      shortLabel: 'Original',
+      description: 'Interlinear palavra por palavra',
+      glyph: currentBook.testament === 'NT' ? 'Aα' : 'Aא',
+    },
+    {
+      id: 'comparar',
+      label: 'Comparar versões (ARC × CVC)',
+      shortLabel: 'Comparar',
+      description: 'ARC ao lado da CVC',
+      icon: 'columns',
+    },
+    {
+      id: 'quando',
+      label: 'Quando foi isso',
+      shortLabel: 'Quando foi isso',
+      description: 'Época, autoria e linha do tempo',
+      icon: 'clock',
+    },
+    {
+      id: 'comentarios',
+      label: 'Comentários',
+      shortLabel: 'Comentários',
+      description: 'Comentaristas clássicos com crédito',
+      icon: 'commentary',
+    },
+    {
+      id: 'versiculo-vivo',
+      label: 'Versículo vivo',
+      shortLabel: 'Versículo Vivo',
+      description: 'Esboços e estudos com este versículo como base',
+      icon: 'star',
+      disabled: !livingVerseAvailable,
+      disabledReason:
+        'Ainda não há esboço/estudo clássico com este versículo como texto-base',
+    },
+    {
+      id: 'ate-onde-vai',
+      label: 'Até onde o texto vai',
+      shortLabel: 'Até onde o texto vai',
+      description: 'O alcance do texto na Bíblia inteira',
+      icon: 'globe',
+      disabled: !verseScopeAvailable,
+      disabledReason:
+        'Piloto disponível só em alguns versículos por enquanto',
+    },
+    {
+      id: 'decorar',
+      label: 'Decorar o versículo',
+      shortLabel: 'Decorar',
+      description: 'Memorizar em 5 níveis',
+      icon: 'layers',
+    },
+    {
+      id: 'raio-x',
+      label: 'Raio-X do livro',
+      shortLabel: 'Raio-X',
+      description: 'Ficha, palavras-chave e cobertura do livro',
+      icon: 'search',
+    },
+  ];
 }
 
 export function ReaderToolsRail({
@@ -47,42 +137,13 @@ export function ReaderToolsRail({
   onOpenTool,
   onOpenVerseScope,
 }: ReaderToolsRailProps) {
-  const items: RailItem[] = [
-    {
-      id: 'palavra',
-      label: 'Palavra no original (Strong)',
-      glyph: currentBook.testament === 'NT' ? 'α' : 'א',
-    },
-    { id: 'chave-exegetica', label: 'Chave exegética', icon: 'compass' },
-    {
-      id: 'original',
-      label: 'Original · interlinear',
-      glyph: currentBook.testament === 'NT' ? 'Aα' : 'Aא',
-    },
-    { id: 'comparar', label: 'Comparar versões (ARC × CVC)', icon: 'columns' },
-    { id: 'quando', label: 'Quando foi isso', icon: 'clock' },
-    { id: 'comentarios', label: 'Comentários', icon: 'commentary' },
-    {
-      id: 'versiculo-vivo',
-      label: 'Versículo vivo',
-      icon: 'star',
-      disabled: !livingVerseAvailable,
-      disabledReason:
-        'Versículo vivo — ainda não há esboço/estudo clássico com este versículo como texto-base',
-    },
-    {
-      id: 'ate-onde-vai',
-      label: 'Até onde o texto vai',
-      icon: 'globe',
-      disabled: !verseScopeAvailable,
-      disabledReason:
-        'Até onde o texto vai — piloto disponível só em alguns versículos por enquanto',
-    },
-    { id: 'decorar', label: 'Decorar o versículo', icon: 'layers' },
-    { id: 'raio-x', label: 'Raio-X do livro', icon: 'search' },
-  ];
+  const items = buildReaderToolItems(
+    currentBook,
+    livingVerseAvailable,
+    verseScopeAvailable,
+  );
 
-  const openItem = (item: RailItem) => {
+  const openItem = (item: ReaderToolItem) => {
     if (item.disabled) return;
     if (item.id === 'ate-onde-vai') {
       onOpenVerseScope();
@@ -93,9 +154,10 @@ export function ReaderToolsRail({
 
   return (
     <>
+      {/* Só web: no celular as ferramentas ficam na chave de boca. */}
       <div
         aria-label="Ferramentas de estudo do versículo"
-        className="grid w-full grid-cols-10 items-center xl:fixed xl:right-3 xl:top-32 xl:z-30 xl:flex xl:w-auto xl:flex-col xl:gap-1"
+        className="hidden w-full grid-cols-10 items-center lg:grid xl:fixed xl:right-3 xl:top-32 xl:z-30 xl:flex xl:w-auto xl:flex-col xl:gap-1"
       >
         {items.map((item) => {
           const active = activeToolId === item.id;
@@ -108,7 +170,7 @@ export function ReaderToolsRail({
               aria-label={item.disabled ? item.disabledReason : item.label}
               aria-pressed={active}
               title={item.disabled ? item.disabledReason : item.label}
-              className={`inline-flex h-11 w-full items-center justify-center rounded-full xl:w-9 font-serif text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] xl:h-9 xl:w-9 ${
+              className={`inline-flex h-11 w-full items-center justify-center rounded-full font-serif text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] xl:h-9 xl:w-9 ${
                 item.disabled
                   ? 'cursor-not-allowed text-[var(--dalet-ink-subtle)] opacity-40'
                   : active
