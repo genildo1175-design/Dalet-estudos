@@ -25,6 +25,19 @@ import {
 } from 'lucide-react';
 import type { Map as MapLibreMap, Marker, StyleSpecification } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+// O worker do MapLibre precisa ser emitido pelo Vite e apontado com
+// setWorkerUrl. Sem isto, o MapLibre procura
+// "./maplibre-gl-worker.mjs" ao lado do chunk, o arquivo não existe no
+// build, o rewrite do SPA devolve o index.html e o worker nunca sobe:
+// nenhum ladrilho é processado, o evento de carregamento nunca dispara
+// e o mapa fica girando para sempre (print de Genildo, 13 dez 2026).
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
+import {
+  MAP_STYLE_DEADLINE_MS,
+  nextBasemapAfterFailure,
+  recordTileError,
+  shouldShowFallback,
+} from './atlasBasemapFallback';
 import { COASTLINE_LAND_POLYGONS } from './atlasData';
 import {
   ATLAS_ERAS,
@@ -66,6 +79,16 @@ import {
  * ladrilhos de um fundo falharem repetidamente, troca sozinho para o
  * próximo fundo com aviso; o contorno de costa só aparece quando nenhum
  * fundo carrega, com botão "Tentar de novo".
+ *
+ * Correção do giro infinito (13 dez 2026, print de Genildo): o worker
+ * do MapLibre não era emitido no build e o mapa nunca carregava. Além
+ * de apontar o worker (setWorkerUrl), o ciclo de vida não depende mais
+ * só do evento "load" (que espera a primeira renderização completa):
+ * a montagem acontece em "style.load", então rotas e cidades aparecem
+ * mesmo se os ladrilhos demorarem; um vigia com prazo máximo encerra o
+ * carregamento com o contorno de reserva; e os erros de ladrilho
+ * contam em janela móvel, sem zerar a cada "idle". Ver
+ * atlasBasemapFallback.ts.
  */
 
 export interface SatelliteAtlasInitialFocus {
@@ -240,7 +263,9 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
   const fittedForRef = useRef<string>('');
   const styleLoadedRef = useRef(false);
   const failedModesRef = useRef<Set<BasemapMode>>(new Set());
-  const tileErrorCountRef = useRef(0);
+  const tileErrorTimestampsRef = useRef<number[]>([]);
+  const tilesFailedRef = useRef(false);
+  tilesFailedRef.current = tilesFailed;
   const eventTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -364,12 +389,25 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
   useEffect(() => {
     let cancelled = false;
     let map: MapLibreMap | null = null;
-    let watchdog = 0;
     styleLoadedRef.current = false;
     failedModesRef.current = new Set();
-    tileErrorCountRef.current = 0;
+    tileErrorTimestampsRef.current = [];
     setMapReady(false);
     setTilesFailed(false);
+    // Vigia com prazo máximo desde o início da tentativa (importação do
+    // MapLibre + busca do estilo + criação do mapa): se o estilo não
+    // carregar no prazo, o carregamento encerra com o contorno de
+    // reserva e "Tentar de novo" — nunca giro infinito. Se o mapa
+    // carregar depois disso, a montagem limpa a reserva.
+    const startedAt = Date.now();
+    const watchdog = window.setTimeout(() => {
+      if (
+        !cancelled &&
+        shouldShowFallback(startedAt, Date.now(), styleLoadedRef.current)
+      ) {
+        setTilesFailed(true);
+      }
+    }, MAP_STYLE_DEADLINE_MS);
     (async () => {
       try {
         const [maplibregl, libertyStyle] = await Promise.all([
@@ -386,6 +424,10 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
             );
           }
         }
+        // Worker emitido pelo Vite (ver import no topo): sem apontar,
+        // o MapLibre procura o arquivo ao lado do chunk, não acha no
+        // build e o mapa nunca carrega.
+        maplibregl.setWorkerUrl(maplibreWorkerUrl);
         map = new maplibregl.Map({
           container: mapHostRef.current,
           style: libertyStyle ?? FALLBACK_STYLE,
@@ -404,13 +446,6 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
         });
         mapRef.current = map;
         map.touchZoomRotate.disableRotation();
-        watchdog = window.setTimeout(() => {
-          if (!cancelled && !styleLoadedRef.current) {
-            setNotice(
-              'O mapa está demorando para carregar. Confira a conexão e toque em Tentar de novo.',
-            );
-          }
-        }, 25000);
         map.on('zoom', () => {
           const z = map!.getZoom();
           setZoomLevel((prev) => {
@@ -428,13 +463,15 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
               : { x: point.x, y: point.y },
           );
         });
-        map.on('idle', () => {
-          tileErrorCountRef.current = 0;
-        });
         map.on('error', (event) => {
           // Um ladrilho falhar não derruba o mapa. Só depois de muitas
-          // falhas seguidas do fundo ativo é que trocamos de fundo; o
-          // contorno de reserva é o último recurso.
+          // falhas do fundo ativo dentro de uma janela curta é que
+          // trocamos de fundo; o contorno de reserva é o último
+          // recurso. A contagem NÃO zera a cada "idle" (era um dos
+          // furos do giro infinito: falhas espaçadas nunca somavam).
+          // Cada fundo que falha sai da fila nesta tentativa, então o
+          // número de trocas é limitado — sem loop de troca.
+          if (tilesFailedRef.current) return;
           const sourceId = (event as { sourceId?: string }).sourceId ?? '';
           const modeBySource: Record<string, BasemapMode> = {
             'dalet-relevo-fonte': 'relevo',
@@ -445,12 +482,17 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
           };
           const failedMode = modeBySource[sourceId];
           if (!failedMode || failedMode !== basemapRef.current) return;
-          tileErrorCountRef.current += 1;
-          if (tileErrorCountRef.current < 10) return;
-          tileErrorCountRef.current = 0;
+          const recorded = recordTileError(
+            tileErrorTimestampsRef.current,
+            Date.now(),
+          );
+          tileErrorTimestampsRef.current = recorded.timestamps;
+          if (!recorded.shouldFail) return;
+          tileErrorTimestampsRef.current = [];
           failedModesRef.current.add(failedMode);
-          const next = BASEMAP_OPTIONS.map((o) => o.mode).find(
-            (mode) => !failedModesRef.current.has(mode),
+          const next = nextBasemapAfterFailure(
+            BASEMAP_OPTIONS.map((o) => o.mode),
+            failedModesRef.current,
           );
           if (next) {
             setBasemap(next);
@@ -461,8 +503,17 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
             setTilesFailed(true);
           }
         });
-        map.on('load', () => {
-          if (cancelled || !map) return;
+        // Montagem em "style.load", não só em "load": o "load" espera a
+        // primeira renderização completa (ladrilhos incluídos) e, se
+        // algo travar antes disso, nunca dispara — foi o giro infinito
+        // no celular. Com o estilo carregado já dá para montar fundos,
+        // rotas e cidades; os ladrilhos continuam chegando por baixo.
+        // Idempotente e também conferido na hora, caso o estilo já
+        // esteja carregado antes de o ouvinte ser registrado.
+        let setupDone = false;
+        const setupMap = () => {
+          if (cancelled || !map || setupDone) return;
+          setupDone = true;
           styleLoadedRef.current = true;
           window.clearTimeout(watchdog);
           const rasterLayers: Array<{
@@ -515,6 +566,9 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
           }
           applyBasemap(basemapRef.current);
           drawRoutes();
+          // Se o vigia já tinha mostrado a reserva e o mapa carregou
+          // depois, a reserva sai e o mapa de verdade aparece.
+          setTilesFailed(false);
           setMapReady(true);
           fittedForRef.current = selectedMapId;
           if (!initialFocus) {
@@ -524,8 +578,12 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
               fitToJourneys(visibleJourneysRef.current, false);
             }
           }
-        });
+        };
+        map.on('style.load', setupMap);
+        map.on('load', setupMap);
+        if (map.isStyleLoaded()) setupMap();
       } catch {
+        window.clearTimeout(watchdog);
         if (!cancelled) setTilesFailed(true);
       }
     })();
@@ -819,6 +877,7 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
                           aria-pressed={active}
                           onClick={() => {
                             failedModesRef.current.delete(option.mode);
+                            tileErrorTimestampsRef.current = [];
                             setNotice(null);
                             setBasemap(option.mode);
                             setOpenPanel(null);
