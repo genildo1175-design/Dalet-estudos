@@ -50,9 +50,11 @@ export function CentralWorkspace({
             ? 'max-w-[1160px] px-4 pt-6 pb-24 sm:px-6 sm:pt-8 sm:pb-24 lg:h-full lg:max-w-none lg:px-0 lg:py-0'
             : activeModule.id === 'atlas-biblico'
               ? // Atlas em tela cheia, como aplicativo de mapas (pedido de
-                // Genildo, 13 dez 2026): mapa de margem a margem, cartão
-                // inferior por cima; respiro só para a navegação inferior.
-                'max-w-none px-0 pt-0 pb-24 lg:pb-0'
+                // Genildo, 13 dez 2026): mapa de margem a margem ocupando
+                // toda a área visível acima da navegação inferior, sem
+                // respiro nem rolagem da página; controles só com
+                // símbolos e cartão inferior recolhido por cima.
+                'max-w-none px-0 pt-0 pb-0'
               : activeModule.id === 'assistente-investigacao'
               ? // Assistente de margem a margem no celular e tela inteira na
                 // web (pedido de Genildo, 13 dez 2026): sem teto de largura.

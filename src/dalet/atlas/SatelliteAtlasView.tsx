@@ -13,11 +13,13 @@ import {
   ChevronUp,
   Crosshair,
   Layers,
+  Loader2,
   Map as MapIcon,
   Minus,
   Mountain,
   Plus,
   RotateCcw,
+  Route as RouteIcon,
   Satellite,
   X,
 } from 'lucide-react';
@@ -41,7 +43,10 @@ import {
  *  - Mapa: OpenFreeMap (dados OpenStreetMap);
  *  - Relevo: terreno sombreado da EOX + camada de nomes/divisas da EOX;
  *  - Satélite: Sentinel-2 cloudless 2016 da EOX (CC BY 4.0) + nomes.
- * Motor MapLibre GL (código aberto). Rotas coloridas com traçado curvo
+ * Controles só com símbolos (camadas, rotas, zoom) e cartão inferior
+ * recolhido por padrão, para o mapa ocupar a tela (pedido de Genildo,
+ * 13 dez 2026, depois do print poluído). Motor MapLibre GL (código
+ * aberto). Rotas coloridas com traçado curvo
  * ligando as paradas na ordem do relato (esquemático, dito no crédito),
  * nomes das cidades em português pela nossa lista.
  *
@@ -203,7 +208,8 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
   const [tilesFailed, setTilesFailed] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
-  const [sheetExpanded, setSheetExpanded] = useState(true);
+  const [sheetExpanded, setSheetExpanded] = useState(false);
+  const [openPanel, setOpenPanel] = useState<'camadas' | 'rotas' | null>(null);
   const [zoomLevel, setZoomLevel] = useState((initialFocus?.zoom ?? 7) - 1);
 
   const mapHostRef = useRef<HTMLDivElement | null>(null);
@@ -246,8 +252,8 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
       {
         // Espaço para os controles de cima e o cartão inferior.
         padding: wide
-          ? { top: 118, bottom: 64, left: 448, right: 56 }
-          : { top: 118, bottom: 250, left: 36, right: 36 },
+          ? { top: 64, bottom: 96, left: 56, right: 72 }
+          : { top: 64, bottom: 96, left: 32, right: 72 },
         maxZoom: 7.8,
         duration: animate ? 650 : 0,
       },
@@ -338,7 +344,7 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
           if (basemapRef.current === 'mapa') {
             setBasemap('relevo');
             setNotice(
-              'O fundo Mapa não carregou agora — mostrando o Relevo. Toque em Mapa para tentar de novo.',
+              'O fundo Mapa não carregou agora — mostrando o Relevo. Toque no botão de camadas para tentar de novo.',
             );
           }
         }
@@ -629,21 +635,22 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
   };
 
   const basemapIcons: Record<BasemapMode, React.ReactNode> = {
-    mapa: <MapIcon size={15} />,
-    relevo: <Mountain size={15} />,
-    satelite: <Satellite size={15} />,
+    mapa: <MapIcon size={18} />,
+    relevo: <Mountain size={18} />,
+    satelite: <Satellite size={18} />,
   };
 
   return (
     <div className="w-full">
       <div
-        className="relative h-[calc(100dvh-176px)] min-h-[500px] w-full select-none overflow-hidden lg:h-[calc(100dvh-16px)]"
+        className="relative h-[calc(100dvh-120px)] min-h-[400px] w-full select-none overflow-hidden lg:h-[calc(100dvh-16px)]"
         style={{
           background:
             basemap === 'satelite' ? '#173f52' : basemap === 'relevo' ? '#dfe8d8' : '#e8f0e9',
         }}
         role="application"
         aria-label={`Atlas Bíblico: ${activeTitle}`}
+        onClick={() => setOpenPanel(null)}
       >
         <div ref={mapHostRef} className="absolute inset-0" />
 
@@ -657,135 +664,188 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
           />
         ) : null}
 
-        {/* Escolha da rota, flutuando sobre o mapa */}
+        {/* Controles mínimos, só símbolos (pedido de Genildo, 13 dez
+            2026): camadas e rotas abrem painéis pequenos; fechados,
+            são só os ícones e o mapa aparece. */}
         <div
-          className="absolute inset-x-0 top-0 flex gap-2 overflow-x-auto px-3 pb-2 pt-3"
-          role="tablist"
-          aria-label="Escolher mapa"
-          style={{ scrollbarWidth: 'none' }}
+          className="absolute right-3 top-3 flex flex-col items-end gap-2"
+          onClick={(event) => event.stopPropagation()}
         >
-          {chips.map((chip) => {
-            const active = chip.id === selectedMapId;
-            return (
-              <button
-                key={chip.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => {
-                  setSelectedMapId(chip.id);
-                  setSelected(null);
-                }}
-                className="flex min-h-[40px] shrink-0 items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-semibold shadow"
+          <div className="flex items-start gap-2">
+            {openPanel ? (
+              <div
+                className="w-48 overflow-hidden rounded-2xl border p-1.5 shadow-lg"
                 style={{
-                  borderColor: active ? 'var(--dalet-gold-600, #A6843E)' : 'var(--dalet-border)',
-                  background: active ? 'var(--dalet-olive-800, #36472D)' : 'var(--dalet-surface)',
-                  color: active ? '#fff' : 'var(--dalet-ink)',
+                  background: 'var(--dalet-surface)',
+                  borderColor: 'var(--dalet-border)',
+                  color: 'var(--dalet-ink)',
+                }}
+                role={openPanel === 'camadas' ? 'group' : 'listbox'}
+                aria-label={
+                  openPanel === 'camadas' ? 'Modelo de fundo do mapa' : 'Escolher mapa'
+                }
+              >
+                {openPanel === 'camadas'
+                  ? BASEMAP_OPTIONS.map((option) => {
+                      const active = basemap === option.mode;
+                      return (
+                        <button
+                          key={option.mode}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => {
+                            failedModesRef.current.delete(option.mode);
+                            setNotice(null);
+                            setBasemap(option.mode);
+                            setOpenPanel(null);
+                            if (tilesFailed) retry();
+                          }}
+                          className="flex min-h-[44px] w-full items-center gap-2.5 rounded-xl px-3 text-sm font-semibold"
+                          style={{
+                            background: active
+                              ? 'var(--dalet-olive-800, #36472D)'
+                              : 'transparent',
+                            color: active ? '#fff' : 'var(--dalet-ink)',
+                          }}
+                        >
+                          {basemapIcons[option.mode]}
+                          {option.label}
+                        </button>
+                      );
+                    })
+                  : chips.map((chip) => {
+                      const active = chip.id === selectedMapId;
+                      return (
+                        <button
+                          key={chip.id}
+                          type="button"
+                          role="option"
+                          aria-selected={active}
+                          onClick={() => {
+                            setSelectedMapId(chip.id);
+                            setSelected(null);
+                            setOpenPanel(null);
+                          }}
+                          className="flex min-h-[44px] w-full items-center gap-2.5 rounded-xl px-3 text-left text-sm font-semibold"
+                          style={{
+                            background: active
+                              ? 'var(--dalet-olive-800, #36472D)'
+                              : 'transparent',
+                            color: active ? '#fff' : 'var(--dalet-ink)',
+                          }}
+                        >
+                          {chip.color ? (
+                            <span
+                              aria-hidden
+                              className="inline-block h-[5px] w-5 shrink-0 rounded-full"
+                              style={{ background: chip.color }}
+                            />
+                          ) : (
+                            <RouteIcon size={16} aria-hidden className="shrink-0" />
+                          )}
+                          <span className="min-w-0 truncate">{chip.label}</span>
+                        </button>
+                      );
+                    })}
+              </div>
+            ) : null}
+
+            <div className="flex flex-col gap-2">
+              {[
+                {
+                  id: 'camadas' as const,
+                  label: 'Tipos de mapa: Mapa, Relevo ou Satélite',
+                  icon: <Layers size={20} aria-hidden />,
+                },
+                {
+                  id: 'rotas' as const,
+                  label: 'Escolher a rota bíblica',
+                  icon: <RouteIcon size={20} aria-hidden />,
+                },
+              ].map((btn) => (
+                <button
+                  key={btn.id}
+                  type="button"
+                  aria-label={btn.label}
+                  title={btn.label}
+                  aria-expanded={openPanel === btn.id}
+                  onClick={() =>
+                    setOpenPanel((value) => (value === btn.id ? null : btn.id))
+                  }
+                  className="flex h-11 w-11 items-center justify-center rounded-full border shadow"
+                  style={{
+                    background:
+                      openPanel === btn.id
+                        ? 'var(--dalet-olive-800, #36472D)'
+                        : 'var(--dalet-surface)',
+                    borderColor: 'var(--dalet-border)',
+                    color: openPanel === btn.id ? '#fff' : 'var(--dalet-ink)',
+                  }}
+                >
+                  {btn.icon}
+                </button>
+              ))}
+
+              <div
+                className="flex flex-col overflow-hidden rounded-full border shadow"
+                style={{
+                  background: 'var(--dalet-surface)',
+                  borderColor: 'var(--dalet-border)',
                 }}
               >
-                {chip.color ? (
-                  <span
-                    aria-hidden
-                    className="inline-block h-[5px] w-5 rounded-full"
-                    style={{ background: chip.color }}
-                  />
-                ) : null}
-                {chip.label}
-              </button>
-            );
-          })}
+                {[
+                  {
+                    label: 'Aproximar',
+                    icon: <Plus size={19} aria-hidden />,
+                    action: () => mapRef.current?.zoomIn({ duration: 300 }),
+                  },
+                  {
+                    label: 'Afastar',
+                    icon: <Minus size={19} aria-hidden />,
+                    action: () => mapRef.current?.zoomOut({ duration: 300 }),
+                  },
+                  {
+                    label: 'Enquadrar o mapa inteiro',
+                    icon: <Crosshair size={18} aria-hidden />,
+                    action: () => fitToJourneys(visibleJourneys),
+                  },
+                ].map((btn, index) => (
+                  <button
+                    key={btn.label}
+                    type="button"
+                    aria-label={btn.label}
+                    title={btn.label}
+                    onClick={btn.action}
+                    className="flex h-11 w-11 items-center justify-center"
+                    style={{
+                      color: 'var(--dalet-ink)',
+                      borderTop:
+                        index > 0 ? '1px solid var(--dalet-border)' : undefined,
+                    }}
+                  >
+                    {btn.icon}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Três fundos: Mapa, Relevo e Satélite */}
-        <div
-          className="absolute left-3 top-[62px] flex overflow-hidden rounded-full border shadow"
-          style={{
-            background: 'var(--dalet-surface)',
-            borderColor: 'var(--dalet-border)',
-          }}
-          role="group"
-          aria-label="Modelo de fundo do mapa"
-        >
-          {BASEMAP_OPTIONS.map((option) => {
-            const active = basemap === option.mode;
-            return (
-              <button
-                key={option.mode}
-                type="button"
-                aria-pressed={active}
-                onClick={() => {
-                  failedModesRef.current.delete(option.mode);
-                  setNotice(null);
-                  setBasemap(option.mode);
-                  if (tilesFailed) retry();
-                }}
-                className="flex min-h-[40px] items-center gap-1.5 px-3 text-sm font-semibold"
-                style={{
-                  background: active ? 'var(--dalet-olive-800, #36472D)' : 'transparent',
-                  color: active ? '#fff' : 'var(--dalet-ink)',
-                }}
-              >
-                {basemapIcons[option.mode]}
-                {option.label}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Controles de zoom */}
-        <div
-          className="absolute right-3 top-[62px] flex flex-col overflow-hidden rounded-2xl border shadow"
-          style={{
-            background: 'var(--dalet-surface)',
-            borderColor: 'var(--dalet-border)',
-          }}
-        >
-          {[
-            {
-              label: 'Aproximar',
-              icon: <Plus size={19} />,
-              action: () => mapRef.current?.zoomIn({ duration: 300 }),
-            },
-            {
-              label: 'Afastar',
-              icon: <Minus size={19} />,
-              action: () => mapRef.current?.zoomOut({ duration: 300 }),
-            },
-            {
-              label: 'Enquadrar o mapa inteiro',
-              icon: <Crosshair size={18} />,
-              action: () => fitToJourneys(visibleJourneys),
-            },
-          ].map((btn, index) => (
-            <button
-              key={btn.label}
-              type="button"
-              aria-label={btn.label}
-              title={btn.label}
-              onClick={btn.action}
-              className="flex h-11 w-11 items-center justify-center"
-              style={{
-                color: 'var(--dalet-ink)',
-                borderTop: index > 0 ? '1px solid var(--dalet-border)' : undefined,
-              }}
-            >
-              {btn.icon}
-            </button>
-          ))}
-        </div>
-
-        {/* Crédito do fundo ativo, sempre visível */}
+        {/* Crédito do fundo ativo: pequeno, no canto, sempre visível
+            (o crédito completo fica no cartão inferior). */}
         <span
-          className="absolute right-3 top-[206px] max-w-[168px] rounded-md px-2 py-1 text-right text-[10px] leading-tight"
+          className={`absolute bottom-[74px] right-2 rounded px-1.5 py-0.5 text-[9.5px] leading-tight sm:bottom-2 ${
+            sheetExpanded ? 'hidden sm:block' : ''
+          }`}
           style={{
             background:
-              basemap === 'satelite' ? 'rgba(0,0,0,0.45)' : 'rgba(255,255,255,0.85)',
+              basemap === 'satelite' ? 'rgba(0,0,0,0.4)' : 'rgba(255,255,255,0.8)',
             color: basemap === 'satelite' ? 'rgba(255,255,255,0.92)' : '#44566b',
           }}
         >
           {basemap === 'mapa' ? (
             <>
-              OpenFreeMap © OpenMapTiles · Dados ©{' '}
+              ©{' '}
               <a
                 href="https://www.openstreetmap.org/copyright"
                 target="_blank"
@@ -793,18 +853,22 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
                 className="underline"
               >
                 OpenStreetMap
-              </a>
+              </a>{' '}
+              · OpenFreeMap
             </>
+          ) : basemap === 'relevo' ? (
+            '© OpenStreetMap · EOX'
           ) : (
-            BASEMAP_CREDITS[basemap]
+            'Sentinel-2 · EOX CC BY 4.0'
           )}
         </span>
 
         {notice && !tilesFailed ? (
           <div
-            className="absolute left-3 right-3 top-[112px] flex items-center gap-2 rounded-2xl px-3 py-2 text-[12.5px] leading-snug text-white shadow sm:right-auto sm:max-w-md"
-            style={{ background: 'rgba(20,32,24,0.82)' }}
+            className="absolute left-3 right-[68px] top-3 flex items-center gap-2 rounded-2xl px-3 py-2 text-[12.5px] leading-snug text-white shadow sm:right-auto sm:max-w-md"
+            style={{ background: 'rgba(20,32,24,0.85)' }}
             role="status"
+            onClick={(event) => event.stopPropagation()}
           >
             <span className="min-w-0 flex-1">{notice}</span>
             <button
@@ -828,9 +892,10 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
 
         {tilesFailed ? (
           <div
-            className="absolute left-3 right-3 top-[112px] flex items-center gap-2 rounded-2xl px-3 py-2 text-[12.5px] leading-snug text-white shadow sm:right-auto sm:max-w-md"
-            style={{ background: 'rgba(20,32,24,0.82)' }}
+            className="absolute left-3 right-[68px] top-3 flex items-center gap-2 rounded-2xl px-3 py-2 text-[12.5px] leading-snug text-white shadow sm:right-auto sm:max-w-md"
+            style={{ background: 'rgba(20,32,24,0.85)' }}
             role="status"
+            onClick={(event) => event.stopPropagation()}
           >
             <span className="min-w-0 flex-1">
               Sem conexão com os fundos do mapa — mostrando o contorno da
@@ -849,11 +914,12 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
 
         {!mapReady && !tilesFailed ? (
           <span
-            className="pointer-events-none absolute left-1/2 top-[112px] flex -translate-x-1/2 items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium shadow"
+            role="status"
+            aria-label="Carregando o mapa"
+            className="pointer-events-none absolute left-1/2 top-3 flex h-9 w-9 -translate-x-1/2 items-center justify-center rounded-full shadow"
             style={{ background: 'var(--dalet-surface)', color: 'var(--dalet-ink)' }}
           >
-            <Layers size={15} aria-hidden />
-            Carregando o mapa…
+            <Loader2 size={18} aria-hidden className="animate-spin" />
           </span>
         ) : null}
 
@@ -865,7 +931,7 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
             background: 'var(--dalet-surface)',
             borderColor: 'var(--dalet-border)',
             color: 'var(--dalet-ink)',
-            maxHeight: sheetExpanded ? '52%' : '118px',
+            maxHeight: sheetExpanded ? '52%' : '68px',
           }}
         >
           <button
@@ -880,16 +946,32 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
               className="h-1.5 w-12 rounded-full"
               style={{ background: 'var(--dalet-border-strong, var(--dalet-border))' }}
             />
-            <span
-              className="mt-1 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.12em]"
-              style={{ color: 'var(--dalet-ink-muted)' }}
-            >
-              {sheetExpanded ? <ChevronDown size={13} /> : <ChevronUp size={13} />}
-              {selected ? 'Cidade selecionada' : 'Sobre esta rota'}
-            </span>
+            {sheetExpanded ? (
+              <span
+                className="mt-1 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.12em]"
+                style={{ color: 'var(--dalet-ink-muted)' }}
+              >
+                <ChevronDown size={13} aria-hidden />
+                {selected ? 'Cidade selecionada' : 'Sobre esta rota'}
+              </span>
+            ) : (
+              <span className="mt-1 flex w-full items-center justify-center gap-2">
+                <span className="min-w-0 truncate text-[15px] font-semibold">
+                  {selected
+                    ? `${selected.stop.name} · ${selected.stop.refLabel}`
+                    : activeTitle}
+                </span>
+                <ChevronUp
+                  size={16}
+                  aria-hidden
+                  className="shrink-0"
+                  style={{ color: 'var(--dalet-ink-muted)' }}
+                />
+              </span>
+            )}
           </button>
 
-          <div className="min-h-0 overflow-y-auto px-4 pb-4">
+          <div className={`min-h-0 overflow-y-auto px-4 pb-4 ${sheetExpanded ? '' : 'hidden'}`}>
             {selected ? (
               <div>
                 <div className="flex items-start justify-between gap-3">
