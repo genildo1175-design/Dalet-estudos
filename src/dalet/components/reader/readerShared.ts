@@ -22,3 +22,32 @@ export const WORD_HIGHLIGHT_CLASS: Record<VerseHighlightTone, string> = {
 export function makeVerseKey(bookId: string, chapter: number, verse: number): string {
   return `${bookId}:${chapter}:${verse}`;
 }
+
+/** Ferramentas da barra direita da tela de leitura (ordem do levantamento). */
+export type ReaderStudyToolId =
+  | 'palavra'
+  | 'chave-exegetica'
+  | 'original'
+  | 'comparar'
+  | 'quando'
+  | 'comentarios'
+  | 'versiculo-vivo'
+  | 'ate-onde-vai'
+  | 'decorar'
+  | 'raio-x'
+  | 'resumo-livro';
+
+export interface ReaderStudyToolRequest {
+  id: ReaderStudyToolId;
+  scope: 'verse' | 'chapter';
+}
+
+export interface ReaderAtlasFocus {
+  mapId: string;
+  lat: number;
+  lon: number;
+  zoom: number;
+  label: string;
+}
+
+export const READER_ATLAS_FOCUS_KEY = 'dalet_reader_atlas_focus_v1';

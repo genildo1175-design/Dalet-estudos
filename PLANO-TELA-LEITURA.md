@@ -1,0 +1,165 @@
+# Plano da tela de leitura — funcionalidades do modelo no Dalet Estudos
+
+**Data:** 13 dez 2026
+**Origem:** levantamento observacional da página de João 3 do modelo de referência, feito a pedido de Genildo.
+**Regra:** aproveitar funcionalidades e arranjo, nunca textos, marca, imagens ou conteúdo protegido do modelo. Tudo no Dalet usa identidade própria e bases reais; onde não há base, a tela mostra estado honesto ou item apagado com aviso.
+
+## 1. Inventário levantado e estado no Dalet
+
+Legenda: **Existe** = já funciona; **Parcial** = existe em outra tela/forma ou com cobertura limitada; **Falta** = ainda não existe; **Base necessária** = o que sustenta a função sem inventar conteúdo.
+
+### 1.1 Cartões acima do texto
+
+| Funcionalidade | Estado antes desta etapa | Base real necessária / limite honesto |
+|---|---|---|
+| Mini-mapa Atlas do lugar/época do capítulo | Parcial: Atlas em satélite existia como módulo separado | Tiles Sentinel-2 EOX CC BY 4.0; coordenadas OpenBible.info CC BY 4.0 e Pleiades CC BY 3.0. Enquadramento por região do livro é aproximação editorial, não prova de local exato de cada capítulo. |
+| Resumo do livro — Essencial | Parcial: ficha dos 66 livros no Descobrir | `bookIntroductions.ts`: autoria tradicional, época com “cerca de”, tema e contexto. |
+| Resumo do livro — Aprofundado | Falta na leitura | Só pode mostrar o que houver: contexto da ficha, categoria, subtítulos de seção do capítulo e palavras-chave contadas no interlinear. Sem redação nova inventada como se fosse fonte. |
+| Resumo do livro — Estudo | Falta na leitura | Capítulos clicáveis, comentários/esboços/estudos clássicos já cobertos naquele livro e linha do tempo com marcos aproximados. Cobertura editorial ainda inicial. |
+| Cartões por capítulo dentro do resumo | Parcial: seletor e menu lateral web já navegam por capítulos | Catálogo real dos 66 livros e quantidade de capítulos. Não há resumo escrito capítulo a capítulo para a Bíblia inteira. |
+| Linha do tempo no resumo | Parcial: módulos de cronologia existem, sem base completa ligada à leitura | Marcos históricos amplamente aceitos, sempre como “cerca de” quando debatidos; não transformar data tradicional em certeza. |
+| Chave Exegética do capítulo | Parcial: Estudo & Exegese real por versículo | Interlinear, morfologia, Strong PT com selo, subtítulos e referências cruzadas. Sem treebank, não há análise sintática completa; sem alinhamento PT por palavra (Fase 2b), correspondências são aproximadas. |
+| Comentários do capítulo | Parcial: acordeão clássico no Descobrir, cobertura inicial | Originais em domínio público resumidos/traduzidos por nós, com crédito e selo de não revisado. Hoje são dezenas de seções, não a Bíblia inteira. |
+
+### 1.2 Barra direita de ferramentas
+
+| # | Funcionalidade | Estado antes desta etapa | Base real necessária / limite honesto |
+|---|---|---|---|
+| 1 | Palavra (Strong) | Existe: clique na palavra, painel no celular e página larga na web | Strong completo, 14.178 verbetes em PT por IA não revisada, ocorrências do interlinear. Mapeamento palavra→Strong por posição + glossário até a Fase 2b. |
+| 2 | Chave Exegética — Léxico | Parcial: Estudo & Exegese | Tokens do versículo, morfologia e definições Strong PT com selo. |
+| 2 | Chave Exegética — Hermenêutica | Parcial/falta como aba | Contexto do livro, subtítulo da seção e referências cruzadas reais. Aplicação pastoral escrita exige conteúdo editorial revisado; não gerar como se fosse base. |
+| 2 | Chave Exegética — Exegese | Parcial: sequência morfológica no Estudo & Exegese | Classes gramaticais e repetições contadas dos tokens. Sem treebank, estrutura sintática detalhada fica honesta como indisponível. |
+| 2 | Chave Exegética — Glossário | Parcial: Dicionário Strong | Verbete e primeiro sentido em PT, com selo; 19 verbetes sem definição na fonte continuam sem tradução. |
+| 3 | Original (interlinear) | Existe como módulo e ligação com o Leitor | 443.061 tokens MorphHB/WLC e MorphGNT/SBLGNT. Ordem e tradução PT por palavra ainda nulas (Fase 2b). |
+| 4 | Comparar versões | Existe: comparador ARC × CVC | Somente traduções que o Dalet tem direito/base para exibir. Não copiar versões protegidas do modelo. |
+| 5 | Quando foi isso | Parcial: época/autoria na ficha do livro | Ficha dos 66 livros + marcos cronológicos aproximados e rotulados. Datas debatidas não viram certeza. |
+| 6 | Comentários | Parcial: acordeão no Descobrir | Domínio público com crédito/selo; cobertura inicial por passagem. |
+| 7 | Versículo Vivo | Falta na leitura; esboços/estudos clássicos existem no Descobrir | Só acende quando um esboço/estudo clássico já cadastrado tem aquele versículo como texto-base. Sem correspondência, apagado com aviso. |
+| 8 | Até onde o texto vai | Parcial: piloto com selo em poucos versículos | Só nos versículos com dossiê piloto revisado/rotulado. Nos demais, apagado; ampliar exige trabalho editorial, não geração automática apresentada como pronta. |
+| 9 | Decorar | Falta | Não precisa de base nova: usa o texto real do versículo selecionado — leitura, lacunas progressivas, primeiras letras e digitação conferida no aparelho. |
+| 10 | Raio-X do livro | Falta na leitura | Panorama montado só do que existe: ficha, capítulos, subtítulos, palavras-chave do capítulo, cobertura de comentários/estudos e referências cruzadas do versículo em foco. Não é um raio-X editorial completo de todos os livros ainda. |
+
+### 1.3 Menu lateral
+
+| Funcionalidade | Estado | Base / limite |
+|---|---|---|
+| Recolher menu deixando só ícones | Falta na web do Leitor | Só interface; lembrar preferência no aparelho. |
+| Início, Bíblia, Estudos, Esboços | Existe/parcial | Estudos e Esboços levam às bases clássicas atuais; cobertura cresce em lotes. |
+| Harpa Cristã | Em preparação | Exige hinário com direitos/licenças conferidos hino a hino; não copiar letras protegidas. |
+| Curso de Teologia | Em preparação | Exige currículo, aulas e revisão próprias ou material livre licenciado. |
+| Minha conta | Em preparação | Exige login/sincronização, política de privacidade e decisões de conta. |
+| Buscar na Bíblia (Ctrl K) | Existe na web | Parser de referência + Pesquisa Avançada real. |
+| Prancheta | Falta | Mesa de preparo local usando Caderno/notas/destaques existentes; sincronização exige login. |
+| Telão | Falta | Projeção local do versículo/capítulo é viável sem base nova; link remoto exige servidor/sessão. |
+| Torre de Oração | Falta | Comunidade exige conta, moderação, privacidade e regras próprias; não simular participação. |
+| Ir para referência | Existe na web | Parser PT real. |
+| Abas AT/NT, livros expansíveis e grade de capítulos | Existe na web | Catálogo real dos 66 livros. |
+| Entrar/criar conta e alternar tema | Tema existe; conta não | Temas Claro/Linho/Escuro salvos no aparelho. |
+
+### 1.4 Cabeçalho do capítulo
+
+| Funcionalidade | Estado | Base / limite |
+|---|---|---|
+| Testamento e posição do livro | Existe na web | Catálogo dos 66 livros. |
+| Título abre troca de livro/capítulo | Parcial: seletor em etapas/grade existe | Ordem cronológica exige tabela editorial conferida e rotulada como proposta, pois há debates. |
+| Carrossel de capítulos e informações do livro | Falta nessa forma | Capítulos reais; tempo de leitura pode ser estimado da contagem de palavras e rotulado como estimativa. |
+| Modo Estudo | Existe na web | Pinta só palavras com ligação confirmada ao original. Fichamento/notas de margem/cartão do versículo são etapa posterior. |
+| Capítulo anterior/próximo | Existe | Navegação real entre capítulos/livros. |
+| Tocador de áudio completo | Parcial: áudio por voz do aparelho, versículo a versículo | Play/pausa, anterior/seguinte, velocidade e voz existem; progresso fino, tela cheia e áudio gravado são etapas posteriores/licença. |
+| Aa — letra, fonte e cores de leitura | Parcial: tamanho e temas | Fonte de leitura adicional precisa ser livre e leve; cores já são os três temas. |
+| Interlinear embaixo de cada versículo | Falta nessa forma | Tokens reais por capítulo; “escolher o que aparece” controla pronúncia/significado/gramática/Strong. Tradução PT por palavra depende da Fase 2b. |
+| Ferramentas (chave inglesa) | Parcial: atalhos no menu/barra | Modal reunindo ferramentas reais; item sem base entra apagado/“Em preparação”. |
+| Seletor de versão | Existe ARC/CVC | Novas versões só com licença/base própria. |
+| Buscar | Existe | Ctrl K na web e pesquisa no capítulo/Pesquisa Avançada. |
+| Compartilhar capítulo | Existe | Compartilhamento nativo/cópia. Link direto exige rotas compartilháveis. |
+| Avisos | Falta | Só com novidades reais do app; não inventar notificações. Push exige infraestrutura e permissão. |
+| Recolher cabeçalho | Falta | Só interface; manter título, versão e navegação acessíveis. |
+| Cabeçalho fixo ao rolar | Parcial conforme largura | Conferir sem cobrir texto no celular. |
+
+### 1.5 Texto e interações
+
+| Funcionalidade | Estado | Base / limite |
+|---|---|---|
+| Subtítulos editoriais | Existe: 1.921 da Almeida 1911 em bordô | Domínio público, ortografia atualizada; não copiar subtítulos protegidos. |
+| Palavras ligadas ao original clicáveis | Existe; pintura confirmada na web/Modo Estudo | Correspondência exata depende da Fase 2b. |
+| Número do versículo seleciona | Existe | Leitor abre limpo; propriedades só após toque. |
+| Sinais nos números indicando conteúdo extra | Falta | Só sinalizar cobertura real: comentário, estudo clássico, piloto ou nota do usuário. |
+| Barra flutuante ao selecionar versículo | Parcial: painel de estudo do versículo | Destaque, copiar, compartilhar, anotar e conexões já existem em painel; barra flutuante é reorganização de interface. |
+| Enviar por WhatsApp/e-mail/link/imagem | Parcial: compartilhar nativo/cópia | Imagem do versículo pode ser gerada no aparelho; link exige rota compartilhável. |
+| Conexões/referências cruzadas | Existe | 344.799 referências OpenBible.info CC BY 4.0; sem classificação inventada da relação. |
+| Arrastar versículo para a Prancheta | Falta | Depende da Prancheta local. |
+| Interlinear ligado no texto | Falta nessa forma | Ver cabeçalho; desempenho em capítulos longos precisa de carregamento por capítulo e virtualização se necessário. |
+| Modo Estudo com fichamento | Falta | Fichas locais a partir de notas/Caderno; sincronização exige login. |
+| Notas de margem | Falta | Só onde houver conteúdo editorial real ou nota do usuário. |
+| Cartão do versículo com abas Chave/Comentário/Original/Quando/Comparar | Parcial: painéis separados | Reunir as bases reais da barra direita num cartão sob o versículo. |
+| Botões Decorar e Imagem no cartão | Decorar entra nesta etapa na barra; Imagem falta | Imagem gerada no aparelho com texto real e assinatura Dalet. |
+
+### 1.6 Rodapé
+
+| Funcionalidade | Estado | Base / limite |
+|---|---|---|
+| Marcar capítulo como lido | Falta | Registro local por livro/capítulo; sincronização exige login. Não marcar automaticamente sem ação do usuário. |
+| Anterior/Próximo | Existe | Navegação real. |
+| Botão flutuante de anotação/Prancheta | Parcial: anotação na web | No celular, respeitar navegação inferior e não cobrir o texto. |
+
+## 2. Etapas em ordem técnica
+
+### Etapa 1 — Cartões acima do texto + barra direita completa (esta entrega)
+
+- Cartões de mini-mapa, Resumo do livro, Chave Exegética do capítulo e Comentários do capítulo acima do texto.
+- Barra de ferramentas com os 10 itens na ordem levantada: Palavra, Chave Exegética, Original, Comparar, Quando foi isso, Comentários, Versículo Vivo, Até onde o texto vai, Decorar e Raio-X do livro.
+- Na web, barra vertical à direita e painel lateral; no celular, faixa de ferramentas sem rolagem horizontal da página e painéis subindo de baixo para cima.
+- Cada painel usa as bases reais já existentes. Item sem cobertura naquele versículo apaga com aviso honesto.
+- **Limites:** comentários e Versículo Vivo têm cobertura inicial; “Até onde o texto vai” continua piloto; Raio-X e Resumo aprofundado/estudo só mostram o que já existe; correspondência palavra→Strong continua aproximada até a Fase 2b.
+
+### Etapa 2 — Texto interativo completo
+
+- Interlinear embaixo de cada versículo, com “escolher o que aparece” (pronúncia, significado, gramática, Strong, sempre aberto) e desempenho conferido em capítulos longos.
+- Barra flutuante ao selecionar versículo, reunindo destaque, copiar, compartilhar, anotar e conexões.
+- Sinais honestos nos números dos versículos com conteúdo extra real.
+- Cartão do versículo no Modo Estudo com abas Chave/Comentário/Original/Quando/Comparar, Decorar e gerar imagem.
+- **Base/limite:** tokens reais; tradução PT por palavra continua dependendo da Fase 2b.
+
+### Etapa 3 — Cabeçalho e navegação refinados
+
+- Recolher cabeçalho e recolher menu lateral web.
+- Título abrindo troca de livro/capítulo com cartões, informações do livro e ordem tradicional/cronológica rotulada.
+- Modal de Ferramentas reunindo atalhos reais.
+- Tocador de áudio completo: progresso por versículo, recolher, tela cheia e controles refinados sobre a voz do aparelho.
+- Avisos somente com novidades reais do Dalet.
+- **Limite:** áudio gravado e novas versões da Bíblia dependem de licença/custo e aprovação.
+
+### Etapa 4 — Prancheta, Telão e leitura acompanhada
+
+- Prancheta local: novo esboço/estudo, arrastar ou enviar versículo/palavra, reaproveitando Caderno, notas e destaques.
+- Fichamento do Modo Estudo e notas de margem do usuário.
+- Telão local para projeção do versículo/capítulo; link remoto só com servidor e privacidade definidos.
+- Marcar capítulo como lido e progresso de leitura local.
+- **Limite:** sincronização entre aparelhos exige login.
+
+### Etapa 5 — Crescimento editorial das bases
+
+- Comentários clássicos em lotes por autor/livro até cobrir muito mais passagens, sempre domínio público, crédito e selo.
+- Versículo Vivo crescendo com esboços/estudos clássicos e, depois, estudos próprios revisados.
+- “Até onde o texto vai” saindo do piloto versículo a versículo, com método e revisão.
+- Resumo aprofundado/estudo e Raio-X ganhando conteúdo editorial próprio por livro.
+- Quando foi isso com cronologia mais completa e fontes conferidas.
+- **Limite:** é trabalho editorial contínuo; nenhuma tela deve fingir cobertura total antes dela existir.
+
+### Etapa 6 — Conta, comunidade e conteúdo maior
+
+- Login e sincronização de notas, destaques, favoritos, progresso, Prancheta e fichamentos.
+- Torre de Oração e comunidade com moderação e privacidade.
+- Harpa com licenças conferidas, Curso de Teologia com currículo próprio/livre e Minha conta completa.
+- Rotas compartilháveis de capítulo/palavra e, se aprovado, avisos/push.
+- **Limite:** contas, custos, moderação e licenças são decisões explícitas de Genildo.
+
+## 3. Regras que atravessam todas as etapas
+
+- Português brasileiro primeiro; fonte de leitura padrão 18 ajustável.
+- Celular: telas firmes, sem rolagem horizontal da página, painéis de baixo para cima, Leitor abrindo limpo.
+- Temas Claro, Linho/Pergaminho e Escuro respeitados.
+- Nada de bastidor na tela; selos de honestidade visíveis.
+- Conteúdo clássico só de domínio público/licença verificada, com crédito; nunca copiar nem consultar tradução protegida para conferir.
+- Arquivos de código abaixo de ~90 KB por causa do limite de envio ao GitHub.
+- Cada etapa só publica com aprovação de Genildo e verificação antes do relatório.
