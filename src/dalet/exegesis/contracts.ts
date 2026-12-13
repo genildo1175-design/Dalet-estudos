@@ -98,6 +98,7 @@ export interface ExegesisGeminiHypothesis {
 export interface ExegesisGeminiAssistResult {
   model: string;
   provenance: 'ai_assisted';
+  seal?: string;
   documentedBoundaryNote: string;
   guidingQuestions: ExegesisGeminiQuestion[];
   interpretiveHypotheses: ExegesisGeminiHypothesis[];

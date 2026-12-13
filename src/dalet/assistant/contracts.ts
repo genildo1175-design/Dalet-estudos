@@ -82,6 +82,8 @@ export interface AssistantInvestigationRequest {
 export interface AssistantInvestigationResult {
   model: string;
   provenance: string;
+  /** Selo honesto exibido na resposta (Fase 7). */
+  seal?: string;
   fromCache: boolean;
   summaryTitle: string;
   directSynthesis: string;

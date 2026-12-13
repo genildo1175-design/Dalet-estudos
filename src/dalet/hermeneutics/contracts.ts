@@ -129,6 +129,7 @@ export interface HermeneuticsGeminiSchoolPrompt {
 export interface HermeneuticsGeminiAssistResult {
   model: string;
   provenance: 'ai_assisted';
+  seal?: string;
   methodologicalCaution: string;
   epistemicSuggestions: HermeneuticsGeminiEpistemicSuggestion[];
   schoolComparisonPrompts: HermeneuticsGeminiSchoolPrompt[];

@@ -946,7 +946,7 @@ export function createHermeneuticsProvider(): HermeneuticsDataProvider {
         const message =
           'error' in data && data.error
             ? data.error
-            : `Erro HTTP ${res.status} ao consultar assistência Gemini.`;
+            : `Erro HTTP ${res.status} ao consultar a assistência de IA.`;
         throw new Error(message);
       }
 
