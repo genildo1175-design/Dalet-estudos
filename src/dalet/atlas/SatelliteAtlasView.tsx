@@ -4,10 +4,10 @@ import {
   useMemo,
   useRef,
   useState,
-  type PointerEvent as ReactPointerEvent,
-  type WheelEvent as ReactWheelEvent,
 } from 'react';
-import { BookOpen, Crosshair, Minus, Plus, X } from 'lucide-react';
+import { BookOpen, Crosshair, Layers, Map as MapIcon, Minus, Plus, Satellite, X } from 'lucide-react';
+import type { Map as MapLibreMap, Marker } from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
 import { COASTLINE_LAND_POLYGONS } from './atlasData';
 import {
   MAP_CREDIT,
@@ -18,11 +18,15 @@ import {
 } from './journeyMaps';
 
 /**
- * Mapa bíblico sobre imagem de satélite (Sentinel-2 cloudless 2016, EOX,
- * CC BY 4.0), no formato pedido: rotas coloridas ligando as cidades,
- * nomes em português sobre o mapa, legenda, zoom e arrastar.
- * Sem biblioteca de mapa: projeção Web Mercator e tiles próprios.
- * Se os tiles falharem (sem rede), cai para o contorno de costa desenhado.
+ * Mapa bíblico moderno, no espírito do Google Maps (sem marca nem dados
+ * do Google): fundo de mapa limpo do OpenFreeMap (dados OpenStreetMap,
+ * gratuito, sem chave, crédito na tela) ou imagem de satélite Sentinel-2
+ * da EOX (CC BY 4.0), alternável no botão Mapa/Satélite. Motor MapLibre
+ * GL (código aberto): arrastar com inércia, pinçar e roda com zoom suave.
+ * Rotas coloridas com traçado curvo e arredondado ligando as paradas na
+ * ordem do relato (esquemático, dito no crédito), nomes das cidades em
+ * português pela nossa lista. Se o fundo não carregar (sem rede), cai
+ * para o contorno de costa desenhado, com aviso honesto.
  */
 
 export interface SatelliteAtlasInitialFocus {
@@ -34,40 +38,23 @@ export interface SatelliteAtlasInitialFocus {
 
 export interface SatelliteAtlasViewProps {
   onOpenPassage: (stop: MapStop) => void;
-  /** Enquadramento vindo do mini-mapa do Leitor, quando houver. */
+  /** Enquadramento vindo do mini-mapa do Leitor ou do Assistente. */
   initialFocus?: SatelliteAtlasInitialFocus | null;
 }
 
-const TILE_SIZE = 256;
-const MIN_ZOOM = 4;
-const MAX_ZOOM = 11;
+type BasemapMode = 'mapa' | 'satelite';
 
-function tileUrl(z: number, x: number, y: number): string {
-  return `https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2016_3857/default/g/${z}/${y}/${x}.jpg`;
-}
-
-function worldPx(lat: number, lon: number, zoom: number): { x: number; y: number } {
-  const scale = TILE_SIZE * 2 ** zoom;
-  const clampedLat = Math.max(-85.05, Math.min(85.05, lat));
-  const sin = Math.sin((clampedLat * Math.PI) / 180);
-  return {
-    x: ((lon + 180) / 360) * scale,
-    y: (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * scale,
-  };
-}
-
-function latLonFromWorldPx(x: number, y: number, zoom: number): { lat: number; lon: number } {
-  const scale = TILE_SIZE * 2 ** zoom;
-  const lon = (x / scale) * 360 - 180;
-  const n = Math.PI - (2 * Math.PI * y) / scale;
-  const lat = (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)));
-  return { lat, lon };
-}
+const BASEMAP_STORAGE_KEY = 'dalet_atlas_basemap_v1';
+const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
+const SATELLITE_TILES =
+  'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2016_3857/default/g/{z}/{y}/{x}.jpg';
+const MIN_ZOOM = 3.5;
+const MAX_ZOOM = 12;
 
 const SEA_LABELS: Array<{ name: string; lat: number; lon: number; size: number }> = [
-  { name: 'MAR MEDITERRÂNEO', lat: 34.6, lon: 19.5, size: 15 },
-  { name: 'MAR EGEU', lat: 38.6, lon: 25.3, size: 13 },
-  { name: 'MAR NEGRO', lat: 43.4, lon: 34.5, size: 13 },
+  { name: 'MAR MEDITERRÂNEO', lat: 34.6, lon: 19.5, size: 14 },
+  { name: 'MAR EGEU', lat: 38.6, lon: 25.3, size: 12 },
+  { name: 'MAR NEGRO', lat: 43.4, lon: 34.5, size: 12 },
 ];
 
 const REGION_LABELS: Array<{ name: string; lat: number; lon: number }> = [
@@ -86,198 +73,283 @@ interface SelectedStop {
   journey: JourneyMap;
 }
 
+/**
+ * Curva suave (Catmull-Rom) passando por todas as paradas, para a rota
+ * não parecer régua quebrada. Continua esquemática: liga as paradas na
+ * ordem do relato, sem fingir a estrada antiga.
+ */
+function smoothRouteCoordinates(stops: MapStop[]): Array<[number, number]> {
+  const pts = stops.map((s) => [s.lon, s.lat] as [number, number]);
+  if (pts.length < 3) return pts;
+  const out: Array<[number, number]> = [];
+  const tension = 0.32;
+  for (let i = 0; i < pts.length - 1; i += 1) {
+    const p0 = pts[Math.max(0, i - 1)];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[Math.min(pts.length - 1, i + 2)];
+    const steps = 18;
+    for (let s = 0; s < steps; s += 1) {
+      const t = s / steps;
+      const t2 = t * t;
+      const t3 = t2 * t;
+      const catmull = (a: number, b: number, c: number, d: number) => {
+        const m1 = (c - a) * tension;
+        const m2 = (d - b) * tension;
+        return (
+          (2 * t3 - 3 * t2 + 1) * b +
+          (t3 - 2 * t2 + t) * m1 +
+          (-2 * t3 + 3 * t2) * c +
+          (t3 - t2) * m2
+        );
+      };
+      out.push([
+        catmull(p0[0], p1[0], p2[0], p3[0]),
+        catmull(p0[1], p1[1], p2[1], p3[1]),
+      ]);
+    }
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtlasViewProps) {
   const [selectedMapId, setSelectedMapId] = useState<string>(initialFocus?.mapId ?? 'paulo');
   const [selected, setSelected] = useState<SelectedStop | null>(null);
-  const [center, setCenter] = useState<{ lat: number; lon: number }>(
-    initialFocus ? { lat: initialFocus.lat, lon: initialFocus.lon } : { lat: 37.5, lon: 27 },
-  );
-  const [zoom, setZoom] = useState(initialFocus?.zoom ?? 6);
-  const [size, setSize] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
+  const [basemap, setBasemap] = useState<BasemapMode>(() => {
+    try {
+      return window.localStorage.getItem(BASEMAP_STORAGE_KEY) === 'satelite'
+        ? 'satelite'
+        : 'mapa';
+    } catch {
+      return 'mapa';
+    }
+  });
+  const [mapReady, setMapReady] = useState(false);
   const [tilesFailed, setTilesFailed] = useState(false);
+  const [zoomLevel, setZoomLevel] = useState((initialFocus?.zoom ?? 7) - 1);
+
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const pointersRef = useRef(new Map<number, { x: number; y: number }>());
-  const pinchRef = useRef<{ dist: number } | null>(null);
+  const mapHostRef = useRef<HTMLDivElement | null>(null);
+  const mapRef = useRef<MapLibreMap | null>(null);
+  const markersRef = useRef<Marker[]>([]);
+  const basemapRef = useRef<BasemapMode>(basemap);
+  basemapRef.current = basemap;
   const fittedForRef = useRef<string>('');
-  const focusAppliedRef = useRef<boolean>(false);
+  const styleLoadedRef = useRef(false);
 
   const visibleJourneys = useMemo<JourneyMap[]>(() => {
     if (selectedMapId === 'paulo') return PAUL_JOURNEYS;
     const found = [...PAUL_JOURNEYS, ...OTHER_MAPS].find((m) => m.id === selectedMapId);
     return found ? [found] : PAUL_JOURNEYS;
   }, [selectedMapId]);
+  const visibleJourneysRef = useRef(visibleJourneys);
+  visibleJourneysRef.current = visibleJourneys;
 
   const activeTitle =
-    selectedMapId === 'paulo'
-      ? 'Viagens missionárias de Paulo'
-      : visibleJourneys[0].title;
+    selectedMapId === 'paulo' ? 'Viagens missionárias de Paulo' : visibleJourneys[0].title;
   const activeSubtitle =
     selectedMapId === 'paulo'
       ? 'Atos 13–28 · As quatro viagens, cada uma na sua cor'
       : visibleJourneys[0].subtitle;
 
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    const observer = new ResizeObserver(() => {
-      setSize({ w: el.clientWidth, h: el.clientHeight });
-    });
-    observer.observe(el);
-    setSize({ w: el.clientWidth, h: el.clientHeight });
-    return () => observer.disconnect();
+  const fitToJourneys = useCallback((journeys: JourneyMap[], animate = true) => {
+    const map = mapRef.current;
+    if (!map) return;
+    const stops = journeys.flatMap((j) => j.stops);
+    const lons = stops.map((s) => s.lon);
+    const lats = stops.map((s) => s.lat);
+    map.fitBounds(
+      [
+        [Math.min(...lons), Math.min(...lats)],
+        [Math.max(...lons), Math.max(...lats)],
+      ],
+      {
+        padding: { top: 76, bottom: 56, left: 44, right: 44 },
+        maxZoom: 7.8,
+        duration: animate ? 650 : 0,
+      },
+    );
   }, []);
 
-  const fitToJourneys = useCallback(
-    (journeys: JourneyMap[], w: number, h: number) => {
-      if (w === 0 || h === 0) return;
-      const stops = journeys.flatMap((j) => j.stops);
-      const lats = stops.map((s) => s.lat);
-      const lons = stops.map((s) => s.lon);
-      const minLat = Math.min(...lats);
-      const maxLat = Math.max(...lats);
-      const minLon = Math.min(...lons);
-      const maxLon = Math.max(...lons);
-      let best = MIN_ZOOM;
-      for (let z = MAX_ZOOM; z >= MIN_ZOOM; z -= 1) {
-        const a = worldPx(maxLat, minLon, z);
-        const b = worldPx(minLat, maxLon, z);
-        if (b.x - a.x <= w - 70 && b.y - a.y <= h - 90) {
-          best = z;
-          break;
-        }
+  const applyBasemap = useCallback((mode: BasemapMode) => {
+    const map = mapRef.current;
+    if (!map || !styleLoadedRef.current) return;
+    if (map.getLayer('dalet-satelite')) {
+      map.setLayoutProperty(
+        'dalet-satelite',
+        'visibility',
+        mode === 'satelite' ? 'visible' : 'none',
+      );
+    }
+  }, []);
+
+  const drawRoutes = useCallback(() => {
+    const map = mapRef.current;
+    if (!map || !styleLoadedRef.current) return;
+    const journeys = visibleJourneysRef.current;
+    const data = {
+      type: 'FeatureCollection' as const,
+      features: journeys.map((journey) => ({
+        type: 'Feature' as const,
+        properties: { color: journey.color, id: journey.id },
+        geometry: {
+          type: 'LineString' as const,
+          coordinates: smoothRouteCoordinates(journey.stops),
+        },
+      })),
+    };
+    const source = map.getSource('dalet-rotas') as
+      | { setData: (d: typeof data) => void }
+      | undefined;
+    if (source) {
+      source.setData(data);
+      return;
+    }
+    map.addSource('dalet-rotas', { type: 'geojson', data });
+    // Contorno branco por baixo, como rota de aplicativo de mapas.
+    map.addLayer({
+      id: 'dalet-rotas-contorno',
+      type: 'line',
+      source: 'dalet-rotas',
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': '#ffffff',
+        'line-opacity': 0.92,
+        'line-width': ['interpolate', ['linear'], ['zoom'], 4, 5, 7, 8, 10, 12],
+      },
+    });
+    map.addLayer({
+      id: 'dalet-rotas-linha',
+      type: 'line',
+      source: 'dalet-rotas',
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': ['get', 'color'],
+        'line-width': ['interpolate', ['linear'], ['zoom'], 4, 3, 7, 5, 10, 7.5],
+      },
+    });
+  }, []);
+
+  // Criação do mapa (MapLibre carregado sob demanda, só nesta tela).
+  useEffect(() => {
+    let cancelled = false;
+    let map: MapLibreMap | null = null;
+    (async () => {
+      try {
+        const maplibregl = await import('maplibre-gl');
+        if (cancelled || !mapHostRef.current) return;
+        map = new maplibregl.Map({
+          container: mapHostRef.current,
+          style: MAP_STYLE_URL,
+          center: initialFocus
+            ? [initialFocus.lon, initialFocus.lat]
+            : [27, 37.5],
+          // Zoom do foco veio da escala antiga (tiles de 256px); no MapLibre
+          // (512px) o mesmo enquadramento é um nível abaixo.
+          zoom: initialFocus ? initialFocus.zoom - 1 : 4.6,
+          minZoom: MIN_ZOOM,
+          maxZoom: MAX_ZOOM,
+          attributionControl: false,
+          dragRotate: false,
+          pitchWithRotate: false,
+          touchPitch: false,
+        });
+        mapRef.current = map;
+        map.touchZoomRotate.disableRotation();
+        map.on('zoom', () => {
+          // Só atualiza o estado ao cruzar os limiares dos rótulos,
+          // para não recriar marcadores a cada quadro do zoom.
+          const z = map!.getZoom();
+          setZoomLevel((prev) => {
+            const bucket = (v: number) => (v >= 5.2 ? 2 : v >= 5 ? 1 : 0);
+            return bucket(prev) === bucket(z) ? prev : z;
+          });
+        });
+        map.on('error', () => {
+          // Só cai para o contorno se o fundo nunca carregou (sem rede).
+          if (!styleLoadedRef.current) setTilesFailed(true);
+        });
+        map.on('load', () => {
+          if (cancelled || !map) return;
+          styleLoadedRef.current = true;
+          setTilesFailed(false);
+          if (!map.getSource('dalet-satelite-fonte')) {
+            map.addSource('dalet-satelite-fonte', {
+              type: 'raster',
+              tiles: [SATELLITE_TILES],
+              tileSize: 256,
+              maxzoom: 11,
+              attribution:
+                'Sentinel-2 cloudless 2016 · EOX (CC BY 4.0)',
+            });
+            // Satélite por cima do mapa-base e por baixo das rotas.
+            const firstSymbol = map
+              .getStyle()
+              .layers?.find((layer) => layer.type === 'symbol')?.id;
+            map.addLayer(
+              {
+                id: 'dalet-satelite',
+                type: 'raster',
+                source: 'dalet-satelite-fonte',
+                layout: {
+                  visibility: basemapRef.current === 'satelite' ? 'visible' : 'none',
+                },
+              },
+              firstSymbol,
+            );
+          }
+          drawRoutes();
+          setMapReady(true);
+          if (!initialFocus) {
+            fittedForRef.current = selectedMapId;
+            fitToJourneys(visibleJourneysRef.current, false);
+          } else {
+            fittedForRef.current = selectedMapId;
+          }
+        });
+      } catch {
+        if (!cancelled) setTilesFailed(true);
       }
-      setZoom(best);
-      setCenter({ lat: (minLat + maxLat) / 2, lon: (minLon + maxLon) / 2 });
-    },
-    [],
-  );
+    })();
+    return () => {
+      cancelled = true;
+      markersRef.current.forEach((marker) => marker.remove());
+      markersRef.current = [];
+      map?.remove();
+      mapRef.current = null;
+      styleLoadedRef.current = false;
+    };
+    // Mapa criado uma vez; foco inicial e rotas são tratados nos efeitos.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Troca de mapa/rota: redesenha e enquadra.
+  useEffect(() => {
+    if (!mapReady) return;
+    drawRoutes();
+    if (fittedForRef.current !== selectedMapId) {
+      fittedForRef.current = selectedMapId;
+      fitToJourneys(visibleJourneys);
+    }
+  }, [selectedMapId, visibleJourneys, mapReady, drawRoutes, fitToJourneys]);
 
   useEffect(() => {
-    if (size.w === 0) return;
-    const key = `${selectedMapId}:${size.w > 700 ? 'wide' : 'narrow'}`;
-    // Enquadramento vindo do Leitor: respeita o foco na primeira vez,
-    // sem o ajuste automático desfazer a região do livro.
-    if (initialFocus && !focusAppliedRef.current) {
-      focusAppliedRef.current = true;
-      fittedForRef.current = key;
-      return;
+    try {
+      window.localStorage.setItem(BASEMAP_STORAGE_KEY, basemap);
+    } catch {
+      // Sem armazenamento: a escolha vale só nesta visita.
     }
-    if (fittedForRef.current === key) return;
-    fittedForRef.current = key;
-    fitToJourneys(visibleJourneys, size.w, size.h);
-  }, [selectedMapId, size, visibleJourneys, fitToJourneys, initialFocus]);
-
-  const centerWorld = worldPx(center.lat, center.lon, zoom);
-  const toScreen = useCallback(
-    (lat: number, lon: number) => {
-      const p = worldPx(lat, lon, zoom);
-      return {
-        x: p.x - centerWorld.x + size.w / 2,
-        y: p.y - centerWorld.y + size.h / 2,
-      };
-    },
-    [centerWorld.x, centerWorld.y, size.h, size.w, zoom],
-  );
-
-  const panBy = useCallback(
-    (dx: number, dy: number) => {
-      setCenter((prev) => {
-        const c = worldPx(prev.lat, prev.lon, zoom);
-        return latLonFromWorldPx(c.x - dx, c.y - dy, zoom);
-      });
-    },
-    [zoom],
-  );
-
-  const zoomAt = useCallback(
-    (nextZoom: number, screenX?: number, screenY?: number) => {
-      const clamped = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, nextZoom));
-      if (clamped === zoom) return;
-      if (screenX !== undefined && screenY !== undefined && size.w > 0) {
-        const anchorWorld = {
-          x: centerWorld.x + (screenX - size.w / 2),
-          y: centerWorld.y + (screenY - size.h / 2),
-        };
-        const anchor = latLonFromWorldPx(anchorWorld.x, anchorWorld.y, zoom);
-        const anchorNext = worldPx(anchor.lat, anchor.lon, clamped);
-        const nextCenter = latLonFromWorldPx(
-          anchorNext.x - (screenX - size.w / 2),
-          anchorNext.y - (screenY - size.h / 2),
-          clamped,
-        );
-        setCenter(nextCenter);
-      }
-      setZoom(clamped);
-    },
-    [centerWorld.x, centerWorld.y, size.h, size.w, zoom],
-  );
-
-  const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
-    (event.target as HTMLElement).setPointerCapture?.(event.pointerId);
-    pointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
-    if (pointersRef.current.size === 2) {
-      const [a, b] = [...pointersRef.current.values()];
-      pinchRef.current = { dist: Math.hypot(a.x - b.x, a.y - b.y) };
-    }
-  };
-
-  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
-    const prev = pointersRef.current.get(event.pointerId);
-    if (!prev) return;
-    const dx = event.clientX - prev.x;
-    const dy = event.clientY - prev.y;
-    pointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
-    if (pointersRef.current.size === 2 && pinchRef.current) {
-      const [a, b] = [...pointersRef.current.values()];
-      const dist = Math.hypot(a.x - b.x, a.y - b.y);
-      const rect = containerRef.current?.getBoundingClientRect();
-      const midX = rect ? (a.x + b.x) / 2 - rect.left : undefined;
-      const midY = rect ? (a.y + b.y) / 2 - rect.top : undefined;
-      if (dist > pinchRef.current.dist * 1.25) {
-        zoomAt(zoom + 1, midX, midY);
-        pinchRef.current = { dist };
-      } else if (dist < pinchRef.current.dist * 0.8) {
-        zoomAt(zoom - 1, midX, midY);
-        pinchRef.current = { dist };
-      }
-      return;
-    }
-    if (pointersRef.current.size === 1) panBy(dx, dy);
-  };
-
-  const endPointer = (event: ReactPointerEvent<HTMLDivElement>) => {
-    pointersRef.current.delete(event.pointerId);
-    if (pointersRef.current.size < 2) pinchRef.current = null;
-  };
-
-  const onWheel = (event: ReactWheelEvent<HTMLDivElement>) => {
-    const rect = containerRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    zoomAt(zoom + (event.deltaY < 0 ? 1 : -1), event.clientX - rect.left, event.clientY - rect.top);
-  };
-
-  const tiles = useMemo(() => {
-    if (size.w === 0 || tilesFailed) return [];
-    const maxTile = 2 ** zoom - 1;
-    const x0 = Math.floor((centerWorld.x - size.w / 2) / TILE_SIZE);
-    const x1 = Math.floor((centerWorld.x + size.w / 2) / TILE_SIZE);
-    const y0 = Math.floor((centerWorld.y - size.h / 2) / TILE_SIZE);
-    const y1 = Math.floor((centerWorld.y + size.h / 2) / TILE_SIZE);
-    const list: Array<{ key: string; src: string; left: number; top: number }> = [];
-    for (let x = x0; x <= x1; x += 1) {
-      for (let y = y0; y <= y1; y += 1) {
-        if (y < 0 || y > maxTile) continue;
-        const wrappedX = ((x % (maxTile + 1)) + maxTile + 1) % (maxTile + 1);
-        list.push({
-          key: `${zoom}/${x}/${y}`,
-          src: tileUrl(zoom, wrappedX, y),
-          left: x * TILE_SIZE - centerWorld.x + size.w / 2,
-          top: y * TILE_SIZE - centerWorld.y + size.h / 2,
-        });
-      }
-    }
-    return list;
-  }, [centerWorld.x, centerWorld.y, size.h, size.w, tilesFailed, zoom]);
+    applyBasemap(basemap);
+  }, [basemap, applyBasemap, mapReady]);
 
   const uniqueStops = useMemo(() => {
     const seen = new Map<string, SelectedStop>();
@@ -290,11 +362,107 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
     return [...seen.values()];
   }, [visibleJourneys]);
 
+  // Marcadores das cidades e nomes de mares/regiões em português.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+    let cancelled = false;
+    (async () => {
+      const maplibregl = await import('maplibre-gl');
+      if (cancelled || !mapRef.current) return;
+      markersRef.current.forEach((marker) => marker.remove());
+      markersRef.current = [];
+      const satellite = basemap === 'satelite';
+
+      const addLabel = (
+        name: string,
+        lat: number,
+        lon: number,
+        style: string,
+      ) => {
+        const el = document.createElement('span');
+        el.setAttribute('aria-hidden', 'true');
+        el.textContent = name;
+        el.style.cssText = `pointer-events:none;white-space:nowrap;font-weight:700;letter-spacing:0.2em;${style}`;
+        const marker = new maplibregl.Marker({ element: el, anchor: 'center' })
+          .setLngLat([lon, lat])
+          .addTo(mapRef.current!);
+        markersRef.current.push(marker);
+      };
+
+      for (const label of SEA_LABELS) {
+        addLabel(
+          label.name,
+          label.lat,
+          label.lon,
+          satellite
+            ? `font-size:${label.size}px;color:rgba(255,255,255,0.9);text-shadow:0 1px 5px rgba(0,0,0,0.85);`
+            : `font-size:${label.size}px;color:#5b84ad;text-shadow:0 1px 0 rgba(255,255,255,0.75);`,
+        );
+      }
+      if (satellite && zoomLevel >= 5) {
+        for (const label of REGION_LABELS) {
+          addLabel(
+            label.name,
+            label.lat,
+            label.lon,
+            'font-size:11px;color:rgba(255,255,255,0.8);text-shadow:0 1px 5px rgba(0,0,0,0.9);',
+          );
+        }
+      }
+
+      for (const { stop, journey } of uniqueStops) {
+        const showLabel = stop.major || zoomLevel >= 5.2;
+        const isSelected =
+          selected?.stop.name === stop.name && selected?.stop.lat === stop.lat;
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.setAttribute('aria-label', `${stop.name}, ${stop.refLabel}`);
+        el.style.cssText =
+          'position:relative;width:34px;height:34px;padding:0;border:0;background:transparent;cursor:pointer;';
+        const dotSize = isSelected ? 17 : 13;
+        el.innerHTML =
+          `<span aria-hidden="true" style="position:absolute;left:50%;top:50%;width:${dotSize}px;height:${dotSize}px;transform:translate(-50%,-50%);border-radius:999px;background:${journey.color};border:2.5px solid #fff;box-shadow:0 1px 5px rgba(15,35,55,0.45)${isSelected ? `,0 0 0 5px ${journey.color}33` : ''};"></span>` +
+          (showLabel
+            ? `<span aria-hidden="true" style="position:absolute;left:26px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12.5px;font-weight:650;line-height:1;padding:3px 8px;border-radius:999px;${
+                satellite
+                  ? 'color:#fff;background:rgba(8,22,34,0.48);text-shadow:0 1px 3px rgba(0,0,0,0.8);'
+                  : 'color:#243447;background:rgba(255,255,255,0.86);box-shadow:0 1px 4px rgba(15,35,55,0.18);'
+              }">${escapeHtml(stop.name)}</span>`
+            : '');
+        el.addEventListener('click', (event) => {
+          event.stopPropagation();
+          setSelected({ stop, journey });
+        });
+        const marker = new maplibregl.Marker({ element: el, anchor: 'center' })
+          .setLngLat([stop.lon, stop.lat])
+          .addTo(mapRef.current!);
+        markersRef.current.push(marker);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [uniqueStops, basemap, mapReady, selected, zoomLevel]);
+
   const chips: Array<{ id: string; label: string; color?: string }> = [
     { id: 'paulo', label: 'Viagens de Paulo' },
     ...PAUL_JOURNEYS.map((j) => ({ id: j.id, label: j.shortTitle, color: j.color })),
     ...OTHER_MAPS.map((j) => ({ id: j.id, label: j.shortTitle, color: j.color })),
   ];
+
+  const focusStop = (stop: MapStop, journey: JourneyMap) => {
+    setSelected({ stop, journey });
+    const map = mapRef.current;
+    if (map) {
+      map.flyTo({
+        center: [stop.lon, stop.lat],
+        zoom: Math.max(map.getZoom(), 6.6),
+        duration: 700,
+      });
+    }
+    containerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
 
   return (
     <div className="mx-auto w-full max-w-6xl px-3 pb-10 pt-4 sm:px-5">
@@ -312,8 +480,8 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
           {activeTitle}
         </h1>
         <p className="mt-1 text-sm" style={{ color: 'var(--dalet-ink-muted)' }}>
-          {activeSubtitle}. Arraste para navegar, aproxime com os botões ou pinçando,
-          e toque numa cidade para ver a passagem.
+          {activeSubtitle}. Arraste para navegar, aproxime pinçando ou com os
+          botões, e toque numa cidade para ver a passagem.
         </p>
       </header>
 
@@ -352,181 +520,94 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
 
       <div
         ref={containerRef}
-        className="relative h-[62vh] min-h-[420px] w-full touch-none select-none overflow-hidden rounded-2xl border shadow-sm"
+        className="relative h-[62vh] min-h-[420px] w-full select-none overflow-hidden rounded-3xl border shadow-sm"
         style={{
           borderColor: 'var(--dalet-border-strong, var(--dalet-border))',
-          background: 'linear-gradient(180deg,#1d4e5f,#173f52)',
-          cursor: 'grab',
+          background: basemap === 'satelite' ? '#173f52' : '#e8f0e9',
         }}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={endPointer}
-        onPointerCancel={endPointer}
-        onWheel={onWheel}
         role="application"
         aria-label={`Mapa: ${activeTitle}`}
       >
-        {/* Contorno de costa: fundo de reserva se os tiles não carregarem */}
-        <svg className="absolute inset-0 h-full w-full" aria-hidden>
-          {COASTLINE_LAND_POLYGONS.map((polygon, i) => (
-            <polygon
-              key={i}
-              points={polygon
-                .map(([lat, lon]) => {
-                  const p = toScreen(lat, lon);
-                  return `${p.x},${p.y}`;
-                })
-                .join(' ')}
-              fill="#8a7a52"
-              stroke="#6d5f3e"
-              strokeWidth={1}
-            />
-          ))}
-        </svg>
+        <div ref={mapHostRef} className="absolute inset-0" />
 
-        {tiles.map((tile) => (
-          <img
-            key={tile.key}
-            src={tile.src}
-            alt=""
-            draggable={false}
-            loading="lazy"
-            onError={() => setTilesFailed(true)}
-            className="pointer-events-none absolute"
-            style={{ left: tile.left, top: tile.top, width: TILE_SIZE, height: TILE_SIZE }}
-          />
-        ))}
+        {tilesFailed ? (
+          <FallbackCoastline journeys={visibleJourneys} onSelect={setSelected} />
+        ) : null}
 
-        {/* Rotas coloridas */}
-        <svg className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
-          {visibleJourneys.map((journey) => {
-            const points = journey.stops
-              .map((stop) => {
-                const p = toScreen(stop.lat, stop.lon);
-                return `${p.x},${p.y}`;
-              })
-              .join(' ');
+        {/* Alternância Mapa / Satélite, como nos aplicativos de mapa */}
+        <div
+          className="absolute left-3 top-3 flex overflow-hidden rounded-full border shadow"
+          style={{
+            background: 'var(--dalet-surface)',
+            borderColor: 'var(--dalet-border)',
+          }}
+          role="group"
+          aria-label="Tipo de fundo do mapa"
+        >
+          {(
+            [
+              { mode: 'mapa' as BasemapMode, label: 'Mapa', icon: <MapIcon size={15} /> },
+              {
+                mode: 'satelite' as BasemapMode,
+                label: 'Satélite',
+                icon: <Satellite size={15} />,
+              },
+            ]
+          ).map((option) => {
+            const active = basemap === option.mode;
             return (
-              <g key={journey.id}>
-                <polyline
-                  points={points}
-                  fill="none"
-                  stroke="rgba(20,16,8,0.65)"
-                  strokeWidth={5.5}
-                  strokeLinejoin="round"
-                  strokeLinecap="round"
-                />
-                <polyline
-                  points={points}
-                  fill="none"
-                  stroke={journey.color}
-                  strokeWidth={3.2}
-                  strokeLinejoin="round"
-                  strokeLinecap="round"
-                />
-              </g>
-            );
-          })}
-        </svg>
-
-        {/* Nomes de mares e regiões, como no modelo */}
-        {SEA_LABELS.map((label) => {
-          const p = toScreen(label.lat, label.lon);
-          if (p.x < -80 || p.y < 0 || p.x > size.w + 80 || p.y > size.h) return null;
-          return (
-            <span
-              key={label.name}
-              aria-hidden
-              className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-bold tracking-[0.22em] text-white/85"
-              style={{
-                left: p.x,
-                top: p.y,
-                fontSize: label.size,
-                textShadow: '0 1px 4px rgba(0,0,0,0.8)',
-              }}
-            >
-              {label.name}
-            </span>
-          );
-        })}
-        {zoom >= 6 &&
-          REGION_LABELS.map((label) => {
-            const p = toScreen(label.lat, label.lon);
-            if (p.x < -60 || p.y < 0 || p.x > size.w + 60 || p.y > size.h) return null;
-            return (
-              <span
-                key={label.name}
-                aria-hidden
-                className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-[11px] font-bold tracking-[0.18em] text-white/75"
-                style={{ left: p.x, top: p.y, textShadow: '0 1px 4px rgba(0,0,0,0.85)' }}
-              >
-                {label.name}
-              </span>
-            );
-          })}
-
-        {/* Cidades */}
-        {uniqueStops.map(({ stop, journey }) => {
-          const p = toScreen(stop.lat, stop.lon);
-          if (p.x < -70 || p.y < -30 || p.x > size.w + 70 || p.y > size.h + 30) return null;
-          const showLabel = stop.major || zoom >= 6;
-          const isSelected =
-            selected?.stop.name === stop.name && selected?.stop.lat === stop.lat;
-          return (
-            <button
-              key={`${journey.id}-${stop.name}-${stop.lat}`}
-              type="button"
-              aria-label={`${stop.name}, ${stop.refLabel}`}
-              onClick={() => setSelected({ stop, journey })}
-              onPointerDown={(event) => event.stopPropagation()}
-              className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5"
-              style={{ left: p.x, top: p.y, minHeight: 32, padding: '4px 2px' }}
-            >
-              <span
-                aria-hidden
-                className="shrink-0 rounded-full border-2 border-white shadow"
+              <button
+                key={option.mode}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setBasemap(option.mode)}
+                className="flex min-h-[40px] items-center gap-1.5 px-3.5 text-sm font-semibold"
                 style={{
-                  width: isSelected ? 15 : 11,
-                  height: isSelected ? 15 : 11,
-                  background: journey.color,
-                  boxShadow: '0 1px 4px rgba(0,0,0,0.7)',
+                  background: active ? 'var(--dalet-olive-800, #36472D)' : 'transparent',
+                  color: active ? '#fff' : 'var(--dalet-ink)',
                 }}
-              />
-              {showLabel ? (
-                <span
-                  className="whitespace-nowrap text-[13px] font-bold leading-none text-white"
-                  style={{ textShadow: '0 1px 3px rgba(0,0,0,0.9), 0 0 8px rgba(0,0,0,0.55)' }}
-                >
-                  {stop.name}
-                </span>
-              ) : null}
-            </button>
-          );
-        })}
+              >
+                {option.icon}
+                {option.label}
+              </button>
+            );
+          })}
+        </div>
 
         {/* Controles de zoom */}
-        <div className="absolute right-3 top-3 flex flex-col gap-2">
+        <div className="absolute right-3 top-3 flex flex-col overflow-hidden rounded-2xl border shadow"
+          style={{
+            background: 'var(--dalet-surface)',
+            borderColor: 'var(--dalet-border)',
+          }}
+        >
           {[
-            { label: 'Aproximar', icon: <Plus size={18} />, action: () => zoomAt(zoom + 1) },
-            { label: 'Afastar', icon: <Minus size={18} />, action: () => zoomAt(zoom - 1) },
+            {
+              label: 'Aproximar',
+              icon: <Plus size={19} />,
+              action: () => mapRef.current?.zoomIn({ duration: 300 }),
+            },
+            {
+              label: 'Afastar',
+              icon: <Minus size={19} />,
+              action: () => mapRef.current?.zoomOut({ duration: 300 }),
+            },
             {
               label: 'Enquadrar o mapa inteiro',
               icon: <Crosshair size={18} />,
-              action: () => fitToJourneys(visibleJourneys, size.w, size.h),
+              action: () => fitToJourneys(visibleJourneys),
             },
-          ].map((btn) => (
+          ].map((btn, index) => (
             <button
               key={btn.label}
               type="button"
               aria-label={btn.label}
               title={btn.label}
               onClick={btn.action}
-              onPointerDown={(event) => event.stopPropagation()}
-              className="flex h-10 w-10 items-center justify-center rounded-full border shadow"
+              className="flex h-11 w-11 items-center justify-center"
               style={{
-                background: 'var(--dalet-surface)',
-                borderColor: 'var(--dalet-border)',
                 color: 'var(--dalet-ink)',
+                borderTop: index > 0 ? '1px solid var(--dalet-border)' : undefined,
               }}
             >
               {btn.icon}
@@ -535,18 +616,36 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
         </div>
 
         <span
-          className="pointer-events-none absolute bottom-2 right-2 rounded px-1.5 py-0.5 text-[10px] leading-tight text-white/90"
-          style={{ background: 'rgba(0,0,0,0.45)' }}
+          className="absolute bottom-2 right-2 max-w-[86%] rounded-md px-2 py-1 text-right text-[10px] leading-tight"
+          style={{
+            background:
+              basemap === 'satelite' ? 'rgba(0,0,0,0.45)' : 'rgba(255,255,255,0.82)',
+            color: basemap === 'satelite' ? 'rgba(255,255,255,0.92)' : '#44566b',
+          }}
         >
-          Sentinel-2 cloudless 2016 · EOX (CC BY 4.0)
+          {basemap === 'satelite' ? (
+            'Sentinel-2 cloudless 2016 · EOX (CC BY 4.0)'
+          ) : (
+            <>
+              OpenFreeMap © OpenMapTiles · Dados ©{' '}
+              <a
+                href="https://www.openstreetmap.org/copyright"
+                target="_blank"
+                rel="noreferrer"
+                className="underline"
+              >
+                OpenStreetMap
+              </a>
+            </>
+          )}
         </span>
 
         {tilesFailed ? (
           <span
-            className="absolute bottom-2 left-2 max-w-[70%] rounded px-2 py-1 text-[11px] leading-snug text-white"
-            style={{ background: 'rgba(0,0,0,0.55)' }}
+            className="absolute bottom-2 left-2 max-w-[70%] rounded-lg px-2.5 py-1.5 text-[11px] leading-snug text-white"
+            style={{ background: 'rgba(0,0,0,0.58)' }}
           >
-            Sem conexão com a imagem de satélite — mostrando o contorno da costa.
+            Sem conexão com o fundo do mapa — mostrando o contorno da costa.
             As rotas e cidades continuam no lugar certo.
           </span>
         ) : null}
@@ -554,13 +653,12 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
         {/* Cartão da cidade tocada */}
         {selected ? (
           <div
-            className="absolute bottom-3 left-3 right-3 rounded-2xl border p-4 shadow-lg sm:right-auto sm:max-w-sm"
+            className="absolute bottom-3 left-3 right-3 rounded-3xl border p-4 shadow-lg sm:right-auto sm:max-w-sm"
             style={{
               background: 'var(--dalet-surface)',
               borderColor: 'var(--dalet-border)',
               color: 'var(--dalet-ink)',
             }}
-            onPointerDown={(event) => event.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
               <div>
@@ -588,7 +686,7 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
             <button
               type="button"
               onClick={() => onOpenPassage(selected.stop)}
-              className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white"
+              className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl px-4 py-2 text-sm font-semibold text-white"
               style={{ background: 'var(--dalet-olive-800, #36472D)' }}
             >
               <BookOpen size={17} />
@@ -596,11 +694,21 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
             </button>
           </div>
         ) : null}
+
+        {!mapReady && !tilesFailed ? (
+          <span
+            className="pointer-events-none absolute left-1/2 top-16 flex -translate-x-1/2 items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium shadow"
+            style={{ background: 'var(--dalet-surface)', color: 'var(--dalet-ink)' }}
+          >
+            <Layers size={15} aria-hidden />
+            Carregando o mapa…
+          </span>
+        ) : null}
       </div>
 
       {/* Legenda das cores */}
       <div
-        className="mt-3 flex flex-wrap gap-x-5 gap-y-2 rounded-2xl border px-4 py-3"
+        className="mt-3 flex flex-wrap gap-x-5 gap-y-2 rounded-3xl border px-4 py-3"
         style={{ background: 'var(--dalet-surface)', borderColor: 'var(--dalet-border)' }}
         aria-label="Legenda das rotas"
       >
@@ -644,13 +752,8 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
               <li key={`${stop.name}-${index}`}>
                 <button
                   type="button"
-                  onClick={() => {
-                    setSelected({ stop, journey });
-                    setCenter({ lat: stop.lat, lon: stop.lon });
-                    if (zoom < 7) setZoom(7);
-                    containerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                  }}
-                  className="flex w-full items-start gap-3 rounded-xl border px-3.5 py-2.5 text-left"
+                  onClick={() => focusStop(stop, journey)}
+                  className="flex w-full items-start gap-3 rounded-2xl border px-3.5 py-2.5 text-left"
                   style={{
                     background: 'var(--dalet-surface)',
                     borderColor: 'var(--dalet-border)',
@@ -689,5 +792,115 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
         {MAP_CREDIT}
       </p>
     </div>
+  );
+}
+
+/**
+ * Fundo de reserva sem rede: contorno de costa + rotas suaves + cidades,
+ * projetados de forma simples para caber na tela. Só aparece quando o
+ * fundo do mapa não carrega; o aviso honesto fica sobre o mapa.
+ */
+function FallbackCoastline({
+  journeys,
+  onSelect,
+}: {
+  journeys: JourneyMap[];
+  onSelect: (selected: SelectedStop) => void;
+}) {
+  const stops = journeys.flatMap((j) => j.stops);
+  const minLon = Math.min(...stops.map((s) => s.lon)) - 4;
+  const maxLon = Math.max(...stops.map((s) => s.lon)) + 4;
+  const minLat = Math.min(...stops.map((s) => s.lat)) - 3;
+  const maxLat = Math.max(...stops.map((s) => s.lat)) + 3;
+  const project = (lat: number, lon: number) => ({
+    x: ((lon - minLon) / (maxLon - minLon)) * 1000,
+    y: ((maxLat - lat) / (maxLat - minLat)) * 620,
+  });
+  const smoothPath = (journey: JourneyMap) =>
+    smoothRouteCoordinates(journey.stops)
+      .map(([lon, lat], index) => {
+        const p = project(lat, lon);
+        return `${index === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+      })
+      .join(' ');
+
+  return (
+    <svg
+      className="absolute inset-0 h-full w-full"
+      viewBox="0 0 1000 620"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden
+      style={{ background: 'linear-gradient(180deg,#bcd9ea,#a8cbe4)' }}
+    >
+      {COASTLINE_LAND_POLYGONS.map((polygon, i) => (
+        <polygon
+          key={i}
+          points={polygon
+            .map(([lat, lon]) => {
+              const p = project(lat, lon);
+              return `${p.x},${p.y}`;
+            })
+            .join(' ')}
+          fill="#f2ead6"
+          stroke="#cbbd97"
+          strokeWidth={1.4}
+        />
+      ))}
+      {journeys.map((journey) => (
+        <g key={journey.id}>
+          <path
+            d={smoothPath(journey)}
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth={8}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            opacity={0.9}
+          />
+          <path
+            d={smoothPath(journey)}
+            fill="none"
+            stroke={journey.color}
+            strokeWidth={4.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </g>
+      ))}
+      {journeys.flatMap((journey) =>
+        journey.stops.map((stop, index) => {
+          const p = project(stop.lat, stop.lon);
+          return (
+            <g
+              key={`${journey.id}-${stop.name}-${index}`}
+              onClick={() => onSelect({ stop, journey })}
+              style={{ cursor: 'pointer' }}
+            >
+              <circle cx={p.x} cy={p.y} r={16} fill="transparent" />
+              <circle
+                cx={p.x}
+                cy={p.y}
+                r={7}
+                fill={journey.color}
+                stroke="#fff"
+                strokeWidth={2.5}
+              />
+              {stop.major ? (
+                <text
+                  x={p.x + 11}
+                  y={p.y + 4}
+                  fontSize={15}
+                  fontWeight={650}
+                  fill="#243447"
+                  style={{ paintOrder: 'stroke', stroke: 'rgba(255,255,255,0.85)', strokeWidth: 3 }}
+                >
+                  {stop.name}
+                </text>
+              ) : null}
+            </g>
+          );
+        }),
+      )}
+    </svg>
   );
 }

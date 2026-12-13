@@ -1,5 +1,5 @@
 /**
- * Mapas de rotas bíblicas sobre imagem de satélite.
+ * Mapas de rotas bíblicas sobre mapa limpo ou imagem de satélite.
  *
  * Coordenadas (WGS84) das identificações modernas mais aceitas dos sítios
  * antigos, conferidas a partir de fontes abertas: OpenBible.info Bible
@@ -8,9 +8,11 @@
  * exato das estradas antigas: as linhas ligam as paradas na ordem do
  * relato bíblico, de forma esquemática.
  *
- * Imagem de fundo: Sentinel-2 cloudless 2016, EOX IT Services GmbH
- * (contém dados modificados do Copernicus Sentinel 2016), CC BY 4.0 —
- * crédito exibido na tela do mapa.
+ * Fundos alternáveis: mapa limpo do OpenFreeMap (dados OpenStreetMap,
+ * gratuito e sem chave; atribuição OpenFreeMap © OpenMapTiles · Dados ©
+ * OpenStreetMap) e imagem de satélite Sentinel-2 cloudless 2016, EOX IT
+ * Services GmbH (contém dados modificados do Copernicus Sentinel 2016),
+ * CC BY 4.0 — crédito do fundo ativo exibido na tela do mapa.
  */
 
 export interface MapStop {
@@ -209,4 +211,4 @@ export const ABRAHAM_MAP: JourneyMap = {
 export const OTHER_MAPS: JourneyMap[] = [EXODUS_MAP, JESUS_MAP, ABRAHAM_MAP];
 
 export const MAP_CREDIT =
-  'Imagem de satélite: Sentinel-2 cloudless 2016 por EOX IT Services GmbH (contém dados modificados do Copernicus Sentinel 2016), CC BY 4.0. Coordenadas: OpenBible.info Bible Geocoding Data (CC BY 4.0) e Pleiades (CC BY 3.0). As linhas ligam as paradas na ordem do relato — traçado esquemático, não a estrada exata.';
+  'Fundo Mapa: OpenFreeMap © OpenMapTiles, dados © OpenStreetMap (uso gratuito, sem chave). Fundo Satélite: Sentinel-2 cloudless 2016 por EOX IT Services GmbH (contém dados modificados do Copernicus Sentinel 2016), CC BY 4.0. Coordenadas: OpenBible.info Bible Geocoding Data (CC BY 4.0) e Pleiades (CC BY 3.0). As linhas ligam as paradas na ordem do relato, com curva suave — traçado esquemático, não a estrada exata.';
