@@ -1,0 +1,212 @@
+/**
+ * Mapas de rotas bíblicas sobre imagem de satélite.
+ *
+ * Coordenadas (WGS84) das identificações modernas mais aceitas dos sítios
+ * antigos, conferidas a partir de fontes abertas: OpenBible.info Bible
+ * Geocoding Data (CC BY 4.0) e Pleiades Gazetteer (CC BY 3.0). São os
+ * sítios arqueológicos/cidades modernas correspondentes — não o traçado
+ * exato das estradas antigas: as linhas ligam as paradas na ordem do
+ * relato bíblico, de forma esquemática.
+ *
+ * Imagem de fundo: Sentinel-2 cloudless 2016, EOX IT Services GmbH
+ * (contém dados modificados do Copernicus Sentinel 2016), CC BY 4.0 —
+ * crédito exibido na tela do mapa.
+ */
+
+export interface MapStop {
+  name: string;
+  lat: number;
+  lon: number;
+  /** Referência exibida, ex.: "At 16:12". */
+  refLabel: string;
+  bookId: string;
+  chapter: number;
+  verse: number;
+  note: string;
+  /** Cidade principal: o nome aparece mesmo com o mapa afastado. */
+  major?: boolean;
+}
+
+export interface JourneyMap {
+  id: string;
+  title: string;
+  shortTitle: string;
+  subtitle: string;
+  color: string;
+  stops: MapStop[];
+}
+
+const ato = (
+  name: string,
+  lat: number,
+  lon: number,
+  chapter: number,
+  verse: number,
+  note: string,
+  major = false,
+): MapStop => ({
+  name,
+  lat,
+  lon,
+  refLabel: `At ${chapter}:${verse}`,
+  bookId: 'ato',
+  chapter,
+  verse,
+  note,
+  major,
+});
+
+export const PAUL_JOURNEY_1: JourneyMap = {
+  id: 'paulo-1',
+  title: '1ª Viagem Missionária de Paulo',
+  shortTitle: '1ª viagem',
+  subtitle: 'Atos 13–14 · Chipre e Galácia do Sul, com Barnabé',
+  color: '#EA7B1E',
+  stops: [
+    ato('Antioquia da Síria', 36.2021, 36.1606, 13, 1, 'Igreja que envia Paulo e Barnabé.', true),
+    ato('Selêucia', 36.121, 35.927, 13, 4, 'Porto de Antioquia; embarcam para Chipre.'),
+    ato('Salamina', 35.185, 33.902, 13, 5, 'Anunciam a palavra nas sinagogas de Chipre.', true),
+    ato('Pafos', 34.757, 32.409, 13, 6, 'Encontro com o procônsul Sérgio Paulo; Elimas é cegado.'),
+    ato('Perge', 36.961, 30.854, 13, 13, 'João Marcos volta a Jerusalém.'),
+    ato('Antioquia da Pisídia', 38.297, 31.187, 13, 14, 'Sermão na sinagoga; os gentios recebem a palavra.', true),
+    ato('Icônio', 37.874, 32.493, 14, 1, 'Multidão crê; tentativa de apedrejamento.'),
+    ato('Listra', 37.591, 32.338, 14, 6, 'Cura do coxo; Paulo é apedrejado e dado como morto.'),
+    ato('Derbe', 37.348, 33.361, 14, 20, 'Fazem muitos discípulos; daqui voltam pelo mesmo caminho.'),
+    ato('Atália', 36.884, 30.705, 14, 25, 'Porto de onde navegam de volta a Antioquia.'),
+    ato('Antioquia da Síria', 36.2021, 36.1606, 14, 26, 'Relatam à igreja tudo o que Deus fizera.', true),
+  ],
+};
+
+export const PAUL_JOURNEY_2: JourneyMap = {
+  id: 'paulo-2',
+  title: '2ª Viagem Missionária de Paulo',
+  shortTitle: '2ª viagem',
+  subtitle: 'Atos 15:36–18:22 · Ásia Menor, Macedônia e Grécia, com Silas e Timóteo',
+  color: '#D92B2B',
+  stops: [
+    ato('Antioquia da Síria', 36.2021, 36.1606, 15, 35, 'Partida com Silas, por terra, revisitando as igrejas.', true),
+    ato('Derbe', 37.348, 33.361, 16, 1, 'Encontra Timóteo em Listra, na região de Derbe.'),
+    ato('Listra', 37.591, 32.338, 16, 1, 'Timóteo é escolhido para acompanhar a viagem.'),
+    ato('Icônio', 37.874, 32.493, 16, 2, 'Os irmãos dão bom testemunho de Timóteo.'),
+    ato('Trôade', 39.754, 26.156, 16, 8, 'Visão do homem da Macedônia: “Passa à Macedônia e ajuda-nos”.', true),
+    ato('Samotrácia', 40.49, 25.47, 16, 11, 'Escala da travessia do Mar Egeu.'),
+    ato('Neápolis', 40.936, 24.407, 16, 11, 'Porto de Filipos, na Macedônia.'),
+    ato('Filipos', 41.013, 24.286, 16, 12, 'Lídia crê; Paulo e Silas são presos e libertos no terremoto.', true),
+    ato('Anfípolis', 40.82, 23.85, 17, 1, 'Passagem pela Via Egnácia.'),
+    ato('Apolônia', 40.63, 23.44, 17, 1, 'Passagem pela Via Egnácia.'),
+    ato('Tessalônica', 40.64, 22.944, 17, 1, 'Três sábados de ensino; tumulto e fuga noturna.', true),
+    ato('Beréia', 40.524, 22.202, 17, 10, 'Os bereanos examinam as Escrituras todos os dias.'),
+    ato('Atenas', 37.972, 23.726, 17, 15, 'Sermão no Areópago sobre o Deus desconhecido.', true),
+    ato('Corinto', 37.906, 22.879, 18, 1, 'Um ano e meio de ensino; Áquila e Priscila.', true),
+    ato('Cencreia', 37.884, 22.992, 18, 18, 'Porto de Corinto; Paulo raspa a cabeça por voto.'),
+    ato('Éfeso', 37.941, 27.342, 18, 19, 'Breve passagem; promete voltar, se Deus quiser.', true),
+    ato('Cesareia Marítima', 32.5, 34.892, 18, 22, 'Desembarca e sobe a saudar a igreja de Jerusalém.'),
+    ato('Antioquia da Síria', 36.2021, 36.1606, 18, 22, 'Fim da viagem; permanece ali algum tempo.', true),
+  ],
+};
+
+export const PAUL_JOURNEY_3: JourneyMap = {
+  id: 'paulo-3',
+  title: '3ª Viagem Missionária de Paulo',
+  shortTitle: '3ª viagem',
+  subtitle: 'Atos 18:23–21:17 · Éfeso, Macedônia, Grécia e a volta a Jerusalém',
+  color: '#1E9E4A',
+  stops: [
+    ato('Antioquia da Síria', 36.2021, 36.1606, 18, 23, 'Partida, fortalecendo os discípulos da Galácia e da Frígia.', true),
+    ato('Éfeso', 37.941, 27.342, 19, 1, 'Cerca de três anos de ensino; o tumulto dos ourives de Diana.', true),
+    ato('Filipos', 41.013, 24.286, 20, 6, 'Na volta da Macedônia e da Grécia, celebra a Páscoa em Filipos.'),
+    ato('Trôade', 39.754, 26.156, 20, 6, 'Êutico cai da janela durante a longa pregação.'),
+    ato('Assôs', 39.491, 26.337, 20, 13, 'Paulo vai por terra; os companheiros, de navio.'),
+    ato('Mitilene', 39.104, 26.557, 20, 14, 'Escala na ilha de Lesbos.'),
+    ato('Quios', 38.37, 26.14, 20, 15, 'Navegação costeira pelo Egeu.'),
+    ato('Samos', 37.754, 26.978, 20, 15, 'Escala em frente a Éfeso.'),
+    ato('Mileto', 37.531, 27.277, 20, 15, 'Discurso de despedida aos presbíteros de Éfeso.', true),
+    ato('Cós', 36.891, 27.287, 21, 1, 'Escala na volta para a Judeia.'),
+    ato('Rodes', 36.443, 28.224, 21, 1, 'Escala na ilha de Rodes.'),
+    ato('Pátara', 36.263, 29.315, 21, 1, 'Trocam para um navio rumo à Fenícia.'),
+    ato('Tiro', 33.271, 35.196, 21, 3, 'Sete dias com os discípulos; aviso sobre a prisão.', true),
+    ato('Ptolemaida', 32.927, 35.081, 21, 7, 'Um dia com os irmãos.'),
+    ato('Cesareia Marítima', 32.5, 34.892, 21, 8, 'Casa de Filipe; o profeta Ágabo e o cinto de Paulo.'),
+    ato('Jerusalém', 31.7767, 35.2345, 21, 17, 'Chegada; dias depois Paulo é preso no Templo.', true),
+  ],
+};
+
+export const PAUL_JOURNEY_ROME: JourneyMap = {
+  id: 'paulo-roma',
+  title: 'Viagem de Paulo a Roma',
+  shortTitle: 'Viagem a Roma',
+  subtitle: 'Atos 27–28 · Prisioneiro, naufrágio em Malta e chegada a Roma',
+  color: '#E3B505',
+  stops: [
+    ato('Cesareia Marítima', 32.5, 34.892, 27, 1, 'Entregue ao centurião Júlio para embarcar à Itália.', true),
+    ato('Sidom', 33.563, 35.371, 27, 3, 'Permissão para visitar os amigos.'),
+    ato('Mirra (Mira)', 36.259, 29.985, 27, 5, 'Troca para um navio de Alexandria rumo à Itália.', true),
+    ato('Bons Portos (Creta)', 34.93, 24.8, 27, 8, 'Paulo avisa do perigo; decidem seguir mesmo assim.'),
+    ato('Malta', 35.958, 14.401, 28, 1, 'Naufrágio; a víbora e a cura do pai de Públio.', true),
+    ato('Siracusa', 37.075, 15.286, 28, 12, 'Três dias de escala na Sicília.'),
+    ato('Régio', 38.111, 15.651, 28, 13, 'Escala no estreito de Messina.'),
+    ato('Putéoli', 40.826, 14.122, 28, 13, 'Sete dias com os irmãos; daqui seguem por terra.'),
+    ato('Fórum de Ápio', 41.548, 13.003, 28, 15, 'Irmãos de Roma vêm ao encontro de Paulo.'),
+    ato('Três Vendas', 41.68, 12.87, 28, 15, 'Paulo dá graças a Deus e cobra ânimo.'),
+    ato('Roma', 41.8902, 12.4922, 28, 16, 'Dois anos pregando o Reino em prisão domiciliar.', true),
+  ],
+};
+
+export const PAUL_JOURNEYS: JourneyMap[] = [
+  PAUL_JOURNEY_1,
+  PAUL_JOURNEY_2,
+  PAUL_JOURNEY_3,
+  PAUL_JOURNEY_ROME,
+];
+
+export const EXODUS_MAP: JourneyMap = {
+  id: 'exodo',
+  title: 'Rota tradicional do Êxodo',
+  shortTitle: 'Êxodo',
+  subtitle: 'Êxodo a Josué · Do Egito ao Jordão (traçado tradicional)',
+  color: '#7C3AED',
+  stops: [
+    { name: 'Delta do Nilo (Gósen)', lat: 30.8, lon: 31.83, refLabel: 'Êx 12:37', bookId: 'exo', chapter: 12, verse: 37, note: 'Saída de Ramessés, na noite da Páscoa.', major: true },
+    { name: 'Monte Sinai (Jebel Musa)', lat: 28.5392, lon: 33.975, refLabel: 'Êx 19:1', bookId: 'exo', chapter: 19, verse: 1, note: 'Entrega da Lei; identificação tradicional do monte.', major: true },
+    { name: 'Cades-Barneia', lat: 30.648, lon: 34.421, refLabel: 'Nm 13:26', bookId: 'num', chapter: 13, verse: 26, note: 'Relato dos espias e a geração do deserto.' },
+    { name: 'Monte Nebo', lat: 31.7683, lon: 35.7253, refLabel: 'Dt 34:1', bookId: 'deu', chapter: 34, verse: 1, note: 'Moisés contempla a terra prometida.', major: true },
+    { name: 'Jericó', lat: 31.8711, lon: 35.4444, refLabel: 'Js 3:16', bookId: 'jos', chapter: 3, verse: 16, note: 'Travessia do Jordão e entrada em Canaã.', major: true },
+  ],
+};
+
+export const JESUS_MAP: JourneyMap = {
+  id: 'jesus',
+  title: 'Caminhadas de Jesus',
+  shortTitle: 'Jesus',
+  subtitle: 'Evangelhos · Galileia, Samaria e Judeia',
+  color: '#0E7490',
+  stops: [
+    { name: 'Belém', lat: 31.7054, lon: 35.2024, refLabel: 'Lc 2:4', bookId: 'luc', chapter: 2, verse: 4, note: 'Nascimento de Jesus.', major: true },
+    { name: 'Nazaré', lat: 32.6996, lon: 35.3035, refLabel: 'Lc 2:39', bookId: 'luc', chapter: 2, verse: 39, note: 'Infância e início do ministério.', major: true },
+    { name: 'Cafarnaum', lat: 32.8803, lon: 35.5753, refLabel: 'Mt 4:13', bookId: 'mat', chapter: 4, verse: 13, note: 'Base do ministério na Galileia.', major: true },
+    { name: 'Cesareia de Filipe', lat: 33.2491, lon: 35.6524, refLabel: 'Mt 16:13', bookId: 'mat', chapter: 16, verse: 13, note: 'A confissão de Pedro.' },
+    { name: 'Sicar (Siquém)', lat: 32.2139, lon: 35.2817, refLabel: 'Jo 4:5', bookId: 'joa', chapter: 4, verse: 5, note: 'Conversa com a mulher samaritana.' },
+    { name: 'Jericó', lat: 31.8711, lon: 35.4444, refLabel: 'Lc 19:1', bookId: 'luc', chapter: 19, verse: 1, note: 'Zaqueu sobe na figueira.' },
+    { name: 'Jerusalém', lat: 31.7767, lon: 35.2345, refLabel: 'Lc 19:28', bookId: 'luc', chapter: 19, verse: 28, note: 'Entrada, cruz e ressurreição.', major: true },
+  ],
+};
+
+export const ABRAHAM_MAP: JourneyMap = {
+  id: 'abraao',
+  title: 'Jornada de Abraão',
+  shortTitle: 'Abraão',
+  subtitle: 'Gênesis 11–21 · De Ur a Canaã pelo Crescente Fértil',
+  color: '#92400E',
+  stops: [
+    { name: 'Ur dos Caldeus', lat: 30.9625, lon: 46.1031, refLabel: 'Gn 11:31', bookId: 'gen', chapter: 11, verse: 31, note: 'Partida da família de Terá.', major: true },
+    { name: 'Harã', lat: 36.8639, lon: 39.0311, refLabel: 'Gn 12:4', bookId: 'gen', chapter: 12, verse: 4, note: 'O chamado: “Sai da tua terra”.', major: true },
+    { name: 'Siquém', lat: 32.2139, lon: 35.2817, refLabel: 'Gn 12:6', bookId: 'gen', chapter: 12, verse: 6, note: 'Primeiro altar em Canaã.' },
+    { name: 'Hebrom', lat: 31.5326, lon: 35.0998, refLabel: 'Gn 13:18', bookId: 'gen', chapter: 13, verse: 18, note: 'Carvalhos de Manre; promessa do filho.', major: true },
+    { name: 'Berseba', lat: 31.2457, lon: 34.8408, refLabel: 'Gn 21:31', bookId: 'gen', chapter: 21, verse: 31, note: 'Poço do juramento com Abimeleque.' },
+  ],
+};
+
+export const OTHER_MAPS: JourneyMap[] = [EXODUS_MAP, JESUS_MAP, ABRAHAM_MAP];
+
+export const MAP_CREDIT =
+  'Imagem de satélite: Sentinel-2 cloudless 2016 por EOX IT Services GmbH (contém dados modificados do Copernicus Sentinel 2016), CC BY 4.0. Coordenadas: OpenBible.info Bible Geocoding Data (CC BY 4.0) e Pleiades (CC BY 3.0). As linhas ligam as paradas na ordem do relato — traçado esquemático, não a estrada exata.';

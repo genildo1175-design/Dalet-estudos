@@ -1,43 +1,32 @@
-import { useMemo } from 'react';
-import { AtlasWorkspaceView } from '../atlas/AtlasWorkspaceView';
-import { createAtlasProvider } from '../atlas/atlasProvider';
-import type { AtlasHostBridge } from '../atlas/contracts';
+import { useCallback } from 'react';
+import { SatelliteAtlasView } from '../atlas/SatelliteAtlasView';
+import type { MapStop } from '../atlas/journeyMaps';
+import {
+  loadReaderPosition,
+  persistReaderPosition,
+} from '../services/readerPersistenceService';
 import type { DaletModuleProps } from '../types/navigation';
 
 /**
- * Adaptador fino do micronúcleo independente Atlas Bíblico Interativo.
- * Comunica-se exclusivamente por contratos sem alterar CORE, App.tsx ou main.tsx.
+ * Atlas Bíblico: mapa sobre imagem de satélite com rotas coloridas
+ * (viagens de Paulo, Êxodo, Jesus, Abraão). Tocar numa cidade mostra a
+ * passagem; "Abrir no Leitor" grava a posição e navega para o Leitor,
+ * que abre limpo com o versículo em foco.
  */
-export default function AtlasBiblicoModule({
-  onSelectTool,
-  onNavigateModule,
-  onOpenContextPanel,
-}: DaletModuleProps) {
-  const provider = useMemo(() => createAtlasProvider(), []);
-
-  const hostBridge = useMemo<AtlasHostBridge>(
-    () => ({
-      openVerseInReader: ({ bookName, chapter, verse, placeName }) => {
-        onSelectTool({
-          id: `atlas-ref-${bookName}-${chapter}-${verse}`,
-          code: 'ATL-REF',
-          title: `${bookName} ${chapter}:${verse}`,
-          category: 'Atlas Bíblico',
-          summary: `Referência geográfica vinculada a ${placeName} aberta pelo Atlas Bíblico Interativo.`,
-          availabilityLabel: 'Via Atlas Bíblico',
-          iconName: 'map',
-          targetModuleId: 'leitura-biblica',
-          contextNotes: [
-            `Localidade / Elemento: ${placeName}`,
-            `Passagem selecionada: ${bookName} ${chapter}:${verse}`,
-          ],
-        });
-        onOpenContextPanel();
-        onNavigateModule('leitura-biblica');
-      },
-    }),
-    [onNavigateModule, onOpenContextPanel, onSelectTool],
+export default function AtlasBiblicoModule({ onNavigateModule }: DaletModuleProps) {
+  const openPassage = useCallback(
+    (stop: MapStop) => {
+      const current = loadReaderPosition();
+      persistReaderPosition({
+        ...current,
+        bookId: stop.bookId,
+        chapter: stop.chapter,
+        selectedVerseNumber: stop.verse,
+      });
+      onNavigateModule('leitura-biblica');
+    },
+    [onNavigateModule],
   );
 
-  return <AtlasWorkspaceView provider={provider} hostBridge={hostBridge} />;
+  return <SatelliteAtlasView onOpenPassage={openPassage} />;
 }
