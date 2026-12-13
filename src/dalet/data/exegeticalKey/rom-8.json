@@ -1,0 +1,263 @@
+{
+ "bookId": "rom",
+ "chapter": 8,
+ "lexico": {
+  "intro": "Romanos 8 é o capítulo do Espírito: depois do grito de [[7:24]], Paulo anuncia que não há condenação para quem está em Cristo e descreve a vida nova conduzida pelo Espírito, em contraste com a carne. O vocabulário gira em torno de dois modos de existir — segundo a carne e segundo o Espírito — e avança da libertação presente para a esperança da criação, os gemidos da oração e, no fim, a certeza de que nada separa do amor de Deus. Cada versículo abaixo traz tradução nossa a partir do grego e as palavras que sustentam o argumento.",
+  "verses": [
+   {"verse": 1, "translation": "Portanto, agora não há nenhuma condenação para os que estão em Cristo Jesus.", "keywords": [
+    {"code": "G2631", "original": "κατάκριμα", "transliteration": "katakrima", "meaning": "condenação, sentença condenatória", "note": "Palavra de tribunal: a sentença já pronunciada contra o pecador. Paulo abre o capítulo negando-a por completo para quem está em Cristo."},
+    {"code": "G3762", "original": "οὐδείς", "transliteration": "oudeis", "meaning": "nenhum, nada", "note": "A negação é absoluta: não é condenação menor ou parcial, é nenhuma."},
+    {"code": "G3568", "original": "νῦν", "transliteration": "nyn", "meaning": "agora", "note": "Marca a virada do tempo: o 'agora' da graça, em contraste com a situação descrita no capítulo 7."}
+   ], "structure": "Frase curta e solene, sem verbo expresso no grego, que funciona como tese de todo o capítulo: o veredito mudou."},
+   {"verse": 2, "translation": "Pois a lei do Espírito da vida, em Cristo Jesus, te libertou da lei do pecado e da morte.", "keywords": [
+    {"code": "G3551", "original": "νόμος", "transliteration": "nomos", "meaning": "lei, princípio que rege", "note": "Usada duas vezes em sentidos opostos: o princípio do Espírito que dá vida contra o princípio do pecado que mata."},
+    {"code": "G4151", "original": "πνεῦμα", "transliteration": "pneuma", "meaning": "Espírito, sopro", "note": "Primeira menção do Espírito no capítulo; ele é a força da vida nova, não um esforço humano."},
+    {"code": "G1659", "original": "ἐλευθερόω", "transliteration": "eleutheroō", "meaning": "libertar, pôr em liberdade", "note": "Verbo no passado: a libertação já aconteceu, não é apenas uma promessa futura."},
+    {"code": "G2222", "original": "ζωή", "transliteration": "zōē", "meaning": "vida", "note": "A vida que o Espírito comunica, em contraste direto com a morte do fim do versículo."}
+   ], "structure": "Paralelismo de duas 'leis' rivais; o versículo explica o fundamento do anúncio do v. 1."},
+   {"verse": 3, "translation": "Pois o que era impossível à lei, enfraquecida pela carne, Deus o fez: enviando o próprio Filho em semelhança de carne de pecado e por causa do pecado, condenou o pecado na carne.", "keywords": [
+    {"code": "G0102", "original": "ἀδύνατος", "transliteration": "adynatos", "meaning": "impossível, sem força", "note": "A lei não falhou por ser má, mas por não ter força para libertar quem está na carne."},
+    {"code": "G4561", "original": "σάρξ", "transliteration": "sarx", "meaning": "carne", "note": "Aqui, a condição humana caída e mortal; o Filho entra nela de verdade, sem ser pecador."},
+    {"code": "G3667", "original": "ὁμοίωμα", "transliteration": "homoiōma", "meaning": "semelhança", "note": "Cristo veio em carne real como a nossa, mas a palavra 'semelhança' guarda a diferença: ele não tinha pecado."},
+    {"code": "G2632", "original": "κατακρίνω", "transliteration": "katakrinō", "meaning": "condenar", "note": "Deus condenou o pecado — não o pecador em Cristo. Liga-se ao 'nenhuma condenação' do v. 1."}
+   ], "structure": "Frase longa e densa: começa com a incapacidade da lei e termina com a ação de Deus no Filho; o sujeito decisivo é Deus."},
+   {"verse": 4, "translation": "para que a justa exigência da lei se cumprisse em nós, que não andamos segundo a carne, mas segundo o Espírito.", "keywords": [
+    {"code": "G1345", "original": "δικαίωμα", "transliteration": "dikaiōma", "meaning": "exigência justa, decreto justo", "note": "O que a lei justamente pedia não é anulado: é cumprido em quem vive pelo Espírito."},
+    {"code": "G4137", "original": "πληρόω", "transliteration": "plēroō", "meaning": "cumprir, encher por completo", "note": "Na voz passiva: o cumprimento é obra de Deus em nós, não desempenho nosso."},
+    {"code": "G4043", "original": "περιπατέω", "transliteration": "peripateō", "meaning": "andar, conduzir a vida", "note": "Metáfora do caminho diário: a vida cristã é uma direção de andar, não um ato isolado."}
+   ], "structure": "Cláusula de finalidade ('para que') que fecha o argumento dos vv. 1–3 e introduz o contraste carne/Espírito dos versículos seguintes."},
+   {"verse": 5, "translation": "Pois os que são segundo a carne pensam nas coisas da carne; os que são segundo o Espírito, nas coisas do Espírito.", "keywords": [
+    {"code": "G5426", "original": "φρονέω", "transliteration": "phroneō", "meaning": "pensar, ter a mente voltada para", "note": "Não é só opinião: é a orientação inteira da mente e dos desejos."},
+    {"code": "G4561", "original": "σάρξ", "transliteration": "sarx", "meaning": "carne", "note": "Define um modo de existir centrado em si, fechado para Deus."},
+    {"code": "G4151", "original": "πνεῦμα", "transliteration": "pneuma", "meaning": "Espírito", "note": "Define o modo oposto de existir, orientado pelo Espírito de Deus."}
+   ], "structure": "Paralelismo perfeito entre dois grupos; a segunda metade omite o verbo, que se subentende da primeira."},
+   {"verse": 6, "translation": "Pois a mentalidade da carne é morte, mas a mentalidade do Espírito é vida e paz.", "keywords": [
+    {"code": "G5427", "original": "φρόνημα", "transliteration": "phronēma", "meaning": "mentalidade, modo de pensar", "note": "Substantivo ligado ao verbo do v. 5: o conjunto de pensamentos e inclinações que governa a pessoa."},
+    {"code": "G2288", "original": "θάνατος", "transliteration": "thanatos", "meaning": "morte", "note": "Resultado final do caminho da carne, dito sem rodeios."},
+    {"code": "G1515", "original": "εἰρήνη", "transliteration": "eirēnē", "meaning": "paz", "note": "Junto com 'vida', descreve o fruto do Espírito: reconciliação com Deus e inteireza interior."}
+   ], "structure": "Duas equações curtas e opostas; Paulo resume em uma frase o destino dos dois caminhos."},
+   {"verse": 7, "translation": "Porque a mentalidade da carne é inimizade contra Deus, pois não se submete à lei de Deus — nem pode.", "keywords": [
+    {"code": "G2189", "original": "ἔχθρα", "transliteration": "echthra", "meaning": "inimizade, hostilidade", "note": "Palavra forte: a carne não é neutra diante de Deus, é hostil a ele."},
+    {"code": "G5293", "original": "ὑποτάσσω", "transliteration": "hypotassō", "meaning": "submeter-se, pôr-se sob", "note": "A carne recusa ficar sob a vontade de Deus; o problema é de disposição, não de informação."},
+    {"code": "G1410", "original": "δύναμαι", "transliteration": "dynamai", "meaning": "poder, ser capaz", "note": "'Nem pode': a incapacidade é total, o que torna necessária a ação do Espírito."}
+   ], "structure": "Explicação em cadeia: inimizade, insubmissão e incapacidade; cada cláusula aprofunda a anterior."},
+   {"verse": 8, "translation": "Os que estão na carne não podem agradar a Deus.", "keywords": [
+    {"code": "G0700", "original": "ἀρέσκω", "transliteration": "areskō", "meaning": "agradar, ser do agrado", "note": "Não se trata de esforço insuficiente, mas de uma condição que não produz o que Deus aprova."},
+    {"code": "G4561", "original": "σάρξ", "transliteration": "sarx", "meaning": "carne", "note": "'Estar na carne' é estar sob o domínio dela, não simplesmente ter um corpo."}
+   ], "structure": "Conclusão breve e categórica do bloco vv. 5–8, preparando a virada do 'mas vocês' no v. 9."},
+   {"verse": 9, "translation": "Mas vocês não estão na carne, e sim no Espírito, se é que o Espírito de Deus habita em vocês. E, se alguém não tem o Espírito de Cristo, esse não é dele.", "keywords": [
+    {"code": "G3611", "original": "οἰκέω", "transliteration": "oikeō", "meaning": "habitar, morar", "note": "O Espírito não visita: faz morada. É a presença permanente que define o cristão."},
+    {"code": "G1512", "original": "εἴπερ", "transliteration": "eiper", "meaning": "se é que, visto que", "note": "Condição que Paulo espera verdadeira para os leitores: um exame, não uma dúvida lançada."},
+    {"code": "G4151", "original": "πνεῦμα", "transliteration": "pneuma", "meaning": "Espírito", "note": "Chamado 'de Deus' e 'de Cristo' no mesmo versículo: o mesmo Espírito, ligado ao Pai e ao Filho."}
+   ], "structure": "Virada direta aos leitores ('mas vocês'), seguida de critério claro de pertencimento a Cristo."},
+   {"verse": 10, "translation": "E, se Cristo está em vocês, o corpo está morto por causa do pecado, mas o Espírito é vida por causa da justiça.", "keywords": [
+    {"code": "G4983", "original": "σῶμα", "transliteration": "sōma", "meaning": "corpo", "note": "O corpo ainda carrega as marcas da mortalidade; a redenção dele ainda vem (v. 23)."},
+    {"code": "G3498", "original": "νεκρός", "transliteration": "nekros", "meaning": "morto", "note": "Dito do corpo sob o efeito do pecado, não da pessoa inteira em Cristo."},
+    {"code": "G1343", "original": "δικαιοσύνη", "transliteration": "dikaiosynē", "meaning": "justiça", "note": "A justiça recebida em Cristo é a razão da vida presente do Espírito."}
+   ], "structure": "Contraste 'por um lado... por outro': morte e vida coexistem no crente até a ressurreição."},
+   {"verse": 11, "translation": "E, se o Espírito daquele que ressuscitou Jesus dentre os mortos habita em vocês, aquele que ressuscitou Cristo Jesus dentre os mortos também dará vida aos seus corpos mortais, por meio do seu Espírito que habita em vocês.", "keywords": [
+    {"code": "G1453", "original": "ἐγείρω", "transliteration": "egeirō", "meaning": "ressuscitar, levantar", "note": "Repetido para Jesus e para Cristo: a ressurreição dele é o modelo e a garantia da nossa."},
+    {"code": "G2227", "original": "ζῳοποιέω", "transliteration": "zōopoieō", "meaning": "dar vida, vivificar", "note": "Verbo futuro: Deus dará vida também ao corpo, não só ao interior."},
+    {"code": "G2349", "original": "θνητός", "transliteration": "thnētos", "meaning": "mortal, sujeito à morte", "note": "Os corpos são mortais agora, mas não ficarão assim; a mortalidade não é a última palavra."},
+    {"code": "G1774", "original": "ἐνοικέω", "transliteration": "enoikeō", "meaning": "habitar dentro", "note": "Reforça o 'habita' do v. 9: o Espírito residente é o penhor da ressurreição futura."}
+   ], "structure": "Argumento condicional longo: da ressurreição de Jesus e da habitação do Espírito, Paulo conclui a ressurreição do corpo."},
+   {"verse": 12, "translation": "Portanto, irmãos, somos devedores — não à carne, para vivermos segundo a carne.", "keywords": [
+    {"code": "G3781", "original": "ὀφειλέτης", "transliteration": "opheiletēs", "meaning": "devedor", "note": "Temos uma dívida de gratidão e obediência, mas o credor não é a carne."},
+    {"code": "G0080", "original": "ἀδελφός", "transliteration": "adelphos", "meaning": "irmão", "note": "Paulo se inclui ('somos') e fala à família da fé, não de cima para baixo."}
+   ], "structure": "'Portanto' tira a consequência prática dos vv. 1–11; a frase fica em aberto e se completa no v. 13."},
+   {"verse": 13, "translation": "Pois, se vocês vivem segundo a carne, vão morrer; mas, se pelo Espírito fazem morrer as práticas do corpo, viverão.", "keywords": [
+    {"code": "G4234", "original": "πρᾶξις", "transliteration": "praxis", "meaning": "prática, ação habitual", "note": "Não é o corpo em si que deve morrer, e sim as práticas pecaminosas ligadas a ele."},
+    {"code": "G2289", "original": "θανατόω", "transliteration": "thanatoō", "meaning": "fazer morrer, mortificar", "note": "Ação contínua e ativa do crente, mas 'pelo Espírito': não é força de vontade sozinha."},
+    {"code": "G2198", "original": "ζάω", "transliteration": "zaō", "meaning": "viver", "note": "Fecha o versículo com promessa: 'viverão' — vida plena, além da morte física."}
+   ], "structure": "Dois caminhos em paralelo condicional, com destinos opostos: morrer ou viver."},
+   {"verse": 14, "translation": "Pois todos os que são conduzidos pelo Espírito de Deus são filhos de Deus.", "keywords": [
+    {"code": "G0071", "original": "ἄγω", "transliteration": "agō", "meaning": "conduzir, guiar", "note": "Na voz passiva: ser guiado pelo Espírito é marca contínua, não experiência única."},
+    {"code": "G5207", "original": "υἱός", "transliteration": "huios", "meaning": "filho", "note": "Filhos com posição e direitos na família de Deus, tema que domina os vv. 14–17."}
+   ], "structure": "Frase-definição: a condução do Espírito identifica quem é filho de Deus."},
+   {"verse": 15, "translation": "Pois vocês não receberam um espírito de escravidão, para de novo terem medo, mas receberam o Espírito de adoção, no qual clamamos: 'Aba, Pai!'", "keywords": [
+    {"code": "G5206", "original": "υἱοθεσία", "transliteration": "huiothesia", "meaning": "adoção, colocação como filho", "note": "Termo jurídico: receber legalmente a posição de filho, com direitos de herdeiro."},
+    {"code": "G1397", "original": "δουλεία", "transliteration": "douleia", "meaning": "escravidão", "note": "Contraste com a adoção: escravo obedece por medo; filho, por pertencimento."},
+    {"code": "G0005", "original": "αββα", "transliteration": "abba", "meaning": "Aba, pai (em aramaico)", "note": "Palavra íntima de criança para o pai, mantida no original e traduzida em seguida: 'Pai'."},
+    {"code": "G2896", "original": "κράζω", "transliteration": "krazō", "meaning": "clamar, gritar", "note": "Não é sussurro inseguro: é clamor confiante de quem sabe de quem é filho."}
+   ], "structure": "Contraste 'não... mas' entre dois espíritos e dois modos de se relacionar com Deus: medo ou intimidade."},
+   {"verse": 16, "translation": "O próprio Espírito testemunha com o nosso espírito que somos filhos de Deus.", "keywords": [
+    {"code": "G4828", "original": "συμμαρτυρέω", "transliteration": "symmartyreō", "meaning": "testemunhar junto com", "note": "Testemunho conjunto: o Espírito confirma, no íntimo, a filiação que a palavra anuncia."},
+    {"code": "G5043", "original": "τέκνον", "transliteration": "teknon", "meaning": "filho, criança", "note": "Aqui o acento é o nascimento e o vínculo, enquanto 'filho' do v. 14 acentua a posição."}
+   ], "structure": "Frase curta de certeza interior, ligando a adoção do v. 15 à herança do v. 17."},
+   {"verse": 17, "translation": "E, se somos filhos, também somos herdeiros: herdeiros de Deus e coerdeiros com Cristo — se é que sofremos com ele, para também sermos glorificados com ele.", "keywords": [
+    {"code": "G2818", "original": "κληρονόμος", "transliteration": "klēronomos", "meaning": "herdeiro", "note": "Repetido para martelar: a herança é de Deus e compartilhada com Cristo."},
+    {"code": "G4789", "original": "συγκληρονόμος", "transliteration": "synklēronomos", "meaning": "coerdeiro", "note": "O prefixo 'com-' (syn-) domina o versículo: com Cristo na herança, no sofrimento e na glória."},
+    {"code": "G4841", "original": "συμπάσχω", "transliteration": "sympaschō", "meaning": "sofrer com", "note": "O sofrimento presente não é sinal de abandono; é participação no caminho de Cristo."},
+    {"code": "G4888", "original": "συνδοξάζομαι", "transliteration": "syndoxazomai", "meaning": "ser glorificado com", "note": "Fecha a sequência: a glória futura também é compartilhada com Cristo."}
+   ], "structure": "Cadeia de consequências (filhos → herdeiros → coerdeiros) com condição final que abre a seção do sofrimento e da esperança."},
+   {"verse": 18, "translation": "Pois considero que os sofrimentos do tempo presente não são comparáveis à glória que há de ser revelada em nós.", "keywords": [
+    {"code": "G3049", "original": "λογίζομαι", "transliteration": "logizomai", "meaning": "considerar, calcular, concluir", "note": "Verbo de conta e reflexão: é uma conclusão ponderada, não um otimismo vago."},
+    {"code": "G3804", "original": "πάθημα", "transliteration": "pathēma", "meaning": "sofrimento", "note": "No plural: os sofrimentos concretos e variados da vida presente."},
+    {"code": "G1391", "original": "δόξα", "transliteration": "doxa", "meaning": "glória", "note": "A glória futura que será revelada; palavra-chave de toda a segunda seção do capítulo."},
+    {"code": "G0601", "original": "ἀποκαλύπτω", "transliteration": "apokalyptō", "meaning": "revelar, desvelar", "note": "A glória já existe, mas ainda está velada; um dia será mostrada."}
+   ], "structure": "Frase-tese da seção vv. 18–30: uma comparação de pesos entre sofrimento presente e glória futura."},
+   {"verse": 19, "translation": "Pois a criação aguarda com intensa expectativa a revelação dos filhos de Deus.", "keywords": [
+    {"code": "G0603", "original": "ἀποκαραδοκία", "transliteration": "apokaradokia", "meaning": "expectativa intensa, espera ansiosa", "note": "Palavra rara e expressiva: esperar de cabeça erguida, olhando ao longe."},
+    {"code": "G2937", "original": "κτίσις", "transliteration": "ktisis", "meaning": "criação, criatura", "note": "O mundo criado inteiro entra na esperança; a salvação não é só da alma humana."},
+    {"code": "G0553", "original": "ἀπεκδέχομαι", "transliteration": "apekdechomai", "meaning": "aguardar ansiosamente", "note": "Verbo repetido nos vv. 23 e 25: esperar com paciência ativa pelo que ainda não se vê."}
+   ], "structure": "Personificação da criação como alguém que espera; o destino dela está ligado ao dos filhos de Deus."},
+   {"verse": 20, "translation": "Pois a criação foi submetida à futilidade, não por vontade própria, mas por causa daquele que a submeteu, na esperança", "keywords": [
+    {"code": "G3153", "original": "ματαιότης", "transliteration": "mataiotēs", "meaning": "futilidade, vaidade, frustração", "note": "A criação não alcança seu propósito pleno; vive sob frustração e decadência."},
+    {"code": "G1635", "original": "ἑκών", "transliteration": "hekōn", "meaning": "de livre vontade", "note": "A criação não escolheu essa condição; foi submetida, o que aponta para a queda humana."},
+    {"code": "G1680", "original": "ἐλπίς", "transliteration": "elpis", "meaning": "esperança", "note": "A submissão não foi sem saída: desde o início, Deus a fez 'na esperança'."}
+   ], "structure": "Frase que continua no v. 21; explica a origem da frustração da criação e já anuncia a esperança."},
+   {"verse": 21, "translation": "de que também a própria criação será libertada da escravidão da corrupção, para a liberdade da glória dos filhos de Deus.", "keywords": [
+    {"code": "G1659", "original": "ἐλευθερόω", "transliteration": "eleutheroō", "meaning": "libertar", "note": "O mesmo verbo do v. 2: a libertação dos filhos alcançará também a criação."},
+    {"code": "G5356", "original": "φθορά", "transliteration": "phthora", "meaning": "corrupção, decadência", "note": "A decomposição e a morte que marcam o mundo presente."},
+    {"code": "G1657", "original": "ἐλευθερία", "transliteration": "eleutheria", "meaning": "liberdade", "note": "Destino da criação: participar da liberdade gloriosa dos filhos de Deus."}
+   ], "structure": "Completa a frase do v. 20 com contraste escravidão/liberdade, espelhando o v. 15."},
+   {"verse": 22, "translation": "Pois sabemos que toda a criação geme e sofre dores de parto até agora.", "keywords": [
+    {"code": "G4959", "original": "συστενάζω", "transliteration": "systenazō", "meaning": "gemer junto", "note": "Primeiro dos gemidos do capítulo: o da criação inteira, em coro."},
+    {"code": "G4944", "original": "συνωδίνω", "transliteration": "synōdinō", "meaning": "sofrer dores de parto junto", "note": "A dor é de parto, não de morte: anuncia nascimento, não fim."}
+   ], "structure": "Imagem do parto resume a condição presente: dor real, mas com futuro."},
+   {"verse": 23, "translation": "E não só ela, mas também nós, que temos as primícias do Espírito, gememos em nós mesmos, aguardando a adoção, a redenção do nosso corpo.", "keywords": [
+    {"code": "G0536", "original": "ἀπαρχή", "transliteration": "aparchē", "meaning": "primícias, primeira parte da colheita", "note": "O Espírito já recebido é a primeira parte; a colheita completa ainda vem."},
+    {"code": "G4727", "original": "στενάζω", "transliteration": "stenazō", "meaning": "gemer", "note": "Segundo gemido: o dos crentes, que já têm o Espírito e mesmo assim gemem."},
+    {"code": "G5206", "original": "υἱοθεσία", "transliteration": "huiothesia", "meaning": "adoção", "note": "Já recebida (v. 15) e ainda aguardada em plenitude: o 'já e ainda não' da vida cristã."},
+    {"code": "G0629", "original": "ἀπολύτρωσις", "transliteration": "apolytrōsis", "meaning": "redenção, libertação mediante resgate", "note": "Aqui, especificamente a redenção do corpo: a ressurreição prometida no v. 11."}
+   ], "structure": "'Não só ela, mas também nós': Paulo inclui os crentes no gemido da criação, sem perder a esperança."},
+   {"verse": 24, "translation": "Pois na esperança fomos salvos. Ora, esperança que se vê não é esperança; pois quem espera o que já vê?", "keywords": [
+    {"code": "G4982", "original": "σῴζω", "transliteration": "sōzō", "meaning": "salvar", "note": "No passado: a salvação já ocorreu, mas sua plenitude é vivida em esperança."},
+    {"code": "G1680", "original": "ἐλπίς", "transliteration": "elpis", "meaning": "esperança", "note": "Repetida três vezes: esperança, por definição, mira o que ainda não se vê."},
+    {"code": "G0991", "original": "βλέπω", "transliteration": "blepō", "meaning": "ver", "note": "O contraste ver/esperar define a fé no tempo presente."}
+   ], "structure": "Definição por contraste e pergunta retórica; prepara a paciência do v. 25."},
+   {"verse": 25, "translation": "Mas, se esperamos o que não vemos, aguardamos com paciência.", "keywords": [
+    {"code": "G5281", "original": "ὑπομονή", "transliteration": "hypomonē", "meaning": "paciência, perseverança", "note": "Não é resignação passiva: é firmeza de quem permanece sob o peso, esperando."},
+    {"code": "G0553", "original": "ἀπεκδέχομαι", "transliteration": "apekdechomai", "meaning": "aguardar ansiosamente", "note": "O mesmo verbo da criação no v. 19: crentes e criação esperam juntos."}
+   ], "structure": "Conclusão breve do bloco da esperança (vv. 24–25), antes de passar à intercessão do Espírito."},
+   {"verse": 26, "translation": "Do mesmo modo, também o Espírito ajuda a nossa fraqueza; pois não sabemos orar como convém, mas o próprio Espírito intercede com gemidos inexprimíveis.", "keywords": [
+    {"code": "G4878", "original": "συναντιλαμβάνομαι", "transliteration": "synantilambanomai", "meaning": "ajudar, socorrer carregando junto", "note": "Palavra longa e rara: o Espírito pega o peso do outro lado, junto conosco."},
+    {"code": "G5241", "original": "ὑπερεντυγχάνω", "transliteration": "hyperentynchanō", "meaning": "interceder em favor", "note": "Intercessão intensa e em nosso favor, feita pelo próprio Espírito."},
+    {"code": "G4726", "original": "στεναγμός", "transliteration": "stenagmos", "meaning": "gemido", "note": "Terceiro gemido do capítulo: depois da criação e dos crentes, o do Espírito."},
+    {"code": "G0215", "original": "ἀλάλητος", "transliteration": "alalētos", "meaning": "inexprimível, sem palavras", "note": "Gemidos que não cabem em palavras: a oração vai além do que sabemos formular."}
+   ], "structure": "'Do mesmo modo' liga a ajuda do Espírito à espera paciente; a fraqueza na oração é o ponto de partida."},
+   {"verse": 27, "translation": "E aquele que sonda os corações sabe qual é a mentalidade do Espírito, pois ele intercede pelos santos segundo Deus.", "keywords": [
+    {"code": "G2045", "original": "ἐραυνάω", "transliteration": "eraunaō", "meaning": "sondar, examinar a fundo", "note": "Deus conhece os corações por dentro; nada da oração se perde."},
+    {"code": "G2588", "original": "καρδία", "transliteration": "kardia", "meaning": "coração", "note": "Centro da pessoa: pensamentos, desejos e intenções."},
+    {"code": "G1793", "original": "ἐντυγχάνω", "transliteration": "entynchanō", "meaning": "interceder, apelar em favor", "note": "O Espírito intercede 'segundo Deus': em plena harmonia com a vontade do Pai."},
+    {"code": "G0040", "original": "ἅγιος", "transliteration": "hagios", "meaning": "santo, separado para Deus", "note": "'Os santos' são os crentes comuns, separados para Deus, não uma elite espiritual."}
+   ], "structure": "Explica por que a intercessão do Espírito é eficaz: o Pai conhece e acolhe a mente do Espírito."},
+   {"verse": 28, "translation": "Sabemos que, para os que amam a Deus, todas as coisas cooperam para o bem, para os que são chamados segundo o seu propósito.", "keywords": [
+    {"code": "G4903", "original": "συνεργέω", "transliteration": "synergeō", "meaning": "cooperar, trabalhar junto", "note": "As coisas trabalham juntas — Deus orquestra circunstâncias, boas e difíceis, para o bem."},
+    {"code": "G0018", "original": "ἀγαθός", "transliteration": "agathos", "meaning": "bom, bem", "note": "O bem em vista é definido no v. 29: ser conformado à imagem do Filho."},
+    {"code": "G4286", "original": "πρόθεσις", "transliteration": "prothesis", "meaning": "propósito, plano proposto", "note": "O propósito de Deus é a base da certeza; não é sorte nem acaso."},
+    {"code": "G2822", "original": "κλητός", "transliteration": "klētos", "meaning": "chamado", "note": "Os que amam a Deus são descritos como chamados por ele: iniciativa dele, resposta nossa."}
+   ], "structure": "Frase de certeza ('sabemos') que coroa a seção da esperança e introduz a cadeia dos vv. 29–30."},
+   {"verse": 29, "translation": "Pois os que ele conheceu de antemão também os predestinou para serem conformados à imagem do seu Filho, a fim de que ele seja o primogênito entre muitos irmãos.", "keywords": [
+    {"code": "G4267", "original": "προγινώσκω", "transliteration": "proginōskō", "meaning": "conhecer de antemão", "note": "Primeiro elo da cadeia: o conhecimento prévio de Deus, debatido quanto ao seu sentido exato."},
+    {"code": "G4309", "original": "προορίζω", "transliteration": "proorizō", "meaning": "predestinar, determinar de antemão", "note": "O destino traçado é claro no texto: conformidade com Cristo, não um fim abstrato."},
+    {"code": "G4832", "original": "σύμμορφος", "transliteration": "symmorphos", "meaning": "conformado, com a mesma forma", "note": "Ser moldado à forma do Filho: caráter e, por fim, corpo glorificado."},
+    {"code": "G4416", "original": "πρωτότοκος", "transliteration": "prōtotokos", "meaning": "primogênito", "note": "Cristo é o primeiro entre muitos irmãos: posição de honra e de modelo da família."}
+   ], "structure": "Início da cadeia de cinco verbos (vv. 29–30); o objetivo declarado é a semelhança com Cristo."},
+   {"verse": 30, "translation": "E os que predestinou, a esses também chamou; e os que chamou, a esses também justificou; e os que justificou, a esses também glorificou.", "keywords": [
+    {"code": "G2564", "original": "καλέω", "transliteration": "kaleō", "meaning": "chamar", "note": "O chamado de Deus na história, que alcança a pessoa e a traz à fé."},
+    {"code": "G1344", "original": "δικαιόω", "transliteration": "dikaioō", "meaning": "justificar, declarar justo", "note": "O veredito de justiça, tema central dos capítulos 3–5, aparece aqui como elo da cadeia."},
+    {"code": "G1392", "original": "δοξάζω", "transliteration": "doxazō", "meaning": "glorificar", "note": "Último elo, dito no passado como os demais: a glória futura é tão certa que Paulo a fala como feita."}
+   ], "structure": "Cadeia de elos repetidos ('os que... a esses também'), sem quebras: do propósito eterno à glória."},
+   {"verse": 31, "translation": "Que diremos, então, diante dessas coisas? Se Deus é por nós, quem será contra nós?", "keywords": [
+    {"code": "G5228", "original": "ὑπέρ", "transliteration": "hyper", "meaning": "por, em favor de", "note": "Palavra curta e decisiva: Deus está do nosso lado, agindo em nosso favor."},
+    {"code": "G2596", "original": "κατά", "transliteration": "kata", "meaning": "contra (neste contexto)", "note": "O 'contra' perde a força diante do 'por nós' de Deus."}
+   ], "structure": "Pergunta retórica que abre o cântico de vitória (vv. 31–39), em forma de tribunal e de hino."},
+   {"verse": 32, "translation": "Aquele que nem o próprio Filho poupou, mas o entregou por todos nós, como não nos dará também, com ele, todas as coisas?", "keywords": [
+    {"code": "G5339", "original": "φείδομαι", "transliteration": "pheidomai", "meaning": "poupar", "note": "Deus não poupou o Filho: ecoa Abraão, que não negou o filho no monte."},
+    {"code": "G3860", "original": "παραδίδωμι", "transliteration": "paradidōmi", "meaning": "entregar", "note": "A entrega do Filho é ato do Pai em nosso favor, não apenas obra de mãos humanas."},
+    {"code": "G5483", "original": "χαρίζομαι", "transliteration": "charizomai", "meaning": "dar graciosamente", "note": "Quem deu o maior dom dará também, com ele, todo o restante — de graça."}
+   ], "structure": "Argumento do maior para o menor: se Deus deu o Filho, não negará o resto."},
+   {"verse": 33, "translation": "Quem acusará os eleitos de Deus? É Deus quem justifica.", "keywords": [
+    {"code": "G1458", "original": "ἐγκαλέω", "transliteration": "enkaleō", "meaning": "acusar, apresentar queixa formal", "note": "Linguagem de tribunal: apresentar acusação contra alguém diante do juiz."},
+    {"code": "G1588", "original": "ἐκλεκτός", "transliteration": "eklektos", "meaning": "eleito, escolhido", "note": "Os escolhidos de Deus; a acusação contra eles esbarra no próprio Juiz que justifica."},
+    {"code": "G1344", "original": "δικαιόω", "transliteration": "dikaioō", "meaning": "justificar", "note": "Resposta curta e final à acusação: o veredito já foi dado por Deus."}
+   ], "structure": "Pergunta e resposta de tribunal, em frases mínimas e cortantes."},
+   {"verse": 34, "translation": "Quem é que condena? Cristo Jesus é quem morreu — mais ainda, quem ressuscitou —, que está à direita de Deus e também intercede por nós.", "keywords": [
+    {"code": "G2632", "original": "κατακρίνω", "transliteration": "katakrinō", "meaning": "condenar", "note": "Retoma o 'nenhuma condenação' do v. 1, agora em forma de pergunta vitoriosa."},
+    {"code": "G0599", "original": "ἀποθνῄσκω", "transliteration": "apothnēskō", "meaning": "morrer", "note": "A morte de Cristo é o primeiro fato da defesa; sem ela não haveria resposta."},
+    {"code": "G1188", "original": "δεξιός", "transliteration": "dexios", "meaning": "direita", "note": "'À direita de Deus': lugar de honra e autoridade do Cristo ressuscitado."},
+    {"code": "G1793", "original": "ἐντυγχάνω", "transliteration": "entynchanō", "meaning": "interceder", "note": "Cristo intercede no céu, como o Espírito intercede no coração (v. 27)."}
+   ], "structure": "Quatro fatos em sequência (morreu, ressuscitou, está à direita, intercede) respondem à pergunta sobre condenação."},
+   {"verse": 35, "translation": "Quem nos separará do amor de Cristo? Tribulação, angústia, perseguição, fome, nudez, perigo ou espada?", "keywords": [
+    {"code": "G5563", "original": "χωρίζω", "transliteration": "chōrizō", "meaning": "separar", "note": "Verbo que domina o fim do capítulo: a separação é a ameaça negada."},
+    {"code": "G0026", "original": "ἀγάπη", "transliteration": "agapē", "meaning": "amor", "note": "O amor de Cristo é o vínculo que nenhuma circunstância rompe."},
+    {"code": "G2347", "original": "θλῖψις", "transliteration": "thlipsis", "meaning": "tribulação, pressão", "note": "Primeiro item da lista de sofrimentos reais que Paulo conhecia de perto."},
+    {"code": "G3162", "original": "μάχαιρα", "transliteration": "machaira", "meaning": "espada", "note": "Último item da lista: a violência e a morte violenta também não separam."}
+   ], "structure": "Pergunta seguida de lista de sete sofrimentos; a resposta vem no v. 37."},
+   {"verse": 36, "translation": "Como está escrito: 'Por tua causa somos mortos o dia todo; fomos considerados como ovelhas para o matadouro.'", "keywords": [
+    {"code": "G1125", "original": "γράφω", "transliteration": "graphō", "meaning": "escrever", "note": "'Está escrito' introduz a citação do Salmo 44: o sofrimento do povo de Deus não é novidade."},
+    {"code": "G4263", "original": "πρόβατον", "transliteration": "probaton", "meaning": "ovelha", "note": "Imagem de vulnerabilidade: o povo de Deus exposto como rebanho sem defesa."},
+    {"code": "G4967", "original": "σφαγή", "transliteration": "sphagē", "meaning": "matadouro, abate", "note": "Fecha a citação com a realidade dura que o v. 37 vai enfrentar, não negar."}
+   ], "structure": "Citação do Antigo Testamento que reconhece o sofrimento antes da resposta triunfante."},
+   {"verse": 37, "translation": "Mas, em todas essas coisas, somos mais que vencedores, por meio daquele que nos amou.", "keywords": [
+    {"code": "G5245", "original": "ὑπερνικάω", "transliteration": "hypernikaō", "meaning": "vencer de forma superabundante, ser mais que vencedor", "note": "Palavra rara e enfática: não é vitória apertada, é vitória que sobra."},
+    {"code": "G0025", "original": "ἀγαπάω", "transliteration": "agapaō", "meaning": "amar", "note": "'Aquele que nos amou': a vitória vem do amor dele, não da nossa força."}
+   ], "structure": "'Mas' de virada: a resposta à lista de sofrimentos não é fuga, é vitória dentro deles."},
+   {"verse": 38, "translation": "Pois estou convencido de que nem morte nem vida, nem anjos nem principados, nem coisas presentes nem futuras, nem poderes,", "keywords": [
+    {"code": "G3982", "original": "πείθω", "transliteration": "peithō", "meaning": "persuadir; estar convencido", "note": "Certeza assentada, fruto de convicção profunda, não de euforia passageira."},
+    {"code": "G0746", "original": "ἀρχή", "transliteration": "archē", "meaning": "principado, autoridade", "note": "Poderes espirituais e autoridades: nenhum deles tem a palavra final."},
+    {"code": "G1411", "original": "δύναμις", "transliteration": "dynamis", "meaning": "poder, força", "note": "Fecha a primeira metade da lista: nenhuma força, seja qual for."}
+   ], "structure": "Início da grande lista final, em pares de opostos que cobrem tudo: morte/vida, presente/futuro."},
+   {"verse": 39, "translation": "nem altura nem profundidade, nem qualquer outra criatura poderá nos separar do amor de Deus, que está em Cristo Jesus, nosso Senhor.", "keywords": [
+    {"code": "G5313", "original": "ὕψωμα", "transliteration": "hypsōma", "meaning": "altura", "note": "O ponto mais alto imaginável; junto com 'profundidade', cobre todo o espaço."},
+    {"code": "G0899", "original": "βάθος", "transliteration": "bathos", "meaning": "profundidade", "note": "O ponto mais baixo: nem o abismo separa do amor de Deus."},
+    {"code": "G2937", "original": "κτίσις", "transliteration": "ktisis", "meaning": "criatura, criação", "note": "'Qualquer outra criatura' fecha todas as brechas da lista: nada criado pode separar."},
+    {"code": "G2962", "original": "κύριος", "transliteration": "kyrios", "meaning": "Senhor", "note": "O capítulo termina confessando Jesus como Senhor, onde o amor de Deus se encontra."}
+   ], "structure": "Conclusão da lista e do capítulo: a frase volta ao 'em Cristo Jesus' do v. 1, fechando o círculo."}
+  ]
+ },
+ "hermeneutica": {
+  "intro": "Romanos 8 deve ser lido como o desfecho do argumento dos capítulos 5–7: à pergunta sobre a lei, o pecado e a morte, Paulo responde com a vida no Espírito. O capítulo se move em três grandes ondas — a nova vida segundo o Espírito, a esperança em meio aos gemidos e o cântico de vitória — e mistura ensino, consolo pastoral e poesia. Ler bem este capítulo é acompanhar esse movimento sem isolar frases famosas do seu contexto.",
+  "sections": [
+   {"title": "A nova vida debaixo da graça, segundo o espírito de santidade e adoção", "range": "vv. 1–17", "from": 1, "to": 17,
+    "sounds": "Soa como anúncio e ensino ao mesmo tempo: começa com uma declaração solene de tribunal ('nenhuma condenação') e segue com contrastes bem marcados entre carne e Espírito. O tom esquenta aos poucos, do argumento para a intimidade do 'Aba, Pai'. É doutrina com calor pastoral, não um tratado frio.",
+    "happening": "Paulo mostra que quem está em Cristo foi libertado da condenação porque Deus condenou o pecado no Filho [[8:3]]. A partir daí, descreve dois modos de existir: segundo a carne, que leva à morte, e segundo o Espírito, que é vida e paz [[8:6]]. A seção termina elevando o leitor de réu absolvido a filho adotado e herdeiro [[8:15]] [[8:17]].",
+    "connections": "A seção responde ao grito de [[7:24]] e desenvolve a paz com Deus de [[5:1]]. A habitação do Espírito e a ressurreição do corpo dialogam com [[1co 15:42|1Co 15.42]] e com a promessa do Espírito em [[joa 14:16|Jo 14.16]]. O clamor 'Aba, Pai' é o mesmo com que Jesus orou no Getsêmani [[mar 14:36|Mc 14.36]].",
+    "context": "A linguagem de adoção era conhecida no mundo romano, onde um filho adotado recebia nome, posição e direitos de herança plenos. 'Carne' e 'Espírito', em Paulo, não são apenas corpo e alma: são duas esferas de existência, dois domínios que disputam a pessoa. Os primeiros leitores, em Roma, viviam sob um império que conhecia bem tribunais, escravidão e adoção — imagens que Paulo usa de propósito.",
+    "limits": "O texto não ensina desprezo pelo corpo: o corpo será ressuscitado [[8:11]] e redimido [[8:23]]. 'Carne' também não é sinônimo de tudo que é físico ou prazeroso; é a vida organizada contra Deus. E a certeza da filiação não elimina a luta: a mesma seção manda fazer morrer as práticas do corpo [[8:13]], ou seja, há responsabilidade humana real, ainda que pelo Espírito."},
+   {"title": "As primícias do Espírito: esperança, intercessão, eleição", "range": "vv. 18–30", "from": 18, "to": 30,
+    "sounds": "Soa como consolo em voz baixa que vai ganhando firmeza: gemidos, espera e oração sem palavras ocupam o centro. Há poesia na criação que sofre dores de parto e lógica apertada na cadeia final de verbos. O ritmo é de quem consola quem sofre, sem pressa de explicar tudo.",
+    "happening": "Paulo coloca o sofrimento presente na balança com a glória futura [[8:18]] e amplia o quadro: a criação inteira geme esperando libertação [[8:22]], e os crentes gemem com ela, tendo já as primícias do Espírito [[8:23]]. Quando faltam palavras para orar, o Espírito intercede [[8:26]]; e, por trás de tudo, Deus conduz os seus, do conhecimento prévio à glória [[8:29]] [[8:30]].",
+    "connections": "A frustração da criação remete à maldição sobre a terra em [[gen 3:17|Gn 3.17]] e à esperança de novos céus e nova terra em [[isa 65:17|Is 65.17]] e [[apo 21:1|Ap 21.1]]. As 'primícias' e o gemido pela redenção do corpo conversam com [[1co 15:20|1Co 15.20]]. A intercessão do Espírito se junta à de Cristo em [[8:34]] e à de [[heb 7:25|Hb 7.25]].",
+    "context": "No mundo antigo, 'primícias' era a primeira parte da colheita oferecida a Deus, garantia do restante. A imagem das dores de parto era comum para falar de uma era nova nascendo em meio à dor. Paulo escreve a uma comunidade que conhecia sofrimento concreto — pobreza, hostilidade e, anos depois, perseguição em Roma —, por isso a esperança dele não é fuga da realidade.",
+    "limits": "Esta é a seção de debates mais conhecidos do capítulo, e o texto pede leitura cuidadosa. Sobre 'todas as coisas cooperam para o bem' [[8:28]], o versículo não diz que tudo que acontece é bom, nem que Deus cause cada mal; diz que, para os que amam a Deus, as coisas cooperam para um bem definido no versículo seguinte: a conformidade com Cristo. Sobre presciência e predestinação [[8:29]] [[8:30]], tradições cristãs leem a cadeia de modos diferentes — uns acentuam a iniciativa soberana de Deus, outros o conhecimento prévio da fé — e o trecho, sozinho, não resolve todas as perguntas sobre liberdade humana; o que ele afirma com clareza é o destino dos que estão em Cristo e a firmeza do propósito de Deus. Também não se deve transformar os gemidos inexprimíveis [[8:26]] numa técnica de oração: o texto consola quem não sabe orar, em vez de prescrever um método."},
+   {"title": "Cântico de vitória: Deus é por nós", "range": "vv. 31–39", "from": 31, "to": 39,
+    "sounds": "Soa como hino e como tribunal ao mesmo tempo: perguntas rápidas, respostas curtas e listas que crescem até transbordar. É a linguagem da certeza cantada, feita para ser lida em voz alta. O capítulo, que começou com um veredito, termina com uma confissão.",
+    "happening": "Paulo faz uma série de perguntas — quem será contra nós, quem acusará, quem condenará, quem separará — e responde a todas com o que Deus já fez: entregou o Filho [[8:32]], justifica [[8:33]], e Cristo intercede [[8:34]]. Nem sofrimentos concretos nem poderes cósmicos conseguem separar do amor de Deus [[8:35]] [[8:39]].",
+    "connections": "A citação de [[8:36]] vem de [[sal 44:22|Sl 44.22]], oração de um povo que sofre sem entender, o que mostra que a vitória de Paulo não nega a dor. O 'Deus é por nós' ecoa [[sal 56:9|Sl 56.9]] e [[isa 50:8|Is 50.8]]. A entrega do Filho retoma [[5:8]] e aponta para o amor que nada separa, celebrado também em [[joa 10:28|Jo 10.28]].",
+    "context": "Listas de poderes — anjos, principados, altura, profundidade — faziam sentido num mundo que temia forças espirituais e o destino. Paulo nomeia esses medos um a um para declarar que nenhum deles tem poder de separação. A espada e a perseguição da lista não eram metáforas distantes para os cristãos de Roma.",
+    "limits": "A certeza do texto não é promessa de ausência de sofrimento: a lista de [[8:35]] pressupõe que tribulação e perseguição acontecem de verdade. Também não é licença para presunção individual isolada da fé em Cristo, pois o amor inseparável é o 'amor de Deus, que está em Cristo Jesus' [[8:39]]. E o cântico não encerra a carta: logo depois, Paulo chora por Israel [[9:1]], mostrando que a vitória convive com luto e intercessão."}
+  ]
+ },
+ "exegese": {
+  "central": [
+   "A interpretação central de Romanos 8 é que a vida cristã é, do começo ao fim, obra do Espírito de Deus em quem está em Cristo. O capítulo abre com o veredito — nenhuma condenação [[8:1]] — porque Deus, enviando o Filho, condenou o pecado na carne [[8:3]]; e segue mostrando que o mesmo Espírito que liberta também habita, conduz, testemunha a filiação e intercede. Não há dois cristianismos, um do perdão e outro do esforço: a libertação da condenação e a transformação diária têm a mesma fonte.",
+   "Ao mesmo tempo, o capítulo é honesto sobre o tempo presente: o corpo ainda é mortal [[8:10]], a criação geme [[8:22]], os crentes gemem [[8:23]] e nem sempre sabem orar [[8:26]]. A esperança cristã, para Paulo, não é negar a dor, mas saber que ela é dor de parto e que Deus conduz todas as coisas para o bem de conformar os seus à imagem do Filho [[8:28]] [[8:29]]. Por isso o capítulo pode terminar em cântico: se Deus é por nós e entregou o próprio Filho, nada — nem sofrimento, nem poderes, nem a morte — pode separar do amor de Deus em Cristo [[8:31]] [[8:39]]."
+  ],
+  "application": [
+   "Descanse no veredito: quem está em Cristo não vive sob condenação [[8:1]]; a culpa que acusa não tem a última palavra, porque Deus justifica [[8:33]].",
+   "Examine a direção da mente: pensar nas coisas da carne ou nas do Espírito [[8:5]] molda o caminho; alimente a mentalidade do Espírito, que é vida e paz [[8:6]].",
+   "Lute pelo Espírito, não só pela força de vontade: fazer morrer as práticas do corpo é tarefa diária, mas feita com a ajuda de quem habita em você [[8:13]] [[8:9]].",
+   "Ore como filho, não como escravo: aproxime-se de Deus com o 'Aba, Pai' da adoção [[8:15]], sem o medo de quem espera castigo.",
+   "Quando não souber orar, não desista de orar: o Espírito ajuda a fraqueza e intercede com gemidos inexprimíveis [[8:26]].",
+   "Enfrente o sofrimento com esperança e certeza: a dor presente não se compara à glória futura [[8:18]], e nada pode separar você do amor de Deus em Cristo [[8:39]]."
+  ]
+ },
+ "glossario": {
+  "intro": "Os termos abaixo são as palavras que sustentam o argumento de Romanos 8. As contagens e os versículos de cada termo são calculados pela tela a partir dos dados do capítulo; aqui fica a explicação do sentido de cada palavra no contexto de Paulo.",
+  "terms": [
+   {"code": "G2631", "original": "κατάκριμα", "transliteration": "katakrima", "meaning": "condenação", "explanation": "Sentença condenatória de um tribunal. Paulo abre o capítulo negando-a para quem está em Cristo, porque Deus condenou o pecado no Filho, em vez de condenar o pecador unido a ele."},
+   {"code": "G4151", "original": "πνεῦμα", "transliteration": "pneuma", "meaning": "Espírito, sopro", "explanation": "A palavra mais importante do capítulo. O Espírito liberta, habita, conduz, testemunha a filiação, ajuda na fraqueza e intercede. É chamado Espírito de Deus e Espírito de Cristo, mostrando sua ligação com o Pai e com o Filho."},
+   {"code": "G4561", "original": "σάρξ", "transliteration": "sarx", "meaning": "carne", "explanation": "Em Paulo, não é simplesmente o corpo físico: é a condição humana caída, organizada contra Deus. Viver 'segundo a carne' é viver sob esse domínio; o corpo, em si, será redimido e ressuscitado."},
+   {"code": "G5427", "original": "φρόνημα", "transliteration": "phronēma", "meaning": "mentalidade, modo de pensar", "explanation": "O conjunto de pensamentos, desejos e inclinações que governa a pessoa. A mentalidade da carne é inimizade contra Deus; a do Espírito é vida e paz — e Deus conhece a mentalidade do Espírito que intercede."},
+   {"code": "G5206", "original": "υἱοθεσία", "transliteration": "huiothesia", "meaning": "adoção", "explanation": "Termo jurídico do mundo romano: receber a posição legal de filho, com direitos de herdeiro. Já recebida, ela ainda aguarda plenitude na redenção do corpo — o 'já e ainda não' da salvação."},
+   {"code": "G2937", "original": "κτίσις", "transliteration": "ktisis", "meaning": "criação, criatura", "explanation": "O mundo criado inteiro, que aguarda a revelação dos filhos de Deus, geme em dores de parto e será libertado da corrupção. No fim do capítulo, 'nenhuma criatura' pode separar do amor de Deus."},
+   {"code": "G4726", "original": "στεναγμός", "transliteration": "stenagmos", "meaning": "gemido", "explanation": "O capítulo tem três gemidos: o da criação, o dos crentes e o do Espírito. Este termo nomeia o gemido do Espírito, inexprimível em palavras, com que ele intercede por quem não sabe orar."},
+   {"code": "G4267", "original": "προγινώσκω", "transliteration": "proginōskō", "meaning": "conhecer de antemão", "explanation": "Primeiro elo da cadeia dos vv. 29–30. Seu sentido exato é debatido entre tradições cristãs; no texto, ele fundamenta a certeza de que Deus conduz os seus até a glória, sem quebras na cadeia."},
+   {"code": "G4309", "original": "προορίζω", "transliteration": "proorizō", "meaning": "predestinar, determinar de antemão", "explanation": "O destino determinado de antemão é declarado no próprio versículo: ser conformado à imagem do Filho. A palavra aponta para o propósito de Deus e para o alvo cristológico, não para um destino sem rosto."},
+   {"code": "G1391", "original": "δόξα", "transliteration": "doxa", "meaning": "glória", "explanation": "A glória futura que será revelada nos filhos de Deus e na criação libertada. Paulo a coloca na balança contra os sofrimentos presentes e a apresenta como último elo da cadeia: os justificados também são glorificados."},
+   {"code": "G0026", "original": "ἀγάπη", "transliteration": "agapē", "meaning": "amor", "explanation": "O amor de Cristo e o amor de Deus em Cristo fecham o capítulo. Nenhum sofrimento e nenhum poder podem separar desse amor, que é o vínculo final e inquebrável do crente com Deus."}
+  ]
+ }
+}
