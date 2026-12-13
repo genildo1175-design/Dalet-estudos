@@ -72,12 +72,12 @@ export function ReaderChapterCards({
   };
 
   const cardClass =
-    'flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-3 text-sm font-semibold text-[var(--dalet-olive-950)] transition-colors hover:border-[var(--dalet-gold-500)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]';
+    'flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-2.5 py-1 text-[13px] font-semibold leading-tight text-[var(--dalet-olive-950)] transition-colors hover:border-[var(--dalet-gold-500)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] sm:text-sm lg:min-h-[40px]';
 
   return (
     <section
       aria-label="Estudo do capítulo"
-      className="grid w-full grid-cols-[64px_minmax(0,1fr)] items-stretch gap-2 sm:grid-cols-[104px_minmax(0,1fr)]"
+      className="grid w-full grid-cols-[56px_minmax(0,1fr)] items-stretch gap-1.5 sm:grid-cols-[88px_minmax(0,1fr)]"
     >
       {/* Mini-mapa Atlas */}
       <button
@@ -94,7 +94,7 @@ export function ReaderChapterCards({
           className="absolute inset-0 h-full w-full object-cover"
         />
         <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-        <span className="relative flex h-full flex-col justify-end p-2 text-white">
+        <span className="relative flex h-full flex-col justify-end p-1.5 text-white">
           <span className="text-[11px] font-semibold leading-tight">
             {focus.label}
           </span>
@@ -104,7 +104,7 @@ export function ReaderChapterCards({
         </span>
       </button>
 
-      <div className="grid grid-rows-2 gap-2">
+      <div className="grid grid-rows-2 gap-1.5">
         {/* Resumo do livro */}
         <button
           type="button"
@@ -116,10 +116,10 @@ export function ReaderChapterCards({
             size={15}
             className="shrink-0 text-[var(--dalet-gold-700)]"
           />
-          Resumo do livro
+          <span className="truncate">Resumo do livro</span>
         </button>
 
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-1.5">
           {/* Chave Exegética do capítulo */}
           <button
             type="button"
@@ -155,60 +155,3 @@ export function ReaderChapterCards({
   );
 }
 
-export interface ReaderListenCardProps {
-  currentBook: BiblicalBook;
-  currentChapter: number;
-  playing: boolean;
-  disabled: boolean;
-  onToggleListen: () => void;
-}
-
-/**
- * Cartão "Ouça este capítulo" (celular, no espírito do print de
- * Genildo): áudio real com a voz do aparelho, título honesto — não
- * é podcast nem gravação. Fica fora do bloco fixo para não engordar
- * a parte parada no topo.
- */
-export function ReaderListenCard({
-  currentBook,
-  currentChapter,
-  playing,
-  disabled,
-  onToggleListen,
-}: ReaderListenCardProps) {
-  return (
-    <button
-      type="button"
-      onClick={onToggleListen}
-      disabled={disabled}
-      aria-pressed={playing}
-      aria-label={
-        playing
-          ? `Pausar áudio de ${currentBook.name} ${currentChapter}`
-          : `Ouvir ${currentBook.name} ${currentChapter} com a voz do aparelho`
-      }
-      className="flex w-full items-center gap-3 rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-3 py-2.5 text-left transition-colors hover:border-[var(--dalet-gold-500)] disabled:opacity-45 disabled:pointer-events-none cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] lg:hidden"
-    >
-      <span
-        aria-hidden="true"
-        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--dalet-olive-900)] font-dalet-display text-lg font-semibold text-[var(--dalet-ivory)]"
-      >
-        {currentBook.name.charAt(0)}
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block truncate text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--dalet-wine)]">
-          Ouça este capítulo · voz do aparelho
-        </span>
-        <span className="block truncate text-[15px] font-semibold leading-snug text-[var(--dalet-olive-950)]">
-          {currentBook.name} {currentChapter}
-        </span>
-      </span>
-      <span
-        aria-hidden="true"
-        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--dalet-wine)] text-white shadow-md"
-      >
-        <DaletIcon name={playing ? 'pause' : 'play'} size={19} />
-      </span>
-    </button>
-  );
-}
