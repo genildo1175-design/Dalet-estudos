@@ -46,6 +46,7 @@ import type { SectionHeading } from '../../services/sectionHeadingsService';
 import { DaletBottomSheet } from '../../ui/DaletBottomSheet';
 import { DaletIcon } from '../../ui';
 import type { ReaderStudyToolRequest } from './readerShared';
+import { ReaderBookSummary } from './ReaderBookSummary';
 
 export interface ReaderStudyPanelProps {
   request: ReaderStudyToolRequest | null;
@@ -59,6 +60,7 @@ export interface ReaderStudyPanelProps {
   onSelectChapter: (chapter: number) => void;
   onOpenWord: (code: string, verse: ReaderVerse) => void;
   onJumpToReference: (bookId: string, chapter: number, verse: number) => void;
+  onOpenAtlas?: () => void;
 }
 
 type PanelProps = Omit<ReaderStudyPanelProps, 'request'> & {
@@ -247,7 +249,17 @@ function ReaderStudyPanelContent(
   const { request } = props;
   switch (request.id) {
     case 'resumo-livro':
-      return <BookSummary {...props} />;
+      return (
+        <ReaderBookSummary
+          currentBook={props.currentBook}
+          currentChapter={props.currentChapter}
+          contextVerse={props.contextVerse}
+          onSelectChapter={props.onSelectChapter}
+          onOpenWord={props.onOpenWord}
+          onJumpToReference={props.onJumpToReference}
+          onOpenAtlas={props.onOpenAtlas}
+        />
+      );
     case 'palavra':
       return <WordPicker {...props} />;
     case 'chave-exegetica':
@@ -402,149 +414,6 @@ function TimelineList() {
         </li>
       ))}
     </ol>
-  );
-}
-
-function BookSummary(props: PanelProps) {
-  const { currentBook, currentChapter, chapterHeadings } = props;
-  const [tab, setTab] = useState<'essencial' | 'aprofundado' | 'estudo'>(
-    'essencial',
-  );
-  const intro = BOOK_INTRODUCTIONS[currentBook.id];
-  const discovery = useDiscovery(props);
-  const bookCommentaries = useMemo(
-    () =>
-      Array.from({ length: currentBook.chapters }, (_, i) =>
-        classicCommentariesForChapter(currentBook.id, i + 1),
-      ).flat(),
-    [currentBook],
-  );
-  const bookClassicContent = [...CLASSIC_SERMON_OUTLINES, ...CLASSIC_STUDIES]
-    .filter((item) => item.bookId === currentBook.id);
-
-  if (!intro) {
-    return (
-      <HonestEmpty>
-        A ficha introdutória de {currentBook.name} ainda está em preparação.
-      </HonestEmpty>
-    );
-  }
-
-  return (
-    <div className="space-y-5 text-[15px] leading-relaxed">
-      <Tabs
-        ariaLabel="Profundidade do resumo"
-        active={tab}
-        onChange={setTab}
-        tabs={[
-          { id: 'essencial', label: 'Essencial' },
-          { id: 'aprofundado', label: 'Aprofundado' },
-          { id: 'estudo', label: 'Estudo' },
-        ]}
-      />
-      {tab === 'essencial' && (
-        <div className="space-y-4">
-          <p className="font-dalet-display text-xl leading-snug text-[var(--dalet-olive-950)]">
-            {intro.theme}
-          </p>
-          <dl className="space-y-3">
-            <div>
-              <dt className="font-semibold">Quem escreveu</dt>
-              <dd className="text-[var(--dalet-ink-muted)]">{intro.author}</dd>
-            </div>
-            <div>
-              <dt className="font-semibold">Em que época</dt>
-              <dd className="text-[var(--dalet-ink-muted)]">{intro.era}</dd>
-            </div>
-          </dl>
-          <p className="text-xs text-[var(--dalet-ink-subtle)]">
-            Autoria e datas são as tradicionalmente atribuídas, com
-            aproximações onde a pesquisa não tem certeza.
-          </p>
-        </div>
-      )}
-      {tab === 'aprofundado' && (
-        <div className="space-y-5">
-          <p className="text-[var(--dalet-ink-muted)]">{intro.context}</p>
-          <p className="text-sm text-[var(--dalet-ink-muted)]">
-            {currentBook.testament === 'AT'
-              ? 'Antigo Testamento'
-              : 'Novo Testamento'}{' '}
-            · {currentBook.category} · {currentBook.chapters} capítulos.
-          </p>
-          <section className="space-y-2">
-            <SectionTitle>
-              Seções de {currentBook.name} {currentChapter}
-            </SectionTitle>
-            {chapterHeadings.size > 0 ? (
-              <ul className="space-y-1.5">
-                {[...chapterHeadings.entries()].map(([verse, title]) => (
-                  <li key={verse} className="text-[var(--dalet-ink-muted)]">
-                    <span className="font-semibold text-[var(--dalet-wine)]">
-                      v. {verse}
-                    </span>{' '}
-                    {title}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-[var(--dalet-ink-muted)]">
-                Este capítulo não tem subtítulo de seção na Almeida de 1911.
-              </p>
-            )}
-            <p className="text-xs text-[var(--dalet-ink-subtle)]">
-              Subtítulos da Almeida de 1911 (domínio público), ortografia
-              atualizada.
-            </p>
-          </section>
-          <section className="space-y-2">
-            <SectionTitle>Palavras-chave do capítulo no original</SectionTitle>
-            <KeywordList discovery={discovery} props={props} />
-          </section>
-        </div>
-      )}
-      {tab === 'estudo' && (
-        <div className="space-y-5">
-          <section className="space-y-2">
-            <SectionTitle>Capítulos de {currentBook.name}</SectionTitle>
-            <ChapterGrid props={props} />
-            <p className="text-xs text-[var(--dalet-ink-subtle)]">
-              Toque num capítulo para abrir no Leitor. Ainda não há resumo
-              escrito capítulo a capítulo para a Bíblia inteira.
-            </p>
-          </section>
-          <section className="space-y-2">
-            <SectionTitle>Marcos da linha do tempo</SectionTitle>
-            <TimelineList />
-          </section>
-          <section className="space-y-2">
-            <SectionTitle>Material clássico já neste livro</SectionTitle>
-            {bookCommentaries.length === 0 &&
-            bookClassicContent.length === 0 ? (
-              <HonestEmpty>
-                Ainda não há comentário, esboço ou estudo clássico traduzido
-                para {currentBook.name}. O acervo cresce em lotes, sem
-                inventar conteúdo.
-              </HonestEmpty>
-            ) : (
-              <ul className="space-y-1.5 text-[var(--dalet-ink-muted)]">
-                {bookCommentaries.map(({ author, sections }) => (
-                  <li key={author.id}>
-                    {author.name} — {sections.length} seção(ões) neste livro
-                  </li>
-                ))}
-                {bookClassicContent.map((item) => (
-                  <li key={item.id}>
-                    {item.kind === 'esboco' ? 'Esboço' : 'Estudo'}: {item.titlePt}{' '}
-                    ({item.reference}) — {item.author}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-        </div>
-      )}
-    </div>
   );
 }
 

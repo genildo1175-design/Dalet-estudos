@@ -1,0 +1,526 @@
+{
+ "aprofundado": {
+  "blocks": [
+   {
+    "id": "paulo-corinto-roma",
+    "kicker": "Contexto",
+    "title": "Paulo, Corinto e Roma",
+    "type": "heading"
+   },
+   {
+    "text": "Paulo escreve cerca de 57 d.C., no fim de sua terceira viagem missionária, provavelmente de Corinto, onde passava o inverno antes de levar a Jerusalém uma oferta recolhida entre as igrejas gentílicas [[15:25]]. Roma era a capital do império, e a igreja de lá não foi fundada por Paulo: ele ainda não a havia visitado [[1:13]], embora conhecesse muitas pessoas dela, como mostra a longa lista de saudações do capítulo 16.",
+    "type": "paragraph"
+   },
+   {
+    "text": "A carta provavelmente viajou nas mãos de Febe, serva da igreja de Cencreia, recomendada logo no início do capítulo final [[16:1]]. Tércio, o escriba que escreveu as palavras ditadas por Paulo, também deixa sua própria saudação [[16:22]]. Paulo pretendia passar por Roma e seguir para a Espanha [[15:24]]; apresentar antes o evangelho que pregava era, portanto, também uma forma de preparar essa parceria missionária.",
+    "type": "paragraph"
+   },
+   {
+    "caption": "De Corinto, onde a carta foi escrita, Paulo olhava para Roma e, além dela, para a Espanha.",
+    "label": "Viagens de Paulo",
+    "lat": 38.5,
+    "lon": 20,
+    "mapId": "paulo",
+    "type": "map",
+    "zoom": 5
+   },
+   {
+    "id": "judeus-e-gentios",
+    "kicker": "A igreja",
+    "title": "Judeus e gentios na mesma comunidade",
+    "type": "heading"
+   },
+   {
+    "text": "A comunidade romana reunia cristãos de origem judaica e gentílica. Anos antes, segundo o relato de Atos, judeus haviam sido expulsos de Roma por ordem do imperador Cláudio e depois retornaram; esse vai e vem ajuda a explicar tensões sobre comida, dias especiais e costumes, tratadas nos capítulos 14 e 15. Por isso Paulo insiste tanto que não há distinção: todos pecaram [[3:23]], todos são justificados do mesmo modo e todos devem acolher uns aos outros como Cristo os acolheu [[15:7]].",
+    "type": "paragraph"
+   },
+   {
+    "id": "grandes-blocos",
+    "kicker": "O argumento",
+    "title": "A carta em grandes blocos",
+    "type": "heading"
+   },
+   {
+    "items": [
+     {
+      "text": "Gentios idólatras e judeus que confiam na Lei estão igualmente sob o pecado; ninguém se justifica pelas obras.",
+      "title": "O problema (caps. 1–3)"
+     },
+     {
+      "text": "A justiça de Deus se revela em Cristo e é recebida pela fé, como já aconteceu com Abraão [[4:3]].",
+      "title": "A resposta de Deus (caps. 3–5)"
+     },
+     {
+      "text": "Mortos para o pecado e livres da condenação, os crentes vivem guiados pelo Espírito e sustentados pela esperança.",
+      "title": "A vida nova (caps. 6–8)"
+     },
+     {
+      "text": "A incredulidade de muitos judeus não anula as promessas; Deus conduz judeus e gentios à misericórdia.",
+      "title": "E Israel? (caps. 9–11)"
+     },
+     {
+      "text": "A graça se traduz em consagração, amor, cidadania responsável, acolhimento dos fracos e comunhão.",
+      "title": "A prática (caps. 12–16)"
+     }
+    ],
+    "type": "list"
+   },
+   {
+    "id": "temas-centrais",
+    "kicker": "Temas",
+    "title": "Justificação, Espírito e Israel",
+    "type": "heading"
+   },
+   {
+    "text": "Três fios costuram a carta. O primeiro é a justificação: Deus declara justo quem crê em Cristo, não por mérito, mas por graça [[3:24]]. O segundo é o Espírito Santo, que habita no crente, confirma sua adoção como filho e intercede em sua fraqueza [[8:26]]. O terceiro é o destino de Israel, que Paulo trata com dor e esperança: a história não termina em rejeição, mas em misericórdia para todos [[11:32]].",
+    "type": "paragraph"
+   },
+   {
+    "text": "Quem lê Romanos com calma percebe um movimento constante: da condenação à graça, da graça à transformação, da transformação ao amor concreto. A doutrina nunca fica só na cabeça; ela termina em mesa compartilhada, em acolhimento do irmão fraco e em saudações pelo nome.",
+    "type": "paragraph"
+   }
+  ],
+  "intro": "Para entender Romanos, vale conhecer o momento de Paulo, a igreja que recebe a carta e o caminho do argumento. Não é um tratado frio: é uma carta pastoral a uma comunidade dividida entre judeus e gentios, escrita por um apóstolo que sonha ir ainda mais longe."
+ },
+ "bookId": "rom",
+ "essencial": {
+  "intro": "Paulo escreve, cerca de 57 d.C. e provavelmente de Corinto, a uma igreja em Roma que ainda não visitou. A carta apresenta o evangelho de forma ordenada: primeiro mostra a necessidade humana, depois a justiça de Deus em Cristo e, por fim, a vida que nasce dessa graça.",
+  "parts": [
+   {
+    "range": "caps. 1–3",
+    "sections": [
+     {
+      "chapter": 1,
+      "summary": "Paulo se apresenta como servo de Jesus Cristo e apóstolo separado para o evangelho prometido nas Escrituras. Ele saúda os cristãos de Roma como amados de Deus e chamados para serem santos.",
+      "verse": 1
+     },
+     {
+      "chapter": 1,
+      "summary": "Paulo agradece porque a fé dos romanos é conhecida em muitos lugares e diz orar sempre por eles. Ele deseja visitá-los para fortalecê-los e também ser encorajado pela fé que compartilham.",
+      "verse": 8
+     },
+     {
+      "chapter": 1,
+      "summary": "Aqui está o tema da carta: Paulo não se envergonha do evangelho, pois ele é o poder de Deus para salvar todo o que crê. No evangelho se revela a justiça de Deus, recebida pela fé do começo ao fim [[1:17]].",
+      "verse": 16
+     },
+     {
+      "chapter": 1,
+      "summary": "A ira de Deus se revela contra a impiedade de quem troca a verdade por mentira e adora a criatura em lugar do Criador. Ao rejeitarem o conhecimento de Deus, as pessoas se entregam a desejos e práticas que desonram a vida humana.",
+      "verse": 18
+     },
+     {
+      "chapter": 2,
+      "summary": "Quem julga os outros também é indesculpável, pois pratica coisas semelhantes e despreza a paciência de Deus. O juízo divino é imparcial: cada um receberá segundo as suas obras, sem favoritismo.",
+      "verse": 1
+     },
+     {
+      "chapter": 2,
+      "summary": "Ter a Lei e ensinar os outros não basta se a própria vida contradiz o ensino. A verdadeira circuncisão é a do coração, obra do Espírito, e não apenas um sinal exterior.",
+      "verse": 17
+     },
+     {
+      "chapter": 3,
+      "summary": "Os judeus receberam um privilégio real: a eles foram confiadas as palavras de Deus. A infidelidade humana, porém, não anula a fidelidade divina nem torna Deus injusto ao julgar.",
+      "verse": 1
+     },
+     {
+      "chapter": 3,
+      "summary": "Judeus e gentios estão todos debaixo do pecado, como mostram as Escrituras reunidas por Paulo. A Lei cala toda boca e mostra que ninguém será justificado diante de Deus por suas obras [[3:20]].",
+      "verse": 9
+     }
+    ],
+    "title": "Abertura e a condenação de todos"
+   },
+   {
+    "range": "caps. 3–5",
+    "sections": [
+     {
+      "chapter": 3,
+      "summary": "Agora, porém, Deus manifestou uma justiça independente da Lei, testemunhada pela Lei e pelos Profetas. Todos pecaram, mas são justificados gratuitamente pela graça, mediante a redenção em Cristo Jesus, recebida pela fé [[3:24]].",
+      "verse": 21
+     },
+     {
+      "chapter": 4,
+      "summary": "Abraão creu em Deus, e isso lhe foi creditado como justiça, antes da circuncisão e séculos antes da Lei [[gen 15:6|Gn 15:6]]. Por isso ele é pai de todos os que creem, judeus e gentios, e a promessa repousa sobre a graça.",
+      "verse": 1
+     },
+     {
+      "chapter": 5,
+      "summary": "Justificados pela fé, temos paz com Deus e acesso à graça na qual permanecemos firmes. Mesmo nas tribulações há esperança, porque o amor de Deus foi derramado em nossos corações pelo Espírito Santo [[5:5]].",
+      "verse": 1
+     },
+     {
+      "chapter": 5,
+      "summary": "Por um só homem, Adão, o pecado e a morte entraram no mundo e alcançaram todos. Mas o dom da graça em Cristo é muito maior: onde o pecado abundou, a graça superabundou, trazendo justificação e vida [[5:20]].",
+      "verse": 12
+     }
+    ],
+    "title": "Justificação pela fé"
+   },
+   {
+    "range": "caps. 6–8",
+    "sections": [
+     {
+      "chapter": 6,
+      "summary": "A graça não é licença para continuar pecando: quem foi batizado em Cristo morreu para o pecado e ressuscitou para uma vida nova. O pecado não deve mais reinar, pois o crente não está debaixo da Lei, mas debaixo da graça [[6:14]].",
+      "verse": 1
+     },
+     {
+      "chapter": 7,
+      "summary": "Como a morte encerra um vínculo, o crente morreu para a Lei por meio de Cristo e agora serve em novidade de Espírito. A Lei é santa e boa, mas expõe o pecado e revela o conflito interior de quem quer fazer o bem e não consegue sozinho.",
+      "verse": 1
+     },
+     {
+      "chapter": 8,
+      "summary": "Não há condenação para os que estão em Cristo Jesus, pois a lei do Espírito de vida os libertou. Quem é guiado pelo Espírito é filho de Deus e pode chamá-lo de Pai com confiança [[8:15]].",
+      "verse": 1
+     },
+     {
+      "chapter": 8,
+      "summary": "Os sofrimentos presentes não se comparam com a glória futura, e toda a criação geme aguardando a redenção. O Espírito intercede pelos santos, e Deus faz todas as coisas cooperarem para o bem dos que o amam [[8:28]].",
+      "verse": 18
+     },
+     {
+      "chapter": 8,
+      "summary": "Se Deus é por nós, quem será contra nós? Nada — nem tribulação, nem morte, nem qualquer poder — pode separar os crentes do amor de Deus que está em Cristo Jesus [[8:39]].",
+      "verse": 31
+     }
+    ],
+    "title": "Nova vida no Espírito"
+   },
+   {
+    "range": "caps. 9–11",
+    "sections": [
+     {
+      "chapter": 9,
+      "summary": "Paulo expressa profunda tristeza por Israel, seu povo segundo a carne, a quem pertencem a adoção, as alianças e as promessas. Ele chegaria a desejar ser separado de Cristo se isso pudesse beneficiar seus irmãos.",
+      "verse": 1
+     },
+     {
+      "chapter": 9,
+      "summary": "A palavra de Deus não falhou: nem todos os descendentes de Israel são Israel, pois os filhos da promessa são contados como descendência. Deus age com liberdade e misericórdia, e Paulo responde às objeções lembrando que o Criador não deve explicações à criatura.",
+      "verse": 6
+     },
+     {
+      "chapter": 10,
+      "summary": "Israel tem zelo por Deus, mas sem entendimento, buscando estabelecer a própria justiça em vez de se submeter à justiça divina. Cristo é o fim da Lei para a justiça de todo o que crê, e a fé vem pelo ouvir a palavra [[10:17]].",
+      "verse": 1
+     },
+     {
+      "chapter": 11,
+      "summary": "Deus não rejeitou o seu povo: há um remanescente escolhido pela graça, e a queda de Israel abriu caminho para a salvação dos gentios. Como ramos enxertados na oliveira, os gentios não devem se orgulhar, pois Deus pode enxertar novamente os ramos naturais.",
+      "verse": 1
+     },
+     {
+      "chapter": 11,
+      "summary": "Diante da profundidade da riqueza, da sabedoria e do conhecimento de Deus, Paulo encerra o argumento em adoração. Dele, por ele e para ele são todas as coisas.",
+      "verse": 33
+     }
+    ],
+    "title": "Israel e a misericórdia de Deus"
+   },
+   {
+    "range": "caps. 12–16",
+    "sections": [
+     {
+      "chapter": 12,
+      "summary": "Em vista das misericórdias de Deus, os crentes devem apresentar o corpo como sacrifício vivo e renovar a mente. Cada um deve usar seus dons com humildade, como membros de um só corpo em Cristo.",
+      "verse": 1
+     },
+     {
+      "chapter": 12,
+      "summary": "O amor deve ser sincero: odiar o mal, apegar-se ao bem, honrar os outros e perseverar na oração. Em vez de vingança, o cristão abençoa quem o persegue e vence o mal com o bem [[12:21]].",
+      "verse": 9
+     },
+     {
+      "chapter": 13,
+      "summary": "Toda pessoa deve se sujeitar às autoridades, pois não há autoridade que não venha de Deus. Por isso o crente paga impostos e honra a quem deve honra, vivendo como cidadão responsável.",
+      "verse": 1
+     },
+     {
+      "chapter": 13,
+      "summary": "A única dívida permanente é a do amor, pois quem ama o próximo cumpre a Lei. É hora de despertar do sono, deixar as obras das trevas e revestir-se do Senhor Jesus Cristo.",
+      "verse": 8
+     },
+     {
+      "chapter": 14,
+      "summary": "Quem é fraco na fé deve ser acolhido sem discussões sobre opiniões, como comer ou não certos alimentos. Cada um prestará contas de si mesmo a Deus, e ninguém deve desprezar ou julgar o irmão.",
+      "verse": 1
+     },
+     {
+      "chapter": 14,
+      "summary": "A liberdade cristã não deve se tornar tropeço para o irmão, pois o reino de Deus é justiça, paz e alegria no Espírito Santo. Melhor abrir mão de um direito do que destruir aquele por quem Cristo morreu.",
+      "verse": 13
+     },
+     {
+      "chapter": 15,
+      "summary": "Os fortes devem suportar as fraquezas dos fracos, seguindo o exemplo de Cristo, que não agradou a si mesmo. Judeus e gentios são chamados a glorificar a Deus com uma só voz.",
+      "verse": 1
+     },
+     {
+      "chapter": 15,
+      "summary": "Paulo explica seu ministério entre os gentios e seus planos: levar a oferta a Jerusalém e depois passar por Roma a caminho da Espanha. Ele pede as orações dos romanos por essa viagem.",
+      "verse": 14
+     },
+     {
+      "chapter": 16,
+      "summary": "Paulo recomenda Febe, saúda muitos irmãos e irmãs pelo nome e adverte contra quem causa divisões. A carta termina com uma doxologia ao Deus que pode fortalecer os crentes segundo o evangelho.",
+      "verse": 1
+     }
+    ],
+    "title": "A vida transformada e as saudações"
+   }
+  ]
+ },
+ "estudo": {
+  "blocks": [
+   {
+    "id": "autoria-data-destinatarios",
+    "kicker": "Introdução",
+    "title": "Autoria, data e destinatários",
+    "type": "heading"
+   },
+   {
+    "text": "A autoria paulina de Romanos é amplamente aceita pelos estudiosos. A carta foi escrita cerca de 57 d.C., provavelmente de Corinto, durante a estadia mencionada em [[15:25]], quando Paulo se preparava para levar a oferta a Jerusalém. Os destinatários são os cristãos de Roma [[1:7]], comunidade que Paulo não fundou nem visitou, mas à qual pretendia ir antes de seguir para a Espanha [[15:24]]. O capítulo 16, com saudações a muitas pessoas conhecidas de Paulo, é considerado pela maioria parte original da carta, embora sua destinação tenha sido debatida no passado.",
+    "type": "paragraph"
+   },
+   {
+    "id": "estrutura-retorica",
+    "kicker": "Estrutura",
+    "title": "Estrutura retórica do argumento",
+    "type": "heading"
+   },
+   {
+    "text": "Paulo escreve como quem debate com um interlocutor imaginário, técnica conhecida como diatribe: levanta objeções — “Que diremos, pois?” [[6:1]], “É Deus injusto?” [[9:14]] — e as responde uma a uma. A tese está em [[1:16]] e [[1:17]]; o diagnóstico ocupa os capítulos 1 a 3; a solução, de [[3:21]] ao capítulo 5; as consequências para a vida, os capítulos 6 a 8; a questão de Israel, os capítulos 9 a 11; e a aplicação prática começa com um “portanto” em [[12:1]], ligando ética e misericórdia. As citações do Antigo Testamento são frequentes e sustentam cada etapa, como em [[3:10]] e [[4:3]].",
+    "type": "paragraph"
+   },
+   {
+    "id": "teologia",
+    "kicker": "Teologia",
+    "title": "Os grandes temas teológicos",
+    "type": "heading"
+   },
+   {
+    "items": [
+     {
+      "text": "Não é apenas o atributo pelo qual Deus julga, mas também o dom pelo qual ele justifica quem crê [[3:26]].",
+      "title": "Justiça de Deus"
+     },
+     {
+      "text": "A salvação é dom gratuito, recebido pela fé e não conquistado por obras da Lei [[4:16]].",
+      "title": "Fé e graça"
+     },
+     {
+      "text": "Morrer e ressuscitar com Cristo fundamenta a nova vida e a vitória sobre o pecado [[6:8]].",
+      "title": "União com Cristo"
+     },
+     {
+      "text": "O Espírito habita no crente, testemunha que ele é filho de Deus e garante a glória futura [[8:23]].",
+      "title": "Espírito e adoção"
+     },
+     {
+      "text": "Deus conduz a história de Israel e dos gentios de modo que todos dependam da misericórdia [[11:32]].",
+      "title": "Eleição e misericórdia"
+     },
+     {
+      "text": "Quem foi alcançado pela graça ama o próximo, acolhe o fraco e vence o mal com o bem [[12:21]].",
+      "title": "Ética do amor"
+     }
+    ],
+    "type": "list"
+   },
+   {
+    "id": "palavras-chave",
+    "kicker": "Original",
+    "title": "Palavras-chave no grego",
+    "type": "heading"
+   },
+   {
+    "items": [
+     {
+      "code": "G2098",
+      "meaning": "evangelho, boa notícia",
+      "note": "É o assunto declarado da carta logo na abertura e na tese de [[1:16]].",
+      "original": "εὐαγγέλιον",
+      "transliteration": "euangélion"
+     },
+     {
+      "code": "G1343",
+      "meaning": "justiça",
+      "note": "A justiça de Deus revelada no evangelho é o eixo de todo o argumento [[1:17]].",
+      "original": "δικαιοσύνη",
+      "transliteration": "dikaiosýnē"
+     },
+     {
+      "code": "G1344",
+      "meaning": "justificar, declarar justo",
+      "note": "Descreve o ato de Deus ao aceitar gratuitamente quem crê em Cristo [[3:24]].",
+      "original": "δικαιόω",
+      "transliteration": "dikaiόō"
+     },
+     {
+      "code": "G4102",
+      "meaning": "fé, confiança",
+      "note": "É o meio pelo qual a justiça de Deus é recebida, do começo ao fim [[1:17]].",
+      "original": "πίστις",
+      "transliteration": "pístis"
+     },
+     {
+      "code": "G5485",
+      "meaning": "graça, favor imerecido",
+      "note": "Onde o pecado abundou, a graça superabundou [[5:20]].",
+      "original": "χάρις",
+      "transliteration": "cháris"
+     },
+     {
+      "code": "G3551",
+      "meaning": "lei",
+      "note": "A Lei de Moisés expõe o pecado, mas não pode justificar nem dar vida [[3:20]].",
+      "original": "νόμος",
+      "transliteration": "nómos"
+     },
+     {
+      "code": "G4561",
+      "meaning": "carne",
+      "note": "Em Romanos, frequentemente designa a natureza humana entregue ao pecado, em contraste com o Espírito [[8:8]].",
+      "original": "σάρξ",
+      "transliteration": "sárx"
+     },
+     {
+      "code": "G4151",
+      "meaning": "Espírito, espírito",
+      "note": "O Espírito Santo habita no crente e o conduz como filho de Deus [[8:14]].",
+      "original": "πνεῦμα",
+      "transliteration": "pneûma"
+     }
+    ],
+    "type": "keywords"
+   },
+   {
+    "id": "bloco-a-bloco",
+    "kicker": "Comentário",
+    "title": "O argumento bloco a bloco",
+    "type": "heading"
+   },
+   {
+    "items": [
+     {
+      "text": "Paulo começa pelos gentios, passa ao moralista que julga e chega ao judeu que confia na Lei: a conclusão é universal, para que toda boca se cale [[3:19]].",
+      "title": "Caps. 1–3 — Todos sob o pecado"
+     },
+     {
+      "text": "A justiça de Deus em Cristo é ilustrada por Abraão, pai de todos os que creem, e contrastada com Adão, cuja queda alcançou todos [[5:18]].",
+      "title": "Caps. 3–5 — Justificados pela fé"
+     },
+     {
+      "text": "A graça não autoriza o pecado; a Lei expõe o conflito interior; o Espírito liberta, adota e sustenta a esperança até o cântico de vitória [[8:31]].",
+      "title": "Caps. 6–8 — Mortos para o pecado, vivos no Espírito"
+     },
+     {
+      "text": "Eleição, incredulidade, remanescente e enxertia dos gentios conduzem à conclusão de que Deus encerrou todos na desobediência para usar de misericórdia com todos [[11:32]].",
+      "title": "Caps. 9–11 — A misericórdia e Israel"
+     },
+     {
+      "text": "Consagração, dons, amor, autoridades, fracos e fortes, planos de viagem e saudações mostram a teologia virando prática e comunhão.",
+      "title": "Caps. 12–16 — A vida que responde à graça"
+     }
+    ],
+    "type": "list"
+   },
+   {
+    "id": "debates",
+    "kicker": "Debates",
+    "title": "Questões debatidas com neutralidade",
+    "type": "heading"
+   },
+   {
+    "text": "Romanos 7 é lido de formas diferentes: alguns entendem o “eu” que luta contra o pecado como o cristão em sua experiência contínua; outros, como a pessoa sob a Lei antes de Cristo; há ainda quem veja ali uma descrição retórica da humanidade sob o domínio do pecado. Cada leitura procura explicar a tensão entre [[7:24]] e a liberdade celebrada em [[8:1]], e o debate permanece aberto entre intérpretes sérios.",
+    "type": "paragraph"
+   },
+   {
+    "text": "Nos capítulos 9 a 11, discute-se o alcance da eleição e o sentido de “todo o Israel será salvo” [[11:26]]: há leituras que enfatizam a soberania divina na escolha individual, leituras que enfatizam a eleição de um povo e sua missão na história, e leituras que combinam elementos das duas. Também se debate se a salvação de Israel ali é futura e coletiva, ou se descreve o remanescente que crê ao longo da história. Apresentar essas posições com respeito ajuda o estudante a ler o texto sem forçá-lo a dizer o que ele não diz.",
+    "type": "paragraph"
+   },
+   {
+    "id": "comentarios-classicos",
+    "kicker": "No app",
+    "title": "Comentários clássicos já cobertos",
+    "type": "heading"
+   },
+   {
+    "text": "No Dalet Estudos, a passagem de Romanos com comentário clássico disponível é [[8:28]], na seção que vai até o versículo 31, com textos de quatro comentaristas em domínio público: Matthew Henry, John Wesley, Jamieson, Fausset e Brown e Albert Barnes. São resumos e traduções feitos a partir dos originais livres, com crédito e selo de não revisado. As demais passagens de Romanos ainda não têm cobertura clássica no app.",
+    "type": "paragraph"
+   },
+   {
+    "id": "perguntas",
+    "kicker": "Estudo",
+    "title": "Perguntas para estudar e discutir",
+    "type": "heading"
+   },
+   {
+    "items": [
+     "Qual é a tese da carta em Romanos 1:16-17 e como cada grande bloco a desenvolve?",
+     "Por que Paulo usa Abraão como exemplo central da justificação pela fé?",
+     "Qual é a diferença entre estar “debaixo da Lei” e “debaixo da graça” em Romanos 6?",
+     "Como Romanos 8 equilibra sofrimento presente e esperança futura?",
+     "De que maneira os capítulos 9 a 11 impedem os gentios de se orgulharem contra Israel?",
+     "O que significa apresentar o corpo como sacrifício vivo em Romanos 12:1?",
+     "Como os capítulos 14 e 15 orientam a convivência entre cristãos com convicções diferentes?",
+     "Que nomes e histórias do capítulo 16 mostram que a teologia de Paulo era vivida em comunidade?"
+    ],
+    "type": "questions"
+   },
+   {
+    "id": "pregar-ensinar",
+    "kicker": "Ensino",
+    "title": "Caminho para pregar e ensinar",
+    "type": "heading"
+   },
+   {
+    "text": "Uma série fiel pode seguir o próprio movimento da carta: começar pelo diagnóstico honesto dos capítulos 1 a 3, anunciar a graça dos capítulos 3 a 5 sem pressa, mostrar a vida nova dos capítulos 6 a 8, tratar Israel com humildade nos capítulos 9 a 11 e terminar na prática dos capítulos 12 a 16. Convém não pular os trechos difíceis nem transformar debates abertos em certezas que o texto não impõe. Cada mensagem pode fechar com a pergunta que Paulo mesmo faz ao leitor: diante de tanta misericórdia, como viveremos agora [[12:1]]?",
+    "type": "paragraph"
+   }
+  ],
+  "intro": "Romanos é a carta mais sistemática de Paulo e uma das mais estudadas da história da igreja. Este nível reúne autoria e data, estrutura retórica, teologia, palavras-chave no original, debates clássicos e um caminho para ensinar a carta com fidelidade."
+ },
+ "oneLine": "Romanos é a grande explicação do evangelho: diante de Deus, judeus e gentios estão igualmente debaixo do pecado, mas são justificados gratuitamente pela fé em Cristo. Dessa graça nasce uma vida nova no Espírito, que alcança Israel, reconcilia pessoas diferentes e transforma o modo de viver.",
+ "structure": [
+  {
+   "color": "#5E2B6E",
+   "from": 1,
+   "label": "O evangelho e a condenação de todos",
+   "to": 3
+  },
+  {
+   "color": "#8A6D1F",
+   "from": 4,
+   "label": "Justificação pela fé: Abraão e Cristo",
+   "to": 5
+  },
+  {
+   "color": "#1F6B5A",
+   "from": 6,
+   "label": "Nova vida no Espírito",
+   "to": 8
+  },
+  {
+   "color": "#7A2436",
+   "from": 9,
+   "label": "Israel e a misericórdia de Deus",
+   "to": 11
+  },
+  {
+   "color": "#205E6B",
+   "from": 12,
+   "label": "A vida transformada na prática",
+   "to": 15
+  },
+  {
+   "color": "#6B4A1F",
+   "from": 16,
+   "label": "Saudações e doxologia final",
+   "to": 16
+  }
+ ]
+}
