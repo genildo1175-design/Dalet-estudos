@@ -68,6 +68,7 @@ export function buildInvestigationMarkdown(params: {
     params.reference ? `- **Referência em foco:** ${params.reference}` : '',
     params.strongCode ? `- **Código Strong:** ${params.strongCode}` : '',
     `- **Modelo:** ${result.model} (auxiliar de pesquisa, sem autoridade doutrinária)`,
+    `- **Selo:** ${result.seal ?? 'Resposta gerada por IA a partir das bases do Dalet · não revisada'}`,
     '',
     '## Aviso Metodológico',
     result.nonAuthoritativeNotice,

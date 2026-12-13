@@ -304,7 +304,7 @@ function buildCompactContext(snippets: GroundedSourceSnippet[]): string {
 
 /**
  * Consulta sob demanda apenas os micronúcleos pertinentes ao modo e à busca,
- * limitando o contexto enviado ao Gemini e preservando cache em memória.
+ * limitando o contexto enviado à IA e preservando cache em memória.
  */
 export async function retrieveVerifiableSources(params: {
   mode: InvestigationModeId;

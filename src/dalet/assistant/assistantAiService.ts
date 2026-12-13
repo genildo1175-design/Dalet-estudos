@@ -36,7 +36,7 @@ export interface AssistantAiService {
 }
 
 /**
- * Serviço isolado de integração com Gemini para o Assistente de Investigação Bíblica.
+ * Serviço isolado de integração com a IA para o Assistente de Investigação Bíblica.
  * Consulta primeiro fontes verificáveis sob demanda e aplica cache em memória.
  */
 export function createAssistantAiService(): AssistantAiService {
@@ -101,8 +101,11 @@ export function createAssistantAiService(): AssistantAiService {
       }
 
       const result: AssistantInvestigationResult = {
-        model: payload.model ?? 'gemini-4-hydrogen',
+        model: payload.model ?? 'IA',
         provenance: payload.provenance ?? 'ai_assisted',
+        seal:
+          payload.seal ??
+          'Resposta gerada por IA a partir das bases do Dalet · não revisada',
         fromCache: false,
         summaryTitle: payload.summaryTitle ?? 'Investigação Bíblica',
         directSynthesis: payload.directSynthesis ?? '',

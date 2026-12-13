@@ -201,7 +201,7 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
         iconName: 'compass',
         targetModuleId: 'assistente-investigacao',
         categoryLabel: 'Pesquisa',
-        description: 'Assistente com Gemini baseado em fontes verificáveis: línguas, Strong, comparações, esboços e separação epistêmica.',
+        description: 'Assistente de IA baseado em fontes verificáveis: línguas, Strong, comparações, esboços e separação epistêmica.',
       },
     ],
   },

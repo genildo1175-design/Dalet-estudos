@@ -66,7 +66,7 @@ export function InvestigationDossierView({
         <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-[#52564E] dark:text-[#C2C7C0]">
           O assistente consulta primeiro as bases verificáveis do Dalet (Strong, Léxicos,
           Comparador, Referências Cruzadas, Arqueologia, Genealogias, Cronologia e Comentários),
-          limita o contexto enviado ao Gemini e separa fatos, hipóteses e interpretações.
+          limita o contexto enviado à IA e separa fatos, hipóteses e interpretações.
         </p>
       </section>
     );
@@ -132,7 +132,10 @@ export function InvestigationDossierView({
             <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A6843E] dark:text-[#DFB85C]">
               <span>{modeLabel}</span>
               <span className="text-[#B8AE97] dark:text-[#5F665E]">·</span>
-              <span className="font-mono text-[#52564E] dark:text-[#C2C7C0]">{result.model}</span>
+              <span className="rounded-full border border-[#E5DEC9] dark:border-[#594722] bg-[#FBF9F3] dark:bg-[#282215] px-2 py-0.5 normal-case tracking-normal text-[#8F6C24] dark:text-[#E5C16C]">
+                {result.seal ??
+                  'Resposta gerada por IA a partir das bases do Dalet · não revisada'}
+              </span>
               {result.fromCache && (
                 <>
                   <span className="text-[#B8AE97] dark:text-[#5F665E]">·</span>
