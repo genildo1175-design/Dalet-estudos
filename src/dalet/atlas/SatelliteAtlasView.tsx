@@ -707,8 +707,14 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
         const el = document.createElement('button');
         el.type = 'button';
         el.setAttribute('aria-label', `${stop.name}, ${stop.refLabel}`);
+        // Sem position aqui: o MapLibre prende o marcador com
+        // position:absolute;top:0;left:0 e o move por transform até a
+        // coordenada. Um position:relative inline vencia isso, os
+        // botões de 34px entravam em fileira e cada cidade empurrava
+        // as seguintes para leste (Roma sobre a Turquia, 13 dez 2026).
+        // O marcador absoluto já serve de âncora para o ponto/rótulo.
         el.style.cssText =
-          'position:relative;width:34px;height:34px;padding:0;border:0;background:transparent;cursor:pointer;';
+          'width:34px;height:34px;padding:0;border:0;background:transparent;cursor:pointer;';
         const dotSize = isSelected ? 17 : 13;
         el.innerHTML =
           `<span aria-hidden="true" style="position:absolute;left:50%;top:50%;width:${dotSize}px;height:${dotSize}px;transform:translate(-50%,-50%);border-radius:999px;background:${journey.color};border:2.5px solid #fff;box-shadow:0 1px 5px rgba(15,35,55,0.45)${isSelected ? `,0 0 0 5px ${journey.color}33` : ''};"></span>` +
