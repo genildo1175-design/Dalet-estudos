@@ -51,6 +51,14 @@
  * (1697–1771) entrou como autor novo, com 30 seções em Gn 1,
  * Sl 23, Jo 1, Jo 2, Jo 3 e Rm 8 (classicCommentaryGill.ts).
  * Total: 190 seções, 8 autores.
+ *
+ * Fase 4, lote 4 (13 dez 2026): João 4 e João 5 inteiros nos sete
+ * autores que cobrem os capítulos (Henry, Clarke, Calvino, Gill,
+ * JFB, Barnes, Wesley — 71 seções novas em
+ * classicCommentaryPhase4d.ts e classicCommentaryPhase4e.ts).
+ * Lacuna honesta: Gill em Jo 5:43–47 ficou de fora (a leitura da
+ * fonte foi limitada no v. 42; nada inventado) — a última seção
+ * dele cobre Jo 5:41–42. Total: 261 seções, 8 autores.
  */
 
 import { CLARKE_SECTIONS } from './classicCommentaryClarke';
@@ -59,6 +67,8 @@ import { PHASE4B_SECTIONS } from './classicCommentaryPhase4b';
 import { CALVIN_SECTIONS } from './classicCommentaryCalvin';
 import { PHASE4C_SECTIONS } from './classicCommentaryPhase4c';
 import { GILL_SECTIONS } from './classicCommentaryGill';
+import { PHASE4D_SECTIONS } from './classicCommentaryPhase4d';
+import { PHASE4E_SECTIONS } from './classicCommentaryPhase4e';
 
 export interface ClassicCommentaryAuthor {
   id: string;
@@ -449,6 +459,8 @@ const SECTIONS: ClassicCommentarySection[] = [
   ...CALVIN_SECTIONS,
   ...PHASE4C_SECTIONS,
   ...GILL_SECTIONS,
+  ...PHASE4D_SECTIONS,
+  ...PHASE4E_SECTIONS,
 ];
 
 /**
