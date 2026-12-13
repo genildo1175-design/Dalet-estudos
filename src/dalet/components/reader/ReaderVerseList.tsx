@@ -334,8 +334,8 @@ isNarrated && highlightTone === 'none'
                               handleVerseNumberClick(verse.number);
                             }
                           }}
-                          aria-label={`Propriedades do versículo ${verse.number} — destaque, compartilhar e opções de estudo${showInlineMarkers && hasExtraContent ? '. Tem comentário ou estudo ligado a ele' : ''}`}
-                          title="Propriedades deste versículo"
+                          aria-label={`Mostrar a barrinha de propriedades do versículo ${verse.number} — cores, compartilhar, copiar, favoritar, anotar e estudo${showInlineMarkers && hasExtraContent ? '. Tem comentário ou estudo ligado a ele' : ''}`}
+                          title="Barrinha de propriedades deste versículo"
                           className={`inline-flex items-center justify-center cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                             highlightTone !== 'none' && highlightOption
                               ? `h-6 w-6 rounded-full border text-xs font-bold text-[var(--dalet-olive-950)] ${highlightOption.swatchClass}`
@@ -522,90 +522,109 @@ isNarrated && highlightTone === 'none'
                       </div>
                     )}
 
-                    {/* Micro-barra de propriedades do versículo selecionado: paleta de cores, favoritar, anotar, copiar, compartilhar e Estudo como opção */}
+                    {/* Barrinha horizontal de propriedades logo abaixo do
+                        versículo selecionado (pedido de Genildo, 13 dez
+                        2026): tocar fora da palavra abre SÓ esta barrinha
+                        — cores, compartilhar, copiar, favoritar, anotar e
+                        o ícone de Estudo & Exegese. Nada de aba/cartão
+                        subindo de baixo para cima; a tela de estudo só
+                        abre ao tocar no ícone de estudo. Uma linha só,
+                        com deslize lateral dentro da barrinha quando não
+                        couber (a página continua sem rolagem horizontal). */}
                     {isSelected && !annotationMode && (
-                      <div className="mt-2 pt-1.5 border-t border-[var(--dalet-border)]/70 flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-1">
-                          <button
-                            type="button"
-                            onClick={() => handleToggleFavorite(verse)}
-                            aria-label={isFav ? 'Remover favorito' : 'Favoritar versículo'}
-                            title={isFav ? 'Remover favorito' : 'Favoritar'}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-surface)] cursor-pointer"
-                          >
-                            <DaletIcon
-                              name="star"
-                              size={14}
-                              className={
-                                isFav
-                                  ? 'fill-[var(--dalet-gold-500)] text-[var(--dalet-gold-600)]'
-                                  : ''
-                              }
+                      <div className="mt-1.5 ml-[38px] sm:ml-[42px] flex flex-nowrap items-center gap-1 overflow-x-auto overscroll-x-contain rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-1.5 py-1 shadow-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                        {VERSE_HIGHLIGHT_OPTIONS.map((opt) => {
+                          const active = highlightTone === opt.id;
+                          return (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              onClick={() => handleChangeHighlight(opt.id, key)}
+                              aria-pressed={active}
+                              aria-label={opt.label}
+                              title={opt.label}
+                              className={`h-6 w-6 shrink-0 rounded-full border transition-transform cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${opt.swatchClass} ${
+                                active
+                                  ? 'ring-2 ring-[var(--dalet-olive-900)] scale-110'
+                                  : 'hover:scale-110'
+                              }`}
                             />
-                          </button>
+                          );
+                        })}
 
-                          {VERSE_HIGHLIGHT_OPTIONS.map((opt) => {
-                            const active = highlightTone === opt.id;
-                            return (
-                              <button
-                                key={opt.id}
-                                type="button"
-                                onClick={() => handleChangeHighlight(opt.id, key)}
-                                aria-pressed={active}
-                                aria-label={opt.label}
-                                title={opt.label}
-                                className={`h-7 w-7 rounded-full border transition-transform cursor-pointer ${opt.swatchClass} ${
-                                  active
-                                    ? 'ring-2 ring-[var(--dalet-olive-900)] scale-110'
-                                    : 'hover:scale-110'
-                                }`}
-                              />
-                            );
-                          })}
+                        <span
+                          aria-hidden="true"
+                          className="mx-0.5 h-5 w-px shrink-0 bg-[var(--dalet-border)]"
+                        />
 
-                          <button
-                            type="button"
-                            onClick={() => openPanelTab('contexto', { focusNote: true })}
-                            aria-label="Anotar versículo"
-                            title={note ? 'Editar anotação' : 'Adicionar anotação'}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-surface)] cursor-pointer"
-                          >
-                            <DaletIcon name="notes" size={14} />
-                          </button>
+                        <button
+                          type="button"
+                          onClick={() => handleShare(verse.number)}
+                          aria-label="Compartilhar versículo"
+                          title="Compartilhar versículo"
+                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+                        >
+                          <DaletIcon name="share" size={15} />
+                        </button>
 
-                          <button
-                            type="button"
-                            onClick={() => handleCopyVerse(verse.number)}
-                            aria-label="Copiar versículo"
-                            title="Copiar versículo"
-                            className="inline-flex h-8 w-8 items-center justify-center rounded text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-surface)] cursor-pointer"
-                          >
-                            <DaletIcon
-                              name={
-                                copiedKey === `verse-${verse.number}` ? 'check' : 'copy'
-                              }
-                              size={14}
-                            />
-                          </button>
+                        <button
+                          type="button"
+                          onClick={() => handleCopyVerse(verse.number)}
+                          aria-label="Copiar versículo"
+                          title="Copiar versículo"
+                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+                        >
+                          <DaletIcon
+                            name={
+                              copiedKey === `verse-${verse.number}` ? 'check' : 'copy'
+                            }
+                            size={15}
+                          />
+                        </button>
 
-                          <button
-                            type="button"
-                            onClick={() => handleShare(verse.number)}
-                            aria-label="Compartilhar versículo"
-                            title="Compartilhar versículo"
-                            className="inline-flex h-8 w-8 items-center justify-center rounded text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-surface)] cursor-pointer"
-                          >
-                            <DaletIcon name="share" size={14} />
-                          </button>
-                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleToggleFavorite(verse)}
+                          aria-label={isFav ? 'Remover favorito' : 'Favoritar versículo'}
+                          aria-pressed={isFav}
+                          title={isFav ? 'Remover favorito' : 'Favoritar'}
+                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+                        >
+                          <DaletIcon
+                            name="star"
+                            size={15}
+                            className={
+                              isFav
+                                ? 'fill-[var(--dalet-gold-500)] text-[var(--dalet-gold-600)]'
+                                : ''
+                            }
+                          />
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => openPanelTab('contexto', { focusNote: true })}
+                          aria-label="Anotar versículo"
+                          title={note ? 'Editar anotação' : 'Adicionar anotação'}
+                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+                        >
+                          <DaletIcon name="notes" size={15} />
+                        </button>
+
+                        <span
+                          aria-hidden="true"
+                          className="mx-0.5 h-5 w-px shrink-0 bg-[var(--dalet-border)]"
+                        />
 
                         <button
                           type="button"
                           onClick={() => openPanelTab('contexto')}
-                          className="inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-surface)] cursor-pointer"
+                          aria-label="Abrir Estudo e Exegese deste versículo"
+                          title="Estudo & Exegese"
+                          className="inline-flex h-8 shrink-0 items-center gap-1 rounded-full px-2 text-xs font-semibold text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
                         >
-                          <DaletIcon name="compass" size={13} />
-                          <span>Estudo & Exegese</span>
+                          <DaletIcon name="compass" size={15} />
+                          <span>Estudo &amp; Exegese</span>
                         </button>
                       </div>
                     )}

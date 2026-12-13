@@ -179,46 +179,29 @@ export function ReaderSheets({
     return () => query.removeEventListener('change', onChange);
   }, []);
   useEffect(() => {
-    if (!wordStudy || !isWebWidth) return;
+    if (!isWebWidth || (!wordStudy && !studyPanelOpen)) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setWordStudy(null);
+      if (event.key !== 'Escape') return;
+      if (wordStudy) setWordStudy(null);
+      else setStudyPanelOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [wordStudy, isWebWidth, setWordStudy]);
+  }, [wordStudy, studyPanelOpen, isWebWidth, setWordStudy, setStudyPanelOpen]);
 
-  return (
-    <>
-      {/* Bottom Sheet de painéis complementares, anotações, favoritos, destaques e exegese */}
-      <DaletBottomSheet
-        isOpen={studyPanelOpen}
-        onClose={() => setStudyPanelOpen(false)}
-        size="md"
-        subtitle={
-          selectedVerse
-            ? `PROPRIEDADES DO VERSÍCULO · ${currentEdition.shortLabel}`
-            : currentEdition.shortLabel
-        }
-        title={
-          selectedVerse
-            ? `${currentBook.name} ${currentChapter}:${selectedVerse.number}`
-            : 'Estudo, Salvos e Histórico'
-        }
-        ariaLabel="Propriedades do versículo"
-        contentClassName="p-0"
-        bodyScroll={false}
-        headerExtra={
-          <button
-            type="button"
-            onClick={openBookSelector}
-            aria-label={`Trocar livro — atual: ${currentBook.name} ${currentChapter}`}
-            title="Escolher livro e capítulo"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-          >
-            <DaletIcon name="book" size={16} />
-          </button>
-        }
-      >
+  // Tela de estudo do versículo: só abre pelo ícone de estudo (ou
+  // anotar) da barrinha horizontal abaixo do versículo, ou pelos
+  // menus Salvos/Histórico — nunca pelo toque no versículo, que só
+  // mostra a barrinha. No celular é cartão de baixo para cima; na
+  // web/computador é página inteira por cima do Leitor, como a ficha
+  // da palavra (pedido de Genildo, 13 dez 2026).
+  const studyTitle = selectedVerse
+    ? `${currentBook.name} ${currentChapter}:${selectedVerse.number}`
+    : 'Estudo, Salvos e Histórico';
+  const studySubtitle = selectedVerse
+    ? `ESTUDO DO VERSÍCULO · ${currentEdition.shortLabel}`
+    : currentEdition.shortLabel;
+  const studyPanelContent = (
         <VerseStudyPanel
           book={currentBook}
           chapter={currentChapter}
@@ -292,7 +275,81 @@ export function ReaderSheets({
           }}
           tabRequest={panelTabRequest}
         />
+  );
+
+  return (
+    <>
+      {/* Estudo do versículo no celular: cartão de baixo para cima */}
+      <DaletBottomSheet
+        isOpen={studyPanelOpen && !isWebWidth}
+        onClose={() => setStudyPanelOpen(false)}
+        size="md"
+        subtitle={studySubtitle}
+        title={studyTitle}
+        ariaLabel="Estudo do versículo"
+        contentClassName="p-0"
+        bodyScroll={false}
+        headerExtra={
+          <button
+            type="button"
+            onClick={openBookSelector}
+            aria-label={`Trocar livro — atual: ${currentBook.name} ${currentChapter}`}
+            title="Escolher livro e capítulo"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+          >
+            <DaletIcon name="book" size={16} />
+          </button>
+        }
+      >
+        {studyPanelContent}
       </DaletBottomSheet>
+
+      {/* Estudo do versículo na web: página inteira, não cartão subindo */}
+      {studyPanelOpen &&
+        isWebWidth &&
+        createPortal(
+          <div
+            data-dalet-verse-study-page="true"
+            className="fixed inset-0 z-[80] flex flex-col overflow-hidden bg-[var(--dalet-ivory)]"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Estudo do versículo"
+          >
+            <header className="shrink-0 border-b border-[var(--dalet-border)] bg-[var(--dalet-surface)]">
+              <div className="mx-auto flex w-full max-w-5xl items-center gap-3 px-5 py-3">
+                <button
+                  type="button"
+                  onClick={() => setStudyPanelOpen(false)}
+                  className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[var(--dalet-border-strong)] px-3 text-sm font-semibold text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-ivory)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+                >
+                  <DaletIcon name="chevron-left" size={15} />
+                  <span>Voltar ao Leitor</span>
+                </button>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[11px] font-bold uppercase tracking-[0.07em] text-[var(--dalet-gold-700)]">
+                    {studySubtitle}
+                  </p>
+                  <h2 className="truncate font-dalet-display text-xl font-semibold leading-tight text-[var(--dalet-olive-950)]">
+                    {studyTitle}
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={openBookSelector}
+                  aria-label={`Trocar livro — atual: ${currentBook.name} ${currentChapter}`}
+                  title="Escolher livro e capítulo"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+                >
+                  <DaletIcon name="book" size={16} />
+                </button>
+              </div>
+            </header>
+            <div className="mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col">
+              {studyPanelContent}
+            </div>
+          </div>,
+          document.body,
+        )}
 
       {/* Bottom Sheet de pesquisa rápida no capítulo e acesso à Pesquisa Avançada */}
       <DaletBottomSheet
