@@ -6,7 +6,13 @@
  * conector tem limite de ~128 KB por chamada. Manter cada arquivo do
  * Leitor abaixo de ~90 KB para a publicação continuar funcionando.
  */
-import type { Dispatch, RefObject, SetStateAction } from 'react';
+import {
+  useEffect,
+  useState,
+  type Dispatch,
+  type RefObject,
+  type SetStateAction,
+} from 'react';
 import { DaletIcon } from '../../ui';
 import type { BiblicalBook, ReaderVerse } from '../../data/biblicalBooks';
 import {
@@ -15,15 +21,12 @@ import {
   type BibleTranslationInfo,
 } from '../../services/biblicalTextService';
 import type { ChapterAudioStatus } from '../ChapterAudioBar';
-import { READER_DEFAULT_FONT_SIZE_PX } from '../../services/readerPersistenceService';
 import type { ReaderHistoryEntry } from '../../services/readerPersistenceService';
-import {
-  DALET_THEME_LABELS,
-  DALET_THEME_ORDER,
-  type DaletHomeTheme,
-} from '../../services/homeTheme';
+import type { DaletHomeTheme } from '../../services/homeTheme';
+import type { ReaderDisplayPrefs } from '../../services/readerDisplayPrefs';
+import { DaletBottomSheet } from '../../ui/DaletBottomSheet';
+import { ReaderReadingSettings } from './ReaderReadingSettings';
 import type { DaletModuleId } from '../../types/navigation';
-import { MAX_FONT_SIZE, MIN_FONT_SIZE } from './readerShared';
 
 export interface ReaderChapterHeaderProps {
   annotationMode: boolean;
@@ -47,7 +50,8 @@ export interface ReaderChapterHeaderProps {
   homeTheme: DaletHomeTheme;
   isAtBeginning: boolean;
   isAtEnd: boolean;
-  lineDensity: 'compacto' | 'confortavel' | 'amplo';
+  displayPrefs: ReaderDisplayPrefs;
+  onChangeDisplayPrefs: (patch: Partial<ReaderDisplayPrefs>) => void;
   loadingChapter: boolean;
   onNavigateModule: (moduleId: DaletModuleId) => void;
   openBookSelector: () => void;
@@ -58,17 +62,14 @@ export interface ReaderChapterHeaderProps {
   setBookSelectorOpen: Dispatch<SetStateAction<boolean>>;
   setChapterSearchOpen: Dispatch<SetStateAction<boolean>>;
   setFocusedVerseNumber: Dispatch<SetStateAction<number | null>>;
-  setLineDensity: Dispatch<SetStateAction<'compacto' | 'confortavel' | 'amplo'>>;
   setSelectedEditionId: Dispatch<SetStateAction<BibleTranslationId>>;
   setSelectedVerseNumber: Dispatch<SetStateAction<number | null>>;
   setSettingsOpen: Dispatch<SetStateAction<boolean>>;
-  setShowInlineMarkers: Dispatch<SetStateAction<boolean>>;
   setStudyMode: Dispatch<SetStateAction<boolean>>;
   setStudyPanelOpen: Dispatch<SetStateAction<boolean>>;
   setTypographyOpen: Dispatch<SetStateAction<boolean>>;
   setVerseScopeOpen: Dispatch<SetStateAction<boolean>>;
   settingsOpen: boolean;
-  showInlineMarkers: boolean;
   studyMode: boolean;
   setHomeTheme: (theme: DaletHomeTheme) => void;
   toolbarPopoversRef: RefObject<HTMLDivElement | null>;
@@ -100,7 +101,8 @@ export function ReaderChapterHeader({
   homeTheme,
   isAtBeginning,
   isAtEnd,
-  lineDensity,
+  displayPrefs,
+  onChangeDisplayPrefs,
   loadingChapter,
   onNavigateModule,
   openBookSelector,
@@ -111,17 +113,14 @@ export function ReaderChapterHeader({
   setBookSelectorOpen,
   setChapterSearchOpen,
   setFocusedVerseNumber,
-  setLineDensity,
   setSelectedEditionId,
   setSelectedVerseNumber,
   setSettingsOpen,
-  setShowInlineMarkers,
   setStudyMode,
   setStudyPanelOpen,
   setTypographyOpen,
   setVerseScopeOpen,
   settingsOpen,
-  showInlineMarkers,
   studyMode,
   setHomeTheme,
   toolbarPopoversRef,
@@ -130,6 +129,32 @@ export function ReaderChapterHeader({
   verses,
   webSearchInputRef,
 }: ReaderChapterHeaderProps) {
+  // Menu Aa "LEITURA": cartão flutuante na web (lg+), folha subindo
+  // de baixo para cima no celular — nunca painel de lado.
+  const [isDesktop, setIsDesktop] = useState<boolean>(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(min-width: 1024px)').matches,
+  );
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 1024px)');
+    const onChange = () => setIsDesktop(query.matches);
+    onChange();
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, []);
+
+  const readingSettings = (
+    <ReaderReadingSettings
+      fontSizePx={fontSizePx}
+      updateFontSize={updateFontSize}
+      prefs={displayPrefs}
+      onChangePrefs={onChangeDisplayPrefs}
+      homeTheme={homeTheme}
+      setHomeTheme={setHomeTheme}
+    />
+  );
+
   return (
     <>
       {/* Cabeçalho compacto de 2 linhas com todos os ícones alinhados lado a lado */}
@@ -252,8 +277,8 @@ export function ReaderChapterHeader({
                   setTypographyOpen((prev) => !prev);
                 }}
                 aria-expanded={typographyOpen}
-                aria-label="Tamanho da fonte"
-                title={`Tamanho da fonte (${fontSizePx}px)`}
+                aria-label="Leitura — tamanho da letra e aparência"
+                title={`Leitura · letra ${fontSizePx}px`}
                 className={`inline-flex h-9 w-9 items-center justify-center rounded-full text-sm font-serif font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                   typographyOpen
                     ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
@@ -521,8 +546,8 @@ export function ReaderChapterHeader({
                 setTypographyOpen((prev) => !prev);
               }}
               aria-expanded={typographyOpen}
-              aria-label="Tamanho da fonte"
-              title={`Tamanho da fonte (${fontSizePx}px)`}
+              aria-label="Leitura — tamanho da letra e aparência"
+              title={`Leitura · letra ${fontSizePx}px`}
               className={`inline-flex h-10 flex-1 max-w-[44px] items-center justify-center rounded-full text-sm font-serif font-bold tracking-tight transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                 typographyOpen
                   ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
@@ -534,72 +559,26 @@ export function ReaderChapterHeader({
           </div>
         </section>
 
-        {/* Popover compacto de Controle Tipográfico (Aa) */}
-        {typographyOpen && (
+        {/* Menu Aa "LEITURA": cartão flutuante na web, folha de
+            baixo para cima no celular. */}
+        {typographyOpen && isDesktop && (
           <div
             role="dialog"
-            aria-label="Controle tipográfico Aa"
-            className="absolute right-0 mt-1.5 z-30 w-64 max-w-[calc(100vw-2rem)] rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border-strong)] p-3.5 shadow-lg space-y-2.5"
+            aria-label="Leitura — tamanho da letra e aparência"
+            className="absolute right-0 mt-1.5 z-30 w-[26rem] max-w-[calc(100vw-2rem)] rounded-2xl bg-[var(--dalet-surface)] border border-[var(--dalet-border-strong)] px-5 py-4 shadow-xl"
           >
-            <div className="flex items-center justify-between text-sm">
-              <span className="font-medium text-[var(--dalet-olive-950)]">
-                Tamanho da fonte
-              </span>
-              <span className="font-dalet-mono text-[var(--dalet-gold-700)] font-medium">
-                {fontSizePx}px
-              </span>
-            </div>
-
-            <div className="flex items-center justify-between gap-2 rounded-md bg-[var(--dalet-ivory)] border border-[var(--dalet-border)] p-1">
-              <button
-                type="button"
-                onClick={() => updateFontSize(fontSizePx - 1)}
-                disabled={fontSizePx <= MIN_FONT_SIZE}
-                aria-label="Diminuir tamanho da fonte"
-                title="Diminuir fonte"
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1 rounded text-sm font-medium text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-surface)] disabled:opacity-40 cursor-pointer touch-manipulation"
-              >
-                <DaletIcon name="minus" size={15} />
-                <span>A-</span>
-              </button>
-
-              <span className="font-dalet-mono text-sm text-[var(--dalet-ink-muted)] px-1">
-                {fontSizePx}
-              </span>
-
-              <button
-                type="button"
-                onClick={() => updateFontSize(fontSizePx + 1)}
-                disabled={fontSizePx >= MAX_FONT_SIZE}
-                aria-label="Aumentar tamanho da fonte"
-                title="Aumentar fonte"
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1 rounded text-sm font-medium text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-surface)] disabled:opacity-40 cursor-pointer touch-manipulation"
-              >
-                <span>A+</span>
-                <DaletIcon name="plus" size={15} />
-              </button>
-            </div>
-
-            {/*
-              Padrão 18px (pedido de Genildo): quem aumentou ou diminuiu
-              volta ao padrão num toque. A escolha fica salva no
-              aparelho junto da posição de leitura.
-            */}
-            <button
-              type="button"
-              onClick={() => updateFontSize(READER_DEFAULT_FONT_SIZE_PX)}
-              disabled={fontSizePx === READER_DEFAULT_FONT_SIZE_PX}
-              className="w-full min-h-[44px] rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-3 py-2 text-sm font-medium text-[var(--dalet-olive-950)] hover:border-[var(--dalet-olive-700)] disabled:opacity-40 cursor-pointer touch-manipulation"
-            >
-              {fontSizePx === READER_DEFAULT_FONT_SIZE_PX
-                ? `Padrão (${READER_DEFAULT_FONT_SIZE_PX}px)`
-                : `Voltar ao padrão (${READER_DEFAULT_FONT_SIZE_PX}px)`}
-            </button>
-
-            <p className="text-xs text-[var(--dalet-ink-subtle)]">
-              Vale para o texto dos versículos e fica salvo neste aparelho.
-            </p>
+            {readingSettings}
           </div>
+        )}
+        {!isDesktop && (
+          <DaletBottomSheet
+            isOpen={typographyOpen}
+            onClose={() => setTypographyOpen(false)}
+            ariaLabel="Leitura — tamanho da letra e aparência"
+            size="sm"
+          >
+            {readingSettings}
+          </DaletBottomSheet>
         )}
 
         {/* Popover compacto de Configurações de leitura */}
@@ -641,75 +620,10 @@ export function ReaderChapterHeader({
               </select>
             </div>
 
-            <div className="space-y-1.5 pt-2 border-t border-[var(--dalet-border)]">
-              <p className="text-xs font-medium text-[var(--dalet-olive-950)]">
-                Espaçamento de leitura
-              </p>
-              <div className="grid grid-cols-3 gap-1 rounded-md bg-[var(--dalet-ivory)] border border-[var(--dalet-border)] p-1">
-                {(
-                  [
-                    { id: 'compacto', label: 'Compacto' },
-                    { id: 'confortavel', label: 'Padrão' },
-                    { id: 'amplo', label: 'Amplo' },
-                  ] as const
-                ).map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => setLineDensity(opt.id)}
-                    aria-pressed={lineDensity === opt.id}
-                    className={`py-1.5 rounded text-[11px] font-medium transition-colors cursor-pointer ${
-                      lineDensity === opt.id
-                        ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
-                        : 'text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <label className="flex items-center justify-between gap-2 text-xs text-[var(--dalet-ink)] cursor-pointer pt-1 border-t border-[var(--dalet-border)]">
-              <span>Ícones de favorito/nota no texto</span>
-              <input
-                type="checkbox"
-                checked={showInlineMarkers}
-                onChange={(e) => setShowInlineMarkers(e.target.checked)}
-                className="accent-[var(--dalet-olive-900)] cursor-pointer"
-              />
-            </label>
-
-            <div className="space-y-1.5 pt-1 border-t border-[var(--dalet-border)]">
-              <p className="text-xs font-medium text-[var(--dalet-olive-950)]">
-                Aparência
-              </p>
-              <div
-                role="group"
-                aria-label="Tema do aplicativo"
-                className="grid grid-cols-3 gap-1 rounded-md bg-[var(--dalet-ivory)] border border-[var(--dalet-border)] p-1"
-              >
-                {DALET_THEME_ORDER.map((themeOption) => (
-                  <button
-                    key={themeOption}
-                    type="button"
-                    onClick={() => setHomeTheme(themeOption)}
-                    aria-pressed={homeTheme === themeOption}
-                    className={`min-h-[44px] rounded px-1 text-[11px] font-medium transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
-                      homeTheme === themeOption
-                        ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
-                        : 'text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
-                    }`}
-                  >
-                    {DALET_THEME_LABELS[themeOption]}
-                  </button>
-                ))}
-              </div>
-              <p className="text-[11px] leading-snug text-[var(--dalet-ink-subtle)]">
-                Linho é o tema pergaminho de leitura. Vale para todo o app
-                e fica salvo neste aparelho.
-              </p>
-            </div>
+            <p className="pt-2 border-t border-[var(--dalet-border)] text-[11px] leading-snug text-[var(--dalet-ink-subtle)]">
+              Tamanho da letra, fundo, cor do original e marcadores
+              ficam no botão Aa (Leitura).
+            </p>
 
             <div className="pt-1 border-t border-[var(--dalet-border)] flex items-center justify-between text-xs">
               <button

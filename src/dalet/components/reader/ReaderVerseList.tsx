@@ -19,6 +19,10 @@ import type { ChapterAudioStatus } from '../ChapterAudioBar';
 import type { ReaderFavoriteEntry } from '../../services/readerPersistenceService';
 import type { VerseAnnotation } from '../VerseStudyPanel';
 import { splitVerseWords } from '../../services/wordStudyService';
+import {
+  readerFontFamilyStyle,
+  type ReaderFontFamily,
+} from '../../services/readerDisplayPrefs';
 import { WORD_HIGHLIGHT_CLASS, makeVerseKey } from './readerShared';
 
 export interface ReaderVerseListProps {
@@ -58,6 +62,9 @@ export interface ReaderVerseListProps {
   selectedVerseNumber: number | null;
   setReloadToken: Dispatch<SetStateAction<number>>;
   showInlineMarkers: boolean;
+  /** Versículos com conteúdo extra real (comentário/estudo/piloto). */
+  extraContentVerses: Set<number>;
+  fontFamily: ReaderFontFamily;
   studyMode: boolean;
   verseDensityClasses: { list: string; line: string; row: string };
   verses: ReaderVerse[];
@@ -101,6 +108,8 @@ export function ReaderVerseList({
   selectedVerseNumber,
   setReloadToken,
   showInlineMarkers,
+  extraContentVerses,
+  fontFamily,
   studyMode,
   verseDensityClasses,
   verses,
@@ -147,7 +156,10 @@ export function ReaderVerseList({
                 );
                 const isFav = !!favoritesByKey[key];
                 const note = notesByKey[key];
-                const hasVerseMarker = isFav || !!note || highlightTone !== 'none';
+                const hasUserMarker =
+                  isFav || !!note || highlightTone !== 'none';
+                const hasExtraContent = extraContentVerses.has(verse.number);
+                const hasVerseMarker = hasUserMarker || hasExtraContent;
 
                 const sectionHeading = chapterHeadings.get(verse.number);
                 return (
@@ -161,6 +173,7 @@ export function ReaderVerseList({
                         } pl-9 sm:pl-11 pr-1 leading-snug`}
                         style={{
                           fontSize: `${Math.max(15, fontSizePx - 1)}px`,
+                          ...readerFontFamilyStyle(fontFamily),
                         }}
                       >
                         {sectionHeading}
@@ -199,7 +212,7 @@ export function ReaderVerseList({
                               handleVerseNumberClick(verse.number);
                             }
                           }}
-                          aria-label={`Estudar o versículo ${verse.number} — ocorrências em toda a Bíblia`}
+                          aria-label={`Estudar o versículo ${verse.number} — ocorrências em toda a Bíblia${showInlineMarkers && hasExtraContent ? '. Tem comentário ou estudo ligado a ele' : ''}`}
                           title="Estudar este versículo e ver propriedades"
                           className={`inline-flex items-center justify-center cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                             highlightTone !== 'none' && highlightOption
@@ -215,7 +228,16 @@ export function ReaderVerseList({
                         {showInlineMarkers && hasVerseMarker && (
                           <span
                             aria-hidden="true"
-                            className="h-1.5 w-1.5 rounded-full bg-[var(--dalet-verse-number)]"
+                            title={
+                              hasExtraContent
+                                ? 'Tem comentário ou estudo ligado a este versículo'
+                                : 'Você marcou este versículo'
+                            }
+                            className={`h-1.5 w-1.5 rounded-full ${
+                              hasExtraContent
+                                ? 'bg-[var(--dalet-wine)]'
+                                : 'bg-[var(--dalet-verse-number)]'
+                            }`}
                           />
                         )}
                       </div>
@@ -248,8 +270,11 @@ export function ReaderVerseList({
                         className="flex-1 min-w-0 text-left select-text cursor-pointer focus-visible:outline-none"
                       >
                         <p
-                          className={`font-serif ${verseDensityClasses.line} text-[var(--dalet-ink)]`}
-                          style={{ fontSize: `${fontSizePx}px` }}
+                          className={`${verseDensityClasses.line} text-[var(--dalet-ink)]`}
+                          style={{
+                            fontSize: `${fontSizePx}px`,
+                            ...readerFontFamilyStyle(fontFamily),
+                          }}
                         >
                           {isNarrated && audioStatus === 'playing' && (
                             <DaletIcon
@@ -449,7 +474,7 @@ export function ReaderVerseList({
 
           {studyMode && (
             <p className="mx-auto hidden max-w-[66ch] pb-2 text-[11px] text-[var(--dalet-ink-subtle)] lg:block">
-              Modo Estudo: as palavras em verde-petróleo são as que têm
+              Modo Estudo: as palavras coloridas são as que têm
               ligação confirmada com o original neste capítulo — clique
               numa delas para estudar. As demais também abrem o estudo da
               palavra; a ligação palavra por palavra ainda está sendo
