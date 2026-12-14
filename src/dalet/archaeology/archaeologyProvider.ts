@@ -88,48 +88,6 @@ export function createArchaeologyProvider(): ArchaeologyDataProvider {
       };
     }
 
-    if (supabaseUrl && supabaseAnonKey) {
-      try {
-        const response = await fetch(`${supabaseUrl}/rest/v1/rpc/dalet_archaeology_page`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            apikey: supabaseAnonKey,
-            Authorization: `Bearer ${supabaseAnonKey}`,
-          },
-          body: JSON.stringify({
-            p_search_query: params.searchQuery,
-            p_testament: params.testament,
-            p_region: params.region,
-            p_category: params.category,
-            p_page: params.page,
-            p_page_size: params.pageSize,
-          }),
-        });
-
-        if (response.ok) {
-          const remote = (await response.json()) as Partial<ArchaeologyPagedResult> | null;
-          if (remote && Array.isArray(remote.items)) {
-            const result: ArchaeologyPagedResult = {
-              items: remote.items,
-              timelineItems: remote.timelineItems ?? remote.items,
-              total: remote.total ?? remote.items.length,
-              page: remote.page ?? params.page,
-              pageSize: remote.pageSize ?? params.pageSize,
-              totalPages: remote.totalPages ?? 1,
-              fromCache: false,
-              supabaseConnected: true,
-              notice: 'Acervo arqueológico sincronizado via Supabase com cache em sessão.',
-            };
-            setCache(cacheKey, result);
-            return result;
-          }
-        }
-      } catch {
-        // Fallback silencioso para o catálogo museológico local
-      }
-    }
-
     const filtered = filterArtifactsLocally(params);
     const total = filtered.length;
     const totalPages = Math.max(1, Math.ceil(total / params.pageSize));

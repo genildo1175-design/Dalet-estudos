@@ -36,46 +36,6 @@ export function createCharacterProvider(): CharacterDataProvider {
       return cached;
     }
 
-    if (supabaseUrl && supabaseAnonKey) {
-      try {
-        const response = await fetch(`${supabaseUrl}/rest/v1/rpc/dalet_characters_page`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            apikey: supabaseAnonKey,
-            Authorization: `Bearer ${supabaseAnonKey}`,
-          },
-          body: JSON.stringify({
-            p_search_query: params.searchQuery,
-            p_category: params.category,
-            p_page: params.page,
-            p_page_size: params.pageSize,
-          }),
-        });
-
-        if (response.ok) {
-          const remote = (await response.json()) as Partial<CharacterPaginatedResult> | null;
-          if (remote && Array.isArray(remote.items)) {
-            const total = remote.total ?? remote.items.length;
-            const totalPages = Math.max(1, Math.ceil(total / params.pageSize));
-            const result: CharacterPaginatedResult = {
-              items: remote.items,
-              total,
-              page: remote.page ?? params.page,
-              pageSize: params.pageSize,
-              totalPages,
-              supabaseConnected: true,
-              notice: 'Enciclopédia de Personagens sincronizada com consulta paginada via Supabase.',
-            };
-            queryCache.set(cacheKey, result);
-            return result;
-          }
-        }
-      } catch {
-        // Fallback silencioso para o catálogo bíblico local
-      }
-    }
-
     const query = normalizeText(params.searchQuery);
 
     const filtered = BIBLICAL_CHARACTERS.filter((character) => {

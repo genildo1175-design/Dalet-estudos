@@ -40,48 +40,6 @@ export function createCalendarProvider(): CalendarDataProvider {
       return cached;
     }
 
-    if (supabaseUrl && supabaseAnonKey) {
-      try {
-        const response = await fetch(
-          `${supabaseUrl}/rest/v1/rpc/dalet_calendar_slice`,
-          {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              apikey: supabaseAnonKey,
-              Authorization: `Bearer ${supabaseAnonKey}`,
-            },
-            body: JSON.stringify({
-              p_search_query: filter.searchQuery,
-              p_category: filter.category,
-            }),
-          },
-        );
-
-        if (response.ok) {
-          const remote = (await response.json()) as Partial<CalendarDatasetSlice> | null;
-          if (
-            remote &&
-            Array.isArray(remote.feasts) &&
-            Array.isArray(remote.months) &&
-            Array.isArray(remote.systemComparisons)
-          ) {
-            const slice: CalendarDatasetSlice = {
-              months: remote.months,
-              feasts: remote.feasts,
-              systemComparisons: remote.systemComparisons,
-              supabaseConnected: true,
-              notice: 'Calendário e festas bíblicas sincronizados via Supabase.',
-            };
-            cache.set(cacheKey, slice);
-            return slice;
-          }
-        }
-      } catch {
-        // Fallback silencioso para acervo local estruturado
-      }
-    }
-
     const query = normalizeText(filter.searchQuery);
 
     const feasts = BIBLICAL_FEASTS.filter((feast) => {

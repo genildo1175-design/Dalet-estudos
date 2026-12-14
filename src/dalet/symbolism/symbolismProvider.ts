@@ -40,43 +40,6 @@ export function createSymbolismProvider(): SymbolismDataProvider {
       return cached;
     }
 
-    if (supabaseUrl && supabaseAnonKey) {
-      try {
-        const response = await fetch(
-          `${supabaseUrl}/rest/v1/rpc/dalet_symbolism_slice`,
-          {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              apikey: supabaseAnonKey,
-              Authorization: `Bearer ${supabaseAnonKey}`,
-            },
-            body: JSON.stringify({
-              p_search_query: filter.searchQuery,
-              p_number_query: filter.numberQuery,
-              p_category: filter.category,
-            }),
-          },
-        );
-
-        if (response.ok) {
-          const remote = (await response.json()) as Partial<SymbolismDatasetSlice> | null;
-          if (remote && Array.isArray(remote.items)) {
-            const slice: SymbolismDatasetSlice = {
-              items: remote.items,
-              allCategories: SYMBOL_CATEGORIES,
-              supabaseConnected: true,
-              notice: 'Acervo de simbolismo e tipologia sincronizado via Supabase.',
-            };
-            cache.set(cacheKey, slice);
-            return slice;
-          }
-        }
-      } catch {
-        // Fallback silencioso para catálogo verificado local
-      }
-    }
-
     const query = normalizeText(filter.searchQuery);
     const numQuery = normalizeText(filter.numberQuery);
 

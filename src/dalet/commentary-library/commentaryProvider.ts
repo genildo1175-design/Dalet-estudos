@@ -437,53 +437,6 @@ export function createCommentaryProvider(): CommentaryDataProvider {
     ): Promise<CommentarySearchResult> {
       const config = readSupabaseConfig();
 
-      if (config) {
-        try {
-          const res = await fetch(
-            `${config.url}/rest/v1/rpc/dalet_commentary_library_search`,
-            {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                apikey: config.anonKey,
-                Authorization: `Bearer ${config.anonKey}`,
-              },
-              body: JSON.stringify({
-                p_category: query.category,
-                p_author: query.authorQuery.trim(),
-                p_work: query.workQuery.trim(),
-                p_book_id: query.bookId,
-                p_chapter: query.chapter,
-                p_verse: query.verse,
-              }),
-            },
-          );
-
-          if (res.ok) {
-            const payload = (await res.json()) as {
-              items?: CommentaryCatalogEntry[];
-              authors?: CommentaryAuthorProfile[];
-            } | null;
-
-            if (payload && Array.isArray(payload.items)) {
-              const filtered = query.onlyFavorites
-                ? payload.items.filter((i) => query.favoriteIds.includes(i.id))
-                : payload.items;
-
-              return {
-                items: filtered,
-                authors: payload.authors ?? CATALOG_AUTHORS,
-                totalItems: filtered.length,
-                supabaseConnected: true,
-                notice: 'Acervo carregado da base bibliográfica conectada no Supabase.',
-              };
-            }
-          }
-        } catch {
-          // Prossegue para acervo catalográfico local autorizado
-        }
-      }
-
       const items = CATALOG_ENTRIES.filter((entry) =>
         matchesFilters(entry, query),
       );

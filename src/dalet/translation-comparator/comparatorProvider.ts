@@ -602,57 +602,6 @@ export function createTranslationComparatorProvider(): TranslationComparatorProv
       const originalLanguage = book.testament === 'AT' ? 'hebraico' : 'grego';
       const reference = `${book.name} ${query.chapter}:${query.verse}`;
 
-      if (config) {
-        try {
-          const res = await fetch(
-            `${config.url}/rest/v1/rpc/dalet_translation_compare`,
-            {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                apikey: config.anonKey,
-                Authorization: `Bearer ${config.anonKey}`,
-              },
-              body: JSON.stringify({
-                p_book_id: book.id,
-                p_chapter: query.chapter,
-                p_verse: query.verse,
-                p_translation_ids: query.translationIds,
-                p_include_context: query.includeContext,
-              }),
-            },
-          );
-
-          if (res.ok) {
-            const payload =
-              (await res.json()) as Partial<TranslationComparisonSlice> | null;
-            if (payload && Array.isArray(payload.mainSegments)) {
-              const slice: TranslationComparisonSlice = {
-                bookId: book.id,
-                bookName: book.name,
-                chapter: query.chapter,
-                verse: query.verse,
-                reference,
-                originalLanguage,
-                selectedTranslations,
-                mainSegments: payload.mainSegments,
-                previousVerse: payload.previousVerse ?? null,
-                nextVerse: payload.nextVerse ?? null,
-                alignedTokens: payload.alignedTokens ?? [],
-                vocabularyDifferences: payload.vocabularyDifferences ?? [],
-                fromCache: false,
-                supabaseConnected: true,
-                notice: 'Trecho carregado sob demanda a partir do Supabase.',
-              };
-              cache.set(query, slice);
-              return slice;
-            }
-          }
-        } catch {
-          // Prossegue para amostra demonstrativa ou aviso honesto sem inventar texto
-        }
-      }
-
       const demo = DEMO_PASSAGES[`${book.id}:${query.chapter}`];
       const hasVerseDemo = Boolean(demo?.verses[query.verse]);
 

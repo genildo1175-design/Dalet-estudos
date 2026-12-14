@@ -146,40 +146,6 @@ export function createAtlasProvider(): AtlasDataProvider {
   const isSupabaseConfigured = () => Boolean(supabaseUrl && supabaseAnonKey);
 
   const loadAtlasSlice = async (filter: AtlasSearchFilter): Promise<AtlasDatasetSlice> => {
-    if (supabaseUrl && supabaseAnonKey) {
-      try {
-        const response = await fetch(`${supabaseUrl}/rest/v1/rpc/dalet_atlas_slice`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            apikey: supabaseAnonKey,
-            Authorization: `Bearer ${supabaseAnonKey}`,
-          },
-          body: JSON.stringify({
-            p_search_query: filter.searchQuery,
-            p_period: filter.period,
-            p_category: filter.categoryFilter,
-          }),
-        });
-
-        if (response.ok) {
-          const remote = (await response.json()) as Partial<AtlasDatasetSlice> | null;
-          if (remote && Array.isArray(remote.places)) {
-            return {
-              places: remote.places,
-              territories: remote.territories ?? ATLAS_TERRITORIES,
-              hydrography: remote.hydrography ?? ATLAS_HYDROGRAPHY,
-              routes: remote.routes ?? ATLAS_ROUTES,
-              supabaseConnected: true,
-              notice: 'Gazetteer geográfico sincronizado via Supabase (coordenadas WGS84 verificadas).',
-            };
-          }
-        }
-      } catch {
-        // Fallback silencioso para o catálogo geográfico verificado local
-      }
-    }
-
     const filtered = filterAtlasLocally(filter);
 
     return {

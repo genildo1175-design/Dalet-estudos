@@ -75,37 +75,6 @@ export function createGenealogyProvider(): GenealogyDataProvider {
   const loadGenealogySlice = async (
     filter: GenealogyQueryFilter,
   ): Promise<GenealogyDatasetSlice> => {
-    if (supabaseUrl && supabaseAnonKey) {
-      try {
-        const response = await fetch(`${supabaseUrl}/rest/v1/rpc/dalet_genealogy_slice`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            apikey: supabaseAnonKey,
-            Authorization: `Bearer ${supabaseAnonKey}`,
-          },
-          body: JSON.stringify({
-            p_search_query: filter.searchQuery,
-            p_section: filter.section,
-          }),
-        });
-
-        if (response.ok) {
-          const remote = (await response.json()) as Partial<GenealogyDatasetSlice> | null;
-          if (remote && Array.isArray(remote.people)) {
-            return {
-              people: remote.people,
-              comparisons: remote.comparisons ?? GENEALOGY_COMPARISONS,
-              supabaseConnected: true,
-              notice: 'Linhagens genealógicas sincronizadas via Supabase.',
-            };
-          }
-        }
-      } catch {
-        // Fallback silencioso para o catálogo bíblico local
-      }
-    }
-
     const query = normalizeText(filter.searchQuery);
 
     const people = GENEALOGY_PEOPLE.filter((person) => {

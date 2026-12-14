@@ -29,41 +29,6 @@ export function createCivilizationProvider(): CivilizationDataProvider {
       return cached;
     }
 
-    if (supabaseUrl && supabaseAnonKey) {
-      try {
-        const response = await fetch(
-          `${supabaseUrl}/rest/v1/rpc/dalet_civilizations_slice`,
-          {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              apikey: supabaseAnonKey,
-              Authorization: `Bearer ${supabaseAnonKey}`,
-            },
-            body: JSON.stringify({
-              p_search_query: filter.searchQuery,
-              p_region: filter.region,
-            }),
-          },
-        );
-
-        if (response.ok) {
-          const remote = (await response.json()) as Partial<CivilizationDatasetSlice> | null;
-          if (remote && Array.isArray(remote.items)) {
-            const slice: CivilizationDatasetSlice = {
-              items: remote.items,
-              supabaseConnected: true,
-              notice: 'Catálogo de povos e civilizações sincronizado via Supabase.',
-            };
-            cache.set(cacheKey, slice);
-            return slice;
-          }
-        }
-      } catch {
-        // Fallback silencioso para catálogo verificado local
-      }
-    }
-
     const query = normalizeText(filter.searchQuery);
 
     const items = BIBLICAL_CIVILIZATIONS.filter((civ) => {

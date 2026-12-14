@@ -26,40 +26,6 @@ export function createChronologyProvider(): ChronologyDataProvider {
       new Set(CHRONOLOGY_EVENTS.flatMap((event) => event.keyCharacters)),
     ).sort((a, b) => a.localeCompare(b, 'pt-BR'));
 
-    if (supabaseUrl && supabaseAnonKey) {
-      try {
-        const response = await fetch(`${supabaseUrl}/rest/v1/rpc/dalet_chronology_slice`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            apikey: supabaseAnonKey,
-            Authorization: `Bearer ${supabaseAnonKey}`,
-          },
-          body: JSON.stringify({
-            p_search_query: filter.searchQuery,
-            p_testament: filter.testament,
-            p_era_id: filter.eraId,
-            p_character: filter.characterFilter,
-            p_only_divergent: filter.onlyDivergent,
-          }),
-        });
-
-        if (response.ok) {
-          const remote = (await response.json()) as Partial<ChronologyDatasetSlice> | null;
-          if (remote && Array.isArray(remote.events)) {
-            return {
-              events: remote.events,
-              availableCharacters: remote.availableCharacters ?? allCharacters,
-              supabaseConnected: true,
-              notice: 'Linha cronológica sincronizada via Supabase.',
-            };
-          }
-        }
-      } catch {
-        // Fallback silencioso para o catálogo local verificado
-      }
-    }
-
     const query = normalizeText(filter.searchQuery);
 
     const events = CHRONOLOGY_EVENTS.filter((event) => {

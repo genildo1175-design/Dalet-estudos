@@ -38,48 +38,6 @@ export function createTabernacleProvider(): TabernacleDataProvider {
       return cached;
     }
 
-    if (supabaseUrl && supabaseAnonKey) {
-      try {
-        const response = await fetch(
-          `${supabaseUrl}/rest/v1/rpc/dalet_tabernacle_slice`,
-          {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              apikey: supabaseAnonKey,
-              Authorization: `Bearer ${supabaseAnonKey}`,
-            },
-            body: JSON.stringify({
-              p_search_query: filter.searchQuery,
-              p_category: filter.category,
-            }),
-          },
-        );
-
-        if (response.ok) {
-          const remote = (await response.json()) as Partial<TabernacleDatasetSlice> | null;
-          if (
-            remote &&
-            Array.isArray(remote.elements) &&
-            Array.isArray(remote.comparisons) &&
-            Array.isArray(remote.historyTimeline)
-          ) {
-            const slice: TabernacleDatasetSlice = {
-              elements: remote.elements,
-              comparisons: remote.comparisons,
-              historyTimeline: remote.historyTimeline,
-              supabaseConnected: true,
-              notice: 'Acervo do Tabernáculo e Templos sincronizado via Supabase.',
-            };
-            cache.set(cacheKey, slice);
-            return slice;
-          }
-        }
-      } catch {
-        // Fallback silencioso para acervo estruturado local
-      }
-    }
-
     const query = normalizeText(filter.searchQuery);
 
     const elements = SANCTUARY_ELEMENTS.filter((item) => {
