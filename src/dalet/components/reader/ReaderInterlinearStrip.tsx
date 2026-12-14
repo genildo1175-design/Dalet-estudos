@@ -269,7 +269,10 @@ export const ReaderInterlinearStrip = memo(function ReaderInterlinearStrip({
 
   return (
     <div
-      className="mt-1.5 w-full min-w-0"
+      // `dalet-interlinear-fixa`: a faixa não acompanha a escala da
+      // letra da interface (controle Aa do cabeçalho, 14 dez 2026);
+      // o congelamento mora em dalet-theme.css.
+      className="dalet-interlinear-fixa mt-1.5 w-full min-w-0"
       style={
         {
           contentVisibility: 'auto',

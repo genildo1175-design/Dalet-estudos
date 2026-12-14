@@ -60,6 +60,21 @@
   --dalet-font-display: 'Cormorant Garamond', Georgia, serif;
   --dalet-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --dalet-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Escala da letra da interface (controle Aa do cabeçalho, serviço
+     appAppearance.ts). O valor aqui é só o padrão antes do serviço
+     aplicar a escolha salva: 1.15 = 115%. */
+  --dalet-font-scale: 1.15;
+}
+
+/*
+ * Estilo "Leitura confortável" do controle Aa: o texto das páginas
+ * troca para Lora (já carregada no index.html). Títulos continuam
+ * Cormorant Garamond e o texto bíblico continua com a família do
+ * menu Aa do Leitor, sem relação com este ajuste.
+ */
+html[data-dalet-font-style='confortavel'] {
+  --dalet-font-sans: 'Lora', Georgia, 'Times New Roman', serif;
 }
 
 /*
@@ -301,6 +316,12 @@ html[data-dalet-theme='dark'][data-dalet-linked-color='marrom'],
 html[data-dalet-theme='black'][data-dalet-linked-color='marrom'] { --dalet-linked-word: #E0B07F; }
 
 @layer base {
+  /* Padrão da escala da letra antes de o serviço aplicar a escolha
+     salva (appAppearance.ts sobrescreve com estilo inline). */
+  html {
+    font-size: 115%;
+  }
+
   html,
   body {
     background-color: var(--dalet-ivory);
@@ -453,4 +474,78 @@ html[data-dalet-theme='black'][data-dalet-linked-color='marrom'] { --dalet-linke
   .dalet-window-fullscreen {
     animation: none !important;
   }
+}
+
+/*
+ * Escala da letra da interface nos textos em px fixo (14 dez 2026).
+ *
+ * O controle Aa do cabeçalho (appAppearance.ts) mexe na fonte raiz:
+ * tudo que é rem cresce junto. Mas há 782 textos em px fixo
+ * (`text-[11px]` e semelhantes, 22 tamanhos distintos) que não
+ * acompanhariam — são justamente os mais miúdos. Esta regra central
+ * única multiplica cada tamanho conhecido por --dalet-font-scale,
+ * sem reescrever os 101 arquivos. As regras ficam FORA de camada
+ * (@layer) de propósito: assim vencem as utilidades do Tailwind,
+ * que vivem em camada.
+ *
+ * MANUTENÇÃO: se um dia surgir um `text-[Npx]` novo fora desta lista,
+ * ele NÃO escala até entrar aqui. O script de cobertura da etapa
+ * confere a lista contra o código; ao adicionar tamanho novo,
+ * acrescente a linha correspondente (e a variante, se houver).
+ *
+ * O texto bíblico do Leitor é px inline (Aa próprio) e não passa
+ * por aqui. Rótulos do mapa do Atlas são px inline do MapLibre e
+ * também não escalam. A faixa interlinear fica como está: ver o
+ * congelamento no fim deste bloco.
+ */
+.text-\[8px\] { font-size: calc(8px * var(--dalet-font-scale, 1.15)); }
+.text-\[9px\] { font-size: calc(9px * var(--dalet-font-scale, 1.15)); }
+.text-\[9\.5px\] { font-size: calc(9.5px * var(--dalet-font-scale, 1.15)); }
+.text-\[10px\] { font-size: calc(10px * var(--dalet-font-scale, 1.15)); }
+.text-\[11px\] { font-size: calc(11px * var(--dalet-font-scale, 1.15)); }
+.text-\[11\.5px\] { font-size: calc(11.5px * var(--dalet-font-scale, 1.15)); }
+.text-\[12px\] { font-size: calc(12px * var(--dalet-font-scale, 1.15)); }
+.text-\[12\.5px\] { font-size: calc(12.5px * var(--dalet-font-scale, 1.15)); }
+.text-\[13px\] { font-size: calc(13px * var(--dalet-font-scale, 1.15)); }
+.text-\[14px\] { font-size: calc(14px * var(--dalet-font-scale, 1.15)); }
+.text-\[15px\] { font-size: calc(15px * var(--dalet-font-scale, 1.15)); }
+.text-\[16px\] { font-size: calc(16px * var(--dalet-font-scale, 1.15)); }
+.text-\[17px\] { font-size: calc(17px * var(--dalet-font-scale, 1.15)); }
+.text-\[18px\] { font-size: calc(18px * var(--dalet-font-scale, 1.15)); }
+.text-\[19px\] { font-size: calc(19px * var(--dalet-font-scale, 1.15)); }
+.text-\[20px\] { font-size: calc(20px * var(--dalet-font-scale, 1.15)); }
+.text-\[21px\] { font-size: calc(21px * var(--dalet-font-scale, 1.15)); }
+.text-\[22px\] { font-size: calc(22px * var(--dalet-font-scale, 1.15)); }
+.text-\[24px\] { font-size: calc(24px * var(--dalet-font-scale, 1.15)); }
+.text-\[26px\] { font-size: calc(26px * var(--dalet-font-scale, 1.15)); }
+.text-\[64px\] { font-size: calc(64px * var(--dalet-font-scale, 1.15)); }
+.text-\[104px\] { font-size: calc(104px * var(--dalet-font-scale, 1.15)); }
+
+/* Variantes responsivas dos tamanhos em px que existem hoje no
+   código. Precisam vir depois das regras-base, também fora de
+   camada, senão a regra-base venceria a variante do Tailwind. */
+@media (min-width: 380px) {
+  .min-\[380px\]\:text-\[13px\] { font-size: calc(13px * var(--dalet-font-scale, 1.15)); }
+}
+@media (min-width: 40rem) {
+  .sm\:text-\[11px\] { font-size: calc(11px * var(--dalet-font-scale, 1.15)); }
+  .sm\:text-\[13px\] { font-size: calc(13px * var(--dalet-font-scale, 1.15)); }
+  .sm\:text-\[15px\] { font-size: calc(15px * var(--dalet-font-scale, 1.15)); }
+  .sm\:text-\[22px\] { font-size: calc(22px * var(--dalet-font-scale, 1.15)); }
+}
+
+/* Faixa interlinear congelada (decisão de 14 dez 2026: fica como
+   está nesta etapa). A classe marcadora mora no contêiner da faixa
+   em ReaderInterlinearStrip.tsx; aqui os tamanhos de dentro dela
+   voltam ao valor original, sem a escala. Só a fonte congela:
+   respiros em rem acompanham a interface, sem apertar os cartões. */
+.dalet-interlinear-fixa .text-\[10px\] { font-size: 10px; }
+.dalet-interlinear-fixa .text-\[11px\] { font-size: 11px; }
+.dalet-interlinear-fixa .text-\[20px\] { font-size: 20px; }
+.dalet-interlinear-fixa .text-xs { font-size: 12px; }
+@media (min-width: 40rem) {
+  .dalet-interlinear-fixa .sm\:text-\[11px\] { font-size: 11px; }
+  .dalet-interlinear-fixa .sm\:text-\[13px\] { font-size: 13px; }
+  .dalet-interlinear-fixa .sm\:text-\[22px\] { font-size: 22px; }
+  .dalet-interlinear-fixa .sm\:text-xs { font-size: 12px; }
 }
