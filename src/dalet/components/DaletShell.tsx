@@ -19,6 +19,7 @@ import { parseBibleReference } from '../services/advancedSearchService';
 import { DaletBottomNav, type DaletBottomTabId } from './DaletBottomNav';
 import { DaletNavigationMenu } from './DaletNavigationMenu';
 import { WorkspaceHeader } from './WorkspaceHeader';
+import { ReaderMusic } from './ReaderMusic';
 import {
   goBackNavigation,
   goForwardNavigation,
@@ -389,6 +390,9 @@ export function DaletShell() {
           />
         </div>
       </div>
+
+      {/* Música da leitura no shell: continua entre telas. */}
+      <ReaderMusic />
 
       <DaletBottomNav
         activeModuleId={activeModuleId}

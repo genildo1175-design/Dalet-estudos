@@ -9,6 +9,7 @@ import { DaletIcon, type DaletIconName } from '../../ui';
 import { DaletBottomSheet } from '../../ui/DaletBottomSheet';
 import type { BiblicalBook } from '../../data/biblicalBooks';
 import { buildReaderToolItems } from './ReaderToolsRail';
+import { setReaderMusicPanelOpen } from '../../services/readerMusicService';
 import type {
   ReaderStudyToolId,
   ReaderStudyToolRequest,
@@ -66,6 +67,16 @@ export function ReaderToolsMenu({
     icon: DaletIconName;
     onClick: () => void;
   }> = [
+    {
+      id: 'musica',
+      label: 'Música instrumental',
+      description: 'Fundo suave opcional para ler ou ouvir',
+      icon: 'music',
+      onClick: () => {
+        onClose();
+        setReaderMusicPanelOpen(true);
+      },
+    },
     {
       id: 'descobrir',
       label: 'Descobrir',

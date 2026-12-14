@@ -35,6 +35,7 @@ import {
   Menu,
   MessageSquareText,
   Minus,
+  Music,
   MoreHorizontal,
   Palette,
   PanelRightClose,
@@ -120,7 +121,8 @@ export type DaletIconName =
   | 'more'
   | 'wrench'
   | 'headphones'
-  | 'pencil';
+  | 'pencil'
+  | 'music';
 
 interface DaletIconProps extends Omit<LucideProps, 'ref'> {
   name: DaletIconName;
@@ -186,6 +188,7 @@ const ICON_COMPONENTS = {
   wrench: Wrench,
   headphones: Headphones,
   pencil: PenLine,
+  music: Music,
 } as const;
 
 /**

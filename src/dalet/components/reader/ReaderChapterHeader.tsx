@@ -27,6 +27,10 @@ import { DaletBottomSheet } from '../../ui/DaletBottomSheet';
 import { DaletBackArrow } from '../../ui/DaletBackArrow';
 import { ReaderReadingSettings } from './ReaderReadingSettings';
 import type { DaletModuleId } from '../../types/navigation';
+import {
+  setReaderMusicPanelOpen,
+  useReaderMusic,
+} from '../../services/readerMusicService';
 
 export interface ReaderChapterHeaderProps {
   annotationMode: boolean;
@@ -154,6 +158,7 @@ export function ReaderChapterHeader({
     return () => query.removeEventListener('change', onChange);
   }, []);
 
+  const readerMusic = useReaderMusic();
   const readingSettings = (
     <ReaderReadingSettings
       fontSizePx={fontSizePx}
@@ -282,6 +287,21 @@ export function ReaderChapterHeader({
                   name={audioOpen && audioStatus === 'playing' ? 'pause' : 'play'}
                   size={16}
                 />
+              </button>
+              <button
+                type="button"
+                onClick={() => setReaderMusicPanelOpen(true)}
+                aria-haspopup="dialog"
+                aria-expanded={readerMusic.panelOpen}
+                aria-label="Música instrumental opcional da leitura"
+                title="Música instrumental"
+                className={`inline-flex h-8 w-8 items-center justify-center rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                  readerMusic.status === 'playing' || readerMusic.panelOpen
+                    ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                    : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)]'
+                }`}
+              >
+                <DaletIcon name="music" size={16} />
               </button>
               <button
                 type="button"
