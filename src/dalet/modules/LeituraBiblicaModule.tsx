@@ -8,6 +8,7 @@ import {
   type CSSProperties,
 } from 'react';
 import { DaletIcon } from '../ui';
+import { DaletBackArrow } from '../ui/DaletBackArrow';
 import type { VerseAnnotation } from '../components/VerseStudyPanel';
 import type { WordStudyContext } from '../components/WordStudySheet';
 import { ReaderWebSidebar } from '../components/reader/ReaderWebSidebar';
@@ -124,6 +125,7 @@ export default function LeituraBiblicaModule({
   selectedTool,
   onSelectTool,
   onNavigateModule,
+  onGoBack,
 }: DaletModuleProps) {
   const [homeTheme, toggleHomeTheme, setHomeTheme] = useDaletHomeTheme();
   const bibleService = useMemo(() => getBiblicalTextService(), []);
@@ -1820,7 +1822,8 @@ export default function LeituraBiblicaModule({
           </button>
 
         {readerHeaderCollapsed && (
-          <div className="flex h-11 items-center">
+          <div className="flex h-11 items-center gap-2">
+            {onGoBack && <DaletBackArrow onGoBack={onGoBack} />}
             <button
               type="button"
               onClick={openBookSelector}
@@ -1869,6 +1872,7 @@ export default function LeituraBiblicaModule({
         displayPrefs={displayPrefs}
         onChangeDisplayPrefs={updateDisplayPrefs}
         loadingChapter={loadingChapter}
+        onGoBack={onGoBack}
         onOpenToolsMenu={() => setToolsMenuOpen(true)}
         onCollapseHeader={toggleReaderHeaderCollapsed}
         onFocusWebSearch={focusWebSearch}
