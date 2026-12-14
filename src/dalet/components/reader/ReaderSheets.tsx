@@ -49,18 +49,69 @@ const VerseScopeSheet = lazy(() =>
   })),
 );
 
+/**
+ * Alvo completo da anotação escrita, congelado ao abrir o editor.
+ *
+ * Na web (≥1024px) a janela não é modal: o Leitor atrás continua livre
+ * e pode trocar de livro, capítulo ou tradução com o editor aberto.
+ * Por isso título, texto mostrado, salvamento, apagar e desfazer usam
+ * só este alvo — nunca o livro/capítulo atuais do Leitor, que fariam a
+ * nota cair no versículo errado. `initialText` é a nota salva no
+ * momento da abertura, para saber se o rascunho foi alterado.
+ */
+export interface AnnotationNoteTarget {
+  bookId: string;
+  bookName: string;
+  chapter: number;
+  verse: number;
+  verseText: string;
+  translationId: BibleTranslationId;
+  translationShortLabel: string;
+  initialText: string;
+}
+
+const ANNOTATION_NOTE_INPUT_ID = 'annotation-note-input';
+
+/**
+ * Rascunho alterado: compara sem espaços das pontas, porque salvar
+ * também apara as pontas — espaço a mais não é alteração a proteger.
+ */
+export function annotationNoteIsDirty(
+  target: AnnotationNoteTarget | null,
+  draft: string,
+): boolean {
+  return target !== null && draft.trim() !== target.initialText.trim();
+}
+
+/**
+ * Devolve o foco ao campo da anotação (e, pelo foco, a casca traz a
+ * janela para a frente). No quadro seguinte, para o clique que foi
+ * barrado não ficar com o foco no texto atrás.
+ */
+export function focusAnnotationNoteField() {
+  requestAnimationFrame(() => {
+    document
+      .getElementById(ANNOTATION_NOTE_INPUT_ID)
+      ?.focus({ preventScroll: true });
+  });
+}
+
 export interface ReaderSheetsProps {
+  annotationNoteDiscardConfirm: boolean;
   annotationNoteDraft: string;
-  annotationNoteVerse: number | null;
+  annotationNoteNotice: string | null;
+  annotationNoteTarget: AnnotationNoteTarget | null;
   annotationsList: VerseAnnotation[];
   bookSelectorOpen: boolean;
   chapterSearchMatches: ReaderVerse[];
   chapterSearchOpen: boolean;
   chapterSearchQuery: string;
+  closeAnnotationNote: () => void;
   copiedKey: string | null;
   currentBook: BiblicalBook;
   currentChapter: number;
   currentEdition: BibleTranslationInfo;
+  discardAnnotationNote: () => void;
   favoriteList: Array<ReaderFavoriteEntry & { key: string }>;
   favoritesByKey: Record<string, ReaderFavoriteEntry>;
   fontSizePx: number;
@@ -74,6 +125,7 @@ export interface ReaderSheetsProps {
   handleToggleFavorite: (verseOverride?: ReaderVerse) => void;
   highlightsByKey: Record<string, VerseHighlightTone>;
   notesByKey: Record<string, VerseAnnotation>;
+  onAnnotationNoteDraftChange: (text: string) => void;
   onNavigateModule: (moduleId: DaletModuleId) => void;
   openBookSelector: () => void;
   openWordStudy: (rawWord: string, verseNumber: number, verseText: string, initialStrongCode?: string, wordContentIndex?: number | null) => void;
@@ -86,8 +138,6 @@ export interface ReaderSheetsProps {
   selectedVerse: ReaderVerse | null;
   selectedVerseKey: string | null;
   selectedVerseNumber: number | null;
-  setAnnotationNoteDraft: Dispatch<SetStateAction<string>>;
-  setAnnotationNoteVerse: Dispatch<SetStateAction<number | null>>;
   setBookSelectorOpen: Dispatch<SetStateAction<boolean>>;
   setChapterSearchOpen: Dispatch<SetStateAction<boolean>>;
   setChapterSearchQuery: Dispatch<SetStateAction<string>>;
@@ -106,17 +156,21 @@ export interface ReaderSheetsProps {
 }
 
 export function ReaderSheets({
+  annotationNoteDiscardConfirm,
   annotationNoteDraft,
-  annotationNoteVerse,
+  annotationNoteNotice,
+  annotationNoteTarget,
   annotationsList,
   bookSelectorOpen,
   chapterSearchMatches,
   chapterSearchOpen,
   chapterSearchQuery,
+  closeAnnotationNote,
   copiedKey,
   currentBook,
   currentChapter,
   currentEdition,
+  discardAnnotationNote,
   favoriteList,
   favoritesByKey,
   fontSizePx,
@@ -130,6 +184,7 @@ export function ReaderSheets({
   handleToggleFavorite,
   highlightsByKey,
   notesByKey,
+  onAnnotationNoteDraftChange,
   onNavigateModule,
   openBookSelector,
   openWordStudy,
@@ -142,8 +197,6 @@ export function ReaderSheets({
   selectedVerse,
   selectedVerseKey,
   selectedVerseNumber,
-  setAnnotationNoteDraft,
-  setAnnotationNoteVerse,
   setBookSelectorOpen,
   setChapterSearchOpen,
   setChapterSearchQuery,
@@ -178,10 +231,33 @@ export function ReaderSheets({
     query.addEventListener('change', onChange);
     return () => query.removeEventListener('change', onChange);
   }, []);
+  // Esc das páginas inteiras da web (estudo do versículo e ficha da
+  // palavra): elas não passam pela casca comum, então o Esc delas
+  // continua aqui — mas só delas. A casca cuida do Esc das janelas não
+  // modais (só a focada responde); esta escuta nunca fecha a página
+  // com o foco numa janela da casca (ex.: Esc no seletor de livros ou
+  // na anotação), nem com o foco no texto atrás. Sem foco em lugar
+  // nenhum (corpo da página), fecha a página da frente, como antes —
+  // a menos que haja janela da casca aberta, porque aí o Esc é de quem
+  // estiver focado, e ninguém está.
   useEffect(() => {
     if (!isWebWidth || (!wordStudy && !studyPanelOpen)) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
+      if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing) {
+        return;
+      }
+      const target = event.target instanceof Element ? event.target : null;
+      if (target?.closest('[data-dalet-bottom-sheet="true"]')) return;
+      if (target?.closest('[data-dalet-word-page="true"]')) {
+        setWordStudy(null);
+        return;
+      }
+      if (target?.closest('[data-dalet-verse-study-page="true"]')) {
+        setStudyPanelOpen(false);
+        return;
+      }
+      if (target !== document.body && target !== document.documentElement) return;
+      if (document.querySelector('[data-dalet-bottom-sheet="true"]')) return;
       if (wordStudy) setWordStudy(null);
       else setStudyPanelOpen(false);
     };
@@ -561,50 +637,80 @@ export function ReaderSheets({
       </DaletBottomSheet>
 
       {/* Bottom Sheet de seleção dos 66 livros, capítulos e versículos */}
-      {/* Editor da anotação escrita do modo de anotações */}
+      {/* Editor da anotação escrita do modo de anotações. Tudo aqui
+          usa o alvo congelado ao abrir: na web o Leitor atrás pode
+          trocar de livro, capítulo ou tradução sem mudar o título, o
+          texto mostrado nem o destino da nota. Fechar (X, Esc, fundo
+          ou arraste no celular, Cancelar) com rascunho alterado não
+          descarta em silêncio: avisa no rodapé e só o botão explícito
+          "Descartar alterações" fecha sem salvar. */}
       <DaletBottomSheet
-        isOpen={annotationNoteVerse !== null}
-        onClose={() => setAnnotationNoteVerse(null)}
+        isOpen={annotationNoteTarget !== null}
+        onClose={closeAnnotationNote}
         size="md"
-        subtitle="ANOTAÇÃO · NESTE APARELHO, SEM SINCRONIZAÇÃO"
+        subtitle={
+          annotationNoteTarget
+            ? `ANOTAÇÃO · ${annotationNoteTarget.translationShortLabel} · NESTE APARELHO, SEM SINCRONIZAÇÃO`
+            : 'ANOTAÇÃO · NESTE APARELHO, SEM SINCRONIZAÇÃO'
+        }
         title={
-          annotationNoteVerse !== null
-            ? `${currentBook.name} ${currentChapter}:${annotationNoteVerse}`
+          annotationNoteTarget
+            ? `${annotationNoteTarget.bookName} ${annotationNoteTarget.chapter}:${annotationNoteTarget.verse}`
             : 'Anotação'
         }
         ariaLabel="Editar anotação do versículo"
         contentClassName="p-4 sm:p-5 space-y-3"
         footer={
-          <div className="flex items-center justify-between gap-2">
-            <DaletButton
-              variant="secondary"
-              size="sm"
-              onClick={() => setAnnotationNoteVerse(null)}
-            >
-              Cancelar
-            </DaletButton>
-            <DaletButton variant="primary" size="sm" onClick={saveAnnotationNote}>
-              Salvar anotação
-            </DaletButton>
+          <div className="space-y-2">
+            {annotationNoteNotice && (
+              <p
+                role="alert"
+                className="text-[13px] font-semibold leading-snug text-[var(--dalet-wine)]"
+              >
+                {annotationNoteNotice}
+              </p>
+            )}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              {annotationNoteDiscardConfirm ? (
+                <DaletButton
+                  variant="secondary"
+                  size="sm"
+                  onClick={discardAnnotationNote}
+                >
+                  Descartar alterações
+                </DaletButton>
+              ) : (
+                <DaletButton
+                  variant="secondary"
+                  size="sm"
+                  onClick={closeAnnotationNote}
+                >
+                  Cancelar
+                </DaletButton>
+              )}
+              <DaletButton variant="primary" size="sm" onClick={saveAnnotationNote}>
+                Salvar anotação
+              </DaletButton>
+            </div>
           </div>
         }
       >
-        {annotationNoteVerse !== null && (
+        {annotationNoteTarget && (
           <>
             <p className="font-serif text-base leading-relaxed text-[var(--dalet-ink)]">
-              {verses.find((v) => v.number === annotationNoteVerse)?.text}
+              {annotationNoteTarget.verseText}
             </p>
             <label
-              htmlFor="annotation-note-input"
+              htmlFor={ANNOTATION_NOTE_INPUT_ID}
               className="block text-xs font-semibold uppercase tracking-[0.06em] text-[var(--dalet-gold-700)]"
             >
               Sua anotação
             </label>
             <textarea
-              id="annotation-note-input"
+              id={ANNOTATION_NOTE_INPUT_ID}
               rows={5}
               value={annotationNoteDraft}
-              onChange={(e) => setAnnotationNoteDraft(e.target.value)}
+              onChange={(e) => onAnnotationNoteDraftChange(e.target.value)}
               placeholder="Escreva sua anotação para este versículo…"
               className="w-full rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border-strong)] p-3 text-base leading-relaxed text-[var(--dalet-ink)] placeholder:text-[var(--dalet-ink-subtle)] focus:outline-none focus:border-[var(--dalet-olive-700)] focus:ring-2 focus:ring-[var(--dalet-gold-500)]/30"
             />

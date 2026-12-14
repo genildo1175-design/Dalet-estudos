@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { SanctuaryElementEntry, TabernacleHostBridge } from './contracts';
+import { useDaletWindowMode } from '../ui/DaletBottomSheet';
 
 interface SanctuaryElementDossierPanelProps {
   element: SanctuaryElementEntry | null;
@@ -11,6 +12,12 @@ export function SanctuaryElementDossierPanel({
   hostBridge,
 }: SanctuaryElementDossierPanelProps) {
   const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null);
+  // Na janela da web (popup/gaveta/tela cheia) quem rola é o corpo
+  // da casca: a altura com rolagem própria abaixo (100vh menos
+  // 13rem, mais o cabeçalho da ficha) passa do corpo do popup e
+  // viraria segunda rolagem dentro dele, e o sticky do `xl:` era
+  // para coluna fixa da página. No celular fica como hoje.
+  const { isWeb } = useDaletWindowMode();
 
   if (!element) {
     return (
@@ -33,7 +40,9 @@ export function SanctuaryElementDossierPanel({
   return (
     <aside
       aria-labelledby="element-dossier-title"
-      className="rounded-xl border border-[#E5E3DC] bg-white xl:sticky xl:top-4 dark:border-[#323B36] dark:bg-[#1D2320]"
+      className={`rounded-xl border border-[#E5E3DC] bg-white ${
+        isWeb ? '' : 'xl:sticky xl:top-4'
+      } dark:border-[#323B36] dark:bg-[#1D2320]`}
     >
       {/* Cabeçalho editorial sem pílulas estáticas */}
       <header className="border-b border-[#EFECE4] bg-[#FAF8F2] p-5 dark:border-[#323B36] dark:bg-[#242B27]">
@@ -64,7 +73,11 @@ export function SanctuaryElementDossierPanel({
         </p>
       </header>
 
-      <div className="max-h-[calc(100vh-13rem)] space-y-4 overflow-y-auto p-5 text-sm leading-relaxed text-[#383C34] dark:text-[#D5DAD2]">
+      <div
+        className={`space-y-4 p-5 text-sm leading-relaxed text-[#383C34] dark:text-[#D5DAD2] ${
+          isWeb ? '' : 'max-h-[calc(100vh-13rem)] overflow-y-auto'
+        }`}
+      >
         {/* Ilustração didática sob demanda com aviso epistêmico obrigatório */}
         {element.didacticImageUrl && (
           <figure className="overflow-hidden rounded-lg border border-[#E5E3DC] bg-[#F7F4EC] dark:border-[#323B36] dark:bg-[#161B18]">

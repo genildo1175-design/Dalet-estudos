@@ -12,6 +12,7 @@ import type {
   HebrewLexiconEntry,
   HebrewLexiconHostBridge,
 } from './contracts';
+import { useDaletWindowMode } from '../ui/DaletBottomSheet';
 
 export interface HebrewLexicalSheetProps {
   entry: HebrewLexiconEntry;
@@ -33,6 +34,14 @@ export function HebrewLexicalSheet({
   onSelectEntryByStrong,
 }: HebrewLexicalSheetProps) {
   const primaryStrong = entry.strongNumbers[0];
+  // Gaveta da web (720px): o `lg:` olha a janela do navegador
+  // (≥1024px), não a gaveta, e as seções lado a lado (7+5 de 12,
+  // a menor com ~220px úteis) ficariam apertadas. Na gaveta cada
+  // seção ocupa a linha inteira e o cabeçalho empilha; popup
+  // (896px, a largura de hoje), tela cheia e celular não mudam.
+  // As grades de 3 em largura total (~600px úteis) cabem e ficam.
+  const { mode } = useDaletWindowMode();
+  const isDrawer = mode === 'drawer';
 
   return (
     <article className="min-w-0 space-y-6">
@@ -58,7 +67,11 @@ export function HebrewLexicalSheet({
 
       {/* Cabeçalho principal do verbete */}
       <section className="min-w-0 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 sm:p-8">
-        <div className="flex min-w-0 flex-col gap-6 border-b border-[var(--dalet-border)] pb-6 lg:flex-row lg:items-end lg:justify-between">
+        <div
+          className={`flex min-w-0 flex-col gap-6 border-b border-[var(--dalet-border)] pb-6 ${
+            isDrawer ? '' : 'lg:flex-row lg:items-end lg:justify-between'
+          }`}
+        >
           <div className="min-w-0">
             <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold)]">
               {entry.partOfSpeech} · Antigo Testamento
@@ -181,7 +194,9 @@ export function HebrewLexicalSheet({
 
       {/* Definições lexicais + Morfologia e Forma Verbal */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 lg:col-span-7">
+        <section className={`rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 ${
+            isDrawer ? 'lg:col-span-12' : 'lg:col-span-7'
+          }`}>
           <h3 className="dalet-serif text-2xl font-semibold text-[var(--dalet-text)]">
             Definições Lexicais
           </h3>
@@ -242,7 +257,9 @@ export function HebrewLexicalSheet({
         </section>
 
         {/* Morfologia, Gênero, Singular/Plural, Forma Verbal e Raiz */}
-        <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 lg:col-span-5">
+        <section className={`rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 ${
+            isDrawer ? 'lg:col-span-12' : 'lg:col-span-5'
+          }`}>
           <div className="flex items-center gap-2">
             <Layers className="h-4 w-4 text-[var(--dalet-olive)]" strokeWidth={1.75} />
             <h3 className="dalet-serif text-2xl font-semibold text-[var(--dalet-text)]">
@@ -368,7 +385,9 @@ export function HebrewLexicalSheet({
       {/* Palavras derivadas + Acesso aos versículos */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Palavras derivadas */}
-        <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 lg:col-span-5">
+        <section className={`rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 ${
+            isDrawer ? 'lg:col-span-12' : 'lg:col-span-5'
+          }`}>
           <div className="flex items-center gap-2 border-b border-[var(--dalet-border)] pb-3">
             <GitBranch className="h-4 w-4 text-[var(--dalet-olive)]" strokeWidth={1.75} />
             <h3 className="dalet-serif text-2xl font-semibold text-[var(--dalet-text)]">
@@ -415,7 +434,9 @@ export function HebrewLexicalSheet({
         </section>
 
         {/* Acesso aos versículos */}
-        <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 lg:col-span-7">
+        <section className={`rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 ${
+            isDrawer ? 'lg:col-span-12' : 'lg:col-span-7'
+          }`}>
           <div className="flex items-center justify-between gap-3 border-b border-[var(--dalet-border)] pb-3">
             <div className="flex items-center gap-2">
               <BookOpen className="h-4 w-4 text-[var(--dalet-olive)]" strokeWidth={1.75} />

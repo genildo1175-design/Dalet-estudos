@@ -1,5 +1,6 @@
 import { getRelatedSymbols } from './symbolismProvider';
 import type { BiblicalSymbolEntry, SymbolismHostBridge } from './contracts';
+import { useDaletWindowMode } from '../ui/DaletBottomSheet';
 
 interface SymbolDossierPanelProps {
   entry: BiblicalSymbolEntry | null;
@@ -12,6 +13,12 @@ export function SymbolDossierPanel({
   onSelectSymbol,
   hostBridge,
 }: SymbolDossierPanelProps) {
+  // Na janela da web (popup/gaveta/tela cheia) quem rola é o corpo
+  // da casca: o sticky com altura e rolagem próprias do `xl:` —
+  // pensado para coluna fixa da página — viraria segunda rolagem
+  // dentro dela, com teto maior que o corpo do popup.
+  const { isWeb } = useDaletWindowMode();
+
   if (!entry) {
     return (
       <aside className="rounded-xl border border-[#E5E3DC] bg-white p-6 text-center xl:sticky xl:top-4 dark:border-[#323B36] dark:bg-[#1D2320]">
@@ -30,7 +37,11 @@ export function SymbolDossierPanel({
   return (
     <aside
       aria-labelledby="symbol-dossier-heading"
-      className="space-y-4 rounded-xl border border-[#E5E3DC] bg-white p-5 xl:sticky xl:top-4 xl:max-h-[calc(100vh-2rem)] xl:overflow-y-auto dark:border-[#323B36] dark:bg-[#1D2320]"
+      className={`space-y-4 rounded-xl border border-[#E5E3DC] bg-white p-5 ${
+        isWeb
+          ? ''
+          : 'xl:sticky xl:top-4 xl:max-h-[calc(100vh-2rem)] xl:overflow-y-auto'
+      } dark:border-[#323B36] dark:bg-[#1D2320]`}
     >
       {/* Cabeçalho sem pílulas decorativas */}
       <div className="border-b border-[#ECE8DD] pb-4 dark:border-[#323B36]">

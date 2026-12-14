@@ -12,6 +12,7 @@ import type {
   GreekLexiconEntry,
   GreekLexiconHostBridge,
 } from './contracts';
+import { useDaletWindowMode } from '../ui/DaletBottomSheet';
 
 export interface GreekLexicalSheetProps {
   entry: GreekLexiconEntry;
@@ -27,6 +28,14 @@ export function GreekLexicalSheet({
   onSelectEntryByStrong,
 }: GreekLexicalSheetProps) {
   const primaryStrong = entry.strongNumbers[0];
+  // Gaveta da web (720px): o `lg:` olha a janela do navegador
+  // (≥1024px), não a gaveta, e as seções lado a lado (7+5 de 12,
+  // a menor com ~220px úteis) ficariam apertadas. Na gaveta cada
+  // seção ocupa a linha inteira e o cabeçalho empilha; popup
+  // (896px, a largura de hoje), tela cheia e celular não mudam.
+  // As grades de 3 em largura total (~600px úteis) cabem e ficam.
+  const { mode } = useDaletWindowMode();
+  const isDrawer = mode === 'drawer';
 
   return (
     <article className="min-w-0 space-y-6">
@@ -52,7 +61,11 @@ export function GreekLexicalSheet({
 
       {/* Cabeçalho da entrada grega */}
       <section className="min-w-0 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 sm:p-8">
-        <div className="flex min-w-0 flex-col gap-6 border-b border-[var(--dalet-border)] pb-6 lg:flex-row lg:items-end lg:justify-between">
+        <div
+          className={`flex min-w-0 flex-col gap-6 border-b border-[var(--dalet-border)] pb-6 ${
+            isDrawer ? '' : 'lg:flex-row lg:items-end lg:justify-between'
+          }`}
+        >
           <div className="min-w-0">
             <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold)]">
               {entry.partOfSpeech} · Novo Testamento Grego
@@ -177,7 +190,9 @@ export function GreekLexicalSheet({
 
       {/* Definição lexical + Diferentes sentidos vs Flexões */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 lg:col-span-7">
+        <section className={`rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 ${
+            isDrawer ? 'lg:col-span-12' : 'lg:col-span-7'
+          }`}>
           <h3 className="dalet-serif text-2xl font-semibold text-[var(--dalet-text)]">
             Definição Lexical
           </h3>
@@ -233,7 +248,9 @@ export function GreekLexicalSheet({
         </section>
 
         {/* Classe gramatical, Flexões e Raiz */}
-        <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 lg:col-span-5">
+        <section className={`rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 ${
+            isDrawer ? 'lg:col-span-12' : 'lg:col-span-5'
+          }`}>
           <div className="flex items-center gap-2">
             <Layers className="h-4 w-4 text-[var(--dalet-olive)]" strokeWidth={1.75} />
             <h3 className="dalet-serif text-2xl font-semibold text-[var(--dalet-text)]">
@@ -289,7 +306,9 @@ export function GreekLexicalSheet({
 
       {/* Comparação de traduções + Palavras derivadas */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 lg:col-span-7">
+        <section className={`rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 ${
+            isDrawer ? 'lg:col-span-12' : 'lg:col-span-7'
+          }`}>
           <div className="flex items-center gap-2 border-b border-[var(--dalet-border)] pb-3">
             <Scale className="h-4 w-4 text-[var(--dalet-gold)]" strokeWidth={1.75} />
             <h3 className="dalet-serif text-2xl font-semibold text-[var(--dalet-text)]">
@@ -319,7 +338,9 @@ export function GreekLexicalSheet({
           </div>
         </section>
 
-        <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 lg:col-span-5">
+        <section className={`rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 ${
+            isDrawer ? 'lg:col-span-12' : 'lg:col-span-5'
+          }`}>
           <div className="flex items-center gap-2 border-b border-[var(--dalet-border)] pb-3">
             <GitBranch className="h-4 w-4 text-[var(--dalet-olive)]" strokeWidth={1.75} />
             <h3 className="dalet-serif text-2xl font-semibold text-[var(--dalet-text)]">
