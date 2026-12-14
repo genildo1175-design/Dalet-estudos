@@ -104,6 +104,10 @@ export function WorkspaceHeader({
             isHomeDark ? 'border-[#36403A]' : 'border-[var(--dalet-border)]'
           }`}
         />
+        {/* Na tela inicial não há lupa no topo (decisão de Genildo,
+            14 dez 2026): a busca da home é o campo grande da página,
+            e a lupa continua nas outras páginas e no Leitor. */}
+        {activeModule.id !== 'inicio' && (
         <button
           type="button"
           onClick={onOpenDiscover}
@@ -120,7 +124,7 @@ export function WorkspaceHeader({
         >
           <DaletIcon name="search" size={18} />
         </button>
-
+        )}
 
         {/* Aa: tamanho e estilo da letra do aplicativo inteiro, fora
             do Leitor bíblico (14 dez 2026). O texto bíblico continua
