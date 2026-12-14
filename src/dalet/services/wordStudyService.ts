@@ -662,9 +662,27 @@ function cleanVerseWord(raw: string): string {
  * de cada palavra de conteúdo. Mesma divisão que o Leitor já usava
  * (espaços fora dos botões, para não quebrar a seleção de texto).
  */
+/*
+ * Cache limitado da divisão de palavras (lote 2 de velocidade,
+ * 14 dez 2026): o mesmo texto de versículo é dividido uma vez e
+ * reaproveitado nos renders seguintes e nas ocorrências. O teto
+ * cobre um capítulo longo (Salmo 119, 176 versículos) com folga
+ * sem crescer sem limite numa sessão longa de leitura. Quem chama
+ * só lê o resultado — nunca mutar o array nem as partes.
+ */
+const SPLIT_VERSE_WORDS_CACHE_LIMIT = 512;
+const splitVerseWordsCache = new Map<string, VerseWordPart[]>();
+
 export function splitVerseWords(verseText: string): VerseWordPart[] {
+  const cached = splitVerseWordsCache.get(verseText);
+  if (cached) {
+    // Uso recente vai para o fim: a remoção tira o mais antigo.
+    splitVerseWordsCache.delete(verseText);
+    splitVerseWordsCache.set(verseText, cached);
+    return cached;
+  }
   let contentCounter = -1;
-  return verseText.split(/(\s+)/).map((part) => {
+  const parts = verseText.split(/(\s+)/).map((part) => {
     if (/^\s+$/.test(part)) {
       return { text: part, isSpace: true, clean: '', contentIndex: null };
     }
@@ -675,6 +693,12 @@ export function splitVerseWords(verseText: string): VerseWordPart[] {
     contentCounter += 1;
     return { text: part, isSpace: false, clean, contentIndex: contentCounter };
   });
+  splitVerseWordsCache.set(verseText, parts);
+  if (splitVerseWordsCache.size > SPLIT_VERSE_WORDS_CACHE_LIMIT) {
+    const oldest = splitVerseWordsCache.keys().next().value;
+    if (oldest !== undefined) splitVerseWordsCache.delete(oldest);
+  }
+  return parts;
 }
 
 const CONTENT_POS = new Set([

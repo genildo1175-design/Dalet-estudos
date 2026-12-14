@@ -200,6 +200,15 @@ export const ReaderInterlinearStrip = memo(function ReaderInterlinearStrip({
   useEffect(() => {
     const el = rowRef.current;
     if (!el || !expanded) return;
+    // Lote 2 de velocidade (14 dez 2026): roda do mouse só existe
+    // onde há ponteiro fino com hover. No celular, registrar um
+    // listener não passivo por faixa expandida era custo puro —
+    // "Sempre aberto" no Salmo 119 eram 176 listeners inúteis. O
+    // deslize por toque continua nativo e a web com mouse/trackpad
+    // mantém a roda convertida em rolagem lateral.
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      return;
+    }
     let snapTimer: number | undefined;
     const onWheel = (event: WheelEvent) => {
       // Trackpad já manda deltaX e a rolagem nativa resolve.
