@@ -174,14 +174,21 @@ export function ReaderChapterHeader({
 
   return (
     <>
-      {/* Cabeçalho compacto de 2 linhas com todos os ícones alinhados lado a lado */}
+      {/* Web: título à esquerda e todas as ferramentas na mesma
+          linha, ao lado do nome do livro (pedido de Genildo, 14 dez
+          2026). A faixa fixa alargou para até 1120px no módulo e é
+          o contêiner: abaixo de ~980px de faixa compacta (sem o
+          texto "Modo Estudo", subtítulo curto, título um degrau
+          menor) e, quando nem compacto cabe (~800px), o conjunto
+          das ferramentas desce inteiro para a segunda linha, como
+          antes — sem truncar o título nem encolher toques. */}
       <div ref={toolbarPopoversRef} className="relative">
         {/* Cabeçalho do capítulo — só na versão web (lg+) */}
         <section
           aria-label="Cabeçalho do capítulo"
-          className="hidden lg:flex flex-wrap items-start justify-between gap-x-5 gap-y-1.5"
+          className="hidden lg:flex flex-wrap items-start justify-between gap-x-5 gap-y-1.5 @max-[979px]:gap-x-3"
         >
-          <div className="flex min-w-0 items-start gap-2.5">
+          <div className="flex min-w-0 max-w-full shrink-0 items-start gap-2.5 @max-[979px]:gap-2">
             {onGoBack && <DaletBackArrow onGoBack={onGoBack} className="mt-1" />}
           <div className="min-w-0">
             <p className="text-[10px] font-semibold uppercase leading-tight tracking-[0.18em] text-[var(--dalet-gold-700)]">
@@ -197,10 +204,10 @@ export function ReaderChapterHeader({
               aria-haspopup="dialog"
               className="mt-0 flex items-baseline gap-1.5 rounded-md text-left cursor-pointer hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
             >
-              <span className="font-dalet-display text-4xl font-semibold leading-none text-[var(--dalet-olive-950)]">
+              <span className="font-dalet-display text-4xl font-semibold leading-none text-[var(--dalet-olive-950)] @max-[979px]:text-3xl">
                 {currentBook.name}
               </span>
-              <span className="font-dalet-display text-4xl font-semibold leading-none text-[var(--dalet-gold-600)]">
+              <span className="font-dalet-display text-4xl font-semibold leading-none text-[var(--dalet-gold-600)] @max-[979px]:text-3xl">
                 {currentChapter}
               </span>
               <DaletIcon
@@ -211,19 +218,25 @@ export function ReaderChapterHeader({
             </button>
             <p className="mt-0.5 text-[13px] leading-tight text-[var(--dalet-ink-muted)]">
               {verses.length > 0 ? `${verses.length} versículos · ` : ''}
-              {currentEdition.name}
+              <span className="@max-[979px]:hidden">
+                {currentEdition.name}
+              </span>
+              <span className="hidden @max-[979px]:inline">
+                {currentEdition.shortLabel}
+              </span>
             </p>
           </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
+          <div className="flex max-w-full shrink-0 flex-wrap items-center gap-2.5 pt-0.5 @max-[979px]:gap-2">
             <button
               type="button"
               role="switch"
               aria-checked={studyMode}
+              aria-label="Modo Estudo"
               onClick={() => setStudyMode((prev) => !prev)}
               title="Destaca as palavras com ligação confirmada ao original (hebraico/grego)"
-              className="flex items-center gap-2.5 rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] py-1.5 pl-1.5 pr-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              className="flex items-center gap-2.5 rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] py-1.5 pl-1.5 pr-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] @max-[979px]:pr-1.5"
             >
               <span
                 aria-hidden="true"
@@ -239,7 +252,7 @@ export function ReaderChapterHeader({
                   }`}
                 />
               </span>
-              <span className="text-sm font-medium text-[var(--dalet-olive-950)]">
+              <span className="text-sm font-medium text-[var(--dalet-olive-950)] @max-[979px]:hidden">
                 Modo Estudo
               </span>
             </button>
