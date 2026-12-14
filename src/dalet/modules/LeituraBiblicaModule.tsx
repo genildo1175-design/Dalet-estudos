@@ -1898,24 +1898,23 @@ export default function LeituraBiblicaModule({
           (pt-1.5/lg:pt-2) para o título ficar encostado no topo e o
           texto ganhar altura de leitura (pedido de 13 dez 2026). */}
       <div className="relative min-w-0 flex-1 lg:overflow-y-auto lg:px-10 lg:pb-7 lg:pt-0 xl:px-14">
-      <div
-        className="mx-auto w-full max-w-[800px] space-y-3 px-4 sm:px-6 lg:px-0"
-        style={
-          {
-            '--dalet-reader-sticky-height': `${stickyHeaderHeight}px`,
-          } as CSSProperties
-        }
-      >
       {/* Cabeçalho fixo: só ele fica parado no topo, com linha
           divisória embaixo; cartões do capítulo e texto rolam por
           baixo (14 dez 2026). A seta recolhe o cabeçalho para uma
           faixa fina com livro/capítulo fixos lá em cima e traz de
           volta; no modo de anotações a barra escura continua visível
-          mesmo com o cabeçalho recolhido. */}
+          mesmo com o cabeçalho recolhido. Na web a faixa do
+          cabeçalho alarga até 1120px (título à esquerda e todas as
+          ferramentas na mesma linha, pedido de Genildo em 14 dez
+          2026); texto e cartões continuam na coluna de 800px
+          abaixo. A faixa é o contêiner de largura: compactação e
+          quebra para a segunda linha olham a largura real dela
+          (menu lateral/Detalhes), não só a da janela. Abaixo de
+          1024px nada muda: mesma largura e respiros de antes. */}
       <div
         ref={stickyHeaderRef}
         id="dalet-reader-fixed-header"
-        className={`sticky top-0 z-40 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 ${
+        className={`sticky top-0 z-40 mx-auto w-full max-w-[800px] px-4 sm:px-6 lg:max-w-[1120px] lg:px-0 lg:@container ${
           readerHeaderCollapsed && !annotationMode
             ? // Recolhido: faixa fina com fundo opaco do tema e
               // livro/capítulo fixos, SEM a linha divisória cortando
@@ -1969,7 +1968,7 @@ export default function LeituraBiblicaModule({
         {readerHeaderCollapsed && (
           // pr-9 reserva o lugar da seta de expandir (absoluta) no
           // celular; na web ela flutua fora da coluna.
-          <div className="flex h-11 items-center gap-1.5 pr-9 lg:pr-2">
+          <div className="flex h-11 items-center gap-1.5 pr-9 lg:mx-auto lg:max-w-[800px] lg:pr-2">
             {onGoBack && <DaletBackArrow onGoBack={onGoBack} />}
             <button
               type="button"
@@ -2065,7 +2064,7 @@ export default function LeituraBiblicaModule({
         )}
 
         {annotationMode && (
-          <div className="mt-2">
+          <div className="mt-2 lg:mx-auto lg:max-w-[800px]">
       <ReaderAnnotationBar
         annotationHelpOpen={annotationHelpOpen}
         annotationMode={annotationMode}
@@ -2083,6 +2082,14 @@ export default function LeituraBiblicaModule({
         )}
       </div>
 
+      <div
+        className="mx-auto mt-3 w-full max-w-[800px] space-y-3 px-4 sm:px-6 lg:px-0"
+        style={
+          {
+            '--dalet-reader-sticky-height': `${stickyHeaderHeight}px`,
+          } as CSSProperties
+        }
+      >
       {/* Cartões do capítulo (mini-mapa, Resumo do livro, Chave
           Exegética e Comentários) fora do bloco fixo: fazem parte do
           texto e sobem junto na rolagem, no celular e na web
