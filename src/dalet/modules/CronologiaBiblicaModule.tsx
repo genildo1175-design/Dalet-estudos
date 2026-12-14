@@ -12,6 +12,8 @@ export default function CronologiaBiblicaModule({
   onSelectTool,
   onNavigateModule,
   onOpenContextPanel,
+  initialSectionId,
+  sectionRequestNonce,
 }: DaletModuleProps) {
   const provider = useMemo(() => createChronologyProvider(), []);
 
@@ -39,5 +41,12 @@ export default function CronologiaBiblicaModule({
     [onNavigateModule, onOpenContextPanel, onSelectTool],
   );
 
-  return <ChronologyWorkspaceView provider={provider} hostBridge={hostBridge} />;
+  return (
+    <ChronologyWorkspaceView
+      provider={provider}
+      hostBridge={hostBridge}
+      initialSectionId={initialSectionId}
+      sectionRequestNonce={sectionRequestNonce}
+    />
+  );
 }

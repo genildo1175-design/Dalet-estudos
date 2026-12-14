@@ -1,11 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type FormEvent,
-} from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   BookMarked,
@@ -16,7 +9,6 @@ import {
   Search,
   SlidersHorizontal,
   Sparkles,
-  X,
   type LucideIcon,
 } from 'lucide-react';
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
@@ -28,21 +20,12 @@ import {
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { loadStudyNotes, type StudyNote } from '../notes/studyNotesStore';
 import {
-  DEFAULT_SEARCH_FILTERS,
-  executeAdvancedSearch,
-  parseBibleReference,
-  type AdvancedSearchResponse,
-  type AdvancedSearchResultItem,
-  type SearchToolId,
-} from '../services/advancedSearchService';
-import {
   fetchFeaturedDiscoverWords,
   fetchFrequentDiscoverWords,
-  searchDiscoverWords,
   type DiscoverWord,
 } from '../services/discoverService';
+import { BuscaUniversalView } from '../busca/BuscaUniversalView';
 import { loadReaderPosition } from '../services/readerPersistenceService';
-import { parseStrongCode } from '../services/strongLexiconService';
 import type { DaletModuleId, DaletModuleProps } from '../types/navigation';
 import { ASSISTANT_PREFILL_KEY } from '../assistant/contracts';
 import { EmptyState } from '../ui';
@@ -124,13 +107,6 @@ const CARD_BACKGROUNDS = [
   'bg-[#31524B] text-[#F5F5F0]',
   'bg-[#4A3B22] text-[#FFF7ED]',
 ];
-
-interface SearchState {
-  query: string;
-  words: DiscoverWord[];
-  bible: AdvancedSearchResponse | null;
-  wordError: string | null;
-}
 
 function formatCount(value: number): string {
   return value.toLocaleString('pt-BR');
@@ -406,7 +382,7 @@ export default function BuscaDescobrirModule({
   const initialQuery =
     selectedTool?.targetModuleId === 'descobrir' ? selectedTool.code : '';
   const [activeTab, setActiveTab] = useState<DiscoverTab>('para-voce');
-  const [query, setQuery] = useState(initialQuery);
+  const [consultaInicialBusca, setConsultaInicialBusca] = useState(initialQuery);
   const [featuredWords, setFeaturedWords] = useState<DiscoverWord[]>([]);
   const [originalWords, setOriginalWords] = useState<DiscoverWord[]>([]);
   const [wordsLoading, setWordsLoading] = useState(true);
@@ -414,14 +390,12 @@ export default function BuscaDescobrirModule({
   const [frequentOffset, setFrequentOffset] = useState(0);
   const [hasMoreFrequent, setHasMoreFrequent] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
-  const [searchState, setSearchState] = useState<SearchState | null>(null);
-  const [searchLoading, setSearchLoading] = useState(false);
+  const [buscando, setBuscando] = useState(initialQuery.trim().length >= 2);
   const [notes] = useState<StudyNote[]>(() => loadStudyNotes());
   const [selectedClassic, setSelectedClassic] =
     useState<ClassicContentItem | null>(null);
   const classicOfDay = useMemo(() => classicContentOfDay(), []);
   const [readerPosition] = useState(() => loadReaderPosition());
-  const searchSequence = useRef(0);
 
   const outlineNotes = useMemo(() => notes.filter(isOutlineNote), [notes]);
   const continueBook = useMemo(
@@ -464,84 +438,13 @@ export default function BuscaDescobrirModule({
     if (
       selectedTool?.targetModuleId === 'descobrir' &&
       selectedTool.code &&
-      selectedTool.code !== query
+      selectedTool.code !== consultaInicialBusca
     ) {
-      setQuery(selectedTool.code);
+      setConsultaInicialBusca(selectedTool.code);
     }
     // Só sincroniza quando chega uma nova ferramenta de navegação.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedTool]);
-
-  const runSearch = useCallback(async (rawQuery: string) => {
-    const term = rawQuery.trim();
-    const sequence = ++searchSequence.current;
-    if (term.length < 2) {
-      setSearchState(null);
-      setSearchLoading(false);
-      return;
-    }
-
-    setSearchLoading(true);
-
-    const parsedStrong = /^[HG]\d{1,4}$/i.test(term)
-      ? parseStrongCode(term)
-      : null;
-    const parsedReference = parseBibleReference(term);
-
-    let bibleTool: SearchToolId = term.includes(' ') ? 'expressao' : 'palavra';
-    if (parsedStrong) bibleTool = 'numero-strong';
-    else if (parsedReference?.chapter && parsedReference.rest === '') {
-      bibleTool = parsedReference.verse ? 'versiculo' : 'capitulo';
-    } else if (parsedReference?.chapter && parsedReference.rest !== '') {
-      bibleTool = 'capitulo';
-    }
-
-    const [wordsResult, bibleResult] = await Promise.allSettled([
-      searchDiscoverWords(term, 12),
-      executeAdvancedSearch({
-        query: parsedStrong?.code ?? term,
-        tool: bibleTool,
-        filters: { ...DEFAULT_SEARCH_FILTERS, exactMatch: true },
-        page: 1,
-        pageSize: 12,
-      }),
-    ]);
-
-    if (sequence !== searchSequence.current) return;
-
-    setSearchState({
-      query: term,
-      words:
-        wordsResult.status === 'fulfilled' ? wordsResult.value : [],
-      bible: bibleResult.status === 'fulfilled' ? bibleResult.value : null,
-      wordError:
-        wordsResult.status === 'rejected'
-          ? wordsResult.reason instanceof Error
-            ? wordsResult.reason.message
-            : 'Não foi possível consultar o acervo Strong.'
-          : null,
-    });
-    setSearchLoading(false);
-  }, []);
-
-  useEffect(() => {
-    const term = query.trim();
-    if (term.length < 2) {
-      searchSequence.current += 1;
-      setSearchState(null);
-      setSearchLoading(false);
-      return;
-    }
-    const timer = window.setTimeout(() => {
-      void runSearch(term);
-    }, 550);
-    return () => window.clearTimeout(timer);
-  }, [query, runSearch]);
-
-  const handleSubmit = (event: FormEvent) => {
-    event.preventDefault();
-    void runSearch(query);
-  };
 
   const openWord = (word: DiscoverWord) => {
     onNavigateModule('dicionario-strong');
@@ -580,21 +483,6 @@ export default function BuscaDescobrirModule({
     });
   };
 
-  const openVerse = (item: AdvancedSearchResultItem) => {
-    onNavigateModule('leitura-biblica');
-    onSelectTool({
-      id: `descobrir-verse-${item.id}-${Date.now()}`,
-      code: item.reference,
-      title: item.reference,
-      category: 'Descobrir',
-      summary: `Passagem ${item.reference} aberta a partir da busca.`,
-      availabilityLabel: item.translationLabel,
-      iconName: 'book',
-      targetModuleId: 'leitura-biblica',
-      contextNotes: [`Referência: ${item.reference}`, item.text],
-    });
-  };
-
   const loadMoreOriginal = async () => {
     if (loadingMore || !hasMoreFrequent) return;
     setLoadingMore(true);
@@ -624,46 +512,40 @@ export default function BuscaDescobrirModule({
     }
   };
 
-  const searching = query.trim().length >= 2;
-  const bibleItems = searchState?.bible?.items ?? [];
-  const bibleTotal = searchState?.bible?.totalCount ?? 0;
 
   return (
     <div className="mx-auto w-full min-w-0 max-w-6xl space-y-5 overflow-x-hidden pb-8">
       <header className="space-y-4">
-        <div className="flex min-w-0 items-start gap-3">
-          {/* Seta de retorno mora no cabeçalho do app (13 dez 2026),
-              voltando à página anterior, não só à inicial. */}
-          <form
-            onSubmit={handleSubmit}
-            role="search"
-            aria-label="Buscar na Bíblia e no acervo"
-            className="relative min-w-0 flex-1"
-          >
-            <Search className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-[var(--dalet-ink-subtle)]" />
-            <input
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Buscar na Bíblia e no acervo"
-              aria-label="Buscar na Bíblia e no acervo"
-              autoComplete="off"
-              className="min-h-[52px] w-full min-w-0 rounded-full border border-[var(--dalet-border)] bg-[#F0EBDD] pr-12 pl-12 text-base text-[var(--dalet-ink)] shadow-sm outline-none placeholder:text-[var(--dalet-ink-subtle)] focus:border-[var(--dalet-gold-600)] focus:ring-2 focus:ring-[var(--dalet-gold-300)]"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery('')}
-                aria-label="Limpar busca"
-                className="absolute top-1/2 right-2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-[var(--dalet-ink-muted)] hover:bg-black/5"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            )}
-          </form>
-        </div>
+        {/* Busca universal (fase 1): a mesma da lupa, com resultados
+            agrupados e caminho visível. As abas de descoberta voltam
+            quando a consulta é limpa. */}
+        <BuscaUniversalView
+          key={consultaInicialBusca}
+          consultaInicial={consultaInicialBusca}
+          autoFocus={Boolean(consultaInicialBusca)}
+          onConsultaChange={(valor) => setBuscando(valor.trim().length >= 2)}
+          onAbrirDestino={(destino) =>
+            onNavigateModule(destino.moduleId, destino.sectionId)
+          }
+          onPerguntarIA={(consulta) => {
+            try {
+              window.localStorage.setItem(ASSISTANT_PREFILL_KEY, consulta);
+            } catch {
+              // sem localStorage, abre o Assistente mesmo assim
+            }
+            onNavigateModule('assistente-investigacao');
+          }}
+          onVerTodosEspecializado={(chip, consulta) => {
+            if (chip === 'biblia') {
+              onNavigateModule('pesquisa-avancada', `q:${consulta}`);
+            } else if (chip === 'original') {
+              onNavigateModule('dicionario-strong', `q:${consulta}`);
+            }
+          }}
+        />
 
-        {!searching && (
+
+        {!buscando && (
           <div
             role="tablist"
             aria-label="Áreas do Descobrir"
@@ -692,153 +574,7 @@ export default function BuscaDescobrirModule({
         )}
       </header>
 
-      {searching ? (
-        <section aria-live="polite" className="min-w-0 space-y-7">
-          <div className="space-y-1">
-            <p className="text-xs font-bold tracking-[0.16em] text-[var(--dalet-gold-700)] uppercase">
-              Resultados reais
-            </p>
-            <h2 className="break-words font-dalet-display text-3xl font-semibold text-[var(--dalet-olive-950)]">
-              “{query.trim()}”
-            </h2>
-            <p className="text-sm text-[var(--dalet-ink-muted)]">
-              {searchLoading
-                ? 'Consultando a Bíblia e o acervo Strong…'
-                : 'Toque num cartão para abrir a ficha ou o versículo.'}
-            </p>
-          </div>
-
-          {searchState?.wordError && (
-            <div className="rounded-2xl border border-[var(--dalet-gold-300)] bg-[var(--dalet-gold-100)] p-4 text-sm text-[var(--dalet-ink-muted)]">
-              {searchState.wordError}
-            </div>
-          )}
-
-          {!searchLoading && searchState && (
-            <>
-              <div className="space-y-3">
-                <div className="flex flex-wrap items-end justify-between gap-2">
-                  <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">
-                    No original
-                  </h3>
-                  <span className="text-xs text-[var(--dalet-ink-subtle)]">
-                    {searchState.words.length}{' '}
-                    {searchState.words.length === 1 ? 'verbete' : 'verbetes'}
-                  </span>
-                </div>
-                {searchState.words.length > 0 ? (
-                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-                    {searchState.words.map((word, index) => (
-                      <OriginalWordCard
-                        key={word.code}
-                        word={word}
-                        index={index}
-                        onOpen={openWord}
-                      />
-                    ))}
-                  </div>
-                ) : (
-                  <p className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 text-sm text-[var(--dalet-ink-muted)]">
-                    Nenhum verbete Strong corresponde a essa busca.
-                  </p>
-                )}
-              </div>
-
-              <div className="space-y-3">
-                <div className="flex flex-wrap items-end justify-between gap-2">
-                  <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">
-                    Na Bíblia
-                  </h3>
-                  <span className="text-xs text-[var(--dalet-ink-subtle)]">
-                    {formatCount(bibleTotal)}{' '}
-                    {bibleTotal === 1 ? 'ocorrência' : 'ocorrências'}
-                  </span>
-                </div>
-
-                {searchState.bible?.status === 'error' ||
-                searchState.bible?.status === 'not_connected' ? (
-                  <p className="rounded-2xl border border-[var(--dalet-gold-300)] bg-[var(--dalet-gold-100)] p-4 text-sm text-[var(--dalet-ink-muted)]">
-                    {searchState.bible.message}
-                  </p>
-                ) : bibleItems.length > 0 ? (
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    {bibleItems.map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => openVerse(item)}
-                        className="min-w-0 rounded-3xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 text-left shadow-sm transition-transform active:scale-[0.99] sm:p-5"
-                      >
-                        <span className="flex min-w-0 items-center justify-between gap-2">
-                          <span className="truncate text-xs font-bold tracking-[0.12em] text-[var(--dalet-gold-700)] uppercase">
-                            {item.reference}
-                          </span>
-                          <span className="shrink-0 text-[11px] text-[var(--dalet-ink-subtle)]">
-                            {item.translationLabel}
-                          </span>
-                        </span>
-                        <span className="mt-3 line-clamp-4 block break-words font-serif text-base leading-relaxed text-[var(--dalet-ink)]">
-                          {item.text}
-                        </span>
-                        <span className="mt-4 block text-xs font-semibold text-[var(--dalet-olive-900)]">
-                          Abrir no Leitor →
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 text-sm text-[var(--dalet-ink-muted)]">
-                    {searchState.bible?.message ??
-                      'Nenhuma ocorrência encontrada no texto bíblico.'}
-                  </p>
-                )}
-
-                {searchState.words.length === 0 &&
-                  bibleItems.length === 0 &&
-                  searchState.bible?.status !== 'error' &&
-                  searchState.bible?.status !== 'not_connected' && (
-                    <div className="rounded-3xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5">
-                      <p className="text-base leading-relaxed text-[var(--dalet-ink-muted)]">
-                        A busca procura a expressão exata no texto e no dicionário.
-                        Para uma pergunta como essa, quem responde é a IA do
-                        Assistente, a partir das bases do Dalet.
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          try {
-                            window.localStorage.setItem(
-                              ASSISTANT_PREFILL_KEY,
-                              query.trim(),
-                            );
-                          } catch {
-                            // sem localStorage, abre o Assistente mesmo assim
-                          }
-                          onNavigateModule('assistente-investigacao');
-                        }}
-                        className="mt-3 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[var(--dalet-olive-900)] px-5 py-2.5 text-base font-semibold text-[var(--dalet-on-olive)]"
-                      >
-                        <Sparkles className="h-5 w-5" aria-hidden />
-                        Perguntar à IA: “{query.trim()}”
-                      </button>
-                    </div>
-                  )}
-
-                {bibleTotal > bibleItems.length && (
-                  <button
-                    type="button"
-                    onClick={() => onNavigateModule('pesquisa-avancada')}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 text-sm font-semibold text-[var(--dalet-olive-950)]"
-                  >
-                    Ver e filtrar todas na Pesquisa Avançada
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
-                )}
-              </div>
-            </>
-          )}
-        </section>
-      ) : activeTab === 'para-voce' ? (
+      {buscando ? null : activeTab === 'para-voce' ? (
         <section className="min-w-0 space-y-7">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             <button

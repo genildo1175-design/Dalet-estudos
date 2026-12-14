@@ -12,6 +12,8 @@ export default function GenealogiasBiblicasModule({
   onSelectTool,
   onNavigateModule,
   onOpenContextPanel,
+  initialSectionId,
+  sectionRequestNonce,
 }: DaletModuleProps) {
   const provider = useMemo(() => createGenealogyProvider(), []);
 
@@ -39,5 +41,12 @@ export default function GenealogiasBiblicasModule({
     [onNavigateModule, onOpenContextPanel, onSelectTool],
   );
 
-  return <GenealogyWorkspaceView provider={provider} hostBridge={hostBridge} />;
+  return (
+    <GenealogyWorkspaceView
+      provider={provider}
+      hostBridge={hostBridge}
+      initialSectionId={initialSectionId}
+      sectionRequestNonce={sectionRequestNonce}
+    />
+  );
 }

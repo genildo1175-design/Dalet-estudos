@@ -49,6 +49,8 @@ export default function DicionarioStrongModule({
   selectedTool,
   onNavigateModule,
   onSelectTool,
+  initialSectionId,
+  sectionRequestNonce,
 }: DaletModuleProps) {
   const [incomingContext, setIncomingContext] =
     useState<StudyHandoffContext | null>(() =>
@@ -101,6 +103,50 @@ export default function DicionarioStrongModule({
       setSelectedCode(parsed ? parsed.code : null);
     }
   }, [selectedTool]);
+
+  // Busca universal: `strong:<CODE>` abre o verbete exato e
+  // `q:<termo>` preenche a busca do dicionário (que roda sozinha ao
+  // mudar searchQuery). Reaplica a cada pedido (nonce), mesmo já
+  // estando nesta tela.
+  useEffect(() => {
+    if (!initialSectionId) return;
+    if (initialSectionId.startsWith('strong:')) {
+      const parsed = parseStrongCode(
+        initialSectionId.slice('strong:'.length).trim(),
+      );
+      if (!parsed) return;
+      setActiveArea(parsed.area);
+      setSearchMode('all');
+      setSearchQuery(parsed.code);
+      setSelectedCode(parsed.code);
+      return;
+    }
+    if (initialSectionId.startsWith('q:')) {
+      let termo = initialSectionId.slice('q:'.length);
+      try {
+        termo = decodeURIComponent(termo);
+      } catch {
+        // Termo sem codificação válida: usa como veio.
+      }
+      termo = termo.trim();
+      if (!termo) return;
+      const parsed = parseStrongCode(termo);
+      if (parsed) {
+        setActiveArea(parsed.area);
+        setSelectedCode(parsed.code);
+      } else if (/[\u0370-\u03ff\u1f00-\u1fff]/.test(termo)) {
+        setActiveArea('grego');
+        setSelectedCode(null);
+      } else if (/[\u0590-\u05ff]/.test(termo)) {
+        setActiveArea('hebraico');
+        setSelectedCode(null);
+      } else {
+        setSelectedCode(null);
+      }
+      setSearchMode('all');
+      setSearchQuery(termo);
+    }
+  }, [initialSectionId, sectionRequestNonce]);
 
   // Fonte primária: base Strong real no Supabase (14.197 verbetes) via
   // RPC. Os 8 verbetes demo (síncronos, abaixo) são FALLBACK APENAS:
