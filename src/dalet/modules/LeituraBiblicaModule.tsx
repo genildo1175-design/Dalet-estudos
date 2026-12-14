@@ -217,12 +217,14 @@ export default function LeituraBiblicaModule({
     applyReaderLinkedColor(displayPrefs.linkedColor);
   }, [displayPrefs.linkedColor]);
   const toolbarPopoversRef = useRef<HTMLDivElement | null>(null);
-  // Bloco superior fixo (13 dez 2026, prints de Genildo): cabeçalho +
-  // cartões ficam parados no topo, com a linha divisória embaixo,
-  // enquanto o texto rola por baixo. A seta no topo direito recolhe
-  // o bloco e deixa só o texto; a escolha fica salva no aparelho.
-  // A altura medida alimenta o scroll-margin dos versículos, para a
-  // navegação nunca parar com o versículo escondido atrás do bloco.
+  // Cabeçalho superior fixo: modo estudo, ferramentas/propriedades,
+  // música, áudio e tudo acima ficam parados no topo, com a linha
+  // divisória embaixo, enquanto os cartões do capítulo e o texto
+  // rolam por baixo (pedido de Genildo, 14 dez 2026). A seta recolhe
+  // só o cabeçalho para uma faixa fina; a escolha fica salva no
+  // aparelho. A altura medida alimenta o scroll-margin dos
+  // versículos, para a navegação nunca parar com o versículo
+  // escondido atrás do cabeçalho.
   const stickyHeaderRef = useRef<HTMLDivElement | null>(null);
   const [stickyHeaderHeight, setStickyHeaderHeight] = useState<number>(0);
   useEffect(() => {
@@ -1792,12 +1794,12 @@ export default function LeituraBiblicaModule({
           } as CSSProperties
         }
       >
-      {/* Bloco superior fixo: cabeçalho + cartões parados no topo,
-          linha divisória embaixo e texto rolando por baixo. A seta
-          recolhe o bloco para uma faixa fina com livro/capítulo
-          fixos lá em cima (pedido de Genildo, 13 dez 2026) e traz
-          de volta; no modo de anotações a barra escura continua
-          visível mesmo com o cabeçalho recolhido. */}
+      {/* Cabeçalho fixo: só ele fica parado no topo, com linha
+          divisória embaixo; cartões do capítulo e texto rolam por
+          baixo (14 dez 2026). A seta recolhe o cabeçalho para uma
+          faixa fina com livro/capítulo fixos lá em cima e traz de
+          volta; no modo de anotações a barra escura continua visível
+          mesmo com o cabeçalho recolhido. */}
       <div
         ref={stickyHeaderRef}
         id="dalet-reader-fixed-header"
@@ -1826,8 +1828,8 @@ export default function LeituraBiblicaModule({
             aria-controls="dalet-reader-fixed-header"
             aria-label={
               readerHeaderCollapsed
-                ? 'Mostrar cabeçalho e cartões do capítulo'
-                : 'Recolher cabeçalho e cartões — ler só o texto'
+                ? 'Mostrar cabeçalho do capítulo'
+                : 'Recolher cabeçalho — ler só o texto'
             }
             title={
               readerHeaderCollapsed
@@ -1967,20 +1969,21 @@ export default function LeituraBiblicaModule({
       />
           </div>
         )}
-
-        {!readerHeaderCollapsed &&
-          !annotationMode &&
-          !loadingChapter &&
-          verses.length > 0 && (
-            <div className="mt-1.5">
-              <ReaderChapterCards
-                currentBook={currentBook}
-                onOpenAtlas={() => onNavigateModule('atlas-biblico')}
-                onOpenTool={setStudyToolRequest}
-              />
-            </div>
-          )}
       </div>
+
+      {/* Cartões do capítulo (mini-mapa, Resumo do livro, Chave
+          Exegética e Comentários) fora do bloco fixo: fazem parte do
+          texto e sobem junto na rolagem, no celular e na web
+          (pedido de Genildo, 14 dez 2026). Continuam no fluxo com o
+          cabeçalho recolhido e só somem no modo de anotações. O
+          respiro vem do space-y-3 da coluna, sem margem própria. */}
+      {!annotationMode && !loadingChapter && verses.length > 0 && (
+        <ReaderChapterCards
+          currentBook={currentBook}
+          onOpenAtlas={() => onNavigateModule('atlas-biblico')}
+          onOpenTool={setStudyToolRequest}
+        />
+      )}
 
       {storageNotice && (
         <div
