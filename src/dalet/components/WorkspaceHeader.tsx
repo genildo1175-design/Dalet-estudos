@@ -7,12 +7,15 @@ import {
 import type { DaletModuleDefinition, DaletModuleId } from '../types/navigation';
 import { DaletBrandMark } from '../ui/DaletBrandMark';
 import { DaletIcon } from '../ui/DaletIcons';
+import { DaletBackArrow } from '../ui/DaletBackArrow';
 
 interface WorkspaceHeaderProps {
   activeModule: DaletModuleDefinition;
   onOpenMobileMenu: () => void;
   onNavigateHome: (id: DaletModuleId) => void;
   onOpenDiscover: () => void;
+  /** Seta de retorno à página anterior; null na inicial. */
+  onGoBack: (() => void) | null;
 }
 
 /**
@@ -24,6 +27,7 @@ export function WorkspaceHeader({
   onOpenMobileMenu,
   onNavigateHome,
   onOpenDiscover,
+  onGoBack,
 }: WorkspaceHeaderProps) {
   const [homeTheme, toggleHomeTheme] = useDaletHomeTheme();
   const isHomeDark = homeTheme === 'dark' || homeTheme === 'black';
@@ -37,7 +41,8 @@ export function WorkspaceHeader({
           : 'bg-[var(--dalet-surface)]/95 border-[var(--dalet-border)] text-[var(--dalet-ink)]'
       }`}
     >
-      <div className="flex items-center gap-3 min-w-0">
+      <div className="flex items-center gap-2 min-w-0">
+        {onGoBack && <DaletBackArrow onGoBack={onGoBack} dark={isHomeDark} />}
         <button
           type="button"
           onClick={onOpenMobileMenu}

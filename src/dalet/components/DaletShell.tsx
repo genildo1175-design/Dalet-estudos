@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   DALET_HOME_INSTRUMENTS,
   INITIAL_FAVORITE_INSTRUMENT_IDS,
@@ -19,6 +19,13 @@ import { parseBibleReference } from '../services/advancedSearchService';
 import { DaletBottomNav, type DaletBottomTabId } from './DaletBottomNav';
 import { DaletNavigationMenu } from './DaletNavigationMenu';
 import { WorkspaceHeader } from './WorkspaceHeader';
+import {
+  goBackNavigation,
+  goForwardNavigation,
+  pushNavigation,
+  type DaletNavigationHistory,
+  type DaletPageSnapshot,
+} from '../navigation/navigationHistory';
 
 /**
  * Estrutura visual e responsiva principal da plataforma DALET ESTUDOS.
@@ -42,6 +49,110 @@ export function DaletShell() {
 
   const activeModule = getDaletModuleById(activeModuleId);
 
+  // Pilha de páginas para a seta de retorno (13 dez 2026), espelhada
+  // no histórico do navegador: o voltar do navegador/Android volta
+  // de página dentro do app em vez de sair dele. A profundidade
+  // gravada em cada entrada do navegador é o tamanho da pilha.
+  const navHistoryRef = useRef<DaletNavigationHistory>({ past: [], future: [] });
+  const currentPageRef = useRef<DaletPageSnapshot>({
+    moduleId: 'inicio',
+    navItemId: null,
+    selectedTool: null,
+    bottomTabOverride: null,
+    scrollTop: 0,
+  });
+  // Retrato vivo: a ferramenta/aba podem mudar depois da navegação
+  // (ex.: passagem aberta no Leitor) e é esse estado que o voltar guarda.
+  currentPageRef.current = {
+    ...currentPageRef.current,
+    moduleId: activeModuleId,
+    navItemId: activeNavItemId,
+    selectedTool,
+    bottomTabOverride,
+  };
+
+  const captureCurrentPage = (): DaletPageSnapshot => ({
+    ...currentPageRef.current,
+    scrollTop: document.getElementById('dalet-workspace')?.scrollTop ?? 0,
+  });
+
+  const applyPage = (page: DaletPageSnapshot, restoreScroll = false) => {
+    currentPageRef.current = page;
+    setActiveModuleId(page.moduleId);
+    setActiveNavItemId(page.navItemId);
+    setSelectedTool(page.selectedTool);
+    setBottomTabOverride(page.bottomTabOverride);
+    // Só o voltar/avançar fecha o painel: numa ida normal há fluxos
+    // que abrem o painel de contexto junto da troca de tela.
+    if (restoreScroll) setContextPanelOpen(false);
+    setMobileMenuOpen(false);
+    if (restoreScroll) {
+      // A tela pode ainda estar carregando sob demanda; tenta de novo
+      // uma vez, sem insistir contra rolagem própria do módulo.
+      for (const delay of [80, 400]) {
+        window.setTimeout(() => {
+          document
+            .getElementById('dalet-workspace')
+            ?.scrollTo({ top: page.scrollTop });
+        }, delay);
+      }
+    }
+  };
+
+  /** Troca de página registrando a anterior; mesma página não empilha. */
+  const navigateToPage = (next: DaletPageSnapshot) => {
+    const pushed = pushNavigation(navHistoryRef.current, captureCurrentPage(), next);
+    if (pushed) {
+      navHistoryRef.current = pushed;
+      window.history.pushState({ daletNavDepth: pushed.past.length }, '');
+    }
+    applyPage(next);
+  };
+
+  const handleGoBack = () => {
+    if (navHistoryRef.current.past.length > 0) {
+      // Pelo navegador, para seta e botão voltar andarem juntos;
+      // o popstate abaixo desfaz a página.
+      window.history.back();
+      return;
+    }
+    const result = goBackNavigation(navHistoryRef.current, captureCurrentPage());
+    if (result) {
+      navHistoryRef.current = result.history;
+      applyPage(result.page, true);
+    }
+  };
+
+  useEffect(() => {
+    window.history.replaceState(
+      { ...(window.history.state ?? {}), daletNavDepth: 0 },
+      '',
+    );
+    const onPopState = (event: PopStateEvent) => {
+      const target =
+        typeof event.state?.daletNavDepth === 'number'
+          ? event.state.daletNavDepth
+          : 0;
+      let guard = 0;
+      while (navHistoryRef.current.past.length > target && guard++ < 200) {
+        const result = goBackNavigation(navHistoryRef.current, captureCurrentPage());
+        if (!result) break;
+        navHistoryRef.current = result.history;
+        applyPage(result.page, true);
+      }
+      while (navHistoryRef.current.past.length < target && guard++ < 200) {
+        const result = goForwardNavigation(navHistoryRef.current, captureCurrentPage());
+        if (!result) break;
+        navHistoryRef.current = result.history;
+        applyPage(result.page, true);
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+    // Só na montagem: os refs carregam o estado vivo.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const recordRecentStudy = (title: string, discipline: string, moduleId: DaletModuleId) => {
     setRecentStudies((prev) => {
       const entry: DaletRecentStudy = {
@@ -58,10 +169,13 @@ export function DaletShell() {
   };
 
   const handleNavigateModule = (id: DaletModuleId) => {
-    setActiveModuleId(id);
-    setActiveNavItemId(null);
-    setSelectedTool(null);
-    setBottomTabOverride(null);
+    navigateToPage({
+      moduleId: id,
+      navItemId: null,
+      selectedTool: null,
+      bottomTabOverride: null,
+      scrollTop: 0,
+    });
 
     const matchedInstrument = DALET_HOME_INSTRUMENTS.find((item) => item.moduleId === id);
     if (matchedInstrument) {
@@ -70,34 +184,34 @@ export function DaletShell() {
   };
 
   const handleSelectNavItem = (item: DaletNavToolItem) => {
-    setActiveModuleId(item.targetModuleId);
-    setActiveNavItemId(item.id);
-    setBottomTabOverride(null);
-
     const targetModule = getDaletModuleById(item.targetModuleId);
     const isSubFocusTool =
       item.label.toLowerCase() !== targetModule.label.toLowerCase() &&
       item.targetModuleId !== 'inicio';
 
-    if (isSubFocusTool) {
-      setSelectedTool({
-        id: item.id,
-        code: item.categoryLabel.toUpperCase(),
-        title: item.label,
-        category: item.categoryLabel,
-        summary: item.description,
-        availabilityLabel: `Vinculado a ${targetModule.label}`,
-        iconName: item.iconName,
-        targetModuleId: item.targetModuleId,
-        contextNotes: [
-          `Ferramenta organizada na categoria ${item.categoryLabel}.`,
-          `Abre a tela de ${targetModule.label}.`,
-          'Ferramenta de estudo do Dalet Estudos.',
-        ],
-      });
-    } else {
-      setSelectedTool(null);
-    }
+    navigateToPage({
+      moduleId: item.targetModuleId,
+      navItemId: item.id,
+      selectedTool: isSubFocusTool
+        ? {
+            id: item.id,
+            code: item.categoryLabel.toUpperCase(),
+            title: item.label,
+            category: item.categoryLabel,
+            summary: item.description,
+            availabilityLabel: `Vinculado a ${targetModule.label}`,
+            iconName: item.iconName,
+            targetModuleId: item.targetModuleId,
+            contextNotes: [
+              `Ferramenta organizada na categoria ${item.categoryLabel}.`,
+              `Abre a tela de ${targetModule.label}.`,
+              'Ferramenta de estudo do Dalet Estudos.',
+            ],
+          }
+        : null,
+      bottomTabOverride: null,
+      scrollTop: 0,
+    });
 
     if (item.targetModuleId !== 'inicio') {
       recordRecentStudy(item.label, item.categoryLabel, item.targetModuleId);
@@ -231,6 +345,7 @@ export function DaletShell() {
             onOpenMobileMenu={() => setMobileMenuOpen(true)}
             onNavigateHome={() => handleNavigateModule('inicio')}
             onOpenDiscover={() => handleNavigateModule('descobrir')}
+            onGoBack={activeModuleId !== 'inicio' ? handleGoBack : null}
           />
         )}
 
@@ -242,6 +357,7 @@ export function DaletShell() {
             onNavigateModule={handleNavigateModule}
             onOpenContextPanel={() => setContextPanelOpen(true)}
             onOpenMobileMenu={() => setMobileMenuOpen(true)}
+            onGoBack={handleGoBack}
             favoriteInstrumentIds={favoriteInstrumentIds}
             onToggleFavoriteInstrument={handleToggleFavoriteInstrument}
             recentStudies={recentStudies}

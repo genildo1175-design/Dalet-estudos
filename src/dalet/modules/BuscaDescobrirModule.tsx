@@ -634,14 +634,8 @@ export default function BuscaDescobrirModule({
     <div className="mx-auto w-full min-w-0 max-w-6xl space-y-5 overflow-x-hidden pb-8">
       <header className="space-y-4">
         <div className="flex min-w-0 items-start gap-3">
-          <button
-            type="button"
-            onClick={() => onNavigateModule('inicio')}
-            aria-label="Voltar para o início"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-olive-950)] shadow-sm"
-          >
-            ←
-          </button>
+          {/* Seta de retorno mora no cabeçalho do app (13 dez 2026),
+              voltando à página anterior, não só à inicial. */}
           <form
             onSubmit={handleSubmit}
             role="search"
