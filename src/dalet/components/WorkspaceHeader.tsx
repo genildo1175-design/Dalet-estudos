@@ -1,9 +1,12 @@
+import { useState } from 'react';
 import { Moon, ScrollText, Sun } from 'lucide-react';
 import {
   DALET_THEME_LABELS,
   getNextDaletTheme,
   useDaletHomeTheme,
 } from '../services/homeTheme';
+import { useDaletAppearance } from '../services/appAppearance';
+import { AppearanceSheet } from './AppearanceSheet';
 import type { DaletModuleDefinition, DaletModuleId } from '../types/navigation';
 import { DaletBrandMark } from '../ui/DaletBrandMark';
 import { DaletIcon } from '../ui/DaletIcons';
@@ -31,10 +34,13 @@ export function WorkspaceHeader({
   onGoBack,
 }: WorkspaceHeaderProps) {
   const [homeTheme, toggleHomeTheme] = useDaletHomeTheme();
+  const { appearance } = useDaletAppearance();
+  const [appearanceOpen, setAppearanceOpen] = useState(false);
   const isHomeDark = homeTheme === 'dark' || homeTheme === 'black';
   const nextTheme = getNextDaletTheme(homeTheme);
 
   return (
+    <>
     <header
       className={`sticky top-0 z-20 h-16 shrink-0 backdrop-blur-sm border-b px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 transition-colors ${
         isHomeDark
@@ -116,6 +122,23 @@ export function WorkspaceHeader({
         </button>
 
 
+        {/* Aa: tamanho e estilo da letra do aplicativo inteiro, fora
+            do Leitor bíblico (14 dez 2026). O texto bíblico continua
+            no Aa próprio do Leitor. */}
+        <button
+          type="button"
+          onClick={() => setAppearanceOpen(true)}
+          aria-label={`Tamanho da letra do aplicativo: ${appearance.fontScalePercent}%. Ajustar`}
+          title={`Letra do aplicativo: ${appearance.fontScalePercent}% · tocar para ajustar`}
+          className={`h-10 min-w-10 px-1.5 rounded-full border flex items-center justify-center shrink-0 text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+            isHomeDark
+              ? 'border-[#36403A] bg-[#242A27] text-[#F3F0E8] hover:border-[#D5AA4A]'
+              : 'border-[var(--dalet-border)] bg-[var(--dalet-ivory)] text-[var(--dalet-olive-900)] hover:border-[var(--dalet-gold-600)]'
+          }`}
+        >
+          Aa
+        </button>
+
         {/* Botão circular de alternância de tema no extremo direito */}
         <button
           type="button"
@@ -138,5 +161,10 @@ export function WorkspaceHeader({
         </button>
       </div>
     </header>
+    <AppearanceSheet
+      isOpen={appearanceOpen}
+      onClose={() => setAppearanceOpen(false)}
+    />
+    </>
   );
 }
