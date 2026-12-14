@@ -9,6 +9,7 @@ import {
   executeAdvancedSearch,
   getLayoutSpecimenResults,
   isSupabaseSearchConfigured,
+  parseBibleReference,
   type AdvancedSearchFilters,
   type AdvancedSearchResponse,
   type AdvancedSearchResultItem,
@@ -44,6 +45,8 @@ export default function PesquisaAvancadaModule({
   selectedTool,
   onSelectTool,
   onNavigateModule,
+  initialSectionId,
+  sectionRequestNonce,
 }: DaletModuleProps) {
   const [selectedToolId, setSelectedToolId] = useState<SearchToolId>('palavra');
   const [query, setQuery] = useState('');
@@ -92,15 +95,18 @@ export default function PesquisaAvancadaModule({
     });
   };
 
-  const handleSubmitSearch = async (event: FormEvent) => {
-    event.preventDefault();
-    const trimmed = query.trim();
+  const executarBusca = async (
+    termoBruto: string,
+    ferramenta: SearchToolId,
+    filtros: AdvancedSearchFilters,
+  ) => {
+    const trimmed = termoBruto.trim();
     if (!trimmed) return;
 
     const response = await executeAdvancedSearch({
       query: trimmed,
-      tool: selectedToolId,
-      filters,
+      tool: ferramenta,
+      filters: filtros,
       page: 1,
       pageSize: PAGE_SIZE,
     });
@@ -113,17 +119,73 @@ export default function PesquisaAvancadaModule({
       now.getMinutes(),
     ).padStart(2, '0')}`;
 
+    const rotuloFerramenta =
+      SEARCH_TOOLS.find((item) => item.id === ferramenta)?.label ??
+      activeTool.label;
     const entry: SearchHistoryEntry = {
       id: `hist-${Date.now()}`,
       query: trimmed,
-      tool: selectedToolId,
-      toolLabel: activeTool.label,
-      filters: { ...filters },
-      filterSummary: summarizeFilters(filters),
+      tool: ferramenta,
+      toolLabel: rotuloFerramenta,
+      filters: { ...filtros },
+      filterSummary: summarizeFilters(filtros),
       timestampLabel: timeStr,
     };
 
     setHistory((prev) => [entry, ...prev].slice(0, 8));
+  };
+
+  const handleSubmitSearch = async (event: FormEvent) => {
+    event.preventDefault();
+    await executarBusca(query, selectedToolId, filters);
+  };
+
+  // Busca universal: `q:<termo>` preenche a consulta e já executa,
+  // sem redigitar. Código Strong e referência são reconhecidos como
+  // no Descobrir; o resto vai por palavra (sem espaço) ou expressão.
+  useEffect(() => {
+    if (!initialSectionId?.startsWith('q:')) return;
+    let termo = initialSectionId.slice('q:'.length);
+    try {
+      termo = decodeURIComponent(termo);
+    } catch {
+      // Termo sem codificação válida: usa como veio.
+    }
+    termo = termo.trim();
+    if (!termo) return;
+    let ferramenta: SearchToolId;
+    if (/^[HG]\d+$/i.test(termo)) {
+      ferramenta = 'numero-strong';
+    } else {
+      const referencia = parseBibleReference(termo);
+      if (referencia && referencia.chapter !== null && referencia.verse !== null && !referencia.rest) {
+        ferramenta = 'versiculo';
+      } else if (referencia && referencia.chapter !== null && !referencia.rest) {
+        ferramenta = 'capitulo';
+      } else {
+        ferramenta = /\s/.test(termo) ? 'expressao' : 'palavra';
+      }
+    }
+    setSelectedToolId(ferramenta);
+    setQuery(termo);
+    setFilters(DEFAULT_SEARCH_FILTERS);
+    void executarBusca(termo, ferramenta, DEFAULT_SEARCH_FILTERS);
+    // executarBusca só usa setters e o serviço de busca.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialSectionId, sectionRequestNonce]);
+
+  // "Abrir no Leitor" direto no cartão abre o versículo clicado
+  // (defeito conhecido: antes abria o Leitor sem o versículo).
+  const abrirItemNoLeitor = (item: AdvancedSearchResultItem) => {
+    const parsed = parseBibleReference(item.reference);
+    if (parsed && parsed.chapter !== null) {
+      onNavigateModule(
+        'leitura-biblica',
+        `ref:${parsed.bookId}:${parsed.chapter}:${parsed.verse ?? item.verse ?? 0}:ARC`,
+      );
+    } else {
+      onNavigateModule('leitura-biblica');
+    }
   };
 
   const handleApplyHistoryEntry = (entry: SearchHistoryEntry) => {
@@ -484,7 +546,7 @@ export default function PesquisaAvancadaModule({
               isSpecimen={false}
               onPageChange={handleRealPageChange}
               onInspectContext={handleInspectResultContext}
-              onOpenReader={() => onNavigateModule('leitura-biblica')}
+              onOpenReader={abrirItemNoLeitor}
             />
           ) : showLayoutSpecimen ? (
             <AdvancedSearchResultsPreview
@@ -494,7 +556,7 @@ export default function PesquisaAvancadaModule({
               totalCount={specimenData.totalCount}
               onPageChange={setSpecimenPage}
               onInspectContext={handleInspectResultContext}
-              onOpenReader={() => onNavigateModule('leitura-biblica')}
+              onOpenReader={abrirItemNoLeitor}
             />
           ) : (
             <EmptyState
@@ -558,19 +620,9 @@ export default function PesquisaAvancadaModule({
                 size="sm"
                 leadingIcon={<DaletIcon name="book" size={14} />}
                 onClick={() => {
-                  onSelectTool({
-                    id: `search-reader-${inspectedItem.id}`,
-                    code: inspectedItem.strongCode ?? 'PESQUISA',
-                    title: inspectedItem.reference,
-                    category: 'Leitura Bíblica',
-                    summary: inspectedItem.text,
-                    availabilityLabel: 'Pesquisa Avançada',
-                    iconName: 'book',
-                    targetModuleId: 'leitura-biblica',
-                    contextNotes: [`Termo pesquisado: ${inspectedItem.highlightedTerm}`],
-                  });
+                  const item = inspectedItem;
                   setInspectedItem(null);
-                  onNavigateModule('leitura-biblica');
+                  abrirItemNoLeitor(item);
                 }}
               >
                 Abrir no Leitor Bíblico

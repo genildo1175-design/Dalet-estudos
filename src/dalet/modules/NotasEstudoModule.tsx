@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { parseBibleReference } from '../services/advancedSearchService';
 import type { DaletModuleProps } from '../types/navigation';
 import {
@@ -55,6 +55,8 @@ function excerpt(body: string, max = 160): string {
 export default function NotasEstudoModule({
   onNavigateModule,
   onSelectTool,
+  initialSectionId,
+  sectionRequestNonce,
 }: DaletModuleProps) {
   const [notes, setNotes] = useState<StudyNote[]>(() => loadStudyNotes());
   const [search, setSearch] = useState('');
@@ -175,6 +177,22 @@ export default function NotasEstudoModule({
     });
     onNavigateModule('leitura-biblica');
   }
+
+  // Busca universal: `nota:<id>` abre a nota exata no editor (sem
+  // apagar nada: só carrega o conteúdo dela para a tela de edição).
+  // Recarrega do aparelho para achar nota criada em outra tela.
+  useEffect(() => {
+    if (!initialSectionId?.startsWith('nota:')) return;
+    const id = initialSectionId.slice('nota:'.length);
+    const atuais = loadStudyNotes();
+    const alvo = atuais.find((note) => note.id === id);
+    if (!alvo) return;
+    setNotes(atuais);
+    setSearch('');
+    startEditNote(alvo);
+    // startEditNote só usa setters estáveis.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialSectionId, sectionRequestNonce]);
 
   const isEditing = editingId !== null;
 

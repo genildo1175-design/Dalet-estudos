@@ -12,6 +12,8 @@ export default function TabernaculoTemploModule({
   onSelectTool,
   onNavigateModule,
   onOpenContextPanel,
+  initialSectionId,
+  sectionRequestNonce,
 }: DaletModuleProps) {
   const provider = useMemo(() => createTabernacleProvider(), []);
 
@@ -39,5 +41,12 @@ export default function TabernaculoTemploModule({
     [onNavigateModule, onOpenContextPanel, onSelectTool],
   );
 
-  return <TabernacleWorkspaceView provider={provider} hostBridge={hostBridge} />;
+  return (
+    <TabernacleWorkspaceView
+      provider={provider}
+      hostBridge={hostBridge}
+      initialSectionId={initialSectionId}
+      sectionRequestNonce={sectionRequestNonce}
+    />
+  );
 }

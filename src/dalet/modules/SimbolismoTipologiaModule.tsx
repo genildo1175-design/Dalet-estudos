@@ -12,6 +12,8 @@ export default function SimbolismoTipologiaModule({
   onSelectTool,
   onNavigateModule,
   onOpenContextPanel,
+  initialSectionId,
+  sectionRequestNonce,
 }: DaletModuleProps) {
   const provider = useMemo(() => createSymbolismProvider(), []);
 
@@ -39,5 +41,12 @@ export default function SimbolismoTipologiaModule({
     [onNavigateModule, onOpenContextPanel, onSelectTool],
   );
 
-  return <SymbolismWorkspaceView provider={provider} hostBridge={hostBridge} />;
+  return (
+    <SymbolismWorkspaceView
+      provider={provider}
+      hostBridge={hostBridge}
+      initialSectionId={initialSectionId}
+      sectionRequestNonce={sectionRequestNonce}
+    />
+  );
 }

@@ -266,6 +266,7 @@ function rankSearchWord(word: DiscoverWord, query: string): number {
 export async function searchDiscoverWords(
   query: string,
   limit = 12,
+  signal?: AbortSignal,
 ): Promise<DiscoverWord[]> {
   const term = query.trim();
   if (!term) return [];
@@ -277,7 +278,7 @@ export async function searchDiscoverWords(
 
   const settled = await Promise.allSettled(
     areas.map((area) =>
-      searchStrongEntriesFromSupabase(area, term, 'all', limit),
+      searchStrongEntriesFromSupabase(area, term, 'all', limit, signal),
     ),
   );
 
