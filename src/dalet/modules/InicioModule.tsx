@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import {
   ArrowRight, BookMarked, BookOpen, Compass, Flame, Headphones,
   History, Languages, Layers, NotebookPen, Search, Sparkles, Star,
@@ -152,6 +152,8 @@ export default function InicioModule({
   favoriteInstrumentIds,
   recentStudies,
   readingContinuity,
+  initialSectionId,
+  sectionRequestNonce,
 }: DaletModuleProps) {
   const [homeTheme] = useDaletHomeTheme();
   const [searchQuery, setSearchQuery] = useState('');
@@ -159,6 +161,8 @@ export default function InicioModule({
   const [wordsError, setWordsError] = useState(false);
   const [dailyText, setDailyText] = useState<string | null>(null);
   const [storyOpen, setStoryOpen] = useState(false);
+  const quizRef = useRef<HTMLDivElement | null>(null);
+  const [quizDestaque, setQuizDestaque] = useState(false);
 
   const now = useMemo(() => new Date(), []);
   const daily = dailyWordFor(now);
@@ -209,6 +213,21 @@ export default function InicioModule({
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Busca universal: `quiz` rola até o quiz bíblico e o destaca por
+  // alguns segundos (a tela não tem quiz recolhido para "abrir").
+  useEffect(() => {
+    if (initialSectionId !== 'quiz') return;
+    setQuizDestaque(true);
+    const rolar = window.setTimeout(() => {
+      quizRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+    const apagar = window.setTimeout(() => setQuizDestaque(false), 4000);
+    return () => {
+      window.clearTimeout(rolar);
+      window.clearTimeout(apagar);
+    };
+  }, [initialSectionId, sectionRequestNonce]);
 
   const openDiscoverSearch = (raw: string) => {
     const term = raw.trim();
@@ -400,7 +419,15 @@ export default function InicioModule({
 
         {/* Quiz bíblico em português (3 níveis) + Sua semana */}
         <section className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
-          <div className="lg:col-span-2">
+          <div
+            ref={quizRef}
+            className="lg:col-span-2 scroll-mt-24 rounded-3xl transition-shadow duration-500"
+            style={
+              quizDestaque
+                ? { boxShadow: '0 0 0 3px #C2512C, 0 0 0 7px rgba(194,81,44,0.25)' }
+                : undefined
+            }
+          >
             <QuizBiblico onOpenVerse={openVerse} />
           </div>
 
