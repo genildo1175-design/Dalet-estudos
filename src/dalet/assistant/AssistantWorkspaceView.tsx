@@ -24,6 +24,9 @@ interface AssistantWorkspaceViewProps {
   initialReference?: string;
   initialStrongCode?: string;
   initialQuery?: string;
+  /** Busca universal: estudo salvo para abrir direto. */
+  initialSavedStudyId?: string;
+  savedStudyRequestNonce?: number;
   hostBridge: AssistantHostBridge;
 }
 
@@ -32,6 +35,8 @@ export function AssistantWorkspaceView({
   initialReference = '',
   initialStrongCode = '',
   initialQuery = '',
+  initialSavedStudyId,
+  savedStudyRequestNonce,
   hostBridge,
 }: AssistantWorkspaceViewProps) {
   const aiService = useMemo(() => createAssistantAiService(), []);
@@ -203,6 +208,17 @@ export function AssistantWorkspaceView({
     setResult(study.result);
     setActiveTab('perguntar');
   };
+
+  // Estudo salvo pedido pela busca universal abre restaurado.
+  useEffect(() => {
+    if (!initialSavedStudyId) return;
+    const estudo = loadSavedStudies().find(
+      (item) => item.id === initialSavedStudyId,
+    );
+    if (estudo) handleLoadSavedStudy(estudo);
+    // Só quando chega um pedido novo.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialSavedStudyId, savedStudyRequestNonce]);
 
   const handleCopySavedStudy = async (study: SavedInvestigationStudy) => {
     const md = buildInvestigationMarkdown(study);

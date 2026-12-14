@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Landmark, Search } from 'lucide-react';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { ARCHAEOLOGY_CATALOG } from './archaeologyData';
@@ -18,6 +18,9 @@ import type {
 interface ArchaeologyWorkspaceViewProps {
   provider: ArchaeologyDataProvider;
   hostBridge: ArchaeologyHostBridge;
+  /** Pedido da busca universal: abrir o item exato (ver buscaTipos.ts). */
+  initialSectionId?: string | null;
+  sectionRequestNonce?: number;
 }
 
 const TESTAMENT_OPTIONS: Array<{ id: ArchaeologyTestamentScope; label: string }> = [
@@ -54,6 +57,8 @@ const PAGE_SIZE = 6;
 export function ArchaeologyWorkspaceView({
   provider,
   hostBridge,
+  initialSectionId,
+  sectionRequestNonce,
 }: ArchaeologyWorkspaceViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [testament, setTestament] = useState<ArchaeologyTestamentScope>('todos');
@@ -76,6 +81,8 @@ export function ArchaeologyWorkspaceView({
   const [selectedArtifact, setSelectedArtifact] =
     useState<ArchaeologyArtifactRecord | null>(() => ARCHAEOLOGY_CATALOG[1] ?? ARCHAEOLOGY_CATALOG[0] ?? null);
   const [artifactSheetOpen, setArtifactSheetOpen] = useState(false);
+  // Alvo da busca universal: a paginação não pode substituí-lo.
+  const buscaAlvoRef = useRef<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -96,6 +103,7 @@ export function ArchaeologyWorkspaceView({
         setIsLoading(false);
         if (
           res.items.length > 0 &&
+          selectedArtifact?.id !== buscaAlvoRef.current &&
           (!selectedArtifact ||
             !res.timelineItems.some((item) => item.id === selectedArtifact.id))
         ) {
@@ -132,6 +140,21 @@ export function ArchaeologyWorkspaceView({
     setSelectedArtifact(artifact);
     setArtifactSheetOpen(true);
   }, []);
+
+  // Busca universal: `artefato:<id>` abre a ficha exata do artefato.
+  useEffect(() => {
+    if (!initialSectionId?.startsWith('artefato:')) return;
+    const id = initialSectionId.slice('artefato:'.length);
+    const alvo = ARCHAEOLOGY_CATALOG.find((item) => item.id === id);
+    if (!alvo) return;
+    buscaAlvoRef.current = id;
+    setSearchQuery('');
+    setTestament('todos');
+    setRegion('todas');
+    setCategory('todos');
+    setPage(1);
+    handleSelectArtifact(alvo);
+  }, [initialSectionId, sectionRequestNonce, handleSelectArtifact]);
 
   const startIndex = result.total === 0 ? 0 : (result.page - 1) * result.pageSize + 1;
   const endIndex = Math.min(result.total, result.page * result.pageSize);
