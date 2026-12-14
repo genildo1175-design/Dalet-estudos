@@ -2,18 +2,25 @@
  * Painel e barra da música instrumental da leitura (13 dez 2026).
  * Celular: folha de baixo para cima. Web: cartão flutuante leve.
  * A barra compacta vive no shell, acima da navegação inferior e,
- * quando a narração está aberta, acima da barra dela também; folhas
- * (z-50+) continuam por cima. Sem rolagem horizontal.
+ * quando a barra da narração está visível, acima dela também (voz
+ * escondida, a música desce ao lugar normal); folhas (z-50+)
+ * continuam por cima. Sem rolagem horizontal. A barra esconde pela
+ * setinha sem parar a música (14 dez 2026); quem a traz de volta é
+ * a nota no cabeçalho (PlaybackStatusIcons). O X é que para.
  */
 import { useEffect, useState } from 'react';
 import { DaletIcon } from '../ui';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
+import { HidePlaybackBarButton } from './PlaybackStatusIcons';
 import {
+  READER_MUSIC_CROSSFADE_SECONDS,
   READER_MUSIC_LICENSE_URL,
   READER_MUSIC_TRACKS,
   currentReaderMusicTrack,
   nextReaderMusicTrack,
   readerMusicCredit,
+  setReaderMusicBarVisible,
+  setReaderMusicCrossfade,
   setReaderMusicPanelOpen,
   setReaderMusicRepeatOne,
   setReaderMusicVolume,
@@ -129,6 +136,39 @@ function MusicPanelBody() {
         ))}
       </div>
 
+      <button
+        type="button"
+        role="switch"
+        aria-checked={music.crossfade}
+        onClick={() => setReaderMusicCrossfade(!music.crossfade)}
+        className="mt-3 flex min-h-[56px] w-full items-center gap-3 rounded-lg border border-[var(--dalet-border)] px-3 py-2 text-left cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+      >
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm font-medium text-[var(--dalet-olive-950)]">
+            Transição suave sem pausa
+          </span>
+          <span className="block text-[11px] leading-snug text-[var(--dalet-ink-muted)]">
+            Mistura {READER_MUSIC_CROSSFADE_SECONDS} segundos entre uma
+            faixa e a outra, sem silêncio no meio; a próxima carrega um
+            pouco antes.
+          </span>
+        </span>
+        <span
+          aria-hidden="true"
+          className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
+            music.crossfade
+              ? 'bg-[var(--dalet-olive-900)]'
+              : 'bg-[var(--dalet-border-strong)]'
+          }`}
+        >
+          <span
+            className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${
+              music.crossfade ? 'left-[22px]' : 'left-0.5'
+            }`}
+          />
+        </span>
+      </button>
+
       <p className="mt-4 break-words text-[11px] leading-relaxed text-[var(--dalet-ink-muted)]">
         {readerMusicCredit(track)}{' '}
         <a
@@ -163,7 +203,10 @@ export function ReaderMusic() {
     return () => query.removeEventListener('change', onChange);
   }, []);
 
-  const showBar = music.status !== 'idle' && !music.panelOpen;
+  // Só com sessão ativa e barra visível; o painel completo aberto
+  // cobre a barra sem mexer na visibilidade escolhida.
+  const showBar =
+    music.status !== 'idle' && music.barVisible && !music.panelOpen;
 
   return (
     <>
@@ -210,11 +253,8 @@ export function ReaderMusic() {
               : 'bottom-[64px] lg:bottom-4'
           }`}
         >
-          <DaletIcon
-            name="music"
-            size={17}
-            className="ml-1 shrink-0 text-[var(--dalet-gold-700)]"
-          />
+          {/* Sem nota decorativa: o lugar é da setinha de esconder,
+              e o título continua abrindo o painel completo. */}
           <button
             type="button"
             onClick={() => setReaderMusicPanelOpen(true)}
@@ -255,6 +295,12 @@ export function ReaderMusic() {
           >
             <DaletIcon name="skip-forward" size={17} />
           </button>
+          <HidePlaybackBarButton
+            kind="music"
+            label="Esconder barra da música, sem parar a música"
+            onHide={() => setReaderMusicBarVisible(false)}
+            className="h-11 w-11"
+          />
           <button
             type="button"
             onClick={stopReaderMusic}
