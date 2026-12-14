@@ -115,6 +115,9 @@ import {
 } from '../services/sectionHeadingsService';
 import { publishStudyHandoff } from '../services/studyContextBridge';
 import type { DaletModuleId, DaletModuleProps } from '../types/navigation';
+import { BuscaUniversalSheet } from '../busca/BuscaUniversalSheet';
+import type { BuscaDestino } from '../busca/buscaTipos';
+import { parseDestinoLeitor } from '../busca/buscaDestino';
 
 /**
  * Texto compartilhado de um versículo: o texto do versículo seguido da
@@ -136,6 +139,8 @@ export default function LeituraBiblicaModule({
   onSelectTool,
   onNavigateModule,
   onGoBack,
+  initialSectionId,
+  sectionRequestNonce,
 }: DaletModuleProps) {
   const [homeTheme, toggleHomeTheme, setHomeTheme] = useDaletHomeTheme();
   const bibleService = useMemo(() => getBiblicalTextService(), []);
@@ -178,6 +183,13 @@ export default function LeituraBiblicaModule({
   // Menu da chave de boca (celular): todas as ferramentas de estudo.
   const [toolsMenuOpen, setToolsMenuOpen] = useState<boolean>(false);
   const [chapterSearchOpen, setChapterSearchOpen] = useState<boolean>(false);
+  // Busca universal no Leitor, sem perder a posição.
+  const [buscaUniversalOpen, setBuscaUniversalOpen] = useState(false);
+  const [buscaConsultaInicial, setBuscaConsultaInicial] = useState('');
+  const abrirBuscaUniversal = (consulta = '') => {
+    setBuscaConsultaInicial(consulta);
+    setBuscaUniversalOpen(true);
+  };
   const [chapterSearchQuery, setChapterSearchQuery] = useState<string>('');
   const [panelTabRequest, setPanelTabRequest] = useState<{
     tab: 'contexto' | 'salvos' | 'historico';
@@ -1098,6 +1110,34 @@ export default function LeituraBiblicaModule({
     }
   };
 
+  // Destino da busca no Leitor: versículo/comentário sem sair da
+  // leitura; false = navegar para outro módulo.
+  const abrirDestinoBusca = (destino: BuscaDestino): boolean => {
+    if (destino.moduleId !== 'leitura-biblica') return false;
+    const alvo = parseDestinoLeitor(destino.sectionId);
+    if (!alvo) return false;
+    const book = BIBLICAL_BOOKS.find((b) => b.id === alvo.bookId);
+    if (!book) return false;
+    const chapter = Math.min(alvo.chapter, book.chapters);
+    if (alvo.tipo === 'ref') {
+      handleSelectLocation(book, chapter, alvo.verse, alvo.edition);
+    } else {
+      handleSelectLocation(book, chapter, alvo.verse);
+      window.setTimeout(() => {
+        setStudyToolRequest({ id: 'comentarios', scope: 'chapter', focusAuthorId: alvo.authorId });
+      }, 80);
+    }
+    return true;
+  };
+
+  // Deep link da busca universal (ref:/comentario:) ao chegar ao Leitor.
+  useEffect(() => {
+    if (!initialSectionId) return;
+    abrirDestinoBusca({ moduleId: 'leitura-biblica', sectionId: initialSectionId });
+    // Só quando chega um pedido novo de seção.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialSectionId, sectionRequestNonce]);
+
   const handlePreviousChapter = () => {
     if (isAtBeginning) return;
     if (currentChapter > 1) {
@@ -1839,8 +1879,9 @@ export default function LeituraBiblicaModule({
       setWebSearchQuery('');
       return;
     }
-    // Não é referência: busca de verdade em toda a Bíblia.
-    handleOpenStudyTool('pesquisa-avancada', query);
+    // Não é referência: busca universal sem sair da leitura.
+    abrirBuscaUniversal(query);
+    setWebSearchQuery('');
   };
 
   const submitGoTo = () => {
@@ -2169,7 +2210,7 @@ export default function LeituraBiblicaModule({
         }}
         onOpenDiscover={() => {
           setToolsMenuOpen(false);
-          onNavigateModule('descobrir');
+          abrirBuscaUniversal();
         }}
         onOpenSaved={() => {
           setToolsMenuOpen(false);
@@ -2314,6 +2355,14 @@ export default function LeituraBiblicaModule({
         }}
       />
 
+      <BuscaUniversalSheet
+        isOpen={buscaUniversalOpen}
+        onClose={() => setBuscaUniversalOpen(false)}
+        consultaInicial={buscaConsultaInicial}
+        onNavigateModule={onNavigateModule}
+        onDestinoLocal={abrirDestinoBusca}
+      />
+
       <ReaderSheets
         annotationNoteDiscardConfirm={annotationNoteDiscardConfirm}
         annotationNoteDraft={annotationNoteDraft}
@@ -2337,6 +2386,7 @@ export default function LeituraBiblicaModule({
         handleClearHistory={handleClearHistory}
         handleCopyVerse={handleCopyVerse}
         handleOpenStudyTool={handleOpenStudyTool}
+        onOpenUniversalSearch={abrirBuscaUniversal}
         handleSaveNote={handleSaveNote}
         handleSelectLocation={handleSelectLocation}
         handleShare={handleShare}
