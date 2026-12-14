@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { ChapterAudioSpeed } from '../services/chapterAudioService';
 import { DaletBottomSheet, DaletButton, DaletIcon } from '../ui';
+import { HidePlaybackBarButton } from './PlaybackStatusIcons';
 
 export type ChapterAudioStatus =
   | 'idle'
@@ -11,7 +12,8 @@ export type ChapterAudioStatus =
   | 'error';
 
 export interface ChapterAudioBarProps {
-  isOpen: boolean;
+  /** Sessão ativa E barra visível; escondida, a narração segue. */
+  isVisible: boolean;
   status: ChapterAudioStatus;
   bookName: string;
   bookAbbr: string;
@@ -24,6 +26,8 @@ export interface ChapterAudioBarProps {
   selectedVoiceURI: string | null;
   errorMessage?: string | null;
   onTogglePlayPause: () => void;
+  /** Setinha: esconde a barra sem pausar nem perder o versículo. */
+  onHideBar: () => void;
   onStopAndClose: () => void;
   onPreviousVerse: () => void;
   onNextVerse: () => void;
@@ -39,9 +43,11 @@ function formatSpeedLabel(speed: ChapterAudioSpeed): string {
 /**
  * Barra inferior compacta e responsiva para narração do capítulo
  * usando a síntese de voz do aparelho (Fase 3A — gratuita, offline).
+ * Esconde pela setinha sem parar a voz (14 dez 2026); quem a traz de
+ * volta são os fones no cabeçalho. O X é que encerra.
  */
 export function ChapterAudioBar({
-  isOpen,
+  isVisible,
   status,
   bookName,
   bookAbbr,
@@ -54,6 +60,7 @@ export function ChapterAudioBar({
   selectedVoiceURI,
   errorMessage,
   onTogglePlayPause,
+  onHideBar,
   onStopAndClose,
   onPreviousVerse,
   onNextVerse,
@@ -63,7 +70,7 @@ export function ChapterAudioBar({
 }: ChapterAudioBarProps) {
   const [voiceSheetOpen, setVoiceSheetOpen] = useState(false);
 
-  if (!isOpen) return null;
+  if (!isVisible) return null;
 
   const activeVerse = currentVerseNumber ?? 1;
   const progressPct =
@@ -134,15 +141,23 @@ export function ChapterAudioBar({
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={onStopAndClose}
-              aria-label="Parar áudio e fechar player"
-              title="Parar e fechar"
-              className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-md text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] cursor-pointer touch-manipulation"
-            >
-              <DaletIcon name="close" size={18} />
-            </button>
+            <div className="flex shrink-0 items-center">
+              <HidePlaybackBarButton
+                kind="narration"
+                label="Esconder barra da narração, sem parar a narração"
+                onHide={onHideBar}
+                className="min-h-[44px] min-w-[44px]"
+              />
+              <button
+                type="button"
+                onClick={onStopAndClose}
+                aria-label="Parar áudio e fechar player"
+                title="Parar e fechar"
+                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-md text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] cursor-pointer touch-manipulation"
+              >
+                <DaletIcon name="close" size={18} />
+              </button>
+            </div>
           </div>
 
           {/* Linha de controles grandes e firmes para celular */}

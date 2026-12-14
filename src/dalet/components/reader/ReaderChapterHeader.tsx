@@ -28,13 +28,15 @@ import { DaletBackArrow } from '../../ui/DaletBackArrow';
 import { ReaderReadingSettings } from './ReaderReadingSettings';
 import type { DaletModuleId } from '../../types/navigation';
 import {
-  setReaderMusicPanelOpen,
-  useReaderMusic,
-} from '../../services/readerMusicService';
+  MusicStatusButton,
+  NarrationStatusButton,
+} from '../PlaybackStatusIcons';
 
 export interface ReaderChapterHeaderProps {
   annotationMode: boolean;
+  /** Sessão de narração ativa, mesmo com a barra escondida. */
   audioOpen: boolean;
+  audioBarVisible: boolean;
   audioStatus: ChapterAudioStatus;
   chapterSearchOpen: boolean;
   commitLocationAndHistory: (book: BiblicalBook, chapter: number, verse: number | null, editionId?: BibleTranslationId, nextFontSize?: number) => void;
@@ -94,6 +96,7 @@ export interface ReaderChapterHeaderProps {
 export function ReaderChapterHeader({
   annotationMode,
   audioOpen,
+  audioBarVisible,
   audioStatus,
   chapterSearchOpen,
   commitLocationAndHistory,
@@ -158,7 +161,6 @@ export function ReaderChapterHeader({
     return () => query.removeEventListener('change', onChange);
   }, []);
 
-  const readerMusic = useReaderMusic();
   const readingSettings = (
     <ReaderReadingSettings
       fontSizePx={fontSizePx}
@@ -266,43 +268,26 @@ export function ReaderChapterHeader({
             </div>
 
             <div className="flex items-center gap-0.5 rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-1">
-              <button
-                type="button"
-                onClick={handleToggleAudioFromHeader}
-                disabled={loadingChapter || verses.length === 0}
-                aria-pressed={audioOpen && audioStatus === 'playing'}
-                aria-label={
-                  audioOpen && audioStatus === 'playing'
-                    ? 'Pausar áudio do capítulo'
-                    : 'Ouvir capítulo com a voz do aparelho'
-                }
-                title="Ouvir capítulo"
-                className={`inline-flex h-8 w-8 items-center justify-center rounded-full cursor-pointer disabled:opacity-35 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
-                  audioOpen
-                    ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
-                    : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)]'
-                }`}
-              >
-                <DaletIcon
-                  name={audioOpen && audioStatus === 'playing' ? 'pause' : 'play'}
-                  size={16}
-                />
-              </button>
-              <button
-                type="button"
-                onClick={() => setReaderMusicPanelOpen(true)}
-                aria-haspopup="dialog"
-                aria-expanded={readerMusic.panelOpen}
-                aria-label="Música instrumental opcional da leitura"
-                title="Música instrumental"
-                className={`inline-flex h-8 w-8 items-center justify-center rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
-                  readerMusic.status === 'playing' || readerMusic.panelOpen
-                    ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
-                    : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)]'
-                }`}
-              >
-                <DaletIcon name="music" size={16} />
-              </button>
+              {/* Sem narração, play como sempre; com sessão ativa,
+                  fones que só mostram/escondem a barra. A nota abre
+                  o painel sem sessão e, com sessão, mostra/esconde
+                  a barra da música (14 dez 2026). */}
+              <NarrationStatusButton
+                active={audioOpen}
+                status={audioStatus}
+                barVisible={audioBarVisible}
+                onPress={handleToggleAudioFromHeader}
+                idleIcon="play"
+                showWhenIdle
+                startDisabled={loadingChapter || verses.length === 0}
+                iconSize={16}
+                className="h-8 w-8 shrink-0"
+              />
+              <MusicStatusButton
+                openPanelWhenIdle
+                iconSize={16}
+                className="h-8 w-8 shrink-0"
+              />
               <button
                 type="button"
                 onClick={() => {
@@ -434,6 +419,12 @@ export function ReaderChapterHeader({
             </button>
 
             <div className="flex items-center gap-1.5 shrink-0">
+              {/* Nota só com sessão de música ativa, na linha do
+                  título e antes das pílulas — nunca um 9º ícone na
+                  fileira. Nome longo quebra o título em 2 linhas,
+                  sem encolher toques. Começar a música continua
+                  sendo pela chave de boca. */}
+              <MusicStatusButton iconSize={19} className="h-11 w-11 shrink-0" />
               <button
                 type="button"
                 onClick={onToggleInterlinear}
@@ -560,29 +551,18 @@ export function ReaderChapterHeader({
             >
               <DaletIcon name="chevron-right" size={21} />
             </button>
-            <button
-              type="button"
-              onClick={handleToggleAudioFromHeader}
-              disabled={loadingChapter || verses.length === 0}
-              aria-pressed={audioOpen && audioStatus === 'playing'}
-              aria-label={
-                audioOpen && audioStatus === 'playing'
-                  ? 'Pausar áudio do capítulo'
-                  : 'Ouvir capítulo com a voz do aparelho'
-              }
-              title={
-                audioOpen && audioStatus === 'playing'
-                  ? 'Pausar narração do capítulo'
-                  : 'Ouvir capítulo — abre a narração'
-              }
-              className={`inline-flex h-10 flex-1 max-w-[48px] items-center justify-center rounded-full transition-colors cursor-pointer touch-manipulation disabled:opacity-35 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
-                audioOpen
-                  ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
-                  : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)]'
-              }`}
-            >
-              <DaletIcon name="headphones" size={20} />
-            </button>
+            {/* Fones da fileira reaproveitados: sem sessão começam
+                a narração; com sessão, só mostram/escondem a barra. */}
+            <NarrationStatusButton
+              active={audioOpen}
+              status={audioStatus}
+              barVisible={audioBarVisible}
+              onPress={handleToggleAudioFromHeader}
+              showWhenIdle
+              startDisabled={loadingChapter || verses.length === 0}
+              iconSize={20}
+              className="h-10 flex-1 max-w-[48px]"
+            />
             <button
               type="button"
               onClick={() => {

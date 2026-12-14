@@ -8,6 +8,7 @@ import type { DaletModuleDefinition, DaletModuleId } from '../types/navigation';
 import { DaletBrandMark } from '../ui/DaletBrandMark';
 import { DaletIcon } from '../ui/DaletIcons';
 import { DaletBackArrow } from '../ui/DaletBackArrow';
+import { MusicStatusButton } from './PlaybackStatusIcons';
 
 interface WorkspaceHeaderProps {
   activeModule: DaletModuleDefinition;
@@ -88,6 +89,15 @@ export function WorkspaceHeader({
       </div>
 
       <div className="flex items-center gap-2.5 shrink-0">
+        {/* Fora do Leitor a narração já parou; se a música continua,
+            a nota mora aqui, antes da busca, só com sessão ativa, e
+            o toque só mostra/esconde a barra (14 dez 2026). */}
+        <MusicStatusButton
+          iconSize={18}
+          className={`h-11 w-11 lg:h-10 lg:w-10 shrink-0 border ${
+            isHomeDark ? 'border-[#36403A]' : 'border-[var(--dalet-border)]'
+          }`}
+        />
         <button
           type="button"
           onClick={onOpenDiscover}
