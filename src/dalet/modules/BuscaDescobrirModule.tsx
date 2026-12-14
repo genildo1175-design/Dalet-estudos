@@ -22,8 +22,6 @@ import {
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
 import {
   CLASSIC_CONTENT_SEAL,
-  CLASSIC_SERMON_OUTLINES,
-  CLASSIC_STUDIES,
   classicContentOfDay,
   type ClassicContentItem,
 } from '../data/classicSermonsStudies';
@@ -1030,23 +1028,25 @@ export default function BuscaDescobrirModule({
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {CLASSIC_SERMON_OUTLINES.map((item, index) => (
-              <ClassicContentCard
-                key={item.id}
-                item={item}
-                index={index}
-                onOpen={setSelectedClassic}
-              />
-            ))}
-          </div>
-
-          <p className="text-xs leading-relaxed text-[var(--dalet-ink-subtle)]">
-            {CLASSIC_CONTENT_SEAL}. O acervo cresce em lotes: os sermões
-            completos desses autores estão em domínio público (Spurgeon:
-            Metropolitan Tabernacle Pulpit; Wesley: 141 sermões; Moody e
-            Finney: coletâneas no Internet Archive/CCEL).
-          </p>
+          <button
+            type="button"
+            onClick={() => onNavigateModule('biblioteca-biblica', 'ler:classicos')}
+            className="block w-full cursor-pointer rounded-3xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5 text-left shadow-sm"
+          >
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--dalet-gold-700)]">
+              Biblioteca · Clássicos da fé
+            </p>
+            <p className="font-dalet-display mt-1 text-2xl font-semibold text-[var(--dalet-olive-950)]">
+              Ler na prateleira ilustrada
+            </p>
+            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
+              Os esboços e estudos clássicos moram agora na Biblioteca, com
+              capa, tempo de leitura e página de leitura. {CLASSIC_CONTENT_SEAL}.
+            </p>
+            <span className="mt-4 inline-flex min-h-[48px] items-center rounded-full bg-[var(--dalet-olive-900)] px-6 text-sm font-semibold text-[var(--dalet-ivory)]">
+              Abrir Clássicos da fé
+            </span>
+          </button>
 
           <div className="space-y-3">
             <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">
@@ -1086,24 +1086,25 @@ export default function BuscaDescobrirModule({
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {CLASSIC_STUDIES.map((item, index) => (
-              <ClassicContentCard
-                key={item.id}
-                item={item}
-                index={index + 1}
-                onOpen={setSelectedClassic}
-              />
-            ))}
-          </div>
-
-          <p className="text-xs leading-relaxed text-[var(--dalet-ink-subtle)]">
-            {CLASSIC_CONTENT_SEAL}. Fontes livres conferidas: Torrey, "What
-            the Bible Teaches" (1898); Murray, "Abide in Christ" e "With
-            Christ in the School of Prayer"; Spurgeon, "Morning and Evening"
-            (732 leituras); Nave, "Topical Bible" (mais de 20 mil temas);
-            Easton, dicionário bíblico (1897) — todos em domínio público.
-          </p>
+          <button
+            type="button"
+            onClick={() => onNavigateModule('biblioteca-biblica', 'ler:classicos')}
+            className="block w-full cursor-pointer rounded-3xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5 text-left shadow-sm"
+          >
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--dalet-gold-700)]">
+              Biblioteca · Clássicos da fé
+            </p>
+            <p className="font-dalet-display mt-1 text-2xl font-semibold text-[var(--dalet-olive-950)]">
+              Ler na prateleira ilustrada
+            </p>
+            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
+              Os esboços e estudos clássicos moram agora na Biblioteca, com
+              capa, tempo de leitura e página de leitura. {CLASSIC_CONTENT_SEAL}.
+            </p>
+            <span className="mt-4 inline-flex min-h-[48px] items-center rounded-full bg-[var(--dalet-olive-900)] px-6 text-sm font-semibold text-[var(--dalet-ivory)]">
+              Abrir Clássicos da fé
+            </span>
+          </button>
 
           {notes.length > 0 && (
             <div className="space-y-3">

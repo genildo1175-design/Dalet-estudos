@@ -313,6 +313,18 @@ export default function InicioModule({
           </button>
         </section>
 
+        {/* Biblioteca ilustrada: prateleiras para ler */}
+        <section aria-label="Biblioteca">
+          <button type="button" onClick={() => onNavigateModule('biblioteca-biblica', 'ler')} className="relative w-full overflow-hidden rounded-3xl p-5 sm:p-6 pb-8 text-left text-white cursor-pointer shadow-sm" style={{ background: 'linear-gradient(135deg,#3E4A2A,#6B4C1E)' }}>
+            <span className="relative block">
+              <p className="text-xs font-semibold tracking-[0.16em] uppercase text-white/80">Biblioteca</p>
+              <h3 className="dalet-home-serif text-2xl font-semibold mt-1">Prateleiras para ler</h3>
+              <p className="text-[14px] text-white/90 mt-1 max-w-xl">Clássicos da fé, personagens, povos e mundos e a introdução de cada livro — com capas ilustradas e leitura em página.</p>
+              <span className="inline-flex mt-4 min-h-[42px] items-center rounded-full bg-white px-5 text-sm font-semibold text-[#3E4A2A]">Abrir a Biblioteca</span>
+            </span>
+          </button>
+        </section>
+
         {/* Palavra de hoje — cartão que abre o story compartilhável */}
         <section aria-labelledby="palavra-hoje-heading" className="space-y-4">
           <h2 id="palavra-hoje-heading" className={sectionTitle}>Palavra de hoje</h2>
