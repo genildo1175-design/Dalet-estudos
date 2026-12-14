@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { SanctuaryElementDossierPanel } from './SanctuaryElementDossierPanel';
 import { TabernacleFloorplanDiagram } from './TabernacleFloorplanDiagram';
@@ -18,6 +18,9 @@ import type {
 interface TabernacleWorkspaceViewProps {
   provider: TabernacleDataProvider;
   hostBridge: TabernacleHostBridge;
+  /** Pedido da busca universal: abrir o item exato (ver buscaTipos.ts). */
+  initialSectionId?: string | null;
+  sectionRequestNonce?: number;
 }
 
 type TabernacleViewMode = 'planta' | 'comparacao' | 'historico';
@@ -32,6 +35,8 @@ const CATEGORY_FILTERS: { id: SanctuaryElementCategory; label: string }[] = [
 export function TabernacleWorkspaceView({
   provider,
   hostBridge,
+  initialSectionId,
+  sectionRequestNonce,
 }: TabernacleWorkspaceViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [category, setCategory] = useState<SanctuaryElementCategory>('todas');
@@ -41,6 +46,8 @@ export function TabernacleWorkspaceView({
   const [selectedElement, setSelectedElement] =
     useState<SanctuaryElementEntry | null>(null);
   const [elementSheetOpen, setElementSheetOpen] = useState(false);
+  // Alvo da busca universal: a recarga não pode substituí-lo.
+  const buscaAlvoRef = useRef<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -52,6 +59,7 @@ export function TabernacleWorkspaceView({
         if (!active) return;
         setDataset(slice);
         setSelectedElement((prev) => {
+          if (prev && prev.id === buscaAlvoRef.current) return prev;
           if (prev && slice.elements.some((el) => el.id === prev.id)) {
             return slice.elements.find((el) => el.id === prev.id) ?? prev;
           }
@@ -75,6 +83,19 @@ export function TabernacleWorkspaceView({
       setElementSheetOpen(true);
     }
   };
+
+  // Busca universal: `elemento:<id>` abre o dossiê exato do elemento.
+  useEffect(() => {
+    if (!initialSectionId?.startsWith('elemento:')) return;
+    const id = initialSectionId.slice('elemento:'.length);
+    const alvo = getElementById(id);
+    if (!alvo) return;
+    buscaAlvoRef.current = id;
+    setSearchQuery('');
+    setCategory('todas');
+    setSelectedElement(alvo);
+    setElementSheetOpen(true);
+  }, [initialSectionId, sectionRequestNonce]);
 
   const elements = dataset?.elements ?? [];
   const comparisons = dataset?.comparisons ?? [];

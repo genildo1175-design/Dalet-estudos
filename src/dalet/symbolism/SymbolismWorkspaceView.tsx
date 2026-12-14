@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { SymbolConnectionNetwork } from './SymbolConnectionNetwork';
 import { SymbolDossierPanel } from './SymbolDossierPanel';
@@ -14,6 +14,9 @@ import type {
 interface SymbolismWorkspaceViewProps {
   provider: SymbolismDataProvider;
   hostBridge: SymbolismHostBridge;
+  /** Pedido da busca universal: abrir o item exato (ver buscaTipos.ts). */
+  initialSectionId?: string | null;
+  sectionRequestNonce?: number;
 }
 
 type SymbolismViewMode = 'rede' | 'catalogo' | 'interpretacoes';
@@ -23,6 +26,8 @@ const QUICK_NUMBERS = ['1', '3', '7', '10', '12', '40', '70', '666'];
 export function SymbolismWorkspaceView({
   provider,
   hostBridge,
+  initialSectionId,
+  sectionRequestNonce,
 }: SymbolismWorkspaceViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [numberQuery, setNumberQuery] = useState('');
@@ -33,6 +38,8 @@ export function SymbolismWorkspaceView({
   const [selectedSymbol, setSelectedSymbol] =
     useState<BiblicalSymbolEntry | null>(null);
   const [symbolSheetOpen, setSymbolSheetOpen] = useState(false);
+  // Alvo da busca universal: a recarga não pode substituí-lo.
+  const buscaAlvoRef = useRef<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -44,6 +51,7 @@ export function SymbolismWorkspaceView({
         if (!active) return;
         setDataset(slice);
         setSelectedSymbol((prev) => {
+          if (prev && prev.id === buscaAlvoRef.current) return prev;
           if (prev && slice.items.some((item) => item.id === prev.id)) {
             return slice.items.find((item) => item.id === prev.id) ?? prev;
           }
@@ -64,6 +72,19 @@ export function SymbolismWorkspaceView({
     setSelectedSymbol(resolved);
     setSymbolSheetOpen(true);
   };
+
+  // Busca universal: `simbolo:<id>` abre o dossiê exato do símbolo.
+  useEffect(() => {
+    if (!initialSectionId?.startsWith('simbolo:')) return;
+    const id = initialSectionId.slice('simbolo:'.length);
+    const alvo = getSymbolById(id);
+    if (!alvo) return;
+    buscaAlvoRef.current = id;
+    setSearchQuery('');
+    setNumberQuery('');
+    setCategory('todas');
+    handleSelectSymbol(alvo);
+  }, [initialSectionId, sectionRequestNonce]);
 
   const items = dataset?.items ?? [];
   const allCategories = dataset?.allCategories ?? [];
