@@ -50,12 +50,14 @@ import {
   type AtlasTimelineEvent,
 } from './atlasTimeline';
 import { BiblePlaceCard, BiblePlacesSearch } from './BiblePlacesPanels';
-import type { BiblePlace } from './biblePlacesData';
+import { BIBLE_PLACES, type BiblePlace } from './biblePlacesData';
 import {
   BIBLE_PLACE_DETAIL_FOCUS_ZOOM,
   BIBLE_PLACE_FOCUS_ZOOM,
   ensureBiblePlacesLayer,
   findBiblePlaceAt,
+  normalizePlaceName,
+  searchAtlasPlaces,
   setSelectedBiblePlace,
   type AtlasSearchResult,
 } from './biblePlacesLayer';
@@ -113,6 +115,9 @@ export interface SatelliteAtlasViewProps {
   onOpenPassage: (stop: MapStop) => void;
   /** Enquadramento vindo do mini-mapa do Leitor ou do Assistente. */
   initialFocus?: SatelliteAtlasInitialFocus | null;
+  /** Pedido da busca universal: `lugar:<placeId>` ou `cidade:<nome>`. */
+  initialSectionId?: string | null;
+  sectionRequestNonce?: number;
 }
 
 type BasemapMode = 'mapa' | 'relevo' | 'satelite';
@@ -238,7 +243,12 @@ const FALLBACK_STYLE: StyleSpecification = {
   ],
 };
 
-export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtlasViewProps) {
+export function SatelliteAtlasView({
+  onOpenPassage,
+  initialFocus,
+  initialSectionId,
+  sectionRequestNonce,
+}: SatelliteAtlasViewProps) {
   const [selectedMapId, setSelectedMapId] = useState<string>(initialFocus?.mapId ?? 'paulo');
   const [eraId, setEraId] = useState<AtlasEraId>(() =>
     eraForMapId(initialFocus?.mapId ?? 'paulo'),
@@ -859,6 +869,61 @@ export function SatelliteAtlasView({ onOpenPassage, initialFocus }: SatelliteAtl
     }
     focusStop(result.stop, result.journey);
   };
+
+  // Busca universal: `lugar:<placeId>` enquadra e abre o cartão do
+  // lugar; `cidade:<nome codificado>` enquadra e abre o raio-X da
+  // cidade da rota (trocando época/rota se preciso, via
+  // focusSearchResult). Se o mapa ainda está carregando, o pedido
+  // fica guardado no nonce não aplicado e este efeito reaplica
+  // quando mapReady acender; reaplica também a cada novo pedido já
+  // estando no Atlas. Não mexe em Marker nem no ciclo do MapLibre.
+  const buscaAplicadaRef = useRef<number>(-1);
+  useEffect(() => {
+    if (!initialSectionId) return;
+    const nonce = sectionRequestNonce ?? 0;
+    if (buscaAplicadaRef.current === nonce) return;
+    const ehLugar = initialSectionId.startsWith('lugar:');
+    const ehCidade = initialSectionId.startsWith('cidade:');
+    if (!ehLugar && !ehCidade) return;
+    if (!mapReady || !mapRef.current) return; // espera o mapa
+    buscaAplicadaRef.current = nonce;
+    // Impede o efeito de época/rota de reenquadrar a rota inteira
+    // por cima do voo até o item pedido.
+    fittedForRef.current = `${eraId}:${selectedMapId}`;
+    if (ehLugar) {
+      const placeId = initialSectionId.slice('lugar:'.length);
+      const place = BIBLE_PLACES.find((item) => item.id === placeId);
+      if (place) focusPlace(place);
+      return;
+    }
+    let nome = initialSectionId.slice('cidade:'.length);
+    try {
+      nome = decodeURIComponent(nome);
+    } catch {
+      // Nome sem codificação válida: usa como veio.
+    }
+    nome = nome.trim();
+    if (!nome) return;
+    const resultados = searchAtlasPlaces(
+      nome,
+      visibleJourneys.map((journey) => journey.id),
+    );
+    const procurado = normalizePlaceName(nome);
+    const cidade =
+      resultados.find(
+        (result) =>
+          result.type === 'route-city' &&
+          normalizePlaceName(result.name) === procurado,
+      ) ?? resultados.find((result) => result.type === 'route-city');
+    if (cidade) {
+      focusSearchResult(cidade);
+    } else if (resultados[0]) {
+      // Sem cidade de rota com esse nome: abre o lugar homônimo.
+      focusSearchResult(resultados[0]);
+    }
+    // focusPlace/focusSearchResult usam o estado atual da tela.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialSectionId, sectionRequestNonce, mapReady]);
 
   const selectEra = (next: AtlasEra) => {
     setEraId(next.id);

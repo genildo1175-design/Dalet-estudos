@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Search, ShieldCheck, Users, X } from 'lucide-react';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { CharacterDirectoryGrid } from './CharacterDirectoryGrid';
@@ -14,6 +14,9 @@ import type {
 interface CharacterWorkspaceViewProps {
   provider: CharacterDataProvider;
   hostBridge: CharacterHostBridge;
+  /** Pedido da busca universal: abrir o item exato (ver buscaTipos.ts). */
+  initialSectionId?: string | null;
+  sectionRequestNonce?: number;
 }
 
 const CATEGORY_FILTER_OPTIONS: Array<{ id: CharacterCategory; label: string }> = [
@@ -41,6 +44,8 @@ const PAGE_SIZE = 8;
 export function CharacterWorkspaceView({
   provider,
   hostBridge,
+  initialSectionId,
+  sectionRequestNonce,
 }: CharacterWorkspaceViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [category, setCategory] = useState<CharacterCategory>('todas');
@@ -54,6 +59,9 @@ export function CharacterWorkspaceView({
   const [dossierOpen, setDossierOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState('');
+  // Alvo vindo da busca universal: a paginação não pode trocá-lo pelo
+  // primeiro da página quando a lista recarrega.
+  const buscaAlvoRef = useRef<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -74,6 +82,7 @@ export function CharacterWorkspaceView({
         setNotice(res.notice);
 
         setSelectedCharacter((prev) => {
+          if (prev && prev.id === buscaAlvoRef.current) return prev;
           if (prev && res.items.some((item) => item.id === prev.id)) {
             return prev;
           }
@@ -90,11 +99,13 @@ export function CharacterWorkspaceView({
   }, [provider, searchQuery, category, page]);
 
   const handleSearchChange = (value: string) => {
+    buscaAlvoRef.current = null;
     setSearchQuery(value);
     setPage(1);
   };
 
   const handleCategoryChange = (nextCategory: CharacterCategory) => {
+    buscaAlvoRef.current = null;
     setCategory(nextCategory);
     setPage(1);
   };
@@ -106,6 +117,21 @@ export function CharacterWorkspaceView({
       setDossierOpen(true);
     }
   };
+
+  // Busca universal: `personagem:<id>` abre a ficha exata, limpando
+  // filtros que poderiam escondê-la. Reaplica a cada pedido (nonce).
+  useEffect(() => {
+    if (!initialSectionId?.startsWith('personagem:')) return;
+    const id = initialSectionId.slice('personagem:'.length);
+    const alvo = provider.getCharacterById(id);
+    if (!alvo) return;
+    buscaAlvoRef.current = id;
+    setSearchQuery('');
+    setCategory('todas');
+    setPage(1);
+    setSelectedCharacter(alvo);
+    setDossierOpen(true);
+  }, [initialSectionId, sectionRequestNonce, provider]);
 
   return (
     <div className="space-y-6">

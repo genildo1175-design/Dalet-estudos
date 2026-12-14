@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { CalendarAnnualTimeline } from './CalendarAnnualTimeline';
 import { CalendarSystemComparisonView } from './CalendarSystemComparisonView';
 import { CalendarVisualGrid } from './CalendarVisualGrid';
 import { FeastDossierPanel } from './FeastDossierPanel';
+import { getFeastsByIds } from './calendarProvider';
 import type {
   BiblicalFeastEntry,
   CalendarDataProvider,
@@ -15,6 +16,9 @@ import type {
 interface CalendarWorkspaceViewProps {
   provider: CalendarDataProvider;
   hostBridge: CalendarHostBridge;
+  /** Pedido da busca universal: abrir o item exato (ver buscaTipos.ts). */
+  initialSectionId?: string | null;
+  sectionRequestNonce?: number;
 }
 
 type CalendarViewMode = 'calendario' | 'linha_tempo' | 'sistemas';
@@ -29,6 +33,8 @@ const CATEGORY_FILTERS: { id: FeastCategory; label: string }[] = [
 export function CalendarWorkspaceView({
   provider,
   hostBridge,
+  initialSectionId,
+  sectionRequestNonce,
 }: CalendarWorkspaceViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [category, setCategory] = useState<FeastCategory>('todas');
@@ -39,6 +45,9 @@ export function CalendarWorkspaceView({
     null,
   );
   const [feastSheetOpen, setFeastSheetOpen] = useState(false);
+  // Pedido da busca já aplicado (nonce+seção), para a recarga do
+  // conjunto de dados não reabrir a ficha nem refiltrar o mês.
+  const buscaAplicadaRef = useRef('');
 
   const handleOpenFeast = (feast: BiblicalFeastEntry) => {
     setSelectedFeast(feast);
@@ -55,6 +64,9 @@ export function CalendarWorkspaceView({
         if (!active) return;
         setDataset(slice);
         setSelectedFeast((prev) => {
+          if (prev && buscaAplicadaRef.current.endsWith(`festa:${prev.id}`)) {
+            return prev;
+          }
           if (prev && slice.feasts.some((f) => f.id === prev.id)) {
             return slice.feasts.find((f) => f.id === prev.id) ?? prev;
           }
@@ -69,6 +81,59 @@ export function CalendarWorkspaceView({
       active = false;
     };
   }, [provider, searchQuery, category]);
+
+  // Busca universal: `festa:<id>` abre a ficha da solenidade;
+  // `mes:<sacredOrder>` (ex.: mes:1 = Nisã; o mês não tem id
+  // próprio — nome também é aceito) filtra a grade por esse mês.
+  // Se os dados ainda não
+  // chegaram, o pedido fica guardado e aplica quando chegarem.
+  useEffect(() => {
+    if (!initialSectionId) return;
+    const chave = `${sectionRequestNonce ?? 0}:${initialSectionId}`;
+    if (buscaAplicadaRef.current === chave) return;
+    if (initialSectionId.startsWith('festa:')) {
+      const id = initialSectionId.slice('festa:'.length);
+      const alvo = getFeastsByIds([id])[0];
+      if (!alvo) return;
+      buscaAplicadaRef.current = chave;
+      setSearchQuery('');
+      setCategory('todas');
+      setViewMode('calendario');
+      handleOpenFeast(alvo);
+      return;
+    }
+    if (initialSectionId.startsWith('mes:')) {
+      if (!dataset) return; // espera os meses carregarem
+      let valor = initialSectionId.slice('mes:'.length);
+      try {
+        valor = decodeURIComponent(valor);
+      } catch {
+        // Valor sem codificação válida: usa como veio.
+      }
+      const normalizar = (texto: string) =>
+        texto
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/[-_]+/g, ' ')
+          .trim();
+      const procurado = normalizar(valor);
+      const mes = dataset.months.find(
+        (item) =>
+          String(item.sacredOrder) === valor.trim() ||
+          normalizar(item.postExilicName) === procurado ||
+          (item.preExilicName
+            ? normalizar(item.preExilicName) === procurado
+            : false),
+      );
+      if (!mes) return;
+      buscaAplicadaRef.current = chave;
+      setCategory('todas');
+      setViewMode('calendario');
+      setFeastSheetOpen(false);
+      setSearchQuery(mes.postExilicName);
+    }
+  }, [initialSectionId, sectionRequestNonce, dataset]);
 
   const months = dataset?.months ?? [];
   const feasts = dataset?.feasts ?? [];
