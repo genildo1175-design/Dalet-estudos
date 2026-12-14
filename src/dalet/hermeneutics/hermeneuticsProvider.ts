@@ -838,36 +838,6 @@ export function createHermeneuticsProvider(): HermeneuticsDataProvider {
       const config = readSupabaseConfig();
       const key = `${book.id}:${chapter}:${verse}`;
 
-      if (config) {
-        try {
-          const res = await fetch(
-            `${config.url}/rest/v1/rpc/dalet_hermeneutics_dossier`,
-            {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                apikey: config.anonKey,
-                Authorization: `Bearer ${config.anonKey}`,
-              },
-              body: JSON.stringify({
-                p_book_id: book.id,
-                p_chapter: chapter,
-                p_verse: verse,
-              }),
-            },
-          );
-          if (res.ok) {
-            const data =
-              (await res.json()) as HermeneuticsPassageDossier | null;
-            if (data && data.reference) {
-              return { ...data, supabaseConnected: true };
-            }
-          }
-        } catch {
-          // Segue para modelo estrutural honesto sem inventar dados
-        }
-      }
-
       const specimen = SPECIMEN_DOSSIERS[key];
       if (specimen) {
         return {

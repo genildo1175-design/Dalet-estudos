@@ -664,8 +664,9 @@ function matchesQuery(
 
 /**
  * Provedor independente de Análise Sintática.
- * Consulta RPC paginada/indexada no Supabase quando configurada;
- * caso contrário exibe somente estruturas demonstrativas baseadas em treebanks abertos,
+ * A RPC `dalet_syntax_analyze` não foi criada de propósito (sintaxe exige
+ * treebank, que MorphHB/MorphGNT não trazem — ver migration 003); exibe
+ * somente estruturas demonstrativas baseadas em treebanks abertos,
  * sem inventar árvores sintáticas para textos não anotados.
  */
 export function createSyntaxProvider(): SyntaxDataProvider {
@@ -681,58 +682,6 @@ export function createSyntaxProvider(): SyntaxDataProvider {
     async queryPassages(query: SyntaxQuery): Promise<SyntaxQueryResponse> {
       const cached = cache.get(query);
       if (cached) return cached;
-
-      const config = readSupabaseConfig();
-
-      if (config) {
-        try {
-          const res = await fetch(
-            `${config.url}/rest/v1/rpc/dalet_syntax_analyze`,
-            {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                apikey: config.anonKey,
-                Authorization: `Bearer ${config.anonKey}`,
-              },
-              body: JSON.stringify({
-                p_reference_or_term: query.referenceOrTerm.trim(),
-                p_language: query.language === 'ALL' ? null : query.language,
-              }),
-            },
-          );
-
-          if (!res.ok) {
-            return {
-              status: 'error',
-              supabaseConnected: true,
-              fromCache: false,
-              passages: [],
-              notice: `Não foi possível consultar a análise sintática no Supabase (HTTP ${res.status}).`,
-            };
-          }
-
-          const passages = (await res.json()) as SyntaxPassageAnalysis[];
-          const response: SyntaxQueryResponse = {
-            status: 'ready',
-            supabaseConnected: true,
-            fromCache: false,
-            passages: Array.isArray(passages) ? passages : [],
-            notice: `${Array.isArray(passages) ? passages.length : 0} estrutura(s) sintática(s) carregadas do corpus conectado.`,
-          };
-          cache.set(query, response);
-          return response;
-        } catch {
-          return {
-            status: 'error',
-            supabaseConnected: true,
-            fromCache: false,
-            passages: [],
-            notice:
-              'Falha de conexão ao consultar o banco sintático no Supabase.',
-          };
-        }
-      }
 
       const filtered = DEMONSTRATIVE_SYNTAX_PASSAGES.filter((p) =>
         matchesQuery(p, query),

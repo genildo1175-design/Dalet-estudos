@@ -595,6 +595,20 @@ async function callLexiconRpc(
   };
 }
 
+// Cache compartilhado em memória, por código normalizado (ex.: 'H7225'),
+// para todos os chamadores desta função (Leitor, Dicionário, Exegese):
+// a mesma ficha não é buscada de novo na rede a cada abertura. Guarda a
+// Promise, então pedidos simultâneos do mesmo código viram uma consulta
+// só. Falha NÃO fica guardada: se a consulta rejeitar, a entrada sai do
+// cache e a próxima tentativa consulta de novo (comportamento atual).
+// Resultado null (código válido fora da base) fica guardado, pois é
+// resposta definitiva da base. Teto simples com saída do mais antigo.
+const STRONG_ENTRY_CACHE_MAX = 200;
+const strongEntryCache = new Map<
+  string,
+  Promise<StrongLexicalEntry | null>
+>();
+
 /**
  * Busca UM verbete na base Strong real, por código (ex.: 'H1254', 'G3056').
  * Lança erro se o Supabase não estiver configurado ou a RPC falhar.
@@ -606,9 +620,29 @@ export async function fetchStrongEntryFromSupabase(
 ): Promise<StrongLexicalEntry | null> {
   const parsed = parseStrongCode(code);
   if (!parsed) return null;
-  const { items } = await callLexiconRpc(parsed.area, parsed.code, 'strong', 1, 0);
-  const found = items.find((item) => item.id.toUpperCase() === parsed.code);
-  return found ? mapRpcItemToEntry(found) : null;
+
+  const cached = strongEntryCache.get(parsed.code);
+  if (cached) return cached;
+
+  const request = (async (): Promise<StrongLexicalEntry | null> => {
+    const { items } = await callLexiconRpc(parsed.area, parsed.code, 'strong', 1, 0);
+    const found = items.find((item) => item.id.toUpperCase() === parsed.code);
+    return found ? mapRpcItemToEntry(found) : null;
+  })();
+
+  if (strongEntryCache.size >= STRONG_ENTRY_CACHE_MAX) {
+    const oldestKey = strongEntryCache.keys().next().value;
+    if (oldestKey) {
+      strongEntryCache.delete(oldestKey);
+    }
+  }
+  strongEntryCache.set(parsed.code, request);
+  request.catch(() => {
+    if (strongEntryCache.get(parsed.code) === request) {
+      strongEntryCache.delete(parsed.code);
+    }
+  });
+  return request;
 }
 
 /**
