@@ -1,4 +1,5 @@
 import {
+  AppWindow,
   Archive,
   ArrowLeft,
   ArrowRight,
@@ -32,12 +33,15 @@ import {
   Link2,
   ListTree,
   Map,
+  Maximize2,
   Menu,
   MessageSquareText,
+  Minimize2,
   Minus,
   Music,
   MoreHorizontal,
   Palette,
+  PanelRight,
   PanelRightClose,
   PanelRightOpen,
   Pause,
@@ -122,7 +126,11 @@ export type DaletIconName =
   | 'wrench'
   | 'headphones'
   | 'pencil'
-  | 'music';
+  | 'music'
+  | 'window-popup'
+  | 'window-drawer'
+  | 'fullscreen'
+  | 'restore-window';
 
 interface DaletIconProps extends Omit<LucideProps, 'ref'> {
   name: DaletIconName;
@@ -189,6 +197,10 @@ const ICON_COMPONENTS = {
   headphones: Headphones,
   pencil: PenLine,
   music: Music,
+  'window-popup': AppWindow,
+  'window-drawer': PanelRight,
+  fullscreen: Maximize2,
+  'restore-window': Minimize2,
 } as const;
 
 /**

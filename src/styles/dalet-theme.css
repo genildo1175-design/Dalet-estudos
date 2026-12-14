@@ -395,10 +395,62 @@ html[data-dalet-theme='black'][data-dalet-linked-color='marrom'] { --dalet-linke
   animation: daletScrimFadeIn 180ms ease-out both;
 }
 
+/*
+ * Janelas da web (≥1024px, casca comum do DaletBottomSheet): popup
+ * flutuante, gaveta à direita e tela cheia do app — sem borrão, sem
+ * escurecer e sem camada atrás. Só a entrada é animada; arrastar e
+ * reajustar são imediatos, para a janela acompanhar o ponteiro.
+ */
+@keyframes daletWindowPopupIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes daletWindowDrawerIn {
+  from {
+    opacity: 0.65;
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.dalet-window-popup {
+  animation: daletWindowPopupIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dalet-window-drawer {
+  animation: daletWindowDrawerIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* Sombra só para o lado do texto, marcando a gaveta sobreposta. */
+  box-shadow: -16px 0 40px rgba(20, 26, 22, 0.18);
+}
+
+.dalet-window-fullscreen {
+  animation: daletScrimFadeIn 150ms ease-out both;
+}
+
+/* Durante o arraste pelo cabeçalho, o cursor não pisca ao passar por
+   cima de botões e textos da própria janela. */
+.dalet-window-moving,
+.dalet-window-moving * {
+  cursor: grabbing !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dalet-animate-pulse,
   .dalet-bottom-sheet-panel,
-  .dalet-bottom-sheet-scrim {
+  .dalet-bottom-sheet-scrim,
+  .dalet-window-popup,
+  .dalet-window-drawer,
+  .dalet-window-fullscreen {
     animation: none !important;
   }
 }
