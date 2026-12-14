@@ -100,6 +100,10 @@ import {
 import { useDaletHomeTheme } from '../services/homeTheme';
 import { setReaderNarrationState } from '../services/readerMusicService';
 import {
+  MusicStatusButton,
+  NarrationStatusButton,
+} from '../components/PlaybackStatusIcons';
+import {
   headingsForChapter,
   loadSectionHeadings,
   type SectionHeading,
@@ -358,8 +362,12 @@ export default function LeituraBiblicaModule({
 
   const hasSeededInitialHistoryRef = useRef(false);
 
-  // Áudio do capítulo (Fase 3A — síntese de voz do aparelho)
+  // Áudio do capítulo (Fase 3A — síntese de voz do aparelho).
+  // Sessão e barra separadas (14 dez 2026): audioOpen é a sessão
+  // ativa (versículo, destaque e rolagem seguem), audioBarVisible é
+  // só a barra na tela. Esconder nunca pausa nem perde o lugar.
   const [audioOpen, setAudioOpen] = useState<boolean>(false);
+  const [audioBarVisible, setAudioBarVisible] = useState<boolean>(true);
   const [audioStatus, setAudioStatus] = useState<ChapterAudioStatus>('idle');
   const [audioVerseNumber, setAudioVerseNumber] = useState<number | null>(null);
   const [audioError, setAudioError] = useState<string | null>(null);
@@ -675,11 +683,16 @@ export default function LeituraBiblicaModule({
     };
   }, []);
 
-  // Música instrumental: abaixa durante a narração e empilha as barras.
+  // Música instrumental: abaixa durante a narração e empilha as
+  // barras só quando a da voz está VISÍVEL (escondida, a música
+  // desce ao lugar normal, mesmo com a voz tocando).
   useEffect(() => {
-    setReaderNarrationState(audioStatus === 'playing', audioOpen);
+    setReaderNarrationState(
+      audioStatus === 'playing',
+      audioOpen && audioBarVisible,
+    );
     return () => setReaderNarrationState(false, false);
-  }, [audioStatus, audioOpen]);
+  }, [audioStatus, audioOpen, audioBarVisible]);
 
   // Para a narração ao trocar de livro, capítulo ou tradução
   useEffect(() => {
@@ -692,6 +705,7 @@ export default function LeituraBiblicaModule({
       }
     }
     setAudioOpen(false);
+    setAudioBarVisible(true);
     setAudioStatus('idle');
     setAudioVerseNumber(null);
     setAudioError(null);
@@ -745,6 +759,7 @@ export default function LeituraBiblicaModule({
     }
     setAudioError(null);
     setAudioStatus('idle');
+    setAudioBarVisible(true);
     if (closeBar) {
       setAudioOpen(false);
       setAudioVerseNumber(null);
@@ -764,9 +779,15 @@ export default function LeituraBiblicaModule({
     setAudioStatus('paused');
   };
 
-  const speakVerseAtIndex = (index: number) => {
+  // `newSession` só no começo pelo cabeçalho: a continuação (versículo
+  // seguinte, velocidade, voz) nunca faz a barra escondida reaparecer.
+  const speakVerseAtIndex = (
+    index: number,
+    options?: { newSession?: boolean },
+  ) => {
     if (!isChapterSpeechSupported()) {
       setAudioOpen(true);
+      setAudioBarVisible(true);
       setAudioStatus('unsupported');
       return;
     }
@@ -774,6 +795,8 @@ export default function LeituraBiblicaModule({
     const list = versesRef.current;
     if (index < 0 || index >= list.length) {
       playbackTokenRef.current += 1;
+      // Concluída não salta: escondida continua escondida, e os
+      // fones apagados mostram "Capítulo concluído" ao toque.
       setAudioStatus('finished');
       return;
     }
@@ -781,7 +804,7 @@ export default function LeituraBiblicaModule({
     const target = list[index];
     const speechText = normalizeVerseForSpeech(target.text);
     if (!speechText) {
-      speakVerseAtIndex(index + 1);
+      speakVerseAtIndex(index + 1, options);
       return;
     }
 
@@ -812,10 +835,13 @@ export default function LeituraBiblicaModule({
           return;
         }
         setAudioError('O aparelho interrompeu a síntese de voz.');
+        // Erro faz a barra reaparecer: escondida, ninguém o veria.
+        setAudioBarVisible(true);
         setAudioStatus('error');
       };
 
       setAudioOpen(true);
+      if (options?.newSession) setAudioBarVisible(true);
       setAudioError(null);
       setAudioVerseNumber(target.number);
       setAudioStatus('playing');
@@ -823,6 +849,7 @@ export default function LeituraBiblicaModule({
     } catch {
       if (playbackTokenRef.current !== token) return;
       setAudioOpen(true);
+      setAudioBarVisible(true);
       setAudioError('Não foi possível iniciar a voz do aparelho.');
       setAudioStatus('error');
     }
@@ -831,29 +858,26 @@ export default function LeituraBiblicaModule({
   const handleToggleAudioFromHeader = () => {
     setTypographyOpen(false);
     setSettingsOpen(false);
+    // Com sessão ativa, os fones só mostram/escondem a barra — nunca
+    // pausam (pausar é na barra). Vale para tocando, pausada,
+    // concluída e erro.
+    if (audioOpen) {
+      setAudioBarVisible((prev) => !prev);
+      return;
+    }
     if (loadingChapter || verses.length === 0) return;
 
     if (!isChapterSpeechSupported()) {
       setAudioOpen(true);
+      setAudioBarVisible(true);
       setAudioStatus('unsupported');
-      return;
-    }
-
-    if (audioOpen && audioStatus === 'playing') {
-      pauseChapterAudio();
-      return;
-    }
-
-    if (audioOpen && audioStatus === 'paused' && audioVerseNumber !== null) {
-      const idx = verses.findIndex((v) => v.number === audioVerseNumber);
-      speakVerseAtIndex(idx >= 0 ? idx : 0);
       return;
     }
 
     const startVerse =
       selectedVerseNumber ?? focusedVerseNumber ?? verses[0]?.number ?? 1;
     const startIdx = verses.findIndex((v) => v.number === startVerse);
-    speakVerseAtIndex(startIdx >= 0 ? startIdx : 0);
+    speakVerseAtIndex(startIdx >= 0 ? startIdx : 0, { newSession: true });
   };
 
   const handleToggleAudioPlayPause = () => {
@@ -1829,14 +1853,16 @@ export default function LeituraBiblicaModule({
           </button>
 
         {readerHeaderCollapsed && (
-          <div className="flex h-11 items-center gap-2">
+          // pr-9 reserva o lugar da seta de expandir (absoluta) no
+          // celular; na web ela flutua fora da coluna.
+          <div className="flex h-11 items-center gap-1.5 pr-9 lg:pr-2">
             {onGoBack && <DaletBackArrow onGoBack={onGoBack} />}
             <button
               type="button"
               onClick={openBookSelector}
               aria-label={`Selecionar livro e capítulo — atual: ${currentBook.name} ${currentChapter}`}
               aria-haspopup="dialog"
-              className="flex min-h-[44px] min-w-0 items-center gap-1.5 rounded-md pr-12 text-left cursor-pointer touch-manipulation hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] lg:pr-2"
+              className="flex min-h-[44px] min-w-0 flex-1 items-center gap-1.5 rounded-md pr-1 text-left cursor-pointer touch-manipulation hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
             >
               <span className="truncate font-dalet-display text-lg font-semibold leading-none text-[var(--dalet-olive-950)]">
                 {currentBook.name}
@@ -1850,6 +1876,17 @@ export default function LeituraBiblicaModule({
                 className="shrink-0 text-[var(--dalet-gold-700)]"
               />
             </button>
+            {/* Recolhido: nota e/ou fones entre o título (que trunca)
+                e a seta de expandir, só com sessão ativa. */}
+            <MusicStatusButton iconSize={19} className="h-11 w-11 shrink-0" />
+            <NarrationStatusButton
+              active={audioOpen}
+              status={audioStatus}
+              barVisible={audioBarVisible}
+              onPress={handleToggleAudioFromHeader}
+              iconSize={20}
+              className="h-11 w-11 shrink-0"
+            />
           </div>
         )}
 
@@ -1858,6 +1895,7 @@ export default function LeituraBiblicaModule({
       <ReaderChapterHeader
         annotationMode={annotationMode}
         audioOpen={audioOpen}
+        audioBarVisible={audioBarVisible}
         audioStatus={audioStatus}
         chapterSearchOpen={chapterSearchOpen}
         commitLocationAndHistory={commitLocationAndHistory}
@@ -2104,7 +2142,7 @@ export default function LeituraBiblicaModule({
 
       {/* Player inferior compacto de áudio do capítulo (Fase 3A) */}
       <ChapterAudioBar
-        isOpen={audioOpen}
+        isVisible={audioOpen && audioBarVisible}
         status={audioStatus}
         bookName={currentBook.name}
         bookAbbr={currentBook.abbr}
@@ -2117,6 +2155,7 @@ export default function LeituraBiblicaModule({
         selectedVoiceURI={audioPrefs.voiceURI}
         errorMessage={audioError}
         onTogglePlayPause={handleToggleAudioPlayPause}
+        onHideBar={() => setAudioBarVisible(false)}
         onStopAndClose={() => stopChapterAudio(true)}
         onPreviousVerse={handleAudioPreviousVerse}
         onNextVerse={handleAudioNextVerse}
