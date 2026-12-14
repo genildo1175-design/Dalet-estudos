@@ -1,4 +1,6 @@
 import {
+  lazy,
+  Suspense,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -115,16 +117,17 @@ import {
 } from '../services/sectionHeadingsService';
 import { publishStudyHandoff } from '../services/studyContextBridge';
 import type { DaletModuleId, DaletModuleProps } from '../types/navigation';
-import { BuscaUniversalSheet } from '../busca/BuscaUniversalSheet';
 import type { BuscaDestino } from '../busca/buscaTipos';
 import { parseDestinoLeitor } from '../busca/buscaDestino';
 
-/**
- * Texto compartilhado de um versículo: o texto do versículo seguido da
- * referência. Antes o compartilhamento copiava só a referência
- * ("Gênesis 1:1 (ARC) — DALET ESTUDOS"), sem o texto do versículo, e nunca
- * abria o compartilhamento nativo do celular — parecia não funcionar.
- */
+// Busca universal sob demanda: só baixa ao abrir; quem só lê não paga.
+const BuscaUniversalSheet = lazy(() =>
+  import('../busca/BuscaUniversalSheet').then((m) => ({
+    default: m.BuscaUniversalSheet,
+  })),
+);
+
+/** Compartilhar versículo: texto + referência (antes só a referência). */
 /** Mapas vazios estáveis enquanto a faixa interlinear carrega. */
 const EMPTY_TOKENS_BY_VERSE = new Map();
 const EMPTY_MEANING_BY_CODE = new Map<string, string>();
@@ -159,12 +162,9 @@ export default function LeituraBiblicaModule({
     initialPosition.translationId,
   );
   const [fontSizePx, setFontSizePx] = useState<number>(initialPosition.fontSizePx);
-  // O Leitor abre limpo, só com o texto (pedido de Genildo, 12 dez 2026):
-  // nenhum versículo vem pré-selecionado mostrando propriedades/barra de
-  // ações. selectedVerseNumber só nasce do toque do usuário no versículo
-  // ou no número dele. focusedVerseNumber é só o destaque de chegada
-  // (busca, ocorrência, Descobrir, seletor): rola até o versículo e o
-  // realça, sem abrir painel nem barra de propriedades.
+  // Leitor abre limpo, só texto (Genildo, 12 dez 2026): nada pré-selecionado;
+  // selectedVerseNumber só do toque; focusedVerseNumber é destaque de
+  // chegada (rola/realça, sem painel nem barra de propriedades).
   const [selectedVerseNumber, setSelectedVerseNumber] = useState<number | null>(
     null,
   );
@@ -175,9 +175,8 @@ export default function LeituraBiblicaModule({
   const [bookSelectorOpen, setBookSelectorOpen] = useState<boolean>(false);
   const [studyPanelOpen, setStudyPanelOpen] = useState<boolean>(false);
   const [verseScopeOpen, setVerseScopeOpen] = useState<boolean>(false);
-  // Painéis da barra direita/cartões acima do texto (Etapa 1 do
-  // PLANO-TELA-LEITURA.md). Um por vez; no celular sobem de baixo
-  // para cima, na web abrem à direita.
+  // Painéis acima do texto (PLANO-TELA-LEITURA.md): um por vez;
+  // celular de baixo para cima, web à direita.
   const [studyToolRequest, setStudyToolRequest] =
     useState<ReaderStudyToolRequest | null>(null);
   // Menu da chave de boca (celular): todas as ferramentas de estudo.
@@ -198,10 +197,8 @@ export default function LeituraBiblicaModule({
   } | null>(null);
   const [typographyOpen, setTypographyOpen] = useState<boolean>(false);
   const [settingsOpen, setSettingsOpen] = useState<boolean>(false);
-  // Versão web/computador (arranjo pedido por Genildo, 12 dez 2026):
-  // menu lateral com livros/capítulos, cabeçalho grande do capítulo e
-  // Modo Estudo que pinta só as palavras com ligação confirmada ao
-  // original. Tudo com classes lg: — o celular não muda.
+  // Web (Genildo, 12 dez 2026): menu lateral, cabeçalho grande e Modo
+  // Estudo (só palavras ligadas ao original), tudo lg: — celular igual.
   const [studyMode, setStudyMode] = useState<boolean>(true);
   const [linkedWordKeys, setLinkedWordKeys] = useState<Set<string>>(
     () => new Set(),
@@ -2355,13 +2352,26 @@ export default function LeituraBiblicaModule({
         }}
       />
 
-      <BuscaUniversalSheet
-        isOpen={buscaUniversalOpen}
-        onClose={() => setBuscaUniversalOpen(false)}
-        consultaInicial={buscaConsultaInicial}
-        onNavigateModule={onNavigateModule}
-        onDestinoLocal={abrirDestinoBusca}
-      />
+      {buscaUniversalOpen && (
+        <Suspense
+          fallback={
+            <p
+              role="status"
+              className="fixed bottom-24 left-1/2 z-50 -translate-x-1/2 rounded-full bg-[var(--dalet-surface)] px-4 py-2 text-sm text-[var(--dalet-ink)] shadow-lg"
+            >
+              Carregando busca…
+            </p>
+          }
+        >
+          <BuscaUniversalSheet
+            isOpen={buscaUniversalOpen}
+            onClose={() => setBuscaUniversalOpen(false)}
+            consultaInicial={buscaConsultaInicial}
+            onNavigateModule={onNavigateModule}
+            onDestinoLocal={abrirDestinoBusca}
+          />
+        </Suspense>
+      )}
 
       <ReaderSheets
         annotationNoteDiscardConfirm={annotationNoteDiscardConfirm}
