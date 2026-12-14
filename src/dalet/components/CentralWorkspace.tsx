@@ -12,7 +12,9 @@ interface CentralWorkspaceProps {
   activeModule: DaletModuleDefinition;
   selectedTool: DaletToolItem | null;
   onSelectTool: (tool: DaletToolItem | null) => void;
-  onNavigateModule: (moduleId: DaletModuleId) => void;
+  onNavigateModule: (moduleId: DaletModuleId, sectionId?: string) => void;
+  initialSectionId?: string | null;
+  sectionRequestNonce?: number;
   onOpenContextPanel: () => void;
   onOpenMobileMenu?: () => void;
   onGoBack?: () => void;
@@ -31,6 +33,8 @@ export function CentralWorkspace({
   selectedTool,
   onSelectTool,
   onNavigateModule,
+  initialSectionId,
+  sectionRequestNonce,
   onOpenContextPanel,
   onOpenMobileMenu,
   onGoBack,
@@ -77,6 +81,8 @@ export function CentralWorkspace({
             selectedTool={selectedTool}
             onSelectTool={onSelectTool}
             onNavigateModule={onNavigateModule}
+            initialSectionId={initialSectionId}
+            sectionRequestNonce={sectionRequestNonce}
             onOpenContextPanel={onOpenContextPanel}
             onOpenMobileMenu={onOpenMobileMenu}
             onGoBack={onGoBack}

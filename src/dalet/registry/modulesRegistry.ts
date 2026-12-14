@@ -53,13 +53,13 @@ export const DALET_MODULES: DaletModuleDefinition[] = [
   },
   {
     id: 'biblioteca-biblica',
-    label: 'Biblioteca Bíblica',
+    label: 'Biblioteca',
     shortLabel: 'Biblioteca',
     group: 'instrumentos',
-    description: 'Catálogo estrutural completo dos 66 livros organizados por testamento e categoria.',
+    description: 'Prateleiras ilustradas para ler, os 66 livros por testamento e categoria, comentários e sua leitura.',
     iconName: 'library',
     supportsContextPanel: true,
-    defaultContextTitle: 'Estrutura Canônica',
+    defaultContextTitle: 'Biblioteca',
     component: lazy(() => import('../modules/BibliotecaBiblicaModule')),
   },
   {

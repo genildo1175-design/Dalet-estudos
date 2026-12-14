@@ -12,6 +12,8 @@ import type { DaletModuleId, DaletToolItem } from '../types/navigation';
 export interface DaletPageSnapshot {
   moduleId: DaletModuleId;
   navItemId: string | null;
+  /** Seção interna do módulo (ex.: aba da Biblioteca), quando houver. */
+  sectionId: string | null;
   selectedTool: DaletToolItem | null;
   bottomTabOverride: 'eu' | null;
   scrollTop: number;
@@ -27,6 +29,7 @@ export interface DaletNavigationHistory {
 export const HOME_SNAPSHOT: DaletPageSnapshot = {
   moduleId: 'inicio',
   navItemId: null,
+  sectionId: null,
   selectedTool: null,
   bottomTabOverride: null,
   scrollTop: 0,
@@ -34,7 +37,11 @@ export const HOME_SNAPSHOT: DaletPageSnapshot = {
 
 /** Mesma página = mesmo módulo e mesmo subfoco do menu. */
 export function isSamePage(a: DaletPageSnapshot, b: DaletPageSnapshot): boolean {
-  return a.moduleId === b.moduleId && a.navItemId === b.navItemId;
+  return (
+    a.moduleId === b.moduleId &&
+    a.navItemId === b.navItemId &&
+    a.sectionId === b.sectionId
+  );
 }
 
 /**

@@ -9,6 +9,8 @@ export interface DaletNavToolItem {
   categoryLabel: string;
   description: string;
   anchorSectionId?: string;
+  /** Seção interna do módulo de destino (ex.: aba da Biblioteca). */
+  targetSectionId?: string;
 }
 
 export interface DaletNavCategory {
@@ -41,6 +43,7 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
         label: 'Livros e capítulos',
         iconName: 'list-tree',
         targetModuleId: 'biblioteca-biblica',
+        targetSectionId: 'livros',
         categoryLabel: 'Bíblia',
         description: 'Biblioteca Bíblica completa com os 66 livros organizados por testamento e categoria.',
       },
@@ -258,14 +261,6 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
         categoryLabel: 'História',
         description: 'Linhagens bíblicas interativas, idades registradas e comparação entre genealogias.',
       },
-      {
-        id: 'nav-enciclopedia-biblica',
-        label: 'Enciclopédia bíblica',
-        iconName: 'library',
-        targetModuleId: 'biblioteca-modulos',
-        categoryLabel: 'História',
-        description: 'Verbetes de referência sobre costumes, instituições e termos históricos.',
-      },
     ],
   },
   {
@@ -274,44 +269,30 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
     iconName: 'library',
     items: [
       {
+        id: 'nav-biblioteca-ler',
+        label: 'Biblioteca',
+        iconName: 'library',
+        targetModuleId: 'biblioteca-biblica',
+        targetSectionId: 'ler',
+        categoryLabel: 'Biblioteca',
+        description: 'Prateleiras ilustradas para ler: clássicos da fé, personagens, povos e mundos e a introdução de cada livro.',
+      },
+      {
+        id: 'nav-biblioteca-livros',
+        label: 'Livros e capítulos',
+        iconName: 'list-tree',
+        targetModuleId: 'biblioteca-biblica',
+        targetSectionId: 'livros',
+        categoryLabel: 'Biblioteca',
+        description: 'Os 66 livros organizados por testamento e categoria, com seletor de capítulos para o Leitor.',
+      },
+      {
         id: 'nav-comentarios',
         label: 'Comentários',
         iconName: 'commentary',
         targetModuleId: 'biblioteca-comentarios',
         categoryLabel: 'Biblioteca',
         description: 'Biblioteca acadêmica com comentários em domínio público, metadados bibliográficos e comparador.',
-      },
-      {
-        id: 'nav-teologia',
-        label: 'Teologia',
-        iconName: 'theology',
-        targetModuleId: 'biblioteca-modulos',
-        categoryLabel: 'Biblioteca',
-        description: 'Sínteses bíblico-teológicas e temas estruturantes das Escrituras.',
-      },
-      {
-        id: 'nav-personagens',
-        label: 'Personagens',
-        iconName: 'users',
-        targetModuleId: 'enciclopedia-personagens',
-        categoryLabel: 'Biblioteca',
-        description: 'Enciclopédia biográfica paginada com etimologias verificadas, família, linha de vida e homônimos.',
-      },
-      {
-        id: 'nav-povos-antigos',
-        label: 'Povos antigos',
-        iconName: 'globe',
-        targetModuleId: 'povos-civilizacoes',
-        categoryLabel: 'Biblioteca',
-        description: 'Catálogo dos 15 povos e civilizações bíblicas com mapas, cronologias e fontes arqueológicas.',
-      },
-      {
-        id: 'nav-estudos-sermoes',
-        label: 'Estudos e sermões',
-        iconName: 'notes',
-        targetModuleId: 'notas-estudo',
-        categoryLabel: 'Biblioteca',
-        description: 'Estrutura para organização de exposições bíblicas e séries de estudo.',
       },
     ],
   },
@@ -336,6 +317,14 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
         targetModuleId: 'notas-estudo',
         categoryLabel: 'Minha Biblioteca',
         description: 'Espaço destinado ao registro pessoal de observações de leitura.',
+      },
+      {
+        id: 'nav-caderno-estudos',
+        label: 'Caderno de estudos',
+        iconName: 'notes',
+        targetModuleId: 'notas-estudo',
+        categoryLabel: 'Minha Biblioteca',
+        description: 'Seus esboços, estudos e anotações organizados em cadernos.',
       },
       {
         id: 'nav-cadernos',

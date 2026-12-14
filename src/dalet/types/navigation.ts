@@ -99,7 +99,13 @@ export interface DaletModuleProps {
   activeModule: DaletModuleDefinition;
   selectedTool: DaletToolItem | null;
   onSelectTool: (tool: DaletToolItem | null) => void;
-  onNavigateModule: (moduleId: DaletModuleId) => void;
+  /** Navega para um módulo; `sectionId` abre uma seção interna dele
+   *  (ex.: Biblioteca na aba "livros" ou "ler:classicos"). */
+  onNavigateModule: (moduleId: DaletModuleId, sectionId?: string) => void;
+  /** Seção interna pedida pela navegação (menu/atalho), quando houver. */
+  initialSectionId?: string | null;
+  /** Muda a cada pedido de seção, para reaplicar mesmo já na tela. */
+  sectionRequestNonce?: number;
   onOpenContextPanel: () => void;
   onOpenMobileMenu?: () => void;
   /** Volta à página anterior da pilha do app (seta de retorno). */
