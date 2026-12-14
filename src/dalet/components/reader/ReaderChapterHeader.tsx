@@ -24,6 +24,7 @@ import type { ChapterAudioStatus } from '../ChapterAudioBar';
 import type { DaletHomeTheme } from '../../services/homeTheme';
 import type { ReaderDisplayPrefs } from '../../services/readerDisplayPrefs';
 import { DaletBottomSheet } from '../../ui/DaletBottomSheet';
+import { DaletBackArrow } from '../../ui/DaletBackArrow';
 import { ReaderReadingSettings } from './ReaderReadingSettings';
 import type { DaletModuleId } from '../../types/navigation';
 
@@ -51,6 +52,8 @@ export interface ReaderChapterHeaderProps {
   displayPrefs: ReaderDisplayPrefs;
   onChangeDisplayPrefs: (patch: Partial<ReaderDisplayPrefs>) => void;
   loadingChapter: boolean;
+  /** Seta de retorno à página anterior. */
+  onGoBack?: () => void;
   /** Chave de boca (celular): abre o menu com todas as ferramentas. */
   onOpenToolsMenu: () => void;
   /** Seta da fileira de ícones (celular): recolhe a barra fixa. */
@@ -108,6 +111,7 @@ export function ReaderChapterHeader({
   displayPrefs,
   onChangeDisplayPrefs,
   loadingChapter,
+  onGoBack,
   onOpenToolsMenu,
   onCollapseHeader,
   onFocusWebSearch,
@@ -170,6 +174,8 @@ export function ReaderChapterHeader({
           aria-label="Cabeçalho do capítulo"
           className="hidden lg:flex flex-wrap items-start justify-between gap-x-5 gap-y-1.5"
         >
+          <div className="flex min-w-0 items-start gap-2.5">
+            {onGoBack && <DaletBackArrow onGoBack={onGoBack} className="mt-1" />}
           <div className="min-w-0">
             <p className="text-[10px] font-semibold uppercase leading-tight tracking-[0.18em] text-[var(--dalet-gold-700)]">
               {currentBook.testament === 'NT'
@@ -200,6 +206,7 @@ export function ReaderChapterHeader({
               {verses.length > 0 ? `${verses.length} versículos · ` : ''}
               {currentEdition.name}
             </p>
+          </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
@@ -382,6 +389,7 @@ export function ReaderChapterHeader({
               guarda todas as ferramentas de estudo. Sem hambúrguer
               na tela do texto e sem sino fingido (sem avisos reais). */}
           <div className="flex items-start justify-between gap-2">
+            {onGoBack && <DaletBackArrow onGoBack={onGoBack} />}
             <button
               type="button"
               onClick={openBookSelector}

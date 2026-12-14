@@ -15,6 +15,7 @@ interface CentralWorkspaceProps {
   onNavigateModule: (moduleId: DaletModuleId) => void;
   onOpenContextPanel: () => void;
   onOpenMobileMenu?: () => void;
+  onGoBack?: () => void;
   favoriteInstrumentIds: string[];
   onToggleFavoriteInstrument: (instrumentId: string) => void;
   recentStudies: DaletRecentStudy[];
@@ -32,6 +33,7 @@ export function CentralWorkspace({
   onNavigateModule,
   onOpenContextPanel,
   onOpenMobileMenu,
+  onGoBack,
   favoriteInstrumentIds,
   onToggleFavoriteInstrument,
   recentStudies,
@@ -77,6 +79,7 @@ export function CentralWorkspace({
             onNavigateModule={onNavigateModule}
             onOpenContextPanel={onOpenContextPanel}
             onOpenMobileMenu={onOpenMobileMenu}
+            onGoBack={onGoBack}
             favoriteInstrumentIds={favoriteInstrumentIds}
             onToggleFavoriteInstrument={onToggleFavoriteInstrument}
             recentStudies={recentStudies}

@@ -102,6 +102,8 @@ export interface DaletModuleProps {
   onNavigateModule: (moduleId: DaletModuleId) => void;
   onOpenContextPanel: () => void;
   onOpenMobileMenu?: () => void;
+  /** Volta à página anterior da pilha do app (seta de retorno). */
+  onGoBack?: () => void;
   favoriteInstrumentIds: string[];
   onToggleFavoriteInstrument: (instrumentId: string) => void;
   recentStudies: DaletRecentStudy[];
