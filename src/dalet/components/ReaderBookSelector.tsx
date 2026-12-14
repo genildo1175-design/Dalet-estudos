@@ -159,7 +159,13 @@ export function ReaderBookSelector({
       title="Selecionar livro e capítulo"
       ariaLabel="Selecionar livro, capítulo e versículo"
       contentClassName="p-0 flex flex-col"
+      // Na web a rolagem é das colunas/etapas e isto dá altura
+      // definida ao popup (~90dvh; gaveta e tela cheia já são a
+      // altura inteira). No celular o corpo continua como hoje.
+      webBodyScroll={false}
     >
+      {({ mode }) => (
+      <>
       {/* Search + Testament filter */}
       <div
         className={`shrink-0 border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 px-4 py-3 sm:px-5 flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between ${
@@ -214,8 +220,10 @@ export function ReaderBookSelector({
           de poucos pixels — os livros "não apareciam" e só sobrava a
           grade de capítulos de Gênesis.
           Desktop (md+): duas colunas lado a lado, como já funcionava.
+          Na web, a linha minmax(0,1fr) prende as colunas à altura
+          da janela para cada uma rolar sozinha.
         */}
-        <div className="flex-1 min-h-0 flex flex-col md:grid md:grid-cols-[1.1fr_1fr] md:divide-x divide-[var(--dalet-border)] overflow-hidden">
+        <div className={`flex-1 min-h-0 flex flex-col md:grid md:grid-cols-[1.1fr_1fr] ${mode === 'sheet' ? '' : 'md:grid-rows-[minmax(0,1fr)]'} md:divide-x divide-[var(--dalet-border)] overflow-hidden`}>
           {/* Books column / etapa LIVROS */}
           <div
             className={`flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 space-y-2 ${
@@ -229,9 +237,16 @@ export function ReaderBookSelector({
                 do outro). Celular: 2 colunas — "1 Tessalonicenses" e
                 "Deuteronômio" cabem inteiros, quebrando em duas linhas
                 se precisar, sem corte. Desktop: 2 colunas, 3 em telas
-                largas, onde a coluna de livros tem espaço.
+                largas, onde a coluna de livros tem espaço. Gaveta da
+                web: volta a 2 — o `lg:` olha a janela do navegador
+                (≥1024px), não os 720px da gaveta, e 3 cartões na
+                coluna de livros dela ficariam apertados.
               */
-              <div className="grid grid-cols-2 lg:grid-cols-3 gap-2">
+              <div
+                className={`grid grid-cols-2 gap-2 ${
+                  mode === 'drawer' ? '' : 'lg:grid-cols-3'
+                }`}
+              >
                 {filteredBooks.map((book) => {
                   const isActive = draftBook.id === book.id;
                   return (
@@ -446,6 +461,8 @@ export function ReaderBookSelector({
             </div>
           </div>
         </div>
+      </>
+      )}
     </DaletBottomSheet>
   );
 }

@@ -5,9 +5,13 @@
  * Decorar e Raio-X do livro. ("Até onde o texto vai" abre o painel
  * piloto que já existia.)
  *
- * No celular, cada painel sobe de baixo para cima; na web, abre como
- * painel lateral à direita, sem mover o texto. Tudo com as bases
- * reais do Dalet; cobertura que não existe vira estado honesto.
+ * A casca é a comum (`DaletBottomSheet`) nas duas larguras: no
+ * celular, cada painel sobe de baixo para cima, como sempre; na web,
+ * abre como gaveta à direita (460px), não modal e sem escurecer nem
+ * bloquear o texto — pode virar janela flutuante ou tela cheia, e o
+ * conteúdo acompanha o livro/capítulo/versículo atuais enquanto a
+ * janela está aberta. Tudo com as bases reais do Dalet; cobertura
+ * que não existe vira estado honesto.
  */
 import {
   useEffect,
@@ -15,7 +19,6 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { createPortal } from 'react-dom';
 import type { BiblicalBook, ReaderVerse } from '../../data/biblicalBooks';
 import { BOOK_INTRODUCTIONS } from '../../data/bookIntroductions';
 import {
@@ -44,7 +47,6 @@ import {
 import type { StrongLexicalEntry } from '../../services/strongLexiconService';
 import type { SectionHeading } from '../../services/sectionHeadingsService';
 import { DaletBottomSheet } from '../../ui/DaletBottomSheet';
-import { DaletIcon } from '../../ui';
 import type { ReaderStudyToolRequest } from './readerShared';
 import { ReaderBookSummary } from './ReaderBookSummary';
 import { ReaderExegeticalKey } from './ReaderExegeticalKey';
@@ -150,35 +152,9 @@ function Tabs<T extends string>({
   );
 }
 
-function useIsWebWidth(): boolean {
-  const [isWeb, setIsWeb] = useState(
-    () =>
-      typeof window !== 'undefined' &&
-      window.matchMedia('(min-width: 1024px)').matches,
-  );
-  useEffect(() => {
-    const query = window.matchMedia('(min-width: 1024px)');
-    const onChange = (event: MediaQueryListEvent) => setIsWeb(event.matches);
-    setIsWeb(query.matches);
-    query.addEventListener('change', onChange);
-    return () => query.removeEventListener('change', onChange);
-  }, []);
-  return isWeb;
-}
-
 export function ReaderStudyPanel(props: ReaderStudyPanelProps) {
   const { request, currentBook, currentChapter, contextVerse, onClose } =
     props;
-  const isWeb = useIsWebWidth();
-
-  useEffect(() => {
-    if (!request || !isWeb) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [request, isWeb, onClose]);
 
   if (!request) return null;
 
@@ -189,57 +165,35 @@ export function ReaderStudyPanel(props: ReaderStudyPanelProps) {
         ? `${currentBook.name} ${currentChapter}:${contextVerse.number}`
         : `${currentBook.name} ${currentChapter}`;
   const title = TITLES[request.id];
-  const content = <ReaderStudyPanelContent {...props} request={request} />;
 
-  if (isWeb) {
-    return createPortal(
-      <div className="fixed inset-0 z-[70]" role="dialog" aria-modal="true" aria-label={title}>
-        <button
-          type="button"
-          aria-label="Fechar painel"
-          onClick={onClose}
-          className="absolute inset-0 h-full w-full bg-black/25 cursor-pointer"
-        />
-        <aside className="absolute right-0 top-0 flex h-full w-[min(460px,92vw)] flex-col border-l border-[var(--dalet-border)] bg-[var(--dalet-ivory)] shadow-2xl">
-          <header className="flex items-start justify-between gap-3 border-b border-[var(--dalet-border)] px-5 py-4">
-            <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--dalet-gold-700)]">
-                {scopeLabel}
-              </p>
-              <h2 className="font-dalet-display text-2xl leading-tight text-[var(--dalet-olive-950)]">
-                {title}
-              </h2>
-            </div>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Fechar"
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-surface)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-            >
-              <DaletIcon name="close" size={18} />
-            </button>
-          </header>
-          <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-5 py-4">
-            {content}
-          </div>
-        </aside>
-      </div>,
-      document.body,
-    );
-  }
-
+  // Uma casca só, nas duas larguras. Celular: a folha de baixo para cima
+  // de sempre (mesmo `size`, sem `defaultExpanded`, rolagem interna do
+  // corpo). Web: gaveta à direita de 460px, não modal, sem fundo
+  // escurecido nem bloqueio do texto — dá para soltar como janela
+  // flutuante (768px, o `lg`) ou abrir em tela cheia; a casca cuida de
+  // Esc (só com o foco dentro, na web), foco e empilhamento. Camada
+  // 'study' (z-70): acima das janelas comuns e abaixo do 'top' (estudo
+  // da palavra) e do seletor de livros. Sem `headerExtra` nem `footer`:
+  // o cabeçalho é o âmbito + título, e tudo o mais rola no corpo.
+  //
+  // O conteúdo não é remontado por chave de propósito: cada ferramenta
+  // já relê livro/capítulo/versículo das props (efeitos com essas
+  // dependências, estados limpos ao trocar a passagem), então acompanhar
+  // o texto com a janela aberta não perde aba aberta nem ajuste escolhido.
   return (
     <DaletBottomSheet
       isOpen
       onClose={onClose}
       size="lg"
-      layer="top"
+      layer="study"
+      webInitialMode="drawer"
+      webDrawerWidth={460}
       subtitle={scopeLabel.toUpperCase()}
       title={title}
       ariaLabel={title}
       contentClassName="p-4 sm:p-5"
     >
-      {content}
+      <ReaderStudyPanelContent {...props} request={request} />
     </DaletBottomSheet>
   );
 }
@@ -305,6 +259,8 @@ function useVerseTokens(props: ReaderStudyPanelProps) {
   useEffect(() => {
     let alive = true;
     setTokens(null);
+    // Janela aberta e o texto mudou: aviso do versículo anterior não fica.
+    setNotice('');
     if (!contextVerse) {
       setTokens([]);
       return;
@@ -980,6 +936,8 @@ function CompareVersions(props: PanelProps) {
   useEffect(() => {
     let alive = true;
     setLoading(true);
+    // Sem isto, ficar sem versículo em foco mostraria as traduções do anterior.
+    setTexts({ ARC: null, CVC: null });
     if (!contextVerse) {
       setLoading(false);
       return;
@@ -1286,7 +1244,9 @@ function Memorize(props: PanelProps) {
     setLevel(0);
     setTyped('');
     setChecked(null);
-  }, [currentBook.id, currentChapter, contextVerse?.number]);
+    // O texto entra na dependência: trocar a tradução do mesmo versículo
+    // com a janela aberta também recomeça o exercício.
+  }, [currentBook.id, currentChapter, contextVerse?.number, contextVerse?.text]);
 
   if (!contextVerse) {
     return (
