@@ -12,6 +12,8 @@ export default function ArqueologiaBiblicaModule({
   onSelectTool,
   onNavigateModule,
   onOpenContextPanel,
+  initialSectionId,
+  sectionRequestNonce,
 }: DaletModuleProps) {
   const provider = useMemo(() => createArchaeologyProvider(), []);
 
@@ -39,5 +41,12 @@ export default function ArqueologiaBiblicaModule({
     [onNavigateModule, onOpenContextPanel, onSelectTool],
   );
 
-  return <ArchaeologyWorkspaceView provider={provider} hostBridge={hostBridge} />;
+  return (
+    <ArchaeologyWorkspaceView
+      provider={provider}
+      hostBridge={hostBridge}
+      initialSectionId={initialSectionId}
+      sectionRequestNonce={sectionRequestNonce}
+    />
+  );
 }

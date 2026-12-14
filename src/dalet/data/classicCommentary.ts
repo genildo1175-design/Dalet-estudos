@@ -517,6 +517,9 @@ export function classicCommentaryFor(
 /** Total de seções com comentário na cobertura atual (todos os autores). */
 export const CLASSIC_COMMENTARY_SECTION_COUNT = SECTIONS.length;
 
+/** Todas as seções, para o índice da busca universal (só leitura). */
+export const CLASSIC_COMMENTARY_SECTIONS: ClassicCommentarySection[] = SECTIONS;
+
 /**
  * Todas as seções de comentário clássico já cobertas num capítulo,
  * agrupadas por autor na ordem do acordeão. Lista vazia = capítulo

@@ -59,6 +59,8 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
   );
   const [partesDoItem, setPartesDoItem] = useState<string[] | null>(null);
   const secaoAplicadaRef = useRef<number>(-1);
+  // Item pedido pela busca universal enquanto o catálogo carrega.
+  const itemPendenteRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (aba === 'livros' || itens) return;
@@ -118,8 +120,29 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
     } else if (initialSectionId === 'ler') {
       setAba('ler');
       setRota({ tipo: 'vitrine' });
+    } else if (initialSectionId.startsWith('item:')) {
+      // Busca universal: `item:<itemId>` (o itemId tem dois-pontos,
+      // ex.: item:personagens:abraao) abre direto a leitura do item.
+      const itemId = initialSectionId.slice('item:'.length);
+      setAba('ler');
+      const alvo = itens?.find((item) => item.id === itemId);
+      if (alvo) {
+        itemPendenteRef.current = null;
+        lerItem(alvo);
+      } else {
+        // Catálogo ainda carregando: guarda e aplica ao chegar.
+        itemPendenteRef.current = itemId;
+      }
     }
-  }, [initialSectionId, sectionRequestNonce, abrirColecao]);
+  }, [initialSectionId, sectionRequestNonce, abrirColecao, itens, lerItem]);
+
+  // Aplica o item pendente da busca quando o catálogo termina.
+  useEffect(() => {
+    if (!itens || !itemPendenteRef.current) return;
+    const alvo = itens.find((item) => item.id === itemPendenteRef.current);
+    itemPendenteRef.current = null;
+    if (alvo) lerItem(alvo);
+  }, [itens, lerItem]);
 
   useEffect(() => {
     if (rota.tipo !== 'item') {

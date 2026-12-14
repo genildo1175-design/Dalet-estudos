@@ -16,6 +16,8 @@ export default function BibliotecaComentariosModule({
   onSelectTool,
   onNavigateModule,
   onOpenContextPanel,
+  initialSectionId,
+  sectionRequestNonce,
 }: DaletModuleProps) {
   const provider = useMemo(() => createCommentaryProvider(), []);
 
@@ -61,6 +63,8 @@ export default function BibliotecaComentariosModule({
       books={books}
       provider={provider}
       hostBridge={hostBridge}
+      initialSectionId={initialSectionId}
+      sectionRequestNonce={sectionRequestNonce}
     />
   );
 }

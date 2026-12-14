@@ -17,7 +17,11 @@ import type { DaletModuleProps } from '../types/navigation';
  * passagem; "Abrir no Leitor" grava a posição e navega para o Leitor,
  * que abre limpo com o versículo em foco.
  */
-export default function AtlasBiblicoModule({ onNavigateModule }: DaletModuleProps) {
+export default function AtlasBiblicoModule({
+  onNavigateModule,
+  initialSectionId,
+  sectionRequestNonce,
+}: DaletModuleProps) {
   const openPassage = useCallback(
     (stop: MapStop) => {
       const current = loadReaderPosition();
@@ -58,6 +62,11 @@ export default function AtlasBiblicoModule({ onNavigateModule }: DaletModuleProp
   }, []);
 
   return (
-    <SatelliteAtlasView onOpenPassage={openPassage} initialFocus={initialFocus} />
+    <SatelliteAtlasView
+      onOpenPassage={openPassage}
+      initialFocus={initialFocus}
+      initialSectionId={initialSectionId}
+      sectionRequestNonce={sectionRequestNonce}
+    />
   );
 }

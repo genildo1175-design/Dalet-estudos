@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   GitCompare,
@@ -11,6 +11,8 @@ import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { GenealogyComparisonView } from './GenealogyComparisonView';
 import { GenealogyPersonInspector } from './GenealogyPersonInspector';
 import { GenealogyTreeCanvas } from './GenealogyTreeCanvas';
+import { GENEALOGY_COMPARISONS } from './genealogyData';
+import { getPersonById } from './genealogyProvider';
 import type {
   GenealogyComparisonEntry,
   GenealogyDataProvider,
@@ -22,6 +24,9 @@ import type {
 interface GenealogyWorkspaceViewProps {
   provider: GenealogyDataProvider;
   hostBridge: GenealogyHostBridge;
+  /** Pedido da busca universal: abrir o item exato (ver buscaTipos.ts). */
+  initialSectionId?: string | null;
+  sectionRequestNonce?: number;
 }
 
 const LINEAGE_SECTION_OPTIONS: Array<{
@@ -42,6 +47,8 @@ const LINEAGE_SECTION_OPTIONS: Array<{
 export function GenealogyWorkspaceView({
   provider,
   hostBridge,
+  initialSectionId,
+  sectionRequestNonce,
 }: GenealogyWorkspaceViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [section, setSection] = useState<GenealogyLineageSection>('todas');
@@ -50,10 +57,14 @@ export function GenealogyWorkspaceView({
 
   const [people, setPeople] = useState<GenealogyPersonNode[]>([]);
   const [comparisons, setComparisons] = useState<GenealogyComparisonEntry[]>([]);
+  // Comparação pedida pela busca universal: vai para o topo da aba.
+  const [comparacaoAlvoId, setComparacaoAlvoId] = useState<string | null>(null);
   const [selectedPerson, setSelectedPerson] = useState<GenealogyPersonNode | null>(null);
   const [inspectorOpen, setInspectorOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState('');
+  // Alvo da busca universal: a recarga não pode substituí-lo.
+  const buscaAlvoRef = useRef<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -68,6 +79,7 @@ export function GenealogyWorkspaceView({
         setNotice(slice.notice);
 
         setSelectedPerson((prev) => {
+          if (prev && prev.id === buscaAlvoRef.current) return prev;
           if (prev && slice.people.some((item) => item.id === prev.id)) {
             return prev;
           }
@@ -91,6 +103,33 @@ export function GenealogyWorkspaceView({
     setSelectedPerson(person);
     setInspectorOpen(true);
   };
+
+  // Busca universal: `comparacao:<id>` abre a aba de comparação com
+  // o quadro pedido no topo (a subview lista todos, sem seleção
+  // própria; ordenar é o mínimo honesto sem mexer nela).
+  useEffect(() => {
+    if (!initialSectionId?.startsWith('comparacao:')) return;
+    const id = initialSectionId.slice('comparacao:'.length);
+    if (!GENEALOGY_COMPARISONS.some((entry) => entry.id === id)) return;
+    setSearchQuery('');
+    setSection('todas');
+    setComparacaoAlvoId(id);
+    setViewMode('comparacao');
+    setInspectorOpen(false);
+  }, [initialSectionId, sectionRequestNonce]);
+
+  // Busca universal: `pessoa:<id>` seleciona a pessoa e abre a ficha.
+  useEffect(() => {
+    if (!initialSectionId?.startsWith('pessoa:')) return;
+    const id = initialSectionId.slice('pessoa:'.length);
+    const alvo = getPersonById(id);
+    if (!alvo) return;
+    buscaAlvoRef.current = id;
+    setSearchQuery('');
+    setSection('todas');
+    setViewMode('arvore');
+    handleSelectPersonFromTree(alvo);
+  }, [initialSectionId, sectionRequestNonce]);
 
   return (
     <div className="space-y-6">
@@ -203,7 +242,21 @@ export function GenealogyWorkspaceView({
 
       {/* Conteúdo principal */}
       {viewMode === 'comparacao' ? (
-        <GenealogyComparisonView comparisons={comparisons} hostBridge={hostBridge} />
+        <GenealogyComparisonView
+          comparisons={
+            comparacaoAlvoId
+              ? [
+                  ...comparisons.filter(
+                    (entry) => entry.id === comparacaoAlvoId,
+                  ),
+                  ...comparisons.filter(
+                    (entry) => entry.id !== comparacaoAlvoId,
+                  ),
+                ]
+              : comparisons
+          }
+          hostBridge={hostBridge}
+        />
       ) : (
         <div className="space-y-6">
           {loading ? (
