@@ -590,7 +590,7 @@ export function ReaderChapterHeader({
               onClick={onCollapseHeader}
               aria-expanded="true"
               aria-controls="dalet-reader-fixed-header"
-              aria-label="Recolher cabeçalho e cartões — ler só o texto"
+              aria-label="Recolher cabeçalho — ler só o texto"
               title="Recolher cabeçalho"
               className="inline-flex h-10 flex-1 max-w-[48px] items-center justify-center rounded-full text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
             >
