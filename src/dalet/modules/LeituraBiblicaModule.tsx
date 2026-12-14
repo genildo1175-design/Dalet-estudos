@@ -98,6 +98,7 @@ import {
   type ChapterAudioPreferences,
 } from '../services/chapterAudioService';
 import { useDaletHomeTheme } from '../services/homeTheme';
+import { setReaderNarrationState } from '../services/readerMusicService';
 import {
   headingsForChapter,
   loadSectionHeadings,
@@ -673,6 +674,12 @@ export default function LeituraBiblicaModule({
       }
     };
   }, []);
+
+  // Música instrumental: abaixa durante a narração e empilha as barras.
+  useEffect(() => {
+    setReaderNarrationState(audioStatus === 'playing', audioOpen);
+    return () => setReaderNarrationState(false, false);
+  }, [audioStatus, audioOpen]);
 
   // Para a narração ao trocar de livro, capítulo ou tradução
   useEffect(() => {
