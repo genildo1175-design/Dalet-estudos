@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import {
   ArrowRight, BookMarked, BookOpen, Compass, Flame, Headphones,
   History, Languages, Layers, NotebookPen, Search, Sparkles, Star,
@@ -11,11 +11,33 @@ import { useDaletHomeTheme } from '../services/homeTheme';
 import {
   loadReaderFavorites, loadReaderHighlights, loadReaderHistory, loadReaderPosition,
 } from '../services/readerPersistenceService';
-import QuizBiblico from '../components/QuizBiblico';
 import DailyWordStory from '../components/DailyWordStory';
 import { dailyWordFor } from '../data/dailyWord';
 import type { DaletModuleId, DaletModuleProps } from '../types/navigation';
 import './inicio-home.css';
+
+// Quiz sob demanda: só baixa quando o cartão se aproxima da tela
+// (ou ao chegar pelo destino `quiz` da busca), não na abertura.
+const QuizBiblico = lazy(() => import('../components/QuizBiblico'));
+
+/** Espaço do quiz enquanto baixa: mesma altura aproximada da tela de
+ *  escolha de nível, para a página não pular (rem acompanha o Aa). */
+function QuizCarregando() {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      className="dalet-home-card min-h-[42.5rem] p-5 sm:min-h-[21.25rem] sm:p-6"
+    >
+      <p className="text-[13px] font-semibold uppercase tracking-wider text-[#6B4C9A]">
+        Quiz bíblico
+      </p>
+      <p className="mt-4 text-[15px] text-[var(--home-ink-muted)]">
+        Carregando quiz…
+      </p>
+    </div>
+  );
+}
 
 /**
  * Tela inicial do Dalet Estudos — colorida, com imagens e seções que o
@@ -163,6 +185,8 @@ export default function InicioModule({
   const [storyOpen, setStoryOpen] = useState(false);
   const quizRef = useRef<HTMLDivElement | null>(null);
   const [quizDestaque, setQuizDestaque] = useState(false);
+  // Só monta (e baixa) o quiz quando o cartão se aproxima da tela.
+  const [quizPerto, setQuizPerto] = useState(false);
 
   const now = useMemo(() => new Date(), []);
   const daily = dailyWordFor(now);
@@ -214,10 +238,35 @@ export default function InicioModule({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Aproximação do cartão do quiz: começa a baixar antes de ele
+  // entrar na tela, sem pagar o pedaço na abertura da home.
+  useEffect(() => {
+    if (quizPerto) return;
+    const alvo = quizRef.current;
+    if (!alvo) return;
+    if (!('IntersectionObserver' in window)) {
+      setQuizPerto(true);
+      return;
+    }
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        if (entradas.some((entrada) => entrada.isIntersecting)) {
+          setQuizPerto(true);
+          observador.disconnect();
+        }
+      },
+      { rootMargin: '800px 0px' },
+    );
+    observador.observe(alvo);
+    return () => observador.disconnect();
+  }, [quizPerto]);
+
   // Busca universal: `quiz` rola até o quiz bíblico e o destaca por
   // alguns segundos (a tela não tem quiz recolhido para "abrir").
+  // Força o carregamento já na chegada, sem esperar a rolagem.
   useEffect(() => {
     if (initialSectionId !== 'quiz') return;
+    setQuizPerto(true);
     setQuizDestaque(true);
     const rolar = window.setTimeout(() => {
       quizRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -428,7 +477,13 @@ export default function InicioModule({
                 : undefined
             }
           >
-            <QuizBiblico onOpenVerse={openVerse} />
+            {quizPerto ? (
+              <Suspense fallback={<QuizCarregando />}>
+                <QuizBiblico onOpenVerse={openVerse} />
+              </Suspense>
+            ) : (
+              <QuizCarregando />
+            )}
           </div>
 
           <div className="dalet-home-card relative overflow-hidden p-5 sm:p-6 pb-8 space-y-4">
