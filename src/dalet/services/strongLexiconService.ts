@@ -556,6 +556,7 @@ async function callLexiconRpc(
   mode: string,
   limit: number,
   offset: number,
+  signal?: AbortSignal,
 ): Promise<{ items: RpcLexiconItem[]; totalCount: number }> {
   const config = readSupabaseConfig();
   if (!config) throw new Error('Supabase não configurado.');
@@ -577,6 +578,7 @@ async function callLexiconRpc(
       p_limit: limit,
       p_offset: offset,
     }),
+    signal,
   });
   if (!res.ok) {
     throw new Error(`RPC ${rpc} retornou HTTP ${res.status}.`);
@@ -621,6 +623,7 @@ export async function searchStrongEntriesFromSupabase(
   query: string,
   mode: StrongSearchMode,
   pageSize = 20,
+  signal?: AbortSignal,
 ): Promise<{ entries: StrongLexicalEntry[]; totalCount: number }> {
   const rpcMode =
     mode === 'code'
@@ -636,6 +639,7 @@ export async function searchStrongEntriesFromSupabase(
     rpcMode,
     pageSize,
     0,
+    signal,
   );
   return { entries: items.map(mapRpcItemToEntry), totalCount };
 }

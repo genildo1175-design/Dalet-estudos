@@ -267,6 +267,28 @@ const FACTS: Record<QuizLevel, CuratedFact[]> = {
   avancado: FACTS_AVANCADO,
 };
 
+/**
+ * Perguntas curadas para o índice da busca universal, SEM a resposta
+ * correta nem as alternativas — buscar não pode entregar o gabarito.
+ */
+export interface QuizPerguntaCurada {
+  level: QuizLevel;
+  prompt: string;
+  reference: string;
+  explanation: string;
+}
+
+export const QUIZ_PERGUNTAS_CURADAS: QuizPerguntaCurada[] = (
+  Object.entries(FACTS) as Array<[QuizLevel, CuratedFact[]]>
+).flatMap(([level, fatos]) =>
+  fatos.map((fato) => ({
+    level,
+    prompt: fato.prompt,
+    reference: fato.reference,
+    explanation: fato.explanation,
+  })),
+);
+
 /* ------------------------------------------------------------------ */
 /* Completar / identificar versículo (texto ARC real do Supabase)      */
 /* ------------------------------------------------------------------ */
