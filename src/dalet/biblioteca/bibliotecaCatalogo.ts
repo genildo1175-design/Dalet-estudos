@@ -1,0 +1,207 @@
+/**
+ * Catálogo da Biblioteca ilustrada: metadados das 4 prateleiras
+ * apontando para o acervo que já existe no Dalet, sem duplicar texto.
+ *
+ * Os dados pesados (personagens, povos) entram por import dinâmico
+ * ao abrir a aba Ler — a aba Livros da Bíblia não paga esse peso.
+ */
+
+import type { BiblicalCharacterEntry } from '../characters/contracts';
+import type { BiblicalCivilizationEntry } from '../civilizations/contracts';
+import type { ClassicContentItem } from '../data/classicSermonsStudies';
+import type { BibliotecaBookEntry } from '../data/bibliotecaBiblicaData';
+import type { BookIntroduction } from '../data/bookIntroductions';
+import {
+  minutosDeLeitura,
+  normalizarBusca,
+  type BibliotecaItem,
+} from './bibliotecaTipos';
+
+export interface BibliotecaFontes {
+  classicos: ClassicContentItem[];
+  personagens: BiblicalCharacterEntry[];
+  povos: BiblicalCivilizationEntry[];
+  livros: BibliotecaBookEntry[];
+  introducoes: Record<string, BookIntroduction>;
+}
+
+let fontesCache: Promise<BibliotecaFontes> | null = null;
+let catalogoCache: Promise<BibliotecaItem[]> | null = null;
+
+export function carregarFontesBiblioteca(): Promise<BibliotecaFontes> {
+  if (!fontesCache) {
+    fontesCache = Promise.all([
+      import('../data/classicSermonsStudies'),
+      import('../characters/characterData'),
+      import('../civilizations/civilizationsData'),
+      import('../data/bibliotecaBiblicaData'),
+      import('../data/bookIntroductions'),
+    ]).then(([classicos, personagens, povos, livros, introducoes]) => ({
+      classicos: [
+        ...classicos.CLASSIC_SERMON_OUTLINES,
+        ...classicos.CLASSIC_STUDIES,
+      ],
+      personagens: personagens.BIBLICAL_CHARACTERS,
+      povos: povos.BIBLICAL_CIVILIZATIONS,
+      livros: livros.BIBLIOTECA_BOOKS,
+      introducoes: introducoes.BOOK_INTRODUCTIONS,
+    }));
+  }
+  return fontesCache;
+}
+
+/** Livros com Resumo completo (Essencial/Aprofundado/Estudo). */
+export const LIVROS_COM_RESUMO_COMPLETO = ['gen', 'joa', 'rom'];
+
+/** Agrupa as 10 categorias de livro nas 6 artes de capa. */
+function chaveArteLivro(categoriaId: string): string {
+  switch (categoriaId) {
+    case 'pentateuco':
+      return 'livros:pentateuco';
+    case 'historicos':
+      return 'livros:historicos';
+    case 'poeticos':
+      return 'livros:poeticos';
+    case 'profetas-maiores':
+    case 'profetas-menores':
+      return 'livros:profetas';
+    case 'evangelhos':
+    case 'historia-igreja':
+      return 'livros:evangelhos-atos';
+    default:
+      return 'livros:cartas-apocalipse';
+  }
+}
+
+function variacaoDe(id: string): number {
+  let soma = 0;
+  for (let i = 0; i < id.length; i += 1) soma += id.charCodeAt(i) * (i + 1);
+  return soma % 6;
+}
+
+function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
+  const itens: BibliotecaItem[] = [];
+
+  for (const item of fontes.classicos) {
+    itens.push({
+      id: `classicos:${item.id}`,
+      colecaoId: 'classicos',
+      titulo: item.titlePt,
+      etiqueta: item.author,
+      resumo: item.introPt,
+      selo: 'Resumo/tradução nossa do original em domínio público · não revisado',
+      minutos: minutosDeLeitura([
+        item.introPt,
+        ...item.pointsPt,
+        item.conclusionPt,
+      ]),
+      arteId: `autor:${item.author}`,
+      variacao: variacaoDe(item.id),
+      busca: normalizarBusca(
+        `${item.titlePt} ${item.author} ${item.theme} ${item.reference} ${item.work} classicos da fe ${item.kind === 'esboco' ? 'esboco sermao' : 'estudo'}`,
+      ),
+      filtro: item.author,
+      fonteId: item.id,
+    });
+  }
+
+  const rotulosCategoria: Record<string, string> = {
+    patriarcas: 'Patriarcas',
+    profetas: 'Profetas',
+    reis: 'Reis',
+    sacerdotes: 'Sacerdotes',
+    juizes: 'Juízes',
+    apostolos: 'Apóstolos',
+    discipulos: 'Discípulos',
+    mulheres: 'Mulheres da Bíblia',
+    governantes_estrangeiros: 'Governantes estrangeiros',
+    personagens_historicos: 'Personagens históricos',
+  };
+
+  for (const pessoa of fontes.personagens) {
+    const categoria = pessoa.categories[0] ?? 'personagens_historicos';
+    itens.push({
+      id: `personagens:${pessoa.id}`,
+      colecaoId: 'personagens',
+      titulo: pessoa.name,
+      etiqueta: rotulosCategoria[categoria] ?? 'Personagens',
+      resumo: pessoa.summary,
+      selo: 'Ficha nossa a partir das Escrituras e de referências históricas',
+      minutos: minutosDeLeitura([
+        pessoa.summary,
+        pessoa.historicalContext,
+        pessoa.genealogySummary,
+        ...pessoa.lifeline.map((m) => `${m.title} ${m.description}`),
+      ]),
+      arteId: `personagens:${categoria}`,
+      variacao: variacaoDe(pessoa.id),
+      busca: normalizarBusca(
+        `${pessoa.name} ${pessoa.nameMeaning} ${pessoa.historicalPeriod} ${pessoa.locations.join(' ')} personagens da biblia ${rotulosCategoria[categoria] ?? ''}`,
+      ),
+      filtro: rotulosCategoria[categoria] ?? 'Personagens',
+      fonteId: pessoa.id,
+    });
+  }
+
+  for (const povo of fontes.povos) {
+    itens.push({
+      id: `povos:${povo.id}`,
+      colecaoId: 'povos',
+      titulo: povo.name,
+      etiqueta: povo.regionLabel,
+      resumo: povo.historicalOrigin,
+      selo: 'Ficha nossa · dado bíblico, registro histórico e hipótese distinguidos',
+      minutos: minutosDeLeitura([
+        povo.historicalOrigin,
+        povo.geographicLocation,
+        povo.politicalOrganization,
+        povo.customs,
+        povo.religion,
+        povo.economy,
+        povo.relationsWithIsrael,
+        ...povo.biblicalEvents,
+      ]),
+      arteId: `povos:${povo.macroRegion}`,
+      variacao: variacaoDe(povo.id),
+      busca: normalizarBusca(
+        `${povo.name} ${povo.regionLabel} ${povo.keyCapitalsOrCenters.join(' ')} povos e mundos ${povo.existencePeriod}`,
+      ),
+      filtro: povo.regionLabel,
+      fonteId: povo.id,
+    });
+  }
+
+  for (const livro of fontes.livros) {
+    const intro = fontes.introducoes[livro.id];
+    const temResumo = LIVROS_COM_RESUMO_COMPLETO.includes(livro.id);
+    itens.push({
+      id: `livros:${livro.id}`,
+      colecaoId: 'livros',
+      titulo: livro.name,
+      etiqueta: livro.libraryCategoryLabel,
+      resumo: intro ? intro.theme : livro.libraryCategoryLabel,
+      selo: temResumo
+        ? 'Introdução nossa · Resumo completo com IA, não revisado'
+        : 'Leitura curta · introdução nossa',
+      minutos: intro
+        ? minutosDeLeitura([intro.theme, intro.context, intro.author, intro.era])
+        : 1,
+      arteId: chaveArteLivro(livro.libraryCategoryId),
+      variacao: variacaoDe(livro.id),
+      busca: normalizarBusca(
+        `${livro.name} ${livro.abbr} ${livro.libraryCategoryLabel} ${livro.testamentLabel} conheca cada livro ${intro?.theme ?? ''}`,
+      ),
+      filtro: livro.testamentLabel,
+      fonteId: livro.id,
+    });
+  }
+
+  return itens;
+}
+
+export function carregarCatalogoBiblioteca(): Promise<BibliotecaItem[]> {
+  if (!catalogoCache) {
+    catalogoCache = carregarFontesBiblioteca().then(montarCatalogo);
+  }
+  return catalogoCache;
+}

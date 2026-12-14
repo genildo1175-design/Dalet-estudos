@@ -1,0 +1,49 @@
+/* Biblioteca ilustrada: prateleiras, capas compostas, leitura e impressão. */
+
+/* Fileira de prateleira: deslize interno, sem barra visível. */
+.dalet-prateleira-fileira {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+}
+.dalet-prateleira-fileira::-webkit-scrollbar {
+  display: none;
+}
+.dalet-prateleira-fileira > * {
+  scroll-snap-align: start;
+}
+
+/* Letra capitular da abertura da leitura. */
+.dalet-leitura-capitular::first-letter {
+  float: left;
+  font-family: var(--dalet-font-display, Georgia, serif);
+  font-size: 3.1em;
+  line-height: 0.85;
+  padding-right: 0.12em;
+  padding-top: 0.05em;
+  color: var(--dalet-gold-700);
+  font-weight: 600;
+}
+
+/* Imprimir / salvar em PDF pelo navegador: só a leitura, com capa,
+   crédito e selo; sem menu, sem botões, sem barras do app. */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .dalet-biblioteca-imprimivel,
+  .dalet-biblioteca-imprimivel * {
+    visibility: visible;
+  }
+  .dalet-biblioteca-imprimivel {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    padding: 24px;
+    background: #fff;
+    color: #111;
+  }
+  .dalet-biblioteca-nao-imprimir {
+    display: none !important;
+  }
+}
