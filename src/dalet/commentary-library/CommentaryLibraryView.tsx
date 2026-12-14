@@ -34,6 +34,9 @@ export interface CommentaryLibraryViewProps {
   books: CommentaryBookOption[];
   provider: CommentaryDataProvider;
   hostBridge: CommentaryHostBridge;
+  /** Pedido da busca universal: abrir o item exato (ver buscaTipos.ts). */
+  initialSectionId?: string | null;
+  sectionRequestNonce?: number;
 }
 
 const CATEGORIES: Array<{ id: CommentaryCategoryId; label: string }> = [
@@ -110,6 +113,8 @@ export function CommentaryLibraryView({
   books,
   provider,
   hostBridge,
+  initialSectionId,
+  sectionRequestNonce,
 }: CommentaryLibraryViewProps) {
   const [category, setCategory] = useState<CommentaryCategoryId>('todos');
   const [authorQuery, setAuthorQuery] = useState('');
@@ -185,6 +190,32 @@ export function CommentaryLibraryView({
   useEffect(() => {
     void executeSearch({});
   }, [executeSearch]);
+
+  // Busca universal: `autor:<nome codificado>` já abre filtrando por
+  // esse autor (a busca roda sozinha ao mudar authorQuery). Os demais
+  // filtros são limpos para não esconder as obras do autor.
+  useEffect(() => {
+    if (!initialSectionId?.startsWith('autor:')) return;
+    let nome = initialSectionId.slice('autor:'.length);
+    try {
+      nome = decodeURIComponent(nome);
+    } catch {
+      // Nome sem codificação válida: usa como veio.
+    }
+    nome = nome.trim();
+    if (!nome) return;
+    const filtroAutor =
+      nome.includes(',') || /\s(e|&)\s/.test(nome)
+        ? (nome.split(',')[0]?.trim().split(/\s+/)[0] ?? nome)
+        : nome;
+    setCategory('todos');
+    setAuthorQuery(filtroAutor);
+    setWorkQuery('');
+    setBookId('all');
+    setChapterInput('');
+    setVerseInput('');
+    setOnlyFavorites(false);
+  }, [initialSectionId, sectionRequestNonce]);
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();

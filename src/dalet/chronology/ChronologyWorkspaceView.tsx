@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeftRight,
@@ -24,6 +24,9 @@ import type {
 interface ChronologyWorkspaceViewProps {
   provider: ChronologyDataProvider;
   hostBridge: ChronologyHostBridge;
+  /** Pedido da busca universal: abrir o item exato (ver buscaTipos.ts). */
+  initialSectionId?: string | null;
+  sectionRequestNonce?: number;
 }
 
 const TESTAMENT_TABS: Array<{ id: ChronologyTestamentScope; label: string }> = [
@@ -54,6 +57,8 @@ const ERA_OPTIONS: Array<{ id: ChronologyEraId; label: string }> = [
 export function ChronologyWorkspaceView({
   provider,
   hostBridge,
+  initialSectionId,
+  sectionRequestNonce,
 }: ChronologyWorkspaceViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [testament, setTestament] = useState<ChronologyTestamentScope>('todos');
@@ -73,6 +78,8 @@ export function ChronologyWorkspaceView({
     () => CHRONOLOGY_EVENTS.find((e) => e.id === 'cro-divided-kingdom') ?? CHRONOLOGY_EVENTS[0] ?? null,
   );
   const [eventSheetOpen, setEventSheetOpen] = useState(false);
+  // Alvo da busca universal: a recarga não pode substituí-lo.
+  const buscaAlvoRef = useRef<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -91,6 +98,7 @@ export function ChronologyWorkspaceView({
         setDataset(slice);
         setIsLoading(false);
         setSelectedEvent((prev) => {
+          if (prev && prev.id === buscaAlvoRef.current) return prev;
           if (slice.events.length === 0) return prev;
           if (prev && slice.events.some((ev) => ev.id === prev.id)) return prev;
           return slice.events[0];
@@ -101,6 +109,22 @@ export function ChronologyWorkspaceView({
       cancelled = true;
     };
   }, [characterFilter, eraId, onlyDivergent, provider, searchQuery, testament]);
+
+  // Busca universal: `evento:<id>` seleciona o marco e abre a ficha.
+  useEffect(() => {
+    if (!initialSectionId?.startsWith('evento:')) return;
+    const id = initialSectionId.slice('evento:'.length);
+    const alvo = CHRONOLOGY_EVENTS.find((event) => event.id === id);
+    if (!alvo) return;
+    buscaAlvoRef.current = id;
+    setSearchQuery('');
+    setTestament('todos');
+    setEraId('todas');
+    setCharacterFilter('todos');
+    setOnlyDivergent(false);
+    setSelectedEvent(alvo);
+    setEventSheetOpen(true);
+  }, [initialSectionId, sectionRequestNonce]);
 
   return (
     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">

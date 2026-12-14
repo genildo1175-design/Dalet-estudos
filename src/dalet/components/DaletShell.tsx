@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
   DALET_HOME_INSTRUMENTS,
   INITIAL_FAVORITE_INSTRUMENT_IDS,
@@ -20,6 +20,13 @@ import { DaletBottomNav, type DaletBottomTabId } from './DaletBottomNav';
 import { DaletNavigationMenu } from './DaletNavigationMenu';
 import { WorkspaceHeader } from './WorkspaceHeader';
 import { ReaderMusic } from './ReaderMusic';
+// Busca universal sob demanda: o índice do acervo só carrega na
+// primeira abertura da lupa, nunca no carregamento inicial.
+const BuscaUniversalSheet = lazy(() =>
+  import('../busca/BuscaUniversalSheet').then((mod) => ({
+    default: mod.BuscaUniversalSheet,
+  })),
+);
 import {
   goBackNavigation,
   goForwardNavigation,
@@ -44,6 +51,7 @@ export function DaletShell() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [contextPanelOpen, setContextPanelOpen] = useState(false);
+  const [buscaUniversalOpen, setBuscaUniversalOpen] = useState(false);
   const [selectedTool, setSelectedTool] = useState<DaletToolItem | null>(null);
   const [favoriteInstrumentIds, setFavoriteInstrumentIds] = useState<string[]>(
     INITIAL_FAVORITE_INSTRUMENT_IDS,
@@ -355,7 +363,7 @@ export function DaletShell() {
             activeModule={activeModule}
             onOpenMobileMenu={() => setMobileMenuOpen(true)}
             onNavigateHome={() => handleNavigateModule('inicio')}
-            onOpenDiscover={() => handleNavigateModule('descobrir')}
+            onOpenDiscover={() => setBuscaUniversalOpen(true)}
             onGoBack={activeModuleId !== 'inicio' ? handleGoBack : null}
           />
         )}
@@ -402,6 +410,16 @@ export function DaletShell() {
           />
         </div>
       </div>
+
+      {buscaUniversalOpen && (
+        <Suspense fallback={null}>
+          <BuscaUniversalSheet
+            isOpen={buscaUniversalOpen}
+            onClose={() => setBuscaUniversalOpen(false)}
+            onNavigateModule={handleNavigateModule}
+          />
+        </Suspense>
+      )}
 
       {/* Música da leitura no shell: continua entre telas. */}
       <ReaderMusic />

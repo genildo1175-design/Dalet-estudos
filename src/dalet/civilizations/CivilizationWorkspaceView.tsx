@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Globe, MapPin, Search, ShieldCheck, X } from 'lucide-react';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { CivilizationDossierPanel } from './CivilizationDossierPanel';
 import { CivilizationMapCanvas } from './CivilizationMapCanvas';
+import { BIBLICAL_CIVILIZATIONS } from './civilizationsData';
 import type {
   BiblicalCivilizationEntry,
   CivilizationDataProvider,
@@ -13,6 +14,9 @@ import type {
 interface CivilizationWorkspaceViewProps {
   provider: CivilizationDataProvider;
   hostBridge: CivilizationHostBridge;
+  /** Pedido da busca universal: abrir o item exato (ver buscaTipos.ts). */
+  initialSectionId?: string | null;
+  sectionRequestNonce?: number;
 }
 
 const REGION_OPTIONS: Array<{ id: CivilizationMacroRegion; label: string }> = [
@@ -26,6 +30,8 @@ const REGION_OPTIONS: Array<{ id: CivilizationMacroRegion; label: string }> = [
 export function CivilizationWorkspaceView({
   provider,
   hostBridge,
+  initialSectionId,
+  sectionRequestNonce,
 }: CivilizationWorkspaceViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [region, setRegion] = useState<CivilizationMacroRegion>('todas');
@@ -34,11 +40,25 @@ export function CivilizationWorkspaceView({
   const [dossierOpen, setDossierOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState('');
+  // Alvo da busca universal: a recarga da lista não pode substituí-lo.
+  const buscaAlvoRef = useRef<string | null>(null);
 
   const handleOpenCivilization = (civ: BiblicalCivilizationEntry) => {
     setSelectedCiv(civ);
     setDossierOpen(true);
   };
+
+  // Busca universal: `povo:<id>` abre a ficha exata do povo.
+  useEffect(() => {
+    if (!initialSectionId?.startsWith('povo:')) return;
+    const id = initialSectionId.slice('povo:'.length);
+    const alvo = BIBLICAL_CIVILIZATIONS.find((civ) => civ.id === id);
+    if (!alvo) return;
+    buscaAlvoRef.current = id;
+    setSearchQuery('');
+    setRegion('todas');
+    handleOpenCivilization(alvo);
+  }, [initialSectionId, sectionRequestNonce]);
 
   useEffect(() => {
     let active = true;
@@ -52,6 +72,7 @@ export function CivilizationWorkspaceView({
         setNotice(slice.notice);
 
         setSelectedCiv((prev) => {
+          if (prev && prev.id === buscaAlvoRef.current) return prev;
           if (prev && slice.items.some((item) => item.id === prev.id)) {
             return prev;
           }

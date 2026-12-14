@@ -12,7 +12,7 @@ interface AdvancedSearchResultsPreviewProps {
   isSpecimen?: boolean;
   onPageChange: (page: number) => void;
   onInspectContext: (item: AdvancedSearchResultItem) => void;
-  onOpenReader: () => void;
+  onOpenReader: (item: AdvancedSearchResultItem) => void;
 }
 
 /** Janela compacta de páginas: 1 … p-1 p p+1 … N (evita 388 botões). */
@@ -125,7 +125,7 @@ export function AdvancedSearchResultsPreview({
                 variant="ghost"
                 size="sm"
                 trailingIcon={<DaletIcon name="arrow-right" size={14} />}
-                onClick={onOpenReader}
+                onClick={() => onOpenReader(item)}
               >
                 Abrir no Leitor Bíblico
               </DaletButton>
