@@ -40,6 +40,8 @@ export type ReaderStudyToolId =
 export interface ReaderStudyToolRequest {
   id: ReaderStudyToolId;
   scope: 'verse' | 'chapter';
+  /** Busca universal: autor de comentário para abrir já expandido. */
+  focusAuthorId?: string;
 }
 
 export interface ReaderAtlasFocus {

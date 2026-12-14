@@ -107,8 +107,8 @@ export function WorkspaceHeader({
         <button
           type="button"
           onClick={onOpenDiscover}
-          aria-label="Abrir busca e Descobrir"
-          title="Buscar na Bíblia e no acervo"
+          aria-label="Abrir busca universal"
+          title="Buscar em todo o Dalet"
           aria-current={activeModule.id === 'descobrir' ? 'page' : undefined}
           className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
             activeModule.id === 'descobrir'

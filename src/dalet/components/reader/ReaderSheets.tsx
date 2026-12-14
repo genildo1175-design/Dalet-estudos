@@ -119,6 +119,8 @@ export interface ReaderSheetsProps {
   handleClearHistory: () => void;
   handleCopyVerse: (verseToCopy?: number) => Promise<void>;
   handleOpenStudyTool: (targetModuleId: DaletModuleId, explicitTerm?: string) => void;
+  /** Busca universal a partir da pesquisa no capítulo (fase 1). */
+  onOpenUniversalSearch?: (query: string) => void;
   handleSaveNote: (text: string) => void;
   handleSelectLocation: (book: BiblicalBook, chapter: number, verse?: number, editionOverride?: BibleTranslationId) => void;
   handleShare: (verseToShare?: number) => Promise<void>;
@@ -178,6 +180,7 @@ export function ReaderSheets({
   handleClearHistory,
   handleCopyVerse,
   handleOpenStudyTool,
+  onOpenUniversalSearch,
   handleSaveNote,
   handleSelectLocation,
   handleShare,
@@ -439,19 +442,31 @@ export function ReaderSheets({
         footer={
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs text-[var(--dalet-ink-muted)]">
-              Quer buscar em todos os 66 livros ou por código Strong?
+              Quer buscar em todo o Dalet, sem sair da leitura?
             </span>
-            <DaletButton
-              variant="primary"
-              size="sm"
-              leadingIcon={<DaletIcon name="search" size={14} />}
-              onClick={() => {
-                setChapterSearchOpen(false);
-                handleOpenStudyTool('pesquisa-avancada', chapterSearchQuery);
-              }}
-            >
-              Pesquisa Avançada
-            </DaletButton>
+            <span className="flex flex-wrap gap-2">
+              <DaletButton
+                variant="primary"
+                size="sm"
+                leadingIcon={<DaletIcon name="search" size={14} />}
+                onClick={() => {
+                  setChapterSearchOpen(false);
+                  onOpenUniversalSearch?.(chapterSearchQuery);
+                }}
+              >
+                Busca universal
+              </DaletButton>
+              <DaletButton
+                variant="secondary"
+                size="sm"
+                onClick={() => {
+                  setChapterSearchOpen(false);
+                  handleOpenStudyTool('pesquisa-avancada', chapterSearchQuery);
+                }}
+              >
+                Pesquisa Avançada
+              </DaletButton>
+            </span>
           </div>
         }
       >

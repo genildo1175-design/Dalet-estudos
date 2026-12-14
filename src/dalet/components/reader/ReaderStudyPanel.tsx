@@ -1045,10 +1045,20 @@ function Commentaries(props: PanelProps) {
   }, [request.scope, currentBook.id, currentChapter, contextVerse]);
 
   useEffect(() => {
-    setOpenAuthor(groups[0]?.author.id ?? null);
+    // Busca universal pode pedir um autor exato já expandido.
+    const focado = request.focusAuthorId
+      ? groups.find((group) => group.author.id === request.focusAuthorId)
+      : undefined;
+    setOpenAuthor(focado?.author.id ?? groups[0]?.author.id ?? null);
     // Reinicia o acordeão quando a passagem muda.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentBook.id, currentChapter, contextVerse?.number, request.scope]);
+  }, [
+    currentBook.id,
+    currentChapter,
+    contextVerse?.number,
+    request.scope,
+    request.focusAuthorId,
+  ]);
 
   return (
     <div className="space-y-4 text-[15px] leading-relaxed">
