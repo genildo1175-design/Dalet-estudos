@@ -14,8 +14,7 @@ import type {
 } from '../types/navigation';
 import { CentralWorkspace } from './CentralWorkspace';
 import { ContextualPanel } from './ContextualPanel';
-import { PassageDiscoverSheet } from './PassageDiscoverSheet';
-import { parseBibleReference } from '../services/advancedSearchService';
+import { parseBibleReference } from '../services/bibleReference';
 import { DaletBottomNav, type DaletBottomTabId } from './DaletBottomNav';
 import { DaletNavigationMenu } from './DaletNavigationMenu';
 import { WorkspaceHeader } from './WorkspaceHeader';
@@ -25,6 +24,14 @@ import { ReaderMusic } from './ReaderMusic';
 const BuscaUniversalSheet = lazy(() =>
   import('../busca/BuscaUniversalSheet').then((mod) => ({
     default: mod.BuscaUniversalSheet,
+  })),
+);
+// Folha do Descobrir sob demanda: ela arrasta os comentários clássicos
+// inteiros e as introduções dos livros, que só precisam carregar na
+// primeira abertura de uma passagem, nunca no pacote inicial.
+const PassageDiscoverSheet = lazy(() =>
+  import('./PassageDiscoverSheet').then((mod) => ({
+    default: mod.PassageDiscoverSheet,
   })),
 );
 import {
@@ -386,15 +393,28 @@ export function DaletShell() {
           />
 
           {contextPanelOpen && discoverParsed && selectedTool?.discoverReference ? (
-            <PassageDiscoverSheet
-              reference={selectedTool.discoverReference}
-              bookId={discoverParsed.bookId}
-              chapter={discoverParsed.chapter ?? 1}
-              verse={discoverParsed.verse ?? 1}
-              onClose={() => setContextPanelOpen(false)}
-              onOpenInReader={handleOpenDiscoverInReader}
-              onOpenStrong={handleOpenDiscoverStrong}
-            />
+            <Suspense
+              fallback={
+                // Só na primeira abertura, enquanto o pedaço da folha
+                // carrega: aviso discreto, sem borrão nem salto de layout.
+                <div
+                  role="status"
+                  className="pointer-events-none fixed bottom-24 left-1/2 z-50 -translate-x-1/2 rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 py-2 text-sm text-[var(--dalet-ink-muted)] shadow-lg lg:bottom-8"
+                >
+                  Abrindo a passagem…
+                </div>
+              }
+            >
+              <PassageDiscoverSheet
+                reference={selectedTool.discoverReference}
+                bookId={discoverParsed.bookId}
+                chapter={discoverParsed.chapter ?? 1}
+                verse={discoverParsed.verse ?? 1}
+                onClose={() => setContextPanelOpen(false)}
+                onOpenInReader={handleOpenDiscoverInReader}
+                onOpenStrong={handleOpenDiscoverStrong}
+              />
+            </Suspense>
           ) : null}
 
           <ContextualPanel

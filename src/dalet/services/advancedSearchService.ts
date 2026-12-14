@@ -1,4 +1,13 @@
-import { BIBLICAL_BOOKS, type BiblicalTestament } from '../data/biblicalBooks';
+import type { BiblicalTestament } from '../data/biblicalBooks';
+import { parseBibleReference, splitBookPrefix } from './bibleReference';
+
+// O reconhecimento de referência mora no módulo leve bibleReference
+// (a casca importa de lá sem arrastar esta busca inteira); reexportado
+// aqui para os importadores atuais continuarem iguais.
+export {
+  parseBibleReference,
+  type ParsedBibleReference,
+} from './bibleReference';
 import {
   CROSS_REFERENCES_ATTRIBUTION,
   fetchCrossReferencesForVerse,
@@ -226,123 +235,6 @@ interface MorphologyItem {
   surfaceForm?: string;
   strongCode?: string;
   language?: string;
-}
-
-function normalizeBookText(value: string): string {
-  return value
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-export interface ParsedBibleReference {
-  bookId: string;
-  chapter: number | null;
-  verse: number | null;
-  /** Texto que sobrou depois de livro + capítulo + versículo. */
-  rest: string;
-}
-
-/**
- * Parser simples de referências em português ("Romanos 8:1", "Gn 1:1",
- * "1 João 5:6", "Salmos 23"). Aceita nome completo ou abreviação dos
- * 66 livros. Retorna null quando não reconhece livro ou referência.
- */
-export function parseBibleReference(input: string): ParsedBibleReference | null {
-  const raw = input.trim();
-  if (!raw) return null;
-
-  const match = raw.match(/^(.+?)\s+(\d+)(?::(\d+))?\s*(.*)$/);
-  if (match) {
-    const book = findBookByName(match[1]);
-    if (book) {
-      return {
-        bookId: book.id,
-        chapter: Number(match[2]),
-        verse: match[3] ? Number(match[3]) : null,
-        rest: (match[4] ?? '').trim(),
-      };
-    }
-    return null;
-  }
-
-  // Só o nome do livro ("Isaías", "Gn").
-  const bookOnly = findBookByName(raw);
-  if (bookOnly) {
-    return { bookId: bookOnly.id, chapter: null, verse: null, rest: '' };
-  }
-  return null;
-}
-
-function findBookByName(
-  name: string,
-): { id: string } | undefined {
-  const raw = name.trim().toLowerCase();
-  const wanted = normalizeBookText(name);
-  const wantedFlat = wanted.replace(/\s+/g, '');
-  const matches = (candidate: string): boolean =>
-    candidate === wanted || candidate.replace(/\s+/g, '') === wantedFlat;
-
-  // Ordem importa: "Jo" é João e "Jó" é Jó — sem acento os dois viram
-  // "jo" e colidem. Por isso: 1º nome exato COM acento, 2º abreviação
-  // exata COM acento, 3º nome sem acento, 4º abreviação sem acento.
-  const byNameExact = BIBLICAL_BOOKS.find(
-    (book) => book.name.toLowerCase() === raw,
-  );
-  if (byNameExact) return byNameExact;
-  const byAbbrExact = BIBLICAL_BOOKS.find(
-    (book) => book.abbr.toLowerCase() === raw,
-  );
-  if (byAbbrExact) return byAbbrExact;
-  const byName = BIBLICAL_BOOKS.find((book) =>
-    matches(normalizeBookText(book.name)),
-  );
-  if (byName) return byName;
-  return BIBLICAL_BOOKS.find((book) =>
-    matches(normalizeBookText(book.abbr)),
-  );
-}
-
-/**
- * Separa um prefixo de livro no início da consulta ("Isaías ..." ->
- * {bookId, rest}). Usado pelas ferramentas 'livro' e 'capitulo'.
- */
-function splitBookPrefix(
-  query: string,
-): { bookId: string; rest: string } | null {
-  const raw = query.trim();
-  const normalized = normalizeBookText(query);
-  const sorted = [...BIBLICAL_BOOKS].sort(
-    (a, b) => normalizeBookText(b.name).length - normalizeBookText(a.name).length,
-  );
-  // 1ª passada: com acento ("Jó" é Jó, "Jo" é João).
-  for (const book of sorted) {
-    for (const candidate of [book.name, book.abbr]) {
-      const lower = raw.toLowerCase();
-      const candLower = candidate.toLowerCase();
-      if (lower === candLower) return { bookId: book.id, rest: '' };
-      if (lower.startsWith(`${candLower} `)) {
-        return { bookId: book.id, rest: raw.slice(candidate.length).trim() };
-      }
-    }
-  }
-  // 2ª passada: sem acento.
-  for (const book of sorted) {
-    for (const candidate of [book.name, book.abbr]) {
-      const prefix = normalizeBookText(candidate);
-      if (normalized === prefix) return { bookId: book.id, rest: '' };
-      if (normalized.startsWith(`${prefix} `)) {
-        const words = prefix.split(' ').length;
-        return {
-          bookId: book.id,
-          rest: raw.split(/\s+/).slice(words).join(' ').trim(),
-        };
-      }
-    }
-  }
-  return null;
 }
 
 /** Normaliza 'H1254', '1254', 'g3056' -> 'H1254' / 'G3056'. Null se inválido. */

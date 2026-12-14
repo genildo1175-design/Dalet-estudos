@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   BookMarked,
@@ -24,11 +24,19 @@ import {
   fetchFrequentDiscoverWords,
   type DiscoverWord,
 } from '../services/discoverService';
-import { BuscaUniversalView } from '../busca/BuscaUniversalView';
 import { loadReaderPosition } from '../services/readerPersistenceService';
 import type { DaletModuleId, DaletModuleProps } from '../types/navigation';
 import { ASSISTANT_PREFILL_KEY } from '../assistant/contracts';
 import { EmptyState } from '../ui';
+
+// Busca universal sob demanda: fora do pedaço inicial do Descobrir;
+// baixa ao abrir esta página (o campo mora aqui) ou reaproveita o
+// pedaço já baixado pela lupa/Leitor.
+const BuscaUniversalView = lazy(() =>
+  import('../busca/BuscaUniversalView').then((m) => ({
+    default: m.BuscaUniversalView,
+  })),
+);
 
 type DiscoverTab = 'para-voce' | 'esbocos' | 'original' | 'estudos';
 
@@ -519,30 +527,43 @@ export default function BuscaDescobrirModule({
         {/* Busca universal (fase 1): a mesma da lupa, com resultados
             agrupados e caminho visível. As abas de descoberta voltam
             quando a consulta é limpa. */}
-        <BuscaUniversalView
-          key={consultaInicialBusca}
-          consultaInicial={consultaInicialBusca}
-          autoFocus={Boolean(consultaInicialBusca)}
-          onConsultaChange={(valor) => setBuscando(valor.trim().length >= 2)}
-          onAbrirDestino={(destino) =>
-            onNavigateModule(destino.moduleId, destino.sectionId)
+        <Suspense
+          fallback={
+            // Mesma altura do campo (56) + respiro (16) + chips (44),
+            // para as abas abaixo não pularem enquanto baixa.
+            <div className="space-y-4" role="status" aria-busy="true">
+              <div className="flex min-h-[56px] items-center rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-ivory)] px-5 text-base text-[var(--dalet-ink-muted)] shadow-sm">
+                Carregando busca…
+              </div>
+              <div className="min-h-[44px]" aria-hidden="true" />
+            </div>
           }
-          onPerguntarIA={(consulta) => {
-            try {
-              window.localStorage.setItem(ASSISTANT_PREFILL_KEY, consulta);
-            } catch {
-              // sem localStorage, abre o Assistente mesmo assim
+        >
+          <BuscaUniversalView
+            key={consultaInicialBusca}
+            consultaInicial={consultaInicialBusca}
+            autoFocus={Boolean(consultaInicialBusca)}
+            onConsultaChange={(valor) => setBuscando(valor.trim().length >= 2)}
+            onAbrirDestino={(destino) =>
+              onNavigateModule(destino.moduleId, destino.sectionId)
             }
-            onNavigateModule('assistente-investigacao');
-          }}
-          onVerTodosEspecializado={(chip, consulta) => {
-            if (chip === 'biblia') {
-              onNavigateModule('pesquisa-avancada', `q:${consulta}`);
-            } else if (chip === 'original') {
-              onNavigateModule('dicionario-strong', `q:${consulta}`);
-            }
-          }}
-        />
+            onPerguntarIA={(consulta) => {
+              try {
+                window.localStorage.setItem(ASSISTANT_PREFILL_KEY, consulta);
+              } catch {
+                // sem localStorage, abre o Assistente mesmo assim
+              }
+              onNavigateModule('assistente-investigacao');
+            }}
+            onVerTodosEspecializado={(chip, consulta) => {
+              if (chip === 'biblia') {
+                onNavigateModule('pesquisa-avancada', `q:${consulta}`);
+              } else if (chip === 'original') {
+                onNavigateModule('dicionario-strong', `q:${consulta}`);
+              }
+            }}
+          />
+        </Suspense>
 
 
         {!buscando && (
