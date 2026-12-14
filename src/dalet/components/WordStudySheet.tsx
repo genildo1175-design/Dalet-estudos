@@ -525,7 +525,7 @@ export function WordStudySheet({
 
   const renderPageShell = (inner: ReactNode) => (
     <div className="min-h-full bg-[var(--dalet-ivory)] text-[var(--dalet-ink)]">
-      <header className="sticky top-0 z-10 border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/95 backdrop-blur">
+      <header className="sticky top-0 z-10 border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)]">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-6">
           <DaletBrandMark size="sm" tone="olive" />
           <button

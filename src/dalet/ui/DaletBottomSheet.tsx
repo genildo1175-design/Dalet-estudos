@@ -4,6 +4,7 @@ import {
   useEffect,
   useId,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
@@ -326,7 +327,6 @@ export function DaletBottomSheet({
   useSyncExternalStore(subscribeRegistry, getRegistryVersion, getRegistryVersion);
 
   const [expanded, setExpanded] = useState(defaultExpanded);
-  const [dragOffsetY, setDragOffsetY] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
 
   // Estado da sessão web (uma por abertura; nada persistido).
@@ -345,12 +345,23 @@ export function DaletBottomSheet({
   // fecha no mesmo gesto, parecendo que não abriu.
   const scrimPointerDownRef = useRef(false);
   const panelRef = useRef<HTMLDivElement | null>(null);
+  // Lote 2 de velocidade (14 dez 2026): durante o arraste, o
+  // deslocamento da folha (celular) e a posição do popup (web) são
+  // aplicados direto no painel, via ref + requestAnimationFrame, sem
+  // estado por movimento — o conteúdo da janela não re-renderiza a
+  // cada pixel. O estado só confirma no início/fim do gesto, com os
+  // mesmos limiares e velocidades de sempre.
+  const sheetPanelRef = useRef<HTMLDivElement | null>(null);
+  const dragOffsetRef = useRef(0);
+  const dragFrameRef = useRef<number | null>(null);
+  const moveFrameRef = useRef<number | null>(null);
   const sessionRef = useRef<WebSession | null>(null);
   const moveRef = useRef<{
     pointerId: number;
     startX: number;
     startY: number;
     origin: WindowPosition;
+    current: WindowPosition;
     active: boolean;
   } | null>(null);
   // Lidos dentro de limpezas de efeito, onde as props já mudaram.
@@ -359,13 +370,22 @@ export function DaletBottomSheet({
   const isWebRef = useRef(isWeb);
   isWebRef.current = isWeb;
   const positionRef = useRef(position);
-  positionRef.current = position;
+  // Durante o arraste do popup, positionRef guarda a posição
+  // temporária aplicada no painel; não sobrescrever com o estado.
+  if (!moveRef.current?.active) positionRef.current = position;
 
   useEffect(() => {
     if (isOpen) {
       setExpanded(defaultExpanded);
-      setDragOffsetY(0);
       setIsDragging(false);
+      dragOffsetRef.current = 0;
+      if (dragFrameRef.current !== null) {
+        cancelAnimationFrame(dragFrameRef.current);
+        dragFrameRef.current = null;
+      }
+      if (sheetPanelRef.current) {
+        sheetPanelRef.current.style.transform = '';
+      }
     }
   }, [isOpen, defaultExpanded]);
 
@@ -525,6 +545,8 @@ export function DaletBottomSheet({
     const panel = panelRef.current;
     if (!panel) return;
     const observer = new ResizeObserver(() => {
+      // Arrastando: a posição temporária manda; o reajuste espera soltar.
+      if (moveRef.current?.active) return;
       const current = positionRef.current;
       if (!current) return;
       const clamped = clampPosition(
@@ -558,11 +580,17 @@ export function DaletBottomSheet({
     (field ?? panel).focus({ preventScroll: true });
   }, [webSession]);
 
-  if (!isOpen) return null;
+  // Identidade estável: consumidores do contexto não re-renderizam
+  // só porque a casca renderizou de novo com o mesmo modo.
+  const windowState = useMemo<DaletWindowState>(
+    () =>
+      !isWeb
+        ? { mode: 'sheet', isWeb: false }
+        : { mode: isFullscreen ? 'fullscreen' : webMode, isWeb: true },
+    [isWeb, isFullscreen, webMode],
+  );
 
-  const windowState: DaletWindowState = !isWeb
-    ? { mode: 'sheet', isWeb: false }
-    : { mode: isFullscreen ? 'fullscreen' : webMode, isWeb: true };
+  if (!isOpen) return null;
   const content =
     typeof children === 'function' ? children(windowState) : children;
 
@@ -577,6 +605,13 @@ export function DaletBottomSheet({
         y: event.clientY,
         time: typeof performance !== 'undefined' ? performance.now() : Date.now(),
       };
+      dragOffsetRef.current = 0;
+      // A animação de entrada (fill both) venceria o transform do
+      // arraste; desligar ao pegar a alça faz o painel acompanhar o
+      // dedo, como o gesto sempre pretendeu.
+      if (sheetPanelRef.current) {
+        sheetPanelRef.current.style.animation = 'none';
+      }
       setIsDragging(true);
       try {
         event.currentTarget.setPointerCapture(event.pointerId);
@@ -588,11 +623,22 @@ export function DaletBottomSheet({
     const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
       if (!dragStartRef.current) return;
       const deltaY = event.clientY - dragStartRef.current.y;
-      if (deltaY >= 0) {
-        setDragOffsetY(deltaY);
-      } else {
-        // Resistência suave ao arrastar para cima antes de soltar para expandir
-        setDragOffsetY(Math.max(-28, deltaY * 0.28));
+      dragOffsetRef.current =
+        deltaY >= 0
+          ? deltaY
+          : // Resistência suave ao arrastar para cima antes de soltar para expandir
+            Math.max(-28, deltaY * 0.28);
+      if (dragFrameRef.current === null) {
+        dragFrameRef.current = requestAnimationFrame(() => {
+          dragFrameRef.current = null;
+          const panel = sheetPanelRef.current;
+          if (panel && dragStartRef.current) {
+            panel.style.transform =
+              dragOffsetRef.current !== 0
+                ? `translate3d(0, ${dragOffsetRef.current}px, 0)`
+                : '';
+          }
+        });
       }
     };
 
@@ -604,8 +650,20 @@ export function DaletBottomSheet({
       const velocity = deltaY / elapsed;
 
       dragStartRef.current = null;
+      if (dragFrameRef.current !== null) {
+        cancelAnimationFrame(dragFrameRef.current);
+        dragFrameRef.current = null;
+      }
+      dragOffsetRef.current = 0;
       setIsDragging(false);
-      setDragOffsetY(0);
+      // Devolve o transform no quadro seguinte, já com a transição
+      // restaurada, para o painel voltar deslizando como antes —
+      // sem re-renderizar o conteúdo durante o gesto.
+      requestAnimationFrame(() => {
+        if (!dragStartRef.current && sheetPanelRef.current) {
+          sheetPanelRef.current.style.transform = '';
+        }
+      });
 
       try {
         if (event.currentTarget.hasPointerCapture(event.pointerId)) {
@@ -661,9 +719,9 @@ export function DaletBottomSheet({
         aria-modal="true"
         aria-label={ariaLabel ?? title ?? 'Detalhes'}
       >
-        {/* Fundo escurecido e levemente desfocado mantendo a tela anterior visível */}
+        {/* Fundo escurecido mantendo a tela anterior visível (sem blur de tela cheia: lote 2 de velocidade) */}
         <div
-          className="dalet-bottom-sheet-scrim fixed inset-0 bg-[var(--dalet-scrim)] backdrop-blur-[2px]"
+          className="dalet-bottom-sheet-scrim fixed inset-0 bg-[var(--dalet-scrim)]"
           onPointerDown={() => {
             scrimPointerDownRef.current = true;
           }}
@@ -677,16 +735,12 @@ export function DaletBottomSheet({
 
         {/* Painel inferior responsivo */}
         <div
+          ref={sheetPanelRef}
           className={`dalet-bottom-sheet-panel relative z-10 flex w-full min-w-0 ${SIZE_CLASSES[size]} ${heightClasses} flex-col rounded-t-2xl bg-[var(--dalet-surface)] border-t border-x border-[var(--dalet-border-strong)] shadow-2xl overflow-hidden ${
             isDragging
               ? 'transition-none'
               : 'transition-[transform,height,max-height] duration-200 ease-out'
           }`}
-          style={
-            dragOffsetY !== 0
-              ? { transform: `translate3d(0, ${dragOffsetY}px, 0)` }
-              : undefined
-          }
         >
           <DaletWindowContext.Provider value={windowState}>
             {/* Alça superior de arraste e cabeçalho da janela */}
@@ -867,6 +921,7 @@ export function DaletBottomSheet({
       startX: event.clientX,
       startY: event.clientY,
       origin: position,
+      current: position,
       active: false,
     };
     try {
@@ -888,20 +943,45 @@ export function DaletBottomSheet({
       setIsMoving(true);
     }
     event.preventDefault();
-    setPosition(
-      clampPosition(
-        { x: move.origin.x + deltaX, y: move.origin.y + deltaY },
-        panel.offsetWidth,
-        panel.offsetHeight,
-        viewport,
-      ),
+    const next = clampPosition(
+      { x: move.origin.x + deltaX, y: move.origin.y + deltaY },
+      panel.offsetWidth,
+      panel.offsetHeight,
+      viewport,
     );
+    move.current = next;
+    positionRef.current = next;
+    if (moveFrameRef.current === null) {
+      moveFrameRef.current = requestAnimationFrame(() => {
+        moveFrameRef.current = null;
+        const currentPanel = panelRef.current;
+        const currentMove = moveRef.current;
+        if (currentPanel && currentMove?.active) {
+          currentPanel.style.left = `${currentMove.current.x}px`;
+          currentPanel.style.top = `${currentMove.current.y}px`;
+        }
+      });
+    }
   };
 
   const finishMove = (event: ReactPointerEvent<HTMLDivElement>) => {
     const move = moveRef.current;
     if (!move || event.pointerId !== move.pointerId) return;
     moveRef.current = null;
+    if (moveFrameRef.current !== null) {
+      cancelAnimationFrame(moveFrameRef.current);
+      moveFrameRef.current = null;
+    }
+    if (move.active) {
+      // Confirma a posição final uma única vez, já aplicada no painel.
+      const panel = panelRef.current;
+      if (panel) {
+        panel.style.left = `${move.current.x}px`;
+        panel.style.top = `${move.current.y}px`;
+      }
+      positionRef.current = move.current;
+      setPosition(move.current);
+    }
     setIsMoving(false);
     try {
       if (event.currentTarget.hasPointerCapture(event.pointerId)) {
