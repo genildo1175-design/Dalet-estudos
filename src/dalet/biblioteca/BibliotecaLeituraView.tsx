@@ -181,7 +181,7 @@ export function BibliotecaLeituraView({
   return (
     <article className="dalet-biblioteca-imprimivel mx-auto w-full max-w-[760px] min-w-0">
       {/* Barra da leitura */}
-      <div className="dalet-biblioteca-nao-imprimir sticky top-0 z-10 -mx-1 space-y-2 bg-[var(--dalet-ivory)]/95 px-1 pb-3 pt-1 backdrop-blur">
+      <div className="dalet-biblioteca-nao-imprimir sticky top-0 z-10 -mx-1 space-y-2 bg-[var(--dalet-ivory)] px-1 pb-3 pt-1">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"

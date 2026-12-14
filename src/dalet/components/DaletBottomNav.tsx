@@ -73,12 +73,12 @@ export function DaletBottomNav({
   return (
     <nav
       aria-label="Navegação inferior DALET ESTUDOS"
-      className={`lg:hidden fixed bottom-0 left-0 right-0 z-30 border-t backdrop-blur-md transition-colors ${
+      className={`lg:hidden fixed bottom-0 left-0 right-0 z-30 border-t transition-colors ${
         isDark
-          ? 'bg-[#1D221F]/95 border-[#36403A] shadow-[0_-4px_18px_rgba(0,0,0,0.35)]'
+          ? 'bg-[#1D221F] border-[#36403A] shadow-[0_-4px_18px_rgba(0,0,0,0.35)]'
           : isLinen
-            ? 'bg-[#FFF9EC]/95 border-[#E2D2B4] shadow-[0_-4px_18px_rgba(62,44,24,0.08)]'
-            : 'bg-white/95 border-[#DFD9C9] shadow-[0_-4px_18px_rgba(20,26,22,0.06)]'
+            ? 'bg-[#FFF9EC] border-[#E2D2B4] shadow-[0_-4px_18px_rgba(62,44,24,0.08)]'
+            : 'bg-white border-[#DFD9C9] shadow-[0_-4px_18px_rgba(20,26,22,0.06)]'
       }`}
     >
       <div className="mx-auto flex h-14 max-w-2xl items-center gap-1 px-2">

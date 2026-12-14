@@ -99,7 +99,7 @@ export function ChapterAudioBar({
     <>
       <section
         aria-label="Player de áudio do capítulo"
-        className="sticky bottom-[64px] lg:bottom-2 z-20 mx-auto w-full max-w-[820px] rounded-xl bg-[var(--dalet-surface)]/95 backdrop-blur-sm border border-[var(--dalet-border-strong)] shadow-lg overflow-hidden"
+        className="sticky bottom-[64px] lg:bottom-2 z-20 mx-auto w-full max-w-[820px] rounded-xl bg-[var(--dalet-surface)] border border-[var(--dalet-border-strong)] shadow-lg overflow-hidden"
       >
         {/* Barra discreta de progresso no capítulo */}
         {!isUnsupported && totalVerses > 0 && (

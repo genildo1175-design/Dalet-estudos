@@ -42,10 +42,10 @@ export function WorkspaceHeader({
   return (
     <>
     <header
-      className={`sticky top-0 z-20 h-16 shrink-0 backdrop-blur-sm border-b px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 transition-colors ${
+      className={`sticky top-0 z-20 h-16 shrink-0 border-b px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 transition-colors ${
         isHomeDark
-          ? 'bg-[#1D221F]/95 border-[#36403A] text-[#F3F0E8]'
-          : 'bg-[var(--dalet-surface)]/95 border-[var(--dalet-border)] text-[var(--dalet-ink)]'
+          ? 'bg-[#1D221F] border-[#36403A] text-[#F3F0E8]'
+          : 'bg-[var(--dalet-surface)] border-[var(--dalet-border)] text-[var(--dalet-ink)]'
       }`}
     >
       <div className="flex items-center gap-2 min-w-0">

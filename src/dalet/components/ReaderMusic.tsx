@@ -247,7 +247,7 @@ export function ReaderMusic() {
       {showBar && (
         <section
           aria-label="Música instrumental tocando"
-          className={`fixed left-2 right-2 z-40 mx-auto flex max-w-[520px] items-center gap-1 rounded-xl border border-[var(--dalet-border-strong)] bg-[var(--dalet-surface)]/95 px-2 py-1.5 shadow-lg backdrop-blur-sm lg:left-auto lg:right-4 lg:mx-0 lg:w-[380px] ${
+          className={`fixed left-2 right-2 z-40 mx-auto flex max-w-[520px] items-center gap-1 rounded-xl border border-[var(--dalet-border-strong)] bg-[var(--dalet-surface)] px-2 py-1.5 shadow-lg lg:left-auto lg:right-4 lg:mx-0 lg:w-[380px] ${
             music.narrationBarOpen
               ? 'bottom-[196px] lg:bottom-[148px]'
               : 'bottom-[64px] lg:bottom-4'
