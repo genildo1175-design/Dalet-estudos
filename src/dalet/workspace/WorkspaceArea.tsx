@@ -11,7 +11,11 @@ import {
   type BiblicalBook,
   type ReaderVerse,
 } from '../data/biblicalBooks';
-import type { PanelContext, WorkspaceConfig } from './workspaceTipos';
+import type {
+  PanelContext,
+  WorkspaceConfig,
+  WorkspaceWordStudyRequest,
+} from './workspaceTipos';
 
 const WorkspaceHost = lazy(() =>
   import('./WorkspaceHost').then((m) => ({ default: m.WorkspaceHost })),
@@ -41,6 +45,7 @@ export interface WorkspaceAreaProps {
     strongCode?: string,
   ) => void;
   onNavigateModule: (moduleId: 'atlas-biblico') => void;
+  wordStudyRequest?: WorkspaceWordStudyRequest | null;
 }
 
 export function WorkspaceArea(props: WorkspaceAreaProps) {
@@ -100,6 +105,7 @@ export function WorkspaceArea(props: WorkspaceAreaProps) {
           }
         }}
         onOpenAtlas={() => props.onNavigateModule('atlas-biblico')}
+        wordStudyRequest={props.wordStudyRequest}
       />
     </Suspense>
   );

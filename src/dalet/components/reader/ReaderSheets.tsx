@@ -231,29 +231,24 @@ export function ReaderSheets({
   // a menos que haja janela da casca aberta, porque aí o Esc é de quem
   // estiver focado, e ninguém está.
   useEffect(() => {
-    if (!isWebWidth || (!wordStudy && !studyPanelOpen)) return;
+    if (!isWebWidth || !studyPanelOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing) {
         return;
       }
       const target = event.target instanceof Element ? event.target : null;
       if (target?.closest('[data-dalet-bottom-sheet="true"]')) return;
-      if (target?.closest('[data-dalet-word-page="true"]')) {
-        setWordStudy(null);
-        return;
-      }
       if (target?.closest('[data-dalet-verse-study-page="true"]')) {
         setStudyPanelOpen(false);
         return;
       }
       if (target !== document.body && target !== document.documentElement) return;
       if (document.querySelector('[data-dalet-bottom-sheet="true"]')) return;
-      if (wordStudy) setWordStudy(null);
-      else setStudyPanelOpen(false);
+setStudyPanelOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [wordStudy, studyPanelOpen, isWebWidth, setWordStudy, setStudyPanelOpen]);
+  }, [studyPanelOpen, isWebWidth, setStudyPanelOpen]);
 
   // Tela de estudo do versículo: só abre pelo ícone de estudo (ou
   // anotar) da barrinha horizontal abaixo do versículo, ou pelos
@@ -417,42 +412,13 @@ export function ReaderSheets({
           document.body,
         )}
 
-      {/* Estudo da palavra clicada: página larga na web, sheet no celular */}
-      {wordStudy &&
-        isWebWidth &&
-        createPortal(
-          <div
-            data-dalet-word-page="true"
-            className="fixed inset-0 z-[80] overflow-y-auto overflow-x-hidden bg-[var(--dalet-ivory)]"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Estudo da palavra clicada"
-          >
-            <WordStudySheet
-              layout="page"
-              context={wordStudy}
-              initialStrongCode={wordStudy.initialStrongCode ?? null}
-              onClose={() => setWordStudy(null)}
-              onOpenBookSelector={openBookSelector}
-              onJumpToReference={(bookId, chapterNum, verseNum) => {
-                const targetBook = BIBLICAL_BOOKS.find((b) => b.id === bookId);
-                if (targetBook) {
-                  setWordStudy(null);
-                  handleSelectLocation(targetBook, chapterNum, verseNum);
-                }
-              }}
-              onOpenDictionary={(moduleId, term) => {
-                setWordStudy(null);
-                handleOpenStudyTool(moduleId, term);
-              }}
-            />
-          </div>,
-          document.body,
-        )}
+      {/* Ficha da palavra fora do Modo Estudo (15 dez 2026): popup
+          arrastável/gaveta/tela cheia na web, folha de baixo para
+          cima no celular — nunca página inteira. */}
       <DaletBottomSheet
-        isOpen={wordStudy !== null && !isWebWidth}
+        isOpen={wordStudy !== null}
         onClose={() => setWordStudy(null)}
-        size="lg"
+        size="xl"
         layer="top"
         subtitle={
           wordStudy
@@ -469,7 +435,7 @@ export function ReaderSheets({
         ariaLabel="Estudo da palavra clicada"
         contentClassName="p-4 sm:p-5"
       >
-        {wordStudy && !isWebWidth && (
+        {wordStudy && (
           <WordStudySheet
             context={wordStudy}
             initialStrongCode={wordStudy.initialStrongCode ?? null}

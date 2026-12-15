@@ -23,6 +23,9 @@ const CATALOG_PANELS: Record<
     () => import('./panels/ConcordanciaPanel'),
   ),
   'catalogo:strong': lazy(() => import('./panels/StrongPanel')),
+  'catalogo:ficha-palavra': lazy(
+    () => import('./panels/FichaPalavraPanel'),
+  ),
   'catalogo:lexico-hebraico': lazy(
     () => import('./panels/LexicoHebraicoPanel'),
   ),

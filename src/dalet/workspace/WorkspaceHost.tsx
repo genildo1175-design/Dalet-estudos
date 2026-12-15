@@ -86,6 +86,7 @@ import {
   type WorkspaceConfig,
   type WorkspacePanelSeed,
   type WorkspaceSyncReference,
+  type WorkspaceWordStudyRequest,
 } from './workspaceTipos';
 
 export interface WorkspaceHostProps {
@@ -104,6 +105,8 @@ export interface WorkspaceHostProps {
   onOpenWord: (code: string, verse: ReaderVerse) => void;
   onJumpToReference: (bookId: string, chapter: number, verse: number) => void;
   onOpenAtlas: () => void;
+  /** Palavra clicada no texto: ficha abre num painel do Ambiente. */
+  wordStudyRequest?: WorkspaceWordStudyRequest | null;
 }
 
 interface PanelChapterData {
@@ -299,6 +302,56 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
     },
     [config, effective, onConfigChange, props],
   );
+
+  // Ficha da palavra clicada no texto principal (15 dez 2026):
+  // reaproveita o painel da ficha; havendo Dicionário Strong aberto
+  // e código conhecido, semeia ele; senão abre a ficha num painel
+  // visível sem duplicar — em tela única, abre a divisão dupla.
+  const wordRequestNonceRef = useRef(0);
+  const wordStudyRequest = props.wordStudyRequest;
+  useEffect(() => {
+    if (!wordStudyRequest) return;
+    if (wordRequestNonceRef.current === wordStudyRequest.nonce) return;
+    wordRequestNonceRef.current = wordStudyRequest.nonce;
+    const primarySlot = Math.max(
+      0,
+      config.panelModuleIds.indexOf(WORKSPACE_PRIMARY_MODULE.id),
+    );
+    const code = wordStudyRequest.initialStrongCode ?? undefined;
+    const hasFicha = config.panelModuleIds.includes(
+      'catalogo:ficha-palavra',
+    );
+    const hasStrong = config.panelModuleIds.includes('catalogo:strong');
+    if (!hasFicha && hasStrong && code) {
+      openModule(primarySlot, 'catalogo:strong', { strongCode: code });
+      return;
+    }
+    if (!hasFicha && config.layout === 'tela-unica') {
+      const panelModuleIds = [...config.panelModuleIds];
+      panelModuleIds[1] = 'catalogo:ficha-palavra';
+      seedNonceRef.current += 1;
+      setSeeds((prev) => ({
+        ...prev,
+        [1]: {
+          wordContext: wordStudyRequest.context,
+          strongCode: code,
+          nonce: seedNonceRef.current,
+        },
+      }));
+      onConfigChange({
+        ...config,
+        layout: 'dupla-vertical',
+        panelModuleIds,
+      });
+      return;
+    }
+    openModule(primarySlot, 'catalogo:ficha-palavra', {
+      wordContext: wordStudyRequest.context,
+      strongCode: code,
+    });
+    // Só o nonce do pedido dispara; config/openModule atuais bastam.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [wordStudyRequest]);
 
   const panelHeader = (slot: number, moduleId: string) => {
     const isPrimary =
