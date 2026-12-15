@@ -38,7 +38,7 @@ export interface ReaderChapterHeaderProps {
   audioOpen: boolean;
   audioBarVisible: boolean;
   audioStatus: ChapterAudioStatus;
-  chapterSearchOpen: boolean;
+  palavraNaBibliaOpen: boolean;
   commitLocationAndHistory: (book: BiblicalBook, chapter: number, verse: number | null, editionId?: BibleTranslationId, nextFontSize?: number) => void;
   copiedKey: string | null;
   currentBook: BiblicalBook;
@@ -64,8 +64,8 @@ export interface ReaderChapterHeaderProps {
   onOpenToolsMenu: () => void;
   /** Seta da fileira de ícones (celular): recolhe a barra fixa. */
   onCollapseHeader: () => void;
-  /** Busca web: expande o menu lateral recolhido e foca o campo. */
-  onFocusWebSearch: () => void;
+  /** Lupa do Leitor: abre a concordância da palavra (celular e web). */
+  onOpenPalavraNaBiblia: () => void;
   /** Pontinho na chave: há conteúdo extra para o versículo em foco. */
   toolsMenuHasExtra: boolean;
   /** Botão do original (א/α): interruptor da faixa interlinear. */
@@ -76,7 +76,6 @@ export interface ReaderChapterHeaderProps {
   selectedEditionId: BibleTranslationId;
   selectedVerseNumber: number | null;
   setBookSelectorOpen: Dispatch<SetStateAction<boolean>>;
-  setChapterSearchOpen: Dispatch<SetStateAction<boolean>>;
   setFocusedVerseNumber: Dispatch<SetStateAction<number | null>>;
   setSelectedEditionId: Dispatch<SetStateAction<BibleTranslationId>>;
   setSelectedVerseNumber: Dispatch<SetStateAction<number | null>>;
@@ -98,7 +97,7 @@ export function ReaderChapterHeader({
   audioOpen,
   audioBarVisible,
   audioStatus,
-  chapterSearchOpen,
+  palavraNaBibliaOpen,
   commitLocationAndHistory,
   copiedKey,
   currentBook,
@@ -121,7 +120,7 @@ export function ReaderChapterHeader({
   onGoBack,
   onOpenToolsMenu,
   onCollapseHeader,
-  onFocusWebSearch,
+  onOpenPalavraNaBiblia,
   toolsMenuHasExtra,
   interlinearOn,
   onToggleInterlinear,
@@ -130,7 +129,6 @@ export function ReaderChapterHeader({
   selectedEditionId,
   selectedVerseNumber,
   setBookSelectorOpen,
-  setChapterSearchOpen,
   setFocusedVerseNumber,
   setSelectedEditionId,
   setSelectedVerseNumber,
@@ -374,9 +372,10 @@ export function ReaderChapterHeader({
               </select>
               <button
                 type="button"
-                onClick={onFocusWebSearch}
-                aria-label="Buscar na Bíblia"
-                title="Buscar na Bíblia (Ctrl K)"
+                onClick={onOpenPalavraNaBiblia}
+                aria-expanded={palavraNaBibliaOpen}
+                aria-label="Palavra na Bíblia — onde a palavra aparece nos 66 livros"
+                title="Palavra na Bíblia (Ctrl K)"
                 className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
               >
                 <DaletIcon name="search" size={16} />
@@ -525,19 +524,12 @@ export function ReaderChapterHeader({
             </button>
             <button
               type="button"
-              onClick={() => {
-                setTypographyOpen(false);
-                setSettingsOpen(false);
-                setBookSelectorOpen(false);
-                setStudyPanelOpen(false);
-                setVerseScopeOpen(false);
-                setChapterSearchOpen(true);
-              }}
-              aria-expanded={chapterSearchOpen}
-              aria-label="Pesquisar no capítulo ou nas Escrituras"
-              title="Pesquisar"
+              onClick={onOpenPalavraNaBiblia}
+              aria-expanded={palavraNaBibliaOpen}
+              aria-label="Palavra na Bíblia — onde a palavra aparece nos 66 livros"
+              title="Palavra na Bíblia"
               className={`inline-flex h-10 flex-1 max-w-[48px] items-center justify-center rounded-full transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
-                chapterSearchOpen
+                palavraNaBibliaOpen
                   ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
                   : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)]'
               }`}

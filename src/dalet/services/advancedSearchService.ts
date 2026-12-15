@@ -221,6 +221,7 @@ interface ConcordanceRow {
   verse_text?: string;
   strong_codes?: string[] | null;
   original_word?: string | null;
+  book_occurrence_count?: number | null;
   total_count?: number | null;
 }
 
@@ -265,9 +266,11 @@ interface ConcordanceParams {
 async function callConcordance(
   config: SupabaseEnvConfig,
   params: ConcordanceParams,
+  signal?: AbortSignal,
 ): Promise<ConcordanceRow[]> {
   const res = await fetch(`${config.url}/rest/v1/rpc/dalet_concordance_search`, {
     method: 'POST',
+    signal,
     headers: {
       'Content-Type': 'application/json',
       apikey: config.anonKey,
@@ -364,6 +367,7 @@ async function searchByRoot(
   config: SupabaseEnvConfig,
   payload: AdvancedSearchQueryPayload,
   language: 'hebraico' | 'grego',
+  signal?: AbortSignal,
 ): Promise<AdvancedSearchResponse> {
   const query = payload.query.trim();
   const limit = Math.min(Math.max(1, payload.pageSize), 100);
@@ -371,6 +375,7 @@ async function searchByRoot(
 
   const res = await fetch(`${config.url}/rest/v1/rpc/dalet_morphology_search`, {
     method: 'POST',
+    signal,
     headers: {
       'Content-Type': 'application/json',
       apikey: config.anonKey,
@@ -424,6 +429,7 @@ async function searchByRoot(
     const verseRes = await fetch(
       `${config.url}/rest/v1/verses?${params.toString()}`,
       {
+        signal,
         headers: {
           apikey: config.anonKey,
           Authorization: `Bearer ${config.anonKey}`,
@@ -483,6 +489,7 @@ async function searchByRoot(
  */
 export async function executeAdvancedSearch(
   payload: AdvancedSearchQueryPayload,
+  signal?: AbortSignal,
 ): Promise<AdvancedSearchResponse> {
   const config = readSupabaseConfig();
   if (!config) {
@@ -602,7 +609,7 @@ export async function executeAdvancedSearch(
           term: '',
           matchMode: 'phrase',
           strongFilter: code,
-        });
+        }, signal);
         return readyResponse(
           payload,
           rows,
@@ -629,7 +636,7 @@ export async function executeAdvancedSearch(
           chapter: ref.chapter,
           verse: ref.verse,
           strongFilter: null,
-        });
+        }, signal);
         return readyResponse(
           payload,
           rows,
@@ -666,7 +673,7 @@ export async function executeAdvancedSearch(
           matchMode: filters.exactMatch ? 'exact_word' : 'phrase',
           bookId,
           strongFilter: null,
-        });
+        }, signal);
         return readyResponse(
           payload,
           rows,
@@ -716,7 +723,7 @@ export async function executeAdvancedSearch(
           term: query,
           matchMode: filters.exactMatch ? 'exact_word' : 'phrase',
           strongFilter: null,
-        });
+        }, signal);
         return readyResponse(
           payload,
           rows,
@@ -726,10 +733,10 @@ export async function executeAdvancedSearch(
       }
 
       case 'raiz-hebraica':
-        return searchByRoot(config, payload, 'hebraico');
+        return searchByRoot(config, payload, 'hebraico', signal);
 
       case 'raiz-grega':
-        return searchByRoot(config, payload, 'grego');
+        return searchByRoot(config, payload, 'grego', signal);
 
       case 'expressao': {
         const rows = await callConcordance(config, {
@@ -737,7 +744,7 @@ export async function executeAdvancedSearch(
           term: query,
           matchMode: 'phrase',
           strongFilter: null,
-        });
+        }, signal);
         return readyResponse(
           payload,
           rows,
@@ -753,7 +760,7 @@ export async function executeAdvancedSearch(
           term: query,
           matchMode: filters.exactMatch ? 'exact_word' : 'phrase',
           strongFilter: null,
-        });
+        }, signal);
         return readyResponse(
           payload,
           rows,
@@ -763,6 +770,9 @@ export async function executeAdvancedSearch(
       }
     }
   } catch (error) {
+    // Cancelamento de quem chamou não é erro de consulta: sobe como
+    // AbortError para a tela simplesmente ignorar a resposta velha.
+    if (signal?.aborted) throw error;
     return {
       status: 'error',
       provider: 'supabase',
@@ -773,6 +783,85 @@ export async function executeAdvancedSearch(
       totalPages: 0,
     };
   }
+}
+
+
+/** Ocorrência da concordância da palavra (lupa do Leitor). */
+export interface ConcordanceOccurrence {
+  id: string;
+  bookId: string;
+  bookName: string;
+  chapter: number;
+  verse: number;
+  text: string;
+  /** Versículos com a palavra neste livro (contagem da própria RPC). */
+  bookCount: number | null;
+  originalWord: string | null;
+  strongCodes: string[];
+}
+
+export interface ConcordanceOccurrencesPage {
+  items: ConcordanceOccurrence[];
+  /** Total de versículos que contêm a palavra (não de ocorrências). */
+  totalCount: number;
+}
+
+/**
+ * Ocorrências de uma palavra/expressão (ARC) ou de um código Strong
+ * (interlinear, texto ARC) pela RPC dalet_concordance_search, em
+ * ordem bíblica, com total exato e contagem por livro. É a peça da
+ * lupa concordância do Leitor; a Pesquisa Avançada continua sendo a
+ * investigação com filtros sobre o mesmo serviço.
+ */
+export async function searchConcordanceOccurrences(options: {
+  term: string;
+  matchMode: 'exact_word' | 'phrase';
+  strongCode?: string | null;
+  limit: number;
+  offset: number;
+  signal?: AbortSignal;
+}): Promise<ConcordanceOccurrencesPage> {
+  const config = readSupabaseConfig();
+  if (!config) {
+    throw new Error('Base bíblica não configurada neste ambiente.');
+  }
+  const rows = await callConcordance(
+    config,
+    {
+      term: options.strongCode ? '' : options.term,
+      matchMode: options.strongCode ? 'phrase' : options.matchMode,
+      testament: null,
+      bookId: null,
+      chapter: null,
+      verse: null,
+      originalScript: null,
+      strongFilter: options.strongCode ?? null,
+      limit: Math.min(Math.max(1, options.limit), 100),
+      offset: Math.max(0, options.offset),
+    },
+    options.signal,
+  );
+  const totalCount =
+    rows.length > 0 && typeof rows[0].total_count === 'number'
+      ? rows[0].total_count
+      : rows.length;
+  return {
+    totalCount,
+    items: rows.map((row) => ({
+      id: String(row.id ?? `${row.book_id}-${row.chapter}-${row.verse}`),
+      bookId: row.book_id ?? '',
+      bookName: row.book_name ?? '',
+      chapter: row.chapter ?? 1,
+      verse: row.verse ?? 1,
+      text: row.verse_text ?? '',
+      bookCount:
+        typeof row.book_occurrence_count === 'number'
+          ? row.book_occurrence_count
+          : null,
+      originalWord: row.original_word ?? null,
+      strongCodes: Array.isArray(row.strong_codes) ? row.strong_codes : [],
+    })),
+  };
 }
 
 /**

@@ -119,6 +119,10 @@ import { publishStudyHandoff } from '../services/studyContextBridge';
 import type { DaletModuleId, DaletModuleProps } from '../types/navigation';
 import type { BuscaDestino } from '../busca/buscaTipos';
 import { parseDestinoLeitor } from '../busca/buscaDestino';
+import {
+  useCtrlKPalavraNaBiblia,
+  usePalavraNaBiblia,
+} from '../busca/usePalavraNaBiblia';
 
 // Busca universal sob demanda: só baixa ao abrir; quem só lê não paga.
 const BuscaUniversalSheet = lazy(() =>
@@ -127,9 +131,25 @@ const BuscaUniversalSheet = lazy(() =>
   })),
 );
 
+// Concordância da palavra (lupa do Leitor), também sob demanda.
+const PalavraNaBibliaHost = lazy(() =>
+  import('../busca/PalavraNaBibliaSheet').then((m) => ({
+    default: m.PalavraNaBibliaHost,
+  })),
+);
+
 /** Compartilhar versículo: texto + referência (antes só a referência). */
 /** Mapas vazios estáveis enquanto a faixa interlinear carrega. */
 const EMPTY_TOKENS_BY_VERSE = new Map();
+
+const avisoCarregando = (texto: string) => (
+  <p
+    role="status"
+    className="fixed bottom-24 left-1/2 z-50 -translate-x-1/2 rounded-full bg-[var(--dalet-surface)] px-4 py-2 text-sm text-[var(--dalet-ink)] shadow-lg"
+  >
+    {texto}
+  </p>
+);
 const EMPTY_MEANING_BY_CODE = new Map<string, string>();
 
 export function buildVerseShareText(reference: string, verseText: string): string {
@@ -181,7 +201,9 @@ export default function LeituraBiblicaModule({
     useState<ReaderStudyToolRequest | null>(null);
   // Menu da chave de boca (celular): todas as ferramentas de estudo.
   const [toolsMenuOpen, setToolsMenuOpen] = useState<boolean>(false);
-  const [chapterSearchOpen, setChapterSearchOpen] = useState<boolean>(false);
+  // Lupa do Leitor: concordância da palavra (Genildo, 14 dez 2026).
+  const palavra = usePalavraNaBiblia(selectedEditionId);
+  const abrirPalavraNaBiblia = palavra.abrir;
   // Busca universal no Leitor, sem perder a posição.
   const [buscaUniversalOpen, setBuscaUniversalOpen] = useState(false);
   const [buscaConsultaInicial, setBuscaConsultaInicial] = useState('');
@@ -189,7 +211,6 @@ export default function LeituraBiblicaModule({
     setBuscaConsultaInicial(consulta);
     setBuscaUniversalOpen(true);
   };
-  const [chapterSearchQuery, setChapterSearchQuery] = useState<string>('');
   const [panelTabRequest, setPanelTabRequest] = useState<{
     tab: 'contexto' | 'salvos' | 'historico';
     focusNote?: boolean;
@@ -491,33 +512,7 @@ export default function LeituraBiblicaModule({
       ? interlinearChapter.data
       : null;
 
-  // Busca do menu lateral web: com o menu recolhido, expande
-  // primeiro e foca o campo em seguida.
-  const focusWebSearch = () => {
-    if (displayPrefs.webSidebarCollapsed) {
-      updateDisplayPrefs({ webSidebarCollapsed: false });
-    }
-    window.setTimeout(() => {
-      const input = webSearchInputRef.current;
-      input?.focus();
-      input?.select();
-    }, 60);
-  };
-
-  // Ctrl+K foca a busca do menu lateral web, como no modelo.
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-        if (!window.matchMedia('(min-width: 1024px)').matches) return;
-        event.preventDefault();
-        focusWebSearch();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-    // updateDisplayPrefs é estável o bastante para este ouvinte.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [displayPrefs.webSidebarCollapsed]);
+  useCtrlKPalavraNaBiblia(abrirPalavraNaBiblia);
 
   const reportWriteResult = (result: { ok: boolean; error?: string }) => {
     if (!result.ok) {
@@ -762,7 +757,7 @@ export default function LeituraBiblicaModule({
       audioStatus !== 'playing' ||
       audioVerseNumber === null ||
       studyPanelOpen ||
-      chapterSearchOpen ||
+      palavra.open ||
       bookSelectorOpen ||
       wordStudy !== null
     ) {
@@ -774,7 +769,7 @@ export default function LeituraBiblicaModule({
     audioStatus,
     audioVerseNumber,
     studyPanelOpen,
-    chapterSearchOpen,
+    palavra.open,
     bookSelectorOpen,
     wordStudy,
   ]);
@@ -1483,7 +1478,7 @@ export default function LeituraBiblicaModule({
     setStudyPanelOpen(false);
     setVerseScopeOpen(false);
     setStudyToolRequest(null);
-    setChapterSearchOpen(false);
+    palavra.fechar();
     setWordStudy(null);
     setAnnotationMode(true);
   };
@@ -1804,7 +1799,7 @@ export default function LeituraBiblicaModule({
     setStudyPanelOpen(false);
     setVerseScopeOpen(false);
     setStudyToolRequest(null);
-    setChapterSearchOpen(false);
+    palavra.fechar();
     setWordStudy(null);
     setBookSelectorOpen(true);
   };
@@ -1820,7 +1815,7 @@ export default function LeituraBiblicaModule({
     setSettingsOpen(false);
     setBookSelectorOpen(false);
     setVerseScopeOpen(false);
-    setChapterSearchOpen(false);
+    palavra.fechar();
     setStudyPanelOpen(true);
     setPanelTabRequest({
       tab,
@@ -1828,15 +1823,6 @@ export default function LeituraBiblicaModule({
       nonce: Date.now(),
     });
   };
-
-  const chapterSearchMatches = useMemo(() => {
-    const q = chapterSearchQuery.trim().toLowerCase();
-    if (!q) return verses.slice(0, 12);
-    return verses.filter(
-      (v) =>
-        v.text.toLowerCase().includes(q) || String(v.number) === q,
-    );
-  }, [chapterSearchQuery, verses]);
 
   const favoriteList = useMemo(
     () =>
@@ -1879,8 +1865,8 @@ export default function LeituraBiblicaModule({
       setWebSearchQuery('');
       return;
     }
-    // Não é referência: busca universal sem sair da leitura.
-    abrirBuscaUniversal(query);
+    // Não é referência: é palavra — abre a concordância dela.
+    abrirPalavraNaBiblia(query);
     setWebSearchQuery('');
   };
 
@@ -2051,7 +2037,7 @@ export default function LeituraBiblicaModule({
         audioOpen={audioOpen}
         audioBarVisible={audioBarVisible}
         audioStatus={audioStatus}
-        chapterSearchOpen={chapterSearchOpen}
+        palavraNaBibliaOpen={palavra.open}
         commitLocationAndHistory={commitLocationAndHistory}
         copiedKey={copiedKey}
         currentBook={currentBook}
@@ -2074,7 +2060,7 @@ export default function LeituraBiblicaModule({
         onGoBack={onGoBack}
         onOpenToolsMenu={() => setToolsMenuOpen(true)}
         onCollapseHeader={toggleReaderHeaderCollapsed}
-        onFocusWebSearch={focusWebSearch}
+        onOpenPalavraNaBiblia={() => abrirPalavraNaBiblia()}
         toolsMenuHasExtra={livingVerseAvailable || verseScopeAvailable}
         interlinearOn={displayPrefs.interlinear}
         onToggleInterlinear={() =>
@@ -2085,7 +2071,6 @@ export default function LeituraBiblicaModule({
         selectedEditionId={selectedEditionId}
         selectedVerseNumber={selectedVerseNumber}
         setBookSelectorOpen={setBookSelectorOpen}
-        setChapterSearchOpen={setChapterSearchOpen}
         setFocusedVerseNumber={setFocusedVerseNumber}
         setSelectedEditionId={setSelectedEditionId}
         setSelectedVerseNumber={setSelectedVerseNumber}
@@ -2357,14 +2342,7 @@ export default function LeituraBiblicaModule({
 
       {buscaUniversalOpen && (
         <Suspense
-          fallback={
-            <p
-              role="status"
-              className="fixed bottom-24 left-1/2 z-50 -translate-x-1/2 rounded-full bg-[var(--dalet-surface)] px-4 py-2 text-sm text-[var(--dalet-ink)] shadow-lg"
-            >
-              Carregando busca…
-            </p>
-          }
+          fallback={avisoCarregando('Carregando busca…')}
         >
           <BuscaUniversalSheet
             isOpen={buscaUniversalOpen}
@@ -2376,6 +2354,38 @@ export default function LeituraBiblicaModule({
         </Suspense>
       )}
 
+      {palavra.montada && (
+        <Suspense
+          fallback={avisoCarregando('Carregando concordância…')}
+        >
+          <PalavraNaBibliaHost
+            estado={palavra}
+            currentBook={currentBook}
+            currentChapter={currentChapter}
+            verses={verses}
+            onIrParaOcorrencia={(destino, fecharFolha, termo) => {
+              const book = BIBLICAL_BOOKS.find((b) => b.id === destino.bookId);
+              if (!book) return;
+              handleSelectLocation(
+                book,
+                Math.min(destino.chapter, book.chapters),
+                destino.verse,
+                destino.traducao,
+              );
+              if (fecharFolha) palavra.guardarVoltar(termo);
+            }}
+            onAbrirFichaStrong={(code) => {
+              palavra.fechar();
+              onNavigateModule('dicionario-strong', `strong:${code}`);
+            }}
+            onOpenUniversalSearch={abrirBuscaUniversal}
+            onOpenPesquisaAvancada={(consulta) =>
+              handleOpenStudyTool('pesquisa-avancada', consulta)
+            }
+          />
+        </Suspense>
+      )}
+
       <ReaderSheets
         annotationNoteDiscardConfirm={annotationNoteDiscardConfirm}
         annotationNoteDraft={annotationNoteDraft}
@@ -2383,9 +2393,6 @@ export default function LeituraBiblicaModule({
         annotationNoteTarget={annotationNoteTarget}
         annotationsList={annotationsList}
         bookSelectorOpen={bookSelectorOpen}
-        chapterSearchMatches={chapterSearchMatches}
-        chapterSearchOpen={chapterSearchOpen}
-        chapterSearchQuery={chapterSearchQuery}
         closeAnnotationNote={closeAnnotationNote}
         copiedKey={copiedKey}
         currentBook={currentBook}
@@ -2399,7 +2406,6 @@ export default function LeituraBiblicaModule({
         handleClearHistory={handleClearHistory}
         handleCopyVerse={handleCopyVerse}
         handleOpenStudyTool={handleOpenStudyTool}
-        onOpenUniversalSearch={abrirBuscaUniversal}
         handleSaveNote={handleSaveNote}
         handleSelectLocation={handleSelectLocation}
         handleShare={handleShare}
@@ -2420,8 +2426,6 @@ export default function LeituraBiblicaModule({
         selectedVerseKey={selectedVerseKey}
         selectedVerseNumber={selectedVerseNumber}
         setBookSelectorOpen={setBookSelectorOpen}
-        setChapterSearchOpen={setChapterSearchOpen}
-        setChapterSearchQuery={setChapterSearchQuery}
         setFocusedVerseNumber={setFocusedVerseNumber}
         setSelectedTerm={setSelectedTerm}
         setSelectedVerseNumber={setSelectedVerseNumber}

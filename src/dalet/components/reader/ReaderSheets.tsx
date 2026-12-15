@@ -1,5 +1,5 @@
 /**
- * Painéis de baixo para cima do Leitor: estudo do versículo, pesquisa no capítulo, palavra clicada, "Até onde o texto vai", seletor de livros e editor da anotação escrita.
+ * Painéis de baixo para cima do Leitor: estudo do versículo, palavra clicada, "Até onde o texto vai", seletor de livros e editor da anotação escrita. A pesquisa da lupa mora em PalavraNaBibliaSheet (concordância + aba neste capítulo).
  *
  * Extraído de LeituraBiblicaModule.tsx em 12 dez 2026, sem mudar
  * comportamento: o módulo passou de ~145 KB e o envio ao GitHub pelo
@@ -24,7 +24,7 @@ import {
   WordStudySheet,
   type WordStudyContext,
 } from '../WordStudySheet';
-import { DaletBottomSheet, DaletButton, DaletIcon, DaletSearchInput } from '../../ui';
+import { DaletBottomSheet, DaletButton, DaletIcon } from '../../ui';
 import {
   BIBLICAL_BOOKS,
   type BiblicalBook,
@@ -103,9 +103,6 @@ export interface ReaderSheetsProps {
   annotationNoteTarget: AnnotationNoteTarget | null;
   annotationsList: VerseAnnotation[];
   bookSelectorOpen: boolean;
-  chapterSearchMatches: ReaderVerse[];
-  chapterSearchOpen: boolean;
-  chapterSearchQuery: string;
   closeAnnotationNote: () => void;
   copiedKey: string | null;
   currentBook: BiblicalBook;
@@ -119,8 +116,6 @@ export interface ReaderSheetsProps {
   handleClearHistory: () => void;
   handleCopyVerse: (verseToCopy?: number) => Promise<void>;
   handleOpenStudyTool: (targetModuleId: DaletModuleId, explicitTerm?: string) => void;
-  /** Busca universal a partir da pesquisa no capítulo (fase 1). */
-  onOpenUniversalSearch?: (query: string) => void;
   handleSaveNote: (text: string) => void;
   handleSelectLocation: (book: BiblicalBook, chapter: number, verse?: number, editionOverride?: BibleTranslationId) => void;
   handleShare: (verseToShare?: number) => Promise<void>;
@@ -141,8 +136,6 @@ export interface ReaderSheetsProps {
   selectedVerseKey: string | null;
   selectedVerseNumber: number | null;
   setBookSelectorOpen: Dispatch<SetStateAction<boolean>>;
-  setChapterSearchOpen: Dispatch<SetStateAction<boolean>>;
-  setChapterSearchQuery: Dispatch<SetStateAction<string>>;
   setFocusedVerseNumber: Dispatch<SetStateAction<number | null>>;
   setSelectedTerm: Dispatch<SetStateAction<string>>;
   setSelectedVerseNumber: Dispatch<SetStateAction<number | null>>;
@@ -164,9 +157,6 @@ export function ReaderSheets({
   annotationNoteTarget,
   annotationsList,
   bookSelectorOpen,
-  chapterSearchMatches,
-  chapterSearchOpen,
-  chapterSearchQuery,
   closeAnnotationNote,
   copiedKey,
   currentBook,
@@ -180,7 +170,6 @@ export function ReaderSheets({
   handleClearHistory,
   handleCopyVerse,
   handleOpenStudyTool,
-  onOpenUniversalSearch,
   handleSaveNote,
   handleSelectLocation,
   handleShare,
@@ -201,8 +190,6 @@ export function ReaderSheets({
   selectedVerseKey,
   selectedVerseNumber,
   setBookSelectorOpen,
-  setChapterSearchOpen,
-  setChapterSearchQuery,
   setFocusedVerseNumber,
   setSelectedTerm,
   setSelectedVerseNumber,
@@ -429,105 +416,6 @@ export function ReaderSheets({
           </div>,
           document.body,
         )}
-
-      {/* Bottom Sheet de pesquisa rápida no capítulo e acesso à Pesquisa Avançada */}
-      <DaletBottomSheet
-        isOpen={chapterSearchOpen}
-        onClose={() => setChapterSearchOpen(false)}
-        size="md"
-        subtitle={`${currentBook.name} ${currentChapter} · ${currentEdition.shortLabel}`}
-        title="Pesquisa Bíblica"
-        ariaLabel="Pesquisar versículos no capítulo ou em toda a Bíblia"
-        contentClassName="p-4 sm:p-5 space-y-4"
-        footer={
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs text-[var(--dalet-ink-muted)]">
-              Quer buscar em todo o Dalet, sem sair da leitura?
-            </span>
-            <span className="flex flex-wrap gap-2">
-              <DaletButton
-                variant="primary"
-                size="sm"
-                leadingIcon={<DaletIcon name="search" size={14} />}
-                onClick={() => {
-                  setChapterSearchOpen(false);
-                  onOpenUniversalSearch?.(chapterSearchQuery);
-                }}
-              >
-                Busca universal
-              </DaletButton>
-              <DaletButton
-                variant="secondary"
-                size="sm"
-                onClick={() => {
-                  setChapterSearchOpen(false);
-                  handleOpenStudyTool('pesquisa-avancada', chapterSearchQuery);
-                }}
-              >
-                Pesquisa Avançada
-              </DaletButton>
-            </span>
-          </div>
-        }
-      >
-        <DaletSearchInput
-          value={chapterSearchQuery}
-          onChange={setChapterSearchQuery}
-          placeholder={`Filtrar palavras ou número em ${currentBook.name} ${currentChapter}...`}
-        />
-
-        <div className="space-y-2">
-          <p className="text-xs text-[var(--dalet-ink-muted)]">
-            {chapterSearchQuery.trim()
-              ? `${chapterSearchMatches.length} versículo(s) correspondente(s) em ${currentBook.name} ${currentChapter}`
-              : `Versículos de ${currentBook.name} ${currentChapter} (toque para ir diretamente)`}
-          </p>
-
-          {chapterSearchMatches.length > 0 ? (
-            <div className="space-y-1.5">
-              {chapterSearchMatches.map((v) => (
-                <button
-                  key={v.number}
-                  type="button"
-                  onClick={() => {
-                    handleSelectLocation(currentBook, currentChapter, v.number);
-                    setChapterSearchOpen(false);
-                  }}
-                  className="w-full text-left rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/50 hover:bg-[var(--dalet-ivory)] hover:border-[var(--dalet-gold-500)] px-3.5 py-2.5 transition-colors cursor-pointer"
-                >
-                  <div className="flex items-center justify-between gap-2 mb-0.5">
-                    <span className="font-dalet-mono text-xs font-semibold text-[var(--dalet-gold-700)]">
-                      {currentBook.abbr} {currentChapter}:{v.number}
-                    </span>
-                    <span className="text-[11px] text-[var(--dalet-ink-subtle)]">
-                      Ir para versículo
-                    </span>
-                  </div>
-                  <p className="font-serif text-sm text-[var(--dalet-ink)] leading-relaxed line-clamp-2">
-                    {v.text}
-                  </p>
-                </button>
-              ))}
-            </div>
-          ) : (
-            <div className="rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] p-4 text-center space-y-2">
-              <p className="text-sm text-[var(--dalet-ink-muted)]">
-                Nenhuma ocorrência para "{chapterSearchQuery}" neste capítulo.
-              </p>
-              <DaletButton
-                variant="secondary"
-                size="sm"
-                onClick={() => {
-                  setChapterSearchOpen(false);
-                  handleOpenStudyTool('pesquisa-avancada', chapterSearchQuery);
-                }}
-              >
-                Buscar em toda a Bíblia
-              </DaletButton>
-            </div>
-          )}
-        </div>
-      </DaletBottomSheet>
 
       {/* Estudo da palavra clicada: página larga na web, sheet no celular */}
       {wordStudy &&
