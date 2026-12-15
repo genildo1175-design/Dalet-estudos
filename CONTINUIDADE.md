@@ -461,3 +461,13 @@ Pedido de Genildo (14 dez 2026 às 23:01 -03, com print): os nomes da barra infe
 **Arranjo:** seis áreas de toque iguais (`grid-cols-6`, barra `h-14`, toque mínimo de 48px de altura), ícone centrado em círculo de 40px, sem nome visível — nome continua no `aria-label`/`title` e `aria-current` na aba ativa. Estado ativo com círculo roxo preenchido e ícone branco (como a casinha era), para não depender só da cor do traço; inativos no tom neutro do tema (claro/linho/escuro/preto). Sem texto, o ajuste Aa de tamanho da letra não afeta a barra e não há rolagem horizontal. Só a barra inferior do celular/tablet (`lg:hidden`) muda; menu lateral da web intacto.
 
 **Arquivos:** `src/dalet/components/DaletBottomNav.tsx` (reescrita da apresentação, mesmos props/destinos), `src/dalet/ui/DaletIcons.tsx` (+2 ícones) e esta seção. Validação local registrada no relatório da preparação; sem prova visual/interativa/celular — teste de Genildo: reconhecer cada símbolo, espaçamento igual, aba ativa clara nos temas e toque confortável.
+
+## Remoção da Harpa Cristã (14 dez 2026 — publicação aprovada)
+
+Decisão de Genildo (14 dez 2026 às 23:18 -03): sem condições de colocar a Harpa Cristã por direitos autorais das letras/traduções (hinário da CPAD; cada hino tem autor, tradutor e compositor próprios, e tradução tem direito próprio), a funcionalidade sai da aplicação em vez de ficar como promessa "em preparação". Preparado localmente sobre a `main` em `7cb1f8c` e publicação aprovada por Genildo em 14 dez 2026 às 23:23 -03; `package-lock.json` fora e piloto da Biblioteca intocado.
+
+**Onde ela estava (inventário):** não havia módulo, registro, dado de hinos, destino de busca nem tela própria. Eram só duas promessas na superfície: (1) item "Harpa Cristã" com aviso "em preparação" no menu lateral web do Leitor (`ReaderWebSidebar.tsx`); (2) cartão "Harpa e louvor" na seção "Em preparação" da tela inicial (`InicioModule.tsx`). Menções restantes a "harpa/hino" no código são conteúdo bíblico legítimo (Jubal em genealogias, capa de Davi tocando harpa, Salmos como hinário de Israel, hino de Filipenses) e ficam.
+
+**O que saiu:** o item do menu lateral do Leitor; o cartão da tela inicial (seção "Em preparação" fica com Comunidade e Cursos, grade de 2 colunas); a arte `anjoMusico` que só esse cartão usava; e a menção no comentário do `InicioModule`. Música instrumental da leitura (Kevin MacLeod, CC BY) não é Harpa e continua intacta. Nenhum dado salvo no aparelho estava ligado à Harpa, então nada foi apagado do aparelho.
+
+**Validação:** registrada no relatório da preparação (lint, build, diff, dist). Sem prova visual/interativa/celular — teste de Genildo após publicar: tela inicial sem o cartão de Harpa e menu lateral web do Leitor sem o item.
