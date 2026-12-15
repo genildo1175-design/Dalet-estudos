@@ -1,19 +1,40 @@
 /**
- * Estado do Workspace dentro do Leitor (Lote 0): configuração na
- * sessão e interceptação da ferramenta pedida.
+ * Estado do Workspace dentro do Leitor (Lotes 0 e 1): configuração
+ * na sessão e interceptação da ferramenta pedida.
  *
  * Com o Modo Estudo ligado, ferramenta pedida pela fileira de
- * ferramentas ou pelos cartões do capítulo troca o painel
- * secundário em vez de abrir a janela de estudo — mesma ferramenta,
- * um lugar só, sem duplicar. Desligado, nada disto interfere: a
- * janela de estudo abre como sempre.
+ * ferramentas ou pelos cartões do capítulo aparece num painel do
+ * ambiente em vez de abrir a janela de estudo — mesma ferramenta, um
+ * lugar só, sem duplicar. Se a ferramenta já está num lugar visível,
+ * nada muda; se está num lugar fora do modelo atual, ela troca de
+ * lugar com o painel 2; em tela única, o ambiente abre a divisão
+ * dupla para mostrá-la. Desligado, nada disto interfere: a janela de
+ * estudo abre como sempre.
  */
 import { useEffect, useRef, useState } from 'react';
 import type { ReaderStudyToolRequest } from '../components/reader/readerShared';
 import {
   WORKSPACE_CONFIG_PADRAO,
   type WorkspaceConfig,
+  type WorkspaceLayoutId,
 } from './workspaceTipos';
+
+/**
+ * Lugares visíveis por modelo, espelho leve das árvores de
+ * `workspaceLayouts.ts` — fica aqui para o Leitor não carregar as
+ * árvores nem o seletor com o Modo Estudo desligado.
+ */
+const VISIBLE_SLOTS: Record<WorkspaceLayoutId, number[]> = {
+  'tela-unica': [0],
+  'dupla-vertical': [0, 1],
+  'dupla-horizontal': [0, 1],
+  'tres-principal-esquerda': [0, 1, 2],
+  'tres-principal-direita': [1, 2, 0],
+  quatro: [0, 1, 2, 3],
+  'avancado-quatro-esquerda': [1, 2, 3, 4, 0],
+  'avancado-quatro-direita': [0, 1, 2, 3, 4],
+  'avancado-central': [1, 2, 0, 3, 4],
+};
 
 export function useWorkspaceLeitor(input: {
   studyMode: boolean;
@@ -28,11 +49,21 @@ export function useWorkspaceLeitor(input: {
   const { studyMode, studyToolRequest, clearStudyToolRequest } = input;
   useEffect(() => {
     if (!studyMode || !studyToolRequest) return;
-    setConfig((prev) => ({
-      ...prev,
-      layout: prev.layout === 'tela-unica' ? 'dupla-vertical' : prev.layout,
-      secondaryModuleId: `ferramenta:${studyToolRequest.id}`,
-    }));
+    const moduleId = `ferramenta:${studyToolRequest.id}`;
+    setConfig((prev) => {
+      const layout =
+        prev.layout === 'tela-unica' ? 'dupla-vertical' : prev.layout;
+      const panelModuleIds = [...prev.panelModuleIds];
+      const atual = panelModuleIds.indexOf(moduleId);
+      const visiveis = VISIBLE_SLOTS[layout];
+      if (atual < 0) {
+        panelModuleIds[1] = moduleId;
+      } else if (!visiveis.includes(atual)) {
+        panelModuleIds[atual] = panelModuleIds[1];
+        panelModuleIds[1] = moduleId;
+      }
+      return { ...prev, layout, panelModuleIds };
+    });
     clearStudyToolRequest();
   }, [studyMode, studyToolRequest, clearStudyToolRequest]);
 

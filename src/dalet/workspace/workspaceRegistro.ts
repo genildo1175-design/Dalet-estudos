@@ -1,9 +1,9 @@
 /**
- * Registro de módulos disponíveis para painel no Workspace (Lote 0).
+ * Registro de módulos disponíveis para painel no Workspace (Lotes 0 e 1).
  *
  * Começa só pelo que a auditoria classificou como pronto: o próprio
  * Leitor como painel principal e as ferramentas do Leitor
- * (`ReaderStudyPanel`) como painel secundário, reaproveitando o
+ * (`ReaderStudyPanel`) como painéis de ferramenta, reaproveitando o
  * componente existente — nenhuma cópia, nenhuma função duplicada.
  * Os demais módulos (Strong, léxicos, concordância, Biblioteca,
  * Atlas etc.) entram no catálogo em lotes próprios, conforme forem
@@ -14,7 +14,7 @@ import type { ReaderStudyToolId } from '../components/reader/readerShared';
 export interface WorkspaceModuleEntry {
   id: string;
   label: string;
-  /** Papel no Lote 0: principal (leitura) ou secundário (ferramenta). */
+  /** Papel no Workspace: principal (leitura) ou secundário (ferramenta). */
   role: 'principal' | 'secundario';
 }
 
@@ -24,7 +24,7 @@ export const WORKSPACE_PRIMARY_MODULE: WorkspaceModuleEntry = {
   role: 'principal',
 };
 
-/** Ferramentas do Leitor disponíveis no painel secundário. */
+/** Ferramentas do Leitor disponíveis no painéis de ferramenta. */
 export const WORKSPACE_TOOL_MODULES: (WorkspaceModuleEntry & {
   toolId: ReaderStudyToolId;
   scope: 'verse' | 'chapter';
