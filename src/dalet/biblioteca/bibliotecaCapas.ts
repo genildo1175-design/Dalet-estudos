@@ -70,6 +70,7 @@ export const ARTE_POR_CHAVE: Record<string, string> = {
   "colecao:livros": "conheca-cada-livro",
   "colecao:personagens": "personagens",
   "colecao:povos": "povos-e-mundos",
+  "colecao:sermoes": "autor-charles-spurgeon",
   "livros:cartas-apocalipse": "livros-cartas-apocalipse",
   "livros:evangelhos-atos": "livros-evangelhos-atos",
   "livros:historicos": "livros-historicos",

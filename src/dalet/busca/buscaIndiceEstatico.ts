@@ -785,6 +785,7 @@ function itensBiblioteca(
   const personagemPorId = new Map(fontes.personagens.map((item) => [item.id, item]));
   const povoPorId = new Map(fontes.povos.map((item) => [item.id, item]));
   const livroPorId = new Map(fontes.livros.map((item) => [item.id, item]));
+  const sermaoPorId = new Map(fontes.sermoes.map((item) => [item.id, item]));
 
   return catalogo.map((item) => {
     let corpoFonte = '';
@@ -803,6 +804,21 @@ function itensBiblioteca(
           classico.theme,
           classico.kind === 'esboco' ? 'esboço de sermão' : 'estudo',
           classico.supportRefs.join(', '),
+        );
+      }
+    } else if (item.colecaoId === 'sermoes') {
+      const sermao = sermaoPorId.get(item.fonteId);
+      if (sermao) {
+        // Só metadados no índice: o texto do sermão baixa ao abrir.
+        corpoFonte = juntar(
+          sermao.resumoPt,
+          'Charles H. Spurgeon',
+          sermao.tituloOriginal,
+          `sermão nº ${sermao.numero}`,
+          sermao.tema,
+          sermao.referencia,
+          sermao.supportRefs.join(', '),
+          'sermões de Spurgeon',
         );
       }
     } else if (item.colecaoId === 'personagens') {

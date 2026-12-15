@@ -14,6 +14,7 @@ import {
   carregarFontesBiblioteca,
   LIVROS_COM_RESUMO_COMPLETO,
 } from './bibliotecaCatalogo';
+import { carregarTextoSermao } from './sermoesSpurgeon';
 import type {
   BibliotecaItem,
   BibliotecaLeitura,
@@ -92,6 +93,27 @@ async function leituraClassico(item: BibliotecaItem): Promise<BibliotecaLeitura 
     ],
     conclusao: fonte.conclusionPt,
     referencias: refs,
+  };
+}
+
+async function leituraSermao(item: BibliotecaItem): Promise<BibliotecaLeitura | null> {
+  const fontes = await carregarFontesBiblioteca();
+  const meta = fontes.sermoes.find((s) => s.id === item.fonteId);
+  if (!meta) return null;
+  const texto = await carregarTextoSermao(meta.id);
+  if (!texto) return null;
+  return {
+    abertura: texto.abertura,
+    partes: texto.partes.map((parte) => ({
+      titulo: parte.titulo,
+      paragrafos: parte.paragrafos,
+      citacao: parte.citacao,
+      referencias: parte.referencias
+        ? referenciasDe(parte.referencias)
+        : undefined,
+    })),
+    conclusao: `${texto.conclusao}\n\nFonte: C. H. Spurgeon, “${meta.tituloOriginal}”, sermão nº ${meta.numero}, pregado em ${meta.pregadoEm}. Original em domínio público consultado em ${meta.fonteUrl}. Leitura resumida e traduzida por nós; não é o sermão integral.`,
+    referencias: referenciasDe([meta.referencia, ...meta.supportRefs]),
   };
 }
 
@@ -347,6 +369,8 @@ export async function carregarLeituraBiblioteca(
   switch (item.colecaoId) {
     case 'classicos':
       return leituraClassico(item);
+    case 'sermoes':
+      return leituraSermao(item);
     case 'personagens':
       return leituraPersonagem(item);
     case 'povos':

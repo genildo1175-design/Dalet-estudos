@@ -9,6 +9,7 @@
 
 export type BibliotecaColecaoId =
   | 'classicos'
+  | 'sermoes'
   | 'personagens'
   | 'povos'
   | 'livros';
@@ -89,6 +90,13 @@ export const BIBLIOTECA_COLECOES: BibliotecaColecao[] = [
     descricao:
       'Esboços e estudos de pregadores clássicos, resumidos e traduzidos por nós do original em domínio público.',
     arteId: 'colecao:classicos',
+  },
+  {
+    id: 'sermoes',
+    titulo: 'Sermões de Spurgeon',
+    descricao:
+      'Sermões de C. H. Spurgeon em leitura resumida e traduzida por nós do original em domínio público, com as divisões do próprio pregador.',
+    arteId: 'colecao:sermoes',
   },
   {
     id: 'personagens',

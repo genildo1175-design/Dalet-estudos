@@ -11,6 +11,7 @@ import type { BiblicalCivilizationEntry } from '../civilizations/contracts';
 import type { ClassicContentItem } from '../data/classicSermonsStudies';
 import type { BibliotecaBookEntry } from '../data/bibliotecaBiblicaData';
 import type { BookIntroduction } from '../data/bookIntroductions';
+import type { SermaoSpurgeonMeta } from './sermoesSpurgeon';
 import {
   minutosDeLeitura,
   normalizarBusca,
@@ -23,6 +24,7 @@ export interface BibliotecaFontes {
   povos: BiblicalCivilizationEntry[];
   livros: BibliotecaBookEntry[];
   introducoes: Record<string, BookIntroduction>;
+  sermoes: SermaoSpurgeonMeta[];
 }
 
 let fontesCache: Promise<BibliotecaFontes> | null = null;
@@ -36,7 +38,8 @@ export function carregarFontesBiblioteca(): Promise<BibliotecaFontes> {
       import('../civilizations/civilizationsData'),
       import('../data/bibliotecaBiblicaData'),
       import('../data/bookIntroductions'),
-    ]).then(([classicos, personagens, povos, livros, introducoes]) => ({
+      import('./sermoesSpurgeon'),
+    ]).then(([classicos, personagens, povos, livros, introducoes, sermoes]) => ({
       classicos: [
         ...classicos.CLASSIC_SERMON_OUTLINES,
         ...classicos.CLASSIC_STUDIES,
@@ -45,6 +48,7 @@ export function carregarFontesBiblioteca(): Promise<BibliotecaFontes> {
       povos: povos.BIBLICAL_CIVILIZATIONS,
       livros: livros.BIBLIOTECA_BOOKS,
       introducoes: introducoes.BOOK_INTRODUCTIONS,
+      sermoes: sermoes.SERMOES_SPURGEON,
     }));
   }
   return fontesCache;
@@ -102,6 +106,25 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
       ),
       filtro: item.author,
       fonteId: item.id,
+    });
+  }
+
+  for (const sermao of fontes.sermoes) {
+    itens.push({
+      id: `sermoes:${sermao.id}`,
+      colecaoId: 'sermoes',
+      titulo: sermao.tituloPt,
+      etiqueta: 'Charles H. Spurgeon',
+      resumo: sermao.resumoPt,
+      selo: 'Tradução/resumo por IA · não revisado',
+      minutos: Math.max(1, Math.round(sermao.palavras / 180)),
+      arteId: 'autor:Charles H. Spurgeon',
+      variacao: variacaoDe(sermao.id),
+      busca: normalizarBusca(
+        `${sermao.tituloPt} ${sermao.tituloOriginal} Charles H. Spurgeon sermao sermoes de spurgeon ${sermao.tema} ${sermao.referencia} ${sermao.supportRefs.join(' ')}`,
+      ),
+      filtro: sermao.testamento,
+      fonteId: sermao.id,
     });
   }
 
