@@ -47,6 +47,7 @@ import {
 import type { StrongLexicalEntry } from '../../services/strongLexiconService';
 import type { SectionHeading } from '../../services/sectionHeadingsService';
 import { DaletBottomSheet } from '../../ui/DaletBottomSheet';
+import { TextoComReferencias } from '../TextoComReferencias';
 import type { ReaderStudyToolRequest } from './readerShared';
 import { ReaderBookSummary } from './ReaderBookSummary';
 import { ReaderExegeticalKey } from './ReaderExegeticalKey';
@@ -1108,7 +1109,7 @@ function Commentaries(props: PanelProps) {
                     className="flex min-h-[52px] w-full items-center justify-between gap-3 px-4 py-3 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--dalet-gold-600)]"
                   >
                     <span className="min-w-0">
-                      <span className="block font-semibold text-[var(--dalet-olive-950)]">
+                      <span className="block font-semibold text-[var(--dalet-gold-700)]">
                         {author.name}
                       </span>
                       <span className="block text-xs text-[var(--dalet-ink-subtle)]">
@@ -1142,7 +1143,16 @@ function Commentaries(props: PanelProps) {
                               : ''}
                           </button>
                           <p className="mt-1 whitespace-pre-line text-[var(--dalet-ink-muted)]">
-                            {section.textPt}
+                            <TextoComReferencias
+                              text={section.textPt}
+                              onOpenReference={(ref) =>
+                                props.onJumpToReference(
+                                  ref.bookId,
+                                  ref.chapter,
+                                  ref.verseStart,
+                                )
+                              }
+                            />
                           </p>
                         </div>
                       ))}
