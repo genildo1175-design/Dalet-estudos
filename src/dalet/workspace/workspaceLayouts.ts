@@ -311,3 +311,19 @@ export const WORKSPACE_LAYOUT_MODELS: {
     ],
   },
 ];
+
+/** Lugares de painel visíveis num modelo, na ordem da árvore. */
+export function workspaceVisibleSlots(
+  layout: WorkspaceLayoutId,
+): number[] {
+  const slots: number[] = [];
+  const walk = (node: WorkspaceNode) => {
+    if (node.kind === 'painel') {
+      slots.push(node.slot);
+      return;
+    }
+    node.filhos.forEach((filho) => walk(filho.no));
+  };
+  walk(WORKSPACE_LAYOUT_TREES[layout]);
+  return slots;
+}

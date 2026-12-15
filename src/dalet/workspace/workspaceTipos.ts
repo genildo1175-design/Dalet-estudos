@@ -13,6 +13,8 @@
 
 /** Contexto bíblico que um painel recebe do Workspace. */
 export interface PanelContext {
+  /** Identificador do lugar de painel que recebe o contexto. */
+  panelId?: string;
   bookId: string;
   chapter: number;
   /** Versículo em foco/selecionado; null quando é só o capítulo. */
@@ -22,6 +24,10 @@ export interface PanelContext {
   /** Código Strong em estudo (ex.: "H7225"), quando houver. */
   strongCode?: string;
   translationId: string;
+  /** Referência legível do contexto (ex.: "Gênesis 1:1"). */
+  referenceLabel?: string;
+  /** Origem da solicitação (ex.: "leitor", "painel-2"). */
+  origin?: string;
   /**
    * Contador que muda a cada troca de contexto. Painéis sincronizados
    * comparam a revisão para saber que o contexto principal mudou sem
@@ -37,6 +43,19 @@ export interface PanelContext {
  * seletiva completa, lote futuro.
  */
 export type PanelSyncMode = 'sincronizado' | 'independente' | 'grupo';
+
+/**
+ * Semente de abertura de uma ferramenta de catálogo num painel
+ * (Lote 2): o que outra ferramenta pediu para abrir — termo, código
+ * Strong ou referência. O `nonce` muda a cada pedido para reaplicar
+ * mesmo se a ferramenta já estiver aberta naquele lugar.
+ */
+export interface WorkspacePanelSeed {
+  term?: string;
+  strongCode?: string;
+  referenceLabel?: string;
+  nonce: number;
+}
 
 /**
  * Modelos de organização do Lote 1. São configurações iniciais de uma
