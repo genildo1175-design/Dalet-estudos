@@ -72,7 +72,7 @@ async function renderStoryPng(
       resolve();
     };
     img.onerror = () => resolve();
-    img.src = entry.art.src;
+    img.src = entry.art.storySrc;
   });
 
   // Véu escuro para legibilidade.
@@ -243,7 +243,13 @@ export default function DailyWordStory({ entry, reference, verseText, onClose, o
         >
           <img
             src={entry.art.src}
+            srcSet={entry.art.srcSet}
+            sizes="(max-width: 640px) 100vw, 420px"
             alt={entry.art.credit}
+            loading="lazy"
+            decoding="async"
+            width={420}
+            height={747}
             referrerPolicy="no-referrer"
             className="absolute inset-0 w-full h-full object-cover"
             onError={(e) => { e.currentTarget.style.display = 'none'; }}

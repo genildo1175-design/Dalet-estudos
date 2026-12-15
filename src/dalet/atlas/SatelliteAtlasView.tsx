@@ -1464,6 +1464,9 @@ export function SatelliteAtlasView({
                           src={cityProfile.image.src}
                           alt={cityProfile.image.caption}
                           loading="lazy"
+                          decoding="async"
+                          width={500}
+                          height={313}
                           className="aspect-[16/10] w-full rounded-2xl object-cover"
                         />
                         <figcaption
