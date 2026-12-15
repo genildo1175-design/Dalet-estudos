@@ -835,6 +835,7 @@ function itensBiblioteca(
           nota.referencia,
           nota.supportRefs.join(', '),
           'notas de Mackintosh comentário Gênesis',
+          nota.textoCompleto ? 'texto completo' : 'resumo',
         );
       }
     } else if (item.colecaoId === 'personagens') {

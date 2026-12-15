@@ -134,7 +134,11 @@ async function leituraMackintosh(item: BibliotecaItem): Promise<BibliotecaLeitur
         ? referenciasDe(parte.referencias)
         : undefined,
     })),
-    conclusao: `${texto.conclusao}\n\nFonte: C. H. Mackintosh (1820–1896), “Notes on the Book of Genesis”, ${meta.divisaoOriginal} (primeira edição americana, Filadélfia, 1863). Original em domínio público, texto via Project Gutenberg nº 37915: ${meta.fonteUrl}. Leitura resumida e traduzida por nós a partir do original inglês; não é o capítulo integral e nenhuma tradução portuguesa moderna foi consultada. Mackintosh escreve a partir da perspectiva dos Irmãos (dispensacionalista).`,
+    conclusao: `${texto.conclusao}\n\nFonte: C. H. Mackintosh (1820–1896), “Notes on the Book of Genesis”, ${meta.divisaoOriginal} (primeira edição americana, Filadélfia, 1863). Original em domínio público, texto via Project Gutenberg nº 37915: ${meta.fonteUrl}. ${
+      meta.textoCompleto
+        ? 'Texto completo do capítulo, traduzido por IA a partir do original inglês e ainda não revisado; nenhuma tradução portuguesa moderna foi consultada. Polêmicas datadas do original de 1863 foram mantidas com fidelidade, sem ampliar.'
+        : 'Leitura resumida e traduzida por nós a partir do original inglês; ainda não é o capítulo integral (o texto completo vem lote a lote) e nenhuma tradução portuguesa moderna foi consultada.'
+    } Mackintosh escreve a partir da perspectiva dos Irmãos (dispensacionalista).`,
     referencias: referenciasDe([meta.referencia, ...meta.supportRefs]),
   };
 }

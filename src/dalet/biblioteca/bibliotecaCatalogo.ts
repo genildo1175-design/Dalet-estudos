@@ -137,9 +137,13 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
       id: `mackintosh:${nota.id}`,
       colecaoId: 'mackintosh',
       titulo: nota.tituloPt,
-      etiqueta: 'C. H. Mackintosh',
+      etiqueta: nota.textoCompleto
+        ? 'C. H. Mackintosh · texto completo'
+        : 'C. H. Mackintosh · resumo',
       resumo: nota.resumoPt,
-      selo: 'Tradução/resumo por IA · não revisado · perspectiva dos Irmãos (dispensacionalista)',
+      selo: nota.textoCompleto
+        ? 'Tradução por IA · não revisada · perspectiva dos Irmãos (dispensacionalista)'
+        : 'Tradução/resumo por IA · não revisado · perspectiva dos Irmãos (dispensacionalista)',
       minutos: Math.max(1, Math.round(nota.palavras / 180)),
       arteId: 'autor:C. H. Mackintosh',
       variacao: variacaoDe(nota.id),

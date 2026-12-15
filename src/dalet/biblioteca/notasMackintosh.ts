@@ -6,10 +6,14 @@
  * Original em domínio público: C. H. Mackintosh (1820–1896),
  * "Notes on the Book of Genesis", primeira edição americana
  * (Filadélfia, 1863), texto via Project Gutenberg nº 37915.
- * Leitura nossa, resumida e traduzida do original inglês, com selo
- * de não revisado. Nenhuma tradução portuguesa moderna consultada.
+ * Decisão de Genildo (15 dez 2026): texto COMPLETO, lote a lote,
+ * substituindo os resumos. Gênesis 1–3 já são o capítulo integral
+ * traduzido por IA, não revisado (textoCompleto: true); Gênesis
+ * 4–11 seguem em tradução/resumo rotulado até os próximos lotes.
+ * Nenhuma tradução portuguesa moderna consultada. Plano: completar
+ * Gênesis 4–50 e depois o restante do Pentateuco, lote a lote.
  *
- * Cobertura deste lote: Gênesis 1–11, nas divisões do próprio
+ * Cobertura atual: Gênesis 1–11, nas divisões do próprio
  * Mackintosh (capítulos 4–5 e 6–9 agrupados por ele). O restante
  * do livro (Gênesis 12–50) fica para lotes seguintes — nada aqui
  * finge o livro inteiro.
@@ -30,6 +34,8 @@ export interface NotaMackintoshMeta {
   resumoPt: string;
   /** Palavras reais da leitura (abertura + partes + conclusão). */
   palavras: number;
+  /** true = capítulo integral traduzido; false = ainda resumo. */
+  textoCompleto: boolean;
   supportRefs: string[];
   fonteUrl: string;
 }
@@ -55,8 +61,9 @@ export const NOTAS_MACKINTOSH: NotaMackintoshMeta[] = [
     referencia: 'Gênesis 1',
     tema: 'Criação, luz e trevas',
     resumoPt:
-      'Mackintosh abre as Notas sem preâmbulo: Deus se revela criando, o Espírito paira sobre as águas, “Haja luz” separa filhos do dia e filhos da noite, e a criação caminha para o descanso de Deus.',
-    palavras: 936,
+      'Texto completo do capítulo 1. Mackintosh abre as Notas sem preâmbulo: Deus se revela criando, o Espírito paira sobre as águas, “Haja luz” separa filhos do dia e filhos da noite, e a criação caminha para o descanso de Deus.',
+    palavras: 4600,
+    textoCompleto: true,
     supportRefs: ['Gênesis 1:1', 'Gênesis 1:3', 'João 1:1', 'Hebreus 11:3'],
     fonteUrl: FONTE_URL,
   },
@@ -67,8 +74,9 @@ export const NOTAS_MACKINTOSH: NotaMackintoshMeta[] = [
     referencia: 'Gênesis 2',
     tema: 'Descanso, jardim e a mulher',
     resumoPt:
-      'Mackintosh concentra-se no sétimo dia: o descanso de Deus interrompido pelo pecado, o primeiro dia da ressurreição, o descanso que ainda resta e o rio que sai do Éden.',
-    palavras: 849,
+      'Texto completo do capítulo 2. Mackintosh concentra-se no sétimo dia: o descanso de Deus interrompido pelo pecado, o primeiro dia da ressurreição, o descanso que ainda resta e o rio que sai do Éden.',
+    palavras: 4155,
+    textoCompleto: true,
     supportRefs: ['Gênesis 2:7', 'Gênesis 2:17', 'Gênesis 2:24', 'Efésios 5:32'],
     fonteUrl: FONTE_URL,
   },
@@ -79,8 +87,9 @@ export const NOTAS_MACKINTOSH: NotaMackintoshMeta[] = [
     referencia: 'Gênesis 3',
     tema: 'Tentação, queda e a semente da mulher',
     resumoPt:
-      'A serpente, a desobediência e a vergonha; Deus procura o homem, promete a semente da mulher que esmaga a cabeça da serpente e veste Adão e Eva antes de expulsá-los do jardim.',
-    palavras: 932,
+      'Texto completo do capítulo 3. A serpente, a desobediência e a vergonha; Deus procura o homem, promete a semente da mulher que esmaga a cabeça da serpente e veste Adão e Eva antes de expulsá-los do jardim.',
+    palavras: 6793,
+    textoCompleto: true,
     supportRefs: ['Gênesis 3:15', 'Gênesis 3:21', 'Romanos 5:12', 'Hebreus 2:14'],
     fonteUrl: FONTE_URL,
   },
@@ -93,6 +102,7 @@ export const NOTAS_MACKINTOSH: NotaMackintoshMeta[] = [
     resumoPt:
       'Dois irmãos e dois modos de se aproximar de Deus: a religião sem sangue de Caim, a fé de Abel escondida atrás da oferta, e Enoque andando com Deus no meio do “e morreu” de Gênesis 5.',
     palavras: 995,
+    textoCompleto: false,
     supportRefs: ['Gênesis 4:4', 'Gênesis 4:26', 'Gênesis 5:24', 'Hebreus 11:4'],
     fonteUrl: FONTE_URL,
   },
@@ -105,6 +115,7 @@ export const NOTAS_MACKINTOSH: NotaMackintoshMeta[] = [
     resumoPt:
       'A corrupção da terra, Noé achando graça, a arca como lugar de segurança no juízo, o dilúvio, o altar depois das águas e a aliança do arco-íris — e a queda de Noé logo depois.',
     palavras: 941,
+    textoCompleto: false,
     supportRefs: ['Gênesis 6:8', 'Gênesis 7:16', 'Gênesis 8:20', 'Gênesis 9:13'],
     fonteUrl: FONTE_URL,
   },
@@ -117,6 +128,7 @@ export const NOTAS_MACKINTOSH: NotaMackintoshMeta[] = [
     resumoPt:
       'Capítulo curto, quase todo sobre Ninrode e Babilônia: a cidade no Antigo Testamento e o sistema no Apocalipse, com Israel e Babilônia em balanças opostas.',
     palavras: 454,
+    textoCompleto: false,
     supportRefs: ['Gênesis 10:1', 'Gênesis 10:32', 'Atos 17:26'],
     fonteUrl: FONTE_URL,
   },
@@ -129,6 +141,7 @@ export const NOTAS_MACKINTOSH: NotaMackintoshMeta[] = [
     resumoPt:
       'A torre de Babel como primeira associação humana contra Deus, a confusão das línguas e o contraste com Pentecostes: juízo, graça e glória.',
     palavras: 677,
+    textoCompleto: false,
     supportRefs: ['Gênesis 11:4', 'Gênesis 11:9', 'Gênesis 11:31', 'Atos 7:2'],
     fonteUrl: FONTE_URL,
   },
