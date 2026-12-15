@@ -1,3 +1,4 @@
+import { dataPortal, dataResultHttpStatus } from '../core/dataPortal';
 import { HebrewLexiconCache } from './cache';
 import type {
   HebrewLexiconEntry,
@@ -5,19 +6,6 @@ import type {
   HebrewLexiconQuery,
   HebrewLexiconSearchResponse,
 } from './contracts';
-
-interface SupabaseEnvConfig {
-  url: string;
-  anonKey: string;
-}
-
-function readSupabaseConfig(): SupabaseEnvConfig | null {
-  const env = (import.meta as { env?: Record<string, string | undefined> }).env;
-  const url = env?.VITE_SUPABASE_URL?.trim();
-  const anonKey = env?.VITE_SUPABASE_ANON_KEY?.trim();
-  if (!url || !anonKey) return null;
-  return { url: url.replace(/\/+$/, ''), anonKey };
-}
 
 function stripHebrewNiqqud(value: string): string {
   return value.replace(/[\u0591-\u05C7]/g, '');
@@ -1088,7 +1076,7 @@ export function createHebrewLexiconProvider(): HebrewLexiconProvider {
     providerName: 'Léxico Hebraico Dalet (Supabase RPC / Acervo Aberto)',
 
     isSupabaseConfigured() {
-      return readSupabaseConfig() !== null;
+      return dataPortal.isConfigured();
     },
 
     async searchEntries(
@@ -1097,52 +1085,40 @@ export function createHebrewLexiconProvider(): HebrewLexiconProvider {
       const cached = cache.getSearch(query);
       if (cached) return cached;
 
-      const config = readSupabaseConfig();
-
-      if (config) {
+      if (dataPortal.isConfigured()) {
         const offset = (Math.max(1, query.page) - 1) * query.pageSize;
         try {
-          const res = await fetch(
-            `${config.url}/rest/v1/rpc/dalet_hebrew_lexicon_search`,
-            {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                apikey: config.anonKey,
-                Authorization: `Bearer ${config.anonKey}`,
-              },
-              body: JSON.stringify({
-                p_term: query.term.trim(),
-                p_mode: query.mode,
-                // 'Não classificado' não é filtro válido na RPC
-                // (pos_category é NULL nesses verbetes): trata como 'ALL'.
-                p_pos:
-                  query.partOfSpeech === 'ALL' ||
-                  query.partOfSpeech === 'Não classificado'
-                    ? null
-                    : query.partOfSpeech,
-                p_limit: query.pageSize,
-                p_offset: offset,
-              }),
-            },
-          );
+          const resultado = await dataPortal.rpc<{
+            items?: HebrewLexiconEntry[];
+            total_count?: number;
+          }>('dalet_hebrew_lexicon_search', {
+            p_term: query.term.trim(),
+            p_mode: query.mode,
+            p_pos:
+              query.partOfSpeech === 'ALL' ||
+              query.partOfSpeech === 'Não classificado'
+                ? null
+                : query.partOfSpeech,
+            p_limit: query.pageSize,
+            p_offset: offset,
+          });
 
-          if (!res.ok) {
+          if (resultado.status === 'error' && resultado.error.kind !== 'http') {
+            throw resultado.error;
+          }
+          if (resultado.status !== 'ok') {
             // RPC falhou: fallback para o acervo demonstrativo (o erro
             // não é escondido — o aviso explica que a base não respondeu).
             const fallback = searchDemonstrativeEntries(
               query,
-              `A base Strong não respondeu (HTTP ${res.status}); exibindo acervo demonstrativo como fallback.`,
+              `A base Strong não respondeu (HTTP ${dataResultHttpStatus(resultado)}); exibindo acervo demonstrativo como fallback.`,
               true,
             );
             cache.setSearch(query, fallback);
             return fallback;
           }
 
-          const payload = (await res.json()) as {
-            items?: HebrewLexiconEntry[];
-            total_count?: number;
-          };
+          const payload = resultado.data;
           const items = (Array.isArray(payload?.items) ? payload.items : []).map(
             normalizeRpcEntry,
           );
@@ -1195,7 +1171,7 @@ export function createHebrewLexiconProvider(): HebrewLexiconProvider {
       // O cache é pré-carregado com as amostras demonstrativas: quando a
       // base real está configurada, uma entrada demonstrativa em cache
       // NÃO vale — a RPC precisa ser consultada primeiro.
-      const supabaseConfigured = readSupabaseConfig() !== null;
+      const supabaseConfigured = dataPortal.isConfigured();
       if (cached && (!supabaseConfigured || !cached.lexicalSource.isDemonstrativeSpecimen)) {
         return cached;
       }
@@ -1204,32 +1180,20 @@ export function createHebrewLexiconProvider(): HebrewLexiconProvider {
 
       // Fonte primária: base Strong real via RPC (busca por código).
       if (supabaseConfigured) {
-        const config = readSupabaseConfig();
-        if (config) {
+        if (dataPortal.isConfigured()) {
           try {
-            const res = await fetch(
-              `${config.url}/rest/v1/rpc/dalet_hebrew_lexicon_search`,
-              {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  apikey: config.anonKey,
-                  Authorization: `Bearer ${config.anonKey}`,
-                },
-                body: JSON.stringify({
-                  p_term: normalized,
-                  p_mode: 'strong',
-                  p_pos: null,
-                  p_limit: 1,
-                  p_offset: 0,
-                }),
-              },
-            );
-            if (res.ok) {
-              const payload = (await res.json()) as {
-                items?: HebrewLexiconEntry[];
-                total_count?: number;
-              };
+            const resultado = await dataPortal.rpc<{
+              items?: HebrewLexiconEntry[];
+              total_count?: number;
+            }>('dalet_hebrew_lexicon_search', {
+              p_term: normalized,
+              p_mode: 'strong',
+              p_pos: null,
+              p_limit: 1,
+              p_offset: 0,
+            });
+            if (resultado.status === 'ok') {
+              const payload = resultado.data;
               const found = (payload.items ?? []).find(
                 (item) => item.id.toUpperCase() === normalized,
               );
