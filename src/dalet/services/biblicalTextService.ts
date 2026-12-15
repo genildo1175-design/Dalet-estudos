@@ -1,7 +1,8 @@
+import type { BibleTranslationId } from '../core/biblicalContext';
 import { BIBLICAL_BOOKS, type BiblicalBook } from '../data/biblicalBooks';
 import { getSupabaseClient } from './supabaseClient';
 
-export type BibleTranslationId = 'ARC' | 'CVC';
+export type { BibleTranslationId } from '../core/biblicalContext';
 
 export interface BibleTranslationInfo {
   id: BibleTranslationId;
