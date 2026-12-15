@@ -66,6 +66,15 @@
  * a lacuna do lote 4 foi completada — Gill em Jo 5:43–47
  * conferido na fonte e incluído, sem sobreposição com a seção
  * 41–42. Total: 355 seções, 8 autores.
+ *
+ * Mackintosh (15 dez 2026): C. H. Mackintosh entrou como 9º autor,
+ * a pedido de Genildo, ligado ao texto bíblico como os outros.
+ * As 48 seções (Gênesis 1–11) são derivadas dos mesmos arquivos da
+ * prateleira "Notas de Mackintosh" da Biblioteca — fonte única,
+ * sem duplicar texto (classicCommentaryMackintosh.ts). Gênesis 1–3
+ * em texto completo traduzido por IA; 4–11 ainda em
+ * tradução/resumo rotulado no selo do autor. Total: 403 seções,
+ * 9 autores.
  */
 
 // ATENÇÃO (13 dez 2026): a extensão .ts nestes imports é obrigatória.
@@ -83,6 +92,7 @@ import { PHASE4D_SECTIONS } from './classicCommentaryPhase4d.ts';
 import { PHASE4E_SECTIONS } from './classicCommentaryPhase4e.ts';
 import { PHASE4F_SECTIONS } from './classicCommentaryPhase4f.ts';
 import { PHASE4G_SECTIONS } from './classicCommentaryPhase4g.ts';
+import { MACKINTOSH_SECTIONS } from './classicCommentaryMackintosh.ts';
 
 export interface ClassicCommentaryAuthor {
   id: string;
@@ -92,6 +102,12 @@ export interface ClassicCommentaryAuthor {
   /** Cobertura da obra original. */
   coverage: string;
   credit: string;
+  /**
+   * Selo próprio do autor, quando difere do genérico
+   * (CLASSIC_COMMENTARY_SEAL) — ex.: Mackintosh, com texto completo
+   * em parte dos capítulos e perspectiva declarada.
+   */
+  seal?: string;
 }
 
 export interface ClassicCommentarySection {
@@ -462,6 +478,17 @@ export const CLASSIC_COMMENTARY_AUTHORS: ClassicCommentaryAuthor[] = [
     credit:
       'Charles H. Spurgeon (1834–1892) · O Tesouro de Davi · original em inglês em domínio público',
   },
+  {
+    id: 'c-h-mackintosh',
+    name: 'C. H. Mackintosh',
+    years: '1820–1896',
+    work: 'Notas sobre o Pentateuco',
+    coverage:
+      'Pentateuco inteiro, capítulo a capítulo (no Dalet por ora: Gênesis 1–11, completando lote a lote)',
+    credit:
+      'C. H. Mackintosh (1820–1896) · Notas sobre o Livro de Gênesis (1863) · original em inglês em domínio público (Project Gutenberg nº 37915)',
+    seal: 'Gênesis 1–3 em tradução completa por IA e Gênesis 4–11 em tradução/resumo por IA · não revisado · perspectiva dos Irmãos (dispensacionalista)',
+  },
 ];
 
 const SECTIONS: ClassicCommentarySection[] = [
@@ -477,6 +504,7 @@ const SECTIONS: ClassicCommentarySection[] = [
   ...PHASE4E_SECTIONS,
   ...PHASE4F_SECTIONS,
   ...PHASE4G_SECTIONS,
+  ...MACKINTOSH_SECTIONS,
 ];
 
 /**
