@@ -4,14 +4,10 @@ import type {
   TempleComparisonRow,
 } from './contracts';
 
-const IMG_TABERNACLE_PLATE =
-  '/src/assets/images/tabernacle_didactic_cutaway_1796668226908.jpg';
-const IMG_SOLOMON_PLATE =
-  '/src/assets/images/solomon_temple_didactic_1796668223422.jpg';
-const IMG_HEROD_PLATE =
-  '/src/assets/images/herod_temple_didactic_1796668224365.jpg';
-const IMG_VESSELS_PLATE =
-  '/src/assets/images/sacred_vessels_didactic_1796668224299.jpg';
+import IMG_TABERNACLE_PLATE from '../../assets/images/tabernacle_didactic_cutaway_1796668226908.jpg';
+import IMG_SOLOMON_PLATE from '../../assets/images/solomon_temple_didactic_1796668223422.jpg';
+import IMG_HEROD_PLATE from '../../assets/images/herod_temple_didactic_1796668224365.jpg';
+import IMG_VESSELS_PLATE from '../../assets/images/sacred_vessels_didactic_1796668224299.jpg';
 
 /**
  * Catálogo completo dos 13 elementos solicitados para Tabernáculo e Templos,

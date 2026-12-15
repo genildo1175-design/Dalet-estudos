@@ -6,6 +6,8 @@
  * Commons, com crédito; URLs conferidas carregando em 12 dez 2026.
  * A escolha do dia é determinística (dia do ano), igual para todos.
  */
+import { wikimediaSrcSet, wikimediaThumb } from './wikimediaThumb';
+
 export interface DailyWordEntry {
   theme: string;
   phrase: string;
@@ -14,27 +16,33 @@ export interface DailyWordEntry {
   bookId: string;
   chapter: number;
   verse: number;
-  art: { src: string; credit: string };
+  art: { src: string; srcSet: string; storySrc: string; credit: string };
   gradient: string;
 }
 
-const WIKI = (file: string, width = 1080) =>
-  `https://commons.wikimedia.org/wiki/Special:FilePath/${file}?width=${width}`;
+// Cartão da home usa 500px (srcSet até 960); o story compartilhado
+// 1080×1920 pede a de 1280px só ao gerar a imagem.
+const arte = (file: string, credit: string) => ({
+  src: wikimediaThumb(file, 500),
+  srcSet: wikimediaSrcSet(file, [330, 500, 960]),
+  storySrc: wikimediaThumb(file, 1280),
+  credit,
+});
 
 const ART = {
-  criacao: { src: WIKI('Creation_of_Adam.jpg'), credit: 'Michelangelo, A Criação de Adão · domínio público' },
-  prodigo: { src: WIKI('Rembrandt_-_The_Return_of_the_Prodigal_Son_-_WGA19133.jpg'), credit: 'Rembrandt, O Filho Pródigo · domínio público' },
-  sinai: { src: WIKI('038.The_Giving_of_the_Law_on_Mount_Sinai.jpg'), credit: 'Gustave Doré, A Lei no Sinai (1866) · domínio público' },
-  mateus: { src: WIKI('The_Calling_of_Saint_Matthew-Caravaggo_(1599-1600).jpg'), credit: 'Caravaggio, A Vocação de Mateus · domínio público' },
-  tempestade: { src: WIKI('Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg'), credit: 'Rembrandt, Cristo na Tempestade · domínio público' },
-  davi: { src: WIKI('David_with_the_Head_of_Goliath-Caravaggio_(1610).jpg'), credit: 'Caravaggio, Davi e Golias · domínio público' },
-  sermao: { src: WIKI('Bloch-SermonOnTheMount.jpg'), credit: 'Carl Bloch, O Sermão do Monte · domínio público' },
-  onda: { src: WIKI('The_Great_Wave_off_Kanagawa.jpg'), credit: 'Hokusai, A Grande Onda de Kanagawa · domínio público' },
-  caminante: { src: WIKI('Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg'), credit: 'Caspar David Friedrich, O Caminhante · domínio público' },
-  montanhas: { src: WIKI('Albert_Bierstadt_-_Among_the_Sierra_Nevada,_California_-_Google_Art_Project.jpg'), credit: 'Albert Bierstadt, Sierra Nevada · domínio público' },
-  amanhecer: { src: WIKI('Monet_-_Impression,_Sunrise.jpg'), credit: 'Claude Monet, Impressão, Nascer do Sol · domínio público' },
-  ira: { src: WIKI('John_Martin_-_The_Great_Day_of_His_Wrath_-_Google_Art_Project.jpg'), credit: 'John Martin, O Grande Dia da Ira · domínio público' },
-  navio: { src: WIKI('The_Fighting_Temeraire,_JMW_Turner,_National_Gallery.jpg'), credit: 'J. M. W. Turner, O Fighting Temeraire · domínio público' },
+  criacao: arte('Creation_of_Adam.jpg', 'Michelangelo, A Criação de Adão · domínio público'),
+  prodigo: arte('Rembrandt_-_The_Return_of_the_Prodigal_Son_-_WGA19133.jpg', 'Rembrandt, O Filho Pródigo · domínio público'),
+  sinai: arte('038.The_Giving_of_the_Law_on_Mount_Sinai.jpg', 'Gustave Doré, A Lei no Sinai (1866) · domínio público'),
+  mateus: arte('The_Calling_of_Saint_Matthew-Caravaggo_(1599-1600).jpg', 'Caravaggio, A Vocação de Mateus · domínio público'),
+  tempestade: arte('Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg', 'Rembrandt, Cristo na Tempestade · domínio público'),
+  davi: arte('David_with_the_Head_of_Goliath-Caravaggio_(1610).jpg', 'Caravaggio, Davi e Golias · domínio público'),
+  sermao: arte('Bloch-SermonOnTheMount.jpg', 'Carl Bloch, O Sermão do Monte · domínio público'),
+  onda: arte('The_Great_Wave_off_Kanagawa.jpg', 'Hokusai, A Grande Onda de Kanagawa · domínio público'),
+  caminante: arte('Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg', 'Caspar David Friedrich, O Caminhante · domínio público'),
+  montanhas: arte('Albert_Bierstadt_-_Among_the_Sierra_Nevada,_California_-_Google_Art_Project.jpg', 'Albert Bierstadt, Sierra Nevada · domínio público'),
+  amanhecer: arte('Monet_-_Impression,_Sunrise.jpg', 'Claude Monet, Impressão, Nascer do Sol · domínio público'),
+  ira: arte('John_Martin_-_The_Great_Day_of_His_Wrath_-_Google_Art_Project.jpg', 'John Martin, O Grande Dia da Ira · domínio público'),
+  navio: arte('The_Fighting_Temeraire,_JMW_Turner,_National_Gallery.jpg', 'J. M. W. Turner, O Fighting Temeraire · domínio público'),
 };
 
 export const DAILY_WORDS: DailyWordEntry[] = [

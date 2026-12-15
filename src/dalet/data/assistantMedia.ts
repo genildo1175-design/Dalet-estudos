@@ -20,6 +20,8 @@
  *   tela usam a mesma lista.
  */
 
+import { wikimediaThumb } from './wikimediaThumb';
+
 export interface AssistantMediaAtlasFocus {
   mapId: string;
   lat: number;
@@ -49,8 +51,7 @@ interface AssistantMediaTopic {
   items: AssistantMediaItem[];
 }
 
-const WIKI = (file: string, width = 900) =>
-  `https://commons.wikimedia.org/wiki/Special:FilePath/${file}?width=${width}`;
+const WIKI = (file: string, width = 960) => wikimediaThumb(file, width);
 
 const EXODUS_MAP: AssistantMediaItem = {
   id: 'mapa-exodo',

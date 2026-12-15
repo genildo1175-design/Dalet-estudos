@@ -10,6 +10,8 @@
  * paradas continuam em journeyMaps.ts (OpenBible/Pleiades).
  */
 
+import { wikimediaThumb } from '../data/wikimediaThumb';
+
 export type AtlasEraId =
   | 'origens'
   | 'exodo'
@@ -162,8 +164,9 @@ export interface CityProfile {
   image?: CityImage;
 }
 
-const WIKI = (file: string, width = 960) =>
-  `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=${width}`;
+// Cartão da cidade tem ~500px de largura: miniatura direta de 500px,
+// sem os redirecionamentos do Special:FilePath (lote 3 de velocidade).
+const WIKI = (file: string) => wikimediaThumb(file, 500);
 
 const img = (file: string, caption: string, credit: string): CityImage => ({
   src: WIKI(file),
