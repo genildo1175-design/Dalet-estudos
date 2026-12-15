@@ -48,7 +48,19 @@ import {
 import { DaletWorkspace } from './DaletWorkspace';
 import { WorkspaceCatalogPanel } from './WorkspaceCatalogPanel';
 import { WorkspaceSyncControl } from './WorkspaceSyncControl';
-import { workspaceVisibleSlots } from './workspaceLayouts';
+import { DaletIcon } from '../ui/DaletIcons';
+import {
+  bringFloatingToFront,
+  closePanel,
+  dockTreeSlots,
+  effectiveDockTree,
+  floatPanel,
+  floatingOf,
+  isClosed,
+  reopenPanel,
+  setFloatingMinimized,
+  workspaceActiveSlots,
+} from './workspaceFloating';
 import {
   WORKSPACE_ALL_MODULES,
   WORKSPACE_MODULE_CATEGORIES,
@@ -129,9 +141,11 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
   >({});
   const [retryToken, setRetryToken] = useState(0);
 
+  // Lote 4: visível é encaixado ou flutuante não minimizado;
+  // minimizado/fechado não busca capítulo nem recebe evento novo.
   const visibleSlots = useMemo(
-    () => workspaceVisibleSlots(config.layout),
-    [config.layout],
+    () => workspaceActiveSlots(config),
+    [config],
   );
 
   const effective = useMemo(
@@ -225,30 +239,40 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
       seedNonceRef.current += 1;
       const nonce = seedNonceRef.current;
       const panelModuleIds = [...config.panelModuleIds];
-      let layout = config.layout;
-      if (layout === 'tela-unica') layout = 'dupla-vertical';
-      const visiveis = workspaceVisibleSlots(layout);
+      let next = config;
       let target = panelModuleIds.indexOf(moduleId);
-      if (target < 0 || !visiveis.includes(target)) {
-        target =
-          visiveis.find(
-            (slot) =>
-              slot !== fromSlot &&
-              panelModuleIds[slot] !== WORKSPACE_PRIMARY_MODULE.id,
-          ) ??
-          visiveis.find((slot) => slot !== fromSlot) ??
-          fromSlot;
-        const atual = panelModuleIds.indexOf(moduleId);
-        if (atual >= 0 && atual !== target) {
-          panelModuleIds[atual] = panelModuleIds[target];
+      if (target >= 0 && floatingOf(config, target)) {
+        // Já está em janela flutuante: restaura e traz para frente.
+        next = bringFloatingToFront(
+          setFloatingMinimized(config, target, false),
+          target,
+        );
+      } else if (target >= 0 && isClosed(config, target)) {
+        next = reopenPanel(config, target);
+      } else {
+        const docked = dockTreeSlots(effectiveDockTree(config));
+        if (target < 0 || !docked.includes(target)) {
+          target =
+            docked.find(
+              (slot) =>
+                slot !== fromSlot &&
+                panelModuleIds[slot] !== WORKSPACE_PRIMARY_MODULE.id,
+            ) ??
+            docked.find((slot) => slot !== fromSlot) ??
+            fromSlot;
+          const atual = panelModuleIds.indexOf(moduleId);
+          if (atual >= 0 && atual !== target) {
+            panelModuleIds[atual] = panelModuleIds[target];
+          }
+          panelModuleIds[target] = moduleId;
+          next = { ...config, panelModuleIds };
         }
-        panelModuleIds[target] = moduleId;
       }
       setSeeds((prev) => ({
         ...prev,
         [target]: { ...seed, nonce },
       }));
-      onConfigChange({ ...config, layout, panelModuleIds });
+      onConfigChange(next);
     },
     [config, onConfigChange],
   );
@@ -344,6 +368,28 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
               return true;
             }}
           />
+        )}
+        {!floatingOf(config, slot) && (
+          <>
+            <button
+              type="button"
+              aria-label={`Flutuar painel ${slot + 1} como janela`}
+              title="Flutuar como janela"
+              onClick={() => onConfigChange(floatPanel(config, slot))}
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[var(--dalet-ink-muted)] cursor-pointer hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+            >
+              <DaletIcon name="window-popup" className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              aria-label={`Fechar painel ${slot + 1} (volta pela bandeja de painéis fechados)`}
+              title="Fechar painel"
+              onClick={() => onConfigChange(closePanel(config, slot))}
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[var(--dalet-ink-muted)] cursor-pointer hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+            >
+              <DaletIcon name="close" className="h-4 w-4" />
+            </button>
+          </>
         )}
       </div>
     );
@@ -511,6 +557,11 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
       onConfigChange={onConfigChange}
       context={context}
       panels={panels}
+      panelTitles={Array.from({ length: WORKSPACE_PANEL_SLOTS }, (_, slot) =>
+        workspaceModuleEntry(
+          config.panelModuleIds[slot] ?? WORKSPACE_PRIMARY_MODULE.id,
+        ).label,
+      )}
     />
   );
 }

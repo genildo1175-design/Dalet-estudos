@@ -135,7 +135,13 @@ export function WorkspaceLayoutMenu({
                   aria-label={variante.label}
                   title={variante.label}
                   onClick={() => {
-                    onConfigChange({ ...config, layout: variante.id });
+                    // Novo modelo volta à árvore dele; janelas
+                    // flutuantes, fechados e sincronização ficam.
+                    onConfigChange({
+                      ...config,
+                      layout: variante.id,
+                      dockTree: null,
+                    });
                     // Escolheu, recolhe: a área de trabalho volta
                     // a ser só dos painéis.
                     setOpen(false);
