@@ -14,24 +14,13 @@
  * grupo reaparece — inclusive invertido (principal à esquerda ou à
  * direita), porque a proporção é chaveada pelo filho, não pela ordem.
  */
-import type { WorkspaceLayoutId } from './workspaceTipos';
+import type {
+  WorkspaceDockNode,
+  WorkspaceLayoutId,
+} from './workspaceTipos';
 
-export type WorkspaceNode =
-  | { kind: 'painel'; slot: number }
-  | {
-      kind: 'divisao';
-      id: string;
-      /** horizontal = lado a lado; vertical = empilhado. */
-      orientacao: 'horizontal' | 'vertical';
-      filhos: {
-        id: string;
-        no: WorkspaceNode;
-        /** Proporção inicial em porcentagem do grupo. */
-        padrao: number;
-        /** Limite mínimo em porcentagem do grupo. */
-        minimo: number;
-      }[];
-    };
+/** Árvore de um modelo; mesmo formato da árvore de docking. */
+export type WorkspaceNode = WorkspaceDockNode;
 
 const painel = (slot: number): WorkspaceNode => ({ kind: 'painel', slot });
 

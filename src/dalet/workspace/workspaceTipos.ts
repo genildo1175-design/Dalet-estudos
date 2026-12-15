@@ -101,6 +101,45 @@ export type WorkspaceLayoutId =
   | 'avancado-quatro-direita'
   | 'avancado-central';
 
+/**
+ * Nó da árvore encaixada (docking, Lote 4). Os cinco modelos são
+ * árvores iniciais sobre os lugares 0–4; flutuar remove o nó e
+ * reencaixar divide um nó existente, sem duplicar lugar.
+ */
+export type WorkspaceDockNode =
+  | { kind: 'painel'; slot: number }
+  | {
+      kind: 'divisao';
+      id: string;
+      orientacao: 'horizontal' | 'vertical';
+      filhos: {
+        id: string;
+        no: WorkspaceDockNode;
+        padrao: number;
+        minimo: number;
+      }[];
+    };
+
+export type WorkspaceDockRegion =
+  | 'esquerda'
+  | 'direita'
+  | 'superior'
+  | 'inferior'
+  | 'substituir';
+
+/** Janela flutuante de um lugar de painel, só na sessão (Lote 4). */
+export interface WorkspaceFloatingWindow {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  z: number;
+  minimized: boolean;
+  maximized: boolean;
+  /** Posição/tamanho antes de maximizar, para restaurar exato. */
+  restore?: { x: number; y: number; width: number; height: number };
+}
+
 /** Um painel instanciado no Workspace. */
 export interface WorkspacePanelInstance {
   id: string;
@@ -147,6 +186,21 @@ export interface WorkspaceConfig {
   panelSync: WorkspacePanelSync[];
   /** Grupos de sincronização criados na sessão. */
   syncGroups: WorkspaceSyncGroup[];
+  /**
+   * Árvore encaixada alterada por flutuar/reencaixar/fechar
+   * (Lote 4). Null/ausente = árvore do modelo atual, filtrada
+   * pelos lugares flutuantes e fechados. Trocar de modelo volta
+   * a null, preservando janelas flutuantes e sincronização.
+   */
+  dockTree?: WorkspaceDockNode | null;
+  /** Janelas flutuantes por lugar de painel, só na sessão. */
+  floatingWindows?: Partial<Record<number, WorkspaceFloatingWindow>>;
+  /**
+   * Lugares removidos da composição pelo comando fechar.
+   * Fechar não apaga módulo, contexto nem sincronização do lugar:
+   * ele volta pela bandeja "Painéis fechados" ou pelo catálogo.
+   */
+  closedSlots?: number[];
 }
 
 export const WORKSPACE_CONFIG_PADRAO: WorkspaceConfig = {
@@ -164,4 +218,7 @@ export const WORKSPACE_CONFIG_PADRAO: WorkspaceConfig = {
     mode: 'sincronizado' as PanelSyncMode,
   })),
   syncGroups: [],
+  dockTree: null,
+  floatingWindows: {},
+  closedSlots: [],
 };
