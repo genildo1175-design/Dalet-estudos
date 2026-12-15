@@ -1,0 +1,43 @@
+# CI do Dalet Estudos (Lote 1 do isolamento do core, 15 dez 2026).
+# Só verificação: cerca de fronteiras, tipos e build. Sem segredos, sem deploy.
+# Deploy continua manual na Vercel, com aprovação de Genildo.
+#
+# Decisão documentada sobre dependências: o package-lock.json não é publicado
+# (regra do fluxo de publicação) e o bun.lock do repositório está desatualizado
+# (não contém react-resizable-panels). Por isso o CI usa `npm install` a partir
+# das faixas do package.json, sem lock. Risco conhecido: uma versão nova dentro
+# da faixa pode quebrar o CI sem mudança de código — nesse caso o CI avisa antes
+# do deploy manual, que é o comportamento desejado. Publicar o lock no futuro
+# troca isto por `npm ci` (decisão separada de Genildo).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Instalar dependências (sem lock publicado, ver nota acima)
+        run: npm install --no-audit --no-fund
+      - name: Cerca de fronteiras do core
+        run: npm run fronteiras
+      - name: Tipos (tsc --noEmit)
+        run: npm run lint
+      - name: Build de produção
+        run: npm run build
