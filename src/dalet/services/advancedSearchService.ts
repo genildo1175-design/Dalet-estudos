@@ -1,4 +1,5 @@
-import type { BiblicalTestament } from '../data/biblicalBooks';
+import type { BiblicalTestament } from '../core/biblicalBooks';
+import { dataPortal } from '../core/dataPortal';
 import { parseBibleReference, splitBookPrefix } from './bibleReference';
 
 // O reconhecimento de referência mora no módulo leve bibleReference
@@ -192,22 +193,7 @@ export const DEFAULT_SEARCH_FILTERS: AdvancedSearchFilters = {
  * Enquanto não houver dados conectados, nenhuma consulta real é simulada.
  */
 export function isSupabaseSearchConfigured(): boolean {
-  const env = (import.meta as { env?: Record<string, string | undefined> }).env;
-  return Boolean(env?.VITE_SUPABASE_URL && env?.VITE_SUPABASE_ANON_KEY);
-}
-
-interface SupabaseEnvConfig {
-  url: string;
-  anonKey: string;
-}
-
-/** Mesma leitura de configuração dos demais providers do app. */
-function readSupabaseConfig(): SupabaseEnvConfig | null {
-  const env = (import.meta as { env?: Record<string, string | undefined> }).env;
-  const url = env?.VITE_SUPABASE_URL?.trim();
-  const anonKey = env?.VITE_SUPABASE_ANON_KEY?.trim();
-  if (!url || !anonKey) return null;
-  return { url: url.replace(/\/+$/, ''), anonKey };
+  return dataPortal.isConfigured();
 }
 
 /** Linha de public.verses / dalet_books devolvida por dalet_concordance_search. */
@@ -264,19 +250,12 @@ interface ConcordanceParams {
 }
 
 async function callConcordance(
-  config: SupabaseEnvConfig,
   params: ConcordanceParams,
   signal?: AbortSignal,
 ): Promise<ConcordanceRow[]> {
-  const res = await fetch(`${config.url}/rest/v1/rpc/dalet_concordance_search`, {
-    method: 'POST',
-    signal,
-    headers: {
-      'Content-Type': 'application/json',
-      apikey: config.anonKey,
-      Authorization: `Bearer ${config.anonKey}`,
-    },
-    body: JSON.stringify({
+  const { data } = await dataPortal.rpcOrThrow<ConcordanceRow[]>(
+    'dalet_concordance_search',
+    {
       p_term: params.term || null,
       p_match_mode: params.matchMode,
       p_testament: params.testament,
@@ -288,12 +267,10 @@ async function callConcordance(
       p_sort_by: 'book_order',
       p_limit: params.limit,
       p_offset: params.offset,
-    }),
-  });
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status}`);
-  }
-  return (await res.json()) as ConcordanceRow[];
+    },
+    { signal },
+  );
+  return data;
 }
 
 function mapConcordanceRow(
@@ -364,7 +341,6 @@ function emptyReadyResponse(
  * versículo vem da tabela verses (ARC) numa única consulta em lote.
  */
 async function searchByRoot(
-  config: SupabaseEnvConfig,
   payload: AdvancedSearchQueryPayload,
   language: 'hebraico' | 'grego',
   signal?: AbortSignal,
@@ -373,29 +349,20 @@ async function searchByRoot(
   const limit = Math.min(Math.max(1, payload.pageSize), 100);
   const offset = (Math.max(1, payload.page) - 1) * limit;
 
-  const res = await fetch(`${config.url}/rest/v1/rpc/dalet_morphology_search`, {
-    method: 'POST',
-    signal,
-    headers: {
-      'Content-Type': 'application/json',
-      apikey: config.anonKey,
-      Authorization: `Bearer ${config.anonKey}`,
-    },
-    body: JSON.stringify({
+  const { data } = await dataPortal.rpcOrThrow<{
+    items?: MorphologyItem[];
+    total_count?: number;
+  }>(
+    'dalet_morphology_search',
+    {
       p_term: query,
       p_language: language,
       p_pos: null,
       p_limit: limit,
       p_offset: offset,
-    }),
-  });
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status}`);
-  }
-  const data = (await res.json()) as {
-    items?: MorphologyItem[];
-    total_count?: number;
-  };
+    },
+    { signal },
+  );
   const morphItems = Array.isArray(data.items) ? data.items : [];
   const totalCount =
     typeof data.total_count === 'number' ? data.total_count : morphItems.length;
@@ -426,24 +393,11 @@ async function searchByRoot(
       version: 'eq.ARC',
       or: `(${orValue})`,
     });
-    const verseRes = await fetch(
-      `${config.url}/rest/v1/verses?${params.toString()}`,
-      {
-        signal,
-        headers: {
-          apikey: config.anonKey,
-          Authorization: `Bearer ${config.anonKey}`,
-        },
-      },
-    );
-    if (verseRes.ok) {
-      const verses = (await verseRes.json()) as {
-        book: string;
-        chapter: number;
-        verse: number;
-        text: string;
-      }[];
-      for (const v of verses) {
+    const resultadoVersos = await dataPortal.table<
+      { book: string; chapter: number; verse: number; text: string }[]
+    >('verses', params, { signal });
+    if (resultadoVersos.status === 'ok') {
+      for (const v of resultadoVersos.data) {
         verseTexts.set(`${v.book}|${v.chapter}|${v.verse}`, v.text);
       }
     }
@@ -491,8 +445,7 @@ export async function executeAdvancedSearch(
   payload: AdvancedSearchQueryPayload,
   signal?: AbortSignal,
 ): Promise<AdvancedSearchResponse> {
-  const config = readSupabaseConfig();
-  if (!config) {
+  if (!dataPortal.isConfigured()) {
     return {
       status: 'not_connected',
       provider: 'supabase',
@@ -604,7 +557,7 @@ export async function executeAdvancedSearch(
             `Código Strong inválido: "${query}". Use o formato H0001–H8674 ou G0001–G5624 (ex.: H1254, G3056).`,
           );
         }
-        const rows = await callConcordance(config, {
+        const rows = await callConcordance({
           ...baseParams,
           term: '',
           matchMode: 'phrase',
@@ -628,7 +581,7 @@ export async function executeAdvancedSearch(
             `Não entendi a referência "${query}". Use o formato "Livro capítulo:versículo" (ex.: Romanos 8:1, Gn 1:1).`,
           );
         }
-        const rows = await callConcordance(config, {
+        const rows = await callConcordance({
           ...baseParams,
           term: '',
           matchMode: 'reference',
@@ -650,7 +603,7 @@ export async function executeAdvancedSearch(
       case 'livro': {
         const split = splitBookPrefix(query);
         if (split && split.rest === '') {
-          const rows = await callConcordance(config, {
+          const rows = await callConcordance({
             ...baseParams,
             term: '',
             matchMode: 'reference',
@@ -667,7 +620,7 @@ export async function executeAdvancedSearch(
         // "Livro + termo": busca o termo dentro daquele livro.
         const bookId = split?.bookId ?? filterBookId;
         const term = split ? split.rest : query;
-        const rows = await callConcordance(config, {
+        const rows = await callConcordance({
           ...baseParams,
           term,
           matchMode: filters.exactMatch ? 'exact_word' : 'phrase',
@@ -685,7 +638,7 @@ export async function executeAdvancedSearch(
       case 'capitulo': {
         const ref = parseBibleReference(query);
         if (ref && ref.chapter !== null && ref.rest === '') {
-          const rows = await callConcordance(config, {
+          const rows = await callConcordance({
             ...baseParams,
             term: '',
             matchMode: 'reference',
@@ -702,7 +655,7 @@ export async function executeAdvancedSearch(
           );
         }
         if (ref && ref.chapter !== null && ref.rest !== '') {
-          const rows = await callConcordance(config, {
+          const rows = await callConcordance({
             ...baseParams,
             term: ref.rest,
             matchMode: filters.exactMatch ? 'exact_word' : 'phrase',
@@ -718,7 +671,7 @@ export async function executeAdvancedSearch(
           );
         }
         // Sem referência reconhecida: busca o termo no capítulo do filtro.
-        const rows = await callConcordance(config, {
+        const rows = await callConcordance({
           ...baseParams,
           term: query,
           matchMode: filters.exactMatch ? 'exact_word' : 'phrase',
@@ -733,13 +686,13 @@ export async function executeAdvancedSearch(
       }
 
       case 'raiz-hebraica':
-        return searchByRoot(config, payload, 'hebraico', signal);
+        return searchByRoot(payload, 'hebraico', signal);
 
       case 'raiz-grega':
-        return searchByRoot(config, payload, 'grego', signal);
+        return searchByRoot(payload, 'grego', signal);
 
       case 'expressao': {
-        const rows = await callConcordance(config, {
+        const rows = await callConcordance({
           ...baseParams,
           term: query,
           matchMode: 'phrase',
@@ -755,7 +708,7 @@ export async function executeAdvancedSearch(
 
       case 'palavra':
       default: {
-        const rows = await callConcordance(config, {
+        const rows = await callConcordance({
           ...baseParams,
           term: query,
           matchMode: filters.exactMatch ? 'exact_word' : 'phrase',
@@ -821,12 +774,10 @@ export async function searchConcordanceOccurrences(options: {
   offset: number;
   signal?: AbortSignal;
 }): Promise<ConcordanceOccurrencesPage> {
-  const config = readSupabaseConfig();
-  if (!config) {
+  if (!dataPortal.isConfigured()) {
     throw new Error('Base bíblica não configurada neste ambiente.');
   }
   const rows = await callConcordance(
-    config,
     {
       term: options.strongCode ? '' : options.term,
       matchMode: options.strongCode ? 'phrase' : options.matchMode,

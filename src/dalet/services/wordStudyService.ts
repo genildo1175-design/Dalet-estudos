@@ -3,6 +3,7 @@ import {
   executeAdvancedSearch,
   type AdvancedSearchResultItem,
 } from './advancedSearchService';
+import { dataPortal } from '../core/dataPortal';
 import { createInterlinearProvider } from '../interlinear/interlinearProvider';
 import {
   fetchStrongEntryFromSupabase,
@@ -26,19 +27,6 @@ export interface VerseStrongOccurrence {
   count: number;
   /** Primeiras referências (até 3), para ir direto ao versículo. */
   samples: AdvancedSearchResultItem[];
-}
-
-interface SupabaseEnvConfig {
-  url: string;
-  anonKey: string;
-}
-
-function readSupabaseConfig(): SupabaseEnvConfig | null {
-  const env = (import.meta as { env?: Record<string, string | undefined> }).env;
-  const url = env?.VITE_SUPABASE_URL?.trim();
-  const anonKey = env?.VITE_SUPABASE_ANON_KEY?.trim();
-  if (!url || !anonKey) return null;
-  return { url: url.replace(/\/+$/, ''), anonKey };
 }
 
 function wordPayload(query: string, tool: 'palavra' | 'numero-strong', page: number, pageSize: number) {
@@ -78,9 +66,8 @@ export async function searchStrongOccurrences(
 export async function fetchStrongOccurrenceCounts(
   codes: string[],
 ): Promise<Record<string, number>> {
-  const config = readSupabaseConfig();
   const out: Record<string, number> = {};
-  if (!config || codes.length === 0) return out;
+  if (!dataPortal.isConfigured() || codes.length === 0) return out;
   const unique = [...new Set(codes.map((c) => c.toUpperCase()))];
   try {
     // A coluna é strong_number (a RPC do léxico a expõe como `code`,
@@ -89,20 +76,11 @@ export async function fetchStrongOccurrenceCounts(
       select: 'strong_number,occurrences_count',
       strong_number: `in.(${unique.join(',')})`,
     });
-    const res = await fetch(
-      `${config.url}/rest/v1/strong_entries?${params.toString()}`,
-      {
-        headers: {
-          apikey: config.anonKey,
-          Authorization: `Bearer ${config.anonKey}`,
-        },
-      },
-    );
-    if (!res.ok) return out;
-    const rows = (await res.json()) as {
-      strong_number: string;
-      occurrences_count: number | null;
-    }[];
+    const resultado = await dataPortal.table<
+      { strong_number: string; occurrences_count: number | null }[]
+    >('strong_entries', params);
+    if (resultado.status !== 'ok') return out;
+    const rows = resultado.data;
     for (const row of rows) {
       out[String(row.strong_number).toUpperCase()] = row.occurrences_count ?? 0;
     }
@@ -233,8 +211,7 @@ export async function fetchChapterLinkedWordKeys(
   verses: { number: number; text: string }[],
 ): Promise<Set<string>> {
   const linked = new Set<string>();
-  const config = readSupabaseConfig();
-  if (!config || verses.length === 0) return linked;
+  if (!dataPortal.isConfigured() || verses.length === 0) return linked;
   try {
     const params = new URLSearchParams({
       select: 'verse,token_order,strong_number,lexical_meaning,part_of_speech',
@@ -244,22 +221,16 @@ export async function fetchChapterLinkedWordKeys(
       // Salmo 119 é o capítulo mais longo (~2,5 mil tokens).
       limit: '5000',
     });
-    const res = await fetch(
-      `${config.url}/rest/v1/interlinear_words?${params.toString()}`,
+    const resultado = await dataPortal.table<
       {
-        headers: {
-          apikey: config.anonKey,
-          Authorization: `Bearer ${config.anonKey}`,
-        },
-      },
-    );
-    if (!res.ok) return linked;
-    const rows = (await res.json()) as {
-      verse: number;
-      strong_number: string | null;
-      lexical_meaning: string | null;
-      part_of_speech: string | null;
-    }[];
+        verse: number;
+        strong_number: string | null;
+        lexical_meaning: string | null;
+        part_of_speech: string | null;
+      }[]
+    >('interlinear_words', params);
+    if (resultado.status !== 'ok') return linked;
+    const rows = resultado.data;
     const tokensByVerse = new Map<number, OrderedInterlinearToken[]>();
     for (const row of rows) {
       const code = (row.strong_number ?? '').trim().toUpperCase();
@@ -319,9 +290,8 @@ export async function fetchStrongOccurrenceHighlights(
 ): Promise<Record<string, number[]>> {
   const out: Record<string, number[]> = {};
   for (const target of targets) out[target.id] = [];
-  const config = readSupabaseConfig();
   const code = strongCode.trim().toUpperCase();
-  if (!config || targets.length === 0 || !code) return out;
+  if (!dataPortal.isConfigured() || targets.length === 0 || !code) return out;
   await Promise.all(
     targets.map(async (target) => {
       try {
@@ -333,21 +303,15 @@ export async function fetchStrongOccurrenceHighlights(
           order: 'token_order.asc',
           limit: '200',
         });
-        const res = await fetch(
-          `${config.url}/rest/v1/interlinear_words?${params.toString()}`,
+        const resultado = await dataPortal.table<
           {
-            headers: {
-              apikey: config.anonKey,
-              Authorization: `Bearer ${config.anonKey}`,
-            },
-          },
-        );
-        if (!res.ok) return;
-        const rows = (await res.json()) as {
-          strong_number: string | null;
-          lexical_meaning: string | null;
-          part_of_speech: string | null;
-        }[];
+            strong_number: string | null;
+            lexical_meaning: string | null;
+            part_of_speech: string | null;
+          }[]
+        >('interlinear_words', params);
+        if (resultado.status !== 'ok') return;
+        const rows = resultado.data;
         const tokens: OrderedInterlinearToken[] = [];
         for (const row of rows) {
           const tokenCode = (row.strong_number ?? '').trim().toUpperCase();

@@ -1,3 +1,4 @@
+import { dataPortal, dataResultHttpStatus } from '../core/dataPortal';
 import { ConcordanceQueryCache } from './cache';
 import type {
   ConcordanceDataProvider,
@@ -5,19 +6,6 @@ import type {
   ConcordanceQuery,
   ConcordanceQueryResponse,
 } from './contracts';
-
-interface SupabaseEnvConfig {
-  url: string;
-  anonKey: string;
-}
-
-function readSupabaseConfig(): SupabaseEnvConfig | null {
-  const env = (import.meta as { env?: Record<string, string | undefined> }).env;
-  const url = env?.VITE_SUPABASE_URL?.trim();
-  const anonKey = env?.VITE_SUPABASE_ANON_KEY?.trim();
-  if (!url || !anonKey) return null;
-  return { url: url.replace(/\/+$/, ''), anonKey };
-}
 
 interface RawSupabaseConcordanceRow {
   id?: string | number;
@@ -51,7 +39,7 @@ export function createSupabaseConcordanceProvider(): ConcordanceDataProvider {
     providerName: 'Supabase Concordance RPC',
 
     isConfigured() {
-      return readSupabaseConfig() !== null;
+      return dataPortal.isConfigured();
     },
 
     async searchOccurrences(query: ConcordanceQuery): Promise<ConcordanceQueryResponse> {
@@ -60,8 +48,7 @@ export function createSupabaseConcordanceProvider(): ConcordanceDataProvider {
         return cached;
       }
 
-      const config = readSupabaseConfig();
-      if (!config) {
+      if (!dataPortal.isConfigured()) {
         return {
           status: 'not_connected',
           totalOccurrences: 0,
@@ -79,15 +66,9 @@ export function createSupabaseConcordanceProvider(): ConcordanceDataProvider {
       const offset = (Math.max(1, query.page) - 1) * query.pageSize;
 
       try {
-        const res = await fetch(`${config.url}/rest/v1/rpc/dalet_concordance_search`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            apikey: config.anonKey,
-            Authorization: `Bearer ${config.anonKey}`,
-            Prefer: 'count=exact',
-          },
-          body: JSON.stringify({
+        const resultado = await dataPortal.rpc<RawSupabaseConcordanceRow[]>(
+          'dalet_concordance_search',
+          {
             p_term: query.term.trim(),
             p_match_mode: query.matchMode,
             p_testament: query.testament === 'ALL' ? null : query.testament,
@@ -100,10 +81,15 @@ export function createSupabaseConcordanceProvider(): ConcordanceDataProvider {
             p_sort_by: query.sortBy,
             p_limit: query.pageSize,
             p_offset: offset,
-          }),
-        });
+          },
+          { headers: { Prefer: 'count=exact' } },
+        );
 
-        if (!res.ok) {
+        if (resultado.status === 'error' && resultado.error.kind !== 'http') {
+          // Rede/resposta inválida: mesmo caminho de antes (catch abaixo).
+          throw resultado.error;
+        }
+        if (resultado.status !== 'ok') {
           return {
             status: 'error',
             totalOccurrences: 0,
@@ -113,11 +99,11 @@ export function createSupabaseConcordanceProvider(): ConcordanceDataProvider {
             totalPages: 0,
             fromCache: false,
             items: [],
-            message: `Não foi possível consultar a concordância no Supabase (HTTP ${res.status}). Verifique o índice/RPC dalet_concordance_search.`,
+            message: `Não foi possível consultar a concordância no Supabase (HTTP ${dataResultHttpStatus(resultado)}). Verifique o índice/RPC dalet_concordance_search.`,
           };
         }
 
-        const rows = (await res.json()) as RawSupabaseConcordanceRow[];
+        const rows = resultado.data;
         const totalOccurrences =
           rows.length > 0 && typeof rows[0].total_count === 'number'
             ? rows[0].total_count

@@ -1,3 +1,4 @@
+import { dataPortal, dataResultHttpStatus } from '../core/dataPortal';
 import { MorphologyQueryCache } from './cache';
 import type {
   MorphologicalAnalysisRecord,
@@ -7,19 +8,6 @@ import type {
   MorphologyQuery,
   MorphologySearchResponse,
 } from './contracts';
-
-interface SupabaseEnvConfig {
-  url: string;
-  anonKey: string;
-}
-
-function readSupabaseConfig(): SupabaseEnvConfig | null {
-  const env = (import.meta as { env?: Record<string, string | undefined> }).env;
-  const url = env?.VITE_SUPABASE_URL?.trim();
-  const anonKey = env?.VITE_SUPABASE_ANON_KEY?.trim();
-  if (!url || !anonKey) return null;
-  return { url: url.replace(/\/+$/, ''), anonKey };
-}
 
 function stripHebrewNiqqud(value: string): string {
   return value.replace(/[\u0591-\u05C7]/g, '');
@@ -687,7 +675,7 @@ export function createMorphologyProvider(): MorphologyDataProvider {
     providerName: 'Análise Morfológica Dalet (OSHB / MorphGNT / Supabase RPC)',
 
     isSupabaseConfigured() {
-      return readSupabaseConfig() !== null;
+      return dataPortal.isConfigured();
     },
 
     async getInterlinearPassages(): Promise<MorphologyPassageSpecimen[]> {
@@ -700,31 +688,24 @@ export function createMorphologyProvider(): MorphologyDataProvider {
       const cached = cache.get(query);
       if (cached) return cached;
 
-      const config = readSupabaseConfig();
-
-      if (config) {
+      if (dataPortal.isConfigured()) {
         const offset = (Math.max(1, query.page) - 1) * query.pageSize;
         try {
-          const res = await fetch(
-            `${config.url}/rest/v1/rpc/dalet_morphology_search`,
-            {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                apikey: config.anonKey,
-                Authorization: `Bearer ${config.anonKey}`,
-              },
-              body: JSON.stringify({
-                p_term: query.term.trim(),
-                p_language: query.language === 'ALL' ? null : query.language,
-                p_pos: query.posFilter === 'ALL' ? null : query.posFilter,
-                p_limit: query.pageSize,
-                p_offset: offset,
-              }),
-            },
-          );
+          const resultado = await dataPortal.rpc<{
+            items?: MorphologicalAnalysisRecord[];
+            total_count?: number;
+          }>('dalet_morphology_search', {
+            p_term: query.term.trim(),
+            p_language: query.language === 'ALL' ? null : query.language,
+            p_pos: query.posFilter === 'ALL' ? null : query.posFilter,
+            p_limit: query.pageSize,
+            p_offset: offset,
+          });
 
-          if (!res.ok) {
+          if (resultado.status === 'error' && resultado.error.kind !== 'http') {
+            throw resultado.error;
+          }
+          if (resultado.status !== 'ok') {
             return {
               status: 'error',
               supabaseConnected: true,
@@ -734,14 +715,11 @@ export function createMorphologyProvider(): MorphologyDataProvider {
               totalPages: 0,
               fromCache: false,
               items: [],
-              notice: `Erro ao consultar morfologia no Supabase (HTTP ${res.status}).`,
+              notice: `Erro ao consultar morfologia no Supabase (HTTP ${dataResultHttpStatus(resultado)}).`,
             };
           }
 
-          const payload = (await res.json()) as {
-            items?: MorphologicalAnalysisRecord[];
-            total_count?: number;
-          };
+          const payload = resultado.data;
           const items = Array.isArray(payload?.items) ? payload.items : [];
           const totalCount =
             typeof payload?.total_count === 'number'
