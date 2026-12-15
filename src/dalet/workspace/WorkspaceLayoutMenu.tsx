@@ -6,8 +6,9 @@
  * ocupavam uma faixa fixa acima dos painéis, roubando altura da área
  * de trabalho. Agora eles moram neste ícone, ao lado do interruptor
  * Modo Estudo e visível só com ele ligado: clicar abre a escolha
- * (miniaturas dos cinco modelos e variantes, modelo atual indicado e
- * "Palavras ligadas"), escolher um modelo recolhe na hora, e fechar
+ * em barra horizontal compacta (miniaturas dos cinco modelos e
+ * variantes em fileira, modelo atual indicado e "Palavras ligadas"
+ * ao lado), escolher um modelo recolhe na hora, e fechar
  * sem escolher (clicar fora, Esc ou no próprio ícone) também recolhe.
  * Recolhido, não ocupa nada da área de trabalho.
  *
@@ -102,54 +103,56 @@ export function WorkspaceLayoutMenu({
       </button>
 
       {open && (
+        // Barra horizontal compacta, no espírito da faixa anterior:
+        // miniaturas em fileira + "Palavras ligadas" ao lado, sem
+        // card vertical grande (print de Genildo, 15 dez 2026).
+        // Ancorada à direita do ícone, cresce para a esquerda e não
+        // invade a barra de ferramentas da direita.
         <div
           role="group"
           aria-label="Ambiente de estudo — modelos de painéis e palavras ligadas"
-          className="absolute right-0 top-full z-50 mt-2 w-[min(92vw,440px)] rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-3 shadow-xl"
+          className="absolute right-0 top-full z-50 mt-2 flex w-max max-w-[min(94vw,820px)] flex-wrap items-center justify-end gap-x-2 gap-y-1.5 rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-2 shadow-xl"
         >
-          <p className="px-1 pb-2 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--dalet-gold-700)]">
+          <span className="hidden px-1 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--dalet-gold-700)] xl:block">
             Ambiente de estudo
-          </p>
-          <div className="space-y-1.5">
-            {WORKSPACE_LAYOUT_MODELS.map((modelo) => (
-              <div
-                key={modelo.modelo}
-                role="group"
-                aria-label={`Modelo ${modelo.modelo}: ${modelo.label}`}
-                className="flex items-center gap-2"
-              >
-                <span className="w-28 shrink-0 px-1 text-xs font-medium text-[var(--dalet-ink-muted)]">
-                  {modelo.label}
-                </span>
-                <span className="flex flex-wrap items-center gap-1">
-                  {modelo.variantes.map((variante) => (
-                    <button
-                      key={variante.id}
-                      type="button"
-                      aria-pressed={config.layout === variante.id}
-                      aria-label={variante.label}
-                      title={variante.label}
-                      onClick={() => {
-                        onConfigChange({ ...config, layout: variante.id });
-                        // Escolheu, recolhe: a área de trabalho volta
-                        // a ser só dos painéis.
-                        setOpen(false);
-                        buttonRef.current?.focus();
-                      }}
-                      className={`inline-flex h-11 min-w-12 items-center justify-center rounded-xl px-2 cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
-                        config.layout === variante.id
-                          ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
-                          : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)]'
-                      }`}
-                    >
-                      <Miniatura celulas={variante.celulas} />
-                    </button>
-                  ))}
-                </span>
-              </div>
-            ))}
-          </div>
-          <div className="mt-3 border-t border-[var(--dalet-border)] pt-3">
+          </span>
+          {WORKSPACE_LAYOUT_MODELS.map((modelo, modeloIndex) => (
+            <span
+              key={modelo.modelo}
+              role="group"
+              aria-label={`Modelo ${modelo.modelo}: ${modelo.label}`}
+              className={`flex items-center gap-1 ${
+                modeloIndex > 0
+                  ? 'border-l border-[var(--dalet-border)] pl-2'
+                  : ''
+              }`}
+            >
+              {modelo.variantes.map((variante) => (
+                <button
+                  key={variante.id}
+                  type="button"
+                  aria-pressed={config.layout === variante.id}
+                  aria-label={variante.label}
+                  title={variante.label}
+                  onClick={() => {
+                    onConfigChange({ ...config, layout: variante.id });
+                    // Escolheu, recolhe: a área de trabalho volta
+                    // a ser só dos painéis.
+                    setOpen(false);
+                    buttonRef.current?.focus();
+                  }}
+                  className={`inline-flex h-11 min-w-12 items-center justify-center rounded-xl px-2 cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                    config.layout === variante.id
+                      ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                      : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)]'
+                  }`}
+                >
+                  <Miniatura celulas={variante.celulas} />
+                </button>
+              ))}
+            </span>
+          ))}
+          <span className="border-l border-[var(--dalet-border)] pl-2">
             <button
               type="button"
               role="switch"
@@ -182,7 +185,7 @@ export function WorkspaceLayoutMenu({
                 Palavras ligadas
               </span>
             </button>
-          </div>
+          </span>
         </div>
       )}
     </div>

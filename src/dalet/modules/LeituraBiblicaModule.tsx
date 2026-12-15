@@ -2133,9 +2133,9 @@ export default function LeituraBiblicaModule({
       <div
         className={`relative min-w-0 flex-1 lg:pt-0 ${
           studyMode
-            ? // Ambiente de Estudo: respiro lateral pequeno, área
-              // perto da barra lateral (print de Genildo, 15 dez 2026).
-              'lg:flex lg:min-h-0 lg:flex-col lg:overflow-hidden lg:px-3 lg:pb-4 xl:px-4'
+            ? // Ambiente de Estudo: respiro esquerdo pequeno; em xl,
+              // reserva a faixa da fileira fixa de ferramentas.
+              'lg:flex lg:min-h-0 lg:flex-col lg:overflow-hidden lg:px-3 lg:pb-4 xl:pl-4 xl:pr-16'
             : 'lg:overflow-y-auto lg:px-10 lg:pb-7 xl:px-14'
         }`}
       >
