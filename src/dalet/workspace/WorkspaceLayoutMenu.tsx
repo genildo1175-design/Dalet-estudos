@@ -1,0 +1,190 @@
+/**
+ * Ícone do Ambiente de Estudo na top bar do Leitor (ajuste de
+ * 15 dez 2026, a pedido de Genildo com print do computador).
+ *
+ * Antes, o seletor de layouts e o interruptor "Palavras ligadas"
+ * ocupavam uma faixa fixa acima dos painéis, roubando altura da área
+ * de trabalho. Agora eles moram neste ícone, ao lado do interruptor
+ * Modo Estudo e visível só com ele ligado: clicar abre a escolha
+ * (miniaturas dos cinco modelos e variantes, modelo atual indicado e
+ * "Palavras ligadas"), escolher um modelo recolhe na hora, e fechar
+ * sem escolher (clicar fora, Esc ou no próprio ícone) também recolhe.
+ * Recolhido, não ocupa nada da área de trabalho.
+ *
+ * Este arquivo é leve e não importa a biblioteca de divisórias: só
+ * os metadados dos modelos. O motor continua baixando sob demanda,
+ * só quando o Modo Estudo é ligado.
+ */
+import { useEffect, useRef, useState } from 'react';
+import { WORKSPACE_LAYOUT_MODELS } from './workspaceLayouts';
+import type { WorkspaceConfig } from './workspaceTipos';
+
+export interface WorkspaceLayoutMenuProps {
+  config: WorkspaceConfig;
+  onConfigChange: (config: WorkspaceConfig) => void;
+}
+
+function Miniatura({ celulas }: { celulas: [number, number, number, number][] }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 36 24"
+      className="h-5 w-8 shrink-0"
+      fill="currentColor"
+    >
+      {celulas.map(([x, y, largura, altura], index) => (
+        <rect
+          key={index}
+          x={x}
+          y={y}
+          width={largura}
+          height={altura}
+          rx={1.5}
+          opacity={index === 0 ? 0.95 : 0.55}
+        />
+      ))}
+    </svg>
+  );
+}
+
+export function WorkspaceLayoutMenu({
+  config,
+  onConfigChange,
+}: WorkspaceLayoutMenuProps) {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  const atual = WORKSPACE_LAYOUT_MODELS.flatMap((m) => m.variantes).find(
+    (variante) => variante.id === config.layout,
+  );
+
+  // Fechar sem escolher: clicar fora ou Esc recolhe; Esc devolve o
+  // foco ao ícone para o teclado não se perder.
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!containerRef.current?.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open ]);
+
+  return (
+    <div ref={containerRef} className="relative">
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-haspopup="true"
+        aria-expanded={open}
+        aria-label={`Ambiente de estudo — modelo atual: ${atual?.label ?? 'painéis'}. Escolher modelo de painéis`}
+        title="Ambiente de estudo — escolher modelo de painéis"
+        onClick={() => setOpen((prev) => !prev)}
+        className={`inline-flex h-10 min-w-11 items-center justify-center rounded-full border px-2 cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+          open
+            ? 'border-[var(--dalet-olive-900)] bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+            : 'border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-ivory)]'
+        }`}
+      >
+        {atual && <Miniatura celulas={atual.celulas} />}
+      </button>
+
+      {open && (
+        <div
+          role="group"
+          aria-label="Ambiente de estudo — modelos de painéis e palavras ligadas"
+          className="absolute right-0 top-full z-50 mt-2 w-[min(92vw,440px)] rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-3 shadow-xl"
+        >
+          <p className="px-1 pb-2 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--dalet-gold-700)]">
+            Ambiente de estudo
+          </p>
+          <div className="space-y-1.5">
+            {WORKSPACE_LAYOUT_MODELS.map((modelo) => (
+              <div
+                key={modelo.modelo}
+                role="group"
+                aria-label={`Modelo ${modelo.modelo}: ${modelo.label}`}
+                className="flex items-center gap-2"
+              >
+                <span className="w-28 shrink-0 px-1 text-xs font-medium text-[var(--dalet-ink-muted)]">
+                  {modelo.label}
+                </span>
+                <span className="flex flex-wrap items-center gap-1">
+                  {modelo.variantes.map((variante) => (
+                    <button
+                      key={variante.id}
+                      type="button"
+                      aria-pressed={config.layout === variante.id}
+                      aria-label={variante.label}
+                      title={variante.label}
+                      onClick={() => {
+                        onConfigChange({ ...config, layout: variante.id });
+                        // Escolheu, recolhe: a área de trabalho volta
+                        // a ser só dos painéis.
+                        setOpen(false);
+                        buttonRef.current?.focus();
+                      }}
+                      className={`inline-flex h-11 min-w-12 items-center justify-center rounded-xl px-2 cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                        config.layout === variante.id
+                          ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                          : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)]'
+                      }`}
+                    >
+                      <Miniatura celulas={variante.celulas} />
+                    </button>
+                  ))}
+                </span>
+              </div>
+            ))}
+          </div>
+          <div className="mt-3 border-t border-[var(--dalet-border)] pt-3">
+            <button
+              type="button"
+              role="switch"
+              aria-checked={config.paintLinkedWords}
+              aria-label="Pintar palavras ligadas ao original"
+              title="Pintar as palavras com ligação confirmada ao original (hebraico/grego)"
+              onClick={() =>
+                onConfigChange({
+                  ...config,
+                  paintLinkedWords: !config.paintLinkedWords,
+                })
+              }
+              className="flex min-h-11 items-center gap-2.5 rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] py-1.5 pl-1.5 pr-4 cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+            >
+              <span
+                aria-hidden="true"
+                className={`relative h-6 w-11 rounded-full transition-colors ${
+                  config.paintLinkedWords
+                    ? 'bg-[var(--dalet-olive-900)]'
+                    : 'bg-[var(--dalet-border-strong)]'
+                }`}
+              >
+                <span
+                  className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${
+                    config.paintLinkedWords ? 'left-[22px]' : 'left-0.5'
+                  }`}
+                />
+              </span>
+              <span className="text-sm font-medium text-[var(--dalet-olive-950)]">
+                Palavras ligadas
+              </span>
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -126,7 +126,6 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
       config={config}
       onConfigChange={onConfigChange}
       context={context}
-      contextLabel={contextLabel}
       panels={panels}
     />
   );

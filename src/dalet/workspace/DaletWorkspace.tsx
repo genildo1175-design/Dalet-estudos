@@ -30,23 +30,16 @@ import {
   type GroupImperativeHandle,
 } from 'react-resizable-panels';
 import {
-  WORKSPACE_LAYOUT_MODELS,
   WORKSPACE_LAYOUT_TREES,
   type WorkspaceNode,
 } from './workspaceLayouts';
-import type {
-  PanelContext,
-  WorkspaceConfig,
-  WorkspaceLayoutId,
-} from './workspaceTipos';
+import type { PanelContext, WorkspaceConfig } from './workspaceTipos';
 
 export interface DaletWorkspaceProps {
   config: WorkspaceConfig;
   onConfigChange: (config: WorkspaceConfig) => void;
   /** Contexto bíblico principal, para os painéis acompanharem. */
   context: PanelContext;
-  /** Rótulo da referência atual (ex.: "Gênesis 1:1"). */
-  contextLabel: string;
   /**
    * Conteúdo dos cinco lugares de painel, na ordem dos lugares. Só os
    * lugares visíveis no modelo atual são montados; os demais ficam
@@ -55,33 +48,9 @@ export interface DaletWorkspaceProps {
   panels: ReactNode[];
 }
 
-function Miniatura({ celulas }: { celulas: [number, number, number, number][] }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 36 24"
-      className="h-5 w-8 shrink-0"
-      fill="currentColor"
-    >
-      {celulas.map(([x, y, largura, altura], index) => (
-        <rect
-          key={index}
-          x={x}
-          y={y}
-          width={largura}
-          height={altura}
-          rx={1.5}
-          opacity={index === 0 ? 0.95 : 0.55}
-        />
-      ))}
-    </svg>
-  );
-}
-
 export function DaletWorkspace({
   config,
   onConfigChange,
-  contextLabel,
   panels,
 }: DaletWorkspaceProps) {
   const groupRefs = useRef(new Map<string, GroupImperativeHandle>());
@@ -176,90 +145,11 @@ export function DaletWorkspace({
     );
   };
 
-  const toolbar = (
-    <div className="flex shrink-0 flex-wrap items-center gap-2 px-1 pb-2 pt-3">
-      <span className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--dalet-gold-700)]">
-        Ambiente de estudo
-      </span>
-      <div
-        role="group"
-        aria-label="Modelo de layout do ambiente de estudo"
-        className="flex flex-wrap items-center gap-1 rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-1"
-      >
-        {WORKSPACE_LAYOUT_MODELS.map((modelo, modeloIndex) => (
-          <Fragment key={modelo.modelo}>
-            {modeloIndex > 0 && (
-              <span
-                aria-hidden="true"
-                className="mx-0.5 h-6 w-px bg-[var(--dalet-border)]"
-              />
-            )}
-            <span
-              role="group"
-              aria-label={`Modelo ${modelo.modelo}: ${modelo.label}`}
-              className="flex items-center gap-1"
-            >
-              {modelo.variantes.map((variante) => (
-                <button
-                  key={variante.id}
-                  type="button"
-                  aria-pressed={config.layout === variante.id}
-                  aria-label={variante.label}
-                  title={variante.label}
-                  onClick={() =>
-                    updateConfig({ layout: variante.id as WorkspaceLayoutId })
-                  }
-                  className={`inline-flex h-9 min-w-10 items-center justify-center rounded-xl px-1.5 cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
-                    config.layout === variante.id
-                      ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
-                      : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)]'
-                  }`}
-                >
-                  <Miniatura celulas={variante.celulas} />
-                </button>
-              ))}
-            </span>
-          </Fragment>
-        ))}
-      </div>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={config.paintLinkedWords}
-        aria-label="Pintar palavras ligadas ao original"
-        title="Pintar as palavras com ligação confirmada ao original (hebraico/grego)"
-        onClick={() =>
-          updateConfig({ paintLinkedWords: !config.paintLinkedWords })
-        }
-        className="flex items-center gap-2 rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] py-1.5 pl-1.5 pr-3 cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-      >
-        <span
-          aria-hidden="true"
-          className={`relative h-5 w-9 rounded-full transition-colors ${
-            config.paintLinkedWords
-              ? 'bg-[var(--dalet-olive-900)]'
-              : 'bg-[var(--dalet-border-strong)]'
-          }`}
-        >
-          <span
-            className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-all ${
-              config.paintLinkedWords ? 'left-[18px]' : 'left-0.5'
-            }`}
-          />
-        </span>
-        <span className="text-sm font-medium text-[var(--dalet-olive-950)]">
-          Palavras ligadas
-        </span>
-      </button>
-      <span className="ml-auto hidden text-sm text-[var(--dalet-ink-muted)] xl:inline">
-        {contextLabel}
-      </span>
-    </div>
-  );
-
+  // Sem faixa fixa acima dos painéis: o seletor de modelos e
+  // "Palavras ligadas" moram no ícone da top bar do Leitor
+  // (WorkspaceLayoutMenu), a pedido de Genildo em 15 dez 2026.
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      {toolbar}
+    <div className="flex min-h-0 flex-1 flex-col pt-3">
       <div className="flex min-h-0 min-w-0 flex-1">
         {renderNode(WORKSPACE_LAYOUT_TREES[config.layout])}
       </div>
