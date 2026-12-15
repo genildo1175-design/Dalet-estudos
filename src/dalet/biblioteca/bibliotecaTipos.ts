@@ -103,7 +103,7 @@ export const BIBLIOTECA_COLECOES: BibliotecaColecao[] = [
     id: 'mackintosh',
     titulo: 'Notas de Mackintosh',
     descricao:
-      'C. H. Mackintosh comentando Gênesis capítulo a capítulo, traduzido por nós do original em domínio público. Gênesis 1–3 já em texto completo; 4–11 ainda em resumo, completando lote a lote.',
+      'C. H. Mackintosh comentando Gênesis capítulo a capítulo, traduzido por nós do original em domínio público. Gênesis 1–11 já em texto completo; o restante vem lote a lote.',
     arteId: 'colecao:mackintosh',
   },
   {

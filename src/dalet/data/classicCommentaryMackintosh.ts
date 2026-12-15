@@ -11,10 +11,9 @@
  * na prateleira (texto completo substituindo o resumo), a seção do
  * comentarista acompanha automaticamente, porque lê o mesmo arquivo.
  *
- * Cobertura honesta: só onde já há texto — Gênesis 1–11.
- * Gênesis 1–3 são o capítulo integral traduzido por IA, não
- * revisado; Gênesis 4–11 ainda são tradução/resumo rotulado, até
- * os próximos lotes do texto completo. Fora de Gênesis 1–11,
+ * Cobertura honesta: só onde já há texto — Gênesis 1–11, todo
+ * ele o texto integral traduzido por IA, não revisado (fase 2 do
+ * texto completo, 15 dez 2026, completou 4–11). Fora de Gênesis 1–11,
  * Mackintosh simplesmente não aparece no acordeão, como os outros
  * autores parciais. Original em domínio público: "Notes on the
  * Book of Genesis", primeira edição americana (Filadélfia, 1863),
@@ -32,7 +31,7 @@
  *
  * Perspectiva: Mackintosh escreve da leitura dos Irmãos
  * (dispensacionalista). O selo do autor em classicCommentary.ts
- * declara isso, junto do estado completo/resumo por capítulo.
+ * declara isso, junto do estado de texto completo.
  *
  * ATENÇÃO: imports com extensão .ts explícita — este arquivo entra
  * no grafo do servidor (api/_lib/grounding.ts via
@@ -106,53 +105,63 @@ const LEITURAS: LeituraMapeada[] = [
     ],
   },
   {
-    // Gênesis 4–5 — ainda tradução/resumo (8 partes).
+    // Gênesis 4–5 — texto completo (10 partes). Sobreposição nas
+    // partes 2–5: ele volta várias vezes a Gn 4:3–5.
     texto: genesis45,
     faixas: [
-      [4, 1, 2], // Dois irmãos
-      [4, 3, 3], // A diferença estava no sacrifício
-      [4, 4, 5], // Caim: religião sem sangue
-      [4, 6, 6], // Abel: fé que se esconde atrás da oferta
-      [4, 7, 7], // Fé não é sentimento
-      [4, 8, 26], // Ira, homicídio e a cidade de Caim
-      [5, 1, 24], // Gênesis 5: "e morreu" — e Enoque
-      [5, 25, 32], // Cruz e vinda: Abel e Enoque
+      [4, 1, 2], // Dois irmãos, uma só natureza caída
+      [4, 3, 4], // A diferença estava inteiramente nos sacrifícios
+      [4, 3, 5], // Caim: o sacrifício sem sangue
+      [4, 4, 4], // Abel: a morte de outro entre si e Deus
+      [4, 4, 5], // Fé não é sentimento
+      [4, 5, 8], // Ira, homicídio e o fruto da falsa adoração
+      [4, 9, 26], // A cidade de Caim e "o caminho de Caim"
+      [5, 1, 20], // Gênesis 5: "e morreu"
+      [5, 21, 24], // Enoque: "andou com Deus"
+      [5, 24, 32], // A cruz e a vinda: os dois extremos da Igreja
     ],
   },
   {
-    // Gênesis 6–9 — ainda tradução/resumo (8 partes).
+    // Gênesis 6–9 — texto completo (11 partes). As partes 6–7 são
+    // aplicação escatológica sobre Gn 6–7; faixa é âncora editorial.
     texto: genesis69,
     faixas: [
-      [6, 1, 4], // A mistura do santo com o profano
-      [6, 5, 12], // "O fim de toda a carne" e a arca
-      [6, 13, 22], // Noé crê no que ainda não se vê
-      [7, 1, 5], // Segurança dentro, porta fechada fora
-      [7, 6, 24], // "Como foi nos dias de Noé"
-      [8, 1, 22], // Corvo e pomba; sair e adorar
+      [6, 1, 5], // A mistura do santo com o profano
+      [6, 7, 14], // "O fim de toda a carne" — e a fé de Noé
+      [6, 13, 22], // A ruína do homem e o remédio de Deus: a cruz
+      [7, 1, 16], // "O Senhor o fechou dentro": segurança e janela
+      [7, 16, 24], // Os de fora: até Noé entrar na arca
+      [6, 11, 13], // Civilização não é justiça: os escarnecedores
+      [7, 24, 24], // "Agora é o dia da salvação"
+      [8, 1, 12], // "Lembrou-se Deus de Noé": o corvo e a pomba
+      [8, 15, 22], // "Sai da arca": o altar e a ordenança-ídolo
       [9, 1, 17], // A aliança e o arco na nuvem
-      [9, 18, 29], // Noé caído, e a graça que cobre
+      [9, 18, 27], // Noé caído, e a graça que cobre
     ],
   },
   {
-    // Gênesis 10 — ainda tradução/resumo (3 partes). O ensaio trata
-    // de Babilônia/Ninrode; a genealogia dos vv. 13–32 não é
-    // comentada e fica sem seção (ausência honesta).
+    // Gênesis 10 — texto completo (4 partes). O ensaio trata de
+    // Babilônia/Ninrode (vv. 8–10); a genealogia dos vv. 11–32 não
+    // é comentada e fica sem seção (ausência honesta).
     texto: genesis10,
     faixas: [
-      [10, 1, 5], // Babilônia: cidade e sistema
-      [10, 6, 7], // Israel e Babilônia em balanças opostas
-      [10, 8, 12], // Ninrode, o poderoso na terra
+      [10, 1, 7], // Babilônia, de Gênesis ao Apocalipse
+      [10, 8, 10], // Sempre uma Babilônia contra a testemunha
+      [10, 8, 10], // Voltando ao capítulo: Ninrode
+      [10, 8, 10], // O fim da caçada de Babilônia
     ],
   },
   {
-    // Gênesis 11 — ainda tradução/resumo (4 partes). Babel é o
-    // assunto; a genealogia dos vv. 10–32 fica sem seção.
+    // Gênesis 11 — texto completo (5 partes). Babel (vv. 1–9) é o
+    // assunto; genealogia (vv. 10–32) e chamado de Abraão ele deixa
+    // para a seção seguinte (Capítulo XII) — sem seção aqui.
     texto: genesis11,
     faixas: [
-      [11, 1, 3], // Fazer um nome para si
-      [11, 4, 4], // A primeira associação humana
-      [11, 5, 8], // Confusão em Babel, graça em Pentecostes
-      [11, 9, 9], // Juízo, graça e glória
+      [11, 1, 4], // Dois grandes fatos: Babel e o chamado
+      [11, 3, 4], // Um nome para si, sem Deus
+      [11, 5, 9], // O fim da primeira associação — e Pentecostes
+      [11, 7, 9], // Línguas em juízo, em graça e em glória
+      [11, 8, 9], // Cristo vivo, não só ortodoxia correta
     ],
   },
 ];

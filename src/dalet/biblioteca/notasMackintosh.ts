@@ -7,11 +7,11 @@
  * "Notes on the Book of Genesis", primeira edição americana
  * (Filadélfia, 1863), texto via Project Gutenberg nº 37915.
  * Decisão de Genildo (15 dez 2026): texto COMPLETO, lote a lote,
- * substituindo os resumos. Gênesis 1–3 já são o capítulo integral
- * traduzido por IA, não revisado (textoCompleto: true); Gênesis
- * 4–11 seguem em tradução/resumo rotulado até os próximos lotes.
- * Nenhuma tradução portuguesa moderna consultada. Plano: completar
- * Gênesis 4–50 e depois o restante do Pentateuco, lote a lote.
+ * substituindo os resumos. Gênesis 1–11 já são o texto integral
+ * traduzido por IA, não revisado (textoCompleto: true em todas
+ * as leituras atuais). Nenhuma tradução portuguesa moderna
+ * consultada. Plano: completar Gênesis 12–50 e depois o
+ * restante do Pentateuco, lote a lote.
  *
  * Cobertura atual: Gênesis 1–11, nas divisões do próprio
  * Mackintosh (capítulos 4–5 e 6–9 agrupados por ele). O restante
@@ -100,9 +100,9 @@ export const NOTAS_MACKINTOSH: NotaMackintoshMeta[] = [
     referencia: 'Gênesis 4–5',
     tema: 'Dois caminhos: religião sem sangue e fé',
     resumoPt:
-      'Dois irmãos e dois modos de se aproximar de Deus: a religião sem sangue de Caim, a fé de Abel escondida atrás da oferta, e Enoque andando com Deus no meio do “e morreu” de Gênesis 5.',
-    palavras: 995,
-    textoCompleto: false,
+      'Texto completo dos capítulos 4–5. Dois irmãos e dois modos de se aproximar de Deus: a religião sem sangue de Caim, a fé de Abel escondida atrás da oferta, e Enoque andando com Deus no meio do “e morreu” de Gênesis 5.',
+    palavras: 7811,
+    textoCompleto: true,
     supportRefs: ['Gênesis 4:4', 'Gênesis 4:26', 'Gênesis 5:24', 'Hebreus 11:4'],
     fonteUrl: FONTE_URL,
   },
@@ -113,9 +113,9 @@ export const NOTAS_MACKINTOSH: NotaMackintoshMeta[] = [
     referencia: 'Gênesis 6–9',
     tema: 'Juízo, arca e aliança',
     resumoPt:
-      'A corrupção da terra, Noé achando graça, a arca como lugar de segurança no juízo, o dilúvio, o altar depois das águas e a aliança do arco-íris — e a queda de Noé logo depois.',
-    palavras: 941,
-    textoCompleto: false,
+      'Texto completo dos capítulos 6–9. A corrupção da terra, Noé achando graça, a arca como lugar de segurança no juízo, o dilúvio, o altar depois das águas e a aliança do arco-íris — e a queda de Noé logo depois.',
+    palavras: 7810,
+    textoCompleto: true,
     supportRefs: ['Gênesis 6:8', 'Gênesis 7:16', 'Gênesis 8:20', 'Gênesis 9:13'],
     fonteUrl: FONTE_URL,
   },
@@ -126,9 +126,9 @@ export const NOTAS_MACKINTOSH: NotaMackintoshMeta[] = [
     referencia: 'Gênesis 10',
     tema: 'Genealogias e os povos',
     resumoPt:
-      'Capítulo curto, quase todo sobre Ninrode e Babilônia: a cidade no Antigo Testamento e o sistema no Apocalipse, com Israel e Babilônia em balanças opostas.',
-    palavras: 454,
-    textoCompleto: false,
+      'Texto completo do capítulo 10, curto no original e quase todo sobre Ninrode e Babilônia: a cidade no Antigo Testamento e o sistema no Apocalipse, sempre contra a testemunha de Deus.',
+    palavras: 1009,
+    textoCompleto: true,
     supportRefs: ['Gênesis 10:1', 'Gênesis 10:32', 'Atos 17:26'],
     fonteUrl: FONTE_URL,
   },
@@ -139,9 +139,9 @@ export const NOTAS_MACKINTOSH: NotaMackintoshMeta[] = [
     referencia: 'Gênesis 11',
     tema: 'Babel, dispersão e a linhagem de Sem',
     resumoPt:
-      'A torre de Babel como primeira associação humana contra Deus, a confusão das línguas e o contraste com Pentecostes: juízo, graça e glória.',
-    palavras: 677,
-    textoCompleto: false,
+      'Texto completo do capítulo 11 (Babel, vv. 1–9; a genealogia e o chamado de Abraão ele trata na seção seguinte). A torre como primeira associação humana contra Deus, a confusão das línguas e o contraste com Pentecostes: juízo, graça e glória.',
+    palavras: 1677,
+    textoCompleto: true,
     supportRefs: ['Gênesis 11:4', 'Gênesis 11:9', 'Gênesis 11:31', 'Atos 7:2'],
     fonteUrl: FONTE_URL,
   },
