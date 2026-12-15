@@ -40,6 +40,7 @@ import {
   Minus,
   Music,
   MoreHorizontal,
+  NotebookPen,
   Palette,
   PanelRight,
   PanelRightClose,
@@ -57,6 +58,7 @@ import {
   Square,
   Star,
   Undo2,
+  User,
   Users,
   Volume2,
   Wrench,
@@ -126,6 +128,8 @@ export type DaletIconName =
   | 'wrench'
   | 'headphones'
   | 'pencil'
+  | 'notebook'
+  | 'user'
   | 'music'
   | 'window-popup'
   | 'window-drawer'
@@ -196,6 +200,8 @@ const ICON_COMPONENTS = {
   wrench: Wrench,
   headphones: Headphones,
   pencil: PenLine,
+  notebook: NotebookPen,
+  user: User,
   music: Music,
   'window-popup': AppWindow,
   'window-drawer': PanelRight,

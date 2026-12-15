@@ -1,6 +1,6 @@
-import { Home } from 'lucide-react';
 import { useDaletHomeTheme } from '../services/homeTheme';
 import type { DaletModuleId } from '../types/navigation';
+import { DaletIcon, type DaletIconName } from '../ui/DaletIcons';
 
 export type DaletBottomTabId =
   | 'inicio'
@@ -42,22 +42,33 @@ function resolveActiveTab(
   return null;
 }
 
+/**
+ * Ícones pelo destino real de cada aba (decisão de Genildo, 14 dez 2026:
+ * símbolos em vez de nomes na barra inferior do celular):
+ * Início = casinha; Bíblia = livro aberto (Leitor); Curso = idiomas
+ * (Laboratório de Idiomas, hebraico/grego); Esboços = caderno com lápis
+ * (Caderno de Estudos, anotações pessoais); Estudos = bússola
+ * (Laboratório de Exegese, mesmo ícone do menu); Eu = pessoa
+ * (minha atividade). Sem lupa: ela saiu do topo e confundiria.
+ */
 const BOTTOM_TABS: Array<{
-  id: Exclude<DaletBottomTabId, 'inicio'>;
+  id: DaletBottomTabId;
   label: string;
+  icon: DaletIconName;
 }> = [
-  { id: 'biblia', label: 'Bíblia' },
-  { id: 'curso', label: 'Curso' },
-  { id: 'esbocos', label: 'Esboços' },
-  { id: 'estudos', label: 'Estudos' },
-  { id: 'eu', label: 'Eu' },
+  { id: 'inicio', label: 'Início', icon: 'home' },
+  { id: 'biblia', label: 'Bíblia', icon: 'book' },
+  { id: 'curso', label: 'Curso', icon: 'lexicon' },
+  { id: 'esbocos', label: 'Esboços', icon: 'notebook' },
+  { id: 'estudos', label: 'Estudos', icon: 'compass' },
+  { id: 'eu', label: 'Eu', icon: 'user' },
 ];
 
 /**
- * Barra de navegação inferior compartilhada para celular e tablet (< lg).
- * Botão circular de Início à esquerda e abas só com texto (Bíblia,
- * Curso, Esboços, Estudos, Eu), no espírito do print mobile de
- * Genildo (13 dez 2026), visíveis inclusive durante a leitura.
+ * Barra de navegação inferior do celular e tablet (< lg): seis ícones
+ * em áreas de toque iguais, sem nome visível (o nome fica no
+ * aria-label/title). Aba ativa com círculo roxo preenchido, como a
+ * casinha era, para o estado não depender só da cor do traço.
  */
 export function DaletBottomNav({
   activeModuleId,
@@ -81,70 +92,38 @@ export function DaletBottomNav({
             : 'bg-white border-[#DFD9C9] shadow-[0_-4px_18px_rgba(20,26,22,0.06)]'
       }`}
     >
-      <div className="mx-auto flex h-14 max-w-2xl items-center gap-1 px-2">
-        <button
-          type="button"
-          onClick={onSelectHome}
-          aria-label="Tela inicial"
-          title="Início"
-          aria-current={activeTab === 'inicio' ? 'page' : undefined}
-          className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${isLinen ? 'bg-[#5E2B6E]' : 'bg-[#6B4C9A]'} text-white shadow-md transition-transform active:scale-95 cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C69B3A] ${
-            activeTab === 'inicio'
-              ? isDark
-                ? 'ring-2 ring-[#B092E6] ring-offset-2 ring-offset-[#1D221F]'
-                : isLinen
-                  ? 'ring-2 ring-[#5E2B6E]/35 ring-offset-2 ring-offset-[#FFF9EC]'
-                  : 'ring-2 ring-[#6B4C9A]/35 ring-offset-2 ring-offset-white'
-              : isLinen
-                ? 'hover:bg-[#4E235D]'
-                : 'hover:bg-[#5E418A]'
-          }`}
-        >
-          <Home className="h-5 w-5" aria-hidden="true" />
-        </button>
-
-        <div className="grid flex-1 grid-cols-5 items-center h-full min-w-0">
-          {BOTTOM_TABS.map((tab) => {
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => onSelectTab(tab.id)}
-                aria-current={isActive ? 'page' : undefined}
-                className={`relative flex h-full min-h-[44px] flex-col items-center justify-center gap-1 px-0.5 transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C69B3A] ${
+      <div className="mx-auto grid h-14 max-w-2xl grid-cols-6 items-stretch px-1">
+        {BOTTOM_TABS.map((tab) => {
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() =>
+                tab.id === 'inicio' ? onSelectHome() : onSelectTab(tab.id)
+              }
+              aria-label={tab.label}
+              title={tab.label}
+              aria-current={isActive ? 'page' : undefined}
+              className="flex min-h-[48px] min-w-0 items-center justify-center transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C69B3A]"
+            >
+              <span
+                aria-hidden="true"
+                className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all active:scale-95 ${
                   isActive
-                    ? isDark
-                      ? 'font-semibold text-[#C6AEF2]'
-                      : isLinen
-                        ? 'font-semibold text-[#5E2B6E]'
-                        : 'font-semibold text-[#6B4C9A]'
+                    ? `${isLinen ? 'bg-[#5E2B6E]' : 'bg-[#6B4C9A]'} text-white shadow-md`
                     : isDark
-                      ? 'font-medium text-[#C7CDC8] hover:text-[#F3F0E8]'
+                      ? 'text-[#C7CDC8] hover:bg-white/10 hover:text-[#F3F0E8]'
                       : isLinen
-                        ? 'font-medium text-[#5E5042] hover:text-[#2E241B]'
-                        : 'font-medium text-[#3A433D] hover:text-[#141A16]'
+                        ? 'text-[#5E5042] hover:bg-[#5E2B6E]/10 hover:text-[#2E241B]'
+                        : 'text-[#3A433D] hover:bg-[#6B4C9A]/10 hover:text-[#141A16]'
                 }`}
               >
-                <span className="whitespace-nowrap text-xs leading-none min-[380px]:text-[13px]">
-                  {tab.label}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className={`h-1 w-1 rounded-full transition-opacity ${
-                    isActive
-                      ? isDark
-                        ? 'opacity-100 bg-[#C6AEF2]'
-                        : isLinen
-                          ? 'opacity-100 bg-[#5E2B6E]'
-                          : 'opacity-100 bg-[#6B4C9A]'
-                      : 'opacity-0 bg-transparent'
-                  }`}
-                />
-              </button>
-            );
-          })}
-        </div>
+                <DaletIcon name={tab.icon} size={22} strokeWidth={1.8} />
+              </span>
+            </button>
+          );
+        })}
       </div>
     </nav>
   );
