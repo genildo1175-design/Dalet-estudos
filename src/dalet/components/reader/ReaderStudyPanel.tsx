@@ -1141,13 +1141,13 @@ function Commentaries(props: PanelProps) {
                               ? `–${section.verseEnd}`
                               : ''}
                           </button>
-                          <p className="mt-1 text-[var(--dalet-ink-muted)]">
+                          <p className="mt-1 whitespace-pre-line text-[var(--dalet-ink-muted)]">
                             {section.textPt}
                           </p>
                         </div>
                       ))}
                       <p className="text-xs text-[var(--dalet-ink-subtle)]">
-                        {author.credit}. {CLASSIC_COMMENTARY_SEAL}.
+                        {author.credit}. {author.seal ?? CLASSIC_COMMENTARY_SEAL}.
                       </p>
                     </div>
                   )}

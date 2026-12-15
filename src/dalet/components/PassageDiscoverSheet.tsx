@@ -233,7 +233,7 @@ export function PassageDiscoverSheet({
                       </button>
                       {isOpen ? (
                         <div className="space-y-2 px-4 pb-4">
-                          <p className="text-[var(--dalet-ink-muted)]">
+                          <p className="whitespace-pre-line text-[var(--dalet-ink-muted)]">
                             {section.textPt}
                           </p>
                           <p className="text-xs text-[var(--dalet-ink-subtle)]">
@@ -242,7 +242,7 @@ export function PassageDiscoverSheet({
                             {section.verseEnd > section.verseStart
                               ? `–${section.verseEnd}`
                               : ''}
-                            . {CLASSIC_COMMENTARY_SEAL}.
+                            . {author.seal ?? CLASSIC_COMMENTARY_SEAL}.
                           </p>
                         </div>
                       ) : null}

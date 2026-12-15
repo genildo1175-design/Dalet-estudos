@@ -459,7 +459,7 @@ async function montarIndice(): Promise<IndiceEstatico> {
         caminho: ['Comentários', autor?.name ?? secao.authorId, referencia],
         moduleId: 'leitura-biblica',
         sectionId: `comentario:${secao.authorId}:${secao.bookId}:${secao.chapter}:${secao.verseStart}`,
-        selo: comentariosMod.CLASSIC_COMMENTARY_SEAL,
+        selo: autor?.seal ?? comentariosMod.CLASSIC_COMMENTARY_SEAL,
         apelidos: juntar(autor?.work, livro?.abbr, referencia),
         corpo: juntar(secao.textPt, autor?.name, autor?.work, referencia),
       });

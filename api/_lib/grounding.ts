@@ -521,7 +521,7 @@ function collectCommentaries(
         authorName: author.name,
         authorYears: author.years,
         credit: author.credit,
-        seal: CLASSIC_COMMENTARY_SEAL,
+        seal: author.seal ?? CLASSIC_COMMENTARY_SEAL,
         bookId: target.book.id,
         bookName: target.book.name,
         chapter: section.chapter,

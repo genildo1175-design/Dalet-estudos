@@ -110,6 +110,16 @@ export const CATALOG_AUTHORS: CommentaryAuthorProfile[] = [
       'Pesquisador das epístolas de Paulo e Tiago. Catalogado com referência de catálogo acadêmico sem transcrição de texto protegido.',
     worksCountLabel: 'Metadados Bibliográficos · Obra Protegida',
   },
+  {
+    id: 'auth-mackintosh',
+    name: 'C. H. Mackintosh',
+    lifespan: '1820–1896',
+    traditionOrSchool: 'Irmãos (dispensacionalista) · Exposição devocional e tipológica',
+    primaryLanguages: 'Inglês',
+    academicProfile:
+      'Autor das Notas sobre o Pentateuco, comentário capítulo a capítulo em forma de ensaio, lendo os tipos e figuras do Antigo Testamento à luz de Cristo e da Igreja. No Dalet Estudos, Gênesis 1–11 já está ligado ao texto bíblico no bloco de comentaristas e na prateleira da Biblioteca, completando lote a lote.',
+    worksCountLabel: 'Domínio Público · Notas sobre o Pentateuco',
+  },
 ];
 
 /**
@@ -191,6 +201,33 @@ export const CATALOG_ENTRIES: CommentaryCatalogEntry[] = [
     keyTopics: ['ʾĕlōhîm + verbo singular', 'Contraste com politeísmo', 'Filologia breve'],
     bibliographicCitation:
       'JAMIESON, R.; FAUSSET, A. R.; BROWN, D. A Commentary, Critical and Explanatory, on the Old and New Testaments. Glasgow, 1871. Domínio Público, vol. 1, pp. 17–18.',
+  },
+  {
+    id: 'com-mackintosh-gn1-11',
+    authorId: 'auth-mackintosh',
+    authorName: 'C. H. Mackintosh',
+    workTitle: 'Notas sobre o Livro de Gênesis',
+    seriesOrEdition: 'Notas sobre o Pentateuco · primeira edição americana (1863) · Domínio Público',
+    publicationYear: '1863',
+    publisherOrSource: 'Filadélfia (texto via Project Gutenberg nº 37915)',
+    language: 'Inglês (tradução nossa em Português)',
+    rightsStatus: 'dominio_publico',
+    rightsNotice:
+      'Obra em domínio público. No Dalet Estudos: Gênesis 1–3 em tradução completa por IA e Gênesis 4–11 em tradução/resumo por IA, não revisado, com a perspectiva dos Irmãos (dispensacionalista) declarada.',
+    categories: ['livro', 'capitulo', 'teologico'],
+    bookId: 'gen',
+    bookName: 'Gênesis',
+    chapter: 1,
+    verse: 1,
+    passageScopeLabel: 'Gênesis 1–11',
+    pageReference: 'Capítulos I–XI das Notas sobre Gênesis',
+    methodologicalFocus:
+      'Ensaio capítulo a capítulo: leitura tipológica e devocional, da criação como figura de Cristo e da Igreja ao juízo de Babel.',
+    allowedSummary:
+      'Mackintosh abre Gênesis sem preâmbulo: Deus se revela pelas suas obras, o Espírito paira sobre as águas e a luz vence as trevas. Daí lê a criação, o sétimo dia, a queda, Caim e Abel, Noé e Babel como figuras da obra de Cristo e da história da Igreja, distinguindo os santos das eras anteriores da Igreja formada depois da cruz.',
+    keyTopics: ['Criação e nova criação', 'Sétimo dia e dia do Senhor', 'Semente da mulher', 'Babel e Pentecostes'],
+    bibliographicCitation:
+      'MACKINTOSH, C. H. Notes on the Book of Genesis. Filadélfia, 1863. Domínio Público (Project Gutenberg nº 37915).',
   },
   {
     id: 'com-wenham-gn1',
