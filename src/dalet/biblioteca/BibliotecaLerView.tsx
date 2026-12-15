@@ -182,6 +182,8 @@ export function BibliotecaLerView({
                 alt=""
                 loading="lazy"
                 decoding="async"
+                width={400}
+                height={600}
                 className="absolute inset-0 h-full w-full object-cover"
                 style={{ objectPosition: '50% 30%' }}
                 onError={(e) => {

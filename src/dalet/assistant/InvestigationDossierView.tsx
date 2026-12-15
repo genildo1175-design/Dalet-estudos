@@ -333,6 +333,9 @@ export function InvestigationDossierView({
                     src={item.src}
                     alt={item.title}
                     loading="lazy"
+                    decoding="async"
+                    width={960}
+                    height={640}
                     className="max-h-[420px] w-full object-cover"
                   />
                 )}

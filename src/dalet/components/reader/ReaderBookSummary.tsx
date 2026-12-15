@@ -21,6 +21,7 @@ import {
   type SectionHeading,
 } from '../../services/sectionHeadingsService';
 import { READER_ATLAS_FOCUS_KEY } from './readerShared';
+import { wikimediaSrcSet, wikimediaThumb } from '../../data/wikimediaThumb';
 
 type ModuleId = 'essencial' | 'aprofundado' | 'estudo';
 
@@ -239,9 +240,14 @@ function BlockView({
       return (
         <figure className="overflow-hidden rounded-xl border border-[var(--dalet-border)]">
           <img
-            src={`https://commons.wikimedia.org/wiki/Special:FilePath/${block.file}?width=900`}
+            src={wikimediaThumb(block.file, 960)}
+            srcSet={wikimediaSrcSet(block.file, [500, 960])}
+            sizes="(max-width: 800px) 100vw, 800px"
             alt={block.alt}
             loading="lazy"
+            decoding="async"
+            width={960}
+            height={540}
             className="max-h-64 w-full object-cover"
           />
           <figcaption className="space-y-1 bg-[var(--dalet-surface)] px-3.5 py-2.5 text-sm text-[var(--dalet-ink-muted)]">

@@ -209,6 +209,9 @@ export function CivilizationWorkspaceView({
                       alt={civ.imageCaption}
                       className="w-full h-28 object-cover"
                       loading="lazy"
+                      decoding="async"
+                      width={960}
+                      height={540}
                     />
                     <div className="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
                       <div>

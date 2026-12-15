@@ -87,6 +87,8 @@ export function SanctuaryElementDossierPanel({
                 alt={element.didacticImageCaption ?? `Reconstrução didática de ${element.name}`}
                 loading="lazy"
                 decoding="async"
+                width={960}
+                height={600}
                 referrerPolicy="no-referrer"
                 onError={() => setFailedImageUrl(element.didacticImageUrl ?? null)}
                 className="aspect-[16/10] w-full object-cover"

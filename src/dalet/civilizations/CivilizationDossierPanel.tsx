@@ -55,6 +55,9 @@ export function CivilizationDossierPanel({
           alt={civilization.imageCaption}
           className="w-full h-44 object-cover"
           loading="lazy"
+          decoding="async"
+          width={960}
+          height={540}
         />
         <figcaption className="px-4 py-2 bg-[#1D2618]/90 dark:bg-[#131715]/95 text-[11px] text-[#E6E4DC] leading-snug">
           {civilization.imageCaption}
