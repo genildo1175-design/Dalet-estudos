@@ -401,6 +401,12 @@ export default function LeituraBiblicaModule({
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [selectedTerm, setSelectedTerm] = useState<string>('');
   // Estudo da palavra clicada (bottom sheet de baixo para cima).
+  // Ficha da palavra no Ambiente de Estudo: pedido ao painel.
+  const [wordPanelRequest, setWordPanelRequest] = useState<{
+    context: WordStudyContext;
+    initialStrongCode?: string | null;
+    nonce: number;
+  } | null>(null);
   const [wordStudy, setWordStudy] = useState<
     (WordStudyContext & { initialStrongCode?: string | null }) | null
   >(null);
@@ -1286,7 +1292,7 @@ export default function LeituraBiblicaModule({
     // versículo. O versículo fica só em foco (destaque) ao fechar.
     setSelectedVerseNumber(null);
     setFocusedVerseNumber(verseNumber);
-    setWordStudy({
+    const context: WordStudyContext = {
       word: rawWord,
       bookId: currentBook.id,
       bookName: currentBook.name,
@@ -1294,11 +1300,34 @@ export default function LeituraBiblicaModule({
       verse: verseNumber,
       verseText,
       translationLabel: currentEdition.shortLabel,
+      wordContentIndex: wordContentIndex ?? null,
+    };
+    // Modo Estudo na web (15 dez 2026): a ficha abre num painel do
+    // Ambiente, sem tela inteira e sem perder a posição. Fora dele,
+    // popup na web e folha de baixo para cima no celular.
+    if (
+      studyMode &&
+      window.matchMedia('(min-width: 1024px)').matches
+    ) {
+      setWordPanelRequest((prev) => ({
+        context,
         initialStrongCode: initialStrongCode ?? null,
-        wordContentIndex: wordContentIndex ?? null,
-      });
+        nonce: (prev?.nonce ?? 0) + 1,
+      }));
+      return;
+    }
+    setWordStudy({
+      ...context,
+      initialStrongCode: initialStrongCode ?? null,
+    });
     },
-    [currentBook.id, currentBook.name, currentChapter, currentEdition.shortLabel],
+    [
+      currentBook.id,
+      currentBook.name,
+      currentChapter,
+      currentEdition.shortLabel,
+      studyMode,
+    ],
   );
 
   const handleSelectVerse = (verseNumber: number) => {
@@ -2095,6 +2124,7 @@ export default function LeituraBiblicaModule({
       handleSelectLocation={handleSelectLocation}
       openWordStudy={openWordStudy}
       onNavigateModule={onNavigateModule}
+      wordStudyRequest={wordPanelRequest}
     />
   );
 
