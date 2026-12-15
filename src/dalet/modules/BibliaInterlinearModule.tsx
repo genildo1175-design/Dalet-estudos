@@ -15,6 +15,7 @@ import {
   type InterlinearVerseResult,
 } from '../interlinear/interlinearProvider';
 import type { DaletModuleProps } from '../types/navigation';
+import type { PanelContext } from '../workspace/workspaceTipos';
 import { DaletBottomSheet } from '../ui';
 
 const PORTUGUESE_UNAVAILABLE_LABEL = 'Tradução por palavra indisponível';
@@ -22,11 +23,31 @@ const PORTUGUESE_UNAVAILABLE_LABEL = 'Tradução por palavra indisponível';
 export default function BibliaInterlinearModule({
   onNavigateModule,
   onSelectTool,
-}: DaletModuleProps) {
+  panelContext,
+}: DaletModuleProps & {
+  /**
+   * Workspace (Lote 2): quando aberto num painel do Ambiente de
+   * Estudo, segue o versículo do contexto do painel. Fora do
+   * Workspace a prop não existe e o módulo se comporta como sempre.
+   */
+  panelContext?: PanelContext;
+}) {
   const provider = useMemo(() => createInterlinearProvider(), []);
-  const [bookId, setBookId] = useState('gen');
-  const [chapter, setChapter] = useState(1);
-  const [verse, setVerse] = useState(1);
+  const [bookId, setBookId] = useState(panelContext?.bookId ?? 'gen');
+  const [chapter, setChapter] = useState(panelContext?.chapter ?? 1);
+  const [verse, setVerse] = useState(panelContext?.verse ?? 1);
+
+  // Painel sincronizado: o versículo do Leitor principal manda.
+  const panelRevision = panelContext?.revision;
+  useEffect(() => {
+    if (!panelContext) return;
+    setBookId(panelContext.bookId);
+    setChapter(panelContext.chapter);
+    setVerse(panelContext.verse ?? 1);
+    // Só a revisão dispara: navegar dentro do painel não é desfeito
+    // enquanto o contexto principal não mudar.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [panelRevision]);
   const [orderMode, setOrderMode] = useState<InterlinearOrderMode>('original');
   const [showPronunciation, setShowPronunciation] = useState(true);
   const [showMorphology, setShowMorphology] = useState(true);

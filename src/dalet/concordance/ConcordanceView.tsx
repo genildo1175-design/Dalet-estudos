@@ -1,6 +1,8 @@
 import {
   useCallback,
+  useEffect,
   useMemo,
+  useRef,
   useState,
   type FormEvent,
   type ReactNode,
@@ -37,6 +39,16 @@ export interface ConcordanceViewProps {
   provider: ConcordanceDataProvider;
   hostBridge: ConcordanceHostBridge;
   pageSize?: number;
+  /**
+   * Entrada inicial opcional (Workspace Lote 2): termo/código pedidos
+   * por outra ferramenta e referência do contexto do painel. Sem
+   * estas props, a tela abre vazia como sempre.
+   */
+  initialTerm?: string;
+  initialStrongFilter?: string;
+  initialBookId?: string;
+  initialChapter?: number;
+  initialVerse?: number | null;
 }
 
 const MATCH_MODES: {
@@ -141,15 +153,38 @@ export function ConcordanceView({
   provider,
   hostBridge,
   pageSize = 20,
+  initialTerm,
+  initialStrongFilter,
+  initialBookId,
+  initialChapter,
+  initialVerse,
 }: ConcordanceViewProps) {
-  const [term, setTerm] = useState('');
-  const [matchMode, setMatchMode] = useState<ConcordanceMatchMode>('exact_word');
+  const [term, setTerm] = useState(initialTerm ?? '');
+  const [matchMode, setMatchMode] = useState<ConcordanceMatchMode>(
+    initialTerm || initialStrongFilter ? 'exact_word' : 'reference',
+  );
   const [testament, setTestament] = useState<ConcordanceTestamentFilter>('ALL');
-  const [bookId, setBookId] = useState<string>('ALL');
-  const [chapterInput, setChapterInput] = useState<string>('');
-  const [verseInput, setVerseInput] = useState<string>('');
+  const [bookId, setBookId] = useState<string>(
+    initialTerm || initialStrongFilter ? 'ALL' : (initialBookId ?? 'ALL'),
+  );
+  const [chapterInput, setChapterInput] = useState<string>(
+    initialTerm || initialStrongFilter
+      ? ''
+      : initialChapter
+        ? String(initialChapter)
+        : '',
+  );
+  const [verseInput, setVerseInput] = useState<string>(
+    initialTerm || initialStrongFilter
+      ? ''
+      : initialVerse
+        ? String(initialVerse)
+        : '',
+  );
   const [originalScript, setOriginalScript] = useState<'ALL' | 'hebraico' | 'grego'>('ALL');
-  const [strongFilter, setStrongFilter] = useState<string>('');
+  const [strongFilter, setStrongFilter] = useState<string>(
+    initialStrongFilter ?? '',
+  );
   const [sortBy, setSortBy] = useState<ConcordanceSortBy>('book_order');
   const [page, setPage] = useState<number>(1);
 
@@ -254,6 +289,17 @@ export function ConcordanceView({
     },
     [books, provider],
   );
+
+  // Termo/código semeado por outra ferramenta já busca ao abrir.
+  const seededSearchRef = useRef(false);
+  useEffect(() => {
+    if (seededSearchRef.current) return;
+    if (!initialTerm?.trim() && !initialStrongFilter?.trim()) return;
+    seededSearchRef.current = true;
+    void runSearch(buildCurrentQuery(1), false);
+    // Só na abertura do painel.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const canSubmit = Boolean(
     term.trim() || strongFilter.trim() || bookId !== 'ALL',

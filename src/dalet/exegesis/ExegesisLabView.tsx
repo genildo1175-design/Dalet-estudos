@@ -36,6 +36,12 @@ export interface ExegesisLabViewProps {
   initialChapter?: number;
   initialVerse?: number;
   initialTranslationId?: BibleTranslationId;
+  /**
+   * Workspace (Lote 2): no painel, o botão de Análise Sintática some
+   * porque a Sintaxe ainda é demonstrativa e ficou fora do lote.
+   * Fora do Workspace, o botão continua como sempre.
+   */
+  syntaxAvailable?: boolean;
 }
 
 const EMPTY_NOTES: ExegesisResearcherNotes = {
@@ -205,6 +211,7 @@ export function ExegesisLabView({
   initialChapter = 1,
   initialVerse = 1,
   initialTranslationId,
+  syntaxAvailable = true,
 }: ExegesisLabViewProps) {
   const normalizedInitialBookId = normalizeCanonicalBookId(initialBookId);
   const [selectedBookId, setSelectedBookId] = useState(normalizedInitialBookId);
@@ -692,6 +699,7 @@ export function ExegesisLabView({
                     Palavras Originais, Strong, Morfologia & Sintaxe
                   </h3>
                 </div>
+                {syntaxAvailable && (
                 <button
                   type="button"
                   onClick={() => hostBridge.openSyntax(dossier.reference)}
@@ -700,6 +708,7 @@ export function ExegesisLabView({
                   <GitFork className="h-3.5 w-3.5" strokeWidth={1.75} />
                   <span>Abrir Análise Sintática</span>
                 </button>
+                )}
               </div>
 
               <p className="text-xs leading-relaxed text-[var(--dalet-text-muted)]">
