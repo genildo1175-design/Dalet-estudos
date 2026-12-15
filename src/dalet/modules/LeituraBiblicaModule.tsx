@@ -23,6 +23,9 @@ import {
 } from '../components/reader/ReaderChapterCards';
 import { ReaderToolsMenu } from '../components/reader/ReaderToolsMenu';
 import { ReaderStudyPanel } from '../components/reader/ReaderStudyPanel';
+import { usePanelContext } from '../workspace/usePanelContext';
+import { useWorkspaceLeitor } from '../workspace/useWorkspaceLeitor';
+import { WorkspaceArea } from '../workspace/WorkspaceArea';
 import {
   annotationNoteIsDirty,
   focusAnnotationNoteField,
@@ -218,12 +221,18 @@ export default function LeituraBiblicaModule({
   } | null>(null);
   const [typographyOpen, setTypographyOpen] = useState<boolean>(false);
   const [settingsOpen, setSettingsOpen] = useState<boolean>(false);
-  // Web (Genildo, 12 dez 2026): menu lateral, cabeçalho grande e Modo
-  // Estudo (só palavras ligadas ao original), tudo lg: — celular igual.
-  // Decisão de Genildo (14 dez 2026): o Leitor entra com o Modo Estudo
-  // desligado; ele liga pelo interruptor quando quiser, na sessão.
-  // Não há preferência salva do Modo Estudo no aparelho.
+  // Modo Estudo (web): entra desligado, sem preferência salva
+  // (Genildo, 14 dez 2026); ele liga pelo interruptor, na sessão.
   const [studyMode, setStudyMode] = useState<boolean>(false);
+  // Workspace do Modo Estudo (Lote 0): configuração na sessão, sem
+  // persistência neste lote; desligar não perde o arranjo.
+  const { config: workspaceConfig, setConfig: setWorkspaceConfig } =
+    useWorkspaceLeitor({
+      studyMode,
+      studyToolRequest,
+      clearStudyToolRequest: () => setStudyToolRequest(null),
+      contextVerseNumber: selectedVerseNumber ?? focusedVerseNumber ?? 1,
+    });
   const [linkedWordKeys, setLinkedWordKeys] = useState<Set<string>>(
     () => new Set(),
   );
@@ -255,14 +264,9 @@ export default function LeituraBiblicaModule({
     applyReaderLinkedColor(displayPrefs.linkedColor);
   }, [displayPrefs.linkedColor]);
   const toolbarPopoversRef = useRef<HTMLDivElement | null>(null);
-  // Cabeçalho superior fixo: modo estudo, ferramentas/propriedades,
-  // música, áudio e tudo acima ficam parados no topo, com a linha
-  // divisória embaixo, enquanto os cartões do capítulo e o texto
-  // rolam por baixo (pedido de Genildo, 14 dez 2026). A seta recolhe
-  // só o cabeçalho para uma faixa fina; a escolha fica salva no
-  // aparelho. A altura medida alimenta o scroll-margin dos
-  // versículos, para a navegação nunca parar com o versículo
-  // escondido atrás do cabeçalho.
+  // Cabeçalho fixo no topo; cartões e texto rolam por baixo
+  // (Genildo, 14 dez 2026). A altura medida alimenta o
+  // scroll-margin dos versículos.
   const stickyHeaderRef = useRef<HTMLDivElement | null>(null);
   const [stickyHeaderHeight, setStickyHeaderHeight] = useState<number>(0);
   useEffect(() => {
@@ -450,6 +454,7 @@ export default function LeituraBiblicaModule({
   useEffect(() => {
     if (
       !studyMode ||
+      !workspaceConfig.paintLinkedWords ||
       displayPrefs.cleanReading ||
       loadingChapter ||
       versesRef.current.length === 0
@@ -470,6 +475,7 @@ export default function LeituraBiblicaModule({
     };
   }, [
     studyMode,
+    workspaceConfig.paintLinkedWords,
     displayPrefs.cleanReading,
     loadingChapter,
     currentBook.id,
@@ -1883,8 +1889,218 @@ export default function LeituraBiblicaModule({
     }
   };
 
+  // Contexto bíblico principal publicado para o Workspace
+  // (contrato de painel, Lote 0).
+  const panelContext = usePanelContext({
+    bookId: currentBook.id,
+    chapter: currentChapter,
+    verse: contextVerse?.number ?? null,
+    translationId: selectedEditionId,
+  });
+
   const sidebarBooks = BIBLICAL_BOOKS.filter(
     (b) => b.testament === sidebarTestament,
+  );
+
+  // Coluna de leitura: mesmo conteúdo no modo normal e como
+  // painel principal do Workspace, sem duplicar.
+  const readerColumn = (
+      <div
+        className="mx-auto mt-3 w-full max-w-[800px] space-y-3 px-4 sm:px-6 lg:px-0"
+        style={
+          {
+            '--dalet-reader-sticky-height': `${stickyHeaderHeight}px`,
+          } as CSSProperties
+        }
+      >
+      {/* Cartões do capítulo fora do bloco fixo: rolam com o texto (14 dez 2026); somem só nas anotações. */}
+      {!annotationMode && !loadingChapter && verses.length > 0 && (
+        <ReaderChapterCards
+          currentBook={currentBook}
+          onOpenAtlas={() => onNavigateModule('atlas-biblico')}
+          onOpenTool={setStudyToolRequest}
+        />
+      )}
+
+      {storageNotice && (
+        <div
+          role="status"
+          className="rounded-md bg-[#FCF6F3] dark:bg-[#2E1B18] border border-[#DFC7BE] dark:border-[#6A3B31] px-3.5 py-2 text-xs text-[#844332] dark:text-[#F4BFB4]"
+        >
+          {storageNotice}
+        </div>
+      )}
+
+      {shareNotice && (
+        <div
+          role="status"
+          className="rounded-md bg-[#F1F5EE] dark:bg-[#1A2A25] border border-[#B9C9AE] dark:border-[#3D5A45] px-3.5 py-2 text-xs text-[var(--dalet-olive-900)] dark:text-[#CFE3C8]"
+        >
+          {shareNotice}
+        </div>
+      )}
+
+      {!readerHeaderCollapsed &&
+        !annotationMode &&
+        !loadingChapter &&
+        verses.length > 0 && (
+          <ReaderToolsRail
+            annotationMode={annotationMode}
+            currentBook={currentBook}
+            enterAnnotationMode={enterAnnotationMode}
+            activeToolId={studyToolRequest?.id ?? null}
+            livingVerseAvailable={livingVerseAvailable}
+            verseScopeAvailable={verseScopeAvailable}
+            onOpenTool={setStudyToolRequest}
+            onOpenVerseScope={() => {
+              if (!contextVerse) return;
+              setSelectedVerseNumber(contextVerse.number);
+              setFocusedVerseNumber(contextVerse.number);
+              setStudyToolRequest(null);
+              setVerseScopeOpen(true);
+            }}
+          />
+        )}
+
+      <ReaderToolsMenu
+        isOpen={toolsMenuOpen}
+        onClose={() => setToolsMenuOpen(false)}
+        currentBook={currentBook}
+        currentChapter={currentChapter}
+        contextVerseNumber={contextVerse?.number ?? null}
+        activeToolId={studyToolRequest?.id ?? null}
+        livingVerseAvailable={livingVerseAvailable}
+        verseScopeAvailable={verseScopeAvailable}
+        verseNumbers={verses.map((v) => v.number)}
+        historyCount={readingHistory.length}
+        onOpenTool={(request) => {
+          setToolsMenuOpen(false);
+          setStudyToolRequest(request);
+        }}
+        onOpenVerseScope={() => {
+          if (!contextVerse) return;
+          setToolsMenuOpen(false);
+          setSelectedVerseNumber(contextVerse.number);
+          setFocusedVerseNumber(contextVerse.number);
+          setStudyToolRequest(null);
+          setVerseScopeOpen(true);
+        }}
+        onOpenDiscover={() => {
+          setToolsMenuOpen(false);
+          abrirBuscaUniversal();
+        }}
+        onOpenSaved={() => {
+          setToolsMenuOpen(false);
+          openPanelTab('salvos');
+        }}
+        onOpenHistory={() => {
+          setToolsMenuOpen(false);
+          openPanelTab('historico');
+        }}
+        onJumpToVerse={(verseNumber) => {
+          setToolsMenuOpen(false);
+          setSelectedVerseNumber(null);
+          setFocusedVerseNumber(verseNumber);
+          commitLocationAndHistory(currentBook, currentChapter, verseNumber);
+          document
+            .getElementById(`dalet-verse-${verseNumber}`)
+            ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }}
+        onShareChapter={() => {
+          setToolsMenuOpen(false);
+          void handleShare();
+        }}
+      />
+
+      <ReaderVerseList
+        annotationMode={annotationMode}
+        annotationTool={annotationTool}
+        applyVerseAnnotation={applyVerseAnnotation}
+        applyWordAnnotation={applyWordAnnotation}
+        audioOpen={audioOpen}
+        audioStatus={audioStatus}
+        audioVerseNumber={audioVerseNumber}
+        chapterError={chapterError}
+        chapterHeadings={chapterHeadings}
+        copiedKey={copiedKey}
+        handleCopyVerse={handleCopyVerse}
+        currentBook={currentBook}
+        currentChapter={currentChapter}
+        currentEdition={currentEdition}
+        favoritesByKey={favoritesByKey}
+        focusedVerseNumber={focusedVerseNumber}
+        fontSizePx={fontSizePx}
+        handleCaptureVerseSelection={handleCaptureVerseSelection}
+        handleChangeHighlight={handleChangeHighlight}
+        handleNextChapter={handleNextChapter}
+        handlePreviousChapter={handlePreviousChapter}
+        handleSelectVerse={handleSelectVerse}
+        handleShare={handleShare}
+        handleToggleFavorite={handleToggleFavorite}
+        handleVerseNumberClick={handleVerseNumberClick}
+        highlightsByKey={highlightsByKey}
+        isAtBeginning={isAtBeginning}
+        isAtEnd={isAtEnd}
+        linkedWordKeys={linkedWordKeys}
+        loadingChapter={loadingChapter}
+        makeWordKey={makeWordKey}
+        notesByKey={notesByKey}
+        openPanelTab={openPanelTab}
+        openWordStudy={openWordStudy}
+        selectedVerseNumber={selectedVerseNumber}
+        setReloadToken={setReloadToken}
+        showInlineMarkers={displayPrefs.verseMarkers}
+        extraContentVerses={extraContentVerses}
+        fontFamily={displayPrefs.fontFamily}
+        interlinearEnabled={displayPrefs.interlinear}
+        interlinearStatus={
+          !displayPrefs.interlinear
+            ? 'idle'
+            : interlinearData
+              ? interlinearData.status
+              : 'loading'
+        }
+        interlinearTokensByVerse={
+          interlinearData?.tokensByVerse ?? EMPTY_TOKENS_BY_VERSE
+        }
+        interlinearMeaningByCode={
+          interlinearData?.meaningByCode ?? EMPTY_MEANING_BY_CODE
+        }
+        interlinearNotice={interlinearData?.notice ?? ''}
+        interlinearShow={interlinearShowFromPrefs(displayPrefs)}
+        onChangeInterlinearShow={updateDisplayPrefs}
+        onRetryInterlinear={() =>
+          setInterlinearRetryToken((n) => n + 1)
+        }
+        studyMode={
+          studyMode &&
+          workspaceConfig.paintLinkedWords &&
+          !displayPrefs.cleanReading
+        }
+        verseDensityClasses={verseDensityClasses}
+        verses={verses}
+        wordHighlightsByKey={wordHighlightsByKey}
+      />
+
+      </div>
+  );
+
+  const readerColumnOrWorkspace = (
+    <WorkspaceArea
+      studyMode={studyMode}
+      config={workspaceConfig}
+      onConfigChange={setWorkspaceConfig}
+      context={panelContext}
+      primary={readerColumn}
+      currentBook={currentBook}
+      currentChapter={currentChapter}
+      contextVerse={contextVerse}
+      chapterVerseCount={verses.length}
+      chapterHeadings={chapterHeadings}
+      handleSelectLocation={handleSelectLocation}
+      openWordStudy={openWordStudy}
+      onNavigateModule={onNavigateModule}
+    />
   );
 
   return (
@@ -1918,30 +2134,19 @@ export default function LeituraBiblicaModule({
         webSidebarNotice={webSidebarNotice}
       />
 
-      {/* Sem respiro no topo da área que rola (lg:pt-0): respiro aqui
-          ficaria fora do fundo do bloco fixo e o texto vazaria por
-          cima do cabeçalho ao rolar (print de Genildo, 13 dez 2026).
-          O respiro superior mora dentro do bloco fixo, apertado
-          (pt-1.5/lg:pt-2) para o título ficar encostado no topo e o
-          texto ganhar altura de leitura (pedido de 13 dez 2026). */}
-      <div className="relative min-w-0 flex-1 lg:overflow-y-auto lg:px-10 lg:pb-7 lg:pt-0 xl:px-14">
-      {/* Cabeçalho fixo: só ele fica parado no topo, com linha
-          divisória embaixo; cartões do capítulo e texto rolam por
-          baixo (14 dez 2026). A seta recolhe o cabeçalho para uma
-          faixa fina com livro/capítulo fixos lá em cima e traz de
-          volta; no modo de anotações a barra escura continua visível
-          mesmo com o cabeçalho recolhido. Na web a faixa do
-          cabeçalho alarga até 1120px (título à esquerda e todas as
-          ferramentas na mesma linha, pedido de Genildo em 14 dez
-          2026); texto e cartões continuam na coluna de 800px
-          abaixo. A faixa é o contêiner de largura: compactação e
-          quebra para a segunda linha olham a largura real dela
-          (menu lateral/Detalhes), não só a da janela. Abaixo de
-          1024px nada muda: mesma largura e respiros de antes. */}
+      {/* Respiro superior dentro do bloco fixo, para o texto não vazar por cima do cabeçalho. */}
+      <div
+        className={`relative min-w-0 flex-1 lg:px-10 lg:pt-0 xl:px-14 ${
+          studyMode
+            ? 'lg:flex lg:min-h-0 lg:flex-col lg:overflow-hidden lg:pb-4'
+            : 'lg:overflow-y-auto lg:pb-7'
+        }`}
+      >
+      {/* Cabeçalho fixo; cartões e texto rolam por baixo. Na web a faixa alarga até 1120px e olha a largura real dela; abaixo de 1024px nada muda. */}
       <div
         ref={stickyHeaderRef}
         id="dalet-reader-fixed-header"
-        className={`sticky top-0 z-40 mx-auto w-full max-w-[800px] px-4 sm:px-6 lg:max-w-[1120px] lg:px-0 lg:@container ${
+        className={`sticky top-0 z-40 mx-auto w-full shrink-0 max-w-[800px] px-4 sm:px-6 lg:max-w-[1120px] lg:px-0 lg:@container ${
           readerHeaderCollapsed && !annotationMode
             ? // Recolhido: faixa fina com fundo opaco do tema e
               // livro/capítulo fixos, SEM a linha divisória cortando
@@ -2108,185 +2313,7 @@ export default function LeituraBiblicaModule({
         )}
       </div>
 
-      <div
-        className="mx-auto mt-3 w-full max-w-[800px] space-y-3 px-4 sm:px-6 lg:px-0"
-        style={
-          {
-            '--dalet-reader-sticky-height': `${stickyHeaderHeight}px`,
-          } as CSSProperties
-        }
-      >
-      {/* Cartões do capítulo (mini-mapa, Resumo do livro, Chave
-          Exegética e Comentários) fora do bloco fixo: fazem parte do
-          texto e sobem junto na rolagem, no celular e na web
-          (pedido de Genildo, 14 dez 2026). Continuam no fluxo com o
-          cabeçalho recolhido e só somem no modo de anotações. O
-          respiro vem do space-y-3 da coluna, sem margem própria. */}
-      {!annotationMode && !loadingChapter && verses.length > 0 && (
-        <ReaderChapterCards
-          currentBook={currentBook}
-          onOpenAtlas={() => onNavigateModule('atlas-biblico')}
-          onOpenTool={setStudyToolRequest}
-        />
-      )}
-
-      {storageNotice && (
-        <div
-          role="status"
-          className="rounded-md bg-[#FCF6F3] dark:bg-[#2E1B18] border border-[#DFC7BE] dark:border-[#6A3B31] px-3.5 py-2 text-xs text-[#844332] dark:text-[#F4BFB4]"
-        >
-          {storageNotice}
-        </div>
-      )}
-
-      {shareNotice && (
-        <div
-          role="status"
-          className="rounded-md bg-[#F1F5EE] dark:bg-[#1A2A25] border border-[#B9C9AE] dark:border-[#3D5A45] px-3.5 py-2 text-xs text-[var(--dalet-olive-900)] dark:text-[#CFE3C8]"
-        >
-          {shareNotice}
-        </div>
-      )}
-
-      {!readerHeaderCollapsed &&
-        !annotationMode &&
-        !loadingChapter &&
-        verses.length > 0 && (
-          <ReaderToolsRail
-            annotationMode={annotationMode}
-            currentBook={currentBook}
-            enterAnnotationMode={enterAnnotationMode}
-            activeToolId={studyToolRequest?.id ?? null}
-            livingVerseAvailable={livingVerseAvailable}
-            verseScopeAvailable={verseScopeAvailable}
-            onOpenTool={setStudyToolRequest}
-            onOpenVerseScope={() => {
-              if (!contextVerse) return;
-              setSelectedVerseNumber(contextVerse.number);
-              setFocusedVerseNumber(contextVerse.number);
-              setStudyToolRequest(null);
-              setVerseScopeOpen(true);
-            }}
-          />
-        )}
-
-      <ReaderToolsMenu
-        isOpen={toolsMenuOpen}
-        onClose={() => setToolsMenuOpen(false)}
-        currentBook={currentBook}
-        currentChapter={currentChapter}
-        contextVerseNumber={contextVerse?.number ?? null}
-        activeToolId={studyToolRequest?.id ?? null}
-        livingVerseAvailable={livingVerseAvailable}
-        verseScopeAvailable={verseScopeAvailable}
-        verseNumbers={verses.map((v) => v.number)}
-        historyCount={readingHistory.length}
-        onOpenTool={(request) => {
-          setToolsMenuOpen(false);
-          setStudyToolRequest(request);
-        }}
-        onOpenVerseScope={() => {
-          if (!contextVerse) return;
-          setToolsMenuOpen(false);
-          setSelectedVerseNumber(contextVerse.number);
-          setFocusedVerseNumber(contextVerse.number);
-          setStudyToolRequest(null);
-          setVerseScopeOpen(true);
-        }}
-        onOpenDiscover={() => {
-          setToolsMenuOpen(false);
-          abrirBuscaUniversal();
-        }}
-        onOpenSaved={() => {
-          setToolsMenuOpen(false);
-          openPanelTab('salvos');
-        }}
-        onOpenHistory={() => {
-          setToolsMenuOpen(false);
-          openPanelTab('historico');
-        }}
-        onJumpToVerse={(verseNumber) => {
-          setToolsMenuOpen(false);
-          setSelectedVerseNumber(null);
-          setFocusedVerseNumber(verseNumber);
-          commitLocationAndHistory(currentBook, currentChapter, verseNumber);
-          document
-            .getElementById(`dalet-verse-${verseNumber}`)
-            ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }}
-        onShareChapter={() => {
-          setToolsMenuOpen(false);
-          void handleShare();
-        }}
-      />
-
-      <ReaderVerseList
-        annotationMode={annotationMode}
-        annotationTool={annotationTool}
-        applyVerseAnnotation={applyVerseAnnotation}
-        applyWordAnnotation={applyWordAnnotation}
-        audioOpen={audioOpen}
-        audioStatus={audioStatus}
-        audioVerseNumber={audioVerseNumber}
-        chapterError={chapterError}
-        chapterHeadings={chapterHeadings}
-        copiedKey={copiedKey}
-        handleCopyVerse={handleCopyVerse}
-        currentBook={currentBook}
-        currentChapter={currentChapter}
-        currentEdition={currentEdition}
-        favoritesByKey={favoritesByKey}
-        focusedVerseNumber={focusedVerseNumber}
-        fontSizePx={fontSizePx}
-        handleCaptureVerseSelection={handleCaptureVerseSelection}
-        handleChangeHighlight={handleChangeHighlight}
-        handleNextChapter={handleNextChapter}
-        handlePreviousChapter={handlePreviousChapter}
-        handleSelectVerse={handleSelectVerse}
-        handleShare={handleShare}
-        handleToggleFavorite={handleToggleFavorite}
-        handleVerseNumberClick={handleVerseNumberClick}
-        highlightsByKey={highlightsByKey}
-        isAtBeginning={isAtBeginning}
-        isAtEnd={isAtEnd}
-        linkedWordKeys={linkedWordKeys}
-        loadingChapter={loadingChapter}
-        makeWordKey={makeWordKey}
-        notesByKey={notesByKey}
-        openPanelTab={openPanelTab}
-        openWordStudy={openWordStudy}
-        selectedVerseNumber={selectedVerseNumber}
-        setReloadToken={setReloadToken}
-        showInlineMarkers={displayPrefs.verseMarkers}
-        extraContentVerses={extraContentVerses}
-        fontFamily={displayPrefs.fontFamily}
-        interlinearEnabled={displayPrefs.interlinear}
-        interlinearStatus={
-          !displayPrefs.interlinear
-            ? 'idle'
-            : interlinearData
-              ? interlinearData.status
-              : 'loading'
-        }
-        interlinearTokensByVerse={
-          interlinearData?.tokensByVerse ?? EMPTY_TOKENS_BY_VERSE
-        }
-        interlinearMeaningByCode={
-          interlinearData?.meaningByCode ?? EMPTY_MEANING_BY_CODE
-        }
-        interlinearNotice={interlinearData?.notice ?? ''}
-        interlinearShow={interlinearShowFromPrefs(displayPrefs)}
-        onChangeInterlinearShow={updateDisplayPrefs}
-        onRetryInterlinear={() =>
-          setInterlinearRetryToken((n) => n + 1)
-        }
-        studyMode={studyMode && !displayPrefs.cleanReading}
-        verseDensityClasses={verseDensityClasses}
-        verses={verses}
-        wordHighlightsByKey={wordHighlightsByKey}
-      />
-
-      </div>
+      {readerColumnOrWorkspace}
 
       {/* Player inferior compacto de áudio do capítulo (Fase 3A) */}
       <ChapterAudioBar

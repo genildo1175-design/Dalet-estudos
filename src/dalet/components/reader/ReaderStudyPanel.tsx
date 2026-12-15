@@ -198,7 +198,13 @@ export function ReaderStudyPanel(props: ReaderStudyPanelProps) {
   );
 }
 
-function ReaderStudyPanelContent(
+/**
+ * Conteúdo da ferramenta sem a casca de janela: o Workspace do Modo
+ * Estudo (Lote 0) encaixa este mesmo componente no painel secundário,
+ * sem duplicar ferramenta. Fora do Workspace, `ReaderStudyPanel`
+ * continua abrindo na casca comum, como sempre.
+ */
+export function ReaderStudyPanelContent(
   props: PanelProps,
 ) {
   const { request } = props;

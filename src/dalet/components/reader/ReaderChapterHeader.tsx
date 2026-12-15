@@ -233,7 +233,7 @@ export function ReaderChapterHeader({
               aria-checked={studyMode}
               aria-label="Modo Estudo"
               onClick={() => setStudyMode((prev) => !prev)}
-              title="Destaca as palavras com ligação confirmada ao original (hebraico/grego)"
+              title="Ambiente de estudo com painéis lado a lado"
               className="flex items-center gap-2.5 rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] py-1.5 pl-1.5 pr-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] @max-[979px]:pr-1.5"
             >
               <span
