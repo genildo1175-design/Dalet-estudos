@@ -1,3 +1,5 @@
+import { dataPortal } from '../core/dataPortal';
+
 export type StrongLexiconArea = 'hebraico' | 'grego';
 
 export type StrongSearchMode = 'all' | 'code' | 'original' | 'portuguese';
@@ -439,21 +441,8 @@ export function parseStrongCode(
  * acervo demonstrativo (fallback) — um RPC que responde com 0 itens NÃO
  * é erro: significa apenas que não há resultado para a busca.
  */
-interface SupabaseEnvConfig {
-  url: string;
-  anonKey: string;
-}
-
-function readSupabaseConfig(): SupabaseEnvConfig | null {
-  const env = (import.meta as { env?: Record<string, string | undefined> }).env;
-  const url = env?.VITE_SUPABASE_URL?.trim();
-  const anonKey = env?.VITE_SUPABASE_ANON_KEY?.trim();
-  if (!url || !anonKey) return null;
-  return { url: url.replace(/\/+$/, ''), anonKey };
-}
-
 export function isSupabaseConfigured(): boolean {
-  return readSupabaseConfig() !== null;
+  return dataPortal.isConfigured();
 }
 
 interface RpcLexiconItem {
@@ -558,35 +547,28 @@ async function callLexiconRpc(
   offset: number,
   signal?: AbortSignal,
 ): Promise<{ items: RpcLexiconItem[]; totalCount: number }> {
-  const config = readSupabaseConfig();
-  if (!config) throw new Error('Supabase não configurado.');
   const rpc =
     area === 'hebraico'
       ? 'dalet_hebrew_lexicon_search'
       : 'dalet_greek_lexicon_search';
-  const res = await fetch(`${config.url}/rest/v1/rpc/${rpc}`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      apikey: config.anonKey,
-      Authorization: `Bearer ${config.anonKey}`,
-    },
-    body: JSON.stringify({
+  const { data: payload } = await dataPortal.rpcOrThrow<{
+    items?: RpcLexiconItem[];
+    total_count?: number;
+  }>(
+    rpc,
+    {
       p_term: term.trim(),
       p_mode: mode,
       p_pos: null,
       p_limit: limit,
       p_offset: offset,
-    }),
-    signal,
-  });
-  if (!res.ok) {
-    throw new Error(`RPC ${rpc} retornou HTTP ${res.status}.`);
-  }
-  const payload = (await res.json()) as {
-    items?: RpcLexiconItem[];
-    total_count?: number;
-  };
+    },
+    {
+      signal,
+      notConfiguredMessage: 'Supabase não configurado.',
+      httpMessage: (status) => `RPC ${rpc} retornou HTTP ${status}.`,
+    },
+  );
   const items = Array.isArray(payload?.items) ? payload.items : [];
   return {
     items,

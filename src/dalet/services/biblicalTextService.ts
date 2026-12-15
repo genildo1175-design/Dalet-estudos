@@ -1,6 +1,6 @@
 import type { BibleTranslationId } from '../core/biblicalContext';
 import { BIBLICAL_BOOKS, type BiblicalBook } from '../data/biblicalBooks';
-import { getSupabaseClient } from './supabaseClient';
+import { getSupabaseClient } from '../core/dataPortal';
 
 export type { BibleTranslationId } from '../core/biblicalContext';
 

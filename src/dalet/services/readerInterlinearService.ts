@@ -22,7 +22,7 @@
 import { createInterlinearProvider } from '../interlinear/interlinearProvider';
 import type { InterlinearWordToken } from '../data/interlinearData';
 import { firstDefinitionSense } from './discoverService';
-import { getPublicSupabaseConfig } from './supabaseClient';
+import { dataPortal } from '../core/dataPortal';
 
 export type ReaderInterlinearStatus =
   | 'ready'
@@ -45,8 +45,7 @@ async function fetchMeaningsPt(
   codes: string[],
 ): Promise<Map<string, string>> {
   const meaningByCode = new Map<string, string>();
-  const config = getPublicSupabaseConfig();
-  if (!config || codes.length === 0) return meaningByCode;
+  if (!dataPortal.isConfigured() || codes.length === 0) return meaningByCode;
   // Lotes para a URL não estourar em capítulo longo (Salmo 119 tem
   // centenas de códigos distintos).
   const CHUNK = 120;
@@ -58,20 +57,11 @@ async function fetchMeaningsPt(
       limit: String(CHUNK),
     });
     try {
-      const res = await fetch(
-        `${config.url}/rest/v1/strong_entries?${params.toString()}`,
-        {
-          headers: {
-            apikey: config.anonKey,
-            Authorization: `Bearer ${config.anonKey}`,
-          },
-        },
-      );
-      if (!res.ok) continue;
-      const rows = (await res.json()) as Array<{
-        strong_number: string;
-        definition_pt: string | null;
-      }>;
+      const resultado = await dataPortal.table<
+        Array<{ strong_number: string; definition_pt: string | null }>
+      >('strong_entries', params);
+      if (resultado.status !== 'ok') continue;
+      const rows = resultado.data;
       for (const row of rows) {
         const definitionPt = row.definition_pt?.trim();
         if (!definitionPt) continue;

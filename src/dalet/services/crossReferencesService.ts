@@ -8,6 +8,7 @@
  * A atribuição abaixo é exibida nas telas que usam a base (exigência
  * da licença CC BY).
  */
+import { dataPortal } from '../core/dataPortal';
 
 export const CROSS_REFERENCES_ATTRIBUTION =
   'Referências cruzadas: OpenBible.info (CC BY 4.0) — base clássica do Treasury of Scripture Knowledge, ordenadas pelos votos da comunidade.';
@@ -34,21 +35,8 @@ export interface CrossReferencesResult {
   totalCount: number;
 }
 
-interface SupabaseEnvConfig {
-  url: string;
-  anonKey: string;
-}
-
-function readSupabaseConfig(): SupabaseEnvConfig | null {
-  const env = (import.meta as { env?: Record<string, string | undefined> }).env;
-  const url = env?.VITE_SUPABASE_URL?.trim();
-  const anonKey = env?.VITE_SUPABASE_ANON_KEY?.trim();
-  if (!url || !anonKey) return null;
-  return { url: url.replace(/\/+$/, ''), anonKey };
-}
-
 export function isCrossReferencesConfigured(): boolean {
-  return readSupabaseConfig() !== null;
+  return dataPortal.isConfigured();
 }
 
 /**
@@ -63,36 +51,21 @@ export async function fetchCrossReferencesForVerse(
   limit = 20,
   offset = 0,
 ): Promise<CrossReferencesResult> {
-  const config = readSupabaseConfig();
-  if (!config) {
-    throw new Error('Supabase não configurado neste ambiente.');
-  }
-  const res = await fetch(
-    `${config.url}/rest/v1/rpc/dalet_cross_references_for_verse`,
-    {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        apikey: config.anonKey,
-        Authorization: `Bearer ${config.anonKey}`,
-      },
-      body: JSON.stringify({
-        p_book_id: bookId,
-        p_chapter: chapter,
-        p_verse: verse,
-        p_limit: limit,
-        p_offset: offset,
-        p_min_votes: 0,
-      }),
-    },
-  );
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status}`);
-  }
-  const data = (await res.json()) as {
+  const { data } = await dataPortal.rpcOrThrow<{
     items?: CrossReferenceItem[];
     total_count?: number;
-  } | null;
+  } | null>(
+    'dalet_cross_references_for_verse',
+    {
+      p_book_id: bookId,
+      p_chapter: chapter,
+      p_verse: verse,
+      p_limit: limit,
+      p_offset: offset,
+      p_min_votes: 0,
+    },
+    { notConfiguredMessage: 'Supabase não configurado neste ambiente.' },
+  );
   const items = Array.isArray(data?.items) ? data.items : [];
   return {
     items,

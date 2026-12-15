@@ -11,7 +11,7 @@
 
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
 import { searchDiscoverWords } from '../services/discoverService';
-import { getSupabaseClient } from '../services/supabaseClient';
+import { getSupabaseClient } from '../core/dataPortal';
 import {
   normalizarBusca,
   palavrasConsulta,

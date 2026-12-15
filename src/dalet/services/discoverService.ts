@@ -3,7 +3,7 @@ import {
   searchStrongEntriesFromSupabase,
   type StrongLexicalEntry,
 } from './strongLexiconService';
-import { getPublicSupabaseConfig } from './supabaseClient';
+import { dataPortal } from '../core/dataPortal';
 
 /**
  * Dados reais da tela Descobrir.
@@ -135,27 +135,15 @@ function mapRow(row: StrongEntryRow): DiscoverWord | null {
 async function fetchStrongRows(
   params: Record<string, string>,
 ): Promise<StrongEntryRow[]> {
-  const config = getPublicSupabaseConfig();
-  if (!config) {
-    throw new Error('Supabase não configurado neste ambiente.');
-  }
-
   const search = new URLSearchParams({ select: SELECT_FIELDS, ...params });
-  const response = await fetch(
-    `${config.url}/rest/v1/strong_entries?${search.toString()}`,
+  const { data: payload } = await dataPortal.tableOrThrow<unknown>(
+    'strong_entries',
+    search,
     {
-      headers: {
-        apikey: config.anonKey,
-        Authorization: `Bearer ${config.anonKey}`,
-      },
+      notConfiguredMessage: 'Supabase não configurado neste ambiente.',
+      httpMessage: (status) => `A base Strong respondeu HTTP ${status}.`,
     },
   );
-
-  if (!response.ok) {
-    throw new Error(`A base Strong respondeu HTTP ${response.status}.`);
-  }
-
-  const payload = (await response.json()) as unknown;
   return Array.isArray(payload) ? (payload as StrongEntryRow[]) : [];
 }
 

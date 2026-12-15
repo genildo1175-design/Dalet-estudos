@@ -10,6 +10,7 @@
  * Sem rede/base, cada seção volta vazia e a tela mostra o estado
  * honesto — nada é inventado.
  */
+import { dataPortal } from '../core/dataPortal';
 import { getBiblicalTextService } from './biblicalTextService';
 import {
   fetchCrossReferencesForVerse,
@@ -45,21 +46,6 @@ const FUNCTION_CODES = new Set([
   'H0595', 'H1931', 'H1961', 'G1510', 'H0559',
 ]);
 
-function readSupabaseConfig(): { url: string; anonKey: string } | null {
-  const env = (import.meta as { env?: Record<string, string | undefined> }).env;
-  const url = env?.VITE_SUPABASE_URL?.trim();
-  const anonKey = env?.VITE_SUPABASE_ANON_KEY?.trim();
-  if (!url || !anonKey) return null;
-  return { url: url.replace(/\/+$/, ''), anonKey };
-}
-
-function headers(config: { anonKey: string }) {
-  return {
-    apikey: config.anonKey,
-    Authorization: `Bearer ${config.anonKey}`,
-  };
-}
-
 /**
  * Palavras de conteúdo mais repetidas do capítulo, contadas token a
  * token no interlinear. Capítulo grande (ex.: Salmo 119) tem milhares
@@ -70,8 +56,7 @@ async function fetchChapterKeywords(
   chapter: number,
   limit = 8,
 ): Promise<ChapterKeyword[]> {
-  const config = readSupabaseConfig();
-  if (!config) return [];
+  if (!dataPortal.isConfigured()) return [];
   const params = new URLSearchParams({
     select: 'strong_number,original_word,transliteration',
     book_id: `eq.${bookId}`,
@@ -79,16 +64,15 @@ async function fetchChapterKeywords(
     strong_number: 'not.is.null',
     limit: '6000',
   });
-  const res = await fetch(
-    `${config.url}/rest/v1/interlinear_words?${params.toString()}`,
-    { headers: headers(config) },
-  );
-  if (!res.ok) return [];
-  const rows = (await res.json()) as Array<{
-    strong_number: string | null;
-    original_word: string;
-    transliteration: string | null;
-  }>;
+  const resultado = await dataPortal.table<
+    Array<{
+      strong_number: string | null;
+      original_word: string;
+      transliteration: string | null;
+    }>
+  >('interlinear_words', params);
+  if (resultado.status !== 'ok') return [];
+  const rows = resultado.data;
 
   const byCode = new Map<
     string,
@@ -117,19 +101,18 @@ async function fetchChapterKeywords(
       'strong_number,original_word,transliteration,definition_pt,definition_pt_status,occurrences_count',
     strong_number: `in.(${top.map(([code]) => code).join(',')})`,
   });
-  const entryRes = await fetch(
-    `${config.url}/rest/v1/strong_entries?${entryParams.toString()}`,
-    { headers: headers(config) },
-  );
-  if (!entryRes.ok) return [];
-  const entries = (await entryRes.json()) as Array<{
-    strong_number: string;
-    original_word: string;
-    transliteration: string | null;
-    definition_pt: string | null;
-    definition_pt_status: string | null;
-    occurrences_count: number | null;
-  }>;
+  const resultadoEntradas = await dataPortal.table<
+    Array<{
+      strong_number: string;
+      original_word: string;
+      transliteration: string | null;
+      definition_pt: string | null;
+      definition_pt_status: string | null;
+      occurrences_count: number | null;
+    }>
+  >('strong_entries', entryParams);
+  if (resultadoEntradas.status !== 'ok') return [];
+  const entries = resultadoEntradas.data;
   const entryByCode = new Map(
     entries.map((e) => [e.strong_number.toUpperCase(), e]),
   );
