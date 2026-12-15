@@ -81,6 +81,24 @@ export interface WorkspacePanelSeed {
   term?: string;
   strongCode?: string;
   referenceLabel?: string;
+  /** Ficha da palavra clicada no texto (painel do Ambiente). */
+  wordContext?: {
+    word: string;
+    bookId: string;
+    bookName: string;
+    chapter: number;
+    verse: number;
+    verseText: string;
+    translationLabel: string;
+    wordContentIndex?: number | null;
+  };
+  nonce: number;
+}
+
+/** Pedido de abrir a ficha da palavra num painel do Ambiente. */
+export interface WorkspaceWordStudyRequest {
+  context: NonNullable<WorkspacePanelSeed['wordContext']>;
+  initialStrongCode?: string | null;
   nonce: number;
 }
 

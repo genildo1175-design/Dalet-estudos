@@ -374,7 +374,7 @@ export function ExegesisLabView({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="@container min-w-0 space-y-6">
       {/* Cabeçalho e seletor de passagem bíblica */}
       <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6">
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--dalet-border)] pb-4">
@@ -537,9 +537,9 @@ export function ExegesisLabView({
       )}
 
       {!isLoadingDossier && dossier && (
-        <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
+        <div className="grid min-w-0 grid-cols-1 gap-6 @[900px]:grid-cols-12">
           {/* Estrutura exegética em 7 etapas */}
-          <div className="space-y-6 xl:col-span-8">
+          <div className="min-w-0 space-y-6 @[900px]:col-span-8">
             {/* Etapa 1: Texto bíblico */}
             <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--dalet-border)] pb-3">
@@ -944,8 +944,8 @@ export function ExegesisLabView({
           </div>
 
           {/* Assistência Gemini à direita */}
-          <div className="xl:col-span-4">
-            <div className="xl:sticky xl:top-6">
+          <div className="@[900px]:col-span-4">
+            <div className="@[900px]:sticky @[900px]:top-6">
               <ExegesisGeminiPanel
                 dossier={dossier}
                 assistResult={geminiResult}

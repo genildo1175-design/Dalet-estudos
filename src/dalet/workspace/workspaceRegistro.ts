@@ -83,6 +83,7 @@ export const WORKSPACE_CATALOG_MODULES: WorkspaceModuleEntry[] = [
   { id: 'catalogo:lexico-hebraico', label: 'Léxico Hebraico', category: 'Idiomas originais', role: 'secundario', kind: 'catalogo' },
   { id: 'catalogo:lexico-grego', label: 'Léxico Grego', category: 'Idiomas originais', role: 'secundario', kind: 'catalogo' },
   { id: 'catalogo:strong', label: 'Dicionário Strong', category: 'Análise lexical', role: 'secundario', kind: 'catalogo' },
+  { id: 'catalogo:ficha-palavra', label: 'Ficha da palavra', category: 'Análise lexical', role: 'secundario', kind: 'catalogo' },
   { id: 'catalogo:morfologia', label: 'Análise Morfológica', category: 'Análise lexical', role: 'secundario', kind: 'catalogo' },
   { id: 'catalogo:concordancia', label: 'Concordância Bíblica', category: 'Referências e concordância', role: 'secundario', kind: 'catalogo' },
   { id: 'catalogo:referencias-cruzadas', label: 'Referências Cruzadas', category: 'Referências e concordância', role: 'secundario', kind: 'catalogo' },

@@ -380,7 +380,7 @@ export function ConcordanceView({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="@container min-w-0 space-y-6">
       {/* Cabeçalho editorial do módulo */}
       <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6">
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--dalet-border)] pb-4">
@@ -489,7 +489,7 @@ export function ConcordanceView({
           </p>
 
           {/* Barra de filtros estruturais */}
-          <div className="grid grid-cols-1 gap-3 border-t border-[var(--dalet-border)] pt-4 sm:grid-cols-2 lg:grid-cols-6">
+          <div className="grid grid-cols-1 gap-3 border-t border-[var(--dalet-border)] pt-4 @[560px]:grid-cols-2 @[900px]:grid-cols-6">
             {/* Testamento */}
             <div className="lg:col-span-2">
               <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--dalet-text-subtle)]">
@@ -658,8 +658,8 @@ export function ConcordanceView({
       </section>
 
       {/* Área principal de resultados + histórico lateral */}
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-        <div className="space-y-4 xl:col-span-8">
+      <div className="grid min-w-0 grid-cols-1 gap-6 @[900px]:grid-cols-12">
+        <div className="min-w-0 space-y-4 @[900px]:col-span-8">
           {/* Barra de sumário e contagem */}
           {response && (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 py-3 text-xs">
@@ -946,7 +946,7 @@ export function ConcordanceView({
         </div>
 
         {/* Coluna lateral: Histórico de pesquisas */}
-        <aside className="xl:col-span-4">
+        <aside className="@[900px]:col-span-4">
           <div className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5">
             <div className="flex items-center justify-between gap-2 border-b border-[var(--dalet-border)] pb-3">
               <div className="flex items-center gap-2">
