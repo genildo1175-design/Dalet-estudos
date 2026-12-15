@@ -1,6 +1,6 @@
 {
   "geradoEm": "2026-12-15",
-  "nota": "Dívida de fronteira conhecida do Lote 1 do isolamento do core. Exceções só podem diminuir; aumentar exige edição manual revisada deste arquivo.",
+  "nota": "Dívida de fronteira conhecida do isolamento do core (Lote 1, reduzida nos lotes seguintes). Exceções só podem diminuir; aumentar exige edição manual revisada deste arquivo.",
   "arestasExcecao": [
     "core->feature: src/dalet/components/VerseScopeSheet.tsx -> src/dalet/exegesis/contracts",
     "core->feature: src/dalet/components/VerseScopeSheet.tsx -> src/dalet/exegesis/exegesisProvider",
@@ -83,21 +83,6 @@
   ],
   "supabasePermitido": [
     "api/_lib/bibleHandlers.ts",
-    "api/_lib/grounding.ts",
-    "src/dalet/busca/concordanciaPalavra.ts",
-    "src/dalet/concordance/supabaseProvider.ts",
-    "src/dalet/cross-references/crossRefProvider.ts",
-    "src/dalet/greek-lexicon/lexiconProvider.ts",
-    "src/dalet/hebrew-lexicon/lexiconProvider.ts",
-    "src/dalet/interlinear/interlinearProvider.ts",
-    "src/dalet/morphology/morphologyProvider.ts",
-    "src/dalet/services/advancedSearchService.ts",
-    "src/dalet/services/crossReferencesService.ts",
-    "src/dalet/services/discoverService.ts",
-    "src/dalet/services/passageDiscoverService.ts",
-    "src/dalet/services/readerInterlinearService.ts",
-    "src/dalet/services/strongLexiconService.ts",
-    "src/dalet/services/supabaseClient.ts",
-    "src/dalet/services/wordStudyService.ts"
+    "api/_lib/grounding.ts"
   ]
 }

@@ -2,7 +2,7 @@ import {
   BIBLICAL_BOOKS,
   type BiblicalBook,
   type BiblicalTestament,
-} from '../data/biblicalBooks';
+} from './biblicalBooks';
 import type { BibleTranslationId } from './biblicalContext';
 import type { DaletModuleId, DaletToolItem } from './navigation';
 

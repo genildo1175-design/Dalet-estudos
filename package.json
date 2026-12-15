@@ -13,7 +13,8 @@
     "tipos": "tsc --noEmit",
     "fronteiras": "node scripts/check-fronteiras.mjs",
     "fronteiras:baseline": "node scripts/check-fronteiras.mjs --write-baseline",
-    "check": "npm run fronteiras && npm run lint && npm run build"
+    "check": "npm run fronteiras && npm run portal && npm run lint && npm run build",
+    "portal": "tsx scripts/check-portal-dados.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

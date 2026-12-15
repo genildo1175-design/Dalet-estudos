@@ -13,9 +13,8 @@
  *   preguiçoso (React.lazy); import estático de entrada ali é proibido.
  * - core/ é mais duro que o núcleo antigo: não importa ferramenta, entrada
  *   nem as pastas do núcleo antigo (components, navigation, registry,
- *   services, types, ui, interfaces). Única ponte temporária: data/
- *   (acervo compartilhado, ex.: catálogo dos 66 livros), que o lote do
- *   portal de dados deve resolver.
+ *   services, types, ui, interfaces, data). A ponte temporária para data/
+ *   foi resolvida no Lote 3 (catálogo dos 66 livros mora em core/).
  * - entrada (modules/): um arquivo por módulo; entrada NÃO importa outra entrada.
  * - feature (ferramentas/domínios): archaeology, assistant, atlas, biblioteca,
  *   busca, calendar, characters, chronology, civilizations, commentary-library,
@@ -25,8 +24,10 @@
  *   Feature NÃO importa outra feature nem entrada; fala com o core.
  * - api/ (servidor): só importa de src/ a zona data (acervo compartilhado).
  *
- * Supabase/REST: só os arquivos da lista permitida na baseline podem conter
- * '/rest/v1' ou '@supabase/supabase-js'. Lugar novo chamando o banco = falha.
+ * Supabase/REST: só o portal de dados do core (core/dataPortal.ts, lugar
+ * designado desde o Lote 3) e os arquivos da lista permitida na baseline
+ * podem conter '/rest/v1' ou '@supabase/supabase-js'. Lugar novo chamando
+ * o banco fora do portal = falha.
  *
  * Baseline (scripts/fronteiras-baseline.json, datada): dívida atual explícita,
  * aresta por aresta. A cerca nasce verde sem esconder dívida:
@@ -47,7 +48,9 @@ const BASELINE_PATH = join(ROOT, 'scripts', 'fronteiras-baseline.json');
 const CORE = new Set(['core', 'components', 'navigation', 'registry', 'services', 'types', 'ui', 'interfaces', 'data']);
 // Pastas do núcleo antigo que core/ não pode importar (data/ é a ponte
 // temporária até o lote do portal de dados).
-const CORE_ANTIGO = new Set(['components', 'navigation', 'registry', 'services', 'types', 'ui', 'interfaces']);
+const CORE_ANTIGO = new Set(['components', 'navigation', 'registry', 'services', 'types', 'ui', 'interfaces', 'data']);
+// Lugar designado do Supabase/REST no cliente (Lote 3): o portal de dados.
+const PORTAL_DADOS = 'src/dalet/core/dataPortal.ts';
 const FEATURE = new Set([
   'archaeology', 'assistant', 'atlas', 'biblioteca', 'busca', 'calendar', 'characters',
   'chronology', 'civilizations', 'commentary-library', 'concordance', 'cross-references',
@@ -87,7 +90,7 @@ function collect() {
   const restFiles = new Set(); // arquivos que chamam Supabase/REST
   for (const file of files) {
     const text = readFileSync(join(ROOT, file), 'utf8');
-    if (REST_RE.test(text)) restFiles.add(file);
+    if (REST_RE.test(text) && file !== PORTAL_DADOS) restFiles.add(file);
     for (const match of text.matchAll(IMPORT_RE)) {
       const [, prefix, spec] = match;
       let target;
@@ -136,7 +139,7 @@ if (writeBaseline) {
   }
   const baseline = {
     geradoEm: '2026-12-15',
-    nota: 'Dívida de fronteira conhecida do Lote 1 do isolamento do core. Exceções só podem diminuir; aumentar exige edição manual revisada deste arquivo.',
+    nota: 'Dívida de fronteira conhecida do isolamento do core (Lote 1, reduzida nos lotes seguintes). Exceções só podem diminuir; aumentar exige edição manual revisada deste arquivo.',
     arestasExcecao: current.edges,
     supabasePermitido: current.restFiles,
   };

@@ -2,7 +2,8 @@
 
 Isolamento do core (15 dez 2026, aprovado por Genildo): Lote 1 criou a cerca
 automática e o CI; Lote 2 criou a pasta `src/dalet/core/` com os contratos do
-núcleo. Este documento é o mapa; a cerca é `scripts/check-fronteiras.mjs`
+núcleo; Lote 3 criou o portal de dados único no core (preparado localmente,
+aguardando aprovação de Genildo para publicar). Este documento é o mapa; a cerca é `scripts/check-fronteiras.mjs`
 (`npm run fronteiras`), rodada também no CI (`.github/workflows/ci.yml`).
 Nada aqui muda comportamento nem tela: é proteção e organização para os lotes
 seguintes do isolamento.
@@ -23,19 +24,21 @@ depender de ferramenta, entrada nem das pastas do núcleo antigo:
 | `homeTheme.ts` | Tema do app (claro/linho/escuro/preto, salvo no aparelho) |
 | `biblicalContext.ts` | Contexto bíblico compartilhado (`BibleTranslationId`) |
 | `studyContextBridge.ts` | Entrega de contexto de estudo entre módulos (handoff) |
+| `biblicalBooks.ts` | Catálogo dos 66 livros (veio de `data/` no Lote 3) |
+| `dataPortal.ts` | Portal de dados único: Supabase REST/RPC, cabeçalhos, configuração, cliente compartilhado, cache opt-in, cancelamento e erro tipado (Lote 3) |
 | `bibleReference.ts` | Reconhecimento leve de referência bíblica ("Romanos 8:1") |
 
 Regras desta pasta, cobradas pela cerca:
 
 - `core/` não importa módulo de entrada, ferramenta nem as pastas do núcleo
   antigo (`components`, `navigation`, `registry`, `services`, `types`, `ui`,
-  `interfaces`).
+  `interfaces`, `data`).
 - Única exceção de desenho: `core/modulesRegistry.ts` importa as entradas
   somente com `import()` preguiçoso (`React.lazy`); import estático ali é
   proibido, para o pacote inicial não arrastar os 34 módulos.
-- Única ponte temporária: `data/` (acervo compartilhado — hoje só o catálogo
-  dos 66 livros, usado por `studyContextBridge.ts`). O lote do portal de
-  dados deve resolver essa ponte.
+- A ponte temporária para `data/` foi resolvida no Lote 3: o catálogo dos 66
+  livros mora em `core/biblicalBooks.ts` (o lugar antigo reexporta) e a cerca
+  agora proíbe `core/` → `data/` também.
 - Sem arquivo `index.ts` de barril de propósito: importar direto do arquivo
   do contrato evita arrastar o registro de módulos para quem só quer um tipo
   e protege o pacote inicial.
@@ -86,12 +89,13 @@ cada parte:
    `core/modulesRegistry.ts` importa as entradas somente com `import()`
    preguiçoso (`React.lazy`); import estático de módulo no registro é proibido.
 3. `core/` não importa as pastas do núcleo antigo (`components`, `navigation`,
-   `registry`, `services`, `types`, `ui`, `interfaces`); só `data/` como ponte
-   temporária até o portal de dados.
+   `registry`, `services`, `types`, `ui`, `interfaces`, `data`).
 4. Ferramenta não importa outra ferramenta nem entrada; fala com o core.
 5. `api/` só importa `data` de `src/`.
-6. Supabase/REST (`/rest/v1`, `@supabase/supabase-js`) só nos arquivos da lista
-   permitida da baseline. Lugar novo chamando o banco quebra a cerca.
+6. Supabase/REST (`/rest/v1`, `@supabase/supabase-js`) no cliente só no portal
+   de dados designado (`core/dataPortal.ts`); fora dele, só os arquivos da
+   lista permitida da baseline (hoje só o servidor `api/`). Lugar novo
+   chamando o banco fora do portal quebra a cerca.
 
 ## Baseline: dívida explícita, só diminui
 
@@ -105,13 +109,13 @@ esconder dívida:
   conhecendo o provedor interlinear, comentários do Mackintosh lendo os arquivos
   da prateleira) e 3 ferramenta→entrada (painéis do Workspace reaproveitando
   módulos inteiros: Interlinear, Pesquisa Avançada e Strong).
-- **17 arquivos com Supabase/REST permitido**: 8 serviços, 6 provedores de
-  ferramenta, a concordância da busca e 2 arquivos do servidor.
+- **2 arquivos com Supabase/REST permitido**: só os 2 do servidor (`api/`).
 
-O Lote 2 não mudou a baseline (78/17 antes e depois): os contratos movidos não
-participavam de nenhuma aresta de exceção, e as reexportações temporárias
-mantêm os caminhos antigos vivos. A redução vem nos lotes que migrarem
-importadores, criarem o portal de dados e derem dono único ao Strong.
+Histórico: a baseline nasceu 78/17 no Lote 1; o Lote 2 não a mudou (78/17);
+o Lote 3 (portal de dados) tirou os 15 arquivos do cliente da lista
+permitida, ficando **78 arestas / 2 arquivos** — as arestas de exceção de
+import não mudaram neste lote, pois as migrações foram de chamada de dados,
+não de import entre ferramentas.
 
 A cerca falha se surgir violação nova **e** se uma exceção da baseline sumir sem
 ser removida dela — ou seja, exceção resolvida tem que sair da lista, e a lista
@@ -120,13 +124,16 @@ resultado for subconjunto da atual; aumentar exceção exige editar o JSON à m�
 em revisão, com justificativa. Nos lotes seguintes do isolamento (portal de
 dados, Strong com dono único, destinos tipados, registro de armazenamento,
 quebra do Leitor, casca enxuta), cada lote deve fazer a baseline encolher,
-nunca crescer.
+nunca crescer. O portal de dados tem prova própria em
+`scripts/check-portal-dados.ts` (`npm run portal`, incluído no
+`npm run check`): casos controlados sem rede real provando que falha de
+consulta nunca vira ausência (404/406 = `absent`; HTTP/rede/cancelamento/
+resposta inválida = `error` tipado; sem configuração = `not_configured`).
 
 ## O que ficou para os lotes seguintes
 
 - Migrar os importadores antigos para `core/` e remover as reexportações
   temporárias (com isso `navigation/`, `registry/` e `types/` somem).
-- Ponte `core/` → `data/biblicalBooks.ts`: resolver no lote do portal de dados.
 - `interfaces/biblicalLibraryBridge.ts` continua fora do `core/` (conhece o
   acervo da Biblioteca); destino no lote da casca enxuta.
 - Destinos internos por texto sem tipo (`sectionId` e semelhantes): lote dos
