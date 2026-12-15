@@ -169,6 +169,19 @@ export function WorkspaceAmbientesMenu(props: WorkspaceAmbientesMenuProps) {
     }
   };
 
+  /** Descarta as alterações pendentes e volta à estação salva. */
+  const descartarAlteracoes = () => {
+    if (!ativo) return;
+    props.onConfigChange(structuredClone(ativo.config));
+    if (ativo.primaryReference) {
+      props.onJumpPrimary(ativo.primaryReference);
+    }
+    setActiveAmbiente(ativo);
+    setMensagem(
+      `Alterações descartadas; "${ativo.name}" voltou ao que estava salvo.`,
+    );
+  };
+
   const duplicar = (ambiente: WorkspaceEnvironment) => {
     const now = Date.now();
     const copia: WorkspaceEnvironment = {
@@ -327,9 +340,14 @@ export function WorkspaceAmbientesMenu(props: WorkspaceAmbientesMenuProps) {
         </p>
       )}
       {ativo && pendentes && (
-        <button type="button" className={botaoPrincipal} onClick={salvarAlteracoes}>
-          Salvar alterações em “{ativo.name}”
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className={botaoPrincipal} onClick={salvarAlteracoes}>
+            Salvar alterações em “{ativo.name}”
+          </button>
+          <button type="button" className={botao} onClick={descartarAlteracoes}>
+            Descartar alterações
+          </button>
+        </div>
       )}
 
       <div className="flex flex-wrap items-center gap-2">
@@ -557,6 +575,18 @@ export function WorkspaceAmbientesMenu(props: WorkspaceAmbientesMenuProps) {
             }}
           >
             Sim, abandonar
+          </button>
+          <button
+            type="button"
+            className={botao}
+            onClick={() => {
+              const acao = confirmandoAbandono;
+              setConfirmandoAbandono(null);
+              descartarAlteracoes();
+              acao();
+            }}
+          >
+            Descartar e continuar
           </button>
           <button
             type="button"

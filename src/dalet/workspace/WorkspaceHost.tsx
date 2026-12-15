@@ -219,13 +219,24 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
   const selectModule = (slot: number, moduleId: string) => {
     const panelModuleIds = [...config.panelModuleIds];
     const outro = panelModuleIds.indexOf(moduleId);
+    // A Ficha da Palavra guardada acompanha a ferramenta ao trocar
+    // de lugar; sair da ficha sem troca descarta a palavra guardada.
+    const panelWordStudies = { ...config.panelWordStudies };
     if (outro >= 0 && outro !== slot) {
       // Troca de lugar em vez de duplicar leitura ou ferramenta.
       // A sincronização é do lugar de painel e fica onde está.
       panelModuleIds[outro] = panelModuleIds[slot];
+      const aqui = panelWordStudies[slot];
+      const la = panelWordStudies[outro];
+      if (la) panelWordStudies[slot] = la;
+      else delete panelWordStudies[slot];
+      if (aqui) panelWordStudies[outro] = aqui;
+      else delete panelWordStudies[outro];
+    } else if (moduleId !== 'catalogo:ficha-palavra') {
+      delete panelWordStudies[slot];
     }
     panelModuleIds[slot] = moduleId;
-    onConfigChange({ ...config, panelModuleIds });
+    onConfigChange({ ...config, panelModuleIds, panelWordStudies });
   };
 
   /**
@@ -264,12 +275,37 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
             docked.find((slot) => slot !== fromSlot) ??
             fromSlot;
           const atual = panelModuleIds.indexOf(moduleId);
+          const panelWordStudies = { ...config.panelWordStudies };
           if (atual >= 0 && atual !== target) {
             panelModuleIds[atual] = panelModuleIds[target];
+            const aqui = panelWordStudies[target];
+            const la = panelWordStudies[atual];
+            if (la) panelWordStudies[target] = la;
+            else delete panelWordStudies[target];
+            if (aqui) panelWordStudies[atual] = aqui;
+            else delete panelWordStudies[atual];
+          } else if (moduleId !== 'catalogo:ficha-palavra') {
+            delete panelWordStudies[target];
           }
           panelModuleIds[target] = moduleId;
-          next = { ...config, panelModuleIds };
+          next = { ...config, panelModuleIds, panelWordStudies };
         }
+      }
+      // Ficha da Palavra aberta entra no contrato do ambiente:
+      // palavra, referência e código ficam na configuração, para
+      // salvar/restaurar/exportar reabrir a mesma ficha.
+      if (moduleId === 'catalogo:ficha-palavra' && seed?.wordContext) {
+        next = {
+          ...next,
+          panelWordStudies: {
+            [target]: {
+              wordContext: seed.wordContext,
+              ...(seed.strongCode
+                ? { strongCode: seed.strongCode }
+                : {}),
+            },
+          },
+        };
       }
       setSeeds((prev) => ({
         ...prev,
@@ -342,6 +378,12 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
         ...config,
         layout: 'dupla-vertical',
         panelModuleIds,
+        panelWordStudies: {
+          1: {
+            wordContext: wordStudyRequest.context,
+            ...(code ? { strongCode: code } : {}),
+          },
+        },
       });
       return;
     }
@@ -587,7 +629,18 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
               label={entry.label}
               context={panelContext}
               contextLabel={label}
-              seed={seeds[slot]}
+              seed={
+                entry.id === 'catalogo:ficha-palavra' &&
+                config.panelWordStudies?.[slot]
+                  ? {
+                      wordContext:
+                        config.panelWordStudies[slot].wordContext,
+                      strongCode:
+                        config.panelWordStudies[slot].strongCode,
+                      nonce: seeds[slot]?.nonce ?? 0,
+                    }
+                  : seeds[slot]
+              }
               onJumpToReference={(bookId, chapter, verse) =>
                 navigatePanel(slot, bookId, chapter, verse)
               }
