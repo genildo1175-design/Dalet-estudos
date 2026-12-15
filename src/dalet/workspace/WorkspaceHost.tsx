@@ -1,5 +1,5 @@
 /**
- * Hospedeiro do Workspace dentro do Leitor (Lotes 0, 1 e 2).
+ * Hospedeiro do Workspace dentro do Leitor (Lotes 0, 1, 2 e 3).
  *
  * Liga o motor (`DaletWorkspace`) ao conteúdo real: cada lugar de
  * painel mostra a Bíblia (a coluna de leitura que o Leitor passa
@@ -12,14 +12,42 @@
  * nem uma ferramenta. Pedido de abertura vindo de uma ferramenta
  * (ex.: Strong a partir do Interlinear) reaproveita o lugar onde a
  * ferramenta já está ou ocupa outro lugar visível, com a semente do
- * pedido. Este arquivo só é importado com `React.lazy` pelo Leitor,
- * junto do motor e da biblioteca de divisórias.
+ * pedido.
+ *
+ * Lote 3 — sincronização: cada painel acompanha a Bíblia
+ * principal, fica independente ou pertence a um grupo com
+ * referência própria (`workspaceSync.ts` é o distribuidor
+ * central). Só o painel principal atualiza a posição global de
+ * leitura; navegação dentro de painel independente ou de grupo
+ * muda só o contexto dele/do grupo. Este arquivo só é importado
+ * com `React.lazy` pelo Leitor, junto do motor e da biblioteca de
+ * divisórias.
  */
-import { useCallback, useRef, useState, type ReactNode } from 'react';
-import type { BiblicalBook, ReaderVerse } from '../data/biblicalBooks';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
+import {
+  BIBLICAL_BOOKS,
+  type BiblicalBook,
+  type ReaderVerse,
+} from '../data/biblicalBooks';
 import { ReaderStudyPanelContent } from '../components/reader/ReaderStudyPanel';
+import {
+  getBiblicalTextService,
+  type BibleTranslationId,
+} from '../services/biblicalTextService';
+import {
+  headingsForChapter,
+  loadSectionHeadings,
+} from '../services/sectionHeadingsService';
 import { DaletWorkspace } from './DaletWorkspace';
 import { WorkspaceCatalogPanel } from './WorkspaceCatalogPanel';
+import { WorkspaceSyncControl } from './WorkspaceSyncControl';
 import { workspaceVisibleSlots } from './workspaceLayouts';
 import {
   WORKSPACE_ALL_MODULES,
@@ -29,10 +57,23 @@ import {
   workspaceToolModule,
 } from './workspaceRegistro';
 import {
+  applyPanelNavigation,
+  createSyncGroup,
+  deleteSyncGroup,
+  panelSyncOf,
+  renameSyncGroup,
+  resolvePanelSyncContext,
+  setPanelSyncMode,
+  syncGroupOf,
+  syncReferenceRevision,
+  workspaceSyncColorHex,
+} from './workspaceSync';
+import {
   WORKSPACE_PANEL_SLOTS,
   type PanelContext,
   type WorkspaceConfig,
   type WorkspacePanelSeed,
+  type WorkspaceSyncReference,
 } from './workspaceTipos';
 
 export interface WorkspaceHostProps {
@@ -53,18 +94,117 @@ export interface WorkspaceHostProps {
   onOpenAtlas: () => void;
 }
 
+interface PanelChapterData {
+  verses: ReaderVerse[];
+  headings: Map<number, string>;
+}
+
+function referenceLabelOf(reference: WorkspaceSyncReference): string {
+  const book =
+    BIBLICAL_BOOKS.find((entry) => entry.id === reference.bookId) ??
+    BIBLICAL_BOOKS[0];
+  return reference.verse
+    ? `${book.name} ${reference.chapter}:${reference.verse}`
+    : `${book.name} ${reference.chapter}`;
+}
+
+function chapterKey(reference: WorkspaceSyncReference): string {
+  return `${reference.translationId}:${reference.bookId}:${reference.chapter}`;
+}
+
 export function WorkspaceHost(props: WorkspaceHostProps) {
   const { config, onConfigChange, context, contextLabel, primary } = props;
   const [seeds, setSeeds] = useState<
     Record<number, WorkspacePanelSeed>
   >({});
   const seedNonceRef = useRef(0);
+  // Capítulos de contextos independentes/de grupo, por referência.
+  // Só lugares visíveis buscam; lugar fora do modelo não recebe
+  // evento nem faz requisição.
+  const [chapterData, setChapterData] = useState<
+    Record<string, PanelChapterData>
+  >({});
+  const [chapterErrors, setChapterErrors] = useState<
+    Record<string, boolean>
+  >({});
+  const [retryToken, setRetryToken] = useState(0);
+
+  const visibleSlots = useMemo(
+    () => workspaceVisibleSlots(config.layout),
+    [config.layout],
+  );
+
+  const effective = useMemo(
+    () =>
+      Array.from({ length: WORKSPACE_PANEL_SLOTS }, (_, slot) =>
+        resolvePanelSyncContext(config, slot, context),
+      ),
+    [config, context],
+  );
+
+  const neededChapters = useMemo(() => {
+    const needed = new Map<string, WorkspaceSyncReference>();
+    for (const slot of visibleSlots) {
+      const entry = workspaceModuleEntry(
+        config.panelModuleIds[slot] ?? WORKSPACE_PRIMARY_MODULE.id,
+      );
+      if (entry.kind !== 'ferramenta-leitor') continue;
+      const { reference, followsPrimary } = effective[slot];
+      if (!followsPrimary) needed.set(chapterKey(reference), reference);
+    }
+    return needed;
+  }, [visibleSlots, config.panelModuleIds, effective]);
+
+  useEffect(() => {
+    let active = true;
+    for (const [key, reference] of neededChapters) {
+      if (chapterData[key]) continue;
+      const translationId = (
+        reference.translationId === 'CVC' ? 'CVC' : 'ARC'
+      ) as BibleTranslationId;
+      Promise.all([
+        getBiblicalTextService().getChapterVerses(
+          reference.bookId,
+          reference.chapter,
+          translationId,
+        ),
+        loadSectionHeadings(reference.bookId),
+      ])
+        .then(([result, headings]) => {
+          if (!active) return;
+          setChapterData((prev) => ({
+            ...prev,
+            [key]: {
+              verses: result.verses.map((verse) => ({
+                number: verse.verseNumber,
+                text: verse.text,
+                translationCode: verse.translationId,
+                crossRefHints: [],
+              })),
+              headings: headingsForChapter(headings, reference.chapter),
+            },
+          }));
+          setChapterErrors((prev) => ({ ...prev, [key]: false }));
+        })
+        .catch(() => {
+          if (active) {
+            setChapterErrors((prev) => ({ ...prev, [key]: true }));
+          }
+        });
+    }
+    return () => {
+      active = false;
+    };
+    // chapterData fora das dependências: só busca o que falta.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [neededChapters, retryToken]);
 
   const selectModule = (slot: number, moduleId: string) => {
     const panelModuleIds = [...config.panelModuleIds];
     const outro = panelModuleIds.indexOf(moduleId);
     if (outro >= 0 && outro !== slot) {
       // Troca de lugar em vez de duplicar leitura ou ferramenta.
+      // A sincronização é do lugar de painel e fica onde está.
       panelModuleIds[outro] = panelModuleIds[slot];
     }
     panelModuleIds[slot] = moduleId;
@@ -113,39 +253,101 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
     [config, onConfigChange],
   );
 
-  const panelHeader = (slot: number, moduleId: string) => (
-    <div className="flex shrink-0 items-center gap-2 border-b border-[var(--dalet-border)] px-3 py-1.5">
-      <label
-        htmlFor={`dalet-workspace-module-${slot}`}
-        className="shrink-0 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--dalet-gold-700)]"
-      >
-        Painel {slot + 1}
-      </label>
-      <select
-        id={`dalet-workspace-module-${slot}`}
-        aria-label={`Ferramenta do painel ${slot + 1}`}
-        value={moduleId}
-        onChange={(event) => selectModule(slot, event.target.value)}
-        className="min-h-[40px] min-w-0 flex-1 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-2 text-sm text-[var(--dalet-ink)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-      >
-        {WORKSPACE_MODULE_CATEGORIES.map((category) => {
-          const entries = WORKSPACE_ALL_MODULES.filter(
-            (entry) => entry.category === category,
-          );
-          if (entries.length === 0) return null;
-          return (
-            <optgroup key={category} label={category}>
-              {entries.map((entry) => (
-                <option key={entry.id} value={entry.id}>
-                  {entry.label}
-                </option>
-              ))}
-            </optgroup>
-          );
-        })}
-      </select>
-    </div>
+  /**
+   * Navegação pedida dentro de um painel, pela política do Lote 3:
+   * sincronizado move a Bíblia principal; independente e grupo
+   * mudam só o próprio contexto, sem tocar a posição global.
+   */
+  const navigatePanel = useCallback(
+    (slot: number, bookId: string, chapter: number, verse: number) => {
+      const reference: WorkspaceSyncReference = {
+        bookId,
+        chapter,
+        verse,
+        translationId: effective[slot].reference.translationId,
+      };
+      const result = applyPanelNavigation(config, slot, reference);
+      if (result.target === 'principal') {
+        props.onJumpToReference(bookId, chapter, verse);
+      } else if (result.config !== config) {
+        onConfigChange(result.config);
+      }
+    },
+    [config, effective, onConfigChange, props],
   );
+
+  const panelHeader = (slot: number, moduleId: string) => {
+    const isPrimary =
+      workspaceModuleEntry(moduleId).kind === 'leitor';
+    const { reference } = effective[slot];
+    return (
+      <div className="flex shrink-0 items-center gap-2 border-b border-[var(--dalet-border)] px-3 py-1.5">
+        <label
+          htmlFor={`dalet-workspace-module-${slot}`}
+          className="shrink-0 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--dalet-gold-700)]"
+        >
+          Painel {slot + 1}
+        </label>
+        <select
+          id={`dalet-workspace-module-${slot}`}
+          aria-label={`Ferramenta do painel ${slot + 1}`}
+          value={moduleId}
+          onChange={(event) => selectModule(slot, event.target.value)}
+          className="min-h-[40px] min-w-0 flex-1 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-2 text-sm text-[var(--dalet-ink)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+        >
+          {WORKSPACE_MODULE_CATEGORIES.map((category) => {
+            const entries = WORKSPACE_ALL_MODULES.filter(
+              (entry) => entry.category === category,
+            );
+            if (entries.length === 0) return null;
+            return (
+              <optgroup key={category} label={category}>
+                {entries.map((entry) => (
+                  <option key={entry.id} value={entry.id}>
+                    {entry.label}
+                  </option>
+                ))}
+              </optgroup>
+            );
+          })}
+        </select>
+        {!isPrimary && (
+          <WorkspaceSyncControl
+            slot={slot}
+            sync={panelSyncOf(config, slot)}
+            groups={config.syncGroups ?? []}
+            referenceLabel={referenceLabelOf(reference)}
+            onSetMode={(next) =>
+              onConfigChange(
+                setPanelSyncMode(config, slot, next, reference),
+              )
+            }
+            onCreateGroup={() =>
+              onConfigChange(createSyncGroup(config, slot, reference))
+            }
+            onRenameGroup={(groupId, name) =>
+              onConfigChange(renameSyncGroup(config, groupId, name))
+            }
+            onDeleteGroup={(groupId) =>
+              onConfigChange(deleteSyncGroup(config, groupId))
+            }
+            onGoToReference={(input) => {
+              const resolved =
+                getBiblicalTextService().resolveReference(input);
+              if (!resolved) return false;
+              navigatePanel(
+                slot,
+                resolved.book.id,
+                resolved.chapter,
+                resolved.verse,
+              );
+              return true;
+            }}
+          />
+        )}
+      </div>
+    );
+  };
 
   const panels = Array.from({ length: WORKSPACE_PANEL_SLOTS }, (_, slot) => {
     const moduleId = config.panelModuleIds[slot] ?? WORKSPACE_PRIMARY_MODULE.id;
@@ -158,17 +360,126 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
         </div>
       );
     }
+    const { reference, followsPrimary } = effective[slot];
+    const sync = panelSyncOf(config, slot);
+    const group =
+      sync.mode === 'grupo' ? syncGroupOf(config, sync.groupId) : null;
+    const label = followsPrimary
+      ? contextLabel
+      : referenceLabelOf(reference);
     const panelContext: PanelContext = {
-      ...context,
+      ...reference,
       panelId: `painel-${slot + 1}`,
-      referenceLabel: contextLabel,
-      origin: `painel-${slot + 1}`,
+      referenceLabel: label,
+      origin: followsPrimary
+        ? 'principal'
+        : group
+          ? `grupo:${group.id}`
+          : `painel-${slot + 1}`,
+      revision: followsPrimary
+        ? context.revision
+        : syncReferenceRevision(reference),
     };
+    const statusLabel = followsPrimary
+      ? `Acompanha ${label}`
+      : group
+        ? `Grupo ${group.name} · ${label}`
+        : `Independente · ${label}`;
+
+    const readerTool = () => {
+      if (followsPrimary) {
+        return (
+          <ReaderStudyPanelContent
+            key={entry.id}
+            request={{
+              id: workspaceToolModule(entry.id).toolId,
+              scope: workspaceToolModule(entry.id).scope,
+            }}
+            currentBook={props.currentBook}
+            currentChapter={props.currentChapter}
+            contextVerse={props.contextVerse}
+            chapterVerseCount={props.chapterVerseCount}
+            chapterHeadings={props.chapterHeadings}
+            onClose={() => undefined}
+            onSelectChapter={props.onSelectChapter}
+            onOpenWord={props.onOpenWord}
+            onJumpToReference={(bookId, chapter, verse) =>
+              navigatePanel(slot, bookId, chapter, verse)
+            }
+            onOpenAtlas={props.onOpenAtlas}
+          />
+        );
+      }
+      const key = chapterKey(reference);
+      const data = chapterData[key];
+      if (!data) {
+        return chapterErrors[key] ? (
+          <div className="space-y-2">
+            <p role="alert" className="text-sm text-[var(--dalet-ink)]">
+              Não consegui carregar {label} neste painel.
+            </p>
+            <button
+              type="button"
+              onClick={() => setRetryToken((value) => value + 1)}
+              className="min-h-[40px] rounded-lg border border-[var(--dalet-border)] px-3 text-sm font-semibold text-[var(--dalet-ink)] cursor-pointer"
+            >
+              Tentar novamente
+            </button>
+          </div>
+        ) : (
+          <p role="status" className="text-sm text-[var(--dalet-ink-muted)]">
+            Carregando {label}…
+          </p>
+        );
+      }
+      const book =
+        BIBLICAL_BOOKS.find((entryBook) => entryBook.id === reference.bookId) ??
+        BIBLICAL_BOOKS[0];
+      const verse =
+        data.verses.find((item) => item.number === reference.verse) ??
+        data.verses[0] ??
+        null;
+      return (
+        <ReaderStudyPanelContent
+          key={entry.id}
+          request={{
+            id: workspaceToolModule(entry.id).toolId,
+            scope: workspaceToolModule(entry.id).scope,
+          }}
+          currentBook={book}
+          currentChapter={reference.chapter}
+          contextVerse={verse}
+          chapterVerseCount={data.verses.length}
+          chapterHeadings={data.headings}
+          onClose={() => undefined}
+          onSelectChapter={(chapter) =>
+            navigatePanel(slot, reference.bookId, chapter, 1)
+          }
+          onOpenWord={(code) =>
+            openModule(slot, 'catalogo:strong', { strongCode: code })
+          }
+          onJumpToReference={(bookId, chapter, verseNumber) =>
+            navigatePanel(slot, bookId, chapter, verseNumber)
+          }
+          onOpenAtlas={props.onOpenAtlas}
+        />
+      );
+    };
+
     return (
       <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] shadow-sm">
         {panelHeader(slot, entry.id)}
-        <p className="shrink-0 px-3 pt-2 text-xs text-[var(--dalet-ink-muted)]">
-          Acompanha {contextLabel}
+        <p className="flex shrink-0 items-center gap-1.5 px-3 pt-2 text-xs text-[var(--dalet-ink-muted)]">
+          {group && (
+            <span
+              aria-hidden="true"
+              className="h-2 w-2 shrink-0 rounded-full"
+              style={{
+                backgroundColor: workspaceSyncColorHex(group.color),
+              }}
+            />
+          )}
+          {statusLabel}
         </p>
         <div className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden p-3 pt-2">
           {entry.kind === 'catalogo' ? (
@@ -176,32 +487,18 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
               moduleId={entry.id}
               label={entry.label}
               context={panelContext}
-              contextLabel={contextLabel}
+              contextLabel={label}
               seed={seeds[slot]}
-              onJumpToReference={props.onJumpToReference}
+              onJumpToReference={(bookId, chapter, verse) =>
+                navigatePanel(slot, bookId, chapter, verse)
+              }
               onOpenModule={(targetId, seed) =>
                 openModule(slot, targetId, seed)
               }
               onOpenAtlas={props.onOpenAtlas}
             />
           ) : (
-            <ReaderStudyPanelContent
-              key={entry.id}
-              request={{
-                id: workspaceToolModule(entry.id).toolId,
-                scope: workspaceToolModule(entry.id).scope,
-              }}
-              currentBook={props.currentBook}
-              currentChapter={props.currentChapter}
-              contextVerse={props.contextVerse}
-              chapterVerseCount={props.chapterVerseCount}
-              chapterHeadings={props.chapterHeadings}
-              onClose={() => undefined}
-              onSelectChapter={props.onSelectChapter}
-              onOpenWord={props.onOpenWord}
-              onJumpToReference={props.onJumpToReference}
-              onOpenAtlas={props.onOpenAtlas}
-            />
+            readerTool()
           )}
         </div>
       </div>

@@ -46,6 +46,7 @@ import {
   PanelRightClose,
   PanelRightOpen,
   Pause,
+  Pin,
   Play,
   Plus,
   Scale,
@@ -94,6 +95,7 @@ export type DaletIconName =
   | 'sliders'
   | 'git-fork'
   | 'link'
+  | 'pin'
   | 'folder'
   | 'commentary'
   | 'theology'
@@ -166,6 +168,7 @@ const ICON_COMPONENTS = {
   sliders: SlidersHorizontal,
   'git-fork': GitFork,
   link: Link2,
+  pin: Pin,
   folder: FolderOpen,
   commentary: MessageSquareText,
   theology: GraduationCap,

@@ -37,12 +37,39 @@ export interface PanelContext {
 }
 
 /**
- * Como um painel se relaciona com o contexto principal.
- * Lotes 0 e 1: só "sincronizado" está em uso (ferramentas seguem o
- * Leitor). "independente" e "grupo" são o contrato da sincronização
- * seletiva completa, lote futuro.
+ * Como um painel se relaciona com o contexto principal (Lote 3):
+ * "sincronizado" acompanha a Bíblia principal, "independente"
+ * mantém referência própria e "grupo" acompanha a referência do
+ * grupo de sincronização a que pertence.
  */
 export type PanelSyncMode = 'sincronizado' | 'independente' | 'grupo';
+
+/** Referência bíblica guardada por painel independente ou grupo. */
+export interface WorkspaceSyncReference {
+  bookId: string;
+  chapter: number;
+  verse: number | null;
+  translationId: string;
+}
+
+/** Grupo de sincronização: membros acompanham esta referência. */
+export interface WorkspaceSyncGroup {
+  id: string;
+  name: string;
+  /** Id da cor identificadora (paleta em `workspaceSync.ts`). */
+  color: string;
+  /** Contexto próprio do grupo, sem tocar a posição global. */
+  reference: WorkspaceSyncReference;
+}
+
+/** Configuração de sincronização de um lugar de painel. */
+export interface WorkspacePanelSync {
+  mode: PanelSyncMode;
+  /** Grupo, quando mode é "grupo". */
+  groupId?: string;
+  /** Referência própria, quando mode é "independente". */
+  reference?: WorkspaceSyncReference;
+}
 
 /**
  * Semente de abertura de uma ferramenta de catálogo num painel
@@ -111,6 +138,15 @@ export interface WorkspaceConfig {
   groupSizes: Record<string, Record<string, number>>;
   /** Pintura das palavras ligadas ao original, configurável aqui. */
   paintLinkedWords: boolean;
+  /**
+   * Sincronização de cada lugar de painel (Lote 3), na ordem dos
+   * lugares. Sobrevive à troca de layout porque vive na
+   * configuração, não no modelo; lugar fora do modelo atual mantém
+   * modo, grupo e referência, sem receber eventos.
+   */
+  panelSync: WorkspacePanelSync[];
+  /** Grupos de sincronização criados na sessão. */
+  syncGroups: WorkspaceSyncGroup[];
 }
 
 export const WORKSPACE_CONFIG_PADRAO: WorkspaceConfig = {
@@ -124,4 +160,8 @@ export const WORKSPACE_CONFIG_PADRAO: WorkspaceConfig = {
   ],
   groupSizes: {},
   paintLinkedWords: true,
+  panelSync: Array.from({ length: WORKSPACE_PANEL_SLOTS }, () => ({
+    mode: 'sincronizado' as PanelSyncMode,
+  })),
+  syncGroups: [],
 };
