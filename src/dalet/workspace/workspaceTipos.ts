@@ -1,5 +1,5 @@
 /**
- * Contratos do Workspace multijanelas do Modo Estudo (Lote 0).
+ * Contratos do Workspace multijanelas do Modo Estudo (Lotes 0 e 1).
  *
  * Estes tipos são a fronteira entre o Leitor tradicional e o
  * Workspace: o Leitor publica o contexto bíblico atual e o Workspace
@@ -32,17 +32,28 @@ export interface PanelContext {
 
 /**
  * Como um painel se relaciona com o contexto principal.
- * Lote 0: só "sincronizado" está em uso (painel de ferramentas segue
- * o Leitor). "independente" e "grupo" são o contrato da
- * sincronização seletiva completa, lote futuro.
+ * Lotes 0 e 1: só "sincronizado" está em uso (ferramentas seguem o
+ * Leitor). "independente" e "grupo" são o contrato da sincronização
+ * seletiva completa, lote futuro.
  */
 export type PanelSyncMode = 'sincronizado' | 'independente' | 'grupo';
 
-/** Layouts do Lote 0. Os modelos 3, 4 e 5 entram no Lote 1. */
+/**
+ * Modelos de organização do Lote 1. São configurações iniciais de uma
+ * estrutura flexível de painéis (árvore em `workspaceLayouts.ts`), não
+ * telas isoladas: os cinco modelos e suas variantes apontam para
+ * árvores de divisão sobre os mesmos cinco lugares de painel.
+ */
 export type WorkspaceLayoutId =
   | 'tela-unica'
   | 'dupla-vertical'
-  | 'dupla-horizontal';
+  | 'dupla-horizontal'
+  | 'tres-principal-esquerda'
+  | 'tres-principal-direita'
+  | 'quatro'
+  | 'avancado-quatro-esquerda'
+  | 'avancado-quatro-direita'
+  | 'avancado-central';
 
 /** Um painel instanciado no Workspace. */
 export interface WorkspacePanelInstance {
@@ -54,6 +65,9 @@ export interface WorkspacePanelInstance {
   syncGroupId?: string;
 }
 
+/** Quantidade de lugares de painel da estrutura (modelo avançado). */
+export const WORKSPACE_PANEL_SLOTS = 5;
+
 /**
  * Configuração do Workspace na sessão. Sem persistência neste lote
  * (ambientes salvos são lote futuro): vive no estado do Leitor, então
@@ -62,17 +76,33 @@ export interface WorkspacePanelInstance {
  */
 export interface WorkspaceConfig {
   layout: WorkspaceLayoutId;
-  /** Proporções [principal, secundário] em porcentagem (0–100). */
-  sizes: [number, number];
+  /**
+   * Módulo de cada lugar de painel (ids do registro), na ordem dos
+   * lugares. O lugar 0 nasce com a Bíblia; escolher um módulo já
+   * presente em outro lugar troca os dois de lugar, para nunca
+   * duplicar a leitura nem uma ferramenta.
+   */
+  panelModuleIds: string[];
+  /**
+   * Proporções guardadas por grupo de divisão, em porcentagem,
+   * chaveadas pelo id de cada filho do grupo. Grupos reaproveitados
+   * entre modelos (ex.: a coluna de dois painéis) mantêm a proporção
+   * ao alternar de layout.
+   */
+  groupSizes: Record<string, Record<string, number>>;
   /** Pintura das palavras ligadas ao original, configurável aqui. */
   paintLinkedWords: boolean;
-  /** Ferramenta mostrada no painel secundário (id do registro). */
-  secondaryModuleId: string;
 }
 
 export const WORKSPACE_CONFIG_PADRAO: WorkspaceConfig = {
   layout: 'dupla-vertical',
-  sizes: [62, 38],
+  panelModuleIds: [
+    'leitor',
+    'ferramenta:comentarios',
+    'ferramenta:original',
+    'ferramenta:chave-exegetica',
+    'ferramenta:resumo-livro',
+  ],
+  groupSizes: {},
   paintLinkedWords: true,
-  secondaryModuleId: 'ferramenta:comentarios',
 };
