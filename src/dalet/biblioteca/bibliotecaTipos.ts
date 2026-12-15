@@ -10,6 +10,7 @@
 export type BibliotecaColecaoId =
   | 'classicos'
   | 'sermoes'
+  | 'mackintosh'
   | 'personagens'
   | 'povos'
   | 'livros';
@@ -97,6 +98,13 @@ export const BIBLIOTECA_COLECOES: BibliotecaColecao[] = [
     descricao:
       'Sermões de C. H. Spurgeon em leitura resumida e traduzida por nós do original em domínio público, com as divisões do próprio pregador.',
     arteId: 'colecao:sermoes',
+  },
+  {
+    id: 'mackintosh',
+    titulo: 'Notas de Mackintosh',
+    descricao:
+      'C. H. Mackintosh comentando Gênesis capítulo a capítulo, em leitura resumida e traduzida por nós do original em domínio público. Neste lote: Gênesis 1–11.',
+    arteId: 'colecao:mackintosh',
   },
   {
     id: 'personagens',

@@ -1,5 +1,5 @@
 /**
- * Catálogo da Biblioteca ilustrada: metadados das 4 prateleiras
+ * Catálogo da Biblioteca ilustrada: metadados das prateleiras
  * apontando para o acervo que já existe no Dalet, sem duplicar texto.
  *
  * Os dados pesados (personagens, povos) entram por import dinâmico
@@ -12,6 +12,7 @@ import type { ClassicContentItem } from '../data/classicSermonsStudies';
 import type { BibliotecaBookEntry } from '../data/bibliotecaBiblicaData';
 import type { BookIntroduction } from '../data/bookIntroductions';
 import type { SermaoSpurgeonMeta } from './sermoesSpurgeon';
+import type { NotaMackintoshMeta } from './notasMackintosh';
 import {
   minutosDeLeitura,
   normalizarBusca,
@@ -25,6 +26,7 @@ export interface BibliotecaFontes {
   livros: BibliotecaBookEntry[];
   introducoes: Record<string, BookIntroduction>;
   sermoes: SermaoSpurgeonMeta[];
+  mackintosh: NotaMackintoshMeta[];
 }
 
 let fontesCache: Promise<BibliotecaFontes> | null = null;
@@ -39,7 +41,8 @@ export function carregarFontesBiblioteca(): Promise<BibliotecaFontes> {
       import('../data/bibliotecaBiblicaData'),
       import('../data/bookIntroductions'),
       import('./sermoesSpurgeon'),
-    ]).then(([classicos, personagens, povos, livros, introducoes, sermoes]) => ({
+      import('./notasMackintosh'),
+    ]).then(([classicos, personagens, povos, livros, introducoes, sermoes, mackintosh]) => ({
       classicos: [
         ...classicos.CLASSIC_SERMON_OUTLINES,
         ...classicos.CLASSIC_STUDIES,
@@ -49,6 +52,7 @@ export function carregarFontesBiblioteca(): Promise<BibliotecaFontes> {
       livros: livros.BIBLIOTECA_BOOKS,
       introducoes: introducoes.BOOK_INTRODUCTIONS,
       sermoes: sermoes.SERMOES_SPURGEON,
+      mackintosh: mackintosh.NOTAS_MACKINTOSH,
     }));
   }
   return fontesCache;
@@ -125,6 +129,25 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
       ),
       filtro: sermao.testamento,
       fonteId: sermao.id,
+    });
+  }
+
+  for (const nota of fontes.mackintosh) {
+    itens.push({
+      id: `mackintosh:${nota.id}`,
+      colecaoId: 'mackintosh',
+      titulo: nota.tituloPt,
+      etiqueta: 'C. H. Mackintosh',
+      resumo: nota.resumoPt,
+      selo: 'Tradução/resumo por IA · não revisado · perspectiva dos Irmãos (dispensacionalista)',
+      minutos: Math.max(1, Math.round(nota.palavras / 180)),
+      arteId: 'autor:C. H. Mackintosh',
+      variacao: variacaoDe(nota.id),
+      busca: normalizarBusca(
+        `${nota.tituloPt} C. H. Mackintosh notas sobre o pentateuco comentario genesis ${nota.tema} ${nota.referencia} ${nota.supportRefs.join(' ')}`,
+      ),
+      filtro: 'Gênesis 1–11',
+      fonteId: nota.id,
     });
   }
 

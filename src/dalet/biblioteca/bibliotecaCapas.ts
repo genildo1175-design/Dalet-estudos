@@ -71,6 +71,8 @@ export const ARTE_POR_CHAVE: Record<string, string> = {
   "colecao:personagens": "personagens",
   "colecao:povos": "povos-e-mundos",
   "colecao:sermoes": "autor-charles-spurgeon",
+  "colecao:mackintosh": "livros-pentateuco",
+  "autor:C. H. Mackintosh": "livros-pentateuco",
   "livros:cartas-apocalipse": "livros-cartas-apocalipse",
   "livros:evangelhos-atos": "livros-evangelhos-atos",
   "livros:historicos": "livros-historicos",

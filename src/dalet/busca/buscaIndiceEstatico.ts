@@ -786,6 +786,7 @@ function itensBiblioteca(
   const povoPorId = new Map(fontes.povos.map((item) => [item.id, item]));
   const livroPorId = new Map(fontes.livros.map((item) => [item.id, item]));
   const sermaoPorId = new Map(fontes.sermoes.map((item) => [item.id, item]));
+  const mackintoshPorId = new Map(fontes.mackintosh.map((item) => [item.id, item]));
 
   return catalogo.map((item) => {
     let corpoFonte = '';
@@ -819,6 +820,21 @@ function itensBiblioteca(
           sermao.referencia,
           sermao.supportRefs.join(', '),
           'sermões de Spurgeon',
+        );
+      }
+    } else if (item.colecaoId === 'mackintosh') {
+      const nota = mackintoshPorId.get(item.fonteId);
+      if (nota) {
+        // Só metadados no índice: o texto da nota baixa ao abrir.
+        corpoFonte = juntar(
+          nota.resumoPt,
+          'C. H. Mackintosh',
+          'Notas sobre o Pentateuco',
+          nota.divisaoOriginal,
+          nota.tema,
+          nota.referencia,
+          nota.supportRefs.join(', '),
+          'notas de Mackintosh comentário Gênesis',
         );
       }
     } else if (item.colecaoId === 'personagens') {
