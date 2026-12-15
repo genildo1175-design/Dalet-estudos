@@ -11,6 +11,7 @@ import {
   type PassageDiscovery,
 } from '../services/passageDiscoverService';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
+import { TextoComReferencias } from './TextoComReferencias';
 
 interface PassageDiscoverSheetProps {
   /** Referência tocada, ex.: "João 1:1". Null = fechado. */
@@ -217,7 +218,7 @@ export function PassageDiscoverSheet({
                         className="flex w-full min-h-[52px] items-center justify-between gap-3 px-4 py-3 text-left cursor-pointer"
                       >
                         <span className="min-w-0">
-                          <span className="block font-semibold text-[var(--dalet-olive-950)]">
+                          <span className="block font-semibold text-[var(--dalet-gold-700)]">
                             {author.name}
                           </span>
                           <span className="block text-xs text-[var(--dalet-ink-subtle)]">
@@ -234,7 +235,12 @@ export function PassageDiscoverSheet({
                       {isOpen ? (
                         <div className="space-y-2 px-4 pb-4">
                           <p className="whitespace-pre-line text-[var(--dalet-ink-muted)]">
-                            {section.textPt}
+                            <TextoComReferencias
+                              text={section.textPt}
+                              onOpenReference={(ref) =>
+                                onOpenInReader(ref.canonical)
+                              }
+                            />
                           </p>
                           <p className="text-xs text-[var(--dalet-ink-subtle)]">
                             {author.credit} · sobre {book.name}{' '}

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { loadReaderPosition } from '../services/readerPersistenceService';
 import { DaletIcon, LoadingState } from '../ui';
+import { TextoComReferencias } from '../components/TextoComReferencias';
 import { carregarLeituraBiblioteca } from './bibliotecaAdaptadores';
 import { arteDaChave } from './bibliotecaCapas';
 import { BibliotecaCapa } from './BibliotecaCapa';
@@ -177,6 +178,20 @@ export function BibliotecaLeituraView({
   }
 
   const favorito = progresso[item.id]?.favorito === true;
+  // Referência mencionada no meio do texto abre no Leitor, no lugar
+  // onde está escrita (antes só havia os botões no fim da parte).
+  const abrirReferenciaNoTexto = (ref: {
+    bookId: string;
+    chapter: number;
+    verseStart: number;
+    canonical: string;
+  }) =>
+    onAbrirReferencia({
+      bookId: ref.bookId,
+      chapter: ref.chapter,
+      verse: ref.verseStart,
+      rotulo: ref.canonical,
+    });
 
   return (
     <article className="dalet-biblioteca-imprimivel mx-auto w-full max-w-[760px] min-w-0">
@@ -259,7 +274,10 @@ export function BibliotecaLeituraView({
           </h2>
           <div className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4">
             <p className="text-[15px] leading-relaxed text-[var(--dalet-ink)]">
-              {leitura.abertura}
+              <TextoComReferencias
+                text={leitura.abertura}
+                onOpenReference={abrirReferenciaNoTexto}
+              />
             </p>
             <p className="mt-2 text-xs italic text-[var(--dalet-ink-subtle)]">
               {item.selo}
@@ -280,7 +298,7 @@ export function BibliotecaLeituraView({
       >
         {leitura.partes.map((parte, indice) => (
           <section key={`${parte.titulo}-${indice}`} aria-label={parte.titulo}>
-            <h3 className="font-dalet-display mb-3 flex items-baseline gap-3 text-[1.35em] font-semibold leading-snug text-[var(--dalet-olive-950)]">
+            <h3 className="font-dalet-display mb-3 flex items-baseline gap-3 text-[1.35em] font-semibold leading-snug text-[var(--dalet-gold-700)]">
               <span className="font-dalet-mono text-[0.55em] font-medium text-[var(--dalet-gold-700)]">
                 {String(indice + 1).padStart(2, '0')}
               </span>
@@ -294,12 +312,18 @@ export function BibliotecaLeituraView({
                     indice === 0 && pIndice === 0 ? 'dalet-leitura-capitular' : undefined
                   }
                 >
-                  {paragrafo}
+                  <TextoComReferencias
+                    text={paragrafo}
+                    onOpenReference={abrirReferenciaNoTexto}
+                  />
                 </p>
               ))}
               {parte.citacao ? (
                 <blockquote className="border-l-4 border-[var(--dalet-gold-600)] bg-[var(--dalet-surface)] px-5 py-4 italic">
-                  {parte.citacao}
+                  <TextoComReferencias
+                    text={parte.citacao}
+                    onOpenReference={abrirReferenciaNoTexto}
+                  />
                 </blockquote>
               ) : null}
               {parte.referencias && parte.referencias.length > 0 ? (
@@ -325,7 +349,7 @@ export function BibliotecaLeituraView({
             aria-label={leitura.caixaOriginal.titulo}
             className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5"
           >
-            <h3 className="font-dalet-display mb-3 text-[1.2em] font-semibold text-[var(--dalet-olive-950)]">
+            <h3 className="font-dalet-display mb-3 text-[1.2em] font-semibold text-[var(--dalet-gold-700)]">
               {leitura.caixaOriginal.titulo}
             </h3>
             <dl className="space-y-2 text-[0.92em]">
@@ -343,10 +367,15 @@ export function BibliotecaLeituraView({
 
         {leitura.conclusao ? (
           <section aria-label="Conclusão">
-            <h3 className="font-dalet-display mb-3 text-[1.35em] font-semibold text-[var(--dalet-olive-950)]">
+            <h3 className="font-dalet-display mb-3 text-[1.35em] font-semibold text-[var(--dalet-gold-700)]">
               Conclusão
             </h3>
-            <p>{leitura.conclusao}</p>
+            <p>
+              <TextoComReferencias
+                text={leitura.conclusao}
+                onOpenReference={abrirReferenciaNoTexto}
+              />
+            </p>
           </section>
         ) : null}
       </div>
