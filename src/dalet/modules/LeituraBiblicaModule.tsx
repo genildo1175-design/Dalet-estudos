@@ -127,7 +127,7 @@ import {
   usePalavraNaBiblia,
 } from '../busca/usePalavraNaBiblia';
 
-// Busca universal sob demanda: só baixa ao abrir; quem só lê não paga.
+// Busca universal sob demanda: só baixa ao abrir.
 const BuscaUniversalSheet = lazy(() =>
   import('../busca/BuscaUniversalSheet').then((m) => ({
     default: m.BuscaUniversalSheet,
@@ -185,9 +185,7 @@ export default function LeituraBiblicaModule({
     initialPosition.translationId,
   );
   const [fontSizePx, setFontSizePx] = useState<number>(initialPosition.fontSizePx);
-  // Leitor abre limpo, só texto (Genildo, 12 dez 2026): nada pré-selecionado;
-  // selectedVerseNumber só do toque; focusedVerseNumber é destaque de
-  // chegada (rola/realça, sem painel nem barra de propriedades).
+  // Leitor abre limpo (Genildo, 12 dez 2026): nada pré-selecionado.
   const [selectedVerseNumber, setSelectedVerseNumber] = useState<number | null>(
     null,
   );
@@ -369,11 +367,8 @@ export default function LeituraBiblicaModule({
   const [annotationTone, setAnnotationTone] =
     useState<VerseHighlightTone>('gold');
   const [annotationHelpOpen, setAnnotationHelpOpen] = useState<boolean>(false);
-  // Alvo completo congelado ao abrir o editor (livro, capítulo,
-  // versículo, texto e tradução): na web a janela não é modal e o
-  // Leitor atrás pode mudar sem a nota cair no versículo errado. O
-  // aviso e a confirmação de descarte protegem o rascunho alterado;
-  // nada disso é persistido — trocar de módulo perde o não salvo.
+  // Alvo congelado ao abrir o editor: na web a janela não é modal e
+  // o Leitor atrás pode mudar sem a nota cair no versículo errado.
   const [annotationNoteTarget, setAnnotationNoteTarget] =
     useState<AnnotationNoteTarget | null>(null);
   const [annotationNoteDraft, setAnnotationNoteDraft] = useState<string>('');
@@ -2136,17 +2131,23 @@ export default function LeituraBiblicaModule({
 
       {/* Respiro superior dentro do bloco fixo, para o texto não vazar por cima do cabeçalho. */}
       <div
-        className={`relative min-w-0 flex-1 lg:px-10 lg:pt-0 xl:px-14 ${
+        className={`relative min-w-0 flex-1 lg:pt-0 ${
           studyMode
-            ? 'lg:flex lg:min-h-0 lg:flex-col lg:overflow-hidden lg:pb-4'
-            : 'lg:overflow-y-auto lg:pb-7'
+            ? // Ambiente de Estudo: respiro lateral pequeno, área
+              // perto da barra lateral (print de Genildo, 15 dez 2026).
+              'lg:flex lg:min-h-0 lg:flex-col lg:overflow-hidden lg:px-3 lg:pb-4 xl:px-4'
+            : 'lg:overflow-y-auto lg:px-10 lg:pb-7 xl:px-14'
         }`}
       >
       {/* Cabeçalho fixo; cartões e texto rolam por baixo. Na web a faixa alarga até 1120px e olha a largura real dela; abaixo de 1024px nada muda. */}
       <div
         ref={stickyHeaderRef}
         id="dalet-reader-fixed-header"
-        className={`sticky top-0 z-40 mx-auto w-full shrink-0 max-w-[800px] px-4 sm:px-6 lg:max-w-[1120px] lg:px-0 lg:@container ${
+        className={`sticky top-0 z-40 mx-auto w-full shrink-0 max-w-[800px] px-4 sm:px-6 lg:px-0 lg:@container ${
+          // Ambiente de Estudo: cabeçalho na largura da área de
+          // trabalho (15 dez 2026); leitura normal até 1120px.
+          studyMode ? 'lg:max-w-none' : 'lg:max-w-[1120px]'
+        } ${
           readerHeaderCollapsed && !annotationMode
             ? // Recolhido: faixa fina com fundo opaco do tema e
               // livro/capítulo fixos, SEM a linha divisória cortando
@@ -2281,6 +2282,8 @@ export default function LeituraBiblicaModule({
         setSelectedVerseNumber={setSelectedVerseNumber}
         setSettingsOpen={setSettingsOpen}
         setStudyMode={setStudyMode}
+        workspaceConfig={workspaceConfig}
+        onWorkspaceConfigChange={setWorkspaceConfig}
         setStudyPanelOpen={setStudyPanelOpen}
         setTypographyOpen={setTypographyOpen}
         setVerseScopeOpen={setVerseScopeOpen}

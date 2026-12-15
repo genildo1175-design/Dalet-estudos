@@ -31,6 +31,8 @@ import {
   MusicStatusButton,
   NarrationStatusButton,
 } from '../PlaybackStatusIcons';
+import { WorkspaceLayoutMenu } from '../../workspace/WorkspaceLayoutMenu';
+import type { WorkspaceConfig } from '../../workspace/workspaceTipos';
 
 export interface ReaderChapterHeaderProps {
   annotationMode: boolean;
@@ -81,6 +83,9 @@ export interface ReaderChapterHeaderProps {
   setSelectedVerseNumber: Dispatch<SetStateAction<number | null>>;
   setSettingsOpen: Dispatch<SetStateAction<boolean>>;
   setStudyMode: Dispatch<SetStateAction<boolean>>;
+  /** Configuração do Ambiente de Estudo (ícone na top bar, só ligado). */
+  workspaceConfig: WorkspaceConfig;
+  onWorkspaceConfigChange: (config: WorkspaceConfig) => void;
   setStudyPanelOpen: Dispatch<SetStateAction<boolean>>;
   setTypographyOpen: Dispatch<SetStateAction<boolean>>;
   setVerseScopeOpen: Dispatch<SetStateAction<boolean>>;
@@ -134,6 +139,8 @@ export function ReaderChapterHeader({
   setSelectedVerseNumber,
   setSettingsOpen,
   setStudyMode,
+  workspaceConfig,
+  onWorkspaceConfigChange,
   setStudyPanelOpen,
   setTypographyOpen,
   setVerseScopeOpen,
@@ -254,6 +261,17 @@ export function ReaderChapterHeader({
                 Modo Estudo
               </span>
             </button>
+
+            {/* Ambiente de Estudo: ícone na top bar, só com o Modo
+                Estudo ligado (15 dez 2026). Abre a escolha de
+                modelo de painéis e "Palavras ligadas" e recolhe ao
+                escolher, sem ocupar a área de trabalho. */}
+            {studyMode && (
+              <WorkspaceLayoutMenu
+                config={workspaceConfig}
+                onConfigChange={onWorkspaceConfigChange}
+              />
+            )}
 
             <div className="flex items-center rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-1">
               <button
