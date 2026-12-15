@@ -1,3 +1,4 @@
+import { dataPortal } from '../core/dataPortal';
 import { BIBLICAL_CHARACTERS } from './characterData';
 import type {
   BiblicalCharacterEntry,
@@ -19,11 +20,9 @@ const CHARACTER_MAP = new Map<string, BiblicalCharacterEntry>(
 );
 
 export function createCharacterProvider(): CharacterDataProvider {
-  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-  const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
   const queryCache = new Map<string, CharacterPaginatedResult>();
 
-  const isSupabaseConfigured = () => Boolean(supabaseUrl && supabaseAnonKey);
+  const isSupabaseConfigured = () => dataPortal.isConfigured();
 
   const getCharacterById = (id: string) => CHARACTER_MAP.get(id);
 

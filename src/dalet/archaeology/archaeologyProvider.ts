@@ -1,3 +1,4 @@
+import { dataPortal } from '../core/dataPortal';
 import { ARCHAEOLOGY_CATALOG } from './archaeologyData';
 import type {
   ArchaeologyArtifactRecord,
@@ -60,11 +61,9 @@ function filterArtifactsLocally(params: ArchaeologyQueryParams): ArchaeologyArti
 }
 
 export function createArchaeologyProvider(): ArchaeologyDataProvider {
-  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-  const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
   const cache = new Map<string, ArchaeologyPagedResult>();
 
-  const isSupabaseConfigured = () => Boolean(supabaseUrl && supabaseAnonKey);
+  const isSupabaseConfigured = () => dataPortal.isConfigured();
 
   const setCache = (key: string, value: ArchaeologyPagedResult) => {
     if (cache.size >= MAX_CACHE_ENTRIES) {

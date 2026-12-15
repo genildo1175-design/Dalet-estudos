@@ -1,3 +1,4 @@
+import { dataPortal } from '../core/dataPortal';
 import { BIBLICAL_SYMBOLS, SYMBOL_CATEGORIES } from './symbolismData';
 import type {
   BiblicalSymbolEntry,
@@ -25,11 +26,9 @@ export function getRelatedSymbols(ids: string[]): BiblicalSymbolEntry[] {
 }
 
 export function createSymbolismProvider(): SymbolismDataProvider {
-  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-  const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
   const cache = new Map<string, SymbolismDatasetSlice>();
 
-  const isSupabaseConfigured = () => Boolean(supabaseUrl && supabaseAnonKey);
+  const isSupabaseConfigured = () => dataPortal.isConfigured();
 
   const loadSymbolismData = async (
     filter: SymbolQueryFilter,

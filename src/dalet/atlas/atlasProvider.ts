@@ -1,3 +1,4 @@
+import { dataPortal } from '../core/dataPortal';
 import {
   ATLAS_HYDROGRAPHY,
   ATLAS_PLACES,
@@ -140,10 +141,8 @@ function filterAtlasLocally(filter: AtlasSearchFilter): Omit<AtlasDatasetSlice, 
 }
 
 export function createAtlasProvider(): AtlasDataProvider {
-  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-  const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 
-  const isSupabaseConfigured = () => Boolean(supabaseUrl && supabaseAnonKey);
+  const isSupabaseConfigured = () => dataPortal.isConfigured();
 
   const loadAtlasSlice = async (filter: AtlasSearchFilter): Promise<AtlasDatasetSlice> => {
     const filtered = filterAtlasLocally(filter);

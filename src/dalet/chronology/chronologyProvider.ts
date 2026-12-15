@@ -1,3 +1,4 @@
+import { dataPortal } from '../core/dataPortal';
 import { CHRONOLOGY_EVENTS } from './chronologyData';
 import type {
   ChronologyDataProvider,
@@ -14,10 +15,8 @@ function normalizeText(value: string): string {
 }
 
 export function createChronologyProvider(): ChronologyDataProvider {
-  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-  const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 
-  const isSupabaseConfigured = () => Boolean(supabaseUrl && supabaseAnonKey);
+  const isSupabaseConfigured = () => dataPortal.isConfigured();
 
   const loadChronology = async (
     filter: ChronologyQueryFilter,

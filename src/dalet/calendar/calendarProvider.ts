@@ -1,3 +1,4 @@
+import { dataPortal } from '../core/dataPortal';
 import {
   BIBLICAL_FEASTS,
   BIBLICAL_MONTHS,
@@ -25,11 +26,9 @@ export function getFeastsByIds(ids: string[]): BiblicalFeastEntry[] {
 }
 
 export function createCalendarProvider(): CalendarDataProvider {
-  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-  const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
   const cache = new Map<string, CalendarDatasetSlice>();
 
-  const isSupabaseConfigured = () => Boolean(supabaseUrl && supabaseAnonKey);
+  const isSupabaseConfigured = () => dataPortal.isConfigured();
 
   const loadCalendarData = async (
     filter: CalendarQueryFilter,

@@ -1,3 +1,4 @@
+import { dataPortal } from '../core/dataPortal';
 import { GENEALOGY_COMPARISONS, GENEALOGY_PEOPLE } from './genealogyData';
 import type {
   GenealogyDataProvider,
@@ -67,10 +68,8 @@ export function getSiblings(personId: string): GenealogyPersonNode[] {
 }
 
 export function createGenealogyProvider(): GenealogyDataProvider {
-  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-  const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 
-  const isSupabaseConfigured = () => Boolean(supabaseUrl && supabaseAnonKey);
+  const isSupabaseConfigured = () => dataPortal.isConfigured();
 
   const loadGenealogySlice = async (
     filter: GenealogyQueryFilter,

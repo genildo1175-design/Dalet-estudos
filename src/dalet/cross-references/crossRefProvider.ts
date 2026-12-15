@@ -1,4 +1,5 @@
-import { normalizeCanonicalBookId } from '../services/studyContextBridge';
+import { dataPortal } from '../core/dataPortal';
+import { normalizeCanonicalBookId } from '../core/studyContextBridge';
 import { CrossRefQueryCache } from './cache';
 import type {
   CrossRefBookOption,
@@ -7,19 +8,6 @@ import type {
   CrossRefQueryResult,
   CrossReferenceConnection,
 } from './contracts';
-
-interface SupabaseEnvConfig {
-  url: string;
-  anonKey: string;
-}
-
-function readSupabaseConfig(): SupabaseEnvConfig | null {
-  const env = (import.meta as { env?: Record<string, string | undefined> }).env;
-  const url = env?.VITE_SUPABASE_URL?.trim();
-  const anonKey = env?.VITE_SUPABASE_ANON_KEY?.trim();
-  if (!url || !anonKey) return null;
-  return { url: url.replace(/\/+$/, ''), anonKey };
-}
 
 /**
  * Conjunto demonstrativo estruturado de conexões bíblicas com justificativa textual,
@@ -673,7 +661,7 @@ export function createCrossRefProvider(
 
   return {
     isSupabaseConfigured() {
-      return readSupabaseConfig() !== null;
+      return dataPortal.isConfigured();
     },
 
     async queryConnections(query: CrossRefQuery): Promise<CrossRefQueryResult> {
@@ -682,7 +670,6 @@ export function createCrossRefProvider(
         return cached;
       }
 
-      const config = readSupabaseConfig();
       const canonicalQueryBookId = normalizeCanonicalBookId(query.bookId);
       const anchorBook =
         bookMap.get(canonicalQueryBookId) ?? bookMap.get(query.bookId) ?? books[0];
@@ -695,36 +682,25 @@ export function createCrossRefProvider(
             ? `Pesquisa: "${query.keywordQuery.trim()}"`
             : `Filtro: ${query.mode.replace('_', ' ')}`;
 
-      if (config) {
+      if (dataPortal.isConfigured()) {
         try {
-          const res = await fetch(
-            `${config.url}/rest/v1/rpc/dalet_cross_references_search`,
-            {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                apikey: config.anonKey,
-                Authorization: `Bearer ${config.anonKey}`,
-              },
-              body: JSON.stringify({
-                p_mode: query.mode,
-                p_book_id: query.bookId,
-                p_chapter: query.chapter,
-                p_verse: query.verse,
-                p_keyword: query.keywordQuery.trim(),
-                p_nature: query.natureFilter,
-                p_testament_bridge: query.testamentBridge,
-                p_page: query.page,
-                p_page_size: query.pageSize,
-              }),
-            },
-          );
+          const resultado = await dataPortal.rpc<{
+            items?: CrossReferenceConnection[];
+            totalItems?: number;
+          } | null>('dalet_cross_references_search', {
+            p_mode: query.mode,
+            p_book_id: query.bookId,
+            p_chapter: query.chapter,
+            p_verse: query.verse,
+            p_keyword: query.keywordQuery.trim(),
+            p_nature: query.natureFilter,
+            p_testament_bridge: query.testamentBridge,
+            p_page: query.page,
+            p_page_size: query.pageSize,
+          });
 
-          if (res.ok) {
-            const payload = (await res.json()) as {
-              items?: CrossReferenceConnection[];
-              totalItems?: number;
-            } | null;
+          if (resultado.status === 'ok') {
+            const payload = resultado.data;
 
             if (payload && Array.isArray(payload.items)) {
               const totalItems = payload.totalItems ?? payload.items.length;
@@ -777,7 +753,7 @@ export function createCrossRefProvider(
         pageSize: query.pageSize,
         totalPages,
         fromCache: false,
-        supabaseConnected: Boolean(config),
+        supabaseConnected: dataPortal.isConfigured(),
         isDemonstrative: pageItems.length > 0,
         notice:
           pageItems.length > 0

@@ -1,3 +1,4 @@
+import { dataPortal } from '../core/dataPortal';
 import {
   CONSTRUCTION_HISTORY,
   SANCTUARY_ELEMENTS,
@@ -23,11 +24,9 @@ export function getElementById(id: string): SanctuaryElementEntry | undefined {
 }
 
 export function createTabernacleProvider(): TabernacleDataProvider {
-  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-  const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
   const cache = new Map<string, TabernacleDatasetSlice>();
 
-  const isSupabaseConfigured = () => Boolean(supabaseUrl && supabaseAnonKey);
+  const isSupabaseConfigured = () => dataPortal.isConfigured();
 
   const loadTabernacleData = async (
     filter: TabernacleQueryFilter,

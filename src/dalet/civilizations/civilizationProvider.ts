@@ -1,3 +1,4 @@
+import { dataPortal } from '../core/dataPortal';
 import { BIBLICAL_CIVILIZATIONS } from './civilizationsData';
 import type {
   CivilizationDataProvider,
@@ -14,11 +15,9 @@ function normalizeText(value: string): string {
 }
 
 export function createCivilizationProvider(): CivilizationDataProvider {
-  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-  const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
   const cache = new Map<string, CivilizationDatasetSlice>();
 
-  const isSupabaseConfigured = () => Boolean(supabaseUrl && supabaseAnonKey);
+  const isSupabaseConfigured = () => dataPortal.isConfigured();
 
   const loadCivilizations = async (
     filter: CivilizationQueryFilter,

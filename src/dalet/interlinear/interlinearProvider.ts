@@ -1,27 +1,9 @@
-import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
+import { BIBLICAL_BOOKS } from '../core/biblicalBooks';
+import { dataPortal, dataResultHttpStatus } from '../core/dataPortal';
 import type {
   InterlinearTestament,
   InterlinearWordToken,
 } from '../data/interlinearData';
-
-interface SupabaseEnvConfig {
-  url: string;
-  anonKey: string;
-}
-
-/**
- * Mesma leitura de configuração dos demais providers (ex.:
- * hebrew-lexicon/lexiconProvider.ts): VITE_SUPABASE_URL e
- * VITE_SUPABASE_ANON_KEY. Sem elas, o módulo usa os trechos
- * demonstrativos — nunca inventa tokens.
- */
-function readSupabaseConfig(): SupabaseEnvConfig | null {
-  const env = (import.meta as { env?: Record<string, string | undefined> }).env;
-  const url = env?.VITE_SUPABASE_URL?.trim();
-  const anonKey = env?.VITE_SUPABASE_ANON_KEY?.trim();
-  if (!url || !anonKey) return null;
-  return { url: url.replace(/\/+$/, ''), anonKey };
-}
 
 export interface InterlinearVerseRef {
   bookId: string;
@@ -145,7 +127,7 @@ export function createInterlinearProvider(): InterlinearProvider {
     providerName: 'Bíblia Interlinear Dalet (Supabase · interlinear_words)',
 
     isSupabaseConfigured() {
-      return readSupabaseConfig() !== null;
+      return dataPortal.isConfigured();
     },
 
     async getVerse(ref: InterlinearVerseRef): Promise<InterlinearVerseResult> {
@@ -171,8 +153,7 @@ export function createInterlinearProvider(): InterlinearProvider {
         portugueseOrderAvailable: false,
       };
 
-      const config = readSupabaseConfig();
-      if (!config) {
+      if (!dataPortal.isConfigured()) {
         return {
           ...base,
           status: 'not_configured',
@@ -192,28 +173,27 @@ export function createInterlinearProvider(): InterlinearProvider {
           order: 'token_order.asc',
           limit: '200',
         });
-        const res = await fetch(
-          `${config.url}/rest/v1/interlinear_words?${params.toString()}`,
-          {
-            headers: {
-              apikey: config.anonKey,
-              Authorization: `Bearer ${config.anonKey}`,
-            },
-          },
+        const resultado = await dataPortal.table<InterlinearRow[]>(
+          'interlinear_words',
+          params,
         );
 
-        if (!res.ok) {
+        if (resultado.status === 'error' && resultado.error.kind !== 'http') {
+          throw resultado.error;
+        }
+        if (resultado.status !== 'ok') {
+          const status = dataResultHttpStatus(resultado);
           return {
             ...base,
             status: 'error',
             supabaseConnected: true,
             tokens: [],
-            notice: `A base interlinear não respondeu (HTTP ${res.status}).`,
-            error: `HTTP ${res.status} ao consultar interlinear_words para ${reference}.`,
+            notice: `A base interlinear não respondeu (HTTP ${status}).`,
+            error: `HTTP ${status} ao consultar interlinear_words para ${reference}.`,
           };
         }
 
-        const rows = (await res.json()) as InterlinearRow[];
+        const rows = resultado.data;
         const tokens = rows.map(mapRowToToken);
         const portugueseTranslationAvailable = rows.some(
           (r) => r.portuguese_text !== null && r.portuguese_text.trim() !== '',
@@ -252,8 +232,7 @@ export function createInterlinearProvider(): InterlinearProvider {
       bookId: string,
       chapter: number,
     ): Promise<InterlinearChapterResult> {
-      const config = readSupabaseConfig();
-      if (!config) {
+      if (!dataPortal.isConfigured()) {
         return {
           status: 'not_configured',
           tokensByVerse: new Map(),
@@ -277,23 +256,21 @@ export function createInterlinearProvider(): InterlinearProvider {
             limit: String(PAGE_SIZE),
             offset: String(offset),
           });
-          const res = await fetch(
-            `${config.url}/rest/v1/interlinear_words?${params.toString()}`,
-            {
-              headers: {
-                apikey: config.anonKey,
-                Authorization: `Bearer ${config.anonKey}`,
-              },
-            },
+          const resultado = await dataPortal.table<InterlinearRow[]>(
+            'interlinear_words',
+            params,
           );
-          if (!res.ok) {
+          if (resultado.status === 'error' && resultado.error.kind !== 'http') {
+            throw resultado.error;
+          }
+          if (resultado.status !== 'ok') {
             return {
               status: 'error',
               tokensByVerse: new Map(),
-              notice: `A base interlinear não respondeu (HTTP ${res.status}).`,
+              notice: `A base interlinear não respondeu (HTTP ${dataResultHttpStatus(resultado)}).`,
             };
           }
-          const page = (await res.json()) as InterlinearRow[];
+          const page = resultado.data;
           rows.push(...page);
           if (page.length < PAGE_SIZE) break;
         }

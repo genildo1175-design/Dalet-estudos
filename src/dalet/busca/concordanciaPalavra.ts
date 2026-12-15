@@ -28,7 +28,7 @@ import {
 } from '../services/advancedSearchService';
 import { getCvcBookKey } from '../services/biblicalTextService';
 import { searchDiscoverWords, type DiscoverWord } from '../services/discoverService';
-import { getPublicSupabaseConfig } from '../services/supabaseClient';
+import { dataPortal } from '../core/dataPortal';
 import { normalizarBusca, termosBibliaRemota } from './buscaTexto';
 
 export type TraducaoConcordancia = 'ARC' | 'CVC';
@@ -153,14 +153,6 @@ function escaparIlike(valor: string): string {
   return valor.replace(/[\\%_]/g, '\\$&');
 }
 
-function cabecalhos(config: { anonKey: string }, extra?: Record<string, string>) {
-  return {
-    apikey: config.anonKey,
-    Authorization: `Bearer ${config.anonKey}`,
-    ...extra,
-  };
-}
-
 function filtroCvc(forma: string): URLSearchParams {
   const params = new URLSearchParams();
   params.set('text', `ilike.*${escaparIlike(forma)}*`);
@@ -177,8 +169,7 @@ async function referenciasCvc(
   forma: string,
   signal: AbortSignal,
 ): Promise<{ referencias: ReferenciaCvc[]; total: number }> {
-  const config = getPublicSupabaseConfig();
-  if (!config) {
+  if (!dataPortal.isConfigured()) {
     throw new Error('Base bíblica não configurada neste ambiente.');
   }
 
@@ -188,22 +179,19 @@ async function referenciasCvc(
     params.set('order', 'id.asc');
     params.set('limit', '1000');
     params.set('offset', String(deslocamento));
-    const resposta = await fetch(
-      `${config.url}/rest/v1/verses_cvc?${params.toString()}`,
+    const { data: csv, headers } = await dataPortal.tableOrThrow<string>(
+      'verses_cvc',
+      params,
       {
         signal,
-        headers: cabecalhos(config, {
-          Accept: 'text/csv',
-          Prefer: 'count=exact',
-        }),
+        responseType: 'text',
+        headers: { Accept: 'text/csv', Prefer: 'count=exact' },
+        httpMessage: (status) =>
+          `Não foi possível consultar a CVC (HTTP ${status}).`,
       },
     );
-    if (!resposta.ok) {
-      throw new Error(`Não foi possível consultar a CVC (HTTP ${resposta.status}).`);
-    }
-    const faixa = resposta.headers.get('content-range') ?? '';
+    const faixa = headers.get('content-range') ?? '';
     const total = Number(faixa.split('/')[1]) || 0;
-    const csv = await resposta.text();
     const linhas = csv.trim().split('\n').slice(1).filter(Boolean);
     return { linhas, total };
   };
@@ -256,8 +244,7 @@ async function textosCvc(
   signal: AbortSignal,
 ): Promise<OcorrenciaPalavra[]> {
   if (referencias.length === 0) return [];
-  const config = getPublicSupabaseConfig();
-  if (!config) {
+  if (!dataPortal.isConfigured()) {
     throw new Error('Base bíblica não configurada neste ambiente.');
   }
   const condicoes = referencias
@@ -270,19 +257,13 @@ async function textosCvc(
     select: 'book,chapter,verse,text',
     or: `(${condicoes})`,
   });
-  const resposta = await fetch(
-    `${config.url}/rest/v1/verses_cvc?${params.toString()}`,
-    { signal, headers: cabecalhos(config) },
-  );
-  if (!resposta.ok) {
-    throw new Error(`Não foi possível consultar a CVC (HTTP ${resposta.status}).`);
-  }
-  const linhas = (await resposta.json()) as Array<{
-    book: string;
-    chapter: number;
-    verse: number;
-    text: string;
-  }>;
+  const { data: linhas } = await dataPortal.tableOrThrow<
+    Array<{ book: string; chapter: number; verse: number; text: string }>
+  >('verses_cvc', params, {
+    signal,
+    httpMessage: (status) =>
+      `Não foi possível consultar a CVC (HTTP ${status}).`,
+  });
   const textoPorRef = new Map(
     linhas.map((linha) => [
       `${linha.book}|${linha.chapter}|${linha.verse}`,
