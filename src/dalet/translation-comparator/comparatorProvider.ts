@@ -1,3 +1,4 @@
+import { dataPortal } from '../core/dataPortal';
 import { TranslationComparatorCache } from './cache';
 import type {
   AlignedInterlinearToken,
@@ -10,19 +11,6 @@ import type {
   TranslationVerseSegment,
   VocabularyDifferenceItem,
 } from './contracts';
-
-interface SupabaseEnvConfig {
-  url: string;
-  anonKey: string;
-}
-
-function readSupabaseConfig(): SupabaseEnvConfig | null {
-  const env = (import.meta as { env?: Record<string, string | undefined> }).env;
-  const url = env?.VITE_SUPABASE_URL?.trim();
-  const anonKey = env?.VITE_SUPABASE_ANON_KEY?.trim();
-  if (!url || !anonKey) return null;
-  return { url: url.replace(/\/+$/, ''), anonKey };
-}
 
 export const TRANSLATION_EDITIONS: TranslationEditionInfo[] = [
   {
@@ -583,7 +571,7 @@ export function createTranslationComparatorProvider(): TranslationComparatorProv
     },
 
     isSupabaseConfigured() {
-      return readSupabaseConfig() !== null;
+      return dataPortal.isConfigured();
     },
 
     async fetchComparisonSlice(
@@ -595,7 +583,7 @@ export function createTranslationComparatorProvider(): TranslationComparatorProv
         return cached;
       }
 
-      const config = readSupabaseConfig();
+      const supabaseConfigured = dataPortal.isConfigured();
       const selectedTranslations = TRANSLATION_EDITIONS.filter((t) =>
         query.translationIds.includes(t.id),
       );
@@ -676,7 +664,7 @@ export function createTranslationComparatorProvider(): TranslationComparatorProv
         alignedTokens,
         vocabularyDifferences,
         fromCache: false,
-        supabaseConnected: Boolean(config),
+        supabaseConnected: supabaseConfigured,
         notice: hasVerseDemo
           ? 'Trecho demonstrativo carregado sob demanda com traduções em domínio público/abertas e respeito às edições protegidas.'
           : 'Sem base conectada no Supabase para este versículo; nenhuma tradução ou diferença foi inventada. Experimente João 1:1, Gênesis 1:1, Salmos 23:1 ou Romanos 5:1.',

@@ -1,3 +1,4 @@
+import { dataPortal } from '../core/dataPortal';
 import { SyntaxAnalysisCache } from './cache';
 import type {
   SyntaxDataProvider,
@@ -5,19 +6,6 @@ import type {
   SyntaxQuery,
   SyntaxQueryResponse,
 } from './contracts';
-
-interface SupabaseEnvConfig {
-  url: string;
-  anonKey: string;
-}
-
-function readSupabaseConfig(): SupabaseEnvConfig | null {
-  const env = (import.meta as { env?: Record<string, string | undefined> }).env;
-  const url = env?.VITE_SUPABASE_URL?.trim();
-  const anonKey = env?.VITE_SUPABASE_ANON_KEY?.trim();
-  if (!url || !anonKey) return null;
-  return { url: url.replace(/\/+$/, ''), anonKey };
-}
 
 function normalizeLatin(value: string): string {
   return value
@@ -676,7 +664,7 @@ export function createSyntaxProvider(): SyntaxDataProvider {
     providerName: 'Análise Sintática Dalet (Treebank ETCBC / MorphGNT / Supabase)',
 
     isSupabaseConfigured() {
-      return readSupabaseConfig() !== null;
+      return dataPortal.isConfigured();
     },
 
     async queryPassages(query: SyntaxQuery): Promise<SyntaxQueryResponse> {
