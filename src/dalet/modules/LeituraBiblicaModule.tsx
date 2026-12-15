@@ -199,7 +199,10 @@ export default function LeituraBiblicaModule({
   const [settingsOpen, setSettingsOpen] = useState<boolean>(false);
   // Web (Genildo, 12 dez 2026): menu lateral, cabeçalho grande e Modo
   // Estudo (só palavras ligadas ao original), tudo lg: — celular igual.
-  const [studyMode, setStudyMode] = useState<boolean>(true);
+  // Decisão de Genildo (14 dez 2026): o Leitor entra com o Modo Estudo
+  // desligado; ele liga pelo interruptor quando quiser, na sessão.
+  // Não há preferência salva do Modo Estudo no aparelho.
+  const [studyMode, setStudyMode] = useState<boolean>(false);
   const [linkedWordKeys, setLinkedWordKeys] = useState<Set<string>>(
     () => new Set(),
   );
