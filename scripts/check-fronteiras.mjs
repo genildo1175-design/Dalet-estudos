@@ -1,0 +1,171 @@
+#!/usr/bin/env node
+/**
+ * Cerca de fronteiras do Dalet Estudos (Lote 1 do isolamento do core, 15 dez 2026).
+ *
+ * Sem dependência nova: só Node. Mapa completo em CORE-FRONTIERAS.md.
+ *
+ * Zonas de src/dalet/:
+ * - core (núcleo hoje): components, navigation, registry, services, types, ui,
+ *   interfaces, data. O core NÃO importa módulo nem ferramenta (feature).
+ *   Exceção de desenho: registry é a raiz de composição e pode importar os
+ *   módulos de entrada somente com import() preguiçoso (React.lazy).
+ * - entrada (modules/): um arquivo por módulo; entrada NÃO importa outra entrada.
+ * - feature (ferramentas/domínios): archaeology, assistant, atlas, biblioteca,
+ *   busca, calendar, characters, chronology, civilizations, commentary-library,
+ *   concordance, cross-references, exegesis, genealogies, greek-lexicon,
+ *   hebrew-lexicon, hermeneutics, interlinear, morphology, notes, symbolism,
+ *   syntax, tabernacle, translation-comparator, workspace.
+ *   Feature NÃO importa outra feature nem entrada; fala com o core.
+ * - api/ (servidor): só importa de src/ a zona data (acervo compartilhado).
+ *
+ * Supabase/REST: só os arquivos da lista permitida na baseline podem conter
+ * '/rest/v1' ou '@supabase/supabase-js'. Lugar novo chamando o banco = falha.
+ *
+ * Baseline (scripts/fronteiras-baseline.json, datada): dívida atual explícita,
+ * aresta por aresta. A cerca nasce verde sem esconder dívida:
+ * - aresta nova fora da baseline -> FALHA;
+ * - aresta da baseline que sumiu -> FALHA pedindo remover da baseline
+ *   (exceções só podem diminuir);
+ * - --write-baseline só grava se o resultado for subconjunto da baseline atual
+ *   (ou na primeira criação). Aumentar exceção exige editar o JSON à mão,
+ *   em revisão, com justificativa no commit.
+ */
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, normalize, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const BASELINE_PATH = join(ROOT, 'scripts', 'fronteiras-baseline.json');
+
+const CORE = new Set(['components', 'navigation', 'registry', 'services', 'types', 'ui', 'interfaces', 'data']);
+const FEATURE = new Set([
+  'archaeology', 'assistant', 'atlas', 'biblioteca', 'busca', 'calendar', 'characters',
+  'chronology', 'civilizations', 'commentary-library', 'concordance', 'cross-references',
+  'exegesis', 'genealogies', 'greek-lexicon', 'hebrew-lexicon', 'hermeneutics', 'interlinear',
+  'morphology', 'notes', 'symbolism', 'syntax', 'tabernacle', 'translation-comparator', 'workspace',
+]);
+
+function zoneOf(path) {
+  const parts = path.split('/');
+  if (parts[0] === 'api') return 'api';
+  if (parts.length >= 3 && parts[1] === 'dalet') return parts[2];
+  return 'app';
+}
+function kindOf(zone) {
+  if (CORE.has(zone)) return 'core';
+  if (FEATURE.has(zone)) return 'feature';
+  if (zone === 'modules') return 'entry';
+  return zone;
+}
+
+function listFiles(dir) {
+  const out = [];
+  for (const name of readdirSync(join(ROOT, dir))) {
+    const rel = `${dir}/${name}`;
+    if (statSync(join(ROOT, rel)).isDirectory()) out.push(...listFiles(rel));
+    else if (/\.tsx?$/.test(name)) out.push(rel);
+  }
+  return out;
+}
+
+const IMPORT_RE = /(import\s*\(\s*|from\s+|import\s+)['"]([^'"]+)['"]/g;
+const REST_RE = /\/rest\/v1|@supabase\/supabase-js/;
+
+function collect() {
+  const files = [...listFiles('src'), ...listFiles('api'), 'server.ts'];
+  const edges = new Set(); // violações de fronteira (arestas)
+  const restFiles = new Set(); // arquivos que chamam Supabase/REST
+  for (const file of files) {
+    const text = readFileSync(join(ROOT, file), 'utf8');
+    if (REST_RE.test(text)) restFiles.add(file);
+    for (const match of text.matchAll(IMPORT_RE)) {
+      const [, prefix, spec] = match;
+      let target;
+      if (spec.startsWith('.')) target = normalize(join(dirname(file), spec)).replaceAll('\\', '/');
+      else if (spec.startsWith('@/')) target = spec.slice(2);
+      else continue;
+      if (!target.startsWith('src/') && !target.startsWith('api/')) continue;
+      if (/\.(css|jpg|jpeg|png|svg|webp|mp3|json)$/.test(target)) continue;
+      const fromZone = zoneOf(file);
+      const toZone = zoneOf(target);
+      const fromKind = kindOf(fromZone);
+      const toKind = kindOf(toZone);
+      const dynamic = prefix.startsWith('import(');
+      let rule = null;
+      if (fromKind === 'entry' && toKind === 'entry' && file !== target) rule = 'entrada->entrada';
+      else if (fromZone === 'registry' && toKind === 'entry') {
+        if (!dynamic) rule = 'registry->entrada-estatico';
+      } else if (fromKind === 'core' && (toKind === 'feature' || toKind === 'entry')) rule = 'core->feature';
+      else if (fromKind === 'feature' && toKind === 'feature' && fromZone !== toZone) rule = 'feature->feature';
+      else if (fromKind === 'feature' && toKind === 'entry') rule = 'feature->entrada';
+      else if (fromKind === 'api' && target.startsWith('src/') && toZone !== 'data') rule = 'api->src';
+      if (rule) edges.add(`${rule}: ${file} -> ${target}`);
+    }
+  }
+  return { edges: [...edges].sort(), restFiles: [...restFiles].sort() };
+}
+
+const current = collect();
+const writeBaseline = process.argv.includes('--write-baseline');
+
+if (writeBaseline) {
+  if (existsSync(BASELINE_PATH)) {
+    const old = JSON.parse(readFileSync(BASELINE_PATH, 'utf8'));
+    const oldEdges = new Set(old.arestasExcecao ?? []);
+    const oldRest = new Set(old.supabasePermitido ?? []);
+    const grown = [
+      ...current.edges.filter((e) => !oldEdges.has(e)),
+      ...current.restFiles.filter((f) => !oldRest.has(f)),
+    ];
+    if (grown.length > 0) {
+      console.error('RECUSADO: --write-baseline só diminui exceções. Novas violações encontradas:');
+      for (const g of grown) console.error(`  + ${g}`);
+      process.exit(1);
+    }
+  }
+  const baseline = {
+    geradoEm: '2026-12-15',
+    nota: 'Dívida de fronteira conhecida do Lote 1 do isolamento do core. Exceções só podem diminuir; aumentar exige edição manual revisada deste arquivo.',
+    arestasExcecao: current.edges,
+    supabasePermitido: current.restFiles,
+  };
+  writeFileSync(BASELINE_PATH, `${JSON.stringify(baseline, null, 2)}\n`);
+  console.log(`Baseline gravada: ${current.edges.length} arestas de exceção, ${current.restFiles.length} arquivos com Supabase/REST permitido.`);
+  process.exit(0);
+}
+
+if (!existsSync(BASELINE_PATH)) {
+  console.error('Baseline ausente: rode `npm run fronteiras:baseline` uma vez para criá-la.');
+  process.exit(1);
+}
+const baseline = JSON.parse(readFileSync(BASELINE_PATH, 'utf8'));
+const baseEdges = new Set(baseline.arestasExcecao ?? []);
+const baseRest = new Set(baseline.supabasePermitido ?? []);
+const problems = [];
+
+for (const edge of current.edges) {
+  if (!baseEdges.has(edge)) problems.push(`NOVA violação de fronteira: ${edge}`);
+}
+for (const edge of baseEdges) {
+  if (!current.edges.includes(edge)) {
+    problems.push(`Exceção resolvida, remova da baseline (rode npm run fronteiras:baseline): ${edge}`);
+  }
+}
+for (const file of current.restFiles) {
+  if (!baseRest.has(file)) problems.push(`NOVO lugar chamando Supabase/REST fora da lista permitida: ${file}`);
+}
+for (const file of baseRest) {
+  if (!current.restFiles.includes(file)) {
+    problems.push(`Arquivo não chama mais Supabase/REST, remova da baseline (rode npm run fronteiras:baseline): ${file}`);
+  }
+}
+
+if (problems.length > 0) {
+  console.error(`Cerca de fronteiras: ${problems.length} problema(s). Mapa e regras em CORE-FRONTIERAS.md.`);
+  for (const p of problems) console.error(`  - ${p}`);
+  process.exit(1);
+}
+console.log(
+  `Cerca de fronteiras OK: nenhuma violação nova. Dívida conhecida na baseline de ${baseline.geradoEm}: ` +
+    `${baseEdges.size} arestas de exceção, ${baseRest.size} arquivos com Supabase/REST permitido.`,
+);
