@@ -77,21 +77,35 @@ export interface WorkspacePanelSync {
  * Strong ou referência. O `nonce` muda a cada pedido para reaplicar
  * mesmo se a ferramenta já estiver aberta naquele lugar.
  */
+/** Palavra clicada no texto, contexto da Ficha da Palavra. */
+export interface WorkspaceWordContext {
+  word: string;
+  bookId: string;
+  bookName: string;
+  chapter: number;
+  verse: number;
+  verseText: string;
+  translationLabel: string;
+  wordContentIndex?: number | null;
+}
+
+/**
+ * Ficha da Palavra aberta num lugar de painel, parte do contrato
+ * de persistência dos ambientes (Lote 5): palavra, referência e
+ * código Strong acompanham o ambiente salvo/exportado, para a
+ * ficha reabrir na mesma palavra — não é estado interno solto.
+ */
+export interface WorkspacePanelWordStudy {
+  wordContext: WorkspaceWordContext;
+  strongCode?: string;
+}
+
 export interface WorkspacePanelSeed {
   term?: string;
   strongCode?: string;
   referenceLabel?: string;
   /** Ficha da palavra clicada no texto (painel do Ambiente). */
-  wordContext?: {
-    word: string;
-    bookId: string;
-    bookName: string;
-    chapter: number;
-    verse: number;
-    verseText: string;
-    translationLabel: string;
-    wordContentIndex?: number | null;
-  };
+  wordContext?: WorkspaceWordContext;
   nonce: number;
 }
 
@@ -172,10 +186,11 @@ export interface WorkspacePanelInstance {
 export const WORKSPACE_PANEL_SLOTS = 5;
 
 /**
- * Configuração do Workspace na sessão. Sem persistência neste lote
- * (ambientes salvos são lote futuro): vive no estado do Leitor, então
- * desligar e religar o Modo Estudo na mesma sessão não perde o
- * arranjo; sair do Leitor e voltar entra desligado, como decidido.
+ * Configuração do Workspace. Vive no estado do Leitor durante a
+ * sessão (desligar e religar o Modo Estudo não perde o arranjo;
+ * sair do Leitor e voltar entra desligado, como decidido) e é a
+ * mesma estrutura que os ambientes personalizados salvam no
+ * aparelho (Lote 5, `workspaceAmbientes.ts`).
  */
 export interface WorkspaceConfig {
   layout: WorkspaceLayoutId;
@@ -219,6 +234,12 @@ export interface WorkspaceConfig {
    * ele volta pela bandeja "Painéis fechados" ou pelo catálogo.
    */
   closedSlots?: number[];
+  /**
+   * Ficha da Palavra de cada lugar que a tem aberta, por lugar de
+   * painel. Persiste no ambiente salvo (Lote 5); lugar sem ficha
+   * não guarda nada aqui.
+   */
+  panelWordStudies?: Partial<Record<number, WorkspacePanelWordStudy>>;
 }
 
 export const WORKSPACE_CONFIG_PADRAO: WorkspaceConfig = {
@@ -239,4 +260,5 @@ export const WORKSPACE_CONFIG_PADRAO: WorkspaceConfig = {
   dockTree: null,
   floatingWindows: {},
   closedSlots: [],
+  panelWordStudies: {},
 };

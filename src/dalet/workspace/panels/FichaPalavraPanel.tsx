@@ -18,7 +18,7 @@ export default function FichaPalavraPanel(props: PanelToolProps) {
   }
   return (
     <WordStudySheet
-      key={props.seed?.nonce ?? 0}
+      key={`${context.bookId}:${context.chapter}:${context.verse}:${context.word}:${props.seed?.strongCode ?? ''}`}
       context={context}
       initialStrongCode={props.seed?.strongCode ?? null}
       onJumpToReference={props.onJumpToReference}

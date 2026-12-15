@@ -5,9 +5,10 @@
  * sem Supabase, sem servidor, sem sincronização entre aparelhos.
  * Um ambiente guarda a estação completa: layout, árvore de
  * painéis, proporções, ferramentas, contextos de sincronização
- * (independentes e grupos), janelas flutuantes e a referência da
- * Bíblia principal no momento de salvar. Não guarda texto bíblico
- * nem estado interno temporário das ferramentas.
+ * (independentes e grupos), janelas flutuantes, a Ficha da
+ * Palavra aberta (palavra, referência e código Strong) e a
+ * referência da Bíblia principal no momento de salvar. Não guarda
+ * bases nem estado interno temporário das ferramentas.
  *
  * Restauração segura: tudo que vem do aparelho ou de arquivo
  * importado passa por `sanitizeWorkspaceConfig` antes de aplicar —
@@ -26,6 +27,7 @@ import {
   type WorkspaceFloatingWindow,
   type WorkspaceLayoutId,
   type WorkspacePanelSync,
+  type WorkspacePanelWordStudy,
   type WorkspaceSyncGroup,
   type WorkspaceSyncReference,
 } from './workspaceTipos';
@@ -183,6 +185,58 @@ function sanitizeDockNode(
     };
   }
   return null;
+}
+
+const FICHA_PALAVRA_MODULE_ID = 'catalogo:ficha-palavra';
+
+/**
+ * Ficha da Palavra guardada num lugar de painel: palavra,
+ * referência e código Strong validados; qualquer parte inválida
+ * descarta só a ficha, sem derrubar o ambiente.
+ */
+function sanitizePanelWordStudy(
+  raw: unknown,
+  bookIds: string[],
+): WorkspacePanelWordStudy | null {
+  if (!isRecord(raw) || !isRecord(raw.wordContext)) return null;
+  const context = raw.wordContext;
+  const word =
+    typeof context.word === 'string' ? context.word.trim().slice(0, 60) : '';
+  const bookId = typeof context.bookId === 'string' ? context.bookId : '';
+  if (!word || !bookIds.includes(bookId)) return null;
+  const strongCode =
+    typeof raw.strongCode === 'string' &&
+    /^[HG]\d{1,5}$/i.test(raw.strongCode.trim())
+      ? raw.strongCode.trim().toUpperCase()
+      : undefined;
+  return {
+    wordContext: {
+      word,
+      bookId,
+      bookName:
+        typeof context.bookName === 'string' && context.bookName.trim()
+          ? context.bookName.trim().slice(0, 60)
+          : bookId,
+      chapter: Math.round(clampNumber(context.chapter, 1, 150, 1)),
+      verse: Math.round(clampNumber(context.verse, 1, 200, 1)),
+      verseText:
+        typeof context.verseText === 'string'
+          ? context.verseText.slice(0, 600)
+          : '',
+      translationLabel:
+        typeof context.translationLabel === 'string'
+          ? context.translationLabel.slice(0, 60)
+          : 'ARC',
+      wordContentIndex:
+        typeof context.wordContentIndex === 'number' &&
+        Number.isInteger(context.wordContentIndex) &&
+        context.wordContentIndex >= 0 &&
+        context.wordContentIndex <= 200
+          ? context.wordContentIndex
+          : null,
+    },
+    ...(strongCode ? { strongCode } : {}),
+  };
 }
 
 function sanitizeFloatingWindow(
@@ -370,6 +424,37 @@ export function sanitizeWorkspaceConfig(
       !dockedSlots.has(slot),
   );
 
+  // Ficha da Palavra: só fica onde o lugar realmente tem a ficha
+  // aberta; ficha inválida ou em lugar de outra ferramenta é
+  // descartada com aviso, sem tocar o resto do ambiente.
+  const panelWordStudies: WorkspaceConfig['panelWordStudies'] = {};
+  if (isRecord(raw.panelWordStudies)) {
+    for (const [slotKey, value] of Object.entries(raw.panelWordStudies)) {
+      const slot = Number(slotKey);
+      if (
+        !Number.isInteger(slot) ||
+        slot < 0 ||
+        slot >= WORKSPACE_PANEL_SLOTS
+      ) {
+        continue;
+      }
+      if (panelModuleIds[slot] !== FICHA_PALAVRA_MODULE_ID) {
+        avisos.push(
+          `Ficha da palavra do painel ${slot + 1} descartada: o painel não tem a ficha aberta.`,
+        );
+        continue;
+      }
+      const study = sanitizePanelWordStudy(value, options.bookIds);
+      if (study) {
+        panelWordStudies[slot] = study;
+      } else {
+        avisos.push(
+          `Ficha da palavra do painel ${slot + 1} inválida e descartada.`,
+        );
+      }
+    }
+  }
+
   return {
     config: {
       layout,
@@ -381,6 +466,7 @@ export function sanitizeWorkspaceConfig(
       dockTree,
       floatingWindows,
       closedSlots: [...new Set(closedSlots)],
+      panelWordStudies,
     },
     avisos,
   };
