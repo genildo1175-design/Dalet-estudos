@@ -1,3 +1,4 @@
+import { dataPortal } from '../core/dataPortal';
 import type {
   CommentaryAuthorProfile,
   CommentaryCatalogEntry,
@@ -5,19 +6,6 @@ import type {
   CommentarySearchQuery,
   CommentarySearchResult,
 } from './contracts';
-
-interface SupabaseEnvConfig {
-  url: string;
-  anonKey: string;
-}
-
-function readSupabaseConfig(): SupabaseEnvConfig | null {
-  const env = (import.meta as { env?: Record<string, string | undefined> }).env;
-  const url = env?.VITE_SUPABASE_URL?.trim();
-  const anonKey = env?.VITE_SUPABASE_ANON_KEY?.trim();
-  if (!url || !anonKey) return null;
-  return { url: url.replace(/\/+$/, ''), anonKey };
-}
 
 export const CATALOG_AUTHORS: CommentaryAuthorProfile[] = [
   {
@@ -466,13 +454,13 @@ function matchesFilters(
 export function createCommentaryProvider(): CommentaryDataProvider {
   return {
     isSupabaseConfigured() {
-      return readSupabaseConfig() !== null;
+      return dataPortal.isConfigured();
     },
 
     async searchCatalog(
       query: CommentarySearchQuery,
     ): Promise<CommentarySearchResult> {
-      const config = readSupabaseConfig();
+      const supabaseConfigured = dataPortal.isConfigured();
 
       const items = CATALOG_ENTRIES.filter((entry) =>
         matchesFilters(entry, query),
@@ -491,7 +479,7 @@ export function createCommentaryProvider(): CommentaryDataProvider {
         items,
         authors: filteredAuthors,
         totalItems: items.length,
-        supabaseConnected: Boolean(config),
+        supabaseConnected: supabaseConfigured,
         notice:
           items.length > 0
             ? 'Acervo acadêmico demonstrativo contendo exclusivamente sínteses em Domínio Público e metadados catalográficos permitidos de obras protegidas.'

@@ -1,3 +1,4 @@
+import { dataPortal } from '../core/dataPortal';
 import {
   getBiblicalTextService,
   type BibleTranslationId,
@@ -20,19 +21,6 @@ import type {
   ExegesisPassageDossier,
   ExegesisResearcherNotes,
 } from './contracts';
-
-interface SupabaseEnvConfig {
-  url: string;
-  anonKey: string;
-}
-
-function readSupabaseConfig(): SupabaseEnvConfig | null {
-  const env = (import.meta as { env?: Record<string, string | undefined> }).env;
-  const url = env?.VITE_SUPABASE_URL?.trim();
-  const anonKey = env?.VITE_SUPABASE_ANON_KEY?.trim();
-  if (!url || !anonKey) return null;
-  return { url: url.replace(/\/+$/, ''), anonKey };
-}
 
 const SPECIMEN_DOSSIERS: Record<
   string,
@@ -420,7 +408,7 @@ function realBibliographicSources(language: 'hebraico' | 'grego') {
 export function createExegesisProvider(): ExegesisDataProvider {
   return {
     isSupabaseConfigured() {
-      return readSupabaseConfig() !== null;
+      return dataPortal.isConfigured();
     },
 
     async loadPassageDossier(
@@ -429,7 +417,7 @@ export function createExegesisProvider(): ExegesisDataProvider {
       verse: number,
       translationId?: BibleTranslationId,
     ): Promise<ExegesisPassageDossier> {
-      const config = readSupabaseConfig();
+      const supabaseConfigured = dataPortal.isConfigured();
       const candidates = getBookIdLookupCandidates(book.id);
       const language = book.testament === 'AT' ? 'hebraico' : 'grego';
       const reference = `${book.name} ${chapter}:${verse}`;
@@ -601,7 +589,7 @@ export function createExegesisProvider(): ExegesisDataProvider {
           syntacticOverview:
             tokens.length > 0 ? syntacticOverview : specimen.syntacticOverview,
           bibliographicSources: realBibliographicSources(language),
-          supabaseConnected: Boolean(config),
+          supabaseConnected: supabaseConfigured,
         };
       }
 
@@ -613,7 +601,7 @@ export function createExegesisProvider(): ExegesisDataProvider {
         reference,
         language,
         isDemonstrativeSpecimen: false,
-        supabaseConnected: Boolean(config),
+        supabaseConnected: supabaseConfigured,
         passageText: officialVerseText
           ? `[${activeTranslation}] ${officialVerseText}`
           : `Referência selecionada: ${reference}. O texto não foi carregado do Supabase neste momento.`,

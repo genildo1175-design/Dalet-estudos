@@ -1,3 +1,4 @@
+import { dataPortal } from '../core/dataPortal';
 import type {
   HermeneuticsBookOption,
   HermeneuticsConclusionsNotes,
@@ -6,19 +7,6 @@ import type {
   HermeneuticsPassageDossier,
   HermeneuticsPossibilityItem,
 } from './contracts';
-
-interface SupabaseEnvConfig {
-  url: string;
-  anonKey: string;
-}
-
-function readSupabaseConfig(): SupabaseEnvConfig | null {
-  const env = (import.meta as { env?: Record<string, string | undefined> }).env;
-  const url = env?.VITE_SUPABASE_URL?.trim();
-  const anonKey = env?.VITE_SUPABASE_ANON_KEY?.trim();
-  if (!url || !anonKey) return null;
-  return { url: url.replace(/\/+$/, ''), anonKey };
-}
 
 const SPECIMEN_DOSSIERS: Record<
   string,
@@ -827,7 +815,7 @@ function buildStructuralTemplateDossier(
 export function createHermeneuticsProvider(): HermeneuticsDataProvider {
   return {
     isSupabaseConfigured() {
-      return readSupabaseConfig() !== null;
+      return dataPortal.isConfigured();
     },
 
     async loadPassageDossier(
@@ -835,14 +823,14 @@ export function createHermeneuticsProvider(): HermeneuticsDataProvider {
       chapter: number,
       verse: number,
     ): Promise<HermeneuticsPassageDossier> {
-      const config = readSupabaseConfig();
+      const supabaseConfigured = dataPortal.isConfigured();
       const key = `${book.id}:${chapter}:${verse}`;
 
       const specimen = SPECIMEN_DOSSIERS[key];
       if (specimen) {
         return {
           ...specimen,
-          supabaseConnected: Boolean(config),
+          supabaseConnected: supabaseConfigured,
         };
       }
 
@@ -850,7 +838,7 @@ export function createHermeneuticsProvider(): HermeneuticsDataProvider {
         book,
         chapter,
         verse,
-        Boolean(config),
+        supabaseConfigured,
       );
     },
 
