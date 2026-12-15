@@ -75,6 +75,12 @@
  * em texto completo traduzido por IA; 4–11 ainda em
  * tradução/resumo rotulado no selo do autor. Total: 403 seções,
  * 9 autores.
+ *
+ * Mackintosh, texto completo fase 2 (15 dez 2026): Gênesis 4–11
+ * também integral (leituras 4–5, 6–9, 10 e 11 substituindo os
+ * resumos na prateleira; as seções acompanharam pela fonte única,
+ * com faixas editoriais revistas). São 55 seções dele em
+ * Gênesis 1–11. Total: 410 seções, 9 autores.
  */
 
 // ATENÇÃO (13 dez 2026): a extensão .ts nestes imports é obrigatória.
@@ -487,7 +493,7 @@ export const CLASSIC_COMMENTARY_AUTHORS: ClassicCommentaryAuthor[] = [
       'Pentateuco inteiro, capítulo a capítulo (no Dalet por ora: Gênesis 1–11, completando lote a lote)',
     credit:
       'C. H. Mackintosh (1820–1896) · Notas sobre o Livro de Gênesis (1863) · original em inglês em domínio público (Project Gutenberg nº 37915)',
-    seal: 'Gênesis 1–3 em tradução completa por IA e Gênesis 4–11 em tradução/resumo por IA · não revisado · perspectiva dos Irmãos (dispensacionalista)',
+    seal: 'Gênesis 1–11 em tradução completa por IA · não revisado · perspectiva dos Irmãos (dispensacionalista)',
   },
 ];
 

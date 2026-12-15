@@ -213,7 +213,7 @@ export const CATALOG_ENTRIES: CommentaryCatalogEntry[] = [
     language: 'Inglês (tradução nossa em Português)',
     rightsStatus: 'dominio_publico',
     rightsNotice:
-      'Obra em domínio público. No Dalet Estudos: Gênesis 1–3 em tradução completa por IA e Gênesis 4–11 em tradução/resumo por IA, não revisado, com a perspectiva dos Irmãos (dispensacionalista) declarada.',
+      'Obra em domínio público. No Dalet Estudos: Gênesis 1–11 em tradução completa por IA, não revisado, com a perspectiva dos Irmãos (dispensacionalista) declarada.',
     categories: ['livro', 'capitulo', 'teologico'],
     bookId: 'gen',
     bookName: 'Gênesis',
