@@ -5,10 +5,17 @@
  * Sem dependência nova: só Node. Mapa completo em CORE-FRONTIERAS.md.
  *
  * Zonas de src/dalet/:
- * - core (núcleo hoje): components, navigation, registry, services, types, ui,
- *   interfaces, data. O core NÃO importa módulo nem ferramenta (feature).
- *   Exceção de desenho: registry é a raiz de composição e pode importar os
- *   módulos de entrada somente com import() preguiçoso (React.lazy).
+ * - core (núcleo): a pasta core/ (contratos, desde o Lote 2) mais o núcleo
+ *   antigo ainda espalhado em components, navigation, registry, services,
+ *   types, ui, interfaces, data. O core NÃO importa módulo nem ferramenta
+ *   (feature). Exceção de desenho: core/modulesRegistry.ts é a raiz de
+ *   composição e pode importar os módulos de entrada somente com import()
+ *   preguiçoso (React.lazy); import estático de entrada ali é proibido.
+ * - core/ é mais duro que o núcleo antigo: não importa ferramenta, entrada
+ *   nem as pastas do núcleo antigo (components, navigation, registry,
+ *   services, types, ui, interfaces). Única ponte temporária: data/
+ *   (acervo compartilhado, ex.: catálogo dos 66 livros), que o lote do
+ *   portal de dados deve resolver.
  * - entrada (modules/): um arquivo por módulo; entrada NÃO importa outra entrada.
  * - feature (ferramentas/domínios): archaeology, assistant, atlas, biblioteca,
  *   busca, calendar, characters, chronology, civilizations, commentary-library,
@@ -37,7 +44,10 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BASELINE_PATH = join(ROOT, 'scripts', 'fronteiras-baseline.json');
 
-const CORE = new Set(['components', 'navigation', 'registry', 'services', 'types', 'ui', 'interfaces', 'data']);
+const CORE = new Set(['core', 'components', 'navigation', 'registry', 'services', 'types', 'ui', 'interfaces', 'data']);
+// Pastas do núcleo antigo que core/ não pode importar (data/ é a ponte
+// temporária até o lote do portal de dados).
+const CORE_ANTIGO = new Set(['components', 'navigation', 'registry', 'services', 'types', 'ui', 'interfaces']);
 const FEATURE = new Set([
   'archaeology', 'assistant', 'atlas', 'biblioteca', 'busca', 'calendar', 'characters',
   'chronology', 'civilizations', 'commentary-library', 'concordance', 'cross-references',
@@ -93,9 +103,10 @@ function collect() {
       const dynamic = prefix.startsWith('import(');
       let rule = null;
       if (fromKind === 'entry' && toKind === 'entry' && file !== target) rule = 'entrada->entrada';
-      else if (fromZone === 'registry' && toKind === 'entry') {
-        if (!dynamic) rule = 'registry->entrada-estatico';
-      } else if (fromKind === 'core' && (toKind === 'feature' || toKind === 'entry')) rule = 'core->feature';
+      else if (file === 'src/dalet/core/modulesRegistry.ts' && toKind === 'entry') {
+        if (!dynamic) rule = 'core-registry->entrada-estatico';
+      } else if (fromZone === 'core' && CORE_ANTIGO.has(toZone)) rule = 'core->core-antigo';
+      else if (fromKind === 'core' && (toKind === 'feature' || toKind === 'entry')) rule = 'core->feature';
       else if (fromKind === 'feature' && toKind === 'feature' && fromZone !== toZone) rule = 'feature->feature';
       else if (fromKind === 'feature' && toKind === 'entry') rule = 'feature->entrada';
       else if (fromKind === 'api' && target.startsWith('src/') && toZone !== 'data') rule = 'api->src';
