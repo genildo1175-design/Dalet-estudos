@@ -294,7 +294,7 @@ export default function DicionarioStrongModule({
   };
 
   return (
-    <div className="w-full min-w-0 space-y-7">
+    <div className="@container w-full min-w-0 space-y-7">
       {incomingContext && (
         <StudyContextBanner
           context={incomingContext}
@@ -325,8 +325,8 @@ export default function DicionarioStrongModule({
       )}
 
       {/* Cabeçalho e seletor das duas áreas: Hebraico e Grego */}
-      <header className="min-w-0 rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-4 sm:p-8 space-y-6">
-        <div className="flex min-w-0 flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <header className="min-w-0 rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-4 @[640px]:p-8 space-y-6">
+        <div className="flex min-w-0 flex-col gap-4 @[760px]:flex-row @[760px]:items-end @[760px]:justify-between">
           <div className="min-w-0 max-w-2xl space-y-2">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-medium text-[var(--dalet-gold-700)]">
               <span>DICIONÁRIO STRONG</span>
@@ -336,7 +336,7 @@ export default function DicionarioStrongModule({
               </span>
             </div>
 
-            <h2 className="font-dalet-display text-3xl sm:text-4xl font-semibold break-words text-[var(--dalet-olive-950)]">
+            <h2 className="font-dalet-display text-3xl @[640px]:text-4xl font-semibold break-words text-[var(--dalet-olive-950)]">
               Léxico estrutural hebraico e grego
             </h2>
 
@@ -355,7 +355,7 @@ export default function DicionarioStrongModule({
           <div
             role="tablist"
             aria-label="Áreas do Dicionário Strong"
-            className="grid w-full grid-cols-2 gap-1 rounded-md bg-[var(--dalet-ivory)] border border-[var(--dalet-border)] p-1 self-start sm:w-auto sm:inline-flex sm:items-center shrink-0"
+            className="grid w-full grid-cols-2 gap-1 rounded-md bg-[var(--dalet-ivory)] border border-[var(--dalet-border)] p-1 self-start @[560px]:w-auto @[560px]:inline-flex @[560px]:items-center shrink-0"
           >
             <button
               type="button"
@@ -409,7 +409,7 @@ export default function DicionarioStrongModule({
             })}
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-3 @[560px]:flex-row @[560px]:items-center">
             <DaletSearchInput
               value={searchQuery}
               onChange={setSearchQuery}
@@ -449,7 +449,7 @@ export default function DicionarioStrongModule({
 
       {/* Acesso direto a qualquer código válido dentro da faixa H0001–H8674 / G0001–G5624 */}
       {directParsedEntry && !entries.some((e) => e.code === directParsedEntry.code) && (
-        <section className="min-w-0 rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-gold-300)] p-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <section className="min-w-0 rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-gold-300)] p-5 flex flex-col gap-3 @[560px]:flex-row @[560px]:items-center @[560px]:justify-between">
           <div className="min-w-0 space-y-1">
             <p className="font-dalet-mono text-xs font-semibold text-[var(--dalet-gold-700)]">
               Identificador válido encontrado: {directParsedEntry.code}
@@ -473,7 +473,7 @@ export default function DicionarioStrongModule({
 
       {/* Lista de entradas demonstrativas da área selecionada */}
       <section aria-labelledby="strong-entries-heading" className="space-y-4">
-        <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-1 @[560px]:flex-row @[560px]:items-end @[560px]:justify-between">
           <div>
             <p className="text-xs font-medium tracking-[0.06em] text-[var(--dalet-gold-700)]">
               {activeArea === 'hebraico'
@@ -496,7 +496,7 @@ export default function DicionarioStrongModule({
         </div>
 
         {entries.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 @[720px]:grid-cols-2 gap-4">
             {entries.map((entry) => {
               const isHebrew = entry.area === 'hebraico';
               return (

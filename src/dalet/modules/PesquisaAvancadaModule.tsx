@@ -230,10 +230,10 @@ export default function PesquisaAvancadaModule({
   };
 
   return (
-    <div className="space-y-7">
+    <div className="@container min-w-0 space-y-7">
       {/* Cabeçalho da Pesquisa Avançada */}
-      <header className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-6 sm:p-8 space-y-5">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+      <header className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-4 @[640px]:p-8 space-y-5">
+        <div className="flex min-w-0 flex-col gap-3 @[760px]:flex-row @[760px]:items-end @[760px]:justify-between">
           <div className="max-w-2xl space-y-2">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-medium text-[var(--dalet-gold-700)]">
               <span>PESQUISA AVANÇADA</span>
@@ -245,7 +245,7 @@ export default function PesquisaAvancadaModule({
               </span>
             </div>
 
-            <h2 className="font-dalet-display text-3xl sm:text-4xl font-semibold text-[var(--dalet-olive-950)]">
+            <h2 className="font-dalet-display text-3xl @[640px]:text-4xl font-semibold text-[var(--dalet-olive-950)]">
               Instrumento de investigação textual
             </h2>
 
@@ -264,7 +264,7 @@ export default function PesquisaAvancadaModule({
           <div
             role="tablist"
             aria-label="Ferramentas de pesquisa avançada"
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2"
+            className="grid grid-cols-2 @[560px]:grid-cols-3 @[900px]:grid-cols-5 gap-2"
           >
             {SEARCH_TOOLS.map((tool) => {
               const active = tool.id === selectedToolId;
@@ -301,7 +301,7 @@ export default function PesquisaAvancadaModule({
 
         {/* Formulário de busca + Filtros */}
         <form onSubmit={handleSubmitSearch} className="space-y-5 pt-2">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-3 @[560px]:flex-row @[560px]:items-center">
             <DaletSearchInput
               value={query}
               onChange={setQuery}
@@ -346,7 +346,7 @@ export default function PesquisaAvancadaModule({
               </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3.5">
+            <div className="grid grid-cols-1 @[640px]:grid-cols-2 @[1100px]:grid-cols-4 gap-3.5">
               {/* Filtro Antigo / Novo Testamento */}
               <div className="space-y-1.5">
                 <span className="block text-xs text-[var(--dalet-ink-muted)]">
@@ -511,7 +511,7 @@ export default function PesquisaAvancadaModule({
       )}
 
       {/* Resultados (modelo visual estrutural) + Histórico de pesquisas */}
-      <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.4fr)_1fr] gap-6 items-start">
+      <div className="grid grid-cols-1 @[900px]:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-6 items-start">
         <section aria-labelledby="results-section-heading" className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -637,7 +637,7 @@ export default function PesquisaAvancadaModule({
               {inspectedItem.text}
             </blockquote>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div className="grid grid-cols-1 @[560px]:grid-cols-2 gap-3 text-xs">
               <div className="rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] p-3 space-y-1">
                 <p className="font-semibold text-[var(--dalet-gold-700)]">
                   Termo destacado

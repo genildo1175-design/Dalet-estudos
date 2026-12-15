@@ -237,7 +237,7 @@ export function HebrewLexiconView({
   };
 
   return (
-    <div className="w-full min-w-0 space-y-6">
+    <div className="@container w-full min-w-0 space-y-6">
       {/* Cabeçalho e painel de busca */}
       <section className="min-w-0 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 sm:p-6">
         <div className="flex min-w-0 flex-wrap items-start justify-between gap-4 border-b border-[var(--dalet-border)] pb-4">
@@ -412,8 +412,8 @@ export function HebrewLexiconView({
       )}
 
       {/* Grade de resultados + histórico */}
-      <div className="grid min-w-0 grid-cols-1 gap-6 xl:grid-cols-12">
-        <div className="min-w-0 space-y-4 xl:col-span-8">
+      <div className="grid min-w-0 grid-cols-1 gap-6 @[900px]:grid-cols-12">
+        <div className="min-w-0 space-y-4 @[900px]:col-span-8">
           {isLoading && (
             <div className="flex flex-col items-center justify-center rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-6 py-12 text-center">
               <Loader2 className="h-6 w-6 animate-spin text-[var(--dalet-olive)]" />
@@ -445,7 +445,7 @@ export function HebrewLexiconView({
           )}
 
           {!isLoading && response && response.items.length > 0 && (
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 @[720px]:grid-cols-2">
               {response.items.map((entry) => (
                 <article
                   key={entry.id}
@@ -564,7 +564,7 @@ export function HebrewLexiconView({
         </div>
 
         {/* Painel lateral: Histórico de investigações + Rigor metodológico */}
-        <aside className="min-w-0 space-y-4 xl:col-span-4">
+        <aside className="min-w-0 space-y-4 @[900px]:col-span-4">
           <div className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5">
             <div className="flex items-center justify-between gap-2 border-b border-[var(--dalet-border)] pb-3">
               <div className="flex items-center gap-2">

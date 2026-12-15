@@ -187,10 +187,10 @@ export default function BibliaInterlinearModule({
     orderMode === 'portuguese' && isLive && !result?.portugueseOrderAvailable;
 
   return (
-    <div className="space-y-6">
+    <div className="@container min-w-0 space-y-6">
       {/* Cabeçalho de controle: referência, ordem e opções */}
-      <header className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-6 sm:p-8 space-y-5">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <header className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-4 @[640px]:p-8 space-y-5">
+        <div className="flex min-w-0 flex-col gap-4 @[760px]:flex-row @[760px]:items-end @[760px]:justify-between">
           <div className="max-w-2xl space-y-2">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-medium text-[var(--dalet-gold-700)]">
               <span>BÍBLIA INTERLINEAR</span>
@@ -198,7 +198,7 @@ export default function BibliaInterlinearModule({
               <span>{passage.languageLabel}</span>
             </div>
 
-            <h2 className="font-dalet-display text-3xl sm:text-4xl font-semibold text-[var(--dalet-olive-950)]">
+            <h2 className="font-dalet-display text-3xl @[640px]:text-4xl font-semibold text-[var(--dalet-olive-950)]">
               Alinhamento palavra por palavra
             </h2>
 
@@ -268,7 +268,7 @@ export default function BibliaInterlinearModule({
         </div>
 
         {/* Comparador de ordem sintática e visibilidade */}
-        <div className="pt-4 border-t border-[var(--dalet-border)] flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div className="pt-4 border-t border-[var(--dalet-border)] flex flex-col gap-3 @[640px]:flex-row @[640px]:items-center @[640px]:justify-between">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-medium text-[var(--dalet-ink-muted)]">
               Ordem de leitura:
@@ -385,7 +385,7 @@ export default function BibliaInterlinearModule({
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div className="grid grid-cols-1 @[720px]:grid-cols-2 gap-4 text-sm">
               <div className="space-y-1">
                 <p className="text-xs font-medium text-[var(--dalet-gold-700)]">
                   {passage.isDemonstrative
