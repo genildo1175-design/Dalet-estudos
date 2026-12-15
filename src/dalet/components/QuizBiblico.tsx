@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import {
   ArrowRight, BookOpen, Check, HelpCircle, RotateCcw, Trophy, X,
 } from 'lucide-react';
+import { wikimediaThumb } from '../data/wikimediaThumb';
 import {
   generateQuizRound,
   QUIZ_LEVELS,
@@ -20,8 +21,7 @@ import {
 
 type Phase = 'choose' | 'loading' | 'playing' | 'finished' | 'error';
 
-const WIKI = (file: string, width = 700) =>
-  `https://commons.wikimedia.org/wiki/Special:FilePath/${file}?width=${width}`;
+const WIKI = (file: string) => wikimediaThumb(file, 500);
 
 /** Imagem de fundo por nível — domínio público, com crédito no cartão;
  *  se falhar, o gradiente sustenta. */

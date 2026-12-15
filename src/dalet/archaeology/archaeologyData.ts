@@ -1,3 +1,9 @@
+import telDanImg from '../../assets/images/artifact_tel_dan_stele_1796616302743.jpg';
+import lakhishImg from '../../assets/images/artifact_lakhish_ostracon_1796616304154.jpg';
+import cyrusImg from '../../assets/images/artifact_cyrus_cylinder_1796616302674.jpg';
+import deadSeaImg from '../../assets/images/artifact_dead_sea_scrolls_1796616302481.jpg';
+import pilateImg from '../../assets/images/artifact_pilate_stone_1796616304326.jpg';
+import potteryImg from '../../assets/images/artifact_ancient_coin_pottery_1796616304831.jpg';
 import type { ArchaeologyArtifactRecord } from './contracts';
 
 /**
@@ -69,7 +75,7 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
     periodLabel: 'Idade do Ferro II · Monarquia Dividida',
     discoveryLocation: 'Tel Dan (Laís), norte de Israel (escavação de Avraham Biran, 1993–1994)',
     museumOrInstitution: 'Museu de Israel, Jerusalém',
-    imageUrl: '/src/assets/images/artifact_tel_dan_stele_1796616302743.jpg',
+    imageUrl: telDanImg,
     imageCaption:
       'Placa museológica ilustrativa de estela em basalto com escrita aramaica incisa (referência tipológica à Estela de Tel Dã).',
     materialAndDimensions: 'Basalto vulcânico esculpido · Fragmento A: 32 × 22 cm',
@@ -317,7 +323,7 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
     periodLabel: 'Fim do Reino de Judá · Campanha Babilônica',
     discoveryLocation: 'Tel Lachish (Tell ed-Duweir), Judeia (J. L. Starkey, 1935–1938)',
     museumOrInstitution: 'British Museum (Londres) e Museu de Israel (Jerusalém)',
-    imageUrl: '/src/assets/images/artifact_lakhish_ostracon_1796616304154.jpg',
+    imageUrl: lakhishImg,
     imageCaption:
       'Fotografia museológica ilustrativa de fragmento cerâmico (óstraco) com escrita paleo-hebraica a tinta da Idade do Ferro.',
     materialAndDimensions: 'Fragmentos de jarros cerâmicos da Sefelá · tinta à base de carbono/ferro',
@@ -416,7 +422,7 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
     periodLabel: 'Início do Império Aquemênida (Pérsia)',
     discoveryLocation: 'Templo de Esagila, Babilônia, Iraque (Hormuzd Rassam, 1879)',
     museumOrInstitution: 'British Museum, Londres',
-    imageUrl: '/src/assets/images/artifact_cyrus_cylinder_1796616302674.jpg',
+    imageUrl: cyrusImg,
     imageCaption:
       'Fotografia museológica em vitrine de cilindro mesopotâmico de argila cozida com escrita cuneiforme acádia.',
     materialAndDimensions: 'Argila cozida em forma de barril · 22,5 × 10 cm · 45 linhas acádias',
@@ -466,7 +472,7 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
     periodLabel: 'Período Helenístico Tardio / Asmoneu',
     discoveryLocation: 'Caverna 1 de Qumran, margem noroeste do Mar Morto (1947)',
     museumOrInstitution: 'Santuário do Livro — Museu de Israel, Jerusalém',
-    imageUrl: '/src/assets/images/artifact_dead_sea_scrolls_1796616302481.jpg',
+    imageUrl: deadSeaImg,
     imageCaption:
       'Fotografia museológica em vitrine de pergaminho hebraico antigo (alusiva ao Grande Rolo de Isaías de Qumran).',
     materialAndDimensions: '17 folhas de pergaminho de pele costuradas · 7,34 m de comprimento · 54 colunas',
@@ -516,7 +522,7 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
     periodLabel: 'Judeia Romana · Principado de Tibério',
     discoveryLocation: 'Teatro Romano de Cesareia Marítima, Israel (Antonio Frova, 1961)',
     museumOrInstitution: 'Museu de Israel, Jerusalém (réplica exposta em Cesareia)',
-    imageUrl: '/src/assets/images/artifact_pilate_stone_1796616304326.jpg',
+    imageUrl: pilateImg,
     imageCaption:
       'Ilustração tipológica de epigrafia romana em pedra calcária (a inscrição original de Cesareia conserva as linhas "[...]S TIBERIEVM / [...]NTIVS PILATVS / [...]ECTVS IVDA[EAE]").',
     materialAndDimensions: 'Bloco calcário reutilizado em escadaria · 82 × 65 cm',
@@ -664,7 +670,7 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
     periodLabel: 'Final do Segundo Templo / Judeia Romana',
     discoveryLocation: 'Escavações de Jerusalém, Massada e Qumran',
     museumOrInstitution: 'Museu de Israel (Jerusalém) e British Museum',
-    imageUrl: '/src/assets/images/artifact_ancient_coin_pottery_1796616304831.jpg',
+    imageUrl: potteryImg,
     imageCaption:
       'Fotografia museológica de moeda judaica antiga em prata com legenda paleo-hebraica ao lado de lucerna cerâmica a óleo.',
     materialAndDimensions: 'Prata pura (~14 g no siclo) e terracota moldada',

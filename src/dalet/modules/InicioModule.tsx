@@ -13,6 +13,7 @@ import {
 } from '../services/readerPersistenceService';
 import DailyWordStory from '../components/DailyWordStory';
 import { dailyWordFor } from '../data/dailyWord';
+import { wikimediaSrcSet, wikimediaThumb } from '../data/wikimediaThumb';
 import type { DaletModuleId, DaletModuleProps } from '../types/navigation';
 import './inicio-home.css';
 
@@ -59,72 +60,64 @@ function QuizCarregando() {
  * o cartão.
  */
 
-const WIKI = (file: string, width = 1000) =>
-  `https://commons.wikimedia.org/wiki/Special:FilePath/${file}?width=${width}`;
+// Miniatura direta de 500px nos cartões (srcSet até 960 para telas
+// densas/grandes), sem os redirecionamentos do Special:FilePath.
+const arte = (file: string, credit: string, width = 500) => ({
+  src: wikimediaThumb(file, width),
+  srcSet: wikimediaSrcSet(file, [330, 500, 960]),
+  credit,
+});
 
 const ART = {
   criacao: {
-    src: WIKI('Creation_of_Adam.jpg', 1400),
-    credit: 'Michelangelo, A Criação de Adão · domínio público',
+    ...arte('Creation_of_Adam.jpg', 'Michelangelo, A Criação de Adão · domínio público'),
   },
   prodigo: {
-    src: WIKI('Rembrandt_-_The_Return_of_the_Prodigal_Son_-_WGA19133.jpg', 900),
-    credit: 'Rembrandt, O Filho Pródigo · domínio público',
+    ...arte('Rembrandt_-_The_Return_of_the_Prodigal_Son_-_WGA19133.jpg', 'Rembrandt, O Filho Pródigo · domínio público'),
   },
   sinai: {
-    src: WIKI('038.The_Giving_of_the_Law_on_Mount_Sinai.jpg', 900),
-    credit: 'Gustave Doré, A Lei no Sinai (1866) · domínio público',
+    ...arte('038.The_Giving_of_the_Law_on_Mount_Sinai.jpg', 'Gustave Doré, A Lei no Sinai (1866) · domínio público'),
   },
   mateus: {
-    src: WIKI('The_Calling_of_Saint_Matthew-Caravaggo_(1599-1600).jpg', 900),
-    credit: 'Caravaggio, A Vocação de Mateus · domínio público',
+    ...arte('The_Calling_of_Saint_Matthew-Caravaggo_(1599-1600).jpg', 'Caravaggio, A Vocação de Mateus · domínio público'),
   },
   tempestade: {
-    src: WIKI('Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg', 900),
-    credit: 'Rembrandt, Cristo na Tempestade · domínio público',
+    ...arte('Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg', 'Rembrandt, Cristo na Tempestade · domínio público'),
   },
   davi: {
-    src: WIKI('David_with_the_Head_of_Goliath-Caravaggio_(1610).jpg', 900),
-    credit: 'Caravaggio, Davi e Golias · domínio público',
+    ...arte('David_with_the_Head_of_Goliath-Caravaggio_(1610).jpg', 'Caravaggio, Davi e Golias · domínio público'),
   },
   sermao: {
-    src: WIKI('Bloch-SermonOnTheMount.jpg', 900),
-    credit: 'Carl Bloch, O Sermão do Monte · domínio público',
+    ...arte('Bloch-SermonOnTheMount.jpg', 'Carl Bloch, O Sermão do Monte · domínio público'),
   },
   caminante: {
-    src: WIKI('Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg', 1000),
-    credit: 'Caspar David Friedrich, O Caminhante · domínio público',
+    ...arte('Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg', 'Caspar David Friedrich, O Caminhante · domínio público', 960),
   },
   amanhecer: {
-    src: WIKI('Monet_-_Impression,_Sunrise.jpg', 900),
-    credit: 'Claude Monet, Impressão, Nascer do Sol · domínio público',
+    ...arte('Monet_-_Impression,_Sunrise.jpg', 'Claude Monet, Impressão, Nascer do Sol · domínio público'),
   },
   babel: {
-    src: WIKI('The_Tower_of_Babel_(Bruegel).jpg', 900),
-    credit: 'Pieter Bruegel, A Torre de Babel (1563) · domínio público',
+    ...arte('The_Tower_of_Babel_(Bruegel).jpg', 'Pieter Bruegel, A Torre de Babel (1563) · domínio público'),
   },
   codex: {
-    src: WIKI('Codex_Sinaiticus.jpg', 700),
-    credit: 'Códice Sinaítico, British Library · domínio público',
+    ...arte('Codex_Sinaiticus.jpg', 'Códice Sinaítico, British Library · domínio público'),
   },
   jeronimo: {
-    src: WIKI('Saint_Jerome_Writing-Caravaggio_(1605-6).jpg', 700),
-    credit: 'Caravaggio, São Jerônimo Escrevendo · domínio público',
+    ...arte('Saint_Jerome_Writing-Caravaggio_(1605-6).jpg', 'Caravaggio, São Jerônimo Escrevendo · domínio público'),
   },
   anjoMusico: {
-    src: WIKI('Da_Forli_-_Music-Making_Angel.jpg', 700),
-    credit: 'Melozzo da Forlì, Anjo Músico · domínio público',
+    ...arte('Da_Forli_-_Music-Making_Angel.jpg', 'Melozzo da Forlì, Anjo Músico · domínio público'),
   },
 };
 
 /** Imagem de fundo do cartão com véu de legibilidade e crédito discreto.
  *  Se a imagem falhar, some e o gradiente/cor do cartão sustenta. */
-function CardArt({ art, veil, opacity = 0.5 }: {
-  art: { src: string; credit: string }; veil: string; opacity?: number;
+function CardArt({ art, veil, opacity = 0.5, sizes = '(max-width: 767px) 100vw, 50vw' }: {
+  art: { src: string; srcSet: string; credit: string }; veil: string; opacity?: number; sizes?: string;
 }) {
   return (
     <>
-      <img src={art.src} alt="" aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer"
+      <img src={art.src} srcSet={art.srcSet} sizes={sizes} alt="" aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer"
         className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity }}
         onError={(e) => { e.currentTarget.style.display = 'none'; }} />
       <span aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ background: veil }} />
@@ -338,7 +331,7 @@ export default function InicioModule({
       <div className="max-w-6xl mx-auto space-y-8">
         {/* Saudação + busca */}
         <section aria-labelledby="home-search-heading" className="rounded-3xl p-6 sm:p-8 pb-9 text-white shadow-md relative overflow-hidden" style={{ background: 'linear-gradient(135deg,#0F4C4A 0%,#1A524F 45%,#3B2A5D 100%)' }}>
-          <CardArt art={ART.caminante} opacity={0.45} veil="linear-gradient(100deg,rgba(10,40,38,0.88) 30%,rgba(40,25,70,0.55) 100%)" />
+          <CardArt art={ART.caminante} sizes="(max-width: 1152px) 100vw, 1152px" opacity={0.45} veil="linear-gradient(100deg,rgba(10,40,38,0.88) 30%,rgba(40,25,70,0.55) 100%)" />
           <div className="relative space-y-5 max-w-3xl">
             <div className="space-y-1.5">
               <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#E4C77B]">Biblioteca Dalet</p>
@@ -397,7 +390,7 @@ export default function InicioModule({
         <section aria-labelledby="palavra-hoje-heading" className="space-y-4">
           <h2 id="palavra-hoje-heading" className={sectionTitle}>Palavra de hoje</h2>
           <div className="rounded-3xl overflow-hidden relative text-white shadow-md" style={{ background: daily.gradient }}>
-            <img src={daily.art.src} alt={daily.art.credit} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover opacity-50" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+            <img src={daily.art.src} srcSet={daily.art.srcSet} sizes="(max-width: 767px) 100vw, 50vw" alt={daily.art.credit} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover opacity-50" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
             <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg,rgba(10,8,20,0.55),rgba(10,8,20,0.72))' }} />
             <button type="button" onClick={() => setStoryOpen(true)} aria-label={`Abrir Palavra de hoje: ${daily.phrase} ${dailyReference}`} className="relative block w-full text-left p-6 sm:p-8 cursor-pointer">
               <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#E4C77B]">Story do dia · {daily.theme}</p>
@@ -419,7 +412,7 @@ export default function InicioModule({
               const Icon = item.icon;
               return (
                 <button key={item.label} type="button" onClick={() => onNavigateModule(item.moduleId)} className="relative overflow-hidden rounded-3xl p-4 sm:p-5 pb-7 text-left cursor-pointer shadow-sm min-h-[132px] flex flex-col justify-between gap-3" style={{ backgroundColor: item.bg, color: item.ink }}>
-                  <CardArt art={item.art} opacity={0.42} veil="linear-gradient(160deg,rgba(0,0,0,0.42),rgba(0,0,0,0.62))" />
+                  <CardArt art={item.art} sizes="(max-width: 639px) 50vw, 25vw" opacity={0.42} veil="linear-gradient(160deg,rgba(0,0,0,0.42),rgba(0,0,0,0.62))" />
                   <Icon className="relative w-7 h-7" />
                   <span className="relative">
                     <span className="block text-[17px] font-semibold leading-snug">{item.label}</span>
@@ -449,7 +442,7 @@ export default function InicioModule({
               <div className="flex gap-3.5 min-w-max">
                 {words.slice(0, 14).map((word, i) => (
                   <button key={word.code} type="button" onClick={() => openWord(word)} className="relative overflow-hidden w-52 shrink-0 rounded-3xl p-5 pb-8 text-left text-white cursor-pointer shadow-sm" style={{ background: ['linear-gradient(150deg,#1A524F,#0F3B4C)','linear-gradient(150deg,#6B4C9A,#3B2A5D)','linear-gradient(150deg,#9B4436,#7A2E4D)','linear-gradient(150deg,#224B79,#0F5E6B)'][i % 4] }}>
-                    <CardArt art={word.language === 'hebrew' ? ART.sinai : ART.sermao} opacity={0.32} veil="linear-gradient(165deg,rgba(0,0,0,0.55),rgba(0,0,0,0.72))" />
+                    <CardArt art={word.language === 'hebrew' ? ART.sinai : ART.sermao} sizes="208px" opacity={0.32} veil="linear-gradient(165deg,rgba(0,0,0,0.55),rgba(0,0,0,0.72))" />
                     <span className="relative block">
                     <span className="text-xs font-semibold tracking-wider text-white/80">{word.code} · {word.language === 'hebrew' ? 'Hebraico' : 'Grego'} · PT · IA</span>
                     <span className="block text-[2.6rem] leading-tight font-semibold mt-2" dir={word.language === 'hebrew' ? 'rtl' : 'ltr'}>{word.originalWord}</span>
@@ -487,7 +480,7 @@ export default function InicioModule({
           </div>
 
           <div className="dalet-home-card relative overflow-hidden p-5 sm:p-6 pb-8 space-y-4">
-            <img src={ART.amanhecer.src} alt="" aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.16 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+            <img src={ART.amanhecer.src} srcSet={ART.amanhecer.srcSet} sizes="(max-width: 767px) 100vw, 50vw" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.16 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
             <span className="absolute bottom-1.5 right-2.5 text-[10px] leading-tight text-[var(--home-ink-subtle)] pointer-events-none">{ART.amanhecer.credit}</span>
             <div className="relative flex items-center justify-between gap-2">
               <h3 className="text-[13px] font-semibold uppercase tracking-wider text-[var(--home-ink-muted)]">Sua semana</h3>
@@ -531,7 +524,7 @@ export default function InicioModule({
             <div className="flex gap-4 min-w-max">
               {ART_CARDS.map((card) => (
                 <button key={card.reference} type="button" onClick={() => openDiscover(card.reference)} className="w-72 sm:w-80 shrink-0 rounded-3xl overflow-hidden relative text-left text-white cursor-pointer shadow-md aspect-[4/3]" style={{ background: card.gradient }}>
-                  <img src={card.art.src} alt={card.art.credit} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                  <img src={card.art.src} srcSet={card.art.srcSet} sizes="(max-width: 639px) 80vw, 320px" alt={card.art.credit} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                   <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
                   <span className="relative flex h-full flex-col justify-end p-5 space-y-1">
                     <span className="text-xs font-semibold tracking-[0.16em] uppercase text-[#E4C77B]">{card.kicker}</span>
@@ -550,28 +543,28 @@ export default function InicioModule({
           <h2 id="retome-heading" className={sectionTitle}>Retome de onde parou</h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             <button type="button" onClick={() => onNavigateModule('leitura-biblica')} className="dalet-home-card relative overflow-hidden p-5 pb-7 text-left cursor-pointer min-h-[132px]">
-              <img src={ART.amanhecer.src} alt="" aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.2 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+              <img src={ART.amanhecer.src} srcSet={ART.amanhecer.srcSet} sizes="(max-width: 767px) 100vw, 50vw" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.2 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
               <span className="absolute bottom-1.5 right-2.5 text-[10px] leading-tight text-[var(--home-ink-subtle)] pointer-events-none">{ART.amanhecer.credit}</span>
               <BookOpen className="relative w-6 h-6 text-[#1A524F]" />
               <p className="relative font-semibold text-[var(--home-ink)] mt-3">Na Bíblia</p>
               <p className="relative text-[13px] text-[var(--home-ink-muted)]">{continueLabel}</p>
             </button>
             <button type="button" onClick={() => onNavigateModule('notas-estudo')} className="dalet-home-card relative overflow-hidden p-5 pb-7 text-left cursor-pointer min-h-[132px]">
-              <img src={ART.jeronimo.src} alt="" aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.18 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+              <img src={ART.jeronimo.src} srcSet={ART.jeronimo.srcSet} sizes="(max-width: 767px) 100vw, 50vw" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.18 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
               <span className="absolute bottom-1.5 right-2.5 text-[10px] leading-tight text-[var(--home-ink-subtle)] pointer-events-none">{ART.jeronimo.credit}</span>
               <NotebookPen className="relative w-6 h-6 text-[#6B4C9A]" />
               <p className="relative font-semibold text-[var(--home-ink)] mt-3">Caderno</p>
               <p className="relative text-[13px] text-[var(--home-ink-muted)]">{notes.length === 0 ? 'Nenhuma nota ainda' : `${notes.length} ${notes.length === 1 ? 'nota' : 'notas'} neste aparelho`}</p>
             </button>
             <button type="button" onClick={() => onNavigateModule('leitura-biblica')} className="dalet-home-card relative overflow-hidden p-5 pb-7 text-left cursor-pointer min-h-[132px]">
-              <img src={ART.sermao.src} alt="" aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.18 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+              <img src={ART.sermao.src} srcSet={ART.sermao.srcSet} sizes="(max-width: 767px) 100vw, 50vw" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.18 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
               <span className="absolute bottom-1.5 right-2.5 text-[10px] leading-tight text-[var(--home-ink-subtle)] pointer-events-none">{ART.sermao.credit}</span>
               <Sparkles className="relative w-6 h-6 text-[#C69B3A]" />
               <p className="relative font-semibold text-[var(--home-ink)] mt-3">Marcações</p>
               <p className="relative text-[13px] text-[var(--home-ink-muted)]">{Object.keys(highlights).length === 0 ? 'Nenhuma marcação ainda' : `${Object.keys(highlights).length} versículos marcados`}</p>
             </button>
             <button type="button" onClick={() => onNavigateModule('leitura-biblica')} className="dalet-home-card relative overflow-hidden p-5 pb-7 text-left cursor-pointer min-h-[132px]">
-              <img src={ART.davi.src} alt="" aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.18 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+              <img src={ART.davi.src} srcSet={ART.davi.srcSet} sizes="(max-width: 767px) 100vw, 50vw" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.18 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
               <span className="absolute bottom-1.5 right-2.5 text-[10px] leading-tight text-[var(--home-ink-subtle)] pointer-events-none">{ART.davi.credit}</span>
               <Star className="relative w-6 h-6 text-[#9B4436]" />
               <p className="relative font-semibold text-[var(--home-ink)] mt-3">Favoritos</p>
@@ -622,7 +615,7 @@ export default function InicioModule({
               { title: 'Harpa e louvor', text: 'Hinos e cânticos para acompanhar a leitura.', bg: 'linear-gradient(135deg,#0F5E6B,#1A524F)', art: ART.anjoMusico },
             ].map((item) => (
               <div key={item.title} className="relative overflow-hidden rounded-3xl p-5 pb-8 text-white shadow-sm" style={{ background: item.bg }}>
-                <CardArt art={item.art} opacity={0.45} veil="linear-gradient(160deg,rgba(0,0,0,0.45),rgba(0,0,0,0.68))" />
+                <CardArt art={item.art} sizes="(max-width: 767px) 100vw, 33vw" opacity={0.45} veil="linear-gradient(160deg,rgba(0,0,0,0.45),rgba(0,0,0,0.68))" />
                 <span className="relative inline-block rounded-full bg-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider">Em preparação</span>
                 <h3 className="relative dalet-home-serif text-2xl font-semibold mt-3">{item.title}</h3>
                 <p className="relative text-[14px] text-white/90 mt-1">{item.text}</p>

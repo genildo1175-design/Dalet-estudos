@@ -135,6 +135,8 @@ export function LazyArtifactImage({
           alt={artifact.title}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
+          width={960}
+          height={717}
           referrerPolicy="no-referrer"
           onError={() => setHasError(true)}
           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
