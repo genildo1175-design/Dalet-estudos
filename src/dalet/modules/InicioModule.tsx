@@ -53,7 +53,7 @@ function QuizCarregando() {
  *   com perguntas sorteadas das bases reais a cada rodada;
  * - "Sua semana" usa o histórico real de leitura do aparelho;
  * - marcações/notas são as reais do aparelho.
- * O que ainda não existe (comunidade, cursos, harpa) aparece como
+ * O que ainda não existe (comunidade, cursos) aparece como
  * "em preparação", sem fingir conteúdo nem contagens.
  * Imagens: arte clássica em domínio público via Wikimedia Commons,
  * com crédito visível; se a imagem não carregar, o gradiente sustenta
@@ -104,9 +104,6 @@ const ART = {
   },
   jeronimo: {
     ...arte('Saint_Jerome_Writing-Caravaggio_(1605-6).jpg', 'Caravaggio, São Jerônimo Escrevendo · domínio público'),
-  },
-  anjoMusico: {
-    ...arte('Da_Forli_-_Music-Making_Angel.jpg', 'Melozzo da Forlì, Anjo Músico · domínio público'),
   },
 };
 
@@ -608,14 +605,13 @@ export default function InicioModule({
             <h2 id="preparacao-heading" className={sectionTitle}>Em preparação</h2>
             <p className="text-[15px] text-[var(--home-ink-muted)]">O que vem a seguir no Dalet — ainda sem conteúdo, sem fingir que já existe.</p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {[
               { title: 'Comunidade', text: 'Estudos e esboços compartilhados pela comunidade Dalet.', bg: 'linear-gradient(135deg,#3B2A5D,#6B4C9A)', art: ART.sermao },
               { title: 'Cursos', text: 'Aulas de hebraico, grego e exegese, passo a passo.', bg: 'linear-gradient(135deg,#7A2E4D,#C2512C)', art: ART.mateus },
-              { title: 'Harpa e louvor', text: 'Hinos e cânticos para acompanhar a leitura.', bg: 'linear-gradient(135deg,#0F5E6B,#1A524F)', art: ART.anjoMusico },
             ].map((item) => (
               <div key={item.title} className="relative overflow-hidden rounded-3xl p-5 pb-8 text-white shadow-sm" style={{ background: item.bg }}>
-                <CardArt art={item.art} sizes="(max-width: 767px) 100vw, 33vw" opacity={0.45} veil="linear-gradient(160deg,rgba(0,0,0,0.45),rgba(0,0,0,0.68))" />
+                <CardArt art={item.art} sizes="(max-width: 767px) 100vw, 50vw" opacity={0.45} veil="linear-gradient(160deg,rgba(0,0,0,0.45),rgba(0,0,0,0.68))" />
                 <span className="relative inline-block rounded-full bg-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider">Em preparação</span>
                 <h3 className="relative dalet-home-serif text-2xl font-semibold mt-3">{item.title}</h3>
                 <p className="relative text-[14px] text-white/90 mt-1">{item.text}</p>

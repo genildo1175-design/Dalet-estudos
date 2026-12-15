@@ -96,12 +96,6 @@ export function ReaderWebSidebar({
     { label: 'Início', icon: 'home', onClick: () => onNavigateModule('inicio') },
     { label: 'Bíblia', icon: 'book', current: true },
     {
-      label: 'Harpa Cristã',
-      icon: 'scroll',
-      muted: true,
-      onClick: () => setWebSidebarNotice('Harpa Cristã: em preparação.'),
-    },
-    {
       label: 'Estudos',
       icon: 'layers',
       onClick: () => onNavigateModule('laboratorio-exegese'),
