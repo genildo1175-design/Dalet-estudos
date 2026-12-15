@@ -13,6 +13,13 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import type { ReaderStudyToolRequest } from '../components/reader/readerShared';
+import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
+import { WORKSPACE_ALL_MODULES } from './workspaceRegistro';
+import {
+  ambienteDeAtivacao,
+  loadAmbientesStore,
+  setActiveAmbiente,
+} from './workspaceAmbientes';
 import {
   WORKSPACE_CONFIG_PADRAO,
   type WorkspaceConfig,
@@ -47,6 +54,27 @@ export function useWorkspaceLeitor(input: {
     WORKSPACE_CONFIG_PADRAO,
   );
   const { studyMode, studyToolRequest, clearStudyToolRequest } = input;
+  // Lote 5: na primeira ativação da sessão, abre o ambiente da
+  // política salva (padrão, último usado ou composição inicial).
+  // Só a organização é restaurada aqui — a posição global de
+  // leitura não se move sozinha; abrir pelo gerenciador é que leva
+  // a Bíblia principal à referência salva. Desligar/religar na
+  // mesma sessão mantém o arranjo atual.
+  const ativacaoAplicadaRef = useRef(false);
+  useEffect(() => {
+    if (!studyMode || ativacaoAplicadaRef.current) return;
+    ativacaoAplicadaRef.current = true;
+    const { store, erro } = loadAmbientesStore({
+      moduleIds: WORKSPACE_ALL_MODULES.map((entry) => entry.id),
+      bookIds: BIBLICAL_BOOKS.map((book) => book.id),
+    });
+    if (erro) return;
+    const ambiente = ambienteDeAtivacao(store);
+    if (ambiente) {
+      setConfig(structuredClone(ambiente.config));
+      setActiveAmbiente(ambiente);
+    }
+  }, [studyMode]);
   useEffect(() => {
     if (!studyMode || !studyToolRequest) return;
     const moduleId = `ferramenta:${studyToolRequest.id}`;

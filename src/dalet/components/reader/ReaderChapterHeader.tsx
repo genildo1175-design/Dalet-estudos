@@ -14,7 +14,11 @@ import {
   type SetStateAction,
 } from 'react';
 import { DaletIcon } from '../../ui';
-import type { BiblicalBook, ReaderVerse } from '../../data/biblicalBooks';
+import {
+  BIBLICAL_BOOKS,
+  type BiblicalBook,
+  type ReaderVerse,
+} from '../../data/biblicalBooks';
 import {
   BIBLE_TRANSLATIONS,
   type BibleTranslationId,
@@ -270,6 +274,27 @@ export function ReaderChapterHeader({
               <WorkspaceLayoutMenu
                 config={workspaceConfig}
                 onConfigChange={onWorkspaceConfigChange}
+                primaryReference={{
+                  bookId: currentBook.id,
+                  chapter: currentChapter,
+                  verse: selectedVerseNumber ?? focusedVerseNumber,
+                  translationId: selectedEditionId,
+                }}
+                onJumpPrimary={(reference) => {
+                  const book = BIBLICAL_BOOKS.find(
+                    (entry) => entry.id === reference.bookId,
+                  );
+                  if (book) {
+                    commitLocationAndHistory(
+                      book,
+                      reference.chapter,
+                      reference.verse,
+                      reference.translationId === 'CVC'
+                        ? 'CVC'
+                        : 'ARC',
+                    );
+                  }
+                }}
               />
             )}
 

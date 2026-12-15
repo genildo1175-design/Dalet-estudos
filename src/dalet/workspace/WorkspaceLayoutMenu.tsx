@@ -16,13 +16,27 @@
  * os metadados dos modelos. O motor continua baixando sob demanda,
  * só quando o Modo Estudo é ligado.
  */
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { WORKSPACE_LAYOUT_MODELS } from './workspaceLayouts';
-import type { WorkspaceConfig } from './workspaceTipos';
+import type {
+  WorkspaceConfig,
+  WorkspaceSyncReference,
+} from './workspaceTipos';
+
+// Gerenciador de ambientes (Lote 5) sob demanda: só baixa ao abrir.
+const WorkspaceAmbientesMenu = lazy(() =>
+  import('./WorkspaceAmbientesMenu').then((m) => ({
+    default: m.WorkspaceAmbientesMenu,
+  })),
+);
 
 export interface WorkspaceLayoutMenuProps {
   config: WorkspaceConfig;
   onConfigChange: (config: WorkspaceConfig) => void;
+  /** Referência atual da Bíblia principal, para salvar no ambiente. */
+  primaryReference: WorkspaceSyncReference;
+  /** Abrir ambiente leva a Bíblia principal à referência salva. */
+  onJumpPrimary: (reference: WorkspaceSyncReference) => void;
 }
 
 function Miniatura({ celulas }: { celulas: [number, number, number, number][] }) {
@@ -51,8 +65,11 @@ function Miniatura({ celulas }: { celulas: [number, number, number, number][] })
 export function WorkspaceLayoutMenu({
   config,
   onConfigChange,
+  primaryReference,
+  onJumpPrimary,
 }: WorkspaceLayoutMenuProps) {
   const [open, setOpen] = useState(false);
+  const [ambientesOpen, setAmbientesOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -161,6 +178,22 @@ export function WorkspaceLayoutMenu({
           <span className="border-l border-[var(--dalet-border)] pl-2">
             <button
               type="button"
+              aria-expanded={ambientesOpen}
+              aria-label="Ambientes personalizados de estudo — salvar, abrir e gerenciar"
+              title="Ambientes salvos neste aparelho"
+              onClick={() => setAmbientesOpen((prev) => !prev)}
+              className={`min-h-11 rounded-full border px-3 text-sm font-medium cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                ambientesOpen
+                  ? 'border-[var(--dalet-olive-900)] bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                  : 'border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-ivory)]'
+              }`}
+            >
+              Ambientes
+            </button>
+          </span>
+          <span className="border-l border-[var(--dalet-border)] pl-2">
+            <button
+              type="button"
               role="switch"
               aria-checked={config.paintLinkedWords}
               aria-label="Pintar palavras ligadas ao original"
@@ -192,6 +225,25 @@ export function WorkspaceLayoutMenu({
               </span>
             </button>
           </span>
+        </div>
+      )}
+      {open && ambientesOpen && (
+        <div className="absolute right-0 top-full z-50 mt-16 max-h-[80vh] overflow-y-auto rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-3 shadow-xl">
+          <Suspense
+            fallback={
+              <p role="status" className="text-sm text-[var(--dalet-ink-muted)]">
+                Carregando ambientes…
+              </p>
+            }
+          >
+            <WorkspaceAmbientesMenu
+              config={config}
+              onConfigChange={onConfigChange}
+              primaryReference={primaryReference}
+              onJumpPrimary={onJumpPrimary}
+              onClose={() => setAmbientesOpen(false)}
+            />
+          </Suspense>
         </div>
       )}
     </div>
