@@ -17,7 +17,6 @@ interface WorkspaceHeaderProps {
   activeModule: DaletModuleDefinition;
   onOpenMobileMenu: () => void;
   onNavigateHome: (id: DaletModuleId) => void;
-  onOpenDiscover: () => void;
   /** Seta de retorno à página anterior; null na inicial. */
   onGoBack: (() => void) | null;
 }
@@ -30,7 +29,6 @@ export function WorkspaceHeader({
   activeModule,
   onOpenMobileMenu,
   onNavigateHome,
-  onOpenDiscover,
   onGoBack,
 }: WorkspaceHeaderProps) {
   const [homeTheme, toggleHomeTheme] = useDaletHomeTheme();
@@ -96,7 +94,7 @@ export function WorkspaceHeader({
 
       <div className="flex items-center gap-2.5 shrink-0">
         {/* Fora do Leitor a narração já parou; se a música continua,
-            a nota mora aqui, antes da busca, só com sessão ativa, e
+            a nota mora aqui, só com sessão ativa, e
             o toque só mostra/esconde a barra (14 dez 2026). */}
         <MusicStatusButton
           iconSize={18}
@@ -104,28 +102,11 @@ export function WorkspaceHeader({
             isHomeDark ? 'border-[#36403A]' : 'border-[var(--dalet-border)]'
           }`}
         />
-        {/* Na tela inicial não há lupa no topo (decisão de Genildo,
-            14 dez 2026): a busca da home é o campo grande da página,
-            e a lupa continua nas outras páginas e no Leitor. */}
-        {activeModule.id !== 'inicio' && (
-        <button
-          type="button"
-          onClick={onOpenDiscover}
-          aria-label="Abrir busca universal"
-          title="Buscar em todo o Dalet"
-          aria-current={activeModule.id === 'descobrir' ? 'page' : undefined}
-          className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
-            activeModule.id === 'descobrir'
-              ? 'border-[var(--dalet-olive-900)] bg-[var(--dalet-olive-900)] text-white'
-              : isHomeDark
-                ? 'border-[#36403A] bg-[#242A27] text-[#F3F0E8] hover:border-[#D5AA4A]'
-                : 'border-[var(--dalet-border)] bg-[var(--dalet-ivory)] text-[var(--dalet-olive-900)] hover:border-[var(--dalet-gold-600)]'
-          }`}
-        >
-          <DaletIcon name="search" size={18} />
-        </button>
-        )}
-
+        {/* Sem lupa de procurar tudo no topo de nenhuma página
+            (decisão de Genildo, 14 dez 2026): a busca universal
+            continua no campo grande da inicial, no Descobrir e na
+            lupa própria do Leitor; lupas próprias de cada tela,
+            como a do mapa, ficam. */}
         {/* Aa: tamanho e estilo da letra do aplicativo inteiro, fora
             do Leitor bíblico (14 dez 2026). O texto bíblico continua
             no Aa próprio do Leitor. */}
