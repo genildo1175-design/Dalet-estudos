@@ -11,10 +11,11 @@
  * na prateleira (texto completo substituindo o resumo), a seção do
  * comentarista acompanha automaticamente, porque lê o mesmo arquivo.
  *
- * Cobertura honesta: só onde já há texto — Gênesis 1–23, todo
+ * Cobertura honesta: só onde já há texto — Gênesis 1–26, todo
  * ele o texto integral traduzido por IA, não revisado (fase 2 do
  * texto completo, 15 dez 2026, completou 4–11; lotes de 16 dez
- * 2026 acrescentaram XII–XV, XVI–XX e XXI–XXIII). Fora de Gênesis 1–23,
+ * 2026 acrescentaram XII–XV, XVI–XX, XXI–XXIII e XXIV–XXVI).
+ * Fora de Gênesis 1–26,
  * Mackintosh simplesmente não aparece no acordeão, como os outros
  * autores parciais. Original em domínio público: "Notes on the
  * Book of Genesis", primeira edição americana (Filadélfia, 1863),
@@ -60,6 +61,9 @@ import genesis20 from '../biblioteca/mackintosh/mackintosh-genesis-20.ts';
 import genesis21 from '../biblioteca/mackintosh/mackintosh-genesis-21.ts';
 import genesis22 from '../biblioteca/mackintosh/mackintosh-genesis-22.ts';
 import genesis23 from '../biblioteca/mackintosh/mackintosh-genesis-23.ts';
+import genesis24 from '../biblioteca/mackintosh/mackintosh-genesis-24.ts';
+import genesis25 from '../biblioteca/mackintosh/mackintosh-genesis-25.ts';
+import genesis26 from '../biblioteca/mackintosh/mackintosh-genesis-26.ts';
 
 /** Faixa editorial de uma parte: [capítulo, versículo inicial, versículo final]. */
 type Faixa = readonly [chapter: number, verseStart: number, verseEnd: number];
@@ -271,6 +275,26 @@ const LEITURAS: LeituraMapeada[] = [
     faixas: [
       [23, 3, 16], [23, 1, 2], [23, 3, 20], [23, 3, 6],
       [23, 8, 16], [23, 6, 16],
+    ],
+  },
+  {
+    texto: genesis24,
+    faixas: [
+      [24, 1, 4], [24, 1, 4], [24, 2, 9], [24, 3, 4],
+      [24, 3, 4], [24, 34, 36], [24, 34, 36], [24, 55, 58],
+    ],
+  },
+  {
+    texto: genesis25,
+    faixas: [
+      [25, 1, 18], [25, 1, 34], [25, 29, 34], [25, 29, 34],
+    ],
+  },
+  {
+    texto: genesis26,
+    faixas: [
+      [26, 1, 1], [26, 1, 11], [26, 12, 14], [26, 23, 25],
+      [26, 26, 33],
     ],
   },
 ];

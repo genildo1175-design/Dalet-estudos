@@ -97,6 +97,12 @@
  * prateleira, seções pela fonte única (10+14+6 = 30 novas;
  * Mackintosh 165 seções em Gênesis 1–23). Total: 520 seções,
  * 9 autores.
+ *
+ * Mackintosh, lote Gênesis 24–26 (16 dez 2026, LOCAL, aguardando
+ * aprovação de publicação): Capítulos XXIV–XXVI integrais na
+ * prateleira, seções pela fonte única (8+4+5 = 17 novas;
+ * Mackintosh 182 seções em Gênesis 1–26). Total: 537 seções,
+ * 9 autores.
  */
 
 // ATENÇÃO (13 dez 2026): a extensão .ts nestes imports é obrigatória.
@@ -506,10 +512,10 @@ export const CLASSIC_COMMENTARY_AUTHORS: ClassicCommentaryAuthor[] = [
     years: '1820–1896',
     work: 'Notas sobre o Pentateuco',
     coverage:
-      'Pentateuco inteiro, capítulo a capítulo (no Dalet por ora: Gênesis 1–23, completando lote a lote)',
+      'Pentateuco inteiro, capítulo a capítulo (no Dalet por ora: Gênesis 1–26, completando lote a lote)',
     credit:
       'C. H. Mackintosh (1820–1896) · Notas sobre o Livro de Gênesis (1863) · original em inglês em domínio público (Project Gutenberg nº 37915)',
-    seal: 'Gênesis 1–23 em tradução completa por IA · não revisado · perspectiva dos Irmãos (dispensacionalista)',
+    seal: 'Gênesis 1–26 em tradução completa por IA · não revisado · perspectiva dos Irmãos (dispensacionalista)',
   },
 ];
 
