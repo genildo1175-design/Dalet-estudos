@@ -1,3 +1,4 @@
+import { abrirLeitura } from '../core/destinos';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import {
   ArrowRight, BookMarked, BookOpen, Compass, Flame, Headphones,
@@ -164,8 +165,8 @@ export default function InicioModule({
   favoriteInstrumentIds,
   recentStudies,
   readingContinuity,
-  initialSectionId,
-  sectionRequestNonce,
+  initialDestino,
+  destinoRequestNonce,
 }: DaletModuleProps) {
   const [homeTheme] = useDaletHomeTheme();
   const [searchQuery, setSearchQuery] = useState('');
@@ -255,7 +256,7 @@ export default function InicioModule({
   // alguns segundos (a tela não tem quiz recolhido para "abrir").
   // Força o carregamento já na chegada, sem esperar a rolagem.
   useEffect(() => {
-    if (initialSectionId !== 'quiz') return;
+    if (initialDestino?.tipo !== 'quiz') return;
     setQuizPerto(true);
     setQuizDestaque(true);
     const rolar = window.setTimeout(() => {
@@ -266,7 +267,7 @@ export default function InicioModule({
       window.clearTimeout(rolar);
       window.clearTimeout(apagar);
     };
-  }, [initialSectionId, sectionRequestNonce]);
+  }, [initialDestino, destinoRequestNonce]);
 
   const openDiscoverSearch = (raw: string) => {
     const term = raw.trim();
@@ -373,7 +374,7 @@ export default function InicioModule({
 
         {/* Biblioteca ilustrada: prateleiras para ler */}
         <section aria-label="Biblioteca">
-          <button type="button" onClick={() => onNavigateModule('biblioteca-biblica', 'ler')} className="relative w-full overflow-hidden rounded-3xl p-5 sm:p-6 pb-8 text-left text-white cursor-pointer shadow-sm" style={{ background: 'linear-gradient(135deg,#3E4A2A,#6B4C1E)' }}>
+          <button type="button" onClick={() => onNavigateModule('biblioteca-biblica', abrirLeitura())} className="relative w-full overflow-hidden rounded-3xl p-5 sm:p-6 pb-8 text-left text-white cursor-pointer shadow-sm" style={{ background: 'linear-gradient(135deg,#3E4A2A,#6B4C1E)' }}>
             <span className="relative block">
               <p className="text-xs font-semibold tracking-[0.16em] uppercase text-white/80">Biblioteca</p>
               <h3 className="dalet-home-serif text-2xl font-semibold mt-1">Prateleiras para ler</h3>

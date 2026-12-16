@@ -1,3 +1,4 @@
+import { abrirBusca, abrirLeitura } from '../core/destinos';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
@@ -545,7 +546,7 @@ export default function BuscaDescobrirModule({
             autoFocus={Boolean(consultaInicialBusca)}
             onConsultaChange={(valor) => setBuscando(valor.trim().length >= 2)}
             onAbrirDestino={(destino) =>
-              onNavigateModule(destino.moduleId, destino.sectionId)
+              onNavigateModule(destino.moduleId, destino.destino)
             }
             onPerguntarIA={(consulta) => {
               try {
@@ -557,9 +558,9 @@ export default function BuscaDescobrirModule({
             }}
             onVerTodosEspecializado={(chip, consulta) => {
               if (chip === 'biblia') {
-                onNavigateModule('pesquisa-avancada', `q:${consulta}`);
+                onNavigateModule('pesquisa-avancada', abrirBusca(consulta));
               } else if (chip === 'original') {
-                onNavigateModule('dicionario-strong', `q:${consulta}`);
+                onNavigateModule('dicionario-strong', abrirBusca(consulta));
               }
             }}
           />
@@ -787,7 +788,7 @@ export default function BuscaDescobrirModule({
 
           <button
             type="button"
-            onClick={() => onNavigateModule('biblioteca-biblica', 'ler:classicos')}
+            onClick={() => onNavigateModule('biblioteca-biblica', abrirLeitura('classicos'))}
             className="block w-full cursor-pointer rounded-3xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5 text-left shadow-sm"
           >
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--dalet-gold-700)]">
@@ -845,7 +846,7 @@ export default function BuscaDescobrirModule({
 
           <button
             type="button"
-            onClick={() => onNavigateModule('biblioteca-biblica', 'ler:classicos')}
+            onClick={() => onNavigateModule('biblioteca-biblica', abrirLeitura('classicos'))}
             className="block w-full cursor-pointer rounded-3xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5 text-left shadow-sm"
           >
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--dalet-gold-700)]">
