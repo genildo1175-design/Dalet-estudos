@@ -86,6 +86,11 @@
  * XII–XV integrais na prateleira, seções pela fonte única
  * (9+7+6+12 = 34 novas; Mackintosh 89 seções em Gênesis 1–15).
  * Total: 444 seções, 9 autores.
+ *
+ * Mackintosh, lote Gênesis 16–20 (16 dez 2026, LOCAL): Capítulos
+ * XVI–XX integrais na prateleira, seções pela fonte única
+ * (10+10+8+11+7 = 46 novas; Mackintosh 135 seções em
+ * Gênesis 1–20). Total: 490 seções, 9 autores.
  */
 
 // ATENÇÃO (13 dez 2026): a extensão .ts nestes imports é obrigatória.
@@ -495,10 +500,10 @@ export const CLASSIC_COMMENTARY_AUTHORS: ClassicCommentaryAuthor[] = [
     years: '1820–1896',
     work: 'Notas sobre o Pentateuco',
     coverage:
-      'Pentateuco inteiro, capítulo a capítulo (no Dalet por ora: Gênesis 1–15, completando lote a lote)',
+      'Pentateuco inteiro, capítulo a capítulo (no Dalet por ora: Gênesis 1–20, completando lote a lote)',
     credit:
       'C. H. Mackintosh (1820–1896) · Notas sobre o Livro de Gênesis (1863) · original em inglês em domínio público (Project Gutenberg nº 37915)',
-    seal: 'Gênesis 1–15 em tradução completa por IA · não revisado · perspectiva dos Irmãos (dispensacionalista)',
+    seal: 'Gênesis 1–20 em tradução completa por IA · não revisado · perspectiva dos Irmãos (dispensacionalista)',
   },
 ];
 
