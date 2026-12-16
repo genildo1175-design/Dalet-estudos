@@ -259,10 +259,10 @@ export function PassageDiscoverSheet({
             </>
           ) : (
             <p className="text-[var(--dalet-ink-muted)]">
-              O comentário clássico para esta passagem ainda está em
-              preparação. Estamos traduzindo, seção a seção, comentários
-              clássicos em domínio público — sem inventar texto enquanto eles
-              não chegam aqui.
+              Ainda não há comentário clássico traduzido para esta passagem
+              na base do Dalet. Nem todo autor clássico comenta cada trecho
+              — onde nenhum cobre, a tela mostra este estado honesto, sem
+              seção fingida nem promessa de tradução a caminho.
             </p>
           )}
         </section>
@@ -335,8 +335,11 @@ export function PassageDiscoverSheet({
           ) : data && data.crossReferences.length > 0 ? (
             <>
               <ul className="space-y-2">
-                {data.crossReferences.map((item) => (
-                  <li key={`${item.reference}-${item.votes}`}>
+                {data.crossReferences.map((item, itemIndex) => (
+                  // Índice na chave: referência e votos podem se
+                  // repetir na base; chave repetida vaza nó antigo
+                  // ao trocar de passagem (ver painel Comentários).
+                  <li key={`${item.reference}-${item.votes}-${itemIndex}`}>
                     <button
                       type="button"
                       onClick={() =>

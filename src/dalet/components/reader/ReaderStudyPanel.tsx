@@ -686,8 +686,14 @@ function ExegeticalKey(props: PanelProps) {
             ) : (
               <>
                 <ul className="space-y-2">
-                  {discovery.crossReferences.map((ref) => (
-                    <li key={`${ref.bookId}-${ref.chapter}-${ref.verseStart}`}>
+                  {discovery.crossReferences.map((ref, refIndex) => (
+                    // Índice na chave: a base pode trazer duas
+                    // referências ao mesmo versículo inicial com
+                    // faixas diferentes; chave repetida vaza nó
+                    // antigo ao trocar de passagem (ver Comentários).
+                    <li
+                      key={`${ref.bookId}-${ref.chapter}-${ref.verseStart}-${ref.verseEnd}-${refIndex}`}
+                    >
                       <button
                         type="button"
                         onClick={() =>
@@ -1085,13 +1091,13 @@ function Commentaries(props: PanelProps) {
       <VerseQuote props={props} />
       {groups.length === 0 ? (
         <HonestEmpty>
-          O comentário clássico para{' '}
+          Ainda não há comentário clássico traduzido para{' '}
           {request.scope === 'chapter'
             ? `este capítulo de ${currentBook.name}`
             : 'este versículo'}{' '}
-          ainda está em preparação. Estamos traduzindo, seção a seção,
-          comentários clássicos em domínio público — sem inventar texto
-          enquanto eles não chegam aqui.
+          na base do Dalet. Nem todo autor clássico comenta cada trecho —
+          onde nenhum cobre, a tela mostra este estado honesto, sem seção
+          fingida nem promessa de tradução a caminho.
         </HonestEmpty>
       ) : (
         <>
@@ -1135,8 +1141,18 @@ function Commentaries(props: PanelProps) {
                   </button>
                   {isOpen && (
                     <div className="space-y-4 px-4 pb-4">
-                      {sections.map((section) => (
-                        <div key={`${section.verseStart}-${section.verseEnd}`}>
+                      {sections.map((section, sectionIndex) => (
+                        // Chave única por seção, com livro e capítulo:
+                        // faixas iguais se repetem no mesmo capítulo
+                        // (ex.: Mackintosh em Gn 37 tem duas seções
+                        // 18–20 e em Gn 41 três 45–45). Com a chave só
+                        // pela faixa, o React reaproveitava nós do
+                        // capítulo anterior ao trocar de capítulo com o
+                        // painel aberto — seções antigas ficavam no topo
+                        // e as certas vinham abaixo.
+                        <div
+                          key={`${author.id}:${section.bookId}:${section.chapter}:${section.verseStart}-${section.verseEnd}:${sectionIndex}`}
+                        >
                           <button
                             type="button"
                             onClick={() =>
@@ -1482,7 +1498,7 @@ function BookXRay(props: PanelProps) {
               ? `Comentário clássico já traduzido: ${chapterCommentaries
                   .map((c) => c.author.name)
                   .join(' · ')}.`
-              : 'Comentário clássico deste capítulo ainda em preparação.'}
+              : 'Ainda não há comentário clássico traduzido para este capítulo na base do Dalet.'}
           </li>
           <li>
             {bookClassicContent.length > 0
