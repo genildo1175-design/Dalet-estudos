@@ -1605,3 +1605,80 @@ publicar: abrir as cinco leituras novas e
 conferir Mackintosh nos comentários de Gênesis 27–35; teste de
 Gênesis 24–26 no celular continua pendente.
 `package-lock.json` fora; piloto intocado; sem SQL.
+
+## Mackintosh Gênesis 36–50 texto completo — publicação aprovada por Genildo (16 dez 2026)
+
+Pedido de Genildo às 16:07 -03: preparar o próximo lote de
+Mackintosh, Gênesis 36 em diante, sem publicar. Após o resumo
+do lote local, Genildo aprovou a publicação às 16:18 -03. Estrutura real
+do restante do livro no original (Gutenberg nº 37915, edição
+1863, domínio público; sumário: XXXVI p. 300, XXXVII–L p. 300,
+XXXVIII p. 305, XXXIX–XLV p. 306; texto fecha na p. 319):
+"CHAPTER XXXVI." tem 1 parágrafo (catálogo dos filhos de Esaú,
+ele diz que não vai se deter); "CHAPTERS XXXVII-L," abre
+tratando de Gênesis 37 (José tipo de Cristo, sonhos, cova) em
+9 parágrafos, até antes de "CHAPTER XXXVIII.", que tem
+1 parágrafo (Tamar na genealogia); "CHAPTER XXXIX.-XLV."
+trata os sete capítulos juntos em 19 parágrafos + nota do
+autor [20] (esposa de José × esposa de Moisés); depois, sem
+título próprio, o fecho resume os capítulos restantes
+(46–50) em 3 parágrafos + nota longa [21] (4 parágrafos,
+sobre Gênesis 48). Total do restante: 33 parágrafos do corpo
++ 5 das notas, cerca de 4.840 palavras no original
+(aproximado) — bem dentro do tamanho do bloco 27–35 que
+Genildo aprovou (cerca de 12.200). Escopo escolhido: fechar
+Gênesis inteiro neste lote, em 3 leituras seguindo as
+divisões do autor — Gênesis 36–38 (XXXVI + porção de
+XXXVII–L + XXXVIII agrupados editorialmente porque 36 e 38
+têm um parágrafo cada; 9 partes, 11 parágrafos, 1.830
+palavras na leitura traduzida), Gênesis 39–45 (divisão do
+autor; 12 partes, 19 parágrafos + nota [20], 3.274 palavras)
+e Gênesis 46–50 (fecho sem título próprio, dividido
+editorialmente no parágrafo de transição dele; 6 partes,
+3 parágrafos + nota [21], 1.487 palavras). Total do lote:
+6.591 palavras traduzidas, 38 parágrafos com as notas,
+fronteiras conferidas contra o original, sem pular, duplicar
+ou cortar parágrafo. Notas [20] e [21] incluídas ao fim das
+leituras respectivas; marcas de página omitidas e declaradas
+([300]–[319]). Tradução por IA não revisada, selo e
+perspectiva dos Irmãos declarados; polêmicas datadas mantidas
+(José tipo perfeito de Cristo e irmãos representando os
+judeus; Igreja como noiva reunida a Cristo glorificado,
+centro de unidade sendo a Pessoa e não sangue/ordenança/
+verdade, corpo completado antes da grande tribulação; culpa
+dos judeus e graça em Atos 2–3; Israel futuro e Deus tudo em
+todos). Onde Mackintosh não comenta, declarado sem suprir:
+genealogia de Esaú/Edom (36) além da frase dele; detalhes de
+37 e do relato de Judá e Tamar (38); Gênesis 43 sem
+comentário próprio e 39–40 só de passagem; descida e lista
+da família (46), apresentação a Faraó e política da fome
+(47), bênçãos tribais (49) e morte de José (50:22-26) sem
+comentário detalhado — Gênesis 43, 47 e 49 ficam sem seção
+própria nos comentários, sem seção fingida; cada seção nova
+ancorada só no capítulo que realmente trata, sem repetir
+introdução nos capítulos seguintes (o mapeamento antigo de
+27–35 não foi mexido). Dúvidas registradas sem inventar: a
+fonte cita a parábola dos lavradores como "Matthew xxii",
+texto de Mateus 21:37-39, traduzido e registrado; grafias
+arcaicas (Juda, Phares, Thamar, every thing, tranquillizes,
+to-morrow, skilfulness) vertidas/declaradas nos cabeçalhos.
+Fonte única: arquivos novos em `biblioteca/mackintosh/`
+servem prateleira e comentarista clássico (27 seções novas
+com faixas editoriais; Mackintosh 249 seções em Gênesis
+1–50, livro inteiro; base clássica 604 seções, 9 autores;
+leituras 27 → 30; rótulos/selo/filtro atualizados para
+Gênesis 1–50). Capas das leituras novas com arte genérica de
+livro e legenda verdadeira, sem repetir o Sinai; defeitos
+anteriores não mexidos (quiz travado, banner/capas do Sinai,
+rodapé duplicado, "EDeus", cartões "Para hoje"), decisão
+separada. Baseline da cerca ganhou as 3 arestas da fonte
+única (98 → 101), mesmo padrão dos lotes anteriores. Prova:
+`check-biblioteca` ampliado (30 leituras) e `npm run check`
+local. Falta do Pentateuco: Êxodo a Deuteronômio, lote a
+lote com aprovação própria — Gênesis de Mackintosh fecha
+neste lote. Sem prova visual/celular — teste após publicar:
+abrir as três leituras novas e conferir
+Mackintosh nos comentários de Gênesis 36–50 (sem seção em
+43, 47 e 49, declarado); testes de Gênesis 24–26 e 27–35 no
+celular continuam pendentes. `package-lock.json` fora;
+piloto intocado; sem SQL.
