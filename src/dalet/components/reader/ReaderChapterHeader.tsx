@@ -7,6 +7,8 @@
  * Leitor abaixo de ~90 KB para a publicação continuar funcionando.
  */
 import {
+  lazy,
+  Suspense,
   useEffect,
   useState,
   type Dispatch,
@@ -35,8 +37,15 @@ import {
   MusicStatusButton,
   NarrationStatusButton,
 } from '../PlaybackStatusIcons';
-import { WorkspaceLayoutMenu } from '../../workspace/WorkspaceLayoutMenu';
 import type { WorkspaceConfig } from '../../workspace/workspaceTipos';
+
+// Menu de layouts do Workspace preguiçoso: só no Estudo ligado;
+// o Leitor simples nunca o baixa (lote 3 do Modo Simples).
+const WorkspaceLayoutMenu = lazy(() =>
+  import('../../workspace/WorkspaceLayoutMenu').then((m) => ({
+    default: m.WorkspaceLayoutMenu,
+  })),
+);
 
 export interface ReaderChapterHeaderProps {
   annotationMode: boolean;
@@ -94,6 +103,8 @@ export interface ReaderChapterHeaderProps {
   setTypographyOpen: Dispatch<SetStateAction<boolean>>;
   setVerseScopeOpen: Dispatch<SetStateAction<boolean>>;
   studyMode: boolean;
+  /** Modo Simples (lote 3): sem interruptor, interlinear nem chave de boca. */
+  modoSimples?: boolean;
   setHomeTheme: (theme: DaletHomeTheme) => void;
   toolbarPopoversRef: RefObject<HTMLDivElement | null>;
   typographyOpen: boolean;
@@ -149,6 +160,7 @@ export function ReaderChapterHeader({
   setTypographyOpen,
   setVerseScopeOpen,
   studyMode,
+  modoSimples = false,
   setHomeTheme,
   toolbarPopoversRef,
   typographyOpen,
@@ -178,6 +190,7 @@ export function ReaderChapterHeader({
       onChangePrefs={onChangeDisplayPrefs}
       homeTheme={homeTheme}
       setHomeTheme={setHomeTheme}
+      modoSimples={modoSimples}
     />
   );
 
@@ -238,6 +251,7 @@ export function ReaderChapterHeader({
           </div>
 
           <div className="flex max-w-full shrink-0 flex-wrap items-center gap-2.5 pt-0.5 @max-[979px]:gap-2">
+            {!modoSimples && (
             <button
               type="button"
               role="switch"
@@ -265,12 +279,14 @@ export function ReaderChapterHeader({
                 Modo Estudo
               </span>
             </button>
+            )}
 
             {/* Ambiente de Estudo: ícone na top bar, só com o Modo
                 Estudo ligado (15 dez 2026). Abre a escolha de
                 modelo de painéis e "Palavras ligadas" e recolhe ao
                 escolher, sem ocupar a área de trabalho. */}
             {studyMode && (
+              <Suspense fallback={null}>
               <WorkspaceLayoutMenu
                 config={workspaceConfig}
                 onConfigChange={onWorkspaceConfigChange}
@@ -296,6 +312,7 @@ export function ReaderChapterHeader({
                   }
                 }}
               />
+              </Suspense>
             )}
 
             <div className="flex items-center rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-1">
@@ -359,6 +376,7 @@ export function ReaderChapterHeader({
               >
                 Aa
               </button>
+              {!modoSimples && (
               <button
                 type="button"
                 onClick={onToggleInterlinear}
@@ -381,6 +399,7 @@ export function ReaderChapterHeader({
               >
                 {currentBook.testament === 'NT' ? 'α' : 'א'}
               </button>
+              )}
               <button
                 type="button"
                 onClick={enterAnnotationMode}
@@ -417,8 +436,12 @@ export function ReaderChapterHeader({
                 type="button"
                 onClick={onOpenPalavraNaBiblia}
                 aria-expanded={palavraNaBibliaOpen}
-                aria-label="Palavra na Bíblia — onde a palavra aparece nos 66 livros"
-                title="Palavra na Bíblia (Ctrl K)"
+                aria-label={
+                  modoSimples
+                    ? 'Buscar referência ou palavra na Bíblia'
+                    : 'Palavra na Bíblia — onde a palavra aparece nos 66 livros'
+                }
+                title={modoSimples ? 'Buscar na Bíblia' : 'Palavra na Bíblia (Ctrl K)'}
                 className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
               >
                 <DaletIcon name="search" size={16} />
@@ -479,7 +502,10 @@ export function ReaderChapterHeader({
                   fileira. Nome longo quebra o título em 2 linhas,
                   sem encolher toques. Começar a música continua
                   sendo pela chave de boca. */}
-              <MusicStatusButton iconSize={19} className="h-11 w-11 shrink-0" />
+              {!modoSimples && (
+                <MusicStatusButton iconSize={19} className="h-11 w-11 shrink-0" />
+              )}
+              {!modoSimples && (
               <button
                 type="button"
                 onClick={onToggleInterlinear}
@@ -502,6 +528,7 @@ export function ReaderChapterHeader({
               >
                 {currentBook.testament === 'NT' ? 'α' : 'א'}
               </button>
+              )}
               <select
                 aria-label="Selecionar edição ou tradução"
                 title={currentEdition.name}
@@ -524,6 +551,13 @@ export function ReaderChapterHeader({
                   </option>
                 ))}
               </select>
+              {modoSimples ? (
+                <MusicStatusButton
+                  openPanelWhenIdle
+                  iconSize={20}
+                  className="h-10 w-10 shrink-0"
+                />
+              ) : (
               <button
                 type="button"
                 onClick={onOpenToolsMenu}
@@ -540,6 +574,7 @@ export function ReaderChapterHeader({
                   />
                 )}
               </button>
+              )}
             </div>
           </div>
 
@@ -569,8 +604,12 @@ export function ReaderChapterHeader({
               type="button"
               onClick={onOpenPalavraNaBiblia}
               aria-expanded={palavraNaBibliaOpen}
-              aria-label="Palavra na Bíblia — onde a palavra aparece nos 66 livros"
-              title="Palavra na Bíblia"
+              aria-label={
+                  modoSimples
+                    ? 'Buscar referência ou palavra na Bíblia'
+                    : 'Palavra na Bíblia — onde a palavra aparece nos 66 livros'
+                }
+              title={modoSimples ? 'Buscar na Bíblia' : 'Palavra na Bíblia'}
               className={`inline-flex h-10 flex-1 max-w-[48px] items-center justify-center rounded-full transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                 palavraNaBibliaOpen
                   ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'

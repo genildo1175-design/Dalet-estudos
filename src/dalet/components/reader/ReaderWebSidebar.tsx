@@ -48,6 +48,8 @@ export interface ReaderWebSidebarProps {
   webSearchInputRef: RefObject<HTMLInputElement | null>;
   webSearchQuery: string;
   webSidebarNotice: string | null;
+  /** Modo Simples (lote 3): sem Estudos, Curso nem ferramentas futuras. */
+  modoSimples?: boolean;
 }
 
 export function ReaderWebSidebar({
@@ -73,6 +75,7 @@ export function ReaderWebSidebar({
   webSearchInputRef,
   webSearchQuery,
   webSidebarNotice,
+  modoSimples = false,
 }: ReaderWebSidebarProps) {
   const goToInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -95,23 +98,37 @@ export function ReaderWebSidebar({
   }[] = [
     { label: 'Início', icon: 'home', onClick: () => onNavigateModule('inicio') },
     { label: 'Bíblia', icon: 'book', current: true },
-    {
-      label: 'Estudos',
-      icon: 'layers',
-      onClick: () => onNavigateModule('laboratorio-exegese'),
-    },
+    ...(modoSimples
+      ? [
+          {
+            label: 'Biblioteca',
+            icon: 'layers' as DaletIconName,
+            onClick: () => onNavigateModule('biblioteca-biblica'),
+          },
+        ]
+      : [
+          {
+            label: 'Estudos',
+            icon: 'layers' as DaletIconName,
+            onClick: () => onNavigateModule('laboratorio-exegese'),
+          },
+        ]),
     {
       label: 'Esboços',
       icon: 'notes',
       onClick: () => onNavigateModule('descobrir'),
     },
-    {
-      label: 'Curso de Teologia',
-      icon: 'theology',
-      muted: true,
-      onClick: () =>
-        setWebSidebarNotice('Curso de Teologia: em preparação.'),
-    },
+    ...(modoSimples
+      ? []
+      : [
+          {
+            label: 'Curso de Teologia',
+            icon: 'theology' as DaletIconName,
+            muted: true,
+            onClick: () =>
+              setWebSidebarNotice('Curso de Teologia: em preparação.'),
+          },
+        ]),
     {
       label: 'Minha conta',
       icon: 'users',
@@ -123,7 +140,7 @@ export function ReaderWebSidebar({
     },
   ];
 
-  const toolItems: { label: string; icon: DaletIconName; notice: string }[] = [
+  const toolItems: { label: string; icon: DaletIconName; notice: string }[] = modoSimples ? [] : [
     {
       label: 'Prancheta',
       icon: 'notes',
