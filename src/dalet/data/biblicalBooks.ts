@@ -4,4 +4,4 @@
  * core -> data. Importador novo importa de `core/` direto; este atalho
  * sai quando os importadores antigos migrarem.
  */
-export * from '../core/biblicalBooks';
+export * from '../core/biblicalBooks.ts';

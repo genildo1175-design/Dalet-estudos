@@ -16,11 +16,15 @@
  *   imagem errada, genérica ou sem crédito.
  * - Legenda diz o que a imagem é (gravura/pintura/modelo moderno),
  *   sem fingir que é foto ou reconstrução do fato bíblico.
- * - Arquivo puro, sem imports: o servidor (fundamentação) e a
- *   tela usam a mesma lista.
+ * - O servidor (fundamentação) e a tela usam a mesma lista.
+ *   ATENÇÃO: a extensão .ts no import abaixo é obrigatória — este
+ *   arquivo entra no grafo do servidor (api/_lib/grounding.ts) e o
+ *   Node ESM da Vercel não resolve import relativo sem extensão;
+ *   sem ela a Function morre ao carregar (HTTP 500 em 15 dez 2026).
+ *   A prova é `npm run servidor` (scripts/check-servidor.mjs).
  */
 
-import { wikimediaThumb } from './wikimediaThumb';
+import { wikimediaThumb } from './wikimediaThumb.ts';
 
 export interface AssistantMediaAtlasFocus {
   mapId: string;

@@ -20,7 +20,7 @@
  * Leitura com a chave anon pública (só leitura, RLS) — a mesma que
  * já vai no app; nenhuma chave secreta aqui.
  */
-import { BIBLICAL_BOOKS, type BiblicalBook } from '../../src/dalet/data/biblicalBooks.ts';
+import { BIBLICAL_BOOKS, type BiblicalBook } from '../../src/dalet/core/biblicalBooks.ts';
 import {
   classicCommentariesFor,
   classicCommentariesForChapter,

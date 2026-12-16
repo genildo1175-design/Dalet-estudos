@@ -5,7 +5,7 @@
  * configurado, erro limpo (503) — nunca texto inventado.
  */
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { BIBLICAL_BOOKS } from '../../src/dalet/data/biblicalBooks.ts';
+import { BIBLICAL_BOOKS } from '../../src/dalet/core/biblicalBooks.ts';
 import type { ApiResponseLike } from './aiHandlers.ts';
 
 let client: SupabaseClient | null = null;
