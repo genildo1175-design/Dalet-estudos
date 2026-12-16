@@ -1,5 +1,6 @@
 import type { ComponentType, LazyExoticComponent } from 'react';
 import type { DaletIconName } from './iconName';
+import type { DaletDestino } from './destinos';
 
 export type DaletModuleId =
   | 'inicio'
@@ -99,13 +100,13 @@ export interface DaletModuleProps {
   activeModule: DaletModuleDefinition;
   selectedTool: DaletToolItem | null;
   onSelectTool: (tool: DaletToolItem | null) => void;
-  /** Navega para um módulo; `sectionId` abre uma seção interna dele
-   *  (ex.: Biblioteca na aba "livros" ou "ler:classicos"). */
-  onNavigateModule: (moduleId: DaletModuleId, sectionId?: string) => void;
-  /** Seção interna pedida pela navegação (menu/atalho), quando houver. */
-  initialSectionId?: string | null;
-  /** Muda a cada pedido de seção, para reaplicar mesmo já na tela. */
-  sectionRequestNonce?: number;
+  /** Navega para um módulo; `destino` é a intenção tipada que abre
+   *  o item exato dentro dele (ex.: abrirLeitura('classicos')). */
+  onNavigateModule: (moduleId: DaletModuleId, destino?: DaletDestino) => void;
+  /** Destino tipado pedido pela navegação (menu/atalho), quando houver. */
+  initialDestino?: DaletDestino | null;
+  /** Muda a cada pedido de destino, para reaplicar mesmo já na tela. */
+  destinoRequestNonce?: number;
   onOpenContextPanel: () => void;
   onOpenMobileMenu?: () => void;
   /** Volta à página anterior da pilha do app (seta de retorno). */

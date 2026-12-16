@@ -172,3 +172,13 @@ lock no futuro troca isso por `npm ci` — decisão separada.
 
 Localmente, um comando roda tudo: `npm run check`
 (cerca + tipos + build).
+
+## Lote 5 — destinos tipados (LOCAL, aguardando aprovação)
+
+`src/dalet/core/destinos.ts` é o contrato de destino interno:
+produtor declara a intenção (`abrirVersiculo`, `abrirStrong`,
+`abrirNota`, `abrirLeitura`, `abrirPorId`…), consumidor lê `tipo`.
+Texto livre de destino (`sectionId`) não existe mais na navegação;
+o formato antigo só é lido por `decodeDestinoLegado`/`lerDestinoSalvo`
+para compatibilidade com dado salvo, com recusa de forma inválida.
+Baseline inalterada: 78 arestas / 2 arquivos.

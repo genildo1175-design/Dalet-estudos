@@ -1,4 +1,5 @@
 import type { DaletModuleId, DaletToolItem } from './navigation';
+import type { DaletDestino } from './destinos';
 
 /**
  * Pilha de navegação do Dalet (pedido de Genildo, 13 dez 2026: toda
@@ -12,8 +13,8 @@ import type { DaletModuleId, DaletToolItem } from './navigation';
 export interface DaletPageSnapshot {
   moduleId: DaletModuleId;
   navItemId: string | null;
-  /** Seção interna do módulo (ex.: aba da Biblioteca), quando houver. */
-  sectionId: string | null;
+  /** Destino tipado dentro do módulo, quando houver. */
+  destino: DaletDestino | null;
   selectedTool: DaletToolItem | null;
   bottomTabOverride: 'eu' | null;
   scrollTop: number;
@@ -29,7 +30,7 @@ export interface DaletNavigationHistory {
 export const HOME_SNAPSHOT: DaletPageSnapshot = {
   moduleId: 'inicio',
   navItemId: null,
-  sectionId: null,
+  destino: null,
   selectedTool: null,
   bottomTabOverride: null,
   scrollTop: 0,
@@ -40,7 +41,7 @@ export function isSamePage(a: DaletPageSnapshot, b: DaletPageSnapshot): boolean 
   return (
     a.moduleId === b.moduleId &&
     a.navItemId === b.navItemId &&
-    a.sectionId === b.sectionId
+    JSON.stringify(a.destino) === JSON.stringify(b.destino)
   );
 }
 

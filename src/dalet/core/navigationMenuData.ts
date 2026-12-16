@@ -1,5 +1,6 @@
 import type { DaletModuleId } from './navigation';
 import type { DaletIconName } from './iconName';
+import type { DaletDestino } from './destinos';
 
 export interface DaletNavToolItem {
   id: string;
@@ -9,8 +10,8 @@ export interface DaletNavToolItem {
   categoryLabel: string;
   description: string;
   anchorSectionId?: string;
-  /** Seção interna do módulo de destino (ex.: aba da Biblioteca). */
-  targetSectionId?: string;
+  /** Destino tipado dentro do módulo (ex.: aba da Biblioteca). */
+  targetDestino?: DaletDestino;
 }
 
 export interface DaletNavCategory {
@@ -43,7 +44,7 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
         label: 'Livros e capítulos',
         iconName: 'list-tree',
         targetModuleId: 'biblioteca-biblica',
-        targetSectionId: 'livros',
+        targetDestino: { tipo: 'livros' },
         categoryLabel: 'Bíblia',
         description: 'Biblioteca Bíblica completa com os 66 livros organizados por testamento e categoria.',
       },
@@ -273,7 +274,7 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
         label: 'Biblioteca',
         iconName: 'library',
         targetModuleId: 'biblioteca-biblica',
-        targetSectionId: 'ler',
+        targetDestino: { tipo: 'leitura' },
         categoryLabel: 'Biblioteca',
         description: 'Prateleiras ilustradas para ler: clássicos da fé, personagens, povos e mundos e a introdução de cada livro.',
       },
@@ -282,7 +283,7 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
         label: 'Livros e capítulos',
         iconName: 'list-tree',
         targetModuleId: 'biblioteca-biblica',
-        targetSectionId: 'livros',
+        targetDestino: { tipo: 'livros' },
         categoryLabel: 'Biblioteca',
         description: 'Os 66 livros organizados por testamento e categoria, com seletor de capítulos para o Leitor.',
       },

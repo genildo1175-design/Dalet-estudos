@@ -1,0 +1,190 @@
+/**
+ * Destinos tipados do Dalet (Lote 5 do isolamento do core, 15 dez 2026).
+ *
+ * Antes, a seção interna de destino era texto livre ("ref:gen:1:1:ARC",
+ * "nota:123", "ler:classicos") montado por quem navegava e interpretado
+ * por quem recebia: renomear um prefixo quebrava o destino em silêncio.
+ * Agora produtor e consumidor falam esta intenção tipada, e o compilador
+ * pega destino quebrado.
+ *
+ * Compatibilidade: `decodeDestinoLegado` lê o texto antigo onde ele ainda
+ * possa estar salvo (histórico/ambientes/favoritos de versões anteriores)
+ * sem apagar dado; `encodeDestino` volta ao texto antigo só para
+ * comparação/registro. Destino inválido é recusado (null), nunca vira
+ * navegação inventada.
+ *
+ * Leve de propósito: só tipos e funções puras, sem dependência, para não
+ * pesar o pacote inicial.
+ */
+
+export type DaletDestino =
+  | { tipo: 'versiculo'; bookId: string; chapter: number; verse?: number; edition: 'ARC' | 'CVC' }
+  | { tipo: 'comentario'; authorId: string; bookId: string; chapter: number; verse?: number }
+  | { tipo: 'strong'; code: string }
+  | { tipo: 'busca'; termo: string }
+  | { tipo: 'nota'; id: string }
+  | { tipo: 'estudo'; id: string }
+  | { tipo: 'item-biblioteca'; id: string }
+  | { tipo: 'leitura'; colecao?: string }
+  | { tipo: 'livros' }
+  | { tipo: 'minha-leitura' }
+  | { tipo: 'quiz' }
+  | { tipo: 'personagem'; id: string }
+  | { tipo: 'povo'; id: string }
+  | { tipo: 'lugar'; id: string }
+  | { tipo: 'cidade'; nome: string }
+  | { tipo: 'autor'; nome: string }
+  | { tipo: 'evento'; id: string }
+  | { tipo: 'artefato'; id: string }
+  | { tipo: 'festa'; id: string }
+  | { tipo: 'mes'; valor: string }
+  | { tipo: 'simbolo'; id: string }
+  | { tipo: 'elemento'; id: string }
+  | { tipo: 'pessoa'; id: string }
+  | { tipo: 'comparacao'; id: string };
+
+/** Intenções de navegação: quem chama diz o que quer abrir, não o texto. */
+export const abrirVersiculo = (
+  bookId: string,
+  chapter: number,
+  verse?: number,
+  edition: 'ARC' | 'CVC' = 'ARC',
+): DaletDestino => ({ tipo: 'versiculo', bookId, chapter, verse: verse || undefined, edition });
+export const abrirComentario = (
+  authorId: string,
+  bookId: string,
+  chapter: number,
+  verse?: number,
+): DaletDestino => ({ tipo: 'comentario', authorId, bookId, chapter, verse: verse || undefined });
+export const abrirStrong = (code: string): DaletDestino => ({ tipo: 'strong', code });
+export const abrirBusca = (termo: string): DaletDestino => ({ tipo: 'busca', termo });
+export const abrirNota = (id: string): DaletDestino => ({ tipo: 'nota', id });
+export const abrirEstudoSalvo = (id: string): DaletDestino => ({ tipo: 'estudo', id });
+export const abrirItemBiblioteca = (id: string): DaletDestino => ({ tipo: 'item-biblioteca', id });
+export const abrirLeitura = (colecao?: string): DaletDestino => ({ tipo: 'leitura', colecao });
+export const abrirLivros = (): DaletDestino => ({ tipo: 'livros' });
+export const abrirMinhaLeitura = (): DaletDestino => ({ tipo: 'minha-leitura' });
+export const abrirQuiz = (): DaletDestino => ({ tipo: 'quiz' });
+
+const ID_TIPOS = [
+  'personagem', 'povo', 'lugar', 'evento', 'artefato', 'festa',
+  'simbolo', 'elemento', 'pessoa', 'comparacao',
+] as const;
+export type DaletDestinoIdTipo = (typeof ID_TIPOS)[number];
+export const abrirPorId = (tipo: DaletDestinoIdTipo, id: string): DaletDestino =>
+  ({ tipo, id }) as DaletDestino;
+export const abrirCidade = (nome: string): DaletDestino => ({ tipo: 'cidade', nome });
+export const abrirAutor = (nome: string): DaletDestino => ({ tipo: 'autor', nome });
+export const abrirMes = (valor: string | number): DaletDestino => ({
+  tipo: 'mes',
+  valor: String(valor),
+});
+
+/** Texto antigo equivalente, só para comparação/registro. */
+export function encodeDestino(destino: DaletDestino | null | undefined): string | null {
+  if (!destino) return null;
+  switch (destino.tipo) {
+    case 'versiculo':
+      return `ref:${destino.bookId}:${destino.chapter}:${destino.verse ?? 0}:${destino.edition}`;
+    case 'comentario':
+      return `comentario:${destino.authorId}:${destino.bookId}:${destino.chapter}:${destino.verse ?? 0}`;
+    case 'strong': return `strong:${destino.code}`;
+    case 'busca': return `q:${encodeURIComponent(destino.termo)}`;
+    case 'nota': return `nota:${destino.id}`;
+    case 'estudo': return `estudo:${destino.id}`;
+    case 'item-biblioteca': return `item:${destino.id}`;
+    case 'leitura': return destino.colecao ? `ler:${destino.colecao}` : 'ler';
+    case 'livros': return 'livros';
+    case 'minha-leitura': return 'minha-leitura';
+    case 'quiz': return 'quiz';
+    case 'cidade': return `cidade:${encodeURIComponent(destino.nome)}`;
+    case 'autor': return `autor:${encodeURIComponent(destino.nome)}`;
+    case 'mes': return `mes:${encodeURIComponent(destino.valor)}`;
+    default: return `${destino.tipo}:${destino.id}`;
+  }
+}
+
+function decodificar(texto: string): string {
+  try {
+    return decodeURIComponent(texto);
+  } catch {
+    return texto;
+  }
+}
+
+function inteiroPositivo(texto: string | undefined): number | null {
+  const numero = Number(texto);
+  return Number.isInteger(numero) && numero >= 1 ? numero : null;
+}
+
+/**
+ * Lê o destino em texto das versões anteriores. Tolerante com
+ * codificação ausente, rigoroso com forma: prefixo desconhecido,
+ * capítulo inválido ou id vazio devolvem null.
+ */
+export function decodeDestinoLegado(
+  texto: string | null | undefined,
+): DaletDestino | null {
+  if (!texto) return null;
+  const valor = texto.trim();
+  if (valor === 'ler') return abrirLeitura();
+  if (valor === 'livros') return abrirLivros();
+  if (valor === 'minha-leitura') return abrirMinhaLeitura();
+  if (valor === 'quiz') return abrirQuiz();
+  const corte = valor.indexOf(':');
+  if (corte <= 0) return null;
+  const prefixo = valor.slice(0, corte);
+  const resto = valor.slice(corte + 1);
+  if (!resto) return null;
+  switch (prefixo) {
+    case 'ref': {
+      const [bookId, cap, vers, edicao] = resto.split(':');
+      const chapter = inteiroPositivo(cap);
+      if (!bookId || chapter === null) return null;
+      const verse = Number(vers) || undefined;
+      return abrirVersiculo(bookId, chapter, verse, edicao === 'CVC' ? 'CVC' : 'ARC');
+    }
+    case 'comentario': {
+      const [authorId, bookId, cap, vers] = resto.split(':');
+      const chapter = inteiroPositivo(cap);
+      if (!authorId || !bookId || chapter === null) return null;
+      return abrirComentario(authorId, bookId, chapter, Number(vers) || undefined);
+    }
+    case 'strong':
+      return /^[HG]\d+$/i.test(resto.trim()) ? abrirStrong(resto.trim()) : null;
+    case 'q': {
+      const termo = decodificar(resto).trim();
+      return termo ? abrirBusca(termo) : null;
+    }
+    case 'nota': return abrirNota(resto);
+    case 'estudo': return abrirEstudoSalvo(resto);
+    case 'item': return abrirItemBiblioteca(resto);
+    case 'ler': return abrirLeitura(resto);
+    case 'cidade': {
+      const nome = decodificar(resto).trim();
+      return nome ? abrirCidade(nome) : null;
+    }
+    case 'autor': {
+      const nome = decodificar(resto).trim();
+      return nome ? abrirAutor(nome) : null;
+    }
+    case 'mes': {
+      const mes = decodificar(resto).trim();
+      return mes ? abrirMes(mes) : null;
+    }
+    default:
+      return (ID_TIPOS as readonly string[]).includes(prefixo)
+        ? abrirPorId(prefixo as DaletDestinoIdTipo, resto)
+        : null;
+  }
+}
+
+/** Destino salvo pode vir tipado (novo) ou em texto (antigo). */
+export function lerDestinoSalvo(bruto: unknown): DaletDestino | null {
+  if (typeof bruto === 'string') return decodeDestinoLegado(bruto);
+  if (!bruto || typeof bruto !== 'object') return null;
+  const candidato = bruto as { tipo?: unknown };
+  if (typeof candidato.tipo !== 'string') return null;
+  // Revalida pela forma antiga: objeto malformado não passa.
+  return decodeDestinoLegado(encodeDestino(bruto as DaletDestino) ?? '');
+}
