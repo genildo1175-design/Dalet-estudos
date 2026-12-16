@@ -279,15 +279,6 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
         description: 'Prateleiras ilustradas para ler: clássicos da fé, personagens, povos e mundos e a introdução de cada livro.',
       },
       {
-        id: 'nav-biblioteca-livros',
-        label: 'Livros e capítulos',
-        iconName: 'list-tree',
-        targetModuleId: 'biblioteca-biblica',
-        targetDestino: { tipo: 'livros' },
-        categoryLabel: 'Biblioteca',
-        description: 'Os 66 livros organizados por testamento e categoria, com seletor de capítulos para o Leitor.',
-      },
-      {
         id: 'nav-comentarios',
         label: 'Comentários',
         iconName: 'commentary',

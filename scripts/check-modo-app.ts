@@ -241,6 +241,42 @@ check(
   menuSimples.reduce((soma, categoria) => soma + categoria.items.length, 0) <
     totalItens / 2,
 );
+// Duplicidade relatada por Genildo (16 dez 2026): “Livros e
+// capítulos” aparecia em Bíblia e em Biblioteca, mesmo destino
+// (biblioteca-biblica, destino livros). Fica uma vez só, em Bíblia,
+// ao lado do Leitor; a aba “Livros da Bíblia” dentro da Biblioteca
+// continua existindo, só o item repetido do menu saiu.
+const itensLivrosCapitulos = DALET_NAVIGATION_CATEGORIES.flatMap((categoria) =>
+  categoria.items
+    .filter((item) => item.label === 'Livros e capítulos')
+    .map((item) => ({ categoria: categoria.id, item })),
+);
+check(
+  '“Livros e capítulos” aparece uma vez só no menu, em Bíblia',
+  itensLivrosCapitulos.length === 1 &&
+    itensLivrosCapitulos[0].categoria === 'cat-biblia' &&
+    itensLivrosCapitulos[0].item.targetModuleId === 'biblioteca-biblica' &&
+    itensLivrosCapitulos[0].item.targetDestino?.tipo === 'livros',
+);
+const chavesMenu = DALET_NAVIGATION_CATEGORIES.flatMap((categoria) =>
+  categoria.items.map(
+    (item) =>
+      `${item.label}|${item.targetModuleId}|${JSON.stringify(item.targetDestino ?? null)}`,
+  ),
+);
+check(
+  'nenhum item do menu repete rótulo e destino',
+  new Set(chavesMenu).size === chavesMenu.length,
+);
+check(
+  '“Livros e capítulos” presente nos menus simples e estudo',
+  [menuSimples, menuEstudo].every(
+    (menu) =>
+      menu
+        .flatMap((categoria) => categoria.items)
+        .filter((item) => item.label === 'Livros e capítulos').length === 1,
+  ),
+);
 check(
   'item para módulo fora do registro some dos dois menus',
   categoriasMenuDoModo(
