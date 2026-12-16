@@ -1386,3 +1386,33 @@ visual/celular — teste após publicar: abrir as quatro leituras
 novas e conferir Mackintosh nos comentários de Gênesis 12–15.
 `package-lock.json` fora; piloto intocado; `ci.yml` local não
 tocado; sem SQL.
+
+## Mackintosh Gênesis 16–20 texto completo — publicação aprovada (16 dez 2026)
+
+Pedido de Genildo às 02:24 -03: continuar após confirmar que
+Gênesis 10–11 são integrais curtos no original. Lote nas divisões
+do original: Capítulos XVI–XX, um capítulo por leitura — Gênesis
+16 com 3.058 palavras (10 partes, 15 parágrafos), 17 com 2.755
+(10 partes, 17 parágrafos incluindo nota do autor), 18 com 2.384
+(8 partes, 14 parágrafos), 19 com 2.585 (11 partes, 11 parágrafos
++ nota do autor) e 20 com 1.568 (7 partes, 10 parágrafos); total
+12.350 palavras, fronteiras e parágrafos conferidos contra o
+original (Gutenberg nº 37915, edição 1863, domínio público), sem
+pular capítulo. Tradução por IA não revisada, selo e perspectiva
+dos Irmãos declarados; onde Mackintosh não comenta trechos do
+capítulo (ex.: Gn 16:7–16, 17:15–27), isso está declarado, sem
+acrescentar o que ele não escreveu. Fonte única: arquivos novos em
+`biblioteca/mackintosh/` servem prateleira e comentarista clássico
+(46 seções novas com faixas editoriais; Mackintosh 135 seções em
+Gênesis 1–20, base clássica 490 seções, 9 autores); rótulos/selo/
+filtro atualizados para Gênesis 1–20. Baseline da cerca ganhou as
+5 arestas da fonte única (82 → 87), mesmo padrão dos lotes
+anteriores. Prova: `check-biblioteca` ampliado (16 leituras) e
+`npm run check`. Falta do Pentateuco: Gênesis 21–50 (XXI–XXVI
+capítulo a capítulo, XXVII–XXXV agrupado, XXXVI, XXXVII–L com
+XXXVIII e XXXIX–XLV no sumário do original) e depois Êxodo a
+Deuteronômio, lote a lote com aprovação própria. Sem prova
+visual/celular — teste após publicar: abrir as cinco leituras
+novas e conferir Mackintosh nos comentários de Gênesis 16–20.
+`package-lock.json` fora; piloto intocado; `ci.yml` local não
+tocado; sem SQL.
