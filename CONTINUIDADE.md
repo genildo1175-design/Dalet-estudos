@@ -796,3 +796,41 @@ Biblioteca). Sem prova visual/celular — teste após publicar:
 Mackintosh Gênesis 1 e uma leitura de Spurgeon/Clássicos sem
 nenhuma fileira de botões no fim, subtítulo dourado e link no texto
 com prévia iguais.
+
+## Velocidade: biblioteca do Supabase fora da abertura (15 dez 2026 — publicação aprovada por Genildo)
+
+Aprovado por Genildo em 15 dez 2026 às 22:31 -03, a partir da auditoria
+de lazy load do mesmo dia; publicação aprovada por ele às 22:36 -03.
+`package-lock.json` fora; piloto da Biblioteca intocado;
+`ci.yml` local desatualizado não tocado; sem SQL.
+
+**Desenho:** o portal de dados do core (`core/dataPortal.ts`) não usa
+mais a biblioteca cliente do Supabase — fala REST/RPC direto com
+`fetch`, como já fazia nas consultas. As únicas três consultas que
+ainda usavam o cliente da biblioteca migraram para o portal:
+capítulo ARC/CVC e busca de versículos com contagem exata
+(`biblicalTextService`, `Prefer: count=exact` + `content-range`) e
+busca remota ARC/CVC (`buscaRemota`, cancelamento por `AbortSignal`
+preservado). Fallback pelo proxy do servidor quando as variáveis
+públicas faltam, mensagens de erro (inclusive a mensagem da base,
+agora extraída do corpo PostgREST pelo portal), cache, erro tipado e
+comportamento preservados. A biblioteca continua só no servidor
+(`api/`), fronteira separada; a dependência segue no `package.json`
+por causa dele. A cerca ganhou regra nova: nenhum arquivo de `src/`
+pode conter a biblioteca cliente; baseline encolheu de 78/2 para
+**78/1**.
+
+**Medidas (build local, antes → depois):** chunk do portal
+222.480 B (57.327 B gzip) → **3.428 B (1.461 B gzip)**; pacote
+inicial inalterado em 354.194 B (o portal já era chunk separado,
+puxado pela tela inicial); primeira tela (inicial + CSS + módulo
+Início + portal) cai cerca de **219 KB, ~56 KB gzip**; JS total do
+app 5,16 MB → 4,94 MB em 222 chunks.
+
+**Validação local:** `npm run check` verde (cerca baseline 78/1;
+portal **21** verificações, com a nova da mensagem da base; Strong
+17; referências 28; destinos 32; tipos 0 erros; build OK, 5 músicas
+e worker do MapLibre no `dist`). Sem prova visual/celular — teste
+após publicar: abrir o app, Leitor ARC/CVC, busca de versículos com
+total, busca universal e Strong iguais, abertura mais leve no
+celular.
