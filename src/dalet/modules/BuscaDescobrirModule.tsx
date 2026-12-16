@@ -107,7 +107,7 @@ const MODULE_SHORTCUTS: ModuleShortcut[] = [
   {
     moduleId: 'notas-estudo',
     kicker: 'SEU CADERNO',
-    title: 'Caderno de Estudos',
+    title: 'Anotações',
     description: 'Suas anotações salvas neste aparelho, com referência bíblica.',
     icon: NotebookPen,
     className: 'bg-[#ECE7D8] text-[#2C3B24]',
@@ -858,7 +858,7 @@ export default function BuscaDescobrirModule({
             ) : (
               <EmptyState
                 title="Nenhum esboço seu ainda"
-                description="Anotações suas identificadas como esboço, sermão, pregação ou mensagem aparecem aqui. Você pode criar e organizar os seus no Caderno de Estudos."
+                description="Anotações suas identificadas como esboço, sermão, pregação ou mensagem aparecem aqui. Você pode criar e organizar os seus em Anotações."
                 actionLabel="Abrir o Caderno"
                 onAction={() => onNavigateModule('notas-estudo')}
               />

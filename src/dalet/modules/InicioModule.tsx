@@ -1,4 +1,4 @@
-import { abrirLeitura } from '../core/destinos';
+import { abrirAnotacoes, abrirFavoritos, abrirLeitura } from '../core/destinos';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import {
   ArrowRight, BookMarked, BookOpen, Compass, Flame, Headphones,
@@ -585,20 +585,20 @@ export default function InicioModule({
               <img src={ART.jeronimo.src} srcSet={ART.jeronimo.srcSet} sizes="(max-width: 767px) 100vw, 50vw" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.18 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
               <span className="absolute bottom-1.5 right-2.5 text-[10px] leading-tight text-[var(--home-ink-subtle)] pointer-events-none">{ART.jeronimo.credit}</span>
               <NotebookPen className="relative w-6 h-6 text-[#6B4C9A]" />
-              <p className="relative font-semibold text-[var(--home-ink)] mt-3">Caderno</p>
+              <p className="relative font-semibold text-[var(--home-ink)] mt-3">Anotações</p>
               <p className="relative text-[13px] text-[var(--home-ink-muted)]">{notes.length === 0 ? 'Nenhuma nota ainda' : `${notes.length} ${notes.length === 1 ? 'nota' : 'notas'} neste aparelho`}</p>
             </button>
-            <button type="button" onClick={() => onNavigateModule('leitura-biblica')} className="dalet-home-card relative overflow-hidden p-5 pb-7 text-left cursor-pointer min-h-[132px]">
+            <button type="button" onClick={() => onNavigateModule('notas-estudo', abrirAnotacoes())} className="dalet-home-card relative overflow-hidden p-5 pb-7 text-left cursor-pointer min-h-[132px]">
               <img src={ART.sermao.src} srcSet={ART.sermao.srcSet} sizes="(max-width: 767px) 100vw, 50vw" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.18 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
               <span className="absolute bottom-1.5 right-2.5 text-[10px] leading-tight text-[var(--home-ink-subtle)] pointer-events-none">{ART.sermao.credit}</span>
               <Sparkles className="relative w-6 h-6 text-[#C69B3A]" />
               <p className="relative font-semibold text-[var(--home-ink)] mt-3">Marcações</p>
               <p className="relative text-[13px] text-[var(--home-ink-muted)]">{Object.keys(highlights).length === 0 ? 'Nenhuma marcação ainda' : `${Object.keys(highlights).length} versículos marcados`}</p>
             </button>
-            <button type="button" onClick={() => onNavigateModule('leitura-biblica')} className="dalet-home-card relative overflow-hidden p-5 pb-7 text-left cursor-pointer min-h-[132px]">
+            <button type="button" onClick={() => onNavigateModule('biblioteca-biblica', abrirFavoritos())} className="dalet-home-card relative overflow-hidden p-5 pb-7 text-left cursor-pointer min-h-[132px]">
               <img src={ART.davi.src} srcSet={ART.davi.srcSet} sizes="(max-width: 767px) 100vw, 50vw" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.18 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
               <span className="absolute bottom-1.5 right-2.5 text-[10px] leading-tight text-[var(--home-ink-subtle)] pointer-events-none">{ART.davi.credit}</span>
-              <Star className="relative w-6 h-6 text-[#9B4436]" />
+              <Star className="relative w-6 h-6 text-[#9B4436]" fill="currentColor" />
               <p className="relative font-semibold text-[var(--home-ink)] mt-3">Favoritos</p>
               <p className="relative text-[13px] text-[var(--home-ink-muted)]">{Object.keys(favorites).length === 0 ? 'Nenhum favorito ainda' : `${Object.keys(favorites).length} versículos favoritos`}</p>
             </button>
