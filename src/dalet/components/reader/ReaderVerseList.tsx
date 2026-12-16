@@ -7,7 +7,9 @@
  * Leitor abaixo de ~90 KB para a publicação continuar funcionando.
  */
 import {
+  lazy,
   memo,
+  Suspense,
   useCallback,
   useEffect,
   useMemo,
@@ -36,10 +38,18 @@ import {
 import type { InterlinearWordToken } from '../../data/interlinearData';
 import type { ReaderInterlinearStatus } from '../../services/readerInterlinearService';
 import {
-  ReaderInterlinearStrip,
+  WORD_HIGHLIGHT_CLASS,
+  makeVerseKey,
   type ReaderInterlinearShow,
-} from './ReaderInterlinearStrip';
-import { WORD_HIGHLIGHT_CLASS, makeVerseKey } from './readerShared';
+} from './readerShared';
+
+// Faixa interlinear preguiçosa: só baixa no Estudo com o original
+// ligado; o Leitor simples nunca a baixa (lote 3 do Modo Simples).
+const ReaderInterlinearStrip = lazy(() =>
+  import('./ReaderInterlinearStrip').then((m) => ({
+    default: m.ReaderInterlinearStrip,
+  })),
+);
 
 const EMPTY_WORD_TONES: Record<number, VerseHighlightTone> = {};
 const EMPTY_LINKED_CONTENT_INDEXES: ReadonlySet<number> = new Set();
@@ -88,6 +98,8 @@ interface ReaderVerseRowProps {
   rowClass: string;
   lineClass: string;
   studyMode: boolean;
+  /** Modo Simples: barrinha sem Estudo & Exegese, palavra = significado. */
+  modoSimples: boolean;
   linkedContentIndexes: ReadonlySet<number>;
   wordTones: Record<number, VerseHighlightTone>;
   showInterlinear: boolean;
@@ -152,6 +164,7 @@ export interface ReaderVerseListProps {
   onChangeInterlinearShow: (patch: Partial<ReaderDisplayPrefs>) => void;
   onRetryInterlinear: () => void;
   studyMode: boolean;
+  modoSimples?: boolean;
   verseDensityClasses: { list: string; line: string; row: string };
   verses: ReaderVerse[];
   wordHighlightsByKey: Record<string, VerseHighlightTone>;
@@ -206,6 +219,7 @@ export function ReaderVerseList({
   onChangeInterlinearShow,
   onRetryInterlinear,
   studyMode,
+  modoSimples = false,
   verseDensityClasses,
   verses,
   wordHighlightsByKey,
@@ -521,6 +535,7 @@ export function ReaderVerseList({
                     rowClass={verseDensityClasses.row}
                     lineClass={verseDensityClasses.line}
                     studyMode={studyMode}
+                    modoSimples={modoSimples}
                     linkedContentIndexes={
                       linkedContentIndexesByVerse.get(verse.number) ??
                       EMPTY_LINKED_CONTENT_INDEXES
@@ -615,6 +630,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
   rowClass,
   lineClass,
   studyMode,
+  modoSimples,
   linkedContentIndexes,
   wordTones,
   showInterlinear,
@@ -679,7 +695,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                   handlers.verseNumberClick(verse.number);
                 }
               }}
-              aria-label={`Mostrar a barrinha de propriedades do versículo ${verse.number} — cores, compartilhar, copiar, favoritar, anotar e estudo${showInlineMarkers && hasExtraContent ? '. Tem comentário ou estudo ligado a ele' : ''}`}
+              aria-label={`Mostrar a barrinha de propriedades do versículo ${verse.number} — cores, compartilhar, copiar, favoritar e anotar${modoSimples ? '' : ' e estudo'}${showInlineMarkers && hasExtraContent ? '. Tem comentário ou estudo ligado a ele' : ''}`}
               title="Barrinha de propriedades deste versículo"
               className={`inline-flex items-center justify-center cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                 highlightTone !== 'none' && highlightOption
@@ -808,8 +824,16 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                           part.contentIndex,
                         );
                       }}
-                      aria-label={`Estudar a palavra ${part.clean}`}
-                      title={`Estudar “${part.clean}” — ocorrências em toda a Bíblia`}
+                      aria-label={
+                        modoSimples
+                          ? `Ver o significado de ${part.clean}`
+                          : `Estudar a palavra ${part.clean}`
+                      }
+                      title={
+                        modoSimples
+                          ? `Significado de “${part.clean}”`
+                          : `Estudar “${part.clean}” — ocorrências em toda a Bíblia`
+                      }
                       className={`cursor-pointer rounded-sm hover:bg-[var(--dalet-gold-100)] hover:text-[var(--dalet-olive-950)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${wordClass} ${
                         isLinkedWord
                           ? 'text-[var(--dalet-linked-word)]'
@@ -831,6 +855,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
         {showInterlinear && (
           <div className="pl-[38px] sm:pl-[42px]">
             {(interlinearTokens?.length ?? 0) > 0 ? (
+              <Suspense fallback={null}>
               <ReaderInterlinearStrip
                 tokens={interlinearTokens ?? []}
                 meaningByCode={interlinearMeaningByCode}
@@ -845,6 +870,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                 onChangeShow={handlers.changeInterlinearShow}
                 onOpenToken={handlers.openInterlinearToken}
               />
+              </Suspense>
             ) : (
               <p className="mt-1.5 text-xs text-[var(--dalet-ink-subtle)]">
                 Sem palavras do original na base para este
@@ -943,6 +969,8 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
               <DaletIcon name="notes" size={15} />
             </button>
 
+            {!modoSimples && (
+              <>
             <span
               aria-hidden="true"
               className="mx-0.5 h-5 w-px shrink-0 bg-[var(--dalet-border)]"
@@ -958,6 +986,8 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
               <DaletIcon name="compass" size={15} />
               <span>Estudo &amp; Exegese</span>
             </button>
+              </>
+            )}
           </div>
         )}
       </div>

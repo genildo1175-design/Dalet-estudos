@@ -16,14 +16,22 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { ReaderBookSelector } from '../ReaderBookSelector';
-import {
-  VerseStudyPanel,
-  type VerseAnnotation,
-} from '../VerseStudyPanel';
-import {
-  WordStudySheet,
-  type WordStudyContext,
-} from '../WordStudySheet';
+import type { VerseAnnotation } from '../VerseStudyPanel';
+import type { WordStudyContext } from '../WordStudySheet';
+
+// Estudo do versículo e ficha completa preguiçosos: só baixam ao
+// abrir, e nunca no Modo Simples (lote 3), onde o painel é o simples
+// (anotação, salvos e histórico) e a palavra abre o significado.
+const VerseStudyPanel = lazy(() =>
+  import('../VerseStudyPanel').then((m) => ({
+    default: m.VerseStudyPanel,
+  })),
+);
+const WordStudySheet = lazy(() =>
+  import('../WordStudySheet').then((m) => ({
+    default: m.WordStudySheet,
+  })),
+);
 import { DaletBottomSheet, DaletButton, DaletIcon } from '../../ui';
 import {
   BIBLICAL_BOOKS,
@@ -148,6 +156,225 @@ export interface ReaderSheetsProps {
   verseScopeOpen: boolean;
   verses: ReaderVerse[];
   wordStudy: (WordStudyContext & { initialStrongCode?: string | null }) | null;
+  /** Modo Simples (lote 3): painel simples, sem estudo nem ficha. */
+  modoSimples?: boolean;
+}
+
+/**
+ * Painel simples do versículo (lote 3 do Modo Simples): anotação do
+ * versículo selecionado, favoritos, anotações e histórico — o mesmo
+ * dado do Estudo, sem exegese, Strong nem referências cruzadas.
+ * Abas espelham o pedido de quem chamou (contexto/salvos/histórico).
+ */
+function PainelSimplesVersiculo(props: {
+  tabRequest: ReaderSheetsProps['panelTabRequest'];
+  selectedVerse: ReaderVerse | null;
+  reference: string;
+  noteText: string;
+  isFavorite: boolean;
+  copiedFeedback: boolean;
+  favoriteList: ReaderSheetsProps['favoriteList'];
+  annotationsList: VerseAnnotation[];
+  readingHistory: ReaderHistoryEntry[];
+  onSaveNote: (text: string) => void;
+  onToggleFavorite: () => void;
+  onCopyVerse: () => void;
+  onShareVerse: () => void;
+  onJumpToReference: (bookId: string, chapter: number, verse: number) => void;
+  onJumpToHistory: (entry: ReaderHistoryEntry) => void;
+  onClearHistory: () => void;
+}) {
+  const [tab, setTab] = useState<'contexto' | 'salvos' | 'historico'>(
+    'contexto',
+  );
+  const [draft, setDraft] = useState(props.noteText);
+  useEffect(() => {
+    setDraft(props.noteText);
+  }, [props.noteText, props.selectedVerse?.number]);
+  useEffect(() => {
+    if (props.tabRequest) setTab(props.tabRequest.tab);
+  }, [props.tabRequest]);
+
+  const tabClass = (active: boolean) =>
+    `min-h-[40px] flex-1 rounded-full px-3 text-sm cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+      active
+        ? 'bg-[var(--dalet-olive-900)] font-semibold text-[var(--dalet-ivory)]'
+        : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)]'
+    }`;
+  const itemClass =
+    'block w-full rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-3.5 py-2.5 text-left cursor-pointer touch-manipulation hover:border-[var(--dalet-gold-500)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]';
+
+  return (
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div
+        role="tablist"
+        aria-label="Versículo, salvos e histórico"
+        className="flex shrink-0 gap-1 px-4 pt-3"
+      >
+        <button type="button" role="tab" aria-selected={tab === 'contexto'} onClick={() => setTab('contexto')} className={tabClass(tab === 'contexto')}>
+          Versículo
+        </button>
+        <button type="button" role="tab" aria-selected={tab === 'salvos'} onClick={() => setTab('salvos')} className={tabClass(tab === 'salvos')}>
+          Salvos ({props.favoriteList.length + props.annotationsList.length})
+        </button>
+        <button type="button" role="tab" aria-selected={tab === 'historico'} onClick={() => setTab('historico')} className={tabClass(tab === 'historico')}>
+          Histórico ({props.readingHistory.length})
+        </button>
+      </div>
+
+      <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4 sm:p-5">
+        {tab === 'contexto' &&
+          (props.selectedVerse ? (
+            <>
+              <p className="font-serif text-lg leading-relaxed text-[var(--dalet-ink)]">
+                {props.selectedVerse.text}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <DaletButton variant="secondary" size="sm" onClick={props.onToggleFavorite}>
+                  {props.isFavorite ? 'Remover favorito' : 'Favoritar'}
+                </DaletButton>
+                <DaletButton variant="secondary" size="sm" onClick={props.onCopyVerse}>
+                  {props.copiedFeedback ? 'Copiado' : 'Copiar'}
+                </DaletButton>
+                <DaletButton variant="secondary" size="sm" onClick={props.onShareVerse}>
+                  Compartilhar
+                </DaletButton>
+              </div>
+              <div className="space-y-2">
+                <label
+                  htmlFor="anotacao-simples"
+                  className="block text-xs font-semibold uppercase tracking-[0.06em] text-[var(--dalet-gold-700)]"
+                >
+                  Sua anotação
+                </label>
+                <textarea
+                  id="anotacao-simples"
+                  rows={4}
+                  value={draft}
+                  onChange={(e) => setDraft(e.target.value)}
+                  placeholder="Escreva sua anotação para este versículo…"
+                  className="w-full rounded-lg border border-[var(--dalet-border-strong)] bg-[var(--dalet-surface)] p-3 text-base leading-relaxed text-[var(--dalet-ink)] placeholder:text-[var(--dalet-ink-subtle)] focus:outline-none focus:border-[var(--dalet-olive-700)] focus:ring-2 focus:ring-[var(--dalet-gold-500)]/30"
+                />
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs text-[var(--dalet-ink-muted)]">
+                    Salva neste aparelho. Apagar o texto e salvar remove.
+                  </p>
+                  <DaletButton
+                    variant="primary"
+                    size="sm"
+                    onClick={() => props.onSaveNote(draft)}
+                  >
+                    Salvar anotação
+                  </DaletButton>
+                </div>
+              </div>
+            </>
+          ) : (
+            <p className="text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
+              Toque num versículo para favoritar, copiar, compartilhar ou
+              anotar. Seus salvos e o histórico ficam nas abas acima.
+            </p>
+          ))}
+
+        {tab === 'salvos' && (
+          <>
+            <div className="space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--dalet-gold-700)]">
+                Versículos favoritos ({props.favoriteList.length})
+              </p>
+              {props.favoriteList.length === 0 ? (
+                <p className="text-sm text-[var(--dalet-ink-muted)]">
+                  Nenhum favorito ainda. Toque na estrela de um versículo.
+                </p>
+              ) : (
+                props.favoriteList.map((fav) => (
+                  <button
+                    key={fav.key}
+                    type="button"
+                    onClick={() =>
+                      props.onJumpToReference(fav.bookId, fav.chapter, fav.verse)
+                    }
+                    className={itemClass}
+                  >
+                    <span className="font-semibold text-[var(--dalet-olive-950)]">
+                      {fav.reference}
+                    </span>
+                  </button>
+                ))
+              )}
+            </div>
+            <div className="space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--dalet-gold-700)]">
+                Anotações ({props.annotationsList.length})
+              </p>
+              {props.annotationsList.length === 0 ? (
+                <p className="text-sm text-[var(--dalet-ink-muted)]">
+                  Nenhuma anotação ainda.
+                </p>
+              ) : (
+                props.annotationsList.map((note) => {
+                  const [bookId, chapter, verse] = note.key.split(':');
+                  return (
+                    <button
+                      key={note.key}
+                      type="button"
+                      onClick={() =>
+                        props.onJumpToReference(
+                          bookId,
+                          Number.parseInt(chapter, 10),
+                          Number.parseInt(verse, 10),
+                        )
+                      }
+                      className={itemClass}
+                    >
+                      <span className="font-semibold text-[var(--dalet-olive-950)]">
+                        {note.reference}
+                      </span>
+                      <span className="mt-0.5 block text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
+                        {note.text}
+                      </span>
+                    </button>
+                  );
+                })
+              )}
+            </div>
+          </>
+        )}
+
+        {tab === 'historico' && (
+          <div className="space-y-2">
+            {props.readingHistory.length === 0 ? (
+              <p className="text-sm text-[var(--dalet-ink-muted)]">
+                Nenhuma leitura registrada ainda.
+              </p>
+            ) : (
+              <>
+                {props.readingHistory.map((entry, index) => (
+                  <button
+                    key={`${entry.bookId}:${entry.chapter}:${entry.verse ?? 0}:${index}`}
+                    type="button"
+                    onClick={() => props.onJumpToHistory(entry)}
+                    className={itemClass}
+                  >
+                    <span className="font-semibold text-[var(--dalet-olive-950)]">
+                      {entry.reference}
+                    </span>
+                  </button>
+                ))}
+                <DaletButton
+                  variant="secondary"
+                  size="sm"
+                  onClick={props.onClearHistory}
+                >
+                  Limpar histórico
+                </DaletButton>
+              </>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
 }
 
 export function ReaderSheets({
@@ -202,6 +429,7 @@ export function ReaderSheets({
   verseScopeOpen,
   verses,
   wordStudy,
+  modoSimples = false,
 }: ReaderSheetsProps) {
   // Ficha da palavra: no celular sobe de baixo para cima (sheet);
   // na web/computador (lg, 1024px+) abre como página larga por cima
@@ -258,11 +486,60 @@ setStudyPanelOpen(false);
   // da palavra (pedido de Genildo, 13 dez 2026).
   const studyTitle = selectedVerse
     ? `${currentBook.name} ${currentChapter}:${selectedVerse.number}`
-    : 'Estudo, Salvos e Histórico';
-  const studySubtitle = selectedVerse
-    ? `ESTUDO DO VERSÍCULO · ${currentEdition.shortLabel}`
-    : currentEdition.shortLabel;
-  const studyPanelContent = (
+    : modoSimples
+      ? 'Salvos e Histórico'
+      : 'Estudo, Salvos e Histórico';
+  const studySubtitle = modoSimples
+    ? `VERSÍCULO · ${currentEdition.shortLabel}`
+    : selectedVerse
+      ? `ESTUDO DO VERSÍCULO · ${currentEdition.shortLabel}`
+      : currentEdition.shortLabel;
+  const studyPanelContent = modoSimples ? (
+    <PainelSimplesVersiculo
+      tabRequest={panelTabRequest}
+      selectedVerse={selectedVerse}
+      reference={studyTitle}
+      noteText={selectedVerseKey ? notesByKey[selectedVerseKey]?.text ?? '' : ''}
+      isFavorite={selectedVerseKey ? !!favoritesByKey[selectedVerseKey] : false}
+      copiedFeedback={
+        selectedVerse ? copiedKey === `verse-${selectedVerse.number}` : false
+      }
+      favoriteList={favoriteList}
+      annotationsList={annotationsList}
+      readingHistory={readingHistory}
+      onSaveNote={handleSaveNote}
+      onToggleFavorite={() => handleToggleFavorite()}
+      onCopyVerse={() => handleCopyVerse(selectedVerse?.number)}
+      onShareVerse={() => handleShare(selectedVerse?.number)}
+      onJumpToReference={(bookId, chapterNum, verseNum) => {
+        const targetBook = BIBLICAL_BOOKS.find((b) => b.id === bookId);
+        if (targetBook) {
+          handleSelectLocation(targetBook, chapterNum, verseNum);
+          setStudyPanelOpen(false);
+        }
+      }}
+      onJumpToHistory={(entry) => {
+        const targetBook = BIBLICAL_BOOKS.find((b) => b.id === entry.bookId);
+        if (targetBook) {
+          handleSelectLocation(
+            targetBook,
+            entry.chapter,
+            entry.verse ?? undefined,
+            entry.translationId,
+          );
+          setStudyPanelOpen(false);
+        }
+      }}
+      onClearHistory={handleClearHistory}
+    />
+  ) : (
+    <Suspense
+      fallback={
+        <p role="status" className="p-5 text-sm text-[var(--dalet-ink-muted)]">
+          Carregando estudo do versículo…
+        </p>
+      }
+    >
         <VerseStudyPanel
           book={currentBook}
           chapter={currentChapter}
@@ -336,6 +613,7 @@ setStudyPanelOpen(false);
           }}
           tabRequest={panelTabRequest}
         />
+    </Suspense>
   );
 
   return (
@@ -347,7 +625,7 @@ setStudyPanelOpen(false);
         size="md"
         subtitle={studySubtitle}
         title={studyTitle}
-        ariaLabel="Estudo do versículo"
+        ariaLabel={modoSimples ? 'Versículo, salvos e histórico' : 'Estudo do versículo'}
         contentClassName="p-0"
         bodyScroll={false}
         headerExtra={
@@ -416,7 +694,7 @@ setStudyPanelOpen(false);
           arrastável/gaveta/tela cheia na web, folha de baixo para
           cima no celular — nunca página inteira. */}
       <DaletBottomSheet
-        isOpen={wordStudy !== null}
+        isOpen={!modoSimples && wordStudy !== null}
         onClose={() => setWordStudy(null)}
         size="xl"
         layer="top"
@@ -435,7 +713,14 @@ setStudyPanelOpen(false);
         ariaLabel="Estudo da palavra clicada"
         contentClassName="p-4 sm:p-5"
       >
-        {wordStudy && (
+        {!modoSimples && wordStudy && (
+          <Suspense
+            fallback={
+              <p role="status" className="text-sm text-[var(--dalet-ink-muted)]">
+                Carregando ficha da palavra…
+              </p>
+            }
+          >
           <WordStudySheet
             context={wordStudy}
             initialStrongCode={wordStudy.initialStrongCode ?? null}
@@ -452,12 +737,13 @@ setStudyPanelOpen(false);
               handleOpenStudyTool(moduleId, term);
             }}
           />
+          </Suspense>
         )}
       </DaletBottomSheet>
 
       {/* Bottom Sheet "Até onde o texto vai" — texto, tradução, limites e provas no original */}
       <DaletBottomSheet
-        isOpen={verseScopeOpen && selectedVerse !== null}
+        isOpen={!modoSimples && verseScopeOpen && selectedVerse !== null}
         onClose={() => setVerseScopeOpen(false)}
         size="md"
         layer="top"
