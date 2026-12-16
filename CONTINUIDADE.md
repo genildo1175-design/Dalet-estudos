@@ -1211,3 +1211,28 @@ Original nem vitrine; voltar ao Estudo devolve busca completa
 com chips e "ver todos" especializado. `package-lock.json`
 fora; piloto da Biblioteca intocado; `ci.yml` local
 desatualizado não tocado; sem GitHub/deploy/SQL.
+
+## Menu — duplicidade “Livros e capítulos” (16 dez 2026 — publicação aprovada)
+
+Relato de Genildo às 00:59 -03: na barra de menu, “Livros e
+capítulos” aparecia duas vezes, no menu Bíblia e na Biblioteca.
+Conferido no código: eram duas entradas em
+`core/navigationMenuData.ts` com o mesmo destino exato
+(`biblioteca-biblica`, destino tipado `livros`) — `nav-livros-capitulos`
+em Bíblia e `nav-biblioteca-livros` em Biblioteca — visíveis nos
+dois modos, simples e estudo, porque a Biblioteca aparece nos dois.
+Correção preparada localmente, sem publicar: fica uma vez só, em
+**Bíblia**, ao lado do Leitor bíblico, lugar mais natural para
+usuário comum e estudo; saiu a entrada repetida da categoria
+Biblioteca, que mantém Biblioteca (leitura) e Comentários. A aba
+“Livros da Bíblia” dentro da Biblioteca continua existindo e os
+66 livros seguem acessíveis pelo menu Bíblia, pela aba e pelo
+seletor do Leitor; nenhum destino salvo muda. Prova nova em
+`scripts/check-modo-app.ts` (modo 48 → 51 verificações):
+“Livros e capítulos” uma vez só em Bíblia, nenhum item do menu
+repete rótulo e destino, presente nos menus simples e estudo.
+`npm run check` verde inteiro; pacote inicial 362.57 kB no build
+local. Sem prova visual/celular — teste após publicar: menu nos
+dois modos com “Livros e capítulos” só em Bíblia, abrindo os
+66 livros. `package-lock.json` fora; piloto intocado; `ci.yml`
+local não tocado; sem GitHub/deploy/SQL.
