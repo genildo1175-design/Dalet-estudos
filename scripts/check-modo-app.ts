@@ -46,6 +46,7 @@ import {
   abrirStrong,
   abrirVersiculo,
 } from '../src/dalet/core/destinos';
+import { readFileSync } from 'node:fs';
 import { DALET_MODULES } from '../src/dalet/core/modulesRegistry';
 import { DALET_NAVIGATION_CATEGORIES } from '../src/dalet/core/navigationMenuData';
 
@@ -510,6 +511,35 @@ check(
     ['para-voce', 'esbocos', 'original', 'estudos'].every((aba) =>
       abaDescobrirVisivelNoModo(aba, 'estudo'),
     ),
+);
+
+// Biblioteca sem duplicidade acima do banner (16 dez 2026): as
+// prateleiras já são as lombadas clicáveis do banner hero; acima
+// dele ficam só busca e os filtros que não estão nos livros
+// (tempo, favoritos, começados), sem chip de coleção repetido.
+const lerViewFonte = readFileSync(
+  new URL('../src/dalet/biblioteca/BibliotecaLerView.tsx', import.meta.url),
+  'utf8',
+);
+const heroFonte = readFileSync(
+  new URL('../src/dalet/biblioteca/BibliotecaHero.tsx', import.meta.url),
+  'utf8',
+);
+check(
+  'Biblioteca: sem chip de coleção repetido acima do banner',
+  !lerViewFonte.includes('filtroColecao') &&
+    !lerViewFonte.includes('setFiltroColecao'),
+);
+check(
+  'Biblioteca: acima do banner ficam tempo, favoritos e começados',
+  ['Até 3 min', '4–8 min', '9 min ou mais', 'Só favoritos', 'Começados'].every(
+    (rotulo) => lerViewFonte.includes(rotulo),
+  ),
+);
+check(
+  'Biblioteca: lombadas do banner seguem abrindo cada prateleira',
+  heroFonte.includes('BIBLIOTECA_COLECOES.map') &&
+    heroFonte.includes('onAbrirColecao(colecao.id)'),
 );
 
 console.log(`\nmodo-app: ${passed} verificações aprovadas`);

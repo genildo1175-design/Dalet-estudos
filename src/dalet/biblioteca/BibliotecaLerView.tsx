@@ -33,16 +33,12 @@ export function BibliotecaLerView({
   onContinuarItem,
 }: BibliotecaLerViewProps) {
   const [busca, setBusca] = useState('');
-  const [filtroColecao, setFiltroColecao] = useState<'todas' | BibliotecaColecaoId>(
-    'todas',
-  );
   const [filtroTempo, setFiltroTempo] = useState<FiltroTempo>('todos');
   const [soFavoritos, setSoFavoritos] = useState(false);
   const [soComecados, setSoComecados] = useState(false);
 
   const buscando =
     busca.trim().length > 0 ||
-    filtroColecao !== 'todas' ||
     filtroTempo !== 'todos' ||
     soFavoritos ||
     soComecados;
@@ -51,7 +47,6 @@ export function BibliotecaLerView({
     if (!buscando) return [];
     const termo = normalizarBusca(busca.trim());
     return itens.filter((item) => {
-      if (filtroColecao !== 'todas' && item.colecaoId !== filtroColecao) return false;
       if (filtroTempo === 'curtas' && item.minutos > 3) return false;
       if (filtroTempo === 'medias' && (item.minutos < 4 || item.minutos > 8)) return false;
       if (filtroTempo === 'longas' && item.minutos < 9) return false;
@@ -60,7 +55,7 @@ export function BibliotecaLerView({
       if (termo && !item.busca.includes(termo)) return false;
       return true;
     });
-  }, [buscando, busca, filtroColecao, filtroTempo, soFavoritos, soComecados, itens, progresso]);
+  }, [buscando, busca, filtroTempo, soFavoritos, soComecados, itens, progresso]);
 
   const continuar = useMemo(
     () =>
@@ -85,7 +80,6 @@ export function BibliotecaLerView({
 
   const limparFiltros = () => {
     setBusca('');
-    setFiltroColecao('todas');
     setFiltroTempo('todos');
     setSoFavoritos(false);
     setSoComecados(false);
@@ -107,21 +101,10 @@ export function BibliotecaLerView({
           placeholder="Buscar na Biblioteca: título, autor, personagem, povo, livro..."
           aria-label="Buscar na Biblioteca"
         />
+        {/* Acima do banner ficam só os filtros que não estão nas
+            lombadas: tempo, favoritos e começados. As prateleiras
+            abrem tocando no livro do banner, sem chip repetido. */}
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar leituras">
-          <button type="button" className={chip(filtroColecao === 'todas')} aria-pressed={filtroColecao === 'todas'} onClick={() => setFiltroColecao('todas')}>
-            Todas
-          </button>
-          {BIBLIOTECA_COLECOES.map((colecao) => (
-            <button
-              key={colecao.id}
-              type="button"
-              className={chip(filtroColecao === colecao.id)}
-              aria-pressed={filtroColecao === colecao.id}
-              onClick={() => setFiltroColecao(colecao.id)}
-            >
-              {colecao.titulo}
-            </button>
-          ))}
           <button type="button" className={chip(filtroTempo === 'curtas')} aria-pressed={filtroTempo === 'curtas'} onClick={() => setFiltroTempo(filtroTempo === 'curtas' ? 'todos' : 'curtas')}>
             Até 3 min
           </button>
