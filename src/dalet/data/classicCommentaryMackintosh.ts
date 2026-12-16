@@ -11,12 +11,13 @@
  * na prateleira (texto completo substituindo o resumo), a seção do
  * comentarista acompanha automaticamente, porque lê o mesmo arquivo.
  *
- * Cobertura honesta: só onde já há texto — Gênesis 1–35, todo
- * ele o texto integral traduzido por IA, não revisado (fase 2 do
- * texto completo, 15 dez 2026, completou 4–11; lotes de 16 dez
- * 2026 acrescentaram XII–XV, XVI–XX, XXI–XXIII, XXIV–XXVI e o
- * bloco XXVII–XXXV nas divisões internas do autor).
- * Fora de Gênesis 1–35,
+ * Cobertura honesta: só onde já há texto — Gênesis inteiro
+ * (1–50), todo ele o texto integral traduzido por IA, não
+ * revisado (fase 2 do texto completo, 15 dez 2026, completou
+ * 4–11; lotes de 16 dez 2026 acrescentaram XII–XV, XVI–XX,
+ * XXI–XXIII, XXIV–XXVI, o bloco XXVII–XXXV nas divisões
+ * internas do autor e o fecho 36–50 em 36–38, 39–45 e 46–50).
+ * Fora de Gênesis,
  * Mackintosh simplesmente não aparece no acordeão, como os outros
  * autores parciais. Original em domínio público: "Notes on the
  * Book of Genesis", primeira edição americana (Filadélfia, 1863),
@@ -70,6 +71,9 @@ import genesis28 from '../biblioteca/mackintosh/mackintosh-genesis-28.ts';
 import genesis2931 from '../biblioteca/mackintosh/mackintosh-genesis-29-31.ts';
 import genesis3234 from '../biblioteca/mackintosh/mackintosh-genesis-32-34.ts';
 import genesis35 from '../biblioteca/mackintosh/mackintosh-genesis-35.ts';
+import genesis3638 from '../biblioteca/mackintosh/mackintosh-genesis-36-38.ts';
+import genesis3945 from '../biblioteca/mackintosh/mackintosh-genesis-39-45.ts';
+import genesis4650 from '../biblioteca/mackintosh/mackintosh-genesis-46-50.ts';
 
 /** Faixa editorial de uma parte: [capítulo, versículo inicial, versículo final]. */
 type Faixa = readonly [chapter: number, verseStart: number, verseEnd: number];
@@ -353,6 +357,46 @@ const LEITURAS: LeituraMapeada[] = [
     faixas: [
       [35, 1, 1], [35, 1, 3], [35, 7, 7], [35, 1, 7],
       [35, 9, 18],
+    ],
+  },
+  {
+    // Gênesis 36–38 — três divisões do autor numa leitura só
+    // (9 partes): XXXVI (1 parágrafo), abertura de XXXVII–L
+    // tratando de Gênesis 37 e XXXVIII (1 parágrafo). Cada parte
+    // ancorada só no capítulo que realmente trata; a citação de
+    // Gênesis 49:22-26 fica na parte de Gênesis 37, sem repetir
+    // introdução nos capítulos seguintes.
+    texto: genesis3638,
+    faixas: [
+      [36, 1, 43], [37, 1, 36], [37, 3, 11], [37, 5, 24],
+      [37, 18, 24], [37, 18, 20], [37, 24, 36], [37, 18, 20],
+      [38, 1, 30],
+    ],
+  },
+  {
+    // Gênesis 39–45 — "CHAPTERS XXXIX.-XLV." (12 partes, a
+    // última é a nota do autor [20], ancorada em Gênesis 41,
+    // onde estava o marcador). Ele trata os sete capítulos
+    // juntos e concentra em 41, 42, 44 e 45; 39 e 40 só de
+    // passagem (partes 1–2 ancoradas neles) e Gênesis 43 sem
+    // comentário próprio — nenhuma seção fingida para o 43.
+    texto: genesis3945,
+    faixas: [
+      [40, 20, 23], [39, 1, 23], [41, 39, 44], [41, 39, 45],
+      [41, 45, 45], [41, 45, 45], [41, 45, 52], [42, 21, 22],
+      [44, 16, 16], [45, 1, 8], [45, 4, 8], [41, 45, 45],
+    ],
+  },
+  {
+    // Gênesis 46–50 — fecho sem título próprio (6 partes, as
+    // quatro últimas são a nota longa do autor [21] sobre
+    // Gênesis 48). O corpo resume os capítulos restantes sem
+    // detalhe: parte 1 ancorada em 46, parte 2 (fecho) em 50;
+    // Gênesis 47 e 49 sem comentário próprio, sem seção fingida.
+    texto: genesis4650,
+    faixas: [
+      [46, 1, 34], [50, 1, 26], [48, 8, 20], [48, 13, 20],
+      [48, 11, 11], [48, 1, 3],
     ],
   },
 ];

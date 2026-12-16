@@ -104,12 +104,17 @@
  * Mackintosh 182 seções em Gênesis 1–26). Total: 537 seções,
  * 9 autores.
  *
- * Mackintosh, lote Gênesis 27–35 (16 dez 2026, LOCAL, aguardando
- * aprovação de publicação): bloco XXVII–XXXV integral na
- * prateleira nas divisões internas do autor (27, 28, 29–31,
- * 32–34 e 35), seções pela fonte única (10+6+8+11+5 = 40 novas;
- * Mackintosh 222 seções em Gênesis 1–35). Total: 577 seções,
- * 9 autores.
+ * Mackintosh, lote Gênesis 27–35 (16 dez 2026): bloco
+ * XXVII–XXXV integral na prateleira nas divisões internas do
+ * autor (27, 28, 29–31, 32–34 e 35), seções pela fonte única
+ * (10+6+8+11+5 = 40 novas; Mackintosh 222 seções em
+ * Gênesis 1–35). Total: 577 seções, 9 autores.
+ *
+ * Mackintosh, lote Gênesis 36–50 (16 dez 2026, LOCAL, aguardando
+ * aprovação de publicação): fecho do livro integral na
+ * prateleira (36–38, 39–45 e 46–50), seções pela fonte única
+ * (9+12+6 = 27 novas; Mackintosh 249 seções em Gênesis 1–50,
+ * livro inteiro). Total: 604 seções, 9 autores.
  */
 
 // ATENÇÃO (13 dez 2026): a extensão .ts nestes imports é obrigatória.
@@ -519,10 +524,10 @@ export const CLASSIC_COMMENTARY_AUTHORS: ClassicCommentaryAuthor[] = [
     years: '1820–1896',
     work: 'Notas sobre o Pentateuco',
     coverage:
-      'Pentateuco inteiro, capítulo a capítulo (no Dalet por ora: Gênesis 1–35, completando lote a lote)',
+      'Pentateuco inteiro, capítulo a capítulo (no Dalet por ora: Gênesis inteiro, 1–50; Êxodo a Deuteronômio lote a lote)',
     credit:
       'C. H. Mackintosh (1820–1896) · Notas sobre o Livro de Gênesis (1863) · original em inglês em domínio público (Project Gutenberg nº 37915)',
-    seal: 'Gênesis 1–35 em tradução completa por IA · não revisado · perspectiva dos Irmãos (dispensacionalista)',
+    seal: 'Gênesis 1–50 em tradução completa por IA · não revisado · perspectiva dos Irmãos (dispensacionalista)',
   },
 ];
 
