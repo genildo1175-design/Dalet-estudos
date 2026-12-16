@@ -7,16 +7,16 @@
  * "Notes on the Book of Genesis", primeira edição americana
  * (Filadélfia, 1863), texto via Project Gutenberg nº 37915.
  * Decisão de Genildo (15 dez 2026): texto COMPLETO, lote a lote,
- * substituindo os resumos. Gênesis 1–23 já são o texto integral
+ * substituindo os resumos. Gênesis 1–26 já são o texto integral
  * traduzido por IA, não revisado (textoCompleto: true em todas
  * as leituras atuais). Nenhuma tradução portuguesa moderna
- * consultada. Plano: completar Gênesis 24–50 e depois o
+ * consultada. Plano: completar Gênesis 27–50 e depois o
  * restante do Pentateuco, lote a lote.
  *
- * Cobertura atual: Gênesis 1–23, nas divisões do próprio
- * Mackintosh (capítulos 4–5 e 6–9 agrupados por ele; XII–XXIII
+ * Cobertura atual: Gênesis 1–26, nas divisões do próprio
+ * Mackintosh (capítulos 4–5 e 6–9 agrupados por ele; XII–XXVI
  * um capítulo por leitura, lotes de 16 dez 2026). O restante
- * do livro (Gênesis 24–50) fica para lotes seguintes — nada aqui
+ * do livro (Gênesis 27–50) fica para lotes seguintes — nada aqui
  * finge o livro inteiro.
  *
  * Perspectiva: Mackintosh escreve a partir da leitura dos Irmãos
@@ -302,6 +302,45 @@ export const NOTAS_MACKINTOSH: NotaMackintoshMeta[] = [
     supportRefs: ['Gênesis 23:3', 'Gênesis 23:16', 'Hebreus 11:13', '1 Tessalonicenses 4:13-14'],
     fonteUrl: FONTE_URL,
   },
+  {
+    id: 'mackintosh-genesis-24',
+    tituloPt: 'Gênesis 24 — Rebeca, a noiva: “Eu irei”',
+    divisaoOriginal: 'Chapter XXIV',
+    referencia: 'Gênesis 24',
+    tema: 'O juramento, o testemunho do servo e o resultado, como ilustração do chamamento da Igreja pelo Espírito Santo',
+    resumoPt:
+      'Texto completo do capítulo 24. Mackintosh liga o filho oferecido (cap. 22), Sara posta de lado (cap. 23) e a noiva procurada para Isaque ao chamamento da Igreja, lendo o juramento, o testemunho do servo e o “Eu irei” de Rebeca como ilustração da obra do Espírito Santo. No caminho, defende Israel posto de lado, a Igreja como mistério revelado só a Paulo e os santos do Antigo Testamento fora do corpo da Igreja.',
+    palavras: 4241,
+    textoCompleto: true,
+    supportRefs: ['Gênesis 24:3', 'Gênesis 24:58', 'Efésios 3:1-6', 'João 16:13-15'],
+    fonteUrl: FONTE_URL,
+  },
+  {
+    id: 'mackintosh-genesis-25',
+    tituloPt: 'Gênesis 25 — Esaú desprezou o direito de primogenitura',
+    divisaoOriginal: 'Chapter XXV',
+    referencia: 'Gênesis 25',
+    tema: 'O segundo casamento de Abraão e a descendência segundo a carne; Esaú, o coração natural e o juízo da fé que espera o dia de Deus',
+    resumoPt:
+      'Texto completo do capítulo 25, curto no original. Mackintosh lê o segundo casamento de Abraão, depois do casamento de Isaque, à luz da noiva eleita de Cristo e da descendência de Abraão segundo a carne. No fim do capítulo, condena a conduta de Esaú, que desprezou o direito de primogenitura por valorizar o presente visível acima do futuro de Deus, contrapondo-lhe o juízo da fé, que espera e apressa a vinda do dia de Deus.',
+    palavras: 1042,
+    textoCompleto: true,
+    supportRefs: ['Gênesis 25:1', 'Gênesis 25:32', 'Gênesis 25:34', 'Hebreus 12:16'],
+    fonteUrl: FONTE_URL,
+  },
+  {
+    id: 'mackintosh-genesis-26',
+    tituloPt: 'Gênesis 26 — Gerar e Berseba: bênção sem presença, presença na separação',
+    divisaoOriginal: 'Chapter XXVI',
+    referencia: 'Gênesis 26',
+    tema: 'Isaque em Gerar e em Berseba; bênção sem presença, separação decidida e testemunho diante de Abimeleque',
+    resumoPt:
+      'Texto completo do capítulo 26. Mackintosh lê Gênesis 26 como contraste entre Gerar e Berseba: em Gerar há colheita cem vezes maior e bênção, mas rixa, contenda e nenhum testemunho; em Berseba há a presença do Senhor, altar, tenda e poço incontestado. Daí o princípio que ele martela: primeiro estar certo com Deus, em separação decidida e graça, e só então agir sobre os homens — “cessai de fazer mal” antes de “aprendei a fazer bem”.',
+    palavras: 1918,
+    textoCompleto: true,
+    supportRefs: ['Gênesis 26:1', 'Gênesis 26:12', 'Gênesis 26:23-25', 'Isaías 1:16-17'],
+    fonteUrl: FONTE_URL,
+  },
 ];
 
 const CARREGADORES: Record<
@@ -327,6 +366,9 @@ const CARREGADORES: Record<
   'mackintosh-genesis-21': () => import('./mackintosh/mackintosh-genesis-21'),
   'mackintosh-genesis-22': () => import('./mackintosh/mackintosh-genesis-22'),
   'mackintosh-genesis-23': () => import('./mackintosh/mackintosh-genesis-23'),
+  'mackintosh-genesis-24': () => import('./mackintosh/mackintosh-genesis-24'),
+  'mackintosh-genesis-25': () => import('./mackintosh/mackintosh-genesis-25'),
+  'mackintosh-genesis-26': () => import('./mackintosh/mackintosh-genesis-26'),
 };
 
 export async function carregarTextoMackintosh(
