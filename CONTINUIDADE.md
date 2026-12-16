@@ -1416,3 +1416,55 @@ visual/celular — teste após publicar: abrir as cinco leituras
 novas e conferir Mackintosh nos comentários de Gênesis 16–20.
 `package-lock.json` fora; piloto intocado; `ci.yml` local não
 tocado; sem SQL.
+
+## Mackintosh Gênesis 21–23 texto completo — publicação aprovada por Genildo (16 dez 2026)
+
+Pedido de Genildo às 02:44 -03: preparar localmente, sem
+publicar, o lote seguinte de Mackintosh em texto completo,
+não resumo. Após o resumo do lote local, Genildo aprovou a
+publicação às 02:49 -03. Lote nas divisões do original: Capítulos
+XXI–XXIII, um capítulo por leitura — Gênesis 21 com 2.425
+palavras na leitura traduzida (10 partes, 11 parágrafos;
+2.252 palavras contadas no original), Gênesis 22 com 4.131
+palavras na leitura traduzida (14 partes, 17 parágrafos;
+cerca de 3.600 palavras no original, contagem aproximada) e
+Gênesis 23 com 1.537 palavras na leitura traduzida (6
+partes, 7 parágrafos; 1.330 palavras contadas no original);
+total do lote 8.093 palavras traduzidas, 35 parágrafos,
+fronteiras conferidas capítulo a capítulo contra o original
+(Gutenberg nº 37915, edição 1863, domínio público), sem
+pular capítulo. Nenhum dos três capítulos tem nota de
+rodapé do autor; marcas de página omitidas e declaradas.
+Tradução por IA não revisada, selo e perspectiva dos Irmãos
+declarados; polêmicas datadas mantidas (duas naturezas e
+romanismo/puseísmo no XXI; Ló, profissão vazia e harmonia
+Paulo–Tiago no XXII; dever, filhos de Hete incircuncisos e
+cananeus a serem desapossados no XXIII). Onde Mackintosh
+não comenta trechos, isso está declarado sem acrescentar o
+que ele não escreveu: no XXI, nome/circuncisão de Isaque,
+Agar e Ismael no deserto e Abimeleque/Berseba (21:22–34);
+no XXII, diálogo sobre o cordeiro (22:7–8), carneiro
+(22:13) e genealogia de Naor (22:20–24); no XXIII, idade
+e lugar da morte de Sara, diálogo detalhado com Efrom e
+confirmação da compra/sepultamento (23:17–20). Dúvidas
+registradas sem inventar: o grego do Gutenberg no XXI vem
+“εξ εργων μομου” e foi mantido como na fonte (esperado
+“νόμου”, conferir na revisão); “any own righteousness” e
+“the same thine” foram lidos pelo sentido evidente como
+“my own” e “thing”. Fonte única: arquivos novos em
+`biblioteca/mackintosh/` servem prateleira e comentarista
+clássico (30 seções novas com faixas editoriais; Mackintosh
+165 seções em Gênesis 1–23, base clássica 520 seções, 9
+autores); rótulos/selo/filtro atualizados para Gênesis
+1–23. Baseline da cerca ganhou as 3 arestas da fonte única
+(87 → 90), mesmo padrão dos lotes anteriores. Prova:
+`check-biblioteca` ampliado (19 leituras, 85 verificações)
+e `npm run check` local. Falta do Pentateuco: Gênesis
+24–50 (XXIV–XXVI capítulo a capítulo, XXVII–XXXV
+agrupado, XXXVI, XXXVII–L com XXXVIII e XXXIX–XLV no
+sumário do original) e depois Êxodo a Deuteronômio, lote a
+lote com aprovação própria. Sem prova visual/celular —
+teste após publicar: abrir as três
+leituras novas e conferir Mackintosh nos comentários de
+Gênesis 21–23. `package-lock.json` fora; piloto intocado;
+sem SQL.
