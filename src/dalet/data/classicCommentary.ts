@@ -69,7 +69,7 @@
  *
  * Mackintosh (15 dez 2026): C. H. Mackintosh entrou como 9º autor,
  * a pedido de Genildo, ligado ao texto bíblico como os outros.
- * As 48 seções (Gênesis 1–11) são derivadas dos mesmos arquivos da
+ * As 48 seções (Gênesis 1–15) são derivadas dos mesmos arquivos da
  * prateleira "Notas de Mackintosh" da Biblioteca — fonte única,
  * sem duplicar texto (classicCommentaryMackintosh.ts). Gênesis 1–3
  * em texto completo traduzido por IA; 4–11 ainda em
@@ -81,6 +81,11 @@
  * resumos na prateleira; as seções acompanharam pela fonte única,
  * com faixas editoriais revistas). São 55 seções dele em
  * Gênesis 1–11. Total: 410 seções, 9 autores.
+ *
+ * Mackintosh, lote Gênesis 12–15 (16 dez 2026): Capítulos
+ * XII–XV integrais na prateleira, seções pela fonte única
+ * (9+7+6+12 = 34 novas; Mackintosh 89 seções em Gênesis 1–15).
+ * Total: 444 seções, 9 autores.
  */
 
 // ATENÇÃO (13 dez 2026): a extensão .ts nestes imports é obrigatória.
@@ -490,10 +495,10 @@ export const CLASSIC_COMMENTARY_AUTHORS: ClassicCommentaryAuthor[] = [
     years: '1820–1896',
     work: 'Notas sobre o Pentateuco',
     coverage:
-      'Pentateuco inteiro, capítulo a capítulo (no Dalet por ora: Gênesis 1–11, completando lote a lote)',
+      'Pentateuco inteiro, capítulo a capítulo (no Dalet por ora: Gênesis 1–15, completando lote a lote)',
     credit:
       'C. H. Mackintosh (1820–1896) · Notas sobre o Livro de Gênesis (1863) · original em inglês em domínio público (Project Gutenberg nº 37915)',
-    seal: 'Gênesis 1–11 em tradução completa por IA · não revisado · perspectiva dos Irmãos (dispensacionalista)',
+    seal: 'Gênesis 1–15 em tradução completa por IA · não revisado · perspectiva dos Irmãos (dispensacionalista)',
   },
 ];
 

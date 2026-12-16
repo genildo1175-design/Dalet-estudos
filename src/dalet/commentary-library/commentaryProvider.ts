@@ -105,7 +105,7 @@ export const CATALOG_AUTHORS: CommentaryAuthorProfile[] = [
     traditionOrSchool: 'Irmãos (dispensacionalista) · Exposição devocional e tipológica',
     primaryLanguages: 'Inglês',
     academicProfile:
-      'Autor das Notas sobre o Pentateuco, comentário capítulo a capítulo em forma de ensaio, lendo os tipos e figuras do Antigo Testamento à luz de Cristo e da Igreja. No Dalet Estudos, Gênesis 1–11 já está ligado ao texto bíblico no bloco de comentaristas e na prateleira da Biblioteca, completando lote a lote.',
+      'Autor das Notas sobre o Pentateuco, comentário capítulo a capítulo em forma de ensaio, lendo os tipos e figuras do Antigo Testamento à luz de Cristo e da Igreja. No Dalet Estudos, Gênesis 1–15 já está ligado ao texto bíblico no bloco de comentaristas e na prateleira da Biblioteca, completando lote a lote.',
     worksCountLabel: 'Domínio Público · Notas sobre o Pentateuco',
   },
 ];
@@ -191,7 +191,7 @@ export const CATALOG_ENTRIES: CommentaryCatalogEntry[] = [
       'JAMIESON, R.; FAUSSET, A. R.; BROWN, D. A Commentary, Critical and Explanatory, on the Old and New Testaments. Glasgow, 1871. Domínio Público, vol. 1, pp. 17–18.',
   },
   {
-    id: 'com-mackintosh-gn1-11',
+    id: 'com-mackintosh-gn1-15',
     authorId: 'auth-mackintosh',
     authorName: 'C. H. Mackintosh',
     workTitle: 'Notas sobre o Livro de Gênesis',
@@ -201,14 +201,14 @@ export const CATALOG_ENTRIES: CommentaryCatalogEntry[] = [
     language: 'Inglês (tradução nossa em Português)',
     rightsStatus: 'dominio_publico',
     rightsNotice:
-      'Obra em domínio público. No Dalet Estudos: Gênesis 1–11 em tradução completa por IA, não revisado, com a perspectiva dos Irmãos (dispensacionalista) declarada.',
+      'Obra em domínio público. No Dalet Estudos: Gênesis 1–15 em tradução completa por IA, não revisado, com a perspectiva dos Irmãos (dispensacionalista) declarada.',
     categories: ['livro', 'capitulo', 'teologico'],
     bookId: 'gen',
     bookName: 'Gênesis',
     chapter: 1,
     verse: 1,
-    passageScopeLabel: 'Gênesis 1–11',
-    pageReference: 'Capítulos I–XI das Notas sobre Gênesis',
+    passageScopeLabel: 'Gênesis 1–15',
+    pageReference: 'Capítulos I–XV das Notas sobre Gênesis',
     methodologicalFocus:
       'Ensaio capítulo a capítulo: leitura tipológica e devocional, da criação como figura de Cristo e da Igreja ao juízo de Babel.',
     allowedSummary:
