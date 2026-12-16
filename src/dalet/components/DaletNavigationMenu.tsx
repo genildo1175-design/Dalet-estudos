@@ -4,7 +4,10 @@ import {
   type DaletNavCategory,
   type DaletNavToolItem,
 } from '../navigation/navigationMenuData';
+import { categoriasMenuDoModo, useModoApp } from '../core/modoApp';
+import { DALET_MODULES } from '../core/modulesRegistry';
 import type { DaletModuleId } from '../types/navigation';
+import { ModoAppButton } from './ModoAppButton';
 import { DaletBrandMark } from '../ui/DaletBrandMark';
 import { DaletIcon } from '../ui/DaletIcons';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
@@ -31,6 +34,13 @@ interface DaletNavigationMenuProps {
  * Menu de navegação independente e recolhível do DALET ESTUDOS.
  * Organiza todas as ferramentas em 6 categorias acadêmicas com recolhimento
  * individual por seção, modo compacto em desktop e gaveta responsiva em tablet/celular.
+ *
+ * Duas caras desde o lote 2 do Modo Simples: as categorias leem a
+ * declaração `modos` de cada módulo (core/modoApp.ts) — no simples o
+ * menu fica curto (Bíblia, Descobrir/Assistente, Biblioteca, Minha
+ * Biblioteca) com o botão "Modo Estudo" bem visível; no estudo é o
+ * menu completo de sempre, com a volta ao simples. Atlas segue só
+ * no Estudo neste lote, decisão de Genildo pode mudar depois.
  */
 export function DaletNavigationMenu({
   activeModuleId,
@@ -44,6 +54,12 @@ export function DaletNavigationMenu({
   onCloseMobile,
   desktopHidden = false,
 }: DaletNavigationMenuProps) {
+  const { modo } = useModoApp();
+  const categorias = categoriasMenuDoModo(
+    DALET_NAVIGATION_CATEGORIES,
+    DALET_MODULES,
+    modo,
+  );
   const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({
     'cat-biblia': true,
     'cat-idiomas': true,
@@ -129,12 +145,21 @@ export function DaletNavigationMenu({
         </button>
       </div>
 
+      {/* Troca Simples × Modo Estudo, bem visível nas duas caras */}
+      <div>
+        <ModoAppButton
+          variante="menu"
+          compacto={isCompact}
+          onDepoisTrocar={onCloseMobile}
+        />
+      </div>
+
       <div className="h-px bg-[var(--dalet-border)]" aria-hidden="true" />
 
-      {/* 6 Categorias organizadas e recolhíveis */}
+      {/* Categorias do modo atual, organizadas e recolhíveis */}
       {isCompact ? (
         <div className="space-y-1.5">
-          {DALET_NAVIGATION_CATEGORIES.map((category) => {
+          {categorias.map((category) => {
             const hasActiveChild = category.items.some(
               (item) =>
                 item.id === activeNavItemId ||
@@ -161,7 +186,7 @@ export function DaletNavigationMenu({
         </div>
       ) : (
         <div className="space-y-3">
-          {DALET_NAVIGATION_CATEGORIES.map((category) => {
+          {categorias.map((category) => {
             const isExpanded = !!expandedCategories[category.id];
             const hasActiveChild = category.items.some(
               (item) =>
@@ -259,7 +284,9 @@ export function DaletNavigationMenu({
         </div>
       )}
 
-      {/* Rodapé discreto para utilitários da arquitetura visual */}
+      {/* Rodapé discreto para utilitários; "Todas as ferramentas" é
+          módulo só-estudo e some no simples junto do avançado. */}
+      {modo === 'estudo' && (
       <div className="pt-3 border-t border-[var(--dalet-border)] space-y-1">
         {!isCompact && (
           <p className="px-2.5 pb-1 text-[11px] font-medium tracking-[0.05em] text-[var(--dalet-ink-subtle)]">
@@ -293,6 +320,7 @@ export function DaletNavigationMenu({
           {!isCompact && <span className="truncate whitespace-nowrap">Todas as ferramentas</span>}
         </button>
       </div>
+      )}
     </nav>
   );
 
@@ -356,7 +384,11 @@ export function DaletNavigationMenu({
         isOpen={mobileOpen}
         onClose={onCloseMobile}
         title="Menu"
-        subtitle="Todas as ferramentas do Dalet Estudos"
+        subtitle={
+          modo === 'simples'
+            ? 'Leitura, biblioteca e anotações'
+            : 'Todas as ferramentas do Dalet Estudos'
+        }
         ariaLabel="Menu de navegação"
         size="md"
         defaultExpanded

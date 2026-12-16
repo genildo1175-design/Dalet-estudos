@@ -1,14 +1,14 @@
+import {
+  abasInferioresDoModo,
+  useModoApp,
+  type AbaInferiorId,
+} from '../core/modoApp';
 import { useDaletHomeTheme } from '../services/homeTheme';
 import type { DaletModuleId } from '../types/navigation';
 import { DaletIcon, type DaletIconName } from '../ui/DaletIcons';
 
-export type DaletBottomTabId =
-  | 'inicio'
-  | 'biblia'
-  | 'curso'
-  | 'esbocos'
-  | 'estudos'
-  | 'eu';
+/** Ids e modos das abas moram no contrato do core (core/modoApp.ts). */
+export type DaletBottomTabId = AbaInferiorId;
 
 interface DaletBottomNavProps {
   activeModuleId: DaletModuleId;
@@ -24,6 +24,7 @@ function resolveActiveTab(
   if (activeModuleId === 'inicio' && activeTabOverride === 'eu') return 'eu';
   if (activeModuleId === 'inicio') return 'inicio';
   if (activeModuleId === 'leitura-biblica') return 'biblia';
+  if (activeModuleId === 'biblioteca-biblica') return 'biblioteca';
   if (
     activeModuleId === 'laboratorio-idiomas' ||
     activeModuleId === 'hebraico-biblico' ||
@@ -51,21 +52,21 @@ function resolveActiveTab(
  * (Laboratório de Exegese, mesmo ícone do menu); Eu = pessoa
  * (minha atividade). Sem lupa: ela saiu do topo e confundiria.
  */
-const BOTTOM_TABS: Array<{
-  id: DaletBottomTabId;
-  label: string;
-  icon: DaletIconName;
-}> = [
-  { id: 'inicio', label: 'Início', icon: 'home' },
-  { id: 'biblia', label: 'Bíblia', icon: 'book' },
-  { id: 'curso', label: 'Curso', icon: 'lexicon' },
-  { id: 'esbocos', label: 'Esboços', icon: 'notebook' },
-  { id: 'estudos', label: 'Estudos', icon: 'compass' },
-  { id: 'eu', label: 'Eu', icon: 'user' },
-];
+const BOTTOM_TABS: Record<
+  DaletBottomTabId,
+  { label: string; labelSimples?: string; icon: DaletIconName }
+> = {
+  inicio: { label: 'Início', icon: 'home' },
+  biblia: { label: 'Bíblia', icon: 'book' },
+  biblioteca: { label: 'Biblioteca', icon: 'library' },
+  curso: { label: 'Curso', icon: 'lexicon' },
+  esbocos: { label: 'Esboços', labelSimples: 'Anotações', icon: 'notebook' },
+  estudos: { label: 'Estudos', icon: 'compass' },
+  eu: { label: 'Eu', icon: 'user' },
+};
 
 /**
- * Barra de navegação inferior do celular e tablet (< lg): seis ícones
+ * Barra de navegação inferior do celular e tablet (< lg): ícones
  * em áreas de toque iguais, sem nome visível (o nome fica no
  * aria-label/title). Aba ativa com círculo roxo preenchido, como a
  * casinha era, para o estado não depender só da cor do traço.
@@ -76,6 +77,8 @@ export function DaletBottomNav({
   onSelectHome,
   onSelectTab,
 }: DaletBottomNavProps) {
+  const { modo } = useModoApp();
+  const abas = abasInferioresDoModo(modo);
   const [homeTheme] = useDaletHomeTheme();
   const isDark = homeTheme === 'dark' || homeTheme === 'black';
   const isLinen = homeTheme === 'linen';
@@ -92,8 +95,14 @@ export function DaletBottomNav({
             : 'bg-white border-[#DFD9C9] shadow-[0_-4px_18px_rgba(20,26,22,0.06)]'
       }`}
     >
-      <div className="mx-auto grid h-14 max-w-2xl grid-cols-6 items-stretch px-1">
-        {BOTTOM_TABS.map((tab) => {
+      <div
+        className="mx-auto grid h-14 max-w-2xl items-stretch px-1"
+        style={{ gridTemplateColumns: `repeat(${abas.length}, minmax(0, 1fr))` }}
+      >
+        {abas.map((id) => {
+          const tab = { id, ...BOTTOM_TABS[id] };
+          const rotulo =
+            modo === 'simples' && tab.labelSimples ? tab.labelSimples : tab.label;
           const isActive = activeTab === tab.id;
           return (
             <button
@@ -102,8 +111,8 @@ export function DaletBottomNav({
               onClick={() =>
                 tab.id === 'inicio' ? onSelectHome() : onSelectTab(tab.id)
               }
-              aria-label={tab.label}
-              title={tab.label}
+              aria-label={rotulo}
+              title={rotulo}
               aria-current={isActive ? 'page' : undefined}
               className="flex min-h-[48px] min-w-0 items-center justify-center transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C69B3A]"
             >

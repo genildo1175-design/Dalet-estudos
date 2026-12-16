@@ -1,14 +1,16 @@
 import { useCallback, useSyncExternalStore } from 'react';
 
 /**
- * Contrato de modo do aplicativo (lote 1 do Modo Simples, 16 dez
+ * Contrato de modo do aplicativo (lotes 1–2 do Modo Simples, 16 dez
  * 2026, desenho em dalet-modo-simples/DESENHO.md): um app só, dois
  * modos. `simples` é a Bíblia limpa para o usuário comum (ler,
  * escutar, significado simples, anotar); `estudo` abre tudo que é
  * avançado. Cada módulo do registro declara em quais modos aparece
- * (`modos` em DaletModuleDefinition); menu, inicial, barra inferior
- * e busca vão ler essa declaração nos lotes seguintes — neste lote
- * nada some da tela ainda.
+ * (`modos` em DaletModuleDefinition); desde o lote 2, menu,
+ * inicial e barra inferior leem essa declaração e o botão de troca
+ * fica na inicial e no menu. Atlas segue só no Estudo neste lote —
+ * entrar no simples como consulta é decisão de Genildo, pode mudar
+ * depois só mudando a declaração no registro.
  *
  * Não confundir com o interruptor do Leitor: ele continua existindo
  * dentro do Estudo, ligando o Workspace na sessão. São dois níveis:
@@ -119,6 +121,86 @@ export function modulosDoModo<T extends { modos: readonly ModoApp[] }>(
   return definicoes.filter((definicao) => moduloVisivelNoModo(definicao, modo));
 }
 
+/**
+ * Destino para módulo só-estudo estando no simples não quebra nem
+ * baixa o módulo: a casca mostra o convite para ativar o Estudo e,
+ * ativando, a tela pedida abre no mesmo lugar. Busca/destinos por
+ * modo em detalhe ficam para o lote 4; aqui a decisão já é única.
+ */
+export function decisaoDestinoNoModo(
+  definicao: { modos: readonly ModoApp[] },
+  modo: ModoApp,
+): 'abrir' | 'convidar-estudo' {
+  return moduloVisivelNoModo(definicao, modo) ? 'abrir' : 'convidar-estudo';
+}
+
+/** Item de menu visto pelo contrato: só importa o módulo de destino. */
+export interface ItemMenuModo {
+  targetModuleId: string;
+}
+
+/**
+ * Categorias do menu nas duas caras: item cujo módulo não aparece
+ * no modo sai, categoria que esvazia some inteira. No estudo nada
+ * muda; no simples o menu fica curto sem o menu decidir sozinho —
+ * quem manda é a declaração `modos` de cada módulo no registro.
+ */
+export function categoriasMenuDoModo<
+  C extends { items: readonly ItemMenuModo[] },
+>(
+  categorias: readonly C[],
+  definicoes: readonly { id: string; modos: readonly ModoApp[] }[],
+  modo: ModoApp,
+): Array<Omit<C, 'items'> & { items: C['items'][number][] }> {
+  const porId = new Map(definicoes.map((definicao) => [definicao.id, definicao]));
+  return categorias
+    .map((categoria) => ({
+      ...categoria,
+      items: categoria.items.filter((item) => {
+        const definicao = porId.get(item.targetModuleId);
+        // Item para módulo fora do registro não aparece em modo nenhum:
+        // melhor sumir do menu do que abrir tela quebrada.
+        return definicao ? moduloVisivelNoModo(definicao, modo) : false;
+      }),
+    }))
+    .filter((categoria) => categoria.items.length > 0);
+}
+
+/**
+ * Abas da barra inferior do celular por modo. Estudo mantém as 6
+ * atuais; simples fica com Início, Bíblia, Biblioteca, Anotações
+ * (aba `esbocos`, o Caderno) e Eu — sem Curso nem Estudos
+ * avançados. Rótulo e ícone de cada aba moram na barra; aqui fica
+ * só o contrato de quais abas existem em cada modo.
+ */
+export type AbaInferiorId =
+  | 'inicio'
+  | 'biblia'
+  | 'biblioteca'
+  | 'curso'
+  | 'esbocos'
+  | 'estudos'
+  | 'eu';
+
+export const ABAS_INFERIORES: readonly {
+  id: AbaInferiorId;
+  modos: readonly ModoApp[];
+}[] = [
+  { id: 'inicio', modos: ['simples', 'estudo'] },
+  { id: 'biblia', modos: ['simples', 'estudo'] },
+  { id: 'biblioteca', modos: ['simples'] },
+  { id: 'curso', modos: ['estudo'] },
+  { id: 'esbocos', modos: ['simples', 'estudo'] },
+  { id: 'estudos', modos: ['estudo'] },
+  { id: 'eu', modos: ['simples', 'estudo'] },
+];
+
+export function abasInferioresDoModo(modo: ModoApp): AbaInferiorId[] {
+  return ABAS_INFERIORES.filter((aba) => aba.modos.includes(modo)).map(
+    (aba) => aba.id,
+  );
+}
+
 let currentModo: ModoApp = lerModoApp();
 const listeners = new Set<() => void>();
 
@@ -168,8 +250,9 @@ function getServerSnapshot(): ModoApp {
 
 /**
  * Hook global do modo do app: modo atual e troca que vale na hora
- * para o aplicativo inteiro e fica salva neste aparelho. Neste lote
- * nenhuma tela lê o hook ainda; o botão entra no lote 2.
+ * para o aplicativo inteiro e fica salva neste aparelho. Lido pela
+ * inicial, pelo menu, pela barra inferior e pela casca desde o
+ * lote 2; trocar de modo não recarrega nem perde a posição.
  */
 export function useModoApp(): {
   modo: ModoApp;

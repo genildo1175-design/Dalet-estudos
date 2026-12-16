@@ -1,4 +1,5 @@
-import type { DaletDestino } from '../core/destinos';
+import { abrirLeitura, type DaletDestino } from '../core/destinos';
+import { moduloVisivelNoModo, useModoApp } from '../core/modoApp';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
   DALET_HOME_INSTRUMENTS,
@@ -42,6 +43,9 @@ import {
  * área central com carregamento sob demanda e painel contextual direito.
  */
 export function DaletShell() {
+  // Modo do app (lote 2 do Modo Simples): preferência salva manda,
+  // quem já usava não é rebaixado (contrato em core/modoApp.ts).
+  const { modo, setModo } = useModoApp();
   const [activeModuleId, setActiveModuleId] = useState<DaletModuleId>('inicio');
   const [activeNavItemId, setActiveNavItemId] = useState<string | null>(null);
   // Seção interna do módulo ativo (ex.: aba da Biblioteca) e contador
@@ -317,6 +321,10 @@ export function DaletShell() {
       handleNavigateModule('leitura-biblica');
       return;
     }
+    if (tab === 'biblioteca') {
+      handleNavigateModule('biblioteca-biblica', abrirLeitura());
+      return;
+    }
     if (tab === 'curso') {
       handleNavigateModule('laboratorio-idiomas');
       return;
@@ -382,6 +390,9 @@ export function DaletShell() {
             onToggleFavoriteInstrument={handleToggleFavoriteInstrument}
             recentStudies={recentStudies}
             readingContinuity={INITIAL_READING_CONTINUITY}
+            modo={modo}
+            onAtivarModoEstudo={() => setModo('estudo')}
+            onVoltarInicio={handleBottomHome}
           />
 
           {contextPanelOpen && discoverParsed && selectedTool?.discoverReference ? (
@@ -413,7 +424,8 @@ export function DaletShell() {
             isOpen={
               contextPanelOpen &&
               !selectedTool?.discoverReference &&
-              activeModule.supportsContextPanel
+              activeModule.supportsContextPanel &&
+              moduloVisivelNoModo(activeModule, modo)
             }
             onClose={() => setContextPanelOpen(false)}
             activeModule={activeModule}
