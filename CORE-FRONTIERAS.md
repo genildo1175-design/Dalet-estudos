@@ -198,3 +198,13 @@ Texto livre de destino (`sectionId`) não existe mais na navegação;
 o formato antigo só é lido por `decodeDestinoLegado`/`lerDestinoSalvo`
 para compatibilidade com dado salvo, com recusa de forma inválida.
 Baseline inalterada: 78 arestas / 2 arquivos.
+
+## Sistema semântico isolado — camada 1 piloto (LOCAL, aguardando aprovação)
+
+`src/dalet/semantica/` é ferramenta nova na cerca: dono único das
+consultas semânticas (`semanticaService.ts`) sobre o dono do Strong e
+o portal de dados, painel preguiçoso (`SentidosPanel.tsx`, chunk
+próprio) e contrato no core (`core/semanticaContrato.ts`). A folha
+"Palavra na Bíblia" (busca) não importa a semântica: recebe o painel
+composto pelo módulo do Leitor, pelo contrato. Baseline inalterada:
+78 arestas / 1 arquivo.

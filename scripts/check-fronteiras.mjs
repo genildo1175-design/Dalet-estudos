@@ -20,7 +20,7 @@
  *   busca, calendar, characters, chronology, civilizations, commentary-library,
  *   concordance, cross-references, exegesis, genealogies, greek-lexicon,
  *   hebrew-lexicon, hermeneutics, interlinear, morphology, notes, symbolism,
- *   syntax, tabernacle, translation-comparator, workspace.
+ *   semantica, syntax, tabernacle, translation-comparator, workspace.
  *   Feature NÃO importa outra feature nem entrada; fala com o core.
  * - api/ (servidor): só importa de src/ a zona data (acervo compartilhado)
  *   e o catálogo dos 66 livros do core (core/biblicalBooks.ts, contrato
@@ -79,7 +79,7 @@ const FEATURE = new Set([
   'archaeology', 'assistant', 'atlas', 'biblioteca', 'busca', 'calendar', 'characters',
   'chronology', 'civilizations', 'commentary-library', 'concordance', 'cross-references',
   'exegesis', 'genealogies', 'greek-lexicon', 'hebrew-lexicon', 'hermeneutics', 'interlinear',
-  'morphology', 'notes', 'symbolism', 'syntax', 'tabernacle', 'translation-comparator', 'workspace',
+  'morphology', 'notes', 'symbolism', 'semantica', 'syntax', 'tabernacle', 'translation-comparator', 'workspace',
 ]);
 
 function zoneOf(path) {

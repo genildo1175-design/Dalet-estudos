@@ -27,6 +27,7 @@ import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { DaletButton, DaletIcon, DaletSearchInput } from '../ui';
 import type { BiblicalBook, ReaderVerse } from '../data/biblicalBooks';
 import type { DiscoverWord } from '../services/discoverService';
+import type { SentidosPainelProps } from '../core/semanticaContrato';
 import {
   buscarOcorrenciasPalavra,
   buscarVerbetesPalavra,
@@ -64,9 +65,16 @@ export interface PalavraNaBibliaSheetProps {
   onAbrirFichaStrong: (code: string) => void;
   onOpenUniversalSearch: (consulta: string) => void;
   onOpenPesquisaAvancada: (consulta: string) => void;
+  /**
+   * Aba "Sentidos" (sistema semântico isolado, camada 1): painel
+   * preguiçoso composto pelo módulo do Leitor pelo contrato do core,
+   * para a busca não importar a ferramenta semântica. Sem ele, a aba
+   * não aparece.
+   */
+  renderSentidos?: (props: SentidosPainelProps) => ReactNode;
 }
 
-type Aba = 'toda' | 'capitulo';
+type Aba = 'toda' | 'sentidos' | 'capitulo';
 
 function escaparRegex(texto: string): string {
   return texto.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -117,6 +125,7 @@ export function PalavraNaBibliaSheet({
   onAbrirFichaStrong,
   onOpenUniversalSearch,
   onOpenPesquisaAvancada,
+  renderSentidos,
 }: PalavraNaBibliaSheetProps) {
   const [aba, setAba] = useState<Aba>('toda');
   const [consulta, setConsulta] = useState(abertura.consulta ?? '');
@@ -368,6 +377,9 @@ export function PalavraNaBibliaSheet({
               {(
                 [
                   ['toda', 'Toda a Bíblia'],
+                  ...(renderSentidos
+                    ? [['sentidos', 'Sentidos'] as [Aba, string]]
+                    : []),
                   ['capitulo', 'Neste capítulo'],
                 ] as Array<[Aba, string]>
               ).map(([id, rotulo]) => (
@@ -433,7 +445,22 @@ export function PalavraNaBibliaSheet({
             }}
             className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-4 pb-5 pt-3 sm:px-5"
           >
-            {aba === 'capitulo' ? (
+            {aba === 'sentidos' && renderSentidos ? (
+              renderSentidos({
+                termo: consultaLimpa,
+                onVerOcorrencias: (code) => {
+                  setStrongSelecionado(code);
+                  setAba('toda');
+                },
+                onAbrirFichaStrong,
+                onIrParaReferencia: (ref) =>
+                  onIrParaOcorrencia(
+                    { ...ref, traducao: 'ARC' },
+                    !janela.isWeb,
+                    consultaLimpa,
+                  ),
+              })
+            ) : aba === 'capitulo' ? (
               <div className="space-y-2">
                 <p className="text-xs text-[var(--dalet-ink-muted)]">
                   {consultaLimpa
