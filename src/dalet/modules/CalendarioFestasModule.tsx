@@ -12,8 +12,8 @@ export default function CalendarioFestasModule({
   onSelectTool,
   onNavigateModule,
   onOpenContextPanel,
-  initialSectionId,
-  sectionRequestNonce,
+  initialDestino,
+  destinoRequestNonce,
 }: DaletModuleProps) {
   const provider = useMemo(() => createCalendarProvider(), []);
 
@@ -45,8 +45,8 @@ export default function CalendarioFestasModule({
     <CalendarWorkspaceView
       provider={provider}
       hostBridge={hostBridge}
-      initialSectionId={initialSectionId}
-      sectionRequestNonce={sectionRequestNonce}
+      initialDestino={initialDestino}
+      destinoRequestNonce={destinoRequestNonce}
     />
   );
 }

@@ -12,8 +12,8 @@ export default function EnciclopediaPersonagensModule({
   onSelectTool,
   onNavigateModule,
   onOpenContextPanel,
-  initialSectionId,
-  sectionRequestNonce,
+  initialDestino,
+  destinoRequestNonce,
 }: DaletModuleProps) {
   const provider = useMemo(() => createCharacterProvider(), []);
 
@@ -73,8 +73,8 @@ export default function EnciclopediaPersonagensModule({
     <CharacterWorkspaceView
       provider={provider}
       hostBridge={hostBridge}
-      initialSectionId={initialSectionId}
-      sectionRequestNonce={sectionRequestNonce}
+      initialDestino={initialDestino}
+      destinoRequestNonce={destinoRequestNonce}
     />
   );
 }

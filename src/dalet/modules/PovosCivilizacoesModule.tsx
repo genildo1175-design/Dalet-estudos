@@ -12,8 +12,8 @@ export default function PovosCivilizacoesModule({
   onSelectTool,
   onNavigateModule,
   onOpenContextPanel,
-  initialSectionId,
-  sectionRequestNonce,
+  initialDestino,
+  destinoRequestNonce,
 }: DaletModuleProps) {
   const provider = useMemo(() => createCivilizationProvider(), []);
 
@@ -45,8 +45,8 @@ export default function PovosCivilizacoesModule({
     <CivilizationWorkspaceView
       provider={provider}
       hostBridge={hostBridge}
-      initialSectionId={initialSectionId}
-      sectionRequestNonce={sectionRequestNonce}
+      initialDestino={initialDestino}
+      destinoRequestNonce={destinoRequestNonce}
     />
   );
 }

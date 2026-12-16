@@ -55,8 +55,8 @@ function excerpt(body: string, max = 160): string {
 export default function NotasEstudoModule({
   onNavigateModule,
   onSelectTool,
-  initialSectionId,
-  sectionRequestNonce,
+  initialDestino,
+  destinoRequestNonce,
 }: DaletModuleProps) {
   const [notes, setNotes] = useState<StudyNote[]>(() => loadStudyNotes());
   const [search, setSearch] = useState('');
@@ -182,8 +182,8 @@ export default function NotasEstudoModule({
   // apagar nada: só carrega o conteúdo dela para a tela de edição).
   // Recarrega do aparelho para achar nota criada em outra tela.
   useEffect(() => {
-    if (!initialSectionId?.startsWith('nota:')) return;
-    const id = initialSectionId.slice('nota:'.length);
+    if (initialDestino?.tipo !== 'nota') return;
+    const id = initialDestino.id;
     const atuais = loadStudyNotes();
     const alvo = atuais.find((note) => note.id === id);
     if (!alvo) return;
@@ -192,7 +192,7 @@ export default function NotasEstudoModule({
     startEditNote(alvo);
     // startEditNote só usa setters estáveis.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialSectionId, sectionRequestNonce]);
+  }, [initialDestino, destinoRequestNonce]);
 
   const isEditing = editingId !== null;
 

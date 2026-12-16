@@ -19,8 +19,8 @@ import type { DaletModuleProps } from '../types/navigation';
  */
 export default function AtlasBiblicoModule({
   onNavigateModule,
-  initialSectionId,
-  sectionRequestNonce,
+  initialDestino,
+  destinoRequestNonce,
 }: DaletModuleProps) {
   const openPassage = useCallback(
     (stop: MapStop) => {
@@ -65,8 +65,8 @@ export default function AtlasBiblicoModule({
     <SatelliteAtlasView
       onOpenPassage={openPassage}
       initialFocus={initialFocus}
-      initialSectionId={initialSectionId}
-      sectionRequestNonce={sectionRequestNonce}
+      initialDestino={initialDestino}
+      destinoRequestNonce={destinoRequestNonce}
     />
   );
 }

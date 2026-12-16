@@ -12,13 +12,12 @@ export default function AssistenteInvestigacaoModule({
   onSelectTool,
   onNavigateModule,
   onOpenContextPanel,
-  initialSectionId,
-  sectionRequestNonce,
+  initialDestino,
+  destinoRequestNonce,
 }: DaletModuleProps) {
   // Busca universal: estudo salvo abre direto (estudo:<id>).
-  const initialSavedStudyId = initialSectionId?.startsWith('estudo:')
-    ? initialSectionId.slice('estudo:'.length)
-    : undefined;
+  const initialSavedStudyId =
+    initialDestino?.tipo === 'estudo' ? initialDestino.id : undefined;
   const hostBridge = useMemo<AssistantHostBridge>(
     () => ({
       openVerseInReader: ({
@@ -81,7 +80,7 @@ export default function AssistenteInvestigacaoModule({
     <AssistantWorkspaceView
       hostBridge={hostBridge}
       initialSavedStudyId={initialSavedStudyId}
-      savedStudyRequestNonce={sectionRequestNonce}
+      savedStudyRequestNonce={destinoRequestNonce}
     />
   );
 }
