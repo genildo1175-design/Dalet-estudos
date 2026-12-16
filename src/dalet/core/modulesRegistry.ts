@@ -5,13 +5,14 @@ import type { DaletModuleDefinition, DaletModuleId } from './navigation';
  * Registro central de módulos independentes com carregamento sob demanda (React.lazy).
  * Novos módulos podem ser adicionados aqui sem alterar o núcleo da aplicação.
  *
- * Cada módulo declara `modos` (contrato em core/modoApp.ts, lote 1 do
- * Modo Simples): nos dois modos ficam Início, Descobrir, Leitor,
- * Biblioteca de leitura, Assistente e Caderno de Estudos; o resto é
- * ferramenta de estudo. Atlas ficou provisoriamente só no Estudo —
- * se entra no simples como consulta é decisão de Genildo no lote 2.
- * Neste lote nenhuma tela esconde nada ainda; menu, inicial, barra
- * inferior e busca passam a ler a declaração no lote 2.
+ * Cada módulo declara `modos` (contrato em core/modoApp.ts, lotes
+ * 1–2 do Modo Simples): nos dois modos ficam Início, Descobrir,
+ * Leitor, Biblioteca de leitura, Assistente e Caderno de Estudos;
+ * o resto é ferramenta de estudo. Atlas segue só no Estudo no
+ * lote 2 — entrar no simples como consulta é decisão de Genildo,
+ * que pode mudar depois só nesta declaração. Menu, inicial e
+ * barra inferior já leem a declaração; busca/destinos em detalhe
+ * ficam para o lote 4.
  */
 export const DALET_MODULES: DaletModuleDefinition[] = [
   {

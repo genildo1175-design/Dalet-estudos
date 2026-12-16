@@ -13,6 +13,9 @@ import {
   loadReaderFavorites, loadReaderHighlights, loadReaderHistory, loadReaderPosition,
 } from '../services/readerPersistenceService';
 import DailyWordStory from '../components/DailyWordStory';
+import { ModoAppButton } from '../components/ModoAppButton';
+import { moduloVisivelNoModo, useModoApp } from '../core/modoApp';
+import { DALET_MODULES } from '../core/modulesRegistry';
 import { dailyWordFor } from '../data/dailyWord';
 import { wikimediaSrcSet, wikimediaThumb } from '../data/wikimediaThumb';
 import type { DaletModuleId, DaletModuleProps } from '../types/navigation';
@@ -135,6 +138,8 @@ function greeting(date: Date): string {
 const SHORTCUTS: Array<{
   label: string; subtitle: string; moduleId: DaletModuleId;
   icon: typeof BookOpen; bg: string; ink: string; art: typeof ART.criacao;
+  /** Atalho que só faz sentido no simples (no estudo já está no menu). */
+  soSimples?: boolean;
 }> = [
   { label: 'Bíblia', subtitle: 'Leitor com áudio', moduleId: 'leitura-biblica', icon: BookOpen, bg: '#1A524F', ink: '#fff', art: ART.criacao },
   { label: 'Interlinear', subtitle: 'Original alinhado', moduleId: 'biblia-interlinear', icon: Layers, bg: '#6B4C9A', ink: '#fff', art: ART.codex },
@@ -144,6 +149,8 @@ const SHORTCUTS: Array<{
   { label: 'Caderno', subtitle: 'Suas anotações', moduleId: 'notas-estudo', icon: NotebookPen, bg: '#3E6B35', ink: '#fff', art: ART.jeronimo },
   { label: 'Ouvir', subtitle: 'Áudio do capítulo', moduleId: 'leitura-biblica', icon: Headphones, bg: '#7A2E4D', ink: '#fff', art: ART.sermao },
   { label: 'Morfologia', subtitle: 'Forma das palavras', moduleId: 'analise-morfologica', icon: Languages, bg: '#0F5E6B', ink: '#fff', art: ART.sinai },
+  { label: 'Biblioteca', subtitle: 'Prateleiras para ler', moduleId: 'biblioteca-biblica', icon: BookMarked, bg: '#3E4A2A', ink: '#fff', art: ART.jeronimo, soSimples: true },
+  { label: 'Assistente', subtitle: 'Pergunte sobre a Bíblia', moduleId: 'assistente-investigacao', icon: Sparkles, bg: '#224B79', ink: '#fff', art: ART.sermao, soSimples: true },
 ];
 
 const ART_CARDS: Array<{
@@ -168,6 +175,12 @@ export default function InicioModule({
   initialDestino,
   destinoRequestNonce,
 }: DaletModuleProps) {
+  // Duas caras (lote 2 do Modo Simples): simples curto — continuar
+  // lendo, Biblioteca, atalhos de leitura, Palavra de hoje, quiz e
+  // anotações, com o botão "Modo Estudo" bem visível; estudo é a
+  // inicial completa de sempre, com a volta ao simples.
+  const { modo } = useModoApp();
+  const simples = modo === 'simples';
   const [homeTheme] = useDaletHomeTheme();
   const [searchQuery, setSearchQuery] = useState('');
   const [words, setWords] = useState<DiscoverWord[]>([]);
@@ -218,16 +231,18 @@ export default function InicioModule({
 
   useEffect(() => {
     let alive = true;
-    fetchFeaturedDiscoverWords()
-      .then((w) => { if (alive) setWords(w); })
-      .catch(() => { if (alive) setWordsError(true); });
+    if (!simples) {
+      fetchFeaturedDiscoverWords()
+        .then((w) => { if (alive) setWords(w); })
+        .catch(() => { if (alive) setWordsError(true); });
+    }
     getBiblicalTextService()
       .getVerse(daily.bookId, daily.chapter, daily.verse, 'ARC')
       .then((v) => { if (alive && v) setDailyText(v.text); })
       .catch(() => undefined);
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [simples]);
 
   // Aproximação do cartão do quiz: começa a baixar antes de ele
   // entrar na tela, sem pagar o pedaço na abertura da home.
@@ -334,20 +349,27 @@ export default function InicioModule({
             <div className="space-y-1.5">
               <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#E4C77B]">Biblioteca Dalet</p>
               <h2 id="home-search-heading" className="dalet-home-serif text-3xl sm:text-[2.35rem] font-semibold leading-tight" style={{ textWrap: 'balance' }}>
-                {greeting(now)}. O que você quer estudar hoje?
+                {greeting(now)}. {simples ? 'O que você quer ler hoje?' : 'O que você quer estudar hoje?'}
               </h2>
-              <p className="text-[15px] text-white/90">Estudos, palavras no original, dicionário Strong em português e a Bíblia completa — pergunte com as suas palavras.</p>
+              <p className="text-[15px] text-white/90">{simples
+                ? 'Leia e escute a Bíblia, busque uma passagem e guarde suas anotações — pergunte com as suas palavras.'
+                : 'Estudos, palavras no original, dicionário Strong em português e a Bíblia completa — pergunte com as suas palavras.'}</p>
             </div>
             <form onSubmit={handleSearchSubmit} role="search" aria-label="Pesquisa na Biblioteca Dalet" className="flex gap-2.5">
               <div className="relative flex-1 min-w-0">
                 <Search className="w-4 h-4 text-[#505953] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input type="search" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Ex.: quem foram os filisteus? · graça · Romanos 8:1" aria-label="Campo principal de pesquisa" className="w-full min-h-[52px] pl-11 pr-4 py-3 rounded-full bg-white text-[#141A16] placeholder:text-[#505953] text-[15px] focus:outline-none focus:ring-2 focus:ring-[#E4C77B]" />
+                <input type="search" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder={simples ? 'Ex.: Romanos 8:1 · graça · quem foi Davi?' : 'Ex.: quem foram os filisteus? · graça · Romanos 8:1'} aria-label="Campo principal de pesquisa" className="w-full min-h-[52px] pl-11 pr-4 py-3 rounded-full bg-white text-[#141A16] placeholder:text-[#505953] text-[15px] focus:outline-none focus:ring-2 focus:ring-[#E4C77B]" />
               </div>
               <button type="submit" aria-label="Pesquisar" className="min-h-[52px] min-w-[52px] rounded-full font-semibold text-[#141A16] inline-flex items-center justify-center shrink-0 cursor-pointer" style={{ backgroundColor: 'var(--home-gold)' }}>
                 <ArrowRight className="w-5 h-5" />
               </button>
             </form>
           </div>
+        </section>
+
+        {/* Troca de modo: destaque no simples, volta discreta no estudo */}
+        <section aria-label={simples ? 'Modo Estudo' : 'Modo simples'}>
+          <ModoAppButton variante={simples ? 'destaque' : 'discreto'} />
         </section>
 
         {/* Continue lendo + próximo passo */}
@@ -365,8 +387,10 @@ export default function InicioModule({
             <CardArt art={ART.babel} opacity={0.5} veil="linear-gradient(100deg,rgba(12,35,60,0.88) 35%,rgba(10,60,70,0.5) 100%)" />
             <span className="relative block">
             <p className="text-xs font-semibold tracking-[0.16em] uppercase text-white/80">Descobrir</p>
-            <h3 className="dalet-home-serif text-2xl font-semibold mt-1">Palavras no original, em português</h3>
-            <p className="text-[14px] text-white/90 mt-1">Hebraico e grego com Strong, ocorrências e referências cruzadas reais.</p>
+            <h3 className="dalet-home-serif text-2xl font-semibold mt-1">{simples ? 'Buscar na Bíblia' : 'Palavras no original, em português'}</h3>
+            <p className="text-[14px] text-white/90 mt-1">{simples
+              ? 'Encontre uma passagem, uma palavra ou um personagem.'
+              : 'Hebraico e grego com Strong, ocorrências e referências cruzadas reais.'}</p>
             <span className="inline-flex mt-4 min-h-[42px] items-center rounded-full bg-[#E4C77B] px-5 text-sm font-semibold text-[#141A16]">Explorar</span>
             </span>
           </button>
@@ -406,7 +430,11 @@ export default function InicioModule({
         <section aria-labelledby="atalhos-heading" className="space-y-4">
           <h2 id="atalhos-heading" className={sectionTitle}>Para hoje</h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-            {SHORTCUTS.map((item) => {
+            {SHORTCUTS.filter((item) => {
+              const definicao = DALET_MODULES.find((m) => m.id === item.moduleId);
+              if (!definicao || !moduloVisivelNoModo(definicao, modo)) return false;
+              return simples || !item.soSimples;
+            }).map((item) => {
               const Icon = item.icon;
               return (
                 <button key={item.label} type="button" onClick={() => onNavigateModule(item.moduleId)} className="relative overflow-hidden rounded-3xl p-4 sm:p-5 pb-7 text-left cursor-pointer shadow-sm min-h-[132px] flex flex-col justify-between gap-3" style={{ backgroundColor: item.bg, color: item.ink }}>
@@ -422,7 +450,8 @@ export default function InicioModule({
           </div>
         </section>
 
-        {/* No original */}
+        {/* No original — só no Estudo */}
+        {!simples && (
         <section aria-labelledby="original-heading" className="space-y-4">
           <div className="flex items-end justify-between gap-3">
             <div>
@@ -456,6 +485,8 @@ export default function InicioModule({
             </div>
           )}
         </section>
+
+        )}
 
         {/* Quiz bíblico em português (3 níveis) + Sua semana */}
         <section className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
@@ -512,7 +543,8 @@ export default function InicioModule({
           </div>
         </section>
 
-        {/* Descobrir com arte clássica */}
+        {/* Descobrir com arte clássica — só no Estudo neste lote */}
+        {!simples && (
         <section aria-labelledby="arte-heading" className="space-y-4">
           <div>
             <h2 id="arte-heading" className={sectionTitle}>Descobrir</h2>
@@ -535,6 +567,8 @@ export default function InicioModule({
             </div>
           </div>
         </section>
+
+        )}
 
         {/* Retome de onde parou: marcações, notas, favoritos */}
         <section aria-labelledby="retome-heading" className="space-y-4">
@@ -579,14 +613,23 @@ export default function InicioModule({
               ))}
             </div>
           )}
-          {recentStudies.length > 0 && (
+          {recentStudies.filter((study) => {
+            const definicao = DALET_MODULES.find((m) => m.id === study.moduleId);
+            return definicao ? moduloVisivelNoModo(definicao, modo) : false;
+          }).length > 0 && (
             <div className="dalet-home-card overflow-hidden">
               <div className="px-5 py-3.5 border-b border-[var(--home-border)] flex items-center gap-2">
                 <History className="w-4 h-4 text-[var(--home-teal)]" />
                 <h3 className="font-semibold text-[var(--home-ink)]">Estudos recentes</h3>
               </div>
               <div className="divide-y divide-[var(--home-border)]">
-                {recentStudies.slice(0, 4).map((study) => (
+                {recentStudies
+                .filter((study) => {
+                  const definicao = DALET_MODULES.find((m) => m.id === study.moduleId);
+                  return definicao ? moduloVisivelNoModo(definicao, modo) : false;
+                })
+                .slice(0, 4)
+                .map((study) => (
                   <button key={study.id} type="button" onClick={() => onNavigateModule(study.moduleId)} className="w-full px-5 py-3.5 text-left cursor-pointer hover:bg-[var(--home-surface-soft)] flex items-center justify-between gap-3">
                     <span className="min-w-0">
                       <span className="block text-[15px] font-medium text-[var(--home-ink)] truncate">{study.title}</span>
@@ -600,7 +643,8 @@ export default function InicioModule({
           )}
         </section>
 
-        {/* Em preparação — honesto */}
+        {/* Em preparação — honesto, só no Estudo */}
+        {!simples && (
         <section aria-labelledby="preparacao-heading" className="space-y-4">
           <div>
             <h2 id="preparacao-heading" className={sectionTitle}>Em preparação</h2>
@@ -623,6 +667,7 @@ export default function InicioModule({
             Favoritos de ferramentas: {favoriteInstrumentIds.length}. Imagens de arte clássica em domínio público via Wikimedia Commons, com crédito em cada cartão.
           </p>
         </section>
+        )}
       </div>
       {storyOpen && (
         <DailyWordStory

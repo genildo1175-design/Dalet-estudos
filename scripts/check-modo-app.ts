@@ -1,15 +1,21 @@
 /**
- * Prova do lote 1 do Modo Simples: contrato de modo no core.
+ * Prova dos lotes 1–2 do Modo Simples: contrato de modo no core e
+ * as duas caras de menu, barra inferior e destino.
  * Roda com `npm run modo` (incluído no `npm run check`), sem rede.
  *
  * Garante: todo módulo do registro declara modo válido, o Estudo
  * enxerga todos os módulos, o Simples enxerga só a relação do
- * desenho (nenhum avançado vaza), o padrão não rebaixa quem já usa
- * e a preferência salva/trocada é respeitada.
+ * desenho (nenhum avançado vaza), o padrão não rebaixa quem já usa,
+ * a preferência salva/trocada é respeitada, o menu simples é curto
+ * sem categoria vazia, a barra simples não tem Curso/Estudos e
+ * destino só-estudo no simples vira convite, nunca tela quebrada.
  */
 import {
   MODO_APP_SINAIS_USO_ANTERIOR,
   MODO_APP_STORAGE_KEY,
+  abasInferioresDoModo,
+  categoriasMenuDoModo,
+  decisaoDestinoNoModo,
   lerModoApp,
   moduloVisivelNoModo,
   modulosDoModo,
@@ -19,6 +25,7 @@ import {
   type ModoAppStorage,
 } from '../src/dalet/core/modoApp';
 import { DALET_MODULES } from '../src/dalet/core/modulesRegistry';
+import { DALET_NAVIGATION_CATEGORIES } from '../src/dalet/core/navigationMenuData';
 
 let passed = 0;
 function check(name: string, condition: boolean) {
@@ -156,5 +163,96 @@ check(
 salvarModoApp('estudo', quebrado);
 check('salvar com armazenamento restrito não lança', true);
 check('sem armazenamento (servidor) devolve simples', lerModoApp(null) === 'simples');
+
+// --- Lote 2: menu nas duas caras --------------------------------------
+const menuEstudo = categoriasMenuDoModo(
+  DALET_NAVIGATION_CATEGORIES,
+  DALET_MODULES,
+  'estudo',
+);
+const totalItens = DALET_NAVIGATION_CATEGORIES.reduce(
+  (soma, categoria) => soma + categoria.items.length,
+  0,
+);
+check(
+  'menu do estudo é o completo de sempre (6 categorias, todos os itens)',
+  menuEstudo.length === DALET_NAVIGATION_CATEGORIES.length &&
+    menuEstudo.reduce((soma, categoria) => soma + categoria.items.length, 0) ===
+      totalItens,
+);
+
+const menuSimples = categoriasMenuDoModo(
+  DALET_NAVIGATION_CATEGORIES,
+  DALET_MODULES,
+  'simples',
+);
+check(
+  'menu simples sem categoria vazia',
+  menuSimples.every((categoria) => categoria.items.length > 0),
+);
+check(
+  'menu simples sem Idiomas nem História (Atlas só no Estudo neste lote)',
+  !menuSimples.some(
+    (categoria) =>
+      categoria.id === 'cat-idiomas' || categoria.id === 'cat-historia',
+  ),
+);
+check(
+  'todo item do menu simples aponta para módulo simples',
+  menuSimples.every((categoria) =>
+    categoria.items.every((item) =>
+      SIMPLES_ESPERADO.includes(item.targetModuleId),
+    ),
+  ),
+);
+check(
+  'menu simples mantém Leitor, Descobrir, Assistente, Biblioteca e Caderno',
+  ['leitura-biblica', 'descobrir', 'assistente-investigacao', 'biblioteca-biblica', 'notas-estudo'].every(
+    (id) =>
+      menuSimples.some((categoria) =>
+        categoria.items.some((item) => item.targetModuleId === id),
+      ),
+  ),
+);
+check(
+  'menu simples é curto: menos da metade dos itens do estudo',
+  menuSimples.reduce((soma, categoria) => soma + categoria.items.length, 0) <
+    totalItens / 2,
+);
+check(
+  'item para módulo fora do registro some dos dois menus',
+  categoriasMenuDoModo(
+    [{ id: 'x', items: [{ targetModuleId: 'nao-existe' }] }],
+    DALET_MODULES,
+    'estudo',
+  ).length === 0,
+);
+
+// --- Lote 2: barra inferior nas duas caras -----------------------------
+check(
+  'barra do estudo mantém as 6 abas atuais, na ordem',
+  JSON.stringify(abasInferioresDoModo('estudo')) ===
+    JSON.stringify(['inicio', 'biblia', 'curso', 'esbocos', 'estudos', 'eu']),
+);
+check(
+  'barra simples: Início, Bíblia, Biblioteca, Anotações e Eu',
+  JSON.stringify(abasInferioresDoModo('simples')) ===
+    JSON.stringify(['inicio', 'biblia', 'biblioteca', 'esbocos', 'eu']),
+);
+
+// --- Lote 2: destino só-estudo no simples convida, não quebra ----------
+const porId = (id: string) => DALET_MODULES.find((modulo) => modulo.id === id)!;
+check(
+  'Strong/interlinear/Atlas no simples viram convite ao Estudo',
+  ['dicionario-strong', 'biblia-interlinear', 'atlas-biblico'].every(
+    (id) => decisaoDestinoNoModo(porId(id), 'simples') === 'convidar-estudo',
+  ),
+);
+check(
+  'módulo simples abre nos dois modos; avançado abre no estudo',
+  decisaoDestinoNoModo(porId('leitura-biblica'), 'simples') === 'abrir' &&
+    decisaoDestinoNoModo(porId('leitura-biblica'), 'estudo') === 'abrir' &&
+    decisaoDestinoNoModo(porId('dicionario-strong'), 'estudo') === 'abrir',
+);
 
 console.log(`\nmodo-app: ${passed} verificações aprovadas`);
