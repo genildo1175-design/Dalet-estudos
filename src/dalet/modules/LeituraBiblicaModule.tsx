@@ -1,3 +1,4 @@
+import { abrirStrong } from '../core/destinos';
 import {
   lazy,
   Suspense,
@@ -165,8 +166,8 @@ export default function LeituraBiblicaModule({
   onSelectTool,
   onNavigateModule,
   onGoBack,
-  initialSectionId,
-  sectionRequestNonce,
+  initialDestino,
+  destinoRequestNonce,
 }: DaletModuleProps) {
   const [homeTheme, toggleHomeTheme, setHomeTheme] = useDaletHomeTheme();
   const bibleService = useMemo(() => getBiblicalTextService(), []);
@@ -1116,12 +1117,12 @@ export default function LeituraBiblicaModule({
   // leitura; false = navegar para outro módulo.
   const abrirDestinoBusca = (destino: BuscaDestino): boolean => {
     if (destino.moduleId !== 'leitura-biblica') return false;
-    const alvo = parseDestinoLeitor(destino.sectionId);
+    const alvo = parseDestinoLeitor(destino.destino);
     if (!alvo) return false;
     const book = BIBLICAL_BOOKS.find((b) => b.id === alvo.bookId);
     if (!book) return false;
     const chapter = Math.min(alvo.chapter, book.chapters);
-    if (alvo.tipo === 'ref') {
+    if (alvo.tipo === 'versiculo') {
       handleSelectLocation(book, chapter, alvo.verse, alvo.edition);
     } else {
       handleSelectLocation(book, chapter, alvo.verse);
@@ -1134,11 +1135,11 @@ export default function LeituraBiblicaModule({
 
   // Deep link da busca universal (ref:/comentario:) ao chegar ao Leitor.
   useEffect(() => {
-    if (!initialSectionId) return;
-    abrirDestinoBusca({ moduleId: 'leitura-biblica', sectionId: initialSectionId });
+    if (!initialDestino) return;
+    abrirDestinoBusca({ moduleId: 'leitura-biblica', destino: initialDestino });
     // Só quando chega um pedido novo de seção.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialSectionId, sectionRequestNonce]);
+  }, [initialDestino, destinoRequestNonce]);
 
   const handlePreviousChapter = () => {
     if (isAtBeginning) return;
@@ -2436,7 +2437,7 @@ export default function LeituraBiblicaModule({
             }}
             onAbrirFichaStrong={(code) => {
               palavra.fechar();
-              onNavigateModule('dicionario-strong', `strong:${code}`);
+              onNavigateModule('dicionario-strong', abrirStrong(code));
             }}
             onOpenUniversalSearch={abrirBuscaUniversal}
             onOpenPesquisaAvancada={(consulta) =>
