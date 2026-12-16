@@ -519,9 +519,9 @@ export function VerseStudyPanel({
                     </p>
                   ) : (
                     <div className="space-y-2.5">
-                      {verseOccurrences.map((occ) => (
+                      {verseOccurrences.map((occ, occIndex) => (
                         <div
-                          key={occ.code}
+                          key={`${occ.code}:${occIndex}`}
                           className="rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/55 p-3.5"
                         >
                           <button

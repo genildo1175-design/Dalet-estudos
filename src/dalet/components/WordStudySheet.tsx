@@ -686,9 +686,9 @@ export function WordStudySheet({
               </p>
             ) : (
               <div className="space-y-1.5">
-                {verseOccurrences.map((occ) => (
+                {verseOccurrences.map((occ, occIndex) => (
                   <button
-                    key={occ.code}
+                    key={`${occ.code}:${occIndex}`}
                     type="button"
                     onClick={() => openStrong(occ.code)}
                     className="w-full text-left rounded-md border border-[var(--dalet-border-strong)] bg-[var(--dalet-surface)] px-3.5 py-2.5 hover:border-[var(--dalet-gold-500)] transition-colors cursor-pointer"
