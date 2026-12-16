@@ -7,18 +7,21 @@
  * "Notes on the Book of Genesis", primeira edição americana
  * (Filadélfia, 1863), texto via Project Gutenberg nº 37915.
  * Decisão de Genildo (15 dez 2026): texto COMPLETO, lote a lote,
- * substituindo os resumos. Gênesis 1–35 já são o texto integral
- * traduzido por IA, não revisado (textoCompleto: true em todas
- * as leituras atuais). Nenhuma tradução portuguesa moderna
- * consultada. Plano: completar Gênesis 36–50 e depois o
- * restante do Pentateuco, lote a lote.
+ * substituindo os resumos. Gênesis inteiro (1–50) já é o texto
+ * integral traduzido por IA, não revisado (textoCompleto: true
+ * em todas as leituras atuais). Nenhuma tradução portuguesa
+ * moderna consultada. Plano: Êxodo a Deuteronômio, lote a lote.
  *
- * Cobertura atual: Gênesis 1–35, nas divisões do próprio
+ * Cobertura atual: Gênesis 1–50, nas divisões do próprio
  * Mackintosh (capítulos 4–5 e 6–9 agrupados por ele; XII–XXVI
  * um capítulo por leitura; XXVII–XXXV agrupado no original,
- * lote de 16 dez 2026 nas divisões internas do autor: 27, 28,
- * 29–31, 32–34 e 35). O restante do livro (Gênesis 36–50)
- * fica para lotes seguintes — nada aqui finge o livro inteiro.
+ * nas divisões internas do autor: 27, 28, 29–31, 32–34 e 35;
+ * fecho do livro em 36–38, 39–45 e 46–50, lote de 16 dez 2026:
+ * XXXVI e XXXVIII têm um parágrafo cada e XXXVII–L abre com a
+ * porção de Gênesis 37, por isso 36–38 é uma leitura só;
+ * XXXIX–XLV é divisão do autor; 46–50 é o fecho sem título
+ * próprio, dividido editorialmente no parágrafo de transição
+ * dele). Êxodo a Deuteronômio ficam para lotes seguintes.
  *
  * Perspectiva: Mackintosh escreve a partir da leitura dos Irmãos
  * (dispensacionalista). O selo de perspectiva na tela é decisão de
@@ -407,6 +410,45 @@ export const NOTAS_MACKINTOSH: NotaMackintoshMeta[] = [
     supportRefs: ['Apocalipse 2:5', 'Gênesis 33:20', '1 Samuel 15:17', '1 Pedro 2:4-5'],
     fonteUrl: FONTE_URL,
   },
+  {
+    id: 'mackintosh-genesis-36-38',
+    tituloPt: 'Gênesis 36–38 — José, o tipo de Cristo: sonhos, cova e a genealogia da graça',
+    divisaoOriginal: 'Chapter XXXVI, Chapters XXXVII–L (porção de Gênesis 37) e Chapter XXXVIII',
+    referencia: 'Gênesis 36–38',
+    tema: 'José como tipo mais perfeito de Cristo, rejeitado pelos irmãos; Tamar e Bate-Seba como elos da genealogia da graça',
+    resumoPt:
+      'Texto completo de três divisões do autor agrupadas nesta leitura porque Gênesis 36 e 38 têm um parágrafo cada: o catálogo dos filhos de Esaú, sobre o qual ele não se detém; a abertura de “Chapters XXXVII–L”, tratando de Gênesis 37 — José amado do pai, odiado pelos irmãos, testemunhando os sonhos até a cova, figura de Cristo rejeitado; e Gênesis 38, com Tamar na genealogia de Mateus 1 como exibição da graça que triunfa sobre o pecado do homem.',
+    palavras: 1830,
+    textoCompleto: true,
+    supportRefs: ['Gênesis 37:3-11', 'João 1:11', 'Gênesis 49:22-26', 'Mateus 1:3'],
+    fonteUrl: FONTE_URL,
+  },
+  {
+    id: 'mackintosh-genesis-39-45',
+    tituloPt: 'Gênesis 39–45 — Da masmorra à glória: a noiva, a convicção e “chegai-vos a mim”',
+    divisaoOriginal: 'Chapters XXXIX–XLV',
+    referencia: 'Gênesis 39–45',
+    tema: 'A exaltação do homem da cova, a esposa estrangeira como figura da Igreja e a convicção dos irmãos diante da graça',
+    resumoPt:
+      'Texto completo da divisão “Chapters XXXIX–XLV”, os sete capítulos tratados juntos pelo autor, incluindo a nota dele sobre a esposa de José e a esposa de Moisés. Mackintosh concentra em José exaltado por Faraó, no casamento com a estrangeira como figura da Igreja reunida a Cristo glorificado — centro de unidade é a Pessoa, não o sangue, ordenança ou verdade — e na convicção dos irmãos (“somos verdadeiramente culpados”) que encontra a graça no “chegai-vos a mim”. Gênesis 43 não recebe comentário próprio.',
+    palavras: 3274,
+    textoCompleto: true,
+    supportRefs: ['Salmo 105:16-22', 'Gênesis 41:39-45', 'Gênesis 42:21-22', 'Gênesis 45:4-8'],
+    fonteUrl: FONTE_URL,
+  },
+  {
+    id: 'mackintosh-genesis-46-50',
+    tituloPt: 'Gênesis 46–50 — O fecho de Gênesis: Jacó no Egito e Deus tudo em todos',
+    divisaoOriginal: 'Fecho sem título próprio, depois de Chapters XXXIX–XLV (capítulos restantes)',
+    referencia: 'Gênesis 46–50',
+    tema: 'Os capítulos restantes resumidos pelo autor e a nota sobre o fim sereno de Jacó: Efraim e Manassés, “eu sei, meu filho, eu sei”',
+    resumoPt:
+      'Texto completo do fecho das Notas sobre Gênesis, sem título próprio no original e dividido editorialmente no parágrafo de transição do autor: ele resume os capítulos restantes — descida de Jacó ao Egito, José ligando o povo a Faraó, bênção dos patriarcas, morte e sepultamento — sem deter-se em detalhe, e fecha com a riqueza da história de José e a unidade divina da Escritura. Inclui a nota longa do autor sobre o fim da carreira de Jacó e Gênesis 48. Gênesis 47 e 49 não têm comentário próprio.',
+    palavras: 1487,
+    textoCompleto: true,
+    supportRefs: ['Gênesis 48:11', 'Gênesis 48:13-20', '1 Coríntios 15:28', '2 Timóteo 3:16'],
+    fonteUrl: FONTE_URL,
+  },
 ];
 
 const CARREGADORES: Record<
@@ -440,6 +482,9 @@ const CARREGADORES: Record<
   'mackintosh-genesis-29-31': () => import('./mackintosh/mackintosh-genesis-29-31'),
   'mackintosh-genesis-32-34': () => import('./mackintosh/mackintosh-genesis-32-34'),
   'mackintosh-genesis-35': () => import('./mackintosh/mackintosh-genesis-35'),
+  'mackintosh-genesis-36-38': () => import('./mackintosh/mackintosh-genesis-36-38'),
+  'mackintosh-genesis-39-45': () => import('./mackintosh/mackintosh-genesis-39-45'),
+  'mackintosh-genesis-46-50': () => import('./mackintosh/mackintosh-genesis-46-50'),
 };
 
 export async function carregarTextoMackintosh(

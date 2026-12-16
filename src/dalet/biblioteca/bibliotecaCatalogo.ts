@@ -111,6 +111,9 @@ const ARTE_MACKINTOSH_POR_LEITURA: Record<string, string> = {
   'mackintosh-genesis-29-31': 'colecao:livros',
   'mackintosh-genesis-32-34': 'colecao:livros',
   'mackintosh-genesis-35': 'colecao:livros',
+  'mackintosh-genesis-36-38': 'colecao:livros',
+  'mackintosh-genesis-39-45': 'colecao:livros',
+  'mackintosh-genesis-46-50': 'colecao:livros',
 };
 
 function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
@@ -176,7 +179,7 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
       busca: normalizarBusca(
         `${nota.tituloPt} C. H. Mackintosh notas sobre o pentateuco comentario genesis ${nota.tema} ${nota.referencia} ${nota.supportRefs.join(' ')}`,
       ),
-      filtro: 'Gênesis 1–35',
+      filtro: 'Gênesis 1–50',
       fonteId: nota.id,
     });
   }
