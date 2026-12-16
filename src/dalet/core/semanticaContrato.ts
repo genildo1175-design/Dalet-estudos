@@ -71,6 +71,31 @@ export interface PalavraLigada {
   deCodigo: string;
 }
 
+/**
+ * Passagem relacionada (camada 3, 15 dez 2026): destino de referência
+ * cruzada real a partir de uma ocorrência de amostra de um sentido
+ * principal. É relação da base de referências cruzadas, não ocorrência
+ * da palavra nem afirmação temática revisada; por isso nunca entra na
+ * contagem da palavra e o motivo vai rotulado na tela.
+ */
+export interface PassagemRelacionada {
+  bookId: string;
+  bookName: string;
+  chapter: number;
+  verse: number;
+  verseEnd: number;
+  /** Rótulo da base, ex.: "Pv 4:23". */
+  reference: string;
+  /** Texto ARC do primeiro versículo de destino, quando a base traz. */
+  text: string;
+  /** Soma dos votos de relevância das ligações encontradas. */
+  votes: number;
+  /** Quantas ocorrências de origem apontam para esta passagem. */
+  ligacoes: number;
+  /** Motivo rotulado, ex.: "referência cruzada de Gênesis 6:5 · 42 voto(s)". */
+  motivoRotulo: string;
+}
+
 export interface PaginaSentidos {
   termo: string;
   sentidos: SentidoDaPalavra[];
@@ -78,6 +103,12 @@ export interface PaginaSentidos {
   palavrasLigadas: PalavraLigada[];
   /** true quando a consulta das ligadas falhou (sentidos seguem válidos). */
   ligadasIndisponiveis?: boolean;
+  /** Passagens relacionadas por referência cruzada real (camada 3). */
+  passagensRelacionadas: PassagemRelacionada[];
+  /** true quando alguma consulta de relacionadas falhou. */
+  relacionadasIndisponiveis?: boolean;
+  /** Crédito exigido pela licença da base de referências cruzadas. */
+  relacionadasAtribuicao: string;
   /** Selo honesto de origem, exibido na tela. */
   selo: string;
 }

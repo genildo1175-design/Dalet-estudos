@@ -1,5 +1,5 @@
 /**
- * Prova da camada 1 do sistema semântico isolado: casos controlados
+ * Prova das camadas 1–3 do sistema semântico isolado: casos controlados
  * com portal falso, sem rede real. Roda com `npm run semantica`
  * (incluído no `npm run check`).
  *
@@ -122,7 +122,11 @@ const LINHAS = [
 ];
 
 function portalFalso(
-  opcoes: { falharLexico?: boolean; falharLigadas?: boolean } = {},
+  opcoes: {
+    falharLexico?: boolean;
+    falharLigadas?: boolean;
+    falharRelacionadas?: boolean;
+  } = {},
 ) {
   return createDataPortal({
     readConfig: () => config,
@@ -151,6 +155,43 @@ function portalFalso(
         string,
         unknown
       >;
+      if (input.includes('/rpc/dalet_cross_references_for_verse')) {
+        if (opcoes.falharRelacionadas) {
+          return jsonResponse(500, { message: 'boom relacionadas' });
+        }
+        const item = (
+          bookId: string,
+          bookName: string,
+          chapter: number,
+          verseStart: number,
+          reference: string,
+          votes: number,
+          text: string,
+        ) => ({
+          bookId,
+          bookName,
+          bookAbbr: reference.split(' ')[0],
+          testament: 'AT',
+          chapter,
+          verseStart,
+          verseEnd: verseStart,
+          chapterEnd: chapter,
+          bookEndId: bookId,
+          reference,
+          votes,
+          text,
+        });
+        return jsonResponse(200, {
+          items: [
+            item('pro', 'Provérbios', 4, 23, 'Pv 4:23', 42, 'Guarda o teu coração.'),
+            item('jer', 'Jeremias', 17, 9, 'Jr 17:9', 35, 'Enganoso é o coração.'),
+            // A própria origem não pode voltar como relacionada.
+            item('gen', 'Gênesis', 1, 1, 'Gn 1:1', 99, 'No princípio.'),
+            item('eze', 'Ezequiel', 36, 26, 'Ez 36:26', 28, 'Dar-vos-ei um coração novo.'),
+          ],
+          total_count: 4,
+        });
+      }
       if (input.includes('/rpc/dalet_concordance_search')) {
         const codigo = String(corpo.p_strong_filter ?? '');
         return jsonResponse(200, [
@@ -184,7 +225,11 @@ function portalFalso(
 }
 
 function servico(
-  opcoes: { falharLexico?: boolean; falharLigadas?: boolean } = {},
+  opcoes: {
+    falharLexico?: boolean;
+    falharLigadas?: boolean;
+    falharRelacionadas?: boolean;
+  } = {},
 ) {
   const portal = portalFalso(opcoes);
   return createSemanticaService({
@@ -227,8 +272,8 @@ async function main() {
       const bytes = new TextEncoder().encode(
         JSON.stringify(resultado.pagina),
       ).length;
-      console.log(`   resposta de "coração" (sentidos + ligadas): ${bytes} B`);
-      check('resposta da palavra fica em poucos KB', bytes < 12288);
+      console.log(`   resposta de "coração" (sentidos + ligadas + relacionadas): ${bytes} B`);
+      check('resposta da palavra fica em poucos KB', bytes < 16384);
       // Camada 2: família da raiz, sem repetir sentido, com motivo.
       const ligadas = resultado.pagina.palavrasLigadas;
       const codigosLigadas = ligadas.map((l) => l.code);
@@ -254,6 +299,22 @@ async function main() {
         'sem ligação inventada de campo semântico',
         !codigosLigadas.includes('H7307') &&
           !codigosLigadas.includes('G4151'),
+      );
+      // Camada 3: destinos reais agregados, origem fora, motivo rotulado.
+      const relacionadas = resultado.pagina.passagensRelacionadas;
+      console.log(
+        `   relacionadas de "coração": ${relacionadas.map((r) => `${r.reference} (${r.motivoRotulo})`).join('; ')}`,
+      );
+      check(
+        'relacionadas ordenadas por votos, sem a própria origem',
+        relacionadas.map((r) => r.reference).join(',') ===
+          'Pv 4:23,Jr 17:9,Ez 36:26' &&
+          relacionadas.every((r) => r.motivoRotulo.includes('referência cruzada de Gênesis 1:1')),
+      );
+      check(
+        'relacionada não entra na contagem da palavra e traz crédito CC BY',
+        primeiro.totalOcorrencias === 593 &&
+          resultado.pagina.relacionadasAtribuicao.includes('CC BY 4.0'),
       );
     }
   }
@@ -309,6 +370,40 @@ async function main() {
         codigosPalavra.includes('G3004') &&
         codigosPalavra.includes('H4057') &&
         codigosPalavra.includes('G3049'),
+    );
+  }
+
+  // Medida das relacionadas nas palavras de prova.
+  for (const termo of ['espírito', 'palavra']) {
+    const resultado = await servico().buscarSentidos(termo);
+    if (resultado.status === 'ok') {
+      const bytes = new TextEncoder().encode(
+        JSON.stringify(resultado.pagina),
+      ).length;
+      console.log(
+        `   "${termo}": ${resultado.pagina.passagensRelacionadas.length} relacionada(s), resposta ${bytes} B`,
+      );
+      check(
+        `${termo} traz relacionadas sem pesar a resposta`,
+        resultado.pagina.passagensRelacionadas.length > 0 && bytes < 16384,
+      );
+    } else {
+      check(`${termo} responde para medir relacionadas`, false);
+    }
+  }
+
+  // Falha só nas relacionadas não derruba sentidos nem ligadas.
+  {
+    const resultado = await servico({
+      falharRelacionadas: true,
+    }).buscarSentidos('coração');
+    check(
+      'falha nas relacionadas sinaliza e mantém sentidos/ligadas',
+      resultado.status === 'ok' &&
+        resultado.pagina.sentidos.length === 3 &&
+        resultado.pagina.palavrasLigadas.length > 0 &&
+        resultado.pagina.passagensRelacionadas.length === 0 &&
+        resultado.pagina.relacionadasIndisponiveis === true,
     );
   }
 

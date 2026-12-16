@@ -1,5 +1,5 @@
 /**
- * Aba "Sentidos" da folha "Palavra na Bíblia" (camada 1 piloto do
+ * Aba "Sentidos" da folha "Palavra na Bíblia" (camadas 1–3 do
  * sistema semântico isolado, 15 dez 2026).
  *
  * Painel preguiçoso: só baixa quando a pessoa abre a aba. Recebe tudo
@@ -304,6 +304,69 @@ export function SentidosPanel({
             {pagina.ligadasIndisponiveis
               ? 'Não foi possível consultar as palavras ligadas agora; os sentidos acima continuam válidos.'
               : 'Sem palavras ligadas pela raiz na base para este termo.'}
+          </p>
+        )}
+      </section>
+      <section aria-label="Passagens relacionadas" className="space-y-2 pt-1">
+        <div>
+          <h4 className="text-sm font-semibold text-[var(--dalet-gold-700)]">
+            Passagens relacionadas
+          </h4>
+          <p className="mt-0.5 text-xs text-[var(--dalet-ink-muted)]">
+            Destinos das referências cruzadas das ocorrências acima,
+            ordenados por ligações e votos da base. Não são ocorrências
+            de “{pagina.termo}” nem entram na contagem da palavra;
+            relação da base, sem revisão editorial.
+          </p>
+        </div>
+        {pagina.passagensRelacionadas.length > 0 ? (
+          <div className="space-y-2">
+            {pagina.passagensRelacionadas.map((passagem) => (
+              <article
+                key={`${passagem.bookId}-${passagem.chapter}-${passagem.verse}-${passagem.verseEnd}`}
+                className="rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface)]/60 px-3 py-2"
+              >
+                <div className="flex flex-wrap items-baseline gap-x-2">
+                  <span className="font-dalet-mono text-xs font-semibold">
+                    <TextoComReferencias
+                      text={`${passagem.bookName} ${passagem.chapter}:${passagem.verse}`}
+                      onOpenReference={(ref) =>
+                        onIrParaReferencia({
+                          bookId: ref.bookId,
+                          chapter: ref.chapter,
+                          verse: ref.verseStart,
+                        })
+                      }
+                    />
+                  </span>
+                  {passagem.verseEnd > passagem.verse && (
+                    <span className="text-[11px] text-[var(--dalet-ink-subtle)]">
+                      até o v. {passagem.verseEnd}
+                    </span>
+                  )}
+                  <span className="ml-auto text-[11px] font-semibold text-[var(--dalet-gold-700)]">
+                    {passagem.ligacoes} ligação(ões)
+                  </span>
+                </div>
+                {passagem.text && (
+                  <p className="mt-0.5 font-serif text-sm leading-relaxed text-[var(--dalet-ink)]">
+                    {passagem.text}
+                  </p>
+                )}
+                <p className="mt-0.5 text-[11px] text-[var(--dalet-ink-subtle)]">
+                  {passagem.motivoRotulo}
+                </p>
+              </article>
+            ))}
+            <p className="text-[11px] text-[var(--dalet-ink-subtle)]">
+              {pagina.relacionadasAtribuicao}
+            </p>
+          </div>
+        ) : (
+          <p className="text-sm text-[var(--dalet-ink-muted)]">
+            {pagina.relacionadasIndisponiveis
+              ? 'Não foi possível consultar as passagens relacionadas agora; os sentidos acima continuam válidos.'
+              : 'Sem passagens relacionadas por referência cruzada para as ocorrências acima.'}
           </p>
         )}
       </section>

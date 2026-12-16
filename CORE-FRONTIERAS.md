@@ -216,3 +216,13 @@ Mesma fronteira da camada 1: `semanticaService.ts` continua dono
 (`root_code`/`pos_category` via dono do Strong), contrato ampliado
 em `core/semanticaContrato.ts` (`PalavraLigada`), painel preguiçoso
 com navegação interna por código. Baseline inalterada.
+
+## Sistema semântico — camada 3 passagens relacionadas (publicação aprovada)
+
+Mesma fronteira das camadas 1–2: `semanticaService.ts` continua dono
+único, agora também das passagens relacionadas, consultando a RPC de
+referências cruzadas pelo portal de dados (sem importar a ferramenta
+de referências cruzadas nem o serviço dela), contrato ampliado em
+`core/semanticaContrato.ts` (`PassagemRelacionada`), painel
+preguiçoso. Sem IA e sem ligação temática inventada: só destino real
+da base, fora da contagem da palavra. Baseline inalterada: 78/1.
