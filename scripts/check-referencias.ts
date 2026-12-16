@@ -6,7 +6,10 @@
  * Casos controlados + contagem real sobre os comentários clássicos
  * e as leituras de Mackintosh/Spurgeon da Biblioteca.
  */
-import { referenciasNoTexto, segmentarReferencias } from '../src/dalet/core/referenciasNoTexto';
+import {
+  referenciasNoTexto,
+  segmentarReferencias,
+} from '../src/dalet/core/referenciasNoTexto';
 import {
   CLASSIC_COMMENTARY_AUTHORS,
   CLASSIC_COMMENTARY_SECTIONS,

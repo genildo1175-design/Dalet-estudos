@@ -178,6 +178,11 @@ export function BibliotecaLeituraView({
   }
 
   const favorito = progresso[item.id]?.favorito === true;
+  // Sem botões de referência no fim da parte nem rodapé “Confira
+  // nas Escrituras” (decisão de Genildo, 15 dez 2026: tirar todos,
+  // inclusive os só-no-fim). Fica só texto, subtítulo dourado e
+  // links clicáveis no meio do texto. Os dados de referência
+  // continuam no acervo; só a apresentação saiu.
   // Referência mencionada no meio do texto abre no Leitor, no lugar
   // onde está escrita (antes só havia os botões no fim da parte).
   const abrirReferenciaNoTexto = (ref: {
@@ -326,20 +331,6 @@ export function BibliotecaLeituraView({
                   />
                 </blockquote>
               ) : null}
-              {parte.referencias && parte.referencias.length > 0 ? (
-                <p className="dalet-biblioteca-nao-imprimir flex flex-wrap gap-2">
-                  {parte.referencias.map((ref) => (
-                    <button
-                      key={`${ref.bookId}-${ref.chapter}-${ref.verse}-${ref.rotulo}`}
-                      type="button"
-                      onClick={() => onAbrirReferencia(ref)}
-                      className="inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 text-sm font-semibold text-[var(--dalet-gold-700)]"
-                    >
-                      {ref.rotulo}
-                    </button>
-                  ))}
-                </p>
-              ) : null}
             </div>
           </section>
         ))}
@@ -382,25 +373,6 @@ export function BibliotecaLeituraView({
 
       {/* Referências e próximos passos */}
       <footer className="mt-12 space-y-5 border-t border-[var(--dalet-border)] pt-6">
-        {leitura.referencias.length > 0 ? (
-          <div className="space-y-3">
-            <h3 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
-              Confira nas Escrituras
-            </h3>
-            <div className="dalet-biblioteca-nao-imprimir flex flex-wrap gap-2">
-              {leitura.referencias.map((ref) => (
-                <button
-                  key={`${ref.bookId}-${ref.chapter}-${ref.verse}-${ref.rotulo}`}
-                  type="button"
-                  onClick={() => onAbrirReferencia(ref)}
-                  className="inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 text-sm font-semibold text-[var(--dalet-gold-700)]"
-                >
-                  {ref.rotulo}
-                </button>
-              ))}
-            </div>
-          </div>
-        ) : null}
         {onVerFichaCompleta ? (
           <button
             type="button"
