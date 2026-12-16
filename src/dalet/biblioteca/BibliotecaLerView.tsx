@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { DaletIcon, DaletSearchInput, EmptyState } from '../ui';
 import { arteDaChave } from './bibliotecaCapas';
 import { BibliotecaCapa, BibliotecaPrateleira } from './BibliotecaCapa';
+import { BibliotecaHero } from './BibliotecaHero';
 import {
   estaComecado,
   type BibliotecaProgressoMapa,
@@ -170,6 +171,17 @@ export function BibliotecaLerView({
         )
       ) : (
         <>
+          {/* Estante desenhada: cada prateleira real é um livro clicável */}
+          <BibliotecaHero
+            contagens={Object.fromEntries(
+              BIBLIOTECA_COLECOES.map((colecao) => [
+                colecao.id,
+                itens.filter((i) => i.colecaoId === colecao.id).length,
+              ]),
+            )}
+            onAbrirColecao={onAbrirColecao}
+          />
+
           {/* Destaque ilustrado da coleção do dia */}
           <section
             aria-label={`Destaque: ${destaque.titulo}`}
