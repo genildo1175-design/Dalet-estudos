@@ -1,6 +1,6 @@
 /**
  * Prova da Biblioteca: toda leitura do catálogo tem fonte real e
- * os textos preguiçosos (Mackintosh Gênesis 1–26 e Spurgeon)
+ * os textos preguiçosos (Mackintosh Gênesis 1–35 e Spurgeon)
  * montam com partes e palavras. Nasceu do erro relatado em
  * 16 dez 2026 (“não foi possível montar esta leitura” no
  * Mackintosh): o texto existia, mas nada provava a ligação
@@ -22,14 +22,14 @@ function afirmar(condicao: boolean, rotulo: string) {
 }
 
 
-// Mackintosh: 22 leituras cobrindo Gênesis 1–26, texto completo.
-afirmar(NOTAS_MACKINTOSH.length === 22, 'Mackintosh tem 22 leituras');
+// Mackintosh: 27 leituras cobrindo Gênesis 1–35, texto completo.
+afirmar(NOTAS_MACKINTOSH.length === 27, 'Mackintosh tem 27 leituras');
 afirmar(
   NOTAS_MACKINTOSH.every((nota) => nota.textoCompleto),
-  'Mackintosh Gênesis 1–26 em texto completo',
+  'Mackintosh Gênesis 1–35 em texto completo',
 );
 const capitulos = NOTAS_MACKINTOSH.map((nota) => nota.referencia).join(' ');
-for (const esperado of ['Gênesis 1', 'Gênesis 2', 'Gênesis 3', 'Gênesis 4–5', 'Gênesis 6–9', 'Gênesis 10', 'Gênesis 11', 'Gênesis 12', 'Gênesis 13', 'Gênesis 14', 'Gênesis 15', 'Gênesis 16', 'Gênesis 17', 'Gênesis 18', 'Gênesis 19', 'Gênesis 20', 'Gênesis 21', 'Gênesis 22', 'Gênesis 23', 'Gênesis 24', 'Gênesis 25', 'Gênesis 26']) {
+for (const esperado of ['Gênesis 1', 'Gênesis 2', 'Gênesis 3', 'Gênesis 4–5', 'Gênesis 6–9', 'Gênesis 10', 'Gênesis 11', 'Gênesis 12', 'Gênesis 13', 'Gênesis 14', 'Gênesis 15', 'Gênesis 16', 'Gênesis 17', 'Gênesis 18', 'Gênesis 19', 'Gênesis 20', 'Gênesis 21', 'Gênesis 22', 'Gênesis 23', 'Gênesis 24', 'Gênesis 25', 'Gênesis 26', 'Gênesis 27', 'Gênesis 28', 'Gênesis 29–31', 'Gênesis 32–34', 'Gênesis 35']) {
   afirmar(capitulos.includes(esperado), `Mackintosh cobre ${esperado}`);
 }
 for (const nota of NOTAS_MACKINTOSH) {

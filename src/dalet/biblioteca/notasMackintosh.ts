@@ -7,17 +7,18 @@
  * "Notes on the Book of Genesis", primeira edição americana
  * (Filadélfia, 1863), texto via Project Gutenberg nº 37915.
  * Decisão de Genildo (15 dez 2026): texto COMPLETO, lote a lote,
- * substituindo os resumos. Gênesis 1–26 já são o texto integral
+ * substituindo os resumos. Gênesis 1–35 já são o texto integral
  * traduzido por IA, não revisado (textoCompleto: true em todas
  * as leituras atuais). Nenhuma tradução portuguesa moderna
- * consultada. Plano: completar Gênesis 27–50 e depois o
+ * consultada. Plano: completar Gênesis 36–50 e depois o
  * restante do Pentateuco, lote a lote.
  *
- * Cobertura atual: Gênesis 1–26, nas divisões do próprio
+ * Cobertura atual: Gênesis 1–35, nas divisões do próprio
  * Mackintosh (capítulos 4–5 e 6–9 agrupados por ele; XII–XXVI
- * um capítulo por leitura, lotes de 16 dez 2026). O restante
- * do livro (Gênesis 27–50) fica para lotes seguintes — nada aqui
- * finge o livro inteiro.
+ * um capítulo por leitura; XXVII–XXXV agrupado no original,
+ * lote de 16 dez 2026 nas divisões internas do autor: 27, 28,
+ * 29–31, 32–34 e 35). O restante do livro (Gênesis 36–50)
+ * fica para lotes seguintes — nada aqui finge o livro inteiro.
  *
  * Perspectiva: Mackintosh escreve a partir da leitura dos Irmãos
  * (dispensacionalista). O selo de perspectiva na tela é decisão de
@@ -341,6 +342,71 @@ export const NOTAS_MACKINTOSH: NotaMackintoshMeta[] = [
     supportRefs: ['Gênesis 26:1', 'Gênesis 26:12', 'Gênesis 26:23-25', 'Isaías 1:16-17'],
     fonteUrl: FONTE_URL,
   },
+  {
+    id: 'mackintosh-genesis-27',
+    tituloPt: 'Gênesis 27 — Jacó: o propósito da graça e a natureza que trama',
+    divisaoOriginal: 'Chapters XXVII–XXXV (porção de Gênesis 27)',
+    referencia: 'Gênesis 27',
+    tema: 'A eleição da graça contra a astúcia humana na bênção de Jacó',
+    resumoPt:
+      'Texto completo da porção de Gênesis 27 do bloco XXVII–XXXV, agrupado no original e seguido aqui nas divisões internas do autor, incluindo a introdução à história de Jacó, a retomada de Gênesis 25:21-23 e a nota do autor. Mackintosh lê o capítulo como o contraste entre o propósito eterno de Deus segundo a eleição da graça (“o maior servirá ao menor”; “Jacó amei, mas Esaú odiei”) e a natureza tramando em Isaque, Rebeca, Jacó e Esaú, com a dependência perfeita do Senhor Jesus como contraponto.',
+    palavras: 3893,
+    textoCompleto: true,
+    supportRefs: ['Gênesis 25:21-23', 'Romanos 9:11-13', 'Gênesis 27:33', 'Hebreus 12:16-17'],
+    fonteUrl: FONTE_URL,
+  },
+  {
+    id: 'mackintosh-genesis-28',
+    tituloPt: 'Gênesis 28 — Betel: a escada, a graça sem condição e o voto de Jacó',
+    divisaoOriginal: 'Chapter XXVIII (no bloco XXVII–XXXV)',
+    referencia: 'Gênesis 28',
+    tema: 'A graça soberana revelada ao fugitivo e a barganha de quem ainda não chegou ao fim de si mesmo',
+    resumoPt:
+      'Texto completo do Capítulo XXVIII, divisão interna do bloco XXVII–XXXV agrupado no original. Jacó sai de Berseba colhendo o fruto da sua conduta; adormecido sobre uma pedra, recebe a visão da escada e promessas sem nenhum “se”; ao despertar, teme diante da casa de Deus e responde com um voto de barganha — “se Deus for comigo… pão para comer e roupa para vestir”.',
+    palavras: 2710,
+    textoCompleto: true,
+    supportRefs: ['Filipenses 4:5-7', 'Oseias 2:18-23', 'João 1:51', 'Salmo 27:4'],
+    fonteUrl: FONTE_URL,
+  },
+  {
+    id: 'mackintosh-genesis-29-31',
+    tituloPt: 'Gênesis 29–31 — Jacó em Harã: barganhas com Labão e a graça que o suporta',
+    divisaoOriginal: 'Chapters XXIX–XXXI (no bloco XXVII–XXXV)',
+    referencia: 'Gênesis 29–31',
+    tema: 'Vinte anos de barganhas em Harã, ignorância da graça e a graça que toma Jacó como ele é',
+    resumoPt:
+      'Texto completo dos Capítulos XXIX–XXXI, divisão interna do bloco XXVII–XXXV: Gênesis 29–31 tratados juntos pelo autor, sem divisão capítulo a capítulo, incluindo a nota longa do autor sobre eleição e reprovação. Jacó, que respondeu a Betel com um “se”, passa vinte anos negociando com Labão — esposas, salários, varas e fuga — sem confiar na promessa; a diferença entre Jacó e Labão é obra de Deus (“vasos de misericórdia” × “vasos de ira”), e a graça o suporta até o coração ser estabelecido nela.',
+    palavras: 2730,
+    textoCompleto: true,
+    supportRefs: ['Gênesis 29:1', 'Romanos 9:22-23', 'Números 23:21', 'Hebreus 13:9'],
+    fonteUrl: FONTE_URL,
+  },
+  {
+    id: 'mackintosh-genesis-32-34',
+    tituloPt: 'Gênesis 32–34 — Peniel e Siquém: o homem que lutou com Jacó',
+    divisaoOriginal: 'Chapter XXXII (no bloco XXVII–XXXV, cobrindo Gênesis 32–34)',
+    referencia: 'Gênesis 32–34',
+    tema: 'Planejamento e incredulidade vencidos ao ficar sozinho com Deus; o abraço de Esaú; parar aquém em Sucote e Siquém e colher o fruto',
+    resumoPt:
+      'Texto completo do Capítulo XXXII, divisão interna do bloco XXVII–XXXV cobrindo Gênesis 32–34, incluindo a nota do autor. Mackintosh lê o trecho como o fim do manejo de Jacó: tocado na coxa, ele se apega a Deus e recebe o nome Israel; mas, parando em Sucote e Siquém em vez de Betel, colhe a desonra de Diná e a violência dos filhos.',
+    palavras: 4436,
+    textoCompleto: true,
+    supportRefs: ['Gênesis 32:24-28', 'Gênesis 33:4', 'Gênesis 33:17-20', 'Gênesis 34:30'],
+    fonteUrl: FONTE_URL,
+  },
+  {
+    id: 'mackintosh-genesis-35',
+    tituloPt: 'Gênesis 35 — De volta a Betel: restauração e a casa de Deus',
+    divisaoOriginal: 'Chapter XXXV (fecho do bloco XXVII–XXXV)',
+    referencia: 'Gênesis 35',
+    tema: 'O chamado de volta a Betel como princípio divino da restauração; o mal só discernido diante da casa de Deus; Benoni/Benjamim como juízo da natureza e da fé',
+    resumoPt:
+      'Texto completo do Capítulo XXXV, fecho do bloco XXVII–XXXV agrupado no original. Mackintosh lê Gênesis 35 como o retorno de Jacó ao padrão mais alto: em Siquém o mal se acumulou sem ser julgado; diante da “casa de Deus” os deuses estranhos são postos de lado e a adoração sobe de El-Elohe-Israel para El-Betel. Fecha com a promessa renovada e o contraste entre Benoni, filho da dor, e Benjamim, filho da mão direita.',
+    palavras: 1630,
+    textoCompleto: true,
+    supportRefs: ['Apocalipse 2:5', 'Gênesis 33:20', '1 Samuel 15:17', '1 Pedro 2:4-5'],
+    fonteUrl: FONTE_URL,
+  },
 ];
 
 const CARREGADORES: Record<
@@ -369,6 +435,11 @@ const CARREGADORES: Record<
   'mackintosh-genesis-24': () => import('./mackintosh/mackintosh-genesis-24'),
   'mackintosh-genesis-25': () => import('./mackintosh/mackintosh-genesis-25'),
   'mackintosh-genesis-26': () => import('./mackintosh/mackintosh-genesis-26'),
+  'mackintosh-genesis-27': () => import('./mackintosh/mackintosh-genesis-27'),
+  'mackintosh-genesis-28': () => import('./mackintosh/mackintosh-genesis-28'),
+  'mackintosh-genesis-29-31': () => import('./mackintosh/mackintosh-genesis-29-31'),
+  'mackintosh-genesis-32-34': () => import('./mackintosh/mackintosh-genesis-32-34'),
+  'mackintosh-genesis-35': () => import('./mackintosh/mackintosh-genesis-35'),
 };
 
 export async function carregarTextoMackintosh(

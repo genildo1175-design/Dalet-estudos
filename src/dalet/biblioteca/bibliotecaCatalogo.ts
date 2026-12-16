@@ -95,6 +95,24 @@ function variacaoDe(id: string): number {
   return soma % 6;
 }
 
+/**
+ * Arte de capa por leitura do Mackintosh (lote Gênesis 27–35,
+ * 16 dez 2026): as leituras novas não repetem a arte genérica do
+ * Pentateuco ("A entrega da Lei no monte Sinai"), cuja legenda não
+ * corresponde ao capítulo. Gênesis 28 usa "O sonho de Jacó"
+ * (Doré), que é a cena do capítulo; as demais usam a arte genérica
+ * de livro, com legenda verdadeira da obra. As leituras anteriores
+ * seguem como estavam — a correção das capas de Gênesis 25 e 26 é
+ * decisão separada de Genildo.
+ */
+const ARTE_MACKINTOSH_POR_LEITURA: Record<string, string> = {
+  'mackintosh-genesis-27': 'colecao:livros',
+  'mackintosh-genesis-28': 'personagens:patriarcas',
+  'mackintosh-genesis-29-31': 'colecao:livros',
+  'mackintosh-genesis-32-34': 'colecao:livros',
+  'mackintosh-genesis-35': 'colecao:livros',
+};
+
 function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
   const itens: BibliotecaItem[] = [];
 
@@ -153,12 +171,12 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
         ? 'Tradução por IA · não revisada · perspectiva dos Irmãos (dispensacionalista)'
         : 'Tradução/resumo por IA · não revisado · perspectiva dos Irmãos (dispensacionalista)',
       minutos: Math.max(1, Math.round(nota.palavras / 180)),
-      arteId: 'autor:C. H. Mackintosh',
+      arteId: ARTE_MACKINTOSH_POR_LEITURA[nota.id] ?? 'autor:C. H. Mackintosh',
       variacao: variacaoDe(nota.id),
       busca: normalizarBusca(
         `${nota.tituloPt} C. H. Mackintosh notas sobre o pentateuco comentario genesis ${nota.tema} ${nota.referencia} ${nota.supportRefs.join(' ')}`,
       ),
-      filtro: 'Gênesis 1–26',
+      filtro: 'Gênesis 1–35',
       fonteId: nota.id,
     });
   }
