@@ -697,3 +697,41 @@ Pedido de Genildo em 15 dez 2026 às 18:08 -03: nos comentários, toda menção 
 **Cobertura medida** (`scripts/check-referencias.ts`, 28 verificações, incluído no `npm run check` como `npm run referencias`): comentários clássicos 361 referências em 410 seções (Mackintosh 284, Clarke 21, JFB 14, Gill 14, Wesley 12, Barnes 9, Calvino 4, Henry 3, Spurgeon 0 na seção única; 337 com versículo e 24 só capítulo); Biblioteca: Mackintosh 282 e Spurgeon 6 nos parágrafos. Limites: referência só com versículo ("v. 16") ou capítulo genérico ("cap. 3") não linka por não ter livro; "Jo" sem acento cai em João (Jó exige acento); forma "1ª Coríntios" não reconhecida; prévia mostra até 3 versículos da faixa.
 
 **Validação local:** `npm run check` verde (cerca sem violação nova, baseline 78/2 inalterada; portal 20; referências 28; `tsc --noEmit` 0 erros; build OK); pacote inicial 354.078 B (+54 B). Sem prova visual/interativa/celular — teste de Genildo após aprovação/publicação: passar o mouse numa referência no comentário (prévia), clicar e cair no versículo, no celular primeiro toque prévia e segundo abre, subtítulos dourados.
+
+
+## Core isolado — Lote 4: Strong com dono único (15 dez 2026 — publicação aprovada por Genildo)
+
+Preparado localmente a pedido de Genildo; publicação aprovada por ele em
+15 dez 2026 às 21:24 -03. Novo
+`src/dalet/core/strongService.ts` é o único lugar do cliente que consulta
+a base Strong real (verbete por código, busca, linhas de `strong_entries`,
+RPCs de léxico hebraico/grego), sobre o portal de dados, com cache
+compartilhado e resultado tipado: `ok` / `absent` (ausência real) /
+`invalid` / `not_configured` / `error`. Falha de consulta nunca vira
+ausência e não fica no cache — corrige a causa provável do defeito
+intermitente do H7225, em que `fetchStrongEntry` apagava o erro e a ficha
+mostrava "não encontrada". Na ficha da palavra, falha mostra erro com
+"Tentar de novo"; ausência real continua "Ficha não encontrada".
+
+Migrados para o dono: ficha (`WordStudySheet`), painel do Leitor/Chave
+Exegética (`ReaderStudyPanel`), Dicionário Strong, Léxico Hebraico e
+Grego (RPC crua pelo dono), Descobrir, palavras-chave do Descobrir
+passagem, significados da faixa interlinear, contagem de ocorrências
+(`wordStudyService`), Laboratório de Exegese, busca universal
+(`parseStrongCode`) e assistente no cliente (verbete real primeiro,
+amostra demonstrativa rotulada só como fallback). Workspace entra pelos
+painéis que reaproveitam essas peças. As amostras demonstrativas e as
+reexportações de compatibilidade ficam em
+`services/strongLexiconService.ts`, sem consulta. O servidor (`api/`)
+continua fronteira separada e consulta a mesma tabela pela sua via; o
+contrato compartilhado é o formato da base. Ocorrências por código na
+concordância continuam do domínio da concordância.
+
+Cerca: regra nova proíbe consulta Strong fora do dono no cliente;
+baseline inalterada em 78 arestas / 2 arquivos. Prova
+`scripts/check-strong.ts` (`npm run strong`, no `npm run check`) com
+casos controlados sem rede real. Sem prova visual/interativa/celular —
+teste de Genildo após aprovação/publicação: abrir "princípio" em
+Gênesis 1:1 (H7225), ficha do Dicionário, léxicos e faixa interlinear
+iguais; em falha de rede, erro com "Tentar de novo" em vez de "não
+encontrada".
