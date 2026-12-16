@@ -759,3 +759,40 @@ inválido é recusado. Prova `scripts/check-destinos.ts`
 inalterada 78/2. Pacote inicial 354.194 B (+71 B). Sem prova
 visual/celular — teste após publicar: busca abrindo item exato,
 menu Biblioteca, Strong pela ficha, voltar do navegador.
+
+## Botões de referência no fim da leitura removidos (15 dez 2026 — publicação aprovada por Genildo)
+
+Pedido de Genildo em 15 dez 2026 às 21:57 -03, com print do celular
+(Mackintosh Gênesis 1), e decisão às 22:02 -03 de tirar **todos** os
+botões do fim, inclusive os só-no-fim, mesmo perdendo referências
+curadas que não aparecem no texto. Publicação aprovada por Genildo
+em 15 dez 2026 às 22:04 -03 (`package-lock.json` fora; piloto da
+Biblioteca intocado; sem SQL; `ci.yml` local desatualizado não tocado).
+
+**O que mudou:** em `BibliotecaLeituraView` saíram completamente os
+botões curados no fim de cada parte e o rodapé "Confira nas
+Escrituras", em todas as leituras da Biblioteca (Mackintosh,
+Spurgeon, Clássicos, Personagens, Povos e Livros). Fica só texto,
+subtítulo dourado e links clicáveis no meio do texto com prévia.
+Os dados de referência continuam no acervo/adaptadores; só a
+apresentação saiu. O filtro `referenciaJaEstaNoTexto` da preparação
+anterior (tirar só duplicados) virou código morto e foi removido do
+core e da prova. Descobrir e painel Comentários do Leitor não tinham
+botões equivalentes no fim; "Para conferir" dos esboços é texto, não
+botão, e ficou.
+
+**Contagem medida na preparação anterior** (botões que a tela
+mostrava, parte + rodapé, duplicados + só-no-fim = total que sai):
+Mackintosh 308; Spurgeon 73; Clássicos 113 (rodapé); Personagens
+310; Povos 45 (rodapé); Livros (Gênesis/João/Romanos) 139 — **total
+988 botões removidos** da apresentação. No print dele, a primeira
+parte de Gênesis 1 perde também Jó 38:1, que era o único só-no-fim
+daquela parte.
+
+**Validação local:** `npm run check` verde (cerca baseline 78/2;
+portal 20; Strong 17; referências 28; destinos 32; tipos 0 erros;
+build OK); pacote inicial inalterado (mudança no chunk preguiçoso da
+Biblioteca). Sem prova visual/celular — teste após publicar:
+Mackintosh Gênesis 1 e uma leitura de Spurgeon/Clássicos sem
+nenhuma fileira de botões no fim, subtítulo dourado e link no texto
+com prévia iguais.
