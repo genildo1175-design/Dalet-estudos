@@ -8,9 +8,9 @@ import {
   fetchCrossReferencesForVerse,
 } from '../services/crossReferencesService';
 import {
-  fetchStrongEntryFromSupabase,
+  strongService,
   type StrongLexicalEntry,
-} from '../services/strongLexiconService';
+} from '../core/strongService';
 import { getBookIdLookupCandidates } from '../services/studyContextBridge';
 import { splitDefinitionIntoSenses } from '../services/wordStudyService';
 import { createInterlinearProvider } from '../interlinear/interlinearProvider';
@@ -460,12 +460,12 @@ export function createExegesisProvider(): ExegesisDataProvider {
         new Set(tokens.map((t) => t.strongCode).filter(Boolean)),
       );
       const entryResults = await Promise.allSettled(
-        uniqueCodes.map((code) => fetchStrongEntryFromSupabase(code)),
+        uniqueCodes.map((code) => strongService.getEntry(code)),
       );
       const entriesByCode = new Map<string, StrongLexicalEntry>();
       entryResults.forEach((result, index) => {
-        if (result.status === 'fulfilled' && result.value) {
-          entriesByCode.set(uniqueCodes[index], result.value);
+        if (result.status === 'fulfilled' && result.value.status === 'ok') {
+          entriesByCode.set(uniqueCodes[index], result.value.entry);
         }
       });
 

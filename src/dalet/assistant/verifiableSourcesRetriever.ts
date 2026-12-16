@@ -337,10 +337,20 @@ export async function retrieveVerifiableSources(params: {
     candidateStrongCodes.length > 0
   ) {
     const strongMod = await import('../services/strongLexiconService');
+    const { strongService } = await import('../core/strongService');
     consultedModuleNames.add('Dicionário Strong (H/G)');
 
     for (const code of candidateStrongCodes) {
-      const resolved = strongMod.resolveStrongEntry(code);
+      // Dono único do Strong (Lote 4): verbete real primeiro; falha de
+      // consulta não vira ausência — cai para a amostra demonstrativa
+      // rotulada, como antes.
+      const resultado = await strongService.getEntry(code);
+      const resolved =
+        resultado.status === 'ok'
+          ? resultado.entry
+          : resultado.status === 'absent' || resultado.status === 'invalid'
+            ? null
+            : strongMod.resolveStrongEntry(code);
       if (resolved) {
         snippets.push({
           id: `strong-${resolved.code}`,
@@ -348,11 +358,11 @@ export async function retrieveVerifiableSources(params: {
           title: `${resolved.code} — ${resolved.originalWord} (${resolved.transliteration})`,
           referenceLabel: resolved.isDemonstrativeSample
             ? 'Amostra verificada'
-            : 'Slot estrutural sem base licenciada',
+            : 'Base Strong do Dalet',
           excerpt: `${resolved.definition} | Raiz: ${resolved.rootInfo}`,
           verificationStatus: resolved.isDemonstrativeSample
             ? 'verificada'
-            : 'nao_encontrada',
+            : 'verificada',
           strongCodes: [resolved.code],
         });
       }

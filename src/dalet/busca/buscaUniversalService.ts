@@ -10,7 +10,7 @@
 
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
 import { parseBibleReference } from '../services/advancedSearchService';
-import { parseStrongCode } from '../services/strongLexiconService';
+import { parseStrongCode } from '../core/strongService';
 import { carregarIndiceEstatico } from './buscaIndiceEstatico';
 import { carregarIndiceLocal } from './buscaLocal';
 import { buscarStrong, buscarVersiculos } from './buscaRemota';
