@@ -82,7 +82,8 @@ cada parte:
   `translation-comparator`, `workspace`. Várias já têm `contracts.ts` e provedor
   próprios — é o desenho certo, ainda não uniforme.
 - **Servidor** (`api/`): fronteira limpa, chave de IA só no servidor. De `src/`
-  só pode importar a zona `data` (acervo compartilhado).
+  só pode importar a zona `data` (acervo compartilhado) e o catálogo dos
+  66 livros do core (`core/biblicalBooks.ts`, contrato compartilhado).
 
 ## Regras da cerca
 
@@ -93,7 +94,7 @@ cada parte:
 3. `core/` não importa as pastas do núcleo antigo (`components`, `navigation`,
    `registry`, `services`, `types`, `ui`, `interfaces`, `data`).
 4. Ferramenta não importa outra ferramenta nem entrada; fala com o core.
-5. `api/` só importa `data` de `src/`.
+5. `api/` só importa `data` de `src/` e o catálogo `core/biblicalBooks.ts`.
 6. Supabase/REST (`/rest/v1`) no cliente só no portal de dados designado
    (`core/dataPortal.ts`); fora dele, só os arquivos da lista permitida da
    baseline (hoje só 1 do servidor `api/`). A biblioteca cliente do
@@ -109,6 +110,15 @@ cada parte:
    consulta a mesma tabela pela sua via — o contrato compartilhado é o
    formato da base, não código. Ocorrências por código na concordância
    continuam do domínio da concordância (RPC própria), não do Strong.
+8. Grafo do servidor (correção da IA, 15 dez 2026): todo import relativo
+   de valor alcançável de `api/` tem extensão explícita (`.ts`). O Node
+   ESM da Vercel não resolve import sem extensão: um único
+   `export * from '../core/biblicalBooks'` na reexportação em `data/`
+   derrubou todas as rotas `api/` com HTTP 500, sem `tsc` nem build
+   pegarem. A cerca varre o grafo (`scripts/check-servidor.mjs`,
+   `import type` fora por ser apagado) e `npm run servidor` ainda
+   importa as 5 rotas com Node puro, como a Vercel carrega. Sem
+   baseline: import sem extensão no grafo é erro, não dívida.
 
 ## Baseline: dívida explícita, só diminui
 

@@ -22,7 +22,17 @@
  *   hebrew-lexicon, hermeneutics, interlinear, morphology, notes, symbolism,
  *   syntax, tabernacle, translation-comparator, workspace.
  *   Feature NÃO importa outra feature nem entrada; fala com o core.
- * - api/ (servidor): só importa de src/ a zona data (acervo compartilhado).
+ * - api/ (servidor): só importa de src/ a zona data (acervo compartilhado)
+ *   e o catálogo dos 66 livros do core (core/biblicalBooks.ts, contrato
+ *   compartilhado — correção da IA de 15 dez 2026: o servidor apontava
+ *   para a reexportação em data/, que importava o core sem extensão).
+ *
+ * Grafo do servidor (correção da IA, 15 dez 2026): todo import relativo
+ * de valor alcançável de api/ precisa de extensão explícita (.ts) — o
+ * Node ESM da Vercel não resolve import sem extensão e a Function morre
+ * ao carregar (HTTP 500 em todas as rotas). A varredura é a de
+ * scripts/check-servidor.mjs (coletarGrafoServidor), que também importa
+ * as rotas com Node puro em `npm run servidor`.
  *
  * Supabase/REST: só o portal de dados do core (core/dataPortal.ts, lugar
  * designado desde o Lote 3) e os arquivos da lista permitida na baseline
@@ -49,6 +59,7 @@
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, normalize, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { coletarGrafoServidor } from './check-servidor.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BASELINE_PATH = join(ROOT, 'scripts', 'fronteiras-baseline.json');
@@ -61,6 +72,9 @@ const CORE_ANTIGO = new Set(['components', 'navigation', 'registry', 'services',
 const PORTAL_DADOS = 'src/dalet/core/dataPortal.ts';
 // Dono único do Strong no cliente (Lote 4).
 const DONO_STRONG = 'src/dalet/core/strongService.ts';
+// Único arquivo do core que o servidor pode importar: o catálogo dos
+// 66 livros, contrato compartilhado entre tela e api/ (15 dez 2026).
+const CATALOGO_SERVIDOR = 'src/dalet/core/biblicalBooks.ts';
 const FEATURE = new Set([
   'archaeology', 'assistant', 'atlas', 'biblioteca', 'busca', 'calendar', 'characters',
   'chronology', 'civilizations', 'commentary-library', 'concordance', 'cross-references',
@@ -136,7 +150,12 @@ function collect() {
       else if (fromKind === 'core' && (toKind === 'feature' || toKind === 'entry')) rule = 'core->feature';
       else if (fromKind === 'feature' && toKind === 'feature' && fromZone !== toZone) rule = 'feature->feature';
       else if (fromKind === 'feature' && toKind === 'entry') rule = 'feature->entrada';
-      else if (fromKind === 'api' && target.startsWith('src/') && toZone !== 'data') rule = 'api->src';
+      else if (
+        fromKind === 'api' &&
+        target.startsWith('src/') &&
+        toZone !== 'data' &&
+        target !== CATALOGO_SERVIDOR
+      ) rule = 'api->src';
       if (rule) edges.add(`${rule}: ${file} -> ${target}`);
     }
   }
@@ -144,6 +163,10 @@ function collect() {
 }
 
 const current = collect();
+// Grafo do servidor: import relativo de valor sem extensão alcançável
+// de api/ derruba todas as rotas na Vercel (15 dez 2026). Sem baseline:
+// é erro, não dívida.
+const servidorProblemas = coletarGrafoServidor(ROOT).problemas;
 const writeBaseline = process.argv.includes('--write-baseline');
 
 if (writeBaseline) {
@@ -154,6 +177,7 @@ if (writeBaseline) {
     const grown = [
       ...current.edges.filter((e) => !oldEdges.has(e)),
       ...current.restFiles.filter((f) => !oldRest.has(f)),
+      ...servidorProblemas,
     ];
     if (grown.length > 0) {
       console.error('RECUSADO: --write-baseline só diminui exceções. Novas violações encontradas:');
@@ -208,6 +232,10 @@ for (const file of current.strongFiles) {
   problems.push(
     `Consulta Strong fora do dono único (core/strongService.ts): ${file}`,
   );
+}
+
+for (const problema of servidorProblemas) {
+  problems.push(problema);
 }
 
 if (problems.length > 0) {
