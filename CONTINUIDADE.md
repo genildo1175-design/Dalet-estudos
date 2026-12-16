@@ -834,3 +834,51 @@ e worker do MapLibre no `dist`). Sem prova visual/celular — teste
 após publicar: abrir o app, Leitor ARC/CVC, busca de versículos com
 total, busca universal e Strong iguais, abertura mais leve no
 celular.
+
+## Correção da IA: import sem extensão no grafo do servidor (15 dez 2026 — publicação aprovada por Genildo às 22:52 -03)
+
+Genildo relatou em 15 dez 2026 às 22:48 -03 que a IA não respondia
+("A IA não respondeu agora…") no Assistente de investigação, com o
+restante do app funcionando. Diagnóstico: HTTP 500
+FUNCTION_INVOCATION_FAILED em todas as rotas `api/` — a função nem
+carregava. Causa: import relativo sem extensão alcançável do grafo do
+servidor, que o Node ESM da Vercel não resolve (no cliente o Vite
+resolve, por isso `tsc` e build passavam). Dois lugares: a
+reexportação `data/biblicalBooks.ts` -> `../core/biblicalBooks` (desde
+o Lote 3 do core, que moveu o catálogo para `core/`) e
+`data/assistantMedia.ts` -> `./wikimediaThumb`. Reproduzido
+localmente com Node puro: `ERR_MODULE_NOT_FOUND` em
+`core/biblicalBooks` ao importar a rota do assistente.
+
+**Correção (publicação aprovada):** `api/_lib/grounding.ts`
+e `api/_lib/bibleHandlers.ts` importam o catálogo direto de
+`src/dalet/core/biblicalBooks.ts` (sem passar pela reexportação);
+`assistantMedia.ts` importa `./wikimediaThumb.ts`; a reexportação em
+`data/biblicalBooks.ts` também ganhou a extensão, como defesa. A cerca
+passou a permitir ao servidor, de `src/`, a zona `data` e só esse
+catálogo do core.
+
+**Prova automática nova:** `scripts/check-servidor.mjs`
+(`npm run servidor`, dentro do `npm run check`) varre o grafo
+alcançável de `api/` seguindo imports de valor (estático, reexportação
+e dinâmico; `import type` fora, por ser apagado na compilação) e
+falha em import relativo sem extensão ou para arquivo inexistente;
+depois importa as 5 rotas com Node puro, como a Vercel carrega, sem
+chamar rede nem chave. A camada de varredura também entrou na cerca de
+fronteiras (que o CI roda), sem baseline: import sem extensão no
+grafo é erro, não dívida. Teste controlado: reintroduzir
+`./wikimediaThumb` sem extensão faz cerca e prova falharem nomeando o
+arquivo; restaurado, voltam a verde.
+
+**Limites:** prova local de carregamento; após a publicação aprovada,
+conferir no link uma pergunta no Assistente de investigação e as
+rotas da Bíblia.
+`package-lock.json` fora; piloto da Biblioteca intocado; `ci.yml`
+local desatualizado não tocado; sem SQL nem chaves.
+
+**Validação local:** `npm run check` verde (cerca baseline 78/1 com a
+varredura do grafo; servidor: 32 arquivos no grafo, nenhum import sem
+extensão, 5 rotas importadas com Node puro; portal 21; Strong 17;
+referências 28; destinos 32; tipos 0 erros; build OK, 5 músicas e
+worker do MapLibre no `dist`). Pacote inicial inalterado em
+354.194 B.
