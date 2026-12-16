@@ -735,3 +735,27 @@ teste de Genildo após aprovação/publicação: abrir "princípio" em
 Gênesis 1:1 (H7225), ficha do Dicionário, léxicos e faixa interlinear
 iguais; em falha de rede, erro com "Tentar de novo" em vez de "não
 encontrada".
+
+## Core isolado — Lote 5: destinos tipados (15 dez 2026 — publicação aprovada por Genildo)
+
+Preparado localmente em 15 dez 2026; publicação aprovada por Genildo às 21:43 -03. Novo
+`src/dalet/core/destinos.ts`: intenção tipada `DaletDestino`
+(versículo, comentário, Strong, busca, nota, estudo salvo, item da
+Biblioteca, leitura/coleção, livros, minha leitura, quiz, personagem,
+povo, lugar, cidade, autor, evento, artefato, festa, mês, símbolo,
+elemento, pessoa, comparação) com construtores `abrirVersiculo`,
+`abrirStrong`, `abrirNota`, `abrirLeitura`, `abrirPorId` etc.
+`onNavigateModule(módulo, destino)`, `initialDestino` e histórico de
+navegação migrados; produtores (busca universal, menu, Descobrir,
+início, Leitor, Pesquisa Avançada, painéis do Workspace) e
+consumidores (Leitor, Biblioteca, Strong, Pesquisa, notas, assistente,
+Atlas, calendário, personagens, povos, cronologia, arqueologia,
+comentários, genealogias, simbolismo, tabernáculo, quiz) falam a
+intenção, sem texto livre. Compatibilidade: `decodeDestinoLegado` /
+`lerDestinoSalvo` leem o texto antigo ("ref:gen:1:1:ARC", "nota:123",
+"ler:classicos") onde possa estar salvo, sem apagar dado; destino
+inválido é recusado. Prova `scripts/check-destinos.ts`
+(`npm run destinos`, no `npm run check`): 32 verificações. Baseline
+inalterada 78/2. Pacote inicial 354.194 B (+71 B). Sem prova
+visual/celular — teste após publicar: busca abrindo item exato,
+menu Biblioteca, Strong pela ficha, voltar do navegador.
