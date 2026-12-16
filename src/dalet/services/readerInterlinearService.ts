@@ -22,7 +22,7 @@
 import { createInterlinearProvider } from '../interlinear/interlinearProvider';
 import type { InterlinearWordToken } from '../data/interlinearData';
 import { firstDefinitionSense } from './discoverService';
-import { dataPortal } from '../core/dataPortal';
+import { strongService } from '../core/strongService';
 
 export type ReaderInterlinearStatus =
   | 'ready'
@@ -45,34 +45,26 @@ async function fetchMeaningsPt(
   codes: string[],
 ): Promise<Map<string, string>> {
   const meaningByCode = new Map<string, string>();
-  if (!dataPortal.isConfigured() || codes.length === 0) return meaningByCode;
+  if (!strongService.isConfigured() || codes.length === 0) {
+    return meaningByCode;
+  }
   // Lotes para a URL não estourar em capítulo longo (Salmo 119 tem
-  // centenas de códigos distintos).
-  const CHUNK = 120;
-  for (let i = 0; i < codes.length; i += CHUNK) {
-    const chunk = codes.slice(i, i + CHUNK);
-    const params = new URLSearchParams({
-      select: 'strong_number,definition_pt',
-      strong_number: `in.(${chunk.join(',')})`,
-      limit: String(CHUNK),
-    });
-    try {
-      const resultado = await dataPortal.table<
-        Array<{ strong_number: string; definition_pt: string | null }>
-      >('strong_entries', params);
-      if (resultado.status !== 'ok') continue;
-      const rows = resultado.data;
-      for (const row of rows) {
-        const definitionPt = row.definition_pt?.trim();
-        if (!definitionPt) continue;
-        meaningByCode.set(
-          row.strong_number.toUpperCase(),
-          firstDefinitionSense(definitionPt),
-        );
-      }
-    } catch {
-      // Sem os significados o original continua; nada é inventado.
-    }
+  // centenas de códigos distintos) — feitos pelo dono do Strong.
+  const resultado = await strongService.fetchRowsByCodes<{
+    strong_number: string;
+    definition_pt: string | null;
+  }>(codes, 'strong_number,definition_pt');
+  if (resultado.status !== 'ok') {
+    // Sem os significados o original continua; nada é inventado.
+    return meaningByCode;
+  }
+  for (const row of resultado.data) {
+    const definitionPt = row.definition_pt?.trim();
+    if (!definitionPt) continue;
+    meaningByCode.set(
+      row.strong_number.toUpperCase(),
+      firstDefinitionSense(definitionPt),
+    );
   }
   return meaningByCode;
 }

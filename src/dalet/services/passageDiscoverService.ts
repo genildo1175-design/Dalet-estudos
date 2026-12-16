@@ -11,6 +11,7 @@
  * honesto — nada é inventado.
  */
 import { dataPortal } from '../core/dataPortal';
+import { strongService } from '../core/strongService';
 import { getBiblicalTextService } from './biblicalTextService';
 import {
   fetchCrossReferencesForVerse,
@@ -96,21 +97,17 @@ async function fetchChapterKeywords(
     .slice(0, limit * 2);
   if (top.length === 0) return [];
 
-  const entryParams = new URLSearchParams({
-    select:
-      'strong_number,original_word,transliteration,definition_pt,definition_pt_status,occurrences_count',
-    strong_number: `in.(${top.map(([code]) => code).join(',')})`,
-  });
-  const resultadoEntradas = await dataPortal.table<
-    Array<{
-      strong_number: string;
-      original_word: string;
-      transliteration: string | null;
-      definition_pt: string | null;
-      definition_pt_status: string | null;
-      occurrences_count: number | null;
-    }>
-  >('strong_entries', entryParams);
+  const resultadoEntradas = await strongService.fetchRowsByCodes<{
+    strong_number: string;
+    original_word: string;
+    transliteration: string | null;
+    definition_pt: string | null;
+    definition_pt_status: string | null;
+    occurrences_count: number | null;
+  }>(
+    top.map(([code]) => code),
+    'strong_number,original_word,transliteration,definition_pt,definition_pt_status,occurrences_count',
+  );
   if (resultadoEntradas.status !== 'ok') return [];
   const entries = resultadoEntradas.data;
   const entryByCode = new Map(

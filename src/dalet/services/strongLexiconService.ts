@@ -1,52 +1,31 @@
-import { dataPortal } from '../core/dataPortal';
+/**
+ * Fallback demonstrativo do Strong + reexportações do dono único.
+ *
+ * Desde o Lote 4 do isolamento do core (15 dez 2026), TODA consulta à
+ * base Strong real mora em `core/strongService.ts` (verbete, busca,
+ * linhas da tabela, RPCs de léxico, cache e erro tipado). Este arquivo
+ * guarda só as amostras demonstrativas de fallback e reexporta tipos e
+ * funções para os importadores antigos não quebrarem de uma vez.
+ * Importador novo importa de `core/strongService` direto.
+ */
+import {
+  parseStrongCode,
+  strongService,
+  type StrongLexicalEntry,
+  type StrongLexiconArea,
+  type StrongSearchMode,
+} from '../core/strongService';
 
-export type StrongLexiconArea = 'hebraico' | 'grego';
-
-export type StrongSearchMode = 'all' | 'code' | 'original' | 'portuguese';
-
-export interface StrongOccurrenceItem {
-  id: string;
-  reference: string;
-  bookName: string;
-  chapter: number;
-  verse: number;
-  snippetNote: string;
-}
-
-export interface StrongDerivedRelation {
-  code: string;
-  originalWord: string;
-  transliteration: string;
-  relationLabel: string;
-}
-
-export interface StrongLexicalEntry {
-  code: string;
-  numericId: number;
-  area: StrongLexiconArea;
-  originalWord: string;
-  scriptText: string;
-  transliteration: string;
-  pronunciation: string;
-  rootInfo: string;
-  rootCode?: string;
-  partOfSpeech: string;
-  definition: string;
-  /** Origem da definição em português (Fase 1-PT): 'ia' = traduzida por IA,
-   * não revisada; 'revisada' = revisada por especialista; null/ausente =
-   * sem tradução, definição no inglês original de Strong. */
-  definitionPtStatus?: 'ia' | 'revisada' | null;
-  occurrences: StrongOccurrenceItem[];
-  /** Total real de ocorrências no interlinear (occurrences_count da
-   * base, via RPC ot/ntOccurrencesCount). Ausente nas amostras demo. */
-  occurrencesCount?: number;
-  derivedWords: StrongDerivedRelation[];
-  isDemonstrativeSample: boolean;
-  sourceNotice: string;
-}
-
-export const HEBREW_MAX_ID = 8674;
-export const GREEK_MAX_ID = 5624;
+export {
+  parseStrongCode,
+  HEBREW_MAX_ID,
+  GREEK_MAX_ID,
+  type StrongLexiconArea,
+  type StrongSearchMode,
+  type StrongOccurrenceItem,
+  type StrongDerivedRelation,
+  type StrongLexicalEntry,
+} from '../core/strongService';
 
 /**
  * FONTE PRIMÁRIA (desde dez/2026): base Strong real no Supabase
@@ -406,233 +385,29 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
 ];
 
 /**
- * Normaliza um identificador Strong válido (H0001-H8674 ou G0001-G5624).
- */
-export function parseStrongCode(
-  input: string,
-  fallbackArea?: StrongLexiconArea,
-): { code: string; area: StrongLexiconArea; numericId: number } | null {
-  const cleaned = input.trim().toUpperCase();
-  if (!cleaned) return null;
-
-  const match = cleaned.match(/^([HG])?(\d{1,4})$/);
-  if (!match) return null;
-
-  const prefix = (match[1] as 'H' | 'G' | undefined) ?? (fallbackArea === 'grego' ? 'G' : 'H');
-  const num = Number(match[2]);
-  const maxId = prefix === 'H' ? HEBREW_MAX_ID : GREEK_MAX_ID;
-
-  if (!Number.isInteger(num) || num < 1 || num > maxId) {
-    return null;
-  }
-
-  return {
-    code: `${prefix}${String(num).padStart(4, '0')}`,
-    area: prefix === 'H' ? 'hebraico' : 'grego',
-    numericId: num,
-  };
-}
-
-/**
- * Acesso à base Strong REAL no Supabase (RPCs criadas em
- * `supabase/migrations/002_strong_rpcs.sql`). Lê apenas as variáveis
- * públicas VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY — nunca service_role.
- * Lança erro em falha de rede/HTTP para que o chamador caia para o
- * acervo demonstrativo (fallback) — um RPC que responde com 0 itens NÃO
- * é erro: significa apenas que não há resultado para a busca.
+ * Acesso à base Strong REAL: delega ao dono único
+ * (`core/strongService.ts`). Lança o erro tipado em falha de
+ * rede/HTTP/configuração para que o chamador caia para o acervo
+ * demonstrativo (fallback) — ausência real devolve `null`, nunca é
+ * confundida com falha.
  */
 export function isSupabaseConfigured(): boolean {
-  return dataPortal.isConfigured();
+  return strongService.isConfigured();
 }
-
-interface RpcLexiconItem {
-  id: string;
-  hebrewWord?: string;
-  greekWord?: string;
-  transliteration?: string;
-  pronunciation?: string;
-  root?: {
-    consonants?: string;
-    transliteration?: string;
-    status?: string;
-    note?: string;
-    identifiable?: boolean;
-    rootForm?: string;
-  };
-  lexicalDefinitions?: string[];
-  definitionPtStatus?: 'ia' | 'revisada' | null;
-  partOfSpeech?: string;
-  otOccurrencesCount?: number;
-  ntOccurrencesCount?: number;
-  derivedWords?: Array<{
-    hebrewWord?: string;
-    greekWord?: string;
-    transliteration?: string;
-    strongNumber?: string;
-    relationNote?: string;
-  }>;
-  strongNumbers?: string[];
-  lexicalSource?: {
-    sourceName?: string;
-    licenseType?: string;
-    verificationNote?: string;
-    isDemonstrativeSpecimen?: boolean;
-  };
-  lexicalSources?: Array<{ sourceName?: string; summaryNote?: string }>;
-}
-
-function mapRpcItemToEntry(item: RpcLexiconItem): StrongLexicalEntry {
-  const code = item.id.toUpperCase();
-  const area: StrongLexiconArea = code.startsWith('G') ? 'grego' : 'hebraico';
-  const originalWord = item.hebrewWord ?? item.greekWord ?? code;
-  const pronunciation = item.pronunciation?.trim()
-    ? item.pronunciation
-    : 'Pronúncia não informada';
-  const root = item.root;
-  const rootInfo =
-    root?.consonants?.trim()
-      ? `Raiz ${root.consonants}${root.transliteration ? ` (${root.transliteration})` : ''}`
-      : (root?.note ?? 'Raiz ainda não mapeada nesta base.');
-  // A RPC monta `derivedWords` a partir de root_code; o derivado cuja
-  // nota é de raiz/derivação carrega o código da raiz.
-  const rootDerived = item.derivedWords?.find((d) =>
-    (d.relationNote ?? '').startsWith('Raiz/derivação'),
-  );
-  const verificationNote =
-    item.lexicalSource?.verificationNote ??
-    item.lexicalSources?.[0]?.summaryNote ??
-    '';
-  const sourceName =
-    item.lexicalSource?.sourceName ??
-    item.lexicalSources?.[0]?.sourceName ??
-    'Strong — Open Scriptures (domínio público)';
-  const definition =
-    item.lexicalDefinitions?.[0] ?? 'Definição não disponível nesta edição.';
-  return {
-    code,
-    numericId: Number(code.slice(1)) || 0,
-    area,
-    originalWord,
-    scriptText: originalWord,
-    transliteration: item.transliteration ?? '',
-    pronunciation,
-    rootInfo,
-    rootCode: rootDerived?.strongNumber,
-    partOfSpeech: item.partOfSpeech ?? 'Não classificado',
-    definition,
-    definitionPtStatus: item.definitionPtStatus ?? null,
-    occurrences: [],
-    occurrencesCount: item.otOccurrencesCount ?? item.ntOccurrencesCount,
-    derivedWords: (item.derivedWords ?? []).map((d) => ({
-      code: d.strongNumber ?? '',
-      originalWord: d.hebrewWord ?? d.greekWord ?? '',
-      transliteration: d.transliteration ?? '',
-      relationLabel: d.relationNote ?? '',
-    })),
-    isDemonstrativeSample: false,
-    // Com definition_pt (Fase 1-PT), a RPC devolve a definição em
-    // português e o status dela; sem PT, devolve o inglês original.
-    // O aviso honesto da RPC é exibido na ficha nos dois casos.
-    sourceNotice: verificationNote
-      ? `${verificationNote} Fonte: ${sourceName}.`
-      : `Fonte: ${sourceName}. Definição original em inglês (Strong); tradução para o português ainda não revisada.`,
-  };
-}
-
-async function callLexiconRpc(
-  area: StrongLexiconArea,
-  term: string,
-  mode: string,
-  limit: number,
-  offset: number,
-  signal?: AbortSignal,
-): Promise<{ items: RpcLexiconItem[]; totalCount: number }> {
-  const rpc =
-    area === 'hebraico'
-      ? 'dalet_hebrew_lexicon_search'
-      : 'dalet_greek_lexicon_search';
-  const { data: payload } = await dataPortal.rpcOrThrow<{
-    items?: RpcLexiconItem[];
-    total_count?: number;
-  }>(
-    rpc,
-    {
-      p_term: term.trim(),
-      p_mode: mode,
-      p_pos: null,
-      p_limit: limit,
-      p_offset: offset,
-    },
-    {
-      signal,
-      notConfiguredMessage: 'Supabase não configurado.',
-      httpMessage: (status) => `RPC ${rpc} retornou HTTP ${status}.`,
-    },
-  );
-  const items = Array.isArray(payload?.items) ? payload.items : [];
-  return {
-    items,
-    totalCount:
-      typeof payload?.total_count === 'number' ? payload.total_count : items.length,
-  };
-}
-
-// Cache compartilhado em memória, por código normalizado (ex.: 'H7225'),
-// para todos os chamadores desta função (Leitor, Dicionário, Exegese):
-// a mesma ficha não é buscada de novo na rede a cada abertura. Guarda a
-// Promise, então pedidos simultâneos do mesmo código viram uma consulta
-// só. Falha NÃO fica guardada: se a consulta rejeitar, a entrada sai do
-// cache e a próxima tentativa consulta de novo (comportamento atual).
-// Resultado null (código válido fora da base) fica guardado, pois é
-// resposta definitiva da base. Teto simples com saída do mais antigo.
-const STRONG_ENTRY_CACHE_MAX = 200;
-const strongEntryCache = new Map<
-  string,
-  Promise<StrongLexicalEntry | null>
->();
 
 /**
- * Busca UM verbete na base Strong real, por código (ex.: 'H1254', 'G3056').
- * Lança erro se o Supabase não estiver configurado ou a RPC falhar.
- * Retorna null quando o código é válido mas não existe na base
- * (ex.: números gregos nunca atribuídos por Strong, como G2717).
+ * Busca UM verbete na base Strong real, por código (ex.: 'H1254').
+ * `null` só quando o código é válido mas não existe na base.
  */
 export async function fetchStrongEntryFromSupabase(
   code: string,
 ): Promise<StrongLexicalEntry | null> {
-  const parsed = parseStrongCode(code);
-  if (!parsed) return null;
-
-  const cached = strongEntryCache.get(parsed.code);
-  if (cached) return cached;
-
-  const request = (async (): Promise<StrongLexicalEntry | null> => {
-    const { items } = await callLexiconRpc(parsed.area, parsed.code, 'strong', 1, 0);
-    const found = items.find((item) => item.id.toUpperCase() === parsed.code);
-    return found ? mapRpcItemToEntry(found) : null;
-  })();
-
-  if (strongEntryCache.size >= STRONG_ENTRY_CACHE_MAX) {
-    const oldestKey = strongEntryCache.keys().next().value;
-    if (oldestKey) {
-      strongEntryCache.delete(oldestKey);
-    }
-  }
-  strongEntryCache.set(parsed.code, request);
-  request.catch(() => {
-    if (strongEntryCache.get(parsed.code) === request) {
-      strongEntryCache.delete(parsed.code);
-    }
-  });
-  return request;
+  return strongService.getEntryOrThrow(code);
 }
 
 /**
- * Pesquisa na base Strong real. O modo do Dicionário é traduzido para o
- * modo da RPC: 'code' -> 'strong', 'original' -> 'hebrew'/'greek',
- * 'portuguese' -> 'portuguese', 'all' -> 'all'. Lança erro se o Supabase
- * não estiver configurado ou a RPC falhar (para o chamador usar o
- * fallback demonstrativo); 0 resultados NÃO é erro.
+ * Pesquisa na base Strong real (ver `strongService.searchEntries`).
+ * Lança o erro tipado na falha; 0 resultados NÃO é erro.
  */
 export async function searchStrongEntriesFromSupabase(
   area: StrongLexiconArea,
@@ -641,23 +416,7 @@ export async function searchStrongEntriesFromSupabase(
   pageSize = 20,
   signal?: AbortSignal,
 ): Promise<{ entries: StrongLexicalEntry[]; totalCount: number }> {
-  const rpcMode =
-    mode === 'code'
-      ? 'strong'
-      : mode === 'original'
-        ? area === 'hebraico'
-          ? 'hebrew'
-          : 'greek'
-        : mode;
-  const { items, totalCount } = await callLexiconRpc(
-    area,
-    query,
-    rpcMode,
-    pageSize,
-    0,
-    signal,
-  );
-  return { entries: items.map(mapRpcItemToEntry), totalCount };
+  return strongService.searchEntries(area, query, mode, pageSize, signal);
 }
 
 /**

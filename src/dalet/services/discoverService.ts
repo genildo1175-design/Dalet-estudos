@@ -1,9 +1,8 @@
 import {
   parseStrongCode,
-  searchStrongEntriesFromSupabase,
+  strongService,
   type StrongLexicalEntry,
-} from './strongLexiconService';
-import { dataPortal } from '../core/dataPortal';
+} from '../core/strongService';
 
 /**
  * Dados reais da tela Descobrir.
@@ -135,16 +134,10 @@ function mapRow(row: StrongEntryRow): DiscoverWord | null {
 async function fetchStrongRows(
   params: Record<string, string>,
 ): Promise<StrongEntryRow[]> {
-  const search = new URLSearchParams({ select: SELECT_FIELDS, ...params });
-  const { data: payload } = await dataPortal.tableOrThrow<unknown>(
-    'strong_entries',
-    search,
-    {
-      notConfiguredMessage: 'Supabase não configurado neste ambiente.',
-      httpMessage: (status) => `A base Strong respondeu HTTP ${status}.`,
-    },
-  );
-  return Array.isArray(payload) ? (payload as StrongEntryRow[]) : [];
+  return strongService.fetchRowsOrThrow<StrongEntryRow>({
+    select: SELECT_FIELDS,
+    ...params,
+  });
 }
 
 /** Busca os códigos da vitrine preservando a ordem editorial definida. */
@@ -266,7 +259,7 @@ export async function searchDiscoverWords(
 
   const settled = await Promise.allSettled(
     areas.map((area) =>
-      searchStrongEntriesFromSupabase(area, term, 'all', limit, signal),
+      strongService.searchEntries(area, term, 'all', limit, signal),
     ),
   );
 

@@ -6,9 +6,10 @@ import {
 import { dataPortal } from '../core/dataPortal';
 import { createInterlinearProvider } from '../interlinear/interlinearProvider';
 import {
-  fetchStrongEntryFromSupabase,
+  strongService,
+  type StrongEntryResult,
   type StrongLexicalEntry,
-} from './strongLexiconService';
+} from '../core/strongService';
 
 /**
  * Estudo da palavra clicada no Leitor + ocorrências dos Strong do
@@ -66,28 +67,11 @@ export async function searchStrongOccurrences(
 export async function fetchStrongOccurrenceCounts(
   codes: string[],
 ): Promise<Record<string, number>> {
-  const out: Record<string, number> = {};
-  if (!dataPortal.isConfigured() || codes.length === 0) return out;
-  const unique = [...new Set(codes.map((c) => c.toUpperCase()))];
-  try {
-    // A coluna é strong_number (a RPC do léxico a expõe como `code`,
-    // mas a tabela não tem coluna `code` — verificado ao vivo).
-    const params = new URLSearchParams({
-      select: 'strong_number,occurrences_count',
-      strong_number: `in.(${unique.join(',')})`,
-    });
-    const resultado = await dataPortal.table<
-      { strong_number: string; occurrences_count: number | null }[]
-    >('strong_entries', params);
-    if (resultado.status !== 'ok') return out;
-    const rows = resultado.data;
-    for (const row of rows) {
-      out[String(row.strong_number).toUpperCase()] = row.occurrences_count ?? 0;
-    }
-    return out;
-  } catch {
-    return out;
-  }
+  if (!strongService.isConfigured() || codes.length === 0) return {};
+  const resultado = await strongService.fetchOccurrenceCounts(codes);
+  // Contagem é dado secundário da ficha: sem resposta, fica sem
+  // contagem (a ficha em si distingue falha de ausência no dono).
+  return resultado.status === 'ok' ? resultado.data : {};
 }
 
 export interface VerseTokenStrong {
@@ -360,15 +344,26 @@ export async function enrichOccurrencesWithSamples(
   return enriched;
 }
 
-/** Ficha de um verbete Strong (palavra original, transliteração, definição). */
+/**
+ * Ficha de um verbete Strong, com resultado tipado do dono único:
+ * falha de consulta (`error`/`not_configured`) NUNCA vira ausência.
+ * Era o `catch` que devolvia `null` aqui a causa provável do defeito
+ * intermitente do H7225 ("Ficha não encontrada" em falha de rede).
+ */
+export async function fetchStrongEntryResult(
+  code: string,
+): Promise<StrongEntryResult> {
+  return strongService.getEntry(code);
+}
+
+/**
+ * Compatibilidade: verbete, `null` só na ausência real, erro tipado
+ * lançado na falha — sem apagar o erro.
+ */
 export async function fetchStrongEntry(
   code: string,
 ): Promise<StrongLexicalEntry | null> {
-  try {
-    return await fetchStrongEntryFromSupabase(code);
-  } catch {
-    return null;
-  }
+  return strongService.getEntryOrThrow(code);
 }
 
 // ---------------------------------------------------------------------------
