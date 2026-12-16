@@ -11,10 +11,10 @@
  * na prateleira (texto completo substituindo o resumo), a seção do
  * comentarista acompanha automaticamente, porque lê o mesmo arquivo.
  *
- * Cobertura honesta: só onde já há texto — Gênesis 1–20, todo
+ * Cobertura honesta: só onde já há texto — Gênesis 1–23, todo
  * ele o texto integral traduzido por IA, não revisado (fase 2 do
  * texto completo, 15 dez 2026, completou 4–11; lotes de 16 dez
- * 2026 acrescentaram XII–XV e XVI–XX). Fora de Gênesis 1–20,
+ * 2026 acrescentaram XII–XV, XVI–XX e XXI–XXIII). Fora de Gênesis 1–23,
  * Mackintosh simplesmente não aparece no acordeão, como os outros
  * autores parciais. Original em domínio público: "Notes on the
  * Book of Genesis", primeira edição americana (Filadélfia, 1863),
@@ -57,6 +57,9 @@ import genesis17 from '../biblioteca/mackintosh/mackintosh-genesis-17.ts';
 import genesis18 from '../biblioteca/mackintosh/mackintosh-genesis-18.ts';
 import genesis19 from '../biblioteca/mackintosh/mackintosh-genesis-19.ts';
 import genesis20 from '../biblioteca/mackintosh/mackintosh-genesis-20.ts';
+import genesis21 from '../biblioteca/mackintosh/mackintosh-genesis-21.ts';
+import genesis22 from '../biblioteca/mackintosh/mackintosh-genesis-22.ts';
+import genesis23 from '../biblioteca/mackintosh/mackintosh-genesis-23.ts';
 
 /** Faixa editorial de uma parte: [capítulo, versículo inicial, versículo final]. */
 type Faixa = readonly [chapter: number, verseStart: number, verseEnd: number];
@@ -246,6 +249,28 @@ const LEITURAS: LeituraMapeada[] = [
     faixas: [
       [20, 1, 2], [20, 1, 2], [20, 9, 10], [20, 11, 13],
       [20, 7, 7], [20, 3, 7], [20, 17, 18],
+    ],
+  },
+  {
+    texto: genesis21,
+    faixas: [
+      [21, 1, 1], [21, 2, 6], [21, 6, 9], [21, 9, 10], [21, 9, 10],
+      [21, 9, 10], [21, 8, 10], [21, 10, 10], [21, 10, 10], [21, 10, 11],
+    ],
+  },
+  {
+    texto: genesis22,
+    faixas: [
+      [22, 1, 2], [22, 2, 2], [22, 2, 2], [22, 3, 3], [22, 2, 3],
+      [22, 5, 5], [22, 6, 10], [22, 9, 12], [22, 12, 12], [22, 12, 12],
+      [22, 12, 12], [22, 14, 19], [22, 16, 18], [22, 16, 18],
+    ],
+  },
+  {
+    texto: genesis23,
+    faixas: [
+      [23, 3, 16], [23, 1, 2], [23, 3, 20], [23, 3, 6],
+      [23, 8, 16], [23, 6, 16],
     ],
   },
 ];
