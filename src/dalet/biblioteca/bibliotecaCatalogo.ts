@@ -158,7 +158,7 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
       busca: normalizarBusca(
         `${nota.tituloPt} C. H. Mackintosh notas sobre o pentateuco comentario genesis ${nota.tema} ${nota.referencia} ${nota.supportRefs.join(' ')}`,
       ),
-      filtro: 'Gênesis 1–15',
+      filtro: 'Gênesis 1–20',
       fonteId: nota.id,
     });
   }
