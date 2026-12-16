@@ -1279,3 +1279,31 @@ sincronização entre aparelhos, planos de leitura e lembretes —
 exigem conta/dado novo e decisão separada. `package-lock.json`
 fora; piloto intocado; `ci.yml` local não tocado; sem
 GitHub/deploy/SQL.
+
+## Biblioteca — estante desenhada (16 dez 2026 — publicação aprovada por Genildo)
+
+Pedido de Genildo à 01:37 -03, a partir de print dele como referência
+de arranjo apenas, sem copiar arte: banner hero escuro no topo da
+Biblioteca com estante de lombadas coloridas desenhadas em CSS
+próprio, sem imagem externa nem binário (a tentativa anterior com
+foto CC0 ficou só local, não ligada, e foi removida: arquivo
+`public/biblioteca/biblioteca-hero.jpg` apagado e entradas
+`biblioteca-hero`/`hero:biblioteca` retiradas de
+`bibliotecaCapas.ts`). Novo `biblioteca/BibliotecaHero.tsx` ligado
+no topo da aba Ler (`BibliotecaLerView.tsx`), antes do destaque do
+dia: “Sua estante · N leituras” com total real, “Escolha um livro e
+comece a ler”, seis lombadas reais clicáveis para o destino atual
+da coleção — Clássicos da fé, Sermões de Spurgeon, Notas de
+Mackintosh, Personagens da Bíblia, Povos e mundos e Conheça cada
+livro — nome escrito na lombada de baixo para cima, filetes
+dourados, alturas variadas, tábua da estante e contagem real por
+prateleira sob a tábua e no `aria-label` de cada livro. Celular:
+seis lombadas em fileira flexível sem rolagem horizontal da página,
+nome vertical legível; teclado com foco visível dourado; igual nos
+modos simples e estudo. Prova: `npm run check` verde inteiro;
+pacote inicial inalterado 362.569 B, Biblioteca preguiçosa
+77.658 B (antes 73,68 kB) só ao abrir. Sem prova visual/celular —
+teste após publicar: abrir Biblioteca nos dois modos, ler os nomes
+nas lombadas e tocar cada livro abrindo a prateleira certa.
+`package-lock.json` fora; piloto intocado; `ci.yml` local não
+tocado; sem SQL.
