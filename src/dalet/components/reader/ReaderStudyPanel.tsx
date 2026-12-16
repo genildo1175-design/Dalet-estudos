@@ -40,11 +40,11 @@ import {
   type PassageDiscovery,
 } from '../../services/passageDiscoverService';
 import { CROSS_REFERENCES_ATTRIBUTION } from '../../services/crossReferencesService';
+import { splitDefinitionIntoSenses } from '../../services/wordStudyService';
 import {
-  fetchStrongEntry,
-  splitDefinitionIntoSenses,
-} from '../../services/wordStudyService';
-import type { StrongLexicalEntry } from '../../services/strongLexiconService';
+  strongService,
+  type StrongLexicalEntry,
+} from '../../core/strongService';
 import type { SectionHeading } from '../../services/sectionHeadingsService';
 import { DaletBottomSheet } from '../../ui/DaletBottomSheet';
 import { TextoComReferencias } from '../TextoComReferencias';
@@ -497,6 +497,7 @@ function ExegeticalKey(props: PanelProps) {
   const [entries, setEntries] = useState<Record<string, StrongLexicalEntry>>(
     {},
   );
+  const [entriesError, setEntriesError] = useState<string | null>(null);
 
   const codes = useMemo(
     () =>
@@ -513,14 +514,23 @@ function ExegeticalKey(props: PanelProps) {
   useEffect(() => {
     let alive = true;
     if (codes.length === 0) return;
-    Promise.all(codes.map((code) => fetchStrongEntry(code))).then(
+    Promise.all(codes.map((code) => strongService.getEntry(code))).then(
       (results) => {
         if (!alive) return;
         const next: Record<string, StrongLexicalEntry> = {};
-        results.forEach((entry, i) => {
-          if (entry) next[codes[i]] = entry;
+        let falhou = false;
+        results.forEach((result, i) => {
+          if (result.status === 'ok') next[codes[i]] = result.entry;
+          else if (result.status === 'error' || result.status === 'not_configured') {
+            falhou = true;
+          }
         });
         setEntries(next);
+        setEntriesError(
+          falhou
+            ? 'Não foi possível consultar alguns verbetes Strong agora; os significados abaixo podem estar incompletos.'
+            : null,
+        );
       },
     );
     return () => {
@@ -576,6 +586,9 @@ function ExegeticalKey(props: PanelProps) {
 
       {tab === 'lexico' && (
         <div className="space-y-3">
+          {entriesError && (
+            <p className="text-sm text-[var(--dalet-ink-muted)]">{entriesError}</p>
+          )}
           {tokens === null ? (
             <p className="text-[var(--dalet-ink-muted)]">Consultando o interlinear…</p>
           ) : tokens.length === 0 ? (

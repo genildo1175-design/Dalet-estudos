@@ -4,16 +4,16 @@ import { StudyContextBanner } from '../components/StudyContextBanner';
 import {
   GREEK_MAX_ID,
   HEBREW_MAX_ID,
-  fetchStrongEntryFromSupabase,
-  isSupabaseConfigured,
   parseStrongCode,
-  resolveStrongEntry,
-  searchStrongEntries,
-  searchStrongEntriesFromSupabase,
+  strongService,
   type StrongLexicalEntry,
   type StrongLexiconArea,
   type StrongOccurrenceItem,
   type StrongSearchMode,
+} from '../core/strongService';
+import {
+  resolveStrongEntry,
+  searchStrongEntries,
 } from '../services/strongLexiconService';
 import {
   readStudyHandoffForModule,
@@ -166,7 +166,7 @@ export default function DicionarioStrongModule({
   );
 
   useEffect(() => {
-    if (!isSupabaseConfigured()) {
+    if (!strongService.isConfigured()) {
       setRemoteEntries(null);
       setRemoteDirectEntry(null);
       setDataSource('demo');
@@ -175,7 +175,7 @@ export default function DicionarioStrongModule({
     }
     let cancelled = false;
     setIsLoadingRemote(true);
-    searchStrongEntriesFromSupabase(activeArea, searchQuery, searchMode)
+    strongService.searchEntries(activeArea, searchQuery, searchMode)
       .then(({ entries, totalCount }) => {
         if (cancelled) return;
         setRemoteEntries(entries);
@@ -186,9 +186,12 @@ export default function DicionarioStrongModule({
         // Código digitado que não veio na página: busca direta na base.
         const parsed = parseStrongCode(searchQuery, activeArea);
         if (parsed && !entries.some((e) => e.code === parsed.code)) {
-          fetchStrongEntryFromSupabase(parsed.code)
-            .then((entry) => {
-              if (!cancelled && entry) setRemoteDirectEntry(entry);
+          strongService
+            .getEntry(parsed.code)
+            .then((result) => {
+              if (!cancelled && result.status === 'ok') {
+                setRemoteDirectEntry(result.entry);
+              }
             })
             .catch(() => {
               // Sem entrada direta: o fallback demo cobre abaixo.
@@ -220,19 +223,30 @@ export default function DicionarioStrongModule({
       setRemoteSelectedMissing(false);
       return;
     }
-    if (!isSupabaseConfigured()) {
+    if (!strongService.isConfigured()) {
       setRemoteSelectedEntry(null);
       setRemoteSelectedMissing(false);
       return;
     }
     let cancelled = false;
-    fetchStrongEntryFromSupabase(selectedCode)
-      .then((entry) => {
+    strongService
+      .getEntry(selectedCode)
+      .then((result) => {
         if (cancelled) return;
-        setRemoteSelectedEntry(entry);
-        // RPC respondeu sem o verbete: número válido, mas nunca
-        // atribuído por Strong (ex.: G2717) — não cair no demo.
-        setRemoteSelectedMissing(entry === null);
+        if (result.status === 'ok') {
+          setRemoteSelectedEntry(result.entry);
+          setRemoteSelectedMissing(false);
+        } else if (result.status === 'absent' || result.status === 'invalid') {
+          // Base respondeu sem o verbete: número válido, mas nunca
+          // atribuído por Strong (ex.: G2717) — não cair no demo.
+          setRemoteSelectedEntry(null);
+          setRemoteSelectedMissing(true);
+        } else {
+          // Falha de consulta não é ausência: fallback demo cobre,
+          // sem declarar o verbete inexistente.
+          setRemoteSelectedEntry(null);
+          setRemoteSelectedMissing(false);
+        }
       })
       .catch(() => {
         if (cancelled) return;
