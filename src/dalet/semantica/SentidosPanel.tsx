@@ -29,7 +29,35 @@ export function SentidosPanel({
   const [buscando, setBuscando] = useState(false);
   const [tentativa, setTentativa] = useState(0);
   const sequenciaRef = useRef(0);
-  const termoLimpo = termo.trim();
+  const termoProp = termo.trim();
+  // Camada 2: tocar numa palavra ligada abre os sentidos dela na
+  // mesma folha (pelo código), com voltar para a palavra anterior.
+  const [termoAtual, setTermoAtual] = useState(termoProp);
+  const [historico, setHistorico] = useState<string[]>([]);
+  const termoPropAnteriorRef = useRef(termoProp);
+  if (termoPropAnteriorRef.current !== termoProp) {
+    termoPropAnteriorRef.current = termoProp;
+    setTermoAtual(termoProp);
+    setHistorico([]);
+    setResultado(null);
+  }
+  const termoLimpo = termoAtual.trim();
+
+  const abrirLigada = (code: string) => {
+    setHistorico((antes) => [...antes, termoAtual]);
+    setResultado(null);
+    setTermoAtual(code);
+  };
+  const voltar = () => {
+    setHistorico((antes) => {
+      const anterior = antes[antes.length - 1];
+      if (anterior !== undefined) {
+        setResultado(null);
+        setTermoAtual(anterior);
+      }
+      return antes.slice(0, -1);
+    });
+  };
 
   useEffect(() => {
     const controller = new AbortController();
@@ -115,6 +143,11 @@ export function SentidosPanel({
   const { pagina } = resultado;
   return (
     <div className="space-y-3">
+      {historico.length > 0 && (
+        <DaletButton variant="secondary" size="sm" onClick={voltar}>
+          ← Voltar para “{historico[historico.length - 1]}”
+        </DaletButton>
+      )}
       <div>
         <h3 className="text-sm font-semibold text-[var(--dalet-olive-950)]">
           {pagina.sentidos.length} sentido(s) de “{pagina.termo}” pelo
@@ -212,6 +245,68 @@ export function SentidosPanel({
           </div>
         </article>
       ))}
+
+      <section aria-label="Palavras ligadas" className="space-y-2 pt-1">
+        <div>
+          <h4 className="text-sm font-semibold text-[var(--dalet-gold-700)]">
+            Palavras ligadas
+          </h4>
+          <p className="mt-0.5 text-xs text-[var(--dalet-ink-muted)]">
+            Família da raiz na base Strong, com a categoria gramatical
+            indicada. Ligação de base, sem revisão editorial; tocar
+            abre os sentidos da palavra ligada aqui mesmo.
+          </p>
+        </div>
+        {pagina.palavrasLigadas.length > 0 ? (
+          <div className="flex flex-wrap gap-2">
+            {pagina.palavrasLigadas.map((ligada) => (
+              <button
+                key={ligada.code}
+                type="button"
+                onClick={() => abrirLigada(ligada.code)}
+                className="max-w-full rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)]/70 px-3 py-2 text-left transition-colors cursor-pointer hover:border-[var(--dalet-gold-500)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              >
+                <span className="flex flex-wrap items-baseline gap-x-1.5">
+                  <span className="font-dalet-mono text-xs font-bold text-[var(--dalet-gold-700)]">
+                    {ligada.code}
+                  </span>
+                  <span className="font-semibold text-[var(--dalet-olive-950)]">
+                    {ligada.originalWord}
+                  </span>
+                  {ligada.transliteration && (
+                    <span className="text-sm italic text-[var(--dalet-ink-muted)]">
+                      {ligada.transliteration}
+                    </span>
+                  )}
+                  {ligada.totalOcorrencias !== null && (
+                    <span className="text-[11px] font-semibold text-[var(--dalet-gold-700)]">
+                      {ligada.totalOcorrencias.toLocaleString('pt-BR')}{' '}
+                      ocorrência(s)
+                    </span>
+                  )}
+                </span>
+                {ligada.definitionPtCurta && (
+                  <span className="mt-0.5 block text-sm leading-snug text-[var(--dalet-ink)]">
+                    {ligada.definitionPtCurta}
+                    {ligada.definitionPtStatus === 'ia'
+                      ? ' · português por IA, não revisado'
+                      : ''}
+                  </span>
+                )}
+                <span className="mt-0.5 block text-[11px] text-[var(--dalet-ink-subtle)]">
+                  {ligada.relacaoRotulo}
+                </span>
+              </button>
+            ))}
+          </div>
+        ) : (
+          <p className="text-sm text-[var(--dalet-ink-muted)]">
+            {pagina.ligadasIndisponiveis
+              ? 'Não foi possível consultar as palavras ligadas agora; os sentidos acima continuam válidos.'
+              : 'Sem palavras ligadas pela raiz na base para este termo.'}
+          </p>
+        )}
+      </section>
     </div>
   );
 }

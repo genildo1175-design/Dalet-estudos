@@ -1,6 +1,9 @@
 /**
- * Dono único das consultas semânticas (camada 1 piloto do sistema
- * semântico isolado, 15 dez 2026).
+ * Dono único das consultas semânticas (camadas 1 e 2 do sistema
+ * semântico isolado, 15 dez 2026). Camada 2: palavras ligadas pela
+ * família da raiz (`root_code`) com a categoria gramatical da base
+ * indicada; mesma categoria sozinha não liga, e campo semântico que
+ * a base não sustenta (coração × espírito × alma) não é inventado.
  *
  * Módulo isolado: só fala com o core por contrato — verbete pelo dono
  * único do Strong (`core/strongService.ts`), amostra de ocorrências
@@ -28,6 +31,7 @@ import {
 } from '../core/strongService';
 import type {
   OcorrenciaSentido,
+  PalavraLigada,
   ResultadoSentidos,
   SentidoDaPalavra,
 } from '../core/semanticaContrato';
@@ -38,6 +42,29 @@ export const SELO_SENTIDOS =
 const MAX_SENTIDOS = 12;
 const BUSCA_POR_IDIOMA = 20;
 const AMOSTRA_POR_SENTIDO = 3;
+const MAX_LIGADAS = 12;
+
+const SELECT_LIGADAS =
+  'strong_number,original_word,transliteration,language,root_code,pos_category,definition_pt,definition_pt_status,occurrences_count';
+
+interface LinhaLigada {
+  strong_number: string;
+  original_word: string;
+  transliteration: string | null;
+  language: string;
+  root_code: string | null;
+  pos_category: string | null;
+  definition_pt: string | null;
+  definition_pt_status: 'ia' | 'revisada' | null;
+  occurrences_count: number | null;
+}
+
+/** Primeiro sentido da definição, curto, sem inventar texto. */
+function definicaoCurta(definition: string | null): string {
+  const texto = (definition ?? '').replace(/^[{\s]+/, '').trim();
+  const primeiro = texto.split(/[;]/)[0]?.trim() ?? '';
+  return primeiro.length > 90 ? `${primeiro.slice(0, 87).trimEnd()}…` : primeiro;
+}
 
 function normalizar(texto: string): string {
   return texto
@@ -154,6 +181,154 @@ export function createSemanticaService(deps: SemanticaDeps = {}) {
   }
 
   /**
+   * Palavras ligadas (camada 2): família da raiz dos sentidos, só o
+   * que `root_code`/`pos_category` da base sustentam. Consultas pelo
+   * dono do Strong (`fetchRows`), nunca Supabase na mão. Falha aqui
+   * não derruba os sentidos: devolve o que conseguiu e sinaliza.
+   */
+  async function buscarLigadas(
+    codigosSentidos: string[],
+    signal?: AbortSignal,
+  ): Promise<{ ligadas: PalavraLigada[]; indisponiveis: boolean }> {
+    const sentidosSet = new Set(codigosSentidos);
+    const linhas = (params: Record<string, string>) =>
+      strong.fetchRows<LinhaLigada>(
+        { select: SELECT_LIGADAS, ...params },
+        { signal },
+      );
+
+    const sentidosRes = await linhas({
+      strong_number: `in.(${codigosSentidos.join(',')})`,
+      limit: String(codigosSentidos.length),
+    });
+    if (sentidosRes.status !== 'ok') {
+      return { ligadas: [], indisponiveis: true };
+    }
+    const sentidosRows = sentidosRes.data;
+    const rootCodes = [
+      ...new Set(
+        sentidosRows
+          .map((row) => row.root_code?.toUpperCase())
+          .filter((code): code is string => Boolean(code)),
+      ),
+    ];
+
+    const [raizesRes, irmasRes, derivadasRes] = await Promise.all([
+      rootCodes.length
+        ? linhas({
+            strong_number: `in.(${rootCodes.join(',')})`,
+            limit: String(rootCodes.length),
+          })
+        : Promise.resolve(null),
+      rootCodes.length
+        ? linhas({
+            root_code: `in.(${rootCodes.join(',')})`,
+            order: 'occurrences_count.desc.nullslast',
+            limit: '60',
+          })
+        : Promise.resolve(null),
+      linhas({
+        root_code: `in.(${codigosSentidos.join(',')})`,
+        order: 'occurrences_count.desc.nullslast',
+        limit: '60',
+      }),
+    ]);
+    const indisponiveis = [raizesRes, irmasRes, derivadasRes].some(
+      (res) => res !== null && res.status !== 'ok',
+    );
+
+    const categoriaDoSentido = new Map(
+      sentidosRows.map((row) => [
+        row.strong_number.toUpperCase(),
+        row.pos_category,
+      ]),
+    );
+    const sentidoDaRaiz = new Map<string, string>();
+    for (const row of sentidosRows) {
+      if (row.root_code && !sentidoDaRaiz.has(row.root_code.toUpperCase())) {
+        sentidoDaRaiz.set(
+          row.root_code.toUpperCase(),
+          row.strong_number.toUpperCase(),
+        );
+      }
+    }
+
+    const prioridade = { raiz: 0, 'mesma-raiz': 1, derivada: 2 } as const;
+    const porCodigo = new Map<string, PalavraLigada>();
+    const adicionar = (
+      row: LinhaLigada,
+      relacao: PalavraLigada['relacao'],
+      deCodigo: string,
+    ) => {
+      const code = row.strong_number.toUpperCase();
+      if (sentidosSet.has(code)) return;
+      const existente = porCodigo.get(code);
+      if (existente && prioridade[existente.relacao] <= prioridade[relacao]) {
+        return;
+      }
+      const category = row.pos_category;
+      const mesmaCategoria =
+        category !== null && category === categoriaDoSentido.get(deCodigo);
+      const base =
+        relacao === 'raiz'
+          ? `raiz de ${deCodigo}`
+          : relacao === 'mesma-raiz'
+            ? `mesma raiz de ${deCodigo}`
+            : `derivada de ${deCodigo}`;
+      const relacaoRotulo = mesmaCategoria
+        ? `${base} · mesma categoria (${category})`
+        : category
+          ? `${base} · ${category}`
+          : base;
+      porCodigo.set(code, {
+        code,
+        originalWord: row.original_word,
+        transliteration: row.transliteration ?? '',
+        language: row.language === 'greek' ? 'grego' : 'hebraico',
+        category,
+        definitionPtCurta: definicaoCurta(row.definition_pt),
+        definitionPtStatus: row.definition_pt_status,
+        totalOcorrencias: row.occurrences_count,
+        relacao,
+        relacaoRotulo,
+        deCodigo,
+      });
+    };
+
+    if (raizesRes?.status === 'ok') {
+      for (const row of raizesRes.data) {
+        const de = sentidoDaRaiz.get(row.strong_number.toUpperCase());
+        if (de) adicionar(row, 'raiz', de);
+      }
+    }
+    if (irmasRes?.status === 'ok') {
+      for (const row of irmasRes.data) {
+        const de = row.root_code
+          ? sentidoDaRaiz.get(row.root_code.toUpperCase())
+          : undefined;
+        if (de) adicionar(row, 'mesma-raiz', de);
+      }
+    }
+    if (derivadasRes?.status === 'ok') {
+      for (const row of derivadasRes.data) {
+        if (row.root_code) {
+          adicionar(row, 'derivada', row.root_code.toUpperCase());
+        }
+      }
+    }
+
+    const ligadas = [...porCodigo.values()]
+      .sort(
+        (a, b) =>
+          prioridade[a.relacao] - prioridade[b.relacao] ||
+          (b.totalOcorrencias ?? 0) - (a.totalOcorrencias ?? 0) ||
+          a.code.localeCompare(b.code),
+      )
+      .slice(0, MAX_LIGADAS);
+    return { ligadas, indisponiveis };
+  }
+
+  /**
    * Sentidos da palavra em português (ou de um código Strong, que
    * devolve o próprio verbete como sentido único).
    */
@@ -168,11 +343,17 @@ export function createSemanticaService(deps: SemanticaDeps = {}) {
     if (codigo && /^[HG]\d/i.test(termo)) {
       const resultado = await strong.getEntry(codigo.code);
       if (resultado.status === 'ok') {
+        const { ligadas, indisponiveis } = await buscarLigadas(
+          [codigo.code],
+          signal,
+        );
         return {
           status: 'ok',
           pagina: {
             termo: codigo.code,
             sentidos: [await montarSentido(resultado.entry, signal)],
+            palavrasLigadas: ligadas,
+            ligadasIndisponiveis: indisponiveis || undefined,
             selo: SELO_SENTIDOS,
           },
         };
@@ -225,12 +406,22 @@ export function createSemanticaService(deps: SemanticaDeps = {}) {
 
     if (candidatos.length === 0) return { status: 'ausente', termo };
 
-    const sentidos = await Promise.all(
-      candidatos.map((entry) => montarSentido(entry, signal)),
-    );
+    const [sentidos, { ligadas, indisponiveis }] = await Promise.all([
+      Promise.all(candidatos.map((entry) => montarSentido(entry, signal))),
+      buscarLigadas(
+        candidatos.map((entry) => entry.code),
+        signal,
+      ),
+    ]);
     return {
       status: 'ok',
-      pagina: { termo, sentidos, selo: SELO_SENTIDOS },
+      pagina: {
+        termo,
+        sentidos,
+        palavrasLigadas: ligadas,
+        ligadasIndisponiveis: indisponiveis || undefined,
+        selo: SELO_SENTIDOS,
+      },
     };
   }
 

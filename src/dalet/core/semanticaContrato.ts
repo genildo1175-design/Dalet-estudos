@@ -43,9 +43,41 @@ export interface SentidoDaPalavra {
   amostra: OcorrenciaSentido[];
 }
 
+/**
+ * Palavra ligada a um sentido (camada 2, 15 dez 2026): só relação que
+ * a base sustenta — família da raiz (`root_code` de `strong_entries`):
+ * a raiz do sentido, outra palavra da mesma raiz ou derivada dele.
+ * A categoria da base é gramatical (`pos_category`: Substantivo,
+ * Verbo, Adjetivo, Partícula) e vai indicada em cada palavra; mesma
+ * categoria sozinha NÃO cria ligação, porque milhares de verbetes a
+ * compartilham. Campo semântico (coração × espírito × alma) a base
+ * não sustenta e não é inventado.
+ */
+export interface PalavraLigada {
+  code: string;
+  originalWord: string;
+  transliteration: string;
+  language: 'hebraico' | 'grego';
+  /** Categoria gramatical da base (`pos_category`), se houver. */
+  category: string | null;
+  /** Primeiro sentido da definição em português, curto, da base. */
+  definitionPtCurta: string;
+  definitionPtStatus: 'ia' | 'revisada' | null;
+  totalOcorrencias: number | null;
+  relacao: 'raiz' | 'mesma-raiz' | 'derivada';
+  /** Motivo rotulado para a tela, ex.: "mesma raiz de H3820 · Substantivo". */
+  relacaoRotulo: string;
+  /** Código do sentido ao qual esta palavra está ligada. */
+  deCodigo: string;
+}
+
 export interface PaginaSentidos {
   termo: string;
   sentidos: SentidoDaPalavra[];
+  /** Palavras ligadas pela raiz/categoria da base (camada 2). */
+  palavrasLigadas: PalavraLigada[];
+  /** true quando a consulta das ligadas falhou (sentidos seguem válidos). */
+  ligadasIndisponiveis?: boolean;
   /** Selo honesto de origem, exibido na tela. */
   selo: string;
 }

@@ -73,10 +73,80 @@ const LEXICO: Record<string, unknown[]> = {
   ],
 };
 
-function portalFalso(opcoes: { falharLexico?: boolean } = {}) {
+/** Linhas de strong_entries no formato real (raiz/categoria da base). */
+function linha(
+  strong_number: string,
+  original_word: string,
+  transliteration: string,
+  root_code: string | null,
+  pos_category: string | null,
+  definition_pt: string,
+  occurrences_count: number,
+) {
+  return {
+    strong_number,
+    original_word,
+    transliteration,
+    language: strong_number.startsWith('G') ? 'greek' : 'hebrew',
+    root_code,
+    pos_category,
+    definition_pt,
+    definition_pt_status: 'ia',
+    occurrences_count,
+  };
+}
+
+const LINHAS = [
+  linha('H3820', 'לֵב', 'lêb', 'H3824', 'Substantivo', 'o coração', 595),
+  linha('H3824', 'לֵבָב', 'lêbâb', 'H3823', 'Substantivo', 'o coração', 252),
+  linha('H3823', 'לָבַב', 'lâbab', 'H3824', 'Verbo', 'arrebatar de amor', 5),
+  linha('H3825', 'לְבַב', 'lᵉbab', 'H3824', 'Adjetivo', 'o coração', 7),
+  linha('H3826', 'לִבָּה', 'libbâh', 'H3820', 'Substantivo', 'o coração', 7),
+  linha('H3834', 'לְבִיבָה', 'lâbîybâh', 'H3823', 'Substantivo', 'um bolo', 1),
+  linha('G2588', 'καρδία', 'kardía', null, 'Substantivo', 'o coração', 156),
+  linha('G2589', 'καρδιογνώστης', 'kardiognṓstēs', 'G2588', 'Substantivo', 'um conhecedor de corações', 2),
+  linha('H7307', 'רוּחַ', 'rûwach', 'H7306', 'Substantivo', 'espírito', 378),
+  linha('H7306', 'רוּחַ', 'rûwach', null, 'Verbo', 'soprar', 11),
+  linha('H7308', 'רוּחַ', 'rûwach', 'H7307', 'Adjetivo', 'vento', 11),
+  linha('G4151', 'πνεῦμα', 'pneûma', 'G4154', 'Substantivo', 'espírito', 379),
+  linha('G4154', 'πνέω', 'pnéō', null, 'Verbo', 'soprar como brisa', 7),
+  linha('G4152', 'πνευματικός', 'pneumatikós', 'G4151', 'Adjetivo', 'espiritual', 26),
+  linha('H1697', 'דָּבָר', 'dâbâr', 'H1696', 'Substantivo', 'uma palavra', 1442),
+  linha('H1696', 'דָּבַר', 'dâbar', null, 'Verbo', 'falar', 1142),
+  linha('H4057', 'מִדְבָּר', 'midbâr', 'H1696', 'Substantivo', 'uma pastagem', 271),
+  linha('G3056', 'λόγος', 'lógos', 'G3004', 'Substantivo', 'palavra', 330),
+  linha('G3004', 'λέγω', 'légō', null, 'Verbo', 'dizer', 2345),
+  linha('G3049', 'λογίζομαι', 'logízomai', 'G3056', 'Verbo', 'estimar', 40),
+  linha('H3068', 'יְהוָה', 'Yᵉhôvâh', null, 'Substantivo', 'Senhor', 6519),
+  linha('G2962', 'κύριος', 'kýrios', null, 'Substantivo', 'senhor', 717),
+];
+
+function portalFalso(
+  opcoes: { falharLexico?: boolean; falharLigadas?: boolean } = {},
+) {
   return createDataPortal({
     readConfig: () => config,
     fetchFn: async (input, init) => {
+      if (input.includes('/rest/v1/strong_entries')) {
+        if (opcoes.falharLigadas) {
+          return jsonResponse(500, { message: 'boom ligadas' });
+        }
+        const url = new URL(input);
+        const filtro = (nome: string) => {
+          const valor = url.searchParams.get(nome);
+          if (!valor) return null;
+          const dentro = valor.match(/^in\.\(([^)]*)\)$/);
+          return dentro ? dentro[1].split(',') : [valor.replace(/^eq\./, '')];
+        };
+        const porCodigo = filtro('strong_number');
+        const porRaiz = filtro('root_code');
+        const linhas = LINHAS.filter(
+          (row) =>
+            (!porCodigo || porCodigo.includes(row.strong_number)) &&
+            (!porRaiz || (row.root_code !== null && porRaiz.includes(row.root_code))),
+        );
+        return jsonResponse(200, linhas);
+      }
       const corpo = JSON.parse(String(init?.body ?? '{}')) as Record<
         string,
         unknown
@@ -113,7 +183,9 @@ function portalFalso(opcoes: { falharLexico?: boolean } = {}) {
   });
 }
 
-function servico(opcoes: { falharLexico?: boolean } = {}) {
+function servico(
+  opcoes: { falharLexico?: boolean; falharLigadas?: boolean } = {},
+) {
   const portal = portalFalso(opcoes);
   return createSemanticaService({
     portal,
@@ -155,8 +227,34 @@ async function main() {
       const bytes = new TextEncoder().encode(
         JSON.stringify(resultado.pagina),
       ).length;
-      console.log(`   resposta de "coração": ${bytes} B`);
-      check('resposta da palavra fica em poucos KB', bytes < 8192);
+      console.log(`   resposta de "coração" (sentidos + ligadas): ${bytes} B`);
+      check('resposta da palavra fica em poucos KB', bytes < 12288);
+      // Camada 2: família da raiz, sem repetir sentido, com motivo.
+      const ligadas = resultado.pagina.palavrasLigadas;
+      const codigosLigadas = ligadas.map((l) => l.code);
+      console.log(
+        `   ligadas de "coração": ${ligadas.map((l) => `${l.code} (${l.relacaoRotulo})`).join('; ')}`,
+      );
+      check(
+        'coração liga raiz, mesma raiz e derivadas da base',
+        codigosLigadas.includes('H3823') &&
+          codigosLigadas.includes('H3826') &&
+          codigosLigadas.includes('G2589') &&
+          !codigosLigadas.includes('H3820') &&
+          !codigosLigadas.includes('H3824') &&
+          !codigosLigadas.includes('G2588'),
+      );
+      check(
+        'motivo rotulado com raiz e categoria, contagem da base',
+        ligadas.every((l) => /raiz|derivada/.test(l.relacaoRotulo)) &&
+          ligadas.some((l) => l.relacaoRotulo.includes('mesma categoria')) &&
+          ligadas.find((l) => l.code === 'G2589')?.totalOcorrencias === 2,
+      );
+      check(
+        'sem ligação inventada de campo semântico',
+        !codigosLigadas.includes('H7307') &&
+          !codigosLigadas.includes('G4151'),
+      );
     }
   }
 
@@ -182,6 +280,49 @@ async function main() {
       resultado.status === 'ok' &&
         resultado.pagina.sentidos.length === 1 &&
         resultado.pagina.sentidos[0].code === 'H3820',
+    );
+  }
+
+  // Espírito e palavra: raiz verbal e derivadas reais da base.
+  {
+    const espirito = await servico().buscarSentidos('espírito');
+    const codigos =
+      espirito.status === 'ok'
+        ? espirito.pagina.palavrasLigadas.map((l) => l.code)
+        : [];
+    console.log(`   ligadas de "espírito": ${codigos.join(', ')}`);
+    check(
+      'espírito liga H7306/G4154 (raiz) e G4152 (derivada)',
+      codigos.includes('H7306') &&
+        codigos.includes('G4154') &&
+        codigos.includes('G4152'),
+    );
+    const palavra = await servico().buscarSentidos('palavra');
+    const codigosPalavra =
+      palavra.status === 'ok'
+        ? palavra.pagina.palavrasLigadas.map((l) => l.code)
+        : [];
+    console.log(`   ligadas de "palavra": ${codigosPalavra.join(', ')}`);
+    check(
+      'palavra liga H1696/G3004 (raiz) e H4057/G3049',
+      codigosPalavra.includes('H1696') &&
+        codigosPalavra.includes('G3004') &&
+        codigosPalavra.includes('H4057') &&
+        codigosPalavra.includes('G3049'),
+    );
+  }
+
+  // Falha só nas ligadas não derruba os sentidos.
+  {
+    const resultado = await servico({ falharLigadas: true }).buscarSentidos(
+      'coração',
+    );
+    check(
+      'falha nas ligadas sinaliza e mantém sentidos',
+      resultado.status === 'ok' &&
+        resultado.pagina.sentidos.length === 3 &&
+        resultado.pagina.palavrasLigadas.length === 0 &&
+        resultado.pagina.ligadasIndisponiveis === true,
     );
   }
 

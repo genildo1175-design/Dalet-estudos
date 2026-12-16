@@ -208,3 +208,11 @@ próprio) e contrato no core (`core/semanticaContrato.ts`). A folha
 "Palavra na Bíblia" (busca) não importa a semântica: recebe o painel
 composto pelo módulo do Leitor, pelo contrato. Baseline inalterada:
 78 arestas / 1 arquivo.
+
+## Sistema semântico — camada 2 palavras ligadas (LOCAL)
+
+Mesma fronteira da camada 1: `semanticaService.ts` continua dono
+único, agora também das palavras ligadas pela família da raiz
+(`root_code`/`pos_category` via dono do Strong), contrato ampliado
+em `core/semanticaContrato.ts` (`PalavraLigada`), painel preguiçoso
+com navegação interna por código. Baseline inalterada.
