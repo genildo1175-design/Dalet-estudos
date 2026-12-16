@@ -1855,3 +1855,141 @@ resolvido na base; falta só o teste de Genildo no celular
 abrindo Gênesis 48:18. Genildo aprovou publicar este registro e o arquivo SQL às
 17:20 -03. Sem deploy: o aplicativo não muda, pois o texto vem
 da base e a correção já vale ao vivo.
+
+## Henry completo — migration 010 e lote 0001 (Gênesis 1) rodados na base e registro publicado (16 dez 2026)
+
+Pedido de Genildo às 17:39 -03: preparar a migration e o primeiro
+lote do Henry completo, sem publicar. Nada publicado, nenhum SQL
+rodado no Supabase, painel não integrado (etapa 1 do plano é só a
+base; provedor e painel são etapas seguintes). Plano e piloto em
+`~/workspace/henry-piloto/` (fora do repo).
+
+Arquivos locais novos:
+- `supabase/migrations/010_comentarios_classicos.sql` — tabelas
+  genéricas `dalet_full_commentary_works`, `dalet_full_commentary_sections`
+  (id determinístico, autoria Henry × continuadores por seção,
+  selo/versão de tradução, notas de dúvida, contagens) e
+  `dalet_full_commentary_batches`; busca sem acento com dois vetores
+  gerados e índices GIN; RLS leitura pública, escrita revogada para
+  anon/authenticated; RPCs de capítulo, cobertura leve, busca com
+  trecho e contagens. A 009 continua reservada à busca da Bíblia.
+  Divergência do plano registrada na própria migration: a função
+  `dalet_unaccent_latin` da 002 tem o mapa desalinhado e apaga o
+  "ç" ("criação" virava "criaao"; busca por "criacao" devolvia 0 na
+  prova local). A 010 traz função própria conferida,
+  `dalet_full_commentary_unaccent`, sem mexer na antiga para não mudar a
+  busca do Strong fora de escopo — corrigir a antiga é decisão
+  separada.
+- `supabase/data/henry-completo/lote-0001-genesis-1-parte-01.sql`
+  e `lote-0001-genesis-1-parte-02.sql` — Gênesis 1 completo do
+  piloto em formato de inserção idempotente, dividido em 2 partes
+  para colar no SQL Editor do celular: parte 1 com a obra,
+  introdução do capítulo e seções v. 1–19 (6 linhas, 29
+  parágrafos, 6.663 palavras); parte 2 com seções v. 20–31,
+  registro do lote e conferência final (total: 11 linhas =
+  introdução + 10 seções, 50 parágrafos = 48 nas seções + 2 na
+  introdução, 11.065 palavras contadas por script, citação +
+  exposição). Citação bíblica em campo próprio, vertida por nós;
+  títulos das seções como no piloto (metades com grafia de data
+  diferente, "a.C. 4004" × "c. 4004 a.C.", sem normalizar em
+  silêncio); notas de dúvida nas seções v. 20–23 e v. 31.
+
+Provas locais (sem tocar na base dele): conversão conferida por
+script — 21 blocos de texto no SQL idênticos, na ordem, aos do
+piloto, 11 ids únicos, parágrafos recontados 50/48. Sintaxe com
+parser Postgres real (pglast) nos 3 arquivos. Execução inteira em
+Postgres descartável local, com papéis anon/authenticated e
+`dalet_books` mínimos de apoio: migration rodada 2x, lote rodado
+2x sem duplicar (11 linhas, 50 parágrafos, 11.065 palavras nas
+duas vezes), RPCs de contagens/cobertura/capítulo respondendo,
+busca "criacao" sem acento achando as 11 linhas e "firmamento"
+em palavra inteira achando 7, anon lendo e sendo barrado ao
+tentar inserir. Limite honesto: Postgres local não é o Supabase
+dele — papéis, extensões e o espaço usado hoje no painel dele não
+foram conferidos; conferir o espaço antes de rodar continua
+decisão/passo dele. Nenhum código do aplicativo foi tocado nesta
+etapa, por isso `npm run check` não foi rodado; `git status` só
+com os arquivos acima e este registro.
+
+Como Genildo rodaria, quando aprovar, um passo de cada vez:
+1. Conferir no painel do Supabase o espaço usado hoje.
+2. Rodar a migration 010 inteira no SQL Editor. Esperado: sucesso,
+   3 tabelas vazias criadas, nenhum dado.
+3. Rodar a parte 1 do lote. Esperado na consulta final: 6 linhas,
+   29 parágrafos, 6.663 palavras.
+4. Rodar a parte 2. Esperado: 11 linhas, 50 parágrafos, 11.065
+   palavras. Número diferente: parar e avisar, sem insistir.
+5. Verificação por leitura pública depois (RPCs de contagens,
+   cobertura, capítulo e busca) antes de declarar no ar. O
+   aplicativo ainda não lê essa base: provedor e painel são a
+   etapa seguinte, com aprovação própria.
+
+Decisões ainda de Genildo: coexistência Resumo × Texto completo
+(recomendação técnica: abas no mesmo cartão), ordem dos livros,
+prioridade frente a Mackintosh Êxodo–Deuteronômio, citações
+bíblicas vertidas × ARC declarada nos lotes seguintes e
+"Continuar lendo" × tela própria.
+
+Correção de nome após erro na base real (16 dez 2026, 18:36
+-03): Genildo aprovou rodar e a primeira rodada da migration
+010 no Supabase dele falhou com ERROR 42703 (column "title"
+does not exist). Causa conferida por ele no SQL Editor: a base
+já tinha tabelas legadas `dalet_commentary_authors` e
+`dalet_commentary_sections` (schema antigo, com
+`section_title`/`text_pt`/`search_vector`), que o código atual
+não usa; o CREATE TABLE IF NOT EXISTS pulou a sections legada
+e o alter de busca referenciou `title`. As tabelas legadas não
+foram apagadas, renomeadas nem alteradas, e não se presume que
+estejam vazias. Correção local: todos os objetos novos
+renomeados para o prefixo `dalet_full_commentary_*` (tabelas
+`dalet_full_commentary_works`, `dalet_full_commentary_sections`,
+`dalet_full_commentary_batches`; RPCs
+`dalet_full_commentary_chapter/coverage/search/counts`; função
+`dalet_full_commentary_unaccent`; índices, políticas, gatilhos
+e restrições no mesmo prefixo), na migration, nas duas partes
+do lote 0001 e nesta seção. Contagens, textos e idempotência
+inalterados: 11 linhas, 50 parágrafos, 11.065 palavras. A
+rodada que falhou pode ter deixado na base dele a função
+antiga de tirar acentos e a tabela de obras vazia com o nome
+velho, sem uso; remover isso é decisão separada, não feita.
+Prova local refeita em Postgres descartável COM as duas
+tabelas legadas criadas antes, com 2 autores e 3 seções de
+mentira: migration rodada 2x, lote parte 1 (6/29/6.663) e
+parte 2 (11/50/11.065), lote repetido sem duplicar, RPCs de
+contagens/cobertura/capítulo respondendo, busca "criacao" sem
+acento achando 11 e "firmamento" em palavra inteira achando
+7, anon lendo as 11 e barrado ao inserir, e tabelas legadas
+intactas com as linhas de mentira. Nada publicado, nenhum SQL
+rodado no Supabase nesta correção. Próximo passo: Genildo
+rodar de novo a migration corrigida inteira (esperado:
+sucesso, 3 tabelas novas vazias com prefixo
+dalet_full_commentary_), depois parte 1 e parte 2 do lote,
+um de cada vez com os totais acima.
+
+Atualização final (16 dez 2026, noite): Genildo aprovou rodar às
+18:23 -03. A primeira rodada da migration falhou com ERROR
+42703 (column "title" does not exist) pelas tabelas legadas
+descritas acima; a correção para o prefixo
+`dalet_full_commentary_*` foi preparada e provada localmente.
+Genildo rodou a migration corrigida às 20:13 -03 ("Success. No
+rows returned"); a verificação por leitura pública logo depois
+mostrou as contagens zeradas (tabelas novas criadas e vazias).
+Em seguida rodou a parte 1 do lote (6 linhas, 29 parágrafos,
+6.663 palavras) e a parte 2, fechando 11 linhas, 50
+parágrafos e 11.065 palavras. Verificação por leitura pública
+confirmou: 1 livro, 1 capítulo, 10 seções + 1 introdução, 50
+parágrafos, 11.065 palavras e 1 lote registrado; Gênesis 1 com
+introdução e as 10 seções (v. 1–2 até v. 31), autoria "henry"
+e selo de tradução por IA não revisada em todas; busca sem
+acento ("criacao", "firmamento") achando os trechos certos.
+Genildo aprovou publicar este registro no GitHub às 20:17 -03
+(migration, as duas partes do lote e esta seção), sem deploy:
+nenhum código do aplicativo muda e o painel ainda NÃO lê essa
+base — provedor e painel são a etapa seguinte, com aprovação
+própria. Decisões abertas: coexistência Resumo × Texto
+completo, ordem dos livros dos lotes seguintes, prioridade
+frente a Mackintosh Êxodo–Deuteronômio, citações bíblicas nos
+lotes seguintes e "Continuar lendo" × tela própria. A rodada
+que falhou pode ter deixado tabela de obras vazia com nome
+velho e a função antiga de tirar acentos, sem uso; remover é
+decisão separada.
