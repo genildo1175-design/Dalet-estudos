@@ -153,3 +153,30 @@ export function normalizarBusca(texto: string): string {
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase();
 }
+
+/**
+ * Títulos do índice "Nesta leitura" da ficha: as partes e, quando
+ * a leitura tem fecho, a Conclusão — que a página de leitura
+ * mostra, mas o índice omitia.
+ */
+export function titulosIndiceLeitura(
+  leitura: Pick<BibliotecaLeitura, 'partes' | 'conclusao'>,
+): string[] {
+  const titulos = leitura.partes.map((parte) => parte.titulo);
+  if (leitura.conclusao) titulos.push('Conclusão');
+  return titulos;
+}
+
+/**
+ * A capitular (::first-letter flutuante) só entra quando a
+ * primeira palavra tem 2+ letras. Com palavra de uma letra
+ * ("“E Deus disse...", "O livro...", "A abertura..."), a letra
+ * flutuante encosta na palavra seguinte e a tela lê colado
+ * ("EDeus") mesmo com o espaço certo no dado.
+ */
+export function usaCapitularLeitura(paragrafo: string): boolean {
+  const primeiraPalavra = /^[\s\u201c\u201d"'\u2018\u2019\u00ab]*([\p{L}]+)/u.exec(
+    paragrafo,
+  );
+  return (primeiraPalavra?.[1].length ?? 0) >= 2;
+}

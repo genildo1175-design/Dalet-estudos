@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { DaletIcon, DaletSearchInput, EmptyState } from '../ui';
-import { arteDaChave } from './bibliotecaCapas';
+import { arteDaChave, creditoCompleto } from './bibliotecaCapas';
 import { BibliotecaCapa } from './BibliotecaCapa';
 import {
   estaComecado,
@@ -114,7 +114,7 @@ export function BibliotecaColecaoView({
             {colecao.titulo}
           </h3>
           <p className="text-[15px] leading-relaxed text-white/90">{colecao.descricao}</p>
-          {arte ? <p className="pt-1 text-[11px] text-white/70">{arte.credito}</p> : null}
+          {arte ? <p className="pt-1 text-[11px] text-white/70">{creditoCompleto(arte)}</p> : null}
         </div>
       </header>
 
@@ -265,7 +265,7 @@ export function BibliotecaItemView({
           </div>
           {arte ? (
             <p className="pt-2 text-[11px] leading-relaxed text-[var(--dalet-ink-subtle)]">
-              Capa: {arte.credito} · {arte.licenca}
+              Capa: {creditoCompleto(arte)}
             </p>
           ) : null}
         </div>

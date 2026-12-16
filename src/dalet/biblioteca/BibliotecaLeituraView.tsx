@@ -3,12 +3,13 @@ import { loadReaderPosition } from '../services/readerPersistenceService';
 import { DaletIcon, LoadingState } from '../ui';
 import { TextoComReferencias } from '../components/TextoComReferencias';
 import { carregarLeituraBiblioteca } from './bibliotecaAdaptadores';
-import { arteDaChave } from './bibliotecaCapas';
+import { arteDaChave, creditoCompleto } from './bibliotecaCapas';
 import { BibliotecaCapa } from './BibliotecaCapa';
 import type { BibliotecaProgressoMapa } from './bibliotecaProgresso';
 import {
   colecaoPorId,
   rotuloMinutos,
+  usaCapitularLeitura,
   type BibliotecaItem,
   type BibliotecaLeitura,
   type BibliotecaReferencia,
@@ -309,7 +310,7 @@ export function BibliotecaLeituraView({
           </div>
           {arte ? (
             <p className="text-[11px] leading-relaxed text-[var(--dalet-ink-subtle)]">
-              Capa: {arte.credito} · {arte.licenca}
+              Capa: {creditoCompleto(arte)}
             </p>
           ) : null}
         </div>
@@ -333,7 +334,9 @@ export function BibliotecaLeituraView({
                 <p
                   key={pIndice}
                   className={
-                    indice === 0 && pIndice === 0 ? 'dalet-leitura-capitular' : undefined
+                    indice === 0 && pIndice === 0 && usaCapitularLeitura(paragrafo)
+                      ? 'dalet-leitura-capitular'
+                      : undefined
                   }
                 >
                   <TextoComReferencias
@@ -404,7 +407,7 @@ export function BibliotecaLeituraView({
         ) : null}
         <p className="text-xs italic text-[var(--dalet-ink-subtle)]">
           {item.selo}
-          {arte ? ` · Capa: ${arte.credito} (${arte.licenca})` : ''}
+          {arte ? ` · Capa: ${creditoCompleto(arte)}` : ''}
         </p>
       </footer>
     </article>

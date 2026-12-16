@@ -71,8 +71,11 @@ export const ARTE_POR_CHAVE: Record<string, string> = {
   "colecao:personagens": "personagens",
   "colecao:povos": "povos-e-mundos",
   "colecao:sermoes": "autor-charles-spurgeon",
-  "colecao:mackintosh": "livros-pentateuco",
-  "autor:C. H. Mackintosh": "livros-pentateuco",
+  // Mackintosh hoje é Gênesis 1–50: a arte do Sinai (tema de
+  // Êxodo) não serve de banner nem de capa dessas leituras.
+  // Fica a arte genérica de livro, com legenda verdadeira.
+  "colecao:mackintosh": "conheca-cada-livro",
+  "autor:C. H. Mackintosh": "conheca-cada-livro",
   "livros:cartas-apocalipse": "livros-cartas-apocalipse",
   "livros:evangelhos-atos": "livros-evangelhos-atos",
   "livros:historicos": "livros-historicos",
@@ -99,4 +102,18 @@ export function arteDaChave(chave: string): BibliotecaArte | null {
   const id = ARTE_POR_CHAVE[chave];
   if (id && BIBLIOTECA_ARTES[id]) return BIBLIOTECA_ARTES[id];
   return null;
+}
+
+/**
+ * Crédito pronto para exibir, com a licença uma vez só: o
+ * `credito` registrado já traz a licença ("... Domínio público,
+ * via Wikimedia Commons."), então quem exibe não deve acrescentar
+ * `licenca` de novo — era a origem do rodapé duplicado
+ * ("... (Domínio público)"). Se um crédito futuro não trouxer a
+ * licença, ela entra aqui, sem apagar crédito devido.
+ */
+export function creditoCompleto(arte: BibliotecaArte): string {
+  return arte.credito.includes(arte.licenca)
+    ? arte.credito
+    : `${arte.credito} (${arte.licenca})`;
 }

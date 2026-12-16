@@ -69,11 +69,18 @@ export function carregarFontesBiblioteca(): Promise<BibliotecaFontes> {
 /** Livros com Resumo completo (Essencial/Aprofundado/Estudo). */
 export const LIVROS_COM_RESUMO_COMPLETO = ['gen', 'joa', 'rom'];
 
-/** Agrupa as 10 categorias de livro nas 6 artes de capa. */
-function chaveArteLivro(categoriaId: string): string {
+/**
+ * Agrupa as 10 categorias de livro nas 6 artes de capa.
+ * Exceção do Pentateuco: a arte da categoria é "A entrega da Lei
+ * no monte Sinai" (tema de Êxodo 19–20); só a ficha de Êxodo a
+ * usa. Gênesis, Levítico, Números e Deuteronômio usam a arte
+ * genérica de livro, com legenda verdadeira, para a legenda não
+ * prometer uma cena que não é a do livro.
+ */
+export function chaveArteLivro(categoriaId: string, livroId?: string): string {
   switch (categoriaId) {
     case 'pentateuco':
-      return 'livros:pentateuco';
+      return livroId === 'exo' ? 'livros:pentateuco' : 'colecao:livros';
     case 'historicos':
       return 'livros:historicos';
     case 'poeticos':
@@ -96,14 +103,14 @@ function variacaoDe(id: string): number {
 }
 
 /**
- * Arte de capa por leitura do Mackintosh (lote Gênesis 27–35,
- * 16 dez 2026): as leituras novas não repetem a arte genérica do
- * Pentateuco ("A entrega da Lei no monte Sinai"), cuja legenda não
- * corresponde ao capítulo. Gênesis 28 usa "O sonho de Jacó"
- * (Doré), que é a cena do capítulo; as demais usam a arte genérica
- * de livro, com legenda verdadeira da obra. As leituras anteriores
- * seguem como estavam — a correção das capas de Gênesis 25 e 26 é
- * decisão separada de Genildo.
+ * Arte de capa por leitura do Mackintosh: nenhuma leitura de
+ * Gênesis usa a arte genérica do Pentateuco ("A entrega da Lei no
+ * monte Sinai"), cuja legenda não corresponde ao capítulo — o
+ * banner da coleção e o padrão do autor já apontam para a arte
+ * genérica de livro em bibliotecaCapas.ts, o que cobre Gênesis
+ * 1–26 (inclusive 25 e 26). Gênesis 28 usa "O sonho de Jacó"
+ * (Doré), que é a cena do capítulo; as leituras de 27 em diante
+ * declaram a arte genérica aqui, explícitas.
  */
 const ARTE_MACKINTOSH_POR_LEITURA: Record<string, string> = {
   'mackintosh-genesis-27': 'colecao:livros',
@@ -115,6 +122,11 @@ const ARTE_MACKINTOSH_POR_LEITURA: Record<string, string> = {
   'mackintosh-genesis-39-45': 'colecao:livros',
   'mackintosh-genesis-46-50': 'colecao:livros',
 };
+
+/** Chave da arte de uma leitura do Mackintosh (padrão: autor). */
+export function arteIdLeituraMackintosh(notaId: string): string {
+  return ARTE_MACKINTOSH_POR_LEITURA[notaId] ?? 'autor:C. H. Mackintosh';
+}
 
 function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
   const itens: BibliotecaItem[] = [];
@@ -174,7 +186,7 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
         ? 'Tradução por IA · não revisada · perspectiva dos Irmãos (dispensacionalista)'
         : 'Tradução/resumo por IA · não revisado · perspectiva dos Irmãos (dispensacionalista)',
       minutos: Math.max(1, Math.round(nota.palavras / 180)),
-      arteId: ARTE_MACKINTOSH_POR_LEITURA[nota.id] ?? 'autor:C. H. Mackintosh',
+      arteId: arteIdLeituraMackintosh(nota.id),
       variacao: variacaoDe(nota.id),
       busca: normalizarBusca(
         `${nota.tituloPt} C. H. Mackintosh notas sobre o pentateuco comentario genesis ${nota.tema} ${nota.referencia} ${nota.supportRefs.join(' ')}`,
@@ -265,7 +277,7 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
       minutos: intro
         ? minutosDeLeitura([intro.theme, intro.context, intro.author, intro.era])
         : 1,
-      arteId: chaveArteLivro(livro.libraryCategoryId),
+      arteId: chaveArteLivro(livro.libraryCategoryId, livro.id),
       variacao: variacaoDe(livro.id),
       busca: normalizarBusca(
         `${livro.name} ${livro.abbr} ${livro.libraryCategoryLabel} ${livro.testamentLabel} conheca cada livro ${intro?.theme ?? ''}`,
