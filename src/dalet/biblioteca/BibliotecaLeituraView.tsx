@@ -40,6 +40,7 @@ export function BibliotecaLeituraView({
 }: BibliotecaLeituraViewProps) {
   const [leitura, setLeitura] = useState<BibliotecaLeitura | null>(null);
   const [erro, setErro] = useState(false);
+  const [tentativa, setTentativa] = useState(0);
   const [voz, setVoz] = useState<EstadoVoz>('parada');
   const [progressoAtual, setProgressoAtual] = useState(
     progresso[item.id]?.progresso ?? 0,
@@ -67,7 +68,7 @@ export function BibliotecaLeituraView({
     return () => {
       vivo = false;
     };
-  }, [item]);
+  }, [item, tentativa]);
 
   // Progresso pela rolagem da área central do app.
   useEffect(() => {
@@ -162,8 +163,26 @@ export function BibliotecaLeituraView({
           Voltar
         </button>
         <p className="text-[15px] text-[var(--dalet-ink-muted)]">
-          Não foi possível montar esta leitura agora. Volte e tente de novo.
+          Não foi possível montar esta leitura agora. Isso costuma
+          acontecer quando o aplicativo foi atualizado com esta página
+          aberta. Tente de novo; se continuar, recarregue o aplicativo.
         </p>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => setTentativa((valor) => valor + 1)}
+            className="inline-flex min-h-[44px] cursor-pointer items-center rounded-full bg-[var(--dalet-olive-900)] px-5 text-sm font-semibold text-[var(--dalet-ivory)]"
+          >
+            Tentar de novo
+          </button>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-5 text-sm font-semibold text-[var(--dalet-ink)]"
+          >
+            Recarregar o aplicativo
+          </button>
+        </div>
       </div>
     );
   }

@@ -42,18 +42,26 @@ export function carregarFontesBiblioteca(): Promise<BibliotecaFontes> {
       import('../data/bookIntroductions'),
       import('./sermoesSpurgeon'),
       import('./notasMackintosh'),
-    ]).then(([classicos, personagens, povos, livros, introducoes, sermoes, mackintosh]) => ({
-      classicos: [
-        ...classicos.CLASSIC_SERMON_OUTLINES,
-        ...classicos.CLASSIC_STUDIES,
-      ],
-      personagens: personagens.BIBLICAL_CHARACTERS,
-      povos: povos.BIBLICAL_CIVILIZATIONS,
-      livros: livros.BIBLIOTECA_BOOKS,
-      introducoes: introducoes.BOOK_INTRODUCTIONS,
-      sermoes: sermoes.SERMOES_SPURGEON,
-      mackintosh: mackintosh.NOTAS_MACKINTOSH,
-    }));
+    ])
+      .then(([classicos, personagens, povos, livros, introducoes, sermoes, mackintosh]) => ({
+        classicos: [
+          ...classicos.CLASSIC_SERMON_OUTLINES,
+          ...classicos.CLASSIC_STUDIES,
+        ],
+        personagens: personagens.BIBLICAL_CHARACTERS,
+        povos: povos.BIBLICAL_CIVILIZATIONS,
+        livros: livros.BIBLIOTECA_BOOKS,
+        introducoes: introducoes.BOOK_INTRODUCTIONS,
+        sermoes: sermoes.SERMOES_SPURGEON,
+        mackintosh: mackintosh.NOTAS_MACKINTOSH,
+      }))
+      .catch((erro) => {
+        // Falha passageira (rede ou chunk de versão anterior) não
+        // pode envenenar a sessão: limpa o cache para a próxima
+        // tentativa carregar de novo.
+        fontesCache = null;
+        throw erro;
+      });
   }
   return fontesCache;
 }
@@ -150,7 +158,7 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
       busca: normalizarBusca(
         `${nota.tituloPt} C. H. Mackintosh notas sobre o pentateuco comentario genesis ${nota.tema} ${nota.referencia} ${nota.supportRefs.join(' ')}`,
       ),
-      filtro: 'Gênesis 1–11',
+      filtro: 'Gênesis 1–15',
       fonteId: nota.id,
     });
   }
@@ -251,7 +259,12 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
 
 export function carregarCatalogoBiblioteca(): Promise<BibliotecaItem[]> {
   if (!catalogoCache) {
-    catalogoCache = carregarFontesBiblioteca().then(montarCatalogo);
+    catalogoCache = carregarFontesBiblioteca()
+      .then(montarCatalogo)
+      .catch((erro) => {
+        catalogoCache = null;
+        throw erro;
+      });
   }
   return catalogoCache;
 }
