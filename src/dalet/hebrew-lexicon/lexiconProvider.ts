@@ -1,4 +1,5 @@
-import { dataPortal, dataResultHttpStatus } from '../core/dataPortal';
+import { dataResultHttpStatus } from '../core/dataPortal';
+import { strongService } from '../core/strongService';
 import { HebrewLexiconCache } from './cache';
 import type {
   HebrewLexiconEntry,
@@ -1076,7 +1077,7 @@ export function createHebrewLexiconProvider(): HebrewLexiconProvider {
     providerName: 'Léxico Hebraico Dalet (Supabase RPC / Acervo Aberto)',
 
     isSupabaseConfigured() {
-      return dataPortal.isConfigured();
+      return strongService.isConfigured();
     },
 
     async searchEntries(
@@ -1085,22 +1086,20 @@ export function createHebrewLexiconProvider(): HebrewLexiconProvider {
       const cached = cache.getSearch(query);
       if (cached) return cached;
 
-      if (dataPortal.isConfigured()) {
+      if (strongService.isConfigured()) {
         const offset = (Math.max(1, query.page) - 1) * query.pageSize;
         try {
-          const resultado = await dataPortal.rpc<{
-            items?: HebrewLexiconEntry[];
-            total_count?: number;
-          }>('dalet_hebrew_lexicon_search', {
-            p_term: query.term.trim(),
-            p_mode: query.mode,
-            p_pos:
+          const resultado = await strongService.searchLexiconRaw<HebrewLexiconEntry>({
+            area: 'hebraico',
+            term: query.term,
+            mode: query.mode,
+            limit: query.pageSize,
+            offset,
+            partOfSpeech:
               query.partOfSpeech === 'ALL' ||
               query.partOfSpeech === 'Não classificado'
                 ? null
                 : query.partOfSpeech,
-            p_limit: query.pageSize,
-            p_offset: offset,
           });
 
           if (resultado.status === 'error' && resultado.error.kind !== 'http') {
@@ -1118,14 +1117,8 @@ export function createHebrewLexiconProvider(): HebrewLexiconProvider {
             return fallback;
           }
 
-          const payload = resultado.data;
-          const items = (Array.isArray(payload?.items) ? payload.items : []).map(
-            normalizeRpcEntry,
-          );
-          const totalCount =
-            typeof payload?.total_count === 'number'
-              ? payload.total_count
-              : items.length;
+          const items = resultado.data.items.map(normalizeRpcEntry);
+          const totalCount = resultado.data.totalCount;
           const totalPages = Math.max(1, Math.ceil(totalCount / query.pageSize));
 
           items.forEach((entry) => cache.setEntry(entry));
@@ -1171,7 +1164,7 @@ export function createHebrewLexiconProvider(): HebrewLexiconProvider {
       // O cache é pré-carregado com as amostras demonstrativas: quando a
       // base real está configurada, uma entrada demonstrativa em cache
       // NÃO vale — a RPC precisa ser consultada primeiro.
-      const supabaseConfigured = dataPortal.isConfigured();
+      const supabaseConfigured = strongService.isConfigured();
       if (cached && (!supabaseConfigured || !cached.lexicalSource.isDemonstrativeSpecimen)) {
         return cached;
       }
@@ -1180,21 +1173,16 @@ export function createHebrewLexiconProvider(): HebrewLexiconProvider {
 
       // Fonte primária: base Strong real via RPC (busca por código).
       if (supabaseConfigured) {
-        if (dataPortal.isConfigured()) {
-          try {
-            const resultado = await dataPortal.rpc<{
-              items?: HebrewLexiconEntry[];
-              total_count?: number;
-            }>('dalet_hebrew_lexicon_search', {
-              p_term: normalized,
-              p_mode: 'strong',
-              p_pos: null,
-              p_limit: 1,
-              p_offset: 0,
+        try {
+            const resultado = await strongService.searchLexiconRaw<HebrewLexiconEntry>({
+              area: 'hebraico',
+              term: normalized,
+              mode: 'strong',
+              limit: 1,
+              offset: 0,
             });
             if (resultado.status === 'ok') {
-              const payload = resultado.data;
-              const found = (payload.items ?? []).find(
+              const found = resultado.data.items.find(
                 (item) => item.id.toUpperCase() === normalized,
               );
               if (found) {
@@ -1206,9 +1194,8 @@ export function createHebrewLexiconProvider(): HebrewLexiconProvider {
               // gregos nunca atribuídos): null honesto, sem cair no demo.
               return null;
             }
-          } catch {
-            // RPC indisponível: segue para o fallback demonstrativo.
-          }
+        } catch {
+          // RPC indisponível: segue para o fallback demonstrativo.
         }
       }
 
