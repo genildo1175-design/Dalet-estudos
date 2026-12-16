@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Volume2 } from 'lucide-react';
 import {
   enrichOccurrencesWithSamples,
-  fetchStrongEntry,
+  fetchStrongEntryResult,
   fetchStrongOccurrenceHighlights,
   fetchVerseStrongTokens,
   firstContentTokenCode,
@@ -19,7 +19,7 @@ import {
   parseBibleReference,
   type AdvancedSearchResultItem,
 } from '../services/advancedSearchService';
-import type { StrongLexicalEntry } from '../services/strongLexiconService';
+import type { StrongLexicalEntry } from '../core/strongService';
 import { CrossReferencesList } from './CrossReferencesList';
 import type { DaletModuleId } from '../types/navigation';
 import { DaletButton, DaletIcon } from '../ui';
@@ -87,6 +87,10 @@ export function WordStudySheet({
   const [strongCode, setStrongCode] = useState<string | null>(null);
   const [strongEntry, setStrongEntry] = useState<StrongLexicalEntry | null>(null);
   const [strongEntryLoading, setStrongEntryLoading] = useState(false);
+  // Falha de consulta da ficha, separada da ausência real (Lote 4):
+  // erro mostra "tentar de novo", ausência mostra "não encontrada".
+  const [strongEntryError, setStrongEntryError] = useState<string | null>(null);
+  const [strongEntryReload, setStrongEntryReload] = useState(0);
 
   const [wordItems, setWordItems] = useState<AdvancedSearchResultItem[]>([]);
   const [wordTotal, setWordTotal] = useState(0);
@@ -276,6 +280,7 @@ export function WordStudySheet({
     if (mode === 'strong' && strongCode === code) return;
     setStrongCode(code);
     setStrongEntry(null);
+    setStrongEntryError(null);
     setStrongEntryLoading(true);
     setStrongItems([]);
     setStrongTotal(0);
@@ -314,6 +319,7 @@ export function WordStudySheet({
     setStrongLoading(true);
     setStrongError(null);
     setStrongEntryLoading(true);
+    setStrongEntryError(null);
     searchStrongOccurrences(strongCode, 1, PAGE_SIZE)
       .then((res) => {
         if (!active) return;
@@ -334,9 +340,23 @@ export function WordStudySheet({
       .finally(() => {
         if (active) setStrongLoading(false);
       });
-    fetchStrongEntry(strongCode)
-      .then((entry) => {
-        if (active) setStrongEntry(entry);
+    fetchStrongEntryResult(strongCode)
+      .then((result) => {
+        if (!active) return;
+        if (result.status === 'ok') {
+          setStrongEntry(result.entry);
+          setStrongEntryError(null);
+        } else if (result.status === 'absent' || result.status === 'invalid') {
+          setStrongEntry(null);
+          setStrongEntryError(null);
+        } else {
+          // Falha de consulta não é ausência: mantém a ficha vazia
+          // com erro e botão de tentar de novo (defeito H7225).
+          setStrongEntry(null);
+          setStrongEntryError(
+            'Não foi possível consultar a ficha Strong agora. Verifique a conexão e tente de novo.',
+          );
+        }
       })
       .finally(() => {
         if (active) setStrongEntryLoading(false);
@@ -344,7 +364,7 @@ export function WordStudySheet({
     return () => {
       active = false;
     };
-  }, [mode, strongCode]);
+  }, [mode, strongCode, strongEntryReload]);
 
   // Destaques das ocorrências — só na página web, em segundo plano:
   // os cartões aparecem de imediato e a palavra correspondente ganha
@@ -423,6 +443,7 @@ export function WordStudySheet({
     if (mode === 'strong' && strongCode === normalized) return;
     setStrongCode(normalized);
     setStrongEntry(null);
+    setStrongEntryError(null);
     setStrongEntryLoading(true);
     setStrongItems([]);
     setStrongTotal(0);
@@ -826,6 +847,19 @@ export function WordStudySheet({
                 </p>
               )}
             </header>
+          ) : strongEntryError ? (
+            <div className="text-center py-6 space-y-3">
+              <p className="text-base text-[var(--dalet-ink-muted)]">
+                {strongEntryError}
+              </p>
+              <button
+                type="button"
+                onClick={() => setStrongEntryReload((n) => n + 1)}
+                className="rounded-full border border-[var(--dalet-gold-500)] px-4 py-2 text-sm font-semibold text-[var(--dalet-gold-700)] hover:bg-[var(--dalet-ivory)] cursor-pointer"
+              >
+                Tentar de novo
+              </button>
+            </div>
           ) : (
             <p className="text-center text-base text-[var(--dalet-ink-muted)] py-6">
               Ficha não encontrada na base Strong para {strongCode}.

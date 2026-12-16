@@ -3,7 +3,7 @@ import {
   HEBREW_MAX_ID,
   type StrongLexicalEntry,
   type StrongOccurrenceItem,
-} from '../services/strongLexiconService';
+} from '../core/strongService';
 import { DaletButton } from '../ui/DaletButton';
 import { DaletIcon } from '../ui/DaletIcons';
 
