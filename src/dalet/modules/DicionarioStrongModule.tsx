@@ -49,8 +49,8 @@ export default function DicionarioStrongModule({
   selectedTool,
   onNavigateModule,
   onSelectTool,
-  initialSectionId,
-  sectionRequestNonce,
+  initialDestino,
+  destinoRequestNonce,
 }: DaletModuleProps) {
   const [incomingContext, setIncomingContext] =
     useState<StudyHandoffContext | null>(() =>
@@ -109,11 +109,9 @@ export default function DicionarioStrongModule({
   // mudar searchQuery). Reaplica a cada pedido (nonce), mesmo já
   // estando nesta tela.
   useEffect(() => {
-    if (!initialSectionId) return;
-    if (initialSectionId.startsWith('strong:')) {
-      const parsed = parseStrongCode(
-        initialSectionId.slice('strong:'.length).trim(),
-      );
+    if (!initialDestino) return;
+    if (initialDestino.tipo === 'strong') {
+      const parsed = parseStrongCode(initialDestino.code.trim());
       if (!parsed) return;
       setActiveArea(parsed.area);
       setSearchMode('all');
@@ -121,14 +119,8 @@ export default function DicionarioStrongModule({
       setSelectedCode(parsed.code);
       return;
     }
-    if (initialSectionId.startsWith('q:')) {
-      let termo = initialSectionId.slice('q:'.length);
-      try {
-        termo = decodeURIComponent(termo);
-      } catch {
-        // Termo sem codificação válida: usa como veio.
-      }
-      termo = termo.trim();
+    if (initialDestino.tipo === 'busca') {
+      const termo = initialDestino.termo.trim();
       if (!termo) return;
       const parsed = parseStrongCode(termo);
       if (parsed) {
@@ -146,7 +138,7 @@ export default function DicionarioStrongModule({
       setSearchMode('all');
       setSearchQuery(termo);
     }
-  }, [initialSectionId, sectionRequestNonce]);
+  }, [initialDestino, destinoRequestNonce]);
 
   // Fonte primária: base Strong real no Supabase (14.197 verbetes) via
   // RPC. Os 8 verbetes demo (síncronos, abaixo) são FALLBACK APENAS:

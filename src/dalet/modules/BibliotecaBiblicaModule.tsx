@@ -48,7 +48,7 @@ const ABAS: Array<{ id: AbaBiblioteca | 'comentarios'; rotulo: string }> = [
 ];
 
 export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
-  const { onNavigateModule, onSelectTool, initialSectionId, sectionRequestNonce } =
+  const { onNavigateModule, onSelectTool, initialDestino, destinoRequestNonce } =
     props;
   const [aba, setAba] = useState<AbaBiblioteca>('ler');
   const [rota, setRota] = useState<RotaInterna>({ tipo: 'vitrine' });
@@ -105,25 +105,24 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
   }, []);
 
   useEffect(() => {
-    const nonce = sectionRequestNonce ?? 0;
+    const nonce = destinoRequestNonce ?? 0;
     if (secaoAplicadaRef.current === nonce) return;
     secaoAplicadaRef.current = nonce;
-    if (!initialSectionId) return;
-    if (initialSectionId === 'livros') {
+    if (!initialDestino) return;
+    if (initialDestino.tipo === 'livros') {
       setAba('livros');
       setRota({ tipo: 'vitrine' });
-    } else if (initialSectionId === 'minha-leitura') {
+    } else if (initialDestino.tipo === 'minha-leitura') {
       setAba('minha-leitura');
       setRota({ tipo: 'vitrine' });
-    } else if (initialSectionId.startsWith('ler:')) {
-      abrirColecao(initialSectionId.slice(4) as BibliotecaColecaoId);
-    } else if (initialSectionId === 'ler') {
+    } else if (initialDestino.tipo === 'leitura' && initialDestino.colecao) {
+      abrirColecao(initialDestino.colecao as BibliotecaColecaoId);
+    } else if (initialDestino.tipo === 'leitura') {
       setAba('ler');
       setRota({ tipo: 'vitrine' });
-    } else if (initialSectionId.startsWith('item:')) {
-      // Busca universal: `item:<itemId>` (o itemId tem dois-pontos,
-      // ex.: item:personagens:abraao) abre direto a leitura do item.
-      const itemId = initialSectionId.slice('item:'.length);
+    } else if (initialDestino.tipo === 'item-biblioteca') {
+      // Busca universal: item da Biblioteca abre direto a leitura dele.
+      const itemId = initialDestino.id;
       setAba('ler');
       const alvo = itens?.find((item) => item.id === itemId);
       if (alvo) {
@@ -134,7 +133,7 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
         itemPendenteRef.current = itemId;
       }
     }
-  }, [initialSectionId, sectionRequestNonce, abrirColecao, itens, lerItem]);
+  }, [initialDestino, destinoRequestNonce, abrirColecao, itens, lerItem]);
 
   // Aplica o item pendente da busca quando o catálogo termina.
   useEffect(() => {

@@ -1,3 +1,4 @@
+import { abrirVersiculo } from '../core/destinos';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { AdvancedSearchResultsPreview } from '../components/AdvancedSearchResultsPreview';
 import { SearchHistoryPanel } from '../components/SearchHistoryPanel';
@@ -45,8 +46,8 @@ export default function PesquisaAvancadaModule({
   selectedTool,
   onSelectTool,
   onNavigateModule,
-  initialSectionId,
-  sectionRequestNonce,
+  initialDestino,
+  destinoRequestNonce,
 }: DaletModuleProps) {
   const [selectedToolId, setSelectedToolId] = useState<SearchToolId>('palavra');
   const [query, setQuery] = useState('');
@@ -144,14 +145,8 @@ export default function PesquisaAvancadaModule({
   // sem redigitar. Código Strong e referência são reconhecidos como
   // no Descobrir; o resto vai por palavra (sem espaço) ou expressão.
   useEffect(() => {
-    if (!initialSectionId?.startsWith('q:')) return;
-    let termo = initialSectionId.slice('q:'.length);
-    try {
-      termo = decodeURIComponent(termo);
-    } catch {
-      // Termo sem codificação válida: usa como veio.
-    }
-    termo = termo.trim();
+    if (initialDestino?.tipo !== 'busca') return;
+    const termo = initialDestino.termo.trim();
     if (!termo) return;
     let ferramenta: SearchToolId;
     if (/^[HG]\d+$/i.test(termo)) {
@@ -172,7 +167,7 @@ export default function PesquisaAvancadaModule({
     void executarBusca(termo, ferramenta, DEFAULT_SEARCH_FILTERS);
     // executarBusca só usa setters e o serviço de busca.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialSectionId, sectionRequestNonce]);
+  }, [initialDestino, destinoRequestNonce]);
 
   // "Abrir no Leitor" direto no cartão abre o versículo clicado
   // (defeito conhecido: antes abria o Leitor sem o versículo).
@@ -181,7 +176,7 @@ export default function PesquisaAvancadaModule({
     if (parsed && parsed.chapter !== null) {
       onNavigateModule(
         'leitura-biblica',
-        `ref:${parsed.bookId}:${parsed.chapter}:${parsed.verse ?? item.verse ?? 0}:ARC`,
+        abrirVersiculo(parsed.bookId, parsed.chapter, parsed.verse ?? item.verse ?? undefined),
       );
     } else {
       onNavigateModule('leitura-biblica');
