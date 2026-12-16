@@ -1542,3 +1542,66 @@ leituras novas e conferir Mackintosh nos comentários de
 Gênesis 24–26.
 `package-lock.json` fora; piloto intocado; defeito dos
 cartões “Para hoje” não mexido neste lote; sem SQL.
+
+## Mackintosh Gênesis 27–35 texto completo — publicação aprovada por Genildo (16 dez 2026)
+
+Genildo escolheu às 15:28 -03 a Opção C: preparar o bloco
+XXVII–XXXV inteiro, sem publicar, depois de a conferência mostrar
+que no original o bloco vem agrupado com divisões internas do
+autor (27; XXVIII; XXIX–XXXI juntos; XXXII cobrindo 32–34; XXXV).
+Após o resumo do lote local, Genildo aprovou a publicação às
+15:34 -03.
+Cinco leituras novas nas divisões do autor, texto completo, não
+resumo: Gênesis 27 com 3.893 palavras na leitura traduzida (10
+partes, 21 parágrafos do corpo + nota do autor [17]; cerca de
+3.200 palavras no original, aproximado), Gênesis 28 com 2.710
+(6 partes, 11 parágrafos; cerca de 2.000 no original), Gênesis
+29–31 com 2.730 (8 partes, 10 parágrafos do corpo + nota longa
+[18] com 6 parágrafos sobre eleição e reprovação; cerca de
+2.060 no original), Gênesis 32–34 com 4.436 (11 partes, 21
+parágrafos do corpo + nota [19]; cerca de 3.738 no original) e
+Gênesis 35 com 1.630 (5 partes, 6 parágrafos; cerca de 1.200 no
+original); total do lote 15.399 palavras traduzidas, 69
+parágrafos do corpo + 8 das notas do autor, fronteiras do bloco
+conferidas contra o original (Gutenberg nº 37915, edição 1863,
+domínio público), sem pular, duplicar ou cortar parágrafo.
+Notas do autor [17], [18] e [19] incluídas ao fim das leituras
+respectivas, em partes declaradas; marcas de página omitidas e
+declaradas ([257]–[300] no bloco). Tradução por IA não revisada,
+selo e perspectiva dos Irmãos declarados; a abertura de cada
+leitura declara o agrupamento XXVII–XXXV e as divisões internas
+seguidas; polêmicas datadas mantidas (eleição da graça e "Jacó
+amei, Esaú odiei" no 27; voto-barganha no 28; vasos de ira e de
+misericórdia e eleição/reprovação na nota [18]; Siquém impuro e
+adoração aquém de Betel no 32–35). Onde Mackintosh não comenta
+trechos, isso está declarado em cada leitura sem acrescentar o
+que ele não escreveu (detalhes nos cabeçalhos dos arquivos).
+Dúvidas registradas sem inventar: "over dependent" lido como
+"ever dependent" e "lie was forced" como "he was forced" no 27,
+com servidão de vinte e um anos mantida como na fonte; grego sem
+acentos como na fonte no 28 ("εγγυς", "φρουρησει"); grafias
+antigas traduzidas pelo sentido no 29–31; verso de hino contado
+como parágrafo próprio no 32–34; "make thee an altar" por "make
+there an altar" no 35, traduzido pelo sentido e declarado.
+Fonte única: arquivos novos em `biblioteca/mackintosh/` servem
+prateleira e comentarista clássico (40 seções novas com faixas
+editoriais, ancorando também nos capítulos 29, 30, 31, 32, 33 e
+34; nas partes finais de 29–31 a faixa é distribuição editorial
+declarada, pois o autor trata os três capítulos juntos);
+Mackintosh 222 seções em Gênesis 1–35, base clássica 577 seções,
+9 autores; leituras 22 → 27; rótulos/selo/filtro atualizados
+para Gênesis 1–35. Capas das leituras novas sem repetir a arte
+genérica do Pentateuco: Gênesis 28 com "O sonho de Jacó" (Doré)
+e as demais com arte genérica de livro de legenda verdadeira;
+capas de Gênesis 25 e 26 e defeito dos cartões "Para hoje" não
+mexidos, decisão separada. Baseline da cerca ganhou as 5 arestas
+da fonte única (93 → 98), mesmo padrão dos lotes anteriores.
+Prova: `check-biblioteca` ampliado (27 leituras) e
+`npm run check` local. Falta do Pentateuco: Gênesis 36–50
+(XXXVI, XXXVII–L com XXXVIII e XXXIX–XLV no sumário do
+original) e depois Êxodo a Deuteronômio, lote a lote com
+aprovação própria. Sem prova visual/celular — teste após
+publicar: abrir as cinco leituras novas e
+conferir Mackintosh nos comentários de Gênesis 27–35; teste de
+Gênesis 24–26 no celular continua pendente.
+`package-lock.json` fora; piloto intocado; sem SQL.
