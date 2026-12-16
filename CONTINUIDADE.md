@@ -1468,3 +1468,77 @@ teste após publicar: abrir as três
 leituras novas e conferir Mackintosh nos comentários de
 Gênesis 21–23. `package-lock.json` fora; piloto intocado;
 sem SQL.
+
+## Mackintosh Gênesis 24–26 texto completo — publicação aprovada por Genildo (16 dez 2026)
+
+Pedido de Genildo às 14:05 -03: preparar localmente, sem
+publicar, o lote seguinte de Mackintosh em texto completo,
+não resumo. Após o resumo do lote local, Genildo aprovou a
+publicação às 14:36 -03. Lote nas divisões do original: Capítulos
+XXIV–XXVI, um capítulo por leitura — Gênesis 24 com 4.241
+palavras na leitura traduzida (8 partes, 16 parágrafos;
+cerca de 3.800 palavras no original, contagem aproximada),
+Gênesis 25 com 1.042 palavras na leitura traduzida (4
+partes, 4 parágrafos; 700 palavras contadas no original) e
+Gênesis 26 com 1.918 palavras na leitura traduzida (5
+partes, 9 parágrafos; cerca de 1.480 palavras no original,
+contagem aproximada); total do lote 7.201 palavras
+traduzidas, 29 parágrafos, fronteiras conferidas capítulo
+a capítulo contra o original (Gutenberg nº 37915, edição
+1863, domínio público), sem pular capítulo. Nenhum dos
+três capítulos tem nota de rodapé do autor; marcas de
+página omitidas e declaradas. Tradução por IA não
+revisada, selo e perspectiva dos Irmãos declarados;
+polêmicas datadas mantidas (Israel posto de lado, Igreja
+como mistério revelado só a Paulo e santos do Antigo
+Testamento fora do corpo no XXIV; descendência segundo a
+carne e Esaú como coração natural no XXV; Gerar como
+posição errada, bênção sem presença e separação decidida
+no XXVI). Onde Mackintosh não comenta trechos, isso está
+declarado sem acrescentar o que ele não escreveu: no
+XXIV, velhice de Abraão e identidade do servo, forma do
+juramento e condições da missão (24:1-2, 5-9), viagem,
+oração junto ao poço, sinal pedido e Rebeca dando de
+beber aos camelos (24:10-27), casa de Labão e Betuel,
+joias, presentes e relato completo do servo (24:28-53,
+fora os vv. 34-36 citados), bênção, viagem de volta,
+Isaque no campo, véu, casamento e consolo de Isaque
+(24:59-67); no XXV, Quetura, filhos, dons e envio dos
+filhos das concubinas (25:1-6), morte e sepultamento de
+Abraão e bênção de Isaque (25:7-11), genealogia e morte
+de Ismael (25:12-18), esterilidade de Rebeca, oração de
+Isaque, gravidez e oráculo sobre os gêmeos (25:19-23),
+nascimento, nomes, crescimento e favoritismo quanto aos
+gêmeos (25:24-28) e diálogo detalhado da venda, juramento
+e refeição (25:29-34); no XXVI, conteúdo da promessa a
+Isaque (26:2-5), detalhes de Rebeca como irmã, descoberta,
+repreensão e proteção de Abimeleque (26:6-11), inveja,
+expulsão, poços entupidos e contendas de Eseque, Sitna e
+Reobote além de menções de passagem (26:14-22), banquete,
+juramento e nome do poço de Sibeá (26:28-33) e casamentos
+de Esaú (26:34-35). Dúvidas registradas sem inventar: o
+grego do Gutenberg no XXIV vem “τοις ἁγιοις αποστολιος
+αυτον και προφηταις” e “ταυτη τη πετρα”, sem os acentos e
+espíritos esperados, mantidos como na fonte; no XXVI,
+“εκ των μεκρων”, com gralha aparente de μεκρων por
+νεκρων, mantido e registrado; no XXV, a expansão retórica
+do autor no raciocínio de Esaú aparece dentro das aspas na
+fonte e foi mantida assim; “de Gerar a Jerusalém eram três
+dias de jornada” vem sem fonte indicada no original.
+Fonte única: arquivos novos em `biblioteca/mackintosh/`
+servem prateleira e comentarista clássico (17 seções novas
+com faixas editoriais; Mackintosh 182 seções em Gênesis
+1–26, base clássica 537 seções, 9 autores);
+rótulos/selo/filtro atualizados para Gênesis 1–26.
+Baseline da cerca ganhou as 3 arestas da fonte única
+(90 → 93), mesmo padrão dos lotes anteriores. Prova:
+`check-biblioteca` ampliado (22 leituras) e
+`npm run check` local. Falta do Pentateuco: Gênesis
+27–50 (XXVII–XXXV agrupado, XXXVI, XXXVII–L com XXXVIII e
+XXXIX–XLV no sumário do original) e depois Êxodo a
+Deuteronômio, lote a lote com aprovação própria. Sem
+prova visual/celular — teste após publicar: abrir as três
+leituras novas e conferir Mackintosh nos comentários de
+Gênesis 24–26.
+`package-lock.json` fora; piloto intocado; defeito dos
+cartões “Para hoje” não mexido neste lote; sem SQL.
