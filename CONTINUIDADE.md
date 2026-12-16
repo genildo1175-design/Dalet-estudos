@@ -1034,3 +1034,57 @@ ficou fora do pacote). Sem prova visual/celular — nada de tela
 mudou neste lote. `package-lock.json` fora; piloto da Biblioteca
 intocado; `ci.yml` local desatualizado não tocado; sem SQL nem
 chaves.
+
+## Modo Simples — lote 2 botão e duas caras (16 dez 2026 — publicação aprovada)
+
+Pedido de Genildo às 00:07 -03 ("Próximo lote"), desenho em
+`~/workspace/projects/dalet-modo-simples/DESENHO.md`. Publicação
+aprovada por Genildo às 00:10 -03. Botão "Modo Estudo" bem visível na
+página inicial simples (cartão de destaque logo após a busca) e no
+menu (desktop, recolhido e folha do celular), com "Voltar ao modo
+simples" no estudo; um componente só
+(`components/ModoAppButton.tsx`) lendo o contrato do core, troca na
+hora sem recarregar e preferência salva no aparelho. Quem já usava
+continua no estudo (padrão do lote 1, sem rebaixar).
+
+Duas caras lendo a declaração `modos` de cada módulo, sem nenhuma
+tela decidir sozinha: menu simples curto (Bíblia com Leitor/Livros,
+Pesquisa só Descobrir/Assistente, Biblioteca de leitura, Minha
+Biblioteca; Idiomas e História somem, "Todas as ferramentas" some)
+e menu do estudo completo como hoje; inicial simples curta
+(continuar lendo, Biblioteca, atalhos Bíblia/Descobrir/Caderno/
+Ouvir/Biblioteca/Assistente, Palavra de hoje, quiz, sua semana,
+retome — sem "No original" nem buscar a vitrine Strong, sem
+Descobrir com arte, sem "Em preparação", recentes só de destinos
+simples) e inicial do estudo completa como hoje; barra inferior
+simples com Início, Bíblia, Biblioteca, Anotações e Eu (sem Curso
+nem Estudos) e barra do estudo com as 6 atuais. Atlas segue só no
+Estudo neste lote — entrar no simples como consulta é decisão de
+Genildo, que pode mudar depois só na declaração do registro.
+
+Destino só-estudo acessado no simples (busca, recentes, voltar do
+navegador, troca para o simples estando numa ferramenta) não
+quebra nem baixa o módulo: a área central mostra o convite
+"fica no Modo Estudo" com "Ativar o Modo Estudo" (abre a tela
+pedida no mesmo lugar, ferramenta preservada) e "Voltar à página
+inicial". Decisão única no contrato
+(`decisaoDestinoNoModo`/`categoriasMenuDoModo`/
+`abasInferioresDoModo` em `core/modoApp.ts`). Leitor simples e
+busca/destinos por modo em detalhe ficam para os lotes 3–4.
+
+**Validação local:** `npm run check` verde inteiro (cerca baseline
+78/1 inalterada, servidor, portal, Strong, referências, destinos,
+semântica, **modo 34 verificações**, tipos 0 erros, build OK, 5
+músicas e worker do MapLibre no `dist`). Pacote inicial
+**361.981 B** (+7.149 B sobre 354.832 B: contrato, botão e convite
+moram na casca; nenhum módulo avançado entrou na abertura — todos
+seguem preguiçosos e o convite nem monta o módulo só-estudo).
+Chunk da inicial 46.280 B. Sem prova visual/celular — teste após
+publicar: aparelho novo ou preferência simples abre inicial curta
+com botão "Modo Estudo", menu curto e barra de 5 ícones; ativar
+abre menu/inicial/barra completos e fica salvo ao recarregar;
+voltar ao simples esconde o avançado; destino avançado no simples
+mostra o convite e ativar cai na tela pedida; quem já usava abre
+no estudo como hoje. `package-lock.json` fora; piloto da
+Biblioteca intocado; `ci.yml` local desatualizado não tocado; sem
+SQL nem chaves.
