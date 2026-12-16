@@ -29,6 +29,12 @@
  * podem conter '/rest/v1' ou '@supabase/supabase-js'. Lugar novo chamando
  * o banco fora do portal = falha.
  *
+ * Strong (Lote 4): no cliente, só o dono único (core/strongService.ts)
+ * pode conter a consulta à tabela 'strong_entries' ou às RPCs de léxico
+ * ('dalet_hebrew_lexicon_search'/'dalet_greek_lexicon_search') como
+ * literal de código. Menção em comentário (crase) não é consulta. O
+ * servidor (api/) é fronteira separada e fica fora desta regra.
+ *
  * Baseline (scripts/fronteiras-baseline.json, datada): dívida atual explícita,
  * aresta por aresta. A cerca nasce verde sem esconder dívida:
  * - aresta nova fora da baseline -> FALHA;
@@ -51,6 +57,8 @@ const CORE = new Set(['core', 'components', 'navigation', 'registry', 'services'
 const CORE_ANTIGO = new Set(['components', 'navigation', 'registry', 'services', 'types', 'ui', 'interfaces', 'data']);
 // Lugar designado do Supabase/REST no cliente (Lote 3): o portal de dados.
 const PORTAL_DADOS = 'src/dalet/core/dataPortal.ts';
+// Dono único do Strong no cliente (Lote 4).
+const DONO_STRONG = 'src/dalet/core/strongService.ts';
 const FEATURE = new Set([
   'archaeology', 'assistant', 'atlas', 'biblioteca', 'busca', 'calendar', 'characters',
   'chronology', 'civilizations', 'commentary-library', 'concordance', 'cross-references',
@@ -83,14 +91,23 @@ function listFiles(dir) {
 
 const IMPORT_RE = /(import\s*\(\s*|from\s+|import\s+)['"]([^'"]+)['"]/g;
 const REST_RE = /\/rest\/v1|@supabase\/supabase-js/;
+const STRONG_RE = /['"]strong_entries['"]|['"]dalet_(?:hebrew|greek)_lexicon_search['"]/;
 
 function collect() {
   const files = [...listFiles('src'), ...listFiles('api'), 'server.ts'];
   const edges = new Set(); // violações de fronteira (arestas)
   const restFiles = new Set(); // arquivos que chamam Supabase/REST
+  const strongFiles = new Set(); // cliente consultando Strong fora do dono
   for (const file of files) {
     const text = readFileSync(join(ROOT, file), 'utf8');
     if (REST_RE.test(text) && file !== PORTAL_DADOS) restFiles.add(file);
+    if (
+      file.startsWith('src/') &&
+      file !== DONO_STRONG &&
+      STRONG_RE.test(text)
+    ) {
+      strongFiles.add(file);
+    }
     for (const match of text.matchAll(IMPORT_RE)) {
       const [, prefix, spec] = match;
       let target;
@@ -116,7 +133,7 @@ function collect() {
       if (rule) edges.add(`${rule}: ${file} -> ${target}`);
     }
   }
-  return { edges: [...edges].sort(), restFiles: [...restFiles].sort() };
+  return { edges: [...edges].sort(), restFiles: [...restFiles].sort(), strongFiles: [...strongFiles].sort() };
 }
 
 const current = collect();
@@ -172,6 +189,12 @@ for (const file of baseRest) {
   if (!current.restFiles.includes(file)) {
     problems.push(`Arquivo não chama mais Supabase/REST, remova da baseline (rode npm run fronteiras:baseline): ${file}`);
   }
+}
+
+for (const file of current.strongFiles) {
+  problems.push(
+    `Consulta Strong fora do dono único (core/strongService.ts): ${file}`,
+  );
 }
 
 if (problems.length > 0) {

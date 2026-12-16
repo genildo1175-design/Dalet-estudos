@@ -2,8 +2,9 @@
 
 Isolamento do core (15 dez 2026, aprovado por Genildo): Lote 1 criou a cerca
 automática e o CI; Lote 2 criou a pasta `src/dalet/core/` com os contratos do
-núcleo; Lote 3 criou o portal de dados único no core (preparado localmente,
-aguardando aprovação de Genildo para publicar). Este documento é o mapa; a cerca é `scripts/check-fronteiras.mjs`
+núcleo; Lote 3 criou o portal de dados único no core e o Lote 4 deu ao Strong
+dono único no core (preparado localmente, aguardando aprovação de
+Genildo para publicar). Este documento é o mapa; a cerca é `scripts/check-fronteiras.mjs`
 (`npm run fronteiras`), rodada também no CI (`.github/workflows/ci.yml`).
 Nada aqui muda comportamento nem tela: é proteção e organização para os lotes
 seguintes do isolamento.
@@ -26,6 +27,7 @@ depender de ferramenta, entrada nem das pastas do núcleo antigo:
 | `studyContextBridge.ts` | Entrega de contexto de estudo entre módulos (handoff) |
 | `biblicalBooks.ts` | Catálogo dos 66 livros (veio de `data/` no Lote 3) |
 | `dataPortal.ts` | Portal de dados único: Supabase REST/RPC, cabeçalhos, configuração, cliente compartilhado, cache opt-in, cancelamento e erro tipado (Lote 3) |
+| `strongService.ts` | Dono único do Strong: verbete, busca, linhas da tabela, RPCs de léxico, cache e resultado tipado que separa falha de ausência (Lote 4) |
 | `bibleReference.ts` | Reconhecimento leve de referência bíblica ("Romanos 8:1") |
 
 Regras desta pasta, cobradas pela cerca:
@@ -96,6 +98,15 @@ cada parte:
    de dados designado (`core/dataPortal.ts`); fora dele, só os arquivos da
    lista permitida da baseline (hoje só o servidor `api/`). Lugar novo
    chamando o banco fora do portal quebra a cerca.
+7. Strong (Lote 4): no cliente, só `core/strongService.ts` consulta a
+   tabela `strong_entries` e as RPCs de léxico hebraico/grego. Ficha,
+   concordância, busca, Workspace, léxicos, morfologia, exegese e
+   assistente pedem ao dono; as amostras demonstrativas de fallback
+   continuam em `services/strongLexiconService.ts`, sem consulta. O
+   servidor (`api/`) é fronteira separada, com variáveis próprias, e
+   consulta a mesma tabela pela sua via — o contrato compartilhado é o
+   formato da base, não código. Ocorrências por código na concordância
+   continuam do domínio da concordância (RPC própria), não do Strong.
 
 ## Baseline: dívida explícita, só diminui
 
@@ -115,7 +126,9 @@ Histórico: a baseline nasceu 78/17 no Lote 1; o Lote 2 não a mudou (78/17);
 o Lote 3 (portal de dados) tirou os 15 arquivos do cliente da lista
 permitida, ficando **78 arestas / 2 arquivos** — as arestas de exceção de
 import não mudaram neste lote, pois as migrações foram de chamada de dados,
-não de import entre ferramentas.
+não de import entre ferramentas. O Lote 4 (Strong com dono único) também
+não mudou a baseline (**78/2**): as migrações foram de consulta dentro de
+zonas já permitidas, e a proteção nova é a regra 7 da cerca, sem exceção.
 
 A cerca falha se surgir violação nova **e** se uma exceção da baseline sumir sem
 ser removida dela — ou seja, exceção resolvida tem que sair da lista, e a lista
@@ -124,7 +137,10 @@ resultado for subconjunto da atual; aumentar exceção exige editar o JSON à m�
 em revisão, com justificativa. Nos lotes seguintes do isolamento (portal de
 dados, Strong com dono único, destinos tipados, registro de armazenamento,
 quebra do Leitor, casca enxuta), cada lote deve fazer a baseline encolher,
-nunca crescer. O portal de dados tem prova própria em
+nunca crescer. O Strong tem prova própria em `scripts/check-strong.ts` (`npm run strong`,
+incluído no `npm run check`): H7225 encontrado, ausência real, falha de
+rede/HTTP/configuração nunca virando ausência e falha fora do cache. O
+portal de dados tem prova própria em
 `scripts/check-portal-dados.ts` (`npm run portal`, incluído no
 `npm run check`): casos controlados sem rede real provando que falha de
 consulta nunca vira ausência (404/406 = `absent`; HTTP/rede/cancelamento/

@@ -1,0 +1,205 @@
+/**
+ * Prova do Strong com dono único (Lote 4 do isolamento do core):
+ * casos controlados com portal falso, sem rede real. Roda com
+ * `npx tsx scripts/check-strong.ts` (incluído no `npm run check`).
+ *
+ * O ponto central é o defeito H7225: falha de consulta NUNCA vira
+ * "ficha não encontrada" — ausência real e falha são resultados
+ * diferentes, e falha não fica guardada no cache.
+ */
+import { createDataPortal } from '../src/dalet/core/dataPortal';
+import {
+  createStrongService,
+  parseStrongCode,
+} from '../src/dalet/core/strongService';
+
+let passed = 0;
+function check(name: string, condition: boolean) {
+  if (!condition) throw new Error(`FALHOU: ${name}`);
+  passed += 1;
+  console.log(`ok - ${name}`);
+}
+
+const config = { url: 'https://exemplo.supabase.co', anonKey: 'anon-teste' };
+
+function jsonResponse(status: number, body: unknown): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json' },
+  });
+}
+
+const H7225_ITEM = {
+  id: 'H7225',
+  hebrewWord: 'רֵאשִׁית',
+  transliteration: 'rēʾšîṯ',
+  pronunciation: 're-shit',
+  root: { consonants: 'ראש', transliteration: 'rʾš' },
+  lexicalDefinitions: ['princípio, começo'],
+  definitionPtStatus: 'ia',
+  partOfSpeech: 'Substantivo feminino',
+  otOccurrencesCount: 51,
+  derivedWords: [],
+  strongNumbers: ['H7225'],
+};
+
+async function main() {
+  // parseStrongCode preservado
+  check('H7225 normaliza', parseStrongCode('h7225')?.code === 'H7225');
+  check('código fora da faixa é inválido', parseStrongCode('H9999') === null);
+  check('texto sem código é inválido', parseStrongCode('princípio') === null);
+
+  // 1. H7225 encontrado (caso de prova do defeito)
+  {
+    let calls = 0;
+    const portal = createDataPortal({
+      readConfig: () => config,
+      fetchFn: async (input) => {
+        calls += 1;
+        check(
+          'consulta sai pela RPC de léxico do dono',
+          input.includes('/rest/v1/rpc/dalet_hebrew_lexicon_search'),
+        );
+        return jsonResponse(200, { items: [H7225_ITEM], total_count: 1 });
+      },
+    });
+    const strong = createStrongService(portal);
+    const result = await strong.getEntry('H7225');
+    check(
+      'H7225 volta ok com verbete e 51 ocorrências',
+      result.status === 'ok' &&
+        result.entry.code === 'H7225' &&
+        result.entry.occurrencesCount === 51,
+    );
+    const again = await strong.getEntry('h7225');
+    check(
+      'segunda abertura vem do cache, sem nova consulta',
+      again.status === 'ok' && calls === 1,
+    );
+  }
+
+  // 2. Ausência real: base responde sem o verbete
+  {
+    const portal = createDataPortal({
+      readConfig: () => config,
+      fetchFn: async () => jsonResponse(200, { items: [], total_count: 0 }),
+    });
+    const strong = createStrongService(portal);
+    const result = await strong.getEntry('G2717');
+    check(
+      'código válido ausente vira absent, não erro',
+      result.status === 'absent' && result.code === 'G2717',
+    );
+    check(
+      'getEntryOrThrow devolve null só na ausência',
+      (await strong.getEntryOrThrow('G2717')) === null,
+    );
+  }
+
+  // 3. Falha de rede NÃO vira ausência (defeito H7225)
+  {
+    let fail = true;
+    const portal = createDataPortal({
+      readConfig: () => config,
+      fetchFn: async () => {
+        if (fail) throw new TypeError('Failed to fetch');
+        return jsonResponse(200, { items: [H7225_ITEM], total_count: 1 });
+      },
+    });
+    const strong = createStrongService(portal);
+    const result = await strong.getEntry('H7225');
+    check(
+      'falha de rede vira error/network, nunca absent',
+      result.status === 'error' && result.error.kind === 'network',
+    );
+    let threw = false;
+    try {
+      await strong.getEntryOrThrow('H7225');
+    } catch {
+      threw = true;
+    }
+    check('getEntryOrThrow lança o erro, não devolve null', threw);
+    fail = false;
+    const retry = await strong.getEntry('H7225');
+    check(
+      'falha não fica no cache: tentar de novo consulta e acha',
+      retry.status === 'ok',
+    );
+  }
+
+  // 4. Falha HTTP e falta de configuração também não viram ausência
+  {
+    const portal500 = createDataPortal({
+      readConfig: () => config,
+      fetchFn: async () => jsonResponse(500, { message: 'erro' }),
+    });
+    const result = await createStrongService(portal500).getEntry('H7225');
+    check(
+      'HTTP 500 vira error/http com status',
+      result.status === 'error' && result.error.status === 500,
+    );
+
+    const portalSemConfig = createDataPortal({
+      readConfig: () => null,
+      fetchFn: async () => {
+        throw new Error('não devia chamar a rede');
+      },
+    });
+    const semConfig = await createStrongService(portalSemConfig).getEntry(
+      'H7225',
+    );
+    check(
+      'sem configuração vira not_configured, nunca absent',
+      semConfig.status === 'not_configured',
+    );
+  }
+
+  // 5. Código inválido não consulta a base
+  {
+    const portal = createDataPortal({
+      readConfig: () => config,
+      fetchFn: async () => {
+        throw new Error('não devia chamar a rede');
+      },
+    });
+    const result = await createStrongService(portal).getEntry('XYZ');
+    check('código inválido vira invalid sem consulta', result.status === 'invalid');
+  }
+
+  // 6. Busca e linhas da tabela pelo dono
+  {
+    const portal = createDataPortal({
+      readConfig: () => config,
+      fetchFn: async (input) => {
+        if (input.includes('/rpc/')) {
+          return jsonResponse(200, { items: [H7225_ITEM], total_count: 1 });
+        }
+        check(
+          'linhas saem da tabela do dono',
+          input.includes('/rest/v1/strong_entries?'),
+        );
+        return jsonResponse(200, [
+          { strong_number: 'H7225', occurrences_count: 51 },
+        ]);
+      },
+    });
+    const strong = createStrongService(portal);
+    const search = await strong.searchEntries('hebraico', 'H7225', 'code');
+    check(
+      'busca por código devolve o verbete mapeado',
+      search.entries[0]?.code === 'H7225' && search.totalCount === 1,
+    );
+    const counts = await strong.fetchOccurrenceCounts(['H7225']);
+    check(
+      'contagem de ocorrências vem do dono',
+      counts.status === 'ok' && counts.data.H7225 === 51,
+    );
+  }
+
+  console.log(`\nStrong com dono único: ${passed} verificações aprovadas.`);
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});
