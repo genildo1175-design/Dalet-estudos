@@ -1210,7 +1210,7 @@ convite, não significado simples; Descobrir simples sem aba
 Original nem vitrine; voltar ao Estudo devolve busca completa
 com chips e "ver todos" especializado. `package-lock.json`
 fora; piloto da Biblioteca intocado; `ci.yml` local
-desatualizado não tocado; sem GitHub/deploy/SQL.
+desatualizado não tocado; sem SQL.
 
 ## Menu — duplicidade “Livros e capítulos” (16 dez 2026 — publicação aprovada)
 
@@ -1235,7 +1235,7 @@ repete rótulo e destino, presente nos menus simples e estudo.
 local. Sem prova visual/celular — teste após publicar: menu nos
 dois modos com “Livros e capítulos” só em Bíblia, abrindo os
 66 livros. `package-lock.json` fora; piloto intocado; `ci.yml`
-local não tocado; sem GitHub/deploy/SQL.
+local não tocado; sem SQL.
 
 ## Minha Biblioteca — reorganização profissional (16 dez 2026 — publicação aprovada por Genildo)
 
@@ -1334,3 +1334,55 @@ inalterado 362.569 B, Biblioteca preguiçosa 77.310 B (antes
 a Biblioteca nos dois modos, conferir só busca + cinco chips acima
 do banner e tocar cada lombada. `package-lock.json` fora; piloto
 intocado; `ci.yml` local não tocado; sem SQL.
+
+## Correção Mackintosh “não foi possível montar esta leitura” — publicação aprovada por Genildo (16 dez 2026)
+
+Genildo relatou às 02:00 -03 erro ao abrir leitura de C. H.
+Mackintosh. Análise: o texto existe e está completo — 7 leituras
+cobrindo Gênesis 1–11, arquivos em `biblioteca/mackintosh/`,
+chunks ao vivo conferidos por HTTP 200 (29.098 / 26.336 / 41.703 /
+48.560 / 48.894 / 6.941 / 10.627 B) e montagem local provada.
+Causa: página aberta antes das publicações da noite pede chunk
+preguiçoso da versão anterior, que já não existe; o erro caía na
+mensagem genérica sem saída, e o cache de fontes/catálogo guardava
+a promessa rejeitada, envenenando a sessão inteira. Correção
+local: `vite:preloadError` em `src/main.tsx` recarrega uma vez
+(trava de 30 s contra laço); caches de fontes/catálogo limpam em
+falha para tentar de novo; tela de erro da leitura ganha “Tentar
+de novo” de verdade e “Recarregar o aplicativo”, com explicação
+honesta. Prova nova `scripts/check-biblioteca.ts` (37
+verificações: Mackintosh 1–11 texto completo montando, Spurgeon
+montando) ligada ao `npm run check`. Check verde inteiro; pacote
+inicial 362,80 kB. Sem prova visual/celular — teste após
+publicar: abrir cada leitura do Mackintosh e um sermão de
+Spurgeon. `package-lock.json` fora; piloto intocado; `ci.yml`
+local não tocado; sem SQL.
+
+## Mackintosh Gênesis 12–15 texto completo — publicação aprovada por Genildo (16 dez 2026)
+
+Pedido de Genildo às 02:02 -03: continuar de onde paramos, texto
+completo, não resumo (ele reabriu e a leitura ficou ok; a correção
+do erro de leitura foi aprovada junto nesta publicação). Lote nas divisões do original: Capítulos
+XII, XIII, XIV e XV, um capítulo por leitura — Gênesis 12 com
+5.039 palavras (9 partes, 22 parágrafos), 13 com 3.552 (7 partes,
+13 parágrafos), 14 com 1.955 (6 partes, 8 parágrafos) e 15 com
+3.909 (12 partes, 17 parágrafos); total do lote 14.455 palavras,
+60 parágrafos, fronteiras conferidas capítulo a capítulo contra
+o original (Gutenberg nº 37915, edição 1863, domínio público),
+sem pular capítulo. Tradução por IA não revisada, selo e
+perspectiva dos Irmãos declarados; polêmicas datadas mantidas;
+Capítulo XII retoma o restante de Gênesis 11 (chamado de Abraão),
+declarado na leitura. Fonte única: arquivos novos em
+`biblioteca/mackintosh/` servem prateleira e comentarista
+clássico (34 seções novas com faixas editoriais; Mackintosh 89
+seções em Gênesis 1–15, base clássica 444 seções, 9 autores);
+rótulos/selo/filtro atualizados para Gênesis 1–15. Prova:
+`check-biblioteca` ampliado (11 leituras) e `npm run check`
+verde inteiro. Falta do Pentateuco: Gênesis 16–50 (XVI–XXVI
+capítulo a capítulo, XXVII–XXXV agrupado, XXXVI, XXXVII–L com
+XXXVIII e XXXIX–XLV no sumário do original) e depois Êxodo a
+Deuteronômio, lote a lote com aprovação própria. Sem prova
+visual/celular — teste após publicar: abrir as quatro leituras
+novas e conferir Mackintosh nos comentários de Gênesis 12–15.
+`package-lock.json` fora; piloto intocado; `ci.yml` local não
+tocado; sem SQL.
