@@ -882,3 +882,49 @@ extensão, 5 rotas importadas com Node puro; portal 21; Strong 17;
 referências 28; destinos 32; tipos 0 erros; build OK, 5 músicas e
 worker do MapLibre no `dist`). Pacote inicial inalterado em
 354.194 B.
+
+## Sistema semântico isolado — camada 1 piloto (15 dez 2026 — publicação aprovada por Genildo às 23:11 -03)
+
+Desenho aprovado por Genildo às 23:05 -03, camada 1 piloto aprovada
+para preparar localmente às 23:08 -03 e publicação aprovada às
+23:11 -03. Aba "Sentidos"
+na folha "Palavra na Bíblia": palavra em português agrupada pelo
+original — cada sentido é um verbete Strong cuja definição em
+português traz a palavra inteira, com contagem da base
+(`occurrences_count`), amostra de ocorrências da concordância do
+código, referências na definição clicáveis com prévia e selo
+"Sentidos agrupados pelo original (Strong), sem revisão editorial".
+Ocorrências completas continuam na concordância que já existe (botão
+do cartão troca para o código na aba "Toda a Bíblia"), sem duplicar
+busca. Sem IA, sem SQL, sem custo novo.
+
+**Isolamento:** `src/dalet/semantica/` (serviço dono único + painel
+preguiçoso) falando só com o core — dono do Strong, portal de dados
+e contrato novo `core/semanticaContrato.ts`. A busca não importa a
+semântica: o módulo do Leitor compõe o painel preguiçoso e entrega à
+folha pelo contrato. `semantica` entrou nas zonas da cerca como
+ferramenta; baseline inalterada (78 arestas / 1 arquivo).
+
+**Medidas locais:** pacote inicial **inalterado em 354.194 B**;
+painel em chunk próprio de **7.379 B**, só baixa ao abrir a aba;
+resposta de "coração" na prova controlada: **1.212 B**. Conferência
+ao vivo somente leitura das palavras de prova (15 dez 2026): coração
+com H3820 (595), H3824 (252) e G2588 (156) entre os sentidos, contra
+779 versículos na concordância ARC; espírito H7307 (378)/G4151
+(379), concordância 527; palavra H1697 (1.442)/G3056, concordância
+730; senhor H0136 (445) entre os sentidos, concordância 6.812.
+Limite honesto medido: a busca em português da base devolve até 20
+verbetes por idioma e nem todo original principal aparece nela
+(H3068 e G2962 não voltaram para "senhor", porque a definição deles
+não traz a palavra) — sentido é o que a base sustenta, sem inventar
+correspondência; contagem do código não é o total da palavra em
+português, e a tela diz isso.
+
+**Validação local:** `npm run check` verde com a prova nova
+`scripts/check-semantica.ts` (**12 verificações**: coração, espírito,
+palavra, senhor, código, ausência ≠ falha, selo, tamanho da
+resposta). Sem prova visual/celular — teste após publicar: lupa do
+Leitor, aba "Sentidos" com "coração", cartão levando às ocorrências
+do código e à ficha, referência da amostra caindo no versículo.
+`package-lock.json` fora; piloto da Biblioteca intocado; `ci.yml`
+local desatualizado não tocado; sem SQL nem chaves.
