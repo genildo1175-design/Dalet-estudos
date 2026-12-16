@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { DaletDestino } from '../core/destinos';
 import { ChevronLeft, ChevronRight, Landmark, Search } from 'lucide-react';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { ARCHAEOLOGY_CATALOG } from './archaeologyData';
@@ -19,8 +20,8 @@ interface ArchaeologyWorkspaceViewProps {
   provider: ArchaeologyDataProvider;
   hostBridge: ArchaeologyHostBridge;
   /** Pedido da busca universal: abrir o item exato (ver buscaTipos.ts). */
-  initialSectionId?: string | null;
-  sectionRequestNonce?: number;
+  initialDestino?: DaletDestino | null;
+  destinoRequestNonce?: number;
 }
 
 const TESTAMENT_OPTIONS: Array<{ id: ArchaeologyTestamentScope; label: string }> = [
@@ -57,8 +58,8 @@ const PAGE_SIZE = 6;
 export function ArchaeologyWorkspaceView({
   provider,
   hostBridge,
-  initialSectionId,
-  sectionRequestNonce,
+  initialDestino,
+  destinoRequestNonce,
 }: ArchaeologyWorkspaceViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [testament, setTestament] = useState<ArchaeologyTestamentScope>('todos');
@@ -143,8 +144,8 @@ export function ArchaeologyWorkspaceView({
 
   // Busca universal: `artefato:<id>` abre a ficha exata do artefato.
   useEffect(() => {
-    if (!initialSectionId?.startsWith('artefato:')) return;
-    const id = initialSectionId.slice('artefato:'.length);
+    if (initialDestino?.tipo !== 'artefato') return;
+    const id = initialDestino.id;
     const alvo = ARCHAEOLOGY_CATALOG.find((item) => item.id === id);
     if (!alvo) return;
     buscaAlvoRef.current = id;
@@ -154,7 +155,7 @@ export function ArchaeologyWorkspaceView({
     setCategory('todos');
     setPage(1);
     handleSelectArtifact(alvo);
-  }, [initialSectionId, sectionRequestNonce, handleSelectArtifact]);
+  }, [initialDestino, destinoRequestNonce, handleSelectArtifact]);
 
   const startIndex = result.total === 0 ? 0 : (result.page - 1) * result.pageSize + 1;
   const endIndex = Math.min(result.total, result.page * result.pageSize);

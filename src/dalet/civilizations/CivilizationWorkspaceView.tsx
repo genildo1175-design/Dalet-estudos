@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { DaletDestino } from '../core/destinos';
 import { Globe, MapPin, Search, ShieldCheck, X } from 'lucide-react';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { CivilizationDossierPanel } from './CivilizationDossierPanel';
@@ -15,8 +16,8 @@ interface CivilizationWorkspaceViewProps {
   provider: CivilizationDataProvider;
   hostBridge: CivilizationHostBridge;
   /** Pedido da busca universal: abrir o item exato (ver buscaTipos.ts). */
-  initialSectionId?: string | null;
-  sectionRequestNonce?: number;
+  initialDestino?: DaletDestino | null;
+  destinoRequestNonce?: number;
 }
 
 const REGION_OPTIONS: Array<{ id: CivilizationMacroRegion; label: string }> = [
@@ -30,8 +31,8 @@ const REGION_OPTIONS: Array<{ id: CivilizationMacroRegion; label: string }> = [
 export function CivilizationWorkspaceView({
   provider,
   hostBridge,
-  initialSectionId,
-  sectionRequestNonce,
+  initialDestino,
+  destinoRequestNonce,
 }: CivilizationWorkspaceViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [region, setRegion] = useState<CivilizationMacroRegion>('todas');
@@ -50,15 +51,15 @@ export function CivilizationWorkspaceView({
 
   // Busca universal: `povo:<id>` abre a ficha exata do povo.
   useEffect(() => {
-    if (!initialSectionId?.startsWith('povo:')) return;
-    const id = initialSectionId.slice('povo:'.length);
+    if (initialDestino?.tipo !== 'povo') return;
+    const id = initialDestino.id;
     const alvo = BIBLICAL_CIVILIZATIONS.find((civ) => civ.id === id);
     if (!alvo) return;
     buscaAlvoRef.current = id;
     setSearchQuery('');
     setRegion('todas');
     handleOpenCivilization(alvo);
-  }, [initialSectionId, sectionRequestNonce]);
+  }, [initialDestino, destinoRequestNonce]);
 
   useEffect(() => {
     let active = true;

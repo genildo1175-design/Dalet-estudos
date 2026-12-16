@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { DaletDestino } from '../core/destinos';
 import {
   AlertCircle,
   GitCompare,
@@ -25,8 +26,8 @@ interface GenealogyWorkspaceViewProps {
   provider: GenealogyDataProvider;
   hostBridge: GenealogyHostBridge;
   /** Pedido da busca universal: abrir o item exato (ver buscaTipos.ts). */
-  initialSectionId?: string | null;
-  sectionRequestNonce?: number;
+  initialDestino?: DaletDestino | null;
+  destinoRequestNonce?: number;
 }
 
 const LINEAGE_SECTION_OPTIONS: Array<{
@@ -47,8 +48,8 @@ const LINEAGE_SECTION_OPTIONS: Array<{
 export function GenealogyWorkspaceView({
   provider,
   hostBridge,
-  initialSectionId,
-  sectionRequestNonce,
+  initialDestino,
+  destinoRequestNonce,
 }: GenealogyWorkspaceViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [section, setSection] = useState<GenealogyLineageSection>('todas');
@@ -108,20 +109,20 @@ export function GenealogyWorkspaceView({
   // o quadro pedido no topo (a subview lista todos, sem seleção
   // própria; ordenar é o mínimo honesto sem mexer nela).
   useEffect(() => {
-    if (!initialSectionId?.startsWith('comparacao:')) return;
-    const id = initialSectionId.slice('comparacao:'.length);
+    if (initialDestino?.tipo !== 'comparacao') return;
+    const id = initialDestino.id;
     if (!GENEALOGY_COMPARISONS.some((entry) => entry.id === id)) return;
     setSearchQuery('');
     setSection('todas');
     setComparacaoAlvoId(id);
     setViewMode('comparacao');
     setInspectorOpen(false);
-  }, [initialSectionId, sectionRequestNonce]);
+  }, [initialDestino, destinoRequestNonce]);
 
   // Busca universal: `pessoa:<id>` seleciona a pessoa e abre a ficha.
   useEffect(() => {
-    if (!initialSectionId?.startsWith('pessoa:')) return;
-    const id = initialSectionId.slice('pessoa:'.length);
+    if (initialDestino?.tipo !== 'pessoa') return;
+    const id = initialDestino.id;
     const alvo = getPersonById(id);
     if (!alvo) return;
     buscaAlvoRef.current = id;
@@ -129,7 +130,7 @@ export function GenealogyWorkspaceView({
     setSection('todas');
     setViewMode('arvore');
     handleSelectPersonFromTree(alvo);
-  }, [initialSectionId, sectionRequestNonce]);
+  }, [initialDestino, destinoRequestNonce]);
 
   return (
     <div className="space-y-6">

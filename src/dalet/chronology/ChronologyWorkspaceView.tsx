@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { DaletDestino } from '../core/destinos';
 import {
   AlertTriangle,
   ArrowLeftRight,
@@ -25,8 +26,8 @@ interface ChronologyWorkspaceViewProps {
   provider: ChronologyDataProvider;
   hostBridge: ChronologyHostBridge;
   /** Pedido da busca universal: abrir o item exato (ver buscaTipos.ts). */
-  initialSectionId?: string | null;
-  sectionRequestNonce?: number;
+  initialDestino?: DaletDestino | null;
+  destinoRequestNonce?: number;
 }
 
 const TESTAMENT_TABS: Array<{ id: ChronologyTestamentScope; label: string }> = [
@@ -57,8 +58,8 @@ const ERA_OPTIONS: Array<{ id: ChronologyEraId; label: string }> = [
 export function ChronologyWorkspaceView({
   provider,
   hostBridge,
-  initialSectionId,
-  sectionRequestNonce,
+  initialDestino,
+  destinoRequestNonce,
 }: ChronologyWorkspaceViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [testament, setTestament] = useState<ChronologyTestamentScope>('todos');
@@ -112,8 +113,8 @@ export function ChronologyWorkspaceView({
 
   // Busca universal: `evento:<id>` seleciona o marco e abre a ficha.
   useEffect(() => {
-    if (!initialSectionId?.startsWith('evento:')) return;
-    const id = initialSectionId.slice('evento:'.length);
+    if (initialDestino?.tipo !== 'evento') return;
+    const id = initialDestino.id;
     const alvo = CHRONOLOGY_EVENTS.find((event) => event.id === id);
     if (!alvo) return;
     buscaAlvoRef.current = id;
@@ -124,7 +125,7 @@ export function ChronologyWorkspaceView({
     setOnlyDivergent(false);
     setSelectedEvent(alvo);
     setEventSheetOpen(true);
-  }, [initialSectionId, sectionRequestNonce]);
+  }, [initialDestino, destinoRequestNonce]);
 
   return (
     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
