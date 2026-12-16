@@ -82,7 +82,6 @@
     "feature->feature: src/dalet/workspace/panels/ReferenciasCruzadasPanel.tsx -> src/dalet/cross-references/crossRefProvider"
   ],
   "supabasePermitido": [
-    "api/_lib/bibleHandlers.ts",
     "api/_lib/grounding.ts"
   ]
 }

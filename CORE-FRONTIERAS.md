@@ -26,7 +26,7 @@ depender de ferramenta, entrada nem das pastas do núcleo antigo:
 | `biblicalContext.ts` | Contexto bíblico compartilhado (`BibleTranslationId`) |
 | `studyContextBridge.ts` | Entrega de contexto de estudo entre módulos (handoff) |
 | `biblicalBooks.ts` | Catálogo dos 66 livros (veio de `data/` no Lote 3) |
-| `dataPortal.ts` | Portal de dados único: Supabase REST/RPC, cabeçalhos, configuração, cliente compartilhado, cache opt-in, cancelamento e erro tipado (Lote 3) |
+| `dataPortal.ts` | Portal de dados único: Supabase REST/RPC direto com `fetch`, sem a biblioteca cliente no pacote, cabeçalhos, configuração, cache opt-in, cancelamento e erro tipado (Lote 3; biblioteca fora do cliente em 15 dez 2026) |
 | `strongService.ts` | Dono único do Strong: verbete, busca, linhas da tabela, RPCs de léxico, cache e resultado tipado que separa falha de ausência (Lote 4) |
 | `bibleReference.ts` | Reconhecimento leve de referência bíblica ("Romanos 8:1") |
 
@@ -94,10 +94,12 @@ cada parte:
    `registry`, `services`, `types`, `ui`, `interfaces`, `data`).
 4. Ferramenta não importa outra ferramenta nem entrada; fala com o core.
 5. `api/` só importa `data` de `src/`.
-6. Supabase/REST (`/rest/v1`, `@supabase/supabase-js`) no cliente só no portal
-   de dados designado (`core/dataPortal.ts`); fora dele, só os arquivos da
-   lista permitida da baseline (hoje só o servidor `api/`). Lugar novo
-   chamando o banco fora do portal quebra a cerca.
+6. Supabase/REST (`/rest/v1`) no cliente só no portal de dados designado
+   (`core/dataPortal.ts`); fora dele, só os arquivos da lista permitida da
+   baseline (hoje só 1 do servidor `api/`). A biblioteca cliente do
+   Supabase não entra em `src/` (velocidade da abertura, 15 dez 2026):
+   o portal fala REST/RPC direto e a biblioteca fica só no servidor.
+   Lugar novo chamando o banco fora do portal quebra a cerca.
 7. Strong (Lote 4): no cliente, só `core/strongService.ts` consulta a
    tabela `strong_entries` e as RPCs de léxico hebraico/grego. Ficha,
    concordância, busca, Workspace, léxicos, morfologia, exegese e
@@ -120,7 +122,7 @@ esconder dívida:
   conhecendo o provedor interlinear, comentários do Mackintosh lendo os arquivos
   da prateleira) e 3 ferramenta→entrada (painéis do Workspace reaproveitando
   módulos inteiros: Interlinear, Pesquisa Avançada e Strong).
-- **2 arquivos com Supabase/REST permitido**: só os 2 do servidor (`api/`).
+- **1 arquivo com Supabase/REST permitido**: só 1 do servidor (`api/`).
 
 Histórico: a baseline nasceu 78/17 no Lote 1; o Lote 2 não a mudou (78/17);
 o Lote 3 (portal de dados) tirou os 15 arquivos do cliente da lista
@@ -129,6 +131,10 @@ import não mudaram neste lote, pois as migrações foram de chamada de dados,
 não de import entre ferramentas. O Lote 4 (Strong com dono único) também
 não mudou a baseline (**78/2**): as migrações foram de consulta dentro de
 zonas já permitidas, e a proteção nova é a regra 7 da cerca, sem exceção.
+Tirar a biblioteca cliente do Supabase do cliente (15 dez 2026, velocidade)
+encolheu a lista permitida para **78/1**: o arquivo do servidor que só
+continha a biblioteca saiu da lista de REST, e a cerca passou a proibir a
+biblioteca em qualquer arquivo de `src/`.
 
 A cerca falha se surgir violação nova **e** se uma exceção da baseline sumir sem
 ser removida dela — ou seja, exceção resolvida tem que sair da lista, e a lista

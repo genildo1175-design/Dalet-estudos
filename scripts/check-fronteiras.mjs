@@ -26,8 +26,10 @@
  *
  * Supabase/REST: só o portal de dados do core (core/dataPortal.ts, lugar
  * designado desde o Lote 3) e os arquivos da lista permitida na baseline
- * podem conter '/rest/v1' ou '@supabase/supabase-js'. Lugar novo chamando
- * o banco fora do portal = falha.
+ * podem conter '/rest/v1'. A biblioteca cliente do Supabase não entra
+ * no cliente (velocidade da abertura, 15 dez 2026): nenhum arquivo de
+ * src/ pode conter '@supabase/supabase-js'; ela fica só no servidor
+ * (api/). Lugar novo chamando o banco fora do portal = falha.
  *
  * Strong (Lote 4): no cliente, só o dono único (core/strongService.ts)
  * pode conter a consulta à tabela 'strong_entries' ou às RPCs de léxico
@@ -90,7 +92,8 @@ function listFiles(dir) {
 }
 
 const IMPORT_RE = /(import\s*\(\s*|from\s+|import\s+)['"]([^'"]+)['"]/g;
-const REST_RE = /\/rest\/v1|@supabase\/supabase-js/;
+const REST_RE = /\/rest\/v1/;
+const SUPABASE_LIB_RE = /@supabase\/supabase-js/;
 const STRONG_RE = /['"]strong_entries['"]|['"]dalet_(?:hebrew|greek)_lexicon_search['"]/;
 
 function collect() {
@@ -98,9 +101,13 @@ function collect() {
   const edges = new Set(); // violações de fronteira (arestas)
   const restFiles = new Set(); // arquivos que chamam Supabase/REST
   const strongFiles = new Set(); // cliente consultando Strong fora do dono
+  const supabaseLibFiles = new Set(); // biblioteca cliente do Supabase em src/
   for (const file of files) {
     const text = readFileSync(join(ROOT, file), 'utf8');
     if (REST_RE.test(text) && file !== PORTAL_DADOS) restFiles.add(file);
+    if (file.startsWith('src/') && SUPABASE_LIB_RE.test(text)) {
+      supabaseLibFiles.add(file);
+    }
     if (
       file.startsWith('src/') &&
       file !== DONO_STRONG &&
@@ -133,7 +140,7 @@ function collect() {
       if (rule) edges.add(`${rule}: ${file} -> ${target}`);
     }
   }
-  return { edges: [...edges].sort(), restFiles: [...restFiles].sort(), strongFiles: [...strongFiles].sort() };
+  return { edges: [...edges].sort(), restFiles: [...restFiles].sort(), strongFiles: [...strongFiles].sort(), supabaseLibFiles: [...supabaseLibFiles].sort() };
 }
 
 const current = collect();
@@ -189,6 +196,12 @@ for (const file of baseRest) {
   if (!current.restFiles.includes(file)) {
     problems.push(`Arquivo não chama mais Supabase/REST, remova da baseline (rode npm run fronteiras:baseline): ${file}`);
   }
+}
+
+for (const file of current.supabaseLibFiles) {
+  problems.push(
+    `Biblioteca cliente do Supabase no cliente (portal fala REST direto): ${file}`,
+  );
 }
 
 for (const file of current.strongFiles) {

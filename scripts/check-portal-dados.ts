@@ -95,6 +95,23 @@ async function main() {
     );
   }
 
+  // 4b. mensagem da base preservada no erro HTTP (como error.message)
+  {
+    const portal = createDataPortal({
+      readConfig: () => config,
+      fetchFn: async () =>
+        jsonResponse(400, { message: 'column verses.x does not exist' }),
+    });
+    const result = await portal.table('verses', {});
+    check(
+      'mensagem do PostgREST preservada no erro tipado',
+      result.status === 'error' &&
+        result.error.kind === 'http' &&
+        result.error.status === 400 &&
+        result.error.message === 'column verses.x does not exist',
+    );
+  }
+
   // 5. falha de rede não vira ausência
   {
     const portal = createDataPortal({

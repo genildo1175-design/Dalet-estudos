@@ -23,7 +23,6 @@ export default defineConfig(() => {
         'react/jsx-runtime',
         'react/jsx-dev-runtime',
         'lucide-react',
-        '@supabase/supabase-js',
       ],
     },
     server: {
