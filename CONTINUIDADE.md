@@ -999,3 +999,38 @@ lupa do Leitor, aba "Sentidos" com "coração", seção "Passagens
 relacionadas" com prévia e clique caindo no versículo, motivo e
 crédito conferindo. `package-lock.json` fora; piloto da Biblioteca
 intocado; `ci.yml` local desatualizado não tocado; sem SQL nem chaves.
+
+## Modo Simples — lote 1 contrato de modo (16 dez 2026 — publicação aprovada)
+
+Aprovado por Genildo às 00:01 -03, desenho em
+`~/workspace/projects/dalet-modo-simples/DESENHO.md`. Sem mudar
+tela nem comportamento visível: novo `core/modoApp.ts` com o
+contrato (`ModoApp = 'simples' | 'estudo'`, chave versionada
+`dalet-modo-app-v1`, hook global no padrão da aparência, helpers
+`moduloVisivelNoModo`/`modulosDoModo` para menu/inicial/barra/busca
+lerem nos lotes seguintes). Padrão sem rebaixar quem já usa:
+preferência salva manda; sem ela, sinal de uso anterior neste
+aparelho (ambientes do Workspace, tema, aparência da letra — só a
+existência da chave, sem importar os donos) começa em `estudo`;
+aparelho novo começa em `simples`. O interruptor do Leitor/
+Workspace continua como está, dentro do Estudo.
+
+Cada um dos 34 módulos do registro declara `modos` (campo
+obrigatório em `DaletModuleDefinition`: módulo novo sem declarar
+não compila; a definição sintética dos painéis do Workspace
+declarou `['estudo']`). Nos dois modos: Início, Descobrir, Leitor,
+Biblioteca, Assistente e Caderno de Estudos. Só no Estudo: os
+outros 28, incluindo Atlas provisoriamente — Atlas no simples como
+consulta e o botão na inicial/menu são decisões do lote 2.
+
+**Validação local:** `npm run check` verde inteiro (cerca baseline
+78/1 inalterada, servidor, portal, Strong, referências, destinos,
+semântica, **modo 23 verificações novas** em
+`scripts/check-modo-app.ts`, tipos 0 erros, build OK, 5 músicas e
+worker do MapLibre no `dist`). Pacote inicial **354.832 B**
+(+638 B sobre 354.194 B: só as declarações `modos` no registro,
+que já mora na abertura; o contrato em si ninguém importa ainda e
+ficou fora do pacote). Sem prova visual/celular — nada de tela
+mudou neste lote. `package-lock.json` fora; piloto da Biblioteca
+intocado; `ci.yml` local desatualizado não tocado; sem SQL nem
+chaves.
