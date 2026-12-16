@@ -7,16 +7,16 @@
  * "Notes on the Book of Genesis", primeira edição americana
  * (Filadélfia, 1863), texto via Project Gutenberg nº 37915.
  * Decisão de Genildo (15 dez 2026): texto COMPLETO, lote a lote,
- * substituindo os resumos. Gênesis 1–20 já são o texto integral
+ * substituindo os resumos. Gênesis 1–23 já são o texto integral
  * traduzido por IA, não revisado (textoCompleto: true em todas
  * as leituras atuais). Nenhuma tradução portuguesa moderna
- * consultada. Plano: completar Gênesis 12–50 e depois o
+ * consultada. Plano: completar Gênesis 24–50 e depois o
  * restante do Pentateuco, lote a lote.
  *
- * Cobertura atual: Gênesis 1–20, nas divisões do próprio
- * Mackintosh (capítulos 4–5 e 6–9 agrupados por ele; XII–XX
+ * Cobertura atual: Gênesis 1–23, nas divisões do próprio
+ * Mackintosh (capítulos 4–5 e 6–9 agrupados por ele; XII–XXIII
  * um capítulo por leitura, lotes de 16 dez 2026). O restante
- * do livro (Gênesis 21–50) fica para lotes seguintes — nada aqui
+ * do livro (Gênesis 24–50) fica para lotes seguintes — nada aqui
  * finge o livro inteiro.
  *
  * Perspectiva: Mackintosh escreve a partir da leitura dos Irmãos
@@ -263,6 +263,45 @@ export const NOTAS_MACKINTOSH: NotaMackintoshMeta[] = [
     supportRefs: ['Gênesis 20:2', 'Gênesis 20:7', 'Gênesis 20:17', 'Romanos 8:33'],
     fonteUrl: FONTE_URL,
   },
+  {
+    id: 'mackintosh-genesis-21',
+    tituloPt: 'Gênesis 21 — Isaque, o filho da mulher livre',
+    divisaoOriginal: 'Chapter XXI',
+    referencia: 'Gênesis 21',
+    tema: 'Promessa cumprida, duas naturezas e a escrava expulsa',
+    resumoPt:
+      'Texto completo do capítulo 21. A promessa cumprida no nascimento de Isaque no tempo determinado, a oposição entre o filho da escrava e o filho da mulher livre, a doutrina das duas naturezas e a ordem de expulsar a escrava e o seu filho.',
+    palavras: 2425,
+    textoCompleto: true,
+    supportRefs: ['Gênesis 21:1', 'Gênesis 21:10', 'João 3:6', 'Gálatas 4:31'],
+    fonteUrl: FONTE_URL,
+  },
+  {
+    id: 'mackintosh-genesis-22',
+    tituloPt: 'Gênesis 22 — Provado em Moriá: Jeová-Jiré',
+    divisaoOriginal: 'Chapter XXII',
+    referencia: 'Gênesis 22',
+    tema: 'A prova de Abraão, a fé que descansa em Deus e a justificação manifestada em obras',
+    resumoPt:
+      'Texto completo do capítulo 22. Mackintosh lê Moriá como a prova mais alta, vinda da própria mão de Deus: Abraão entrega Isaque descansando no Deus da ressurreição, conhece Jeová-Jiré e recebe o juramento divino; no caminho, defende a harmonia entre Paulo e Tiago sobre a justificação.',
+    palavras: 4131,
+    textoCompleto: true,
+    supportRefs: ['Hebreus 11:17-19', 'Tiago 2:21-24', 'Romanos 8:32', 'Hebreus 6:13-18'],
+    fonteUrl: FONTE_URL,
+  },
+  {
+    id: 'mackintosh-genesis-23',
+    tituloPt: 'Gênesis 23 — Macpela: luto, ressurreição e integridade',
+    divisaoOriginal: 'Chapter XXIII',
+    referencia: 'Gênesis 23',
+    tema: 'A morte de Sara, a compra de Macpela como expressão da fé na ressurreição e a conduta íntegra diante dos que estão de fora',
+    resumoPt:
+      'Texto completo do capítulo 23. Mackintosh lê a compra de Macpela como expressão da fé de Abraão na ressurreição e como modelo de integridade: andar honestamente diante dos que estão de fora, nada dever e receber favores só de Deus.',
+    palavras: 1537,
+    textoCompleto: true,
+    supportRefs: ['Gênesis 23:3', 'Gênesis 23:16', 'Hebreus 11:13', '1 Tessalonicenses 4:13-14'],
+    fonteUrl: FONTE_URL,
+  },
 ];
 
 const CARREGADORES: Record<
@@ -285,6 +324,9 @@ const CARREGADORES: Record<
   'mackintosh-genesis-18': () => import('./mackintosh/mackintosh-genesis-18'),
   'mackintosh-genesis-19': () => import('./mackintosh/mackintosh-genesis-19'),
   'mackintosh-genesis-20': () => import('./mackintosh/mackintosh-genesis-20'),
+  'mackintosh-genesis-21': () => import('./mackintosh/mackintosh-genesis-21'),
+  'mackintosh-genesis-22': () => import('./mackintosh/mackintosh-genesis-22'),
+  'mackintosh-genesis-23': () => import('./mackintosh/mackintosh-genesis-23'),
 };
 
 export async function carregarTextoMackintosh(
