@@ -18,6 +18,7 @@ import {
 } from '../biblioteca/bibliotecaProgresso';
 import {
   rotuloMinutos,
+  titulosIndiceLeitura,
   type BibliotecaColecaoId,
   type BibliotecaItem,
   type BibliotecaReferencia,
@@ -103,22 +104,34 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
   }, []);
 
   const abrirItem = useCallback((item: BibliotecaItem) => {
+    setAba('ler');
     setRota((atual) => ({
       tipo: 'item',
       item,
-      de: atual.tipo === 'colecao' ? atual : { tipo: 'vitrine' },
+      // Voltar da ficha cai na prateleira da coleção do item, não
+      // na vitrine inicial — mesmo abrindo pela vitrine, busca ou
+      // outra aba.
+      de:
+        atual.tipo === 'colecao'
+          ? atual
+          : { tipo: 'colecao', colecaoId: item.colecaoId },
     }));
     document.getElementById('dalet-workspace')?.scrollTo({ top: 0 });
   }, []);
 
   const lerItem = useCallback((item: BibliotecaItem) => {
+    setAba('ler');
     setRota((atual) => ({
       tipo: 'leitura',
       item,
       de:
         atual.tipo === 'item' && atual.item.id === item.id
           ? atual
-          : { tipo: 'item', item, de: { tipo: 'vitrine' } },
+          : {
+              tipo: 'item',
+              item,
+              de: { tipo: 'colecao', colecaoId: item.colecaoId },
+            },
     }));
     document.getElementById('dalet-workspace')?.scrollTo({ top: 0 });
   }, []);
@@ -178,7 +191,7 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
     carregarLeituraBiblioteca(rota.item)
       .then((leitura) => {
         if (vivo) {
-          setPartesDoItem(leitura ? leitura.partes.map((p) => p.titulo) : null);
+          setPartesDoItem(leitura ? titulosIndiceLeitura(leitura) : null);
         }
       })
       .catch(() => {
