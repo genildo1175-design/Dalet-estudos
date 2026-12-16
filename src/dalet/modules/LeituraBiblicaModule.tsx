@@ -582,7 +582,8 @@ export default function LeituraBiblicaModule({
 
   // Lupa do Leitor nas duas caras: no Estudo abre a concordância
   // completa; no simples abre a busca simples de referência/palavra
-  // (busca universal, destinos por modo em detalhe no lote 4).
+  // (busca universal com destinos por modo, lote 4: resultado
+  // avançado agrupado como convite ao Modo Estudo).
   const abrirBuscaDoLeitor = useCallback(
     (consulta = '') => {
       if (modoSimples) {
