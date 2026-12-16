@@ -1682,3 +1682,147 @@ Mackintosh nos comentários de Gênesis 36–50 (sem seção em
 43, 47 e 49, declarado); testes de Gênesis 24–26 e 27–35 no
 celular continuam pendentes. `package-lock.json` fora;
 piloto intocado; sem SQL.
+
+## Correção dos defeitos das verificações — publicação aprovada por Genildo (16 dez 2026)
+
+Pedido de Genildo às 16:39 -03: preparar a correção dos
+defeitos achados nas verificações de Gênesis 24–26, 27–35 e
+36–50, sem publicar. Após o resumo do lote local, Genildo
+aprovou a publicação às 16:45 -03. Lote sobre `b505dce`;
+`package-lock.json` fora; piloto intocado; sem SQL. Sem prova
+visual/celular — testes de Genildo no celular listados no fim
+desta seção.
+
+1. Vazamento no painel de comentários — corrigido na causa.
+A causa não era dado nem mapeamento: a lista de seções em
+`ReaderStudyPanel.tsx` usava chave React só com a faixa de
+versículos (`verseStart-verseEnd`), e faixas iguais se repetem
+legitimamente no mesmo capítulo/autor (Mackintosh Gn 37 tem
+duas seções 18–20; Gn 41, três 45–45; 18 dos 135 grupos
+livro/capítulo/autor da base repetem a chave antiga, 48
+ocorrências). Com chave duplicada, a reconciliação do React
+deixava seções do capítulo anterior órfãs no topo do painel
+novo. Correção: chave única com autor, livro, capítulo, faixa
+e índice. Mesmo padrão corrigido nas referências cruzadas da
+Chave Exegética, nas passagens relacionadas do Descobrir e
+nas listas de ocorrências Strong do versículo
+(`VerseStudyPanel.tsx`, `WordStudySheet.tsx`, chave só com o
+código). Prova nova `scripts/check-comentarios.ts` (17
+verificações, ligada na cadeia do `npm run check` como
+`comentarios`): causa confirmada nos dados, chave única nos
+135 grupos, nenhuma seção some, trocas 37→41, 41→48 e 48→37
+sem chave persistente. Registro adjacente sem corrigir: ao
+trocar de capítulo, a citação do versículo no topo do painel
+pode mostrar por instantes o versículo anterior até o novo
+carregar (transitório, não é o vazamento).
+
+2. Texto do painel sem comentário — corrigido. Não há
+registro de cobertura planejada por capítulo nos dados (só o
+campo `coverage` da obra de cada autor). Painel Comentários,
+folha Descobrir e Raio-X do livro não prometem mais
+"estamos traduzindo" onde nenhum autor cobre o capítulo
+(Gn 43, 47, 49): estado honesto dizendo que ainda não há
+comentário clássico traduzido para o capítulo na base, sem
+seção fingida nem promessa. Outros "em preparação" legítimos
+(ferramenta, resumo, ficha) intactos.
+
+3. Capas/banner do Sinai — corrigido, alcance maior que o
+visto: `colecao:mackintosh` e `autor:C. H. Mackintosh`
+apontavam para a arte `livros-pentateuco` (Doré, entrega da
+Lei), então o banner da prateleira e TODAS as 22 leituras de
+Gênesis 1–26 (não só 25 e 26) caíam nela. Agora banner,
+padrão do autor e Gn 1–26 usam a arte já existente
+`conheca-cada-livro` ("Natureza-morta com Bíblia", Van Gogh,
+1885, domínio público via Wikimedia Commons, crédito
+verdadeiro já registrado; nenhuma imagem nova). Fichas de
+livro de Gênesis, Levítico, Números e Deuteronômio também
+saíram da arte do Sinai (`chaveArteLivro` recebe o id do
+livro); Êxodo mantém a entrega da Lei, que é o tema do livro
+e a legenda é verdadeira. Gn 28 segue com "O sonho de Jacó".
+
+4. Rodapé duplicado — corrigido na causa. O `credito` da
+arte já traz a licença e três telas acrescentavam `licenca`
+de novo (cabeçalho, rodapé e ficha), afetando todas as
+leituras/fichas da Biblioteca, inclusive a redundância menor
+de Gn 36–50. Nova `creditoCompleto(arte)` em
+`bibliotecaCapas.ts`: exibe o crédito como registrado e só
+acrescenta a licença se um crédito futuro não a trouxer.
+Crédito visível continua completo.
+
+5. "EDeus" — corrigido na causa, que era renderização: o
+dado está certo ("“E Deus disse a Jacó…"); a capitular
+(`::first-letter` flutuante) com primeira palavra de uma
+letra encostava na palavra seguinte. Nova
+`usaCapitularLeitura()`: capitular só com primeira palavra
+de 2+ letras. Abrem normais também Gn 21 ("E o Senhor"),
+Gn 32–34 ("E Jacó"), Gn 12 ("O livro"), Gn 13 ("A
+abertura"), Gn 4–5 ("À medida") e 2 sermões de Spurgeon.
+Varredura dos arquivos Mackintosh por palavras coladas no
+texto: nenhuma confirmada (só identificadores de código).
+
+6. Quiz lento — corrigido. Causa: o quiz é chunk preguiçoso
+que só montava quando o IntersectionObserver (margem de
+800 px) disparava; fora da margem, nada baixava, mas o
+espaço reservado mostrava "Carregando quiz…" igual ao estado
+de baixa real. Busca de dados não era a causa (Supabase só é
+chamado após escolher o nível). Correção em
+`InicioModule.tsx`: disparo em tempo ocioso
+(requestIdleCallback com teto de 3 s, fallback 1,5 s),
+mantidos observer e destino da busca; com economia de dados
+(saveData) não baixa sozinho. Estado honesto antes da baixa
+com botão "Carregar o quiz"; "Carregando quiz…" só durante a
+baixa; limite de erro próprio com "Tentar novamente" sem
+derrubar a inicial. Custo declarado: quem nunca rolar até o
+quiz baixa o pedaço (cerca de 75 KB de fonte exclusiva) no
+ocioso, exceto com economia de dados; a abertura não pesa.
+
+7. Cartões "Para hoje" — corrigido. Causa: crédito absoluto
+no rodapé do cartão com reserva de só 28 px; créditos de
+47–57 caracteres quebram em 2 linhas (3 em ~640 px) e
+subiam sobre o subtítulo. Crédito agora vai no fluxo, abaixo
+do subtítulo, alinhado à direita, 11 px, sem sobreposição
+possível em qualquer largura e sem rolagem horizontal;
+crédito continua visível. Mesmo arranjo aplicado aos
+cartões de nível do quiz (`QuizBiblico.tsx`), que tinham o
+mesmo defeito.
+
+8. Menores: índice "Nesta leitura" agora termina em
+"Conclusão" quando a leitura tem fecho
+(`titulosIndiceLeitura()`). Voltar interno da Biblioteca
+corrigido: ficha aberta pela vitrine/busca/outra aba volta
+para a prateleira da coleção (leitura → ficha → prateleira),
+e abrir item por Favoritos/Minha leitura/Histórico troca
+para a aba Ler; ressalva: volta à prateleira, não à aba de
+origem. Ficou fora, por exigir decisão/mudança maior: a seta
+global "Voltar" do cabeçalho usa a pilha de
+`DaletShell`/`core/navigationHistory.ts`, que não registra
+os passos internos da Biblioteca e sem página anterior cai
+na inicial — opções: (a) integrar a rota interna à pilha
+global (risco de remontar o módulo), (b) manter a seta
+global como "sair do módulo" e os botões internos como
+voltar local. Botão "Nãa" (Gn 48:18): causa não encontrada
+no código — o rótulo renderiza o texto literal e a divisão
+de palavras devolve "Não" inteiro; sem correção no escuro,
+confirmar com print se reaparecer. "Voltar ao modo simples"
+× interruptor do Leitor desligado após recarregar: sem
+inconsistência, é o desenho (modo do app salvo no aparelho;
+interruptor do Workspace só na sessão, decisão de 14 dez
+2026); só há colisão de nome "Modo Estudo", renomear é
+decisão de Genildo.
+
+Provas: `check-biblioteca` ampliado para 237 verificações
+(sem Sinai em Mackintosh Gênesis/banner, Gn/Lv/Nm/Dt sem
+Sinai e Êxodo mantendo, licença uma vez só, índice com
+Conclusão, capitular sem colar); `check-comentarios` novo
+com 17 verificações; `npm run check` inteiro local (ver
+relatório do lote). Teste de Genildo no celular após
+publicar: comentários Gn 37→41→48→37 sem fechar o painel e
+no Workspace; Gn 43/47/49 com texto novo; banner e fichas
+Gn 25/26 e Gn 1 sem Sinai, Êxodo com Sinai; fim de leitura
+Gn 27–35 e 36–50 com crédito uma vez só; Gn 35 e Gn 12
+abrindo sem palavra colada; índice terminando em Conclusão;
+leitura → voltar → ficha → voltar → prateleira; inicial
+rolando até o quiz já na escolha de nível e cartões "Para
+hoje" com crédito abaixo do subtítulo, sem rolagem
+horizontal; Gn 48:18 conferindo o botão "Não" com print se
+voltar "Nãa".
