@@ -6,6 +6,32 @@
  * (o envio ao GitHub pelo conector tem limite de ~128 KB por chamada).
  */
 import type { VerseHighlightTone } from '../../data/biblicalBooks';
+import type { ReaderDisplayPrefs } from '../../services/readerDisplayPrefs';
+
+/**
+ * O que a faixa interlinear mostra (ajustes salvos no aparelho).
+ * Mora aqui, leve, para o Leitor simples não baixar a faixa
+ * interlinear (preguiçosa, só no Estudo — lote 3 do Modo Simples).
+ */
+export interface ReaderInterlinearShow {
+  transliteration: boolean;
+  meaning: boolean;
+  morphology: boolean;
+  strong: boolean;
+  alwaysOpen: boolean;
+}
+
+export function interlinearShowFromPrefs(
+  prefs: ReaderDisplayPrefs,
+): ReaderInterlinearShow {
+  return {
+    transliteration: prefs.interlinearTransliteration,
+    meaning: prefs.interlinearMeaning,
+    morphology: prefs.interlinearMorphology,
+    strong: prefs.interlinearStrong,
+    alwaysOpen: prefs.interlinearAlwaysOpen,
+  };
+}
 
 export const MIN_FONT_SIZE = 15;
 export const MAX_FONT_SIZE = 24;

@@ -40,25 +40,11 @@ import { DaletIcon } from '../../ui';
 import type { InterlinearWordToken } from '../../data/interlinearData';
 import type { ReaderDisplayPrefs } from '../../services/readerDisplayPrefs';
 
-export interface ReaderInterlinearShow {
-  transliteration: boolean;
-  meaning: boolean;
-  morphology: boolean;
-  strong: boolean;
-  alwaysOpen: boolean;
-}
-
-export function interlinearShowFromPrefs(
-  prefs: ReaderDisplayPrefs,
-): ReaderInterlinearShow {
-  return {
-    transliteration: prefs.interlinearTransliteration,
-    meaning: prefs.interlinearMeaning,
-    morphology: prefs.interlinearMorphology,
-    strong: prefs.interlinearStrong,
-    alwaysOpen: prefs.interlinearAlwaysOpen,
-  };
-}
+export {
+  interlinearShowFromPrefs,
+  type ReaderInterlinearShow,
+} from './readerShared';
+import type { ReaderInterlinearShow } from './readerShared';
 
 const SHOW_OPTIONS: {
   key: keyof ReaderInterlinearShow;

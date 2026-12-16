@@ -1,6 +1,7 @@
 /**
- * Prova dos lotes 1–2 do Modo Simples: contrato de modo no core e
- * as duas caras de menu, barra inferior e destino.
+ * Prova dos lotes 1–3 do Modo Simples: contrato de modo no core,
+ * as duas caras de menu, barra inferior e destino, e os recursos
+ * do Leitor simples × estudo (lote 3).
  * Roda com `npm run modo` (incluído no `npm run check`), sem rede.
  *
  * Garante: todo módulo do registro declara modo válido, o Estudo
@@ -20,6 +21,7 @@ import {
   moduloVisivelNoModo,
   modulosDoModo,
   parseModoApp,
+  recursosLeitorDoModo,
   resolverModoInicial,
   salvarModoApp,
   type ModoAppStorage,
@@ -253,6 +255,40 @@ check(
   decisaoDestinoNoModo(porId('leitura-biblica'), 'simples') === 'abrir' &&
     decisaoDestinoNoModo(porId('leitura-biblica'), 'estudo') === 'abrir' &&
     decisaoDestinoNoModo(porId('dicionario-strong'), 'estudo') === 'abrir',
+);
+
+// --- Lote 3: Leitor simples × estudo ----------------------------------
+const leitorSimples = recursosLeitorDoModo('simples');
+const leitorEstudo = recursosLeitorDoModo('estudo');
+check(
+  'Leitor simples sem Workspace, interlinear, ficha completa nem concordância',
+  !leitorSimples.workspace &&
+    !leitorSimples.interlinear &&
+    !leitorSimples.fichaCompleta &&
+    !leitorSimples.concordanciaCompleta,
+);
+check(
+  'Leitor simples sem cartões técnicos, ferramentas, exegese nem marcadores extras',
+  !leitorSimples.cartoesTecnicos &&
+    !leitorSimples.ferramentasAvancadas &&
+    !leitorSimples.estudoExegese &&
+    !leitorSimples.marcadoresConteudoExtra,
+);
+check(
+  'Leitor simples tem significado simples da palavra',
+  leitorSimples.significadoSimples,
+);
+check(
+  'Leitor do estudo mantém tudo como hoje, sem significado simples',
+  leitorEstudo.workspace &&
+    leitorEstudo.interlinear &&
+    leitorEstudo.fichaCompleta &&
+    leitorEstudo.concordanciaCompleta &&
+    leitorEstudo.cartoesTecnicos &&
+    leitorEstudo.ferramentasAvancadas &&
+    leitorEstudo.estudoExegese &&
+    leitorEstudo.marcadoresConteudoExtra &&
+    !leitorEstudo.significadoSimples,
 );
 
 console.log(`\nmodo-app: ${passed} verificações aprovadas`);

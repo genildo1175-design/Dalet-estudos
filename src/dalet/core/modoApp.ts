@@ -201,6 +201,55 @@ export function abasInferioresDoModo(modo: ModoApp): AbaInferiorId[] {
   );
 }
 
+/**
+ * Recursos do Leitor por modo (lote 3). O Leitor é um só; quem
+ * decide o que aparece é este contrato, não cada tela. No simples
+ * fica o usuário comum: ler ARC/CVC, ouvir, música, letra,
+ * favoritos, anotação, significado simples ao tocar na palavra e
+ * busca simples de referência/palavra. Todo o resto é Estudo:
+ * interruptor do Workspace, interlinear א/α, ficha completa,
+ * concordância completa, sistema semântico, cartões técnicos do
+ * capítulo, ferramentas da chave de boca/fileira e Estudo &
+ * Exegese na barrinha do versículo. Recurso desligado aqui também
+ * não é baixado: as peças avançadas do Leitor são preguiçosas e só
+ * montam no Estudo.
+ */
+export interface RecursosLeitor {
+  /** Interruptor Modo Estudo + Workspace multijanelas. */
+  workspace: boolean;
+  /** Botão א/α e faixa interlinear sob cada versículo. */
+  interlinear: boolean;
+  /** Ficha completa da palavra (Strong, ocorrências, original). */
+  fichaCompleta: boolean;
+  /** Toque na palavra abre significado simples, sem código Strong. */
+  significadoSimples: boolean;
+  /** Lupa de concordância completa (Palavra na Bíblia + Sentidos). */
+  concordanciaCompleta: boolean;
+  /** Cartões técnicos do capítulo (mini-mapa, Chave, Comentários). */
+  cartoesTecnicos: boolean;
+  /** Chave de boca e fileira de ferramentas de estudo. */
+  ferramentasAvancadas: boolean;
+  /** Botão Estudo & Exegese na barrinha do versículo. */
+  estudoExegese: boolean;
+  /** Pontinho de conteúdo extra (comentário/estudo) no versículo. */
+  marcadoresConteudoExtra: boolean;
+}
+
+export function recursosLeitorDoModo(modo: ModoApp): RecursosLeitor {
+  const estudo = modo === 'estudo';
+  return {
+    workspace: estudo,
+    interlinear: estudo,
+    fichaCompleta: estudo,
+    significadoSimples: !estudo,
+    concordanciaCompleta: estudo,
+    cartoesTecnicos: estudo,
+    ferramentasAvancadas: estudo,
+    estudoExegese: estudo,
+    marcadoresConteudoExtra: estudo,
+  };
+}
+
 let currentModo: ModoApp = lerModoApp();
 const listeners = new Set<() => void>();
 

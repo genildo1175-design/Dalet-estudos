@@ -32,6 +32,8 @@ export interface ReaderReadingSettingsProps {
   onChangePrefs: (patch: Partial<ReaderDisplayPrefs>) => void;
   homeTheme: DaletHomeTheme;
   setHomeTheme: (theme: DaletHomeTheme) => void;
+  /** Modo Simples (lote 3): sem cor do original nem marcadores técnicos. */
+  modoSimples?: boolean;
 }
 
 /** Amostra de fundo de cada tema (botões Claro/Linho/Escuro/Preto). */
@@ -147,6 +149,7 @@ export function ReaderReadingSettings({
   onChangePrefs,
   homeTheme,
   setHomeTheme,
+  modoSimples = false,
 }: ReaderReadingSettingsProps) {
   const percent = Math.round((fontSizePx / READER_DEFAULT_FONT_SIZE_PX) * 100);
   const isDarkTheme = homeTheme === 'dark' || homeTheme === 'black';
@@ -213,7 +216,11 @@ export function ReaderReadingSettings({
       <div className="flex items-center justify-between gap-3 border-t border-[var(--dalet-border)] py-3">
         <RowLabel
           title="Leitura limpa"
-          description="Texto de uma cor só. As palavras continuam abrindo o estudo no original ao toque."
+          description={
+            modoSimples
+              ? 'Texto de uma cor só. Toque numa palavra para ver o significado.'
+              : 'Texto de uma cor só. As palavras continuam abrindo o estudo no original ao toque.'
+          }
         />
         <Switch
           checked={prefs.cleanReading}
@@ -272,7 +279,8 @@ export function ReaderReadingSettings({
         </div>
       </div>
 
-      {/* Cor das palavras ligadas ao original */}
+      {/* Cor das palavras ligadas ao original — só no Estudo */}
+      {!modoSimples && (
       <div className="flex items-center justify-between gap-3 border-t border-[var(--dalet-border)] py-3">
         <RowLabel
           title="Cor do original"
@@ -310,6 +318,7 @@ export function ReaderReadingSettings({
           })}
         </div>
       </div>
+      )}
 
       {/* Espaço entre linhas */}
       <div className="flex items-center justify-between gap-3 border-t border-[var(--dalet-border)] py-3">
@@ -325,7 +334,8 @@ export function ReaderReadingSettings({
         />
       </div>
 
-      {/* Marcadores nos números dos versículos */}
+      {/* Marcadores nos números — só no Estudo (conteúdo extra) */}
+      {!modoSimples && (
       <div className="flex items-center justify-between gap-3 border-t border-[var(--dalet-border)] py-3">
         <RowLabel
           title="Marcadores nos números"
@@ -337,6 +347,7 @@ export function ReaderReadingSettings({
           label="Marcadores nos números dos versículos"
         />
       </div>
+      )}
     </div>
   );
 }
