@@ -963,3 +963,39 @@ publicar: lupa do Leitor, aba "Sentidos" com "coração", tocar numa
 palavra ligada e voltar, motivo e contagem conferindo.
 `package-lock.json` fora; piloto da Biblioteca intocado; `ci.yml`
 local desatualizado não tocado; sem SQL nem chaves.
+
+## Sistema semântico isolado — camada 3 passagens relacionadas (15 dez 2026 — publicação aprovada)
+
+Pedida por Genildo às 23:43 -03 ("Próxima camada"), preparada
+localmente e aprovada para publicação às 23:44 -03. Na aba "Sentidos", seção "Passagens
+relacionadas": destinos reais da base de referências cruzadas
+(`dalet_cross_references_for_verse`, via portal de dados) a partir
+das ocorrências de amostra dos sentidos principais (até 4 sentidos,
+2 amostras cada, origens repetidas deduplicadas, até 12 referências
+por origem), agregados por destino e ordenados por nº de ligações e
+votos de relevância da base, teto de 12. Cada passagem com
+referência clicável com prévia, texto ARC do destino quando a base
+traz, motivo rotulado ("referência cruzada de X · N voto(s)") e
+crédito OpenBible.info CC BY 4.0. Nunca misturada na contagem da
+palavra; a própria ocorrência de origem não volta como relacionada;
+falha só nas relacionadas sinaliza na tela e mantém sentidos e
+ligadas. Sem IA nesta camada: a base não sustenta tema sem palavra,
+então ligação temática não foi inventada — o que entra é só destino
+que a referência cruzada real aponta. Módulo semântico continua dono
+único e preguiçoso; contrato ampliado (`PassagemRelacionada`).
+
+**Medidas na prova controlada:** resposta de "coração" (sentidos +
+ligadas + relacionadas) 3.696 B; "espírito" 2.873 B e "palavra"
+2.898 B, 3 relacionadas cada no cenário controlado. Exemplos do
+cenário: Pv 4:23, Jr 17:9 e Ez 36:26 ordenadas por votos, origem
+excluída, crédito CC BY presente.
+
+**Validação local:** `npm run check` verde inteiro (cerca baseline
+78/1, servidor, portal, Strong, referências, destinos, semântica
+**23 verificações**, tipos 0 erros, build OK). Pacote inicial
+**inalterado em 354.194 B**; painel Sentidos em chunk preguiçoso de
+16.658 B (era 12.429 B), só baixa ao abrir a aba. Sem prova visual/celular — teste após publicar:
+lupa do Leitor, aba "Sentidos" com "coração", seção "Passagens
+relacionadas" com prévia e clique caindo no versículo, motivo e
+crédito conferindo. `package-lock.json` fora; piloto da Biblioteca
+intocado; `ci.yml` local desatualizado não tocado; sem SQL nem chaves.
