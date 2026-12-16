@@ -1826,3 +1826,32 @@ rolando até o quiz já na escolha de nível e cartões "Para
 hoje" com crédito abaixo do subtítulo, sem rolagem
 horizontal; Gn 48:18 conferindo o botão "Não" com print se
 voltar "Nãa".
+
+## Correção do "Nãa" em Gênesis 48:18 — corrigido na base, registro aprovado para publicação (16 dez 2026)
+
+Pedido de Genildo às 16:56 -03, após a verificação da correção
+dos defeitos confirmar "Nãa assim" no texto do versículo na
+tela. Conferência pela busca pública do aplicativo em 16 dez
+2026: na ARC, "Nãa" aparece em 1 versículo só, Gênesis 48:18;
+na CVC, não aparece. Não há "Nãa" no código: é erro de dado na
+tabela `verses`. SQL pequeno e idempotente preparado em
+`supabase/correcoes/2026-12-16-genesis-48-18-naa.sql`: troca
+"Nãa assim" por "Não assim" só em Gênesis 48:18 ARC, devolvendo
+a linha alterada. Esperado: 1 linha na primeira vez, 0 se
+rodar de novo. Escrita só por Genildo no SQL Editor do
+Supabase; depois, verificação por leitura pública (busca do
+aplicativo e tela de Gênesis 48:18) antes de declarar
+resolvido. Sem GitHub/deploy nesta etapa; o registro desta
+seção e do arquivo SQL entram numa publicação seguinte, com
+aprovação própria.
+
+Atualização (16 dez 2026, 17:19 -03): Genildo rodou o SQL no
+Supabase e relatou "Success. No rows returned". A verificação
+por leitura pública logo depois confirmou a correção na base:
+busca ARC por "Nãa" devolve 0 versículos e Gênesis 48:18 lê
+"E José disse a seu pai: Não assim, meu pai, porque este é o
+primogênito; põe a mão direita sobre a sua cabeça." Defeito
+resolvido na base; falta só o teste de Genildo no celular
+abrindo Gênesis 48:18. Genildo aprovou publicar este registro e o arquivo SQL às
+17:20 -03. Sem deploy: o aplicativo não muda, pois o texto vem
+da base e a correção já vale ao vivo.
