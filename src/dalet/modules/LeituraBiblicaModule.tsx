@@ -142,6 +142,15 @@ const PalavraNaBibliaHost = lazy(() =>
   })),
 );
 
+// Aba "Sentidos" (sistema semântico isolado, camada 1): painel
+// preguiçoso composto aqui, pelo contrato do core, para a busca não
+// importar a ferramenta semântica. Só baixa ao abrir a aba.
+const SentidosPanel = lazy(() =>
+  import('../semantica/SentidosPanel').then((m) => ({
+    default: m.SentidosPanel,
+  })),
+);
+
 /** Compartilhar versículo: texto + referência (antes só a referência). */
 /** Mapas vazios estáveis enquanto a faixa interlinear carrega. */
 const EMPTY_TOKENS_BY_VERSE = new Map();
@@ -2443,6 +2452,17 @@ export default function LeituraBiblicaModule({
             onOpenPesquisaAvancada={(consulta) =>
               handleOpenStudyTool('pesquisa-avancada', consulta)
             }
+            renderSentidos={(props) => (
+              <Suspense
+                fallback={
+                  <p role="status" className="text-sm text-[var(--dalet-ink-muted)]">
+                    Carregando os sentidos…
+                  </p>
+                }
+              >
+                <SentidosPanel {...props} />
+              </Suspense>
+            )}
           />
         </Suspense>
       )}
