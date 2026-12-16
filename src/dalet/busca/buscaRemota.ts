@@ -12,7 +12,7 @@
 import { abrirStrong, abrirVersiculo } from '../core/destinos';
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
 import { searchDiscoverWords } from '../services/discoverService';
-import { getSupabaseClient } from '../core/dataPortal';
+import { dataPortal } from '../core/dataPortal';
 import {
   normalizarBusca,
   palavrasConsulta,
@@ -58,8 +58,7 @@ async function buscarTraducao(
   deslocamento: number,
   limite: number,
 ): Promise<LinhaVersiculo[]> {
-  const client = getSupabaseClient();
-  if (!client) {
+  if (!dataPortal.isConfigured()) {
     const pagina = Math.floor(deslocamento / limite) + 1;
     const resposta = await fetch(
       `/api/bible/search?q=${encodeURIComponent(termo)}&version=${traducao}&page=${pagina}&pageSize=${limite}`,
@@ -84,27 +83,30 @@ async function buscarTraducao(
     }));
   }
 
-  const padrao = `%${escaparIlike(termo)}%`;
-  const consulta =
-    traducao === 'ARC'
-      ? client
-          .from('verses')
-          .select('book,chapter,verse,text')
-          .eq('version', 'ARC')
-          .ilike('text', padrao)
-      : client
-          .from('verses_cvc')
-          .select('book,chapter,verse,text')
-          .ilike('text', padrao);
-  const { data, error } = await consulta
-    .order('id', { ascending: true })
-    .range(deslocamento, deslocamento + limite - 1)
-    .abortSignal(signal);
-  if (error) {
-    if (signal.aborted) throw error;
-    throw new Error(`Erro na busca bíblica ${traducao}: ${error.message}`);
+  // REST direto pelo portal de dados, sem a biblioteca cliente do
+  // Supabase no pacote; cancelamento real pelo AbortSignal.
+  const params = new URLSearchParams({
+    select: 'book,chapter,verse,text',
+    text: `ilike.*${escaparIlike(termo)}*`,
+    order: 'id.asc',
+    limit: String(limite),
+    offset: String(deslocamento),
+  });
+  if (traducao === 'ARC') params.set('version', 'eq.ARC');
+  const resultado = await dataPortal.table<LinhaVersiculo[]>(
+    traducao === 'ARC' ? 'verses' : 'verses_cvc',
+    params,
+    { signal },
+  );
+  if (resultado.status === 'ok') return resultado.data ?? [];
+  if (resultado.status === 'error' && resultado.error.kind === 'aborted') {
+    throw resultado.error;
   }
-  return (data ?? []) as LinhaVersiculo[];
+  const detalhe =
+    resultado.status === 'absent'
+      ? `HTTP ${resultado.httpStatus}`
+      : resultado.error.message;
+  throw new Error(`Erro na busca bíblica ${traducao}: ${detalhe}`);
 }
 
 function resultadoVersiculo(

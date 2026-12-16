@@ -2,8 +2,13 @@
  * Portal de dados do core (Lote 3 do isolamento do core, 15 dez 2026).
  *
  * Dono único, no cliente, de tudo que fala com o Supabase público:
- * configuração (variáveis públicas), cabeçalhos, cliente compartilhado,
- * chamadas REST/RPC, cache em memória opt-in, cancelamento e erro tipado.
+ * configuração (variáveis públicas), cabeçalhos, chamadas REST/RPC,
+ * cache em memória opt-in, cancelamento e erro tipado.
+ *
+ * Sem a biblioteca cliente do Supabase (15 dez 2026, velocidade): o
+ * portal fala REST/RPC direto com `fetch`, então nenhum chunk do
+ * cliente — nem a abertura — baixa/processa essa biblioteca. Ela
+ * continua só no servidor (`api/`), fronteira separada.
  *
  * Quem usa pede uma tabela ou RPC e recebe um resultado tipado que separa
  * as situações que antes se confundiam num `null`/lista vazia:
@@ -21,8 +26,6 @@
  * service_role nem credencial administrativa. O servidor (`api/`) tem a
  * sua própria fronteira com variáveis de servidor e não usa este portal.
  */
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-
 export interface PublicSupabaseConfig {
   url: string;
   anonKey: string;
@@ -119,8 +122,6 @@ export function createDataPortal(deps: DataPortalDeps = {}) {
     deps.fetchFn ?? ((input, init) => fetch(input, init));
   const now = deps.now ?? (() => Date.now());
 
-  let cachedClient: SupabaseClient | null = null;
-  let cachedConfigKey = '';
   const cache = new Map<
     string,
     { expiresAt: number; result: DataResult<unknown> }
@@ -133,23 +134,6 @@ export function createDataPortal(deps: DataPortalDeps = {}) {
 
   function isConfigured(): boolean {
     return readConfig() !== null;
-  }
-
-  /** Cliente compartilhado único (somente leitura pública via RLS). */
-  function getClient(): SupabaseClient | null {
-    const config = readConfig();
-    if (!config) return null;
-    const nextKey = `${config.url}::${config.anonKey}`;
-    if (cachedClient && cachedConfigKey === nextKey) return cachedClient;
-    cachedClient = createClient(config.url, config.anonKey, {
-      auth: {
-        persistSession: false,
-        autoRefreshToken: false,
-        detectSessionInUrl: false,
-      },
-    });
-    cachedConfigKey = nextKey;
-    return cachedClient;
   }
 
   async function perform<T>(
@@ -216,11 +200,26 @@ export function createDataPortal(deps: DataPortalDeps = {}) {
       };
     }
     if (!response.ok) {
+      // Preserva a mensagem da base (PostgREST devolve { message }),
+      // como a biblioteca cliente fazia em error.message.
+      let detail = '';
+      try {
+        const payload = (await response.clone().json()) as {
+          message?: unknown;
+        } | null;
+        if (payload && typeof payload.message === 'string') {
+          detail = payload.message;
+        }
+      } catch {
+        // Corpo não-JSON: fica o status HTTP.
+      }
       return {
         status: 'error',
-        error: new DataPortalError('http', `HTTP ${response.status}`, {
-          status: response.status,
-        }),
+        error: new DataPortalError(
+          'http',
+          detail || `HTTP ${response.status}`,
+          { status: response.status },
+        ),
       };
     }
     try {
@@ -372,7 +371,6 @@ export function createDataPortal(deps: DataPortalDeps = {}) {
   return {
     getConfig,
     isConfigured,
-    getClient,
     request,
     requestOrThrow,
     rpc,
@@ -397,9 +395,6 @@ export function isSupabaseClientConfigured(): boolean {
   return dataPortal.isConfigured();
 }
 
-export function getSupabaseClient(): SupabaseClient | null {
-  return dataPortal.getClient();
-}
 
 /** Status HTTP de um resultado, quando houver (para mensagens atuais). */
 export function dataResultHttpStatus<T>(result: DataResult<T>): number | null {

@@ -1,6 +1,6 @@
 import type { BibleTranslationId } from '../core/biblicalContext';
 import { BIBLICAL_BOOKS, type BiblicalBook } from '../data/biblicalBooks';
-import { getSupabaseClient } from '../core/dataPortal';
+import { dataPortal } from '../core/dataPortal';
 
 export type { BibleTranslationId } from '../core/biblicalContext';
 
@@ -158,6 +158,20 @@ export function getCvcBookKey(book: BiblicalBook): string {
 
 function escapeIlikePattern(value: string): string {
   return value.replace(/[\\%_]/g, '\\$&');
+}
+
+interface VerseRow {
+  book?: string | null;
+  chapter?: number | null;
+  verse?: number | null;
+  text?: string | null;
+}
+
+/** Total exato do PostgREST (`Prefer: count=exact` → content-range). */
+function totalFromContentRange(headers: Headers): number | null {
+  const range = headers.get('content-range') ?? '';
+  const total = Number(range.split('/')[1]);
+  return Number.isFinite(total) ? total : null;
 }
 
 const SESSION_CACHE_KEY = 'dalet_bible_chapters_cache_v1';
@@ -400,64 +414,38 @@ class SupabaseBiblicalTextService implements BiblicalTextService {
     chapter: number,
     translation: BibleTranslationInfo,
   ): Promise<BibleChapterResult> {
-    const client = getSupabaseClient();
+    if (dataPortal.isConfigured()) {
+      // REST direto pelo portal de dados, sem a biblioteca cliente
+      // do Supabase no pacote (velocidade da abertura, 15 dez 2026).
+      const isArc = translation.tableSource === 'verses';
+      const params = new URLSearchParams({
+        select: isArc
+          ? 'id,book_id,book,book_abbrev,chapter,verse,text,language,version'
+          : 'id,book,chapter,verse,text',
+        // Tabela verses_cvc utiliza nomes exatos em minúsculas sem acentos
+        book: `eq.${isArc ? book.name : getCvcBookKey(book)}`,
+        chapter: `eq.${chapter}`,
+        order: 'verse.asc',
+      });
+      if (isArc) params.set('version', 'eq.ARC');
 
-    if (client) {
-      if (translation.tableSource === 'verses') {
-        const { data, error } = await client
-          .from('verses')
-          .select('id,book_id,book,book_abbrev,chapter,verse,text,language,version')
-          .eq('book', book.name)
-          .eq('chapter', chapter)
-          .eq('version', 'ARC')
-          .order('verse', { ascending: true });
-
-        if (error) {
-          throw new Error(
-            `Erro ao consultar ${book.name} ${chapter} (${translation.code}) no Supabase: ${error.message}`,
-          );
-        }
-
-        const verses = deduplicateAndSortVerses(
-          data ?? [],
-          book,
-          chapter,
-          translation,
+      let rows: VerseRow[];
+      try {
+        const result = await dataPortal.tableOrThrow<VerseRow[]>(
+          translation.tableSource,
+          params,
         );
-        if (verses.length === 0) {
-          throw new Error(
-            `Nenhum versículo retornado para ${book.name} ${chapter} (${translation.code}).`,
-          );
-        }
-
-        return {
-          book,
-          chapter,
-          translation,
-          verses,
-          verseCount: verses.length,
-          fromCache: false,
-          source: 'supabase',
-        };
-      }
-
-      // Tabela verses_cvc utiliza nomes exatos em minúsculas sem acentos
-      const cvcBookName = getCvcBookKey(book);
-      const { data, error } = await client
-        .from('verses_cvc')
-        .select('id,book,chapter,verse,text')
-        .eq('book', cvcBookName)
-        .eq('chapter', chapter)
-        .order('verse', { ascending: true });
-
-      if (error) {
+        rows = result.data ?? [];
+      } catch (error) {
         throw new Error(
-          `Erro ao consultar ${book.name} ${chapter} (${translation.code}) no Supabase: ${error.message}`,
+          `Erro ao consultar ${book.name} ${chapter} (${translation.code}) no Supabase: ${
+            error instanceof Error ? error.message : 'falha de consulta'
+          }`,
         );
       }
 
       const verses = deduplicateAndSortVerses(
-        data ?? [],
+        rows,
         book,
         chapter,
         translation,
@@ -594,12 +582,11 @@ class SupabaseBiblicalTextService implements BiblicalTextService {
     }
 
     const escapedQuery = escapeIlikePattern(trimmed);
-    const client = getSupabaseClient();
     const targetBook = params.bookIdOrName
       ? this.resolveBook(params.bookIdOrName)
       : null;
 
-    if (!client) {
+    if (!dataPortal.isConfigured()) {
       const res = await fetch(
         `/api/bible/search?q=${encodeURIComponent(trimmed)}&version=${translationId}&bookId=${encodeURIComponent(
           targetBook?.id ?? '',
@@ -611,68 +598,41 @@ class SupabaseBiblicalTextService implements BiblicalTextService {
       return (await res.json()) as BibleSearchResult;
     }
 
-    if (translation.tableSource === 'verses') {
-      let queryBuilder = client
-        .from('verses')
-        .select('book,chapter,verse,text', { count: 'exact' })
-        .eq('version', 'ARC')
-        .ilike('text', `%${escapedQuery}%`);
-
-      if (targetBook) {
-        queryBuilder = queryBuilder.eq('book', targetBook.name);
-      }
-
-      const { data, count, error } = await queryBuilder
-        .order('id', { ascending: true })
-        .range(offset, offset + pageSize - 1);
-
-      if (error) {
-        throw new Error(`Erro na busca bíblica: ${error.message}`);
-      }
-
-      const items: BibleVerseRecord[] = (data ?? []).map((row) => {
-        const resolved = this.resolveBook(String(row.book ?? '')) ?? BIBLICAL_BOOKS[0];
-        return {
-          bookId: resolved.id,
-          bookName: resolved.name,
-          bookAbbr: resolved.abbr,
-          chapter: Number(row.chapter),
-          verseNumber: Number(row.verse),
-          text: String(row.text ?? ''),
-          translationId,
-          sourceTable: 'verses',
-        };
-      });
-
-      const totalCount = count ?? items.length;
-      return {
-        items,
-        totalCount,
-        page,
-        pageSize,
-        totalPages: totalCount > 0 ? Math.ceil(totalCount / pageSize) : 0,
-        translationId,
-      };
-    }
-
-    let queryBuilder = client
-      .from('verses_cvc')
-      .select('book,chapter,verse,text', { count: 'exact' })
-      .ilike('text', `%${escapedQuery}%`);
-
+    const isArc = translation.tableSource === 'verses';
+    const searchParams = new URLSearchParams({
+      select: 'book,chapter,verse,text',
+      text: `ilike.*${escapedQuery}*`,
+      order: 'id.asc',
+      limit: String(pageSize),
+      offset: String(offset),
+    });
+    if (isArc) searchParams.set('version', 'eq.ARC');
     if (targetBook) {
-      queryBuilder = queryBuilder.eq('book', getCvcBookKey(targetBook));
+      searchParams.set(
+        'book',
+        `eq.${isArc ? targetBook.name : getCvcBookKey(targetBook)}`,
+      );
     }
 
-    const { data, count, error } = await queryBuilder
-      .order('id', { ascending: true })
-      .range(offset, offset + pageSize - 1);
-
-    if (error) {
-      throw new Error(`Erro na busca bíblica CVC: ${error.message}`);
+    let rows: VerseRow[];
+    let count: number | null;
+    try {
+      const result = await dataPortal.tableOrThrow<VerseRow[]>(
+        translation.tableSource,
+        searchParams,
+        { headers: { Prefer: 'count=exact' } },
+      );
+      rows = result.data ?? [];
+      count = totalFromContentRange(result.headers);
+    } catch (error) {
+      throw new Error(
+        `${isArc ? 'Erro na busca bíblica' : 'Erro na busca bíblica CVC'}: ${
+          error instanceof Error ? error.message : 'falha de consulta'
+        }`,
+      );
     }
 
-    const items: BibleVerseRecord[] = (data ?? []).map((row) => {
+    const items: BibleVerseRecord[] = rows.map((row) => {
       const resolved = this.resolveBook(String(row.book ?? '')) ?? BIBLICAL_BOOKS[0];
       return {
         bookId: resolved.id,
@@ -682,7 +642,7 @@ class SupabaseBiblicalTextService implements BiblicalTextService {
         verseNumber: Number(row.verse),
         text: String(row.text ?? ''),
         translationId,
-        sourceTable: 'verses_cvc',
+        sourceTable: translation.tableSource,
       };
     });
 
