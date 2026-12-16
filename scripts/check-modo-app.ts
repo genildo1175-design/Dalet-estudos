@@ -1,31 +1,51 @@
 /**
- * Prova dos lotes 1–3 do Modo Simples: contrato de modo no core,
- * as duas caras de menu, barra inferior e destino, e os recursos
- * do Leitor simples × estudo (lote 3).
+ * Prova dos lotes 1–4 do Modo Simples: contrato de modo no core,
+ * as duas caras de menu, barra inferior e destino, os recursos
+ * do Leitor simples × estudo (lote 3) e a busca/destinos por modo
+ * (lote 4).
  * Roda com `npm run modo` (incluído no `npm run check`), sem rede.
  *
  * Garante: todo módulo do registro declara modo válido, o Estudo
  * enxerga todos os módulos, o Simples enxerga só a relação do
  * desenho (nenhum avançado vaza), o padrão não rebaixa quem já usa,
  * a preferência salva/trocada é respeitada, o menu simples é curto
- * sem categoria vazia, a barra simples não tem Curso/Estudos e
- * destino só-estudo no simples vira convite, nunca tela quebrada.
+ * sem categoria vazia, a barra simples não tem Curso/Estudos,
+ * destino só-estudo no simples vira convite, nunca tela quebrada,
+ * e na busca só abre destino simples — o avançado separa para o
+ * convite agrupado ao Estudo, sem sumir.
  */
 import {
   MODO_APP_SINAIS_USO_ANTERIOR,
   MODO_APP_STORAGE_KEY,
+  abaDescobrirVisivelNoModo,
   abasInferioresDoModo,
+  acessoDestinoBusca,
   categoriasMenuDoModo,
   decisaoDestinoNoModo,
+  decisaoResultadoBusca,
+  grupoBuscaVisivelNoModo,
   lerModoApp,
   moduloVisivelNoModo,
   modulosDoModo,
   parseModoApp,
+  recursosBuscaDoModo,
   recursosLeitorDoModo,
   resolverModoInicial,
   salvarModoApp,
+  separarResultadosBuscaDoModo,
   type ModoAppStorage,
 } from '../src/dalet/core/modoApp';
+import {
+  abrirComentario,
+  abrirEstudoSalvo,
+  abrirItemBiblioteca,
+  abrirLeitura,
+  abrirNota,
+  abrirPorId,
+  abrirQuiz,
+  abrirStrong,
+  abrirVersiculo,
+} from '../src/dalet/core/destinos';
 import { DALET_MODULES } from '../src/dalet/core/modulesRegistry';
 import { DALET_NAVIGATION_CATEGORIES } from '../src/dalet/core/navigationMenuData';
 
@@ -289,6 +309,136 @@ check(
     leitorEstudo.estudoExegese &&
     leitorEstudo.marcadoresConteudoExtra &&
     !leitorEstudo.significadoSimples,
+);
+
+// --- Lote 4: busca e destinos por modo ---------------------------------
+const destinoBusca = (moduleId: string, destino?: { tipo: string }) => ({
+  moduleId,
+  destino,
+});
+check(
+  'busca simples abre versículo, Biblioteca, nota, quiz e Assistente',
+  [
+    destinoBusca('leitura-biblica', abrirVersiculo('gen', 1, 1)),
+    destinoBusca('biblioteca-biblica', abrirItemBiblioteca('personagens:abraao')),
+    destinoBusca('biblioteca-biblica', abrirItemBiblioteca('povos:filisteus')),
+    destinoBusca('biblioteca-biblica', abrirLeitura('classicos')),
+    destinoBusca('notas-estudo', abrirNota('nota-1')),
+    destinoBusca('inicio', abrirQuiz()),
+    destinoBusca('assistente-investigacao', abrirEstudoSalvo('estudo-1')),
+    destinoBusca('descobrir'),
+  ].every(
+    (destino) => acessoDestinoBusca(destino, DALET_MODULES) === 'simples',
+  ),
+);
+check(
+  'busca simples não abre Strong, comentário, Atlas nem ficha avançada',
+  [
+    destinoBusca('dicionario-strong', abrirStrong('H7225')),
+    // Comentário mora no Leitor (simples), mas é ferramenta de estudo.
+    destinoBusca('leitura-biblica', abrirComentario('henry', 'gen', 1, 1)),
+    destinoBusca('atlas-biblico', abrirPorId('lugar', 'jerusalem')),
+    destinoBusca('enciclopedia-personagens', abrirPorId('personagem', 'abraao')),
+    destinoBusca('povos-civilizacoes', abrirPorId('povo', 'filisteus')),
+    destinoBusca('cronologia-biblica', abrirPorId('evento', 'exodo')),
+    destinoBusca('pesquisa-avancada'),
+    destinoBusca('biblioteca-comentarios'),
+  ].every(
+    (destino) => acessoDestinoBusca(destino, DALET_MODULES) === 'estudo',
+  ),
+);
+check(
+  'código Strong no simples é convite ao Estudo, não significado simples',
+  decisaoResultadoBusca(
+    destinoBusca('dicionario-strong', abrirStrong('H7225')),
+    DALET_MODULES,
+    'simples',
+  ) === 'convidar-estudo' &&
+    decisaoResultadoBusca(
+      destinoBusca('dicionario-strong', abrirStrong('H7225')),
+      DALET_MODULES,
+      'estudo',
+    ) === 'abrir',
+);
+check(
+  'módulo fora do registro nunca abre no simples: vira convite',
+  acessoDestinoBusca(destinoBusca('nao-existe'), DALET_MODULES) ===
+    'estudo' &&
+    decisaoResultadoBusca(destinoBusca('nao-existe'), DALET_MODULES, 'simples') ===
+      'convidar-estudo',
+);
+
+const resultadosBusca = [
+  { id: 'versiculo', destino: destinoBusca('leitura-biblica', abrirVersiculo('gen', 1, 1)) },
+  { id: 'strong', destino: destinoBusca('dicionario-strong', abrirStrong('H7225')) },
+  { id: 'leitura', destino: destinoBusca('biblioteca-biblica', abrirItemBiblioteca('personagens:abraao')) },
+  { id: 'atlas', destino: destinoBusca('atlas-biblico', abrirPorId('lugar', 'jerusalem')) },
+  { id: 'nota', destino: destinoBusca('notas-estudo', abrirNota('nota-1')) },
+];
+const separadosSimples = separarResultadosBuscaDoModo(
+  resultadosBusca,
+  DALET_MODULES,
+  'simples',
+);
+check(
+  'busca simples separa abrir × convite, na ordem, sem esconder o avançado',
+  JSON.stringify(separadosSimples.abrem.map((r) => r.id)) ===
+    JSON.stringify(['versiculo', 'leitura', 'nota']) &&
+    JSON.stringify(separadosSimples.conviteEstudo.map((r) => r.id)) ===
+      JSON.stringify(['strong', 'atlas']),
+);
+const separadosEstudo = separarResultadosBuscaDoModo(
+  resultadosBusca,
+  DALET_MODULES,
+  'estudo',
+);
+check(
+  'busca do estudo abre tudo, como hoje, sem convite',
+  separadosEstudo.abrem.length === resultadosBusca.length &&
+    separadosEstudo.conviteEstudo.length === 0,
+);
+check(
+  'toda ferramenta do registro classifica igual à declaração modos',
+  DALET_MODULES.every(
+    (modulo) =>
+      acessoDestinoBusca(destinoBusca(modulo.id), DALET_MODULES) ===
+      (modulo.modos.includes('simples') ? 'simples' : 'estudo'),
+  ),
+);
+
+const GRUPOS_BUSCA = [
+  'biblia',
+  'original',
+  'pessoas',
+  'lugares',
+  'biblioteca',
+  'comentarios',
+  'assuntos',
+  'notas',
+  'ferramentas',
+];
+check(
+  'chips simples sem Original, Lugares nem Comentários; estudo com todos',
+  GRUPOS_BUSCA.filter((grupo) => grupoBuscaVisivelNoModo(grupo, 'simples'))
+    .join(',') === 'biblia,pessoas,biblioteca,assuntos,notas,ferramentas' &&
+    GRUPOS_BUSCA.every((grupo) => grupoBuscaVisivelNoModo(grupo, 'estudo')),
+);
+check(
+  'ver todos especializado só no Estudo; convite agrupado só no simples',
+  !recursosBuscaDoModo('simples').verTodosEspecializado &&
+    recursosBuscaDoModo('simples').conviteEstudo &&
+    recursosBuscaDoModo('estudo').verTodosEspecializado &&
+    !recursosBuscaDoModo('estudo').conviteEstudo,
+);
+check(
+  'Descobrir simples sem aba Original; leitura fica nos dois modos',
+  !abaDescobrirVisivelNoModo('original', 'simples') &&
+    ['para-voce', 'esbocos', 'estudos'].every((aba) =>
+      abaDescobrirVisivelNoModo(aba, 'simples'),
+    ) &&
+    ['para-voce', 'esbocos', 'original', 'estudos'].every((aba) =>
+      abaDescobrirVisivelNoModo(aba, 'estudo'),
+    ),
 );
 
 console.log(`\nmodo-app: ${passed} verificações aprovadas`);

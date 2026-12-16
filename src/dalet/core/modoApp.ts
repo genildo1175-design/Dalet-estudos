@@ -1,16 +1,17 @@
 import { useCallback, useSyncExternalStore } from 'react';
 
 /**
- * Contrato de modo do aplicativo (lotes 1–2 do Modo Simples, 16 dez
+ * Contrato de modo do aplicativo (lotes 1–4 do Modo Simples, 16 dez
  * 2026, desenho em dalet-modo-simples/DESENHO.md): um app só, dois
  * modos. `simples` é a Bíblia limpa para o usuário comum (ler,
  * escutar, significado simples, anotar); `estudo` abre tudo que é
  * avançado. Cada módulo do registro declara em quais modos aparece
  * (`modos` em DaletModuleDefinition); desde o lote 2, menu,
  * inicial e barra inferior leem essa declaração e o botão de troca
- * fica na inicial e no menu. Atlas segue só no Estudo neste lote —
- * entrar no simples como consulta é decisão de Genildo, pode mudar
- * depois só mudando a declaração no registro.
+ * fica na inicial e no menu; o lote 3 deu as duas caras ao Leitor
+ * e o lote 4, à busca e aos destinos dela. Atlas segue só no
+ * Estudo — entrar no simples como consulta é decisão de Genildo,
+ * pode mudar depois só mudando a declaração no registro.
  *
  * Não confundir com o interruptor do Leitor: ele continua existindo
  * dentro do Estudo, ligando o Workspace na sessão. São dois níveis:
@@ -124,8 +125,8 @@ export function modulosDoModo<T extends { modos: readonly ModoApp[] }>(
 /**
  * Destino para módulo só-estudo estando no simples não quebra nem
  * baixa o módulo: a casca mostra o convite para ativar o Estudo e,
- * ativando, a tela pedida abre no mesmo lugar. Busca/destinos por
- * modo em detalhe ficam para o lote 4; aqui a decisão já é única.
+ * ativando, a tela pedida abre no mesmo lugar. A busca usa a mesma
+ * decisão, resultado a resultado (lote 4, abaixo).
  */
 export function decisaoDestinoNoModo(
   definicao: { modos: readonly ModoApp[] },
@@ -248,6 +249,150 @@ export function recursosLeitorDoModo(modo: ModoApp): RecursosLeitor {
     estudoExegese: estudo,
     marcadoresConteudoExtra: estudo,
   };
+}
+
+/**
+ * Busca e destinos por modo (lote 4). A busca universal é a mesma
+ * na inicial (via Descobrir), na lupa do Leitor e no Descobrir; o
+ * que muda é o destino de cada resultado. No simples só abre
+ * destino simples — versículo, leitura da Biblioteca (inclusive
+ * personagem/povo como leitura), nota do Caderno, quiz e
+ * Assistente. Resultado avançado não some nem finge que não
+ * existe: aparece agrupado como convite honesto ao Modo Estudo, e
+ * ativar pelo convite abre o destino exato que a busca achou, sem
+ * baixar nem montar o módulo avançado antes disso. No Estudo a
+ * busca é completa, como sempre foi.
+ *
+ * Código Strong no simples é convite, não significado simples: o
+ * desenho reserva código, ficha e Dicionário ao Estudo, e o
+ * significado simples mora no toque na palavra dentro do Leitor
+ * (lote 3). A busca por palavra continua achando os versículos e
+ * mostrando o verbete do original no grupo do convite, com a
+ * definição curta que a base já devolve.
+ *
+ * Quem classifica é este contrato, lendo a declaração `modos` do
+ * registro — nenhuma tela de busca decide sozinha. Dois destinos
+ * são avançados mesmo morando em módulo simples: comentário
+ * clássico aberto dentro do Leitor e verbete Strong.
+ */
+export type AcessoDestinoBusca = 'simples' | 'estudo';
+
+/** Destino de um resultado de busca, visto pelo contrato. */
+export interface DestinoBuscaModo {
+  moduleId: string;
+  destino?: { tipo: string } | null;
+}
+
+const TIPOS_DESTINO_SO_ESTUDO: ReadonlySet<string> = new Set([
+  'comentario',
+  'strong',
+]);
+
+/**
+ * O destino abre no simples ou fica no Estudo? Módulo fora do
+ * registro nunca abre no simples: vira convite, em vez de tela
+ * quebrada ou módulo desconhecido baixado.
+ */
+export function acessoDestinoBusca(
+  destino: DestinoBuscaModo,
+  definicoes: readonly { id: string; modos: readonly ModoApp[] }[],
+): AcessoDestinoBusca {
+  if (destino.destino && TIPOS_DESTINO_SO_ESTUDO.has(destino.destino.tipo)) {
+    return 'estudo';
+  }
+  const definicao = definicoes.find((item) => item.id === destino.moduleId);
+  if (!definicao) return 'estudo';
+  return moduloVisivelNoModo(definicao, 'simples') ? 'simples' : 'estudo';
+}
+
+/** Resultado de busca neste modo: abre agora ou convida ao Estudo. */
+export function decisaoResultadoBusca(
+  destino: DestinoBuscaModo,
+  definicoes: readonly { id: string; modos: readonly ModoApp[] }[],
+  modo: ModoApp,
+): 'abrir' | 'convidar-estudo' {
+  if (modo === 'estudo') return 'abrir';
+  return acessoDestinoBusca(destino, definicoes) === 'simples'
+    ? 'abrir'
+    : 'convidar-estudo';
+}
+
+/**
+ * Separa os resultados de um grupo (ou da busca inteira) entre os
+ * que abrem neste modo e os que viram convite ao Estudo, na ordem
+ * em que chegaram. No Estudo tudo abre e o convite fica vazio.
+ */
+export function separarResultadosBuscaDoModo<
+  T extends { destino: DestinoBuscaModo },
+>(
+  resultados: readonly T[],
+  definicoes: readonly { id: string; modos: readonly ModoApp[] }[],
+  modo: ModoApp,
+): { abrem: T[]; conviteEstudo: T[] } {
+  const abrem: T[] = [];
+  const conviteEstudo: T[] = [];
+  for (const resultado of resultados) {
+    if (decisaoResultadoBusca(resultado.destino, definicoes, modo) === 'abrir') {
+      abrem.push(resultado);
+    } else {
+      conviteEstudo.push(resultado);
+    }
+  }
+  return { abrem, conviteEstudo };
+}
+
+/**
+ * Grupos da busca com chip próprio em cada modo. No simples,
+ * Original, Lugares e Comentários não ganham chip: são grupos só
+ * do Estudo e os resultados deles já aparecem no "Tudo", agrupados
+ * no convite — existência honesta sem porta técnica na cara do
+ * usuário comum. Pessoas, Assuntos e Ferramentas ficam porque
+ * misturam leitura simples (Biblioteca, quiz, Caderno) com ficha
+ * avançada, e a separação resultado a resultado resolve.
+ */
+const GRUPOS_BUSCA_SO_ESTUDO: ReadonlySet<string> = new Set([
+  'original',
+  'lugares',
+  'comentarios',
+]);
+
+export function grupoBuscaVisivelNoModo(
+  grupoId: string,
+  modo: ModoApp,
+): boolean {
+  return modo === 'estudo' || !GRUPOS_BUSCA_SO_ESTUDO.has(grupoId);
+}
+
+/** Recursos da tela de busca por modo. */
+export interface RecursosBusca {
+  /** "Filtrar na Pesquisa Avançada" / "Abrir no Dicionário Strong". */
+  verTodosEspecializado: boolean;
+  /** Grupo agrupado "No Modo Estudo" com os resultados avançados. */
+  conviteEstudo: boolean;
+}
+
+export function recursosBuscaDoModo(modo: ModoApp): RecursosBusca {
+  const estudo = modo === 'estudo';
+  return {
+    verTodosEspecializado: estudo,
+    conviteEstudo: !estudo,
+  };
+}
+
+/**
+ * Abas do Descobrir por modo: a aba Original (palavras do
+ * original abrindo o Dicionário Strong) é só do Estudo; Para
+ * você, Esboços e Estudos são leitura e ficam nos dois modos,
+ * com os atalhos de ferramenta filtrados pela declaração `modos`
+ * de cada módulo. No simples a vitrine do original nem é buscada.
+ */
+const ABAS_DESCOBRIR_SO_ESTUDO: ReadonlySet<string> = new Set(['original']);
+
+export function abaDescobrirVisivelNoModo(
+  abaId: string,
+  modo: ModoApp,
+): boolean {
+  return modo === 'estudo' || !ABAS_DESCOBRIR_SO_ESTUDO.has(abaId);
 }
 
 let currentModo: ModoApp = lerModoApp();
