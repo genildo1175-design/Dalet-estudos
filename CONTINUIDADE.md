@@ -1236,3 +1236,46 @@ local. Sem prova visual/celular — teste após publicar: menu nos
 dois modos com “Livros e capítulos” só em Bíblia, abrindo os
 66 livros. `package-lock.json` fora; piloto intocado; `ci.yml`
 local não tocado; sem GitHub/deploy/SQL.
+
+## Minha Biblioteca — reorganização profissional (16 dez 2026 — publicação aprovada por Genildo)
+
+Pedido de Genildo à 01:18 -03: duplicidades em Minha Biblioteca,
+submenu Favoritos sinalizando o favoritado, Caderno duplicado em
+Anotações e como submenu (três duplicações), habilitar Histórico,
+eliminar/habilitar de forma profissional. Auditoria: Favoritos e
+Histórico eram só âncoras da inicial (`inicio` +
+`favoritos-heading`/`recentes-heading`, sem tela própria);
+Anotações, Caderno de estudos e Cadernos eram três entradas para
+`notas-estudo` sem destino interno. Preparado localmente, sem
+publicar: Minha Biblioteca fica com uma entrada por função —
+Favoritos, Anotações, Minha leitura e Histórico, cada uma com
+destino tipado próprio (`favoritos`/`anotacoes`/`minha-leitura`/
+`historico` em `core/destinos.ts`, com leitura do texto salvo).
+Favoritos vira tela própria na Biblioteca (aba + destino):
+versículos favoritos do Leitor e leituras favoritas agrupados,
+estrela preenchida, contagem total e por grupo, data, remover sem
+sair da tela e vazio honesto; cartão Favoritos da inicial abre
+essa tela. Histórico habilitado com dado real: passagens recentes
+do Leitor (referência, tradução, data, limpar com confirmação) e
+leituras recentes da Biblioteca (% lido, data, estrela se
+favorita). Anotações vira casa única: notas do caderno (CRUD
+intacto), anotações em versículos e marcações do Leitor listadas
+e clicáveis para o versículo; rótulo do módulo, barra inferior
+nos dois modos, inicial, Descobrir e busca passam a dizer
+Anotações (antes Caderno/Esboços). Minha leitura fica só
+continuar lendo + concluídas, sem repetir favoritos nem botão
+para cadernos. Nenhum dado apagado nem destino salvo quebrado;
+tudo continua só neste aparelho, sem login/sincronização.
+Prova: `npm run check` verde inteiro, modo 51 → 54 verificações
+(Minha Biblioteca uma vez cada com destino próprio, nenhum destino
+tipado repetido no menu, igual nos dois modos); pacote inicial
+362.569 B, Biblioteca preguiçosa 73,68 kB. Sem prova
+visual/celular — teste após publicar: menu nos dois modos,
+Favoritos com estrela/contagem/remover, Histórico abrindo
+passagem e limpar, Anotações com nota do caderno + versículo +
+marcação, Minha leitura continuar/concluídas. Propostas futuras
+sem base hoje, não fingidas: coleções/pastas de favoritos,
+sincronização entre aparelhos, planos de leitura e lembretes —
+exigem conta/dado novo e decisão separada. `package-lock.json`
+fora; piloto intocado; `ci.yml` local não tocado; sem
+GitHub/deploy/SQL.
