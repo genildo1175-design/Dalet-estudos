@@ -9,6 +9,7 @@
  * 009 (busca sem acento) é decisão separada de Genildo.
  */
 
+import { abrirStrong, abrirVersiculo } from '../core/destinos';
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
 import { searchDiscoverWords } from '../services/discoverService';
 import { getSupabaseClient } from '../core/dataPortal';
@@ -123,7 +124,7 @@ function resultadoVersiculo(
     caminho: ['Leitor', traducao, referencia],
     destino: {
       moduleId: 'leitura-biblica',
-      sectionId: `ref:${book.id}:${linha.chapter}:${linha.verse}:${traducao}`,
+      destino: abrirVersiculo(book.id, linha.chapter, linha.verse, traducao),
     },
     pontuacao: traducao === 'ARC' ? 500 : 490,
   };
@@ -192,7 +193,7 @@ export async function buscarStrong(
       caminho: ['Dicionário Strong', idioma, word.code],
       destino: {
         moduleId: 'dicionario-strong' as const,
-        sectionId: `strong:${word.code}`,
+        destino: abrirStrong(word.code),
       },
       selo:
         word.definitionPtStatus === 'ia'

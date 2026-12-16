@@ -5,6 +5,8 @@
  * só trocar de página como antes.
  */
 
+import { abrirBusca } from '../core/destinos';
+import type { DaletDestino } from '../core/destinos';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { ASSISTANT_PREFILL_KEY } from '../assistant/contracts';
 import type { DaletModuleId } from '../types/navigation';
@@ -16,7 +18,7 @@ export interface BuscaUniversalSheetProps {
   isOpen: boolean;
   onClose: () => void;
   consultaInicial?: string;
-  onNavigateModule: (moduleId: DaletModuleId, sectionId?: string) => void;
+  onNavigateModule: (moduleId: DaletModuleId, destino?: DaletDestino) => void;
   /**
    * Destino dentro da tela atual (Leitor abrindo versículo sem sair
    * da leitura). Devolva true se tratou; senão navega normal.
@@ -34,7 +36,7 @@ export function BuscaUniversalSheet({
   const abrirDestino = (destino: BuscaDestino) => {
     onClose();
     if (onDestinoLocal?.(destino)) return;
-    onNavigateModule(destino.moduleId, destino.sectionId);
+    onNavigateModule(destino.moduleId, destino.destino);
   };
 
   const perguntarIA = (consulta: string) => {
@@ -50,9 +52,9 @@ export function BuscaUniversalSheet({
   const verTodosEspecializado = (chip: BuscaChip, consulta: string) => {
     onClose();
     if (chip === 'biblia') {
-      onNavigateModule('pesquisa-avancada', `q:${consulta}`);
+      onNavigateModule('pesquisa-avancada', abrirBusca(consulta));
     } else if (chip === 'original') {
-      onNavigateModule('dicionario-strong', `q:${consulta}`);
+      onNavigateModule('dicionario-strong', abrirBusca(consulta));
     }
   };
 

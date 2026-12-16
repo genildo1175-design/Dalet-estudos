@@ -8,6 +8,7 @@
  * AbortSignal; cache por consulta na sessão; recentes só no aparelho.
  */
 
+import { abrirStrong, abrirVersiculo } from '../core/destinos';
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
 import { parseBibleReference } from '../services/advancedSearchService';
 import { parseStrongCode } from '../core/strongService';
@@ -77,7 +78,7 @@ export function resultadoDireto(consulta: string): BuscaResultado | null {
         caminho: ['Dicionário Strong', idioma, parsed.code],
         destino: {
           moduleId: 'dicionario-strong',
-          sectionId: `strong:${parsed.code}`,
+          destino: abrirStrong(parsed.code),
         },
         pontuacao: 2000,
       };
@@ -99,7 +100,7 @@ export function resultadoDireto(consulta: string): BuscaResultado | null {
       caminho: ['Leitor', rotulo],
       destino: {
         moduleId: 'leitura-biblica',
-        sectionId: `ref:${book.id}:${chapter}:${referencia.verse ?? 0}:ARC`,
+        destino: abrirVersiculo(book.id, chapter, referencia.verse ?? undefined),
       },
       pontuacao: 2000,
     };

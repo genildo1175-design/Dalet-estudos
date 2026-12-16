@@ -5,6 +5,7 @@
  * chaves que as telas já usam e devolve resultados com caminho.
  */
 
+import { abrirEstudoSalvo, abrirItemBiblioteca, abrirNota, abrirVersiculo } from '../core/destinos';
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
 import { loadStudyNotes } from '../notes/studyNotesStore';
 import { loadSavedStudies } from '../assistant/savedStudiesStore';
@@ -66,7 +67,7 @@ export function carregarIndiceLocal(): BuscaItemIndice[] {
           ? `${nota.reference} · ${nota.body.replace(/\s+/g, ' ').slice(0, 110)}`
           : nota.body.replace(/\s+/g, ' ').slice(0, 130),
         caminho: ['Suas notas', 'Caderno de estudos', nota.title],
-        destino: { moduleId: 'notas-estudo', sectionId: `nota:${nota.id}` },
+        destino: { moduleId: 'notas-estudo', destino: abrirNota(nota.id) },
         apelidos: `${nota.reference} ${nota.tags.join(' ')} caderno esboco sermao`,
         corpo: nota.body,
       }),
@@ -88,7 +89,7 @@ export function carregarIndiceLocal(): BuscaItemIndice[] {
         destino: ref
           ? {
               moduleId: 'leitura-biblica',
-              sectionId: `ref:${ref.bookId}:${ref.chapter}:${ref.verse}:ARC`,
+              destino: abrirVersiculo(ref.bookId, ref.chapter, ref.verse),
             }
           : { moduleId: 'leitura-biblica' },
         apelidos: 'anotacao nota leitor',
@@ -110,7 +111,7 @@ export function carregarIndiceLocal(): BuscaItemIndice[] {
         caminho: ['Suas notas', 'Favoritos', rotulo],
         destino: {
           moduleId: 'leitura-biblica',
-          sectionId: `ref:${favorito.bookId}:${favorito.chapter}:${favorito.verse}:ARC`,
+          destino: abrirVersiculo(favorito.bookId, favorito.chapter, favorito.verse),
         },
         apelidos: 'favorito salvo estrela',
         corpo: rotulo,
@@ -129,7 +130,7 @@ export function carregarIndiceLocal(): BuscaItemIndice[] {
         caminho: ['Suas notas', 'Destaques', ref.rotulo],
         destino: {
           moduleId: 'leitura-biblica',
-          sectionId: `ref:${ref.bookId}:${ref.chapter}:${ref.verse}:ARC`,
+          destino: abrirVersiculo(ref.bookId, ref.chapter, ref.verse),
         },
         apelidos: 'destaque marcado grifado',
         corpo: ref.rotulo,
@@ -156,7 +157,7 @@ export function carregarIndiceLocal(): BuscaItemIndice[] {
         caminho: ['Suas notas', 'Estudos salvos', estudo.title],
         destino: {
           moduleId: 'assistente-investigacao',
-          sectionId: `estudo:${estudo.id}`,
+          destino: abrirEstudoSalvo(estudo.id),
         },
         selo: 'Resposta de IA salva · não revisada',
         apelidos: `${estudo.reference} ${estudo.strongCode} ${estudo.modeLabel} estudo salvo assistente`,
@@ -179,7 +180,7 @@ export function carregarIndiceLocal(): BuscaItemIndice[] {
         caminho: ['Suas notas', 'Minha leitura', nome || itemId],
         destino: {
           moduleId: 'biblioteca-biblica',
-          sectionId: `item:${itemId}`,
+          destino: abrirItemBiblioteca(itemId),
         },
         apelidos: 'biblioteca favorito leitura continuar',
         corpo: itemId.replace(/[:_-]/g, ' '),

@@ -6,28 +6,12 @@
  * ("Biblioteca › Personagens › Abraão") e um destino tipado que abre
  * o item exato — nunca só a tela geral quando o item é conhecido.
  *
- * Destinos usam a navegação que já existe: módulo + `sectionId`
- * (a mesma via da Biblioteca), com estas convenções:
- * - leitura-biblica:      `ref:<bookId>:<cap>:<vers|0>:<ARC|CVC>`
- *                         `comentario:<authorId>:<bookId>:<cap>:<vers>`
- * - dicionario-strong:    `strong:<CODE>` · `q:<termo>`
- * - pesquisa-avancada:    `q:<termo>`
- * - biblioteca-biblica:   `item:<itemId>` (além de ler:/livros/…)
- * - enciclopedia-personagens: `personagem:<id>`
- * - povos-civilizacoes:   `povo:<id>`
- * - atlas-biblico:        `lugar:<placeId>` · `cidade:<nome codificado>`
- * - biblioteca-comentarios: `autor:<nome codificado>`
- * - cronologia-biblica:   `evento:<id>`
- * - arqueologia-biblica:  `artefato:<id>`
- * - calendario-festas:    `festa:<id>` · `mes:<id>`
- * - genealogias-biblicas: `pessoa:<id>`
- * - simbolismo-tipologia: `simbolo:<id>`
- * - tabernaculo-templo:   `elemento:<id>`
- * - notas-estudo:         `nota:<id>`
- * - assistente-investigacao: `estudo:<id>` (estudo salvo no aparelho)
- * - inicio:               `quiz`
+ * Destinos são intenções tipadas do core (`core/destinos.ts`, Lote 5):
+ * abrirVersiculo, abrirStrong, abrirNota, abrirLeitura, abrirPorId…
+ * O texto antigo ("ref:gen:1:1:ARC") só é lido na compatibilidade.
  */
 
+import type { DaletDestino } from '../core/destinos';
 import type { DaletModuleId } from '../types/navigation';
 
 export type BuscaGrupoId =
@@ -70,7 +54,7 @@ export const BUSCA_GRUPO_POR_ID: Record<BuscaGrupoId, BuscaGrupo> =
 /** Para onde o toque num resultado leva: módulo + seção/item exato. */
 export interface BuscaDestino {
   moduleId: DaletModuleId;
-  sectionId?: string;
+  destino?: DaletDestino;
 }
 
 /** Um resultado pronto para a tela, já com caminho visível. */

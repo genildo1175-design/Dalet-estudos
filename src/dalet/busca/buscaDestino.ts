@@ -1,47 +1,21 @@
 /**
- * Leitura dos destinos da busca que abrem dentro do Leitor:
- * `ref:<bookId>:<cap>:<vers|0>:<ARC|CVC>` e
- * `comentario:<authorId>:<bookId>:<cap>:<vers>`.
+ * Destinos da busca que abrem dentro do Leitor, já tipados no core
+ * (Lote 5): versículo e comentário. Texto antigo salvo é lido por
+ * `decodeDestinoLegado` antes de chegar aqui.
  */
 
-export type DestinoLeitor =
-  | {
-      tipo: 'ref';
-      bookId: string;
-      chapter: number;
-      verse?: number;
-      edition: 'ARC' | 'CVC';
-    }
-  | {
-      tipo: 'comentario';
-      authorId: string;
-      bookId: string;
-      chapter: number;
-      verse?: number;
-    };
+import type { DaletDestino } from '../core/destinos';
+
+export type DestinoLeitor = Extract<
+  DaletDestino,
+  { tipo: 'versiculo' } | { tipo: 'comentario' }
+>;
 
 export function parseDestinoLeitor(
-  sectionId: string | undefined,
+  destino: DaletDestino | undefined | null,
 ): DestinoLeitor | null {
-  if (!sectionId) return null;
-  const partes = sectionId.split(':');
-  if (partes[0] === 'ref' && partes.length >= 5) {
-    return {
-      tipo: 'ref',
-      bookId: partes[1],
-      chapter: Math.max(1, Number(partes[2]) || 1),
-      verse: Number(partes[3]) || undefined,
-      edition: partes[4] === 'CVC' ? 'CVC' : 'ARC',
-    };
-  }
-  if (partes[0] === 'comentario' && partes.length >= 5) {
-    return {
-      tipo: 'comentario',
-      authorId: partes[1],
-      bookId: partes[2],
-      chapter: Math.max(1, Number(partes[3]) || 1),
-      verse: Number(partes[4]) || undefined,
-    };
-  }
-  return null;
+  if (!destino) return null;
+  return destino.tipo === 'versiculo' || destino.tipo === 'comentario'
+    ? destino
+    : null;
 }

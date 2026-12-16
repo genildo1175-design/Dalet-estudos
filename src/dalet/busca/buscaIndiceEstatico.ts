@@ -13,6 +13,7 @@
  * os arquivos de dados reais do aplicativo, lidos direto.
  */
 
+import { abrirAutor, abrirCidade, abrirComentario, abrirItemBiblioteca, abrirMes, abrirPorId, abrirQuiz, abrirVersiculo, type DaletDestino } from '../core/destinos';
 import type { ArchaeologyArtifactRecord } from '../archaeology/contracts';
 import type {
   AtlasEra,
@@ -90,7 +91,7 @@ interface ItemBruto {
   subtitulo?: string;
   caminho: string[];
   moduleId: DaletModuleDefinition['id'];
-  sectionId?: string;
+  destino?: DaletDestino;
   selo?: string;
   apelidos?: string;
   corpo: string;
@@ -104,7 +105,7 @@ function montarItem(bruto: ItemBruto): BuscaItemIndice {
       titulo: bruto.titulo,
       subtitulo: bruto.subtitulo ? curto(bruto.subtitulo) : undefined,
       caminho: bruto.caminho,
-      destino: { moduleId: bruto.moduleId, sectionId: bruto.sectionId },
+      destino: { moduleId: bruto.moduleId, destino: bruto.destino },
       selo: bruto.selo,
     },
     tituloNorm: normalizarBusca(bruto.titulo),
@@ -287,7 +288,7 @@ async function montarIndice(): Promise<IndiceEstatico> {
         subtitulo: intro?.theme ?? `${testamento} · ${livro.category}`,
         caminho: ['Leitor', livro.name],
         moduleId: 'leitura-biblica',
-        sectionId: `ref:${livro.id}:1:0:ARC`,
+        destino: abrirVersiculo(livro.id, 1),
         apelidos: juntar(livro.abbr, livro.testament, testamento, livro.category),
         corpo: juntar(
           intro?.theme,
@@ -314,7 +315,7 @@ async function montarIndice(): Promise<IndiceEstatico> {
         subtitulo: referencia,
         caminho: ['Leitor', referencia, subtitulo.title],
         moduleId: 'leitura-biblica',
-        sectionId: `ref:${bookId}:${subtitulo.chapter}:${subtitulo.verse}:ARC`,
+        destino: abrirVersiculo(bookId, subtitulo.chapter, subtitulo.verse),
         apelidos: juntar(livro?.name, livro?.abbr, referencia),
         corpo: juntar(subtitulo.title, referencia),
       });
@@ -335,7 +336,7 @@ async function montarIndice(): Promise<IndiceEstatico> {
         subtitulo: pessoa.summary,
         caminho: ['Personagens', pessoa.name],
         moduleId: 'enciclopedia-personagens',
-        sectionId: `personagem:${pessoa.id}`,
+        destino: abrirPorId('personagem', pessoa.id),
         apelidos: juntar(
           pessoa.originalName.transliteration,
           pessoa.originalName.script,
@@ -361,7 +362,7 @@ async function montarIndice(): Promise<IndiceEstatico> {
         subtitulo: povo.historicalOrigin,
         caminho: ['Povos e mundos', povo.name],
         moduleId: 'povos-civilizacoes',
-        sectionId: `povo:${povo.id}`,
+        destino: abrirPorId('povo', povo.id),
         apelidos: juntar(
           povo.keyCapitalsOrCenters.join(', '),
           povo.regionLabel,
@@ -384,7 +385,7 @@ async function montarIndice(): Promise<IndiceEstatico> {
         subtitulo: lugar.modernName ? `${lugar.kind} · hoje: ${lugar.modernName}` : lugar.kind,
         caminho: ['Atlas', lugar.name],
         moduleId: 'atlas-biblico',
-        sectionId: `lugar:${lugar.id}`,
+        destino: abrirPorId('lugar', lugar.id),
         selo: 'OpenBible.info · CC BY 4.0',
         apelidos: juntar(lugar.sourceName, lugar.modernName, lugar.kind),
         corpo: juntar(
@@ -458,7 +459,7 @@ async function montarIndice(): Promise<IndiceEstatico> {
         subtitulo: secao.textPt,
         caminho: ['Comentários', autor?.name ?? secao.authorId, referencia],
         moduleId: 'leitura-biblica',
-        sectionId: `comentario:${secao.authorId}:${secao.bookId}:${secao.chapter}:${secao.verseStart}`,
+        destino: abrirComentario(secao.authorId, secao.bookId, secao.chapter, secao.verseStart),
         selo: autor?.seal ?? comentariosMod.CLASSIC_COMMENTARY_SEAL,
         apelidos: juntar(autor?.work, livro?.abbr, referencia),
         corpo: juntar(secao.textPt, autor?.name, autor?.work, referencia),
@@ -476,7 +477,7 @@ async function montarIndice(): Promise<IndiceEstatico> {
         subtitulo: autor.work,
         caminho: ['Comentários', autor.name],
         moduleId: 'biblioteca-comentarios',
-        sectionId: `autor:${encodeURIComponent(autor.name)}`,
+        destino: abrirAutor(autor.name),
         apelidos: juntar(autor.years, autor.work),
         corpo: juntar(autor.work, autor.coverage, autor.credit, autor.years),
       }),
@@ -494,7 +495,7 @@ async function montarIndice(): Promise<IndiceEstatico> {
         subtitulo: `${evento.estimatedDateDisplay} — ${evento.summary}`,
         caminho: ['Cronologia', evento.eraLabel, evento.title],
         moduleId: 'cronologia-biblica',
-        sectionId: `evento:${evento.id}`,
+        destino: abrirPorId('evento', evento.id),
         apelidos: juntar(evento.code, evento.eraLabel, evento.keyCharacters.join(', '), evento.estimatedDateDisplay),
         corpo: juntar(
           evento.summary,
@@ -522,7 +523,7 @@ async function montarIndice(): Promise<IndiceEstatico> {
         subtitulo: `${artefato.datingLabel} · ${artefato.discoveryLocation}`,
         caminho: ['Arqueologia', artefato.categoryLabel, artefato.title],
         moduleId: 'arqueologia-biblica',
-        sectionId: `artefato:${artefato.id}`,
+        destino: abrirPorId('artefato', artefato.id),
         apelidos: juntar(
           artefato.originalOrTechnicalName,
           artefato.catalogCode,
@@ -558,7 +559,7 @@ async function montarIndice(): Promise<IndiceEstatico> {
         subtitulo: `${festa.biblicalTiming} — ${festa.meaning}`,
         caminho: ['Calendário e Festas', 'Festas', festa.name],
         moduleId: 'calendario-festas',
-        sectionId: `festa:${festa.id}`,
+        destino: abrirPorId('festa', festa.id),
         apelidos: juntar(festa.hebrewName, festa.transliteration, festa.meaning, festa.categoryLabel),
         corpo: juntar(
           festa.meaning,
@@ -588,7 +589,7 @@ async function montarIndice(): Promise<IndiceEstatico> {
         subtitulo: `${mes.sacredOrder}º mês sagrado · ${mes.gregorianApprox}`,
         caminho: ['Calendário e Festas', 'Meses', mes.postExilicName],
         moduleId: 'calendario-festas',
-        sectionId: `mes:${mes.sacredOrder}`,
+        destino: abrirMes(mes.sacredOrder),
         apelidos: juntar(
           mes.preExilicName,
           mes.hebrewScript,
@@ -621,7 +622,7 @@ async function montarIndice(): Promise<IndiceEstatico> {
         subtitulo: simbolo.summary,
         caminho: ['Simbolismo', simbolo.categoryLabel, simbolo.title],
         moduleId: 'simbolismo-tipologia',
-        sectionId: `simbolo:${simbolo.id}`,
+        destino: abrirPorId('simbolo', simbolo.id),
         apelidos: juntar(simbolo.categoryLabel, simbolo.hebrewAndGreekTerms, simbolo.numericKeys?.join(', ')),
         corpo: juntar(
           simbolo.summary,
@@ -656,7 +657,7 @@ async function montarIndice(): Promise<IndiceEstatico> {
         subtitulo: `${elemento.zoneLabel} · ${elemento.categoryLabel}`,
         caminho: ['Tabernáculo e Templo', elemento.categoryLabel, elemento.name],
         moduleId: 'tabernaculo-templo',
-        sectionId: `elemento:${elemento.id}`,
+        destino: abrirPorId('elemento', elemento.id),
         apelidos: juntar(elemento.hebrewTerm, elemento.transliteration, elemento.categoryLabel, elemento.zoneLabel),
         corpo: juntar(
           elemento.liturgicalFunction,
@@ -684,7 +685,7 @@ async function montarIndice(): Promise<IndiceEstatico> {
         subtitulo: pessoa.summary,
         caminho: ['Genealogias', pessoa.name],
         moduleId: 'genealogias-biblicas',
-        sectionId: `pessoa:${pessoa.id}`,
+        destino: abrirPorId('pessoa', pessoa.id),
         apelidos: juntar(
           pessoa.alternateNames?.join(', '),
           pessoa.spouseNames?.join(', '),
@@ -715,7 +716,7 @@ async function montarIndice(): Promise<IndiceEstatico> {
         subtitulo: comparacao.scopeLabel,
         caminho: ['Genealogias', 'Comparações', comparacao.title],
         moduleId: 'genealogias-biblicas',
-        sectionId: `comparacao:${comparacao.id}`,
+        destino: abrirPorId('comparacao', comparacao.id),
         apelidos: comparacao.scopeLabel,
         corpo: juntar(
           comparacao.scopeLabel,
@@ -746,7 +747,7 @@ async function montarIndice(): Promise<IndiceEstatico> {
         subtitulo: pergunta.reference,
         caminho: ['Início', 'Quiz bíblico', nivel],
         moduleId: 'inicio',
-        sectionId: 'quiz',
+        destino: abrirQuiz(),
         apelidos: juntar(pergunta.reference, `quiz bíblico pergunta nível ${nivel}`),
         // Sem a resposta correta: só a referência e a explicação.
         corpo: juntar(pergunta.reference, pergunta.explanation),
@@ -866,7 +867,7 @@ function itensBiblioteca(
       subtitulo: item.resumo,
       caminho: ['Biblioteca', colecaoPorId(item.colecaoId).titulo, item.titulo],
       moduleId: 'biblioteca-biblica',
-      sectionId: `item:${item.id}`,
+      destino: abrirItemBiblioteca(item.id),
       selo: item.selo,
       // item.busca já traz título/autor/tema/coleção normalizados.
       apelidos: juntar(item.etiqueta, item.filtro, item.busca),
@@ -903,7 +904,7 @@ function itensCidades(
       subtitulo: perfil?.summary ?? dados.notas[0],
       caminho: ['Atlas', 'Raio-X', nome],
       moduleId: 'atlas-biblico',
-      sectionId: `cidade:${encodeURIComponent(nome)}`,
+      destino: abrirCidade(nome),
       apelidos: juntar(perfil?.modernName, dados.referencias.join(', ')),
       corpo: juntar(
         dados.notas.join(' · '),
