@@ -1307,3 +1307,30 @@ teste após publicar: abrir Biblioteca nos dois modos, ler os nomes
 nas lombadas e tocar cada livro abrindo a prateleira certa.
 `package-lock.json` fora; piloto intocado; `ci.yml` local não
 tocado; sem SQL.
+
+## Biblioteca — sem duplicidade acima do banner (16 dez 2026 — publicação aprovada por Genildo)
+
+Pedido de Genildo à 01:49 -03: o banner com lombadas já é clicável
+e leva ao assunto; os balõezinhos logo acima repetiam as mesmas
+prateleiras. Auditoria da aba Ler (`BibliotecaLerView.tsx`, igual
+nos modos simples e estudo): acima do banner havia busca e chips
+“Todas” + as seis coleções (Clássicos da fé, Sermões de Spurgeon,
+Notas de Mackintosh, Personagens da Bíblia, Povos e mundos,
+Conheça cada livro) repetindo as lombadas, mais os filtros que
+não estão nos livros. Publicação aprovada por Genildo à 01:50 -03: saíram
+o chip “Todas”, os seis chips de coleção e o estado
+`filtroColecao` inteiro; acima do banner ficam só a busca e cinco
+chips — Até 3 min, 4–8 min, 9 min ou mais, Só favoritos e
+Começados. Cada prateleira abre tocando na lombada do banner,
+acesso único; busca continua varrendo todas as leituras e
+combinando com tempo/favoritos/começados. Abas da Biblioteca,
+destaque do dia, continuar lendo e prateleiras abaixo do banner
+intactos. Prova nova em `scripts/check-modo-app.ts` (modo 54 → 57
+verificações): sem chip de coleção acima do banner, filtros de
+tempo/favoritos/começados presentes e lombadas abrindo cada
+prateleira. `npm run check` verde inteiro; pacote inicial
+inalterado 362.569 B, Biblioteca preguiçosa 77.310 B (antes
+77.658 B). Sem prova visual/celular — teste após publicar: abrir
+a Biblioteca nos dois modos, conferir só busca + cinco chips acima
+do banner e tocar cada lombada. `package-lock.json` fora; piloto
+intocado; `ci.yml` local não tocado; sem SQL.
