@@ -1,3 +1,4 @@
+import type { DaletDestino } from '../core/destinos';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
   DALET_HOME_INSTRUMENTS,
@@ -45,8 +46,8 @@ export function DaletShell() {
   const [activeNavItemId, setActiveNavItemId] = useState<string | null>(null);
   // Seção interna do módulo ativo (ex.: aba da Biblioteca) e contador
   // de pedidos, para reaplicar mesmo quando já estamos na tela.
-  const [moduleSectionId, setModuleSectionId] = useState<string | null>(null);
-  const [sectionRequestNonce, setSectionRequestNonce] = useState(0);
+  const [moduleDestino, setModuleDestino] = useState<DaletDestino | null>(null);
+  const [destinoRequestNonce, setDestinoRequestNonce] = useState(0);
   const [bottomTabOverride, setBottomTabOverride] = useState<'eu' | null>(null);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -69,7 +70,7 @@ export function DaletShell() {
   const currentPageRef = useRef<DaletPageSnapshot>({
     moduleId: 'inicio',
     navItemId: null,
-    sectionId: null,
+    destino: null,
     selectedTool: null,
     bottomTabOverride: null,
     scrollTop: 0,
@@ -80,7 +81,7 @@ export function DaletShell() {
     ...currentPageRef.current,
     moduleId: activeModuleId,
     navItemId: activeNavItemId,
-    sectionId: moduleSectionId,
+    destino: moduleDestino,
     selectedTool,
     bottomTabOverride,
   };
@@ -94,8 +95,8 @@ export function DaletShell() {
     currentPageRef.current = page;
     setActiveModuleId(page.moduleId);
     setActiveNavItemId(page.navItemId);
-    setModuleSectionId(page.sectionId);
-    setSectionRequestNonce((n) => n + 1);
+    setModuleDestino(page.destino);
+    setDestinoRequestNonce((n) => n + 1);
     setSelectedTool(page.selectedTool);
     setBottomTabOverride(page.bottomTabOverride);
     // Só o voltar/avançar fecha o painel: numa ida normal há fluxos
@@ -184,11 +185,11 @@ export function DaletShell() {
     });
   };
 
-  const handleNavigateModule = (id: DaletModuleId, sectionId?: string) => {
+  const handleNavigateModule = (id: DaletModuleId, destino?: DaletDestino) => {
     navigateToPage({
       moduleId: id,
       navItemId: null,
-      sectionId: sectionId ?? null,
+      destino: destino ?? null,
       selectedTool: null,
       bottomTabOverride: null,
       scrollTop: 0,
@@ -209,7 +210,7 @@ export function DaletShell() {
     navigateToPage({
       moduleId: item.targetModuleId,
       navItemId: item.id,
-      sectionId: item.targetSectionId ?? null,
+      destino: item.targetDestino ?? null,
       selectedTool: isSubFocusTool
         ? {
             id: item.id,
@@ -372,8 +373,8 @@ export function DaletShell() {
             selectedTool={selectedTool}
             onSelectTool={handleSelectTool}
             onNavigateModule={handleNavigateModule}
-            initialSectionId={moduleSectionId}
-            sectionRequestNonce={sectionRequestNonce}
+            initialDestino={moduleDestino}
+            destinoRequestNonce={destinoRequestNonce}
             onOpenContextPanel={() => setContextPanelOpen(true)}
             onOpenMobileMenu={() => setMobileMenuOpen(true)}
             onGoBack={handleGoBack}

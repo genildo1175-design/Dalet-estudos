@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import type { DaletDestino } from '../core/destinos';
 import type {
   DaletModuleDefinition,
   DaletModuleId,
@@ -12,9 +13,9 @@ interface CentralWorkspaceProps {
   activeModule: DaletModuleDefinition;
   selectedTool: DaletToolItem | null;
   onSelectTool: (tool: DaletToolItem | null) => void;
-  onNavigateModule: (moduleId: DaletModuleId, sectionId?: string) => void;
-  initialSectionId?: string | null;
-  sectionRequestNonce?: number;
+  onNavigateModule: (moduleId: DaletModuleId, destino?: DaletDestino) => void;
+  initialDestino?: DaletDestino | null;
+  destinoRequestNonce?: number;
   onOpenContextPanel: () => void;
   onOpenMobileMenu?: () => void;
   onGoBack?: () => void;
@@ -33,8 +34,8 @@ export function CentralWorkspace({
   selectedTool,
   onSelectTool,
   onNavigateModule,
-  initialSectionId,
-  sectionRequestNonce,
+  initialDestino,
+  destinoRequestNonce,
   onOpenContextPanel,
   onOpenMobileMenu,
   onGoBack,
@@ -81,8 +82,8 @@ export function CentralWorkspace({
             selectedTool={selectedTool}
             onSelectTool={onSelectTool}
             onNavigateModule={onNavigateModule}
-            initialSectionId={initialSectionId}
-            sectionRequestNonce={sectionRequestNonce}
+            initialDestino={initialDestino}
+            destinoRequestNonce={destinoRequestNonce}
             onOpenContextPanel={onOpenContextPanel}
             onOpenMobileMenu={onOpenMobileMenu}
             onGoBack={onGoBack}
