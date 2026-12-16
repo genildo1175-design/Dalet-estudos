@@ -11,10 +11,10 @@
  * na prateleira (texto completo substituindo o resumo), a seção do
  * comentarista acompanha automaticamente, porque lê o mesmo arquivo.
  *
- * Cobertura honesta: só onde já há texto — Gênesis 1–15, todo
+ * Cobertura honesta: só onde já há texto — Gênesis 1–20, todo
  * ele o texto integral traduzido por IA, não revisado (fase 2 do
- * texto completo, 15 dez 2026, completou 4–11; lote de 16 dez
- * 2026 acrescentou XII–XV). Fora de Gênesis 1–15,
+ * texto completo, 15 dez 2026, completou 4–11; lotes de 16 dez
+ * 2026 acrescentaram XII–XV e XVI–XX). Fora de Gênesis 1–20,
  * Mackintosh simplesmente não aparece no acordeão, como os outros
  * autores parciais. Original em domínio público: "Notes on the
  * Book of Genesis", primeira edição americana (Filadélfia, 1863),
@@ -52,6 +52,11 @@ import genesis12 from '../biblioteca/mackintosh/mackintosh-genesis-12.ts';
 import genesis13 from '../biblioteca/mackintosh/mackintosh-genesis-13.ts';
 import genesis14 from '../biblioteca/mackintosh/mackintosh-genesis-14.ts';
 import genesis15 from '../biblioteca/mackintosh/mackintosh-genesis-15.ts';
+import genesis16 from '../biblioteca/mackintosh/mackintosh-genesis-16.ts';
+import genesis17 from '../biblioteca/mackintosh/mackintosh-genesis-17.ts';
+import genesis18 from '../biblioteca/mackintosh/mackintosh-genesis-18.ts';
+import genesis19 from '../biblioteca/mackintosh/mackintosh-genesis-19.ts';
+import genesis20 from '../biblioteca/mackintosh/mackintosh-genesis-20.ts';
 
 /** Faixa editorial de uma parte: [capítulo, versículo inicial, versículo final]. */
 type Faixa = readonly [chapter: number, verseStart: number, verseEnd: number];
@@ -205,6 +210,42 @@ const LEITURAS: LeituraMapeada[] = [
       [15, 1, 1], [15, 2, 5], [15, 6, 6], [15, 6, 7],
       [15, 6, 7], [15, 8, 11], [15, 8, 11], [15, 12, 16],
       [15, 12, 16], [15, 12, 16], [15, 17, 21], [15, 17, 21],
+    ],
+  },
+  {
+    texto: genesis16,
+    faixas: [
+      [16, 1, 2], [16, 1, 2], [16, 2, 2], [16, 3, 4], [16, 5, 6],
+      [16, 1, 6], [16, 1, 6], [16, 1, 6], [16, 1, 6], [16, 1, 6],
+    ],
+  },
+  {
+    texto: genesis17,
+    faixas: [
+      [17, 1, 1], [17, 1, 1], [17, 1, 3], [17, 2, 8], [17, 9, 14],
+      [17, 9, 14], [17, 9, 14], [17, 9, 14], [17, 1, 1], [17, 1, 1],
+    ],
+  },
+  {
+    texto: genesis18,
+    faixas: [
+      [18, 1, 33], [18, 1, 8], [18, 9, 15], [18, 16, 22],
+      [18, 22, 32], [18, 32, 33], [18, 16, 21], [18, 16, 21],
+    ],
+  },
+  {
+    texto: genesis19,
+    faixas: [
+      [19, 1, 1], [19, 1, 1], [19, 2, 3], [19, 29, 29], [19, 1, 1],
+      [19, 4, 14], [19, 27, 28], [19, 15, 30], [19, 30, 38],
+      [19, 24, 28], [19, 24, 28],
+    ],
+  },
+  {
+    texto: genesis20,
+    faixas: [
+      [20, 1, 2], [20, 1, 2], [20, 9, 10], [20, 11, 13],
+      [20, 7, 7], [20, 3, 7], [20, 17, 18],
     ],
   },
 ];

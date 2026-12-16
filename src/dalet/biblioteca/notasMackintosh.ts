@@ -7,16 +7,16 @@
  * "Notes on the Book of Genesis", primeira edição americana
  * (Filadélfia, 1863), texto via Project Gutenberg nº 37915.
  * Decisão de Genildo (15 dez 2026): texto COMPLETO, lote a lote,
- * substituindo os resumos. Gênesis 1–15 já são o texto integral
+ * substituindo os resumos. Gênesis 1–20 já são o texto integral
  * traduzido por IA, não revisado (textoCompleto: true em todas
  * as leituras atuais). Nenhuma tradução portuguesa moderna
  * consultada. Plano: completar Gênesis 12–50 e depois o
  * restante do Pentateuco, lote a lote.
  *
- * Cobertura atual: Gênesis 1–15, nas divisões do próprio
- * Mackintosh (capítulos 4–5 e 6–9 agrupados por ele; XII–XV
- * um capítulo por leitura, lote de 16 dez 2026). O restante
- * do livro (Gênesis 16–50) fica para lotes seguintes — nada aqui
+ * Cobertura atual: Gênesis 1–20, nas divisões do próprio
+ * Mackintosh (capítulos 4–5 e 6–9 agrupados por ele; XII–XX
+ * um capítulo por leitura, lotes de 16 dez 2026). O restante
+ * do livro (Gênesis 21–50) fica para lotes seguintes — nada aqui
  * finge o livro inteiro.
  *
  * Perspectiva: Mackintosh escreve a partir da leitura dos Irmãos
@@ -198,6 +198,71 @@ export const NOTAS_MACKINTOSH: NotaMackintoshMeta[] = [
     supportRefs: ['Gênesis 15:1', 'Gênesis 15:6', 'Gênesis 15:17', 'Romanos 4:3'],
     fonteUrl: FONTE_URL,
   },
+  {
+    id: 'mackintosh-genesis-16',
+    tituloPt: 'Gênesis 16 — Agar e Sara: a fé que espera',
+    divisaoOriginal: 'Chapter XVI',
+    referencia: 'Gênesis 16',
+    tema: 'Impaciência, os dois pactos',
+    resumoPt:
+      'Texto completo do capítulo 16. Crer na promessa não basta: é preciso esperar. O expediente de Agar multiplica a tristeza, e Agar e Sara são lidas por Gálatas 4 como os dois pactos — lei e promessa.',
+    palavras: 3058,
+    textoCompleto: true,
+    supportRefs: ['Gênesis 16:2', 'Gênesis 16:5', 'Gálatas 4:22', 'Hebreus 6:12'],
+    fonteUrl: FONTE_URL,
+  },
+  {
+    id: 'mackintosh-genesis-17',
+    tituloPt: 'Gênesis 17 — Anda perante mim e sê perfeito',
+    divisaoOriginal: 'Chapter XVII',
+    referencia: 'Gênesis 17',
+    tema: 'Deus Todo-Poderoso, circuncisão e selo',
+    resumoPt:
+      'Texto completo do capítulo 17. O remédio para a falha com Agar: andar perante o Deus Todo-Poderoso, a circuncisão como selo da justiça da fé e o selo do Espírito Santo no crente.',
+    palavras: 2755,
+    textoCompleto: true,
+    supportRefs: ['Gênesis 17:1', 'Gênesis 17:10', 'Romanos 4:11', 'Efésios 1:13'],
+    fonteUrl: FONTE_URL,
+  },
+  {
+    id: 'mackintosh-genesis-18',
+    tituloPt: 'Gênesis 18 — Abraão em Mamre',
+    divisaoOriginal: 'Chapter XVIII',
+    referencia: 'Gênesis 18',
+    tema: 'Refrigério, comunhão e intercessão',
+    resumoPt:
+      'Texto completo do capítulo 18. Abraão refrigerando o Senhor, em comunhão com ele quanto a Sara e quanto a Sodoma, e intercedendo por outros diante dele.',
+    palavras: 2384,
+    textoCompleto: true,
+    supportRefs: ['Gênesis 18:1', 'Gênesis 18:14', 'Gênesis 18:23', 'Hebreus 7:25'],
+    fonteUrl: FONTE_URL,
+  },
+  {
+    id: 'mackintosh-genesis-19',
+    tituloPt: 'Gênesis 19 — Ló em Sodoma',
+    divisaoOriginal: 'Chapter XIX',
+    referencia: 'Gênesis 19',
+    tema: 'Crente mundano, salvo como pelo fogo',
+    resumoPt:
+      'Texto completo do capítulo 19. O contraste entre Abraão peregrino e Ló sentado à porta de Sodoma: sem comunhão, sem testemunho com peso, arrastado para fora do juízo.',
+    palavras: 2585,
+    textoCompleto: true,
+    supportRefs: ['Gênesis 19:1', 'Gênesis 19:16', 'Gênesis 19:29', '1 Coríntios 3:15'],
+    fonteUrl: FONTE_URL,
+  },
+  {
+    id: 'mackintosh-genesis-20',
+    tituloPt: 'Gênesis 20 — Abraão em Gerar',
+    divisaoOriginal: 'Chapter XX',
+    referencia: 'Gênesis 20',
+    tema: 'Degradação diante do mundo, dignidade diante de Deus',
+    resumoPt:
+      'Texto completo do capítulo 20. Abraão rebaixado diante de Abimeleque por repetir o estratagema da irmã, e dignificado diante de Deus, que o chama de profeta.',
+    palavras: 1568,
+    textoCompleto: true,
+    supportRefs: ['Gênesis 20:2', 'Gênesis 20:7', 'Gênesis 20:17', 'Romanos 8:33'],
+    fonteUrl: FONTE_URL,
+  },
 ];
 
 const CARREGADORES: Record<
@@ -215,6 +280,11 @@ const CARREGADORES: Record<
   'mackintosh-genesis-13': () => import('./mackintosh/mackintosh-genesis-13'),
   'mackintosh-genesis-14': () => import('./mackintosh/mackintosh-genesis-14'),
   'mackintosh-genesis-15': () => import('./mackintosh/mackintosh-genesis-15'),
+  'mackintosh-genesis-16': () => import('./mackintosh/mackintosh-genesis-16'),
+  'mackintosh-genesis-17': () => import('./mackintosh/mackintosh-genesis-17'),
+  'mackintosh-genesis-18': () => import('./mackintosh/mackintosh-genesis-18'),
+  'mackintosh-genesis-19': () => import('./mackintosh/mackintosh-genesis-19'),
+  'mackintosh-genesis-20': () => import('./mackintosh/mackintosh-genesis-20'),
 };
 
 export async function carregarTextoMackintosh(
