@@ -277,6 +277,41 @@ check(
         .filter((item) => item.label === 'Livros e capítulos').length === 1,
   ),
 );
+// Minha Biblioteca reorganizada (16 dez 2026): Favoritos e
+// Histórico eram âncoras da inicial; Anotações, Caderno de estudos
+// e Cadernos eram três entradas para o mesmo módulo sem destino.
+// Fica uma entrada por função, cada uma com destino próprio.
+const minhaBiblioteca = DALET_NAVIGATION_CATEGORIES.find(
+  (categoria) => categoria.id === 'cat-minha-biblioteca',
+)!;
+check(
+  'Minha Biblioteca: Favoritos, Anotações, Minha leitura e Histórico, uma vez cada',
+  JSON.stringify(minhaBiblioteca.items.map((item) => item.label)) ===
+    JSON.stringify(['Favoritos', 'Anotações', 'Minha leitura', 'Histórico']) &&
+    JSON.stringify(minhaBiblioteca.items.map((item) => item.targetDestino?.tipo)) ===
+      JSON.stringify(['favoritos', 'anotacoes', 'minha-leitura', 'historico']),
+);
+check(
+  'nenhum destino do menu repete módulo e destino tipado',
+  (() => {
+    const chaves = DALET_NAVIGATION_CATEGORIES.flatMap((categoria) =>
+      categoria.items.map(
+        (item) => `${item.targetModuleId}|${JSON.stringify(item.targetDestino ?? null)}`,
+      ),
+    );
+    // Módulos sem destino interno podem repetir (ex.: ferramentas do
+    // mesmo módulo); o que não pode é repetir destino tipado igual.
+    const comDestino = chaves.filter((chave) => !chave.endsWith('|null'));
+    return new Set(comDestino).size === comDestino.length;
+  })(),
+);
+check(
+  'Minha Biblioteca presente igual nos menus simples e estudo',
+  [menuSimples, menuEstudo].every((menu) => {
+    const categoria = menu.find((c) => c.id === 'cat-minha-biblioteca');
+    return categoria?.items.length === 4;
+  }),
+);
 check(
   'item para módulo fora do registro some dos dois menus',
   categoriasMenuDoModo(

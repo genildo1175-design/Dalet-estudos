@@ -390,10 +390,10 @@ export const DALET_MODULES: DaletModuleDefinition[] = [
   },
   {
     id: 'notas-estudo',
-    label: 'Caderno de Estudos',
+    label: 'Anotações',
     shortLabel: 'Notas',
     group: 'principal',
-    description: 'Suas anotações de estudo, organizadas por referência e tema.',
+    description: 'Casa única das suas notas do caderno, anotações em versículos e marcações.',
     iconName: 'notes',
     supportsContextPanel: true,
     modos: ['simples', 'estudo'],

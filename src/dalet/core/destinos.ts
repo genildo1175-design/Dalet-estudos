@@ -28,6 +28,9 @@ export type DaletDestino =
   | { tipo: 'leitura'; colecao?: string }
   | { tipo: 'livros' }
   | { tipo: 'minha-leitura' }
+  | { tipo: 'favoritos' }
+  | { tipo: 'historico' }
+  | { tipo: 'anotacoes' }
   | { tipo: 'quiz' }
   | { tipo: 'personagem'; id: string }
   | { tipo: 'povo'; id: string }
@@ -64,6 +67,9 @@ export const abrirItemBiblioteca = (id: string): DaletDestino => ({ tipo: 'item-
 export const abrirLeitura = (colecao?: string): DaletDestino => ({ tipo: 'leitura', colecao });
 export const abrirLivros = (): DaletDestino => ({ tipo: 'livros' });
 export const abrirMinhaLeitura = (): DaletDestino => ({ tipo: 'minha-leitura' });
+export const abrirFavoritos = (): DaletDestino => ({ tipo: 'favoritos' });
+export const abrirHistorico = (): DaletDestino => ({ tipo: 'historico' });
+export const abrirAnotacoes = (): DaletDestino => ({ tipo: 'anotacoes' });
 export const abrirQuiz = (): DaletDestino => ({ tipo: 'quiz' });
 
 const ID_TIPOS = [
@@ -96,6 +102,9 @@ export function encodeDestino(destino: DaletDestino | null | undefined): string 
     case 'leitura': return destino.colecao ? `ler:${destino.colecao}` : 'ler';
     case 'livros': return 'livros';
     case 'minha-leitura': return 'minha-leitura';
+    case 'favoritos': return 'favoritos';
+    case 'historico': return 'historico';
+    case 'anotacoes': return 'anotacoes';
     case 'quiz': return 'quiz';
     case 'cidade': return `cidade:${encodeURIComponent(destino.nome)}`;
     case 'autor': return `autor:${encodeURIComponent(destino.nome)}`;
@@ -130,6 +139,9 @@ export function decodeDestinoLegado(
   if (valor === 'ler') return abrirLeitura();
   if (valor === 'livros') return abrirLivros();
   if (valor === 'minha-leitura') return abrirMinhaLeitura();
+  if (valor === 'favoritos') return abrirFavoritos();
+  if (valor === 'historico') return abrirHistorico();
+  if (valor === 'anotacoes') return abrirAnotacoes();
   if (valor === 'quiz') return abrirQuiz();
   const corte = valor.indexOf(':');
   if (corte <= 0) return null;
