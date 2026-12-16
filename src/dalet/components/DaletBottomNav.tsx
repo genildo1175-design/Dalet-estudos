@@ -60,7 +60,7 @@ const BOTTOM_TABS: Record<
   biblia: { label: 'Bíblia', icon: 'book' },
   biblioteca: { label: 'Biblioteca', icon: 'library' },
   curso: { label: 'Curso', icon: 'lexicon' },
-  esbocos: { label: 'Esboços', labelSimples: 'Anotações', icon: 'notebook' },
+  esbocos: { label: 'Anotações', icon: 'notebook' },
   estudos: { label: 'Estudos', icon: 'compass' },
   eu: { label: 'Eu', icon: 'user' },
 };

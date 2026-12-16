@@ -1,5 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
+import { abrirVersiculo } from '../core/destinos';
+import { BIBLICAL_BOOKS } from '../core/biblicalBooks';
 import { parseBibleReference } from '../services/advancedSearchService';
+import {
+  loadReaderHighlights,
+  loadReaderNotes,
+} from '../services/readerPersistenceService';
 import type { DaletModuleProps } from '../types/navigation';
 import {
   DaletButton,
@@ -47,7 +53,8 @@ function excerpt(body: string, max = 160): string {
 }
 
 /**
- * Caderno de Estudos com persistência local.
+ * Anotações — casa única (notas do caderno, anotações em
+ * versículos e marcações) com persistência local.
  * As notas ficam salvas neste aparelho (localStorage). Sem notas de
  * exemplo: o caderno começa vazio. A sincronização na nuvem (Supabase)
  * é um passo posterior e não é prometida aqui.
@@ -64,6 +71,8 @@ export default function NotasEstudoModule({
   const [draft, setDraft] = useState<NoteDraft>(EMPTY_DRAFT);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [verseNotes] = useState(() => Object.values(loadReaderNotes()));
+  const [highlights] = useState(() => loadReaderHighlights());
   const [formError, setFormError] = useState<string | null>(null);
 
   const visibleNotes = useMemo(
@@ -168,9 +177,9 @@ export default function NotasEstudoModule({
       id: `study-note-${note.id}`,
       code: reference,
       title: reference,
-      category: 'Caderno de Estudos',
+      category: 'Anotações',
       summary: `Abrir a referência da anotação "${note.title}" no Leitor Bíblico.`,
-      availabilityLabel: 'Caderno de Estudos',
+      availabilityLabel: 'Anotações',
       iconName: 'book',
       targetModuleId: 'leitura-biblica',
       contextNotes: [`Anotação: ${note.title}.`],
@@ -200,13 +209,14 @@ export default function NotasEstudoModule({
     <div className="space-y-6">
       <header className="space-y-1.5 pb-6 border-b border-[var(--dalet-border)]">
         <p className="text-xs font-medium tracking-[0.06em] text-[var(--dalet-gold-700)]">
-          CADERNO DE ESTUDOS
+          MINHA BIBLIOTECA
         </p>
         <h2 className="font-dalet-display text-3xl font-semibold text-[var(--dalet-olive-950)]">
-          Caderno de Estudos
+          Anotações
         </h2>
         <p className="max-w-2xl text-sm text-[var(--dalet-ink-muted)]">
-          Organize suas anotações de estudo e exegese, com referência
+          Tudo que você escreveu e marcou num lugar só: notas do
+          caderno, anotações em versículos e marcações, com referência
           bíblica, texto e etiquetas.
         </p>
         <p className="max-w-2xl text-xs leading-relaxed text-[var(--dalet-ink-subtle)]">
@@ -430,6 +440,52 @@ export default function NotasEstudoModule({
               ))}
             </ul>
           )}
+
+          <section aria-label="Anotações em versículos" className="space-y-3 pt-4">
+            <h3 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
+              Em versículos ({verseNotes.length})
+            </h3>
+            {verseNotes.length === 0 ? (
+              <p className="text-sm text-[var(--dalet-ink-muted)]">Nenhuma anotação em versículo ainda. No Leitor, toque num versículo e anote.</p>
+            ) : (
+              <ul className="divide-y divide-[var(--dalet-border)] overflow-hidden rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)]">
+                {verseNotes.map((note) => {
+                  const [bookId, chapter, verse] = note.key.split(':');
+                  return (
+                    <li key={note.key}>
+                      <button type="button" onClick={() => onNavigateModule('leitura-biblica', abrirVersiculo(bookId, Number(chapter), Number(verse)))} className="min-h-[56px] w-full cursor-pointer px-4 py-2 text-left">
+                        <span className="block font-semibold text-[var(--dalet-ink)]">{note.reference}</span>
+                        <span className="block truncate text-sm text-[var(--dalet-ink-muted)]">{note.text}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+          <section aria-label="Marcações" className="space-y-3">
+            <h3 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
+              Marcações ({Object.keys(highlights).length})
+            </h3>
+            {Object.keys(highlights).length === 0 ? (
+              <p className="text-sm text-[var(--dalet-ink-muted)]">Nenhum versículo marcado ainda. As cores que você aplicar no Leitor aparecem aqui.</p>
+            ) : (
+              <ul className="divide-y divide-[var(--dalet-border)] overflow-hidden rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)]">
+                {Object.keys(highlights).map((key) => {
+                  const [bookId, chapter, verse] = key.split(':');
+                  const book = BIBLICAL_BOOKS.find((b) => b.id === bookId);
+                  const rotulo = `${book?.name ?? bookId} ${chapter}:${verse}`;
+                  return (
+                    <li key={key}>
+                      <button type="button" onClick={() => onNavigateModule('leitura-biblica', abrirVersiculo(bookId, Number(chapter), Number(verse)))} className="min-h-[52px] w-full cursor-pointer px-4 py-2 text-left font-semibold text-[var(--dalet-ink)]">
+                        {rotulo}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
         </>
       )}
     </div>

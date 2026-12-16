@@ -66,7 +66,7 @@ export function carregarIndiceLocal(): BuscaItemIndice[] {
         subtitulo: nota.reference
           ? `${nota.reference} · ${nota.body.replace(/\s+/g, ' ').slice(0, 110)}`
           : nota.body.replace(/\s+/g, ' ').slice(0, 130),
-        caminho: ['Suas notas', 'Caderno de estudos', nota.title],
+        caminho: ['Minha Biblioteca', 'Anotações', nota.title],
         destino: { moduleId: 'notas-estudo', destino: abrirNota(nota.id) },
         apelidos: `${nota.reference} ${nota.tags.join(' ')} caderno esboco sermao`,
         corpo: nota.body,
