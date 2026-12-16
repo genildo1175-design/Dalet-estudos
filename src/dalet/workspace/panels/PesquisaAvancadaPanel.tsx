@@ -6,6 +6,7 @@
 import { useState } from 'react';
 import PesquisaAvancadaModule from '../../modules/PesquisaAvancadaModule';
 import { panelModuleProps, type PanelToolProps } from './panelTipos';
+import { abrirBusca } from '../../core/destinos';
 
 export default function PesquisaAvancadaPanel(props: PanelToolProps) {
   const [initial] = useState(() => {
@@ -14,18 +15,16 @@ export default function PesquisaAvancadaPanel(props: PanelToolProps) {
       props.seed?.strongCode ??
       props.context.word ??
       props.context.strongCode;
-    return term ? `q:${encodeURIComponent(term)}` : null;
+    return term ? abrirBusca(term) : null;
   });
-  const seedSection = props.seed
-    ? `q:${encodeURIComponent(
-        props.seed.term ?? props.seed.strongCode ?? '',
-      )}`
+  const seedDestino = props.seed
+    ? abrirBusca(props.seed.term ?? props.seed.strongCode ?? '')
     : initial;
   return (
     <PesquisaAvancadaModule
       {...panelModuleProps(props, 'pesquisa-avancada', {
-        initialSectionId: seedSection,
-        sectionRequestNonce: props.seed?.nonce ?? 0,
+        initialDestino: seedDestino,
+        destinoRequestNonce: props.seed?.nonce ?? 0,
       })}
     />
   );

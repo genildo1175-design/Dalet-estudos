@@ -118,16 +118,13 @@ export function panelModuleProps(
     onSelectTool: (tool) => {
       lastTool = tool;
     },
-    onNavigateModule: (target, sectionId) => {
+    onNavigateModule: (target, destino) => {
       if (target === 'leitura-biblica') {
-        const ref = sectionId?.match(
-          /^ref:([^:]+):(\d+):(\d+)/,
-        );
-        if (ref) {
+        if (destino?.tipo === 'versiculo') {
           props.onJumpToReference(
-            ref[1],
-            Number(ref[2]),
-            Math.max(1, Number(ref[3])),
+            destino.bookId,
+            destino.chapter,
+            Math.max(1, destino.verse ?? 1),
           );
           return;
         }

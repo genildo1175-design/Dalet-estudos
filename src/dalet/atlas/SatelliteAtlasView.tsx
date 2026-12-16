@@ -5,6 +5,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import type { DaletDestino } from '../core/destinos';
 import {
   BookOpen,
   ChevronDown,
@@ -116,8 +117,8 @@ export interface SatelliteAtlasViewProps {
   /** Enquadramento vindo do mini-mapa do Leitor ou do Assistente. */
   initialFocus?: SatelliteAtlasInitialFocus | null;
   /** Pedido da busca universal: `lugar:<placeId>` ou `cidade:<nome>`. */
-  initialSectionId?: string | null;
-  sectionRequestNonce?: number;
+  initialDestino?: DaletDestino | null;
+  destinoRequestNonce?: number;
 }
 
 type BasemapMode = 'mapa' | 'relevo' | 'satelite';
@@ -246,8 +247,8 @@ const FALLBACK_STYLE: StyleSpecification = {
 export function SatelliteAtlasView({
   onOpenPassage,
   initialFocus,
-  initialSectionId,
-  sectionRequestNonce,
+  initialDestino,
+  destinoRequestNonce,
 }: SatelliteAtlasViewProps) {
   const [selectedMapId, setSelectedMapId] = useState<string>(initialFocus?.mapId ?? 'paulo');
   const [eraId, setEraId] = useState<AtlasEraId>(() =>
@@ -879,11 +880,11 @@ export function SatelliteAtlasView({
   // estando no Atlas. Não mexe em Marker nem no ciclo do MapLibre.
   const buscaAplicadaRef = useRef<number>(-1);
   useEffect(() => {
-    if (!initialSectionId) return;
-    const nonce = sectionRequestNonce ?? 0;
+    if (!initialDestino) return;
+    const nonce = destinoRequestNonce ?? 0;
     if (buscaAplicadaRef.current === nonce) return;
-    const ehLugar = initialSectionId.startsWith('lugar:');
-    const ehCidade = initialSectionId.startsWith('cidade:');
+    const ehLugar = initialDestino.tipo === 'lugar';
+    const ehCidade = initialDestino.tipo === 'cidade';
     if (!ehLugar && !ehCidade) return;
     if (!mapReady || !mapRef.current) return; // espera o mapa
     buscaAplicadaRef.current = nonce;
@@ -891,18 +892,12 @@ export function SatelliteAtlasView({
     // por cima do voo até o item pedido.
     fittedForRef.current = `${eraId}:${selectedMapId}`;
     if (ehLugar) {
-      const placeId = initialSectionId.slice('lugar:'.length);
+      const placeId = initialDestino.tipo === 'lugar' ? initialDestino.id : '';
       const place = BIBLE_PLACES.find((item) => item.id === placeId);
       if (place) focusPlace(place);
       return;
     }
-    let nome = initialSectionId.slice('cidade:'.length);
-    try {
-      nome = decodeURIComponent(nome);
-    } catch {
-      // Nome sem codificação válida: usa como veio.
-    }
-    nome = nome.trim();
+    const nome = initialDestino.tipo === 'cidade' ? initialDestino.nome.trim() : '';
     if (!nome) return;
     const resultados = searchAtlasPlaces(
       nome,
@@ -923,7 +918,7 @@ export function SatelliteAtlasView({
     }
     // focusPlace/focusSearchResult usam o estado atual da tela.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialSectionId, sectionRequestNonce, mapReady]);
+  }, [initialDestino, destinoRequestNonce, mapReady]);
 
   const selectEra = (next: AtlasEra) => {
     setEraId(next.id);
