@@ -11,11 +11,12 @@
  * na prateleira (texto completo substituindo o resumo), a seção do
  * comentarista acompanha automaticamente, porque lê o mesmo arquivo.
  *
- * Cobertura honesta: só onde já há texto — Gênesis 1–26, todo
+ * Cobertura honesta: só onde já há texto — Gênesis 1–35, todo
  * ele o texto integral traduzido por IA, não revisado (fase 2 do
  * texto completo, 15 dez 2026, completou 4–11; lotes de 16 dez
- * 2026 acrescentaram XII–XV, XVI–XX, XXI–XXIII e XXIV–XXVI).
- * Fora de Gênesis 1–26,
+ * 2026 acrescentaram XII–XV, XVI–XX, XXI–XXIII, XXIV–XXVI e o
+ * bloco XXVII–XXXV nas divisões internas do autor).
+ * Fora de Gênesis 1–35,
  * Mackintosh simplesmente não aparece no acordeão, como os outros
  * autores parciais. Original em domínio público: "Notes on the
  * Book of Genesis", primeira edição americana (Filadélfia, 1863),
@@ -64,6 +65,11 @@ import genesis23 from '../biblioteca/mackintosh/mackintosh-genesis-23.ts';
 import genesis24 from '../biblioteca/mackintosh/mackintosh-genesis-24.ts';
 import genesis25 from '../biblioteca/mackintosh/mackintosh-genesis-25.ts';
 import genesis26 from '../biblioteca/mackintosh/mackintosh-genesis-26.ts';
+import genesis27 from '../biblioteca/mackintosh/mackintosh-genesis-27.ts';
+import genesis28 from '../biblioteca/mackintosh/mackintosh-genesis-28.ts';
+import genesis2931 from '../biblioteca/mackintosh/mackintosh-genesis-29-31.ts';
+import genesis3234 from '../biblioteca/mackintosh/mackintosh-genesis-32-34.ts';
+import genesis35 from '../biblioteca/mackintosh/mackintosh-genesis-35.ts';
 
 /** Faixa editorial de uma parte: [capítulo, versículo inicial, versículo final]. */
 type Faixa = readonly [chapter: number, verseStart: number, verseEnd: number];
@@ -295,6 +301,58 @@ const LEITURAS: LeituraMapeada[] = [
     faixas: [
       [26, 1, 1], [26, 1, 11], [26, 12, 14], [26, 23, 25],
       [26, 26, 33],
+    ],
+  },
+  {
+    // Gênesis 27 — porção inicial do bloco XXVII–XXXV (10 partes,
+    // a última é a nota do autor [17], ancorada onde estava o
+    // marcador). A introdução retoma Gênesis 25:21–23; as faixas
+    // ancoram em Gênesis 27, onde o ensaio se apoia.
+    texto: genesis27,
+    faixas: [
+      [27, 1, 4], [27, 1, 4], [27, 1, 4], [27, 1, 4],
+      [27, 5, 17], [27, 5, 29], [27, 5, 29], [27, 30, 46],
+      [27, 30, 46], [27, 41, 46],
+    ],
+  },
+  {
+    // Gênesis 28 — "CHAPTER XXVIII." no bloco XXVII–XXXV (6 partes).
+    texto: genesis28,
+    faixas: [
+      [28, 10, 11], [28, 10, 15], [28, 12, 13], [28, 13, 15],
+      [28, 16, 17], [28, 20, 22],
+    ],
+  },
+  {
+    // Gênesis 29–31 — "CHAPTERS XXIX.–XXXI." (8 partes, as duas
+    // últimas são a nota longa do autor [18] sobre eleição e
+    // reprovação, ancoradas onde estava o marcador). Ele trata os
+    // três capítulos juntos; as faixas das partes 5–6 são
+    // distribuição editorial declarada para cobrir Gênesis 31,
+    // sem fingir comentário versículo a versículo.
+    texto: genesis2931,
+    faixas: [
+      [29, 1, 14], [29, 15, 30], [30, 25, 36], [30, 37, 43],
+      [31, 1, 21], [31, 22, 55], [29, 15, 30], [29, 15, 30],
+    ],
+  },
+  {
+    // Gênesis 32–34 — "CHAPTER XXXII." cobrindo 32–34 (11 partes,
+    // a última é a nota do autor [19], ancorada onde estava o
+    // marcador).
+    texto: genesis3234,
+    faixas: [
+      [32, 1, 8], [32, 9, 21], [32, 22, 26], [32, 25, 28],
+      [32, 27, 29], [32, 24, 28], [33, 1, 4], [33, 17, 20],
+      [34, 1, 30], [34, 30, 31], [32, 9, 21],
+    ],
+  },
+  {
+    // Gênesis 35 — "CHAPTER XXXV.", fecho do bloco (5 partes).
+    texto: genesis35,
+    faixas: [
+      [35, 1, 1], [35, 1, 3], [35, 7, 7], [35, 1, 7],
+      [35, 9, 18],
     ],
   },
 ];
