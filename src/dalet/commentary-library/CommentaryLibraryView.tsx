@@ -5,6 +5,7 @@ import {
   useState,
   type FormEvent,
 } from 'react';
+import type { DaletDestino } from '../core/destinos';
 import {
   BookMarked,
   Check,
@@ -35,8 +36,8 @@ export interface CommentaryLibraryViewProps {
   provider: CommentaryDataProvider;
   hostBridge: CommentaryHostBridge;
   /** Pedido da busca universal: abrir o item exato (ver buscaTipos.ts). */
-  initialSectionId?: string | null;
-  sectionRequestNonce?: number;
+  initialDestino?: DaletDestino | null;
+  destinoRequestNonce?: number;
 }
 
 const CATEGORIES: Array<{ id: CommentaryCategoryId; label: string }> = [
@@ -113,8 +114,8 @@ export function CommentaryLibraryView({
   books,
   provider,
   hostBridge,
-  initialSectionId,
-  sectionRequestNonce,
+  initialDestino,
+  destinoRequestNonce,
 }: CommentaryLibraryViewProps) {
   const [category, setCategory] = useState<CommentaryCategoryId>('todos');
   const [authorQuery, setAuthorQuery] = useState('');
@@ -195,14 +196,8 @@ export function CommentaryLibraryView({
   // esse autor (a busca roda sozinha ao mudar authorQuery). Os demais
   // filtros são limpos para não esconder as obras do autor.
   useEffect(() => {
-    if (!initialSectionId?.startsWith('autor:')) return;
-    let nome = initialSectionId.slice('autor:'.length);
-    try {
-      nome = decodeURIComponent(nome);
-    } catch {
-      // Nome sem codificação válida: usa como veio.
-    }
-    nome = nome.trim();
+    if (initialDestino?.tipo !== 'autor') return;
+    const nome = initialDestino.nome.trim();
     if (!nome) return;
     const filtroAutor =
       nome.includes(',') || /\s(e|&)\s/.test(nome)
@@ -215,7 +210,7 @@ export function CommentaryLibraryView({
     setChapterInput('');
     setVerseInput('');
     setOnlyFavorites(false);
-  }, [initialSectionId, sectionRequestNonce]);
+  }, [initialDestino, destinoRequestNonce]);
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();

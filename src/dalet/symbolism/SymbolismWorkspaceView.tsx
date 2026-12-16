@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { DaletDestino } from '../core/destinos';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { SymbolConnectionNetwork } from './SymbolConnectionNetwork';
 import { SymbolDossierPanel } from './SymbolDossierPanel';
@@ -15,8 +16,8 @@ interface SymbolismWorkspaceViewProps {
   provider: SymbolismDataProvider;
   hostBridge: SymbolismHostBridge;
   /** Pedido da busca universal: abrir o item exato (ver buscaTipos.ts). */
-  initialSectionId?: string | null;
-  sectionRequestNonce?: number;
+  initialDestino?: DaletDestino | null;
+  destinoRequestNonce?: number;
 }
 
 type SymbolismViewMode = 'rede' | 'catalogo' | 'interpretacoes';
@@ -26,8 +27,8 @@ const QUICK_NUMBERS = ['1', '3', '7', '10', '12', '40', '70', '666'];
 export function SymbolismWorkspaceView({
   provider,
   hostBridge,
-  initialSectionId,
-  sectionRequestNonce,
+  initialDestino,
+  destinoRequestNonce,
 }: SymbolismWorkspaceViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [numberQuery, setNumberQuery] = useState('');
@@ -75,8 +76,8 @@ export function SymbolismWorkspaceView({
 
   // Busca universal: `simbolo:<id>` abre o dossiê exato do símbolo.
   useEffect(() => {
-    if (!initialSectionId?.startsWith('simbolo:')) return;
-    const id = initialSectionId.slice('simbolo:'.length);
+    if (initialDestino?.tipo !== 'simbolo') return;
+    const id = initialDestino.id;
     const alvo = getSymbolById(id);
     if (!alvo) return;
     buscaAlvoRef.current = id;
@@ -84,7 +85,7 @@ export function SymbolismWorkspaceView({
     setNumberQuery('');
     setCategory('todas');
     handleSelectSymbol(alvo);
-  }, [initialSectionId, sectionRequestNonce]);
+  }, [initialDestino, destinoRequestNonce]);
 
   const items = dataset?.items ?? [];
   const allCategories = dataset?.allCategories ?? [];

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { DaletDestino } from '../core/destinos';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { CalendarAnnualTimeline } from './CalendarAnnualTimeline';
 import { CalendarSystemComparisonView } from './CalendarSystemComparisonView';
@@ -17,8 +18,8 @@ interface CalendarWorkspaceViewProps {
   provider: CalendarDataProvider;
   hostBridge: CalendarHostBridge;
   /** Pedido da busca universal: abrir o item exato (ver buscaTipos.ts). */
-  initialSectionId?: string | null;
-  sectionRequestNonce?: number;
+  initialDestino?: DaletDestino | null;
+  destinoRequestNonce?: number;
 }
 
 type CalendarViewMode = 'calendario' | 'linha_tempo' | 'sistemas';
@@ -33,8 +34,8 @@ const CATEGORY_FILTERS: { id: FeastCategory; label: string }[] = [
 export function CalendarWorkspaceView({
   provider,
   hostBridge,
-  initialSectionId,
-  sectionRequestNonce,
+  initialDestino,
+  destinoRequestNonce,
 }: CalendarWorkspaceViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [category, setCategory] = useState<FeastCategory>('todas');
@@ -64,7 +65,7 @@ export function CalendarWorkspaceView({
         if (!active) return;
         setDataset(slice);
         setSelectedFeast((prev) => {
-          if (prev && buscaAplicadaRef.current.endsWith(`festa:${prev.id}`)) {
+          if (prev && buscaAplicadaRef.current.includes(`"tipo":"festa"`) && buscaAplicadaRef.current.includes(JSON.stringify(prev.id))) {
             return prev;
           }
           if (prev && slice.feasts.some((f) => f.id === prev.id)) {
@@ -88,11 +89,11 @@ export function CalendarWorkspaceView({
   // Se os dados ainda não
   // chegaram, o pedido fica guardado e aplica quando chegarem.
   useEffect(() => {
-    if (!initialSectionId) return;
-    const chave = `${sectionRequestNonce ?? 0}:${initialSectionId}`;
+    if (!initialDestino) return;
+    const chave = `${destinoRequestNonce ?? 0}:${JSON.stringify(initialDestino)}`;
     if (buscaAplicadaRef.current === chave) return;
-    if (initialSectionId.startsWith('festa:')) {
-      const id = initialSectionId.slice('festa:'.length);
+    if (initialDestino.tipo === 'festa') {
+      const id = initialDestino.id;
       const alvo = getFeastsByIds([id])[0];
       if (!alvo) return;
       buscaAplicadaRef.current = chave;
@@ -102,14 +103,9 @@ export function CalendarWorkspaceView({
       handleOpenFeast(alvo);
       return;
     }
-    if (initialSectionId.startsWith('mes:')) {
+    if (initialDestino.tipo === 'mes') {
       if (!dataset) return; // espera os meses carregarem
-      let valor = initialSectionId.slice('mes:'.length);
-      try {
-        valor = decodeURIComponent(valor);
-      } catch {
-        // Valor sem codificação válida: usa como veio.
-      }
+      const valor = initialDestino.valor;
       const normalizar = (texto: string) =>
         texto
           .normalize('NFD')
@@ -133,7 +129,7 @@ export function CalendarWorkspaceView({
       setFeastSheetOpen(false);
       setSearchQuery(mes.postExilicName);
     }
-  }, [initialSectionId, sectionRequestNonce, dataset]);
+  }, [initialDestino, destinoRequestNonce, dataset]);
 
   const months = dataset?.months ?? [];
   const feasts = dataset?.feasts ?? [];

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { DaletDestino } from '../core/destinos';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { SanctuaryElementDossierPanel } from './SanctuaryElementDossierPanel';
 import { TabernacleFloorplanDiagram } from './TabernacleFloorplanDiagram';
@@ -19,8 +20,8 @@ interface TabernacleWorkspaceViewProps {
   provider: TabernacleDataProvider;
   hostBridge: TabernacleHostBridge;
   /** Pedido da busca universal: abrir o item exato (ver buscaTipos.ts). */
-  initialSectionId?: string | null;
-  sectionRequestNonce?: number;
+  initialDestino?: DaletDestino | null;
+  destinoRequestNonce?: number;
 }
 
 type TabernacleViewMode = 'planta' | 'comparacao' | 'historico';
@@ -35,8 +36,8 @@ const CATEGORY_FILTERS: { id: SanctuaryElementCategory; label: string }[] = [
 export function TabernacleWorkspaceView({
   provider,
   hostBridge,
-  initialSectionId,
-  sectionRequestNonce,
+  initialDestino,
+  destinoRequestNonce,
 }: TabernacleWorkspaceViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [category, setCategory] = useState<SanctuaryElementCategory>('todas');
@@ -86,8 +87,8 @@ export function TabernacleWorkspaceView({
 
   // Busca universal: `elemento:<id>` abre o dossiê exato do elemento.
   useEffect(() => {
-    if (!initialSectionId?.startsWith('elemento:')) return;
-    const id = initialSectionId.slice('elemento:'.length);
+    if (initialDestino?.tipo !== 'elemento') return;
+    const id = initialDestino.id;
     const alvo = getElementById(id);
     if (!alvo) return;
     buscaAlvoRef.current = id;
@@ -95,7 +96,7 @@ export function TabernacleWorkspaceView({
     setCategory('todas');
     setSelectedElement(alvo);
     setElementSheetOpen(true);
-  }, [initialSectionId, sectionRequestNonce]);
+  }, [initialDestino, destinoRequestNonce]);
 
   const elements = dataset?.elements ?? [];
   const comparisons = dataset?.comparisons ?? [];
