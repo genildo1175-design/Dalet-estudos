@@ -1,6 +1,7 @@
 import type { ComponentType, LazyExoticComponent } from 'react';
 import type { DaletIconName } from './iconName';
 import type { DaletDestino } from './destinos';
+import type { ModoApp } from './modoApp';
 
 export type DaletModuleId =
   | 'inicio'
@@ -92,6 +93,13 @@ export interface DaletModuleDefinition {
   description: string;
   iconName: DaletIconName;
   supportsContextPanel: boolean;
+  /**
+   * Modos do app em que o módulo aparece (contrato em modoApp.ts):
+   * `['simples', 'estudo']` para o usuário comum e o estudo, ou
+   * `['estudo']` para ferramenta avançada. Obrigatório de propósito:
+   * módulo novo sem declarar modo não compila.
+   */
+  modos: readonly ModoApp[];
   defaultContextTitle: string;
   component: LazyExoticComponent<ComponentType<DaletModuleProps>>;
 }

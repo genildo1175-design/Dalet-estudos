@@ -111,6 +111,8 @@ export function panelModuleProps(
       description: '',
       iconName: 'book',
       supportsContextPanel: false,
+      // Painel do Workspace só existe no Estudo (contrato modoApp).
+      modos: ['estudo'],
       defaultContextTitle: '',
       component: (() => null) as unknown as DaletModuleProps['activeModule']['component'],
     },
