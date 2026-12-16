@@ -18,12 +18,6 @@ import { ReaderWebSidebar } from '../components/reader/ReaderWebSidebar';
 import { ReaderChapterHeader } from '../components/reader/ReaderChapterHeader';
 import { ReaderAnnotationBar } from '../components/reader/ReaderAnnotationBar';
 import { ReaderVerseList } from '../components/reader/ReaderVerseList';
-import { ReaderToolsRail } from '../components/reader/ReaderToolsRail';
-import {
-  ReaderChapterCards,
-} from '../components/reader/ReaderChapterCards';
-import { ReaderToolsMenu } from '../components/reader/ReaderToolsMenu';
-import { ReaderStudyPanel } from '../components/reader/ReaderStudyPanel';
 import { usePanelContext } from '../workspace/usePanelContext';
 import { useWorkspaceLeitor } from '../workspace/useWorkspaceLeitor';
 import { WorkspaceArea } from '../workspace/WorkspaceArea';
@@ -36,15 +30,11 @@ import {
 import {
   MAX_FONT_SIZE,
   MIN_FONT_SIZE,
+  interlinearShowFromPrefs,
   makeVerseKey,
   type ReaderStudyToolRequest,
 } from '../components/reader/readerShared';
-import {
-  CLASSIC_SERMON_OUTLINES,
-  CLASSIC_STUDIES,
-} from '../data/classicSermonsStudies';
-import { findVerseScopePilot } from '../data/verseScopePilots';
-import { classicCommentariesFor } from '../data/classicCommentary';
+import { recursosLeitorDoModo, useModoApp } from '../core/modoApp';
 import {
   applyReaderLinkedColor,
   loadReaderDisplayPrefs,
@@ -52,18 +42,9 @@ import {
   type ReaderDisplayPrefs,
 } from '../services/readerDisplayPrefs';
 import { getBookIdLookupCandidates } from '../services/studyContextBridge';
-import {
-  enrichOccurrencesWithSamples,
-  fetchChapterLinkedWordKeys,
-  fetchVerseStrongTokens,
-  type VerseStrongOccurrence,
-} from '../services/wordStudyService';
+import type { VerseStrongOccurrence } from '../services/wordStudyService';
 import { parseBibleReference } from '../services/advancedSearchService';
-import {
-  fetchReaderInterlinearChapter,
-  type ReaderInterlinearChapter,
-} from '../services/readerInterlinearService';
-import { interlinearShowFromPrefs } from '../components/reader/ReaderInterlinearStrip';
+import type { ReaderInterlinearChapter } from '../services/readerInterlinearService';
 import {
   BIBLICAL_BOOKS,
   type BiblicalBook,
@@ -151,6 +132,36 @@ const SentidosPanel = lazy(() =>
   })),
 );
 
+// Peças avançadas do Leitor preguiçosas (lote 3 do Modo Simples):
+// cartões técnicos, ferramentas, painel de estudo e significado
+// simples só baixam quando a cara certa do Leitor os pede. Abrir o
+// Leitor simples não baixa Workspace, comentários nem ferramentas.
+const ReaderChapterCards = lazy(() =>
+  import('../components/reader/ReaderChapterCards').then((m) => ({
+    default: m.ReaderChapterCards,
+  })),
+);
+const ReaderToolsRail = lazy(() =>
+  import('../components/reader/ReaderToolsRail').then((m) => ({
+    default: m.ReaderToolsRail,
+  })),
+);
+const ReaderToolsMenu = lazy(() =>
+  import('../components/reader/ReaderToolsMenu').then((m) => ({
+    default: m.ReaderToolsMenu,
+  })),
+);
+const ReaderStudyPanel = lazy(() =>
+  import('../components/reader/ReaderStudyPanel').then((m) => ({
+    default: m.ReaderStudyPanel,
+  })),
+);
+const SignificadoSimplesSheet = lazy(() =>
+  import('../components/reader/SignificadoSimplesSheet').then((m) => ({
+    default: m.SignificadoSimplesSheet,
+  })),
+);
+
 /** Compartilhar versículo: texto + referência (antes só a referência). */
 /** Mapas vazios estáveis enquanto a faixa interlinear carrega. */
 const EMPTY_TOKENS_BY_VERSE = new Map();
@@ -178,6 +189,12 @@ export default function LeituraBiblicaModule({
   initialDestino,
   destinoRequestNonce,
 }: DaletModuleProps) {
+  // Modo do aplicativo (lotes 1–3 do Modo Simples): simples é a
+  // Bíblia limpa; estudo abre o avançado. O interruptor do
+  // Workspace continua dentro do Estudo, na sessão.
+  const { modo: modoApp, setModo: setModoApp } = useModoApp();
+  const recursos = recursosLeitorDoModo(modoApp);
+  const modoSimples = modoApp === 'simples';
   const [homeTheme, toggleHomeTheme, setHomeTheme] = useDaletHomeTheme();
   const bibleService = useMemo(() => getBiblicalTextService(), []);
   const [initialPosition] = useState<ReaderPositionState>(() => loadReaderPosition());
@@ -232,11 +249,14 @@ export default function LeituraBiblicaModule({
   // Modo Estudo (web): entra desligado, sem preferência salva
   // (Genildo, 14 dez 2026); ele liga pelo interruptor, na sessão.
   const [studyMode, setStudyMode] = useState<boolean>(false);
+  // No simples o Workspace nem existe: interruptor escondido e
+  // motor nunca montado, mesmo se a sessão tinha ligado no Estudo.
+  const studyModeEfetivo = recursos.workspace && studyMode;
   // Workspace do Modo Estudo (Lote 0): configuração na sessão, sem
   // persistência neste lote; desligar não perde o arranjo.
   const { config: workspaceConfig, setConfig: setWorkspaceConfig } =
     useWorkspaceLeitor({
-      studyMode,
+      studyMode: studyModeEfetivo,
       studyToolRequest,
       clearStudyToolRequest: () => setStudyToolRequest(null),
       contextVerseNumber: selectedVerseNumber ?? focusedVerseNumber ?? 1,
@@ -244,6 +264,19 @@ export default function LeituraBiblicaModule({
   const [linkedWordKeys, setLinkedWordKeys] = useState<Set<string>>(
     () => new Set(),
   );
+
+  // Trocar para o simples com ferramenta avançada aberta fecha o
+  // avançado na hora, sem perder posição, favoritos nem anotações.
+  useEffect(() => {
+    if (!modoSimples) return;
+    setToolsMenuOpen(false);
+    setStudyToolRequest(null);
+    setVerseScopeOpen(false);
+    setWordStudy(null);
+    setWordPanelRequest(null);
+    palavra.fechar();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [modoSimples]);
   const [webSearchQuery, setWebSearchQuery] = useState<string>('');
   const [goToQuery, setGoToQuery] = useState<string>('');
   const [webSidebarNotice, setWebSidebarNotice] = useState<string | null>(
@@ -420,6 +453,9 @@ export default function LeituraBiblicaModule({
   const [wordStudy, setWordStudy] = useState<
     (WordStudyContext & { initialStrongCode?: string | null }) | null
   >(null);
+  // Significado simples da palavra tocada (só no Modo Simples).
+  const [significadoSimples, setSignificadoSimples] =
+    useState<WordStudyContext | null>(null);
   // Ocorrências dos Strong do versículo selecionado (painel de estudo).
   const [verseOccurrences, setVerseOccurrences] = useState<
     VerseStrongOccurrence[] | undefined
@@ -464,7 +500,7 @@ export default function LeituraBiblicaModule({
   // (print de Genildo, 13 dez 2026). Leitura limpa desliga.
   useEffect(() => {
     if (
-      !studyMode ||
+      !studyModeEfetivo ||
       !workspaceConfig.paintLinkedWords ||
       displayPrefs.cleanReading ||
       loadingChapter ||
@@ -474,18 +510,25 @@ export default function LeituraBiblicaModule({
       return;
     }
     let active = true;
-    fetchChapterLinkedWordKeys(
-      currentBook.id,
-      currentChapter,
-      versesRef.current.map((v) => ({ number: v.number, text: v.text })),
-    ).then((keys) => {
-      if (active) setLinkedWordKeys(keys);
-    });
+    import('../services/wordStudyService')
+      .then(({ fetchChapterLinkedWordKeys }) =>
+        fetchChapterLinkedWordKeys(
+          currentBook.id,
+          currentChapter,
+          versesRef.current.map((v) => ({ number: v.number, text: v.text })),
+        ),
+      )
+      .then((keys) => {
+        if (active) setLinkedWordKeys(keys);
+      })
+      .catch(() => {
+        if (active) setLinkedWordKeys(new Set());
+      });
     return () => {
       active = false;
     };
   }, [
-    studyMode,
+    studyModeEfetivo,
     workspaceConfig.paintLinkedWords,
     displayPrefs.cleanReading,
     loadingChapter,
@@ -506,18 +549,26 @@ export default function LeituraBiblicaModule({
     useState<number>(0);
   const interlinearKey = `${currentBook.id}:${currentChapter}`;
   useEffect(() => {
-    if (!displayPrefs.interlinear) return;
+    // No simples o original nem é buscado, mesmo com a preferência
+    // salva ligada no Estudo.
+    if (!recursos.interlinear || !displayPrefs.interlinear) return;
     let active = true;
-    fetchReaderInterlinearChapter(currentBook.id, currentChapter).then(
-      (data) => {
+    import('../services/readerInterlinearService')
+      .then(({ fetchReaderInterlinearChapter }) =>
+        fetchReaderInterlinearChapter(currentBook.id, currentChapter),
+      )
+      .then((data) => {
         if (!active) return;
         setInterlinearChapter({ key: interlinearKey, data });
-      },
-    );
+      })
+      .catch(() => {
+        // Falha de carga do serviço: faixa fica sem dados, texto limpo.
+      });
     return () => {
       active = false;
     };
   }, [
+    recursos.interlinear,
     displayPrefs.interlinear,
     currentBook.id,
     currentChapter,
@@ -529,7 +580,23 @@ export default function LeituraBiblicaModule({
       ? interlinearChapter.data
       : null;
 
-  useCtrlKPalavraNaBiblia(abrirPalavraNaBiblia);
+  // Lupa do Leitor nas duas caras: no Estudo abre a concordância
+  // completa; no simples abre a busca simples de referência/palavra
+  // (busca universal, destinos por modo em detalhe no lote 4).
+  const abrirBuscaDoLeitor = useCallback(
+    (consulta = '') => {
+      if (modoSimples) {
+        setBuscaConsultaInicial(consulta);
+        setBuscaUniversalOpen(true);
+      } else if (consulta) {
+        abrirPalavraNaBiblia(consulta);
+      } else {
+        abrirPalavraNaBiblia();
+      }
+    },
+    [modoSimples, abrirPalavraNaBiblia],
+  );
+  useCtrlKPalavraNaBiblia(() => abrirBuscaDoLeitor());
 
   const reportWriteResult = (result: { ok: boolean; error?: string }) => {
     if (!result.ok) {
@@ -997,50 +1064,81 @@ export default function LeituraBiblicaModule({
     verses.find((v) => v.number === focusedVerseNumber) ??
     verses[0] ??
     null;
-  const livingVerseAvailable =
-    contextVerse !== null &&
-    [...CLASSIC_SERMON_OUTLINES, ...CLASSIC_STUDIES].some(
-      (item) =>
-        item.bookId === currentBook.id &&
-        item.chapter === currentChapter &&
-        item.verse === contextVerse.number,
-    );
-  const verseScopeAvailable =
-    contextVerse !== null &&
-    findVerseScopePilot(
-      getBookIdLookupCandidates(currentBook.id),
-      currentChapter,
-      contextVerse.number,
-    ) !== null;
-
-  // Marcadores nos números (menu Aa): pontinho só onde há conteúdo
-  // extra real — comentário clássico cobrindo o versículo, esboço/
-  // estudo clássico com ele como texto-base (Versículo Vivo) ou o
-  // piloto "Até onde o texto vai". Marcação do usuário entra na
-  // lista do texto (favorito/nota/destaque).
-  const extraContentVerses = useMemo(() => {
-    const result = new Set<number>();
-    for (const verse of verses) {
-      if (
-        classicCommentariesFor(currentBook.id, currentChapter, verse.number)
-          .length > 0 ||
-        [...CLASSIC_SERMON_OUTLINES, ...CLASSIC_STUDIES].some(
-          (item) =>
-            item.bookId === currentBook.id &&
-            item.chapter === currentChapter &&
-            item.verse === verse.number,
-        ) ||
-        findVerseScopePilot(
-          getBookIdLookupCandidates(currentBook.id),
-          currentChapter,
-          verse.number,
-        ) !== null
-      ) {
-        result.add(verse.number);
-      }
+  // Conteúdo extra do capítulo (marcadores, Versículo Vivo, Até
+  // onde o texto vai): só no Estudo, com os dados clássicos
+  // carregados sob demanda — abrir o Leitor simples não baixa
+  // comentários nem esboços (lote 3 do Modo Simples). No Estudo os
+  // marcadores aparecem assim que os dados chegam, como antes.
+  const [livingVerseAvailable, setLivingVerseAvailable] = useState(false);
+  const [verseScopeAvailable, setVerseScopeAvailable] = useState(false);
+  const [extraContentVerses, setExtraContentVerses] = useState<Set<number>>(
+    () => new Set(),
+  );
+  const contextVerseNumber = contextVerse?.number ?? null;
+  useEffect(() => {
+    if (modoSimples || verses.length === 0) {
+      setLivingVerseAvailable(false);
+      setVerseScopeAvailable(false);
+      setExtraContentVerses(new Set());
+      return;
     }
-    return result;
-  }, [verses, currentBook.id, currentChapter]);
+    let active = true;
+    Promise.all([
+      import('../data/classicSermonsStudies'),
+      import('../data/verseScopePilots'),
+      import('../data/classicCommentary'),
+    ])
+      .then(([sermons, scope, commentary]) => {
+        if (!active) return;
+        const classicos = [
+          ...sermons.CLASSIC_SERMON_OUTLINES,
+          ...sermons.CLASSIC_STUDIES,
+        ];
+        const temClassico = (verseNumber: number) =>
+          classicos.some(
+            (item) =>
+              item.bookId === currentBook.id &&
+              item.chapter === currentChapter &&
+              item.verse === verseNumber,
+          );
+        const temPiloto = (verseNumber: number) =>
+          scope.findVerseScopePilot(
+            getBookIdLookupCandidates(currentBook.id),
+            currentChapter,
+            verseNumber,
+          ) !== null;
+        setLivingVerseAvailable(
+          contextVerseNumber !== null && temClassico(contextVerseNumber),
+        );
+        setVerseScopeAvailable(
+          contextVerseNumber !== null && temPiloto(contextVerseNumber),
+        );
+        const result = new Set<number>();
+        for (const verse of verses) {
+          if (
+            commentary.classicCommentariesFor(
+              currentBook.id,
+              currentChapter,
+              verse.number,
+            ).length > 0 ||
+            temClassico(verse.number) ||
+            temPiloto(verse.number)
+          ) {
+            result.add(verse.number);
+          }
+        }
+        setExtraContentVerses(result);
+      })
+      .catch(() => {
+        if (!active) return;
+        setLivingVerseAvailable(false);
+        setVerseScopeAvailable(false);
+        setExtraContentVerses(new Set());
+      });
+    return () => {
+      active = false;
+    };
+  }, [modoSimples, verses, currentBook.id, currentChapter, contextVerseNumber]);
 
   const currentEdition =
     BIBLE_TRANSLATIONS.find((item) => item.id === selectedEditionId) ??
@@ -1232,20 +1330,24 @@ export default function LeituraBiblicaModule({
   // (rápido) e depois as amostras em segundo plano — a seção não fica
   // presa esperando a amostra mais lenta (H0853, ~3,5 s) sem timeout.
   useEffect(() => {
-    if (!studyPanelOpen || !selectedVerse) {
+    if (modoSimples || !studyPanelOpen || !selectedVerse) {
       setVerseOccurrences(undefined);
       return;
     }
     let active = true;
     setVerseOccurrencesLoading(true);
-    fetchVerseStrongTokens(currentBook.id, currentChapter, selectedVerse.number)
-      .then(({ occurrences }) => {
+    import('../services/wordStudyService')
+      .then(async ({ fetchVerseStrongTokens, enrichOccurrencesWithSamples }) => {
+        const { occurrences } = await fetchVerseStrongTokens(
+          currentBook.id,
+          currentChapter,
+          selectedVerse.number,
+        );
         if (!active) return;
         setVerseOccurrences(occurrences);
         setVerseOccurrencesLoading(false);
-        enrichOccurrencesWithSamples(occurrences).then((enriched) => {
-          if (active) setVerseOccurrences(enriched);
-        });
+        const enriched = await enrichOccurrencesWithSamples(occurrences);
+        if (active) setVerseOccurrences(enriched);
       })
       .catch(() => {
         if (!active) return;
@@ -1255,7 +1357,7 @@ export default function LeituraBiblicaModule({
     return () => {
       active = false;
     };
-  }, [studyPanelOpen, selectedVerse, currentBook.id, currentChapter]);
+  }, [modoSimples, studyPanelOpen, selectedVerse, currentBook.id, currentChapter]);
 
   /**
    * Clicar no NÚMERO do versículo: só seleciona o versículo e mostra
@@ -1312,11 +1414,17 @@ export default function LeituraBiblicaModule({
       translationLabel: currentEdition.shortLabel,
       wordContentIndex: wordContentIndex ?? null,
     };
+    // Modo Simples: toque na palavra abre o significado simples,
+    // sem código Strong nem ficha completa.
+    if (modoSimples) {
+      setSignificadoSimples(context);
+      return;
+    }
     // Modo Estudo na web (15 dez 2026): a ficha abre num painel do
     // Ambiente, sem tela inteira e sem perder a posição. Fora dele,
     // popup na web e folha de baixo para cima no celular.
     if (
-      studyMode &&
+      studyModeEfetivo &&
       window.matchMedia('(min-width: 1024px)').matches
     ) {
       setWordPanelRequest((prev) => ({
@@ -1336,7 +1444,8 @@ export default function LeituraBiblicaModule({
       currentBook.name,
       currentChapter,
       currentEdition.shortLabel,
-      studyMode,
+      modoSimples,
+      studyModeEfetivo,
     ],
   );
 
@@ -1422,6 +1531,12 @@ export default function LeituraBiblicaModule({
     targetModuleId: DaletModuleId,
     explicitTerm?: string,
   ) => {
+    // Ferramenta avançada pedida no simples: a casca mostra o
+    // convite ao Estudo (lote 2), sem baixar o módulo.
+    if (modoSimples) {
+      onNavigateModule(targetModuleId);
+      return;
+    }
     const contextVerse =
       selectedVerse ??
       verses.find((v) => v.number === focusedVerseNumber) ??
@@ -1520,6 +1635,7 @@ export default function LeituraBiblicaModule({
     setStudyToolRequest(null);
     palavra.fechar();
     setWordStudy(null);
+    setSignificadoSimples(null);
     setAnnotationMode(true);
   };
 
@@ -1841,6 +1957,7 @@ export default function LeituraBiblicaModule({
     setStudyToolRequest(null);
     palavra.fechar();
     setWordStudy(null);
+    setSignificadoSimples(null);
     setBookSelectorOpen(true);
   };
 
@@ -1905,8 +2022,9 @@ export default function LeituraBiblicaModule({
       setWebSearchQuery('');
       return;
     }
-    // Não é referência: é palavra — abre a concordância dela.
-    abrirPalavraNaBiblia(query);
+    // Não é referência: é palavra — no Estudo abre a concordância
+    // dela; no simples, a busca simples.
+    abrirBuscaDoLeitor(query);
     setWebSearchQuery('');
   };
 
@@ -1948,13 +2066,18 @@ export default function LeituraBiblicaModule({
         }
       >
       {/* Cartões do capítulo fora do bloco fixo: rolam com o texto (14 dez 2026); somem só nas anotações. */}
-      {!annotationMode && !loadingChapter && verses.length > 0 && (
-        <ReaderChapterCards
-          currentBook={currentBook}
-          onOpenAtlas={() => onNavigateModule('atlas-biblico')}
-          onOpenTool={setStudyToolRequest}
-        />
-      )}
+      {recursos.cartoesTecnicos &&
+        !annotationMode &&
+        !loadingChapter &&
+        verses.length > 0 && (
+          <Suspense fallback={null}>
+            <ReaderChapterCards
+              currentBook={currentBook}
+              onOpenAtlas={() => onNavigateModule('atlas-biblico')}
+              onOpenTool={setStudyToolRequest}
+            />
+          </Suspense>
+        )}
 
       {storageNotice && (
         <div
@@ -1974,10 +2097,12 @@ export default function LeituraBiblicaModule({
         </div>
       )}
 
-      {!readerHeaderCollapsed &&
+      {recursos.ferramentasAvancadas &&
+        !readerHeaderCollapsed &&
         !annotationMode &&
         !loadingChapter &&
         verses.length > 0 && (
+          <Suspense fallback={null}>
           <ReaderToolsRail
             annotationMode={annotationMode}
             currentBook={currentBook}
@@ -1994,8 +2119,11 @@ export default function LeituraBiblicaModule({
               setVerseScopeOpen(true);
             }}
           />
+          </Suspense>
         )}
 
+      {recursos.ferramentasAvancadas && (
+      <Suspense fallback={null}>
       <ReaderToolsMenu
         isOpen={toolsMenuOpen}
         onClose={() => setToolsMenuOpen(false)}
@@ -2045,6 +2173,8 @@ export default function LeituraBiblicaModule({
           void handleShare();
         }}
       />
+      </Suspense>
+      )}
 
       <ReaderVerseList
         annotationMode={annotationMode}
@@ -2083,12 +2213,12 @@ export default function LeituraBiblicaModule({
         openWordStudy={openWordStudy}
         selectedVerseNumber={selectedVerseNumber}
         setReloadToken={setReloadToken}
-        showInlineMarkers={displayPrefs.verseMarkers}
+        showInlineMarkers={recursos.marcadoresConteudoExtra && displayPrefs.verseMarkers}
         extraContentVerses={extraContentVerses}
         fontFamily={displayPrefs.fontFamily}
-        interlinearEnabled={displayPrefs.interlinear}
+        interlinearEnabled={recursos.interlinear && displayPrefs.interlinear}
         interlinearStatus={
-          !displayPrefs.interlinear
+          !recursos.interlinear || !displayPrefs.interlinear
             ? 'idle'
             : interlinearData
               ? interlinearData.status
@@ -2107,10 +2237,11 @@ export default function LeituraBiblicaModule({
           setInterlinearRetryToken((n) => n + 1)
         }
         studyMode={
-          studyMode &&
+          studyModeEfetivo &&
           workspaceConfig.paintLinkedWords &&
           !displayPrefs.cleanReading
         }
+        modoSimples={modoSimples}
         verseDensityClasses={verseDensityClasses}
         verses={verses}
         wordHighlightsByKey={wordHighlightsByKey}
@@ -2121,7 +2252,7 @@ export default function LeituraBiblicaModule({
 
   const readerColumnOrWorkspace = (
     <WorkspaceArea
-      studyMode={studyMode}
+      studyMode={studyModeEfetivo}
       config={workspaceConfig}
       onConfigChange={setWorkspaceConfig}
       context={panelContext}
@@ -2167,12 +2298,13 @@ export default function LeituraBiblicaModule({
         webSearchInputRef={webSearchInputRef}
         webSearchQuery={webSearchQuery}
         webSidebarNotice={webSidebarNotice}
+        modoSimples={modoSimples}
       />
 
       {/* Respiro superior dentro do bloco fixo, para o texto não vazar por cima do cabeçalho. */}
       <div
         className={`relative min-w-0 flex-1 lg:pt-0 ${
-          studyMode
+          studyModeEfetivo
             ? // Ambiente de Estudo: respiro esquerdo pequeno; em xl,
               // reserva a faixa da fileira fixa de ferramentas.
               'lg:flex lg:min-h-0 lg:flex-col lg:overflow-hidden lg:px-3 lg:pb-4 xl:pl-4 xl:pr-16'
@@ -2186,7 +2318,7 @@ export default function LeituraBiblicaModule({
         className={`sticky top-0 z-40 mx-auto w-full shrink-0 max-w-[800px] px-4 sm:px-6 lg:px-0 lg:@container ${
           // Ambiente de Estudo: cabeçalho na largura da área de
           // trabalho (15 dez 2026); leitura normal até 1120px.
-          studyMode ? 'lg:max-w-none' : 'lg:max-w-[1120px]'
+          studyModeEfetivo ? 'lg:max-w-none' : 'lg:max-w-[1120px]'
         } ${
           readerHeaderCollapsed && !annotationMode
             ? // Recolhido: faixa fina com fundo opaco do tema e
@@ -2283,7 +2415,7 @@ export default function LeituraBiblicaModule({
         audioOpen={audioOpen}
         audioBarVisible={audioBarVisible}
         audioStatus={audioStatus}
-        palavraNaBibliaOpen={palavra.open}
+        palavraNaBibliaOpen={modoSimples ? buscaUniversalOpen : palavra.open}
         commitLocationAndHistory={commitLocationAndHistory}
         copiedKey={copiedKey}
         currentBook={currentBook}
@@ -2306,9 +2438,9 @@ export default function LeituraBiblicaModule({
         onGoBack={onGoBack}
         onOpenToolsMenu={() => setToolsMenuOpen(true)}
         onCollapseHeader={toggleReaderHeaderCollapsed}
-        onOpenPalavraNaBiblia={() => abrirPalavraNaBiblia()}
+        onOpenPalavraNaBiblia={() => abrirBuscaDoLeitor()}
         toolsMenuHasExtra={livingVerseAvailable || verseScopeAvailable}
-        interlinearOn={displayPrefs.interlinear}
+        interlinearOn={recursos.interlinear && displayPrefs.interlinear}
         onToggleInterlinear={() =>
           updateDisplayPrefs({ interlinear: !displayPrefs.interlinear })
         }
@@ -2328,7 +2460,8 @@ export default function LeituraBiblicaModule({
         setTypographyOpen={setTypographyOpen}
         setVerseScopeOpen={setVerseScopeOpen}
         setHomeTheme={setHomeTheme}
-        studyMode={studyMode}
+        studyMode={studyModeEfetivo}
+        modoSimples={modoSimples}
         toolbarPopoversRef={toolbarPopoversRef}
         typographyOpen={typographyOpen}
         updateFontSize={updateFontSize}
@@ -2382,6 +2515,8 @@ export default function LeituraBiblicaModule({
         onSelectVoice={handleSelectAudioVoice}
       />
 
+      {recursos.ferramentasAvancadas && (
+      <Suspense fallback={null}>
       <ReaderStudyPanel
         request={studyToolRequest}
         currentBook={currentBook}
@@ -2409,6 +2544,8 @@ export default function LeituraBiblicaModule({
           onNavigateModule('atlas-biblico');
         }}
       />
+      </Suspense>
+      )}
 
       {buscaUniversalOpen && (
         <Suspense
@@ -2424,7 +2561,7 @@ export default function LeituraBiblicaModule({
         </Suspense>
       )}
 
-      {palavra.montada && (
+      {!modoSimples && palavra.montada && (
         <Suspense
           fallback={avisoCarregando('Carregando concordância…')}
         >
@@ -2519,7 +2656,31 @@ export default function LeituraBiblicaModule({
         verseScopeOpen={verseScopeOpen}
         verses={verses}
         wordStudy={wordStudy}
+        modoSimples={modoSimples}
       />
+
+      {modoSimples && significadoSimples && (
+        <Suspense
+          fallback={avisoCarregando('Carregando significado…')}
+        >
+          <SignificadoSimplesSheet
+            context={significadoSimples}
+            onClose={() => setSignificadoSimples(null)}
+            onAbrirEstudo={(context) => {
+              setSignificadoSimples(null);
+              setModoApp('estudo');
+              setWordStudy({ ...context, initialStrongCode: null });
+            }}
+            onJumpToReference={(bookId, chapterNum, verseNum) => {
+              const targetBook = BIBLICAL_BOOKS.find((b) => b.id === bookId);
+              if (targetBook) {
+                setSignificadoSimples(null);
+                handleSelectLocation(targetBook, chapterNum, verseNum);
+              }
+            }}
+          />
+        </Suspense>
+      )}
       </div>
     </div>
   );
