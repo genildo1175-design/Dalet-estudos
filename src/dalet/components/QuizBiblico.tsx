@@ -119,14 +119,13 @@ export default function QuizBiblico({
                 key={info.id}
                 type="button"
                 onClick={() => void start(info.id)}
-                className="relative overflow-hidden rounded-3xl p-4 pb-7 text-left cursor-pointer shadow-sm min-h-[132px] flex flex-col justify-between gap-2"
+                className="relative overflow-hidden rounded-3xl p-4 text-left cursor-pointer shadow-sm min-h-[132px] flex flex-col justify-between gap-2"
                 style={{ background: LEVEL_STYLES[info.id].bg, color: LEVEL_STYLES[info.id].ink }}
               >
                 <img src={LEVEL_STYLES[info.id].art.src} alt="" aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer"
                   className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.42 }}
                   onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                 <span aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(160deg,rgba(0,0,0,0.42),rgba(0,0,0,0.66))' }} />
-                <span className="absolute bottom-1.5 right-2.5 text-[10px] leading-tight text-white/70 pointer-events-none">{LEVEL_STYLES[info.id].art.credit}</span>
                 <span className="relative">
                   <span className="block text-[19px] font-semibold leading-snug">{info.label}</span>
                   <span className="block text-[13px] font-semibold uppercase tracking-wider opacity-85">
@@ -134,6 +133,9 @@ export default function QuizBiblico({
                   </span>
                 </span>
                 <span className="relative block text-[13px] opacity-90">{info.description}</span>
+                {/* Crédito no fluxo, abaixo da descrição: visível e sem
+                    sobrepor quando quebra de linha em cartão estreito. */}
+                <span className="relative block text-right text-[11px] leading-tight text-white/80 break-words">{LEVEL_STYLES[info.id].art.credit}</span>
               </button>
             ))}
           </div>

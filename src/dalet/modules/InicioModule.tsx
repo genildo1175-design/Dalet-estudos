@@ -1,5 +1,8 @@
 import { abrirAnotacoes, abrirFavoritos, abrirLeitura } from '../core/destinos';
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import {
+  Component, lazy, Suspense, useEffect, useMemo, useRef, useState,
+  type FormEvent, type ReactNode,
+} from 'react';
 import {
   ArrowRight, BookMarked, BookOpen, Compass, Flame, Headphones,
   History, Languages, Layers, NotebookPen, Search, Sparkles, Star,
@@ -21,27 +24,85 @@ import { wikimediaSrcSet, wikimediaThumb } from '../data/wikimediaThumb';
 import type { DaletModuleId, DaletModuleProps } from '../types/navigation';
 import './inicio-home.css';
 
-// Quiz sob demanda: só baixa quando o cartão se aproxima da tela
-// (ou ao chegar pelo destino `quiz` da busca), não na abertura.
-const QuizBiblico = lazy(() => import('../components/QuizBiblico'));
+// Quiz sob demanda: não baixa na abertura da inicial. Baixa em tempo
+// ocioso logo depois dela (ver efeito no componente), ou antes se o
+// cartão se aproximar da tela / chegar pelo destino `quiz` da busca.
+// Fábrica (não um lazy único) para "Tentar novamente" baixar de novo
+// após uma falha, em vez de repetir o erro guardado do lazy.
+const criarQuizBiblico = () => lazy(() => import('../components/QuizBiblico'));
 
-/** Espaço do quiz enquanto baixa: mesma altura aproximada da tela de
- *  escolha de nível, para a página não pular (rem acompanha o Aa). */
-function QuizCarregando() {
+/** Espaço do quiz antes/durante a baixa: mesma altura aproximada da
+ *  tela de escolha de nível, para a página não pular (rem acompanha
+ *  o Aa). `aguardando` é o estado honesto de quem ainda não começou
+ *  a baixar (ex.: economia de dados): diz isso e oferece o toque,
+ *  em vez de fingir um carregamento que não está acontecendo. */
+function QuizCarregando({ aguardando = false, onCarregar }: {
+  aguardando?: boolean; onCarregar?: () => void;
+}) {
   return (
     <div
       role="status"
-      aria-busy="true"
+      aria-busy={!aguardando}
       className="dalet-home-card min-h-[42.5rem] p-5 sm:min-h-[21.25rem] sm:p-6"
     >
       <p className="text-[13px] font-semibold uppercase tracking-wider text-[#6B4C9A]">
         Quiz bíblico
       </p>
       <p className="mt-4 text-[15px] text-[var(--home-ink-muted)]">
-        Carregando quiz…
+        {aguardando
+          ? 'O quiz é carregado quando você chega aqui — ou toque para carregar agora.'
+          : 'Carregando quiz…'}
       </p>
+      {aguardando && onCarregar && (
+        <button
+          type="button"
+          onClick={onCarregar}
+          className="mt-4 min-h-[44px] rounded-full px-5 text-sm font-semibold text-white cursor-pointer"
+          style={{ backgroundColor: '#6B4C9A' }}
+        >
+          Carregar o quiz
+        </button>
+      )}
     </div>
   );
+}
+
+/** Falha ao baixar o pedaço do quiz não derruba a inicial: mostra o
+ *  erro no próprio cartão, com nova tentativa (lazy novo no pai). */
+class QuizErroLimite extends Component<
+  { onTentarDeNovo: () => void; children: ReactNode },
+  { falhou: boolean }
+> {
+  state = { falhou: false };
+
+  static getDerivedStateFromError() {
+    return { falhou: true };
+  }
+
+  render() {
+    if (!this.state.falhou) return this.props.children;
+    return (
+      <div className="dalet-home-card min-h-[42.5rem] p-5 sm:min-h-[21.25rem] sm:p-6">
+        <p className="text-[13px] font-semibold uppercase tracking-wider text-[#6B4C9A]">
+          Quiz bíblico
+        </p>
+        <p className="mt-4 text-[15px] text-[var(--home-ink-muted)]">
+          Não foi possível carregar o quiz agora. Confira a conexão e tente de novo.
+        </p>
+        <button
+          type="button"
+          onClick={() => {
+            this.setState({ falhou: false });
+            this.props.onTentarDeNovo();
+          }}
+          className="mt-4 min-h-[44px] rounded-full px-5 text-sm font-semibold text-white cursor-pointer"
+          style={{ backgroundColor: '#6B4C9A' }}
+        >
+          Tentar novamente
+        </button>
+      </div>
+    );
+  }
 }
 
 /**
@@ -112,9 +173,13 @@ const ART = {
 };
 
 /** Imagem de fundo do cartão com véu de legibilidade e crédito discreto.
- *  Se a imagem falhar, some e o gradiente/cor do cartão sustenta. */
-function CardArt({ art, veil, opacity = 0.5, sizes = '(max-width: 767px) 100vw, 50vw' }: {
-  art: { src: string; srcSet: string; credit: string }; veil: string; opacity?: number; sizes?: string;
+ *  Se a imagem falhar, some e o gradiente/cor do cartão sustenta.
+ *  `creditoNoFluxo`: o chamador mostra o crédito no fluxo do cartão
+ *  (abaixo do subtítulo) em vez de absoluto no canto — nos cartões
+ *  estreitos o crédito absoluto quebra em 2–3 linhas e sobe por cima
+ *  do subtítulo; no fluxo, o cartão cresce e nunca sobrepõe. */
+function CardArt({ art, veil, opacity = 0.5, sizes = '(max-width: 767px) 100vw, 50vw', creditoNoFluxo = false }: {
+  art: { src: string; srcSet: string; credit: string }; veil: string; opacity?: number; sizes?: string; creditoNoFluxo?: boolean;
 }) {
   return (
     <>
@@ -122,7 +187,9 @@ function CardArt({ art, veil, opacity = 0.5, sizes = '(max-width: 767px) 100vw, 
         className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity }}
         onError={(e) => { e.currentTarget.style.display = 'none'; }} />
       <span aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ background: veil }} />
-      <span className="absolute bottom-1.5 right-2.5 text-[10px] leading-tight text-white/70 pointer-events-none">{art.credit}</span>
+      {!creditoNoFluxo && (
+        <span className="absolute bottom-1.5 right-2.5 text-[10px] leading-tight text-white/70 pointer-events-none">{art.credit}</span>
+      )}
     </>
   );
 }
@@ -189,8 +256,10 @@ export default function InicioModule({
   const [storyOpen, setStoryOpen] = useState(false);
   const quizRef = useRef<HTMLDivElement | null>(null);
   const [quizDestaque, setQuizDestaque] = useState(false);
-  // Só monta (e baixa) o quiz quando o cartão se aproxima da tela.
+  // Monta (e baixa) o quiz em tempo ocioso após a abertura, ou antes
+  // se o cartão se aproximar da tela / pelo destino `quiz` / toque.
   const [quizPerto, setQuizPerto] = useState(false);
+  const [QuizBiblico, setQuizBiblico] = useState(criarQuizBiblico);
 
   const now = useMemo(() => new Date(), []);
   const daily = dailyWordFor(now);
@@ -243,6 +312,38 @@ export default function InicioModule({
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [simples]);
+
+  // Tempo ocioso: o quiz fica bem abaixo na inicial, então esperar a
+  // aproximação fazia o cartão parecer travado em "Carregando quiz…"
+  // sem nada baixando. Baixar no ocioso (com teto de espera) deixa o
+  // quiz pronto quando a pessoa rolar até ele, sem pesar a abertura.
+  // Com economia de dados ligada, não baixa sozinho: vale só a
+  // aproximação da tela ou o toque em "Carregar o quiz".
+  useEffect(() => {
+    if (quizPerto) return;
+    const conexao = (navigator as Navigator & {
+      connection?: { saveData?: boolean };
+    }).connection;
+    if (conexao?.saveData) return;
+    // Nem todo navegador tem requestIdleCallback (Safari antigo):
+    // tipado como opcional para o fallback abaixo valer de verdade.
+    const janela = window as Window & {
+      requestIdleCallback?: (
+        callback: () => void,
+        opcoes?: { timeout: number },
+      ) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (janela.requestIdleCallback) {
+      const id = janela.requestIdleCallback(
+        () => setQuizPerto(true),
+        { timeout: 3000 },
+      );
+      return () => janela.cancelIdleCallback?.(id);
+    }
+    const id = window.setTimeout(() => setQuizPerto(true), 1500);
+    return () => window.clearTimeout(id);
+  }, [quizPerto]);
 
   // Aproximação do cartão do quiz: começa a baixar antes de ele
   // entrar na tela, sem pagar o pedaço na abertura da home.
@@ -437,12 +538,16 @@ export default function InicioModule({
             }).map((item) => {
               const Icon = item.icon;
               return (
-                <button key={item.label} type="button" onClick={() => onNavigateModule(item.moduleId)} className="relative overflow-hidden rounded-3xl p-4 sm:p-5 pb-7 text-left cursor-pointer shadow-sm min-h-[132px] flex flex-col justify-between gap-3" style={{ backgroundColor: item.bg, color: item.ink }}>
-                  <CardArt art={item.art} sizes="(max-width: 639px) 50vw, 25vw" opacity={0.42} veil="linear-gradient(160deg,rgba(0,0,0,0.42),rgba(0,0,0,0.62))" />
+                <button key={item.label} type="button" onClick={() => onNavigateModule(item.moduleId)} className="relative overflow-hidden rounded-3xl p-4 sm:p-5 text-left cursor-pointer shadow-sm min-h-[132px] flex flex-col justify-between gap-3" style={{ backgroundColor: item.bg, color: item.ink }}>
+                  <CardArt art={item.art} sizes="(max-width: 639px) 50vw, 25vw" opacity={0.42} veil="linear-gradient(160deg,rgba(0,0,0,0.42),rgba(0,0,0,0.62))" creditoNoFluxo />
                   <Icon className="relative w-7 h-7" />
                   <span className="relative">
                     <span className="block text-[17px] font-semibold leading-snug">{item.label}</span>
                     <span className="block text-[13px] opacity-90">{item.subtitle}</span>
+                    {/* Crédito no fluxo, abaixo do subtítulo: visível e
+                        sem sobrepor em nenhuma largura (o cartão cresce
+                        quando o crédito quebra de linha). */}
+                    <span className="mt-1.5 block text-right text-[11px] leading-tight text-white/80 break-words">{item.art.credit}</span>
                   </span>
                 </button>
               );
@@ -500,11 +605,15 @@ export default function InicioModule({
             }
           >
             {quizPerto ? (
-              <Suspense fallback={<QuizCarregando />}>
-                <QuizBiblico onOpenVerse={openVerse} />
-              </Suspense>
+              <QuizErroLimite
+                onTentarDeNovo={() => setQuizBiblico(() => criarQuizBiblico())}
+              >
+                <Suspense fallback={<QuizCarregando />}>
+                  <QuizBiblico onOpenVerse={openVerse} />
+                </Suspense>
+              </QuizErroLimite>
             ) : (
-              <QuizCarregando />
+              <QuizCarregando aguardando onCarregar={() => setQuizPerto(true)} />
             )}
           </div>
 
