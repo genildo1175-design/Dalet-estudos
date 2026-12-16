@@ -928,3 +928,38 @@ Leitor, aba "Sentidos" com "coração", cartão levando às ocorrências
 do código e à ficha, referência da amostra caindo no versículo.
 `package-lock.json` fora; piloto da Biblioteca intocado; `ci.yml`
 local desatualizado não tocado; sem SQL nem chaves.
+
+## Sistema semântico isolado — camada 2 palavras ligadas (15 dez 2026 — publicação aprovada)
+
+Aprovada por Genildo às 23:31 -03 para preparar localmente e às
+23:34 -03 para publicar. Na aba "Sentidos", seção "Palavras ligadas": família da
+raiz dos sentidos (`root_code` de `strong_entries`) — a raiz, outras
+palavras da mesma raiz e derivadas — cada uma com motivo rotulado
+("raiz de H3824 · Verbo", "mesma raiz de H3824 · mesma categoria
+(Substantivo)", "derivada de G2588"), contagem da base, definição
+curta em português e toque abrindo os sentidos dela na mesma folha
+(pelo código, com voltar). Consultas pelo dono do Strong
+(`fetchRows`), módulo semântico continua dono único e preguiçoso;
+falha só nas ligadas sinaliza na tela e mantém os sentidos.
+
+**Limite honesto medido ao vivo (leitura pública, 15 dez 2026):** a
+categoria da base é gramatical (`pos_category`) e mesma categoria
+sozinha não liga (milhares de substantivos); campo semântico
+(coração × espírito × alma × mente) a base não sustenta por raiz
+nem categoria e não foi inventado. Exemplos reais: coração liga
+H3823 lâbab (raiz de H3824), H3825, H3834, H3826 libbâh e G2589
+kardiognṓstēs "conhecedor de corações" (derivada de G2588);
+espírito liga H7306/G4154 (raiz, soprar) e G4152 pneumatikós;
+palavra liga H1696 dâbar "falar"/G3004 légō "dizer" (raiz), H4057
+midbâr e derivadas de G3056. Resposta de "coração" na prova
+controlada: 2.779 B (sentidos + ligadas).
+**Validação local:** `npm run check` verde inteiro (cerca baseline
+78/1, servidor, portal, Strong, referências, destinos, semântica
+**18 verificações**, tipos 0 erros, build OK, 5 músicas e worker do
+MapLibre no `dist`). Pacote inicial **inalterado em 354.194 B**;
+painel Sentidos em chunk preguiçoso de 12.429 B (era 7.379 B), só
+baixa ao abrir a aba. Sem prova visual/celular — teste após
+publicar: lupa do Leitor, aba "Sentidos" com "coração", tocar numa
+palavra ligada e voltar, motivo e contagem conferindo.
+`package-lock.json` fora; piloto da Biblioteca intocado; `ci.yml`
+local desatualizado não tocado; sem SQL nem chaves.
