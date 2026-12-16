@@ -7,15 +7,16 @@
  * "Notes on the Book of Genesis", primeira edição americana
  * (Filadélfia, 1863), texto via Project Gutenberg nº 37915.
  * Decisão de Genildo (15 dez 2026): texto COMPLETO, lote a lote,
- * substituindo os resumos. Gênesis 1–11 já são o texto integral
+ * substituindo os resumos. Gênesis 1–15 já são o texto integral
  * traduzido por IA, não revisado (textoCompleto: true em todas
  * as leituras atuais). Nenhuma tradução portuguesa moderna
  * consultada. Plano: completar Gênesis 12–50 e depois o
  * restante do Pentateuco, lote a lote.
  *
- * Cobertura atual: Gênesis 1–11, nas divisões do próprio
- * Mackintosh (capítulos 4–5 e 6–9 agrupados por ele). O restante
- * do livro (Gênesis 12–50) fica para lotes seguintes — nada aqui
+ * Cobertura atual: Gênesis 1–15, nas divisões do próprio
+ * Mackintosh (capítulos 4–5 e 6–9 agrupados por ele; XII–XV
+ * um capítulo por leitura, lote de 16 dez 2026). O restante
+ * do livro (Gênesis 16–50) fica para lotes seguintes — nada aqui
  * finge o livro inteiro.
  *
  * Perspectiva: Mackintosh escreve a partir da leitura dos Irmãos
@@ -145,6 +146,58 @@ export const NOTAS_MACKINTOSH: NotaMackintoshMeta[] = [
     supportRefs: ['Gênesis 11:4', 'Gênesis 11:9', 'Gênesis 11:31', 'Atos 7:2'],
     fonteUrl: FONTE_URL,
   },
+  {
+    id: 'mackintosh-genesis-12',
+    tituloPt: 'Gênesis 12 — O chamado de Abraão',
+    divisaoOriginal: 'Chapter XII',
+    referencia: 'Gênesis 12',
+    tema: 'Vocação celestial, altar e tenda',
+    resumoPt:
+      'Texto completo do capítulo 12 (retomando o restante de Gênesis 11). Os sete homens de Gênesis, o chamado em Ur e a demora em Harã, a vocação celestial, o altar e a tenda na terra do cananeu — e a fome que leva Abraão ao Egito.',
+    palavras: 5039,
+    textoCompleto: true,
+    supportRefs: ['Gênesis 12:1', 'Gênesis 12:7', 'Hebreus 11:8', 'Atos 7:2'],
+    fonteUrl: FONTE_URL,
+  },
+  {
+    id: 'mackintosh-genesis-13',
+    tituloPt: 'Gênesis 13 — Abraão e Ló se separam',
+    divisaoOriginal: 'Chapter XIII',
+    referencia: 'Gênesis 13',
+    tema: 'Restauração, fé que deixa Deus escolher',
+    resumoPt:
+      'Texto completo do capítulo 13. A restauração de Abraão ao altar, a contenda dos pastores, Ló escolhendo Sodoma pela vista e Abraão deixando Deus escolher — e a promessa renovada depois da separação.',
+    palavras: 3552,
+    textoCompleto: true,
+    supportRefs: ['Gênesis 13:4', 'Gênesis 13:10', 'Gênesis 13:14', 'Salmos 106:15'],
+    fonteUrl: FONTE_URL,
+  },
+  {
+    id: 'mackintosh-genesis-14',
+    tituloPt: 'Gênesis 14 — Melquisedeque',
+    divisaoOriginal: 'Chapter XIV',
+    referencia: 'Gênesis 14',
+    tema: 'Separação que resgata, o rei-sacerdote',
+    resumoPt:
+      'Texto completo do capítulo 14. A guerra dos reis, Abraão resgatando Ló sem se misturar com o mundo, Melquisedeque abençoando antes da oferta do rei de Sodoma, e a recusa do fio e da correia do calçado.',
+    palavras: 1955,
+    textoCompleto: true,
+    supportRefs: ['Gênesis 14:18', 'Gênesis 14:20', 'Gênesis 14:23', 'Hebreus 7:1'],
+    fonteUrl: FONTE_URL,
+  },
+  {
+    id: 'mackintosh-genesis-15',
+    tituloPt: 'Gênesis 15 — Escudo e galardão',
+    divisaoOriginal: 'Chapter XV',
+    referencia: 'Gênesis 15',
+    tema: 'Fé imputada por justiça, a aliança',
+    resumoPt:
+      'Texto completo do capítulo 15. “Não temas, Abrão: eu sou o teu escudo, e o teu grandíssimo galardão”; a fé contada por justiça, filiação e herança, o sofrimento dos herdeiros e a fornalha fumegante com a lâmpada acesa.',
+    palavras: 3909,
+    textoCompleto: true,
+    supportRefs: ['Gênesis 15:1', 'Gênesis 15:6', 'Gênesis 15:17', 'Romanos 4:3'],
+    fonteUrl: FONTE_URL,
+  },
 ];
 
 const CARREGADORES: Record<
@@ -158,6 +211,10 @@ const CARREGADORES: Record<
   'mackintosh-genesis-6-9': () => import('./mackintosh/mackintosh-genesis-6-9'),
   'mackintosh-genesis-10': () => import('./mackintosh/mackintosh-genesis-10'),
   'mackintosh-genesis-11': () => import('./mackintosh/mackintosh-genesis-11'),
+  'mackintosh-genesis-12': () => import('./mackintosh/mackintosh-genesis-12'),
+  'mackintosh-genesis-13': () => import('./mackintosh/mackintosh-genesis-13'),
+  'mackintosh-genesis-14': () => import('./mackintosh/mackintosh-genesis-14'),
+  'mackintosh-genesis-15': () => import('./mackintosh/mackintosh-genesis-15'),
 };
 
 export async function carregarTextoMackintosh(

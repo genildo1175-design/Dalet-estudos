@@ -11,9 +11,10 @@
  * na prateleira (texto completo substituindo o resumo), a seção do
  * comentarista acompanha automaticamente, porque lê o mesmo arquivo.
  *
- * Cobertura honesta: só onde já há texto — Gênesis 1–11, todo
+ * Cobertura honesta: só onde já há texto — Gênesis 1–15, todo
  * ele o texto integral traduzido por IA, não revisado (fase 2 do
- * texto completo, 15 dez 2026, completou 4–11). Fora de Gênesis 1–11,
+ * texto completo, 15 dez 2026, completou 4–11; lote de 16 dez
+ * 2026 acrescentou XII–XV). Fora de Gênesis 1–15,
  * Mackintosh simplesmente não aparece no acordeão, como os outros
  * autores parciais. Original em domínio público: "Notes on the
  * Book of Genesis", primeira edição americana (Filadélfia, 1863),
@@ -47,6 +48,10 @@ import genesis45 from '../biblioteca/mackintosh/mackintosh-genesis-4-5.ts';
 import genesis69 from '../biblioteca/mackintosh/mackintosh-genesis-6-9.ts';
 import genesis10 from '../biblioteca/mackintosh/mackintosh-genesis-10.ts';
 import genesis11 from '../biblioteca/mackintosh/mackintosh-genesis-11.ts';
+import genesis12 from '../biblioteca/mackintosh/mackintosh-genesis-12.ts';
+import genesis13 from '../biblioteca/mackintosh/mackintosh-genesis-13.ts';
+import genesis14 from '../biblioteca/mackintosh/mackintosh-genesis-14.ts';
+import genesis15 from '../biblioteca/mackintosh/mackintosh-genesis-15.ts';
 
 /** Faixa editorial de uma parte: [capítulo, versículo inicial, versículo final]. */
 type Faixa = readonly [chapter: number, verseStart: number, verseEnd: number];
@@ -162,6 +167,44 @@ const LEITURAS: LeituraMapeada[] = [
       [11, 5, 9], // O fim da primeira associação — e Pentecostes
       [11, 7, 9], // Línguas em juízo, em graça e em glória
       [11, 8, 9], // Cristo vivo, não só ortodoxia correta
+    ],
+  },
+  {
+    // Gênesis 12 — texto completo (9 partes). Retoma o restante
+    // de Gênesis 11 (chamado) e cobre Gênesis 12.
+    texto: genesis12,
+    faixas: [
+      [12, 1, 1], // Sete homens
+      [12, 1, 5], // Chamado em Ur, demora em Harã
+      [12, 1, 3], // Vocação celestial
+      [12, 1, 3], // A cruz
+      [12, 4, 6], // Deus espera
+      [12, 7, 8], // Natureza nova e legalismo
+      [12, 7, 8], // Evangelho da glória
+      [12, 6, 9], // Altar e tenda
+      [12, 10, 20], // Fome e Egito
+    ],
+  },
+  {
+    texto: genesis13,
+    faixas: [
+      [13, 1, 4], [13, 5, 6], [13, 5, 7], [13, 7, 9],
+      [13, 10, 13], [13, 14, 17], [13, 18, 18],
+    ],
+  },
+  {
+    texto: genesis14,
+    faixas: [
+      [14, 1, 12], [14, 13, 16], [14, 13, 16],
+      [14, 17, 20], [14, 19, 20], [14, 21, 24],
+    ],
+  },
+  {
+    texto: genesis15,
+    faixas: [
+      [15, 1, 1], [15, 2, 5], [15, 6, 6], [15, 6, 7],
+      [15, 6, 7], [15, 8, 11], [15, 8, 11], [15, 12, 16],
+      [15, 12, 16], [15, 12, 16], [15, 17, 21], [15, 17, 21],
     ],
   },
 ];
