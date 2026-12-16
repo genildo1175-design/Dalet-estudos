@@ -1088,3 +1088,58 @@ mostra o convite e ativar cai na tela pedida; quem já usava abre
 no estudo como hoje. `package-lock.json` fora; piloto da
 Biblioteca intocado; `ci.yml` local desatualizado não tocado; sem
 SQL nem chaves.
+
+## Modo Simples — lote 3 Leitor simples (16 dez 2026 — publicação aprovada)
+
+Pedido de Genildo às 00:17 -03, desenho em
+`~/workspace/projects/dalet-modo-simples/DESENHO.md`. Publicação
+aprovada por Genildo às 00:22 -03. Contrato `recursosLeitorDoModo` no core
+(`core/modoApp.ts`): o Leitor é um só e quem decide o que aparece é
+o contrato. No simples fica o usuário comum — ler ARC/CVC, ouvir
+narração, música (botão no topo do celular no lugar da chave de
+boca), letra/Aa sem cor do original nem marcadores técnicos,
+favoritos, anotação (modo de anotações e painel simples de
+versículo/salvos/histórico, mesmo dado do Estudo), busca simples de
+referência/palavra pela lupa (busca universal; destinos por modo em
+detalhe no lote 4) e toque na palavra abrindo o significado simples
+(`SignificadoSimplesSheet` preguiçosa: original, pronúncia escrita,
+significados curtos com selo de origem, sem código Strong; sem
+ligação segura diz isso e convida à ficha completa no Estudo, que
+ativa o modo e abre a ficha). Referência dentro do significado é
+clicável com prévia e cai no versículo. Barrinha do versículo sem
+Estudo & Exegese; barra lateral web sem Estudos/Curso/ferramentas
+futuras (Biblioteca no lugar). Some no simples: interruptor Modo
+Estudo/Workspace (motor nunca monta, mesmo se a sessão tinha ligado
+no Estudo; trocar para o simples fecha ferramenta avançada aberta
+sem perder posição), botão א/α e faixa interlinear (nem busca os
+dados, mesmo com a preferência salva ligada), ficha completa,
+concordância completa/Sentidos, cartões técnicos do capítulo,
+chave de boca/fileira de ferramentas, painel de estudo e
+marcadores de conteúdo extra. No Estudo tudo como hoje, sem
+regressão nos comportamentos corrigidos: palavra abre ficha sem
+barrinha, fora da palavra/número só barrinha, interlinear pelo
+א/α, chave de boca no celular, Workspace na sessão.
+
+Velocidade: peças avançadas viraram preguiçosas e só montam no
+Estudo — cartões, fileira/chave de ferramentas, painel de estudo,
+estudo do versículo, ficha completa, faixa interlinear, menu de
+layouts do Workspace e os dados clássicos dos marcadores
+(comentários/esboços/piloto carregam sob demanda só no Estudo;
+marcadores aparecem quando chegam). Abrir o Leitor simples não
+baixa Workspace, comentários nem ferramentas. Chunk do Leitor
+302.097 B → 162.893 B; significado simples em chunk próprio de
+4.266 B, só ao tocar numa palavra; pacote inicial 362.143 B
+(+162 B sobre 361.981 B, contrato na casca).
+
+**Validação local:** `npm run check` verde inteiro (cerca baseline
+78/1 inalterada, servidor, portal 21, Strong 17, referências 28,
+destinos 32, semântica 23, **modo 38 verificações** com os recursos
+do Leitor nas duas caras, tipos 0 erros, build OK, 5 músicas e
+worker do MapLibre no `dist`). Sem prova visual/celular — teste
+após publicar: no simples, Leitor limpo sem א/α, chave de boca,
+cartões nem interruptor; ouvir, música, Aa, favorito e anotação
+iguais; tocar "princípio" em Gênesis 1:1 abre significado simples
+sem código e convite à ficha; lupa busca referência/palavra;
+voltar ao Estudo devolve tudo, interlinear e ficha como hoje.
+`package-lock.json` fora; piloto da Biblioteca intocado;
+`ci.yml` local desatualizado não tocado; sem SQL nem chaves.
