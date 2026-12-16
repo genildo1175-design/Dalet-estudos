@@ -1143,3 +1143,71 @@ sem código e convite à ficha; lupa busca referência/palavra;
 voltar ao Estudo devolve tudo, interlinear e ficha como hoje.
 `package-lock.json` fora; piloto da Biblioteca intocado;
 `ci.yml` local desatualizado não tocado; sem SQL nem chaves.
+
+## Modo Simples — lote 4 busca e destinos por modo (16 dez 2026 — publicação aprovada por Genildo)
+
+Pedido de Genildo às 00:32 -03 ("Próximo lote"), desenho em
+`~/workspace/projects/dalet-modo-simples/DESENHO.md`. Preparado
+localmente, sem publicar. Contrato de busca no core
+(`core/modoApp.ts`): `acessoDestinoBusca` classifica cada destino
+lendo a declaração `modos` do registro — nenhuma tela decide
+sozinha —, `separarResultadosBuscaDoModo` separa o que abre do
+que convida, `grupoBuscaVisivelNoModo`/`recursosBuscaDoModo`
+decidem chips e "ver todos" especializado e
+`abaDescobrirVisivelNoModo` decide as abas do Descobrir.
+Comentário clássico dentro do Leitor e verbete Strong são
+avançados mesmo morando em módulo simples; módulo fora do
+registro nunca abre no simples, vira convite.
+
+Busca universal (inicial via Descobrir, lupa do Leitor e
+Descobrir, a mesma tela): no Estudo completa como hoje; no
+simples só abre destino simples — versículo, leitura da
+Biblioteca (personagem/povo como leitura), nota do Caderno,
+quiz, estudo salvo do Assistente — e o resultado avançado
+aparece agrupado em "No Modo Estudo", com título, caminho,
+selo e "Ativar o Modo Estudo e abrir", que troca o modo (salvo
+no aparelho) e cai no destino exato. Antes do toque nenhum
+módulo avançado baixa nem monta. Enter abre o primeiro
+resultado simples e nunca ativa o Estudo sozinho. Chips
+simples sem Original, Lugares nem Comentários (os resultados
+deles seguem no "Tudo", no convite); "Filtrar na Pesquisa
+Avançada"/"Abrir no Dicionário Strong" só no Estudo; contagem
+honesta de quantos abrem agora e quantos ficam no Estudo.
+Código Strong no simples é convite ao Estudo, não significado
+simples: o desenho reserva código, ficha e Dicionário ao
+Estudo, e o significado simples mora no toque na palavra no
+Leitor (lote 3); a busca por palavra acha os versículos e
+mostra o verbete no convite, com a definição curta da base.
+Descobrir simples sem aba Original, sem vitrine do original
+(nem busca os dados) e só atalhos de módulo simples (Leitor e
+Caderno), com leitura clássica e anotações; trocar para o
+simples na aba Original volta para "Para você". Inicial e lupa
+do Leitor já apontavam para esta busca e herdam o
+comportamento; folha da lupa com subtítulo nas duas caras.
+
+Limite honesto: o índice estático do acervo continua único e
+baixa preguiçosamente na primeira busca também no simples —
+é ele que permite mostrar o resultado avançado específico no
+convite, sem esconder que existe; o que não baixa nem monta no
+simples é o módulo avançado em si, que só carrega ao ativar
+pelo convite. Dividir o índice por modo é otimização futura,
+se Genildo quiser.
+
+**Validação local:** `npm run check` verde inteiro (cerca
+baseline 78/1 inalterada, servidor, portal 21, Strong 17,
+referências 28, destinos 32, semântica 23, **modo 48
+verificações** com classificação de destinos, separação
+abrir × convite, chips, recursos e abas do Descobrir, tipos 0
+erros, build OK, 5 músicas e worker do MapLibre no `dist`).
+Pacote inicial **362.854 B** (+711 B sobre 362.143 B, contrato
+de busca na casca); pedaço da busca 42.345 B → 45.774 B
+(convite agrupado, só baixa ao buscar); Descobrir 25.801 B →
+26.264 B; Leitor 162.899 B. Sem prova visual/celular — teste
+após publicar: no simples, buscar "graça" abre versículos e
+leitura e agrupa Strong/Atlas/comentários no convite, ativar
+cai no destino exato e fica salvo; buscar H7225 mostra o
+convite, não significado simples; Descobrir simples sem aba
+Original nem vitrine; voltar ao Estudo devolve busca completa
+com chips e "ver todos" especializado. `package-lock.json`
+fora; piloto da Biblioteca intocado; `ci.yml` local
+desatualizado não tocado; sem GitHub/deploy/SQL.
