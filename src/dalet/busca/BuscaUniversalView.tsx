@@ -6,10 +6,25 @@
  *
  * Separação honesta: "Nas bases do Dalet" é fato com caminho; a IA
  * só entra pelo botão explícito e mora no Assistente, com selo.
+ *
+ * Busca por modo (lote 4 do Modo Simples): no Estudo, completa
+ * como sempre; no simples só abre destino simples e o resultado
+ * avançado aparece agrupado em "No Modo Estudo", como convite
+ * honesto — ativar pelo convite abre o destino exato, sem baixar
+ * nem montar o módulo avançado antes disso. Quem classifica cada
+ * destino é o contrato do core (core/modoApp.ts), lendo a
+ * declaração `modos` do registro; esta tela não decide sozinha.
  */
 
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { ArrowRight, Clock, Search, Sparkles, X } from 'lucide-react';
+import { ArrowRight, Clock, Compass, Search, Sparkles, X } from 'lucide-react';
+import {
+  grupoBuscaVisivelNoModo,
+  recursosBuscaDoModo,
+  separarResultadosBuscaDoModo,
+  useModoApp,
+} from '../core/modoApp';
+import { DALET_MODULES } from '../core/modulesRegistry';
 import {
   buscarUniversal,
   carregarRecentes,
@@ -65,7 +80,14 @@ export function BuscaUniversalView({
   const [buscando, setBuscando] = useState(false);
   const [recentes, setRecentes] = useState<string[]>(() => carregarRecentes());
   const [expandidos, setExpandidos] = useState<Set<string>>(new Set());
+  const [conviteExpandido, setConviteExpandido] = useState(false);
   const [versiculosExtras, setVersiculosExtras] = useState<BuscaResultado[]>([]);
+  const { modo, setModo } = useModoApp();
+  const simples = modo === 'simples';
+  const recursosBusca = recursosBuscaDoModo(modo);
+  const chipsDoModo = CHIPS.filter(
+    (item) => item.id === 'tudo' || grupoBuscaVisivelNoModo(item.id, modo),
+  );
   const [carregandoMais, setCarregandoMais] = useState(false);
   const [semMaisVersiculos, setSemMaisVersiculos] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -75,6 +97,15 @@ export function BuscaUniversalView({
   useEffect(() => {
     onConsultaChange?.(consulta);
   }, [consulta, onConsultaChange]);
+
+  // Trocar para o simples com um chip só-estudo ativo (Original,
+  // Lugares, Comentários) volta para "Tudo": o resultado avançado
+  // continua visível, agrupado no convite, sem chip técnico.
+  useEffect(() => {
+    if (chip !== 'tudo' && !grupoBuscaVisivelNoModo(chip, modo)) {
+      setChip('tudo');
+    }
+  }, [chip, modo]);
 
   useEffect(() => {
     if (autoFocus) {
@@ -87,6 +118,7 @@ export function BuscaUniversalView({
     const limpa = consulta.trim();
     abortRef.current?.abort();
     setExpandidos(new Set());
+    setConviteExpandido(false);
     setVersiculosExtras([]);
     setSemMaisVersiculos(false);
     if (limpa.length < 2) {
@@ -131,10 +163,33 @@ export function BuscaUniversalView({
     onAbrirDestino(resultado.destino, resultado);
   };
 
+  // Convite ao Estudo: ativar pelo resultado avançado troca o modo
+  // (salvo no aparelho) e abre o destino exato que a busca achou.
+  // Antes do toque, nenhum módulo avançado baixa nem monta.
+  const abrirPeloConvite = (resultado: BuscaResultado) => {
+    setRecentes(registrarRecente(consulta));
+    setModo('estudo');
+    onAbrirDestino(resultado.destino, resultado);
+  };
+
+  // Separação por modo de todos os resultados já chegados,
+  // incluindo os versículos extras paginados (destino simples).
+  const separados = useMemo(() => {
+    const todos = (resposta?.grupos ?? []).flatMap((grupo) =>
+      grupo.grupo.id === 'biblia'
+        ? [...grupo.resultados, ...versiculosExtras]
+        : grupo.resultados,
+    );
+    return separarResultadosBuscaDoModo(todos, DALET_MODULES, modo);
+  }, [resposta, versiculosExtras, modo]);
+
   const enviar = (event: FormEvent) => {
     event.preventDefault();
-    const primeiro = resposta?.grupos[0]?.resultados[0];
+    // Enter abre o primeiro resultado que abre neste modo; nunca
+    // ativa o Estudo sozinho — isso é toque explícito no convite.
+    const primeiro = separados.abrem[0];
     if (primeiro) abrir(primeiro);
+    else if (separados.conviteEstudo.length > 0) setConviteExpandido(true);
   };
 
   const carregarMaisVersiculos = async () => {
@@ -165,7 +220,10 @@ export function BuscaUniversalView({
 
   const buscandoTexto = consulta.trim().length >= 2;
   const total = resposta?.totalResultados ?? 0;
-  const poucosResultados = buscandoTexto && !buscando && total <= 3;
+  const poucosResultados =
+    buscandoTexto &&
+    !buscando &&
+    (simples ? separados.abrem.length <= 3 : total <= 3);
 
   return (
     <div className="min-w-0 space-y-4">
@@ -180,7 +238,11 @@ export function BuscaUniversalView({
             type="search"
             value={consulta}
             onChange={(event) => setConsulta(event.target.value)}
-            placeholder="Palavra, assunto, pessoa, lugar, Jo 3:16, H7225…"
+            placeholder={
+              simples
+                ? 'Palavra, passagem, pessoa, leitura… Ex.: graça · Romanos 8:1'
+                : 'Palavra, assunto, pessoa, lugar, Jo 3:16, H7225…'
+            }
             aria-label="Buscar em todo o Dalet Estudos"
             autoComplete="off"
             enterKeyHint="search"
@@ -204,7 +266,7 @@ export function BuscaUniversalView({
         role="tablist"
         aria-label="Áreas da busca"
       >
-        {CHIPS.map((item) => {
+        {chipsDoModo.map((item) => {
           const ativo = chip === item.id;
           return (
             <button
@@ -261,10 +323,9 @@ export function BuscaUniversalView({
 
       {!buscandoTexto && (
         <p className="text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
-          Busca em tudo que já existe no Dalet: Bíblia ARC e CVC, original
-          hebraico e grego, personagens, povos, lugares do Atlas, Biblioteca,
-          comentários clássicos, cronologia, festas, símbolos e suas notas.
-          Cada resultado mostra o caminho de onde mora.
+          {simples
+            ? 'Busque uma palavra, uma passagem como Romanos 8:1, uma pessoa ou uma leitura da Biblioteca. O que fica no Modo Estudo aparece agrupado no fim dos resultados, sem esconder que existe.'
+            : 'Busca em tudo que já existe no Dalet: Bíblia ARC e CVC, original hebraico e grego, personagens, povos, lugares do Atlas, Biblioteca, comentários clássicos, cronologia, festas, símbolos e suas notas. Cada resultado mostra o caminho de onde mora.'}
         </p>
       )}
 
@@ -289,7 +350,9 @@ export function BuscaUniversalView({
             {buscando
               ? 'Buscando nas bases do Dalet…'
               : total > 0
-                ? `${total} ${total === 1 ? 'resultado' : 'resultados'} nas bases do Dalet para “${consulta.trim()}”`
+                ? simples && separados.conviteEstudo.length > 0
+                  ? `${separados.abrem.length} ${separados.abrem.length === 1 ? 'resultado para abrir agora' : 'resultados para abrir agora'} e ${separados.conviteEstudo.length} no Modo Estudo para “${consulta.trim()}”`
+                  : `${total} ${total === 1 ? 'resultado' : 'resultados'} nas bases do Dalet para “${consulta.trim()}”`
                 : `Nada nas bases do Dalet para “${consulta.trim()}”`}
           </p>
 
@@ -310,12 +373,20 @@ export function BuscaUniversalView({
               </p>
             )}
 
-          {resposta?.grupos.map(({ grupo, resultados, total: totalGrupo, temMais }) => {
+          {resposta?.grupos.map(({ grupo, resultados, temMais }) => {
             const expandido = expandidos.has(grupo.id);
-            const todos =
+            const doGrupo =
               grupo.id === 'biblia'
                 ? [...resultados, ...versiculosExtras]
                 : resultados;
+            // No simples, o grupo mostra só o que abre agora; o
+            // avançado do grupo vai para o convite agrupado abaixo.
+            const todos = separarResultadosBuscaDoModo(
+              doGrupo,
+              DALET_MODULES,
+              modo,
+            ).abrem;
+            if (todos.length === 0) return null;
             const visiveis = expandido
               ? todos
               : todos.slice(0, MOSTRAR_POR_GRUPO);
@@ -326,9 +397,9 @@ export function BuscaUniversalView({
                     {grupo.rotulo}
                   </h3>
                   <span className="text-xs text-[var(--dalet-ink-subtle)]">
-                    {totalGrupo + (grupo.id === 'biblia' ? versiculosExtras.length : 0)}
+                    {todos.length}
                     {temMais && grupo.id === 'biblia' && !semMaisVersiculos ? '+' : ''}{' '}
-                    {totalGrupo === 1 ? 'resultado' : 'resultados'}
+                    {todos.length === 1 ? 'resultado' : 'resultados'}
                   </span>
                 </div>
                 <ul className="divide-y divide-[var(--dalet-border)] rounded-3xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)]">
@@ -383,7 +454,8 @@ export function BuscaUniversalView({
                       {carregandoMais ? 'Carregando…' : 'Carregar mais versículos'}
                     </button>
                   )}
-                  {onVerTodosEspecializado &&
+                  {recursosBusca.verTodosEspecializado &&
+                    onVerTodosEspecializado &&
                     (grupo.id === 'biblia' || grupo.id === 'original') && (
                       <button
                         type="button"
@@ -402,6 +474,78 @@ export function BuscaUniversalView({
               </section>
             );
           })}
+
+          {recursosBusca.conviteEstudo &&
+            separados.conviteEstudo.length > 0 && (
+              <section aria-label="No Modo Estudo" className="space-y-2">
+                <div className="flex flex-wrap items-end justify-between gap-2">
+                  <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">
+                    No Modo Estudo
+                  </h3>
+                  <span className="text-xs text-[var(--dalet-ink-subtle)]">
+                    {separados.conviteEstudo.length}{' '}
+                    {separados.conviteEstudo.length === 1
+                      ? 'resultado avançado'
+                      : 'resultados avançados'}
+                  </span>
+                </div>
+                <p className="text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
+                  Isto também existe no Dalet e fica nas ferramentas de
+                  estudo — original e Strong, Atlas, comentários,
+                  cronologia e outras. Ativar o Modo Estudo abre o
+                  resultado exato e fica salvo neste aparelho; você pode
+                  voltar ao simples quando quiser.
+                </p>
+                <ul className="divide-y divide-[var(--dalet-border)] rounded-3xl border border-dashed border-[var(--dalet-gold-600)] bg-[var(--dalet-surface)]">
+                  {(conviteExpandido
+                    ? separados.conviteEstudo
+                    : separados.conviteEstudo.slice(0, MOSTRAR_POR_GRUPO)
+                  ).map((resultado) => (
+                    <li key={resultado.id}>
+                      <button
+                        type="button"
+                        onClick={() => abrirPeloConvite(resultado)}
+                        aria-label={`Ativar o Modo Estudo e abrir ${resultado.titulo}`}
+                        className="flex min-h-[56px] w-full min-w-0 items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-black/[0.03] active:bg-black/[0.05]"
+                      >
+                        <Compass
+                          className="mt-1 h-4 w-4 shrink-0 text-[var(--dalet-gold-700)]"
+                          aria-hidden
+                        />
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-base font-semibold text-[var(--dalet-ink)]">
+                            {resultado.titulo}
+                          </span>
+                          {resultado.subtitulo && (
+                            <span className="mt-0.5 line-clamp-2 block text-sm leading-snug text-[var(--dalet-ink-muted)]">
+                              {resultado.subtitulo}
+                            </span>
+                          )}
+                          <span className="mt-1 block truncate text-xs font-medium text-[var(--dalet-gold-700)]">
+                            {resultado.caminho.join(' › ')}
+                            {resultado.selo ? ` · ${resultado.selo}` : ''}
+                          </span>
+                          <span className="mt-1 block text-xs font-semibold text-[var(--dalet-olive-900)]">
+                            Ativar o Modo Estudo e abrir →
+                          </span>
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                {!conviteExpandido &&
+                  separados.conviteEstudo.length > MOSTRAR_POR_GRUPO && (
+                    <button
+                      type="button"
+                      onClick={() => setConviteExpandido(true)}
+                      className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 text-sm font-semibold text-[var(--dalet-olive-950)]"
+                    >
+                      Ver todos os {separados.conviteEstudo.length} do Modo
+                      Estudo
+                    </button>
+                  )}
+              </section>
+            )}
 
           {!buscando && (
             <div className="rounded-3xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5">

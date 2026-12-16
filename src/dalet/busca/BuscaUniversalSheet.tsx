@@ -7,6 +7,7 @@
 
 import { abrirBusca } from '../core/destinos';
 import type { DaletDestino } from '../core/destinos';
+import { useModoApp } from '../core/modoApp';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { ASSISTANT_PREFILL_KEY } from '../assistant/contracts';
 import type { DaletModuleId } from '../types/navigation';
@@ -33,6 +34,7 @@ export function BuscaUniversalSheet({
   onNavigateModule,
   onDestinoLocal,
 }: BuscaUniversalSheetProps) {
+  const { modo } = useModoApp();
   const abrirDestino = (destino: BuscaDestino) => {
     onClose();
     if (onDestinoLocal?.(destino)) return;
@@ -63,7 +65,11 @@ export function BuscaUniversalSheet({
       isOpen={isOpen}
       onClose={onClose}
       title="Buscar no Dalet"
-      subtitle="Bíblia, original, pessoas, lugares, Biblioteca, comentários e suas notas"
+      subtitle={
+        modo === 'simples'
+          ? 'Bíblia, pessoas, Biblioteca e suas notas — o avançado aparece como convite ao Modo Estudo'
+          : 'Bíblia, original, pessoas, lugares, Biblioteca, comentários e suas notas'
+      }
       size="lg"
       defaultExpanded
       ariaLabel="Busca universal do Dalet Estudos"

@@ -1,4 +1,10 @@
 import { abrirBusca, abrirLeitura } from '../core/destinos';
+import {
+  abaDescobrirVisivelNoModo,
+  moduloVisivelNoModo,
+  useModoApp,
+} from '../core/modoApp';
+import { DALET_MODULES } from '../core/modulesRegistry';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
@@ -62,7 +68,7 @@ const MODULE_SHORTCUTS: ModuleShortcut[] = [
     moduleId: 'leitura-biblica',
     kicker: 'BÍBLIA',
     title: 'Leitor Bíblico',
-    description: 'Leia ARC e CVC e toque numa palavra para estudar o original.',
+    description: 'Leia e escute ARC e CVC, toque numa palavra e guarde anotações.',
     icon: BookOpen,
     className: 'bg-[#2C3B24] text-[#F5F5F0]',
   },
@@ -388,6 +394,19 @@ export default function BuscaDescobrirModule({
   onSelectTool,
   onNavigateModule,
 }: DaletModuleProps) {
+  // Descobrir nas duas caras (lote 4 do Modo Simples): no simples
+  // sem aba Original, sem vitrine do original (nem busca os dados)
+  // e só atalhos de módulo simples; a busca acima separa destino
+  // simples de convite ao Estudo pelo contrato do core.
+  const { modo } = useModoApp();
+  const simples = modo === 'simples';
+  const tabsDoModo = TABS.filter((tab) =>
+    abaDescobrirVisivelNoModo(tab.id, modo),
+  );
+  const shortcutsDoModo = MODULE_SHORTCUTS.filter((shortcut) => {
+    const definicao = DALET_MODULES.find((m) => m.id === shortcut.moduleId);
+    return definicao ? moduloVisivelNoModo(definicao, modo) : false;
+  });
   const initialQuery =
     selectedTool?.targetModuleId === 'descobrir' ? selectedTool.code : '';
   const [activeTab, setActiveTab] = useState<DiscoverTab>('para-voce');
@@ -420,6 +439,12 @@ export default function BuscaDescobrirModule({
   }`;
 
   const loadFeatured = useCallback(async () => {
+    // Vitrine do original é do Estudo: no simples nem busca os dados.
+    if (simples) {
+      setWordsLoading(false);
+      setWordsError(null);
+      return;
+    }
     setWordsLoading(true);
     setWordsError(null);
     try {
@@ -437,11 +462,19 @@ export default function BuscaDescobrirModule({
     } finally {
       setWordsLoading(false);
     }
-  }, []);
+  }, [simples]);
 
   useEffect(() => {
     void loadFeatured();
   }, [loadFeatured]);
+
+  // Trocar para o simples estando na aba Original volta para
+  // "Para você": a aba some e a tela não fica vazia.
+  useEffect(() => {
+    if (!abaDescobrirVisivelNoModo(activeTab, modo)) {
+      setActiveTab('para-voce');
+    }
+  }, [activeTab, modo]);
 
   useEffect(() => {
     if (
@@ -571,9 +604,9 @@ export default function BuscaDescobrirModule({
           <div
             role="tablist"
             aria-label="Áreas do Descobrir"
-            className="grid grid-cols-4 gap-1.5"
+            className={`grid gap-1.5 ${simples ? 'grid-cols-3' : 'grid-cols-4'}`}
           >
-            {TABS.map((tab) => {
+            {tabsDoModo.map((tab) => {
               const active = activeTab === tab.id;
               return (
                 <button
@@ -620,7 +653,7 @@ export default function BuscaDescobrirModule({
               </span>
             </button>
 
-            {featuredWords.slice(0, 6).map((word, index) => (
+            {!simples && featuredWords.slice(0, 6).map((word, index) => (
               <OriginalWordCard
                 key={word.code}
                 word={word}
@@ -649,12 +682,12 @@ export default function BuscaDescobrirModule({
             </div>
           </div>
 
-          {wordsLoading && (
+          {!simples && wordsLoading && (
             <p className="text-sm text-[var(--dalet-ink-muted)]" role="status">
               Carregando palavras do original…
             </p>
           )}
-          {wordsError && (
+          {!simples && wordsError && (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--dalet-gold-300)] bg-[var(--dalet-gold-100)] p-4 text-sm text-[var(--dalet-ink-muted)]">
               <span>{wordsError}</span>
               <button
@@ -670,14 +703,16 @@ export default function BuscaDescobrirModule({
           <div className="space-y-3">
             <div>
               <h2 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">
-                Ferramentas do Dalet
+                {simples ? 'Para ler e anotar' : 'Ferramentas do Dalet'}
               </h2>
               <p className="text-sm text-[var(--dalet-ink-muted)]">
-                Só módulos que já funcionam com as bases atuais.
+                {simples
+                  ? 'O essencial para o dia a dia. As ferramentas de estudo ficam no Modo Estudo.'
+                  : 'Só módulos que já funcionam com as bases atuais.'}
               </p>
             </div>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {MODULE_SHORTCUTS.map((shortcut) => (
+              {shortcutsDoModo.map((shortcut) => (
                 <ModuleShortcutCard
                   key={shortcut.moduleId}
                   shortcut={shortcut}
@@ -840,7 +875,9 @@ export default function BuscaDescobrirModule({
               Estudos bíblicos clássicos de autores em domínio público —
               Torrey, Andrew Murray, Spurgeon, Moody, Finney, Wesley, Nave
               e Easton — resumidos/traduzidos do original, com crédito.
-              Abaixo também ficam suas anotações e as ferramentas do Dalet.
+              {simples
+                ? ' Abaixo também ficam suas anotações.'
+                : ' Abaixo também ficam suas anotações e as ferramentas do Dalet.'}
             </p>
           </div>
 
@@ -883,10 +920,10 @@ export default function BuscaDescobrirModule({
 
           <div className="space-y-3">
             <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">
-              Ferramentas de estudo disponíveis
+              {simples ? 'Para ler e anotar' : 'Ferramentas de estudo disponíveis'}
             </h3>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {MODULE_SHORTCUTS.filter((shortcut) =>
+              {shortcutsDoModo.filter((shortcut) =>
                 [
                   'biblia-interlinear',
                   'dicionario-strong',
