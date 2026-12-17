@@ -68,6 +68,20 @@ export const CADERNO_TIPO_LABELS: Record<CadernoTipo, string> = {
   quadro: 'Quadro / mapa mental',
 };
 
+/** Rótulo visível do modelo (a chave interna não tem acento). */
+export const CADERNO_MODELO_LABELS: Record<string, string> = {
+  devocional: 'devocional',
+  esboco: 'esboço exegético',
+  sermao: 'sermão',
+  aula: 'aula',
+  celula: 'célula',
+  artigo: 'artigo',
+};
+
+export function rotuloModelo(nome: string): string {
+  return CADERNO_MODELO_LABELS[nome] ?? nome;
+}
+
 /** Tipos do essencial (Modo Simples); o Estudo abre todos. */
 export const CADERNO_TIPOS_SIMPLES: readonly CadernoTipo[] = [
   'anotacao', 'destaque', 'favorito', 'devocional', 'oracao', 'culto',

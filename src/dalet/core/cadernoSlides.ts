@@ -10,7 +10,7 @@
  * Sem tema, animação nem transição — quem quiser enfeitar abre o
  * arquivo no programa de slides e arruma lá.
  */
-import type { CadernoEntrada } from './cadernoBase';
+import { rotuloModelo, type CadernoEntrada } from './cadernoBase';
 
 export interface SlideCaderno {
   titulo: string;
@@ -31,7 +31,7 @@ export function slidesDaEntrada(
     titulo: entrada.titulo,
     linhas: [
       entrada.referencia,
-      entrada.extra.modelo ? `Modelo: ${entrada.extra.modelo}` : '',
+      entrada.extra.modelo ? `Modelo: ${rotuloModelo(entrada.extra.modelo)}` : '',
       'Dalet Estudos',
     ].filter(Boolean),
   }];
