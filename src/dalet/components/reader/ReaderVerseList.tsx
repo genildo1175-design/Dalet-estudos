@@ -35,6 +35,8 @@ import {
   readerHeadingFontSizePx,
   type ReaderDisplayPrefs,
   type ReaderFontFamily,
+  type ReaderHeadingFontFamily,
+  type ReaderTextAlignment,
 } from '../../services/readerDisplayPrefs';
 import type { InterlinearWordToken } from '../../data/interlinearData';
 import type { ReaderInterlinearStatus } from '../../services/readerInterlinearService';
@@ -97,10 +99,16 @@ interface ReaderVerseRowProps {
   fontSizePx: number;
   fontFamily: ReaderFontFamily;
   /** Fonte dos subtítulos de seção, escolha separada no menu Aa. */
-  headingFontFamily: ReaderFontFamily;
+  headingFontFamily: ReaderHeadingFontFamily;
   /** Tamanho do subtítulo, % da letra do texto (menu Aa). */
   headingFontSizePercent: number;
   rowClass: string;
+  /** Alinhamento do texto (menu Aa); centralizado alarga a coluna. */
+  textAlignment: ReaderTextAlignment;
+  /** Respiro acima deste versículo, já escalado pelo menu Aa. */
+  verseGapPx: number;
+  /** Espaço do subtítulo, % do de hoje (menu Aa). */
+  headingSpacingPercent: number;
   cleanReading: boolean;
   lineHeight: number;
   studyMode: boolean;
@@ -161,9 +169,15 @@ export interface ReaderVerseListProps {
   extraContentVerses: Set<number>;
   fontFamily: ReaderFontFamily;
   /** Fonte dos subtítulos de seção (menu Aa), separada da do texto. */
-  headingFontFamily: ReaderFontFamily;
+  headingFontFamily: ReaderHeadingFontFamily;
   /** Tamanho do subtítulo (menu Aa), % da letra do texto. */
   headingFontSizePercent: number;
+  /** Alinhamento do texto bíblico (menu Aa). */
+  textAlignment: ReaderTextAlignment;
+  /** Espaço entre versículos já escalado, em px (menu Aa). */
+  verseGapPx: number;
+  /** Espaço antes/depois do subtítulo, % do de hoje (menu Aa). */
+  headingSpacingPercent: number;
   /** Leitura limpa: texto, subtítulo e número numa cor só. */
   cleanReading: boolean;
   /** Altura da linha escolhida no menu Aa (1,4–2,2). */
@@ -226,6 +240,9 @@ export function ReaderVerseList({
   fontFamily,
   headingFontFamily,
   headingFontSizePercent,
+  textAlignment,
+  verseGapPx,
+  headingSpacingPercent,
   cleanReading,
   lineHeight,
   interlinearEnabled,
@@ -552,6 +569,9 @@ export function ReaderVerseList({
                     fontFamily={fontFamily}
                     headingFontFamily={headingFontFamily}
                     headingFontSizePercent={headingFontSizePercent}
+                    textAlignment={textAlignment}
+                    verseGapPx={verseGapPx}
+                    headingSpacingPercent={headingSpacingPercent}
                     rowClass={verseDensityClasses.row}
                     cleanReading={cleanReading}
                     lineHeight={lineHeight}
@@ -650,6 +670,9 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
   fontFamily,
   headingFontFamily,
   headingFontSizePercent,
+  textAlignment,
+  verseGapPx,
+  headingSpacingPercent,
   rowClass,
   cleanReading,
   lineHeight,
@@ -672,22 +695,33 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
   );
   const hasVerseMarker =
     isFavorite || hasNote || highlightTone !== 'none' || hasExtraContent;
+  const textAlign =
+    textAlignment === 'centralizado'
+      ? 'center'
+      : textAlignment === 'direita'
+        ? 'right'
+        : 'left';
   return (
-      <div>
+      <div style={{ marginTop: isFirstVerse ? 0 : verseGapPx }}>
         {sectionHeading && (
           <h3
             title="Subtítulo de seção: Almeida 1911 (domínio público), ortografia atualizada. Não faz parte do texto bíblico."
             className={`font-serif font-semibold ${
               cleanReading
                 ? 'text-[var(--dalet-reader-text)]'
-                : 'text-[var(--dalet-wine)]'
+                : 'text-[var(--dalet-reader-heading)]'
             } ${
-              isFirstVerse
-                ? 'mt-1 mb-2'
-                : 'mt-5 mb-2'
-            } pl-[46px] sm:pl-[54px] pr-1 leading-snug`}
+              textAlignment === 'centralizado'
+                ? 'px-[46px] sm:px-[54px]'
+                : textAlignment === 'direita'
+                  ? 'pl-1 pr-2 sm:pr-3'
+                  : 'pl-[46px] sm:pl-[54px] pr-1'
+            } leading-snug`}
             style={{
               fontSize: `${readerHeadingFontSizePx(fontSizePx, headingFontSizePercent)}px`,
+              textAlign,
+              marginTop: `${((isFirstVerse ? 4 : 20) * headingSpacingPercent) / 100}px`,
+              marginBottom: `${(8 * headingSpacingPercent) / 100}px`,
               scrollMarginTop:
                 'calc(var(--dalet-reader-sticky-height, 0px) + 16px)',
               ...readerFontFamilyStyle(headingFontFamily),
@@ -787,6 +821,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
               style={{
                 fontSize: `${fontSizePx}px`,
                 lineHeight,
+                textAlign,
                 ...readerFontFamilyStyle(fontFamily),
               }}
             >
