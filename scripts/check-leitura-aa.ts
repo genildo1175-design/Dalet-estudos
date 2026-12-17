@@ -1,0 +1,233 @@
+/**
+ * Prova do popup Aa "Leitura" corrigido (16 dez 2026, LOCAL).
+ * Roda com `npx tsx scripts/check-leitura-aa.ts`, sem rede.
+ *
+ * Garante o pedido de Genildo a partir do print:
+ * - 10 modelos de fonte com nome em português e prévia, sem baixar
+ *   fonte nova (sistema + Cormorant/Lora/Plus Jakarta/JetBrains já
+ *   carregadas), mantendo os ids antigos Clássica/Moderna/Confortável;
+ * - espaço entre linhas com −/+ em passos de 0,1 de 1,4 a 2,2,
+ *   migrando Normal→1,8 e Amplo→2,0 sem salto estranho;
+ * - cor da fonte de verdade para todo o texto bíblico, com contraste
+ *   calculado nos fundos Claro/Linho/Escuro/Preto, e leitura limpa
+ *   numa cor só (texto, subtítulo e número), sem apagar destaques;
+ * - escolhas salvas só no aparelho e popup compacto em grade, com
+ *   teto de altura e rolagem interna só se indispensável.
+ */
+import { readFileSync } from 'node:fs';
+
+// Armazenamento falso do aparelho, antes de importar o módulo.
+const store = new Map<string, string>();
+(globalThis as Record<string, unknown>).window = {
+  localStorage: {
+    getItem: (key: string) => store.get(key) ?? null,
+    setItem: (key: string, value: string) => void store.set(key, value),
+  },
+};
+
+const {
+  DEFAULT_READER_DISPLAY_PREFS,
+  READER_DISPLAY_PREFS_KEY,
+  READER_FONT_FAMILIES,
+  READER_LINE_SPACING_MAX,
+  READER_LINE_SPACING_MIN,
+  READER_LINE_SPACING_STEP,
+  READER_TEXT_COLORS,
+  loadReaderDisplayPrefs,
+  normalizeReaderLineSpacing,
+  persistReaderDisplayPrefs,
+  readerFontFamilyStyle,
+  sanitizeReaderDisplayPrefs,
+  stepReaderLineSpacing,
+} = await import('../src/dalet/services/readerDisplayPrefs');
+
+let passed = 0;
+function check(name: string, condition: boolean) {
+  if (!condition) throw new Error(`FALHOU: ${name}`);
+  passed += 1;
+  console.log(`ok - ${name}`);
+}
+
+/* Dez fontes, nomes únicos, ids antigos preservados, sem rede nova. */
+check('10 modelos de fonte', READER_FONT_FAMILIES.length === 10);
+check(
+  'nomes em português sem repetir e pilhas distintas',
+  new Set(READER_FONT_FAMILIES.map((font) => font.label)).size === 10 &&
+    new Set(READER_FONT_FAMILIES.map((font) => font.fontFamily)).size === 10,
+);
+check(
+  'escolhas antigas continuam existindo com o mesmo id',
+  ['classica', 'moderna', 'confortavel'].every((id) =>
+    READER_FONT_FAMILIES.some((font) => font.id === id),
+  ) &&
+    sanitizeReaderDisplayPrefs({ fontFamily: 'confortavel' }).fontFamily ===
+      'confortavel',
+);
+const indexHtml = readFileSync('index.html', 'utf8');
+const loadedFamilies = ['Cormorant Garamond', 'JetBrains Mono', 'Lora', 'Plus Jakarta Sans'];
+check(
+  'nenhuma fonte nova para baixar: só sistema e as já carregadas',
+  loadedFamilies.every((family) => indexHtml.includes(family.replaceAll(' ', '+'))) &&
+    READER_FONT_FAMILIES.every(
+      (font) =>
+        !/https?:|url\(/.test(font.fontFamily) &&
+        font.fontFamily.includes('Noto Sans Hebrew'),
+    ) &&
+    readerFontFamilyStyle('elegante').fontFamily.includes('Cormorant Garamond') &&
+    readerFontFamilyStyle('monoespacada').fontFamily.includes('JetBrains Mono'),
+);
+
+/* Espaçamento em passos, faixa e migração. */
+check(
+  'faixa 1,4 a 2,2 em passos de 0,1 (9 valores)',
+  READER_LINE_SPACING_MIN === 1.4 &&
+    READER_LINE_SPACING_MAX === 2.2 &&
+    READER_LINE_SPACING_STEP === 0.1 &&
+    normalizeReaderLineSpacing(1.84) === 1.8 &&
+    normalizeReaderLineSpacing(99) === 2.2 &&
+    normalizeReaderLineSpacing(0) === 1.4 &&
+    normalizeReaderLineSpacing('x') ===
+      DEFAULT_READER_DISPLAY_PREFS.lineSpacingValue,
+);
+check(
+  'mais e menos andam um passo e param nas pontas',
+  stepReaderLineSpacing(1.8, 1) === 1.9 &&
+    stepReaderLineSpacing(1.8, -1) === 1.7 &&
+    stepReaderLineSpacing(2.2, 1) === 2.2 &&
+    stepReaderLineSpacing(1.4, -1) === 1.4,
+);
+check(
+  'migração Normal→1,8 e Amplo→2,0, sem salto estranho',
+  sanitizeReaderDisplayPrefs({ lineSpacing: 'normal' }).lineSpacingValue ===
+    1.8 &&
+    sanitizeReaderDisplayPrefs({ lineSpacing: 'amplo' }).lineSpacingValue ===
+      2 &&
+    sanitizeReaderDisplayPrefs({ lineSpacingValue: 2.13 })
+      .lineSpacingValue === 2.1,
+);
+
+/* Contraste WCAG da cor da fonte nos quatro fundos. */
+function luminance(hex: string): number {
+  const channels = [1, 3, 5].map((index) => {
+    const value = parseInt(hex.slice(index, index + 2), 16) / 255;
+    return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+}
+function contrast(a: string, b: string): number {
+  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (light + 0.05) / (dark + 0.05);
+}
+const lightBackgrounds = ['#F5F5F0', '#FAF3E3']; // Claro e Linho
+const darkBackgrounds = ['#141816', '#000000']; // Escuro e Preto
+for (const color of READER_TEXT_COLORS) {
+  const worst = Math.min(
+    ...lightBackgrounds.map((bg) => contrast(color.swatch, bg)),
+    ...darkBackgrounds.map((bg) => contrast(color.swatchDark, bg)),
+  );
+  check(
+    `cor da fonte ${color.label}: contraste ≥ 4,5 nos 4 fundos (pior ${worst.toFixed(2)})`,
+    worst >= 4.5,
+  );
+}
+const theme = readFileSync('src/styles/dalet-theme.css', 'utf8');
+check(
+  'token da cor da fonte com variante clara no Escuro/Preto',
+  theme.includes('--dalet-reader-text: var(--dalet-ink)') &&
+    READER_TEXT_COLORS.filter((color) => color.id !== 'padrao').every(
+      (color) =>
+        theme.includes(`data-dalet-reader-text-color='${color.id}'`) &&
+        theme.includes(
+          `html[data-dalet-theme='dark'][data-dalet-reader-text-color='${color.id}']`,
+        ),
+    ),
+);
+
+/* Persistência no aparelho, com as escolhas novas. */
+const chosen = {
+  ...DEFAULT_READER_DISPLAY_PREFS,
+  cleanReading: true,
+  fontFamily: 'livro' as const,
+  lineSpacingValue: 2.1,
+  textColor: 'vinho' as const,
+  linkedColor: 'azul' as const,
+};
+persistReaderDisplayPrefs(chosen);
+const loaded = loadReaderDisplayPrefs();
+check(
+  'fonte, cor, espaçamento e leitura limpa salvos no aparelho',
+  store.has(READER_DISPLAY_PREFS_KEY) &&
+    loaded.cleanReading &&
+    loaded.fontFamily === 'livro' &&
+    loaded.lineSpacingValue === 2.1 &&
+    loaded.textColor === 'vinho' &&
+    loaded.linkedColor === 'azul',
+);
+check(
+  'valores desconhecidos voltam ao padrão sem quebrar',
+  sanitizeReaderDisplayPrefs({
+    fontFamily: 'inexistente',
+    textColor: 'inexistente',
+    lineSpacingValue: Number.NaN,
+  }).fontFamily === 'classica',
+);
+
+/* Ligação real no Leitor: cor, leitura limpa e altura da linha. */
+const verseList = readFileSync(
+  'src/dalet/components/reader/ReaderVerseList.tsx',
+  'utf8',
+);
+check(
+  'texto bíblico usa a cor da fonte e a altura escolhida',
+  verseList.includes('text-[var(--dalet-reader-text)]') &&
+    verseList.includes('lineHeight,') &&
+    !verseList.includes('lineClass'),
+);
+check(
+  'leitura limpa: subtítulo e número na mesma cor, palavra ligada sem pintura',
+  verseList.includes("cleanReading\n                ? 'text-[var(--dalet-reader-text)]'") &&
+    verseList.includes('!cleanReading &&') &&
+    verseList.includes('handlers.openWordStudy('),
+);
+check(
+  'destaques do usuário não são apagados pela cor/leitura limpa',
+  verseList.includes('highlightOption?.surfaceClass') &&
+    verseList.includes('WORD_HIGHLIGHT_CLASS[wordTone]'),
+);
+const moduleSource = readFileSync(
+  'src/dalet/modules/LeituraBiblicaModule.tsx',
+  'utf8',
+);
+check(
+  'módulo aplica cor da fonte, leitura limpa e espaçamento ao texto',
+  moduleSource.includes('applyReaderTextColor(displayPrefs.textColor)') &&
+    moduleSource.includes('cleanReading={displayPrefs.cleanReading}') &&
+    moduleSource.includes('lineHeight={displayPrefs.lineSpacingValue}'),
+);
+
+/* Popup compacto: grade, sem Normal/Amplo, teto com rolagem interna. */
+const settings = readFileSync(
+  'src/dalet/components/reader/ReaderReadingSettings.tsx',
+  'utf8',
+);
+check(
+  'popup em grade com 10 fontes, cor da fonte e −/+ do espaçamento',
+  settings.includes('min-[560px]:grid-cols-5') &&
+    settings.includes('READER_FONT_FAMILIES.map') &&
+    settings.includes('label="Cor da fonte"') &&
+    settings.includes('stepReaderLineSpacing') &&
+    !settings.includes("label: 'Normal'") &&
+    !settings.includes("label: 'Amplo'"),
+);
+const header = readFileSync(
+  'src/dalet/components/reader/ReaderChapterHeader.tsx',
+  'utf8',
+);
+check(
+  'cartão web mais largo, com teto de altura e rolagem interna só se precisar',
+  header.includes('w-[38rem]') &&
+    header.includes('max-h-[calc(100dvh-7rem)]') &&
+    header.includes('overflow-y-auto'),
+);
+
+console.log(`\n${passed} verificações do popup de leitura passaram.`);
