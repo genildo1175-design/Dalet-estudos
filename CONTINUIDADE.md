@@ -2177,3 +2177,123 @@ estado honesto e o Texto completo traz introdução + 6 seções
 "ainda não há texto completo…", sem erro. Por fim, com a aba
 Texto completo aberta em Gênesis 1, trocar para Gênesis 2 pelo
 Leitor e conferir que nenhuma seção de Gênesis 1 fica na tela.
+
+### Henry completo — lote 0003: Gênesis 3 (LOCAL, aguardando aprovação para rodar)
+
+Pedido de Genildo em 16 dez 2026 às 22:56 -03: preparar o próximo
+lote sem publicar. Nada publicado, nenhum SQL rodado na base dele,
+nenhum código do aplicativo tocado.
+
+- **Medição:** Gênesis 3 tem 16.009 palavras no original (medido no
+  plano), acima do ritmo de 6–15 mil: lote próprio, só Gênesis 3
+  inteiro, em **4 partes de SQL** de 21–31 KB para colar no celular.
+- **Divisões do autor:** introdução + v. 1–5 (A Sutileza do
+  Tentador; a Importunidade do Tentador), v. 6–13 (A Queda do
+  Homem), v. 14–15 (Sentença sobre a Serpente; Indicação do
+  Messias), v. 16 (Sentença sobre Eva), v. 17–21 (Sentença sobre
+  Adão; Consequências da Queda) e v. 22–24 (Adão e Eva Expulsos do
+  Éden), todos com a data do autor (a.C. 4004) em formato único.
+  As divisões v. 6–13 e v. 17–21 foram subdivididas na base pelos
+  blocos de citação do próprio autor (6–8/9–10/11–13 e
+  17–19/20/21), sob o mesmo título: **11 linhas** no total
+  (introdução + 10 seções).
+- **Contagens por script:** parágrafos de corpo por linha
+  1, 13, 8, 3, 3, 6, 4, 10, 1, 1, 7 = **57**, idênticos ao
+  original seção a seção; palavras (citação + exposição)
+  263, 2.979, 2.999, 488, 971, 2.179, 780, 2.239, 329, 525,
+  1.331 = **15.083**. Por parte: parte 1 (introdução + v. 1–5)
+  2 linhas/14 parágrafos/3.242 palavras; parte 2 (v. 6–13)
+  acumulado 5/28/7.700; parte 3 (v. 14–16) acumulado
+  7/38/10.659; parte 4 (v. 17–24 + registro do lote) fecha
+  11/57/15.083. **Acumulado da obra após rodar:** Gênesis 1–3,
+  29 linhas (26 seções + 3 introduções), 142 parágrafos,
+  34.671 palavras, 3 lotes.
+- **Fonte e selo:** obra em domínio público, fonte canônica CCEL
+  mhc1; nesta preparação o texto inglês foi conferido na
+  transcrição da mesma obra no Wikisource (o arquivo .txt da CCEL
+  não respondeu na tentativa). Tradução integral por IA não
+  revisada, autoria `henry`, versículos citados vertidos por nós,
+  referências convertidas, polêmicas datadas e teologia do autor
+  mantidas sem suavizar (inclusive a linguagem sobre a mulher).
+  CPAD não copiada nem consultada.
+- **Arquivos:** `supabase/data/henry-completo/lote-0003-genesis-3-parte-01.sql`
+  a `parte-04.sql` (23.351 / 30.398 / 21.333 / 30.673 bytes);
+  tradução legível em `henry-piloto/genesis-3-completo.md` (fora do
+  repositório), partes brutas em `henry-piloto/partes-lote-0003/`.
+- **Provas:** Postgres real descartável (PGlite) com migration 010
+  + lotes 0001 + 0002 + 0003: conferências parciais e final exatas
+  (2/14/3.242; 5/28/7.700; 7/38/10.659; 11/57/15.083), lote 0003
+  rodado 2x sem duplicar, RPCs `counts` (3 capítulos, 26 seções,
+  3 introduções, 142 parágrafos, 34.671 palavras, 3 lotes),
+  `chapter` de Gênesis 3 e `search` sem acento ("maldicao" acha a
+  seção 14–15) respondendo; anon lê e é barrado ao inserir.
+- **Dúvidas registradas** em `translation_notes` e nas notas da
+  tradução legível, sem correção silenciosa: "to cut forbidden
+  fruit" literal; gralha "a a firm belief"; arcaísmos "specious",
+  "gay fine colours", "nice", "sui juris", "allays"; hebraísmo
+  "dying die"; "Shame seized them unseen" e "a based" como
+  possíveis erros de transcrição; "bruise" × "breaking of his
+  head"; "bone of our bone" singular; ponto espúrio em
+  "In sorrow (v. 17). and..."; parêntese ausente em
+  "He sent him forth v. 23)"; grafias Ishah/Evah; números de
+  página soltos da edição omitidos.
+- **Limites:** tradução por IA não revisada; conferência contra a
+  transcrição Wikisource, não contra o .txt da CCEL nesta passada;
+  nada aparece na tela até Genildo rodar as 4 partes (o painel já
+  lê a base e mostrará Gênesis 3 sozinho depois).
+
+### Correção do painel do Henry: tela limpa e popup de referência (publicação aprovada em 16 dez 2026 às 23:13 -03)
+
+Genildo apontou no print (Gênesis 1, Comentários, Henry, Texto
+completo, computador): informações desnecessárias na tela e popup
+de prévia das referências só abrindo em tela cheia. Correção
+preparada localmente e publicação aprovada por ele em 16 dez 2026
+às 23:13 -03; o lote 0003 acima segue intacto e separado,
+aguardando a aprovação dele para rodar, sem entrar nesta
+publicação.
+
+- **Saiu da tela:** o subtítulo "Resumo e texto completo, lote a
+  lote" do cartão (ficam só os anos; os outros autores mantêm
+  anos + obra); o nome do autor repetido e a contagem de palavras
+  no cabeçalho de cada seção (a autoria só aparece quando difere:
+  continuadores, em Romanos–Apocalipse); o rótulo "Introdução do
+  capítulo" duplicado com o título vindo da base (o título fica; o
+  rótulo só volta se a base não trouxer título); a frase de
+  contagem "Texto completo do capítulo… introdução e N seções, na
+  ordem do original"; e o selo/crédito acima do estado sem
+  tradução, que ficou curto ("Ainda não há texto completo do
+  Henry traduzido para Gênesis 3."). O crédito encurtou para uma
+  linha: selo "Tradução por IA · não revisada" + obra, tradução
+  integral em andamento capítulo a capítulo, continuadores em
+  Romanos–Apocalipse, fonte CCEL e domínio público — uma vez só.
+  Conteúdo traduzido e base intocados.
+- **Popup de referência, causa na raiz:** o popup de
+  `TextoComReferencias` é `fixed` com coordenadas da janela, mas
+  as animações de entrada da casca (`dalet-window-drawer`,
+  `dalet-window-popup`, `dalet-bottom-sheet-panel`) retinham
+  `transform` identidade para sempre (fill `both`, mais
+  `will-change` de transform na folha do celular). Ancestral com
+  transform vira o bloco de referência de descendente `fixed`:
+  o popup nascia deslocado pela posição do painel e cortado pelo
+  `overflow-hidden` dele — em tela cheia funcionava porque lá a
+  animação é só de opacidade. Correção em `dalet-theme.css`: fill
+  `backwards` nas três animações e fora o `will-change`
+  permanente; a entrada animada não muda, eventos de
+  hover/foco/toque intocados. Alcance: corrige de uma vez todo
+  uso do componente dentro da casca em tamanho normal — painel do
+  Leitor inteiro (Henry, resumo dos outros autores e demais
+  ferramentas), Descobrir, significado simples, sentidos e a
+  folha do celular (prévia de toque nascia empurrada e cortada).
+  Biblioteca e Workspace não sofriam desta causa.
+- **Fora do escopo, registrados:** cartão do Henry recolhendo ao
+  trocar de capítulo (Mackintosh abre, reabrir volta ao Resumo) e
+  formato de data mudando nos títulos de Gênesis 1 — o selo no
+  estado vazio entrou por ser do mesmo ponto da limpeza.
+- **Arquivos:** `HenryCompletoPanel.tsx`, `ReaderStudyPanel.tsx`,
+  `src/styles/dalet-theme.css`, `scripts/check-henry-completo.ts`
+  (26 verificações: textos removidos, estado vazio sem selo e
+  animações sem fill retido) e esta seção. Nenhum SQL do lote
+  0003 tocado.
+- **Limite:** sem prova visual nem no celular; hover na gaveta,
+  janela flutuante e prévia de toque na folha são conferência do
+  olho de Genildo depois de publicar.
