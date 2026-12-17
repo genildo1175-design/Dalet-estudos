@@ -20,6 +20,11 @@ import {
   Search,
   SlidersHorizontal,
 } from 'lucide-react';
+import {
+  booleanValue,
+  oneOf,
+  usePersistedState,
+} from '../core/usePersistedState';
 import type {
   ComparatorBookOption,
   ComparatorViewMode,
@@ -206,16 +211,33 @@ export function TranslationComparatorView({
   const [selectedBookId, setSelectedBookId] = useState(initialBookId);
   const [chapterInput, setChapterInput] = useState(initialChapter);
   const [verseInput, setVerseInput] = useState(initialVerse);
-  const [selectedTranslationIds, setSelectedTranslationIds] = useState<string[]>([
+  // Vista, destaque e tradução base lembrados neste aparelho.
+  const [viewMode, setViewMode] = usePersistedState<ComparatorViewMode>(
+    'dalet-comparador-vista-v1',
+    'lado_a_lado',
+    oneOf(VIEW_MODES.map((item) => item.id)),
+  );
+  const [highlightDiffs, setHighlightDiffs] = usePersistedState(
+    'dalet-comparador-destacar-diferencas-v1',
+    true,
+    booleanValue,
+  );
+  const [baseTranslationId, setBaseTranslationId] = usePersistedState(
+    'dalet-comparador-traducao-base-v1',
     'almeida-dp',
-    'literal-orig',
-    'equivalencia-demo',
-  ]);
+    oneOf(editions.map((item) => item.id)),
+  );
+  // A base lembrada precisa estar entre as traduções da tela ao
+  // reabrir, senão o seletor de base ficaria sem a opção escolhida.
+  const [initialTranslationIds] = useState<string[]>(() => {
+    const padrao = ['almeida-dp', 'literal-orig', 'equivalencia-demo'];
+    return padrao.includes(baseTranslationId)
+      ? padrao
+      : [...padrao, baseTranslationId];
+  });
+  const [selectedTranslationIds, setSelectedTranslationIds] =
+    useState<string[]>(initialTranslationIds);
   const [includeContext, setIncludeContext] = useState(false);
-
-  const [viewMode, setViewMode] = useState<ComparatorViewMode>('lado_a_lado');
-  const [highlightDiffs, setHighlightDiffs] = useState(true);
-  const [baseTranslationId, setBaseTranslationId] = useState('almeida-dp');
   const [focusTerm, setFocusTerm] = useState('');
 
   const [isLoading, setIsLoading] = useState(false);
@@ -267,10 +289,16 @@ export function TranslationComparatorView({
       initialBookId,
       initialChapter,
       initialVerse,
-      ['almeida-dp', 'literal-orig', 'equivalencia-demo'],
+      initialTranslationIds,
       false,
     );
-  }, [initialBookId, initialChapter, initialVerse, loadSlice]);
+  }, [
+    initialBookId,
+    initialChapter,
+    initialVerse,
+    initialTranslationIds,
+    loadSlice,
+  ]);
 
   const handlePassageSubmit = (event: FormEvent) => {
     event.preventDefault();

@@ -21,6 +21,11 @@ import {
   SlidersHorizontal,
   Trash2,
 } from 'lucide-react';
+import {
+  loadPersistedValue,
+  oneOf,
+  persistValue,
+} from '../core/usePersistedState';
 import type {
   ConcordanceBookOption,
   ConcordanceDataProvider,
@@ -160,8 +165,16 @@ export function ConcordanceView({
   initialVerse,
 }: ConcordanceViewProps) {
   const [term, setTerm] = useState(initialTerm ?? '');
-  const [matchMode, setMatchMode] = useState<ConcordanceMatchMode>(
-    initialTerm || initialStrongFilter ? 'exact_word' : 'reference',
+  // Casamento e ordenação lembrados; termo/código semeado por outra
+  // ferramenta e restauração de histórico não apagam a escolha.
+  const [matchMode, setMatchMode] = useState<ConcordanceMatchMode>(() =>
+    initialTerm || initialStrongFilter
+      ? 'exact_word'
+      : loadPersistedValue(
+          'dalet-concordancia-casamento-v1',
+          'reference',
+          oneOf(MATCH_MODES.map((item) => item.id)),
+        ),
   );
   const [testament, setTestament] = useState<ConcordanceTestamentFilter>('ALL');
   const [bookId, setBookId] = useState<string>(
@@ -185,7 +198,13 @@ export function ConcordanceView({
   const [strongFilter, setStrongFilter] = useState<string>(
     initialStrongFilter ?? '',
   );
-  const [sortBy, setSortBy] = useState<ConcordanceSortBy>('book_order');
+  const [sortBy, setSortBy] = useState<ConcordanceSortBy>(() =>
+    loadPersistedValue(
+      'dalet-concordancia-ordenacao-v1',
+      'book_order',
+      oneOf(['book_order', 'occurrence_frequency']),
+    ),
+  );
   const [page, setPage] = useState<number>(1);
 
   const [isLoading, setIsLoading] = useState(false);
@@ -332,6 +351,7 @@ export function ConcordanceView({
 
   const handleSortChange = (nextSort: ConcordanceSortBy) => {
     setSortBy(nextSort);
+    persistValue('dalet-concordancia-ordenacao-v1', nextSort);
     if (lastExecutedQuery) {
       const updated: ConcordanceQuery = {
         ...lastExecutedQuery,
@@ -367,6 +387,7 @@ export function ConcordanceView({
   const handleResetFilters = () => {
     setTerm('');
     setMatchMode('exact_word');
+    persistValue('dalet-concordancia-casamento-v1', 'exact_word');
     setTestament('ALL');
     setBookId('ALL');
     setChapterInput('');
@@ -374,6 +395,7 @@ export function ConcordanceView({
     setOriginalScript('ALL');
     setStrongFilter('');
     setSortBy('book_order');
+    persistValue('dalet-concordancia-ordenacao-v1', 'book_order');
     setPage(1);
     setResponse(null);
     setLastExecutedQuery(null);
@@ -422,7 +444,10 @@ export function ConcordanceView({
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setMatchMode(mode.id)}
+                onClick={() => {
+                  setMatchMode(mode.id);
+                  persistValue('dalet-concordancia-casamento-v1', mode.id);
+                }}
                 className={[
                   'rounded-md border px-3 py-1.5 text-xs font-medium transition-colors',
                   active
