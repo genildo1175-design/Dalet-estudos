@@ -24,7 +24,7 @@ import {
   type BibliotecaReferencia,
 } from '../biblioteca/bibliotecaTipos';
 import { LivrosBibliaView } from '../biblioteca/LivrosBibliaView';
-import { abrirVersiculo } from '../core/destinos';
+import { abrirPorId, abrirVersiculo } from '../core/destinos';
 import {
   loadReaderFavorites,
   loadReaderHistory,
@@ -233,7 +233,8 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
       if (item.colecaoId === 'personagens') {
         onNavigateModule('enciclopedia-personagens');
       } else if (item.colecaoId === 'povos') {
-        onNavigateModule('povos-civilizacoes');
+        // Abre a ficha exata do povo (destino povo:<id>), não só o módulo.
+        onNavigateModule('povos-civilizacoes', abrirPorId('povo', item.fonteId));
       } else if (item.colecaoId === 'livros') {
         setAba('livros');
         setRota({ tipo: 'vitrine' });
