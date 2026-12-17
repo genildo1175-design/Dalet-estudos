@@ -71,7 +71,7 @@ export function WorkspaceArea(props: WorkspaceAreaProps) {
       fallback={
         <p
           role="status"
-          className="fixed bottom-24 left-1/2 z-50 -translate-x-1/2 rounded-full bg-[var(--dalet-surface)] px-4 py-2 text-sm text-[var(--dalet-ink)] shadow-lg"
+          className="fixed bottom-24 left-1/2 z-50 max-w-[calc(100vw-16px)] -translate-x-1/2 rounded-full text-center bg-[var(--dalet-surface)] px-4 py-2 text-sm text-[var(--dalet-ink)] shadow-lg"
         >
           Carregando ambiente de estudo…
         </p>

@@ -9,7 +9,9 @@
  * nos modos independente e grupo; sincronizado navega pelo
  * principal). Sem borrão, fecha ao clicar fora, Esc ou escolher.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { useBalaoAncora } from '../ui/anchoredPopover';
 import { DaletIcon } from '../ui/DaletIcons';
 import {
   workspaceSyncColorHex,
@@ -47,7 +49,10 @@ export function WorkspaceSyncControl(props: WorkspaceSyncControlProps) {
   const [referenceError, setReferenceError] = useState(false);
   const [renaming, setRenaming] = useState(false);
   const [renameInput, setRenameInput] = useState('');
-  const rootRef = useRef<HTMLDivElement>(null);
+  // Menu em portal preso à tela (mesma causa do seletor de cor
+  // estourando no celular, 17 dez 2026).
+  const balao = useBalaoAncora(open);
+  const { contem } = balao;
   const currentGroup =
     sync.mode === 'grupo'
       ? (groups.find((group) => group.id === sync.groupId) ?? null)
@@ -56,7 +61,7 @@ export function WorkspaceSyncControl(props: WorkspaceSyncControlProps) {
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) {
+      if (!contem(event.target as Node)) {
         setOpen(false);
       }
     };
@@ -69,7 +74,7 @@ export function WorkspaceSyncControl(props: WorkspaceSyncControlProps) {
       document.removeEventListener('pointerdown', onPointerDown);
       document.removeEventListener('keydown', onKeyDown);
     };
-  }, [open]);
+  }, [open, contem]);
 
   const choose = (next: WorkspacePanelSync) => {
     props.onSetMode(next);
@@ -86,7 +91,7 @@ export function WorkspaceSyncControl(props: WorkspaceSyncControlProps) {
     'flex min-h-[40px] w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm text-[var(--dalet-ink)] hover:bg-[var(--dalet-surface-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] cursor-pointer';
 
   return (
-    <div ref={rootRef} className="relative shrink-0">
+    <div ref={balao.anchorRef} className="shrink-0">
       <button
         type="button"
         aria-haspopup="menu"
@@ -118,12 +123,15 @@ export function WorkspaceSyncControl(props: WorkspaceSyncControlProps) {
               : (currentGroup?.name ?? 'Grupo')}
         </span>
       </button>
-      {open && (
-        <div
-          role="menu"
-          aria-label={`Sincronização do painel ${props.slot + 1}`}
-          className="absolute right-0 top-full z-40 mt-1.5 max-h-[70vh] w-[270px] overflow-y-auto rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-2 shadow-xl"
-        >
+      {open &&
+        createPortal(
+          <div
+            ref={balao.popoverRef}
+            role="menu"
+            aria-label={`Sincronização do painel ${props.slot + 1}`}
+            style={balao.style}
+            className="z-[110] w-[270px] max-w-[calc(100vw-16px)] rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-2 shadow-xl"
+          >
           <p className="px-2.5 pb-1.5 pt-1 text-xs text-[var(--dalet-ink-muted)]">
             {stateLabel} · {props.referenceLabel}
           </p>
@@ -282,8 +290,9 @@ export function WorkspaceSyncControl(props: WorkspaceSyncControlProps) {
               )}
             </form>
           )}
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }

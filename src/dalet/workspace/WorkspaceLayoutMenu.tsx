@@ -17,6 +17,8 @@
  * só quando o Modo Estudo é ligado.
  */
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { useBalaoAncora } from '../ui/anchoredPopover';
 import { WORKSPACE_LAYOUT_MODELS } from './workspaceLayouts';
 import type {
   WorkspaceConfig,
@@ -70,7 +72,12 @@ export function WorkspaceLayoutMenu({
 }: WorkspaceLayoutMenuProps) {
   const [open, setOpen] = useState(false);
   const [ambientesOpen, setAmbientesOpen] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
+  // Balões em portal presos à tela (mesma causa do seletor de cor
+  // estourando no celular, 17 dez 2026).
+  const balao = useBalaoAncora(open, 8);
+  const balaoAmbientes = useBalaoAncora(open && ambientesOpen, 64);
+  const { contem } = balao;
+  const { contem: contemAmbientes } = balaoAmbientes;
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   const atual = WORKSPACE_LAYOUT_MODELS.flatMap((m) => m.variantes).find(
@@ -82,7 +89,7 @@ export function WorkspaceLayoutMenu({
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (event: PointerEvent) => {
-      if (!containerRef.current?.contains(event.target as Node)) {
+      if (!contem(event.target as Node) && !contemAmbientes(event.target as Node)) {
         setOpen(false);
       }
     };
@@ -98,10 +105,15 @@ export function WorkspaceLayoutMenu({
       document.removeEventListener('pointerdown', onPointerDown);
       document.removeEventListener('keydown', onKeyDown);
     };
-  }, [open ]);
+  }, [open, contem, contemAmbientes]);
 
   return (
-    <div ref={containerRef} className="relative">
+    <div
+      ref={(elemento) => {
+        balao.anchorRef.current = elemento;
+        balaoAmbientes.anchorRef.current = elemento;
+      }}
+    >
       <button
         ref={buttonRef}
         type="button"
@@ -119,17 +131,20 @@ export function WorkspaceLayoutMenu({
         {atual && <Miniatura celulas={atual.celulas} />}
       </button>
 
-      {open && (
-        // Barra horizontal compacta, no espírito da faixa anterior:
+      {open &&
+        createPortal(
+          // Barra horizontal compacta, no espírito da faixa anterior:
         // miniaturas em fileira + "Palavras ligadas" ao lado, sem
         // card vertical grande (print de Genildo, 15 dez 2026).
         // Ancorada à direita do ícone, cresce para a esquerda e não
         // invade a barra de ferramentas da direita.
-        <div
-          role="group"
-          aria-label="Ambiente de estudo — modelos de painéis e palavras ligadas"
-          className="absolute right-0 top-full z-50 mt-2 flex w-max max-w-[min(94vw,820px)] flex-wrap items-center justify-end gap-x-2 gap-y-1.5 rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-2 shadow-xl"
-        >
+          <div
+            ref={balao.popoverRef}
+            role="group"
+            aria-label="Ambiente de estudo — modelos de painéis e palavras ligadas"
+            style={balao.style}
+            className="z-[110] flex w-max max-w-[min(calc(100vw-16px),820px)] flex-wrap items-center justify-end gap-x-2 gap-y-1.5 rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-2 shadow-xl"
+          >
           <span className="hidden px-1 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--dalet-gold-700)] xl:block">
             Ambiente de estudo
           </span>
@@ -225,10 +240,17 @@ export function WorkspaceLayoutMenu({
               </span>
             </button>
           </span>
-        </div>
-      )}
-      {open && ambientesOpen && (
-        <div className="absolute right-0 top-full z-50 mt-16 max-h-[80vh] overflow-y-auto rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-3 shadow-xl">
+          </div>,
+          document.body,
+        )}
+      {open &&
+        ambientesOpen &&
+        createPortal(
+          <div
+            ref={balaoAmbientes.popoverRef}
+            style={balaoAmbientes.style}
+            className="z-[111] max-w-[calc(100vw-16px)] rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-3 shadow-xl"
+          >
           <Suspense
             fallback={
               <p role="status" className="text-sm text-[var(--dalet-ink-muted)]">
@@ -244,8 +266,9 @@ export function WorkspaceLayoutMenu({
               onClose={() => setAmbientesOpen(false)}
             />
           </Suspense>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }
