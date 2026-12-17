@@ -3133,3 +3133,60 @@ manuscritas, não mexidos.
   conferir depois de publicar (Egípcios nas
   duas abas e nos dois lugares, 61 min, selo e crédito uma
   vez só).
+
+## Povos lote 4 — Hititas em texto completo (17 dez 2026, publicação aprovada)
+
+Preparação aprovada por Genildo em 17 dez 2026 às 12:42 -03;
+**publicação aprovada por Genildo em 17 dez 2026 às
+12:51 -03**. Separado do
+lote 0003 do Henry (seção própria acima, LOCAL aguardando
+aprovação para rodar; os 4 SQL seguem não rastreados e
+intactos, conferidos por hash antes e depois), das capas, do
+filtro cortado, das fontes manuscritas, de Gregos e de
+Romanos, não mexidos.
+
+- **Fonte:** C. R. Conder (1848–1910), artigo "HITTITES",
+  *The International Standard Bible Encyclopaedia*, edição de
+  1915, vol. III (*Heresy—Naarah*), pp. 1395–1402, exemplar
+  impresso de 1915 no Internet Archive com as páginas lidas
+  (verbete e sumário na p. 1395, tabela de contemporâneos na
+  p. 1397, legenda na p. 1401, assinatura na p. 1402) e
+  colacionado com transcrições do mesmo texto; não é a
+  republicação de 1939 nem a edição revisada de 1979–1995.
+  Autor morto em 1910, antes de 1955. Tradução integral
+  nossa por IA, não revisada, com selo; crédito e aviso de
+  fonte antiga uma vez só. Artigo muito datado, anterior à
+  decifração plena do hitita: tese mongólica do autor,
+  cronologia longa e juízos de época mantidos sem suavizar e
+  declarados no crédito.
+- **Contagens por script:** original 6.418 palavras (6.222
+  dos blocos + tabela cronológica e legenda, omitidas nas
+  transcrições e transcritas do impresso) × tradução 6.372;
+  101 blocos dos dois lados (verbete e sumário de 34 linhas,
+  34 títulos, 32 parágrafos incluindo a tabela como linhas
+  na seção da cronologia e a remissão final, 1 legenda de
+  ilustração declarada nas fontes sem imagem, assinatura).
+  Texto do aplicativo 6.475 palavras, **Texto completo
+  36 min**. Gralhas das transcrições corrigidas pelo
+  impresso e o truncado "or to Gr;" mantido, registrados na
+  nota final de `~/workspace/povos-piloto/hititas-completo.md`,
+  fora do repositório.
+- **Tela:** entra pela estrutura do piloto, um arquivo de
+  texto, metadado e carregador preguiçoso; abas Resumo ×
+  Texto completo nos dois lugares, tempo do cabeçalho e do
+  cartão pelas palavras reais, cobertura calculada **8 de
+  15**, outros 7 em estado honesto.
+- **Arquivos:** `src/dalet/data/povos/hititas.ts` (novo,
+  chunk próprio fora do pacote inicial),
+  `src/dalet/data/povosTextoCompleto.ts` (metadado e
+  carregador), `src/dalet/components/PovoLeituraAbas.tsx`
+  (comentário de cobertura), `scripts/check-biblioteca.ts`
+  e esta seção.
+- **Provas:** `npm run check` inteiro verde; biblioteca com
+  364 verificações (cobertura 8 de 15, palavras e tempos de
+  Hititas, 7 sem texto em estado honesto). Chunk próprio de
+  Hititas com 40.962 bytes fora do pacote inicial
+  (367.131 bytes, igual ao anterior). Sem prova visual
+  nem no celular de Genildo: conferir depois de publicar
+  (Hititas nas duas abas e nos dois lugares,
+  36 min, selo e crédito uma vez só).
