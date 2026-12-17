@@ -32,7 +32,10 @@
  * Contagens por script: original 6407 palavras (com
  * verbete e sumário) × tradução 6217; 73 blocos no
  * original (verbete/sumário, 24 títulos, 48 parágrafos) e
- * 74 no aplicativo; texto do aplicativo 6285 palavras,
+ * 74 no aplicativo; texto do aplicativo 6270 palavras
+ * (6285 menos a ressalva da data de Allen repetida em
+ * Fontes, retirada em 17 dez 2026: ela fica uma vez só,
+ * no crédito),
  * 35 min.
  *
  * Chunk próprio: só baixa quando a aba "Texto completo"
@@ -214,7 +217,7 @@ const texto: PovoTextoCompleto = {
   ],
   "conclusao": "George H. Allen",
   "fontes": [
-    "Fonte do texto: exemplar impresso de 1915 do volume IV de The International Standard Bible Encyclopaedia (artigo “ROME”, pp. 2618–2623), digitalizado no Internet Archive e colacionado com transcrições do mesmo texto. Nenhuma legenda de ilustração neste artigo nas transcrições; nenhuma imagem aqui. A assinatura “George H. Allen” fecha o artigo. George Henry Allen (1876–1950): a data da morte consta só de catálogos, sem obituário localizado."
+    "Fonte do texto: exemplar impresso de 1915 do volume IV de The International Standard Bible Encyclopaedia (artigo “ROME”, pp. 2618–2623), digitalizado no Internet Archive e colacionado com transcrições do mesmo texto. Nenhuma legenda de ilustração neste artigo nas transcrições; nenhuma imagem aqui. A assinatura “George H. Allen” fecha o artigo."
   ]
 };
 
