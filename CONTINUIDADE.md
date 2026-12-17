@@ -3438,3 +3438,62 @@ manuscritas, não mexidos.
   Sem prova visual nem no celular de Genildo: conferir
   depois de publicar (Amonitas e Midianitas com o ano certo
   e a linha uma vez só, nos dois lugares).
+
+## Povos lote 8 — Gregos em texto completo, três artigos (17 dez 2026, publicação aprovada às 14:41 -03)
+
+Preparação aprovada por Genildo em 17 dez 2026 às 14:37 -03 e
+publicação aprovada por ele em 17 dez 2026 às 14:41 -03.
+Separado do lote 0003 do Henry (seção própria acima, LOCAL
+aguardando aprovação para rodar; os 4 SQL seguem não
+rastreados e intactos, conferidos por hash antes e depois),
+das capas, do selo TEXTO COMPLETO no Resumo e das fontes
+manuscritas, não mexidos.
+
+- **Fonte:** William Arthur Heidel (1868–1941), três artigos
+  em *The International Standard Bible Encyclopaedia*, edição
+  de 1915, vol. II, numa leitura só, na ordem: "GRECIANS;
+  GREEKS" (pp. 1294–1295), "GREECE; GRAECIA" (pp. 1295–1297)
+  e "HELLENISM; HELLENIST" (pp. 1371–1373), cada artigo com
+  título e páginas declarados na abertura, no título da parte
+  e no crédito, sem fundir nem resumir, e a assinatura do
+  autor fechando cada artigo. Exemplar impresso digitalizado
+  no Internet Archive colacionado com transcrições do mesmo
+  texto; conferência pelo OCR, sem leitura visual das
+  páginas. Títulos, fronteiras e as três assinaturas
+  confirmados no OCR; nenhuma legenda de ilustração nesses
+  artigos. Tradução integral nossa por IA, não revisada, com
+  selo; crédito e aviso de fonte antiga uma vez só;
+  `anoFonte` 1915 no metadado. Teses e juízos datados
+  mantidos sem suavizar.
+- **Contagens por script:** original 6.441 palavras
+  (Gregos 901, na estimativa de ~900; Grécia 2.374, acima da
+  estimativa de 1.900–2.200; Helenismo 3.166, acima da
+  estimativa de 2.100–2.500) × tradução 6.424 (876 + 2.433 +
+  3.115); 42 blocos no original (3 títulos de artigo, 13
+  títulos de seção, 23 parágrafos, 3 assinaturas) e, no
+  aplicativo, abertura editorial + 15 partes (artigo 1
+  inteiro, 7 seções do artigo 2, introdução e 6 seções do
+  artigo 3) com 26 parágrafos incluindo as assinaturas;
+  texto do aplicativo 6.502 palavras, **Texto completo
+  36 min**. Dúvidas registradas na nota final de
+  `~/workspace/povos-piloto/gregos-completo.md`, fora do
+  repositório (3 Macabeus 3:3,8; chuva de 13,2 polegadas;
+  remissão "GRÉCIA, RELIGIÃO DA"; grafia de Pegaseu).
+- **Tela:** entra pela estrutura do piloto, um arquivo de
+  texto por povo, metadado e carregador preguiçoso; abas
+  Resumo × Texto completo nos dois lugares, Resumo é a ficha
+  nossa intacta, tempo do cabeçalho e do cartão pelas
+  palavras reais, cobertura calculada **14 de 15**, Romanos
+  em estado honesto, sem selo, sem crédito e sem promessa.
+- **Arquivos:** `src/dalet/data/povos/gregos.ts` (novo, chunk
+  próprio fora do pacote inicial),
+  `src/dalet/data/povosTextoCompleto.ts` (metadado com
+  `anoFonte` 1915 e carregador),
+  `src/dalet/components/PovoLeituraAbas.tsx` (comentário de
+  cobertura), `scripts/check-biblioteca.ts` e esta seção.
+- **Provas:** `npm run check` inteiro verde; biblioteca com
+  403 verificações (cobertura 14 de 15, palavras e tempo de
+  Gregos, Romanos sem texto). Sem prova visual nem no
+  celular de Genildo: conferir depois de publicar, se ele
+  aprovar (Gregos nas duas abas e nos dois lugares, 36 min,
+  os três artigos na ordem, selo e crédito uma vez só).
