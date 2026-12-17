@@ -4195,3 +4195,128 @@ conferidos por hash antes e depois desta etapa, fora dela.
 - Etapa com **publicação aprovada por Genildo em 17 dez 2026 às
   17:40 -03**. Lote 0003 do Henry segue **LOCAL**, aguardando
   aprovação própria para rodar, fora desta etapa.
+
+## Anotação de versículo incrementada — publicação aprovada em 17 dez 2026 às 18:11 -03 (pedido das 18:01 -03, print de Gênesis 1)
+
+Preparado localmente sobre a `main` publicada em `615db79`
+(Caderno reformulado + lote seguinte + correção), com
+**publicação aprovada por Genildo em 17 dez 2026 às 18:11 -03**
+(GitHub + deploy de produção na Vercel, sem SQL). A cópia
+local segue misturando arquivos já publicados das etapas
+anteriores (não foi resetada); trabalha-se sobre o estado atual.
+Lote 0003 do Henry segue **LOCAL**, aguardando aprovação própria
+para rodar; os 4 SQL em `supabase/data/henry-completo/` seguem
+não rastreados e intactos, conferidos por hash antes e depois
+desta etapa, fora dela.
+
+### Plano simples × avançado (uma anotação só)
+
+- **Base única, sem duplicidade:** a anotação que nasce no
+  versículo é a mesma do Caderno, da faixa do capítulo e do
+  painel do Workspace (`dalet_caderno_v1`), com id único do
+  versículo (o mesmo da migração da nota antiga do Leitor).
+  Salvar numa tela antiga do Leitor espelha o texto puro na base
+  única e vice-versa; texto igual não apaga a formatação.
+- **Modo Simples (enxuto e fácil):** tocar no versículo e no
+  lápis "Anotar" abre o editor do Caderno já ligado à
+  referência, com o texto do versículo citado: título,
+  referência, texto com formatação completa, voz e salvar na
+  frente; pasta, etiquetas, lembrete e anexo em "Mais opções".
+- **Modo Estudo (avançado de professor):** o mesmo editor com
+  tudo aberto — projeto (inclusive criar), modelos e esboço
+  exegético acrescentados ao texto, ficha Strong, ligações ida
+  e volta, quadro/mapa mental, linha do tempo, citação e
+  bibliografia, tarefas, tabelas, desenho livre, lugares do
+  Atlas, anexos até 700 KB, histórico de versões, IA
+  resumir/organizar com selo e aceitar/recusar, exportações
+  texto/Word/PDF/slides .pptx e atalho para a tela do Caderno
+  (busca avançada, etiquetas e estatísticas). Sem tela duplicada.
+- **Formatação nos dois modos:** negrito, itálico, sublinhado,
+  riscado, título, subtítulo, citação, listas, alinhamento,
+  tamanho, cor da fonte e marca-texto. No Simples a barra é
+  compacta; no Estudo os grupos vêm nomeados. Guardada em
+  blocos saneados na mesma base (`corpoFormatado`), com o
+  `corpo` em texto puro equivalente para busca, IA e telas
+  antigas; anotação antiga em texto puro abre sem perder nada.
+  A formatação acompanha a leitura (Caderno, faixa, painel) e
+  as exportações texto/Markdown, Word, imprimir/PDF e slides.
+  Sem biblioteca nova: comandos de edição do navegador +
+  trechos marcados; colar entra só como texto puro.
+- **Cores vivas:** vermelho vivo, azul vivo, amarelo vivo,
+  verde vivo, laranja vivo, rosa vivo, ciano vivo e magenta
+  vivo, além da paleta do Dalet (oliva, dourado, vinho,
+  petróleo, roxo, marrom), para fonte e marca-texto. Cada cor
+  tem tom de fundo claro e de fundo escuro seguindo tema e modo
+  do painel, contraste ≥ 4,5:1 provado por script.
+- **Mapas na anotação avançada:** inserir lugar do Atlas pelo
+  nome (com sugestões ligadas à referência quando a base tem),
+  cartão do lugar na anotação (nome, tipo, nome de hoje, ponto)
+  que abre o Atlas naquele ponto, reaproveitando a base de
+  lugares existente. Limite declarado: não entra imagem do mapa
+  na anotação (peso e direito); o mapa continua no Atlas.
+- **Defeitos do print corrigidos:** cabeçalho do celular não
+  quebra mais "Gênesis / 1" nem corta "ARC · 31 versículos"
+  (título inteiro na primeira linha, pílulas do original e da
+  versão na segunda); barrinha do versículo quebra em duas
+  linhas dentro da tela, sem cortar "Estudo & Exegese" e sem
+  rolagem horizontal da página.
+- **Persistência:** modo, ferramenta/cor do marcador, cor e
+  posição da janela do editor e o conteúdo formatado voltam
+  como o usuário deixou ao reiniciar, pela regra dele.
+
+### Arquivos da etapa
+
+- Novos: `src/dalet/core/cadernoFormato.ts` (blocos, paleta
+  viva, saneamento, texto/Markdown/HTML),
+  `src/dalet/components/caderno/CadernoTextoEditor.tsx` (barra
+  de formatação), `src/dalet/components/caderno/CadernoTextoFormatado.tsx`
+  (leitura formatada e cartão de lugar),
+  `src/dalet/components/reader/ReaderCadernoVersiculo.tsx`
+  (folha do editor no versículo, preguiçosa).
+- Movido: `src/dalet/notes/CadernoEditor.tsx` →
+  `src/dalet/components/caderno/CadernoEditor.tsx` (mesmo
+  editor em todo lugar, sem violar as fronteiras), com Simples
+  enxuto, Estudo completo, lugares, modelos, ficha e projeto.
+- Alterados: `src/dalet/core/cadernoBase.ts` (formato e lugares
+  na entrada, anotação única do versículo, espelho do texto
+  puro, salvar único), `src/dalet/core/cadernoSlides.ts`
+  (trechos formatados e lugares no .pptx),
+  `src/styles/dalet-theme.css` (tons das cores por tema/painel),
+  `src/dalet/components/reader/ReaderVerseList.tsx` (lápis +
+  barrinha sem corte), `ReaderChapterHeader.tsx` (cabeçalho do
+  celular), `ReaderSheets.tsx` e `src/dalet/components/VerseStudyPanel.tsx`
+  (fim da janela separada de anotação; atalho para o editor
+  completo), `ReaderCadernoCapitulo.tsx` e
+  `src/dalet/workspace/panels/CadernoPanel.tsx` (leitura
+  formatada e edição no mesmo editor),
+  `src/dalet/modules/LeituraBiblicaModule.tsx` (lápis, espelho,
+  lugares), `src/dalet/modules/NotasEstudoModule.tsx` (editor
+  novo, lugares, leitura formatada),
+  `src/dalet/workspace/panels/panelTipos.ts`,
+  `WorkspaceArea.tsx`, `WorkspaceHost.tsx` e
+  `WorkspaceCatalogPanel.tsx` (Atlas no ponto e lugares até o
+  painel), `scripts/check-caderno.ts` (prova estendida) e esta
+  seção. Sem `.env`, chaves, `node_modules/`, `dist/`, prints,
+  binários nem `package-lock` na lista. Caderno preguiçoso fora
+  do pacote inicial (editor em pedaço próprio de ~67 KB, folha
+  do versículo ~2 KB, lugares do Atlas só ao buscar).
+
+### Provas e limites honestos
+
+- `npm run check` inteiro verde, com a prova do Caderno em 72
+  verificações (25 novas: formato saneado e retrocompatível,
+  exportações com formatação, cores vivas com contraste e CSS
+  igual, anotação única do versículo nos dois sentidos, lugar
+  do Atlas na busca/exportação/slides, pptx com negrito/cor/
+  marca/alinhamento, lápis e preguiça do pacote, Simples ×
+  Estudo, faixa/painel e os dois defeitos do print).
+- **Não testado:** celular de Genildo (lápis em Gênesis 1 nos
+  dois modos, formatar com o dedo e selecionar trecho, cores
+  vivas em fundo claro e escuro, inserir lugar e abrir o Atlas
+  no ponto, cabeçalho e barrinha sem corte, fechar e reabrir
+  mantendo tudo), prova visual em computador e IA de verdade.
+  Nada disso foi declarado feito.
+- Etapa com **publicação aprovada por Genildo em 17 dez 2026 às
+  18:11 -03** (GitHub + deploy de produção na Vercel, sem SQL).
+  Lote 0003 do Henry segue **LOCAL**, aguardando aprovação
+  própria para rodar, fora desta etapa.
