@@ -3052,3 +3052,34 @@ subtítulo, não mexidas.
   celular de Genildo: conferir depois de publicar, se ele
   aprovar (capa de Assírios com o lamassu, Babilônios com
   Ishtar, crédito uma vez só na leitura).
+
+## Crédito da capa uma vez só na leitura (17 dez 2026, publicação aprovada às 12:17 -03)
+
+Preparação aprovada por Genildo em 17 dez 2026 às 12:14 -03;
+publicação aprovada às 12:17 -03. Separado do lote 0003 do Henry (seção própria
+acima, LOCAL aguardando aprovação para rodar; os 4 SQL seguem
+não rastreados e intactos, conferidos por hash antes e depois)
+e dos outros defeitos registrados (filtro cortado etc.), não
+mexidos.
+
+- **Defeito:** na verificação visual da capa dos Assírios em
+  886 × 1920, o crédito da capa apareceu duas vezes idênticas
+  na leitura: abaixo de "Resumo nosso" no cabeçalho e de novo
+  no rodapé, após "Ver ficha completa". Na ficha anterior ele
+  aparece uma vez. Valia para qualquer leitura com capa, não
+  só Assírios.
+- **Causa:** `BibliotecaLeituraView.tsx` desenhava
+  `Capa: {creditoCompleto(arte)}` no cabeçalho e repetia o
+  mesmo crédito no rodapé, junto do selo.
+- **Correção mínima:** fica o crédito do cabeçalho, junto da
+  capa (mesmo padrão da ficha); o rodapé passa a repetir só
+  o selo da leitura. Texto do crédito sem mudança; crédito
+  da ficha sem mudança; nenhum conteúdo ou capa mexidos.
+- **Arquivos da etapa:** `src/dalet/biblioteca/BibliotecaLeituraView.tsx`,
+  `scripts/check-biblioteca.ts` (prova nova: crédito da capa
+  uma vez só na leitura) e esta seção do `CONTINUIDADE.md`.
+- **Provas:** `npm run check` inteiro verde; biblioteca com
+  360 verificações. Sem prova visual
+  em navegador nem no celular de Genildo: conferir depois de
+  publicar (Assírios com crédito uma vez só na leitura, ficha
+  igual, Babilônios com Ishtar).
