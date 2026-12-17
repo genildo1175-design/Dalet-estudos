@@ -3244,3 +3244,67 @@ mexidos.
   nem no celular de Genildo: conferir depois de publicar, se
   ele aprovar (Fenícios nas duas abas e nos dois lugares,
   38 min, selo e crédito uma vez só).
+
+## Povos lote 6 — Moabitas e Edomitas em texto completo (17 dez 2026, publicação aprovada às 13:45 -03)
+
+Preparação aprovada por Genildo em 17 dez 2026 às 13:41 -03 e
+publicação aprovada por ele em 17 dez 2026 às 13:45 -03.
+Separado do lote 0003 do
+Henry (seção própria acima, LOCAL aguardando aprovação para
+rodar; os 4 SQL seguem não rastreados e intactos, conferidos
+por hash antes e depois), das capas, da faixa de seções
+cortada e das fontes manuscritas, não mexidos.
+
+- **Fontes:** Moabitas — Harvey Porter (1844/45–1923),
+  artigo "MOAB, MOABITES", *The International Standard Bible
+  Encyclopaedia*, edição de 1915, vol. III (*Heresy—Naarah*),
+  pp. 2069–2071, assinatura impressa "H. Porter" na p. 2071;
+  a expansão do nome é identificação indireta forte, sem
+  leitura da lista de colaboradores da própria ISBE.
+  Edomitas — William Ewing (1857–1932), artigo
+  "EDOM, EDOMITES", mesma obra, vol. II (*Clement—Heresh*),
+  pp. 899–900, assinatura impressa "W. EWING" na p. 900.
+  Exemplares impressos de 1915 no Internet Archive
+  colacionados com transcrições do mesmo texto; conferência
+  pelo OCR dos exemplares, sem leitura visual das páginas;
+  não é a republicação de 1939 nem a edição revisada de
+  1979–1995. Autores mortos antes de 1955. Tradução integral
+  nossa por IA, não revisada, com selo; crédito e aviso de
+  fonte antiga uma vez só em cada um. Teses e juízos datados
+  mantidos sem suavizar.
+- **Contagens por script:** Moabitas original 1.946 palavras
+  × tradução 1.889; 15 blocos dos dois lados (verbete sem
+  sumário, 5 títulos contando BIBLIOGRAFIA, 6 parágrafos,
+  1 legenda de ilustração da p. 2070 declarada nas fontes
+  sem imagem, remissão solta, assinatura); texto do
+  aplicativo 1.890 palavras, **Texto completo 11 min**.
+  Edomitas original 1.403 palavras (acima da estimativa de
+  950–1.100) × tradução 1.380; 14 blocos dos dois lados
+  (verbete sem sumário nem bibliografia, 5 títulos, 7
+  parágrafos, assinatura); nenhuma legenda achada, remissão
+  à ilustração de DESERTO declarada nas fontes sem imagem;
+  texto do aplicativo 1.445 palavras, **Texto completo
+  8 min**. Divergências e gralhas registradas nas notas
+  finais de `~/workspace/povos-piloto/moabitas-completo.md`
+  e `edomitas-completo.md`, fora do repositório.
+- **Tela:** entra pela estrutura do piloto, um arquivo de
+  texto por povo, metadado e carregador preguiçoso; abas
+  Resumo × Texto completo nos dois lugares, tempo do
+  cabeçalho e do cartão pelas palavras reais, cobertura
+  calculada **11 de 15**, outros 4 (Gregos, Romanos,
+  Amonitas, Midianitas) em estado honesto.
+- **Arquivos:** `src/dalet/data/povos/moabitas.ts` e
+  `src/dalet/data/povos/edomitas.ts` (novos, chunks próprios
+  fora do pacote inicial), `src/dalet/data/povosTextoCompleto.ts`
+  (metadados e carregadores),
+  `src/dalet/components/PovoLeituraAbas.tsx` (comentário de
+  cobertura), `scripts/check-biblioteca.ts` e esta seção.
+- **Provas:** `npm run check` inteiro verde; biblioteca com
+  370 verificações (cobertura 11 de 15, palavras e tempos de
+  Moabitas e Edomitas, 4 sem texto em estado honesto).
+  Chunks próprios de Moabitas com 11.662 bytes e de
+  Edomitas com 9.010 bytes fora do pacote inicial
+  (367.131 bytes, igual ao anterior). Sem prova visual
+  nem no celular de Genildo: conferir depois de publicar
+  (Moabitas e Edomitas nas duas abas e nos dois lugares,
+  11 e 8 min, selo e crédito uma vez só).
