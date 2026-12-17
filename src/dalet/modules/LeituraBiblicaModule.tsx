@@ -2375,26 +2375,26 @@ export default function LeituraBiblicaModule({
       <div
         ref={stickyHeaderRef}
         id="dalet-reader-fixed-header"
-        className={`sticky top-0 z-40 mx-auto w-full shrink-0 max-w-[800px] px-4 sm:px-6 lg:px-0 lg:@container ${
+        className={`dalet-topbar sticky top-0 z-40 mx-auto w-full shrink-0 max-w-[800px] px-4 sm:px-6 lg:px-0 lg:@container ${
           // Ambiente de Estudo: cabeçalho na largura da área de
           // trabalho (15 dez 2026); leitura normal até 1120px.
           studyModeEfetivo ? 'lg:max-w-none' : 'lg:max-w-[1120px]'
         } ${
           readerHeaderCollapsed && !annotationMode
-            ? // Recolhido: faixa fina com fundo opaco do tema e
+            ? // Recolhido: faixa fina na barra oliva e
               // livro/capítulo fixos, SEM a linha divisória cortando
               // o texto (print de Genildo, 13 dez 2026) — só uma
               // sombra suave separa a faixa do texto que rola.
-              'dalet-linen-texture bg-[var(--dalet-ivory)] shadow-sm'
+              'shadow-sm'
             : readerHeaderCollapsed
               ? // Recolhido + anotações: faixa do livro/capítulo e a
                 // barra escura logo abaixo, fundo opaco e linha.
-                'dalet-linen-texture border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)] pb-1.5 pt-1'
-              : // Expandido: fundo opaco do tema em toda a largura e
+                'border-b border-[var(--dalet-border)] pb-1.5 pt-1'
+              : // Expandido: barra oliva opaca em toda a largura e
                 // altura do bloco (respiro superior apertado dentro
                 // do fundo, título encostado no topo), para o texto
                 // passar por baixo sem vazar por cima.
-                'dalet-linen-texture border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)] pb-1.5 pt-1.5 lg:pb-2 lg:pt-2'
+                'border-b border-[var(--dalet-border)] pb-1.5 pt-1.5 lg:pb-2 lg:pt-2'
         }`}
       >
           <button
@@ -2417,7 +2417,7 @@ export default function LeituraBiblicaModule({
                 ? // Recolhido: seta na faixa fina do livro/capítulo;
                   // na web ela fica fora da coluna, flutuando sobre
                   // a área de leitura com fundo do tema.
-                  'right-2 top-1 inline-flex sm:right-4 lg:-right-9 lg:bg-[var(--dalet-ivory)] lg:shadow-sm lg:ring-1 lg:ring-[var(--dalet-border)]'
+                  'right-2 top-1 inline-flex sm:right-4 lg:-right-9 lg:bg-[#2C3B24] lg:shadow-sm lg:ring-1 lg:ring-[var(--dalet-border)]'
                 : // Expandido: no celular a seta de recolher mora na
                   // fileira de ícones do cabeçalho (título encostado
                   // no topo); na web, no topo direito da coluna.
@@ -2434,7 +2434,7 @@ export default function LeituraBiblicaModule({
           // pr-9 reserva o lugar da seta de expandir (absoluta) no
           // celular; na web ela flutua fora da coluna.
           <div className="flex h-11 items-center gap-1.5 pr-9 lg:mx-auto lg:max-w-[800px] lg:pr-2">
-            {onGoBack && <DaletBackArrow onGoBack={onGoBack} />}
+            {onGoBack && <DaletBackArrow onGoBack={onGoBack} dark />}
             <button
               type="button"
               onClick={openBookSelector}
