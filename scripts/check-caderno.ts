@@ -161,7 +161,7 @@ check('salvar e recarregar mantém a base',
   caderno.carregarCaderno(storage).entradas.length >= trabalho.entradas.length);
 
 const modulo = readFileSync('src/dalet/modules/NotasEstudoModule.tsx', 'utf8');
-const editor = readFileSync('src/dalet/notes/CadernoEditor.tsx', 'utf8');
+const editor = readFileSync('src/dalet/components/caderno/CadernoEditor.tsx', 'utf8');
 const leitor = readFileSync('src/dalet/modules/LeituraBiblicaModule.tsx', 'utf8');
 const registro = readFileSync('src/dalet/workspace/workspaceRegistro.ts', 'utf8');
 check('tela do Caderno usa a base única e separa Simples de Estudo',
@@ -361,5 +361,228 @@ check('desenho proporcional à altura da tela, sem distorcer',
   editor.includes("style={{ width: 'min(100%, 75dvh)' }}") &&
   editor.includes('width={900} height={540}') &&
   editor.includes('max-w-full h-auto touch-none'));
+
+/* ---- Incremento da anotação de versículo (17 dez 2026, 18:01):
+   editor completo no lápis, formatação, cores vivas, lugares do
+   Atlas e defeitos do print do celular ---- */
+const formato = await import('../src/dalet/core/cadernoFormato');
+
+/* Formatação guardada em blocos; texto puro antigo abre igual. */
+const blocosRicos = formato.sanearBlocos([
+  { tipo: 'titulo', alinhamento: 'centro', trechos: [{ texto: 'A criação', cor: 'vermelho-vivo' }] },
+  { tipo: 'paragrafo', alinhamento: 'justificado', trechos: [
+    { texto: 'Deus ', negrito: true },
+    { texto: 'criou', italico: true, sublinhado: true, marca: 'amarelo-vivo', tamanho: 'grande' },
+    { texto: ' riscado', riscado: true, cor: 'azul-vivo' },
+    { texto: ' lixo', cor: 'cor-inventada', marca: 'javascript:alert(1)' },
+  ] },
+  { tipo: 'citacao', alinhamento: 'esquerda', trechos: [{ texto: 'No princípio' }] },
+  { tipo: 'lista', alinhamento: 'esquerda', trechos: [{ texto: 'Luz' }] },
+  { tipo: 'lista-numerada', alinhamento: 'esquerda', trechos: [{ texto: 'Firmamento' }] },
+  { tipo: 'lista-numerada', alinhamento: 'esquerda', trechos: [{ texto: 'Terra' }] },
+]);
+check('formatação saneada: cor inventada fora, formato bom dentro',
+  blocosRicos[1].trechos[0].negrito === true &&
+  blocosRicos[1].trechos[1].marca === 'amarelo-vivo' &&
+  blocosRicos[1].trechos[3].cor === undefined &&
+  blocosRicos[1].trechos[3].marca === undefined);
+const puroRico = formato.textoPuroDosBlocos(blocosRicos);
+check('texto puro equivalente acompanha os blocos',
+  puroRico.includes('# A criação') && puroRico.includes('> No princípio') &&
+  puroRico.includes('- Luz') && puroRico.includes('1. Firmamento') &&
+  puroRico.includes('2. Terra'));
+const antiga = caderno.sanearEntrada({
+  id: 'antiga', tipo: 'anotacao', titulo: 'Antiga',
+  corpo: 'Primeiro parágrafo.\n\n- item um\n- item dois',
+});
+check('anotação antiga em texto puro abre sem perder nada',
+  antiga !== null && antiga.corpoFormatado.length === 0 &&
+  formato.blocosDaEntrada(antiga).length === 3 &&
+  formato.blocosDaEntrada(antiga)[1].tipo === 'lista');
+const mdRico = formato.blocosParaMarkdown(blocosRicos);
+const htmlRico = formato.blocosParaHtml(blocosRicos);
+check('exportação em texto leva negrito, cor, marca e alinhamento',
+  (mdRico.includes('**Deus**') || mdRico.includes('<strong>Deus')) &&
+  mdRico.includes('color:#D40000') &&
+  mdRico.includes('background-color:#FFF176') &&
+  mdRico.includes('text-align:justify') &&
+  (mdRico.includes('~~riscado~~') || mdRico.includes('<s>')));
+check('exportação Word/PDF (HTML) leva título, citação e listas',
+  htmlRico.includes('<h2 style="text-align:center">') &&
+  htmlRico.includes('<blockquote>') && htmlRico.includes('<ul>') &&
+  htmlRico.includes('<ol>') && htmlRico.includes('<u>'));
+
+/* Cores vivas + paleta: contraste nos dois fundos e CSS igual. */
+function luminancia(hex: string): number {
+  const canais = [1, 3, 5].map((i) => {
+    const v = Number.parseInt(hex.slice(i, i + 2), 16) / 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * canais[0] + 0.7152 * canais[1] + 0.0722 * canais[2];
+}
+function contraste(a: string, b: string): number {
+  const [maior, menor] = [luminancia(a), luminancia(b)].sort((x, y) => y - x);
+  return (maior + 0.05) / (menor + 0.05);
+}
+const cssTema = readFileSync('src/styles/dalet-theme.css', 'utf8');
+check('cores vivas presentes além da paleta do aplicativo',
+  ['vermelho-vivo', 'azul-vivo', 'amarelo-vivo', 'verde-vivo',
+   'laranja-vivo', 'rosa-vivo', 'ciano-vivo', 'magenta-vivo']
+    .every((id) => formato.CADERNO_CORES.some((c) => c.id === id && c.grupo === 'viva')) &&
+  formato.CADERNO_CORES.filter((c) => c.grupo === 'paleta').length >= 6);
+check('fonte e marca-texto legíveis em fundo claro e escuro (≥4,5:1)',
+  formato.CADERNO_CORES.every((c) =>
+    contraste(c.fonteClaro, '#FFF9EC') >= 4.5 &&
+    contraste(c.fonteClaro, '#FFFFFF') >= 4.5 &&
+    contraste(c.fonteEscuro, '#1C2119') >= 4.5 &&
+    contraste(c.fonteEscuro, '#242A27') >= 4.5 &&
+    contraste('#1C2119', c.marcaClaro) >= 4.5 &&
+    contraste('#F5F5F0', c.marcaEscuro) >= 4.5));
+check('CSS do tema carrega os mesmos tons, por tema e por painel',
+  formato.CADERNO_CORES.every((c) =>
+    cssTema.includes(`--dalet-caderno-cor-${c.id}: ${c.fonteClaro}`) &&
+    cssTema.includes(`--dalet-caderno-cor-${c.id}: ${c.fonteEscuro}`) &&
+    cssTema.includes(`--dalet-caderno-marca-${c.id}: ${c.marcaClaro}`) &&
+    cssTema.includes(`--dalet-caderno-marca-${c.id}: ${c.marcaEscuro}`)) &&
+  cssTema.includes("[data-dalet-panel-modo='claro']") &&
+  cssTema.includes("[data-dalet-panel-modo='escuro']"));
+
+/* A anotação do versículo é uma só, nos dois sentidos. */
+const alvoGen = {
+  bookId: 'gen', chapter: 1, verse: 1, referencia: 'Gênesis 1:1',
+  versiculoTexto: 'No princípio criou Deus os céus e a terra.',
+  traducao: 'ARC',
+};
+let baseVersiculo = caderno.baseVazia();
+const novaDoLapiz = caderno.entradaDoVersiculo(baseVersiculo, alvoGen);
+check('lápis prepara a anotação ligada à referência, com o versículo citado',
+  novaDoLapiz.id === 'legado:versiculo:gen:1:1' &&
+  novaDoLapiz.referencia === 'Gênesis 1:1' &&
+  novaDoLapiz.extra.versiculoTexto?.includes('No princípio') &&
+  baseVersiculo.entradas.length === 0);
+baseVersiculo = caderno.gravarEntradaNaBase(baseVersiculo, {
+  ...novaDoLapiz, corpo: puroRico, corpoFormatado: blocosRicos,
+});
+const deNovoDoLapiz = caderno.entradaDoVersiculo(baseVersiculo, alvoGen);
+check('reabrir no lápis é a mesma anotação do Caderno, sem duplicar',
+  deNovoDoLapiz.id === novaDoLapiz.id &&
+  deNovoDoLapiz.corpoFormatado.length === blocosRicos.length &&
+  caderno.entradasDoCapitulo(baseVersiculo, 'gen', 1).length === 1);
+const espelhoIgual = caderno.aplicarTextoVersiculo(baseVersiculo, {
+  ...alvoGen, texto: puroRico,
+});
+check('espelho com o mesmo texto não apaga a formatação',
+  espelhoIgual === baseVersiculo &&
+  espelhoIgual.entradas[0].corpoFormatado.length === blocosRicos.length);
+const espelhoEditado = caderno.aplicarTextoVersiculo(baseVersiculo, {
+  ...alvoGen, texto: 'Editado na tela antiga do Leitor.',
+});
+check('editar na tela antiga acompanha na base única',
+  espelhoEditado.entradas.length === 1 &&
+  espelhoEditado.entradas[0].corpo === 'Editado na tela antiga do Leitor.' &&
+  espelhoEditado.entradas[0].id === novaDoLapiz.id);
+const espelhoVazio = caderno.aplicarTextoVersiculo(espelhoEditado, {
+  ...alvoGen, texto: '',
+});
+check('esvaziar na tela antiga apaga e não ressuscita na migração',
+  espelhoVazio.entradas.length === 0 &&
+  espelhoVazio.tumulosLegado.includes('legado:versiculo:gen:1:1'));
+const comLugar = caderno.gravarEntradaNaBase(baseVersiculo, {
+  ...baseVersiculo.entradas[0],
+  lugares: [{
+    id: 'bethlehem-1', nome: 'Belém', tipo: 'Povoado',
+    nomeModerno: 'Belém', lat: 31.705, lng: 35.202, totalReferencias: 40,
+  }],
+});
+check('lugar do Atlas guardado, achado na busca e na exportação',
+  caderno.buscarEntradas(comLugar, { termo: 'belem' }).length === 1 &&
+  caderno.entradaParaMarkdown(comLugar.entradas[0])
+    .includes('Lugares do Atlas') &&
+  caderno.sanearEntrada({
+    id: 'x', tipo: 'anotacao', titulo: 'X',
+    lugares: [{ id: 'y', nome: 'Y', lat: 999, lng: 0 }],
+  })?.lugares.length === 0);
+const opcaoLugar = caderno.lugarOpcaoDeAtlas({
+  id: 'jericho-2', name: 'Jericó (Novo Testamento)', kind: 'Povoado',
+  modernName: 'Tell el Alayiq', lat: 31.85, lng: 35.43,
+  refs: [{ bookId: 'luc', chapter: 19, verse: 1 }], refCount: 5,
+});
+check('opção de lugar vem da base do Atlas sem copiar mapa',
+  opcaoLugar.nome.startsWith('Jericó') &&
+  opcaoLugar.referencias[0].bookId === 'luc');
+
+/* Slides com a formatação e os lugares. */
+const entradaSlides = caderno.criarEntrada({
+  tipo: 'anotacao', titulo: 'Gênesis 1:1', referencia: 'Gênesis 1:1',
+  corpo: puroRico, corpoFormatado: blocosRicos,
+  lugares: comLugar.entradas[0].lugares,
+});
+const slidesRicos = slidesMod.slidesDaEntrada(entradaSlides);
+check('slides abrem seção no título e levam lugares do Atlas',
+  slidesRicos.some((x) => x.titulo === 'A criação') &&
+  slidesRicos.some((x) => x.titulo === 'Lugares do Atlas') &&
+  slidesRicos.some((x) => x.paragrafos?.some((p) =>
+    p.trechos.some((t) => t.negrito && t.texto.includes('Deus')))));
+const pptxRico = slidesMod.exportarSlidesPptx(entradaSlides);
+const xmlSlides = new TextDecoder().decode(pptxRico);
+check('pptx leva negrito, cor viva, marca-texto e alinhamento',
+  xmlSlides.includes('b="1"') && xmlSlides.includes('val="D40000"') &&
+  xmlSlides.includes('<a:highlight>') && xmlSlides.includes('algn="just"'));
+
+/* Fiação: lápis, editor simples × estudo, faixa, painel, print. */
+const listaVersiculos = readFileSync(
+  'src/dalet/components/reader/ReaderVerseList.tsx', 'utf8');
+const cabecalho = readFileSync(
+  'src/dalet/components/reader/ReaderChapterHeader.tsx', 'utf8');
+const folhaVersiculo = readFileSync(
+  'src/dalet/components/reader/ReaderCadernoVersiculo.tsx', 'utf8');
+const faixa = readFileSync(
+  'src/dalet/components/reader/ReaderCadernoCapitulo.tsx', 'utf8');
+const painel = readFileSync(
+  'src/dalet/workspace/panels/CadernoPanel.tsx', 'utf8');
+const textoEditor = readFileSync(
+  'src/dalet/components/caderno/CadernoTextoEditor.tsx', 'utf8');
+check('lápis da barrinha abre o editor completo do Caderno',
+  listaVersiculos.includes('handlers.openVerseNote(verse.number)') &&
+  listaVersiculos.includes('name="pencil"') &&
+  leitor.includes('ReaderCadernoVersiculo') &&
+  folhaVersiculo.includes('entradaDoVersiculo') &&
+  folhaVersiculo.includes('CadernoEditor'));
+check('Caderno preguiçoso fora do pacote inicial do Leitor',
+  leitor.includes("import('../components/reader/ReaderCadernoVersiculo')") &&
+  !leitor.includes("from '../components/caderno/CadernoEditor'") &&
+  !leitor.includes("from '../core/cadernoBase'"));
+check('espelho do texto puro nos dois sentidos no Leitor',
+  leitor.includes('aplicarTextoVersiculo') &&
+  leitor.includes('gravarNotaVersiculo') &&
+  folhaVersiculo.includes('onSalvarTexto'));
+check('Simples enxuto e Estudo avançado no mesmo editor',
+  editor.includes('Mais opções: pasta, etiquetas, lembrete e anexo') &&
+  editor.includes('Mapas e lugares do Atlas') &&
+  editor.includes('Modelos e esboço') &&
+  editor.includes('Ficha de palavra — código Strong') &&
+  editor.includes('Criar projeto') &&
+  editor.includes('Exportar slides (.pptx)') &&
+  editor.includes('CadernoTextoEditor'));
+check('barra de formatação completa, cores vivas e marca-texto',
+  textoEditor.includes('Negrito') && textoEditor.includes('Itálico') &&
+  textoEditor.includes('Sublinhado') && textoEditor.includes('Riscado') &&
+  textoEditor.includes('Citação') && textoEditor.includes('Lista numerada') &&
+  textoEditor.includes('Justificar') && textoEditor.includes('Tamanho') &&
+  textoEditor.includes('Cor da fonte') && textoEditor.includes('Marca-texto') &&
+  textoEditor.includes('Cores vivas'));
+check('faixa do capítulo e painel mostram e editam a mesma anotação',
+  faixa.includes('CadernoTextoFormatado') && faixa.includes('CadernoEditor') &&
+  painel.includes('CadernoTextoFormatado') && painel.includes('CadernoEditor') &&
+  painel.includes('onOpenAtlas(id)'));
+check('print do celular: barrinha quebra sem cortar Estudo & Exegese',
+  listaVersiculos.includes('flex-wrap') &&
+  !listaVersiculos.includes('overflow-x-auto overscroll-x-contain') &&
+  listaVersiculos.includes('Estudo &amp; Exegese'));
+check('print do celular: cabeçalho sem quebrar Gênesis 1 nem cortar ARC',
+  cabecalho.includes('truncate whitespace-nowrap') &&
+  cabecalho.includes('whitespace-nowrap text-[12px]') &&
+  !cabecalho.includes('break-words'));
+
 
 console.log(`\nCaderno: ${passed} verificações verdes.`);
