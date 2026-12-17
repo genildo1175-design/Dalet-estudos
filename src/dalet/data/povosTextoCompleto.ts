@@ -1,6 +1,6 @@
 /**
- * Povos em texto completo (piloto Persas + lotes 1, 2, 3, 4, 5, 6 e 7,
- * 17 dez 2026; lote 7 LOCAL aguardando aprovação).
+ * Povos em texto completo (piloto Persas + lotes 1 a 7,
+ * 17 dez 2026).
  *
  * Registro leve e compartilhado: mora em data/ (core) porque as
  * duas telas que o usam são features distintas — Biblioteca
@@ -33,6 +33,15 @@ export type PovoAba = 'resumo' | 'completo';
 export interface PovoTextoCompletoMeta {
   povoId: string;
   /**
+   * Ano (ou período) da obra-fonte deste povo, como ele entra na
+   * linha itálica de procedência (linhaFontePovo). É por povo
+   * porque nem toda fonte é a ISBE de 1915: Amonitas são de 1901
+   * (The Jewish Encyclopedia) e Midianitas de 1898–1904 (Hastings).
+   * Povo novo declara o ano da obra dele aqui; nenhum componente
+   * fixa ano.
+   */
+  anoFonte: string;
+  /**
    * Palavras reais do texto que entra no aplicativo: abertura +
    * títulos das partes + parágrafos + conclusão + fontes, contadas
    * por espaço (conferido em scripts/check-biblioteca.ts).
@@ -61,6 +70,7 @@ export interface PovoTextoCompleto {
 export const POVOS_TEXTO_COMPLETO_METAS: PovoTextoCompletoMeta[] = [
   {
     povoId: 'persas',
+    anoFonte: '1915',
     palavras: 1932,
     selo: 'Tradução por IA · não revisada',
     credito:
@@ -68,6 +78,7 @@ export const POVOS_TEXTO_COMPLETO_METAS: PovoTextoCompletoMeta[] = [
   },
   {
     povoId: 'cananeus',
+    anoFonte: '1915',
     palavras: 3492,
     selo: 'Tradução por IA · não revisada',
     credito:
@@ -75,6 +86,7 @@ export const POVOS_TEXTO_COMPLETO_METAS: PovoTextoCompletoMeta[] = [
   },
   {
     povoId: 'filisteus',
+    anoFonte: '1915',
     palavras: 4179,
     selo: 'Tradução por IA · não revisada',
     credito:
@@ -82,6 +94,7 @@ export const POVOS_TEXTO_COMPLETO_METAS: PovoTextoCompletoMeta[] = [
   },
   {
     povoId: 'amorreus',
+    anoFonte: '1915',
     palavras: 1641,
     selo: 'Tradução por IA · não revisada',
     credito:
@@ -89,6 +102,7 @@ export const POVOS_TEXTO_COMPLETO_METAS: PovoTextoCompletoMeta[] = [
   },
   {
     povoId: 'assirios',
+    anoFonte: '1915',
     palavras: 5262,
     selo: 'Tradução por IA · não revisada',
     credito:
@@ -96,6 +110,7 @@ export const POVOS_TEXTO_COMPLETO_METAS: PovoTextoCompletoMeta[] = [
   },
   {
     povoId: 'babilonios',
+    anoFonte: '1915',
     palavras: 1945,
     selo: 'Tradução por IA · não revisada',
     credito:
@@ -103,6 +118,7 @@ export const POVOS_TEXTO_COMPLETO_METAS: PovoTextoCompletoMeta[] = [
   },
   {
     povoId: 'egipcios',
+    anoFonte: '1915',
     palavras: 10981,
     selo: 'Tradução por IA · não revisada',
     credito:
@@ -110,6 +126,7 @@ export const POVOS_TEXTO_COMPLETO_METAS: PovoTextoCompletoMeta[] = [
   },
   {
     povoId: 'hititas',
+    anoFonte: '1915',
     palavras: 6475,
     selo: 'Tradução por IA · não revisada',
     credito:
@@ -117,6 +134,7 @@ export const POVOS_TEXTO_COMPLETO_METAS: PovoTextoCompletoMeta[] = [
   },
   {
     povoId: 'fenicios',
+    anoFonte: '1915',
     palavras: 6900,
     selo: 'Tradução por IA · não revisada',
     credito:
@@ -124,6 +142,7 @@ export const POVOS_TEXTO_COMPLETO_METAS: PovoTextoCompletoMeta[] = [
   },
   {
     povoId: 'moabitas',
+    anoFonte: '1915',
     palavras: 1890,
     selo: 'Tradução por IA · não revisada',
     credito:
@@ -131,6 +150,7 @@ export const POVOS_TEXTO_COMPLETO_METAS: PovoTextoCompletoMeta[] = [
   },
   {
     povoId: 'edomitas',
+    anoFonte: '1915',
     palavras: 1445,
     selo: 'Tradução por IA · não revisada',
     credito:
@@ -138,6 +158,7 @@ export const POVOS_TEXTO_COMPLETO_METAS: PovoTextoCompletoMeta[] = [
   },
   {
     povoId: 'amonitas',
+    anoFonte: '1901',
     palavras: 1795,
     selo: 'Tradução por IA · não revisada',
     credito:
@@ -145,6 +166,7 @@ export const POVOS_TEXTO_COMPLETO_METAS: PovoTextoCompletoMeta[] = [
   },
   {
     povoId: 'midianitas',
+    anoFonte: '1898–1904',
     palavras: 2061,
     selo: 'Tradução por IA · não revisada',
     credito:
@@ -181,6 +203,22 @@ export function metaTextoCompletoPovo(
 
 export function temTextoCompletoPovo(povoId: string): boolean {
   return metaTextoCompletoPovo(povoId) !== null;
+}
+
+/**
+ * Linha itálica de procedência de um povo com texto completo —
+ * a correção de 17 dez 2026: a linha dizia "fonte de 1915" para
+ * todos, inclusive Amonitas (1901) e Midianitas (1898–1904),
+ * porque o ano estava fixo no catálogo da Biblioteca. Agora o
+ * ano sai do metadado de cada povo (anoFonte); povo novo, como
+ * Gregos e Romanos quando entrarem, ganha a linha certa só de
+ * declarar o ano da obra dele. Sem metadado devolve null: povo
+ * ainda sem texto completo não ganha linha de tradução.
+ */
+export function linhaFontePovo(povoId: string): string | null {
+  const meta = metaTextoCompletoPovo(povoId);
+  if (!meta) return null;
+  return `Resumo nosso · texto completo: tradução por IA de fonte de ${meta.anoFonte}, não revisada`;
 }
 
 /** Minutos do texto completo (≈180 palavras/min, como na Biblioteca). */

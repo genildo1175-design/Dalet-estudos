@@ -19,6 +19,7 @@ import {
   type BibliotecaItem,
 } from './bibliotecaTipos';
 import {
+  linhaFontePovo,
   minutosResumoPovo,
   minutosTextoCompletoPovo,
   temTextoCompletoPovo,
@@ -252,8 +253,11 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
   }
 
   for (const povo of fontes.povos) {
-    // Piloto Povos em texto completo (só Persas hoje): etiqueta,
-    // selo e busca dizem a verdade; os outros 14 ficam como estavam.
+    // Povos em texto completo: etiqueta, selo e busca dizem a
+    // verdade. A linha de procedência (selo) sai do metadado de
+    // cada povo, com o ano da obra dele (linhaFontePovo) — nada
+    // de ano fixo aqui: nem toda fonte é a ISBE de 1915. Povo
+    // ainda sem texto completo mantém a ficha nossa.
     const comTextoCompleto = temTextoCompletoPovo(povo.id);
     itens.push({
       id: `povos:${povo.id}`,
@@ -263,9 +267,9 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
         ? `${povo.regionLabel} · texto completo`
         : povo.regionLabel,
       resumo: povo.historicalOrigin,
-      selo: comTextoCompleto
-        ? 'Resumo nosso · texto completo: tradução por IA de fonte de 1915, não revisada'
-        : 'Ficha nossa · dado bíblico, registro histórico e hipótese distinguidos',
+      selo:
+        linhaFontePovo(povo.id) ??
+        'Ficha nossa · dado bíblico, registro histórico e hipótese distinguidos',
       // Tempo do Resumo na fonte única, igual ao da ficha do
       // módulo Povos (minutosResumoPovo).
       minutos: minutosResumoPovo(povo),
