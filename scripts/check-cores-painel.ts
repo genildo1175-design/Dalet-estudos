@@ -27,6 +27,18 @@
  * modo, o `dark:` segue o painel e a barra superior é oliva em
  * todas as páginas — tudo com contraste calculado aqui, cor a
  * cor, lendo os valores do próprio CSS.
+ *
+ * Print de 17 dez 2026 às 16:12 (o inverso: tema escuro,
+ * Painel 1 Bíblia em fundo claro creme no Workspace,
+ * versículos quase brancos, subtítulo rosa claro, só palavras
+ * ligadas e botões legíveis): texto e subtítulo passam a tom
+ * explícito por modo no CSS, como a palavra ligada, e esta
+ * prova simula a cascata inteira — tema (claro/linho/escuro/
+ * preto) × painel (padrão + 15 cores) × cor do Aa (padrão +
+ * 6) — resolvendo as variáveis regra a regra, com contraste
+ * calculado de texto, subtítulo, palavra ligada, número do
+ * versículo e botões, incluindo a combinação do print e o
+ * inverso (tema claro + painel escuro).
  */
 import { readFileSync } from 'node:fs';
 
@@ -316,10 +328,14 @@ for (const arquivo of [
 
 /* Correção de 17 dez 2026: resolução dentro do painel. */
 check(
-  'CSS resolve texto e subtítulo do Leitor dentro do painel',
+  'CSS resolve texto e subtítulo do Leitor dentro do painel, tom explícito por modo',
   temaCss.includes(
-    '[data-dalet-panel-modo] {\n  --dalet-reader-text: var(--dalet-ink);\n  --dalet-reader-heading: var(--dalet-wine);\n}',
-  ),
+    "[data-dalet-panel-modo='claro'] {\n  --dalet-reader-text: #1C2119;\n  --dalet-reader-heading: #7A2434;\n  --dalet-linked-word: #1F5F5B;\n}",
+  ) &&
+    temaCss.includes(
+      "[data-dalet-panel-modo='escuro'] {\n  --dalet-reader-text: #F0EDE4;\n  --dalet-reader-heading: #E8A3AD;\n  --dalet-linked-word: #8FD0C2;\n}",
+    ) &&
+    !temaCss.includes('--dalet-reader-text: var(--dalet-ink);\n}\n[data-dalet-panel-modo'),
 );
 const indiceCss = readFileSync('src/index.css', 'utf8');
 check(
@@ -450,6 +466,246 @@ check(
     'src/dalet/components/reader/ReaderChapterHeader.tsx',
     'utf8',
   ).includes("'left-[22px] bg-[#24301D]'"),
+);
+
+/* ------------------------------------------------------------------ */
+/* Cascata simulada: tema × painel × Aa (print das 16:12 e inverso)  */
+/* ------------------------------------------------------------------ */
+
+/* Regras do CSS na ordem do arquivo, só variáveis --dalet-*. */
+interface RegraVar {
+  seletores: string[];
+  vars: Record<string, string>;
+  ordem: number;
+}
+const regrasVar: RegraVar[] = [];
+{
+  let ordem = 0;
+  const cssSemComentarios = temaCss.replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const casamento of cssSemComentarios.matchAll(
+    /([^{}]+)\{([^{}]*)\}/g,
+  )) {
+    const vars: Record<string, string> = {};
+    for (const decl of casamento[2].matchAll(
+      /(--dalet-[a-z0-9-]+):\s*([^;]+);/g,
+    )) {
+      vars[decl[1]] = decl[2].trim();
+    }
+    if (Object.keys(vars).length > 0) {
+      regrasVar.push({
+        seletores: casamento[1].split(',').map((s) => s.trim()),
+        vars,
+        ordem: ordem++,
+      });
+    }
+  }
+}
+
+interface ElementoSim {
+  tag: string;
+  classes: string[];
+  attrs: Record<string, string>;
+}
+
+/* Seletor simples do tema: html, :root, .classe, [attr='valor']. */
+function casaSimples(simples: string, el: ElementoSim): boolean {
+  let resto = simples.trim();
+  if (resto === ':root') return el.tag === 'html';
+  const tag = resto.match(/^[a-z]+/);
+  if (tag) {
+    if (tag[0] !== el.tag) return false;
+    resto = resto.slice(tag[0].length);
+  }
+  for (const parte of resto.matchAll(
+    /\.([a-z-]+)|\[([a-z-]+)='([^']+)'\]/g,
+  )) {
+    if (parte[1] && !el.classes.includes(parte[1])) return false;
+    if (parte[2] && el.attrs[parte[2]] !== parte[3]) return false;
+  }
+  return true;
+}
+function especificidade(seletor: string): [number, number] {
+  const classes =
+    (seletor.match(/\.[a-z-]+|\[[a-z-]+='[^']+'\]|:root/g) ?? []).length;
+  const elementos = (seletor.match(/(^|\s)html(?=[.[\s]|$)/g) ?? []).length;
+  return [classes, elementos];
+}
+/* Seletor com descendente: último simples no elemento, o resto
+   em algum ancestral (a cadeia aqui é html > painel > texto). */
+function casaSeletor(
+  seletor: string,
+  el: ElementoSim,
+  ancestrais: ElementoSim[],
+): boolean {
+  if (
+    /[>+~:#]/.test(
+      seletor
+        .replace(/\[([a-z-]+)='([^']+)'\]/g, '')
+        .replace(/:root/g, ''),
+    )
+  ) {
+    return false;
+  }
+  const partes = seletor.trim().split(/\s+/);
+  if (!casaSimples(partes[partes.length - 1], el)) return false;
+  return partes
+    .slice(0, -1)
+    .every((parte) => ancestrais.some((anc) => casaSimples(parte, anc)));
+}
+
+/* Variáveis computadas do elemento: herança, regras por
+   especificidade/ordem, estilo inline por cima, var() resolvido
+   no próprio elemento. */
+function varsComputadas(
+  el: ElementoSim,
+  ancestrais: ElementoSim[],
+  herdadas: Record<string, string>,
+  inline: Record<string, string>,
+): Record<string, string> {
+  const aplicadas: { vars: Record<string, string>; chave: string }[] = [];
+  for (const regra of regrasVar) {
+    for (const seletor of regra.seletores) {
+      if (casaSeletor(seletor, el, ancestrais)) {
+        const [c, e] = especificidade(seletor);
+        aplicadas.push({
+          vars: regra.vars,
+          chave: `${String(c).padStart(3, '0')}-${e}-${String(regra.ordem).padStart(5, '0')}`,
+        });
+      }
+    }
+  }
+  aplicadas.sort((a, b) => a.chave.localeCompare(b.chave));
+  const brutas: Record<string, string> = { ...herdadas };
+  for (const aplicada of aplicadas) Object.assign(brutas, aplicada.vars);
+  Object.assign(brutas, inline);
+  const resolvidas: Record<string, string> = {};
+  const resolver = (nome: string, vistos: Set<string>): string => {
+    if (resolvidas[nome]) return resolvidas[nome];
+    const bruto = brutas[nome] ?? '';
+    const valor = bruto.replace(
+      /var\((--dalet-[a-z0-9-]+)\)/g,
+      (_todo, ref: string) =>
+        vistos.has(ref) ? '' : resolver(ref, new Set([...vistos, nome])),
+    );
+    resolvidas[nome] = valor;
+    return valor;
+  };
+  for (const nome of Object.keys(brutas)) resolver(nome, new Set());
+  return resolvidas;
+}
+
+/* Resolve a combinação: tema no <html>, cor do painel (ou
+   padrão) no contêiner, cor do Aa nos atributos do <html>. */
+function resolverCombinacao(
+  tema: string | null,
+  corPainel: (typeof PANEL_COLORS)[number] | null,
+  corAa: string | null,
+): { fundo: string; vars: Record<string, string> } {
+  const html: ElementoSim = {
+    tag: 'html',
+    classes: tema === 'dark' || tema === 'black' ? ['dark'] : [],
+    attrs: {
+      ...(tema ? { 'data-dalet-theme': tema } : {}),
+      ...(corAa
+        ? {
+            'data-dalet-reader-text-color': corAa,
+            'data-dalet-reader-heading-color': corAa,
+            'data-dalet-linked-color': corAa,
+          }
+        : {}),
+    },
+  };
+  const varsHtml = varsComputadas(html, [], {}, {});
+  const painel: ElementoSim = {
+    tag: 'div',
+    classes: [],
+    attrs: corPainel
+      ? { 'data-dalet-panel-modo': corPainel.modo }
+      : {},
+  };
+  const varsPainel = varsComputadas(
+    painel,
+    [html],
+    varsHtml,
+    corPainel ? panelColorVars(corPainel) : {},
+  );
+  return {
+    fundo: corPainel ? corPainel.fundo : varsHtml['--dalet-surface'],
+    vars: varsPainel,
+  };
+}
+
+const TOKENS_LEITURA = [
+  '--dalet-reader-text',
+  '--dalet-reader-heading',
+  '--dalet-linked-word',
+  '--dalet-verse-number',
+  '--dalet-olive-950',
+  '--dalet-gold-700',
+] as const;
+let combinacoes = 0;
+let piorFolga = Infinity;
+let piorCombinacao = '';
+for (const tema of [null, 'linen', 'dark', 'black']) {
+  for (const corPainel of [null, ...PANEL_COLORS]) {
+    for (const corAa of [null, ...CORES_AA]) {
+      const { fundo, vars } = resolverCombinacao(tema, corPainel, corAa);
+      combinacoes += 1;
+      for (const token of TOKENS_LEITURA) {
+        const folga = contrast(vars[token], fundo) - 4.5;
+        if (folga < piorFolga) {
+          piorFolga = folga;
+          piorCombinacao = `tema ${tema ?? 'claro'} × painel ${corPainel?.nome ?? 'padrão'} × Aa ${corAa ?? 'padrão'} × ${token} ${vars[token]} sobre ${fundo}`;
+        }
+      }
+    }
+  }
+}
+check(
+  `cascata tema × painel × Aa: ${combinacoes} combinações legíveis (pior folga ${piorFolga.toFixed(2)} em ${piorCombinacao})`,
+  piorFolga >= 0,
+);
+
+/* A combinação exata do print das 16:12: tema escuro, painel
+   claro creme no Workspace, Aa padrão. */
+for (const nomeCreme of ['Pergaminho', 'Marfim', 'Linho']) {
+  const cor = PANEL_COLORS.find((c) => c.nome === nomeCreme)!;
+  const { fundo, vars } = resolverCombinacao('dark', cor, null);
+  const numeros = TOKENS_LEITURA.map(
+    (token) => `${token.replace('--dalet-', '')} ${vars[token]} ${contrast(vars[token], fundo).toFixed(1)}:1`,
+  ).join(', ');
+  check(
+    `print 16:12 tema escuro + painel ${nomeCreme} (${fundo}): ${numeros}`,
+    vars['--dalet-reader-text'] === '#1C2119' &&
+      vars['--dalet-reader-heading'] === '#7A2434' &&
+      TOKENS_LEITURA.every(
+        (token) => contrast(vars[token], fundo) >= 4.5,
+      ),
+  );
+}
+/* O inverso: tema claro + painel escuro, Aa padrão e com cor. */
+for (const nomeEscuro of ['Oliva profundo', 'Noite']) {
+  const cor = PANEL_COLORS.find((c) => c.nome === nomeEscuro)!;
+  for (const corAa of [null, 'vinho']) {
+    const { fundo, vars } = resolverCombinacao(null, cor, corAa);
+    check(
+      `inverso tema claro + painel ${nomeEscuro} (${fundo}) Aa ${corAa ?? 'padrão'}: texto ${vars['--dalet-reader-text']} ${contrast(vars['--dalet-reader-text'], fundo).toFixed(1)}:1, subtítulo ${vars['--dalet-reader-heading']} ${contrast(vars['--dalet-reader-heading'], fundo).toFixed(1)}:1`,
+      TOKENS_LEITURA.every(
+        (token) => contrast(vars[token], fundo) >= 4.5,
+      ),
+    );
+  }
+}
+/* Painel padrão segue o tema nos dois modos (Modo Simples). */
+check(
+  'painel padrão em tema escuro: texto claro sobre fundo escuro do tema',
+  (() => {
+    const { fundo, vars } = resolverCombinacao('dark', null, null);
+    return (
+      vars['--dalet-reader-text'] === '#F0EDE4' &&
+      contrast(vars['--dalet-reader-text'], fundo) >= 4.5
+    );
+  })(),
 );
 
 console.log(`\n${passed} verificações de cores de painel passaram.`);
