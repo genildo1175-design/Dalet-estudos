@@ -23,6 +23,25 @@
  * `scripts/check-caderno.ts` rodar fora do navegador.
  */
 
+import {
+  blocosDaEntrada,
+  blocosDoTextoPuro,
+  blocosParaMarkdown,
+  sanearBlocos,
+  textoPuroDosBlocos,
+  type CadernoBloco,
+} from './cadernoFormato';
+
+export type { CadernoBloco, CadernoTrecho } from './cadernoFormato';
+export {
+  CADERNO_CORES,
+  blocosDaEntrada,
+  blocosDoTextoPuro,
+  blocosParaHtml,
+  blocosParaMarkdown,
+  textoPuroDosBlocos,
+} from './cadernoFormato';
+
 export const CADERNO_STORAGE_KEY = 'dalet_caderno_v1';
 
 export type CadernoTipo =
@@ -102,14 +121,43 @@ export const CADERNO_TABELAS_MAX = 10;
 export const CADERNO_TABELA_LINHAS_MAX = 30;
 export const CADERNO_TABELA_COLUNAS_MAX = 8;
 export interface CadernoAnexo { nome: string; tipo: string; tamanho: number; dados: string }
-export interface CadernoVersao { em: string; titulo: string; corpo: string }
+export interface CadernoVersao {
+  em: string;
+  titulo: string;
+  corpo: string;
+  corpoFormatado?: CadernoBloco[];
+}
+/**
+ * Lugar do Atlas ligado à anotação (Modo Estudo): cartão com o
+ * nome e o ponto, que abre o Atlas no lugar — sem copiar mapa
+ * nem duplicar o Atlas. Os dados vêm da base de lugares que já
+ * existe (`atlas/biblePlacesData.ts`, CC BY 4.0); aqui fica só a
+ * ligação guardada na anotação.
+ */
+export interface CadernoLugar {
+  id: string;
+  nome: string;
+  tipo: string;
+  nomeModerno: string | null;
+  lat: number;
+  lng: number;
+  totalReferencias: number;
+}
+/** Lugar oferecido para inserir (vem da base do Atlas). */
+export interface CadernoLugarOpcao extends CadernoLugar {
+  referencias: { bookId: string; chapter: number; verse: number }[];
+}
+export const CADERNO_LUGARES_MAX = 12;
 export interface CadernoNo { id: string; texto: string; paiId: string | null }
 
 export interface CadernoEntrada {
   id: string;
   tipo: CadernoTipo;
   titulo: string;
+  /** Texto puro equivalente (busca, IA, telas antigas). */
   corpo: string;
+  /** Formatação guardada em blocos; vazio = texto puro antigo. */
+  corpoFormatado: CadernoBloco[];
   /** Referência legível, ex.: "Romanos 8:28". */
   referencia: string;
   bookId: string | null;
@@ -137,6 +185,8 @@ export interface CadernoEntrada {
   nos: CadernoNo[];
   tabelas: CadernoTabela[];
   desenhos: CadernoDesenho[];
+  /** Lugares do Atlas ligados à anotação (cartões). */
+  lugares: CadernoLugar[];
 }
 
 export interface CadernoColecao {
@@ -215,6 +265,7 @@ export function sanearEntrada(raw: unknown): CadernoEntrada | null {
     tipo,
     titulo: texto(raw.titulo, 300).trim() || CADERNO_TIPO_LABELS[tipo],
     corpo: texto(raw.corpo),
+    corpoFormatado: sanearBlocos(raw.corpoFormatado),
     referencia: texto(raw.referencia, 200).trim(),
     bookId: texto(raw.bookId, 20).trim() || null,
     chapter: inteiroPositivo(raw.chapter),
@@ -246,6 +297,7 @@ export function sanearEntrada(raw: unknown): CadernoEntrada | null {
     versoes: Array.isArray(raw.versoes)
       ? raw.versoes.filter(objeto).map((v) => ({
           em: texto(v.em, 40), titulo: texto(v.titulo, 300), corpo: texto(v.corpo),
+          corpoFormatado: sanearBlocos(v.corpoFormatado),
         })).slice(0, MAX_VERSOES)
       : [],
     nos: Array.isArray(raw.nos)
@@ -278,6 +330,21 @@ export function sanearEntrada(raw: unknown): CadernoEntrada | null {
         })).filter((d) => d.id && d.dados.startsWith('data:image/') &&
           d.dados.length <= CADERNO_DESENHO_MAX_CHARS)
         .slice(0, CADERNO_DESENHOS_MAX)
+      : [],
+    lugares: Array.isArray(raw.lugares)
+      ? raw.lugares.filter(objeto).map((l) => ({
+          id: texto(l.id, 100).trim(),
+          nome: texto(l.nome, 160).trim(),
+          tipo: texto(l.tipo, 60).trim(),
+          nomeModerno: texto(l.nomeModerno, 160).trim() || null,
+          lat: typeof l.lat === 'number' && Number.isFinite(l.lat) ? l.lat : 0,
+          lng: typeof l.lng === 'number' && Number.isFinite(l.lng) ? l.lng : 0,
+          totalReferencias:
+            typeof l.totalReferencias === 'number' && l.totalReferencias >= 0
+              ? Math.floor(l.totalReferencias) : 0,
+        })).filter((l) => l.id && l.nome &&
+          Math.abs(l.lat) <= 90 && Math.abs(l.lng) <= 180)
+        .slice(0, CADERNO_LUGARES_MAX)
       : [],
   };
 }
@@ -341,6 +408,7 @@ function entradaMigrada(parcial: Partial<CadernoEntrada> & { id: string; tipo: C
     verse: null, tags: [], pasta: '', projetoId: null, fixado: false,
     criadoEm: agora, atualizadoEm: agora, excluidoEm: null, extra: {},
     tarefas: [], ligacoes: [], anexos: [], versoes: [], nos: [], tabelas: [], desenhos: [],
+    corpoFormatado: [], lugares: [],
     ...parcial,
   })!;
 }
@@ -604,7 +672,10 @@ export function atualizarEntrada(
   const agora = new Date().toISOString();
   const mudouTexto =
     (mudancas.titulo !== undefined && mudancas.titulo !== entrada.titulo) ||
-    (mudancas.corpo !== undefined && mudancas.corpo !== entrada.corpo);
+    (mudancas.corpo !== undefined && mudancas.corpo !== entrada.corpo) ||
+    (mudancas.corpoFormatado !== undefined &&
+      JSON.stringify(mudancas.corpoFormatado) !==
+        JSON.stringify(entrada.corpoFormatado));
   return sanearEntrada({
     ...entrada,
     ...mudancas,
@@ -612,7 +683,8 @@ export function atualizarEntrada(
     criadoEm: entrada.criadoEm,
     atualizadoEm: agora,
     versoes: mudouTexto
-      ? [{ em: entrada.atualizadoEm, titulo: entrada.titulo, corpo: entrada.corpo },
+      ? [{ em: entrada.atualizadoEm, titulo: entrada.titulo, corpo: entrada.corpo,
+           corpoFormatado: entrada.corpoFormatado },
          ...entrada.versoes].slice(0, MAX_VERSOES)
       : entrada.versoes,
   })!;
@@ -663,6 +735,7 @@ export function buscarEntradas(base: CadernoBase, filtro: FiltroCaderno = {}): C
         ...e.tarefas.map((t) => t.texto),
         ...e.nos.map((n) => n.texto),
         ...e.tabelas.flatMap((t) => [t.titulo, ...t.linhas.flat()]),
+        ...e.lugares.flatMap((l) => [l.nome, l.nomeModerno ?? '', l.tipo]),
       ].join('\n'));
       if (!termos.every((t) => feno.includes(t))) return false;
     }
@@ -826,7 +899,22 @@ export function entradaParaMarkdown(e: CadernoEntrada): string {
   if (e.tipo === 'memorizacao') {
     linhas.push(`**Frente:** ${e.extra.frente ?? ''}`, '', `**Verso:** ${e.extra.verso ?? ''}`, '');
   }
-  if (e.corpo) linhas.push(e.corpo, '');
+  if (e.extra.versiculoTexto) {
+    linhas.push(`> ${e.extra.versiculoTexto}`, '');
+    if (e.referencia) linhas.push(`> — ${e.referencia}`, '');
+  }
+  if (e.corpo) linhas.push(blocosParaMarkdown(blocosDaEntrada(e)), '');
+  if (e.lugares.length) {
+    linhas.push('**Lugares do Atlas**', '');
+    for (const lugar of e.lugares) {
+      linhas.push(
+        `- ${lugar.nome}${lugar.tipo ? ` (${lugar.tipo})` : ''}` +
+        `${lugar.nomeModerno ? ` — hoje: ${lugar.nomeModerno}` : ''}` +
+        ` · ${lugar.lat.toFixed(4)}, ${lugar.lng.toFixed(4)}`,
+      );
+    }
+    linhas.push('');
+  }
   if (e.tarefas.length) {
     linhas.push(...e.tarefas.map((t) => `- [${t.feita ? 'x' : ' '}] ${t.texto}`), '');
   }
@@ -873,3 +961,167 @@ export const CADERNO_MODELOS: Record<string, { titulo: string; corpo: string }> 
     corpo: 'Título:\n\nResumo:\n\nIntrodução:\n\nDesenvolvimento:\n\nConclusão:\n\nReferências:',
   },
 };
+
+/**
+ * Grava uma entrada na base única (cria ou atualiza com histórico),
+ * trazendo pasta e etiquetas novas para as listas guardadas.
+ * É o caminho único de salvar: Caderno, editor do versículo,
+ * faixa do capítulo e painel do Workspace usam o mesmo.
+ */
+export function gravarEntradaNaBase(
+  base: CadernoBase, entrada: CadernoEntrada,
+): CadernoBase {
+  const existente = base.entradas.find((e) => e.id === entrada.id);
+  const final = existente ? atualizarEntrada(existente, entrada) : entrada;
+  return {
+    ...base,
+    entradas: existente
+      ? base.entradas.map((e) => (e.id === entrada.id ? final : e))
+      : [final, ...base.entradas],
+    pastas: final.pasta && !base.pastas.includes(final.pasta)
+      ? [...base.pastas, final.pasta] : base.pastas,
+    etiquetas: [...new Set([...base.etiquetas, ...final.tags])],
+  };
+}
+
+export interface AlvoVersiculo {
+  bookId: string;
+  chapter: number;
+  verse: number;
+  referencia: string;
+  /** Texto do versículo citado na anotação (tradução aberta). */
+  versiculoTexto?: string;
+  traducao?: string;
+}
+
+/** Id único da anotação do versículo (o mesmo da migração). */
+export function idAnotacaoVersiculo(
+  bookId: string, chapter: number, verse: number,
+): string {
+  return `legado:versiculo:${bookId}:${chapter}:${verse}`;
+}
+
+function acharAnotacaoVersiculo(
+  base: CadernoBase, alvo: AlvoVersiculo,
+): CadernoEntrada | null {
+  const id = idAnotacaoVersiculo(alvo.bookId, alvo.chapter, alvo.verse);
+  const pelaChave = base.entradas.find((e) => e.id === id);
+  if (pelaChave) return pelaChave;
+  const ligadas = base.entradas.filter((e) =>
+    !e.excluidoEm && e.tipo === 'anotacao' &&
+    e.bookId === alvo.bookId && e.chapter === alvo.chapter &&
+    e.verse === alvo.verse);
+  ligadas.sort((a, b) => (a.atualizadoEm < b.atualizadoEm ? 1 : -1));
+  return ligadas[0] ?? null;
+}
+
+/**
+ * A anotação do versículo é UMA só: a que nasce no lápis do
+ * versículo é a mesma do Caderno, da faixa do capítulo e do
+ * painel do Workspace. Se já existe (inclusive a migrada da nota
+ * antiga do Leitor), abre ela; se não, prepara uma nova ligada à
+ * referência, com o texto do versículo citado — nada é gravado
+ * até salvar.
+ */
+export function entradaDoVersiculo(
+  base: CadernoBase, alvo: AlvoVersiculo,
+): CadernoEntrada {
+  const existente = acharAnotacaoVersiculo(base, alvo);
+  const extra = {
+    ...(existente?.extra ?? {}),
+    ...(alvo.versiculoTexto ? { versiculoTexto: alvo.versiculoTexto } : {}),
+    ...(alvo.traducao ? { traducao: alvo.traducao } : {}),
+  };
+  if (existente) {
+    return {
+      ...existente,
+      excluidoEm: null,
+      referencia: existente.referencia || alvo.referencia,
+      extra,
+    };
+  }
+  return criarEntrada({
+    id: idAnotacaoVersiculo(alvo.bookId, alvo.chapter, alvo.verse),
+    tipo: 'anotacao',
+    titulo: alvo.referencia,
+    referencia: alvo.referencia,
+    bookId: alvo.bookId,
+    chapter: alvo.chapter,
+    verse: alvo.verse,
+    extra,
+  });
+}
+
+/**
+ * Espelho do texto puro: quando a anotação do versículo é salva
+ * numa tela antiga do Leitor (painel de estudo, modo de
+ * marcação), o mesmo texto entra na base única — e vice-versa o
+ * editor grava o texto puro na chave antiga do Leitor. Texto
+ * igual não mexe em nada (a formatação fica); texto diferente
+ * vira blocos de texto puro. Esvaziar apaga a anotação simples;
+ * se ela tem tabela, desenho, lugar etc., só o texto sai.
+ */
+export function aplicarTextoVersiculo(
+  base: CadernoBase, alvo: AlvoVersiculo & { texto: string },
+): CadernoBase {
+  const existente = acharAnotacaoVersiculo(base, alvo);
+  const texto = alvo.texto.trim();
+  if (!texto) {
+    if (!existente) return base;
+    const temExtra = existente.tabelas.length > 0 ||
+      existente.desenhos.length > 0 || existente.anexos.length > 0 ||
+      existente.lugares.length > 0 || existente.tarefas.length > 0 ||
+      existente.nos.length > 0 || existente.ligacoes.length > 0;
+    if (temExtra) {
+      return gravarEntradaNaBase(base, {
+        ...existente, corpo: '', corpoFormatado: [],
+      });
+    }
+    return {
+      ...base,
+      entradas: base.entradas.filter((e) => e.id !== existente.id),
+      tumulosLegado: existente.id.startsWith('legado:')
+        ? [...new Set([...base.tumulosLegado, existente.id])]
+        : base.tumulosLegado,
+    };
+  }
+  if (existente && existente.corpo.trim() === texto && !existente.excluidoEm) {
+    return base;
+  }
+  const entrada = entradaDoVersiculo(base, alvo);
+  return gravarEntradaNaBase(base, {
+    ...entrada,
+    titulo: entrada.titulo || alvo.referencia,
+    referencia: alvo.referencia,
+    corpo: texto,
+    corpoFormatado: blocosDoTextoPuro(texto),
+  });
+}
+
+/** Converte um lugar da base do Atlas para a opção do editor. */
+export function lugarOpcaoDeAtlas(lugar: {
+  id: string;
+  name: string;
+  kind: string;
+  modernName: string | null;
+  lat: number;
+  lng: number;
+  refs: { bookId: string; chapter: number; verse: number }[];
+  refCount: number;
+}): CadernoLugarOpcao {
+  return {
+    id: lugar.id,
+    nome: lugar.name,
+    tipo: lugar.kind,
+    nomeModerno: lugar.modernName,
+    lat: lugar.lat,
+    lng: lugar.lng,
+    totalReferencias: lugar.refCount,
+    referencias: lugar.refs,
+  };
+}
+
+/** Texto puro da entrada a partir dos blocos (salvar do editor). */
+export function corpoDosBlocos(blocos: CadernoBloco[]): string {
+  return textoPuroDosBlocos(blocos);
+}

@@ -11,10 +11,38 @@
  * arquivo no programa de slides e arruma lá.
  */
 import { rotuloModelo, type CadernoEntrada } from './cadernoBase';
+import {
+  blocosDaEntrada,
+  cadernoCor,
+  type CadernoAlinhamento,
+  type CadernoBloco,
+  type CadernoTrecho,
+} from './cadernoFormato';
 
+export interface SlideTrecho {
+  texto: string;
+  negrito?: boolean;
+  italico?: boolean;
+  sublinhado?: boolean;
+  riscado?: boolean;
+  /** Tamanho em centésimos de ponto (OOXML), já escalado. */
+  tamanho?: number;
+  /** Cor da fonte em hex sem # (tom de fundo claro). */
+  cor?: string;
+  /** Cor do marca-texto em hex sem #. */
+  marca?: string;
+}
+export interface SlideParagrafo {
+  alinhamento: CadernoAlinhamento;
+  trechos: SlideTrecho[];
+}
 export interface SlideCaderno {
   titulo: string;
+  /** Título com a formatação do bloco de título, quando houver. */
+  tituloTrechos?: SlideTrecho[];
   linhas: string[];
+  /** Parágrafos formatados; quando presente, manda nas linhas. */
+  paragrafos?: SlideParagrafo[];
   /** Imagem embutida (data:image/...) quando o slide é um desenho. */
   imagem?: string;
 }
@@ -36,34 +64,112 @@ export function slidesDaEntrada(
     ].filter(Boolean),
   }];
 
-  const secoesDoTexto = (texto: string): SlideCaderno[] => {
+  const trechoSlide = (t: CadernoTrecho): SlideTrecho => ({
+    texto: t.texto,
+    negrito: t.negrito,
+    italico: t.italico,
+    sublinhado: t.sublinhado,
+    riscado: t.riscado,
+    tamanho: t.tamanho === 'pequeno' ? 1500
+      : t.tamanho === 'grande' ? 2200
+      : t.tamanho === 'muito-grande' ? 2600 : undefined,
+    cor: cadernoCor(t.cor)?.fonteClaro.replace('#', ''),
+    marca: cadernoCor(t.marca)?.marcaClaro.replace('#', ''),
+  });
+  const paragrafoSlide = (bloco: CadernoBloco, prefixo = ''): SlideParagrafo => ({
+    alinhamento: bloco.alinhamento,
+    trechos: [
+      ...(prefixo ? [{ texto: prefixo }] : []),
+      ...bloco.trechos.map(trechoSlide),
+    ],
+  });
+
+  /**
+   * Seções a partir dos blocos formatados: título/subtítulo do
+   * texto abre slide novo; o resto vira parágrafo formatado
+   * (negrito, cor, marca, tamanho e alinhamento acompanham).
+   * Texto puro antigo entra pelos mesmos blocos, com a quebra
+   * de sempre (linha terminada em ":" e "1." também abrem seção).
+   */
+  const secoesDosBlocos = (blocos: CadernoBloco[]): SlideCaderno[] => {
     const secoes: SlideCaderno[] = [];
     let atual: SlideCaderno | null = null;
+    let numero = 0;
     const empurrar = () => {
-      if (atual && (atual.linhas.length > 0 || secoes.length === 0)) secoes.push(atual);
+      if (atual && ((atual.paragrafos?.length ?? 0) > 0 || secoes.length === 0)) {
+        secoes.push(atual);
+      }
       atual = null;
     };
-    for (const bruta of texto.split('\n')) {
-      const linha = bruta.trim();
-      if (!linha) continue;
-      const ehTitulo =
-        /^#{1,3}\s/.test(linha) ||
-        /^\d+[.)]\s+\S/.test(linha) ||
-        (/:\s*$/.test(linha) && linha.length <= 60);
-      if (ehTitulo) {
-        empurrar();
-        atual = { titulo: linha.replace(/^#{1,3}\s*/, '').replace(/:\s*$/, ''), linhas: [] };
+    const abrir = (titulo: string, blocoTitulo?: CadernoBloco) => {
+      empurrar();
+      atual = {
+        titulo,
+        tituloTrechos: blocoTitulo?.trechos.map(trechoSlide),
+        linhas: [],
+        paragrafos: [],
+      };
+      numero = 0;
+    };
+    const fila: CadernoBloco[] = [];
+    for (const bloco of blocos) {
+      // Texto puro antigo: "Introdução:\nDeus trabalha…" num
+      // parágrafo só — a linha-título abre a seção, como antes.
+      const textoBloco = bloco.trechos.map((t) => t.texto).join('');
+      const linhasBloco = textoBloco.split('\n');
+      const simples = bloco.trechos.every((t) =>
+        !t.negrito && !t.cor && !t.marca && !t.tamanho);
+      if (bloco.tipo === 'paragrafo' && simples && linhasBloco.length > 1 &&
+          linhasBloco.some((l) =>
+            /^\d+[.)]\s+\S/.test(l.trim()) ||
+            (/ :\s*$/.test(` ${l.trim()}`) && l.trim().length <= 60))) {
+        for (const linha of linhasBloco) {
+          if (linha.trim()) {
+            fila.push({
+              tipo: 'paragrafo', alinhamento: bloco.alinhamento,
+              trechos: [{ texto: linha.trim() }],
+            });
+          }
+        }
       } else {
-        if (!atual) atual = { titulo: entrada.titulo, linhas: [] };
-        atual.linhas.push(linha.replace(/^[-•]\s*/, ''));
-        if (atual.linhas.length >= MAX_LINHAS_POR_SLIDE) empurrar();
+        fila.push(bloco);
       }
     }
+    for (const bloco of fila) {
+      const texto = bloco.trechos.map((t) => t.texto).join('').trim();
+      if (!texto) continue;
+      const tituloPuro =
+        bloco.tipo === 'paragrafo' &&
+        (/^\d+[.)]\s+\S/.test(texto) ||
+          (/ :\s*$/.test(` ${texto}`) && texto.length <= 60));
+      if (bloco.tipo === 'titulo' || bloco.tipo === 'subtitulo') {
+        abrir(texto, bloco);
+        continue;
+      }
+      if (tituloPuro && bloco.trechos.every((t) =>
+        !t.negrito && !t.cor && !t.marca && !t.tamanho)) {
+        abrir(texto.replace(/:\s*$/, ''));
+        continue;
+      }
+      if (!atual) abrir(entrada.titulo);
+      const prefixo = bloco.tipo === 'lista' ? '• '
+        : bloco.tipo === 'lista-numerada' ? `${(numero += 1)}. `
+        : bloco.tipo === 'citacao' ? '“' : '';
+      const paragrafo = paragrafoSlide(bloco, prefixo);
+      if (bloco.tipo === 'citacao') {
+        paragrafo.trechos = paragrafo.trechos.map((t) => ({ ...t, italico: true }));
+        paragrafo.trechos.push({ texto: '”', italico: true });
+      }
+      atual!.paragrafos!.push(paragrafo);
+      atual!.linhas.push(texto);
+      if (atual!.paragrafos!.length >= MAX_LINHAS_POR_SLIDE) empurrar();
+    }
     empurrar();
-    return secoes.filter((s) => s.linhas.length > 0 || s.titulo !== entrada.titulo);
+    return secoes.filter((x) =>
+      (x.paragrafos?.length ?? 0) > 0 || x.titulo !== entrada.titulo);
   };
 
-  slides.push(...secoesDoTexto(entrada.corpo));
+  slides.push(...secoesDosBlocos(blocosDaEntrada(entrada)));
 
   for (const tabela of entrada.tabelas) {
     slides.push({
@@ -74,6 +180,13 @@ export function slidesDaEntrada(
   entrada.desenhos.forEach((d, i) => {
     slides.push({ titulo: `Desenho ${i + 1}`, linhas: [], imagem: d.dados });
   });
+  if (entrada.lugares.length > 0) {
+    slides.push({
+      titulo: 'Lugares do Atlas',
+      linhas: entrada.lugares.map((l) =>
+        `${l.nome}${l.nomeModerno ? ` — hoje: ${l.nomeModerno}` : ''}`),
+    });
+  }
 
   // Projeto: cada anotação do projeto vira seção da apresentação.
   for (const filha of filhas) {
@@ -81,7 +194,7 @@ export function slidesDaEntrada(
       titulo: filha.titulo,
       linhas: [filha.referencia].filter(Boolean),
     });
-    slides.push(...secoesDoTexto(filha.corpo).map((s) => ({
+    slides.push(...secoesDosBlocos(blocosDaEntrada(filha)).map((s) => ({
       ...s,
       titulo: s.titulo === entrada.titulo ? filha.titulo : s.titulo,
     })));
@@ -195,11 +308,34 @@ function xml(texto: string): string {
 }
 
 function paragrafo(texto: string, tamanho: number, negrito: boolean, cor: string): string {
-  return '<a:p><a:pPr><a:lnSpc><a:spcPct val="110000"/></a:lnSpc></a:pPr>' +
-    `<a:r><a:rPr lang="pt-BR" sz="${tamanho}"${negrito ? ' b="1"' : ''}>` +
-    `<a:solidFill><a:srgbClr val="${cor}"/></a:solidFill>` +
-    '<a:latin typeface="Georgia"/></a:rPr>' +
-    `<a:t>${xml(texto)}</a:t></a:r></a:p>`;
+  return paragrafoFormatado(
+    { alinhamento: 'esquerda', trechos: [{ texto, negrito, cor }] },
+    tamanho,
+  );
+}
+
+const ALINHAMENTO_OOXML: Record<CadernoAlinhamento, string> = {
+  esquerda: 'l', centro: 'ctr', direita: 'r', justificado: 'just',
+};
+
+/** Parágrafo com a formatação da anotação (trecho a trecho). */
+function paragrafoFormatado(p: SlideParagrafo, tamanhoBase: number): string {
+  const trechos = p.trechos.map((t) => {
+    const atributos =
+      ` lang="pt-BR" sz="${t.tamanho ?? tamanhoBase}"` +
+      (t.negrito ? ' b="1"' : '') +
+      (t.italico ? ' i="1"' : '') +
+      (t.sublinhado ? ' u="sng"' : '') +
+      (t.riscado ? ' strike="sngStrike"' : '');
+    const marca = t.marca
+      ? `<a:highlight><a:srgbClr val="${t.marca}"/></a:highlight>` : '';
+    return `<a:r><a:rPr${atributos}>` +
+      `<a:solidFill><a:srgbClr val="${t.cor ?? '33301F'}"/></a:solidFill>` +
+      `${marca}<a:latin typeface="Georgia"/></a:rPr>` +
+      `<a:t>${xml(t.texto)}</a:t></a:r>`;
+  }).join('');
+  return `<a:p><a:pPr algn="${ALINHAMENTO_OOXML[p.alinhamento]}">` +
+    `<a:lnSpc><a:spcPct val="110000"/></a:lnSpc></a:pPr>${trechos}</a:p>`;
 }
 
 function caixaTexto(
@@ -220,9 +356,19 @@ function slideXml(slide: SlideCaderno, capa: boolean, temImagem: boolean): strin
     '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>' +
     '<a:solidFill><a:srgbClr val="4A5320"/></a:solidFill><a:ln><a:noFill/></a:ln></p:spPr></p:sp>',
     caixaTexto(3, 'Título', 685800, capa ? 2286000 : 457200, 10820400, capa ? 1371600 : 914400,
-      [paragrafo(slide.titulo || 'Sem título', capa ? 4000 : 3200, true, '2E3316')]),
+      [slide.tituloTrechos?.length
+        ? paragrafoFormatado(
+            { alinhamento: 'esquerda',
+              trechos: slide.tituloTrechos.map((t) => ({ negrito: true, ...t })) },
+            capa ? 4000 : 3200)
+        : paragrafo(slide.titulo || 'Sem título', capa ? 4000 : 3200, true, '2E3316')]),
   ];
-  if (slide.linhas.length > 0) {
+  if (slide.paragrafos && slide.paragrafos.length > 0 && !capa) {
+    formas.push(caixaTexto(
+      4, 'Texto', 685800, 1463040, 10820400, 5029200,
+      slide.paragrafos.map((p) => paragrafoFormatado(p, 1800)),
+    ));
+  } else if (slide.linhas.length > 0) {
     formas.push(caixaTexto(
       4, 'Texto', 685800, capa ? 3657600 : 1463040, 10820400, capa ? 2286000 : 5029200,
       slide.linhas.map((l) => paragrafo(capa ? l : `• ${l}`, capa ? 2000 : 1800, false, '33301F')),
