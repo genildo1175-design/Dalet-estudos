@@ -1,6 +1,6 @@
 # Dalet Estudos — Documento de Continuidade
 
-**Última atualização:** 13 dez 2026 (plano da tela de leitura + Etapa 1: cartões acima do texto e barra direita completa, local, aguardando publicação)
+**Última atualização:** 16 dez 2026, noite (painel lendo o Henry completo — LOCAL, aguardando aprovação de Genildo para publicar; ver o fim deste documento)
 **Para quem é este documento:** qualquer IA ou desenvolvedor que for continuar o Dalet Estudos — aqui, no Google AI Studio (onde o app começou) ou em qualquer outro lugar. Leia este arquivo inteiro antes de mexer no código. Ele resume o que o app é, onde está tudo, o que já funciona com dados reais, o que ainda é demonstração, as regras combinadas com o dono do projeto e o roteiro do que falta, na ordem.
 
 > **Regra de ouro deste projeto:** nada de conteúdo inventado apresentado como pronto. Onde não há base real, a tela mostra estado honesto ("ainda não há…"). Toda contagem citada aqui foi verificada no servidor. Se algum número não bater com o que você encontrar, confie na verificação ao vivo (seção 8) e corrija este documento.
@@ -2054,3 +2054,126 @@ lotes seguintes (Gênesis 3 tem 16.009 palavras no original e
 pede lote próprio), prioridade frente a Mackintosh
 Êxodo–Deuteronômio, citações bíblicas nos lotes seguintes e
 "Continuar lendo" × tela própria.
+
+### Painel lendo o Henry completo (16 dez 2026, noite — publicação aprovada)
+
+Pedido de Genildo em 16 dez 2026 às 22:43 -03, depois de os lotes
+0001–0002 estarem na base (Gênesis 1–2 completos). Implementado
+localmente sobre `29aa908`, sem SQL novo. **Publicação aprovada
+por Genildo em 16 dez 2026 às 22:48 -03** (GitHub, deploy de
+produção na Vercel e verificação ao vivo nesta etapa). Decisão de coexistência aplicada: abas no mesmo
+cartão ("Resumo" × "Texto completo"), como recomendado no plano;
+"Continuar lendo" dentro da seção (não tela própria). As demais
+decisões (ordem dos livros, prioridade frente a Mackintosh
+Êxodo–Deuteronômio, citações nos lotes seguintes) seguem abertas.
+
+Desenho:
+
+- **Provedor preguiçoso** (`src/dalet/components/reader/henryCompletoProvider.ts`):
+  chama a RPC `dalet_full_commentary_chapter` pelo portal de dados
+  existente (`core/dataPortal.ts`), só com o livro/capítulo abertos
+  e só quando a aba Texto completo é aberta — nada baixa no Modo
+  Simples, fora do painel ou com o cartão fechado. Sem biblioteca
+  Supabase nova e sem chave nova. Cache de sessão em memória por
+  capítulo, só para capítulo com texto: ausência e erro não entram
+  no cache, para "tentar de novo" e lote novo funcionarem sem
+  fechar o aplicativo. Seção de outro livro/capítulo vinda numa
+  resposta é descartada no provedor, antes da tela.
+- **Cartão do Henry sempre presente** no painel Comentários
+  (primeiro, na ordem do catálogo), mesmo onde não há resumo local
+  — sem isso, Gênesis 2 (texto completo na base, sem condensado)
+  ficaria inalcançável. A abertura padrão do acordeão não mudou:
+  abre o primeiro autor com resumo na passagem. A contagem do
+  texto de abertura conta só autores com resumo. Outros 8 autores
+  e o restante do painel intocados.
+- **Abas** (`HenryCompletoPanel.tsx`): Resumo é o condensado atual,
+  intacto e sem rede (onde não há resumo, estado honesto na aba).
+  Texto completo mostra introdução + seções do capítulo na ordem
+  do original, com selo "Tradução por IA · não revisada" (o
+  `translation_label` da obra quando vier), autoria honesta por
+  seção (Matthew Henry; "continuadores de Henry", com nome quando
+  `attributed_author` vier, em Romanos–Apocalipse), título e faixa
+  de versículos clicável para o Leitor, citação de Henry rotulada
+  "em versão nossa", nota da tradução quando houver, e crédito da
+  obra com cobertura declarada (`coverage_declared`),
+  `source_edition` e licença vindos da base, com a frase de que a
+  tradução entra capítulo a capítulo — sem fingir Bíblia inteira
+  já traduzida. No escopo de versículo, a aba mostra o capítulo
+  inteiro e diz isso.
+- **Três estados honestos**: carregando; falha de consulta com
+  "Tentar de novo" (falha nunca vira ausência; o Resumo segue sem
+  rede); capítulo ainda sem tradução na base, sem promessa falsa.
+  Trocar de capítulo com o painel e a aba abertos consulta o
+  capítulo novo e descarta a resposta atrasada (resultado amarrado
+  à chave livro/capítulo + geração); cada seção tem chave React
+  única com obra, livro, capítulo, id e índice — o defeito de
+  vazamento corrigido em `scripts/check-comentarios.ts` não volta
+  pela aba nova.
+- **Seção longa**: dois primeiros parágrafos visíveis e
+  "Continuar lendo · mais N parágrafos" com o texto já baixado
+  (sem nova consulta), "Mostrar menos" para recolher. Referências
+  bíblicas no texto são clicáveis pelo componente existente
+  (`TextoComReferencias`), o mesmo dos outros autores. Sem
+  rolagem horizontal: texto com quebra de palavra longa.
+- **Etapa seguinte, declarada**: busca universal e marcadores de
+  cobertura do Henry completo (RPCs `search`/`coverage` já existem
+  na base, o painel ainda não usa); cache persistente/offline.
+
+Arquivos desta etapa (só estes no `git status`):
+
+- `src/dalet/components/reader/henryCompletoProvider.ts` (novo,
+  ~9,2 KB) — provedor, tipos, selo, autoria, chave única.
+- `src/dalet/components/reader/HenryCompletoPanel.tsx` (novo,
+  ~12,8 KB) — abas, estados, seções, "Continuar lendo".
+- `src/dalet/components/reader/ReaderStudyPanel.tsx` — cartão do
+  Henry permanente, Resumo intacto dentro da aba, contagem só de
+  resumos, subtítulo "Resumo e texto completo, lote a lote".
+- `scripts/check-henry-completo.ts` (novo, ~12,3 KB) — prova com
+  portal/fetch falsos, sem rede: RPC e argumentos, preguiçoso,
+  três estados, cache, anti-vazamento, chave única, autoria,
+  selo/estados no fonte do painel. Entrou no `npm run check` como
+  `npm run henry` (`package.json`).
+- `CONTINUIDADE.md` — este registro.
+
+Provas rodadas localmente:
+
+- `npm run check` inteiro verde (fronteiras, servidor, portal,
+  strong, referências, destinos, semântica, modo, biblioteca,
+  comentários 17, henry-completo 22, lint/`tsc`, build).
+- Build: pacote inicial idêntico ao de antes da etapa
+  (`index` 363,90 KB, gzip 110,56 KB — nenhum texto do Henry no
+  bundle; a RPC só aparece no chunk preguiçoso do painel).
+  `ReaderStudyPanel` (preguiçoso, só ao abrir ferramenta de
+  estudo) 60,74 → 70,77 KB (gzip 13,77 → 16,26 KB).
+- Fluxo contra a base real por leitura pública (chave anon pública
+  do bundle publicado, usada só em memória, nunca gravada nem
+  repetida): Gênesis 1 ok (introdução + 10 seções, faixas
+  1–2…31, 11.065 palavras), Gênesis 2 ok (introdução + 6 seções,
+  8.523 palavras), total 2 introduções + 16 seções e 19.588
+  palavras, autoria "henry" e selo da obra conferidos; Gênesis 3
+  e Romanos 8 devolvem o estado sem-tradução. Parágrafos do corpo
+  somam 75 e as citações 16 blocos (o `paragraph_count` da base
+  soma 85 contando citação em Gênesis 1; a tela não exibe essa
+  contagem).
+
+Limites honestos: **sem prova visual e sem prova no celular de
+Genildo** — a tela nova só foi provada por script, tipos, build e
+leitura pública da base. Não testado: rolagem e toque no celular,
+troca de capítulo com a aba aberta na tela de verdade, modo avião
+(falha de rede só por script), capítulo de continuadores
+(Romanos–Apocalipse ainda sem lote na base; o selo está provado
+por script, não por dado real).
+
+Teste exato para Genildo no celular, depois de publicar: abrir
+o aplicativo, ir a Gênesis 1, abrir
+Comentários, tocar em Matthew Henry e na aba "Texto completo" —
+deve aparecer o selo "Tradução por IA · não revisada", a
+introdução e as 10 seções (v. 1–2 até v. 31), cada uma com
+"Continuar lendo"; expandir uma seção e conferir que o texto
+continua sem travar nem rolar para o lado. Depois Gênesis 2:
+o cartão do Henry aparece mesmo sem resumo, a aba Resumo mostra o
+estado honesto e o Texto completo traz introdução + 6 seções
+(v. 1–3 até v. 21–25). Depois Gênesis 3: Texto completo mostra
+"ainda não há texto completo…", sem erro. Por fim, com a aba
+Texto completo aberta em Gênesis 1, trocar para Gênesis 2 pelo
+Leitor e conferir que nenhuma seção de Gênesis 1 fica na tela.
