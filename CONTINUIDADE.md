@@ -3083,3 +3083,53 @@ mexidos.
   em navegador nem no celular de Genildo: conferir depois de
   publicar (Assírios com crédito uma vez só na leitura, ficha
   igual, Babilônios com Ishtar).
+
+## Povos lote 3 — Egípcios em texto completo (17 dez 2026, publicação aprovada)
+
+Preparação aprovada por Genildo em 17 dez 2026 às 12:27 -03;
+publicação aprovada por ele em 17 dez 2026 às 12:33 -03. Separado do lote 0003 do Henry (seção própria
+acima, LOCAL aguardando aprovação para rodar; os 4 SQL seguem
+não rastreados e intactos, conferidos por hash antes e
+depois), das capas, do filtro cortado e das fontes
+manuscritas, não mexidos.
+
+- **Fonte:** W. M. Flinders Petrie (1853–1942), artigo
+  "EGYPT", *The International Standard Bible Encyclopaedia*,
+  edição de 1915, vol. II (*Clement—Heresh*), pp. 906–915,
+  exemplar impresso de 1915 no Internet Archive colacionado
+  com transcrição do mesmo texto; não é a republicação de
+  1939 nem a edição revisada de 1979–1995. Autor morto em
+  1942, antes de 1955. Tradução integral nossa por IA, não
+  revisada, com selo; crédito e aviso de fonte antiga uma
+  vez só. Teses datadas mantidas sem suavizar (raças
+  pré-históricas, cronologia longa, Êxodo por volta de
+  1220 a.C., juízos de época).
+- **Contagens por script:** original 10.956 palavras ×
+  tradução 10.992; 165 blocos dos dois lados (verbete e
+  sumário de 53 linhas, abertura, 53 títulos, 109
+  parágrafos, nenhuma tabela, nenhuma legenda de
+  ilustração achada, assinatura). Texto do aplicativo
+  10.981 palavras, **Texto completo 61 min** (a auditoria
+  estimava cerca de 8.500 palavras; a contagem real é
+  maior). Dúvidas e gralhas das transcrições registradas na
+  nota final de `~/workspace/povos-piloto/egipcios-completo.md`,
+  fora do repositório.
+- **Tela:** entra pela estrutura do piloto, um arquivo de
+  texto, metadado e carregador preguiçoso; abas Resumo ×
+  Texto completo nos dois lugares, tempo do cabeçalho e do
+  cartão pelas palavras reais, cobertura calculada **7 de
+  15**, outros 8 em estado honesto.
+- **Arquivos:** `src/dalet/data/povos/egipcios.ts` (novo,
+  chunk próprio fora do pacote inicial),
+  `src/dalet/data/povosTextoCompleto.ts` (metadado e
+  carregador), `src/dalet/components/PovoLeituraAbas.tsx`
+  (comentário de cobertura), `scripts/check-biblioteca.ts`
+  e esta seção.
+- **Provas:** `npm run check` inteiro verde; biblioteca com
+  362 verificações (cobertura 7 de 15, palavras e tempos de
+  Egípcios, 8 sem texto em estado honesto). Chunk próprio
+  de Egípcios com 68.145 bytes fora do pacote inicial
+  (367.131 bytes, igual ao anterior). Sem prova visual nem no celular de Genildo:
+  conferir depois de publicar (Egípcios nas
+  duas abas e nos dois lugares, 61 min, selo e crédito uma
+  vez só).
