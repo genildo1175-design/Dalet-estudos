@@ -89,6 +89,65 @@ export function minutosTextoCompletoPovo(povoId: string): number | null {
 }
 
 /**
+ * Campos da ficha nossa que formam o Resumo de um povo. Estrutural
+ * de propósito: este registro é core (data/) e não importa o
+ * contrato da feature Civilizações; quem chama passa o povo inteiro
+ * e só estes campos são lidos.
+ */
+export interface PovoResumoCampos {
+  historicalOrigin: string;
+  geographicLocation: string;
+  politicalOrganization: string;
+  customs: string;
+  religion: string;
+  economy: string;
+  relationsWithIsrael: string;
+  biblicalEvents: string[];
+}
+
+/**
+ * Minutos do Resumo de um povo, das palavras reais da ficha nossa
+ * (≈180 palavras/min). Fonte única: o catálogo da Biblioteca e a
+ * ficha do módulo Povos calculam o tempo do Resumo por aqui, para
+ * os dois lugares nunca divergirem.
+ */
+export function minutosResumoPovo(povo: PovoResumoCampos): number {
+  const palavras = [
+    povo.historicalOrigin,
+    povo.geographicLocation,
+    povo.politicalOrganization,
+    povo.customs,
+    povo.religion,
+    povo.economy,
+    povo.relationsWithIsrael,
+    ...povo.biblicalEvents,
+  ]
+    .join(' ')
+    .split(/\s+/)
+    .filter((palavra) => palavra.length > 0).length;
+  return Math.max(1, Math.round(palavras / 180));
+}
+
+/**
+ * Minutos da aba aberta de um povo — a correção do cabeçalho que
+ * ficava no tempo do Resumo com o Texto completo aberto (achado na
+ * verificação do piloto Persas, 17 dez 2026). Resumo: o tempo da
+ * ficha nossa, calculado por quem chama (minutosResumoPovo ou o
+ * catálogo). Texto completo: o tempo das palavras reais do texto
+ * completo; povo ainda sem texto completo mantém o tempo do
+ * Resumo, junto do estado honesto. Nenhum número fixo: lote novo
+ * entra pelo metadado e o tempo acompanha sozinho.
+ */
+export function minutosAbaPovo(
+  povoId: string,
+  aba: PovoAba,
+  minutosResumo: number,
+): number {
+  if (aba !== 'completo') return minutosResumo;
+  return minutosTextoCompletoPovo(povoId) ?? minutosResumo;
+}
+
+/**
  * Cobertura calculada do registro: quantos povos têm texto
  * completo, sobre o total que quem chama conhece (a coleção da
  * Biblioteca ou o catálogo do módulo). Nenhum número fixo na tela.

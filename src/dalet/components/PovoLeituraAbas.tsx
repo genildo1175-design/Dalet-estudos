@@ -37,15 +37,23 @@ import {
   CHAVE_ABA_POVOS,
   carregarTextoCompletoPovo,
   metaTextoCompletoPovo,
+  minutosAbaPovo,
   type PovoAba,
   type PovoTextoCompleto,
 } from '../data/povosTextoCompleto';
 
-/** O que está aberto na tela, para quem chama (ex.: voz da Biblioteca). */
+/**
+ * O que está aberto na tela, para quem chama (voz e cabeçalho da
+ * Biblioteca, cabeçalho da ficha do módulo). `minutos` é o tempo
+ * da aba aberta, calculado na fonte única (minutosAbaPovo): o
+ * cabeçalho acompanha a aba em vez de ficar no tempo do Resumo.
+ */
 export interface PovoTextoVisivel {
   povoId: string;
   aba: PovoAba;
   estado: 'resumo' | 'completo' | 'carregando' | 'erro' | 'sem-texto';
+  /** Minutos de leitura da aba aberta (sem texto: tempo do Resumo). */
+  minutos: number;
   /** Texto completo já baixado, quando a aba completa o mostra. */
   textoCompleto: PovoTextoCompleto | null;
 }
@@ -56,6 +64,12 @@ export interface PovoLeituraAbasProps {
   nome: string;
   /** Conteúdo da aba Resumo (ficha/leitura atual, montado por quem chama). */
   resumo: ReactNode;
+  /**
+   * Minutos do Resumo, das palavras reais da ficha nossa
+   * (minutosResumoPovo/catálogo). O tempo do Texto completo vem
+   * do metadado, na fonte única.
+   */
+  minutosResumo: number;
   onJumpToReference: (
     bookId: string,
     chapter: number,
@@ -67,8 +81,14 @@ export interface PovoLeituraAbasProps {
 }
 
 export function PovoLeituraAbas(props: PovoLeituraAbasProps) {
-  const { povoId, nome, resumo, onJumpToReference, onTextoVisivelChange } =
-    props;
+  const {
+    povoId,
+    nome,
+    resumo,
+    minutosResumo,
+    onJumpToReference,
+    onTextoVisivelChange,
+  } = props;
   const [aba, setAba] = usePersistedState<PovoAba>(
     CHAVE_ABA_POVOS,
     'resumo',
@@ -119,16 +139,19 @@ export function PovoLeituraAbas(props: PovoLeituraAbasProps) {
               ? 'completo'
               : 'sem-texto';
 
+  const minutos = minutosAbaPovo(povoId, aba, minutosResumo);
+
   useEffect(() => {
     onTextoVisivelChange?.({
       povoId,
       aba,
       estado,
+      minutos,
       textoCompleto: estado === 'completo' ? (atual?.texto ?? null) : null,
     });
     // atual entra pelo estado/texto; o aviso é por aba/povo/estado.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [povoId, aba, estado, atual?.texto, onTextoVisivelChange]);
+  }, [povoId, aba, estado, minutos, atual?.texto, onTextoVisivelChange]);
 
   const abrirReferencia = (ref: {
     bookId: string;
