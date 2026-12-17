@@ -2986,3 +2986,69 @@ defeitos registrados fora do escopo não mexidos.
   ao lote 1): assirios 34.180 e babilonios 13.286 bytes. Os 4
   SQL do lote 0003 conferidos por hash antes e depois,
   intactos. Sem prova visual nem no celular.
+
+## Capa dos Assírios — lamassu de Khorsabad (17 dez 2026, publicação aprovada às 11:39 -03)
+
+Escolha de Genildo em 17 dez 2026 às 11:37 -03; publicação
+aprovada por ele às 11:39 -03. Preparado sobre o conteúdo
+publicado em `592743c`, sem SQL. Separado do lote 0003 do
+Henry (os 4 SQL seguem não rastreados e intactos, conferidos
+por hash antes e depois) e das fontes manuscritas do
+subtítulo, não mexidas.
+
+- **Problema:** na Biblioteca, a capa de cada povo vinha da
+  macrorregião; Assírios caíam na arte de `mesopotamia_iran`,
+  a Porta de Ishtar, babilônica (Nabucodonosor II, c. 575
+  a.C.), que combina com Babilônios, não com Assírios.
+- **Troca preparada, só Assírios:** lamassu (touro alado de
+  cabeça humana) do palácio de Sargão II em Khorsabad
+  (Dur-Sharrukin), hoje no Louvre. Foto de Luidger (2005),
+  Wikimedia Commons, conferida de novo na fonte em 17 dez
+  2026: original 1200 × 900, licença CC BY-SA 3.0 (crédito,
+  link da licença na fonte registrada e indicação de
+  mudanças; adaptação sob a mesma licença). Fonte:
+  https://commons.wikimedia.org/wiki/File:Human-headed_winged_bull_Khorsabad_facing_-_Louvre_01a.jpg
+- **Crédito exibido, uma vez só:** "Lamassu do palácio de
+  Sargão II em Khorsabad (Dur-Sharrukin), hoje no Louvre —
+  foto de Luidger (2005), recortada e reduzida para a capa.
+  CC BY-SA 3.0, via Wikimedia Commons." Sem bastidor na tela;
+  a licença não é acrescentada de novo por nenhuma tela
+  (prova que já existia cobre a arte nova).
+- **Arquivo leve:** `public/biblioteca/capas/povos-assirios.jpg`,
+  400 × 600 (padrão das outras capas), 67.282 bytes, recorte
+  do lado direito da foto (cabeça, asa e corpo do lamassu;
+  fora a figura da esquerda), servido como arquivo estático
+  igual às demais capas. Babilônios mantêm a Porta de Ishtar
+  (`povos-mesopotamia.jpg`, sem mudança).
+- **Código:** arte nova `povos-assirios` e chave
+  `povos:assirios` em `src/dalet/biblioteca/bibliotecaCapas.ts`
+  (acervo de 32 para 33 artes); exceção explícita
+  `chaveArtePovo` em `src/dalet/biblioteca/bibliotecaCatalogo.ts`
+  (Assírios usam a arte própria, os outros povos seguem na
+  macrorregião); 5 provas novas em `scripts/check-biblioteca.ts`
+  (lamassu com crédito de Luidger e CC BY-SA 3.0, arquivo
+  presente e abaixo de 100 KB, Babilônios com Ishtar, Persas
+  sem mudança).
+- **Caminho de publicação do binário, quando Genildo
+  aprovar:** o conector GitHub só envia texto UTF-8, então o
+  JPG aprovado vai pela interface web do GitHub, no mesmo
+  caminho `public/biblioteca/capas/povos-assirios.jpg`, junto
+  com os arquivos de texto desta etapa; só depois o deploy
+  aprovado. Sem o binário, a capa nova não aparece (a imagem
+  some e fica o fundo do tema) — por isso texto e JPG sobem
+  juntos, nunca o texto sozinho.
+- **Outras capas repetidas, só registradas, sem mexer:**
+  Persas seguem com a Porta de Ishtar da macrorregião;
+  Gregos e Romanos dividem o Coliseu; os 9 povos do Levante
+  (Cananeus, Filisteus, Amorreus, Hititas, Moabitas,
+  Amonitas, Edomitas, Midianitas e Fenícios) dividem a
+  Jerusalém de David Roberts. Fora da Biblioteca, os cartões
+  e a ficha do módulo Povos seguem com a imagem genérica
+  compartilhada de Mesopotâmia para Assírios e Babilônios,
+  como já registrado; esta etapa troca só a capa da
+  Biblioteca.
+- **Provas:** `npm run check` inteiro verde; biblioteca com
+  359 verificações. Sem prova visual em navegador nem no
+  celular de Genildo: conferir depois de publicar, se ele
+  aprovar (capa de Assírios com o lamassu, Babilônios com
+  Ishtar, crédito uma vez só na leitura).
