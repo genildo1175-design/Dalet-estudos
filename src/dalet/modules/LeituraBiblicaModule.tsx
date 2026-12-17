@@ -2108,7 +2108,7 @@ export default function LeituraBiblicaModule({
   const readerColumn = (
       <div
         className={`mx-auto mt-3 w-full space-y-3 ${
-          displayPrefs.textAlignment === 'centralizado'
+          displayPrefs.textAlignment === 'justificado'
             ? 'max-w-none px-2 sm:px-3 lg:px-4'
             : 'max-w-[800px] px-4 sm:px-6 lg:px-0'
         }`}
