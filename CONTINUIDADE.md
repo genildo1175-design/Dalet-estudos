@@ -2542,3 +2542,50 @@ intactos, fora desta publicação.
   print preservadas, persistência relida). Sem prova visual nem no
   celular: gaveta, janela larga e folha são conferência do olho de
   Genildo depois de publicar.
+
+## Seletor de cor preso à tela no celular — publicação aprovada (17 dez 2026)
+
+Pedido de Genildo com print do celular às 00:49 -03: folha
+"princípio na Bíblia" aberta, seletor de cor do painel estourando
+a tela pela esquerda (título "Cor do painel · Marfim" cortado,
+primeira coluna de balões fora da tela). Preparado localmente
+sobre o conteúdo de `45f63cd` e publicação aprovada por Genildo
+às 00:51 -03. Os 4 SQL do lote 0003 seguem não rastreados e
+intactos, fora desta etapa, aguardando aprovação própria para
+rodar.
+
+- **Causa:** o balão ancorava com `absolute right-0` no botão da
+  paleta. No celular o botão fica no meio do cabeçalho (expandir
+  e fechar vêm depois), então o balão de 324px crescia para a
+  esquerda a partir dali e saía da tela. A mesma causa valia para
+  o menu de sincronização e a barra de modelos/ambientes do
+  Workspace, também ancorados à direita do botão.
+- **Correção na causa:** ajudante novo `src/dalet/ui/anchoredPopover.ts`
+  — balão em portal no corpo da página, posição fixa calculada da
+  âncora e presa às bordas da tela (margem de 8px), largura no
+  máximo a da tela menos as margens, altura máxima com rolagem
+  interna, reposicionando ao girar/redimensionar/rolar. Portal
+  livra do corte (`overflow-hidden`) e de `transform` do painel;
+  as variáveis de cor do painel são copiadas da âncora, então o
+  balão continua na cor do painel dele. Grade de 3 colunas com
+  nome inteiro sob cada amostra e toque ≥44px, como já era.
+  Vale para todos os painéis da casca comum (ferramentas do
+  Leitor, ficha da palavra, Descobrir, busca, concordância, menu,
+  fichas dos módulos, Aa) e do Workspace, sem regredir gaveta
+  estreita nem janela larga no computador.
+- **Auditoria de balões por cima:** popup de referência já era
+  preso à tela; Atlas no celular é folha de baixo para cima;
+  música já tinha teto de largura. Avisos centrados (shell,
+  Leitor, Workspace) ganharam teto `calc(100vw-16px)`. Fora, sem
+  mesma causa: dicas da barra lateral web (só computador largo).
+- **Escolhas salvas intactas:** cor Marfim deste painel e demais
+  cores continuam valendo; nada de preferência foi tocado.
+- **Arquivos:** `src/dalet/ui/anchoredPopover.ts` (novo),
+  `PanelColorPicker.tsx`, `WorkspaceSyncControl.tsx`,
+  `WorkspaceLayoutMenu.tsx`, avisos em `DaletShell.tsx`,
+  `LeituraBiblicaModule.tsx` e `WorkspaceArea.tsx`,
+  `scripts/check-cores-painel.ts` e esta seção. Prova de cores
+  com 36 verificações (posição presa à tela em celular, tela
+  estreita, gaveta, janela larga e âncora baixa; sem âncora solta
+  nos três balões). Sem prova visual nem no celular: conferir o
+  seletor no aparelho é do olho de Genildo depois de publicar.
