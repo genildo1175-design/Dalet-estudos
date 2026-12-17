@@ -100,6 +100,7 @@
     "feature->feature: src/dalet/workspace/panels/MorfologiaPanel.tsx -> src/dalet/morphology/MorphologyWorkspaceView",
     "feature->feature: src/dalet/workspace/panels/MorfologiaPanel.tsx -> src/dalet/morphology/contracts",
     "feature->feature: src/dalet/workspace/panels/MorfologiaPanel.tsx -> src/dalet/morphology/morphologyProvider",
+    "feature->feature: src/dalet/workspace/panels/PovosPanel.tsx -> src/dalet/civilizations/PovosDoMundoPanelView",
     "feature->feature: src/dalet/workspace/panels/ReferenciasCruzadasPanel.tsx -> src/dalet/cross-references/CrossReferencesWorkspaceView",
     "feature->feature: src/dalet/workspace/panels/ReferenciasCruzadasPanel.tsx -> src/dalet/cross-references/contracts",
     "feature->feature: src/dalet/workspace/panels/ReferenciasCruzadasPanel.tsx -> src/dalet/cross-references/crossRefProvider"

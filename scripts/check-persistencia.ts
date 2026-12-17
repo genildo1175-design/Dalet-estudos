@@ -224,4 +224,81 @@ check(
     povosRegistro.CHAVE_ABA_POVOS === 'dalet-povos-aba-v1',
 );
 
+/* Povos do mundo no painel do Workspace (17 dez 2026): entra no
+ * registro no grupo História e povos, a escolha persiste no
+ * arranjo e a ligação ao texto principal segue a regra das
+ * referências registradas, sem associação inventada. */
+const povosEntry = registro.WORKSPACE_ALL_MODULES.find(
+  (entry) => entry.id === 'catalogo:povos-do-mundo',
+);
+check(
+  'Povos do mundo no seletor, grupo História e povos, ferramenta do catálogo',
+  povosEntry?.label === 'Povos do mundo' &&
+    povosEntry?.category === 'História e povos' &&
+    povosEntry?.kind === 'catalogo' &&
+    registro.WORKSPACE_MODULE_CATEGORIES.includes('História e povos') &&
+    registro.WORKSPACE_ALL_MODULES.filter(
+      (entry) => entry.id === 'catalogo:povos-do-mundo',
+    ).length === 1,
+);
+const arranjoPovos = {
+  ...structuredClone(tipos.WORKSPACE_CONFIG_PADRAO),
+  panelModuleIds: [
+    tipos.WORKSPACE_CONFIG_PADRAO.panelModuleIds[0],
+    'catalogo:povos-do-mundo',
+    ...tipos.WORKSPACE_CONFIG_PADRAO.panelModuleIds.slice(2),
+  ],
+};
+ambientes.saveArranjoAtual(arranjoPovos);
+check(
+  'painel com Povos do mundo relido igual ao reiniciar (arranjo salvo)',
+  ambientes.loadArranjoAtual(sanitizeOptions)?.panelModuleIds[1] ===
+    'catalogo:povos-do-mundo',
+);
+const ligacao = await import(
+  '../src/dalet/civilizations/povosLigacao'
+);
+const povoFalso = (id: string, refs: unknown[]) =>
+  ({ id, name: id, biblicalReferences: refs }) as never;
+const ligadosTeste = ligacao.povosLigadosAoContexto(
+  [
+    povoFalso('do-livro', [
+      { bookId: 'luk', bookName: 'Lucas', chapter: 2, verse: 1, note: 'x' },
+    ]),
+    povoFalso('do-capitulo', [
+      { bookId: 'luc', bookName: 'Lucas', chapter: 7, verse: 1, note: 'y' },
+    ]),
+    povoFalso('sem-ligacao', [
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 1, verse: 1, note: 'z' },
+    ]),
+  ],
+  'luc',
+  7,
+);
+check(
+  'ligação: mesmo capítulo primeiro, mesmo livro depois, sem referência fora',
+  ligadosTeste.length === 2 &&
+    ligadosTeste[0].povo.id === 'do-capitulo' &&
+    ligadosTeste[0].ligacao === 'capitulo' &&
+    ligadosTeste[1].povo.id === 'do-livro' &&
+    ligadosTeste[1].ligacao === 'livro' &&
+    ligacao.normalizarCodigoLivro('luk') === 'luc' &&
+    ligacao.normalizarCodigoLivro('gen') === 'gen',
+);
+const catalogoPainel = readFileSync(
+  'src/dalet/workspace/WorkspaceCatalogPanel.tsx',
+  'utf8',
+);
+const vistaPovos = readFileSync(
+  'src/dalet/civilizations/PovosDoMundoPanelView.tsx',
+  'utf8',
+);
+check(
+  'painel monta a mesma base e ficha dos Povos, sem cópia nem módulo novo',
+  catalogoPainel.includes("'catalogo:povos-do-mundo'") &&
+    vistaPovos.includes('BIBLICAL_CIVILIZATIONS') &&
+    vistaPovos.includes('<CivilizationDossierPanel') &&
+    vistaPovos.includes('povosLigadosAoContexto'),
+);
+
 console.log(`\n${passed} verificações de persistência passaram.`);
