@@ -1,49 +1,33 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { abrirVersiculo } from '../core/destinos';
-import { BIBLICAL_BOOKS } from '../core/biblicalBooks';
-import { parseBibleReference } from '../services/advancedSearchService';
+import { useModoApp } from '../core/modoApp';
 import {
-  loadReaderHighlights,
-  loadReaderNotes,
-} from '../services/readerPersistenceService';
+  CADERNO_MODELOS,
+  CADERNO_TIPOS,
+  CADERNO_TIPOS_SIMPLES,
+  CADERNO_TIPO_LABELS,
+  atualizarEntrada,
+  buscarEntradas,
+  carregarCaderno,
+  criarEntrada,
+  estatisticasCaderno,
+  exportarCadernoJSON,
+  importarCadernoJSON,
+  novoId,
+  salvarCaderno,
+  type CadernoBase,
+  type CadernoEntrada,
+  type CadernoTipo,
+} from '../core/cadernoBase';
 import type { DaletModuleProps } from '../types/navigation';
-import {
-  DaletButton,
-  DaletSearchInput,
-  EmptyState,
-} from '../ui';
-import {
-  createStudyNote,
-  loadStudyNotes,
-  parseTagsInput,
-  persistStudyNotes,
-  searchStudyNotes,
-  updateStudyNote,
-  type StudyNote,
-  type StudyNoteInput,
-} from '../notes/studyNotesStore';
-
-interface NoteDraft {
-  title: string;
-  reference: string;
-  body: string;
-  tags: string;
-}
-
-const EMPTY_DRAFT: NoteDraft = {
-  title: '',
-  reference: '',
-  body: '',
-  tags: '',
-};
+import { DaletButton, DaletSearchInput, EmptyState } from '../ui';
+import CadernoEditor, { baixarArquivo } from '../notes/CadernoEditor';
 
 function formatDate(iso: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return iso;
   return date.toLocaleDateString('pt-BR', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
+    day: '2-digit', month: 'short', year: 'numeric',
   });
 }
 
@@ -53,157 +37,190 @@ function excerpt(body: string, max = 160): string {
 }
 
 /**
- * Anotações — casa única (notas do caderno, anotações em
- * versículos e marcações) com persistência local.
- * As notas ficam salvas neste aparelho (localStorage). Sem notas de
- * exemplo: o caderno começa vazio. A sincronização na nuvem (Supabase)
- * é um passo posterior e não é prometida aqui.
+ * Caderno de Anotações reformulado (17 dez 2026): base única
+ * (`dalet_caderno_v1`) para Modo Simples e Modo Estudo. O Simples
+ * mostra o essencial (anotação, destaque, favorito, devocional,
+ * oração, culto, gratidão, memorização); o Estudo abre projetos,
+ * esboço, ficha de palavra, citação, bibliografia, linha do tempo,
+ * quadro, modelos, busca avançada, coleções e estatísticas — tudo
+ * sobre a mesma base, ligado ao texto bíblico. O que já existia
+ * (caderno antigo, Leitor, comentários, exegese, estudos salvos,
+ * Biblioteca) é migrado sem apagar as chaves antigas.
  */
 export default function NotasEstudoModule({
   onNavigateModule,
-  onSelectTool,
   initialDestino,
   destinoRequestNonce,
 }: DaletModuleProps) {
-  const [notes, setNotes] = useState<StudyNote[]>(() => loadStudyNotes());
+  const { modo } = useModoApp();
+  const modoEstudo = modo === 'estudo';
+  const [base, setBase] = useState<CadernoBase>(() => carregarCaderno());
   const [search, setSearch] = useState('');
-  const [editingId, setEditingId] = useState<string | null>(null);
-  const [draft, setDraft] = useState<NoteDraft>(EMPTY_DRAFT);
-  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
-  const [saveError, setSaveError] = useState<string | null>(null);
-  const [verseNotes] = useState(() => Object.values(loadReaderNotes()));
-  const [highlights] = useState(() => loadReaderHighlights());
-  const [formError, setFormError] = useState<string | null>(null);
+  const [tipoFiltro, setTipoFiltro] = useState<CadernoTipo | ''>('');
+  const [pastaFiltro, setPastaFiltro] = useState('');
+  const [etiquetaFiltro, setEtiquetaFiltro] = useState('');
+  const [ordem, setOrdem] = useState('recentes');
+  const [somenteFixados, setSomenteFixados] = useState(false);
+  const [verLixeira, setVerLixeira] = useState(false);
+  const [editando, setEditando] = useState<CadernoEntrada | null>(null);
+  const [confirmarApagar, setConfirmarApagar] = useState<string | null>(null);
+  const [aviso, setAviso] = useState<string | null>(null);
+  const [novaColecao, setNovaColecao] = useState('');
+  const importarRef = useRef<HTMLInputElement>(null);
 
-  const visibleNotes = useMemo(
-    () => searchStudyNotes(notes, search),
-    [notes, search],
-  );
+  const tiposVisiveis = modoEstudo ? CADERNO_TIPOS : CADERNO_TIPOS_SIMPLES;
 
-  const editingNote = editingId
-    ? notes.find((n) => n.id === editingId) ?? null
-    : null;
-
-  function startNewNote() {
-    setEditingId('new');
-    setDraft(EMPTY_DRAFT);
-    setFormError(null);
-    setSaveError(null);
-    setConfirmDeleteId(null);
-  }
-
-  function startEditNote(note: StudyNote) {
-    setEditingId(note.id);
-    setDraft({
-      title: note.title,
-      reference: note.reference,
-      body: note.body,
-      tags: note.tags.join(', '),
-    });
-    setFormError(null);
-    setSaveError(null);
-    setConfirmDeleteId(null);
-  }
-
-  function cancelEdit() {
-    setEditingId(null);
-    setDraft(EMPTY_DRAFT);
-    setFormError(null);
-  }
-
-  function saveNote() {
-    if (!draft.title.trim()) {
-      setFormError('Dê um título para a anotação.');
-      return;
+  function gravar(nova: CadernoBase, mensagem?: string) {
+    if (!salvarCaderno(nova)) {
+      setAviso('Não foi possível salvar no armazenamento deste aparelho. Nada foi gravado.');
+      return false;
     }
-    if (!draft.body.trim()) {
-      setFormError('Escreva o conteúdo da anotação antes de salvar.');
-      return;
-    }
-    const parsed = draft.reference.trim()
-      ? parseBibleReference(draft.reference)
-      : null;
-    const input: StudyNoteInput = {
-      title: draft.title,
-      reference: draft.reference,
-      bookId: parsed?.bookId ?? null,
-      chapter: parsed?.chapter ?? null,
-      verse: parsed?.verse ?? null,
-      body: draft.body,
-      tags: parseTagsInput(draft.tags),
-    };
-    const next =
-      editingId === 'new'
-        ? [createStudyNote(input), ...notes]
-        : notes.map((n) =>
-            n.id === editingId ? updateStudyNote(n, input) : n,
-          );
-    if (!persistStudyNotes(next)) {
-      setSaveError(
-        'Não foi possível salvar no armazenamento deste aparelho. A anotação não foi gravada.',
+    setBase(nova);
+    if (mensagem) setAviso(mensagem);
+    return true;
+  }
+
+  // Lembretes vencidos aparecem ao abrir (sem promessa de aviso
+  // com o aplicativo fechado).
+  useEffect(() => {
+    const agora = new Date().toISOString();
+    const vencidos = base.entradas.filter(
+      (e) => !e.excluidoEm && e.extra.lembreteEm && e.extra.lembreteEm <= agora,
+    );
+    if (vencidos.length > 0) {
+      setAviso(
+        `Lembrete: ${vencidos.map((e) => e.titulo).join(', ')}.`,
       );
-      return;
+      if ('Notification' in window && Notification.permission === 'granted') {
+        vencidos.forEach((e) => new Notification('Dalet Estudos', { body: e.titulo }));
+      }
     }
-    setNotes(next);
-    setEditingId(null);
-    setDraft(EMPTY_DRAFT);
-    setFormError(null);
-    setSaveError(null);
-  }
+    // Só na abertura da tela.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  function deleteNote(note: StudyNote) {
-    if (confirmDeleteId !== note.id) {
-      setConfirmDeleteId(note.id);
-      return;
-    }
-    const next = notes.filter((n) => n.id !== note.id);
-    if (!persistStudyNotes(next)) {
-      setSaveError(
-        'Não foi possível excluir no armazenamento deste aparelho. Tente novamente.',
-      );
-      return;
-    }
-    setNotes(next);
-    setConfirmDeleteId(null);
-    if (editingId === note.id) cancelEdit();
-  }
-
-  function openReferenceInReader(note: StudyNote) {
-    if (!note.bookId || !note.chapter) return;
-    const reference =
-      note.reference ||
-      `${note.bookId} ${note.chapter}${note.verse ? `:${note.verse}` : ''}`;
-    onSelectTool({
-      id: `study-note-${note.id}`,
-      code: reference,
-      title: reference,
-      category: 'Anotações',
-      summary: `Abrir a referência da anotação "${note.title}" no Leitor Bíblico.`,
-      availabilityLabel: 'Anotações',
-      iconName: 'book',
-      targetModuleId: 'leitura-biblica',
-      contextNotes: [`Anotação: ${note.title}.`],
-    });
-    onNavigateModule('leitura-biblica');
-  }
-
-  // Busca universal: `nota:<id>` abre a nota exata no editor (sem
-  // apagar nada: só carrega o conteúdo dela para a tela de edição).
-  // Recarrega do aparelho para achar nota criada em outra tela.
+  // Busca universal: `nota:<id>` abre a entrada exata (id antigo do
+  // caderno vira `legado:nota:<id>` na base única).
   useEffect(() => {
     if (initialDestino?.tipo !== 'nota') return;
-    const id = initialDestino.id;
-    const atuais = loadStudyNotes();
-    const alvo = atuais.find((note) => note.id === id);
+    const atual = carregarCaderno();
+    const alvo =
+      atual.entradas.find((e) => e.id === initialDestino.id) ??
+      atual.entradas.find((e) => e.id === `legado:nota:${initialDestino.id}`);
     if (!alvo) return;
-    setNotes(atuais);
-    setSearch('');
-    startEditNote(alvo);
-    // startEditNote só usa setters estáveis.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    setBase(atual);
+    setEditando(alvo);
   }, [initialDestino, destinoRequestNonce]);
 
-  const isEditing = editingId !== null;
+  const visiveis = useMemo(
+    () => buscarEntradas(base, {
+      termo: search,
+      tipo: tipoFiltro,
+      pasta: pastaFiltro,
+      etiqueta: etiquetaFiltro,
+      ordem,
+      somenteFixados,
+      somenteLixeira: verLixeira,
+    }).filter((e) => modoEstudo || CADERNO_TIPOS_SIMPLES.includes(e.tipo)),
+    [base, search, tipoFiltro, pastaFiltro, etiquetaFiltro, ordem, somenteFixados, verLixeira, modoEstudo],
+  );
+
+  const stats = useMemo(() => estatisticasCaderno(base), [base]);
+  const projetos = base.entradas.filter((e) => e.tipo === 'projeto' && !e.excluidoEm);
+  const etiquetas = useMemo(
+    () => [...new Set(base.entradas.flatMap((e) => e.tags))].sort(),
+    [base],
+  );
+
+  function novaEntrada(tipo: CadernoTipo) {
+    const modelo =
+      tipo === 'devocional' ? CADERNO_MODELOS.devocional
+      : tipo === 'esboco' ? CADERNO_MODELOS.esboco
+      : null;
+    setEditando(criarEntrada({
+      tipo,
+      titulo: modelo?.titulo ?? '',
+      corpo: modelo?.corpo ?? '',
+    }));
+    setAviso(null);
+  }
+
+  function novoModelo(nome: string) {
+    const modelo = CADERNO_MODELOS[nome];
+    if (!modelo) return;
+    setEditando(criarEntrada({
+      tipo: 'modelo',
+      titulo: modelo.titulo,
+      corpo: modelo.corpo,
+      extra: { modelo: nome },
+    }));
+  }
+
+  function salvarEntrada(entrada: CadernoEntrada) {
+    const existente = base.entradas.find((e) => e.id === entrada.id);
+    const final = existente ? atualizarEntrada(existente, entrada) : entrada;
+    const entradas = existente
+      ? base.entradas.map((e) => (e.id === entrada.id ? final : e))
+      : [final, ...base.entradas];
+    const pastas = final.pasta && !base.pastas.includes(final.pasta)
+      ? [...base.pastas, final.pasta]
+      : base.pastas;
+    if (gravar({ ...base, entradas, pastas }, 'Guardado no caderno, neste aparelho.')) {
+      setEditando(null);
+    }
+  }
+
+  function moverLixeira(entrada: CadernoEntrada, excluir: boolean) {
+    const entradas = base.entradas.map((e) =>
+      e.id === entrada.id
+        ? { ...e, excluidoEm: excluir ? new Date().toISOString() : null }
+        : e);
+    gravar(
+      { ...base, entradas },
+      excluir ? 'Movido para a lixeira. Você pode restaurar.' : 'Restaurado da lixeira.',
+    );
+  }
+
+  function apagarDeVez(entrada: CadernoEntrada) {
+    if (confirmarApagar !== entrada.id) {
+      setConfirmarApagar(entrada.id);
+      return;
+    }
+    gravar({
+      ...base,
+      entradas: base.entradas.filter((e) => e.id !== entrada.id),
+      tumulosLegado: entrada.id.startsWith('legado:')
+        ? [...new Set([...base.tumulosLegado, entrada.id])]
+        : base.tumulosLegado,
+    }, 'Apagado de vez deste aparelho.');
+    setConfirmarApagar(null);
+  }
+
+  function importar(arquivo: File) {
+    void arquivo.text().then((textoJson) => {
+      const resultado = importarCadernoJSON(base, textoJson);
+      if (!resultado) {
+        setAviso('Esse arquivo não é uma exportação do Caderno do Dalet. Nada foi alterado.');
+        return;
+      }
+      gravar(
+        resultado.base,
+        `Importação concluída: ${resultado.importadas} item(ns) trazidos, sem apagar o que já estava aqui.`,
+      );
+    });
+  }
+
+  function salvarColecao() {
+    if (!novaColecao.trim()) return;
+    gravar({
+      ...base,
+      colecoes: [...base.colecoes, {
+        id: novoId('colecao'), nome: novaColecao.trim(),
+        tipo: tipoFiltro, etiqueta: etiquetaFiltro, termo: search,
+      }],
+    }, 'Coleção inteligente guardada: ela mostra sempre o que combina com o filtro atual.');
+    setNovaColecao('');
+  }
 
   return (
     <div className="space-y-6">
@@ -212,280 +229,260 @@ export default function NotasEstudoModule({
           MINHA BIBLIOTECA
         </p>
         <h2 className="font-dalet-display text-3xl font-semibold text-[var(--dalet-olive-950)]">
-          Anotações
+          Caderno de Anotações
         </h2>
         <p className="max-w-2xl text-sm text-[var(--dalet-ink-muted)]">
-          Tudo que você escreveu e marcou num lugar só: notas do
-          caderno, anotações em versículos e marcações, com referência
-          bíblica, texto e etiquetas.
+          {modoEstudo
+            ? 'Tudo que você escreveu e marcou num lugar só, ligado ao texto bíblico: anotações, projetos, esboços, fichas, citações e mais.'
+            : 'Suas anotações, devocionais, orações e versículos marcados num lugar só, ligados ao texto bíblico.'}
         </p>
         <p className="max-w-2xl text-xs leading-relaxed text-[var(--dalet-ink-subtle)]">
-          As notas ficam salvas neste aparelho. A sincronização na nuvem
-          ainda não está disponível.
+          Fica salvo neste aparelho. Exporte uma cópia para não perder.
+          A sincronização na nuvem ainda não está disponível.
         </p>
       </header>
 
-      {saveError && (
-        <div
-          role="alert"
-          className="rounded-md bg-[var(--dalet-surface)] border border-red-300 px-4 py-3 text-sm text-red-800"
-        >
-          {saveError}
+      {aviso && (
+        <div role="status" className="rounded-md bg-[var(--dalet-surface)] border border-[var(--dalet-border)] px-4 py-3 text-sm text-[var(--dalet-ink)]">
+          {aviso}
         </div>
       )}
 
-      {isEditing ? (
-        <section
-          aria-label={editingNote ? 'Editar anotação' : 'Nova anotação'}
-          className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-5 space-y-4"
-        >
-          <h3 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
-            {editingNote ? 'Editar anotação' : 'Nova anotação'}
-          </h3>
-
-          <div className="space-y-1.5">
-            <label
-              htmlFor="study-note-title"
-              className="text-xs font-medium text-[var(--dalet-ink-muted)]"
-            >
-              Título
-            </label>
-            <input
-              id="study-note-title"
-              type="text"
-              value={draft.title}
-              onChange={(e) => setDraft({ ...draft, title: e.target.value })}
-              placeholder="Ex.: A criação em Gênesis 1"
-              className="w-full rounded-md border border-[var(--dalet-border-strong)] bg-[var(--dalet-ivory)] px-3 py-2 text-sm text-[var(--dalet-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <label
-              htmlFor="study-note-reference"
-              className="text-xs font-medium text-[var(--dalet-ink-muted)]"
-            >
-              Referência bíblica (opcional)
-            </label>
-            <input
-              id="study-note-reference"
-              type="text"
-              value={draft.reference}
-              onChange={(e) =>
-                setDraft({ ...draft, reference: e.target.value })
-              }
-              placeholder="Ex.: Romanos 8:28"
-              className="w-full rounded-md border border-[var(--dalet-border-strong)] bg-[var(--dalet-ivory)] px-3 py-2 text-sm text-[var(--dalet-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-            />
-            <p className="text-[11px] text-[var(--dalet-ink-subtle)]">
-              Se a referência for reconhecida, você poderá abri-la no Leitor
-              Bíblico a partir da lista.
-            </p>
-          </div>
-
-          <div className="space-y-1.5">
-            <label
-              htmlFor="study-note-body"
-              className="text-xs font-medium text-[var(--dalet-ink-muted)]"
-            >
-              Anotação
-            </label>
-            <textarea
-              id="study-note-body"
-              value={draft.body}
-              onChange={(e) => setDraft({ ...draft, body: e.target.value })}
-              placeholder="Escreva sua observação, exegese ou pergunta de estudo..."
-              rows={8}
-              className="w-full rounded-md border border-[var(--dalet-border-strong)] bg-[var(--dalet-ivory)] px-3 py-2 text-sm leading-relaxed text-[var(--dalet-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <label
-              htmlFor="study-note-tags"
-              className="text-xs font-medium text-[var(--dalet-ink-muted)]"
-            >
-              Etiquetas (opcional, separadas por vírgula)
-            </label>
-            <input
-              id="study-note-tags"
-              type="text"
-              value={draft.tags}
-              onChange={(e) => setDraft({ ...draft, tags: e.target.value })}
-              placeholder="Ex.: criação, fé, exegese"
-              className="w-full rounded-md border border-[var(--dalet-border-strong)] bg-[var(--dalet-ivory)] px-3 py-2 text-sm text-[var(--dalet-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-            />
-          </div>
-
-          {formError && (
-            <p role="alert" className="text-sm text-red-800">
-              {formError}
-            </p>
-          )}
-
-          <div className="flex flex-wrap gap-2 pt-1">
-            <DaletButton variant="primary" onClick={saveNote}>
-              Salvar anotação
-            </DaletButton>
-            <DaletButton variant="ghost" onClick={cancelEdit}>
-              Cancelar
-            </DaletButton>
-          </div>
-        </section>
+      {editando ? (
+        <CadernoEditor
+          entrada={editando}
+          projetos={projetos}
+          outras={base.entradas.filter((e) => !e.excluidoEm && e.id !== editando.id)}
+          pastas={base.pastas}
+          modoEstudo={modoEstudo}
+          onSalvar={salvarEntrada}
+          onCancelar={() => setEditando(null)}
+          onAbrirEntrada={(id) => {
+            const alvo = base.entradas.find((e) => e.id === id);
+            if (alvo) setEditando(alvo);
+          }}
+        />
       ) : (
         <>
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap gap-2" aria-label="Novo item do caderno">
+            {tiposVisiveis
+              .filter((t) => t !== 'destaque' && t !== 'favorito' && t !== 'modelo')
+              .map((t) => (
+                <DaletButton key={t} variant="subtle" size="sm" onClick={() => novaEntrada(t)}>
+                  + {CADERNO_TIPO_LABELS[t]}
+                </DaletButton>
+              ))}
+            {modoEstudo && ['sermao', 'aula', 'celula', 'artigo'].map((m) => (
+              <DaletButton key={m} variant="ghost" size="sm" onClick={() => novoModelo(m)}>
+                Modelo: {m === 'sermao' ? 'sermão' : m === 'celula' ? 'célula' : m}
+              </DaletButton>
+            ))}
+          </div>
+
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="w-full sm:max-w-sm">
               <DaletSearchInput
                 value={search}
                 onChange={setSearch}
                 onClear={() => setSearch('')}
-                placeholder="Buscar nas anotações..."
-                aria-label="Buscar nas anotações"
+                placeholder="Buscar no caderno..."
+                aria-label="Buscar no caderno"
               />
             </div>
-            <DaletButton variant="primary" onClick={startNewNote}>
-              Nova anotação
+            <select aria-label="Filtrar por tipo" value={tipoFiltro}
+              onChange={(e) => setTipoFiltro(e.target.value as CadernoTipo | '')}
+              className="rounded-md border border-[var(--dalet-border-strong)] bg-[var(--dalet-ivory)] px-3 py-2 text-sm">
+              <option value="">Todos os tipos</option>
+              {tiposVisiveis.map((t) => (
+                <option key={t} value={t}>{CADERNO_TIPO_LABELS[t]}</option>
+              ))}
+            </select>
+            <select aria-label="Ordenar" value={ordem}
+              onChange={(e) => setOrdem(e.target.value)}
+              className="rounded-md border border-[var(--dalet-border-strong)] bg-[var(--dalet-ivory)] px-3 py-2 text-sm">
+              <option value="recentes">Mais recentes</option>
+              <option value="antigos">Mais antigos</option>
+              <option value="titulo">Título</option>
+            </select>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <label className="flex items-center gap-1.5">
+              <input type="checkbox" checked={somenteFixados}
+                onChange={(e) => setSomenteFixados(e.target.checked)} />
+              Só fixados
+            </label>
+            <button type="button" aria-pressed={verLixeira}
+              onClick={() => setVerLixeira(!verLixeira)}
+              className="rounded-full border border-[var(--dalet-border)] px-3 py-1 cursor-pointer">
+              Lixeira ({stats.lixeira})
+            </button>
+            {base.pastas.map((p) => (
+              <button key={p} type="button" aria-pressed={pastaFiltro === p}
+                onClick={() => setPastaFiltro(pastaFiltro === p ? '' : p)}
+                className="rounded-full border border-[var(--dalet-border)] px-3 py-1 cursor-pointer">
+                Pasta: {p}
+              </button>
+            ))}
+            {etiquetas.slice(0, 20).map((t) => (
+              <button key={t} type="button" aria-pressed={etiquetaFiltro === t}
+                onClick={() => setEtiquetaFiltro(etiquetaFiltro === t ? '' : t)}
+                className="rounded-full border border-[var(--dalet-border)] px-3 py-1 cursor-pointer">
+                #{t}
+              </button>
+            ))}
+          </div>
+
+          {modoEstudo && (
+            <div className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 space-y-3">
+              <h3 className="font-dalet-display text-lg font-semibold text-[var(--dalet-olive-950)]">
+                Seu caderno em números
+              </h3>
+              <p className="text-sm text-[var(--dalet-ink-muted)]">
+                {stats.total} itens · {stats.fixados} fixados · {stats.projetos} projetos ·{' '}
+                {stats.etiquetas} etiquetas · {stats.pastas} pastas ·{' '}
+                {stats.palavras.toLocaleString('pt-BR')} palavras escritas ·{' '}
+                {stats.oracoesRespondidas} pedidos respondidos
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <input value={novaColecao} onChange={(e) => setNovaColecao(e.target.value)}
+                  placeholder="Nome da coleção inteligente (usa o filtro atual)"
+                  aria-label="Nome da coleção inteligente"
+                  className="flex-1 min-w-[220px] rounded-md border border-[var(--dalet-border-strong)] bg-[var(--dalet-ivory)] px-3 py-2 text-sm" />
+                <DaletButton variant="subtle" size="sm" onClick={salvarColecao}>
+                  Guardar coleção
+                </DaletButton>
+                {base.colecoes.map((c) => (
+                  <button key={c.id} type="button"
+                    onClick={() => {
+                      setTipoFiltro(c.tipo);
+                      setEtiquetaFiltro(c.etiqueta);
+                      setSearch(c.termo);
+                      setVerLixeira(false);
+                    }}
+                    className="rounded-full border border-[var(--dalet-gold-600)] px-3 py-1 text-sm cursor-pointer">
+                    {c.nome}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="flex flex-wrap gap-2">
+            <DaletButton variant="subtle" size="sm" onClick={() =>
+              baixarArquivo('caderno-dalet.json', exportarCadernoJSON(base), 'application/json')}>
+              Exportar cópia do caderno
             </DaletButton>
+            <DaletButton variant="subtle" size="sm" onClick={() => importarRef.current?.click()}>
+              Importar cópia
+            </DaletButton>
+            <input ref={importarRef} type="file" accept="application/json,.json" className="hidden"
+              aria-label="Importar cópia do caderno"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) importar(f);
+                e.target.value = '';
+              }} />
           </div>
 
           <p className="text-xs text-[var(--dalet-ink-subtle)]">
-            {notes.length === 0
-              ? 'Nenhuma anotação salva neste aparelho.'
-              : search.trim()
-                ? `${visibleNotes.length} de ${notes.length} ${notes.length === 1 ? 'anotação' : 'anotações'}`
-                : `${notes.length} ${notes.length === 1 ? 'anotação salva' : 'anotações salvas'} neste aparelho.`}
+            {visiveis.length} {visiveis.length === 1 ? 'item' : 'itens'}
+            {verLixeira ? ' na lixeira' : ' neste aparelho'}.
           </p>
 
-          {notes.length === 0 ? (
+          {visiveis.length === 0 ? (
             <EmptyState
               iconName="notes"
-              title="Você ainda não tem anotações"
-              description="Crie sua primeira anotação de estudo. Ela fica salva neste aparelho."
-              actionLabel="Criar primeira anotação"
-              onAction={startNewNote}
-            />
-          ) : visibleNotes.length === 0 ? (
-            <EmptyState
-              iconName="search"
-              title="Nenhuma anotação encontrada"
-              description="Nada corresponde à busca atual. Tente outro termo ou limpe a busca."
-              actionLabel="Limpar busca"
-              onAction={() => setSearch('')}
+              title={verLixeira ? 'Lixeira vazia' : 'Nada aqui ainda'}
+              description={verLixeira
+                ? 'O que você excluir aparece aqui para restaurar ou apagar de vez.'
+                : 'Crie o primeiro item com os botões acima, ou anote a partir de um versículo no Leitor.'}
+              actionLabel={verLixeira ? 'Voltar ao caderno' : 'Nova anotação'}
+              onAction={() => (verLixeira ? setVerLixeira(false) : novaEntrada('anotacao'))}
             />
           ) : (
             <ul className="space-y-3">
-              {visibleNotes.map((note) => (
-                <li
-                  key={note.id}
-                  className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-5 space-y-2"
-                >
+              {visiveis.map((e) => (
+                <li key={e.id}
+                  className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-5 space-y-2">
                   <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div className="space-y-1">
+                    <div className="space-y-1 min-w-0">
                       <h3 className="font-dalet-display text-lg font-semibold text-[var(--dalet-olive-950)]">
-                        {note.title}
+                        {e.fixado ? '📌 ' : ''}{e.titulo}
                       </h3>
                       <p className="text-xs text-[var(--dalet-ink-subtle)]">
-                        {note.reference ? `${note.reference} · ` : ''}
-                        Atualizada em {formatDate(note.updatedAt)}
+                        {CADERNO_TIPO_LABELS[e.tipo]}
+                        {e.extra.modelo ? ` · ${e.extra.modelo}` : ''}
+                        {e.pasta ? ` · Pasta ${e.pasta}` : ''}
+                        {' · '}{formatDate(e.atualizadoEm)}
+                        {e.tipo === 'oracao' && e.extra.respondidoEm ? ' · Respondido' : ''}
+                        {e.extra.dataEvento ? ` · ${e.extra.dataEvento}` : ''}
+                        {e.extra.strong ? ` · Strong ${e.extra.strong}` : ''}
                       </p>
+                      {e.bookId && e.chapter ? (
+                        <button type="button"
+                          onClick={() => onNavigateModule(
+                            'leitura-biblica',
+                            abrirVersiculo(e.bookId!, e.chapter!, e.verse ?? undefined),
+                          )}
+                          className="text-sm font-semibold text-[var(--dalet-gold-700)] underline cursor-pointer">
+                          {e.referencia || `${e.bookId} ${e.chapter}${e.verse ? `:${e.verse}` : ''}`}
+                        </button>
+                      ) : e.referencia ? (
+                        <p className="text-sm text-[var(--dalet-ink-muted)]">{e.referencia}</p>
+                      ) : null}
                     </div>
-                    {note.bookId && note.chapter && (
-                      <DaletButton
-                        variant="subtle"
-                        size="sm"
-                        onClick={() => openReferenceInReader(note)}
-                      >
-                        Abrir no Leitor
-                      </DaletButton>
-                    )}
                   </div>
-
-                  <p className="text-sm leading-relaxed text-[var(--dalet-ink)]">
-                    {excerpt(note.body)}
-                  </p>
-
-                  {note.tags.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {note.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-ivory)] px-2.5 py-0.5 text-[11px] text-[var(--dalet-ink-muted)]"
-                        >
-                          {tag}
-                        </span>
+                  {(e.corpo || e.extra.frente) && (
+                    <p className="text-sm leading-relaxed text-[var(--dalet-ink)]">
+                      {excerpt(e.tipo === 'memorizacao'
+                        ? `${e.extra.frente ?? ''} — ${e.extra.verso ?? ''}`
+                        : e.corpo)}
+                    </p>
+                  )}
+                  {e.tags.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {e.tags.map((t) => (
+                        <button key={t} type="button" onClick={() => setEtiquetaFiltro(t)}
+                          className="rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-ivory)] px-2.5 py-0.5 text-[11px] text-[var(--dalet-ink-muted)] cursor-pointer">
+                          #{t}
+                        </button>
                       ))}
                     </div>
                   )}
-
-                  <div className="flex flex-wrap gap-2 pt-2">
-                    <DaletButton
-                      variant="subtle"
-                      size="sm"
-                      onClick={() => startEditNote(note)}
-                    >
-                      Editar
-                    </DaletButton>
-                    <DaletButton
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => deleteNote(note)}
-                    >
-                      {confirmDeleteId === note.id
-                        ? 'Confirmar exclusão?'
-                        : 'Excluir'}
-                    </DaletButton>
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {verLixeira ? (
+                      <>
+                        <DaletButton variant="subtle" size="sm" onClick={() => moverLixeira(e, false)}>
+                          Restaurar
+                        </DaletButton>
+                        <DaletButton variant="ghost" size="sm" onClick={() => apagarDeVez(e)}>
+                          {confirmarApagar === e.id ? 'Confirmar apagar de vez?' : 'Apagar de vez'}
+                        </DaletButton>
+                      </>
+                    ) : (
+                      <>
+                        <DaletButton variant="subtle" size="sm" onClick={() => setEditando(e)}>
+                          Abrir / editar
+                        </DaletButton>
+                        <DaletButton variant="ghost" size="sm"
+                          onClick={() => gravar({
+                            ...base,
+                            entradas: base.entradas.map((x) =>
+                              x.id === e.id ? { ...x, fixado: !x.fixado } : x),
+                          })}>
+                          {e.fixado ? 'Desafixar' : 'Fixar'}
+                        </DaletButton>
+                        <DaletButton variant="ghost" size="sm" onClick={() => moverLixeira(e, true)}>
+                          Excluir
+                        </DaletButton>
+                      </>
+                    )}
                   </div>
                 </li>
               ))}
             </ul>
           )}
-
-          <section aria-label="Anotações em versículos" className="space-y-3 pt-4">
-            <h3 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
-              Em versículos ({verseNotes.length})
-            </h3>
-            {verseNotes.length === 0 ? (
-              <p className="text-sm text-[var(--dalet-ink-muted)]">Nenhuma anotação em versículo ainda. No Leitor, toque num versículo e anote.</p>
-            ) : (
-              <ul className="divide-y divide-[var(--dalet-border)] overflow-hidden rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)]">
-                {verseNotes.map((note) => {
-                  const [bookId, chapter, verse] = note.key.split(':');
-                  return (
-                    <li key={note.key}>
-                      <button type="button" onClick={() => onNavigateModule('leitura-biblica', abrirVersiculo(bookId, Number(chapter), Number(verse)))} className="min-h-[56px] w-full cursor-pointer px-4 py-2 text-left">
-                        <span className="block font-semibold text-[var(--dalet-ink)]">{note.reference}</span>
-                        <span className="block truncate text-sm text-[var(--dalet-ink-muted)]">{note.text}</span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </section>
-          <section aria-label="Marcações" className="space-y-3">
-            <h3 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
-              Marcações ({Object.keys(highlights).length})
-            </h3>
-            {Object.keys(highlights).length === 0 ? (
-              <p className="text-sm text-[var(--dalet-ink-muted)]">Nenhum versículo marcado ainda. As cores que você aplicar no Leitor aparecem aqui.</p>
-            ) : (
-              <ul className="divide-y divide-[var(--dalet-border)] overflow-hidden rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)]">
-                {Object.keys(highlights).map((key) => {
-                  const [bookId, chapter, verse] = key.split(':');
-                  const book = BIBLICAL_BOOKS.find((b) => b.id === bookId);
-                  const rotulo = `${book?.name ?? bookId} ${chapter}:${verse}`;
-                  return (
-                    <li key={key}>
-                      <button type="button" onClick={() => onNavigateModule('leitura-biblica', abrirVersiculo(bookId, Number(chapter), Number(verse)))} className="min-h-[52px] w-full cursor-pointer px-4 py-2 text-left font-semibold text-[var(--dalet-ink)]">
-                        {rotulo}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </section>
         </>
       )}
     </div>
