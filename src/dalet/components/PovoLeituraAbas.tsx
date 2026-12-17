@@ -13,7 +13,7 @@
  * - Resumo: o conteúdo atual de quem chama, intacto, recebido
  *   pronto (`resumo`) — funciona sem rede, como sempre.
  * - Texto completo: só baixa o chunk do povo quando a aba abre E
- *   há metadado (hoje 9 de 15). Selo e crédito uma vez
+ *   há metadado (hoje 11 de 15). Selo e crédito uma vez
  *   só, no topo da aba. Referências bíblicas clicáveis no próprio
  *   lugar (TextoComReferencias), abrindo no Leitor pelo caminho de
  *   quem chama.

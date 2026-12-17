@@ -1,6 +1,6 @@
 /**
- * Povos em texto completo (piloto Persas + lotes 1, 2, 3, 4 e 5,
- * 17 dez 2026; lote 5 LOCAL aguardando aprovação).
+ * Povos em texto completo (piloto Persas + lotes 1, 2, 3, 4, 5 e 6,
+ * 17 dez 2026; lote 6 LOCAL aguardando aprovação).
  *
  * Registro leve e compartilhado: mora em data/ (core) porque as
  * duas telas que o usam são features distintas — Biblioteca
@@ -17,8 +17,9 @@
  *
  * Cobertura honesta: Persas (piloto) + Cananeus, Filisteus e
  * Amorreus (lote 1) + Assírios e Babilônios (lote 2) +
- * Egípcios (lote 3), Hititas (lote 4) e Fenícios (lote 5)
- * têm texto completo (9 de 15). Os outros 6
+ * Egípcios (lote 3), Hititas (lote 4), Fenícios (lote 5) e
+ * Moabitas e Edomitas (lote 6) têm texto completo (11 de 15).
+ * Os outros 4
  * povos não têm metadado aqui, e a tela mostra estado honesto sem
  * selo, sem crédito e sem promessa de data.
  */
@@ -120,6 +121,20 @@ export const POVOS_TEXTO_COMPLETO_METAS: PovoTextoCompletoMeta[] = [
     credito:
       'Harvey Porter (1844/45–1923), artigo “PHOENICIA; PHOENICIANS”, The International Standard Bible Encyclopaedia, edição de 1915, vol. IV, pp. 2386–2391. Fonte antiga, de 1915: datas e juízos são os do autor na época, sem atualização. Original em domínio público; tradução nossa.',
   },
+  {
+    povoId: 'moabitas',
+    palavras: 1890,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'Harvey Porter (1844/45–1923), artigo “MOAB, MOABITES”, The International Standard Bible Encyclopaedia, edição de 1915, vol. III, pp. 2069–2071. Fonte antiga, de 1915: datas e juízos são os do autor na época, sem atualização. Original em domínio público; tradução nossa.',
+  },
+  {
+    povoId: 'edomitas',
+    palavras: 1445,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'William Ewing (1857–1932), artigo “EDOM, EDOMITES”, The International Standard Bible Encyclopaedia, edição de 1915, vol. II, pp. 899–900. Fonte antiga, de 1915: datas e juízos são os do autor na época, sem atualização. Original em domínio público; tradução nossa.',
+  },
 ];
 
 const CARREGADORES: Record<
@@ -135,6 +150,8 @@ const CARREGADORES: Record<
   egipcios: () => import('./povos/egipcios'),
   hititas: () => import('./povos/hititas'),
   fenicios: () => import('./povos/fenicios'),
+  moabitas: () => import('./povos/moabitas'),
+  edomitas: () => import('./povos/edomitas'),
 };
 
 export function metaTextoCompletoPovo(
