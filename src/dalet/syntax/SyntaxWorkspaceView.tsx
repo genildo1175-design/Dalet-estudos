@@ -2,9 +2,11 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type FormEvent,
 } from 'react';
+import { oneOf, usePersistedState } from '../core/usePersistedState';
 import {
   ArrowLeftRight,
   Database,
@@ -38,7 +40,12 @@ export function SyntaxWorkspaceView({
   hostBridge,
   initialReference,
 }: SyntaxWorkspaceViewProps) {
-  const [language, setLanguage] = useState<SyntaxLanguage | 'ALL'>('ALL');
+  const [language, setLanguage] = usePersistedState<SyntaxLanguage | 'ALL'>(
+    'dalet-sintaxe-idioma-v1',
+    'ALL',
+    oneOf(['ALL', 'hebraico', 'grego']),
+  );
+  const idiomaInicialRef = useRef(language);
   const [searchInput, setSearchInput] = useState(initialReference ?? '');
   const [isLoading, setIsLoading] = useState(false);
   const [response, setResponse] = useState<SyntaxQueryResponse | null>(null);
@@ -81,7 +88,7 @@ export function SyntaxWorkspaceView({
   useEffect(() => {
     void runQuery({
       referenceOrTerm: initialReference?.trim() ?? '',
-      language: 'ALL',
+      language: idiomaInicialRef.current,
     });
   }, [initialReference, runQuery]);
 

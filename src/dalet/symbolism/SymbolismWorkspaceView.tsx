@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { DaletDestino } from '../core/destinos';
+import { oneOf, usePersistedState } from '../core/usePersistedState';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { SymbolConnectionNetwork } from './SymbolConnectionNetwork';
 import { SymbolDossierPanel } from './SymbolDossierPanel';
@@ -33,7 +34,11 @@ export function SymbolismWorkspaceView({
   const [searchQuery, setSearchQuery] = useState('');
   const [numberQuery, setNumberQuery] = useState('');
   const [category, setCategory] = useState<SymbolCategoryId>('todas');
-  const [viewMode, setViewMode] = useState<SymbolismViewMode>('rede');
+  const [viewMode, setViewMode] = usePersistedState<SymbolismViewMode>(
+    'dalet-simbolismo-vista-v1',
+    'rede',
+    oneOf(['rede', 'catalogo', 'interpretacoes']),
+  );
   const [dataset, setDataset] = useState<SymbolismDatasetSlice | null>(null);
   const [loading, setLoading] = useState(true);
   const [selectedSymbol, setSelectedSymbol] =
