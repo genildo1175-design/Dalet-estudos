@@ -54,6 +54,8 @@ interface VerseStudyPanelProps {
   onChangeHighlight: (tone: VerseHighlightTone) => void;
   onToggleFavorite: () => void;
   onSaveNote: (text: string) => void;
+  /** Editor completo do Caderno nesta anotação (mesma anotação). */
+  onOpenCadernoEditor?: () => void;
   onCopyVerse?: () => void;
   onShareVerse: () => void;
   copiedFeedback: boolean;
@@ -106,6 +108,7 @@ export function VerseStudyPanel({
   translationCode,
   noteText,
   onSaveNote,
+  onOpenCadernoEditor,
   onNavigateModule,
   onOpenStudyTool,
   selectedTerm = '',
@@ -478,10 +481,16 @@ export function VerseStudyPanel({
                       className="w-full rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border-strong)] p-2.5 text-sm leading-relaxed text-[var(--dalet-ink)] placeholder:text-[var(--dalet-ink-subtle)] focus:outline-none focus:border-[var(--dalet-olive-700)] focus:ring-2 focus:ring-[var(--dalet-gold-500)]/30"
                     />
 
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <DaletButton variant="primary" size="sm" onClick={handleSaveDraft}>
                         Salvar anotação
                       </DaletButton>
+                      {onOpenCadernoEditor && (
+                        <DaletButton variant="subtle" size="sm"
+                          onClick={onOpenCadernoEditor}>
+                          Editor completo do Caderno
+                        </DaletButton>
+                      )}
                       {draftNote && (
                         <DaletButton
                           variant="ghost"
@@ -495,6 +504,11 @@ export function VerseStudyPanel({
                         </DaletButton>
                       )}
                     </div>
+                    <p className="text-[11px] leading-relaxed text-[var(--dalet-ink-muted)]">
+                      É a mesma anotação do Caderno. Aqui é o texto puro
+                      rápido; formatação, cores, tabelas e lugares do
+                      Atlas ficam no editor completo.
+                    </p>
                   </div>
                 )}
 

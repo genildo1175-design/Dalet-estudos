@@ -464,6 +464,166 @@ html[data-dalet-reader-heading-color='vinho'] [data-dalet-panel-modo='escuro'] {
 html[data-dalet-reader-heading-color='marrom'] [data-dalet-panel-modo='claro'] { --dalet-reader-heading: #7A4A21; }
 html[data-dalet-reader-heading-color='marrom'] [data-dalet-panel-modo='escuro'] { --dalet-reader-heading: #E0B07F; }
 
+
+/*
+ * Cores da formatação do Caderno (17 dez 2026): paleta do
+ * aplicativo + cores vivas (vermelho vivo, azul vivo, amarelo
+ * vivo…), para fonte e marca-texto. Cada cor tem tom de fundo
+ * claro e tom de fundo escuro; o tom segue o tema e, dentro de
+ * painel com cor própria, o modo do painel — contraste legível
+ * nos dois fundos, provado na prova do Caderno. Valores iguais
+ * aos de core/cadernoFormato.ts (fonte única).
+ */
+:root {
+  --dalet-caderno-cor-oliva: #465A3B;
+  --dalet-caderno-marca-oliva: #DCE8C8;
+  --dalet-caderno-cor-dourado: #8A6D1F;
+  --dalet-caderno-marca-dourado: #F4EBD0;
+  --dalet-caderno-cor-vinho: #7A2434;
+  --dalet-caderno-marca-vinho: #F6D5DB;
+  --dalet-caderno-cor-petroleo: #1F5F5B;
+  --dalet-caderno-marca-petroleo: #CDEBE6;
+  --dalet-caderno-cor-roxo: #6D3BB3;
+  --dalet-caderno-marca-roxo: #E4D8F7;
+  --dalet-caderno-cor-marrom: #7A4A21;
+  --dalet-caderno-marca-marrom: #EFDFC8;
+  --dalet-caderno-cor-vermelho-vivo: #D40000;
+  --dalet-caderno-marca-vermelho-vivo: #FFD1D1;
+  --dalet-caderno-cor-azul-vivo: #0057D9;
+  --dalet-caderno-marca-azul-vivo: #C9E2FF;
+  --dalet-caderno-cor-amarelo-vivo: #8F6200;
+  --dalet-caderno-marca-amarelo-vivo: #FFF176;
+  --dalet-caderno-cor-verde-vivo: #007A33;
+  --dalet-caderno-marca-verde-vivo: #B9F6CA;
+  --dalet-caderno-cor-laranja-vivo: #C2410C;
+  --dalet-caderno-marca-laranja-vivo: #FFE0B2;
+  --dalet-caderno-cor-rosa-vivo: #D1006B;
+  --dalet-caderno-marca-rosa-vivo: #FFC4E1;
+  --dalet-caderno-cor-ciano-vivo: #007A8A;
+  --dalet-caderno-marca-ciano-vivo: #B2EBF2;
+  --dalet-caderno-cor-magenta-vivo: #B000B5;
+  --dalet-caderno-marca-magenta-vivo: #F5C6F7;
+}
+html[data-dalet-theme='dark'],
+html[data-dalet-theme='black'] {
+  --dalet-caderno-cor-oliva: #A9C08A;
+  --dalet-caderno-marca-oliva: #3A4D30;
+  --dalet-caderno-cor-dourado: #DFB85C;
+  --dalet-caderno-marca-dourado: #5C4A14;
+  --dalet-caderno-cor-vinho: #F0A3B0;
+  --dalet-caderno-marca-vinho: #5E1F2C;
+  --dalet-caderno-cor-petroleo: #8FD0C2;
+  --dalet-caderno-marca-petroleo: #174F4A;
+  --dalet-caderno-cor-roxo: #C4A6F5;
+  --dalet-caderno-marca-roxo: #45247A;
+  --dalet-caderno-cor-marrom: #E0B07F;
+  --dalet-caderno-marca-marrom: #54340F;
+  --dalet-caderno-cor-vermelho-vivo: #FF6B6B;
+  --dalet-caderno-marca-vermelho-vivo: #7A0D0D;
+  --dalet-caderno-cor-azul-vivo: #5EA8FF;
+  --dalet-caderno-marca-azul-vivo: #0B3D91;
+  --dalet-caderno-cor-amarelo-vivo: #FFD60A;
+  --dalet-caderno-marca-amarelo-vivo: #6B5500;
+  --dalet-caderno-cor-verde-vivo: #3DDC84;
+  --dalet-caderno-marca-verde-vivo: #0B5A2A;
+  --dalet-caderno-cor-laranja-vivo: #FF9F45;
+  --dalet-caderno-marca-laranja-vivo: #7A3403;
+  --dalet-caderno-cor-rosa-vivo: #FF7AB8;
+  --dalet-caderno-marca-rosa-vivo: #7A0B45;
+  --dalet-caderno-cor-ciano-vivo: #3ED6E8;
+  --dalet-caderno-marca-ciano-vivo: #075A66;
+  --dalet-caderno-cor-magenta-vivo: #F06BF0;
+  --dalet-caderno-marca-magenta-vivo: #66056B;
+}
+[data-dalet-panel-modo='claro'] {
+  --dalet-caderno-cor-oliva: #465A3B;
+  --dalet-caderno-marca-oliva: #DCE8C8;
+  --dalet-caderno-cor-dourado: #8A6D1F;
+  --dalet-caderno-marca-dourado: #F4EBD0;
+  --dalet-caderno-cor-vinho: #7A2434;
+  --dalet-caderno-marca-vinho: #F6D5DB;
+  --dalet-caderno-cor-petroleo: #1F5F5B;
+  --dalet-caderno-marca-petroleo: #CDEBE6;
+  --dalet-caderno-cor-roxo: #6D3BB3;
+  --dalet-caderno-marca-roxo: #E4D8F7;
+  --dalet-caderno-cor-marrom: #7A4A21;
+  --dalet-caderno-marca-marrom: #EFDFC8;
+  --dalet-caderno-cor-vermelho-vivo: #D40000;
+  --dalet-caderno-marca-vermelho-vivo: #FFD1D1;
+  --dalet-caderno-cor-azul-vivo: #0057D9;
+  --dalet-caderno-marca-azul-vivo: #C9E2FF;
+  --dalet-caderno-cor-amarelo-vivo: #8F6200;
+  --dalet-caderno-marca-amarelo-vivo: #FFF176;
+  --dalet-caderno-cor-verde-vivo: #007A33;
+  --dalet-caderno-marca-verde-vivo: #B9F6CA;
+  --dalet-caderno-cor-laranja-vivo: #C2410C;
+  --dalet-caderno-marca-laranja-vivo: #FFE0B2;
+  --dalet-caderno-cor-rosa-vivo: #D1006B;
+  --dalet-caderno-marca-rosa-vivo: #FFC4E1;
+  --dalet-caderno-cor-ciano-vivo: #007A8A;
+  --dalet-caderno-marca-ciano-vivo: #B2EBF2;
+  --dalet-caderno-cor-magenta-vivo: #B000B5;
+  --dalet-caderno-marca-magenta-vivo: #F5C6F7;
+}
+[data-dalet-panel-modo='escuro'] {
+  --dalet-caderno-cor-oliva: #A9C08A;
+  --dalet-caderno-marca-oliva: #3A4D30;
+  --dalet-caderno-cor-dourado: #DFB85C;
+  --dalet-caderno-marca-dourado: #5C4A14;
+  --dalet-caderno-cor-vinho: #F0A3B0;
+  --dalet-caderno-marca-vinho: #5E1F2C;
+  --dalet-caderno-cor-petroleo: #8FD0C2;
+  --dalet-caderno-marca-petroleo: #174F4A;
+  --dalet-caderno-cor-roxo: #C4A6F5;
+  --dalet-caderno-marca-roxo: #45247A;
+  --dalet-caderno-cor-marrom: #E0B07F;
+  --dalet-caderno-marca-marrom: #54340F;
+  --dalet-caderno-cor-vermelho-vivo: #FF6B6B;
+  --dalet-caderno-marca-vermelho-vivo: #7A0D0D;
+  --dalet-caderno-cor-azul-vivo: #5EA8FF;
+  --dalet-caderno-marca-azul-vivo: #0B3D91;
+  --dalet-caderno-cor-amarelo-vivo: #FFD60A;
+  --dalet-caderno-marca-amarelo-vivo: #6B5500;
+  --dalet-caderno-cor-verde-vivo: #3DDC84;
+  --dalet-caderno-marca-verde-vivo: #0B5A2A;
+  --dalet-caderno-cor-laranja-vivo: #FF9F45;
+  --dalet-caderno-marca-laranja-vivo: #7A3403;
+  --dalet-caderno-cor-rosa-vivo: #FF7AB8;
+  --dalet-caderno-marca-rosa-vivo: #7A0B45;
+  --dalet-caderno-cor-ciano-vivo: #3ED6E8;
+  --dalet-caderno-marca-ciano-vivo: #075A66;
+  --dalet-caderno-cor-magenta-vivo: #F06BF0;
+  --dalet-caderno-marca-magenta-vivo: #66056B;
+}
+.dalet-caderno-cor-oliva { color: var(--dalet-caderno-cor-oliva); }
+.dalet-caderno-marca-oliva { background-color: var(--dalet-caderno-marca-oliva); border-radius: 2px; padding: 0 1px; }
+.dalet-caderno-cor-dourado { color: var(--dalet-caderno-cor-dourado); }
+.dalet-caderno-marca-dourado { background-color: var(--dalet-caderno-marca-dourado); border-radius: 2px; padding: 0 1px; }
+.dalet-caderno-cor-vinho { color: var(--dalet-caderno-cor-vinho); }
+.dalet-caderno-marca-vinho { background-color: var(--dalet-caderno-marca-vinho); border-radius: 2px; padding: 0 1px; }
+.dalet-caderno-cor-petroleo { color: var(--dalet-caderno-cor-petroleo); }
+.dalet-caderno-marca-petroleo { background-color: var(--dalet-caderno-marca-petroleo); border-radius: 2px; padding: 0 1px; }
+.dalet-caderno-cor-roxo { color: var(--dalet-caderno-cor-roxo); }
+.dalet-caderno-marca-roxo { background-color: var(--dalet-caderno-marca-roxo); border-radius: 2px; padding: 0 1px; }
+.dalet-caderno-cor-marrom { color: var(--dalet-caderno-cor-marrom); }
+.dalet-caderno-marca-marrom { background-color: var(--dalet-caderno-marca-marrom); border-radius: 2px; padding: 0 1px; }
+.dalet-caderno-cor-vermelho-vivo { color: var(--dalet-caderno-cor-vermelho-vivo); }
+.dalet-caderno-marca-vermelho-vivo { background-color: var(--dalet-caderno-marca-vermelho-vivo); border-radius: 2px; padding: 0 1px; }
+.dalet-caderno-cor-azul-vivo { color: var(--dalet-caderno-cor-azul-vivo); }
+.dalet-caderno-marca-azul-vivo { background-color: var(--dalet-caderno-marca-azul-vivo); border-radius: 2px; padding: 0 1px; }
+.dalet-caderno-cor-amarelo-vivo { color: var(--dalet-caderno-cor-amarelo-vivo); }
+.dalet-caderno-marca-amarelo-vivo { background-color: var(--dalet-caderno-marca-amarelo-vivo); border-radius: 2px; padding: 0 1px; }
+.dalet-caderno-cor-verde-vivo { color: var(--dalet-caderno-cor-verde-vivo); }
+.dalet-caderno-marca-verde-vivo { background-color: var(--dalet-caderno-marca-verde-vivo); border-radius: 2px; padding: 0 1px; }
+.dalet-caderno-cor-laranja-vivo { color: var(--dalet-caderno-cor-laranja-vivo); }
+.dalet-caderno-marca-laranja-vivo { background-color: var(--dalet-caderno-marca-laranja-vivo); border-radius: 2px; padding: 0 1px; }
+.dalet-caderno-cor-rosa-vivo { color: var(--dalet-caderno-cor-rosa-vivo); }
+.dalet-caderno-marca-rosa-vivo { background-color: var(--dalet-caderno-marca-rosa-vivo); border-radius: 2px; padding: 0 1px; }
+.dalet-caderno-cor-ciano-vivo { color: var(--dalet-caderno-cor-ciano-vivo); }
+.dalet-caderno-marca-ciano-vivo { background-color: var(--dalet-caderno-marca-ciano-vivo); border-radius: 2px; padding: 0 1px; }
+.dalet-caderno-cor-magenta-vivo { color: var(--dalet-caderno-cor-magenta-vivo); }
+.dalet-caderno-marca-magenta-vivo { background-color: var(--dalet-caderno-marca-magenta-vivo); border-radius: 2px; padding: 0 1px; }
+
 /*
  * Barra superior verde-oliva em todas as páginas (pedido de
  * Genildo, 17 dez 2026): mesmo tom nos temas claro e escuro —
