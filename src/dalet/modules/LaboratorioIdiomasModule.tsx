@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { LanguageItemDetailView } from '../components/LanguageItemDetailView';
+import { oneOf, usePersistedState } from '../core/usePersistedState';
 import {
   GREEK_ALPHABET,
   GREEK_DIACRITICS,
@@ -21,10 +22,18 @@ type GreekGrammarFilter = 'Todos' | 'Substantivo' | 'Verbo' | 'Flexão';
 export default function LaboratorioIdiomasModule({
   onNavigateModule,
 }: DaletModuleProps) {
-  const [activeArea, setActiveArea] = useState<LanguageLabArea>('hebraico');
+  const [activeArea, setActiveArea] = usePersistedState<LanguageLabArea>(
+    'dalet-idiomas-area-v1',
+    'hebraico',
+    oneOf(['hebraico', 'grego']),
+  );
   const [searchQuery, setSearchQuery] = useState('');
   const [greekGrammarFilter, setGreekGrammarFilter] =
-    useState<GreekGrammarFilter>('Todos');
+    usePersistedState<GreekGrammarFilter>(
+      'dalet-idiomas-gramatica-grega-v1',
+      'Todos',
+      oneOf(['Todos', 'Substantivo', 'Verbo', 'Flexão']),
+    );
   const [selectedDetailId, setSelectedDetailId] = useState<string | null>(null);
 
   const allDetailItems = useMemo(() => buildAllLabDetailItems(), []);

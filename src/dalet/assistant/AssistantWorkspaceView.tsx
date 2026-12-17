@@ -1,6 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { ChevronDown, Sparkles } from 'lucide-react';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
+import {
+  loadPersistedValue,
+  oneOf,
+  persistValue,
+} from '../core/usePersistedState';
 import { createAssistantAiService } from './assistantAiService';
 import { INVESTIGATION_MODES } from './verifiableSourcesRetriever';
 import {
@@ -31,7 +36,7 @@ interface AssistantWorkspaceViewProps {
 }
 
 export function AssistantWorkspaceView({
-  initialMode = 'passagens',
+  initialMode,
   initialReference = '',
   initialStrongCode = '',
   initialQuery = '',
@@ -41,7 +46,18 @@ export function AssistantWorkspaceView({
 }: AssistantWorkspaceViewProps) {
   const aiService = useMemo(() => createAssistantAiService(), []);
   const [activeTab, setActiveTab] = useState<'perguntar' | 'salvos'>('perguntar');
-  const [selectedMode, setSelectedMode] = useState<InvestigationModeId>(initialMode);
+  // Modo de investigação lembrado; um modo pedido por quem abre
+  // (initialMode) ou o de um estudo salvo aberto não apaga a
+  // escolha salva — só a troca nos botões grava.
+  const [selectedMode, setSelectedMode] = useState<InvestigationModeId>(
+    () =>
+      initialMode ??
+      loadPersistedValue(
+        'dalet-assistente-modo-v1',
+        'passagens',
+        oneOf(INVESTIGATION_MODES.map((item) => item.id)),
+      ),
+  );
   const [reference, setReference] = useState<string>(initialReference);
   const [strongCode, setStrongCode] = useState<string>(initialStrongCode);
   const [query, setQuery] = useState<string>(initialQuery);
@@ -136,6 +152,7 @@ export function AssistantWorkspaceView({
 
   const handleSelectMode = (modeId: InvestigationModeId) => {
     setSelectedMode(modeId);
+    persistValue('dalet-assistente-modo-v1', modeId);
     setErrorMessage(null);
   };
 

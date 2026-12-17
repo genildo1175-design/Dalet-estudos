@@ -17,6 +17,11 @@ import {
 import type { DaletModuleProps } from '../types/navigation';
 import type { PanelContext } from '../workspace/workspaceTipos';
 import { DaletBottomSheet } from '../ui';
+import { oneOf, usePersistedState } from '../core/usePersistedState';
+import {
+  loadReaderDisplayPrefs,
+  persistReaderDisplayPrefs,
+} from '../services/readerDisplayPrefs';
 
 const PORTUGUESE_UNAVAILABLE_LABEL = 'Tradução por palavra indisponível';
 
@@ -48,9 +53,33 @@ export default function BibliaInterlinearModule({
     // enquanto o contexto principal não mudar.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [panelRevision]);
-  const [orderMode, setOrderMode] = useState<InterlinearOrderMode>('original');
-  const [showPronunciation, setShowPronunciation] = useState(true);
-  const [showMorphology, setShowMorphology] = useState(true);
+  const [orderMode, setOrderMode] = usePersistedState<InterlinearOrderMode>(
+    'dalet-interlinear-ordem-v1',
+    'original',
+    oneOf(['original', 'portuguese']),
+  );
+  // Pronúncia/morfologia são as mesmas preferências da faixa do
+  // Leitor (interlinearTransliteration/interlinearMorphology).
+  const [showPronunciation, setShowPronunciationState] = useState(
+    () => loadReaderDisplayPrefs().interlinearTransliteration,
+  );
+  const setShowPronunciation = (value: boolean) => {
+    setShowPronunciationState(value);
+    persistReaderDisplayPrefs({
+      ...loadReaderDisplayPrefs(),
+      interlinearTransliteration: value,
+    });
+  };
+  const [showMorphology, setShowMorphologyState] = useState(
+    () => loadReaderDisplayPrefs().interlinearMorphology,
+  );
+  const setShowMorphology = (value: boolean) => {
+    setShowMorphologyState(value);
+    persistReaderDisplayPrefs({
+      ...loadReaderDisplayPrefs(),
+      interlinearMorphology: value,
+    });
+  };
   const [selectedTokenId, setSelectedTokenId] = useState<string>('at-1');
   const [panelFocusTab, setPanelFocusTab] = useState<WordPanelFocusTab>('lexical');
   const [wordSheetOpen, setWordSheetOpen] = useState(false);
