@@ -1,5 +1,6 @@
 /**
- * Povos em texto completo (piloto Persas, 17 dez 2026, LOCAL).
+ * Povos em texto completo (piloto Persas + lote 1, 17 dez 2026,
+ * LOCAL aguardando aprovação).
  *
  * Registro leve e compartilhado: mora em data/ (core) porque as
  * duas telas que o usam são features distintas — Biblioteca
@@ -14,9 +15,10 @@
  * import() preguiçoso quando a aba "Texto completo" abre — mesmo
  * desenho de notasMackintosh.ts.
  *
- * Cobertura honesta: hoje só Persas tem texto completo (1 de 15).
- * Os outros 14 povos não têm metadado aqui, e a tela mostra estado
- * honesto sem selo, sem crédito e sem promessa de data.
+ * Cobertura honesta: Persas (piloto) + Cananeus, Filisteus e
+ * Amorreus (lote 1) têm texto completo (4 de 15). Os outros 11
+ * povos não têm metadado aqui, e a tela mostra estado honesto sem
+ * selo, sem crédito e sem promessa de data.
  */
 
 /** Aba escolhida nos Povos, salva no aparelho (vale nos dois lugares). */
@@ -60,6 +62,27 @@ export const POVOS_TEXTO_COMPLETO_METAS: PovoTextoCompletoMeta[] = [
     credito:
       'W. St. Clair Tisdall (1859–1928), artigo “PERSIANS”, The International Standard Bible Encyclopaedia, edição de 1915, vol. IV, pp. 2335–2337. Fonte antiga, de 1915: datas e juízos são os do autor na época, sem atualização. Original em domínio público; tradução nossa.',
   },
+  {
+    povoId: 'cananeus',
+    palavras: 3492,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'A. H. Sayce (1845–1933), artigo “CANAAN, CANAANITES”, The International Standard Bible Encyclopaedia, edição de 1915, vol. I, pp. 549–552. Fonte antiga, de 1915: datas e juízos são os do autor na época, sem atualização. Original em domínio público; tradução nossa.',
+  },
+  {
+    povoId: 'filisteus',
+    palavras: 4179,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'C. R. Conder (1848–1910), artigo “PHILISTINES”, The International Standard Bible Encyclopaedia, edição de 1915, vol. IV, pp. 2376–2380. Fonte antiga, de 1915: a tese do autor sobre a origem dos filisteus é datada e contestada hoje, mantida como ele a escreveu, sem atualização. Original em domínio público; tradução nossa.',
+  },
+  {
+    povoId: 'amorreus',
+    palavras: 1641,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'A. H. Sayce (1845–1933), artigo “AMORITES”, The International Standard Bible Encyclopaedia, edição de 1915, vol. I. Fonte antiga, de 1915: datas e juízos são os do autor na época, sem atualização. Original em domínio público; tradução nossa.',
+  },
 ];
 
 const CARREGADORES: Record<
@@ -67,6 +90,9 @@ const CARREGADORES: Record<
   () => Promise<{ default: PovoTextoCompleto }>
 > = {
   persas: () => import('./povos/persas'),
+  cananeus: () => import('./povos/cananeus'),
+  filisteus: () => import('./povos/filisteus'),
+  amorreus: () => import('./povos/amorreus'),
 };
 
 export function metaTextoCompletoPovo(
