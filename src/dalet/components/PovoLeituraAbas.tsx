@@ -29,10 +29,26 @@
  *   só é mostrado se ele for o da tela.
  * - Celular: abas que quebram de linha, toque ≥44px, texto que
  *   quebra sem rolagem horizontal.
+ * - Apresentação (correção de 17 dez 2026, print de Romanos):
+ *   o sumário do autor não vai mais como linhas soltas no
+ *   tamanho do corpo; vira índice organizado no início da
+ *   leitura completa (hierarquia, recuo por nível, numeração
+ *   alinhada em coluna, fonte menor que o corpo, toque largo e
+ *   salto para a parte), pela regra única de
+ *   data/povoApresentacao.ts. Títulos de parte/seção em três
+ *   tamanhos proporcionais ao corpo; tabelas em linhas com "|"
+ *   viram tabela de verdade, sem rolagem horizontal.
  */
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { TextoComReferencias } from './TextoComReferencias';
 import { oneOf, usePersistedState } from '../core/usePersistedState';
+import {
+  indicePovo,
+  niveisPartesPovo,
+  separarAberturaPovo,
+  tabelaPovo,
+  type NivelTituloPovo,
+} from '../data/povoApresentacao';
 import {
   CHAVE_ABA_POVOS,
   carregarTextoCompletoPovo,
@@ -160,11 +176,107 @@ export function PovoLeituraAbas(props: PovoLeituraAbasProps) {
     canonical: string;
   }) => onJumpToReference(ref.bookId, ref.chapter, ref.verseStart, ref.canonical);
 
-  const paragrafo = (texto: string, chave: string) => (
-    <p key={chave} className="min-w-0 whitespace-pre-line break-words">
-      <TextoComReferencias text={texto} onOpenReference={abrirReferencia} />
-    </p>
+  // Apresentação do texto completo (regra em povoApresentacao):
+  // verbete, índice organizado e corpo da abertura; nível de
+  // cada título; salto do índice para a parte, dentro da
+  // rolagem que já existe (página ou painel), sem prender nada.
+  const textoCompleto = estado === 'completo' ? (atual?.texto ?? null) : null;
+  const abertura = useMemo(
+    () =>
+      textoCompleto
+        ? separarAberturaPovo(textoCompleto.abertura)
+        : { verbete: '', sumario: [], corpo: [] },
+    [textoCompleto],
   );
+  const indice = useMemo(
+    () => (textoCompleto ? indicePovo(textoCompleto) : []),
+    [textoCompleto],
+  );
+  const niveis = useMemo(
+    () => (textoCompleto ? niveisPartesPovo(textoCompleto.partes) : []),
+    [textoCompleto],
+  );
+  const secoesRef = useRef(new Map<number, HTMLElement>());
+  const saltarParaParte = (parteIndice: number) => {
+    secoesRef.current
+      .get(parteIndice)
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const classeTitulo = (nivel: NivelTituloPovo) =>
+    nivel === 1
+      ? 'font-dalet-display text-[1.28em] font-semibold leading-snug text-[var(--dalet-gold-700)]'
+      : nivel === 2
+        ? 'text-[1.1em] font-semibold leading-snug text-[var(--dalet-ink)]'
+        : 'text-[1em] font-semibold italic leading-snug text-[var(--dalet-ink-muted)]';
+
+  const paragrafo = (texto: string, chave: string) => {
+    const tabela = tabelaPovo(texto);
+    if (tabela) {
+      // Tabela do autor (linhas com "|"): tabela de verdade,
+      // células que quebram de linha, sem rolagem horizontal.
+      // Linha de uma célula só é título/faixa da tabela; a
+      // primeira linha de várias células depois do título é o
+      // cabeçalho das colunas.
+      const colunas = Math.max(...tabela.map((linha) => linha.length));
+      const temTitulo = tabela[0].length === 1 && tabela.length > 1;
+      return (
+        <div
+          key={chave}
+          className="min-w-0 overflow-hidden rounded-xl border border-[var(--dalet-border)]"
+        >
+          <table className="w-full border-collapse text-[max(0.85em,12px)] leading-snug">
+            <tbody>
+              {tabela.map((linha, linhaIndice) => {
+                if (linha.length === 1) {
+                  return (
+                    <tr key={linhaIndice}>
+                      <th
+                        colSpan={colunas}
+                        className="bg-[var(--dalet-surface-subtle)] px-3 py-2 text-left font-semibold text-[var(--dalet-ink)]"
+                      >
+                        {linha[0]}
+                      </th>
+                    </tr>
+                  );
+                }
+                const cabecalho = temTitulo && linhaIndice === 1;
+                return (
+                  <tr
+                    key={linhaIndice}
+                    className="border-t border-[var(--dalet-border)]"
+                  >
+                    {Array.from({ length: colunas }, (_, celulaIndice) => {
+                      const celula = linha[celulaIndice] ?? '';
+                      const classe =
+                        'min-w-0 break-words px-3 py-1.5 align-top';
+                      return cabecalho ? (
+                        <th
+                          key={celulaIndice}
+                          className={`${classe} text-left font-semibold text-[var(--dalet-ink)]`}
+                        >
+                          {celula}
+                        </th>
+                      ) : (
+                        <td key={celulaIndice} className={classe}>
+                          {celula}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      );
+    }
+    return (
+      <p key={chave} className="min-w-0 whitespace-pre-line break-words">
+        <TextoComReferencias text={texto} onOpenReference={abrirReferencia} />
+      </p>
+    );
+  };
 
   return (
     <div className="min-w-0">
@@ -244,23 +356,88 @@ export function PovoLeituraAbas(props: PovoLeituraAbasProps) {
                 </p>
               </div>
 
-              <div className="space-y-4">
-                {atual.texto.abertura
-                  .split(/\n{2,}/)
-                  .map((bloco, indice) =>
-                    paragrafo(bloco, `abertura-${indice}`),
+              {abertura.verbete ? (
+                <p className="min-w-0 break-words font-semibold leading-snug">
+                  {abertura.verbete}
+                </p>
+              ) : null}
+
+              {indice.length > 0 ? (
+                <nav
+                  aria-label={`Índice de ${nome}`}
+                  className="dalet-biblioteca-nao-imprimir min-w-0 rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] px-3 py-2 sm:px-4"
+                >
+                  <p className="px-1 pb-1 pt-2 text-[max(0.78em,11px)] font-semibold uppercase tracking-[0.14em] text-[var(--dalet-gold-700)]">
+                    Índice
+                  </p>
+                  <ol className="min-w-0">
+                    {indice.map((item, itemIndice) => {
+                      const recuo =
+                        item.nivel === 1
+                          ? 'pl-1'
+                          : item.nivel === 2
+                            ? 'pl-5'
+                            : 'pl-10';
+                      const conteudo = (
+                        <>
+                          <span className="w-10 shrink-0 text-right font-semibold tabular-nums text-[var(--dalet-gold-700)]">
+                            {item.numero}
+                          </span>
+                          <span className="min-w-0 break-words">
+                            {item.texto}
+                          </span>
+                        </>
+                      );
+                      const classeItem = `flex min-h-[44px] w-full items-center gap-2.5 rounded-lg py-1.5 pr-2 text-left text-[max(0.88em,13px)] leading-snug ${recuo} ${
+                        item.nivel === 1
+                          ? 'font-semibold text-[var(--dalet-ink)]'
+                          : 'text-[var(--dalet-ink-muted)]'
+                      }`;
+                      return (
+                        <li key={`${item.rotulo}-${itemIndice}`} className="min-w-0">
+                          {item.parteIndice !== null ? (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                saltarParaParte(item.parteIndice as number)
+                              }
+                              className={`${classeItem} cursor-pointer hover:bg-[var(--dalet-surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]`}
+                            >
+                              {conteudo}
+                            </button>
+                          ) : (
+                            <span className={classeItem}>{conteudo}</span>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </nav>
+              ) : null}
+
+              {abertura.corpo.length > 0 ? (
+                <div className="space-y-4">
+                  {abertura.corpo.map((bloco, blocoIndice) =>
+                    paragrafo(bloco, `abertura-${blocoIndice}`),
                   )}
-              </div>
+                </div>
+              ) : null}
 
               {atual.texto.partes.map((parte, indice) => (
                 <section
                   key={`${povoId}-${parte.titulo}-${indice}`}
-                  aria-label={parte.titulo}
-                  className="min-w-0 space-y-3"
+                  ref={(elemento) => {
+                    if (elemento) secoesRef.current.set(indice, elemento);
+                    else secoesRef.current.delete(indice);
+                  }}
+                  aria-label={parte.titulo || undefined}
+                  className="min-w-0 scroll-mt-20 space-y-3"
                 >
-                  <h4 className="font-dalet-display text-[1.2em] font-semibold leading-snug text-[var(--dalet-gold-700)]">
-                    {parte.titulo}
-                  </h4>
+                  {parte.titulo.trim() ? (
+                    <h4 className={classeTitulo(niveis[indice] ?? 2)}>
+                      {parte.titulo}
+                    </h4>
+                  ) : null}
                   {parte.paragrafos.map((texto, pIndice) =>
                     paragrafo(texto, `${indice}-${pIndice}`),
                   )}
@@ -281,9 +458,7 @@ export function PovoLeituraAbas(props: PovoLeituraAbasProps) {
 
               {atual.texto.fontes.length > 0 ? (
                 <section aria-label="Fontes e ilustrações" className="space-y-2">
-                  <h4 className="font-dalet-display text-[1.2em] font-semibold leading-snug text-[var(--dalet-gold-700)]">
-                    Fontes e ilustrações
-                  </h4>
+                  <h4 className={classeTitulo(1)}>Fontes e ilustrações</h4>
                   <ul className="list-disc space-y-1.5 pl-5 text-[0.92em] text-[var(--dalet-ink-muted)]">
                     {atual.texto.fontes.map((fonte, indice) => (
                       <li key={indice} className="min-w-0 break-words">
