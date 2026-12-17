@@ -3379,3 +3379,62 @@ mexidos.
   se ele aprovar (Amonitas e Midianitas nas duas abas e
   nos dois lugares, 10 e 11 min, selo e crédito uma vez
   só).
+
+## Correção da linha de fonte de Povos (17 dez 2026, publicação aprovada às 14:22 -03)
+
+Preparação aprovada por Genildo em 17 dez 2026 às 14:14 -03 e
+publicação aprovada por ele às 14:22 -03. Separado do lote
+0003 do Henry (seção própria acima,
+LOCAL aguardando aprovação para rodar; os 4 SQL seguem não
+rastreados e intactos, conferidos por hash antes e depois),
+das capas, do selo TEXTO COMPLETO no Resumo e das fontes
+manuscritas, não mexidos.
+
+- **Defeito:** a linha itálica de procedência dizia "Resumo
+  nosso · texto completo: tradução por IA de fonte de 1915,
+  não revisada" para todos os povos com texto completo,
+  inclusive Amonitas (Müller e Kohler, *The Jewish
+  Encyclopedia*, vol. I, 1901, pp. 523–525) e Midianitas
+  (A. T. Chapman, *A Dictionary of the Bible* de Hastings,
+  vol. III, 1898–1904, pp. 365–366), porque o ano estava fixo
+  no catálogo da Biblioteca. A mesma linha repetia no topo e
+  no rodapé da leitura.
+- **Correção na causa:** o metadado de cada povo ganhou
+  `anoFonte` (1915 nos 11 da ISBE, 1901 em Amonitas,
+  1898–1904 em Midianitas) e a linha sai da fonte única
+  `linhaFontePovo` em `povosTextoCompleto.ts`; o catálogo lê
+  a linha do metadado, sem ano fixo. Gregos e Romanos, quando
+  entrarem, ganham a linha certa só de declarar o ano da obra
+  deles; hoje, sem metadado, seguem em estado honesto, sem
+  linha de tradução. Como ficou: Amonitas "fonte de 1901",
+  Midianitas "fonte de 1898–1904", Persas e os outros 10 da
+  ISBE seguem "fonte de 1915".
+- **Onde a linha fica e onde não fica:** fica uma vez só na
+  ficha do povo na coleção da Biblioteca, uma vez só no topo
+  da leitura (junto da abertura, antes das abas Resumo ×
+  Texto completo) e no resultado da busca, que herda a mesma
+  linha do catálogo. Sai do rodapé da leitura de Povos (nas
+  outras coleções o rodapé mantém o selo, como estava). Não
+  aparece no cartão da prateleira, no cartão nem na ficha do
+  módulo Povos e Civilizações, nem dentro das abas — lá ficam
+  só o selo "Tradução por IA · não revisada" e o crédito com
+  obra, autor, ano e aviso de fonte antiga, uma vez só no
+  topo da aba Texto completo, sem perda.
+- **Sem mudança:** textos traduzidos, tempos de leitura,
+  cobertura 13 de 15 e estado honesto de Gregos e Romanos.
+- **Arquivos:** `src/dalet/data/povosTextoCompleto.ts`
+  (`anoFonte` nos 13 metadados e `linhaFontePovo`),
+  `src/dalet/biblioteca/bibliotecaCatalogo.ts` (linha pelo
+  metadado), `src/dalet/biblioteca/BibliotecaLeituraView.tsx`
+  (rodapé sem repetir a linha nos Povos),
+  `scripts/check-biblioteca.ts` (provas novas) e esta seção.
+- **Provas:** `npm run check` inteiro verde; biblioteca com
+  401 verificações (eram 374; +27 desta correção: linha exata
+  de Amonitas, Midianitas e Persas, linha e crédito com o
+  ano da obra nos 13, nenhum povo fora da ISBE com 1915 na
+  linha nem no crédito, povo sem texto sem linha, catálogo
+  sem ano fixo, leitura e ficha com a linha uma vez só,
+  busca herdando a linha e módulo/abas sem linha duplicada).
+  Sem prova visual nem no celular de Genildo: conferir
+  depois de publicar (Amonitas e Midianitas com o ano certo
+  e a linha uma vez só, nos dois lugares).
