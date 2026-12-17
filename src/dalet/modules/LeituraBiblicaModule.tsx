@@ -37,6 +37,7 @@ import {
 import { recursosLeitorDoModo, useModoApp } from '../core/modoApp';
 import {
   applyReaderLinkedColor,
+  applyReaderTextColor,
   loadReaderDisplayPrefs,
   persistReaderDisplayPrefs,
   type ReaderDisplayPrefs,
@@ -304,6 +305,9 @@ export default function LeituraBiblicaModule({
   useEffect(() => {
     applyReaderLinkedColor(displayPrefs.linkedColor);
   }, [displayPrefs.linkedColor]);
+  useEffect(() => {
+    applyReaderTextColor(displayPrefs.textColor);
+  }, [displayPrefs.textColor]);
   const toolbarPopoversRef = useRef<HTMLDivElement | null>(null);
   // Cabeçalho fixo no topo; cartões e texto rolam por baixo
   // (Genildo, 14 dez 2026). A altura medida alimenta o
@@ -1996,10 +2000,15 @@ export default function LeituraBiblicaModule({
     [notesByKey],
   );
 
+  // Espaçamento em passos de 0,1 (1,4–2,2): a altura da linha vai
+  // direto ao texto; o respiro entre versículos acompanha em três
+  // degraus para o capítulo não ficar apertado nem solto demais.
   const verseDensityClasses =
-    displayPrefs.lineSpacing === 'amplo'
-      ? { list: 'space-y-3', line: 'leading-[2.02]', row: 'px-2 py-2.5 sm:px-3 sm:py-3' }
-      : { list: 'space-y-1.5', line: 'leading-[1.84]', row: 'px-2 py-1.5 sm:px-3 sm:py-2' };
+    displayPrefs.lineSpacingValue >= 2
+      ? { list: 'space-y-3', row: 'px-2 py-2.5 sm:px-3 sm:py-3' }
+      : displayPrefs.lineSpacingValue <= 1.5
+        ? { list: 'space-y-1', row: 'px-2 py-1 sm:px-3 sm:py-1.5' }
+        : { list: 'space-y-1.5', row: 'px-2 py-1.5 sm:px-3 sm:py-2' };
 
   // ----- Menu lateral web: busca e "Ir para" com o parser real -----
   const goToReference = (raw: string): boolean => {
@@ -2217,6 +2226,8 @@ export default function LeituraBiblicaModule({
         showInlineMarkers={recursos.marcadoresConteudoExtra && displayPrefs.verseMarkers}
         extraContentVerses={extraContentVerses}
         fontFamily={displayPrefs.fontFamily}
+        cleanReading={displayPrefs.cleanReading}
+        lineHeight={displayPrefs.lineSpacingValue}
         interlinearEnabled={recursos.interlinear && displayPrefs.interlinear}
         interlinearStatus={
           !recursos.interlinear || !displayPrefs.interlinear
