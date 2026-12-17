@@ -368,7 +368,7 @@ export function ReaderReadingSettings({
         />
       </div>
       {/* Alinhamento do texto e espaço entre versículos. No
-          centralizado a coluna alarga para quase toda a largura. */}
+          justificado a coluna alarga para quase toda a largura. */}
       <div className="mt-2.5 grid grid-cols-1 gap-x-5 gap-y-2.5 border-t border-[var(--dalet-border)] pt-2.5 @min-[560px]:grid-cols-2">
         <div>
           <SectionLabel>Alinhamento do texto</SectionLabel>
@@ -387,7 +387,7 @@ export function ReaderReadingSettings({
                     onChangePrefs({ textAlignment: option.id })
                   }
                   aria-pressed={active}
-                  className={`min-h-11 min-w-0 break-words rounded-lg border px-1.5 text-[13px] leading-tight transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                  className={`min-h-11 min-w-0 whitespace-nowrap rounded-lg border px-1 text-[13px] tracking-tight leading-tight transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                     active
                       ? 'border-[var(--dalet-wine)] font-semibold text-[var(--dalet-wine)] ring-1 ring-[var(--dalet-wine)]'
                       : 'border-[var(--dalet-border-strong)] text-[var(--dalet-ink)] hover:border-[var(--dalet-wine)]'

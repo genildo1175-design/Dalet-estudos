@@ -43,7 +43,7 @@ export type ReaderHeadingFontFamily =
   | ReaderFontFamily
   | ReaderHandwritingFontFamily;
 /** Alinhamento do texto bíblico (menu Aa). */
-export type ReaderTextAlignment = 'esquerda' | 'centralizado' | 'direita';
+export type ReaderTextAlignment = 'esquerda' | 'justificado' | 'direita';
 
 export interface ReaderDisplayPrefs {
   /** Texto de uma cor só: desliga a pintura das palavras ligadas. */
@@ -66,8 +66,9 @@ export interface ReaderDisplayPrefs {
   headingColor: ReaderTextColorId;
   /**
    * Alinhamento do texto bíblico. 'esquerda' é o de sempre;
-   * 'centralizado' também alarga a coluna para quase toda a
-   * largura, com margens mínimas, como Genildo pediu.
+   * 'justificado' (trocou o 'centralizado' a pedido de Genildo
+   * em 17 dez 2026) também alarga a coluna para quase toda a
+   * largura, com margens mínimas, como ele pediu antes.
    */
   textAlignment: ReaderTextAlignment;
   /**
@@ -391,7 +392,7 @@ export const READER_ALIGNMENT_OPTIONS: {
   label: string;
 }[] = [
   { id: 'esquerda', label: 'Esquerda' },
-  { id: 'centralizado', label: 'Centralizado' },
+  { id: 'justificado', label: 'Justificado' },
   { id: 'direita', label: 'Direita' },
 ];
 
@@ -455,11 +456,16 @@ export function sanitizeReaderDisplayPrefs(raw: unknown): ReaderDisplayPrefs {
     )
       ? (value.headingColor as ReaderTextColorId)
       : DEFAULT_READER_DISPLAY_PREFS.headingColor,
-    textAlignment: READER_ALIGNMENT_OPTIONS.some(
-      (item) => item.id === value.textAlignment,
-    )
-      ? (value.textAlignment as ReaderTextAlignment)
-      : DEFAULT_READER_DISPLAY_PREFS.textAlignment,
+    // Migração sem perder a escolha: quem tinha 'centralizado'
+    // salvo passa para 'justificado', a opção que o substituiu.
+    textAlignment:
+      (value.textAlignment as string) === 'centralizado'
+        ? 'justificado'
+        : READER_ALIGNMENT_OPTIONS.some(
+              (item) => item.id === value.textAlignment,
+            )
+          ? (value.textAlignment as ReaderTextAlignment)
+          : DEFAULT_READER_DISPLAY_PREFS.textAlignment,
     verseSpacingPercent: normalizeReaderSpacingPercent(
       value.verseSpacingPercent,
     ),
