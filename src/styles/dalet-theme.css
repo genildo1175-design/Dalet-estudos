@@ -377,6 +377,124 @@ html[data-dalet-theme='black'][data-dalet-reader-heading-color='vinho'] { --dale
 html[data-dalet-theme='dark'][data-dalet-reader-heading-color='marrom'],
 html[data-dalet-theme='black'][data-dalet-reader-heading-color='marrom'] { --dalet-reader-heading: #E0B07F; }
 
+
+/*
+ * Cor de fundo por painel × texto do Leitor (correção de
+ * 17 dez 2026, print de Genildo: painel da Bíblia em verde
+ * escuro com os versículos pretos, quase invisíveis).
+ *
+ * Causa: --dalet-reader-text e --dalet-reader-heading nascem no
+ * <html> como var(--dalet-ink)/var(--dalet-wine) do TEMA; o painel
+ * trocava a tinta dele, mas o texto bíblico herdava a cor já
+ * resolvida no <html> (preta no tema claro) sobre o fundo escuro
+ * do painel. As palavras ligadas escapavam porque o painel
+ * trocava --dalet-linked-word direto — por isso só elas se liam,
+ * e o subtítulo ficava no vermelho escuro do tema.
+ *
+ * Correção na fonte única: quem aplica a cor do painel marca o
+ * contêiner com data-dalet-panel-modo (claro|escuro) e estas
+ * regras resolvem texto, subtítulo e palavra ligada DENTRO do
+ * painel, pela tinta/vinho que o painel já troca. A cor
+ * escolhida no Aa continua valendo — mesma cor, no tom do modo
+ * do painel (tom fundo em painel claro, tom claro em painel
+ * escuro, os mesmos tons conferidos do Aa): é o único ajuste, e
+ * só quando o tom do tema não teria contraste no painel.
+ * Contrastes das 15 cores provados em check-cores-painel.ts.
+ */
+[data-dalet-panel-modo] {
+  --dalet-reader-text: var(--dalet-ink);
+  --dalet-reader-heading: var(--dalet-wine);
+}
+[data-dalet-panel-modo='claro'] { --dalet-linked-word: #1F5F5B; }
+[data-dalet-panel-modo='escuro'] { --dalet-linked-word: #8FD0C2; }
+
+html[data-dalet-linked-color='petroleo'] [data-dalet-panel-modo='claro'] { --dalet-linked-word: #2F5D62; }
+html[data-dalet-linked-color='petroleo'] [data-dalet-panel-modo='escuro'] { --dalet-linked-word: #8FD0C2; }
+html[data-dalet-linked-color='azul'] [data-dalet-panel-modo='claro'] { --dalet-linked-word: #2456A6; }
+html[data-dalet-linked-color='azul'] [data-dalet-panel-modo='escuro'] { --dalet-linked-word: #8FB4F0; }
+html[data-dalet-linked-color='roxo'] [data-dalet-panel-modo='claro'] { --dalet-linked-word: #6D3BB3; }
+html[data-dalet-linked-color='roxo'] [data-dalet-panel-modo='escuro'] { --dalet-linked-word: #C4A6F5; }
+html[data-dalet-linked-color='verde'] [data-dalet-panel-modo='claro'] { --dalet-linked-word: #2E6B34; }
+html[data-dalet-linked-color='verde'] [data-dalet-panel-modo='escuro'] { --dalet-linked-word: #8FD69A; }
+html[data-dalet-linked-color='vinho'] [data-dalet-panel-modo='claro'] { --dalet-linked-word: #9C2B3F; }
+html[data-dalet-linked-color='vinho'] [data-dalet-panel-modo='escuro'] { --dalet-linked-word: #F0A3B0; }
+html[data-dalet-linked-color='marrom'] [data-dalet-panel-modo='claro'] { --dalet-linked-word: #7A4A21; }
+html[data-dalet-linked-color='marrom'] [data-dalet-panel-modo='escuro'] { --dalet-linked-word: #E0B07F; }
+html[data-dalet-reader-text-color='petroleo'] [data-dalet-panel-modo='claro'] { --dalet-reader-text: #2F5D62; }
+html[data-dalet-reader-text-color='petroleo'] [data-dalet-panel-modo='escuro'] { --dalet-reader-text: #8FD0C2; }
+html[data-dalet-reader-text-color='azul'] [data-dalet-panel-modo='claro'] { --dalet-reader-text: #2456A6; }
+html[data-dalet-reader-text-color='azul'] [data-dalet-panel-modo='escuro'] { --dalet-reader-text: #8FB4F0; }
+html[data-dalet-reader-text-color='roxo'] [data-dalet-panel-modo='claro'] { --dalet-reader-text: #6D3BB3; }
+html[data-dalet-reader-text-color='roxo'] [data-dalet-panel-modo='escuro'] { --dalet-reader-text: #C4A6F5; }
+html[data-dalet-reader-text-color='verde'] [data-dalet-panel-modo='claro'] { --dalet-reader-text: #2E6B34; }
+html[data-dalet-reader-text-color='verde'] [data-dalet-panel-modo='escuro'] { --dalet-reader-text: #8FD69A; }
+html[data-dalet-reader-text-color='vinho'] [data-dalet-panel-modo='claro'] { --dalet-reader-text: #9C2B3F; }
+html[data-dalet-reader-text-color='vinho'] [data-dalet-panel-modo='escuro'] { --dalet-reader-text: #F0A3B0; }
+html[data-dalet-reader-text-color='marrom'] [data-dalet-panel-modo='claro'] { --dalet-reader-text: #7A4A21; }
+html[data-dalet-reader-text-color='marrom'] [data-dalet-panel-modo='escuro'] { --dalet-reader-text: #E0B07F; }
+html[data-dalet-reader-heading-color='petroleo'] [data-dalet-panel-modo='claro'] { --dalet-reader-heading: #2F5D62; }
+html[data-dalet-reader-heading-color='petroleo'] [data-dalet-panel-modo='escuro'] { --dalet-reader-heading: #8FD0C2; }
+html[data-dalet-reader-heading-color='azul'] [data-dalet-panel-modo='claro'] { --dalet-reader-heading: #2456A6; }
+html[data-dalet-reader-heading-color='azul'] [data-dalet-panel-modo='escuro'] { --dalet-reader-heading: #8FB4F0; }
+html[data-dalet-reader-heading-color='roxo'] [data-dalet-panel-modo='claro'] { --dalet-reader-heading: #6D3BB3; }
+html[data-dalet-reader-heading-color='roxo'] [data-dalet-panel-modo='escuro'] { --dalet-reader-heading: #C4A6F5; }
+html[data-dalet-reader-heading-color='verde'] [data-dalet-panel-modo='claro'] { --dalet-reader-heading: #2E6B34; }
+html[data-dalet-reader-heading-color='verde'] [data-dalet-panel-modo='escuro'] { --dalet-reader-heading: #8FD69A; }
+html[data-dalet-reader-heading-color='vinho'] [data-dalet-panel-modo='claro'] { --dalet-reader-heading: #9C2B3F; }
+html[data-dalet-reader-heading-color='vinho'] [data-dalet-panel-modo='escuro'] { --dalet-reader-heading: #F0A3B0; }
+html[data-dalet-reader-heading-color='marrom'] [data-dalet-panel-modo='claro'] { --dalet-reader-heading: #7A4A21; }
+html[data-dalet-reader-heading-color='marrom'] [data-dalet-panel-modo='escuro'] { --dalet-reader-heading: #E0B07F; }
+
+/*
+ * Barra superior verde-oliva em todas as páginas (pedido de
+ * Genildo, 17 dez 2026): mesmo tom nos temas claro e escuro —
+ * o oliva profundo da paleta (#2C3B24, o --dalet-olive-900 do
+ * tema Claro e o fundo "Oliva profundo" dos painéis), com texto
+ * marfim e acento dourado. A classe remapeia os tokens que os
+ * cabeçalhos já usam, então título, ícones, pílulas, interruptor
+ * Modo Estudo e seletor ARC herdam a barra sem reescrever cada
+ * botão: superfície vira a pílula um tom acima, marfim (--dalet-
+ * ivory) vira o tom fundo do texto sobre o dourado ativo e do
+ * fundo ao passar o dedo/mouse, e o oliva de botão ativo vira o
+ * dourado. Contrastes provados em check-cores-painel.ts.
+ */
+.dalet-topbar {
+  background-color: #2C3B24;
+  color: #F5F5F0;
+  border-color: #556B47;
+  --dalet-surface: #3A4D30;
+  --dalet-surface-subtle: #36472D;
+  --dalet-ivory: #24301D;
+  --dalet-ivory-soft: #24301D;
+  --dalet-olive-950: #F5F5F0;
+  --dalet-olive-900: #E0BA61;
+  --dalet-olive-800: #E0BA61;
+  --dalet-olive-700: #D8B878;
+  --dalet-olive-100: #3A4D30;
+  --dalet-olive-50: #36472D;
+  --dalet-gold-700: #E0BA61;
+  --dalet-gold-600: #DFB85C;
+  --dalet-gold-500: #D8B878;
+  --dalet-gold-100: #3D341C;
+  --dalet-ink: #F5F5F0;
+  --dalet-ink-muted: #D9DECF;
+  --dalet-ink-subtle: #C2C7C0;
+  --dalet-text: #F5F5F0;
+  --dalet-text-muted: #D9DECF;
+  --dalet-text-subtle: #C2C7C0;
+  --dalet-border: #556B47;
+  --dalet-border-strong: #71865E;
+  --dalet-on-olive: #24301D;
+  --dalet-wine: #E8A3AD;
+}
+/* A lista aberta do seletor ARC não é a barra: fundo marfim e
+   tinta escura em qualquer tema, para não herdar o marfim da
+   barra sobre fundo claro da lista do sistema. */
+.dalet-topbar select option {
+  background-color: #FDFBF5;
+  color: #1C2119;
+}
+
 @layer base {
   /* Padrão da escala da letra antes de o serviço aplicar a escolha
      salva (appAppearance.ts sobrescreve com estilo inline). */

@@ -1,5 +1,10 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
+/* `dark:` segue o tema — e também o modo da cor escolhida para o
+   painel (data-dalet-panel-modo, 17 dez 2026): painel escuro em
+   tema claro usa as variantes escuras, e painel claro em tema
+   escuro NÃO usa, senão destaque e fundo fixo ficam do tema e não
+   do painel (mesma causa do texto preto sobre verde escuro). */
+@custom-variant dark (&:where(.dark, .dark *:not([data-dalet-panel-modo='claro'], [data-dalet-panel-modo='claro'] *), [data-dalet-panel-modo='escuro'], [data-dalet-panel-modo='escuro'] *));
 @import "./styles/dalet-theme.css";
 
 /* Pop-up do raio-X da cidade na web: abre ao lado do ponto clicado,

@@ -65,6 +65,13 @@ export const PANEL_COLORS: PanelColor[] = [
  * usa a tinta do tema Claro (com o dourado de rótulo do Linho, mais
  * escuro, para segurar o contraste nos fundos tintados); cor escura
  * usa a tinta do tema Escuro.
+ *
+ * Texto bíblico, subtítulo e palavra ligada NÃO moram aqui: eles
+ * dependem também da cor escolhida no Aa, então quem resolve é o
+ * CSS pelo atributo data-dalet-panel-modo (dalet-theme.css) —
+ * estilo inline aqui por cima apagaria a escolha do Aa e foi a
+ * falta dessa resolução dentro do painel que deixou o versículo
+ * preto sobre fundo escuro (17 dez 2026).
  */
 const TOKENS_CLARO: Record<string, string> = {
   '--dalet-olive-950': '#1F2A1A',
@@ -88,7 +95,6 @@ const TOKENS_CLARO: Record<string, string> = {
   '--dalet-wine': '#7A2434',
   '--dalet-danger': '#8C3524',
   '--dalet-verse-number': '#5E2B6E',
-  '--dalet-linked-word': '#1F5F5B',
   '--dalet-original-word': '#8C2F2E',
 };
 
@@ -114,7 +120,6 @@ const TOKENS_ESCURO: Record<string, string> = {
   '--dalet-wine': '#E8A3AD',
   '--dalet-danger': '#E88477',
   '--dalet-verse-number': '#DFB85C',
-  '--dalet-linked-word': '#8FD0C2',
   '--dalet-original-word': '#F0A8B8',
 };
 
@@ -143,6 +148,18 @@ export function panelColorStyle(color: PanelColor): CSSProperties {
     color: color.modo === 'claro' ? TOKENS_CLARO['--dalet-ink'] : TOKENS_ESCURO['--dalet-ink'],
     colorScheme: color.modo === 'claro' ? 'light' : 'dark',
   } as CSSProperties;
+}
+
+/**
+ * Marca do contêiner do painel para o CSS resolver, dentro dele,
+ * o texto do Leitor e a variante `dark:` pelo modo da cor
+ * escolhida — não pelo tema geral (ver dalet-theme.css e
+ * index.css). Quem aplica panelColorStyle aplica isto junto.
+ */
+export function panelColorModoAttr(
+  color: PanelColor,
+): { 'data-dalet-panel-modo': 'claro' | 'escuro' } {
+  return { 'data-dalet-panel-modo': color.modo };
 }
 
 export function panelColorById(id: string | null | undefined): PanelColor | null {
