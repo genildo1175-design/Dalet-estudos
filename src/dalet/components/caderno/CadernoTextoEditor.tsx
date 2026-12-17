@@ -516,8 +516,8 @@ export function CadernoTextoEditor({
         >
           <p className="text-xs text-[var(--dalet-ink-muted)]">
             {painelCor === 'fonte'
-              ? 'Cor da fonte do trecho selecionado. As cores vivas ficam bem visíveis no fundo claro e no escuro.'
-              : 'Marca-texto do trecho selecionado, como caneta marca-texto de verdade.'}
+              ? 'Cor da fonte do trecho selecionado. As cores vivas ficam bem visíveis no fundo claro e no escuro. Amarelo vivo puro não tem contraste como fonte em fundo claro: no claro ele vira marca-texto amarelo vivo com texto escuro; no escuro, a fonte é o amarelo vivo.'
+              : 'Marca-texto do trecho selecionado, como caneta marca-texto de verdade. O amarelo é vivo nos dois fundos, com texto escuro por cima.'}
           </p>
           {(['viva', 'paleta'] as const).map((grupo) => (
             <div key={grupo} className="space-y-1">
@@ -540,7 +540,8 @@ export function CadernoTextoEditor({
                       className="h-5 w-8 rounded border border-black/20"
                       style={{
                         backgroundColor: painelCor === 'fonte'
-                          ? cor.fonteClaro : cor.marcaClaro,
+                          ? (cor.fonteClaroFundo ?? cor.fonteClaro)
+                          : cor.marcaClaro,
                       }}
                     />
                     <span className="text-[10px] leading-tight text-[var(--dalet-ink-muted)]">

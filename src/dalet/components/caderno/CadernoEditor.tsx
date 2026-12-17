@@ -15,9 +15,18 @@
  * anexos, histórico, IA com selo e exportações com slides.
  * Formatação completa nos dois modos (barra em
  * CadernoTextoEditor.tsx), guardada em blocos na mesma base.
+ *
+ * O modo NÃO vem por prop de cada superfície (correção de 17 dez
+ * 2026: no Simples o editor abriu como Estudo): o editor lê o modo
+ * do aplicativo direto da fonte única (`useModoApp`), então
+ * versículo, faixa do capítulo, Caderno e painel do Workspace
+ * abrem sempre no modo certo — Simples enxuto, Estudo avançado,
+ * sem inverso. Rodapé (cancelar/salvar) fixo e visível, com
+ * rolagem só no meio do editor, em tela baixa e no celular.
  */
 import { useRef, useState } from 'react';
 import { parseBibleReference } from '../../core/bibleReference';
+import { useModoApp } from '../../core/modoApp';
 import {
   CADERNO_DESENHOS_MAX,
   CADERNO_LUGARES_MAX,
@@ -49,7 +58,7 @@ import { CadernoTextoEditor } from './CadernoTextoEditor';
 import { CadernoLugaresLista } from './CadernoTextoFormatado';
 
 const inputCls =
-  'w-full rounded-md border border-[var(--dalet-border-strong)] bg-[var(--dalet-ivory)] px-3 py-2 text-sm text-[var(--dalet-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]';
+  'w-full min-w-0 rounded-md border border-[var(--dalet-border-strong)] bg-[var(--dalet-ivory)] px-3 py-2 text-sm text-[var(--dalet-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]';
 const labelCls = 'text-xs font-medium text-[var(--dalet-ink-muted)]';
 
 export function baixarArquivo(nome: string, conteudo: BlobPart, tipo: string) {
@@ -367,7 +376,12 @@ interface Props {
   outras: CadernoEntrada[];
   pastas: string[];
   etiquetas: string[];
-  modoEstudo: boolean;
+  /**
+   * Preenche a altura da folha que envolve o editor (versículo):
+   * o meio rola e o rodapé fica fixo dentro da folha. Fora da
+   * folha, a altura tem teto de tela para o rodapé caber visível.
+   */
+  preencherAltura?: boolean;
   onSalvar: (e: CadernoEntrada) => void;
   onCancelar: () => void;
   onAbrirEntrada: (id: string) => void;
@@ -382,10 +396,13 @@ interface Props {
 }
 
 export default function CadernoEditor({
-  entrada, projetos, outras, pastas, etiquetas, modoEstudo,
+  entrada, projetos, outras, pastas, etiquetas, preencherAltura = false,
   onSalvar, onCancelar, onAbrirEntrada,
   carregarLugares, onAbrirLugar, onCriarProjeto, onAbrirCaderno,
 }: Props) {
+  // Modo certo em toda superfície, da fonte única do aplicativo.
+  const { modo } = useModoApp();
+  const modoEstudo = modo === 'estudo';
   const [draft, setDraft] = useState<CadernoEntrada>(entrada);
   const [aviso, setAviso] = useState<string | null>(null);
   const [novaTarefa, setNovaTarefa] = useState('');
@@ -622,13 +639,20 @@ export default function CadernoEditor({
 
   return (
     <section
-      aria-label={`Editar ${CADERNO_TIPO_LABELS[draft.tipo]}`}
-      className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-5 space-y-4"
+      aria-label={`Editar ${CADERNO_TIPO_LABELS[draft.tipo]} · ${modoEstudo ? 'Modo Estudo' : 'Modo Simples'}`}
+      className={`flex min-h-0 w-full min-w-0 max-w-full flex-col overflow-hidden rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] ${
+        preencherAltura ? 'flex-1' : 'max-h-[calc(100dvh-112px)]'
+      }`}
     >
+      <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overflow-x-hidden overscroll-contain p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
           {`${CADERNO_TIPO_LABELS[draft.tipo]}${draft.extra.modelo ? ` · ${rotuloModelo(draft.extra.modelo)}` : ''}`}
+          <span className="ml-2 align-middle text-xs font-medium text-[var(--dalet-ink-muted)]">
+            {modoEstudo ? 'Modo Estudo' : 'Modo Simples'}
+          </span>
         </h3>
+        {modoEstudo && (
         <label className="flex items-center gap-2 text-sm text-[var(--dalet-ink-muted)]">
           <input
             type="checkbox"
@@ -637,6 +661,7 @@ export default function CadernoEditor({
           />
           Fixar no topo
         </label>
+        )}
       </div>
 
       <div className="space-y-1.5">
@@ -702,7 +727,7 @@ export default function CadernoEditor({
         </div>
       )}
 
-      {(draft.tipo === 'palavra') && (
+      {modoEstudo && draft.tipo === 'palavra' && (
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="space-y-1.5">
             <label htmlFor="caderno-strong" className={labelCls}>Código Strong</label>
@@ -718,7 +743,7 @@ export default function CadernoEditor({
         </div>
       )}
 
-      {(draft.tipo === 'citacao' || draft.tipo === 'bibliografia') && (
+      {modoEstudo && (draft.tipo === 'citacao' || draft.tipo === 'bibliografia') && (
         <div className="space-y-1.5">
           <label htmlFor="caderno-fonte" className={labelCls}>
             {draft.tipo === 'citacao' ? 'Fonte da citação (autor, obra, página)' : 'Referência completa (autor, título, editora, ano)'}
@@ -728,7 +753,7 @@ export default function CadernoEditor({
         </div>
       )}
 
-      {draft.tipo === 'evento' && (
+      {modoEstudo && draft.tipo === 'evento' && (
         <div className="space-y-1.5">
           <label htmlFor="caderno-data-evento" className={labelCls}>Data ou época (ex.: cerca de 1000 a.C.)</label>
           <input id="caderno-data-evento" className={inputCls} value={draft.extra.dataEvento ?? ''}
@@ -1172,6 +1197,14 @@ export default function CadernoEditor({
               onClick={() => arquivoRef.current?.click()}>
               Anexar foto, imagem ou PDF
             </DaletButton>
+            <label className="flex items-center gap-2 text-sm text-[var(--dalet-ink-muted)]">
+              <input
+                type="checkbox"
+                checked={draft.fixado}
+                onChange={(e) => set({ fixado: e.target.checked })}
+              />
+              Fixar no topo
+            </label>
           </div>
         </details>
       )}
@@ -1240,7 +1273,7 @@ export default function CadernoEditor({
         </div>
       )}
 
-      {(draft.tipo === 'quadro' || modoEstudo) && (
+      {modoEstudo && (
         <div className="space-y-2">
           <p className={labelCls}>Mapa mental (ideias ligadas em árvore)</p>
           <ul className="space-y-1 text-sm">
@@ -1324,7 +1357,7 @@ export default function CadernoEditor({
         </div>
       )}
 
-      {draft.versoes.length > 0 && (
+      {modoEstudo && draft.versoes.length > 0 && (
         <details className="text-sm">
           <summary className="cursor-pointer text-[var(--dalet-ink-muted)]">
             Histórico de versões ({draft.versoes.length})
@@ -1356,11 +1389,15 @@ export default function CadernoEditor({
         </details>
       )}
 
-      {aviso && <p role="status" className="text-sm text-[var(--dalet-ink-muted)]">{aviso}</p>}
+      </div>
 
-      <div className="flex flex-wrap gap-2 pt-1">
+      <div className="shrink-0 space-y-2 border-t border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-5 py-3">
+        {aviso && <p role="status" className="text-sm text-[var(--dalet-ink-muted)]">{aviso}</p>}
+        <div className="flex flex-wrap gap-2">
         <DaletButton variant="primary" onClick={salvar}>Salvar no caderno</DaletButton>
         <DaletButton variant="ghost" onClick={onCancelar}>Cancelar</DaletButton>
+        {modoEstudo && (
+        <>
         <DaletButton variant="subtle" size="sm"
           onClick={() => void compartilharComoImagem(draft).then(setAviso)}>
           Compartilhar como imagem
@@ -1372,6 +1409,8 @@ export default function CadernoEditor({
           baixarArquivo(`${draft.titulo || 'caderno'}.md`, entradaParaMarkdown(draft), 'text/markdown')}>
           Exportar texto
         </DaletButton>
+        </>
+        )}
         {modoEstudo && (
           <DaletButton variant="subtle" size="sm" onClick={() =>
             baixarArquivo(
@@ -1387,11 +1426,12 @@ export default function CadernoEditor({
             Exportar slides (.pptx)
           </DaletButton>
         )}
-        {onAbrirCaderno && (
+        {modoEstudo && onAbrirCaderno && (
           <DaletButton variant="ghost" size="sm" onClick={onAbrirCaderno}>
             Abrir o Caderno
           </DaletButton>
         )}
+        </div>
       </div>
     </section>
   );
