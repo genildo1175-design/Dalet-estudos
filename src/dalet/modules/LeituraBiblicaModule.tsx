@@ -39,8 +39,10 @@ import {
 import { recursosLeitorDoModo, useModoApp } from '../core/modoApp';
 import { oneOf, usePersistedState } from '../core/usePersistedState';
 import {
+  applyReaderHeadingColor,
   applyReaderLinkedColor,
   applyReaderTextColor,
+  readerVerseGapBasePx,
   loadReaderDisplayPrefs,
   loadReaderStudyMode,
   persistReaderDisplayPrefs,
@@ -328,6 +330,9 @@ export default function LeituraBiblicaModule({
   useEffect(() => {
     applyReaderTextColor(displayPrefs.textColor);
   }, [displayPrefs.textColor]);
+  useEffect(() => {
+    applyReaderHeadingColor(displayPrefs.headingColor);
+  }, [displayPrefs.headingColor]);
   const toolbarPopoversRef = useRef<HTMLDivElement | null>(null);
   // Cabeçalho fixo no topo; cartões e texto rolam por baixo
   // (Genildo, 14 dez 2026). A altura medida alimenta o
@@ -2032,13 +2037,17 @@ export default function LeituraBiblicaModule({
 
   // Espaçamento em passos de 0,1 (1,4–2,2): a altura da linha vai
   // direto ao texto; o respiro entre versículos acompanha em três
-  // degraus para o capítulo não ficar apertado nem solto demais.
+  // degraus e o controle do Aa o escala (100% = o de sempre).
   const verseDensityClasses =
     displayPrefs.lineSpacingValue >= 2
-      ? { list: 'space-y-3', row: 'px-2 py-2.5 sm:px-3 sm:py-3' }
+      ? { list: '', row: 'px-2 py-2.5 sm:px-3 sm:py-3' }
       : displayPrefs.lineSpacingValue <= 1.5
-        ? { list: 'space-y-1', row: 'px-2 py-1 sm:px-3 sm:py-1.5' }
-        : { list: 'space-y-1.5', row: 'px-2 py-1.5 sm:px-3 sm:py-2' };
+        ? { list: '', row: 'px-2 py-1 sm:px-3 sm:py-1.5' }
+        : { list: '', row: 'px-2 py-1.5 sm:px-3 sm:py-2' };
+  const verseGapPx =
+    (readerVerseGapBasePx(displayPrefs.lineSpacingValue) *
+      displayPrefs.verseSpacingPercent) /
+    100;
 
   // ----- Menu lateral web: busca e "Ir para" com o parser real -----
   const goToReference = (raw: string): boolean => {
@@ -2098,7 +2107,11 @@ export default function LeituraBiblicaModule({
   // painel principal do Workspace, sem duplicar.
   const readerColumn = (
       <div
-        className="mx-auto mt-3 w-full max-w-[800px] space-y-3 px-4 sm:px-6 lg:px-0"
+        className={`mx-auto mt-3 w-full space-y-3 ${
+          displayPrefs.textAlignment === 'centralizado'
+            ? 'max-w-none px-2 sm:px-3 lg:px-4'
+            : 'max-w-[800px] px-4 sm:px-6 lg:px-0'
+        }`}
         style={
           {
             '--dalet-reader-sticky-height': `${stickyHeaderHeight}px`,
@@ -2258,6 +2271,9 @@ export default function LeituraBiblicaModule({
         fontFamily={displayPrefs.fontFamily}
         headingFontFamily={displayPrefs.headingFontFamily}
         headingFontSizePercent={displayPrefs.headingFontSizePercent}
+        textAlignment={displayPrefs.textAlignment}
+        verseGapPx={verseGapPx}
+        headingSpacingPercent={displayPrefs.headingSpacingPercent}
         cleanReading={displayPrefs.cleanReading}
         lineHeight={displayPrefs.lineSpacingValue}
         interlinearEnabled={recursos.interlinear && displayPrefs.interlinear}
