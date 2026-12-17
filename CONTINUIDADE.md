@@ -4028,3 +4028,106 @@ conferidos antes e depois).
   lembrete, imagem e anexo no aparelho). Lote 0003 do Henry
   segue LOCAL, aguardando aprovação própria para rodar, fora
   desta publicação.
+
+## Caderno de Anotações — lote seguinte, publicação aprovada em 17 dez 2026 às 17:28 -03 (pedido das 17:23)
+
+Preparado localmente em 17 dez 2026 (pedido das 17:23 -03) e
+**publicação aprovada por Genildo em 17 dez 2026 às 17:28 -03**:
+envio ao GitHub e deploy de produção na Vercel desta etapa, sem
+SQL, sem conta nova, sem gasto, sobre a base
+única `dalet_caderno_v1` já publicada (`main` em `e74e54d`, Caderno
+reformulado). A cópia local segue misturando arquivos já publicados
+das etapas anteriores (não foi resetada); `package-lock` regenerado
+segue fora. Lote 0003 do Henry segue LOCAL, aguardando aprovação
+própria para rodar (seção própria acima); os 4 SQL em
+`supabase/data/henry-completo/` seguem não rastreados e intactos,
+conferidos por hash antes e depois desta etapa.
+
+### O que entrou
+
+1. **Pastas e etiquetas no Modo Simples (e no Estudo), mesmo vazio:**
+   seção "Pastas e etiquetas" sempre visível na tela do Caderno, com
+   criar pasta e criar etiqueta guardadas na base única mesmo sem
+   anotação (campo novo `etiquetas` na base, retrocompatível: base
+   antiga sem o campo abre sem perder nada), chips de filtro com
+   estado vazio honesto e "Mostrar tudo". Corrige a ressalva da
+   verificação visual (no Simples vazio pastas/etiquetas não
+   apareciam). Etiquetas usadas numa anotação entram na lista
+   guardada; o editor sugere as etiquetas existentes.
+2. **Tabelas no Modo Estudo:** inserir tabela dentro da anotação,
+   editar células, acrescentar/remover linha e coluna (última),
+   título opcional, teto declarado de 10 tabelas por anotação,
+   30 linhas × 8 colunas. No celular a tabela é largura total com
+   células que encolhem (rolagem só dentro da caixa da tabela, nunca
+   da página). Guardadas na mesma base, achadas pela busca e
+   incluídas nas exportações (texto/Markdown, Word, imprimir/PDF,
+   cópia JSON e slides).
+3. **Desenho livre no Modo Estudo:** dedo/mouse na tela de desenho,
+   6 cores da paleta do aplicativo, grossura do traço, borracha,
+   desfazer e limpar. Guardado leve na mesma base (JPEG sobre fundo
+   marfim) com limite declarado na tela: até 3 desenhos por anotação,
+   cada um até cerca de 260 KB; acima disso recusa avisada, sem
+   gravar nada (tenta menor antes de recusar). Entra na exportação
+   como imagem (texto/Markdown embutido, Word, imprimir/PDF, cópia
+   JSON, slides e baixar imagem).
+4. **Exportar slides:** botão "Exportar slides (.pptx)" no editor do
+   Modo Estudo para projeto e modelo (sermão/aula/célula/artigo).
+   Arquivo **.pptx de verdade** (OOXML montado no aparelho, sem
+   biblioteca nova), que abre no PowerPoint, no Google Slides e no
+   LibreOffice Impress — conferido abrindo no LibreOffice Impress
+   local (8 slides de prova, com tabela e desenho). Capa com título
+   e referência, uma seção por bloco do texto, tabelas e desenhos;
+   projeto inclui as anotações ligadas a ele. Limite declarado na
+   tela: apresentação simples de texto, sem animação nem tema;
+   enfeitar é no programa de slides.
+5. **IA resumir/organizar:** reaproveita a IA que o aplicativo já
+   tem — mesmo provedor e mesma chave só no servidor das rotas do
+   Assistente/Exegese/Hermenêutica, sem conta nova, sem chave nova;
+   manipulador novo `caderno` em `api/_lib/aiHandlers.ts` + rota
+   `api/caderno/ia.ts` (e a mesma rota no Express local), com a
+   mesma trava por IP. Só ao tocar no botão o texto da anotação é
+   enviado (declarado na tela); a IA só resume/organiza o texto da
+   pessoa, sem inventar referência. Selo visível "Sugestão gerada
+   por IA · não revisada — confira antes de usar"; sugestão nunca
+   aplicada sozinha: a pessoa aceita (original fica no histórico de
+   versões ao salvar) ou recusa (original intacto). Erro/limite
+   mostra a mensagem honesta do servidor. Sem chamada real à IA
+   nesta preparação (prova só de validação, sem gastar cota).
+
+### Arquivos da etapa
+
+- `src/dalet/core/cadernoBase.ts` (etiquetas na base, tabelas e
+  desenhos na entrada, limites, saneamento, busca e Markdown),
+  `src/dalet/core/cadernoSlides.ts` (novo: slides + .pptx sem
+  biblioteca), `src/dalet/notes/CadernoEditor.tsx` (tabela, desenho,
+  IA aceitar/recusar, slides, desenhos como imagem no Word/PDF),
+  `src/dalet/modules/NotasEstudoModule.tsx` (pastas/etiquetas sempre
+  visíveis e criáveis nos dois modos), `api/_lib/aiHandlers.ts` +
+  `api/caderno/ia.ts` (novo) + `server.ts` (rota local da IA do
+  caderno), `scripts/check-caderno.ts` (prova estendida) e esta
+  seção. Sem `.env`, chaves, `node_modules/`, `dist/`, prints,
+  binários nem `package-lock` na lista. Módulo do Caderno segue
+  preguiçoso (chunk próprio de ~57 KB, fora do pacote inicial).
+
+### Provas e limites honestos
+
+- `npm run check` inteiro verde (fronteiras, servidor com a rota
+  nova carregando no Node puro, prova do Caderno com 42
+  verificações, tipos e build). Prova do Caderno cobre: base antiga
+  abrindo, pasta/etiqueta vazias sobrevivendo a exportar/importar,
+  tabela crescer/remover/teto/busca/exportação, desenho dentro/fora
+  do limite e como imagem na exportação, slides quebrando em
+  capa/seções/tabela/desenho, .pptx como zip OOXML com CRC e peças
+  conferidas, projeto virando apresentação, IA recusando ação
+  desconhecida e texto vazio sem chamar o provedor, e a fiação nas
+  telas. Fora da prova automática, o .pptx de teste foi aberto no
+  LibreOffice Impress local e convertido (8 páginas).
+- **Não testado:** tela no celular de Genildo (desenho com o dedo,
+  tabela estreita, pastas/etiquetas no Simples vazio), IA de verdade
+  com a chave de produção (só depois de publicar, com o selo e
+  aceitar/recusar na tela dele), abrir o .pptx no PowerPoint/Google
+  Slides dele. Nada disso foi declarado feito.
+- Publicação aprovada por Genildo em 17 dez 2026 às 17:28 -03
+  (GitHub + deploy de produção na Vercel, sem SQL); falta a prova
+  visual e no celular dele. Lote 0003 do Henry segue LOCAL,
+  aguardando aprovação própria para rodar, fora desta publicação.
