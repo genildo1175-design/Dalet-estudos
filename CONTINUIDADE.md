@@ -2589,3 +2589,46 @@ rodar.
   estreita, gaveta, janela larga e âncora baixa; sem âncora solta
   nos três balões). Sem prova visual nem no celular: conferir o
   seletor no aparelho é do olho de Genildo depois de publicar.
+
+## Acréscimos do Aa: cor do subtítulo, alinhamento, manuscritas e espaços — publicação aprovada (17 dez 2026)
+
+Pedido de Genildo dentro das configurações do Aa/Leitura às
+01:08 -03, preparado localmente sobre o conteúdo de `2cfe010` e
+publicação aprovada por Genildo às 01:17 -03, com autorização
+expressa às 01:18 -03 para mexer no código, rodar os testes e
+publicar. Os 4 SQL do lote 0003 seguem não rastreados e intactos,
+fora desta etapa, aguardando aprovação própria para rodar.
+
+- **Cor do subtítulo:** amostras como a cor da fonte (Padrão do
+  tema + 6 cores, variante clara no Escuro/Preto, contraste
+  calculado ≥4,5:1 nos 4 fundos). Padrão é o vinho de cada tema,
+  a cor de sempre, sem salto. Na leitura limpa o subtítulo segue
+  a cor da fonte (uma cor só, aviso no Aa); ao desligar, a cor
+  escolhida volta a valer.
+- **Alinhamento do texto:** Esquerda (padrão de sempre),
+  Centralizado e Direita. No centralizado a coluna de leitura
+  alarga para quase toda a largura (`max-w-none`, margens de
+  8–16px), como pedido; cartões do capítulo acompanham a
+  coluna. Número do versículo continua à esquerda, toque na
+  palavra, destaques, barrinha e faixa interlinear intactos nos
+  três alinhamentos; subtítulo acompanha o alinhamento.
+- **Fontes manuscritas do subtítulo:** 4 opções novas na grade
+  (Manuscrita, Caligrafia, Caderno, Bilhete), total 14, prévia na
+  própria fonte. São pilhas do aparelho com reserva `cursive`:
+  nada novo para baixar, nada pesando no celular; o desenho exato
+  depende das fontes do aparelho. Fontes atuais e escolha salva
+  preservadas.
+- **Espaço entre versículos:** −/+ de 0% a 300%, passo 25,
+  padrão 100% = respiro de hoje (base de 4/6/12px conforme o
+  espaço entre linhas, como sempre foi).
+- **Espaço do subtítulo:** −/+ de 0% a 300%, passo 25, padrão
+  100% = antes/depois de hoje (20px/8px; primeiro subtítulo 4px).
+- Tudo aplicado na hora e salvo no aparelho; gaveta estreita e
+  celular com controles empilhados pela largura do painel, nome
+  inteiro, toque ≥44px, sem rolagem horizontal.
+- **Arquivos:** `readerDisplayPrefs.ts`,
+  `ReaderReadingSettings.tsx`, `ReaderVerseList.tsx`,
+  `LeituraBiblicaModule.tsx`, `dalet-theme.css`,
+  `scripts/check-leitura-aa.ts`, `scripts/check-persistencia.ts`
+  e esta seção. Prova do Aa com 40
+  verificações. Sem prova visual nem no celular.
