@@ -3497,3 +3497,139 @@ manuscritas, não mexidos.
   celular de Genildo: conferir depois de publicar, se ele
   aprovar (Gregos nas duas abas e nos dois lugares, 36 min,
   os três artigos na ordem, selo e crédito uma vez só).
+
+## Povos lote 9 — Romanos em texto completo, artigo longo (17 dez 2026, publicação aprovada às 15:13 -03)
+
+Preparação aprovada por Genildo em 17 dez 2026 às 14:56 -03
+(Romanos longo) e publicação aprovada por ele em 17 dez 2026
+às 15:13 -03, junto com o acréscimo Povos do mundo no painel
+do Workspace (seção seguinte).
+Separado do lote 0003 do Henry (seção própria acima, LOCAL
+aguardando aprovação para rodar; os 4 SQL seguem não
+rastreados e intactos, conferidos por hash antes e depois),
+das capas (Gregos e Romanos dividem o Coliseu, registrado),
+do selo TEXTO COMPLETO no Resumo e das fontes manuscritas,
+não mexidos.
+
+- **Fonte:** George Henry Allen (1876–1950), artigo "ROME"
+  em *The International Standard Bible Encyclopaedia*, edição
+  de 1915, vol. IV, pp. 2618–2623, assinatura impressa
+  "George H. Allen". A data da morte consta só de catálogos
+  (Stanford SearchWorks; Indiana University), sem obituário
+  localizado; essa ressalva vai declarada na tela, no
+  crédito, uma vez só. Título, sumário I–VI + LITERATURA,
+  fronteiras e assinatura confirmados em transcrições do
+  mesmo texto e na pesquisa de autores que conferiu o
+  exemplar impresso digitalizado de 1915 (Internet
+  Archive); nesta preparação o OCR do vol. IV buscado veio
+  truncado na p. 2591, antes do artigo, sem leitura visual
+  página a página. Nenhuma legenda de ilustração nas
+  transcrições. Tradução integral nossa por IA, não
+  revisada, com selo; crédito e aviso de fonte antiga uma
+  vez só; `anoFonte` 1915 no metadado. Teses e juízos
+  datados mantidos sem suavizar.
+- **Contagens por script:** original 6.407 palavras (com
+  verbete e sumário) × tradução 6.217; 73 blocos no
+  original (verbete/sumário, 24 títulos, 48 parágrafos
+  incluindo a assinatura) e 74 no aplicativo (abertura, 25
+  títulos — os 24 do autor mais "Introdução:", editorial —
+  e os mesmos 48 parágrafos); texto do aplicativo 6.285
+  palavras, **Texto completo 35 min**. Dúvidas registradas
+  na nota final de `~/workspace/povos-piloto/romanos-completo.md`,
+  fora do repositório (Latin Christendom, gentes, lex
+  Valeria, imperium, £9,000, Dião Cássio XIII, grafias da
+  bibliografia).
+- **Tela:** entra pela estrutura do piloto, um arquivo de
+  texto por povo, metadado e carregador preguiçoso; abas
+  Resumo × Texto completo nos dois lugares, Resumo é a ficha
+  nossa intacta, tempo do cabeçalho e do cartão pelas
+  palavras reais, cobertura calculada **15 de 15**, Povos
+  fechado, nenhum povo em estado honesto.
+- **Arquivos:** `src/dalet/data/povos/romanos.ts` (novo,
+  chunk próprio de 42.179 bytes fora do pacote inicial de
+  367.131 bytes, igual ao anterior),
+  `src/dalet/data/povosTextoCompleto.ts` (metadado com
+  `anoFonte` 1915, ressalva da data de morte no crédito, e
+  carregador), `src/dalet/components/PovoLeituraAbas.tsx`
+  (comentário de cobertura), `scripts/check-biblioteca.ts`
+  e esta seção. Fora do repositório:
+  `~/workspace/povos-piloto/romanos-completo.md` e
+  `romanos-original.txt`.
+- **Provas:** `npm run check` inteiro verde; biblioteca com
+  405 verificações (cobertura 15 de 15, palavras e tempo de
+  Romanos). Sem prova visual nem no celular de Genildo:
+  conferir no aparelho dele (Romanos nas duas abas e nos
+  dois lugares, 35 min, selo e crédito com a ressalva uma
+  vez só).
+
+## Povos do mundo no painel do Workspace (17 dez 2026, publicação aprovada às 15:13 -03)
+
+Pedido de Genildo em 17 dez 2026 às 15:10 -03, a partir do print
+do painel com Pesquisa Avançada aberta: acrescentar "Povos do
+mundo" à lista suspensa de ferramentas do painel, associado ao
+módulo do texto bíblico, antes de aprovar o lote 9 (Romanos).
+Publicação aprovada por Genildo em 17 dez 2026 às 15:13 -03,
+junto com o lote 9. Separado do lote 9 (seção própria acima;
+arquivos do lote intactos, conferidos por hash antes e depois) e do lote 0003 do Henry (seção própria acima, LOCAL
+aguardando aprovação para rodar; os 4 SQL seguem não rastreados
+e intactos, conferidos por hash antes e depois), das capas, do
+selo TEXTO COMPLETO no Resumo e das fontes manuscritas, não
+mexidos.
+
+- **Onde entrou:** grupo novo "História e povos" no seletor de
+  ferramentas de cada painel (entre "Exegese e hermenêutica" e
+  "Pesquisa bíblica"), item "Povos do mundo"
+  (`catalogo:povos-do-mundo`), ferramenta do catálogo como as
+  outras, com adaptador preguiçoso em chunk próprio
+  (`PovosPanel`, 4.389 bytes; pacote inicial em 367,18 kB).
+- **Mesma base, sem duplicar:** a lista sai de
+  `BIBLICAL_CIVILIZATIONS` (os 15 povos) e a ficha aberta dentro
+  do painel é a mesma `CivilizationDossierPanel` do módulo, com
+  abas Resumo × Texto completo, selo de tradução por IA não
+  revisada e crédito uma vez só. Cobertura mostrada pela fonte
+  única (15 de 15 com o lote 9, publicado junto).
+  Vista estreita de uma coluna, toque largo, sem rolagem
+  horizontal; sem mapa nem cartões largos no painel.
+- **Associação ao texto principal:** mesmo mecanismo das outras
+  ferramentas — o painel acompanha o Principal (botão Principal
+  do controle de sincronização), salvo escolha do usuário por
+  independente/grupo, e recebe livro/capítulo do contexto. No
+  topo, "Ligado a [referência]" destaca os povos ligados pela
+  regra das referências já registradas na ficha de cada povo
+  (`biblicalReferences`): mesmo capítulo primeiro (selo "Neste
+  capítulo"), senão mesmo livro (selo "Neste livro"), com a
+  referência e a nota que sustentam a ligação. Livro sem
+  referência registrada de nenhum povo mostra estado honesto,
+  sem associação fingida. Trocar o capítulo no Principal
+  atualiza os destaques sem fechar a ficha em leitura;
+  referência tocada na ficha volta ao texto principal pela
+  política do painel. Códigos antigos de livro da base
+  (`luk`, `act`, `1ki` etc.) são traduzidos para o catálogo dos
+  66 livros só na ligação e no salto (`povosLigacao.ts`); a base
+  não foi alterada. Limite honesto: a ligação usa só as
+  3 referências registradas por povo, não uma concordância de
+  menções — povo citado num capítulo sem referência registrada
+  ali não aparece como ligado.
+- **Persistência:** escolha da ferramenta e arranjo pelo arranjo
+  salvo do Workspace (relido igual ao reiniciar, provado no
+  check); aba Resumo × Texto completo na chave única dos Povos.
+  Povo aberto é navegação da sessão, como nas outras
+  ferramentas.
+- **Arquivos do acréscimo:** `src/dalet/workspace/workspaceRegistro.ts`
+  (grupo e item), `src/dalet/workspace/WorkspaceCatalogPanel.tsx`
+  (adaptador preguiçoso), `src/dalet/workspace/panels/PovosPanel.tsx`
+  (novo), `src/dalet/civilizations/PovosDoMundoPanelView.tsx`
+  (novo, vista estreita), `src/dalet/civilizations/povosLigacao.ts`
+  (novo, regra de ligação), `scripts/fronteiras-baseline.json`
+  (uma aresta nova, no padrão dos outros adaptadores de painel),
+  `scripts/check-persistencia.ts` (provas novas) e esta seção.
+  Nenhum arquivo do lote 9 foi tocado.
+- **Provas:** `npm run check` inteiro verde; persistência com
+  24 verificações (eram 20; +4: item/grupo no seletor, arranjo
+  com Povos relido igual, regra de ligação capítulo/livro/sem
+  ligação com código antigo traduzido, mesma base e ficha sem
+  cópia); fronteiras OK com 102 arestas de exceção. Sem prova
+  visual nem no celular de Genildo: conferir no aparelho dele
+  (Povos do mundo no seletor, ligado ao capítulo
+  aberto, ficha nas duas abas dentro do painel estreito, sem
+  rolagem horizontal, escolha mantida ao fechar e reabrir).
