@@ -370,6 +370,11 @@ export function DaletBottomSheet({
   const [colorStyle, setColorStyle] = useState<
     ReturnType<typeof import('./panelColors').panelColorStyle> | undefined
   >(undefined);
+  // Modo da cor do painel (claro/escuro) para o CSS resolver o
+  // texto do Leitor e o `dark:` dentro do painel, não pelo tema.
+  const [colorModo, setColorModo] = useState<'claro' | 'escuro' | undefined>(
+    undefined,
+  );
   useEffect(() => {
     let alive = true;
     let unsubscribe: (() => void) | undefined;
@@ -380,6 +385,7 @@ export function DaletBottomSheet({
           module.getPanelColorId(colorPanelId),
         );
         setColorStyle(color ? module.panelColorStyle(color) : undefined);
+        setColorModo(color?.modo);
       };
       apply();
       unsubscribe = module.subscribePanelColorChanges(apply);
@@ -821,6 +827,7 @@ export function DaletBottomSheet({
         <div
           ref={sheetPanelRef}
           style={colorStyle}
+          data-dalet-panel-modo={colorModo}
           className={`dalet-bottom-sheet-panel relative z-10 flex w-full min-w-0 ${SIZE_CLASSES[size]} ${heightClasses} flex-col rounded-t-2xl bg-[var(--dalet-surface)] border-t border-x border-[var(--dalet-border-strong)] shadow-2xl overflow-hidden ${
             isDragging
               ? 'transition-none'
@@ -1176,6 +1183,7 @@ export function DaletBottomSheet({
             : 'dalet-window-popup rounded-2xl border border-[var(--dalet-border-strong)] shadow-2xl'
       } ${isMoving ? 'dalet-window-moving' : ''}`}
       style={{ ...popupStyle, ...colorStyle, zIndex: daletWindowZIndex(windowId) }}
+      data-dalet-panel-modo={colorModo}
     >
       <DaletWindowContext.Provider value={windowState}>
         {/* Cabeçalho: alça de arraste do popup, título não selecionável */}

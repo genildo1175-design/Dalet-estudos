@@ -50,7 +50,11 @@ import { WorkspaceCatalogPanel } from './WorkspaceCatalogPanel';
 import { WorkspaceSyncControl } from './WorkspaceSyncControl';
 import { DaletIcon } from '../ui/DaletIcons';
 import { PanelColorPicker } from '../ui/PanelColorPicker';
-import { panelColorStyle, usePanelColor } from '../ui/panelColors';
+import {
+  panelColorModoAttr,
+  panelColorStyle,
+  usePanelColor,
+} from '../ui/panelColors';
 import {
   bringFloatingToFront,
   closePanel,
@@ -154,7 +158,11 @@ function PanelColorScope({
 }) {
   const color = usePanelColor(panelId);
   return (
-    <div className={className} style={color ? panelColorStyle(color) : undefined}>
+    <div
+      className={className}
+      style={color ? panelColorStyle(color) : undefined}
+      {...(color ? panelColorModoAttr(color) : {})}
+    >
       {children}
     </div>
   );
