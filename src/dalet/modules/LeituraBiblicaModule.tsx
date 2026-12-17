@@ -152,6 +152,11 @@ const ReaderChapterCards = lazy(() =>
     default: m.ReaderChapterCards,
   })),
 );
+const ReaderCadernoCapitulo = lazy(() =>
+  import('../components/reader/ReaderCadernoCapitulo').then((m) => ({
+    default: m.ReaderCadernoCapitulo,
+  })),
+);
 const ReaderToolsRail = lazy(() =>
   import('../components/reader/ReaderToolsRail').then((m) => ({
     default: m.ReaderToolsRail,
@@ -2480,6 +2485,18 @@ export default function LeituraBiblicaModule({
         verses={verses}
         wordHighlightsByKey={wordHighlightsByKey}
       />
+
+      {!annotationMode && !loadingChapter && verses.length > 0 && (
+        <Suspense fallback={null}>
+          <ReaderCadernoCapitulo
+            key={`${currentBook.id}:${currentChapter}`}
+            bookId={currentBook.id}
+            bookName={currentBook.name}
+            chapter={currentChapter}
+            onOpenCaderno={() => onNavigateModule('notas-estudo')}
+          />
+        </Suspense>
+      )}
 
       </div>
   );
