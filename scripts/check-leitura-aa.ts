@@ -213,7 +213,9 @@ const settings = readFileSync(
 check(
   'popup em grade com 10 fontes, cor da fonte e −/+ do espaçamento',
   settings.includes('min-[560px]:grid-cols-5') &&
-    settings.includes('READER_FONT_FAMILIES.map') &&
+    settings.includes('options={READER_FONT_FAMILIES}') &&
+    settings.includes('options={READER_HEADING_FONT_FAMILIES}') &&
+    settings.includes('label="Fonte do subtítulo"') &&
     settings.includes('label="Cor da fonte"') &&
     settings.includes('stepReaderLineSpacing') &&
     !settings.includes("label: 'Normal'") &&
@@ -224,10 +226,11 @@ const header = readFileSync(
   'utf8',
 );
 check(
-  'cartão web mais largo, com teto de altura e rolagem interna só se precisar',
-  header.includes('w-[38rem]') &&
-    header.includes('max-h-[calc(100dvh-7rem)]') &&
-    header.includes('overflow-y-auto'),
+  'Aa na casca comum dos painéis, com cor própria "leitura-aa"',
+  header.includes('<DaletBottomSheet') &&
+    header.includes('panelColorId="leitura-aa"') &&
+    header.includes('title="Leitura"') &&
+    !header.includes('w-[38rem]'),
 );
 
 console.log(`\n${passed} verificações do popup de leitura passaram.`);

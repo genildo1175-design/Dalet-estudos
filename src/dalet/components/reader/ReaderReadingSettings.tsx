@@ -5,11 +5,14 @@
  * marcadores. Arranjo compacto em grade (16 dez 2026, print de
  * Genildo: o cartão antigo esticava para baixo e cortava o fim).
  *
- * Na web abre como cartão flutuante ancorado no cabeçalho; no celular
- * sobe de baixo para cima (folha). Este componente é só o conteúdo —
- * quem decide o invólucro é o ReaderChapterHeader. Todas as escolhas
- * ficam salvas neste aparelho (readerDisplayPrefs + tema global +
- * tamanho junto da posição de leitura).
+ * Abre na casca comum dos painéis (DaletBottomSheet), como os
+ * outros: janela flutuante arrastável/gaveta/tela cheia no
+ * computador, folha de baixo para cima no celular, com cor de fundo
+ * própria do painel. Este componente é só o conteúdo — quem monta a
+ * janela é o ReaderChapterHeader. Todas as escolhas ficam salvas
+ * neste aparelho e voltam iguais ao reiniciar, só mudando quando o
+ * usuário mudar (readerDisplayPrefs + tema global + tamanho junto
+ * da posição de leitura).
  */
 import {
   DALET_THEME_LABELS,
@@ -18,6 +21,7 @@ import {
 } from '../../services/homeTheme';
 import {
   READER_FONT_FAMILIES,
+  READER_HEADING_FONT_FAMILIES,
   READER_LINE_SPACING_MAX,
   READER_LINE_SPACING_MIN,
   READER_LINKED_COLORS,
@@ -25,6 +29,7 @@ import {
   readerFontFamilyStyle,
   stepReaderLineSpacing,
   type ReaderDisplayPrefs,
+  type ReaderFontFamily,
   type ReaderLinkedColorId,
   type ReaderTextColorId,
 } from '../../services/readerDisplayPrefs';
@@ -219,6 +224,68 @@ function ColorSwatches<T extends string>({
   );
 }
 
+/** Grade de 10 modelos de fonte, prévia "Aa" + nome na própria fonte. */
+function FontGrid({
+  label,
+  ariaLabel,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  ariaLabel: string;
+  options: typeof READER_FONT_FAMILIES;
+  value: ReaderFontFamily;
+  onChange: (next: ReaderFontFamily) => void;
+}) {
+  return (
+    <div>
+      <SectionLabel>{label}</SectionLabel>
+      <div
+        role="group"
+        aria-label={ariaLabel}
+        className="mt-1.5 grid grid-cols-2 gap-1.5 min-[560px]:grid-cols-5"
+      >
+        {options.map((option) => {
+          const active = value === option.id;
+          return (
+            <button
+              key={option.id}
+              type="button"
+              onClick={() => onChange(option.id)}
+              aria-pressed={active}
+              aria-label={`${label}: ${option.label}`}
+              className={`flex min-h-11 min-w-0 items-center gap-2 rounded-lg border px-2.5 py-1.5 text-left transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] min-[560px]:flex-col min-[560px]:items-start min-[560px]:gap-0 ${
+                active
+                  ? 'border-[var(--dalet-wine)] ring-1 ring-[var(--dalet-wine)]'
+                  : 'border-[var(--dalet-border-strong)] hover:border-[var(--dalet-wine)]'
+              }`}
+            >
+              <span
+                aria-hidden="true"
+                className="shrink-0 text-[17px] leading-none text-[var(--dalet-ink)]"
+                style={readerFontFamilyStyle(option.id)}
+              >
+                Aa
+              </span>
+              <span
+                className={`truncate text-xs leading-tight ${
+                  active
+                    ? 'font-semibold text-[var(--dalet-wine)]'
+                    : 'text-[var(--dalet-ink)]'
+                }`}
+                style={readerFontFamilyStyle(option.id)}
+              >
+                {option.label}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export function ReaderReadingSettings({
   fontSizePx,
   updateFontSize,
@@ -241,12 +308,8 @@ export function ReaderReadingSettings({
 
   return (
     <div className="min-w-0">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--dalet-gold-700)]">
-        Leitura
-      </p>
-
       {/* Tamanho e espaçamento lado a lado onde couber. */}
-      <div className="mt-1 grid grid-cols-1 gap-x-5 min-[560px]:grid-cols-2">
+      <div className="grid grid-cols-1 gap-x-5 min-[560px]:grid-cols-2">
         <Stepper
           label="Tamanho da letra"
           value={`${percent}%`}
@@ -292,50 +355,23 @@ export function ReaderReadingSettings({
         </button>
       )}
 
-      {/* Dez modelos de fonte, prévia na própria fonte. */}
-      <div className="border-t border-[var(--dalet-border)] pt-2.5">
-        <SectionLabel>Modelo de fonte</SectionLabel>
-        <div
-          role="group"
-          aria-label="Modelo de fonte do texto bíblico"
-          className="mt-1.5 grid grid-cols-2 gap-1.5 min-[560px]:grid-cols-5"
-        >
-          {READER_FONT_FAMILIES.map((option) => {
-            const active = prefs.fontFamily === option.id;
-            return (
-              <button
-                key={option.id}
-                type="button"
-                onClick={() => onChangePrefs({ fontFamily: option.id })}
-                aria-pressed={active}
-                aria-label={`Fonte ${option.label}`}
-                className={`flex min-h-11 min-w-0 items-center gap-2 rounded-lg border px-2.5 py-1.5 text-left transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] min-[560px]:flex-col min-[560px]:items-start min-[560px]:gap-0 ${
-                  active
-                    ? 'border-[var(--dalet-wine)] ring-1 ring-[var(--dalet-wine)]'
-                    : 'border-[var(--dalet-border-strong)] hover:border-[var(--dalet-wine)]'
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className="shrink-0 text-[17px] leading-none text-[var(--dalet-ink)]"
-                  style={readerFontFamilyStyle(option.id)}
-                >
-                  Aa
-                </span>
-                <span
-                  className={`truncate text-xs leading-tight ${
-                    active
-                      ? 'font-semibold text-[var(--dalet-wine)]'
-                      : 'text-[var(--dalet-ink)]'
-                  }`}
-                  style={readerFontFamilyStyle(option.id)}
-                >
-                  {option.label}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+      {/* Dez modelos de fonte do texto e dez do subtítulo de seção,
+          escolhas separadas, prévia na própria fonte. */}
+      <div className="mt-2.5 grid grid-cols-1 gap-x-5 gap-y-2.5 border-t border-[var(--dalet-border)] pt-2.5">
+        <FontGrid
+          label="Modelo de fonte"
+          ariaLabel="Modelo de fonte do texto bíblico"
+          options={READER_FONT_FAMILIES}
+          value={prefs.fontFamily}
+          onChange={(next) => onChangePrefs({ fontFamily: next })}
+        />
+        <FontGrid
+          label="Fonte do subtítulo"
+          ariaLabel="Modelo de fonte dos subtítulos de seção"
+          options={READER_HEADING_FONT_FAMILIES}
+          value={prefs.headingFontFamily}
+          onChange={(next) => onChangePrefs({ headingFontFamily: next })}
+        />
       </div>
 
       {/* Cor da fonte para todo o texto; cor do original só pinta as

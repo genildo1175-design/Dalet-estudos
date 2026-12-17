@@ -38,6 +38,12 @@ export interface ReaderDisplayPrefs {
   /** Texto de uma cor só: desliga a pintura das palavras ligadas. */
   cleanReading: boolean;
   fontFamily: ReaderFontFamily;
+  /**
+   * Fonte dos subtítulos de seção (títulos entre versículos),
+   * escolha separada da fonte do texto. Sem escolha salva, nasce
+   * igual à fonte do texto — o visual de sempre, sem salto.
+   */
+  headingFontFamily: ReaderFontFamily;
   /** Altura da linha do texto bíblico (1,4 a 2,2, passo 0,1). */
   lineSpacingValue: number;
   /** Cor escolhida para a fonte do texto bíblico. */
@@ -75,6 +81,7 @@ export const READER_DISPLAY_PREFS_KEY = 'dalet_reader_display_prefs_v1';
 export const DEFAULT_READER_DISPLAY_PREFS: ReaderDisplayPrefs = {
   cleanReading: false,
   fontFamily: 'classica',
+  headingFontFamily: 'classica',
   lineSpacingValue: 1.8,
   textColor: 'padrao',
   linkedColor: 'petroleo',
@@ -163,6 +170,13 @@ export const READER_FONT_FAMILIES: {
   },
 ];
 
+/**
+ * Dez modelos para os subtítulos de seção: os mesmos modelos do
+ * texto (sem baixar fonte nova), escolha independente. A prévia no
+ * menu Aa mostra o nome na própria fonte.
+ */
+export const READER_HEADING_FONT_FAMILIES = READER_FONT_FAMILIES;
+
 export function readerFontFamilyStyle(
   id: ReaderFontFamily,
 ): { fontFamily: string; letterSpacing?: string } {
@@ -240,11 +254,21 @@ export function sanitizeReaderDisplayPrefs(raw: unknown): ReaderDisplayPrefs {
   const value = raw as Partial<ReaderDisplayPrefs> & {
     lineSpacing?: ReaderLineSpacing;
   };
+  const fontFamily = READER_FONT_FAMILIES.some(
+    (item) => item.id === value.fontFamily,
+  )
+    ? (value.fontFamily as ReaderFontFamily)
+    : DEFAULT_READER_DISPLAY_PREFS.fontFamily;
   return {
     cleanReading: value.cleanReading === true,
-    fontFamily: READER_FONT_FAMILIES.some((item) => item.id === value.fontFamily)
-      ? (value.fontFamily as ReaderFontFamily)
-      : DEFAULT_READER_DISPLAY_PREFS.fontFamily,
+    fontFamily,
+    // Migração sem salto: quem nunca escolheu fonte de subtítulo
+    // continua vendo o subtítulo na fonte do texto, como sempre foi.
+    headingFontFamily: READER_FONT_FAMILIES.some(
+      (item) => item.id === value.headingFontFamily,
+    )
+      ? (value.headingFontFamily as ReaderFontFamily)
+      : fontFamily,
     // Migração sem salto: Normal era 1,84 e Amplo, 2,02; os valores
     // numéricos mais próximos são 1,8 e 2,0.
     lineSpacingValue:
@@ -315,5 +339,31 @@ export function applyReaderTextColor(color: ReaderTextColorId): void {
     document.documentElement.removeAttribute('data-dalet-reader-text-color');
   } else {
     document.documentElement.setAttribute('data-dalet-reader-text-color', color);
+  }
+}
+
+/**
+ * Interruptor "Modo Estudo" do Leitor (Workspace). Era só da sessão
+ * (decisão de 14 dez 2026); a regra de 17 dez 2026 — opção mudada
+ * volta igual ao reiniciar — passa a valer também para ele. Sem
+ * escolha salva, entra desligado, como sempre.
+ */
+export const READER_STUDY_MODE_KEY = 'dalet_reader_study_mode_v1';
+
+export function loadReaderStudyMode(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem(READER_STUDY_MODE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function persistReaderStudyMode(on: boolean): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(READER_STUDY_MODE_KEY, on ? '1' : '0');
+  } catch {
+    // Armazenamento indisponível: a escolha vale só nesta sessão.
   }
 }

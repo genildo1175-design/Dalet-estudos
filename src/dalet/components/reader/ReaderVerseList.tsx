@@ -95,6 +95,8 @@ interface ReaderVerseRowProps {
   annotationTool: 'marker' | 'eraser' | 'note';
   fontSizePx: number;
   fontFamily: ReaderFontFamily;
+  /** Fonte dos subtítulos de seção, escolha separada no menu Aa. */
+  headingFontFamily: ReaderFontFamily;
   rowClass: string;
   cleanReading: boolean;
   lineHeight: number;
@@ -155,6 +157,8 @@ export interface ReaderVerseListProps {
   /** Versículos com conteúdo extra real (comentário/estudo/piloto). */
   extraContentVerses: Set<number>;
   fontFamily: ReaderFontFamily;
+  /** Fonte dos subtítulos de seção (menu Aa), separada da do texto. */
+  headingFontFamily: ReaderFontFamily;
   /** Leitura limpa: texto, subtítulo e número numa cor só. */
   cleanReading: boolean;
   /** Altura da linha escolhida no menu Aa (1,4–2,2). */
@@ -215,6 +219,7 @@ export function ReaderVerseList({
   showInlineMarkers,
   extraContentVerses,
   fontFamily,
+  headingFontFamily,
   cleanReading,
   lineHeight,
   interlinearEnabled,
@@ -539,6 +544,7 @@ export function ReaderVerseList({
                     annotationTool={annotationTool}
                     fontSizePx={fontSizePx}
                     fontFamily={fontFamily}
+                    headingFontFamily={headingFontFamily}
                     rowClass={verseDensityClasses.row}
                     cleanReading={cleanReading}
                     lineHeight={lineHeight}
@@ -635,6 +641,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
   annotationTool,
   fontSizePx,
   fontFamily,
+  headingFontFamily,
   rowClass,
   cleanReading,
   lineHeight,
@@ -675,7 +682,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
               fontSize: `${Math.max(15, fontSizePx - 1)}px`,
               scrollMarginTop:
                 'calc(var(--dalet-reader-sticky-height, 0px) + 16px)',
-              ...readerFontFamilyStyle(fontFamily),
+              ...readerFontFamilyStyle(headingFontFamily),
             }}
           >
             {sectionHeading}
