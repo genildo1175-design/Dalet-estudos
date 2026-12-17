@@ -398,6 +398,7 @@ export function SyntaxWorkspaceView({
             isOpen={inspectorOpen && Boolean(selectedElement)}
             onClose={() => setInspectorOpen(false)}
             size="lg"
+            panelColorId="sintaxe-inspetor"
             subtitle={`Explicação Contextual · ${activePassage.reference}`}
             title={
               selectedElement?.kind === 'token'

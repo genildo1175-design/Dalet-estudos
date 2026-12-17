@@ -319,6 +319,7 @@ function ClassicContentSheet({
       isOpen={item !== null}
       onClose={onClose}
       title={item ? item.titlePt : ''}
+      panelColorId="leitura-classica"
       subtitle={
         item
           ? `${item.kind === 'esboco' ? 'Esboço clássico' : 'Estudo clássico'} · ${item.reference}`

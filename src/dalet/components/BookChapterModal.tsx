@@ -49,6 +49,7 @@ export function BookChapterModal({
       subtitle={`Livro ${String(book.order).padStart(2, '0')} de 66 · ${book.testamentLabel} · ${book.libraryCategoryLabel}`}
       title={book.name}
       ariaLabel={`Capítulos de ${book.name}`}
+      panelColorId="capitulos-do-livro"
       contentClassName="p-0 flex flex-col"
       footer={
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

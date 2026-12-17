@@ -113,6 +113,7 @@ export function PassageDiscoverSheet({
       title={`Descobrir · ${reference}`}
       subtitle={`${book.name} · ${testamentLabel} · ${book.category}`}
       ariaLabel={`Descobrir ${reference}`}
+      panelColorId="descobrir"
       size="lg"
       defaultExpanded
       footer={
