@@ -35,6 +35,14 @@ import { removeSlotFromTree } from './workspaceFloating';
 
 export const WORKSPACE_AMBIENTES_STORAGE_KEY =
   'dalet_workspace_ambientes_v1';
+/**
+ * Arranjo atual do Workspace (regra de Genildo, 17 dez 2026: opção
+ * mudada volta igual ao reiniciar). Chave separada dos ambientes
+ * salvos pelo usuário: guardar o arranjo atual não cria nem altera
+ * ambiente nenhum.
+ */
+export const WORKSPACE_ARRANJO_ATUAL_STORAGE_KEY =
+  'dalet_workspace_arranjo_atual_v1';
 export const WORKSPACE_AMBIENTES_VERSAO = 1;
 export const WORKSPACE_AMBIENTE_FORMATO = 'dalet-ambiente-estudo';
 
@@ -784,5 +792,33 @@ export function marcarAmbienteSalvo(
       config,
       primaryReference,
     );
+  }
+}
+
+/** Arranjo atual salvo, já saneado; null se nunca houve escolha. */
+export function loadArranjoAtual(
+  options: SanitizeOptions,
+): WorkspaceConfig | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(
+      WORKSPACE_ARRANJO_ATUAL_STORAGE_KEY,
+    );
+    if (!raw) return null;
+    return sanitizeWorkspaceConfig(JSON.parse(raw), options).config;
+  } catch {
+    return null;
+  }
+}
+
+export function saveArranjoAtual(config: WorkspaceConfig): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(
+      WORKSPACE_ARRANJO_ATUAL_STORAGE_KEY,
+      JSON.stringify(config),
+    );
+  } catch {
+    // Armazenamento indisponível: o arranjo vale só nesta sessão.
   }
 }

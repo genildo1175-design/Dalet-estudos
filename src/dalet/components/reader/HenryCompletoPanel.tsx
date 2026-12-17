@@ -28,6 +28,7 @@
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { TextoComReferencias } from '../TextoComReferencias';
+import { oneOf, usePersistedState } from '../../core/usePersistedState';
 import {
   HENRY_COMPLETO_SEAL,
   authorshipLabel,
@@ -199,7 +200,11 @@ function FullSection({
 
 export function HenryAbas(props: HenryAbasProps) {
   const { bookId, bookName, chapter, resumo, onJumpToReference } = props;
-  const [tab, setTab] = useState<HenryTab>('resumo');
+  const [tab, setTab] = usePersistedState<HenryTab>(
+    'dalet-henry-aba-v1',
+    'resumo',
+    oneOf(['resumo', 'completo']),
+  );
   const [attempt, setAttempt] = useState(0);
   // Resultado sempre amarrado à chave livro/capítulo que o pediu:
   // resposta de capítulo anterior nunca é mostrada no capítulo novo.

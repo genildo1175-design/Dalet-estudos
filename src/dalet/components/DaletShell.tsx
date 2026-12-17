@@ -8,7 +8,8 @@ import {
   INITIAL_RECENT_STUDIES,
 } from '../data/structuralCatalog';
 import type { DaletNavToolItem } from '../navigation/navigationMenuData';
-import { getDaletModuleById } from '../registry/modulesRegistry';
+import { DALET_MODULES, getDaletModuleById } from '../registry/modulesRegistry';
+import { booleanValue, usePersistedState } from '../core/usePersistedState';
 import type {
   DaletModuleId,
   DaletRecentStudy,
@@ -53,16 +54,43 @@ export function DaletShell() {
   const [moduleDestino, setModuleDestino] = useState<DaletDestino | null>(null);
   const [destinoRequestNonce, setDestinoRequestNonce] = useState(0);
   const [bottomTabOverride, setBottomTabOverride] = useState<'eu' | null>(null);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  // Opções lembradas neste aparelho (regra de 17 dez 2026): menu
+  // recolhido, favoritos e recentes voltam como o usuário deixou.
+  const [sidebarCollapsed, setSidebarCollapsed] = usePersistedState(
+    'dalet-shell-menu-recolhido-v1',
+    false,
+    booleanValue,
+  );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [contextPanelOpen, setContextPanelOpen] = useState(false);
   const [selectedTool, setSelectedTool] = useState<DaletToolItem | null>(null);
-  const [favoriteInstrumentIds, setFavoriteInstrumentIds] = useState<string[]>(
-    INITIAL_FAVORITE_INSTRUMENT_IDS,
-  );
-  const [recentStudies, setRecentStudies] = useState<DaletRecentStudy[]>(
-    INITIAL_RECENT_STUDIES,
-  );
+  const [favoriteInstrumentIds, setFavoriteInstrumentIds] = usePersistedState<
+    string[]
+  >('dalet-shell-favoritos-v1', INITIAL_FAVORITE_INSTRUMENT_IDS, (raw) => {
+    if (!Array.isArray(raw)) return undefined;
+    const validIds = new Set(DALET_HOME_INSTRUMENTS.map((item) => item.id));
+    return raw.filter(
+      (id): id is string => typeof id === 'string' && validIds.has(id),
+    );
+  });
+  const [recentStudies, setRecentStudies] = usePersistedState<
+    DaletRecentStudy[]
+  >('dalet-shell-recentes-v1', INITIAL_RECENT_STUDIES, (raw) => {
+    if (!Array.isArray(raw)) return undefined;
+    const validModuleIds = new Set(DALET_MODULES.map((item) => item.id));
+    const items = raw.filter(
+      (item): item is DaletRecentStudy =>
+        Boolean(item) &&
+        typeof item === 'object' &&
+        typeof (item as DaletRecentStudy).id === 'string' &&
+        typeof (item as DaletRecentStudy).title === 'string' &&
+        typeof (item as DaletRecentStudy).reference === 'string' &&
+        typeof (item as DaletRecentStudy).discipline === 'string' &&
+        typeof (item as DaletRecentStudy).timeLabel === 'string' &&
+        validModuleIds.has((item as DaletRecentStudy).moduleId),
+    );
+    return items.length > 0 ? items.slice(0, 4) : undefined;
+  });
 
   const activeModule = getDaletModuleById(activeModuleId);
 

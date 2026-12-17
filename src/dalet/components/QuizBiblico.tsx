@@ -3,6 +3,7 @@ import {
   ArrowRight, BookOpen, Check, HelpCircle, RotateCcw, Trophy, X,
 } from 'lucide-react';
 import { wikimediaThumb } from '../data/wikimediaThumb';
+import { oneOf, usePersistedState } from '../core/usePersistedState';
 import {
   generateQuizRound,
   QUIZ_LEVELS,
@@ -48,7 +49,11 @@ export default function QuizBiblico({
   onOpenVerse: (reference: string) => void;
 }) {
   const [phase, setPhase] = useState<Phase>('choose');
-  const [level, setLevel] = useState<QuizLevel>('medio');
+  const [level, setLevel] = usePersistedState<QuizLevel>(
+    'dalet-quiz-nivel-v1',
+    'medio',
+    oneOf(QUIZ_LEVELS.map((item) => item.id)),
+  );
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
   const [current, setCurrent] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);

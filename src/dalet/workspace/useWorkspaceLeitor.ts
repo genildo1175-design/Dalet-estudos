@@ -1,6 +1,7 @@
 /**
- * Estado do Workspace dentro do Leitor (Lotes 0 e 1): configuração
- * na sessão e interceptação da ferramenta pedida.
+ * Estado do Workspace dentro do Leitor: arranjo atual salvo neste
+ * aparelho (volta igual ao reiniciar) e interceptação da
+ * ferramenta pedida.
  *
  * Com o Modo Estudo ligado, ferramenta pedida pela fileira de
  * ferramentas ou pelos cartões do capítulo aparece num painel do
@@ -11,13 +12,21 @@
  * dupla para mostrá-la. Desligado, nada disto interfere: a janela de
  * estudo abre como sempre.
  */
-import { useEffect, useRef, useState } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type Dispatch,
+  type SetStateAction,
+} from 'react';
 import type { ReaderStudyToolRequest } from '../components/reader/readerShared';
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
 import { WORKSPACE_ALL_MODULES } from './workspaceRegistro';
 import {
   ambienteDeAtivacao,
   loadAmbientesStore,
+  loadArranjoAtual,
+  saveArranjoAtual,
   setActiveAmbiente,
 } from './workspaceAmbientes';
 import {
@@ -50,9 +59,21 @@ export function useWorkspaceLeitor(input: {
   /** Versículo de contexto, para restaurar a posição ao alternar. */
   contextVerseNumber: number | null;
 }) {
-  const [config, setConfig] = useState<WorkspaceConfig>(
+  const [config, setConfigState] = useState<WorkspaceConfig>(
     WORKSPACE_CONFIG_PADRAO,
   );
+  // Toda mudança de arranjo (modelo, painéis, proporções, janelas
+  // flutuantes, sincronização, pintura) fica salva na hora.
+  const setConfig: Dispatch<SetStateAction<WorkspaceConfig>> = (action) => {
+    setConfigState((prev) => {
+      const next =
+        typeof action === 'function'
+          ? (action as (value: WorkspaceConfig) => WorkspaceConfig)(prev)
+          : action;
+      saveArranjoAtual(next);
+      return next;
+    });
+  };
   const { studyMode, studyToolRequest, clearStudyToolRequest } = input;
   // Lote 5: na primeira ativação da sessão, abre o ambiente da
   // política salva (padrão, último usado ou composição inicial).
@@ -69,6 +90,19 @@ export function useWorkspaceLeitor(input: {
       bookIds: BIBLICAL_BOOKS.map((book) => book.id),
     });
     if (erro) return;
+    // "Último usado" (padrão): o arranjo atual salvo é o mais
+    // recente e volta igual. "Padrão"/"inicial" são escolhas
+    // explícitas de como abrir e continuam mandando.
+    if (store.ativacao === 'ultimo') {
+      const arranjo = loadArranjoAtual({
+        moduleIds: WORKSPACE_ALL_MODULES.map((entry) => entry.id),
+        bookIds: BIBLICAL_BOOKS.map((book) => book.id),
+      });
+      if (arranjo) {
+        setConfigState(arranjo);
+        return;
+      }
+    }
     const ambiente = ambienteDeAtivacao(store);
     if (ambiente) {
       setConfig(structuredClone(ambiente.config));
