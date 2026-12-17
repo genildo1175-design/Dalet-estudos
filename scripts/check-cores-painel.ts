@@ -19,6 +19,14 @@
  * - o seletor mora no cabeçalho da casca comum (folha do celular,
  *   gaveta, popup e tela cheia) e no cabeçalho dos painéis do
  *   Workspace, carregado preguiçosamente na casca.
+ *
+ * Correção de 17 dez 2026 (print de Genildo: versículo preto
+ * sobre painel verde escuro): o texto bíblico, o subtítulo e a
+ * palavra ligada resolvem dentro do painel pelo modo da cor
+ * (data-dalet-panel-modo no CSS), a cor do Aa vale no tom do
+ * modo, o `dark:` segue o painel e a barra superior é oliva em
+ * todas as páginas — tudo com contraste calculado aqui, cor a
+ * cor, lendo os valores do próprio CSS.
  */
 import { readFileSync } from 'node:fs';
 
@@ -62,7 +70,46 @@ function contrast(a: string, b: string): number {
   return (light + 0.05) / (dark + 0.05);
 }
 
+/* Valores do CSS (fonte única): modo do painel e barra oliva. */
+const temaCss = readFileSync('src/styles/dalet-theme.css', 'utf8');
+function regraCss(seletor: string): string {
+  const inicio = temaCss.indexOf(seletor);
+  if (inicio === -1) throw new Error(`regra CSS não achada: ${seletor}`);
+  return temaCss.slice(inicio, temaCss.indexOf('}', inicio));
+}
+function tokenCss(bloco: string, token: string): string {
+  const casamento = bloco.match(
+    new RegExp(`${token}:\\s*(#[0-9A-Fa-f]{6})`),
+  );
+  if (!casamento) throw new Error(`token não achado: ${token}`);
+  return casamento[1];
+}
+const LIGADA_PADRAO: Record<'claro' | 'escuro', string> = {
+  claro: tokenCss(
+    regraCss("[data-dalet-panel-modo='claro']"),
+    '--dalet-linked-word',
+  ),
+  escuro: tokenCss(
+    regraCss("[data-dalet-panel-modo='escuro']"),
+    '--dalet-linked-word',
+  ),
+};
+/* Cores do Aa (texto, subtítulo e palavra ligada): tom por modo. */
+const CORES_AA = ['petroleo', 'azul', 'roxo', 'verde', 'vinho', 'marrom'];
+function corAa(
+  atributo: string,
+  cor: string,
+  modo: 'claro' | 'escuro',
+  token: string,
+): string {
+  return tokenCss(
+    regraCss(`html[${atributo}='${cor}'] [data-dalet-panel-modo='${modo}']`),
+    token,
+  );
+}
+
 check('pelo menos 10 cores', PANEL_COLORS.length >= 10);
+check('são as 15 cores do painel', PANEL_COLORS.length === 15);
 check(
   'cores claras e escuras, nomes em português sem repetir',
   PANEL_COLORS.some((color) => color.modo === 'claro') &&
@@ -82,12 +129,31 @@ for (const color of PANEL_COLORS) {
     [vars['--dalet-gold-700'], color.fundo, 4.5],
     [vars['--dalet-gold-700'], color.seloFundo, 4.5],
     [vars['--dalet-wine'], color.fundo, 4.5],
-    [vars['--dalet-linked-word'], color.fundo, 4.5],
+    [LIGADA_PADRAO[color.modo], color.fundo, 4.5],
     [vars['--dalet-verse-number'], color.fundo, 4.5],
     [vars['--dalet-ink'], color.realce, 4.5],
     [vars['--dalet-on-olive'], vars['--dalet-olive-900'], 4.5],
     // Aba ativa: texto --dalet-ivory sobre fundo --dalet-olive-900.
     [color.apoio, vars['--dalet-olive-900'], 4.5],
+    // Texto bíblico padrão = tinta do painel; subtítulo padrão =
+    // vinho do painel (resolvidos no CSS pelo modo, não pelo tema).
+    ...surfaces.map((surface): [string, string, number] => [vars['--dalet-ink'], surface, 7]),
+    [vars['--dalet-wine'], color.fundo, 4.5],
+    [vars['--dalet-wine'], color.cartao, 4.5],
+    // Botões Resumo do livro/Chave Exegética/Comentários: texto
+    // olive-950 e ícone gold-700 sobre a superfície do painel.
+    [vars['--dalet-olive-950'], color.fundo, 4.5],
+    [vars['--dalet-gold-700'], color.fundo, 4.5],
+    // Número do versículo também sobre cartão e apoio.
+    [vars['--dalet-verse-number'], color.cartao, 4.5],
+    [LIGADA_PADRAO[color.modo], color.cartao, 4.5],
+    // Cor escolhida no Aa (texto, subtítulo, palavra ligada):
+    // mesma cor, tom do modo do painel, legível nas 15.
+    ...CORES_AA.flatMap((cor): [string, string, number][] => [
+      [corAa('data-dalet-reader-text-color', cor, color.modo, '--dalet-reader-text'), color.fundo, 4.5],
+      [corAa('data-dalet-reader-heading-color', cor, color.modo, '--dalet-reader-heading'), color.fundo, 4.5],
+      [corAa('data-dalet-linked-color', cor, color.modo, '--dalet-linked-word'), color.fundo, 4.5],
+    ]),
   ];
   const worst = Math.min(
     ...pairs.map(([text, surface, minimum]) => contrast(text, surface) - minimum),
@@ -246,5 +312,144 @@ for (const arquivo of [
     fonte.includes('useBalaoAncora') && !fonte.includes('absolute right-0'),
   );
 }
+
+
+/* Correção de 17 dez 2026: resolução dentro do painel. */
+check(
+  'CSS resolve texto e subtítulo do Leitor dentro do painel',
+  temaCss.includes(
+    '[data-dalet-panel-modo] {\n  --dalet-reader-text: var(--dalet-ink);\n  --dalet-reader-heading: var(--dalet-wine);\n}',
+  ),
+);
+const indiceCss = readFileSync('src/index.css', 'utf8');
+check(
+  'dark: segue o modo do painel, não só o tema',
+  indiceCss.includes("[data-dalet-panel-modo='escuro'] *") &&
+    indiceCss.includes("*:not([data-dalet-panel-modo='claro']"),
+);
+const hostFonte = readFileSync('src/dalet/workspace/WorkspaceHost.tsx', 'utf8');
+check(
+  'Workspace marca o modo da cor no contêiner do painel',
+  hostFonte.includes('panelColorModoAttr(color)'),
+);
+check(
+  'casca comum marca o modo na folha e na janela (celular e web)',
+  (shell.match(/data-dalet-panel-modo=\{colorModo\}/g) ?? []).length === 2,
+);
+const coresFonte = readFileSync('src/dalet/ui/panelColors.ts', 'utf8');
+check(
+  'palavra ligada não é mais estilo inline por cima do Aa',
+  !coresFonte.includes("'--dalet-linked-word':"),
+);
+
+/* Destaques de versículo/palavra: fundo fixo claro no modo claro
+   e fundo fixo escuro no modo escuro (dark: pelo painel), com a
+   tinta do painel legível sobre os dois. */
+const destaques = [
+  ...readFileSync('src/dalet/core/biblicalBooks.ts', 'utf8').matchAll(
+    /surfaceClass: 'bg-\[(#[0-9A-Fa-f]{6})\] dark:bg-\[(#[0-9A-Fa-f]{6})\]'/g,
+  ),
+  ...readFileSync(
+    'src/dalet/components/reader/readerShared.ts',
+    'utf8',
+  ).matchAll(
+    /bg-\[(#[0-9A-Fa-f]{6})\]\/(\d+) dark:bg-\[(#[0-9A-Fa-f]{6})\]\/(\d+)/g,
+  ),
+].map((casamento) =>
+  casamento.length > 4
+    ? ([
+        casamento[1],
+        casamento[3],
+        Number(casamento[2]) / 100,
+        Number(casamento[4]) / 100,
+      ] as const)
+    : ([casamento[1], casamento[2], 1, 1] as const),
+);
+/* Fundo com transparência sobre o fundo do painel, composto. */
+function composto(frente: string, alfa: number, fundo: string): string {
+  const canal = (hex: string, indice: number) =>
+    parseInt(hex.slice(indice, indice + 2), 16);
+  return (
+    '#' +
+    [1, 3, 5]
+      .map((indice) =>
+        Math.round(
+          canal(frente, indice) * alfa + canal(fundo, indice) * (1 - alfa),
+        )
+          .toString(16)
+          .padStart(2, '0'),
+      )
+      .join('')
+  );
+}
+check('destaques claro/escuro achados no código', destaques.length === 8);
+for (const color of PANEL_COLORS) {
+  const vars = panelColorVars(color);
+  const fundos = destaques.map(([claro, escuro, alfaClaro, alfaEscuro]) =>
+    color.modo === 'claro'
+      ? composto(claro, alfaClaro, color.fundo)
+      : composto(escuro, alfaEscuro, color.fundo),
+  );
+  check(
+    `${color.nome}: texto legível sobre os destaques`,
+    fundos.every(
+      (fundo) => contrast(vars['--dalet-ink'], fundo) >= 4.5,
+    ),
+  );
+}
+
+/* Barra superior verde-oliva em todas as páginas. */
+const barra = regraCss('.dalet-topbar {');
+const barraFundo = barra.match(/background-color:\s*(#[0-9A-Fa-f]{6})/)?.[1];
+check('barra superior no oliva profundo da paleta', barraFundo === '#2C3B24');
+const barraTokens = {
+  superficie: tokenCss(barra, '--dalet-surface'),
+  marfimTexto: tokenCss(barra, '--dalet-ink'),
+  suave: tokenCss(barra, '--dalet-ink-muted'),
+  dourado: tokenCss(barra, '--dalet-gold-600'),
+  ativo: tokenCss(barra, '--dalet-olive-900'),
+  sobreAtivo: tokenCss(barra, '--dalet-ivory'),
+  trilhaDesligada: tokenCss(barra, '--dalet-border-strong'),
+};
+const barraPares: [string, string, number][] = [
+  [barraTokens.marfimTexto, barraFundo!, 7],
+  [barraTokens.marfimTexto, barraTokens.superficie, 7],
+  [barraTokens.suave, barraFundo!, 4.5],
+  [barraTokens.suave, barraTokens.superficie, 4.5],
+  [barraTokens.dourado, barraFundo!, 4.5],
+  [barraTokens.dourado, barraTokens.superficie, 4.5],
+  // Botão ativo/Aa aberto/original ligado: texto fundo sobre dourado.
+  [barraTokens.sobreAtivo, barraTokens.ativo, 4.5],
+  // Interruptor Modo Estudo: bolinha branca na trilha desligada e
+  // bolinha escura na trilha dourada ligada.
+  ['#FFFFFF', barraTokens.trilhaDesligada, 3],
+  ['#24301D', barraTokens.ativo, 4.5],
+  // Seletor ARC: marfim sobre a pílula e lista aberta legível.
+  [barraTokens.marfimTexto, barraTokens.superficie, 4.5],
+  ['#1C2119', '#FDFBF5', 7],
+];
+check(
+  'barra oliva: texto, ícones, interruptor e ARC legíveis (contraste calculado)',
+  barraPares.every(
+    ([texto, fundo, minimo]) => contrast(texto, fundo) >= minimo,
+  ),
+);
+check(
+  'barra oliva no cabeçalho geral e na faixa fixa do Leitor',
+  readFileSync('src/dalet/components/WorkspaceHeader.tsx', 'utf8').includes(
+    'dalet-topbar sticky',
+  ) &&
+    readFileSync('src/dalet/modules/LeituraBiblicaModule.tsx', 'utf8').includes(
+      'dalet-topbar sticky',
+    ) &&
+    temaCss.includes('.dalet-topbar select option'),
+);
+check(
+  'interruptor Modo Estudo com bolinha escura sobre o dourado',
+  readFileSync(
+    'src/dalet/components/reader/ReaderChapterHeader.tsx',
+    'utf8',
+  ).includes("'left-[22px] bg-[#24301D]'"),
+);
 
 console.log(`\n${passed} verificações de cores de painel passaram.`);

@@ -44,6 +44,8 @@ import {
 import {
   indicePovo,
   niveisPartesPovo,
+  aberturaTemVerbete,
+  EXPLICACAO_VERBETE_POVO,
   separarAberturaPovo,
   tabelaPovo,
 } from '../src/dalet/data/povoApresentacao.ts';
@@ -602,6 +604,10 @@ for (const id of COM_TEXTO) {
       ),
     `índice de ${id}: ${INDICE_ESPERADO[id]} itens, todos com salto e numeração íntegra`,
   );
+  afirmar(
+    aberturaTemVerbete(abertura) === (id !== 'gregos'),
+    `verbete explicado em ${id}${id === 'gregos' ? ' (sem verbete: nota editorial)' : ''}`,
+  );
   const niveis = niveisPartesPovo(texto!.partes);
   afirmar(
     niveis.length === texto!.partes.length &&
@@ -671,6 +677,13 @@ afirmar(
       '<PovoLeituraAbas',
     ),
   'ficha do módulo e leitura da Biblioteca usam o mesmo PovoLeituraAbas',
+);
+afirmar(
+  EXPLICACAO_VERBETE_POVO.includes('pronúncia indicada pela obra') &&
+    componenteAbas.includes('EXPLICACAO_VERBETE_POVO') &&
+    componenteAbas.includes('Verbete original') &&
+    componenteAbas.includes('aberturaTemVerbete(abertura)'),
+  'verbete nomeado e explicado na tela, sem tocar no texto traduzido',
 );
 afirmar(
   componenteAbas.includes('indicePovo(textoCompleto)') &&
