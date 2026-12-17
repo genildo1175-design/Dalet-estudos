@@ -175,6 +175,19 @@ for (const tela of [
   );
 }
 
+// Crédito da capa uma vez só na tela de leitura: ele fica no
+// cabeçalho, junto da capa, e não se repete no rodapé.
+{
+  const fonteLeitura = readFileSync(
+    new URL('../src/dalet/biblioteca/BibliotecaLeituraView.tsx', import.meta.url),
+    'utf8',
+  );
+  afirmar(
+    fonteLeitura.split('creditoCompleto(arte)').length - 1 === 1,
+    'crédito da capa uma vez só na leitura (cabeçalho, sem repetir no rodapé)',
+  );
+}
+
 // Índice "Nesta leitura" inclui a Conclusão quando ela existe.
 const indice = titulosIndiceLeitura({
   partes: [

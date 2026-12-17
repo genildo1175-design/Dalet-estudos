@@ -530,9 +530,10 @@ export function BibliotecaLeituraView({
             <DaletIcon name="arrow-right" size={16} />
           </button>
         ) : null}
+        {/* Crédito da capa fica uma vez só, no cabeçalho junto da
+            capa; o rodapé repete só o selo da leitura. */}
         <p className="text-xs italic text-[var(--dalet-ink-subtle)]">
           {item.selo}
-          {arte ? ` · Capa: ${creditoCompleto(arte)}` : ''}
         </p>
       </footer>
     </article>
