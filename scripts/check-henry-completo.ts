@@ -17,7 +17,14 @@
  *   pode voltar pela aba nova);
  * - selo de tradução por IA, autoria honesta (Henry ×
  *   continuadores), "Continuar lendo" e referências clicáveis pelo
- *   componente existente estão no painel.
+ *   componente existente estão no painel;
+ * - tela limpa (Genildo, 16 dez 2026): sem "lote a lote", sem nome
+ *   do autor repetido nem contagem de palavras por seção, sem
+ *   "Introdução do capítulo" duplicado e sem selo no estado vazio;
+ * - o popup de prévia das referências abre também com o painel em
+ *   tamanho normal: as animações de entrada da casca não retêm
+ *   `transform` (fill "both" + `will-change` prendiam o popup
+ *   `fixed` ao painel, deslocado e cortado fora da tela cheia).
  */
 import { readFileSync } from 'node:fs';
 import { createDataPortal } from '../src/dalet/core/dataPortal';
@@ -351,11 +358,58 @@ async function main() {
       !panelSource.includes('Estamos traduzindo'),
   );
   check(
-    'selo, cobertura declarada, Continuar lendo e referências clicáveis',
+    'selo, cobertura honesta curta, Continuar lendo e referências clicáveis',
     panelSource.includes('HENRY_COMPLETO_SEAL') &&
-      panelSource.includes('coverageDeclared') &&
+      panelSource.includes('tradução integral em andamento') &&
+      panelSource.includes('continuadores dele') &&
       panelSource.includes('Continuar lendo') &&
       panelSource.includes('TextoComReferencias'),
+  );
+  check(
+    'tela limpa: sem lote a lote, autor repetido, palavras nem intro duplicada',
+    !panelSource.includes('lote a lote') &&
+      !studyPanelSource.includes('Resumo e texto completo, lote a lote') &&
+      !panelSource.includes('palavras`') &&
+      !panelSource.includes('wordCount.toLocaleString') &&
+      panelSource.includes("section.authorship === 'continuadores'") &&
+      panelSource.includes('const showIntroLabel = isIntro && !section.title') &&
+      !panelSource.includes('na ordem do original'),
+  );
+  check(
+    'estado sem tradução sem selo nem crédito (nada para selar)',
+    !panelSource.includes('<WorkCredit work={current.work}'),
+  );
+
+  // Popup de prévia fora da tela cheia: a casca não pode reter
+  // transform depois da animação de entrada, senão ela vira o bloco
+  // de referência do popup fixed e ele nasce deslocado/cortado.
+  const themeSource = readFileSync(
+    new URL('../src/styles/dalet-theme.css', import.meta.url),
+    'utf8',
+  );
+  const referenciasSource = readFileSync(
+    new URL(
+      '../src/dalet/components/TextoComReferencias.tsx',
+      import.meta.url,
+    ),
+    'utf8',
+  );
+  check(
+    'popup fixed com coordenadas da janela, hover/toque/foco intactos',
+    referenciasSource.includes('fixed z-50') &&
+      referenciasSource.includes('getBoundingClientRect') &&
+      referenciasSource.includes('onMouseEnter') &&
+      referenciasSource.includes("ultimoPonteiro.current === 'touch'"),
+  );
+  check(
+    'animações da casca sem fill retido nem will-change de transform',
+    themeSource.includes('daletWindowDrawerIn 220ms') &&
+      themeSource.includes('daletWindowPopupIn 180ms') &&
+      themeSource.includes('daletBottomSheetSlideUp 240ms') &&
+      !/dalet(WindowDrawerIn|WindowPopupIn|BottomSheetSlideUp)[^;]*\bboth\b/.test(
+        themeSource,
+      ) &&
+      !themeSource.includes('will-change: transform'),
   );
   check(
     'cartão do Henry sempre presente, Resumo intacto, outros autores fora',
