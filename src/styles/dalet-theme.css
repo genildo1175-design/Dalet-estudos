@@ -491,8 +491,9 @@ html[data-dalet-reader-heading-color='marrom'] [data-dalet-panel-modo='escuro'] 
   --dalet-caderno-marca-vermelho-vivo: #FFD1D1;
   --dalet-caderno-cor-azul-vivo: #0057D9;
   --dalet-caderno-marca-azul-vivo: #C9E2FF;
-  --dalet-caderno-cor-amarelo-vivo: #8F6200;
-  --dalet-caderno-marca-amarelo-vivo: #FFF176;
+  --dalet-caderno-cor-amarelo-vivo: #1C2119;
+  --dalet-caderno-cor-fundo-amarelo-vivo: #FFEA00;
+  --dalet-caderno-marca-amarelo-vivo: #FFEA00;
   --dalet-caderno-cor-verde-vivo: #007A33;
   --dalet-caderno-marca-verde-vivo: #B9F6CA;
   --dalet-caderno-cor-laranja-vivo: #C2410C;
@@ -522,8 +523,9 @@ html[data-dalet-theme='black'] {
   --dalet-caderno-marca-vermelho-vivo: #7A0D0D;
   --dalet-caderno-cor-azul-vivo: #5EA8FF;
   --dalet-caderno-marca-azul-vivo: #0B3D91;
-  --dalet-caderno-cor-amarelo-vivo: #FFD60A;
-  --dalet-caderno-marca-amarelo-vivo: #6B5500;
+  --dalet-caderno-cor-amarelo-vivo: #FFEA00;
+  --dalet-caderno-cor-fundo-amarelo-vivo: transparent;
+  --dalet-caderno-marca-amarelo-vivo: #FFEA00;
   --dalet-caderno-cor-verde-vivo: #3DDC84;
   --dalet-caderno-marca-verde-vivo: #0B5A2A;
   --dalet-caderno-cor-laranja-vivo: #FF9F45;
@@ -552,8 +554,9 @@ html[data-dalet-theme='black'] {
   --dalet-caderno-marca-vermelho-vivo: #FFD1D1;
   --dalet-caderno-cor-azul-vivo: #0057D9;
   --dalet-caderno-marca-azul-vivo: #C9E2FF;
-  --dalet-caderno-cor-amarelo-vivo: #8F6200;
-  --dalet-caderno-marca-amarelo-vivo: #FFF176;
+  --dalet-caderno-cor-amarelo-vivo: #1C2119;
+  --dalet-caderno-cor-fundo-amarelo-vivo: #FFEA00;
+  --dalet-caderno-marca-amarelo-vivo: #FFEA00;
   --dalet-caderno-cor-verde-vivo: #007A33;
   --dalet-caderno-marca-verde-vivo: #B9F6CA;
   --dalet-caderno-cor-laranja-vivo: #C2410C;
@@ -582,8 +585,9 @@ html[data-dalet-theme='black'] {
   --dalet-caderno-marca-vermelho-vivo: #7A0D0D;
   --dalet-caderno-cor-azul-vivo: #5EA8FF;
   --dalet-caderno-marca-azul-vivo: #0B3D91;
-  --dalet-caderno-cor-amarelo-vivo: #FFD60A;
-  --dalet-caderno-marca-amarelo-vivo: #6B5500;
+  --dalet-caderno-cor-amarelo-vivo: #FFEA00;
+  --dalet-caderno-cor-fundo-amarelo-vivo: transparent;
+  --dalet-caderno-marca-amarelo-vivo: #FFEA00;
   --dalet-caderno-cor-verde-vivo: #3DDC84;
   --dalet-caderno-marca-verde-vivo: #0B5A2A;
   --dalet-caderno-cor-laranja-vivo: #FF9F45;
@@ -623,6 +627,24 @@ html[data-dalet-theme='black'] {
 .dalet-caderno-marca-ciano-vivo { background-color: var(--dalet-caderno-marca-ciano-vivo); border-radius: 2px; padding: 0 1px; }
 .dalet-caderno-cor-magenta-vivo { color: var(--dalet-caderno-cor-magenta-vivo); }
 .dalet-caderno-marca-magenta-vivo { background-color: var(--dalet-caderno-marca-magenta-vivo); border-radius: 2px; padding: 0 1px; }
+/*
+ * Amarelo vivo de verdade (correção de 17 dez 2026): fonte amarela
+ * pura (#FFEA00) não tem contraste em fundo claro — o tom anterior
+ * era ocre/marrom. No claro, "fonte amarelo vivo" é texto escuro
+ * sobre marca-texto amarelo vivo; no escuro, a fonte é o amarelo
+ * vivo puro. O marca-texto amarelo é vivo nos dois fundos, sempre
+ * com texto escuro por cima para continuar legível.
+ */
+.dalet-caderno-cor-amarelo-vivo {
+  color: var(--dalet-caderno-cor-amarelo-vivo);
+  background-color: var(--dalet-caderno-cor-fundo-amarelo-vivo);
+  border-radius: 2px;
+  padding: 0 1px;
+}
+.dalet-caderno-marca-amarelo-vivo {
+  background-color: var(--dalet-caderno-marca-amarelo-vivo);
+  color: #1C2119;
+}
 
 /*
  * Barra superior verde-oliva em todas as páginas (pedido de

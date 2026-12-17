@@ -74,7 +74,10 @@ export function slidesDaEntrada(
       : t.tamanho === 'grande' ? 2200
       : t.tamanho === 'muito-grande' ? 2600 : undefined,
     cor: cadernoCor(t.cor)?.fonteClaro.replace('#', ''),
-    marca: cadernoCor(t.marca)?.marcaClaro.replace('#', ''),
+    // Amarelo vivo (fonte sem contraste no claro) entra como
+    // marca-texto amarelo com texto escuro também nos slides.
+    marca: (cadernoCor(t.marca)?.marcaClaro ??
+      cadernoCor(t.cor)?.fonteClaroFundo)?.replace('#', ''),
   });
   const paragrafoSlide = (bloco: CadernoBloco, prefixo = ''): SlideParagrafo => ({
     alinhamento: bloco.alinhamento,

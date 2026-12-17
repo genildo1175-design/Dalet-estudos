@@ -13,7 +13,10 @@
  * Cores: a paleta do aplicativo continua e ganham companhia cores
  * bem vivas (vermelho vivo, azul vivo, amarelo vivo…). Cada cor
  * tem tom para fundo claro e tom para fundo escuro, para a fonte e
- * para o marca-texto; quem escolhe o tom na tela é o CSS
+ * para o marca-texto (exceção declarada: amarelo vivo puro não
+ * tem contraste como fonte em fundo claro, então no claro ele é
+ * marca-texto amarelo vivo com texto escuro — nunca ocre); quem
+ * escolhe o tom na tela é o CSS
  * (`dalet-theme.css`, variáveis `--dalet-caderno-*`), seguindo o
  * tema e o modo do painel. Os valores daqui são a fonte única:
  * a prova do Caderno confere contraste e que o CSS carrega os
@@ -52,6 +55,13 @@ export interface CadernoCor {
   /** Grupo na tela: paleta do aplicativo ou cores vivas. */
   grupo: 'paleta' | 'viva';
   fonteClaro: string;
+  /**
+   * Fundo atrás da fonte no claro, só quando a cor pura não tem
+   * contraste em fundo claro (amarelo vivo): a fonte vira texto
+   * escuro sobre marca-texto da cor viva, em vez de um tom ocre
+   * disfarçado de amarelo vivo.
+   */
+  fonteClaroFundo?: string;
   fonteEscuro: string;
   marcaClaro: string;
   marcaEscuro: string;
@@ -67,7 +77,7 @@ export const CADERNO_CORES: readonly CadernoCor[] = [
   { id: 'marrom', nome: 'Marrom', grupo: 'paleta', fonteClaro: '#7A4A21', fonteEscuro: '#E0B07F', marcaClaro: '#EFDFC8', marcaEscuro: '#54340F' },
   { id: 'vermelho-vivo', nome: 'Vermelho vivo', grupo: 'viva', fonteClaro: '#D40000', fonteEscuro: '#FF6B6B', marcaClaro: '#FFD1D1', marcaEscuro: '#7A0D0D' },
   { id: 'azul-vivo', nome: 'Azul vivo', grupo: 'viva', fonteClaro: '#0057D9', fonteEscuro: '#5EA8FF', marcaClaro: '#C9E2FF', marcaEscuro: '#0B3D91' },
-  { id: 'amarelo-vivo', nome: 'Amarelo vivo', grupo: 'viva', fonteClaro: '#8F6200', fonteEscuro: '#FFD60A', marcaClaro: '#FFF176', marcaEscuro: '#6B5500' },
+  { id: 'amarelo-vivo', nome: 'Amarelo vivo', grupo: 'viva', fonteClaro: '#1C2119', fonteClaroFundo: '#FFEA00', fonteEscuro: '#FFEA00', marcaClaro: '#FFEA00', marcaEscuro: '#FFEA00' },
   { id: 'verde-vivo', nome: 'Verde vivo', grupo: 'viva', fonteClaro: '#007A33', fonteEscuro: '#3DDC84', marcaClaro: '#B9F6CA', marcaEscuro: '#0B5A2A' },
   { id: 'laranja-vivo', nome: 'Laranja vivo', grupo: 'viva', fonteClaro: '#C2410C', fonteEscuro: '#FF9F45', marcaClaro: '#FFE0B2', marcaEscuro: '#7A3403' },
   { id: 'rosa-vivo', nome: 'Rosa vivo', grupo: 'viva', fonteClaro: '#D1006B', fonteEscuro: '#FF7AB8', marcaClaro: '#FFC4E1', marcaEscuro: '#7A0B45' },
@@ -264,6 +274,12 @@ function estiloTrecho(t: CadernoTrecho): string {
   const cor = cadernoCor(t.cor);
   const marca = cadernoCor(t.marca);
   if (cor) partes.push(`color:${cor.fonteClaro}`);
+  // Amarelo vivo no papel (fundo claro): texto escuro sobre
+  // marca-texto amarelo vivo — fonte amarela pura não tem
+  // contraste no claro. Marca-texto escolhido por cima manda.
+  if (cor?.fonteClaroFundo) {
+    partes.push(`background-color:${cor.fonteClaroFundo}`);
+  }
   if (marca) partes.push(`background-color:${marca.marcaClaro}`);
   const tamanho = CADERNO_TAMANHOS.find((x) => x.id === t.tamanho);
   if (tamanho && tamanho.id !== 'normal') partes.push(`font-size:${tamanho.em}em`);
