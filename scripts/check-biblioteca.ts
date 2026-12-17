@@ -23,6 +23,7 @@ import {
 import {
   arteIdLeituraMackintosh,
   chaveArteLivro,
+  chaveArtePovo,
 } from '../src/dalet/biblioteca/bibliotecaCatalogo.ts';
 import {
   titulosIndiceLeitura,
@@ -108,6 +109,46 @@ afirmar(
     true,
   'ficha de Êxodo mantém a arte do Sinai (tema do livro)',
 );
+
+// Capa dos Assírios: lamassu de Khorsabad, não a Porta de
+// Ishtar (babilônica, de Nabucodonosor II), que fica com
+// Babilônios. Persas seguem na arte da macrorregião, sem
+// mudança nesta etapa — repetição só registrada.
+{
+  const arteAssirios = arteDaChave(
+    chaveArtePovo('assirios', 'mesopotamia_iran'),
+  );
+  afirmar(Boolean(arteAssirios), 'capa dos Assírios existe');
+  afirmar(
+    arteAssirios!.arquivo === '/biblioteca/capas/povos-assirios.jpg' &&
+      arteAssirios!.tituloObra.includes('Lamassu') &&
+      arteAssirios!.credito.includes('Sargão II') &&
+      arteAssirios!.credito.includes('Luidger') &&
+      arteAssirios!.licenca === 'CC BY-SA 3.0' &&
+      !arteAssirios!.credito.includes('Ishtar'),
+    'Assírios com lamassu de Khorsabad, crédito de Luidger',
+  );
+  const bytesAssirios = readFileSync(
+    new URL('../public/biblioteca/capas/povos-assirios.jpg', import.meta.url),
+  ).length;
+  afirmar(
+    bytesAssirios > 0 && bytesAssirios < 100_000,
+    `capa dos Assírios leve para o celular: ${bytesAssirios} bytes`,
+  );
+  const arteBabilonios = arteDaChave(
+    chaveArtePovo('babilonios', 'mesopotamia_iran'),
+  );
+  afirmar(
+    arteBabilonios?.arquivo === '/biblioteca/capas/povos-mesopotamia.jpg' &&
+      arteBabilonios.tituloObra.includes('Ishtar'),
+    'Babilônios mantêm a Porta de Ishtar',
+  );
+  afirmar(
+    chaveArtePovo('persas', 'mesopotamia_iran') ===
+      'povos:mesopotamia_iran',
+    'Persas sem mudança nesta etapa (repetição registrada)',
+  );
+}
 
 // Rodapé de capa sem licença duplicada: o crédito exibido traz a
 // licença uma vez só, em todas as artes do acervo, e nenhuma tela
