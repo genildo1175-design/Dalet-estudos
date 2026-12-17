@@ -29,6 +29,7 @@ import {
   MIN_FONT_SIZE,
   interlinearShowFromPrefs,
   makeVerseKey,
+  proximaSelecaoBarrinha,
   type ReaderStudyToolRequest,
 } from '../components/reader/readerShared';
 import { recursosLeitorDoModo, useModoApp } from '../core/modoApp';
@@ -1584,18 +1585,21 @@ export default function LeituraBiblicaModule({
    * compartilhar, copiar, favoritar, anotar e o ícone de estudo).
    * NÃO abre aba/cartão subindo de baixo para cima — a tela de estudo
    * só abre quando a pessoa toca no ícone de estudo da barrinha.
-   * Sempre seleciona — não alterna como o toque no texto, para o
-   * número nunca "desselecionar" e parecer morto.
+   * Tocar de novo no mesmo versículo (número ou texto) fecha a
+   * barrinha; tocar em outro troca a seleção para ele (correção
+   * de 17 dez 2026 — antes o número nunca fechava).
    */
   const handleVerseNumberClick = (verseNumber: number) => {
-    setSelectedVerseNumber(verseNumber);
-    setFocusedVerseNumber(verseNumber);
+    const nextSelected = proximaSelecaoBarrinha(
+      selectedVerseNumber, verseNumber);
+    setSelectedVerseNumber(nextSelected);
+    setFocusedVerseNumber(nextSelected);
     setSelectedTerm('');
     const posRes = persistReaderPosition({
       bookId: currentBook.id,
       chapter: currentChapter,
       translationId: selectedEditionId,
-      selectedVerseNumber: verseNumber,
+      selectedVerseNumber: nextSelected,
       fontSizePx,
     });
     reportWriteResult(posRes.result);
@@ -1673,9 +1677,7 @@ export default function LeituraBiblicaModule({
     const hasTextSelection = capturedTerm.length > 0;
     const nextSelected = hasTextSelection
       ? selectedVerseNumber
-      : selectedVerseNumber === verseNumber
-        ? null
-        : verseNumber;
+      : proximaSelecaoBarrinha(selectedVerseNumber, verseNumber);
 
     setSelectedVerseNumber(nextSelected);
     setFocusedVerseNumber(nextSelected);
@@ -1745,6 +1747,75 @@ export default function LeituraBiblicaModule({
       reportWriteResult(histRes.result);
     }
   };
+
+  /*
+   * Fechar a barrinha do versículo (correção de 17 dez 2026):
+   * Escape fecha e tocar fora fecha, sem perder a troca para outro
+   * versículo — toque em qualquer versículo ou na própria barrinha
+   * não é "fora" (quem decide é o toque no versículo: mesmo fecha,
+   * outro troca). Com folha/editor/popover aberto, Escape e toque
+   * são daquela camada, não da barrinha atrás.
+   */
+  const barrinhaAberta = selectedVerseNumber !== null && !annotationMode;
+  const camadaAcimaAberta =
+    cadernoVersiculoAlvo !== null || typographyOpen || settingsOpen ||
+    wordStudy !== null || significadoSimples !== null ||
+    bookSelectorOpen || toolsMenuOpen || verseScopeOpen ||
+    buscaUniversalOpen || studyPanelOpen || palavra.open;
+  useEffect(() => {
+    if (!barrinhaAberta || camadaAcimaAberta) return;
+    const fecharBarrinha = () => {
+      setSelectedVerseNumber(null);
+      setFocusedVerseNumber(null);
+      setSelectedTerm('');
+      const posRes = persistReaderPosition({
+        bookId: currentBook.id,
+        chapter: currentChapter,
+        translationId: selectedEditionId,
+        selectedVerseNumber: null,
+        fontSizePx,
+      });
+      reportWriteResult(posRes.result);
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || event.defaultPrevented ||
+          event.isComposing) {
+        return;
+      }
+      const target = event.target as HTMLElement | null;
+      if (target?.closest(
+        '[data-dalet-bottom-sheet], input, textarea, select, [contenteditable="true"]',
+      )) {
+        return;
+      }
+      fecharBarrinha();
+    };
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (!target || target === document.documentElement) return;
+      // Versículo (número, texto, palavra) e a própria barrinha
+      // decidem sozinhos: mesmo versículo fecha, outro troca,
+      // destaque/favorito/anotar/Estudo & Exegese seguem funcionando.
+      if (target.closest(
+        '[data-dalet-verse-bar], [id^="dalet-verse-"], [data-dalet-bottom-sheet]',
+      )) {
+        return;
+      }
+      fecharBarrinha();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
+    };
+    // reportWriteResult/persistReaderPosition são estáveis na prática;
+    // o efeito religa quando a barrinha ou a camada acima muda.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    barrinhaAberta, camadaAcimaAberta, currentBook.id, currentChapter,
+    selectedEditionId, fontSizePx,
+  ]);
 
   const handleOpenStudyTool = (
     targetModuleId: DaletModuleId,
@@ -2420,7 +2491,6 @@ export default function LeituraBiblicaModule({
             bookId={currentBook.id}
             bookName={currentBook.name}
             chapter={currentChapter}
-            modoEstudo={!modoSimples}
             carregarLugares={carregarLugaresAtlas}
             onAbrirLugar={(id) =>
               onNavigateModule('atlas-biblico', abrirPorId('lugar', id))}
@@ -2488,7 +2558,6 @@ export default function LeituraBiblicaModule({
         <Suspense fallback={avisoCarregando('Carregando o Caderno…')}>
           <ReaderCadernoVersiculo
             alvo={cadernoVersiculoAlvo}
-            modoEstudo={!modoSimples}
             onFechar={() => setCadernoVersiculoAlvo(null)}
             onSalvarTexto={(texto, referencia) => {
               const alvo = cadernoVersiculoAlvo;
