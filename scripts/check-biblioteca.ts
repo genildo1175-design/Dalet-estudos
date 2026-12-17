@@ -158,10 +158,11 @@ afirmar(!usaCapitularLeitura('O livro de Gênesis'), 'sem capitular: O livro');
 afirmar(usaCapitularLeitura('Este capítulo apresenta'), 'com capitular: Este');
 afirmar(usaCapitularLeitura('“Depois destas coisas'), 'com capitular: “Depois');
 
-// Povos em texto completo (piloto Persas + lote 1, 17 dez 2026):
-// 15 povos, metadado de Persas, Cananeus, Filisteus e Amorreus,
-// cobertura calculada 4 de 15, textos montam com palavras
-// conferindo com o metadado e os outros 11 sem texto.
+// Povos em texto completo (piloto Persas + lotes 1 e 2,
+// 17 dez 2026): 15 povos, metadado de Persas, Cananeus,
+// Filisteus, Amorreus, Assírios e Babilônios, cobertura
+// calculada 6 de 15, textos montam com palavras conferindo
+// com o metadado e os outros 9 sem texto.
 const fontePovos = readFileSync(
   new URL('../src/dalet/civilizations/civilizationsData.ts', import.meta.url),
   'utf8',
@@ -172,18 +173,18 @@ const idsPovos = [...fontePovos.matchAll(/^ {4}id: '([a-z]+)',$/gm)].map(
 afirmar(idsPovos.length === 15, `15 povos no catálogo: ${idsPovos.length}`);
 afirmar(new Set(idsPovos).size === 15, '15 ids de povos únicos');
 afirmar(idsPovos.includes('persas'), 'persas está entre os 15');
-const COM_TEXTO = ['persas', 'cananeus', 'filisteus', 'amorreus'];
+const COM_TEXTO = ['persas', 'cananeus', 'filisteus', 'amorreus', 'assirios', 'babilonios'];
 afirmar(
-  POVOS_TEXTO_COMPLETO_METAS.length === 4 &&
+  POVOS_TEXTO_COMPLETO_METAS.length === 6 &&
     COM_TEXTO.every((id) =>
       POVOS_TEXTO_COMPLETO_METAS.some((meta) => meta.povoId === id),
     ),
-  'metadado de texto completo: persas + lote 1 (cananeus, filisteus, amorreus)',
+  'metadado de texto completo: persas + lote 1 + lote 2 (assirios, babilonios)',
 );
 const cobertura = coberturaTextoCompletoPovos(idsPovos.length);
 afirmar(
-  cobertura.comTexto === 4 && cobertura.total === 15,
-  `cobertura calculada 4 de 15: ${cobertura.comTexto} de ${cobertura.total}`,
+  cobertura.comTexto === 6 && cobertura.total === 15,
+  `cobertura calculada 6 de 15: ${cobertura.comTexto} de ${cobertura.total}`,
 );
 const metaPersas = metaTextoCompletoPovo('persas');
 afirmar(Boolean(metaPersas), 'metadado de persas existe');
@@ -239,8 +240,12 @@ afirmar(
     rotuloTemposPovo('amorreus', 1) ===
       'Resumo 1 min · Texto completo 9 min' &&
     rotuloTemposPovo('persas', 1) ===
+      'Resumo 1 min · Texto completo 11 min' &&
+    rotuloTemposPovo('assirios', 1) ===
+      'Resumo 1 min · Texto completo 29 min' &&
+    rotuloTemposPovo('babilonios', 1) ===
       'Resumo 1 min · Texto completo 11 min',
-  'cartões dos 4 povos com texto: 19/23/9/11 min ao lado do Resumo',
+  'cartões dos 6 povos com texto: 19/23/9/11/29/11 min ao lado do Resumo',
 );
 for (const id of idsPovos.filter((id) => !COM_TEXTO.includes(id))) {
   afirmar(
@@ -310,13 +315,17 @@ afirmar(
   palavrasPersas === metaPersas!.palavras,
   `palavras de persas conferem com o metadado: ${palavrasPersas}`,
 );
-// Lote 1 (17 dez 2026): Cananeus, Filisteus e Amorreus montam
-// com títulos/parágrafos do autor, palavras conferindo com o
-// metadado e tempo da aba completa das palavras reais.
+// Lotes 1 e 2 (17 dez 2026): Cananeus, Filisteus, Amorreus,
+// Assírios e Babilônios montam com títulos/parágrafos do
+// autor, palavras conferindo com o metadado e tempo da aba
+// completa das palavras reais. Babilônios não tem seção
+// LITERATURA no artigo: o último título é o da seção 13.
 const LOTE1 = [
-  { id: 'cananeus', partes: 17, paragrafos: 18, minutos: 19, autor: 'A. H. Sayce', paginas: '549–552' },
-  { id: 'filisteus', partes: 21, paragrafos: 19, minutos: 23, autor: 'C. R. Conder', paginas: '2376–2380' },
-  { id: 'amorreus', partes: 6, paragrafos: 10, minutos: 9, autor: 'A. H. Sayce', paginas: 'vol. I' },
+  { id: 'cananeus', partes: 17, paragrafos: 18, minutos: 19, autor: 'A. H. Sayce', paginas: '549–552', ultimo: 'LITERATURA.' },
+  { id: 'filisteus', partes: 21, paragrafos: 19, minutos: 23, autor: 'C. R. Conder', paginas: '2376–2380', ultimo: 'LITERATURA.' },
+  { id: 'amorreus', partes: 6, paragrafos: 10, minutos: 9, autor: 'A. H. Sayce', paginas: 'vol. I', ultimo: 'LITERATURA.' },
+  { id: 'assirios', partes: 19, paragrafos: 23, minutos: 29, autor: 'A. H. Sayce', paginas: '290–295', ultimo: 'LITERATURA.' },
+  { id: 'babilonios', partes: 15, paragrafos: 15, minutos: 11, autor: 'T. G. Pinches', paginas: '589–591', ultimo: '13. Os caldeus como homens eruditos:' },
 ];
 for (const esperado of LOTE1) {
   const meta = metaTextoCompletoPovo(esperado.id);
@@ -339,7 +348,7 @@ for (const esperado of LOTE1) {
   afirmar(
     texto!.partes.length === esperado.partes &&
       paragrafos.length === esperado.paragrafos &&
-      texto!.partes[texto!.partes.length - 1].titulo === 'LITERATURA.' &&
+      texto!.partes[texto!.partes.length - 1].titulo === esperado.ultimo &&
       texto!.conclusao === esperado.autor,
     `${esperado.id}: ${esperado.partes} títulos, ${esperado.paragrafos} parágrafos, assinatura`,
   );
