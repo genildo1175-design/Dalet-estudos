@@ -2751,3 +2751,66 @@ manuscritas não mexidas.
   lugares, referência clicável abrindo no Leitor, voz na aba
   completa, cobertura 1 de 15 e "Ver ficha completa" caindo no
   povo exato.
+
+## Correção do tempo no cabeçalho dos Povos — publicação aprovada (17 dez 2026)
+
+Pedido de Genildo às 02:10 -03, a partir do defeito achado na
+verificação visual do piloto Persas em 886 × 1920: dentro da
+leitura, o cabeçalho continuava "1 min de leitura" com a aba
+Texto completo aberta; os 11 min só apareciam na ficha antes de
+abrir. Preparado localmente sobre o conteúdo publicado em
+`0f3567c` e publicação aprovada por Genildo às 02:13 -03, sem
+SQL. Os 4 SQL do lote
+0003 do Henry seguem não rastreados e intactos, fora desta etapa
+e separados dela; fontes manuscritas não mexidas.
+
+- **Causa:** o cabeçalho da leitura lia sempre `item.minutos`, o
+  tempo do Resumo, sem saber qual aba estava aberta; a capa do
+  cabeçalho idem. A ficha do módulo Povos e Civilizações nem
+  mostrava tempo.
+- **Correção na causa, fonte única:** `minutosAbaPovo(povoId,
+  aba, minutosResumo)` em `data/povosTextoCompleto.ts` — Resumo é
+  o tempo da ficha nossa; Texto completo é o das palavras reais
+  do metadado; povo ainda sem texto completo mantém o tempo do
+  Resumo, junto do estado honesto. Sem número fixo: lote novo
+  entra pelo metadado e o tempo acompanha sozinho.
+  `minutosResumoPovo(povo)` calcula o tempo do Resumo dos campos
+  da ficha e passou a ser a fonte única do catálogo da Biblioteca
+  e da ficha do módulo, para os dois lugares nunca divergirem.
+- **Dois lugares:** o componente `PovoLeituraAbas` recebe
+  `minutosResumo` e avisa o tempo da aba aberta
+  (`PovoTextoVisivel.minutos`). Na leitura da Biblioteca, linha
+  do cabeçalho e capa seguem esse tempo; antes do primeiro aviso
+  (abertura, troca de povo), o tempo deriva da aba salva na
+  chave única `dalet-povos-aba-v1`, para abrir já certo com a
+  aba lembrada, sem piscar o tempo do Resumo. Na ficha do módulo,
+  o cabeçalho ganhou a linha "Leitura: X min de leitura"
+  seguindo a mesma aba e a mesma derivação. Persas: Resumo
+  1 min, Texto completo 11 min, nos dois lugares.
+- **Outros lugares conferidos:** ficha do item na Biblioteca já
+  mostrava os dois tempos ("Resumo: 1 min · Texto completo:
+  11 min", ou "ainda não há") e ficou como estava; cartões de
+  entrada (prateleira, coleção, continuar lendo) mostram o tempo
+  do Resumo, que é a leitura de entrada, com a etiqueta "texto
+  completo" e os dois tempos na ficha seguinte — sem aba aberta
+  nesses lugares, não há tempo de aba para acompanhar.
+- **Fora do escopo, só registrados sem corrigir:** lombadas
+  cortadas à esquerda com letra do aplicativo em 115%, filtro
+  "Planalto da Transjordânia" cortado à direita na prateleira
+  Povos e mundos e tabela genealógica de Persas como linhas de
+  texto com "|", legível mas sem desenho de tabela.
+- **Arquivos:** `src/dalet/data/povosTextoCompleto.ts`,
+  `src/dalet/components/PovoLeituraAbas.tsx`,
+  `src/dalet/biblioteca/BibliotecaLeituraView.tsx`,
+  `src/dalet/biblioteca/BibliotecaCapa.tsx` (tempo exibido
+  opcional na capa), `src/dalet/biblioteca/bibliotecaCatalogo.ts`,
+  `src/dalet/civilizations/CivilizationDossierPanel.tsx`,
+  `scripts/check-biblioteca.ts` e esta seção.
+- **Provas:** `npm run check` inteiro verde; biblioteca com 324
+  verificações (23 novas: tempo por aba de Persas, os 14 povos
+  sem texto mantendo o tempo do Resumo nas duas abas, tempo do
+  Resumo dos campos e ligação do cabeçalho nos dois lugares).
+  Sem prova visual nem no celular: conferir depois de publicar
+  com aprovação dele, Persas nas duas abas nos dois lugares,
+  Egípcios no estado honesto com o tempo do Resumo e abertura
+  já na aba lembrada com o tempo certo.
