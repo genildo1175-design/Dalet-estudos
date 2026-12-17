@@ -1,5 +1,10 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { StrongEntryDetailView } from '../components/StrongEntryDetailView';
+import {
+  loadPersistedValue,
+  oneOf,
+  persistValue,
+} from '../core/usePersistedState';
 import { StudyContextBanner } from '../components/StudyContextBanner';
 import {
   GREEK_MAX_ID,
@@ -65,7 +70,15 @@ export default function DicionarioStrongModule({
       ? 'grego'
       : 'hebraico',
   );
-  const [searchMode, setSearchMode] = useState<StrongSearchMode>('all');
+  // Modo de busca lembrado; destino da busca universal volta a
+  // "todos os campos" na hora sem apagar a escolha salva.
+  const [searchMode, setSearchMode] = useState<StrongSearchMode>(() =>
+    loadPersistedValue(
+      'dalet-strong-modo-busca-v1',
+      'all',
+      oneOf(SEARCH_MODES.map((item) => item.id)),
+    ),
+  );
   const [searchQuery, setSearchQuery] = useState(
     () => directSelectedCode ?? incomingContext?.selectedTerm ?? '',
   );
@@ -401,7 +414,10 @@ export default function DicionarioStrongModule({
                 <button
                   key={mode.id}
                   type="button"
-                  onClick={() => setSearchMode(mode.id)}
+                  onClick={() => {
+                    setSearchMode(mode.id);
+                    persistValue('dalet-strong-modo-busca-v1', mode.id);
+                  }}
                   aria-pressed={active}
                   className={`px-3 py-1.5 rounded-md border text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                     active

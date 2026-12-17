@@ -24,6 +24,12 @@ import {
   type ReactNode,
 } from 'react';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
+import {
+  booleanValue,
+  loadPersistedValue,
+  oneOf,
+  persistValue,
+} from '../core/usePersistedState';
 import { DaletButton, DaletIcon, DaletSearchInput } from '../ui';
 import type { BiblicalBook, ReaderVerse } from '../data/biblicalBooks';
 import type { DiscoverWord } from '../services/discoverService';
@@ -129,10 +135,18 @@ export function PalavraNaBibliaSheet({
 }: PalavraNaBibliaSheetProps) {
   const [aba, setAba] = useState<Aba>('toda');
   const [consulta, setConsulta] = useState(abertura.consulta ?? '');
-  const [traducao, setTraducao] = useState<TraducaoConcordancia>(
-    abertura.traducao ?? 'ARC',
+  // Tradução e variações lembradas: abertura nova não reseta a
+  // escolha; sem escolha salva, vale a tradução da leitura.
+  const [traducao, setTraducao] = useState<TraducaoConcordancia>(() =>
+    loadPersistedValue(
+      'dalet-palavra-traducao-v1',
+      abertura.traducao ?? 'ARC',
+      oneOf(['ARC', 'CVC']),
+    ),
   );
-  const [incluirVariacoes, setIncluirVariacoes] = useState(false);
+  const [incluirVariacoes, setIncluirVariacoes] = useState<boolean>(() =>
+    loadPersistedValue('dalet-palavra-variacoes-v1', false, booleanValue),
+  );
   const [strongSelecionado, setStrongSelecionado] = useState<string | null>(null);
   const [pagina, setPagina] = useState<PaginaConcordancia | null>(null);
   const [itens, setItens] = useState<OcorrenciaPalavra[]>([]);
@@ -151,17 +165,16 @@ export function PalavraNaBibliaSheet({
   const strongAtivo = strongSelecionado ?? codigoDigitado;
   const podeBuscar = codigoDigitado !== null || consultaLimpa.length >= 2;
 
-  // Abertura nova: consulta e tradução da leitura, aba "Toda a
-  // Bíblia", lista do começo. Reabrir guardada não mexe em nada.
+  // Abertura nova: consulta nova, aba "Toda a Bíblia", lista do
+  // começo. Tradução e variações são escolha lembrada e não
+  // resetam. Reabrir guardada não mexe em nada.
   useEffect(() => {
     if (aberturaTratadaRef.current === abertura.nonce) return;
     aberturaTratadaRef.current = abertura.nonce;
     if (abertura.consulta === null) return;
     setConsulta(abertura.consulta);
-    if (abertura.traducao) setTraducao(abertura.traducao);
     setAba('toda');
     setStrongSelecionado(null);
-    setIncluirVariacoes(false);
     rolagemGuardadaRef.current = 0;
   }, [abertura]);
 
@@ -413,7 +426,10 @@ export function PalavraNaBibliaSheet({
                       type="button"
                       aria-pressed={traducao === opcao && !strongAtivo}
                       disabled={Boolean(strongAtivo)}
-                      onClick={() => setTraducao(opcao)}
+                      onClick={() => {
+                        setTraducao(opcao);
+                        persistValue('dalet-palavra-traducao-v1', opcao);
+                      }}
                       className={`min-h-[44px] rounded-full px-4 text-sm font-bold transition-colors cursor-pointer touch-manipulation disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                         traducao === opcao && !strongAtivo
                           ? 'bg-[var(--dalet-gold-600)] text-white'
@@ -429,7 +445,13 @@ export function PalavraNaBibliaSheet({
                     type="checkbox"
                     checked={incluirVariacoes}
                     disabled={Boolean(strongAtivo) || traducao === 'CVC'}
-                    onChange={(event) => setIncluirVariacoes(event.target.checked)}
+                    onChange={(event) => {
+                      setIncluirVariacoes(event.target.checked);
+                      persistValue(
+                        'dalet-palavra-variacoes-v1',
+                        event.target.checked,
+                      );
+                    }}
                     className="h-5 w-5 accent-[var(--dalet-gold-600)]"
                   />
                   Incluir variações (plural e derivações)

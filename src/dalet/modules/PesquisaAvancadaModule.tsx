@@ -1,4 +1,9 @@
 import { abrirVersiculo } from '../core/destinos';
+import {
+  booleanValue,
+  loadPersistedValue,
+  persistValue,
+} from '../core/usePersistedState';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { AdvancedSearchResultsPreview } from '../components/AdvancedSearchResultsPreview';
 import { SearchHistoryPanel } from '../components/SearchHistoryPanel';
@@ -51,7 +56,22 @@ export default function PesquisaAvancadaModule({
 }: DaletModuleProps) {
   const [selectedToolId, setSelectedToolId] = useState<SearchToolId>('palavra');
   const [query, setQuery] = useState('');
-  const [filters, setFilters] = useState<AdvancedSearchFilters>(DEFAULT_SEARCH_FILTERS);
+  // Só os dois interruptores são lembrados; livro/testamento e os
+  // demais filtros continuam só da sessão. Destino da busca e
+  // histórico trocam os filtros na hora sem apagar a escolha.
+  const [filters, setFilters] = useState<AdvancedSearchFilters>(() => ({
+    ...DEFAULT_SEARCH_FILTERS,
+    exactMatch: loadPersistedValue(
+      'dalet-pesquisa-exata-v1',
+      DEFAULT_SEARCH_FILTERS.exactMatch,
+      booleanValue,
+    ),
+    includeRelated: loadPersistedValue(
+      'dalet-pesquisa-relacionadas-v1',
+      DEFAULT_SEARCH_FILTERS.includeRelated,
+      booleanValue,
+    ),
+  }));
   const [lastResponse, setLastResponse] = useState<AdvancedSearchResponse | null>(null);
   const [showLayoutSpecimen, setShowLayoutSpecimen] = useState<boolean>(true);
   const [specimenPage, setSpecimenPage] = useState<number>(1);
@@ -222,6 +242,11 @@ export default function PesquisaAvancadaModule({
 
   const handleResetFilters = () => {
     setFilters(DEFAULT_SEARCH_FILTERS);
+    persistValue('dalet-pesquisa-exata-v1', DEFAULT_SEARCH_FILTERS.exactMatch);
+    persistValue(
+      'dalet-pesquisa-relacionadas-v1',
+      DEFAULT_SEARCH_FILTERS.includeRelated,
+    );
   };
 
   return (
@@ -449,9 +474,13 @@ export default function PesquisaAvancadaModule({
                 <input
                   type="checkbox"
                   checked={filters.exactMatch}
-                  onChange={(e) =>
-                    setFilters((prev) => ({ ...prev, exactMatch: e.target.checked }))
-                  }
+                  onChange={(e) => {
+                    persistValue('dalet-pesquisa-exata-v1', e.target.checked);
+                    setFilters((prev) => ({
+                      ...prev,
+                      exactMatch: e.target.checked,
+                    }));
+                  }}
                   className="h-4 w-4 rounded border-[var(--dalet-border-strong)] accent-[var(--dalet-olive-900)]"
                 />
                 <span>Correspondência exata</span>
@@ -461,12 +490,16 @@ export default function PesquisaAvancadaModule({
                 <input
                   type="checkbox"
                   checked={filters.includeRelated}
-                  onChange={(e) =>
+                  onChange={(e) => {
+                    persistValue(
+                      'dalet-pesquisa-relacionadas-v1',
+                      e.target.checked,
+                    );
                     setFilters((prev) => ({
                       ...prev,
                       includeRelated: e.target.checked,
-                    }))
-                  }
+                    }));
+                  }}
                   className="h-4 w-4 rounded border-[var(--dalet-border-strong)] accent-[var(--dalet-olive-900)]"
                 />
                 <span>Ocorrências relacionadas</span>
