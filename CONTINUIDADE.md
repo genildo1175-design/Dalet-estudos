@@ -2665,3 +2665,89 @@ aguardando decisão dele.
   `ReaderReadingSettings.tsx`, `ReaderVerseList.tsx`,
   `LeituraBiblicaModule.tsx`, `scripts/check-leitura-aa.ts`
   e esta seção. Sem prova visual nem no celular.
+
+## Piloto Persas em abas — Povos com texto completo (publicação aprovada por Genildo em 17 dez 2026 à 01:55 -03)
+
+Escolhido por Genildo em 17 dez 2026 à 01:51 -03 e implementado
+localmente na mesma madrugada, sobre o conteúdo de `7537f3f`;
+publicação aprovada por ele em 17 dez 2026 à 01:55 -03 e enviada
+nesta etapa, com deploy de produção manual na Vercel. Nenhum SQL
+rodado. Os 4 SQL do lote 0003 do Henry seguem não
+rastreados e intactos, fora desta etapa e separados dela; fontes
+manuscritas não mexidas.
+
+- **Texto:** artigo "PERSIANS", de W. St. Clair Tisdall
+  (1859–1928), *The International Standard Bible Encyclopaedia*,
+  edição de 1915, vol. IV, pp. 2335–2337 — exemplar impresso de
+  1915 no Internet Archive colacionado com transcrições do mesmo
+  texto; não é a republicação de 1939. Original em domínio
+  público (1.828 palavras) × tradução nossa por IA, não revisada
+  (1.886 palavras; 52 blocos dos dois lados). Afirmações datadas
+  de 1915 mantidas sem suavizar, com aviso de fonte antiga no
+  crédito. No aplicativo são **1.932 palavras** (abertura com
+  verbete + sumário de 20 linhas + parágrafo de abertura, 23
+  títulos, 22 parágrafos nas partes + tabela genealógica como
+  parágrafo de linhas na seção da dinastia, assinatura como
+  conclusão e fontes com as 2 legendas de ilustração declaradas,
+  sem reproduzir imagem) = **11 min** de texto completo.
+- **Tela nos dois lugares, fonte única:** abas "Resumo" × "Texto
+  completo" pelo mesmo componente `PovoLeituraAbas` (core, em
+  `components/`, porque Biblioteca e Civilizações são features e
+  feature não importa feature; registro leve em
+  `data/povosTextoCompleto.ts`, texto em chunk próprio
+  `data/povos/persas.ts`, só baixando com a aba aberta e metadado
+  presente). Na ficha do módulo, o Resumo são as 4 abas atuais
+  intactas; na leitura da Biblioteca (só coleção povos), o Resumo
+  é o corpo atual intacto, com capa e abertura acima das abas.
+  Aba salva numa chave só (`dalet-povos-aba-v1`, padrão resumo,
+  inválido volta a resumo), valendo nos dois lugares. Selo
+  "Tradução por IA · não revisada" e crédito com obra/autor/ano
+  uma vez só, no topo da aba completa; referências clicáveis no
+  lugar, abrindo no Leitor pelos caminhos existentes. Os outros
+  14 povos: aba visível com frase curta honesta, sem selo, sem
+  crédito e sem promessa de data. Resultado amarrado ao povoId
+  (trocar de povo não vaza texto), estados carregando, erro com
+  "Tentar de novo" e sem texto; toque ≥44px, sem rolagem
+  horizontal no celular (por construção; sem prova visual).
+- **Catálogo e cobertura verdadeiros:** Persas com etiqueta
+  "texto completo", selo diferenciado e busca achando "texto
+  completo"; coleção Povos mostrando cobertura calculada
+  "15 leituras · texto completo: 1 de 15"; ficha com
+  "Resumo: 1 min · Texto completo: 11 min" (ou "ainda não há"
+  nos outros 14); cartão do módulo marcando Persas e cabeçalho
+  com cobertura calculada 1 de 15, sem número fixo. Botão "Ver
+  ficha completa" da leitura de povo corrigido: abre o povo
+  exato pelo destino existente `povo:<id>`.
+- **Voz/imprimir/progresso:** a voz da Biblioteca lê a aba aberta
+  (texto completo baixado, ou o estado honesto da tela; trocar de
+  aba para a voz antiga). Imprimir imprime a aba aberta, com capa
+  e abertura do Resumo acima. Progresso continua um só por item
+  (a altura muda ao trocar de aba e a porcentagem recalcula na
+  rolagem).
+- **Arquivos criados:** `src/dalet/data/povosTextoCompleto.ts`,
+  `src/dalet/data/povos/persas.ts`,
+  `src/dalet/components/PovoLeituraAbas.tsx`. **Alterados:**
+  `src/dalet/civilizations/CivilizationDossierPanel.tsx`,
+  `src/dalet/civilizations/CivilizationWorkspaceView.tsx`,
+  `src/dalet/biblioteca/BibliotecaLeituraView.tsx`,
+  `src/dalet/biblioteca/BibliotecaColecaoView.tsx`,
+  `src/dalet/biblioteca/bibliotecaCatalogo.ts`,
+  `src/dalet/biblioteca/bibliotecaTipos.ts`,
+  `src/dalet/modules/BibliotecaBiblicaModule.tsx`,
+  `scripts/check-biblioteca.ts`, `scripts/check-persistencia.ts`
+  e esta seção. Nenhuma exceção nova na baseline de fronteiras.
+- **Provas e chunks:** `npm run check` inteiro verde (inclui
+  fronteiras, biblioteca com 301 verificações e persistência com
+  20). Build local: pacote inicial `index-*.js` com 367.131 bytes
+  (gzip ≈111,7 kB), registro dos povos com 820 bytes e chunk de
+  Persas com 12.810 bytes (gzip 5.749), fora do pacote inicial —
+  o texto só aparece nesse chunk.
+- **Limites:** sem prova visual em navegador nem no celular de
+  Genildo; tradução por IA não revisada; fonte de 1915 com datas
+  e juízos da época. Conferir no piloto, depois de publicar com
+  aprovação dele: Persas nos dois lugares (Resumo intacto, Texto
+  completo com selo/crédito/tabela/legendas), um povo sem texto
+  (frase honesta), aba lembrada ao fechar e reabrir nos dois
+  lugares, referência clicável abrindo no Leitor, voz na aba
+  completa, cobertura 1 de 15 e "Ver ficha completa" caindo no
+  povo exato.
