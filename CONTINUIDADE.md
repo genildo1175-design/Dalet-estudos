@@ -3633,3 +3633,77 @@ mexidos.
   (Povos do mundo no seletor, ligado ao capítulo
   aberto, ficha nas duas abas dentro do painel estreito, sem
   rolagem horizontal, escolha mantida ao fechar e reabrir).
+
+## Correção da apresentação de Povos — índice organizado (17 dez 2026, publicação aprovada às 15:29 -03)
+
+Pedido de Genildo às 15:25 -03, a partir do print de Romanos na
+Biblioteca: sumário desarrumado, fontes desproporcionais,
+alinhamento deveria ser em forma de índice organizado; analisar
+todos os povos e corrigir. Preparado localmente e publicação
+aprovada por Genildo em 17 dez 2026 às 15:29 -03, só esta
+correção, sem SQL. Separado do lote 0003 do Henry (seção própria
+acima, LOCAL aguardando aprovação para rodar; os 4 SQL seguem
+não rastreados e intactos, conferidos por hash antes e depois).
+
+- **Causa:** o sumário do artigo vinha embutido na `abertura`
+  como linhas soltas de um parágrafo só, no tamanho do corpo do
+  texto (na Biblioteca, o tamanho do Aa), sem hierarquia nem
+  recuo. Pior: o detector de referências lia "…Governadores
+  Romanos\n2. Proselitismo Judaico" como a citação "Romanos 2",
+  soltando "Romanos" em vermelho no meio da lista e quebrando a
+  numeração ("2 . Proselitismo Judaico"). Todos os títulos de
+  parte/seção tinham o mesmo tamanho (1,2em), e as tabelas em
+  linhas com "|" iam como texto corrido.
+- **Análise dos 15:** 10 com sumário do autor na abertura
+  (Persas 20 itens, Cananeus 17, Filisteus 21, Amorreus 5,
+  Assírios 19, Babilônios 15, Egípcios 53, Hititas 34,
+  Fenícios 9, Romanos 20 — contando o verbete à parte);
+  5 sem sumário, só partes (Moabitas, Edomitas, Amonitas,
+  Gregos, Midianitas). Tabelas com "|": genealogia de Persas e
+  contemporâneos dos reis hititas. Midianitas tem uma parte
+  titulada só (a outra tem título vazio, que desenhava título
+  em branco). Ressalva da data de Allen repetida no crédito e
+  em Fontes (Romanos).
+- **Correção na fonte única** (`PovoLeituraAbas`, os três
+  lugares: Biblioteca, módulo Povos e painel do Workspace),
+  com a regra pura em `src/dalet/data/povoApresentacao.ts`
+  (novo): verbete separado; índice organizado no início da
+  leitura completa — itens do sumário do autor palavra por
+  palavra quando ele existe, senão os títulos das partes —
+  com hierarquia em três níveis, recuo por nível, numeração
+  alinhada em coluna própria, fonte menor que o corpo
+  (0,88em, mínimo 13px), toque de 44px e salto suave para a
+  parte na rolagem que já existe. Midianitas não ganha índice
+  (uma parte titulada só não é índice) e o título vazio não
+  desenha mais. Títulos no corpo em três tamanhos
+  proporcionais ao corpo (parte 1,28em, seção 1,1em, subseção
+  1em itálica), consistentes nos 15; "Fontes e ilustrações" no
+  tamanho de parte. Tabelas com "|" viram tabela de verdade,
+  células quebrando de linha, sem rolagem horizontal. Nenhuma
+  palavra do texto traduzido cortada ou alterada — a abertura
+  separada soma as mesmas palavras (provado no check), selo e
+  crédito uma vez só, tempos e cobertura intactos.
+- **Allen uma vez só:** a ressalva da data da morte saiu de
+  Fontes e fica só no crédito (topo da aba). Palavras de
+  Romanos recalculadas: 6.285 → 6.270; tempo segue 35 min.
+- **Arquivos:** `src/dalet/data/povoApresentacao.ts` (novo),
+  `src/dalet/components/PovoLeituraAbas.tsx`,
+  `src/dalet/data/povos/romanos.ts` (só a frase repetida em
+  Fontes e a nota de contagem do cabeçalho),
+  `src/dalet/data/povosTextoCompleto.ts` (só `palavras` de
+  Romanos), `scripts/check-biblioteca.ts` (provas novas) e esta
+  seção. Capas, selo TEXTO COMPLETO no Resumo, fontes
+  manuscritas e demais defeitos fora da apresentação de Povos
+  não foram mexidos. Lote 0003 do Henry intacto (hashes
+  conferidos antes e depois).
+- **Provas:** `npm run check` inteiro verde; biblioteca com
+  454 verificações (provas novas: abertura dos 15 separada sem
+  perder palavra, índice de cada povo com itens e salto
+  conferidos um a um, níveis de título, Romanos I–VI com
+  numeração íntegra, ressalva de Allen uma vez só, tabelas de
+  Persas e Hititas, componente pela regra única sem abertura
+  crua); fronteiras OK com as 102 arestas conhecidas. Sem
+  prova visual nem no celular de Genildo: conferir no aparelho
+  dele (Romanos na Biblioteca com índice alinhado e salto,
+  Egípcios com o índice longo, painel estreito do Workspace,
+  sem rolagem horizontal).
