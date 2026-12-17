@@ -90,6 +90,7 @@ export const WORKSPACE_CATALOG_MODULES: WorkspaceModuleEntry[] = [
   { id: 'catalogo:concordancia', label: 'Concordância Bíblica', category: 'Referências e concordância', role: 'secundario', kind: 'catalogo' },
   { id: 'catalogo:referencias-cruzadas', label: 'Referências Cruzadas', category: 'Referências e concordância', role: 'secundario', kind: 'catalogo' },
   { id: 'catalogo:povos-do-mundo', label: 'Povos do mundo', category: 'História e povos', role: 'secundario', kind: 'catalogo' },
+  { id: 'catalogo:caderno', label: 'Caderno de Anotações', category: 'Assistência ao estudo', role: 'secundario', kind: 'catalogo' },
   { id: 'catalogo:pesquisa-avancada', label: 'Pesquisa Avançada', category: 'Pesquisa bíblica', role: 'secundario', kind: 'catalogo' },
   { id: 'catalogo:laboratorio-exegese', label: 'Laboratório de Exegese', category: 'Exegese e hermenêutica', role: 'secundario', kind: 'catalogo' },
   { id: 'catalogo:assistente', label: 'Assistente de Estudo Bíblico', category: 'Assistência ao estudo', role: 'secundario', kind: 'catalogo' },

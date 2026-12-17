@@ -44,6 +44,7 @@ const CATALOG_PANELS: Record<
   ),
   'catalogo:assistente': lazy(() => import('./panels/AssistentePanel')),
   'catalogo:povos-do-mundo': lazy(() => import('./panels/PovosPanel')),
+  'catalogo:caderno': lazy(() => import('./panels/CadernoPanel')),
 };
 
 class CatalogPanelBoundary extends Component<
