@@ -430,7 +430,7 @@ export function DaletShell() {
                 // carrega: aviso discreto, sem borrão nem salto de layout.
                 <div
                   role="status"
-                  className="pointer-events-none fixed bottom-24 left-1/2 z-50 -translate-x-1/2 rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 py-2 text-sm text-[var(--dalet-ink-muted)] shadow-lg lg:bottom-8"
+                  className="pointer-events-none fixed bottom-24 left-1/2 z-50 max-w-[calc(100vw-16px)] -translate-x-1/2 rounded-full text-center border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 py-2 text-sm text-[var(--dalet-ink-muted)] shadow-lg lg:bottom-8"
                 >
                   Abrindo a passagem…
                 </div>
