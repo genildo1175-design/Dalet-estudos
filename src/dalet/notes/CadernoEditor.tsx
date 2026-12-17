@@ -10,11 +10,22 @@
 import { useRef, useState } from 'react';
 import { parseBibleReference } from '../core/bibleReference';
 import {
+  CADERNO_DESENHOS_MAX,
+  CADERNO_TABELAS_MAX,
   CADERNO_TIPO_LABELS,
+  desenhoCabe,
   entradaParaMarkdown,
+  novaTabela,
   novoId,
+  tabelaAdicionarColuna,
+  tabelaAdicionarLinha,
+  tabelaDefinirCelula,
+  tabelaRemoverColuna,
+  tabelaRemoverLinha,
   type CadernoEntrada,
+  type CadernoTabela,
 } from '../core/cadernoBase';
+import { exportarSlidesPptx } from '../core/cadernoSlides';
 import { DaletButton } from '../ui';
 
 const inputCls =
@@ -102,6 +113,11 @@ export function imprimirEntrada(e: CadernoEntrada) {
   if (!janela) return;
   const escapar = (s: string) =>
     s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const textoSemDesenhos = entradaParaMarkdown(e)
+    .replace(/!\[Desenho[^\]]*\]\(data:[^)]+\)/g, '');
+  const desenhosHtml = e.desenhos
+    .map((d, i) => `<p><img alt="Desenho ${i + 1}" src="${d.dados}" style="max-width:100%"></p>`)
+    .join('');
   janela.document.write(
     `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">` +
     `<title>${escapar(e.titulo)}</title><style>body{font-family:Georgia,serif;` +
@@ -110,7 +126,7 @@ export function imprimirEntrada(e: CadernoEntrada) {
     `font-family:Georgia,serif}</style></head><body>` +
     `<h1>${escapar(e.titulo)}</h1>` +
     (e.referencia ? `<p class="ref">${escapar(e.referencia)}</p>` : '') +
-    `<pre>${escapar(entradaParaMarkdown(e))}</pre>` +
+    `<pre>${escapar(textoSemDesenhos)}</pre>` + desenhosHtml +
     `<p>Dalet Estudos</p></body></html>`,
   );
   janela.document.close();
@@ -118,11 +134,185 @@ export function imprimirEntrada(e: CadernoEntrada) {
   janela.print();
 }
 
+/** Paleta do desenho: cores da cara do aplicativo. */
+const CORES_DESENHO = [
+  { nome: 'Verde oliva', valor: '#465A3B' },
+  { nome: 'Dourado', valor: '#A6843E' },
+  { nome: 'Tinta', valor: '#1C2119' },
+  { nome: 'Vinho', valor: '#7A2434' },
+  { nome: 'Azul petróleo', valor: '#2F5D62' },
+  { nome: 'Roxo', valor: '#6D3BB3' },
+];
+
+/**
+ * Desenho livre (Modo Estudo): dedo ou mouse sobre a tela de
+ * desenho, cores da paleta, borracha, desfazer e limpar. Guardar
+ * gera imagem leve (JPEG sobre o fundo marfim); o limite é do
+ * pai, que recusa avisando quando não cabe.
+ */
+function DesenhoLivre({ onGuardar }: {
+  onGuardar: (dados: string) => 'guardado' | 'grande' | 'recusado';
+}) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const desenhandoRef = useRef(false);
+  const ultimoRef = useRef<{ x: number; y: number } | null>(null);
+  const historicoRef = useRef<string[]>([]);
+  const [cor, setCor] = useState(CORES_DESENHO[0].valor);
+  const [borracha, setBorracha] = useState(false);
+  const [grossura, setGrossura] = useState(5);
+  const [avisoLocal, setAvisoLocal] = useState<string | null>(null);
+
+  function contexto() {
+    return canvasRef.current?.getContext('2d') ?? null;
+  }
+  function guardarSnapshot() {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    historicoRef.current = [...historicoRef.current.slice(-14), canvas.toDataURL('image/png')];
+  }
+  function ponto(ev: React.PointerEvent<HTMLCanvasElement>) {
+    const canvas = canvasRef.current!;
+    const caixa = canvas.getBoundingClientRect();
+    return {
+      x: ((ev.clientX - caixa.left) / caixa.width) * canvas.width,
+      y: ((ev.clientY - caixa.top) / caixa.height) * canvas.height,
+    };
+  }
+  function tracar(de: { x: number; y: number }, para: { x: number; y: number }) {
+    const ctx = contexto();
+    if (!ctx) return;
+    ctx.globalCompositeOperation = borracha ? 'destination-out' : 'source-over';
+    ctx.strokeStyle = cor;
+    ctx.lineWidth = borracha ? grossura * 4 : grossura;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(de.x, de.y);
+    ctx.lineTo(para.x, para.y);
+    ctx.stroke();
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  function desfazer() {
+    const anterior = historicoRef.current.pop();
+    const ctx = contexto();
+    const canvas = canvasRef.current;
+    if (!ctx || !canvas) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (!anterior) return;
+    const img = new Image();
+    img.onload = () => ctx.drawImage(img, 0, 0);
+    img.src = anterior;
+  }
+  function limpar() {
+    const ctx = contexto();
+    const canvas = canvasRef.current;
+    if (!ctx || !canvas) return;
+    guardarSnapshot();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  function guardar() {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    // Imagem leve: fundo marfim + JPEG; se ainda ficar grande,
+    // tenta menor antes de recusar.
+    for (const [largura, qualidade] of [[900, 0.85], [600, 0.8]] as const) {
+      const saida = document.createElement('canvas');
+      saida.width = largura;
+      saida.height = Math.round((largura * canvas.height) / canvas.width);
+      const ctx = saida.getContext('2d');
+      if (!ctx) break;
+      ctx.fillStyle = '#F5F5F0';
+      ctx.fillRect(0, 0, saida.width, saida.height);
+      ctx.drawImage(canvas, 0, 0, saida.width, saida.height);
+      const resultado = onGuardar(saida.toDataURL('image/jpeg', qualidade));
+      if (resultado === 'guardado') {
+        limpar();
+        historicoRef.current = [];
+        setAvisoLocal(null);
+        return;
+      }
+      if (resultado === 'recusado') {
+        // Recusa já avisada pelo pai; o traço fica na tela.
+        setAvisoLocal(null);
+        return;
+      }
+    }
+    setAvisoLocal(
+      'Este desenho ficou grande demais para guardar leve neste aparelho ' +
+      '(limite de cerca de 260 KB por desenho). Apague um desenho guardado ' +
+      'ou desenhe com menos traços e tente de novo. Nada foi gravado.',
+    );
+  }
+
+  return (
+    <div className="space-y-2">
+      <div className="flex flex-wrap items-center gap-2" aria-label="Cores do desenho">
+        {CORES_DESENHO.map((c) => (
+          <button key={c.valor} type="button" aria-label={`Cor ${c.nome}`}
+            aria-pressed={!borracha && cor === c.valor}
+            onClick={() => { setCor(c.valor); setBorracha(false); }}
+            className={`h-9 w-9 rounded-full border-2 cursor-pointer ${
+              !borracha && cor === c.valor
+                ? 'border-[var(--dalet-gold-600)]'
+                : 'border-[var(--dalet-border)]'
+            }`}
+            style={{ backgroundColor: c.valor }} />
+        ))}
+        <button type="button" aria-pressed={borracha}
+          onClick={() => setBorracha(!borracha)}
+          className={`rounded-full border px-3 py-1.5 text-sm cursor-pointer ${
+            borracha
+              ? 'border-[var(--dalet-gold-600)] bg-[var(--dalet-ivory)] font-semibold'
+              : 'border-[var(--dalet-border)]'
+          }`}>
+          Borracha
+        </button>
+        <label className="flex items-center gap-1.5 text-sm text-[var(--dalet-ink-muted)]">
+          Traço
+          <input type="range" min={2} max={14} value={grossura}
+            aria-label="Grossura do traço"
+            onChange={(e) => setGrossura(Number(e.target.value))} />
+        </label>
+      </div>
+      <canvas ref={canvasRef} width={900} height={540}
+        aria-label="Tela de desenho livre: desenhe com o dedo ou o mouse"
+        className="w-full max-w-full h-auto touch-none rounded-lg border border-[var(--dalet-border-strong)] bg-[#F5F5F0] cursor-crosshair"
+        onPointerDown={(ev) => {
+          ev.preventDefault();
+          canvasRef.current?.setPointerCapture(ev.pointerId);
+          guardarSnapshot();
+          desenhandoRef.current = true;
+          const p = ponto(ev);
+          ultimoRef.current = p;
+          tracar(p, p);
+        }}
+        onPointerMove={(ev) => {
+          if (!desenhandoRef.current || !ultimoRef.current) return;
+          const p = ponto(ev);
+          tracar(ultimoRef.current, p);
+          ultimoRef.current = p;
+        }}
+        onPointerUp={() => { desenhandoRef.current = false; ultimoRef.current = null; }}
+        onPointerCancel={() => { desenhandoRef.current = false; ultimoRef.current = null; }}
+      />
+      <div className="flex flex-wrap gap-2">
+        <DaletButton variant="subtle" size="sm" onClick={guardar}>
+          Guardar desenho na anotação
+        </DaletButton>
+        <DaletButton variant="ghost" size="sm" onClick={desfazer}>Desfazer</DaletButton>
+        <DaletButton variant="ghost" size="sm" onClick={limpar}>Limpar tela</DaletButton>
+      </div>
+      {avisoLocal && <p role="status" className="text-sm text-[var(--dalet-ink-muted)]">{avisoLocal}</p>}
+    </div>
+  );
+}
+
 interface Props {
   entrada: CadernoEntrada;
   projetos: CadernoEntrada[];
   outras: CadernoEntrada[];
   pastas: string[];
+  etiquetas: string[];
   modoEstudo: boolean;
   onSalvar: (e: CadernoEntrada) => void;
   onCancelar: () => void;
@@ -130,7 +320,8 @@ interface Props {
 }
 
 export default function CadernoEditor({
-  entrada, projetos, outras, pastas, modoEstudo, onSalvar, onCancelar, onAbrirEntrada,
+  entrada, projetos, outras, pastas, etiquetas, modoEstudo,
+  onSalvar, onCancelar, onAbrirEntrada,
 }: Props) {
   const [draft, setDraft] = useState<CadernoEntrada>(entrada);
   const [aviso, setAviso] = useState<string | null>(null);
@@ -139,6 +330,10 @@ export default function CadernoEditor({
   const [noPai, setNoPai] = useState<string>('');
   const [virado, setVirado] = useState(false);
   const arquivoRef = useRef<HTMLInputElement>(null);
+  const [sugestaoIa, setSugestaoIa] = useState<{
+    acao: string; texto: string; observacao: string; selo: string;
+  } | null>(null);
+  const [iaCarregando, setIaCarregando] = useState(false);
 
   const set = (mudancas: Partial<CadernoEntrada>) =>
     setDraft((d) => ({ ...d, ...mudancas }));
@@ -226,6 +421,66 @@ export default function CadernoEditor({
       setAviso('Anexo guardado junto da anotação, neste aparelho.');
     };
     leitor.readAsDataURL(arquivo);
+  }
+
+  async function pedirIa(acao: 'resumir' | 'organizar') {
+    if (!draft.corpo.trim()) {
+      setAviso('Escreva o texto da anotação primeiro; a IA resume ou organiza o que você escreveu.');
+      return;
+    }
+    setIaCarregando(true);
+    setSugestaoIa(null);
+    try {
+      const resposta = await fetch('/api/caderno/ia', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          acao,
+          titulo: draft.titulo,
+          referencia: draft.referencia,
+          texto: draft.corpo.slice(0, 8000),
+        }),
+      });
+      const dados = await resposta.json().catch(() => null) as
+        { sugestao?: string; observacao?: string; seal?: string; error?: string } | null;
+      if (!resposta.ok || !dados?.sugestao) {
+        setAviso(dados?.error ??
+          'A IA não respondeu agora. Seu texto continua intacto; tente de novo em instantes.');
+        return;
+      }
+      setSugestaoIa({
+        acao: acao === 'resumir' ? 'Resumo' : 'Texto organizado',
+        texto: dados.sugestao,
+        observacao: dados.observacao ?? '',
+        selo: dados.seal ?? 'Sugestão gerada por IA · não revisada — confira antes de usar',
+      });
+    } catch {
+      setAviso('Sem conexão com a IA agora. Seu texto continua intacto.');
+    } finally {
+      setIaCarregando(false);
+    }
+  }
+
+  function exportarSlides() {
+    const filhas = draft.tipo === 'projeto'
+      ? outras.filter((o) => o.projetoId === draft.id)
+      : [];
+    const bytes = exportarSlidesPptx(draft, filhas);
+    baixarArquivo(
+      `${draft.titulo || 'apresentacao'}.pptx`,
+      bytes as BlobPart,
+      'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+    );
+    setAviso(
+      'Slides baixados em .pptx (abre no PowerPoint, no Google Slides e no ' +
+      'LibreOffice Impress): capa, uma seção por bloco do texto, tabelas e ' +
+      'desenhos. Apresentação simples de texto, sem animação — enfeite no ' +
+      'programa de slides, se quiser.',
+    );
+  }
+
+  function mudarTabela(id: string, nova: CadernoTabela) {
+    set({ tabelas: draft.tabelas.map((t) => (t.id === id ? nova : t)) });
   }
 
   const retro = outras.filter((o) => o.ligacoes.includes(draft.id));
@@ -388,15 +643,205 @@ export default function CadernoEditor({
         </ul>
       )}
 
+      {modoEstudo && (
+        <div className="space-y-2 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-ivory)] p-4">
+          <p className={labelCls}>IA para resumir ou organizar</p>
+          <p className="text-xs leading-relaxed text-[var(--dalet-ink-subtle)]">
+            Só quando você toca, o texto desta anotação é enviado para a IA
+            do Dalet (a mesma do Assistente). Ela devolve uma sugestão para
+            você aceitar ou recusar — nunca muda seu texto sozinha.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <DaletButton variant="subtle" size="sm" disabled={iaCarregando}
+              onClick={() => void pedirIa('resumir')}>
+              {iaCarregando ? 'A IA está trabalhando…' : 'IA: resumir meu texto'}
+            </DaletButton>
+            <DaletButton variant="subtle" size="sm" disabled={iaCarregando}
+              onClick={() => void pedirIa('organizar')}>
+              IA: organizar em tópicos
+            </DaletButton>
+          </div>
+          {sugestaoIa && (
+            <div className="space-y-2 rounded-md border border-[var(--dalet-gold-600)] bg-[var(--dalet-surface)] p-3">
+              <p className="text-xs font-semibold text-[var(--dalet-gold-700)]">
+                {sugestaoIa.selo}
+              </p>
+              <p className="text-sm font-medium text-[var(--dalet-ink)]">{sugestaoIa.acao}</p>
+              <p className="whitespace-pre-wrap text-sm leading-relaxed text-[var(--dalet-ink)]">
+                {sugestaoIa.texto}
+              </p>
+              {sugestaoIa.observacao && (
+                <p className="text-xs text-[var(--dalet-ink-muted)]">{sugestaoIa.observacao}</p>
+              )}
+              <div className="flex flex-wrap gap-2">
+                <DaletButton variant="primary" size="sm" onClick={() => {
+                  set({ corpo: sugestaoIa.texto });
+                  setSugestaoIa(null);
+                  setAviso('Sugestão aceita no editor. Ao salvar, seu texto original fica no histórico de versões.');
+                }}>
+                  Aceitar e usar este texto
+                </DaletButton>
+                <DaletButton variant="ghost" size="sm" onClick={() => {
+                  setSugestaoIa(null);
+                  setAviso('Sugestão recusada. Seu texto continua como estava.');
+                }}>
+                  Recusar
+                </DaletButton>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {modoEstudo && (
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className={labelCls}>Tabelas dentro da anotação</p>
+            <DaletButton variant="subtle" size="sm"
+              disabled={draft.tabelas.length >= CADERNO_TABELAS_MAX}
+              onClick={() => set({ tabelas: [...draft.tabelas, novaTabela()] })}>
+              Inserir tabela
+            </DaletButton>
+          </div>
+          {draft.tabelas.length === 0 && (
+            <p className="text-sm text-[var(--dalet-ink-subtle)]">
+              Nenhuma tabela ainda. Insira uma para comparar textos, montar
+              quadros de estudo ou organizar referências.
+            </p>
+          )}
+          {draft.tabelas.map((tabela) => (
+            <div key={tabela.id} className="space-y-2 rounded-lg border border-[var(--dalet-border)] p-3">
+              <input className={inputCls} value={tabela.titulo}
+                placeholder="Título da tabela (opcional)"
+                aria-label="Título da tabela"
+                onChange={(e) => mudarTabela(tabela.id, { ...tabela, titulo: e.target.value })} />
+              <div className="max-w-full overflow-x-auto">
+                <table className="w-full table-fixed border-collapse text-sm">
+                  <tbody>
+                    {tabela.linhas.map((linha, i) => (
+                      <tr key={i}>
+                        {linha.map((celula, j) => (
+                          <td key={j} className="border border-[var(--dalet-border)] p-0">
+                            <input
+                              className={`w-full min-w-0 px-2 py-1.5 text-sm text-[var(--dalet-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                                i === 0
+                                  ? 'bg-[var(--dalet-ivory)] font-semibold'
+                                  : 'bg-[var(--dalet-surface)]'
+                              }`}
+                              value={celula}
+                              aria-label={`Tabela, linha ${i + 1}, coluna ${j + 1}`}
+                              onChange={(e) => mudarTabela(
+                                tabela.id,
+                                tabelaDefinirCelula(tabela, i, j, e.target.value),
+                              )} />
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <DaletButton variant="ghost" size="sm"
+                  onClick={() => mudarTabela(tabela.id, tabelaAdicionarLinha(tabela))}>
+                  + Linha
+                </DaletButton>
+                <DaletButton variant="ghost" size="sm"
+                  disabled={tabela.linhas.length <= 1}
+                  onClick={() => mudarTabela(
+                    tabela.id, tabelaRemoverLinha(tabela, tabela.linhas.length - 1))}>
+                  − Última linha
+                </DaletButton>
+                <DaletButton variant="ghost" size="sm"
+                  onClick={() => mudarTabela(tabela.id, tabelaAdicionarColuna(tabela))}>
+                  + Coluna
+                </DaletButton>
+                <DaletButton variant="ghost" size="sm"
+                  disabled={(tabela.linhas[0]?.length ?? 0) <= 1}
+                  onClick={() => mudarTabela(
+                    tabela.id,
+                    tabelaRemoverColuna(tabela, (tabela.linhas[0]?.length ?? 1) - 1))}>
+                  − Última coluna
+                </DaletButton>
+                <button type="button" className="text-xs text-red-800 cursor-pointer"
+                  onClick={() => set({
+                    tabelas: draft.tabelas.filter((t) => t.id !== tabela.id),
+                  })}>
+                  Remover tabela
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {modoEstudo && (
+        <div className="space-y-3">
+          <p className={labelCls}>Desenho livre</p>
+          <p className="text-xs leading-relaxed text-[var(--dalet-ink-subtle)]">
+            Desenhe com o dedo ou o mouse (mapa, esquema, marcação). Limite
+            declarado: até {CADERNO_DESENHOS_MAX} desenhos por anotação, cada
+            um até cerca de 260 KB guardado leve neste aparelho; acima disso
+            o desenho é recusado com aviso, sem gravar nada.
+          </p>
+          {draft.desenhos.length > 0 && (
+            <ul className="space-y-3">
+              {draft.desenhos.map((d, i) => (
+                <li key={d.id} className="space-y-1">
+                  <img src={d.dados} alt={`Desenho ${i + 1} da anotação`}
+                    className="w-full max-w-md rounded-lg border border-[var(--dalet-border)]" />
+                  <div className="flex flex-wrap gap-3 text-xs">
+                    <a href={d.dados} download={`desenho-${i + 1}.jpg`}
+                      className="underline text-[var(--dalet-ink)]">
+                      Baixar imagem do desenho {i + 1}
+                    </a>
+                    <button type="button" className="text-red-800 cursor-pointer"
+                      onClick={() => set({
+                        desenhos: draft.desenhos.filter((x) => x.id !== d.id),
+                      })}>
+                      Remover desenho {i + 1}
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+          <DesenhoLivre onGuardar={(dados) => {
+            if (!desenhoCabe(draft, dados)) {
+              if (draft.desenhos.length >= CADERNO_DESENHOS_MAX) {
+                setAviso(
+                  `Limite de ${CADERNO_DESENHOS_MAX} desenhos por anotação atingido. ` +
+                  'Remova um desenho guardado para guardar outro. Nada foi gravado; ' +
+                  'seu traço continua na tela de desenho.',
+                );
+                return 'recusado';
+              }
+              return 'grande';
+            }
+            set({
+              desenhos: [...draft.desenhos, {
+                id: novoId('desenho'), dados, criadoEm: new Date().toISOString(),
+              }],
+            });
+            setAviso('Desenho guardado na anotação. Salve o caderno para manter neste aparelho.');
+            return 'guardado';
+          }} />
+        </div>
+      )}
+
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-1.5">
           <label htmlFor="caderno-tags" className={labelCls}>
             Etiquetas (vírgula; árvore com barra: fé/promessas)
           </label>
           <input id="caderno-tags" className={inputCls} value={draft.tags.join(', ')}
+            list="caderno-etiquetas"
             onChange={(e) => set({
               tags: e.target.value.split(',').map((t) => t.trim()).filter(Boolean),
             })} />
+          <datalist id="caderno-etiquetas">
+            {etiquetas.map((t) => <option key={t} value={t} />)}
+          </datalist>
         </div>
         <div className="space-y-1.5">
           <label htmlFor="caderno-lembrete" className={labelCls}>Lembrete (opcional)</label>
@@ -578,10 +1023,15 @@ export default function CadernoEditor({
           <DaletButton variant="subtle" size="sm" onClick={() =>
             baixarArquivo(
               `${draft.titulo || 'caderno'}.doc`,
-              `<html xmlns:o="urn:schemas-microsoft-com:office:office"><head><meta charset="utf-8"></head><body><pre>${entradaParaMarkdown(draft).replace(/</g, '&lt;')}</pre></body></html>`,
+              `<html xmlns:o="urn:schemas-microsoft-com:office:office"><head><meta charset="utf-8"></head><body><pre>${entradaParaMarkdown(draft).replace(/!\[Desenho[^\]]*\]\(data:[^)]+\)/g, '').replace(/</g, '&lt;')}</pre>${draft.desenhos.map((d, i) => `<p><img alt="Desenho ${i + 1}" src="${d.dados}" style="max-width:100%"></p>`).join('')}</body></html>`,
               'application/msword',
             )}>
             Exportar Word
+          </DaletButton>
+        )}
+        {modoEstudo && (draft.tipo === 'projeto' || draft.tipo === 'modelo') && (
+          <DaletButton variant="subtle" size="sm" onClick={exportarSlides}>
+            Exportar slides (.pptx)
           </DaletButton>
         )}
       </div>

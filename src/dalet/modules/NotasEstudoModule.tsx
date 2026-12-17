@@ -66,6 +66,8 @@ export default function NotasEstudoModule({
   const [confirmarApagar, setConfirmarApagar] = useState<string | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
   const [novaColecao, setNovaColecao] = useState('');
+  const [novaPasta, setNovaPasta] = useState('');
+  const [novaEtiqueta, setNovaEtiqueta] = useState('');
   const importarRef = useRef<HTMLInputElement>(null);
 
   const tiposVisiveis = modoEstudo ? CADERNO_TIPOS : CADERNO_TIPOS_SIMPLES;
@@ -128,9 +130,42 @@ export default function NotasEstudoModule({
   const stats = useMemo(() => estatisticasCaderno(base), [base]);
   const projetos = base.entradas.filter((e) => e.tipo === 'projeto' && !e.excluidoEm);
   const etiquetas = useMemo(
-    () => [...new Set(base.entradas.flatMap((e) => e.tags))].sort(),
+    () => [...new Set([
+      ...base.etiquetas,
+      ...base.entradas.flatMap((e) => e.tags),
+    ])].sort((a, b) => a.localeCompare(b, 'pt-BR')),
     [base],
   );
+
+  function criarPasta() {
+    const nome = novaPasta.trim();
+    if (!nome) return;
+    if (base.pastas.includes(nome)) {
+      setPastaFiltro(nome);
+      setNovaPasta('');
+      return;
+    }
+    if (gravar({ ...base, pastas: [...base.pastas, nome] },
+      `Pasta "${nome}" criada. Ela fica guardada neste aparelho, mesmo vazia.`)) {
+      setPastaFiltro(nome);
+      setNovaPasta('');
+    }
+  }
+
+  function criarEtiqueta() {
+    const nome = novaEtiqueta.trim().replace(/^#/, '');
+    if (!nome) return;
+    if (etiquetas.includes(nome)) {
+      setEtiquetaFiltro(nome);
+      setNovaEtiqueta('');
+      return;
+    }
+    if (gravar({ ...base, etiquetas: [...base.etiquetas, nome] },
+      `Etiqueta #${nome} criada. Use-a nas anotações para agrupar.`)) {
+      setEtiquetaFiltro(nome);
+      setNovaEtiqueta('');
+    }
+  }
 
   function novaEntrada(tipo: CadernoTipo) {
     const modelo =
@@ -165,7 +200,11 @@ export default function NotasEstudoModule({
     const pastas = final.pasta && !base.pastas.includes(final.pasta)
       ? [...base.pastas, final.pasta]
       : base.pastas;
-    if (gravar({ ...base, entradas, pastas }, 'Guardado no caderno, neste aparelho.')) {
+    const etiquetasBase = [...new Set([...base.etiquetas, ...final.tags])];
+    if (gravar(
+      { ...base, entradas, pastas, etiquetas: etiquetasBase },
+      'Guardado no caderno, neste aparelho.',
+    )) {
       setEditando(null);
     }
   }
@@ -254,6 +293,7 @@ export default function NotasEstudoModule({
           projetos={projetos}
           outras={base.entradas.filter((e) => !e.excluidoEm && e.id !== editando.id)}
           pastas={base.pastas}
+          etiquetas={etiquetas}
           modoEstudo={modoEstudo}
           onSalvar={salvarEntrada}
           onCancelar={() => setEditando(null)}
@@ -317,21 +357,92 @@ export default function NotasEstudoModule({
               className="rounded-full border border-[var(--dalet-border)] px-3 py-1 cursor-pointer">
               Lixeira ({stats.lixeira})
             </button>
-            {base.pastas.map((p) => (
-              <button key={p} type="button" aria-pressed={pastaFiltro === p}
-                onClick={() => setPastaFiltro(pastaFiltro === p ? '' : p)}
-                className="rounded-full border border-[var(--dalet-border)] px-3 py-1 cursor-pointer">
-                Pasta: {p}
-              </button>
-            ))}
-            {etiquetas.slice(0, 20).map((t) => (
-              <button key={t} type="button" aria-pressed={etiquetaFiltro === t}
-                onClick={() => setEtiquetaFiltro(etiquetaFiltro === t ? '' : t)}
-                className="rounded-full border border-[var(--dalet-border)] px-3 py-1 cursor-pointer">
-                #{t}
-              </button>
-            ))}
           </div>
+
+          <section aria-label="Pastas e etiquetas"
+            className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 space-y-3">
+            <h3 className="font-dalet-display text-lg font-semibold text-[var(--dalet-olive-950)]">
+              Pastas e etiquetas
+            </h3>
+            <p className="text-sm text-[var(--dalet-ink-muted)]">
+              Organize suas anotações em pastas (ex.: Cultos) e etiquetas
+              (ex.: #fé/promessas). Toque numa pasta ou etiqueta para ver só
+              o que está nela; toque de novo para mostrar tudo.
+            </p>
+            <div className="space-y-2">
+              <p className="text-xs font-medium text-[var(--dalet-ink-muted)]">Pastas</p>
+              {base.pastas.length === 0 ? (
+                <p className="text-sm text-[var(--dalet-ink-subtle)]">
+                  Nenhuma pasta ainda. Crie a primeira abaixo — ela fica
+                  guardada mesmo vazia.
+                </p>
+              ) : (
+                <div className="flex flex-wrap gap-2">
+                  {base.pastas.map((p) => (
+                    <button key={p} type="button" aria-pressed={pastaFiltro === p}
+                      onClick={() => setPastaFiltro(pastaFiltro === p ? '' : p)}
+                      className={`rounded-full border px-3 py-1 text-sm cursor-pointer ${
+                        pastaFiltro === p
+                          ? 'border-[var(--dalet-gold-600)] bg-[var(--dalet-ivory)] font-semibold'
+                          : 'border-[var(--dalet-border)]'
+                      }`}>
+                      Pasta: {p}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <div className="flex flex-wrap gap-2">
+                <input value={novaPasta} onChange={(e) => setNovaPasta(e.target.value)}
+                  placeholder="Nome da nova pasta" aria-label="Nome da nova pasta"
+                  className="flex-1 min-w-[180px] rounded-md border border-[var(--dalet-border-strong)] bg-[var(--dalet-ivory)] px-3 py-2 text-sm" />
+                <DaletButton variant="subtle" size="sm" onClick={criarPasta}>
+                  Criar pasta
+                </DaletButton>
+              </div>
+            </div>
+            <div className="space-y-2">
+              <p className="text-xs font-medium text-[var(--dalet-ink-muted)]">Etiquetas</p>
+              {etiquetas.length === 0 ? (
+                <p className="text-sm text-[var(--dalet-ink-subtle)]">
+                  Nenhuma etiqueta ainda. Crie a primeira abaixo — ela fica
+                  guardada mesmo sem anotação.
+                </p>
+              ) : (
+                <div className="flex flex-wrap gap-2">
+                  {etiquetas.slice(0, 30).map((t) => (
+                    <button key={t} type="button" aria-pressed={etiquetaFiltro === t}
+                      onClick={() => setEtiquetaFiltro(etiquetaFiltro === t ? '' : t)}
+                      className={`rounded-full border px-3 py-1 text-sm cursor-pointer ${
+                        etiquetaFiltro === t
+                          ? 'border-[var(--dalet-gold-600)] bg-[var(--dalet-ivory)] font-semibold'
+                          : 'border-[var(--dalet-border)]'
+                      }`}>
+                      #{t}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <div className="flex flex-wrap gap-2">
+                <input value={novaEtiqueta} onChange={(e) => setNovaEtiqueta(e.target.value)}
+                  placeholder="Nova etiqueta (ex.: fé/promessas)" aria-label="Nova etiqueta"
+                  className="flex-1 min-w-[180px] rounded-md border border-[var(--dalet-border-strong)] bg-[var(--dalet-ivory)] px-3 py-2 text-sm" />
+                <DaletButton variant="subtle" size="sm" onClick={criarEtiqueta}>
+                  Criar etiqueta
+                </DaletButton>
+              </div>
+            </div>
+            {(pastaFiltro || etiquetaFiltro) && (
+              <p className="text-sm text-[var(--dalet-ink-muted)]">
+                Mostrando só {pastaFiltro ? `a pasta "${pastaFiltro}"` : ''}
+                {pastaFiltro && etiquetaFiltro ? ' e ' : ''}
+                {etiquetaFiltro ? `a etiqueta #${etiquetaFiltro}` : ''}.{' '}
+                <button type="button" className="underline cursor-pointer"
+                  onClick={() => { setPastaFiltro(''); setEtiquetaFiltro(''); }}>
+                  Mostrar tudo
+                </button>
+              </p>
+            )}
+          </section>
 
           {modoEstudo && (
             <div className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 space-y-3">
@@ -433,6 +544,15 @@ export default function NotasEstudoModule({
                       ) : null}
                     </div>
                   </div>
+                  {(e.tabelas.length > 0 || e.desenhos.length > 0) && (
+                    <p className="text-xs text-[var(--dalet-ink-subtle)]">
+                      {e.tabelas.length > 0
+                        ? `${e.tabelas.length} tabela(s)` : ''}
+                      {e.tabelas.length > 0 && e.desenhos.length > 0 ? ' · ' : ''}
+                      {e.desenhos.length > 0
+                        ? `${e.desenhos.length} desenho(s)` : ''}
+                    </p>
+                  )}
                   {(e.corpo || e.extra.frente) && (
                     <p className="text-sm leading-relaxed text-[var(--dalet-ink)]">
                       {excerpt(e.tipo === 'memorizacao'
