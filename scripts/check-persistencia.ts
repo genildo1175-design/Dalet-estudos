@@ -186,4 +186,42 @@ check(
     settings.includes('headingFontFamily: next'),
 );
 
+/* Aba dos Povos (piloto Persas): chave única, inválido volta a resumo. */
+const povosRegistro = await import('../src/dalet/data/povosTextoCompleto');
+check(
+  'aba dos povos sem escolha salva entra em resumo',
+  persisted.loadPersistedValue(
+    povosRegistro.CHAVE_ABA_POVOS,
+    'resumo',
+    persisted.oneOf(['resumo', 'completo'] as const),
+  ) === 'resumo',
+);
+persisted.persistValue(povosRegistro.CHAVE_ABA_POVOS, 'completo');
+check(
+  'aba Texto completo dos povos relida igual ao reiniciar',
+  persisted.loadPersistedValue(
+    povosRegistro.CHAVE_ABA_POVOS,
+    'resumo',
+    persisted.oneOf(['resumo', 'completo'] as const),
+  ) === 'completo',
+);
+store.set(povosRegistro.CHAVE_ABA_POVOS, JSON.stringify('voando'));
+check(
+  'aba dos povos inválida volta a resumo',
+  persisted.loadPersistedValue(
+    povosRegistro.CHAVE_ABA_POVOS,
+    'resumo',
+    persisted.oneOf(['resumo', 'completo'] as const),
+  ) === 'resumo',
+);
+const abasPovos = readFileSync(
+  'src/dalet/components/PovoLeituraAbas.tsx',
+  'utf8',
+);
+check(
+  'componente das abas dos povos usa a chave única salva',
+  abasPovos.includes('CHAVE_ABA_POVOS') &&
+    povosRegistro.CHAVE_ABA_POVOS === 'dalet-povos-aba-v1',
+);
+
 console.log(`\n${passed} verificações de persistência passaram.`);
