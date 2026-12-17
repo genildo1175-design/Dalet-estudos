@@ -2814,3 +2814,65 @@ e separados dela; fontes manuscritas não mexidas.
   com aprovação dele, Persas nas duas abas nos dois lugares,
   Egípcios no estado honesto com o tempo do Resumo e abertura
   já na aba lembrada com o tempo certo.
+
+## Povos lote 1 — Cananeus, Filisteus e Amorreus em texto completo (17 dez 2026, publicação aprovada às 06:29 -03)
+
+Pedido de Genildo às 06:24 -03: lote 1 de Povos, vizinhos de
+Israel, no padrão do piloto Persas. Preparado localmente sobre o
+conteúdo publicado em `f2f8728`; publicação aprovada por Genildo
+às 06:29 -03, sem SQL. Os 4 SQL do lote 0003 do Henry seguem
+não rastreados e intactos, separados desta etapa; fontes
+manuscritas e defeitos registrados fora do escopo não mexidos.
+
+- **Cananeus:** "CANAAN, CANAANITES", A. H. Sayce (1845–1933),
+  ISBE edição de 1915, vol. I, pp. 549–552, conferido no
+  exemplar impresso de 1915 (Internet Archive) colacionado com
+  transcrições do mesmo texto. Original 3.560 palavras, tradução
+  integral nossa por IA 3.479, 40 blocos dos dois lados (1
+  verbete, sumário de 17 linhas, 17 títulos, 19 parágrafos, 0
+  tabelas, 1 legenda, 1 assinatura). Texto no app: 3.492
+  palavras, Texto completo 19 min. Legenda "Foundation Sacrifice
+  Found at Gezer", omitida nas transcrições, declarada em fontes
+  sem imagem. "Palestina" do impresso mantida onde uma
+  transcrição troca por "Israel".
+- **Filisteus:** "PHILISTINES", C. R. Conder (1848–1910), ISBE
+  1915, vol. IV, pp. 2376–2380, impresso colacionado com
+  transcrições. Original 4.245 palavras, tradução 4.194, 44
+  blocos (1 verbete, sumário de 21 linhas, 21 títulos, 19
+  parágrafos, 0 tabelas, 1 legenda, 1 assinatura). Texto no
+  app: 4.179 palavras, Texto completo 23 min. Tese datada do
+  autor (filisteus semitas já na Filistia no tempo de Abraão,
+  contra a teoria cretense) mantida sem suavizar e declarada no
+  crédito. Artigo sem parágrafo de abertura separado: abertura
+  é verbete + sumário, sem inverter a ordem do autor. Legenda
+  "Carros filisteus" declarada em fontes sem imagem.
+- **Amorreus:** "AMORITES", A. H. Sayce, ISBE 1915, vol. I.
+  Original 1.659 palavras, tradução 1.565, blocos iguais dos
+  dois lados (1 verbete, sumário de 5 linhas, 6 títulos, 11
+  parágrafos, 0 tabelas, 0 legendas nas transcrições, 1
+  assinatura). Texto no app: 1.641 palavras, Texto completo
+  9 min. Ressalva: páginas do impresso não confirmadas e
+  conferência contra o exemplar impresso não feita nesta etapa;
+  tradução colacionando três transcrições do texto de 1915, com
+  divergências registradas ("Palestina" × "Israel", gralhas).
+  Crédito sem páginas, por não confirmadas.
+- **Tela:** entram pela estrutura do piloto, um arquivo de texto,
+  metadado e carregador preguiçoso por povo; abas Resumo × Texto
+  completo nos dois lugares, tempo do cabeçalho seguindo a aba,
+  cobertura calculada 4 de 15, outros 11 em estado honesto.
+  Selo "Tradução por IA · não revisada", crédito com obra, autor
+  e ano e aviso de fonte antiga, uma vez só por leitura.
+- **Arquivos:** `src/dalet/data/povos/cananeus.ts`,
+  `src/dalet/data/povos/filisteus.ts`,
+  `src/dalet/data/povos/amorreus.ts` (novos),
+  `src/dalet/data/povosTextoCompleto.ts` (metadados e
+  carregadores), `src/dalet/components/PovoLeituraAbas.tsx`
+  (comentário de cobertura), `scripts/check-biblioteca.ts` e
+  esta seção. Traduções legíveis fora do repositório em
+  `~/workspace/povos-piloto/` para conferência de Genildo.
+- **Provas:** `npm run check` inteiro verde; biblioteca com 330
+  verificações (cobertura 4 de 15, palavras e tempos por aba dos
+  três novos, 11 sem texto em estado honesto). Chunks próprios
+  fora do pacote inicial (367.131 bytes, igual ao piloto):
+  cananeus 22.793, filisteus 27.040 e amorreus 10.690 bytes.
+  Sem prova visual nem no celular.
