@@ -68,10 +68,12 @@ export const PANEL_COLORS: PanelColor[] = [
  *
  * Texto bíblico, subtítulo e palavra ligada NÃO moram aqui: eles
  * dependem também da cor escolhida no Aa, então quem resolve é o
- * CSS pelo atributo data-dalet-panel-modo (dalet-theme.css) —
- * estilo inline aqui por cima apagaria a escolha do Aa e foi a
- * falta dessa resolução dentro do painel que deixou o versículo
- * preto sobre fundo escuro (17 dez 2026).
+ * CSS pelo atributo data-dalet-panel-modo (dalet-theme.css), com
+ * tom explícito por modo — estilo inline aqui por cima apagaria
+ * a escolha do Aa e foi a falta dessa resolução dentro do painel
+ * que deixou o versículo preto sobre fundo escuro e, no inverso
+ * (tema escuro × painel claro no Workspace), quase branco sobre
+ * o creme (17 dez 2026).
  */
 const TOKENS_CLARO: Record<string, string> = {
   '--dalet-olive-950': '#1F2A1A',

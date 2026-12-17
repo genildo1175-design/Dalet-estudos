@@ -394,19 +394,38 @@ html[data-dalet-theme='black'][data-dalet-reader-heading-color='marrom'] { --dal
  * Correção na fonte única: quem aplica a cor do painel marca o
  * contêiner com data-dalet-panel-modo (claro|escuro) e estas
  * regras resolvem texto, subtítulo e palavra ligada DENTRO do
- * painel, pela tinta/vinho que o painel já troca. A cor
- * escolhida no Aa continua valendo — mesma cor, no tom do modo
- * do painel (tom fundo em painel claro, tom claro em painel
- * escuro, os mesmos tons conferidos do Aa): é o único ajuste, e
- * só quando o tom do tema não teria contraste no painel.
- * Contrastes das 15 cores provados em check-cores-painel.ts.
+ * painel, pelo modo da cor. A cor escolhida no Aa continua
+ * valendo — mesma cor, no tom do modo do painel (tom fundo em
+ * painel claro, tom claro em painel escuro, os mesmos tons
+ * conferidos do Aa): é o único ajuste, e só quando o tom do
+ * tema não teria contraste no painel. Contrastes das 15 cores
+ * provados em check-cores-painel.ts.
+ *
+ * Print de Genildo em 17 dez 2026 às 16:12 (o inverso: tema
+ * escuro, Painel 1 Bíblia em fundo claro creme no Workspace,
+ * versículos quase brancos e subtítulo rosa claro, só as
+ * palavras ligadas em verde-petróleo legíveis e os botões
+ * legíveis): texto e subtítulo eram os únicos tokens do painel
+ * resolvidos por cadeia var(--dalet-ink)/var(--dalet-wine);
+ * palavra ligada (tom explícito por modo) e botões (tokens
+ * inline do painel) já liam. Texto e subtítulo passam a tom
+ * explícito por modo, igual à palavra ligada — os mesmos
+ * valores da tinta/vinho de cada modo (claro #1C2119/#7A2434,
+ * escuro #F0EDE4/#E8A3AD) — sem depender da cadeia de
+ * variáveis do tema. Vale para tema claro/escuro × painel
+ * claro/escuro/padrão (sem cor, o painel segue o tema e estas
+ * regras nem entram) × Modo Simples/Estudo.
  */
-[data-dalet-panel-modo] {
-  --dalet-reader-text: var(--dalet-ink);
-  --dalet-reader-heading: var(--dalet-wine);
+[data-dalet-panel-modo='claro'] {
+  --dalet-reader-text: #1C2119;
+  --dalet-reader-heading: #7A2434;
+  --dalet-linked-word: #1F5F5B;
 }
-[data-dalet-panel-modo='claro'] { --dalet-linked-word: #1F5F5B; }
-[data-dalet-panel-modo='escuro'] { --dalet-linked-word: #8FD0C2; }
+[data-dalet-panel-modo='escuro'] {
+  --dalet-reader-text: #F0EDE4;
+  --dalet-reader-heading: #E8A3AD;
+  --dalet-linked-word: #8FD0C2;
+}
 
 html[data-dalet-linked-color='petroleo'] [data-dalet-panel-modo='claro'] { --dalet-linked-word: #2F5D62; }
 html[data-dalet-linked-color='petroleo'] [data-dalet-panel-modo='escuro'] { --dalet-linked-word: #8FD0C2; }
