@@ -36,6 +36,7 @@ import {
   minutosAbaPovo,
   minutosResumoPovo,
   minutosTextoCompletoPovo,
+  rotuloTemposPovo,
   temTextoCompletoPovo,
 } from '../src/dalet/data/povosTextoCompleto.ts';
 
@@ -217,6 +218,35 @@ for (const id of idsPovos.filter((id) => !COM_TEXTO.includes(id))) {
     minutosAbaPovo(id, 'completo', 2) === 2 &&
       minutosAbaPovo(id, 'resumo', 2) === 2,
     `povo sem texto mantém o tempo do resumo nas duas abas: ${id}`,
+  );
+}
+// Tempo no cartão (correção de 17 dez 2026: o cartão da
+// prateleira mostrava só "1 min de leitura", o Resumo, mesmo nos
+// povos com texto completo). Fonte única rotuloTemposPovo: com
+// texto, os dois tempos; sem texto, só o Resumo nomeado.
+for (const id of COM_TEXTO) {
+  afirmar(
+    rotuloTemposPovo(id, 1) ===
+      `Resumo 1 min · Texto completo ${minutosTextoCompletoPovo(id)} min`,
+    `cartão de ${id} mostra Resumo e Texto completo`,
+  );
+}
+afirmar(
+  rotuloTemposPovo('cananeus', 1) ===
+    'Resumo 1 min · Texto completo 19 min' &&
+    rotuloTemposPovo('filisteus', 1) ===
+      'Resumo 1 min · Texto completo 23 min' &&
+    rotuloTemposPovo('amorreus', 1) ===
+      'Resumo 1 min · Texto completo 9 min' &&
+    rotuloTemposPovo('persas', 1) ===
+      'Resumo 1 min · Texto completo 11 min',
+  'cartões dos 4 povos com texto: 19/23/9/11 min ao lado do Resumo',
+);
+for (const id of idsPovos.filter((id) => !COM_TEXTO.includes(id))) {
+  afirmar(
+    rotuloTemposPovo(id, 1) === 'Resumo 1 min' &&
+      rotuloTemposPovo(id, 2) === 'Resumo 2 min',
+    `cartão de povo sem texto mantém só o tempo do resumo: ${id}`,
   );
 }
 // Tempo do Resumo calculado dos campos da ficha, na fonte única
@@ -428,6 +458,36 @@ afirmar(
     'minutos: minutosResumoPovo(povo)',
   ),
   'catálogo calcula o tempo do resumo na mesma fonte única do módulo',
+);
+
+// Cartões de entrada pelo rótulo de tempos, sem voltar ao tempo
+// único do Resumo: capa/prateleira, coleção, busca, continuar
+// lendo e cartão do módulo Povos leem da mesma fonte única.
+const capaBiblioteca = lerFonte('src/dalet/biblioteca/BibliotecaCapa.tsx');
+afirmar(
+  capaBiblioteca.includes('export function rotuloTemposItem') &&
+    capaBiblioteca.includes('rotuloTemposPovo(item.fonteId, item.minutos)') &&
+    capaBiblioteca.includes('rotuloTemposItem(item)') &&
+    !capaBiblioteca.includes('rotuloMinutos(minutos ?? item.minutos)'),
+  'capa e prateleira mostram os tempos do cartão pela fonte única',
+);
+afirmar(
+  lerFonte('src/dalet/biblioteca/BibliotecaColecaoView.tsx').includes(
+    'rotuloTemposItem(item)',
+  ) &&
+    lerFonte('src/dalet/biblioteca/BibliotecaLerView.tsx').includes(
+      'rotuloTemposItem(item)',
+    ) &&
+    lerFonte('src/dalet/modules/BibliotecaBiblicaModule.tsx').includes(
+      'rotuloTemposItem(item)',
+    ),
+  'coleção, busca e continuar lendo anunciam os tempos do cartão',
+);
+afirmar(
+  lerFonte('src/dalet/civilizations/CivilizationWorkspaceView.tsx').includes(
+    'rotuloTemposPovo(civ.id, minutosResumoPovo(civ))',
+  ),
+  'cartão do módulo Povos mostra os tempos pela mesma fonte única',
 );
 
 console.log(`check-biblioteca: ${verificacoes} verificações OK`);
