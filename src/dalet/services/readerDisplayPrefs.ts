@@ -11,7 +11,18 @@
  * tema global do app (homeTheme).
  */
 
-export type ReaderFontFamily = 'classica' | 'moderna' | 'confortavel';
+export type ReaderFontFamily =
+  | 'classica'
+  | 'moderna'
+  | 'confortavel'
+  | 'elegante'
+  | 'livro'
+  | 'jornal'
+  | 'humanista'
+  | 'redonda'
+  | 'sistema'
+  | 'monoespacada';
+/** Formato antigo salvo no aparelho; migrado para lineSpacingValue. */
 export type ReaderLineSpacing = 'normal' | 'amplo';
 export type ReaderLinkedColorId =
   | 'petroleo'
@@ -21,11 +32,16 @@ export type ReaderLinkedColorId =
   | 'vinho'
   | 'marrom';
 
+export type ReaderTextColorId = 'padrao' | ReaderLinkedColorId;
+
 export interface ReaderDisplayPrefs {
   /** Texto de uma cor só: desliga a pintura das palavras ligadas. */
   cleanReading: boolean;
   fontFamily: ReaderFontFamily;
-  lineSpacing: ReaderLineSpacing;
+  /** Altura da linha do texto bíblico (1,4 a 2,2, passo 0,1). */
+  lineSpacingValue: number;
+  /** Cor escolhida para a fonte do texto bíblico. */
+  textColor: ReaderTextColorId;
   linkedColor: ReaderLinkedColorId;
   /** Pontinho nos números dos versículos com conteúdo extra real. */
   verseMarkers: boolean;
@@ -59,7 +75,8 @@ export const READER_DISPLAY_PREFS_KEY = 'dalet_reader_display_prefs_v1';
 export const DEFAULT_READER_DISPLAY_PREFS: ReaderDisplayPrefs = {
   cleanReading: false,
   fontFamily: 'classica',
-  lineSpacing: 'normal',
+  lineSpacingValue: 1.8,
+  textColor: 'padrao',
   linkedColor: 'petroleo',
   verseMarkers: true,
   headerCollapsed: false,
@@ -73,11 +90,17 @@ export const DEFAULT_READER_DISPLAY_PREFS: ReaderDisplayPrefs = {
 };
 
 /**
- * Famílias reais do texto bíblico. Clássica é a serifada de livro que
- * o Leitor já usava; Moderna é a sem serifa da interface; Confortável
- * é a Lora (carregada no index.html) com respiro entre letras, pensada
- * para leitura longa e olhos cansados.
+ * Dez modelos reais do texto bíblico, sem baixar fonte nova: as três
+ * escolhas antigas continuam com os mesmos ids (Clássica, Moderna e
+ * Confortável), Elegante e Mono espaçada usam fontes já carregadas no
+ * index.html (Cormorant Garamond e JetBrains Mono) e as demais são
+ * pilhas do sistema do aparelho. Os fallbacks no fim de cada pilha
+ * mantêm hebraico/grego legíveis se algum termo original aparecer no
+ * texto; a faixa interlinear tem tipografia própria e não muda.
  */
+const ORIGINAL_FALLBACKS =
+  "'Noto Sans Hebrew', 'Noto Sans', 'Segoe UI Symbol', sans-serif";
+
 export const READER_FONT_FAMILIES: {
   id: ReaderFontFamily;
   label: string;
@@ -87,19 +110,56 @@ export const READER_FONT_FAMILIES: {
   {
     id: 'classica',
     label: 'Clássica',
-    fontFamily: "Georgia, 'Times New Roman', 'Nimbus Roman', serif",
+    fontFamily: `Georgia, 'Times New Roman', 'Nimbus Roman', ${ORIGINAL_FALLBACKS}, serif`,
   },
   {
     id: 'moderna',
     label: 'Moderna',
-    fontFamily:
-      "'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif",
+    fontFamily: `'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', ${ORIGINAL_FALLBACKS}, sans-serif`,
   },
   {
     id: 'confortavel',
     label: 'Confortável',
-    fontFamily: "'Lora', Georgia, 'Times New Roman', serif",
+    fontFamily: `'Lora', Georgia, 'Times New Roman', ${ORIGINAL_FALLBACKS}, serif`,
     letterSpacing: '0.012em',
+  },
+  {
+    id: 'elegante',
+    label: 'Elegante',
+    fontFamily: `'Cormorant Garamond', Garamond, Georgia, ${ORIGINAL_FALLBACKS}, serif`,
+    letterSpacing: '0.008em',
+  },
+  {
+    id: 'livro',
+    label: 'Livro',
+    fontFamily: `'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, ${ORIGINAL_FALLBACKS}, serif`,
+  },
+  {
+    id: 'jornal',
+    label: 'Jornal',
+    fontFamily: `'Times New Roman', Times, 'Nimbus Roman', ${ORIGINAL_FALLBACKS}, serif`,
+  },
+  {
+    id: 'humanista',
+    label: 'Humanista',
+    fontFamily: `Verdana, Geneva, Tahoma, ${ORIGINAL_FALLBACKS}, sans-serif`,
+    letterSpacing: '-0.01em',
+  },
+  {
+    id: 'redonda',
+    label: 'Redonda',
+    fontFamily: `'Trebuchet MS', 'Segoe UI', Candara, ${ORIGINAL_FALLBACKS}, sans-serif`,
+  },
+  {
+    id: 'sistema',
+    label: 'Do aparelho',
+    fontFamily: `system-ui, -apple-system, Roboto, Arial, ${ORIGINAL_FALLBACKS}, sans-serif`,
+  },
+  {
+    id: 'monoespacada',
+    label: 'Mono espaçada',
+    fontFamily: `'JetBrains Mono', ui-monospace, 'Courier New', ${ORIGINAL_FALLBACKS}, monospace`,
+    letterSpacing: '-0.025em',
   },
 ];
 
@@ -136,15 +196,66 @@ export const READER_LINKED_COLORS: {
   { id: 'marrom', label: 'Marrom', swatch: '#7A4A21', swatchDark: '#E0B07F' },
 ];
 
-function sanitizePrefs(raw: unknown): ReaderDisplayPrefs {
+export const READER_LINE_SPACING_MIN = 1.4;
+export const READER_LINE_SPACING_MAX = 2.2;
+export const READER_LINE_SPACING_STEP = 0.1;
+
+/** Normaliza qualquer valor salvo para a faixa e o passo atuais. */
+export function normalizeReaderLineSpacing(value: unknown): number {
+  const numeric = typeof value === 'number' ? value : Number(value);
+  if (!Number.isFinite(numeric)) return DEFAULT_READER_DISPLAY_PREFS.lineSpacingValue;
+  const stepped =
+    Math.round(numeric / READER_LINE_SPACING_STEP) * READER_LINE_SPACING_STEP;
+  return Math.min(
+    READER_LINE_SPACING_MAX,
+    Math.max(READER_LINE_SPACING_MIN, Number(stepped.toFixed(1))),
+  );
+}
+
+export function stepReaderLineSpacing(current: number, direction: -1 | 1): number {
+  return normalizeReaderLineSpacing(
+    current + direction * READER_LINE_SPACING_STEP,
+  );
+}
+
+/**
+ * Cor da fonte do texto bíblico. Reaproveita a paleta já conferida
+ * das palavras ligadas, com variante clara para Escuro/Preto, mais o
+ * padrão de cada tema. Com leitura limpa ligada, esta é a cor única
+ * de todo o texto; desligada, as palavras ligadas mantêm a cor do
+ * original escolhida ao lado.
+ */
+export const READER_TEXT_COLORS: {
+  id: ReaderTextColorId;
+  label: string;
+  swatch: string;
+  swatchDark: string;
+}[] = [
+  { id: 'padrao', label: 'Padrão do tema', swatch: '#1C2119', swatchDark: '#F0EDE4' },
+  ...READER_LINKED_COLORS,
+];
+
+export function sanitizeReaderDisplayPrefs(raw: unknown): ReaderDisplayPrefs {
   if (!raw || typeof raw !== 'object') return { ...DEFAULT_READER_DISPLAY_PREFS };
-  const value = raw as Partial<ReaderDisplayPrefs>;
+  const value = raw as Partial<ReaderDisplayPrefs> & {
+    lineSpacing?: ReaderLineSpacing;
+  };
   return {
     cleanReading: value.cleanReading === true,
     fontFamily: READER_FONT_FAMILIES.some((item) => item.id === value.fontFamily)
       ? (value.fontFamily as ReaderFontFamily)
       : DEFAULT_READER_DISPLAY_PREFS.fontFamily,
-    lineSpacing: value.lineSpacing === 'amplo' ? 'amplo' : 'normal',
+    // Migração sem salto: Normal era 1,84 e Amplo, 2,02; os valores
+    // numéricos mais próximos são 1,8 e 2,0.
+    lineSpacingValue:
+      typeof value.lineSpacingValue === 'number'
+        ? normalizeReaderLineSpacing(value.lineSpacingValue)
+        : value.lineSpacing === 'amplo'
+          ? 2
+          : DEFAULT_READER_DISPLAY_PREFS.lineSpacingValue,
+    textColor: READER_TEXT_COLORS.some((item) => item.id === value.textColor)
+      ? (value.textColor as ReaderTextColorId)
+      : DEFAULT_READER_DISPLAY_PREFS.textColor,
     linkedColor: READER_LINKED_COLORS.some((item) => item.id === value.linkedColor)
       ? (value.linkedColor as ReaderLinkedColorId)
       : DEFAULT_READER_DISPLAY_PREFS.linkedColor,
@@ -164,7 +275,7 @@ export function loadReaderDisplayPrefs(): ReaderDisplayPrefs {
   if (typeof window === 'undefined') return { ...DEFAULT_READER_DISPLAY_PREFS };
   try {
     const raw = window.localStorage.getItem(READER_DISPLAY_PREFS_KEY);
-    return sanitizePrefs(raw ? JSON.parse(raw) : null);
+    return sanitizeReaderDisplayPrefs(raw ? JSON.parse(raw) : null);
   } catch {
     return { ...DEFAULT_READER_DISPLAY_PREFS };
   }
@@ -190,5 +301,19 @@ export function applyReaderLinkedColor(color: ReaderLinkedColorId): void {
     document.documentElement.removeAttribute('data-dalet-linked-color');
   } else {
     document.documentElement.setAttribute('data-dalet-linked-color', color);
+  }
+}
+
+/**
+ * A cor da fonte vira atributo no <html>; dalet-theme.css troca o
+ * token --dalet-reader-text conforme o tema (claro × escuro/preto).
+ * 'padrao' remove o atributo e volta à tinta de cada tema.
+ */
+export function applyReaderTextColor(color: ReaderTextColorId): void {
+  if (typeof document === 'undefined') return;
+  if (color === 'padrao') {
+    document.documentElement.removeAttribute('data-dalet-reader-text-color');
+  } else {
+    document.documentElement.setAttribute('data-dalet-reader-text-color', color);
   }
 }

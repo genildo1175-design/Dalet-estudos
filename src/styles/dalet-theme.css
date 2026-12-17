@@ -45,6 +45,7 @@
   /* Leitor: números, palavras ligadas ao original e superfícies próprias */
   --dalet-verse-number: #6D3BB3;
   --dalet-linked-word: #2F5D62;
+  --dalet-reader-text: var(--dalet-ink);
   --dalet-reader-sidebar: #FFFFFF;
   --dalet-annotation-bar-bg: #23272B;
   --dalet-annotation-bar-text: #F3F0E8;
@@ -135,6 +136,7 @@ html[data-dalet-theme='linen'] {
      anotações em marrom escuro quente e palavra no original em roxo. */
   --dalet-verse-number: #5E2B6E;
   --dalet-linked-word: #1F5F5B;
+  --dalet-reader-text: var(--dalet-ink);
   --dalet-reader-sidebar: #F3E8CF;
   --dalet-annotation-bar-bg: #33261B;
   --dalet-annotation-bar-text: #FFF3D6;
@@ -214,6 +216,7 @@ html[data-dalet-theme='dark'] {
   /* Leitor no tema escuro */
   --dalet-verse-number: #DFB85C;
   --dalet-linked-word: #8FD0C2;
+  --dalet-reader-text: var(--dalet-ink);
   --dalet-reader-sidebar: #1D2320;
   --dalet-annotation-bar-bg: #23272B;
   --dalet-annotation-bar-text: #F3F0E8;
@@ -281,6 +284,7 @@ html[data-dalet-theme='black'] {
   /* Leitor no tema Preto */
   --dalet-verse-number: #E8C476;
   --dalet-linked-word: #8FD0C2;
+  --dalet-reader-text: var(--dalet-ink);
   --dalet-reader-sidebar: #050505;
   --dalet-annotation-bar-bg: #1C1C1B;
   --dalet-annotation-bar-text: #F5F2EA;
@@ -314,6 +318,33 @@ html[data-dalet-theme='dark'][data-dalet-linked-color='vinho'],
 html[data-dalet-theme='black'][data-dalet-linked-color='vinho'] { --dalet-linked-word: #F0A3B0; }
 html[data-dalet-theme='dark'][data-dalet-linked-color='marrom'],
 html[data-dalet-theme='black'][data-dalet-linked-color='marrom'] { --dalet-linked-word: #E0B07F; }
+
+
+/*
+ * Cor da fonte do texto bíblico escolhida no menu Aa
+ * (readerDisplayPrefs.textColor). Sem atributo = tinta padrão de
+ * cada tema. Mesma paleta conferida da palavra ligada: tons
+ * profundos no Claro/Linho e variantes claras no Escuro/Preto.
+ */
+html[data-dalet-reader-text-color='petroleo'] { --dalet-reader-text: #2F5D62; }
+html[data-dalet-reader-text-color='azul'] { --dalet-reader-text: #2456A6; }
+html[data-dalet-reader-text-color='roxo'] { --dalet-reader-text: #6D3BB3; }
+html[data-dalet-reader-text-color='verde'] { --dalet-reader-text: #2E6B34; }
+html[data-dalet-reader-text-color='vinho'] { --dalet-reader-text: #9C2B3F; }
+html[data-dalet-reader-text-color='marrom'] { --dalet-reader-text: #7A4A21; }
+
+html[data-dalet-theme='dark'][data-dalet-reader-text-color='petroleo'],
+html[data-dalet-theme='black'][data-dalet-reader-text-color='petroleo'] { --dalet-reader-text: #8FD0C2; }
+html[data-dalet-theme='dark'][data-dalet-reader-text-color='azul'],
+html[data-dalet-theme='black'][data-dalet-reader-text-color='azul'] { --dalet-reader-text: #8FB4F0; }
+html[data-dalet-theme='dark'][data-dalet-reader-text-color='roxo'],
+html[data-dalet-theme='black'][data-dalet-reader-text-color='roxo'] { --dalet-reader-text: #C4A6F5; }
+html[data-dalet-theme='dark'][data-dalet-reader-text-color='verde'],
+html[data-dalet-theme='black'][data-dalet-reader-text-color='verde'] { --dalet-reader-text: #8FD69A; }
+html[data-dalet-theme='dark'][data-dalet-reader-text-color='vinho'],
+html[data-dalet-theme='black'][data-dalet-reader-text-color='vinho'] { --dalet-reader-text: #F0A3B0; }
+html[data-dalet-theme='dark'][data-dalet-reader-text-color='marrom'],
+html[data-dalet-theme='black'][data-dalet-reader-text-color='marrom'] { --dalet-reader-text: #E0B07F; }
 
 @layer base {
   /* Padrão da escala da letra antes de o serviço aplicar a escolha
