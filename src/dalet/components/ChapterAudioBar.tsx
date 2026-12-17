@@ -6,6 +6,7 @@ import { HidePlaybackBarButton } from './PlaybackStatusIcons';
 export type ChapterAudioStatus =
   | 'idle'
   | 'playing'
+  | 'loading'
   | 'paused'
   | 'finished'
   | 'unsupported'
@@ -25,6 +26,11 @@ export interface ChapterAudioBarProps {
   voices: SpeechSynthesisVoice[];
   selectedVoiceURI: string | null;
   errorMessage?: string | null;
+  /** Texto do fim honesto (ex.: fim da Bíblia); sem ele, fim do capítulo. */
+  finishedMessage?: string | null;
+  /** Leitura contínua: seguir sozinho para o próximo capítulo. */
+  continueNextChapter: boolean;
+  onToggleContinueNextChapter: (value: boolean) => void;
   onTogglePlayPause: () => void;
   /** Setinha: esconde a barra sem pausar nem perder o versículo. */
   onHideBar: () => void;
@@ -59,6 +65,9 @@ export function ChapterAudioBar({
   voices,
   selectedVoiceURI,
   errorMessage,
+  finishedMessage,
+  continueNextChapter,
+  onToggleContinueNextChapter,
   onTogglePlayPause,
   onHideBar,
   onStopAndClose,
@@ -77,6 +86,7 @@ export function ChapterAudioBar({
     totalVerses > 0 ? Math.min(100, Math.round((activeVerse / totalVerses) * 100)) : 0;
 
   const isPlaying = status === 'playing';
+  const isLoadingNext = status === 'loading';
   const isUnsupported = status === 'unsupported';
   const isFinished = status === 'finished';
   const isError = status === 'error';
@@ -86,8 +96,10 @@ export function ChapterAudioBar({
     : isError
       ? errorMessage || 'Não foi possível narrar neste aparelho.'
       : isFinished
-        ? `Capítulo concluído · ${totalVerses} versículos`
-        : isPlaying
+        ? finishedMessage || `Capítulo concluído · ${totalVerses} versículos`
+        : isLoadingNext
+          ? 'Carregando próximo capítulo…'
+          : isPlaying
           ? 'Narrando capítulo'
           : 'Narração pausada';
 
@@ -102,7 +114,7 @@ export function ChapterAudioBar({
         className="sticky bottom-[64px] lg:bottom-2 z-20 mx-auto w-full max-w-[820px] rounded-xl bg-[var(--dalet-surface)] border border-[var(--dalet-border-strong)] shadow-lg overflow-hidden"
       >
         {/* Barra discreta de progresso no capítulo */}
-        {!isUnsupported && totalVerses > 0 && (
+        {!isUnsupported && !isLoadingNext && totalVerses > 0 && (
           <div
             aria-hidden="true"
             className="h-1 w-full bg-[var(--dalet-ivory)]"
@@ -167,7 +179,7 @@ export function ChapterAudioBar({
                 <button
                   type="button"
                   onClick={onPreviousVerse}
-                  disabled={activeVerse <= 1}
+                  disabled={isLoadingNext || activeVerse <= 1}
                   aria-label="Versículo anterior na narração"
                   title="Versículo anterior"
                   className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-ivory)] text-[var(--dalet-olive-950)] hover:border-[var(--dalet-olive-700)] disabled:opacity-40 cursor-pointer touch-manipulation"
@@ -181,20 +193,20 @@ export function ChapterAudioBar({
                   aria-label={
                     isFinished
                       ? 'Ouvir capítulo novamente'
-                      : isPlaying
+                      : isPlaying || isLoadingNext
                         ? 'Pausar narração'
                         : 'Continuar narração'
                   }
                   className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-md bg-[var(--dalet-olive-900)] px-3.5 text-sm font-semibold text-[var(--dalet-ivory)] hover:bg-[var(--dalet-olive-800)] cursor-pointer touch-manipulation"
                 >
                   <DaletIcon
-                    name={isPlaying ? 'pause' : 'play'}
+                    name={isPlaying || isLoadingNext ? 'pause' : 'play'}
                     size={16}
                   />
                   <span>
                     {isFinished
                       ? 'Ouvir de novo'
-                      : isPlaying
+                      : isPlaying || isLoadingNext
                         ? 'Pausar'
                         : 'Ouvir'}
                   </span>
@@ -203,7 +215,7 @@ export function ChapterAudioBar({
                 <button
                   type="button"
                   onClick={onNextVerse}
-                  disabled={totalVerses === 0 || activeVerse >= totalVerses}
+                  disabled={isLoadingNext || totalVerses === 0 || activeVerse >= totalVerses}
                   aria-label="Próximo versículo na narração"
                   title="Próximo versículo"
                   className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-ivory)] text-[var(--dalet-olive-950)] hover:border-[var(--dalet-olive-700)] disabled:opacity-40 cursor-pointer touch-manipulation"
@@ -244,6 +256,40 @@ export function ChapterAudioBar({
               Abra em um navegador atualizado (Chrome, Safari ou Edge) com síntese de
               voz ativa no sistema para ouvir o capítulo gratuitamente.
             </p>
+          )}
+
+          {/* Leitura contínua: opção salva no aparelho, nasce ligada. */}
+          {!isUnsupported && (
+            <div className="flex items-center justify-between gap-3 border-t border-[var(--dalet-border)] pt-2">
+              <span className="text-xs font-medium text-[var(--dalet-olive-950)]">
+                Continuar no próximo capítulo
+              </span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={continueNextChapter}
+                aria-label="Continuar no próximo capítulo"
+                onClick={() =>
+                  onToggleContinueNextChapter(!continueNextChapter)
+                }
+                className="inline-flex min-h-[44px] min-w-[56px] shrink-0 items-center justify-center cursor-pointer touch-manipulation"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`relative inline-flex h-7 w-12 items-center rounded-full transition-colors ${
+                    continueNextChapter
+                      ? 'bg-[var(--dalet-olive-900)]'
+                      : 'bg-[var(--dalet-border-strong)]'
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-5 w-5 rounded-full bg-[var(--dalet-surface)] shadow transition-transform ${
+                      continueNextChapter ? 'translate-x-6' : 'translate-x-1'
+                    }`}
+                  />
+                </span>
+              </button>
+            </div>
           )}
         </div>
       </section>

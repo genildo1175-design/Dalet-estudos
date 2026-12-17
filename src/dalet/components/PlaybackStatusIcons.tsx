@@ -170,6 +170,7 @@ export function MusicStatusButton({
 const NARRATION_STATUS_LABELS: Record<ChapterAudioStatus, string> = {
   idle: 'Narração',
   playing: 'Narração tocando',
+  loading: 'Narração carregando próximo capítulo',
   paused: 'Narração pausada',
   finished: 'Narração concluída',
   unsupported: 'Voz do aparelho indisponível',
@@ -223,7 +224,7 @@ export function NarrationStatusButton({
     );
   }
 
-  const sounding = status === 'playing';
+  const sounding = status === 'playing' || status === 'loading';
   const label = `${NARRATION_STATUS_LABELS[status]} — ${
     barVisible ? 'esconder barra' : 'mostrar barra'
   }`;

@@ -9,6 +9,13 @@ export type ChapterAudioSpeed = (typeof CHAPTER_AUDIO_SPEEDS)[number];
 export interface ChapterAudioPreferences {
   rate: ChapterAudioSpeed;
   voiceURI: string | null;
+  /**
+   * Leitura falada contínua (pedido de Genildo, 17 dez 2026): ao
+   * terminar o último versículo, seguir sozinho para o capítulo
+   * seguinte, virando de livro, até o fim de Apocalipse. Nasce
+   * ligado; desligado, para no fim do capítulo, como antes.
+   */
+  continueNextChapter: boolean;
 }
 
 const AUDIO_PREFS_STORAGE_KEY = 'dalet_reader_audio_prefs_v1';
@@ -16,6 +23,7 @@ const AUDIO_PREFS_STORAGE_KEY = 'dalet_reader_audio_prefs_v1';
 const DEFAULT_AUDIO_PREFERENCES: ChapterAudioPreferences = {
   rate: 1,
   voiceURI: null,
+  continueNextChapter: true,
 };
 
 export function isChapterSpeechSupported(): boolean {
@@ -59,6 +67,12 @@ export function loadChapterAudioPreferences(): ChapterAudioPreferences {
         typeof parsed.voiceURI === 'string' && parsed.voiceURI.trim().length > 0
           ? parsed.voiceURI.trim()
           : null,
+      // Sem escolha salva (inclusive prefs antigas, de antes da
+      // opção), nasce ligado; escolha salva volta igual.
+      continueNextChapter:
+        typeof parsed.continueNextChapter === 'boolean'
+          ? parsed.continueNextChapter
+          : DEFAULT_AUDIO_PREFERENCES.continueNextChapter,
     };
   } catch {
     return { ...DEFAULT_AUDIO_PREFERENCES };
@@ -76,6 +90,7 @@ export function persistChapterAudioPreferences(
         typeof prefs.voiceURI === 'string' && prefs.voiceURI.trim().length > 0
           ? prefs.voiceURI.trim()
           : null,
+      continueNextChapter: prefs.continueNextChapter !== false,
     };
     window.localStorage.setItem(AUDIO_PREFS_STORAGE_KEY, JSON.stringify(sanitized));
   } catch {
@@ -117,4 +132,113 @@ export function pickPreferredPortugueseVoice(
 
 export function normalizeVerseForSpeech(text: string): string {
   return text.replace(/\s+/g, ' ').trim();
+}
+
+/* ------------------------------------------------------------------ */
+/* Leitura contínua: para onde a narração vai ao acabar o capítulo     */
+/* ------------------------------------------------------------------ */
+
+/** Livro no mínimo que a virada precisa: ordem e total de capítulos. */
+export interface AudioBookRef {
+  id: string;
+  order: number;
+  chapters: number;
+}
+
+export interface AudioChapterTarget {
+  bookId: string;
+  chapter: number;
+}
+
+/**
+ * Capítulo seguinte na ordem da Bíblia: dentro do livro, o próximo;
+ * no último capítulo, o capítulo 1 do livro seguinte. No fim de
+ * Apocalipse devolve null — nunca volta ao Gênesis sozinho.
+ */
+export function nextAudioChapter(
+  books: readonly AudioBookRef[],
+  currentBookOrder: number,
+  currentChapter: number,
+): AudioChapterTarget | null {
+  const current = books.find((book) => book.order === currentBookOrder);
+  if (!current) return null;
+  if (currentChapter < current.chapters) {
+    return { bookId: current.id, chapter: currentChapter + 1 };
+  }
+  const nextBook = books.find((book) => book.order === currentBookOrder + 1);
+  if (!nextBook) return null;
+  return { bookId: nextBook.id, chapter: 1 };
+}
+
+export type AudioChapterEndDecision =
+  | { kind: 'advance'; target: AudioChapterTarget }
+  | { kind: 'finished-chapter' }
+  | { kind: 'finished-bible' };
+
+/**
+ * Decisão no fim do último versículo. Opção desligada: para no fim
+ * do capítulo, como antes. Ligada: avança capítulo após capítulo;
+ * no fim de Apocalipse para de forma honesta.
+ */
+export function decideAudioChapterEnd(input: {
+  continueNextChapter: boolean;
+  books: readonly AudioBookRef[];
+  currentBookOrder: number;
+  currentChapter: number;
+}): AudioChapterEndDecision {
+  if (!input.continueNextChapter) return { kind: 'finished-chapter' };
+  const target = nextAudioChapter(
+    input.books,
+    input.currentBookOrder,
+    input.currentChapter,
+  );
+  if (!target) return { kind: 'finished-bible' };
+  return { kind: 'advance', target };
+}
+
+/**
+ * Avanço automático pendente: armado quando o capítulo acaba e a
+ * tela vira para o seguinte, consumido uma única vez quando os
+ * versículos dele chegam. Pausar, parar/fechar, trocar de capítulo
+ * ou de tradução manualmente cancela — sem leitura fantasma depois.
+ */
+export interface PendingAudioAdvance {
+  arm(target: AudioChapterTarget & { editionId: string }): void;
+  cancel(): void;
+  peek(): (AudioChapterTarget & { editionId: string }) | null;
+  /** True só se o pendente é exatamente este livro/capítulo/tradução. */
+  matches(bookId: string, chapter: number, editionId: string): boolean;
+  /** Consome o pendente se ele for este alvo; senão devolve null. */
+  takeIfMatches(
+    bookId: string,
+    chapter: number,
+    editionId: string,
+  ): (AudioChapterTarget & { editionId: string }) | null;
+}
+
+export function createPendingAudioAdvance(): PendingAudioAdvance {
+  let pending: (AudioChapterTarget & { editionId: string }) | null = null;
+  const matches = (bookId: string, chapter: number, editionId: string) =>
+    pending !== null &&
+    pending.bookId === bookId &&
+    pending.chapter === chapter &&
+    pending.editionId === editionId;
+  return {
+    arm(target) {
+      pending = { ...target };
+    },
+    cancel() {
+      pending = null;
+    },
+    peek() {
+      return pending ? { ...pending } : null;
+    },
+    matches,
+    takeIfMatches(bookId, chapter, editionId) {
+      if (!matches(bookId, chapter, editionId) || !pending) return null;
+      const taken = pending;
+      pending = null;
+      return taken;
+    },
+  };
 }
