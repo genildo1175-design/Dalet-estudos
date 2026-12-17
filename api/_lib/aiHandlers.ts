@@ -690,7 +690,70 @@ async function handleHermeneutics(body: unknown): Promise<ApiResponseLike> {
 // Entrada única das rotas de IA
 // ----------------------------------------------------------------
 
-export type AiRoute = 'assistant' | 'exegesis' | 'hermeneutics';
+// ----------------------------------------------------------------
+// Caderno de Anotações (/api/caderno/ia — 17 dez 2026)
+// Reaproveita o mesmo provedor e a mesma chave do servidor das
+// outras rotas de IA (sem conta nova, sem chave nova); a mesma
+// trava por IP vale. A IA só resume/organiza o texto que a pessoa
+// escreveu e mandou ao tocar no botão — sugestão para ela aceitar
+// ou recusar na tela, nunca aplicada sozinha.
+// ----------------------------------------------------------------
+
+const CADERNO_SCHEMA: Record<string, unknown> = {
+  type: Type.OBJECT,
+  properties: {
+    sugestao: {
+      type: Type.STRING,
+      description: 'O texto resumido ou organizado, em português brasileiro, pronto para a pessoa conferir.',
+    },
+    observacao: {
+      type: Type.STRING,
+      description: 'Aviso curto do que foi cortado, juntado ou mantido (vazio se nada relevante).',
+    },
+  },
+  required: ['sugestao', 'observacao'],
+};
+
+async function handleCaderno(body: unknown): Promise<ApiResponseLike> {
+  const validation = readFields(body, [
+    { field: 'acao', maxLength: 20, required: true },
+    { field: 'titulo', maxLength: 300 },
+    { field: 'referencia', maxLength: 200 },
+    { field: 'texto', maxLength: 8000, required: true },
+  ]);
+  if (!validation.ok) return validation.response;
+  const data = validation.data;
+  if (data.acao !== 'resumir' && data.acao !== 'organizar') {
+    return json(400, { error: 'Ação da IA do caderno não reconhecida.' });
+  }
+  const tarefa = data.acao === 'resumir'
+    ? 'Resuma o texto da anotação mantendo as ideias, as referências bíblicas citadas e o tom da pessoa, bem mais curto que o original.'
+    : 'Organize o texto da anotação em tópicos claros (títulos curtos seguidos de dois-pontos e linhas de tópico), sem perder nenhuma ideia nem acrescentar conteúdo novo.';
+  const prompt = [
+    data.titulo ? `Título da anotação: ${data.titulo}` : '',
+    data.referencia ? `Referência bíblica ligada: ${data.referencia}` : '',
+    `TEXTO DA ANOTAÇÃO (escrito pela pessoa):\n${data.texto}`,
+  ].filter(Boolean).join('\n\n');
+  const result = await runAi(
+    'Você ajuda a pessoa a cuidar das próprias anotações no DALET ESTUDOS. ' +
+      tarefa +
+      ' REGRAS INVIOLÁVEIS: trabalhe SOMENTE sobre o texto fornecido; ' +
+      'não invente versículos, códigos Strong, citações, autores nem fatos; ' +
+      'não acrescente interpretação teológica nova; responda em português ' +
+      'brasileiro, direto e comedido; responda estritamente no JSON especificado.',
+    prompt,
+    CADERNO_SCHEMA,
+  );
+  if (!result.ok) return result.response;
+  return json(200, {
+    model: result.model,
+    provenance: 'ai_assisted',
+    seal: 'Sugestão gerada por IA · não revisada — confira antes de usar',
+    ...result.data,
+  });
+}
+
+export type AiRoute = 'assistant' | 'exegesis' | 'hermeneutics' | 'caderno';
 
 export async function handleAiRoute(
   route: AiRoute,
@@ -707,6 +770,7 @@ export async function handleAiRoute(
   try {
     if (route === 'assistant') return await handleAssistant(req.body);
     if (route === 'exegesis') return await handleExegesis(req.body);
+    if (route === 'caderno') return await handleCaderno(req.body);
     return await handleHermeneutics(req.body);
   } catch (err) {
     console.error(

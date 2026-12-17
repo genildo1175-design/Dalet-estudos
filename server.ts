@@ -89,6 +89,7 @@ async function startServer() {
 
   app.post('/api/assistant/investigate', jsonParser, aiRoute('assistant'));
   app.post('/api/exegesis/gemini-assist', jsonParser, aiRoute('exegesis'));
+  app.post('/api/caderno/ia', jsonParser, aiRoute('caderno'));
   app.post(
     '/api/hermeneutics/gemini-assist',
     jsonParser,
