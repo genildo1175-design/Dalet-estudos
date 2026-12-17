@@ -12,7 +12,17 @@ import {
   ScrollText,
 } from 'lucide-react';
 import type { BiblicalCivilizationEntry, CivilizationHostBridge } from './contracts';
-import { PovoLeituraAbas } from '../components/PovoLeituraAbas';
+import {
+  PovoLeituraAbas,
+  type PovoTextoVisivel,
+} from '../components/PovoLeituraAbas';
+import { loadPersistedValue, oneOf } from '../core/usePersistedState';
+import {
+  CHAVE_ABA_POVOS,
+  minutosAbaPovo,
+  minutosResumoPovo,
+  type PovoAba,
+} from '../data/povosTextoCompleto';
 
 interface CivilizationDossierPanelProps {
   civilization: BiblicalCivilizationEntry | null;
@@ -26,6 +36,11 @@ export function CivilizationDossierPanel({
   hostBridge,
 }: CivilizationDossierPanelProps) {
   const [activeTab, setActiveTab] = useState<CivDossierTab>('sociedade');
+  // Aba Resumo × Texto completo aberta, para o tempo do cabeçalho
+  // acompanhar a aba (mesma fonte única da Biblioteca).
+  const [povoVisivel, setPovoVisivel] = useState<PovoTextoVisivel | null>(
+    null,
+  );
 
   if (!civilization) {
     return (
@@ -46,6 +61,25 @@ export function CivilizationDossierPanel({
       </aside>
     );
   }
+
+  // Tempo do cabeçalho acompanha a aba aberta, como na Biblioteca:
+  // com a aba já avisada, vale o tempo dela; antes do primeiro
+  // aviso (abertura, troca de povo), vale a aba salva no aparelho,
+  // para abrir já certo. Povo sem texto completo mantém o tempo
+  // do Resumo.
+  const minutosResumo = minutosResumoPovo(civilization);
+  const minutosCabecalho =
+    povoVisivel?.povoId === civilization.id
+      ? povoVisivel.minutos
+      : minutosAbaPovo(
+          civilization.id,
+          loadPersistedValue<PovoAba>(
+            CHAVE_ABA_POVOS,
+            'resumo',
+            oneOf(['resumo', 'completo']),
+          ),
+          minutosResumo,
+        );
 
   return (
     <aside className="bg-white dark:bg-[#1D2320] border border-[#E6E4DC] dark:border-[#323B36] rounded-xl overflow-hidden shadow-sm xl:sticky xl:top-6">
@@ -89,6 +123,13 @@ export function CivilizationDossierPanel({
                 {civilization.keyCapitalsOrCenters.join(' · ')}
               </span>
             </p>
+            <p className="flex items-start gap-2">
+              <Clock className="w-3.5 h-3.5 text-[#A6843E] dark:text-[#DFB85C] shrink-0 mt-0.5" />
+              <span>
+                <strong className="font-semibold text-[#1D2618] dark:text-[#F0EDE4]">Leitura:</strong>{' '}
+                {minutosCabecalho} min de leitura
+              </span>
+            </p>
           </div>
         </header>
 
@@ -99,6 +140,8 @@ export function CivilizationDossierPanel({
           <PovoLeituraAbas
             povoId={civilization.id}
             nome={civilization.name}
+            minutosResumo={minutosResumo}
+            onTextoVisivelChange={setPovoVisivel}
             onJumpToReference={(bookId, chapter, verse, rotulo) =>
               hostBridge.openVerseInReader({
                 bookId,
