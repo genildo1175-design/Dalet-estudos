@@ -1229,10 +1229,11 @@ function Commentaries(props: PanelProps) {
                     {author.name}
                   </span>
                   <span className="block text-xs text-[var(--dalet-ink-subtle)]">
-                    {author.years} ·{' '}
-                    {isHenry
-                      ? 'Resumo e texto completo, lote a lote'
-                      : author.work}
+                    {/* Henry: só os anos. As abas já dizem Resumo ×
+                        Texto completo; repetir isso (e o ritmo de
+                        lotes) no subtítulo é bastidor na tela. */}
+                    {author.years}
+                    {isHenry ? '' : ` · ${author.work}`}
                   </span>
                 </span>
                 <span aria-hidden className="shrink-0 text-lg text-[var(--dalet-gold-700)]">

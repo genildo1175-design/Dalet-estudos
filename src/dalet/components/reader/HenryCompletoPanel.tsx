@@ -7,8 +7,11 @@
  * - Texto completo: tradução integral do capítulo, consultada na
  *   base só quando a aba é aberta (provedor preguiçoso em
  *   `henryCompletoProvider.ts`), com selo "Tradução por IA · não
- *   revisada", autoria honesta por seção (Henry × continuadores) e
- *   cobertura declarada pela obra, sem fingir Bíblia inteira.
+ *   revisada", crédito curto com a cobertura honesta (tradução em
+ *   andamento; continuadores em Romanos–Apocalipse, nomeados também
+ *   na seção quando são eles) e sem fingir Bíblia inteira. Sem
+ *   bastidor na tela: nada de contagem de palavras, nome do autor
+ *   repetido por seção nem ritmo de lotes (Genildo, 16 dez 2026).
  *
  * Três estados honestos na aba completa: carregando; falha de rede
  * com "Tentar de novo" (falha nunca vira ausência); capítulo ainda
@@ -61,13 +64,15 @@ function WorkCredit({ work }: { work: FullCommentaryWork | null }) {
       </p>
       {work ? (
         <p className="text-xs leading-relaxed text-[var(--dalet-ink-subtle)]">
-          {work.authorName ? `${work.authorName} · ` : ''}
-          {work.title}
-          {work.coverageDeclared
-            ? `. Cobertura declarada da obra: ${work.coverageDeclared} A tradução entra capítulo a capítulo — só aparece aqui o capítulo já publicado na base`
-            : ''}
+          {/* Crédito uma vez só, curto: sem repetir o nome do autor
+              (já está no cartão) e sem bastidor de lote. A cobertura
+              honesta fica: tradução em andamento, capítulo a
+              capítulo, e os continuadores de Romanos–Apocalipse. */}
+          {work.title} — tradução integral em andamento, capítulo a
+          capítulo. Gênesis–Atos de Matthew Henry; Romanos–Apocalipse,
+          dos continuadores dele
           {work.sourceEdition ? `. Fonte: ${work.sourceEdition}` : ''}
-          {work.license ? ` · ${work.license}` : ''}
+          {work.license ? ` · ${work.license}` : ''}.
         </p>
       ) : null}
     </div>
@@ -99,36 +104,46 @@ function FullSection({
         }`
       : null;
 
+  // Cabeçalho limpo (pedido de Genildo, 16 dez 2026): só a faixa de
+  // versículos. Nome do autor repetido e contagem de palavras saem —
+  // o autor já está no cartão e no crédito. A autoria só aparece
+  // quando difere, ou seja, nos continuadores (Romanos–Apocalipse).
+  // A introdução não ganha rótulo próprio: o título dela, vindo da
+  // base ("Introdução do capítulo — Gênesis 1"), já diz o que é, sem
+  // duplicar a frase. Sem título na base, o rótulo volta como reserva.
+  const showAuthorship = section.authorship === 'continuadores';
+  const showIntroLabel = isIntro && !section.title;
   return (
     <article className="min-w-0 break-words">
-      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-        {rangeLabel && section.verseStart !== null ? (
-          <button
-            type="button"
-            onClick={() =>
-              onJumpToReference(
-                section.bookId,
-                section.chapter,
-                section.verseStart as number,
-              )
-            }
-            className="min-h-[32px] text-xs font-semibold text-[var(--dalet-wine)] underline-offset-2 cursor-pointer hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-            aria-label={`Abrir ${rangeLabel} no Leitor`}
-          >
-            {rangeLabel}
-          </button>
-        ) : (
-          <span className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--dalet-gold-700)]">
-            Introdução do capítulo
-          </span>
-        )}
-        <span className="text-xs text-[var(--dalet-ink-subtle)]">
-          {authorshipLabel(section)}
-          {section.wordCount > 0
-            ? ` · ${section.wordCount.toLocaleString('pt-BR')} palavras`
-            : ''}
-        </span>
-      </div>
+      {rangeLabel || showAuthorship || showIntroLabel ? (
+        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+          {rangeLabel && section.verseStart !== null ? (
+            <button
+              type="button"
+              onClick={() =>
+                onJumpToReference(
+                  section.bookId,
+                  section.chapter,
+                  section.verseStart as number,
+                )
+              }
+              className="min-h-[32px] text-xs font-semibold text-[var(--dalet-wine)] underline-offset-2 cursor-pointer hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              aria-label={`Abrir ${rangeLabel} no Leitor`}
+            >
+              {rangeLabel}
+            </button>
+          ) : showIntroLabel ? (
+            <span className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--dalet-gold-700)]">
+              Introdução do capítulo
+            </span>
+          ) : null}
+          {showAuthorship ? (
+            <span className="text-xs text-[var(--dalet-ink-subtle)]">
+              {authorshipLabel(section)}
+            </span>
+          ) : null}
+        </div>
+      ) : null}
       {section.title ? (
         <h4 className="mt-0.5 font-semibold text-[var(--dalet-olive-950)]">
           {section.title}
@@ -273,36 +288,15 @@ export function HenryAbas(props: HenryAbasProps) {
               </button>
             </div>
           ) : current.status === 'sem-traducao' ? (
-            <div className="space-y-3">
-              <WorkCredit work={current.work} />
-              <p className="rounded-xl border border-dashed border-[var(--dalet-border-strong)] bg-[var(--dalet-surface-subtle)] p-4 text-[var(--dalet-ink-muted)]">
-                Ainda não há texto completo do Henry traduzido para{' '}
-                {bookName} {chapter} na base do Dalet. A tradução integral
-                entra capítulo a capítulo, lote a lote — onde ainda não
-                entrou, a tela mostra este estado honesto, sem seção
-                fingida.
-              </p>
-            </div>
+            // Sem selo nem crédito aqui: não há tradução nesta tela
+            // para selar. Só o estado honesto, curto e sem promessa.
+            <p className="rounded-xl border border-dashed border-[var(--dalet-border-strong)] bg-[var(--dalet-surface-subtle)] p-4 text-[var(--dalet-ink-muted)]">
+              Ainda não há texto completo do Henry traduzido para{' '}
+              {bookName} {chapter}.
+            </p>
           ) : (
             <>
               <WorkCredit work={current.chapter.work} />
-              <p className="text-sm text-[var(--dalet-ink-muted)]">
-                Texto completo do capítulo {chapter} de {bookName}
-                {current.chapter.sections.some(
-                  (s) => s.kind === 'chapter_intro',
-                )
-                  ? ': introdução e '
-                  : ': '}
-                {
-                  current.chapter.sections.filter((s) => s.kind === 'section')
-                    .length
-                }{' '}
-                {current.chapter.sections.filter((s) => s.kind === 'section')
-                  .length === 1
-                  ? 'seção'
-                  : 'seções'}
-                , na ordem do original.
-              </p>
               {current.chapter.sections.map((section, sectionIndex) => (
                 <FullSection
                   key={fullSectionKey(section, sectionIndex)}

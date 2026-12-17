@@ -407,9 +407,19 @@ html[data-dalet-theme='black'][data-dalet-linked-color='marrom'] { --dalet-linke
   }
 }
 
+/*
+ * Fill só "backwards", nunca "both"/"forwards": o quadro final destas
+ * animações é um transform identidade, e reter esse transform no
+ * painel o transforma no bloco de referência de qualquer descendente
+ * `fixed` — o popup de prévia das referências clicáveis
+ * (TextoComReferencias, coordenadas da janela) nascia deslocado pela
+ * posição do painel e cortado pelo overflow dele, só aparecendo em
+ * tela cheia (que anima só opacidade). O mesmo vale para o
+ * will-change de transform permanente, que também cria esse bloco:
+ * por isso ele não fica aqui. A entrada animada não muda.
+ */
 .dalet-bottom-sheet-panel {
-  animation: daletBottomSheetSlideUp 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  will-change: transform, opacity;
+  animation: daletBottomSheetSlideUp 240ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .dalet-bottom-sheet-scrim {
@@ -445,11 +455,11 @@ html[data-dalet-theme='black'][data-dalet-linked-color='marrom'] { --dalet-linke
 }
 
 .dalet-window-popup {
-  animation: daletWindowPopupIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: daletWindowPopupIn 180ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .dalet-window-drawer {
-  animation: daletWindowDrawerIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: daletWindowDrawerIn 220ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
   /* Sombra só para o lado do texto, marcando a gaveta sobreposta. */
   box-shadow: -16px 0 40px rgba(20, 26, 22, 0.18);
 }
