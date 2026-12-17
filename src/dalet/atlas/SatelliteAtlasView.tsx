@@ -7,6 +7,11 @@ import React, {
 } from 'react';
 import type { DaletDestino } from '../core/destinos';
 import {
+  loadPersistedValue,
+  oneOf,
+  persistValue,
+} from '../core/usePersistedState';
+import {
   BookOpen,
   ChevronDown,
   ChevronLeft,
@@ -250,10 +255,41 @@ export function SatelliteAtlasView({
   initialDestino,
   destinoRequestNonce,
 }: SatelliteAtlasViewProps) {
-  const [selectedMapId, setSelectedMapId] = useState<string>(initialFocus?.mapId ?? 'paulo');
-  const [eraId, setEraId] = useState<AtlasEraId>(() =>
-    eraForMapId(initialFocus?.mapId ?? 'paulo'),
+  // Época e rota lembradas neste aparelho; um enquadramento pedido
+  // por outra tela (initialFocus) manda na abertura sem apagar a
+  // escolha salva — ela só muda quando o usuário troca aqui.
+  const [selectedMapId, setSelectedMapIdState] = useState<string>(
+    () =>
+      initialFocus?.mapId ??
+      loadPersistedValue(
+        'dalet_atlas_mapa_v1',
+        'paulo',
+        oneOf(['paulo', ...ALL_JOURNEYS.map((journey) => journey.id)]),
+      ),
   );
+  const setSelectedMapId = (mapId: string) => {
+    setSelectedMapIdState(mapId);
+    persistValue('dalet_atlas_mapa_v1', mapId);
+  };
+  const [eraId, setEraIdState] = useState<AtlasEraId>(() =>
+    initialFocus
+      ? eraForMapId(initialFocus.mapId)
+      : loadPersistedValue(
+          'dalet_atlas_epoca_v1',
+          eraForMapId(
+            loadPersistedValue(
+              'dalet_atlas_mapa_v1',
+              'paulo',
+              oneOf(['paulo', ...ALL_JOURNEYS.map((journey) => journey.id)]),
+            ),
+          ),
+          oneOf(ATLAS_ERAS.map((era) => era.id)),
+        ),
+  );
+  const setEraId = (nextEraId: AtlasEraId) => {
+    setEraIdState(nextEraId);
+    persistValue('dalet_atlas_epoca_v1', nextEraId);
+  };
   const [selected, setSelected] = useState<SelectedStop | null>(null);
   const [basemap, setBasemap] = useState<BasemapMode>(() => {
     try {

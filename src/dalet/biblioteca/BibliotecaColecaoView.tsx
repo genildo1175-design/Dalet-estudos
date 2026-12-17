@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { DaletIcon, DaletSearchInput, EmptyState } from '../ui';
+import { oneOf, usePersistedState } from '../core/usePersistedState';
 import { arteDaChave, creditoCompleto } from './bibliotecaCapas';
 import { BibliotecaCapa } from './BibliotecaCapa';
 import {
@@ -33,7 +34,11 @@ export function BibliotecaColecaoView({
   const colecao = colecaoPorId(colecaoId);
   const arte = arteDaChave(colecao.arteId);
   const [busca, setBusca] = useState('');
-  const [ordenacao, setOrdenacao] = useState<Ordenacao>('colecao');
+  const [ordenacao, setOrdenacao] = usePersistedState<Ordenacao>(
+    'dalet-biblioteca-ordenacao-v1',
+    'colecao',
+    oneOf(['colecao', 'az', 'curtas']),
+  );
   const [filtro, setFiltro] = useState<string>('todos');
 
   const daColecao = useMemo(
