@@ -164,6 +164,27 @@ export function minutosResumoPovo(povo: PovoResumoCampos): number {
  * Resumo, junto do estado honesto. Nenhum número fixo: lote novo
  * entra pelo metadado e o tempo acompanha sozinho.
  */
+/**
+ * Rótulo de tempos de um cartão de povo — a correção do cartão
+ * que mostrava só "1 min de leitura" (o Resumo) mesmo com texto
+ * completo de 19/23/9/11 min (achado na verificação do lote 1,
+ * 17 dez 2026). Com texto completo, os dois tempos com verdade;
+ * sem texto, só o tempo do Resumo, nomeado como resumo para não
+ * prometer o que ainda não há. Fonte única do formato: cartão da
+ * prateleira, capa, busca, continuar lendo e cartão do módulo
+ * Povos leem daqui; lote novo entra pelo metadado e o rótulo
+ * acompanha sozinho, sem número fixo.
+ */
+export function rotuloTemposPovo(
+  povoId: string,
+  minutosResumo: number,
+): string {
+  const minutosCompleto = minutosTextoCompletoPovo(povoId);
+  return minutosCompleto
+    ? `Resumo ${minutosResumo} min · Texto completo ${minutosCompleto} min`
+    : `Resumo ${minutosResumo} min`;
+}
+
 export function minutosAbaPovo(
   povoId: string,
   aba: PovoAba,

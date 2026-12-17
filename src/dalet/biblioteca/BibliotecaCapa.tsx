@@ -1,3 +1,4 @@
+import { rotuloTemposPovo } from '../data/povosTextoCompleto';
 import { arteDaChave } from './bibliotecaCapas';
 import { rotuloMinutos, type BibliotecaItem } from './bibliotecaTipos';
 
@@ -17,6 +18,21 @@ const VEUS = [
   'linear-gradient(190deg, rgba(16,26,44,0.22) 0%, rgba(16,26,44,0.6) 58%, rgba(8,14,26,0.9) 100%)',
 ];
 
+/**
+ * Rótulo de tempos do cartão de entrada de um item: povo com
+ * texto completo mostra os dois tempos (Resumo × Texto
+ * completo), povo sem texto mostra o tempo do Resumo nomeado, e
+ * os demais itens seguem no tempo único de sempre. O tempo do
+ * texto completo vem do registro de Povos pela fonte do item
+ * (fonteId), sem número fixo: lote novo acompanha sozinho.
+ */
+export function rotuloTemposItem(item: BibliotecaItem): string {
+  if (item.colecaoId === 'povos') {
+    return rotuloTemposPovo(item.fonteId, item.minutos);
+  }
+  return rotuloMinutos(item.minutos);
+}
+
 const POSICOES = [
   '50% 30%',
   '50% 15%',
@@ -34,8 +50,9 @@ interface BibliotecaCapaProps {
   /**
    * Tempo exibido na capa, quando difere do item: na leitura de
    * povo, o tempo da aba aberta (Resumo × Texto completo), para a
-   * capa do cabeçalho não contradizer a aba. Sem isto, o tempo do
-   * item (Resumo, nos cartões de entrada).
+   * capa do cabeçalho não contradizer a aba. Sem isto, o cartão
+   * de entrada mostra os tempos do item (rotuloTemposItem: povo
+   * com texto completo mostra Resumo e Texto completo).
    */
   minutos?: number;
 }
@@ -90,8 +107,10 @@ export function BibliotecaCapa({
           {item.titulo}
         </span>
         {mostrarTempo ? (
-          <span className="mt-1 block text-[11px] text-white/85">
-            {rotuloMinutos(minutos ?? item.minutos)}
+          <span className="mt-1 block text-[11px] leading-snug text-white/85">
+            {minutos !== undefined
+              ? rotuloMinutos(minutos)
+              : rotuloTemposItem(item)}
           </span>
         ) : null}
       </span>
@@ -137,7 +156,7 @@ export function BibliotecaPrateleira({
             key={item.id}
             type="button"
             onClick={() => onAbrirItem(item)}
-            aria-label={`Abrir ${item.titulo}, ${item.etiqueta}, ${rotuloMinutos(item.minutos)}`}
+            aria-label={`Abrir ${item.titulo}, ${item.etiqueta}, ${rotuloTemposItem(item)}`}
             className="group relative shrink-0 cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] rounded-md"
           >
             <BibliotecaCapa item={item} />
@@ -147,7 +166,7 @@ export function BibliotecaPrateleira({
                 {item.resumo}
               </span>
               <span className="mt-2 text-[12px] font-semibold text-[#E4C77B]">
-                Abrir · {rotuloMinutos(item.minutos)}
+                Abrir · {rotuloTemposItem(item)}
               </span>
             </span>
           </button>

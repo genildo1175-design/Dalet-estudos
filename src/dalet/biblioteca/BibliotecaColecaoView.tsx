@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { DaletIcon, DaletSearchInput, EmptyState } from '../ui';
 import { oneOf, usePersistedState } from '../core/usePersistedState';
 import { arteDaChave, creditoCompleto } from './bibliotecaCapas';
-import { BibliotecaCapa } from './BibliotecaCapa';
+import { BibliotecaCapa, rotuloTemposItem } from './BibliotecaCapa';
 import {
   estaComecado,
   estaTerminado,
@@ -176,7 +176,7 @@ export function BibliotecaColecaoView({
               key={item.id}
               type="button"
               onClick={() => onAbrirItem(item)}
-              aria-label={`Abrir ${item.titulo}, ${item.etiqueta}, ${rotuloMinutos(item.minutos)}`}
+              aria-label={`Abrir ${item.titulo}, ${item.etiqueta}, ${rotuloTemposItem(item)}`}
               className="cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] rounded-md"
             >
               <BibliotecaCapa item={item} className="w-full" />

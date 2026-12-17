@@ -1,7 +1,11 @@
 import { useMemo, useState } from 'react';
 import { DaletIcon, DaletSearchInput, EmptyState } from '../ui';
 import { arteDaChave, creditoCompleto } from './bibliotecaCapas';
-import { BibliotecaCapa, BibliotecaPrateleira } from './BibliotecaCapa';
+import {
+  BibliotecaCapa,
+  BibliotecaPrateleira,
+  rotuloTemposItem,
+} from './BibliotecaCapa';
 import { BibliotecaHero } from './BibliotecaHero';
 import {
   estaComecado,
@@ -10,7 +14,6 @@ import {
 import {
   BIBLIOTECA_COLECOES,
   normalizarBusca,
-  rotuloMinutos,
   type BibliotecaColecaoId,
   type BibliotecaItem,
 } from './bibliotecaTipos';
@@ -136,7 +139,7 @@ export function BibliotecaLerView({
                   key={item.id}
                   type="button"
                   onClick={() => onAbrirItem(item)}
-                  aria-label={`Abrir ${item.titulo}, ${item.etiqueta}, ${rotuloMinutos(item.minutos)}`}
+                  aria-label={`Abrir ${item.titulo}, ${item.etiqueta}, ${rotuloTemposItem(item)}`}
                   className="cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] rounded-md"
                 >
                   <BibliotecaCapa item={item} className="w-full" />
