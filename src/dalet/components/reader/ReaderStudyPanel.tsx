@@ -50,6 +50,10 @@ import {
 } from '../../core/strongService';
 import type { SectionHeading } from '../../services/sectionHeadingsService';
 import { DaletBottomSheet } from '../../ui/DaletBottomSheet';
+import {
+  loadReaderDisplayPrefs,
+  persistReaderDisplayPrefs,
+} from '../../services/readerDisplayPrefs';
 import { TextoComReferencias } from '../TextoComReferencias';
 import type { ReaderStudyToolRequest } from './readerShared';
 import { ReaderBookSummary } from './ReaderBookSummary';
@@ -853,14 +857,29 @@ function ExegeticalKey(props: PanelProps) {
 
 function OriginalInterlinear(props: PanelProps) {
   const { tokens, notice } = useVerseTokens(props);
-  const [show, setShow] = useState({
-    pronunciation: true,
-    meaning: true,
-    grammar: false,
-    strong: true,
+  // Mesmas preferências da faixa interlinear do Leitor: a escolha
+  // vale nos dois lugares e não reseta ao trocar de versículo.
+  const [show, setShow] = useState(() => {
+    const prefs = loadReaderDisplayPrefs();
+    return {
+      pronunciation: prefs.interlinearTransliteration,
+      meaning: prefs.interlinearMeaning,
+      grammar: prefs.interlinearMorphology,
+      strong: prefs.interlinearStrong,
+    };
   });
   const toggle = (key: keyof typeof show) =>
-    setShow((prev) => ({ ...prev, [key]: !prev[key] }));
+    setShow((prev) => {
+      const next = { ...prev, [key]: !prev[key] };
+      persistReaderDisplayPrefs({
+        ...loadReaderDisplayPrefs(),
+        interlinearTransliteration: next.pronunciation,
+        interlinearMeaning: next.meaning,
+        interlinearMorphology: next.grammar,
+        interlinearStrong: next.strong,
+      });
+      return next;
+    });
 
   return (
     <div className="space-y-4 text-[15px] leading-relaxed">

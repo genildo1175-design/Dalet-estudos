@@ -9,8 +9,6 @@
 import {
   lazy,
   Suspense,
-  useEffect,
-  useState,
   type Dispatch,
   type RefObject,
   type SetStateAction,
@@ -167,21 +165,10 @@ export function ReaderChapterHeader({
   updateFontSize,
   verses,
 }: ReaderChapterHeaderProps) {
-  // Menu Aa "LEITURA": cartão flutuante na web (lg+), folha subindo
-  // de baixo para cima no celular — nunca painel de lado.
-  const [isDesktop, setIsDesktop] = useState<boolean>(
-    () =>
-      typeof window !== 'undefined' &&
-      window.matchMedia('(min-width: 1024px)').matches,
-  );
-  useEffect(() => {
-    const query = window.matchMedia('(min-width: 1024px)');
-    const onChange = () => setIsDesktop(query.matches);
-    onChange();
-    query.addEventListener('change', onChange);
-    return () => query.removeEventListener('change', onChange);
-  }, []);
-
+  // Menu Aa "LEITURA": janela da casca comum, como os outros
+  // painéis (17 dez 2026, pedido de Genildo) — flutuante arrastável,
+  // gaveta ou tela cheia no computador, folha no celular, com cor
+  // de fundo própria ("leitura-aa") salva no aparelho.
   const readingSettings = (
     <ReaderReadingSettings
       fontSizePx={fontSizePx}
@@ -686,27 +673,17 @@ export function ReaderChapterHeader({
           </div>
         </section>
 
-        {/* Menu Aa "LEITURA": cartão flutuante na web, folha de
-            baixo para cima no celular. */}
-        {typographyOpen && isDesktop && (
-          <div
-            role="dialog"
-            aria-label="Leitura — tamanho da letra e aparência"
-            className="absolute right-0 mt-1.5 z-30 max-h-[calc(100dvh-7rem)] w-[38rem] max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-2xl bg-[var(--dalet-surface)] border border-[var(--dalet-border-strong)] px-4 py-3 shadow-xl"
-          >
-            {readingSettings}
-          </div>
-        )}
-        {!isDesktop && (
-          <DaletBottomSheet
-            isOpen={typographyOpen}
-            onClose={() => setTypographyOpen(false)}
-            ariaLabel="Leitura — tamanho da letra e aparência"
-            size="sm"
-          >
-            {readingSettings}
-          </DaletBottomSheet>
-        )}
+        {/* Menu Aa "LEITURA" na casca comum dos painéis. */}
+        <DaletBottomSheet
+          isOpen={typographyOpen}
+          onClose={() => setTypographyOpen(false)}
+          title="Leitura"
+          ariaLabel="Leitura — tamanho da letra e aparência"
+          panelColorId="leitura-aa"
+          size="md"
+        >
+          {readingSettings}
+        </DaletBottomSheet>
 
       </div>
     </>
