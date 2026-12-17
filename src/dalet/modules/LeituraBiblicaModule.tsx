@@ -9,6 +9,8 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type Dispatch,
+  type SetStateAction,
 } from 'react';
 import { DaletIcon } from '../ui';
 import { DaletBackArrow } from '../ui/DaletBackArrow';
@@ -35,11 +37,14 @@ import {
   type ReaderStudyToolRequest,
 } from '../components/reader/readerShared';
 import { recursosLeitorDoModo, useModoApp } from '../core/modoApp';
+import { oneOf, usePersistedState } from '../core/usePersistedState';
 import {
   applyReaderLinkedColor,
   applyReaderTextColor,
   loadReaderDisplayPrefs,
+  loadReaderStudyMode,
   persistReaderDisplayPrefs,
+  persistReaderStudyMode,
   type ReaderDisplayPrefs,
 } from '../services/readerDisplayPrefs';
 import { getBookIdLookupCandidates } from '../services/studyContextBridge';
@@ -48,6 +53,7 @@ import { parseBibleReference } from '../services/advancedSearchService';
 import type { ReaderInterlinearChapter } from '../services/readerInterlinearService';
 import {
   BIBLICAL_BOOKS,
+  VERSE_HIGHLIGHT_OPTIONS,
   type BiblicalBook,
   type ReaderVerse,
   type VerseHighlightTone,
@@ -247,14 +253,28 @@ export default function LeituraBiblicaModule({
   } | null>(null);
   const [typographyOpen, setTypographyOpen] = useState<boolean>(false);
   const [settingsOpen, setSettingsOpen] = useState<boolean>(false);
-  // Modo Estudo (web): entra desligado, sem preferência salva
-  // (Genildo, 14 dez 2026); ele liga pelo interruptor, na sessão.
-  const [studyMode, setStudyMode] = useState<boolean>(false);
+  // Modo Estudo (web): a escolha do interruptor fica salva neste
+  // aparelho e volta igual ao reiniciar (regra de Genildo, 17 dez
+  // 2026, substituindo o "só na sessão" de 14 dez). Sem escolha
+  // salva, entra desligado, como sempre.
+  const [studyMode, setStudyModeState] = useState<boolean>(() =>
+    loadReaderStudyMode(),
+  );
+  const setStudyMode: Dispatch<SetStateAction<boolean>> = (action) => {
+    setStudyModeState((prev) => {
+      const next =
+        typeof action === 'function'
+          ? (action as (value: boolean) => boolean)(prev)
+          : action;
+      persistReaderStudyMode(next);
+      return next;
+    });
+  };
   // No simples o Workspace nem existe: interruptor escondido e
   // motor nunca montado, mesmo se a sessão tinha ligado no Estudo.
   const studyModeEfetivo = recursos.workspace && studyMode;
-  // Workspace do Modo Estudo (Lote 0): configuração na sessão, sem
-  // persistência neste lote; desligar não perde o arranjo.
+  // Workspace do Modo Estudo: o arranjo atual fica salvo neste
+  // aparelho e volta igual ao reiniciar; desligar não perde nada.
   const { config: workspaceConfig, setConfig: setWorkspaceConfig } =
     useWorkspaceLeitor({
       studyMode: studyModeEfetivo,
@@ -408,11 +428,21 @@ export default function LeituraBiblicaModule({
   // topo, marcador/borracha/desfazer e anotação escrita, com o texto
   // visível. Tudo fica neste aparelho, sem sincronização.
   const [annotationMode, setAnnotationMode] = useState<boolean>(false);
-  const [annotationTool, setAnnotationTool] = useState<
+  // Ferramenta e cor do marcador são opções do usuário: voltam
+  // iguais ao reiniciar. O modo ligado em si é passageiro.
+  const [annotationTool, setAnnotationTool] = usePersistedState<
     'marker' | 'eraser' | 'note'
-  >('marker');
+  >(
+    'dalet-reader-annotation-tool-v1',
+    'marker',
+    oneOf(['marker', 'eraser', 'note'] as const),
+  );
   const [annotationTone, setAnnotationTone] =
-    useState<VerseHighlightTone>('gold');
+    usePersistedState<VerseHighlightTone>(
+      'dalet-reader-annotation-tone-v1',
+      'gold',
+      oneOf(VERSE_HIGHLIGHT_OPTIONS.map((option) => option.id)),
+    );
   const [annotationHelpOpen, setAnnotationHelpOpen] = useState<boolean>(false);
   // Alvo congelado ao abrir o editor: na web a janela não é modal e
   // o Leitor atrás pode mudar sem a nota cair no versículo errado.
@@ -2226,6 +2256,7 @@ export default function LeituraBiblicaModule({
         showInlineMarkers={recursos.marcadoresConteudoExtra && displayPrefs.verseMarkers}
         extraContentVerses={extraContentVerses}
         fontFamily={displayPrefs.fontFamily}
+        headingFontFamily={displayPrefs.headingFontFamily}
         cleanReading={displayPrefs.cleanReading}
         lineHeight={displayPrefs.lineSpacingValue}
         interlinearEnabled={recursos.interlinear && displayPrefs.interlinear}
