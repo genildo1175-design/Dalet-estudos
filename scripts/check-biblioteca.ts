@@ -212,11 +212,12 @@ afirmar(!usaCapitularLeitura('O livro de Gênesis'), 'sem capitular: O livro');
 afirmar(usaCapitularLeitura('Este capítulo apresenta'), 'com capitular: Este');
 afirmar(usaCapitularLeitura('“Depois destas coisas'), 'com capitular: “Depois');
 
-// Povos em texto completo (piloto Persas + lotes 1, 2, 3 e 4,
+// Povos em texto completo (piloto Persas + lotes 1, 2, 3, 4 e 5,
 // 17 dez 2026): 15 povos, metadado de Persas, Cananeus,
-// Filisteus, Amorreus, Assírios, Babilônios, Egípcios e
-// Hititas, cobertura calculada 8 de 15, textos montam com
-// palavras conferindo com o metadado e os outros 7 sem texto.
+// Filisteus, Amorreus, Assírios, Babilônios, Egípcios,
+// Hititas e Fenícios, cobertura calculada 9 de 15, textos
+// montam com palavras conferindo com o metadado e os outros
+// 6 sem texto.
 const fontePovos = readFileSync(
   new URL('../src/dalet/civilizations/civilizationsData.ts', import.meta.url),
   'utf8',
@@ -227,18 +228,18 @@ const idsPovos = [...fontePovos.matchAll(/^ {4}id: '([a-z]+)',$/gm)].map(
 afirmar(idsPovos.length === 15, `15 povos no catálogo: ${idsPovos.length}`);
 afirmar(new Set(idsPovos).size === 15, '15 ids de povos únicos');
 afirmar(idsPovos.includes('persas'), 'persas está entre os 15');
-const COM_TEXTO = ['persas', 'cananeus', 'filisteus', 'amorreus', 'assirios', 'babilonios', 'egipcios', 'hititas'];
+const COM_TEXTO = ['persas', 'cananeus', 'filisteus', 'amorreus', 'assirios', 'babilonios', 'egipcios', 'hititas', 'fenicios'];
 afirmar(
-  POVOS_TEXTO_COMPLETO_METAS.length === 8 &&
+  POVOS_TEXTO_COMPLETO_METAS.length === 9 &&
     COM_TEXTO.every((id) =>
       POVOS_TEXTO_COMPLETO_METAS.some((meta) => meta.povoId === id),
     ),
-  'metadado de texto completo: persas + lotes 1, 2, 3 e 4 (hititas)',
+  'metadado de texto completo: persas + lotes 1, 2, 3, 4 e 5 (fenicios)',
 );
 const cobertura = coberturaTextoCompletoPovos(idsPovos.length);
 afirmar(
-  cobertura.comTexto === 8 && cobertura.total === 15,
-  `cobertura calculada 8 de 15: ${cobertura.comTexto} de ${cobertura.total}`,
+  cobertura.comTexto === 9 && cobertura.total === 15,
+  `cobertura calculada 9 de 15: ${cobertura.comTexto} de ${cobertura.total}`,
 );
 const metaPersas = metaTextoCompletoPovo('persas');
 afirmar(Boolean(metaPersas), 'metadado de persas existe');
@@ -302,8 +303,10 @@ afirmar(
     rotuloTemposPovo('egipcios', 1) ===
       'Resumo 1 min · Texto completo 61 min' &&
     rotuloTemposPovo('hititas', 1) ===
-      'Resumo 1 min · Texto completo 36 min',
-  'cartões dos 8 povos com texto: 19/23/9/11/29/11/61/36 min ao lado do Resumo',
+      'Resumo 1 min · Texto completo 36 min' &&
+    rotuloTemposPovo('fenicios', 1) ===
+      'Resumo 1 min · Texto completo 38 min',
+  'cartões dos 9 povos com texto: 19/23/9/11/29/11/61/36/38 min ao lado do Resumo',
 );
 for (const id of idsPovos.filter((id) => !COM_TEXTO.includes(id))) {
   afirmar(
@@ -373,8 +376,9 @@ afirmar(
   palavrasPersas === metaPersas!.palavras,
   `palavras de persas conferem com o metadado: ${palavrasPersas}`,
 );
-// Lotes 1, 2, 3 e 4 (17 dez 2026): Cananeus, Filisteus,
-// Amorreus, Assírios, Babilônios, Egípcios e Hititas montam com títulos/parágrafos do
+// Lotes 1, 2, 3, 4 e 5 (17 dez 2026): Cananeus, Filisteus,
+// Amorreus, Assírios, Babilônios, Egípcios, Hititas e
+// Fenícios montam com títulos/parágrafos do
 // autor, palavras conferindo com o metadado e tempo da aba
 // completa das palavras reais. Babilônios não tem seção
 // LITERATURA no artigo: o último título é o da seção 13.
@@ -386,6 +390,7 @@ const LOTE1 = [
   { id: 'babilonios', partes: 15, paragrafos: 15, minutos: 11, autor: 'T. G. Pinches', paginas: '589–591', ultimo: '13. Os caldeus como homens eruditos:' },
   { id: 'egipcios', partes: 53, paragrafos: 109, minutos: 61, autor: 'W. M. Flinders Petrie', paginas: '906–915', ultimo: 'LITERATURA.' },
   { id: 'hititas', partes: 34, paragrafos: 32, minutos: 36, autor: 'C. R. Conder', paginas: '1395–1402', ultimo: 'LITERATURA.' },
+  { id: 'fenicios', partes: 13, paragrafos: 40, minutos: 38, autor: 'Harvey Porter', paginas: '2386–2391', ultimo: 'BIBLIOGRAFIA.' },
 ];
 for (const esperado of LOTE1) {
   const meta = metaTextoCompletoPovo(esperado.id);

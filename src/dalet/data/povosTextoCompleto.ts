@@ -1,6 +1,6 @@
 /**
- * Povos em texto completo (piloto Persas + lotes 1, 2, 3 e 4,
- * 17 dez 2026; lote 4 LOCAL aguardando aprovação).
+ * Povos em texto completo (piloto Persas + lotes 1, 2, 3, 4 e 5,
+ * 17 dez 2026; lote 5 LOCAL aguardando aprovação).
  *
  * Registro leve e compartilhado: mora em data/ (core) porque as
  * duas telas que o usam são features distintas — Biblioteca
@@ -17,8 +17,8 @@
  *
  * Cobertura honesta: Persas (piloto) + Cananeus, Filisteus e
  * Amorreus (lote 1) + Assírios e Babilônios (lote 2) +
- * Egípcios (lote 3) e Hititas (lote 4) têm texto completo
- * (8 de 15). Os outros 7
+ * Egípcios (lote 3), Hititas (lote 4) e Fenícios (lote 5)
+ * têm texto completo (9 de 15). Os outros 6
  * povos não têm metadado aqui, e a tela mostra estado honesto sem
  * selo, sem crédito e sem promessa de data.
  */
@@ -113,6 +113,13 @@ export const POVOS_TEXTO_COMPLETO_METAS: PovoTextoCompletoMeta[] = [
     credito:
       'C. R. Conder (1848–1910), artigo “HITTITES”, The International Standard Bible Encyclopaedia, edição de 1915, vol. III, pp. 1395–1402. Fonte antiga, de 1915, anterior à decifração plena do hitita: a tese do autor sobre origem e língua dos hititas está superada hoje, mantida como ele a escreveu, sem atualização. Original em domínio público; tradução nossa.',
   },
+  {
+    povoId: 'fenicios',
+    palavras: 6900,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'Harvey Porter (1844/45–1923), artigo “PHOENICIA; PHOENICIANS”, The International Standard Bible Encyclopaedia, edição de 1915, vol. IV, pp. 2386–2391. Fonte antiga, de 1915: datas e juízos são os do autor na época, sem atualização. Original em domínio público; tradução nossa.',
+  },
 ];
 
 const CARREGADORES: Record<
@@ -127,6 +134,7 @@ const CARREGADORES: Record<
   babilonios: () => import('./povos/babilonios'),
   egipcios: () => import('./povos/egipcios'),
   hititas: () => import('./povos/hititas'),
+  fenicios: () => import('./povos/fenicios'),
 };
 
 export function metaTextoCompletoPovo(
