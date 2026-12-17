@@ -7,6 +7,8 @@ import { CivilizationMapCanvas } from './CivilizationMapCanvas';
 import { BIBLICAL_CIVILIZATIONS } from './civilizationsData';
 import {
   coberturaTextoCompletoPovos,
+  minutosResumoPovo,
+  rotuloTemposPovo,
   temTextoCompletoPovo,
 } from '../data/povosTextoCompleto';
 import type {
@@ -251,6 +253,13 @@ export function CivilizationWorkspaceView({
                             </span>
                           </p>
                         ) : null}
+                        <p
+                          className={`text-[11px] mt-1 leading-snug ${
+                            isSelected ? 'text-[#DCE0D7] dark:text-[#C8D1CC]' : 'text-[#5C6458] dark:text-[#A4ADA6]'
+                          }`}
+                        >
+                          {rotuloTemposPovo(civ.id, minutosResumoPovo(civ))}
+                        </p>
                         <p
                           className={`text-xs mt-1 line-clamp-2 leading-relaxed ${
                             isSelected ? 'text-[#DCE0D7] dark:text-[#C8D1CC]' : 'text-[#4A5344] dark:text-[#B5BDB6]'

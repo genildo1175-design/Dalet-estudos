@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { carregarLeituraBiblioteca } from '../biblioteca/bibliotecaAdaptadores';
 import { carregarCatalogoBiblioteca } from '../biblioteca/bibliotecaCatalogo';
-import { BibliotecaCapa } from '../biblioteca/BibliotecaCapa';
+import {
+  BibliotecaCapa,
+  rotuloTemposItem,
+} from '../biblioteca/BibliotecaCapa';
 import {
   BibliotecaColecaoView,
   BibliotecaItemView,
@@ -17,7 +20,6 @@ import {
   type BibliotecaProgressoMapa,
 } from '../biblioteca/bibliotecaProgresso';
 import {
-  rotuloMinutos,
   titulosIndiceLeitura,
   type BibliotecaColecaoId,
   type BibliotecaItem,
@@ -486,7 +488,7 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
               <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">Continuar lendo</h3>
               <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-4">
                 {minhaLeitura.continuar.map((item) => (
-                  <button key={item.id} type="button" onClick={() => lerItem(item)} aria-label={`Continuar ${item.titulo}, ${rotuloMinutos(item.minutos)}`} className="cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] rounded-md">
+                  <button key={item.id} type="button" onClick={() => lerItem(item)} aria-label={`Continuar ${item.titulo}, ${rotuloTemposItem(item)}`} className="cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] rounded-md">
                     <BibliotecaCapa item={item} className="w-full" />
                     <span className="mt-1 block text-xs font-semibold text-[var(--dalet-ink-muted)]">{Math.round((progresso[item.id]?.progresso ?? 0) * 100)}% lido</span>
                   </button>
