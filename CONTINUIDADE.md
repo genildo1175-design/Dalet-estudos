@@ -2411,3 +2411,90 @@ publicação, aguardando aprovação própria para rodar.
 - **Limite:** sem prova visual nem no celular; caber sem cortar na
   tela dele, toque no celular e leitura em cada fonte/cor são
   conferência do olho de Genildo depois de publicar.
+
+## Aa em janela flutuante, fontes de subtítulo e persistência (17 dez 2026)
+
+Pedido de Genildo às 00:09 -03: popup de Leitura (Aa) igual aos
+outros, com janela flutuante; 10 fontes de subtítulos; cor de fundo
+do popup; e a regra: uma vez mudada qualquer opção na aplicação,
+ao reiniciar continua da mesma forma que o usuário deixou, só
+mudando quando o usuário mudar. **Regra do projeto a partir daqui:**
+opção do usuário persiste neste aparelho; estado passageiro
+(navegação, busca digitada, cartão expandido, aba, rascunho) não.
+Preparado localmente sobre o conteúdo de `1909ba0`; publicação
+aprovada por Genildo às 00:14 -03. Os 4 SQL do lote 0003 seguem
+não rastreados e intactos, fora desta publicação.
+
+- **Aa na casca comum (`DaletBottomSheet`), sem janela paralela:**
+  no computador, popup flutuante arrastável pelo cabeçalho (ou
+  setas), fixar como gaveta à direita, tela cheia e fechar — o que
+  a casca dá a todos os painéis; ela **não** tem minimizar nem
+  redimensionar pelas bordas, e clicar fora não fecha (como os
+  outros). No celular, folha de baixo para cima com alça,
+  expandir/restaurar e fechar. Identidade própria de cor
+  `leitura-aa`: o seletor de 15 cores + Padrão do tema mora no
+  cabeçalho, salvo no aparelho. De quebra, o nome da cor agora
+  aparece visível sob cada amostra antes de escolher (achado da
+  verificação das cores), grade 3×5 com toque de 44px.
+- **10 fontes de subtítulo:** mesmos modelos do texto (Clássica,
+  Moderna, Confortável, Elegante, Livro, Jornal, Humanista,
+  Redonda, Do aparelho, Mono espaçada), sem baixar fonte nova,
+  prévia na própria fonte, escolha separada salva no aparelho.
+  Sem escolha salva, nasce igual à fonte do texto — visual de
+  sempre, sem salto. Vale nos subtítulos de seção entre versículos
+  do Leitor (único lugar onde o subtítulo aparece como texto; no
+  painel de estudo só há a contagem de seções). Leitura limpa
+  mantém a cor única sem perder a fonte escolhida.
+- **O que não persistia e passou a persistir:** modo
+  (flutuante/gaveta), posição, tela cheia e altura da folha de
+  **cada painel** da casca comum, por identidade estável, só
+  gravando em gesto do usuário (`ui/windowState.ts`,
+  `dalet-window-state-v1`); interruptor Modo Estudo do Leitor
+  (substitui o "só na sessão" de 14 dez; sem escolha salva entra
+  desligado); arranjo atual do Workspace inteiro (modelo, painéis,
+  proporções, janelas flutuantes com posição/tamanho/minimizar,
+  sincronização, pintura das palavras ligadas), gravado a cada
+  mudança em chave separada dos ambientes salvos, respeitando a
+  política de abertura escolhida (padrão/inicial continuam
+  mandando; "último usado" volta ao arranjo atual); ferramenta e
+  cor do marcador de anotação; favoritos e recentes da inicial e
+  menu lateral do shell recolhido; interlinear do painel de estudo
+  e do módulo Bíblia Interlinear unificado nas mesmas prefs da
+  faixa do Leitor (ordem original/português em chave própria;
+  único padrão que muda: morfologia do módulo nasce desligada,
+  como na faixa); época e rota do Atlas; nível do quiz; modo do
+  Assistente; aba Resumo × Texto completo do Henry; comparador de
+  traduções (vista, destacar diferenças, tradução base);
+  concordância (casamento e ordenação); modos de vista de
+  cronologia, genealogias, calendário, simbolismo, morfologia e
+  sintaxe; ordenação da Biblioteca; tradução e "incluir
+  variações" da Palavra na Bíblia; interruptores exata/relacionadas
+  da Pesquisa Avançada; modo de busca do Dicionário Strong; área e
+  filtro de gramática do Laboratório de Idiomas. Ajudante genérico
+  `core/usePersistedState.ts`; onde a navegação força um valor
+  (destino da busca, foco inicial, histórico), ela troca na hora
+  sem apagar a escolha salva — só o toque do usuário grava.
+- **Já persistia, conferido na auditoria:** tudo do menu Aa
+  (tamanho, fontes, cores, fundo/tema, leitura limpa, marcadores,
+  espaçamento), interlinear da faixa, edição ARC/CVC e última
+  posição, cor de cada painel, tema, letra do aplicativo, modo
+  Simples/Estudo, fundo do Atlas, narração (velocidade/voz),
+  música, ambientes salvos do Workspace, destaques, favoritos,
+  notas e histórico.
+- **Fora da regra, com motivo:** navegação e abas em geral, chip de
+  área da busca universal, busca digitada e resultados, filtros de
+  listagem e de livro/testamento, cartões/autores expandidos,
+  seleção de versículo/palavra, rascunhos, zoom/centro do mapa,
+  barra de música/narração aberta, modo de anotação ligado.
+  Decisão de Genildo se quiser diferente: seleção de traduções do
+  comparador e área hebraico/grego do Dicionário Strong ficaram de
+  fora por seguirem o contexto.
+- **Provas:** `npm run check` inteiro verde, com prova nova
+  `scripts/check-persistencia.ts` (16 verificações: 10 fontes de
+  subtítulo e migração, janela gravada/relida/mesclada, Modo
+  Estudo, arranjo do Workspace, ajudante genérico, Aa na casca com
+  cor própria e nome visível). Pacote inicial 364,71 → 366,95 kB
+  (memória de janela e ajudante de opções na casca); Leitor
+  163,57 kB preguiçoso. Sem prova visual nem no celular: arrastar,
+  gaveta, tela cheia, folha no celular e reler ao reiniciar são
+  conferência do olho de Genildo depois de publicar.
