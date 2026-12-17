@@ -212,12 +212,12 @@ afirmar(!usaCapitularLeitura('O livro de Gênesis'), 'sem capitular: O livro');
 afirmar(usaCapitularLeitura('Este capítulo apresenta'), 'com capitular: Este');
 afirmar(usaCapitularLeitura('“Depois destas coisas'), 'com capitular: “Depois');
 
-// Povos em texto completo (piloto Persas + lotes 1, 2, 3, 4, 5 e 6,
-// 17 dez 2026): 15 povos, metadado de Persas, Cananeus,
+// Povos em texto completo (piloto Persas + lotes 1, 2, 3, 4, 5, 6
+// e 7, 17 dez 2026): 15 povos, metadado de Persas, Cananeus,
 // Filisteus, Amorreus, Assírios, Babilônios, Egípcios,
-// Hititas, Fenícios, Moabitas e Edomitas, cobertura calculada
-// 11 de 15, textos montam com palavras conferindo com o
-// metadado e os outros 4 sem texto.
+// Hititas, Fenícios, Moabitas, Edomitas, Amonitas e
+// Midianitas, cobertura calculada 13 de 15, textos montam com
+// palavras conferindo com o metadado e os outros 2 sem texto.
 const fontePovos = readFileSync(
   new URL('../src/dalet/civilizations/civilizationsData.ts', import.meta.url),
   'utf8',
@@ -228,18 +228,18 @@ const idsPovos = [...fontePovos.matchAll(/^ {4}id: '([a-z]+)',$/gm)].map(
 afirmar(idsPovos.length === 15, `15 povos no catálogo: ${idsPovos.length}`);
 afirmar(new Set(idsPovos).size === 15, '15 ids de povos únicos');
 afirmar(idsPovos.includes('persas'), 'persas está entre os 15');
-const COM_TEXTO = ['persas', 'cananeus', 'filisteus', 'amorreus', 'assirios', 'babilonios', 'egipcios', 'hititas', 'fenicios', 'moabitas', 'edomitas'];
+const COM_TEXTO = ['persas', 'cananeus', 'filisteus', 'amorreus', 'assirios', 'babilonios', 'egipcios', 'hititas', 'fenicios', 'moabitas', 'edomitas', 'amonitas', 'midianitas'];
 afirmar(
-  POVOS_TEXTO_COMPLETO_METAS.length === 11 &&
+  POVOS_TEXTO_COMPLETO_METAS.length === 13 &&
     COM_TEXTO.every((id) =>
       POVOS_TEXTO_COMPLETO_METAS.some((meta) => meta.povoId === id),
     ),
-  'metadado de texto completo: persas + lotes 1, 2, 3, 4, 5 e 6 (moabitas, edomitas)',
+  'metadado de texto completo: persas + lotes 1, 2, 3, 4, 5, 6 e 7 (amonitas, midianitas)',
 );
 const cobertura = coberturaTextoCompletoPovos(idsPovos.length);
 afirmar(
-  cobertura.comTexto === 11 && cobertura.total === 15,
-  `cobertura calculada 11 de 15: ${cobertura.comTexto} de ${cobertura.total}`,
+  cobertura.comTexto === 13 && cobertura.total === 15,
+  `cobertura calculada 13 de 15: ${cobertura.comTexto} de ${cobertura.total}`,
 );
 const metaPersas = metaTextoCompletoPovo('persas');
 afirmar(Boolean(metaPersas), 'metadado de persas existe');
@@ -309,8 +309,12 @@ afirmar(
     rotuloTemposPovo('moabitas', 1) ===
       'Resumo 1 min · Texto completo 11 min' &&
     rotuloTemposPovo('edomitas', 1) ===
-      'Resumo 1 min · Texto completo 8 min',
-  'cartões dos 11 povos com texto: 19/23/9/11/29/11/61/36/38/11/8 min ao lado do Resumo',
+      'Resumo 1 min · Texto completo 8 min' &&
+    rotuloTemposPovo('amonitas', 1) ===
+      'Resumo 1 min · Texto completo 10 min' &&
+    rotuloTemposPovo('midianitas', 1) ===
+      'Resumo 1 min · Texto completo 11 min',
+  'cartões dos 13 povos com texto: 19/23/9/11/29/11/61/36/38/11/8/10/11 min ao lado do Resumo',
 );
 for (const id of idsPovos.filter((id) => !COM_TEXTO.includes(id))) {
   afirmar(
@@ -380,23 +384,26 @@ afirmar(
   palavrasPersas === metaPersas!.palavras,
   `palavras de persas conferem com o metadado: ${palavrasPersas}`,
 );
-// Lotes 1, 2, 3, 4, 5 e 6 (17 dez 2026): Cananeus, Filisteus,
+// Lotes 1, 2, 3, 4, 5, 6 e 7 (17 dez 2026): Cananeus, Filisteus,
 // Amorreus, Assírios, Babilônios, Egípcios, Hititas,
-// Fenícios, Moabitas e Edomitas montam com títulos/parágrafos do
+// Fenícios, Moabitas, Edomitas, Amonitas e Midianitas montam
+// com títulos/parágrafos do
 // autor, palavras conferindo com o metadado e tempo da aba
 // completa das palavras reais. Babilônios não tem seção
 // LITERATURA no artigo: o último título é o da seção 13.
 const LOTE1 = [
-  { id: 'cananeus', partes: 17, paragrafos: 18, minutos: 19, autor: 'A. H. Sayce', paginas: '549–552', ultimo: 'LITERATURA.' },
-  { id: 'filisteus', partes: 21, paragrafos: 19, minutos: 23, autor: 'C. R. Conder', paginas: '2376–2380', ultimo: 'LITERATURA.' },
-  { id: 'amorreus', partes: 6, paragrafos: 10, minutos: 9, autor: 'A. H. Sayce', paginas: 'vol. I', ultimo: 'LITERATURA.' },
-  { id: 'assirios', partes: 19, paragrafos: 23, minutos: 29, autor: 'A. H. Sayce', paginas: '290–295', ultimo: 'LITERATURA.' },
-  { id: 'babilonios', partes: 15, paragrafos: 15, minutos: 11, autor: 'T. G. Pinches', paginas: '589–591', ultimo: '13. Os caldeus como homens eruditos:' },
-  { id: 'egipcios', partes: 53, paragrafos: 109, minutos: 61, autor: 'W. M. Flinders Petrie', paginas: '906–915', ultimo: 'LITERATURA.' },
-  { id: 'hititas', partes: 34, paragrafos: 32, minutos: 36, autor: 'C. R. Conder', paginas: '1395–1402', ultimo: 'LITERATURA.' },
-  { id: 'fenicios', partes: 13, paragrafos: 40, minutos: 38, autor: 'Harvey Porter', paginas: '2386–2391', ultimo: 'BIBLIOGRAFIA.' },
-  { id: 'moabitas', partes: 5, paragrafos: 7, minutos: 11, autor: 'Harvey Porter', paginas: '2069–2071', ultimo: 'BIBLIOGRAFIA.' },
-  { id: 'edomitas', partes: 5, paragrafos: 7, minutos: 8, autor: 'William Ewing', paginas: '899–900', ultimo: '5. Idumeia e os idumeus:' },
+  { id: 'cananeus', partes: 17, paragrafos: 18, minutos: 19, ano: '1915', autor: 'A. H. Sayce', paginas: '549–552', ultimo: 'LITERATURA.' },
+  { id: 'filisteus', partes: 21, paragrafos: 19, minutos: 23, ano: '1915', autor: 'C. R. Conder', paginas: '2376–2380', ultimo: 'LITERATURA.' },
+  { id: 'amorreus', partes: 6, paragrafos: 10, minutos: 9, ano: '1915', autor: 'A. H. Sayce', paginas: 'vol. I', ultimo: 'LITERATURA.' },
+  { id: 'assirios', partes: 19, paragrafos: 23, minutos: 29, ano: '1915', autor: 'A. H. Sayce', paginas: '290–295', ultimo: 'LITERATURA.' },
+  { id: 'babilonios', partes: 15, paragrafos: 15, minutos: 11, ano: '1915', autor: 'T. G. Pinches', paginas: '589–591', ultimo: '13. Os caldeus como homens eruditos:' },
+  { id: 'egipcios', partes: 53, paragrafos: 109, minutos: 61, ano: '1915', autor: 'W. M. Flinders Petrie', paginas: '906–915', ultimo: 'LITERATURA.' },
+  { id: 'hititas', partes: 34, paragrafos: 32, minutos: 36, ano: '1915', autor: 'C. R. Conder', paginas: '1395–1402', ultimo: 'LITERATURA.' },
+  { id: 'fenicios', partes: 13, paragrafos: 40, minutos: 38, ano: '1915', autor: 'Harvey Porter', paginas: '2386–2391', ultimo: 'BIBLIOGRAFIA.' },
+  { id: 'moabitas', partes: 5, paragrafos: 7, minutos: 11, ano: '1915', autor: 'Harvey Porter', paginas: '2069–2071', ultimo: 'BIBLIOGRAFIA.' },
+  { id: 'edomitas', partes: 5, paragrafos: 7, minutos: 8, ano: '1915', autor: 'William Ewing', paginas: '899–900', ultimo: '5. Idumeia e os idumeus:' },
+  { id: 'amonitas', partes: 5, paragrafos: 12, minutos: 10, ano: '1901', autor: 'Kaufmann Kohler', conclusao: 'W. Max Müller e Kaufmann Kohler', paginas: '523–525', ultimo: 'Amonitas e judeus casam-se entre si. —Na literatura rabínica:' },
+  { id: 'midianitas', partes: 2, paragrafos: 19, minutos: 11, ano: '1898–1904', autor: 'Arthur Thomas Chapman', paginas: '365–366', ultimo: 'Extensão e posição do território' },
 ];
 for (const esperado of LOTE1) {
   const meta = metaTextoCompletoPovo(esperado.id);
@@ -404,9 +411,9 @@ for (const esperado of LOTE1) {
   afirmar(
     meta!.selo === 'Tradução por IA · não revisada' &&
       meta!.credito.includes(esperado.autor) &&
-      meta!.credito.includes('1915') &&
+      meta!.credito.includes(esperado.ano) &&
       meta!.credito.includes(esperado.paginas),
-    `selo e crédito de ${esperado.id} com obra/autor/ano e aviso de 1915`,
+    `selo e crédito de ${esperado.id} com obra/autor/ano e aviso de fonte antiga`,
   );
   afirmar(
     minutosAbaPovo(esperado.id, 'completo', 1) === esperado.minutos &&
@@ -420,7 +427,7 @@ for (const esperado of LOTE1) {
     texto!.partes.length === esperado.partes &&
       paragrafos.length === esperado.paragrafos &&
       texto!.partes[texto!.partes.length - 1].titulo === esperado.ultimo &&
-      texto!.conclusao === esperado.autor,
+      texto!.conclusao === (esperado.conclusao ?? esperado.autor),
     `${esperado.id}: ${esperado.partes} títulos, ${esperado.paragrafos} parágrafos, assinatura`,
   );
   const palavras = [

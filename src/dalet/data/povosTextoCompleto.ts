@@ -1,6 +1,6 @@
 /**
- * Povos em texto completo (piloto Persas + lotes 1, 2, 3, 4, 5 e 6,
- * 17 dez 2026; lote 6 LOCAL aguardando aprovação).
+ * Povos em texto completo (piloto Persas + lotes 1, 2, 3, 4, 5, 6 e 7,
+ * 17 dez 2026; lote 7 LOCAL aguardando aprovação).
  *
  * Registro leve e compartilhado: mora em data/ (core) porque as
  * duas telas que o usam são features distintas — Biblioteca
@@ -18,8 +18,9 @@
  * Cobertura honesta: Persas (piloto) + Cananeus, Filisteus e
  * Amorreus (lote 1) + Assírios e Babilônios (lote 2) +
  * Egípcios (lote 3), Hititas (lote 4), Fenícios (lote 5) e
- * Moabitas e Edomitas (lote 6) têm texto completo (11 de 15).
- * Os outros 4
+ * Moabitas e Edomitas (lote 6) e Amonitas e Midianitas
+ * (lote 7, versões maiores: Jewish Encyclopedia e Hastings)
+ * têm texto completo (13 de 15). Os outros 2
  * povos não têm metadado aqui, e a tela mostra estado honesto sem
  * selo, sem crédito e sem promessa de data.
  */
@@ -135,6 +136,20 @@ export const POVOS_TEXTO_COMPLETO_METAS: PovoTextoCompletoMeta[] = [
     credito:
       'William Ewing (1857–1932), artigo “EDOM, EDOMITES”, The International Standard Bible Encyclopaedia, edição de 1915, vol. II, pp. 899–900. Fonte antiga, de 1915: datas e juízos são os do autor na época, sem atualização. Original em domínio público; tradução nossa.',
   },
+  {
+    povoId: 'amonitas',
+    palavras: 1795,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'W. Max Müller (1862–1919) e Kaufmann Kohler (1843–1926), artigo “AMMON, AMMONITES”, The Jewish Encyclopedia, edição original de 1901–1906, vol. I, 1901, pp. 523–525. Fonte antiga, de 1901: datas, grafias e juízos são os dos autores na época, sem atualização. Original em domínio público; tradução nossa.',
+  },
+  {
+    povoId: 'midianitas',
+    palavras: 2061,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'Arthur Thomas Chapman (1840–1913), artigo “MIDIAN, MIDIANITES”, A Dictionary of the Bible, editado por James Hastings, primeira edição de 1898–1904, vol. III, pp. 365–366. Fonte antiga, do início do século XX: o tom analítico/crítico do autor e as teses da época foram mantidos, sem atualização. Original em domínio público; tradução nossa.',
+  },
 ];
 
 const CARREGADORES: Record<
@@ -152,6 +167,8 @@ const CARREGADORES: Record<
   fenicios: () => import('./povos/fenicios'),
   moabitas: () => import('./povos/moabitas'),
   edomitas: () => import('./povos/edomitas'),
+  amonitas: () => import('./povos/amonitas'),
+  midianitas: () => import('./povos/midianitas'),
 };
 
 export function metaTextoCompletoPovo(
