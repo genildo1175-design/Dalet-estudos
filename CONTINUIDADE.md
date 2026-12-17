@@ -2925,3 +2925,64 @@ manuscritas não mexidas.
   tempo do Resumo e ligação dos cartões à fonte única). Os 4 SQL
   do lote 0003 conferidos por hash antes e depois, intactos.
   Sem prova visual nem no celular.
+
+## Povos lote 2 — Assírios e Babilônios em texto completo (17 dez 2026, publicação aprovada)
+
+Pedido de Genildo às 07:47 -03: lote 2 de Povos, sem publicar.
+Publicação aprovada por Genildo às 07:51 -03.
+Fechamento sem Persas (já no piloto) e sem presumir Gregos ou
+Romanos: impérios do norte e do leste restantes da auditoria.
+Preparado localmente sobre o conteúdo publicado em `a41931e`,
+sem SQL. Os 4 SQL do lote 0003 do Henry seguem não rastreados
+e intactos, separados desta etapa; fontes manuscritas e
+defeitos registrados fora do escopo não mexidos.
+
+- **Assírios:** "ASSYRIA", A. H. Sayce (1845–1933), ISBE
+  edição de 1915, vol. I, pp. 290–295, conferido no exemplar
+  impresso de 1915 (Internet Archive) colacionado com
+  transcrições do mesmo texto. Original 5.098 palavras,
+  tradução integral nossa por IA 5.139, 49 blocos dos dois
+  lados (1 verbete, sumário de 19 linhas, 19 títulos, 24
+  parágrafos contando o de abertura, 0 tabelas, 3 legendas,
+  1 assinatura). Texto no app: 5.262 palavras, Texto
+  completo 29 min. As 3 legendas do impresso, omitidas nas
+  transcrições, declaradas em fontes sem imagem, com a
+  posição em que interrompem os parágrafos. "Palestina" do
+  impresso mantida onde uma transcrição troca por "Israel".
+  Datas e juízos de 1915 mantidos sem suavizar (queda de
+  Nínive em 606 a.C., "cruéis e ferozes", "como os turcos
+  otomanos", expedição alemã "atualmente" trabalhando).
+- **Babilônios (Caldeus):** "CHALDEA; CHALDEANS", T. G.
+  Pinches (1856–1934), ISBE 1915, vol. I, pp. 589–591,
+  conferido no exemplar impresso de 1915 (Internet Archive,
+  texto OCR integral, sem leitura visual das imagens das
+  páginas) colacionado com transcrições do mesmo texto. É o
+  artigo seguro; o "BABYLONIA" maior segue fora por autoria
+  não confirmada. Original 1.965 palavras, tradução 1.909,
+  34 blocos dos dois lados (1 verbete, sumário de 15 linhas,
+  15 títulos, 16 parágrafos contando o de abertura e o bloco
+  de remissões, 0 tabelas, 0 legendas, 1 assinatura; sem
+  seção LITERATURA no artigo). Texto no app: 1.945 palavras,
+  Texto completo 11 min. Datas e juízos de 1915 mantidos sem
+  suavizar.
+- **Tela:** entram pela estrutura do piloto, um arquivo de
+  texto, metadado e carregador preguiçoso por povo; abas
+  Resumo × Texto completo nos dois lugares, tempo do
+  cabeçalho e do cartão seguindo as palavras reais, cobertura
+  calculada 6 de 15, outros 9 em estado honesto. Selo
+  "Tradução por IA · não revisada", crédito com obra, autor,
+  ano e aviso de fonte antiga, uma vez só por leitura.
+- **Arquivos:** `src/dalet/data/povos/assirios.ts`,
+  `src/dalet/data/povos/babilonios.ts` (novos),
+  `src/dalet/data/povosTextoCompleto.ts` (metadados e
+  carregadores), `src/dalet/components/PovoLeituraAbas.tsx`
+  (comentário de cobertura), `scripts/check-biblioteca.ts` e
+  esta seção. Traduções legíveis fora do repositório em
+  `~/workspace/povos-piloto/` para conferência de Genildo.
+- **Provas:** `npm run check` inteiro verde; biblioteca com 353
+  verificações (cobertura 6 de 15, palavras e tempos por aba e
+  no cartão dos dois novos, 9 sem texto em estado honesto).
+  Chunks próprios fora do pacote inicial (367.131 bytes, igual
+  ao lote 1): assirios 34.180 e babilonios 13.286 bytes. Os 4
+  SQL do lote 0003 conferidos por hash antes e depois,
+  intactos. Sem prova visual nem no celular.
