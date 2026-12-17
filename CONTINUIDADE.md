@@ -4320,3 +4320,108 @@ desta etapa, fora dela.
   18:11 -03** (GitHub + deploy de produção na Vercel, sem SQL).
   Lote 0003 do Henry segue **LOCAL**, aguardando aprovação
   própria para rodar, fora desta etapa.
+
+## Correção do editor do versículo — publicação aprovada por Genildo em 17 dez 2026 às 18:53 -03
+
+Preparada localmente sobre a `main` publicada em `78ee240`
+(anotação do versículo), a partir dos defeitos da verificação
+visual em computador 1600 × 739, e com **publicação aprovada por
+Genildo em 17 dez 2026 às 18:53 -03** (GitHub + deploy de
+produção na Vercel, sem SQL). A cópia local
+segue misturando arquivos já publicados (não foi resetada);
+trabalhou-se sobre o estado atual e a lista abaixo é só a
+mudança real desta correção. Lote 0003 do Henry segue **LOCAL**,
+aguardando aprovação separada para rodar; os 4 SQL em
+`supabase/data/henry-completo/lote-0003-genesis-3-parte-01.sql` a
+`parte-04.sql` ficaram intactos e fora da etapa, conferidos por
+SHA-256 antes e depois (iguais).
+
+### O que corrigiu
+
+1. **Modo certo em toda superfície (principal):** a causa era o
+   modo vir por prop de cada superfície — inclusive
+   `modoEstudo` fixo no painel do Workspace —, então no Simples o
+   editor abriu como Estudo, com título "Caderno de Anotações ·
+   Modo Estudo" e ferramentas avançadas. Agora o editor lê o modo
+   do aplicativo direto da fonte única (`useModoApp` em
+   `core/modoApp.ts`), sem prop: versículo no Leitor, faixa do
+   capítulo, Caderno e painel do Workspace abrem sempre no modo
+   certo, sem inverso. Título nomeia o modo nos dois ("· Modo
+   Simples" / "· Modo Estudo" na folha do versículo, no cabeçalho
+   do editor e no topo do Caderno). Simples enxuto de verdade:
+   título, referência, texto formatado, voz, salvar e "Mais
+   opções" com pasta/etiquetas/lembrete/anexo (fixar foi para
+   dentro dela); vazamentos fechados — quadro/mapa mental,
+   histórico, campos de palavra/citação/bibliografia/evento,
+   exportações/compartilhar/imprimir e atalho do Caderno só no
+   Estudo. Estudo avançado inteiro no mesmo editor: projeto,
+   modelos/esboço, ficha Strong, ligações, quadro, linha do
+   tempo, citação, bibliografia, tarefas, tabelas, desenho,
+   lugares do Atlas, anexos, histórico, IA com selo e
+   exportações/slides. Sem duplicar editor nem base: base única
+   `dalet_caderno_v1` continua.
+2. **Amarelo vivo de verdade:** o tom claro era ocre/marrom
+   (`#8F6200`) e a marca, amarelo pálido (`#FFF176`). Declaração
+   honesta, também na tela da barra de formatação: fonte amarela
+   pura (`#FFEA00`) não tem contraste em fundo claro (provado por
+   script, < 4,5:1). No claro, "fonte amarelo vivo" vira
+   marca-texto amarelo vivo com texto escuro; no escuro, a fonte
+   é o amarelo vivo puro. Marca-texto amarelo vivo (`#FFEA00`)
+   nos dois fundos, sempre com texto escuro. Vale na leitura, no
+   editor e nas exportações texto/Word/PDF/slides. Outras cores
+   vivas e a paleta ficam; contraste ≥ 4,5:1 provado por script.
+3. **Barrinha fecha:** tocar de novo no mesmo versículo (número
+   ou texto) fecha — antes o número nunca alternava —, Escape
+   fecha e tocar fora fecha; tocar em outro versículo troca a
+   seleção/barrinha para ele. Com folha/editor/popover aberto,
+   Escape e toque são daquela camada, não da barrinha atrás.
+   Destaque, favorito, anotar e Estudo & Exegese intactos.
+4. **Rodapé fixo do editor:** cancelar/salvar sempre visíveis,
+   rolagem só no meio do editor, sem rolagem horizontal — na
+   folha do versículo o editor preenche a altura da folha; nas
+   outras superfícies a altura tem teto de tela
+   (`100dvh - 112px`). Aviso de salvar aparece no rodapé, visível.
+
+### Arquivos da etapa
+
+- `src/dalet/components/caderno/CadernoEditor.tsx` (modo da
+  fonte única, Simples enxuto sem vazamento, rodapé fixo),
+  `src/dalet/components/caderno/CadernoTextoEditor.tsx` (amostra
+  e declaração do amarelo),
+  `src/dalet/components/reader/ReaderCadernoVersiculo.tsx`
+  (título com o modo certo, folha sem rolagem própria),
+  `ReaderCadernoCapitulo.tsx` e
+  `src/dalet/workspace/panels/CadernoPanel.tsx` (sem prop/fixo de
+  modo), `src/dalet/modules/NotasEstudoModule.tsx` (idem + modo
+  no topo), `src/dalet/modules/LeituraBiblicaModule.tsx`
+  (barrinha fecha/troca, sem passar modo),
+  `src/dalet/components/reader/ReaderVerseList.tsx` (marca da
+  barrinha no DOM), `readerShared.ts` (decisão pura do toque),
+  `src/dalet/core/cadernoFormato.ts` (amarelo vivo + fundo
+  declarado), `src/dalet/core/cadernoSlides.ts` (amarelo como
+  marca nos slides), `src/styles/dalet-theme.css` (tons e regra
+  do amarelo por tema/painel), `scripts/check-caderno.ts` (prova
+  estendida) e esta seção. Sem `.env`, chaves, `node_modules/`,
+  `dist/`, prints, binários nem `package-lock` na lista.
+
+### Provas e limites honestos
+
+- `npm run check` inteiro verde (fronteiras, servidor, portal,
+  Strong, referências, destinos, semântica, modo, biblioteca,
+  comentários, Henry, cores, leitura, persistência, áudio,
+  Caderno, tipos e build), com a prova do Caderno em 85
+  verificações (72 anteriores + 13 novas: modo da fonte única e
+  nenhuma superfície passando/fixando modo, título com o modo,
+  Simples sem vazamento, Estudo completo na base única, amarelo
+  vivo sem ocre, contraste declarado e provado, CSS e exportação
+  do amarelo, barrinha fecha/troca/Escape/fora com ações
+  intactas e rodapé fixo com rolagem só no meio).
+- **Não testado:** prova visual nova (nem em 1600 × 739) e
+  celular de Genildo (editor enxuto no Simples e avançado no
+  Estudo em cada superfície, amarelo vivo em fundo claro e
+  escuro, fechar a barrinha com o dedo, rodapé visível em tela
+  baixa). O que só o olho prova não foi declarado feito.
+- Etapa com **publicação aprovada por Genildo em 17 dez 2026 às
+  18:53 -03** (GitHub + deploy de produção na Vercel, sem SQL).
+  Lote 0003 do Henry segue **LOCAL**, aguardando aprovação
+  própria para rodar, fora desta etapa.
