@@ -1,5 +1,7 @@
 import {
+  Suspense,
   createContext,
+  lazy,
   useContext,
   useEffect,
   useId,
@@ -14,6 +16,13 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { DaletIcon } from './DaletIcons';
+
+// Seletor de cor do painel: preguiçoso, só baixa ao abrir um painel.
+const PanelColorPicker = lazy(() =>
+  import('./PanelColorPicker').then((module) => ({
+    default: module.PanelColorPicker,
+  })),
+);
 
 export type DaletBottomSheetSize = 'sm' | 'md' | 'lg' | 'xl';
 
@@ -80,6 +89,13 @@ export interface DaletBottomSheetProps {
   defaultExpanded?: boolean;
   ariaLabel?: string;
   headerExtra?: ReactNode;
+  /**
+   * Identidade do painel para a cor de fundo escolhida pelo usuário
+   * (panelColors.ts). Sem ela, a identidade sai do rótulo acessível
+   * ou do título, sem números — o mesmo painel mantém a cor entre
+   * capítulos e passagens. Cada painel guarda a própria cor.
+   */
+  panelColorId?: string;
   footer?: ReactNode;
   contentClassName?: string;
   bodyScroll?: boolean;
@@ -287,6 +303,24 @@ function useIsWebWidth(): boolean {
 }
 
 /**
+ * Identidade do painel para a cor quando quem chama não passa uma:
+ * rótulo acessível (ou título) sem acento e sem números, para o
+ * mesmo painel manter a cor entre capítulos. Cópia mínima de
+ * `panelColorIdFromLabel` (panelColors.ts), para a casca não
+ * importar o módulo de cores no pacote inicial.
+ */
+function panelColorSlug(label: string | undefined): string {
+  const slug = (label ?? 'painel')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[0-9]+/g, '')
+    .replace(/[^a-z]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return slug || 'painel';
+}
+
+/**
  * Casca comum de todas as janelas da plataforma DALET ESTUDOS.
  *
  * Celular (<1024px), exatamente como sempre: folha que abre
@@ -312,6 +346,7 @@ export function DaletBottomSheet({
   defaultExpanded = false,
   ariaLabel,
   headerExtra,
+  panelColorId,
   footer,
   contentClassName = 'p-4 sm:p-5',
   bodyScroll = true,
@@ -323,6 +358,38 @@ export function DaletBottomSheet({
 }: DaletBottomSheetProps) {
   const isWeb = useIsWebWidth();
   const windowId = useId();
+  // Cor de fundo deste painel (escolha do usuário, salva no aparelho).
+  // O módulo de cores é preguiçoso como o seletor: a casca mora no
+  // pacote inicial e não pode pesar a abertura do aplicativo. A cor
+  // salva entra logo após abrir o painel, sem bloquear a leitura.
+  const colorPanelId = panelColorId ?? panelColorSlug(ariaLabel ?? title);
+  const [colorStyle, setColorStyle] = useState<
+    ReturnType<typeof import('./panelColors').panelColorStyle> | undefined
+  >(undefined);
+  useEffect(() => {
+    let alive = true;
+    let unsubscribe: (() => void) | undefined;
+    void import('./panelColors').then((module) => {
+      if (!alive) return;
+      const apply = () => {
+        const color = module.panelColorById(
+          module.getPanelColorId(colorPanelId),
+        );
+        setColorStyle(color ? module.panelColorStyle(color) : undefined);
+      };
+      apply();
+      unsubscribe = module.subscribePanelColorChanges(apply);
+    });
+    return () => {
+      alive = false;
+      unsubscribe?.();
+    };
+  }, [colorPanelId]);
+  const colorPicker = (
+    <Suspense fallback={null}>
+      <PanelColorPicker panelId={colorPanelId} />
+    </Suspense>
+  );
   // Re-renderiza quando outra janela abre/fecha/sobe/troca de modo.
   useSyncExternalStore(subscribeRegistry, getRegistryVersion, getRegistryVersion);
 
@@ -736,6 +803,7 @@ export function DaletBottomSheet({
         {/* Painel inferior responsivo */}
         <div
           ref={sheetPanelRef}
+          style={colorStyle}
           className={`dalet-bottom-sheet-panel relative z-10 flex w-full min-w-0 ${SIZE_CLASSES[size]} ${heightClasses} flex-col rounded-t-2xl bg-[var(--dalet-surface)] border-t border-x border-[var(--dalet-border-strong)] shadow-2xl overflow-hidden ${
             isDragging
               ? 'transition-none'
@@ -779,6 +847,7 @@ export function DaletBottomSheet({
 
                 <div className="flex items-center gap-1 shrink-0">
                   {headerExtra}
+                  {colorPicker}
 
                   <button
                     type="button"
@@ -1078,7 +1147,7 @@ export function DaletBottomSheet({
             ? 'dalet-window-drawer right-0 top-0 h-dvh border-l border-[var(--dalet-border-strong)]'
             : 'dalet-window-popup rounded-2xl border border-[var(--dalet-border-strong)] shadow-2xl'
       } ${isMoving ? 'dalet-window-moving' : ''}`}
-      style={{ ...popupStyle, zIndex: daletWindowZIndex(windowId) }}
+      style={{ ...popupStyle, ...colorStyle, zIndex: daletWindowZIndex(windowId) }}
     >
       <DaletWindowContext.Provider value={windowState}>
         {/* Cabeçalho: alça de arraste do popup, título não selecionável */}
@@ -1118,6 +1187,7 @@ export function DaletBottomSheet({
 
             <div className="flex items-center gap-1 shrink-0">
               {headerExtra}
+              {colorPicker}
 
               {!isFullscreen && (
                 <button
