@@ -17,6 +17,7 @@ import {
   entradaParaMarkdown,
   novaTabela,
   novoId,
+  rotuloModelo,
   tabelaAdicionarColuna,
   tabelaAdicionarLinha,
   tabelaDefinirCelula,
@@ -146,7 +147,10 @@ const CORES_DESENHO = [
 
 /**
  * Desenho livre (Modo Estudo): dedo ou mouse sobre a tela de
- * desenho, cores da paleta, borracha, desfazer e limpar. Guardar
+ * desenho, cores da paleta, borracha, desfazer e limpar. A largura
+ * exibida é limitada pela altura da tela (75dvh; a proporção
+ * 900×540 mantém a altura em até 45% da tela), sem distorcer o
+ * traço nem criar rolagem horizontal. Guardar
  * gera imagem leve (JPEG sobre o fundo marfim); o limite é do
  * pai, que recusa avisando quando não cabe.
  */
@@ -276,7 +280,8 @@ function DesenhoLivre({ onGuardar }: {
       </div>
       <canvas ref={canvasRef} width={900} height={540}
         aria-label="Tela de desenho livre: desenhe com o dedo ou o mouse"
-        className="w-full max-w-full h-auto touch-none rounded-lg border border-[var(--dalet-border-strong)] bg-[#F5F5F0] cursor-crosshair"
+        style={{ width: 'min(100%, 75dvh)' }}
+        className="block max-w-full h-auto touch-none rounded-lg border border-[var(--dalet-border-strong)] bg-[#F5F5F0] cursor-crosshair"
         onPointerDown={(ev) => {
           ev.preventDefault();
           canvasRef.current?.setPointerCapture(ev.pointerId);
@@ -492,8 +497,7 @@ export default function CadernoEditor({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
-          {CADERNO_TIPO_LABELS[draft.tipo]}
-          {draft.extra.modelo ? ` · ${draft.extra.modelo}` : ''}
+          {`${CADERNO_TIPO_LABELS[draft.tipo]}${draft.extra.modelo ? ` · ${rotuloModelo(draft.extra.modelo)}` : ''}`}
         </h3>
         <label className="flex items-center gap-2 text-sm text-[var(--dalet-ink-muted)]">
           <input
@@ -646,10 +650,13 @@ export default function CadernoEditor({
       {modoEstudo && (
         <div className="space-y-2 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-ivory)] p-4">
           <p className={labelCls}>IA para resumir ou organizar</p>
+          <p className="text-xs font-semibold text-[var(--dalet-gold-700)]">
+            Sugestão gerada por IA · não revisada — confira antes de usar.
+          </p>
           <p className="text-xs leading-relaxed text-[var(--dalet-ink-subtle)]">
-            Só quando você toca, o texto desta anotação é enviado para a IA
-            do Dalet (a mesma do Assistente). Ela devolve uma sugestão para
-            você aceitar ou recusar — nunca muda seu texto sozinha.
+            Só quando você toca no botão, o texto desta anotação é enviado
+            para a IA do Dalet (a mesma do Assistente). Ela devolve uma
+            sugestão para você aceitar ou recusar — nunca muda seu texto sozinha.
           </p>
           <div className="flex flex-wrap gap-2">
             <DaletButton variant="subtle" size="sm" disabled={iaCarregando}
@@ -779,10 +786,7 @@ export default function CadernoEditor({
         <div className="space-y-3">
           <p className={labelCls}>Desenho livre</p>
           <p className="text-xs leading-relaxed text-[var(--dalet-ink-subtle)]">
-            Desenhe com o dedo ou o mouse (mapa, esquema, marcação). Limite
-            declarado: até {CADERNO_DESENHOS_MAX} desenhos por anotação, cada
-            um até cerca de 260 KB guardado leve neste aparelho; acima disso
-            o desenho é recusado com aviso, sem gravar nada.
+            {`Desenhe com o dedo ou o mouse (mapa, esquema, marcação). Limite declarado: até ${CADERNO_DESENHOS_MAX} desenhos por anotação, cada um até cerca de 260 KB guardado leve neste aparelho; acima disso o desenho é recusado com aviso, sem gravar nada.`}
           </p>
           {draft.desenhos.length > 0 && (
             <ul className="space-y-3">
