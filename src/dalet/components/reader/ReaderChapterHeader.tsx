@@ -692,7 +692,7 @@ export function ReaderChapterHeader({
           <div
             role="dialog"
             aria-label="Leitura — tamanho da letra e aparência"
-            className="absolute right-0 mt-1.5 z-30 w-[26rem] max-w-[calc(100vw-2rem)] rounded-2xl bg-[var(--dalet-surface)] border border-[var(--dalet-border-strong)] px-5 py-4 shadow-xl"
+            className="absolute right-0 mt-1.5 z-30 max-h-[calc(100dvh-7rem)] w-[38rem] max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-2xl bg-[var(--dalet-surface)] border border-[var(--dalet-border-strong)] px-4 py-3 shadow-xl"
           >
             {readingSettings}
           </div>

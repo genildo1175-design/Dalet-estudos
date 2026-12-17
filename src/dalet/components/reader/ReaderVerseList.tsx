@@ -96,7 +96,8 @@ interface ReaderVerseRowProps {
   fontSizePx: number;
   fontFamily: ReaderFontFamily;
   rowClass: string;
-  lineClass: string;
+  cleanReading: boolean;
+  lineHeight: number;
   studyMode: boolean;
   /** Modo Simples: barrinha sem Estudo & Exegese, palavra = significado. */
   modoSimples: boolean;
@@ -154,6 +155,10 @@ export interface ReaderVerseListProps {
   /** Versículos com conteúdo extra real (comentário/estudo/piloto). */
   extraContentVerses: Set<number>;
   fontFamily: ReaderFontFamily;
+  /** Leitura limpa: texto, subtítulo e número numa cor só. */
+  cleanReading: boolean;
+  /** Altura da linha escolhida no menu Aa (1,4–2,2). */
+  lineHeight: number;
   /** Botão do original (א/α) ligado: faixa interlinear sob cada versículo. */
   interlinearEnabled: boolean;
   interlinearStatus: 'idle' | 'loading' | ReaderInterlinearStatus;
@@ -165,7 +170,7 @@ export interface ReaderVerseListProps {
   onRetryInterlinear: () => void;
   studyMode: boolean;
   modoSimples?: boolean;
-  verseDensityClasses: { list: string; line: string; row: string };
+  verseDensityClasses: { list: string; row: string };
   verses: ReaderVerse[];
   wordHighlightsByKey: Record<string, VerseHighlightTone>;
 }
@@ -210,6 +215,8 @@ export function ReaderVerseList({
   showInlineMarkers,
   extraContentVerses,
   fontFamily,
+  cleanReading,
+  lineHeight,
   interlinearEnabled,
   interlinearStatus,
   interlinearTokensByVerse,
@@ -533,7 +540,8 @@ export function ReaderVerseList({
                     fontSizePx={fontSizePx}
                     fontFamily={fontFamily}
                     rowClass={verseDensityClasses.row}
-                    lineClass={verseDensityClasses.line}
+                    cleanReading={cleanReading}
+                    lineHeight={lineHeight}
                     studyMode={studyMode}
                     modoSimples={modoSimples}
                     linkedContentIndexes={
@@ -628,7 +636,8 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
   fontSizePx,
   fontFamily,
   rowClass,
-  lineClass,
+  cleanReading,
+  lineHeight,
   studyMode,
   modoSimples,
   linkedContentIndexes,
@@ -653,7 +662,11 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
         {sectionHeading && (
           <h3
             title="Subtítulo de seção: Almeida 1911 (domínio público), ortografia atualizada. Não faz parte do texto bíblico."
-            className={`font-serif font-semibold text-[var(--dalet-wine)] ${
+            className={`font-serif font-semibold ${
+              cleanReading
+                ? 'text-[var(--dalet-reader-text)]'
+                : 'text-[var(--dalet-wine)]'
+            } ${
               isFirstVerse
                 ? 'mt-1 mb-2'
                 : 'mt-5 mb-2'
@@ -702,6 +715,8 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                   ? `h-6 w-6 rounded-full border text-xs font-bold text-[var(--dalet-olive-950)] ${highlightOption.swatchClass}`
                   : isSelected || isFocused
                     ? 'h-6 w-6 rounded-full bg-[var(--dalet-gold-600)] text-xs font-bold text-white lg:h-7 lg:w-7'
+                    : cleanReading
+                    ? 'min-h-[24px] min-w-[24px] rounded-full text-[13px] font-medium text-[var(--dalet-reader-text)] hover:bg-[var(--dalet-gold-100)]'
                     : 'min-h-[24px] min-w-[24px] rounded-full text-[13px] font-medium text-[var(--dalet-verse-number)] hover:bg-[var(--dalet-gold-100)]'
               }`}
             >
@@ -753,9 +768,10 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
             className="flex-1 min-w-0 text-left select-text cursor-pointer focus-visible:outline-none"
           >
             <p
-              className={`${lineClass} text-[var(--dalet-ink)]`}
+              className="text-[var(--dalet-reader-text)]"
               style={{
                 fontSize: `${fontSizePx}px`,
+                lineHeight,
                 ...readerFontFamilyStyle(fontFamily),
               }}
             >
@@ -808,6 +824,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                     );
                   const isLinkedWord =
                     studyMode &&
+                    !cleanReading &&
                     part.contentIndex !== null &&
                     linkedContentIndexes.has(part.contentIndex);
                   return (
