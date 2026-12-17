@@ -2257,6 +2257,7 @@ export default function LeituraBiblicaModule({
         extraContentVerses={extraContentVerses}
         fontFamily={displayPrefs.fontFamily}
         headingFontFamily={displayPrefs.headingFontFamily}
+        headingFontSizePercent={displayPrefs.headingFontSizePercent}
         cleanReading={displayPrefs.cleanReading}
         lineHeight={displayPrefs.lineSpacingValue}
         interlinearEnabled={recursos.interlinear && displayPrefs.interlinear}
