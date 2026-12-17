@@ -6,7 +6,7 @@
  * ferramenta. Lote 2: catálogo de ferramentas de estudo já
  * existentes no Dalet (interlinear, concordância, Strong, léxicos,
  * morfologia, referências cruzadas, Pesquisa Avançada, Laboratório
- * de Exegese e Assistente), cada uma reaproveitando o componente
+ * de Exegese, Assistente e Povos do mundo), cada uma reaproveitando o componente
  * atual por adaptador em `panels/` — nenhuma cópia, nenhuma função
  * duplicada. Só entra no registro o que está efetivamente
  * integrado e funcional no painel; ferramenta futura ou não
@@ -20,6 +20,7 @@ export type WorkspaceModuleCategory =
   | 'Idiomas originais'
   | 'Análise lexical'
   | 'Exegese e hermenêutica'
+  | 'História e povos'
   | 'Pesquisa bíblica'
   | 'Referências e concordância'
   | 'Assistência ao estudo';
@@ -29,6 +30,7 @@ export const WORKSPACE_MODULE_CATEGORIES: WorkspaceModuleCategory[] = [
   'Idiomas originais',
   'Análise lexical',
   'Exegese e hermenêutica',
+  'História e povos',
   'Pesquisa bíblica',
   'Referências e concordância',
   'Assistência ao estudo',
@@ -87,6 +89,7 @@ export const WORKSPACE_CATALOG_MODULES: WorkspaceModuleEntry[] = [
   { id: 'catalogo:morfologia', label: 'Análise Morfológica', category: 'Análise lexical', role: 'secundario', kind: 'catalogo' },
   { id: 'catalogo:concordancia', label: 'Concordância Bíblica', category: 'Referências e concordância', role: 'secundario', kind: 'catalogo' },
   { id: 'catalogo:referencias-cruzadas', label: 'Referências Cruzadas', category: 'Referências e concordância', role: 'secundario', kind: 'catalogo' },
+  { id: 'catalogo:povos-do-mundo', label: 'Povos do mundo', category: 'História e povos', role: 'secundario', kind: 'catalogo' },
   { id: 'catalogo:pesquisa-avancada', label: 'Pesquisa Avançada', category: 'Pesquisa bíblica', role: 'secundario', kind: 'catalogo' },
   { id: 'catalogo:laboratorio-exegese', label: 'Laboratório de Exegese', category: 'Exegese e hermenêutica', role: 'secundario', kind: 'catalogo' },
   { id: 'catalogo:assistente', label: 'Assistente de Estudo Bíblico', category: 'Assistência ao estudo', role: 'secundario', kind: 'catalogo' },
