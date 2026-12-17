@@ -1,6 +1,6 @@
 /**
- * Povos em texto completo (piloto Persas + lotes 1, 2 e 3,
- * 17 dez 2026; lote 3 LOCAL aguardando aprovação).
+ * Povos em texto completo (piloto Persas + lotes 1, 2, 3 e 4,
+ * 17 dez 2026; lote 4 LOCAL aguardando aprovação).
  *
  * Registro leve e compartilhado: mora em data/ (core) porque as
  * duas telas que o usam são features distintas — Biblioteca
@@ -17,7 +17,8 @@
  *
  * Cobertura honesta: Persas (piloto) + Cananeus, Filisteus e
  * Amorreus (lote 1) + Assírios e Babilônios (lote 2) +
- * Egípcios (lote 3) têm texto completo (7 de 15). Os outros 8
+ * Egípcios (lote 3) e Hititas (lote 4) têm texto completo
+ * (8 de 15). Os outros 7
  * povos não têm metadado aqui, e a tela mostra estado honesto sem
  * selo, sem crédito e sem promessa de data.
  */
@@ -105,6 +106,13 @@ export const POVOS_TEXTO_COMPLETO_METAS: PovoTextoCompletoMeta[] = [
     credito:
       'W. M. Flinders Petrie (1853–1942), artigo “EGYPT”, The International Standard Bible Encyclopaedia, edição de 1915, vol. II, pp. 906–915. Fonte antiga, de 1915: datas, cronologias e juízos são os do autor na época, sem atualização. Original em domínio público; tradução nossa.',
   },
+  {
+    povoId: 'hititas',
+    palavras: 6475,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'C. R. Conder (1848–1910), artigo “HITTITES”, The International Standard Bible Encyclopaedia, edição de 1915, vol. III, pp. 1395–1402. Fonte antiga, de 1915, anterior à decifração plena do hitita: a tese do autor sobre origem e língua dos hititas está superada hoje, mantida como ele a escreveu, sem atualização. Original em domínio público; tradução nossa.',
+  },
 ];
 
 const CARREGADORES: Record<
@@ -118,6 +126,7 @@ const CARREGADORES: Record<
   assirios: () => import('./povos/assirios'),
   babilonios: () => import('./povos/babilonios'),
   egipcios: () => import('./povos/egipcios'),
+  hititas: () => import('./povos/hititas'),
 };
 
 export function metaTextoCompletoPovo(
