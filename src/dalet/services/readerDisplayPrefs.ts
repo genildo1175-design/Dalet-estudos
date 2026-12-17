@@ -33,6 +33,17 @@ export type ReaderLinkedColorId =
   | 'marrom';
 
 export type ReaderTextColorId = 'padrao' | ReaderLinkedColorId;
+/** Fontes manuscritas só para o subtítulo (pilhas do aparelho). */
+export type ReaderHandwritingFontFamily =
+  | 'manuscrita'
+  | 'caligrafia'
+  | 'caderno'
+  | 'bilhete';
+export type ReaderHeadingFontFamily =
+  | ReaderFontFamily
+  | ReaderHandwritingFontFamily;
+/** Alinhamento do texto bíblico (menu Aa). */
+export type ReaderTextAlignment = 'esquerda' | 'centralizado' | 'direita';
 
 export interface ReaderDisplayPrefs {
   /** Texto de uma cor só: desliga a pintura das palavras ligadas. */
@@ -43,7 +54,7 @@ export interface ReaderDisplayPrefs {
    * escolha separada da fonte do texto. Sem escolha salva, nasce
    * igual à fonte do texto — o visual de sempre, sem salto.
    */
-  headingFontFamily: ReaderFontFamily;
+  headingFontFamily: ReaderHeadingFontFamily;
   /**
    * Tamanho do subtítulo de seção, em porcentagem do tamanho da
    * letra do texto (70% a 150%, passo 5). Padrão 95%: com a letra
@@ -51,6 +62,24 @@ export interface ReaderDisplayPrefs {
    * porcentagem, acompanha o tamanho da letra quando ele muda.
    */
   headingFontSizePercent: number;
+  /** Cor do subtítulo de seção; 'padrao' é o vinho de cada tema. */
+  headingColor: ReaderTextColorId;
+  /**
+   * Alinhamento do texto bíblico. 'esquerda' é o de sempre;
+   * 'centralizado' também alarga a coluna para quase toda a
+   * largura, com margens mínimas, como Genildo pediu.
+   */
+  textAlignment: ReaderTextAlignment;
+  /**
+   * Espaço entre versículos, em porcentagem do respiro de hoje
+   * (0% a 300%, passo 25). Padrão 100%: igual ao de sempre.
+   */
+  verseSpacingPercent: number;
+  /**
+   * Espaço antes/depois do subtítulo de seção, em porcentagem do
+   * de hoje (0% a 300%, passo 25). Padrão 100%: sem salto.
+   */
+  headingSpacingPercent: number;
   /** Altura da linha do texto bíblico (1,4 a 2,2, passo 0,1). */
   lineSpacingValue: number;
   /** Cor escolhida para a fonte do texto bíblico. */
@@ -90,6 +119,10 @@ export const DEFAULT_READER_DISPLAY_PREFS: ReaderDisplayPrefs = {
   fontFamily: 'classica',
   headingFontFamily: 'classica',
   headingFontSizePercent: 95,
+  headingColor: 'padrao',
+  textAlignment: 'esquerda',
+  verseSpacingPercent: 100,
+  headingSpacingPercent: 100,
   lineSpacingValue: 1.8,
   textColor: 'padrao',
   linkedColor: 'petroleo',
@@ -179,17 +212,53 @@ export const READER_FONT_FAMILIES: {
 ];
 
 /**
- * Dez modelos para os subtítulos de seção: os mesmos modelos do
- * texto (sem baixar fonte nova), escolha independente. A prévia no
- * menu Aa mostra o nome na própria fonte.
+ * Modelos para os subtítulos de seção: os dez do texto mais quatro
+ * de escrita à mão, escolha independente. As manuscritas são
+ * pilhas do aparelho (fontes que já vêm no Windows/Android/iOS,
+ * com reserva genérica `cursive`): nada novo para baixar e nada
+ * pesando no celular; o desenho exato depende do aparelho. A
+ * prévia no menu Aa mostra o nome na própria fonte.
  */
-export const READER_HEADING_FONT_FAMILIES = READER_FONT_FAMILIES;
+export const READER_HANDWRITING_FONT_FAMILIES: {
+  id: ReaderHandwritingFontFamily;
+  label: string;
+  fontFamily: string;
+  letterSpacing?: string;
+}[] = [
+  {
+    id: 'manuscrita',
+    label: 'Manuscrita',
+    fontFamily: `'Segoe Script', 'Brush Script MT', 'Apple Chancery', 'URW Chancery L', cursive`,
+  },
+  {
+    id: 'caligrafia',
+    label: 'Caligrafia',
+    fontFamily: `'Lucida Handwriting', 'Apple Chancery', 'Segoe Script', 'Z003', cursive`,
+  },
+  {
+    id: 'caderno',
+    label: 'Caderno',
+    fontFamily: `'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', 'Segoe Print', cursive`,
+  },
+  {
+    id: 'bilhete',
+    label: 'Bilhete',
+    fontFamily: `'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive`,
+  },
+];
+
+export const READER_HEADING_FONT_FAMILIES: {
+  id: ReaderHeadingFontFamily;
+  label: string;
+  fontFamily: string;
+  letterSpacing?: string;
+}[] = [...READER_FONT_FAMILIES, ...READER_HANDWRITING_FONT_FAMILIES];
 
 export function readerFontFamilyStyle(
-  id: ReaderFontFamily,
+  id: ReaderHeadingFontFamily,
 ): { fontFamily: string; letterSpacing?: string } {
   const option =
-    READER_FONT_FAMILIES.find((item) => item.id === id) ??
+    READER_HEADING_FONT_FAMILIES.find((item) => item.id === id) ??
     READER_FONT_FAMILIES[0];
   return {
     fontFamily: option.fontFamily,
@@ -300,6 +369,67 @@ export const READER_TEXT_COLORS: {
   ...READER_LINKED_COLORS,
 ];
 
+/**
+ * Cor do subtítulo de seção: mesma paleta conferida da cor da
+ * fonte, com variante clara para Escuro/Preto. 'padrao' é o vinho
+ * de cada tema, a cor de sempre do subtítulo, sem salto. Com a
+ * leitura limpa ligada, o subtítulo segue a cor da fonte (uma cor
+ * só) e esta escolha volta a valer ao desligar.
+ */
+export const READER_HEADING_COLORS: {
+  id: ReaderTextColorId;
+  label: string;
+  swatch: string;
+  swatchDark: string;
+}[] = [
+  { id: 'padrao', label: 'Padrão do tema', swatch: '#7A2434', swatchDark: '#E8A3AD' },
+  ...READER_LINKED_COLORS,
+];
+
+export const READER_ALIGNMENT_OPTIONS: {
+  id: ReaderTextAlignment;
+  label: string;
+}[] = [
+  { id: 'esquerda', label: 'Esquerda' },
+  { id: 'centralizado', label: 'Centralizado' },
+  { id: 'direita', label: 'Direita' },
+];
+
+export const READER_SPACING_PERCENT_MIN = 0;
+export const READER_SPACING_PERCENT_MAX = 300;
+export const READER_SPACING_PERCENT_STEP = 25;
+
+/** Normaliza qualquer valor salvo para a faixa e o passo atuais. */
+export function normalizeReaderSpacingPercent(value: unknown): number {
+  const numeric = typeof value === 'number' ? value : Number(value);
+  if (!Number.isFinite(numeric)) return 100;
+  const stepped =
+    Math.round(numeric / READER_SPACING_PERCENT_STEP) *
+    READER_SPACING_PERCENT_STEP;
+  return Math.min(
+    READER_SPACING_PERCENT_MAX,
+    Math.max(READER_SPACING_PERCENT_MIN, stepped),
+  );
+}
+
+export function stepReaderSpacingPercent(
+  current: number,
+  direction: -1 | 1,
+): number {
+  return normalizeReaderSpacingPercent(
+    current + direction * READER_SPACING_PERCENT_STEP,
+  );
+}
+
+/**
+ * Respiro base entre versículos, em px, como sempre foi: acompanha
+ * o espaço entre linhas em três degraus. O controle do Aa escala
+ * este valor (100% = o de hoje, sem salto).
+ */
+export function readerVerseGapBasePx(lineSpacingValue: number): number {
+  return lineSpacingValue >= 2 ? 12 : lineSpacingValue <= 1.5 ? 4 : 6;
+}
+
 export function sanitizeReaderDisplayPrefs(raw: unknown): ReaderDisplayPrefs {
   if (!raw || typeof raw !== 'object') return { ...DEFAULT_READER_DISPLAY_PREFS };
   const value = raw as Partial<ReaderDisplayPrefs> & {
@@ -315,11 +445,27 @@ export function sanitizeReaderDisplayPrefs(raw: unknown): ReaderDisplayPrefs {
     fontFamily,
     // Migração sem salto: quem nunca escolheu fonte de subtítulo
     // continua vendo o subtítulo na fonte do texto, como sempre foi.
-    headingFontFamily: READER_FONT_FAMILIES.some(
+    headingFontFamily: READER_HEADING_FONT_FAMILIES.some(
       (item) => item.id === value.headingFontFamily,
     )
-      ? (value.headingFontFamily as ReaderFontFamily)
+      ? (value.headingFontFamily as ReaderHeadingFontFamily)
       : fontFamily,
+    headingColor: READER_HEADING_COLORS.some(
+      (item) => item.id === value.headingColor,
+    )
+      ? (value.headingColor as ReaderTextColorId)
+      : DEFAULT_READER_DISPLAY_PREFS.headingColor,
+    textAlignment: READER_ALIGNMENT_OPTIONS.some(
+      (item) => item.id === value.textAlignment,
+    )
+      ? (value.textAlignment as ReaderTextAlignment)
+      : DEFAULT_READER_DISPLAY_PREFS.textAlignment,
+    verseSpacingPercent: normalizeReaderSpacingPercent(
+      value.verseSpacingPercent,
+    ),
+    headingSpacingPercent: normalizeReaderSpacingPercent(
+      value.headingSpacingPercent,
+    ),
     headingFontSizePercent: normalizeReaderHeadingFontSize(
       value.headingFontSizePercent,
     ),
@@ -393,6 +539,25 @@ export function applyReaderTextColor(color: ReaderTextColorId): void {
     document.documentElement.removeAttribute('data-dalet-reader-text-color');
   } else {
     document.documentElement.setAttribute('data-dalet-reader-text-color', color);
+  }
+}
+
+/**
+ * A cor do subtítulo vira atributo no <html>; dalet-theme.css troca
+ * o token --dalet-reader-heading conforme o tema. 'padrao' remove o
+ * atributo e volta ao vinho de cada tema, a cor de sempre.
+ */
+export function applyReaderHeadingColor(color: ReaderTextColorId): void {
+  if (typeof document === 'undefined') return;
+  if (color === 'padrao') {
+    document.documentElement.removeAttribute(
+      'data-dalet-reader-heading-color',
+    );
+  } else {
+    document.documentElement.setAttribute(
+      'data-dalet-reader-heading-color',
+      color,
+    );
   }
 }
 

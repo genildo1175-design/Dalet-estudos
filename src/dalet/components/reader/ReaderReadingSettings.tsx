@@ -1,7 +1,8 @@
 /**
  * Menu Aa "LEITURA" do Leitor: tamanho da letra, espaço entre
- * linhas em passos, 10 modelos de fonte do texto e do subtítulo
- * (com tamanho próprio do subtítulo), cor da fonte, cor das
+ * linhas em passos, alinhamento e espaço entre versículos, 10
+ * modelos de fonte do texto e 14 do subtítulo (com manuscritas,
+ * tamanho, espaço e cor próprios), cor da fonte, cor das
  * palavras ligadas ao original, fundo/tema, leitura limpa e
  * marcadores. Arranjo compacto em grade (16 dez 2026, print de
  * Genildo: o cartão antigo esticava para baixo e cortava o fim).
@@ -27,19 +28,24 @@ import {
   type DaletHomeTheme,
 } from '../../services/homeTheme';
 import {
+  READER_ALIGNMENT_OPTIONS,
   READER_FONT_FAMILIES,
+  READER_HEADING_COLORS,
   READER_HEADING_FONT_FAMILIES,
   READER_HEADING_FONT_SIZE_MAX,
   READER_HEADING_FONT_SIZE_MIN,
   READER_LINE_SPACING_MAX,
   READER_LINE_SPACING_MIN,
   READER_LINKED_COLORS,
+  READER_SPACING_PERCENT_MAX,
+  READER_SPACING_PERCENT_MIN,
   READER_TEXT_COLORS,
   readerFontFamilyStyle,
   stepReaderHeadingFontSize,
   stepReaderLineSpacing,
+  stepReaderSpacingPercent,
   type ReaderDisplayPrefs,
-  type ReaderFontFamily,
+  type ReaderHeadingFontFamily,
   type ReaderLinkedColorId,
   type ReaderTextColorId,
 } from '../../services/readerDisplayPrefs';
@@ -235,7 +241,7 @@ function ColorSwatches<T extends string>({
 }
 
 /** Grade de 10 modelos de fonte, prévia "Aa" + nome na própria fonte. */
-function FontGrid({
+function FontGrid<T extends ReaderHeadingFontFamily>({
   label,
   ariaLabel,
   options,
@@ -244,9 +250,9 @@ function FontGrid({
 }: {
   label: string;
   ariaLabel: string;
-  options: typeof READER_FONT_FAMILIES;
-  value: ReaderFontFamily;
-  onChange: (next: ReaderFontFamily) => void;
+  options: { id: T; label: string; fontFamily: string }[];
+  value: T;
+  onChange: (next: T) => void;
 }) {
   return (
     <div>
@@ -313,6 +319,12 @@ export function ReaderReadingSettings({
   const linkedColorLabel =
     READER_LINKED_COLORS.find((item) => item.id === prefs.linkedColor)
       ?.label ?? '';
+  const headingColorLabel =
+    READER_HEADING_COLORS.find((item) => item.id === prefs.headingColor)
+      ?.label ?? '';
+  const headingPreviewFontFamily = readerFontFamilyStyle(
+    prefs.headingFontFamily,
+  ).fontFamily;
   const previewFontFamily =
     readerFontFamilyStyle(prefs.fontFamily).fontFamily;
 
@@ -353,6 +365,67 @@ export function ReaderReadingSettings({
           plusDisabled={prefs.lineSpacingValue >= READER_LINE_SPACING_MAX}
           minusLabel="Diminuir espaço entre linhas"
           plusLabel="Aumentar espaço entre linhas"
+        />
+      </div>
+      {/* Alinhamento do texto e espaço entre versículos. No
+          centralizado a coluna alarga para quase toda a largura. */}
+      <div className="mt-2.5 grid grid-cols-1 gap-x-5 gap-y-2.5 border-t border-[var(--dalet-border)] pt-2.5 @min-[560px]:grid-cols-2">
+        <div>
+          <SectionLabel>Alinhamento do texto</SectionLabel>
+          <div
+            role="group"
+            aria-label="Alinhamento do texto bíblico"
+            className="mt-1.5 grid grid-cols-3 gap-1.5"
+          >
+            {READER_ALIGNMENT_OPTIONS.map((option) => {
+              const active = prefs.textAlignment === option.id;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  onClick={() =>
+                    onChangePrefs({ textAlignment: option.id })
+                  }
+                  aria-pressed={active}
+                  className={`min-h-11 min-w-0 break-words rounded-lg border px-1.5 text-[13px] leading-tight transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                    active
+                      ? 'border-[var(--dalet-wine)] font-semibold text-[var(--dalet-wine)] ring-1 ring-[var(--dalet-wine)]'
+                      : 'border-[var(--dalet-border-strong)] text-[var(--dalet-ink)] hover:border-[var(--dalet-wine)]'
+                  }`}
+                >
+                  {option.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+        <Stepper
+          label="Espaço entre versículos"
+          value={`${prefs.verseSpacingPercent}%`}
+          onMinus={() =>
+            onChangePrefs({
+              verseSpacingPercent: stepReaderSpacingPercent(
+                prefs.verseSpacingPercent,
+                -1,
+              ),
+            })
+          }
+          onPlus={() =>
+            onChangePrefs({
+              verseSpacingPercent: stepReaderSpacingPercent(
+                prefs.verseSpacingPercent,
+                1,
+              ),
+            })
+          }
+          minusDisabled={
+            prefs.verseSpacingPercent <= READER_SPACING_PERCENT_MIN
+          }
+          plusDisabled={
+            prefs.verseSpacingPercent >= READER_SPACING_PERCENT_MAX
+          }
+          minusLabel="Diminuir espaço entre versículos"
+          plusLabel="Aumentar espaço entre versículos"
         />
       </div>
       {fontSizePx !== READER_DEFAULT_FONT_SIZE_PX && (
@@ -410,6 +483,34 @@ export function ReaderReadingSettings({
           minusLabel="Diminuir tamanho do subtítulo"
           plusLabel="Aumentar tamanho do subtítulo"
         />
+        <Stepper
+          label="Espaço do subtítulo"
+          value={`${prefs.headingSpacingPercent}%`}
+          onMinus={() =>
+            onChangePrefs({
+              headingSpacingPercent: stepReaderSpacingPercent(
+                prefs.headingSpacingPercent,
+                -1,
+              ),
+            })
+          }
+          onPlus={() =>
+            onChangePrefs({
+              headingSpacingPercent: stepReaderSpacingPercent(
+                prefs.headingSpacingPercent,
+                1,
+              ),
+            })
+          }
+          minusDisabled={
+            prefs.headingSpacingPercent <= READER_SPACING_PERCENT_MIN
+          }
+          plusDisabled={
+            prefs.headingSpacingPercent >= READER_SPACING_PERCENT_MAX
+          }
+          minusLabel="Diminuir espaço do subtítulo"
+          plusLabel="Aumentar espaço do subtítulo"
+        />
       </div>
 
       {/* Cor da fonte para todo o texto; cor do original só pinta as
@@ -424,6 +525,20 @@ export function ReaderReadingSettings({
           isDarkTheme={isDarkTheme}
           fontFamily={previewFontFamily}
         />
+        <div>
+          <ColorSwatches<ReaderTextColorId>
+            label="Cor do subtítulo"
+            selectedLabel={headingColorLabel}
+            options={READER_HEADING_COLORS}
+            value={prefs.headingColor}
+            onChange={(next) => onChangePrefs({ headingColor: next })}
+            isDarkTheme={isDarkTheme}
+            fontFamily={headingPreviewFontFamily}
+          />
+          <p className="mt-1 text-xs leading-snug text-[var(--dalet-ink-muted)]">
+            Na leitura limpa, o subtítulo segue a cor da fonte.
+          </p>
+        </div>
         {!modoSimples && (
           <ColorSwatches<ReaderLinkedColorId>
             label="Cor do original"
