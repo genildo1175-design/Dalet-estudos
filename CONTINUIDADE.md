@@ -4131,3 +4131,67 @@ conferidos por hash antes e depois desta etapa.
   (GitHub + deploy de produção na Vercel, sem SQL); falta a prova
   visual e no celular dele. Lote 0003 do Henry segue LOCAL,
   aguardando aprovação própria para rodar, fora desta publicação.
+
+## Caderno de Anotações — correção da verificação visual, publicação aprovada em 17 dez 2026 às 17:40 -03 (preparada às 17:39)
+
+Preparada localmente sobre a `main` publicada em
+`f9396e7` (lote seguinte do Caderno), a partir dos defeitos da
+verificação visual em computador 1600 × 683. A cópia local segue
+misturando arquivos já publicados (não foi resetada); trabalha-se só
+nos arquivos desta correção. Lote 0003 do Henry segue **LOCAL**,
+aguardando aprovação própria para rodar; os 4 SQL em
+`supabase/data/henry-completo/` seguem não rastreados e intactos,
+conferidos por hash antes e depois desta etapa, fora dela.
+
+### O que corrigiu
+
+1. **Selo da IA antes dos botões:** a seção "IA para resumir ou
+   organizar" do editor agora mostra, antes de "IA: resumir meu
+   texto" e "IA: organizar em tópicos", a linha "Sugestão gerada por
+   IA · não revisada — confira antes de usar." e declara que o texto
+   só é enviado quando a pessoa toca no botão. O selo continua uma
+   vez na sugestão gerada (o que o servidor devolve), sem duplicar
+   além disso.
+2. **Deslizes de texto:** a descrição do desenho livre virou texto
+   único com espaços garantidos ("até 3 desenhos por anotação", sem
+   "até3desenhos"); o cabeçalho do editor, a lista de modelos do
+   Estudo, a meta do item na lista e a capa dos slides passam pelo
+   rótulo visível do modelo (`rotuloModelo` em `cadernoBase.ts`:
+   sermão, célula, esboço exegético — sem "Modelo· sermao" nem chave
+   crua); botões de tipo e de modelo viraram texto único
+   (`+ Esboço exegético`, `Modelo: sermão`), sem espaço colado do
+   tipo "Esboço deEstudo". Varredura nas telas do Caderno (editor,
+   módulo, painel do Workspace, faixa do Leitor, slides) não achou
+   outro deslize do mesmo tipo.
+3. **Desenho livre proporcional à tela:** a tela de desenho mantém a
+   proporção interna 900 × 540 (limite e exportação como imagem
+   intactos), mas a largura exibida é `min(100%, 75dvh)`, ou seja, a
+   altura fica em até 45% da altura da tela — em tela baixa não
+   domina mais a página, sem distorcer o traço (largura e altura
+   encolhem juntas), sem rolagem horizontal e com área de dedo
+   preservada no celular (em pé, quem manda é a largura).
+
+### Arquivos da etapa
+
+- `src/dalet/notes/CadernoEditor.tsx` (selo antes dos botões,
+  cabeçalho com rótulo, texto do limite, altura do desenho),
+  `src/dalet/modules/NotasEstudoModule.tsx` (botões e meta com
+  rótulo), `src/dalet/core/cadernoBase.ts` (`CADERNO_MODELO_LABELS` +
+  `rotuloModelo`), `src/dalet/core/cadernoSlides.ts` (capa com
+  rótulo, mesmo deslize), `scripts/check-caderno.ts` (5 verificações
+  novas) e esta seção. Sem `.env`, chaves, `node_modules/`, `dist/`,
+  prints, binários nem `package-lock` na lista.
+
+### Provas e limites honestos
+
+- `npm run check` inteiro verde, com a prova do Caderno em 47
+  verificações (42 anteriores + selo antes dos botões com envio só
+  ao tocar, rótulos com acento, nenhuma tela com a chave crua do
+  modelo, espaços do limite do desenho e desenho proporcional à
+  tela).
+- **Não testado:** prova visual nova (nem em 1600 × 683) e celular
+  de Genildo (desenho com o dedo na altura nova, selo e rótulos na
+  tela dele). Nada disso foi declarado feito.
+- Etapa com **publicação aprovada por Genildo em 17 dez 2026 às
+  17:40 -03**. Lote 0003 do Henry segue **LOCAL**, aguardando
+  aprovação própria para rodar, fora desta etapa.
