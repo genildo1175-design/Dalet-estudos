@@ -198,7 +198,7 @@ export function ReaderChapterHeader({
           className="hidden lg:flex flex-wrap items-start justify-between gap-x-5 gap-y-1.5 @max-[979px]:gap-x-3"
         >
           <div className="flex min-w-0 max-w-full shrink-0 items-start gap-2.5 @max-[979px]:gap-2">
-            {onGoBack && <DaletBackArrow onGoBack={onGoBack} className="mt-1" />}
+            {onGoBack && <DaletBackArrow onGoBack={onGoBack} dark className="mt-1" />}
           <div className="min-w-0">
             <p className="text-[10px] font-semibold uppercase leading-tight tracking-[0.18em] text-[var(--dalet-gold-700)]">
               {currentBook.testament === 'NT'
@@ -257,8 +257,10 @@ export function ReaderChapterHeader({
                 }`}
               >
                 <span
-                  className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${
-                    studyMode ? 'left-[22px]' : 'left-0.5'
+                  className={`absolute top-0.5 h-5 w-5 rounded-full shadow transition-all ${
+                    studyMode
+                      ? 'left-[22px] bg-[#24301D]'
+                      : 'left-0.5 bg-white'
                   }`}
                 />
               </span>
@@ -459,7 +461,7 @@ export function ReaderChapterHeader({
               guarda todas as ferramentas de estudo. Sem hambúrguer
               na tela do texto e sem sino fingido (sem avisos reais). */}
           <div className="flex items-start justify-between gap-2">
-            {onGoBack && <DaletBackArrow onGoBack={onGoBack} />}
+            {onGoBack && <DaletBackArrow onGoBack={onGoBack} dark />}
             <button
               type="button"
               onClick={openBookSelector}

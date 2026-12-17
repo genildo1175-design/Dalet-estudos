@@ -34,29 +34,21 @@ export function WorkspaceHeader({
   const [homeTheme, toggleHomeTheme] = useDaletHomeTheme();
   const { appearance } = useDaletAppearance();
   const [appearanceOpen, setAppearanceOpen] = useState(false);
-  const isHomeDark = homeTheme === 'dark' || homeTheme === 'black';
   const nextTheme = getNextDaletTheme(homeTheme);
 
   return (
     <>
-    <header
-      className={`sticky top-0 z-20 h-16 shrink-0 border-b px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 transition-colors ${
-        isHomeDark
-          ? 'bg-[#1D221F] border-[#36403A] text-[#F3F0E8]'
-          : 'bg-[var(--dalet-surface)] border-[var(--dalet-border)] text-[var(--dalet-ink)]'
-      }`}
-    >
+    {/* Barra superior verde-oliva em todas as páginas (17 dez
+        2026): mesmo tom em qualquer tema; os tokens dentro dela
+        são remapeados pela classe dalet-topbar (dalet-theme.css). */}
+    <header className="dalet-topbar sticky top-0 z-20 h-16 shrink-0 border-b px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 transition-colors">
       <div className="flex items-center gap-2 min-w-0">
-        {onGoBack && <DaletBackArrow onGoBack={onGoBack} dark={isHomeDark} />}
+        {onGoBack && <DaletBackArrow onGoBack={onGoBack} dark />}
         <button
           type="button"
           onClick={onOpenMobileMenu}
             aria-label="Abrir menu lateral"
-            className={`lg:hidden inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
-              isHomeDark
-                ? 'border-[#36403A] bg-[#242A27] text-[#F3F0E8] hover:border-[#D5AA4A]'
-                : 'border-[var(--dalet-border)] bg-[var(--dalet-ivory)] text-[var(--dalet-olive-900)] hover:border-[var(--dalet-olive-700)]'
-            }`}
+            className="lg:hidden inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink)] transition-colors hover:border-[var(--dalet-gold-600)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
           >
           <DaletIcon name="menu" size={18} />
         </button>
@@ -68,25 +60,14 @@ export function WorkspaceHeader({
           aria-label="Ir para a página inicial DALET"
           className="inline-flex items-center rounded-md py-1 pr-1 text-left transition-opacity hover:opacity-85 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] shrink-0"
         >
-          <DaletBrandMark
-            size="sm"
-            tone={isHomeDark ? 'ivory' : 'olive'}
-            showBrandSuffix={false}
-          />
+          <DaletBrandMark size="sm" tone="ivory" showBrandSuffix={false} />
         </button>
 
         <div className="hidden md:flex items-center gap-2.5 min-w-0 pl-1">
-          <span
-            aria-hidden="true"
-            className={isHomeDark ? 'text-[#D5AA4A]' : 'text-[var(--dalet-gold-600)]'}
-          >
+          <span aria-hidden="true" className="text-[var(--dalet-gold-600)]">
             /
           </span>
-          <h1
-            className={`font-dalet-display text-xl font-semibold truncate ${
-              isHomeDark ? 'text-[#F3F0E8]' : 'text-[var(--dalet-olive-950)]'
-            }`}
-          >
+          <h1 className="font-dalet-display text-xl font-semibold truncate text-[var(--dalet-ink)]">
             {activeModule.label}
           </h1>
         </div>
@@ -98,9 +79,7 @@ export function WorkspaceHeader({
             o toque só mostra/esconde a barra (14 dez 2026). */}
         <MusicStatusButton
           iconSize={18}
-          className={`h-11 w-11 lg:h-10 lg:w-10 shrink-0 border ${
-            isHomeDark ? 'border-[#36403A]' : 'border-[var(--dalet-border)]'
-          }`}
+          className="h-11 w-11 lg:h-10 lg:w-10 shrink-0 border border-[var(--dalet-border)]"
         />
         {/* Sem lupa de procurar tudo no topo de nenhuma página
             (decisão de Genildo, 14 dez 2026): a busca universal
@@ -115,11 +94,7 @@ export function WorkspaceHeader({
           onClick={() => setAppearanceOpen(true)}
           aria-label={`Tamanho da letra do aplicativo: ${appearance.fontScalePercent}%. Ajustar`}
           title={`Letra do aplicativo: ${appearance.fontScalePercent}% · tocar para ajustar`}
-          className={`h-10 min-w-10 px-1.5 rounded-full border flex items-center justify-center shrink-0 text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
-            isHomeDark
-              ? 'border-[#36403A] bg-[#242A27] text-[#F3F0E8] hover:border-[#D5AA4A]'
-              : 'border-[var(--dalet-border)] bg-[var(--dalet-ivory)] text-[var(--dalet-olive-900)] hover:border-[var(--dalet-gold-600)]'
-          }`}
+          className="h-10 min-w-10 px-1.5 rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink)] flex items-center justify-center shrink-0 text-sm font-semibold transition-colors hover:border-[var(--dalet-gold-600)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
         >
           Aa
         </button>
@@ -130,11 +105,7 @@ export function WorkspaceHeader({
           onClick={toggleHomeTheme}
           aria-label={`Tema atual: ${DALET_THEME_LABELS[homeTheme]}. Ativar tema ${DALET_THEME_LABELS[nextTheme]}`}
           title={`Tema: ${DALET_THEME_LABELS[homeTheme]} · tocar para ${DALET_THEME_LABELS[nextTheme]}`}
-          className={`h-9 w-9 rounded-full border flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
-            isHomeDark
-              ? 'border-[#36403A] bg-[#242A27] text-[#D5AA4A] hover:border-[#D5AA4A]'
-              : 'border-[var(--dalet-border)] bg-[var(--dalet-ivory)] text-[var(--dalet-olive-900)] hover:border-[var(--dalet-gold-600)]'
-          }`}
+          className="h-9 w-9 rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-gold-600)] flex items-center justify-center shrink-0 transition-colors hover:border-[var(--dalet-gold-600)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
         >
           {nextTheme === 'linen' ? (
             <ScrollText size={16} />
