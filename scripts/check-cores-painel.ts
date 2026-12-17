@@ -153,8 +153,9 @@ check(
 );
 const picker = readFileSync('src/dalet/ui/PanelColorPicker.tsx', 'utf8');
 check(
-  'seletor com toque grande, nome da cor e padrão do tema',
-  picker.includes('h-11 w-11') &&
+  'seletor com toque grande, nome visível sob a amostra e padrão do tema',
+  picker.includes('min-h-11') &&
+    picker.includes('{color.nome}') &&
     picker.includes('Padrão do tema') &&
     picker.includes('aria-label="Cor do painel"'),
 );

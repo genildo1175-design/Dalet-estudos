@@ -16,6 +16,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { DaletIcon } from './DaletIcons';
+import { loadWindowState, saveWindowState } from './windowState';
 
 // Seletor de cor do painel: preguiçoso, só baixa ao abrir um painel.
 const PanelColorPicker = lazy(() =>
@@ -106,8 +107,10 @@ export interface DaletBottomSheetProps {
    * Web (≥1024px): como a janela abre. Padrão 'popup' (flutuante,
    * centralizada). 'drawer' abre como gaveta à direita — é o estudo
    * do Leitor. Se a gaveta já estiver ocupada por outra janela, abre
-   * como popup (abrir uma janela nova nunca rouba a gaveta). A escolha
-   * do usuário vale só enquanto a janela está aberta, sem persistência.
+   * como popup (abrir uma janela nova nunca rouba a gaveta). Se o
+   * usuário já mudou o modo/posição/tela cheia deste painel, a
+   * escolha salva no aparelho manda (windowState.ts) e este padrão
+   * só vale na primeira abertura.
    */
   webInitialMode?: DaletWebWindowInitialMode;
   /**
@@ -333,8 +336,9 @@ function panelColorSlug(label: string | undefined): string {
  * camada atrás; o texto descoberto continua clicável, selecionável e
  * rolável, e clicar fora não fecha. Popup flutuante arrastável pelo
  * cabeçalho (ou gaveta à direita, uma por vez), tela cheia do app,
- * Esc só na janela focada e foco devolvido a quem abriu. A escolha de
- * modo vale só enquanto a janela está aberta.
+ * Esc só na janela focada e foco devolvido a quem abriu. Modo,
+ * posição, tela cheia e altura da folha ficam salvos por painel
+ * neste aparelho e voltam iguais ao reiniciar.
  */
 export function DaletBottomSheet({
   isOpen,
@@ -396,7 +400,8 @@ export function DaletBottomSheet({
   const [expanded, setExpanded] = useState(defaultExpanded);
   const [isDragging, setIsDragging] = useState(false);
 
-  // Estado da sessão web (uma por abertura; nada persistido).
+  // Estado da sessão web (uma por abertura; modo/posição/tela cheia
+  // restaurados da escolha salva do usuário, ver windowState.ts).
   const [webSession, setWebSession] = useState<number | null>(null);
   const [webMode, setWebMode] = useState<DaletWebWindowInitialMode>('popup');
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -443,7 +448,9 @@ export function DaletBottomSheet({
 
   useEffect(() => {
     if (isOpen) {
-      setExpanded(defaultExpanded);
+      // Altura da folha: a escolha salva do usuário manda; sem ela,
+      // o padrão de quem chamou.
+      setExpanded(loadWindowState(colorPanelId).expanded ?? defaultExpanded);
       setIsDragging(false);
       dragOffsetRef.current = 0;
       if (dragFrameRef.current !== null) {
@@ -454,7 +461,7 @@ export function DaletBottomSheet({
         sheetPanelRef.current.style.transform = '';
       }
     }
-  }, [isOpen, defaultExpanded]);
+  }, [isOpen, defaultExpanded, colorPanelId]);
 
   // Celular: Escape como sempre foi. Na web o Esc é tratado no painel
   // (só a janela focada responde), nunca numa escuta global.
@@ -483,16 +490,20 @@ export function DaletBottomSheet({
     const openPopups = [...windowEntries.values()].filter(
       (entry) => entry.mode === 'popup' && !entry.fullscreen,
     ).length;
-    // Gaveta ocupada: a janela nova abre como popup, sem roubar.
+    // Escolha salva do usuário (modo/posição/tela cheia) manda sobre
+    // o padrão de abertura; gaveta ocupada abre como popup sem
+    // roubar e sem apagar a escolha salva.
+    const saved = loadWindowState(colorPanelId);
+    const wantedMode = saved.mode ?? webInitialMode;
     const initialMode: DaletWebWindowInitialMode =
-      webInitialMode === 'drawer' && drawerOwnerId === null ? 'drawer' : 'popup';
+      wantedMode === 'drawer' && drawerOwnerId === null ? 'drawer' : 'popup';
     const entry: DaletWindowEntry = {
       id: windowId,
       layer,
       seq: ++windowSequence,
       mode: initialMode,
-      fullscreen: false,
-      fullscreenSeq: 0,
+      fullscreen: saved.fullscreen === true,
+      fullscreenSeq: saved.fullscreen === true ? windowSequence : 0,
       // Outra janela fixou a gaveta: esta volta a popup no lugar onde
       // estava (a posição fica guardada; gaveta inicial, sem posição,
       // centraliza na primeira soltura).
@@ -512,8 +523,12 @@ export function DaletBottomSheet({
       preFullscreenSeq: null,
     };
     setWebMode(initialMode);
-    setIsFullscreen(false);
-    setPosition(null);
+    setIsFullscreen(saved.fullscreen === true);
+    setPosition(
+      typeof saved.x === 'number' && typeof saved.y === 'number'
+        ? { x: saved.x, y: saved.y }
+        : null,
+    );
     setIsMoving(false);
     setViewport(viewportSize());
     setWebSession(entry.seq);
@@ -544,7 +559,7 @@ export function DaletBottomSheet({
         });
       }
     };
-  }, [isOpen, isWeb, windowId]);
+  }, [isOpen, isWeb, windowId, colorPanelId]);
 
   // Camada trocada com a janela aberta (raro): o registro acompanha.
   useLayoutEffect(() => {
@@ -742,6 +757,7 @@ export function DaletBottomSheet({
 
       if (deltaY <= -42 || (deltaY < -20 && velocity < -0.35)) {
         setExpanded(true);
+        saveWindowState(colorPanelId, { expanded: true });
         return;
       }
 
@@ -752,6 +768,7 @@ export function DaletBottomSheet({
 
       if (expanded && deltaY >= 42) {
         setExpanded(false);
+        saveWindowState(colorPanelId, { expanded: false });
       }
     };
 
@@ -851,7 +868,12 @@ export function DaletBottomSheet({
 
                   <button
                     type="button"
-                    onClick={() => setExpanded((prev) => !prev)}
+                    onClick={() =>
+                      setExpanded((prev) => {
+                        saveWindowState(colorPanelId, { expanded: !prev });
+                        return !prev;
+                      })
+                    }
                     aria-label={expanded ? 'Restaurar altura' : 'Expandir janela'}
                     title={expanded ? 'Restaurar altura' : 'Expandir'}
                     className="inline-flex h-9 w-9 items-center justify-center rounded-md text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
@@ -920,6 +942,9 @@ export function DaletBottomSheet({
       if (entry) entry.mode = 'popup';
       setWebMode('popup');
     }
+    saveWindowState(colorPanelId, {
+      mode: webMode === 'popup' ? 'drawer' : 'popup',
+    });
     emitRegistryChange();
   };
 
@@ -933,6 +958,7 @@ export function DaletBottomSheet({
       entry.fullscreenSeq = entry.seq;
     }
     setIsFullscreen(true);
+    saveWindowState(colorPanelId, { fullscreen: true });
     emitRegistryChange();
   };
 
@@ -948,6 +974,7 @@ export function DaletBottomSheet({
     }
     if (session) session.preFullscreenSeq = null;
     setIsFullscreen(false);
+    saveWindowState(colorPanelId, { fullscreen: false });
     emitRegistryChange();
   };
 
@@ -1050,6 +1077,7 @@ export function DaletBottomSheet({
       }
       positionRef.current = move.current;
       setPosition(move.current);
+      saveWindowState(colorPanelId, { x: move.current.x, y: move.current.y });
     }
     setIsMoving(false);
     try {
@@ -1075,14 +1103,14 @@ export function DaletBottomSheet({
     const panel = panelRef.current;
     if (!delta || !panel) return;
     event.preventDefault();
-    setPosition(
-      clampPosition(
-        { x: position.x + delta.x, y: position.y + delta.y },
-        panel.offsetWidth,
-        panel.offsetHeight,
-        viewport,
-      ),
+    const next = clampPosition(
+      { x: position.x + delta.x, y: position.y + delta.y },
+      panel.offsetWidth,
+      panel.offsetHeight,
+      viewport,
     );
+    setPosition(next);
+    saveWindowState(colorPanelId, { x: next.x, y: next.y });
   };
 
   const isDrawer = webMode === 'drawer' && !isFullscreen;

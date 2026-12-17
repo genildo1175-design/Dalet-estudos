@@ -63,7 +63,7 @@ export function PanelColorPicker({ panelId }: { panelId: string }) {
         <div
           role="group"
           aria-label="Escolher a cor de fundo deste painel"
-          className="absolute right-0 top-full z-30 mt-1 w-[264px] max-w-[calc(100vw-24px)] rounded-2xl border border-[var(--dalet-border-strong)] bg-[var(--dalet-surface)] p-3 shadow-2xl"
+          className="absolute right-0 top-full z-30 mt-1 w-[324px] max-w-[calc(100vw-24px)] rounded-2xl border border-[var(--dalet-border-strong)] bg-[var(--dalet-surface)] p-3 shadow-2xl"
         >
           <p className="text-[13px] font-semibold text-[var(--dalet-ink)]">
             Cor do painel
@@ -74,7 +74,7 @@ export function PanelColorPicker({ panelId }: { panelId: string }) {
             )}
           </p>
 
-          <div className="mt-2.5 grid grid-cols-5 gap-2">
+          <div className="mt-2.5 grid grid-cols-3 gap-2">
             {PANEL_COLORS.map((color) => {
               const selected = current?.id === color.id;
               return (
@@ -85,24 +85,34 @@ export function PanelColorPicker({ panelId }: { panelId: string }) {
                   aria-label={color.nome}
                   aria-pressed={selected}
                   title={color.nome}
-                  className={`flex h-11 w-11 items-center justify-center rounded-full border cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                  className={`flex min-h-11 min-w-0 flex-col items-center justify-center gap-1 rounded-xl border px-1 py-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                     selected
                       ? 'border-[var(--dalet-gold-600)] ring-2 ring-[var(--dalet-gold-600)]'
                       : 'border-[var(--dalet-border-strong)]'
                   }`}
-                  style={{ backgroundColor: color.fundo }}
                 >
-                  {selected && (
-                    <DaletIcon
-                      name="check"
-                      size={16}
-                      className={
-                        color.modo === 'claro'
-                          ? 'text-[#1C2119]'
-                          : 'text-[#F0EDE4]'
-                      }
-                    />
-                  )}
+                  <span
+                    aria-hidden="true"
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--dalet-border-strong)]"
+                    style={{ backgroundColor: color.fundo }}
+                  >
+                    {selected && (
+                      <DaletIcon
+                        name="check"
+                        size={14}
+                        className={
+                          color.modo === 'claro'
+                            ? 'text-[#1C2119]'
+                            : 'text-[#F0EDE4]'
+                        }
+                      />
+                    )}
+                  </span>
+                  {/* Nome visível antes de escolher (achado da
+                      verificação das cores, 16 dez 2026). */}
+                  <span className="text-center text-[11px] leading-tight text-[var(--dalet-ink)]">
+                    {color.nome}
+                  </span>
                 </button>
               );
             })}
