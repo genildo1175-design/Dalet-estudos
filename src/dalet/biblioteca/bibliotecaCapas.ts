@@ -1,5 +1,5 @@
 /**
- * Artes das capas da Biblioteca: 32 obras em domínio público ou
+ * Artes das capas da Biblioteca: 33 obras em domínio público ou
  * licença aberta, conferidas uma a uma na fonte (Wikimedia Commons),
  * com crédito registrado aqui e exibido na página de cada item.
  *
@@ -45,6 +45,7 @@ export const BIBLIOTECA_ARTES: Record<string, BibliotecaArte> = {
   "personagens-governantes-estrangeiros": { id: "personagens-governantes-estrangeiros", arquivo: "/biblioteca/capas/personagens-governantes-estrangeiros.jpg", tituloObra: "Daniel interpreta a escrita na parede (Belsazar)", artista: "Gustave Doré", licenca: "Domínio público", credito: "Daniel interpreta a escrita na parede (Belsazar) — Gustave Doré (1866). Domínio público, via Wikimedia Commons.", fonteUrl: "https://commons.wikimedia.org/wiki/File%3A130.Daniel_Interprets_the_Writing_on_the_Wall.jpg" },
   "personagens-historicos": { id: "personagens-historicos", arquivo: "/biblioteca/capas/personagens-historicos.jpg", tituloObra: "Ciro devolve os utensílios do Templo", artista: "Gustave Doré", licenca: "Domínio público", credito: "Ciro devolve os utensílios do Templo — Gustave Doré (1866). Domínio público, via Wikimedia Commons.", fonteUrl: "https://commons.wikimedia.org/wiki/File%3A104.Cyrus_Restores_the_Vessels_of_the_Temple.jpg" },
   "povos-mesopotamia": { id: "povos-mesopotamia", arquivo: "/biblioteca/capas/povos-mesopotamia.jpg", tituloObra: "Porta de Ishtar (Babilônia), detalhe", artista: "José Luiz (fotografia); Porta de Ishtar, Babilônia", licenca: "CC BY-SA 4.0", credito: "Porta de Ishtar (Babilônia), detalhe — José Luiz (fotografia); Porta de Ishtar, Babilônia (Porta c. 575 a.C.; foto 2017). CC BY-SA 4.0, via Wikimedia Commons.", fonteUrl: "https://commons.wikimedia.org/wiki/File%3ADetail_-_Ishtar_Gate_-_Pergamonmuseum_-_Berlin_-_Germany_2017.jpg" },
+  "povos-assirios": { id: "povos-assirios", arquivo: "/biblioteca/capas/povos-assirios.jpg", tituloObra: "Lamassu de Khorsabad (Dur-Sharrukin)", artista: "Luidger (fotografia); palácio de Sargão II", licenca: "CC BY-SA 3.0", credito: "Lamassu do palácio de Sargão II em Khorsabad (Dur-Sharrukin), hoje no Louvre — foto de Luidger (2005), recortada e reduzida para a capa. CC BY-SA 3.0, via Wikimedia Commons.", fonteUrl: "https://commons.wikimedia.org/wiki/File:Human-headed_winged_bull_Khorsabad_facing_-_Louvre_01a.jpg" },
   "povos-egito-nilo": { id: "povos-egito-nilo", arquivo: "/biblioteca/capas/povos-egito-nilo.jpg", tituloObra: "A Grande Esfinge e as pirâmides de Gizé", artista: "David Roberts", licenca: "Domínio público", credito: "A Grande Esfinge e as pirâmides de Gizé — David Roberts (1838). Domínio público, via Wikimedia Commons.", fonteUrl: "https://commons.wikimedia.org/wiki/File%3AThe_Great_Sphinx%2C_Pyramids_of_Gizeh-1839%29_by_David_Roberts%2C_RA.jpg" },
   "povos-levante-canaa": { id: "povos-levante-canaa", arquivo: "/biblioteca/capas/povos-levante-canaa.jpg", tituloObra: "Jerusalém", artista: "David Roberts", licenca: "Domínio público", credito: "Jerusalém — David Roberts (1839). Domínio público, via Wikimedia Commons.", fonteUrl: "https://commons.wikimedia.org/wiki/File%3ADavid_Roberts_%28British%2C_1796-1864%29_-_Jerusalem_-_1927.142_-_Cleveland_Museum_of_Art.jpg" },
   "povos-imperios": { id: "povos-imperios", arquivo: "/biblioteca/capas/povos-imperios.jpg", tituloObra: "O Coliseu de Roma", artista: "Hubert Robert", licenca: "Domínio público", credito: "O Coliseu de Roma — Hubert Robert (1770). Domínio público, via Wikimedia Commons.", fonteUrl: "https://commons.wikimedia.org/wiki/File%3AHubert_Robert-Colis%C3%A9e.jpg" },
@@ -96,6 +97,10 @@ export const ARTE_POR_CHAVE: Record<string, string> = {
   "povos:levante_anatolia": "povos-levante-canaa",
   "povos:mediterraneo_greco_romano": "povos-imperios",
   "povos:mesopotamia_iran": "povos-mesopotamia",
+  // Assírios têm arte própria: a Porta de Ishtar é babilônica
+  // (Nabucodonosor II) e fica com Babilônios; o lamassu é do
+  // palácio de Sargão II em Khorsabad (Dur-Sharrukin).
+  "povos:assirios": "povos-assirios",
 };
 
 export function arteDaChave(chave: string): BibliotecaArte | null {

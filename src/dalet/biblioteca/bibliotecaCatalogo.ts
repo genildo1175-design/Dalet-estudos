@@ -101,6 +101,18 @@ export function chaveArteLivro(categoriaId: string, livroId?: string): string {
   }
 }
 
+/**
+ * Arte de capa por povo: em geral, a arte da macrorregião.
+ * Exceção dos Assírios: a arte de `mesopotamia_iran` é a Porta
+ * de Ishtar, babilônica (Nabucodonosor II), que fica com
+ * Babilônios; Assírios usam o lamassu do palácio de Sargão II
+ * em Khorsabad (Dur-Sharrukin). As demais repetições por
+ * macrorregião seguem como estão, só registradas.
+ */
+export function chaveArtePovo(povoId: string, macroRegion: string): string {
+  return povoId === 'assirios' ? 'povos:assirios' : `povos:${macroRegion}`;
+}
+
 function variacaoDe(id: string): number {
   let soma = 0;
   for (let i = 0; i < id.length; i += 1) soma += id.charCodeAt(i) * (i + 1);
@@ -257,7 +269,7 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
       // Tempo do Resumo na fonte única, igual ao da ficha do
       // módulo Povos (minutosResumoPovo).
       minutos: minutosResumoPovo(povo),
-      arteId: `povos:${povo.macroRegion}`,
+      arteId: chaveArtePovo(povo.id, povo.macroRegion),
       variacao: variacaoDe(povo.id),
       busca: normalizarBusca(
         `${povo.name} ${povo.regionLabel} ${povo.keyCapitalsOrCenters.join(' ')} povos e mundos ${povo.existencePeriod}${comTextoCompleto ? ' texto completo' : ''}`,
