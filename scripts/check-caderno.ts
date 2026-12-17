@@ -176,4 +176,163 @@ check('capítulo do Leitor mostra o caderno ligado e anota sem sair',
 check('painel do Workspace registrado no catálogo',
   registro.includes("catalogo:caderno"));
 
+
+/* ---- Lote seguinte (17 dez 2026): pastas/etiquetas no Simples,
+   tabelas, desenho, slides e IA ---- */
+const slidesMod = await import('../src/dalet/core/cadernoSlides');
+
+/* Base antiga (sem etiquetas/tabelas/desenhos) continua abrindo. */
+const baseAntiga = caderno.sanearBase({
+  versao: 1, pastas: ['Cultos'], colecoes: [], tumulosLegado: [], migradoEm: null,
+  entradas: [{ id: 'x1', tipo: 'anotacao', titulo: 'Antiga', corpo: 'Texto.' }],
+});
+check('base antiga sem os campos novos abre sem perder nada',
+  baseAntiga.etiquetas.length === 0 && baseAntiga.pastas[0] === 'Cultos' &&
+  baseAntiga.entradas[0].tabelas.length === 0 &&
+  baseAntiga.entradas[0].desenhos.length === 0);
+
+/* Pastas e etiquetas guardadas mesmo vazias (Simples e Estudo). */
+let organizada = {
+  ...caderno.baseVazia(), pastas: ['Cultos'], etiquetas: ['fé/promessas'],
+};
+const guardada = caderno.exportarCadernoJSON(organizada);
+const trazida = caderno.importarCadernoJSON(caderno.baseVazia(), guardada);
+check('pasta e etiqueta vazias sobrevivem a exportar/importar',
+  trazida !== null && trazida.base.pastas.includes('Cultos') &&
+  trazida.base.etiquetas.includes('fé/promessas'));
+
+/* Tabelas: inserir, editar, linha/coluna, limites, exportação, busca. */
+let tabela = caderno.novaTabela();
+tabela = { ...tabela, titulo: 'Comparando' };
+tabela = caderno.tabelaDefinirCelula(tabela, 0, 0, 'Tema');
+tabela = caderno.tabelaDefinirCelula(tabela, 0, 1, 'Texto');
+tabela = caderno.tabelaAdicionarLinha(tabela);
+tabela = caderno.tabelaDefinirCelula(tabela, 2, 0, 'Fé');
+tabela = caderno.tabelaAdicionarColuna(tabela);
+check('tabela cresce em linha e coluna e edita célula',
+  tabela.linhas.length === 3 && tabela.linhas[0].length === 3 &&
+  tabela.linhas[2][0] === 'Fé');
+tabela = caderno.tabelaRemoverColuna(tabela, 2);
+tabela = caderno.tabelaRemoverLinha(tabela, 1);
+check('tabela remove linha e coluna sem quebrar',
+  tabela.linhas.length === 2 && tabela.linhas[0].join('|') === 'Tema|Texto');
+let cheia = caderno.novaTabela();
+for (let i = 0; i < 40; i += 1) cheia = caderno.tabelaAdicionarLinha(cheia);
+for (let i = 0; i < 20; i += 1) cheia = caderno.tabelaAdicionarColuna(cheia);
+check('tabela respeita o teto declarado de linhas e colunas',
+  cheia.linhas.length === caderno.CADERNO_TABELA_LINHAS_MAX &&
+  cheia.linhas[0].length === caderno.CADERNO_TABELA_COLUNAS_MAX);
+const comTabela = caderno.criarEntrada({
+  tipo: 'esboco', titulo: 'Estudo com tabela', corpo: 'Corpo.',
+  tabelas: [tabela],
+});
+check('tabela entra na exportação em texto (markdown)',
+  caderno.entradaParaMarkdown(comTabela).includes('**Comparando**') &&
+  caderno.entradaParaMarkdown(comTabela).includes('| Tema | Texto |'));
+check('busca acha texto dentro da tabela',
+  caderno.buscarEntradas(
+    { ...organizada, entradas: [comTabela] }, { termo: 'comparando' },
+  ).length === 1);
+const tabelaSaneada = caderno.sanearEntrada({
+  id: 't', tipo: 'anotacao', titulo: 'T',
+  tabelas: [{ id: 'a', titulo: 'X', linhas: [['1'], ['2', '3', '4']] }],
+});
+check('tabela torta é saneada retangular, sem apagar célula',
+  tabelaSaneada !== null && tabelaSaneada.tabelas[0].linhas[0].length === 3 &&
+  tabelaSaneada.tabelas[0].linhas[1][2] === '4');
+
+/* Desenho: limite declarado, recusa e exportação como imagem. */
+const png1x1 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=';
+const comDesenho = caderno.criarEntrada({
+  tipo: 'anotacao', titulo: 'Mapa desenhado', corpo: 'Veja o desenho.',
+  desenhos: [{ id: 'd1', dados: png1x1, criadoEm: new Date().toISOString() }],
+});
+check('desenho dentro do limite cabe; acima do limite é recusado',
+  caderno.desenhoCabe(caderno.criarEntrada({ tipo: 'anotacao' }), png1x1) &&
+  !caderno.desenhoCabe(comDesenho, `data:image/png;base64,${'A'.repeat(caderno.CADERNO_DESENHO_MAX_CHARS)}`) &&
+  !caderno.desenhoCabe(
+    { ...comDesenho, desenhos: Array(caderno.CADERNO_DESENHOS_MAX).fill(comDesenho.desenhos[0]) },
+    png1x1,
+  ));
+check('desenho entra na exportação como imagem',
+  caderno.entradaParaMarkdown(comDesenho).includes(`![Desenho 1 da anotação](${png1x1})`));
+const desenhoInvalido = caderno.sanearEntrada({
+  id: 'd', tipo: 'anotacao', titulo: 'D',
+  desenhos: [{ id: 'x', dados: 'https://exemplo.invalid/x.png', criadoEm: '' }],
+});
+check('desenho que não é imagem embutida não entra na base',
+  desenhoInvalido !== null && desenhoInvalido.desenhos.length === 0);
+
+/* Slides: .pptx de verdade (zip OOXML), capa/seções/tabela/desenho. */
+const sermao = caderno.criarEntrada({
+  tipo: 'modelo', titulo: 'Sermão da fé', referencia: 'Romanos 8:28',
+  extra: { modelo: 'sermao' },
+  corpo: 'Introdução:\nDeus trabalha em tudo.\n\n1. A promessa\nTodas as coisas cooperam.\n\nConclusão e apelo:\nEntregue hoje.',
+  tabelas: [tabela],
+  desenhos: comDesenho.desenhos,
+});
+const slides = slidesMod.slidesDaEntrada(sermao);
+check('slides quebram em capa, seções, tabela e desenho',
+  slides[0].titulo === 'Sermão da fé' &&
+  slides.some((x) => x.titulo === '1. A promessa') &&
+  slides.some((x) => x.titulo === 'Comparando') &&
+  slides.some((x) => x.imagem === png1x1));
+const pptx = slidesMod.exportarSlidesPptx(sermao);
+check('arquivo de slides é um zip (assinatura PK)', pptx[0] === 0x50 && pptx[1] === 0x4b);
+/* Lê o zip sem compressão e confere peças e CRC. */
+const pecas = new Map<string, Uint8Array>();
+{
+  const vista = new DataView(pptx.buffer, pptx.byteOffset, pptx.byteLength);
+  let pos = 0;
+  while (vista.getUint32(pos, true) === 0x04034b50) {
+    const crc = vista.getUint32(pos + 14, true);
+    const tamanho = vista.getUint32(pos + 18, true);
+    const nomeTam = vista.getUint16(pos + 26, true);
+    const nome = new TextDecoder().decode(pptx.slice(pos + 30, pos + 30 + nomeTam));
+    const dados = pptx.slice(pos + 30 + nomeTam, pos + 30 + nomeTam + tamanho);
+    if (slidesMod.crc32(dados) !== crc) throw new Error(`CRC errado em ${nome}`);
+    pecas.set(nome, dados);
+    pos += 30 + nomeTam + tamanho;
+  }
+}
+const textoPeca = (nome: string) => new TextDecoder().decode(pecas.get(nome));
+check('pptx tem as peças OOXML, os slides e a imagem do desenho',
+  pecas.has('[Content_Types].xml') && pecas.has('ppt/presentation.xml') &&
+  pecas.has('ppt/slides/slide1.xml') && pecas.has('ppt/media/image1.png') &&
+  textoPeca('ppt/slides/slide1.xml').includes('Sermão da fé') &&
+  textoPeca('[Content_Types].xml').includes('presentationml.slide+xml'));
+const projetoSlides = slidesMod.slidesDaEntrada(
+  caderno.criarEntrada({ tipo: 'projeto', titulo: 'Série Romanos' }),
+  [sermao],
+);
+check('projeto vira apresentação com as anotações dele',
+  projetoSlides[0].titulo === 'Série Romanos' &&
+  projetoSlides.some((x) => x.titulo === 'Sermão da fé'));
+
+/* IA do caderno: validação sem chamar provedor nem gastar cota. */
+const { handleAiRoute } = await import('../api/_lib/aiHandlers.ts');
+const reqIa = (body: unknown) => ({
+  method: 'POST', headers: {}, body, ip: 'prova-caderno',
+});
+const acaoRuim = await handleAiRoute('caderno', reqIa({ acao: 'inventar', texto: 'Oi' }));
+const semTexto = await handleAiRoute('caderno', reqIa({ acao: 'resumir', texto: '  ' }));
+check('IA do caderno recusa ação desconhecida e texto vazio',
+  acaoRuim.status === 400 && semTexto.status === 400);
+
+/* Fiação nas telas do lote. */
+check('pastas e etiquetas sempre visíveis, com criar, nos dois modos',
+  modulo.includes('Pastas e etiquetas') && modulo.includes('Criar pasta') &&
+  modulo.includes('Criar etiqueta') && modulo.includes('mesmo vazia') &&
+  modulo.includes('base.etiquetas'));
+check('editor do Estudo tem tabela, desenho, IA com selo e slides',
+  editor.includes('Inserir tabela') && editor.includes('Desenho livre') &&
+  editor.includes('Borracha') && editor.includes('Desfazer') &&
+  editor.includes('IA: resumir meu texto') &&
+  editor.includes('Aceitar e usar este texto') && editor.includes('Recusar') &&
+  editor.includes('Exportar slides (.pptx)') &&
+  editor.includes('nunca muda seu texto sozinha'));
+const rotaIa = readFileSync('api/caderno/ia.ts', 'utf8');
+check('rota da IA do caderno reaproveita o servidor atual',
+  rotaIa.includes("handleAiRoute('caderno'"));
+
 console.log(`\nCaderno: ${passed} verificações verdes.`);
