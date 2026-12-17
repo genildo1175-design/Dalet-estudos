@@ -3854,3 +3854,73 @@ por hash antes e depois desta etapa).
   no aparelho dele (Workspace em tema escuro com o Painel 1
   Bíblia em cor clara creme, Eclesiastes 1; e o inverso, tema
   claro com painel escuro).
+
+## Leitura falada contínua capítulo após capítulo (17 dez 2026, publicação aprovada por Genildo às 16:35 -03)
+
+Pedido de Genildo em 17 dez 2026 às 16:33 -03: a narração chegava
+ao último versículo do capítulo e parava, com a música de fundo
+continuando; ele quer a leitura seguindo sozinha para o capítulo
+seguinte, capítulo após capítulo, podendo ler a Bíblia inteira se
+deixar tocando. Publicação aprovada por Genildo em 17 dez 2026
+às 16:35 -03, sem SQL.
+Separado do lote 0003 do Henry (seção própria acima, LOCAL
+aguardando aprovação para rodar; os 4 SQL seguem não rastreados e
+intactos, conferidos por hash antes e depois desta etapa).
+
+- **Interruptor:** "Continuar no próximo capítulo" na própria
+  barra do áudio do Leitor, junto dos controles de velocidade e
+  voz. Nasce **ligado** (inclusive para quem já tinha voz/
+  velocidade salvas) e a escolha fica salva no aparelho junto das
+  outras opções do áudio (`dalet_reader_audio_prefs_v1`), voltando
+  igual ao reiniciar; desligado, para no fim do capítulo, como
+  antes.
+- **Como segue:** ao terminar o último versículo com a opção
+  ligada, a tela vira para o capítulo seguinte — inclusive de
+  livro (último capítulo vai ao capítulo 1 do livro seguinte) —,
+  a referência e a posição salva acompanham, a barra mostra
+  "Carregando próximo capítulo…" e, chegando os versículos, a
+  leitura recomeça do primeiro versículo sem exigir toque, com
+  destaque e rolagem acompanhando e música de fundo, voz e
+  velocidade mantidas (a música continua abaixada durante a
+  virada). Vale no Modo Simples e no Modo Estudo/painel, na mesma
+  fonte única do áudio do Leitor, sem lógica duplicada.
+- **Fim e cancelamentos:** no fim de Apocalipse para de forma
+  honesta ("Leitura concluída · fim da Bíblia"), sem voltar ao
+  Gênesis sozinho. Pausar, parar/fechar, trocar de capítulo,
+  livro ou tradução manualmente, abrir a ficha da palavra ou
+  desligar o interruptor durante a virada cancela o avanço
+  pendente, sem leitura fantasma. Se o capítulo seguinte falhar
+  ao carregar (erro ou vazio), para com aviso honesto na barra
+  ("Não foi possível carregar o próximo capítulo. A leitura parou
+  aqui."), sem travar em silêncio. A retomada só acontece com os
+  versículos do capítulo novo de verdade, nunca com os do
+  anterior ainda na tela durante a carga.
+- **Limite honesto:** é a voz do aparelho (síntese do navegador),
+  como já era; tela bloqueada e segundo plano não ganham promessa
+  nova — dependem do celular/navegador e são teste no aparelho
+  dele.
+- **Arquivos:** `src/dalet/services/chapterAudioService.ts`
+  (opção salva + regra pura da virada e do avanço pendente
+  cancelável), `src/dalet/components/ChapterAudioBar.tsx`
+  (interruptor, estado carregando, texto do fim da Bíblia),
+  `src/dalet/components/PlaybackStatusIcons.tsx` (rótulo do
+  estado carregando nos fones),
+  `src/dalet/modules/LeituraBiblicaModule.tsx` (avanço, retomada,
+  cancelamentos e aviso de falha), `scripts/check-audio-continuo.ts`
+  (prova nova), `package.json` (script `audio` na cadeia do
+  `check`) e esta seção.
+- **Provas:** `npm run check` inteiro verde, com a prova nova do
+  áudio contínuo (21 verificações): opção nascendo ligada e
+  persistindo desligada/religada sem perder voz/velocidade;
+  Gênesis 1 → 2; último capítulo de Gênesis → Êxodo 1; livro de
+  um capítulo → capítulo 1 do seguinte; sequência sozinha de
+  Gênesis 1 cobrindo os 1.189 capítulos uma vez cada e parando
+  no fim de Apocalipse; opção desligada parando no fim do
+  capítulo; avanço pendente consumido uma vez só e cancelado ao
+  pausar/parar, sem disparar em troca manual; fiação do
+  interruptor, dos cancelamentos e do aviso de falha conferida
+  na fonte. Sem prova de som nem no celular de Genildo: conferir
+  no aparelho dele (ouvir o fim de um capítulo e ver virar e
+  seguir lendo, virada de livro, desligar o interruptor e parar
+  no fim, pausar durante a virada, música de fundo junto e tela
+  bloqueada).
