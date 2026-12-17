@@ -3707,3 +3707,91 @@ não rastreados e intactos, conferidos por hash antes e depois).
   dele (Romanos na Biblioteca com índice alinhado e salto,
   Egípcios com o índice longo, painel estreito do Workspace,
   sem rolagem horizontal).
+
+## Contraste do texto bíblico, barra superior oliva e verbete explicado (17 dez 2026, publicação aprovada por Genildo às 15:59 -03)
+
+Pedido de Genildo em 17 dez 2026 às 15:46 -03, a partir do print
+do painel da Bíblia em verde escuro com versículos pretos quase
+invisíveis, só palavras ligadas claras e subtítulo vermelho;
+barra superior verde-oliva em todas as páginas; e "ROMA, rom:"
+cru na tela. Preparado localmente e publicado com aprovação de
+Genildo em 17 dez 2026 às 15:59 -03, sem SQL. Separado do lote
+0003 do Henry (seção própria acima, LOCAL
+aguardando aprovação para rodar; os 4 SQL seguem não rastreados
+e intactos, conferidos por hash antes e depois).
+
+- **Causa do contraste:** `--dalet-reader-text` e
+  `--dalet-reader-heading` nasciam no `<html>` como
+  `var(--dalet-ink)`/`var(--dalet-wine)` do tema; o painel
+  trocava a tinta dele, mas o texto bíblico herdava a cor já
+  resolvida no `<html>` (preta no tema claro) sobre o fundo
+  escuro do painel. A palavra ligada escapava porque o painel
+  trocava `--dalet-linked-word` direto. Auditoria dos demais
+  painéis: os outros tokens derivados já eram trocados pelo
+  painel (texto, títulos, selos, cartões, bordas, número do
+  versículo, palavra no original); o mesmo defeito atingia as
+  classes `dark:` (fundo fixo de destaque e afins seguiam o
+  tema, não o painel).
+- **Correção na fonte única:** quem aplica a cor do painel marca
+  o contêiner com `data-dalet-panel-modo` (claro/escuro) — folha
+  e janela da casca comum e painéis do Workspace, incluindo o
+  Principal da Bíblia. No CSS, texto, subtítulo e palavra
+  ligada resolvem dentro do painel pela tinta/vinho do painel;
+  a cor escolhida no Aa (texto, subtítulo e palavra ligada)
+  continua valendo, na mesma cor e no tom do modo do painel
+  (tom fundo em painel claro, tom claro em painel escuro — os
+  tons já conferidos do Aa; é o único ajuste, só onde o tom do
+  tema não teria contraste). A variante `dark:` do Tailwind
+  passa a seguir o modo do painel: painel escuro em tema claro
+  usa as variantes escuras e painel claro em tema escuro não
+  usa. Sem redesenho; persistência e arranjo intactos.
+- **Contraste calculado por script nas 15 cores** (fundo, cartão
+  e apoio): texto bíblico padrão ≥7:1, subtítulo, número do
+  versículo, palavra ligada, botões Resumo do livro/Chave
+  Exegética/Comentários, destaques de versículo/palavra
+  (compostos com a transparência sobre o fundo) e as 6 cores do
+  Aa nos três usos, todos ≥4,5:1; menor folga geral 0,10
+  (Oliva profundo).
+- **Barra superior oliva:** `.dalet-topbar` no cabeçalho geral
+  (todas as páginas fora do Leitor) e na faixa fixa do Leitor
+  (expandida e recolhida, celular e web), mesmo tom em qualquer
+  tema: oliva profundo `#2C3B24` da paleta, texto marfim
+  `#F5F5F0` (10,9:1), texto suave 8,7:1, dourado `#DFB85C`
+  6,3:1, pílulas `#3A4D30` com marfim 8,4:1, botão ativo
+  dourado com texto fundo 7,5:1, interruptor Modo Estudo com
+  bolinha branca na trilha desligada e escura na dourada
+  ligada, seletor ARC marfim sobre a pílula e lista aberta
+  marfim com tinta escura. A classe remapeia os tokens que os
+  cabeçalhos já usam; nenhum botão reescrito, persistência e
+  arranjo intactos. A barra de anotações, dentro da faixa do
+  Leitor, herda os tokens remapeados sobre o fundo escuro dela.
+- **Verbete explicado:** no topo do Texto completo dos Povos,
+  rótulo "Verbete original" e frase curta nomeando nome,
+  pronúncia indicada pela obra (em inglês) e formas no
+  original entre parênteses, antes do verbete ("ROMA, rom:"
+  continua palavra por palavra). Mesmo tratamento nos 14 povos
+  com verbete (10 com verbete separado e Moabe, Edom, Amon e
+  Midian abrindo o corpo pelo verbete); Gregos, que abre com
+  nota editorial sem verbete, não ganha explicação. Nenhuma
+  palavra do texto traduzido alterada; tempos e cobertura
+  intactos.
+- **Arquivos:** `src/index.css`, `src/styles/dalet-theme.css`,
+  `src/dalet/ui/panelColors.ts`, `src/dalet/ui/DaletBottomSheet.tsx`,
+  `src/dalet/workspace/WorkspaceHost.tsx`,
+  `src/dalet/components/WorkspaceHeader.tsx`,
+  `src/dalet/modules/LeituraBiblicaModule.tsx`,
+  `src/dalet/components/reader/ReaderChapterHeader.tsx`,
+  `src/dalet/data/povoApresentacao.ts`,
+  `src/dalet/components/PovoLeituraAbas.tsx`,
+  `scripts/check-cores-painel.ts`, `scripts/check-biblioteca.ts`
+  e esta seção.
+- **Provas:** `npm run check` inteiro verde; cores com 62
+  verificações (contraste das 15 lendo os valores do CSS, Aa
+  nos três usos, destaques compostos, barra oliva, `dark:` por
+  painel e marca do modo nos dois aplicadores); biblioteca com
+  470 verificações (verbete explicado povo a povo). CSS do
+  build conferido com o seletor `dark:` novo. Sem prova visual
+  nem no celular de Genildo: conferir no aparelho dele (painel
+  da Bíblia em Oliva profundo e numa cor clara em tema escuro,
+  barra oliva no celular e no computador nos temas claro e
+  escuro, Modo Estudo e ARC, Romanos com o verbete explicado).
