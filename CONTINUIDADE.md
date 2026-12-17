@@ -3308,3 +3308,74 @@ cortada e das fontes manuscritas, não mexidos.
   nem no celular de Genildo: conferir depois de publicar
   (Moabitas e Edomitas nas duas abas e nos dois lugares,
   11 e 8 min, selo e crédito uma vez só).
+
+## Povos lote 7 — Amonitas e Midianitas em texto completo, versões maiores (17 dez 2026, publicação aprovada às 14:04 -03)
+
+Preparação com as versões maiores aprovada por Genildo em
+17 dez 2026 às 13:58 -03 e publicação aprovada por ele
+em 17 dez 2026 às 14:04 -03. Separado do lote
+0003 do Henry (seção própria acima, LOCAL aguardando
+aprovação para rodar; os 4 SQL seguem não rastreados e
+intactos, conferidos por hash antes e depois), das capas,
+da linha itálica repetida e das fontes manuscritas, não
+mexidos.
+
+- **Fontes:** Amonitas — W. Max Müller (1862–1919, dados
+  bíblicos, assinatura "W. M. M.", p. 524) e Kaufmann
+  Kohler (1843–1926, literatura rabínica, assinatura "K.",
+  p. 525), artigo "AMMON, AMMONITES", *The Jewish
+  Encyclopedia*, edição original de 1901–1906, vol. I,
+  1901, pp. 523–525. Midianitas — Arthur Thomas Chapman
+  (1840–1913, assinatura "A. T. CHAPMAN", p. 366), artigo
+  "MIDIAN, MIDIANITES", *A Dictionary of the Bible*,
+  editado por James Hastings, primeira edição de
+  1898–1904, vol. III, pp. 365–366 (exemplar com folha de
+  rosto de 1908 e copyright de 1900). Exemplares impressos
+  digitalizados no Internet Archive colacionados com
+  transcrições dos mesmos textos; conferência pelo OCR,
+  sem leitura visual das páginas. Autores mortos antes de
+  1955. Tradução integral nossa por IA, não revisada, com
+  selo; crédito com a obra certa de cada um e aviso de
+  fonte antiga uma vez só. Teses e juízos datados mantidos
+  sem suavizar, inclusive o tom analítico/crítico de
+  Chapman (JE/P, Sinai a leste da Arabá).
+- **Contagens por script:** Amonitas original 1.860
+  palavras (acima da estimativa de 1.350–1.600) × tradução
+  1.817; 20 blocos dos dois lados (verbete, 5 títulos,
+  11 parágrafos, 1 legenda de ilustração da p. 525
+  declarada nas fontes sem imagem, 2 assinaturas); texto
+  do aplicativo 1.795 palavras, **Texto completo 10 min**.
+  Midianitas original 2.040 palavras (acima da estimativa
+  de 1.600–1.900, referências sobrescritas expandidas) ×
+  tradução 1.997; 21 blocos dos dois lados, um só título
+  interno e parte anterior sem título inventado; nenhuma
+  legenda nem bibliografia própria; texto do aplicativo
+  2.061 palavras, **Texto completo 11 min**. Dúvidas
+  registradas nas notas finais de
+  `~/workspace/povos-piloto/amonitas-completo.md` e
+  `midianitas-completo.md`, fora do repositório ("Esdras
+  21:20" mantido como impresso; referências de Josefo e
+  Filo reconstruídas de OCR).
+- **Tela:** entra pela estrutura do piloto, um arquivo de
+  texto por povo, metadado e carregador preguiçoso; abas
+  Resumo × Texto completo nos dois lugares, tempo do
+  cabeçalho e do cartão pelas palavras reais, cobertura
+  calculada **13 de 15**, outros 2 (Gregos, Romanos) em
+  estado honesto.
+- **Arquivos:** `src/dalet/data/povos/amonitas.ts` e
+  `src/dalet/data/povos/midianitas.ts` (novos, chunks
+  próprios fora do pacote inicial),
+  `src/dalet/data/povosTextoCompleto.ts` (metadados e
+  carregadores), `src/dalet/components/PovoLeituraAbas.tsx`
+  (comentário de cobertura), `scripts/check-biblioteca.ts`
+  e esta seção.
+- **Provas:** `npm run check` inteiro verde; biblioteca com
+  374 verificações (cobertura 13 de 15, palavras e tempos
+  de Amonitas e Midianitas, 2 sem texto em estado
+  honesto). Chunks próprios de Amonitas com 11.692 bytes e
+  de Midianitas com 12.908 bytes fora do pacote inicial
+  (367.131 bytes, igual ao anterior). Sem prova visual
+  nem no celular de Genildo: conferir depois de publicar,
+  se ele aprovar (Amonitas e Midianitas nas duas abas e
+  nos dois lugares, 10 e 11 min, selo e crédito uma vez
+  só).
