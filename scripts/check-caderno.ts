@@ -335,4 +335,31 @@ const rotaIa = readFileSync('api/caderno/ia.ts', 'utf8');
 check('rota da IA do caderno reaproveita o servidor atual',
   rotaIa.includes("handleAiRoute('caderno'"));
 
+/* Correção local de 17 dez 2026 (selo da IA, deslizes, desenho). */
+const seloIa = 'Sugestão gerada por IA · não revisada — confira antes de usar.';
+check('selo da IA visível antes dos botões, com envio só ao tocar',
+  editor.includes(seloIa) &&
+  editor.indexOf(seloIa) < editor.indexOf('IA: resumir meu texto') &&
+  editor.indexOf(seloIa) < editor.indexOf('IA: organizar em tópicos') &&
+  editor.includes('Só quando você toca no botão, o texto desta anotação é enviado'));
+check('rótulo do modelo com acento (sermão, célula, esboço)',
+  caderno.rotuloModelo('sermao') === 'sermão' &&
+  caderno.rotuloModelo('celula') === 'célula' &&
+  caderno.rotuloModelo('esboco') === 'esboço exegético' &&
+  caderno.rotuloModelo('aula') === 'aula');
+const slidesFonte = readFileSync('src/dalet/core/cadernoSlides.ts', 'utf8');
+check('nenhuma tela mostra a chave crua do modelo',
+  !editor.includes('· ${draft.extra.modelo}') &&
+  !modulo.includes('· ${e.extra.modelo}') &&
+  !slidesFonte.includes('Modelo: ${entrada.extra.modelo}') &&
+  editor.includes('rotuloModelo(draft.extra.modelo)') &&
+  modulo.includes('`Modelo: ${rotuloModelo(m)}`'));
+check('limite do desenho com espaços garantidos no texto',
+  editor.includes('até ${CADERNO_DESENHOS_MAX} desenhos por anotação') &&
+  !editor.includes('até {CADERNO_DESENHOS_MAX} desenhos'));
+check('desenho proporcional à altura da tela, sem distorcer',
+  editor.includes("style={{ width: 'min(100%, 75dvh)' }}") &&
+  editor.includes('width={900} height={540}') &&
+  editor.includes('max-w-full h-auto touch-none'));
+
 console.log(`\nCaderno: ${passed} verificações verdes.`);
