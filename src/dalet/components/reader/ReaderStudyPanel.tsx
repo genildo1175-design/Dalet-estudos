@@ -22,10 +22,13 @@ import {
 import type { BiblicalBook, ReaderVerse } from '../../data/biblicalBooks';
 import { BOOK_INTRODUCTIONS } from '../../data/bookIntroductions';
 import {
+  CLASSIC_COMMENTARY_AUTHORS,
   CLASSIC_COMMENTARY_SEAL,
   classicCommentariesFor,
   classicCommentariesForChapter,
 } from '../../data/classicCommentary';
+import { HenryAbas } from './HenryCompletoPanel';
+import { HENRY_AUTHOR_ID } from './henryCompletoProvider';
 import {
   CLASSIC_CONTENT_SEAL,
   CLASSIC_SERMON_OUTLINES,
@@ -1058,7 +1061,8 @@ function Commentaries(props: PanelProps) {
   const { request, currentBook, currentChapter, contextVerse } = props;
   const [openAuthor, setOpenAuthor] = useState<string | null>(null);
 
-  const groups = useMemo(() => {
+  // Resumos (condensados locais) que cobrem a passagem, como sempre.
+  const summaryGroups = useMemo(() => {
     if (request.scope === 'chapter') {
       return classicCommentariesForChapter(currentBook.id, currentChapter);
     }
@@ -1070,12 +1074,34 @@ function Commentaries(props: PanelProps) {
     ).map(({ author, section }) => ({ author, sections: [section] }));
   }, [request.scope, currentBook.id, currentChapter, contextVerse]);
 
+  // O cartão do Henry existe sempre (primeiro, na ordem do catálogo):
+  // além do Resumo, ele tem a aba Texto completo, consultada na base
+  // só quando aberta. Sem o cartão permanente, capítulo com texto
+  // completo na base mas sem resumo local (ex.: Gênesis 2) ficaria
+  // inalcançável. Nenhuma consulta sai só por o cartão existir.
+  const groups = useMemo(() => {
+    if (summaryGroups.some((group) => group.author.id === HENRY_AUTHOR_ID)) {
+      return summaryGroups;
+    }
+    const henry = CLASSIC_COMMENTARY_AUTHORS.find(
+      (author) => author.id === HENRY_AUTHOR_ID,
+    );
+    return henry
+      ? [{ author: henry, sections: [] }, ...summaryGroups]
+      : summaryGroups;
+  }, [summaryGroups]);
+
   useEffect(() => {
     // Busca universal pode pedir um autor exato já expandido.
     const focado = request.focusAuthorId
       ? groups.find((group) => group.author.id === request.focusAuthorId)
       : undefined;
-    setOpenAuthor(focado?.author.id ?? groups[0]?.author.id ?? null);
+    // Padrão de sempre: abre o primeiro autor COM resumo na passagem;
+    // o cartão do Henry sem resumo não rouba a abertura de ninguém.
+    const primeiroComResumo = groups.find(
+      (group) => group.sections.length > 0,
+    );
+    setOpenAuthor(focado?.author.id ?? primeiroComResumo?.author.id ?? null);
     // Reinicia o acordeão quando a passagem muda.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
@@ -1089,7 +1115,7 @@ function Commentaries(props: PanelProps) {
   return (
     <div className="space-y-4 text-[15px] leading-relaxed">
       <VerseQuote props={props} />
-      {groups.length === 0 ? (
+      {summaryGroups.length === 0 ? (
         <HonestEmpty>
           Ainda não há comentário clássico traduzido para{' '}
           {request.scope === 'chapter'
@@ -1097,105 +1123,141 @@ function Commentaries(props: PanelProps) {
             : 'este versículo'}{' '}
           na base do Dalet. Nem todo autor clássico comenta cada trecho —
           onde nenhum cobre, a tela mostra este estado honesto, sem seção
-          fingida nem promessa de tradução a caminho.
+          fingida nem promessa de tradução a caminho. O cartão do Matthew
+          Henry abaixo permite consultar, na aba Texto completo, a
+          tradução integral já publicada na base, se houver para este
+          capítulo.
         </HonestEmpty>
       ) : (
-        <>
-          <p className="text-sm text-[var(--dalet-ink-muted)]">
-            Comentaristas clássicos em domínio público —{' '}
-            {groups.length}{' '}
-            {groups.length === 1 ? 'autor cobre' : 'autores cobrem'}{' '}
-            {request.scope === 'chapter'
-              ? `este capítulo de ${currentBook.name}`
-              : 'este versículo'}
-            . Toque num nome para abrir o comentário dele; um aberto por
-            vez.
-          </p>
-          <div className="overflow-hidden rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)]">
-            {groups.map(({ author, sections }, index) => {
-              const isOpen = openAuthor === author.id;
-              return (
-                <div
-                  key={author.id}
-                  className={
-                    index > 0 ? 'border-t border-[var(--dalet-border)]' : undefined
-                  }
-                >
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenAuthor(isOpen ? null : author.id)}
-                    className="flex min-h-[52px] w-full items-center justify-between gap-3 px-4 py-3 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--dalet-gold-600)]"
+        <p className="text-sm text-[var(--dalet-ink-muted)]">
+          Comentaristas clássicos em domínio público —{' '}
+          {summaryGroups.length}{' '}
+          {summaryGroups.length === 1
+            ? 'autor cobre'
+            : 'autores cobrem'}{' '}
+          {request.scope === 'chapter'
+            ? `este capítulo de ${currentBook.name}`
+            : 'este versículo'}{' '}
+          com resumo. Toque num nome para abrir o comentário dele; um
+          aberto por vez. No cartão do Matthew Henry há também a aba
+          Texto completo, consultada na base só quando aberta.
+        </p>
+      )}
+      <div className="overflow-hidden rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)]">
+        {groups.map(({ author, sections }, index) => {
+          const isOpen = openAuthor === author.id;
+          const isHenry = author.id === HENRY_AUTHOR_ID;
+          // Resumo do autor (condensado local), como sempre foi. No
+          // Henry, este mesmo conteúdo vira a aba Resumo, intacto;
+          // sem resumo na passagem, a aba mostra o estado honesto.
+          const resumo =
+            sections.length === 0 ? (
+              <p className="text-[var(--dalet-ink-muted)]">
+                Ainda não há resumo do Henry para{' '}
+                {request.scope === 'chapter'
+                  ? `este capítulo de ${currentBook.name}`
+                  : 'este versículo'}{' '}
+                na base do Dalet. A aba Texto completo consulta a tradução
+                integral do capítulo já publicada na base, se houver.
+              </p>
+            ) : (
+              <>
+                {sections.map((section, sectionIndex) => (
+                  // Chave única por seção, com livro e capítulo:
+                  // faixas iguais se repetem no mesmo capítulo
+                  // (ex.: Mackintosh em Gn 37 tem duas seções
+                  // 18–20 e em Gn 41 três 45–45). Com a chave só
+                  // pela faixa, o React reaproveitava nós do
+                  // capítulo anterior ao trocar de capítulo com o
+                  // painel aberto — seções antigas ficavam no topo
+                  // e as certas vinham abaixo.
+                  <div
+                    key={`${author.id}:${section.bookId}:${section.chapter}:${section.verseStart}-${section.verseEnd}:${sectionIndex}`}
                   >
-                    <span className="min-w-0">
-                      <span className="block font-semibold text-[var(--dalet-gold-700)]">
-                        {author.name}
-                      </span>
-                      <span className="block text-xs text-[var(--dalet-ink-subtle)]">
-                        {author.years} · {author.work}
-                      </span>
-                    </span>
-                    <span aria-hidden className="shrink-0 text-lg text-[var(--dalet-gold-700)]">
-                      {isOpen ? '▾' : '▸'}
-                    </span>
-                  </button>
-                  {isOpen && (
-                    <div className="space-y-4 px-4 pb-4">
-                      {sections.map((section, sectionIndex) => (
-                        // Chave única por seção, com livro e capítulo:
-                        // faixas iguais se repetem no mesmo capítulo
-                        // (ex.: Mackintosh em Gn 37 tem duas seções
-                        // 18–20 e em Gn 41 três 45–45). Com a chave só
-                        // pela faixa, o React reaproveitava nós do
-                        // capítulo anterior ao trocar de capítulo com o
-                        // painel aberto — seções antigas ficavam no topo
-                        // e as certas vinham abaixo.
-                        <div
-                          key={`${author.id}:${section.bookId}:${section.chapter}:${section.verseStart}-${section.verseEnd}:${sectionIndex}`}
-                        >
-                          <button
-                            type="button"
-                            onClick={() =>
-                              props.onJumpToReference(
-                                currentBook.id,
-                                section.chapter,
-                                section.verseStart,
-                              )
-                            }
-                            className="min-h-[32px] text-xs font-semibold text-[var(--dalet-wine)] underline-offset-2 cursor-pointer hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-                            aria-label={`Abrir ${currentBook.name} ${section.chapter}:${section.verseStart} no Leitor`}
-                          >
-                            {currentBook.name} {section.chapter}:
-                            {section.verseStart}
-                            {section.verseEnd > section.verseStart
-                              ? `–${section.verseEnd}`
-                              : ''}
-                          </button>
-                          <p className="mt-1 whitespace-pre-line text-[var(--dalet-ink-muted)]">
-                            <TextoComReferencias
-                              text={section.textPt}
-                              onOpenReference={(ref) =>
-                                props.onJumpToReference(
-                                  ref.bookId,
-                                  ref.chapter,
-                                  ref.verseStart,
-                                )
-                              }
-                            />
-                          </p>
-                        </div>
-                      ))}
-                      <p className="text-xs text-[var(--dalet-ink-subtle)]">
-                        {author.credit}. {author.seal ?? CLASSIC_COMMENTARY_SEAL}.
-                      </p>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        props.onJumpToReference(
+                          currentBook.id,
+                          section.chapter,
+                          section.verseStart,
+                        )
+                      }
+                      className="min-h-[32px] text-xs font-semibold text-[var(--dalet-wine)] underline-offset-2 cursor-pointer hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+                      aria-label={`Abrir ${currentBook.name} ${section.chapter}:${section.verseStart} no Leitor`}
+                    >
+                      {currentBook.name} {section.chapter}:
+                      {section.verseStart}
+                      {section.verseEnd > section.verseStart
+                        ? `–${section.verseEnd}`
+                        : ''}
+                    </button>
+                    <p className="mt-1 whitespace-pre-line text-[var(--dalet-ink-muted)]">
+                      <TextoComReferencias
+                        text={section.textPt}
+                        onOpenReference={(ref) =>
+                          props.onJumpToReference(
+                            ref.bookId,
+                            ref.chapter,
+                            ref.verseStart,
+                          )
+                        }
+                      />
+                    </p>
+                  </div>
+                ))}
+                <p className="text-xs text-[var(--dalet-ink-subtle)]">
+                  {author.credit}. {author.seal ?? CLASSIC_COMMENTARY_SEAL}.
+                </p>
+              </>
+            );
+          return (
+            <div
+              key={author.id}
+              className={
+                index > 0 ? 'border-t border-[var(--dalet-border)]' : undefined
+              }
+            >
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                onClick={() => setOpenAuthor(isOpen ? null : author.id)}
+                className="flex min-h-[52px] w-full items-center justify-between gap-3 px-4 py-3 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--dalet-gold-600)]"
+              >
+                <span className="min-w-0">
+                  <span className="block font-semibold text-[var(--dalet-gold-700)]">
+                    {author.name}
+                  </span>
+                  <span className="block text-xs text-[var(--dalet-ink-subtle)]">
+                    {author.years} ·{' '}
+                    {isHenry
+                      ? 'Resumo e texto completo, lote a lote'
+                      : author.work}
+                  </span>
+                </span>
+                <span aria-hidden className="shrink-0 text-lg text-[var(--dalet-gold-700)]">
+                  {isOpen ? '▾' : '▸'}
+                </span>
+              </button>
+              {isOpen && (
+                <div className="space-y-4 px-4 pb-4">
+                  {isHenry ? (
+                    <HenryAbas
+                      bookId={currentBook.id}
+                      bookName={currentBook.name}
+                      chapter={currentChapter}
+                      resumo={resumo}
+                      onJumpToReference={props.onJumpToReference}
+                    />
+                  ) : (
+                    resumo
                   )}
                 </div>
-              );
-            })}
-          </div>
-        </>
-      )}
+              )}
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }
