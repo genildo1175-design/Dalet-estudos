@@ -1,6 +1,6 @@
 /**
- * Povos em texto completo (piloto Persas + lotes 1 e 2,
- * 17 dez 2026; lote 2 LOCAL aguardando aprovação).
+ * Povos em texto completo (piloto Persas + lotes 1, 2 e 3,
+ * 17 dez 2026; lote 3 LOCAL aguardando aprovação).
  *
  * Registro leve e compartilhado: mora em data/ (core) porque as
  * duas telas que o usam são features distintas — Biblioteca
@@ -16,8 +16,8 @@
  * desenho de notasMackintosh.ts.
  *
  * Cobertura honesta: Persas (piloto) + Cananeus, Filisteus e
- * Amorreus (lote 1) + Assírios e Babilônios (lote 2) têm texto
- * completo (6 de 15). Os outros 9
+ * Amorreus (lote 1) + Assírios e Babilônios (lote 2) +
+ * Egípcios (lote 3) têm texto completo (7 de 15). Os outros 8
  * povos não têm metadado aqui, e a tela mostra estado honesto sem
  * selo, sem crédito e sem promessa de data.
  */
@@ -98,6 +98,13 @@ export const POVOS_TEXTO_COMPLETO_METAS: PovoTextoCompletoMeta[] = [
     credito:
       'T. G. Pinches (1856–1934), artigo “CHALDEA; CHALDEANS”, The International Standard Bible Encyclopaedia, edição de 1915, vol. I, pp. 589–591. Fonte antiga, de 1915: datas e juízos são os do autor na época, sem atualização. Original em domínio público; tradução nossa.',
   },
+  {
+    povoId: 'egipcios',
+    palavras: 10981,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'W. M. Flinders Petrie (1853–1942), artigo “EGYPT”, The International Standard Bible Encyclopaedia, edição de 1915, vol. II, pp. 906–915. Fonte antiga, de 1915: datas, cronologias e juízos são os do autor na época, sem atualização. Original em domínio público; tradução nossa.',
+  },
 ];
 
 const CARREGADORES: Record<
@@ -110,6 +117,7 @@ const CARREGADORES: Record<
   amorreus: () => import('./povos/amorreus'),
   assirios: () => import('./povos/assirios'),
   babilonios: () => import('./povos/babilonios'),
+  egipcios: () => import('./povos/egipcios'),
 };
 
 export function metaTextoCompletoPovo(
