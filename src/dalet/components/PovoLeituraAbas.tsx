@@ -43,6 +43,8 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { TextoComReferencias } from './TextoComReferencias';
 import { oneOf, usePersistedState } from '../core/usePersistedState';
 import {
+  aberturaTemVerbete,
+  EXPLICACAO_VERBETE_POVO,
   indicePovo,
   niveisPartesPovo,
   separarAberturaPovo,
@@ -356,10 +358,25 @@ export function PovoLeituraAbas(props: PovoLeituraAbasProps) {
                 </p>
               </div>
 
-              {abertura.verbete ? (
-                <p className="min-w-0 break-words font-semibold leading-snug">
-                  {abertura.verbete}
-                </p>
+              {/* Verbete explicado (17 dez 2026, "ROMA, rom:"):
+                  nome, pronúncia da obra e formas no original
+                  nomeados numa frase curta, sem tocar no texto
+                  traduzido — vale também para quem abre o corpo
+                  já pelo verbete, sem sumário. */}
+              {aberturaTemVerbete(abertura) ? (
+                <div className="min-w-0 space-y-1">
+                  <p className="text-[max(0.78em,11px)] font-semibold uppercase tracking-[0.14em] text-[var(--dalet-gold-700)]">
+                    Verbete original
+                  </p>
+                  <p className="text-[max(0.85em,12px)] leading-snug text-[var(--dalet-ink-muted)]">
+                    {EXPLICACAO_VERBETE_POVO}
+                  </p>
+                  {abertura.verbete ? (
+                    <p className="min-w-0 break-words font-semibold leading-snug">
+                      {abertura.verbete}
+                    </p>
+                  ) : null}
+                </div>
               ) : null}
 
               {indice.length > 0 ? (

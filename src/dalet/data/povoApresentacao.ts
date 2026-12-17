@@ -305,3 +305,25 @@ export function tabelaPovo(paragrafo: string): string[][] | null {
     .split('\n')
     .map((linha) => linha.split('|').map((celula) => celula.trim()));
 }
+
+/**
+ * O verbete do artigo original precisa de explicação na tela
+ * (pedido de Genildo, 17 dez 2026, a partir de "ROMA, rom:"):
+ * ele é correto na fonte, mas cru para quem lê — nome em caixa
+ * alta, pronúncia indicada pela obra e formas no original, sem
+ * dizer o que cada pedaço é. Vale para os 10 povos com verbete
+ * separado e para os que abrem o corpo já pelo verbete sem
+ * sumário (Moabe, Edom, Amon, Midian): primeiro parágrafo
+ * começando por nome em caixa alta. Gregos abre com a nota
+ * editorial dos três artigos, sem verbete — sem explicação.
+ * Só apresentação: nenhuma palavra do texto traduzido muda.
+ */
+export function aberturaTemVerbete(abertura: AberturaPovo): boolean {
+  if (abertura.verbete.trim().length > 0) return true;
+  const primeiro = abertura.corpo[0]?.trim() ?? '';
+  return /^[A-ZÀ-Þ]{3,}(?:[,;\s]|$)/.test(primeiro);
+}
+
+/** Explicação curta do verbete, nomeando cada pedaço. */
+export const EXPLICACAO_VERBETE_POVO =
+  'Verbete do artigo original: primeiro vem o nome, depois a pronúncia indicada pela obra (em inglês) e, entre parênteses, as formas no original.';
