@@ -316,17 +316,31 @@ check(
     }).headingFontFamily === 'confortavel',
 );
 check(
-  'alinhamento: esquerda, centralizado e direita, inválido volta à esquerda',
+  'alinhamento: esquerda, justificado e direita; centralizado salvo migra',
   READER_ALIGNMENT_OPTIONS.map((o) => o.id).join(',') ===
-    'esquerda,centralizado,direita' &&
+    'esquerda,justificado,direita' &&
+    READER_ALIGNMENT_OPTIONS.map((o) => o.label).join(',') ===
+      'Esquerda,Justificado,Direita' &&
     sanitizeReaderDisplayPrefs({ textAlignment: 'direita' })
       .textAlignment === 'direita' &&
     sanitizeReaderDisplayPrefs({ textAlignment: 'justificado' })
+      .textAlignment === 'justificado' &&
+    // Quem tinha o centralizado salvo passa para justificado,
+    // sem perder a escolha; inválido volta à esquerda.
+    sanitizeReaderDisplayPrefs({
+      textAlignment: 'centralizado' as never,
+    }).textAlignment === 'justificado' &&
+    sanitizeReaderDisplayPrefs({ textAlignment: 'meio' as never })
       .textAlignment === 'esquerda' &&
     settings.includes('label="Alinhamento do texto"') === false &&
     settings.includes('Alinhamento do texto') &&
-    verseList.includes("textAlignment === 'centralizado'") &&
-    moduleSource.includes("displayPrefs.textAlignment === 'centralizado'") &&
+    settings.includes('whitespace-nowrap') &&
+    !settings.includes('Centralizado') &&
+    verseList.includes("textAlignment === 'justificado'") &&
+    verseList.includes("'justify'") &&
+    verseList.includes('headingTextAlign') &&
+    !verseList.includes('centralizado') &&
+    moduleSource.includes("displayPrefs.textAlignment === 'justificado'") &&
     moduleSource.includes('max-w-none px-2 sm:px-3 lg:px-4'),
 );
 check(
@@ -392,7 +406,7 @@ persistReaderDisplayPrefs({
   ...DEFAULT_READER_DISPLAY_PREFS,
   headingColor: 'azul',
   headingFontFamily: 'bilhete',
-  textAlignment: 'centralizado',
+  textAlignment: 'justificado',
   verseSpacingPercent: 175,
   headingSpacingPercent: 50,
 });
@@ -403,7 +417,7 @@ check(
     return (
       relido.headingColor === 'azul' &&
       relido.headingFontFamily === 'bilhete' &&
-      relido.textAlignment === 'centralizado' &&
+      relido.textAlignment === 'justificado' &&
       relido.verseSpacingPercent === 175 &&
       relido.headingSpacingPercent === 50
     );
