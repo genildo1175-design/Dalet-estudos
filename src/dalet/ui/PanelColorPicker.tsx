@@ -6,7 +6,9 @@
  * tema. Carregado preguiçosamente pela casca: quem nunca abre um
  * painel não baixa este pedaço.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { useBalaoAncora } from './anchoredPopover';
 import { DaletIcon } from './DaletIcons';
 import {
   PANEL_COLORS,
@@ -16,14 +18,17 @@ import {
 
 export function PanelColorPicker({ panelId }: { panelId: string }) {
   const [open, setOpen] = useState(false);
-  const rootRef = useRef<HTMLDivElement | null>(null);
+  // Balão em portal preso à tela: ancorado só à direita do botão,
+  // ele estourava a esquerda no celular (print de 17 dez 2026).
+  const balao = useBalaoAncora(open);
+  const { contem } = balao;
   const current = usePanelColor(panelId);
 
   // Fecha ao tocar/clicar fora ou com Escape, sem fechar o painel.
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+      if (!contem(event.target as Node)) setOpen(false);
     };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -38,7 +43,7 @@ export function PanelColorPicker({ panelId }: { panelId: string }) {
       document.removeEventListener('pointerdown', onPointerDown, true);
       document.removeEventListener('keydown', onKeyDown, true);
     };
-  }, [open]);
+  }, [open, contem]);
 
   const choose = (colorId: string | null) => {
     setPanelColorId(panelId, colorId);
@@ -46,7 +51,7 @@ export function PanelColorPicker({ panelId }: { panelId: string }) {
   };
 
   return (
-    <div ref={rootRef} className="relative shrink-0">
+    <div ref={balao.anchorRef} className="shrink-0">
       <button
         type="button"
         onClick={() => setOpen((previous) => !previous)}
@@ -59,12 +64,15 @@ export function PanelColorPicker({ panelId }: { panelId: string }) {
         <DaletIcon name="palette" size={17} />
       </button>
 
-      {open && (
-        <div
-          role="group"
-          aria-label="Escolher a cor de fundo deste painel"
-          className="absolute right-0 top-full z-30 mt-1 w-[324px] max-w-[calc(100vw-24px)] rounded-2xl border border-[var(--dalet-border-strong)] bg-[var(--dalet-surface)] p-3 shadow-2xl"
-        >
+      {open &&
+        createPortal(
+          <div
+            ref={balao.popoverRef}
+            role="group"
+            aria-label="Escolher a cor de fundo deste painel"
+            style={balao.style}
+            className="z-[110] w-[324px] max-w-[calc(100vw-16px)] rounded-2xl border border-[var(--dalet-border-strong)] bg-[var(--dalet-surface)] p-3 shadow-2xl"
+          >
           <p className="text-[13px] font-semibold text-[var(--dalet-ink)]">
             Cor do painel
             {current && (
@@ -131,8 +139,9 @@ export function PanelColorPicker({ panelId }: { panelId: string }) {
             {current === null && <DaletIcon name="check" size={15} />}
             Padrão do tema
           </button>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }
