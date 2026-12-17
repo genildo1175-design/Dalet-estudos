@@ -1,4 +1,4 @@
-import { abrirStrong } from '../core/destinos';
+import { abrirPorId, abrirStrong } from '../core/destinos';
 import {
   lazy,
   Suspense,
@@ -23,12 +23,7 @@ import { ReaderVerseList } from '../components/reader/ReaderVerseList';
 import { usePanelContext } from '../workspace/usePanelContext';
 import { useWorkspaceLeitor } from '../workspace/useWorkspaceLeitor';
 import { WorkspaceArea } from '../workspace/WorkspaceArea';
-import {
-  annotationNoteIsDirty,
-  focusAnnotationNoteField,
-  ReaderSheets,
-  type AnnotationNoteTarget,
-} from '../components/reader/ReaderSheets';
+import { ReaderSheets } from '../components/reader/ReaderSheets';
 import {
   MAX_FONT_SIZE,
   MIN_FONT_SIZE,
@@ -155,6 +150,13 @@ const ReaderChapterCards = lazy(() =>
 const ReaderCadernoCapitulo = lazy(() =>
   import('../components/reader/ReaderCadernoCapitulo').then((m) => ({
     default: m.ReaderCadernoCapitulo,
+  })),
+);
+// Editor completo do Caderno no lápis do versículo: preguiçoso,
+// só baixa ao anotar (pacote inicial sem o Caderno).
+const ReaderCadernoVersiculo = lazy(() =>
+  import('../components/reader/ReaderCadernoVersiculo').then((m) => ({
+    default: m.ReaderCadernoVersiculo,
   })),
 );
 const ReaderToolsRail = lazy(() =>
@@ -460,19 +462,17 @@ export default function LeituraBiblicaModule({
       oneOf(VERSE_HIGHLIGHT_OPTIONS.map((option) => option.id)),
     );
   const [annotationHelpOpen, setAnnotationHelpOpen] = useState<boolean>(false);
-  // Alvo congelado ao abrir o editor: na web a janela não é modal e
-  // o Leitor atrás pode mudar sem a nota cair no versículo errado.
-  const [annotationNoteTarget, setAnnotationNoteTarget] =
-    useState<AnnotationNoteTarget | null>(null);
-  const [annotationNoteDraft, setAnnotationNoteDraft] = useState<string>('');
-  const [annotationNoteNotice, setAnnotationNoteNotice] = useState<
-    string | null
-  >(null);
-  const [annotationNoteDiscardConfirm, setAnnotationNoteDiscardConfirm] =
-    useState<boolean>(false);
-  // A ajuda da barra chama sair + abrir Salvos no mesmo clique: se a
-  // saída foi barrada pelo rascunho, Salvos não abre por cima.
-  const annotationExitBlockedRef = useRef(false);
+  // Alvo congelado ao abrir o editor do Caderno no versículo: na
+  // web a janela não é modal e o Leitor atrás pode mudar sem a
+  // anotação cair no versículo errado.
+  const [cadernoVersiculoAlvo, setCadernoVersiculoAlvo] = useState<{
+    bookId: string;
+    bookName: string;
+    chapter: number;
+    verse: number;
+    verseText: string;
+    traducao: string;
+  } | null>(null);
   const [annotationUndoStack, setAnnotationUndoStack] = useState<
     Array<
       | { kind: 'verse-highlight'; key: string; previousTone: VerseHighlightTone }
@@ -1816,15 +1816,26 @@ export default function LeituraBiblicaModule({
     reportWriteResult(result);
   };
 
-  const handleSaveNote = (text: string) => {
-    if (!selectedVerseKey || !selectedVerse) return;
-    const trimmed = text.trim();
+  /**
+   * A anotação do versículo é uma só: salvar numa tela antiga do
+   * Leitor grava a chave antiga E espelha o texto puro na base
+   * única do Caderno; salvar no editor do Caderno grava a base
+   * única e espelha aqui. Texto igual não apaga a formatação.
+   */
+  const gravarNotaVersiculo = (
+    key: string,
+    reference: string,
+    texto: string,
+    alvo: { bookId: string; chapter: number; verse: number },
+    versiculoTexto?: string,
+  ) => {
+    const trimmed = texto.trim();
     const { next, result } = persistNoteChange(
-      selectedVerseKey,
+      key,
       trimmed
         ? {
-            key: selectedVerseKey,
-            reference: `${currentBook.name} ${currentChapter}:${selectedVerse.number}`,
+            key,
+            reference,
             text: trimmed,
             updatedAt: new Date().toISOString(),
           }
@@ -1833,6 +1844,54 @@ export default function LeituraBiblicaModule({
     );
     setNotesByKey(next);
     reportWriteResult(result);
+    void import('../core/cadernoBase')
+      .then((caderno) => {
+        const base = caderno.carregarCaderno();
+        const nova = caderno.aplicarTextoVersiculo(base, {
+          ...alvo,
+          referencia: reference,
+          versiculoTexto,
+          texto: trimmed,
+        });
+        if (nova !== base) caderno.salvarCaderno(nova);
+      })
+      .catch(() => undefined);
+  };
+
+  const handleSaveNote = (text: string) => {
+    if (!selectedVerseKey || !selectedVerse) return;
+    gravarNotaVersiculo(
+      selectedVerseKey,
+      `${currentBook.name} ${currentChapter}:${selectedVerse.number}`,
+      text,
+      {
+        bookId: currentBook.id,
+        chapter: currentChapter,
+        verse: selectedVerse.number,
+      },
+      selectedVerse.text,
+    );
+  };
+
+  /** Lápis do versículo: editor completo do Caderno, ligado à referência. */
+  const abrirAnotacaoVersiculo = (verseNumber: number) => {
+    setCadernoVersiculoAlvo({
+      bookId: currentBook.id,
+      bookName: currentBook.name,
+      chapter: currentChapter,
+      verse: verseNumber,
+      verseText: verses.find((v) => v.number === verseNumber)?.text ?? '',
+      traducao: currentEdition.shortLabel,
+    });
+  };
+
+  // Lugares do Atlas para o editor: só baixam ao buscar.
+  const carregarLugaresAtlas = async () => {
+    const [lugares, caderno] = await Promise.all([
+      import('../atlas/biblePlacesData'),
+      import('../core/cadernoBase'),
+    ]);
+    return lugares.BIBLE_PLACES.map(caderno.lugarOpcaoDeAtlas);
   };
 
   // ----- Modo de anotações (modelo Strong) -----
@@ -1858,108 +1917,18 @@ export default function LeituraBiblicaModule({
     setAnnotationMode(true);
   };
 
-  const annotationNoteDirty = annotationNoteIsDirty(
-    annotationNoteTarget,
-    annotationNoteDraft,
-  );
-
-  const clearAnnotationNote = () => {
-    setAnnotationNoteTarget(null);
-    setAnnotationNoteDraft('');
-    setAnnotationNoteNotice(null);
-    setAnnotationNoteDiscardConfirm(false);
-  };
-
-  // Rascunho alterado barrando uma ação: mantém janela e alvo, devolve
-  // o foco ao campo (a casca traz a janela para a frente) e avisa.
-  const warnAnnotationNoteDirty = (message: string) => {
-    setAnnotationNoteNotice(message);
-    focusAnnotationNoteField();
-  };
-
-  const handleAnnotationNoteDraftChange = (text: string) => {
-    setAnnotationNoteDraft(text);
-    // Voltou a escrever: o aviso anterior e o descarte armado saem.
-    setAnnotationNoteNotice(null);
-    setAnnotationNoteDiscardConfirm(false);
-  };
-
-  // X, Esc, fundo/arraste no celular e Cancelar passam por aqui. Sem
-  // alteração fecha como sempre; com alteração não perde em silêncio
-  // nem trava: avisa e o rodapé passa a oferecer o botão explícito
-  // "Descartar alterações", que é o único fechamento sem salvar.
-  const closeAnnotationNote = () => {
-    if (!annotationNoteTarget) return;
-    if (!annotationNoteDirty) {
-      clearAnnotationNote();
-      return;
-    }
-    setAnnotationNoteDiscardConfirm(true);
-    // Sem focar o campo aqui: no celular isso abriria o teclado por
-    // cima do aviso e dos botões do rodapé.
-    setAnnotationNoteNotice(
-      'Há alterações não salvas nesta anotação. Salve, ou use “Descartar alterações” para fechar sem salvar.',
-    );
-  };
-
   const exitAnnotationMode = () => {
-    if (annotationNoteDirty) {
-      annotationExitBlockedRef.current = true;
-      queueMicrotask(() => {
-        annotationExitBlockedRef.current = false;
-      });
-      warnAnnotationNoteDirty(
-        'Há alterações não salvas nesta anotação. Salve ou cancele a anotação antes de sair do modo de anotações.',
-      );
-      return;
-    }
     setAnnotationMode(false);
-    clearAnnotationNote();
     setAnnotationHelpOpen(false);
   };
 
   const applyVerseAnnotation = (verseNumber: number) => {
     const key = makeVerseKey(currentBook.id, currentChapter, verseNumber);
     if (annotationTool === 'note') {
-      if (annotationNoteTarget) {
-        const openKey = makeVerseKey(
-          annotationNoteTarget.bookId,
-          annotationNoteTarget.chapter,
-          annotationNoteTarget.verse,
-        );
-        // Mesmo versículo: só traz a janela de volta. Outra anotação
-        // com rascunho alterado não substitui em silêncio; sem
-        // alteração, troca normalmente logo abaixo.
-        if (openKey === key) {
-          focusAnnotationNoteField();
-          return;
-        }
-        if (annotationNoteDirty) {
-          warnAnnotationNoteDirty(
-            'Há alterações não salvas nesta anotação. Salve ou cancele esta anotação antes de abrir outra.',
-          );
-          return;
-        }
-      }
-      const initialText = notesByKey[key]?.text ?? '';
-      const wasOpen = annotationNoteTarget !== null;
-      setAnnotationNoteTarget({
-        bookId: currentBook.id,
-        bookName: currentBook.name,
-        chapter: currentChapter,
-        verse: verseNumber,
-        verseText: verses.find((v) => v.number === verseNumber)?.text ?? '',
-        translationId: selectedEditionId,
-        translationShortLabel: currentEdition.shortLabel,
-        initialText,
-      });
-      setAnnotationNoteDraft(initialText);
-      setAnnotationNoteNotice(null);
-      setAnnotationNoteDiscardConfirm(false);
-      // Troca com a janela já aberta (web): o foco vai ao campo novo.
-      // Na abertura, a casca cuida do foco — no celular não força o
-      // teclado, como sempre.
-      if (wasOpen) focusAnnotationNoteField();
+      // Ferramenta de anotar do modo lápis: o mesmo editor
+      // completo do Caderno da barrinha do versículo, sem
+      // anotação separada.
+      abrirAnotacaoVersiculo(verseNumber);
       return;
     }
     const previousTone = highlightsByKey[key] ?? 'none';
@@ -1994,39 +1963,6 @@ export default function LeituraBiblicaModule({
     reportWriteResult(result);
   };
 
-  const saveAnnotationNote = () => {
-    // Só o alvo congelado: livro/capítulo/tradução atuais do Leitor
-    // não entram, mesmo se o texto atrás mudou com o editor aberto.
-    // Apagar é esvaziar o texto e salvar — cai na mesma chave.
-    if (!annotationNoteTarget) return;
-    const key = makeVerseKey(
-      annotationNoteTarget.bookId,
-      annotationNoteTarget.chapter,
-      annotationNoteTarget.verse,
-    );
-    const reference = `${annotationNoteTarget.bookName} ${annotationNoteTarget.chapter}:${annotationNoteTarget.verse}`;
-    const previousText = notesByKey[key]?.text ?? '';
-    const trimmed = annotationNoteDraft.trim();
-    if (trimmed !== previousText) {
-      pushAnnotationUndo({ kind: 'note', key, reference, previousText });
-      const { next, result } = persistNoteChange(
-        key,
-        trimmed
-          ? {
-              key,
-              reference,
-              text: trimmed,
-              updatedAt: new Date().toISOString(),
-            }
-          : null,
-        notesByKey,
-      );
-      setNotesByKey(next);
-      reportWriteResult(result);
-    }
-    clearAnnotationNote();
-  };
-
   const undoAnnotation = () => {
     const last = annotationUndoStack[annotationUndoStack.length - 1];
     if (!last) return;
@@ -2043,21 +1979,14 @@ export default function LeituraBiblicaModule({
       reportWriteResult(result);
     } else {
       // Chave e referência completas guardadas ao salvar: desfazer
-      // acerta o versículo da nota mesmo com o Leitor em outro lugar.
-      const { next, result } = persistNoteChange(
-        last.key,
-        last.previousText
-          ? {
-              key: last.key,
-              reference: last.reference,
-              text: last.previousText,
-              updatedAt: new Date().toISOString(),
-            }
-          : null,
-        notesByKey,
-      );
-      setNotesByKey(next);
-      reportWriteResult(result);
+      // acerta o versículo da nota mesmo com o Leitor em outro lugar,
+      // espelhando na base única do Caderno.
+      const partes = last.key.split(':');
+      gravarNotaVersiculo(last.key, last.reference, last.previousText, {
+        bookId: partes[0] ?? currentBook.id,
+        chapter: Number(partes[1]) || currentChapter,
+        verse: Number(partes[2]) || 1,
+      });
     }
   };
 
@@ -2184,9 +2113,6 @@ export default function LeituraBiblicaModule({
     tab: 'contexto' | 'salvos' | 'historico',
     options?: { focusNote?: boolean },
   ) => {
-    // Sair das anotações barrado pelo rascunho neste mesmo clique (a
-    // ajuda da barra chama sair + Salvos): não abre Salvos por cima.
-    if (annotationExitBlockedRef.current) return;
     setTypographyOpen(false);
     setSettingsOpen(false);
     setBookSelectorOpen(false);
@@ -2442,6 +2368,7 @@ export default function LeituraBiblicaModule({
         makeWordKey={makeWordKey}
         notesByKey={notesByKey}
         openPanelTab={openPanelTab}
+        openVerseNote={abrirAnotacaoVersiculo}
         openWordStudy={openWordStudy}
         selectedVerseNumber={selectedVerseNumber}
         setReloadToken={setReloadToken}
@@ -2493,6 +2420,10 @@ export default function LeituraBiblicaModule({
             bookId={currentBook.id}
             bookName={currentBook.name}
             chapter={currentChapter}
+            modoEstudo={!modoSimples}
+            carregarLugares={carregarLugaresAtlas}
+            onAbrirLugar={(id) =>
+              onNavigateModule('atlas-biblico', abrirPorId('lugar', id))}
             onOpenCaderno={() => onNavigateModule('notas-estudo')}
           />
         </Suspense>
@@ -2516,6 +2447,7 @@ export default function LeituraBiblicaModule({
       handleSelectLocation={handleSelectLocation}
       openWordStudy={openWordStudy}
       onNavigateModule={onNavigateModule}
+      carregarLugaresAtlas={carregarLugaresAtlas}
       wordStudyRequest={wordPanelRequest}
     />
   );
@@ -2551,6 +2483,35 @@ export default function LeituraBiblicaModule({
         webSidebarNotice={webSidebarNotice}
         modoSimples={modoSimples}
       />
+
+      {cadernoVersiculoAlvo && (
+        <Suspense fallback={avisoCarregando('Carregando o Caderno…')}>
+          <ReaderCadernoVersiculo
+            alvo={cadernoVersiculoAlvo}
+            modoEstudo={!modoSimples}
+            onFechar={() => setCadernoVersiculoAlvo(null)}
+            onSalvarTexto={(texto, referencia) => {
+              const alvo = cadernoVersiculoAlvo;
+              const key = makeVerseKey(alvo.bookId, alvo.chapter, alvo.verse);
+              const anterior = notesByKey[key]?.text ?? '';
+              if (texto !== anterior) {
+                pushAnnotationUndo({
+                  kind: 'note', key, reference: referencia,
+                  previousText: anterior,
+                });
+              }
+              gravarNotaVersiculo(key, referencia, texto, alvo, alvo.verseText);
+            }}
+            carregarLugares={carregarLugaresAtlas}
+            onAbrirLugar={(id) =>
+              onNavigateModule('atlas-biblico', abrirPorId('lugar', id))}
+            onAbrirCaderno={() => {
+              setCadernoVersiculoAlvo(null);
+              onNavigateModule('notas-estudo');
+            }}
+          />
+        </Suspense>
+      )}
 
       {/* Respiro superior dentro do bloco fixo, para o texto não vazar por cima do cabeçalho. */}
       <div
@@ -2859,18 +2820,12 @@ export default function LeituraBiblicaModule({
       )}
 
       <ReaderSheets
-        annotationNoteDiscardConfirm={annotationNoteDiscardConfirm}
-        annotationNoteDraft={annotationNoteDraft}
-        annotationNoteNotice={annotationNoteNotice}
-        annotationNoteTarget={annotationNoteTarget}
         annotationsList={annotationsList}
         bookSelectorOpen={bookSelectorOpen}
-        closeAnnotationNote={closeAnnotationNote}
         copiedKey={copiedKey}
         currentBook={currentBook}
         currentChapter={currentChapter}
         currentEdition={currentEdition}
-        discardAnnotationNote={clearAnnotationNote}
         favoriteList={favoriteList}
         favoritesByKey={favoritesByKey}
         fontSizePx={fontSizePx}
@@ -2884,14 +2839,12 @@ export default function LeituraBiblicaModule({
         handleToggleFavorite={handleToggleFavorite}
         highlightsByKey={highlightsByKey}
         notesByKey={notesByKey}
-        onAnnotationNoteDraftChange={handleAnnotationNoteDraftChange}
         onNavigateModule={onNavigateModule}
         openBookSelector={openBookSelector}
         openWordStudy={openWordStudy}
         panelTabRequest={panelTabRequest}
         readingHistory={readingHistory}
         reportWriteResult={reportWriteResult}
-        saveAnnotationNote={saveAnnotationNote}
         selectedEditionId={selectedEditionId}
         selectedTerm={selectedTerm}
         selectedVerse={selectedVerse}
@@ -2911,6 +2864,9 @@ export default function LeituraBiblicaModule({
         verses={verses}
         wordStudy={wordStudy}
         modoSimples={modoSimples}
+        onOpenCadernoEditor={() => {
+          if (selectedVerse) abrirAnotacaoVersiculo(selectedVerse.number);
+        }}
       />
 
       {modoSimples && significadoSimples && (
