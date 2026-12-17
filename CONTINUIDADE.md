@@ -3924,3 +3924,107 @@ intactos, conferidos por hash antes e depois desta etapa).
   seguir lendo, virada de livro, desligar o interruptor e parar
   no fim, pausar durante a virada, música de fundo junto e tela
   bloqueada).
+
+## Caderno de Anotações reformulado — publicação aprovada em 17 dez 2026 às 17:05 -03 (pedido das 16:52)
+
+Preparado localmente e **publicação aprovada por Genildo em
+17 dez 2026 às 17:05 -03**: envio ao GitHub e deploy de produção
+na Vercel desta etapa, sem SQL, sem login/sincronização novo,
+sem conta, sem gasto. A cópia local segue misturando arquivos já publicados das
+etapas anteriores (não foi resetada); `package-lock` regenerado
+segue fora. Lote 0003 do Henry intacto e fora da etapa (hashes
+conferidos antes e depois).
+
+### Mapa da varredura (onde já existia o quê)
+
+- **Caderno antigo:** `src/dalet/modules/NotasEstudoModule.tsx` +
+  `src/dalet/notes/studyNotesStore.ts`, chave
+  `dalet_study_notes_v1` (notas com referência/etiquetas, busca).
+- **Leitor:** `src/dalet/services/readerPersistenceService.ts` —
+  anotações em versículos `dalet_reader_notes_v1`, destaques
+  `dalet_reader_highlights_v1`, favoritos
+  `dalet_reader_favorites_v1`, destaques de palavra
+  `dalet_reader_word_highlights_v1` (barra de anotações em
+  `ReaderAnnotationBar.tsx`, ficha em `VerseStudyPanel.tsx`).
+- **Comentários:** `CommentaryLibraryView.tsx` — favoritos
+  `dalet_commentary_favorites_v1`, anotação por verbete
+  `dalet_commentary_notes:<id>`.
+- **Exegese/hermenêutica:** `ExegesisLabView.tsx`
+  (`dalet_exegesis_notes:<livro>:<cap>:<v>`) e
+  `HermeneuticsLabView.tsx` (`dalet_hermeneutics_notes:*`,
+  `dalet_hermeneutics_board:*`), com exportação em Markdown.
+- **Assistente:** estudos salvos
+  `dalet_assistant_saved_studies_v1`
+  (`assistant/savedStudiesStore.ts`).
+- **Biblioteca:** progresso/favoritos
+  `dalet_biblioteca_leitura_v1` (`biblioteca/bibliotecaProgresso.ts`).
+- **Busca:** universal lê notas (`nota:<id>`); recentes
+  `dalet_busca_recentes_v1`. **Workspace:** painéis por catálogo
+  em `workspaceRegistro.ts`/`WorkspaceCatalogPanel.tsx`, sem
+  painel de caderno. **Compartilhar imagem:** já existia no
+  cartão do dia (`DailyWordStory.tsx`, canvas + `navigator.share`);
+  **imprimir/PDF:** `window.print()` na leitura da Biblioteca.
+  **Voz:** nenhuma anotação por voz (só leitura falada/TTS).
+  Não existiam: devocional, oração, culto, gratidão, memorização,
+  pastas, fixar, lixeira, projetos, esboço próprio, ficha Strong
+  do usuário, ligações entre notas, quadro, linha do tempo
+  própria, citação/bibliografia do usuário, modelos, anexos,
+  versões, coleções, estatísticas, lembrete. Sem IndexedDB no
+  app: tudo em `localStorage`.
+
+### O que entrou (base única, sem duplicar)
+
+- **Fundação:** `src/dalet/core/cadernoBase.ts`, chave única
+  `dalet_caderno_v1` neste aparelho. Migração idempotente copia
+  caderno antigo, notas/destaques/favoritos/palavras do Leitor,
+  favoritos/notas de comentários, notas de exegese/hermenêutica,
+  estudos salvos (viram projetos) e favoritos da Biblioteca, com
+  id determinístico; **não apaga nem altera as chaves antigas**;
+  edição posterior na tela antiga acompanha se o item não foi
+  editado no Caderno; apagar migrado de vez grava túmulo e não
+  ressuscita. Exportar/importar JSON da base (importação mescla
+  sem apagar). Módulo preguiçoso como o resto.
+- **Simples:** S1 anotação versículo/capítulo (editor + faixa no
+  fim do capítulo do Leitor, `ReaderCadernoCapitulo.tsx`, anotar
+  sem sair; referência clicável volta ao texto), S2
+  destaques/favoritos migrados e listados, S3 devocional guiado
+  (modelo), S4 oração com respondido, S5 culto, S6 gratidão,
+  S7 memorização frente/verso com virar o cartão, S8
+  pastas/etiquetas, S9 busca, S10 fixar, S11 anotar por voz
+  (reconhecimento do aparelho; indisponível = aviso honesto),
+  S12 compartilhar como imagem (canvas), S13 lembrete guardado
+  com aviso ao abrir (sem promessa com app fechado), S14
+  imprimir/PDF, S15 lixeira com restaurar/apagar de vez.
+- **Estudo (mesma base):** E1 projetos, E2 esboço exegético
+  (modelo), E3 ficha de palavra Strong, E4 ligações ida e volta,
+  E5 quadro/mapa mental em árvore, E6 linha do tempo própria
+  (evento com data/época), E7 citação com fonte, E8
+  bibliografia, E9 modelos sermão/aula/célula/artigo, E10
+  tarefas (tabela/desenho: lote seguinte), E11 anexos
+  foto/imagem/PDF até 700 KB, E12 histórico de versões com
+  restaurar, E13 busca avançada (tipo/pasta/etiqueta/ordem/
+  fixados), E14 etiquetas em árvore + coleções inteligentes,
+  E15 exportar texto/Word/imprimir-PDF (slides: lote seguinte),
+  E17 estatísticas, E18 painel "Caderno de Anotações" no
+  Workspace ligado ao capítulo (`catalogo:caderno`).
+- **Lote seguinte declarado:** E16 IA resumir/organizar (exige
+  decisão sobre servidor/chave/selo e aprovação própria), E10
+  tabelas e desenho livre, E15 slides, sincronização na nuvem
+  (decisão futura já conhecida). Nenhum botão morto na tela.
+- **Arquivos:** `src/dalet/core/cadernoBase.ts` (novo),
+  `src/dalet/notes/CadernoEditor.tsx` (novo),
+  `src/dalet/modules/NotasEstudoModule.tsx` (reformulado),
+  `src/dalet/components/reader/ReaderCadernoCapitulo.tsx` (novo),
+  `src/dalet/modules/LeituraBiblicaModule.tsx` (faixa preguiçosa
+  no capítulo), `src/dalet/workspace/panels/CadernoPanel.tsx`
+  (novo), `workspaceRegistro.ts` + `WorkspaceCatalogPanel.tsx`
+  (catálogo), `scripts/check-caderno.ts` (prova nova),
+  `package.json` (script `caderno` na cadeia) e esta seção.
+- **Limites:** sem prova visual, sem prova no celular, sem prova
+  de voz/lembrete/imagem no aparelho; anexo grande é recusado
+  com aviso; lembrete não promete aviso com o aplicativo
+  fechado. Publicação aprovada por Genildo em 17 dez 2026 às
+  17:05 -03; falta a prova visual e no celular dele (voz,
+  lembrete, imagem e anexo no aparelho). Lote 0003 do Henry
+  segue LOCAL, aguardando aprovação própria para rodar, fora
+  desta publicação.
