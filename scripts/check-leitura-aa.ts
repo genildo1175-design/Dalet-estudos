@@ -27,6 +27,10 @@ const store = new Map<string, string>();
 
 const {
   DEFAULT_READER_DISPLAY_PREFS,
+  READER_ALIGNMENT_OPTIONS,
+  READER_HANDWRITING_FONT_FAMILIES,
+  READER_HEADING_COLORS,
+  READER_HEADING_FONT_FAMILIES,
   READER_DISPLAY_PREFS_KEY,
   READER_FONT_FAMILIES,
   READER_LINE_SPACING_MAX,
@@ -36,6 +40,9 @@ const {
   loadReaderDisplayPrefs,
   normalizeReaderHeadingFontSize,
   normalizeReaderLineSpacing,
+  normalizeReaderSpacingPercent,
+  readerVerseGapBasePx,
+  stepReaderSpacingPercent,
   readerHeadingFontSizePx,
   persistReaderDisplayPrefs,
   readerFontFamilyStyle,
@@ -290,6 +297,117 @@ check(
     moduleSource.includes(
       'headingFontSizePercent={displayPrefs.headingFontSizePercent}',
     ),
+);
+
+
+/* Acréscimos de 17 dez 2026 (01:08): cor do subtítulo, alinhamento,
+   manuscritas, espaço entre versículos e espaço do subtítulo. */
+check(
+  'padrões novos sem salto: esquerda, cor padrão, espaços em 100%',
+  DEFAULT_READER_DISPLAY_PREFS.textAlignment === 'esquerda' &&
+    DEFAULT_READER_DISPLAY_PREFS.headingColor === 'padrao' &&
+    DEFAULT_READER_DISPLAY_PREFS.verseSpacingPercent === 100 &&
+    DEFAULT_READER_DISPLAY_PREFS.headingSpacingPercent === 100 &&
+    sanitizeReaderDisplayPrefs({}).textAlignment === 'esquerda' &&
+    sanitizeReaderDisplayPrefs({
+      fontFamily: 'moderna',
+      headingFontFamily: 'confortavel',
+      lineSpacingValue: 1.7,
+    }).headingFontFamily === 'confortavel',
+);
+check(
+  'alinhamento: esquerda, centralizado e direita, inválido volta à esquerda',
+  READER_ALIGNMENT_OPTIONS.map((o) => o.id).join(',') ===
+    'esquerda,centralizado,direita' &&
+    sanitizeReaderDisplayPrefs({ textAlignment: 'direita' })
+      .textAlignment === 'direita' &&
+    sanitizeReaderDisplayPrefs({ textAlignment: 'justificado' })
+      .textAlignment === 'esquerda' &&
+    settings.includes('label="Alinhamento do texto"') === false &&
+    settings.includes('Alinhamento do texto') &&
+    verseList.includes("textAlignment === 'centralizado'") &&
+    moduleSource.includes("displayPrefs.textAlignment === 'centralizado'") &&
+    moduleSource.includes('max-w-none px-2 sm:px-3 lg:px-4'),
+);
+check(
+  'fontes manuscritas do subtítulo: 4 a mais, sem baixar nada, escolha salva vale',
+  READER_HEADING_FONT_FAMILIES.length === 14 &&
+    READER_HANDWRITING_FONT_FAMILIES.length === 4 &&
+    READER_HANDWRITING_FONT_FAMILIES.every(
+      (font) =>
+        font.fontFamily.includes('cursive') &&
+        !/https?:|url\(/.test(font.fontFamily),
+    ) &&
+    new Set(READER_HEADING_FONT_FAMILIES.map((f) => f.label)).size ===
+      14 &&
+    sanitizeReaderDisplayPrefs({ headingFontFamily: 'manuscrita' })
+      .headingFontFamily === 'manuscrita' &&
+    readerFontFamilyStyle('caligrafia').fontFamily.includes('cursive'),
+);
+for (const color of READER_HEADING_COLORS) {
+  const worst = Math.min(
+    ...lightBackgrounds.map((bg) => contrast(color.swatch, bg)),
+    ...darkBackgrounds.map((bg) => contrast(color.swatchDark, bg)),
+  );
+  check(
+    `cor do subtítulo ${color.label}: contraste ≥ 4,5 nos 4 fundos (pior ${worst.toFixed(2)})`,
+    worst >= 4.5,
+  );
+}
+check(
+  'cor do subtítulo ligada, leitura limpa manda na cor única',
+  theme.includes('--dalet-reader-heading: var(--dalet-wine)') &&
+    READER_HEADING_COLORS.filter((c) => c.id !== 'padrao').every(
+      (color) =>
+        theme.includes(`data-dalet-reader-heading-color='${color.id}'`) &&
+        theme.includes(
+          `html[data-dalet-theme='dark'][data-dalet-reader-heading-color='${color.id}']`,
+        ),
+    ) &&
+    verseList.includes('text-[var(--dalet-reader-heading)]') &&
+    settings.includes('label="Cor do subtítulo"') &&
+    settings.includes('Na leitura limpa, o subtítulo segue a cor da fonte.') &&
+    moduleSource.includes(
+      'applyReaderHeadingColor(displayPrefs.headingColor)',
+    ),
+);
+check(
+  'espaços em %: 0 a 300 passo 25, base do versículo igual à de hoje',
+  normalizeReaderSpacingPercent(undefined) === 100 &&
+    normalizeReaderSpacingPercent(112) === 100 &&
+    normalizeReaderSpacingPercent(113) === 125 &&
+    normalizeReaderSpacingPercent(999) === 300 &&
+    normalizeReaderSpacingPercent(-5) === 0 &&
+    stepReaderSpacingPercent(100, 1) === 125 &&
+    stepReaderSpacingPercent(0, -1) === 0 &&
+    readerVerseGapBasePx(1.4) === 4 &&
+    readerVerseGapBasePx(1.8) === 6 &&
+    readerVerseGapBasePx(2.2) === 12 &&
+    settings.includes('label="Espaço entre versículos"') &&
+    settings.includes('label="Espaço do subtítulo"') &&
+    verseList.includes('marginTop: isFirstVerse ? 0 : verseGapPx') &&
+    verseList.includes('(8 * headingSpacingPercent) / 100'),
+);
+persistReaderDisplayPrefs({
+  ...DEFAULT_READER_DISPLAY_PREFS,
+  headingColor: 'azul',
+  headingFontFamily: 'bilhete',
+  textAlignment: 'centralizado',
+  verseSpacingPercent: 175,
+  headingSpacingPercent: 50,
+});
+check(
+  'acréscimos relidos iguais ao reiniciar',
+  (() => {
+    const relido = loadReaderDisplayPrefs();
+    return (
+      relido.headingColor === 'azul' &&
+      relido.headingFontFamily === 'bilhete' &&
+      relido.textAlignment === 'centralizado' &&
+      relido.verseSpacingPercent === 175 &&
+      relido.headingSpacingPercent === 50
+    );
+  })(),
 );
 
 console.log(`\n${passed} verificações do popup de leitura passaram.`);

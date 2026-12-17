@@ -46,6 +46,7 @@
   --dalet-verse-number: #6D3BB3;
   --dalet-linked-word: #2F5D62;
   --dalet-reader-text: var(--dalet-ink);
+  --dalet-reader-heading: var(--dalet-wine);
   --dalet-reader-sidebar: #FFFFFF;
   --dalet-annotation-bar-bg: #23272B;
   --dalet-annotation-bar-text: #F3F0E8;
@@ -137,6 +138,7 @@ html[data-dalet-theme='linen'] {
   --dalet-verse-number: #5E2B6E;
   --dalet-linked-word: #1F5F5B;
   --dalet-reader-text: var(--dalet-ink);
+  --dalet-reader-heading: var(--dalet-wine);
   --dalet-reader-sidebar: #F3E8CF;
   --dalet-annotation-bar-bg: #33261B;
   --dalet-annotation-bar-text: #FFF3D6;
@@ -217,6 +219,7 @@ html[data-dalet-theme='dark'] {
   --dalet-verse-number: #DFB85C;
   --dalet-linked-word: #8FD0C2;
   --dalet-reader-text: var(--dalet-ink);
+  --dalet-reader-heading: var(--dalet-wine);
   --dalet-reader-sidebar: #1D2320;
   --dalet-annotation-bar-bg: #23272B;
   --dalet-annotation-bar-text: #F3F0E8;
@@ -285,6 +288,7 @@ html[data-dalet-theme='black'] {
   --dalet-verse-number: #E8C476;
   --dalet-linked-word: #8FD0C2;
   --dalet-reader-text: var(--dalet-ink);
+  --dalet-reader-heading: var(--dalet-wine);
   --dalet-reader-sidebar: #050505;
   --dalet-annotation-bar-bg: #1C1C1B;
   --dalet-annotation-bar-text: #F5F2EA;
@@ -345,6 +349,33 @@ html[data-dalet-theme='dark'][data-dalet-reader-text-color='vinho'],
 html[data-dalet-theme='black'][data-dalet-reader-text-color='vinho'] { --dalet-reader-text: #F0A3B0; }
 html[data-dalet-theme='dark'][data-dalet-reader-text-color='marrom'],
 html[data-dalet-theme='black'][data-dalet-reader-text-color='marrom'] { --dalet-reader-text: #E0B07F; }
+
+/*
+ * Cor do subtítulo de seção escolhida no menu Aa
+ * (readerDisplayPrefs.headingColor). Sem atributo = vinho de cada
+ * tema, a cor de sempre. Mesma paleta conferida da cor da fonte.
+ * Na leitura limpa o subtítulo usa --dalet-reader-text (uma cor
+ * só) e esta escolha volta a valer ao desligar.
+ */
+html[data-dalet-reader-heading-color='petroleo'] { --dalet-reader-heading: #2F5D62; }
+html[data-dalet-reader-heading-color='azul'] { --dalet-reader-heading: #2456A6; }
+html[data-dalet-reader-heading-color='roxo'] { --dalet-reader-heading: #6D3BB3; }
+html[data-dalet-reader-heading-color='verde'] { --dalet-reader-heading: #2E6B34; }
+html[data-dalet-reader-heading-color='vinho'] { --dalet-reader-heading: #9C2B3F; }
+html[data-dalet-reader-heading-color='marrom'] { --dalet-reader-heading: #7A4A21; }
+
+html[data-dalet-theme='dark'][data-dalet-reader-heading-color='petroleo'],
+html[data-dalet-theme='black'][data-dalet-reader-heading-color='petroleo'] { --dalet-reader-heading: #8FD0C2; }
+html[data-dalet-theme='dark'][data-dalet-reader-heading-color='azul'],
+html[data-dalet-theme='black'][data-dalet-reader-heading-color='azul'] { --dalet-reader-heading: #8FB4F0; }
+html[data-dalet-theme='dark'][data-dalet-reader-heading-color='roxo'],
+html[data-dalet-theme='black'][data-dalet-reader-heading-color='roxo'] { --dalet-reader-heading: #C4A6F5; }
+html[data-dalet-theme='dark'][data-dalet-reader-heading-color='verde'],
+html[data-dalet-theme='black'][data-dalet-reader-heading-color='verde'] { --dalet-reader-heading: #8FD69A; }
+html[data-dalet-theme='dark'][data-dalet-reader-heading-color='vinho'],
+html[data-dalet-theme='black'][data-dalet-reader-heading-color='vinho'] { --dalet-reader-heading: #F0A3B0; }
+html[data-dalet-theme='dark'][data-dalet-reader-heading-color='marrom'],
+html[data-dalet-theme='black'][data-dalet-reader-heading-color='marrom'] { --dalet-reader-heading: #E0B07F; }
 
 @layer base {
   /* Padrão da escala da letra antes de o serviço aplicar a escolha

@@ -5,7 +5,7 @@
  *
  * - popup Aa na casca comum, cor própria "leitura-aa", nome da cor
  *   visível sob a amostra;
- * - 10 fontes de subtítulo, migração sem salto (nasce igual à
+ * - 14 fontes de subtítulo (10 + 4 manuscritas), migração sem salto (nasce igual à
  *   fonte do texto) e escolha salva relida igual;
  * - janela de cada painel: modo, posição, tela cheia e folha
  *   expandida gravados e relidos, mesclando sem apagar o resto;
@@ -39,12 +39,12 @@ const ambientes = await import('../src/dalet/workspace/workspaceAmbientes');
 const registro = await import('../src/dalet/workspace/workspaceRegistro');
 const livros = await import('../src/dalet/data/biblicalBooks');
 
-/* Dez fontes de subtítulo e migração sem salto. */
+/* Fontes de subtítulo (10 + 4 manuscritas) e migração sem salto. */
 check(
-  '10 fontes de subtítulo com nome em português',
-  prefs.READER_HEADING_FONT_FAMILIES.length === 10 &&
+  '14 fontes de subtítulo com nome em português',
+  prefs.READER_HEADING_FONT_FAMILIES.length === 14 &&
     new Set(prefs.READER_HEADING_FONT_FAMILIES.map((f) => f.label)).size ===
-      10,
+      14,
 );
 check(
   'sem escolha salva, subtítulo nasce na fonte do texto (sem salto)',
