@@ -16,6 +16,8 @@ import type {
   WorkspaceConfig,
   WorkspaceWordStudyRequest,
 } from './workspaceTipos';
+import { abrirPorId, type DaletDestino } from '../core/destinos';
+import type { CadernoLugarOpcao } from '../core/cadernoBase';
 
 const WorkspaceHost = lazy(() =>
   import('./WorkspaceHost').then((m) => ({ default: m.WorkspaceHost })),
@@ -44,7 +46,11 @@ export interface WorkspaceAreaProps {
     verseText: string,
     strongCode?: string,
   ) => void;
-  onNavigateModule: (moduleId: 'atlas-biblico') => void;
+  onNavigateModule: (
+    moduleId: 'atlas-biblico',
+    destino?: DaletDestino,
+  ) => void;
+  carregarLugaresAtlas?: () => Promise<CadernoLugarOpcao[]>;
   wordStudyRequest?: WorkspaceWordStudyRequest | null;
 }
 
@@ -104,7 +110,12 @@ export function WorkspaceArea(props: WorkspaceAreaProps) {
             props.handleSelectLocation(targetBook, chapterNum, verseNum);
           }
         }}
-        onOpenAtlas={() => props.onNavigateModule('atlas-biblico')}
+        onOpenAtlas={(lugarId) =>
+          props.onNavigateModule(
+            'atlas-biblico',
+            lugarId ? abrirPorId('lugar', lugarId) : undefined,
+          )}
+        carregarLugaresAtlas={props.carregarLugaresAtlas}
         wordStudyRequest={props.wordStudyRequest}
       />
     </Suspense>

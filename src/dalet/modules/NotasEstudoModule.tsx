@@ -1,18 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { abrirVersiculo } from '../core/destinos';
+import { abrirPorId, abrirVersiculo } from '../core/destinos';
 import { useModoApp } from '../core/modoApp';
 import {
   CADERNO_MODELOS,
   CADERNO_TIPOS,
   CADERNO_TIPOS_SIMPLES,
   CADERNO_TIPO_LABELS,
-  atualizarEntrada,
   buscarEntradas,
   carregarCaderno,
   criarEntrada,
   estatisticasCaderno,
   exportarCadernoJSON,
+  gravarEntradaNaBase,
   importarCadernoJSON,
+  lugarOpcaoDeAtlas,
   novoId,
   rotuloModelo,
   salvarCaderno,
@@ -22,7 +23,11 @@ import {
 } from '../core/cadernoBase';
 import type { DaletModuleProps } from '../types/navigation';
 import { DaletButton, DaletSearchInput, EmptyState } from '../ui';
-import CadernoEditor, { baixarArquivo } from '../notes/CadernoEditor';
+import CadernoEditor, { baixarArquivo } from '../components/caderno/CadernoEditor';
+import {
+  CadernoLugaresLista,
+  CadernoTextoFormatado,
+} from '../components/caderno/CadernoTextoFormatado';
 
 function formatDate(iso: string): string {
   const date = new Date(iso);
@@ -193,22 +198,26 @@ export default function NotasEstudoModule({
   }
 
   function salvarEntrada(entrada: CadernoEntrada) {
-    const existente = base.entradas.find((e) => e.id === entrada.id);
-    const final = existente ? atualizarEntrada(existente, entrada) : entrada;
-    const entradas = existente
-      ? base.entradas.map((e) => (e.id === entrada.id ? final : e))
-      : [final, ...base.entradas];
-    const pastas = final.pasta && !base.pastas.includes(final.pasta)
-      ? [...base.pastas, final.pasta]
-      : base.pastas;
-    const etiquetasBase = [...new Set([...base.etiquetas, ...final.tags])];
     if (gravar(
-      { ...base, entradas, pastas, etiquetas: etiquetasBase },
+      gravarEntradaNaBase(base, entrada),
       'Guardado no caderno, neste aparelho.',
     )) {
       setEditando(null);
     }
   }
+
+  function criarProjeto(titulo: string): string | null {
+    const projeto = criarEntrada({ tipo: 'projeto', titulo });
+    const nova = gravarEntradaNaBase(base, projeto);
+    if (!salvarCaderno(nova)) return null;
+    setBase(nova);
+    return projeto.id;
+  }
+
+  // Lugares do Atlas só baixam quando a pessoa busca no editor.
+  const carregarLugares = () =>
+    import('../atlas/biblePlacesData').then((m) =>
+      m.BIBLE_PLACES.map(lugarOpcaoDeAtlas));
 
   function moverLixeira(entrada: CadernoEntrada, excluir: boolean) {
     const entradas = base.entradas.map((e) =>
@@ -296,6 +305,9 @@ export default function NotasEstudoModule({
           pastas={base.pastas}
           etiquetas={etiquetas}
           modoEstudo={modoEstudo}
+          carregarLugares={carregarLugares}
+          onAbrirLugar={(id) => onNavigateModule('atlas-biblico', abrirPorId('lugar', id))}
+          onCriarProjeto={criarProjeto}
           onSalvar={salvarEntrada}
           onCancelar={() => setEditando(null)}
           onAbrirEntrada={(id) => {
@@ -554,13 +566,19 @@ export default function NotasEstudoModule({
                         ? `${e.desenhos.length} desenho(s)` : ''}
                     </p>
                   )}
-                  {(e.corpo || e.extra.frente) && (
+                  {e.tipo === 'memorizacao' && e.extra.frente ? (
                     <p className="text-sm leading-relaxed text-[var(--dalet-ink)]">
-                      {excerpt(e.tipo === 'memorizacao'
-                        ? `${e.extra.frente ?? ''} — ${e.extra.verso ?? ''}`
-                        : e.corpo)}
+                      {excerpt(`${e.extra.frente} — ${e.extra.verso ?? ''}`)}
                     </p>
-                  )}
+                  ) : e.corpo ? (
+                    <div className="max-h-40 overflow-hidden">
+                      <CadernoTextoFormatado entrada={e} />
+                    </div>
+                  ) : null}
+                  <CadernoLugaresLista
+                    lugares={e.lugares}
+                    onAbrir={(id) => onNavigateModule('atlas-biblico', abrirPorId('lugar', id))}
+                  />
                   {e.tags.length > 0 && (
                     <div className="flex flex-wrap gap-1.5">
                       {e.tags.map((t) => (

@@ -1,27 +1,51 @@
 /**
  * Painel do Caderno no Workspace (E18, 17 dez 2026): mostra as
- * anotações ligadas ao capítulo do painel e permite anotar sem
- * sair do ambiente. Mesma base única do Caderno
- * (`dalet_caderno_v1`, core/cadernoBase); referência tocada volta
- * ao Leitor principal pela política do painel.
+ * anotações ligadas ao capítulo do painel, com a formatação, e
+ * abre o mesmo editor do Caderno — a anotação é uma só, na base
+ * única (`dalet_caderno_v1`). Referência tocada volta ao Leitor
+ * principal pela política do painel; lugar tocado abre o Atlas
+ * naquele ponto.
  */
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import {
   CADERNO_TIPO_LABELS,
   carregarCaderno,
   criarEntrada,
   entradasDoCapitulo,
+  gravarEntradaNaBase,
   salvarCaderno,
   type CadernoBase,
+  type CadernoEntrada,
 } from '../../core/cadernoBase';
+import {
+  CadernoLugaresLista,
+  CadernoTextoFormatado,
+} from '../../components/caderno/CadernoTextoFormatado';
 import type { PanelToolProps } from './panelTipos';
+
+const CadernoEditor = lazy(() =>
+  import('../../components/caderno/CadernoEditor').then((m) => ({
+    default: m.default,
+  })),
+);
 
 export default function CadernoPanel(props: PanelToolProps) {
   const [base, setBase] = useState<CadernoBase>(() => carregarCaderno());
   const [texto, setTexto] = useState('');
   const [aviso, setAviso] = useState<string | null>(null);
+  const [editando, setEditando] = useState<CadernoEntrada | null>(null);
   const { bookId, chapter } = props.context;
   const ligadas = entradasDoCapitulo(base, bookId, chapter);
+
+  function gravar(nova: CadernoBase, mensagem: string): boolean {
+    if (!salvarCaderno(nova)) {
+      setAviso('Não foi possível salvar neste aparelho.');
+      return false;
+    }
+    setBase(nova);
+    setAviso(mensagem);
+    return true;
+  }
 
   function anotar() {
     if (!texto.trim()) {
@@ -37,14 +61,65 @@ export default function CadernoPanel(props: PanelToolProps) {
       chapter,
       verse: props.context.verse ?? null,
     });
-    const nova = { ...base, entradas: [entrada, ...base.entradas] };
-    if (!salvarCaderno(nova)) {
-      setAviso('Não foi possível salvar neste aparelho.');
-      return;
+    if (gravar(
+      gravarEntradaNaBase(base, entrada),
+      'Guardado no Caderno, ligado a este capítulo.',
+    )) {
+      setTexto('');
     }
+  }
+
+  function criarProjeto(titulo: string): string | null {
+    const projeto = criarEntrada({ tipo: 'projeto', titulo });
+    const nova = gravarEntradaNaBase(base, projeto);
+    if (!salvarCaderno(nova)) return null;
     setBase(nova);
-    setTexto('');
-    setAviso('Guardado no Caderno, ligado a este capítulo.');
+    return projeto.id;
+  }
+
+  if (editando) {
+    return (
+      <div className="p-3">
+        <Suspense
+          fallback={
+            <p role="status" className="text-sm text-[var(--dalet-ink-muted)]">
+              Carregando o editor do Caderno…
+            </p>
+          }
+        >
+          <CadernoEditor
+            key={editando.id}
+            entrada={editando}
+            projetos={base.entradas.filter(
+              (e) => e.tipo === 'projeto' && !e.excluidoEm)}
+            outras={base.entradas.filter(
+              (e) => !e.excluidoEm && e.id !== editando.id)}
+            pastas={base.pastas}
+            etiquetas={[...new Set([
+              ...base.etiquetas,
+              ...base.entradas.flatMap((e) => e.tags),
+            ])]}
+            modoEstudo
+            carregarLugares={props.carregarLugaresAtlas}
+            onAbrirLugar={(id) => props.onOpenAtlas(id)}
+            onCriarProjeto={criarProjeto}
+            onSalvar={(entrada) => {
+              if (gravar(
+                gravarEntradaNaBase(base, entrada),
+                'Guardado no Caderno, neste aparelho.',
+              )) {
+                setEditando(null);
+              }
+            }}
+            onCancelar={() => setEditando(null)}
+            onAbrirEntrada={(id) => {
+              const outra = base.entradas.find((e) => e.id === id);
+              if (outra) setEditando(outra);
+            }}
+          />
+        </Suspense>
+      </div>
+    );
   }
 
   return (
@@ -59,7 +134,7 @@ export default function CadernoPanel(props: PanelToolProps) {
       ) : (
         <ul className="space-y-2">
           {ligadas.slice(0, 20).map((e) => (
-            <li key={e.id} className="rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-3">
+            <li key={e.id} className="space-y-2 rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-3">
               <p className="text-sm font-semibold text-[var(--dalet-ink)]">
                 {e.fixado ? '📌 ' : ''}{e.titulo}
               </p>
@@ -77,9 +152,27 @@ export default function CadernoPanel(props: PanelToolProps) {
                   </>
                 ) : null}
               </p>
-              {e.corpo && (
-                <p className="mt-1 text-sm text-[var(--dalet-ink-muted)] line-clamp-3">{e.corpo}</p>
+              {e.extra.versiculoTexto && (
+                <blockquote className="border-l-4 border-[var(--dalet-gold-600)] bg-[var(--dalet-ivory)] px-3 py-2 text-sm italic text-[var(--dalet-ink)]">
+                  “{e.extra.versiculoTexto}”
+                </blockquote>
               )}
+              {e.corpo && (
+                <div className="max-h-48 overflow-hidden">
+                  <CadernoTextoFormatado entrada={e} />
+                </div>
+              )}
+              <CadernoLugaresLista
+                lugares={e.lugares}
+                onAbrir={(id) => props.onOpenAtlas(id)}
+              />
+              <button
+                type="button"
+                onClick={() => setEditando(e)}
+                className="min-h-[40px] text-sm font-semibold text-[var(--dalet-gold-700)] underline cursor-pointer"
+              >
+                Abrir / editar no Caderno
+              </button>
             </li>
           ))}
         </ul>
@@ -96,7 +189,7 @@ export default function CadernoPanel(props: PanelToolProps) {
           className="w-full rounded-md border border-[var(--dalet-border-strong)] bg-[var(--dalet-ivory)] px-3 py-2 text-sm text-[var(--dalet-ink)]"
         />
         <button type="button" onClick={anotar}
-          className="rounded-md bg-[var(--dalet-olive-800)] px-4 py-2 text-sm font-semibold text-white cursor-pointer">
+          className="min-h-[44px] rounded-md bg-[var(--dalet-olive-800)] px-4 py-2 text-sm font-semibold text-white cursor-pointer">
           Guardar no Caderno
         </button>
         {aviso && <p role="status" className="text-sm text-[var(--dalet-ink-muted)]">{aviso}</p>}

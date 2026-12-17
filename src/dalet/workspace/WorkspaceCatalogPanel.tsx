@@ -119,6 +119,7 @@ export function WorkspaceCatalogPanel(
           onJumpToReference={props.onJumpToReference}
           onOpenModule={props.onOpenModule}
           onOpenAtlas={props.onOpenAtlas}
+          carregarLugaresAtlas={props.carregarLugaresAtlas}
         />
       </Suspense>
     </CatalogPanelBoundary>

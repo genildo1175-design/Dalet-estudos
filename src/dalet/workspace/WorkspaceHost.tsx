@@ -110,7 +110,10 @@ export interface WorkspaceHostProps {
   onSelectChapter: (chapter: number) => void;
   onOpenWord: (code: string, verse: ReaderVerse) => void;
   onJumpToReference: (bookId: string, chapter: number, verse: number) => void;
-  onOpenAtlas: () => void;
+  onOpenAtlas: (lugarId?: string) => void;
+  carregarLugaresAtlas?: () => Promise<
+    import('../core/cadernoBase').CadernoLugarOpcao[]
+  >;
   /** Palavra clicada no texto: ficha abre num painel do Ambiente. */
   wordStudyRequest?: WorkspaceWordStudyRequest | null;
 }
@@ -696,6 +699,7 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
                 openModule(slot, targetId, seed)
               }
               onOpenAtlas={props.onOpenAtlas}
+              carregarLugaresAtlas={props.carregarLugaresAtlas}
             />
           ) : (
             readerTool()

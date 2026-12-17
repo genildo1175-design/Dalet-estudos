@@ -8,6 +8,7 @@
  * Workspace, os módulos continuam exatamente como eram.
  */
 import { BIBLICAL_BOOKS } from '../../data/biblicalBooks';
+import type { CadernoLugarOpcao } from '../../core/cadernoBase';
 import type {
   DaletModuleId,
   DaletModuleProps,
@@ -39,8 +40,13 @@ export interface PanelToolProps {
     moduleId: string,
     seed?: Omit<WorkspacePanelSeed, 'nonce'>,
   ) => void;
-  /** Abre o Atlas (sai do ambiente, como já fazia o Assistente). */
-  onOpenAtlas: () => void;
+  /**
+   * Abre o Atlas (sai do ambiente, como já fazia o Assistente);
+   * com id de lugar, abre já naquele ponto do mapa.
+   */
+  onOpenAtlas: (lugarId?: string) => void;
+  /** Lugares do Atlas para o editor do Caderno (baixa ao buscar). */
+  carregarLugaresAtlas?: () => Promise<CadernoLugarOpcao[]>;
 }
 
 /** Opções de livro no formato que as views de micronúcleo esperam. */
