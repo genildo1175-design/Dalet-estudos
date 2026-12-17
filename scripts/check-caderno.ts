@@ -404,7 +404,7 @@ const htmlRico = formato.blocosParaHtml(blocosRicos);
 check('exportação em texto leva negrito, cor, marca e alinhamento',
   (mdRico.includes('**Deus**') || mdRico.includes('<strong>Deus')) &&
   mdRico.includes('color:#D40000') &&
-  mdRico.includes('background-color:#FFF176') &&
+  mdRico.includes('background-color:#FFEA00') &&
   mdRico.includes('text-align:justify') &&
   (mdRico.includes('~~riscado~~') || mdRico.includes('<s>')));
 check('exportação Word/PDF (HTML) leva título, citação e listas',
@@ -432,12 +432,19 @@ check('cores vivas presentes além da paleta do aplicativo',
   formato.CADERNO_CORES.filter((c) => c.grupo === 'paleta').length >= 6);
 check('fonte e marca-texto legíveis em fundo claro e escuro (≥4,5:1)',
   formato.CADERNO_CORES.every((c) =>
-    contraste(c.fonteClaro, '#FFF9EC') >= 4.5 &&
-    contraste(c.fonteClaro, '#FFFFFF') >= 4.5 &&
+    // Fonte no claro: contraste direto, ou texto escuro sobre o
+    // fundo vivo declarado (amarelo vivo, sem contraste puro).
+    (c.fonteClaroFundo
+      ? contraste(c.fonteClaro, c.fonteClaroFundo) >= 4.5
+      : contraste(c.fonteClaro, '#FFF9EC') >= 4.5 &&
+        contraste(c.fonteClaro, '#FFFFFF') >= 4.5) &&
     contraste(c.fonteEscuro, '#1C2119') >= 4.5 &&
     contraste(c.fonteEscuro, '#242A27') >= 4.5 &&
     contraste('#1C2119', c.marcaClaro) >= 4.5 &&
-    contraste('#F5F5F0', c.marcaEscuro) >= 4.5));
+    // Marca no escuro: texto claro sobre tom escuro, ou texto
+    // escuro sobre marca viva (amarelo), como manda o CSS.
+    (contraste('#F5F5F0', c.marcaEscuro) >= 4.5 ||
+      contraste('#1C2119', c.marcaEscuro) >= 4.5)));
 check('CSS do tema carrega os mesmos tons, por tema e por painel',
   formato.CADERNO_CORES.every((c) =>
     cssTema.includes(`--dalet-caderno-cor-${c.id}: ${c.fonteClaro}`) &&
@@ -584,5 +591,96 @@ check('print do celular: cabeçalho sem quebrar Gênesis 1 nem cortar ARC',
   cabecalho.includes('whitespace-nowrap text-[12px]') &&
   !cabecalho.includes('break-words'));
 
+
+
+/* Correção de 17 dez 2026 (verificação visual 1600 × 739):
+   modo certo em toda superfície, amarelo vivo, barrinha que
+   fecha e rodapé fixo do editor. */
+const notasModulo = readFileSync(
+  'src/dalet/modules/NotasEstudoModule.tsx', 'utf8');
+const baseUnica = readFileSync('src/dalet/core/cadernoBase.ts', 'utf8');
+check('editor lê o modo da fonte única, sem prop de superfície',
+  editor.includes("import { useModoApp } from '../../core/modoApp'") &&
+  editor.includes("const modoEstudo = modo === 'estudo'") &&
+  !editor.includes('modoEstudo: boolean'));
+check('nenhuma superfície passa ou fixa o modo do editor',
+  !folhaVersiculo.includes('modoEstudo={') &&
+  !faixa.includes('modoEstudo') &&
+  !painel.includes('modoEstudo') &&
+  !notasModulo.includes('modoEstudo={modoEstudo}') &&
+  !leitor.includes('modoEstudo={!modoSimples}'));
+check('título do editor nomeia o modo certo nos dois modos',
+  folhaVersiculo.includes("'Caderno de Anotações · Modo Estudo'") &&
+  folhaVersiculo.includes("'Caderno de Anotações · Modo Simples'") &&
+  editor.includes("modoEstudo ? 'Modo Estudo' : 'Modo Simples'") &&
+  notasModulo.includes("'MODO ESTUDO' : 'MODO SIMPLES'"));
+check('Simples enxuto: avançado não vaza (quadro, histórico, tipos, exportações)',
+  editor.includes("Mais opções: pasta, etiquetas, lembrete e anexo") &&
+  editor.includes('Anotar por voz') &&
+  !editor.includes("draft.tipo === 'quadro' || modoEstudo") &&
+  editor.includes('modoEstudo && draft.versoes.length > 0') &&
+  editor.includes("modoEstudo && draft.tipo === 'palavra'") &&
+  editor.includes('modoEstudo && onAbrirCaderno') &&
+  (editor.match(/\{modoEstudo && \(/g) ?? []).length >= 10);
+check('Estudo avançado completo no mesmo editor, base única',
+  ['Criar projeto', 'Modelos e esboço', 'Ficha de palavra — código Strong',
+   'Ligações com outras anotações', 'Mapa mental', 'Linha do tempo',
+   'Citação / bibliografia', 'Tarefas', 'Tabelas dentro da anotação',
+   'Desenho livre', 'Mapas e lugares do Atlas', 'Anexar foto, imagem ou PDF',
+   'Histórico de versões', 'Sugestão gerada por IA · não revisada',
+   'Exportar Word', 'Exportar slides (.pptx)', 'Imprimir / PDF']
+    .every((trecho) => editor.includes(trecho)) &&
+  baseUnica.includes('dalet_caderno_v1'));
+const amarelo = formato.CADERNO_CORES.find((c) => c.id === 'amarelo-vivo');
+check('amarelo vivo de verdade, sem ocre disfarçado',
+  amarelo?.marcaClaro === '#FFEA00' && amarelo?.marcaEscuro === '#FFEA00' &&
+  amarelo?.fonteEscuro === '#FFEA00' &&
+  amarelo?.fonteClaroFundo === '#FFEA00' &&
+  amarelo?.fonteClaro === '#1C2119' &&
+  !JSON.stringify(formato.CADERNO_CORES).includes('#8F6200') &&
+  !cssTema.includes('#8F6200') && !cssTema.includes('#FFF176'));
+check('fonte amarela pura não tem contraste no claro (declarado) e texto escuro tem',
+  contraste('#FFEA00', '#FFF9EC') < 4.5 &&
+  contraste('#FFEA00', '#FFFFFF') < 4.5 &&
+  contraste('#1C2119', '#FFEA00') >= 4.5 &&
+  contraste('#FFEA00', '#1C2119') >= 4.5 &&
+  textoEditor.includes('não tem contraste como fonte em fundo claro'));
+check('CSS do amarelo: marca viva com texto escuro, fundo por tema e painel',
+  cssTema.includes('--dalet-caderno-cor-fundo-amarelo-vivo: #FFEA00') &&
+  cssTema.includes('--dalet-caderno-cor-fundo-amarelo-vivo: transparent') &&
+  cssTema.includes('.dalet-caderno-marca-amarelo-vivo {\n  background-color: var(--dalet-caderno-marca-amarelo-vivo);\n  color: #1C2119;'));
+const htmlAmarelo = formato.blocosParaHtml([{
+  tipo: 'paragrafo', alinhamento: 'esquerda',
+  trechos: [{ texto: 'luz', cor: 'amarelo-vivo' }],
+}]);
+check('exportação do amarelo: texto escuro sobre marca amarela viva',
+  htmlAmarelo.includes('color:#1C2119') &&
+  htmlAmarelo.includes('background-color:#FFEA00'));
+const leitorShared = await import(
+  '../src/dalet/components/reader/readerShared');
+check('barrinha: tocar de novo fecha, outro versículo troca',
+  leitorShared.proximaSelecaoBarrinha(3, 3) === null &&
+  leitorShared.proximaSelecaoBarrinha(3, 4) === 4 &&
+  leitorShared.proximaSelecaoBarrinha(null, 4) === 4 &&
+  leitor.includes('proximaSelecaoBarrinha('));
+check('barrinha: Escape e toque fora fecham, sem roubar a camada de cima',
+  leitor.includes("event.key !== 'Escape'") &&
+  leitor.includes("document.addEventListener('pointerdown'") &&
+  leitor.includes('[data-dalet-verse-bar], [id^="dalet-verse-"]') &&
+  leitor.includes('camadaAcimaAberta') &&
+  listaVersiculos.includes('data-dalet-verse-bar="true"'));
+check('barrinha: destaque, favorito, anotar e Estudo & Exegese intactos',
+  listaVersiculos.includes('handlers.changeHighlight(opt.id, verseKey)') &&
+  listaVersiculos.includes('handlers.toggleFavorite(verse)') &&
+  listaVersiculos.includes('handlers.openVerseNote(verse.number)') &&
+  listaVersiculos.includes("handlers.openPanelTab('contexto')"));
+check('rodapé do editor fixo, rolagem só no meio, sem rolagem horizontal',
+  editor.includes('overflow-y-auto overflow-x-hidden overscroll-contain') &&
+  editor.includes('shrink-0 space-y-2 border-t') &&
+  editor.includes('Salvar no caderno') && editor.includes('Cancelar') &&
+  editor.includes("max-h-[calc(100dvh-112px)]") &&
+  editor.includes('preencherAltura') &&
+  folhaVersiculo.includes('bodyScroll={false}') &&
+  folhaVersiculo.includes('preencherAltura'));
 
 console.log(`\nCaderno: ${passed} verificações verdes.`);
