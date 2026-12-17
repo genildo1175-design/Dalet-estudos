@@ -3190,3 +3190,57 @@ Romanos, não mexidos.
   nem no celular de Genildo: conferir depois de publicar
   (Hititas nas duas abas e nos dois lugares,
   36 min, selo e crédito uma vez só).
+
+## Povos lote 5 — Fenícios em texto completo (17 dez 2026, publicação aprovada às 13:06 -03)
+
+Preparação aprovada por Genildo em 17 dez 2026 às 13:02 -03 e
+publicação aprovada por ele em 17 dez 2026 às 13:06 -03.
+Separado do lote 0003 do Henry (seção própria acima,
+LOCAL aguardando aprovação para rodar; os 4 SQL seguem não
+rastreados e intactos, conferidos por hash antes e depois),
+das capas, do filtro cortado e das fontes manuscritas, não
+mexidos.
+
+- **Fonte:** Harvey Porter (1844/45–1923), artigo
+  "PHOENICIA; PHOENICIANS", *The International Standard Bible
+  Encyclopaedia*, edição de 1915, vol. IV (*Naarah—Socho*),
+  pp. 2386–2391, exemplar impresso de 1915 no Internet
+  Archive (verbete e sumário na p. 2386, assinatura impressa
+  "H. Porter" na p. 2391) colacionado com transcrições do
+  mesmo texto; não é a republicação de 1939 nem a edição
+  revisada de 1979–1995. Autor morto em 1923, antes de 1955;
+  a expansão "H. Porter = Harvey Porter" é identificação
+  indireta forte, sem leitura da lista de colaboradores da
+  própria ISBE. Só o artigo principal: os verbetes separados
+  TYRE e SIDON ficam como decisão futura. Tradução integral
+  nossa por IA, não revisada, com selo; crédito e aviso de
+  fonte antiga uma vez só. Teses e juízos datados mantidos
+  sem suavizar.
+- **Contagens por script:** original 7.045 palavras ×
+  tradução 6.845 (a auditoria estimava cerca de 5.200; a
+  contagem real é maior); 55 blocos dos dois lados (abertura
+  com verbete e sumário de 9 linhas, 13 títulos, 40
+  parágrafos incluindo remissões curtas, assinatura).
+  Nenhuma legenda de ilustração achada no impresso nem nas
+  transcrições, declarado nas fontes. Texto do aplicativo
+  6.900 palavras, **Texto completo 38 min**. Gralhas das
+  transcrições corrigidas pelo sentido e registradas na nota
+  final de `~/workspace/povos-piloto/fenicios-completo.md`,
+  fora do repositório.
+- **Tela:** entra pela estrutura do piloto, um arquivo de
+  texto, metadado e carregador preguiçoso; abas Resumo ×
+  Texto completo nos dois lugares, tempo do cabeçalho e do
+  cartão pelas palavras reais, cobertura calculada **9 de
+  15**, outros 6 em estado honesto.
+- **Arquivos:** `src/dalet/data/povos/fenicios.ts` (novo,
+  chunk próprio fora do pacote inicial),
+  `src/dalet/data/povosTextoCompleto.ts` (metadado e
+  carregador), `src/dalet/components/PovoLeituraAbas.tsx`
+  (comentário de cobertura), `scripts/check-biblioteca.ts`
+  e esta seção.
+- **Provas:** `npm run check` inteiro verde; biblioteca com
+  366 verificações (cobertura 9 de 15, palavras e tempos de
+  Fenícios, 6 sem texto em estado honesto). Sem prova visual
+  nem no celular de Genildo: conferir depois de publicar, se
+  ele aprovar (Fenícios nas duas abas e nos dois lugares,
+  38 min, selo e crédito uma vez só).
