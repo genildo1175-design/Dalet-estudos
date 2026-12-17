@@ -14,6 +14,7 @@ import {
   exportarCadernoJSON,
   importarCadernoJSON,
   novoId,
+  rotuloModelo,
   salvarCaderno,
   type CadernoBase,
   type CadernoEntrada,
@@ -309,12 +310,12 @@ export default function NotasEstudoModule({
               .filter((t) => t !== 'destaque' && t !== 'favorito' && t !== 'modelo')
               .map((t) => (
                 <DaletButton key={t} variant="subtle" size="sm" onClick={() => novaEntrada(t)}>
-                  + {CADERNO_TIPO_LABELS[t]}
+                  {`+ ${CADERNO_TIPO_LABELS[t]}`}
                 </DaletButton>
               ))}
             {modoEstudo && ['sermao', 'aula', 'celula', 'artigo'].map((m) => (
               <DaletButton key={m} variant="ghost" size="sm" onClick={() => novoModelo(m)}>
-                Modelo: {m === 'sermao' ? 'sermão' : m === 'celula' ? 'célula' : m}
+                {`Modelo: ${rotuloModelo(m)}`}
               </DaletButton>
             ))}
           </div>
@@ -523,7 +524,7 @@ export default function NotasEstudoModule({
                       </h3>
                       <p className="text-xs text-[var(--dalet-ink-subtle)]">
                         {CADERNO_TIPO_LABELS[e.tipo]}
-                        {e.extra.modelo ? ` · ${e.extra.modelo}` : ''}
+                        {e.extra.modelo ? ` · ${rotuloModelo(e.extra.modelo)}` : ''}
                         {e.pasta ? ` · Pasta ${e.pasta}` : ''}
                         {' · '}{formatDate(e.atualizadoEm)}
                         {e.tipo === 'oracao' && e.extra.respondidoEm ? ' · Respondido' : ''}
