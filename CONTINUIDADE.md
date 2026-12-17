@@ -2632,3 +2632,36 @@ fora desta etapa, aguardando aprovação própria para rodar.
   `scripts/check-leitura-aa.ts`, `scripts/check-persistencia.ts`
   e esta seção. Prova do Aa com 40
   verificações. Sem prova visual nem no celular.
+
+## Alinhamento justificado no lugar do centralizado — publicação aprovada (17 dez 2026)
+
+Pedido de Genildo às 01:37 -03: "Troque o alinhamento
+centralizado por alinhamento justificado". Preparado
+localmente sobre o conteúdo de `51dd745`; publicação
+aprovada por Genildo às 01:38 -03.
+Os 4 SQL do lote 0003 seguem não rastreados e intactos,
+fora desta etapa, aguardando aprovação própria para rodar.
+Fontes manuscritas não mexidas; o defeito delas segue
+aguardando decisão dele.
+
+- **Alinhamento do Aa:** Esquerda, Justificado e Direita;
+  saiu o Centralizado. No Justificado o texto bíblico fica
+  justificado dos dois lados e mantém a coluna larga
+  ocupando quase toda a largura, margens mínimas
+  (`max-w-none`, 8–16px), como era no Centralizado;
+  cartões do capítulo acompanham a coluna.
+- **Subtítulo:** no Justificado fica à esquerda, alinhado
+  ao início do texto; nos demais acompanha o alinhamento.
+  Número do versículo continua à esquerda; toque na
+  palavra, destaques, barrinha e faixa interlinear intactos.
+- **Migração sem perder a escolha:** quem tinha
+  Centralizado salvo passa para Justificado ao abrir;
+  Esquerda segue padrão sem salto. Persistência igual:
+  mudou, ao reiniciar continua igual.
+- **Rótulo:** "Justificado" inteiro numa linha no botão
+  (`whitespace-nowrap`), toque ≥44px, gaveta estreita e
+  celular sem rolagem horizontal.
+- **Arquivos:** `readerDisplayPrefs.ts`,
+  `ReaderReadingSettings.tsx`, `ReaderVerseList.tsx`,
+  `LeituraBiblicaModule.tsx`, `scripts/check-leitura-aa.ts`
+  e esta seção. Sem prova visual nem no celular.
