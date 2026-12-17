@@ -2876,3 +2876,52 @@ manuscritas e defeitos registrados fora do escopo não mexidos.
   fora do pacote inicial (367.131 bytes, igual ao piloto):
   cananeus 22.793, filisteus 27.040 e amorreus 10.690 bytes.
   Sem prova visual nem no celular.
+
+## Correção do tempo no cartão de Povos — publicada (17 dez 2026)
+
+Pedido de Genildo às 06:39 -03, a partir da verificação visual do
+lote 1 em 886 × 1920: os cartões da prateleira Povos e mundos
+mostravam "1 min de leitura" mesmo nos povos com texto completo
+de 19/23/9/11 min; só a ficha esclarecia que 1 min é o resumo.
+Preparado localmente sobre o conteúdo publicado em `50a1008` e
+publicado com aprovação de Genildo às 06:48 -03, sem SQL. Os 4
+SQL do lote 0003 do Henry seguem não rastreados e intactos,
+separados desta etapa, aguardando aprovação própria; fontes
+manuscritas não mexidas.
+
+- **Causa:** a capa do cartão e os rótulos acessíveis liam sempre
+  `item.minutos`, o tempo do Resumo, sem olhar o texto completo
+  já registrado; o cartão do módulo Povos e Civilizações nem
+  mostrava tempo, só o selo "Texto completo".
+- **Correção, na causa e com fonte única:** novo
+  `rotuloTemposPovo(povoId, minutosResumo)` no registro de Povos:
+  com texto completo, "Resumo 1 min · Texto completo 19 min"
+  (tempo das palavras reais do metadado); sem texto, "Resumo
+  1 min", nomeado como resumo. Lote novo entra pelo metadado e o
+  cartão acompanha sozinho, sem número fixo. Na Biblioteca,
+  `rotuloTemposItem` na capa serve prateleira, coleção, busca e
+  continuar lendo (capa, prévia e rótulo acessível); item que não
+  é povo segue no tempo único de sempre, e a capa do cabeçalho
+  da leitura continua no tempo da aba aberta. No módulo, o
+  cartão ganhou a linha de tempos pela mesma função, com o
+  Resumo calculado dos campos da ficha (`minutosResumoPovo`).
+  Rótulo quebra em duas linhas no cartão estreito, sem cortar
+  nem rolar para o lado; sem bastidor na tela.
+- **Arquivos:** `src/dalet/data/povosTextoCompleto.ts`,
+  `src/dalet/biblioteca/BibliotecaCapa.tsx`,
+  `src/dalet/biblioteca/BibliotecaColecaoView.tsx`,
+  `src/dalet/biblioteca/BibliotecaLerView.tsx`,
+  `src/dalet/modules/BibliotecaBiblicaModule.tsx`,
+  `src/dalet/civilizations/CivilizationWorkspaceView.tsx`,
+  `scripts/check-biblioteca.ts` e esta seção.
+- **Fora do escopo, só registrados sem corrigir:** mesma imagem
+  genérica nos cartões de Povos, barra fixa cobrindo a primeira
+  linha ao rolar, Voltar da ficha caindo no Início, lombadas
+  cortadas à esquerda com letra em 115%, filtro da prateleira
+  cortado à direita e tabela genealógica como linhas de texto.
+- **Provas:** `npm run check` inteiro verde; biblioteca com 349
+  verificações (19 novas: cartões dos 4 povos com texto mostrando
+  Resumo e Texto completo 19/23/9/11 min, 11 sem texto só com o
+  tempo do Resumo e ligação dos cartões à fonte única). Os 4 SQL
+  do lote 0003 conferidos por hash antes e depois, intactos.
+  Sem prova visual nem no celular.
