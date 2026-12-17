@@ -1993,3 +1993,64 @@ lotes seguintes e "Continuar lendo" × tela própria. A rodada
 que falhou pode ter deixado tabela de obras vazia com nome
 velho e a função antiga de tirar acentos, sem uso; remover é
 decisão separada.
+
+## Henry completo — lote 0002: Gênesis 2 (rodado e verificado)
+
+Preparado localmente em 16 dez 2026 à noite, a pedido de Genildo
+das 20:21 -03, sem publicar, sem rodar SQL e sem deploy. Medição
+que decidiu o tamanho: Gênesis 2 tem 8.953 palavras no original
+(CCEL mhc1), dentro do ritmo do lote 0001, então o lote é só
+Gênesis 2, sem juntar Gênesis 3 (16.009 palavras). Introdução do
+capítulo + 6 seções nas divisões do autor (v. 1–3, 4–7, 8–15,
+16–17, 18–20, 21–25), tradução integral por IA não revisada,
+versículos citados vertidos por nós, referências convertidas,
+autoria "henry". Parágrafos do corpo por seção, original ×
+tradução idênticos: introdução 1, v. 1–3: 2, v. 4–7: 5,
+v. 8–15: 11, v. 16–17: 7, v. 18–20: 5, v. 21–25: 4; total 35.
+Palavras da tradução por seção (citação + exposição, script):
+119, 690, 1.349, 2.538, 1.005, 1.293 e 1.529; total 8.523.
+Arquivos: `supabase/data/henry-completo/lote-0002-genesis-2-parte-01.sql`
+(30.897 bytes; introdução + v. 1–15; esperado ao rodar: 4 linhas,
+19 parágrafos, 4.696 palavras) e `lote-0002-genesis-2-parte-02.sql`
+(26.211 bytes; v. 16–25 + registro do lote; esperado: 7 linhas,
+35 parágrafos, 8.523 palavras). Tradução legível fora do repo em
+`~/workspace/henry-piloto/genesis-2-completo.md`. Acumulado da
+obra após rodar: Gênesis 1–2, 18 linhas, 85 parágrafos, 19.588
+palavras, 2 lotes. Dúvidas da fonte em `translation_notes` sem
+correção silenciosa: introdução com "(ver. 1-7)" onde o sentido
+pede v. 4–7; parágrafo do ponto III (v. 16–17) mantido no fim da
+seção v. 8–15 como no autor; sujeito elidido e usos arcaicos
+("proportioned them", "being an allay"); grafias de "help meet"
+uniformizadas; "livery and seisin" sem equivalente exato;
+"bone of my bone" × "bone of my bones" preservado. Provas
+locais: sintaxe com parser Postgres real (pglast) nos dois
+arquivos; execução em Postgres descartável (PGlite) com migration
+010 + lote 0001 + lote 0002 rodado 2x sem duplicar, conferências
+parcial e final exatas, RPCs de contagens (2 capítulos, 16
+seções + 2 introduções, 85 parágrafos, 19.588 palavras, 2
+lotes), capítulo e busca sem acento ("eden", "sabado")
+respondendo. Nenhum código do aplicativo tocado. Próximo passo,
+com aprovação própria de Genildo: rodar parte 1 e parte 2, uma
+de cada vez com os totais acima, e verificar por leitura
+pública; publicar o registro no GitHub é etapa separada.
+
+Atualização final (16 dez 2026, noite): Genildo aprovou rodar o
+lote 0002 às 22:38 -03 e rodou as duas partes no SQL Editor
+às 22:39–22:40 -03: parte 1 fechando 4 linhas, 19 parágrafos e
+4.696 palavras; parte 2 fechando 7 linhas, 35 parágrafos e
+8.523 palavras. Verificação por leitura pública confirmou a
+obra acumulada: Gênesis 1–2, 1 livro, 2 capítulos, 16 seções +
+2 introduções, 85 parágrafos, 19.588 palavras e 2 lotes
+registrados; Gênesis 2 com introdução e as 6 seções (v. 1–3,
+4–7, 8–15, 16–17, 18–20, 21–25), autoria "henry" e selo de
+tradução por IA não revisada em todas; busca sem acento
+("eden", "sabado") achando os trechos certos. Genildo aprovou
+publicar este registro no GitHub às 22:41 -03 (as duas partes
+do lote e esta seção), sem deploy: nenhum código do aplicativo
+muda e o painel ainda NÃO lê essa base — provedor e painel são
+a etapa seguinte, com aprovação própria. Decisões abertas:
+coexistência Resumo × Texto completo, ordem dos livros dos
+lotes seguintes (Gênesis 3 tem 16.009 palavras no original e
+pede lote próprio), prioridade frente a Mackintosh
+Êxodo–Deuteronômio, citações bíblicas nos lotes seguintes e
+"Continuar lendo" × tela própria.
