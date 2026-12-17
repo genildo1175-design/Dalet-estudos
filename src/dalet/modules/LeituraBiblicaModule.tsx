@@ -89,6 +89,8 @@ import {
   type ChapterAudioStatus,
 } from '../components/ChapterAudioBar';
 import {
+  createPendingAudioAdvance,
+  decideAudioChapterEnd,
   getNextAudioSpeed,
   isChapterSpeechSupported,
   listPortugueseVoices,
@@ -400,6 +402,10 @@ export default function LeituraBiblicaModule({
   }, [readerHeaderCollapsed]);
 
   const [verses, setVerses] = useState<ReaderVerse[]>([]);
+  // De qual livro/capítulo/tradução são os versículos na tela: a
+  // leitura contínua só retoma quando os do capítulo seguinte
+  // chegam de verdade, nunca com os do capítulo anterior.
+  const [versesLoadedFor, setVersesLoadedFor] = useState<string | null>(null);
   // Subtítulos de seção (Almeida 1911, domínio público, ortografia
   // atualizada), carregados por livro sob demanda.
   const [sectionHeadings, setSectionHeadings] = useState<SectionHeading[]>(
@@ -513,6 +519,10 @@ export default function LeituraBiblicaModule({
   const [audioStatus, setAudioStatus] = useState<ChapterAudioStatus>('idle');
   const [audioVerseNumber, setAudioVerseNumber] = useState<number | null>(null);
   const [audioError, setAudioError] = useState<string | null>(null);
+  // Texto do fim honesto quando a leitura contínua chega ao fim da
+  // Bíblia; null = fim de capítulo comum.
+  const [audioFinishedMessage, setAudioFinishedMessage] =
+    useState<string | null>(null);
   const [audioPrefs, setAudioPrefs] = useState<ChapterAudioPreferences>(() =>
     loadChapterAudioPreferences(),
   );
@@ -520,6 +530,10 @@ export default function LeituraBiblicaModule({
     listPortugueseVoices(),
   );
   const playbackTokenRef = useRef(0);
+  // Avanço automático armado no fim do capítulo (leitura contínua):
+  // consumido quando os versículos do capítulo seguinte chegam;
+  // pausar, parar/fechar ou trocar manualmente cancela.
+  const pendingAudioAdvanceRef = useRef(createPendingAudioAdvance());
   const versesRef = useRef<ReaderVerse[]>(verses);
   const audioPrefsRef = useRef<ChapterAudioPreferences>(audioPrefs);
   const audioVoicesRef = useRef<SpeechSynthesisVoice[]>(audioVoices);
@@ -759,7 +773,28 @@ export default function LeituraBiblicaModule({
           ],
         }));
         setVerses(mapped);
+        setVersesLoadedFor(
+          `${currentBook.id}:${currentChapter}:${selectedEditionId}`,
+        );
         setChapterFromCache(chapterResult.fromCache);
+        if (
+          mapped.length === 0 &&
+          pendingAudioAdvanceRef.current.matches(
+            currentBook.id,
+            currentChapter,
+            selectedEditionId,
+          )
+        ) {
+          // Capítulo seguinte veio vazio: para com aviso, sem travar.
+          pendingAudioAdvanceRef.current.cancel();
+          setAudioOpen(true);
+          setAudioBarVisible(true);
+          setAudioVerseNumber(null);
+          setAudioError(
+            'Não foi possível carregar o próximo capítulo. A leitura parou aqui.',
+          );
+          setAudioStatus('error');
+        }
         // Nunca pré-selecionar versículo ao carregar o capítulo: a tela
         // abre só com o texto. Só limpa seleção/foco que não existam
         // neste capítulo (ex.: troca de tradução).
@@ -798,6 +833,24 @@ export default function LeituraBiblicaModule({
       })
       .catch((err) => {
         if (!active) return;
+        if (
+          pendingAudioAdvanceRef.current.matches(
+            currentBook.id,
+            currentChapter,
+            selectedEditionId,
+          )
+        ) {
+          // Falha ao carregar o capítulo seguinte da leitura
+          // contínua: para com aviso honesto, sem silêncio travado.
+          pendingAudioAdvanceRef.current.cancel();
+          setAudioOpen(true);
+          setAudioBarVisible(true);
+          setAudioVerseNumber(null);
+          setAudioError(
+            'Não foi possível carregar o próximo capítulo. A leitura parou aqui.',
+          );
+          setAudioStatus('error');
+        }
         setVerses([]);
         setChapterError(
           err instanceof Error
@@ -838,14 +891,26 @@ export default function LeituraBiblicaModule({
   // desce ao lugar normal, mesmo com a voz tocando).
   useEffect(() => {
     setReaderNarrationState(
-      audioStatus === 'playing',
+      audioStatus === 'playing' || audioStatus === 'loading',
       audioOpen && audioBarVisible,
     );
     return () => setReaderNarrationState(false, false);
   }, [audioStatus, audioOpen, audioBarVisible]);
 
-  // Para a narração ao trocar de livro, capítulo ou tradução
+  // Para a narração ao trocar de livro, capítulo ou tradução —
+  // exceto na virada da leitura contínua, em que a sessão segue
+  // para o capítulo seguinte sem exigir toque.
   useEffect(() => {
+    if (
+      pendingAudioAdvanceRef.current.matches(
+        currentBook.id,
+        currentChapter,
+        selectedEditionId,
+      )
+    ) {
+      return;
+    }
+    pendingAudioAdvanceRef.current.cancel();
     playbackTokenRef.current += 1;
     if (isChapterSpeechSupported()) {
       try {
@@ -859,11 +924,12 @@ export default function LeituraBiblicaModule({
     setAudioStatus('idle');
     setAudioVerseNumber(null);
     setAudioError(null);
+    setAudioFinishedMessage(null);
   }, [currentBook.id, currentChapter, selectedEditionId]);
 
   // Pausa a narração do capítulo se o usuário abrir a pronúncia de uma palavra no original
   useEffect(() => {
-    if (!wordStudy || audioStatus !== 'playing') return;
+    if (!wordStudy || (audioStatus !== 'playing' && audioStatus !== 'loading')) return;
     playbackTokenRef.current += 1;
     if (isChapterSpeechSupported()) {
       try {
@@ -872,6 +938,7 @@ export default function LeituraBiblicaModule({
         // noop
       }
     }
+    pendingAudioAdvanceRef.current.cancel();
     setAudioStatus('paused');
   }, [wordStudy, audioStatus]);
 
@@ -898,7 +965,15 @@ export default function LeituraBiblicaModule({
     wordStudy,
   ]);
 
+  // Versículos na tela são mesmo os do livro/capítulo/tradução
+  // atuais (durante uma carga, ainda são os do capítulo anterior).
+  const chapterVersesReady = () =>
+    versesLoadedFor ===
+    `${currentBook.id}:${currentChapter}:${selectedEditionId}`;
+
   const stopChapterAudio = (closeBar = true) => {
+    // Parar/fechar cancela avanço automático pendente.
+    pendingAudioAdvanceRef.current.cancel();
     playbackTokenRef.current += 1;
     if (isChapterSpeechSupported()) {
       try {
@@ -908,6 +983,7 @@ export default function LeituraBiblicaModule({
       }
     }
     setAudioError(null);
+    setAudioFinishedMessage(null);
     setAudioStatus('idle');
     setAudioBarVisible(true);
     if (closeBar) {
@@ -917,6 +993,9 @@ export default function LeituraBiblicaModule({
   };
 
   const pauseChapterAudio = () => {
+    // Pausar cancela avanço automático pendente: nada de leitura
+    // fantasma quando o capítulo seguinte terminar de carregar.
+    pendingAudioAdvanceRef.current.cancel();
     playbackTokenRef.current += 1;
     if (isChapterSpeechSupported()) {
       try {
@@ -945,8 +1024,47 @@ export default function LeituraBiblicaModule({
     const list = versesRef.current;
     if (index < 0 || index >= list.length) {
       playbackTokenRef.current += 1;
+      // Fim do capítulo (leitura contínua, 17 dez 2026): ligada,
+      // vira para o capítulo seguinte — inclusive de livro — e
+      // segue lendo sem toque; desligada, para aqui, como antes.
+      // No fim de Apocalipse para de forma honesta.
+      const decision = decideAudioChapterEnd({
+        continueNextChapter: audioPrefsRef.current.continueNextChapter,
+        books: BIBLICAL_BOOKS,
+        currentBookOrder: currentBook.order,
+        currentChapter,
+      });
+      if (decision.kind === 'advance') {
+        const nextBook = BIBLICAL_BOOKS.find(
+          (book) => book.id === decision.target.bookId,
+        );
+        if (nextBook) {
+          pendingAudioAdvanceRef.current.arm({
+            bookId: nextBook.id,
+            chapter: decision.target.chapter,
+            editionId: selectedEditionId,
+          });
+          setAudioOpen(true);
+          setAudioError(null);
+          setAudioFinishedMessage(null);
+          setAudioVerseNumber(null);
+          setAudioStatus('loading');
+          setCurrentBook(nextBook);
+          setCurrentChapter(decision.target.chapter);
+          setSelectedVerseNumber(null);
+          setFocusedVerseNumber(null);
+          setStudyPanelOpen(false);
+          commitLocationAndHistory(nextBook, decision.target.chapter, 1);
+          return;
+        }
+      }
       // Concluída não salta: escondida continua escondida, e os
-      // fones apagados mostram "Capítulo concluído" ao toque.
+      // fones apagados mostram o fim ao toque.
+      setAudioFinishedMessage(
+        decision.kind === 'finished-bible'
+          ? 'Leitura concluída · fim da Bíblia'
+          : null,
+      );
       setAudioStatus('finished');
       return;
     }
@@ -993,6 +1111,7 @@ export default function LeituraBiblicaModule({
       setAudioOpen(true);
       if (options?.newSession) setAudioBarVisible(true);
       setAudioError(null);
+      setAudioFinishedMessage(null);
       setAudioVerseNumber(target.number);
       setAudioStatus('playing');
       window.speechSynthesis.speak(utterance);
@@ -1005,6 +1124,41 @@ export default function LeituraBiblicaModule({
     }
   };
 
+  // Leitura contínua: os versículos do capítulo seguinte chegaram,
+  // consome o avanço pendente (uma vez só) e segue lendo do
+  // primeiro versículo, sem toque, com voz/velocidade/música como
+  // estavam. Se pausou/parou/trocou no caminho, o pendente já foi
+  // cancelado e nada toca sozinho.
+  useEffect(() => {
+    if (
+      audioStatus !== 'loading' ||
+      loadingChapter ||
+      verses.length === 0 ||
+      versesLoadedFor !==
+        `${currentBook.id}:${currentChapter}:${selectedEditionId}`
+    ) {
+      return;
+    }
+    const taken = pendingAudioAdvanceRef.current.takeIfMatches(
+      currentBook.id,
+      currentChapter,
+      selectedEditionId,
+    );
+    if (!taken) return;
+    speakVerseAtIndex(0);
+    // speakVerseAtIndex lê refs e o capítulo atual; as dependências
+    // acima são o gatilho certo (chegada dos versículos novos).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    audioStatus,
+    loadingChapter,
+    verses,
+    versesLoadedFor,
+    currentBook.id,
+    currentChapter,
+    selectedEditionId,
+  ]);
+
   const handleToggleAudioFromHeader = () => {
     setTypographyOpen(false);
     setSettingsOpen(false);
@@ -1015,7 +1169,7 @@ export default function LeituraBiblicaModule({
       setAudioBarVisible((prev) => !prev);
       return;
     }
-    if (loadingChapter || verses.length === 0) return;
+    if (loadingChapter || verses.length === 0 || !chapterVersesReady()) return;
 
     if (!isChapterSpeechSupported()) {
       setAudioOpen(true);
@@ -1031,7 +1185,11 @@ export default function LeituraBiblicaModule({
   };
 
   const handleToggleAudioPlayPause = () => {
-    if (verses.length === 0) return;
+    if (audioStatus === 'loading') {
+      pauseChapterAudio();
+      return;
+    }
+    if (verses.length === 0 || !chapterVersesReady()) return;
     if (audioStatus === 'playing') {
       pauseChapterAudio();
       return;
@@ -1043,7 +1201,7 @@ export default function LeituraBiblicaModule({
   };
 
   const handleAudioPreviousVerse = () => {
-    if (verses.length === 0) return;
+    if (verses.length === 0 || !chapterVersesReady()) return;
     const currentIdx = verses.findIndex((v) => v.number === (audioVerseNumber ?? 1));
     const prevIdx = Math.max(0, (currentIdx >= 0 ? currentIdx : 0) - 1);
     if (audioStatus === 'playing') {
@@ -1056,7 +1214,7 @@ export default function LeituraBiblicaModule({
   };
 
   const handleAudioNextVerse = () => {
-    if (verses.length === 0) return;
+    if (verses.length === 0 || !chapterVersesReady()) return;
     const currentIdx = verses.findIndex((v) => v.number === (audioVerseNumber ?? 1));
     const nextIdx = Math.min(verses.length - 1, (currentIdx >= 0 ? currentIdx : 0) + 1);
     if (audioStatus === 'playing') {
@@ -1088,6 +1246,22 @@ export default function LeituraBiblicaModule({
     if (audioStatus === 'playing' && audioVerseNumber !== null) {
       const idx = verses.findIndex((v) => v.number === audioVerseNumber);
       speakVerseAtIndex(idx >= 0 ? idx : 0);
+    }
+  };
+
+  const handleToggleContinueNextChapter = (value: boolean) => {
+    const nextPrefs: ChapterAudioPreferences = {
+      ...audioPrefs,
+      continueNextChapter: value,
+    };
+    audioPrefsRef.current = nextPrefs;
+    setAudioPrefs(nextPrefs);
+    persistChapterAudioPreferences(nextPrefs);
+    if (!value && audioStatus === 'loading') {
+      // Desligar durante a virada cancela o avanço e pausa aqui.
+      pendingAudioAdvanceRef.current.cancel();
+      playbackTokenRef.current += 1;
+      setAudioStatus('paused');
     }
   };
 
@@ -2565,6 +2739,9 @@ export default function LeituraBiblicaModule({
         voices={audioVoices}
         selectedVoiceURI={audioPrefs.voiceURI}
         errorMessage={audioError}
+        finishedMessage={audioFinishedMessage}
+        continueNextChapter={audioPrefs.continueNextChapter}
+        onToggleContinueNextChapter={handleToggleContinueNextChapter}
         onTogglePlayPause={handleToggleAudioPlayPause}
         onHideBar={() => setAudioBarVisible(false)}
         onStopAndClose={() => stopChapterAudio(true)}
