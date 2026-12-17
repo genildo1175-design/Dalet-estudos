@@ -68,6 +68,7 @@ interface ReaderVerseRowHandlers {
   shareVerse: (verseNumber: number) => void;
   toggleFavorite: (verse: ReaderVerse) => void;
   verseNumberClick: (verseNumber: number) => void;
+  openVerseNote: (verseNumber: number) => void;
   openPanelTab: ReaderVerseListProps['openPanelTab'];
   openWordStudy: ReaderVerseListProps['openWordStudy'];
   toggleInterlinearVerse: (verseNumber: number) => void;
@@ -161,6 +162,8 @@ export interface ReaderVerseListProps {
   makeWordKey: (verseNumber: number, wordIndex: number) => string;
   notesByKey: Record<string, VerseAnnotation>;
   openPanelTab: (tab: 'contexto' | 'salvos' | 'historico', options?: { focusNote?: boolean }) => void;
+  /** Lápis da barrinha: abre o editor completo do Caderno neste versículo. */
+  openVerseNote: (verseNumber: number) => void;
   openWordStudy: (rawWord: string, verseNumber: number, verseText: string, initialStrongCode?: string, wordContentIndex?: number | null) => void;
   selectedVerseNumber: number | null;
   setReloadToken: Dispatch<SetStateAction<number>>;
@@ -232,6 +235,7 @@ export function ReaderVerseList({
   makeWordKey,
   notesByKey,
   openPanelTab,
+  openVerseNote,
   openWordStudy,
   selectedVerseNumber,
   setReloadToken,
@@ -338,6 +342,7 @@ export function ReaderVerseList({
     handleToggleFavorite,
     handleVerseNumberClick,
     openPanelTab,
+    openVerseNote,
     openWordStudy,
   });
   latestHandlersRef.current = {
@@ -351,6 +356,7 @@ export function ReaderVerseList({
     handleToggleFavorite,
     handleVerseNumberClick,
     openPanelTab,
+    openVerseNote,
     openWordStudy,
   };
   const rowHandlers = useMemo<ReaderVerseRowHandlers>(
@@ -377,6 +383,8 @@ export function ReaderVerseList({
         latestHandlersRef.current.handleVerseNumberClick(verseNumber),
       openPanelTab: (tab, options) =>
         latestHandlersRef.current.openPanelTab(tab, options),
+      openVerseNote: (verseNumber) =>
+        latestHandlersRef.current.openVerseNote(verseNumber),
       openWordStudy: (...args) =>
         latestHandlersRef.current.openWordStudy(...args),
       toggleInterlinearVerse: handleToggleInterlinearVerse,
@@ -950,17 +958,17 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
           </div>
         )}
 
-        {/* Barrinha horizontal de propriedades logo abaixo do
-            versículo selecionado (pedido de Genildo, 13 dez
-            2026): tocar fora da palavra abre SÓ esta barrinha
-            — cores, compartilhar, copiar, favoritar, anotar e
-            o ícone de Estudo & Exegese. Nada de aba/cartão
-            subindo de baixo para cima; a tela de estudo só
-            abre ao tocar no ícone de estudo. Uma linha só,
-            com deslize lateral dentro da barrinha quando não
-            couber (a página continua sem rolagem horizontal). */}
+        {/* Barrinha de propriedades logo abaixo do versículo
+            selecionado (pedido de Genildo, 13 dez 2026): tocar
+            fora da palavra abre SÓ esta barrinha — cores,
+            compartilhar, copiar, favoritar, o lápis de anotar
+            (editor completo do Caderno) e Estudo & Exegese.
+            Correção do print de 17 dez 2026 (Gênesis 1): no
+            celular a barrinha quebra em duas linhas dentro da
+            tela, sem corte à direita nem rolagem horizontal da
+            página; "Estudo & Exegese" desce inteiro. */}
         {isSelected && !annotationMode && (
-          <div className="mt-1.5 ml-[38px] sm:ml-[42px] flex flex-nowrap items-center gap-1 overflow-x-auto overscroll-x-contain rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-1.5 py-1 shadow-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="mt-1.5 ml-0 sm:ml-[42px] flex max-w-full flex-wrap items-center gap-1 rounded-2xl sm:rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-1.5 py-1 shadow-sm">
             {VERSE_HIGHLIGHT_OPTIONS.map((opt) => {
               const active = highlightTone === opt.id;
               return (
@@ -990,7 +998,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
               onClick={() => handlers.shareVerse(verse.number)}
               aria-label="Compartilhar versículo"
               title="Compartilhar versículo"
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
             >
               <DaletIcon name="share" size={15} />
             </button>
@@ -1000,7 +1008,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
               onClick={() => handlers.copyVerse(verse.number)}
               aria-label="Copiar versículo"
               title="Copiar versículo"
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
             >
               <DaletIcon
                 name={
@@ -1016,7 +1024,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
               aria-label={isFavorite ? 'Remover favorito' : 'Favoritar versículo'}
               aria-pressed={isFavorite}
               title={isFavorite ? 'Remover favorito' : 'Favoritar'}
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
             >
               <DaletIcon
                 name="star"
@@ -1031,12 +1039,15 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
 
             <button
               type="button"
-              onClick={() => handlers.openPanelTab('contexto', { focusNote: true })}
-              aria-label="Anotar versículo"
-              title={hasNote ? 'Editar anotação' : 'Adicionar anotação'}
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              onClick={() => handlers.openVerseNote(verse.number)}
+              aria-label={hasNote
+                ? 'Editar anotação deste versículo no Caderno'
+                : 'Anotar este versículo no Caderno'}
+              title={hasNote ? 'Editar anotação no Caderno' : 'Anotar no Caderno'}
+              className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full px-2 text-xs font-semibold text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
             >
-              <DaletIcon name="notes" size={15} />
+              <DaletIcon name="pencil" size={15} />
+              <span>Anotar</span>
             </button>
 
             {!modoSimples && (

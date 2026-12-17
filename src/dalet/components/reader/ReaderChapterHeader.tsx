@@ -460,6 +460,16 @@ export function ReaderChapterHeader({
               pílulas do original e da versão e a CHAVE DE BOCA, que
               guarda todas as ferramentas de estudo. Sem hambúrguer
               na tela do texto e sem sino fingido (sem avisos reais). */}
+          {/* Correção do print de Genildo em 17 dez 2026
+              (Gênesis 1 no celular): título, pílulas do original
+              e da versão, nota e chave de boca disputavam a mesma
+              linha e o título quebrava ("Gênesis / 1") com o
+              subtítulo cortado ("ARC · 31 v…"). Agora o título
+              fica inteiro na primeira linha (com a chave de boca
+              ou a nota do Simples) e as pílulas descem para a
+              segunda linha, à direita do subtítulo — tudo dentro
+              da tela, sem rolagem horizontal e sem encolher os
+              toques. */}
           <div className="flex items-start justify-between gap-2">
             {onGoBack && <DaletBackArrow onGoBack={onGoBack} dark />}
             <button
@@ -467,10 +477,10 @@ export function ReaderChapterHeader({
               onClick={openBookSelector}
               aria-label={`Selecionar livro e capítulo — atual: ${currentBook.name} ${currentChapter}. Toque para ver os 66 livros`}
               aria-haspopup="dialog"
-              className="min-h-[40px] min-w-0 flex-1 text-left rounded-md py-0 pr-1 hover:opacity-85 transition-opacity cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              className="min-h-[44px] min-w-0 flex-1 text-left rounded-md py-0 pr-1 hover:opacity-85 transition-opacity cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
             >
               <span className="flex items-baseline gap-1 font-dalet-display text-[22px] font-semibold leading-none text-[var(--dalet-olive-950)]">
-                <span className="break-words">
+                <span className="min-w-0 truncate whitespace-nowrap">
                   {currentBook.name} {currentChapter}
                 </span>
                 <DaletIcon
@@ -479,92 +489,90 @@ export function ReaderChapterHeader({
                   className="self-center text-[var(--dalet-gold-700)] shrink-0"
                 />
               </span>
-              <span className="mt-0.5 block truncate text-[11px] leading-tight text-[var(--dalet-ink-muted)]">
+              <span className="mt-1 block whitespace-nowrap text-[12px] leading-tight text-[var(--dalet-ink-muted)]">
                 {currentEdition.shortLabel}
                 {verses.length > 0 ? ` · ${verses.length} versículos` : ''}
               </span>
             </button>
 
-            <div className="flex items-center gap-1.5 shrink-0">
-              {/* Nota só com sessão de música ativa, na linha do
-                  título e antes das pílulas — nunca um 9º ícone na
-                  fileira. Nome longo quebra o título em 2 linhas,
-                  sem encolher toques. Começar a música continua
-                  sendo pela chave de boca. */}
-              {!modoSimples && (
-                <MusicStatusButton iconSize={19} className="h-11 w-11 shrink-0" />
-              )}
-              {!modoSimples && (
-              <button
-                type="button"
-                onClick={onToggleInterlinear}
-                aria-pressed={interlinearOn}
-                aria-label={
-                  interlinearOn
-                    ? 'Desligar o original embaixo de cada versículo'
-                    : 'Ligar o original embaixo de cada versículo, com transliteração e significado em português'
-                }
-                title={
-                  interlinearOn
-                    ? 'Original ligado — toque para voltar ao texto limpo'
-                    : `Original (${currentBook.testament === 'NT' ? 'grego' : 'hebraico'}) embaixo de cada versículo`
-                }
-                className={`inline-flex h-9 min-w-10 items-center justify-center rounded-full border px-2.5 font-serif text-lg font-semibold transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
-                  interlinearOn
-                    ? 'border-[var(--dalet-olive-900)] bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
-                    : 'border-[var(--dalet-border-strong)] bg-[var(--dalet-surface)] text-[var(--dalet-olive-950)] hover:border-[var(--dalet-gold-600)]'
-                }`}
-              >
-                {currentBook.testament === 'NT' ? 'α' : 'א'}
-              </button>
-              )}
-              <select
-                aria-label="Selecionar edição ou tradução"
-                title={currentEdition.name}
-                value={selectedEditionId}
-                onChange={(e) => {
-                  const nextEdition = e.target.value as BibleTranslationId;
-                  setSelectedEditionId(nextEdition);
-                  commitLocationAndHistory(
-                    currentBook,
-                    currentChapter,
-                    selectedVerseNumber ?? focusedVerseNumber,
-                    nextEdition,
-                  );
-                }}
-                className="h-9 rounded-full border border-[var(--dalet-border-strong)] bg-[var(--dalet-surface)] px-2.5 text-[13px] font-bold text-[var(--dalet-olive-950)] hover:border-[var(--dalet-gold-600)] focus:outline-none focus:border-[var(--dalet-olive-700)] cursor-pointer"
-              >
-                {BIBLE_TRANSLATIONS.map((opt) => (
-                  <option key={opt.id} value={opt.id}>
-                    {opt.shortLabel}
-                  </option>
-                ))}
-              </select>
-              {modoSimples ? (
-                <MusicStatusButton
-                  openPanelWhenIdle
-                  iconSize={20}
-                  className="h-10 w-10 shrink-0"
+            {modoSimples ? (
+              <MusicStatusButton
+                openPanelWhenIdle
+                iconSize={20}
+                className="h-11 w-11 shrink-0"
+              />
+            ) : (
+            <button
+              type="button"
+              onClick={onOpenToolsMenu}
+              aria-haspopup="dialog"
+              aria-label="Ferramentas de estudo — Palavra, Chave Exegética, Original, Comparar, Comentários e mais"
+              title="Ferramentas de estudo"
+              className="relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-ivory)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+            >
+              <DaletIcon name="wrench" size={20} />
+              {toolsMenuHasExtra && (
+                <span
+                  aria-hidden="true"
+                  className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[var(--dalet-gold-600)] ring-2 ring-[var(--dalet-ivory)]"
                 />
-              ) : (
-              <button
-                type="button"
-                onClick={onOpenToolsMenu}
-                aria-haspopup="dialog"
-                aria-label="Ferramentas de estudo — Palavra, Chave Exegética, Original, Comparar, Comentários e mais"
-                title="Ferramentas de estudo"
-                className="relative inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-ivory)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-              >
-                <DaletIcon name="wrench" size={20} />
-                {toolsMenuHasExtra && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[var(--dalet-gold-600)] ring-2 ring-[var(--dalet-ivory)]"
-                  />
-                )}
-              </button>
               )}
-            </div>
+            </button>
+            )}
+          </div>
+
+          <div className="flex items-center justify-end gap-1.5">
+            {/* Nota só com sessão de música ativa; começar a
+                música continua sendo pela chave de boca. */}
+            {!modoSimples && (
+              <MusicStatusButton iconSize={19} className="h-10 w-10 shrink-0" />
+            )}
+            {!modoSimples && (
+            <button
+              type="button"
+              onClick={onToggleInterlinear}
+              aria-pressed={interlinearOn}
+              aria-label={
+                interlinearOn
+                  ? 'Desligar o original embaixo de cada versículo'
+                  : 'Ligar o original embaixo de cada versículo, com transliteração e significado em português'
+              }
+              title={
+                interlinearOn
+                  ? 'Original ligado — toque para voltar ao texto limpo'
+                  : `Original (${currentBook.testament === 'NT' ? 'grego' : 'hebraico'}) embaixo de cada versículo`
+              }
+              className={`inline-flex h-9 min-w-10 items-center justify-center rounded-full border px-2.5 font-serif text-lg font-semibold transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                interlinearOn
+                  ? 'border-[var(--dalet-olive-900)] bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                  : 'border-[var(--dalet-border-strong)] bg-[var(--dalet-surface)] text-[var(--dalet-olive-950)] hover:border-[var(--dalet-gold-600)]'
+              }`}
+            >
+              {currentBook.testament === 'NT' ? 'α' : 'א'}
+            </button>
+            )}
+            <select
+              aria-label="Selecionar edição ou tradução"
+              title={currentEdition.name}
+              value={selectedEditionId}
+              onChange={(e) => {
+                const nextEdition = e.target.value as BibleTranslationId;
+                setSelectedEditionId(nextEdition);
+                commitLocationAndHistory(
+                  currentBook,
+                  currentChapter,
+                  selectedVerseNumber ?? focusedVerseNumber,
+                  nextEdition,
+                );
+              }}
+              className="h-9 rounded-full border border-[var(--dalet-border-strong)] bg-[var(--dalet-surface)] px-2.5 text-[13px] font-bold text-[var(--dalet-olive-950)] hover:border-[var(--dalet-gold-600)] focus:outline-none focus:border-[var(--dalet-olive-700)] cursor-pointer"
+            >
+              {BIBLE_TRANSLATIONS.map((opt) => (
+                <option key={opt.id} value={opt.id}>
+                  {opt.shortLabel}
+                </option>
+              ))}
+            </select>
           </div>
 
           {/* Fileira de ícones: favoritos, anotar, busca, capítulos,
