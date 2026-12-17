@@ -33,6 +33,8 @@ import {
   carregarTextoCompletoPovo,
   coberturaTextoCompletoPovos,
   metaTextoCompletoPovo,
+  minutosAbaPovo,
+  minutosResumoPovo,
   minutosTextoCompletoPovo,
   temTextoCompletoPovo,
 } from '../src/dalet/data/povosTextoCompleto.ts';
@@ -192,6 +194,42 @@ afirmar(
     Math.max(1, Math.round(metaPersas!.palavras / 180)),
   'minutos de persas recalculados das palavras reais',
 );
+// Tempo do cabeçalho acompanha a aba aberta (correção de
+// 17 dez 2026: Persas ficava "1 min" no Texto completo). Fonte
+// única minutosAbaPovo: Resumo é o tempo da ficha nossa, Texto
+// completo é o das palavras reais, povo sem texto mantém o Resumo.
+afirmar(
+  minutosAbaPovo('persas', 'resumo', 1) === 1,
+  'tempo da aba Resumo de persas é o do resumo',
+);
+afirmar(
+  minutosAbaPovo('persas', 'completo', 1) ===
+    minutosTextoCompletoPovo('persas') &&
+    minutosAbaPovo('persas', 'completo', 1) === 11,
+  'tempo da aba Texto completo de persas é 11 min, das palavras reais',
+);
+for (const id of idsPovos.filter((id) => id !== 'persas')) {
+  afirmar(
+    minutosAbaPovo(id, 'completo', 2) === 2 &&
+      minutosAbaPovo(id, 'resumo', 2) === 2,
+    `povo sem texto mantém o tempo do resumo nas duas abas: ${id}`,
+  );
+}
+// Tempo do Resumo calculado dos campos da ficha, na fonte única
+// que catálogo e módulo compartilham.
+const camposResumo = (palavras: number) => ({
+  historicalOrigin: Array(palavras).fill('palavra').join(' '),
+  geographicLocation: '',
+  politicalOrganization: '',
+  customs: '',
+  religion: '',
+  economy: '',
+  relationsWithIsrael: '',
+  biblicalEvents: [] as string[],
+});
+afirmar(minutosResumoPovo(camposResumo(180)) === 1, 'resumo de 180 palavras: 1 min');
+afirmar(minutosResumoPovo(camposResumo(540)) === 3, 'resumo de 540 palavras: 3 min');
+afirmar(minutosResumoPovo(camposResumo(0)) === 1, 'resumo vazio nunca abaixo de 1 min');
 const textoPersas = await carregarTextoCompletoPovo('persas');
 afirmar(Boolean(textoPersas), 'texto completo de persas monta');
 afirmar(textoPersas!.partes.length === 23, 'persas: 23 títulos do autor');
@@ -298,6 +336,43 @@ afirmar(
     "abrirPorId('povo', item.fonteId)",
   ),
   'Ver ficha completa abre o povo exato (povo:<id>)',
+);
+// Cabeçalho dos dois lugares pelo tempo da aba aberta, sem número
+// fixo e já certo ao abrir com a aba salva: componente avisa os
+// minutos, Biblioteca e ficha do módulo derivam da mesma função.
+const leituraBiblioteca = lerFonte(
+  'src/dalet/biblioteca/BibliotecaLeituraView.tsx',
+);
+const fichaModulo = lerFonte(
+  'src/dalet/civilizations/CivilizationDossierPanel.tsx',
+);
+afirmar(
+  componenteAbas.includes('minutosAbaPovo(povoId, aba, minutosResumo)') &&
+    componenteAbas.includes('minutos,'),
+  'componente das abas calcula e avisa o tempo da aba aberta',
+);
+afirmar(
+  leituraBiblioteca.includes('povoVisivel.minutos') &&
+    leituraBiblioteca.includes('minutosAbaPovo(') &&
+    leituraBiblioteca.includes('CHAVE_ABA_POVOS') &&
+    leituraBiblioteca.includes('rotuloMinutos(minutosCabecalho)') &&
+    leituraBiblioteca.includes('minutos={minutosCabecalho}') &&
+    !leituraBiblioteca.includes('rotuloMinutos(item.minutos)'),
+  'cabeçalho e capa da leitura da Biblioteca seguem a aba aberta',
+);
+afirmar(
+  fichaModulo.includes('povoVisivel.minutos') &&
+    fichaModulo.includes('minutosAbaPovo(') &&
+    fichaModulo.includes('minutosResumoPovo(civilization)') &&
+    fichaModulo.includes('onTextoVisivelChange={setPovoVisivel}') &&
+    fichaModulo.includes('{minutosCabecalho} min de leitura'),
+  'cabeçalho da ficha do módulo segue a aba aberta',
+);
+afirmar(
+  lerFonte('src/dalet/biblioteca/bibliotecaCatalogo.ts').includes(
+    'minutos: minutosResumoPovo(povo)',
+  ),
+  'catálogo calcula o tempo do resumo na mesma fonte única do módulo',
 );
 
 console.log(`check-biblioteca: ${verificacoes} verificações OK`);
