@@ -75,6 +75,18 @@ export const CADERNO_TIPOS_SIMPLES: readonly CadernoTipo[] = [
 ];
 
 export interface CadernoTarefa { texto: string; feita: boolean }
+/** Tabela dentro da anotação (Modo Estudo): linhas de células de texto. */
+export interface CadernoTabela { id: string; titulo: string; linhas: string[][] }
+/** Desenho livre guardado leve (imagem embutida, com limite declarado). */
+export interface CadernoDesenho { id: string; dados: string; criadoEm: string }
+
+/** Limites declarados do desenho: até 3 por anotação, cada imagem
+ *  embutida até ~260 KB; acima disso a tela recusa avisando. */
+export const CADERNO_DESENHOS_MAX = 3;
+export const CADERNO_DESENHO_MAX_CHARS = 350_000;
+export const CADERNO_TABELAS_MAX = 10;
+export const CADERNO_TABELA_LINHAS_MAX = 30;
+export const CADERNO_TABELA_COLUNAS_MAX = 8;
 export interface CadernoAnexo { nome: string; tipo: string; tamanho: number; dados: string }
 export interface CadernoVersao { em: string; titulo: string; corpo: string }
 export interface CadernoNo { id: string; texto: string; paiId: string | null }
@@ -109,6 +121,8 @@ export interface CadernoEntrada {
   anexos: CadernoAnexo[];
   versoes: CadernoVersao[];
   nos: CadernoNo[];
+  tabelas: CadernoTabela[];
+  desenhos: CadernoDesenho[];
 }
 
 export interface CadernoColecao {
@@ -123,6 +137,8 @@ export interface CadernoBase {
   versao: 1;
   entradas: CadernoEntrada[];
   pastas: string[];
+  /** Etiquetas criadas mesmo sem anotação ainda (Simples e Estudo). */
+  etiquetas: string[];
   colecoes: CadernoColecao[];
   /** Ids migrados apagados de vez: a migração não os recria. */
   tumulosLegado: string[];
@@ -224,11 +240,39 @@ export function sanearEntrada(raw: unknown): CadernoEntrada | null {
           paiId: texto(n.paiId, 100) || null,
         })).filter((n) => n.id && n.texto).slice(0, 300)
       : [],
+    tabelas: Array.isArray(raw.tabelas)
+      ? raw.tabelas.filter(objeto).map((t) => {
+          const linhasBrutas = Array.isArray(t.linhas) ? t.linhas : [];
+          const linhas = linhasBrutas
+            .filter((l): l is unknown[] => Array.isArray(l))
+            .map((l) => l.map((c) => texto(c, 500)).slice(0, CADERNO_TABELA_COLUNAS_MAX))
+            .slice(0, CADERNO_TABELA_LINHAS_MAX);
+          const colunas = Math.max(1, ...linhas.map((l) => l.length));
+          return {
+            id: texto(t.id, 100),
+            titulo: texto(t.titulo, 200).trim(),
+            linhas: (linhas.length ? linhas : [['']]).map((l) =>
+              [...l, ...Array(Math.max(0, colunas - l.length)).fill('')]),
+          };
+        }).filter((t) => t.id).slice(0, CADERNO_TABELAS_MAX)
+      : [],
+    desenhos: Array.isArray(raw.desenhos)
+      ? raw.desenhos.filter(objeto).map((d) => ({
+          id: texto(d.id, 100),
+          dados: texto(d.dados, CADERNO_DESENHO_MAX_CHARS),
+          criadoEm: texto(d.criadoEm, 40),
+        })).filter((d) => d.id && d.dados.startsWith('data:image/') &&
+          d.dados.length <= CADERNO_DESENHO_MAX_CHARS)
+        .slice(0, CADERNO_DESENHOS_MAX)
+      : [],
   };
 }
 
 export function baseVazia(): CadernoBase {
-  return { versao: 1, entradas: [], pastas: [], colecoes: [], tumulosLegado: [], migradoEm: null };
+  return {
+    versao: 1, entradas: [], pastas: [], etiquetas: [], colecoes: [],
+    tumulosLegado: [], migradoEm: null,
+  };
 }
 
 export function sanearBase(raw: unknown): CadernoBase {
@@ -243,6 +287,10 @@ export function sanearBase(raw: unknown): CadernoBase {
     pastas: Array.isArray(raw.pastas)
       ? [...new Set(raw.pastas.filter((p): p is string => typeof p === 'string')
           .map((p) => p.trim()).filter(Boolean))].slice(0, 100)
+      : [],
+    etiquetas: Array.isArray(raw.etiquetas)
+      ? [...new Set(raw.etiquetas.filter((t): t is string => typeof t === 'string')
+          .map((t) => t.trim()).filter(Boolean))].slice(0, 200)
       : [],
     colecoes: Array.isArray(raw.colecoes)
       ? raw.colecoes.filter(objeto).map((c) => ({
@@ -278,7 +326,7 @@ function entradaMigrada(parcial: Partial<CadernoEntrada> & { id: string; tipo: C
     titulo: '', corpo: '', referencia: '', bookId: null, chapter: null,
     verse: null, tags: [], pasta: '', projetoId: null, fixado: false,
     criadoEm: agora, atualizadoEm: agora, excluidoEm: null, extra: {},
-    tarefas: [], ligacoes: [], anexos: [], versoes: [], nos: [],
+    tarefas: [], ligacoes: [], anexos: [], versoes: [], nos: [], tabelas: [], desenhos: [],
     ...parcial,
   })!;
 }
@@ -600,6 +648,7 @@ export function buscarEntradas(base: CadernoBase, filtro: FiltroCaderno = {}): C
         ...Object.values(e.extra),
         ...e.tarefas.map((t) => t.texto),
         ...e.nos.map((n) => n.texto),
+        ...e.tabelas.flatMap((t) => [t.titulo, ...t.linhas.flat()]),
       ].join('\n'));
       if (!termos.every((t) => feno.includes(t))) return false;
     }
@@ -674,7 +723,7 @@ export function importarCadernoJSON(
     return null;
   }
   const importada = sanearBase(objeto(parsed) && 'caderno' in parsed ? parsed.caderno : parsed);
-  if (importada.entradas.length === 0 && importada.pastas.length === 0) return null;
+  if (importada.entradas.length === 0 && importada.pastas.length === 0 && importada.etiquetas.length === 0) return null;
   const porId = new Map(base.entradas.map((e) => [e.id, e]));
   let importadas = 0;
   for (const e of importada.entradas) {
@@ -689,12 +738,67 @@ export function importarCadernoJSON(
       ...base,
       entradas: [...porId.values()].slice(0, MAX_ENTRADAS),
       pastas: [...new Set([...base.pastas, ...importada.pastas])],
+      etiquetas: [...new Set([...base.etiquetas, ...importada.etiquetas])],
       colecoes: [...base.colecoes, ...importada.colecoes.filter(
         (c) => !base.colecoes.some((x) => x.id === c.id))],
       tumulosLegado: [...new Set([...base.tumulosLegado, ...importada.tumulosLegado])],
     },
     importadas,
   };
+}
+
+/** Tabela nova 2×2 para o editor do Modo Estudo. */
+export function novaTabela(): CadernoTabela {
+  return { id: novoId('tabela'), titulo: '', linhas: [['', ''], ['', '']] };
+}
+
+export function tabelaDefinirCelula(
+  t: CadernoTabela, linha: number, coluna: number, valor: string,
+): CadernoTabela {
+  return {
+    ...t,
+    linhas: t.linhas.map((l, i) =>
+      i === linha ? l.map((c, j) => (j === coluna ? valor : c)) : l),
+  };
+}
+
+export function tabelaAdicionarLinha(t: CadernoTabela): CadernoTabela {
+  if (t.linhas.length >= CADERNO_TABELA_LINHAS_MAX) return t;
+  const colunas = t.linhas[0]?.length ?? 1;
+  return { ...t, linhas: [...t.linhas, Array(colunas).fill('')] };
+}
+
+export function tabelaRemoverLinha(t: CadernoTabela, linha: number): CadernoTabela {
+  if (t.linhas.length <= 1) return t;
+  return { ...t, linhas: t.linhas.filter((_, i) => i !== linha) };
+}
+
+export function tabelaAdicionarColuna(t: CadernoTabela): CadernoTabela {
+  if ((t.linhas[0]?.length ?? 0) >= CADERNO_TABELA_COLUNAS_MAX) return t;
+  return { ...t, linhas: t.linhas.map((l) => [...l, '']) };
+}
+
+export function tabelaRemoverColuna(t: CadernoTabela, coluna: number): CadernoTabela {
+  if ((t.linhas[0]?.length ?? 0) <= 1) return t;
+  return { ...t, linhas: t.linhas.map((l) => l.filter((_, j) => j !== coluna)) };
+}
+
+export function tabelaParaMarkdown(t: CadernoTabela): string {
+  const celula = (c: string) => c.replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ').trim() || ' ';
+  const [cabecalho, ...resto] = t.linhas;
+  const colunas = cabecalho?.length ?? 1;
+  return [
+    `| ${(cabecalho ?? ['']).map(celula).join(' | ')} |`,
+    `| ${Array(colunas).fill('---').join(' | ')} |`,
+    ...resto.map((l) => `| ${l.map(celula).join(' | ')} |`),
+  ].join('\n');
+}
+
+/** O desenho cabe no limite declarado? (recusa avisada na tela) */
+export function desenhoCabe(entrada: CadernoEntrada, dados: string): boolean {
+  return entrada.desenhos.length < CADERNO_DESENHOS_MAX &&
+    dados.startsWith('data:image/') &&
+    dados.length <= CADERNO_DESENHO_MAX_CHARS;
 }
 
 export function entradaParaMarkdown(e: CadernoEntrada): string {
@@ -712,6 +816,13 @@ export function entradaParaMarkdown(e: CadernoEntrada): string {
   if (e.tarefas.length) {
     linhas.push(...e.tarefas.map((t) => `- [${t.feita ? 'x' : ' '}] ${t.texto}`), '');
   }
+  for (const tabela of e.tabelas) {
+    if (tabela.titulo) linhas.push(`**${tabela.titulo}**`, '');
+    linhas.push(tabelaParaMarkdown(tabela), '');
+  }
+  e.desenhos.forEach((d, i) => {
+    linhas.push(`![Desenho ${i + 1} da anotação](${d.dados})`, '');
+  });
   if (e.nos.length) {
     const filhos = (paiId: string | null, nivel: number): string[] =>
       e.nos.filter((n) => n.paiId === paiId)
