@@ -82,6 +82,14 @@ export interface BibliotecaItem {
   filtro: string;
   /** Id na fonte original, para o adaptador. */
   fonteId: string;
+  /**
+   * Texto completo traduzido disponível além do Resumo (piloto
+   * Povos: só Persas). Ausente = ainda não há; a tela mostra
+   * estado honesto, sem promessa.
+   */
+  textoCompleto?: boolean;
+  /** Minutos do texto completo, das palavras reais dele. */
+  minutosTextoCompleto?: number;
 }
 
 export const BIBLIOTECA_COLECOES: BibliotecaColecao[] = [

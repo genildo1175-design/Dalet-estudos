@@ -18,6 +18,10 @@ import {
   normalizarBusca,
   type BibliotecaItem,
 } from './bibliotecaTipos';
+import {
+  minutosTextoCompletoPovo,
+  temTextoCompletoPovo,
+} from '../data/povosTextoCompleto';
 
 export interface BibliotecaFontes {
   classicos: ClassicContentItem[];
@@ -235,13 +239,20 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
   }
 
   for (const povo of fontes.povos) {
+    // Piloto Povos em texto completo (só Persas hoje): etiqueta,
+    // selo e busca dizem a verdade; os outros 14 ficam como estavam.
+    const comTextoCompleto = temTextoCompletoPovo(povo.id);
     itens.push({
       id: `povos:${povo.id}`,
       colecaoId: 'povos',
       titulo: povo.name,
-      etiqueta: povo.regionLabel,
+      etiqueta: comTextoCompleto
+        ? `${povo.regionLabel} · texto completo`
+        : povo.regionLabel,
       resumo: povo.historicalOrigin,
-      selo: 'Ficha nossa · dado bíblico, registro histórico e hipótese distinguidos',
+      selo: comTextoCompleto
+        ? 'Resumo nosso · texto completo: tradução por IA de fonte de 1915, não revisada'
+        : 'Ficha nossa · dado bíblico, registro histórico e hipótese distinguidos',
       minutos: minutosDeLeitura([
         povo.historicalOrigin,
         povo.geographicLocation,
@@ -255,10 +266,12 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
       arteId: `povos:${povo.macroRegion}`,
       variacao: variacaoDe(povo.id),
       busca: normalizarBusca(
-        `${povo.name} ${povo.regionLabel} ${povo.keyCapitalsOrCenters.join(' ')} povos e mundos ${povo.existencePeriod}`,
+        `${povo.name} ${povo.regionLabel} ${povo.keyCapitalsOrCenters.join(' ')} povos e mundos ${povo.existencePeriod}${comTextoCompleto ? ' texto completo' : ''}`,
       ),
       filtro: povo.regionLabel,
       fonteId: povo.id,
+      textoCompleto: comTextoCompleto || undefined,
+      minutosTextoCompleto: minutosTextoCompletoPovo(povo.id) ?? undefined,
     });
   }
 

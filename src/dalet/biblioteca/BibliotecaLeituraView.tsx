@@ -2,6 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { loadReaderPosition } from '../services/readerPersistenceService';
 import { DaletIcon, LoadingState } from '../ui';
 import { TextoComReferencias } from '../components/TextoComReferencias';
+import {
+  PovoLeituraAbas,
+  type PovoTextoVisivel,
+} from '../components/PovoLeituraAbas';
 import { carregarLeituraBiblioteca } from './bibliotecaAdaptadores';
 import { arteDaChave, creditoCompleto } from './bibliotecaCapas';
 import { BibliotecaCapa } from './BibliotecaCapa';
@@ -47,6 +51,12 @@ export function BibliotecaLeituraView({
     progresso[item.id]?.progresso ?? 0,
   );
   const restauradoRef = useRef(false);
+  // Aba aberta da leitura de povo (Resumo × Texto completo), para a
+  // voz ler a aba aberta. Amarrado ao povo: troca de item limpa.
+  const [povoVisivel, setPovoVisivel] = useState<PovoTextoVisivel | null>(
+    null,
+  );
+  const povoVisivelRef = useRef<PovoTextoVisivel | null>(null);
   const ultimoSalvoRef = useRef(0);
   const colecao = colecaoPorId(item.colecaoId);
   const arte = arteDaChave(item.arteId);
@@ -117,6 +127,30 @@ export function BibliotecaLeituraView({
 
   useEffect(() => pararVoz, [pararVoz, item]);
 
+  useEffect(() => {
+    povoVisivelRef.current = null;
+    setPovoVisivel(null);
+  }, [item.id]);
+
+  const aoTextoVisivelPovo = useCallback(
+    (visivel: PovoTextoVisivel) => {
+      const anterior = povoVisivelRef.current;
+      // Trocar de aba com a voz falando para a leitura antiga:
+      // a voz é da aba aberta, nunca da que saiu da tela.
+      if (anterior && anterior.aba !== visivel.aba) pararVoz();
+      povoVisivelRef.current = visivel;
+      setPovoVisivel((atual) =>
+        atual?.povoId === visivel.povoId &&
+        atual.aba === visivel.aba &&
+        atual.estado === visivel.estado &&
+        atual.textoCompleto === visivel.textoCompleto
+          ? atual
+          : visivel,
+      );
+    },
+    [pararVoz],
+  );
+
   const ouvir = () => {
     if (!leitura || !('speechSynthesis' in window)) return;
     if (voz === 'falando') {
@@ -129,12 +163,46 @@ export function BibliotecaLeituraView({
       setVoz('falando');
       return;
     }
-    const textos = [
-      item.titulo,
-      leitura.abertura,
-      ...leitura.partes.flatMap((parte) => [parte.titulo, ...parte.paragrafos]),
-      ...(leitura.conclusao ? ['Conclusão', leitura.conclusao] : []),
-    ];
+    // Voz lê a aba aberta: no Texto completo de um povo, lê o texto
+    // completo já baixado; carregando/erro/sem texto, lê o estado
+    // honesto da tela — nunca o Resumo escondido atrás da aba.
+    const visivel =
+      item.colecaoId === 'povos' && povoVisivel?.povoId === item.fonteId
+        ? povoVisivel
+        : null;
+    const textos =
+      visivel && visivel.aba === 'completo'
+        ? visivel.estado === 'completo' && visivel.textoCompleto
+          ? [
+              item.titulo,
+              visivel.textoCompleto.abertura,
+              ...visivel.textoCompleto.partes.flatMap((parte) => [
+                parte.titulo,
+                ...parte.paragrafos,
+              ]),
+              visivel.textoCompleto.conclusao,
+              ...visivel.textoCompleto.fontes,
+            ]
+          : visivel.estado === 'sem-texto'
+            ? [
+                item.titulo,
+                `Ainda não há texto completo traduzido para ${item.titulo}.`,
+              ]
+            : visivel.estado === 'erro'
+              ? [
+                  item.titulo,
+                  'Não consegui carregar o texto completo agora. O Resumo continua disponível.',
+                ]
+              : [item.titulo, `Carregando o texto completo de ${item.titulo}.`]
+        : [
+            item.titulo,
+            leitura.abertura,
+            ...leitura.partes.flatMap((parte) => [
+              parte.titulo,
+              ...parte.paragrafos,
+            ]),
+            ...(leitura.conclusao ? ['Conclusão', leitura.conclusao] : []),
+          ];
     window.speechSynthesis.cancel();
     for (const texto of textos) {
       const fala = new SpeechSynthesisUtterance(texto);
@@ -217,6 +285,82 @@ export function BibliotecaLeituraView({
       verse: ref.verseStart,
       rotulo: ref.canonical,
     });
+
+  // Corpo da leitura (partes, caixa e conclusão): fonte única,
+  // mostrada direto nas outras coleções e como aba Resumo nos povos.
+  const corpoLeitura = (
+    <div className="space-y-10">        {leitura.partes.map((parte, indice) => (
+          <section key={`${parte.titulo}-${indice}`} aria-label={parte.titulo}>
+            <h3 className="font-dalet-display mb-3 flex items-baseline gap-3 text-[1.35em] font-semibold leading-snug text-[var(--dalet-gold-700)]">
+              <span className="font-dalet-mono text-[0.55em] font-medium text-[var(--dalet-gold-700)]">
+                {String(indice + 1).padStart(2, '0')}
+              </span>
+              {parte.titulo}
+            </h3>
+            <div className="space-y-4">
+              {parte.paragrafos.map((paragrafo, pIndice) => (
+                <p
+                  key={pIndice}
+                  className={
+                    indice === 0 && pIndice === 0 && usaCapitularLeitura(paragrafo)
+                      ? 'dalet-leitura-capitular'
+                      : undefined
+                  }
+                >
+                  <TextoComReferencias
+                    text={paragrafo}
+                    onOpenReference={abrirReferenciaNoTexto}
+                  />
+                </p>
+              ))}
+              {parte.citacao ? (
+                <blockquote className="border-l-4 border-[var(--dalet-gold-600)] bg-[var(--dalet-surface)] px-5 py-4 italic">
+                  <TextoComReferencias
+                    text={parte.citacao}
+                    onOpenReference={abrirReferenciaNoTexto}
+                  />
+                </blockquote>
+              ) : null}
+            </div>
+          </section>
+        ))}
+
+        {leitura.caixaOriginal ? (
+          <aside
+            aria-label={leitura.caixaOriginal.titulo}
+            className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5"
+          >
+            <h3 className="font-dalet-display mb-3 text-[1.2em] font-semibold text-[var(--dalet-gold-700)]">
+              {leitura.caixaOriginal.titulo}
+            </h3>
+            <dl className="space-y-2 text-[0.92em]">
+              {leitura.caixaOriginal.linhas.map((linha) => (
+                <div key={linha.rotulo} className="flex flex-wrap gap-x-3">
+                  <dt className="font-semibold text-[var(--dalet-ink-muted)]">
+                    {linha.rotulo}:
+                  </dt>
+                  <dd>{linha.valor}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
+        ) : null}
+
+        {leitura.conclusao ? (
+          <section aria-label="Conclusão">
+            <h3 className="font-dalet-display mb-3 text-[1.35em] font-semibold text-[var(--dalet-gold-700)]">
+              Conclusão
+            </h3>
+            <p>
+              <TextoComReferencias
+                text={leitura.conclusao}
+                onOpenReference={abrirReferenciaNoTexto}
+              />
+            </p>
+          </section>
+        ) : null}
+    </div>
+  );
 
   return (
     <article className="dalet-biblioteca-imprimivel mx-auto w-full max-w-[760px] min-w-0">
@@ -316,81 +460,27 @@ export function BibliotecaLeituraView({
         </div>
       </header>
 
-      {/* Partes numeradas */}
+      {/* Partes numeradas. Leitura de povo ganha abas Resumo ×
+          Texto completo (piloto Persas): o corpo atual é o Resumo,
+          intacto; o cabeçalho com capa e abertura fica acima das
+          abas, nos dois casos. Progresso continua um só por item. */}
       <div
-        className="mt-8 space-y-10 text-[var(--dalet-ink)]"
+        className="mt-8 text-[var(--dalet-ink)]"
         style={{ fontSize: `${fontSizePx}px`, lineHeight: 1.75 }}
       >
-        {leitura.partes.map((parte, indice) => (
-          <section key={`${parte.titulo}-${indice}`} aria-label={parte.titulo}>
-            <h3 className="font-dalet-display mb-3 flex items-baseline gap-3 text-[1.35em] font-semibold leading-snug text-[var(--dalet-gold-700)]">
-              <span className="font-dalet-mono text-[0.55em] font-medium text-[var(--dalet-gold-700)]">
-                {String(indice + 1).padStart(2, '0')}
-              </span>
-              {parte.titulo}
-            </h3>
-            <div className="space-y-4">
-              {parte.paragrafos.map((paragrafo, pIndice) => (
-                <p
-                  key={pIndice}
-                  className={
-                    indice === 0 && pIndice === 0 && usaCapitularLeitura(paragrafo)
-                      ? 'dalet-leitura-capitular'
-                      : undefined
-                  }
-                >
-                  <TextoComReferencias
-                    text={paragrafo}
-                    onOpenReference={abrirReferenciaNoTexto}
-                  />
-                </p>
-              ))}
-              {parte.citacao ? (
-                <blockquote className="border-l-4 border-[var(--dalet-gold-600)] bg-[var(--dalet-surface)] px-5 py-4 italic">
-                  <TextoComReferencias
-                    text={parte.citacao}
-                    onOpenReference={abrirReferenciaNoTexto}
-                  />
-                </blockquote>
-              ) : null}
-            </div>
-          </section>
-        ))}
-
-        {leitura.caixaOriginal ? (
-          <aside
-            aria-label={leitura.caixaOriginal.titulo}
-            className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5"
-          >
-            <h3 className="font-dalet-display mb-3 text-[1.2em] font-semibold text-[var(--dalet-gold-700)]">
-              {leitura.caixaOriginal.titulo}
-            </h3>
-            <dl className="space-y-2 text-[0.92em]">
-              {leitura.caixaOriginal.linhas.map((linha) => (
-                <div key={linha.rotulo} className="flex flex-wrap gap-x-3">
-                  <dt className="font-semibold text-[var(--dalet-ink-muted)]">
-                    {linha.rotulo}:
-                  </dt>
-                  <dd>{linha.valor}</dd>
-                </div>
-              ))}
-            </dl>
-          </aside>
-        ) : null}
-
-        {leitura.conclusao ? (
-          <section aria-label="Conclusão">
-            <h3 className="font-dalet-display mb-3 text-[1.35em] font-semibold text-[var(--dalet-gold-700)]">
-              Conclusão
-            </h3>
-            <p>
-              <TextoComReferencias
-                text={leitura.conclusao}
-                onOpenReference={abrirReferenciaNoTexto}
-              />
-            </p>
-          </section>
-        ) : null}
+        {item.colecaoId === 'povos' ? (
+          <PovoLeituraAbas
+            povoId={item.fonteId}
+            nome={item.titulo}
+            onTextoVisivelChange={aoTextoVisivelPovo}
+            onJumpToReference={(bookId, chapter, verse, rotulo) =>
+              onAbrirReferencia({ bookId, chapter, verse, rotulo })
+            }
+            resumo={corpoLeitura}
+          />
+        ) : (
+          corpoLeitura
+        )}
       </div>
 
       {/* Referências e próximos passos */}
