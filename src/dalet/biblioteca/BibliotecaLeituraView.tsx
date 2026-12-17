@@ -531,10 +531,15 @@ export function BibliotecaLeituraView({
           </button>
         ) : null}
         {/* Crédito da capa fica uma vez só, no cabeçalho junto da
-            capa; o rodapé repete só o selo da leitura. */}
-        <p className="text-xs italic text-[var(--dalet-ink-subtle)]">
-          {item.selo}
-        </p>
+            capa. Nos Povos, a linha de procedência também fica
+            uma vez só, no topo junto da abertura (antes das abas
+            Resumo × Texto completo): o rodapé não a repete. Nas
+            outras coleções o rodapé mantém o selo, como estava. */}
+        {item.colecaoId !== 'povos' ? (
+          <p className="text-xs italic text-[var(--dalet-ink-subtle)]">
+            {item.selo}
+          </p>
+        ) : null}
       </footer>
     </article>
   );

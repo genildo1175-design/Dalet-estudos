@@ -33,6 +33,7 @@ import {
   POVOS_TEXTO_COMPLETO_METAS,
   carregarTextoCompletoPovo,
   coberturaTextoCompletoPovos,
+  linhaFontePovo,
   metaTextoCompletoPovo,
   minutosAbaPovo,
   minutosResumoPovo,
@@ -323,6 +324,103 @@ for (const id of idsPovos.filter((id) => !COM_TEXTO.includes(id))) {
     `cartão de povo sem texto mantém só o tempo do resumo: ${id}`,
   );
 }
+// Linha itálica de procedência (correção de 17 dez 2026: dizia
+// "fonte de 1915" para todos, inclusive Amonitas, de 1901, e
+// Midianitas, de 1898–1904, e repetia no topo e no rodapé da
+// leitura). O ano sai do metadado de cada povo (anoFonte), sem
+// ano fixo no catálogo; povo ainda sem texto não ganha linha.
+afirmar(
+  linhaFontePovo('amonitas') ===
+    'Resumo nosso · texto completo: tradução por IA de fonte de 1901, não revisada',
+  'linha de Amonitas: fonte de 1901 (The Jewish Encyclopedia)',
+);
+afirmar(
+  linhaFontePovo('midianitas') ===
+    'Resumo nosso · texto completo: tradução por IA de fonte de 1898–1904, não revisada',
+  'linha de Midianitas: fonte de 1898–1904 (Hastings)',
+);
+afirmar(
+  linhaFontePovo('persas') ===
+    'Resumo nosso · texto completo: tradução por IA de fonte de 1915, não revisada',
+  'linha de Persas segue fonte de 1915 (ISBE)',
+);
+for (const meta of POVOS_TEXTO_COMPLETO_METAS) {
+  const linha = linhaFontePovo(meta.povoId);
+  afirmar(
+    linha !== null &&
+      linha.includes(`fonte de ${meta.anoFonte},`) &&
+      meta.credito.includes(meta.anoFonte),
+    `linha e crédito de ${meta.povoId} com o ano da obra: ${meta.anoFonte}`,
+  );
+  // Fora da ISBE, nada de 1915: nem na linha, nem no crédito.
+  if (!meta.credito.includes('International Standard Bible Encyclopaedia')) {
+    afirmar(
+      !linha!.includes('1915') && !meta.credito.includes('1915'),
+      `povo fora da ISBE sem 1915 na linha e no crédito: ${meta.povoId}`,
+    );
+  }
+}
+for (const id of idsPovos.filter((id) => !COM_TEXTO.includes(id))) {
+  afirmar(
+    linhaFontePovo(id) === null,
+    `povo sem texto completo sem linha de tradução: ${id}`,
+  );
+}
+{
+  const catalogoFonte = readFileSync(
+    new URL('../src/dalet/biblioteca/bibliotecaCatalogo.ts', import.meta.url),
+    'utf8',
+  );
+  afirmar(
+    catalogoFonte.includes('linhaFontePovo(povo.id)') &&
+      !catalogoFonte.includes('fonte de 1915'),
+    'catálogo lê a linha do metadado, sem ano fixo de 1915',
+  );
+  // Uma vez só na leitura: topo mostra a linha; o rodapé só a
+  // repete fora dos Povos. Na ficha da coleção, uma vez só.
+  const leituraFonte = readFileSync(
+    new URL('../src/dalet/biblioteca/BibliotecaLeituraView.tsx', import.meta.url),
+    'utf8',
+  );
+  const rodape = leituraFonte.split('<footer')[1] ?? '';
+  afirmar(
+    leituraFonte.split('{item.selo}').length - 1 === 2 &&
+      rodape.includes("item.colecaoId !== 'povos'") &&
+      rodape.includes('{item.selo}'),
+    'leitura de povo: linha uma vez só, no topo; rodapé não repete',
+  );
+  const fichaFonte = readFileSync(
+    new URL('../src/dalet/biblioteca/BibliotecaColecaoView.tsx', import.meta.url),
+    'utf8',
+  );
+  afirmar(
+    fichaFonte.split('{item.selo}').length - 1 === 1,
+    'ficha do povo na coleção: linha uma vez só',
+  );
+  // Busca herda a mesma linha do catálogo (item.selo), corrigida
+  // junto; módulo Povos e abas não têm a linha itálica — lá ficam
+  // só o selo e o crédito dentro da aba Texto completo.
+  afirmar(
+    readFileSync(
+      new URL('../src/dalet/busca/buscaIndiceEstatico.ts', import.meta.url),
+      'utf8',
+    ).includes('selo: item.selo'),
+    'busca mostra a mesma linha do catálogo, com o ano certo',
+  );
+  for (const caminho of [
+    'src/dalet/components/PovoLeituraAbas.tsx',
+    'src/dalet/civilizations/CivilizationDossierPanel.tsx',
+    'src/dalet/civilizations/CivilizationWorkspaceView.tsx',
+  ]) {
+    afirmar(
+      !readFileSync(new URL(`../${caminho}`, import.meta.url), 'utf8').includes(
+        'Resumo nosso · texto completo',
+      ),
+      `sem linha itálica duplicada em ${caminho}`,
+    );
+  }
+}
+
 // Tempo do Resumo calculado dos campos da ficha, na fonte única
 // que catálogo e módulo compartilham.
 const camposResumo = (palavras: number) => ({
