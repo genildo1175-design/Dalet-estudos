@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { DaletDestino } from '../core/destinos';
+import { oneOf, usePersistedState } from '../core/usePersistedState';
 import {
   AlertTriangle,
   ArrowLeftRight,
@@ -66,7 +67,13 @@ export function ChronologyWorkspaceView({
   const [eraId, setEraId] = useState<ChronologyEraId>('todas');
   const [characterFilter, setCharacterFilter] = useState<string>('todos');
   const [onlyDivergent, setOnlyDivergent] = useState(false);
-  const [layoutMode, setLayoutMode] = useState<'vertical' | 'horizontal' | 'comparacao'>('vertical');
+  const [layoutMode, setLayoutMode] = usePersistedState<
+    'vertical' | 'horizontal' | 'comparacao'
+  >(
+    'dalet-cronologia-vista-v1',
+    'vertical',
+    oneOf(['vertical', 'horizontal', 'comparacao']),
+  );
 
   const [dataset, setDataset] = useState<ChronologyDatasetSlice>({
     events: CHRONOLOGY_EVENTS,

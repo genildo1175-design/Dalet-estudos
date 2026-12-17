@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import type { DaletDestino } from '../core/destinos';
+import {
+  loadPersistedValue,
+  oneOf,
+  persistValue,
+} from '../core/usePersistedState';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { CalendarAnnualTimeline } from './CalendarAnnualTimeline';
 import { CalendarSystemComparisonView } from './CalendarSystemComparisonView';
@@ -39,7 +44,19 @@ export function CalendarWorkspaceView({
 }: CalendarWorkspaceViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [category, setCategory] = useState<FeastCategory>('todas');
-  const [viewMode, setViewMode] = useState<CalendarViewMode>('calendario');
+  // Vista lembrada; destino da busca universal troca a vista na
+  // hora sem apagar a escolha salva.
+  const [viewMode, setViewMode] = useState<CalendarViewMode>(() =>
+    loadPersistedValue(
+      'dalet-calendario-vista-v1',
+      'calendario',
+      oneOf(['calendario', 'linha_tempo', 'sistemas']),
+    ),
+  );
+  const handleViewMode = (next: CalendarViewMode) => {
+    setViewMode(next);
+    persistValue('dalet-calendario-vista-v1', next);
+  };
   const [dataset, setDataset] = useState<CalendarDatasetSlice | null>(null);
   const [loading, setLoading] = useState(true);
   const [selectedFeast, setSelectedFeast] = useState<BiblicalFeastEntry | null>(
@@ -157,7 +174,7 @@ export function CalendarWorkspaceView({
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
-              onClick={() => setViewMode('calendario')}
+              onClick={() => handleViewMode('calendario')}
               className={`rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
                 viewMode === 'calendario'
                   ? 'border-[#2C3B24] dark:border-[#6BC2B2] bg-[#2C3B24] dark:bg-[#6BC2B2] text-white dark:text-[#131715]'
@@ -168,7 +185,7 @@ export function CalendarWorkspaceView({
             </button>
             <button
               type="button"
-              onClick={() => setViewMode('linha_tempo')}
+              onClick={() => handleViewMode('linha_tempo')}
               className={`rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
                 viewMode === 'linha_tempo'
                   ? 'border-[#2C3B24] dark:border-[#6BC2B2] bg-[#2C3B24] dark:bg-[#6BC2B2] text-white dark:text-[#131715]'
@@ -179,7 +196,7 @@ export function CalendarWorkspaceView({
             </button>
             <button
               type="button"
-              onClick={() => setViewMode('sistemas')}
+              onClick={() => handleViewMode('sistemas')}
               className={`rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
                 viewMode === 'sistemas'
                   ? 'border-[#1A524F] dark:border-[#6BC2B2] bg-[#1A524F] dark:bg-[#6BC2B2] text-white dark:text-[#131715]'

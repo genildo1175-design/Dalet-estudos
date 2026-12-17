@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import type { DaletDestino } from '../core/destinos';
 import {
+  loadPersistedValue,
+  oneOf,
+  persistValue,
+  usePersistedState,
+} from '../core/usePersistedState';
+import {
   AlertCircle,
   GitCompare,
   GitFork,
@@ -53,8 +59,26 @@ export function GenealogyWorkspaceView({
 }: GenealogyWorkspaceViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [section, setSection] = useState<GenealogyLineageSection>('todas');
-  const [viewMode, setViewMode] = useState<'arvore' | 'comparacao'>('arvore');
-  const [orientation, setOrientation] = useState<'vertical' | 'horizontal'>('vertical');
+  // Vista e orientação lembradas; destino da busca universal troca
+  // a vista na hora sem apagar a escolha salva.
+  const [viewMode, setViewMode] = useState<'arvore' | 'comparacao'>(() =>
+    loadPersistedValue(
+      'dalet-genealogias-vista-v1',
+      'arvore',
+      oneOf(['arvore', 'comparacao']),
+    ),
+  );
+  const handleViewMode = (next: 'arvore' | 'comparacao') => {
+    setViewMode(next);
+    persistValue('dalet-genealogias-vista-v1', next);
+  };
+  const [orientation, setOrientation] = usePersistedState<
+    'vertical' | 'horizontal'
+  >(
+    'dalet-genealogias-orientacao-v1',
+    'vertical',
+    oneOf(['vertical', 'horizontal']),
+  );
 
   const [people, setPeople] = useState<GenealogyPersonNode[]>([]);
   const [comparisons, setComparisons] = useState<GenealogyComparisonEntry[]>([]);
@@ -154,7 +178,7 @@ export function GenealogyWorkspaceView({
           <div className="inline-flex rounded-xl border border-[#D8D4C8] dark:border-[#3B453F] bg-[#FAFAF7] dark:bg-[#242B27] p-1 shrink-0">
             <button
               type="button"
-              onClick={() => setViewMode('arvore')}
+              onClick={() => handleViewMode('arvore')}
               className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg transition-colors cursor-pointer ${
                 viewMode === 'arvore'
                   ? 'bg-[#2C3B24] dark:bg-[#6BC2B2] text-[#F5F5F0] dark:text-[#131715]'
@@ -166,7 +190,7 @@ export function GenealogyWorkspaceView({
             </button>
             <button
               type="button"
-              onClick={() => setViewMode('comparacao')}
+              onClick={() => handleViewMode('comparacao')}
               className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg transition-colors cursor-pointer ${
                 viewMode === 'comparacao'
                   ? 'bg-[#2C3B24] dark:bg-[#6BC2B2] text-[#F5F5F0] dark:text-[#131715]'

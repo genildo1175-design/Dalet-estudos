@@ -2,9 +2,11 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type FormEvent,
 } from 'react';
+import { oneOf, usePersistedState } from '../core/usePersistedState';
 import {
   Database,
   Loader2,
@@ -68,7 +70,10 @@ export function MorphologyWorkspaceView({
   initialQueryText,
   pageSize = 16,
 }: MorphologyWorkspaceViewProps) {
-  const [language, setLanguage] = useState<MorphologyLanguage | 'ALL'>('ALL');
+  const [language, setLanguage] = usePersistedState<
+    MorphologyLanguage | 'ALL'
+  >('dalet-morfologia-idioma-v1', 'ALL', oneOf(['ALL', 'hebraico', 'grego']));
+  const idiomaInicialRef = useRef(language);
   const [posFilter, setPosFilter] = useState<MorphologyPosFilter>('ALL');
   const [term, setTerm] = useState(initialQueryText ?? '');
   const [page, setPage] = useState(1);
@@ -124,7 +129,7 @@ export function MorphologyWorkspaceView({
 
     void executeSearch({
       term: initialQueryText?.trim() ?? '',
-      language: 'ALL',
+      language: idiomaInicialRef.current,
       posFilter: 'ALL',
       page: 1,
       pageSize,
