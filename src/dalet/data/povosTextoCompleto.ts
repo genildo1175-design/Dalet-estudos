@@ -1,6 +1,6 @@
 /**
- * Povos em texto completo (piloto Persas + lote 1, 17 dez 2026,
- * LOCAL aguardando aprovação).
+ * Povos em texto completo (piloto Persas + lotes 1 e 2,
+ * 17 dez 2026; lote 2 LOCAL aguardando aprovação).
  *
  * Registro leve e compartilhado: mora em data/ (core) porque as
  * duas telas que o usam são features distintas — Biblioteca
@@ -16,7 +16,8 @@
  * desenho de notasMackintosh.ts.
  *
  * Cobertura honesta: Persas (piloto) + Cananeus, Filisteus e
- * Amorreus (lote 1) têm texto completo (4 de 15). Os outros 11
+ * Amorreus (lote 1) + Assírios e Babilônios (lote 2) têm texto
+ * completo (6 de 15). Os outros 9
  * povos não têm metadado aqui, e a tela mostra estado honesto sem
  * selo, sem crédito e sem promessa de data.
  */
@@ -83,6 +84,20 @@ export const POVOS_TEXTO_COMPLETO_METAS: PovoTextoCompletoMeta[] = [
     credito:
       'A. H. Sayce (1845–1933), artigo “AMORITES”, The International Standard Bible Encyclopaedia, edição de 1915, vol. I. Fonte antiga, de 1915: datas e juízos são os do autor na época, sem atualização. Original em domínio público; tradução nossa.',
   },
+  {
+    povoId: 'assirios',
+    palavras: 5262,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'A. H. Sayce (1845–1933), artigo “ASSYRIA”, The International Standard Bible Encyclopaedia, edição de 1915, vol. I, pp. 290–295. Fonte antiga, de 1915: datas e juízos são os do autor na época, sem atualização. Original em domínio público; tradução nossa.',
+  },
+  {
+    povoId: 'babilonios',
+    palavras: 1945,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'T. G. Pinches (1856–1934), artigo “CHALDEA; CHALDEANS”, The International Standard Bible Encyclopaedia, edição de 1915, vol. I, pp. 589–591. Fonte antiga, de 1915: datas e juízos são os do autor na época, sem atualização. Original em domínio público; tradução nossa.',
+  },
 ];
 
 const CARREGADORES: Record<
@@ -93,6 +108,8 @@ const CARREGADORES: Record<
   cananeus: () => import('./povos/cananeus'),
   filisteus: () => import('./povos/filisteus'),
   amorreus: () => import('./povos/amorreus'),
+  assirios: () => import('./povos/assirios'),
+  babilonios: () => import('./povos/babilonios'),
 };
 
 export function metaTextoCompletoPovo(
