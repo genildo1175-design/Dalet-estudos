@@ -3795,3 +3795,62 @@ e intactos, conferidos por hash antes e depois).
   da Bíblia em Oliva profundo e numa cor clara em tema escuro,
   barra oliva no celular e no computador nos temas claro e
   escuro, Modo Estudo e ARC, Romanos com o verbete explicado).
+
+## Conflito fundo × fontes: painel claro em tema escuro (17 dez 2026, publicação aprovada por Genildo às 16:23 -03)
+
+Print de Genildo em 17 dez 2026 às 16:12 -03: Modo Estudo
+(Workspace), Eclesiastes 1, tema escuro (topo e laterais
+pretos), Painel 1 Bíblia com fundo claro creme, versículos
+quase brancos invisíveis, subtítulo rosa claro, só as palavras
+ligadas em verde-petróleo legíveis e os botões Resumo do
+livro/Chave Exegética/Comentários legíveis. No Modo Simples em
+tema claro, o mesmo capítulo legível e correto. Publicação
+aprovada por Genildo em 17 dez 2026 às 16:23 -03, sem SQL.
+Separado do lote 0003 do
+Henry (seção própria acima, LOCAL aguardando aprovação para
+rodar; os 4 SQL seguem não rastreados e intactos, conferidos
+por hash antes e depois desta etapa).
+
+- **Causa:** texto bíblico e subtítulo eram os únicos tokens
+  do painel resolvidos por cadeia de variáveis
+  (`[data-dalet-panel-modo] { --dalet-reader-text:
+  var(--dalet-ink); --dalet-reader-heading: var(--dalet-wine) }`
+  em `dalet-theme.css`), enquanto a palavra ligada já tinha tom
+  explícito por modo (`#1F5F5B` no claro) e os botões usam os
+  tokens inline do painel — por isso só eles liam no print. Os
+  valores que apareciam sobre o creme eram os do tema escuro:
+  texto `#F0EDE4` e subtítulo `#E8A3AD`
+  (`html[data-dalet-theme='dark']`).
+- **Correção na fonte única:** em `dalet-theme.css`, texto,
+  subtítulo e palavra ligada resolvem dentro do painel com tom
+  explícito por modo, igual à palavra ligada — claro
+  `#1C2119`/`#7A2434`/`#1F5F5B`, escuro
+  `#F0EDE4`/`#E8A3AD`/`#8FD0C2` (os mesmos valores da
+  tinta/vinho de cada modo), sem depender da cadeia de
+  variáveis do tema. A cor escolhida no Aa continua valendo na
+  mesma cor, no tom do painel (regras do Aa depois, com
+  especificidade maior). Vale para tema claro/linho/escuro/
+  preto × painel claro/escuro/padrão (sem cor escolhida, o
+  painel segue o tema) × Modo Simples/Estudo, para texto,
+  subtítulo, número do versículo, palavra ligada, botões e
+  destaques. Sem redesenho; persistência e arranjo intactos.
+- **Arquivos:** `src/styles/dalet-theme.css` (regra do modo do
+  painel + comentário da causa), `src/dalet/ui/panelColors.ts`
+  (só o comentário da resolução), `scripts/check-cores-painel.ts`
+  (prova estendida) e esta seção.
+- **Provas:** `npm run check` inteiro verde; cores com 71
+  verificações, incluindo simulação da cascata tema × painel ×
+  Aa (448 combinações: 4 temas × painel padrão + 15 cores × Aa
+  padrão + 6 cores, resolvendo as variáveis regra a regra do
+  próprio CSS) com contraste calculado ≥ 4,5:1 de texto,
+  subtítulo, palavra ligada, número do versículo e botões
+  (pior folga 0,46). Combinação do print (tema escuro + painel
+  Pergaminho `#FFF9EC`, Aa padrão): texto `#1C2119` 15,6:1,
+  subtítulo `#7A2434` 9,4:1, palavra ligada `#1F5F5B` 7,0:1,
+  número `#5E2B6E` 9,8:1, botões 14,3:1/6,4:1. Inverso (tema
+  claro + painel Oliva profundo `#2C3B24`): texto `#F0EDE4`
+  10,2:1, subtítulo `#E8A3AD` 5,8:1; com Aa vinho, 6,0:1 nos
+  dois. Sem prova visual nem no celular de Genildo: conferir
+  no aparelho dele (Workspace em tema escuro com o Painel 1
+  Bíblia em cor clara creme, Eclesiastes 1; e o inverso, tema
+  claro com painel escuro).
