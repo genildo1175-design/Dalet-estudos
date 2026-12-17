@@ -2498,3 +2498,47 @@ não rastreados e intactos, fora desta publicação.
   163,57 kB preguiçoso. Sem prova visual nem no celular: arrastar,
   gaveta, tela cheia, folha no celular e reler ao reiniciar são
   conferência do olho de Genildo depois de publicar.
+
+## Gaveta do Aa alinhada + tamanho do subtítulo — publicação aprovada (17 dez 2026)
+
+Pedido de Genildo com print às 00:33 -03: popup de Leitura
+encaixado como gaveta à direita com cartões de fonte desalinhados,
+nomes cortados/vazando ("Confortável", "Mono espaçada"),
+"Espace entre linhas" sobreposto ao botão + e nome da cor cortado;
+acrescentar tamanho da fonte de subtítulos. Preparado localmente
+sobre o conteúdo de `7f7af0f`; publicação aprovada por Genildo
+às 00:35 -03. Os 4 SQL do lote 0003 seguem não rastreados e
+intactos, fora desta publicação.
+
+- **Causa:** as grades e os controles lado a lado respondiam à
+  largura da **tela** (`min-[560px]:`), não à do painel. Na gaveta
+  estreita (~430px) com tela larga, forçavam 5 colunas de fonte e
+  dois controles por linha, espremendo cartões, rótulos e nomes.
+- **Correção na causa:** o conteúdo do Aa virou contêiner
+  (`@container`) e tudo responde à largura real do painel. Gaveta
+  estreita e folha do celular: 3 colunas de fonte com nome inteiro
+  quebrando dentro do cartão (sem `truncate`), toque ≥44px, sem
+  rolagem horizontal; tamanho/espaçamento, cores e fundo/
+  interruptores empilhados, rótulo nunca sobreposto e nome da cor
+  selecionada inteiro. Janela larga (≥460px de painel): 5 colunas;
+  controles lado a lado a partir de 560px de painel; tela cheia
+  igual à janela larga. Vale para as duas grades (texto e
+  subtítulo), amostras de cor e controles −/+.
+- **Tamanho do subtítulo:** controle −/+ com valor visível em
+  porcentagem da letra do texto, **70% a 150% em passos de 5**,
+  padrão **95%** (= 17px com a letra padrão de 18px, o tamanho de
+  sempre, sem salto; piso de 12px). Como é porcentagem, acompanha
+  o tamanho da letra quando ele muda, mantendo a proporção
+  escolhida. Salvo no aparelho nas prefs do Leitor, pela regra de
+  persistência; aplicado na hora aos títulos entre versículos.
+- **Escolhas salvas intactas:** fonte Moderna do texto,
+  Confortável do subtítulo, espaçamento 1,7 e cores do print
+  continuam valendo; quem nunca mexeu no tamanho novo nasce em 95%.
+- **Arquivos:** `ReaderReadingSettings.tsx`,
+  `readerDisplayPrefs.ts`, `ReaderVerseList.tsx`,
+  `LeituraBiblicaModule.tsx`, `scripts/check-leitura-aa.ts` e esta
+  seção. Prova do Aa com 27 verificações (grade por contêiner sem
+  consulta de tela, faixa/passo/padrão do tamanho, escolhas do
+  print preservadas, persistência relida). Sem prova visual nem no
+  celular: gaveta, janela larga e folha são conferência do olho de
+  Genildo depois de publicar.
