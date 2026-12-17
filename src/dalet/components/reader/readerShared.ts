@@ -79,3 +79,17 @@ export interface ReaderAtlasFocus {
 }
 
 export const READER_ATLAS_FOCUS_KEY = 'dalet_reader_atlas_focus_v1';
+
+/**
+ * Barrinha de ações do versículo (correção de 17 dez 2026): tocar
+ * de novo no mesmo versículo fecha a barrinha; tocar em outro
+ * versículo troca a seleção (e a barrinha) para ele. Escape e
+ * toque fora fecham sem selecionar nada — quem decide isso é o
+ * Leitor, dono da seleção; aqui fica só a decisão pura do toque.
+ */
+export function proximaSelecaoBarrinha(
+  atual: number | null,
+  tocado: number,
+): number | null {
+  return atual === tocado ? null : tocado;
+}

@@ -966,9 +966,11 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
             Correção do print de 17 dez 2026 (Gênesis 1): no
             celular a barrinha quebra em duas linhas dentro da
             tela, sem corte à direita nem rolagem horizontal da
-            página; "Estudo & Exegese" desce inteiro. */}
+            página; "Estudo & Exegese" desce inteiro. Fecha tocando
+            de novo no versículo, com Escape ou tocando fora; tocar
+            em outro versículo troca a barrinha para ele (Leitor). */}
         {isSelected && !annotationMode && (
-          <div className="mt-1.5 ml-0 sm:ml-[42px] flex max-w-full flex-wrap items-center gap-1 rounded-2xl sm:rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-1.5 py-1 shadow-sm">
+          <div data-dalet-verse-bar="true" className="mt-1.5 ml-0 sm:ml-[42px] flex max-w-full flex-wrap items-center gap-1 rounded-2xl sm:rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-1.5 py-1 shadow-sm">
             {VERSE_HIGHLIGHT_OPTIONS.map((opt) => {
               const active = highlightTone === opt.id;
               return (

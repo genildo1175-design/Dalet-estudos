@@ -99,7 +99,6 @@ export default function CadernoPanel(props: PanelToolProps) {
               ...base.etiquetas,
               ...base.entradas.flatMap((e) => e.tags),
             ])]}
-            modoEstudo
             carregarLugares={props.carregarLugaresAtlas}
             onAbrirLugar={(id) => props.onOpenAtlas(id)}
             onCriarProjeto={criarProjeto}

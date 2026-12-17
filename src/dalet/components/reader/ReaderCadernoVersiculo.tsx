@@ -26,6 +26,7 @@ import {
   type CadernoEntrada,
   type CadernoLugarOpcao,
 } from '../../core/cadernoBase';
+import { useModoApp } from '../../core/modoApp';
 import { DaletBottomSheet } from '../../ui/DaletBottomSheet';
 import CadernoEditor from '../caderno/CadernoEditor';
 
@@ -40,7 +41,6 @@ export interface AlvoCadernoVersiculo {
 
 interface Props {
   alvo: AlvoCadernoVersiculo;
-  modoEstudo: boolean;
   onFechar: () => void;
   /** Espelha o texto puro na nota antiga do Leitor (mesma anotação). */
   onSalvarTexto: (texto: string, referencia: string) => void;
@@ -50,9 +50,13 @@ interface Props {
 }
 
 export function ReaderCadernoVersiculo({
-  alvo, modoEstudo, onFechar, onSalvarTexto,
+  alvo, onFechar, onSalvarTexto,
   carregarLugares, onAbrirLugar, onAbrirCaderno,
 }: Props) {
+  // Modo da fonte única: título da folha e editor sempre no modo
+  // certo (Simples enxuto, Estudo avançado), sem prop de superfície.
+  const { modo } = useModoApp();
+  const modoEstudo = modo === 'estudo';
   const referencia = `${alvo.bookName} ${alvo.chapter}:${alvo.verse}`;
   const [base, setBase] = useState<CadernoBase>(() => carregarCaderno());
   const [editando, setEditando] = useState<CadernoEntrada>(() =>
@@ -107,13 +111,15 @@ export function ReaderCadernoVersiculo({
       title={`Anotação · ${referencia}`}
       subtitle={modoEstudo
         ? 'Caderno de Anotações · Modo Estudo'
-        : 'Caderno de Anotações'}
+        : 'Caderno de Anotações · Modo Simples'}
+      bodyScroll={false}
+      contentClassName="p-4 sm:p-5"
       ariaLabel={`Anotar ${referencia} no Caderno`}
       panelColorId="caderno-versiculo"
       size="xl"
       layer="study"
     >
-      <div className="space-y-3">
+      <div className="flex min-h-0 flex-1 flex-col gap-3">
         {aviso && (
           <p role="status" className="text-sm text-[var(--dalet-ink-muted)]">
             {aviso}
@@ -127,7 +133,7 @@ export function ReaderCadernoVersiculo({
             (e) => !e.excluidoEm && e.id !== editando.id)}
           pastas={base.pastas}
           etiquetas={etiquetas}
-          modoEstudo={modoEstudo}
+          preencherAltura
           carregarLugares={carregarLugares}
           onAbrirLugar={onAbrirLugar}
           onCriarProjeto={criarProjeto}

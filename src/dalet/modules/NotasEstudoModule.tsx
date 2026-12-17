@@ -275,7 +275,7 @@ export default function NotasEstudoModule({
     <div className="space-y-6">
       <header className="space-y-1.5 pb-6 border-b border-[var(--dalet-border)]">
         <p className="text-xs font-medium tracking-[0.06em] text-[var(--dalet-gold-700)]">
-          MINHA BIBLIOTECA
+          {`MINHA BIBLIOTECA · ${modoEstudo ? 'MODO ESTUDO' : 'MODO SIMPLES'}`}
         </p>
         <h2 className="font-dalet-display text-3xl font-semibold text-[var(--dalet-olive-950)]">
           Caderno de Anotações
@@ -304,7 +304,6 @@ export default function NotasEstudoModule({
           outras={base.entradas.filter((e) => !e.excluidoEm && e.id !== editando.id)}
           pastas={base.pastas}
           etiquetas={etiquetas}
-          modoEstudo={modoEstudo}
           carregarLugares={carregarLugares}
           onAbrirLugar={(id) => onNavigateModule('atlas-biblico', abrirPorId('lugar', id))}
           onCriarProjeto={criarProjeto}

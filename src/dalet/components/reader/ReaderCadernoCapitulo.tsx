@@ -32,14 +32,13 @@ interface Props {
   bookId: string;
   bookName: string;
   chapter: number;
-  modoEstudo: boolean;
   carregarLugares: () => Promise<CadernoLugarOpcao[]>;
   onAbrirLugar: (id: string) => void;
   onOpenCaderno: () => void;
 }
 
 export function ReaderCadernoCapitulo({
-  bookId, bookName, chapter, modoEstudo,
+  bookId, bookName, chapter,
   carregarLugares, onAbrirLugar, onOpenCaderno,
 }: Props) {
   const [base, setBase] = useState<CadernoBase>(() => carregarCaderno());
@@ -110,7 +109,6 @@ export function ReaderCadernoCapitulo({
             ...base.etiquetas,
             ...base.entradas.flatMap((e) => e.tags),
           ])]}
-          modoEstudo={modoEstudo}
           carregarLugares={carregarLugares}
           onAbrirLugar={onAbrirLugar}
           onCriarProjeto={criarProjeto}
