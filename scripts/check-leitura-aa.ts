@@ -34,10 +34,13 @@ const {
   READER_LINE_SPACING_STEP,
   READER_TEXT_COLORS,
   loadReaderDisplayPrefs,
+  normalizeReaderHeadingFontSize,
   normalizeReaderLineSpacing,
+  readerHeadingFontSizePx,
   persistReaderDisplayPrefs,
   readerFontFamilyStyle,
   sanitizeReaderDisplayPrefs,
+  stepReaderHeadingFontSize,
   stepReaderLineSpacing,
 } = await import('../src/dalet/services/readerDisplayPrefs');
 
@@ -212,7 +215,12 @@ const settings = readFileSync(
 );
 check(
   'popup em grade com 10 fontes, cor da fonte e −/+ do espaçamento',
-  settings.includes('min-[560px]:grid-cols-5') &&
+  settings.includes('@container') &&
+    settings.includes('grid-cols-3') &&
+    settings.includes('@min-[460px]:grid-cols-5') &&
+    settings.includes('@min-[560px]:grid-cols-2') &&
+    !settings.includes(' min-[560px]') &&
+    !settings.includes('truncate') &&
     settings.includes('options={READER_FONT_FAMILIES}') &&
     settings.includes('options={READER_HEADING_FONT_FAMILIES}') &&
     settings.includes('label="Fonte do subtítulo"') &&
@@ -231,6 +239,57 @@ check(
     header.includes('panelColorId="leitura-aa"') &&
     header.includes('title="Leitura"') &&
     !header.includes('w-[38rem]'),
+);
+
+/* Tamanho do subtítulo: faixa, passo, padrão sem salto, persistência. */
+check(
+  'tamanho do subtítulo 70% a 150% em passos de 5, padrão 95% = 17px',
+  normalizeReaderHeadingFontSize(93) === 95 &&
+    normalizeReaderHeadingFontSize(999) === 150 &&
+    normalizeReaderHeadingFontSize(0) === 70 &&
+    normalizeReaderHeadingFontSize(undefined) === 95 &&
+    stepReaderHeadingFontSize(95, 1) === 100 &&
+    stepReaderHeadingFontSize(95, -1) === 90 &&
+    stepReaderHeadingFontSize(150, 1) === 150 &&
+    readerHeadingFontSizePx(18, 95) === 17 &&
+    readerHeadingFontSizePx(20, 95) === 19 &&
+    readerHeadingFontSizePx(15, 70) === 12,
+);
+check(
+  'escolhas salvas do print continuam valendo (Moderna/Confortável/1,7)',
+  (() => {
+    const salvo = sanitizeReaderDisplayPrefs({
+      fontFamily: 'moderna',
+      headingFontFamily: 'confortavel',
+      lineSpacingValue: 1.7,
+      textColor: 'padrao',
+      linkedColor: 'vinho',
+    });
+    return (
+      salvo.fontFamily === 'moderna' &&
+      salvo.headingFontFamily === 'confortavel' &&
+      salvo.lineSpacingValue === 1.7 &&
+      salvo.linkedColor === 'vinho' &&
+      salvo.headingFontSizePercent === 95
+    );
+  })(),
+);
+persistReaderDisplayPrefs({
+  ...DEFAULT_READER_DISPLAY_PREFS,
+  headingFontSizePercent: 120,
+});
+check(
+  'tamanho do subtítulo relido igual ao reiniciar',
+  loadReaderDisplayPrefs().headingFontSizePercent === 120,
+);
+check(
+  'grade pela largura do painel e controle do tamanho do subtítulo',
+  settings.includes('label="Tamanho do subtítulo"') &&
+    settings.includes('stepReaderHeadingFontSize') &&
+    verseList.includes('readerHeadingFontSizePx(fontSizePx, headingFontSizePercent)') &&
+    moduleSource.includes(
+      'headingFontSizePercent={displayPrefs.headingFontSizePercent}',
+    ),
 );
 
 console.log(`\n${passed} verificações do popup de leitura passaram.`);
