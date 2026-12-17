@@ -183,7 +183,7 @@ export const POVOS_TEXTO_COMPLETO_METAS: PovoTextoCompletoMeta[] = [
   {
     povoId: 'romanos',
     anoFonte: '1915',
-    palavras: 6285,
+    palavras: 6270,
     selo: 'Tradução por IA · não revisada',
     credito:
       'George Henry Allen (1876–1950; a data da morte consta só de catálogos, sem obituário localizado), artigo “ROME”, The International Standard Bible Encyclopaedia, edição de 1915, vol. IV, pp. 2618–2623. Fonte antiga, de 1915: datas, teses e juízos são os do autor na época, sem atualização. Original em domínio público; tradução nossa.',

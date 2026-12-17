@@ -41,6 +41,12 @@ import {
   rotuloTemposPovo,
   temTextoCompletoPovo,
 } from '../src/dalet/data/povosTextoCompleto.ts';
+import {
+  indicePovo,
+  niveisPartesPovo,
+  separarAberturaPovo,
+  tabelaPovo,
+} from '../src/dalet/data/povoApresentacao.ts';
 
 let verificacoes = 0;
 function afirmar(condicao: boolean, rotulo: string) {
@@ -551,6 +557,97 @@ for (const esperado of LOTE1) {
     `palavras de ${esperado.id} conferem com o metadado: ${palavras}`,
   );
 }
+// Apresentação do texto completo (correção de 17 dez 2026,
+// print de Romanos: sumário em linhas soltas no tamanho do
+// corpo, "Romanos" vermelho solto no meio da lista e
+// "2 . Proselitismo Judaico" quebrado). Regra única em
+// povoApresentacao: verbete × sumário × corpo sem perder
+// palavra, índice organizado com salto para a parte nos 15
+// (Midianitas, com uma parte titulada só, não ganha índice),
+// níveis de título consistentes e tabelas com "|" reconhecidas.
+const INDICE_ESPERADO: Record<string, number> = {
+  persas: 20, cananeus: 17, filisteus: 21, amorreus: 5,
+  assirios: 19, babilonios: 15, egipcios: 53, hititas: 34,
+  fenicios: 9, moabitas: 5, edomitas: 5, amonitas: 5,
+  midianitas: 0, gregos: 15, romanos: 20,
+};
+for (const id of COM_TEXTO) {
+  const texto = await carregarTextoCompletoPovo(id);
+  const abertura = separarAberturaPovo(texto!.abertura);
+  const palavrasAbertura = texto!.abertura
+    .split(/\s+/)
+    .filter(Boolean).length;
+  const palavrasSeparadas = [
+    abertura.verbete,
+    ...abertura.sumario,
+    ...abertura.corpo,
+  ]
+    .join(' ')
+    .split(/\s+/)
+    .filter(Boolean).length;
+  afirmar(
+    palavrasSeparadas === palavrasAbertura,
+    `abertura de ${id} separada sem perder palavra: ${palavrasAbertura}`,
+  );
+  const indice = indicePovo(texto!);
+  afirmar(
+    indice.length === INDICE_ESPERADO[id] &&
+      indice.every(
+        (item) =>
+          item.parteIndice !== null &&
+          item.parteIndice >= 0 &&
+          item.parteIndice < texto!.partes.length &&
+          item.texto.length > 0 &&
+          !/^\d+\s+\./.test(item.rotulo),
+      ),
+    `índice de ${id}: ${INDICE_ESPERADO[id]} itens, todos com salto e numeração íntegra`,
+  );
+  const niveis = niveisPartesPovo(texto!.partes);
+  afirmar(
+    niveis.length === texto!.partes.length &&
+      niveis.every((nivel) => nivel === 1 || nivel === 2 || nivel === 3),
+    `níveis de título de ${id} classificados parte a parte`,
+  );
+}
+const textoRomanos = await carregarTextoCompletoPovo('romanos');
+const indiceRomanos = indicePovo(textoRomanos!);
+afirmar(
+  separarAberturaPovo(textoRomanos!.abertura).verbete === 'ROMA, rom:' &&
+    indiceRomanos[0].numero === 'I.' &&
+    indiceRomanos[0].nivel === 1 &&
+    indiceRomanos.find((item) => item.texto === 'Proselitismo Judaico')
+      ?.numero === '2.' &&
+    indiceRomanos.find(
+      (item) =>
+        item.texto ===
+        'Judeia sob Procuradores e Governadores Romanos',
+    )?.parteIndice === 17,
+  'Romanos: verbete separado, índice I–VI com numeração alinhada e salto certo',
+);
+afirmar(
+  (metaTextoCompletoPovo('romanos')!.credito.match(/sem obituário/g) ?? [])
+    .length === 1 &&
+    textoRomanos!.fontes.every((fonte) => !fonte.includes('sem obituário')),
+  'ressalva da data de Allen uma vez só, no crédito',
+);
+const textoPersasIndice = await carregarTextoCompletoPovo('persas');
+const textoHititasIndice = await carregarTextoCompletoPovo('hititas');
+afirmar(
+  textoPersasIndice!.partes.some((parte) =>
+    parte.paragrafos.some((paragrafo) => tabelaPovo(paragrafo) !== null),
+  ) &&
+    textoHititasIndice!.partes.some((parte) =>
+      parte.paragrafos.some((paragrafo) => {
+        const tabela = tabelaPovo(paragrafo);
+        return (
+          tabela !== null &&
+          tabela[0][0] === 'CONTEMPORÂNEOS DOS REIS HITITAS' &&
+          tabela[1].join('|') === 'Babilônia|Assíria|Egito'
+        );
+      }),
+    ),
+  'tabelas com "|" de Persas e Hititas reconhecidas com título e colunas',
+);
 for (const id of idsPovos.filter((id) => !COM_TEXTO.includes(id))) {
   afirmar(!temTextoCompletoPovo(id), `sem metadado: ${id}`);
   afirmar(minutosTextoCompletoPovo(id) === null, `sem minutos: ${id}`);
@@ -574,6 +671,14 @@ afirmar(
       '<PovoLeituraAbas',
     ),
   'ficha do módulo e leitura da Biblioteca usam o mesmo PovoLeituraAbas',
+);
+afirmar(
+  componenteAbas.includes('indicePovo(textoCompleto)') &&
+    componenteAbas.includes('separarAberturaPovo(textoCompleto.abertura)') &&
+    componenteAbas.includes('tabelaPovo(texto)') &&
+    componenteAbas.includes('scrollIntoView') &&
+    !componenteAbas.includes('atual.texto.abertura'),
+  'apresentação dos Povos pela regra única: índice, verbete e tabela, sem abertura crua',
 );
 afirmar(
   registroPovos.includes("CHAVE_ABA_POVOS = 'dalet-povos-aba-v1'") &&
