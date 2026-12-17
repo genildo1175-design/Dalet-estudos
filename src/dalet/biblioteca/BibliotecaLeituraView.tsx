@@ -6,6 +6,12 @@ import {
   PovoLeituraAbas,
   type PovoTextoVisivel,
 } from '../components/PovoLeituraAbas';
+import { loadPersistedValue, oneOf } from '../core/usePersistedState';
+import {
+  CHAVE_ABA_POVOS,
+  minutosAbaPovo,
+  type PovoAba,
+} from '../data/povosTextoCompleto';
 import { carregarLeituraBiblioteca } from './bibliotecaAdaptadores';
 import { arteDaChave, creditoCompleto } from './bibliotecaCapas';
 import { BibliotecaCapa } from './BibliotecaCapa';
@@ -143,6 +149,7 @@ export function BibliotecaLeituraView({
         atual?.povoId === visivel.povoId &&
         atual.aba === visivel.aba &&
         atual.estado === visivel.estado &&
+        atual.minutos === visivel.minutos &&
         atual.textoCompleto === visivel.textoCompleto
           ? atual
           : visivel,
@@ -362,6 +369,28 @@ export function BibliotecaLeituraView({
     </div>
   );
 
+  // Tempo do cabeçalho acompanha a aba aberta (correção de
+  // 17 dez 2026: Persas ficava "1 min" no Texto completo). Com a
+  // aba já avisada pelo componente, vale o tempo dela; antes do
+  // primeiro aviso (abertura, troca de povo), vale a aba salva no
+  // aparelho — a mesma chave única — para abrir já certo, sem
+  // piscar o tempo do Resumo. Povo sem texto completo mantém o
+  // tempo do Resumo (minutosAbaPovo).
+  const minutosCabecalho =
+    item.colecaoId === 'povos'
+      ? povoVisivel?.povoId === item.fonteId
+        ? povoVisivel.minutos
+        : minutosAbaPovo(
+            item.fonteId,
+            loadPersistedValue<PovoAba>(
+              CHAVE_ABA_POVOS,
+              'resumo',
+              oneOf(['resumo', 'completo']),
+            ),
+            item.minutos,
+          )
+      : item.minutos;
+
   return (
     <article className="dalet-biblioteca-imprimivel mx-auto w-full max-w-[760px] min-w-0">
       {/* Barra da leitura */}
@@ -433,10 +462,15 @@ export function BibliotecaLeituraView({
 
       {/* Capa e abertura */}
       <header className="flex flex-col items-start gap-6 pt-4 sm:flex-row">
-        <BibliotecaCapa item={item} className="w-36 sm:w-44" />
+        <BibliotecaCapa
+          item={item}
+          className="w-36 sm:w-44"
+          minutos={minutosCabecalho}
+        />
         <div className="min-w-0 space-y-3">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--dalet-gold-700)]">
-            {colecao.titulo} · {item.etiqueta} · {rotuloMinutos(item.minutos)}
+            {colecao.titulo} · {item.etiqueta} ·{' '}
+            {rotuloMinutos(minutosCabecalho)}
           </p>
           <h2 className="font-dalet-display text-4xl font-semibold leading-tight text-[var(--dalet-olive-950)]">
             {item.titulo}
@@ -472,6 +506,7 @@ export function BibliotecaLeituraView({
           <PovoLeituraAbas
             povoId={item.fonteId}
             nome={item.titulo}
+            minutosResumo={item.minutos}
             onTextoVisivelChange={aoTextoVisivelPovo}
             onJumpToReference={(bookId, chapter, verse, rotulo) =>
               onAbrirReferencia({ bookId, chapter, verse, rotulo })

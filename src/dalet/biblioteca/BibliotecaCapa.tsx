@@ -31,12 +31,20 @@ interface BibliotecaCapaProps {
   /** Largura visual da capa; altura segue proporção de livro 2:3. */
   className?: string;
   mostrarTempo?: boolean;
+  /**
+   * Tempo exibido na capa, quando difere do item: na leitura de
+   * povo, o tempo da aba aberta (Resumo × Texto completo), para a
+   * capa do cabeçalho não contradizer a aba. Sem isto, o tempo do
+   * item (Resumo, nos cartões de entrada).
+   */
+  minutos?: number;
 }
 
 export function BibliotecaCapa({
   item,
   className = 'w-36 sm:w-44',
   mostrarTempo = true,
+  minutos,
 }: BibliotecaCapaProps) {
   const arte = arteDaChave(item.arteId);
   const variacao = item.variacao % VEUS.length;
@@ -83,7 +91,7 @@ export function BibliotecaCapa({
         </span>
         {mostrarTempo ? (
           <span className="mt-1 block text-[11px] text-white/85">
-            {rotuloMinutos(item.minutos)}
+            {rotuloMinutos(minutos ?? item.minutos)}
           </span>
         ) : null}
       </span>

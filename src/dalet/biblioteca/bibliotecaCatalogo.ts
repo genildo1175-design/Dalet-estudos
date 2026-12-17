@@ -19,6 +19,7 @@ import {
   type BibliotecaItem,
 } from './bibliotecaTipos';
 import {
+  minutosResumoPovo,
   minutosTextoCompletoPovo,
   temTextoCompletoPovo,
 } from '../data/povosTextoCompleto';
@@ -253,16 +254,9 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
       selo: comTextoCompleto
         ? 'Resumo nosso · texto completo: tradução por IA de fonte de 1915, não revisada'
         : 'Ficha nossa · dado bíblico, registro histórico e hipótese distinguidos',
-      minutos: minutosDeLeitura([
-        povo.historicalOrigin,
-        povo.geographicLocation,
-        povo.politicalOrganization,
-        povo.customs,
-        povo.religion,
-        povo.economy,
-        povo.relationsWithIsrael,
-        ...povo.biblicalEvents,
-      ]),
+      // Tempo do Resumo na fonte única, igual ao da ficha do
+      // módulo Povos (minutosResumoPovo).
+      minutos: minutosResumoPovo(povo),
       arteId: `povos:${povo.macroRegion}`,
       variacao: variacaoDe(povo.id),
       busca: normalizarBusca(
