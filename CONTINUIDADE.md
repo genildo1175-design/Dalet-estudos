@@ -2354,3 +2354,60 @@ aprovação própria para rodar.
   grade no painel estreito e leitura em cada cor são conferência
   do olho de Genildo depois de publicar. A cor salva entra logo
   após abrir o painel (módulo preguiçoso), sem bloquear a leitura.
+
+## Popup Aa "Leitura" corrigido — publicação aprovada (16 dez 2026)
+
+Pedido de Genildo com print às 23:52 -03: popup de Leitura muito
+esticado para baixo e cortando o fim, 10 modelos de fontes, habilitar
+leitura limpa e cor da fonte, e espaço entre linhas com −/+ no lugar
+de Normal/Amplo. Preparado localmente sobre o conteúdo de `a1901d1`
+(cores por painel); publicação aprovada por Genildo às 23:55 -03.
+Os 4 SQL do lote 0003 seguem não rastreados e intactos, fora desta
+publicação, aguardando aprovação própria para rodar.
+
+- **O que estava sem efeito de verdade:** leitura limpa e cor do
+  original só mexiam nas palavras ligadas ao original, e só com Modo
+  Estudo + pintura ligados — fora disso o interruptor e as amostras
+  pareciam mortos; subtítulo de seção e número do versículo
+  continuavam coloridos mesmo com leitura limpa ligada. Agora a
+  leitura limpa deixa texto, subtítulo e número numa cor só (a cor
+  da fonte escolhida), a palavra continua abrindo o estudo ao toque
+  e os destaques/anotações do usuário ficam intactos.
+- **Cor da fonte de verdade:** nova escolha "Cor da fonte" (Padrão do
+  tema + Verde-petróleo, Azul, Roxo, Verde, Vinho e Marrom) aplicada
+  a todo o texto bíblico pelo token `--dalet-reader-text`, com
+  variante clara no Escuro/Preto e contraste calculado ≥ 4,5:1 nos
+  fundos Claro/Linho/Escuro/Preto. "Cor do original" continua
+  existindo no Estudo e só pinta as palavras ligadas quando a
+  leitura limpa está desligada.
+- **10 modelos de fonte, sem baixar nada:** Clássica, Moderna e
+  Confortável mantêm os ids antigos (nenhuma escolha salva se perde);
+  Elegante (Cormorant Garamond) e Mono espaçada (JetBrains Mono)
+  usam fontes já carregadas no `index.html`; Livro, Jornal,
+  Humanista, Redonda e Do aparelho são pilhas do sistema. Prévia
+  "Aa" + nome na própria fonte; fallbacks para hebraico/grego em
+  todas as pilhas e faixa interlinear intocada.
+- **Espaço entre linhas −/+:** 1,4 a 2,2 em passos de 0,1 (9
+  valores), valor visível com vírgula, aplicado na hora; migração
+  Normal (1,84) → 1,8 e Amplo (2,02) → 2,0, sem salto estranho. O
+  respiro entre versículos acompanha em três degraus.
+- **Popup compacto em grade:** tamanho e espaçamento lado a lado,
+  fontes em grade 5×2, cores lado a lado, fundo e interruptores na
+  mesma faixa; cartão web de 38rem com teto `100dvh-7rem` e rolagem
+  interna só se a tela for baixa demais. No celular a folha mantém
+  toques de 44px, sem rolagem horizontal, com a rolagem interna da
+  casca apenas quando indispensável.
+- **Provas:** `npm run check` inteiro verde, com prova nova
+  `scripts/check-leitura-aa.ts` (23 verificações: 10 fontes e ids
+  antigos, faixa/passos/migração do espaçamento, contraste da cor
+  da fonte nos 4 fundos, persistência no aparelho, ligação real no
+  texto e popup em grade com teto de altura).
+- **Arquivos:** `ReaderReadingSettings.tsx` refeito em grade,
+  `ReaderChapterHeader.tsx` (cartão mais largo com teto),
+  `ReaderVerseList.tsx` (cor, leitura limpa e altura da linha),
+  `LeituraBiblicaModule.tsx`, `readerDisplayPrefs.ts`,
+  `dalet-theme.css`, `scripts/check-leitura-aa.ts`, `package.json`
+  e esta seção. Nenhum SQL do lote 0003 tocado.
+- **Limite:** sem prova visual nem no celular; caber sem cortar na
+  tela dele, toque no celular e leitura em cada fonte/cor são
+  conferência do olho de Genildo depois de publicar.
