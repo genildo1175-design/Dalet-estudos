@@ -195,6 +195,7 @@ export function ReaderStudyPanel(props: ReaderStudyPanelProps) {
       subtitle={scopeLabel.toUpperCase()}
       title={title}
       ariaLabel={title}
+      panelColorId={`estudo-${request.id}`}
       contentClassName="p-4 sm:p-5"
     >
       <ReaderStudyPanelContent {...props} request={request} />

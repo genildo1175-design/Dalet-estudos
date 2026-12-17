@@ -49,6 +49,8 @@ import { DaletWorkspace } from './DaletWorkspace';
 import { WorkspaceCatalogPanel } from './WorkspaceCatalogPanel';
 import { WorkspaceSyncControl } from './WorkspaceSyncControl';
 import { DaletIcon } from '../ui/DaletIcons';
+import { PanelColorPicker } from '../ui/PanelColorPicker';
+import { panelColorStyle, usePanelColor } from '../ui/panelColors';
 import {
   bringFloatingToFront,
   closePanel,
@@ -125,6 +127,37 @@ function referenceLabelOf(reference: WorkspaceSyncReference): string {
 
 function chapterKey(reference: WorkspaceSyncReference): string {
   return `${reference.translationId}:${reference.bookId}:${reference.chapter}`;
+}
+
+/**
+ * Identidade de cor do painel do Workspace: ferramenta do Leitor
+ * compartilha a cor com o mesmo painel fora do Workspace
+ * (`estudo-comentarios` etc.); catálogo e Bíblia têm identidade
+ * própria. A cor segue a ferramenta, não o lugar.
+ */
+function workspacePanelColorId(moduleId: string): string {
+  if (moduleId.startsWith('ferramenta:')) {
+    return `estudo-${moduleId.slice('ferramenta:'.length)}`;
+  }
+  return `workspace-${moduleId.replace(/[^a-z0-9]+/gi, '-')}`;
+}
+
+/** Aplica as variáveis da cor escolhida ao contêiner do painel. */
+function PanelColorScope({
+  panelId,
+  className,
+  children,
+}: {
+  panelId: string;
+  className: string;
+  children: ReactNode;
+}) {
+  const color = usePanelColor(panelId);
+  return (
+    <div className={className} style={color ? panelColorStyle(color) : undefined}>
+      {children}
+    </div>
+  );
 }
 
 export function WorkspaceHost(props: WorkspaceHostProps) {
@@ -430,6 +463,7 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
             );
           })}
         </select>
+        <PanelColorPicker panelId={workspacePanelColorId(moduleId)} />
         {!isPrimary && (
           <WorkspaceSyncControl
             slot={slot}
@@ -495,10 +529,13 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
     const entry = workspaceModuleEntry(moduleId);
     if (entry.kind === 'leitor') {
       return (
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <PanelColorScope
+          panelId={workspacePanelColorId(entry.id)}
+          className="flex min-h-0 min-w-0 flex-1 flex-col bg-[var(--dalet-surface)]"
+        >
           {panelHeader(slot, entry.id)}
           <div className="min-h-0 flex-1 overflow-y-auto pr-1">{primary}</div>
-        </div>
+        </PanelColorScope>
       );
     }
     const { reference, followsPrimary } = effective[slot];
@@ -608,7 +645,10 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
     };
 
     return (
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] shadow-sm">
+      <PanelColorScope
+        panelId={workspacePanelColorId(entry.id)}
+        className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] shadow-sm"
+      >
         {panelHeader(slot, entry.id)}
         <p className="flex shrink-0 items-center gap-1.5 px-3 pt-2 text-xs text-[var(--dalet-ink-muted)]">
           {group && (
@@ -653,7 +693,7 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
             readerTool()
           )}
         </div>
-      </div>
+      </PanelColorScope>
     );
   });
 
