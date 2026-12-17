@@ -5,6 +5,10 @@ import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { CivilizationDossierPanel } from './CivilizationDossierPanel';
 import { CivilizationMapCanvas } from './CivilizationMapCanvas';
 import { BIBLICAL_CIVILIZATIONS } from './civilizationsData';
+import {
+  coberturaTextoCompletoPovos,
+  temTextoCompletoPovo,
+} from '../data/povosTextoCompleto';
 import type {
   BiblicalCivilizationEntry,
   CivilizationDataProvider,
@@ -106,6 +110,14 @@ export function CivilizationWorkspaceView({
               Estudo integrado dos 15 povos que interagiram com Israel e a igreja primitiva,
               articulando mapas territoriais, religião, economia, governantes, fontes
               arqueológicas e distinção rigorosa de evidências.
+            </p>
+            <p className="text-xs font-medium text-[#5C6458] dark:text-[#B5BDB6]">
+              {(() => {
+                const cobertura = coberturaTextoCompletoPovos(
+                  BIBLICAL_CIVILIZATIONS.length,
+                );
+                return `Texto completo: ${cobertura.comTexto} de ${cobertura.total}`;
+              })()}
             </p>
           </div>
 
@@ -226,6 +238,19 @@ export function CivilizationWorkspaceView({
                         <h3 className="font-serif text-xl font-semibold leading-snug mt-0.5">
                           {civ.name}
                         </h3>
+                        {temTextoCompletoPovo(civ.id) ? (
+                          <p className="mt-1">
+                            <span
+                              className={`inline-block rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] ${
+                                isSelected
+                                  ? 'border-[#E3C988] text-[#E3C988] dark:border-[#DFB85C] dark:text-[#DFB85C]'
+                                  : 'border-[#A6843E] text-[#7A5D20] dark:border-[#DFB85C] dark:text-[#DFB85C]'
+                              }`}
+                            >
+                              Texto completo
+                            </span>
+                          </p>
+                        ) : null}
                         <p
                           className={`text-xs mt-1 line-clamp-2 leading-relaxed ${
                             isSelected ? 'text-[#DCE0D7] dark:text-[#C8D1CC]' : 'text-[#4A5344] dark:text-[#B5BDB6]'

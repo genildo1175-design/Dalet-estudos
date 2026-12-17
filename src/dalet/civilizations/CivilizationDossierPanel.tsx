@@ -12,6 +12,7 @@ import {
   ScrollText,
 } from 'lucide-react';
 import type { BiblicalCivilizationEntry, CivilizationHostBridge } from './contracts';
+import { PovoLeituraAbas } from '../components/PovoLeituraAbas';
 
 interface CivilizationDossierPanelProps {
   civilization: BiblicalCivilizationEntry | null;
@@ -91,6 +92,26 @@ export function CivilizationDossierPanel({
           </div>
         </header>
 
+        {/* Resumo (as 4 abas da ficha, intactas) × Texto completo
+            (piloto Persas): mesmo componente e mesma aba salva da
+            leitura da Biblioteca. */}
+        <div className="text-sm">
+          <PovoLeituraAbas
+            povoId={civilization.id}
+            nome={civilization.name}
+            onJumpToReference={(bookId, chapter, verse, rotulo) =>
+              hostBridge.openVerseInReader({
+                bookId,
+                // Nome do livro a partir do rótulo da referência
+                // ("Daniel 6:28" -> "Daniel"), caminho existente.
+                bookName: rotulo.replace(/\s+\d+:\d+.*$/, ''),
+                chapter,
+                verse,
+                civilizationName: civilization.name,
+              })
+            }
+            resumo={
+              <div className="space-y-5">
         {/* Abas da ficha */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 rounded-xl bg-[#FAFAF7] dark:bg-[#242B27] border border-[#E6E4DC] dark:border-[#323B36]">
           {(
@@ -298,6 +319,10 @@ export function CivilizationDossierPanel({
             </div>
           </div>
         )}
+              </div>
+            }
+          />
+        </div>
       </div>
     </aside>
   );
