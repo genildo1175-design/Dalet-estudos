@@ -32,6 +32,7 @@ import type { VerseAnnotation } from '../VerseStudyPanel';
 import { splitVerseWords } from '../../services/wordStudyService';
 import {
   readerFontFamilyStyle,
+  readerHeadingFontSizePx,
   type ReaderDisplayPrefs,
   type ReaderFontFamily,
 } from '../../services/readerDisplayPrefs';
@@ -97,6 +98,8 @@ interface ReaderVerseRowProps {
   fontFamily: ReaderFontFamily;
   /** Fonte dos subtítulos de seção, escolha separada no menu Aa. */
   headingFontFamily: ReaderFontFamily;
+  /** Tamanho do subtítulo, % da letra do texto (menu Aa). */
+  headingFontSizePercent: number;
   rowClass: string;
   cleanReading: boolean;
   lineHeight: number;
@@ -159,6 +162,8 @@ export interface ReaderVerseListProps {
   fontFamily: ReaderFontFamily;
   /** Fonte dos subtítulos de seção (menu Aa), separada da do texto. */
   headingFontFamily: ReaderFontFamily;
+  /** Tamanho do subtítulo (menu Aa), % da letra do texto. */
+  headingFontSizePercent: number;
   /** Leitura limpa: texto, subtítulo e número numa cor só. */
   cleanReading: boolean;
   /** Altura da linha escolhida no menu Aa (1,4–2,2). */
@@ -220,6 +225,7 @@ export function ReaderVerseList({
   extraContentVerses,
   fontFamily,
   headingFontFamily,
+  headingFontSizePercent,
   cleanReading,
   lineHeight,
   interlinearEnabled,
@@ -545,6 +551,7 @@ export function ReaderVerseList({
                     fontSizePx={fontSizePx}
                     fontFamily={fontFamily}
                     headingFontFamily={headingFontFamily}
+                    headingFontSizePercent={headingFontSizePercent}
                     rowClass={verseDensityClasses.row}
                     cleanReading={cleanReading}
                     lineHeight={lineHeight}
@@ -642,6 +649,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
   fontSizePx,
   fontFamily,
   headingFontFamily,
+  headingFontSizePercent,
   rowClass,
   cleanReading,
   lineHeight,
@@ -679,7 +687,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                 : 'mt-5 mb-2'
             } pl-[46px] sm:pl-[54px] pr-1 leading-snug`}
             style={{
-              fontSize: `${Math.max(15, fontSizePx - 1)}px`,
+              fontSize: `${readerHeadingFontSizePx(fontSizePx, headingFontSizePercent)}px`,
               scrollMarginTop:
                 'calc(var(--dalet-reader-sticky-height, 0px) + 16px)',
               ...readerFontFamilyStyle(headingFontFamily),
