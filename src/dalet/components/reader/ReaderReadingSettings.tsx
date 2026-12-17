@@ -1,6 +1,7 @@
 /**
  * Menu Aa "LEITURA" do Leitor: tamanho da letra, espaço entre
- * linhas em passos, 10 modelos de fonte, cor da fonte, cor das
+ * linhas em passos, 10 modelos de fonte do texto e do subtítulo
+ * (com tamanho próprio do subtítulo), cor da fonte, cor das
  * palavras ligadas ao original, fundo/tema, leitura limpa e
  * marcadores. Arranjo compacto em grade (16 dez 2026, print de
  * Genildo: o cartão antigo esticava para baixo e cortava o fim).
@@ -13,6 +14,12 @@
  * neste aparelho e voltam iguais ao reiniciar, só mudando quando o
  * usuário mudar (readerDisplayPrefs + tema global + tamanho junto
  * da posição de leitura).
+ *
+ * A grade responde à largura do PAINEL (consulta de contêiner), não
+ * da tela: em gaveta estreita à direita ou folha do celular são 3
+ * colunas de fonte e controles empilhados, com nome inteiro; em
+ * janela larga/tela cheia, 5 colunas e controles lado a lado
+ * (correção do print de 17 dez 2026, gaveta desalinhada).
  */
 import {
   DALET_THEME_LABELS,
@@ -22,11 +29,14 @@ import {
 import {
   READER_FONT_FAMILIES,
   READER_HEADING_FONT_FAMILIES,
+  READER_HEADING_FONT_SIZE_MAX,
+  READER_HEADING_FONT_SIZE_MIN,
   READER_LINE_SPACING_MAX,
   READER_LINE_SPACING_MIN,
   READER_LINKED_COLORS,
   READER_TEXT_COLORS,
   readerFontFamilyStyle,
+  stepReaderHeadingFontSize,
   stepReaderLineSpacing,
   type ReaderDisplayPrefs,
   type ReaderFontFamily,
@@ -186,7 +196,7 @@ function ColorSwatches<T extends string>({
     <div>
       <div className="flex items-baseline justify-between gap-2">
         <SectionLabel>{label}</SectionLabel>
-        <span className="truncate text-xs text-[var(--dalet-ink-muted)]">
+        <span className="min-w-0 break-words text-right text-xs text-[var(--dalet-ink-muted)]">
           {selectedLabel}
         </span>
       </div>
@@ -244,7 +254,7 @@ function FontGrid({
       <div
         role="group"
         aria-label={ariaLabel}
-        className="mt-1.5 grid grid-cols-2 gap-1.5 min-[560px]:grid-cols-5"
+        className="mt-1.5 grid grid-cols-3 gap-1.5 @min-[460px]:grid-cols-5"
       >
         {options.map((option) => {
           const active = value === option.id;
@@ -255,7 +265,7 @@ function FontGrid({
               onClick={() => onChange(option.id)}
               aria-pressed={active}
               aria-label={`${label}: ${option.label}`}
-              className={`flex min-h-11 min-w-0 items-center gap-2 rounded-lg border px-2.5 py-1.5 text-left transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] min-[560px]:flex-col min-[560px]:items-start min-[560px]:gap-0 ${
+              className={`flex min-h-11 min-w-0 flex-col items-start gap-0.5 rounded-lg border px-2.5 py-1.5 text-left transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                 active
                   ? 'border-[var(--dalet-wine)] ring-1 ring-[var(--dalet-wine)]'
                   : 'border-[var(--dalet-border-strong)] hover:border-[var(--dalet-wine)]'
@@ -269,7 +279,7 @@ function FontGrid({
                 Aa
               </span>
               <span
-                className={`truncate text-xs leading-tight ${
+                className={`w-full break-words text-xs leading-tight ${
                   active
                     ? 'font-semibold text-[var(--dalet-wine)]'
                     : 'text-[var(--dalet-ink)]'
@@ -307,9 +317,9 @@ export function ReaderReadingSettings({
     readerFontFamilyStyle(prefs.fontFamily).fontFamily;
 
   return (
-    <div className="min-w-0">
+    <div className="@container min-w-0">
       {/* Tamanho e espaçamento lado a lado onde couber. */}
-      <div className="grid grid-cols-1 gap-x-5 min-[560px]:grid-cols-2">
+      <div className="grid grid-cols-1 gap-x-5 @min-[560px]:grid-cols-2">
         <Stepper
           label="Tamanho da letra"
           value={`${percent}%`}
@@ -372,11 +382,39 @@ export function ReaderReadingSettings({
           value={prefs.headingFontFamily}
           onChange={(next) => onChangePrefs({ headingFontFamily: next })}
         />
+        <Stepper
+          label="Tamanho do subtítulo"
+          value={`${prefs.headingFontSizePercent}%`}
+          onMinus={() =>
+            onChangePrefs({
+              headingFontSizePercent: stepReaderHeadingFontSize(
+                prefs.headingFontSizePercent,
+                -1,
+              ),
+            })
+          }
+          onPlus={() =>
+            onChangePrefs({
+              headingFontSizePercent: stepReaderHeadingFontSize(
+                prefs.headingFontSizePercent,
+                1,
+              ),
+            })
+          }
+          minusDisabled={
+            prefs.headingFontSizePercent <= READER_HEADING_FONT_SIZE_MIN
+          }
+          plusDisabled={
+            prefs.headingFontSizePercent >= READER_HEADING_FONT_SIZE_MAX
+          }
+          minusLabel="Diminuir tamanho do subtítulo"
+          plusLabel="Aumentar tamanho do subtítulo"
+        />
       </div>
 
       {/* Cor da fonte para todo o texto; cor do original só pinta as
           palavras ligadas quando a leitura limpa está desligada. */}
-      <div className="mt-2.5 grid grid-cols-1 gap-x-5 gap-y-2.5 border-t border-[var(--dalet-border)] pt-2.5 min-[560px]:grid-cols-2">
+      <div className="mt-2.5 grid grid-cols-1 gap-x-5 gap-y-2.5 border-t border-[var(--dalet-border)] pt-2.5 @min-[560px]:grid-cols-2">
         <ColorSwatches<ReaderTextColorId>
           label="Cor da fonte"
           selectedLabel={textColorLabel}
@@ -400,7 +438,7 @@ export function ReaderReadingSettings({
       </div>
 
       {/* Fundo do app e interruptores. */}
-      <div className="mt-2.5 grid grid-cols-1 gap-x-5 border-t border-[var(--dalet-border)] pt-2.5 min-[560px]:grid-cols-2">
+      <div className="mt-2.5 grid grid-cols-1 gap-x-5 border-t border-[var(--dalet-border)] pt-2.5 @min-[560px]:grid-cols-2">
         <div>
           <div className="flex items-baseline justify-between gap-2">
             <SectionLabel>Fundo</SectionLabel>

@@ -44,6 +44,13 @@ export interface ReaderDisplayPrefs {
    * igual à fonte do texto — o visual de sempre, sem salto.
    */
   headingFontFamily: ReaderFontFamily;
+  /**
+   * Tamanho do subtítulo de seção, em porcentagem do tamanho da
+   * letra do texto (70% a 150%, passo 5). Padrão 95%: com a letra
+   * padrão de 18px dá 17px, o tamanho de sempre, sem salto. Como é
+   * porcentagem, acompanha o tamanho da letra quando ele muda.
+   */
+  headingFontSizePercent: number;
   /** Altura da linha do texto bíblico (1,4 a 2,2, passo 0,1). */
   lineSpacingValue: number;
   /** Cor escolhida para a fonte do texto bíblico. */
@@ -82,6 +89,7 @@ export const DEFAULT_READER_DISPLAY_PREFS: ReaderDisplayPrefs = {
   cleanReading: false,
   fontFamily: 'classica',
   headingFontFamily: 'classica',
+  headingFontSizePercent: 95,
   lineSpacingValue: 1.8,
   textColor: 'padrao',
   linkedColor: 'petroleo',
@@ -232,6 +240,49 @@ export function stepReaderLineSpacing(current: number, direction: -1 | 1): numbe
   );
 }
 
+export const READER_HEADING_FONT_SIZE_MIN = 70;
+export const READER_HEADING_FONT_SIZE_MAX = 150;
+export const READER_HEADING_FONT_SIZE_STEP = 5;
+
+/** Normaliza qualquer valor salvo para a faixa e o passo atuais. */
+export function normalizeReaderHeadingFontSize(value: unknown): number {
+  const numeric = typeof value === 'number' ? value : Number(value);
+  if (!Number.isFinite(numeric)) {
+    return DEFAULT_READER_DISPLAY_PREFS.headingFontSizePercent;
+  }
+  const stepped =
+    Math.round(numeric / READER_HEADING_FONT_SIZE_STEP) *
+    READER_HEADING_FONT_SIZE_STEP;
+  return Math.min(
+    READER_HEADING_FONT_SIZE_MAX,
+    Math.max(READER_HEADING_FONT_SIZE_MIN, stepped),
+  );
+}
+
+export function stepReaderHeadingFontSize(
+  current: number,
+  direction: -1 | 1,
+): number {
+  return normalizeReaderHeadingFontSize(
+    current + direction * READER_HEADING_FONT_SIZE_STEP,
+  );
+}
+
+/**
+ * Pixels do subtítulo a partir da letra do texto: porcentagem
+ * escolhida, com piso de 12px para nunca ficar ilegível. No padrão
+ * (18px × 95%) dá 17px, igual ao tamanho anterior (letra − 1).
+ */
+export function readerHeadingFontSizePx(
+  textFontSizePx: number,
+  percent: number,
+): number {
+  return Math.max(
+    12,
+    Math.round((textFontSizePx * normalizeReaderHeadingFontSize(percent)) / 100),
+  );
+}
+
 /**
  * Cor da fonte do texto bíblico. Reaproveita a paleta já conferida
  * das palavras ligadas, com variante clara para Escuro/Preto, mais o
@@ -269,6 +320,9 @@ export function sanitizeReaderDisplayPrefs(raw: unknown): ReaderDisplayPrefs {
     )
       ? (value.headingFontFamily as ReaderFontFamily)
       : fontFamily,
+    headingFontSizePercent: normalizeReaderHeadingFontSize(
+      value.headingFontSizePercent,
+    ),
     // Migração sem salto: Normal era 1,84 e Amplo, 2,02; os valores
     // numéricos mais próximos são 1,8 e 2,0.
     lineSpacingValue:
