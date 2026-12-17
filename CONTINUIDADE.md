@@ -2297,3 +2297,60 @@ publicação.
 - **Limite:** sem prova visual nem no celular; hover na gaveta,
   janela flutuante e prévia de toque na folha são conferência do
   olho de Genildo depois de publicar.
+
+## Cor de fundo por painel — publicação aprovada (16 dez 2026)
+
+Pedido de Genildo às 23:28 -03: cada painel com possibilidade de o
+usuário mudar a cor do fundo, pelo menos 10 cores seguindo a paleta
+da aplicação. Preparado localmente sobre `c215441`; publicação
+aprovada por Genildo às 23:34 -03. Os 4 SQL do lote 0003 seguem
+não rastreados e intactos, fora desta publicação, aguardando
+aprovação própria para rodar.
+
+- **Alcance:** o recurso mora na casca comum `DaletBottomSheet`,
+  então vale para todos os painéis que a usam — ferramentas de
+  estudo do Leitor (Comentários, Chave exegética, Resumo do livro
+  e demais, cada uma com a própria cor), ficha/estudo da palavra,
+  significado simples, Descobrir, busca, concordância, seletor de
+  livros e capítulos, menu, fichas dos módulos (personagens,
+  atlas, léxicos, cronologia etc.) e folhas do celular, gaveta,
+  popup e tela cheia na web. Painéis do Workspace também têm o
+  seletor no cabeçalho; ferramenta do Leitor compartilha a cor com
+  o mesmo painel fora do Workspace. Fora desta etapa, declarados:
+  cartões embutidos na página (cartões do capítulo, mini-mapa,
+  cartão sobre o mapa do Atlas) e a história da Palavra do dia,
+  que seguem o tema.
+- **15 cores da paleta** (`src/dalet/ui/panelColors.ts`): Marfim,
+  Pergaminho, Areia dourada, Oliva claro, Sálvia, Petróleo claro,
+  Vinho suave, Lavanda e Linho (claras); Oliva profundo, Petróleo
+  escuro, Grafite, Noite, Vinho profundo e Marrom escuro
+  (escuras). A cor troca o conjunto de variáveis do painel
+  (superfícies, tinta, títulos, links, selos, cartões internos e
+  bordas), não só o fundo: cor clara continua legível no tema
+  Escuro/Preto e cor escura no Claro/Linho.
+- **Como troca:** botão de paleta discreto no cabeçalho do painel
+  abre grade de cores com nome, toque de 44px, e "Padrão do tema"
+  para voltar. Cada painel guarda a própria cor só neste aparelho
+  (`dalet-panel-colors-v1`), independente dos outros e do tema
+  geral; identidade estável entre capítulos (ferramenta, ficha ou
+  rótulo sem números).
+- **Peso:** seletor e módulo de cores preguiçosos (2,93 kB +
+  6,15 kB); pacote inicial 363,90 → 364,71 kB, só a cola da casca.
+  Popup de referência e animações da casca intocados.
+- **Provas:** `npm run check` inteiro verde, com prova nova
+  `scripts/check-cores-painel.ts` (28 verificações: 15 cores,
+  contraste calculado cor a cor, persistência por painel, volta
+  ao padrão, identidade estável e alcance no código).
+- **Arquivos:** novos `src/dalet/ui/panelColors.ts`,
+  `src/dalet/ui/PanelColorPicker.tsx` e
+  `scripts/check-cores-painel.ts`; alterados
+  `src/dalet/ui/DaletBottomSheet.tsx`,
+  `src/dalet/workspace/WorkspaceHost.tsx`,
+  `ReaderStudyPanel.tsx`, `PassageDiscoverSheet.tsx`,
+  `BookChapterModal.tsx`, `BuscaDescobrirModule.tsx`,
+  `SyntaxWorkspaceView.tsx` (identidades estáveis), `package.json`
+  e esta seção.
+- **Limite:** sem prova visual nem no celular; toque no seletor,
+  grade no painel estreito e leitura em cada cor são conferência
+  do olho de Genildo depois de publicar. A cor salva entra logo
+  após abrir o painel (módulo preguiçoso), sem bloquear a leitura.
