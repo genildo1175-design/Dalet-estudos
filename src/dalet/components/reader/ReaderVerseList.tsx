@@ -103,7 +103,7 @@ interface ReaderVerseRowProps {
   /** Tamanho do subtítulo, % da letra do texto (menu Aa). */
   headingFontSizePercent: number;
   rowClass: string;
-  /** Alinhamento do texto (menu Aa); centralizado alarga a coluna. */
+  /** Alinhamento do texto (menu Aa); justificado alarga a coluna. */
   textAlignment: ReaderTextAlignment;
   /** Respiro acima deste versículo, já escalado pelo menu Aa. */
   verseGapPx: number;
@@ -696,11 +696,16 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
   const hasVerseMarker =
     isFavorite || hasNote || highlightTone !== 'none' || hasExtraContent;
   const textAlign =
-    textAlignment === 'centralizado'
-      ? 'center'
+    textAlignment === 'justificado'
+      ? 'justify'
       : textAlignment === 'direita'
         ? 'right'
         : 'left';
+  // Subtítulo: no justificado fica à esquerda, alinhado ao
+  // início do texto (justificar título curto não faz sentido);
+  // nos demais acompanha o alinhamento escolhido.
+  const headingTextAlign =
+    textAlignment === 'justificado' ? 'left' : textAlign;
   return (
       <div style={{ marginTop: isFirstVerse ? 0 : verseGapPx }}>
         {sectionHeading && (
@@ -711,15 +716,13 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                 ? 'text-[var(--dalet-reader-text)]'
                 : 'text-[var(--dalet-reader-heading)]'
             } ${
-              textAlignment === 'centralizado'
-                ? 'px-[46px] sm:px-[54px]'
-                : textAlignment === 'direita'
+              textAlignment === 'direita'
                   ? 'pl-1 pr-2 sm:pr-3'
                   : 'pl-[46px] sm:pl-[54px] pr-1'
             } leading-snug`}
             style={{
               fontSize: `${readerHeadingFontSizePx(fontSizePx, headingFontSizePercent)}px`,
-              textAlign,
+              textAlign: headingTextAlign,
               marginTop: `${((isFirstVerse ? 4 : 20) * headingSpacingPercent) / 100}px`,
               marginBottom: `${(8 * headingSpacingPercent) / 100}px`,
               scrollMarginTop:
