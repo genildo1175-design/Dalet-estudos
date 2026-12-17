@@ -214,12 +214,12 @@ afirmar(usaCapitularLeitura('Este capítulo apresenta'), 'com capitular: Este');
 afirmar(usaCapitularLeitura('“Depois destas coisas'), 'com capitular: “Depois');
 
 // Povos em texto completo (piloto Persas + lotes 1, 2, 3, 4, 5, 6,
-// 7 e 8, 17 dez 2026): 15 povos, metadado de Persas, Cananeus,
+// 7, 8 e 9, 17 dez 2026): 15 povos, metadado de Persas, Cananeus,
 // Filisteus, Amorreus, Assírios, Babilônios, Egípcios,
 // Hititas, Fenícios, Moabitas, Edomitas, Amonitas,
-// Midianitas e Gregos, cobertura calculada 14 de 15, textos
-// montam com palavras conferindo com o metadado e Romanos
-// sem texto, em estado honesto.
+// Midianitas, Gregos e Romanos, cobertura calculada 15 de 15
+// (Povos fechado), textos montam com palavras conferindo com
+// o metadado.
 const fontePovos = readFileSync(
   new URL('../src/dalet/civilizations/civilizationsData.ts', import.meta.url),
   'utf8',
@@ -230,18 +230,18 @@ const idsPovos = [...fontePovos.matchAll(/^ {4}id: '([a-z]+)',$/gm)].map(
 afirmar(idsPovos.length === 15, `15 povos no catálogo: ${idsPovos.length}`);
 afirmar(new Set(idsPovos).size === 15, '15 ids de povos únicos');
 afirmar(idsPovos.includes('persas'), 'persas está entre os 15');
-const COM_TEXTO = ['persas', 'cananeus', 'filisteus', 'amorreus', 'assirios', 'babilonios', 'egipcios', 'hititas', 'fenicios', 'moabitas', 'edomitas', 'amonitas', 'midianitas', 'gregos'];
+const COM_TEXTO = ['persas', 'cananeus', 'filisteus', 'amorreus', 'assirios', 'babilonios', 'egipcios', 'hititas', 'fenicios', 'moabitas', 'edomitas', 'amonitas', 'midianitas', 'gregos', 'romanos'];
 afirmar(
-  POVOS_TEXTO_COMPLETO_METAS.length === 14 &&
+  POVOS_TEXTO_COMPLETO_METAS.length === 15 &&
     COM_TEXTO.every((id) =>
       POVOS_TEXTO_COMPLETO_METAS.some((meta) => meta.povoId === id),
     ),
-  'metadado de texto completo: persas + lotes 1, 2, 3, 4, 5, 6, 7 e 8 (gregos)',
+  'metadado de texto completo: persas + lotes 1, 2, 3, 4, 5, 6, 7, 8 e 9 (romanos)',
 );
 const cobertura = coberturaTextoCompletoPovos(idsPovos.length);
 afirmar(
-  cobertura.comTexto === 14 && cobertura.total === 15,
-  `cobertura calculada 14 de 15: ${cobertura.comTexto} de ${cobertura.total}`,
+  cobertura.comTexto === 15 && cobertura.total === 15,
+  `cobertura calculada 15 de 15: ${cobertura.comTexto} de ${cobertura.total}`,
 );
 const metaPersas = metaTextoCompletoPovo('persas');
 afirmar(Boolean(metaPersas), 'metadado de persas existe');
@@ -317,8 +317,10 @@ afirmar(
     rotuloTemposPovo('midianitas', 1) ===
       'Resumo 1 min · Texto completo 11 min' &&
     rotuloTemposPovo('gregos', 1) ===
-      'Resumo 1 min · Texto completo 36 min',
-  'cartões dos 14 povos com texto: 19/23/9/11/29/11/61/36/38/11/8/10/11/36 min ao lado do Resumo',
+      'Resumo 1 min · Texto completo 36 min' &&
+    rotuloTemposPovo('romanos', 1) ===
+      'Resumo 1 min · Texto completo 35 min',
+  'cartões dos 15 povos com texto: 19/23/9/11/29/11/61/36/38/11/8/10/11/36/35 min ao lado do Resumo',
 );
 for (const id of idsPovos.filter((id) => !COM_TEXTO.includes(id))) {
   afirmar(
@@ -485,10 +487,10 @@ afirmar(
   palavrasPersas === metaPersas!.palavras,
   `palavras de persas conferem com o metadado: ${palavrasPersas}`,
 );
-// Lotes 1, 2, 3, 4, 5, 6, 7 e 8 (17 dez 2026): Cananeus,
+// Lotes 1, 2, 3, 4, 5, 6, 7, 8 e 9 (17 dez 2026): Cananeus,
 // Filisteus, Amorreus, Assírios, Babilônios, Egípcios,
 // Hititas, Fenícios, Moabitas, Edomitas, Amonitas,
-// Midianitas e Gregos montam
+// Midianitas, Gregos e Romanos montam
 // com títulos/parágrafos do
 // autor, palavras conferindo com o metadado e tempo da aba
 // completa das palavras reais. Babilônios não tem seção
@@ -507,6 +509,7 @@ const LOTE1 = [
   { id: 'amonitas', partes: 5, paragrafos: 12, minutos: 10, ano: '1901', autor: 'Kaufmann Kohler', conclusao: 'W. Max Müller e Kaufmann Kohler', paginas: '523–525', ultimo: 'Amonitas e judeus casam-se entre si. —Na literatura rabínica:' },
   { id: 'midianitas', partes: 2, paragrafos: 19, minutos: 11, ano: '1898–1904', autor: 'Arthur Thomas Chapman', paginas: '365–366', ultimo: 'Extensão e posição do território' },
   { id: 'gregos', partes: 15, paragrafos: 26, minutos: 36, ano: '1915', autor: 'William Arthur Heidel', paginas: '1294–1295', ultimo: '6. Religião helênica e helenística:' },
+  { id: 'romanos', partes: 25, paragrafos: 48, minutos: 35, ano: '1915', autor: 'George Henry Allen', conclusao: 'George H. Allen', paginas: '2618–2623', ultimo: 'LITERATURA.' },
 ];
 for (const esperado of LOTE1) {
   const meta = metaTextoCompletoPovo(esperado.id);

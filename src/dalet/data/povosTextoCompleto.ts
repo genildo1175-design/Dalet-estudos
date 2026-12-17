@@ -1,5 +1,5 @@
 /**
- * Povos em texto completo (piloto Persas + lotes 1 a 8,
+ * Povos em texto completo (piloto Persas + lotes 1 a 9,
  * 17 dez 2026).
  *
  * Registro leve e compartilhado: mora em data/ (core) porque as
@@ -19,11 +19,10 @@
  * Amorreus (lote 1) + Assírios e Babilônios (lote 2) +
  * Egípcios (lote 3), Hititas (lote 4), Fenícios (lote 5) e
  * Moabitas e Edomitas (lote 6), Amonitas e Midianitas
- * (lote 7, versões maiores: Jewish Encyclopedia e Hastings) e
- * Gregos (lote 8, três artigos de Heidel numa leitura só)
- * têm texto completo (14 de 15). O outro povo (Romanos)
- * não tem metadado aqui, e a tela mostra estado honesto sem
- * selo, sem crédito e sem promessa de data.
+ * (lote 7, versões maiores: Jewish Encyclopedia e Hastings),
+ * Gregos (lote 8, três artigos de Heidel numa leitura só) e
+ * Romanos (lote 9, artigo longo de Allen) têm texto
+ * completo (15 de 15, Povos fechado).
  */
 
 /** Aba escolhida nos Povos, salva no aparelho (vale nos dois lugares). */
@@ -181,6 +180,14 @@ export const POVOS_TEXTO_COMPLETO_METAS: PovoTextoCompletoMeta[] = [
     credito:
       'William Arthur Heidel (1868–1941), três artigos numa leitura só, na ordem: “GRECIANS; GREEKS” (pp. 1294–1295), “GREECE; GRAECIA” (pp. 1295–1297) e “HELLENISM; HELLENIST” (pp. 1371–1373), The International Standard Bible Encyclopaedia, edição de 1915, vol. II. Fonte antiga, de 1915: datas, teses e juízos são os do autor na época, sem atualização. Original em domínio público; tradução nossa.',
   },
+  {
+    povoId: 'romanos',
+    anoFonte: '1915',
+    palavras: 6285,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'George Henry Allen (1876–1950; a data da morte consta só de catálogos, sem obituário localizado), artigo “ROME”, The International Standard Bible Encyclopaedia, edição de 1915, vol. IV, pp. 2618–2623. Fonte antiga, de 1915: datas, teses e juízos são os do autor na época, sem atualização. Original em domínio público; tradução nossa.',
+  },
 ];
 
 const CARREGADORES: Record<
@@ -201,6 +208,7 @@ const CARREGADORES: Record<
   amonitas: () => import('./povos/amonitas'),
   midianitas: () => import('./povos/midianitas'),
   gregos: () => import('./povos/gregos'),
+  romanos: () => import('./povos/romanos'),
 };
 
 export function metaTextoCompletoPovo(
@@ -220,10 +228,10 @@ export function temTextoCompletoPovo(povoId: string): boolean {
  * a correção de 17 dez 2026: a linha dizia "fonte de 1915" para
  * todos, inclusive Amonitas (1901) e Midianitas (1898–1904),
  * porque o ano estava fixo no catálogo da Biblioteca. Agora o
- * ano sai do metadado de cada povo (anoFonte); povo novo, como
- * Romanos quando entrar, ganha a linha certa só de
- * declarar o ano da obra dele. Sem metadado devolve null: povo
- * ainda sem texto completo não ganha linha de tradução.
+ * ano sai do metadado de cada povo (anoFonte); povo novo ganha
+ * a linha certa só de declarar o ano da obra dele. Sem
+ * metadado devolve null: povo sem texto completo não ganha
+ * linha de tradução.
  */
 export function linhaFontePovo(povoId: string): string | null {
   const meta = metaTextoCompletoPovo(povoId);
