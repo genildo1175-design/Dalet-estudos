@@ -1065,15 +1065,45 @@ export function SatelliteAtlasView({
 
     // Recolorir o estilo vetorial em pergaminho/mar profundo, ou
     // restaurar a pintura original guardada na montagem.
-    const propsRecoloridas = [
-      'background-color', 'fill-color', 'fill-opacity', 'fill-outline-color',
-      'line-color', 'line-opacity', 'text-color', 'text-halo-color',
-      'text-halo-width', 'raster-opacity', 'raster-saturation',
-    ];
+    // Correção de 18 dez 2026 (verificação ao vivo): a base da
+    // terra é o background do estilo — ele estava azul-escuro e as
+    // coberturas translúcidas (mata, grama, parque) deixavam o
+    // norte ardósia, enquanto o deserto, opaco, ficava em areia.
+    // Agora a base é pergaminho e toda cobertura veste tons de
+    // areia quase opacos, com o relevo sombreado por cima.
+    // E a restauração só grava propriedade válida para o tipo da
+    // camada: gravar, por exemplo, background-color numa camada
+    // fill faz o MapLibre lançar erro e a página ficava em branco
+    // ao voltar do Mapa antigo para o Mapa.
+    const propsPorTipo: Record<string, string[]> = {
+      background: ['background-color', 'background-opacity'],
+      raster: [
+        'raster-opacity', 'raster-saturation', 'raster-brightness-min',
+        'raster-brightness-max', 'raster-contrast', 'raster-hue-rotate',
+      ],
+      fill: [
+        'fill-color', 'fill-opacity', 'fill-outline-color', 'fill-pattern',
+        'fill-antialias',
+      ],
+      'fill-extrusion': [
+        'fill-extrusion-color', 'fill-extrusion-opacity',
+        'fill-extrusion-base', 'fill-extrusion-height',
+      ],
+      line: ['line-color', 'line-opacity', 'line-width', 'line-gap-width'],
+      symbol: [
+        'text-color', 'text-halo-color', 'text-halo-width', 'text-halo-blur',
+        'icon-color', 'icon-halo-color', 'icon-halo-width', 'icon-opacity',
+      ],
+      circle: ['circle-color', 'circle-opacity', 'circle-stroke-color'],
+      heatmap: ['heatmap-opacity'],
+      hillshade: ['hillshade-exaggeration'],
+    };
     for (const [layerId, original] of estiloOriginalRef.current) {
-      if (!map.getLayer(layerId)) continue;
+      const layer = map.getStyle().layers?.find((l) => l.id === layerId);
+      if (!layer) continue;
+      const validas = propsPorTipo[layer.type] ?? [];
       if (!antigo) {
-        for (const prop of propsRecoloridas) {
+        for (const prop of validas) {
           map.setPaintProperty(
             layerId,
             prop as never,
@@ -1087,16 +1117,18 @@ export function SatelliteAtlasView({
         );
         continue;
       }
-      const layer = map.getStyle().layers?.find((l) => l.id === layerId);
-      if (!layer) continue;
       const id = layerId.toLowerCase();
-      // Detalhe moderno fora: ruas menores, pontos de interesse e
-      // números de casa não combinam com o mapa antigo.
+      // Detalhe moderno fora: ruas menores, pontos de interesse,
+      // números de casa, escudos de rodovia e setas de mão única
+      // não combinam com o mapa antigo.
       if (
         id.startsWith('road_minor') || id.startsWith('road_service') ||
         id.startsWith('road_path') || id.startsWith('road_track') ||
+        id.startsWith('tunnel_') || id.startsWith('bridge_') ||
         id.startsWith('poi') || id.includes('housenumber') ||
-        id.startsWith('aeroway')
+        id.startsWith('aeroway') || id.startsWith('airport') ||
+        id.includes('shield') || id.includes('one_way') ||
+        id.startsWith('highway-name')
       ) {
         map.setLayoutProperty(layerId, 'visibility', 'none');
         continue;
@@ -1107,38 +1139,70 @@ export function SatelliteAtlasView({
         (original.visibility ?? 'visible') as 'visible' | 'none',
       );
       if (layer.type === 'background') {
-        map.setPaintProperty(layerId, 'background-color', '#0a2e44');
+        // Base da terra em pergaminho; o mar vem da camada water.
+        map.setPaintProperty(layerId, 'background-color', '#d8bd8a');
+        map.setPaintProperty(layerId, 'background-opacity', 1);
       } else if (layer.type === 'raster') {
-        map.setPaintProperty(layerId, 'raster-opacity', 0.22);
-        map.setPaintProperty(layerId, 'raster-saturation', -0.25);
+        // Relevo natural do estilo, bem lavado, só como textura.
+        map.setPaintProperty(layerId, 'raster-opacity', 0.16);
+        map.setPaintProperty(layerId, 'raster-saturation', -0.85);
+        map.setPaintProperty(layerId, 'raster-brightness-min', 0.35);
+        map.setPaintProperty(layerId, 'raster-contrast', -0.15);
       } else if (layer.type === 'fill') {
+        // Padrão de desenho (pântano, área de pedestre) sai: a cor
+        // de areia manda, sem textura moderna por cima.
+        map.setPaintProperty(layerId, 'fill-pattern', undefined as never);
         if (id === 'water') {
           map.setPaintProperty(layerId, 'fill-color', '#0d3d5c');
           map.setPaintProperty(layerId, 'fill-opacity', 1);
-        } else if (id.includes('wood')) {
-          map.setPaintProperty(layerId, 'fill-color', '#b7a06b');
-          map.setPaintProperty(layerId, 'fill-opacity', 0.45);
+          map.setPaintProperty(layerId, 'fill-outline-color', '#d9b96a');
+        } else if (id.includes('wood') || id.includes('park')) {
+          map.setPaintProperty(layerId, 'fill-color', '#c9ad74');
+          map.setPaintProperty(layerId, 'fill-opacity', 0.85);
+          map.setPaintProperty(layerId, 'fill-outline-color', '#a07c3f');
+        } else if (id.includes('grass') || id.includes('cemetery') ||
+                   id.includes('pitch') || id.includes('track')) {
+          map.setPaintProperty(layerId, 'fill-color', '#d3b982');
+          map.setPaintProperty(layerId, 'fill-opacity', 0.9);
+        } else if (id.includes('ice') || id.includes('wetland')) {
+          map.setPaintProperty(layerId, 'fill-color', '#e6d7b4');
+          map.setPaintProperty(layerId, 'fill-opacity', 0.95);
         } else if (id.includes('sand')) {
-          map.setPaintProperty(layerId, 'fill-color', '#e3c98f');
+          map.setPaintProperty(layerId, 'fill-color', '#e9d29c');
+          map.setPaintProperty(layerId, 'fill-opacity', 1);
         } else if (id.includes('building')) {
-          map.setPaintProperty(layerId, 'fill-color', '#bfa06e');
+          map.setPaintProperty(layerId, 'fill-color', '#c4a26d');
+          map.setPaintProperty(layerId, 'fill-opacity', 0.95);
           map.setPaintProperty(layerId, 'fill-outline-color', '#8a6a35');
         } else {
-          map.setPaintProperty(layerId, 'fill-color', '#d8bd8a');
-          map.setPaintProperty(layerId, 'fill-opacity', 0.55);
+          // Residencial, hospital, escola e qualquer outra
+          // cobertura: pergaminho quase opaco, sem escapar.
+          map.setPaintProperty(layerId, 'fill-color', '#dec491');
+          map.setPaintProperty(layerId, 'fill-opacity', 0.92);
+          map.setPaintProperty(layerId, 'fill-outline-color', '#b28c4e');
         }
+      } else if (layer.type === 'fill-extrusion') {
+        map.setPaintProperty(layerId, 'fill-extrusion-color', '#c4a26d');
+        map.setPaintProperty(layerId, 'fill-extrusion-opacity', 0.85);
       } else if (layer.type === 'line') {
         if (id.startsWith('waterway')) {
           map.setPaintProperty(layerId, 'line-color', '#2a6b8a');
+          map.setPaintProperty(layerId, 'line-opacity', 0.9);
         } else if (id.includes('boundary')) {
           map.setPaintProperty(layerId, 'line-color', '#8a6a35');
-          map.setPaintProperty(layerId, 'line-opacity', 0.7);
+          map.setPaintProperty(layerId, 'line-opacity', 0.75);
+        } else if (id.includes('park')) {
+          map.setPaintProperty(layerId, 'line-color', '#a07c3f');
+          map.setPaintProperty(layerId, 'line-opacity', 0.6);
         } else if (id.includes('casing')) {
-          map.setPaintProperty(layerId, 'line-color', '#8a6a35');
+          map.setPaintProperty(layerId, 'line-color', '#a07c3f');
+          map.setPaintProperty(layerId, 'line-opacity', 0.55);
         } else if (id.startsWith('road')) {
-          map.setPaintProperty(layerId, 'line-color', '#e8d5a8');
+          map.setPaintProperty(layerId, 'line-color', '#efe0ba');
+          map.setPaintProperty(layerId, 'line-opacity', 0.8);
         } else {
           map.setPaintProperty(layerId, 'line-color', '#a07c3f');
+          map.setPaintProperty(layerId, 'line-opacity', 0.7);
         }
       } else if (layer.type === 'symbol') {
         const agua = id.includes('water') || id.includes('marine') || id.includes('ocean');
@@ -1148,9 +1212,17 @@ export function SatelliteAtlasView({
           'text-halo-color',
           agua ? 'rgba(10,46,68,0.85)' : '#f3e2b8',
         );
-        map.setPaintProperty(layerId, 'text-halo-width', 1.2);
+        map.setPaintProperty(layerId, 'text-halo-width', 1.4);
+        map.setPaintProperty(layerId, 'text-halo-blur', 0.4);
+        map.setPaintProperty(layerId, 'icon-color', '#8a6a35');
+        map.setPaintProperty(layerId, 'icon-halo-color', '#f3e2b8');
+        map.setPaintProperty(layerId, 'icon-halo-width', 1);
       }
     }
+    // Troca de fundo nunca deixa a tela sem desenho: pede um
+    // redesenho imediato depois de recolorir/restaurar e do
+    // terreno ligar/desligar, em qualquer ordem de troca.
+    map.triggerRepaint();
   }, []);
 
   const drawRoutes = useCallback(() => {

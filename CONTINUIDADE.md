@@ -6313,3 +6313,40 @@ Preparado localmente, sem publicar, a pedido de Genildo.
   esculpida à mão e o card desenhado na imagem; aqui é mapa real,
   arrastável e aproximável, com lugares nas coordenadas certas,
   vestindo o estilo antigo.
+
+## Mapa antigo: pergaminho em toda a terra e troca sem tela branca (18 dez 2026, 17:13 -03, preparado localmente)
+
+- Verificação visual ao vivo do fundo publicado (captura
+  1920 × 959) mostrou dois defeitos, e Genildo aprovou preparar a
+  correção localmente, sem publicar.
+- **Terra escura no norte — causa:** a base da terra é o
+  `background` do estilo vetorial, que estava azul-escuro
+  (`#0a2e44`); as coberturas translúcidas (mata, grama, parque)
+  deixavam Europa e Turquia em ardósia/castanho-esverdeado,
+  enquanto o deserto do sul, com areia opaca, ficava em
+  pergaminho. **Correção no conjunto:** base em pergaminho
+  (`#d8bd8a`), toda cobertura em tons de areia quase opacos
+  (mata/parque, grama, gelo, pântano, residencial e demais usos,
+  prédios e extrusão 3D), padrão de desenho removido, relevo
+  natural do estilo bem lavado como textura, relevo sombreado
+  por cima, mar azul-escuro, costa dourada e nomes em marrom
+  sobre halo de pergaminho em todos os zooms e regiões; detalhe
+  moderno fora também em túneis, pontes, escudos e setas.
+- **Tela branca ao voltar ao Mapa — causa:** a restauração
+  gravava todas as propriedades recoloridas em todas as camadas,
+  inclusive propriedade inválida para o tipo da camada (por
+  exemplo `background-color` numa camada `fill`), o que faz o
+  MapLibre lançar erro e derrubar a tela. **Correção:** a
+  restauração só grava propriedade válida para o tipo de cada
+  camada e a troca de fundo pede redesenho imediato
+  (`triggerRepaint`), valendo para qualquer ordem de troca entre
+  Mapa, Mapa antigo, Relevo e Satélite, sem perder era, rota ou
+  painel. Inclinação, bússola, escolha persistida, leveza,
+  crédito visível e falha honesta mantidos.
+- **Provas e limites honestos:** 3 verificações novas na prova da
+  Linha do Tempo (base em pergaminho e coberturas em areia,
+  restauração só com propriedade válida, redesenho na troca) e
+  `npm run check` inteiro verde. Publicação aprovada por Genildo
+  em 18 dez 2026 às 17:18 -03. **Não testado:** celular e web de
+  Genildo — o pergaminho em toda a terra e a troca repetida de
+  fundos no aparelho só o olho dele prova.

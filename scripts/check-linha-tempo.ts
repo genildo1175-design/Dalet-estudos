@@ -1046,9 +1046,9 @@ check('Mapa antigo ao lado de Mapa, Relevo e Satélite, no mapa único',
   atlas.includes("type BasemapMode = 'mapa' | 'antigo' | 'relevo' | 'satelite'") &&
   atlas.includes('Tipos de mapa: Mapa, Mapa antigo, Relevo ou Satélite'));
 check('pergaminho sobre mar profundo, costa dourada e relevo sombreado',
-  atlas.includes("'background-color', '#0a2e44'") &&
+  atlas.includes("'background-color', '#d8bd8a'") &&
   atlas.includes("'fill-color', '#0d3d5c'") &&
-  atlas.includes("'fill-color', '#d8bd8a'") &&
+  atlas.includes("'fill-color', '#dec491'") &&
   atlas.includes("'dalet-antigo-costa'") &&
   atlas.includes("type: 'hillshade'") &&
   atlas.includes("'hillshade-shadow-color': '#5a3d1e'"));
@@ -1072,5 +1072,26 @@ check('marcadores dourados e falha do fundo volta com aviso honesto',
 check('outros fundos restauram a pintura original do estilo',
   atlas.includes('estiloOriginalRef') &&
   atlas.includes('Pintura original do estilo'));
+/* Correção do Mapa antigo (18 dez 2026, 17:13): terra em
+   pergaminho em toda região e troca de fundo sem tela branca. */
+check('base da terra em pergaminho e coberturas quase opacas em areia',
+  atlas.includes("'background-color', '#d8bd8a'") &&
+  !atlas.includes("'background-color', '#0a2e44'") &&
+  atlas.includes("'fill-color', '#c9ad74'") &&
+  atlas.includes("'fill-opacity', 0.85") &&
+  atlas.includes("'fill-color', '#dec491'") &&
+  atlas.includes("'fill-opacity', 0.92") &&
+  atlas.includes("'fill-pattern', undefined") &&
+  atlas.includes("'fill-extrusion-color', '#c4a26d'") &&
+  atlas.includes("'raster-saturation', -0.85"));
+check('restauração só grava propriedade válida do tipo da camada',
+  atlas.includes('propsPorTipo') &&
+  atlas.includes("background: ['background-color', 'background-opacity']") &&
+  atlas.includes('const validas = propsPorTipo[layer.type] ?? []') &&
+  atlas.includes('for (const prop of validas)') &&
+  !atlas.includes('for (const prop of propsRecoloridas)'));
+check('troca de fundo pede redesenho imediato, sem tela branca',
+  atlas.includes('map.triggerRepaint()') &&
+  atlas.includes('map.setTerrain(null)'));
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);
