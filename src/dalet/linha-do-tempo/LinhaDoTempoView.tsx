@@ -121,7 +121,7 @@ export function LinhaDoTempoView({
 
   return (
     <div
-      className="relative mx-auto w-full max-w-[1440px] overflow-x-hidden rounded-3xl px-2 py-3 sm:px-5 sm:py-4"
+      className="relative mx-auto w-full max-w-[1440px] overflow-x-hidden rounded-3xl px-2 py-2 sm:px-5 sm:py-4"
       style={{
         backgroundImage: `linear-gradient(rgba(23,18,8,0.86), rgba(23,18,8,0.72) 38%, rgba(23,18,8,0.92)), url(${FUNDO_TEMPO})`,
         backgroundSize: 'cover',
@@ -129,14 +129,16 @@ export function LinhaDoTempoView({
         backgroundAttachment: 'fixed',
       }}
     >
-      {/* Cabeçalho enxuto no celular (prints de Genildo): título
-          curto e a cena ganha a tela; a apresentação completa só
-          aparece na web. */}
-      <header className="space-y-1 sm:space-y-2">
+      {/* Primeira tela do celular sem rolagem (print de Genildo):
+          do título aos botões de pausar/acelerar tudo aparece ao
+          abrir — título menor, botões de cima menores, busca e
+          eras contidas e cena mais baixa. A apresentação completa
+          só aparece na web; a lista de eventos rola depois. */}
+      <header className="space-y-0.5 sm:space-y-2">
         <p className="hidden text-[11px] font-bold uppercase tracking-[0.16em] text-amber-300 sm:block">
           Da criação aos dias de hoje
         </p>
-        <h2 className="text-lg font-bold text-amber-50 sm:text-2xl">
+        <h2 className="text-base font-bold leading-tight text-amber-50 sm:text-2xl">
           Linha do Tempo Bíblica
         </h2>
         <p className="hidden max-w-[760px] text-sm leading-relaxed text-amber-50/90 sm:block">
@@ -149,7 +151,7 @@ export function LinhaDoTempoView({
 
       {/* Dois modelos, escolha persistida */}
       <div
-        className="mt-2 grid grid-cols-2 gap-1.5 sm:mt-4 sm:gap-2"
+        className="mt-1.5 grid grid-cols-2 gap-1.5 sm:mt-4 sm:gap-2"
         role="tablist"
         aria-label="Modelo da linha do tempo"
       >
@@ -165,7 +167,7 @@ export function LinhaDoTempoView({
             role="tab"
             aria-selected={modelo === id}
             onClick={() => trocarModelo(id)}
-            className={`inline-flex h-[44px] items-center justify-center rounded-xl px-2 text-[13px] font-bold sm:h-[48px] sm:px-3 sm:text-sm ${
+            className={`inline-flex h-[40px] items-center justify-center rounded-xl px-2 text-xs font-bold sm:h-[48px] sm:px-3 sm:text-sm ${
               modelo === id
                 ? 'bg-[#2C3B24] text-white'
                 : 'border border-amber-100/40 bg-black/45 text-amber-50'
@@ -177,27 +179,27 @@ export function LinhaDoTempoView({
       </div>
 
       {/* Busca */}
-      <label className="mt-2 block sm:mt-3">
+      <label className="mt-1.5 block sm:mt-3">
         <span className="sr-only">Buscar na linha do tempo</span>
         <input
           type="search"
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
           placeholder="Buscar na linha do tempo…"
-          className="h-[44px] w-full max-w-full rounded-xl border border-[#C9D2C0] bg-white px-3 text-base sm:px-4"
+          className="h-[40px] w-full max-w-full rounded-xl border border-[#C9D2C0] bg-white px-3 text-sm sm:h-[44px] sm:px-4 sm:text-base"
         />
       </label>
 
       {/* Faixa de eras: rola por dentro, nunca a página */}
       <div
-        className="mt-2 flex max-w-full gap-1.5 overflow-x-auto pb-1.5 sm:mt-3 sm:gap-2 sm:pb-2"
+        className="mt-1.5 flex max-w-full gap-1.5 overflow-x-auto pb-1 sm:mt-3 sm:gap-2 sm:pb-2"
         aria-label="Filtrar por era"
       >
         <button
           type="button"
           onClick={() => escolherEra('todas')}
           aria-pressed={eraId === 'todas'}
-          className={`inline-flex h-[44px] shrink-0 items-center rounded-full px-3 text-xs font-semibold sm:px-4 sm:text-sm ${
+          className={`inline-flex h-[40px] shrink-0 items-center rounded-full px-2.5 text-[11px] font-semibold sm:h-[44px] sm:px-4 sm:text-sm ${
             eraId === 'todas'
               ? 'bg-[#2C3B24] text-white'
               : 'border border-amber-100/40 bg-black/45 text-amber-50'
@@ -211,7 +213,7 @@ export function LinhaDoTempoView({
             type="button"
             onClick={() => escolherEra(era.id)}
             aria-pressed={eraId === era.id}
-            className={`inline-flex h-[44px] shrink-0 items-center rounded-full px-3 text-xs font-semibold sm:px-4 sm:text-sm ${
+            className={`inline-flex h-[40px] shrink-0 items-center rounded-full px-2.5 text-[11px] font-semibold sm:h-[44px] sm:px-4 sm:text-sm ${
               eraId === era.id
                 ? 'text-white'
                 : 'border border-amber-100/40 bg-black/45 text-amber-50'
@@ -223,7 +225,7 @@ export function LinhaDoTempoView({
         ))}
       </div>
 
-      <section className="mt-1.5 rounded-2xl border border-amber-100/25 bg-black/35 p-1 sm:mt-2 sm:p-3">
+      <section className="mt-1 rounded-2xl border border-amber-100/25 bg-black/35 p-1 sm:mt-2 sm:p-3">
         {modelo === 'mapa' ? (
           <>
             <p className="mb-2 hidden px-1 text-sm text-amber-50/90 sm:block">
@@ -257,7 +259,7 @@ export function LinhaDoTempoView({
       </section>
 
       {/* Lista de eventos do filtro */}
-      <section className="mt-4 sm:mt-5" aria-label="Eventos da linha do tempo">
+      <section className="mt-3 sm:mt-5" aria-label="Eventos da linha do tempo">
         <h3 className="text-sm font-bold text-amber-50 sm:text-base">
           {eraId !== 'todas' ? eraPorId.get(eraId)?.titulo : 'Todos os eventos'}
         </h3>

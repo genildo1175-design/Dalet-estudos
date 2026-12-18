@@ -5441,3 +5441,93 @@ linha da perspectiva sem profundidade de verdade. Correção preparada
   testado:** o celular de Genildo além dos prints que motivaram a
   correção — cards lado a lado, barra de controles e cabeçalho
   no aparelho só o olho dele prova.
+
+## Linha do Tempo: três cards pequenos ligados pela linha (18 dez 2026, 11:27)
+
+- Pedido de Genildo depois de ver o desenho horizontal publicado
+  no celular: cards bem menores, cabendo **3 cards inteiros na
+  tela do celular** na horizontal, não colados — um espacinho
+  pequeno entre um e outro, e nesse espaço uma linha mostrando a
+  linha do tempo, ligando um card ao outro; imagem bem pequena,
+  mostrando a imagem de fundo atrás, passando na horizontal.
+- **Geometria medida do palco** (`ResizeObserver` em
+  `PerspectivaTempo.tsx`): respiro de 10px no celular (14px na
+  web) entre os cards e nas margens; largura do card =
+  (palco − 4 × respiro) / 3, com teto de 230px na web (três ou
+  mais visíveis, sem card gigante). Em 320/360/390/430px os três
+  cabem inteiros, sem corte (orçamento na prova); cena de 280px
+  no celular e 360px na web, cards de 196/232px de altura,
+  imagem ocupando 46% do card, título e data legíveis mesmo
+  pequenos (era só na web, data sempre), rosto inteiro pelo ponto
+  focal. Principal com destaque discreto (borda dourada), sem
+  crescer a ponto de empurrar os vizinhos; só quem entra ou sai
+  pelas pontas apaga.
+- **Linha horizontal ligando os cards:** linha fina dourada de
+  2px atrás dos cards, na altura deles, aparecendo nos
+  espacinhos entre um e outro. Nada a ver com a linha brilhosa
+  diagonal removida: sem diagonal, nós coloridos ou pontinhos;
+  a imagem de fundo continua visível atrás e em volta, com
+  overlay escuro.
+- Mantidos movimento contínuo e lento com velocidade −/+ e
+  pausar/continuar persistidos, arrastar com o dedo (passo medido
+  do card), tocar pausa e abre o assunto, fechar retoma,
+  controles numa fileira, cabeçalho enxuto, popup/tela cheia
+  enciclopédia/janela flutuante com persistência e detalhes em
+  tela cheia sem duplicar, mapa único com 7 rotas, eras/busca/
+  filtro, dados completos, sem bastidores, `prefers-reduced-motion`.
+- **Provas e limites honestos:** prova da Linha do Tempo com as
+  verificações novas dos três cards e da linha ligando, e
+  `npm run check` inteiro verde. Preparado localmente,
+  aguardando aprovação dele para publicar; nada enviado ao
+  GitHub, sem deploy e sem SQL nesta etapa. **Não testado:** o
+  celular de Genildo — três cards, linha nos espaços e fundo
+  visível no aparelho só o olho dele prova.
+
+## Linha do Tempo: dois cards, primeira tela e controles na tela cheia (18 dez 2026, 11:32)
+
+- Correções de Genildo com print do celular, sobre o desenho de
+  três cards ainda não publicado: no celular **dois cards**
+  passando fica bom (três ficaria pequeno demais); título,
+  dizeres, busca, chips e cena estavam grandes e empurravam os
+  controles para baixo da dobra, obrigando a rolar puxando para
+  cima; botões de cima (Mapa/Cards) e funções de
+  adiantar/acelerar/diminuir menores no celular; em tela cheia os
+  botões de ligar/pausar e acelerar têm que aparecer dentro dela.
+- **Dois cards inteiros no celular** lado a lado na horizontal,
+  geometria medida do palco (`ResizeObserver`): respiro de 10px
+  entre eles e nas margens, largura = (palco − 3 × respiro) / 2
+  (card de ~133px em tela de 320px até ~188px em 430px), linha
+  horizontal fina atrás aparecendo no espacinho e ligando os
+  dois, imagem pequena com o fundo visível atrás e em volta,
+  principal com borda dourada sem empurrar o vizinho, os dois
+  tocáveis abrindo o assunto. Na web, três a cinco visíveis com
+  o mesmo respiro e teto de 230px, sem card gigante. Movimento
+  contínuo e lento, velocidade −/+ e pausar/continuar persistidos,
+  arrastar com o dedo, tocar pausa e abre, fechar retoma.
+- **Primeira tela do celular sem rolagem:** título menor
+  (16px), alternância Mapa/Cards, busca e chips de era de 40px
+  com fonte menor, cena de 224px (320px na web) e cards de
+  176px de altura. Orçamento: ~442px do título aos controles;
+  mesmo somando barras do aplicativo e do navegador, cabe na
+  altura típica do celular dele. A lista de eventos continua
+  abaixo, rolando depois.
+- **Controles menores e em tela cheia:** barra numa fileira só
+  com botões de 40px no celular (44px na web) — anterior,
+  pausar/continuar, velocidade −/+ com contador e próximo. Em
+  tela cheia a barra fica **sobre a cena, embaixo**, dentro da
+  tela cheia no celular e na web, sem precisar sair nem rolar;
+  detalhes ao tocar no card continuam abrindo dentro dela, sem
+  duplicar.
+- Mantidos fundo sem dizeres com overlay e sem diagonal/
+  pontinhos, popup/enciclopédia/janela flutuante com
+  persistência, mapa único com 7 rotas, eras/busca/filtro, dados
+  completos, sem bastidores, `prefers-reduced-motion`, rosto
+  inteiro, sem rolagem horizontal da página.
+- **Provas e limites honestos:** prova da Linha do Tempo em 116
+  verificações (dois cards com respiro e linha, orçamento de
+  altura da primeira tela, controles menores, controles dentro
+  da tela cheia) e `npm run check` inteiro verde. Publicação
+  aprovada por Genildo em 18 dez 2026 às 11:36 -03. **Não
+  testado:** o celular de Genildo além do print que motivou —
+  dois cards, primeira tela sem rolar e controles na tela cheia
+  no aparelho só o olho dele prova.
