@@ -4868,3 +4868,101 @@ SHA-256 antes e depois (iguais).
 - Publicação aprovada por Genildo em 17 dez 2026 às 22:23
   -03. Lote 0003 do Henry segue **LOCAL**, aguardando
   aprovação própria para rodar, fora desta etapa.
+
+## Barra superior do Leitor simplificada no celular (17 dez 2026, prints de Genildo às 22:27 -03)
+
+Preparada localmente sobre a `main` publicada `6df0534` e
+publicada com aprovação de Genildo em 17 dez 2026 às 22:30 -03,
+sem SQL. A cópia
+local segue misturando arquivos já publicados (não foi resetada).
+Lote 0003 do Henry segue **LOCAL**, aguardando aprovação própria
+para rodar, fora desta etapa; os 4 SQL em
+`supabase/data/henry-completo/lote-0003-genesis-3-parte-01.sql` a
+`parte-04.sql` ficaram intactos, conferidos por SHA-256 antes e
+depois (iguais).
+
+### Causa da sobreposição
+
+A fileira do meio era uma grade `1fr_auto_1fr`: colunas laterais
+iguais, mas o conteúdo da esquerda (círculo do א/α de 44px + vão
++ balão do ARC com largura livre do `select`) passava da largura
+da coluna e vazava por cima do balão das setas — item de grade
+não encolhe o conteúdo que transborda. Com a nota da música no
+centro, as colunas laterais encolhiam ainda mais.
+
+### O que saiu e como ficou
+
+- **Sem balões na fileira do meio (celular):** א/α, ARC e setas
+  de capítulo são controles limpos, sem borda nem fundo, com
+  toque de 44px. O א/α ligado se mostra pelo traço dourado
+  embaixo da letra (sem o círculo grande); o ARC tem largura
+  fixa de 64px. A grade virou `auto_minmax(0,1fr)_auto`: os
+  lados têm a largura do conteúdo e só o centro encolhe, então
+  nada sobrepõe em largura nenhuma e a nota da música, ao
+  aparecer no centro, não move os lados. Orçamento no Estudo:
+  44 + 4 + 64 + 88 = 200px fixos; sobram ≥44px para a nota em
+  320/360/390/430px. No Simples (sem א/α): ARC à esquerda,
+  setas à direita, nas mesmas margens, sem os balões largos.
+- **Sem subtítulo duplicado:** saiu o "ARC · 31 versículos"
+  debaixo do título no celular e o equivalente no computador
+  ("31 versículos · Almeida Revista e Corrigida"). A versão fica
+  só no controle ARC/CVC. A contagem de versículos continua no
+  painel de contexto do Modo Estudo ("Capítulo em foco: N
+  versículos neste capítulo"); no Modo Simples ela não aparece
+  mais na tela do capítulo (o último versículo numerado segue
+  no texto). Título do celular um degrau maior (21px), sozinho
+  na fileira, truncando sem quebrar (ex.: 1 Tessalonicenses).
+- **Sem estrela na barra superior:** saiu o botão de favoritos
+  da fileira 3 (ficam anotar, busca, áudio, Aa e recolher,
+  distribuídos por igual nas margens). Favoritar continua pela
+  estrela da barrinha do versículo, pela ferramenta Favorito da
+  barra de anotações (com "Ver favoritos e anotações salvas") e
+  por "Favoritos e salvos" na chave de boca do Estudo.
+  Favoritos salvos intactos, mesma chave
+  `dalet_reader_favorites_v1`; nenhuma chave nova e nenhuma
+  opção salva perdida. A prop `openPanelTab` do cabeçalho, que
+  só a estrela usava, saiu junto.
+- **Computador, mesma limpeza sem redesenho:** saíram os balões
+  das setas de capítulo e da fileira de ferramentas (controles
+  limpos, mesmos tamanhos e nomes) e o subtítulo; estrela já
+  não havia na barra do computador. Interruptor Modo Estudo e
+  botão de recolher seguem como estavam.
+- **Altura:** celular igual, 141,2px (3 fileiras de 44px de
+  toque + respiros) — menor que isso cortaria o toque de 44px;
+  o ganho é visual (sem balões nem subtítulo). No computador o
+  bloco do título perde a linha do subtítulo (~18px onde ele
+  mandava na altura). Faixa recolhida, temas claro/escuro,
+  painel colorido, celular deitado, tablet e Workspace
+  estreito/largo usam as mesmas fileiras e tokens; ponto
+  dourado da chave de boca segue explicado no nome e no título.
+
+### Arquivos da etapa
+
+- `src/dalet/components/reader/ReaderChapterHeader.tsx`,
+  `src/dalet/modules/LeituraBiblicaModule.tsx` (sai a prop que
+  só a estrela usava), `scripts/check-caderno.ts` (prova
+  estendida) e esta seção. Sem SQL, conta, gasto, chave, `.env`,
+  `node_modules/`, `dist/`, prints, binários nem `package-lock`
+  na lista.
+
+### Provas e limites honestos
+
+- `npm run check` inteiro verde, com a prova do Caderno em 135
+  verificações (127 anteriores + 8 novas: fileira do meio sem
+  balão com traço do ligado, sem sobreposição em
+  320/360/390/430px com e sem música, sem subtítulo duplicado
+  nos dois tamanhos, contagem no painel de contexto, sem
+  estrela na barra, favoritar alcançável pelos três caminhos,
+  favoritos na mesma chave sem chave nova e computador sem
+  balão nem subtítulo; verificações anteriores ajustadas para
+  5 ferramentas na fileira 3 e a grade nova).
+- **Não testado:** prova visual (nem em computador) e o celular
+  de Genildo — só o olho dele prova a barra limpa em Gênesis 1
+  nos dois modos, título longo, música tocando sem deslocar
+  nada, celular deitado, tablet, letra grande (115%/140%),
+  temas claro/escuro e painel colorido, faixa recolhida e
+  Workspace estreito/largo. O que só o olho prova não foi
+  declarado feito.
+- Publicação aprovada por Genildo em 17 dez 2026 às 22:30
+  -03. Lote 0003 do Henry segue **LOCAL**, aguardando
+  aprovação própria para rodar, fora desta etapa.
