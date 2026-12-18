@@ -588,7 +588,7 @@ check('print do celular: barrinha quebra sem cortar Estudo & Exegese',
   listaVersiculos.includes('Estudo &amp; Exegese'));
 check('print do celular: cabeçalho sem quebrar Gênesis 1 nem cortar ARC',
   cabecalho.includes('truncate whitespace-nowrap') &&
-  cabecalho.includes('whitespace-nowrap text-[12px]') &&
+  cabecalho.includes('text-[21px]') &&
   !cabecalho.includes('break-words'));
 
 /* Barra superior do Leitor organizada no celular (print de
@@ -605,17 +605,17 @@ check('barra do celular: três fileiras de 44px, sem altura em rem misturada',
   !/className=\{`[^`]*\bh-(9|10|11)\b/.test(secaoCelular) &&
   setaVoltar.includes('h-[44px] w-[44px]'));
 check('barra do celular: fileira 2 organizada, nota no centro sem mover os lados',
-  secaoCelular.includes('grid-cols-[1fr_auto_1fr]') &&
+  secaoCelular.includes('grid-cols-[auto_minmax(0,1fr)_auto]') &&
   secaoCelular.includes('justify-self-start') &&
-  secaoCelular.includes('justify-self-center') &&
+  secaoCelular.includes('flex min-w-0 items-center justify-center') &&
   secaoCelular.includes('justify-self-end') &&
   !secaoCelular.includes('justify-end gap-1.5'));
 check('barra do celular: ferramentas por igual, margens encostadas, sem rolagem horizontal',
   secaoCelular.includes('items-center justify-between') &&
-  (secaoCelular.match(/max-w-\[44px\] flex-1/g) ?? []).length === 6 &&
+  (secaoCelular.match(/max-w-\[44px\] flex-1/g) ?? []).length === 5 &&
   !secaoCelular.includes('overflow-x'));
 check('barra do celular: nenhuma ferramenta some nem duplica, tudo com nome',
-  ['Favoritos e versículos salvos', 'Abrir modo de anotações',
+  ['Abrir modo de anotações',
    'Palavra na Bíblia — onde a palavra aparece',
    'Capítulo anterior', 'Próximo capítulo',
    'Leitura — tamanho da letra e aparência',
@@ -624,8 +624,8 @@ check('barra do celular: nenhuma ferramenta some nem duplica, tudo com nome',
    'Ligar o original embaixo de cada versículo',
    'Ferramentas de estudo'].every((nome) =>
     secaoCelular.split(nome).length - 1 >= 1) &&
-  (secaoCelular.match(/aria-label=/g) ?? []).length >= 11 &&
-  (secaoCelular.match(/title=/g) ?? []).length >= 11);
+  (secaoCelular.match(/aria-label=/g) ?? []).length >= 10 &&
+  (secaoCelular.match(/title=/g) ?? []).length >= 10);
 check('ponto dourado explicado: conteúdo extra do versículo em foco',
   secaoCelular.includes('ponto dourado: conteúdo extra para') &&
   cabecalho.includes('selectedVerseNumber ?? focusedVerseNumber ?? verses[0]?.number') &&
@@ -640,11 +640,11 @@ check('barra do celular não rouba texto: 141,2px contra 151,8px de antes',
   Math.abs(alturaAgora - 141.2) < 0.01 && alturaAgora < alturaAntes &&
   leitor.includes("'border-b border-[var(--dalet-border)] pb-1 pt-1 lg:pb-2 lg:pt-2'"));
 /* Largura: em 320px (conteúdo 320 − 2 × 18,4 = 283,2px) a fileira
-   de ferramentas cabe com 6 toques de 44px e vãos iguais; em
-   360px os vãos são (323,2 − 264) / 5 = 11,8px. */
+   de ferramentas cabe com 5 toques de 44px e vãos iguais; em
+   360px os vãos são (323,2 − 220) / 4 = 25,8px. */
 check('barra do celular cabe em 320px e distribui os vãos em 360px',
-  6 * 44 <= 320 - 2 * 18.4 &&
-  Math.abs(((360 - 2 * 18.4) - 6 * 44) / 5 - 11.84) < 0.01);
+  5 * 44 <= 320 - 2 * 18.4 &&
+  Math.abs(((360 - 2 * 18.4) - 5 * 44) / 4 - 25.8) < 0.01);
 check('faixa recolhida e computador na mesma grade de centros',
   leitor.includes('min-h-[44px] items-center gap-2 lg:mx-auto lg:max-w-[800px]') &&
   !leitor.includes('pr-[44px]') &&
@@ -660,6 +660,71 @@ const prefsLeitor = readFileSync(
 const secaoComputador = cabecalho.slice(
   cabecalho.indexOf('aria-label="Cabeçalho do capítulo"'),
   cabecalho.indexOf('aria-label="Controles do Leitor Bíblico"'));
+
+/* Simplificação da barra superior (prints de Genildo, 17 dez 2026
+   às 22:27): sem balões na fileira do meio, sem subtítulo
+   duplicado e sem estrela de favoritos na barra. Causa da
+   sobreposição: a grade 1fr_auto_1fr dava aos lados colunas
+   iguais, mas o conteúdo da esquerda (א de 44px + vão + balão do
+   ARC de largura livre) passava da coluna e vazava por cima do
+   balão das setas, porque item de grade não encolhe o conteúdo
+   que transborda. Agora os lados têm largura do conteúdo (auto)
+   e só o centro encolhe. */
+const painelContexto = readFileSync(
+  'src/dalet/components/reader/ReaderStudyPanel.tsx', 'utf8');
+const barraAnotacoes = readFileSync(
+  'src/dalet/components/reader/ReaderAnnotationBar.tsx', 'utf8');
+const menuFerramentas = readFileSync(
+  'src/dalet/components/reader/ReaderToolsMenu.tsx', 'utf8');
+const persistenciaLeitor = readFileSync(
+  'src/dalet/services/readerPersistenceService.ts', 'utf8');
+check('fileira do meio sem balão: א/α, ARC e setas limpos, ligados com traço',
+  !secaoCelular.includes('border-[var(--dalet-border-strong)]') &&
+  !secaoCelular.includes('rounded-full border') &&
+  secaoCelular.includes('w-[64px] shrink-0 rounded-md bg-transparent') &&
+  secaoCelular.includes('border-b-2 pb-[2px]') &&
+  secaoCelular.includes("border-[var(--dalet-gold-600)]") &&
+  secaoCelular.includes('flex h-[44px] items-center justify-self-end'));
+/* Orçamento da fileira 2 no Estudo: א 44 + vão 4 + ARC 64 +
+   setas 88 = 200px fixos; sobra para o centro (nota de 44px) em
+   320/360/390/430px de tela (conteúdo = largura − 2 × 18,4 do
+   px-4 com a raiz em 115%). No Simples são 64 + 88 = 152px. */
+check('fileira do meio sem sobreposição em 320/360/390/430px, com e sem música',
+  [320, 360, 390, 430].every((largura) => {
+    const conteudo = largura - 2 * 18.4;
+    return conteudo - (44 + 4 + 64 + 88) >= 44 &&
+      conteudo - (64 + 88) >= 44;
+  }) &&
+  secaoCelular.includes('grid-cols-[auto_minmax(0,1fr)_auto]') &&
+  !secaoCelular.includes('overflow-x'));
+check('sem subtítulo duplicado: versão só no controle ARC, nos dois tamanhos',
+  !cabecalho.includes('${verses.length} versículos') &&
+  !secaoCelular.includes('${verses.length}') &&
+  (cabecalho.match(/aria-label="Selecionar edição ou tradução"/g) ?? [])
+    .length === 2);
+check('contagem de versículos continua no painel de contexto do Estudo',
+  painelContexto.includes('versículos neste capítulo') &&
+  painelContexto.includes('Capítulo em foco'));
+check('sem estrela na barra superior, celular e computador',
+  !cabecalho.includes('name="star"') &&
+  !cabecalho.includes('Favoritos e versículos salvos') &&
+  !cabecalho.includes('openPanelTab'));
+check('favoritar continua: barrinha do versículo, anotações e chave de boca',
+  listaVersiculos.includes('handlers.toggleFavorite(verse)') &&
+  listaVersiculos.includes("'Favoritar versículo'") &&
+  barraAnotacoes.includes("{ id: 'favorite', label: 'Favorito', icon: 'star' }") &&
+  barraAnotacoes.includes('Ver favoritos e anotações salvas') &&
+  menuFerramentas.includes("label: 'Favoritos e salvos'") &&
+  leitor.includes("openPanelTab('salvos')"));
+check('favoritos salvos intactos: mesma chave, nenhuma chave nova na barra',
+  persistenciaLeitor.includes("favorites: 'dalet_reader_favorites_v1'") &&
+  !cabecalho.includes('localStorage'));
+check('computador sem balão nem subtítulo, sem redesenho das ferramentas',
+  !secaoComputador.includes('rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-1') &&
+  !secaoComputador.includes('${verses.length} versículos') &&
+  secaoComputador.includes('aria-label="Capítulo anterior"') &&
+  secaoComputador.includes('aria-label="Selecionar edição ou tradução"') &&
+  secaoComputador.includes('title={currentEdition.name}'));
 check('recolher sem flutuar: nenhum absoluto nem estouro pela direita',
   !leitor.includes('lg:-right-9') &&
   !leitor.includes('absolute h-[44px] w-[44px]') &&
@@ -683,7 +748,8 @@ check('celular e tablet: recolher segue na fileira 3 com toque de 44px',
   secaoCelular.includes('h-[44px] min-w-0 max-w-[44px] flex-1') &&
   secaoCelular.includes('items-center justify-between'));
 check('Workspace estreito: ferramentas e pílula quebram sem estourar a borda',
-  secaoComputador.includes('flex max-w-full flex-wrap items-center justify-center gap-0.5 rounded-full') &&
+  secaoComputador.includes('flex max-w-full flex-wrap items-center justify-center gap-0.5') &&
+  !secaoComputador.includes('gap-0.5 rounded-full border') &&
   secaoComputador.includes('@max-[979px]:gap-2'));
 check('recolher/expandir persiste na mesma chave e padrão de sempre',
   prefsLeitor.includes('headerCollapsed: false') &&
