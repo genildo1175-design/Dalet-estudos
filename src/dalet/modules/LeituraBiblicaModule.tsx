@@ -3089,7 +3089,6 @@ export default function LeituraBiblicaModule({
           updateDisplayPrefs({ interlinear: !displayPrefs.interlinear })
         }
         openBookSelector={openBookSelector}
-        openPanelTab={openPanelTab}
         selectedEditionId={selectedEditionId}
         selectedVerseNumber={selectedVerseNumber}
         setBookSelectorOpen={setBookSelectorOpen}
