@@ -284,6 +284,13 @@ check('controle discreto com parar, escolha entre as três e volume fino',
   cronologia.includes('Escolher a música da cronologia') &&
   cronologia.includes('musica.volume - 0.05') &&
   cronologia.includes('musica.volume + 0.05'));
+check('música na barra de baixo dos cards e recolhida no mapa, sem barra em cima',
+  !cronologia.includes('<ControleMusicaHistoria />') &&
+  cronologia.includes('renderControlesMusica') &&
+  cronologia.includes('function GrupoMusicaHistoria') &&
+  cronologia.includes('function ControleMusicaHistoriaMapa') &&
+  historia.HISTORIA_MUSIC_TRACKS.every((t) =>
+    /domínio público|CC BY 3\.0/.test(t.creditoCurto)));
 check('música da História não entra no player da leitura',
   !readFileSync('src/dalet/services/readerMusicService.ts', 'utf8')
     .includes('upload.wikimedia.org'));

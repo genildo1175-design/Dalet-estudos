@@ -50,6 +50,13 @@ export interface PerspectivaTempoProps {
   sobreposicao?: ReactNode;
   /** Botão de anotações: envia a imagem do card atual ao Caderno. */
   onAnotar?: (evento: EventoTempo) => void;
+  /**
+   * Grupo da música da História, entregue pelo hospedeiro: entra
+   * na mesma barra de baixo, do lado esquerdo, com os controles
+   * dos cards do lado direito — sem barra extra em cima do
+   * painel (pedido de Genildo, 18 dez 2026, 15:20).
+   */
+  controlesMusica?: ReactNode;
 }
 
 const CHAVE_VELOCIDADE = 'dalet-linha-tempo-velocidade-v1';
@@ -116,6 +123,7 @@ export function PerspectivaTempo({
   pausadoExterno = false,
   sobreposicao,
   onAnotar,
+  controlesMusica,
 }: PerspectivaTempoProps) {
   const total = eventos.length;
   const [posicao, setPosicao] = useState(indice);
@@ -345,20 +353,42 @@ export function PerspectivaTempo({
       ? 'bg-white/10 text-amber-100'
       : 'border border-amber-100/40 bg-black/45 text-amber-50');
 
-  // Barra de controles menor, juntinha e centralizada no meio
-  // (print de Genildo, 18 dez 2026): anterior, pausar/continuar,
-  // velocidade com − e +, contador e próximo, com respiro pequeno
-  // e igual, sem espalhar pela largura — no celular, na web e em
-  // tela cheia, sobre a cena, sem precisar sair nem rolar.
+  // Uma barra só embaixo (pedido de Genildo, 18 dez 2026, 15:20):
+  // reaproveita a barra dos cards e põe nela a música — do lado
+  // esquerdo o que é da música (parar/continuar, as três faixas,
+  // volume e crédito, entregues pelo hospedeiro) e do lado
+  // direito o que é dos cards (anterior, pausar/continuar,
+  // velocidade com − e +, contador, anotar e próximo), cada grupo
+  // juntinho por dentro. Some a barra de música de cima do painel
+  // e a primeira tela ganha o espaço de volta. No celular os dois
+  // grupos empilham dentro da mesma barra (música em cima, cards
+  // embaixo, centrados), sem estourar a largura; na web ficam lado
+  // a lado. Em tela cheia, a mesma barra aparece dentro dela,
+  // sobre a cena.
   const controles = (
     <div
       onTouchStart={(event) => event.stopPropagation()}
-      className={`flex items-center justify-center gap-1 sm:gap-2 ${
+      className={
         expandido
-          ? 'absolute bottom-2 left-1/2 z-50 w-max max-w-[calc(100%-16px)] -translate-x-1/2 rounded-full bg-black/70 px-1.5 py-1 shadow-2xl backdrop-blur'
-          : 'mt-1.5'
-      }`}
+          ? 'absolute bottom-2 left-1/2 z-50 w-[min(1100px,calc(100%-16px))] -translate-x-1/2 rounded-2xl bg-black/70 px-1 py-0.5 shadow-2xl backdrop-blur sm:px-2 sm:py-1'
+          : 'mx-auto mt-1 w-full max-w-[1100px] rounded-2xl bg-black/45 px-1 py-0.5 sm:px-2 sm:py-1'
+      }
     >
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
+        {controlesMusica}
+        {controlesMusica ? (
+          <span
+            aria-hidden="true"
+            className="hidden h-6 w-px bg-amber-100/25 xl:block"
+          />
+        ) : null}
+        <div
+          role="group"
+          aria-label="Controles dos cards"
+          className={`flex items-center justify-center gap-1 sm:gap-2 ${
+            controlesMusica ? 'max-sm:mx-auto' : 'mx-auto'
+          }`}
+        >
       <button
         type="button"
         aria-label="Evento anterior"
@@ -427,6 +457,8 @@ export function PerspectivaTempo({
         <span className="mr-1 hidden sm:inline">Próximo</span>
         <span aria-hidden="true">→</span>
       </button>
+        </div>
+      </div>
     </div>
   );
 
@@ -506,7 +538,7 @@ export function PerspectivaTempo({
           aria-hidden="true"
           className={`absolute left-0 right-0 z-10 h-[2px] ${
             expandido
-              ? 'bottom-[160px] sm:bottom-[182px]'
+              ? 'bottom-[214px] sm:bottom-[182px]'
               : 'bottom-[90px] sm:bottom-[112px]'
           }`}
           style={{
@@ -545,7 +577,7 @@ export function PerspectivaTempo({
               }
               className={`absolute left-1/2 z-20 flex cursor-pointer flex-col overflow-hidden rounded-xl border bg-white shadow-2xl sm:rounded-2xl ${
                 expandido
-                  ? 'bottom-[96px] sm:bottom-[104px]'
+                  ? 'bottom-[150px] sm:bottom-[104px]'
                   : 'bottom-[26px] sm:bottom-[34px]'
               }`}
               style={{
@@ -607,7 +639,7 @@ export function PerspectivaTempo({
 
         <p
           className={`pointer-events-none absolute inset-x-0 z-40 text-center text-[11px] font-semibold text-amber-100/90 ${
-            expandido ? 'bottom-16' : 'bottom-1.5'
+            expandido ? 'bottom-[102px] sm:bottom-16' : 'bottom-1.5'
           }`}
         >
           Toque no card para abrir o assunto

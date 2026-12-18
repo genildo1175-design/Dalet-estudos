@@ -6094,3 +6094,50 @@ Preparado localmente, sem publicar, a pedido de Genildo.
   das rejeitadas e as 3 escolhidas). **Não testado:** o celular e a web de Genildo — som
   automático, transmissão da faixa longa e a parada ao sair para
   o texto bíblico no aparelho só o uso dele prova.
+
+### Música na barra de baixo, sem barra em cima (18 dez 2026, preparado localmente)
+
+- Pedido de Genildo às 15:20 -03: a barra de música ocupava mais
+  um espaço em cima do painel; reaproveitar a barra de baixo dos
+  cards — onde para os cards e fica a velocidade — pondo nela a
+  música: de um lado o que é da música, do outro o que é da
+  velocidade dos cards.
+- **Cards:** uma barra só embaixo. À esquerda, o grupo da música
+  (parar/continuar, nome da faixa com crédito curto visível sob
+  ele e ligado à fonte, botões 1/2/3 das três escolhidas e volume
+  fino −/+ com porcentagem a partir de 420px); à direita, o grupo
+  dos cards (anterior, pausar/continuar, velocidade −/+, contador,
+  anotar, próximo), cada grupo juntinho por dentro, com divisor
+  discreto em tela larga. No celular os grupos empilham dentro da
+  mesma barra (música em cima, cards embaixo centrados), sem
+  estourar 320px nem rolagem horizontal; na web ficam lado a lado
+  quando cabem. Em tela cheia, a mesma barra dentro dela, com
+  cards, linha e legenda subindo no celular para não ficar atrás
+  da barra mais alta. A pasta isolada recebe o grupo pronto pela
+  ponte (`renderControlesMusica`), sem conhecer o serviço.
+- **Mapa:** sem barra extra em cima. Pílula discreta e recolhida
+  embaixo, à esquerda, acima do crédito do fundo — do outro lado
+  ficam anotar e tela cheia — mostrando parar/continuar, a faixa
+  e abrir; expandida, mostra o mesmo grupo da música, com a
+  escolha de recolher/expandir persistida
+  (`dalet_historia_music_painel_mapa_v1`). Vale também na tela
+  cheia do mapa, pois mora dentro da moldura dele.
+- **Espaço ganho na primeira tela:** some a barra de cima
+  (~73px com o crédito). No celular a barra de baixo cresce de
+  ~46 para ~86px (dois grupos empilhados): ganho líquido de
+  ~33px, orçamento do título aos controles de ~488px de conteúdo.
+  Na web larga a barra de baixo segue numa fileira só (~56px):
+  ganho de ~67px. Em larguras médias (640–1023px) os grupos
+  empilham e o ganho é de ~25px.
+- **Comportamento aprovado intacto:** as 3 escolhidas só no
+  módulo de História, param ao sair para o texto bíblico,
+  parada/faixa/volume persistem, uma música pausa a outra e som
+  automático bloqueado mostra "Tocar a música" na barra e na
+  pílula do mapa; erro de carregamento com aviso honesto.
+- **Provas e limites honestos:** provas da Linha do Tempo e de
+  áudio atualizadas (barra única, orçamentos de largura e altura,
+  sem barra em cima, pílula recolhida no mapa, crédito curto) e
+  `npm run check` inteiro verde. Publicação aprovada por Genildo
+  em 18 dez 2026 às 15:23 -03. **Não testado:** o celular e a
+  web de Genildo — barra empilhada no aparelho, pílula do mapa e
+  tela cheia só o olho dele prova.

@@ -30,90 +30,182 @@ import {
 } from '../services/historiaMusicService';
 
 /**
- * Controle discreto da música da História (escolha de Genildo,
- * 18 dez 2026): toca ao abrir a cronologia — cards e mapa,
- * parecendo um filme — com parar/continuar, escolha entre as três
- * faixas e volume fino. Só existe neste módulo; ao sair, o efeito
- * do módulo para a música de verdade.
+ * Música da História na barra de baixo (pedido de Genildo,
+ * 18 dez 2026, 15:20): nada de barra extra em cima do painel.
+ * Nos cards, o grupo da música entra na mesma barra dos cards,
+ * do lado esquerdo — parar/continuar, as três faixas, volume
+ * fino e crédito curto visível sob o nome da faixa, ligado à
+ * página da fonte — e os controles dos cards ficam do lado
+ * direito. No mapa, pílula discreta e recolhida embaixo, à
+ * esquerda, acima do crédito do fundo e sem cobrir o mapa;
+ * expandindo, mostra o mesmo grupo. Toca ao abrir a cronologia
+ * — cards e mapa, parecendo um filme — e só existe neste
+ * módulo: ao sair, o efeito do módulo para a música de verdade.
  */
-function ControleMusicaHistoria() {
+function GrupoMusicaHistoria({ className = '' }: { className?: string }) {
   const musica = useHistoriaMusic();
   const faixa = faixaHistoriaAtual();
   const tocando = musica.status === 'tocando' || musica.status === 'carregando';
+  const bloqueada = musica.status === 'bloqueada';
   return (
-    <div className="mx-auto w-full max-w-[1100px] px-3 pt-2">
-      <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full bg-black/45 px-3 py-1.5 text-amber-50 shadow">
+    <div
+      role="group"
+      aria-label="Música da cronologia"
+      className={`flex min-w-0 max-w-full items-center gap-0.5 text-amber-50 sm:gap-1.5 ${className}`}
+    >
+      <span aria-hidden="true" className="hidden shrink-0 text-sm min-[400px]:inline">
+        ♪
+      </span>
+      <button
+        type="button"
+        onClick={alternarMusicaHistoria}
+        aria-label={tocando ? 'Parar a música da cronologia' : 'Tocar a música da cronologia'}
+        className="flex h-[36px] shrink-0 items-center gap-1 rounded-full bg-white/10 px-2 text-[12px] font-bold sm:h-[40px] sm:px-2.5 sm:text-[13px]"
+      >
+        <span aria-hidden="true">{tocando ? '⏸' : '▶'}</span>
+        <span className={bloqueada ? 'inline' : 'hidden sm:inline'}>
+          {bloqueada ? 'Tocar a música' : tocando ? 'Parar' : 'Tocar'}
+        </span>
+      </button>
+      {musica.status === 'erro' ? (
+        <span
+          role="img"
+          aria-label="A música não carregou agora; toque em Tocar para tentar de novo"
+          title="A música não carregou agora; toque em Tocar para tentar de novo"
+          className="shrink-0 text-[12px] text-amber-300"
+        >
+          ⚠
+        </span>
+      ) : null}
+      <a
+        href={faixa.fonteUrl}
+        target="_blank"
+        rel="noreferrer"
+        title={faixa.credito}
+        aria-label={`${faixa.label}. ${faixa.credito}`}
+        className="min-w-0 flex-1 sm:max-w-[230px] sm:flex-none"
+      >
+        <span className="block truncate text-[11px] font-semibold leading-tight sm:text-[12px]">
+          {faixa.label}
+        </span>
+        <span className="block truncate text-[9px] leading-tight text-amber-100/75 underline decoration-dotted underline-offset-2">
+          {faixa.creditoCurto}
+        </span>
+      </a>
+      <div className="flex shrink-0 items-center gap-1" role="group" aria-label="Escolher a música da cronologia">
+        {HISTORIA_MUSIC_TRACKS.map((item, indice) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => escolherFaixaHistoria(item.id)}
+            aria-pressed={musica.trackId === item.id}
+            aria-label={`Música ${indice + 1}: ${item.label}`}
+            title={item.label}
+            className={
+              musica.trackId === item.id
+                ? 'flex h-[26px] w-[26px] items-center justify-center rounded-full bg-amber-300 text-[12px] font-black text-stone-900 sm:h-[28px] sm:w-[28px]'
+                : 'flex h-[26px] w-[26px] items-center justify-center rounded-full bg-white/15 text-[12px] font-bold text-amber-50 sm:h-[28px] sm:w-[28px]'
+            }
+          >
+            {indice + 1}
+          </button>
+        ))}
+      </div>
+      <div className="flex shrink-0 items-center gap-1" role="group" aria-label="Volume da música da cronologia">
+        <button
+          type="button"
+          onClick={() => setHistoriaMusicVolume(musica.volume - 0.05)}
+          aria-label="Diminuir volume da música da cronologia"
+          className="flex h-[26px] w-[26px] items-center justify-center rounded-full bg-white/15 text-sm font-black sm:h-[28px] sm:w-[28px]"
+        >
+          −
+        </button>
+        <span className="hidden w-[34px] text-center text-[11px] font-bold min-[420px]:block">
+          {Math.round(musica.volume * 100)}%
+        </span>
+        <button
+          type="button"
+          onClick={() => setHistoriaMusicVolume(musica.volume + 0.05)}
+          aria-label="Aumentar volume da música da cronologia"
+          className="flex h-[26px] w-[26px] items-center justify-center rounded-full bg-white/15 text-sm font-black sm:h-[28px] sm:w-[28px]"
+        >
+          +
+        </button>
+      </div>
+    </div>
+  );
+}
+
+const CHAVE_PAINEL_MUSICA_MAPA = 'dalet_historia_music_painel_mapa_v1';
+
+/**
+ * No mapa, a música fica numa pílula discreta embaixo, à
+ * esquerda — do outro lado ficam anotar e tela cheia — acima do
+ * crédito do fundo, sem cobrir o mapa nem duplicar controle.
+ * Recolhida mostra parar/continuar, a faixa e abrir; expandida
+ * mostra o mesmo grupo dos cards. A escolha de recolher ou
+ * expandir persiste como o usuário deixar.
+ */
+function ControleMusicaHistoriaMapa() {
+  const musica = useHistoriaMusic();
+  const faixa = faixaHistoriaAtual();
+  const tocando = musica.status === 'tocando' || musica.status === 'carregando';
+  const [aberto, setAberto] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem(CHAVE_PAINEL_MUSICA_MAPA) === 'aberto';
+    } catch {
+      return false;
+    }
+  });
+  const alternarPainel = () => {
+    setAberto((valor) => {
+      try {
+        window.localStorage.setItem(
+          CHAVE_PAINEL_MUSICA_MAPA,
+          valor ? 'recolhido' : 'aberto',
+        );
+      } catch {
+        // Armazenamento restrito: o painel vale nesta sessão.
+      }
+      return !valor;
+    });
+  };
+  return (
+    <div className="absolute bottom-8 left-2 z-50 flex max-w-[calc(100%-16px)] flex-col items-start gap-1 sm:left-3">
+      {aberto ? (
+        <div className="max-w-full rounded-2xl bg-black/70 px-2 py-1.5 shadow-2xl backdrop-blur">
+          <GrupoMusicaHistoria className="w-full" />
+          {musica.status === 'erro' ? (
+            <p className="mt-1 text-[10px] leading-tight text-amber-200">
+              A música não carregou agora; toque em Tocar para tentar de novo.
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+      <div className="flex items-center gap-1 rounded-full bg-black/65 py-1 pl-2 pr-1 text-amber-50 shadow-lg">
         <span aria-hidden="true" className="text-sm">♪</span>
         <button
           type="button"
           onClick={alternarMusicaHistoria}
           aria-label={tocando ? 'Parar a música da cronologia' : 'Tocar a música da cronologia'}
-          className="flex min-h-[36px] items-center gap-1.5 rounded-full px-2 text-[13px] font-bold"
+          className="flex h-[36px] items-center gap-1 rounded-full px-1.5 text-[12px] font-bold"
         >
           <span aria-hidden="true">{tocando ? '⏸' : '▶'}</span>
-          {musica.status === 'bloqueada'
-            ? 'Tocar a música'
-            : tocando
-              ? 'Parar'
-              : 'Tocar'}
+          {musica.status === 'bloqueada' ? <span>Tocar a música</span> : null}
         </button>
-        <span className="max-w-[220px] truncate text-[12px] font-semibold">
+        <span className="max-w-[120px] truncate text-[11px] font-semibold sm:max-w-[190px]">
           {faixa.label}
         </span>
-        <div className="flex items-center gap-1" role="group" aria-label="Escolher a música da cronologia">
-          {HISTORIA_MUSIC_TRACKS.map((item, indice) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => escolherFaixaHistoria(item.id)}
-              aria-pressed={musica.trackId === item.id}
-              aria-label={`Música ${indice + 1}: ${item.label}`}
-              title={item.label}
-              className={
-                musica.trackId === item.id
-                  ? 'flex h-[28px] w-[28px] items-center justify-center rounded-full bg-amber-300 text-[12px] font-black text-stone-900'
-                  : 'flex h-[28px] w-[28px] items-center justify-center rounded-full bg-white/15 text-[12px] font-bold text-amber-50'
-              }
-            >
-              {indice + 1}
-            </button>
-          ))}
-        </div>
-        <div className="flex items-center gap-1" role="group" aria-label="Volume da música da cronologia">
-          <button
-            type="button"
-            onClick={() => setHistoriaMusicVolume(musica.volume - 0.05)}
-            aria-label="Diminuir volume da música da cronologia"
-            className="flex h-[28px] w-[28px] items-center justify-center rounded-full bg-white/15 text-sm font-black"
-          >
-            −
-          </button>
-          <span className="w-[38px] text-center text-[11px] font-bold">
-            {Math.round(musica.volume * 100)}%
-          </span>
-          <button
-            type="button"
-            onClick={() => setHistoriaMusicVolume(musica.volume + 0.05)}
-            aria-label="Aumentar volume da música da cronologia"
-            className="flex h-[28px] w-[28px] items-center justify-center rounded-full bg-white/15 text-sm font-black"
-          >
-            +
-          </button>
-        </div>
-      </div>
-      <p className="mt-1 text-center text-[10px] leading-tight text-stone-500">
-        {musica.status === 'erro'
-          ? 'A música não carregou agora; toque em Tocar para tentar de novo. '
-          : null}
-        <a
-          href={faixa.fonteUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="underline decoration-dotted underline-offset-2"
+        <button
+          type="button"
+          onClick={alternarPainel}
+          aria-expanded={aberto}
+          aria-label={aberto ? 'Recolher o controle da música' : 'Abrir o controle da música'}
+          className="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full bg-white/15 text-[12px] font-bold"
         >
-          {faixa.credito}
-        </a>
-      </p>
+          <span aria-hidden="true">{aberto ? '⌄' : '⌃'}</span>
+        </button>
+      </div>
     </div>
   );
 }
@@ -438,6 +530,9 @@ export default function CronologiaBiblicaModule({
     () => ({
       abrirVersiculo,
       anotarCard: (evento) => void anotarCard(evento),
+      renderControlesMusica: () => (
+        <GrupoMusicaHistoria className="basis-full sm:basis-auto" />
+      ),
       renderMapa: (pedido) => (
         <div
           ref={mapaWrapRef}
@@ -458,6 +553,7 @@ export default function CronologiaBiblicaModule({
                 Genildo, 18 dez 2026); o rótulo acessível fica. */}
             <span aria-hidden="true">{mapaExpandido ? '⤢' : '⛶'}</span>
           </button>
+          <ControleMusicaHistoriaMapa />
           <button
             type="button"
             onClick={() => void anotarMapa()}
@@ -518,7 +614,6 @@ export default function CronologiaBiblicaModule({
 
   return (
     <>
-      <ControleMusicaHistoria />
       <LinhaDoTempoView
         ponte={ponte}
         destinoEventoId={

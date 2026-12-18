@@ -257,6 +257,11 @@ export function LinhaDoTempoView({
             pausadoExterno={selecionado !== null}
             sobreposicao={assuntoAberto}
             onAnotar={ponte.anotarCard}
+            controlesMusica={
+              ponte.renderControlesMusica
+                ? (ponte.renderControlesMusica() as ReactNode)
+                : undefined
+            }
           />
         )}
       </section>

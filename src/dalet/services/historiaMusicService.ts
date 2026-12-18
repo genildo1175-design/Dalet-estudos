@@ -36,8 +36,10 @@ export interface HistoriaMusicTrack {
   url: string;
   /** Página da fonte, com a licença. */
   fonteUrl: string;
-  /** Crédito curto visível na tela. */
+  /** Crédito completo, no título do link para a fonte. */
   credito: string;
+  /** Crédito curto visível na barra, sob o nome da faixa. */
+  creditoCurto: string;
 }
 
 export const HISTORIA_MUSIC_TRACKS: HistoriaMusicTrack[] = [
@@ -51,6 +53,7 @@ export const HISTORIA_MUSIC_TRACKS: HistoriaMusicTrack[] = [
       'https://commons.wikimedia.org/wiki/File:Pyotr_Ilyich_Tchaikovsky_-_1812_overture.ogg',
     credito:
       '"1812 Overture" — Tchaikovsky, Skidmore College Orchestra (Musopen). Domínio público.',
+    creditoCurto: 'Musopen · domínio público',
   },
   {
     id: 'curse-of-the-scarab',
@@ -62,6 +65,7 @@ export const HISTORIA_MUSIC_TRACKS: HistoriaMusicTrack[] = [
       'https://commons.wikimedia.org/wiki/File:Curse_of_the_Scarab_(ISRC_USUAN1600014).mp3',
     credito:
       '"Curse of the Scarab" — Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 3.0.',
+    creditoCurto: 'Kevin MacLeod · CC BY 3.0',
   },
   {
     id: 'noble-race',
@@ -73,6 +77,7 @@ export const HISTORIA_MUSIC_TRACKS: HistoriaMusicTrack[] = [
       'https://commons.wikimedia.org/wiki/File:Noble_Race_(ISRC_USUAN1100888).mp3',
     credito:
       '"Noble Race" — Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 3.0.',
+    creditoCurto: 'Kevin MacLeod · CC BY 3.0',
   },
 ];
 

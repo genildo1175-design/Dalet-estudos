@@ -88,6 +88,15 @@ export interface PonteLinhaTempo {
    * Caderno — a pasta isolada não conhece o Caderno.
    */
   anotarCard?: (evento: EventoTempo) => void;
+  /**
+   * Controles da música da História (pedido de Genildo, 18 dez
+   * 2026, 15:20): o hospedeiro entrega o grupo pronto — parar/
+   * continuar, as três faixas, volume e crédito — para a vista
+   * encaixar na barra de baixo dos cards, do lado esquerdo, sem
+   * barra extra em cima do painel. A pasta isolada não conhece o
+   * serviço de música.
+   */
+  renderControlesMusica?: () => unknown;
 }
 
 export interface PedidoMapaTempo {

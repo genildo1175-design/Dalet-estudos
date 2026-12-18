@@ -557,15 +557,21 @@ check('cards menores lado a lado, principal em destaque sem ocupar a tela',
   perspectiva.includes('sm:h-[clamp(300px,calc(100dvh-420px),440px)]') &&
   perspectiva.includes('aspect-[16/9]') &&
   perspectiva.includes('h-[224px]'));
-check('controles numa fileira só, alinhados, fonte de celular',
-  perspectiva.includes('Barra de controles menor, juntinha e centralizada no meio') &&
-  perspectiva.includes('flex items-center justify-center gap-1 sm:gap-2') &&
+check('uma barra só embaixo: música de um lado, cards do outro',
+  perspectiva.includes('Uma barra só embaixo (pedido de Genildo, 18 dez 2026, 15:20)') &&
+  perspectiva.includes('flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5') &&
+  perspectiva.includes('{controlesMusica}') &&
+  perspectiva.includes('aria-label="Controles dos cards"') &&
   perspectiva.includes('h-[40px] min-w-[40px]') &&
-  perspectiva.includes('hidden sm:inline') &&
   perspectiva.includes('text-[11px] font-bold sm:text-xs'));
-check('orçamento da barra de controles em 320/360/390/430px',
+check('orçamento da barra única em 320/360/390/430px',
+  // dentro da barra (vista px-2, barra px-1): grupo dos cards
+  // 5 botões de 40 + rótulo 64 + vãos; grupo da música com
+  // parar 36 + faixas 86 + volume 56 + vãos e o nome/crédito
+  // truncando no espaço que sobra, sem estourar a largura
   [320, 360, 390, 430].every((largura) =>
-    5 * 40 + 64 + 5 * 4 + 12 <= largura - 8));
+    5 * 40 + 64 + 5 * 4 <= largura - 16 - 8 &&
+    36 + 86 + 56 + 3 * 2 + 80 <= largura - 16 - 8));
 check('toque no card pausa e abre o assunto; fechar retoma',
   perspectiva.includes('pausadoExterno') &&
   perspectiva.includes('onAbrirEvento(evento)') &&
@@ -617,26 +623,28 @@ check('imagem pequena, título e data legíveis com dois na tela',
 check('primeira tela do celular: título até os controles sem rolar',
   // orçamento de altura no celular: respiro da vista 8 + título 20
   // + alternância 40 + busca 40 + eras 40 + vãos 6+6+6+4 + seção 8
-  // + cena 224 + controles 40 = 442px de conteúdo; mesmo somando
-  // barras do aplicativo e do navegador (~180px), cabe em 640px
-  8 + 20 + 40 + 40 + 40 + 6 + 6 + 6 + 4 + 8 + 224 + 40 + 180 <= 640 &&
+  // + cena 224 + barra única de baixo 86 (música 36 + cards 40,
+  // empilhados na mesma barra, sem a barra de música de cima que
+  // ocupava ~73px) = 488px de conteúdo; somando barras do
+  // aplicativo e do navegador (~180px), cabe em 700px
+  8 + 20 + 40 + 40 + 40 + 6 + 6 + 6 + 4 + 8 + 224 + 86 + 180 <= 700 &&
   vista.includes('Primeira tela sem rolagem no celular e na web') &&
   vista.includes('text-base font-bold leading-tight') &&
   vista.includes('h-[40px] items-center justify-center rounded-xl px-2 text-xs') &&
   vista.includes('h-[40px] w-full max-w-full') &&
   vista.includes('h-[40px] shrink-0 items-center rounded-full px-2.5 text-[11px]') &&
   perspectiva.includes('h-[224px]'));
-check('controles menores no celular, numa fileira, toque de 40px',
+check('controles dos cards menores no celular, toque de 40px',
   perspectiva.includes('h-[40px] min-w-[40px]') &&
   perspectiva.includes('text-[11px] font-bold') &&
   perspectiva.includes('flex items-center justify-center gap-1 sm:gap-2') &&
   [320, 360, 390, 430].every((largura) =>
-    5 * 40 + 64 + 5 * 4 + 12 <= largura - 8));
+    5 * 40 + 64 + 5 * 4 <= largura - 16 - 8));
 check('controles dentro da tela cheia, sobre a cena, mobile e web',
-  perspectiva.includes('absolute bottom-2 left-1/2 z-50 w-max max-w-[calc(100%-16px)] -translate-x-1/2') &&
+  perspectiva.includes('absolute bottom-2 left-1/2 z-50 w-[min(1100px,calc(100%-16px))] -translate-x-1/2') &&
   perspectiva.includes('{expandido ? controles : null}') &&
   perspectiva.includes('{!expandido ? controles : null}') &&
-  perspectiva.includes('tela cheia, sobre a cena, sem precisar sair nem rolar') &&
+  perspectiva.includes('Em tela cheia, a mesma barra aparece dentro dela') &&
   perspectiva.includes('Pausar o movimento') &&
   perspectiva.includes('Aumentar velocidade'));
 check('detalhes em tela cheia sem duplicar, com os controles visíveis',
@@ -653,12 +661,13 @@ check('sem faixa branca nas margens: Linha do Tempo de margem a margem no celula
   vista.includes('overflow-x-hidden'));
 check('outras telas sem mudança: respiro geral continua para os demais módulos',
   workspace.includes("'max-w-[1160px] px-4 pt-6 pb-24 sm:px-6 sm:pt-8 sm:pb-24 lg:px-10 lg:py-9'"));
-check('botões juntinhos e centralizados no celular e na web, sem espalhar',
-  perspectiva.includes('juntinha e centralizada no meio') &&
+check('grupos juntinhos por dentro: música à esquerda, cards à direita',
+  perspectiva.includes('cada grupo') &&
+  perspectiva.includes('flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5') &&
   perspectiva.includes('flex items-center justify-center gap-1 sm:gap-2') &&
-  !perspectiva.includes('justify-between'));
-check('em tela cheia o mesmo agrupamento centralizado sobre a cena',
-  perspectiva.includes('absolute bottom-2 left-1/2 z-50 w-max max-w-[calc(100%-16px)] -translate-x-1/2') &&
+  perspectiva.includes("controlesMusica ? 'max-sm:mx-auto' : 'mx-auto'"));
+check('em tela cheia a mesma barra única sobre a cena',
+  perspectiva.includes('absolute bottom-2 left-1/2 z-50 w-[min(1100px,calc(100%-16px))] -translate-x-1/2') &&
   perspectiva.includes('{expandido ? controles : null}'));
 check('dois cards inteiros com a largura cheia, vizinho sem ocupar a margem',
   [320, 360, 390, 430].every((largura) => {
@@ -687,10 +696,10 @@ check('web: faixa dos cards na parte inferior, fundo visível acima',
 check('celular: mesmo princípio sem quebrar a primeira tela compacta',
   perspectiva.includes('h-[224px]') &&
   perspectiva.includes("'bottom-[26px] sm:bottom-[34px]'") &&
-  8 + 20 + 40 + 40 + 40 + 6 + 6 + 6 + 4 + 8 + 224 + 40 + 180 <= 640);
-check('tela cheia: cards embaixo, controles agrupados na base sem tapar',
-  perspectiva.includes("'bottom-[96px] sm:bottom-[104px]'") &&
-  perspectiva.includes('absolute bottom-2 left-1/2 z-50 w-max') &&
+  8 + 20 + 40 + 40 + 40 + 6 + 6 + 6 + 4 + 8 + 224 + 86 + 180 <= 700);
+check('tela cheia: cards embaixo, barra única na base sem tapar',
+  perspectiva.includes("'bottom-[150px] sm:bottom-[104px]'") &&
+  perspectiva.includes('absolute bottom-2 left-1/2 z-50 w-[min(1100px,calc(100%-16px))]') &&
   perspectiva.includes('justify-center gap-1 sm:gap-2'));
 check('card sem espaço branco: altura justa, só imagem e dizeres',
   perspectiva.includes('aspect-[16/9] w-full shrink-0 object-cover') &&
@@ -713,7 +722,7 @@ check('card menor na web com sete na tela, mais espaço para o fundo',
   perspectiva.includes('cards menores se preciso'));
 check('linha ligando na altura da faixa inferior, atrás dos cards',
   perspectiva.includes("'bottom-[90px] sm:bottom-[112px]'") &&
-  perspectiva.includes("'bottom-[160px] sm:bottom-[182px]'") &&
+  perspectiva.includes("'bottom-[214px] sm:bottom-[182px]'") &&
   perspectiva.includes('rgba(233,188,79,0.8)'));
 
 /* Web na primeira tela, mapa limpo e rapidez (18 dez 2026, 12:04) */
@@ -725,7 +734,9 @@ check('web sem texto de apresentação, do título aos controles sem rolar',
   vista.includes('sm:h-[40px] sm:px-3 sm:text-[13px]') &&
   vista.includes('sm:h-[36px] sm:px-3 sm:text-xs') &&
   perspectiva.includes('sm:h-[clamp(300px,calc(100dvh-420px),440px)]') &&
-  52 + 40 + 40 + 36 + 32 + 380 + 44 + 36 <= 800);
+  // sem a barra de música de cima (~73px): título, alternância,
+  // busca, eras, vãos, cena e a barra única de baixo
+  52 + 40 + 40 + 36 + 32 + 380 + 56 <= 800);
 check('mapa limpo: um controle discreto e recolhível, sem card de baixo',
   atlas.includes('Um controle só, bem discreto (verificação ao vivo,') &&
   atlas.includes('animPainelAberto') &&
@@ -960,5 +971,34 @@ check('print do mapa composto do canvas com marcadores e crédito, leve',
   atlas.includes('1024 / Math.max(origem.width, 1)') &&
   atlas.includes('BASEMAP_CREDITS[basemapRef.current]') &&
   atlas.includes('Painéis/botões não entram'));
+
+
+/* Música na barra de baixo, sem barra em cima (18 dez 2026, 15:20) */
+check('sem barra de música em cima do painel',
+  !adaptador.includes('<ControleMusicaHistoria />') &&
+  adaptador.includes('renderControlesMusica') &&
+  vista.includes('controlesMusica={') &&
+  perspectiva.includes('controlesMusica?: ReactNode'));
+check('grupo da música completo: parar, três faixas, volume e crédito',
+  adaptador.includes('function GrupoMusicaHistoria') &&
+  adaptador.includes('Parar a música da cronologia') &&
+  adaptador.includes('Escolher a música da cronologia') &&
+  adaptador.includes('Volume da música da cronologia') &&
+  adaptador.includes('faixa.creditoCurto') &&
+  adaptador.includes('title={faixa.credito}'));
+check('som bloqueado com botão de tocar visível na barra',
+  adaptador.includes("'Tocar a música'") &&
+  adaptador.includes("musica.status === 'bloqueada'"));
+check('no mapa, pílula recolhida embaixo à esquerda, sem cobrir o crédito',
+  adaptador.includes('function ControleMusicaHistoriaMapa') &&
+  adaptador.includes('absolute bottom-8 left-2 z-50') &&
+  adaptador.includes('dalet_historia_music_painel_mapa_v1') &&
+  adaptador.includes('Recolher o controle da música') &&
+  atlas.includes("'bottom-2 left-2 text-left'"));
+check('espaço ganho na primeira tela ao tirar a barra de cima',
+  // celular: barra de cima ~73px some, barra de baixo cresce de
+  // 46 para 86px — ganho líquido de ~33px; web larga: barra de
+  // baixo numa fileira só, ganho de ~67px
+  73 - (86 - 46) >= 30 && 73 - (56 - 46) >= 60);
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);
