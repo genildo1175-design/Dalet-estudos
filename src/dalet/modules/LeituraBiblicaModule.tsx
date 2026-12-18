@@ -33,6 +33,19 @@ import {
   type ReaderStudyToolRequest,
 } from '../components/reader/readerShared';
 import { recursosLeitorDoModo, useModoApp } from '../core/modoApp';
+import {
+  FERRAMENTAS_ANOTACAO,
+  categoriaMarca,
+  faixaVersiculos,
+  ferramentaDoModo,
+  sanearCategoriaMarca,
+  sanearEstiloMarca,
+  strongValido,
+  type EstiloMarca,
+  type FerramentaAnotacao,
+  type ItemAnotacao,
+  type MarcaMeta,
+} from '../core/anotacoesBarra';
 import { oneOf, usePersistedState } from '../core/usePersistedState';
 import {
   applyReaderHeadingColor,
@@ -449,13 +462,40 @@ export default function LeituraBiblicaModule({
   const [annotationMode, setAnnotationMode] = useState<boolean>(false);
   // Ferramenta e cor do marcador são opções do usuário: voltam
   // iguais ao reiniciar. O modo ligado em si é passageiro.
-  const [annotationTool, setAnnotationTool] = usePersistedState<
-    'marker' | 'eraser' | 'note'
-  >(
-    'dalet-reader-annotation-tool-v1',
-    'marker',
-    oneOf(['marker', 'eraser', 'note'] as const),
-  );
+  const [annotationTool, setAnnotationTool] =
+    usePersistedState<FerramentaAnotacao>(
+      'dalet-reader-annotation-tool-v1',
+      'marker',
+      oneOf(FERRAMENTAS_ANOTACAO),
+    );
+  // Opções da barra evoluída (Estudo): persistem como o usuário
+  // deixou. Estilo/categoria/projeto/referência/Strong valem para
+  // a próxima marca; a marca gravada guarda os seus na base única.
+  const [annotationEstilo, setAnnotationEstilo] =
+    usePersistedState<EstiloMarca>(
+      'dalet-reader-annotation-estilo-v1',
+      'marca',
+      sanearEstiloMarca,
+    );
+  const [annotationCategoria, setAnnotationCategoria] =
+    usePersistedState<string>(
+      'dalet-reader-annotation-categoria-v1',
+      '',
+      sanearCategoriaMarca,
+    );
+  const [annotationProjetoId, setAnnotationProjetoId] =
+    usePersistedState<string>('dalet-reader-annotation-projeto-v1', '');
+  const [annotationRefCruzada, setAnnotationRefCruzada] =
+    usePersistedState<string>('dalet-reader-annotation-refcruzada-v1', '');
+  const [annotationStrong, setAnnotationStrong] =
+    usePersistedState<string>('dalet-reader-annotation-strong-v1', '');
+  const [faixaInicio, setFaixaInicio] = useState<number | null>(null);
+  // Estilo/categoria das marcas já gravadas (base única, preguiçosa)
+  // e projetos do Caderno para ligar a marca (Estudo).
+  const [marcasMeta, setMarcasMeta] = useState<Record<string, MarcaMeta>>({});
+  const [projetosCaderno, setProjetosCaderno] = useState<
+    { id: string; titulo: string }[]
+  >([]);
   const [annotationTone, setAnnotationTone] =
     usePersistedState<VerseHighlightTone>(
       'dalet-reader-annotation-tone-v1',
@@ -474,12 +514,27 @@ export default function LeituraBiblicaModule({
     verseText: string;
     traducao: string;
   } | null>(null);
+  // Desfazer/refazer em lote: uma faixa inteira desfaz de uma vez.
+  type MudancaAnotacao = {
+    kind: 'verse-highlight' | 'word-highlight' | 'favorite' | 'note';
+    key: string;
+    verseNumber: number;
+    previousTone: VerseHighlightTone;
+    nextTone: VerseHighlightTone;
+    previousMeta: MarcaMeta | null;
+    nextMeta: MarcaMeta | null;
+    previousFavorite: boolean;
+    nextFavorite: boolean;
+    previousText?: string;
+    nextText?: string;
+    reference?: string;
+    alvo?: { bookId: string; chapter: number; verse: number };
+  };
   const [annotationUndoStack, setAnnotationUndoStack] = useState<
-    Array<
-      | { kind: 'verse-highlight'; key: string; previousTone: VerseHighlightTone }
-      | { kind: 'word-highlight'; key: string; previousTone: VerseHighlightTone }
-      | { kind: 'note'; key: string; reference: string; previousText: string }
-    >
+    MudancaAnotacao[][]
+  >([]);
+  const [annotationRedoStack, setAnnotationRedoStack] = useState<
+    MudancaAnotacao[][]
   >([]);
   const [favoritesByKey, setFavoritesByKey] = useState<
     Record<string, ReaderFavoriteEntry>
@@ -1969,11 +2024,35 @@ export default function LeituraBiblicaModule({
   const makeWordKey = (verseNumber: number, wordIndex: number) =>
     `${currentBook.id}:${currentChapter}:${verseNumber}:${selectedEditionId}:${wordIndex}`;
 
-  const pushAnnotationUndo = (
-    entry: (typeof annotationUndoStack)[number],
-  ) => {
-    setAnnotationUndoStack((prev) => [...prev.slice(-49), entry]);
+  const ferramentaEfetiva = ferramentaDoModo(annotationTool, modoApp);
+
+  // Estilo/categoria/projetos vêm da base única, preguiçosa: o
+  // Caderno não entra no pacote inicial do Leitor.
+  const carregarMarcasDoCaderno = () => {
+    void import('../core/cadernoBase')
+      .then((caderno) => {
+        const base = caderno.carregarCaderno();
+        const mapa = caderno.mapaMarcasDaBase(base);
+        setMarcasMeta(
+          Object.fromEntries(
+            Object.entries(mapa).map(([chave, meta]) => [
+              chave,
+              {
+                estilo: sanearEstiloMarca(meta.estilo) ?? 'marca',
+                categoria: sanearCategoriaMarca(meta.categoria) ?? '',
+              },
+            ]),
+          ),
+        );
+        setProjetosCaderno(
+          base.entradas
+            .filter((e) => e.tipo === 'projeto' && !e.excluidoEm)
+            .map((e) => ({ id: e.id, titulo: e.titulo || 'Projeto sem título' })),
+        );
+      })
+      .catch(() => undefined);
   };
+  useEffect(carregarMarcasDoCaderno, []);
 
   const enterAnnotationMode = () => {
     setSelectedVerseNumber(null);
@@ -1986,79 +2065,330 @@ export default function LeituraBiblicaModule({
     setWordStudy(null);
     setSignificadoSimples(null);
     setAnnotationMode(true);
+    carregarMarcasDoCaderno();
   };
 
   const exitAnnotationMode = () => {
     setAnnotationMode(false);
     setAnnotationHelpOpen(false);
+    setFaixaInicio(null);
+  };
+
+  const metaDaProximaMarca = (chave: string): MarcaMeta =>
+    modoSimples
+      ? (marcasMeta[chave] ?? { estilo: 'marca', categoria: '' })
+      : { estilo: annotationEstilo, categoria: annotationCategoria };
+
+  /** Espelha a marca na base única (estilo/categoria/etiqueta/projeto). */
+  const espelharMarcaNoCaderno = (mudanca: MudancaAnotacao, tom: VerseHighlightTone, meta: MarcaMeta | null) => {
+    if (mudanca.kind === 'favorite') return;
+    const partes = mudanca.key.split(':');
+    const bookId = partes[0] ?? currentBook.id;
+    const chapter = Number(partes[1]) || currentChapter;
+    const verse = mudanca.verseNumber;
+    const livro = BIBLICAL_BOOKS.find((b) => b.id === bookId);
+    const referencia = `${livro?.name ?? bookId} ${chapter}:${verse}`;
+    void import('../core/cadernoBase')
+      .then((caderno) => {
+        const base = caderno.carregarCaderno();
+        const tipoMarca = mudanca.kind === 'word-highlight' ? 'palavra' : 'versiculo';
+        const nova = tom === 'none' || !meta
+          ? caderno.removerMarcaDaBase(base, mudanca.key, tipoMarca)
+          : caderno.aplicarMarcaNaBase(base, {
+              chave: mudanca.key,
+              tipoMarca,
+              bookId,
+              chapter,
+              verse,
+              referencia,
+              cor: tom,
+              estilo: meta.estilo,
+              categoria: meta.categoria,
+              etiqueta: categoriaMarca(meta.categoria)?.etiqueta ?? '',
+              projetoId: modoSimples ? null : (annotationProjetoId || null),
+              referenciaCruzada: modoSimples ? '' : annotationRefCruzada.trim(),
+              strong: !modoSimples && strongValido(annotationStrong)
+                ? annotationStrong.trim().toUpperCase()
+                : '',
+            });
+        if (nova !== base) caderno.salvarCaderno(nova);
+      })
+      .catch(() => undefined);
+  };
+
+  const aplicarMudancas = (mudancas: MudancaAnotacao[], sentido: 'next' | 'previous') => {
+    let highlights = highlightsByKey;
+    let wordHighlights = wordHighlightsByKey;
+    let favorites = favoritesByKey;
+    const metas = { ...marcasMeta };
+    for (const mudanca of mudancas) {
+      const tom = sentido === 'next' ? mudanca.nextTone : mudanca.previousTone;
+      const meta = sentido === 'next' ? mudanca.nextMeta : mudanca.previousMeta;
+      if (mudanca.kind === 'verse-highlight') {
+        const r = persistHighlightChange(mudanca.key, tom, highlights);
+        highlights = r.next;
+        reportWriteResult(r.result);
+      } else if (mudanca.kind === 'word-highlight') {
+        const r = persistWordHighlightChange(mudanca.key, tom, wordHighlights);
+        wordHighlights = r.next;
+        reportWriteResult(r.result);
+      } else if (mudanca.kind === 'note') {
+        const partes = mudanca.key.split(':');
+        gravarNotaVersiculo(
+          mudanca.key,
+          mudanca.reference ?? '',
+          (sentido === 'next' ? mudanca.nextText : mudanca.previousText) ?? '',
+          mudanca.alvo ?? {
+            bookId: partes[0] ?? currentBook.id,
+            chapter: Number(partes[1]) || currentChapter,
+            verse: mudanca.verseNumber,
+          },
+        );
+      } else {
+        const querFavorito = sentido === 'next'
+          ? mudanca.nextFavorite
+          : mudanca.previousFavorite;
+        if (Boolean(favorites[mudanca.key]) !== querFavorito) {
+          const partes = mudanca.key.split(':');
+          const r = persistFavoriteToggle(
+            mudanca.key,
+            {
+              bookId: partes[0] ?? currentBook.id,
+              chapter: Number(partes[1]) || currentChapter,
+              verse: mudanca.verseNumber,
+              reference: `${currentBook.name} ${currentChapter}:${mudanca.verseNumber}`,
+            },
+            favorites,
+          );
+          favorites = r.next;
+          reportWriteResult(r.result);
+        }
+      }
+      if (mudanca.kind === 'verse-highlight' || mudanca.kind === 'word-highlight') {
+        if (tom === 'none' || !meta) delete metas[mudanca.key];
+        else metas[mudanca.key] = meta;
+        espelharMarcaNoCaderno(mudanca, tom, meta);
+      }
+    }
+    setHighlightsByKey(highlights);
+    setWordHighlightsByKey(wordHighlights);
+    setFavoritesByKey(favorites);
+    setMarcasMeta(metas);
+  };
+
+  const registrarMudancas = (mudancas: MudancaAnotacao[]) => {
+    if (mudancas.length === 0) return;
+    aplicarMudancas(mudancas, 'next');
+    setAnnotationUndoStack((prev) => [...prev.slice(-49), mudancas]);
+    setAnnotationRedoStack([]);
+  };
+
+  /** Nota salva no editor: desfazer volta o texto anterior. */
+  const registrarNotaParaDesfazer = (
+    key: string,
+    reference: string,
+    previousText: string,
+    nextText: string,
+    alvo: { bookId: string; chapter: number; verse: number },
+  ) => {
+    setAnnotationUndoStack((prev) => [
+      ...prev.slice(-49),
+      [{
+        kind: 'note' as const, key, verseNumber: alvo.verse,
+        previousTone: 'none' as VerseHighlightTone,
+        nextTone: 'none' as VerseHighlightTone,
+        previousMeta: null, nextMeta: null,
+        previousFavorite: false, nextFavorite: false,
+        previousText, nextText, reference, alvo,
+      }],
+    ]);
+    setAnnotationRedoStack([]);
+  };
+
+  const mudancaVersiculo = (verseNumber: number, nextTone: VerseHighlightTone): MudancaAnotacao | null => {
+    const key = makeVerseKey(currentBook.id, currentChapter, verseNumber);
+    const previousTone = highlightsByKey[key] ?? 'none';
+    const previousMeta = marcasMeta[key] ?? null;
+    const nextMeta = nextTone === 'none' ? null : metaDaProximaMarca(key);
+    if (nextTone === previousTone &&
+        JSON.stringify(nextMeta) === JSON.stringify(previousMeta)) return null;
+    return {
+      kind: 'verse-highlight', key, verseNumber,
+      previousTone, nextTone, previousMeta, nextMeta,
+      previousFavorite: false, nextFavorite: false,
+    };
   };
 
   const applyVerseAnnotation = (verseNumber: number) => {
-    const key = makeVerseKey(currentBook.id, currentChapter, verseNumber);
-    if (annotationTool === 'note') {
-      // Ferramenta de anotar do modo lápis: o mesmo editor
-      // completo do Caderno da barrinha do versículo, sem
-      // anotação separada.
+    if (ferramentaEfetiva === 'note') {
+      // Ferramenta de anotar: o mesmo editor completo do Caderno
+      // da barrinha do versículo (Simples enxuto, Estudo avançado,
+      // modo da fonte única), sem anotação separada.
       abrirAnotacaoVersiculo(verseNumber);
       return;
     }
+    if (ferramentaEfetiva === 'favorite') {
+      const key = makeVerseKey(currentBook.id, currentChapter, verseNumber);
+      const era = Boolean(favoritesByKey[key]);
+      registrarMudancas([{
+        kind: 'favorite', key, verseNumber,
+        previousTone: 'none', nextTone: 'none',
+        previousMeta: null, nextMeta: null,
+        previousFavorite: era, nextFavorite: !era,
+      }]);
+      return;
+    }
+    if (ferramentaEfetiva === 'range') {
+      if (faixaInicio === null) {
+        setFaixaInicio(verseNumber);
+        return;
+      }
+      const mudancas = faixaVersiculos(faixaInicio, verseNumber)
+        .map((v) => mudancaVersiculo(v, annotationTone))
+        .filter((m): m is MudancaAnotacao => m !== null);
+      setFaixaInicio(null);
+      registrarMudancas(mudancas);
+      return;
+    }
+    const key = makeVerseKey(currentBook.id, currentChapter, verseNumber);
     const previousTone = highlightsByKey[key] ?? 'none';
     const nextTone =
-      annotationTool === 'eraser' || previousTone === annotationTone
+      ferramentaEfetiva === 'eraser' || previousTone === annotationTone
         ? 'none'
         : annotationTone;
-    if (nextTone === previousTone) return;
-    pushAnnotationUndo({ kind: 'verse-highlight', key, previousTone });
-    handleChangeHighlight(nextTone, key);
+    // No Estudo, tocar de novo com estilo/categoria novos atualiza
+    // a marca em vez de apagar; apagar é a borracha.
+    const soAtualizaMeta = !modoSimples &&
+      ferramentaEfetiva === 'marker' &&
+      previousTone === annotationTone &&
+      JSON.stringify(metaDaProximaMarca(key)) !==
+        JSON.stringify(marcasMeta[key] ?? null);
+    const mudanca = mudancaVersiculo(
+      verseNumber, soAtualizaMeta ? annotationTone : nextTone,
+    );
+    if (mudanca) registrarMudancas([mudanca]);
   };
 
   const applyWordAnnotation = (verseNumber: number, wordIndex: number) => {
-    if (annotationTool === 'note') {
+    if (ferramentaEfetiva !== 'marker' && ferramentaEfetiva !== 'eraser') {
       applyVerseAnnotation(verseNumber);
       return;
     }
     const key = makeWordKey(verseNumber, wordIndex);
     const previousTone = wordHighlightsByKey[key] ?? 'none';
-    const nextTone =
-      annotationTool === 'eraser' || previousTone === annotationTone
+    const previousMeta = marcasMeta[key] ?? null;
+    const nextMeta = metaDaProximaMarca(key);
+    const soAtualizaMeta = !modoSimples &&
+      ferramentaEfetiva === 'marker' &&
+      previousTone === annotationTone &&
+      JSON.stringify(nextMeta) !== JSON.stringify(previousMeta);
+    const nextTone = soAtualizaMeta
+      ? annotationTone
+      : ferramentaEfetiva === 'eraser' || previousTone === annotationTone
         ? 'none'
         : annotationTone;
-    if (nextTone === previousTone) return;
-    pushAnnotationUndo({ kind: 'word-highlight', key, previousTone });
-    const { next, result } = persistWordHighlightChange(
-      key,
-      nextTone,
-      wordHighlightsByKey,
-    );
-    setWordHighlightsByKey(next);
-    reportWriteResult(result);
+    if (nextTone === previousTone && !soAtualizaMeta) return;
+    registrarMudancas([{
+      kind: 'word-highlight', key, verseNumber,
+      previousTone, nextTone, previousMeta,
+      nextMeta: nextTone === 'none' ? null : nextMeta,
+      previousFavorite: false, nextFavorite: false,
+    }]);
   };
 
   const undoAnnotation = () => {
-    const last = annotationUndoStack[annotationUndoStack.length - 1];
-    if (!last) return;
+    const lote = annotationUndoStack[annotationUndoStack.length - 1];
+    if (!lote) return;
     setAnnotationUndoStack((prev) => prev.slice(0, -1));
-    if (last.kind === 'verse-highlight') {
-      handleChangeHighlight(last.previousTone, last.key);
-    } else if (last.kind === 'word-highlight') {
-      const { next, result } = persistWordHighlightChange(
-        last.key,
-        last.previousTone,
-        wordHighlightsByKey,
-      );
-      setWordHighlightsByKey(next);
-      reportWriteResult(result);
-    } else {
-      // Chave e referência completas guardadas ao salvar: desfazer
-      // acerta o versículo da nota mesmo com o Leitor em outro lugar,
-      // espelhando na base única do Caderno.
-      const partes = last.key.split(':');
-      gravarNotaVersiculo(last.key, last.reference, last.previousText, {
-        bookId: partes[0] ?? currentBook.id,
-        chapter: Number(partes[1]) || currentChapter,
-        verse: Number(partes[2]) || 1,
+    aplicarMudancas(lote, 'previous');
+    setAnnotationRedoStack((prev) => [...prev, lote]);
+  };
+
+  const redoAnnotation = () => {
+    const lote = annotationRedoStack[annotationRedoStack.length - 1];
+    if (!lote) return;
+    setAnnotationRedoStack((prev) => prev.slice(0, -1));
+    aplicarMudancas(lote, 'next');
+    setAnnotationUndoStack((prev) => [...prev, lote]);
+  };
+
+  // Lista da barra: marcas, notas e favoritos do livro aberto,
+  // das mesmas bases (sem duplicar). A barra filtra capítulo/livro.
+  const itensAnotacaoDoLivro = useMemo<ItemAnotacao[]>(() => {
+    const nomeLivro = (bookId: string) =>
+      BIBLICAL_BOOKS.find((b) => b.id === bookId)?.name ?? bookId;
+    const corLabel = (tom: VerseHighlightTone) =>
+      VERSE_HIGHLIGHT_OPTIONS.find((o) => o.id === tom)?.label ?? '';
+    const textoVersiculo = (chapter: number, verse: number) =>
+      chapter === currentChapter
+        ? (verses.find((v) => v.number === verse)?.text ?? '')
+        : '';
+    const itens: ItemAnotacao[] = [];
+    for (const [key, tom] of Object.entries(highlightsByKey)) {
+      const [bookId, chapterRaw, verseRaw] = key.split(':');
+      if (bookId !== currentBook.id || tom === 'none') continue;
+      const chapter = Number(chapterRaw);
+      const verse = Number(verseRaw);
+      itens.push({
+        id: `versiculo:${key}`, tipo: 'versiculo', bookId, chapter, verse,
+        referencia: `${nomeLivro(bookId)} ${chapter}:${verse}`,
+        detalhe: textoVersiculo(chapter, verse),
+        cor: tom, corLabel: corLabel(tom),
+        categoria: marcasMeta[key]?.categoria ?? '', texto: '',
       });
     }
+    for (const [key, tom] of Object.entries(wordHighlightsByKey)) {
+      const partes = key.split(':');
+      if (partes[0] !== currentBook.id || tom === 'none') continue;
+      const chapter = Number(partes[1]);
+      const verse = Number(partes[2]);
+      itens.push({
+        id: `palavra:${key}`, tipo: 'palavra', bookId: partes[0],
+        chapter, verse,
+        referencia: `${nomeLivro(partes[0])} ${chapter}:${verse}`,
+        detalhe: textoVersiculo(chapter, verse),
+        cor: tom, corLabel: corLabel(tom),
+        categoria: marcasMeta[key]?.categoria ?? '', texto: '',
+      });
+    }
+    for (const nota of Object.values(notesByKey)) {
+      const [bookId, chapterRaw, verseRaw] = nota.key.split(':');
+      if (bookId !== currentBook.id) continue;
+      itens.push({
+        id: `nota:${nota.key}`, tipo: 'nota', bookId,
+        chapter: Number(chapterRaw), verse: Number(verseRaw),
+        referencia: nota.reference, detalhe: '', cor: '', corLabel: '',
+        categoria: '', texto: nota.text,
+      });
+    }
+    for (const [key, fav] of Object.entries(favoritesByKey)) {
+      if (fav.bookId !== currentBook.id) continue;
+      itens.push({
+        id: `favorito:${key}`, tipo: 'favorito', bookId: fav.bookId,
+        chapter: fav.chapter, verse: fav.verse,
+        referencia: fav.reference,
+        detalhe: textoVersiculo(fav.chapter, fav.verse),
+        cor: '', corLabel: '', categoria: '', texto: '',
+      });
+    }
+    return itens.sort(
+      (a, b) => a.chapter - b.chapter || a.verse - b.verse,
+    );
+  }, [
+    highlightsByKey, wordHighlightsByKey, notesByKey, favoritesByKey,
+    marcasMeta, currentBook.id, currentChapter, verses,
+  ]);
+
+  const irParaItemAnotacao = (item: ItemAnotacao) => {
+    if (item.chapter === currentChapter && item.bookId === currentBook.id) {
+      setFocusedVerseNumber(item.verse);
+      document
+        .getElementById(`dalet-verse-${item.verse}`)
+        ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    const livro = BIBLICAL_BOOKS.find((b) => b.id === item.bookId);
+    if (livro) handleSelectLocation(livro, item.chapter, item.verse);
   };
 
   const handleClearHistory = () => {
@@ -2407,7 +2737,9 @@ export default function LeituraBiblicaModule({
 
       <ReaderVerseList
         annotationMode={annotationMode}
-        annotationTool={annotationTool}
+        annotationTool={ferramentaEfetiva}
+        marcasMeta={marcasMeta}
+        faixaInicio={faixaInicio}
         applyVerseAnnotation={applyVerseAnnotation}
         applyWordAnnotation={applyWordAnnotation}
         audioOpen={audioOpen}
@@ -2564,10 +2896,9 @@ export default function LeituraBiblicaModule({
               const key = makeVerseKey(alvo.bookId, alvo.chapter, alvo.verse);
               const anterior = notesByKey[key]?.text ?? '';
               if (texto !== anterior) {
-                pushAnnotationUndo({
-                  kind: 'note', key, reference: referencia,
-                  previousText: anterior,
-                });
+                registrarNotaParaDesfazer(
+                  key, referencia, anterior, texto, alvo,
+                );
               }
               gravarNotaVersiculo(key, referencia, texto, alvo, alvo.verseText);
             }}
@@ -2758,12 +3089,30 @@ export default function LeituraBiblicaModule({
         annotationMode={annotationMode}
         annotationTone={annotationTone}
         annotationTool={annotationTool}
+        canRedoAnnotation={annotationRedoStack.length > 0}
         canUndoAnnotation={annotationUndoStack.length > 0}
+        faixaInicio={faixaInicio}
+        itensDoLivro={itensAnotacaoDoLivro}
+        livroNome={currentBook.name}
+        capituloAtual={currentChapter}
+        projetos={projetosCaderno}
+        projetoId={annotationProjetoId}
+        referenciaCruzada={annotationRefCruzada}
+        strong={annotationStrong}
+        estilo={annotationEstilo}
+        categoria={annotationCategoria}
         exitAnnotationMode={exitAnnotationMode}
+        onJumpItem={irParaItemAnotacao}
         openPanelTab={openPanelTab}
+        redoAnnotation={redoAnnotation}
         setAnnotationHelpOpen={setAnnotationHelpOpen}
         setAnnotationTone={setAnnotationTone}
         setAnnotationTool={setAnnotationTool}
+        setCategoria={setAnnotationCategoria}
+        setEstilo={setAnnotationEstilo}
+        setProjetoId={setAnnotationProjetoId}
+        setReferenciaCruzada={setAnnotationRefCruzada}
+        setStrong={setAnnotationStrong}
         undoAnnotation={undoAnnotation}
       />
           </div>
