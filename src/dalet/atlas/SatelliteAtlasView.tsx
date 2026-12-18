@@ -57,6 +57,7 @@ import { COASTLINE_LAND_POLYGONS } from './atlasData';
 import {
   ATLAS_ERAS,
   ATLAS_EVENTS,
+  agruparRotasPorEra,
   eraForMapId,
   reconciliarEraRota,
   rotasAnimaveisDaEra,
@@ -2035,11 +2036,12 @@ export function SatelliteAtlasView({
     animParadaRef.current = idx;
   };
 
-  const chips: Array<{ id: string; label: string; color?: string }> = [
-    { id: 'paulo', label: 'Viagens de Paulo' },
-    ...PAUL_JOURNEYS.map((j) => ({ id: j.id, label: j.shortTitle, color: j.color })),
-    ...OTHER_MAPS.map((j) => ({ id: j.id, label: j.shortTitle, color: j.color })),
-  ];
+  // Lista de rotas agrupada por era, em ordem cronológica (print
+  // da web de Genildo, 18 dez 2026 às 18:57: a lista abria com as
+  // viagens de Paulo e só depois Abraão). Fonte única em
+  // atlasTimeline: a lista da direita e os chips do painel da
+  // cronologia mostram a mesma ordem, sem duplicar lista.
+  const gruposRotas = agruparRotasPorEra(ALL_JOURNEYS);
 
   const focusStop = (stop: MapStop, journey: JourneyMap) => {
     setSelectedPlace(null);
@@ -2390,37 +2392,49 @@ export function SatelliteAtlasView({
             </div>
             {animPainelAberto ? (
               <>
-                {/* Chips quebrando linha: nenhum cortado na borda
-                    do painel, em nenhuma largura. */}
+                {/* Rotas agrupadas por era, em ordem cronológica,
+                    mesma fonte da lista da direita. Chips quebrando
+                    linha: nenhum cortado na borda do painel, em
+                    nenhuma largura; a lista rola por dentro até a
+                    última rota, com mouse, toque e teclado. */}
                 <div
-                  className="mt-1.5 flex max-h-[104px] flex-wrap gap-1 overflow-y-auto pr-0.5"
+                  className="mt-1.5 max-h-[176px] overflow-y-auto overscroll-contain pr-0.5 [scrollbar-width:thin]"
                   role="group"
-                  aria-label="Escolher a rota para animar"
+                  aria-label="Escolher a rota para animar, agrupada por era"
                 >
-                  {ALL_JOURNEYS.map((journey) => (
-                    <button
-                      key={journey.id}
-                      type="button"
-                      aria-pressed={journey.id === animJourney?.id}
-                      onClick={() => selectRoute(journey.id)}
-                      className="flex min-h-[32px] shrink-0 items-center gap-1.5 rounded-full border px-2 text-[11px] font-bold"
-                      style={{
-                        borderColor: journey.color,
-                        background:
-                          journey.id === animJourney?.id ? journey.color : '#ffffff',
-                        color: journey.id === animJourney?.id ? '#ffffff' : '#292524',
-                      }}
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="inline-block h-[5px] w-3.5 rounded-full"
-                        style={{
-                          background:
-                            journey.id === animJourney?.id ? '#ffffff' : journey.color,
-                        }}
-                      />
-                      {journey.shortTitle}
-                    </button>
+                  {gruposRotas.map((grupo) => (
+                    <div key={grupo.era.id} className="mb-1.5 last:mb-0">
+                      <p className="px-0.5 text-[10px] font-black uppercase tracking-wide text-stone-500">
+                        {grupo.era.shortLabel}
+                      </p>
+                      <div className="mt-0.5 flex flex-wrap gap-1">
+                        {grupo.rotas.map((journey) => (
+                          <button
+                            key={journey.id}
+                            type="button"
+                            aria-pressed={journey.id === animJourney?.id}
+                            onClick={() => selectRoute(journey.id)}
+                            className="flex min-h-[32px] shrink-0 items-center gap-1.5 rounded-full border px-2 text-[11px] font-bold"
+                            style={{
+                              borderColor: journey.color,
+                              background:
+                                journey.id === animJourney?.id ? journey.color : '#ffffff',
+                              color: journey.id === animJourney?.id ? '#ffffff' : '#292524',
+                            }}
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="inline-block h-[5px] w-3.5 rounded-full"
+                              style={{
+                                background:
+                                  journey.id === animJourney?.id ? '#ffffff' : journey.color,
+                              }}
+                            />
+                            {journey.shortTitle}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
                   ))}
                 </div>
                 {animJourney && animParada ? (
@@ -2542,7 +2556,11 @@ export function SatelliteAtlasView({
             ) : null}
             {openPanel && openPanel !== 'busca' ? (
               <div
-                className="w-48 overflow-hidden rounded-2xl border p-1.5 shadow-lg"
+                className={
+                  openPanel === 'rotas'
+                    ? 'max-h-[min(72dvh,600px)] w-56 overflow-y-auto overscroll-contain rounded-2xl border p-1.5 shadow-lg [scrollbar-width:thin]'
+                    : 'w-48 overflow-hidden rounded-2xl border p-1.5 shadow-lg'
+                }
                 style={{
                   background: 'var(--dalet-surface)',
                   borderColor: 'var(--dalet-border)',
@@ -2582,36 +2600,63 @@ export function SatelliteAtlasView({
                         </button>
                       );
                     })
-                  : chips.map((chip) => {
-                      const active = chip.id === selectedMapId;
-                      return (
-                        <button
-                          key={chip.id}
-                          type="button"
-                          role="option"
-                          aria-selected={active}
-                          onClick={() => selectRoute(chip.id)}
-                          className="flex min-h-[44px] w-full items-center gap-2.5 rounded-xl px-3 text-left text-sm font-semibold"
-                          style={{
-                            background: active
-                              ? 'var(--dalet-olive-800, #36472D)'
-                              : 'transparent',
-                            color: active ? '#fff' : 'var(--dalet-ink)',
-                          }}
+                  : gruposRotas.map((grupo) => (
+                      <div key={grupo.era.id} className="mb-1 last:mb-0">
+                        <p
+                          className="px-3 pb-0.5 pt-2 text-[10px] font-black uppercase tracking-wide"
+                          style={{ color: 'var(--dalet-muted, #78716c)' }}
                         >
-                          {chip.color ? (
-                            <span
-                              aria-hidden
-                              className="inline-block h-[5px] w-5 shrink-0 rounded-full"
-                              style={{ background: chip.color }}
-                            />
-                          ) : (
-                            <RouteIcon size={16} aria-hidden className="shrink-0" />
-                          )}
-                          <span className="min-w-0 truncate">{chip.label}</span>
-                        </button>
-                      );
-                    })}
+                          {grupo.era.label}
+                        </p>
+                        {grupo.rotas.flatMap((journey) => {
+                          const itens =
+                            journey.id === 'paulo-1'
+                              ? [
+                                  {
+                                    id: 'paulo',
+                                    label: 'Viagens de Paulo (as quatro)',
+                                    color: undefined as string | undefined,
+                                  },
+                                ]
+                              : [];
+                          itens.push({
+                            id: journey.id,
+                            label: journey.shortTitle,
+                            color: journey.color,
+                          });
+                          return itens.map((chip) => {
+                            const active = chip.id === selectedMapId;
+                            return (
+                              <button
+                                key={chip.id}
+                                type="button"
+                                role="option"
+                                aria-selected={active}
+                                onClick={() => selectRoute(chip.id)}
+                                className="flex min-h-[44px] w-full items-center gap-2.5 rounded-xl px-3 text-left text-sm font-semibold"
+                                style={{
+                                  background: active
+                                    ? 'var(--dalet-olive-800, #36472D)'
+                                    : 'transparent',
+                                  color: active ? '#fff' : 'var(--dalet-ink)',
+                                }}
+                              >
+                                {chip.color ? (
+                                  <span
+                                    aria-hidden
+                                    className="inline-block h-[5px] w-5 shrink-0 rounded-full"
+                                    style={{ background: chip.color }}
+                                  />
+                                ) : (
+                                  <RouteIcon size={16} aria-hidden className="shrink-0" />
+                                )}
+                                <span className="min-w-0 truncate">{chip.label}</span>
+                              </button>
+                            );
+                          });
+                        })}
+                      </div>
+                    ))}
               </div>
             ) : null}
 

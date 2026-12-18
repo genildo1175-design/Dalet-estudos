@@ -397,8 +397,8 @@ check('rotas da era visíveis no mapa, cada uma na sua cor, sem sujar',
   ROTAS_ATLAS.length === 21 &&
   new Set(ROTAS_ATLAS.map((r) => r.id)).size === 21);
 check('todas as rotas animáveis pelo seletor da animação',
-  atlas.includes('Escolher a rota para animar') &&
-  atlas.includes('ALL_JOURNEYS.map((journey)') &&
+  atlas.includes('Escolher a rota para animar, agrupada por era') &&
+  atlas.includes('gruposRotas.map((grupo)') &&
   atlas.includes('setAnimRotaId(journey.id)') &&
   atlas.includes('animRotaId'));
 check('indicador da animação acompanha a parada tocada',
@@ -858,8 +858,9 @@ check('painel da rota abre recolhido e pequeno, escolha persistida',
   atlas.includes('{!animPainelAberto && animJourney ? (') &&
   atlas.includes('Abrir o controle da rota'));
 check('chips de rota sem corte: quebram linha dentro do painel',
-  atlas.includes('Chips quebrando linha: nenhum cortado na borda') &&
-  atlas.includes('className="mt-1.5 flex max-h-[104px] flex-wrap gap-1 overflow-y-auto pr-0.5"') &&
+  atlas.includes('Chips quebrando') &&
+  atlas.includes('max-h-[176px] overflow-y-auto overscroll-contain') &&
+  atlas.includes('flex flex-wrap gap-1') &&
   !atlas.includes('flex-nowrap gap-1 overflow-x-auto'));
 check('era e rota sempre combinando nas 17 eras e 21 rotas',
   atlasTimeline.ATLAS_ERAS.every((era) =>
@@ -986,9 +987,9 @@ check('só cinco eras sem rota: criação, entre testamentos e história da igre
     .map((e) => e.id).join(',') ===
     'criacao,intertestamentario,idade-media,reforma,igreja-hoje');
 check('painel discreto com todas as rotas, sem tapar o mapa',
-  atlas.includes('max-h-[104px]') &&
+  atlas.includes('max-h-[176px]') &&
   atlas.includes('overflow-y-auto') &&
-  atlas.includes('ALL_JOURNEYS.map((journey)') &&
+  atlas.includes('gruposRotas.map((grupo)') &&
   atlas.includes('abre RECOLHIDO e pequeno'));
 
 
@@ -1238,5 +1239,37 @@ check('faixa de eras da cronologia alcançável do mesmo jeito',
   vista.includes('aria-label="Próximas eras"') &&
   vista.includes('[scrollbar-width:thin]') &&
   vista.includes("addEventListener('wheel', aoRodar"));
+
+
+/* Lista de rotas organizada por era (print da web, 18 dez 2026,
+   18:57): a lista da direita abria com as viagens de Paulo e só
+   depois Abraão. Agora agrupada por era, em ordem cronológica,
+   fonte única para a lista da direita e os chips da cronologia. */
+const gruposRotasProva = atlasTimeline.agruparRotasPorEra(ROTAS_ATLAS);
+check('rotas agrupadas por era na ordem cronológica das eras',
+  gruposRotasProva.map((g) => g.era.id).join(',') ===
+    'patriarcas,exodo,conquista,juizes,monarquia,reinos,profetas,' +
+    'exilio,retorno,jesus,atos,igreja-antiga' &&
+  gruposRotasProva.flatMap((g) => g.rotas.map((r) => r.id)).join(',') ===
+    'abraao,jaco,jose-egito,exodo,conquista-josue,rute,davi-fuga,' +
+    'elias,jonas,exilio-babilonia,retorno-exilio,fuga-egito,jesus,' +
+    'pedro-atos,filipe-atos,paulo-1,paulo-2,paulo-3,paulo-roma,' +
+    'apolo-atos,sete-igrejas');
+check('quatro viagens de Paulo juntas em Atos; sem grupo vazio; 21 rotas',
+  gruposRotasProva.every((g) => g.rotas.length > 0) &&
+  gruposRotasProva.flatMap((g) => g.rotas).length === 21 &&
+  new Set(gruposRotasProva.flatMap((g) => g.rotas.map((r) => r.id))).size === 21 &&
+  atlasTimeline.eraForMapId('paulo-roma') === 'atos' &&
+  atlasTimeline.eraForMapId('paulo') === 'atos');
+check('uma fonte só: lista da direita e chips usam os mesmos grupos',
+  atlas.includes('const gruposRotas = agruparRotasPorEra(ALL_JOURNEYS)') &&
+  (atlas.match(/gruposRotas\.map\(\(grupo\)/g) ?? []).length === 2 &&
+  !atlas.includes("label: 'Viagens de Paulo' },") &&
+  atlas.includes("label: 'Viagens de Paulo (as quatro)'"));
+check('lista da direita rolável até a última rota, sem corte preso',
+  atlas.includes('max-h-[min(72dvh,600px)] w-56 overflow-y-auto overscroll-contain') &&
+  atlas.includes('[scrollbar-width:thin]') &&
+  atlas.includes('grupo.era.label') &&
+  atlas.includes('onClick={() => selectRoute(chip.id)}'));
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

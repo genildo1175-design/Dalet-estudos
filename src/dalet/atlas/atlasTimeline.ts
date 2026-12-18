@@ -223,6 +223,11 @@ const ERA_POR_ROTA: Record<string, AtlasEraId> = {
   'pedro-atos': 'atos',
   'filipe-atos': 'atos',
   'apolo-atos': 'atos',
+  'paulo-1': 'atos',
+  'paulo-2': 'atos',
+  'paulo-3': 'atos',
+  'paulo-roma': 'atos',
+  paulo: 'atos',
   'sete-igrejas': 'igreja-antiga',
 };
 
@@ -243,6 +248,57 @@ export function eraForMapId(mapId: string): AtlasEraId {
 
 /** As quatro viagens de Paulo, na ordem da animação. */
 export const ROTAS_PAULO = ['paulo-1', 'paulo-2', 'paulo-3', 'paulo-roma'];
+
+/**
+ * Ordem cronológica das rotas dentro de cada era, fonte única das
+ * listas de rotas (print da web de Genildo, 18 dez 2026 às 18:57:
+ * a lista da direita abria com as viagens de Paulo e só depois
+ * Abraão — desorganizada). As eras seguem a ordem das 17; dentro
+ * da era, a ordem do relato: a fuga ao Egito antes do ministério
+ * de Jesus; Pedro e Filipe antes das quatro viagens de Paulo
+ * juntas (1ª, 2ª, 3ª e Roma) e Apolo depois. O Êxodo aparece só
+ * na era dele, embora também sirva à Conquista. Era sem rota
+ * animável não vira grupo vazio na lista.
+ */
+export const ORDEM_ROTAS_POR_ERA: Partial<Record<AtlasEraId, string[]>> = {
+  patriarcas: ['abraao', 'jaco', 'jose-egito'],
+  exodo: ['exodo'],
+  conquista: ['conquista-josue'],
+  juizes: ['rute'],
+  monarquia: ['davi-fuga'],
+  reinos: ['elias'],
+  profetas: ['jonas'],
+  exilio: ['exilio-babilonia'],
+  retorno: ['retorno-exilio'],
+  jesus: ['fuga-egito', 'jesus'],
+  atos: ['pedro-atos', 'filipe-atos', ...ROTAS_PAULO, 'apolo-atos'],
+  'igreja-antiga': ['sete-igrejas'],
+};
+
+export interface GrupoRotasEra<T> {
+  era: AtlasEra;
+  rotas: T[];
+}
+
+/**
+ * Agrupa as rotas por era, na ordem cronológica das eras e das
+ * rotas dentro da era. Uma fonte só para a lista da direita do
+ * mapa do texto e para os chips do painel da cronologia — nenhuma
+ * lista duplicada nem ordem desencontrada entre os dois lugares.
+ */
+export function agruparRotasPorEra<T extends { id: string }>(
+  rotas: T[],
+): Array<GrupoRotasEra<T>> {
+  const porId = new Map(rotas.map((rota) => [rota.id, rota]));
+  return ATLAS_ERAS.flatMap((era) => {
+    const ids = ORDEM_ROTAS_POR_ERA[era.id] ?? [];
+    const doGrupo = ids.flatMap((id) => {
+      const rota = porId.get(id);
+      return rota ? [rota] : [];
+    });
+    return doGrupo.length > 0 ? [{ era, rotas: doGrupo }] : [];
+  });
+}
 
 /**
  * Rotas animáveis de uma era (ids de journeyMaps), com 'paulo'

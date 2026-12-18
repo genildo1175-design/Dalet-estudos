@@ -6545,3 +6545,31 @@ Preparado localmente, sem publicar, a pedido de Genildo.
   aprovada por Genildo em 18 dez 2026 às 18:22 -03. **Não
   testado:** celular e web de Genildo — setas, roda do mouse e
   texto inteiro no aparelho só o olho dele prova.
+
+## Lista de rotas organizada por era (18 dez 2026, preparado localmente)
+
+- Print da web de Genildo às 18:57 -03: a lista do lado direito
+  do mapa estava desorganizada — “Viagens de Paulo” no topo,
+  1ª/2ª/3ª viagem e Roma, e só depois Abraão, Jacó, José,
+  Êxodo, fora de ordem cronológica e sem agrupar por era.
+- Correção no conjunto: fonte única `agruparRotasPorEra` em
+  `atlasTimeline.ts` — eras na ordem cronológica das 17, título
+  da era separando cada grupo, rotas em ordem do relato dentro
+  do grupo (fuga ao Egito antes do ministério de Jesus; Pedro e
+  Filipe antes das quatro viagens de Paulo juntas em Atos, na
+  ordem 1ª, 2ª, 3ª e Roma, e Apolo depois; Êxodo só na era
+  dele). Era sem rota animável não vira grupo vazio. A opção
+  “Viagens de Paulo (as quatro)” ficou dentro do grupo de Atos,
+  antes da 1ª viagem, preservando ver as quatro linhas juntas.
+- Mesma fonte nos dois lugares: lista da direita do mapa do
+  texto (rolável por dentro até a última rota, barra fina
+  visível, mouse/toque/teclado, cor de cada rota mantida) e
+  chips do painel recolhido da cronologia, agrupados com título
+  curto da era. Tocar numa rota continua animando e apontando a
+  era dela. Auditado o seletor do Workspace do Atlas: conjunto
+  próprio de 5 rotas já em ordem cronológica, sem desencontro.
+- **Provas e limites honestos:** 4 verificações novas na prova
+  da Linha do Tempo e `npm run check` inteiro verde. Publicação
+  aprovada por Genildo em 18 dez 2026 às 19:05 -03. **Não
+  testado:** celular e web de Genildo — ordem, rolagem até a
+  última rota e toque no aparelho só o olho dele prova.
