@@ -1099,6 +1099,110 @@ export function aplicarTextoVersiculo(
 }
 
 /** Converte um lugar da base do Atlas para a opção do editor. */
+/**
+ * Marca do modo de anotações na base única (17 dez 2026): a cor
+ * continua nas chaves do Leitor, mas estilo, categoria/etiqueta,
+ * projeto, referência cruzada e Strong moram AQUI, na entrada
+ * `destaque` de id determinístico (o mesmo da migração) — sem
+ * base nova nem marca duplicada. Apagar grava túmulo para a
+ * migração não ressuscitar; marcar de novo tira o túmulo.
+ */
+export interface MarcaNaBase {
+  /** Chave do Leitor: versículo `livro:cap:ver` ou palavra com edição/índice. */
+  chave: string;
+  tipoMarca: 'versiculo' | 'palavra';
+  bookId: string;
+  chapter: number;
+  verse: number;
+  referencia: string;
+  cor: string;
+  estilo: string;
+  categoria: string;
+  etiqueta: string;
+  projetoId: string | null;
+  referenciaCruzada: string;
+  strong: string;
+}
+
+export function idMarcaNaBase(marca: Pick<MarcaNaBase, 'chave' | 'tipoMarca'>): string {
+  return marca.tipoMarca === 'palavra'
+    ? `legado:destaque-palavra:${marca.chave}`
+    : `legado:destaque:${marca.chave}`;
+}
+
+export function aplicarMarcaNaBase(
+  base: CadernoBase, marca: MarcaNaBase,
+): CadernoBase {
+  const id = idMarcaNaBase(marca);
+  const existente = base.entradas.find((e) => e.id === id);
+  const tags = [
+    ...(existente?.tags ?? []).filter((t) => !t.startsWith('marca/')),
+    ...(marca.etiqueta ? [marca.etiqueta] : []),
+  ];
+  const entrada = criarEntrada({
+    ...(existente ?? {}),
+    id,
+    tipo: 'destaque',
+    titulo: marca.referencia,
+    referencia: marca.referencia,
+    bookId: marca.bookId,
+    chapter: marca.chapter,
+    verse: marca.verse,
+    tags,
+    projetoId: marca.projetoId,
+    excluidoEm: null,
+    origem: existente?.origem ?? 'dalet_reader_highlights_v1',
+    extra: {
+      ...(existente?.extra ?? {}),
+      cor: marca.cor,
+      estilo: marca.estilo,
+      categoria: marca.categoria,
+      marcaChave: marca.chave,
+      tipoMarca: marca.tipoMarca,
+      referenciaCruzada: marca.referenciaCruzada,
+      strong: marca.strong,
+    },
+  });
+  const gravada = gravarEntradaNaBase(base, entrada);
+  return {
+    ...gravada,
+    tumulosLegado: gravada.tumulosLegado.filter((t) => t !== id),
+  };
+}
+
+export function removerMarcaDaBase(
+  base: CadernoBase, chave: string, tipoMarca: 'versiculo' | 'palavra',
+): CadernoBase {
+  const id = idMarcaNaBase({ chave, tipoMarca });
+  return {
+    ...base,
+    entradas: base.entradas.filter((e) => e.id !== id),
+    tumulosLegado: [...new Set([...base.tumulosLegado, id])],
+  };
+}
+
+/** Estilo/categoria de cada marca, pela chave do Leitor. */
+export function mapaMarcasDaBase(
+  base: CadernoBase,
+): Record<string, { estilo: string; categoria: string }> {
+  const mapa: Record<string, { estilo: string; categoria: string }> = {};
+  for (const e of base.entradas) {
+    if (e.tipo !== 'destaque' || e.excluidoEm) continue;
+    const chave = e.extra.marcaChave ||
+      (e.id.startsWith('legado:destaque-palavra:')
+        ? e.id.slice('legado:destaque-palavra:'.length)
+        : e.id.startsWith('legado:destaque:')
+          ? e.id.slice('legado:destaque:'.length)
+          : '');
+    if (!chave) continue;
+    mapa[chave] = {
+      estilo: e.extra.estilo || 'marca',
+      categoria: e.extra.categoria || '',
+    };
+  }
+  return mapa;
+}
+
 export function lugarOpcaoDeAtlas(lugar: {
   id: string;
   name: string;
