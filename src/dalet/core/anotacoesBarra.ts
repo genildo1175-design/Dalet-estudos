@@ -202,3 +202,39 @@ export function gerarExportacaoCapitulo(
   }
   return linhas.join('\n');
 }
+
+/**
+ * Correção do celular (17 dez 2026, print de Genildo em Gênesis 1):
+ * a barra evoluída empilhava ferramentas nomeadas, cores e o painel
+ * de opções sempre aberto dentro do cabeçalho fixo e cobria quase a
+ * tela inteira — marcar exige ver o texto. Em coluna estreita
+ * (celular em pé, painel do Workspace) ou tela baixa (celular
+ * deitado, janela baixa), a barra vira faixa compacta fixa no topo
+ * — onde já morava, dentro do cabeçalho fixo medido que alimenta o
+ * `scroll-margin` dos versículos; embaixo já há a navegação do
+ * celular e o áudio — com só o essencial (voltar, ferramenta atual,
+ * cores, desfazer, recolher) e o resto numa gaveta com teto de
+ * altura e rolagem própria. No computador com altura de sobra a
+ * barra rica continua como estava.
+ */
+export const BARRA_ANOTACOES_LARGURA_COMPACTA_PX = 640;
+export const BARRA_ANOTACOES_ALTURA_COMPACTA_PX = 640;
+/** Teto da gaveta de opções no compacto: nunca cobre a tela toda. */
+export const GAVETA_ANOTACOES_MAX_DVH = 40;
+/**
+ * Orçamento de altura da faixa compacta (fileira de 44px + cores de
+ * 40px + respiros), sem contar o respiro do cabeçalho fixo (8px).
+ * Recolhida, fica só a fileira.
+ */
+export const FAIXA_ANOTACOES_ALTURA_MAX_PX = 100;
+export const FAIXA_ANOTACOES_RECOLHIDA_ALTURA_MAX_PX = 56;
+
+export function barraAnotacoesCompacta(
+  larguraColunaPx: number,
+  alturaTelaPx: number,
+): boolean {
+  return (
+    larguraColunaPx < BARRA_ANOTACOES_LARGURA_COMPACTA_PX ||
+    alturaTelaPx < BARRA_ANOTACOES_ALTURA_COMPACTA_PX
+  );
+}
