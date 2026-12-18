@@ -61,6 +61,7 @@ export type DaletIconName =
   | 'skip-forward'
   | 'eraser'
   | 'undo'
+  | 'redo'
   | 'more'
   | 'wrench'
   | 'headphones'

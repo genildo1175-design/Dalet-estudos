@@ -37,7 +37,10 @@ export interface ReaderVerse {
   crossRefHints: string[];
 }
 
-export type VerseHighlightTone = 'none' | 'gold' | 'olive' | 'ivory' | 'slate';
+export type VerseHighlightTone =
+  | 'none' | 'gold' | 'olive' | 'ivory' | 'slate'
+  | 'amarelo-vivo' | 'verde-vivo' | 'azul-vivo' | 'rosa-vivo'
+  | 'roxo-vivo' | 'laranja-vivo';
 
 export const VERSE_HIGHLIGHT_OPTIONS: {
   id: VerseHighlightTone;
@@ -74,6 +77,42 @@ export const VERSE_HIGHLIGHT_OPTIONS: {
     label: 'Ardósia suave',
     swatchClass: 'bg-[#E6EAEF] border-[#8D99A8] dark:bg-[#202A36] dark:border-[#6A829E]',
     surfaceClass: 'bg-[#F2F5F8] dark:bg-[#1D252E]',
+  },
+  {
+    id: 'amarelo-vivo',
+    label: 'Amarelo vivo',
+    swatchClass: 'bg-[#FFEA00] border-[#B8A600]',
+    surfaceClass: 'bg-[#FFF59D]/70 dark:bg-[#5C5200]/55',
+  },
+  {
+    id: 'verde-vivo',
+    label: 'Verde vivo',
+    swatchClass: 'bg-[#00C853] border-[#007A33]',
+    surfaceClass: 'bg-[#B9F6CA]/70 dark:bg-[#14532D]/60',
+  },
+  {
+    id: 'azul-vivo',
+    label: 'Azul vivo',
+    swatchClass: 'bg-[#2979FF] border-[#0D47A1]',
+    surfaceClass: 'bg-[#BBDEFB]/75 dark:bg-[#1E3A5F]/65',
+  },
+  {
+    id: 'rosa-vivo',
+    label: 'Rosa vivo',
+    swatchClass: 'bg-[#FF4081] border-[#AD1457]',
+    surfaceClass: 'bg-[#F8BBD0]/75 dark:bg-[#5E2140]/65',
+  },
+  {
+    id: 'roxo-vivo',
+    label: 'Roxo vivo',
+    swatchClass: 'bg-[#AA00FF] border-[#4A148C]',
+    surfaceClass: 'bg-[#E1BEE7]/75 dark:bg-[#45235E]/65',
+  },
+  {
+    id: 'laranja-vivo',
+    label: 'Laranja vivo',
+    swatchClass: 'bg-[#FF6D00] border-[#BF360C]',
+    surfaceClass: 'bg-[#FFE0B2]/80 dark:bg-[#5E3400]/60',
   },
 ];
 
