@@ -34,6 +34,7 @@ const adaptador = ler('src/dalet/modules/CronologiaBiblicaModule.tsx');
 const cartao = ler('src/dalet/linha-do-tempo/AssuntoEventoTempo.tsx');
 const imagens = ler('src/dalet/linha-do-tempo/imagens.ts');
 const atlas = ler('src/dalet/atlas/SatelliteAtlasView.tsx');
+const workspace = ler('src/dalet/components/CentralWorkspace.tsx');
 
 /* Base única: eras e cobertura */
 check('17 eras da criação até hoje, em ordem', ERAS.length === 17 &&
@@ -384,7 +385,7 @@ check('card enxuto: só imagem, título e data, sem resumo nem botões',
   !perspectiva.includes('evento.resumo') &&
   !perspectiva.includes('Todos os detalhes'));
 check('card não ocupa a tela: menor, retangular, com respiro em volta',
-  perspectiva.includes('h-[176px]') &&
+  perspectiva.includes('aspect-[16/9]') &&
   perspectiva.includes('(larguraPalco - (cardsInteiros + 1) * respiro) / cardsInteiros') &&
   perspectiva.includes('h-[224px]'));
 check('clique no card abre o popup com todo o assunto, sem truncar',
@@ -427,16 +428,16 @@ check('orçamento mobile do card enxuto em 320/360/390/430px',
 
 /* Cards menores embaixo, fundo mais escuro (18 dez 2026, 02:55) */
 check('card menor que o desenho anterior, retangular, sem ocupar a tela',
-  perspectiva.includes('h-[176px]') &&
+  perspectiva.includes('aspect-[16/9]') &&
   perspectiva.includes('larguraCard') &&
   perspectiva.includes('(larguraPalco - (cardsInteiros + 1) * respiro) / cardsInteiros') &&
   !perspectiva.includes('max-w-[420px]') &&
   !perspectiva.includes('max-w-[560px]') &&
   perspectiva.includes('DOIS cards inteiros lado'));
-check('fundo aparecendo em volta: cena contida, card no meio da faixa',
+check('fundo aparecendo em volta: cena contida, faixa dos cards embaixo',
   perspectiva.includes('h-[224px]') &&
-  perspectiva.includes('top-1/2') &&
-  !perspectiva.includes('bottom-[9%]'));
+  perspectiva.includes("'bottom-[26px] sm:bottom-[34px]'") &&
+  !perspectiva.includes('top-1/2'));
 check('overlay do fundo um pouco mais escuro, ênfase nos cards e dizeres',
   perspectiva.includes('from-[#171208]/86') &&
   perspectiva.includes('via-[#171208]/58') &&
@@ -511,7 +512,7 @@ check('horizontal 2D de verdade: sem giro, sem perspectiva, sem diagonal',
   !perspectiva.includes('<svg') &&
   perspectiva.includes('destaqueEm(delta, cardsInteiros)'));
 check('card principal menor e retangular, fundo mais escuro',
-  perspectiva.includes('h-[176px]') &&
+  perspectiva.includes('aspect-[16/9]') &&
   perspectiva.includes('larguraCard') &&
   perspectiva.includes('from-[#171208]/86'));
 check('orçamento mobile da faixa em 320/360/390/430px, sem rolagem horizontal',
@@ -549,18 +550,18 @@ check('passagem horizontal 2D contínua, com velocidade e pausa na tela',
   perspectiva.includes("'dalet-linha-tempo-velocidade-v1'"));
 check('cards menores lado a lado, principal em destaque sem ocupar a tela',
   perspectiva.includes('larguraCard') &&
-  perspectiva.includes('sm:h-[220px]') &&
-  perspectiva.includes('h-[176px]') &&
+  perspectiva.includes('sm:h-[440px]') &&
+  perspectiva.includes('aspect-[16/9]') &&
   perspectiva.includes('h-[224px]'));
 check('controles numa fileira só, alinhados, fonte de celular',
-  perspectiva.includes('Barra de controles menor e alinhada, numa fileira só') &&
-  perspectiva.includes('flex items-center justify-between gap-1') &&
+  perspectiva.includes('Barra de controles menor, juntinha e centralizada no meio') &&
+  perspectiva.includes('flex items-center justify-center gap-1 sm:gap-2') &&
   perspectiva.includes('h-[40px] min-w-[40px]') &&
   perspectiva.includes('hidden sm:inline') &&
   perspectiva.includes('text-[11px] font-bold sm:text-xs'));
 check('orçamento da barra de controles em 320/360/390/430px',
   [320, 360, 390, 430].every((largura) =>
-    5 * 40 + 64 + 5 * 4 <= largura - 8));
+    5 * 40 + 64 + 5 * 4 + 12 <= largura - 8));
 check('toque no card pausa e abre o assunto; fechar retoma',
   perspectiva.includes('pausadoExterno') &&
   perspectiva.includes('onAbrirEvento(evento)') &&
@@ -569,7 +570,7 @@ check('toque no card pausa e abre o assunto; fechar retoma',
 /* Dois cards no celular, primeira tela e tela cheia (18 dez 2026, 11:32) */
 check('dois cards inteiros no celular, respiro igual entre eles e nas margens',
   [320, 360, 390, 430].every((largura) => {
-    const palco = largura - 24; // px-2 da vista + p-1 da seção
+    const palco = largura - 16; // px-2 da vista, seção sem respiro no celular
     const respiro = 10;
     const card = (palco - 3 * respiro) / 2;
     return card >= 110 && 2 * card + respiro + 2 * respiro <= palco + 0.001;
@@ -581,13 +582,13 @@ check('dois cards inteiros no celular, respiro igual entre eles e nas margens',
   perspectiva.includes('deslocamento * passoCard'));
 check('web proporcional: três ou mais com o mesmo respiro, sem card gigante',
   perspectiva.includes('Math.min(') &&
-  perspectiva.includes('230,') &&
+  perspectiva.includes('196,') &&
   perspectiva.includes('larguraPalco < 640 ? 10 : 14') &&
   perspectiva.includes('Math.min(5,') &&
   perspectiva.includes('alcance'));
 check('linha horizontal ligando os cards, atrás, aparecendo no espaço',
   perspectiva.includes('A linha do tempo: linha horizontal fina atrás dos') &&
-  perspectiva.includes('left-0 right-0 top-1/2 z-10 h-[2px]') &&
+  perspectiva.includes('left-0 right-0 z-10 h-[2px]') && perspectiva.includes("'bottom-[90px] sm:bottom-[112px]'") &&
   perspectiva.includes('rgba(233,188,79,0.8)') &&
   perspectiva.includes('z-20 flex cursor-pointer'));
 check('sem diagonal, nós ou pontinhos: a linha é só a horizontal dos cards',
@@ -599,7 +600,7 @@ check('fundo visível atrás e em volta dos cards',
   perspectiva.includes('FUNDO_TEMPO') &&
   perspectiva.includes('from-[#171208]/86') &&
   perspectiva.includes('h-[224px]') &&
-  perspectiva.includes('h-[44%]'));
+  perspectiva.includes('aspect-[16/9]'));
 check('principal com destaque discreto, sem empurrar o vizinho',
   perspectiva.includes('borderColor: principal') &&
   perspectiva.includes("'#f2c14e'") &&
@@ -625,20 +626,91 @@ check('primeira tela do celular: título até os controles sem rolar',
 check('controles menores no celular, numa fileira, toque de 40px',
   perspectiva.includes('h-[40px] min-w-[40px]') &&
   perspectiva.includes('text-[11px] font-bold') &&
-  perspectiva.includes('flex items-center justify-between gap-1') &&
+  perspectiva.includes('flex items-center justify-center gap-1 sm:gap-2') &&
   [320, 360, 390, 430].every((largura) =>
-    5 * 40 + 64 + 5 * 4 <= largura - 8));
+    5 * 40 + 64 + 5 * 4 + 12 <= largura - 8));
 check('controles dentro da tela cheia, sobre a cena, mobile e web',
-  perspectiva.includes('absolute inset-x-2 bottom-2 z-50') &&
+  perspectiva.includes('absolute bottom-2 left-1/2 z-50 w-max max-w-[calc(100%-16px)] -translate-x-1/2') &&
   perspectiva.includes('{expandido ? controles : null}') &&
   perspectiva.includes('{!expandido ? controles : null}') &&
-  perspectiva.includes('Em tela cheia ela fica') &&
-  perspectiva.includes('sobre a cena, embaixo, sem precisar sair nem rolar') &&
+  perspectiva.includes('tela cheia, sobre a cena, sem precisar sair nem rolar') &&
   perspectiva.includes('Pausar o movimento') &&
   perspectiva.includes('Aumentar velocidade'));
 check('detalhes em tela cheia sem duplicar, com os controles visíveis',
   perspectiva.includes('{sobreposicao}') &&
   vista.includes('sobreposicao={assuntoAberto}') &&
   (vista.match(/<AssuntoEventoTempo/g) ?? []).length === 1);
+
+
+/* Margem a margem e botões juntinhos (print de 18 dez 2026, 11:43) */
+check('sem faixa branca nas margens: Linha do Tempo de margem a margem no celular',
+  workspace.includes("activeModule.id === 'cronologia-biblica'") &&
+  workspace.includes("'max-w-none px-0 pt-0 pb-24 sm:px-6 sm:pt-6 sm:pb-24 lg:px-10 lg:py-9'") &&
+  vista.includes('rounded-none px-2 py-2 sm:rounded-3xl') &&
+  vista.includes('overflow-x-hidden'));
+check('outras telas sem mudança: respiro geral continua para os demais módulos',
+  workspace.includes("'max-w-[1160px] px-4 pt-6 pb-24 sm:px-6 sm:pt-8 sm:pb-24 lg:px-10 lg:py-9'"));
+check('botões juntinhos e centralizados no celular e na web, sem espalhar',
+  perspectiva.includes('juntinha e centralizada no meio') &&
+  perspectiva.includes('flex items-center justify-center gap-1 sm:gap-2') &&
+  !perspectiva.includes('justify-between'));
+check('em tela cheia o mesmo agrupamento centralizado sobre a cena',
+  perspectiva.includes('absolute bottom-2 left-1/2 z-50 w-max max-w-[calc(100%-16px)] -translate-x-1/2') &&
+  perspectiva.includes('{expandido ? controles : null}'));
+check('dois cards inteiros com a largura cheia, vizinho sem ocupar a margem',
+  [320, 360, 390, 430].every((largura) => {
+    const palco = largura - 16;
+    const card = (palco - 3 * 10) / 2;
+    return 2 * card + 3 * 10 <= palco + 0.001 && card >= 130;
+  }) &&
+  perspectiva.includes('1 + delta * 1.7') &&
+  perspectiva.includes('cardsInteiros / 2 + 0.55'));
+check('data do card sem reticências no celular e botão Tela cheia sem tapar o vizinho',
+  perspectiva.includes('<span className="sm:hidden">{evento.data}</span>') &&
+  !perspectiva.includes('truncate text-[9px]') &&
+  perspectiva.includes('aria-label={expandido ? \'Sair da tela cheia\' : \'Tela cheia\'}') &&
+  perspectiva.includes('right-1.5 top-1.5 z-40 flex h-[40px] min-w-[40px]'));
+
+
+/* Cards na parte inferior, sem branco no card (18 dez 2026, 11:46) */
+check('web: faixa dos cards na parte inferior, fundo visível acima',
+  perspectiva.includes('sm:h-[440px]') &&
+  perspectiva.includes("'bottom-[26px] sm:bottom-[34px]'") &&
+  perspectiva.includes('PARTE INFERIOR da cena') &&
+  perspectiva.includes('espaço livre maior acima') &&
+  // cena web 440 - card mais alto (~196) - respiro inferior 34
+  // deixa mais de 200px de fundo livre acima da faixa
+  440 - 196 - 34 >= 200);
+check('celular: mesmo princípio sem quebrar a primeira tela compacta',
+  perspectiva.includes('h-[224px]') &&
+  perspectiva.includes("'bottom-[26px] sm:bottom-[34px]'") &&
+  8 + 20 + 40 + 40 + 40 + 6 + 6 + 6 + 4 + 8 + 224 + 40 + 180 <= 640);
+check('tela cheia: cards embaixo, controles agrupados na base sem tapar',
+  perspectiva.includes("'bottom-[96px] sm:bottom-[104px]'") &&
+  perspectiva.includes('absolute bottom-2 left-1/2 z-50 w-max') &&
+  perspectiva.includes('justify-center gap-1 sm:gap-2'));
+check('card sem espaço branco: altura justa, só imagem e dizeres',
+  perspectiva.includes('aspect-[16/9] w-full shrink-0 object-cover') &&
+  perspectiva.includes('<div className="min-w-0 px-2 py-1.5">') &&
+  perspectiva.includes('sem branco sobrando') &&
+  !perspectiva.includes('h-[176px]') &&
+  !perspectiva.includes('sm:h-[220px]') &&
+  !perspectiva.includes('min-w-0 flex-1'));
+check('título longo quebra linha sem cortar nem sobrar branco',
+  // título mais longo da base (70 caracteres): no celular, card de
+  // ~137px, imagem 16/9 ~77px + data e até 5 linhas de título
+  // cabem na cena de 224px ancorado embaixo; na web sobra fundo
+  26 + Math.round(137 * 9 / 16) + 12 + 22 + 5 * 15 <= 224 &&
+  perspectiva.includes('título longo') &&
+  perspectiva.includes('leading-tight text-stone-900'));
+check('card um pouco menor na web, mais espaço para a linha e o fundo',
+  perspectiva.includes('196,') &&
+  perspectiva.includes('(190 + respiro)') &&
+  !perspectiva.includes('230,') &&
+  perspectiva.includes('card um pouco menor na web'));
+check('linha ligando na altura da faixa inferior, atrás dos cards',
+  perspectiva.includes("'bottom-[90px] sm:bottom-[112px]'") &&
+  perspectiva.includes("'bottom-[160px] sm:bottom-[182px]'") &&
+  perspectiva.includes('rgba(233,188,79,0.8)'));
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

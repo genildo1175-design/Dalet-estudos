@@ -121,7 +121,7 @@ export function LinhaDoTempoView({
 
   return (
     <div
-      className="relative mx-auto w-full max-w-[1440px] overflow-x-hidden rounded-3xl px-2 py-2 sm:px-5 sm:py-4"
+      className="relative mx-auto w-full max-w-[1440px] overflow-x-hidden rounded-none px-2 py-2 sm:rounded-3xl sm:px-5 sm:py-4"
       style={{
         backgroundImage: `linear-gradient(rgba(23,18,8,0.86), rgba(23,18,8,0.72) 38%, rgba(23,18,8,0.92)), url(${FUNDO_TEMPO})`,
         backgroundSize: 'cover',
@@ -225,7 +225,7 @@ export function LinhaDoTempoView({
         ))}
       </div>
 
-      <section className="mt-1 rounded-2xl border border-amber-100/25 bg-black/35 p-1 sm:mt-2 sm:p-3">
+      <section className="mt-1 p-0 sm:mt-2 sm:rounded-2xl sm:border sm:border-amber-100/25 sm:bg-black/35 sm:p-3">
         {modelo === 'mapa' ? (
           <>
             <p className="mb-2 hidden px-1 text-sm text-amber-50/90 sm:block">

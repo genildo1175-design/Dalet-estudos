@@ -5531,3 +5531,85 @@ linha da perspectiva sem profundidade de verdade. Correção preparada
   testado:** o celular de Genildo além do print que motivou —
   dois cards, primeira tela sem rolar e controles na tela cheia
   no aparelho só o olho dele prova.
+
+### Linha do Tempo de margem a margem e botões juntinhos — preparado localmente (18 dez 2026, 11:43 -03)
+
+- Print do celular de Genildo: a tela funcional ficava no meio
+  como um card, com faixa branca nas margens esquerda e direita,
+  e os botões de parar/acelerar/diminuir afastados um do outro
+  (na web e espalhados de ponta a ponta no celular).
+- **Sem espaço branco nas margens:** a causa era o contêiner geral
+  do módulo (`CentralWorkspace`, respiro lateral e teto de
+  largura para todos os módulos) somado aos cantos arredondados
+  da vista. Exceção só para a Linha do Tempo, como já existe
+  para Atlas e Assistente: no celular ela ocupa a largura toda,
+  de margem a margem, com o fundo da imagem preenchendo os
+  lados e sem cantos de card; na web mantém respiro e teto.
+  As outras telas não mudam e não nasce rolagem horizontal.
+- **Botões juntinhos e centralizados:** a barra de controles
+  (anterior, pausar/continuar, velocidade −/+, contador,
+  próximo) agora é agrupada no centro com respiro pequeno e
+  igual, sem espalhar pela largura — no celular, na web e em
+  tela cheia, sobre a cena.
+- **Conjunto do print:** com a largura cheia os dois cards do
+  celular seguem inteiros lado a lado com espacinho e linha
+  ligando, e quem entra ou sai apaga mais rápido, sem vizinho
+  cortado ocupando a margem; a data do card no celular mostra
+  só a data, sem reticências cortando o essencial (era e selo
+  completos na web e na ficha); o botão Tela cheia no celular
+  virou só o símbolo, sem tapar o card vizinho.
+- Mantidos primeira tela compacta sem rolar, movimento contínuo
+  lento com velocidade/pausa persistidas, arrastar e tocar abre
+  o assunto, popup/enciclopédia/janela flutuante e detalhes em
+  tela cheia sem duplicar, mapa único com 7 rotas,
+  eras/busca/filtro, dados completos, sem bastidores,
+  `prefers-reduced-motion`, rosto inteiro.
+- **Provas e limites honestos:** prova da Linha do Tempo em 122
+  verificações (margem a margem, outras telas sem mudança,
+  controles agrupados e centralizados no celular/web/tela
+  cheia, dois cards inteiros) e `npm run check` inteiro verde.
+  Preparado localmente, aguardando aprovação dele para publicar;
+  nada enviado ao GitHub, sem deploy e sem SQL nesta etapa.
+  **Não testado:** o celular de Genildo além do print que
+  motivou — lados completos e botões juntinhos no aparelho só
+  o olho dele prova.
+
+### Cards na parte inferior e sem branco no card — preparado localmente (18 dez 2026, 11:46 -03)
+
+- Pedido de Genildo sobre a versão web: os cards passavam no
+  meio da tela e o card estava comprido, com imagem, dizeres e
+  um espaço muito grande em branco embaixo.
+- **Faixa dos cards na parte inferior:** na web a cena ficou mais
+  alta (440px) e os cards passam encostados embaixo, com espaço
+  livre maior acima mostrando a imagem de fundo; no celular o
+  mesmo princípio proporcional, sem quebrar a primeira tela
+  compacta (cena de 224px mantida). Em tela cheia os cards ficam
+  embaixo, acima dos controles agrupados e centralizados na
+  base, sem tapar nem serem tapados. A linha horizontal ligando
+  os cards desceu junto, na altura da faixa inferior.
+- **Card sem espaço branco:** saiu a altura fixa comprida; o card
+  agora tem altura justa ao conteúdo — imagem em proporção 16/9
+  e dizeres logo abaixo, sem expansão branca. Título longo
+  quebra linha e o card cresce só o necessário, ancorado
+  embaixo; auditado pelo título mais longo da base, sem cortar
+  texto no celular nem na web.
+- **Card um pouco menor na web:** teto de largura de 230px para
+  196px, dando mais espaço para a linha e para o fundo aparecer
+  atrás, mantendo cards inteiros lado a lado com espacinho,
+  rosto inteiro e título/data legíveis.
+- Mantidos o ajuste anterior ainda não publicado (sem margens
+  brancas laterais no celular, botões juntinhos e centralizados
+  no celular/web/tela cheia), primeira tela compacta, movimento
+  contínuo lento com velocidade/pausa persistidas, arrastar e
+  tocar abre o assunto, popup/enciclopédia/janela flutuante e
+  detalhes em tela cheia sem duplicar, mapa único com 7 rotas,
+  eras/busca/filtro, dados completos, sem bastidores,
+  `prefers-reduced-motion`.
+- **Provas e limites honestos:** prova da Linha do Tempo em 129
+  verificações (faixa inferior com fundo visível acima, altura
+  justa sem branco, título longo, card menor na web) e
+  `npm run check` inteiro verde. Publicação de tudo aprovada por
+  Genildo em 18 dez 2026 às 11:48 -03. **Não testado:** a
+  web e o celular de Genildo além do relato que motivou — a
+  visão do fundo acima da faixa e o card sem branco no aparelho
+  só o olho dele prova.

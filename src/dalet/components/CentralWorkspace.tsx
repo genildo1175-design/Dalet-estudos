@@ -77,6 +77,12 @@ export function CentralWorkspace({
                 // respiro nem rolagem da página; controles só com
                 // símbolos e cartão inferior recolhido por cima.
                 'max-w-none px-0 pt-0 pb-0'
+              : activeModule.id === 'cronologia-biblica'
+              ? // Linha do Tempo de margem a margem no celular (print
+                // de Genildo, 18 dez 2026): sem faixa branca nas
+                // laterais, o fundo da imagem preenche os lados.
+                // Na web mantém o respiro e o teto da vista.
+                'max-w-none px-0 pt-0 pb-24 sm:px-6 sm:pt-6 sm:pb-24 lg:px-10 lg:py-9'
               : activeModule.id === 'assistente-investigacao'
               ? // Assistente de margem a margem no celular e tela inteira na
                 // web (pedido de Genildo, 13 dez 2026): sem teto de largura.

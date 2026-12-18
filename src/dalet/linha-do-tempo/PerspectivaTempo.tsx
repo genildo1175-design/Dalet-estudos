@@ -15,7 +15,12 @@ import type { EventoTempo } from './contracts';
  * Nada de linha diagonal brilhosa com pontinhos riscando o fundo:
  * atrás fica a imagem dele, sem os dizeres, com overlay escuro,
  * visível em volta dos cards. Na web, três ou mais
- * visíveis com o mesmo respiro, sem card gigante. Movimento
+ * visíveis com o mesmo respiro, sem card gigante. A faixa dos
+ * cards passa na PARTE INFERIOR da cena (pedido de Genildo,
+ * 18 dez 2026, 11:46): espaço livre maior acima mostrando a
+ * imagem de fundo, card um pouco menor na web e altura justa ao
+ * conteúdo — só imagem e dizeres, sem espaço branco sobrando
+ * embaixo, com títulos longos quebrando linha. Movimento
  * contínuo e lento como videozinho, velocidade na tela (− e +,
  * escolha persistida) e pausar/continuar. Card enxuto: imagem
  * pequena, título do assunto e data. Ao tocar/clicar num card ou
@@ -78,10 +83,10 @@ function destaqueEm(
   delta: number,
   cardsInteiros: number,
 ): { escala: number; opacidade: number } {
-  const saindo = delta < 0 ? 1 + delta * 0.85 : 1;
+  const saindo = delta < 0 ? 1 + delta * 1.7 : 1;
   const entrando =
     delta > cardsInteiros - 1
-      ? 1 - (delta - (cardsInteiros - 1)) * 0.85
+      ? 1 - (delta - (cardsInteiros - 1)) * 1.7
       : 1;
   return {
     escala: Math.abs(delta) < 0.5 ? 1 : 0.985,
@@ -271,20 +276,20 @@ export function PerspectivaTempo({
       ? 2
       : Math.max(
           3,
-          Math.min(5, Math.floor((larguraPalco + respiro) / (214 + respiro))),
+          Math.min(5, Math.floor((larguraPalco + respiro) / (190 + respiro))),
         );
   const larguraCard =
     larguraPalco > 0
       ? Math.max(
           72,
           Math.min(
-            230,
+            196,
             (larguraPalco - (cardsInteiros + 1) * respiro) / cardsInteiros,
           ),
         )
       : 140;
   const passoCard = larguraCard + respiro;
-  const alcance = cardsInteiros / 2 + 0.6;
+  const alcance = cardsInteiros / 2 + 0.55;
   const visiveis = eventos
     .map((evento, i) => {
       const delta = deltaCircular(i, posicao, total);
@@ -303,16 +308,17 @@ export function PerspectivaTempo({
       ? 'bg-white/10 text-amber-100'
       : 'border border-amber-100/40 bg-black/45 text-amber-50');
 
-  // Barra de controles menor e alinhada, numa fileira só também
-  // no celular: anterior, pausar/continuar, velocidade com − e +,
-  // contador e próximo. Em tela cheia ela fica
-  // sobre a cena, embaixo, sem precisar sair nem rolar.
+  // Barra de controles menor, juntinha e centralizada no meio
+  // (print de Genildo, 18 dez 2026): anterior, pausar/continuar,
+  // velocidade com − e +, contador e próximo, com respiro pequeno
+  // e igual, sem espalhar pela largura — no celular, na web e em
+  // tela cheia, sobre a cena, sem precisar sair nem rolar.
   const controles = (
     <div
       onTouchStart={(event) => event.stopPropagation()}
-      className={`flex items-center justify-between gap-1 ${
+      className={`flex items-center justify-center gap-1 sm:gap-2 ${
         expandido
-          ? 'absolute inset-x-2 bottom-2 z-50 rounded-full bg-black/70 px-1.5 py-1 shadow-2xl backdrop-blur sm:inset-x-auto sm:left-1/2 sm:w-[min(560px,calc(100%-24px))] sm:-translate-x-1/2'
+          ? 'absolute bottom-2 left-1/2 z-50 w-max max-w-[calc(100%-16px)] -translate-x-1/2 rounded-full bg-black/70 px-1.5 py-1 shadow-2xl backdrop-blur'
           : 'mt-1.5'
       }`}
     >
@@ -387,7 +393,7 @@ export function PerspectivaTempo({
         className={`relative w-full overflow-hidden ${
           expandido
             ? 'min-h-0 flex-1'
-            : 'h-[224px] rounded-2xl border border-amber-100/25 sm:h-[320px] sm:rounded-3xl'
+            : 'h-[224px] rounded-2xl border border-amber-100/25 sm:h-[440px] sm:rounded-3xl'
         }`}
         role="region"
         aria-label="Dois cards da linha do tempo ligados por uma linha, passando na horizontal; arraste para o lado ou use as setas; toque num card para abrir o assunto"
@@ -442,7 +448,11 @@ export function PerspectivaTempo({
             ligando os cards. Nada de diagonal nem pontinhos. */}
         <div
           aria-hidden="true"
-          className="absolute left-0 right-0 top-1/2 z-10 h-[2px] -translate-y-1/2"
+          className={`absolute left-0 right-0 z-10 h-[2px] ${
+            expandido
+              ? 'bottom-[160px] sm:bottom-[182px]'
+              : 'bottom-[90px] sm:bottom-[112px]'
+          }`}
           style={{
             background:
               'linear-gradient(90deg, transparent, rgba(233,188,79,0.8) 10%, rgba(233,188,79,0.8) 90%, transparent)',
@@ -453,10 +463,13 @@ export function PerspectivaTempo({
           type="button"
           onClick={alternarTelaCheia}
           aria-pressed={expandido}
-          className="absolute right-2 top-2 z-40 flex h-[40px] items-center gap-1 rounded-full bg-black/60 px-2.5 text-[11px] font-bold text-amber-100 shadow-lg sm:right-3 sm:top-3 sm:h-[44px] sm:px-3 sm:text-[13px]"
+          aria-label={expandido ? 'Sair da tela cheia' : 'Tela cheia'}
+          className="absolute right-1.5 top-1.5 z-40 flex h-[40px] min-w-[40px] items-center justify-center gap-1 rounded-full bg-black/60 px-2 text-[11px] font-bold text-amber-100 shadow-lg sm:right-3 sm:top-3 sm:h-[44px] sm:px-3 sm:text-[13px]"
         >
           <span aria-hidden="true">{expandido ? '⤢' : '⛶'}</span>
-          {expandido ? 'Sair da tela cheia' : 'Tela cheia'}
+          <span className="hidden sm:inline">
+            {expandido ? 'Sair da tela cheia' : 'Tela cheia'}
+          </span>
         </button>
 
         {visiveis.map(({ evento, i, delta, deslocamento }) => {
@@ -475,13 +488,15 @@ export function PerspectivaTempo({
                   ? `${evento.titulo}, ${rotuloDataEvento(evento)}. Toque para abrir o assunto completo.`
                   : undefined
               }
-              className={`absolute left-1/2 top-1/2 z-20 flex cursor-pointer flex-col overflow-hidden rounded-xl border bg-white shadow-2xl sm:rounded-2xl ${
-                expandido ? 'h-[232px] sm:h-[272px]' : 'h-[176px] sm:h-[220px]'
+              className={`absolute left-1/2 z-20 flex cursor-pointer flex-col overflow-hidden rounded-xl border bg-white shadow-2xl sm:rounded-2xl ${
+                expandido
+                  ? 'bottom-[96px] sm:bottom-[104px]'
+                  : 'bottom-[26px] sm:bottom-[34px]'
               }`}
               style={{
                 width: `${larguraCard.toFixed(1)}px`,
-                transform: `translate(-50%, -50%) translate3d(${(deslocamento * passoCard).toFixed(1)}px, 0, 0) scale(${destaque.escala.toFixed(3)})`,
-                transformOrigin: '50% 50%',
+                transform: `translate(-50%, 0) translate3d(${(deslocamento * passoCard).toFixed(1)}px, 0, 0) scale(${destaque.escala.toFixed(3)})`,
+                transformOrigin: '50% 100%',
                 opacity: destaque.opacidade,
                 zIndex: principal ? 30 : 24,
                 borderWidth: principal ? 2 : 1,
@@ -504,22 +519,28 @@ export function PerspectivaTempo({
               }}
             >
               {/* Card enxuto e pequeno: imagem, título e data,
-                  legíveis mesmo cabendo dois na tela. */}
+                  legíveis mesmo cabendo dois na tela. Altura justa
+                  ao conteúdo: imagem em proporção fixa e dizeres
+                  logo abaixo, sem branco sobrando; título longo
+                  quebra linha e o card cresce só o necessário,
+                  ancorado embaixo. */}
               <img
                 src={imagemDoEvento(evento)}
                 alt=""
                 loading={principal ? 'eager' : 'lazy'}
                 decoding="async"
-                className="h-[44%] w-full shrink-0 object-cover"
+                className="aspect-[16/9] w-full shrink-0 object-cover"
                 style={{ objectPosition: focoDoEvento(evento) }}
               />
-              <div className="min-w-0 flex-1 px-2 py-1.5">
+              <div className="min-w-0 px-2 py-1.5">
                 <p
-                  className="truncate text-[9px] font-bold uppercase tracking-tight sm:text-[10px]"
+                  className="text-[9px] font-bold uppercase leading-tight tracking-tight sm:text-[10px]"
                   style={{ color: era?.cor ?? '#8a6d3b' }}
                 >
-                  <span className="hidden sm:inline">{era?.titulo} · </span>
-                  {rotuloDataEvento(evento)}
+                  <span className="sm:hidden">{evento.data}</span>
+                  <span className="hidden sm:inline">
+                    {era?.titulo} · {rotuloDataEvento(evento)}
+                  </span>
                 </p>
                 <h3 className="mt-0.5 text-xs font-bold leading-tight text-stone-900 sm:text-[13px]">
                   {evento.titulo}
