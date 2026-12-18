@@ -4643,3 +4643,130 @@ texto bíblico ficava atrás/embaixo, sem como marcar vendo o texto.
 - Publicação aprovada por Genildo em 17 dez 2026 às 21:55
   -03. Lote 0003 do Henry segue **LOCAL**, aguardando
   aprovação própria para rodar, fora desta etapa.
+
+## Barra superior do Leitor organizada no celular (17 dez 2026, publicação aprovada por Genildo às 22:11 -03; print das 22:07 -03)
+
+Preparada localmente sobre a `main` publicada em `36f4521` (topo
+remoto conferido pelo conector GitHub; os 5 arquivos da etapa
+batiam com o remoto, blob a blob, antes de mexer), a partir do
+print de Genildo em Gênesis 1 ARC no celular: cabeçalho
+verde-oliva em três fileiras desalinhadas — voltar em círculo
+grande, título no meio, chave de boca solta no canto com ponto
+dourado sem explicação, fileira do meio só à direita com `א/α` e
+ARC, e a fileira de ferramentas com alturas e espaçamentos
+irregulares. Publicação aprovada por Genildo em 17 dez 2026 às
+22:11 -03; sem SQL, conta, gasto ou chave. A cópia
+local segue misturando arquivos já publicados (não foi resetada).
+Lote 0003 do Henry segue **LOCAL**, aguardando aprovação
+separada para rodar; os 4 SQL em
+`supabase/data/henry-completo/lote-0003-genesis-3-parte-01.sql`
+a `parte-04.sql` ficaram intactos e fora da etapa, conferidos
+por SHA-256 antes e depois (iguais).
+
+### Causa
+
+Cada fileira tinha uma altura e um centro: a raiz da letra do
+app é 115%, então voltar e chave de boca em `h-11` mediam
+50,6px, as pílulas `א/α`/ARC em `h-9` mediam 41,4px, a fileira
+de ferramentas em `h-10` media 46px e o título era em px fixo,
+alinhado pelo topo (`items-start`). A fileira do meio era
+`justify-end` (só à direita, flutuando) e a nota da música, ao
+aparecer com sessão ativa (`h-10` ao lado de pílulas `h-9`),
+empurrava as pílulas e crescia a fileira. A fileira de baixo
+tinha 8 células `flex-1` com teto de 48px e `justify-between`,
+com vãos irregulares nas bordas. O ponto dourado da chave de
+boca significa conteúdo extra para o versículo em contexto
+(selecionado, em foco ou o primeiro do capítulo —
+`livingVerseAvailable || verseScopeAvailable`: estudo clássico/
+Versículo Vivo ou piloto "Até onde o texto vai"), mas nada na
+tela dizia isso.
+
+### Como fica organizado
+
+Grade única no celular, três fileiras de 44px em px fixo, mesma
+margem lateral do bloco fixo, centros verticais na mesma linha,
+toques de 44px e ícones de 20px:
+
+- **Fileira 1:** voltar (círculo de 44px de verdade — a seta
+  compartilhada `DaletBackArrow` saiu de `h-11` para 44px fixos,
+  como o comentário dela já prometia; vale também para o
+  cabeçalho geral e a faixa recolhida), título e subtítulo
+  alinhados à esquerda entre si e centrados na fileira com o
+  voltar (título 20px, subtítulo 12px, sem quebrar nem cortar,
+  nome longo truncando), chave de boca de 44px encostada na
+  margem direita, na mesma linha e altura dos vizinhos. No Modo
+  Simples, a nota da música ocupa esse lugar, como antes.
+- **Fileira 2:** original `א/α` e versão ARC integrados à
+  esquerda (pílulas de 44px, mesma borda/fundo), nota da música
+  no centro só com sessão ativa (colunas `1fr auto 1fr`: os
+  lados não se movem quando ela aparece), capítulo
+  anterior/próximo numa pílula única de 44px à direita, encostada
+  na margem. No Simples, sem original nem chave: versão à
+  esquerda e capítulo à direita, nas mesmas margens.
+- **Fileira 3:** favoritos, anotar, busca, áudio, Aa e recolher
+  distribuídos por igual (`justify-between`, células de 44px,
+  primeira e última encostadas nas margens, vãos iguais entre
+  elas); em tela muito estreita as células encolhem por igual,
+  sem rolagem horizontal.
+- **Ponto dourado mantido e explicado:** continua indicando
+  conteúdo extra do versículo em contexto e agora o nome
+  acessível e o `title` dizem isso com a referência (ex.:
+  "ponto dourado: conteúdo extra para Gênesis 1:1"). Todo ícone
+  da barra tem `aria-label` e `title`.
+- **Altura menor, não maior:** bloco fixo expandido no celular
+  de 151,8px para 141,2px (3 × 44px + respiro de 9,2px; respiro
+  do bloco de `pt-1.5/pb-1.5` para `pt-1/pb-1` fora do
+  computador), e com música tocando não cresce mais (antes
+  156,4px). Em 320px de largura a fileira de ferramentas cabe
+  (6 × 44px ≤ 283,2px de conteúdo); em 360px os vãos são de
+  11,8px.
+- **Casos parecidos:** faixa recolhida na mesma grade (fileira
+  de 44px, seta de expandir de 44px encostada na margem do
+  conteúdo, nota/fones de 44px, reserva `pr-[44px]`);
+  computador com centros alinhados na mesma linha (título,
+  voltar e ferramentas centrados, sem o `mt-1`/`pt-0.5` que
+  deslocavam); celular deitado e tablet usam a mesma grade com
+  margens maiores; Workspace estreito/largo não muda de
+  superfície (o Leitor é o mesmo, e a barra de anotações
+  compacta ≤100px com gaveta de 40dvh ficou intacta — o
+  cabeçalho continua saindo só nela); temas claro/linho/escuro/
+  preto e painel colorido pelos tokens `dalet-topbar` de
+  sempre, sem cor nova; letra grande do Aa não muda a barra
+  (tamanhos em px) e as fileiras são `min-h`, crescendo centradas
+  se o sistema ampliar o texto. Recolher/expandir e a
+  persistência (`headerCollapsed`) intactos; toque no texto
+  intacto (palavra abre ficha, número/texto só a barrinha, tocar
+  de novo recolhe); nenhuma ferramenta saiu, nenhuma função
+  mudou, nenhum botão morto.
+
+### Arquivos da etapa
+
+- `src/dalet/components/reader/ReaderChapterHeader.tsx` (grade
+  do celular, ponto dourado explicado, centros do computador),
+  `src/dalet/ui/DaletBackArrow.tsx` (44px fixos),
+  `src/dalet/modules/LeituraBiblicaModule.tsx` (respiro do bloco
+  fixo e faixa recolhida na grade), `scripts/check-caderno.ts`
+  (prova estendida) e esta seção. Sem SQL, conta, gasto, chave,
+  `.env`, `node_modules/`, `dist/`, prints, binários nem
+  `package-lock` na lista.
+
+### Provas e limites honestos
+
+- `npm run check` inteiro verde, com a prova do Caderno em 115
+  verificações (107 anteriores + 8 novas: três fileiras de 44px
+  sem altura em rem misturada, fileira 2 organizada com nota no
+  centro sem mover os lados, ferramentas por igual sem rolagem
+  horizontal, nenhuma ferramenta some/duplica e tudo com nome,
+  ponto dourado explicado com a referência, orçamento de altura
+  141,2px contra 151,8px, largura em 320/360px com vãos
+  calculados e faixa recolhida/computador na mesma grade).
+- **Não testado:** prova visual (nem em computador) e o celular
+  de Genildo — só o olho dele prova o alinhamento em Gênesis 1
+  nos dois modos, título longo (ex.: 1 Tessalonicenses 5),
+  música tocando sem deslocar a fileira, celular deitado, letra
+  grande, temas claro/escuro, recolher/expandir e a barra de
+  anotações compacta sem regressão. O que só o olho prova não
+  foi declarado feito.
+- Publicação aprovada por Genildo em 17 dez 2026 às 22:11
+  -03. Lote 0003 do Henry segue **LOCAL**, aguardando
+  aprovação própria para rodar, fora desta etapa.
