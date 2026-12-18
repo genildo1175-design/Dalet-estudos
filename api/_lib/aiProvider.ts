@@ -41,6 +41,10 @@ export interface AiStructuredRequest {
   prompt: string;
   /** Schema no formato do SDK (Type.OBJECT etc.). */
   responseSchema: Record<string, unknown>;
+  /** Teto de espera por tentativa (ms); padrão do cliente: 45s. */
+  timeoutMs?: number;
+  /** Teto de saída; padrão 4096. */
+  maxOutputTokens?: number;
 }
 
 export interface AiStructuredResult {
@@ -162,6 +166,34 @@ function isModelUnavailableError(err: unknown): boolean {
   );
 }
 
+/**
+ * Falha transitória do provedor (indisponível, erro interno, tempo
+ * esgotado, rede): vale tentar o próximo modelo reserva em vez de
+ * derrubar a resposta. Causa provável do erro ao vivo de 18 dez
+ * 2026 na pesquisa da Linha do Tempo: a rota nova somava consulta
+ * às fontes + prompt maior e só tentava reserva em modelo
+ * indisponível (404); um 503/tempo esgotado no modelo principal
+ * virava direto o erro genérico na tela.
+ */
+function isTransientProviderError(err: unknown): boolean {
+  const status = providerStatus(err);
+  if (status === 500 || status === 502 || status === 503 || status === 504) {
+    return true;
+  }
+  const name = err instanceof Error ? err.name.toLowerCase() : '';
+  const message = err instanceof Error ? err.message.toLowerCase() : '';
+  return (
+    name.includes('abort') ||
+    name.includes('timeout') ||
+    message.includes('unavailable') ||
+    message.includes('timed out') ||
+    message.includes('timeout') ||
+    message.includes('fetch failed') ||
+    message.includes('econnreset') ||
+    message.includes('socket')
+  );
+}
+
 /** Código de status textual conhecido, seguro para log (sem segredo). */
 function providerErrorTag(err: unknown): string {
   const message = err instanceof Error ? err.message : '';
@@ -198,6 +230,7 @@ export class GeminiProvider implements AiProvider {
     request: AiStructuredRequest,
   ): Promise<AiStructuredResult> {
     const candidates = this.candidateModels();
+    let houveFalhaTransitoria = false;
 
     for (const model of candidates) {
       let response;
@@ -215,7 +248,10 @@ export class GeminiProvider implements AiProvider {
             // protege o limite gratuito e mantém a resposta direta.
             // Sem temperature/top_p/top_k: parâmetros de amostragem
             // foram descontinuados nas gerações atuais do modelo.
-            maxOutputTokens: 4096,
+            maxOutputTokens: request.maxOutputTokens ?? 4096,
+            ...(request.timeoutMs
+              ? { abortSignal: AbortSignal.timeout(request.timeoutMs) }
+              : {}),
           },
         });
       } catch (err) {
@@ -255,6 +291,18 @@ export class GeminiProvider implements AiProvider {
             'status',
             providerStatus(err) ?? '',
             providerErrorTag(err),
+          );
+          continue;
+        }
+        if (isTransientProviderError(err)) {
+          houveFalhaTransitoria = true;
+          console.error(
+            '[ai:provider] falha transitória, tentando reserva:',
+            model,
+            'status',
+            providerStatus(err) ?? '',
+            providerErrorTag(err),
+            err instanceof Error ? err.name : 'UnknownError',
           );
           continue;
         }
@@ -311,6 +359,13 @@ export class GeminiProvider implements AiProvider {
       }
     }
 
+    if (houveFalhaTransitoria) {
+      throw new AiProviderError(
+        'provider_error',
+        'A IA não respondeu agora. Tente de novo em instantes; ' +
+          'o restante do Dalet continua funcionando.',
+      );
+    }
     // Todos os candidatos responderam modelo indisponível.
     throw new AiProviderError(
       'model_unavailable',

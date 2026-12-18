@@ -254,9 +254,10 @@ async function runAi(
   systemInstruction: string,
   prompt: string,
   responseSchema: Record<string, unknown>,
+  opcoes: { timeoutMs?: number; maxOutputTokens?: number } = {},
 ): Promise<
   | { ok: true; model: string; data: Record<string, unknown> }
-  | { ok: false; response: ApiResponseLike }
+  | { ok: false; response: ApiResponseLike; code: string }
 > {
   let provider;
   try {
@@ -268,6 +269,7 @@ async function runAi(
     );
     return {
       ok: false,
+      code: 'ai_not_configured',
       response: json(503, {
         error:
           'A IA não conseguiu iniciar neste ambiente. O restante do Dalet continua funcionando normalmente.',
@@ -278,6 +280,7 @@ async function runAi(
   if (!provider) {
     return {
       ok: false,
+      code: 'ai_not_configured',
       response: json(503, {
         error:
           'A IA ainda não está ligada neste ambiente. O restante do Dalet continua funcionando normalmente.',
@@ -290,6 +293,8 @@ async function runAi(
       systemInstruction,
       prompt,
       responseSchema,
+      timeoutMs: opcoes.timeoutMs,
+      maxOutputTokens: opcoes.maxOutputTokens,
     });
     return { ok: true, model: result.model, data: result.data };
   } catch (err) {
@@ -304,6 +309,7 @@ async function runAi(
             : 502;
       return {
         ok: false,
+        code: err.code,
         response: json(
           status,
           { error: err.message, code: err.code },
@@ -315,6 +321,7 @@ async function runAi(
     }
     return {
       ok: false,
+      code: 'provider_error',
       response: json(502, {
         error: 'Falha temporária ao processar a solicitação à IA.',
         code: 'provider_error',
@@ -801,10 +808,10 @@ async function consultarFontesInternet(
   const url =
     'https://pt.wikipedia.org/w/api.php?action=query&format=json' +
     '&generator=search&gsrlimit=3&prop=extracts&exintro=1' +
-    '&explaintext=1&exchars=1800&gsrsearch=' +
+    '&explaintext=1&exchars=1200&gsrsearch=' +
     encodeURIComponent(consulta);
   const controle = new AbortController();
-  const relogio = setTimeout(() => controle.abort(), 8000);
+  const relogio = setTimeout(() => controle.abort(), 5000);
   try {
     const resposta = await fetch(url, {
       signal: controle.signal,
@@ -828,7 +835,7 @@ async function consultarFontesInternet(
       url:
         'https://pt.wikipedia.org/wiki/' +
         encodeURIComponent((pagina.title ?? '').replace(/ /g, '_')),
-      trecho: (pagina.extract ?? '').slice(0, 1800),
+      trecho: (pagina.extract ?? '').slice(0, 1200),
     }));
   } catch {
     return [];
@@ -875,17 +882,77 @@ async function handlePesquisaLinhaTempo(
   ]
     .filter(Boolean)
     .join('\n\n');
-  const result = await runAi(
+  const instrucao =
     'Você é a IA de estudo do DALET ESTUDOS, aprofundando um card da Linha do Tempo Bíblica. ' +
-      'REGRAS INVIOLÁVEIS: português brasileiro direto; fundamente-se na ficha e nas fontes ' +
-      'fornecidas, sem inventar datas, nomes, números nem citações; separe fato documentado, ' +
-      'tradição e interpretação, com neutralidade em história da igreja recente; datas ' +
-      'aproximadas levam "cerca de"; divergência entre fontes é declarada nos limites; ' +
-      'responda estritamente no JSON especificado.',
-    prompt,
-    PESQUISA_IA_SCHEMA,
-  );
-  if (!result.ok) return result.response;
+    'REGRAS INVIOLÁVEIS: português brasileiro direto; fundamente-se na ficha e nas fontes ' +
+    'fornecidas, sem inventar datas, nomes, números nem citações; separe fato documentado, ' +
+    'tradição e interpretação, com neutralidade em história da igreja recente; datas ' +
+    'aproximadas levam "cerca de"; divergência entre fontes é declarada nos limites; ' +
+    'responda estritamente no JSON especificado.';
+  // Orçamento de tempo da função publicada é 60s: fontes até 5s,
+  // primeira tentativa até 25s e, se o provedor falhar de forma
+  // transitória, segunda tentativa enxuta (sem os trechos) até
+  // 20s — nunca somar 45s de provedor por cima da consulta e
+  // estourar a função, como podia acontecer antes.
+  let result = await runAi(instrucao, prompt, PESQUISA_IA_SCHEMA, {
+    timeoutMs: 25_000,
+    maxOutputTokens: 3072,
+  });
+  const codigosConfiguracao = [
+    'ai_not_configured',
+    'invalid_api_key',
+    'quota_exceeded',
+    'model_unavailable',
+  ];
+  if (!result.ok && !codigosConfiguracao.includes(result.code)) {
+    console.error(
+      '[ai:linha-tempo] primeira tentativa falhou, repetindo enxuta:',
+      result.code,
+      'fontes',
+      fontes.length,
+    );
+    const promptEnxuto = [
+      `Assunto do card: ${data.titulo}`,
+      data.data ? `Data: ${data.data}` : '',
+      `FICHA CURADA DO CARD:\n${data.resumo}\n${data.detalhe.slice(0, 1200)}`,
+      fontes.length > 0
+        ? 'Fontes consultadas (só títulos): ' +
+          fontes.map((fonte) => fonte.titulo).join('; ')
+        : 'Sem fontes da internet nesta tentativa; declare nos limites.',
+      'Pedido: resposta detalhada e direta sobre este assunto.',
+    ]
+      .filter(Boolean)
+      .join('\n\n');
+    result = await runAi(instrucao, promptEnxuto, PESQUISA_IA_SCHEMA, {
+      timeoutMs: 20_000,
+      maxOutputTokens: 2048,
+    });
+  }
+  if (!result.ok) {
+    // Configuração (chave, cota, modelo) continua erro limpo para
+    // quem cuida do app conferir no painel. Falha transitória do
+    // provedor degrada com honestidade: ficha + fontes consultadas,
+    // sem fingir resposta de IA que não aconteceu.
+    if (codigosConfiguracao.includes(result.code)) return result.response;
+    console.error(
+      '[ai:linha-tempo] degradando para ficha e fontes:',
+      result.code,
+    );
+    return json(200, {
+      model: '',
+      provenance: 'ficha_e_fontes',
+      selo:
+        'A IA não respondeu agora — abaixo, a ficha do card e as fontes consultadas',
+      titulo: data.titulo,
+      resposta: [data.resumo, data.detalhe].filter(Boolean).join('\n\n'),
+      pontos: [],
+      limites:
+        'A resposta detalhada da IA falhou nesta tentativa. ' +
+        'O texto acima é a ficha curada do card; confira as fontes ' +
+        'consultadas e tente de novo em instantes.',
+      fontes: fontes.map(({ titulo, url }) => ({ titulo, url })),
+    });
+  }
   return json(200, {
     model: result.model,
     provenance: 'ai_assisted',

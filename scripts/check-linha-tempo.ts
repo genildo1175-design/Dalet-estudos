@@ -295,6 +295,41 @@ check('botão Pesquisa por IA em todo card aberto, com fontes reais',
   ler('api/_lib/aiHandlers.ts').includes('handlePesquisaLinhaTempo') &&
   ler('api/linha-tempo/pesquisa-ia.ts').includes("'linha-tempo'") &&
   ler('server.ts').includes('/api/linha-tempo/pesquisa-ia'));
+/* Pesquisa por IA: falha transitória não derruba a resposta
+   (diagnóstico do erro ao vivo de 18 dez 2026). Provedor com
+   cliente falso: primeiro modelo responde 503, o reserva responde. */
+{
+  const { GeminiProvider } = await import('../api/_lib/aiProvider.ts');
+  let chamadas = 0;
+  const clienteFalso = {
+    models: {
+      generateContent: async () => {
+        chamadas += 1;
+        if (chamadas === 1) {
+          const erro = new Error('503 UNAVAILABLE') as Error & { status: number };
+          erro.status = 503;
+          throw erro;
+        }
+        return { text: JSON.stringify({ titulo: 'Ok', resposta: 'Resposta.' }) };
+      },
+    },
+  };
+  const provedor = new GeminiProvider('chave-de-prova', clienteFalso);
+  const resultado = await provedor.generateStructured({
+    systemInstruction: 'prova',
+    prompt: 'prova',
+    responseSchema: { type: 'OBJECT' },
+    timeoutMs: 1000,
+  });
+  const handlers = ler('api/_lib/aiHandlers.ts');
+  check('pesquisa por IA tenta modelo reserva e degrada com honestidade',
+    chamadas === 2 &&
+    resultado.data.titulo === 'Ok' &&
+    handlers.includes('timeoutMs: 25_000') &&
+    handlers.includes('promptEnxuto') &&
+    handlers.includes("provenance: 'ficha_e_fontes'") &&
+    handlers.includes('codigosConfiguracao'));
+}
 check('sem selo sobre a imagem; origem registrada fora da tela',
   !cartao.includes('SELO_ILUSTRACAO_IA') &&
   !vista.includes('SELO_ILUSTRACAO_IA') &&

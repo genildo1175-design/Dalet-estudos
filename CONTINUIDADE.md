@@ -6350,3 +6350,48 @@ Preparado localmente, sem publicar, a pedido de Genildo.
   em 18 dez 2026 às 17:18 -03. **Não testado:** celular e web de
   Genildo — o pergaminho em toda a terra e a troca repetida de
   fundos no aparelho só o olho dele prova.
+
+## Pesquisa por IA: diagnóstico do erro ao vivo e correção (18 dez 2026, preparado localmente)
+
+- Fato ao vivo às 17:24 -03: cards da igreja no Brasil e botão
+  "Pesquisa por IA" presentes; ao clicar, "Pesquisando…" e depois
+  "A IA não respondeu agora. Tente de novo em instantes…", sem
+  resposta, selo nem fontes. Essa é exatamente a mensagem do
+  código `provider_error` do provedor: a rota nova existe no
+  servidor publicado, passou origem/trava/validação e chegou à
+  IA; quem falhou foi a chamada ao provedor. Não é rota ausente,
+  import sem `.ts`, chave ausente/recusada, cota nem modelo
+  aposentado — cada um desses tem mensagem própria e diferente.
+- Causa provável, com evidência no código: o provedor só tentava
+  os modelos reserva em modelo indisponível (404). Falha
+  transitória no modelo principal (503/indisponível, erro
+  interno, tempo esgotado de 45s, rede) virava direto o erro
+  genérico. A rota nova ainda somava consulta à Wikipédia (até
+  8s) + prompt maior (ficha + 3 trechos de 1.800 caracteres) +
+  provedor de até 45s, encostando no teto de 60s da função
+  publicada — combinação que a rota do assistente não tinha.
+  Sem log do servidor publicado, o status exato daquela chamada
+  não é afirmável daqui; o log novo registra modelo, status e
+  código conhecido, sem segredo nem mensagem bruta.
+- Correção no conjunto: falha transitória tenta os modelos
+  reserva (vale para todas as rotas de IA); pesquisa com
+  orçamento de tempo próprio — fontes até 5s, primeira tentativa
+  até 25s, segunda tentativa enxuta sem os trechos até 20s,
+  saída menor; trechos das fontes de 1.800 para 1.200 caracteres.
+  Se mesmo assim o provedor falhar de forma transitória, a
+  resposta degrada com honestidade: ficha curada + fontes
+  realmente consultadas, selo declarando que a IA não respondeu,
+  sem fingir resposta de IA. Erro de configuração (chave, cota,
+  modelo, IA não ligada) continua erro limpo próprio.
+- Se voltar a falhar como erro de configuração, o que conferir
+  no painel, sem mandar valor nenhum na conversa: Vercel →
+  projeto dalet-estudos → Settings → Environment Variables —
+  existe `GEMINI_API_KEY` no ambiente Production e, se houver
+  `GEMINI_MODEL`, ele é um modelo gratuito atual; depois de
+  qualquer troca de variável, republicar para valer.
+- **Provas e limites honestos:** prova nova com provedor falso
+  (primeiro modelo 503, reserva responde) e `npm run check`
+  inteiro verde; Linha do Tempo em 182 verificações. Publicação
+  aprovada por Genildo em 18 dez 2026 às 17:36 -03. **Não
+  testado:** o servidor publicado com a chave real — só a
+  publicação e um clique novo provam a resposta com fontes.
