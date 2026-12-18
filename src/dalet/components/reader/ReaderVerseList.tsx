@@ -41,10 +41,15 @@ import {
 import type { InterlinearWordToken } from '../../data/interlinearData';
 import type { ReaderInterlinearStatus } from '../../services/readerInterlinearService';
 import {
+  HIGHLIGHT_STROKE_CLASS,
   WORD_HIGHLIGHT_CLASS,
   makeVerseKey,
   type ReaderInterlinearShow,
 } from './readerShared';
+import type {
+  FerramentaAnotacao,
+  MarcaMeta,
+} from '../../core/anotacoesBarra';
 
 // Faixa interlinear preguiçosa: só baixa no Estudo com o original
 // ligado; o Leitor simples nunca a baixa (lote 3 do Modo Simples).
@@ -96,7 +101,7 @@ interface ReaderVerseRowProps {
   hasExtraContent: boolean;
   showInlineMarkers: boolean;
   annotationMode: boolean;
-  annotationTool: 'marker' | 'eraser' | 'note';
+  annotationTool: FerramentaAnotacao;
   fontSizePx: number;
   fontFamily: ReaderFontFamily;
   /** Fonte dos subtítulos de seção, escolha separada no menu Aa. */
@@ -117,6 +122,11 @@ interface ReaderVerseRowProps {
   modoSimples: boolean;
   linkedContentIndexes: ReadonlySet<number>;
   wordTones: Record<number, VerseHighlightTone>;
+  /** Estilo/categoria da marca do versículo (Estudo). */
+  verseMeta: MarcaMeta | null;
+  wordMetas: Record<number, MarcaMeta>;
+  /** Versículo aguardando o segundo toque da faixa (Estudo). */
+  faixaPendente: boolean;
   showInterlinear: boolean;
   interlinearTokens?: InterlinearWordToken[];
   interlinearMeaningByCode: Map<string, string>;
@@ -130,7 +140,7 @@ interface ReaderVerseRowProps {
 
 export interface ReaderVerseListProps {
   annotationMode: boolean;
-  annotationTool: 'marker' | 'eraser' | 'note';
+  annotationTool: FerramentaAnotacao;
   applyVerseAnnotation: (verseNumber: number) => void;
   applyWordAnnotation: (verseNumber: number, wordIndex: number) => void;
   audioOpen: boolean;
@@ -199,6 +209,8 @@ export interface ReaderVerseListProps {
   verseDensityClasses: { list: string; row: string };
   verses: ReaderVerse[];
   wordHighlightsByKey: Record<string, VerseHighlightTone>;
+  marcasMeta: Record<string, MarcaMeta>;
+  faixaInicio: number | null;
 }
 
 export function ReaderVerseList({
@@ -262,6 +274,8 @@ export function ReaderVerseList({
   verseDensityClasses,
   verses,
   wordHighlightsByKey,
+  marcasMeta,
+  faixaInicio,
 }: ReaderVerseListProps) {
   const showInterlinear = interlinearEnabled && !annotationMode;
 
@@ -592,6 +606,18 @@ export function ReaderVerseList({
                     wordTones={
                       wordTonesByVerse.get(verse.number) ?? EMPTY_WORD_TONES
                     }
+                    verseMeta={marcasMeta[verseKey] ?? null}
+                    wordMetas={Object.fromEntries(
+                      Object.keys(
+                        wordTonesByVerse.get(verse.number) ?? EMPTY_WORD_TONES,
+                      )
+                        .map((idx) => [
+                          Number(idx),
+                          marcasMeta[makeWordKey(verse.number, Number(idx))],
+                        ])
+                        .filter(([, meta]) => meta),
+                    )}
+                    faixaPendente={faixaInicio === verse.number}
                     showInterlinear={
                       showInterlinear && interlinearStatus === 'ready'
                     }
@@ -688,6 +714,9 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
   modoSimples,
   linkedContentIndexes,
   wordTones,
+  verseMeta,
+  wordMetas,
+  faixaPendente,
   showInterlinear,
   interlinearTokens,
   interlinearMeaningByCode,
@@ -748,8 +777,12 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
             'calc(var(--dalet-reader-sticky-height, 0px) + 16px)',
         }}
         className={`rounded-lg ${rowClass} transition-colors duration-150 ${
-          highlightOption?.surfaceClass || ''
-        } ${
+          verseMeta && verseMeta.estilo !== 'marca'
+            ? verseMeta.estilo === 'caixa'
+              ? `outline outline-2 outline-offset-1 ${HIGHLIGHT_STROKE_CLASS[highlightTone]}`
+              : ''
+            : highlightOption?.surfaceClass || ''
+        } ${faixaPendente ? 'ring-2 ring-[var(--dalet-gold-600)]' : ''} ${
     isNarrated && highlightTone === 'none'
             ? 'bg-[var(--dalet-gold-100)]/65'
             : ''
@@ -783,6 +816,15 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
               {verse.number}
             </button>
 
+            {highlightTone !== 'none' && verseMeta?.estilo === 'margem' && (
+              <span
+                aria-hidden="true"
+                title="Marca com símbolo na margem"
+                className={`text-[13px] leading-none ${HIGHLIGHT_STROKE_CLASS[highlightTone]}`}
+              >
+                ◆
+              </span>
+            )}
             {showInlineMarkers && hasVerseMarker && (
               <span
                 aria-hidden="true"
@@ -806,7 +848,11 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
             tabIndex={0}
             onClick={() => {
               if (annotationMode) {
-                if (annotationTool === 'note') {
+                if (
+                  annotationTool === 'note' ||
+                  annotationTool === 'favorite' ||
+                  annotationTool === 'range'
+                ) {
                   handlers.applyVerseAnnotation(verse.number);
                 }
                 return;
@@ -828,7 +874,11 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
             className="flex-1 min-w-0 text-left select-text cursor-pointer focus-visible:outline-none"
           >
             <p
-              className="text-[var(--dalet-reader-text)]"
+              className={`text-[var(--dalet-reader-text)] ${
+                highlightTone !== 'none' && verseMeta?.estilo === 'sublinhado'
+                  ? `underline decoration-[3px] underline-offset-4 ${HIGHLIGHT_STROKE_CLASS[highlightTone]}`
+                  : ''
+              }`}
               style={{
                 fontSize: `${fontSizePx}px`,
                 lineHeight,
@@ -854,7 +904,24 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                 {splitVerseWords(verse.text).map((part, idx) => {
                   if (part.isSpace) return <span key={idx}>{part.text}</span>;
                   const wordTone = wordTones[idx] ?? 'none';
-                  const wordClass = WORD_HIGHLIGHT_CLASS[wordTone];
+                  const wordMeta = wordMetas[idx];
+                  const wordClass =
+                    wordTone === 'none' || !wordMeta || wordMeta.estilo === 'marca'
+                      ? WORD_HIGHLIGHT_CLASS[wordTone]
+                      : wordMeta.estilo === 'sublinhado'
+                        ? `underline decoration-[3px] underline-offset-4 ${HIGHLIGHT_STROKE_CLASS[wordTone]}`
+                        : wordMeta.estilo === 'caixa'
+                          ? `outline outline-2 outline-offset-1 rounded-[3px] px-[1px] ${HIGHLIGHT_STROKE_CLASS[wordTone]}`
+                          : '';
+                  const wordSymbol =
+                    wordTone !== 'none' && wordMeta?.estilo === 'margem' ? (
+                      <span
+                        aria-hidden="true"
+                        className={`mr-0.5 text-[0.7em] ${HIGHLIGHT_STROKE_CLASS[wordTone]}`}
+                      >
+                        ◆
+                      </span>
+                    ) : null;
                   if (annotationMode) {
                     return (
                       <button
@@ -869,10 +936,15 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                             ? `Anotar o versículo ${verse.number}`
                             : annotationTool === 'eraser'
                               ? `Apagar marcação de ${part.text}`
-                              : `Destacar a palavra ${part.text}`
+                              : annotationTool === 'favorite'
+                                ? `Favoritar o versículo ${verse.number}`
+                                : annotationTool === 'range'
+                                  ? `Marcar faixa a partir do versículo ${verse.number}`
+                                  : `Destacar a palavra ${part.text}`
                         }
                         className={`cursor-pointer rounded-sm hover:outline hover:outline-1 hover:outline-[var(--dalet-gold-600)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${wordClass}`}
                       >
+                        {wordSymbol}
                         {part.text}
                       </button>
                     );
@@ -880,6 +952,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                   if (!part.clean)
                     return (
                       <span key={idx} className={wordClass}>
+                        {wordSymbol}
                         {part.text}
                       </span>
                     );
@@ -918,6 +991,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                           : ''
                       }`}
                     >
+                      {wordSymbol}
                       {part.text}
                     </button>
                   );
