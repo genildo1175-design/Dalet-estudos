@@ -64,7 +64,7 @@ export async function fetchCrossReferencesForVerse(
       p_offset: offset,
       p_min_votes: 0,
     },
-    { notConfiguredMessage: 'Supabase não configurado neste ambiente.' },
+    { notConfiguredMessage: 'Acervo indisponível no momento.' },
   );
   const items = Array.isArray(data?.items) ? data.items : [];
   return {

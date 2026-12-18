@@ -10,7 +10,7 @@ interface LoadingStateProps {
  * Estado de carregamento estrutural com esqueleto visual em tons marfim e verde-oliva suave.
  */
 export function LoadingState({
-  title = 'Carregando módulo sob demanda',
+  title = 'Carregando…',
   description = 'Preparando a estrutura visual do ambiente selecionado.',
   compact = false,
 }: LoadingStateProps) {

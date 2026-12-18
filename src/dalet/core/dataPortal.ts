@@ -146,7 +146,7 @@ export function createDataPortal(deps: DataPortalDeps = {}) {
         status: 'not_configured',
         error: new DataPortalError(
           'not_configured',
-          'Supabase não configurado neste ambiente.',
+          'Acervo indisponível no momento.',
         ),
       };
     }

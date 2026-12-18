@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { ERAS } from './dados';
-import { imagemDoEvento, SELO_ILUSTRACAO_IA } from './imagens';
+import { focoDoEvento, imagemDoEvento } from './imagens';
 import { rotuloDataEvento } from './motor';
 import type { EventoTempo, ReferenciaBiblica } from './contracts';
 
 /**
  * O card da Linha do Tempo (18 dez 2026): um só, em três lugares —
  * flutuando na Perspectiva, na ficha da lista e ao tocar num ponto
- * do mapa do Atlas. Capa cinematográfica da era com selo de IA,
- * título, data com selo de certeza e resumo; "Todos os detalhes"
+ * do mapa do Atlas. Capa cinematográfica com o rosto inteiro
+ * (ponto focal por imagem), título, data e resumo; "Todos os detalhes"
  * abre a ficha completa (detalhe, curiosidades, simultâneo, guerra,
  * profecia, pessoas, lugares e referências clicáveis), sem truncar
  * nada. O texto é sempre texto real do aplicativo.
@@ -38,18 +38,16 @@ export function CartaoEventoTempo({
   const cor = era?.cor ?? '#8a6d3b';
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
+    <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col">
       <figure className="relative shrink-0">
         <img
           src={imagemDoEvento(evento)}
           alt={`Ilustração da era ${era?.titulo ?? ''}: ${evento.titulo}`}
           loading={capaPrioritaria ? 'eager' : 'lazy'}
           decoding="async"
-          className="h-[168px] w-full object-cover"
+          className="h-[212px] w-full object-cover sm:h-[252px]"
+          style={{ objectPosition: focoDoEvento(evento) }}
         />
-        <span className="absolute bottom-2 left-2 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-bold text-amber-100">
-          {SELO_ILUSTRACAO_IA}
-        </span>
         {onFechar ? (
           <button
             type="button"
@@ -65,9 +63,9 @@ export function CartaoEventoTempo({
         ) : null}
       </figure>
 
-      <div className="min-h-0 flex-1 overflow-y-auto p-4">
+      <div className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden px-4 pb-4">
         <p
-          className="text-[11px] font-bold uppercase tracking-wide"
+          className="pt-3 text-[11px] font-bold uppercase tracking-wide"
           style={{ color: cor }}
         >
           {era?.titulo} · {rotuloDataEvento(evento)}
@@ -80,7 +78,7 @@ export function CartaoEventoTempo({
           {evento.resumo}
         </p>
 
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="sticky top-0 z-10 -mx-4 mt-3 flex flex-wrap gap-2 bg-white/95 px-4 py-2 backdrop-blur">
           <button
             type="button"
             aria-expanded={aberto}

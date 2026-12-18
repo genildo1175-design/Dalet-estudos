@@ -131,7 +131,7 @@ export function PassageDiscoverSheet({
         <section className="space-y-2">
           <SectionTitle>O versículo</SectionTitle>
           {loading && !data ? (
-            <p className="text-[var(--dalet-ink-muted)]">Consultando a base…</p>
+            <p className="text-[var(--dalet-ink-muted)]">Consultando…</p>
           ) : data?.verseText ? (
             <blockquote className="font-dalet-display text-lg leading-snug text-[var(--dalet-olive-950)]">
               “{data.verseText}”
@@ -184,7 +184,7 @@ export function PassageDiscoverSheet({
             </>
           ) : (
             <p className="text-[var(--dalet-ink-muted)]">
-              A ficha introdutória deste livro ainda está em preparação.
+              A apresentação deste livro chega em breve.
             </p>
           )}
         </section>
@@ -261,9 +261,8 @@ export function PassageDiscoverSheet({
           ) : (
             <p className="text-[var(--dalet-ink-muted)]">
               Ainda não há comentário clássico traduzido para esta passagem
-              na base do Dalet. Nem todo autor clássico comenta cada trecho
-              — onde nenhum cobre, a tela mostra este estado honesto, sem
-              seção fingida nem promessa de tradução a caminho.
+              no Dalet. Nem todo autor clássico comenta cada trecho
+              — onde nenhum cobre, nenhum comentário é inventado.
             </p>
           )}
         </section>
@@ -313,8 +312,8 @@ export function PassageDiscoverSheet({
                 ))}
               </ul>
               <p className="text-xs text-[var(--dalet-ink-subtle)]">
-                Contagem real dos tokens do interlinear deste capítulo;
-                significado da base Strong em português, traduzido por IA e
+                Palavras do interlinear deste capítulo;
+                significado Strong em português, traduzido por IA e
                 ainda não revisado. Toque numa palavra para abrir a ficha
                 completa.
               </p>

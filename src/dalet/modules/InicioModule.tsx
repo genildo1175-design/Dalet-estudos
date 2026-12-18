@@ -426,7 +426,7 @@ export default function InicioModule({
       id: `inicio-strong-${word.code}-${Date.now()}`, code: word.code,
       title: `${word.code} · ${word.originalWord}`, category: 'No original',
       summary: `Verbete ${word.code} (${word.transliteration}) aberto a partir da página inicial.`,
-      availabilityLabel: 'Base Strong · Supabase', iconName: 'book-marked',
+      availabilityLabel: 'Dicionário Strong', iconName: 'book-marked',
       targetModuleId: 'dicionario-strong',
       contextNotes: [`Código Strong: ${word.code}`, `Palavra original: ${word.originalWord}`],
     });

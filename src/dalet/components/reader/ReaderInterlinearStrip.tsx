@@ -126,7 +126,7 @@ function ReaderInterlinearSettings({
         Ordem do texto original ({testament === 'AT' ? 'MorphHB/WLC' : 'MorphGNT/SBLGNT'}).
         O significado em português é o do verbete Strong (traduzido por IA,
         não revisado), não a glosa exata da palavra neste versículo — a
-        tradução palavra por palavra alinhada ainda não está na base.
+        tradução palavra por palavra alinhada ainda não está disponível.
         Toque num cartão para abrir a ficha.
       </p>
     </div>
@@ -404,7 +404,7 @@ export const ReaderInterlinearStrip = memo(function ReaderInterlinearStrip({
               return (
                 <span
                   key={token.id}
-                  title="Sem número Strong na base para esta palavra"
+                  title="Sem número Strong para esta palavra"
                   className={cardClass}
                 >
                   {content}

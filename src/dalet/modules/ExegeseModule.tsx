@@ -10,7 +10,7 @@ export default function ExegeseModule({
       code="INS-06"
       discipline="Método & Interpretação"
       title="Exegese"
-      subtitle="Página demonstrativa dedicada ao roteiro acadêmico de análise exegética: delimitação de perícope, contexto histórico-cultural, estrutura literária e síntese teológica."
+      subtitle="Roteiro acadêmico de análise exegética: delimitação de perícope, contexto histórico-cultural, estrutura literária e síntese teológica."
       iconName="compass"
       onNavigateHome={() => onNavigateModule('inicio')}
       onOpenContextPanel={onOpenContextPanel}
@@ -33,7 +33,7 @@ export default function ExegeseModule({
         {
           code: 'EXE-04',
           title: 'Síntese e notas no caderno',
-          description: 'Integração planejada com o módulo Caderno de Estudos para armazenamento futuro das conclusões.',
+          description: 'Registro das conclusões no Caderno de Estudos.',
         },
       ]}
     />

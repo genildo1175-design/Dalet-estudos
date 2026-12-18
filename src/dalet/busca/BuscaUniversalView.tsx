@@ -348,12 +348,12 @@ export function BuscaUniversalView({
         <div aria-live="polite" className="min-w-0 space-y-6">
           <p className="text-sm text-[var(--dalet-ink-muted)]" role="status">
             {buscando
-              ? 'Buscando nas bases do Dalet…'
+              ? 'Buscando no Dalet…'
               : total > 0
                 ? simples && separados.conviteEstudo.length > 0
                   ? `${separados.abrem.length} ${separados.abrem.length === 1 ? 'resultado para abrir agora' : 'resultados para abrir agora'} e ${separados.conviteEstudo.length} no Modo Estudo para “${consulta.trim()}”`
-                  : `${total} ${total === 1 ? 'resultado' : 'resultados'} nas bases do Dalet para “${consulta.trim()}”`
-                : `Nada nas bases do Dalet para “${consulta.trim()}”`}
+                  : `${total} ${total === 1 ? 'resultado' : 'resultados'} no Dalet para “${consulta.trim()}”`
+                : `Nada no Dalet para “${consulta.trim()}”`}
           </p>
 
           {resposta && resposta.fontes.indice === 'erro' && (
@@ -551,10 +551,10 @@ export function BuscaUniversalView({
             <div className="rounded-3xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5">
               <p className="text-base leading-relaxed text-[var(--dalet-ink-muted)]">
                 {total === 0
-                  ? 'Isso não foi encontrado nas bases do Dalet. Pode ser palavra fora do texto bíblico, assunto ainda sem verbete ou grafia diferente. A IA pode explicar a relação com a Bíblia a partir das bases, com fontes e selo — sem inventar versículo nem código Strong.'
+                  ? 'Isso não foi encontrado no Dalet. Pode ser palavra fora do texto bíblico, assunto ainda sem verbete ou grafia diferente. A IA pode explicar a relação com a Bíblia a partir do acervo, com as fontes indicadas.'
                   : poucosResultados
-                    ? 'Achou pouco? A IA pode aprofundar a partir das bases do Dalet, com fontes e selo, separando o que é fato do acervo do que é resposta dela.'
-                    : 'Quer aprofundar? A IA responde a partir das bases do Dalet, com fontes e selo.'}
+                    ? 'Achou pouco? A IA pode aprofundar a partir do acervo do Dalet, com as fontes indicadas, separando o que é fato do acervo do que é resposta dela.'
+                    : 'Quer aprofundar? A IA responde a partir do acervo do Dalet, com as fontes indicadas.'}
               </p>
               <button
                 type="button"
@@ -569,7 +569,7 @@ export function BuscaUniversalView({
               </button>
               <p className="mt-3 text-xs leading-relaxed text-[var(--dalet-ink-subtle)]">
                 Na Bíblia, a busca é pelo trecho exato e ainda sensível a
-                acento na base; tentamos também a forma acentuada comum
+                acento; tentamos também a forma acentuada comum
                 (coracao → coração).
               </p>
             </div>

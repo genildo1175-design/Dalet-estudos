@@ -69,7 +69,7 @@ export function InvestigationDossierView({
           Consultando as bases e perguntando à IA…
         </p>
         <p className="mt-1 text-[15px] leading-relaxed text-[var(--dalet-ink-muted)]">
-          A IA lê primeiro as fontes do Dalet. Isso leva alguns segundos.
+          A IA lê primeiro as fontes Dalet. Isso leva alguns segundos.
         </p>
       </section>
     );
@@ -137,12 +137,12 @@ export function InvestigationDossierView({
               <span className="text-[var(--dalet-ink-subtle)]">·</span>
               <span className="rounded-full border border-[var(--dalet-gold-300)] bg-[var(--dalet-gold-100)] px-2 py-0.5 normal-case tracking-normal text-[var(--dalet-gold-700)]">
                 {result.seal ??
-                  'Resposta gerada por IA a partir das bases do Dalet · não revisada'}
+                  'Resposta gerada por IA a partir do acervo do Dalet · não revisada'}
               </span>
               {result.fromCache && (
                 <>
                   <span className="text-[var(--dalet-ink-subtle)]">·</span>
-                  <span className="text-[var(--dalet-linked-word)]">Resposta em cache</span>
+                  <span className="text-[var(--dalet-linked-word)]">Resposta salva</span>
                 </>
               )}
             </div>
@@ -204,7 +204,7 @@ export function InvestigationDossierView({
             </p>
             <p className="mt-1 text-[15px] leading-relaxed text-[var(--dalet-ink)]">
               {result.insufficientDataNotice ||
-                'Não há dados completos nas fontes conectadas para alguns detalhes solicitados; evite preencher lacunas sem verificação textual direta.'}
+                'Não há dados completos no acervo para alguns detalhes; confira sempre no texto.'}
             </p>
           </div>
         )}

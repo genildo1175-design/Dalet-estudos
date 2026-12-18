@@ -262,8 +262,8 @@ export function HebrewLexiconView({
             />
             <span>
               {supabaseConnected
-                ? 'Base lexical completa'
-                : 'Acervo demonstrativo aberto (OSHB / BDB)'}
+                ? 'Léxico completo'
+                : 'Verbetes de exemplo (OSHB / BDB)'}
             </span>
           </div>
         </div>
@@ -431,7 +431,7 @@ export function HebrewLexiconView({
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--dalet-text-muted)]">
                 {supabaseConnected
                   ? 'Não foram encontradas entradas para os critérios informados. Ajuste o termo ou o modo de busca.'
-                  : 'O termo pesquisado não integra a amostra demonstrativa aberta (OSHB / BDB). Para preservar o rigor filológico, nenhuma definição ou raiz foi inventada fora das fontes licenciadas.'}
+                  : 'O termo pesquisado não está entre os verbetes de exemplo (OSHB / BDB). Nenhuma definição foi inventada fora das fontes.'}
               </p>
               <button
                 type="button"
@@ -439,7 +439,7 @@ export function HebrewLexiconView({
                 className="mt-4 inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] px-3.5 py-1.5 text-xs font-medium text-[var(--dalet-olive)] hover:bg-[var(--dalet-olive)] hover:text-[var(--dalet-on-olive)]"
               >
                 <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
-                <span>Ver todos os verbetes demonstrativos</span>
+                <span>Ver todos os verbetes de exemplo</span>
               </button>
             </div>
           )}
@@ -496,7 +496,7 @@ export function HebrewLexiconView({
                   <div className="mt-4 flex min-w-0 flex-wrap items-center justify-between gap-2 border-t border-[var(--dalet-border)] pt-3">
                     <span className="truncate text-[11px] text-[var(--dalet-text-subtle)]">
                       {entry.lexicalSource.isDemonstrativeSpecimen
-                        ? 'Amostra aberta OSHB/BDB'
+                        ? 'Exemplo OSHB/BDB'
                         : entry.lexicalSource.sourceName}
                     </span>
 

@@ -172,7 +172,7 @@ export default function LaboratorioIdiomasModule({
             </h2>
 
             <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--dalet-ink-muted)]">
-              Consulte cartões de letras, tabelas interativas de pontuação e morfologia, pesquise elementos e abra páginas individuais. Amostras de raízes e palavras são identificadas como demonstrativas até a conexão de bases linguísticas confiáveis.
+              Consulte cartões de letras, tabelas interativas de pontuação e morfologia, pesquise elementos e abra páginas individuais. Raízes e palavras de exemplo são identificadas como tal.
             </p>
           </div>
 
@@ -464,14 +464,14 @@ export default function LaboratorioIdiomasModule({
             </section>
           )}
 
-          {/* 9 & 10. Raízes hebraicas e Exemplos de palavras bíblicas (Demonstração) */}
+          {/* 9 & 10. Raízes hebraicas e Exemplos de palavras bíblicas */}
           {(filteredHebrewRoots.length > 0 || filteredWords.length > 0) && (
             <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {filteredHebrewRoots.length > 0 && (
                 <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] overflow-hidden">
                   <div className="px-5 py-4 border-b border-[var(--dalet-border)]">
                     <h3 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
-                      Raízes hebraicas (Demonstração)
+                      Raízes hebraicas
                     </h3>
                     <p className="text-xs text-[var(--dalet-ink-muted)]">
                       Preparado para integração com base morfológica hebraica confiável.
@@ -509,10 +509,10 @@ export default function LaboratorioIdiomasModule({
                 <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] overflow-hidden">
                   <div className="px-5 py-4 border-b border-[var(--dalet-border)]">
                     <h3 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
-                      Exemplos de palavras bíblicas (Demonstração)
+                      Exemplos de palavras bíblicas
                     </h3>
                     <p className="text-xs text-[var(--dalet-ink-muted)]">
-                      Amostras estruturais aguardando integração com base lexical confiável.
+                      Exemplos de raízes e palavras.
                     </p>
                   </div>
                   <div className="divide-y divide-[var(--dalet-border)]">
@@ -757,10 +757,10 @@ export default function LaboratorioIdiomasModule({
             <section className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] overflow-hidden">
               <div className="px-5 py-4 border-b border-[var(--dalet-border)]">
                 <h3 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
-                  Exemplos de palavras bíblicas (Demonstração)
+                  Exemplos de palavras bíblicas
                 </h3>
                 <p className="text-xs text-[var(--dalet-ink-muted)]">
-                  Amostras demonstrativas preparadas para integração com bases morfológicas confiáveis do Novo Testamento.
+                  Exemplos de palavras do Novo Testamento.
                 </p>
               </div>
               <div className="divide-y divide-[var(--dalet-border)]">

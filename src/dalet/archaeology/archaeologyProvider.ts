@@ -104,7 +104,7 @@ export function createArchaeologyProvider(): ArchaeologyDataProvider {
       fromCache: false,
       supabaseConnected: false,
       notice:
-        'Catálogo museológico verificado com carregamento de imagens sob demanda, paginação e cache local.',
+        'Artefatos e museus ligados ao mundo bíblico, com imagens e fontes.',
     };
 
     setCache(cacheKey, result);

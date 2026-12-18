@@ -260,7 +260,7 @@ export function ReaderStudyPanelContent(
     default:
       return (
         <HonestEmpty>
-          Esta ferramenta ainda está em preparação nesta tela.
+          Esta ferramenta chega em breve.
         </HonestEmpty>
       );
   }
@@ -463,7 +463,7 @@ function WordPicker(props: PanelProps) {
         <p className="text-[var(--dalet-ink-muted)]">Consultando o interlinear…</p>
       ) : tokens.length === 0 ? (
         <HonestEmpty>
-          {notice || 'Este versículo ainda não tem tokens no interlinear.'}
+          {notice || 'Este versículo ainda não tem palavras no interlinear.'}
         </HonestEmpty>
       ) : (
         <div className="flex flex-wrap gap-1.5">
@@ -601,7 +601,7 @@ function ExegeticalKey(props: PanelProps) {
             <p className="text-[var(--dalet-ink-muted)]">Consultando o interlinear…</p>
           ) : tokens.length === 0 ? (
             <HonestEmpty>
-              {notice || 'Este versículo ainda não tem tokens no interlinear.'}
+              {notice || 'Este versículo ainda não tem palavras no interlinear.'}
             </HonestEmpty>
           ) : (
             <ul className="space-y-2">
@@ -727,17 +727,16 @@ function ExegeticalKey(props: PanelProps) {
                 </ul>
                 <p className="text-xs text-[var(--dalet-ink-subtle)]">
                   {discovery.crossReferencesTotal} referências no total ·{' '}
-                  {CROSS_REFERENCES_ATTRIBUTION}. A base não classifica se a
+                  {CROSS_REFERENCES_ATTRIBUTION}. O acervo não classifica se a
                   ligação é citação, alusão ou tema.
                 </p>
               </>
             )}
           </section>
           <HonestEmpty>
-            Aplicação e interpretação escrita deste trecho ainda não têm base
-            editorial revisada no Dalet. Por enquanto, a hermenêutica aqui
-            reúne contexto, seção e passagens relacionadas — sem inventar
-            comentário.
+            Aplicação e interpretação escrita deste trecho ainda não têm estudo
+            editorial revisado no Dalet. Por enquanto, a hermenêutica aqui
+            reúne contexto, seção e passagens relacionadas.
           </HonestEmpty>
         </div>
       )}
@@ -748,7 +747,7 @@ function ExegeticalKey(props: PanelProps) {
             <p className="text-[var(--dalet-ink-muted)]">Consultando o interlinear…</p>
           ) : tokens.length === 0 ? (
             <HonestEmpty>
-              {notice || 'Este versículo ainda não tem tokens no interlinear.'}
+              {notice || 'Este versículo ainda não tem palavras no interlinear.'}
             </HonestEmpty>
           ) : (
             <>
@@ -792,10 +791,9 @@ function ExegeticalKey(props: PanelProps) {
                 </section>
               )}
               <HonestEmpty>
-                Análise sintática completa (árvore de cláusulas) ainda não tem
-                base no Dalet — falta um treebank livre ligado aos tokens.
-                Aqui você tem a sequência, a morfologia e as repetições reais,
-                sem desenho inventado.
+                A análise sintática completa (árvore de cláusulas) chega
+                em breve.
+                Aqui você tem a sequência, a morfologia e as repetições,
               </HonestEmpty>
             </>
           )}
@@ -917,7 +915,7 @@ function OriginalInterlinear(props: PanelProps) {
         <p className="text-[var(--dalet-ink-muted)]">Consultando o interlinear…</p>
       ) : tokens.length === 0 ? (
         <HonestEmpty>
-          {notice || 'Este versículo ainda não tem tokens no interlinear.'}
+          {notice || 'Este versículo ainda não tem palavras no interlinear.'}
         </HonestEmpty>
       ) : (
         <>
@@ -967,7 +965,7 @@ function OriginalInterlinear(props: PanelProps) {
               ? 'MorphHB/WLC'
               : 'MorphGNT/SBLGNT'}
             ). A tradução e a ordem em português palavra por palavra ainda não
-            estão na base (Fase 2b) — por isso o significado lexical aparece
+            estão disponíveis — por isso o significado lexical aparece
             como está na fonte, sem fingir alinhamento.
           </p>
         </>
@@ -1141,11 +1139,10 @@ function Commentaries(props: PanelProps) {
           {request.scope === 'chapter'
             ? `este capítulo de ${currentBook.name}`
             : 'este versículo'}{' '}
-          na base do Dalet. Nem todo autor clássico comenta cada trecho —
-          onde nenhum cobre, a tela mostra este estado honesto, sem seção
-          fingida nem promessa de tradução a caminho. O cartão do Matthew
+          no Dalet. Nem todo autor clássico comenta cada trecho —
+          onde nenhum cobre, nenhum comentário é inventado. O cartão do Matthew
           Henry abaixo permite consultar, na aba Texto completo, a
-          tradução integral já publicada na base, se houver para este
+          tradução integral, se houver para este
           capítulo.
         </HonestEmpty>
       ) : (
@@ -1160,7 +1157,7 @@ function Commentaries(props: PanelProps) {
             : 'este versículo'}{' '}
           com resumo. Toque num nome para abrir o comentário dele; um
           aberto por vez. No cartão do Matthew Henry há também a aba
-          Texto completo, consultada na base só quando aberta.
+          Texto completo, aberto ao tocar na aba.
         </p>
       )}
       <div className="overflow-hidden rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)]">
@@ -1177,8 +1174,8 @@ function Commentaries(props: PanelProps) {
                 {request.scope === 'chapter'
                   ? `este capítulo de ${currentBook.name}`
                   : 'este versículo'}{' '}
-                na base do Dalet. A aba Texto completo consulta a tradução
-                integral do capítulo já publicada na base, se houver.
+                no Dalet. A aba Texto completo consulta a tradução
+                integral do capítulo, se houver.
               </p>
             ) : (
               <>
@@ -1581,7 +1578,7 @@ function BookXRay(props: PanelProps) {
               ? `Comentário clássico já traduzido: ${chapterCommentaries
                   .map((c) => c.author.name)
                   .join(' · ')}.`
-              : 'Ainda não há comentário clássico traduzido para este capítulo na base do Dalet.'}
+              : 'Ainda não há comentário clássico traduzido para este capítulo no Dalet.'}
           </li>
           <li>
             {bookClassicContent.length > 0
@@ -1608,10 +1605,9 @@ function BookXRay(props: PanelProps) {
       </section>
 
       <HonestEmpty>
-        Este Raio-X reúne só o que já existe nas bases do Dalet. Panorama
+        Este Raio-X reúne o que já está no Dalet. O panorama
         editorial completo de cada livro — estrutura detalhada, personagens e
-        temas capítulo a capítulo — entra nas próximas etapas do plano, sem
-        inventar conteúdo.
+        temas capítulo a capítulo — chega em breve.
       </HonestEmpty>
     </div>
   );

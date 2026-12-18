@@ -31,7 +31,7 @@ export default function BibliotecaModulosModule({
             Registro modular · React.lazy
           </p>
           <h2 className="font-dalet-display text-3xl font-semibold text-[var(--dalet-olive-950)]">
-            Módulos sob demanda
+            Ferramentas do Dalet
           </h2>
           <p className="max-w-2xl text-sm text-[var(--dalet-ink-muted)]">
             Todos os módulos abaixo residem em arquivos independentes e são carregados somente ao serem selecionados no menu.

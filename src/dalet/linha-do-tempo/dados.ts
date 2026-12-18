@@ -14,9 +14,6 @@
  */
 import type { EraTempo, EventoTempo, ReferenciaBiblica } from './contracts';
 
-export const SELO_PILOTO =
-  'Piloto em expansão: detalhe completo onde a base já chegou; o restante cresce lote a lote, sem fingir.';
-
 export const ERAS: EraTempo[] = [
   { id: 'criacao', ordem: 1, titulo: 'Criação e história primitiva', periodo: 'Gênesis 1–11', resumo: 'Criação, queda, genealogias, dilúvio e dispersão dos povos.', motivo: 'sol', cor: '#B7791F' },
   { id: 'patriarcas', ordem: 2, titulo: 'Patriarcas', periodo: 'cerca de 2000–1700 a.C.', resumo: 'Abraão, Isaque, Jacó e José: promessa, família e descida ao Egito.', motivo: 'tenda', cor: '#92400E' },

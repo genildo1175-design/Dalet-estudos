@@ -322,7 +322,7 @@ export function DaletShell() {
       title: `${code} · ${originalWord}`,
       category: 'No original',
       summary: `Verbete ${code} aberto a partir do Descobrir.`,
-      availabilityLabel: 'Base Strong',
+      availabilityLabel: 'Dicionário Strong',
       iconName: 'book-marked',
       targetModuleId: 'dicionario-strong',
       contextNotes: [`Código Strong: ${code}`],

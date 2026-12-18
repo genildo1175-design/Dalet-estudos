@@ -170,7 +170,7 @@ async function referenciasCvc(
   signal: AbortSignal,
 ): Promise<{ referencias: ReferenciaCvc[]; total: number }> {
   if (!dataPortal.isConfigured()) {
-    throw new Error('Base bíblica não configurada neste ambiente.');
+    throw new Error('Texto bíblico indisponível no momento.');
   }
 
   const buscarBloco = async (deslocamento: number) => {
@@ -245,7 +245,7 @@ async function textosCvc(
 ): Promise<OcorrenciaPalavra[]> {
   if (referencias.length === 0) return [];
   if (!dataPortal.isConfigured()) {
-    throw new Error('Base bíblica não configurada neste ambiente.');
+    throw new Error('Texto bíblico indisponível no momento.');
   }
   const condicoes = referencias
     .map(

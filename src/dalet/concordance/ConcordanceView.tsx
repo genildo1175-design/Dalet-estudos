@@ -416,7 +416,7 @@ export function ConcordanceView({
             <p className="mt-1.5 text-sm leading-relaxed text-[var(--dalet-text-muted)]">
               Localize ocorrências exatas, expressões, lemas em hebraico ou grego e
               referências por livro, capítulo e versículo com consulta paginada,
-              cache local e integração via contratos.
+              resultados salvos neste aparelho.
             </p>
           </div>
 
@@ -424,8 +424,8 @@ export function ConcordanceView({
             <span className="inline-flex items-center gap-1.5">
               <Database className="h-3.5 w-3.5 text-[var(--dalet-olive)]" strokeWidth={1.75} />
               {isConfigured
-                ? 'Base bíblica conectada'
-                : 'Base bíblica indisponível'}
+                ? 'Texto bíblico disponível'
+                : 'Texto bíblico indisponível'}
             </span>
             <span aria-hidden="true">·</span>
             <span className="font-mono tabular-nums text-[var(--dalet-text-subtle)]">
@@ -723,7 +723,7 @@ export function ConcordanceView({
             <div className="flex flex-col items-center justify-center rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-6 py-12 text-center">
               <Loader2 className="h-6 w-6 animate-spin text-[var(--dalet-olive)]" />
               <p className="mt-3 text-sm font-medium text-[var(--dalet-text)]">
-                Consultando a base bíblica...
+                Consultando o texto bíblico…
               </p>
               <p className="mt-1 text-xs text-[var(--dalet-text-muted)]">
                 Carregando somente a página solicitada ({pageSize} registros).
@@ -771,7 +771,7 @@ export function ConcordanceView({
                   </p>
                   <h3 className="dalet-serif mt-1 text-xl font-semibold text-[var(--dalet-text)]">
                     {response.status === 'not_connected'
-                      ? 'Nenhuma ocorrência sem conexão com a base bíblica'
+                      ? 'Texto bíblico indisponível no momento'
                       : 'Não foi possível concluir a consulta'}
                   </h3>
                 </div>

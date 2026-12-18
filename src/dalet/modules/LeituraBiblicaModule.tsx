@@ -954,7 +954,7 @@ export default function LeituraBiblicaModule({
         setChapterError(
           err instanceof Error
             ? err.message
-            : 'Falha ao carregar o capítulo bíblico no Supabase.',
+            : 'Falha ao carregar o capítulo bíblico.',
         );
       })
       .finally(() => {

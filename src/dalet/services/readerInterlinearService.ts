@@ -90,7 +90,7 @@ async function loadChapter(
       meaningByCode: new Map(),
       notice:
         result.notice ||
-        'Nenhum token interlinear encontrado para este capítulo na base.',
+        'Nenhuma palavra do interlinear encontrada para este capítulo.',
     };
   }
   const codes = new Set<string>();

@@ -175,8 +175,8 @@ export const SEARCH_TOOLS: SearchToolDefinition[] = [
 
 export const SEARCH_TRANSLATION_SLOTS = [
   { id: 'ALL', label: 'Todas as traduções (aguardando base)' },
-  { id: 'supabase-slot-pt', label: 'Slot Português (via Supabase)' },
-  { id: 'supabase-slot-orig', label: 'Slot Texto Original (via Supabase)' },
+  { id: 'supabase-slot-pt', label: 'Português' },
+  { id: 'supabase-slot-orig', label: 'Texto original' },
 ];
 
 export const DEFAULT_SEARCH_FILTERS: AdvancedSearchFilters = {
@@ -291,7 +291,7 @@ function mapConcordanceRow(
     text: row.verse_text ?? '',
     highlightedTerm,
     originalLanguage: testament === 'AT' ? 'Hebraico' : 'Grego',
-    translationLabel: 'ARC · Supabase',
+    translationLabel: 'ARC',
     ...(strongCode ? { strongCode } : {}),
     isLayoutSpecimen: false,
   };
@@ -416,7 +416,7 @@ async function searchByRoot(
       verseTexts.get(`${item.bookName}|${item.chapter}|${item.verse}`) ?? '',
     highlightedTerm: item.surfaceForm ?? query,
     originalLanguage: languageLabel,
-    translationLabel: 'ARC · Supabase',
+    translationLabel: 'ARC',
     ...(item.strongCode ? { strongCode: item.strongCode } : {}),
     isLayoutSpecimen: false,
   }));
@@ -450,7 +450,7 @@ export async function executeAdvancedSearch(
       status: 'not_connected',
       provider: 'supabase',
       message:
-        'Nenhuma fonte de dados Supabase conectada nesta etapa. A consulta não foi simulada; a estrutura da requisição foi validada e registrada no histórico da sessão.',
+        'Acervo indisponível no momento. Nenhum resultado foi simulado.',
       payload,
       items: [],
       totalCount: 0,
@@ -489,7 +489,7 @@ export async function executeAdvancedSearch(
       case 'tema':
         return emptyReadyResponse(
           payload,
-          `O tema "${query}" ainda não tem base de dados no Supabase (não há índice de temas). Nenhum resultado foi inventado.`,
+          `O tema "${query}" ainda não tem índice de temas no Dalet. Nenhum resultado foi inventado.`,
         );
 
       case 'referencias-cruzadas': {
@@ -526,7 +526,7 @@ export async function executeAdvancedSearch(
             highlightedTerm: `${item.votes.toLocaleString('pt-BR')} votos`,
             originalLanguage:
               item.testament === 'AT' ? 'Hebraico' : 'Grego',
-            translationLabel: 'ARC · Supabase',
+            translationLabel: 'ARC',
             isLayoutSpecimen: false,
           }),
         );
@@ -535,7 +535,7 @@ export async function executeAdvancedSearch(
           provider: 'supabase',
           message:
             result.totalCount === 0
-              ? `Nenhuma referência cruzada registrada para "${query}" na base. Nenhuma conexão foi inventada.`
+              ? `Nenhuma referência cruzada registrada para "${query}" na base. `
               : `${result.totalCount.toLocaleString('pt-BR')} referências cruzadas de "${query}", das mais relevantes para as menos. ${CROSS_REFERENCES_ATTRIBUTION}`,
           payload,
           items,
@@ -729,7 +729,7 @@ export async function executeAdvancedSearch(
     return {
       status: 'error',
       provider: 'supabase',
-      message: `Não foi possível consultar o Supabase (${error instanceof Error ? error.message : 'erro de rede'}). Verifique a conexão e tente novamente.`,
+      message: `Não foi possível consultar o acervo (${error instanceof Error ? error.message : 'erro de rede'}). Verifique a conexão e tente novamente.`,
       payload,
       items: [],
       totalCount: 0,
@@ -775,7 +775,7 @@ export async function searchConcordanceOccurrences(options: {
   signal?: AbortSignal;
 }): Promise<ConcordanceOccurrencesPage> {
   if (!dataPortal.isConfigured()) {
-    throw new Error('Base bíblica não configurada neste ambiente.');
+    throw new Error('Texto bíblico indisponível no momento.');
   }
   const rows = await callConcordance(
     {
@@ -836,10 +836,10 @@ export function getLayoutSpecimenResults(
         bookName: 'Estrutura de Exemplo',
         chapter: 1,
         verse: 1,
-        text: `Modelo visual de resultado exibindo o termo ${term} destacado dentro da linha de texto retornado pelo índice bíblico quando conectado ao Supabase.`,
+        text: `Exemplo de resultado com o termo ${term} destacado no texto bíblico.`,
         highlightedTerm: term,
         originalLanguage: tool === 'raiz-hebraica' ? 'Hebraico' : 'Grego / Hebraico',
-        translationLabel: 'Slot Supabase (Modelo)',
+        translationLabel: 'Exemplo',
         strongCode: tool === 'numero-strong' ? term.toUpperCase() : 'H/G-REF',
         isLayoutSpecimen: true,
       },
@@ -852,7 +852,7 @@ export function getLayoutSpecimenResults(
         text: `Segunda ocorrência ilustrativa demonstrando como ${term} aparece realçado com contraste acadêmico e botão direto para o contexto completo.`,
         highlightedTerm: term,
         originalLanguage: 'Hebraico / Grego',
-        translationLabel: 'Slot Supabase (Modelo)',
+        translationLabel: 'Exemplo',
         strongCode: 'REF-CTX',
         isLayoutSpecimen: true,
       },
@@ -864,10 +864,10 @@ export function getLayoutSpecimenResults(
         bookName: 'Estrutura de Exemplo',
         chapter: 3,
         verse: 8,
-        text: `Página 2 da demonstração estrutural de paginação mantendo o destaque visual em ${term} e metadados tabulares.`,
+        text: `Exemplo de resultado com ${term} destacado.`,
         highlightedTerm: term,
         originalLanguage: 'Grego Koiné',
-        translationLabel: 'Slot Supabase (Modelo)',
+        translationLabel: 'Exemplo',
         isLayoutSpecimen: true,
       },
       {
@@ -879,7 +879,7 @@ export function getLayoutSpecimenResults(
         text: `Registro de modelo para validação de leitura com ${term} e acesso ao painel contextual à direita.`,
         highlightedTerm: term,
         originalLanguage: 'Hebraico Bíblico',
-        translationLabel: 'Slot Supabase (Modelo)',
+        translationLabel: 'Exemplo',
         isLayoutSpecimen: true,
       },
     ],
@@ -893,7 +893,7 @@ export function getLayoutSpecimenResults(
         text: `Última página da pré-visualização estrutural com foco em ${term} e integração modular para o Leitor Bíblico.`,
         highlightedTerm: term,
         originalLanguage: 'Hebraico / Grego',
-        translationLabel: 'Slot Supabase (Modelo)',
+        translationLabel: 'Exemplo',
         isLayoutSpecimen: true,
       },
       {
@@ -905,7 +905,7 @@ export function getLayoutSpecimenResults(
         text: `Item final do modelo de cartão demonstrando o realce tipográfico de ${term} sem simular conteúdo bíblico real.`,
         highlightedTerm: term,
         originalLanguage: 'Grego Koiné',
-        translationLabel: 'Slot Supabase (Modelo)',
+        translationLabel: 'Exemplo',
         isLayoutSpecimen: true,
       },
     ],

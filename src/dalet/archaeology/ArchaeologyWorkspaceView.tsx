@@ -285,7 +285,7 @@ export function ArchaeologyWorkspaceView({
                 : `Exibindo ${startIndex}–${endIndex} de ${result.total} descobertas`}
             </p>
             <p className="text-[11px] text-[#6B7267] dark:text-[#9AA39C]">
-              {result.fromCache ? 'Consulta servida do cache local' : result.notice}
+              {result.fromCache ? 'Resultado salvo neste aparelho' : result.notice}
             </p>
           </div>
 

@@ -219,7 +219,7 @@ function ReferenciaClicavel({
           </span>
           <span className="mt-1 block text-sm leading-relaxed text-[var(--dalet-ink)]">
             {previa.texto === undefined
-              ? 'Consultando a base…'
+              ? 'Consultando…'
               : previa.texto
                 ? `“${previa.texto}”${reference.verseEnd > reference.verseStart + 2 ? ' …' : ''}`
                 : 'Não consegui carregar a prévia agora.'}

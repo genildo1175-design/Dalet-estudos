@@ -102,8 +102,8 @@ export function createAssistantAiService(): AssistantAiService {
           (response.status === 429
             ? 'O limite de perguntas à IA foi atingido por agora. Tente de novo mais tarde — o estudo continua no texto.'
             : response.status === 503
-              ? 'A IA ainda não está ligada neste ambiente. O restante do Dalet continua funcionando normalmente.'
-              : 'A IA não respondeu agora. Tente de novo em instantes; se continuar, avise quem cuida do app. O restante do Dalet continua funcionando.');
+              ? 'O assistente de IA está indisponível no momento. O restante do Dalet continua funcionando.'
+              : 'A IA não respondeu agora. Tente de novo em instantes. O restante do Dalet continua funcionando.');
         throw new Error(errorMsg);
       }
 
@@ -112,7 +112,7 @@ export function createAssistantAiService(): AssistantAiService {
         provenance: payload.provenance ?? 'ai_assisted',
         seal:
           payload.seal ??
-          'Resposta gerada por IA a partir das bases do Dalet · não revisada',
+          'Resposta gerada por IA a partir do acervo do Dalet · não revisada',
         fromCache: false,
         summaryTitle: payload.summaryTitle ?? 'Investigação Bíblica',
         directSynthesis: payload.directSynthesis ?? '',

@@ -124,7 +124,7 @@ export default function BibliaInterlinearModule({
         reference: result.reference,
         demoPortugueseSentence: result.portugueseTranslationAvailable
           ? tokens.map((t) => t.portugueseText).join(' ')
-          : 'Tradução por palavra em português ainda não disponível (Fase 2b) — cada palavra abaixo traz o significado lexical em inglês.',
+          : 'Tradução por palavra em português ainda não disponível — cada palavra abaixo traz o significado lexical em inglês.',
         demoOriginalOrderSentence: tokens.map((t) => t.originalWord).join(' · '),
         isDemonstrative: false as const,
         sourceNotice: result.notice,
@@ -178,7 +178,7 @@ export default function BibliaInterlinearModule({
       title: `${code} · ${token.originalWord}`,
       category: `Bíblia Interlinear · ${passage.languageLabel}`,
       summary: `Acesso ao Dicionário Strong a partir de "${token.portugueseText || PORTUGUESE_UNAVAILABLE_LABEL}" (${passage.reference}).`,
-      availabilityLabel: 'Integração Interlinear',
+      availabilityLabel: 'Interlinear',
       iconName: 'book-marked',
       targetModuleId: 'dicionario-strong',
       contextNotes: [
@@ -334,7 +334,7 @@ export default function BibliaInterlinearModule({
             </div>
             {showPortugueseOrderWarning && (
               <span className="text-[11px] text-[var(--dalet-gold-700)]">
-                Ordem portuguesa ainda não disponível no banco (Fase 2b) — exibindo a ordem original.
+                Ordem portuguesa ainda não disponível — exibindo a ordem original.
               </span>
             )}
           </div>
@@ -367,7 +367,7 @@ export default function BibliaInterlinearModule({
       {passage.isDemonstrative ? (
         <div className="rounded-md bg-[var(--dalet-surface-subtle)] border border-[var(--dalet-gold-300)]/80 px-4 py-3 text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
           <strong className="font-semibold text-[var(--dalet-gold-700)]">
-            Conteúdo demonstrativo:
+            Conteúdo de exemplo:
           </strong>{' '}
           {passage.sourceNotice}
         </div>
@@ -418,7 +418,7 @@ export default function BibliaInterlinearModule({
               <div className="space-y-1">
                 <p className="text-xs font-medium text-[var(--dalet-gold-700)]">
                   {passage.isDemonstrative
-                    ? 'Tradução portuguesa (demonstrativa)'
+                    ? 'Tradução portuguesa (exemplo)'
                     : 'Tradução portuguesa'}
                 </p>
                 <p className="text-[var(--dalet-ink)] leading-relaxed">

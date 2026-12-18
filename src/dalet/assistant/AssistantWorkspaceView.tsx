@@ -446,7 +446,7 @@ export function AssistantWorkspaceView({
               {loadingPreview ? 'consultando…' : `${previewSnippets.length} registros`})
             </summary>
             <p className="mt-2 text-[15px] leading-relaxed text-[var(--dalet-ink-muted)]">
-              Só estes registros, encontrados nas bases do Dalet a partir da sua
+              Só estes textos, encontrados no acervo do Dalet a partir da sua
               pergunta, são enviados como contexto para a IA responder.
             </p>
             {previewSnippets.length > 0 ? (

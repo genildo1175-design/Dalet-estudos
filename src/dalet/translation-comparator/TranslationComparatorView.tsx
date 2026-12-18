@@ -409,7 +409,7 @@ export function TranslationComparatorView({
               Comparador de Traduções
             </h2>
             <p className="mt-1.5 text-sm leading-relaxed text-[var(--dalet-text-muted)]">
-              Confronto paralelo sob demanda com leitura confortável, destaque
+              Confronto paralelo com leitura confortável, destaque
               discreto de divergências vocabulares, comparação de palavras ou
               expressões, alinhamento original e acesso direto ao Dicionário Strong.
             </p>
@@ -568,7 +568,7 @@ export function TranslationComparatorView({
               Traduções selecionadas (carregamento seletivo)
             </span>
             <span className="text-[11px] text-[var(--dalet-text-muted)]">
-              Edições protegidas só são exibidas mediante base licenciada no Supabase
+              Edições protegidas só são exibidas com licença
             </span>
           </div>
 
@@ -990,7 +990,7 @@ export function TranslationComparatorView({
                 {slice.vocabularyDifferences.length === 0 ? (
                   <p className="text-xs leading-relaxed text-[var(--dalet-text-muted)]">
                     Nenhuma análise lexical alinhada disponível para esta referência
-                    fora do conjunto demonstrativo/conectado.
+                    fora dos exemplos disponíveis.
                   </p>
                 ) : (
                   <ul className="divide-y divide-[var(--dalet-border)]">
@@ -1072,7 +1072,7 @@ export function TranslationComparatorView({
                 <p className="rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] p-5 text-xs leading-relaxed text-[var(--dalet-text-muted)]">
                   Não há alinhamento palavra por palavra carregado para{' '}
                   <strong>{slice.reference}</strong>. Conecte os dados morfológicos no
-                  Supabase ou selecione João 1:1, Gênesis 1:1, Salmos 23:1 ou Romanos
+                  ou selecione João 1:1, Gênesis 1:1, Salmos 23:1 ou Romanos
                   5:1.
                 </p>
               ) : (

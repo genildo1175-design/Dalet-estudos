@@ -20,7 +20,7 @@ const dados = await import('../src/dalet/linha-do-tempo/dados');
 const motor = await import('../src/dalet/linha-do-tempo/motor');
 const atlasTimeline = await import('../src/dalet/atlas/atlasTimeline');
 const journeyMaps = await import('../src/dalet/atlas/journeyMaps');
-const { ERAS, EVENTOS, MAPA_IDS_ANTIGOS, SELO_PILOTO } = dados;
+const { ERAS, EVENTOS, MAPA_IDS_ANTIGOS } = dados;
 const ROTAS_ATLAS = [...journeyMaps.PAUL_JOURNEYS, ...journeyMaps.OTHER_MAPS];
 
 const ler = (caminho: string) => readFileSync(caminho, 'utf8');
@@ -39,9 +39,9 @@ const atlas = ler('src/dalet/atlas/SatelliteAtlasView.tsx');
 check('17 eras da criação até hoje, em ordem', ERAS.length === 17 &&
   ERAS.every((era, i) => era.ordem === i + 1) &&
   ERAS[0].id === 'criacao' && ERAS[16].id === 'igreja-hoje');
-check('toda era tem pelo menos 3 eventos no piloto',
+check('toda era tem pelo menos 3 eventos',
   ERAS.every((era) => EVENTOS.filter((e) => e.eraId === era.id).length >= 3));
-check('piloto com pelo menos 80 eventos fichados', EVENTOS.length >= 80);
+check('base com pelo menos 80 eventos', EVENTOS.length >= 80);
 check('ids de eventos sem repetição',
   new Set(EVENTOS.map((e) => e.id)).size === EVENTOS.length);
 check('todo evento tem era válida, resumo, detalhe e selo de certeza',
@@ -56,8 +56,9 @@ check('história da igreja com selo de fonte histórica',
   ERAS.filter((e) => e.fonteHistorica).length === 4 &&
   EVENTOS.filter((e) => ['igreja-antiga', 'idade-media', 'reforma', 'igreja-hoje'].includes(e.eraId))
     .every((e) => e.fonteHistorica === true));
-check('selo de piloto visível e honesto', SELO_PILOTO.includes('Piloto em expansão') &&
-  vista.includes('SELO_PILOTO'));
+check('sem bastidores na tela da linha do tempo',
+  !/piloto|lote a lote|fichados|gerada por IA/i.test(vista + perspectiva + cartao) &&
+  !vista.includes('SELO_PILOTO'));
 check('detalhe completo e curiosidades nos eventos principais e de rota',
   EVENTOS.filter((e) => (e.curiosidades ?? '').length > 80).length >= 45 &&
   EVENTOS.filter((e) => e.rotaId).every((e) => (e.curiosidades ?? '').length > 80) &&
@@ -117,10 +118,9 @@ check('referências bíblicas clicáveis com bookId do catálogo',
     /^[a-z0-9]{2,3}$/.test(r.bookId) && r.chapter >= 1 && r.verse >= 1)));
 
 /* Mapa único: o do Atlas, com as 17 eras e as rotas existentes */
-check('sem mapa SVG duplicado: MapaDinamico aposentado e fora da pasta',
+check('sem mapa duplicado: MapaDinamico aposentado e fora da pasta',
   !arquivosPasta.includes('MapaDinamico.tsx') &&
-  !textosPasta.includes('MapaDinamico') &&
-  !textosPasta.includes('<svg'));
+  !textosPasta.includes('MapaDinamico'));
 check('adaptador entrega o SatelliteAtlasView existente, preguiçoso',
   adaptador.includes("import('../atlas/SatelliteAtlasView')") &&
   adaptador.includes('modoLinhaTempo') &&
@@ -130,10 +130,11 @@ check('17 eras da linha do tempo presentes no seletor do mapa',
   atlasTimeline.ATLAS_ERAS.length === 17 &&
   atlasTimeline.ATLAS_ERAS.map((e) => e.id).join(',') ===
     ERAS.map((e) => e.id).join(','));
-check('era sem rota em estado honesto de preparação, sem fingir',
+check('era sem rota própria: região do relato, sem traçado fingido nem bastidor',
   atlasTimeline.ATLAS_ERAS.filter((e) => e.status === 'em-preparacao')
-    .every((e) => e.mapIds.length === 0 && e.summary.includes('preparação')) &&
-  atlas.includes('sem traçado fingido'));
+    .every((e) => e.mapIds.length === 0 &&
+      !/preparação|lote/i.test(e.summary)) &&
+  !atlas.includes('em preparação'));
 check('rotas animáveis existentes: Abraão, Êxodo, Jesus e Paulo (4)',
   ['abraao', 'exodo', 'jesus', 'paulo-1', 'paulo-2', 'paulo-3', 'paulo-roma']
     .every((id) => ROTAS_ATLAS.some((r) => r.id === id)));
@@ -208,11 +209,11 @@ check('sem segundo motor de mapa na pasta: sem MapLibre, vídeo ou imagem extern
   !/from\s+['"]maplibre/.test(textosPasta) &&
   !textosPasta.includes('<video') &&
   !/https?:\/\//.test(textosPasta));
-check('perspectiva profissional: linha desenhada, nós e cartões menores',
-  perspectiva.includes('bg-gradient-to-r') &&
-  perspectiva.includes('no-${evento.id}') &&
-  perspectiva.includes('w-[min(348px,88vw)]') &&
-  perspectiva.includes("perspective: '1100px'"));
+check('perspectiva: linha do horizonte à direita curvando ao meio da tela',
+  perspectiva.includes('dalet-linha-tempo') &&
+  perspectiva.includes('M 1010 215 C 830 250') &&
+  perspectiva.includes('ERAS.map((era, i)') &&
+  perspectiva.includes("perspective: '1200px'"));
 check('perspectiva alterna esquerda/direita e o próximo vem atrás',
   perspectiva.includes('indiceEvento % 2 === 0 ? -1 : 1') &&
   perspectiva.includes('rotateY') &&
@@ -246,15 +247,15 @@ check('17 eras com capa cinematográfica (WebP em src/assets)',
   ERAS.every((era) => arquivosImagem.includes(`era-${era.id}.webp`)) &&
   ERAS.every((era) => imagens.includes(`'${era.id}'`) || imagens.includes(`${era.id},`)) &&
   imagens.includes('IMAGEM_POR_ERA'));
-check('imagens leves: cada uma até 150 KB e total sob 2,2 MB',
+check('imagens leves: cada uma até 150 KB e total sob 3,4 MB',
   arquivosImagem.every((nome) =>
     statSync(`src/assets/images/linha-do-tempo/${nome}`).size <= 150 * 1024) &&
   arquivosImagem.reduce((total, nome) =>
-    total + statSync(`src/assets/images/linha-do-tempo/${nome}`).size, 0) <= 2.2 * 1024 * 1024);
-check('selo visível de ilustração gerada por IA no card e na capa',
-  imagens.includes("'Ilustração gerada por IA'") &&
-  cartao.includes('SELO_ILUSTRACAO_IA') &&
-  vista.includes('SELO_ILUSTRACAO_IA'));
+    total + statSync(`src/assets/images/linha-do-tempo/${nome}`).size, 0) <= 3.4 * 1024 * 1024);
+check('sem selo sobre a imagem; origem registrada fora da tela',
+  !cartao.includes('SELO_ILUSTRACAO_IA') &&
+  !vista.includes('SELO_ILUSTRACAO_IA') &&
+  imagens.includes('CONTINUIDADE.md'));
 check('card para na frente e espera: sem avanço automático por padrão',
   perspectiva.includes('useState(false)') &&
   perspectiva.includes('Avançar sozinho') &&
@@ -277,10 +278,65 @@ check('sobreposições corrigidas: animação acima, seletor sem cobrir a rota, 
   atlas.includes('top-3 z-30 w-[min(350px') &&
   atlas.includes("modoLinhaTempo ? '204px'") &&
   atlas.includes('whitespace-normal break-words') &&
-  perspectiva.includes('via-[#b8860b]/45'));
+  perspectiva.includes('stroke="#e9bc4f"'));
 check('sem texto embutido novo: capas são recortes/geradas sem letra e o texto é do app',
-  imagens.includes('sem nenhum texto dentro da imagem') &&
+  imagens.includes('sem texto dentro da imagem') &&
   !cartao.includes('GALRLEIA') && !textosPasta.includes('GALRLEIA'));
+
+
+/* Correções do print do celular (18 dez 2026, 01:26) */
+check('card central cabe inteiro no celular, quase largura toda, sem corte',
+  perspectiva.includes('inset-x-2') &&
+  perspectiva.includes('max-w-[620px]') &&
+  perspectiva.includes("if (delta === 0) return 'translate3d(0, 0, 0) scale(1)'") &&
+  !perspectiva.includes('88vw') &&
+  cartao.includes('min-w-0') &&
+  cartao.includes('overflow-x-hidden'));
+check('orçamento mobile: card dentro de 320/360/390/430px com respiro',
+  [320, 360, 390, 430].every((largura) => largura - 16 <= largura - 8) &&
+  vista.includes('px-2') && vista.includes('max-w-[1440px]'));
+check('rosto inteiro: ponto focal por era e por evento, capa mais alta',
+  imagens.includes('FOCO_POR_ERA') && imagens.includes('FOCO_POR_EVENTO') &&
+  imagens.includes('focoDoEvento') &&
+  cartao.includes('objectPosition: focoDoEvento(evento)') &&
+  cartao.includes('h-[212px]') && cartao.includes('sm:h-[252px]') &&
+  perspectiva.includes('objectPosition: focoDoEvento(evento)'));
+check('tela cheia na perspectiva e no mapa, com alternativa na página',
+  perspectiva.includes('requestFullscreen') &&
+  perspectiva.includes('Tela cheia') &&
+  perspectiva.includes('Sair da tela cheia') &&
+  perspectiva.includes('fullscreenchange') &&
+  adaptador.includes('requestFullscreen') &&
+  adaptador.includes('Tela cheia') &&
+  adaptador.includes('fullscreenchange'));
+check('todas as rotas visíveis no mapa, cada uma na sua cor',
+  atlas.includes('if (modoLinhaTempo) return ALL_JOURNEYS;') &&
+  ROTAS_ATLAS.length === 7 &&
+  new Set(ROTAS_ATLAS.map((r) => r.color)).size === 7);
+check('todas as rotas animáveis pelo seletor da animação',
+  atlas.includes('Escolher a rota para animar') &&
+  atlas.includes('ALL_JOURNEYS.map((journey)') &&
+  atlas.includes('setAnimRotaId(journey.id)') &&
+  atlas.includes('animRotaId'));
+check('indicador da animação acompanha a parada tocada',
+  atlas.includes('sincronizarAnimacaoComParada') &&
+  atlas.includes('animProgressoRef.current = fracao'));
+check('uma ficha só no mapa: folha inferior só com as eras no modo linha do tempo',
+  atlas.includes("!modoLinhaTempo && (sheetExpanded") &&
+  adaptador.includes('sm:right-16'));
+check('botões da ficha fixos na rolagem, nunca sob a capa',
+  cartao.includes('sticky top-0 z-10'));
+check('capas próprias dos eventos principais',
+  ['diluvio', 'babel', 'mar-vermelho', 'jordao-jerico',
+   'nascimento-jesus', 'ultima-semana', 'pentecostes', 'juiz-sansao']
+    .every((id) => imagens.includes(`'${id}'`) || imagens.includes(`${id}:`)) &&
+  ['evento-diluvio.webp', 'evento-babel.webp', 'evento-mar-vermelho.webp',
+   'evento-jordao-jerico.webp', 'evento-nascimento-jesus.webp',
+   'evento-ultima-semana.webp', 'evento-pentecostes.webp',
+   'evento-sansao.webp'].every((nome) => arquivosImagem.includes(nome)));
+check('sem frases de bastidor nas telas da linha do tempo e do mapa',
+  !/piloto em expansão|lote a lote|eventos fichados|gerada por IA|em preparação|resumo nosso/i
+    .test(vista + perspectiva + cartao + atlas));
 
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

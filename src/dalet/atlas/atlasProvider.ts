@@ -151,7 +151,7 @@ export function createAtlasProvider(): AtlasDataProvider {
       ...filtered,
       supabaseConnected: false,
       notice:
-        'Catálogo geográfico carregado sob demanda com coordenadas WGS84 (OpenBible.info & Pleiades).',
+        'Lugares bíblicos com coordenadas (OpenBible.info e Pleiades).',
     };
   };
 

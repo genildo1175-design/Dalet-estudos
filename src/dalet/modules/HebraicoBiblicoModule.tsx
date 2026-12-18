@@ -10,7 +10,7 @@ export default function HebraicoBiblicoModule({
       code="INS-03"
       discipline="Língua Original · Antigo Testamento"
       title="Hebraico Bíblico"
-      subtitle="Página demonstrativa estruturada para leitura do texto massorético, reconhecimento de raízes trilíteras, sistema verbal (binyanim) e aparato morfológico."
+      subtitle="Leitura do texto massorético: reconhecimento de raízes trilíteras, sistema verbal (binyanim) e aparato morfológico."
       iconName="scroll"
       onNavigateHome={() => onNavigateModule('inicio')}
       onOpenContextPanel={onOpenContextPanel}
@@ -18,7 +18,7 @@ export default function HebraicoBiblicoModule({
         <section className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-6 sm:p-8 space-y-4">
           <div className="flex items-center justify-between gap-4 pb-4 border-b border-[var(--dalet-border)]">
             <span className="text-xs font-medium text-[var(--dalet-ink-subtle)]">
-              Amostra tipográfica RTL · Caractere símbolo ד (Dalet)
+              Texto da direita para a esquerda · símbolo ד (Dalet)
             </span>
             <span className="font-dalet-mono text-xs text-[var(--dalet-gold-700)]">
               dir="rtl"

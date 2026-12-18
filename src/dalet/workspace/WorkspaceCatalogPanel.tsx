@@ -68,7 +68,7 @@ class CatalogPanelBoundary extends Component<
     return (
       <div className="flex flex-col items-start gap-3 p-4">
         <p className="text-sm text-[var(--dalet-ink)]">
-          Não foi possível carregar {this.props.label} neste painel.
+          Não foi possível carregar {this.props.label}.
           Os outros painéis continuam funcionando.
         </p>
         <button
@@ -95,7 +95,7 @@ export function WorkspaceCatalogPanel(
   if (!Panel) {
     return (
       <p className="p-4 text-sm text-[var(--dalet-ink-muted)]">
-        Esta ferramenta ainda não está integrada ao Ambiente de
+        Esta ferramenta chega em breve ao Ambiente de
         Estudo.
       </p>
     );

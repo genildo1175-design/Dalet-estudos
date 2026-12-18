@@ -105,7 +105,7 @@ export function createGenealogyProvider(): GenealogyDataProvider {
       comparisons: GENEALOGY_COMPARISONS,
       supabaseConnected: false,
       notice:
-        'Catálogo genealógico carregado sob demanda com registro explícito de variantes e lacunas textuais.',
+        'Genealogias com variantes e lacunas indicadas.',
     };
   };
 

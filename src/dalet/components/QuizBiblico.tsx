@@ -149,7 +149,7 @@ export default function QuizBiblico({
 
       {phase === 'loading' && (
         <p className="text-[15px] text-[var(--home-ink-muted)]">
-          Sorteando perguntas do nível {levelInfo?.label.toLowerCase()} nas bases do Dalet…
+          Preparando perguntas do nível {levelInfo?.label.toLowerCase()}…
         </p>
       )}
 

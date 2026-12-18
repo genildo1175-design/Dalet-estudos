@@ -36,7 +36,7 @@ export function createSupabaseConcordanceProvider(): ConcordanceDataProvider {
   const cache = new ConcordanceQueryCache();
 
   return {
-    providerName: 'Supabase Concordance RPC',
+    providerName: 'Concordância Dalet',
 
     isConfigured() {
       return dataPortal.isConfigured();
@@ -59,7 +59,7 @@ export function createSupabaseConcordanceProvider(): ConcordanceDataProvider {
           fromCache: false,
           items: [],
           message:
-            'Supabase não configurado nesta etapa (VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY). Nenhuma consulta ou resultado foi simulado.',
+            'Acervo indisponível no momento. Nenhum resultado foi simulado.',
         };
       }
 
@@ -99,7 +99,7 @@ export function createSupabaseConcordanceProvider(): ConcordanceDataProvider {
             totalPages: 0,
             fromCache: false,
             items: [],
-            message: `Não foi possível consultar a concordância no Supabase (HTTP ${dataResultHttpStatus(resultado)}). Verifique o índice/RPC dalet_concordance_search.`,
+            message: `Não foi possível consultar a concordância agora. Tente novamente em instantes.`,
           };
         }
 
@@ -160,7 +160,7 @@ export function createSupabaseConcordanceProvider(): ConcordanceDataProvider {
           fromCache: false,
           items: [],
           message:
-            'Falha de conexão ao consultar o serviço Supabase da Concordância Bíblica.',
+            'Falha de conexão ao consultar a Concordância Bíblica.',
         };
       }
     },

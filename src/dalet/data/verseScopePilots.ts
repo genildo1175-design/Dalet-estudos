@@ -98,9 +98,9 @@ export const VERSE_SCOPE_PILOTS: Record<string, VerseScopePilotDossier> = {
     consensusBody:
       'Ninguém, em nenhuma das leituras, nega que só Deus é eterno e que tudo o mais foi criado por ele. A divergência é puramente gramatical — onde a primeira frase da Bíblia começa e termina — e não muda a doutrina de que Deus é o único criador.',
     pilotSources: [
-      'Texto-base hebraico: Texto Massorético (WLC) via Open Scriptures MorphHB (CC BY 4.0) — tokens reais do interlinear do Dalet.',
+      'Texto-base hebraico: Texto Massorético (WLC) via Open Scriptures MorphHB (CC BY 4.0) — palavras do interlinear do Dalet.',
       'Léxico e números Strong em português: strong_entries (domínio público Strong 1890, traduzido por IA — selo PT · IA).',
-      'Traduções em português: ARC e CVC carregadas do Supabase.',
+      'Traduções em português: ARC e CVC.',
       'Referências cruzadas: OpenBible.info / Treasury of Scripture Knowledge (CC BY 4.0).',
     ],
     methodologyNote:
@@ -175,13 +175,13 @@ export const VERSE_SCOPE_PILOTS: Record<string, VerseScopePilotDossier> = {
     consensusBody:
       'Todos os leitores reconhecem que João 1:1 abre o Evangelho retomando deliberadamente Gênesis 1:1 para situar o Verbo na origem da criação e na intimidade de Deus.',
     pilotSources: [
-      'Texto-base grego: SBLGNT / MorphGNT (CC BY 4.0 / CC BY-SA 3.0) — tokens reais do interlinear do Dalet.',
+      'Texto-base grego: SBLGNT / MorphGNT (CC BY 4.0 / CC BY-SA 3.0) — palavras do interlinear do Dalet.',
       'Léxico e números Strong em português: strong_entries (selo PT · IA).',
-      'Traduções em português: ARC e CVC carregadas do Supabase.',
+      'Traduções em português: ARC e CVC.',
       'Referências cruzadas: OpenBible.info / Treasury of Scripture Knowledge (CC BY 4.0).',
     ],
     methodologyNote:
-      'Piloto demonstrativo estruturado a partir dos dados do Laboratório de Exegese do Dalet, apoiado pelas bases reais do servidor.',
+      'Estudo editorial a partir das fontes do Dalet.',
   },
   'eph:2:8': {
     key: 'eph:2:8',
@@ -252,13 +252,13 @@ export const VERSE_SCOPE_PILOTS: Record<string, VerseScopePilotDossier> = {
     consensusBody:
       'Todas as tradições cristãs confessam a partir de Efésios 2:8–9 que a salvação é pura graça de Deus, dom gratuito sem mérito humano, e jamais fruto de autopromoção pelas obras.',
     pilotSources: [
-      'Texto-base grego: SBLGNT / MorphGNT (CC BY 4.0 / CC BY-SA 3.0) — tokens reais do interlinear do Dalet.',
+      'Texto-base grego: SBLGNT / MorphGNT (CC BY 4.0 / CC BY-SA 3.0) — palavras do interlinear do Dalet.',
       'Léxico e números Strong em português: strong_entries (selo PT · IA).',
-      'Traduções em português: ARC e CVC carregadas do Supabase.',
+      'Traduções em português: ARC e CVC.',
       'Referências cruzadas: OpenBible.info / Treasury of Scripture Knowledge (CC BY 4.0).',
     ],
     methodologyNote:
-      'Piloto demonstrativo estruturado a partir dos dados do Laboratório de Exegese do Dalet, apoiado pelas bases reais do servidor.',
+      'Estudo editorial a partir das fontes do Dalet.',
   },
 };
 

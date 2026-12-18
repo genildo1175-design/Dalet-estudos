@@ -25,7 +25,7 @@ export const INVESTIGATION_MODES: InvestigationModeOption[] = [
     label: 'Análise de palavras hebraicas',
     shortLabel: 'Hebraico',
     group: 'texto_linguas',
-    description: 'Consulta raízes, morfologia e sentidos contextuais no Léxico Hebraico sob demanda.',
+    description: 'Consulta raízes, morfologia e sentidos contextuais no Léxico Hebraico.',
     placeholder: 'Ex.: Investigue a raiz e os sentidos de bereshit / hesed / dabar no Antigo Testamento.',
     suggestedReference: 'Gênesis 1:1',
     suggestedQuery: 'Examine a palavra hebraica בְּרֵאשִׁית (bereshit) ou חֶסֶד (hesed), sua raiz e sentidos contextuais.',
@@ -49,7 +49,7 @@ export const INVESTIGATION_MODES: InvestigationModeOption[] = [
     label: 'Consulta de números Strong',
     shortLabel: 'Strong',
     group: 'texto_linguas',
-    description: 'Verifica códigos Strong H/G reais disponíveis e identifica quando o dicionário licenciado completo não está conectado.',
+    description: 'Verifica códigos Strong H/G disponíveis no acervo.',
     placeholder: 'Ex.: Consulte G3056, H7225 ou G5485 e relacione com as ocorrências registradas.',
     suggestedStrong: 'G3056',
     suggestedQuery: 'Verifique os dados documentados para o código Strong G3056 e suas palavras derivadas.',
@@ -134,7 +134,7 @@ export const INVESTIGATION_MODES: InvestigationModeOption[] = [
     placeholder: 'Ex.: Organize um roteiro de estudo sobre a aliança abraâmica com etapas verificáveis.',
     suggestedReference: 'Gênesis 12:1',
     suggestedQuery: 'Organize um roteiro metodológico de estudo bíblico sobre Gênesis 12 e as alianças.',
-    sourcesLabel: 'Múltiplas fontes sob demanda',
+    sourcesLabel: 'Fontes do acervo',
   },
   {
     id: 'esboco',
@@ -380,7 +380,7 @@ export async function retrieveVerifiableSources(params: {
           excerpt: entry.definition,
           verificationStatus: entry.isDemonstrativeSample
             ? 'verificada'
-            : 'demonstrativa',
+            : 'exemplo',
           strongCodes: [entry.code],
         });
       }
@@ -497,7 +497,7 @@ export async function retrieveVerifiableSources(params: {
         loadedSegments || vocabSummary
           ? [loadedSegments, vocabSummary].filter(Boolean).join(' || Diferenças: ')
           : slice.notice,
-      verificationStatus: loadedSegments ? 'demonstrativa' : 'nao_encontrada',
+      verificationStatus: loadedSegments ? 'exemplo' : 'não encontrada',
       strongCodes: slice.alignedTokens
         .map((t) => t.strongCode)
         .filter(Boolean)

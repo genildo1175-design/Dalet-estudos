@@ -235,7 +235,7 @@ export default function PesquisaAvancadaModule({
         `Ferramenta ativa: ${activeTool.label}.`,
         `Palavra destacada: "${item.highlightedTerm}".`,
         `Filtros preparados: ${summarizeFilters(filters)}.`,
-        'Este contexto será alimentado diretamente pelo registro retornado do Supabase.',
+        'Este contexto vem do registro encontrado no acervo.',
       ],
     });
   };
@@ -260,8 +260,8 @@ export default function PesquisaAvancadaModule({
               <span aria-hidden="true">·</span>
               <span>
                 {supabaseConnected
-                  ? 'Supabase configurado'
-                  : 'Integração Supabase preparada (sem banco conectado)'}
+                  ? 'Acervo disponível'
+                  : 'Acervo indisponível no momento'}
               </span>
             </div>
 
@@ -518,10 +518,10 @@ export default function PesquisaAvancadaModule({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-semibold text-[var(--dalet-gold-700)]">
               {lastResponse.status === 'ready'
-                ? 'Consulta real · Supabase'
+                ? 'Consulta concluída'
                 : lastResponse.status === 'error'
-                  ? 'Consulta com erro · Supabase'
-                  : 'Adaptador Supabase · Consulta real não executada'}
+                  ? 'Consulta com erro'
+                  : 'Consulta não executada'}
             </span>
             <span className="font-dalet-mono text-xs text-[var(--dalet-ink-subtle)]">
               Modo: {activeTool.label}
@@ -551,8 +551,8 @@ export default function PesquisaAvancadaModule({
               </h3>
               <p className="text-xs text-[var(--dalet-ink-muted)]">
                 {showingRealResults
-                  ? 'Cartões com referência bíblica, texto real do Supabase, destaque da palavra, acesso ao contexto e paginação.'
-                  : 'Cartões com referência bíblica, texto, destaque da palavra, acesso ao contexto e paginação.'}
+                  ? 'Cartões com referência bíblica, texto, destaque da palavra e acesso ao contexto.'
+                  : 'Cartões com referência bíblica, texto, destaque da palavra e acesso ao contexto.'}
               </p>
             </div>
 
@@ -588,8 +588,8 @@ export default function PesquisaAvancadaModule({
             />
           ) : (
             <EmptyState
-              title="Aguardando conexão com Supabase"
-              description="Nenhuma consulta simulada está sendo exibida. Conecte a base bíblica no Supabase ou reative o modelo visual para inspecionar o layout dos resultados."
+              title="Acervo indisponível"
+              description="Nenhum resultado simulado está sendo exibido. Tente novamente em instantes."
               actionLabel="Exibir modelo visual"
               onAction={() => setShowLayoutSpecimen(true)}
             />

@@ -123,15 +123,15 @@ export const VERSE_HIGHLIGHT_OPTIONS: {
 export const DEMO_TRANSLATION_OPTIONS: DemoTranslationMode[] = [
   {
     id: 'demo-leitura',
-    label: 'Texto Demonstrativo (Leitura)',
-    shortLabel: 'DEMO-L',
-    description: 'Estrutura visual de leitura contínua sem base bíblica conectada.',
+    label: 'Texto de exemplo (leitura)',
+    shortLabel: 'EXEMPLO',
+    description: 'Exemplo de leitura contínua, enquanto o texto não está disponível.',
   },
   {
     id: 'demo-estudo',
-    label: 'Texto Demonstrativo (Estudo)',
-    shortLabel: 'DEMO-E',
-    description: 'Layout preparado para exibição com marcadores de estudo e referências.',
+    label: 'Texto de exemplo (estudo)',
+    shortLabel: 'EXEMPLO',
+    description: 'Exemplo com marcadores de estudo e referências.',
   },
   {
     id: 'demo-comparativo',
@@ -236,10 +236,10 @@ export function buildDemonstrativeChapterVerses(
     return {
       number,
       isDemo: true,
-      text: `[Demonstração · ${book.name} ${chapter}:${number} · ${edition.shortLabel}] Espaço reservado para exibição integral do texto bíblico correspondente após a conexão da base textual. Selecione este bloco para testar marcação colorida, favoritos, anotações e ações contextuais (${originalLanguage}, Strong e exegese).`,
+      text: `[Exemplo · ${book.name} ${chapter}:${number}] Texto bíblico ainda não disponível aqui. Selecione este bloco para usar marcação, favoritos e anotações.`,
       crossRefHints: [
-        `Estrutura de referência cruzada demonstrativa para ${book.abbr} ${chapter}:${number}`,
-        `Paralelo contextual preparado para integração com o acervo canônico`,
+        `Exemplo de referência cruzada para ${book.abbr} ${chapter}:${number}`,
+        `Paralelo contextual de exemplo`,
       ],
     };
   });

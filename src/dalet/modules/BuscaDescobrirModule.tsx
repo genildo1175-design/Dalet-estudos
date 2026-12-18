@@ -458,7 +458,7 @@ export default function BuscaDescobrirModule({
       setWordsError(
         error instanceof Error
           ? error.message
-          : 'Não foi possível consultar a base Strong.',
+          : 'Não foi possível consultar o dicionário Strong.',
       );
     } finally {
       setWordsLoading(false);
@@ -497,7 +497,7 @@ export default function BuscaDescobrirModule({
       title: `${word.code} · ${word.originalWord}`,
       category: 'Descobrir',
       summary: `Verbete ${word.code} (${word.transliteration}) aberto a partir da tela Descobrir.`,
-      availabilityLabel: 'Base Strong · Supabase',
+      availabilityLabel: 'Dicionário Strong',
       iconName: 'book-marked',
       targetModuleId: 'dicionario-strong',
       contextNotes: [
@@ -671,7 +671,7 @@ export default function BuscaDescobrirModule({
                 {classicOfDay.kind === 'esboco' ? 'Esboço' : 'Estudo'} clássico do dia
               </h2>
               <p className="text-sm text-[var(--dalet-ink-muted)]">
-                Autores em domínio público, com crédito e resumo nosso.
+                Autores em domínio público, com crédito e resumo editorial.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -779,7 +779,7 @@ export default function BuscaDescobrirModule({
               title="Palavras indisponíveis agora"
               description={
                 wordsError ??
-                'A base Strong não devolveu cartões nesta consulta.'
+                'O dicionário Strong não devolveu cartões nesta consulta.'
               }
               actionLabel="Tentar novamente"
               onAction={() => void loadFeatured()}
@@ -878,7 +878,7 @@ export default function BuscaDescobrirModule({
               e Easton — resumidos/traduzidos do original, com crédito.
               {simples
                 ? ' Abaixo também ficam suas anotações.'
-                : ' Abaixo também ficam suas anotações e as ferramentas do Dalet.'}
+                : ' Abaixo também ficam suas anotações e as ferramentas Dalet.'}
             </p>
           </div>
 
@@ -950,9 +950,9 @@ export default function BuscaDescobrirModule({
                 O acervo continua crescendo
               </h3>
               <p className="mt-1 text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
-                Aulas, perguntas e raio-X ainda estão em preparação. Os
-                estudos clássicos acima são a cobertura inicial honesta — o
-                acervo cresce em lotes, sempre com autor, crédito e selo de
+                Aulas, perguntas e raio-X chegam em breve. Os
+                estudos clássicos acima já estão disponíveis, sempre com
+                autor, crédito e indicação de
                 resumo não revisado.
               </p>
             </div>

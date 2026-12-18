@@ -79,7 +79,7 @@ export function createSymbolismProvider(): SymbolismDataProvider {
       allCategories: SYMBOL_CATEGORIES,
       supabaseConnected: false,
       notice:
-        'Consultas carregadas sob demanda com distinção rigorosa entre simbolismo explícito no texto, padrões tipológicos e especulações.',
+        'Simbolismo explícito no texto, padrões tipológicos e especulações, distinguidos.',
     };
 
     cache.set(cacheKey, slice);

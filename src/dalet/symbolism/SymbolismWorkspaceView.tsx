@@ -331,7 +331,7 @@ export function SymbolismWorkspaceView({
 
           {loading ? (
             <div className="rounded-xl border border-[#E5E3DC] bg-white p-8 text-center text-sm text-[#52564E] dark:border-[#323B36] dark:bg-[#1D2320] dark:text-[#C2C7C0]">
-              Carregando catálogo simbólico e tipológico sob demanda...
+              Carregando símbolos…
             </div>
           ) : items.length === 0 ? (
             <div className="rounded-xl border border-[#E5E3DC] bg-white p-8 text-center dark:border-[#323B36] dark:bg-[#1D2320]">

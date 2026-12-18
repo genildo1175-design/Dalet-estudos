@@ -103,8 +103,7 @@ export function CrossReferencesList({
   if (items.length === 0) {
     return (
       <p className="text-base leading-relaxed text-[var(--dalet-ink-muted)]">
-        Nenhuma referência cruzada registrada para este versículo na base.
-        Nenhuma conexão foi inventada.
+        Nenhuma referência cruzada registrada para este versículo.
       </p>
     );
   }

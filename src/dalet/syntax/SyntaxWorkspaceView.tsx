@@ -159,8 +159,8 @@ export function SyntaxWorkspaceView({
             />
             <span>
               {supabaseConnected
-                ? 'Treebank Supabase ativo'
-                : 'Amostras ETCBC / MorphGNT'}
+                ? 'Análise sintática disponível'
+                : 'Exemplos anotados · ETCBC / MorphGNT'}
             </span>
           </div>
         </div>
@@ -274,7 +274,7 @@ export function SyntaxWorkspaceView({
         <div className="flex flex-col items-center justify-center rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] py-12">
           <Loader2 className="h-6 w-6 animate-spin text-[var(--dalet-olive)]" />
           <p className="mt-3 text-sm text-[var(--dalet-text-muted)]">
-            Processando estrutura sintática sob demanda...
+            Analisando a estrutura…
           </p>
         </div>
       )}
@@ -287,7 +287,7 @@ export function SyntaxWorkspaceView({
           <p className="mt-1.5 text-sm leading-relaxed text-[var(--dalet-text-muted)]">
             {supabaseConnected
               ? 'Não há análise sintática anotada para a referência informada.'
-              : 'Sem conexão ao treebank completo no Supabase, este módulo não inventa árvores sintáticas. Utilize as passagens demonstrativas anotadas acima.'}
+              : 'Sem a análise sintática completa, nenhuma árvore é inventada. Use as passagens de exemplo acima.'}
           </p>
         </div>
       )}

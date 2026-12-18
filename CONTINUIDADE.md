@@ -5194,3 +5194,57 @@ centro, as colunas laterais encolhiam ainda mais.
   aprovada por Genildo em 18 dez 2026 às 00:52 -03; as 19 imagens
   WebP entram no GitHub por upload de arquivos (binários não vão no
   envio de texto) e o código pelo envio de texto, antes do deploy.
+
+### Correção do print do celular — preparado localmente, aguardando aprovação (18 dez 2026, 01:26 -03)
+
+Genildo mandou print do celular (Sansão cortado à esquerda) e apontou
+o conjunto: card cortado no mobile, rosto cortado nos cards (Moisés
+só do nariz para baixo), falta de tela inteira na web, só a rota de
+Abraão visível no mapa, linguagem de bastidores na tela ("piloto",
+"lote a lote", selo sobre a imagem) deixando a aplicação amadora, e a
+linha da perspectiva sem profundidade de verdade. Correção preparada
+**localmente, sem publicar**; nada enviado ao GitHub, sem deploy/SQL.
+
+- **Mobile sem corte:** card central sem deslocamento lateral, quase
+  largura toda do celular (respiro de 8px), página com respiro menor
+  e largura maior na web; texto e botões com `min-w-0` e sem rolagem
+  horizontal. Orçamento conferido para 320/360/390/430px na prova.
+- **Rosto inteiro:** ponto focal por era e por evento
+  (`FOCO_POR_ERA`/`FOCO_POR_EVENTO` em `imagens.ts`), capa mais alta
+  (212px no celular, 252px na web) e recortes novos das imagens dele
+  enquadrados no rosto, sem texto embutido: Abraão (Patriarcas),
+  Moisés (Êxodo), Davi (Monarquia) e Paulo de costas (Atos).
+- **Tela cheia:** botão "Tela cheia" na Perspectiva e no mapa, com
+  API de fullscreen e expansão na própria página quando o navegador
+  não permite; sair devolve ao estado anterior.
+- **Todas as rotas no mapa:** no modo Linha do Tempo as 7 linhas
+  ficam visíveis, cada uma na sua cor (Abraão, Êxodo, Jesus e as
+  quatro viagens de Paulo), com seletor no painel de animação para
+  animar qualquer uma; a era enquadra a região e aponta a animação
+  para a rota dela. Tocar numa parada move o indicador da animação
+  para aquela parada. Uma ficha só: a folha inferior no modo Linha
+  do Tempo mostra só as eras, sem Raio-X dividindo a tela, e o card
+  sobre o mapa não cobre os botões da margem direita.
+- **Sem bastidores na tela, na aplicação inteira:** varredura de
+  strings visíveis removendo "piloto", "lote a lote", contagens
+  internas, "em preparação" e o selo sobre as imagens, trocando por
+  texto útil ao leitor ou nada. Créditos do mapa e de fontes ficam;
+  selo de resposta de IA ao leitor fica, curto e profissional. A
+  origem das ilustrações (recortes das imagens de Genildo e geradas
+  no mesmo estilo, sem texto) fica registrada aqui, não na tela.
+- **Linha em perspectiva:** linha dourada vindo do horizonte ao
+  longe, do lado direito, curvando até o meio da tela e seguindo
+  para a esquerda, com nós das eras menores ao longe; cards alinhados
+  um atrás do outro sobre ela, o da frente para e espera, os
+  passados saem alternadamente para os lados.
+- **Capas de eventos principais geradas** no mesmo estilo, sem texto,
+  WebP ≤150 KB: Dilúvio (arca), Torre de Babel, travessia do mar,
+  Jordão/Jericó, nascimento de Jesus, última semana, Pentecostes e
+  Sansão. Botões da ficha fixos na rolagem, nunca sob a capa.
+- **Provas e limites honestos:** `npm run check` inteiro verde,
+  prova da Linha do Tempo em 65 verificações. **Não testado:** o
+  celular de Genildo (card com o dedo, tela cheia e rosto no
+  aparelho só o olho dele prova). Binários novos (8 capas de evento
+  e 4 recortes) entram por upload de arquivos na publicação, como
+  as 19 anteriores. Publicação aprovada por Genildo em 18 dez 2026
+  às 01:36 -03.

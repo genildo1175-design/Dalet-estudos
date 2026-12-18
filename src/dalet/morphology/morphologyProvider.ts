@@ -31,11 +31,11 @@ function normalizeLatin(value: string): string {
 }
 
 const HEBREW_SOURCE =
-  'Open Scriptures Hebrew Bible (OSHB / Westminster Leningrad Codex — Amostra demonstrativa)';
+  'Open Scriptures Hebrew Bible (OSHB / Westminster Leningrad Codex — Exemplo)';
 const HEBREW_CLASSIFICATION = 'Código Morfológico OSHB (WLC)';
 
 const GREEK_SOURCE =
-  'MorphGNT / SBLGNT (Amostra demonstrativa)';
+  'MorphGNT / SBLGNT (Exemplo)';
 const GREEK_CLASSIFICATION =
   'Classificação Morfológica Robinson-Pierpont / MorphGNT';
 
@@ -51,7 +51,7 @@ const DEMONSTRATIVE_PASSAGES: MorphologyPassageSpecimen[] = [
     sourceName: HEBREW_SOURCE,
     classificationSystem: HEBREW_CLASSIFICATION,
     sourceNote:
-      'Seleção demonstrativa com marcação explícita de substantivo, verbo, prefixos preposicionais/artigo e marcador de objeto.',
+      'Exemplo com marcação de substantivo, verbo, prefixos preposicionais/artigo e marcador de objeto.',
     tokens: [
       {
         id: 'mh-gn1-1-bereshit',
@@ -210,7 +210,7 @@ const DEMONSTRATIVE_PASSAGES: MorphologyPassageSpecimen[] = [
     sourceName: HEBREW_SOURCE,
     classificationSystem: HEBREW_CLASSIFICATION,
     sourceNote:
-      'Tokens demonstrativos complementares ilustrando Wayyiqtol, adjetivo predicativo e sufixo pronominal possessivo.',
+      'Exemplo ilustrando Wayyiqtol, adjetivo predicativo e sufixo pronominal possessivo.',
     tokens: [
       {
         id: 'mh-gn1-4-vayar',
@@ -333,7 +333,7 @@ const DEMONSTRATIVE_PASSAGES: MorphologyPassageSpecimen[] = [
     sourceName: GREEK_SOURCE,
     classificationSystem: GREEK_CLASSIFICATION,
     sourceNote:
-      'Tokens demonstrativos do Prólogo de João cobrindo artigo, substantivos e verbo no imperfeito.',
+      'Exemplo do Prólogo de João, com artigo, substantivos e verbo no imperfeito.',
     tokens: [
       {
         id: 'mg-jn1-1-en',
@@ -479,7 +479,7 @@ const DEMONSTRATIVE_PASSAGES: MorphologyPassageSpecimen[] = [
     sourceName: GREEK_SOURCE,
     classificationSystem: GREEK_CLASSIFICATION,
     sourceNote:
-      'Tokens demonstrativos de João 3:16 ilustrando verbo aoristo, adjetivo acusativo, pronome genitivo e particípio presente.',
+      'Exemplo de João 3:16, com verbo aoristo, adjetivo acusativo, pronome genitivo e particípio presente.',
     tokens: [
       {
         id: 'mg-jn3-16-egapesen',
@@ -672,7 +672,7 @@ export function createMorphologyProvider(): MorphologyDataProvider {
   const cache = new MorphologyQueryCache();
 
   return {
-    providerName: 'Análise Morfológica Dalet (OSHB / MorphGNT / Supabase RPC)',
+    providerName: 'Análise Morfológica Dalet (OSHB / MorphGNT)',
 
     isSupabaseConfigured() {
       return dataPortal.isConfigured();
@@ -715,7 +715,7 @@ export function createMorphologyProvider(): MorphologyDataProvider {
               totalPages: 0,
               fromCache: false,
               items: [],
-              notice: `Erro ao consultar morfologia no Supabase (HTTP ${dataResultHttpStatus(resultado)}).`,
+              notice: `Não foi possível consultar a morfologia agora.`,
             };
           }
 
@@ -736,7 +736,7 @@ export function createMorphologyProvider(): MorphologyDataProvider {
             totalPages,
             fromCache: false,
             items,
-            notice: `${totalCount} análise(s) morfológicas tagueadas localizadas no Supabase.`,
+            notice: `${totalCount} análises morfológicas encontradas.`,
           };
 
           cache.set(query, response);
@@ -752,7 +752,7 @@ export function createMorphologyProvider(): MorphologyDataProvider {
             fromCache: false,
             items: [],
             notice:
-              'Falha de conexão ao consultar o serviço morfológico no Supabase.',
+              'Falha de conexão ao consultar a morfologia.',
           };
         }
       }
@@ -775,7 +775,7 @@ export function createMorphologyProvider(): MorphologyDataProvider {
         fromCache: false,
         items: pageItems,
         notice:
-          'Exibindo passagens demonstrativas com marcação morfológica explícita (OSHB / MorphGNT). Nenhuma análise gramatical é inferida para termos fora da base tagueada.',
+          'Exibindo passagens de exemplo com marcação morfológica (OSHB / MorphGNT). Nenhuma análise gramatical é inferida para termos fora da base tagueada.',
       };
 
       cache.set(query, response);

@@ -124,7 +124,7 @@ function mapRowToToken(row: InterlinearRow): InterlinearWordToken {
 
 export function createInterlinearProvider(): InterlinearProvider {
   return {
-    providerName: 'Bíblia Interlinear Dalet (Supabase · interlinear_words)',
+    providerName: 'Bíblia Interlinear Dalet',
 
     isSupabaseConfigured() {
       return dataPortal.isConfigured();
@@ -160,7 +160,7 @@ export function createInterlinearProvider(): InterlinearProvider {
           supabaseConnected: false,
           tokens: [],
           notice:
-            'Supabase não configurado neste ambiente; exibindo passagem demonstrativa.',
+            'Acervo indisponível no momento; exibindo passagem de exemplo.',
         };
       }
 
@@ -211,10 +211,10 @@ export function createInterlinearProvider(): InterlinearProvider {
           portugueseOrderAvailable,
           notice:
             tokens.length === 0
-              ? `Nenhum token interlinear encontrado para ${reference} na base.`
+              ? `Nenhuma palavra do interlinear encontrada para ${reference}.`
               : portugueseTranslationAvailable
-                ? `${tokens.length} palavra(s) do interlinear completo (Supabase) para ${reference}.`
-                : `${tokens.length} palavra(s) do interlinear completo (Supabase) para ${reference}. Tradução por palavra em português ainda não disponível (Fase 2b); cada palavra traz o significado lexical em inglês.`,
+                ? `Interlinear de ${reference}.`
+                : `Interlinear de ${reference}. Tradução por palavra em português ainda não disponível; cada palavra traz o significado lexical em inglês.`,
         };
       } catch (err) {
         return {
@@ -222,7 +222,7 @@ export function createInterlinearProvider(): InterlinearProvider {
           status: 'error',
           supabaseConnected: true,
           tokens: [],
-          notice: `Falha de rede ao consultar o interlinear no Supabase para ${reference}.`,
+          notice: `Não foi possível consultar o interlinear de ${reference} agora.`,
           error: err instanceof Error ? err.message : 'Erro de rede desconhecido.',
         };
       }
@@ -237,7 +237,7 @@ export function createInterlinearProvider(): InterlinearProvider {
           status: 'not_configured',
           tokensByVerse: new Map(),
           notice:
-            'Supabase não configurado neste ambiente; tokens do capítulo indisponíveis.',
+            'Acervo indisponível no momento; palavras do capítulo indisponíveis.',
         };
       }
       try {
@@ -285,14 +285,14 @@ export function createInterlinearProvider(): InterlinearProvider {
           tokensByVerse,
           notice:
             rows.length === 0
-              ? 'Nenhum token interlinear encontrado para este capítulo na base.'
+              ? 'Nenhuma palavra do interlinear encontrada para este capítulo.'
               : '',
         };
       } catch {
         return {
           status: 'error',
           tokensByVerse: new Map(),
-          notice: 'Falha de rede ao consultar o interlinear no Supabase.',
+          notice: 'Não foi possível consultar o interlinear agora.',
         };
       }
     },

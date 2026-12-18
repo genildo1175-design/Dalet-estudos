@@ -714,7 +714,6 @@ export function WordStudySheet({
               em toda a Bíblia.
             </p>
           </section>
-        
 
           {/* Ocorrências da palavra em toda a Bíblia */}
           <section className="space-y-2">
@@ -791,9 +790,9 @@ export function WordStudySheet({
               </DaletButton>
             </div>
             <p className="text-[13px] leading-relaxed text-[var(--dalet-ink-subtle)]">
-              Comentários, referências cruzadas e temas sobre esta palavra ainda
-              ainda não têm base de dados no Dalet — nada foi inventado aqui. O
-              interlinear e a concordância acima são os dados reais
+              Comentários, referências cruzadas e temas sobre esta palavra
+              ainda não estão no Dalet. O
+              interlinear e a concordância acima já estão disponíveis
               disponíveis até agora.
             </p>
           </section>
@@ -806,7 +805,7 @@ export function WordStudySheet({
             transliteração, dados da ficha, Palavra Viva, SIGNIFICADOS,
             NOTAS, OCORRÊNCIAS e, no final, REFERÊNCIAS CRUZADAS.
             Tudo com dados reais: nada de significados, notas ou
-            referências inventadas (ver cada seção).
+            referências sem fonte.
           */}
           {!strongCode ? (
             <p className="text-center text-base text-[var(--dalet-ink-muted)] py-6">
@@ -862,7 +861,7 @@ export function WordStudySheet({
             </div>
           ) : (
             <p className="text-center text-base text-[var(--dalet-ink-muted)] py-6">
-              Ficha não encontrada na base Strong para {strongCode}.
+              Verbete {strongCode} não encontrado no dicionário Strong.
             </p>
           )}
 
@@ -926,7 +925,7 @@ export function WordStudySheet({
                   <p className="text-[13px] leading-relaxed text-[var(--dalet-ink-subtle)]">
                     Strong sugerido pela posição da palavra “{word}” no
                     versículo — aproximação; o alinhamento palavra por
-                    palavra ainda não foi revisado (Fase 2b).
+                    palavra ainda não foi revisado.
                   </p>
                 )}
 
@@ -957,8 +956,8 @@ export function WordStudySheet({
               )}
 
               {/* Palavra Viva — porta de entrada para o estudo completo.
-                  Não há texto de estudo curto próprio no app para esta
-                  palavra (nada inventado): o cartão abre a ficha
+                  Ainda não há texto de estudo curto para esta
+                  palavra: o cartão abre a ficha
                   completa no Dicionário Strong. */}
               <button
                 type="button"
@@ -1027,7 +1026,7 @@ export function WordStudySheet({
                 </h4>
                 <p className="text-base leading-relaxed text-[var(--dalet-ink-muted)]">
                   Ainda não há notas de estudo revisadas para esta palavra
-                  na base do Dalet.
+                  no Dalet.
                 </p>
               </section>
 
@@ -1075,7 +1074,7 @@ export function WordStudySheet({
                   REFERÊNCIAS CRUZADAS
                 </h4>
                 <p className="text-[15px] leading-relaxed text-[var(--dalet-ink-subtle)]">
-                  Passagens ligadas a {reference} na base clássica de
+                  Passagens ligadas a {reference} nas referências clássicas de
                   referências cruzadas, das mais relevantes para as
                   menos.
                 </p>
@@ -1177,7 +1176,7 @@ export function WordStudySheet({
               <p className="mt-3 max-w-md text-[13px] leading-relaxed text-[var(--dalet-ink-subtle)]">
                 Strong sugerido pela posição da palavra “{word}” no
                 versículo — aproximação; o alinhamento palavra por palavra
-                ainda não foi revisado (Fase 2b).
+                ainda não foi revisado.
               </p>
             )}
 
@@ -1353,8 +1352,8 @@ export function WordStudySheet({
           Notas
         </h4>
         <p className="text-base leading-relaxed text-[var(--dalet-ink-muted)]">
-          Ainda não há notas de estudo revisadas para esta palavra na base
-          do Dalet.
+          Ainda não há notas de estudo revisadas para esta palavra no
+          Dalet.
         </p>
       </section>
 
@@ -1364,7 +1363,7 @@ export function WordStudySheet({
           Referências cruzadas
         </h4>
         <p className="text-[15px] leading-relaxed text-[var(--dalet-ink-subtle)]">
-          Passagens ligadas a {reference} na base clássica de referências
+          Passagens ligadas a {reference} nas referências clássicas de referências
           cruzadas, das mais relevantes para as menos.
         </p>
         <CrossReferencesList

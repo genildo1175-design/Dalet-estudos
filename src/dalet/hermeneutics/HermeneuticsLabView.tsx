@@ -96,7 +96,7 @@ const DEVICE_LABELS: Record<LiteraryDeviceType, string> = {
 };
 
 const ORIGIN_LABELS: Record<HermeneuticsPossibilityItem['origin'], string> = {
-  specimen: 'Dossiê demonstrativo',
+  specimen: 'Dossiê de exemplo',
   researcher: 'Registro do pesquisador',
   ai_suggested: 'Organizado com IA (verificar)',
 };

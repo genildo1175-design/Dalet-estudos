@@ -126,7 +126,7 @@ export function ReaderWebSidebar({
             icon: 'theology' as DaletIconName,
             muted: true,
             onClick: () =>
-              setWebSidebarNotice('Curso de Teologia: em preparação.'),
+              setWebSidebarNotice('Curso de Teologia: em breve.'),
           },
         ]),
     {
@@ -135,7 +135,7 @@ export function ReaderWebSidebar({
       muted: true,
       onClick: () =>
         setWebSidebarNotice(
-          'Minha conta: em preparação — o app ainda não tem login; suas notas e marcações ficam neste aparelho.',
+          'Minha conta: em breve. Suas notas e marcações ficam neste aparelho.',
         ),
     },
   ];
@@ -145,19 +145,19 @@ export function ReaderWebSidebar({
       label: 'Prancheta',
       icon: 'notes',
       notice:
-        'Prancheta: em preparação — a mesa de preparo de esboços e estudos chega numa próxima etapa.',
+        'Prancheta: em breve — mesa de preparo de esboços e estudos.',
     },
     {
       label: 'Telão',
       icon: 'columns',
       notice:
-        'Telão: em preparação — a projeção de versículos chega numa próxima etapa.',
+        'Telão: em breve — projeção de versículos.',
     },
     {
       label: 'Torre de Oração',
       icon: 'users',
       notice:
-        'Torre de Oração: em preparação — depende de conta e comunidade, ainda sem login no app.',
+        'Torre de Oração: em breve.',
     },
   ];
 
@@ -466,7 +466,7 @@ export function ReaderWebSidebar({
             type="button"
             onClick={() =>
               setWebSidebarNotice(
-                'Entrar ou criar conta: em preparação — o app ainda não tem login; suas notas e marcações ficam neste aparelho.',
+                'Entrar ou criar conta: em breve. Suas notas e marcações ficam neste aparelho.',
               )
             }
             aria-label={collapsed ? 'Entrar ou criar conta' : undefined}

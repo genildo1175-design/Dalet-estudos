@@ -233,7 +233,7 @@ export function ReaderExegeticalKey(props: ReaderExegeticalKeyProps) {
         </h3>
         <p className="text-xs text-[var(--dalet-ink-subtle)]">
           {EXEGETICAL_KEY_SEAL}. Original, transliteração e contagens vêm
-          do interlinear real do Dalet.
+          do interlinear real Dalet.
         </p>
       </header>
 
@@ -442,7 +442,7 @@ export function ReaderExegeticalKey(props: ReaderExegeticalKeyProps) {
                       ? 'Contando ocorrências no interlinear…'
                       : occurrence
                         ? `Aparece ${occurrence.total}× neste capítulo: vv. ${occurrence.verses.join(', ')} (contagem do interlinear).`
-                        : 'Sem ocorrência localizada nos tokens carregados deste capítulo.'}
+                        : 'Sem ocorrência localizada neste capítulo.'}
                   </dd>
                   <button
                     type="button"

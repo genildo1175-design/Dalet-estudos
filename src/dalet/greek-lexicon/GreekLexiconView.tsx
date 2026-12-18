@@ -260,7 +260,7 @@ export function GreekLexiconView({
             />
             <span>
               {supabaseConnected
-                ? 'Base lexical grega completa'
+                ? 'Léxico grego completo'
                 : 'Pronto para Thayer & Abbott-Smith'}
             </span>
           </div>
@@ -423,7 +423,7 @@ export function GreekLexiconView({
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--dalet-text-muted)]">
                 {supabaseConnected
                   ? 'Não foram encontradas entradas para os critérios informados.'
-                  : 'O termo consultado não integra as amostras demonstrativas atuais. Para preservar rigor acadêmico, nenhuma definição ou raiz foi inventada fora das bases lexicais licenciadas (Thayer / Abbott-Smith).'}
+                  : 'O termo consultado não está entre os verbetes de exemplo. Nenhuma definição foi inventada fora das fontes (Thayer / Abbott-Smith).'}
               </p>
               <button
                 type="button"
@@ -431,7 +431,7 @@ export function GreekLexiconView({
                 className="mt-4 inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] px-3.5 py-1.5 text-xs font-medium text-[var(--dalet-olive)] hover:bg-[var(--dalet-olive)] hover:text-[var(--dalet-on-olive)]"
               >
                 <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
-                <span>Ver todos os verbetes demonstrativos</span>
+                <span>Ver todos os verbetes de exemplo</span>
               </button>
             </div>
           )}

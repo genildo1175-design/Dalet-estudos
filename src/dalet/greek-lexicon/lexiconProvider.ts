@@ -31,7 +31,7 @@ const STANDARD_LICENSED_SOURCES: GreekLexicalSourceRecord[] = [
     id: 'src-thayer',
     sourceName: "Thayer's Greek-English Lexicon of the New Testament",
     authorOrEdition: 'Joseph Henry Thayer (1889)',
-    licenseStatus: 'Domínio Público (integração estruturada via Supabase)',
+    licenseStatus: 'Domínio público',
     integrationState: 'licensed_slot_ready',
     summaryNote:
       'Estrutura preparada para carregar os verbetes integrais de Thayer respeitando sua edição histórica de domínio público.',
@@ -171,9 +171,9 @@ const DEMONSTRATIVE_GREEK_LEXICON: GreekLexiconEntry[] = [
     lexicalSources: [
       {
         id: 'src-g3056-demo',
-        sourceName: 'Amostra demonstrativa Dalet (NT)',
+        sourceName: 'Exemplo Dalet (NT)',
         authorOrEdition: 'Alinhada à estrutura aberta Abbott-Smith / Thayer',
-        licenseStatus: 'Conteúdo demonstrativo estruturado',
+        licenseStatus: 'Verbete de exemplo',
         integrationState: 'demonstrative_reference',
         summaryNote: 'Verbete introdutório; definições históricas completas carregadas mediante integração com Thayer/Abbott-Smith.',
       },
@@ -292,11 +292,11 @@ const DEMONSTRATIVE_GREEK_LEXICON: GreekLexiconEntry[] = [
     lexicalSources: [
       {
         id: 'src-g0026-demo',
-        sourceName: 'Amostra demonstrativa Dalet (NT)',
+        sourceName: 'Exemplo Dalet (NT)',
         authorOrEdition: 'Alinhada à estrutura aberta Abbott-Smith / Thayer',
-        licenseStatus: 'Conteúdo demonstrativo estruturado',
+        licenseStatus: 'Verbete de exemplo',
         integrationState: 'demonstrative_reference',
-        summaryNote: 'Entrada demonstrativa fiel às gramáticas koiné, sem mitos lexicais sobre separação rígida entre termos de amor.',
+        summaryNote: 'Verbete de exemplo, fiel às gramáticas koiné, sem mitos lexicais sobre separação rígida entre termos de amor.',
       },
       ...STANDARD_LICENSED_SOURCES,
     ],
@@ -420,11 +420,11 @@ const DEMONSTRATIVE_GREEK_LEXICON: GreekLexiconEntry[] = [
     lexicalSources: [
       {
         id: 'src-g5485-demo',
-        sourceName: 'Amostra demonstrativa Dalet (NT)',
+        sourceName: 'Exemplo Dalet (NT)',
         authorOrEdition: 'Alinhada à estrutura aberta Abbott-Smith / Thayer',
-        licenseStatus: 'Conteúdo demonstrativo estruturado',
+        licenseStatus: 'Verbete de exemplo',
         integrationState: 'demonstrative_reference',
-        summaryNote: 'Entrada demonstrativa com registro dos diferentes sentidos em contextos greco-romanos e da LXX.',
+        summaryNote: 'Verbete de exemplo, com registro dos diferentes sentidos em contextos greco-romanos e da LXX.',
       },
       ...STANDARD_LICENSED_SOURCES,
     ],
@@ -541,11 +541,11 @@ const DEMONSTRATIVE_GREEK_LEXICON: GreekLexiconEntry[] = [
     lexicalSources: [
       {
         id: 'src-g4102-demo',
-        sourceName: 'Amostra demonstrativa Dalet (NT)',
+        sourceName: 'Exemplo Dalet (NT)',
         authorOrEdition: 'Alinhada à estrutura aberta Abbott-Smith / Thayer',
-        licenseStatus: 'Conteúdo demonstrativo estruturado',
+        licenseStatus: 'Verbete de exemplo',
         integrationState: 'demonstrative_reference',
-        summaryNote: 'Entrada demonstrativa distinguindo os eixos de confiança subjetiva, fidelidade e conteúdo confessional.',
+        summaryNote: 'Verbete de exemplo, distinguindo os eixos de confiança subjetiva, fidelidade e conteúdo confessional.',
       },
       ...STANDARD_LICENSED_SOURCES,
     ],
@@ -655,11 +655,11 @@ const DEMONSTRATIVE_GREEK_LEXICON: GreekLexiconEntry[] = [
     lexicalSources: [
       {
         id: 'src-g4151-demo',
-        sourceName: 'Amostra demonstrativa Dalet (NT)',
+        sourceName: 'Exemplo Dalet (NT)',
         authorOrEdition: 'Alinhada à estrutura aberta Abbott-Smith / Thayer',
-        licenseStatus: 'Conteúdo demonstrativo estruturado',
+        licenseStatus: 'Verbete de exemplo',
         integrationState: 'demonstrative_reference',
-        summaryNote: 'Entrada demonstrativa ressaltando o paralelismo LXX com רוּחַ e a ausência de maiúsculas/minúsculas nos códices antigos.',
+        summaryNote: 'Verbete de exemplo, ressaltando o paralelismo LXX com רוּחַ e a ausência de maiúsculas/minúsculas nos códices antigos.',
       },
       ...STANDARD_LICENSED_SOURCES,
     ],
@@ -768,11 +768,11 @@ const DEMONSTRATIVE_GREEK_LEXICON: GreekLexiconEntry[] = [
     lexicalSources: [
       {
         id: 'src-g4991-demo',
-        sourceName: 'Amostra demonstrativa Dalet (NT)',
+        sourceName: 'Exemplo Dalet (NT)',
         authorOrEdition: 'Alinhada à estrutura aberta Abbott-Smith / Thayer',
-        licenseStatus: 'Conteúdo demonstrativo estruturado',
+        licenseStatus: 'Verbete de exemplo',
         integrationState: 'demonstrative_reference',
-        summaryNote: 'Entrada demonstrativa detalhando o uso amplo no grego koiné e na LXX.',
+        summaryNote: 'Verbete de exemplo, detalhando o uso amplo no grego koiné e na LXX.',
       },
       ...STANDARD_LICENSED_SOURCES,
     ],
@@ -889,11 +889,11 @@ const DEMONSTRATIVE_GREEK_LEXICON: GreekLexiconEntry[] = [
     lexicalSources: [
       {
         id: 'src-g4100-demo',
-        sourceName: 'Amostra demonstrativa Dalet (NT)',
+        sourceName: 'Exemplo Dalet (NT)',
         authorOrEdition: 'Alinhada à estrutura aberta Abbott-Smith / Thayer',
-        licenseStatus: 'Conteúdo demonstrativo estruturado',
+        licenseStatus: 'Verbete de exemplo',
         integrationState: 'demonstrative_reference',
-        summaryNote: 'Entrada demonstrativa com registro dos tempos verbais e construções preposicionais no koiné.',
+        summaryNote: 'Verbete de exemplo, com registro dos tempos verbais e construções preposicionais no koiné.',
       },
       ...STANDARD_LICENSED_SOURCES,
     ],
@@ -1041,7 +1041,7 @@ export function createGreekLexiconProvider(): GreekLexiconProvider {
   }
 
   return {
-    providerName: 'Léxico Grego Dalet (Thayer / Abbott-Smith / Supabase RPC)',
+    providerName: 'Léxico Grego Dalet (Thayer / Abbott-Smith)',
 
     isSupabaseConfigured() {
       return strongService.isConfigured();
@@ -1077,7 +1077,7 @@ export function createGreekLexiconProvider(): GreekLexiconProvider {
             // não é escondido — o aviso explica que a base não respondeu).
             const fallback = searchDemonstrativeEntries(
               query,
-              `A base Strong não respondeu (HTTP ${dataResultHttpStatus(resultado)}); exibindo acervo demonstrativo como fallback.`,
+              `O dicionário Strong não respondeu; exibindo verbetes de exemplo.`,
               true,
             );
             cache.setSearch(query, fallback);
@@ -1099,7 +1099,7 @@ export function createGreekLexiconProvider(): GreekLexiconProvider {
             totalPages,
             fromCache: false,
             items,
-            notice: `${totalCount} entrada(s) localizadas na base lexical grega conectada.`,
+            notice: `${totalCount} verbetes encontrados no léxico grego.`,
           };
 
           cache.setSearch(query, response);
@@ -1108,7 +1108,7 @@ export function createGreekLexiconProvider(): GreekLexiconProvider {
           // Falha de rede: fallback para o acervo demonstrativo.
           const fallback = searchDemonstrativeEntries(
             query,
-            'Falha de rede ao consultar a base lexical grega no Supabase; exibindo acervo demonstrativo como fallback.',
+            'Não foi possível consultar o léxico grego agora; exibindo verbetes de exemplo.',
             true,
           );
           cache.setSearch(query, fallback);
@@ -1118,7 +1118,7 @@ export function createGreekLexiconProvider(): GreekLexiconProvider {
 
       const response = searchDemonstrativeEntries(
         query,
-        'Exibindo amostras demonstrativas preparadas para integração futura com Thayer e Abbott-Smith (Domínio Público / XML aberto) via Supabase.',
+        'Exibindo verbetes de exemplo de Thayer e Abbott-Smith (domínio público).',
         false,
       );
 

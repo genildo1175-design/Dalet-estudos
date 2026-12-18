@@ -388,7 +388,7 @@ export function ReaderBookSummary(props: ReaderBookSummaryProps) {
                 ? '…'
                 : summary && minutes
                   ? `${minutes[item.id]} min`
-                  : 'em preparação'}
+                  : 'em breve'}
             </span>
           </button>
         ))}
@@ -544,9 +544,9 @@ export function ReaderBookSummary(props: ReaderBookSummaryProps) {
           {module === 'essencial' ? (
             <section className="space-y-3">
               <HonestEmpty>
-                O resumo Essencial de {currentBook.name}, seção a seção, ainda
-                está em preparação — os livros são escritos em lotes. Por
-                enquanto, aqui estão todos os subtítulos reais do livro
+                O resumo Essencial de {currentBook.name}, seção a seção, chega
+                em breve. Por
+                enquanto, aqui estão os subtítulos do livro
                 (Almeida de 1911, domínio público); toque para abrir no
                 Leitor.
               </HonestEmpty>
@@ -588,9 +588,9 @@ export function ReaderBookSummary(props: ReaderBookSummaryProps) {
           ) : (
             <HonestEmpty>
               O módulo {module === 'aprofundado' ? 'Aprofundado' : 'Estudo'} de{' '}
-              {currentBook.name} ainda está em preparação. Os livros são
-              escritos em lotes, com mapas, contexto e palavras no original —
-              sem inventar conteúdo. João, Gênesis e Romanos já estão
+              {currentBook.name} chega em breve, com
+              mapas, contexto e palavras no original.
+              João, Gênesis e Romanos já estão
               completos nos três módulos.
             </HonestEmpty>
           )}

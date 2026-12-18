@@ -70,7 +70,7 @@ export function StudyModuleDemoShell({
                 <span aria-hidden="true">·</span>
                 <span className="font-dalet-mono">{code}</span>
                 <span aria-hidden="true">·</span>
-                <span>Em preparação</span>
+                <span>Em breve</span>
               </div>
               <h2 className="font-dalet-display text-3xl sm:text-4xl font-semibold text-[var(--dalet-olive-950)] mt-0.5">
                 {title}
@@ -90,9 +90,9 @@ export function StudyModuleDemoShell({
 
       {previewPanel}
 
-      <section aria-label="Arquitetura prevista do instrumento" className="space-y-4">
+      <section aria-label="Conteúdo do módulo" className="space-y-4">
         <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">
-          Estrutura preparada para este módulo
+          O que você vai encontrar
         </h3>
 
         <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] divide-y divide-[var(--dalet-border)]">

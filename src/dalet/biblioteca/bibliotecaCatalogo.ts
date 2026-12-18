@@ -156,7 +156,7 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
       titulo: item.titlePt,
       etiqueta: item.author,
       resumo: item.introPt,
-      selo: 'Resumo/tradução nossa do original em domínio público · não revisado',
+      selo: 'Resumo editorial do original em domínio público · não revisado',
       minutos: minutosDeLeitura([
         item.introPt,
         ...item.pointsPt,
@@ -235,7 +235,7 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
       titulo: pessoa.name,
       etiqueta: rotulosCategoria[categoria] ?? 'Personagens',
       resumo: pessoa.summary,
-      selo: 'Ficha nossa a partir das Escrituras e de referências históricas',
+      selo: 'Estudo a partir das Escrituras e de referências históricas',
       minutos: minutosDeLeitura([
         pessoa.summary,
         pessoa.historicalContext,
@@ -269,7 +269,7 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
       resumo: povo.historicalOrigin,
       selo:
         linhaFontePovo(povo.id) ??
-        'Ficha nossa · dado bíblico, registro histórico e hipótese distinguidos',
+        'Estudo editorial · dado bíblico, registro histórico e hipótese distinguidos',
       // Tempo do Resumo na fonte única, igual ao da ficha do
       // módulo Povos (minutosResumoPovo).
       minutos: minutosResumoPovo(povo),
@@ -295,8 +295,8 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
       etiqueta: livro.libraryCategoryLabel,
       resumo: intro ? intro.theme : livro.libraryCategoryLabel,
       selo: temResumo
-        ? 'Introdução nossa · Resumo completo com IA, não revisado'
-        : 'Leitura curta · introdução nossa',
+        ? 'Introdução editorial · resumo com IA, não revisado'
+        : 'Leitura curta · introdução editorial',
       minutos: intro
         ? minutosDeLeitura([intro.theme, intro.context, intro.author, intro.era])
         : 1,

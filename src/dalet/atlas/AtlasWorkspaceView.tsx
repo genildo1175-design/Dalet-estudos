@@ -320,7 +320,7 @@ export function AtlasWorkspaceView({
                 </h2>
                 <p className="text-xs text-[#5C6458] mt-0.5 dark:text-[#C2C7C0]">
                   {isLoading
-                    ? 'Consultando camada cartográfica...'
+                    ? 'Carregando o mapa…'
                     : dataset.notice}
                 </p>
               </div>

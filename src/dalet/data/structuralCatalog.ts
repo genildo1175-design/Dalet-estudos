@@ -38,7 +38,7 @@ export const DALET_HOME_INSTRUMENTS: DaletStudyInstrument[] = [
     contextNotes: [
       'Indexação preparada para códigos H (Antigo Testamento) e G (Novo Testamento).',
       'Exibição limpa de transliteração, classe gramatical e campo semântico.',
-      'Estrutura demonstrativa pronta para integração léxica futura.',
+      'Verbetes em hebraico e grego, com raízes e ocorrências.',
     ],
   },
   {
@@ -54,7 +54,7 @@ export const DALET_HOME_INSTRUMENTS: DaletStudyInstrument[] = [
     contextNotes: [
       'Suporte tipográfico apropriado para leitura da direita para a esquerda (RTL).',
       'Organização por análise morfológica, raiz trilítera e notas sintáticas.',
-      'Página demonstrativa preparada para o núcleo linguístico do Antigo Testamento.',
+      'Texto massorético, raízes e morfologia do Antigo Testamento.',
     ],
   },
   {
@@ -70,7 +70,7 @@ export const DALET_HOME_INSTRUMENTS: DaletStudyInstrument[] = [
     contextNotes: [
       'Estrutura pensada para conjugação, tempo, modo, voz e função sintática.',
       'Separação nítida entre texto grego, análise gramatical e comentários.',
-      'Página demonstrativa estruturada para estudos do Novo Testamento.',
+      'Grego koiné, casos e verbos do Novo Testamento.',
     ],
   },
   {
@@ -102,7 +102,7 @@ export const DALET_HOME_INSTRUMENTS: DaletStudyInstrument[] = [
     contextNotes: [
       'Etapas organizadas: texto e tradução, contexto histórico, análise literária e teologia.',
       'Permite acoplar notas no caderno de estudos e referências no painel direito.',
-      'Página demonstrativa orientada ao método histórico-gramatical.',
+      'Método histórico-gramatical, passo a passo.',
     ],
   },
   {
@@ -118,7 +118,7 @@ export const DALET_HOME_INSTRUMENTS: DaletStudyInstrument[] = [
     contextNotes: [
       'Organização por períodos geográficos: Patriarcas, Êxodo, Monarquia e Viagens Paulinas.',
       'Fichas descritivas de localidades conectadas às passagens bíblicas.',
-      'Página demonstrativa preparada para integração cartográfica futura.',
+      'Regiões, cidades e rotas do mundo bíblico.',
     ],
   },
   {
@@ -134,14 +134,14 @@ export const DALET_HOME_INSTRUMENTS: DaletStudyInstrument[] = [
     contextNotes: [
       'Estrutura sequencial com marcos cronológicos, referências e contexto do Oriente Antigo.',
       'Alinhamento tabular com numerais monoespaçados para precisão visual.',
-      'Página demonstrativa pronta para dados históricos estruturados.',
+      'Eras, reis e profetas em ordem histórica.',
     ],
   },
 ];
 
 export const INITIAL_READING_CONTINUITY: DaletReadingContinuity = {
   bookAndChapter: 'Romanos 8',
-  translationLabel: 'Leitura demonstrativa · Estrutura editorial',
+  translationLabel: 'Leitura de exemplo',
   sectionTitle: 'A vida no Espírito e a esperança da criação (vv. 1–17)',
   progressLabel: 'Perícope 1 de 3',
   moduleId: 'leitura-biblica',
@@ -151,7 +151,7 @@ export const INITIAL_RECENT_STUDIES: DaletRecentStudy[] = [
   {
     id: 'rec-1',
     title: 'Análise lexical de דָּבָר / Λόγος',
-    reference: 'Dicionário Strong · Demonstração',
+    reference: 'Dicionário Strong · Exemplo',
     discipline: 'Léxico',
     moduleId: 'dicionario-strong',
     timeLabel: 'Recente',
@@ -159,7 +159,7 @@ export const INITIAL_RECENT_STUDIES: DaletRecentStudy[] = [
   {
     id: 'rec-2',
     title: 'Estrutura literária de Salmos 1',
-    reference: 'Hebraico Bíblico · Demonstração',
+    reference: 'Hebraico Bíblico · Exemplo',
     discipline: 'Hebraico',
     moduleId: 'hebraico-biblico',
     timeLabel: 'Recente',
@@ -167,7 +167,7 @@ export const INITIAL_RECENT_STUDIES: DaletRecentStudy[] = [
   {
     id: 'rec-3',
     title: 'Roteiro exegético de Filipenses 2:5–11',
-    reference: 'Exegese · Demonstração',
+    reference: 'Exegese · Exemplo',
     discipline: 'Exegese',
     moduleId: 'exegese',
     timeLabel: 'Recente',
@@ -189,7 +189,7 @@ export const DALET_STRUCTURAL_TOOLS: DaletToolItem[] = DALET_HOME_INSTRUMENTS.ma
   title: inst.title,
   category: inst.discipline,
   summary: inst.description,
-  availabilityLabel: 'Página demonstrativa',
+  availabilityLabel: 'Em breve',
   iconName: inst.iconName,
   targetModuleId: inst.moduleId,
   contextNotes: inst.contextNotes,

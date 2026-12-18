@@ -1,15 +1,18 @@
 /**
- * Capas cinematográficas das 17 eras (18 dez 2026).
+ * Capas cinematográficas das eras e dos eventos principais.
  *
  * Estilo pedido por Genildo a partir das imagens dele: pintura
- * digital escura e dourada, grandiosa. Criação (cosmos), Patriarcas,
- * Êxodo, Monarquia e Atos são recortes das imagens dele, fugindo de
- * todo texto embutido e dos erros de grafia/geografia dos pôsteres;
- * o Éden é recorte do jardim sem o casal. As demais eras foram
- * geradas no mesmo estilo, sem nenhum texto dentro da imagem.
- * Todas levam na tela o selo "Ilustração gerada por IA" e o texto é
- * sempre texto real do aplicativo. WebP leve (≤150 KB), importado
- * de src/assets; a tela carrega o card atual e pré-carrega o próximo.
+ * digital escura e dourada, grandiosa. Patriarcas, Êxodo, Monarquia
+ * e Atos são recortes das imagens dele enquadrados no rosto, sem
+ * texto embutido; o Éden é recorte do jardim sem o casal. As demais
+ * foram geradas no mesmo estilo, sem texto dentro da imagem. A
+ * origem das ilustrações fica registrada no CONTINUIDADE.md — na
+ * tela, só a imagem e o texto do aplicativo (pedido de Genildo,
+ * 18 dez 2026: sem bastidores sobre a imagem).
+ *
+ * Cada capa tem ponto focal (object-position): se a imagem tem
+ * rosto, o rosto aparece inteiro no card, no celular e na web —
+ * diminui a imagem em vez de cortar o rosto.
  */
 import capaModulo from '../../assets/images/linha-do-tempo/era-capa.webp';
 import criacao from '../../assets/images/linha-do-tempo/era-criacao.webp';
@@ -30,6 +33,14 @@ import igrejaAntiga from '../../assets/images/linha-do-tempo/era-igreja-antiga.w
 import idadeMedia from '../../assets/images/linha-do-tempo/era-idade-media.webp';
 import reforma from '../../assets/images/linha-do-tempo/era-reforma.webp';
 import igrejaHoje from '../../assets/images/linha-do-tempo/era-igreja-hoje.webp';
+import eventoDiluvio from '../../assets/images/linha-do-tempo/evento-diluvio.webp';
+import eventoBabel from '../../assets/images/linha-do-tempo/evento-babel.webp';
+import eventoMarVermelho from '../../assets/images/linha-do-tempo/evento-mar-vermelho.webp';
+import eventoJordaoJerico from '../../assets/images/linha-do-tempo/evento-jordao-jerico.webp';
+import eventoNascimentoJesus from '../../assets/images/linha-do-tempo/evento-nascimento-jesus.webp';
+import eventoUltimaSemana from '../../assets/images/linha-do-tempo/evento-ultima-semana.webp';
+import eventoPentecostes from '../../assets/images/linha-do-tempo/evento-pentecostes.webp';
+import eventoSansao from '../../assets/images/linha-do-tempo/evento-sansao.webp';
 
 export const CAPA_MODULO: string = capaModulo;
 
@@ -53,13 +64,60 @@ export const IMAGEM_POR_ERA: Record<string, string> = {
   'igreja-hoje': igrejaHoje,
 };
 
-/** Capas próprias de eventos específicos, quando houver. */
+/** Capas próprias dos eventos principais. */
 export const IMAGEM_POR_EVENTO: Record<string, string> = {
   queda: eden,
+  diluvio: eventoDiluvio,
+  babel: eventoBabel,
+  'mar-vermelho': eventoMarVermelho,
+  'jordao-jerico': eventoJordaoJerico,
+  'nascimento-jesus': eventoNascimentoJesus,
+  'ultima-semana': eventoUltimaSemana,
+  pentecostes: eventoPentecostes,
+  'juiz-sansao': eventoSansao,
+};
+
+/**
+ * Ponto focal de cada capa (object-position). Rosto de personagem
+ * fica no terço superior: o enquadramento ancora ali e nunca corta
+ * olhos/testa, em qualquer largura de card.
+ */
+export const FOCO_POR_ERA: Record<string, string> = {
+  criacao: '50% 38%',
+  patriarcas: '50% 18%',
+  exodo: '50% 16%',
+  conquista: '42% 42%',
+  juizes: '30% 30%',
+  monarquia: '50% 22%',
+  reinos: '50% 45%',
+  profetas: '38% 38%',
+  exilio: '50% 42%',
+  retorno: '50% 45%',
+  intertestamentario: '50% 40%',
+  jesus: '72% 42%',
+  atos: '50% 20%',
+  'igreja-antiga': '50% 35%',
+  'idade-media': '50% 40%',
+  reforma: '35% 40%',
+  'igreja-hoje': '50% 42%',
+};
+
+export const FOCO_POR_EVENTO: Record<string, string> = {
+  queda: '50% 35%',
+  diluvio: '50% 45%',
+  babel: '50% 40%',
+  'mar-vermelho': '50% 42%',
+  'jordao-jerico': '50% 45%',
+  'nascimento-jesus': '50% 42%',
+  'ultima-semana': '50% 40%',
+  pentecostes: '50% 38%',
+  'juiz-sansao': '50% 22%',
 };
 
 export function imagemDoEvento(evento: { id: string; eraId: string }): string {
   return IMAGEM_POR_EVENTO[evento.id] ?? IMAGEM_POR_ERA[evento.eraId] ?? CAPA_MODULO;
 }
 
-export const SELO_ILUSTRACAO_IA = 'Ilustração gerada por IA';
+export function focoDoEvento(evento: { id: string; eraId: string }): string {
+  return FOCO_POR_EVENTO[evento.id] ?? FOCO_POR_ERA[evento.eraId] ?? '50% 40%';
+}

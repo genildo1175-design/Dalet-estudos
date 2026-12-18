@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useMemo, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LinhaDoTempoView } from '../linha-do-tempo/LinhaDoTempoView';
 import type {
   EventoTempo,
@@ -100,11 +100,58 @@ export default function CronologiaBiblicaModule({
     );
   }, []);
 
+  // Tela cheia do mapa (pedido de Genildo): botão claro sobre o
+  // mapa; sem suporte a fullscreen, expande na própria página.
+  const mapaWrapRef = useRef<HTMLDivElement | null>(null);
+  const [mapaExpandido, setMapaExpandido] = useState(false);
+  useEffect(() => {
+    const aoMudar = () => {
+      if (!document.fullscreenElement) setMapaExpandido(false);
+    };
+    document.addEventListener('fullscreenchange', aoMudar);
+    return () => document.removeEventListener('fullscreenchange', aoMudar);
+  }, []);
+  const alternarTelaCheiaMapa = useCallback(async () => {
+    const wrap = mapaWrapRef.current;
+    if (!wrap) return;
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+        setMapaExpandido(false);
+        return;
+      }
+      if (wrap.requestFullscreen) {
+        await wrap.requestFullscreen();
+        setMapaExpandido(true);
+        return;
+      }
+      throw new Error('sem fullscreen');
+    } catch {
+      setMapaExpandido((valor) => !valor);
+    }
+  }, []);
+
   const ponte = useMemo<PonteLinhaTempo>(
     () => ({
       abrirVersiculo,
       renderMapa: (pedido) => (
-        <div className="relative overflow-hidden rounded-2xl border border-[#D8DFCE]">
+        <div
+          ref={mapaWrapRef}
+          className={
+            mapaExpandido
+              ? 'fixed inset-0 z-[90] bg-[#eef3ea]'
+              : 'relative overflow-hidden rounded-2xl border border-[#D8DFCE]'
+          }
+        >
+          <button
+            type="button"
+            onClick={alternarTelaCheiaMapa}
+            aria-pressed={mapaExpandido}
+            className="absolute bottom-3 right-3 z-50 flex min-h-[44px] items-center gap-2 rounded-full bg-black/65 px-4 text-sm font-bold text-amber-100 shadow-lg"
+          >
+            <span aria-hidden="true">{mapaExpandido ? '⤢' : '⛶'}</span>
+            {mapaExpandido ? 'Sair da tela cheia' : 'Tela cheia'}
+          </button>
           <Suspense
             fallback={
               <p className="flex h-[68dvh] min-h-[480px] items-center justify-center bg-[#eef3ea] text-sm font-semibold text-[#374151]">
@@ -114,7 +161,9 @@ export default function CronologiaBiblicaModule({
           >
             <SatelliteAtlasView
               modoLinhaTempo
-              alturaClassName="h-[68dvh] min-h-[480px]"
+              alturaClassName={
+                mapaExpandido ? 'h-full min-h-0' : 'h-[76dvh] min-h-[520px]'
+              }
               eraControladaId={pedido.eraId}
               rotaControladaId={pedido.rotaId}
               controleNonce={pedido.nonce}
@@ -134,7 +183,7 @@ export default function CronologiaBiblicaModule({
             />
           </Suspense>
           {cardMapa ? (
-            <div className="absolute inset-x-3 bottom-3 z-40 flex max-h-[82%] flex-col overflow-hidden rounded-3xl border border-[#D8DFCE] bg-white shadow-2xl sm:left-auto sm:right-3 sm:w-[400px]">
+            <div className="absolute inset-x-2 bottom-16 z-40 flex max-h-[80%] flex-col overflow-hidden rounded-3xl border border-[#D8DFCE] bg-white shadow-2xl sm:inset-x-auto sm:bottom-3 sm:right-16 sm:w-[420px]">
               <CartaoEventoTempo
                 key={cardMapa.id}
                 evento={cardMapa}
@@ -148,7 +197,7 @@ export default function CronologiaBiblicaModule({
         </div>
       ),
     }),
-    [abrirVersiculo, abrirCardParada, cardMapa],
+    [abrirVersiculo, abrirCardParada, cardMapa, mapaExpandido, alternarTelaCheiaMapa],
   );
 
   return (

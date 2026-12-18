@@ -1025,7 +1025,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
               </Suspense>
             ) : (
               <p className="mt-1.5 text-xs text-[var(--dalet-ink-subtle)]">
-                Sem palavras do original na base para este
+                Sem palavras do original para este
                 versículo.
               </p>
             )}

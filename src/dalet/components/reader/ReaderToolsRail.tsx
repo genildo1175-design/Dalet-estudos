@@ -108,7 +108,7 @@ export function buildReaderToolItems(
       icon: 'globe',
       disabled: !verseScopeAvailable,
       disabledReason:
-        'Piloto disponível só em alguns versículos por enquanto',
+        'Estudo editorial disponível em alguns versículos',
     },
     {
       id: 'decorar',

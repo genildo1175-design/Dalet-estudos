@@ -286,7 +286,7 @@ export function GenealogyWorkspaceView({
         <div className="space-y-6">
           {loading ? (
             <div className="bg-white dark:bg-[#1D2320] border border-[#E6E4DC] dark:border-[#323B36] rounded-xl p-8 text-center text-sm text-[#5C6458] dark:text-[#B5BDB6]">
-              Carregando linhagem genealógica sob demanda...
+              Carregando genealogias…
             </div>
           ) : selectedPerson ? (
             <GenealogyTreeCanvas

@@ -113,7 +113,7 @@ async function leituraSermao(item: BibliotecaItem): Promise<BibliotecaLeitura | 
         ? referenciasDe(parte.referencias)
         : undefined,
     })),
-    conclusao: `${texto.conclusao}\n\nFonte: C. H. Spurgeon, “${meta.tituloOriginal}”, sermão nº ${meta.numero}, pregado em ${meta.pregadoEm}. Original em domínio público consultado em ${meta.fonteUrl}. Leitura resumida e traduzida por nós; não é o sermão integral.`,
+    conclusao: `${texto.conclusao}\n\nFonte: C. H. Spurgeon, “${meta.tituloOriginal}”, sermão nº ${meta.numero}, pregado em ${meta.pregadoEm}. Original em domínio público consultado em ${meta.fonteUrl}. Leitura em resumo traduzido; não é o sermão integral.`,
     referencias: referenciasDe([meta.referencia, ...meta.supportRefs]),
   };
 }
@@ -137,7 +137,7 @@ async function leituraMackintosh(item: BibliotecaItem): Promise<BibliotecaLeitur
     conclusao: `${texto.conclusao}\n\nFonte: C. H. Mackintosh (1820–1896), “Notes on the Book of Genesis”, ${meta.divisaoOriginal} (primeira edição americana, Filadélfia, 1863). Original em domínio público, texto via Project Gutenberg nº 37915: ${meta.fonteUrl}. ${
       meta.textoCompleto
         ? 'Texto completo do capítulo, traduzido por IA a partir do original inglês e ainda não revisado; nenhuma tradução portuguesa moderna foi consultada. Polêmicas datadas do original de 1863 foram mantidas com fidelidade, sem ampliar.'
-        : 'Leitura resumida e traduzida por nós a partir do original inglês; ainda não é o capítulo integral (o texto completo vem lote a lote) e nenhuma tradução portuguesa moderna foi consultada.'
+        : 'Leitura em resumo traduzido do original inglês; o texto completo chega em breve. Nenhuma tradução portuguesa moderna foi consultada.'
     } Mackintosh escreve a partir da perspectiva dos Irmãos (dispensacionalista).`,
     referencias: referenciasDe([meta.referencia, ...meta.supportRefs]),
   };

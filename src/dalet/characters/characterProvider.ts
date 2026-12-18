@@ -80,7 +80,7 @@ export function createCharacterProvider(): CharacterDataProvider {
       totalPages,
       supabaseConnected: false,
       notice:
-        'Consultas paginadas sob demanda com etimologias rigorosamente verificadas e desambiguação de homônimos.',
+        'Personagens com etimologia verificada e homônimos distinguidos.',
     };
 
     queryCache.set(cacheKey, result);

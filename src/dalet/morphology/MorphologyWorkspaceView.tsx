@@ -220,8 +220,8 @@ export function MorphologyWorkspaceView({
             />
             <span>
               {supabaseConnected
-                ? 'Base morfológica Supabase ativa'
-                : 'Amostras tagueadas OSHB / MorphGNT'}
+                ? 'Análise morfológica disponível'
+                : 'Exemplos anotados · OSHB / MorphGNT'}
             </span>
           </div>
         </div>
@@ -453,7 +453,7 @@ export function MorphologyWorkspaceView({
                 <p className="mt-1 text-xs leading-relaxed">
                   {supabaseConnected
                     ? 'Nenhum registro morfológico corresponde ao filtro aplicado.'
-                    : 'Sem base completa conectada, este módulo não infere análises gramaticais automaticamente. Utilize os tokens demonstrativos acima ou limpe o filtro.'}
+                    : 'Sem a análise completa, nada é inferido automaticamente. Use os exemplos acima ou limpe o filtro.'}
                 </p>
               </div>
             )}

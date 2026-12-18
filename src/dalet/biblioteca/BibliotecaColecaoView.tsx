@@ -245,7 +245,7 @@ export function BibliotecaItemView({
             {item.colecaoId === 'povos'
               ? item.textoCompleto && item.minutosTextoCompleto
                 ? `Resumo: ${item.minutos} min · Texto completo: ${item.minutosTextoCompleto} min`
-                : `Resumo: ${item.minutos} min · Texto completo: ainda não há`
+                : `Resumo: ${item.minutos} min · Texto completo: em breve`
               : rotuloMinutos(item.minutos)}
             {terminado ? ' · leitura concluída' : ''}
             {comecado

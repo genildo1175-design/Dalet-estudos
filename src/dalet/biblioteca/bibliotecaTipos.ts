@@ -97,21 +97,21 @@ export const BIBLIOTECA_COLECOES: BibliotecaColecao[] = [
     id: 'classicos',
     titulo: 'Clássicos da fé',
     descricao:
-      'Esboços e estudos de pregadores clássicos, resumidos e traduzidos por nós do original em domínio público.',
+      'Esboços e estudos de pregadores clássicos, em resumo traduzido do original em domínio público.',
     arteId: 'colecao:classicos',
   },
   {
     id: 'sermoes',
     titulo: 'Sermões de Spurgeon',
     descricao:
-      'Sermões de C. H. Spurgeon em leitura resumida e traduzida por nós do original em domínio público, com as divisões do próprio pregador.',
+      'Sermões de C. H. Spurgeon em resumo traduzido do original em domínio público, com as divisões do próprio pregador.',
     arteId: 'colecao:sermoes',
   },
   {
     id: 'mackintosh',
     titulo: 'Notas de Mackintosh',
     descricao:
-      'C. H. Mackintosh comentando Gênesis capítulo a capítulo, traduzido por nós do original em domínio público. Gênesis inteiro, 1–50, já em texto completo; Êxodo a Deuteronômio vêm lote a lote.',
+      'C. H. Mackintosh comentando Gênesis capítulo a capítulo, em tradução do original em domínio público. Gênesis inteiro, 1–50, em texto completo; Êxodo a Deuteronômio chegam em breve.',
     arteId: 'colecao:mackintosh',
   },
   {

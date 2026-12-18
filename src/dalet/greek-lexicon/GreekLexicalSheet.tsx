@@ -350,7 +350,7 @@ export function GreekLexicalSheet({
 
           {entry.derivedWords.length === 0 ? (
             <p className="mt-4 text-sm leading-relaxed text-[var(--dalet-text-muted)]">
-              Nenhuma palavra derivada vinculada neste recorte demonstrativo.
+              Nenhuma palavra derivada vinculada neste exemplo.
             </p>
           ) : (
             <ul className="mt-3 divide-y divide-[var(--dalet-border)]">

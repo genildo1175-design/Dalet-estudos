@@ -50,7 +50,7 @@ export const TRANSLATION_EDITIONS: TranslationEditionInfo[] = [
     tradition: 'Equivalência equilibrada (Biblica)',
     year: '2000',
     licenseType: 'licenca_restrita_catalogo',
-    licenseLabel: 'Requer licença no Supabase',
+    licenseLabel: 'Edição licenciada',
     hasLocalDemoText: false,
   },
   {
@@ -60,7 +60,7 @@ export const TRANSLATION_EDITIONS: TranslationEditionInfo[] = [
     tradition: 'Equivalência formal revisada (SBB)',
     year: '1993',
     licenseType: 'licenca_restrita_catalogo',
-    licenseLabel: 'Requer licença no Supabase',
+    licenseLabel: 'Edição licenciada',
     hasLocalDemoText: false,
   },
 ];
@@ -520,7 +520,7 @@ function buildSegmentsForVerse(
         licenseLabel: edition.licenseLabel,
         text: null,
         unavailableReason:
-          'Edição protegida por direitos autorais. Conecte uma base licenciada autorizada no Supabase para exibir este texto.',
+          'Edição protegida por direitos autorais, ainda não disponível no Dalet.',
         isDemonstrative: false,
       };
     }
@@ -533,7 +533,7 @@ function buildSegmentsForVerse(
         translationName: edition.name,
         licenseLabel: edition.licenseLabel,
         text: null,
-        unavailableReason: `Sem texto demonstrativo cadastrado para ${book.name} ${chapter}:${verseNumber}. Experimente João 1:1, Gênesis 1:1, Salmos 23:1 ou Romanos 5:1, ou conecte o Supabase.`,
+        unavailableReason: `Sem texto de exemplo para ${book.name} ${chapter}:${verseNumber}. Experimente João 1:1, Gênesis 1:1, Salmos 23:1 ou Romanos 5:1.`,
         isDemonstrative: false,
       };
     }
@@ -666,8 +666,8 @@ export function createTranslationComparatorProvider(): TranslationComparatorProv
         fromCache: false,
         supabaseConnected: supabaseConfigured,
         notice: hasVerseDemo
-          ? 'Trecho demonstrativo carregado sob demanda com traduções em domínio público/abertas e respeito às edições protegidas.'
-          : 'Sem base conectada no Supabase para este versículo; nenhuma tradução ou diferença foi inventada. Experimente João 1:1, Gênesis 1:1, Salmos 23:1 ou Romanos 5:1.',
+          ? 'Trecho de exemplo, com traduções em domínio público ou abertas.'
+          : 'Sem texto disponível para este versículo; nenhuma tradução foi inventada. Experimente João 1:1, Gênesis 1:1, Salmos 23:1 ou Romanos 5:1.',
       };
 
       cache.set(query, slice);

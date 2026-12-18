@@ -204,14 +204,14 @@ export function VerseScopeSheet({
               className="rounded-xl border border-amber-300 bg-amber-50 dark:border-amber-800/60 dark:bg-amber-950/30 px-3.5 py-2.5 space-y-1"
             >
               <span className="inline-flex items-center rounded-full bg-amber-200/80 dark:bg-amber-900/60 px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.05em] text-amber-900 dark:text-amber-200">
-                Piloto editorial · não revisado
+                Estudo editorial · não revisado
               </span>
               <p className="text-xs leading-relaxed text-amber-900/90 dark:text-amber-100/90">
-                Os cartões abaixo são redação editorial piloto, escrita à mão
-                só para Gênesis 1:1, João 1:1 e Efésios 2:8, ainda sem
-                revisão. As provas reais das bases (original, Strong em
+                Estes cartões são um estudo editorial, escrito
+                para Gênesis 1:1, João 1:1 e Efésios 2:8, ainda sem
+                revisão. As fontes (original, Strong em
                 português, ARC × CVC e referências cruzadas) ficam na aba
-                “Ver as provas” — são coisas separadas.
+                “Ver as provas”.
               </p>
             </div>
             {/* Cartões 1 a 5 — igual à referência visual */}
@@ -327,10 +327,10 @@ export function VerseScopeSheet({
               <DaletIcon name="chevron-right" size={16} />
             </button>
 
-            {/* Fontes citadas pela redação do piloto (não sustentam sozinhas os cartões) */}
+            {/* Fontes citadas neste estudo */}
             <footer className="pt-3 border-t border-[var(--dalet-border)] space-y-2.5">
               <p className="text-[11px] font-bold uppercase tracking-[0.07em] text-[var(--dalet-ink-muted)]">
-                Fontes citadas pela redação do piloto (não sustentam sozinhas os cartões)
+                Fontes citadas neste estudo
               </p>
               <ul className="space-y-1 text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
                 {pilot.pilotSources.map((src) => (
@@ -468,13 +468,13 @@ export function VerseScopeSheet({
                 {/* Estado honesto: sem estudo doutrinário inventado */}
                 <div className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/75 p-4 space-y-1.5">
                   <p className="text-xs font-semibold text-[var(--dalet-olive-950)]">
-                    Camada comparativa entre tradições (piloto)
+                    Comparação entre tradições
                   </p>
                   <p className="text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
                     Os quadros editoriais “Inferência permitida”, “Não está escrito” e “Onde
-                    as igrejas se separam” ainda não foram redigidos para {book.name}{' '}
-                    {chapter}:{verseNumber} (hoje disponíveis no piloto em Gênesis 1:1, João
-                    1:1 e Efésios 2:8) — nada foi inventado aqui. Toque em{' '}
+                    as igrejas se separam” ainda não estão disponíveis para {book.name}{' '}
+                    {chapter}:{verseNumber} (disponíveis em Gênesis 1:1, João
+                    1:1 e Efésios 2:8). Toque em{' '}
                     <strong>Ver as provas</strong> para estudar todas as palavras no original
                     em português.
                   </p>
@@ -543,7 +543,7 @@ export function VerseScopeSheet({
 
             {loading ? (
               <p className="text-xs text-[var(--dalet-ink-muted)]">
-                Carregando tokens interlineares e definições Strong…
+                Carregando palavras no original e definições Strong…
               </p>
             ) : dossier && dossier.originalWords.length > 0 ? (
               <div className="space-y-2">
@@ -595,7 +595,7 @@ export function VerseScopeSheet({
               </div>
             ) : (
               <p className="text-xs text-[var(--dalet-ink-muted)]">
-                Este versículo não possui tokens interlineares cadastrados nesta base.
+                Este versículo ainda não tem palavras no interlinear.
               </p>
             )}
           </section>

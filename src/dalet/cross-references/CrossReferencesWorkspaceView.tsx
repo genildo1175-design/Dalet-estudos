@@ -454,7 +454,7 @@ export function CrossReferencesWorkspaceView({
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--dalet-border)] pt-3.5 text-xs">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--dalet-text-subtle)]">
-              Exemplos demonstrativos:
+              Exemplos:
             </span>
             <button
               type="button"

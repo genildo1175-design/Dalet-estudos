@@ -264,7 +264,7 @@ export default function SistemaVisualModule({
         {statePreview === 'loading' && (
           <LoadingState
             title="Carregamento estrutural em andamento"
-            description="Pré-visualização do estado de espera aplicado durante o carregamento sob demanda dos módulos."
+            description="Pré-visualização da tela de carregamento."
           />
         )}
 

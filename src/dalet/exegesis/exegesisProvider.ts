@@ -35,9 +35,9 @@ const SPECIMEN_DOSSIERS: Record<
     language: 'hebraico',
     isDemonstrativeSpecimen: true,
     passageText:
-      '[Demonstração estrutural] No princípio criou Deus os céus e a terra.  |  בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ',
+      '[Exemplo] No princípio criou Deus os céus e a terra.  |  בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ',
     textNotice:
-      'Amostra demonstrativa acadêmica exibida até a conexão com traduções e aparato crítico no Supabase.',
+      'Exemplo acadêmico, enquanto o acervo completo não está disponível.',
     literaryGenre: 'Narrativa Cosmológica / Prólogo Histórico-Teológico (Pentateuco)',
     genreGuidelines:
       'Observar paralelismos estruturais (dias 1–3 de formação e dias 4–6 de preenchimento), linguagem fenomenológica e contraste polêmico com cosmogonias do Antigo Oriente Próximo.',
@@ -153,9 +153,9 @@ const SPECIMEN_DOSSIERS: Record<
     language: 'grego',
     isDemonstrativeSpecimen: true,
     passageText:
-      '[Demonstração estrutural] No princípio era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus.  |  Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος.',
+      '[Exemplo] No princípio era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus.  |  Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος.',
     textNotice:
-      'Amostra demonstrativa acadêmica exibida até a conexão com traduções e aparato crítico no Supabase.',
+      'Exemplo acadêmico, enquanto o acervo completo não está disponível.',
     literaryGenre: 'Prólogo Teológico-Poético / Evangelho (Jo 1:1–18)',
     genreGuidelines:
       'Analisar o paralelismo em escada (anadiplose: λόγος ... λόγος, θεόν ... θεὸς), a progressão do Prólogo até v. 14 e a dupla herança judaico-helenística do termo λόγος.',
@@ -281,9 +281,9 @@ const SPECIMEN_DOSSIERS: Record<
     language: 'grego',
     isDemonstrativeSpecimen: true,
     passageText:
-      '[Demonstração estrutural] Porque pela graça sois salvos, por meio da fé; e isto não vem de vós, é dom de Deus.  |  τῇ γὰρ χάριτί ἐστε σεσωσμένοι διὰ πίστεως· καὶ τοῦτο οὐκ ἐξ ὑμῶν, θεοῦ τὸ δῶρον·',
+      '[Exemplo] Porque pela graça sois salvos, por meio da fé; e isto não vem de vós, é dom de Deus.  |  τῇ γὰρ χάριτί ἐστε σεσωσμένοι διὰ πίστεως· καὶ τοῦτο οὐκ ἐξ ὑμῶν, θεοῦ τὸ δῶρον·',
     textNotice:
-      'Amostra demonstrativa acadêmica exibida até a conexão com traduções e aparato crítico no Supabase.',
+      'Exemplo acadêmico, enquanto o acervo completo não está disponível.',
     literaryGenre: 'Epístola Circular / Exortação Doutrinária (Epístolas Paulinas)',
     genreGuidelines:
       'Atentar para períodos longos com encadeamento causal (γάρ), particípios perfeitos perifrásticos e o contraste entre a antiga condição (Ef 2:1–3) e a nova realidade em Cristo (2:4–10).',
@@ -379,7 +379,7 @@ const SPECIMEN_DOSSIERS: Record<
 };
 
 const NO_EDITORIAL_BASE =
-  'Ainda não há base editorial de exegese (gênero, contexto histórico-cultural, comentários) no Dalet para este versículo — nada foi inventado aqui. O que este dossiê traz de real: texto nas traduções do Supabase, palavras no original com Strong e significados em português, morfologia dos tokens e referências cruzadas. Use os campos de pesquisa para registrar sua análise.';
+  'Ainda não há estudo editorial de exegese (gênero, contexto histórico-cultural, comentários) para este versículo. O que este dossiê traz: texto nas traduções, palavras no original com Strong e significados em português, morfologia e referências cruzadas. Use os campos de pesquisa para registrar sua análise.';
 
 function realBibliographicSources(language: 'hebraico' | 'grego') {
   return [
@@ -518,17 +518,17 @@ export function createExegesisProvider(): ExegesisDataProvider {
         officialVerseText
           ? {
               id: `tr-${activeTranslation.toLowerCase()}`,
-              approachLabel: `Tradução ${activeTranslation} (Supabase)`,
+              approachLabel: `Tradução ${activeTranslation}`,
               rendering: `"${officialVerseText}"`,
-              note: 'Texto real carregado da base do Dalet.',
+              note: 'Texto do acervo do Dalet.',
             }
           : null,
         otherVerseText
           ? {
               id: `tr-${otherTranslation.toLowerCase()}`,
-              approachLabel: `Tradução ${otherTranslation} (Supabase)`,
+              approachLabel: `Tradução ${otherTranslation}`,
               rendering: `"${otherVerseText}"`,
-              note: 'Texto real carregado da base do Dalet, para comparar as escolhas de tradução.',
+              note: 'Texto do acervo do Dalet, para comparar as escolhas de tradução.',
             }
           : null,
       ].filter(
@@ -542,8 +542,8 @@ export function createExegesisProvider(): ExegesisDataProvider {
                 (t) =>
                   `${t.originalWord}${t.strongCode ? ` (${t.strongCode})` : ''} — ${t.partOfSpeech}${t.morphology ? `, ${t.morphology}` : ''}`,
               )
-              .join('; ')}. Ainda não há análise sintática em árvore (treebank) no Dalet — esta é a morfologia token a token da base, sem estrutura inventada.`
-          : 'Sem tokens interlineares para este versículo nesta base — nenhuma estrutura sintática foi inventada.';
+              .join('; ')}. A análise sintática em árvore chega em breve; aqui está a morfologia palavra por palavra.`
+          : 'Sem palavras no interlinear para este versículo.';
 
       const specimen = candidates
         .map((cand) => SPECIMEN_DOSSIERS[`${cand}:${chapter}:${verse}`])
@@ -553,7 +553,7 @@ export function createExegesisProvider(): ExegesisDataProvider {
 
       const realDataNotice = [
         officialVerseText
-          ? `texto ${activeTranslation} do Supabase`
+          ? `texto ${activeTranslation}`
           : 'texto não carregado',
         tokens.length > 0
           ? `${tokens.length} palavras no original com Strong e significado em português`
@@ -575,7 +575,7 @@ export function createExegesisProvider(): ExegesisDataProvider {
           passageText: officialVerseText
             ? `[${activeTranslation}] ${officialVerseText}`
             : specimen.passageText,
-          textNotice: `Dados reais: ${realDataNotice}. Gênero e contextos abaixo são uma amostra editorial guiada deste versículo, não uma base completa de comentários.`,
+          textNotice: `${realDataNotice} Gênero e contextos abaixo são um estudo editorial deste versículo.`,
           originalWords:
             originalWords.length > 0 ? originalWords : specimen.originalWords,
           translationComparisons:
@@ -604,7 +604,7 @@ export function createExegesisProvider(): ExegesisDataProvider {
         supabaseConnected: supabaseConfigured,
         passageText: officialVerseText
           ? `[${activeTranslation}] ${officialVerseText}`
-          : `Referência selecionada: ${reference}. O texto não foi carregado do Supabase neste momento.`,
+          : `Referência selecionada: ${reference}. O texto não foi carregado neste momento.`,
         textNotice: `Dados reais: ${realDataNotice}.`,
         literaryGenre: NO_EDITORIAL_BASE,
         genreGuidelines:
@@ -614,8 +614,8 @@ export function createExegesisProvider(): ExegesisDataProvider {
         culturalContext: NO_EDITORIAL_BASE,
         textualObservations:
           language === 'hebraico'
-            ? 'Texto do interlinear: WLC (MorphHB). Ainda não há aparato crítico de variantes no Dalet — nenhuma variante foi inventada aqui.'
-            : 'Texto do interlinear: SBLGNT (MorphGNT). Ainda não há aparato crítico de variantes no Dalet — nenhuma variante foi inventada aqui.',
+            ? 'Texto do interlinear: WLC (MorphHB). Ainda não há aparato crítico de variantes no Dalet.'
+            : 'Texto do interlinear: SBLGNT (MorphGNT). Ainda não há aparato crítico de variantes no Dalet.',
         syntacticOverview,
         originalWords,
         translationComparisons,
@@ -675,7 +675,7 @@ export function createExegesisProvider(): ExegesisDataProvider {
         });
       } catch {
         throw new Error(
-          'A assistência de IA ainda não está ligada neste ambiente: falta o servidor do Dalet rodando com a chave de IA configurada só nele (nunca no app). O estudo com dados reais acima funciona sem IA.',
+          'O assistente de IA está indisponível no momento. O estudo acima continua disponível.',
         );
       }
 
@@ -687,8 +687,8 @@ export function createExegesisProvider(): ExegesisDataProvider {
       if (!res.ok || !data) {
         const message =
           data && 'error' in data && data.error
-            ? `${data.error} A chave de IA fica só no servidor do Dalet, nunca no app — o estudo com dados reais acima funciona sem IA.`
-            : 'A assistência de IA ainda não está ligada neste ambiente: falta o servidor do Dalet rodando com a chave de IA configurada só nele (nunca no app). O estudo com dados reais acima funciona sem IA.';
+            ? `${data.error} O estudo acima continua disponível.`
+            : 'O assistente de IA está indisponível no momento. O estudo acima continua disponível.';
         throw new Error(message);
       }
 

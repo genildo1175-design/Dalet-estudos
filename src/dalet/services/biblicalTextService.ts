@@ -438,7 +438,7 @@ class SupabaseBiblicalTextService implements BiblicalTextService {
         rows = result.data ?? [];
       } catch (error) {
         throw new Error(
-          `Erro ao consultar ${book.name} ${chapter} (${translation.code}) no Supabase: ${
+          `Erro ao consultar ${book.name} ${chapter} (${translation.code}): ${
             error instanceof Error ? error.message : 'falha de consulta'
           }`,
         );
@@ -478,7 +478,7 @@ class SupabaseBiblicalTextService implements BiblicalTextService {
     if (!res.ok || !payload || !Array.isArray(payload.verses)) {
       throw new Error(
         payload?.error ||
-          'Não foi possível conectar à base bíblica do Supabase. Verifique as variáveis de ambiente.',
+          'Não foi possível carregar o texto bíblico. Verifique sua conexão e tente novamente.',
       );
     }
 

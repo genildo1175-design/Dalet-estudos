@@ -389,6 +389,7 @@ export function SatelliteAtlasView({
   // Animação da rota (modo Linha do Tempo): progresso 0–1 sobre a
   // rota única visível, câmera seguindo o viajante até o usuário
   // arrastar o mapa — aí a câmera solta e o botão retoma.
+  const [animRotaId, setAnimRotaId] = useState<string>('abraao');
   const [animTocando, setAnimTocando] = useState(false);
   const [animVelocidadeIdx, setAnimVelocidadeIdx] = useState(2);
   const [animProgresso, setAnimProgresso] = useState(0);
@@ -431,11 +432,16 @@ export function SatelliteAtlasView({
   const eraRef = useRef<AtlasEra>(era);
   eraRef.current = era;
   const visibleJourneys = useMemo<JourneyMap[]>(() => {
+    // Linha do Tempo: TODAS as rotas no mapa, cada uma na sua cor —
+    // Abraão, Êxodo, Jesus e as quatro viagens de Paulo (pedido de
+    // Genildo, 18 dez 2026). A era enquadra a região; a rota
+    // escolhida é a que anima.
+    if (modoLinhaTempo) return ALL_JOURNEYS;
     if (era.status === 'em-preparacao') return [];
     if (selectedMapId === 'paulo') return PAUL_JOURNEYS;
     const found = ALL_JOURNEYS.find((m) => m.id === selectedMapId);
     return found ? [found] : PAUL_JOURNEYS;
-  }, [selectedMapId, era.status]);
+  }, [selectedMapId, era.status, modoLinhaTempo]);
   const visibleJourneysRef = useRef(visibleJourneys);
   visibleJourneysRef.current = visibleJourneys;
 
@@ -447,14 +453,15 @@ export function SatelliteAtlasView({
         : visibleJourneys[0].title;
   const activeSubtitle =
     era.status === 'em-preparacao'
-      ? `${era.dateLabel} · em preparação`
+      ? era.dateLabel
       : selectedMapId === 'paulo'
         ? 'Atos 13–28 · As quatro viagens, cada uma na sua cor'
         : visibleJourneys[0].subtitle;
 
   /* --- Animação da rota no próprio mapa (linha do tempo) --- */
-  const animJourney =
-    modoLinhaTempo && visibleJourneys.length === 1 ? visibleJourneys[0] : null;
+  const animJourney = modoLinhaTempo
+    ? (ALL_JOURNEYS.find((journey) => journey.id === animRotaId) ?? ALL_JOURNEYS[0])
+    : null;
   const animGeometria = useMemo(() => {
     if (!animJourney) return null;
     const pontos = smoothRoutePoints(animJourney.stops);
@@ -653,6 +660,7 @@ export function SatelliteAtlasView({
     }
     if (rotaControladaId && (rotaControladaId === 'paulo' || ALL_JOURNEYS.some((m) => m.id === rotaControladaId))) {
       setSelectedMapId(rotaControladaId);
+      setAnimRotaId(rotaControladaId === 'paulo' ? 'paulo-1' : rotaControladaId);
       if (rotaControladaId !== 'paulo') {
         setEraId(eraForMapId(rotaControladaId));
       }
@@ -1073,11 +1081,18 @@ export function SatelliteAtlasView({
       fittedForRef.current = fitKey;
       if (era.status === 'em-preparacao') {
         mapRef.current?.flyTo({ center: era.center, zoom: era.zoom, duration: 700 });
+      } else if (modoLinhaTempo) {
+        // Todas as linhas ficam no mapa; o enquadramento mira a
+        // rota da era (ou a rota que anima), não o mapa inteiro.
+        const alvo =
+          ALL_JOURNEYS.filter((journey) => era.mapIds.includes(journey.id)) ||
+          [];
+        fitToJourneys(alvo.length > 0 ? alvo : visibleJourneys.slice(0, 1));
       } else {
         fitToJourneys(visibleJourneys);
       }
     }
-  }, [eraId, era, selectedMapId, visibleJourneys, mapReady, drawRoutes, fitToJourneys]);
+  }, [eraId, era, selectedMapId, visibleJourneys, mapReady, drawRoutes, fitToJourneys, modoLinhaTempo]);
 
   useEffect(() => {
     try {
@@ -1186,6 +1201,7 @@ export function SatelliteAtlasView({
           if (point) setPopupAnchor({ x: point.x, y: point.y });
           setSelectedPlace(null);
           setSelected({ stop, journey });
+          sincronizarAnimacaoComParada(stop, journey);
           if (modoLinhaTempo && onParadaLinhaTempo) {
             onParadaLinhaTempo(stop, journey);
           } else {
@@ -1203,6 +1219,21 @@ export function SatelliteAtlasView({
     };
   }, [uniqueStops, basemap, mapReady, selected, zoomLevel, modoLinhaTempo, onParadaLinhaTempo]);
 
+  /** Parada tocada vira o ponto atual da animação da rota dela. */
+  const sincronizarAnimacaoComParada = (stop: MapStop, journey: JourneyMap) => {
+    if (!modoLinhaTempo) return;
+    setAnimRotaId(journey.id);
+    const idx = journey.stops.findIndex(
+      (item) => item.name === stop.name && item.lat === stop.lat && item.lon === stop.lon,
+    );
+    const fracao =
+      journey.stops.length > 1 && idx >= 0 ? idx / (journey.stops.length - 1) : 0;
+    setAnimTocando(false);
+    animProgressoRef.current = fracao;
+    setAnimProgresso(fracao);
+    animParadaRef.current = idx;
+  };
+
   const chips: Array<{ id: string; label: string; color?: string }> = [
     { id: 'paulo', label: 'Viagens de Paulo' },
     ...PAUL_JOURNEYS.map((j) => ({ id: j.id, label: j.shortTitle, color: j.color })),
@@ -1212,6 +1243,7 @@ export function SatelliteAtlasView({
   const focusStop = (stop: MapStop, journey: JourneyMap) => {
     setSelectedPlace(null);
     setSelected({ stop, journey });
+    sincronizarAnimacaoComParada(stop, journey);
     if (modoLinhaTempo && onParadaLinhaTempo) {
       onParadaLinhaTempo(stop, journey);
     } else {
@@ -1323,11 +1355,15 @@ export function SatelliteAtlasView({
     setSelected(null);
     setSelectedPlace(null);
     setOpenPanel(null);
-    if (next.mapIds[0]) setSelectedMapId(next.mapIds[0]);
+    if (next.mapIds[0]) {
+      setSelectedMapId(next.mapIds[0]);
+      setAnimRotaId(next.mapIds[0] === 'paulo' ? 'paulo-1' : next.mapIds[0]);
+    }
   };
 
   const selectRoute = (mapId: string) => {
     setSelectedMapId(mapId);
+    setAnimRotaId(mapId === 'paulo' ? 'paulo-1' : mapId);
     onRotaSelecionada?.(mapId);
     setEraId(eraForMapId(mapId));
     setSelected(null);
@@ -1425,7 +1461,43 @@ export function SatelliteAtlasView({
                 <p className="text-[11px] font-bold uppercase tracking-wide text-stone-500">
                   Animação da rota · {era.shortLabel}
                 </p>
-                <p className="mt-0.5 text-sm font-bold leading-snug text-stone-900">
+                <div
+                  className="mt-1.5 flex flex-wrap gap-1.5"
+                  role="group"
+                  aria-label="Escolher a rota para animar"
+                >
+                  {ALL_JOURNEYS.map((journey) => (
+                    <button
+                      key={journey.id}
+                      type="button"
+                      aria-pressed={journey.id === animJourney.id}
+                      onClick={() => {
+                        setAnimRotaId(journey.id);
+                        setSelectedMapId(journey.id);
+                        setEraId(eraForMapId(journey.id));
+                        setSelected(null);
+                      }}
+                      className="flex min-h-[36px] items-center gap-1.5 rounded-full border px-2.5 text-xs font-bold"
+                      style={{
+                        borderColor: journey.color,
+                        background:
+                          journey.id === animJourney.id ? journey.color : '#ffffff',
+                        color: journey.id === animJourney.id ? '#ffffff' : '#292524',
+                      }}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="inline-block h-[5px] w-4 rounded-full"
+                        style={{
+                          background:
+                            journey.id === animJourney.id ? '#ffffff' : journey.color,
+                        }}
+                      />
+                      {journey.shortTitle}
+                    </button>
+                  ))}
+                </div>
+                <p className="mt-1.5 text-sm font-bold leading-snug text-stone-900">
                   {animJourney.title}
                 </p>
                 <div className="mt-2 flex items-center gap-2">
@@ -1520,9 +1592,7 @@ export function SatelliteAtlasView({
                   Animação da rota · {era.shortLabel}
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-stone-700">
-                  {era.status === 'em-preparacao'
-                    ? 'Esta era ainda não tem rota animável neste mapa — está em preparação, sem traçado fingido. Escolha uma era com rota pronta no seletor abaixo, como Patriarcas, Êxodo, Jesus ou Atos.'
-                    : 'Escolha uma viagem de Paulo no seletor de rotas para animar uma de cada vez, com a câmera acompanhando.'}
+                  {'Escolha uma rota — Abraão, Êxodo, Jesus ou uma viagem de Paulo — para animar com a câmera acompanhando.'}
                 </p>
               </>
             )}
@@ -1853,9 +1923,6 @@ export function SatelliteAtlasView({
               <div className="flex items-baseline justify-between gap-2">
                 <span className="min-w-0 truncate text-[13px] font-bold">
                   {era.label}
-                  {era.status === 'em-preparacao' ? (
-                    <span style={{ color: 'var(--dalet-ink-muted)' }}> · em preparação</span>
-                  ) : null}
                 </span>
                 <span
                   className="shrink-0 text-[11px] font-medium"
@@ -1901,7 +1968,7 @@ export function SatelliteAtlasView({
             aria-expanded={sheetExpanded}
             aria-label={sheetExpanded ? 'Recolher o cartão' : 'Expandir o cartão'}
             onClick={() => setSheetExpanded((value) => !value)}
-            className={`flex w-full shrink-0 flex-col items-center px-4 pb-1 pt-1 ${selected && isWeb && !modoLinhaTempo ? 'hidden' : ''}`}
+            className={`flex w-full shrink-0 flex-col items-center px-4 pb-1 pt-1 ${modoLinhaTempo || (selected && isWeb) ? 'hidden' : ''}`}
           >
             <span
               aria-hidden
@@ -1933,7 +2000,7 @@ export function SatelliteAtlasView({
             )}
           </button>
 
-          <div className={`min-h-0 overflow-y-auto px-4 pb-4 ${sheetExpanded || (selected && isWeb && !modoLinhaTempo) ? '' : 'hidden'}`}>
+          <div className={`min-h-0 overflow-y-auto px-4 pb-4 ${!modoLinhaTempo && (sheetExpanded || (selected && isWeb)) ? '' : 'hidden'}`}>
             {selected && !modoLinhaTempo ? (
               <div>
                 <div className="flex items-start justify-between gap-3">
@@ -2039,7 +2106,7 @@ export function SatelliteAtlasView({
                       className="mt-3 text-[11px] font-medium"
                       style={{ color: 'var(--dalet-ink-muted)' }}
                     >
-                      Raio-X: resumo nosso · não revisado. Toque numa referência para abrir no Leitor.
+                      Toque numa referência para abrir a passagem no Leitor.
                     </p>
                   </div>
                 ) : null}

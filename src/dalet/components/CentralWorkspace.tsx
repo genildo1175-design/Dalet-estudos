@@ -126,7 +126,7 @@ export function CentralWorkspace({
           fallback={
             <LoadingState
               title={`Carregando ${activeModule.label}`}
-              description="O módulo está sendo carregado sob demanda na área central."
+              description="Carregando…"
             />
           }
         >

@@ -161,10 +161,10 @@ export const HEBREW_MASORETIC_SIGNS: MasoreticSignItem[] = [
 ];
 
 export const HEBREW_ROOTS_DEMO: HebrewRootDemo[] = [
-  { id: 'hroot-1', root: 'ב-ר-א', transliteration: 'b-r-ʼ', patternHint: 'Raiz trilítera verbal (demonstração)', demoGloss: 'Criar, formar (amostra demonstrativa)', isDemonstrative: true },
-  { id: 'hroot-2', root: 'ד-ב-ר', transliteration: 'd-b-r', patternHint: 'Raiz trilítera verbal/nominal (demonstração)', demoGloss: 'Falar; palavra, assunto (amostra demonstrativa)', isDemonstrative: true },
-  { id: 'hroot-3', root: 'ש-מ-ר', transliteration: 'š-m-r', patternHint: 'Raiz trilítera verbal (demonstração)', demoGloss: 'Guardar, observar, preservar (amostra demonstrativa)', isDemonstrative: true },
-  { id: 'hroot-4', root: 'ה-ל-ך', transliteration: 'h-l-k', patternHint: 'Raiz trilítera verbal (demonstração)', demoGloss: 'Andar, caminhar, proceder (amostra demonstrativa)', isDemonstrative: true },
+  { id: 'hroot-1', root: 'ב-ר-א', transliteration: 'b-r-ʼ', patternHint: 'Raiz trilítera verbal (exemplo)', demoGloss: 'Criar, formar (exemplo)', isDemonstrative: true },
+  { id: 'hroot-2', root: 'ד-ב-ר', transliteration: 'd-b-r', patternHint: 'Raiz trilítera verbal/nominal (exemplo)', demoGloss: 'Falar; palavra, assunto (exemplo)', isDemonstrative: true },
+  { id: 'hroot-3', root: 'ש-מ-ר', transliteration: 'š-m-r', patternHint: 'Raiz trilítera verbal (exemplo)', demoGloss: 'Guardar, observar, preservar (exemplo)', isDemonstrative: true },
+  { id: 'hroot-4', root: 'ה-ל-ך', transliteration: 'h-l-k', patternHint: 'Raiz trilítera verbal (exemplo)', demoGloss: 'Andar, caminhar, proceder (exemplo)', isDemonstrative: true },
 ];
 
 /**
@@ -239,7 +239,7 @@ export const GREEK_GRAMMAR_STRUCTURES: GreekGrammarRow[] = [
     category: 'Flexão',
     topic: 'Flexões e desinências morfológicas',
     paradigmElements: 'Desinências nominais de caso/número · Aumento silábico/temporal · Reduplicação · Desinências pessoais primárias e secundárias',
-    structuralNotes: 'Estrutura preparada para integração com analisador morfológico confiável (ex.: MorphGNT / SBLGNT).',
+    structuralNotes: 'Análise morfológica com MorphGNT / SBLGNT.',
   },
 ];
 
@@ -249,9 +249,9 @@ export const LAB_SAMPLE_WORDS: LabBiblicalWordSample[] = [
     area: 'hebraico',
     word: 'דָּבָר',
     transliteration: 'dābār',
-    grammarHint: 'Substantivo masculino singular (demonstração)',
-    demoReference: 'Salmos 119:105 (amostra)',
-    demoGloss: 'Palavra, assunto (conteúdo demonstrativo)',
+    grammarHint: 'Substantivo masculino singular (exemplo)',
+    demoReference: 'Salmos 119:105 (exemplo)',
+    demoGloss: 'Palavra, assunto (exemplo)',
     isDemonstrative: true,
   },
   {
@@ -259,9 +259,9 @@ export const LAB_SAMPLE_WORDS: LabBiblicalWordSample[] = [
     area: 'hebraico',
     word: 'בְּרֵאשִׁית',
     transliteration: 'bərēʼšît',
-    grammarHint: 'Preposição inseparável בְּ + substantivo feminino (demonstração)',
-    demoReference: 'Gênesis 1:1 (amostra)',
-    demoGloss: 'No princípio (conteúdo demonstrativo)',
+    grammarHint: 'Preposição inseparável בְּ + substantivo feminino (exemplo)',
+    demoReference: 'Gênesis 1:1 (exemplo)',
+    demoGloss: 'No princípio (exemplo)',
     isDemonstrative: true,
   },
   {
@@ -269,9 +269,9 @@ export const LAB_SAMPLE_WORDS: LabBiblicalWordSample[] = [
     area: 'grego',
     word: 'λόγος',
     transliteration: 'lógos',
-    grammarHint: 'Substantivo masculino nominativo singular, 2ª declinação (demonstração)',
-    demoReference: 'João 1:1 (amostra)',
-    demoGloss: 'Palavra, verbo (conteúdo demonstrativo)',
+    grammarHint: 'Substantivo masculino nominativo singular, 2ª declinação (exemplo)',
+    demoReference: 'João 1:1 (exemplo)',
+    demoGloss: 'Palavra, verbo (exemplo)',
     isDemonstrative: true,
   },
   {
@@ -279,9 +279,9 @@ export const LAB_SAMPLE_WORDS: LabBiblicalWordSample[] = [
     area: 'grego',
     word: 'χάρις',
     transliteration: 'cháris',
-    grammarHint: 'Substantivo feminino nominativo singular, 3ª declinação (demonstração)',
-    demoReference: 'Efésios 2:8 (amostra)',
-    demoGloss: 'Graça, favor (conteúdo demonstrativo)',
+    grammarHint: 'Substantivo feminino nominativo singular, 3ª declinação (exemplo)',
+    demoReference: 'Efésios 2:8 (exemplo)',
+    demoGloss: 'Graça, favor (exemplo)',
     isDemonstrative: true,
   },
 ];
@@ -350,16 +350,16 @@ export function buildAllLabDetailItems(): LabDetailItem[] {
     kind: 'hebrew-root',
     title: `Raiz ${r.root}`,
     glyph: r.root,
-    subtitle: 'Amostra demonstrativa de raiz hebraica',
+    subtitle: 'Exemplo de raiz hebraica',
     transliteration: r.transliteration,
     classification: r.patternHint,
     isDemonstrativeSample: true,
     details: [
       { label: 'Consoantes radicais', value: r.root },
       { label: 'Transliteração', value: r.transliteration },
-      { label: 'Glosa demonstrativa', value: r.demoGloss },
+      { label: 'Significado (exemplo)', value: r.demoGloss },
     ],
-    notes: 'Conteúdo demonstrativo preparado para integração com base morfológica hebraica confiável.',
+    notes: 'Exemplo de análise morfológica hebraica.',
   }));
 
   const greekLetters: LabDetailItem[] = GREEK_ALPHABET.map((g) => ({
@@ -421,17 +421,17 @@ export function buildAllLabDetailItems(): LabDetailItem[] {
     kind: 'sample-word',
     title: w.word,
     glyph: w.word,
-    subtitle: `Exemplo demonstrativo · ${w.demoReference}`,
+    subtitle: `Exemplo · ${w.demoReference}`,
     transliteration: w.transliteration,
     classification: w.grammarHint,
     isDemonstrativeSample: true,
     details: [
       { label: 'Palavra', value: w.word },
       { label: 'Transliteração', value: w.transliteration },
-      { label: 'Análise demonstrativa', value: w.grammarHint },
-      { label: 'Glosa demonstrativa', value: w.demoGloss },
+      { label: 'Análise (exemplo)', value: w.grammarHint },
+      { label: 'Significado (exemplo)', value: w.demoGloss },
     ],
-    notes: 'Exemplo demonstrativo exibido apenas para ilustrar o layout até a conexão com base linguística confiável.',
+    notes: 'Exemplo de análise da palavra.',
   }));
 
   return [

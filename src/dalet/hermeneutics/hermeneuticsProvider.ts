@@ -21,9 +21,9 @@ const SPECIMEN_DOSSIERS: Record<
     testament: 'AT',
     isDemonstrativeSpecimen: true,
     passageText:
-      '[Demonstração estrutural] O SENHOR é o meu pastor; nada me faltará.  |  יְהוָה רֹעִי לֹא אֶחְסָר',
+      '[Exemplo] O SENHOR é o meu pastor; nada me faltará.  |  יְהוָה רֹעִי לֹא אֶחְסָר',
     textNotice:
-      'Dossiê demonstrativo acadêmico exibido até a conexão com textos bíblicos e bases hermenêuticas no Supabase.',
+      'Dossiê de exemplo, enquanto o acervo completo não está disponível.',
     contextLayers: {
       immediateContext:
         'Cláusula inaugural do Salmo 23 (vv. 1–6). Estabelece a tese de suficiência (lōʾ ʾeḥsār, "não terei falta") desdobrada nas imagens pastoris dos vv. 2–4 (pastos, águas, veredas, vale escuro) e na hospitalidade real dos vv. 5–6 (mesa preparada, cálice, casa de YHWH).',
@@ -232,9 +232,9 @@ const SPECIMEN_DOSSIERS: Record<
     testament: 'NT',
     isDemonstrativeSpecimen: true,
     passageText:
-      '[Demonstração estrutural] E disse: Um certo homem tinha dois filhos.  |  Εἶπεν δέ· Ἄνθρωπός τις εἶχεν δύο υἱούς.',
+      '[Exemplo] E disse: Um certo homem tinha dois filhos.  |  Εἶπεν δέ· Ἄνθρωπός τις εἶχεν δύο υἱούς.',
     textNotice:
-      'Dossiê demonstrativo acadêmico exibido até a conexão com textos bíblicos e bases hermenêuticas no Supabase.',
+      'Dossiê de exemplo, enquanto o acervo completo não está disponível.',
     contextLayers: {
       immediateContext:
         'Abertura da terceira parábola de Lucas 15 (vv. 11–32), respondendo diretamente à murmuração dos fariseus e escribas em Lc 15:1–2 contra Jesus por acolher publicanos e pecadores e comer com eles.',
@@ -400,9 +400,9 @@ const SPECIMEN_DOSSIERS: Record<
     testament: 'AT',
     isDemonstrativeSpecimen: true,
     passageText:
-      '[Demonstração estrutural] Portanto o mesmo Senhor vos dará um sinal: eis que a virgem/jovem conceberá, e dará à luz um filho, e lhe chamará Emanuel.  |  לָכֵן יִתֵּן אֲדֹנָי הוּא לָכֶם אוֹת הִנֵּה הָעַלְמָה הָרָה וְיֹלֶדֶת בֵּן וְקָרָאת שְׁמוֹ עִמָּנוּ אֵל',
+      '[Exemplo] Portanto o mesmo Senhor vos dará um sinal: eis que a virgem/jovem conceberá, e dará à luz um filho, e lhe chamará Emanuel.  |  לָכֵן יִתֵּן אֲדֹנָי הוּא לָכֶם אוֹת הִנֵּה הָעַלְמָה הָרָה וְיֹלֶדֶת בֵּן וְקָרָאת שְׁמוֹ עִמָּנוּ אֵל',
     textNotice:
-      'Dossiê demonstrativo acadêmico exibido até a conexão com textos bíblicos e bases hermenêuticas no Supabase.',
+      'Dossiê de exemplo, enquanto o acervo completo não está disponível.',
     contextLayers: {
       immediateContext:
         'Pronunciado durante o encontro de Isaías com o rei Acaz de Judá junto ao aqueduto do tanque superior (Is 7:3). Diante da recusa de Acaz em pedir um sinal (7:11–12), o profeta anuncia o nascimento de uma criança cujo crescimento marcará o colapso dos reinos invasores antes da maturidade moral do menino (7:15–16).',
@@ -588,9 +588,9 @@ const SPECIMEN_DOSSIERS: Record<
     testament: 'NT',
     isDemonstrativeSpecimen: true,
     passageText:
-      '[Demonstração estrutural] E virei-me para ver quem falava comigo. E, virando-me, vi sete castiçais de ouro.  |  Καὶ ἐπέστρεψα βλέπειν τὴν φωνὴν ἥτις ἐλάλει μετ᾽ ἐμοῦ· καὶ ἐπιστρέψας εἶδον ἑπτὰ λυχνίας χρυσᾶς,',
+      '[Exemplo] E virei-me para ver quem falava comigo. E, virando-me, vi sete castiçais de ouro.  |  Καὶ ἐπέστρεψα βλέπειν τὴν φωνὴν ἥτις ἐλάλει μετ᾽ ἐμοῦ· καὶ ἐπιστρέψας εἶδον ἑπτὰ λυχνίας χρυσᾶς,',
     textNotice:
-      'Dossiê demonstrativo acadêmico exibido até a conexão com textos bíblicos e bases hermenêuticas no Supabase.',
+      'Dossiê de exemplo, enquanto o acervo completo não está disponível.',
     contextLayers: {
       immediateContext:
         'Inicia a visão inaugural do Cristo glorificado em Patmos (Ap 1:12–20), imediatamente após a audição da voz semelhante a trombeta que ordena escrever às sete igrejas da Ásia (1:10–11).',
@@ -777,8 +777,8 @@ function buildStructuralTemplateDossier(
     supabaseConnected,
     passageText: `Passagem selecionada para investigação hermenêutica: ${reference} (${book.testament}).`,
     textNotice: supabaseConnected
-      ? 'Nenhum dossiê hermenêutico pré-carregado foi encontrado para esta referência no Supabase. Organize abaixo sua investigação distinguindo os 4 níveis epistêmicos.'
-      : 'Sem conexão com a base textual no Supabase, o Laboratório não fabrica dados históricos nem inventa interpretações como fatos. Selecione Salmos 23:1, Lucas 15:11, Isaías 7:14 ou Apocalipse 1:12 para ver dossiês demonstrativos completos, ou estruture sua própria investigação abaixo.',
+      ? 'Nenhum dossiê hermenêutico para esta referência. Organize abaixo sua investigação distinguindo os 4 níveis.'
+      : 'Sem o texto disponível agora, o Laboratório não fabrica dados nem interpretações. Selecione Salmos 23:1, Lucas 15:11, Isaías 7:14 ou Apocalipse 1:12 para ver dossiês de exemplo, ou estruture sua própria investigação abaixo.',
     contextLayers: {
       immediateContext:
         'Delimite os versículos anteriores e posteriores da perícope e identifique o argumento central em curso.',
@@ -908,8 +908,8 @@ export function createHermeneuticsProvider(): HermeneuticsDataProvider {
             : res.status === 429
               ? 'O limite de perguntas à IA foi atingido por agora. Tente de novo mais tarde.'
               : res.status === 503
-                ? 'A IA ainda não está ligada neste ambiente. O restante do Dalet continua funcionando normalmente.'
-                : 'A IA não respondeu agora. Tente de novo em instantes; se continuar, avise quem cuida do app.';
+                ? 'O assistente de IA está indisponível no momento. O restante do Dalet continua funcionando.'
+                : 'A IA não respondeu agora. Tente de novo em instantes.';
         throw new Error(message);
       }
 

@@ -101,8 +101,8 @@ export function StrongEntryDetailView({
               <span aria-hidden="true">·</span>
               <span>
                 {entry.isDemonstrativeSample
-                  ? 'Amostra demonstrativa'
-                  : 'Base Strong completa'}
+                  ? 'Exemplo'
+                  : 'Dicionário Strong completo'}
               </span>
             </div>
 
@@ -226,7 +226,7 @@ export function StrongEntryDetailView({
             </h3>
             <p className="text-sm text-[var(--dalet-ink-muted)]">
               {entry.isDemonstrativeSample
-                ? 'Lista demonstrativa de passagens com acesso direto ao Leitor Bíblico.'
+                ? 'Exemplos de passagens com acesso direto ao Leitor Bíblico.'
                 : entry.occurrencesCount !== undefined
                   ? `Este verbete ocorre ${entry.occurrencesCount.toLocaleString('pt-BR')} ${entry.occurrencesCount === 1 ? 'vez' : 'vezes'} no texto original (contagem do interlinear completo).`
                   : 'Passagens onde o verbete ocorre no texto original.'}
@@ -318,7 +318,7 @@ export function StrongEntryDetailView({
           </div>
         ) : (
           <p className="text-base text-[var(--dalet-ink-muted)]">
-            Ainda não há dados de derivação conectados para {entry.code}.
+            Ainda não há dados de derivação para {entry.code}.
           </p>
         )}
       </section>

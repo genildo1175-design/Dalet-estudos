@@ -10,7 +10,7 @@ export default function GregoBiblicoModule({
       code="INS-04"
       discipline="Língua Original · Novo Testamento"
       title="Grego Bíblico"
-      subtitle="Página demonstrativa dedicada ao estudo do grego koiné, análise morfossintática, particípios, modos verbais e variantes textuais."
+      subtitle="Estudo do grego koiné: análise morfossintática, particípios, modos verbais e variantes textuais."
       iconName="lexicon"
       onNavigateHome={() => onNavigateModule('inicio')}
       onOpenContextPanel={onOpenContextPanel}
@@ -18,7 +18,7 @@ export default function GregoBiblicoModule({
         <section className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-6 sm:p-8 space-y-4">
           <div className="flex items-center justify-between gap-4 pb-4 border-b border-[var(--dalet-border)]">
             <span className="text-xs font-medium text-[var(--dalet-ink-subtle)]">
-              Amostra tipográfica politônica · Grego Koiné
+              Grego Koiné politônico
             </span>
             <span className="font-dalet-mono text-xs text-[var(--dalet-gold-700)]">
               lang="el"

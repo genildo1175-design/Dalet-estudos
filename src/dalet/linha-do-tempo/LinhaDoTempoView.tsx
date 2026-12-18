@@ -13,11 +13,11 @@ import type {
   LinhaDoTempoProps,
   ModeloLinhaTempo,
 } from './contracts';
-import { ERAS, EVENTOS, MAPA_IDS_ANTIGOS, SELO_PILOTO } from './dados';
+import { ERAS, EVENTOS, MAPA_IDS_ANTIGOS } from './dados';
 import { filtrarEventos, resolverEvento } from './motor';
 import { PerspectivaTempo } from './PerspectivaTempo';
 import { CartaoEventoTempo } from './CartaoEventoTempo';
-import { CAPA_MODULO, SELO_ILUSTRACAO_IA } from './imagens';
+import { CAPA_MODULO } from './imagens';
 
 const CHAVE_MODELO = 'dalet-linha-tempo-modelo-v1';
 
@@ -97,7 +97,7 @@ export function LinhaDoTempoView({
   };
 
   return (
-    <div className="mx-auto w-full max-w-[1100px] overflow-x-hidden px-4 py-5 sm:px-6">
+    <div className="mx-auto w-full max-w-[1440px] overflow-x-hidden px-2 py-4 sm:px-5">
       <figure className="relative mb-4 overflow-hidden rounded-3xl">
         <img
           src={CAPA_MODULO}
@@ -106,9 +106,6 @@ export function LinhaDoTempoView({
           decoding="async"
           className="h-[132px] w-full object-cover sm:h-[168px]"
         />
-        <span className="absolute bottom-2 left-2 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-bold text-amber-100">
-          {SELO_ILUSTRACAO_IA}
-        </span>
       </figure>
       <header className="space-y-2">
         <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8B6B2B]">
@@ -116,9 +113,9 @@ export function LinhaDoTempoView({
         </p>
         <h2 className="text-2xl font-bold text-[#24301D]">Linha do Tempo Bíblica</h2>
         <p className="max-w-[760px] text-sm leading-relaxed text-[#374151]">
-          {ERAS.length} eras e {EVENTOS.length} eventos fichados neste piloto,
-          com reis, juízes, profetas, guerras, profecias e o exílio em detalhe.
-          {' '}{SELO_PILOTO}
+          Patriarcas, juízes, reis, profetas, guerras, o exílio e o
+          retorno, Jesus, a igreja em Atos, a Reforma e os dias de hoje —
+          no mapa, com as rotas animadas, ou em perspectiva, card a card.
         </p>
       </header>
 
@@ -198,13 +195,14 @@ export function LinhaDoTempoView({
         ))}
       </div>
 
-      <section className="mt-2 rounded-2xl border border-[#E5E7EB] bg-[#FBFBF7] p-3 sm:p-4">
+      <section className="mt-2 rounded-2xl border border-[#E5E7EB] bg-[#FBFBF7] p-1.5 sm:p-3">
         {modelo === 'mapa' ? (
           <>
-            <p className="mb-2 text-sm text-[#4B5563]">
-              O mesmo mapa do Atlas e da tela do texto bíblico — Mapa,
-              Relevo ou Satélite, com as {ERAS.length} eras no seletor do
-              mapa e a rota se desenhando com a câmera acompanhando.
+            <p className="mb-2 px-1 text-sm text-[#4B5563]">
+              Todas as rotas no mapa, cada uma na sua cor: Abraão, o
+              Êxodo, Jesus e as viagens de Paulo. Escolha uma rota para
+              animar, com a câmera acompanhando, e toque num ponto para
+              abrir a ficha daquele lugar.
             </p>
             {ponte.renderMapa ? (
               (ponte.renderMapa({
@@ -237,8 +235,7 @@ export function LinhaDoTempoView({
       {/* Lista de eventos do filtro */}
       <section className="mt-5" aria-label="Eventos da linha do tempo">
         <h3 className="text-base font-bold text-[#24301D]">
-          {eventos.length} evento(s)
-          {eraId !== 'todas' ? ` em ${eraPorId.get(eraId)?.titulo}` : ''}
+          {eraId !== 'todas' ? eraPorId.get(eraId)?.titulo : 'Todos os eventos'}
         </h3>
         {eventos.length === 0 ? (
           <p className="mt-2 rounded-xl border border-[#E5E7EB] bg-white p-4 text-sm">
@@ -300,7 +297,6 @@ export function LinhaDoTempoView({
                 : undefined
             }
           />
-          <p className="shrink-0 px-4 pb-3 text-xs text-[#6B7280]">{SELO_PILOTO}</p>
         </section>
       )}
     </div>

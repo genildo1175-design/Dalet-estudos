@@ -186,7 +186,7 @@ export default function DicionarioStrongModule({
         setRemoteEntries(entries);
         setDataSource('supabase');
         setRemoteNotice(
-          `${totalCount.toLocaleString('pt-BR')} ${totalCount === 1 ? 'verbete' : 'verbetes'} na base Strong.`,
+          `${totalCount.toLocaleString('pt-BR')} ${totalCount === 1 ? 'verbete' : 'verbetes'} no dicionário Strong.`,
         );
         // Código digitado que não veio na página: busca direta na base.
         const parsed = parseStrongCode(searchQuery, activeArea);
@@ -211,7 +211,7 @@ export default function DicionarioStrongModule({
         setRemoteDirectEntry(null);
         setDataSource('demo');
         setRemoteNotice(
-          'A base Strong não respondeu; exibindo as amostras demonstrativas como fallback.',
+          'O dicionário Strong não respondeu; exibindo verbetes de exemplo.',
         );
       })
       .finally(() => {
@@ -362,8 +362,8 @@ export default function DicionarioStrongModule({
             <p className="text-sm sm:text-[15px] leading-relaxed break-words text-[var(--dalet-ink-muted)]">
               Pesquise por código Strong, palavra original ou significado em português.{' '}
               {usingSupabase
-                ? 'Base Strong completa conectada (14.197 verbetes, hebraico e grego). Os verbetes já traduzidos mostram a definição em português com o selo “traduzida por IA — não revisada”; os demais seguem no inglês original de Strong.'
-                : 'Entradas exibem amostras demonstrativas identificadas até a integração com a base Strong.'}
+                ? 'Dicionário Strong completo, em hebraico e grego. As definições em português trazem a indicação “traduzida por IA — não revisada”; as demais seguem no inglês original de Strong.'
+                : 'Estes verbetes são exemplos, enquanto o dicionário completo não responde.'}
             </p>
           </div>
 
@@ -453,7 +453,7 @@ export default function DicionarioStrongModule({
 
       {isLoadingRemote && (
         <p className="text-xs text-[var(--dalet-ink-muted)]" role="status">
-          Consultando a base Strong…
+          Consultando o dicionário Strong…
         </p>
       )}
 
@@ -463,7 +463,7 @@ export default function DicionarioStrongModule({
             <span className="font-dalet-mono font-semibold text-[var(--dalet-gold-700)]">
               {selectedCode}
             </span>{' '}
-            é um código válido, mas não existe na base Strong — esse número
+            é um código válido, mas não existe no dicionário Strong — esse número
             nunca foi atribuído por Strong (ex.: G2717 e G3203–G3302).
           </p>
         </section>
@@ -478,8 +478,8 @@ export default function DicionarioStrongModule({
             </p>
             <p className="text-sm text-[var(--dalet-ink-muted)]">
               {usingSupabase
-                ? `Abrir a ficha completa de ${directParsedEntry.code} na base Strong.`
-                : `Abra a página individual estrutural para ${directParsedEntry.code} (aguardando dicionário licenciado, sem definição inventada).`}
+                ? `Abrir a ficha completa de ${directParsedEntry.code} no dicionário Strong.`
+                : `Abra a ficha de ${directParsedEntry.code}.`}
             </p>
           </div>
           <DaletButton
@@ -506,13 +506,13 @@ export default function DicionarioStrongModule({
               id="strong-entries-heading"
               className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]"
             >
-              {usingSupabase ? 'Entradas lexicais' : 'Entradas lexicais demonstrativas'}
+              {usingSupabase ? 'Entradas lexicais' : 'Entradas lexicais de exemplo'}
             </h3>
           </div>
 
           <span className="min-w-0 font-dalet-mono text-xs break-words text-[var(--dalet-ink-subtle)]">
             {entries.length} {entries.length === 1 ? 'entrada' : 'entradas'}{' '}
-            {usingSupabase ? 'na base' : 'na amostra'}
+            {usingSupabase ? 'no acervo' : 'de exemplo'}
             {remoteNotice ? ` · ${remoteNotice}` : ''}
           </span>
         </div>
@@ -562,7 +562,7 @@ export default function DicionarioStrongModule({
                     <span className="min-w-0 font-dalet-mono text-xs break-words text-[var(--dalet-ink-subtle)]">
                       {(entry.occurrencesCount ?? entry.occurrences.length).toLocaleString('pt-BR')}{' '}
                       {(entry.occurrencesCount ?? entry.occurrences.length) === 1 ? 'ocorrência' : 'ocorrências'}
-                      {entry.isDemonstrativeSample ? ' demo' : ''}
+                      {entry.isDemonstrativeSample ? ' · exemplo' : ''}
                     </span>
 
                     <DaletButton
@@ -580,7 +580,7 @@ export default function DicionarioStrongModule({
           </div>
         ) : (
           <EmptyState
-            title="Nenhuma entrada encontrada na amostra"
+            title="Nenhuma entrada encontrada"
             description={
               activeArea === 'hebraico'
                 ? 'Você também pode digitar qualquer código válido de H0001 até H8674 (ex.: H0430) para abrir a ficha estrutural correspondente.'

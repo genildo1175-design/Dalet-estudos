@@ -51,11 +51,11 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
     originalWord: 'אָב',
     scriptText: 'אָב',
     transliteration: 'ʼāb',
-    pronunciation: 'av (demonstração fonética)',
-    rootInfo: 'Raiz primária semítica (estrutura demonstrativa)',
+    pronunciation: 'av (pronúncia de exemplo)',
+    rootInfo: 'Raiz primária semítica (exemplo)',
     partOfSpeech: 'Substantivo masculino',
     definition:
-      '[Demonstração estrutural] Termo referente a pai, ancestral, fundador ou cabeça de família. A definição integral depende da integração com dicionário licenciado.',
+      '[Exemplo] Termo referente a pai, ancestral, fundador ou cabeça de família. Verbete completo em breve.',
     occurrences: [
       {
         id: 'occ-h0001-1',
@@ -63,7 +63,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
         bookName: 'Gênesis',
         chapter: 2,
         verse: 24,
-        snippetNote: 'Ocorrência estrutural demonstrativa no Pentateuco.',
+        snippetNote: 'Ocorrência (exemplo) no Pentateuco.',
       },
       {
         id: 'occ-h0001-2',
@@ -71,7 +71,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
         bookName: 'Êxodo',
         chapter: 20,
         verse: 12,
-        snippetNote: 'Ocorrência estrutural demonstrativa no Decálogo.',
+        snippetNote: 'Ocorrência (exemplo) no Decálogo.',
       },
     ],
     derivedWords: [
@@ -79,12 +79,12 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
         code: 'H0002',
         originalWord: 'אַב',
         transliteration: 'ʼab',
-        relationLabel: 'Correspondente aramaico (demonstração)',
+        relationLabel: 'Correspondente aramaico (exemplo)',
       },
     ],
     isDemonstrativeSample: true,
     sourceNotice:
-      'Entrada demonstrativa para exibição da estrutura lexical. Aguardando integração com dicionário hebraico licenciado.',
+      'Verbete de exemplo; dicionário completo em breve.',
   },
   {
     code: 'H1254',
@@ -93,11 +93,11 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
     originalWord: 'בָּרָא',
     scriptText: 'בָּרָא',
     transliteration: 'bārāʼ',
-    pronunciation: 'ba-rá (demonstração fonética)',
+    pronunciation: 'ba-rá (pronúncia de exemplo)',
     rootInfo: 'Raiz verbal trilítera ב-ר-א (b-r-ʼ)',
     partOfSpeech: 'Verbo',
     definition:
-      '[Demonstração estrutural] Verbo associado a criar, formar ou produzir algo novo. O verbete completo será carregado após integração com base léxica licenciada.',
+      '[Exemplo] Verbo associado a criar, formar ou produzir algo novo. Verbete completo em breve.',
     occurrences: [
       {
         id: 'occ-h1254-1',
@@ -105,7 +105,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
         bookName: 'Gênesis',
         chapter: 1,
         verse: 1,
-        snippetNote: 'Ocorrência estrutural demonstrativa na narrativa da criação.',
+        snippetNote: 'Ocorrência (exemplo) na narrativa da criação.',
       },
       {
         id: 'occ-h1254-2',
@@ -113,7 +113,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
         bookName: 'Isaías',
         chapter: 40,
         verse: 28,
-        snippetNote: 'Ocorrência estrutural demonstrativa nos escritos proféticos.',
+        snippetNote: 'Ocorrência (exemplo) nos escritos proféticos.',
       },
     ],
     derivedWords: [
@@ -121,12 +121,12 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
         code: 'H1278',
         originalWord: 'בְּרִיאָה',
         transliteration: 'bərîʼâ',
-        relationLabel: 'Derivação nominal (demonstração)',
+        relationLabel: 'Derivação nominal (exemplo)',
       },
     ],
     isDemonstrativeSample: true,
     sourceNotice:
-      'Entrada demonstrativa para exibição da estrutura lexical. Aguardando integração com dicionário hebraico licenciado.',
+      'Verbete de exemplo; dicionário completo em breve.',
   },
   {
     code: 'H1696',
@@ -135,11 +135,11 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
     originalWord: 'דָּבַר',
     scriptText: 'דָּבַר',
     transliteration: 'dābar',
-    pronunciation: 'da-var (demonstração fonética)',
+    pronunciation: 'da-var (pronúncia de exemplo)',
     rootInfo: 'Raiz verbal primária ד-ב-ר (d-b-r)',
     partOfSpeech: 'Verbo',
     definition:
-      '[Demonstração estrutural] Verbo ligado ao ato de falar, declarar ou pronunciar palavras. Conteúdo provisório até conexão com dicionário licenciado.',
+      '[Exemplo] Verbo ligado ao ato de falar, declarar ou pronunciar palavras. Conteúdo provisório até conexão com dicionário licenciado.',
     occurrences: [
       {
         id: 'occ-h1696-1',
@@ -147,7 +147,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
         bookName: 'Êxodo',
         chapter: 20,
         verse: 1,
-        snippetNote: 'Ocorrência estrutural demonstrativa.',
+        snippetNote: 'Ocorrência (exemplo).',
       },
     ],
     derivedWords: [
@@ -160,7 +160,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
     ],
     isDemonstrativeSample: true,
     sourceNotice:
-      'Entrada demonstrativa para exibição da estrutura lexical. Aguardando integração com dicionário hebraico licenciado.',
+      'Verbete de exemplo; dicionário completo em breve.',
   },
   {
     code: 'H1697',
@@ -169,12 +169,12 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
     originalWord: 'דָּבָר',
     scriptText: 'דָּבָר',
     transliteration: 'dābār',
-    pronunciation: 'da-vár (demonstração fonética)',
+    pronunciation: 'da-vár (pronúncia de exemplo)',
     rootInfo: 'Derivado da raiz ד-ב-ר (H1696)',
     rootCode: 'H1696',
     partOfSpeech: 'Substantivo masculino',
     definition:
-      '[Demonstração estrutural] Palavra, fala, assunto, decreto ou acontecimento. Definição técnica integral será exibida via dicionário licenciado.',
+      '[Exemplo] Palavra, fala, assunto, decreto ou acontecimento. Definição técnica integral será exibida via dicionário licenciado.',
     occurrences: [
       {
         id: 'occ-h1697-1',
@@ -182,7 +182,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
         bookName: 'Salmos',
         chapter: 119,
         verse: 105,
-        snippetNote: 'Ocorrência estrutural demonstrativa na literatura poética.',
+        snippetNote: 'Ocorrência (exemplo) na literatura poética.',
       },
       {
         id: 'occ-h1697-2',
@@ -190,7 +190,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
         bookName: 'Isaías',
         chapter: 40,
         verse: 8,
-        snippetNote: 'Ocorrência estrutural demonstrativa nos Profetas Maiores.',
+        snippetNote: 'Ocorrência (exemplo) nos Profetas Maiores.',
       },
     ],
     derivedWords: [
@@ -203,7 +203,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
     ],
     isDemonstrativeSample: true,
     sourceNotice:
-      'Entrada demonstrativa para exibição da estrutura lexical. Aguardando integração com dicionário hebraico licenciado.',
+      'Verbete de exemplo; dicionário completo em breve.',
   },
 
   // Grego (G0001 - G5624)
@@ -214,12 +214,12 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
     originalWord: 'ἀγάπη',
     scriptText: 'ἀγάπη',
     transliteration: 'agápē',
-    pronunciation: 'a-gá-pê (demonstração fonética)',
+    pronunciation: 'a-gá-pê (pronúncia de exemplo)',
     rootInfo: 'Relacionado ao radical verbal ἀγαπάω (G0025)',
     rootCode: 'G0025',
     partOfSpeech: 'Substantivo feminino',
     definition:
-      '[Demonstração estrutural] Amor abnegado, benevolência, afeição deliberada. A definição lexicográfica completa aguarda base licenciada.',
+      '[Exemplo] Amor abnegado, benevolência, afeição deliberada. A definição lexicográfica completa aguarda base licenciada.',
     occurrences: [
       {
         id: 'occ-g0026-1',
@@ -227,7 +227,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
         bookName: '1 Coríntios',
         chapter: 13,
         verse: 4,
-        snippetNote: 'Ocorrência estrutural demonstrativa nas Cartas de Paulo.',
+        snippetNote: 'Ocorrência (exemplo) nas Cartas de Paulo.',
       },
       {
         id: 'occ-g0026-2',
@@ -235,7 +235,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
         bookName: '1 João',
         chapter: 4,
         verse: 8,
-        snippetNote: 'Ocorrência estrutural demonstrativa nas Cartas Gerais.',
+        snippetNote: 'Ocorrência (exemplo) nas Cartas Gerais.',
       },
     ],
     derivedWords: [
@@ -243,18 +243,18 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
         code: 'G0025',
         originalWord: 'ἀγαπάω',
         transliteration: 'agapáō',
-        relationLabel: 'Verbo correspondente (demonstração)',
+        relationLabel: 'Verbo correspondente (exemplo)',
       },
       {
         code: 'G0027',
         originalWord: 'ἀγαπητός',
         transliteration: 'agapētós',
-        relationLabel: 'Adjetivo derivado (demonstração)',
+        relationLabel: 'Adjetivo derivado (exemplo)',
       },
     ],
     isDemonstrativeSample: true,
     sourceNotice:
-      'Entrada demonstrativa para exibição da estrutura lexical. Aguardando integração com dicionário grego licenciado.',
+      'Verbete de exemplo; dicionário completo em breve.',
   },
   {
     code: 'G2316',
@@ -263,11 +263,11 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
     originalWord: 'θεός',
     scriptText: 'θεός',
     transliteration: 'theós',
-    pronunciation: 'the-ós (demonstração fonética)',
-    rootInfo: 'Substantivo grego primário (estrutura demonstrativa)',
+    pronunciation: 'the-ós (pronúncia de exemplo)',
+    rootInfo: 'Substantivo grego primário (exemplo)',
     partOfSpeech: 'Substantivo masculino',
     definition:
-      '[Demonstração estrutural] Divindade; no Novo Testamento, referência ao Deus único. Definição completa condicionada à base lexical licenciada.',
+      '[Exemplo] Divindade; no Novo Testamento, referência ao Deus único. Definição completa condicionada à base lexical licenciada.',
     occurrences: [
       {
         id: 'occ-g2316-1',
@@ -275,7 +275,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
         bookName: 'João',
         chapter: 1,
         verse: 1,
-        snippetNote: 'Ocorrência estrutural demonstrativa no Evangelho de João.',
+        snippetNote: 'Ocorrência (exemplo) no Evangelho de João.',
       },
       {
         id: 'occ-g2316-2',
@@ -283,7 +283,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
         bookName: 'Romanos',
         chapter: 8,
         verse: 1,
-        snippetNote: 'Ocorrência estrutural demonstrativa em Romanos.',
+        snippetNote: 'Ocorrência (exemplo) em Romanos.',
       },
     ],
     derivedWords: [
@@ -291,12 +291,12 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
         code: 'G2304',
         originalWord: 'θεῖος',
         transliteration: 'theîos',
-        relationLabel: 'Adjetivo relacionado (demonstração)',
+        relationLabel: 'Adjetivo relacionado (exemplo)',
       },
     ],
     isDemonstrativeSample: true,
     sourceNotice:
-      'Entrada demonstrativa para exibição da estrutura lexical. Aguardando integração com dicionário grego licenciado.',
+      'Verbete de exemplo; dicionário completo em breve.',
   },
   {
     code: 'G3056',
@@ -305,12 +305,12 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
     originalWord: 'λόγος',
     scriptText: 'λόγος',
     transliteration: 'lógos',
-    pronunciation: 'ló-gos (demonstração fonética)',
+    pronunciation: 'ló-gos (pronúncia de exemplo)',
     rootInfo: 'Derivado do verbo λέγω (G3004)',
     rootCode: 'G3004',
     partOfSpeech: 'Substantivo masculino',
     definition:
-      '[Demonstração estrutural] Palavra, discurso, mensagem, razão ou relato. Verbete completo será carregado após integração com dicionário licenciado.',
+      '[Exemplo] Palavra, discurso, mensagem, razão ou relato. Verbete completo em breve.',
     occurrences: [
       {
         id: 'occ-g3056-1',
@@ -318,7 +318,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
         bookName: 'João',
         chapter: 1,
         verse: 1,
-        snippetNote: 'Ocorrência estrutural demonstrativa no prólogo joanino.',
+        snippetNote: 'Ocorrência (exemplo) no prólogo joanino.',
       },
       {
         id: 'occ-g3056-2',
@@ -326,7 +326,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
         bookName: 'Hebreus',
         chapter: 4,
         verse: 12,
-        snippetNote: 'Ocorrência estrutural demonstrativa em Hebreus.',
+        snippetNote: 'Ocorrência (exemplo) em Hebreus.',
       },
     ],
     derivedWords: [
@@ -334,18 +334,18 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
         code: 'G3004',
         originalWord: 'λέγω',
         transliteration: 'légō',
-        relationLabel: 'Verbo raiz relacionado (demonstração)',
+        relationLabel: 'Verbo raiz relacionado (exemplo)',
       },
       {
         code: 'G3049',
         originalWord: 'λογίζομαι',
         transliteration: 'logízomai',
-        relationLabel: 'Forma cognata (demonstração)',
+        relationLabel: 'Forma cognata (exemplo)',
       },
     ],
     isDemonstrativeSample: true,
     sourceNotice:
-      'Entrada demonstrativa para exibição da estrutura lexical. Aguardando integração com dicionário grego licenciado.',
+      'Verbete de exemplo; dicionário completo em breve.',
   },
   {
     code: 'G5485',
@@ -354,12 +354,12 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
     originalWord: 'χάρις',
     scriptText: 'χάρις',
     transliteration: 'cháris',
-    pronunciation: 'khá-ris (demonstração fonética)',
+    pronunciation: 'khá-ris (pronúncia de exemplo)',
     rootInfo: 'Relacionado ao radical χαίρω (G5463)',
     rootCode: 'G5463',
     partOfSpeech: 'Substantivo feminino',
     definition:
-      '[Demonstração estrutural] Graça, favor imerecido, benignidade ou dádiva. Conteúdo demonstrativo até a integração com dicionário grego licenciado.',
+      '[Exemplo] Graça, favor imerecido, benignidade ou dádiva. Verbete completo em breve.',
     occurrences: [
       {
         id: 'occ-g5485-1',
@@ -367,7 +367,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
         bookName: 'Efésios',
         chapter: 2,
         verse: 8,
-        snippetNote: 'Ocorrência estrutural demonstrativa em Efésios.',
+        snippetNote: 'Ocorrência (exemplo) em Efésios.',
       },
     ],
     derivedWords: [
@@ -375,12 +375,12 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
         code: 'G5486',
         originalWord: 'χάρισμα',
         transliteration: 'chárisma',
-        relationLabel: 'Substantivo derivado (demonstração)',
+        relationLabel: 'Substantivo derivado (exemplo)',
       },
     ],
     isDemonstrativeSample: true,
     sourceNotice:
-      'Entrada demonstrativa para exibição da estrutura lexical. Aguardando integração com dicionário grego licenciado.',
+      'Verbete de exemplo; dicionário completo em breve.',
   },
 ];
 
@@ -438,20 +438,20 @@ export function resolveStrongEntry(code: string): StrongLexicalEntry | null {
     code: parsed.code,
     numericId: parsed.numericId,
     area: parsed.area,
-    originalWord: 'Aguardando dicionário licenciado',
-    scriptText: isHebrew ? '— (Escrita hebraica não conectada)' : '— (Escrita grega não conectada)',
+    originalWord: 'Verbete em breve',
+    scriptText: '—',
     transliteration: 'Não atribuída sem fonte',
     pronunciation: 'Não atribuída sem fonte',
-    rootInfo: 'Disponível após integração com base etimológica licenciada',
+    rootInfo: 'Em breve',
     partOfSpeech: 'Não atribuída sem fonte',
     definition:
-      'Entrada lexical estrutural preparada para o identificador solicitado. Nenhuma definição foi inventada ou copiada de bases proprietárias; o conteúdo integral será exibido após a conexão de um dicionário licenciado.',
+      'Verbete completo em breve. Nenhuma definição foi inventada.',
     occurrences: [],
     derivedWords: [],
     isDemonstrativeSample: false,
     sourceNotice: `Identificador válido (${parsed.code} dentro da faixa ${
       isHebrew ? 'H0001–H8674' : 'G0001–G5624'
-    }). Aguardando integração com dicionário licenciado.`,
+    }). Verbete completo em breve.`,
   };
 }
 

@@ -12,7 +12,7 @@ export default function FichaPalavraPanel(props: PanelToolProps) {
     return (
       <p className="p-2 text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
         Clique numa palavra do texto bíblico e a ficha dela abre
-        neste painel, sem sair do Ambiente de Estudo.
+        aqui, sem sair do Ambiente de Estudo.
       </p>
     );
   }

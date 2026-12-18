@@ -125,7 +125,7 @@ export function InterlinearWordDetailPanel({
           <p className="text-sm font-medium text-[var(--dalet-olive-900)]">
             {token.portugueseText
               ? `Tradução alinhada: “${token.portugueseText}”`
-              : 'Tradução por palavra em português ainda não disponível (Fase 2b).'}
+              : 'Tradução por palavra em português ainda não disponível.'}
           </p>
         </div>
 

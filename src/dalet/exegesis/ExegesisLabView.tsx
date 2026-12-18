@@ -720,8 +720,7 @@ export function ExegesisLabView({
 
               {dossier.originalWords.length === 0 && (
                 <p className="border-t border-[var(--dalet-border)] pt-3 text-xs leading-relaxed text-[var(--dalet-text-muted)]">
-                  Este versículo não tem tokens no interlinear do Dalet —
-                  nenhuma palavra foi inventada aqui.
+                  Este versículo ainda não tem palavras no interlinear.
                 </p>
               )}
               {dossier.originalWords.length > 0 && (
@@ -851,7 +850,7 @@ export function ExegesisLabView({
               {dossier.crossReferences.length === 0 && (
                 <p className="text-xs leading-relaxed text-[var(--dalet-text-muted)]">
                   Nenhuma referência cruzada carregada para este versículo
-                  na base (OpenBible.info) — nenhuma conexão foi inventada.
+                  (OpenBible.info).
                 </p>
               )}
               {dossier.crossReferences.length > 0 && (

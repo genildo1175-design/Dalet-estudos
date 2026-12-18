@@ -300,7 +300,7 @@ export function createStrongService(portal: DataPortal = dataPortal) {
         status: 'not_configured',
         error: new DataPortalError(
           'not_configured',
-          'Supabase não configurado.',
+          'Acervo indisponível no momento.',
         ),
       };
     }
@@ -422,7 +422,7 @@ export function createStrongService(portal: DataPortal = dataPortal) {
       };
     }
     if (resultado.status === 'not_configured') {
-      throw new DataPortalError('not_configured', 'Supabase não configurado.');
+      throw new DataPortalError('not_configured', 'Acervo indisponível no momento.');
     }
     if (resultado.status === 'absent') {
       throw new DataPortalError(
@@ -461,8 +461,8 @@ export function createStrongService(portal: DataPortal = dataPortal) {
       'strong_entries',
       params,
       {
-        notConfiguredMessage: 'Supabase não configurado neste ambiente.',
-        httpMessage: (status) => `A base Strong respondeu HTTP ${status}.`,
+        notConfiguredMessage: 'Acervo indisponível no momento.',
+        httpMessage: (status) => `O dicionário Strong não respondeu agora.`,
       },
     );
     return Array.isArray(data) ? (data as TRow[]) : [];

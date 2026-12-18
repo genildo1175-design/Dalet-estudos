@@ -344,17 +344,17 @@ for (const id of idsPovos.filter((id) => !COM_TEXTO.includes(id))) {
 // ano fixo no catálogo; povo ainda sem texto não ganha linha.
 afirmar(
   linhaFontePovo('amonitas') ===
-    'Resumo nosso · texto completo: tradução por IA de fonte de 1901, não revisada',
+    'Resumo editorial · texto completo: tradução por IA de fonte de 1901, não revisada',
   'linha de Amonitas: fonte de 1901 (The Jewish Encyclopedia)',
 );
 afirmar(
   linhaFontePovo('midianitas') ===
-    'Resumo nosso · texto completo: tradução por IA de fonte de 1898–1904, não revisada',
+    'Resumo editorial · texto completo: tradução por IA de fonte de 1898–1904, não revisada',
   'linha de Midianitas: fonte de 1898–1904 (Hastings)',
 );
 afirmar(
   linhaFontePovo('persas') ===
-    'Resumo nosso · texto completo: tradução por IA de fonte de 1915, não revisada',
+    'Resumo editorial · texto completo: tradução por IA de fonte de 1915, não revisada',
   'linha de Persas segue fonte de 1915 (ISBE)',
 );
 for (const meta of POVOS_TEXTO_COMPLETO_METAS) {
@@ -427,7 +427,7 @@ for (const id of idsPovos.filter((id) => !COM_TEXTO.includes(id))) {
   ]) {
     afirmar(
       !readFileSync(new URL(`../${caminho}`, import.meta.url), 'utf8').includes(
-        'Resumo nosso · texto completo',
+        'Resumo editorial · texto completo',
       ),
       `sem linha itálica duplicada em ${caminho}`,
     );

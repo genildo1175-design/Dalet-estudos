@@ -138,8 +138,8 @@ const DEMONSTRATIVE_HEBREW_LEXICON: HebrewLexiconEntry[] = [
       },
     ],
     lexicalSource: {
-      sourceName: 'Estrutura demonstrativa Dalet · Referência aberta OSHB / Brown-Driver-Briggs (Domínio Público)',
-      licenseType: 'Base demonstrativa acadêmica (aguardando conexão completa via Supabase)',
+      sourceName: 'OSHB / Brown-Driver-Briggs (domínio público)',
+      licenseType: 'Exemplo acadêmico (OSHB / BDB)',
       isDemonstrativeSpecimen: true,
       verificationNote: 'Dados lexicais e contagens introdutórias de referência aberta; consulte o léxico completo após conectar a base licenciada.',
     },
@@ -255,10 +255,10 @@ const DEMONSTRATIVE_HEBREW_LEXICON: HebrewLexiconEntry[] = [
       },
     ],
     lexicalSource: {
-      sourceName: 'Estrutura demonstrativa Dalet · Referência aberta OSHB / Brown-Driver-Briggs (Domínio Público)',
-      licenseType: 'Base demonstrativa acadêmica (aguardando conexão completa via Supabase)',
+      sourceName: 'OSHB / Brown-Driver-Briggs (domínio público)',
+      licenseType: 'Exemplo acadêmico (OSHB / BDB)',
       isDemonstrativeSpecimen: true,
-      verificationNote: 'Amostra documental estruturada; consultas integrais dependem da integração com o acervo no Supabase.',
+      verificationNote: 'Exemplo documental; a consulta completa chega em breve.',
     },
   },
   {
@@ -365,10 +365,10 @@ const DEMONSTRATIVE_HEBREW_LEXICON: HebrewLexiconEntry[] = [
       },
     ],
     lexicalSource: {
-      sourceName: 'Estrutura demonstrativa Dalet · Referência aberta OSHB / Brown-Driver-Briggs (Domínio Público)',
-      licenseType: 'Base demonstrativa acadêmica (aguardando conexão completa via Supabase)',
+      sourceName: 'OSHB / Brown-Driver-Briggs (domínio público)',
+      licenseType: 'Exemplo acadêmico (OSHB / BDB)',
       isDemonstrativeSpecimen: true,
-      verificationNote: 'Entrada demonstrativa fiel à lexicografia padrão, sem invenção de etimologias.',
+      verificationNote: 'Verbete de exemplo, fiel à lexicografia padrão, sem invenção de etimologias.',
     },
   },
   {
@@ -482,10 +482,10 @@ const DEMONSTRATIVE_HEBREW_LEXICON: HebrewLexiconEntry[] = [
       },
     ],
     lexicalSource: {
-      sourceName: 'Estrutura demonstrativa Dalet · Referência aberta OSHB / Brown-Driver-Briggs (Domínio Público)',
-      licenseType: 'Base demonstrativa acadêmica (aguardando conexão completa via Supabase)',
+      sourceName: 'OSHB / Brown-Driver-Briggs (domínio público)',
+      licenseType: 'Exemplo acadêmico (OSHB / BDB)',
       isDemonstrativeSpecimen: true,
-      verificationNote: 'Amostra demonstrativa estruturada aguardando base lexical completa.',
+      verificationNote: 'Exemplo; consulta completa em breve.',
     },
   },
   {
@@ -601,10 +601,10 @@ const DEMONSTRATIVE_HEBREW_LEXICON: HebrewLexiconEntry[] = [
       },
     ],
     lexicalSource: {
-      sourceName: 'Estrutura demonstrativa Dalet · Referência aberta OSHB / Brown-Driver-Briggs (Domínio Público)',
-      licenseType: 'Base demonstrativa acadêmica (aguardando conexão completa via Supabase)',
+      sourceName: 'OSHB / Brown-Driver-Briggs (domínio público)',
+      licenseType: 'Exemplo acadêmico (OSHB / BDB)',
       isDemonstrativeSpecimen: true,
-      verificationNote: 'Entrada demonstrativa com distinção lexical/contextual documentada.',
+      verificationNote: 'Verbete de exemplo, com distinção lexical/contextual documentada.',
     },
   },
   {
@@ -695,8 +695,8 @@ const DEMONSTRATIVE_HEBREW_LEXICON: HebrewLexiconEntry[] = [
       },
     ],
     lexicalSource: {
-      sourceName: 'Estrutura demonstrativa Dalet · Referência aberta OSHB / Brown-Driver-Briggs (Domínio Público)',
-      licenseType: 'Base demonstrativa acadêmica (aguardando conexão completa via Supabase)',
+      sourceName: 'OSHB / Brown-Driver-Briggs (domínio público)',
+      licenseType: 'Exemplo acadêmico (OSHB / BDB)',
       isDemonstrativeSpecimen: true,
       verificationNote: 'Origem etimológica mantida explicitamente como debatida conforme rigor filológico.',
     },
@@ -812,10 +812,10 @@ const DEMONSTRATIVE_HEBREW_LEXICON: HebrewLexiconEntry[] = [
       },
     ],
     lexicalSource: {
-      sourceName: 'Estrutura demonstrativa Dalet · Referência aberta OSHB / Brown-Driver-Briggs (Domínio Público)',
-      licenseType: 'Base demonstrativa acadêmica (aguardando conexão completa via Supabase)',
+      sourceName: 'OSHB / Brown-Driver-Briggs (domínio público)',
+      licenseType: 'Exemplo acadêmico (OSHB / BDB)',
       isDemonstrativeSpecimen: true,
-      verificationNote: 'Entrada demonstrativa estruturada com distinção entre sentido lexical e recepção histórica.',
+      verificationNote: 'Verbete de exemplo, com distinção entre sentido lexical e recepção histórica.',
     },
   },
   {
@@ -930,8 +930,8 @@ const DEMONSTRATIVE_HEBREW_LEXICON: HebrewLexiconEntry[] = [
       },
     ],
     lexicalSource: {
-      sourceName: 'Estrutura demonstrativa Dalet · Referência aberta OSHB / Brown-Driver-Briggs (Domínio Público)',
-      licenseType: 'Base demonstrativa acadêmica (aguardando conexão completa via Supabase)',
+      sourceName: 'OSHB / Brown-Driver-Briggs (domínio público)',
+      licenseType: 'Exemplo acadêmico (OSHB / BDB)',
       isDemonstrativeSpecimen: true,
       verificationNote: 'Distingue morfologia gramatical, consenso filológico e interpretações teológicas posteriores.',
     },
@@ -1074,7 +1074,7 @@ export function createHebrewLexiconProvider(): HebrewLexiconProvider {
   }
 
   return {
-    providerName: 'Léxico Hebraico Dalet (Supabase RPC / Acervo Aberto)',
+    providerName: 'Léxico Hebraico Dalet (acervo aberto)',
 
     isSupabaseConfigured() {
       return strongService.isConfigured();
@@ -1110,7 +1110,7 @@ export function createHebrewLexiconProvider(): HebrewLexiconProvider {
             // não é escondido — o aviso explica que a base não respondeu).
             const fallback = searchDemonstrativeEntries(
               query,
-              `A base Strong não respondeu (HTTP ${dataResultHttpStatus(resultado)}); exibindo acervo demonstrativo como fallback.`,
+              `O dicionário Strong não respondeu; exibindo verbetes de exemplo.`,
               true,
             );
             cache.setSearch(query, fallback);
@@ -1132,7 +1132,7 @@ export function createHebrewLexiconProvider(): HebrewLexiconProvider {
             totalPages,
             fromCache: false,
             items,
-            notice: `${totalCount} entrada(s) localizadas na base lexical conectada.`,
+            notice: `${totalCount} verbetes encontrados no léxico.`,
           };
 
           cache.setSearch(query, response);
@@ -1141,7 +1141,7 @@ export function createHebrewLexiconProvider(): HebrewLexiconProvider {
           // Falha de rede: fallback para o acervo demonstrativo.
           const fallback = searchDemonstrativeEntries(
             query,
-            'Falha de rede ao consultar a base lexical hebraica no Supabase; exibindo acervo demonstrativo como fallback.',
+            'Não foi possível consultar o léxico hebraico agora; exibindo verbetes de exemplo.',
             true,
           );
           cache.setSearch(query, fallback);
@@ -1151,7 +1151,7 @@ export function createHebrewLexiconProvider(): HebrewLexiconProvider {
 
       const response = searchDemonstrativeEntries(
         query,
-        'Exibindo acervo demonstrativo de referência aberta (OSHB / BDB domínio público). A consulta completa dos ~8.674 verbetes será ativada com a integração ao Supabase.',
+        'Exibindo verbetes de exemplo (OSHB / BDB, domínio público). A consulta completa chega em breve.',
         false,
       );
 

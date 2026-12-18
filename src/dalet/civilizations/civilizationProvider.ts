@@ -59,7 +59,7 @@ export function createCivilizationProvider(): CivilizationDataProvider {
       items,
       supabaseConnected: false,
       notice:
-        'Acervo carregado sob demanda com cache local e separação explícita entre dados bíblicos, registros históricos e hipóteses acadêmicas.',
+        'Dados bíblicos, registros históricos e hipóteses acadêmicas, distinguidos.',
     };
 
     cache.set(cacheKey, slice);

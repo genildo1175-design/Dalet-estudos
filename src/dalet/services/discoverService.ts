@@ -278,7 +278,7 @@ export async function searchDiscoverWords(
     );
     throw firstError?.reason instanceof Error
       ? firstError.reason
-      : new Error('Não foi possível consultar a base Strong.');
+      : new Error('Não foi possível consultar o dicionário Strong.');
   }
 
   const unique = new Map<string, DiscoverWord>();

@@ -43,7 +43,7 @@ export interface GroundedSourceSnippet {
   title: string;
   referenceLabel: string;
   excerpt: string;
-  verificationStatus: 'verificada' | 'demonstrativa' | 'nao_encontrada';
+  verificationStatus: 'verificada' | 'exemplo' | 'não encontrada';
   strongCodes?: string[];
 }
 

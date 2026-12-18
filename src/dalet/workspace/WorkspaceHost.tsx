@@ -605,7 +605,7 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
         return chapterErrors[key] ? (
           <div className="space-y-2">
             <p role="alert" className="text-sm text-[var(--dalet-ink)]">
-              Não consegui carregar {label} neste painel.
+              Não consegui carregar {label}.
             </p>
             <button
               type="button"

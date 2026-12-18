@@ -34,7 +34,7 @@ const DEMONSTRATIVE_SYNTAX_PASSAGES: SyntaxPassageAnalysis[] = [
     wordOrderPattern:
       'Circunstancial Temporal → Predicado Verbal (V) → Sujeito (S) → Objeto Direto Coordenado (O)',
     provenanceType: 'attested_treebank',
-    sourceName: 'Amostra demonstrativa alinhada ao esquema sintático ETCBC / BHSA (Hebraico)',
+    sourceName: 'Exemplo alinhada ao esquema sintático ETCBC / BHSA (Hebraico)',
     classificationSystem: 'Análise de Constituintes & Dependências ETCBC',
     aiDistinctionNote:
       'Estrutura comprovada por dados linguísticos do corpus massorético anotado; nenhuma interpretação assistida por IA foi aplicada automaticamente.',
@@ -208,7 +208,7 @@ const DEMONSTRATIVE_SYNTAX_PASSAGES: SyntaxPassageAnalysis[] = [
     wordOrderPattern:
       'C1: Prep+Dat → Verbo (ἦν) → Sujeito (ὁ λόγος)  |  C3: Predicativo (θεός) → Verbo (ἦν) → Sujeito (ὁ λόγος)',
     provenanceType: 'attested_treebank',
-    sourceName: 'Amostra demonstrativa alinhada ao esquema MorphGNT / OpenText.org (Grego Koiné)',
+    sourceName: 'Exemplo alinhada ao esquema MorphGNT / OpenText.org (Grego Koiné)',
     classificationSystem: 'Análise Funcional & Dependência Grega (Regra de Colwell)',
     aiDistinctionNote:
       'Estrutura comprovada por dados sintáticos do grego koiné (artigo como marcador de sujeito em orações equativas); nenhuma inferência de IA aplicada.',
@@ -411,7 +411,7 @@ const DEMONSTRATIVE_SYNTAX_PASSAGES: SyntaxPassageAnalysis[] = [
     wordOrderPattern:
       'Principal (Οὕτως γὰρ ἠγάπησεν ὁ θεὸς τὸν κόσμον) → Subordinada Final (ἵνα + Sujeito Participial + Subjuntivo)',
     provenanceType: 'attested_treebank',
-    sourceName: 'Amostra demonstrativa alinhada ao esquema MorphGNT / PROIEL (Grego Koiné)',
+    sourceName: 'Exemplo alinhada ao esquema MorphGNT / PROIEL (Grego Koiné)',
     classificationSystem: 'Análise de Subordinação & Regência Verbal',
     aiDistinctionNote:
       'Relação de finalidade comprovada pela conjunção ἵνα combinada ao modo subjuntivo (ἔχῃ / ἀπόληται).',
@@ -661,7 +661,7 @@ export function createSyntaxProvider(): SyntaxDataProvider {
   const cache = new SyntaxAnalysisCache();
 
   return {
-    providerName: 'Análise Sintática Dalet (Treebank ETCBC / MorphGNT / Supabase)',
+    providerName: 'Análise Sintática Dalet (ETCBC / MorphGNT)',
 
     isSupabaseConfigured() {
       return dataPortal.isConfigured();
@@ -681,7 +681,7 @@ export function createSyntaxProvider(): SyntaxDataProvider {
         fromCache: false,
         passages: filtered,
         notice:
-          'Exibindo passagens demonstrativas anotadas segundo esquemas ETCBC/BHSA e MorphGNT/PROIEL. Nenhuma estrutura sintática é inventada fora das bases linguísticas anotadas.',
+          'Exibindo passagens de exemplo anotadas (ETCBC/BHSA e MorphGNT/PROIEL). Nenhuma estrutura sintática é inventada fora das bases linguísticas anotadas.',
       };
       cache.set(query, response);
       return response;

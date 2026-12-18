@@ -856,7 +856,7 @@ export default function CadernoEditor({
                 onChange={(e) => setBuscaLugar(e.target.value)} />
               {!buscaLugar.trim() && lugaresSugeridos.length > 0 && (
                 <p className="text-xs text-[var(--dalet-ink-muted)]">
-                  Lugares ligados a {draft.referencia || 'esta referência'} na base do Atlas:
+                  Lugares ligados a {draft.referencia || 'esta referência'} no Atlas:
                 </p>
               )}
               {!buscaLugar.trim() && lugaresSugeridos.length === 0 && (
@@ -877,7 +877,7 @@ export default function CadernoEditor({
               </div>
               {buscaLugar.trim() && lugaresFiltrados.length === 0 && (
                 <p className="text-xs text-[var(--dalet-ink-muted)]">
-                  Nenhum lugar com esse nome na base do Atlas.
+                  Nenhum lugar com esse nome no Atlas.
                 </p>
               )}
             </div>

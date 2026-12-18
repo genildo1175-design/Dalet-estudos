@@ -236,7 +236,7 @@ export function temTextoCompletoPovo(povoId: string): boolean {
 export function linhaFontePovo(povoId: string): string | null {
   const meta = metaTextoCompletoPovo(povoId);
   if (!meta) return null;
-  return `Resumo nosso · texto completo: tradução por IA de fonte de ${meta.anoFonte}, não revisada`;
+  return `Resumo editorial · texto completo: tradução por IA de fonte de ${meta.anoFonte}, não revisada`;
 }
 
 /** Minutos do texto completo (≈180 palavras/min, como na Biblioteca). */

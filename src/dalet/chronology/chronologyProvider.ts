@@ -65,7 +65,7 @@ export function createChronologyProvider(): ChronologyDataProvider {
       availableCharacters: allCharacters,
       supabaseConnected: false,
       notice:
-        'Cronologia histórica processada sob demanda com propostas comparadas e identificação de incertezas.',
+        'Cronologia histórica com propostas comparadas e incertezas indicadas.',
     };
   };
 

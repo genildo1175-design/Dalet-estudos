@@ -69,7 +69,7 @@ export function createTabernacleProvider(): TabernacleDataProvider {
       historyTimeline: CONSTRUCTION_HISTORY,
       supabaseConnected: false,
       notice:
-        'Consulta carregada sob demanda com separação explícita entre texto bíblico, evidência arqueológica/histórica e reconstrução didática.',
+        'Texto bíblico, evidência arqueológica e reconstrução didática, distinguidos.',
     };
 
     cache.set(cacheKey, slice);

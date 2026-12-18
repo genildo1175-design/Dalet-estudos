@@ -103,7 +103,7 @@ export function createCalendarProvider(): CalendarDataProvider {
       systemComparisons: CALENDAR_SYSTEM_COMPARISONS,
       supabaseConnected: false,
       notice:
-        'Consulta carregada sob demanda com distinção explícita entre o calendário bíblico observacional, o calendário rabínico calculado e o calendário gregoriano.',
+        'Calendário bíblico observacional, calendário rabínico calculado e calendário gregoriano, distinguidos.',
     };
 
     cache.set(cacheKey, slice);

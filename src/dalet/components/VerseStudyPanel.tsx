@@ -528,8 +528,7 @@ export function VerseStudyPanel({
                     </p>
                   ) : verseOccurrences.length === 0 ? (
                     <p className="text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
-                      Este versículo não tem palavras com código Strong no interlinear —
-                      nenhuma ocorrência foi inventada.
+                      Este versículo não tem palavras com código Strong no interlinear.
                     </p>
                   ) : (
                     <div className="space-y-2.5">

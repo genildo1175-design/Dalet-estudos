@@ -173,7 +173,7 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
         iconName: 'link',
         targetModuleId: 'referencias-cruzadas',
         categoryLabel: 'Pesquisa',
-        description: 'Rede intertextual paginada com citações, alusões, paralelos narrativos e relações tipológicas.',
+        description: 'Rede intertextual com citações, alusões, paralelos narrativos e relações tipológicas.',
       },
       {
         id: 'nav-exegese',

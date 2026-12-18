@@ -76,12 +76,12 @@ export function AdvancedSearchResultsPreview({
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--dalet-ink-muted)]">
         <span>
           {isSpecimen
-            ? 'Modelo visual de resultado (sem consulta real ao banco)'
-            : 'Resultados reais · Bíblia ARC'}
+            ? 'Exemplo de resultado'
+            : 'Bíblia ARC'}
         </span>
         <span className="font-dalet-mono">
           Página {page} de {totalPages} · {totalCount}{' '}
-          {isSpecimen ? 'itens de modelo' : 'ocorrências'}
+          {isSpecimen ? 'exemplos' : 'ocorrências'}
         </span>
       </div>
 

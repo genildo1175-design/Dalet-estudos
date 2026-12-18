@@ -105,7 +105,7 @@ export const CATALOG_AUTHORS: CommentaryAuthorProfile[] = [
     traditionOrSchool: 'Irmãos (dispensacionalista) · Exposição devocional e tipológica',
     primaryLanguages: 'Inglês',
     academicProfile:
-      'Autor das Notas sobre o Pentateuco, comentário capítulo a capítulo em forma de ensaio, lendo os tipos e figuras do Antigo Testamento à luz de Cristo e da Igreja. No Dalet Estudos, Gênesis inteiro (1–50) já está ligado ao texto bíblico no bloco de comentaristas e na prateleira da Biblioteca; Êxodo a Deuteronômio vêm lote a lote.',
+      'Autor das Notas sobre o Pentateuco, comentário capítulo a capítulo em forma de ensaio, lendo os tipos e figuras do Antigo Testamento à luz de Cristo e da Igreja. No Dalet Estudos, Gênesis inteiro (1–50) acompanha o texto bíblico e está na Biblioteca; Êxodo a Deuteronômio chegam em breve.',
     worksCountLabel: 'Domínio Público · Notas sobre o Pentateuco',
   },
 ];
@@ -125,7 +125,7 @@ export const CATALOG_ENTRIES: CommentaryCatalogEntry[] = [
     publisherOrSource: 'Genebra (Texto latino original em domínio público)',
     language: 'Latim (síntese em Português)',
     rightsStatus: 'dominio_publico',
-    rightsNotice: 'Obra em domínio público. Abaixo consta resumo acadêmico fiel de escopo, sem citação inventada.',
+    rightsNotice: 'Obra em domínio público, em resumo fiel ao original.',
     categories: ['livro', 'capitulo', 'versiculo', 'exegetico', 'teologico'],
     bookId: 'gen',
     bookName: 'Gênesis',
@@ -482,7 +482,7 @@ export function createCommentaryProvider(): CommentaryDataProvider {
         supabaseConnected: supabaseConfigured,
         notice:
           items.length > 0
-            ? 'Acervo acadêmico demonstrativo contendo exclusivamente sínteses em Domínio Público e metadados catalográficos permitidos de obras protegidas.'
+            ? 'Resumos de obras em domínio público e dados bibliográficos de obras protegidas.'
             : 'Nenhuma obra encontrada para os critérios aplicados. Experimente Gênesis 1:1, João 1:1, Romanos 5:1 ou limpe os filtros.',
       };
     },

@@ -720,8 +720,8 @@ export function createCrossRefProvider(
                 isDemonstrative: false,
                 notice:
                   totalItems === 0
-                    ? 'Nenhuma referência cruzada encontrada para estes critérios na base conectada.'
-                    : 'Resultados recuperados de forma paginada via Supabase.',
+                    ? 'Nenhuma referência cruzada encontrada para estes critérios.'
+                    : 'Resultados do acervo do Dalet.',
               };
               cache.set(query, result);
               return result;
@@ -757,8 +757,8 @@ export function createCrossRefProvider(
         isDemonstrative: pageItems.length > 0,
         notice:
           pageItems.length > 0
-            ? 'Conexões demonstrativas documentadas com justificativa textual e fonte. Sem base completa conectada, não simulamos resultados inexistentes.'
-            : 'Nenhuma referência cruzada demonstrativa cadastrada para este filtro específico. Experimente Gênesis 3, Isaías 53, Êxodo 12 ou Salmos 110, ou conecte o banco de referências no Supabase.',
+            ? 'Conexões de exemplo, com justificativa textual e fonte.'
+            : 'Nenhuma referência cruzada para este filtro. Experimente Gênesis 3, Isaías 53, Êxodo 12 ou Salmos 110.',
       };
 
       cache.set(query, result);
