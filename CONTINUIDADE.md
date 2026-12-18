@@ -6659,3 +6659,44 @@ Preparado localmente, sem publicar, a pedido de Genildo.
   cenas novas, margens largas e rosto inteiro no aparelho só
   o olho dele prova. As cenas são ilustração didática gerada,
   não reconstrução arqueológica exata.
+
+## Tabernáculo animado: cena livre no celular e tela cheia (18 dez 2026, preparado localmente)
+
+- Print do celular de Genildo às 20:06 -03: muita informação
+  sobre a cena (texto da parada, "Detalhes desta peça" e
+  referência cobrindo a imagem), controles enormes e
+  desorganizados com − e + em duas fileiras, chips das paradas
+  comendo a tela, faixa vazia nas margens e botão de tela
+  cheia sem funcionar.
+- Cena livre: saiu tudo de cima da imagem — gradiente, zona,
+  título, texto e botões foram para logo abaixo da cena;
+  sobre a imagem só o botão de tela cheia, só símbolo.
+- Controles juntinhos e centralizados numa fileira só, como
+  na cronologia, com tamanhos em px (`h-[40px]`) para a
+  escala de letra do aparelho não estourar a fileira — era
+  isso que deixava os círculos enormes e quebrava − e + em
+  duas fileiras. Chips das paradas numa faixa só, rolando
+  por dentro, com o chip atual trazido à vista, sem comer a
+  primeira tela.
+- Margens no celular: contêiner geral sem respiro lateral
+  para `tabernaculo-templo` e cena com `-mx-4`, completando
+  as margens direita e esquerda como a cronologia; web com
+  as margens largas já aprovadas.
+- Causa da tela cheia: faltava marcar o estado expandido ao
+  entrar no fullscreen e escutar a saída (`fullscreenchange`)
+  — o navegador até entrava, mas o desenho continuava o da
+  página, cena pequena e resto cortado. Corrigido no mesmo
+  desenho já provado na cronologia e no mapa: entrar marca
+  expandido, sair devolve ao estado anterior, sem fullscreen
+  expande na página ocupando `100dvh` com controles dentro.
+  Auditados os outros botões parecidos (cards da cronologia,
+  mapa da cronologia e mapa do texto/Atlas): já tinham esse
+  desenho, sem o mesmo defeito.
+- Arquivos: `TabernaculoAnimado.tsx`, `CentralWorkspace.tsx`,
+  `scripts/check-linha-tempo.ts` (3 verificações novas) e
+  este registro.
+- **Provas e limites honestos:** `npm run check` inteiro
+  verde. Publicação aprovada por Genildo em 18 dez 2026 às
+  20:18 -03. **Não testado:** celular e web de
+  Genildo — cena livre, fileira de controles, margens e
+  tela cheia no aparelho só o olho dele prova.

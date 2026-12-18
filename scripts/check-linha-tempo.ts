@@ -1299,7 +1299,7 @@ check('tocar/pausar e velocidade persistidos; pausa fora da tela; movimento redu
   tabAnimado.includes('dalet-tabernaculo-tocando-v1') &&
   tabAnimado.includes('IntersectionObserver') &&
   tabAnimado.includes('prefers-reduced-motion') &&
-  tabAnimado.includes('aria-label="Tela cheia"') &&
+  tabAnimado.includes("'Sair da tela cheia' : 'Tela cheia'") &&
   tabAnimado.includes('⛶'));
 
 check('cenas reconstruídas nos mesmos nomes, leves e sem trocar as aprovadas',
@@ -1311,8 +1311,25 @@ check('cenas reconstruídas nos mesmos nomes, leves e sem trocar as aprovadas',
   tabAnimado.includes("imagem: IMG_INCENSO_VEU"));
 check('Tabernáculo largo na web como a cronologia, sem teto estreito nem rolagem horizontal',
   workspace.includes("activeModule.id === 'tabernaculo-templo'") &&
-  workspace.includes("'max-w-none px-4 pt-6 pb-24 sm:px-6 sm:pt-6 sm:pb-24 lg:px-10 lg:py-9'") &&
+  workspace.includes("'max-w-none px-0 pt-6 pb-24 sm:px-6 sm:pt-6 sm:pb-24 lg:px-10 lg:py-9'") &&
   tabVista.includes('mx-auto w-full max-w-[1440px]') &&
   tabAnimado.includes('object-[center_35%]'));
+
+check('cena livre: nada sobre a imagem além do botão de tela cheia; informações logo abaixo',
+  !tabAnimado.includes('bg-gradient-to-t from-black/85') &&
+  tabAnimado.indexOf('Detalhes desta peça') > tabAnimado.indexOf('Informações logo abaixo da cena') &&
+  tabAnimado.indexOf('Detalhes desta peça') > tabAnimado.indexOf("aria-label={expandido ? 'Sair da tela cheia'") &&
+  tabAnimado.includes('-mx-4 border-y') &&
+  tabAnimado.includes('sm:mx-0 sm:rounded-xl'));
+check('controles juntinhos numa fileira só em px e chips em faixa rolável contida',
+  tabAnimado.includes("h-[40px] min-w-[40px] shrink-0") &&
+  tabAnimado.includes('flex flex-nowrap items-center justify-center gap-[6px]') &&
+  tabAnimado.includes('flex flex-nowrap gap-[6px] overflow-x-auto') &&
+  !tabAnimado.includes('flex flex-wrap justify-center gap-1.5 px-3 pb-3.5'));
+check('tela cheia de verdade: marca expandido, escuta a saída e expande na página sem fullscreen',
+  tabAnimado.includes("document.addEventListener('fullscreenchange', aoMudar)") &&
+  tabAnimado.includes('await el.requestFullscreen();\n        setExpandido(true);') &&
+  tabAnimado.includes("throw new Error('sem fullscreen')") &&
+  tabAnimado.includes('fixed inset-0 z-[90] flex h-[100dvh] w-full flex-col'));
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

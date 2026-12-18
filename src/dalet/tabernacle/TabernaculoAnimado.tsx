@@ -254,6 +254,20 @@ export function TabernaculoAnimado({ hostBridge, onSelectElementById }: Tabernac
     });
   };
 
+  // Sair da tela cheia do navegador devolve a cena ao tamanho
+  // normal. Sem isto e sem marcar o expandido ao entrar, a tela
+  // cheia "não funcionava" no celular (print de Genildo, 18 dez
+  // 2026): o navegador até entrava, mas o desenho continuava o da
+  // página, com a cena pequena e o resto cortado. Mesmo desenho
+  // já provado na cronologia e no mapa.
+  useEffect(() => {
+    const aoMudar = () => {
+      if (!document.fullscreenElement) setExpandido(false);
+    };
+    document.addEventListener('fullscreenchange', aoMudar);
+    return () => document.removeEventListener('fullscreenchange', aoMudar);
+  }, []);
+
   const telaCheia = async () => {
     const el = cenaRef.current;
     if (!el) return;
@@ -261,28 +275,61 @@ export function TabernaculoAnimado({ hostBridge, onSelectElementById }: Tabernac
       if (document.fullscreenElement) {
         await document.exitFullscreen();
         setExpandido(false);
-      } else if (el.requestFullscreen) {
-        await el.requestFullscreen();
-      } else {
-        setExpandido((v) => !v);
+        return;
       }
+      if (expandido) {
+        // Expandido na página (sem fullscreen): o botão volta.
+        setExpandido(false);
+        return;
+      }
+      if (el.requestFullscreen) {
+        await el.requestFullscreen();
+        setExpandido(true);
+        return;
+      }
+      throw new Error('sem fullscreen');
     } catch {
+      // Navegador sem fullscreen: expande na própria página,
+      // ocupando a tela toda, e o botão volta.
       setExpandido((v) => !v);
     }
   };
+
+  // Chip da parada atual sempre à vista na faixa que rola por
+  // dentro, sem rolar a página.
+  const faixaChipsRef = useRef<HTMLDivElement | null>(null);
+  const chipAtualRef = useRef<HTMLButtonElement | null>(null);
+  useEffect(() => {
+    const faixa = faixaChipsRef.current;
+    const chip = chipAtualRef.current;
+    if (!faixa || !chip) return;
+    faixa.scrollTo({
+      left: chip.offsetLeft - (faixa.clientWidth - chip.clientWidth) / 2,
+      behavior: 'smooth',
+    });
+  }, [indice]);
 
   // Câmera avançando: aproxima devagar e cruza para a próxima cena no fim.
   const escala = 1 + progresso * 0.12;
   const opacidadeProxima = progresso > 0.85 ? (progresso - 0.85) / 0.15 : 0;
 
+  const botaoControle =
+    'flex h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-full px-[6px] text-[13px] text-stone-100 transition-colors hover:border-amber-300/70 cursor-pointer sm:h-[44px] sm:min-w-[44px]';
+
   return (
     <section
       ref={cenaRef}
       aria-label="Trajeto animado do sacerdote pelo Tabernáculo"
-      className={`overflow-hidden rounded-xl border border-[#3A2F1A] bg-[#14100A] text-[#F0EDE4] ${
-        expandido ? 'fixed inset-0 z-50 flex flex-col rounded-none' : ''
+      className={`overflow-hidden bg-[#14100A] text-[#F0EDE4] ${
+        expandido
+          ? 'fixed inset-0 z-[90] flex h-[100dvh] w-full flex-col'
+          : '-mx-4 border-y border-[#3A2F1A] sm:mx-0 sm:rounded-xl sm:border'
       }`}
     >
+      {/* Cena livre (print de Genildo, 18 dez 2026): só a imagem
+          se movendo, margem a margem no celular; título, texto,
+          detalhes e referência ficam logo abaixo, fora da cena.
+          Sobre a imagem só o botão de tela cheia, só símbolo. */}
       <div className={`relative w-full overflow-hidden ${expandido ? 'min-h-0 flex-1' : 'aspect-[16/10] max-h-[520px] sm:aspect-[16/8]'}`}>
         <img
           key={parada.id}
@@ -302,57 +349,63 @@ export function TabernaculoAnimado({ hostBridge, onSelectElementById }: Tabernac
             draggable={false}
           />
         )}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/85 to-transparent" />
         <button
           type="button"
           onClick={telaCheia}
-          aria-label="Tela cheia"
-          className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full bg-black/55 text-lg text-amber-100 backdrop-blur-sm transition-colors hover:bg-black/75 cursor-pointer"
+          aria-pressed={expandido}
+          aria-label={expandido ? 'Sair da tela cheia' : 'Tela cheia'}
+          className="absolute right-[10px] top-[10px] z-10 flex h-[44px] w-[44px] items-center justify-center rounded-full bg-black/55 text-[16px] font-bold text-amber-100 shadow-lg backdrop-blur-sm transition-colors hover:bg-black/75 cursor-pointer sm:right-3 sm:top-3"
         >
-          ⛶
+          <span aria-hidden="true">{expandido ? '⤢' : '⛶'}</span>
         </button>
-        <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-amber-300">
-            {parada.zona} · {indice + 1} de {PARADAS_TABERNACULO.length}
-          </p>
-          <h2 className="mt-0.5 font-serif text-2xl font-semibold leading-tight sm:text-3xl">
-            {parada.titulo}
-          </h2>
-          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-stone-200">{parada.texto}</p>
-          <div className="mt-2.5 flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => onSelectElementById(parada.elementoId)}
-              className="rounded-full border border-amber-300/60 bg-black/45 px-3.5 py-1.5 text-xs font-semibold text-amber-100 backdrop-blur-sm transition-colors hover:bg-black/70 cursor-pointer"
-            >
-              Detalhes desta peça
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                hostBridge.openVerseInReader({
-                  bookId: parada.referencia.bookId,
-                  bookName: parada.referencia.bookName,
-                  chapter: parada.referencia.chapter,
-                  verse: parada.referencia.verse,
-                  elementName: parada.titulo,
-                })
-              }
-              className="rounded-full border border-white/35 bg-black/45 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm transition-colors hover:bg-black/70 cursor-pointer"
-            >
-              {parada.referencia.rotulo}
-            </button>
-          </div>
+      </div>
+
+      {/* Informações logo abaixo da cena, sem cobrir a animação */}
+      <div className="px-4 pt-3 sm:px-5">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-amber-300">
+          {parada.zona} · {indice + 1} de {PARADAS_TABERNACULO.length}
+        </p>
+        <h2 className="mt-0.5 font-serif text-[22px] font-semibold leading-tight sm:text-3xl">
+          {parada.titulo}
+        </h2>
+        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-stone-200">{parada.texto}</p>
+        <div className="mt-2.5 flex flex-wrap gap-[8px]">
+          <button
+            type="button"
+            onClick={() => onSelectElementById(parada.elementoId)}
+            className="rounded-full border border-amber-300/60 bg-amber-300/10 px-[14px] py-[6px] text-[12px] font-semibold text-amber-100 transition-colors hover:bg-amber-300/20 cursor-pointer"
+          >
+            Detalhes desta peça
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              hostBridge.openVerseInReader({
+                bookId: parada.referencia.bookId,
+                bookName: parada.referencia.bookName,
+                chapter: parada.referencia.chapter,
+                verse: parada.referencia.verse,
+                elementName: parada.titulo,
+              })
+            }
+            className="rounded-full border border-white/35 px-[14px] py-[6px] text-[12px] font-semibold text-white transition-colors hover:bg-white/10 cursor-pointer"
+          >
+            {parada.referencia.rotulo}
+          </button>
         </div>
       </div>
 
-      {/* Controles juntinhos e centralizados, como na cronologia */}
-      <div className="flex flex-wrap items-center justify-center gap-1.5 px-3 py-2.5 sm:gap-2">
+      {/* Controles juntinhos e centralizados numa fileira só,
+          como na cronologia: tamanhos em px para a escala de
+          letra do aparelho não estourar a fileira (print de
+          Genildo, 18 dez 2026: círculos enormes, − e + em duas
+          fileiras). */}
+      <div className="flex flex-nowrap items-center justify-center gap-[6px] px-3 py-[10px] sm:gap-2">
         <button
           type="button"
           onClick={() => irPara(indice - 1)}
           aria-label="Parada anterior"
-          className="flex h-10 min-w-10 items-center justify-center rounded-full border border-white/20 px-2 text-sm text-stone-100 transition-colors hover:border-amber-300/70 cursor-pointer sm:h-11 sm:min-w-11"
+          className={`${botaoControle} border border-white/20`}
         >
           ‹
         </button>
@@ -360,7 +413,7 @@ export function TabernaculoAnimado({ hostBridge, onSelectElementById }: Tabernac
           type="button"
           onClick={alternarTocando}
           aria-label={tocando ? 'Pausar o trajeto' : 'Seguir o trajeto'}
-          className="flex h-10 min-w-10 items-center justify-center rounded-full border border-amber-300/70 bg-amber-300/15 px-2 text-sm text-amber-100 transition-colors hover:bg-amber-300/25 cursor-pointer sm:h-11 sm:min-w-11"
+          className={`${botaoControle} border border-amber-300/70 bg-amber-300/15 text-amber-100 hover:bg-amber-300/25`}
         >
           {tocando ? '❚❚' : '▶'}
         </button>
@@ -368,41 +421,48 @@ export function TabernaculoAnimado({ hostBridge, onSelectElementById }: Tabernac
           type="button"
           onClick={() => irPara(indice + 1)}
           aria-label="Próxima parada"
-          className="flex h-10 min-w-10 items-center justify-center rounded-full border border-white/20 px-2 text-sm text-stone-100 transition-colors hover:border-amber-300/70 cursor-pointer sm:h-11 sm:min-w-11"
+          className={`${botaoControle} border border-white/20`}
         >
           ›
         </button>
-        <span className="mx-1 h-6 w-px bg-white/15" aria-hidden="true" />
+        <span className="mx-[2px] h-[24px] w-px shrink-0 bg-white/15" aria-hidden="true" />
         <button
           type="button"
           onClick={() => mudarVelocidade(-0.25)}
           aria-label="Diminuir a velocidade"
-          className="flex h-10 min-w-10 items-center justify-center rounded-full border border-white/20 px-2 text-sm text-stone-100 transition-colors hover:border-amber-300/70 cursor-pointer sm:h-11 sm:min-w-11"
+          className={`${botaoControle} border border-white/20`}
         >
           −
         </button>
-        <span className="min-w-10 text-center text-xs font-bold tabular-nums text-amber-100">
+        <span className="min-w-[36px] shrink-0 text-center text-[12px] font-bold tabular-nums text-amber-100">
           {velocidade.toLocaleString('pt-BR')}x
         </span>
         <button
           type="button"
           onClick={() => mudarVelocidade(0.25)}
           aria-label="Aumentar a velocidade"
-          className="flex h-10 min-w-10 items-center justify-center rounded-full border border-white/20 px-2 text-sm text-stone-100 transition-colors hover:border-amber-300/70 cursor-pointer sm:h-11 sm:min-w-11"
+          className={`${botaoControle} border border-white/20`}
         >
           +
         </button>
       </div>
 
-      {/* Jeito livre: pular para qualquer parada */}
-      <div className="flex flex-wrap justify-center gap-1.5 px-3 pb-3.5" role="group" aria-label="Paradas do trajeto">
+      {/* Jeito livre: paradas numa faixa só, rolando por dentro,
+          sem comer a primeira tela do celular */}
+      <div
+        ref={faixaChipsRef}
+        className="flex flex-nowrap gap-[6px] overflow-x-auto px-3 pb-[14px] [scrollbar-width:thin]"
+        role="group"
+        aria-label="Paradas do trajeto"
+      >
         {PARADAS_TABERNACULO.map((item, i) => (
           <button
             key={item.id}
+            ref={i === indice ? chipAtualRef : undefined}
             type="button"
             onClick={() => irPara(i)}
             aria-current={i === indice ? 'true' : undefined}
-            className={`whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+            className={`shrink-0 whitespace-nowrap rounded-full border px-[10px] py-[5px] text-[11px] font-semibold transition-colors cursor-pointer ${
               i === indice
                 ? 'border-amber-300 bg-amber-300 text-stone-900'
                 : 'border-white/20 text-stone-200 hover:border-amber-300/70 hover:text-amber-100'
