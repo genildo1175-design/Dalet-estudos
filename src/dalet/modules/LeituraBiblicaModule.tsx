@@ -2997,7 +2997,7 @@ export default function LeituraBiblicaModule({
                 // altura do bloco (respiro superior apertado dentro
                 // do fundo, título encostado no topo), para o texto
                 // passar por baixo sem vazar por cima.
-                'border-b border-[var(--dalet-border)] pb-1.5 pt-1.5 lg:pb-2 lg:pt-2'
+                'border-b border-[var(--dalet-border)] pb-1 pt-1 lg:pb-2 lg:pt-2'
         }`}
       >
         {!(annotationMode && barraCompacta) && (
@@ -3016,12 +3016,12 @@ export default function LeituraBiblicaModule({
                 ? 'Mostrar cabeçalho'
                 : 'Recolher cabeçalho'
             }
-            className={`absolute h-9 w-9 items-center justify-center rounded-full text-[var(--dalet-ink-muted)] transition-colors hover:bg-[var(--dalet-ivory-soft)] hover:text-[var(--dalet-olive-950)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+            className={`absolute h-[44px] w-[44px] items-center justify-center rounded-full text-[var(--dalet-ink-muted)] transition-colors hover:bg-[var(--dalet-ivory-soft)] hover:text-[var(--dalet-olive-950)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
               readerHeaderCollapsed
                 ? // Recolhido: seta na faixa fina do livro/capítulo;
                   // na web ela fica fora da coluna, flutuando sobre
                   // a área de leitura com fundo do tema.
-                  'right-2 top-1 inline-flex sm:right-4 lg:-right-9 lg:bg-[#2C3B24] lg:shadow-sm lg:ring-1 lg:ring-[var(--dalet-border)]'
+                  'right-4 top-0 inline-flex sm:right-6 lg:-right-9 lg:bg-[#2C3B24] lg:shadow-sm lg:ring-1 lg:ring-[var(--dalet-border)]'
                 : // Expandido: no celular a seta de recolher mora na
                   // fileira de ícones do cabeçalho (título encostado
                   // no topo); na web, no topo direito da coluna.
@@ -3036,9 +3036,9 @@ export default function LeituraBiblicaModule({
         )}
 
         {readerHeaderCollapsed && !(annotationMode && barraCompacta) && (
-          // pr-9 reserva o lugar da seta de expandir (absoluta) no
+          // pr-[44px] reserva o lugar da seta de expandir (44px) no
           // celular; na web ela flutua fora da coluna.
-          <div className="flex h-11 items-center gap-1.5 pr-9 lg:mx-auto lg:max-w-[800px] lg:pr-2">
+          <div className="flex min-h-[44px] items-center gap-2 pr-[44px] lg:mx-auto lg:max-w-[800px] lg:pr-2">
             {onGoBack && <DaletBackArrow onGoBack={onGoBack} dark />}
             <button
               type="button"
@@ -3061,14 +3061,14 @@ export default function LeituraBiblicaModule({
             </button>
             {/* Recolhido: nota e/ou fones entre o título (que trunca)
                 e a seta de expandir, só com sessão ativa. */}
-            <MusicStatusButton iconSize={19} className="h-11 w-11 shrink-0" />
+            <MusicStatusButton iconSize={20} className="h-[44px] w-[44px] shrink-0" />
             <NarrationStatusButton
               active={audioOpen}
               status={audioStatus}
               barVisible={audioBarVisible}
               onPress={handleToggleAudioFromHeader}
               iconSize={20}
-              className="h-11 w-11 shrink-0"
+              className="h-[44px] w-[44px] shrink-0"
             />
           </div>
         )}
