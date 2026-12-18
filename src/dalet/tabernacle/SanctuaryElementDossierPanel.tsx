@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import type { SanctuaryElementEntry, TabernacleHostBridge } from './contracts';
-import { useDaletWindowMode } from '../ui/DaletBottomSheet';
 
 interface SanctuaryElementDossierPanelProps {
   element: SanctuaryElementEntry | null;
@@ -12,12 +11,6 @@ export function SanctuaryElementDossierPanel({
   hostBridge,
 }: SanctuaryElementDossierPanelProps) {
   const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null);
-  // Na janela da web (popup/gaveta/tela cheia) quem rola é o corpo
-  // da casca: a altura com rolagem própria abaixo (100vh menos
-  // 13rem, mais o cabeçalho da ficha) passa do corpo do popup e
-  // viraria segunda rolagem dentro dele, e o sticky do `xl:` era
-  // para coluna fixa da página. No celular fica como hoje.
-  const { isWeb } = useDaletWindowMode();
 
   if (!element) {
     return (
@@ -40,9 +33,7 @@ export function SanctuaryElementDossierPanel({
   return (
     <aside
       aria-labelledby="element-dossier-title"
-      className={`rounded-xl border border-[#E5E3DC] bg-white ${
-        isWeb ? '' : 'xl:sticky xl:top-4'
-      } dark:border-[#323B36] dark:bg-[#1D2320]`}
+      className="min-w-0 overflow-hidden rounded-xl border border-[#E5E3DC] bg-white dark:border-[#323B36] dark:bg-[#1D2320]"
     >
       {/* Cabeçalho editorial sem pílulas estáticas */}
       <header className="border-b border-[#EFECE4] bg-[#FAF8F2] p-5 dark:border-[#323B36] dark:bg-[#242B27]">
@@ -73,11 +64,7 @@ export function SanctuaryElementDossierPanel({
         </p>
       </header>
 
-      <div
-        className={`space-y-4 p-5 text-sm leading-relaxed text-[#383C34] dark:text-[#D5DAD2] ${
-          isWeb ? '' : 'max-h-[calc(100vh-13rem)] overflow-y-auto'
-        }`}
-      >
+      <div className="min-w-0 space-y-4 break-words p-5 text-sm leading-relaxed text-[#383C34] dark:text-[#D5DAD2]">
         {/* Ilustração didática sob demanda com aviso epistêmico obrigatório */}
         {element.didacticImageUrl && (
           <figure className="overflow-hidden rounded-lg border border-[#E5E3DC] bg-[#F7F4EC] dark:border-[#323B36] dark:bg-[#161B18]">
@@ -88,22 +75,22 @@ export function SanctuaryElementDossierPanel({
                 loading="lazy"
                 decoding="async"
                 width={960}
-                height={600}
+                height={540}
                 referrerPolicy="no-referrer"
                 onError={() => setFailedImageUrl(element.didacticImageUrl ?? null)}
-                className="aspect-[16/10] w-full object-cover"
+                className="aspect-video w-full object-cover"
               />
             ) : (
-              <div className="flex aspect-[16/10] w-full flex-col items-center justify-center bg-[#EFECE4] p-4 text-center text-xs text-[#52564E] dark:bg-[#242B27] dark:text-[#C2C7C0]">
+              <div className="flex aspect-video w-full flex-col items-center justify-center bg-[#EFECE4] p-4 text-center text-xs text-[#52564E] dark:bg-[#242B27] dark:text-[#C2C7C0]">
                 <span className="font-serif text-base font-semibold text-[#2C3B24] dark:text-[#82D0C2]">
                   {element.name}
                 </span>
-                <span className="mt-1">Diagrama didático indisponível no momento.</span>
+                <span className="mt-1">Imagem indisponível no momento.</span>
               </div>
             )}
             <figcaption className="border-t border-[#E5E3DC] bg-[#FAF8F2] px-3 py-2 text-[11px] leading-snug text-[#5D5748] dark:border-[#323B36] dark:bg-[#242B27] dark:text-[#C2C7C0]">
               <strong className="font-semibold text-[#7A5B1A] dark:text-[#DFB85C]">
-                Reconstrução didática hipotética:
+                Ilustração do assunto — reconstrução hipotética:
               </strong>{' '}
               {element.didacticImageCaption ??
                 'Representação visual conceitual para fins de estudo; não constitui registro arqueológico direto.'}
@@ -151,12 +138,12 @@ export function SanctuaryElementDossierPanel({
         {/* Distinção Epistêmica: Textual vs. Histórico/Arqueológico vs. Hipotético */}
         <section className="space-y-2.5 border-t border-[#EFECE4] pt-3.5 dark:border-[#323B36]">
           <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#787B72] dark:text-[#9AA39C]">
-            Diferenciação Documental &amp; Epistêmica
+            O que é texto, história e reconstrução
           </h3>
 
           <div className="rounded-lg border border-[#D4DFD1] bg-[#F4F8F2] p-3 dark:border-[#314A43] dark:bg-[#192824]">
             <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#2C3B24] dark:text-[#82D0C2]">
-              Dados Textuais Bíblicos
+              O que o texto bíblico diz
             </p>
             <p className="mt-1 text-[13px] leading-relaxed text-[#2D342A] dark:text-[#D0E2DA]">
               {element.textualData}
@@ -165,7 +152,7 @@ export function SanctuaryElementDossierPanel({
 
           <div className="rounded-lg border border-[#D4E0DE] bg-[#F3F8F7] p-3 dark:border-[#2F4E4B] dark:bg-[#182928]">
             <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#1A524F] dark:text-[#6BC2B2]">
-              Fontes Históricas e Arqueologia
+              História e arqueologia
             </p>
             <p className="mt-1 text-[13px] leading-relaxed text-[#2C3836] dark:text-[#CDE0DD]">
               {element.archaeologicalAndHistoricalContext}
@@ -174,7 +161,7 @@ export function SanctuaryElementDossierPanel({
 
           <div className="rounded-lg border border-[#E4DEC9] bg-[#FBF8F0] p-3 dark:border-[#594722] dark:bg-[#282215]">
             <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#7A5B1A] dark:text-[#DFB85C]">
-              Reconstruções Hipotéticas (Não Arqueológicas)
+              O que é reconstrução hipotética
             </p>
             <p className="mt-1 text-[13px] leading-relaxed text-[#464133] dark:text-[#EFE4CA]">
               {element.hypotheticalReconstructions}

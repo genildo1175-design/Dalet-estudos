@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import type { DaletDestino } from '../core/destinos';
-import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { SanctuaryElementDossierPanel } from './SanctuaryElementDossierPanel';
 import { TabernacleFloorplanDiagram } from './TabernacleFloorplanDiagram';
 import { TabernaculoAnimado } from './TabernaculoAnimado';
@@ -28,7 +27,7 @@ interface TabernacleWorkspaceViewProps {
 type TabernacleViewMode = 'planta' | 'comparacao' | 'historico';
 
 const CATEGORY_FILTERS: { id: SanctuaryElementCategory; label: string }[] = [
-  { id: 'todas', label: 'Todos os 13 Itens' },
+  { id: 'todas', label: 'Todos' },
   { id: 'ambientes', label: 'Ambientes e Véu' },
   { id: 'objetos', label: 'Objetos Sagrados' },
   { id: 'templos', label: 'Templos Históricos' },
@@ -47,7 +46,11 @@ export function TabernacleWorkspaceView({
   const [loading, setLoading] = useState(true);
   const [selectedElement, setSelectedElement] =
     useState<SanctuaryElementEntry | null>(null);
-  const [elementSheetOpen, setElementSheetOpen] = useState(false);
+  const detalheRef = useRef<HTMLDivElement | null>(null);
+  const rolarAoDetalhe = () =>
+    requestAnimationFrame(() =>
+      detalheRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+    );
   // Alvo da busca universal: a recarga não pode substituí-lo.
   const buscaAlvoRef = useRef<string | null>(null);
 
@@ -82,7 +85,7 @@ export function TabernacleWorkspaceView({
       dataset?.elements.find((el) => el.id === id) ?? getElementById(id);
     if (found) {
       setSelectedElement(found);
-      setElementSheetOpen(true);
+      rolarAoDetalhe();
     }
   };
 
@@ -96,10 +99,20 @@ export function TabernacleWorkspaceView({
     setSearchQuery('');
     setCategory('todas');
     setSelectedElement(alvo);
-    setElementSheetOpen(true);
+    rolarAoDetalhe();
   }, [initialDestino, destinoRequestNonce]);
 
   const elements = dataset?.elements ?? [];
+  // Leve por camadas: só a imagem do assunto aberto e a do próximo.
+  useEffect(() => {
+    if (!selectedElement || elements.length === 0) return;
+    const idx = elements.findIndex((el) => el.id === selectedElement.id);
+    const proximo = elements[(idx + 1) % elements.length];
+    if (proximo?.didacticImageUrl) {
+      const img = new Image();
+      img.src = proximo.didacticImageUrl;
+    }
+  }, [selectedElement, elements]);
   const comparisons = dataset?.comparisons ?? [];
   const historyTimeline = dataset?.historyTimeline ?? [];
 
@@ -243,13 +256,13 @@ export function TabernacleWorkspaceView({
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A6843E] dark:text-[#DFB85C]">
-                  Índice Completo
+                  Índice
                 </p>
                 <h2
                   id="catalogo-elementos-heading"
                   className="font-serif text-2xl font-semibold text-[#1E241C] dark:text-[#F0EDE4]"
                 >
-                  Ambientes, Mobiliário e Templos ({elements.length})
+                  Ambientes, Mobiliário e Templos
                 </h2>
               </div>
               <span className="text-xs text-[#6B6F66] dark:text-[#9AA39C]">
@@ -262,7 +275,7 @@ export function TabernacleWorkspaceView({
                 Nenhum item corresponde aos filtros informados.
               </div>
             ) : (
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
                 {elements.map((item) => {
                   const active = selectedElement?.id === item.id;
                   return (
@@ -271,7 +284,7 @@ export function TabernacleWorkspaceView({
                       type="button"
                       onClick={() => {
                         setSelectedElement(item);
-                        setElementSheetOpen(true);
+                        rolarAoDetalhe();
                       }}
                         className={`flex flex-col justify-between rounded-xl border p-4 text-left transition-colors cursor-pointer ${
                           active
@@ -297,12 +310,12 @@ export function TabernacleWorkspaceView({
                           <h3 className="mt-1 font-serif text-lg font-semibold text-[#1E241C] dark:text-[#F0EDE4]">
                             {item.name}
                           </h3>
-                          <p className="mt-1 text-xs text-[#52564E] line-clamp-2 dark:text-[#C2C7C0]">
+                          <p className="mt-1 text-xs leading-relaxed text-[#52564E] dark:text-[#C2C7C0]">
                             {item.liturgicalFunction}
                           </p>
                         </div>
 
-                        <p className="mt-2.5 border-t border-[#ECE8DD] pt-2 text-[11px] font-mono tabular-nums text-[#6B6F66] truncate dark:border-[#3A453F] dark:text-[#9AA39C]">
+                        <p className="mt-2.5 border-t border-[#ECE8DD] pt-2 text-[11px] font-mono tabular-nums leading-relaxed text-[#6B6F66] dark:border-[#3A453F] dark:text-[#9AA39C]">
                           {item.biblicalDimensions}
                         </p>
                       </button>
@@ -314,24 +327,43 @@ export function TabernacleWorkspaceView({
         </div>
       )}
 
-      <DaletBottomSheet
-        isOpen={elementSheetOpen && Boolean(selectedElement)}
-        onClose={() => setElementSheetOpen(false)}
-        size="xl"
-        subtitle={
-          selectedElement
-            ? `${selectedElement.categoryLabel} · ${selectedElement.zoneLabel}`
-            : undefined
-        }
-        title={selectedElement?.name}
-        ariaLabel="Ficha do elemento do santuário"
-        contentClassName="p-4 sm:p-5"
-      >
-        <SanctuaryElementDossierPanel
-          element={selectedElement}
-          hostBridge={hostBridge}
-        />
-      </DaletBottomSheet>
+      {/* Ficha do assunto na própria página (print de Genildo,
+          18 dez 2026, 20:45): a gaveta por cima cortava o índice
+          e os textos ao lado. Aqui nada fica por cima de nada:
+          índice inteiro, ficha inteira, sem rolagem horizontal. */}
+      {viewMode === 'planta' && selectedElement && (
+        <div ref={detalheRef} className="min-w-0 scroll-mt-4">
+          <SanctuaryElementDossierPanel
+            element={selectedElement}
+            hostBridge={hostBridge}
+          />
+          <div className="mt-3 flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                const idx = elements.findIndex((el) => el.id === selectedElement.id);
+                const anterior = elements[(idx - 1 + elements.length) % elements.length];
+                if (anterior) { setSelectedElement(anterior); rolarAoDetalhe(); }
+              }}
+              className="rounded-lg border border-[#DCD8CD] bg-white px-3.5 py-2 text-xs font-semibold text-[#2C3B24] hover:border-[#A6843E] cursor-pointer dark:border-[#3A453F] dark:bg-[#242B27] dark:text-[#C2C7C0]"
+            >
+              ← Assunto anterior
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const idx = elements.findIndex((el) => el.id === selectedElement.id);
+                const proximo = elements[(idx + 1) % elements.length];
+                if (proximo) { setSelectedElement(proximo); rolarAoDetalhe(); }
+              }}
+              className="rounded-lg border border-[#DCD8CD] bg-white px-3.5 py-2 text-xs font-semibold text-[#2C3B24] hover:border-[#A6843E] cursor-pointer dark:border-[#3A453F] dark:bg-[#242B27] dark:text-[#C2C7C0]"
+            >
+              Próximo assunto →
+            </button>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }

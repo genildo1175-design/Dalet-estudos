@@ -4,10 +4,23 @@ import type {
   TempleComparisonRow,
 } from './contracts';
 
-import IMG_TABERNACLE_PLATE from '../../assets/images/tabernacle_didactic_cutaway_1796668226908.jpg';
-import IMG_SOLOMON_PLATE from '../../assets/images/solomon_temple_didactic_1796668223422.jpg';
-import IMG_HEROD_PLATE from '../../assets/images/herod_temple_didactic_1796668224365.jpg';
-import IMG_VESSELS_PLATE from '../../assets/images/sacred_vessels_didactic_1796668224299.jpg';
+// Uma imagem própria por assunto (18 dez 2026, pedido de Genildo):
+// gráfico escuro e dourado dos cards da Linha do Tempo, sem texto
+// na imagem. Antes eram 4 pranchas repetidas para 12 assuntos e o
+// Templo Pós-Exílico não tinha imagem nenhuma.
+import IMG_PATIO from '../../assets/images/tabernaculo/assunto-patio-externo.webp';
+import IMG_ALTAR_BRONZE from '../../assets/images/tabernaculo/assunto-altar-bronze.webp';
+import IMG_PIA from '../../assets/images/tabernaculo/assunto-pia-bronze.webp';
+import IMG_LUGAR_SANTO from '../../assets/images/tabernaculo/assunto-lugar-santo.webp';
+import IMG_CANDELABRO from '../../assets/images/tabernaculo/assunto-candelabro.webp';
+import IMG_MESA from '../../assets/images/tabernaculo/assunto-mesa-paes.webp';
+import IMG_ALTAR_INCENSO from '../../assets/images/tabernaculo/assunto-altar-incenso.webp';
+import IMG_VEU from '../../assets/images/tabernaculo/assunto-veu.webp';
+import IMG_SANTO_SANTOS from '../../assets/images/tabernaculo/assunto-santo-dos-santos.webp';
+import IMG_ARCA from '../../assets/images/tabernaculo/assunto-arca-alianca.webp';
+import IMG_SALOMAO from '../../assets/images/tabernaculo/assunto-templo-salomao.webp';
+import IMG_POS_EXILICO from '../../assets/images/tabernaculo/assunto-templo-pos-exilico.webp';
+import IMG_HERODES from '../../assets/images/tabernaculo/assunto-templo-herodes.webp';
 
 /**
  * Catálogo completo dos 13 elementos solicitados para Tabernáculo e Templos,
@@ -29,7 +42,7 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
     metricApprox: 'aprox. 45 × 22,5 m e 2,25 m de altura (côvado padrão de ~45 cm)',
     materials: [
       'Cortinas de linho fino retorcido',
-      '60 colunas (presumivelmente de madeira de acácia) com bases de bronze',
+      '60 colunas com bases de bronze (o texto não nomeia a madeira das colunas do átrio)',
       'Ganchos e molduras de prata; estacas de bronze',
       'Porta oriental de 20 côvados em azul, púrpura, carmesim e linho fino',
     ],
@@ -41,13 +54,13 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
       'Não há remanescentes arqueológicos do átrio portátil no deserto. Nos templos posteriores, o pátio ampliou-se em múltiplos átrios murados de pedra (Sacerdotes, Israel, Mulheres e Gentios em Herodes, documentados por Josefo e inscrições de advertência do Segundo Templo).',
     hypotheticalReconstructions:
       'A exata disposição interna de tendas auxiliares, ângulo das estacas e aparência dos tecidos bordados da entrada de 20 côvados são reconstruções didáticas baseadas no texto de Êxodo.',
-    didacticImageUrl: IMG_TABERNACLE_PLATE,
+    didacticImageUrl: IMG_PATIO,
     didacticImageCaption:
-      'Reconstrução didática hipotética do conjunto do Tabernáculo e pátio externo (ilustração conceitual — não constitui registro arqueológico direto).',
+      'O átrio do Tabernáculo cercado pelas cortinas de linho, com a porta bordada voltada para o oriente.',
     references: [
       { bookId: 'exo', bookName: 'Êxodo', chapter: 27, verse: 9, note: 'Dimensões e cortinas do pátio' },
       { bookId: 'exo', bookName: 'Êxodo', chapter: 38, verse: 9, note: 'Execução por Bezalel' },
-      { bookId: 'psa', bookName: 'Salmos', chapter: 100, verse: 4, note: 'Ingresso nos átrios com louvor' },
+      { bookId: 'sal', bookName: 'Salmos', chapter: 100, verse: 4, note: 'Ingresso nos átrios com louvor' },
     ],
   },
   {
@@ -76,13 +89,13 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
       'Altares de pedra com quatro chifres nos cantos são amplamente atestados na arqueologia da Idade do Ferro na região de Israel e Judá (ex.: Tel Beer-Sheva e Tel Arad), corroborando a morfologia geral dos "chifres do altar" mencionada no texto bíblico.',
     hypotheticalReconstructions:
       'Se a cavidade do altar portátil de Êxodo 27 era preenchida com terra/pedras (cf. Êx 20:24) durante o acampamento ou sustentada por rampa específica é uma dedução interpretativa, não detalhada explicitamente.',
-    didacticImageUrl: IMG_TABERNACLE_PLATE,
+    didacticImageUrl: IMG_ALTAR_BRONZE,
     didacticImageCaption:
-      'Reconstrução didática hipotética mostrando o posicionamento do altar de bronze no pátio (não constitui registro arqueológico).',
+      'O altar de bronze com seus quatro chifres, fogo e fumaça, logo depois da porta do átrio.',
     references: [
       { bookId: 'exo', bookName: 'Êxodo', chapter: 27, verse: 1, note: 'Projeto do altar de madeira revestido de bronze' },
       { bookId: 'lev', bookName: 'Levítico', chapter: 1, verse: 5, note: 'Aspersão de sangue ao redor do altar' },
-      { bookId: '2ch', bookName: '2 Crônicas', chapter: 4, verse: 1, note: 'Ampliação no Templo de Salomão' },
+      { bookId: '2cr', bookName: '2 Crônicas', chapter: 4, verse: 1, note: 'Ampliação no Templo de Salomão' },
     ],
   },
   {
@@ -110,13 +123,13 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
       'Suportes móveis de bronze decorados com rodas da Idade do Bronze/Ferro encontrados em Chipre e no Levante oferecem paralelos tecnológicos para os "carros" (məḵōnôt) descritos em 1 Reis 7.',
     hypotheticalReconstructions:
       'O formato exato da bacia mosaica (circular, oitavada, com torneiras ou conchas) é totalmente hipotético, visto que Êxodo 30 omite medidas e geometria.',
-    didacticImageUrl: IMG_SOLOMON_PLATE,
+    didacticImageUrl: IMG_PIA,
     didacticImageCaption:
-      'Reconstrução didática hipotética do Mar de Fundição sobre doze bois no pátio do Templo de Salomão (ilustração conceitual).',
+      'A pia de bronze entre o altar e a tenda, onde os sacerdotes lavavam mãos e pés.',
     references: [
       { bookId: 'exo', bookName: 'Êxodo', chapter: 30, verse: 18, note: 'Uso obrigatório para lavagem de mãos e pés' },
       { bookId: 'exo', bookName: 'Êxodo', chapter: 38, verse: 8, note: 'Bronze dos espelhos das mulheres' },
-      { bookId: '1ki', bookName: '1 Reis', chapter: 7, verse: 23, note: 'Mar de Fundição no Templo de Salomão' },
+      { bookId: '1re', bookName: '1 Reis', chapter: 7, verse: 23, note: 'Mar de Fundição no Templo de Salomão' },
     ],
   },
   {
@@ -143,12 +156,12 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
       'Santuários sírio-palestinos da Idade do Ferro (como Ain Dara e Tell Tayinat na Síria) apresentam planta longitudinal tripartida (pórtico, salão principal e câmara mais interna) comparável ao padrão arquitetônico de 1 Reis 6.',
     hypotheticalReconstructions:
       'A tradução exata de עוֹרֹת תְּחָשִׁים (ʿōrōt təḥāšîm, pele exterior da cobertura em Êx 25:5 — "texugo", "foca", "dugongo" ou "couro tingido") e o formato do teto (plano ou em duas águas) permanecem debatidos.',
-    didacticImageUrl: IMG_TABERNACLE_PLATE,
+    didacticImageUrl: IMG_LUGAR_SANTO,
     didacticImageCaption:
-      'Reconstrução didática hipotética da divisão interna entre Lugar Santo e Santo dos Santos (ilustração conceitual).',
+      'O Lugar Santo por dentro: candelabro, mesa dos pães e altar de incenso diante do véu.',
     references: [
       { bookId: 'exo', bookName: 'Êxodo', chapter: 26, verse: 33, note: 'Separação entre Lugar Santo e Santíssimo' },
-      { bookId: '1ki', bookName: '1 Reis', chapter: 6, verse: 17, note: 'Dimensão de 40 côvados do Hêkāl' },
+      { bookId: '1re', bookName: '1 Reis', chapter: 6, verse: 17, note: 'Dimensão de 40 côvados do Hêkāl' },
       { bookId: 'heb', bookName: 'Hebreus', chapter: 9, verse: 2, note: 'Descrição neotestamentária do primeiro compartimento' },
     ],
   },
@@ -177,13 +190,13 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
       'O relevo do Arco de Tito em Roma (c. 81 d.C.) retrata o saque romano levando a Menorá do Templo de Herodes em 70 d.C., evidenciando sua forma geral no século I d.C. (embora estudiosos debatam se a base octogonal com figuras mitológicas no relevo foi modificada pelos escultores romanos ou se pertencia a um suporte tardio).',
     hypotheticalReconstructions:
       'A curvatura precisa dos braços (semicirculares vs. diagonais retilíneos segundo Maimônides) e o formato da base original do Tabernáculo não são detalhados no texto de Êxodo.',
-    didacticImageUrl: IMG_VESSELS_PLATE,
+    didacticImageUrl: IMG_CANDELABRO,
     didacticImageCaption:
-      'Reconstrução didática hipotética da Menorá junto aos demais utensílios do santuário (ilustração conceitual).',
+      'A menorá de ouro com suas sete lâmpadas acesas no Lugar Santo.',
     references: [
       { bookId: 'exo', bookName: 'Êxodo', chapter: 25, verse: 31, note: 'Ornamentação floral e sete lâmpadas' },
       { bookId: 'exo', bookName: 'Êxodo', chapter: 27, verse: 20, note: 'Azeite puro de azeitonas batidas' },
-      { bookId: '1ki', bookName: '1 Reis', chapter: 7, verse: 49, note: 'Dez candelabros no Templo de Salomão' },
+      { bookId: '1re', bookName: '1 Reis', chapter: 7, verse: 49, note: 'Dez candelabros no Templo de Salomão' },
     ],
   },
   {
@@ -202,7 +215,7 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
       'Madeira de acácia revestida de ouro puro',
       'Moldura de ouro (zēr) e borda de um palmo (~7,5 cm) com coroa de ouro',
       'Pratos, colheres, jarros e taças de ouro puro (Êx 25:29)',
-      '12 pães ázimos de flor de farinha com incenso puro (Lv 24:5–7)',
+      '12 pães de flor de farinha com incenso puro sobre as fileiras (Lv 24:5–7)',
     ],
     liturgicalFunction:
       'Sustentava continuamente doze pães ("pão da presença", um para cada tribo de Israel), renovados todo sábado pelos sacerdotes e consumidos por eles em lugar santo como memorial perpétuo da aliança.',
@@ -212,13 +225,13 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
       'O relevo do Arco de Tito também exibe a mesa dourada do Templo de Herodes com dois cálices sobre ela, fornecendo testemunho iconográfico romano do século I d.C. acerca do mobiliário herodiano.',
     hypotheticalReconstructions:
       'O formato exato das travessas/prateleiras que separavam os pães empilhados (descrito mais tarde na Mishná Menachot 11) é uma inferência pós-bíblica que não consta em Êxodo.',
-    didacticImageUrl: IMG_VESSELS_PLATE,
+    didacticImageUrl: IMG_MESA,
     didacticImageCaption:
-      'Reconstrução didática hipotética da Mesa dos Pães da Proposição (ilustração conceitual).',
+      'A mesa de ouro com os doze pães da proposição renovados a cada sábado.',
     references: [
       { bookId: 'exo', bookName: 'Êxodo', chapter: 25, verse: 23, note: 'Medidas e revestimento de ouro' },
       { bookId: 'lev', bookName: 'Levítico', chapter: 24, verse: 5, note: 'Doze pães renovados aos sábados' },
-      { bookId: '2ch', bookName: '2 Crônicas', chapter: 4, verse: 8, note: 'Dez mesas no Templo de Salomão' },
+      { bookId: '2cr', bookName: '2 Crônicas', chapter: 4, verse: 8, note: 'Dez mesas no Templo de Salomão' },
     ],
   },
   {
@@ -247,13 +260,13 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
       'Pequenos altares quadrangulares de incenso com quatro chifres (em calcário ou cerâmica) são achados frequentes em escavações da Idade do Ferro em Israel e Judá (ex.: Megido, Laquis, Arad), demonstrando a forma quadrada vertical comum no período.',
     hypotheticalReconstructions:
       'A forma exata da grelha de brasas ou braseiro portátil usado sobre a tampa superior de ouro e os detalhes ornamentais da moldura são reconstruções visuais didáticas.',
-    didacticImageUrl: IMG_VESSELS_PLATE,
+    didacticImageUrl: IMG_ALTAR_INCENSO,
     didacticImageCaption:
-      'Reconstrução didática hipotética do Altar de Incenso em ouro (ilustração conceitual).',
+      'O altar de ouro do incenso, com a fumaça subindo diante do véu.',
     references: [
       { bookId: 'exo', bookName: 'Êxodo', chapter: 30, verse: 1, note: 'Construção e queima contínua de incenso' },
       { bookId: 'exo', bookName: 'Êxodo', chapter: 30, verse: 10, note: 'Expiação anual nos chifres' },
-      { bookId: 'luk', bookName: 'Lucas', chapter: 1, verse: 9, note: 'Serviço de Zacarias no altar de incenso' },
+      { bookId: 'luc', bookName: 'Lucas', chapter: 1, verse: 9, note: 'Serviço de Zacarias no altar de incenso' },
     ],
   },
   {
@@ -266,8 +279,8 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
     categoryLabel: 'Divisória Sagrada',
     complexIds: ['tabernaculo', 'salomao', 'pos_exilico', 'herodes'],
     zoneLabel: 'Limite entre Lugar Santo e Santo dos Santos',
-    biblicalDimensions: 'Largura de 10 côvados × altura de 10 côvados no Tabernáculo; até ~40 × 20 côvados no Templo de Herodes (segundo fontes judaicas)',
-    metricApprox: 'aprox. 4,5 × 4,5 m (Tabernáculo)',
+    biblicalDimensions: '10 × 10 côvados no Tabernáculo (a largura e a altura da tenda); no Templo, fontes tardias descrevem um véu muito maior, sem medida segura',
+    metricApprox: 'aprox. 4,5 × 4,5 m no Tabernáculo (côvado de ~45 cm)',
     materials: [
       'Fio de linho fino retorcido',
       'Fios azul-celeste (təḵēlet), púrpura (ʾargāmān) e carmesim (tôlaʿat šānî)',
@@ -282,12 +295,12 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
       'Têxteis antigos raramente sobrevivem no clima úmido de Jerusalém; as referências ao véu herodiano (duplo véu segundo a Mishná Yoma 5:1 e Josefo, Guerra 5.212–214) provêm de fontes literárias antigas, não de fragmentos têxteis escavados.',
     hypotheticalReconstructions:
       'O estilo iconográfico exato dos querubins bordados e a espessura exata do tecido ("espessura de um palmo" na literatura rabínica posterior) são reconstituições textuais/artísticas e não evidências materiais recuperadas.',
-    didacticImageUrl: IMG_TABERNACLE_PLATE,
+    didacticImageUrl: IMG_VEU,
     didacticImageCaption:
-      'Reconstrução didática hipotética da cortina divisória (Pārōḵet) entre os dois compartimentos.',
+      'O véu bordado com querubins, separando o Lugar Santo do Santo dos Santos.',
     references: [
       { bookId: 'exo', bookName: 'Êxodo', chapter: 26, verse: 31, note: 'Tecido com querubins e quatro colunas' },
-      { bookId: '2ch', bookName: '2 Crônicas', chapter: 3, verse: 14, note: 'Véu no Templo de Salomão' },
+      { bookId: '2cr', bookName: '2 Crônicas', chapter: 3, verse: 14, note: 'Véu no Templo de Salomão' },
       { bookId: 'mat', bookName: 'Mateus', chapter: 27, verse: 51, note: 'Menção nos Evangelhos ao véu do santuário' },
     ],
   },
@@ -316,12 +329,12 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
       'A rocha natural do cume do Monte Moriá (sob a atual Cúpula da Rocha) é amplamente discutida por historiadores e arqueólogos como provável base do santuário, embora não haja escavação invasiva autorizada no interior da Esplanada das Mesquitas para confirmação estratigráfica direta.',
     hypotheticalReconstructions:
       'A posição exata do Santo dos Santos sobre a Esplanada das Mesquitas (eixo central alinhado à Rocha vs. eixo norte/sul alternativo) é objeto de hipóteses arquitetônicas concorrentes.',
-    didacticImageUrl: IMG_TABERNACLE_PLATE,
+    didacticImageUrl: IMG_SANTO_SANTOS,
     didacticImageCaption:
-      'Reconstrução didática hipotética da câmara cúbica interna abrigando a Arca no Tabernáculo.',
+      'O Santo dos Santos, câmara escura e vedada, acessível só ao sumo sacerdote uma vez por ano.',
     references: [
       { bookId: 'lev', bookName: 'Levítico', chapter: 16, verse: 2, note: 'Restrição absoluta de entrada fora de Yom Kippur' },
-      { bookId: '1ki', bookName: '1 Reis', chapter: 6, verse: 20, note: 'Câmara cúbica de 20 côvados revestida de ouro' },
+      { bookId: '1re', bookName: '1 Reis', chapter: 6, verse: 20, note: 'Câmara cúbica de 20 côvados revestida de ouro' },
       { bookId: 'heb', bookName: 'Hebreus', chapter: 9, verse: 3, note: 'Segundo tabernáculo atrás do segundo véu' },
     ],
   },
@@ -351,12 +364,12 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
       'Nenhum vestígio arqueológico da Arca foi jamais encontrado; paralelismos tipológicos no Antigo Oriente Próximo mostram cofres portáteis com varais e figuras aladas protetoras (ex.: santuário portátil de Tutancâmon e relevos fenícios de tronos com esfinges/querubins).',
     hypotheticalReconstructions:
       'A anatomia exata dos querubins (seres híbridos alados inspirados nos karibu mesopotâmicos/egípcios vs. figuras humanas aladas renascentistas) é uma reconstrução visual especulativa.',
-    didacticImageUrl: IMG_VESSELS_PLATE,
+    didacticImageUrl: IMG_ARCA,
     didacticImageCaption:
-      'Reconstrução didática hipotética da Arca da Aliança com propiciatório e querubins (não constitui achado arqueológico).',
+      'A Arca da Aliança com o propiciatório e os dois querubins de ouro.',
     references: [
       { bookId: 'exo', bookName: 'Êxodo', chapter: 25, verse: 10, note: 'Projeto da Arca e do Propiciatório' },
-      { bookId: '1ki', bookName: '1 Reis', chapter: 8, verse: 9, note: 'Conteúdo da Arca na dedicação do Templo' },
+      { bookId: '1re', bookName: '1 Reis', chapter: 8, verse: 9, note: 'Conteúdo da Arca na dedicação do Templo' },
       { bookId: 'jer', bookName: 'Jeremias', chapter: 3, verse: 16, note: 'Perspectiva profética sobre a ausência futura da Arca' },
     ],
   },
@@ -369,7 +382,7 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
     category: 'templos',
     categoryLabel: 'Templo Histórico',
     complexIds: ['salomao'],
-    zoneLabel: 'Monte Moriá, Jerusalém (c. 960–586 a.C.)',
+    zoneLabel: 'Monte Moriá, Jerusalém (século X a.C. – 586 a.C., datas tradicionais)',
     biblicalDimensions: 'Edifício principal: 60 × 20 × 30 côvados (+ pórtico de 10 × 20 côvados e 3 andares de câmaras laterais)',
     metricApprox: 'aprox. 27 × 9 × 13,5 m (edifício sagrado central, sem contar os átrios)',
     materials: [
@@ -386,13 +399,13 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
       'Não há escavações diretas sob a atual Esplanada do Templo em Jerusalém. Contudo, paralelos regionais muito próximos (como o templo de Ain Dara e Tell Tayinat na Síria, ou a casa de Deus em Tel Moza perto de Jerusalém) confirmam a plausibilidade histórica da planta tripartida com colunas frontais e câmaras laterais.',
     hypotheticalReconstructions:
       'A aparência da fachada do pórtico (ʾŪlām), a altura de 120 côvados citada em 2 Cr 3:4 (frequentemente discutida por críticos textuais frente a 1 Rs 6:2) e o traçado exato dos átrios são reconstruções arquitetônicas hipotéticas.',
-    didacticImageUrl: IMG_SOLOMON_PLATE,
+    didacticImageUrl: IMG_SALOMAO,
     didacticImageCaption:
-      'Reconstrução didática hipotética do Templo de Salomão (ilustração arquitetônica — não representa registro arqueológico escavado no Monte do Templo).',
+      'O Templo de Salomão com o pórtico, as duas colunas de bronze e o Mar de Fundição no átrio.',
     references: [
-      { bookId: '1ki', bookName: '1 Reis', chapter: 6, verse: 2, note: 'Medidas do Templo de Salomão' },
-      { bookId: '1ki', bookName: '1 Reis', chapter: 8, verse: 1, note: 'Trasladação da Arca e dedicação' },
-      { bookId: '2ki', bookName: '2 Reis', chapter: 25, verse: 9, note: 'Destruição babilônica em 586 a.C.' },
+      { bookId: '1re', bookName: '1 Reis', chapter: 6, verse: 2, note: 'Medidas do Templo de Salomão' },
+      { bookId: '1re', bookName: '1 Reis', chapter: 8, verse: 1, note: 'Trasladação da Arca e dedicação' },
+      { bookId: '2re', bookName: '2 Reis', chapter: 25, verse: 9, note: 'Destruição babilônica em 586 a.C.' },
     ],
   },
   {
@@ -420,10 +433,13 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
       'Os Papiros de Elefantina (século V a.C.) e selos/moedas da província de Yehud confirmam o funcionamento do sacerdócio em Jerusalém no período persa, embora praticamente nenhuma estrutura arquitetônica persa do Templo tenha sobrevivido sob a reforma herodiana.',
     hypotheticalReconstructions:
       'Como não há descrição detalhada de interiores como em 1 Reis 6, todas as plantas visuais do Templo de Zorobabel são reconstruções hipotéticas combinando Esdras 6:3–4 com a memória do Primeiro Templo e descrições tardias de Hecateu de Abdera e 1 Macabeus.',
+    didacticImageUrl: IMG_POS_EXILICO,
+    didacticImageCaption:
+      'O Templo pós-exílico em reconstrução, mais modesto que o de Salomão, com o altar já em uso no átrio.',
     references: [
-      { bookId: 'ezr', bookName: 'Esdras', chapter: 3, verse: 10, note: 'Lançamento dos alicerces e reação dos anciãos' },
-      { bookId: 'ezr', bookName: 'Esdras', chapter: 6, verse: 3, note: 'Especificação do decreto de Ciro' },
-      { bookId: 'hag', bookName: 'Ageu', chapter: 2, verse: 3, note: 'Comparação com a glória da casa anterior' },
+      { bookId: 'esd', bookName: 'Esdras', chapter: 3, verse: 10, note: 'Lançamento dos alicerces e reação dos anciãos' },
+      { bookId: 'esd', bookName: 'Esdras', chapter: 6, verse: 3, note: 'Especificação do decreto de Ciro' },
+      { bookId: 'age', bookName: 'Ageu', chapter: 2, verse: 3, note: 'Comparação com a glória da casa anterior' },
     ],
   },
   {
@@ -451,13 +467,13 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
       'Diferentemente do Tabernáculo, o complexo herodiano possui sólida evidência arqueológica na base externa: os muros de contenção da Esplanada (incluindo o Muro Ocidental, o Arco de Robinson, o Arco de Wilson, as Escadarias Meridionais com banhos rituais/mikvaot), duas inscrições gregas do Soreg proibindo o ingresso de gentios além do pátio externo e a inscrição "Para o lugar do toque de trombeta".',
     hypotheticalReconstructions:
       'A aparência da superestrutura do santuário central e dos átrios internos (totalmente destruídos em 70 d.C.) é uma reconstrução didática baseada principalmente nos relatos literários de Flávio Josefo (Antiguidades 15; Guerra 5) e do tratado talmúdico Middot.',
-    didacticImageUrl: IMG_HEROD_PLATE,
+    didacticImageUrl: IMG_HERODES,
     didacticImageCaption:
-      'Reconstrução didática hipotética da esplanada do Templo de Herodes baseada em Josefo e na plataforma arqueológica (ilustração conceitual).',
+      'A esplanada monumental do Templo de Herodes, com seus átrios e pórticos.',
     references: [
-      { bookId: 'joh', bookName: 'João', chapter: 2, verse: 20, note: 'Quarenta e seis anos de edificação' },
+      { bookId: 'joa', bookName: 'João', chapter: 2, verse: 20, note: 'Quarenta e seis anos de edificação' },
       { bookId: 'mar', bookName: 'Marcos', chapter: 13, verse: 1, note: 'Admiração pelas pedras monumentais' },
-      { bookId: 'act', bookName: 'Atos', chapter: 3, verse: 11, note: 'Reunião apostólica no Pórtico de Salomão' },
+      { bookId: 'ato', bookName: 'Atos', chapter: 3, verse: 11, note: 'Reunião apostólica no Pórtico de Salomão' },
     ],
   },
 ];
@@ -543,15 +559,15 @@ export const CONSTRUCTION_HISTORY: ConstructionHistoryEntry[] = [
   },
   {
     id: 'hist-salomao',
-    periodLabel: 'c. 966–959 a.C. (Monarquia Unida)',
+    periodLabel: 'Século X a.C., datas tradicionais (Monarquia Unida)',
     complexId: 'salomao',
     title: 'Edificação do Templo de Salomão (7 Anos)',
     textualAndHistoricalSummary:
       'Iniciado no 4º ano de Salomão (mês de Zive) e concluído no 11º ano (mês de Bul), sendo dedicado solenemente no 7º mês (Etanim) com a introdução da Arca no Santo dos Santos.',
     epistemicNote: 'Relato bíblico (1 Rs 6–8); paralelos regionais confirmam a tipologia arquitetônica sírio-fenícia do século X–IX a.C.',
     references: [
-      { bookId: '1ki', bookName: '1 Reis', chapter: 6, verse: 1, note: 'Início no quarto ano de Salomão' },
-      { bookId: '1ki', bookName: '1 Reis', chapter: 8, verse: 2, note: 'Dedicação no mês de Etanim' },
+      { bookId: '1re', bookName: '1 Reis', chapter: 6, verse: 1, note: 'Início no quarto ano de Salomão' },
+      { bookId: '1re', bookName: '1 Reis', chapter: 8, verse: 2, note: 'Dedicação no mês de Etanim' },
     ],
   },
   {
@@ -563,8 +579,8 @@ export const CONSTRUCTION_HISTORY: ConstructionHistoryEntry[] = [
       'As forças caldeias sob Nebuzaradã incendiaram a casa do Senhor no 5º mês de 586 a.C., despedaçando as colunas de bronze, o Mar de Fundição e levando os utensílios para a Babilônia.',
     epistemicNote: 'Convergência entre o relato de 2 Reis 25 e o contexto histórico babilônico documentado da queda de Jerusalém.',
     references: [
-      { bookId: '2ki', bookName: '2 Reis', chapter: 25, verse: 8, note: 'Destruição do Primeiro Templo' },
-      { bookId: '2ch', bookName: '2 Crônicas', chapter: 36, verse: 19, note: 'Incêndio e exílio' },
+      { bookId: '2re', bookName: '2 Reis', chapter: 25, verse: 8, note: 'Destruição do Primeiro Templo' },
+      { bookId: '2cr', bookName: '2 Crônicas', chapter: 36, verse: 19, note: 'Incêndio e exílio' },
     ],
   },
   {
@@ -576,8 +592,8 @@ export const CONSTRUCTION_HISTORY: ConstructionHistoryEntry[] = [
       'Após o retorno liderado por Sesbazar e Zorobabel/Josué, o altar foi erguido primeiro (537 a.C.) e o Segundo Templo concluído em 516 a.C. após exortações dos profetas Ageu e Zacarias. Profanado em 167 a.C. por Antíoco IV e rededicado em 164 a.C. (Hanuká).',
     epistemicNote: 'Documentado em Esdras, Ageu, Zacarias e 1 Macabeus; ausência de restos arquitetônicos conservados no local.',
     references: [
-      { bookId: 'ezr', bookName: 'Esdras', chapter: 6, verse: 15, note: 'Conclusão em 3 de Adar' },
-      { bookId: 'joh', bookName: 'João', chapter: 10, verse: 22, note: 'Memória da Festa da Dedicação' },
+      { bookId: 'esd', bookName: 'Esdras', chapter: 6, verse: 15, note: 'Conclusão em 3 de Adar' },
+      { bookId: 'joa', bookName: 'João', chapter: 10, verse: 22, note: 'Memória da Festa da Dedicação' },
     ],
   },
   {
@@ -589,8 +605,8 @@ export const CONSTRUCTION_HISTORY: ConstructionHistoryEntry[] = [
       'Herodes, o Grande iniciou por volta de 20–19 a.C. uma reconstrução gradual e duplicação da esplanada sem interromper os sacrifícios diários; os trabalhos estenderam-se até c. 64 d.C. Todo o complexo foi incendiado e demolido pelas legiões de Tito em agosto de 70 d.C.',
     epistemicNote: 'Sólida arqueologia da esplanada externa (muros de contenção, escadarias, inscrições do Soreg) aliada a Josefo e ao Arco de Tito.',
     references: [
-      { bookId: 'joh', bookName: 'João', chapter: 2, verse: 20, note: 'Obra em andamento após 46 anos' },
-      { bookId: 'luk', bookName: 'Lucas', chapter: 21, verse: 6, note: 'Anúncio da demolição das pedras' },
+      { bookId: 'joa', bookName: 'João', chapter: 2, verse: 20, note: 'Obra em andamento após 46 anos' },
+      { bookId: 'luc', bookName: 'Lucas', chapter: 21, verse: 6, note: 'Anúncio da demolição das pedras' },
     ],
   },
 ];

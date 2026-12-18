@@ -48,7 +48,7 @@ export function TabernacleFloorplanDiagram({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-[11px] font-medium tracking-[0.12em] uppercase text-[#8B6B2B] dark:text-[#DFB85C]">
-            Planta Interativa &amp; Diagrama Didático
+            Planta interativa
           </p>
           <h2
             id="planta-interativa-heading"
@@ -91,7 +91,7 @@ export function TabernacleFloorplanDiagram({
         </div>
       </div>
 
-      {/* Linha de escala & legenda epistêmica */}
+      {/* Linha de escala & legenda */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-y border-[#EFECE4] py-2.5 text-xs text-[#52564E] dark:border-[#323B36] dark:text-[#C2C7C0]">
         <span className="font-mono tabular-nums text-[#2C3B24] dark:text-[#82D0C2]">
           {activeTab.scaleNote}
@@ -109,11 +109,11 @@ export function TabernacleFloorplanDiagram({
       </div>
 
       {/* Diagrama SVG Interativo (Orientação Oeste à esquerda — Leste à direita) */}
-      <div className="overflow-x-auto rounded-lg border border-[#DFD9C9] bg-[#FBF9F4] p-3 dark:border-[#3A453F] dark:bg-[#161B18]">
+      <div className="overflow-hidden rounded-lg border border-[#DFD9C9] bg-[#FBF9F4] p-3 dark:border-[#3A453F] dark:bg-[#161B18]">
         {complex === 'tabernaculo' && (
           <svg
             viewBox="0 0 820 400"
-            className="mx-auto w-full min-w-[600px] max-w-[820px] select-none"
+            className="mx-auto h-auto w-full max-w-[820px] select-none"
             role="img"
             aria-label="Planta interativa do Tabernáculo no deserto com Pátio Externo, Lugar Santo e Santo dos Santos"
           >
@@ -436,7 +436,7 @@ export function TabernacleFloorplanDiagram({
         {complex === 'salomao' && (
           <svg
             viewBox="0 0 820 400"
-            className="mx-auto w-full min-w-[600px] max-w-[820px] select-none"
+            className="mx-auto h-auto w-full max-w-[820px] select-none"
             role="img"
             aria-label="Planta interativa do Templo de Salomão com câmaras laterais, Jaquim e Boaz e Mar de Fundição"
           >
@@ -620,7 +620,7 @@ export function TabernacleFloorplanDiagram({
         {complex === 'pos_exilico' && (
           <svg
             viewBox="0 0 820 360"
-            className="mx-auto w-full min-w-[600px] max-w-[820px] select-none"
+            className="mx-auto h-auto w-full max-w-[820px] select-none"
             role="img"
             aria-label="Diagrama esquemático hipotético do Templo Pós-Exílico de Zorobabel"
           >
@@ -709,7 +709,7 @@ export function TabernacleFloorplanDiagram({
         {complex === 'herodes' && (
           <svg
             viewBox="0 0 820 400"
-            className="mx-auto w-full min-w-[600px] max-w-[820px] select-none"
+            className="mx-auto h-auto w-full max-w-[820px] select-none"
             role="img"
             aria-label="Planta esquemática do complexo do Templo de Herodes e seus átrios concêntricos"
           >

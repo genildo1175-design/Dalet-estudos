@@ -1277,7 +1277,8 @@ check('lista da direita rolável até a última rota, sem corte preso',
 const tabAnimado = ler('src/dalet/tabernacle/TabernaculoAnimado.tsx');
 const tabVista = ler('src/dalet/tabernacle/TabernacleWorkspaceView.tsx');
 const tabDados = ler('src/dalet/tabernacle/tabernacleData.ts');
-const imagensTab = readdirSync('src/assets/images/tabernaculo').filter((n) => n.endsWith('.webp'));
+const imagensTab = readdirSync('src/assets/images/tabernaculo').filter((n) => n.endsWith('.webp') && !n.startsWith('assunto-'));
+const imagensAssuntos = readdirSync('src/assets/images/tabernaculo').filter((n) => n.startsWith('assunto-') && n.endsWith('.webp'));
 check('trajeto completo: átrio, porta, altar, bacia, tenda, Lugar Santo, véu, Santo dos Santos e arca',
   ['chegada','porta','altar','bacia','entrada-tenda','lugar-santo','candelabro','mesa','incenso-veu','santo-dos-santos','arca']
     .every((id) => tabAnimado.includes(`id: '${id}'`)) &&
@@ -1354,5 +1355,32 @@ check('ponto focal por parada e zoom contido: rosto e peça inteiros nas 11 cena
   tabAnimado.includes('transformOrigin: parada.foco') &&
   tabAnimado.includes('objectPosition: proxima.foco') &&
   tabAnimado.includes('const escala = 1 + progresso * 0.05'));
+
+/* Reformulação do módulo (18 dez 2026, print da web): cada
+   assunto com imagem própria, ficha na página sem gaveta por
+   cima cortando o índice, textos inteiros. */
+const tabPainel = ler('src/dalet/tabernacle/SanctuaryElementDossierPanel.tsx');
+const tabComparacao = ler('src/dalet/tabernacle/TempleComparisonAndHistoryView.tsx');
+const tabPlanta = ler('src/dalet/tabernacle/TabernacleFloorplanDiagram.tsx');
+check('13 assuntos, 13 imagens próprias distintas e leves, sem prancha repetida',
+  imagensAssuntos.length === 13 &&
+  imagensAssuntos.every((n) => statSync(`src/assets/images/tabernaculo/${n}`).size <= 150 * 1024) &&
+  (tabDados.match(/didacticImageUrl: IMG_/g) ?? []).length === 13 &&
+  new Set([...tabDados.matchAll(/didacticImageUrl: (IMG_[A-Z_]+)/g)].map((m) => m[1])).size === 13 &&
+  !tabDados.includes('didactic_cutaway') && !tabDados.includes('IMG_TABERNACLE_PLATE') &&
+  !tabDados.includes('IMG_VESSELS_PLATE'));
+check('ficha na própria página, sem gaveta por cima cortando índice e textos',
+  !tabVista.includes('DaletBottomSheet') &&
+  tabVista.includes('Ficha do assunto na própria página') &&
+  tabVista.includes('Próximo assunto') &&
+  !tabVista.includes('line-clamp') && !tabVista.includes('truncate') &&
+  tabVista.includes('img.src = proximo.didacticImageUrl'));
+check('sem corte: planta inteira, comparação em cartões e ficha sem rolagem interna',
+  !tabPlanta.includes('min-w-[600px]') && !tabComparacao.includes('min-w-[760px]') &&
+  !tabPainel.includes('overflow-y-auto') && tabPainel.includes('aspect-video') &&
+  tabPainel.includes('O que é texto, história e reconstrução'));
+check('referências com os ids de livro do aplicativo',
+  !/bookId: '(psa|2ch|1ki|luk|2ki|ezr|hag|joh|act)'/.test(tabDados) &&
+  tabDados.includes("bookId: 'sal'") && tabDados.includes("bookId: 'joa'"));
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

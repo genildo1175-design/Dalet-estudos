@@ -16,7 +16,7 @@ export function TempleComparisonTable({ rows }: TempleComparisonTableProps) {
     >
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A6843E] dark:text-[#DFB85C]">
-          Quadro Comparativo Estrutural
+          Comparação
         </p>
         <h2
           id="comparacao-templos-heading"
@@ -30,31 +30,25 @@ export function TempleComparisonTable({ rows }: TempleComparisonTableProps) {
         </p>
       </div>
 
-      <div className="overflow-x-auto rounded-lg border border-[#E5E3DC] dark:border-[#323B36]">
-        <table className="w-full min-w-[760px] border-collapse text-left text-xs leading-relaxed">
-          <thead>
-            <tr className="border-b border-[#E5E3DC] bg-[#FAF8F2] text-[11px] font-semibold uppercase tracking-[0.08em] text-[#2C3B24] dark:border-[#323B36] dark:bg-[#242B27] dark:text-[#82D0C2]">
-              <th className="w-[18%] px-3.5 py-3">Critério</th>
-              <th className="w-[20%] px-3.5 py-3">Tabernáculo</th>
-              <th className="w-[20%] px-3.5 py-3">Templo de Salomão</th>
-              <th className="w-[21%] px-3.5 py-3">Templo Pós-Exílico</th>
-              <th className="w-[21%] px-3.5 py-3">Templo de Herodes</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[#EFECE4] text-[#383C34] dark:divide-[#323B36] dark:text-[#D5DAD2]">
-            {rows.map((row) => (
-              <tr key={row.criterion} className="align-top hover:bg-[#FCFBF8] dark:hover:bg-[#242B27]">
-                <th scope="row" className="px-3.5 py-3 font-semibold text-[#1E241C] dark:text-[#F0EDE4]">
-                  {row.criterion}
-                </th>
-                <td className="px-3.5 py-3 tabular-nums">{row.tabernacle}</td>
-                <td className="px-3.5 py-3 tabular-nums">{row.solomonTemple}</td>
-                <td className="px-3.5 py-3 tabular-nums">{row.postExilicTemple}</td>
-                <td className="px-3.5 py-3 tabular-nums">{row.herodTemple}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="space-y-3">
+        {rows.map((row) => (
+          <article key={row.criterion} className="rounded-lg border border-[#E5E3DC] p-4 dark:border-[#323B36]">
+            <h3 className="font-serif text-base font-semibold text-[#1E241C] dark:text-[#F0EDE4]">{row.criterion}</h3>
+            <dl className="mt-2 grid grid-cols-1 gap-3 text-xs leading-relaxed sm:grid-cols-2 xl:grid-cols-4">
+              {([
+                ['Tabernáculo', row.tabernacle],
+                ['Templo de Salomão', row.solomonTemple],
+                ['Templo Pós-Exílico', row.postExilicTemple],
+                ['Templo de Herodes', row.herodTemple],
+              ] as const).map(([titulo, texto]) => (
+                <div key={titulo} className="min-w-0">
+                  <dt className="font-semibold uppercase tracking-[0.08em] text-[#7A5B1A] dark:text-[#DFB85C]">{titulo}</dt>
+                  <dd className="mt-1 break-words text-[#383C34] dark:text-[#D5DAD2]">{texto}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
+        ))}
       </div>
     </section>
   );
@@ -76,7 +70,7 @@ export function ConstructionHistoryTimeline({
     >
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A6843E] dark:text-[#DFB85C]">
-          Diacronia Arquitetônica
+          História
         </p>
         <h2
           id="historico-construcoes-heading"
@@ -112,7 +106,7 @@ export function ConstructionHistoryTimeline({
               </p>
 
               <p className="rounded-md border border-[#E4DEC9] bg-[#FAF7EE] px-3 py-2 text-xs text-[#4E4A3E] dark:border-[#594722] dark:bg-[#282215] dark:text-[#EFE4CA]">
-                <strong className="font-semibold text-[#2C3B24] dark:text-[#DFB85C]">Base Documental:</strong>{' '}
+                <strong className="font-semibold text-[#2C3B24] dark:text-[#DFB85C]">Fonte:</strong>{' '}
                 {entry.epistemicNote}
               </p>
 

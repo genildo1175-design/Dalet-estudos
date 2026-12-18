@@ -6746,3 +6746,57 @@ Preparado localmente, sem publicar, a pedido de Genildo.
   20:34 -03. **Não testado:** celular e web de
   Genildo — cena inteira, primeira tela sem rolar, rosto e
   peça no aparelho só o olho dele prova.
+
+## Tabernáculo e Templo reformulado: imagem por assunto e sem corte (18 dez 2026, preparado localmente)
+
+- Pedido de Genildo às 20:45 -03, com print da web: imagens
+  cortadas, painel de detalhe em gaveta cobrindo o índice e
+  cortando títulos/textos ao lado, e a mesma imagem do conjunto
+  para todas as informações, fora do padrão escuro/dourado dele.
+- Auditoria dos 13 assuntos: eram só 4 pranchas claras repetidas
+  (conjunto do Tabernáculo ×5, utensílios ×4, Salomão ×2,
+  Herodes ×1) e o Templo Pós-Exílico sem imagem nenhuma;
+  legendas repetiam o selo de reconstrução; referências com ids
+  de livro fora do padrão do aplicativo (psa/2ch/1ki/luk/2ki/
+  ezr/hag/joh/act); véu herodiano com medida sem fonte segura;
+  pães chamados de ázimos sem o texto dizer; madeira das
+  colunas do átrio presumida; datas de Salomão apresentadas
+  como certas; jargão de bastidor na tela ("epistêmica",
+  "diacronia", contagem de itens no índice).
+- Correção: 13 imagens próprias geradas para o projeto, uma por
+  assunto combinando com o título, no gráfico escuro/dourado
+  dos cards da Linha do Tempo, sem texto na imagem e rosto
+  inteiro, WebP 960×540 entre 53 e 144 KB em
+  `src/assets/images/tabernaculo/assunto-*.webp`; origem
+  registrada aqui, sem selo sobre a imagem, legenda curta com
+  selo honesto de reconstrução hipotética uma vez só. Carrega
+  só a imagem do assunto aberto e pré-carrega a do próximo.
+  Amostra rotulada: `~/workspace/amostra-tabernaculo-assuntos.jpg`.
+- Layout sem corte: ficha do assunto na própria página, sem
+  gaveta por cima do índice, com assunto anterior/próximo;
+  cartões do índice com texto inteiro (sem line-clamp nem
+  truncate); planta inteira sem largura mínima de 600px;
+  comparação em cartões que quebram linha em vez de tabela
+  larga cortada; ficha sem rolagem interna própria. Animação
+  do sacerdote grande e livre e informações preservadas.
+- Fontes: texto bíblico, história/arqueologia e reconstrução
+  hipotética separados em linguagem simples ("O que o texto
+  bíblico diz", "História e arqueologia", "O que é
+  reconstrução hipotética"); ids de livro corrigidos para o
+  padrão do aplicativo; medidas, hebraico e referências
+  conferidos assunto a assunto.
+- Arquivos: `tabernacleData.ts`, `TabernacleWorkspaceView.tsx`,
+  `SanctuaryElementDossierPanel.tsx`,
+  `TempleComparisonAndHistoryView.tsx`,
+  `TabernacleFloorplanDiagram.tsx`, `scripts/check-linha-tempo.ts`
+  (4 verificações novas, 223 no total), as 13 imagens e este
+  registro. Sem `package-lock`/`dist`/`node_modules` nas
+  mudanças da etapa; na publicação as imagens vão por upload
+  ao GitHub.
+- **Provas e limites honestos:** `npm run check` inteiro verde.
+  Publicação aprovada por Genildo em 18 dez 2026 às 20:48 -03;
+  imagens enviadas por upload ao GitHub. **Não testado:**
+  celular e web de Genildo — índice,
+  ficha, planta e imagens no aparelho só o olho dele prova.
+  As cenas são ilustração gerada, não reconstrução
+  arqueológica exata.
