@@ -35,6 +35,7 @@ import {
 import { recursosLeitorDoModo, useModoApp } from '../core/modoApp';
 import {
   FERRAMENTAS_ANOTACAO,
+  barraAnotacoesCompacta,
   categoriaMarca,
   faixaVersiculos,
   ferramentaDoModo,
@@ -362,13 +363,42 @@ export default function LeituraBiblicaModule({
   // scroll-margin dos versículos.
   const stickyHeaderRef = useRef<HTMLDivElement | null>(null);
   const [stickyHeaderHeight, setStickyHeaderHeight] = useState<number>(0);
+  /*
+   * Correção do celular (17 dez 2026): a barra de anotações vira
+   * faixa compacta em coluna estreita ou tela baixa (celular em pé
+   * e deitado, Workspace estreito). A largura medida é a do bloco
+   * fixo — a largura real que a barra tem — e a altura é a da tela;
+   * a decisão pura mora em `core/anotacoesBarra.ts`.
+   */
+  const [larguraBlocoFixo, setLarguraBlocoFixo] = useState<number>(() =>
+    typeof window === 'undefined' ? 1280 : window.innerWidth,
+  );
+  const [alturaTela, setAlturaTela] = useState<number>(() =>
+    typeof window === 'undefined' ? 800 : window.innerHeight,
+  );
+  const barraCompacta = barraAnotacoesCompacta(larguraBlocoFixo, alturaTela);
+  useEffect(() => {
+    const updateAltura = () => setAlturaTela(window.innerHeight);
+    updateAltura();
+    window.addEventListener('resize', updateAltura);
+    window.addEventListener('orientationchange', updateAltura);
+    return () => {
+      window.removeEventListener('resize', updateAltura);
+      window.removeEventListener('orientationchange', updateAltura);
+    };
+  }, []);
   useEffect(() => {
     const element = stickyHeaderRef.current;
     if (!element) return;
     const updateHeight = () => {
-      const nextHeight = Math.ceil(element.getBoundingClientRect().height);
+      const rect = element.getBoundingClientRect();
+      const nextHeight = Math.ceil(rect.height);
       setStickyHeaderHeight((prev) =>
         prev === nextHeight ? prev : nextHeight,
+      );
+      const nextWidth = Math.round(rect.width);
+      setLarguraBlocoFixo((prev) =>
+        prev === nextWidth ? prev : nextWidth,
       );
     };
     updateHeight();
@@ -383,32 +413,31 @@ export default function LeituraBiblicaModule({
     scrollTop: number;
     headerHeight: number;
   } | null>(null);
-  const toggleReaderHeaderCollapsed = () => {
+  /*
+   * Compensação de rolagem quando o bloco fixo muda de altura
+   * (recolher/expandir o cabeçalho, entrar/sair das anotações): o
+   * versículo que estava na tela continua na tela, sem pulo.
+   */
+  const capturarRolagemCabecalho = () => {
     const element = stickyHeaderRef.current;
-    if (element) {
-      let scroller: HTMLElement | null = element.parentElement;
-      while (scroller) {
-        const overflowY = window.getComputedStyle(scroller).overflowY;
-        if (overflowY === 'auto' || overflowY === 'scroll') break;
-        scroller = scroller.parentElement;
-      }
-      const scrollElement =
-        scroller ??
-        (document.scrollingElement as HTMLElement | null) ??
-        document.documentElement;
-      pendingHeaderToggleScrollRef.current = {
-        scroller: scrollElement,
-        scrollTop: scrollElement.scrollTop,
-        headerHeight: element.getBoundingClientRect().height,
-      };
+    if (!element) return;
+    let scroller: HTMLElement | null = element.parentElement;
+    while (scroller) {
+      const overflowY = window.getComputedStyle(scroller).overflowY;
+      if (overflowY === 'auto' || overflowY === 'scroll') break;
+      scroller = scroller.parentElement;
     }
-    if (!readerHeaderCollapsed) {
-      setTypographyOpen(false);
-      setSettingsOpen(false);
-    }
-    updateDisplayPrefs({ headerCollapsed: !readerHeaderCollapsed });
+    const scrollElement =
+      scroller ??
+      (document.scrollingElement as HTMLElement | null) ??
+      document.documentElement;
+    pendingHeaderToggleScrollRef.current = {
+      scroller: scrollElement,
+      scrollTop: scrollElement.scrollTop,
+      headerHeight: element.getBoundingClientRect().height,
+    };
   };
-  useLayoutEffect(() => {
+  const compensarRolagemCabecalho = () => {
     const pending = pendingHeaderToggleScrollRef.current;
     const element = stickyHeaderRef.current;
     if (!pending || !element) return;
@@ -420,7 +449,16 @@ export default function LeituraBiblicaModule({
       0,
       pending.scrollTop + heightDelta,
     );
-  }, [readerHeaderCollapsed]);
+  };
+  const toggleReaderHeaderCollapsed = () => {
+    capturarRolagemCabecalho();
+    if (!readerHeaderCollapsed) {
+      setTypographyOpen(false);
+      setSettingsOpen(false);
+    }
+    updateDisplayPrefs({ headerCollapsed: !readerHeaderCollapsed });
+  };
+  useLayoutEffect(compensarRolagemCabecalho, [readerHeaderCollapsed]);
 
   const [verses, setVerses] = useState<ReaderVerse[]>([]);
   // De qual livro/capítulo/tradução são os versículos na tela: a
@@ -2055,6 +2093,7 @@ export default function LeituraBiblicaModule({
   useEffect(carregarMarcasDoCaderno, []);
 
   const enterAnnotationMode = () => {
+    capturarRolagemCabecalho();
     setSelectedVerseNumber(null);
     setTypographyOpen(false);
     setSettingsOpen(false);
@@ -2069,10 +2108,15 @@ export default function LeituraBiblicaModule({
   };
 
   const exitAnnotationMode = () => {
+    capturarRolagemCabecalho();
     setAnnotationMode(false);
     setAnnotationHelpOpen(false);
     setFaixaInicio(null);
   };
+  // Entrar/sair das anotações muda a altura do bloco fixo (no
+  // compacto, o cabeçalho do capítulo sai e fica só a faixa):
+  // compensa a rolagem para o versículo não pular.
+  useLayoutEffect(compensarRolagemCabecalho, [annotationMode]);
 
   const metaDaProximaMarca = (chave: string): MarcaMeta =>
     modoSimples
@@ -2932,7 +2976,14 @@ export default function LeituraBiblicaModule({
           // trabalho (15 dez 2026); leitura normal até 1120px.
           studyModeEfetivo ? 'lg:max-w-none' : 'lg:max-w-[1120px]'
         } ${
-          readerHeaderCollapsed && !annotationMode
+          annotationMode && barraCompacta
+            ? // Anotações no compacto (celular/Workspace estreito):
+              // só a faixa compacta no bloco fixo, sem o cabeçalho
+              // do capítulo — o texto bíblico é o que importa para
+              // marcar (print de Genildo, 17 dez 2026). Voltar
+              // devolve o cabeçalho como estava.
+              'border-b border-[var(--dalet-border)] pb-1 pt-1'
+            : readerHeaderCollapsed && !annotationMode
             ? // Recolhido: faixa fina na barra oliva e
               // livro/capítulo fixos, SEM a linha divisória cortando
               // o texto (print de Genildo, 13 dez 2026) — só uma
@@ -2949,6 +3000,7 @@ export default function LeituraBiblicaModule({
                 'border-b border-[var(--dalet-border)] pb-1.5 pt-1.5 lg:pb-2 lg:pt-2'
         }`}
       >
+        {!(annotationMode && barraCompacta) && (
           <button
             type="button"
             onClick={toggleReaderHeaderCollapsed}
@@ -2981,8 +3033,9 @@ export default function LeituraBiblicaModule({
               size={20}
             />
           </button>
+        )}
 
-        {readerHeaderCollapsed && (
+        {readerHeaderCollapsed && !(annotationMode && barraCompacta) && (
           // pr-9 reserva o lugar da seta de expandir (absoluta) no
           // celular; na web ela flutua fora da coluna.
           <div className="flex h-11 items-center gap-1.5 pr-9 lg:mx-auto lg:max-w-[800px] lg:pr-2">
@@ -3020,7 +3073,7 @@ export default function LeituraBiblicaModule({
           </div>
         )}
 
-        {!readerHeaderCollapsed && (
+        {!readerHeaderCollapsed && !(annotationMode && barraCompacta) && (
           <div>
       <ReaderChapterHeader
         annotationMode={annotationMode}
@@ -3083,7 +3136,7 @@ export default function LeituraBiblicaModule({
         )}
 
         {annotationMode && (
-          <div className="mt-2 lg:mx-auto lg:max-w-[800px]">
+          <div className={`${barraCompacta ? 'mt-0' : 'mt-2'} lg:mx-auto lg:max-w-[800px]`}>
       <ReaderAnnotationBar
         annotationHelpOpen={annotationHelpOpen}
         annotationMode={annotationMode}
@@ -3091,6 +3144,7 @@ export default function LeituraBiblicaModule({
         annotationTool={annotationTool}
         canRedoAnnotation={annotationRedoStack.length > 0}
         canUndoAnnotation={annotationUndoStack.length > 0}
+        compacta={barraCompacta}
         faixaInicio={faixaInicio}
         itensDoLivro={itensAnotacaoDoLivro}
         livroNome={currentBook.name}
