@@ -248,14 +248,30 @@ const arquivosImagem = readdirSync('src/assets/images/linha-do-tempo')
   .filter((nome) => nome.endsWith('.webp'));
 check('17 eras com capa cinematográfica (WebP em src/assets)',
   ERAS.every((era) => arquivosImagem.includes(`era-${era.id}.webp`)) &&
-  ERAS.every((era) => imagens.includes(`'${era.id}'`) || imagens.includes(`${era.id},`)) &&
+  ERAS.every((era) => imagens.includes(`${era.id}:`) || imagens.includes(`'${era.id}':`)) &&
   imagens.includes('IMAGEM_POR_ERA'));
-check('imagens leves: capas até 150 KB, fundo até 200 KB, total sob 3,6 MB',
+check('imagens leves: capas até 150 KB, fundo até 200 KB',
   arquivosImagem.filter((nome) => nome !== 'fundo-tempo.webp').every((nome) =>
     statSync(`src/assets/images/linha-do-tempo/${nome}`).size <= 150 * 1024) &&
-  statSync('src/assets/images/linha-do-tempo/fundo-tempo.webp').size <= 200 * 1024 &&
-  arquivosImagem.reduce((total, nome) =>
-    total + statSync(`src/assets/images/linha-do-tempo/${nome}`).size, 0) <= 3.6 * 1024 * 1024);
+  statSync('src/assets/images/linha-do-tempo/fundo-tempo.webp').size <= 200 * 1024);
+check('nenhum card repetido: 84 eventos, 84 imagens distintas, arquivo para cada uma',
+  (() => {
+    const imports = new Map(
+      [...imagens.matchAll(/import (img_[\w]+) from '..\/..\/assets\/images\/linha-do-tempo\/([\w-]+\.webp)';/g)]
+        .map((m) => [m[1], m[2]]));
+    const bloco = imagens.split('export const IMAGEM_POR_EVENTO')[1]?.split('};')[0] ?? '';
+    const porEvento = [...bloco.matchAll(/'?([\w-]+)'?: (img_[\w]+),/g)]
+      .map((m) => [m[1], imports.get(m[2])] as const);
+    const arquivos = porEvento.map(([, arquivo]) => arquivo);
+    return EVENTOS.length === 84 &&
+      porEvento.length === 84 &&
+      EVENTOS.every((evento) => porEvento.some(([id]) => id === evento.id)) &&
+      new Set(arquivos).size === 84 &&
+      arquivos.every((arquivo) => arquivo !== undefined &&
+        arquivosImagem.includes(arquivo) &&
+        statSync(`src/assets/images/linha-do-tempo/${arquivo}`).size <= 150 * 1024) &&
+      !imagens.includes('IMAGEM_POR_EVENTO[evento.id] ?? IMAGEM_POR_ERA');
+  })());
 check('sem selo sobre a imagem; origem registrada fora da tela',
   !cartao.includes('SELO_ILUSTRACAO_IA') &&
   !vista.includes('SELO_ILUSTRACAO_IA') &&

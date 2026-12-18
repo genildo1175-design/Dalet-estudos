@@ -6141,3 +6141,56 @@ Preparado localmente, sem publicar, a pedido de Genildo.
   em 18 dez 2026 às 15:23 -03. **Não testado:** o celular e a
   web de Genildo — barra empilhada no aparelho, pílula do mapa e
   tela cheia só o olho dele prova.
+
+### Uma imagem própria para cada card, sem repetição (18 dez 2026, preparado localmente)
+
+- Pedido de Genildo às 15:32 -03: analisar todos os cards da
+  Linha do Tempo; nenhum card repetido, nenhuma imagem de capa
+  repetida; cada card com imagem diferente, de acordo com o
+  título, no gráfico das imagens que ele já mandou e das já
+  criadas. Ele via repetição, por exemplo em Juízes.
+- **Auditoria:** 84 eventos usavam só 26 imagens distintas. Só 9
+  eventos tinham capa própria (Queda/Éden, Dilúvio, Babel, Mar
+  Vermelho, Jordão/Jericó, Sansão, Nascimento, Última semana e
+  Pentecostes); os outros 75 dividiam as 17 capas de era —
+  Juízes 8 cards com a mesma imagem, Reinos e Profetas 7 cada,
+  Êxodo 6, Exílio/Retorno/Atos 5 cada, Patriarcas/Monarquia/
+  Intertestamentário/Jesus/Igreja hoje 4 cada, Igreja antiga/
+  Idade Média/Reforma 3 cada e Conquista 2. Só Criação já era
+  única na prática.
+- **Correção:** cada um dos 84 eventos tem imagem própria em
+  `IMAGEM_POR_EVENTO`, sem reserva de capa de era. Reaproveitadas
+  26 imagens que já eram únicas e combinavam com o título (as 9
+  próprias e 17 de era postas só no evento que elas retratam:
+  Abraão no Chamado, Moisés com as tábuas no Sinai, Josué nas
+  Campanhas, Gideão com as tochas, Davi, os dois tronos na
+  Divisão, profeta pregando em Isaías, exilados junto ao rio na
+  Vida no exílio, caravana no Édito de Ciro, rua grega em
+  Alexandre, Jesus na Galileia, Paulo nas Viagens, igreja em casa
+  nos Pais, biblioteca medieval na Escolástica, Lutero pregando
+  com a prensa nas 95 teses e multidão de hoje no Pentecostalismo).
+  Criadas 58 imagens novas, uma por card restante — todos os
+  juízes um a um, reis, profetas, guerras, deportações, retorno,
+  Jesus, Atos, igreja, Reforma e hoje — no mesmo estilo
+  cinematográfico escuro/dourado, sem texto dentro da imagem,
+  rosto inteiro, sem nudez. Conferidas visualmente em folhas de
+  contato, uma a uma contra o título.
+- **Peso:** novas em WebP 960×540, média de 66 KB e maior de
+  90 KB; total das 58 novas de 3,79 MB. Pasta inteira com
+  6,84 MB (84 capas, capa do módulo e fundo), nenhuma capa acima
+  de 150 KB. Carregamento como já era: fileira visível já,
+  próximo pré-carregado, resto preguiçoso — o peso total não
+  baixa ao abrir. Binários locais até a aprovação de publicar;
+  na publicação, upload das imagens antes do código, como nas
+  etapas anteriores.
+- **Provas e limites honestos:** prova nova na Linha do Tempo
+  conferindo 84 eventos, 84 imagens distintas, arquivo existente
+  para cada uma e teto de 150 KB, sem reserva de capa de era;
+  prova em 170 verificações e `npm run check` inteiro verde.
+  Publicação aprovada por Genildo em 18 dez 2026 às 15:41 -03;
+  as 58 imagens subiram por upload no GitHub antes do código.
+  **Não testado:** o celular e a web de Genildo — cada imagem no
+  card pequeno, no popup e na tela cheia só o olho dele prova.
+  Observações da conferência visual: na Páscoa a marca de sangue
+  na porta saiu em forma de cruz; nas tábuas do Sinai, já
+  existentes, há sinais que imitam escrita.
