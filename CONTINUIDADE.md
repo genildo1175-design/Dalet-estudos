@@ -6520,3 +6520,28 @@ Preparado localmente, sem publicar, a pedido de Genildo.
   aprovada por Genildo em 18 dez 2026 às 18:04 -03. **Não
   testado:** celular e web de Genildo — alça, arrastar, tela
   cheia e estado guardado no aparelho só o olho dele prova.
+
+## Cartão do Atlas sem corte preso (18 dez 2026, preparado localmente)
+
+- Print da web de Genildo às 18:16 -03: o cartão do mapa do
+  Atlas parecia preso — a fileira de chips das eras cortada em
+  “Juí…” na borda e o texto de baixo sem o começo (“época;
+  toque numa cidade…”).
+- Causas: a faixa de eras rolava com a barra escondida e sem
+  setas, sem caminho com o mouse para alcançar as últimas eras;
+  e a rolagem interna do conteúdo guardava a posição ao trocar
+  de era ou expandir, abrindo o texto pelo meio.
+- Correção no conjunto: setas nas pontas da faixa, barra fina
+  visível, roda do mouse rolando a faixa, chip da era ativa
+  entrando na vista, teclado alcançando todos os chips e
+  conteúdo voltando ao topo ao trocar de era/cidade ou expandir,
+  com respiro no topo e quebra de palavra. Mesmo cuidado na
+  faixa de eras da cronologia; auditadas as demais fileiras de
+  chips do mapa e da cronologia — as de rota já quebram linha.
+  Alça de recolher, mapa leve, botão Linha do Tempo e tela
+  cheia acessível intactos.
+- **Provas e limites honestos:** 3 verificações novas na prova
+  da Linha do Tempo e `npm run check` inteiro verde. Publicação
+  aprovada por Genildo em 18 dez 2026 às 18:22 -03. **Não
+  testado:** celular e web de Genildo — setas, roda do mouse e
+  texto inteiro no aparelho só o olho dele prova.

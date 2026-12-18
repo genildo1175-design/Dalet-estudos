@@ -533,6 +533,51 @@ export function SatelliteAtlasView({
       setCartaoEstado(cartaoEstado === 'oculta' ? 'resumo' : 'expandida');
     }
   };
+  // Faixa de eras e conteúdo do cartão (print da web, 18 dez
+  // 2026): a faixa rolava com a barra escondida e sem setas, o
+  // chip de Juízes ficava cortado na borda sem caminho com o
+  // mouse; e a rolagem interna guardava a posição, abrindo o
+  // texto sem o começo. Agora há setas, barra visível, roda do
+  // mouse rola a faixa, o chip ativo entra na vista e o conteúdo
+  // volta ao topo ao trocar de era/cidade ou expandir.
+  const faixaErasRef = useRef<HTMLDivElement | null>(null);
+  const conteudoCartaoRef = useRef<HTMLDivElement | null>(null);
+  const [faixaErasBordas, setFaixaErasBordas] = useState({ inicio: true, fim: false });
+  const atualizarBordasFaixa = useCallback(() => {
+    const el = faixaErasRef.current;
+    if (!el) return;
+    setFaixaErasBordas({
+      inicio: el.scrollLeft <= 2,
+      fim: el.scrollLeft >= el.scrollWidth - el.clientWidth - 2,
+    });
+  }, []);
+  const rolarFaixaEras = (direcao: 1 | -1) => {
+    faixaErasRef.current?.scrollBy({ left: direcao * 220, behavior: 'smooth' });
+  };
+  useEffect(() => {
+    const el = faixaErasRef.current;
+    if (!el) return;
+    el.querySelector<HTMLElement>('[aria-pressed="true"]')?.scrollIntoView({
+      block: 'nearest',
+      inline: 'nearest',
+    });
+    atualizarBordasFaixa();
+  }, [eraId, cartaoEstado, atualizarBordasFaixa]);
+  useEffect(() => {
+    const el = faixaErasRef.current;
+    if (!el) return;
+    const aoRodar = (event: WheelEvent) => {
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      if (el.scrollWidth <= el.clientWidth) return;
+      event.preventDefault();
+      el.scrollLeft += event.deltaY;
+    };
+    el.addEventListener('wheel', aoRodar, { passive: false });
+    return () => el.removeEventListener('wheel', aoRodar);
+  }, [cartaoEstado]);
+  useEffect(() => {
+    if (conteudoCartaoRef.current) conteudoCartaoRef.current.scrollTop = 0;
+  }, [eraId, selected, cartaoEstado]);
   // Tela cheia do próprio mapa do texto/Atlas: o botão mora na
   // coluna da direita, acima da aba de baixo — nunca escondido
   // atrás dela. Na Linha do Tempo quem oferece é o hospedeiro.
@@ -2974,7 +3019,24 @@ export function SatelliteAtlasView({
                 aria-label="Arrastar a linha do tempo por época"
                 className="mt-1 h-8 w-full accent-[#8B6B2B]"
               />
-              <div className="flex gap-1 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  aria-label="Eras anteriores"
+                  disabled={faixaErasBordas.inicio}
+                  onClick={() => rolarFaixaEras(-1)}
+                  className="flex h-8 w-7 shrink-0 items-center justify-center rounded-full border disabled:opacity-30"
+                  style={{ borderColor: 'var(--dalet-border)', color: 'var(--dalet-ink-muted)' }}
+                >
+                  <ChevronLeft size={16} aria-hidden />
+                </button>
+                <div
+                  ref={faixaErasRef}
+                  onScroll={atualizarBordasFaixa}
+                  tabIndex={0}
+                  aria-label="Eras do mapa; use as setas ou role para ver todas"
+                  className="flex min-w-0 flex-1 gap-1 overflow-x-auto pb-1.5 [scrollbar-width:thin]"
+                >
                 {ATLAS_ERAS.map((item) => (
                   <button
                     key={item.id}
@@ -2993,10 +3055,21 @@ export function SatelliteAtlasView({
                     {item.shortLabel}
                   </button>
                 ))}
+                </div>
+                <button
+                  type="button"
+                  aria-label="Próximas eras"
+                  disabled={faixaErasBordas.fim}
+                  onClick={() => rolarFaixaEras(1)}
+                  className="flex h-8 w-7 shrink-0 items-center justify-center rounded-full border disabled:opacity-30"
+                  style={{ borderColor: 'var(--dalet-border)', color: 'var(--dalet-ink-muted)' }}
+                >
+                  <ChevronRight size={16} aria-hidden />
+                </button>
               </div>
             </div>
           ) : null}
-          <div className={`min-h-0 overflow-y-auto px-4 pb-4 ${!modoLinhaTempo && (sheetExpanded || (selected && isWeb)) ? '' : 'hidden'}`}>
+          <div ref={conteudoCartaoRef} className={`min-h-0 min-w-0 overflow-y-auto overscroll-contain break-words px-4 pb-4 pt-2 ${!modoLinhaTempo && (sheetExpanded || (selected && isWeb)) ? '' : 'hidden'}`}>
             {selected && !modoLinhaTempo ? (
               <div>
                 <div className="flex items-start justify-between gap-3">

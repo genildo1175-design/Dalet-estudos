@@ -7,7 +7,7 @@
  * rede) e sem rolagem horizontal da página: só a faixa de eras rola
  * por dentro. A escolha do modelo persiste como o usuário deixou.
  */
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type {
   EventoTempo,
@@ -45,6 +45,38 @@ export function LinhaDoTempoView({
   const [rotaId, setRotaId] = useState<string | null>(null);
   const [mapaNonce, setMapaNonce] = useState(0);
   const [indicePerspectiva, setIndicePerspectiva] = useState(0);
+
+  // Faixa de eras alcançável de verdade (print da web, 18 dez
+  // 2026): setas nas pontas, barra visível, roda do mouse rola a
+  // faixa e a era ativa entra na vista — nenhum chip cortado sem
+  // caminho com mouse, toque ou teclado.
+  const faixaErasRef = useRef<HTMLDivElement | null>(null);
+  const [faixaBordas, setFaixaBordas] = useState({ inicio: true, fim: false });
+  const atualizarBordasFaixa = useCallback(() => {
+    const el = faixaErasRef.current;
+    if (!el) return;
+    setFaixaBordas({
+      inicio: el.scrollLeft <= 2,
+      fim: el.scrollLeft >= el.scrollWidth - el.clientWidth - 2,
+    });
+  }, []);
+  useEffect(() => {
+    const el = faixaErasRef.current;
+    if (!el) return;
+    el.querySelector<HTMLElement>('[aria-pressed="true"]')?.scrollIntoView({
+      block: 'nearest',
+      inline: 'nearest',
+    });
+    atualizarBordasFaixa();
+    const aoRodar = (event: WheelEvent) => {
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      if (el.scrollWidth <= el.clientWidth) return;
+      event.preventDefault();
+      el.scrollLeft += event.deltaY;
+    };
+    el.addEventListener('wheel', aoRodar, { passive: false });
+    return () => el.removeEventListener('wheel', aoRodar);
+  }, [eraId, atualizarBordasFaixa]);
 
   const eventos = useMemo(
     () => filtrarEventos(EVENTOS, { eraId, busca }),
@@ -208,11 +240,25 @@ export function LinhaDoTempoView({
         />
       </label>
 
-      {/* Faixa de eras: rola por dentro, nunca a página */}
-      <div
-        className="mt-1.5 flex max-w-full gap-1.5 overflow-x-auto pb-1 sm:mt-2 sm:gap-1.5 sm:pb-1"
-        aria-label="Filtrar por era"
-      >
+      {/* Faixa de eras: rola por dentro, nunca a página, com
+          setas e barra visível para alcançar a última era */}
+      <div className="mt-1.5 flex max-w-full items-center gap-1 sm:mt-2">
+        <button
+          type="button"
+          aria-label="Eras anteriores"
+          disabled={faixaBordas.inicio}
+          onClick={() => faixaErasRef.current?.scrollBy({ left: -260, behavior: 'smooth' })}
+          className="flex h-[40px] w-8 shrink-0 items-center justify-center rounded-full border border-amber-100/40 bg-black/45 text-base font-bold text-amber-50 disabled:opacity-30 sm:h-[36px]"
+        >
+          ‹
+        </button>
+        <div
+          ref={faixaErasRef}
+          onScroll={atualizarBordasFaixa}
+          tabIndex={0}
+          className="flex min-w-0 flex-1 gap-1.5 overflow-x-auto pb-1.5 [scrollbar-width:thin]"
+          aria-label="Filtrar por era; use as setas ou role para ver todas"
+        >
         <button
           type="button"
           onClick={() => escolherEra('todas')}
@@ -241,6 +287,16 @@ export function LinhaDoTempoView({
             {era.titulo}
           </button>
         ))}
+        </div>
+        <button
+          type="button"
+          aria-label="Próximas eras"
+          disabled={faixaBordas.fim}
+          onClick={() => faixaErasRef.current?.scrollBy({ left: 260, behavior: 'smooth' })}
+          className="flex h-[40px] w-8 shrink-0 items-center justify-center rounded-full border border-amber-100/40 bg-black/45 text-base font-bold text-amber-50 disabled:opacity-30 sm:h-[36px]"
+        >
+          ›
+        </button>
       </div>
 
       <section className="mt-1 p-0 sm:mt-2 sm:rounded-2xl sm:border sm:border-amber-100/25 sm:bg-black/35 sm:p-3">

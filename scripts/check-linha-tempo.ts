@@ -1219,4 +1219,24 @@ check('cartão do lugar com alça que fecha e sem tapar os controles',
   lugaresPaineis.includes('Esconder o cartão do lugar') &&
   lugaresPaineis.includes('inset-x-0 bottom-0 z-10'));
 
+/* Cartão do Atlas sem corte preso (print da web, 18 dez 2026,
+   18:16): faixa de eras com setas, barra visível, roda do mouse
+   e chip ativo na vista; conteúdo volta ao topo sem perder o
+   começo do texto. Mesmo cuidado na faixa da cronologia. */
+check('faixa de eras do Atlas alcançável: setas, barra e roda do mouse',
+  atlas.includes('aria-label="Eras anteriores"') &&
+  atlas.includes('aria-label="Próximas eras"') &&
+  atlas.includes('[scrollbar-width:thin]') &&
+  atlas.includes("addEventListener('wheel', aoRodar") &&
+  !atlas.includes('[&::-webkit-scrollbar]:hidden'));
+check('chip de era ativo entra na vista e conteúdo volta ao topo',
+  atlas.includes("querySelector<HTMLElement>('[aria-pressed=\"true\"]')") &&
+  atlas.includes('conteudoCartaoRef.current.scrollTop = 0') &&
+  atlas.includes('overscroll-contain break-words'));
+check('faixa de eras da cronologia alcançável do mesmo jeito',
+  vista.includes('aria-label="Eras anteriores"') &&
+  vista.includes('aria-label="Próximas eras"') &&
+  vista.includes('[scrollbar-width:thin]') &&
+  vista.includes("addEventListener('wheel', aoRodar"));
+
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);
