@@ -361,26 +361,25 @@ check(
 /* Destaques de versículo/palavra: fundo fixo claro no modo claro
    e fundo fixo escuro no modo escuro (dark: pelo painel), com a
    tinta do painel legível sobre os dois. */
-const destaques = [
+const destaques: (readonly [string, string, number, number])[] = [
+  // Superfície do versículo: 4 tons de antes + 6 vivas (17 dez 2026).
   ...readFileSync('src/dalet/core/biblicalBooks.ts', 'utf8').matchAll(
-    /surfaceClass: 'bg-\[(#[0-9A-Fa-f]{6})\] dark:bg-\[(#[0-9A-Fa-f]{6})\]'/g,
+    /surfaceClass: 'bg-\[(#[0-9A-Fa-f]{6})\](?:\/(\d+))? dark:bg-\[(#[0-9A-Fa-f]{6})\](?:\/(\d+))?'/g,
   ),
+  // Palavra: idem, menos o amarelo vivo (fundo #FFEA00 com texto
+  // escuro fixo nos dois temas, provado na prova do Caderno).
   ...readFileSync(
     'src/dalet/components/reader/readerShared.ts',
     'utf8',
   ).matchAll(
     /bg-\[(#[0-9A-Fa-f]{6})\]\/(\d+) dark:bg-\[(#[0-9A-Fa-f]{6})\]\/(\d+)/g,
   ),
-].map((casamento) =>
-  casamento.length > 4
-    ? ([
-        casamento[1],
-        casamento[3],
-        Number(casamento[2]) / 100,
-        Number(casamento[4]) / 100,
-      ] as const)
-    : ([casamento[1], casamento[2], 1, 1] as const),
-);
+].map((casamento) => [
+  casamento[1],
+  casamento[3],
+  casamento[2] ? Number(casamento[2]) / 100 : 1,
+  casamento[4] ? Number(casamento[4]) / 100 : 1,
+] as const);
 /* Fundo com transparência sobre o fundo do painel, composto. */
 function composto(frente: string, alfa: number, fundo: string): string {
   const canal = (hex: string, indice: number) =>
@@ -398,7 +397,7 @@ function composto(frente: string, alfa: number, fundo: string): string {
       .join('')
   );
 }
-check('destaques claro/escuro achados no código', destaques.length === 8);
+check('destaques claro/escuro achados no código', destaques.length === 19);
 for (const color of PANEL_COLORS) {
   const vars = panelColorVars(color);
   const fundos = destaques.map(([claro, escuro, alfaClaro, alfaEscuro]) =>

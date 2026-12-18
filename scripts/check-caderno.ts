@@ -683,4 +683,107 @@ check('rodapé do editor fixo, rolagem só no meio, sem rolagem horizontal',
   folhaVersiculo.includes('bodyScroll={false}') &&
   folhaVersiculo.includes('preencherAltura'));
 
+/* Barra do modo de anotações evoluída (17 dez 2026): Simples
+   nomeado e enxuto, Estudo extremamente avançado, mesma base. */
+const anotacoes = await import('../src/dalet/core/anotacoesBarra');
+const barra = readFileSync(
+  'src/dalet/components/reader/ReaderAnnotationBar.tsx', 'utf8');
+check('barra lê o modo da fonte única, sem prop de superfície',
+  barra.includes("import { useModoApp } from '../../core/modoApp'") &&
+  barra.includes("const estudo = modo === 'estudo'") &&
+  !barra.includes('modoSimples: boolean') &&
+  !barra.includes('modoEstudo: boolean'));
+check('Simples nomeado e enxuto, sem faixa nem avançado vazando',
+  ['Voltar', 'Marcar', 'Apagar', 'Escrever', 'Favorito', 'Desfazer',
+   'Refazer', 'Ver deste capítulo', 'Ajuda']
+    .every((rotulo) => barra.includes(rotulo)) &&
+  barra.includes('estudo || !f.estudo') &&
+  barra.includes('Modo Simples'));
+check('Estudo avançado: faixa, estilos, categorias, projeto, Strong, busca e exportar',
+  ['Faixa', 'Estilo:', 'Categoria:', 'Projeto do Caderno',
+   'Referência cruzada', 'Ficha Strong', 'Livro inteiro',
+   'Buscar nas marcas e notas',
+   'Exportar marcas e notas do capítulo (.md)']
+    .every((trecho) => barra.includes(trecho)) &&
+  anotacoes.ESTILOS_MARCA.length === 4 &&
+  anotacoes.CATEGORIAS_MARCA.length === 6 &&
+  anotacoes.CATEGORIAS_MARCA.every((c) => c.significado && c.etiqueta.startsWith('marca/')));
+check('faixa só no Estudo e faixa em qualquer ordem de toque',
+  anotacoes.ferramentaDoModo('range', 'simples') === 'marker' &&
+  anotacoes.ferramentaDoModo('range', 'estudo') === 'range' &&
+  JSON.stringify(anotacoes.faixaVersiculos(5, 3)) === '[3,4,5]' &&
+  leitor.includes('faixaVersiculos(faixaInicio, verseNumber)'));
+check('cores vivas além das 4, na barra e no texto',
+  ['Amarelo vivo', 'Verde vivo', 'Azul vivo', 'Rosa vivo',
+   'Roxo vivo', 'Laranja vivo']
+    .every((cor) => readFileSync(
+      'src/dalet/core/biblicalBooks.ts', 'utf8').includes(cor)) &&
+  listaVersiculos.includes('HIGHLIGHT_STROKE_CLASS') &&
+  listaVersiculos.includes("verseMeta?.estilo === 'margem'") &&
+  listaVersiculos.includes("verseMeta?.estilo === 'sublinhado'") &&
+  listaVersiculos.includes("wordMeta.estilo === 'caixa'"));
+check('opções da barra persistem como o usuário deixou',
+  leitor.includes("'dalet-reader-annotation-tool-v1'") &&
+  leitor.includes("'dalet-reader-annotation-estilo-v1'") &&
+  leitor.includes("'dalet-reader-annotation-categoria-v1'") &&
+  leitor.includes("'dalet-reader-annotation-projeto-v1'") &&
+  barra.includes("'dalet-reader-annotation-lista-alcance-v1'") &&
+  barra.includes('usePersistedState'));
+check('desfazer e refazer em lote, favorito e nota incluídos',
+  leitor.includes('annotationRedoStack') &&
+  leitor.includes('redoAnnotation') &&
+  leitor.includes("kind: 'favorite'") &&
+  leitor.includes('registrarNotaParaDesfazer') &&
+  barra.includes('canRedoAnnotation'));
+check('marca com estilo/categoria/projeto na base única, sem duplicar',
+  (() => {
+    const projeto = caderno.criarEntrada({ tipo: 'projeto', titulo: 'Sermão' });
+    let b = caderno.gravarEntradaNaBase(caderno.baseVazia(), projeto);
+    b = caderno.aplicarMarcaNaBase(b, {
+      chave: 'gen:1:1', tipoMarca: 'versiculo', bookId: 'gen',
+      chapter: 1, verse: 1, referencia: 'Gênesis 1:1',
+      cor: 'amarelo-vivo', estilo: 'sublinhado', categoria: 'promessa',
+      etiqueta: 'marca/promessa', projetoId: projeto.id,
+      referenciaCruzada: 'João 1:1', strong: 'H7225',
+    });
+    const entrada = b.entradas.find((e) => e.tipo === 'destaque');
+    const mapa = caderno.mapaMarcasDaBase(b);
+    const achada = caderno.buscarEntradas(b, { etiqueta: 'marca/promessa' });
+    const removida = caderno.removerMarcaDaBase(b, 'gen:1:1', 'versiculo');
+    return entrada?.projetoId === projeto.id &&
+      entrada?.extra.strong === 'H7225' &&
+      entrada?.extra.referenciaCruzada === 'João 1:1' &&
+      mapa['gen:1:1']?.estilo === 'sublinhado' &&
+      achada.length === 1 &&
+      !removida.entradas.some((e) => e.tipo === 'destaque') &&
+      removida.tumulosLegado.includes('legado:destaque:gen:1:1');
+  })());
+check('lista filtra/busca com contagem honesta e exportação do capítulo',
+  (() => {
+    const itens = [
+      { id: '1', tipo: 'versiculo' as const, bookId: 'gen', chapter: 1,
+        verse: 1, referencia: 'Gênesis 1:1', detalhe: 'No princípio',
+        cor: 'amarelo-vivo' as const, corLabel: 'Amarelo vivo',
+        categoria: 'promessa', texto: '' },
+      { id: '2', tipo: 'nota' as const, bookId: 'gen', chapter: 1,
+        verse: 2, referencia: 'Gênesis 1:2', detalhe: '', cor: '' as const,
+        corLabel: '', categoria: '', texto: 'Terra sem forma' },
+    ];
+    const filtrados = anotacoes.filtrarItensAnotacao(itens, { termo: 'principio' });
+    const contagem = anotacoes.contarItensAnotacao(itens);
+    const md = anotacoes.gerarExportacaoCapitulo('Gênesis 1', itens);
+    return filtrados.length === 1 && contagem.total === 2 &&
+      contagem.notas === 1 && md.includes('Gênesis 1:1') &&
+      md.includes('Promessa') && md.includes('Terra sem forma') &&
+      anotacoes.strongValido('H7225') && !anotacoes.strongValido('X1');
+  })());
+check('barra sem rolagem horizontal e Workspace usa o mesmo Leitor',
+  barra.includes('flex flex-wrap') && !barra.includes('overflow-x-auto') &&
+  leitor.includes('primary={readerColumn}') &&
+  leitor.includes('<ReaderAnnotationBar'));
+check('toque fora do modo intacto: palavra, barrinha e fechar',
+  listaVersiculos.includes('handlers.openWordStudy(') &&
+  listaVersiculos.includes('data-dalet-verse-bar="true"') &&
+  leitor.includes('proximaSelecaoBarrinha('));
+
 console.log(`\nCaderno: ${passed} verificações verdes.`);
