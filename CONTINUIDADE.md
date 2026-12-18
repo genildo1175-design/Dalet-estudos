@@ -4770,3 +4770,101 @@ toques de 44px e ícones de 20px:
 - Publicação aprovada por Genildo em 17 dez 2026 às 22:11
   -03. Lote 0003 do Henry segue **LOCAL**, aguardando
   aprovação própria para rodar, fora desta etapa.
+
+## Botão de recolher na grade e coluna esquerda sem corte (17 dez 2026, publicação aprovada por Genildo às 22:23 -03; verificação visual das 22:20 -03)
+
+Correção preparada localmente e com publicação aprovada por
+Genildo em 17 dez 2026 às 22:23 -03; sem SQL nesta etapa. A cópia local segue
+misturando arquivos já publicados (não foi resetada; trabalho sobre
+os arquivos atuais, com essa ressalva). Lote 0003 do Henry segue
+**LOCAL**, aguardando aprovação separada para rodar; os 4 SQL em
+`supabase/data/henry-completo/lote-0003-genesis-3-parte-01.sql` a
+`parte-04.sql` ficaram intactos e fora da etapa, conferidos por
+SHA-256 antes e depois (iguais).
+
+### Causa
+
+1. **Botão de recolher/expandir fora da grade:** no computador ele
+   era absoluto (`top-0`, `lg:-right-9`), flutuando fora da coluna
+   do cabeçalho — centro acima da linha das ferramentas e estouro
+   por cima e pela direita, nos estados expandido e recolhido. No
+   recolhido ainda tinha fundo verde fixo (`lg:bg-[#2C3B24]`), cor
+   de um tema só, e a faixa reservava `pr-[44px]` para ele no
+   celular.
+2. **Coluna esquerda cortada:** as abas Antigo/Novo Testamento
+   eram uma linha única sem quebra (`flex gap-4`,
+   `whitespace-nowrap`) dentro da coluna fixa de 300px; com a
+   letra da interface em 115% os rótulos e os respiros em rem
+   crescem, mas a coluna não, e "Novo Testamento" cortava na
+   borda. Como a rolagem vertical da coluna transforma a
+   horizontal em automática, aparecia a barrinha horizontal —
+   também sobre a grade de capítulos, cujas colunas não podiam
+   encolher (`grid-cols-6` sem `minmax(0,…)`, botões sem
+   `min-w-0`). Nomes de livro e itens do menu também eram
+   `whitespace-nowrap`.
+
+### Correção
+
+- **Computador expandido:** recolher mora dentro da grade, no fim
+  da fileira de ferramentas do cabeçalho, círculo de 44px com
+  borda/fundo dos tokens do tema, centro na mesma linha dos
+  vizinhos. Em Workspace estreito a fileira quebra e ele desce
+  junto; a pílula de ferramentas também quebra por dentro
+  (`max-w-full flex-wrap`), sem estourar borda nenhuma. Modo
+  Simples e Estudo, temas claro/escuro: mesma posição.
+- **Faixa recolhida:** expandir é o último item da fileira de
+  44px (voltar, título, nota/fones, expandir), dentro da barra e
+  no mesmo centro, no celular, celular deitado, tablet e
+  computador; saiu a reserva `pr-[44px]` e o fundo verde fixo.
+  Nome acessível e título mantidos ("Mostrar cabeçalho do
+  capítulo" / "Mostrar cabeçalho"; expandido, "Recolher
+  cabeçalho — ler só o texto" / "Recolher cabeçalho").
+- **Celular expandido:** sem mudança — recolher segue na fileira
+  3 da grade de três fileiras de 44px, toque de 44px. Barra de
+  anotações compacta intacta (cabeçalho continua saindo só nela).
+- **Coluna esquerda:** abas em duas células iguais
+  (`grid-cols-2`), palavras empilhadas ("Antigo / Testamento",
+  "Novo / Testamento") — rótulo inteiro, sem truncar nem
+  abreviar, cabendo em letra 100% e 115% (e até 140% pela conta
+  da prova). Grade de capítulos com
+  `grid-cols-[repeat(6,minmax(0,1fr))]` e botões `min-w-0`;
+  coluna com `overflow-x-hidden` explícito e nenhum
+  `whitespace-nowrap` restante (nomes de livro e itens quebram
+  linha em vez de empurrar a largura). Gaveta estreita (64px,
+  só ícones) e Workspace não mudam de superfície.
+- **Persistência intacta:** recolher/expandir segue em
+  `headerCollapsed` com o mesmo padrão; aba do testamento segue
+  no mesmo estado, sem chave nova nem padrão mudado.
+
+### Arquivos da etapa
+
+- `src/dalet/components/reader/ReaderChapterHeader.tsx` (recolher
+  na fileira de ferramentas do computador, pílula que quebra),
+  `src/dalet/modules/LeituraBiblicaModule.tsx` (sai o botão
+  flutuante; expandir em fluxo na faixa recolhida),
+  `src/dalet/components/reader/ReaderWebSidebar.tsx` (abas
+  empilhadas, grade que encolhe, sem rolagem horizontal),
+  `scripts/check-caderno.ts` (prova estendida) e esta seção. Sem
+  SQL, conta, gasto, chave, `.env`, `node_modules/`, `dist/`,
+  prints, binários nem `package-lock` na lista.
+
+### Provas e limites honestos
+
+- `npm run check` inteiro verde, com a prova do Caderno em 127
+  verificações (115 anteriores + 12 novas: recolher sem flutuar
+  nem estourar, posição/44px/centro no computador, expandir em
+  fluxo na faixa, celular na fileira 3, Workspace estreito sem
+  estouro, persistência na mesma chave, abas empilhadas e
+  inteiras, largura das abas em 100%/115%/140%, grade sem
+  barrinha, célula de capítulo em 100%/115%, aba/gaveta intactas
+  e tokens de tema sem cor fixa). Uma verificação anterior foi
+  ajustada (contava o botão flutuante removido).
+- **Não testado:** prova visual (nem em computador) e o celular
+  de Genildo — só o olho dele prova o botão na linha das
+  ferramentas nos dois estados, as abas inteiras e a grade sem
+  barrinha, nos dois modos e temas, celular deitado, tablet e
+  Workspace estreito/largo. O que só o olho prova não foi
+  declarado feito.
+- Publicação aprovada por Genildo em 17 dez 2026 às 22:23
+  -03. Lote 0003 do Henry segue **LOCAL**, aguardando
+  aprovação própria para rodar, fora desta etapa.
