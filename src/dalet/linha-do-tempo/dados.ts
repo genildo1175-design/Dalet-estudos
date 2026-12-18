@@ -6,22 +6,16 @@
  * a linha antiga parecer travada no celular.
  *
  * Honestidade: datas aproximadas levam "cerca de"; data debatida é
- * declarada; história da igreja leva selo de fonte histórica. Este
- * piloto resume onde a base ainda vai crescer — selo visível na tela.
- * Coordenadas das rotas reaproveitadas das já conferidas no Atlas
- * (OpenBible.info CC BY 4.0 e Pleiades CC BY 3.0), copiadas para cá
- * para a pasta ficar desacoplada; traçado esquemático entre paradas.
+ * declarada; história da igreja leva selo de fonte histórica.
+ * Informação completa com detalhe e curiosidades nos eventos
+ * principais; onde a base ainda vai crescer, selo visível na tela.
+ * As rotas não moram aqui: o mapa é um só, o do Atlas, e o evento
+ * só aponta a rota dele pelo rotaId (correção de 18 dez 2026).
  */
-import type {
-  EraTempo,
-  EventoTempo,
-  ParadaRota,
-  ReferenciaBiblica,
-  RotaTempo,
-} from './contracts';
+import type { EraTempo, EventoTempo, ReferenciaBiblica } from './contracts';
 
 export const SELO_PILOTO =
-  'Piloto em expansão: resumo honesto onde a base ainda vai crescer, lote a lote.';
+  'Piloto em expansão: detalhe completo onde a base já chegou; o restante cresce lote a lote, sem fingir.';
 
 export const ERAS: EraTempo[] = [
   { id: 'criacao', ordem: 1, titulo: 'Criação e história primitiva', periodo: 'Gênesis 1–11', resumo: 'Criação, queda, genealogias, dilúvio e dispersão dos povos.', motivo: 'sol', cor: '#B7791F' },
@@ -61,7 +55,7 @@ const ev = (e: EventoParcial): EventoTempo => ({
   ...e,
 });
 
-export const EVENTOS: EventoTempo[] = [
+const EVENTOS_BASE: EventoTempo[] = [
   // 1 · Criação e história primitiva
   ev({ id: 'criacao', eraId: 'criacao', titulo: 'Criação', data: 'sem datação histórica', certeza: 'sem-datacao', anoOrdem: -10000, resumo: 'Deus cria céus, terra e o ser humano à sua imagem.', detalhe: 'O relato abre a Bíblia sem data de calendário; somas genealógicas literais variam conforme o texto-base (massorético, samaritano, Septuaginta), por isso a linha não finge um ano exato.', pessoas: ['Adão', 'Eva'], referencias: [ref('gen', 'Gênesis', 1, 1, 'Gn 1:1'), ref('gen', 'Gênesis', 1, 27, 'Gn 1:27')] }),
   ev({ id: 'queda', eraId: 'criacao', titulo: 'Queda e primeira promessa', data: 'sem datação histórica', certeza: 'sem-datacao', anoOrdem: -9990, resumo: 'Desobediência no jardim, expulsão e a promessa do descendente.', detalhe: 'Gênesis 3:15 é lido na tradição cristã como primeira promessa do Salvador; o texto também registra Caim e Abel e o início da violência.', pessoas: ['Adão', 'Eva', 'Caim', 'Abel'], referencias: [ref('gen', 'Gênesis', 3, 15, 'Gn 3:15')], profecia: 'Descendente da mulher ferirá a cabeça da serpente (Gn 3:15) — cumprimento lido em Cristo; interpretações declaradas.' }),
@@ -181,6 +175,86 @@ export const EVENTOS: EventoTempo[] = [
   ev({ id: 'pentecostal-hoje', eraId: 'igreja-hoje', titulo: 'Pentecostalismo e a igreja hoje', data: 'cerca de 1906–hoje', certeza: 'cerca-de', anoOrdem: 2000, resumo: 'Azusa Street, expansão pentecostal mundial e igreja global digital.', detalhe: 'O centro do cristianismo se desloca para África, Ásia e América Latina; desafios atuais contados sem triunfalismo.', pessoas: ['William Seymour'], lugares: [{ nome: 'Los Angeles', lat: 34.05, lon: -118.24 }], referencias: [ref('ato', 'Atos', 2, 17, 'At 2:17')], fonteHistorica: true }),
 ];
 
+
+/**
+ * Curiosidades e detalhe completo dos eventos principais e dos
+ * ligados a rotas (padrão de Genildo, 18 dez 2026: informação não
+ * resumida, completa com detalhe e curiosidades). Fato histórico
+ * debatido é declarado como debatido; nada aqui inventa data nem
+ * lugar. Evento ainda sem curiosidade entra em lote conferido —
+ * o selo de piloto em expansão cobre essa honestidade na tela.
+ */
+const CURIOSIDADES: Record<string, string> = {
+  criacao: 'Os sete dias são contados com tarde e manhã, e o sétimo é o descanso que fundamenta o sábado. O Éden é descrito com quatro rios — Pisom, Giom, Tigre e Eufrates — e a localização exata é tradição debatida, não ponto de mapa.',
+  queda: 'A primeira promessa de restauração aparece já no juízo: a semente da mulher ferirá a cabeça da serpente (Gn 3:15), texto lido pela igreja como o primeiro anúncio do evangelho.',
+  diluvio: 'A arca é descrita com medidas em côvados e três andares; o corvo e depois a pomba com folha de oliveira marcam o fim das águas, e o arco-íris vira sinal da aliança com toda a terra.',
+  babel: 'A torre é de tijolos cozidos e betume, tecnologia da Mesopotâmia. O nome Babel é ligado no texto à confusão das línguas; a cidade depois seria a Babilônia dos exílios.',
+  'chamado-abraao': 'Abraão sai de Harã aos 75 anos, segundo o relato, e levanta altares em Siquém, Betel e Hebrom. A promessa tem três fios: terra, descendência como as estrelas e bênção para todas as famílias da terra.',
+  'isaque-alianca': 'No monte Moriá, o cordeiro preso pelos chifres substitui Isaque, e o lugar recebe o nome “O Senhor proverá”. A tradição identifica Moriá com o monte do Templo em Jerusalém.',
+  'jaco-israel': 'Jacó luta até o amanhecer no vau de Jaboque e sai manco, com nome novo: Israel. Os doze filhos viram as doze tribos; José, vendido pelos irmãos, prepara sem saber a ida ao Egito.',
+  'jose-egito': 'José interpreta os sonhos do faraó: sete anos de fartura e sete de fome. Grãos armazenados salvam Egito e Canaã, e a família de Jacó desce para Gósen, onde Israel cresce por séculos.',
+  'opressao-moises': 'Moisés, salvo das águas do Nilo pela filha do faraó, foge para Midiã depois de matar um egípcio e só volta quarenta anos depois, chamado na sarça ardente.',
+  'pragas-pascoa': 'As pragas atingem rio, terra, animais, céu e primogênitos — cada uma confronta um deus do Egito. O sangue do cordeiro nas portas é o sinal para o destruidor passar por cima: é o sentido de Páscoa.',
+  'mar-vermelho': 'O cântico de Moisés e Miriã, logo depois da travessia, é um dos textos mais antigos da Bíblia. O maná começa no deserto de Sim, e a água amarga de Mara se torna doce.',
+  'sinai-lei': 'Israel fica cerca de um ano diante do Sinai: Dez Mandamentos, leis, tabernáculo e sacerdócio. Enquanto Moisés está no monte, o povo faz o bezerro de ouro com os brincos das mulheres e filhos.',
+  tabernaculo: 'O tabernáculo é uma tenda desmontável com pátio, Santo Lugar e Santo dos Santos, onde fica a arca da aliança. A nuvem sobre ele decide quando o povo marcha e quando acampa.',
+  'espias-deserto': 'O cacho de uvas do vale de Escol era carregado por dois homens numa vara. Só Josué e Calebe, dos doze espias, entram na terra; os outros dez morrem de praga.',
+  'morte-moises': 'Moisés morre aos 120 anos, com os olhos sem escurecer, segundo Deuteronômio. Josué recebe o espírito de sabedoria pela imposição das mãos de Moisés.',
+  'jordao-jerico': 'Doze pedras tiradas do meio do Jordão são levantadas em Gilgal como memorial. Raabe amarra um cordão escarlate na janela e a família dela é poupada na queda de Jericó.',
+  'campanhas-josue': 'O sol parado sobre Gibeão e a divisão da terra por sorteio entre as tribos marcam o livro. Josué renova a aliança em Siquém, onde também são enterrados os ossos de José, trazidos do Egito.',
+  'juiz-debora': 'Débora julga Israel debaixo de uma palmeira entre Ramá e Betel. Jael mata Sísera com uma estaca de tenda, e o cântico de Débora celebra a vitória sobre os carros de ferro.',
+  'juiz-gideao': 'Gideão reduz o exército de 32 mil para 300 homens, que vencem com trombetas, cântaros e tochas. Depois recusa ser rei: “O Senhor vos dominará”.',
+  'juiz-sansao': 'Sansão é nazireu desde o ventre e o segredo da força está no cabelo não cortado. Cego e preso em Gaza, derruba as colunas do templo de Dagom na morte.',
+  'eli-samuel': 'Samuel ouve a voz de Deus ainda menino, deitado perto da arca em Siló. A arca é capturada pelos filisteus e devolvida com ofertas de ouro em forma de tumores e ratos.',
+  'saul-rei': 'Saul, da tribo de Benjamim, é o mais alto do povo e o primeiro rei. Ungido por Samuel, perde o reino pela desobediência e morre na batalha do monte Gilboa contra os filisteus.',
+  'davi-rei': 'Davi vence Golias com funda e pedra, foge de Saul por anos e reina 40 anos: sete em Hebrom e 33 em Jerusalém, cidade que conquista dos jebuseus e faz capital.',
+  'salomao-templo': 'O Templo de Salomão leva sete anos para ser construído, com cedros do Líbano e pedra lavrada fora do local, sem som de ferro na obra, segundo o relato. A rainha de Sabá vem testar a sabedoria do rei.',
+  'divisao-reinos': 'Roboão responde com dureza aos anciãos e dez tribos se separam sob Jeroboão. O reino do Norte levanta bezerros de ouro em Betel e Dã para o povo não subir a Jerusalém.',
+  'acabe-elias': 'No monte Carmelo, Elias confronta 450 profetas de Baal e o fogo cai sobre o altar encharcado. Depois foge de Jezabel até Horebe, onde Deus fala numa voz mansa e delicada.',
+  'queda-samaria': 'A Assíria deporta Israel e traz povos de outras regiões para Samaria — origem dos samaritanos do tempo de Jesus. Judá, no Sul, sobrevive mais de um século.',
+  'ezequias-senaqueribe': 'Ezequias cava o túnel de Siloé para trazer água para dentro de Jerusalém cercada. O prisma de Senaqueribe, achado em Nínive, conta a campanha e se gaba de prender Ezequias “como pássaro na gaiola”, sem tomar a cidade.',
+  'josias-reforma': 'Na reforma do Templo, o sacerdote Hilquias acha o livro da Lei e Josias rasga as vestes ao ouvir a leitura. A Páscoa de Josias é lembrada como a maior desde os dias de Samuel.',
+  'profeta-isaias': 'Isaías profetiza sob quatro reis de Judá e anuncia o Emanuel e o Servo sofredor. O rolo de Isaías achado nas cavernas do Mar Morto é cerca de mil anos mais antigo que os manuscritos hebraicos conhecidos até então.',
+  'profeta-jeremias': 'Jeremias prega por mais de 40 anos, é jogado numa cisterna de lama e compra um campo em Anatote durante o cerco, como sinal de que casas e campos voltarão a ser comprados na terra.',
+  'profeta-ezequiel': 'Ezequiel, sacerdote deportado, profetiza junto ao rio Quebar: a glória de Deus sai do Templo e, na visão final, um rio sai do Templo e sara até o Mar Morto.',
+  'profeta-daniel': 'Daniel e os amigos recusam a comida do rei e saem dez vezes mais sábios. A fornalha ardente, a escrita na parede de Belsazar e a cova dos leões marcam a fidelidade sob impérios.',
+  'deportacao-605': 'Na primeira deportação vão jovens da nobreza, entre eles Daniel e os três amigos, para serem ensinados na língua e na literatura dos caldeus por três anos.',
+  'deportacao-597': 'Na segunda deportação vão o rei Joaquim, a rainha-mãe, oficiais, ferreiros e serralheiros — a elite que Babilônia queria controlar. Ezequiel está nesse grupo.',
+  'queda-jerusalem-586': 'Depois de cerco de cerca de um ano e meio, a cidade cai, o Templo é queimado e Zedequias é cegado depois de ver os filhos mortos. Os pobres da terra ficam como vinhateiros e lavradores.',
+  'vida-exilio': 'No exílio nascem sinagogas e o estudo da Lei ganha força, porque não há Templo. O Salmo 137 guarda a memória: “Junto aos rios de Babilônia, ali nos assentamos e choramos”.',
+  'edito-ciro': 'O cilindro de Ciro, achado na Babilônia, mostra a política persa de devolver povos e deuses às suas terras — o mesmo mundo do édito que libera os judeus a voltar e reconstruir.',
+  'segundo-templo': 'Os anciãos que viram o primeiro Templo choram ao ver os alicerces do segundo, menor. Ageu e Zacarias animam a obra, concluída em 516 a.C.',
+  'ester-persia': 'Ester, órfã judia criada por Mardoqueu, vira rainha da Pérsia e arrisca a vida entrando sem ser chamada diante do rei. A festa de Purim nasce dessa libertação.',
+  'neemias-muros': 'Neemias reconstrói os muros de Jerusalém em 52 dias, com os trabalhadores de espada na cintura. Na dedicação, dois coros andam sobre o muro em sentidos opostos.',
+  macabeus: 'Judas Macabeu retoma Jerusalém e purifica o Templo; a festa da Dedicação, citada em João 10, celebra essa purificação com luzes por oito dias.',
+  'nascimento-jesus': 'Belém é a cidade de Davi, e o recenseamento de César Augusto leva José e Maria para lá. Os magos seguem a estrela e oferecem ouro, incenso e mirra.',
+  'batismo-jesus': 'João batiza no Jordão vestindo pele de camelo e comendo gafanhotos e mel silvestre. No batismo de Jesus, o céu se abre, o Espírito desce como pomba e a voz do Pai o declara Filho amado.',
+  'ministerio-galileia': 'Cafarnaum, à beira do mar da Galileia, vira a base de Jesus: casa de Pedro, sinagoga e multidões. Da Galileia ele chama pescadores e anuncia o Reino com parábolas da terra e do mar.',
+  'confissao-transfiguracao': 'Em Cesareia de Filipe, região de templos pagãos, Pedro confessa: “Tu és o Cristo”. Dias depois, no monte da transfiguração, Moisés e Elias aparecem falando da partida de Jesus em Jerusalém.',
+  'ultima-semana': 'A entrada em Jerusalém num jumentinho cumpre Zacarias 9:9. Na última ceia, Jesus lava os pés dos discípulos e institui a ceia com pão e cálice.',
+  ressurreicao: 'As mulheres são as primeiras testemunhas do túmulo vazio. No caminho de Emaús, dois discípulos reconhecem Jesus ao partir do pão, e Tomé confessa: “Senhor meu e Deus meu”.',
+  pentecostes: 'Cerca de 120 discípulos recebem o Espírito com som de vento e línguas como de fogo. Pedro prega e cerca de três mil pessoas são batizadas no mesmo dia.',
+  'estevao-saulo': 'Estêvão, cheio do Espírito, vê o céu aberto e ora pelos que o apedrejam; Saulo guarda as roupas dos executores. A perseguição espalha os crentes e a palavra chega a Samaria.',
+  'viagens-paulo': 'Paulo viaja por estradas romanas e navios mercantes, trabalha fazendo tendas e prega primeiro nas sinagogas. As cartas nascem dessas igrejas: Tessalônica, Corinto, Éfeso, Filipos.',
+  'paulo-roma-70': 'Paulo apela para César, naufraga em Malta sem perder ninguém, segundo o relato, e prega dois anos em Roma em casa alugada. Em 70 d.C., Roma destrói o Templo de Jerusalém.',
+  'constantino-niceia': 'O Édito de Milão, em 313, dá liberdade ao cristianismo. Em Niceia, 325, bispos de todo o império confessam Jesus como verdadeiro Deus, contra o ensino de Ário.',
+  'expansao-cisma': 'Em 1054, legados de Roma e o patriarca de Constantinopla se excomungam mutuamente: nasce o cisma entre Ocidente latino e Oriente grego, que dura até hoje.',
+  'cruzadas-escolastica': 'As cruzadas misturam fé, política e violência; a tomada de Jerusalém em 1099 mancha a história com massacre de judeus e muçulmanos, declarado sem triunfalismo.',
+  'pre-reformadores': 'Wycliffe traduz a Bíblia para o inglês e Huss é queimado em Constança em 1415, cantando, segundo a tradição. Um século depois, Lutero lê os escritos de Huss e reconhece o caminho.',
+  'lutero-1517': 'As 95 teses contra as indulgências são enviadas ao arcebispo em 31 de outubro de 1517. A imprensa espalha os escritos de Lutero pela Europa em semanas.',
+  'calvino-genebra': 'Calvino publica as Institutas aos 27 anos e faz de Genebra uma cidade de refugiados e impressores; a Bíblia de Genebra, com notas, atravessa o Atlântico com os peregrinos.',
+  avivamentos: 'Wesley prega ao ar livre para mineiros que não entravam em igrejas e organiza sociedades de oração. Os hinos de Charles Wesley passam de seis mil.',
+  'missoes-modernas': 'William Carey, sapateiro e linguista, traduz a Bíblia na Índia; a frase dele resume o movimento: “Espere grandes coisas de Deus; tente grandes coisas para Deus”.',
+  'evangelho-brasil': 'Em 1557, huguenotes franceses celebram a primeira ceia protestante nas Américas, na baía de Guanabara. Séculos depois, igrejas históricas e pentecostais espalham o evangelho pelo país.',
+  'pentecostal-hoje': 'O avivamento da rua Azusa, em Los Angeles, 1906, liderado por William Seymour, filho de escravizados, espalha o pentecostalismo pelo mundo em poucos anos, inclusive ao Brasil em 1910 e 1911.',
+};
+
+export const EVENTOS: EventoTempo[] = EVENTOS_BASE.map((evento) => ({
+  ...evento,
+  curiosidades: CURIOSIDADES[evento.id] ?? evento.curiosidades,
+}));
+
+
 /** Compatibilidade: ids dos 14 marcos antigos → evento novo. */
 export const MAPA_IDS_ANTIGOS: Record<string, string> = {
   'cro-creation-primeval': 'criacao',
@@ -198,158 +272,3 @@ export const MAPA_IDS_ANTIGOS: Record<string, string> = {
   'cro-early-church': 'pentecostes',
   'cro-paul-missions': 'viagens-paulo',
 };
-
-const parada = (
-  nome: string,
-  lat: number,
-  lon: number,
-  referencia: ReferenciaBiblica,
-  nota: string,
-  trecho: ParadaRota['trecho'] = 'terra',
-  principal = false,
-): ParadaRota => ({ nome, lat, lon, referencia, nota, trecho, principal });
-
-const at = (cap: number, ver: number) => ref('ato', 'Atos', cap, ver, `At ${cap}:${ver}`);
-
-export const ROTAS: RotaTempo[] = [
-  {
-    id: 'abraao',
-    titulo: 'Jornada de Abraão',
-    subtitulo: 'Gênesis 11–21 · De Ur a Canaã pelo Crescente Fértil',
-    cor: '#92400E',
-    selo: 'Traçado esquemático entre as paradas do relato.',
-    paradas: [
-      parada('Ur dos Caldeus', 30.9625, 46.1031, ref('gen', 'Gênesis', 11, 31, 'Gn 11:31'), 'Partida da família de Terá.', 'terra', true),
-      parada('Harã', 36.8639, 39.0311, ref('gen', 'Gênesis', 12, 4, 'Gn 12:4'), 'O chamado: “Sai da tua terra”.', 'terra', true),
-      parada('Siquém', 32.2139, 35.2817, ref('gen', 'Gênesis', 12, 6, 'Gn 12:6'), 'Primeiro altar em Canaã.'),
-      parada('Hebrom', 31.5326, 35.0998, ref('gen', 'Gênesis', 13, 18, 'Gn 13:18'), 'Carvalhos de Manre; promessa do filho.', 'terra', true),
-      parada('Berseba', 31.2457, 34.8408, ref('gen', 'Gênesis', 21, 31, 'Gn 21:31'), 'Poço do juramento com Abimeleque.'),
-    ],
-  },
-  {
-    id: 'exodo',
-    titulo: 'Êxodo: do Egito ao Jordão',
-    subtitulo: 'Êxodo a Josué · estações do caminho',
-    cor: '#7C3AED',
-    selo: 'Rota tradicional e debatida: identificações de lugares e data são discutidas; traçado esquemático.',
-    paradas: [
-      parada('Ramessés (Gósen)', 30.8, 31.83, ref('exo', 'Êxodo', 12, 37, 'Êx 12:37'), 'Saída na noite da Páscoa.', 'terra', true),
-      parada('Sucote', 30.55, 32.2, ref('exo', 'Êxodo', 12, 37, 'Êx 12:37'), 'Primeira estação registrada (Nm 33:5).'),
-      parada('Etã, à beira do deserto', 30.35, 32.35, ref('exo', 'Êxodo', 13, 20, 'Êx 13:20'), 'Coluna de nuvem e de fogo guia o povo.'),
-      parada('Pi-Hairote, junto ao mar', 30.05, 32.55, ref('exo', 'Êxodo', 14, 2, 'Êx 14:2'), 'Acampamento antes da travessia; local debatido.'),
-      parada('Mara', 29.35, 32.95, ref('exo', 'Êxodo', 15, 23, 'Êx 15:23'), 'Águas amargas tornadas doces; identificação tradicional.'),
-      parada('Elim', 29.05, 33.05, ref('exo', 'Êxodo', 15, 27, 'Êx 15:27'), 'Doze fontes e setenta palmeiras.'),
-      parada('Refidim', 28.75, 33.75, ref('exo', 'Êxodo', 17, 1, 'Êx 17:1'), 'Água da rocha e batalha contra Amaleque.'),
-      parada('Monte Sinai', 28.5392, 33.975, ref('exo', 'Êxodo', 19, 1, 'Êx 19:1'), 'Aliança e Lei; identificação tradicional (Jebel Musa).', 'terra', true),
-      parada('Cades-Barneia', 30.648, 34.421, ref('num', 'Números', 13, 26, 'Nm 13:26'), 'Relato dos espias e a geração do deserto.', 'terra', true),
-      parada('Monte Hor', 30.32, 35.41, ref('num', 'Números', 20, 25, 'Nm 20:25'), 'Morte de Arão; identificação tradicional.'),
-      parada('Planícies de Moabe', 31.85, 35.6, ref('num', 'Números', 22, 1, 'Nm 22:1'), 'Balaão, segundo censo e discursos de Deuteronômio.'),
-      parada('Monte Nebo', 31.7683, 35.7253, ref('deu', 'Deuteronômio', 34, 1, 'Dt 34:1'), 'Moisés contempla a terra e morre.', 'terra', true),
-      parada('Jericó', 31.8711, 35.4444, ref('jos', 'Josué', 3, 16, 'Js 3:16'), 'Travessia do Jordão e entrada em Canaã.', 'terra', true),
-    ],
-  },
-  {
-    id: 'jesus',
-    titulo: 'Caminhadas de Jesus',
-    subtitulo: 'Evangelhos · Galileia, Samaria e Judeia',
-    cor: '#0E7490',
-    selo: 'Paradas principais dos Evangelhos; traçado esquemático.',
-    paradas: [
-      parada('Belém', 31.7054, 35.2024, ref('luc', 'Lucas', 2, 4, 'Lc 2:4'), 'Nascimento de Jesus.', 'terra', true),
-      parada('Nazaré', 32.6996, 35.3035, ref('luc', 'Lucas', 2, 39, 'Lc 2:39'), 'Infância e início do ministério.', 'terra', true),
-      parada('Cafarnaum', 32.8803, 35.5753, ref('mat', 'Mateus', 4, 13, 'Mt 4:13'), 'Base do ministério na Galileia.', 'terra', true),
-      parada('Cesareia de Filipe', 33.2491, 35.6524, ref('mat', 'Mateus', 16, 13, 'Mt 16:13'), 'A confissão de Pedro.'),
-      parada('Sicar (Siquém)', 32.2139, 35.2817, ref('joa', 'João', 4, 5, 'Jo 4:5'), 'Conversa com a mulher samaritana.'),
-      parada('Jericó', 31.8711, 35.4444, ref('luc', 'Lucas', 19, 1, 'Lc 19:1'), 'Zaqueu sobe na figueira.'),
-      parada('Jerusalém', 31.7767, 35.2345, ref('luc', 'Lucas', 19, 28, 'Lc 19:28'), 'Entrada, cruz e ressurreição.', 'terra', true),
-    ],
-  },
-  {
-    id: 'paulo-1',
-    titulo: '1ª Viagem Missionária de Paulo',
-    subtitulo: 'Atos 13–14 · Chipre e Galácia do Sul, com Barnabé',
-    cor: '#EA7B1E',
-    paradas: [
-      parada('Antioquia da Síria', 36.2021, 36.1606, at(13, 1), 'Igreja que envia Paulo e Barnabé.', 'terra', true),
-      parada('Selêucia', 36.121, 35.927, at(13, 4), 'Porto de Antioquia; embarcam para Chipre.'),
-      parada('Salamina', 35.185, 33.902, at(13, 5), 'Anunciam a palavra nas sinagogas de Chipre.', 'mar', true),
-      parada('Pafos', 34.757, 32.409, at(13, 6), 'Encontro com o procônsul Sérgio Paulo.', 'terra'),
-      parada('Perge', 36.961, 30.854, at(13, 13), 'João Marcos volta a Jerusalém.', 'mar'),
-      parada('Antioquia da Pisídia', 38.297, 31.187, at(13, 14), 'Sermão na sinagoga.', 'terra', true),
-      parada('Icônio', 37.874, 32.493, at(14, 1), 'Multidão crê; tentativa de apedrejamento.'),
-      parada('Listra', 37.591, 32.338, at(14, 6), 'Cura do coxo; Paulo é apedrejado.'),
-      parada('Derbe', 37.348, 33.361, at(14, 20), 'Muitos discípulos; voltam pelo mesmo caminho.'),
-      parada('Atália', 36.884, 30.705, at(14, 25), 'Porto de onde navegam de volta.'),
-      parada('Antioquia da Síria', 36.2021, 36.1606, at(14, 26), 'Relatam o que Deus fizera.', 'mar', true),
-    ],
-  },
-  {
-    id: 'paulo-2',
-    titulo: '2ª Viagem Missionária de Paulo',
-    subtitulo: 'Atos 15:36–18:22 · Ásia Menor, Macedônia e Grécia',
-    cor: '#D92B2B',
-    paradas: [
-      parada('Antioquia da Síria', 36.2021, 36.1606, at(15, 35), 'Partida com Silas, por terra.', 'terra', true),
-      parada('Derbe', 37.348, 33.361, at(16, 1), 'Região de Derbe e Listra.'),
-      parada('Listra', 37.591, 32.338, at(16, 1), 'Timóteo acompanha a viagem.'),
-      parada('Icônio', 37.874, 32.493, at(16, 2), 'Bom testemunho de Timóteo.'),
-      parada('Trôade', 39.754, 26.156, at(16, 8), 'Visão do homem da Macedônia.', 'terra', true),
-      parada('Samotrácia', 40.49, 25.47, at(16, 11), 'Escala da travessia do Egeu.', 'mar'),
-      parada('Neápolis', 40.936, 24.407, at(16, 11), 'Porto de Filipos.', 'mar'),
-      parada('Filipos', 41.013, 24.286, at(16, 12), 'Lídia crê; prisão e terremoto.', 'terra', true),
-      parada('Anfípolis', 40.82, 23.85, at(17, 1), 'Passagem pela Via Egnácia.'),
-      parada('Apolônia', 40.63, 23.44, at(17, 1), 'Passagem pela Via Egnácia.'),
-      parada('Tessalônica', 40.64, 22.944, at(17, 1), 'Três sábados de ensino.', 'terra', true),
-      parada('Beréia', 40.524, 22.202, at(17, 10), 'Examinam as Escrituras todos os dias.'),
-      parada('Atenas', 37.972, 23.726, at(17, 15), 'Sermão no Areópago.', 'mar', true),
-      parada('Corinto', 37.906, 22.879, at(18, 1), 'Um ano e meio de ensino.', 'terra', true),
-      parada('Cencreia', 37.884, 22.992, at(18, 18), 'Porto de Corinto.'),
-      parada('Éfeso', 37.941, 27.342, at(18, 19), 'Breve passagem; promete voltar.', 'mar', true),
-      parada('Cesareia Marítima', 32.5, 34.892, at(18, 22), 'Desembarca rumo a Jerusalém.', 'mar'),
-      parada('Antioquia da Síria', 36.2021, 36.1606, at(18, 22), 'Fim da viagem.', 'terra', true),
-    ],
-  },
-  {
-    id: 'paulo-3',
-    titulo: '3ª Viagem Missionária de Paulo',
-    subtitulo: 'Atos 18:23–21:17 · Éfeso, Macedônia, Grécia e Jerusalém',
-    cor: '#1E9E4A',
-    paradas: [
-      parada('Antioquia da Síria', 36.2021, 36.1606, at(18, 23), 'Fortalecendo discípulos da Galácia e Frígia.', 'terra', true),
-      parada('Éfeso', 37.941, 27.342, at(19, 1), 'Cerca de três anos de ensino.', 'terra', true),
-      parada('Filipos', 41.013, 24.286, at(20, 6), 'Páscoa em Filipos na volta.', 'mar'),
-      parada('Trôade', 39.754, 26.156, at(20, 6), 'Êutico cai da janela.', 'mar'),
-      parada('Assôs', 39.491, 26.337, at(20, 13), 'Paulo vai por terra.'),
-      parada('Mitilene', 39.104, 26.557, at(20, 14), 'Escala em Lesbos.', 'mar'),
-      parada('Quios', 38.37, 26.14, at(20, 15), 'Navegação costeira.', 'mar'),
-      parada('Samos', 37.754, 26.978, at(20, 15), 'Escala em frente a Éfeso.', 'mar'),
-      parada('Mileto', 37.531, 27.277, at(20, 15), 'Despedida aos presbíteros de Éfeso.', 'mar', true),
-      parada('Cós', 36.891, 27.287, at(21, 1), 'Escala na volta.', 'mar'),
-      parada('Rodes', 36.443, 28.224, at(21, 1), 'Escala em Rodes.', 'mar'),
-      parada('Pátara', 36.263, 29.315, at(21, 1), 'Navio rumo à Fenícia.', 'mar'),
-      parada('Tiro', 33.271, 35.196, at(21, 3), 'Sete dias com os discípulos.', 'mar', true),
-      parada('Ptolemaida', 32.927, 35.081, at(21, 7), 'Um dia com os irmãos.', 'mar'),
-      parada('Cesareia Marítima', 32.5, 34.892, at(21, 8), 'Casa de Filipe; profeta Ágabo.', 'terra'),
-      parada('Jerusalém', 31.7767, 35.2345, at(21, 17), 'Chegada; dias depois, a prisão.', 'terra', true),
-    ],
-  },
-  {
-    id: 'paulo-roma',
-    titulo: 'Viagem de Paulo a Roma',
-    subtitulo: 'Atos 27–28 · Prisioneiro, naufrágio em Malta e Roma',
-    cor: '#B45309',
-    paradas: [
-      parada('Cesareia Marítima', 32.5, 34.892, at(27, 1), 'Entregue ao centurião Júlio.', 'terra', true),
-      parada('Sidom', 33.563, 35.371, at(27, 3), 'Permissão para visitar amigos.', 'mar'),
-      parada('Mirra (Mira)', 36.259, 29.985, at(27, 5), 'Navio de Alexandria rumo à Itália.', 'mar', true),
-      parada('Bons Portos (Creta)', 34.93, 24.8, at(27, 8), 'Paulo avisa do perigo.', 'mar'),
-      parada('Malta', 35.958, 14.401, at(28, 1), 'Naufrágio; víbora e cura do pai de Públio.', 'mar', true),
-      parada('Siracusa', 37.075, 15.286, at(28, 12), 'Três dias na Sicília.', 'mar'),
-      parada('Régio', 38.111, 15.651, at(28, 13), 'Estreito de Messina.', 'mar'),
-      parada('Putéoli', 40.826, 14.122, at(28, 13), 'Sete dias com os irmãos.', 'mar'),
-      parada('Fórum de Ápio', 41.548, 13.003, at(28, 15), 'Irmãos de Roma vêm ao encontro.'),
-      parada('Três Vendas', 41.68, 12.87, at(28, 15), 'Paulo cobra ânimo.'),
-      parada('Roma', 41.8902, 12.4922, at(28, 16), 'Dois anos pregando o Reino.', 'terra', true),
-    ],
-  },
-];

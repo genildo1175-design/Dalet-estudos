@@ -5090,3 +5090,67 @@ centro, as colunas laterais encolhiam ainda mais.
   cronologia, migrar busca/assistente para a base nova e só
   então aposentar a pasta antiga, ilustrações por evento com
   licença conferida e história da igreja aprofundada por século.
+
+### Ajuste da Linha do Tempo: mapa único do Atlas e perspectiva profissional — preparado localmente em 18 dez 2026, aguardando aprovação para publicar
+
+- **Correção de Genildo (18 dez 2026, 00:09 -03):** não criar outro
+  mapa. O mapa da linha do tempo é o que já existe na aplicação —
+  Atlas MapLibre tipo Google Maps, com Mapa/Relevo/Satélite, o mesmo
+  do menu lateral e da tela do texto bíblico — com todas as eras
+  ali e a animação nesse mapa. Perspectiva mais profissional:
+  cartões menores sobre linha desenhada, aproximando, passando
+  alternadamente para os lados e revelando mais informação ao
+  chegar; informação completa com detalhe e curiosidades, traços
+  profissionais.
+- **Mapa único:** `MapaDinamico.tsx` (SVG do piloto) apagado; sem
+  dois motores de mapa e sem dados de rota duplicados (as rotas do
+  piloto saíram de `linha-do-tempo/dados.ts`; o evento só aponta o
+  `rotaId`). O adaptador `CronologiaBiblicaModule.tsx` entrega o
+  `SatelliteAtlasView` existente, preguiçoso e compartilhando o
+  chunk do Atlas, por props opcionais retrocompatíveis
+  (`modoLinhaTempo`, altura embutida, era/rota controladas) — Atlas,
+  mini-mapa do Leitor e busca universal sem mudança de comportamento.
+  A pasta da linha do tempo continua isolada nos dados/contratos.
+- **17 eras no mapa:** `atlasTimeline.ts` passa de 7 épocas para as
+  17 eras da linha do tempo, mesmos ids. Com rota pronta: Patriarcas
+  (Abraão), Êxodo, Conquista (rota termina no Jordão/Jericó), Jesus e
+  Atos (4 viagens de Paulo). As demais aparecem enquadradas na região
+  do relato em estado honesto de preparação, sem traçado fingido.
+- **Animação da rota no mapa:** tocar/pausar, velocidade com − e +
+  (0,5× a 4×), barra de progresso para arrastar, linha se desenhando
+  com brilho discreto, contorno e ponta arredondada, tracejado nos
+  trechos de mar de Paulo, marcador do viajante pulsante, paradas
+  acendendo ao chegar com ficha (nome, referência clicável que abre
+  no Leitor e detalhe completo da parada), câmera acompanhando com
+  `easeTo` e soltando quando o usuário arrasta o mapa (botão
+  "Retomar câmera"), pausa com aba escondida e avanço parada por
+  parada em `prefers-reduced-motion`. Êxodo expandido para 13
+  estações na rota compartilhada do Atlas, cada uma com detalhe
+  completo; identificações tradicionais/debatidas declaradas.
+- **Perspectiva nova:** cartões menores (348px) sobre linha central
+  desenhada com gradiente, brilho e nós por evento; o cartão vem de
+  frente em profundidade, cresce ao centro revelando data/selo →
+  título → resumo → detalhe completo e curiosidades → simultâneo,
+  guerra e profecia → pessoas, lugares e referências; ao avançar
+  passa alternadamente para esquerda/direita e o próximo vem atrás.
+  Sem truncamento: texto completo com rolagem dentro do cartão,
+  nada de `line-clamp`. Arraste do dedo, setas, clique, avanço
+  automático opcional e movimento reduzido. Selo duplicado
+  "SEM DATAÇÃO HISTÓRICA" corrigido na fonte (`rotuloDataEvento`).
+- **Dados completos:** campo `curiosidades` com detalhe completo em
+  mais de 45 eventos — todos os ligados a rotas e os principais de
+  cada era — sem inventar fato; o restante segue sob o selo de
+  piloto em expansão. Mantidas 17 eras e 84 eventos com selo de
+  certeza.
+- **Provas e limites honestos:** `npm run check` inteiro verde,
+  prova da Linha do Tempo em 45 verificações (sem mapa SVG
+  duplicado, uso do Atlas, 17 eras no mapa, animação com controles,
+  perspectiva com linha/cartões/alternância, informação completa sem
+  truncamento, selo sem duplicação, isolamento). Chunks do build:
+  módulo da linha do tempo 77,32 kB (gzip 27,11 kB), preguiçoso;
+  `SatelliteAtlasView` compartilhado 52,00 kB (gzip 16,23 kB), um
+  chunk só para Atlas e linha do tempo; MapLibre preguiçoso já
+  existente. **Não testado:** prova visual em largura de celular e
+  o celular de Genildo — animação no relevo, perspectiva com o dedo
+  e ficha da parada só o olho dele prova. Publicação do ajuste
+  aprovada por Genildo em 18 dez 2026 às 00:20 -03.

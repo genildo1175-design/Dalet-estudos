@@ -56,6 +56,8 @@ export interface EventoTempo {
   anoOrdem: number;
   resumo: string;
   detalhe: string;
+  /** Detalhe completo e curiosidades do evento, sem resumo cortado. */
+  curiosidades?: string;
   pessoas: string[];
   lugares: LugarEvento[];
   referencias: ReferenciaBiblica[];
@@ -63,37 +65,29 @@ export interface EventoTempo {
   simultaneo?: string;
   guerra?: string;
   profecia?: string;
-  /** Rota do mapa dinâmico ligada a este evento, quando houver. */
+  /** Rota do mapa do Atlas ligada a este evento, quando houver. */
   rotaId?: string;
   fonteHistorica?: boolean;
-}
-
-export type TrechoRota = 'terra' | 'mar';
-
-export interface ParadaRota {
-  nome: string;
-  lat: number;
-  lon: number;
-  referencia: ReferenciaBiblica;
-  nota: string;
-  /** Como se chega a esta parada a partir da anterior. */
-  trecho: TrechoRota;
-  principal?: boolean;
-}
-
-export interface RotaTempo {
-  id: string;
-  titulo: string;
-  subtitulo: string;
-  cor: string;
-  /** Rota tradicional/debatida declarada na tela quando for o caso. */
-  selo?: string;
-  paradas: ParadaRota[];
 }
 
 /** Ponte com o hospedeiro: a vista só conhece esta intenção. */
 export interface PonteLinhaTempo {
   abrirVersiculo: (referencia: ReferenciaBiblica, tituloEvento: string) => void;
+  /**
+   * O mapa é um só: o do Atlas (MapLibre, Mapa/Relevo/Satélite),
+   * entregue pelo adaptador já com as 17 eras e a animação da rota.
+   * A pasta isolada não importa o Atlas nem duplica motor de mapa;
+   * só pede era/rota e recebe o elemento pronto do hospedeiro.
+   */
+  renderMapa?: (pedido: PedidoMapaTempo) => unknown;
+  /** Avisa o hospedeiro da era escolhida, para sincronizar o mapa. */
+  aoEscolherEra?: (eraId: string) => void;
+}
+
+export interface PedidoMapaTempo {
+  eraId: string;
+  rotaId: string | null;
+  nonce: number;
 }
 
 export interface LinhaDoTempoProps {

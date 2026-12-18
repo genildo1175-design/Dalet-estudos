@@ -23,6 +23,8 @@ import {
   Map as MapIcon,
   Minus,
   Mountain,
+  Pause,
+  Play,
   Plus,
   RotateCcw,
   Route as RouteIcon,
@@ -119,6 +121,24 @@ export interface SatelliteAtlasInitialFocus {
 
 export interface SatelliteAtlasViewProps {
   onOpenPassage: (stop: MapStop) => void;
+  /**
+   * Modo Linha do Tempo (18 dez 2026): o mesmo mapa do Atlas, com as
+   * 17 eras no seletor e a animação profissional da rota por cima —
+   * um mapa só na aplicação, sem motor duplicado. Props opcionais e
+   * retrocompatíveis: Atlas, mini-mapa do Leitor e busca universal
+   * seguem como estavam.
+   */
+  modoLinhaTempo?: boolean;
+  /** Altura do mapa quando embutido (padrão: tela cheia do Atlas). */
+  alturaClassName?: string;
+  /** Era pedida de fora (filtro da linha do tempo), por id. */
+  eraControladaId?: string | null;
+  /** Rota pedida de fora (evento da linha do tempo), por id. */
+  rotaControladaId?: string | null;
+  /** Muda a cada pedido externo, para reaplicar mesmo repetido. */
+  controleNonce?: number;
+  onEraSelecionada?: (eraId: string) => void;
+  onRotaSelecionada?: (rotaId: string) => void;
   /** Enquadramento vindo do mini-mapa do Leitor ou do Assistente. */
   initialFocus?: SatelliteAtlasInitialFocus | null;
   /** Pedido da busca universal: `lugar:<placeId>` ou `cidade:<nome>`. */
@@ -215,6 +235,46 @@ function smoothRouteCoordinates(stops: MapStop[]): Array<[number, number]> {
   return out;
 }
 
+/** Pontos suaves da rota com o índice do trecho (parada de destino). */
+function smoothRoutePoints(
+  stops: MapStop[],
+): Array<{ coord: [number, number]; trecho: number }> {
+  const pts = stops.map((s) => [s.lon, s.lat] as [number, number]);
+  if (pts.length < 2) return pts.map((coord) => ({ coord, trecho: 0 }));
+  const out: Array<{ coord: [number, number]; trecho: number }> = [];
+  const tension = 0.32;
+  for (let i = 0; i < pts.length - 1; i += 1) {
+    const p0 = pts[Math.max(0, i - 1)];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[Math.min(pts.length - 1, i + 2)];
+    const steps = 18;
+    for (let s = 0; s < steps; s += 1) {
+      const t = s / steps;
+      const t2 = t * t;
+      const t3 = t2 * t;
+      const catmull = (a: number, b: number, c: number, d: number) => {
+        const m1 = (c - a) * tension;
+        const m2 = (d - b) * tension;
+        return (
+          (2 * t3 - 3 * t2 + 1) * b +
+          (t3 - 2 * t2 + t) * m1 +
+          (-2 * t3 + 3 * t2) * c +
+          (t3 - t2) * m2
+        );
+      };
+      out.push({
+        coord: [catmull(p0[0], p1[0], p2[0], p3[0]), catmull(p0[1], p1[1], p2[1], p3[1])],
+        trecho: i + 1,
+      });
+    }
+  }
+  out.push({ coord: pts[pts.length - 1], trecho: pts.length - 1 });
+  return out;
+}
+
+const VELOCIDADES_ANIMACAO = [0.5, 0.75, 1, 1.5, 2, 3, 4];
+
 function escapeHtml(text: string): string {
   return text
     .replace(/&/g, '&amp;')
@@ -251,6 +311,13 @@ const FALLBACK_STYLE: StyleSpecification = {
 
 export function SatelliteAtlasView({
   onOpenPassage,
+  modoLinhaTempo = false,
+  alturaClassName,
+  eraControladaId,
+  rotaControladaId,
+  controleNonce,
+  onEraSelecionada,
+  onRotaSelecionada,
   initialFocus,
   initialDestino,
   destinoRequestNonce,
@@ -312,6 +379,22 @@ export function SatelliteAtlasView({
     () => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches,
   );
   const [popupAnchor, setPopupAnchor] = useState<{ x: number; y: number } | null>(null);
+  // Animação da rota (modo Linha do Tempo): progresso 0–1 sobre a
+  // rota única visível, câmera seguindo o viajante até o usuário
+  // arrastar o mapa — aí a câmera solta e o botão retoma.
+  const [animTocando, setAnimTocando] = useState(false);
+  const [animVelocidadeIdx, setAnimVelocidadeIdx] = useState(2);
+  const [animProgresso, setAnimProgresso] = useState(0);
+  const [animCameraSeguindo, setAnimCameraSeguindo] = useState(true);
+  const animProgressoRef = useRef(0);
+  const animTocandoRef = useRef(false);
+  animTocandoRef.current = animTocando;
+  const animVelocidadeRef = useRef(1);
+  animVelocidadeRef.current = VELOCIDADES_ANIMACAO[animVelocidadeIdx];
+  const animCameraRef = useRef(true);
+  animCameraRef.current = animCameraSeguindo;
+  const viajanteMarkerRef = useRef<Marker | null>(null);
+  const animParadaRef = useRef(-1);
   const selectedRef = useRef<SelectedStop | null>(null);
   selectedRef.current = selected;
   const selectedPlaceRef = useRef<BiblePlace | null>(null);
@@ -361,6 +444,214 @@ export function SatelliteAtlasView({
       : selectedMapId === 'paulo'
         ? 'Atos 13–28 · As quatro viagens, cada uma na sua cor'
         : visibleJourneys[0].subtitle;
+
+  /* --- Animação da rota no próprio mapa (linha do tempo) --- */
+  const animJourney =
+    modoLinhaTempo && visibleJourneys.length === 1 ? visibleJourneys[0] : null;
+  const animGeometria = useMemo(() => {
+    if (!animJourney) return null;
+    const pontos = smoothRoutePoints(animJourney.stops);
+    const acumuladas: number[] = [0];
+    for (let i = 1; i < pontos.length; i += 1) {
+      const [lonA, latA] = pontos[i - 1].coord;
+      const [lonB, latB] = pontos[i].coord;
+      const escalaLon = Math.max(Math.cos(((latA + latB) / 2) * (Math.PI / 180)), 0.3);
+      acumuladas.push(
+        acumuladas[i - 1] + Math.hypot((lonB - lonA) * escalaLon, latB - latA),
+      );
+    }
+    const total = acumuladas[acumuladas.length - 1] || 1;
+    const fracoesParadas = animJourney.stops.map((_, i) => {
+      const indicePonto = Math.min(i * 18, pontos.length - 1);
+      return acumuladas[indicePonto] / total;
+    });
+    return { pontos, acumuladas, total, fracoesParadas };
+  }, [animJourney]);
+  const animParadaIdx = useMemo(() => {
+    if (!animGeometria) return 0;
+    let idx = 0;
+    animGeometria.fracoesParadas.forEach((fracao, i) => {
+      if (fracao <= animProgresso + 1e-9) idx = i;
+    });
+    return idx;
+  }, [animGeometria, animProgresso]);
+  const animParada = animJourney?.stops[animParadaIdx] ?? null;
+
+  const desenharAnimacao = useCallback(
+    (progresso: number) => {
+      const map = mapRef.current;
+      if (!map || !styleLoadedRef.current || !animJourney || !animGeometria) return;
+      const { pontos, acumuladas, total } = animGeometria;
+      const alvo = Math.min(Math.max(progresso, 0), 1) * total;
+      const porTrecho = new Map<number, Array<[number, number]>>();
+      const empurrar = (trecho: number, coord: [number, number]) => {
+        const lista = porTrecho.get(trecho) ?? [];
+        lista.push(coord);
+        porTrecho.set(trecho, lista);
+      };
+      empurrar(pontos[0].trecho, pontos[0].coord);
+      let viajante: [number, number] = pontos[0].coord;
+      for (let i = 1; i < pontos.length; i += 1) {
+        if (acumuladas[i] <= alvo) {
+          empurrar(pontos[i].trecho, pontos[i].coord);
+          viajante = pontos[i].coord;
+        } else {
+          const anterior = acumuladas[i - 1];
+          const t =
+            acumuladas[i] > anterior ? (alvo - anterior) / (acumuladas[i] - anterior) : 0;
+          const [lonA, latA] = pontos[i - 1].coord;
+          const [lonB, latB] = pontos[i].coord;
+          viajante = [lonA + (lonB - lonA) * t, latA + (latB - latA) * t];
+          empurrar(pontos[i].trecho, viajante);
+          break;
+        }
+      }
+      const features = [...porTrecho.entries()]
+        .filter(([, coords]) => coords.length >= 2)
+        .map(([trecho, coords]) => ({
+          type: 'Feature' as const,
+          properties: {
+            color: animJourney.color,
+            trecho: animJourney.stops[trecho]?.trecho === 'mar' ? 'mar' : 'terra',
+          },
+          geometry: { type: 'LineString' as const, coordinates: coords },
+        }));
+      const source = map.getSource('dalet-animacao') as
+        | { setData: (d: unknown) => void }
+        | undefined;
+      source?.setData({ type: 'FeatureCollection', features });
+      viajanteMarkerRef.current?.setLngLat(viajante);
+      if (animTocandoRef.current && animCameraRef.current) {
+        map.easeTo({
+          center: viajante,
+          zoom: Math.max(map.getZoom(), 5.4),
+          duration: 140,
+          easing: (t: number) => t,
+        });
+      }
+    },
+    [animJourney, animGeometria],
+  );
+  const desenharAnimacaoRef = useRef(desenharAnimacao);
+  desenharAnimacaoRef.current = desenharAnimacao;
+
+  const animJourneyId = animJourney?.id ?? null;
+  useEffect(() => {
+    setAnimTocando(false);
+    animProgressoRef.current = 0;
+    setAnimProgresso(0);
+    animParadaRef.current = -1;
+    setAnimCameraSeguindo(true);
+  }, [animJourneyId]);
+
+  useEffect(() => {
+    if (!modoLinhaTempo || !mapReady || !animJourney) return;
+    const map = mapRef.current;
+    if (!map) return;
+    let cancelado = false;
+    let marker: Marker | null = null;
+    void import('maplibre-gl').then((maplibregl) => {
+      if (cancelado) return;
+    const el = document.createElement('div');
+    el.setAttribute('aria-hidden', 'true');
+    el.style.width = '26px';
+    el.style.height = '26px';
+    el.style.pointerEvents = 'none';
+    const anel = document.createElement('div');
+    anel.className = 'dalet-viajante-anel';
+    anel.style.cssText = `position:absolute;inset:0;border-radius:9999px;border:3px solid ${animJourney.color};opacity:0.55;`;
+    const nucleo = document.createElement('div');
+    nucleo.style.cssText = `position:absolute;inset:6px;border-radius:9999px;background:${animJourney.color};border:2.5px solid #ffffff;box-shadow:0 2px 8px rgba(0,0,0,0.45);`;
+    el.append(anel, nucleo);
+      marker = new maplibregl.Marker({ element: el })
+        .setLngLat([animJourney.stops[0].lon, animJourney.stops[0].lat])
+        .addTo(map);
+      viajanteMarkerRef.current = marker;
+      desenharAnimacaoRef.current(animProgressoRef.current);
+    });
+    return () => {
+      cancelado = true;
+      marker?.remove();
+      if (viajanteMarkerRef.current === marker) viajanteMarkerRef.current = null;
+    };
+  }, [modoLinhaTempo, mapReady, animJourney]);
+
+  useEffect(() => {
+    if (!animTocando) desenharAnimacao(animProgresso);
+  }, [animProgresso, animTocando, basemap, mapReady, desenharAnimacao]);
+
+  useEffect(() => {
+    if (!animJourney || animParadaRef.current === animParadaIdx) return;
+    animParadaRef.current = animParadaIdx;
+    const stop = animJourney.stops[animParadaIdx];
+    if (stop) setSelected({ stop, journey: animJourney });
+  }, [animJourney, animParadaIdx]);
+
+  useEffect(() => {
+    if (!animTocando || !animJourney || !animGeometria) return;
+    const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduzido) {
+      const timer = window.setInterval(() => {
+        const fracoes = animGeometria.fracoesParadas;
+        const proxima = fracoes.find((f) => f > animProgressoRef.current + 1e-6);
+        if (proxima === undefined) {
+          setAnimTocando(false);
+          return;
+        }
+        animProgressoRef.current = proxima;
+        setAnimProgresso(proxima);
+        const stop = animJourney.stops[fracoes.indexOf(proxima)];
+        const map = mapRef.current;
+        if (stop && map && animCameraRef.current) {
+          map.jumpTo({ center: [stop.lon, stop.lat], zoom: Math.max(map.getZoom(), 5.4) });
+        }
+      }, 1800 / animVelocidadeRef.current);
+      return () => window.clearInterval(timer);
+    }
+    let raf = 0;
+    let ultimo = performance.now();
+    const duracaoTotal = Math.max(animJourney.stops.length - 1, 1) * 2600;
+    const passo = (agora: number) => {
+      const dt = Math.min(agora - ultimo, 120);
+      ultimo = agora;
+      const novo = Math.min(
+        animProgressoRef.current + (dt * animVelocidadeRef.current) / duracaoTotal,
+        1,
+      );
+      animProgressoRef.current = novo;
+      setAnimProgresso(novo);
+      desenharAnimacaoRef.current(novo);
+      if (novo >= 1) {
+        setAnimTocando(false);
+        return;
+      }
+      raf = window.requestAnimationFrame(passo);
+    };
+    raf = window.requestAnimationFrame(passo);
+    return () => window.cancelAnimationFrame(raf);
+  }, [animTocando, animJourney, animGeometria]);
+
+  useEffect(() => {
+    const aoEsconder = () => {
+      if (document.hidden) setAnimTocando(false);
+    };
+    document.addEventListener('visibilitychange', aoEsconder);
+    return () => document.removeEventListener('visibilitychange', aoEsconder);
+  }, []);
+
+  useEffect(() => {
+    if (!controleNonce) return;
+    if (eraControladaId && ATLAS_ERAS.some((e) => e.id === eraControladaId)) {
+      setEraId(eraControladaId as AtlasEraId);
+    }
+    if (rotaControladaId && (rotaControladaId === 'paulo' || ALL_JOURNEYS.some((m) => m.id === rotaControladaId))) {
+      setSelectedMapId(rotaControladaId);
+      if (rotaControladaId !== 'paulo') {
+        setEraId(eraForMapId(rotaControladaId));
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [controleNonce]);
 
   const fitToJourneys = useCallback((journeys: JourneyMap[], animate = true) => {
     const map = mapRef.current;
@@ -445,6 +736,58 @@ export function SatelliteAtlasView({
         'line-width': ['interpolate', ['linear'], ['zoom'], 4, 3, 7, 5, 10, 7.5],
       },
     });
+    // Traço da animação da rota (linha do tempo): brilho discreto,
+    // contorno, linha principal e tracejado nos trechos de mar.
+    map.addSource('dalet-animacao', {
+      type: 'geojson',
+      data: { type: 'FeatureCollection', features: [] },
+    });
+    map.addLayer({
+      id: 'dalet-animacao-brilho',
+      type: 'line',
+      source: 'dalet-animacao',
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': ['get', 'color'],
+        'line-opacity': 0.28,
+        'line-blur': 6,
+        'line-width': ['interpolate', ['linear'], ['zoom'], 4, 10, 7, 16, 10, 22],
+      },
+    });
+    map.addLayer({
+      id: 'dalet-animacao-contorno',
+      type: 'line',
+      source: 'dalet-animacao',
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': '#ffffff',
+        'line-opacity': 0.95,
+        'line-width': ['interpolate', ['linear'], ['zoom'], 4, 7.5, 7, 11, 10, 15],
+      },
+    });
+    map.addLayer({
+      id: 'dalet-animacao-linha',
+      type: 'line',
+      source: 'dalet-animacao',
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': ['get', 'color'],
+        'line-width': ['interpolate', ['linear'], ['zoom'], 4, 4.2, 7, 6.8, 10, 9.5],
+      },
+    });
+    map.addLayer({
+      id: 'dalet-animacao-mar',
+      type: 'line',
+      source: 'dalet-animacao',
+      filter: ['==', ['get', 'trecho'], 'mar'],
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': '#ffffff',
+        'line-opacity': 0.9,
+        'line-dasharray': [0.1, 1.6],
+        'line-width': ['interpolate', ['linear'], ['zoom'], 4, 2, 7, 3.2, 10, 4.4],
+      },
+    });
   }, []);
 
   // Criação do mapa (MapLibre carregado sob demanda, só nesta tela).
@@ -521,6 +864,9 @@ export function SatelliteAtlasView({
           resizeObserver.observe(mapHostRef.current);
         }
         map.touchZoomRotate.disableRotation();
+        map.on('dragstart', () => {
+          if (animTocandoRef.current) setAnimCameraSeguindo(false);
+        });
         map.on('zoom', () => {
           const z = map!.getZoom();
           setZoomLevel((prev) => {
@@ -958,6 +1304,7 @@ export function SatelliteAtlasView({
 
   const selectEra = (next: AtlasEra) => {
     setEraId(next.id);
+    onEraSelecionada?.(next.id);
     setSelected(null);
     setSelectedPlace(null);
     setOpenPanel(null);
@@ -966,6 +1313,7 @@ export function SatelliteAtlasView({
 
   const selectRoute = (mapId: string) => {
     setSelectedMapId(mapId);
+    onRotaSelecionada?.(mapId);
     setEraId(eraForMapId(mapId));
     setSelected(null);
     setSelectedPlace(null);
@@ -1040,7 +1388,7 @@ export function SatelliteAtlasView({
   return (
     <div className="w-full">
       <div
-        className="relative h-[calc(100dvh-120px)] min-h-[400px] w-full select-none overflow-hidden lg:h-[calc(100dvh-16px)]"
+        className={`relative ${alturaClassName ?? 'h-[calc(100dvh-120px)] min-h-[400px] lg:h-[calc(100dvh-16px)]'} w-full select-none overflow-hidden`}
         style={{
           background:
             basemap === 'satelite' ? '#173f52' : basemap === 'relevo' ? '#dfe8d8' : '#e8f0e9',
@@ -1050,6 +1398,122 @@ export function SatelliteAtlasView({
         onClick={() => setOpenPanel(null)}
       >
         <div ref={mapHostRef} className="absolute inset-0 h-full w-full" />
+
+        {modoLinhaTempo ? (
+          <div
+            className="absolute left-3 top-3 z-20 w-[min(350px,calc(100%-92px))] rounded-2xl border border-black/10 bg-white/95 p-3 shadow-xl backdrop-blur"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <style>{`@keyframes dalet-viajante-pulso{0%{transform:scale(0.55);opacity:0.7}70%{transform:scale(1.5);opacity:0}100%{transform:scale(1.5);opacity:0}}.dalet-viajante-anel{animation:dalet-viajante-pulso 1.6s ease-out infinite}@media (prefers-reduced-motion: reduce){.dalet-viajante-anel{animation:none}}`}</style>
+            {animJourney && animParada ? (
+              <>
+                <p className="text-[11px] font-bold uppercase tracking-wide text-stone-500">
+                  Animação da rota · {era.shortLabel}
+                </p>
+                <p className="mt-0.5 text-sm font-bold leading-snug text-stone-900">
+                  {animJourney.title}
+                </p>
+                <div className="mt-2 flex items-center gap-2">
+                  <button
+                    type="button"
+                    aria-label={animTocando ? 'Pausar animação da rota' : 'Tocar animação da rota'}
+                    onClick={() => {
+                      if (!animTocando && animProgressoRef.current >= 1) {
+                        animProgressoRef.current = 0;
+                        setAnimProgresso(0);
+                      }
+                      setAnimCameraSeguindo(true);
+                      setAnimTocando(!animTocando);
+                    }}
+                    className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full text-white shadow"
+                    style={{ backgroundColor: animJourney.color }}
+                  >
+                    {animTocando ? <Pause size={20} /> : <Play size={20} />}
+                  </button>
+                  <input
+                    type="range"
+                    min={0}
+                    max={1000}
+                    value={Math.round(animProgresso * 1000)}
+                    aria-label="Progresso da rota"
+                    onChange={(event) => {
+                      const valor = Number(event.target.value) / 1000;
+                      setAnimTocando(false);
+                      animProgressoRef.current = valor;
+                      setAnimProgresso(valor);
+                    }}
+                    className="h-[44px] min-w-0 flex-1 accent-stone-700"
+                  />
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-semibold text-stone-600">Velocidade</span>
+                  <button
+                    type="button"
+                    aria-label="Diminuir velocidade"
+                    disabled={animVelocidadeIdx === 0}
+                    onClick={() => setAnimVelocidadeIdx(Math.max(0, animVelocidadeIdx - 1))}
+                    className="flex h-[44px] w-[44px] items-center justify-center rounded-full border border-stone-300 bg-white text-stone-800 disabled:opacity-40"
+                  >
+                    <Minus size={18} />
+                  </button>
+                  <span className="min-w-[44px] text-center text-sm font-bold text-stone-900">
+                    {VELOCIDADES_ANIMACAO[animVelocidadeIdx].toLocaleString('pt-BR')}×
+                  </span>
+                  <button
+                    type="button"
+                    aria-label="Aumentar velocidade"
+                    disabled={animVelocidadeIdx === VELOCIDADES_ANIMACAO.length - 1}
+                    onClick={() =>
+                      setAnimVelocidadeIdx(
+                        Math.min(VELOCIDADES_ANIMACAO.length - 1, animVelocidadeIdx + 1),
+                      )
+                    }
+                    className="flex h-[44px] w-[44px] items-center justify-center rounded-full border border-stone-300 bg-white text-stone-800 disabled:opacity-40"
+                  >
+                    <Plus size={18} />
+                  </button>
+                  {!animCameraSeguindo && animTocando ? (
+                    <button
+                      type="button"
+                      onClick={() => setAnimCameraSeguindo(true)}
+                      className="ml-auto min-h-[44px] rounded-full bg-stone-900 px-3 text-xs font-bold text-white"
+                    >
+                      Retomar câmera
+                    </button>
+                  ) : null}
+                </div>
+                <div className="mt-1 max-h-[30dvh] overflow-y-auto rounded-xl bg-stone-50 p-2.5">
+                  <p className="text-sm font-bold text-stone-900">
+                    {animParadaIdx + 1} de {animJourney.stops.length} · {animParada.name}
+                    {animParada.trecho === 'mar' ? ' · trecho de mar' : ''}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => onOpenPassage(animParada)}
+                    className="mt-1 min-h-[44px] rounded-full bg-emerald-800 px-3 text-sm font-bold text-white"
+                  >
+                    {animParada.refLabel} · abrir no Leitor
+                  </button>
+                  <p className="mt-1 text-sm leading-relaxed text-stone-700">
+                    {animParada.detalhe ?? animParada.note}
+                  </p>
+                </div>
+              </>
+            ) : (
+              <>
+                <p className="text-[11px] font-bold uppercase tracking-wide text-stone-500">
+                  Animação da rota · {era.shortLabel}
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-stone-700">
+                  {era.status === 'em-preparacao'
+                    ? 'Esta era ainda não tem rota animável neste mapa — está em preparação, sem traçado fingido. Escolha uma era com rota pronta no seletor abaixo, como Patriarcas, Êxodo, Jesus ou Atos.'
+                    : 'Escolha uma viagem de Paulo no seletor de rotas para animar uma de cada vez, com a câmera acompanhando.'}
+                </p>
+              </>
+            )}
+          </div>
+        ) : null}
+
 
         {tilesFailed ? (
           <FallbackCoastline

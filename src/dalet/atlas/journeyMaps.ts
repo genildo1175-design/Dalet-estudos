@@ -27,6 +27,10 @@ export interface MapStop {
   chapter: number;
   verse: number;
   note: string;
+  /** Como se chega a esta parada a partir da anterior (animação da rota). */
+  trecho?: 'terra' | 'mar';
+  /** Detalhe completo da parada, mostrado na ficha da animação. */
+  detalhe?: string;
   /** Cidade principal: o nome aparece mesmo com o mapa afastado. */
   major?: boolean;
 }
@@ -156,25 +160,52 @@ export const PAUL_JOURNEY_ROME: JourneyMap = {
   ],
 };
 
+/** Trechos por mar das viagens de Paulo (chegada à parada = navio). */
+const TRECHOS_MAR_PAULO: Record<string, string[]> = {
+  'paulo-1': ['Salamina', 'Perge', 'Antioquia da Síria'],
+  'paulo-2': ['Samotrácia', 'Neápolis', 'Atenas', 'Éfeso', 'Cesareia Marítima'],
+  'paulo-3': ['Filipos', 'Trôade', 'Mitilene', 'Quios', 'Samos', 'Mileto', 'Cós', 'Rodes', 'Pátara', 'Tiro', 'Ptolemaida'],
+  'paulo-roma': ['Sidom', 'Mirra (Mira)', 'Bons Portos (Creta)', 'Malta', 'Siracusa', 'Régio', 'Putéoli'],
+};
+
+function marcarTrechos(journey: JourneyMap): JourneyMap {
+  const mar = new Set(TRECHOS_MAR_PAULO[journey.id] ?? []);
+  return {
+    ...journey,
+    stops: journey.stops.map((stop, index) => ({
+      ...stop,
+      trecho: index === 0 ? 'terra' : mar.has(stop.name) ? 'mar' : 'terra',
+    })),
+  };
+}
+
 export const PAUL_JOURNEYS: JourneyMap[] = [
   PAUL_JOURNEY_1,
   PAUL_JOURNEY_2,
   PAUL_JOURNEY_3,
   PAUL_JOURNEY_ROME,
-];
+].map(marcarTrechos);
 
 export const EXODUS_MAP: JourneyMap = {
   id: 'exodo',
   title: 'Rota tradicional do Êxodo',
   shortTitle: 'Êxodo',
-  subtitle: 'Êxodo a Josué · Do Egito ao Jordão (traçado tradicional)',
+  subtitle: 'Êxodo a Josué · Do Egito ao Jordão, estação por estação (traçado tradicional)',
   color: '#7C3AED',
   stops: [
-    { name: 'Delta do Nilo (Gósen)', lat: 30.8, lon: 31.83, refLabel: 'Êx 12:37', bookId: 'exo', chapter: 12, verse: 37, note: 'Saída de Ramessés, na noite da Páscoa.', major: true },
-    { name: 'Monte Sinai (Jebel Musa)', lat: 28.5392, lon: 33.975, refLabel: 'Êx 19:1', bookId: 'exo', chapter: 19, verse: 1, note: 'Entrega da Lei; identificação tradicional do monte.', major: true },
-    { name: 'Cades-Barneia', lat: 30.648, lon: 34.421, refLabel: 'Nm 13:26', bookId: 'num', chapter: 13, verse: 26, note: 'Relato dos espias e a geração do deserto.' },
-    { name: 'Monte Nebo', lat: 31.7683, lon: 35.7253, refLabel: 'Dt 34:1', bookId: 'deu', chapter: 34, verse: 1, note: 'Moisés contempla a terra prometida.', major: true },
-    { name: 'Jericó', lat: 31.8711, lon: 35.4444, refLabel: 'Js 3:16', bookId: 'jos', chapter: 3, verse: 16, note: 'Travessia do Jordão e entrada em Canaã.', major: true },
+    { name: 'Delta do Nilo (Gósen)', lat: 30.8, lon: 31.83, refLabel: 'Êx 12:37', bookId: 'exo', chapter: 12, verse: 37, note: 'Saída de Ramessés, na noite da Páscoa.', detalhe: 'O povo sai às pressas depois da décima praga, com o cordeiro pascal comido de pé, cajado na mão e sandálias nos pés. A região de Gósen, no Delta, é onde Israel vivia; o ponto exato de Ramessés é debatido e declarado.', major: true },
+    { name: 'Sucote', lat: 30.55, lon: 32.2, refLabel: 'Nm 33:5', bookId: 'num', chapter: 33, verse: 5, note: 'Primeira estação registrada da jornada.', detalhe: 'Números 33 guarda a lista das estações do deserto, nome por nome. Sucote é a primeira parada depois de Ramessés, ainda na borda do Egito cultivado.' },
+    { name: 'Etã, à beira do deserto', lat: 30.35, lon: 32.35, refLabel: 'Êx 13:20', bookId: 'exo', chapter: 13, verse: 20, note: 'Coluna de nuvem e de fogo guia o povo.', detalhe: 'Deus não leva o povo pelo caminho curto da costa dos filisteus, mas pelo deserto junto ao mar. A coluna de nuvem de dia e de fogo de noite marca presença e direção.' },
+    { name: 'Pi-Hairote, junto ao mar', lat: 30.05, lon: 32.55, refLabel: 'Êx 14:2', bookId: 'exo', chapter: 14, verse: 2, note: 'Acampamento antes da travessia; local debatido.', detalhe: 'Encurralado entre o mar e o exército egípcio, o povo ouve: “Aquietai-vos e vede o livramento do Senhor”. O local exato da travessia é debatido entre estudiosos e declarado como tal.' },
+    { name: 'Mara', lat: 29.35, lon: 32.95, refLabel: 'Êx 15:23', bookId: 'exo', chapter: 15, verse: 23, note: 'Águas amargas tornadas doces; identificação tradicional.', detalhe: 'Três dias sem água e a primeira água é amarga. Moisés lança um lenho nas águas e elas se tornam doces; ali Deus se apresenta como o Senhor que cura.' },
+    { name: 'Elim', lat: 29.05, lon: 33.05, refLabel: 'Êx 15:27', bookId: 'exo', chapter: 15, verse: 27, note: 'Doze fontes e setenta palmeiras.', detalhe: 'Oásis de descanso depois de Mara: doze fontes de água e setenta palmeiras, números que ecoam as doze tribos e os setenta anciãos.' },
+    { name: 'Refidim', lat: 28.75, lon: 33.75, refLabel: 'Êx 17:1', bookId: 'exo', chapter: 17, verse: 1, note: 'Água da rocha e batalha contra Amaleque.', detalhe: 'Sem água, o povo murmura; Moisés fere a rocha em Horebe. Logo depois Amaleque ataca e Josué luta enquanto Moisés mantém as mãos erguidas, sustentadas por Arão e Hur.' },
+    { name: 'Monte Sinai (Jebel Musa)', lat: 28.5392, lon: 33.975, refLabel: 'Êx 19:1', bookId: 'exo', chapter: 19, verse: 1, note: 'Entrega da Lei; identificação tradicional do monte.', detalhe: 'No terceiro mês, Israel acampa diante do monte: trovões, relâmpagos, trombeta e os Dez Mandamentos. A identificação com o Jebel Musa é tradicional e declarada; ali também acontecem o bezerro de ouro e a construção do tabernáculo.', major: true },
+    { name: 'Cades-Barneia', lat: 30.648, lon: 34.421, refLabel: 'Nm 13:26', bookId: 'num', chapter: 13, verse: 26, note: 'Relato dos espias e a geração do deserto.', detalhe: 'Doze espias veem a terra; dez desanimam o povo e só Josué e Calebe confiam. A geração adulta morre no deserto e a caminhada vira quarenta anos.', major: true },
+    { name: 'Monte Hor', lat: 30.32, lon: 35.41, refLabel: 'Nm 20:25', bookId: 'num', chapter: 20, verse: 25, note: 'Morte de Arão; identificação tradicional.', detalhe: 'Arão morre no monte Hor e Eleazar, seu filho, veste as roupas sacerdotais. A tradição situa o monte perto de Petra; a identificação é declarada como tradicional.' },
+    { name: 'Planícies de Moabe', lat: 31.85, lon: 35.6, refLabel: 'Nm 22:1', bookId: 'num', chapter: 22, verse: 1, note: 'Balaão, segundo censo e discursos de Deuteronômio.', detalhe: 'Diante de Jericó, do outro lado do Jordão: Balaão é chamado para amaldiçoar e abençoa; Moisés repete a Lei em Deuteronômio e prepara a entrada.' },
+    { name: 'Monte Nebo', lat: 31.7683, lon: 35.7253, refLabel: 'Dt 34:1', bookId: 'deu', chapter: 34, verse: 1, note: 'Moisés contempla a terra prometida.', detalhe: 'Do topo do Pisga, Moisés vê a terra de Gileade a Dã, abençoa as tribos e morre; o túmulo não é conhecido, segundo o próprio texto. Josué assume a liderança.', major: true },
+    { name: 'Jericó', lat: 31.8711, lon: 35.4444, refLabel: 'Js 3:16', bookId: 'jos', chapter: 3, verse: 16, note: 'Travessia do Jordão e entrada em Canaã.', detalhe: 'A arca vai à frente, as águas do Jordão param e Israel atravessa em terra seca. Jericó, cidade murada do vale, é a primeira conquista segundo o relato; a arqueologia da data é debatida e declarada.', major: true },
   ],
 };
 

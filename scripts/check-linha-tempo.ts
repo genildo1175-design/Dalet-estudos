@@ -1,8 +1,10 @@
 /**
- * Prova da Linha do Tempo (lote 0 + piloto, 17 dez 2026): pasta
- * isolada do núcleo, base única com 17 eras, dois modelos leves
- * (mapa dinâmico SVG e perspectiva CSS 3D), sem rede, sem vídeo e
- * sem MapLibre. Roda com `npx tsx scripts/check-linha-tempo.ts`.
+ * Prova da Linha do Tempo (lote 0 + piloto, 17 dez 2026; ajuste de
+ * 18 dez 2026): pasta isolada nos dados/contratos, base única com
+ * 17 eras, mapa único do Atlas (sem mapa SVG duplicado, sem segundo
+ * motor) com as 17 eras e animação da rota, perspectiva profissional
+ * com cartões menores sobre a linha e informação completa sem
+ * truncamento. Roda com `npx tsx scripts/check-linha-tempo.ts`.
  * Tela e celular são teste no aparelho de Genildo.
  */
 import { readFileSync, readdirSync } from 'node:fs';
@@ -16,7 +18,10 @@ function check(name: string, condition: boolean) {
 
 const dados = await import('../src/dalet/linha-do-tempo/dados');
 const motor = await import('../src/dalet/linha-do-tempo/motor');
-const { ERAS, EVENTOS, ROTAS, MAPA_IDS_ANTIGOS, SELO_PILOTO } = dados;
+const atlasTimeline = await import('../src/dalet/atlas/atlasTimeline');
+const journeyMaps = await import('../src/dalet/atlas/journeyMaps');
+const { ERAS, EVENTOS, MAPA_IDS_ANTIGOS, SELO_PILOTO } = dados;
+const ROTAS_ATLAS = [...journeyMaps.PAUL_JOURNEYS, ...journeyMaps.OTHER_MAPS];
 
 const ler = (caminho: string) => readFileSync(caminho, 'utf8');
 const arquivosPasta = readdirSync('src/dalet/linha-do-tempo');
@@ -24,9 +29,9 @@ const textosPasta = arquivosPasta
   .map((nome) => ler(`src/dalet/linha-do-tempo/${nome}`))
   .join('\n');
 const vista = ler('src/dalet/linha-do-tempo/LinhaDoTempoView.tsx');
-const mapa = ler('src/dalet/linha-do-tempo/MapaDinamico.tsx');
 const perspectiva = ler('src/dalet/linha-do-tempo/PerspectivaTempo.tsx');
 const adaptador = ler('src/dalet/modules/CronologiaBiblicaModule.tsx');
+const atlas = ler('src/dalet/atlas/SatelliteAtlasView.tsx');
 
 /* Base única: eras e cobertura */
 check('17 eras da criação até hoje, em ordem', ERAS.length === 17 &&
@@ -51,6 +56,29 @@ check('história da igreja com selo de fonte histórica',
     .every((e) => e.fonteHistorica === true));
 check('selo de piloto visível e honesto', SELO_PILOTO.includes('Piloto em expansão') &&
   vista.includes('SELO_PILOTO'));
+check('detalhe completo e curiosidades nos eventos principais e de rota',
+  EVENTOS.filter((e) => (e.curiosidades ?? '').length > 80).length >= 45 &&
+  EVENTOS.filter((e) => e.rotaId).every((e) => (e.curiosidades ?? '').length > 80) &&
+  ERAS.every((era) =>
+    EVENTOS.some((e) => e.eraId === era.id && (e.curiosidades ?? '').length > 80)) &&
+  vista.includes('Detalhe e curiosidades') &&
+  perspectiva.includes('Detalhe e curiosidades'));
+check('selo de data sem duplicação (SEM DATAÇÃO HISTÓRICA uma vez só)',
+  EVENTOS.every((e) => {
+    const rotulo = motor.rotuloDataEvento(e).toLowerCase();
+    return rotulo.split('sem datação histórica').length <= 2 &&
+      rotulo.split('data debatida').length <= 2;
+  }) &&
+  vista.includes('rotuloDataEvento(selecionado)') &&
+  perspectiva.includes('rotuloDataEvento(evento)'));
+check('informação completa sem truncamento na ficha e na perspectiva',
+  !vista.includes('line-clamp') && !perspectiva.includes('line-clamp') &&
+  !vista.includes('truncate') &&
+  perspectiva.includes('overflow-y-auto') &&
+  perspectiva.includes('evento.curiosidades') &&
+  perspectiva.includes('evento.simultaneo') &&
+  perspectiva.includes('evento.guerra') &&
+  perspectiva.includes('evento.profecia'));
 
 const textoEventos = EVENTOS.map((e) =>
   [e.titulo, e.detalhe, e.pessoas.join(' ')].join(' ')).join('\n');
@@ -87,25 +115,63 @@ check('referências bíblicas clicáveis com bookId do catálogo',
   EVENTOS.every((e) => e.referencias.every((r) =>
     /^[a-z0-9]{2,3}$/.test(r.bookId) && r.chapter >= 1 && r.verse >= 1)));
 
-/* Rotas do mapa dinâmico */
-check('rotas do piloto: Abraão, Êxodo, Jesus e Paulo (4)',
-  ROTAS.length === 7 &&
+/* Mapa único: o do Atlas, com as 17 eras e as rotas existentes */
+check('sem mapa SVG duplicado: MapaDinamico aposentado e fora da pasta',
+  !arquivosPasta.includes('MapaDinamico.tsx') &&
+  !textosPasta.includes('MapaDinamico') &&
+  !textosPasta.includes('<svg'));
+check('adaptador entrega o SatelliteAtlasView existente, preguiçoso',
+  adaptador.includes("import('../atlas/SatelliteAtlasView')") &&
+  adaptador.includes('modoLinhaTempo') &&
+  adaptador.includes('renderMapa') &&
+  vista.includes('ponte.renderMapa'));
+check('17 eras da linha do tempo presentes no seletor do mapa',
+  atlasTimeline.ATLAS_ERAS.length === 17 &&
+  atlasTimeline.ATLAS_ERAS.map((e) => e.id).join(',') ===
+    ERAS.map((e) => e.id).join(','));
+check('era sem rota em estado honesto de preparação, sem fingir',
+  atlasTimeline.ATLAS_ERAS.filter((e) => e.status === 'em-preparacao')
+    .every((e) => e.mapIds.length === 0 && e.summary.includes('preparação')) &&
+  atlas.includes('sem traçado fingido'));
+check('rotas animáveis existentes: Abraão, Êxodo, Jesus e Paulo (4)',
   ['abraao', 'exodo', 'jesus', 'paulo-1', 'paulo-2', 'paulo-3', 'paulo-roma']
-    .every((id) => ROTAS.some((r) => r.id === id)));
-check('Êxodo com estações expandidas e selo de rota tradicional',
-  (ROTAS.find((r) => r.id === 'exodo')?.paradas.length ?? 0) >= 12 &&
-  (ROTAS.find((r) => r.id === 'exodo')?.selo ?? '').includes('tradicional'));
+    .every((id) => ROTAS_ATLAS.some((r) => r.id === id)));
+check('Êxodo com estações expandidas e detalhe completo por parada',
+  (ROTAS_ATLAS.find((r) => r.id === 'exodo')?.stops.length ?? 0) >= 12 &&
+  (ROTAS_ATLAS.find((r) => r.id === 'exodo')?.stops ?? [])
+    .every((parada) => (parada.detalhe ?? '').length > 80));
 check('toda parada tem coordenada, referência e nota',
-  ROTAS.every((r) => r.paradas.length >= 5 && r.paradas.every((p) =>
-    Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180 &&
-    p.referencia.rotulo.length > 2 && p.nota.length > 10)));
+  ROTAS_ATLAS.every((r) => r.stops.length >= 5 && r.stops.every((parada) =>
+    Math.abs(parada.lat) <= 90 && Math.abs(parada.lon) <= 180 &&
+    parada.refLabel.length > 2 && parada.note.length > 10)));
 check('trechos de mar distinguíveis nas viagens de Paulo',
-  ROTAS.filter((r) => r.id.startsWith('paulo'))
-    .every((r) => r.paradas.some((p) => p.trecho === 'mar')) &&
-  mapa.includes("parada.trecho === 'mar'"));
-check('evento com rota ligada aponta para rota existente',
+  ROTAS_ATLAS.filter((r) => r.id.startsWith('paulo'))
+    .every((r) => r.stops.some((parada) => parada.trecho === 'mar')) &&
+  atlas.includes('dalet-animacao-mar') &&
+  atlas.includes('line-dasharray'));
+check('evento com rota ligada aponta para rota existente do Atlas',
   EVENTOS.filter((e) => e.rotaId)
-    .every((e) => ROTAS.some((r) => r.id === e.rotaId)));
+    .every((e) => ROTAS_ATLAS.some((r) => r.id === e.rotaId)));
+check('animação profissional no mapa: controles completos',
+  atlas.includes('Tocar animação da rota') &&
+  atlas.includes('Pausar animação da rota') &&
+  atlas.includes('Diminuir velocidade') &&
+  atlas.includes('Aumentar velocidade') &&
+  atlas.includes('Progresso da rota') &&
+  atlas.includes('Retomar câmera') &&
+  atlas.includes('abrir no Leitor'));
+check('animação: linha se desenhando, câmera, viajante e parada acesa',
+  atlas.includes('dalet-animacao-brilho') &&
+  atlas.includes('dalet-animacao-contorno') &&
+  atlas.includes('line-cap') &&
+  atlas.includes('easeTo') &&
+  atlas.includes('viajanteMarkerRef') &&
+  atlas.includes('setSelected({ stop, journey: animJourney })'));
+check('animação respeita movimento reduzido, aba escondida e arraste',
+  atlas.includes('prefers-reduced-motion') &&
+  atlas.includes('visibilitychange') &&
+  atlas.includes("map.on('dragstart'") &&
+  atlas.includes('requestAnimationFrame'));
 
 /* Motor puro */
 check('busca sem acento acha Sansão e exílio',
@@ -116,17 +182,6 @@ check('filtro por era e ordenação por ano',
   motor.filtrarEventos(EVENTOS, { eraId: 'juizes', busca: '' }).length >= 8 &&
   motor.ordenarEventos(EVENTOS).every((e, i, lista) =>
     i === 0 || lista[i - 1].anoOrdem <= e.anoOrdem));
-check('projeção cabe na caixa do mapa em todas as rotas',
-  ROTAS.every((r) => motor.projetarParadas(r.paradas, 800, 520)
-    .every((p) => p.x >= 0 && p.x <= 800 && p.y >= 0 && p.y <= 520)));
-check('progresso de rota: início, meio e fim coerentes',
-  ROTAS.every((r) => {
-    const pontos = motor.projetarParadas(r.paradas, 800, 520);
-    const fracoes = motor.fracoesParadas(pontos);
-    return fracoes[0] === 0 && Math.abs(fracoes[fracoes.length - 1] - 1) < 1e-9 &&
-      motor.pontoNaRota(pontos, 0).paradaAtual === 0 &&
-      motor.pontoNaRota(pontos, 1).paradaAtual === r.paradas.length - 1;
-  }));
 check('orçamento de largura: faixa de eras em 320px sem travar a página',
   motor.celulaFaixa(320, 3) >= 90 && vista.includes('overflow-x-hidden') &&
   vista.includes('overflow-x-auto'));
@@ -148,22 +203,24 @@ check('pasta isolada: sem core, Atlas, Leitor, Supabase ou rede',
   !/from\s+['"]\.\.\/(core|atlas|components|services|data|busca|chronology)\//.test(textosPasta) &&
   !textosPasta.includes('supabase') &&
   !textosPasta.includes('fetch('));
-check('sem MapLibre, sem vídeo e sem imagem externa',
-  !/from\s+['\"]maplibre/.test(textosPasta) &&
+check('sem segundo motor de mapa na pasta: sem MapLibre, vídeo ou imagem externa',
+  !/from\s+['"]maplibre/.test(textosPasta) &&
   !textosPasta.includes('<video') &&
   !/https?:\/\//.test(textosPasta));
-check('mapa leve: SVG, dashoffset, rAF, aba escondida e movimento reduzido',
-  mapa.includes('<svg') && mapa.includes('strokeDashoffset') &&
-  mapa.includes('requestAnimationFrame') &&
-  mapa.includes('visibilitychange') &&
-  mapa.includes('prefers-reduced-motion') &&
-  mapa.includes('Diminuir velocidade') && mapa.includes('Aumentar velocidade'));
-check('perspectiva leve: CSS 3D, ilustração própria e movimento reduzido',
-  perspectiva.includes('perspective: 900px') &&
+check('perspectiva profissional: linha desenhada, nós e cartões menores',
+  perspectiva.includes('bg-gradient-to-r') &&
+  perspectiva.includes('no-${evento.id}') &&
+  perspectiva.includes('w-[min(348px,88vw)]') &&
+  perspectiva.includes("perspective: '1100px'"));
+check('perspectiva alterna esquerda/direita e o próximo vem atrás',
+  perspectiva.includes('indiceEvento % 2 === 0 ? -1 : 1') &&
   perspectiva.includes('rotateY') &&
-  perspectiva.includes('Ilustração esquemática') &&
+  perspectiva.includes('delta > 0'));
+check('perspectiva revela por camadas e respeita movimento reduzido',
+  perspectiva.includes('Vem aí — toque para aproximar') &&
   perspectiva.includes('prefers-reduced-motion') &&
-  perspectiva.includes('onTouchStart'));
+  perspectiva.includes('onTouchStart') &&
+  perspectiva.includes('Avançar sozinho'));
 check('modelo persiste como o usuário deixou',
   vista.includes("'dalet-linha-tempo-modelo-v1'") &&
   vista.includes('localStorage.setItem(CHAVE_MODELO'));
@@ -172,8 +229,9 @@ check('dados locais síncronos: sem espera de rede nem carregamento',
   !vista.includes('isLoading') &&
   vista.includes('filtrarEventos(EVENTOS'));
 check('alvos de toque de pelo menos 44px nos controles',
-  (vista.match(/h-\[44px\]|h-\[48px\]/g) ?? []).length >= 8 &&
-  (mapa.match(/h-\[44px\]/g) ?? []).length >= 4);
+  (vista.match(/h-\[44px\]|h-\[48px\]/g) ?? []).length >= 6 &&
+  (perspectiva.match(/min-h-\[44px\]|min-h-\[48px\]/g) ?? []).length >= 4 &&
+  (atlas.match(/h-\[44px\]/g) ?? []).length >= 4);
 check('prova ligada no npm run check',
   ler('package.json').includes('"linha-tempo": "tsx scripts/check-linha-tempo.ts"') &&
   ler('package.json').includes('npm run linha-tempo && npm run lint'));

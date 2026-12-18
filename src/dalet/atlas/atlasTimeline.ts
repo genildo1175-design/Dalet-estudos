@@ -13,13 +13,23 @@
 import { wikimediaThumb } from '../data/wikimediaThumb';
 
 export type AtlasEraId =
-  | 'origens'
+  | 'criacao'
+  | 'patriarcas'
   | 'exodo'
-  | 'juizes-monarquia'
-  | 'imperios-exilio'
+  | 'conquista'
+  | 'juizes'
+  | 'monarquia'
+  | 'reinos'
+  | 'profetas'
+  | 'exilio'
+  | 'retorno'
+  | 'intertestamentario'
   | 'jesus'
-  | 'igreja-primitiva'
-  | 'historia-igreja';
+  | 'atos'
+  | 'igreja-antiga'
+  | 'idade-media'
+  | 'reforma'
+  | 'igreja-hoje';
 
 export interface AtlasEra {
   id: AtlasEraId;
@@ -35,85 +45,33 @@ export interface AtlasEra {
   summary: string;
 }
 
+/**
+ * As 17 eras da Linha do Tempo Bíblica, todas presentes no seletor
+ * deste mesmo mapa (correção de Genildo, 18 dez 2026: um mapa só,
+ * o do Atlas, com todas as eras ali). Era sem rota animável ainda
+ * aparece em estado honesto de preparação, enquadrada na região do
+ * relato, sem traçado fingido. Os ids são os mesmos da base da
+ * linha do tempo (linha-do-tempo/dados.ts), para os dois lados
+ * falarem da mesma era sem duplicar conteúdo.
+ */
 export const ATLAS_ERAS: AtlasEra[] = [
-  {
-    id: 'origens',
-    label: 'Origens e patriarcas',
-    shortLabel: 'Origens',
-    dateLabel: 'cerca de 2000–1700 a.C. (datas debatidas)',
-    status: 'pronto',
-    mapIds: ['abraao'],
-    center: [39, 33],
-    zoom: 4.6,
-    summary:
-      'Éden e Mesopotâmia entram como tradição e região, sem ponto exato inventado; a rota pronta é a jornada de Abraão, de Ur a Canaã.',
-  },
-  {
-    id: 'exodo',
-    label: 'Êxodo e conquista',
-    shortLabel: 'Êxodo',
-    dateLabel: 'cerca de 1446 ou 1260 a.C. (data debatida)',
-    status: 'pronto',
-    mapIds: ['exodo'],
-    center: [34.5, 30.5],
-    zoom: 5.4,
-    summary: 'Do Egito ao Jordão pela rota tradicional, rotulada como tradição onde a identificação é debatida.',
-  },
-  {
-    id: 'juizes-monarquia',
-    label: 'Juízes e monarquia',
-    shortLabel: 'Juízes e reis',
-    dateLabel: 'cerca de 1200–586 a.C.',
-    status: 'em-preparacao',
-    mapIds: [],
-    center: [35.2, 31.8],
-    zoom: 6.4,
-    summary: 'Em preparação: tribos, batalhas dos juízes, reino unido e reino dividido entrarão em lote conferido.',
-  },
-  {
-    id: 'imperios-exilio',
-    label: 'Impérios e exílio',
-    shortLabel: 'Impérios',
-    dateLabel: 'cerca de 722–400 a.C.',
-    status: 'em-preparacao',
-    mapIds: [],
-    center: [40, 34],
-    zoom: 4.4,
-    summary: 'Em preparação: Assíria, Babilônia, Pérsia, exílio e retorno entrarão em lote conferido.',
-  },
-  {
-    id: 'jesus',
-    label: 'Entre os Testamentos e Jesus',
-    shortLabel: 'Jesus',
-    dateLabel: 'cerca de 400 a.C.–30 d.C.',
-    status: 'pronto',
-    mapIds: ['jesus'],
-    center: [35.3, 32.2],
-    zoom: 6.6,
-    summary: 'Caminhadas de Jesus entre Galileia, Samaria e Judeia.',
-  },
-  {
-    id: 'igreja-primitiva',
-    label: 'Igreja primitiva',
-    shortLabel: 'Igreja primitiva',
-    dateLabel: 'cerca de 30–100 d.C.',
-    status: 'pronto',
-    mapIds: ['paulo'],
-    center: [27, 37.5],
-    zoom: 4.6,
-    summary: 'As quatro viagens de Paulo, de Antioquia a Roma.',
-  },
-  {
-    id: 'historia-igreja',
-    label: 'História da igreja até hoje',
-    shortLabel: 'Igreja hoje',
-    dateLabel: 'cerca de 100 d.C. até hoje',
-    status: 'em-preparacao',
-    mapIds: [],
-    center: [18, 38],
-    zoom: 3.8,
-    summary: 'Em preparação: expansão, concílios, Reforma, missões e igreja contemporânea entrarão em lotes conferidos.',
-  },
+  { id: 'criacao', label: 'Criação e história primitiva', shortLabel: 'Criação', dateLabel: 'sem datação histórica', status: 'em-preparacao', mapIds: [], center: [44, 33], zoom: 4.4, summary: 'Éden, dilúvio e Babel entram como região e tradição, sem ponto exato inventado; rota animável em preparação.' },
+  { id: 'patriarcas', label: 'Patriarcas', shortLabel: 'Patriarcas', dateLabel: 'cerca de 2000–1700 a.C. (datas debatidas)', status: 'pronto', mapIds: ['abraao'], center: [39, 33], zoom: 4.6, summary: 'A jornada de Abraão, de Ur a Canaã pelo Crescente Fértil.' },
+  { id: 'exodo', label: 'Escravidão, Êxodo e deserto', shortLabel: 'Êxodo', dateLabel: 'data debatida', status: 'pronto', mapIds: ['exodo'], center: [34.5, 30.5], zoom: 5.4, summary: 'Do Egito ao Jordão pela rota tradicional, estação por estação, rotulada como tradição onde a identificação é debatida.' },
+  { id: 'conquista', label: 'Conquista e tribos', shortLabel: 'Conquista', dateLabel: 'data debatida', status: 'pronto', mapIds: ['exodo'], center: [35.4, 31.9], zoom: 6.2, summary: 'A rota pronta termina na travessia do Jordão e em Jericó; as campanhas de Josué entram em lote conferido.' },
+  { id: 'juizes', label: 'Juízes', shortLabel: 'Juízes', dateLabel: 'cerca de 1200–1050 a.C.', status: 'em-preparacao', mapIds: [], center: [35.2, 31.8], zoom: 6.4, summary: 'Em preparação: batalhas e regiões de cada juiz entrarão em lote conferido.' },
+  { id: 'monarquia', label: 'Monarquia unida', shortLabel: 'Monarquia', dateLabel: 'cerca de 1050–931 a.C.', status: 'em-preparacao', mapIds: [], center: [35.3, 31.9], zoom: 6.4, summary: 'Em preparação: Saul, Davi e Salomão, guerras e capital entrarão em lote conferido.' },
+  { id: 'reinos', label: 'Reinos divididos', shortLabel: 'Reinos', dateLabel: '931–586 a.C.', status: 'em-preparacao', mapIds: [], center: [35.6, 32.2], zoom: 6.2, summary: 'Em preparação: Israel e Judá, rei por rei, com Assíria e Babilônia ao fundo.' },
+  { id: 'profetas', label: 'Profetas', shortLabel: 'Profetas', dateLabel: 'séculos VIII–V a.C.', status: 'em-preparacao', mapIds: [], center: [37, 33], zoom: 5.2, summary: 'Em preparação: onde cada profeta estava, sob qual rei e para qual povo falou.' },
+  { id: 'exilio', label: 'Exílio', shortLabel: 'Exílio', dateLabel: '605–539 a.C.', status: 'em-preparacao', mapIds: [], center: [40, 33.5], zoom: 4.6, summary: 'Em preparação: deportações de 605, 597 e 586, quem foi para onde e onde estavam os profetas.' },
+  { id: 'retorno', label: 'Retorno e Segundo Templo', shortLabel: 'Retorno', dateLabel: '539–cerca de 400 a.C.', status: 'em-preparacao', mapIds: [], center: [40, 33], zoom: 4.8, summary: 'Em preparação: édito de Ciro, retorno, Esdras e Neemias em lote conferido.' },
+  { id: 'intertestamentario', label: 'Entre os Testamentos', shortLabel: 'Entre Testamentos', dateLabel: 'cerca de 400–4 a.C.', status: 'em-preparacao', mapIds: [], center: [33, 35.5], zoom: 4.8, summary: 'Em preparação: Alexandre, selêucidas, macabeus, asmoneus e Herodes.' },
+  { id: 'jesus', label: 'Jesus', shortLabel: 'Jesus', dateLabel: 'cerca de 6 a.C.–30 d.C.', status: 'pronto', mapIds: ['jesus'], center: [35.3, 32.2], zoom: 6.6, summary: 'Caminhadas de Jesus entre Galileia, Samaria e Judeia.' },
+  { id: 'atos', label: 'Igreja em Atos', shortLabel: 'Atos', dateLabel: 'cerca de 30–70 d.C.', status: 'pronto', mapIds: ['paulo'], center: [27, 37.5], zoom: 4.6, summary: 'As quatro viagens de Paulo, de Antioquia a Roma, cada uma animável.' },
+  { id: 'igreja-antiga', label: 'Igreja depois dos apóstolos', shortLabel: 'Igreja antiga', dateLabel: 'séculos I–V', status: 'em-preparacao', mapIds: [], center: [24, 39], zoom: 4.2, summary: 'Em preparação: pais da igreja, perseguições, Constantino e concílios. História da igreja, fonte histórica declarada.' },
+  { id: 'idade-media', label: 'Idade Média', shortLabel: 'Idade Média', dateLabel: 'séculos V–XV', status: 'em-preparacao', mapIds: [], center: [16, 43], zoom: 3.9, summary: 'Em preparação: expansão, cisma de 1054, cruzadas e pré-reformadores. História da igreja, fonte histórica declarada.' },
+  { id: 'reforma', label: 'Reforma', shortLabel: 'Reforma', dateLabel: '1517–século XVII', status: 'em-preparacao', mapIds: [], center: [12, 49], zoom: 4.4, summary: 'Em preparação: Lutero, Zuínglio, Calvino, anabatistas e a Bíblia impressa. História da igreja, fonte histórica declarada.' },
+  { id: 'igreja-hoje', label: 'Da Reforma até hoje', shortLabel: 'Igreja hoje', dateLabel: 'século XVII–hoje', status: 'em-preparacao', mapIds: [], center: [10, 25], zoom: 2.8, summary: 'Em preparação: avivamentos, missões, Brasil, pentecostalismo e a igreja hoje. História da igreja, fonte histórica declarada.' },
 ];
 
 export interface AtlasTimelineEvent {
@@ -132,9 +90,9 @@ export interface AtlasTimelineEvent {
 }
 
 export const ATLAS_EVENTS: AtlasTimelineEvent[] = [
-  { id: 'ev-ur', eraId: 'origens', title: 'Partida de Ur', dateLabel: 'cerca de 2000 a.C.', refLabel: 'Gn 11:31', bookId: 'gen', chapter: 11, verse: 31, lat: 30.9625, lon: 46.1031, mapId: 'abraao', note: 'A família de Terá sai de Ur dos Caldeus.' },
-  { id: 'ev-chamado', eraId: 'origens', title: 'O chamado de Abraão', dateLabel: 'cerca de 2000 a.C.', refLabel: 'Gn 12:1', bookId: 'gen', chapter: 12, verse: 1, lat: 36.8639, lon: 39.0311, mapId: 'abraao', note: '“Sai da tua terra” — de Harã para Canaã.' },
-  { id: 'ev-altar', eraId: 'origens', title: 'Primeiro altar em Canaã', dateLabel: 'cerca de 2000 a.C.', refLabel: 'Gn 12:6', bookId: 'gen', chapter: 12, verse: 6, lat: 32.2139, lon: 35.2817, mapId: 'abraao', note: 'Abraão levanta altar em Siquém.' },
+  { id: 'ev-ur', eraId: 'patriarcas', title: 'Partida de Ur', dateLabel: 'cerca de 2000 a.C.', refLabel: 'Gn 11:31', bookId: 'gen', chapter: 11, verse: 31, lat: 30.9625, lon: 46.1031, mapId: 'abraao', note: 'A família de Terá sai de Ur dos Caldeus.' },
+  { id: 'ev-chamado', eraId: 'patriarcas', title: 'O chamado de Abraão', dateLabel: 'cerca de 2000 a.C.', refLabel: 'Gn 12:1', bookId: 'gen', chapter: 12, verse: 1, lat: 36.8639, lon: 39.0311, mapId: 'abraao', note: '“Sai da tua terra” — de Harã para Canaã.' },
+  { id: 'ev-altar', eraId: 'patriarcas', title: 'Primeiro altar em Canaã', dateLabel: 'cerca de 2000 a.C.', refLabel: 'Gn 12:6', bookId: 'gen', chapter: 12, verse: 6, lat: 32.2139, lon: 35.2817, mapId: 'abraao', note: 'Abraão levanta altar em Siquém.' },
   { id: 'ev-pascom', eraId: 'exodo', title: 'Saída do Egito', dateLabel: 'data debatida', refLabel: 'Êx 12:37', bookId: 'exo', chapter: 12, verse: 37, lat: 30.8, lon: 31.83, mapId: 'exodo', note: 'A noite da Páscoa e a partida de Ramessés.' },
   { id: 'ev-lei', eraId: 'exodo', title: 'A Lei no Sinai', dateLabel: 'data debatida', refLabel: 'Êx 19:1', bookId: 'exo', chapter: 19, verse: 1, lat: 28.5392, lon: 33.975, mapId: 'exodo', note: 'Aliança e entrega da Lei; monte identificado pela tradição.' },
   { id: 'ev-jordao', eraId: 'exodo', title: 'Travessia do Jordão', dateLabel: 'data debatida', refLabel: 'Js 3:16', bookId: 'jos', chapter: 3, verse: 16, lat: 31.8711, lon: 35.4444, mapId: 'exodo', note: 'Entrada em Canaã diante de Jericó.' },
@@ -142,11 +100,11 @@ export const ATLAS_EVENTS: AtlasTimelineEvent[] = [
   { id: 'ev-cafarnaum', eraId: 'jesus', title: 'Ministério na Galileia', dateLabel: 'cerca de 27–30 d.C.', refLabel: 'Mt 4:13', bookId: 'mat', chapter: 4, verse: 13, lat: 32.8803, lon: 35.5753, mapId: 'jesus', note: 'Cafarnaum vira base do ministério de Jesus.' },
   { id: 'ev-confissao', eraId: 'jesus', title: 'Confissão de Pedro', dateLabel: 'cerca de 29 d.C.', refLabel: 'Mt 16:13', bookId: 'mat', chapter: 16, verse: 13, lat: 33.2491, lon: 35.6524, mapId: 'jesus', note: 'Em Cesareia de Filipe: “Tu és o Cristo”.' },
   { id: 'ev-cruz', eraId: 'jesus', title: 'Entrada, cruz e ressurreição', dateLabel: 'cerca de 30 d.C.', refLabel: 'Lc 19:28', bookId: 'luc', chapter: 19, verse: 28, lat: 31.7767, lon: 35.2345, mapId: 'jesus', note: 'A última semana em Jerusalém.' },
-  { id: 'ev-envio', eraId: 'igreja-primitiva', title: 'Envio de Paulo e Barnabé', dateLabel: 'cerca de 47 d.C.', refLabel: 'At 13:1', bookId: 'ato', chapter: 13, verse: 1, lat: 36.2021, lon: 36.1606, mapId: 'paulo-1', note: 'A igreja de Antioquia separa os dois para a obra.' },
-  { id: 'ev-filipos', eraId: 'igreja-primitiva', title: 'Evangelho na Europa', dateLabel: 'cerca de 50 d.C.', refLabel: 'At 16:12', bookId: 'ato', chapter: 16, verse: 12, lat: 41.013, lon: 24.286, mapId: 'paulo-2', note: 'Lídia crê em Filipos; prisão e terremoto.' },
-  { id: 'ev-areopago', eraId: 'igreja-primitiva', title: 'Sermão no Areópago', dateLabel: 'cerca de 50 d.C.', refLabel: 'At 17:15', bookId: 'ato', chapter: 17, verse: 15, lat: 37.972, lon: 23.726, mapId: 'paulo-2', note: 'Paulo anuncia o Deus desconhecido em Atenas.' },
-  { id: 'ev-efeso', eraId: 'igreja-primitiva', title: 'Anos em Éfeso', dateLabel: 'cerca de 53–56 d.C.', refLabel: 'At 19:1', bookId: 'ato', chapter: 19, verse: 1, lat: 37.941, lon: 27.342, mapId: 'paulo-3', note: 'Ensino prolongado e o tumulto dos ourives.' },
-  { id: 'ev-roma', eraId: 'igreja-primitiva', title: 'Chegada a Roma', dateLabel: 'cerca de 60 d.C.', refLabel: 'At 28:16', bookId: 'ato', chapter: 28, verse: 16, lat: 41.8902, lon: 12.4922, mapId: 'paulo-roma', note: 'Dois anos pregando o Reino em prisão domiciliar.' },
+  { id: 'ev-envio', eraId: 'atos', title: 'Envio de Paulo e Barnabé', dateLabel: 'cerca de 47 d.C.', refLabel: 'At 13:1', bookId: 'ato', chapter: 13, verse: 1, lat: 36.2021, lon: 36.1606, mapId: 'paulo-1', note: 'A igreja de Antioquia separa os dois para a obra.' },
+  { id: 'ev-filipos', eraId: 'atos', title: 'Evangelho na Europa', dateLabel: 'cerca de 50 d.C.', refLabel: 'At 16:12', bookId: 'ato', chapter: 16, verse: 12, lat: 41.013, lon: 24.286, mapId: 'paulo-2', note: 'Lídia crê em Filipos; prisão e terremoto.' },
+  { id: 'ev-areopago', eraId: 'atos', title: 'Sermão no Areópago', dateLabel: 'cerca de 50 d.C.', refLabel: 'At 17:15', bookId: 'ato', chapter: 17, verse: 15, lat: 37.972, lon: 23.726, mapId: 'paulo-2', note: 'Paulo anuncia o Deus desconhecido em Atenas.' },
+  { id: 'ev-efeso', eraId: 'atos', title: 'Anos em Éfeso', dateLabel: 'cerca de 53–56 d.C.', refLabel: 'At 19:1', bookId: 'ato', chapter: 19, verse: 1, lat: 37.941, lon: 27.342, mapId: 'paulo-3', note: 'Ensino prolongado e o tumulto dos ourives.' },
+  { id: 'ev-roma', eraId: 'atos', title: 'Chegada a Roma', dateLabel: 'cerca de 60 d.C.', refLabel: 'At 28:16', bookId: 'ato', chapter: 28, verse: 16, lat: 41.8902, lon: 12.4922, mapId: 'paulo-roma', note: 'Dois anos pregando o Reino em prisão domiciliar.' },
 ];
 
 export interface CityImage {
@@ -249,8 +207,8 @@ export function getCityProfile(name: string): CityProfile | null {
 }
 
 export function eraForMapId(mapId: string): AtlasEraId {
-  if (mapId === 'abraao') return 'origens';
+  if (mapId === 'abraao') return 'patriarcas';
   if (mapId === 'exodo') return 'exodo';
   if (mapId === 'jesus') return 'jesus';
-  return 'igreja-primitiva';
+  return 'atos';
 }
