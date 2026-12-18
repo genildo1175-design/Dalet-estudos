@@ -256,6 +256,7 @@ export function LinhaDoTempoView({
             onAbrirEvento={abrirEvento}
             pausadoExterno={selecionado !== null}
             sobreposicao={assuntoAberto}
+            onAnotar={ponte.anotarCard}
           />
         )}
       </section>

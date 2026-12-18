@@ -82,6 +82,12 @@ export interface PonteLinhaTempo {
   renderMapa?: (pedido: PedidoMapaTempo) => unknown;
   /** Avisa o hospedeiro da era escolhida, para sincronizar o mapa. */
   aoEscolherEra?: (eraId: string) => void;
+  /**
+   * Botão de anotações do card (pedido de Genildo, 18 dez 2026):
+   * o hospedeiro compõe a imagem do card e cria a anotação no
+   * Caderno — a pasta isolada não conhece o Caderno.
+   */
+  anotarCard?: (evento: EventoTempo) => void;
 }
 
 export interface PedidoMapaTempo {

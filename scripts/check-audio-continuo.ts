@@ -213,4 +213,29 @@ check(
     leitor.includes('continueNextChapter={audioPrefs.continueNextChapter}'),
 );
 
+/* Músicas épicas e medievais em domínio público (18 dez 2026) */
+const musica = await import('../src/dalet/services/readerMusicService');
+const epicas = musica.READER_MUSIC_TRACKS.filter((t) => t.categoria === 'epica');
+const medievais = musica.READER_MUSIC_TRACKS.filter((t) => t.categoria === 'medieval');
+check('faixas épicas e medievais no mesmo player, sem duplicar',
+  epicas.length >= 4 && medievais.length >= 3 &&
+  musica.READER_MUSIC_TRACKS.filter((t) => t.categoria === 'leitura').length === 5);
+check('toda faixa nova com crédito, licença e página da fonte conferível',
+  [...epicas, ...medievais].every((t) =>
+    Boolean(t.credito) && Boolean(t.fonteUrl?.startsWith('https://commons.wikimedia.org/')) &&
+    /domínio público|CC BY-SA/.test(t.credito ?? '') &&
+    musica.readerMusicCredit(t).includes(t.artista)));
+check('transmissão progressiva do Commons, sem binário grande no projeto',
+  [...epicas, ...medievais].every((t) =>
+    t.url?.startsWith('https://upload.wikimedia.org/') && !t.file));
+const painelMusica = readFileSync('src/dalet/components/ReaderMusic.tsx', 'utf8');
+check('painel agrupa leitura, épicas e medievais com crédito e fonte',
+  painelMusica.includes('READER_MUSIC_CATEGORIA_LABELS') &&
+  painelMusica.includes('página da fonte e da licença'));
+check('volume com controle fino de menos e mais, além da barra',
+  painelMusica.includes('Diminuir volume') &&
+  painelMusica.includes('Aumentar volume') &&
+  painelMusica.includes('music.volume - 0.05') &&
+  painelMusica.includes('music.volume + 0.05'));
+
 console.log(`\nÁudio contínuo: ${passed} verificações verdes.`);

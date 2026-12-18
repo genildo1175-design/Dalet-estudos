@@ -5,7 +5,16 @@ import type {
   PonteLinhaTempo,
 } from '../linha-do-tempo/contracts';
 import { AssuntoEventoTempo } from '../linha-do-tempo/AssuntoEventoTempo';
-import { EVENTOS } from '../linha-do-tempo/dados';
+import { ERAS, EVENTOS } from '../linha-do-tempo/dados';
+import { imagemDoEvento } from '../linha-do-tempo/imagens';
+import {
+  carregarCaderno,
+  criarEntrada,
+  gravarEntradaNaBase,
+  salvarCaderno,
+} from '../core/cadernoBase';
+import { abrirNota } from '../core/destinos';
+import type { CapturarPrintMapa } from '../atlas/SatelliteAtlasView';
 import { eraForMapId } from '../atlas/atlasTimeline';
 import type { JourneyMap, MapStop } from '../atlas/journeyMaps';
 import type { DaletModuleProps } from '../types/navigation';
@@ -24,6 +33,82 @@ const SatelliteAtlasView = lazy(() =>
     default: modulo.SatelliteAtlasView,
   })),
 );
+
+/** Limite da imagem guardada na anotação: leve no aparelho. */
+const IMAGEM_ANOTACAO_MAX_CHARS = 420_000;
+
+function quebrarTexto(
+  ctx: CanvasRenderingContext2D,
+  texto: string,
+  larguraMax: number,
+  maxLinhas: number,
+): string[] {
+  const palavras = texto.split(/\s+/).filter(Boolean);
+  const linhas: string[] = [];
+  let atual = '';
+  for (const palavra of palavras) {
+    const tentativa = atual ? `${atual} ${palavra}` : palavra;
+    if (ctx.measureText(tentativa).width <= larguraMax || !atual) {
+      atual = tentativa;
+    } else {
+      linhas.push(atual);
+      atual = palavra;
+      if (linhas.length >= maxLinhas) break;
+    }
+  }
+  if (atual && linhas.length < maxLinhas) linhas.push(atual);
+  return linhas;
+}
+
+/**
+ * Imagem do card para a anotação: capa, era/data, título e
+ * referência compostos num quadro leve (960×640, JPEG), sem
+ * biblioteca de captura — a capa é do próprio aplicativo.
+ */
+async function comporImagemCard(evento: EventoTempo): Promise<string | null> {
+  try {
+    const era = ERAS.find((e) => e.id === evento.eraId);
+    const img = new Image();
+    img.src = imagemDoEvento(evento);
+    await img.decode();
+    const tela = document.createElement('canvas');
+    tela.width = 960;
+    tela.height = 640;
+    const ctx = tela.getContext('2d');
+    if (!ctx) return null;
+    ctx.fillStyle = '#171208';
+    ctx.fillRect(0, 0, 960, 640);
+    // Capa em 16/9 no topo, cobrindo sem deformar.
+    const escala = Math.max(960 / img.naturalWidth, 420 / img.naturalHeight);
+    const larg = img.naturalWidth * escala;
+    const alt = img.naturalHeight * escala;
+    ctx.drawImage(img, (960 - larg) / 2, Math.min(0, (420 - alt) / 2), larg, alt);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 420, 960, 220);
+    ctx.fillStyle = era?.cor ?? '#8a6d3b';
+    ctx.font = '700 26px sans-serif';
+    ctx.fillText(
+      `${(era?.titulo ?? '').toUpperCase()} · ${evento.data.toUpperCase()}`.slice(0, 64),
+      40, 468,
+    );
+    ctx.fillStyle = '#1c1917';
+    ctx.font = '700 44px sans-serif';
+    quebrarTexto(ctx, evento.titulo, 880, 2).forEach((linha, i) => {
+      ctx.fillText(linha, 40, 522 + i * 52);
+    });
+    ctx.fillStyle = '#57534e';
+    ctx.font = '400 26px sans-serif';
+    const refs = evento.referencias.map((r) => r.rotulo).join(' · ');
+    if (refs) ctx.fillText(refs.slice(0, 72), 40, 612);
+    let dados = tela.toDataURL('image/jpeg', 0.82);
+    if (dados.length > IMAGEM_ANOTACAO_MAX_CHARS) {
+      dados = tela.toDataURL('image/jpeg', 0.62);
+    }
+    return dados.length <= IMAGEM_ANOTACAO_MAX_CHARS ? dados : null;
+  } catch {
+    return null;
+  }
+}
 
 export default function CronologiaBiblicaModule({
   onSelectTool,
@@ -57,6 +142,115 @@ export default function CronologiaBiblicaModule({
   // Assunto do ponto tocado no mapa: o mesmo popup da Perspectiva
   // (popup, tela cheia enciclopédia ou janela flutuante), uma ficha só.
   const [cardMapa, setCardMapa] = useState<EventoTempo | null>(null);
+  // Anotação criada a partir do card/mapa: confirmação na tela,
+  // sem sair da cronologia; abrir o Caderno é escolha da pessoa.
+  const [anotacaoCriada, setAnotacaoCriada] = useState<{
+    id: string;
+    titulo: string;
+  } | null>(null);
+  const [avisoAnotacao, setAvisoAnotacao] = useState<string | null>(null);
+  const [gerandoAnotacao, setGerandoAnotacao] = useState(false);
+  const capturarMapaRef = useRef<CapturarPrintMapa | null>(null);
+  const registrarCapturaMapa = useCallback(
+    (capturar: CapturarPrintMapa | null) => {
+      capturarMapaRef.current = capturar;
+    },
+    [],
+  );
+
+  const guardarAnotacao = useCallback(
+    (dados: {
+      titulo: string;
+      corpo: string;
+      referencia: string;
+      imagem: string | null;
+      nomeImagem: string;
+      evento?: EventoTempo;
+    }) => {
+      if (!dados.imagem) {
+        setAvisoAnotacao(
+          'Não consegui gerar a imagem agora. Nada foi guardado; tente de novo em instantes.',
+        );
+        return;
+      }
+      const ref = dados.evento?.referencias[0];
+      const entrada = criarEntrada({
+        tipo: 'anotacao',
+        titulo: dados.titulo,
+        corpo: dados.corpo,
+        referencia: dados.referencia,
+        bookId: ref?.bookId ?? null,
+        chapter: ref?.chapter ?? null,
+        verse: ref?.verse ?? null,
+        tags: ['linha-do-tempo'],
+        origem: 'linha-do-tempo',
+        extra: { fonte: 'Linha do Tempo Bíblica' },
+        anexos: [{
+          nome: dados.nomeImagem,
+          tipo: 'image/jpeg',
+          tamanho: Math.round((dados.imagem.length * 3) / 4),
+          dados: dados.imagem,
+        }],
+      });
+      const base = carregarCaderno();
+      if (!salvarCaderno(gravarEntradaNaBase(base, entrada))) {
+        setAvisoAnotacao(
+          'A anotação não coube no armazenamento deste aparelho. Nada foi guardado; apague anexos antigos no Caderno e tente de novo.',
+        );
+        return;
+      }
+      setAvisoAnotacao(null);
+      setAnotacaoCriada({ id: entrada.id, titulo: entrada.titulo });
+    },
+    [],
+  );
+
+  const anotarCard = useCallback(
+    async (evento: EventoTempo) => {
+      if (gerandoAnotacao) return;
+      setGerandoAnotacao(true);
+      try {
+        const era = ERAS.find((e) => e.id === evento.eraId);
+        const imagem = await comporImagemCard(evento);
+        guardarAnotacao({
+          titulo: evento.titulo,
+          corpo: [
+            `${era?.titulo ?? ''} · ${evento.data}`,
+            evento.resumo,
+            '',
+            'Minhas anotações:',
+            '',
+          ].join('\n'),
+          referencia: evento.referencias.map((r) => r.rotulo).join(' · '),
+          imagem,
+          nomeImagem: `card-${evento.id}.jpg`,
+          evento,
+        });
+      } finally {
+        setGerandoAnotacao(false);
+      }
+    },
+    [gerandoAnotacao, guardarAnotacao],
+  );
+
+  const anotarMapa = useCallback(async () => {
+    if (gerandoAnotacao) return;
+    setGerandoAnotacao(true);
+    try {
+      const print = await capturarMapaRef.current?.();
+      guardarAnotacao({
+        titulo: print?.titulo ?? 'Mapa da Linha do Tempo',
+        corpo: print
+          ? `${print.detalhe}\n\nMinhas anotações:\n`
+          : '',
+        referencia: '',
+        imagem: print?.dados ?? null,
+        nomeImagem: 'mapa-linha-do-tempo.jpg',
+      });
+    } finally {
+      setGerandoAnotacao(false);
+    }
+  }, [gerandoAnotacao, guardarAnotacao]);
   const abrirCardParada = useCallback((stop: MapStop, journey: JourneyMap) => {
     const evento =
       EVENTOS.find(
@@ -137,6 +331,7 @@ export default function CronologiaBiblicaModule({
   const ponte = useMemo<PonteLinhaTempo>(
     () => ({
       abrirVersiculo,
+      anotarCard: (evento) => void anotarCard(evento),
       renderMapa: (pedido) => (
         <div
           ref={mapaWrapRef}
@@ -157,6 +352,16 @@ export default function CronologiaBiblicaModule({
                 Genildo, 18 dez 2026); o rótulo acessível fica. */}
             <span aria-hidden="true">{mapaExpandido ? '⤢' : '⛶'}</span>
           </button>
+          <button
+            type="button"
+            onClick={() => void anotarMapa()}
+            disabled={gerandoAnotacao}
+            aria-label="Enviar print deste mapa para as anotações"
+            title="Anotar sobre este mapa"
+            className="absolute bottom-3 right-[64px] z-50 flex h-[44px] w-[44px] items-center justify-center rounded-full bg-black/65 text-base font-bold text-amber-100 shadow-lg disabled:opacity-50"
+          >
+            <span aria-hidden="true">✎</span>
+          </button>
           <Suspense
             fallback={
               <p className="flex h-[clamp(380px,calc(100dvh-380px),620px)] items-center justify-center bg-[#eef3ea] text-sm font-semibold text-[#374151]">
@@ -176,6 +381,7 @@ export default function CronologiaBiblicaModule({
               rotaControladaId={pedido.rotaId}
               controleNonce={pedido.nonce}
               onParadaLinhaTempo={abrirCardParada}
+              registrarCapturaMapa={registrarCapturaMapa}
               onOpenPassage={(stop: MapStop) =>
                 abrirVersiculo(
                   {
@@ -201,16 +407,67 @@ export default function CronologiaBiblicaModule({
         </div>
       ),
     }),
-    [abrirVersiculo, abrirCardParada, cardMapa, mapaExpandido, alternarTelaCheiaMapa],
+    [abrirVersiculo, abrirCardParada, anotarCard, anotarMapa, gerandoAnotacao, registrarCapturaMapa, cardMapa, mapaExpandido, alternarTelaCheiaMapa],
   );
 
   return (
-    <LinhaDoTempoView
-      ponte={ponte}
-      destinoEventoId={
-        initialDestino?.tipo === 'evento' ? initialDestino.id : null
-      }
-      destinoNonce={destinoRequestNonce}
-    />
+    <>
+      <LinhaDoTempoView
+        ponte={ponte}
+        destinoEventoId={
+          initialDestino?.tipo === 'evento' ? initialDestino.id : null
+        }
+        destinoNonce={destinoRequestNonce}
+      />
+      {avisoAnotacao ? (
+        <div
+          role="alert"
+          className="fixed inset-x-3 bottom-20 z-[95] mx-auto max-w-[520px] rounded-2xl border border-amber-200 bg-[#fffbeb] p-4 shadow-2xl"
+        >
+          <p className="text-sm font-semibold text-stone-900">{avisoAnotacao}</p>
+          <button
+            type="button"
+            onClick={() => setAvisoAnotacao(null)}
+            className="mt-2 min-h-[44px] rounded-lg bg-[#2C3B24] px-4 text-sm font-bold text-white"
+          >
+            Entendi
+          </button>
+        </div>
+      ) : null}
+      {anotacaoCriada ? (
+        <div
+          role="dialog"
+          aria-label="Anotação criada"
+          className="fixed inset-x-3 bottom-20 z-[95] mx-auto max-w-[520px] rounded-2xl border border-[#D8DFCE] bg-white p-4 shadow-2xl"
+        >
+          <p className="text-sm font-bold text-stone-900">
+            Anotação criada no Caderno, com a imagem dentro dela.
+          </p>
+          <p className="mt-1 truncate text-sm text-stone-600">
+            {anotacaoCriada.titulo}
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                const id = anotacaoCriada.id;
+                setAnotacaoCriada(null);
+                onNavigateModule('notas-estudo', abrirNota(id));
+              }}
+              className="min-h-[44px] rounded-lg bg-[#2C3B24] px-4 text-sm font-bold text-white"
+            >
+              Abrir e escrever
+            </button>
+            <button
+              type="button"
+              onClick={() => setAnotacaoCriada(null)}
+              className="min-h-[44px] rounded-lg border border-[#D8DFCE] px-4 text-sm font-bold text-stone-800"
+            >
+              Continuar aqui
+            </button>
+          </div>
+        </div>
+      ) : null}
+    </>
   );
 }

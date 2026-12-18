@@ -122,6 +122,15 @@ export interface SatelliteAtlasInitialFocus {
   zoom: number;
 }
 
+/** Print do mapa para as anotações (pedido de Genildo, 18 dez 2026). */
+export interface PrintMapa {
+  /** Imagem JPEG embutida, leve (largura máxima de 1024px). */
+  dados: string;
+  titulo: string;
+  detalhe: string;
+}
+export type CapturarPrintMapa = () => Promise<PrintMapa | null>;
+
 export interface SatelliteAtlasViewProps {
   onOpenPassage: (stop: MapStop) => void;
   /**
@@ -148,6 +157,14 @@ export interface SatelliteAtlasViewProps {
    * do Raio-X da cidade — uma ficha só, sem duplicar.
    */
   onParadaLinhaTempo?: (stop: MapStop, journey: JourneyMap) => void;
+  /**
+   * Registra a função de print do mapa (botão de anotações do
+   * hospedeiro): compõe o canvas do MapLibre com os marcadores
+   * HTML por cima, sem biblioteca nova. Limite honesto: painéis e
+   * botões da tela não entram; entram fundo, rotas, marcadores e
+   * rótulos das paradas, com o crédito do fundo.
+   */
+  registrarCapturaMapa?: (capturar: CapturarPrintMapa | null) => void;
   /** Enquadramento vindo do mini-mapa do Leitor ou do Assistente. */
   initialFocus?: SatelliteAtlasInitialFocus | null;
   /** Pedido da busca universal: `lugar:<placeId>` ou `cidade:<nome>`. */
@@ -382,6 +399,7 @@ export function SatelliteAtlasView({
   onEraSelecionada,
   onRotaSelecionada,
   onParadaLinhaTempo,
+  registrarCapturaMapa,
   initialFocus,
   initialDestino,
   destinoRequestNonce,
@@ -476,6 +494,8 @@ export function SatelliteAtlasView({
   const markerDotsRef = useRef(
     new Map<string, { dot: HTMLElement; color: string }>(),
   );
+  const eraIdRef = useRef<AtlasEraId>(eraId);
+  eraIdRef.current = eraId;
   const basemapRef = useRef<BasemapMode>(basemap);
   basemapRef.current = basemap;
   const fittedForRef = useRef<string>('');
@@ -492,6 +512,93 @@ export function SatelliteAtlasView({
     query.addEventListener('change', onChange);
     return () => query.removeEventListener('change', onChange);
   }, []);
+
+  // Print do mapa para as anotações: força um redesenho e captura
+  // no quadro seguinte (sem preserveDrawingBuffer, que pesaria em
+  // todo quadro), compõe os marcadores HTML (ponto e rótulo) sobre
+  // o canvas e reduz para no máximo 1024px de largura em JPEG —
+  // leve para guardar no aparelho. Painéis/botões não entram.
+  useEffect(() => {
+    if (!registrarCapturaMapa) return;
+    const capturar: CapturarPrintMapa = () =>
+      new Promise((resolve) => {
+        const map = mapRef.current;
+        const host = mapHostRef.current;
+        if (!map || !host) { resolve(null); return; }
+        let resolvido = false;
+        const concluir = (valor: PrintMapa | null) => {
+          if (!resolvido) { resolvido = true; resolve(valor); }
+        };
+        const prazo = window.setTimeout(() => concluir(null), 4000);
+        map.once('render', () => {
+          window.clearTimeout(prazo);
+          try {
+            const origem = map.getCanvas();
+            const escala = Math.min(1, 1024 / Math.max(origem.width, 1));
+            const largura = Math.max(1, Math.round(origem.width * escala));
+            const altura = Math.max(1, Math.round(origem.height * escala));
+            const tela = document.createElement('canvas');
+            tela.width = largura; tela.height = altura;
+            const ctx = tela.getContext('2d');
+            if (!ctx) { concluir(null); return; }
+            ctx.drawImage(origem, 0, 0, largura, altura);
+            // Marcadores HTML por cima: ponto e rótulo da parada.
+            const caixa = host.getBoundingClientRect();
+            const fatorX = largura / Math.max(caixa.width, 1);
+            const fatorY = altura / Math.max(caixa.height, 1);
+            host.querySelectorAll('.maplibregl-marker').forEach((el) => {
+              const r = (el as HTMLElement).getBoundingClientRect();
+              const cx = (r.left + r.width / 2 - caixa.left) * fatorX;
+              const cy = (r.top + r.height / 2 - caixa.top) * fatorY;
+              if (cx < -40 || cy < -40 || cx > largura + 40 || cy > altura + 40) return;
+              ctx.beginPath();
+              ctx.arc(cx, cy, Math.max(3, 4 * fatorX), 0, Math.PI * 2);
+              ctx.fillStyle = '#b45309';
+              ctx.fill();
+              ctx.lineWidth = 1.5;
+              ctx.strokeStyle = '#ffffff';
+              ctx.stroke();
+              const rotulo = (el.textContent ?? '').trim().slice(0, 40);
+              if (rotulo) {
+                ctx.font = `600 ${Math.max(10, 12 * fatorX)}px sans-serif`;
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+                ctx.strokeText(rotulo, cx + 7 * fatorX, cy + 4 * fatorY);
+                ctx.fillStyle = '#1f2937';
+                ctx.fillText(rotulo, cx + 7 * fatorX, cy + 4 * fatorY);
+              }
+            });
+            // Crédito do fundo, como na tela.
+            const credito = BASEMAP_CREDITS[basemapRef.current];
+            ctx.font = `${Math.max(9, 10 * fatorX)}px sans-serif`;
+            const larguraCredito = ctx.measureText(credito).width + 12;
+            ctx.fillStyle = 'rgba(255,255,255,0.85)';
+            ctx.fillRect(largura - larguraCredito, altura - 20 * fatorY, larguraCredito, 20 * fatorY);
+            ctx.fillStyle = '#374151';
+            ctx.fillText(credito, largura - larguraCredito + 6, altura - 7 * fatorY);
+            const jornada = animJourneyRef.current;
+            const parada = animParadaPrintRef.current;
+            concluir({
+              dados: tela.toDataURL('image/jpeg', 0.82),
+              titulo: jornada
+                ? `Mapa — ${jornada.title}`
+                : `Mapa — ${(ATLAS_ERAS.find((e) => e.id === eraIdRef.current) ?? ATLAS_ERAS[5]).label}`,
+              detalhe: [
+                `Era: ${(ATLAS_ERAS.find((e) => e.id === eraIdRef.current) ?? ATLAS_ERAS[5]).label} (${(ATLAS_ERAS.find((e) => e.id === eraIdRef.current) ?? ATLAS_ERAS[5]).dateLabel}).`,
+                jornada ? `Rota: ${jornada.title} — ${jornada.subtitle}.` : '',
+                parada ? `Parada: ${parada.name} (${parada.refLabel}). ${parada.note}` : '',
+                'Print do mapa da Linha do Tempo; traçado das rotas esquemático, ligando as paradas na ordem do relato.',
+              ].filter(Boolean).join('\n'),
+            });
+          } catch {
+            concluir(null);
+          }
+        });
+        map.triggerRepaint();
+      });
+    registrarCapturaMapa(capturar);
+    return () => registrarCapturaMapa(null);
+  }, [registrarCapturaMapa]);
 
   const era = ATLAS_ERAS.find((e) => e.id === eraId) ?? ATLAS_ERAS[5];
   const eraRef = useRef<AtlasEra>(era);
@@ -562,6 +669,10 @@ export function SatelliteAtlasView({
     return idx;
   }, [animGeometria, animProgresso]);
   const animParada = animJourney?.stops[animParadaIdx] ?? null;
+  const animJourneyRef = useRef<JourneyMap | null>(null);
+  animJourneyRef.current = animJourney;
+  const animParadaPrintRef = useRef<MapStop | null>(null);
+  animParadaPrintRef.current = animParada;
 
   const desenharAnimacao = useCallback(
     (progresso: number) => {

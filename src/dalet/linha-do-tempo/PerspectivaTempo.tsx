@@ -48,6 +48,8 @@ export interface PerspectivaTempoProps {
   pausadoExterno?: boolean;
   /** Assunto aberto desenhado dentro da cena (vale na tela cheia). */
   sobreposicao?: ReactNode;
+  /** Botão de anotações: envia a imagem do card atual ao Caderno. */
+  onAnotar?: (evento: EventoTempo) => void;
 }
 
 const CHAVE_VELOCIDADE = 'dalet-linha-tempo-velocidade-v1';
@@ -113,6 +115,7 @@ export function PerspectivaTempo({
   onAbrirEvento,
   pausadoExterno = false,
   sobreposicao,
+  onAnotar,
 }: PerspectivaTempoProps) {
   const total = eventos.length;
   const [posicao, setPosicao] = useState(indice);
@@ -400,6 +403,21 @@ export function PerspectivaTempo({
       >
         +
       </button>
+      {onAnotar ? (
+        <button
+          type="button"
+          aria-label="Enviar imagem deste card para as anotações"
+          title="Anotar sobre este card"
+          onClick={() => {
+            const atual = eventos[indiceAtual];
+            if (atual) onAnotar(atual);
+          }}
+          className={botaoControle}
+        >
+          <span aria-hidden="true">✎</span>
+          <span className="ml-1 hidden sm:inline">Anotar</span>
+        </button>
+      ) : null}
       <button
         type="button"
         aria-label="Próximo evento"

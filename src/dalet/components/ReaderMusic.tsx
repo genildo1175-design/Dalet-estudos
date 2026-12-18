@@ -13,6 +13,7 @@ import { DaletIcon } from '../ui';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { HidePlaybackBarButton } from './PlaybackStatusIcons';
 import {
+  READER_MUSIC_CATEGORIA_LABELS,
   READER_MUSIC_CROSSFADE_SECONDS,
   READER_MUSIC_LICENSE_URL,
   READER_MUSIC_TRACKS,
@@ -41,8 +42,13 @@ function MusicPanelBody() {
         consome internet enquanto carrega.
       </p>
 
-      <div className="mt-3 divide-y divide-[var(--dalet-border)]">
-        {READER_MUSIC_TRACKS.map((item) => {
+      {(['leitura', 'epica', 'medieval'] as const).map((categoria) => (
+      <div key={categoria} className="mt-3">
+        <h3 className="text-[11px] font-bold uppercase tracking-wide text-[var(--dalet-ink-muted)]">
+          {READER_MUSIC_CATEGORIA_LABELS[categoria]}
+        </h3>
+      <div className="divide-y divide-[var(--dalet-border)]">
+        {READER_MUSIC_TRACKS.filter((t) => t.categoria === categoria).map((item) => {
           const selected = item.id === music.trackId;
           const itemPlaying = selected && playing;
           return (
@@ -66,7 +72,7 @@ function MusicPanelBody() {
                   {item.label}
                 </span>
                 <span className="block truncate text-[11px] text-[var(--dalet-ink-muted)]">
-                  {item.title} · Kevin MacLeod
+                  {item.title} · {item.artista}
                 </span>
               </span>
               <span className="shrink-0 text-xs text-[var(--dalet-ink-muted)]">
@@ -78,6 +84,8 @@ function MusicPanelBody() {
           );
         })}
       </div>
+      </div>
+      ))}
 
       {music.status === 'error' && (
         <div
@@ -97,19 +105,40 @@ function MusicPanelBody() {
         </div>
       )}
 
-      <label className="mt-4 block text-xs font-medium text-[var(--dalet-olive-950)]">
-        Volume
-        <input
-          type="range"
-          min={0}
-          max={100}
-          value={Math.round(music.volume * 100)}
-          onChange={(event) =>
-            setReaderMusicVolume(Number(event.target.value) / 100)
-          }
-          className="mt-1 h-11 w-full cursor-pointer"
-        />
-      </label>
+      <div className="mt-4">
+        <span className="text-xs font-medium text-[var(--dalet-olive-950)]">
+          Volume {Math.round(music.volume * 100)}%
+        </span>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            aria-label="Diminuir volume"
+            onClick={() => setReaderMusicVolume(Math.max(0, music.volume - 0.05))}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--dalet-border)] text-base font-bold cursor-pointer touch-manipulation"
+          >
+            −
+          </button>
+          <input
+            type="range"
+            aria-label="Volume da música"
+            min={0}
+            max={100}
+            value={Math.round(music.volume * 100)}
+            onChange={(event) =>
+              setReaderMusicVolume(Number(event.target.value) / 100)
+            }
+            className="h-11 min-w-0 flex-1 cursor-pointer"
+          />
+          <button
+            type="button"
+            aria-label="Aumentar volume"
+            onClick={() => setReaderMusicVolume(Math.min(1, music.volume + 0.05))}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--dalet-border)] text-base font-bold cursor-pointer touch-manipulation"
+          >
+            +
+          </button>
+        </div>
+      </div>
 
       <div
         role="group"
@@ -172,15 +201,15 @@ function MusicPanelBody() {
       <p className="mt-4 break-words text-[11px] leading-relaxed text-[var(--dalet-ink-muted)]">
         {readerMusicCredit(track)}{' '}
         <a
-          href={READER_MUSIC_LICENSE_URL}
+          href={track.fonteUrl ?? READER_MUSIC_LICENSE_URL}
           target="_blank"
           rel="noreferrer"
           className="underline"
         >
-          creativecommons.org/licenses/by/4.0
+          {track.fonteUrl ? 'página da fonte e da licença' : 'creativecommons.org/licenses/by/4.0'}
         </a>
-        {track.note ? ` ${track.note}` : ''} Áudio recomprimido para 96
-        kbps.
+        {track.note ? ` ${track.note}` : ''}
+        {track.file ? ' Áudio recomprimido para 96 kbps.' : ' Toca por transmissão da fonte, só quando você pede.'}
       </p>
     </div>
   );

@@ -5852,3 +5852,72 @@ enviada por Genildo: painéis das eras com a linha do tempo.
   às 13:45 -03. **Não testado:** a web e o celular de Genildo —
   dizeres do topo e títulos das eras legíveis atrás dos cards
   no aparelho só o olho dele prova.
+
+## Anotações da cronologia e músicas épicas/medievais (18 dez 2026, 14:07 -03)
+
+Preparado localmente, sem publicar, a pedido de Genildo.
+
+- **Botão de anotações nos cards e no mapa:** botão discreto ✎ na
+  barra de controles dos cards (vale em tela cheia) e ao lado do
+  botão de tela cheia do mapa. Nos cards, a imagem é composta na
+  hora (capa, era/data, título e referência, 960×640 em JPEG
+  leve com teto declarado de tamanho). No mapa, o print é
+  composto do canvas do MapLibre (redesenho forçado e captura no
+  quadro seguinte, sem `preserveDrawingBuffer`) com os
+  marcadores HTML (ponto e rótulo das paradas) desenhados por
+  cima e o crédito do fundo, reduzido a no máximo 1024px de
+  largura em JPEG. Limite honesto: painéis e botões da tela não
+  entram no print do mapa; entram fundo, rotas, marcadores e
+  rótulos. A anotação nasce na base única do Caderno
+  (`dalet_caderno_v1`, tipo anotação, etiqueta linha-do-tempo,
+  imagem como anexo grande no editor, referência e texto inicial
+  com resumo/era/rota/parada), sem segunda base nem módulo novo.
+  Confirmação na tela com "Abrir e escrever" (abre a anotação
+  exata no Caderno) ou "Continuar aqui" (não sai da cronologia).
+  Se a imagem não gerar ou não couber no armazenamento do
+  aparelho, aviso honesto e nada é gravado.
+- **Músicas épicas instrumentais e medievais:** no mesmo player
+  da leitura (sem duplicar), agrupadas em "Para a leitura",
+  "Épicas instrumentais" e "Medievais", com volume por barra e
+  controle fino −/+, escolha e volume persistidos como já eram.
+  Transmissão progressiva do Wikimedia Commons, faixa a faixa,
+  só quando a pessoa toca — nenhum binário grande no projeto e
+  nada baixa ao abrir. Composição e gravação conferidas uma a
+  uma nas páginas do Commons em 18 dez 2026:
+  - Marte, o mensageiro da guerra — Gustav Holst (m. 1934),
+    Skidmore College Orchestra; gravação do Musopen liberada em
+    domínio público, crédito ao Musopen. Fonte:
+    commons.wikimedia.org/wiki/File:Gustav_Holst_-_the_planets,_op._32_-_i._mars,_the_bringer_of_war.ogg
+  - Cavalgada das Valquírias — Richard Wagner (m. 1883),
+    American Symphony Orchestra, gravação de 1921 em domínio
+    público nos EUA (antes de 1926), via Edison
+    Records/Commons. Fonte:
+    commons.wikimedia.org/wiki/File:Richard_Wagner_-_Ride_of_the_Valkyries.ogg
+  - A Grande Porta de Kiev — Modest Mussorgsky (m. 1881),
+    gravação do Musopen liberada em domínio público. Fonte:
+    commons.wikimedia.org/wiki/File:Modest_Mussorgsky_-_pictures_at_an_exhibition_-_x._la_grande_porte_de_kiev_-_allegro_alla_breve._maestoso._con_grandezza.ogg
+  - No salão do Rei da Montanha — Edvard Grieg (m. 1907),
+    Czech National Symphony Orchestra; gravação do projeto
+    Musopen liberada em domínio público. Fonte:
+    commons.wikimedia.org/wiki/File:Musopen_-_In_the_Hall_Of_The_Mountain_King.ogg
+  - Cantiga 100, Santa Maria, estrela do dia — corte de Afonso X
+    (m. 1284), Magdalen Kadel; composição medieval em domínio
+    público e gravação liberada em domínio público pela
+    intérprete. Fonte: commons.wikimedia.org/wiki/File:Santa_Maria.ogg
+  - Breves dies hominis — Léonin ou Pérotin (séc. XII–XIII),
+    Magdalen Kadel; idem. Fonte:
+    commons.wikimedia.org/wiki/File:Breves_dies_hominis.ogg
+  - O frondens virga — Hildegarda de Bingen (m. 1179), Magdalen
+    Kadel; composição em domínio público, gravação em CC BY-SA
+    3.0. Fonte: commons.wikimedia.org/wiki/File:O_frondens.ogg
+  Crédito e link da página da fonte/licença aparecem no painel
+  para a faixa escolhida. As medievais encontradas com licença
+  conferível são cantadas (voz), não instrumentais; declaradas
+  como medievais, sem fingir instrumental.
+- **Provas e limites honestos:** prova da Linha do Tempo em 164
+  verificações (7 novas), prova de áudio em 26 (5 novas das
+  faixas) e `npm run check` inteiro verde. Publicação aprovada
+  por Genildo em 18 dez 2026 às 14:10 -03. **Não testado:** o
+  celular e a web de Genildo — print do mapa no aparelho,
+  imagem do card na anotação e transmissão das faixas na rede
+  dele só o uso dele prova.

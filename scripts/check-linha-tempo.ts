@@ -928,4 +928,37 @@ check('overlay leve na cena e na tela, interface continua legível',
   vista.includes('rgba(23,18,8,0.62), rgba(23,18,8,0.5) 38%, rgba(23,18,8,0.88)') &&
   !perspectiva.includes('from-[#171208]/86'));
 
+/* Botão de anotações nos cards e no mapa (18 dez 2026) */
+check('botão de anotações nos cards, também em tela cheia',
+  perspectiva.includes('Enviar imagem deste card para as anotações') &&
+  perspectiva.includes('onAnotar') &&
+  vista.includes('onAnotar={ponte.anotarCard}'));
+check('imagem do card composta leve, com capa, era/data, título e referência',
+  adaptador.includes('comporImagemCard') &&
+  adaptador.includes('IMAGEM_ANOTACAO_MAX_CHARS') &&
+  adaptador.includes('imagemDoEvento(evento)'));
+check('anotação na base única do Caderno, sem segunda base',
+  adaptador.includes('carregarCaderno()') &&
+  adaptador.includes('gravarEntradaNaBase') &&
+  adaptador.includes("tags: ['linha-do-tempo']") &&
+  adaptador.includes('anexos: [{'));
+check('confirmação clara com abrir e escrever ou continuar aqui',
+  adaptador.includes('Anotação criada no Caderno, com a imagem dentro dela.') &&
+  adaptador.includes('Abrir e escrever') &&
+  adaptador.includes('Continuar aqui') &&
+  adaptador.includes("onNavigateModule('notas-estudo', abrirNota(id))"));
+check('estado honesto se a imagem não couber ou não gerar',
+  adaptador.includes('não coube no armazenamento deste aparelho') &&
+  adaptador.includes('Não consegui gerar a imagem agora'));
+check('botão de anotações no mapa, ao lado da tela cheia',
+  adaptador.includes('Enviar print deste mapa para as anotações') &&
+  adaptador.includes('registrarCapturaMapa={registrarCapturaMapa}'));
+check('print do mapa composto do canvas com marcadores e crédito, leve',
+  atlas.includes('registrarCapturaMapa') &&
+  atlas.includes('map.getCanvas()') &&
+  atlas.includes('triggerRepaint') &&
+  atlas.includes('1024 / Math.max(origem.width, 1)') &&
+  atlas.includes('BASEMAP_CREDITS[basemapRef.current]') &&
+  atlas.includes('Painéis/botões não entram'));
+
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

@@ -21,6 +21,8 @@
  */
 import { useSyncExternalStore } from 'react';
 
+export type ReaderMusicCategoria = 'leitura' | 'epica' | 'medieval';
+
 export interface ReaderMusicTrack {
   id: string;
   /** Nome de apresentação em português. */
@@ -28,7 +30,21 @@ export interface ReaderMusicTrack {
   /** Título original exato do catálogo oficial. */
   title: string;
   durationLabel: string;
-  file: string;
+  /** Arquivo local em public/musicas (faixas da leitura). */
+  file?: string;
+  /**
+   * Endereço de transmissão progressiva (Wikimedia Commons):
+   * nada baixa ao abrir; só toca quando a pessoa pede, faixa a
+   * faixa, sem hospedar binário grande no projeto.
+   */
+  url?: string;
+  categoria: ReaderMusicCategoria;
+  /** Compositor e intérprete, para o crédito na tela. */
+  artista: string;
+  /** Crédito completo da gravação, com a licença. */
+  credito?: string;
+  /** Página da fonte, para conferir a licença. */
+  fonteUrl?: string;
   note?: string;
 }
 
@@ -39,7 +55,9 @@ export const READER_MUSIC_TRACKS: ReaderMusicTrack[] = [
     title: 'Gymnopedie No. 1',
     durationLabel: '3:07',
     file: 'gymnopedie-no-1.mp3',
-    note: 'Composição de Erik Satie.',
+    categoria: 'leitura',
+    artista: 'Kevin MacLeod',
+    note: 'Composição de Erik Satie (m. 1925).',
   },
   {
     id: 'meditation-impromptu-01',
@@ -47,6 +65,8 @@ export const READER_MUSIC_TRACKS: ReaderMusicTrack[] = [
     title: 'Meditation Impromptu 01',
     durationLabel: '3:33',
     file: 'meditation-impromptu-01.mp3',
+    categoria: 'leitura',
+    artista: 'Kevin MacLeod',
   },
   {
     id: 'meditation-impromptu-02',
@@ -54,6 +74,8 @@ export const READER_MUSIC_TRACKS: ReaderMusicTrack[] = [
     title: 'Meditation Impromptu 02',
     durationLabel: '4:09',
     file: 'meditation-impromptu-02.mp3',
+    categoria: 'leitura',
+    artista: 'Kevin MacLeod',
   },
   {
     id: 'meditation-impromptu-03',
@@ -61,6 +83,8 @@ export const READER_MUSIC_TRACKS: ReaderMusicTrack[] = [
     title: 'Meditation Impromptu 03',
     durationLabel: '4:15',
     file: 'meditation-impromptu-03.mp3',
+    categoria: 'leitura',
+    artista: 'Kevin MacLeod',
   },
   {
     id: 'morning',
@@ -68,16 +92,107 @@ export const READER_MUSIC_TRACKS: ReaderMusicTrack[] = [
     title: 'Morning',
     durationLabel: '2:33',
     file: 'morning.mp3',
+    categoria: 'leitura',
+    artista: 'Kevin MacLeod',
+  },
+  // Épicas instrumentais e medievais (pedido de Genildo, 18 dez
+  // 2026): composição e gravação em domínio público ou licença
+  // aberta conferidas uma a uma nas páginas do Wikimedia Commons
+  // em 18 dez 2026. Transmissão progressiva do Commons, sem baixar
+  // nada ao abrir e sem binário grande no projeto.
+  {
+    id: 'holst-marte',
+    label: 'Marte, o mensageiro da guerra',
+    title: 'The Planets, Op. 32 — I. Mars, the Bringer of War',
+    durationLabel: '8:18',
+    url: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/5/54/Gustav_Holst_-_the_planets%2C_op._32_-_i._mars%2C_the_bringer_of_war.ogg/Gustav_Holst_-_the_planets%2C_op._32_-_i._mars%2C_the_bringer_of_war.ogg.mp3',
+    categoria: 'epica',
+    artista: 'Gustav Holst (m. 1934) · Skidmore College Orchestra',
+    credito: 'Gravação do Musopen, liberada em domínio público; crédito ao Musopen pedido na página da fonte.',
+    fonteUrl: 'https://commons.wikimedia.org/wiki/File:Gustav_Holst_-_the_planets,_op._32_-_i._mars,_the_bringer_of_war.ogg',
+  },
+  {
+    id: 'wagner-valquirias',
+    label: 'Cavalgada das Valquírias',
+    title: 'Die Walküre — Ride of the Valkyries',
+    durationLabel: '4:18',
+    url: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/2/29/Richard_Wagner_-_Ride_of_the_Valkyries.ogg/Richard_Wagner_-_Ride_of_the_Valkyries.ogg.mp3',
+    categoria: 'epica',
+    artista: 'Richard Wagner (m. 1883) · American Symphony Orchestra (1921)',
+    credito: 'Gravação de 1921 em domínio público nos Estados Unidos (publicada antes de 1926), via Edison Records/Wikimedia Commons.',
+    fonteUrl: 'https://commons.wikimedia.org/wiki/File:Richard_Wagner_-_Ride_of_the_Valkyries.ogg',
+  },
+  {
+    id: 'mussorgsky-porta-kiev',
+    label: 'A Grande Porta de Kiev',
+    title: 'Pictures at an Exhibition — X. La grande porte de Kiev',
+    durationLabel: '5:28',
+    url: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/b/be/Modest_Mussorgsky_-_pictures_at_an_exhibition_-_x._la_grande_porte_de_kiev_-_allegro_alla_breve._maestoso._con_grandezza.ogg/Modest_Mussorgsky_-_pictures_at_an_exhibition_-_x._la_grande_porte_de_kiev_-_allegro_alla_breve._maestoso._con_grandezza.ogg.mp3',
+    categoria: 'epica',
+    artista: 'Modest Mussorgsky (m. 1881) · gravação do Musopen',
+    credito: 'Gravação liberada em domínio público pelo Musopen, via Wikimedia Commons.',
+    fonteUrl: 'https://commons.wikimedia.org/wiki/File:Modest_Mussorgsky_-_pictures_at_an_exhibition_-_x._la_grande_porte_de_kiev_-_allegro_alla_breve._maestoso._con_grandezza.ogg',
+  },
+  {
+    id: 'grieg-rei-montanha',
+    label: 'No salão do Rei da Montanha',
+    title: 'Peer Gynt Suite No. 1, Op. 46 — IV. In the Hall of the Mountain King',
+    durationLabel: '2:34',
+    url: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bb/Musopen_-_In_the_Hall_Of_The_Mountain_King.ogg/Musopen_-_In_the_Hall_Of_The_Mountain_King.ogg.mp3',
+    categoria: 'epica',
+    artista: 'Edvard Grieg (m. 1907) · Czech National Symphony Orchestra',
+    credito: 'Gravação do projeto Musopen liberada em domínio público, via Wikimedia Commons.',
+    fonteUrl: 'https://commons.wikimedia.org/wiki/File:Musopen_-_In_the_Hall_Of_The_Mountain_King.ogg',
+  },
+  {
+    id: 'cantiga-santa-maria-100',
+    label: 'Cantiga 100 — Santa Maria, estrela do dia',
+    title: 'Santa Maria, Strela do Dia (Cantigas de Santa Maria, séc. XIII)',
+    durationLabel: '2:30',
+    url: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/1/13/Santa_Maria.ogg/Santa_Maria.ogg.mp3',
+    categoria: 'medieval',
+    artista: 'Corte de Afonso X (m. 1284) · Magdalen Kadel',
+    credito: 'Composição medieval em domínio público; gravação liberada em domínio público pela intérprete, via Wikimedia Commons.',
+    fonteUrl: 'https://commons.wikimedia.org/wiki/File:Santa_Maria.ogg',
+  },
+  {
+    id: 'breves-dies-hominis',
+    label: 'Breves dies hominis',
+    title: 'Breves dies hominis (escola de Notre-Dame, séc. XII–XIII)',
+    durationLabel: '3:32',
+    url: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/d/dd/Breves_dies_hominis.ogg/Breves_dies_hominis.ogg.mp3',
+    categoria: 'medieval',
+    artista: 'Léonin ou Pérotin · Magdalen Kadel',
+    credito: 'Composição medieval em domínio público; gravação liberada em domínio público pela intérprete, via Wikimedia Commons.',
+    fonteUrl: 'https://commons.wikimedia.org/wiki/File:Breves_dies_hominis.ogg',
+  },
+  {
+    id: 'hildegard-o-frondens',
+    label: 'O frondens virga',
+    title: 'O frondens virga (Ordo Virtutum)',
+    durationLabel: '1:58',
+    url: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/3/37/O_frondens.ogg/O_frondens.ogg.mp3',
+    categoria: 'medieval',
+    artista: 'Hildegarda de Bingen (m. 1179) · Magdalen Kadel',
+    credito: 'Composição medieval em domínio público; gravação em CC BY-SA 3.0, via Wikimedia Commons.',
+    fonteUrl: 'https://commons.wikimedia.org/wiki/File:O_frondens.ogg',
   },
 ];
 
 export const READER_MUSIC_LICENSE_URL =
   'https://creativecommons.org/licenses/by/4.0/';
 
-/** Crédito no formato gerado pela página oficial de licenças. */
+/** Crédito da faixa: formato oficial do Incompetech ou o da fonte. */
 export function readerMusicCredit(track: ReaderMusicTrack): string {
+  if (track.credito) return `"${track.title}" — ${track.artista}. ${track.credito}`;
   return `"${track.title}" — Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0.`;
 }
+
+export const READER_MUSIC_CATEGORIA_LABELS: Record<ReaderMusicCategoria, string> = {
+  leitura: 'Para a leitura',
+  epica: 'Épicas instrumentais',
+  medieval: 'Medievais',
+};
 
 /**
  * Silêncios de cada arquivo, medidos com ffmpeg (limiar de -50 dB)
@@ -400,7 +515,7 @@ function assignPlayer(
     element.removeEventListener('ended', onEnded);
   };
   element.preload = options.preload;
-  element.src = `${import.meta.env.BASE_URL}musicas/${track.file}`;
+  element.src = track.url ?? `${import.meta.env.BASE_URL}musicas/${track.file}`;
   element.load();
   applyVolume();
 }

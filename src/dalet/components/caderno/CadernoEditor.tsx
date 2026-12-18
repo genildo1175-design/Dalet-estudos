@@ -811,7 +811,7 @@ export default function CadernoEditor({
           {draft.anexos.map((a, i) => (
             <li key={`${a.nome}-${i}`} className="flex items-center gap-3 text-sm">
               {a.tipo.startsWith('image/') ? (
-                <img src={a.dados} alt={a.nome} className="h-14 w-14 rounded object-cover" />
+                <img src={a.dados} alt={a.nome} className="max-h-64 w-full max-w-full rounded-lg object-contain" />
               ) : (
                 <span className="rounded border border-[var(--dalet-border)] px-2 py-1 text-xs">PDF</span>
               )}
