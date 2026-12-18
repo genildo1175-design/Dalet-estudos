@@ -5568,8 +5568,7 @@ linha da perspectiva sem profundidade de verdade. Correção preparada
   verificações (margem a margem, outras telas sem mudança,
   controles agrupados e centralizados no celular/web/tela
   cheia, dois cards inteiros) e `npm run check` inteiro verde.
-  Preparado localmente, aguardando aprovação dele para publicar;
-  nada enviado ao GitHub, sem deploy e sem SQL nesta etapa.
+  Publicação aprovada por Genildo em 18 dez 2026 às 12:16 -03.
   **Não testado:** o celular de Genildo além do print que
   motivou — lados completos e botões juntinhos no aparelho só
   o olho dele prova.
@@ -5687,3 +5686,54 @@ linha da perspectiva sem profundidade de verdade. Correção preparada
   rolar, tela cheia do mapa e a rapidez no aparelho fraco só o
   olho e o uso dele provam; os números são do código e do build
   local, não medição no aparelho.
+
+## Painel do mapa recolhido e era/rota combinando (18 dez 2026, 12:13 -03)
+
+Correção preparada localmente, sem publicar, a partir da
+verificação ao vivo do modo Mapa: o controle de animação abria
+expandido e grande, com chip de rota cortado na borda, e o painel
+mostrava era "Igreja em Atos" com a rota "Abraão" selecionada.
+
+- **Painel recolhido e discreto:** abre recolhido e pequeno — só
+  tocar/pausar e o botão de abrir o controle — e expande só
+  quando o usuário toca; a escolha persiste
+  (`dalet_linha_tempo_painel_rota_v1`, recolhido é o padrão de
+  quem nunca mexeu). Expandido continua compacto (288px) e os
+  chips das 7 rotas quebram linha, nenhum cortado na borda em
+  nenhuma largura. Vale web, celular e tela cheia; recolhido, o
+  enquadramento e a câmera não reservam a faixa do painel
+  expandido.
+- **Era e rota sempre combinando:** causa achada — a era vinha
+  salva do Atlas e a rota era um padrão fixo ("abraao"), sem
+  reconciliação ao abrir; o filtro de era também só trocava a
+  era, sem a rota. Agora `reconciliarEraRota` (atlasTimeline)
+  governa todos os caminhos: abertura com estado salvo (a era
+  salva manda e a rota ajusta para uma rota dela), filtro de
+  era, evento com rota/"Ver no mapa", seletor de era do painel,
+  chips de rota, toque numa parada de outra rota e busca de
+  cidade. Rota escolhida aponta a era dela e volta ao filtro
+  (uma escolha só), sem sair da era quando a rota já pertence a
+  ela — o Êxodo dentro de Conquista fica em Conquista, e uma
+  viagem de Paulo escolhida em Atos continua em Atos.
+- **Eras sem rota animável (12 das 17):** rota nula no painel,
+  estado honesto ("Nesta era o mapa enquadra a região do relato,
+  sem rota animável"), animação pausada e traço/viajante da rota
+  anterior apagados — nada de mostrar a rota anterior como se
+  fosse daquela era. Escolher uma rota nos chips leva à era dela.
+- Mantidos: mapa limpo sem card de baixo, tela cheia do mapa com
+  controles dentro, rapidez da etapa anterior, primeira tela
+  compacta, cards como aprovados, popup/enciclopédia/janela
+  flutuante, eras/busca/filtro, dados completos, sem bastidores,
+  persistência e rosto inteiro. No Atlas fora da Linha do
+  Tempo, sem mudança de comportamento: a reconciliação só vale
+  no modo Linha do Tempo e os caminhos compartilhados só
+  sincronizam a rota da animação, que lá não aparece.
+- **Provas e limites honestos:** prova da Linha do Tempo em 142
+  verificações (7 novas: painel recolhido persistido, chips sem
+  corte, era/rota combinando nas 17 eras × 7 rotas e estados
+  salvos desencontrados) e `npm run check` inteiro verde.
+  Preparado localmente, aguardando aprovação dele para publicar;
+  nada enviado ao GitHub, sem deploy e sem SQL nesta etapa.
+  **Não testado:** a web e o celular de Genildo — painel
+  recolhido, chips inteiros e era/rota no aparelho só o olho
+  dele prova.

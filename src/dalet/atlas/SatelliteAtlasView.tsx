@@ -7,6 +7,7 @@ import React, {
 } from 'react';
 import type { DaletDestino } from '../core/destinos';
 import {
+  booleanValue,
   loadPersistedValue,
   oneOf,
   persistValue,
@@ -52,6 +53,8 @@ import {
   ATLAS_ERAS,
   ATLAS_EVENTS,
   eraForMapId,
+  reconciliarEraRota,
+  rotasAnimaveisDaEra,
   getCityProfile,
   type AtlasEra,
   type AtlasEraId,
@@ -315,6 +318,60 @@ const FALLBACK_STYLE: StyleSpecification = {
   ],
 };
 
+/** Chave da escolha recolhido/expandido do controle da rota. */
+const PAINEL_ROTA_STORAGE_KEY = 'dalet_linha_tempo_painel_rota_v1';
+
+/**
+ * Escolha inicial do mapa já reconciliada. No modo Linha do Tempo,
+ * era salva e rota salva podem vir desencontradas (a era vinha do
+ * Atlas e a rota era um padrão fixo: "Igreja em Atos" com a rota
+ * "Abraão", verificação ao vivo de 18 dez 2026). A era salva manda
+ * e a rota é ajustada para uma rota dela — ou nula, se a era não
+ * tem rota animável. Fora da Linha do Tempo, nada muda no Atlas.
+ */
+function escolhaInicialMapa(
+  modoLinhaTempo: boolean,
+  initialFocus: SatelliteAtlasInitialFocus | null | undefined,
+): { mapId: string; eraId: AtlasEraId; rotaId: string | null } {
+  const mapIdsValidos = ['paulo', ...ALL_JOURNEYS.map((journey) => journey.id)];
+  if (initialFocus) {
+    const rotaCandidata =
+      initialFocus.mapId === 'paulo' ? 'paulo-1' : initialFocus.mapId;
+    const reconciliada = reconciliarEraRota(
+      eraForMapId(initialFocus.mapId),
+      rotaCandidata,
+    );
+    return {
+      mapId: initialFocus.mapId,
+      eraId: reconciliada.eraId,
+      rotaId: reconciliada.rotaId,
+    };
+  }
+  const mapIdSalvo = loadPersistedValue(
+    'dalet_atlas_mapa_v1',
+    'paulo',
+    oneOf(mapIdsValidos),
+  );
+  const eraSalva = loadPersistedValue(
+    'dalet_atlas_epoca_v1',
+    eraForMapId(mapIdSalvo),
+    oneOf(ATLAS_ERAS.map((era) => era.id)),
+  );
+  const rotaCandidata = mapIdSalvo === 'paulo' ? 'paulo-1' : mapIdSalvo;
+  if (!modoLinhaTempo) {
+    return { mapId: mapIdSalvo, eraId: eraSalva, rotaId: rotaCandidata };
+  }
+  const reconciliada = reconciliarEraRota(eraSalva, rotaCandidata);
+  const era = ATLAS_ERAS.find((item) => item.id === reconciliada.eraId);
+  return {
+    // Era com rota: o mapa selecionado é o da era. Era sem rota:
+    // mantém o mapa salvo, para o Atlas reabrir como o usuário deixou.
+    mapId: era?.mapIds[0] ?? mapIdSalvo,
+    eraId: reconciliada.eraId,
+    rotaId: reconciliada.rotaId,
+  };
+}
+
 export function SatelliteAtlasView({
   onOpenPassage,
   modoLinhaTempo = false,
@@ -332,33 +389,18 @@ export function SatelliteAtlasView({
   // Época e rota lembradas neste aparelho; um enquadramento pedido
   // por outra tela (initialFocus) manda na abertura sem apagar a
   // escolha salva — ela só muda quando o usuário troca aqui.
+  const [escolhaInicial] = useState(() =>
+    escolhaInicialMapa(modoLinhaTempo, initialFocus),
+  );
   const [selectedMapId, setSelectedMapIdState] = useState<string>(
-    () =>
-      initialFocus?.mapId ??
-      loadPersistedValue(
-        'dalet_atlas_mapa_v1',
-        'paulo',
-        oneOf(['paulo', ...ALL_JOURNEYS.map((journey) => journey.id)]),
-      ),
+    () => escolhaInicial.mapId,
   );
   const setSelectedMapId = (mapId: string) => {
     setSelectedMapIdState(mapId);
     persistValue('dalet_atlas_mapa_v1', mapId);
   };
-  const [eraId, setEraIdState] = useState<AtlasEraId>(() =>
-    initialFocus
-      ? eraForMapId(initialFocus.mapId)
-      : loadPersistedValue(
-          'dalet_atlas_epoca_v1',
-          eraForMapId(
-            loadPersistedValue(
-              'dalet_atlas_mapa_v1',
-              'paulo',
-              oneOf(['paulo', ...ALL_JOURNEYS.map((journey) => journey.id)]),
-            ),
-          ),
-          oneOf(ATLAS_ERAS.map((era) => era.id)),
-        ),
+  const [eraId, setEraIdState] = useState<AtlasEraId>(
+    () => escolhaInicial.eraId,
   );
   const setEraId = (nextEraId: AtlasEraId) => {
     setEraIdState(nextEraId);
@@ -389,14 +431,26 @@ export function SatelliteAtlasView({
   // Animação da rota (modo Linha do Tempo): progresso 0–1 sobre a
   // rota única visível, câmera seguindo o viajante até o usuário
   // arrastar o mapa — aí a câmera solta e o botão retoma.
-  const [animRotaId, setAnimRotaId] = useState<string>('abraao');
+  // Rota da animação já combinando com a era ao abrir; nula quando
+  // a era não tem rota animável (estado honesto no painel).
+  const [animRotaId, setAnimRotaId] = useState<string | null>(
+    () => escolhaInicial.rotaId,
+  );
   const [animTocando, setAnimTocando] = useState(false);
   const [animVelocidadeIdx, setAnimVelocidadeIdx] = useState(2);
   const [animProgresso, setAnimProgresso] = useState(0);
   const [animCameraSeguindo, setAnimCameraSeguindo] = useState(true);
-  // Controle da animação bem discreto e recolhível (print da web,
-  // 18 dez 2026): um controle só, pequeno, sem tapar o mapa.
-  const [animPainelAberto, setAnimPainelAberto] = useState(true);
+  // Controle da animação bem discreto (verificação ao vivo, 18 dez
+  // 2026): abre RECOLHIDO e pequeno — só tocar/pausar e abrir o
+  // controle — e expande só quando o usuário toca. A escolha
+  // persiste como ele deixar (regra de 17 dez 2026).
+  const [animPainelAberto, setAnimPainelAbertoState] = useState<boolean>(() =>
+    loadPersistedValue(PAINEL_ROTA_STORAGE_KEY, false, booleanValue),
+  );
+  const setAnimPainelAberto = (aberto: boolean) => {
+    setAnimPainelAbertoState(aberto);
+    persistValue(PAINEL_ROTA_STORAGE_KEY, aberto);
+  };
   const animUltimoEstadoRef = useRef(0);
   const animUltimoDesenhoRef = useRef(0);
   const animUltimaCameraRef = useRef(0);
@@ -470,9 +524,12 @@ export function SatelliteAtlasView({
         : visibleJourneys[0].subtitle;
 
   /* --- Animação da rota no próprio mapa (linha do tempo) --- */
-  const animJourney = modoLinhaTempo
-    ? (ALL_JOURNEYS.find((journey) => journey.id === animRotaId) ?? ALL_JOURNEYS[0])
-    : null;
+  // Só anima rota que pertence à era atual: era sem rota animável
+  // não mostra a rota anterior como se fosse dela.
+  const animJourney =
+    modoLinhaTempo && animRotaId && rotasAnimaveisDaEra(era).includes(animRotaId)
+      ? (ALL_JOURNEYS.find((journey) => journey.id === animRotaId) ?? null)
+      : null;
   const animGeometria = useMemo(() => {
     if (!animJourney) return null;
     const pontos = smoothRoutePoints(animJourney.stops);
@@ -564,14 +621,15 @@ export function SatelliteAtlasView({
           center: viajante,
           // Desloca o centro para a direita/baixo: o viajante e os
           // rótulos das paradas não ficam sob o painel de animação.
-          offset: window.innerWidth >= 640 ? [150, 40] : [0, 70],
+          offset:
+            animPainelAberto && window.innerWidth >= 640 ? [150, 40] : [0, 70],
           zoom: Math.max(map.getZoom(), 5.4),
           duration: 170,
           easing: (t: number) => t,
         });
       }
     },
-    [animJourney, animGeometria],
+    [animJourney, animGeometria, animPainelAberto],
   );
   const desenharAnimacaoRef = useRef(desenharAnimacao);
   desenharAnimacaoRef.current = desenharAnimacao;
@@ -620,6 +678,17 @@ export function SatelliteAtlasView({
   useEffect(() => {
     if (!animTocando) desenharAnimacao(animProgresso);
   }, [animProgresso, animTocando, basemap, mapReady, desenharAnimacao]);
+
+  // Era sem rota animável: apaga o traço e o viajante da rota
+  // anterior, para o mapa não fingir uma animação daquela era.
+  useEffect(() => {
+    if (!modoLinhaTempo || animJourney) return;
+    setAnimTocando(false);
+    const source = mapRef.current?.getSource('dalet-animacao') as
+      | { setData: (d: unknown) => void }
+      | undefined;
+    source?.setData({ type: 'FeatureCollection', features: [] });
+  }, [modoLinhaTempo, animJourney, mapReady, basemap]);
 
   useEffect(() => {
     if (!animJourney || animParadaRef.current === animParadaIdx) return;
@@ -688,15 +757,41 @@ export function SatelliteAtlasView({
 
   useEffect(() => {
     if (!controleNonce) return;
-    if (eraControladaId && ATLAS_ERAS.some((e) => e.id === eraControladaId)) {
-      setEraId(eraControladaId as AtlasEraId);
-    }
-    if (rotaControladaId && (rotaControladaId === 'paulo' || ALL_JOURNEYS.some((m) => m.id === rotaControladaId))) {
-      setSelectedMapId(rotaControladaId);
-      setAnimRotaId(rotaControladaId === 'paulo' ? 'paulo-1' : rotaControladaId);
-      if (rotaControladaId !== 'paulo') {
-        setEraId(eraForMapId(rotaControladaId));
-      }
+    // Pedido de fora (filtro de era, evento com rota, "Ver no
+    // mapa"): era e rota aplicadas juntas, sempre combinando.
+    const rotaPedida =
+      rotaControladaId &&
+      (rotaControladaId === 'paulo' ||
+        ALL_JOURNEYS.some((m) => m.id === rotaControladaId))
+        ? rotaControladaId === 'paulo'
+          ? 'paulo-1'
+          : rotaControladaId
+        : null;
+    const eraPedida =
+      eraControladaId && ATLAS_ERAS.some((e) => e.id === eraControladaId)
+        ? (eraControladaId as AtlasEraId)
+        : null;
+    if (rotaPedida) {
+      // Rota pedida manda na era — salvo quando ela já pertence à
+      // era pedida (o Êxodo dentro de Conquista, por exemplo).
+      const eraDestino =
+        eraPedida &&
+        rotasAnimaveisDaEra(
+          ATLAS_ERAS.find((e) => e.id === eraPedida) ?? ATLAS_ERAS[12],
+        ).includes(rotaPedida)
+          ? eraPedida
+          : eraForMapId(rotaPedida);
+      const reconciliada = reconciliarEraRota(eraDestino, rotaPedida);
+      setEraId(reconciliada.eraId);
+      setAnimRotaId(reconciliada.rotaId);
+      setSelectedMapId(rotaControladaId as string);
+    } else if (eraPedida) {
+      const reconciliada = reconciliarEraRota(eraPedida, animRotaId);
+      setEraId(reconciliada.eraId);
+      setAnimRotaId(reconciliada.rotaId);
+      const eraDestino = ATLAS_ERAS.find((e) => e.id === eraPedida);
+      if (eraDestino?.mapIds[0]) setSelectedMapId(eraDestino.mapIds[0]);
+      if (!reconciliada.rotaId) setAnimTocando(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [controleNonce]);
@@ -716,9 +811,13 @@ export function SatelliteAtlasView({
       {
         // Espaço para os controles de cima e o cartão inferior.
         padding: modoLinhaTempo
-          ? wide
-            ? { top: 180, bottom: 64, left: 316, right: 84 }
-            : { top: 200, bottom: 64, left: 36, right: 84 }
+          ? animPainelAberto
+            ? wide
+              ? { top: 180, bottom: 64, left: 316, right: 84 }
+              : { top: 200, bottom: 64, left: 36, right: 84 }
+            : // Painel recolhido e pequeno: enquadramento quase
+              // centrado, sem reservar a faixa do painel expandido.
+              { top: 84, bottom: 64, left: 36, right: 84 }
           : wide
             ? { top: 64, bottom: 96, left: 56, right: 72 }
             : { top: 64, bottom: 96, left: 32, right: 72 },
@@ -726,7 +825,7 @@ export function SatelliteAtlasView({
         duration: animate ? 650 : 0,
       },
     );
-  }, [modoLinhaTempo]);
+  }, [modoLinhaTempo, animPainelAberto]);
 
   const applyBasemap = useCallback((mode: BasemapMode) => {
     const map = mapRef.current;
@@ -1288,6 +1387,14 @@ export function SatelliteAtlasView({
   const sincronizarAnimacaoComParada = (stop: MapStop, journey: JourneyMap) => {
     if (!modoLinhaTempo) return;
     setAnimRotaId(journey.id);
+    // Era e rota andam juntas também ao tocar num ponto de outra
+    // rota: a era do painel e o filtro acompanham a parada.
+    const eraDaParada = rotasAnimaveisDaEra(era).includes(journey.id)
+      ? era.id
+      : eraForMapId(journey.id);
+    setEraId(eraDaParada);
+    setSelectedMapId(journey.id);
+    onEraSelecionada?.(eraDaParada);
     const idx = journey.stops.findIndex(
       (item) => item.name === stop.name && item.lat === stop.lat && item.lon === stop.lon,
     );
@@ -1361,6 +1468,7 @@ export function SatelliteAtlasView({
       fittedForRef.current = `${nextEraId}:${result.journey.id}`;
       setEraId(nextEraId);
       setSelectedMapId(result.journey.id);
+      setAnimRotaId(result.journey.id);
     }
     focusStop(result.stop, result.journey);
   };
@@ -1420,17 +1528,30 @@ export function SatelliteAtlasView({
     setSelected(null);
     setSelectedPlace(null);
     setOpenPanel(null);
+    // Era escolhida aponta a rota dela (mantendo a atual quando ela
+    // já pertence à era, como uma viagem de Paulo em Atos); era
+    // sem rota animável pausa e limpa a rota do painel.
+    const reconciliada = reconciliarEraRota(next.id, animRotaId);
+    setAnimRotaId(reconciliada.rotaId);
+    if (!reconciliada.rotaId) setAnimTocando(false);
     if (next.mapIds[0]) {
       setSelectedMapId(next.mapIds[0]);
-      setAnimRotaId(next.mapIds[0] === 'paulo' ? 'paulo-1' : next.mapIds[0]);
     }
   };
 
   const selectRoute = (mapId: string) => {
     setSelectedMapId(mapId);
-    setAnimRotaId(mapId === 'paulo' ? 'paulo-1' : mapId);
+    const rotaId = mapId === 'paulo' ? 'paulo-1' : mapId;
+    setAnimRotaId(rotaId);
     onRotaSelecionada?.(mapId);
-    setEraId(eraForMapId(mapId));
+    // Rota escolhida aponta a era dela — sem sair da era atual
+    // quando a rota já pertence a ela (Êxodo em Conquista). A era
+    // volta para o filtro da vista: uma escolha só.
+    const eraDestino = rotasAnimaveisDaEra(era).includes(rotaId)
+      ? era.id
+      : eraForMapId(mapId);
+    setEraId(eraDestino);
+    if (modoLinhaTempo) onEraSelecionada?.(eraDestino);
     setSelected(null);
     setSelectedPlace(null);
     setOpenPanel(null);
@@ -1440,6 +1561,12 @@ export function SatelliteAtlasView({
   const openTimelineEvent = (event: AtlasTimelineEvent) => {
     setEraId(event.eraId);
     setSelectedMapId(event.mapId);
+    setAnimRotaId(
+      reconciliarEraRota(
+        event.eraId,
+        event.mapId === 'paulo' ? 'paulo-1' : event.mapId,
+      ).rotaId,
+    );
     setSelectedPlace(null);
     setOpenPanel(null);
     mapRef.current?.flyTo({
@@ -1490,6 +1617,16 @@ export function SatelliteAtlasView({
     if (next) focusStop(next, selected.journey);
   };
 
+  const alternarAnimacao = () => {
+    if (!animJourney) return;
+    if (!animTocando && animProgressoRef.current >= 1) {
+      animProgressoRef.current = 0;
+      setAnimProgresso(0);
+    }
+    setAnimCameraSeguindo(true);
+    setAnimTocando(!animTocando);
+  };
+
   const retry = () => {
     setNotice(null);
     setAttempt((value) => value + 1);
@@ -1517,36 +1654,55 @@ export function SatelliteAtlasView({
 
         {modoLinhaTempo ? (
           <div
-            className="absolute left-2 top-2 z-30 w-[min(288px,calc(100%-84px))] rounded-2xl border border-black/10 bg-white/95 p-2 shadow-xl backdrop-blur sm:left-3 sm:top-3"
+            className={`absolute left-2 top-2 z-30 rounded-2xl border border-black/10 bg-white/95 p-1.5 shadow-xl backdrop-blur sm:left-3 sm:top-3 ${
+              animPainelAberto ? 'w-[min(288px,calc(100%-84px))] p-2' : 'w-auto'
+            }`}
             onClick={(event) => event.stopPropagation()}
           >
             <style>{`@keyframes dalet-viajante-pulso{0%{transform:scale(0.55);opacity:0.7}70%{transform:scale(1.5);opacity:0}100%{transform:scale(1.5);opacity:0}}.dalet-viajante-anel{animation:dalet-viajante-pulso 1.6s ease-out infinite}@media (prefers-reduced-motion: reduce){.dalet-viajante-anel{animation:none}}`}</style>
-            {/* Um controle só, bem discreto e recolhível (print da
-                web, 18 dez 2026): era, rota, tocar/pausar,
-                velocidade e parada — sem o card de baixo e sem
-                tapar o mapa. A ficha completa abre ao tocar no
-                ponto. */}
+            {/* Um controle só, bem discreto (verificação ao vivo,
+                18 dez 2026): abre recolhido e pequeno — só
+                tocar/pausar e abrir o controle — e expande só
+                quando o usuário toca, com a escolha persistida.
+                Expandido: era, rotas, progresso, velocidade e
+                parada, sem o card de baixo e sem tapar o mapa.
+                A ficha completa abre ao tocar no ponto. */}
             <div className="flex items-center gap-1.5">
-              <label className="sr-only" htmlFor="dalet-era-mapa">
-                Era no mapa
-              </label>
-              <select
-                id="dalet-era-mapa"
-                value={eraId}
-                onChange={(event) => {
-                  const proxima = ATLAS_ERAS.find(
-                    (item) => item.id === event.target.value,
-                  );
-                  if (proxima) selectEra(proxima);
-                }}
-                className="h-9 min-w-0 flex-1 rounded-full border border-stone-300 bg-white px-2 text-xs font-bold text-stone-800"
-              >
-                {ATLAS_ERAS.map((item) => (
-                  <option key={item.id} value={item.id}>
-                    {item.label}
-                  </option>
-                ))}
-              </select>
+              {!animPainelAberto && animJourney ? (
+                <button
+                  type="button"
+                  aria-label={animTocando ? 'Pausar animação da rota' : 'Tocar animação da rota'}
+                  onClick={alternarAnimacao}
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white shadow"
+                  style={{ backgroundColor: animJourney.color }}
+                >
+                  {animTocando ? <Pause size={16} /> : <Play size={16} />}
+                </button>
+              ) : null}
+              {animPainelAberto ? (
+                <>
+                  <label className="sr-only" htmlFor="dalet-era-mapa">
+                    Era no mapa
+                  </label>
+                  <select
+                    id="dalet-era-mapa"
+                    value={eraId}
+                    onChange={(event) => {
+                      const proxima = ATLAS_ERAS.find(
+                        (item) => item.id === event.target.value,
+                      );
+                      if (proxima) selectEra(proxima);
+                    }}
+                    className="h-9 min-w-0 flex-1 rounded-full border border-stone-300 bg-white px-2 text-xs font-bold text-stone-800"
+                  >
+                    {ATLAS_ERAS.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.label}
+                      </option>
+                    ))}
+                  </select>
+                </>
+              ) : null}
               <button
                 type="button"
                 aria-expanded={animPainelAberto}
@@ -1555,7 +1711,7 @@ export function SatelliteAtlasView({
                     ? 'Recolher o controle da rota'
                     : 'Abrir o controle da rota'
                 }
-                onClick={() => setAnimPainelAberto((valor) => !valor)}
+                onClick={() => setAnimPainelAberto(!animPainelAberto)}
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-stone-300 bg-white text-stone-800"
               >
                 {animPainelAberto ? (
@@ -1565,10 +1721,12 @@ export function SatelliteAtlasView({
                 )}
               </button>
             </div>
-            {animPainelAberto && animJourney && animParada ? (
+            {animPainelAberto ? (
               <>
+                {/* Chips quebrando linha: nenhum cortado na borda
+                    do painel, em nenhuma largura. */}
                 <div
-                  className="mt-1.5 flex flex-nowrap gap-1 overflow-x-auto pb-0.5"
+                  className="mt-1.5 flex flex-wrap gap-1"
                   role="group"
                   aria-label="Escolher a rota para animar"
                 >
@@ -1576,19 +1734,14 @@ export function SatelliteAtlasView({
                     <button
                       key={journey.id}
                       type="button"
-                      aria-pressed={journey.id === animJourney.id}
-                      onClick={() => {
-                        setAnimRotaId(journey.id);
-                        setSelectedMapId(journey.id);
-                        setEraId(eraForMapId(journey.id));
-                        setSelected(null);
-                      }}
+                      aria-pressed={journey.id === animJourney?.id}
+                      onClick={() => selectRoute(journey.id)}
                       className="flex min-h-[32px] shrink-0 items-center gap-1.5 rounded-full border px-2 text-[11px] font-bold"
                       style={{
                         borderColor: journey.color,
                         background:
-                          journey.id === animJourney.id ? journey.color : '#ffffff',
-                        color: journey.id === animJourney.id ? '#ffffff' : '#292524',
+                          journey.id === animJourney?.id ? journey.color : '#ffffff',
+                        color: journey.id === animJourney?.id ? '#ffffff' : '#292524',
                       }}
                     >
                       <span
@@ -1596,25 +1749,20 @@ export function SatelliteAtlasView({
                         className="inline-block h-[5px] w-3.5 rounded-full"
                         style={{
                           background:
-                            journey.id === animJourney.id ? '#ffffff' : journey.color,
+                            journey.id === animJourney?.id ? '#ffffff' : journey.color,
                         }}
                       />
                       {journey.shortTitle}
                     </button>
                   ))}
                 </div>
+                {animJourney && animParada ? (
+                  <>
                 <div className="mt-1 flex items-center gap-1.5">
                   <button
                     type="button"
                     aria-label={animTocando ? 'Pausar animação da rota' : 'Tocar animação da rota'}
-                    onClick={() => {
-                      if (!animTocando && animProgressoRef.current >= 1) {
-                        animProgressoRef.current = 0;
-                        setAnimProgresso(0);
-                      }
-                      setAnimCameraSeguindo(true);
-                      setAnimTocando(!animTocando);
-                    }}
+                    onClick={alternarAnimacao}
                     className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white shadow"
                     style={{ backgroundColor: animJourney.color }}
                   >
@@ -1684,6 +1832,13 @@ export function SatelliteAtlasView({
                     </button>
                   )}
                 </div>
+                  </>
+                ) : (
+                  <p className="mt-1.5 text-xs font-semibold leading-snug text-stone-700">
+                    Nesta era o mapa enquadra a região do relato, sem
+                    rota animável. Escolha uma rota acima para animar.
+                  </p>
+                )}
               </>
             ) : null}
           </div>

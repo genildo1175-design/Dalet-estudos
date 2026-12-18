@@ -212,3 +212,37 @@ export function eraForMapId(mapId: string): AtlasEraId {
   if (mapId === 'jesus') return 'jesus';
   return 'atos';
 }
+
+/** As quatro viagens de Paulo, na ordem da animação. */
+export const ROTAS_PAULO = ['paulo-1', 'paulo-2', 'paulo-3', 'paulo-roma'];
+
+/**
+ * Rotas animáveis de uma era (ids de journeyMaps), com 'paulo'
+ * expandido nas quatro viagens. Era sem rota devolve lista vazia:
+ * o mapa enquadra a região do relato, sem traçado fingido.
+ */
+export function rotasAnimaveisDaEra(era: AtlasEra): string[] {
+  return era.mapIds.flatMap((mapId) =>
+    mapId === 'paulo' ? ROTAS_PAULO : [mapId],
+  );
+}
+
+/**
+ * Era e rota sempre combinando (verificação ao vivo, 18 dez 2026:
+ * o painel mostrava "Igreja em Atos" com a rota "Abraão"). A era
+ * escolhida manda: rota que pertence a ela fica (inclusive o Êxodo
+ * compartilhado entre Êxodo e Conquista); rota de outra era é
+ * trocada pela primeira rota da era; era sem rota animável devolve
+ * rota nula, para o painel dizer isso em vez de mostrar a rota
+ * anterior como se fosse daquela era.
+ */
+export function reconciliarEraRota(
+  eraId: string,
+  rotaId: string | null,
+): { eraId: AtlasEraId; rotaId: string | null } {
+  const era = ATLAS_ERAS.find((item) => item.id === eraId) ?? ATLAS_ERAS[12];
+  const rotas = rotasAnimaveisDaEra(era);
+  if (rotas.length === 0) return { eraId: era.id, rotaId: null };
+  if (rotaId && rotas.includes(rotaId)) return { eraId: era.id, rotaId };
+  return { eraId: era.id, rotaId: rotas[0] };
+}

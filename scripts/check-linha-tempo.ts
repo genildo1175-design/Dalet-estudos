@@ -281,7 +281,8 @@ check('leveza de imagem: atual já, seguinte pré-carregado, resto preguiçoso',
   perspectiva.includes('imagemDoEvento(seguinte)') &&
   perspectiva.includes("loading={principal ? 'eager' : 'lazy'}"));
 check('sobreposições corrigidas: animação acima, seletor sem cobrir a rota, rodapé inteiro',
-  atlas.includes('z-30 w-[min(288px') &&
+  atlas.includes('z-30 rounded-2xl') &&
+  atlas.includes('w-[min(288px,calc(100%-84px))]') &&
   atlas.includes('{!modoLinhaTempo ? (') &&
   atlas.includes('whitespace-normal break-words') &&
   !perspectiva.includes('stroke="#e9bc4f"'));
@@ -363,10 +364,11 @@ check('vizinhos lado a lado, menores e apagados, sem giro',
   !perspectiva.includes('rotateY'));
 check('painel do mapa compacto e câmera fora da zona dos rótulos',
   atlas.includes('w-[min(288px,calc(100%-84px))]') &&
-  atlas.includes('flex flex-nowrap gap-1 overflow-x-auto') &&
+  atlas.includes('flex flex-wrap gap-1') &&
+  !atlas.includes('flex flex-nowrap gap-1 overflow-x-auto') &&
   !atlas.includes('max-h-[17dvh]') &&
   atlas.includes('left: 316') &&
-  atlas.includes('offset: window.innerWidth >= 640 ? [150, 40] : [0, 70]'));
+  atlas.includes('animPainelAberto && window.innerWidth >= 640 ? [150, 40] : [0, 70]'));
 
 /* Fundo, card enxuto e assunto aberto (18 dez 2026, 02:34) */
 check('fundo da tela: cena de Genildo sem dizeres, com overlay escuro',
@@ -724,7 +726,7 @@ check('web sem texto de apresentação, do título aos controles sem rolar',
   perspectiva.includes('sm:h-[clamp(300px,calc(100dvh-420px),440px)]') &&
   52 + 40 + 40 + 36 + 32 + 380 + 44 + 36 <= 800);
 check('mapa limpo: um controle discreto e recolhível, sem card de baixo',
-  atlas.includes('Um controle só, bem discreto e recolhível') &&
+  atlas.includes('Um controle só, bem discreto (verificação ao vivo,') &&
   atlas.includes('animPainelAberto') &&
   atlas.includes('Recolher o controle da rota') &&
   atlas.includes('id="dalet-era-mapa"') &&
@@ -758,5 +760,61 @@ check('mapa só carrega no modelo Mapa, preguiçoso e compartilhado',
   vista.includes("modelo === 'mapa'") &&
   !textosPasta.includes('maplibre') &&
   !textosPasta.includes('SatelliteAtlasView'));
+
+/* Painel recolhido e era/rota combinando (verificação, 12:13) */
+check('painel da rota abre recolhido e pequeno, escolha persistida',
+  atlas.includes("PAINEL_ROTA_STORAGE_KEY = 'dalet_linha_tempo_painel_rota_v1'") &&
+  atlas.includes('loadPersistedValue(PAINEL_ROTA_STORAGE_KEY, false, booleanValue)') &&
+  atlas.includes('persistValue(PAINEL_ROTA_STORAGE_KEY, aberto)') &&
+  atlas.includes('abre RECOLHIDO e pequeno') &&
+  atlas.includes("animPainelAberto ? 'w-[min(288px,calc(100%-84px))] p-2' : 'w-auto'") &&
+  atlas.includes('{!animPainelAberto && animJourney ? (') &&
+  atlas.includes('Abrir o controle da rota'));
+check('chips de rota sem corte: quebram linha dentro do painel',
+  atlas.includes('Chips quebrando linha: nenhum cortado na borda') &&
+  atlas.includes('className="mt-1.5 flex flex-wrap gap-1"') &&
+  !atlas.includes('flex-nowrap gap-1 overflow-x-auto'));
+check('era e rota sempre combinando nas 17 eras e 7 rotas',
+  atlasTimeline.ATLAS_ERAS.every((era) =>
+    [null, 'abraao', 'exodo', 'jesus', 'paulo-1', 'paulo-2', 'paulo-3',
+     'paulo-roma', 'paulo', 'rota-inventada'].every((rota) => {
+      const r = atlasTimeline.reconciliarEraRota(era.id, rota);
+      const rotas = atlasTimeline.rotasAnimaveisDaEra(era);
+      return r.eraId === era.id &&
+        (rotas.length === 0
+          ? r.rotaId === null
+          : r.rotaId !== null && rotas.includes(r.rotaId));
+    })));
+check('reconciliação: era salva manda, Êxodo em Conquista fica, sem rota é nula',
+  atlasTimeline.reconciliarEraRota('atos', 'abraao').rotaId === 'paulo-1' &&
+  atlasTimeline.reconciliarEraRota('atos', 'paulo-3').rotaId === 'paulo-3' &&
+  atlasTimeline.reconciliarEraRota('conquista', 'exodo').rotaId === 'exodo' &&
+  atlasTimeline.reconciliarEraRota('patriarcas', 'paulo-2').rotaId === 'abraao' &&
+  atlasTimeline.reconciliarEraRota('juizes', 'abraao').rotaId === null &&
+  atlasTimeline.ATLAS_ERAS.filter((e) => e.mapIds.length === 0).length === 12);
+check('cada uma das 7 rotas pertence à era que ela aponta',
+  ['abraao', 'exodo', 'jesus', 'paulo-1', 'paulo-2', 'paulo-3', 'paulo-roma']
+    .every((rota) => {
+      const era = atlasTimeline.ATLAS_ERAS.find(
+        (e) => e.id === atlasTimeline.eraForMapId(rota));
+      return era !== undefined &&
+        atlasTimeline.rotasAnimaveisDaEra(era).includes(rota);
+    }));
+check('todos os caminhos de escolha reconciliam era e rota',
+  atlas.includes('escolhaInicialMapa(modoLinhaTempo, initialFocus)') &&
+  atlas.includes('reconciliarEraRota(eraSalva, rotaCandidata)') &&
+  atlas.includes('reconciliarEraRota(eraPedida, animRotaId)') &&
+  atlas.includes('reconciliarEraRota(eraDestino, rotaPedida)') &&
+  atlas.includes('reconciliarEraRota(next.id, animRotaId)') &&
+  atlas.includes('onClick={() => selectRoute(journey.id)}') &&
+  atlas.includes('const eraDaParada') &&
+  atlas.includes('setAnimRotaId(result.journey.id)') &&
+  atlas.includes('rotasAnimaveisDaEra(era).includes(animRotaId)'));
+check('era sem rota: estado honesto, sem traço nem viajante da anterior',
+  atlas.includes('sem') &&
+  atlas.includes('rota animável. Escolha uma rota acima para animar.') &&
+  atlas.includes('apaga o traço e o viajante da rota') &&
+  atlas.includes("source?.setData({ type: 'FeatureCollection', features: [] })") &&
+  !atlas.includes("useState<string>('abraao')"));
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);
