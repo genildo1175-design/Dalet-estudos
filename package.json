@@ -13,7 +13,7 @@
     "tipos": "tsc --noEmit",
     "fronteiras": "node scripts/check-fronteiras.mjs",
     "fronteiras:baseline": "node scripts/check-fronteiras.mjs --write-baseline",
-    "check": "npm run fronteiras && npm run servidor && npm run portal && npm run strong && npm run referencias && npm run destinos && npm run semantica && npm run modo && npm run biblioteca && npm run comentarios && npm run henry && npm run cores && npm run leitura && npm run persistencia && npm run audio && npm run caderno && npm run lint && npm run build",
+    "check": "npm run fronteiras && npm run servidor && npm run portal && npm run strong && npm run referencias && npm run destinos && npm run semantica && npm run modo && npm run biblioteca && npm run comentarios && npm run henry && npm run cores && npm run leitura && npm run persistencia && npm run audio && npm run caderno && npm run linha-tempo && npm run lint && npm run build",
     "servidor": "node scripts/check-servidor.mjs",
     "portal": "tsx scripts/check-portal-dados.ts",
     "referencias": "tsx scripts/check-referencias.ts",
@@ -28,7 +28,8 @@
     "leitura": "tsx scripts/check-leitura-aa.ts",
     "persistencia": "tsx scripts/check-persistencia.ts",
     "audio": "tsx scripts/check-audio-continuo.ts",
-    "caderno": "tsx scripts/check-caderno.ts"
+    "caderno": "tsx scripts/check-caderno.ts",
+    "linha-tempo": "tsx scripts/check-linha-tempo.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

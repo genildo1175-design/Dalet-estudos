@@ -1,12 +1,13 @@
 import { useMemo } from 'react';
-import { ChronologyWorkspaceView } from '../chronology/ChronologyWorkspaceView';
-import { createChronologyProvider } from '../chronology/chronologyProvider';
-import type { ChronologyHostBridge } from '../chronology/contracts';
+import { LinhaDoTempoView } from '../linha-do-tempo/LinhaDoTempoView';
+import type { PonteLinhaTempo } from '../linha-do-tempo/contracts';
 import type { DaletModuleProps } from '../types/navigation';
 
 /**
- * Adaptador fino do micronúcleo independente Cronologia Bíblica.
- * Comunica-se exclusivamente por contratos sem alterar CORE ou módulos existentes.
+ * Adaptador fino da Linha do Tempo (pasta isolada `linha-do-tempo/`).
+ * Só traduz as props do aplicativo para o contrato da pasta:
+ * abrir versículo no Leitor e o destino `evento:<id>` da busca
+ * universal (ids antigos dos 14 marcos continuam valendo).
  */
 export default function CronologiaBiblicaModule({
   onSelectTool,
@@ -15,23 +16,21 @@ export default function CronologiaBiblicaModule({
   initialDestino,
   destinoRequestNonce,
 }: DaletModuleProps) {
-  const provider = useMemo(() => createChronologyProvider(), []);
-
-  const hostBridge = useMemo<ChronologyHostBridge>(
+  const ponte = useMemo<PonteLinhaTempo>(
     () => ({
-      openVerseInReader: ({ bookName, chapter, verse, eventTitle }) => {
+      abrirVersiculo: (referencia, tituloEvento) => {
         onSelectTool({
-          id: `cro-ref-${bookName}-${chapter}-${verse}`,
-          code: 'CRO-REF',
-          title: `${bookName} ${chapter}:${verse}`,
-          category: 'Cronologia Bíblica',
-          summary: `Marco cronológico "${eventTitle}" aberto no Leitor Bíblico.`,
-          availabilityLabel: 'Via Cronologia Bíblica',
+          id: `lt-ref-${referencia.bookName}-${referencia.chapter}-${referencia.verse}`,
+          code: 'LT-REF',
+          title: `${referencia.bookName} ${referencia.chapter}:${referencia.verse}`,
+          category: 'Linha do Tempo',
+          summary: `Evento "${tituloEvento}" aberto no Leitor Bíblico.`,
+          availabilityLabel: 'Via Linha do Tempo',
           iconName: 'clock',
           targetModuleId: 'leitura-biblica',
           contextNotes: [
-            `Marco histórico: ${eventTitle}`,
-            `Referência bíblica selecionada: ${bookName} ${chapter}:${verse}`,
+            `Evento da linha do tempo: ${tituloEvento}`,
+            `Referência bíblica selecionada: ${referencia.rotulo}`,
           ],
         });
         onOpenContextPanel();
@@ -42,11 +41,12 @@ export default function CronologiaBiblicaModule({
   );
 
   return (
-    <ChronologyWorkspaceView
-      provider={provider}
-      hostBridge={hostBridge}
-      initialDestino={initialDestino}
-      destinoRequestNonce={destinoRequestNonce}
+    <LinhaDoTempoView
+      ponte={ponte}
+      destinoEventoId={
+        initialDestino?.tipo === 'evento' ? initialDestino.id : null
+      }
+      destinoNonce={destinoRequestNonce}
     />
   );
 }

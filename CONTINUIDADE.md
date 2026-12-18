@@ -5007,3 +5007,86 @@ centro, as colunas laterais encolhiam ainda mais.
   **LOCAL** no ambiente
   anterior, aguardando aprovação própria para rodar, fora
   desta etapa.
+
+## Linha do Tempo nova — lote 0 + piloto PREPARADO LOCAL, aguardando aprovação para publicar (17 dez 2026, pedido de Genildo às 23:41 -03)
+
+- Pedido: remodelar a linha do tempo fraca (14 marcos até Paulo,
+  com bloqueio relatado no celular), juntando tudo — da criação
+  até a igreja hoje, patriarcas, juízes, reis, profetas, guerras,
+  profecias e exílio em detalhe — rápida, separada do núcleo,
+  desacoplada e isolada, com ilustrações e animações leves.
+  Desenho aprovado por Genildo; edição e teste locais autorizados,
+  **sem publicar**.
+- **Arquitetura isolada:** pasta nova `src/dalet/linha-do-tempo/`
+  (`contracts.ts`, `dados.ts`, `motor.ts`, `LinhaDoTempoView.tsx`,
+  `MapaDinamico.tsx`, `PerspectivaTempo.tsx`), sem importar core,
+  Atlas, Leitor ou banco e sem dependência nova. Comunicação só
+  pelo adaptador `modules/CronologiaBiblicaModule.tsx` (abrir
+  versículo no Leitor; destino `evento:<id>` da busca universal,
+  com os 14 ids antigos mapeados para eventos novos). Mesmo
+  módulo `cronologia-biblica` no registro, agora chamado "Linha
+  do Tempo Bíblica" — sem menu nem módulo duplicado. A cerca de
+  fronteiras reconhece `linha-do-tempo` como feature isolada.
+- **Causa do bloqueio antigo tratada:** a vista antiga dependia de
+  provider assíncrono com estado de carregamento e layouts largos
+  com rolagem horizontal. A nova usa dados locais síncronos (abre
+  sem esperar rede), página sem rolagem horizontal no celular e
+  só a faixa de eras rolando por dentro.
+- **Base única do piloto:** 17 eras (criação até hoje, com
+  Reforma e igreja atual sob selo de fonte histórica) e 84
+  eventos fichados com data/selo de certeza ("cerca de" quando
+  aproximada, debatida declarada), pessoas, lugares, referências
+  clicáveis, simultâneo, guerra e profecia quando houver. Todos
+  os juízes nomeados, reis do Norte (19) e do Sul (20, com
+  Atalia) listados, profetas maiores e menores com onde/quando,
+  deportações do exílio com quem foi para onde e onde estavam
+  Jeremias, Ezequiel e Daniel. Selo visível de piloto em expansão
+  onde a base ainda resume.
+- **Modelo Mapa dinâmico:** SVG leve com projeção própria, sem
+  MapLibre, sem vídeo e sem imagem externa; rota se desenhando
+  (stroke-dashoffset), marcador avançando, tocar/pausar,
+  velocidade com − e + (0,5×–4×), barra para arrastar, paradas
+  clicáveis com ficha e referência, terra sólida × mar tracejado
+  azul, selo de rota tradicional/debatida no Êxodo. Animação só
+  com transform/opacity/stroke via requestAnimationFrame, pausa
+  com a aba escondida e respeita `prefers-reduced-motion`
+  (avanço por paradas). Rotas: Abraão, Êxodo com 13 estações,
+  Jesus e as quatro viagens de Paulo — 7 rotas, 81 paradas,
+  coordenadas reaproveitadas das conferidas no Atlas e copiadas
+  para a pasta (desacoplado), traçado esquemático declarado.
+- **Modelo Perspectiva:** cena vem de frente aproximando e passa
+  para o lado ao avançar (CSS 3D transform/opacity), próximo/
+  anterior, clique, setas do teclado e arraste do dedo,
+  ilustração esquemática própria em SVG por era rotulada como
+  tal, título/data/fato central e ficha completa ao tocar.
+  Escolha do modelo persiste como o usuário deixou
+  (`dalet-linha-tempo-modelo-v1`). Filtro por era, busca sem
+  acento, lista de eventos e ficha com referências que abrem no
+  Leitor; alvos de toque de 44px ou mais.
+- **Arquivos da etapa:** os 6 da pasta nova,
+  `src/dalet/modules/CronologiaBiblicaModule.tsx` (adaptador),
+  `src/dalet/core/modulesRegistry.ts` (nome/descrição do mesmo
+  módulo), `scripts/check-linha-tempo.ts` (prova nova, ligada no
+  `npm run check`), `package.json`, `scripts/check-fronteiras.mjs`
+  (feature isolada) e esta seção. Sem SQL, conta, gasto, chave,
+  `.env`, `node_modules/`, `dist/`, prints, binários nem
+  `package-lock` na lista. A pasta antiga `chronology/` continua
+  existindo só porque busca universal e assistente ainda leem os
+  14 marcos dela; migrar esses leitores é lote seguinte.
+- **Provas e limites honestos:** `npm run check` inteiro verde
+  neste ambiente, com a prova nova da Linha do Tempo em 36
+  verificações (17 eras, cobertura de juízes/reis/profetas,
+  rotas/paradas/referências, isolamento da pasta, leveza sem
+  vídeo/MapLibre/imagem externa, persistência do modelo, ids
+  antigos e orçamentos de largura). Chunk do módulo no build:
+  78,27 kB (gzip 26,92 kB), preguiçoso fora do pacote inicial.
+  **Não testado:** prova visual em largura de celular e o celular
+  de Genildo — animação do mapa, perspectiva com o dedo, faixa
+  de eras e ficha só o olho dele prova. Publicação aprovada por
+  Genildo em 17 dez 2026 às 23:57 -03.
+- **Próximos lotes sugeridos:** ficha própria por rei/juiz/profeta,
+  campanhas de Josué e guerras no mapa animado, camadas
+  simultâneas (Israel × Judá × impérios), comparar sistemas de
+  cronologia, migrar busca/assistente para a base nova e só
+  então aposentar a pasta antiga, ilustrações por evento com
+  licença conferida e história da igreja aprofundada por século.

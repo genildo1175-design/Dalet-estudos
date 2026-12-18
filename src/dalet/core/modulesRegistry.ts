@@ -318,14 +318,14 @@ export const DALET_MODULES: DaletModuleDefinition[] = [
   },
   {
     id: 'cronologia-biblica',
-    label: 'Cronologia Bíblica',
-    shortLabel: 'Cronologia',
+    label: 'Linha do Tempo Bíblica',
+    shortLabel: 'Linha do Tempo',
     group: 'instrumentos',
-    description: 'Linha histórica articulando períodos, reinados e eventos bíblicos.',
+    description: 'Da criação aos dias de hoje: mapa dinâmico animado e linha do tempo em perspectiva, com reis, juízes, profetas, guerras e profecias.',
     iconName: 'clock',
     supportsContextPanel: true,
     modos: ['estudo'],
-    defaultContextTitle: 'Marcos Históricos',
+    defaultContextTitle: 'Linha do Tempo',
     component: lazy(() => import('../modules/CronologiaBiblicaModule')),
   },
   {
