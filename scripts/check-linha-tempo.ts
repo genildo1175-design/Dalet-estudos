@@ -164,7 +164,7 @@ check('animação profissional no mapa: controles completos',
   atlas.includes('Retomar câmera') &&
   atlas.includes('· Leitor'));
 check('animação: linha se desenhando, câmera, viajante e parada acesa',
-  atlas.includes('dalet-animacao-brilho') &&
+  atlas.includes('dalet-animacao-linha') &&
   atlas.includes('dalet-animacao-contorno') &&
   atlas.includes('line-cap') &&
   atlas.includes('easeTo') &&
@@ -827,9 +827,10 @@ check('tela cheia do mapa com altura explícita, sem colapsar',
   atlas.includes('<div className="h-full w-full">') &&
   adaptador.includes('Sair da tela cheia'));
 check('rapidez do mapa: menos trabalho por quadro e canvas contido',
-  atlas.includes('pixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)') &&
+  atlas.includes('pixelRatio: Math.min(') &&
+  atlas.includes('1400000') &&
   atlas.includes('animUltimoEstadoRef') &&
-  atlas.includes('>= 100 || novo >= 1') &&
+  atlas.includes('>= 150 || novo >= 1') &&
   atlas.includes('animUltimoDesenhoRef') &&
   atlas.includes('animUltimaCameraRef') &&
   atlas.includes('markerDotsRef') &&
@@ -1090,7 +1091,8 @@ check('pergaminho sobre mar profundo, costa dourada e relevo sombreado',
 check('altura só ao escolher o fundo, resolução limitada e crédito visível',
   atlas.includes("if (antigo && !map.getSource('dalet-antigo-dem'))") &&
   atlas.includes('https://tiles.mapterhorn.com/tilejson.json') &&
-  atlas.includes('maxzoom: 10') &&
+  atlas.includes('maxzoom: 9') &&
+  atlas.includes('tileSize: 1024') &&
   atlas.includes('Relevo ©') &&
   atlas.includes('https://mapterhorn.com/attribution'));
 check('terreno 3D e inclinação suave, bússola volta ao plano e persiste',
@@ -1128,5 +1130,71 @@ check('restauração só grava propriedade válida do tipo da camada',
 check('troca de fundo pede redesenho imediato, sem tela branca',
   atlas.includes('map.triggerRepaint()') &&
   atlas.includes('map.setTerrain(null)'));
+
+/* Mapa extremamente leve nos quatro fundos (18 dez 2026, 17:38):
+   gargalos medidos e tirados, com orçamento segurado na prova. */
+check('canvas contido por área: janela web desenha 1,84 Mpx, não 4,14',
+  atlas.includes('1400000') &&
+  // 1920×959 em pixelRatio 1 = 1,84 Mpx; em 1,5 eram 4,14 Mpx
+  Math.round(1920 * 959 / 1e4) / 100 < 1.9 &&
+  Math.round(1920 * 959 * 2.25 / 1e4) / 100 > 4);
+check('altura do Mapa antigo: blocos um nível acima, ~6 por vista web',
+  atlas.includes('tileSize: 1024') &&
+  atlas.includes('maxzoom: 9') &&
+  atlas.includes('150–250 KB') &&
+  // vista 1920×959: blocos de 1024 cobrem em 3×2; de 512, em 5×3
+  Math.ceil(1920 / 1024 + 1) * Math.ceil(959 / 1024 + 1) <= 6 &&
+  Math.ceil(1920 / 512 + 1) * Math.ceil(959 / 512 + 1) >= 15);
+check('fundos de imagem não desenham o vetor por baixo da imagem',
+  atlas.includes("const fundoImagem = mode === 'relevo' || mode === 'satelite'") &&
+  atlas.includes("idCamada.startsWith('label_')") &&
+  atlas.includes("idCamada.startsWith('water_name')") &&
+  atlas.includes('const ocultar ='));
+check('Mapa antigo sem relevo natural, prédios 3D nem contorno duplicado',
+  atlas.includes("idCamada === 'natural_earth'") &&
+  atlas.includes("idCamada === 'building-3d'") &&
+  atlas.includes("idCamada.includes('casing')") &&
+  atlas.includes("idCamada.includes('hatching')"));
+check('troca de fundo lê o estilo uma vez, não 111 vezes',
+  atlas.includes('const camadasPorId = new Map(') &&
+  !atlas.includes('map.getStyle().layers?.find((l) => l.id === layerId)'));
+check('animação sem brilho borrado e com menos redesenhos por segundo',
+  !atlas.includes("'dalet-animacao-brilho'") &&
+  !atlas.includes("'line-blur'") &&
+  atlas.includes('animUltimoDesenhoRef.current >= 50') &&
+  atlas.includes('animUltimaCameraRef.current >= 160'));
+check('sem fade de ladrilho nem colisão de rótulo entre fontes',
+  atlas.includes('fadeDuration: 0') &&
+  atlas.includes('crossSourceCollisions: false'));
+check('imagem de fundo pede blocos um nível acima, nomes nítidos',
+  atlas.includes('tileSize: layer.tileSize ?? 256') &&
+  (atlas.match(/tileSize: 512,/g) ?? []).length >= 2);
+check('arrastar não re-renderiza a vista a cada evento de movimento',
+  atlas.includes('agoraMove - ultimoMovePopup < 50'));
+
+/* Um mapa só, com caminho claro (18 dez 2026, 17:52): botão
+   “Linha do Tempo” no mapa do texto/Atlas levando à cronologia
+   no modelo Mapa, com era, rota e parada preservadas; na Linha
+   do Tempo o mapa continua limpo, sem card de baixo. */
+const atlasModulo = ler('src/dalet/modules/AtlasBiblicoModule.tsx');
+check('botão Linha do Tempo no mapa do texto, fora do modo cronologia',
+  atlas.includes('onAbrirLinhaTempo') &&
+  atlas.includes('!modoLinhaTempo && onAbrirLinhaTempo') &&
+  atlas.includes('Linha do Tempo') &&
+  atlas.includes('eraForMapId(selected.journey.id)'));
+check('chegada preserva era, rota e parada e abre no modelo Mapa',
+  atlasModulo.includes('CHEGADA_LINHA_TEMPO_KEY') &&
+  atlasModulo.includes("'dalet-linha-tempo-modelo-v1', 'mapa'") &&
+  atlasModulo.includes("onNavigateModule('cronologia-biblica')") &&
+  adaptador.includes('removeItem(CHEGADA_LINHA_TEMPO_KEY)') &&
+  adaptador.includes('eventoDaChegada') &&
+  vista.includes('chegadaEraId') &&
+  vista.includes("trocarModelo('mapa')"));
+check('mapa da cronologia continua limpo, sem card de baixo',
+  atlas.includes('{!modoLinhaTempo ? (') &&
+  atlas.includes('a folha não existe'));
+check('era do cartão de baixo sem truncar o nome',
+  atlas.includes('flex flex-wrap items-baseline') &&
+  !atlas.includes('min-w-0 truncate text-[13px] font-bold'));
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

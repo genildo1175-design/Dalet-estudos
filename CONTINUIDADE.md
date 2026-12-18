@@ -6395,3 +6395,93 @@ Preparado localmente, sem publicar, a pedido de Genildo.
   aprovada por Genildo em 18 dez 2026 às 17:36 -03. **Não
   testado:** o servidor publicado com a chave real — só a
   publicação e um clique novo provam a resposta com fontes.
+
+## Mapa extremamente leve nos quatro fundos (18 dez 2026, preparado localmente)
+
+- Relato de Genildo às 17:38 -03: mapa na web muito lento,
+  principalmente o Mapa antigo, meio travando. Pedido: tirar os
+  gargalos e deixar o módulo do mapa extremamente leve em
+  qualquer um dos quatro fundos.
+- **Gargalos medidos, ordenados:** (1) blocos de altura do Mapa
+  antigo de 150–250 KB cada (amostras reais do Mapterhorn em
+  zoom 6/8/10), ~15 por vista web = 2,3–3,7 MB só de altura,
+  somados a terreno 3D + relevo sombreado sobre o mesmo dado;
+  (2) canvas em pixelRatio 1,5 numa janela de 1920×959 =
+  4,14 milhões de pixels por quadro em todos os fundos;
+  (3) nos fundos Relevo/Satélite, as 86 camadas vetoriais de
+  desenho do estilo (111 no total) continuavam desenhadas por
+  baixo da imagem, sem aparecer; no Mapa antigo, relevo natural
+  do estilo, prédios/extrusão 3D, contornos de rua duplicados e
+  detalhe moderno desenhavam junto; (4) blocos de imagem de
+  256px: ~45 por camada e vista (~26 KB relevo, ~25 KB satélite
+  por bloco amostrado); (5) animação de rota com camada de
+  brilho borrada redesenhada a cada quadro, linha a ~30/s,
+  câmera a cada 120ms e estado a ~10/s re-renderizando a vista;
+  (6) arrastar com cartão aberto re-renderizava a vista a cada
+  evento de movimento; (7) troca de fundo clonava o estilo
+  inteiro 111 vezes (getStyle dentro do laço); (8) fade de
+  ladrilho/rótulo e colisão de rótulo entre fontes segurando
+  quadros extras; sombras de texto nos rótulos HTML repintando
+  a cada movimento. Blocos vetoriais amostrados: 105–146 KB por
+  bloco, ~15 por vista — custo de rede do fundo Mapa que não
+  some sem trocar a fonte; o desenho por quadro é que caiu.
+- **Correção, mantendo o visual aprovado:** altura declarada
+  tileSize 1024/maxzoom 9 — blocos um nível acima, esticados,
+  ~6 por vista web em vez de ~15, relevo um pouco mais macio;
+  terreno com exagero 1 e relevo sombreado 0,5; canvas contido
+  por área (área grande pixelRatio 1 = 1,84 Mpx, −56%; média
+  1,15; pequena 1,35); fundos de imagem escondem o vetor de
+  desenho e mantêm só nomes de lugar/água; Mapa antigo esconde
+  relevo natural, prédios/3D, contornos duplicados, túneis,
+  pontes e detalhe moderno; imagem de relevo/satélite declarada
+  512 (~15 blocos por vista, nomes continuam nítidos em 256);
+  animação sem brilho borrado, linha a ~20/s, câmera a cada
+  160ms, estado a ~7/s; cartão acompanha a câmera a ~20/s;
+  troca de fundo lê o estilo uma vez; fadeDuration 0 e
+  crossSourceCollisions false; sombras de texto dos rótulos
+  fora. Pergaminho, relevo, inclinação, bússola, rotas, paradas,
+  painel recolhido, era com rota, tela cheia, print para
+  anotações, música, troca sem tela branca, persistência e
+  crédito visível intactos.
+- **Limite honesto:** o Mapa antigo continua o fundo mais
+  pesado dos quatro — é o único com terreno 3D + relevo
+  sombreado + vetor recolorido; a diferença caiu muito, mas não
+  é igualdade fingida. Sem prova no celular e na web de
+  Genildo: fluidez ao arrastar, aproximar, trocar de fundo e
+  animar a rota no aparelho dele só o uso dele prova.
+- **Provas:** 9 verificações novas de orçamento na Linha do
+  Tempo (191 no total) e `npm run check` inteiro verde.
+  Publicação aprovada por Genildo em 18 dez 2026 às 17:55 -03,
+  junto do botão “Linha do Tempo” no mapa do texto.
+
+## Um mapa só: botão “Linha do Tempo” no mapa do texto (18 dez 2026, preparado localmente)
+
+- Print do celular de Genildo às 17:52 -03: o mapa aberto a
+  partir do texto bíblico ainda tinha o card de baixo para cima
+  com eras e deslize, enquanto no mapa da Linha do Tempo esse
+  card não existe mais. Pedido: não pode ser um mapa aqui e
+  outro lá, com duas funcionalidades desencontradas; no mapa do
+  texto tem que haver botão para ir à tela da Linha do Tempo
+  Bíblica, onde estão o mapa e os cards.
+- **Auditoria das diferenças:** é o mesmo componente e o mesmo
+  motor nos dois lugares, com fundos, era, rota e escolha de
+  fundo compartilhados e persistidos. Diferenças legítimas de
+  contexto: no Atlas/texto, o cartão de baixo com deslize de
+  eras, eventos da época e Raio-X da cidade tocada; na Linha do
+  Tempo, mapa limpo sem card de baixo, controle de rota
+  recolhido com animação, música, print para anotações e tela
+  cheia do hospedeiro. Desencontro corrigido: faltava o caminho
+  claro de um lugar ao outro preservando o contexto — e o nome
+  da era truncava no cartão de baixo (“Patri…” no print).
+- **Botão “Linha do Tempo”** no canto do mapa do texto/Atlas,
+  celular e web: leva direto à cronologia no modelo Mapa, com
+  a era e a rota que a pessoa estava vendo e, havendo parada
+  tocada, o card dela aberto. A chegada é consumida uma vez;
+  a volta ao texto continua pelo Leitor, como já era. Na Linha
+  do Tempo o mapa continua limpo, sem card de baixo.
+- **Provas e limites honestos:** 4 verificações novas na prova
+  da Linha do Tempo e `npm run check` inteiro verde, junto da
+  leveza do mapa preparada antes, sem desfazê-la. Publicação
+  aprovada por Genildo em 18 dez 2026 às 17:55 -03. **Não
+  testado:** celular e web de Genildo — botão, chegada com
+  contexto e volta ao texto no aparelho só o olho dele prova.

@@ -6,6 +6,10 @@ import {
 import { READER_ATLAS_FOCUS_KEY } from '../components/reader/readerShared';
 import type { MapStop } from '../atlas/journeyMaps';
 import {
+  CHEGADA_LINHA_TEMPO_KEY,
+  type ChegadaLinhaTempo,
+} from '../atlas/atlasTimeline';
+import {
   loadReaderPosition,
   persistReaderPosition,
 } from '../services/readerPersistenceService';
@@ -61,9 +65,48 @@ export default function AtlasBiblicoModule({
     return null;
   }, []);
 
+  // Botão “Linha do Tempo” do mapa do texto/Atlas (18 dez 2026):
+  // um mapa só — leva à cronologia no modelo Mapa preservando
+  // era, rota e parada tocada; a volta ao texto continua pelo
+  // Leitor, como já era.
+  const abrirLinhaTempo = useCallback(
+    (contexto: {
+      eraId: ChegadaLinhaTempo['eraId'];
+      rotaId: string | null;
+      parada: MapStop | null;
+    }) => {
+      try {
+        const chegada: ChegadaLinhaTempo = {
+          eraId: contexto.eraId,
+          rotaId: contexto.rotaId,
+          ...(contexto.parada
+            ? {
+                parada: {
+                  nome: contexto.parada.name,
+                  bookId: contexto.parada.bookId,
+                  chapter: contexto.parada.chapter,
+                  verse: contexto.parada.verse,
+                },
+              }
+            : {}),
+        };
+        window.localStorage.setItem(
+          CHEGADA_LINHA_TEMPO_KEY,
+          JSON.stringify(chegada),
+        );
+        window.localStorage.setItem('dalet-linha-tempo-modelo-v1', 'mapa');
+      } catch {
+        // Sem armazenamento, a cronologia abre como estava salva.
+      }
+      onNavigateModule('cronologia-biblica');
+    },
+    [onNavigateModule],
+  );
+
   return (
     <SatelliteAtlasView
       onOpenPassage={openPassage}
+      onAbrirLinhaTempo={abrirLinhaTempo}
       initialFocus={initialFocus}
       initialDestino={initialDestino}
       destinoRequestNonce={destinoRequestNonce}

@@ -33,6 +33,8 @@ function lerModeloSalvo(): ModeloLinhaTempo {
 
 export function LinhaDoTempoView({
   ponte,
+  chegadaEraId,
+  chegadaRotaId,
   destinoEventoId,
   destinoNonce,
 }: LinhaDoTempoProps) {
@@ -59,12 +61,26 @@ export function LinhaDoTempoView({
     }
   };
 
+  // Chegada do mapa do texto/Atlas (botão “Linha do Tempo”):
+  // abre no modelo Mapa já na era e rota que a pessoa estava
+  // vendo — um mapa só, contexto preservado entre os lugares.
+  useEffect(() => {
+    if (!chegadaEraId || !ERAS.some((e) => e.id === chegadaEraId)) return;
+    setEraId(chegadaEraId);
+    setIndicePerspectiva(0);
+    if (chegadaRotaId) setRotaId(chegadaRotaId);
+    setMapaNonce((n) => n + 1);
+    trocarModelo('mapa');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chegadaEraId, chegadaRotaId]);
+
   // Busca universal: evento:<id> (novo ou antigo) abre a ficha exata.
   useEffect(() => {
     const alvo = resolverEvento(EVENTOS, MAPA_IDS_ANTIGOS, destinoEventoId);
     if (!alvo) return;
     setBusca('');
-    setEraId('todas');
+    // Chegada do mapa do texto: a era de lá manda, não volta a todas.
+    if (!chegadaEraId) setEraId('todas');
     setSelecionado(alvo);
     if (alvo.rotaId) {
       setRotaId(alvo.rotaId);

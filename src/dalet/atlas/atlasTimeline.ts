@@ -226,6 +226,17 @@ const ERA_POR_ROTA: Record<string, AtlasEraId> = {
   'sete-igrejas': 'igreja-antiga',
 };
 
+/** Chegada à Linha do Tempo vinda do mapa do texto/Atlas (18 dez
+ * 2026): um mapa só, com caminho claro entre os dois lugares. O
+ * botão grava era, rota e parada tocada; a cronologia consome uma
+ * vez e abre no modelo Mapa já nesse contexto. */
+export const CHEGADA_LINHA_TEMPO_KEY = 'dalet_chegada_linha_tempo_v1';
+export interface ChegadaLinhaTempo {
+  eraId: AtlasEraId;
+  rotaId: string | null;
+  parada?: { nome: string; bookId: string; chapter: number; verse: number };
+}
+
 export function eraForMapId(mapId: string): AtlasEraId {
   return ERA_POR_ROTA[mapId] ?? 'atos';
 }

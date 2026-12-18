@@ -127,6 +127,9 @@ export interface PedidoMapaTempo {
 
 export interface LinhaDoTempoProps {
   ponte: PonteLinhaTempo;
+  /** Chegada vinda do mapa do texto/Atlas: abre no Mapa, nesta era/rota. */
+  chegadaEraId?: string | null;
+  chegadaRotaId?: string | null;
   /** Destino da busca universal `evento:<id>` (ids antigos incluídos). */
   destinoEventoId?: string | null;
   destinoNonce?: number;

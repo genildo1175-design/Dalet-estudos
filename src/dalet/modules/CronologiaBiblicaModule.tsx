@@ -16,7 +16,11 @@ import {
 } from '../core/cadernoBase';
 import { abrirNota } from '../core/destinos';
 import type { CapturarPrintMapa } from '../atlas/SatelliteAtlasView';
-import { eraForMapId } from '../atlas/atlasTimeline';
+import {
+  CHEGADA_LINHA_TEMPO_KEY,
+  eraForMapId,
+  type ChegadaLinhaTempo,
+} from '../atlas/atlasTimeline';
 import type { JourneyMap, MapStop } from '../atlas/journeyMaps';
 import type { DaletModuleProps } from '../types/navigation';
 import {
@@ -571,6 +575,38 @@ export default function CronologiaBiblicaModule({
     [],
   );
 
+  // Chegada vinda do mapa do texto/Atlas: consome uma vez e abre
+  // no Mapa na era/rota de lá; parada tocada abre o card dela.
+  const [chegada] = useState<ChegadaLinhaTempo | null>(() => {
+    try {
+      const raw = window.localStorage.getItem(CHEGADA_LINHA_TEMPO_KEY);
+      if (!raw) return null;
+      window.localStorage.removeItem(CHEGADA_LINHA_TEMPO_KEY);
+      const parsed = JSON.parse(raw) as Partial<ChegadaLinhaTempo>;
+      return typeof parsed.eraId === 'string'
+        ? {
+            eraId: parsed.eraId,
+            rotaId: typeof parsed.rotaId === 'string' ? parsed.rotaId : null,
+            parada: parsed.parada,
+          }
+        : null;
+    } catch {
+      return null;
+    }
+  });
+  const eventoDaChegada = chegada?.parada
+    ? (EVENTOS.find(
+        (e) =>
+          e.rotaId === chegada.rotaId &&
+          e.referencias.some(
+            (r) =>
+              r.bookId === chegada.parada?.bookId &&
+              r.chapter === chegada.parada?.chapter &&
+              r.verse === chegada.parada?.verse,
+          ),
+      ) ?? null)
+    : null;
+
   const ponte = useMemo<PonteLinhaTempo>(
     () => ({
       abrirVersiculo,
@@ -663,8 +699,12 @@ export default function CronologiaBiblicaModule({
     <>
       <LinhaDoTempoView
         ponte={ponte}
+        chegadaEraId={chegada?.eraId ?? null}
+        chegadaRotaId={chegada?.rotaId ?? null}
         destinoEventoId={
-          initialDestino?.tipo === 'evento' ? initialDestino.id : null
+          initialDestino?.tipo === 'evento'
+            ? initialDestino.id
+            : (eventoDaChegada?.id ?? null)
         }
         destinoNonce={destinoRequestNonce}
       />

@@ -14,6 +14,7 @@ import {
 } from '../core/usePersistedState';
 import {
   BookOpen,
+  Clock3,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -174,6 +175,18 @@ export interface SatelliteAtlasViewProps {
    * rótulos das paradas, com o crédito do fundo.
    */
   registrarCapturaMapa?: (capturar: CapturarPrintMapa | null) => void;
+  /**
+   * Fora da Linha do Tempo (mapa do texto bíblico/Atlas): botão
+   * “Linha do Tempo” levando à cronologia no modelo Mapa, com a
+   * era, a rota e a parada que a pessoa estava vendo (pedido de
+   * Genildo, 18 dez 2026 — um mapa só, sem dois comportamentos
+   * desencontrados e sem caminho escondido entre os lugares).
+   */
+  onAbrirLinhaTempo?: (contexto: {
+    eraId: AtlasEraId;
+    rotaId: string | null;
+    parada: MapStop | null;
+  }) => void;
   /** Enquadramento vindo do mini-mapa do Leitor ou do Assistente. */
   initialFocus?: SatelliteAtlasInitialFocus | null;
   /** Pedido da busca universal: `lugar:<placeId>` ou `cidade:<nome>`. */
@@ -194,9 +207,12 @@ const OVERLAY_TILES = `${EOX_TILES}/overlay_3857/default/g/{z}/{y}/{x}.png`;
 // Dados abertos de altura do Mapa antigo (Mapterhorn, Terrarium,
 // crédito em mapterhorn.com/attribution). A fonte só é criada quando
 // o fundo é escolhido: nada baixa ao abrir o aplicativo nem nos
-// outros fundos. maxzoom 10 limita a resolução e o custo de rede —
-// uma vista nova baixa só os blocos da região visível (ordem de
-// 0,3–1,2 MB na primeira vista, depois o navegador reaproveita).
+// outros fundos. Medido em 18 dez 2026: cada bloco de altura pesa
+// 150–250 KB; com tileSize 512 uma vista web pedia ~15 blocos
+// (2,3–3,7 MB) e o mapa travava. Declarar tileSize 1024 faz o
+// MapLibre pedir os blocos um nível acima, esticados: ~6 blocos por
+// vista web, relevo um pouco mais macio — que combina com o mapa
+// antigo — e maxzoom 9 segura a resolução ao aproximar.
 const ANTIGO_DEM_TILEJSON = 'https://tiles.mapterhorn.com/tilejson.json';
 const ANTIGO_PITCH = 42;
 const ANTIGO_PLANO_STORAGE_KEY = 'dalet_atlas_antigo_plano_v1';
@@ -420,6 +436,7 @@ export function SatelliteAtlasView({
   onRotaSelecionada,
   onParadaLinhaTempo,
   registrarCapturaMapa,
+  onAbrirLinhaTempo,
   initialFocus,
   initialDestino,
   destinoRequestNonce,
@@ -752,10 +769,10 @@ export function SatelliteAtlasView({
         }));
       // Rapidez: redesenhar a fonte GeoJSON e mandar a câmera a
       // cada quadro pesava no aparelho fraco. A linha atualiza a
-      // ~30 quadros/s e a câmera a cada ~120ms; o marcador do
+      // ~20 quadros/s e a câmera a cada ~160ms; o marcador do
       // viajante continua suave a cada quadro.
       const agoraMs = performance.now();
-      if (agoraMs - animUltimoDesenhoRef.current >= 33 || progresso >= 1) {
+      if (agoraMs - animUltimoDesenhoRef.current >= 50 || progresso >= 1) {
         animUltimoDesenhoRef.current = agoraMs;
         const source = map.getSource('dalet-animacao') as
           | { setData: (d: unknown) => void }
@@ -766,7 +783,7 @@ export function SatelliteAtlasView({
       if (
         animTocandoRef.current &&
         animCameraRef.current &&
-        agoraMs - animUltimaCameraRef.current >= 120
+        agoraMs - animUltimaCameraRef.current >= 160
       ) {
         animUltimaCameraRef.current = agoraMs;
         map.easeTo({
@@ -776,7 +793,7 @@ export function SatelliteAtlasView({
           offset:
             animPainelAberto && window.innerWidth >= 640 ? [150, 40] : [0, 70],
           zoom: Math.max(map.getZoom(), 5.4),
-          duration: 170,
+          duration: 210,
           easing: (t: number) => t,
         });
       }
@@ -881,10 +898,10 @@ export function SatelliteAtlasView({
         1,
       );
       animProgressoRef.current = novo;
-      // O estado (slider, parada, painel) atualiza ~10x por
+      // O estado (slider, parada, painel) atualiza ~7x por
       // segundo: a cada quadro ele re-renderizava a vista inteira
       // do mapa, causa principal da lentidão na animação.
-      if (agora - animUltimoEstadoRef.current >= 100 || novo >= 1) {
+      if (agora - animUltimoEstadoRef.current >= 150 || novo >= 1) {
         animUltimoEstadoRef.current = agora;
         setAnimProgresso(novo);
       }
@@ -990,9 +1007,9 @@ export function SatelliteAtlasView({
       map.addSource('dalet-antigo-dem', {
         type: 'raster-dem',
         url: ANTIGO_DEM_TILEJSON,
-        tileSize: 512,
+        tileSize: 1024,
         encoding: 'terrarium',
-        maxzoom: 10,
+        maxzoom: 9,
         attribution:
           '<a href="https://mapterhorn.com/attribution">© Mapterhorn</a>',
       });
@@ -1008,7 +1025,7 @@ export function SatelliteAtlasView({
           source: 'dalet-antigo-dem',
           layout: { visibility: 'none' },
           paint: {
-            'hillshade-exaggeration': 0.55,
+            'hillshade-exaggeration': 0.5,
             'hillshade-shadow-color': '#5a3d1e',
             'hillshade-highlight-color': '#fff2d0',
             'hillshade-accent-color': '#8a6a35',
@@ -1055,7 +1072,7 @@ export function SatelliteAtlasView({
     // Terreno 3D só no Mapa antigo; nos outros fundos, plano.
     try {
       if (antigo && map.getSource('dalet-antigo-dem')) {
-        map.setTerrain({ source: 'dalet-antigo-dem', exaggeration: 1.2 });
+        map.setTerrain({ source: 'dalet-antigo-dem', exaggeration: 1 });
       } else {
         map.setTerrain(null);
       }
@@ -1098,10 +1115,64 @@ export function SatelliteAtlasView({
       heatmap: ['heatmap-opacity'],
       hillshade: ['hillshade-exaggeration'],
     };
+    const fundoImagem = mode === 'relevo' || mode === 'satelite';
+    // A lista de camadas é lida uma vez: getStyle() dentro do laço
+    // clonava o estilo inteiro 111 vezes a cada troca de fundo.
+    const camadasPorId = new Map(
+      (map.getStyle().layers ?? []).map((l) => [l.id, l]),
+    );
     for (const [layerId, original] of estiloOriginalRef.current) {
-      const layer = map.getStyle().layers?.find((l) => l.id === layerId);
+      const layer = camadasPorId.get(layerId);
       if (!layer) continue;
       const validas = propsPorTipo[layer.type] ?? [];
+      const idCamada = layerId.toLowerCase();
+      // Rapidez (medido em 18 dez 2026): o estilo tem 111 camadas.
+      // Nos fundos de imagem, as 86 camadas vetoriais de desenho
+      // continuavam sendo desenhadas por baixo da imagem, sem
+      // aparecer — só os nomes de lugar/água ficam. No Mapa
+      // antigo saem o relevo natural do estilo (o sombreado de
+      // altura já faz esse papel), prédios/extrusão 3D, contornos
+      // de rua duplicados, túneis/pontes e detalhe moderno.
+      const ocultar =
+        fundoImagem
+          ? !(
+              idCamada === 'background' ||
+              idCamada.startsWith('label_') ||
+              idCamada.startsWith('water_name')
+            )
+          : antigo
+            ? idCamada === 'natural_earth' ||
+              idCamada === 'building' ||
+              idCamada === 'building-3d' ||
+              idCamada === 'road_area_pattern' ||
+              idCamada === 'boundary_3' ||
+              idCamada === 'boundary_disputed' ||
+              idCamada.includes('casing') ||
+              idCamada.includes('hatching') ||
+              idCamada.startsWith('tunnel_') ||
+              idCamada.startsWith('bridge_') ||
+              idCamada.startsWith('road_minor') ||
+              idCamada.startsWith('road_service') ||
+              idCamada.startsWith('road_path') ||
+              idCamada.startsWith('road_track') ||
+              idCamada.startsWith('landuse_pitch') ||
+              idCamada.startsWith('landuse_track') ||
+              idCamada.startsWith('landuse_cemetery') ||
+              idCamada.startsWith('landuse_hospital') ||
+              idCamada.startsWith('landuse_school') ||
+              idCamada.startsWith('landuse_residential') ||
+              idCamada.startsWith('poi') ||
+              idCamada.includes('housenumber') ||
+              idCamada.startsWith('aeroway') ||
+              idCamada.startsWith('airport') ||
+              idCamada.includes('shield') ||
+              idCamada.includes('one_way') ||
+              idCamada.startsWith('highway-name')
+            : false;
+      if (ocultar) {
+        map.setLayoutProperty(layerId, 'visibility', 'none');
+        continue;
+      }
       if (!antigo) {
         for (const prop of validas) {
           map.setPaintProperty(
@@ -1117,22 +1188,7 @@ export function SatelliteAtlasView({
         );
         continue;
       }
-      const id = layerId.toLowerCase();
-      // Detalhe moderno fora: ruas menores, pontos de interesse,
-      // números de casa, escudos de rodovia e setas de mão única
-      // não combinam com o mapa antigo.
-      if (
-        id.startsWith('road_minor') || id.startsWith('road_service') ||
-        id.startsWith('road_path') || id.startsWith('road_track') ||
-        id.startsWith('tunnel_') || id.startsWith('bridge_') ||
-        id.startsWith('poi') || id.includes('housenumber') ||
-        id.startsWith('aeroway') || id.startsWith('airport') ||
-        id.includes('shield') || id.includes('one_way') ||
-        id.startsWith('highway-name')
-      ) {
-        map.setLayoutProperty(layerId, 'visibility', 'none');
-        continue;
-      }
+      const id = idCamada;
       map.setLayoutProperty(
         layerId,
         'visibility',
@@ -1270,23 +1326,13 @@ export function SatelliteAtlasView({
         'line-width': ['interpolate', ['linear'], ['zoom'], 4, 3, 7, 5, 10, 7.5],
       },
     });
-    // Traço da animação da rota (linha do tempo): brilho discreto,
-    // contorno, linha principal e tracejado nos trechos de mar.
+    // Traço da animação da rota (linha do tempo): contorno, linha
+    // principal e tracejado nos trechos de mar. Sem camada de
+    // brilho com blur: ela redesenhava borrada a cada quadro da
+    // animação e pesava no aparelho fraco (medido em 18 dez 2026).
     map.addSource('dalet-animacao', {
       type: 'geojson',
       data: { type: 'FeatureCollection', features: [] },
-    });
-    map.addLayer({
-      id: 'dalet-animacao-brilho',
-      type: 'line',
-      source: 'dalet-animacao',
-      layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: {
-        'line-color': ['get', 'color'],
-        'line-opacity': 0.28,
-        'line-blur': 6,
-        'line-width': ['interpolate', ['linear'], ['zoom'], 4, 10, 7, 16, 10, 22],
-      },
     });
     map.addLayer({
       id: 'dalet-animacao-contorno',
@@ -1385,10 +1431,30 @@ export function SatelliteAtlasView({
           minZoom: MIN_ZOOM,
           maxZoom: MAX_ZOOM,
           attributionControl: false,
-          // Teto de resolução do canvas: em tela de alta densidade
-          // o padrão multiplica os pixels desenhados e o mapa fica
-          // lento no aparelho fraco, sem ganho visível aqui.
-          pixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
+          // Teto de resolução do canvas por área da tela (medido
+          // em 18 dez 2026): numa janela web de 1920×959 o teto
+          // antigo de 1,5 desenhava 4,14 milhões de pixels por
+          // quadro em todos os fundos. Área grande desenha em 1
+          // (1,84 Mpx, −56%), média em 1,15 e pequena em 1,35 —
+          // o mapa continua nítido e o arrastar fica fluido.
+          pixelRatio: Math.min(
+            window.devicePixelRatio || 1,
+            (mapHostRef.current?.clientWidth ?? 0) *
+                (mapHostRef.current?.clientHeight ?? 0) >
+              1400000
+              ? 1
+              : (mapHostRef.current?.clientWidth ?? 0) *
+                    (mapHostRef.current?.clientHeight ?? 0) >
+                  700000
+                ? 1.15
+                : 1.35,
+          ),
+          // Sem fade de ladrilho/rótulo: cada fade segura quadros
+          // extras de desenho depois de arrastar ou trocar de fundo.
+          fadeDuration: 0,
+          // Rótulos não disputam colisão entre fontes diferentes:
+          // menos trabalho de posicionamento a cada movimento.
+          crossSourceCollisions: false,
           dragRotate: false,
           pitchWithRotate: false,
           touchPitch: false,
@@ -1417,8 +1483,16 @@ export function SatelliteAtlasView({
             return bucket(prev) === bucket(z) ? prev : z;
           });
         });
+        let ultimoMovePopup = 0;
         map.on('move', () => {
           if (!map) return;
+          // O cartão ao lado do ponto acompanha a câmera, mas
+          // atualizar o estado a cada evento de movimento
+          // re-renderizava a vista inteira dezenas de vezes por
+          // segundo ao arrastar. ~20x/s acompanha sem travar.
+          const agoraMove = performance.now();
+          if (agoraMove - ultimoMovePopup < 50) return;
+          ultimoMovePopup = agoraMove;
           const track = (
             lon: number,
             lat: number,
@@ -1513,18 +1587,26 @@ export function SatelliteAtlasView({
             source: string;
             tiles: string;
             attribution: string;
+            tileSize?: number;
           }> = [
             {
               id: 'dalet-relevo',
               source: 'dalet-relevo-fonte',
               tiles: TERRAIN_TILES,
               attribution: BASEMAP_CREDITS.relevo,
+              // Declarar 512 pede os blocos um nível acima,
+              // esticados: ~15 blocos por vista web em vez de ~45
+              // (medido em 18 dez 2026; bloco de relevo ~26 KB).
+              // Imagem de fundo um pouco mais macia, nomes nítidos
+              // na camada de nomes, que continua em 256.
+              tileSize: 512,
             },
             {
               id: 'dalet-satelite',
               source: 'dalet-satelite-fonte',
               tiles: SATELLITE_TILES,
               attribution: BASEMAP_CREDITS.satelite,
+              tileSize: 512,
             },
             {
               id: 'dalet-nomes',
@@ -1541,7 +1623,7 @@ export function SatelliteAtlasView({
               map.addSource(layer.source, {
                 type: 'raster',
                 tiles: [layer.tiles],
-                tileSize: 256,
+                tileSize: layer.tileSize ?? 256,
                 maxzoom: 12,
                 attribution: layer.attribution,
               });
@@ -1709,8 +1791,8 @@ export function SatelliteAtlasView({
           label.lat,
           label.lon,
           satellite || antigo
-            ? `font-size:${label.size}px;color:${antigo ? '#f3d27a' : 'rgba(255,255,255,0.9)'};text-shadow:0 1px 5px rgba(0,0,0,0.85);`
-            : `font-size:${label.size}px;color:#3f6d96;text-shadow:0 1px 0 rgba(255,255,255,0.75);`,
+            ? `font-size:${label.size}px;color:${antigo ? '#f3d27a' : 'rgba(255,255,255,0.9)'};`
+            : `font-size:${label.size}px;color:#3f6d96;`,
         );
       }
       if ((satellite || antigo) && zoomLevel >= 5) {
@@ -1720,8 +1802,8 @@ export function SatelliteAtlasView({
             label.lat,
             label.lon,
             antigo
-              ? 'font-size:11px;color:#5a4318;text-shadow:0 1px 0 rgba(243,226,184,0.9);'
-              : 'font-size:11px;color:rgba(255,255,255,0.85);text-shadow:0 1px 5px rgba(0,0,0,0.9);',
+              ? 'font-size:11px;color:#5a4318;'
+              : 'font-size:11px;color:rgba(255,255,255,0.85);',
           );
         }
       }
@@ -1752,10 +1834,10 @@ export function SatelliteAtlasView({
           (showLabel
             ? `<span aria-hidden="true" style="position:absolute;left:26px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12.5px;font-weight:650;line-height:1;padding:3px 8px;border-radius:999px;${
                 antigo
-                  ? 'color:#f3d27a;background:rgba(10,32,48,0.82);border:1px solid rgba(217,168,60,0.65);text-shadow:0 1px 3px rgba(0,0,0,0.8);'
+                  ? 'color:#f3d27a;background:rgba(10,32,48,0.82);border:1px solid rgba(217,168,60,0.65);'
                   : satellite
-                    ? 'color:#fff;background:rgba(8,22,34,0.48);text-shadow:0 1px 3px rgba(0,0,0,0.8);'
-                    : 'color:#243447;background:rgba(255,255,255,0.88);box-shadow:0 1px 4px rgba(15,35,55,0.18);'
+                    ? 'color:#fff;background:rgba(8,22,34,0.48);'
+                    : 'color:#243447;background:rgba(255,255,255,0.88);'
               }">${escapeHtml(stop.name)}</span>`
             : '');
         el.addEventListener('click', (event) => {
@@ -2079,6 +2161,32 @@ export function SatelliteAtlasView({
         onClick={() => setOpenPanel(null)}
       >
         <div ref={mapHostRef} className="absolute inset-0 h-full w-full" />
+
+        {!modoLinhaTempo && onAbrirLinhaTempo ? (
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              onAbrirLinhaTempo({
+                eraId: selected ? eraForMapId(selected.journey.id) : eraId,
+                rotaId:
+                  selected?.journey.id ??
+                  (selectedMapId === 'paulo' ? 'paulo-1' : selectedMapId),
+                parada: selected?.stop ?? null,
+              });
+            }}
+            aria-label="Abrir a Linha do Tempo Bíblica neste mapa, na era e rota atuais"
+            className="absolute left-3 top-3 z-30 flex min-h-[44px] items-center gap-1.5 rounded-full border px-3 text-[13px] font-bold shadow"
+            style={{
+              background: 'var(--dalet-surface)',
+              borderColor: 'var(--dalet-border)',
+              color: 'var(--dalet-ink)',
+            }}
+          >
+            <Clock3 size={16} aria-hidden />
+            Linha do Tempo
+          </button>
+        ) : null}
 
         {modoLinhaTempo ? (
           <div
@@ -2563,7 +2671,7 @@ export function SatelliteAtlasView({
 
         {notice && !tilesFailed ? (
           <div
-            className="absolute left-3 right-[68px] top-3 flex items-center gap-2 rounded-2xl px-3 py-2 text-[12.5px] leading-snug text-white shadow sm:right-auto sm:max-w-md"
+            className="absolute left-3 right-[68px] top-[64px] flex items-center gap-2 rounded-2xl px-3 py-2 text-[12.5px] leading-snug text-white shadow sm:right-auto sm:max-w-md"
             style={{ background: 'rgba(20,32,24,0.85)' }}
             role="status"
             onClick={(event) => event.stopPropagation()}
@@ -2664,12 +2772,12 @@ export function SatelliteAtlasView({
         >
           {!(selected && isWeb && !modoLinhaTempo) ? (
             <div className="shrink-0 px-4 pt-2.5" aria-label="Linha do tempo">
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="min-w-0 truncate text-[13px] font-bold">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                <span className="min-w-0 text-[13px] font-bold">
                   {era.label}
                 </span>
                 <span
-                  className="shrink-0 text-[11px] font-medium"
+                  className="text-[11px] font-medium"
                   style={{ color: 'var(--dalet-ink-muted)' }}
                 >
                   {era.dateLabel}
