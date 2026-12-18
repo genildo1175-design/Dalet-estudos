@@ -2,7 +2,7 @@
  * Capas cinematográficas dos cards da Linha do Tempo.
  *
  * Pedido de Genildo (18 dez 2026): nenhum card repetido e nenhuma
- * imagem de capa repetida — cada um dos 84 eventos tem imagem
+ * imagem de capa repetida — cada um dos 93 eventos tem imagem
  * própria, diferente, combinando com o título/assunto do card,
  * no mesmo gráfico das imagens que ele mandou e das já criadas:
  * pintura digital escura e dourada, sem texto dentro da imagem.
@@ -103,6 +103,15 @@ import img_avivamentos from '../../assets/images/linha-do-tempo/evento-avivament
 import img_missoes_modernas from '../../assets/images/linha-do-tempo/evento-missoes-modernas.webp';
 import img_evangelho_brasil from '../../assets/images/linha-do-tempo/evento-evangelho-brasil.webp';
 import img_pentecostal_hoje from '../../assets/images/linha-do-tempo/era-igreja-hoje.webp';
+import img_catolicismo_colonial_brasil from '../../assets/images/linha-do-tempo/evento-catolicismo-colonial-brasil.webp';
+import img_protestantes_historicos_brasil from '../../assets/images/linha-do-tempo/evento-protestantes-historicos-brasil.webp';
+import img_congregacao_crista_brasil from '../../assets/images/linha-do-tempo/evento-congregacao-crista-brasil.webp';
+import img_assembleia_deus_belem from '../../assets/images/linha-do-tempo/evento-assembleia-deus-belem.webp';
+import img_expansao_pentecostal_brasil from '../../assets/images/linha-do-tempo/evento-expansao-pentecostal-brasil.webp';
+import img_segunda_onda_pentecostal from '../../assets/images/linha-do-tempo/evento-segunda-onda-pentecostal.webp';
+import img_neopentecostalismo_surge from '../../assets/images/linha-do-tempo/evento-neopentecostalismo-surge.webp';
+import img_neopentecostais_midia_expansao from '../../assets/images/linha-do-tempo/evento-neopentecostais-midia-expansao.webp';
+import img_pentecostalismo_brasil_hoje from '../../assets/images/linha-do-tempo/evento-pentecostalismo-brasil-hoje.webp';
 
 export const CAPA_MODULO: string = capaModulo;
 
@@ -142,7 +151,7 @@ export const IMAGEM_POR_ERA: Record<string, string> = {
   'igreja-hoje': img_pentecostal_hoje,
 };
 
-/** Imagem própria de cada um dos 84 eventos, sem repetição. */
+/** Imagem própria de cada um dos 93 eventos, sem repetição. */
 export const IMAGEM_POR_EVENTO: Record<string, string> = {
   criacao: img_criacao,
   queda: img_queda,
@@ -227,6 +236,15 @@ export const IMAGEM_POR_EVENTO: Record<string, string> = {
   avivamentos: img_avivamentos,
   'missoes-modernas': img_missoes_modernas,
   'evangelho-brasil': img_evangelho_brasil,
+  'catolicismo-colonial-brasil': img_catolicismo_colonial_brasil,
+  'protestantes-historicos-brasil': img_protestantes_historicos_brasil,
+  'congregacao-crista-brasil': img_congregacao_crista_brasil,
+  'assembleia-deus-belem': img_assembleia_deus_belem,
+  'expansao-pentecostal-brasil': img_expansao_pentecostal_brasil,
+  'segunda-onda-pentecostal': img_segunda_onda_pentecostal,
+  'neopentecostalismo-surge': img_neopentecostalismo_surge,
+  'neopentecostais-midia-expansao': img_neopentecostais_midia_expansao,
+  'pentecostalismo-brasil-hoje': img_pentecostalismo_brasil_hoje,
   'pentecostal-hoje': img_pentecostal_hoje,
 };
 

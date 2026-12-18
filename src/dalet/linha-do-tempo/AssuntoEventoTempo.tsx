@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ERAS } from './dados';
 import { focoDoEvento, imagemDoEvento } from './imagens';
 import { rotuloDataEvento } from './motor';
-import type { EventoTempo, ReferenciaBiblica } from './contracts';
+import type { EventoTempo, ReferenciaBiblica, RespostaPesquisaIa } from './contracts';
 
 /**
  * O assunto aberto da Linha do Tempo (pedido de Genildo, 18 dez
@@ -38,6 +38,8 @@ export interface AssuntoEventoTempoProps {
   onAbrirVersiculo: (referencia: ReferenciaBiblica, tituloEvento: string) => void;
   /** Mostra "Ver no mapa" quando o evento tem lugar ou rota. */
   onVerMapa?: () => void;
+  /** Pesquisa por IA do assunto (ponte do hospedeiro). */
+  onPesquisarIa?: (evento: EventoTempo) => Promise<RespostaPesquisaIa>;
   onFechar: () => void;
 }
 
@@ -51,6 +53,7 @@ export function AssuntoEventoTempo({
   evento,
   onAbrirVersiculo,
   onVerMapa,
+  onPesquisarIa,
   onFechar,
 }: AssuntoEventoTempoProps) {
   const [modo, setModo] = useState<ModoAssunto>(() => lerModoSalvo());
@@ -159,6 +162,7 @@ export function AssuntoEventoTempo({
       enciclopedia={modo === 'enciclopedia'}
       onAbrirVersiculo={onAbrirVersiculo}
       onVerMapa={onVerMapa}
+      onPesquisarIa={onPesquisarIa}
     />
   );
 
@@ -262,6 +266,7 @@ function ConteudoAssunto({
   enciclopedia,
   onAbrirVersiculo,
   onVerMapa,
+  onPesquisarIa,
 }: {
   evento: EventoTempo;
   cor: string;
@@ -269,7 +274,29 @@ function ConteudoAssunto({
   enciclopedia: boolean;
   onAbrirVersiculo: AssuntoEventoTempoProps['onAbrirVersiculo'];
   onVerMapa?: () => void;
+  onPesquisarIa?: AssuntoEventoTempoProps['onPesquisarIa'];
 }) {
+  const [pesquisa, setPesquisa] = useState<
+    | { estado: 'parado' }
+    | { estado: 'buscando' }
+    | { estado: 'erro'; mensagem: string }
+    | { estado: 'pronto'; dados: RespostaPesquisaIa }
+  >({ estado: 'parado' });
+  const pesquisar = async () => {
+    if (!onPesquisarIa || pesquisa.estado === 'buscando') return;
+    setPesquisa({ estado: 'buscando' });
+    try {
+      setPesquisa({ estado: 'pronto', dados: await onPesquisarIa(evento) });
+    } catch (err) {
+      setPesquisa({
+        estado: 'erro',
+        mensagem:
+          err instanceof Error
+            ? err.message
+            : 'A pesquisa por IA não respondeu agora. Tente de novo em instantes.',
+      });
+    }
+  };
   const secao = (titulo: string, corpo: React.ReactNode) => (
     <section className={enciclopedia ? 'mt-7' : 'mt-4'}>
       <h4
@@ -348,14 +375,102 @@ function ConteudoAssunto({
           {evento.resumo}
         </p>
 
-        {onVerMapa ? (
-          <button
-            type="button"
-            onClick={onVerMapa}
-            className="mt-4 min-h-[44px] rounded-full bg-[#2C3B24] px-4 text-sm font-bold text-white"
+        <div className="mt-4 flex flex-wrap gap-2">
+          {onVerMapa ? (
+            <button
+              type="button"
+              onClick={onVerMapa}
+              className="min-h-[44px] rounded-full bg-[#2C3B24] px-4 text-sm font-bold text-white"
+            >
+              Ver no mapa
+            </button>
+          ) : null}
+          {onPesquisarIa ? (
+            <button
+              type="button"
+              onClick={() => void pesquisar()}
+              disabled={pesquisa.estado === 'buscando'}
+              aria-label={`Pesquisa por IA sobre ${evento.titulo}`}
+              className="min-h-[44px] rounded-full border border-amber-700 bg-amber-50 px-4 text-sm font-bold text-amber-900 disabled:opacity-60"
+            >
+              {pesquisa.estado === 'buscando'
+                ? 'Pesquisando…'
+                : '✦ Pesquisa por IA'}
+            </button>
+          ) : null}
+        </div>
+        {pesquisa.estado === 'buscando' ? (
+          <p className="mt-3 text-sm font-medium text-stone-600" role="status">
+            Consultando fontes e preparando a resposta detalhada…
+          </p>
+        ) : null}
+        {pesquisa.estado === 'erro' ? (
+          <div className="mt-3 rounded-2xl border border-red-200 bg-red-50 p-3" role="alert">
+            <p className="text-sm font-medium text-red-900">{pesquisa.mensagem}</p>
+            <button
+              type="button"
+              onClick={() => void pesquisar()}
+              className="mt-2 min-h-[44px] rounded-full bg-[#2C3B24] px-4 text-sm font-bold text-white"
+            >
+              Tentar de novo
+            </button>
+          </div>
+        ) : null}
+        {pesquisa.estado === 'pronto' ? (
+          <section
+            className="mt-4 rounded-2xl border border-amber-200 bg-amber-50/70 p-4"
+            aria-label="Resposta da pesquisa por IA"
           >
-            Ver no mapa
-          </button>
+            <div className="flex items-start gap-2">
+              <h4 className="flex-1 text-base font-bold text-stone-900">
+                {pesquisa.dados.titulo}
+              </h4>
+              <button
+                type="button"
+                aria-label="Fechar resposta da pesquisa por IA"
+                onClick={() => setPesquisa({ estado: 'parado' })}
+                className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border border-stone-300 bg-white text-lg font-bold text-stone-800"
+              >
+                ×
+              </button>
+            </div>
+            <p className="mt-1 text-[11px] font-bold uppercase tracking-wide text-amber-800">
+              {pesquisa.dados.selo}
+            </p>
+            <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-stone-800">
+              {pesquisa.dados.resposta}
+            </p>
+            {pesquisa.dados.pontos.length > 0 ? (
+              <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-stone-800">
+                {pesquisa.dados.pontos.map((ponto) => (
+                  <li key={ponto}>{ponto}</li>
+                ))}
+              </ul>
+            ) : null}
+            {pesquisa.dados.limites ? (
+              <p className="mt-3 text-sm italic leading-relaxed text-stone-600">
+                {pesquisa.dados.limites}
+              </p>
+            ) : null}
+            {pesquisa.dados.fontes.length > 0 ? (
+              <p className="mt-3 text-sm text-stone-700">
+                Fontes consultadas:{' '}
+                {pesquisa.dados.fontes.map((fonte, indice) => (
+                  <span key={fonte.url}>
+                    {indice > 0 ? ' · ' : ''}
+                    <a
+                      href={fonte.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-semibold text-emerald-800 underline"
+                    >
+                      {fonte.titulo}
+                    </a>
+                  </span>
+                ))}
+              </p>
+            ) : null}
+          </section>
         ) : null}
 
         {secao('O que aconteceu', <p>{evento.detalhe}</p>)}

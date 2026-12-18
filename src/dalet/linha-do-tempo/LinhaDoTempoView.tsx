@@ -95,6 +95,7 @@ export function LinhaDoTempoView({
       key={selecionado.id}
       evento={selecionado}
       onAbrirVersiculo={ponte.abrirVersiculo}
+      onPesquisarIa={ponte.pesquisarIa}
       onFechar={() => setSelecionado(null)}
       onVerMapa={
         selecionado.rotaId || selecionado.lugares.length > 0

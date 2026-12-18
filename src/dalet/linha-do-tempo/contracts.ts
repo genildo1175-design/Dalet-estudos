@@ -97,6 +97,24 @@ export interface PonteLinhaTempo {
    * serviço de música.
    */
   renderControlesMusica?: () => unknown;
+  /**
+   * Botão "Pesquisa por IA" em cada card aberto (pedido de
+   * Genildo, 18 dez 2026): o hospedeiro chama a rota de IA do
+   * servidor com o contexto do evento; a pasta isolada não
+   * conhece rede, chave nem provedor.
+   */
+  pesquisarIa?: (evento: EventoTempo) => Promise<RespostaPesquisaIa>;
+}
+
+/** Resposta do botão "Pesquisa por IA" do assunto aberto. */
+export interface RespostaPesquisaIa {
+  titulo: string;
+  resposta: string;
+  pontos: string[];
+  limites: string;
+  selo: string;
+  /** Só fontes realmente consultadas pelo servidor nesta resposta. */
+  fontes: Array<{ titulo: string; url: string }>;
 }
 
 export interface PedidoMapaTempo {

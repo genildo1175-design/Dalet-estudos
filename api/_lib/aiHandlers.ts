@@ -753,7 +753,158 @@ async function handleCaderno(body: unknown): Promise<ApiResponseLike> {
   });
 }
 
-export type AiRoute = 'assistant' | 'exegesis' | 'hermeneutics' | 'caderno';
+
+// ----------------------------------------------------------------
+// Pesquisa por IA da Linha do Tempo
+// (/api/linha-tempo/pesquisa-ia — pedido de Genildo, 18 dez 2026)
+// Cada card aberto tem o botão; o servidor consulta fontes reais
+// na internet (Wikipédia em português, API pública sem chave nem
+// custo) e a IA já existente processa ficha + fontes. Fontes
+// exibidas são só as realmente consultadas nesta resposta; se a
+// consulta falhar, a resposta declara que veio só da ficha.
+// A busca fundamentada do provedor de IA não é usada: nos modelos
+// atuais ela não entra no plano gratuito, e gastar é decisão de
+// Genildo, não desta etapa.
+// ----------------------------------------------------------------
+
+const PESQUISA_IA_SCHEMA: Record<string, unknown> = {
+  type: Type.OBJECT,
+  properties: {
+    titulo: { type: Type.STRING, description: 'Título curto da resposta detalhada.' },
+    resposta: {
+      type: Type.STRING,
+      description:
+        'Resposta detalhada em português brasileiro, em parágrafos, separando fato documentado, tradição e interpretação; datas com "cerca de" quando aproximadas.',
+    },
+    pontos: {
+      type: Type.ARRAY,
+      items: { type: Type.STRING },
+      description: 'Pontos principais em frases curtas.',
+    },
+    limites: {
+      type: Type.STRING,
+      description: 'Limites e divergências das fontes, com honestidade (vazio só se não houver).',
+    },
+  },
+  required: ['titulo', 'resposta', 'pontos', 'limites'],
+};
+
+interface FonteInternet {
+  titulo: string;
+  url: string;
+  trecho: string;
+}
+
+async function consultarFontesInternet(
+  consulta: string,
+): Promise<FonteInternet[]> {
+  const url =
+    'https://pt.wikipedia.org/w/api.php?action=query&format=json' +
+    '&generator=search&gsrlimit=3&prop=extracts&exintro=1' +
+    '&explaintext=1&exchars=1800&gsrsearch=' +
+    encodeURIComponent(consulta);
+  const controle = new AbortController();
+  const relogio = setTimeout(() => controle.abort(), 8000);
+  try {
+    const resposta = await fetch(url, {
+      signal: controle.signal,
+      headers: { 'User-Agent': 'dalet-estudos (pesquisa da linha do tempo)' },
+    });
+    if (!resposta.ok) return [];
+    const dados = (await resposta.json().catch(() => null)) as {
+      query?: {
+        pages?: Record<
+          string,
+          { title?: string; extract?: string; index?: number }
+        >;
+      };
+    } | null;
+    const paginas = Object.values(dados?.query?.pages ?? {})
+      .filter((pagina) => pagina.title && pagina.extract)
+      .sort((a, b) => (a.index ?? 99) - (b.index ?? 99))
+      .slice(0, 3);
+    return paginas.map((pagina) => ({
+      titulo: `Wikipédia: ${pagina.title}`,
+      url:
+        'https://pt.wikipedia.org/wiki/' +
+        encodeURIComponent((pagina.title ?? '').replace(/ /g, '_')),
+      trecho: (pagina.extract ?? '').slice(0, 1800),
+    }));
+  } catch {
+    return [];
+  } finally {
+    clearTimeout(relogio);
+  }
+}
+
+async function handlePesquisaLinhaTempo(
+  body: unknown,
+): Promise<ApiResponseLike> {
+  const validation = readFields(body, [
+    { field: 'titulo', maxLength: 200, required: true },
+    { field: 'era', maxLength: 120 },
+    { field: 'data', maxLength: 120 },
+    { field: 'resumo', maxLength: 600 },
+    { field: 'detalhe', maxLength: 3000 },
+    { field: 'pessoas', maxLength: 600 },
+    { field: 'lugares', maxLength: 600 },
+    { field: 'referencias', maxLength: 300 },
+  ]);
+  if (!validation.ok) return validation.response;
+  const data = validation.data;
+
+  const fontes = await consultarFontesInternet(
+    [data.titulo, data.pessoas].filter(Boolean).join(' '),
+  );
+  const prompt = [
+    `Assunto do card: ${data.titulo}`,
+    data.era ? `Era: ${data.era}` : '',
+    data.data ? `Data: ${data.data}` : '',
+    data.pessoas ? `Pessoas: ${data.pessoas}` : '',
+    data.lugares ? `Lugares: ${data.lugares}` : '',
+    data.referencias ? `Referências bíblicas do card: ${data.referencias}` : '',
+    `FICHA CURADA DO CARD (base do aplicativo):\n${data.resumo}\n${data.detalhe}`,
+    fontes.length > 0
+      ? 'FONTES CONSULTADAS NA INTERNET NESTA PESQUISA:\n' +
+        fontes
+          .map((fonte) => `[${fonte.titulo}] ${fonte.url}\n${fonte.trecho}`)
+          .join('\n\n')
+      : 'FONTES DA INTERNET: a consulta não retornou fontes agora. ' +
+        'Declare isso nos limites e responda só a partir da ficha, sem inventar.',
+    'Pedido: resposta mais detalhada sobre este assunto, aprofundando a ficha sem substituí-la.',
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+  const result = await runAi(
+    'Você é a IA de estudo do DALET ESTUDOS, aprofundando um card da Linha do Tempo Bíblica. ' +
+      'REGRAS INVIOLÁVEIS: português brasileiro direto; fundamente-se na ficha e nas fontes ' +
+      'fornecidas, sem inventar datas, nomes, números nem citações; separe fato documentado, ' +
+      'tradição e interpretação, com neutralidade em história da igreja recente; datas ' +
+      'aproximadas levam "cerca de"; divergência entre fontes é declarada nos limites; ' +
+      'responda estritamente no JSON especificado.',
+    prompt,
+    PESQUISA_IA_SCHEMA,
+  );
+  if (!result.ok) return result.response;
+  return json(200, {
+    model: result.model,
+    provenance: 'ai_assisted',
+    selo:
+      fontes.length > 0
+        ? 'Resposta gerada por IA a partir da ficha e das fontes consultadas · não revisada'
+        : 'Resposta gerada por IA a partir da ficha do card · não revisada',
+    ...result.data,
+    fontes: fontes.map(({ titulo, url }) => ({ titulo, url })),
+  });
+}
+
+export type AiRoute =
+  | 'assistant'
+  | 'exegesis'
+  | 'hermeneutics'
+  | 'caderno'
+  | 'linha-tempo';
+
 
 export async function handleAiRoute(
   route: AiRoute,
@@ -771,6 +922,7 @@ export async function handleAiRoute(
     if (route === 'assistant') return await handleAssistant(req.body);
     if (route === 'exegesis') return await handleExegesis(req.body);
     if (route === 'caderno') return await handleCaderno(req.body);
+    if (route === 'linha-tempo') return await handlePesquisaLinhaTempo(req.body);
     return await handleHermeneutics(req.body);
   } catch (err) {
     console.error(

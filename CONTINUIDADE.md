@@ -6194,3 +6194,73 @@ Preparado localmente, sem publicar, a pedido de Genildo.
   Observações da conferência visual: na Páscoa a marca de sangue
   na porta saiu em forma de cruz; nas tábuas do Sinai, já
   existentes, há sinais que imitam escrita.
+
+## Igreja no Brasil detalhada e botão Pesquisa por IA (18 dez 2026, preparado localmente)
+
+- Pedidos de Genildo às 16:30 -03: (1) junto à Linha do Tempo,
+  a igreja no Brasil com riqueza de detalhes — pentecostalismo,
+  igrejas que chegaram e foram implantadas, pentecostais e
+  neopentecostais; (2) em cada card aberto, botão de pesquisa
+  por IA com resposta detalhada processada a partir do que há
+  na internet. Preparado localmente, sem publicar: nada enviado
+  ao GitHub, sem deploy, sem SQL, sem contas, sem gasto e sem
+  mexer com chaves. Main publicada: 365e6da.
+- **Sequência da igreja no Brasil dentro da era existente**
+  ("Da Reforma até hoje", sem menu nem era duplicados; filtros,
+  busca, mapa, música e persistência intactos). O card genérico
+  "O evangelho chega e cresce no Brasil" virou o card dos
+  huguenotes (mesmo id e mesma imagem, sem duplicar), e entraram
+  9 cards novos, total de 93 eventos: Catolicismo colonial
+  (1500–1822); Huguenotes na Guanabara (1555–1560);
+  Protestantes históricos se implantam (1810–1882: anglicanos,
+  luteranos de imigração, Kalley/congregacionais 1855,
+  Simonton/presbiterianos 1859, metodistas, batistas 1882);
+  Congregação Cristã (1910, Francescon, Santo Antônio da
+  Platina e Brás); Assembleia de Deus em Belém (1910–1918, Berg,
+  Vingren, Celina Albuquerque, nome registrado em 1918);
+  Expansão pentecostal (cerca de 1911–1950); Segunda onda
+  (1951–1964: Quadrangular, Brasil para Cristo 1955/1956 com
+  divergência declarada, Deus é Amor 1962, Casa da Bênção 1964);
+  Neopentecostalismo (1976–1986: Sara Nossa Terra, Universal
+  1977, Graça 1980, Renascer 1986, com críticas e defesas
+  declaradas sem tomar partido); Templos, televisão e novas
+  igrejas (cerca de 1990–hoje: Mundial 1998, megatemplos,
+  mídia); Pentecostalismo no Brasil hoje em números (Censos
+  IBGE 2010 e 2022, com limite declarado: censo conta
+  declarantes, não membros). O card do pentecostalismo mundial
+  continua como panorama global. Fato, tradição e interpretação
+  separados; selo curto de fonte histórica; lugares reais com
+  coordenadas, sem rota nova inventada.
+- **Imagens:** 9 capas novas próprias, uma por card novo, no
+  mesmo gráfico escuro/dourado, sem texto na imagem, rosto
+  inteiro, WebP 960×540 entre 43 e 79 KB; prova confere 93
+  eventos com 93 imagens distintas. Binários locais até a
+  aprovação; na publicação, upload das imagens antes do código.
+- **Botão "✦ Pesquisa por IA" em todo card aberto** (popup, tela
+  cheia enciclopédia, janela flutuante e assunto aberto dentro
+  da tela cheia da cena/mapa, inclusive parada do mapa): manda
+  título, era, data, resumo, detalhe, pessoas, lugares e
+  referências para a rota nova do servidor
+  `/api/linha-tempo/pesquisa-ia`, que reaproveita o provedor e a
+  chave já existentes (chave só no servidor) e a trava por IP.
+  O servidor consulta fontes reais na internet pela API pública
+  da Wikipédia em português (sem chave e sem custo), até 3
+  páginas, e a IA processa ficha + fontes; as fontes exibidas
+  são só as realmente consultadas, com link. Se a consulta
+  falhar, a resposta declara que veio só da ficha e o selo muda.
+  Carregamento, erro honesto com "Tentar de novo", selo curto
+  de IA e resposta fechável sem perder o lugar; não substitui a
+  ficha curada. Limite honesto: a busca fundamentada do próprio
+  provedor de IA não foi ligada porque nos modelos atuais ela
+  não entra no plano gratuito — gastar com isso é decisão de
+  Genildo; o caminho real sem custo é o usado aqui (fontes
+  públicas consultadas no servidor), e ampliar as fontes
+  (IBGE, bibliotecas abertas) é lote seguinte.
+- **Provas e limites honestos:** prova da Linha do Tempo em 172
+  verificações (2 novas: sequência do Brasil e botão de
+  pesquisa com fontes reais) e `npm run check` inteiro verde.
+  Publicação aprovada por Genildo em 18 dez 2026 às 16:33 -03;
+  as 9 imagens subiram por upload no GitHub antes do código.
+  **Não testado:** celular e web de Genildo, e a resposta da IA
+  com a chave real do servidor — localmente sem chave, a rota
+  responde o erro limpo já existente.

@@ -254,7 +254,7 @@ check('imagens leves: capas até 150 KB, fundo até 200 KB',
   arquivosImagem.filter((nome) => nome !== 'fundo-tempo.webp').every((nome) =>
     statSync(`src/assets/images/linha-do-tempo/${nome}`).size <= 150 * 1024) &&
   statSync('src/assets/images/linha-do-tempo/fundo-tempo.webp').size <= 200 * 1024);
-check('nenhum card repetido: 84 eventos, 84 imagens distintas, arquivo para cada uma',
+check('nenhum card repetido: 93 eventos, 93 imagens distintas, arquivo para cada uma',
   (() => {
     const imports = new Map(
       [...imagens.matchAll(/import (img_[\w]+) from '..\/..\/assets\/images\/linha-do-tempo\/([\w-]+\.webp)';/g)]
@@ -263,15 +263,38 @@ check('nenhum card repetido: 84 eventos, 84 imagens distintas, arquivo para cada
     const porEvento = [...bloco.matchAll(/'?([\w-]+)'?: (img_[\w]+),/g)]
       .map((m) => [m[1], imports.get(m[2])] as const);
     const arquivos = porEvento.map(([, arquivo]) => arquivo);
-    return EVENTOS.length === 84 &&
-      porEvento.length === 84 &&
+    return EVENTOS.length === 93 &&
+      porEvento.length === 93 &&
       EVENTOS.every((evento) => porEvento.some(([id]) => id === evento.id)) &&
-      new Set(arquivos).size === 84 &&
+      new Set(arquivos).size === 93 &&
       arquivos.every((arquivo) => arquivo !== undefined &&
         arquivosImagem.includes(arquivo) &&
         statSync(`src/assets/images/linha-do-tempo/${arquivo}`).size <= 150 * 1024) &&
       !imagens.includes('IMAGEM_POR_EVENTO[evento.id] ?? IMAGEM_POR_ERA');
   })());
+check('igreja no Brasil: sequência detalhada sem duplicar card genérico',
+  ['catolicismo-colonial-brasil', 'evangelho-brasil',
+    'protestantes-historicos-brasil', 'congregacao-crista-brasil',
+    'assembleia-deus-belem', 'expansao-pentecostal-brasil',
+    'segunda-onda-pentecostal', 'neopentecostalismo-surge',
+    'neopentecostais-midia-expansao', 'pentecostalismo-brasil-hoje']
+    .every((id) => EVENTOS.some((e) => e.id === id && e.fonteHistorica &&
+      e.detalhe.length > 300)) &&
+  (EVENTOS.find((e) => e.id === 'assembleia-deus-belem')?.pessoas
+    .includes('Daniel Berg') ?? false) &&
+  (EVENTOS.find((e) => e.id === 'pentecostalismo-brasil-hoje')?.detalhe
+    .includes('IBGE') ?? false));
+check('botão Pesquisa por IA em todo card aberto, com fontes reais',
+  cartao.includes('Pesquisa por IA') &&
+  cartao.includes('Fontes consultadas') &&
+  cartao.includes('Tentar de novo') &&
+  vista.includes('onPesquisarIa={ponte.pesquisarIa}') &&
+  adaptador.includes('/api/linha-tempo/pesquisa-ia') &&
+  adaptador.includes('onPesquisarIa={pesquisarIa}') &&
+  ler('api/_lib/aiHandlers.ts').includes('pt.wikipedia.org/w/api.php') &&
+  ler('api/_lib/aiHandlers.ts').includes('handlePesquisaLinhaTempo') &&
+  ler('api/linha-tempo/pesquisa-ia.ts').includes("'linha-tempo'") &&
+  ler('server.ts').includes('/api/linha-tempo/pesquisa-ia'));
 check('sem selo sobre a imagem; origem registrada fora da tela',
   !cartao.includes('SELO_ILUSTRACAO_IA') &&
   !vista.includes('SELO_ILUSTRACAO_IA') &&

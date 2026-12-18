@@ -3,6 +3,7 @@ import { LinhaDoTempoView } from '../linha-do-tempo/LinhaDoTempoView';
 import type {
   EventoTempo,
   PonteLinhaTempo,
+  RespostaPesquisaIa,
 } from '../linha-do-tempo/contracts';
 import { AssuntoEventoTempo } from '../linha-do-tempo/AssuntoEventoTempo';
 import { ERAS, EVENTOS } from '../linha-do-tempo/dados';
@@ -526,10 +527,55 @@ export default function CronologiaBiblicaModule({
     }
   }, []);
 
+  // Pesquisa por IA de cada card aberto (pedido de Genildo,
+  // 18 dez 2026): manda o contexto do evento para a rota do
+  // servidor, que consulta fontes na internet e responde com a
+  // IA já existente — chave só no servidor, nada no navegador.
+  const pesquisarIa = useCallback(
+    async (evento: EventoTempo): Promise<RespostaPesquisaIa> => {
+      const era = ERAS.find((e) => e.id === evento.eraId);
+      const resposta = await fetch('/api/linha-tempo/pesquisa-ia', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          titulo: evento.titulo,
+          era: era?.titulo ?? '',
+          data: evento.data,
+          resumo: evento.resumo,
+          detalhe: evento.detalhe,
+          pessoas: evento.pessoas.join(', '),
+          lugares: evento.lugares.map((l) => l.nome).join(', '),
+          referencias: evento.referencias.map((r) => r.rotulo).join(', '),
+        }),
+      });
+      const payload = (await resposta.json().catch(() => null)) as
+        | (Partial<RespostaPesquisaIa> & { error?: string })
+        | null;
+      if (!resposta.ok || !payload?.resposta) {
+        throw new Error(
+          payload?.error ||
+            'A pesquisa por IA não respondeu agora. Tente de novo em instantes — a ficha do card continua aqui.',
+        );
+      }
+      return {
+        titulo: payload.titulo ?? evento.titulo,
+        resposta: payload.resposta,
+        pontos: payload.pontos ?? [],
+        limites: payload.limites ?? '',
+        selo:
+          payload.selo ??
+          'Resposta gerada por IA · não revisada — confira nas fontes',
+        fontes: payload.fontes ?? [],
+      };
+    },
+    [],
+  );
+
   const ponte = useMemo<PonteLinhaTempo>(
     () => ({
       abrirVersiculo,
       anotarCard: (evento) => void anotarCard(evento),
+      pesquisarIa,
       renderControlesMusica: () => (
         <GrupoMusicaHistoria className="basis-full sm:basis-auto" />
       ),
@@ -603,13 +649,14 @@ export default function CronologiaBiblicaModule({
               key={cardMapa.id}
               evento={cardMapa}
               onAbrirVersiculo={abrirVersiculo}
+              onPesquisarIa={pesquisarIa}
               onFechar={() => setCardMapa(null)}
             />
           ) : null}
         </div>
       ),
     }),
-    [abrirVersiculo, abrirCardParada, anotarCard, anotarMapa, gerandoAnotacao, registrarCapturaMapa, cardMapa, mapaExpandido, alternarTelaCheiaMapa],
+    [abrirVersiculo, abrirCardParada, anotarCard, anotarMapa, pesquisarIa, gerandoAnotacao, registrarCapturaMapa, cardMapa, mapaExpandido, alternarTelaCheiaMapa],
   );
 
   return (
