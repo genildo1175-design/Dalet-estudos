@@ -5398,3 +5398,46 @@ linha da perspectiva sem profundidade de verdade. Correção preparada
   celular de Genildo (giro, velocidade, detalhes na tela cheia e
   arrastar no aparelho só o olho dele prova). Publicação de tudo
   aprovada por Genildo em 18 dez 2026 às 03:04 -03.
+
+## Linha do Tempo horizontal 2D, sem linha brilhosa (18 dez 2026, 11:19)
+
+- Prints do celular de Genildo sobre o giro publicado: cabeçalho
+  com texto de apresentação ocupando a tela, cards grandes demais
+  passando, linha brilhosa com pontinhos riscando o fundo de alto
+  a baixo e borrando a imagem, botões e fontes grandes e
+  desorganizados no celular (Anterior empilhado, controles
+  quebrando em fileiras tortas). Decisão dele: trocar a
+  perspectiva por passagem horizontal simples, 2D.
+- **Cabeçalho enxuto no celular:** título curto, apresentação
+  completa só na web; alternância Mapa/Cards, busca (texto de
+  exemplo curto, sem truncar) e chips de era contidos, com fonte
+  de celular e toques de 44px. A cena dos cards ganha a tela.
+- **Horizontal 2D, sem perspectiva nem giro:** cards menores
+  (64vw até 300px no celular, até 340px na web), retangulares
+  16:11, vários visíveis lado a lado com o principal em destaque
+  no meio sem ocupar a tela e os vizinhos menores e apagados
+  espiando nas margens; movimento contínuo e lento como
+  videozinho (7 s por card em 1x), velocidade −/+ e
+  pausar/continuar na tela com escolha persistida, arrastar com o
+  dedo, tocar no card pausa e abre o assunto, fechar retoma.
+  Cena contida (330px no celular, 430px na web); tela cheia
+  continua pegando o viewport inteiro com os detalhes abrindo
+  dentro dela, sem duplicar o card.
+- **Sem a linha brilhosa:** eliminados a linha dourada, os nós e
+  os pontinhos sobre o fundo. Atrás fica só a imagem de Genildo
+  sem os dizeres, com overlay escuro; os cards passam na frente.
+- **Controles organizados:** barra numa fileira só também no
+  celular — anterior, pausar/continuar, velocidade −/+ com
+  contador e próximo — botões de 44px, fontes menores, nada
+  quebrando nem desalinhado em 320/360/390/430px (orçamento na
+  prova); rótulos Anterior/Próximo só na web, ícones no celular.
+- Mantidos popup/tela cheia enciclopédia/janela flutuante com
+  persistência, mapa único do Atlas com 7 rotas animáveis, eras/
+  busca/filtro, dados completos, sem bastidores,
+  `prefers-reduced-motion` sem movimento contínuo.
+- **Provas e limites honestos:** prova da Linha do Tempo em 105
+  verificações e `npm run check` inteiro verde. Publicação
+  aprovada por Genildo em 18 dez 2026 às 11:22 -03. **Não
+  testado:** o celular de Genildo além dos prints que motivaram a
+  correção — cards lado a lado, barra de controles e cabeçalho
+  no aparelho só o olho dele prova.

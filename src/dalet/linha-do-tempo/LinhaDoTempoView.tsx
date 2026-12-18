@@ -1,7 +1,8 @@
 /**
  * Vista da Linha do Tempo: dois modelos sobre a mesma base única —
  * o mapa do Atlas (um mapa só, com as 17 eras e a animação da rota,
- * entregue pelo adaptador) e a Perspectiva — com filtro por era,
+ * entregue pelo adaptador) e os cards em passagem horizontal 2D —
+ * com filtro por era,
  * busca e ficha completa. Dados locais síncronos (sem espera de
  * rede) e sem rolagem horizontal da página: só a faixa de eras rola
  * por dentro. A escolha do modelo persiste como o usuário deixou.
@@ -86,7 +87,7 @@ export function LinhaDoTempoView({
     }
   };
 
-  // Assunto aberto, um só: na Perspectiva ele é desenhado dentro da
+  // Assunto aberto, um só: nos cards ele é desenhado dentro da
   // cena (para aparecer também na tela cheia, por cima, sem
   // apresentar o card duas vezes); nos outros caminhos, sobre a tela.
   const assuntoAberto = selecionado ? (
@@ -120,7 +121,7 @@ export function LinhaDoTempoView({
 
   return (
     <div
-      className="relative mx-auto w-full max-w-[1440px] overflow-x-hidden rounded-3xl px-2 py-4 sm:px-5"
+      className="relative mx-auto w-full max-w-[1440px] overflow-x-hidden rounded-3xl px-2 py-3 sm:px-5 sm:py-4"
       style={{
         backgroundImage: `linear-gradient(rgba(23,18,8,0.86), rgba(23,18,8,0.72) 38%, rgba(23,18,8,0.92)), url(${FUNDO_TEMPO})`,
         backgroundSize: 'cover',
@@ -128,28 +129,34 @@ export function LinhaDoTempoView({
         backgroundAttachment: 'fixed',
       }}
     >
-      <header className="space-y-2">
-        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-300">
+      {/* Cabeçalho enxuto no celular (prints de Genildo): título
+          curto e a cena ganha a tela; a apresentação completa só
+          aparece na web. */}
+      <header className="space-y-1 sm:space-y-2">
+        <p className="hidden text-[11px] font-bold uppercase tracking-[0.16em] text-amber-300 sm:block">
           Da criação aos dias de hoje
         </p>
-        <h2 className="text-2xl font-bold text-amber-50">Linha do Tempo Bíblica</h2>
-        <p className="max-w-[760px] text-sm leading-relaxed text-amber-50/90">
+        <h2 className="text-lg font-bold text-amber-50 sm:text-2xl">
+          Linha do Tempo Bíblica
+        </h2>
+        <p className="hidden max-w-[760px] text-sm leading-relaxed text-amber-50/90 sm:block">
           Patriarcas, juízes, reis, profetas, guerras, o exílio e o
           retorno, Jesus, a igreja em Atos, a Reforma e os dias de hoje —
-          no mapa, com as rotas animadas, ou em perspectiva, card a card.
+          no mapa, com as rotas animadas, ou nos cards, um ao lado do
+          outro.
         </p>
       </header>
 
       {/* Dois modelos, escolha persistida */}
       <div
-        className="mt-4 grid grid-cols-2 gap-2"
+        className="mt-2 grid grid-cols-2 gap-1.5 sm:mt-4 sm:gap-2"
         role="tablist"
         aria-label="Modelo da linha do tempo"
       >
         {(
           [
             ['mapa', 'Mapa (Atlas)'],
-            ['perspectiva', 'Perspectiva'],
+            ['perspectiva', 'Cards'],
           ] as Array<[ModeloLinhaTempo, string]>
         ).map(([id, rotulo]) => (
           <button
@@ -158,7 +165,7 @@ export function LinhaDoTempoView({
             role="tab"
             aria-selected={modelo === id}
             onClick={() => trocarModelo(id)}
-            className={`inline-flex h-[48px] items-center justify-center rounded-xl px-3 text-sm font-bold ${
+            className={`inline-flex h-[44px] items-center justify-center rounded-xl px-2 text-[13px] font-bold sm:h-[48px] sm:px-3 sm:text-sm ${
               modelo === id
                 ? 'bg-[#2C3B24] text-white'
                 : 'border border-amber-100/40 bg-black/45 text-amber-50'
@@ -170,27 +177,27 @@ export function LinhaDoTempoView({
       </div>
 
       {/* Busca */}
-      <label className="mt-3 block">
+      <label className="mt-2 block sm:mt-3">
         <span className="sr-only">Buscar na linha do tempo</span>
         <input
           type="search"
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
-          placeholder="Buscar: rei, juiz, profeta, guerra, lugar…"
-          className="h-[48px] w-full max-w-full rounded-xl border border-[#C9D2C0] bg-white px-4 text-base"
+          placeholder="Buscar na linha do tempo…"
+          className="h-[44px] w-full max-w-full rounded-xl border border-[#C9D2C0] bg-white px-3 text-base sm:px-4"
         />
       </label>
 
       {/* Faixa de eras: rola por dentro, nunca a página */}
       <div
-        className="mt-3 flex max-w-full gap-2 overflow-x-auto pb-2"
+        className="mt-2 flex max-w-full gap-1.5 overflow-x-auto pb-1.5 sm:mt-3 sm:gap-2 sm:pb-2"
         aria-label="Filtrar por era"
       >
         <button
           type="button"
           onClick={() => escolherEra('todas')}
           aria-pressed={eraId === 'todas'}
-          className={`inline-flex h-[44px] shrink-0 items-center rounded-full px-4 text-sm font-semibold ${
+          className={`inline-flex h-[44px] shrink-0 items-center rounded-full px-3 text-xs font-semibold sm:px-4 sm:text-sm ${
             eraId === 'todas'
               ? 'bg-[#2C3B24] text-white'
               : 'border border-amber-100/40 bg-black/45 text-amber-50'
@@ -204,7 +211,7 @@ export function LinhaDoTempoView({
             type="button"
             onClick={() => escolherEra(era.id)}
             aria-pressed={eraId === era.id}
-            className={`inline-flex h-[44px] shrink-0 items-center rounded-full px-4 text-sm font-semibold ${
+            className={`inline-flex h-[44px] shrink-0 items-center rounded-full px-3 text-xs font-semibold sm:px-4 sm:text-sm ${
               eraId === era.id
                 ? 'text-white'
                 : 'border border-amber-100/40 bg-black/45 text-amber-50'
@@ -216,10 +223,10 @@ export function LinhaDoTempoView({
         ))}
       </div>
 
-      <section className="mt-2 rounded-2xl border border-amber-100/25 bg-black/35 p-1.5 sm:p-3">
+      <section className="mt-1.5 rounded-2xl border border-amber-100/25 bg-black/35 p-1 sm:mt-2 sm:p-3">
         {modelo === 'mapa' ? (
           <>
-            <p className="mb-2 px-1 text-sm text-amber-50/90">
+            <p className="mb-2 hidden px-1 text-sm text-amber-50/90 sm:block">
               Todas as rotas no mapa, cada uma na sua cor: Abraão, o
               Êxodo, Jesus e as viagens de Paulo. Escolha uma rota para
               animar, com a câmera acompanhando, e toque num ponto para
@@ -250,8 +257,8 @@ export function LinhaDoTempoView({
       </section>
 
       {/* Lista de eventos do filtro */}
-      <section className="mt-5" aria-label="Eventos da linha do tempo">
-        <h3 className="text-base font-bold text-amber-50">
+      <section className="mt-4 sm:mt-5" aria-label="Eventos da linha do tempo">
+        <h3 className="text-sm font-bold text-amber-50 sm:text-base">
           {eraId !== 'todas' ? eraPorId.get(eraId)?.titulo : 'Todos os eventos'}
         </h3>
         {eventos.length === 0 ? (
@@ -268,7 +275,7 @@ export function LinhaDoTempoView({
                   <button
                     type="button"
                     onClick={() => abrirEvento(evento)}
-                    className="flex min-h-[56px] w-full items-center gap-3 rounded-xl border border-[#E5E7EB] bg-white p-3 text-left"
+                    className="flex min-h-[52px] w-full items-center gap-2.5 rounded-xl border border-[#E5E7EB] bg-white p-2.5 text-left sm:min-h-[56px] sm:gap-3 sm:p-3"
                   >
                     <span
                       aria-hidden="true"
@@ -276,7 +283,7 @@ export function LinhaDoTempoView({
                       style={{ backgroundColor: era?.cor ?? '#2C3B24' }}
                     />
                     <span className="min-w-0">
-                      <span className="block text-sm font-bold text-[#24301D]">
+                      <span className="block text-[13px] font-bold text-[#24301D] sm:text-sm">
                         {evento.titulo}
                       </span>
                       <span className="block text-xs text-[#6B7280]">
@@ -291,8 +298,8 @@ export function LinhaDoTempoView({
         )}
       </section>
 
-      {/* Fora da Perspectiva (lista/mapa), o mesmo assunto abre
-          sobre a tela; na Perspectiva ele já vai dentro da cena. */}
+      {/* Fora dos cards (lista/mapa), o mesmo assunto abre sobre
+          a tela; nos cards ele já vai dentro da cena. */}
       {modelo !== 'perspectiva' ? assuntoAberto : null}
     </div>
   );

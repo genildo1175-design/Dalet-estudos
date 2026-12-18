@@ -6,27 +6,25 @@ import { rotuloDataEvento } from './motor';
 import type { EventoTempo } from './contracts';
 
 /**
- * Perspectiva da Linha do Tempo (desenho de Genildo, 18 dez 2026):
- * ao fundo, a cena dourada dele sem os dizeres, com overlay escuro;
- * sobre ela, a linha dourada vem do horizonte à direita e sai pela
- * esquerda. O movimento é contínuo e lento, com controle de
- * velocidade na tela (− e +, escolha persistida) e pausar/continuar:
- * um card bem pequenininho aparece no canto direito, lá atrás,
- * cresce girando até o meio — card principal menor e retangular
- * largo (metade da área do desenho anterior, proporção 16:10),
- * pegando a linha mais embaixo — e depois diminui girando por trás
- * e sai pela esquerda. Só três cards na tela por vez: entrando à
- * direita atrás, principal no meio, saindo à esquerda atrás.
- * Card enxuto: só a imagem, o título do assunto e a data. Ao
- * tocar/clicar num card ou abrir os detalhes, o movimento pausa
- * para ele ler; fechar retoma. Arrastar com o dedo funciona e não
- * briga com o movimento. Movimento reduzido: sem movimento
- * contínuo, só manual.
+ * Cards da Linha do Tempo em passagem HORIZONTAL 2D (decisão de
+ * Genildo a partir dos prints do celular, 18 dez 2026): nada de
+ * perspectiva nem giro, e nada de linha brilhosa com pontinhos
+ * riscando o fundo. Atrás fica só a imagem dele, sem os dizeres,
+ * com overlay escuro; na frente, os cards menores e retangulares
+ * vão passando um do lado do outro na horizontal, como um
+ * videozinho — movimento contínuo e lento, com controle de
+ * velocidade na tela (− e +, escolha persistida) e
+ * pausar/continuar. Vários cards visíveis lado a lado, o principal
+ * em destaque no meio sem ocupar a tela. Card enxuto: só a imagem,
+ * o título do assunto e a data. Ao tocar/clicar num card ou abrir
+ * os detalhes, o movimento pausa para ele ler; fechar retoma.
+ * Arrastar com o dedo funciona e não briga com o movimento.
+ * Movimento reduzido: sem movimento contínuo, só manual.
  *
- * Tela cheia de verdade: a cena ocupa o viewport inteiro (fundo,
- * linha e cards proporcionais) e o assunto aberto é desenhado
- * DENTRO do elemento em tela cheia (sobreposicao), para os
- * detalhes aparecerem por cima, sem apresentar o card duas vezes.
+ * Tela cheia de verdade: a cena ocupa o viewport inteiro e o
+ * assunto aberto é desenhado DENTRO do elemento em tela cheia
+ * (sobreposicao), para os detalhes aparecerem por cima, sem
+ * apresentar o card duas vezes.
  */
 export interface PerspectivaTempoProps {
   eventos: EventoTempo[];
@@ -42,8 +40,8 @@ export interface PerspectivaTempoProps {
 
 const CHAVE_VELOCIDADE = 'dalet-linha-tempo-velocidade-v1';
 const VELOCIDADES = [0.5, 1, 1.5, 2];
-/** Um card por vez, lento: 9 segundos por card na velocidade 1x. */
-const MS_POR_CARD = 9000;
+/** Passagem lenta, como videozinho: 7 segundos por card em 1x. */
+const MS_POR_CARD = 7000;
 
 function lerVelocidadeSalva(): number {
   try {
@@ -69,44 +67,17 @@ function deltaCircular(i: number, posicao: number, total: number): number {
   return delta;
 }
 
-interface Quadro {
-  x: number; // fração de min(38vw, 300px)
-  y: number; // % da altura do card
-  escala: number;
-  giro: number; // rotateY em graus
-  opacidade: number;
-}
-
 /**
- * O giro de três cards: pequenininho no canto direito lá atrás,
- * crescendo até o meio, diminuindo girando por trás e saindo pela
- * esquerda. Quadros-chave interpolados pela posição contínua.
+ * Destaque do principal sem perspectiva: quem está no meio fica
+ * inteiro e nítido; os vizinhos, um pouco menores e apagados,
+ * lado a lado na horizontal.
  */
-const QUADROS: Array<[number, Quadro]> = [
-  [-1.5, { x: -1.25, y: 2, escala: 0.34, giro: 68, opacidade: 0 }],
-  [-1, { x: -0.92, y: -6, escala: 0.52, giro: 52, opacidade: 0.62 }],
-  [0, { x: 0, y: 0, escala: 1, giro: 0, opacidade: 1 }],
-  [1, { x: 0.95, y: -46, escala: 0.3, giro: -58, opacidade: 0.88 }],
-  [1.5, { x: 1.2, y: -72, escala: 0.18, giro: -72, opacidade: 0 }],
-];
-
-function quadroEm(delta: number): Quadro {
-  for (let k = 0; k < QUADROS.length - 1; k += 1) {
-    const [d0, q0] = QUADROS[k];
-    const [d1, q1] = QUADROS[k + 1];
-    if (delta >= d0 && delta <= d1) {
-      const t = (delta - d0) / (d1 - d0);
-      const suave = t * t * (3 - 2 * t);
-      return {
-        x: q0.x + (q1.x - q0.x) * suave,
-        y: q0.y + (q1.y - q0.y) * suave,
-        escala: q0.escala + (q1.escala - q0.escala) * suave,
-        giro: q0.giro + (q1.giro - q0.giro) * suave,
-        opacidade: q0.opacidade + (q1.opacidade - q0.opacidade) * suave,
-      };
-    }
-  }
-  return QUADROS[delta < 0 ? 0 : QUADROS.length - 1][1];
+function destaqueEm(delta: number): { escala: number; opacidade: number } {
+  const distancia = Math.min(Math.abs(delta), 2.5);
+  return {
+    escala: 1 - distancia * 0.09,
+    opacidade: Math.max(0, 1 - distancia * 0.34),
+  };
 }
 
 export function PerspectivaTempo({
@@ -156,9 +127,9 @@ export function PerspectivaTempo({
     setPosicao(indice);
   }, [indice, total]);
 
-  // Movimento contínuo e lento, com a velocidade escolhida. Pausa
-  // com o assunto aberto, arrastando, aba escondida ou movimento
-  // reduzido; fechar o assunto retoma de onde parou.
+  // Movimento contínuo e lento na horizontal, com a velocidade
+  // escolhida. Pausa com o assunto aberto, arrastando, aba
+  // escondida ou movimento reduzido; fechar o assunto retoma.
   useEffect(() => {
     if (total <= 1 || pausadoExterno) return;
     if (movimentoReduzido()) return;
@@ -216,13 +187,14 @@ export function PerspectivaTempo({
     });
   }, []);
 
-  // Leveza: só o card principal carrega já; o próximo é pré-carregado.
+  // Leveza: principal e vizinhos carregam já; o seguinte é
+  // pré-carregado e o resto espera a vez.
   const indiceAtual = total === 0 ? 0 : Math.round(posicao) % total;
   useEffect(() => {
-    const proximo = eventos[(indiceAtual + 1) % Math.max(total, 1)];
-    if (!proximo) return;
+    const seguinte = eventos[(indiceAtual + 2) % Math.max(total, 1)];
+    if (!seguinte) return;
     const img = new Image();
-    img.src = imagemDoEvento(proximo);
+    img.src = imagemDoEvento(seguinte);
   }, [eventos, indiceAtual, total]);
 
   // Sair da tela cheia do navegador devolve a cena ao tamanho normal.
@@ -264,17 +236,17 @@ export function PerspectivaTempo({
     );
   }
 
-  // Só três cards na tela: entrando à direita, principal, saindo à
-  // esquerda (os extremos do giro entram/saem com opacidade zero).
+  // Vários cards lado a lado na horizontal; os das pontas entram e
+  // saem apagando, sem corte seco na margem da cena.
   const visiveis = eventos
     .map((evento, i) => ({ evento, i, delta: deltaCircular(i, posicao, total) }))
-    .filter(({ delta }) => Math.abs(delta) < 1.5);
+    .filter(({ delta }) => Math.abs(delta) < 2.5);
 
-  const botaoControle = `flex min-h-[48px] items-center justify-center rounded-full px-3 text-sm font-bold ${
-    expandido
+  const botaoControle =
+    'flex h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full px-2 text-xs font-bold sm:px-3 sm:text-[13px] ' +
+    (expandido
       ? 'bg-white/10 text-amber-100'
-      : 'border border-amber-100/40 bg-black/45 text-amber-50'
-  }`;
+      : 'border border-amber-100/40 bg-black/45 text-amber-50');
 
   return (
     <div
@@ -290,11 +262,10 @@ export function PerspectivaTempo({
         className={`relative w-full overflow-hidden ${
           expandido
             ? 'min-h-0 flex-1'
-            : 'h-[min(680px,calc(100dvh-190px))] min-h-[520px] rounded-3xl border border-amber-100/25'
+            : 'h-[330px] rounded-2xl border border-amber-100/25 sm:h-[430px] sm:rounded-3xl'
         }`}
-        style={{ perspective: '1200px' }}
         role="region"
-        aria-label="Perspectiva da linha do tempo: os cards giram devagar da direita para a esquerda; arraste para o lado ou use as setas; toque no card principal para abrir o assunto"
+        aria-label="Cards da linha do tempo passando na horizontal; arraste para o lado ou use as setas; toque no card do meio para abrir o assunto"
         tabIndex={0}
         onKeyDown={(event) => {
           if (event.key === 'ArrowRight') irPara(indiceAtual + 1);
@@ -313,7 +284,7 @@ export function PerspectivaTempo({
           if (!arrasto) return;
           const dx = event.touches[0].clientX - arrasto.x;
           if (Math.abs(dx) > 8) arrasto.moveu = true;
-          if (arrasto.moveu) aplicarPosicao(arrasto.posicao - dx / 190);
+          if (arrasto.moveu) aplicarPosicao(arrasto.posicao - dx / 170);
         }}
         onTouchEnd={() => {
           const arrasto = arrastoRef.current;
@@ -324,9 +295,9 @@ export function PerspectivaTempo({
           }
         }}
       >
-        {/* Fundo: a cena dourada de Genildo, sem os dizeres, com
-            overlay um pouco mais escuro dando ênfase aos cards e
-            aos dizeres, sem esconder a cena. Carrega uma vez. */}
+        {/* Fundo: só a cena dourada de Genildo, sem os dizeres, com
+            overlay escuro. Sem linha, nós ou pontos desenhados
+            sobre ela: os cards passam na frente da imagem. */}
         <img
           src={FUNDO_TEMPO}
           alt=""
@@ -341,74 +312,11 @@ export function PerspectivaTempo({
           className="absolute inset-0 bg-gradient-to-b from-[#171208]/86 via-[#171208]/58 to-[#171208]/92"
         />
 
-        {/* A linha em perspectiva: nasce lá do fundo, no horizonte
-            à direita, curva com profundidade até o meio da tela,
-            mais embaixo, e sai pela esquerda, acompanhando o giro
-            dos cards. Cada ponto brilhante é um card. */}
-        <svg
-          aria-hidden="true"
-          className="absolute inset-0 h-full w-full"
-          viewBox="0 0 1000 600"
-          preserveAspectRatio="none"
-        >
-          <defs>
-            <linearGradient id="dalet-linha-tempo" x1="100%" y1="0%" x2="0%" y2="0%">
-              <stop offset="0%" stopColor="#f5d67b" stopOpacity="0.35" />
-              <stop offset="30%" stopColor="#e9bc4f" stopOpacity="0.95" />
-              <stop offset="52%" stopColor="#fff0bd" />
-              <stop offset="100%" stopColor="#c9962e" stopOpacity="0.55" />
-            </linearGradient>
-            <radialGradient id="dalet-horizonte" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#ffe9a8" stopOpacity="0.95" />
-              <stop offset="35%" stopColor="#f5c95c" stopOpacity="0.45" />
-              <stop offset="100%" stopColor="#f5c95c" stopOpacity="0" />
-            </radialGradient>
-          </defs>
-          <circle cx="945" cy="105" r="120" fill="url(#dalet-horizonte)" />
-          <circle cx="945" cy="105" r="7" fill="#fff3cf" />
-          <circle cx="945" cy="105" r="16" fill="none" stroke="#f5d67b" strokeOpacity="0.7" strokeWidth="2" />
-          <path
-            d="M 945 105 C 860 165, 735 270, 590 385 C 455 490, 220 535, -10 555"
-            fill="none"
-            stroke="#e9bc4f"
-            strokeOpacity="0.35"
-            strokeWidth="18"
-            strokeLinecap="round"
-          />
-          <path
-            d="M 945 105 C 860 165, 735 270, 590 385 C 455 490, 220 535, -10 555"
-            fill="none"
-            stroke="url(#dalet-linha-tempo)"
-            strokeWidth="5"
-            strokeLinecap="round"
-          />
-          {ERAS.map((era, i) => {
-            const t = i / Math.max(ERAS.length - 1, 1);
-            const x = 930 - t * 905;
-            const y = 112 + Math.pow(t, 1.25) * 430;
-            const r = 2.5 + t * 6;
-            return (
-              <g key={era.id}>
-                <circle cx={x} cy={y} r={r * 2.6} fill="url(#dalet-horizonte)" />
-                <circle
-                  cx={x}
-                  cy={y}
-                  r={r}
-                  fill="#fff3cf"
-                  stroke={era.cor}
-                  strokeWidth="2"
-                  opacity={0.65 + t * 0.35}
-                />
-              </g>
-            );
-          })}
-        </svg>
-
         <button
           type="button"
           onClick={alternarTelaCheia}
           aria-pressed={expandido}
-          className="absolute right-3 top-3 z-40 flex min-h-[44px] items-center gap-2 rounded-full bg-black/60 px-4 text-sm font-bold text-amber-100 shadow-lg"
+          className="absolute right-2 top-2 z-40 flex h-[44px] items-center gap-1.5 rounded-full bg-black/60 px-3 text-xs font-bold text-amber-100 shadow-lg sm:right-3 sm:top-3 sm:text-[13px]"
         >
           <span aria-hidden="true">{expandido ? '⤢' : '⛶'}</span>
           {expandido ? 'Sair da tela cheia' : 'Tela cheia'}
@@ -417,7 +325,7 @@ export function PerspectivaTempo({
         {visiveis.map(({ evento, i, delta }) => {
           const era = ERAS.find((e) => e.id === evento.eraId);
           const principal = Math.abs(delta) < 0.5;
-          const quadro = quadroEm(delta);
+          const destaque = destaqueEm(delta);
           return (
             <article
               key={evento.id}
@@ -429,14 +337,14 @@ export function PerspectivaTempo({
                   ? `${evento.titulo}, ${rotuloDataEvento(evento)}. Toque para abrir o assunto completo.`
                   : undefined
               }
-              className="absolute inset-x-3 bottom-[9%] mx-auto flex aspect-[16/10] w-[min(88vw,420px)] max-w-[420px] cursor-pointer flex-col overflow-hidden rounded-3xl border bg-white shadow-2xl sm:inset-x-4"
+              className="absolute left-1/2 top-1/2 flex aspect-[16/11] w-[min(64vw,300px)] max-w-[300px] cursor-pointer flex-col overflow-hidden rounded-2xl border bg-white shadow-2xl sm:w-[min(40vw,340px)] sm:max-w-[340px]"
               style={{
-                transform: `translate3d(calc(min(38vw, 300px) * ${quadro.x.toFixed(3)}), ${quadro.y.toFixed(1)}%, 0) rotateY(${quadro.giro.toFixed(1)}deg) scale(${quadro.escala.toFixed(3)})`,
+                transform: `translate(-50%, -50%) translate3d(calc(min(60vw, 285px) * ${delta.toFixed(3)}), 0, 0) scale(${destaque.escala.toFixed(3)})`,
                 transformOrigin: '50% 50%',
-                opacity: quadro.opacidade,
+                opacity: destaque.opacidade,
                 zIndex: 30 - Math.round(Math.abs(delta) * 10),
                 borderColor: `${era?.cor ?? '#8a6d3b'}88`,
-                pointerEvents: quadro.opacidade < 0.15 ? 'none' : 'auto',
+                pointerEvents: destaque.opacidade < 0.15 ? 'none' : 'auto',
                 willChange: 'transform, opacity',
               }}
               onClick={() => {
@@ -460,14 +368,14 @@ export function PerspectivaTempo({
                 className="min-h-0 w-full flex-1 object-cover"
                 style={{ objectPosition: focoDoEvento(evento) }}
               />
-              <div className="min-w-0 shrink-0 px-4 py-2.5">
+              <div className="min-w-0 shrink-0 px-3 py-2">
                 <p
-                  className="text-[11px] font-bold uppercase tracking-wide"
+                  className="truncate text-[10px] font-bold uppercase tracking-wide"
                   style={{ color: era?.cor ?? '#8a6d3b' }}
                 >
                   {era?.titulo} · {rotuloDataEvento(evento)}
                 </p>
-                <h3 className="mt-0.5 text-base font-bold leading-snug text-stone-900 sm:text-lg">
+                <h3 className="mt-0.5 text-sm font-bold leading-snug text-stone-900 sm:text-base">
                   {evento.titulo}
                 </h3>
               </div>
@@ -475,16 +383,17 @@ export function PerspectivaTempo({
           );
         })}
 
-        <p className="pointer-events-none absolute inset-x-0 bottom-3 z-40 text-center text-xs font-semibold text-amber-100/90">
+        <p className="pointer-events-none absolute inset-x-0 bottom-2 z-40 text-center text-[11px] font-semibold text-amber-100/90">
           Toque no card para abrir o assunto
         </p>
       </div>
 
-      {/* Controles do giro: anterior/próximo, pausar/continuar e
-          velocidade com − e +, escolha persistida. */}
+      {/* Barra de controles contida e alinhada, numa fileira só
+          também no celular: anterior, pausar/continuar, velocidade
+          com − e +, contador e próximo. */}
       <div
-        className={`flex flex-wrap items-center justify-between gap-2 ${
-          expandido ? 'bg-[#171208] px-3 py-2' : 'mt-3'
+        className={`flex items-center justify-between gap-1 ${
+          expandido ? 'bg-[#171208] px-2 py-1.5' : 'mt-2'
         }`}
       >
         <button
@@ -493,59 +402,52 @@ export function PerspectivaTempo({
           onClick={() => irPara(indiceAtual - 1)}
           className={botaoControle}
         >
-          ← Anterior
+          <span aria-hidden="true">←</span>
+          <span className="ml-1 hidden sm:inline">Anterior</span>
         </button>
-        <div className="flex items-center gap-1.5">
-          <button
-            type="button"
-            aria-pressed={!tocando}
-            aria-label={tocando ? 'Pausar o movimento' : 'Continuar o movimento'}
-            onClick={() => setTocando(!tocando)}
-            className={`${botaoControle} min-w-[48px]`}
-          >
-            {tocando ? '❚❚' : '▶'}
-          </button>
-          <button
-            type="button"
-            aria-label="Diminuir velocidade"
-            disabled={velocidade <= VELOCIDADES[0]}
-            onClick={() => trocarVelocidade(-1)}
-            className={`${botaoControle} min-w-[48px] disabled:opacity-40`}
-          >
-            −
-          </button>
-          <span
-            aria-label={`Velocidade ${String(velocidade).replace('.', ',')} vezes`}
-            className={`min-w-[44px] text-center text-sm font-bold ${
-              expandido ? 'text-amber-100' : 'text-amber-50'
-            }`}
-          >
-            {String(velocidade).replace('.', ',')}x
-          </span>
-          <button
-            type="button"
-            aria-label="Aumentar velocidade"
-            disabled={velocidade >= VELOCIDADES[VELOCIDADES.length - 1]}
-            onClick={() => trocarVelocidade(1)}
-            className={`${botaoControle} min-w-[48px] disabled:opacity-40`}
-          >
-            +
-          </button>
-        </div>
-        <p
-          className={`text-sm font-bold ${
+        <button
+          type="button"
+          aria-pressed={!tocando}
+          aria-label={tocando ? 'Pausar o movimento' : 'Continuar o movimento'}
+          onClick={() => setTocando(!tocando)}
+          className={botaoControle}
+        >
+          {tocando ? '❚❚' : '▶'}
+        </button>
+        <button
+          type="button"
+          aria-label="Diminuir velocidade"
+          disabled={velocidade <= VELOCIDADES[0]}
+          onClick={() => trocarVelocidade(-1)}
+          className={`${botaoControle} disabled:opacity-40`}
+        >
+          −
+        </button>
+        <span
+          aria-label={`Velocidade ${String(velocidade).replace('.', ',')} vezes, evento ${indiceAtual + 1} de ${total}`}
+          className={`shrink-0 whitespace-nowrap text-center text-[11px] font-bold sm:text-xs ${
             expandido ? 'text-amber-100' : 'text-amber-50'
           }`}
         >
-          {indiceAtual + 1} de {total}
-        </p>
+          {String(velocidade).replace('.', ',')}x · {indiceAtual + 1}/{total}
+        </span>
+        <button
+          type="button"
+          aria-label="Aumentar velocidade"
+          disabled={velocidade >= VELOCIDADES[VELOCIDADES.length - 1]}
+          onClick={() => trocarVelocidade(1)}
+          className={`${botaoControle} disabled:opacity-40`}
+        >
+          +
+        </button>
         <button
           type="button"
           aria-label="Próximo evento"
           onClick={() => irPara(indiceAtual + 1)}
           className={botaoControle}
         >
-          Próximo →
+          <span className="mr-1 hidden sm:inline">Próximo</span>
+          <span aria-hidden="true">→</span>
         </button>
       </div>
 

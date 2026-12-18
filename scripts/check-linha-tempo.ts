@@ -209,16 +209,16 @@ check('sem segundo motor de mapa na pasta: sem MapLibre, vídeo ou imagem extern
   !/from\s+['"]maplibre/.test(textosPasta) &&
   !textosPasta.includes('<video') &&
   !/https?:\/\//.test(textosPasta));
-check('perspectiva: linha do horizonte à direita curvando ao meio da tela',
-  perspectiva.includes('dalet-linha-tempo') &&
-  perspectiva.includes('M 945 105 C 860 165') &&
-  perspectiva.includes('ERAS.map((era, i)') &&
-  perspectiva.includes("perspective: '1200px'"));
-check('perspectiva: giro direita, meio, esquerda com profundidade',
-  perspectiva.includes('QUADROS') &&
-  perspectiva.includes('rotateY') &&
-  perspectiva.includes('deltaCircular'));
-check('perspectiva: card enxuto e movimento reduzido respeitado',
+check('cards: passagem horizontal 2D, sem perspectiva nem giro',
+  perspectiva.includes('passagem HORIZONTAL 2D') &&
+  perspectiva.includes('deltaCircular') &&
+  !perspectiva.includes('rotateY') &&
+  !perspectiva.includes("perspective: '1200px'"));
+check('cards: sem linha brilhosa nem pontinhos sobre o fundo',
+  !perspectiva.includes('<svg') &&
+  !perspectiva.includes('dalet-horizonte') &&
+  perspectiva.includes('Sem linha, nós ou pontos desenhados'));
+check('cards: card enxuto e movimento reduzido respeitado',
   perspectiva.includes('Card enxuto: só a imagem, o título e a data') &&
   !perspectiva.includes('evento.resumo') &&
   perspectiva.includes('prefers-reduced-motion') &&
@@ -233,7 +233,7 @@ check('dados locais síncronos: sem espera de rede nem carregamento',
   vista.includes('filtrarEventos(EVENTOS'));
 check('alvos de toque de pelo menos 44px nos controles',
   (vista.match(/h-\[44px\]|h-\[48px\]/g) ?? []).length >= 4 &&
-  ((perspectiva + cartao).match(/min-h-\[44px\]|min-h-\[48px\]/g) ?? []).length >= 4 &&
+  ((perspectiva + cartao).match(/h-\[44px\]|min-h-\[44px\]|min-h-\[48px\]/g) ?? []).length >= 4 &&
   (atlas.match(/h-\[44px\]/g) ?? []).length >= 4);
 check('prova ligada no npm run check',
   ler('package.json').includes('"linha-tempo": "tsx scripts/check-linha-tempo.ts"') &&
@@ -259,13 +259,13 @@ check('sem selo sobre a imagem; origem registrada fora da tela',
   !vista.includes('SELO_ILUSTRACAO_IA') &&
   imagens.includes('CONTINUIDADE.md'));
 check('movimento contínuo e lento, com pausar na tela',
-  perspectiva.includes('MS_POR_CARD = 9000') &&
+  perspectiva.includes('MS_POR_CARD = 7000') &&
   perspectiva.includes('requestAnimationFrame(passo)') &&
   perspectiva.includes('Pausar o movimento') &&
   perspectiva.includes('Continuar o movimento') &&
   perspectiva.includes('Toque no card para abrir o assunto') &&
   cartao.includes('Ver no mapa'));
-check('mesmo popup do assunto na perspectiva, na lista e no ponto do mapa',
+check('mesmo popup do assunto nos cards, na lista e no ponto do mapa',
   perspectiva.includes('onAbrirEvento(evento)') &&
   vista.includes('<AssuntoEventoTempo') &&
   adaptador.includes('<AssuntoEventoTempo') &&
@@ -274,26 +274,26 @@ check('mesmo popup do assunto na perspectiva, na lista e no ponto do mapa',
 check('sem ficha duplicada no mapa: raio-x fora do modo linha do tempo',
   atlas.includes('selected && !modoLinhaTempo') &&
   atlas.includes('selected && isWeb && !modoLinhaTempo'));
-check('leveza de imagem: atual já, próximo pré-carregado, resto preguiçoso',
+check('leveza de imagem: atual já, seguinte pré-carregado, resto preguiçoso',
   perspectiva.includes('new Image()') &&
-  perspectiva.includes('imagemDoEvento(proximo)') &&
+  perspectiva.includes('imagemDoEvento(seguinte)') &&
   perspectiva.includes("loading={principal ? 'eager' : 'lazy'}"));
 check('sobreposições corrigidas: animação acima, seletor sem cobrir a rota, rodapé inteiro',
   atlas.includes('top-3 z-30 w-[min(322px') &&
   atlas.includes("modoLinhaTempo ? '204px'") &&
   atlas.includes('whitespace-normal break-words') &&
-  perspectiva.includes('stroke="#e9bc4f"'));
+  !perspectiva.includes('stroke="#e9bc4f"'));
 check('sem texto embutido novo: capas são recortes/geradas sem letra e o texto é do app',
   imagens.includes('sem texto dentro da imagem') &&
   !cartao.includes('GALRLEIA') && !textosPasta.includes('GALRLEIA'));
 
 
 /* Correções do print do celular (18 dez 2026, 01:26) */
-check('card central cabe inteiro no celular, sem corte',
-  perspectiva.includes('inset-x-3') &&
-  perspectiva.includes('max-w-[420px]') &&
+check('card principal cabe inteiro no celular, sem corte',
+  perspectiva.includes('left-1/2') &&
+  perspectiva.includes('max-w-[300px]') &&
   perspectiva.includes('Math.abs(delta) < 0.5') &&
-  perspectiva.includes('w-[min(88vw,420px)]') &&
+  perspectiva.includes('w-[min(64vw,300px)]') &&
   cartao.includes('min-w-0') &&
   cartao.includes('overflow-x-hidden'));
 check('orçamento mobile: card dentro de 320/360/390/430px com respiro',
@@ -305,7 +305,7 @@ check('rosto inteiro: ponto focal por era e por evento, capa mais alta',
   cartao.includes('objectPosition: focoDoEvento(evento)') &&
   cartao.includes('h-[212px]') && cartao.includes('sm:h-[252px]') &&
   perspectiva.includes('objectPosition: focoDoEvento(evento)'));
-check('tela cheia na perspectiva e no mapa, com alternativa na página',
+check('tela cheia nos cards e no mapa, com alternativa na página',
   perspectiva.includes('requestFullscreen') &&
   perspectiva.includes('Tela cheia') &&
   perspectiva.includes('Sair da tela cheia') &&
@@ -351,15 +351,14 @@ check('rosto com folga: recortes largos de Abraão, Davi e Paulo, foco no rosto'
   imagens.includes("atos: '50% 40%'") &&
   imagens.includes("exodo: '50% 12%'") &&
   imagens.includes('folga acima da cabeça'));
-check('linha nasce no horizonte visível, à direita e acima do card',
-  perspectiva.includes('id="dalet-horizonte"') &&
-  perspectiva.includes('cx="945" cy="105"') &&
-  perspectiva.includes('M 945 105 C 860 165, 735 270, 590 385') &&
-  perspectiva.includes("bottom-[9%]") &&
-  !perspectiva.includes('M 1010 215'));
-check('card entrando pequenininho no canto direito, lá atrás',
-  perspectiva.includes('[1, { x: 0.95, y: -46, escala: 0.3') &&
-  perspectiva.includes('[-1, { x: -0.92, y: -6, escala: 0.52'));
+check('sem linha sobre o fundo: só a imagem com overlay, cards na frente',
+  !perspectiva.includes('<svg') &&
+  !perspectiva.includes('dalet-horizonte') &&
+  perspectiva.includes('os cards passam na frente da imagem'));
+check('vizinhos lado a lado, menores e apagados, sem giro',
+  perspectiva.includes('destaqueEm(delta)') &&
+  perspectiva.includes('Math.abs(delta) < 2.5') &&
+  !perspectiva.includes('rotateY'));
 check('painel do mapa compacto e câmera fora da zona dos rótulos',
   atlas.includes('w-[min(322px,calc(100%-92px))]') &&
   atlas.includes('flex-nowrap gap-1.5 overflow-x-auto') &&
@@ -376,19 +375,18 @@ check('fundo da tela: cena de Genildo sem dizeres, com overlay escuro',
   vista.includes('backgroundAttachment') &&
   perspectiva.includes('FUNDO_TEMPO') &&
   perspectiva.includes('from-[#171208]/86'));
-check('linha em perspectiva sobre o fundo, pontos brilhantes como na referência',
-  perspectiva.includes('Cada ponto brilhante é um card') &&
-  perspectiva.includes('dalet-horizonte') &&
-  perspectiva.includes('M 945 105 C 860 165'));
+check('fundo limpo atrás dos cards: imagem e overlay, nada desenhado',
+  perspectiva.includes('Sem linha, nós ou pontos desenhados') &&
+  !perspectiva.includes('dalet-horizonte'));
 check('card enxuto: só imagem, título e data, sem resumo nem botões',
   perspectiva.includes('Card enxuto: só a imagem, o título e a data') &&
   perspectiva.includes('rotuloDataEvento(evento)') &&
   !perspectiva.includes('evento.resumo') &&
   !perspectiva.includes('Todos os detalhes'));
-check('card não ocupa a tela toda em cima e embaixo: sobra respiro',
-  perspectiva.includes('bottom-[9%]') &&
-  perspectiva.includes('aspect-[16/10]') &&
-  perspectiva.includes('max-w-[420px]'));
+check('card não ocupa a tela: menor, retangular, com respiro em volta',
+  perspectiva.includes('aspect-[16/11]') &&
+  perspectiva.includes('max-w-[300px]') &&
+  perspectiva.includes('h-[330px]'));
 check('clique no card abre o popup com todo o assunto, sem truncar',
   perspectiva.includes('onAbrirEvento(evento)') &&
   vista.includes('onAbrirEvento={abrirEvento}') &&
@@ -418,39 +416,39 @@ check('fechar devolve à linha; Escape e fundo do popup fecham',
   cartao.includes('onClick={onFechar}') &&
   vista.includes('onFechar={() => setSelecionado(null)}'));
 check('orçamento mobile do card enxuto em 320/360/390/430px',
-  [320, 360, 390, 430].every((largura) => largura - 24 <= largura - 12) &&
-  perspectiva.includes('inset-x-3') &&
+  [320, 360, 390, 430].every((largura) =>
+    Math.min(largura * 0.64, 300) <= largura - 24) &&
+  perspectiva.includes('left-1/2') &&
   vista.includes('overflow-x-hidden'));
 
 
 /* Cards menores embaixo, fundo mais escuro (18 dez 2026, 02:55) */
-check('card metade do tamanho, retangular largo, pegando a linha mais embaixo',
-  perspectiva.includes('aspect-[16/10]') &&
-  perspectiva.includes('w-[min(88vw,420px)]') &&
-  perspectiva.includes('max-w-[420px]') &&
-  perspectiva.includes('bottom-[9%]') &&
+check('card menor que o desenho anterior, retangular, sem ocupar a tela',
+  perspectiva.includes('aspect-[16/11]') &&
+  perspectiva.includes('w-[min(64vw,300px)]') &&
+  perspectiva.includes('max-w-[300px]') &&
+  !perspectiva.includes('max-w-[420px]') &&
   !perspectiva.includes('max-w-[560px]') &&
-  !perspectiva.includes('h-[64%]') &&
-  perspectiva.includes('metade da área do desenho anterior'));
-check('espaço maior em cima: card na parte de baixo, fundo aparecendo',
-  perspectiva.includes('bottom-[9%]') &&
-  !perspectiva.includes('top-[15%]'));
+  perspectiva.includes('cards menores e retangulares'));
+check('fundo aparecendo em volta: cena contida, card no meio da faixa',
+  perspectiva.includes('h-[330px]') &&
+  perspectiva.includes('top-1/2') &&
+  !perspectiva.includes('bottom-[9%]'));
 check('overlay do fundo um pouco mais escuro, ênfase nos cards e dizeres',
   perspectiva.includes('from-[#171208]/86') &&
   perspectiva.includes('via-[#171208]/58') &&
   perspectiva.includes('to-[#171208]/92') &&
-  perspectiva.includes('overlay um pouco mais escuro') &&
+  perspectiva.includes('overlay escuro') &&
   vista.includes('rgba(23,18,8,0.86)') &&
   vista.includes('rgba(23,18,8,0.92)'));
-check('linha nasce visível no horizonte e curva até o card mais embaixo',
-  perspectiva.includes('cx="945" cy="105"') &&
-  perspectiva.includes('M 945 105 C 860 165, 735 270, 590 385') &&
-  perspectiva.includes('Math.pow(t, 1.25) * 430'));
-check('só três cards na tela, proporcionais, sem sair da cena',
-  perspectiva.includes('Math.abs(delta) < 1.5') &&
-  perspectiva.includes('escala: 0.3') &&
-  perspectiva.includes('escala: 0.52') &&
-  perspectiva.includes('min(38vw, 300px)'));
+check('nenhuma linha desenhada: fundo só com a imagem e o overlay',
+  !perspectiva.includes('<svg') &&
+  !perspectiva.includes('cx="945"') &&
+  perspectiva.includes('FUNDO_TEMPO'));
+check('vários cards lado a lado, principal em destaque, pontas apagando',
+  perspectiva.includes('Math.abs(delta) < 2.5') &&
+  perspectiva.includes('destaqueEm(delta)') &&
+  perspectiva.includes('min(60vw, 285px)'));
 check('faixa da enciclopédia sem cortar cabeça: imagem inteira sobre fundo desfocado',
   cartao.includes('object-contain') &&
   cartao.includes('blur-xl') &&
@@ -458,11 +456,11 @@ check('faixa da enciclopédia sem cortar cabeça: imagem inteira sobre fundo des
   cartao.includes('h-[38dvh]'));
 check('orçamento mobile do card menor em 320/360/390/430px',
   [320, 360, 390, 430].every((largura) =>
-    Math.min(largura * 0.88, 420) <= largura - 24) &&
-  perspectiva.includes('inset-x-3') &&
-  perspectiva.includes('min-h-[48px]'));
+    Math.min(largura * 0.64, 300) <= largura - 24) &&
+  perspectiva.includes('left-1/2') &&
+  perspectiva.includes('h-[44px]'));
 
-/* Tela cheia de verdade, giro contínuo de três cards (18 dez 2026, 03:02) */
+/* Tela cheia de verdade e passagem contínua (18 dez 2026, 03:02) */
 check('tela cheia ocupa o viewport inteiro, fundo e cards proporcionais',
   perspectiva.includes('fixed inset-0 z-[90] flex h-[100dvh] w-full flex-col') &&
   perspectiva.includes("'min-h-0 flex-1'") &&
@@ -474,8 +472,8 @@ check('detalhes abrem dentro da tela cheia, sem apresentar o card duas vezes',
   vista.includes('sobreposicao={assuntoAberto}') &&
   vista.includes("modelo !== 'perspectiva' ? assuntoAberto : null") &&
   (vista.match(/<AssuntoEventoTempo/g) ?? []).length === 1);
-check('movimento contínuo e lento: um card vai chegando, outro aparece ao fundo',
-  perspectiva.includes('MS_POR_CARD = 9000') &&
+check('movimento contínuo e lento: um card vai chegando, outro aparece ao lado',
+  perspectiva.includes('MS_POR_CARD = 7000') &&
   perspectiva.includes('requestAnimationFrame(passo)') &&
   perspectiva.includes('deltaCircular') &&
   perspectiva.includes('document.hidden'));
@@ -497,28 +495,67 @@ check('arrastar com o dedo não briga com o movimento',
 check('movimento reduzido: sem movimento contínuo',
   perspectiva.includes('movimentoReduzido()') &&
   perspectiva.includes("matchMedia('(prefers-reduced-motion: reduce)')"));
-check('só três cards: entrando à direita, principal no meio, saindo à esquerda',
-  perspectiva.includes('Math.abs(delta) < 1.5') &&
-  perspectiva.includes('Só três cards na tela') &&
-  perspectiva.includes('[1.5, { x: 1.2') &&
-  perspectiva.includes('[-1.5, { x: -1.25') &&
-  perspectiva.includes('[0, { x: 0, y: 0, escala: 1'));
-check('giro com perspectiva: rotateY, escala e profundidade interpolados',
-  perspectiva.includes('QUADROS') &&
-  perspectiva.includes('quadroEm(delta)') &&
-  perspectiva.includes('rotateY(${quadro.giro') &&
-  perspectiva.includes("perspective: '1200px'"));
-check('card principal menor e retangular, mais embaixo, fundo mais escuro',
-  perspectiva.includes('aspect-[16/10]') &&
-  perspectiva.includes('w-[min(88vw,420px)]') &&
-  perspectiva.includes('bottom-[9%]') &&
+check('cards lado a lado na horizontal, principal no meio em destaque',
+  perspectiva.includes('Math.abs(delta) < 2.5') &&
+  perspectiva.includes('Vários cards lado a lado na horizontal') &&
+  perspectiva.includes('translate3d(calc(min(60vw, 285px)'));
+check('horizontal 2D de verdade: sem giro, sem perspectiva, sem linha',
+  !perspectiva.includes('rotateY') &&
+  !perspectiva.includes('QUADROS') &&
+  !perspectiva.includes('<svg') &&
+  perspectiva.includes('destaqueEm(delta)'));
+check('card principal menor e retangular, fundo mais escuro',
+  perspectiva.includes('aspect-[16/11]') &&
+  perspectiva.includes('w-[min(64vw,300px)]') &&
   perspectiva.includes('from-[#171208]/86'));
-check('orçamento mobile do giro em 320/360/390/430px, sem rolagem horizontal',
+check('orçamento mobile da faixa em 320/360/390/430px, sem rolagem horizontal',
   [320, 360, 390, 430].every((largura) =>
-    Math.min(largura * 0.88, 420) <= largura - 24 &&
-    Math.min(largura * 0.38, 300) * 0.95 +
-      (Math.min(largura * 0.88, 420) * 0.3) / 2 <= largura / 2 + 24) &&
-  perspectiva.includes('inset-x-3') &&
+    // principal inteiro na tela; vizinhos espiam nas margens e a
+    // cena recorta por dentro, sem a página rolar na horizontal
+    Math.min(largura * 0.64, 300) <= largura - 24 &&
+    Math.min(largura * 0.6, 285) > Math.min(largura * 0.64, 300) * 0.9) &&
+  perspectiva.includes('overflow-hidden') &&
   vista.includes('overflow-x-hidden'));
+
+/* Prints do celular: cabeçalho enxuto, horizontal 2D, controles (18 dez 2026, 11:19) */
+check('cabeçalho enxuto no celular: apresentação só na web, cena ganha a tela',
+  vista.includes('Cabeçalho enxuto no celular') &&
+  vista.includes('hidden max-w-[760px]') &&
+  vista.includes('sm:block') &&
+  vista.includes('text-lg font-bold text-amber-50 sm:text-2xl'));
+check('alternância, busca e eras contidas no celular',
+  vista.includes("['perspectiva', 'Cards']") &&
+  vista.includes('h-[44px] items-center justify-center rounded-xl px-2 text-[13px]') &&
+  vista.includes('placeholder="Buscar na linha do tempo…"') &&
+  vista.includes('px-3 text-xs font-semibold sm:px-4 sm:text-sm'));
+check('sem a linha brilhosa: fundo só com imagem e overlay, cards na frente',
+  !perspectiva.includes('<svg') &&
+  !perspectiva.includes('dalet-horizonte') &&
+  perspectiva.includes('os cards passam na frente da imagem') &&
+  perspectiva.includes('FUNDO_TEMPO'));
+check('passagem horizontal 2D contínua, com velocidade e pausa na tela',
+  perspectiva.includes('passagem HORIZONTAL 2D') &&
+  perspectiva.includes('MS_POR_CARD = 7000') &&
+  perspectiva.includes('Diminuir velocidade') &&
+  perspectiva.includes('Pausar o movimento') &&
+  perspectiva.includes("'dalet-linha-tempo-velocidade-v1'"));
+check('cards menores lado a lado, principal em destaque sem ocupar a tela',
+  perspectiva.includes('w-[min(64vw,300px)]') &&
+  perspectiva.includes('sm:w-[min(40vw,340px)]') &&
+  perspectiva.includes('aspect-[16/11]') &&
+  perspectiva.includes('h-[330px]'));
+check('controles numa fileira só, alinhados, fonte de celular',
+  perspectiva.includes('Barra de controles contida e alinhada, numa fileira só') &&
+  perspectiva.includes('flex items-center justify-between gap-1') &&
+  perspectiva.includes('h-[44px] min-w-[44px]') &&
+  perspectiva.includes('hidden sm:inline') &&
+  perspectiva.includes('text-[11px] font-bold sm:text-xs'));
+check('orçamento da barra de controles em 320/360/390/430px',
+  [320, 360, 390, 430].every((largura) =>
+    5 * 44 + 64 + 5 * 4 <= largura - 8));
+check('toque no card pausa e abre o assunto; fechar retoma',
+  perspectiva.includes('pausadoExterno') &&
+  perspectiva.includes('onAbrirEvento(evento)') &&
+  vista.includes('pausadoExterno={selecionado !== null}'));
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);
