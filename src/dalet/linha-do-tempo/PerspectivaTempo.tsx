@@ -13,8 +13,9 @@ import type { EventoTempo } from './contracts';
  * e outro e nas margens; nesse espaço aparece uma linha
  * horizontal fina ligando um card ao outro — é a linha do tempo.
  * Nada de linha diagonal brilhosa com pontinhos riscando o fundo:
- * atrás fica a imagem dele, sem os dizeres, com overlay escuro,
- * visível em volta dos cards. Na web são SETE cards aparecendo
+ * atrás ficam os painéis das eras dele, com os dizeres do topo,
+ * a linha da imagem e só os títulos das eras, sob overlay leve
+ * para os dizeres aparecerem e a interface continuar legível. Na web são SETE cards aparecendo
  * na tela (pedido de Genildo, 18 dez 2026, 12:43), com a mesma
  * distância entre eles que já existia e cards menores se preciso,
  * sem espaço sobrando dos lados. Entrada e saída com fade suave
@@ -459,9 +460,13 @@ export function PerspectivaTempo({
           }
         }}
       >
-        {/* Fundo: a cena dourada de Genildo, sem os dizeres, com
-            overlay escuro, visível atrás e em volta dos cards
-            pequenos. Sem diagonal, nós ou pontos sobre ela. */}
+        {/* Fundo: painéis das eras de Genildo, ancorados no topo
+            para os dizeres do topo aparecerem na cena e a linha
+            da imagem com os títulos das eras ficar na faixa dos
+            cards, visível nos espaços entre eles. Overlay leve:
+            escurece só o bastante para os textos da interface e
+            a legenda continuarem legíveis. Sem diagonal, nós ou
+            pontos desenhados pelo aplicativo sobre ela. */}
         <img
           src={FUNDO_TEMPO}
           alt=""
@@ -469,11 +474,11 @@ export function PerspectivaTempo({
           loading="eager"
           decoding="async"
           className="absolute inset-0 h-full w-full object-cover"
-          style={{ objectPosition: '50% 42%' }}
+          style={{ objectPosition: '50% 0%' }}
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#171208]/86 via-[#171208]/58 to-[#171208]/92"
+          className="absolute inset-0 bg-gradient-to-b from-[#171208]/38 via-[#171208]/12 to-[#171208]/58"
         />
 
         {/* A linha do tempo: linha horizontal fina atrás dos

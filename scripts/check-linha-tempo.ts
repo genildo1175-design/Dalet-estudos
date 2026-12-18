@@ -218,7 +218,7 @@ check('cards: passagem horizontal 2D, sem perspectiva nem giro',
 check('cards: sem linha brilhosa nem pontinhos sobre o fundo',
   !perspectiva.includes('<svg') &&
   !perspectiva.includes('dalet-horizonte') &&
-  perspectiva.includes('Sem diagonal, nós ou pontos sobre ela'));
+  perspectiva.includes('pontos desenhados pelo aplicativo sobre ela'));
 check('cards: card enxuto e movimento reduzido respeitado',
   perspectiva.includes('Card enxuto e pequeno: imagem, título e data') &&
   !perspectiva.includes('evento.resumo') &&
@@ -359,7 +359,7 @@ check('rosto com folga: recortes largos de Abraão, Davi e Paulo, foco no rosto'
 check('sem diagonal sobre o fundo: imagem com overlay, cards pequenos na frente',
   !perspectiva.includes('<svg') &&
   !perspectiva.includes('dalet-horizonte') &&
-  perspectiva.includes('visível atrás e em volta dos cards'));
+  perspectiva.includes('visível nos espaços entre eles'));
 check('vizinhos lado a lado, menores e apagados, sem giro',
   perspectiva.includes('destaqueEm(delta, cardsInteiros)') &&
   perspectiva.includes('Math.abs(deslocamento) < alcance') &&
@@ -373,16 +373,16 @@ check('painel do mapa compacto e câmera fora da zona dos rótulos',
   atlas.includes('animPainelAberto && window.innerWidth >= 640 ? [150, 40] : [0, 70]'));
 
 /* Fundo, card enxuto e assunto aberto (18 dez 2026, 02:34) */
-check('fundo da tela: cena de Genildo sem dizeres, com overlay escuro',
+check('fundo da tela: painéis das eras de Genildo, com overlay leve',
   arquivosImagem.includes('fundo-tempo.webp') &&
   imagens.includes('FUNDO_TEMPO') &&
-  imagens.includes('sem os dizeres') &&
+  imagens.includes('apenas os títulos de cada era abaixo da linha') &&
   vista.includes('FUNDO_TEMPO') &&
   !vista.includes('backgroundAttachment') &&
   perspectiva.includes('FUNDO_TEMPO') &&
-  perspectiva.includes('from-[#171208]/86'));
+  perspectiva.includes('from-[#171208]/38'));
 check('fundo visível atrás dos cards: imagem e overlay, sem diagonal',
-  perspectiva.includes('Sem diagonal, nós ou pontos sobre ela') &&
+  perspectiva.includes('pontos desenhados pelo aplicativo sobre ela') &&
   !perspectiva.includes('dalet-horizonte'));
 check('card enxuto: só imagem, título e data, sem resumo nem botões',
   perspectiva.includes('Card enxuto e pequeno: imagem, título e data') &&
@@ -443,13 +443,13 @@ check('fundo aparecendo em volta: cena contida, faixa dos cards embaixo',
   perspectiva.includes('h-[224px]') &&
   perspectiva.includes("'bottom-[26px] sm:bottom-[34px]'") &&
   !perspectiva.includes('top-1/2'));
-check('overlay do fundo um pouco mais escuro, ênfase nos cards e dizeres',
-  perspectiva.includes('from-[#171208]/86') &&
-  perspectiva.includes('via-[#171208]/58') &&
-  perspectiva.includes('to-[#171208]/92') &&
-  perspectiva.includes('overlay escuro') &&
-  vista.includes('rgba(23,18,8,0.86)') &&
-  vista.includes('rgba(23,18,8,0.92)'));
+check('overlay leve do fundo novo: dizeres da imagem aparecem, interface legível',
+  perspectiva.includes('from-[#171208]/38') &&
+  perspectiva.includes('via-[#171208]/12') &&
+  perspectiva.includes('to-[#171208]/58') &&
+  perspectiva.includes('overlay leve') &&
+  vista.includes('rgba(23,18,8,0.62)') &&
+  vista.includes('rgba(23,18,8,0.88)'));
 check('nenhuma diagonal desenhada: fundo com imagem e overlay',
   !perspectiva.includes('<svg') &&
   !perspectiva.includes('cx="945"') &&
@@ -516,10 +516,10 @@ check('horizontal 2D de verdade: sem giro, sem perspectiva, sem diagonal',
   !perspectiva.includes('QUADROS') &&
   !perspectiva.includes('<svg') &&
   perspectiva.includes('destaqueEm(delta, cardsInteiros)'));
-check('card principal menor e retangular, fundo mais escuro',
+check('card principal menor e retangular, fundo novo com overlay leve',
   perspectiva.includes('aspect-[16/9]') &&
   perspectiva.includes('larguraCard') &&
-  perspectiva.includes('from-[#171208]/86'));
+  perspectiva.includes('from-[#171208]/38'));
 check('orçamento mobile da faixa em 320/360/390/430px, sem rolagem horizontal',
   [320, 360, 390, 430].every((largura) => {
     // dois cards inteiros com respiro igual entre eles e nas
@@ -544,7 +544,7 @@ check('alternância, busca e eras contidas no celular',
 check('sem a linha brilhosa diagonal: fundo visível, linha só ligando os cards',
   !perspectiva.includes('<svg') &&
   !perspectiva.includes('dalet-horizonte') &&
-  perspectiva.includes('visível atrás e em volta dos cards') &&
+  perspectiva.includes('visível nos espaços entre eles') &&
   perspectiva.includes('FUNDO_TEMPO'));
 check('passagem horizontal 2D contínua, com velocidade e pausa na tela',
   perspectiva.includes('passagem HORIZONTAL 2D') &&
@@ -601,7 +601,7 @@ check('sem diagonal, nós ou pontinhos: a linha é só a horizontal dos cards',
   perspectiva.includes('Nada de diagonal nem pontinhos'));
 check('fundo visível atrás e em volta dos cards',
   perspectiva.includes('FUNDO_TEMPO') &&
-  perspectiva.includes('from-[#171208]/86') &&
+  perspectiva.includes('from-[#171208]/38') &&
   perspectiva.includes('h-[224px]') &&
   perspectiva.includes('aspect-[16/9]'));
 check('principal com destaque discreto, sem empurrar o vizinho',
@@ -905,5 +905,27 @@ check('painel discreto com todas as rotas, sem tapar o mapa',
   atlas.includes('ALL_JOURNEYS.map((journey)') &&
   atlas.includes('abre RECOLHIDO e pequeno'));
 
+
+/* Fundo novo: painéis das eras (18 dez 2026, 13:43) */
+check('fundo novo leve: WebP de 1600x900 até 140 KB, mesmo arquivo',
+  statSync('src/assets/images/linha-do-tempo/fundo-tempo.webp').size <= 140 * 1024 &&
+  imagens.includes('1600×900') &&
+  imagens.includes('painéis das eras enviados por'));
+check('fundo novo: topo e títulos das eras mantidos, detalhes removidos',
+  imagens.includes('dizeres do topo, a linha, os') &&
+  imagens.includes('apenas os títulos de cada era abaixo da linha') &&
+  imagens.includes('detalhes e as referências abaixo dos títulos foram removidos') &&
+  imagens.includes('citação do rodapé permaneceu') &&
+  !imagens.includes('editada sem os dizeres'));
+check('enquadramento do fundo novo: ancorado no topo, sem repetir',
+  perspectiva.includes("objectPosition: '50% 0%'") &&
+  perspectiva.includes('ancorados no topo') &&
+  vista.includes("backgroundPosition: '50% 0%'") &&
+  vista.includes("backgroundRepeat: 'no-repeat'") &&
+  vista.includes("backgroundColor: '#171208'"));
+check('overlay leve na cena e na tela, interface continua legível',
+  perspectiva.includes('from-[#171208]/38 via-[#171208]/12 to-[#171208]/58') &&
+  vista.includes('rgba(23,18,8,0.62), rgba(23,18,8,0.5) 38%, rgba(23,18,8,0.88)') &&
+  !perspectiva.includes('from-[#171208]/86'));
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

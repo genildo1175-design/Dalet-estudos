@@ -5813,3 +5813,42 @@ Testamento para animar toda rota com dados reais do relato.
   símbolo e rotas novas no aparelho só o olho dele prova;
   coordenadas são das identificações modernas mais aceitas e o
   traçado entre paradas é esquemático, declarado na tela.
+
+## Fundo novo da cronologia: painéis das eras (18 dez 2026, 13:43 -03)
+
+Troca preparada localmente, sem publicar, a partir da imagem
+enviada por Genildo: painéis das eras com a linha do tempo.
+
+- **Imagem:** dizeres do topo mantidos ("Linha do Tempo Bíblica"
+  e "História • Aliança • Propósito • Redenção"), linha e ícones
+  mantidos, abaixo da linha apenas os títulos de cada era — os
+  parágrafos de detalhes e as referências foram removidos e
+  conferidos visualmente sem resto legível; a citação do rodapé
+  (Apocalipse 22:13) permaneceu. Origem: imagem fornecida por
+  Genildo para o projeto, registrada aqui, sem selo sobre a
+  imagem. Otimizada para WebP de 1600×900 com 126 KB (o fundo
+  anterior tinha 196 KB), substituindo
+  `src/assets/images/linha-do-tempo/fundo-tempo.webp` no mesmo
+  nome — o endereço final leva a marca da versão do arquivo, sem
+  risco de cache do fundo antigo. A imagem binária substituída
+  entra por upload no GitHub só com aprovação de publicar.
+- **Enquadramento e overlay:** fundo ancorado no topo na cena
+  dos cards e no fundo da tela, sem repetir ao rolar a lista,
+  para os dizeres do topo aparecerem e a linha da imagem com os
+  títulos das eras ficar na faixa inferior dos cards, visível
+  nos espaços entre eles. Overlay bem mais leve que o anterior
+  (cena 38/12/58; tela 62/50/88), escurecendo só o bastante
+  para título, botões, chips e legenda da interface continuarem
+  legíveis sobre a imagem, no celular e na web.
+- Mantidos: sete cards na web e dois no celular, fade nas duas
+  pontas, tela cheia só o símbolo, mapa limpo com painel
+  recolhido, 21 rotas animáveis, era combinando com a rota,
+  primeira tela compacta, botões juntinhos e centralizados,
+  popup/enciclopédia/janela flutuante, persistência e rapidez.
+- **Provas e limites honestos:** prova da Linha do Tempo com 4
+  verificações novas do fundo (peso, títulos sem detalhes,
+  enquadramento sem repetir e overlay leve) e `npm run check`
+  inteiro verde. Publicação aprovada por Genildo em 18 dez 2026
+  às 13:45 -03. **Não testado:** a web e o celular de Genildo —
+  dizeres do topo e títulos das eras legíveis atrás dos cards
+  no aparelho só o olho dele prova.

@@ -49,11 +49,13 @@ import eventoSansao from '../../assets/images/linha-do-tempo/evento-sansao.webp'
 export const CAPA_MODULO: string = capaModulo;
 
 /**
- * Fundo da tela da Linha do Tempo: a cena dourada de Genildo
- * ("A história da redenção") editada sem os dizeres — sem título,
- * sem rótulos e sem a linha horizontal da imagem; quem manda é a
- * linha em perspectiva desenhada pelo aplicativo, sobre overlay
- * escuro para leitura. WebP leve, carrega uma vez.
+ * Fundo da tela da Linha do Tempo: painéis das eras enviados por
+ * Genildo em 18 dez 2026, com os dizeres do topo, a linha, os
+ * ícones e apenas os títulos de cada era abaixo da linha — os
+ * detalhes e as referências abaixo dos títulos foram removidos,
+ * e a citação do rodapé permaneceu. Origem registrada no
+ * CONTINUIDADE.md, sem selo sobre a imagem. WebP leve de
+ * 1600×900, carrega uma vez.
  */
 export const FUNDO_TEMPO: string = fundoTempo;
 

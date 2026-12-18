@@ -123,9 +123,16 @@ export function LinhaDoTempoView({
     <div
       className="relative mx-auto w-full max-w-[1440px] overflow-x-hidden rounded-none px-2 py-2 sm:rounded-3xl sm:px-5 sm:py-4"
       style={{
-        backgroundImage: `linear-gradient(rgba(23,18,8,0.86), rgba(23,18,8,0.72) 38%, rgba(23,18,8,0.92)), url(${FUNDO_TEMPO})`,
+        // Painéis das eras de Genildo ancorados no topo, sem
+        // repetir ao rolar a lista; overlay mais leve que o
+        // anterior para os dizeres do topo e os títulos das eras
+        // aparecerem, ainda escuro o bastante para o título, os
+        // botões e os chips da interface continuarem legíveis.
+        backgroundImage: `linear-gradient(rgba(23,18,8,0.62), rgba(23,18,8,0.5) 38%, rgba(23,18,8,0.88)), url(${FUNDO_TEMPO})`,
         backgroundSize: 'cover',
-        backgroundPosition: '50% 42%',
+        backgroundPosition: '50% 0%',
+        backgroundRepeat: 'no-repeat',
+        backgroundColor: '#171208',
       }}
     >
       {/* Primeira tela sem rolagem no celular e na web (prints de
