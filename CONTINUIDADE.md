@@ -6700,3 +6700,49 @@ Preparado localmente, sem publicar, a pedido de Genildo.
   20:18 -03. **Não testado:** celular e web de
   Genildo — cena livre, fileira de controles, margens e
   tela cheia no aparelho só o olho dele prova.
+
+## Tabernáculo animado: imagem livre, sem tarja preta (18 dez 2026, preparado localmente)
+
+- Print da web de Genildo às 20:25 -03: a tela da animação
+  estava cortada com uma tarja preta grande embaixo — imagem
+  só na parte de cima e a faixa preta com título, texto,
+  botões e controles comendo metade da tela.
+- Causa: a seção inteira tinha fundo preto, a cena era
+  limitada a `aspect-[16/8]` com teto de 520px e o bloco de
+  informações abaixo (zona, título grande, texto inteiro,
+  botões, controles e chips) somava outra metade da vista; o
+  cabeçalho grande da página ainda empurrava a cena na
+  abertura.
+- Correção: a animação abre a página no modo planta, antes
+  do cabeçalho — cabeçalho, busca, filtros, planta, catálogo
+  e todas as informações continuam logo abaixo, sem perder
+  nada e sem duplicar a animação. Cena grande pela altura da
+  tela (`clamp` com `100dvh`: celular até 560px, web até
+  700px), largura toda com as margens largas já aprovadas e
+  margem a margem no celular, sem teto de 520px.
+- Faixa abaixo da cena compacta e sem fundo preto na página:
+  zona e título curto à esquerda, “Detalhes desta peça” e
+  referência à direita, controles juntinhos numa fileira só
+  e chips em faixa rolável — cena, título, controles e chips
+  na primeira tela ao abrir, na web e no celular pelo
+  orçamento de altura. O texto completo da parada fica depois
+  dos chips, rolando a página sem empurrar a cena; em tela
+  cheia ele sai para a cena dominar, com faixa e controles
+  dentro dela como já corrigido.
+- Enquadramento por parada: ponto focal conferido cena a
+  cena nas 11 paradas (rosto e peça principais inteiros) em
+  `objectPosition` e `transformOrigin`, zoom da câmera
+  contido de 12% para 5% para não cortar cabeça nem peça na
+  cena larga. Cena continua livre, sem informação por cima
+  além do botão de tela cheia; trajeto, leveza por camadas e
+  tela cheia corrigida intactos.
+- Arquivos: `TabernaculoAnimado.tsx`,
+  `TabernacleWorkspaceView.tsx`, `CentralWorkspace.tsx`
+  (respiro de topo menor no módulo), `scripts/check-linha-tempo.ts`
+  (4 verificações novas, 219 no total) e este registro. Sem
+  `package-lock`/`dist`/`node_modules` nas mudanças da etapa.
+- **Provas e limites honestos:** `npm run check` inteiro
+  verde. Publicação aprovada por Genildo em 18 dez 2026 às
+  20:34 -03. **Não testado:** celular e web de
+  Genildo — cena inteira, primeira tela sem rolar, rosto e
+  peça no aparelho só o olho dele prova.

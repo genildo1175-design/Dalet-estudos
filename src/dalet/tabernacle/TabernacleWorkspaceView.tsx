@@ -103,9 +103,12 @@ export function TabernacleWorkspaceView({
   const comparisons = dataset?.comparisons ?? [];
   const historyTimeline = dataset?.historyTimeline ?? [];
 
-  return (
-    <div className="mx-auto w-full max-w-[1440px] space-y-5 px-4 py-6 sm:px-5 lg:px-6">
-      {/* Cabeçalho do micronúcleo */}
+  // A animação abre a página (print da web de Genildo, 18 dez
+  // 2026, 20:25): cena grande e livre na primeira tela, sem o
+  // cabeçalho empurrando a imagem nem tarja preta comendo a
+  // vista. Cabeçalho, busca, filtros e todas as informações
+  // continuam logo abaixo, sem perder nada.
+  const cabecalho = (
       <header className="rounded-xl border border-[#E5E3DC] bg-white p-5 sm:p-6 dark:border-[#323B36] dark:bg-[#1D2320]">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -200,6 +203,18 @@ export function TabernacleWorkspaceView({
           </div>
         </div>
       </header>
+  );
+
+  return (
+    <div className="mx-auto w-full max-w-[1440px] space-y-4 px-4 py-3 sm:px-5 sm:py-4 lg:px-6">
+      {viewMode === 'planta' && (
+        <TabernaculoAnimado
+          hostBridge={hostBridge}
+          onSelectElementById={handleSelectElementById}
+        />
+      )}
+
+      {cabecalho}
 
       {/* Conteúdo principal */}
       {loading && !dataset ? (
@@ -215,11 +230,6 @@ export function TabernacleWorkspaceView({
         />
       ) : (
         <div className="min-w-0 space-y-5">
-          <TabernaculoAnimado
-            hostBridge={hostBridge}
-            onSelectElementById={handleSelectElementById}
-          />
-
           <TabernacleFloorplanDiagram
             selectedElementId={selectedElement?.id ?? ''}
             onSelectElementById={handleSelectElementById}

@@ -1311,16 +1311,16 @@ check('cenas reconstruídas nos mesmos nomes, leves e sem trocar as aprovadas',
   tabAnimado.includes("imagem: IMG_INCENSO_VEU"));
 check('Tabernáculo largo na web como a cronologia, sem teto estreito nem rolagem horizontal',
   workspace.includes("activeModule.id === 'tabernaculo-templo'") &&
-  workspace.includes("'max-w-none px-0 pt-6 pb-24 sm:px-6 sm:pt-6 sm:pb-24 lg:px-10 lg:py-9'") &&
+  workspace.includes("'max-w-none px-0 pt-0 pb-24 sm:px-6 sm:pt-2 sm:pb-24 lg:px-10 lg:pb-9 lg:pt-3'") &&
   tabVista.includes('mx-auto w-full max-w-[1440px]') &&
-  tabAnimado.includes('object-[center_35%]'));
+  tabAnimado.includes('objectPosition: parada.foco'));
 
 check('cena livre: nada sobre a imagem além do botão de tela cheia; informações logo abaixo',
   !tabAnimado.includes('bg-gradient-to-t from-black/85') &&
-  tabAnimado.indexOf('Detalhes desta peça') > tabAnimado.indexOf('Informações logo abaixo da cena') &&
+  tabAnimado.indexOf('Detalhes desta peça') > tabAnimado.indexOf('Faixa compacta logo abaixo da cena') &&
   tabAnimado.indexOf('Detalhes desta peça') > tabAnimado.indexOf("aria-label={expandido ? 'Sair da tela cheia'") &&
-  tabAnimado.includes('-mx-4 border-y') &&
-  tabAnimado.includes('sm:mx-0 sm:rounded-xl'));
+  tabAnimado.includes('-mx-4 text-[#1E241C]') &&
+  tabAnimado.includes('sm:rounded-xl'));
 check('controles juntinhos numa fileira só em px e chips em faixa rolável contida',
   tabAnimado.includes("h-[40px] min-w-[40px] shrink-0") &&
   tabAnimado.includes('flex flex-nowrap items-center justify-center gap-[6px]') &&
@@ -1331,5 +1331,28 @@ check('tela cheia de verdade: marca expandido, escuta a saída e expande na pág
   tabAnimado.includes('await el.requestFullscreen();\n        setExpandido(true);') &&
   tabAnimado.includes("throw new Error('sem fullscreen')") &&
   tabAnimado.includes('fixed inset-0 z-[90] flex h-[100dvh] w-full flex-col'));
+
+
+check('animação abre a página: cena na primeira tela, cabeçalho e informações abaixo',
+  tabVista.indexOf('<TabernaculoAnimado') < tabVista.indexOf('{cabecalho}') &&
+  tabVista.includes("viewMode === 'planta' && (") &&
+  tabVista.includes('space-y-4 px-4 py-3') &&
+  (tabVista.match(/<TabernaculoAnimado/g) ?? []).length === 1);
+check('cena grande pela altura da tela, sem tarja preta nem teto de 520px',
+  tabAnimado.includes('h-[clamp(300px,calc(100dvh-370px),560px)]') &&
+  tabAnimado.includes('sm:h-[clamp(430px,calc(100dvh-285px),700px)]') &&
+  !tabAnimado.includes('max-h-[520px]') &&
+  !tabAnimado.includes('aspect-[16/10]') &&
+  !tabAnimado.includes("overflow-hidden bg-[#14100A] text-[#F0EDE4] ${"));
+check('faixa compacta abaixo da cena; texto completo depois de controles e chips',
+  tabAnimado.includes('Faixa compacta logo abaixo da cena') &&
+  tabAnimado.indexOf('Detalhes desta peça') < tabAnimado.indexOf('Controles juntinhos') &&
+  tabAnimado.indexOf('{parada.texto}') > tabAnimado.indexOf('Paradas do trajeto') &&
+  tabAnimado.includes('{!expandido && ('));
+check('ponto focal por parada e zoom contido: rosto e peça inteiros nas 11 cenas',
+  (tabAnimado.match(/foco: '\d+% \d+%'/g) ?? []).length === 11 &&
+  tabAnimado.includes('transformOrigin: parada.foco') &&
+  tabAnimado.includes('objectPosition: proxima.foco') &&
+  tabAnimado.includes('const escala = 1 + progresso * 0.05'));
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

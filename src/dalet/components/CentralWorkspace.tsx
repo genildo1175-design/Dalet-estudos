@@ -91,7 +91,7 @@ export function CentralWorkspace({
                 // respiro dela e a cena animada completa as
                 // margens, margem a margem, como a cronologia
                 // (print do celular, 18 dez 2026).
-                'max-w-none px-0 pt-6 pb-24 sm:px-6 sm:pt-6 sm:pb-24 lg:px-10 lg:py-9'
+                'max-w-none px-0 pt-0 pb-24 sm:px-6 sm:pt-2 sm:pb-24 lg:px-10 lg:pb-9 lg:pt-3'
               : activeModule.id === 'assistente-investigacao'
               ? // Assistente de margem a margem no celular e tela inteira na
                 // web (pedido de Genildo, 13 dez 2026): sem teto de largura.
