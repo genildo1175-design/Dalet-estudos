@@ -405,7 +405,7 @@ check('indicador da animação acompanha a parada tocada',
   atlas.includes('sincronizarAnimacaoComParada') &&
   atlas.includes('animProgressoRef.current = fracao'));
 check('uma ficha só no mapa: sem folha inferior no modo linha do tempo',
-  atlas.includes("!modoLinhaTempo && (sheetExpanded") &&
+  atlas.includes("(sheetExpanded || (selected && isWeb))") &&
   adaptador.includes('<AssuntoEventoTempo'));
 check('barra de modos do assunto sempre visível, fora da rolagem',
   cartao.includes('barraModos') &&
@@ -1196,5 +1196,27 @@ check('mapa da cronologia continua limpo, sem card de baixo',
 check('era do cartão de baixo sem truncar o nome',
   atlas.includes('flex flex-wrap items-baseline') &&
   !atlas.includes('min-w-0 truncate text-[13px] font-bold'));
+
+/* Aba de baixo do mapa sem travar (print do celular, 18 dez
+   2026, 18:03): alça no topo sempre visível, três estados
+   persistidos, arrastar para esconder e tela cheia acima da aba. */
+const lugaresPaineis = ler('src/dalet/atlas/BiblePlacesPanels.tsx');
+check('alça da aba de baixo no topo, tocável e com arrastar para esconder',
+  atlas.includes('Alça da aba no TOPO, sempre visível e tocável') &&
+  atlas.includes("min-h-[48px] w-full shrink-0 touch-none") &&
+  atlas.includes('aoSoltarAlca(event.clientY)') &&
+  atlas.includes("cartaoEstado === 'expandida' ? 'resumo' : 'oculta'"));
+check('estado da aba persiste: oculta, resumo ou expandida',
+  atlas.includes("type CartaoMapaEstado = 'oculta' | 'resumo' | 'expandida'") &&
+  atlas.includes("'dalet_atlas_cartao_v1'") &&
+  atlas.includes("persistValue(CARTAO_MAPA_STORAGE_KEY, estado)"));
+check('tela cheia do mapa do texto acima da aba, nos quatro fundos',
+  atlas.includes('Mapa em tela cheia') &&
+  atlas.includes('alternarTelaCheiaMapa') &&
+  atlas.includes('absolute right-3 top-3 z-30') &&
+  atlas.includes('requestFullscreen'));
+check('cartão do lugar com alça que fecha e sem tapar os controles',
+  lugaresPaineis.includes('Esconder o cartão do lugar') &&
+  lugaresPaineis.includes('inset-x-0 bottom-0 z-10'));
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useRef } from 'react';
 import { BookOpen, Search, X } from 'lucide-react';
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
 import type { BiblePlace, BiblePlaceRef } from './biblePlacesData';
@@ -187,6 +187,7 @@ export function BiblePlaceCard({
     .map((ref) => ({ ref, label: refLabel(ref) }))
     .filter((item): item is { ref: BiblePlaceRef; label: string } => item.label !== null);
   const extraRefs = place.refCount - Math.min(place.refs.length, MAX_CARD_REFS);
+  const arrasteAlcaRef = useRef<number | null>(null);
 
   const width = 360;
   const webPosition = (() => {
@@ -210,7 +211,7 @@ export function BiblePlaceCard({
       className={
         isWeb
           ? 'dalet-atlas-popup absolute z-20 flex w-[360px] flex-col rounded-[24px] border shadow-[0_18px_50px_rgba(15,35,55,0.35)]'
-          : 'absolute inset-x-0 bottom-0 z-30 flex flex-col rounded-t-[28px] border-t shadow-[0_-8px_30px_rgba(15,35,55,0.25)] sm:inset-x-auto sm:bottom-3 sm:left-3 sm:w-[410px] sm:rounded-[28px] sm:border'
+          : 'absolute inset-x-0 bottom-0 z-10 flex flex-col rounded-t-[28px] border-t shadow-[0_-8px_30px_rgba(15,35,55,0.25)] sm:inset-x-auto sm:bottom-3 sm:left-3 sm:w-[410px] sm:rounded-[28px] sm:border'
       }
       style={{
         background: 'var(--dalet-surface)',
@@ -222,12 +223,31 @@ export function BiblePlaceCard({
       onClick={(event) => event.stopPropagation()}
     >
       {!isWeb ? (
-        <div className="flex shrink-0 justify-center pt-2.5" aria-hidden>
+        /* Alça de verdade, não enfeite: tocar ou arrastar para
+           baixo fecha o cartão (mesmo cuidado da aba de eras). */
+        <button
+          type="button"
+          aria-label="Esconder o cartão do lugar"
+          onClick={onClose}
+          onPointerDown={(event) => {
+            arrasteAlcaRef.current = event.clientY;
+          }}
+          onPointerUp={(event) => {
+            const inicio = arrasteAlcaRef.current;
+            arrasteAlcaRef.current = null;
+            if (inicio !== null && event.clientY - inicio > 40) onClose();
+          }}
+          onPointerCancel={() => {
+            arrasteAlcaRef.current = null;
+          }}
+          className="flex min-h-[44px] w-full shrink-0 touch-none select-none items-center justify-center"
+        >
           <span
+            aria-hidden
             className="h-1.5 w-12 rounded-full"
             style={{ background: 'var(--dalet-border-strong, var(--dalet-border))' }}
           />
-        </div>
+        </button>
       ) : null}
       <div className="min-h-0 overflow-y-auto px-4 pb-4 pt-3">
         <div className="flex items-start justify-between gap-3">

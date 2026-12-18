@@ -6485,3 +6485,38 @@ Preparado localmente, sem publicar, a pedido de Genildo.
   aprovada por Genildo em 18 dez 2026 às 17:55 -03. **Não
   testado:** celular e web de Genildo — botão, chegada com
   contexto e volta ao texto no aparelho só o olho dele prova.
+
+## Aba de baixo do mapa sem travar e tela cheia visível (18 dez 2026, 18:03 -03, preparado localmente)
+
+- Print do celular de Genildo às 18:03 -03: a aba que sobe de
+  baixo no mapa do texto/Atlas (cartão de eras com deslize) ficou
+  travada aberta, sem seta/alça de esconder aparecendo, e
+  escondeu o botão de tela cheia.
+- Causa: a alça ficava ABAIXO do cabeçalho de eras (nome, deslize
+  e chips) e o teto de altura do cartão recolhido (148px) a
+  cortava fora da área visível; o estado expandido nem persistia.
+  E o mapa do texto/Atlas não tinha botão de tela cheia próprio —
+  só o da cronologia — e os controles da direita não tinham
+  camada acima da aba.
+- Correção no conjunto: alça no TOPO da aba, sempre visível, com
+  toque de 48px e texto (Eras e época/Sobre esta época/Recolher);
+  três estados — oculta (só a alça), resumo (era, deslize e
+  chips) e expandida (conteúdo) — tocando alterna e arrastando
+  para baixo esconde um nível e para cima mostra um nível; o
+  estado persiste em `dalet_atlas_cartao_v1` como o usuário
+  deixar. Tocar numa cidade continua expandindo.
+- Botão de tela cheia do próprio mapa do texto/Atlas na coluna da
+  direita, acima da aba (z-30), visível e tocável com a aba
+  aberta ou fechada nos quatro fundos, com alternativa de
+  expandir na página sem fullscreen; na Linha do Tempo continua
+  o botão do hospedeiro, sem duplicar. Crédito do fundo saiu de
+  trás da coluna da direita no celular. Cartão do lugar bíblico
+  com alça de verdade (tocar ou arrastar para baixo fecha) e
+  camada abaixo dos controles. Abas comuns auditadas: usam a
+  casca `DaletBottomSheet`, com alça no topo, arrastar e fechar —
+  sem o mesmo travamento.
+- **Provas e limites honestos:** 4 verificações novas na prova da
+  Linha do Tempo e `npm run check` inteiro verde. Publicação
+  aprovada por Genildo em 18 dez 2026 às 18:04 -03. **Não
+  testado:** celular e web de Genildo — alça, arrastar, tela
+  cheia e estado guardado no aparelho só o olho dele prova.

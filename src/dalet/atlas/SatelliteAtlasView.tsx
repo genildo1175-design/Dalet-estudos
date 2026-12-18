@@ -24,6 +24,8 @@ import {
   Layers,
   Loader2,
   Map as MapIcon,
+  Maximize2,
+  Minimize2,
   Minus,
   Mountain,
   Pause,
@@ -374,6 +376,12 @@ const FALLBACK_STYLE: StyleSpecification = {
 /** Chave da escolha recolhido/expandido do controle da rota. */
 const PAINEL_ROTA_STORAGE_KEY = 'dalet_linha_tempo_painel_rota_v1';
 
+/** Estado da aba de baixo do mapa do texto/Atlas, como o usuário
+ *  deixar: oculta (só a alça), resumo (era, deslize e chips) ou
+ *  expandida (conteúdo da época/cidade). */
+type CartaoMapaEstado = 'oculta' | 'resumo' | 'expandida';
+const CARTAO_MAPA_STORAGE_KEY = 'dalet_atlas_cartao_v1';
+
 /**
  * Escolha inicial do mapa já reconciliada. No modo Linha do Tempo,
  * era salva e rota salva podem vir desencontradas (a era vinha do
@@ -485,7 +493,80 @@ export function SatelliteAtlasView({
   const [tilesFailed, setTilesFailed] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
-  const [sheetExpanded, setSheetExpanded] = useState(false);
+  const [cartaoEstado, setCartaoEstadoState] = useState<CartaoMapaEstado>(() =>
+    loadPersistedValue(
+      CARTAO_MAPA_STORAGE_KEY,
+      'resumo',
+      oneOf(['oculta', 'resumo', 'expandida'] as const),
+    ),
+  );
+  const setCartaoEstado = (estado: CartaoMapaEstado) => {
+    setCartaoEstadoState(estado);
+    persistValue(CARTAO_MAPA_STORAGE_KEY, estado);
+  };
+  const sheetExpanded = cartaoEstado === 'expandida';
+  // Arrastar a alça da aba: para baixo esconde um nível, para cima
+  // mostra um nível; o clique que fecha o arraste não alterna.
+  const alcaArrasteRef = useRef<{ y: number; arrastou: boolean } | null>(null);
+  const alternarCartao = () => {
+    if (alcaArrasteRef.current?.arrastou) {
+      alcaArrasteRef.current = null;
+      return;
+    }
+    setCartaoEstado(
+      cartaoEstado === 'oculta'
+        ? 'resumo'
+        : cartaoEstado === 'resumo'
+          ? 'expandida'
+          : 'resumo',
+    );
+  };
+  const aoSoltarAlca = (clientY: number) => {
+    const inicio = alcaArrasteRef.current;
+    if (!inicio) return;
+    const delta = clientY - inicio.y;
+    if (Math.abs(delta) < 40) return;
+    inicio.arrastou = true;
+    if (delta > 0) {
+      setCartaoEstado(cartaoEstado === 'expandida' ? 'resumo' : 'oculta');
+    } else {
+      setCartaoEstado(cartaoEstado === 'oculta' ? 'resumo' : 'expandida');
+    }
+  };
+  // Tela cheia do próprio mapa do texto/Atlas: o botão mora na
+  // coluna da direita, acima da aba de baixo — nunca escondido
+  // atrás dela. Na Linha do Tempo quem oferece é o hospedeiro.
+  const mapaWrapRef = useRef<HTMLDivElement | null>(null);
+  const [mapaTelaCheia, setMapaTelaCheia] = useState(false);
+  const [mapaExpandidoPagina, setMapaExpandidoPagina] = useState(false);
+  useEffect(() => {
+    const aoMudar = () => {
+      setMapaTelaCheia(Boolean(document.fullscreenElement));
+      if (!document.fullscreenElement) setMapaExpandidoPagina(false);
+    };
+    document.addEventListener('fullscreenchange', aoMudar);
+    return () => document.removeEventListener('fullscreenchange', aoMudar);
+  }, []);
+  const alternarTelaCheiaMapa = async () => {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+        return;
+      }
+      if (mapaExpandidoPagina) {
+        setMapaExpandidoPagina(false);
+        return;
+      }
+      const wrap = mapaWrapRef.current;
+      if (wrap?.requestFullscreen) {
+        await wrap.requestFullscreen();
+      } else {
+        setMapaExpandidoPagina(true);
+      }
+    } catch {
+      setMapaExpandidoPagina(true);
+    }
+  };
   const [openPanel, setOpenPanel] = useState<'busca' | 'camadas' | 'rotas' | null>(null);
   const [selectedPlace, setSelectedPlace] = useState<BiblePlace | null>(null);
   const [placeAnchor, setPlaceAnchor] = useState<{ x: number; y: number } | null>(null);
@@ -1850,7 +1931,7 @@ export function SatelliteAtlasView({
           if (modoLinhaTempo && onParadaLinhaTempo) {
             onParadaLinhaTempo(stop, journey);
           } else {
-            setSheetExpanded(true);
+            setCartaoEstado('expandida');
           }
         });
         const marker = new maplibregl.Marker({ element: el, anchor: 'center' })
@@ -1922,7 +2003,7 @@ export function SatelliteAtlasView({
     if (modoLinhaTempo && onParadaLinhaTempo) {
       onParadaLinhaTempo(stop, journey);
     } else {
-      setSheetExpanded(true);
+      setCartaoEstado('expandida');
     }
     const host = mapHostRef.current;
     if (host) setPopupAnchor({ x: host.clientWidth / 2, y: host.clientHeight / 2 });
@@ -2145,7 +2226,12 @@ export function SatelliteAtlasView({
   return (
     <div className="h-full w-full">
       <div
-        className={`relative ${alturaClassName ?? 'h-[calc(100dvh-120px)] min-h-[400px] lg:h-[calc(100dvh-16px)]'} w-full select-none overflow-hidden`}
+        ref={mapaWrapRef}
+        className={
+          mapaExpandidoPagina && !mapaTelaCheia
+            ? 'fixed inset-0 z-40 h-dvh w-full select-none overflow-hidden'
+            : `relative ${alturaClassName ?? 'h-[calc(100dvh-120px)] min-h-[400px] lg:h-[calc(100dvh-16px)]'} w-full select-none overflow-hidden`
+        }
         style={{
           background:
             basemap === 'antigo'
@@ -2389,7 +2475,7 @@ export function SatelliteAtlasView({
               if (host) setPopupAnchor({ x: host.clientWidth / 2, y: host.clientHeight / 2 });
               setSelectedPlace(null);
               setSelected(value);
-              setSheetExpanded(true);
+              setCartaoEstado('expandida');
             }}
           />
         ) : null}
@@ -2398,7 +2484,7 @@ export function SatelliteAtlasView({
             2026): camadas e rotas abrem painéis pequenos; fechados,
             são só os ícones e o mapa aparece. */}
         <div
-          className="absolute right-3 top-3 flex flex-col items-end gap-2"
+          className="absolute right-3 top-3 z-30 flex flex-col items-end gap-2"
           onClick={(event) => event.stopPropagation()}
         >
           <div className="flex items-start gap-2">
@@ -2603,6 +2689,40 @@ export function SatelliteAtlasView({
                   </span>
                 </button>
               ) : null}
+
+              {/* Tela cheia do mapa do texto/Atlas, na mesma coluna
+                  da direita e acima da aba de baixo (z-30): visível
+                  e tocável com a aba aberta ou fechada, nos quatro
+                  fundos. Na Linha do Tempo o botão é do hospedeiro,
+                  para não duplicar. */}
+              {!modoLinhaTempo ? (
+                <button
+                  type="button"
+                  aria-label={
+                    mapaTelaCheia || mapaExpandidoPagina
+                      ? 'Sair da tela cheia do mapa'
+                      : 'Mapa em tela cheia'
+                  }
+                  title={
+                    mapaTelaCheia || mapaExpandidoPagina
+                      ? 'Sair da tela cheia do mapa'
+                      : 'Mapa em tela cheia'
+                  }
+                  onClick={() => void alternarTelaCheiaMapa()}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border shadow"
+                  style={{
+                    background: 'var(--dalet-surface)',
+                    borderColor: 'var(--dalet-border)',
+                    color: 'var(--dalet-ink)',
+                  }}
+                >
+                  {mapaTelaCheia || mapaExpandidoPagina ? (
+                    <Minimize2 size={19} aria-hidden />
+                  ) : (
+                    <Maximize2 size={19} aria-hidden />
+                  )}
+                </button>
+              ) : null}
             </div>
           </div>
         </div>
@@ -2613,8 +2733,12 @@ export function SatelliteAtlasView({
           className={`absolute max-w-[calc(100%-24px)] whitespace-normal break-words rounded px-1.5 py-0.5 text-[9.5px] leading-tight ${
             modoLinhaTempo
               ? 'bottom-2 left-2 text-left'
-              : `bottom-[212px] right-2 text-right sm:bottom-2 ${
-                  sheetExpanded ? 'hidden sm:block' : ''
+              : `left-2 text-left sm:left-auto sm:right-2 sm:text-right ${
+                  cartaoEstado === 'oculta'
+                    ? 'bottom-[52px] sm:bottom-2'
+                    : cartaoEstado === 'resumo'
+                      ? 'bottom-[204px] sm:bottom-2'
+                      : 'hidden sm:block sm:bottom-2'
                 }`
           }`}
           style={{
@@ -2766,12 +2890,69 @@ export function SatelliteAtlasView({
                   );
                   return { left, top, maxHeight: 'min(78%, 640px)' };
                 })()
-              : { maxHeight: sheetExpanded ? (selected && !modoLinhaTempo ? '78%' : '58%') : modoLinhaTempo ? '204px' : '148px' }),
+              :
+                cartaoEstado === 'oculta'
+                  ? { maxHeight: '48px' }
+                  : cartaoEstado === 'resumo'
+                    ? { maxHeight: '220px' }
+                    : { maxHeight: selected ? '78%' : '58%' }),
           }}
           onClick={(event) => event.stopPropagation()}
         >
-          {!(selected && isWeb && !modoLinhaTempo) ? (
-            <div className="shrink-0 px-4 pt-2.5" aria-label="Linha do tempo">
+          {/* Alça da aba no TOPO, sempre visível e tocável (print
+              do celular, 18 dez 2026): antes ela ficava abaixo do
+              cabeçalho de eras e o teto de altura a cortava, com a
+              aba travada aberta e o botão de tela cheia escondido.
+              Tocar alterna oculta/resumo/expandida; arrastar para
+              baixo esconde um nível e para cima mostra um nível.
+              O estado persiste como o usuário deixar. */}
+          {!(selected && isWeb) ? (
+            <button
+              type="button"
+              aria-expanded={cartaoEstado !== 'oculta'}
+              aria-label={
+                cartaoEstado === 'oculta'
+                  ? 'Mostrar a aba de eras do mapa'
+                  : cartaoEstado === 'resumo'
+                    ? 'Expandir a aba do mapa; arrastar para baixo esconde'
+                    : 'Recolher a aba do mapa; arrastar para baixo esconde'
+              }
+              onClick={alternarCartao}
+              onPointerDown={(event) => {
+                alcaArrasteRef.current = { y: event.clientY, arrastou: false };
+              }}
+              onPointerUp={(event) => aoSoltarAlca(event.clientY)}
+              onPointerCancel={() => {
+                alcaArrasteRef.current = null;
+              }}
+              className="flex min-h-[48px] w-full shrink-0 touch-none select-none flex-col items-center justify-center gap-0.5 px-4"
+            >
+              <span
+                aria-hidden
+                className="h-1.5 w-12 rounded-full"
+                style={{ background: 'var(--dalet-border-strong, var(--dalet-border))' }}
+              />
+              <span
+                className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.12em]"
+                style={{ color: 'var(--dalet-ink-muted)' }}
+              >
+                {cartaoEstado === 'expandida' ? (
+                  <ChevronDown size={14} aria-hidden />
+                ) : (
+                  <ChevronUp size={14} aria-hidden />
+                )}
+                {cartaoEstado === 'oculta'
+                  ? 'Eras e época'
+                  : cartaoEstado === 'resumo'
+                    ? selected
+                      ? `${selected.stop.name} · ${selected.stop.refLabel}`
+                      : 'Sobre esta época'
+                    : 'Recolher'}
+              </span>
+            </button>
+          ) : null}
+          {!(selected && isWeb) && cartaoEstado !== 'oculta' ? (
+            <div className="shrink-0 px-4" aria-label="Linha do tempo">
               <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
                 <span className="min-w-0 text-[13px] font-bold">
                   {era.label}
@@ -2815,43 +2996,6 @@ export function SatelliteAtlasView({
               </div>
             </div>
           ) : null}
-          <button
-            type="button"
-            aria-expanded={sheetExpanded}
-            aria-label={sheetExpanded ? 'Recolher o cartão' : 'Expandir o cartão'}
-            onClick={() => setSheetExpanded((value) => !value)}
-            className={`flex w-full shrink-0 flex-col items-center px-4 pb-1 pt-1 ${modoLinhaTempo || (selected && isWeb) ? 'hidden' : ''}`}
-          >
-            <span
-              aria-hidden
-              className="h-1.5 w-12 rounded-full"
-              style={{ background: 'var(--dalet-border-strong, var(--dalet-border))' }}
-            />
-            {sheetExpanded ? (
-              <span
-                className="mt-1 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.12em]"
-                style={{ color: 'var(--dalet-ink-muted)' }}
-              >
-                <ChevronDown size={13} aria-hidden />
-                {selected ? 'Raio-X da cidade' : 'Sobre esta época'}
-              </span>
-            ) : (
-              <span className="mt-1 flex w-full items-center justify-center gap-2">
-                <span className="min-w-0 truncate text-[15px] font-semibold">
-                  {selected
-                    ? `${selected.stop.name} · ${selected.stop.refLabel}`
-                    : activeTitle}
-                </span>
-                <ChevronUp
-                  size={16}
-                  aria-hidden
-                  className="shrink-0"
-                  style={{ color: 'var(--dalet-ink-muted)' }}
-                />
-              </span>
-            )}
-          </button>
-
           <div className={`min-h-0 overflow-y-auto px-4 pb-4 ${!modoLinhaTempo && (sheetExpanded || (selected && isWeb)) ? '' : 'hidden'}`}>
             {selected && !modoLinhaTempo ? (
               <div>
