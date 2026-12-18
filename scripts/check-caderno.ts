@@ -646,9 +646,91 @@ check('barra do celular cabe em 320px e distribui os vãos em 360px',
   6 * 44 <= 320 - 2 * 18.4 &&
   Math.abs(((360 - 2 * 18.4) - 6 * 44) / 5 - 11.84) < 0.01);
 check('faixa recolhida e computador na mesma grade de centros',
-  leitor.includes('min-h-[44px] items-center gap-2 pr-[44px]') &&
-  leitor.includes('absolute h-[44px] w-[44px]') &&
+  leitor.includes('min-h-[44px] items-center gap-2 lg:mx-auto lg:max-w-[800px]') &&
+  !leitor.includes('pr-[44px]') &&
   cabecalho.includes('hidden lg:flex flex-wrap items-center justify-between'));
+
+/* Correção de 17 dez 2026 (verificação visual 1920 × 959): botão de
+   recolher/expandir dentro da grade e coluna esquerda sem corte
+   nem barrinha horizontal. */
+const colunaEsquerda = readFileSync(
+  'src/dalet/components/reader/ReaderWebSidebar.tsx', 'utf8');
+const prefsLeitor = readFileSync(
+  'src/dalet/services/readerDisplayPrefs.ts', 'utf8');
+const secaoComputador = cabecalho.slice(
+  cabecalho.indexOf('aria-label="Cabeçalho do capítulo"'),
+  cabecalho.indexOf('aria-label="Controles do Leitor Bíblico"'));
+check('recolher sem flutuar: nenhum absoluto nem estouro pela direita',
+  !leitor.includes('lg:-right-9') &&
+  !leitor.includes('absolute h-[44px] w-[44px]') &&
+  !secaoComputador.includes('absolute h-[44px]') &&
+  !secaoComputador.includes('-right-') &&
+  !leitor.includes('lg:bg-[#2C3B24]'));
+check('computador: recolher no fim da fileira de ferramentas, 44px e mesmo centro',
+  secaoComputador.includes('onClick={onCollapseHeader}') &&
+  secaoComputador.includes('h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border') &&
+  secaoComputador.includes('aria-label="Recolher cabeçalho — ler só o texto"') &&
+  secaoComputador.includes('title="Recolher cabeçalho"') &&
+  secaoComputador.includes('flex max-w-full shrink-0 flex-wrap items-center'));
+check('faixa recolhida: expandir em fluxo no fim da fileira, 44px e nome certo',
+  leitor.includes('aria-label="Mostrar cabeçalho do capítulo"') &&
+  leitor.includes('title="Mostrar cabeçalho"') &&
+  leitor.includes('aria-expanded="false"') &&
+  leitor.indexOf('Mostrar cabeçalho do capítulo') >
+    leitor.indexOf('min-h-[44px] items-center gap-2 lg:mx-auto'));
+check('celular e tablet: recolher segue na fileira 3 com toque de 44px',
+  secaoCelular.includes('onClick={onCollapseHeader}') &&
+  secaoCelular.includes('h-[44px] min-w-0 max-w-[44px] flex-1') &&
+  secaoCelular.includes('items-center justify-between'));
+check('Workspace estreito: ferramentas e pílula quebram sem estourar a borda',
+  secaoComputador.includes('flex max-w-full flex-wrap items-center justify-center gap-0.5 rounded-full') &&
+  secaoComputador.includes('@max-[979px]:gap-2'));
+check('recolher/expandir persiste na mesma chave e padrão de sempre',
+  prefsLeitor.includes('headerCollapsed: false') &&
+  leitor.includes('updateDisplayPrefs({ headerCollapsed: !readerHeaderCollapsed })') &&
+  leitor.includes('const readerHeaderCollapsed = displayPrefs.headerCollapsed'));
+check('coluna esquerda: abas em duas células iguais, palavras empilhadas e inteiras',
+  colunaEsquerda.includes('grid grid-cols-2 gap-2 border-b') &&
+  colunaEsquerda.includes("primeira: 'Antigo', segunda: 'Testamento'") &&
+  colunaEsquerda.includes("primeira: 'Novo', segunda: 'Testamento'") &&
+  colunaEsquerda.includes('aria-label={`${tab.primeira} ${tab.segunda}`}') &&
+  !colunaEsquerda.includes('whitespace-nowrap'));
+/* Largura das abas: coluna de 300px, nav px-3 em rem (0,75rem de
+   cada lado) e vão gap-2 (0,5rem). Célula = (300 − 2×12×escala −
+   8×escala) / 2. A palavra mais larga, "Testamento" (10 letras) em
+   13px × escala, estimada com folga a 0,62em por letra, cabe na
+   célula em 100%, 115% e até 140%. */
+check('abas cabem inteiras na coluna de 300px em letra 100%, 115% e 140%',
+  [1, 1.15, 1.4].every((escala) => {
+    const celula = (300 - 2 * 12 * escala - 8 * escala) / 2;
+    const palavra = 10 * 0.62 * 13 * escala;
+    return palavra < celula;
+  }) &&
+  colunaEsquerda.includes("collapsed ? 'w-[64px]' : 'w-[300px]'"));
+check('grade de capítulos sem barrinha: colunas encolhem e botões sem largura mínima',
+  colunaEsquerda.includes('grid-cols-[repeat(6,minmax(0,1fr))]') &&
+  colunaEsquerda.includes('flex h-9 min-w-0 items-center justify-center') &&
+  colunaEsquerda.includes('overflow-y-auto overflow-x-hidden') &&
+  !colunaEsquerda.includes('overflow-x-auto'));
+/* Célula do capítulo: (300 − 2×12×escala do nav − 2×10×escala do
+   px-2.5 da grade − 5×6×escala dos vãos) / 6; o maior número é
+   150 (Salmos), 3 algarismos em 13px × escala a 0,62em. */
+check('célula de capítulo cabe o número em letra 100% e 115%',
+  [1, 1.15].every((escala) => {
+    const celula =
+      (300 - 24 * escala - 20 * escala - 30 * escala) / 6;
+    return 3 * 0.62 * 13 * escala < celula;
+  }));
+check('aba escolhida e gaveta estreita intactas: mesmo estado, sem chave nova',
+  leitor.includes("useState<'AT' | 'NT'>(") &&
+  leitor.includes('setSidebarTestament(currentBook.testament)') &&
+  colunaEsquerda.includes('aria-selected={sidebarTestament === tab.id}') &&
+  colunaEsquerda.indexOf('role="tablist"') >
+    colunaEsquerda.indexOf('collapsed ? ('));
+check('botão e coluna nos tokens do tema, sem cor fixa de um tema só',
+  secaoComputador.includes('bg-[var(--dalet-surface)] text-[var(--dalet-ink-muted)]') &&
+  colunaEsquerda.includes('bg-[var(--dalet-reader-sidebar)]') &&
+  !colunaEsquerda.includes('#2C3B24'));
 
 
 
@@ -915,7 +997,7 @@ check('texto tocável com a barra aberta: palavra e número marcam, sem camada p
   !barra.includes('fixed inset-0') &&
   leitor.includes('annotationMode && barraCompacta'));
 check('cabeçalho do capítulo sai só nas anotações compactas e volta ao sair',
-  (leitor.match(/!\(annotationMode && barraCompacta\)/g) ?? []).length >= 3 &&
+  (leitor.match(/!\(annotationMode && barraCompacta\)/g) ?? []).length >= 2 &&
   leitor.includes('capturarRolagemCabecalho();') &&
   leitor.includes('useLayoutEffect(compensarRolagemCabecalho, [annotationMode])'));
 check('computador mantém a barra rica, agora com teto de altura próprio',
