@@ -332,7 +332,7 @@ export function ReaderChapterHeader({
               </button>
             </div>
 
-            <div className="flex items-center gap-0.5 rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-1">
+            <div className="flex max-w-full flex-wrap items-center justify-center gap-0.5 rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-1">
               {/* Sem narração, play como sempre; com sessão ativa,
                   fones que só mostram/escondem a barra. A nota abre
                   o painel sem sessão e, com sessão, mostra/esconde
@@ -453,6 +453,24 @@ export function ReaderChapterHeader({
                 />
               </button>
             </div>
+
+            {/* Recolher o cabeçalho no computador: dentro da grade,
+                no fim da fileira de ferramentas e no mesmo centro
+                dos vizinhos (17 dez 2026, verificação visual: antes
+                ele flutuava absoluto fora da coluna, estourando por
+                cima e pela direita). Em Workspace estreito a
+                fileira quebra e ele desce junto, sem sair da tela. */}
+            <button
+              type="button"
+              onClick={onCollapseHeader}
+              aria-expanded="true"
+              aria-controls="dalet-reader-fixed-header"
+              aria-label="Recolher cabeçalho — ler só o texto"
+              title="Recolher cabeçalho"
+              className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+            >
+              <DaletIcon name="chevron-up" size={20} />
+            </button>
           </div>
         </section>
 

@@ -209,7 +209,7 @@ export function ReaderWebSidebar({
           </div>
         )}
 
-        <nav className={`flex-1 overflow-y-auto py-2 ${collapsed ? 'px-2' : 'px-3'}`}>
+        <nav className={`min-w-0 flex-1 overflow-y-auto overflow-x-hidden py-2 ${collapsed ? 'px-2' : 'px-3'}`}>
           <div className="space-y-0.5">
             {mainItems.map((item) => (
               <button
@@ -230,7 +230,7 @@ export function ReaderWebSidebar({
                       : 'text-[var(--dalet-olive-800)]'
                   }`}
                 />
-                {!collapsed && <span className="whitespace-nowrap">{item.label}</span>}
+                {!collapsed && <span className="min-w-0 leading-tight">{item.label}</span>}
               </button>
             ))}
           </div>
@@ -302,7 +302,7 @@ export function ReaderWebSidebar({
                     className="flex min-h-[38px] w-full items-center gap-3 rounded-lg border border-[var(--dalet-border)] px-3 py-1.5 text-left text-sm text-[var(--dalet-ink)] hover:bg-[var(--dalet-ivory)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
                   >
                     <DaletIcon name={item.icon} size={15} className="shrink-0 text-[var(--dalet-olive-800)]" />
-                    <span className="whitespace-nowrap">{item.label}</span>
+                    <span className="min-w-0 leading-tight">{item.label}</span>
                   </button>
                 ))}
               </div>
@@ -336,15 +336,21 @@ export function ReaderWebSidebar({
                 </p>
               )}
 
+              {/* Abas em duas células iguais, palavras empilhadas
+                  (17 dez 2026, verificação visual: em linha única
+                  "Novo Testamento" cortava na borda da coluna de
+                  300px com a letra em 115% e a coluna ganhava
+                  barrinha horizontal). Rótulo inteiro, sem truncar
+                  nem abreviar, em 100% e 115% (e até 140%). */}
               <div
-                className="mt-5 flex gap-4 border-b border-[var(--dalet-border)]"
+                className="mt-5 grid grid-cols-2 gap-2 border-b border-[var(--dalet-border)]"
                 role="tablist"
                 aria-label="Testamento"
               >
                 {(
                   [
-                    { id: 'AT', label: 'Antigo Testamento' },
-                    { id: 'NT', label: 'Novo Testamento' },
+                    { id: 'AT', primeira: 'Antigo', segunda: 'Testamento' },
+                    { id: 'NT', primeira: 'Novo', segunda: 'Testamento' },
                   ] as const
                 ).map((tab) => (
                   <button
@@ -352,14 +358,16 @@ export function ReaderWebSidebar({
                     type="button"
                     role="tab"
                     aria-selected={sidebarTestament === tab.id}
+                    aria-label={`${tab.primeira} ${tab.segunda}`}
                     onClick={() => setSidebarTestament(tab.id)}
-                    className={`-mb-px whitespace-nowrap border-b-2 pb-2 text-[13px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                    className={`-mb-px min-w-0 border-b-2 px-1 pb-2 text-center text-[13px] leading-[1.2] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                       sidebarTestament === tab.id
                         ? 'border-[var(--dalet-gold-600)] font-semibold text-[var(--dalet-olive-950)]'
                         : 'border-transparent text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-olive-950)]'
                     }`}
                   >
-                    {tab.label}
+                    <span className="block">{tab.primeira}</span>
+                    <span className="block">{tab.segunda}</span>
                   </button>
                 ))}
               </div>
@@ -382,7 +390,7 @@ export function ReaderWebSidebar({
                             : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)]'
                         }`}
                       >
-                        <span className="whitespace-nowrap">{book.name}</span>
+                        <span className="min-w-0 leading-tight">{book.name}</span>
                         <DaletIcon
                           name={expanded ? 'chevron-up' : 'chevron-down'}
                           size={14}
@@ -390,7 +398,7 @@ export function ReaderWebSidebar({
                         />
                       </button>
                       {expanded && (
-                        <div className="grid grid-cols-6 gap-1.5 px-2.5 pb-3 pt-1">
+                        <div className="grid w-full min-w-0 grid-cols-[repeat(6,minmax(0,1fr))] gap-1.5 px-2.5 pb-3 pt-1">
                           {Array.from({ length: book.chapters }, (_, i) => i + 1).map(
                             (chapter) => {
                               const active =
@@ -404,7 +412,7 @@ export function ReaderWebSidebar({
                                   onClick={() =>
                                     handleSelectLocation(book, chapter)
                                   }
-                                  className={`flex h-9 items-center justify-center rounded-md border text-[13px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                                  className={`flex h-9 min-w-0 items-center justify-center rounded-md border px-0 text-[13px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                                     active
                                       ? 'border-[var(--dalet-gold-600)] bg-[var(--dalet-gold-600)] font-bold text-white'
                                       : 'border-[var(--dalet-border)] bg-[var(--dalet-ivory)] text-[var(--dalet-ink)] hover:border-[var(--dalet-gold-600)]'
@@ -472,7 +480,7 @@ export function ReaderWebSidebar({
             {collapsed ? (
               <DaletIcon name="users" size={17} />
             ) : (
-              <span className="block whitespace-nowrap text-sm font-semibold text-[var(--dalet-olive-950)]">
+              <span className="block text-sm font-semibold leading-tight text-[var(--dalet-olive-950)]">
                 Entrar ou criar conta
               </span>
             )}
