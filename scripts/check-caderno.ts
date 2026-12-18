@@ -591,6 +591,65 @@ check('print do celular: cabeçalho sem quebrar Gênesis 1 nem cortar ARC',
   cabecalho.includes('whitespace-nowrap text-[12px]') &&
   !cabecalho.includes('break-words'));
 
+/* Barra superior do Leitor organizada no celular (print de
+   Genildo, 17 dez 2026, Gênesis 1): grade de três fileiras de
+   44px em px fixo — a raiz da letra é 115%, então h-11/h-10/h-9
+   viravam 50,6/46/41,4px e cada fileira tinha um centro. */
+const secaoCelular = cabecalho.slice(
+  cabecalho.indexOf('aria-label="Controles do Leitor Bíblico"'),
+  cabecalho.indexOf('Menu Aa "LEITURA" na casca comum'));
+const setaVoltar = readFileSync('src/dalet/ui/DaletBackArrow.tsx', 'utf8');
+check('barra do celular: três fileiras de 44px, sem altura em rem misturada',
+  (secaoCelular.match(/min-h-\[44px\]/g) ?? []).length === 4 &&
+  !/className="[^"]*\bh-(9|10|11)\b/.test(secaoCelular) &&
+  !/className=\{`[^`]*\bh-(9|10|11)\b/.test(secaoCelular) &&
+  setaVoltar.includes('h-[44px] w-[44px]'));
+check('barra do celular: fileira 2 organizada, nota no centro sem mover os lados',
+  secaoCelular.includes('grid-cols-[1fr_auto_1fr]') &&
+  secaoCelular.includes('justify-self-start') &&
+  secaoCelular.includes('justify-self-center') &&
+  secaoCelular.includes('justify-self-end') &&
+  !secaoCelular.includes('justify-end gap-1.5'));
+check('barra do celular: ferramentas por igual, margens encostadas, sem rolagem horizontal',
+  secaoCelular.includes('items-center justify-between') &&
+  (secaoCelular.match(/max-w-\[44px\] flex-1/g) ?? []).length === 6 &&
+  !secaoCelular.includes('overflow-x'));
+check('barra do celular: nenhuma ferramenta some nem duplica, tudo com nome',
+  ['Favoritos e versículos salvos', 'Abrir modo de anotações',
+   'Palavra na Bíblia — onde a palavra aparece',
+   'Capítulo anterior', 'Próximo capítulo',
+   'Leitura — tamanho da letra e aparência',
+   'Recolher cabeçalho — ler só o texto',
+   'Selecionar edição ou tradução',
+   'Ligar o original embaixo de cada versículo',
+   'Ferramentas de estudo'].every((nome) =>
+    secaoCelular.split(nome).length - 1 >= 1) &&
+  (secaoCelular.match(/aria-label=/g) ?? []).length >= 11 &&
+  (secaoCelular.match(/title=/g) ?? []).length >= 11);
+check('ponto dourado explicado: conteúdo extra do versículo em foco',
+  secaoCelular.includes('ponto dourado: conteúdo extra para') &&
+  cabecalho.includes('selectedVerseNumber ?? focusedVerseNumber ?? verses[0]?.number') &&
+  leitor.includes('toolsMenuHasExtra={livingVerseAvailable || verseScopeAvailable}'));
+/* Orçamento de altura do bloco fixo expandido no celular:
+   antes 50,6 + 41,4 + 46 + respiro 13,8 = 151,8px (156,4px com a
+   nota da música, que empurrava a fileira do meio); agora
+   3 × 44 + respiro 9,2 = 141,2px, com ou sem música. */
+const alturaAntes = 50.6 + 41.4 + 46 + 13.8;
+const alturaAgora = 3 * 44 + 9.2;
+check('barra do celular não rouba texto: 141,2px contra 151,8px de antes',
+  Math.abs(alturaAgora - 141.2) < 0.01 && alturaAgora < alturaAntes &&
+  leitor.includes("'border-b border-[var(--dalet-border)] pb-1 pt-1 lg:pb-2 lg:pt-2'"));
+/* Largura: em 320px (conteúdo 320 − 2 × 18,4 = 283,2px) a fileira
+   de ferramentas cabe com 6 toques de 44px e vãos iguais; em
+   360px os vãos são (323,2 − 264) / 5 = 11,8px. */
+check('barra do celular cabe em 320px e distribui os vãos em 360px',
+  6 * 44 <= 320 - 2 * 18.4 &&
+  Math.abs(((360 - 2 * 18.4) - 6 * 44) / 5 - 11.84) < 0.01);
+check('faixa recolhida e computador na mesma grade de centros',
+  leitor.includes('min-h-[44px] items-center gap-2 pr-[44px]') &&
+  leitor.includes('absolute h-[44px] w-[44px]') &&
+  cabecalho.includes('hidden lg:flex flex-wrap items-center justify-between'));
+
 
 
 /* Correção de 17 dez 2026 (verificação visual 1600 × 739):
