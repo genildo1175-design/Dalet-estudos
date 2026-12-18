@@ -292,14 +292,33 @@ function ConteudoAssunto({
 
   return (
     <article className="min-w-0">
-      <figure className="relative shrink-0">
+      <figure
+        className={`relative shrink-0 overflow-hidden ${
+          enciclopedia ? 'bg-[#171208]' : ''
+        }`}
+      >
+        {enciclopedia ? (
+          /* Fundo desfocado da própria cena preenche a faixa larga;
+             a imagem inteira entra por cima, sem cortar cabeça. */
+          <img
+            src={imagemDoEvento(evento)}
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            decoding="async"
+            className="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-xl"
+            style={{ objectPosition: focoDoEvento(evento) }}
+          />
+        ) : null}
         <img
           src={imagemDoEvento(evento)}
           alt={`Ilustração da era ${tituloEra}: ${evento.titulo}`}
           loading="eager"
           decoding="async"
-          className={`w-full object-cover ${
-            enciclopedia ? 'h-[38dvh] min-h-[240px]' : 'h-[212px] sm:h-[252px]'
+          className={`relative w-full ${
+            enciclopedia
+              ? 'h-[38dvh] min-h-[240px] object-contain'
+              : 'h-[212px] object-cover sm:h-[252px]'
           }`}
           style={{ objectPosition: focoDoEvento(evento) }}
         />

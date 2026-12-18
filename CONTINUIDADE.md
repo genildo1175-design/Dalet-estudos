@@ -5325,3 +5325,76 @@ linha da perspectiva sem profundidade de verdade. Correção preparada
   só o olho dele prova). O fundo novo entra por upload de arquivo
   na publicação, como as capas. Publicação de tudo aprovada por
   Genildo em 18 dez 2026 às 02:37 -03.
+
+### Linha do Tempo: cards menores embaixo, fundo mais escuro (18 dez 2026, 02:55 -03)
+
+- Pedido de Genildo com o celular na mão: cards da perspectiva
+  ainda grandes ocupando o meio da tela; quer metade do tamanho,
+  retangulares largos, pegando a linha mais embaixo, espaço maior
+  em cima para o fundo aparecer, e overlay do fundo um pouco mais
+  escuro dando ênfase aos cards e aos dizeres.
+- **Card da frente:** metade da área do desenho anterior —
+  `w-[min(88vw,420px)]`, proporção 16:10, encostado embaixo
+  (`bottom-[9%]` da cena), enxuto (imagem, título e data), rosto
+  inteiro pelo ponto focal, título/data legíveis, inteiro no
+  celular sem corte. Cards de trás e passados proporcionais ao
+  novo tamanho, pequenos ao longe no horizonte aumentando ao
+  aproximar, sem títulos tapados na margem; linha dourada nasce
+  visível no horizonte à direita e curva até o card mais embaixo.
+- **Overlay mais escuro** na cena e no fundo da tela (gradiente
+  0.86/0.58–0.72/0.92), sem esconder a cena dourada.
+- **Faixa da enciclopédia** (tela cheia do assunto): imagem
+  inteira (`object-contain`) sobre fundo desfocado da própria
+  cena — não corta a cabeça de ninguém, em todas as capas.
+- Mantidos popup/tela cheia/janela flutuante com persistência,
+  mapa único com 7 rotas animáveis, eras/busca/filtro, dados
+  completos, sem bastidores, avanço automático só se ligar.
+- **Provas e limites honestos:** prova da Linha do Tempo em 86
+  verificações e `npm run check` inteiro verde. **Não testado:**
+  o celular de Genildo (card menor, linha e overlay no aparelho
+  só o olho dele prova). Preparado localmente, aguardando
+  aprovação dele para publicar; nada enviado ao GitHub, sem
+  deploy e sem SQL nesta etapa.
+
+### Linha do Tempo: tela cheia de verdade e giro contínuo de três cards (18 dez 2026, 03:02 -03)
+
+- Pedido de Genildo testando no celular, sobre o ajuste de cards
+  menores ainda não publicado: tela cheia não é só a animação, é a
+  tela toda, todos os eventos pegam a tela cheia inteira; e havia
+  defeito — em tela cheia, ao clicar no card, os detalhes não
+  apareciam (só em tela menor), porque o assunto era desenhado fora
+  do elemento em tela cheia. Movimento dos cards contínuo e lento,
+  com controle de velocidade na tela; apenas três cards na tela
+  fazendo um giro: pequenininho no canto direito lá atrás, cresce
+  até o meio, diminui girando por trás e sai pela esquerda.
+- **Tela cheia de verdade:** cena ocupa o viewport inteiro (fundo,
+  linha e cards proporcionais, controles embaixo) e o assunto
+  aberto é desenhado dentro do elemento em tela cheia
+  (`sobreposicao` na Perspectiva; no mapa já era dentro) — popup,
+  tela cheia enciclopédia e janela flutuante funcionam também ali,
+  sem apresentar o card duas vezes (um `<AssuntoEventoTempo>` só na
+  vista). Sair devolve ao estado anterior.
+- **Movimento contínuo e lento:** posição contínua com
+  `requestAnimationFrame`, um card por 9 s na velocidade 1x, volta
+  ao início ao fechar o ciclo; controle na tela com pausar/
+  continuar e velocidade −/+ (0,5x a 2x, escolha persistida em
+  `dalet-linha-tempo-velocidade-v1`). Tocar/clicar num card ou
+  abrir os detalhes pausa para ler; fechar retoma. Arrastar com o
+  dedo move o giro e encaixa no card mais perto, sem brigar com o
+  movimento nem disparar clique. Aba escondida pausa.
+  `prefers-reduced-motion`: sem movimento contínuo, só manual.
+- **Giro de três cards:** só três visíveis por vez (entrando à
+  direita atrás, principal no meio, saindo à esquerda atrás),
+  quadros-chave interpolados com `rotateY`, escala e profundidade;
+  o entrante é bem pequenininho no canto direito, o principal é o
+  menor retangular 16:10 mais embaixo do ajuste anterior, fundo
+  com overlay mais escuro, card enxuto (imagem, título e data),
+  rosto inteiro, inteiro no celular sem rolagem horizontal.
+- Mantidos popup/enciclopédia/janela flutuante com persistência,
+  mapa único com 7 rotas animáveis e tela cheia, eras/busca/
+  filtro, dados completos, sem bastidores, toques ≥44px.
+- **Provas e limites honestos:** prova da Linha do Tempo em 97
+  verificações e `npm run check` inteiro verde. **Não testado:** o
+  celular de Genildo (giro, velocidade, detalhes na tela cheia e
+  arrastar no aparelho só o olho dele prova). Publicação de tudo
+  aprovada por Genildo em 18 dez 2026 às 03:04 -03.

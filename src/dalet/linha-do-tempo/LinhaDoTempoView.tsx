@@ -86,6 +86,28 @@ export function LinhaDoTempoView({
     }
   };
 
+  // Assunto aberto, um só: na Perspectiva ele é desenhado dentro da
+  // cena (para aparecer também na tela cheia, por cima, sem
+  // apresentar o card duas vezes); nos outros caminhos, sobre a tela.
+  const assuntoAberto = selecionado ? (
+    <AssuntoEventoTempo
+      key={selecionado.id}
+      evento={selecionado}
+      onAbrirVersiculo={ponte.abrirVersiculo}
+      onFechar={() => setSelecionado(null)}
+      onVerMapa={
+        selecionado.rotaId || selecionado.lugares.length > 0
+          ? () => {
+              if (selecionado.rotaId) setRotaId(selecionado.rotaId);
+              setMapaNonce((n) => n + 1);
+              setSelecionado(null);
+              trocarModelo('mapa');
+            }
+          : undefined
+      }
+    />
+  ) : null;
+
   const escolherEra = (novaEraId: string) => {
     setEraId(novaEraId);
     setIndicePerspectiva(0);
@@ -100,7 +122,7 @@ export function LinhaDoTempoView({
     <div
       className="relative mx-auto w-full max-w-[1440px] overflow-x-hidden rounded-3xl px-2 py-4 sm:px-5"
       style={{
-        backgroundImage: `linear-gradient(rgba(23,18,8,0.78), rgba(23,18,8,0.62) 38%, rgba(23,18,8,0.86)), url(${FUNDO_TEMPO})`,
+        backgroundImage: `linear-gradient(rgba(23,18,8,0.86), rgba(23,18,8,0.72) 38%, rgba(23,18,8,0.92)), url(${FUNDO_TEMPO})`,
         backgroundSize: 'cover',
         backgroundPosition: '50% 42%',
         backgroundAttachment: 'fixed',
@@ -221,6 +243,8 @@ export function LinhaDoTempoView({
             indice={indicePerspectiva}
             onIndice={setIndicePerspectiva}
             onAbrirEvento={abrirEvento}
+            pausadoExterno={selecionado !== null}
+            sobreposicao={assuntoAberto}
           />
         )}
       </section>
@@ -267,26 +291,9 @@ export function LinhaDoTempoView({
         )}
       </section>
 
-      {/* Assunto aberto: popup, tela cheia enciclopédia ou janela
-          flutuante, como o usuário deixou. */}
-      {selecionado && (
-        <AssuntoEventoTempo
-          key={selecionado.id}
-          evento={selecionado}
-          onAbrirVersiculo={ponte.abrirVersiculo}
-          onFechar={() => setSelecionado(null)}
-          onVerMapa={
-            selecionado.rotaId || selecionado.lugares.length > 0
-              ? () => {
-                  if (selecionado.rotaId) setRotaId(selecionado.rotaId);
-                  setMapaNonce((n) => n + 1);
-                  setSelecionado(null);
-                  trocarModelo('mapa');
-                }
-              : undefined
-          }
-        />
-      )}
+      {/* Fora da Perspectiva (lista/mapa), o mesmo assunto abre
+          sobre a tela; na Perspectiva ele já vai dentro da cena. */}
+      {modelo !== 'perspectiva' ? assuntoAberto : null}
     </div>
   );
 }
