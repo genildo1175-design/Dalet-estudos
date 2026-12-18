@@ -21,8 +21,9 @@
  * do aplicativo direto da fonte única (`useModoApp`), então
  * versículo, faixa do capítulo, Caderno e painel do Workspace
  * abrem sempre no modo certo — Simples enxuto, Estudo avançado,
- * sem inverso. Rodapé (cancelar/salvar) fixo e visível, com
- * rolagem só no meio do editor, em tela baixa e no celular.
+ * sem inverso. Salvar/cancelar no topo e ao fim da rolagem,
+ * sem barra fixa na frente da área de escrever (print de
+ * Genildo em 18 dez 2026: o rodapé fixo tapava a anotação).
  */
 import { useRef, useState } from 'react';
 import { parseBibleReference } from '../../core/bibleReference';
@@ -378,8 +379,8 @@ interface Props {
   etiquetas: string[];
   /**
    * Preenche a altura da folha que envolve o editor (versículo):
-   * o meio rola e o rodapé fica fixo dentro da folha. Fora da
-   * folha, a altura tem teto de tela para o rodapé caber visível.
+   * o meio rola dentro da folha. Fora da folha, o editor cresce
+   * com o conteúdo e a página rola — nada fixo na frente.
    */
   preencherAltura?: boolean;
   onSalvar: (e: CadernoEntrada) => void;
@@ -637,14 +638,29 @@ export default function CadernoEditor({
     setAviso(`${opcao.nome} ligado à anotação. Salve o caderno para manter neste aparelho.`);
   }
 
+  const acoesSalvar = (
+    <div className="flex flex-wrap gap-2">
+      <DaletButton variant="primary" onClick={salvar}>Salvar no caderno</DaletButton>
+      <DaletButton variant="ghost" onClick={onCancelar}>Cancelar</DaletButton>
+    </div>
+  );
+
   return (
     <section
       aria-label={`Editar ${CADERNO_TIPO_LABELS[draft.tipo]} · ${modoEstudo ? 'Modo Estudo' : 'Modo Simples'}`}
+      onFocusCapture={(e) => {
+        const alvo = e.target as HTMLElement;
+        if (alvo.matches('input, textarea, select, [contenteditable="true"]')) {
+          window.setTimeout(() => alvo.scrollIntoView({ block: 'center', behavior: 'smooth' }), 250);
+        }
+      }}
       className={`flex min-h-0 w-full min-w-0 max-w-full flex-col overflow-hidden rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] ${
-        preencherAltura ? 'flex-1' : 'max-h-[calc(100dvh-112px)]'
+        preencherAltura ? 'flex-1' : ''
       }`}
     >
-      <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overflow-x-hidden overscroll-contain p-5">
+      <div className={`min-w-0 space-y-4 overflow-x-hidden p-4 pb-10 sm:p-5 sm:pb-10 ${
+        preencherAltura ? 'min-h-0 flex-1 overflow-y-auto overscroll-contain' : ''
+      }`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
           {`${CADERNO_TIPO_LABELS[draft.tipo]}${draft.extra.modelo ? ` · ${rotuloModelo(draft.extra.modelo)}` : ''}`}
@@ -663,6 +679,9 @@ export default function CadernoEditor({
         </label>
         )}
       </div>
+
+      {acoesSalvar}
+      {aviso && <p role="status" className="text-sm text-[var(--dalet-ink-muted)]">{aviso}</p>}
 
       <div className="space-y-1.5">
         <label htmlFor="caderno-titulo" className={labelCls}>Título</label>
@@ -809,19 +828,21 @@ export default function CadernoEditor({
       {draft.anexos.length > 0 && (
         <ul className="space-y-2">
           {draft.anexos.map((a, i) => (
-            <li key={`${a.nome}-${i}`} className="flex items-center gap-3 text-sm">
+            <li key={`${a.nome}-${i}`} className="flex min-w-0 flex-col items-stretch gap-2 text-sm">
               {a.tipo.startsWith('image/') ? (
-                <img src={a.dados} alt={a.nome} className="max-h-64 w-full max-w-full rounded-lg object-contain" />
+                <img src={a.dados} alt={a.nome} className="block max-h-64 w-full min-w-0 max-w-full rounded-lg object-contain" />
               ) : (
-                <span className="rounded border border-[var(--dalet-border)] px-2 py-1 text-xs">PDF</span>
+                <span className="self-start rounded border border-[var(--dalet-border)] px-2 py-1 text-xs">PDF</span>
               )}
-              <a href={a.dados} download={a.nome} className="underline text-[var(--dalet-ink)]">
-                {a.nome}
-              </a>
-              <button type="button" className="text-xs text-red-800 cursor-pointer"
-                onClick={() => set({ anexos: draft.anexos.filter((_, j) => j !== i) })}>
-                Remover
-              </button>
+              <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+                <a href={a.dados} download={a.nome} className="min-w-0 break-all underline text-[var(--dalet-ink)]">
+                  {a.nome}
+                </a>
+                <button type="button" className="shrink-0 text-xs text-red-800 cursor-pointer"
+                  onClick={() => set({ anexos: draft.anexos.filter((_, j) => j !== i) })}>
+                  Remover
+                </button>
+              </div>
             </li>
           ))}
         </ul>
@@ -1219,7 +1240,7 @@ export default function CadernoEditor({
           </select>
           {onCriarProjeto && (
             <div className="flex flex-wrap gap-2">
-              <input className={`${inputCls} flex-1 min-w-[180px]`} value={novoProjeto}
+              <input className={`${inputCls} min-w-0 flex-1 basis-40`} value={novoProjeto}
                 placeholder="Nome de um projeto novo"
                 aria-label="Nome de um projeto novo"
                 onChange={(e) => setNovoProjeto(e.target.value)} />
@@ -1302,7 +1323,7 @@ export default function CadernoEditor({
             })()}
           </ul>
           <div className="flex flex-wrap gap-2">
-            <input className={`${inputCls} flex-1 min-w-[160px]`} value={novoNo}
+            <input className={`${inputCls} min-w-0 flex-1 basis-36`} value={novoNo}
               placeholder="Nova ideia" aria-label="Nova ideia do quadro"
               onChange={(e) => setNovoNo(e.target.value)} />
             <select className="rounded-md border border-[var(--dalet-border-strong)] bg-[var(--dalet-ivory)] px-2 py-2 text-sm"
@@ -1389,13 +1410,10 @@ export default function CadernoEditor({
         </details>
       )}
 
-      </div>
-
-      <div className="shrink-0 space-y-2 border-t border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-5 py-3">
+      <div className="space-y-2 border-t border-[var(--dalet-border)] pt-4">
         {aviso && <p role="status" className="text-sm text-[var(--dalet-ink-muted)]">{aviso}</p>}
+        {acoesSalvar}
         <div className="flex flex-wrap gap-2">
-        <DaletButton variant="primary" onClick={salvar}>Salvar no caderno</DaletButton>
-        <DaletButton variant="ghost" onClick={onCancelar}>Cancelar</DaletButton>
         {modoEstudo && (
         <>
         <DaletButton variant="subtle" size="sm"
@@ -1432,6 +1450,7 @@ export default function CadernoEditor({
           </DaletButton>
         )}
         </div>
+      </div>
       </div>
     </section>
   );

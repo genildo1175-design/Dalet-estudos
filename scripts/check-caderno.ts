@@ -894,14 +894,25 @@ check('barrinha: destaque, favorito, anotar e Estudo & Exegese intactos',
   listaVersiculos.includes('handlers.toggleFavorite(verse)') &&
   listaVersiculos.includes('handlers.openVerseNote(verse.number)') &&
   listaVersiculos.includes("handlers.openPanelTab('contexto')"));
-check('rodapé do editor fixo, rolagem só no meio, sem rolagem horizontal',
-  editor.includes('overflow-y-auto overflow-x-hidden overscroll-contain') &&
-  editor.includes('shrink-0 space-y-2 border-t') &&
+check('editor livre: salvar/cancelar no topo e ao fim, sem barra fixa na frente',
+  !editor.includes('shrink-0 space-y-2 border-t') &&
+  !editor.includes("max-h-[calc(100dvh-112px)]") &&
+  (editor.match(/\{acoesSalvar\}/g) ?? []).length === 2 &&
   editor.includes('Salvar no caderno') && editor.includes('Cancelar') &&
-  editor.includes("max-h-[calc(100dvh-112px)]") &&
+  editor.includes('pb-10') &&
   editor.includes('preencherAltura') &&
   folhaVersiculo.includes('bodyScroll={false}') &&
   folhaVersiculo.includes('preencherAltura'));
+check('anexo de imagem empilhado, nada cortado na direita',
+  editor.includes('flex min-w-0 flex-col items-stretch gap-2') &&
+  editor.includes('block max-h-64 w-full min-w-0 max-w-full') &&
+  editor.includes('min-w-0 break-all underline') &&
+  !editor.includes('min-w-[180px]') && !editor.includes('min-w-[160px]'));
+check('editando no Caderno, o cabeçalho da página sai da frente',
+  modulo.includes('{!editando && ('));
+check('teclado aberto não esconde o campo: foco rola para o centro',
+  editor.includes('onFocusCapture') &&
+  editor.includes("scrollIntoView({ block: 'center'"));
 
 /* Barra do modo de anotações evoluída (17 dez 2026): Simples
    nomeado e enxuto, Estudo extremamente avançado, mesma base. */

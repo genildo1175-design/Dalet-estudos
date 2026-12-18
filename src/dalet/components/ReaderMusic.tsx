@@ -13,7 +13,6 @@ import { DaletIcon } from '../ui';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { HidePlaybackBarButton } from './PlaybackStatusIcons';
 import {
-  READER_MUSIC_CATEGORIA_LABELS,
   READER_MUSIC_CROSSFADE_SECONDS,
   READER_MUSIC_LICENSE_URL,
   READER_MUSIC_TRACKS,
@@ -29,6 +28,7 @@ import {
   toggleReaderMusic,
   useReaderMusic,
 } from '../services/readerMusicService';
+import { pararMusicaHistoriaPelaLeitura } from '../services/historiaMusicService';
 
 function MusicPanelBody() {
   const music = useReaderMusic();
@@ -42,20 +42,15 @@ function MusicPanelBody() {
         consome internet enquanto carrega.
       </p>
 
-      {(['leitura', 'epica', 'medieval'] as const).map((categoria) => (
-      <div key={categoria} className="mt-3">
-        <h3 className="text-[11px] font-bold uppercase tracking-wide text-[var(--dalet-ink-muted)]">
-          {READER_MUSIC_CATEGORIA_LABELS[categoria]}
-        </h3>
-      <div className="divide-y divide-[var(--dalet-border)]">
-        {READER_MUSIC_TRACKS.filter((t) => t.categoria === categoria).map((item) => {
+      <div className="mt-3 divide-y divide-[var(--dalet-border)]">
+        {READER_MUSIC_TRACKS.map((item) => {
           const selected = item.id === music.trackId;
           const itemPlaying = selected && playing;
           return (
             <button
               key={item.id}
               type="button"
-              onClick={() => toggleReaderMusic(item.id)}
+              onClick={() => { pararMusicaHistoriaPelaLeitura(); toggleReaderMusic(item.id); }}
               aria-pressed={itemPlaying}
               aria-label={`${itemPlaying ? 'Pausar' : 'Tocar'} ${item.label}, ${item.durationLabel}`}
               className={`flex min-h-[56px] w-full items-center gap-3 rounded-md px-2 py-2 text-left touch-manipulation cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
@@ -72,7 +67,7 @@ function MusicPanelBody() {
                   {item.label}
                 </span>
                 <span className="block truncate text-[11px] text-[var(--dalet-ink-muted)]">
-                  {item.title} · {item.artista}
+                  {item.title} · Kevin MacLeod
                 </span>
               </span>
               <span className="shrink-0 text-xs text-[var(--dalet-ink-muted)]">
@@ -84,8 +79,6 @@ function MusicPanelBody() {
           );
         })}
       </div>
-      </div>
-      ))}
 
       {music.status === 'error' && (
         <div
@@ -97,7 +90,7 @@ function MusicPanelBody() {
           </p>
           <button
             type="button"
-            onClick={() => toggleReaderMusic(music.trackId)}
+            onClick={() => { pararMusicaHistoriaPelaLeitura(); toggleReaderMusic(music.trackId); }}
             className="min-h-[44px] rounded-md bg-[var(--dalet-olive-900)] px-3 text-sm font-semibold text-[var(--dalet-ivory)] cursor-pointer touch-manipulation"
           >
             Tentar de novo
@@ -201,15 +194,14 @@ function MusicPanelBody() {
       <p className="mt-4 break-words text-[11px] leading-relaxed text-[var(--dalet-ink-muted)]">
         {readerMusicCredit(track)}{' '}
         <a
-          href={track.fonteUrl ?? READER_MUSIC_LICENSE_URL}
+          href={READER_MUSIC_LICENSE_URL}
           target="_blank"
           rel="noreferrer"
           className="underline"
         >
-          {track.fonteUrl ? 'página da fonte e da licença' : 'creativecommons.org/licenses/by/4.0'}
+          creativecommons.org/licenses/by/4.0
         </a>
-        {track.note ? ` ${track.note}` : ''}
-        {track.file ? ' Áudio recomprimido para 96 kbps.' : ' Toca por transmissão da fonte, só quando você pede.'}
+        {track.note ? ` ${track.note}` : ''} Áudio recomprimido para 96 kbps.
       </p>
     </div>
   );
@@ -305,7 +297,7 @@ export function ReaderMusic() {
           </button>
           <button
             type="button"
-            onClick={() => toggleReaderMusic()}
+            onClick={() => { pararMusicaHistoriaPelaLeitura(); toggleReaderMusic(); }}
             aria-label={
               music.status === 'playing' ? 'Pausar música' : 'Tocar música'
             }
@@ -318,7 +310,7 @@ export function ReaderMusic() {
           </button>
           <button
             type="button"
-            onClick={nextReaderMusicTrack}
+            onClick={() => { pararMusicaHistoriaPelaLeitura(); nextReaderMusicTrack(); }}
             aria-label="Próxima faixa"
             className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-ivory)] cursor-pointer touch-manipulation"
           >

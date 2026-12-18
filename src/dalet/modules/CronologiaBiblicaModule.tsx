@@ -18,6 +18,105 @@ import type { CapturarPrintMapa } from '../atlas/SatelliteAtlasView';
 import { eraForMapId } from '../atlas/atlasTimeline';
 import type { JourneyMap, MapStop } from '../atlas/journeyMaps';
 import type { DaletModuleProps } from '../types/navigation';
+import {
+  HISTORIA_MUSIC_TRACKS,
+  alternarMusicaHistoria,
+  escolherFaixaHistoria,
+  faixaHistoriaAtual,
+  iniciarMusicaHistoria,
+  pararMusicaHistoriaAoSair,
+  setHistoriaMusicVolume,
+  useHistoriaMusic,
+} from '../services/historiaMusicService';
+
+/**
+ * Controle discreto da música da História (escolha de Genildo,
+ * 18 dez 2026): toca ao abrir a cronologia — cards e mapa,
+ * parecendo um filme — com parar/continuar, escolha entre as três
+ * faixas e volume fino. Só existe neste módulo; ao sair, o efeito
+ * do módulo para a música de verdade.
+ */
+function ControleMusicaHistoria() {
+  const musica = useHistoriaMusic();
+  const faixa = faixaHistoriaAtual();
+  const tocando = musica.status === 'tocando' || musica.status === 'carregando';
+  return (
+    <div className="mx-auto w-full max-w-[1100px] px-3 pt-2">
+      <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full bg-black/45 px-3 py-1.5 text-amber-50 shadow">
+        <span aria-hidden="true" className="text-sm">♪</span>
+        <button
+          type="button"
+          onClick={alternarMusicaHistoria}
+          aria-label={tocando ? 'Parar a música da cronologia' : 'Tocar a música da cronologia'}
+          className="flex min-h-[36px] items-center gap-1.5 rounded-full px-2 text-[13px] font-bold"
+        >
+          <span aria-hidden="true">{tocando ? '⏸' : '▶'}</span>
+          {musica.status === 'bloqueada'
+            ? 'Tocar a música'
+            : tocando
+              ? 'Parar'
+              : 'Tocar'}
+        </button>
+        <span className="max-w-[220px] truncate text-[12px] font-semibold">
+          {faixa.label}
+        </span>
+        <div className="flex items-center gap-1" role="group" aria-label="Escolher a música da cronologia">
+          {HISTORIA_MUSIC_TRACKS.map((item, indice) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => escolherFaixaHistoria(item.id)}
+              aria-pressed={musica.trackId === item.id}
+              aria-label={`Música ${indice + 1}: ${item.label}`}
+              title={item.label}
+              className={
+                musica.trackId === item.id
+                  ? 'flex h-[28px] w-[28px] items-center justify-center rounded-full bg-amber-300 text-[12px] font-black text-stone-900'
+                  : 'flex h-[28px] w-[28px] items-center justify-center rounded-full bg-white/15 text-[12px] font-bold text-amber-50'
+              }
+            >
+              {indice + 1}
+            </button>
+          ))}
+        </div>
+        <div className="flex items-center gap-1" role="group" aria-label="Volume da música da cronologia">
+          <button
+            type="button"
+            onClick={() => setHistoriaMusicVolume(musica.volume - 0.05)}
+            aria-label="Diminuir volume da música da cronologia"
+            className="flex h-[28px] w-[28px] items-center justify-center rounded-full bg-white/15 text-sm font-black"
+          >
+            −
+          </button>
+          <span className="w-[38px] text-center text-[11px] font-bold">
+            {Math.round(musica.volume * 100)}%
+          </span>
+          <button
+            type="button"
+            onClick={() => setHistoriaMusicVolume(musica.volume + 0.05)}
+            aria-label="Aumentar volume da música da cronologia"
+            className="flex h-[28px] w-[28px] items-center justify-center rounded-full bg-white/15 text-sm font-black"
+          >
+            +
+          </button>
+        </div>
+      </div>
+      <p className="mt-1 text-center text-[10px] leading-tight text-stone-500">
+        {musica.status === 'erro'
+          ? 'A música não carregou agora; toque em Tocar para tentar de novo. '
+          : null}
+        <a
+          href={faixa.fonteUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="underline decoration-dotted underline-offset-2"
+        >
+          {faixa.credito}
+        </a>
+      </p>
+    </div>
+  );
+}
 
 /**
  * Adaptador fino da Linha do Tempo (pasta isolada `linha-do-tempo/`).
@@ -138,6 +237,13 @@ export default function CronologiaBiblicaModule({
     },
     [onNavigateModule, onOpenContextPanel, onSelectTool],
   );
+
+  // Música da História: toca ao abrir a cronologia e para de
+  // verdade ao sair dela — nunca por trás do texto bíblico.
+  useEffect(() => {
+    iniciarMusicaHistoria();
+    return () => pararMusicaHistoriaAoSair();
+  }, []);
 
   // Assunto do ponto tocado no mapa: o mesmo popup da Perspectiva
   // (popup, tela cheia enciclopédia ou janela flutuante), uma ficha só.
@@ -412,6 +518,7 @@ export default function CronologiaBiblicaModule({
 
   return (
     <>
+      <ControleMusicaHistoria />
       <LinhaDoTempoView
         ponte={ponte}
         destinoEventoId={

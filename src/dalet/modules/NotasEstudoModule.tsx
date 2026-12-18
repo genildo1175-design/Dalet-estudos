@@ -273,6 +273,7 @@ export default function NotasEstudoModule({
 
   return (
     <div className="space-y-6">
+      {!editando && (
       <header className="space-y-1.5 pb-6 border-b border-[var(--dalet-border)]">
         <p className="text-xs font-medium tracking-[0.06em] text-[var(--dalet-gold-700)]">
           {`MINHA BIBLIOTECA · ${modoEstudo ? 'MODO ESTUDO' : 'MODO SIMPLES'}`}
@@ -290,6 +291,7 @@ export default function NotasEstudoModule({
           A sincronização na nuvem ainda não está disponível.
         </p>
       </header>
+      )}
 
       {aviso && (
         <div role="status" className="rounded-md bg-[var(--dalet-surface)] border border-[var(--dalet-border)] px-4 py-3 text-sm text-[var(--dalet-ink)]">

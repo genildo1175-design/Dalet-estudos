@@ -5921,3 +5921,176 @@ Preparado localmente, sem publicar, a pedido de Genildo.
   celular e a web de Genildo — print do mapa no aparelho,
   imagem do card na anotação e transmissão das faixas na rede
   dele só o uso dele prova.
+
+## Editor do Caderno livre, sem barra fixa na frente (18 dez 2026, preparado localmente)
+
+- Print do celular de Genildo às 14:38 -03: ao abrir a anotação
+  com o print do mapa, a área de edição ficava por trás da tela
+  de salvamento fixa (“Salvar no caderno / Cancelar”) e o
+  conteúdo (imagem e texto ao lado) cortado na direita.
+- Causas: rodapé fixo do editor (`shrink-0`) com teto de altura
+  de tela, somado ao cabeçalho da página do Caderno acima do
+  editor; e o anexo em fileira — imagem `w-full` mais link e
+  “Remover” ao lado estouravam a largura.
+- Correção no conjunto, mesmo editor e mesma base: salvar/
+  cancelar no topo e ao fim da rolagem, sem barra fixa; fora da
+  folha do versículo o editor cresce com o conteúdo e a página
+  rola, com respiro no fim; editando no Caderno, o cabeçalho da
+  página sai da frente; anexo empilhado (imagem inteira na
+  largura, nome quebrando linha e “Remover” embaixo); campos
+  com largura mínima que cortava no celular corrigidos; ao
+  focar um campo, ele rola para o centro, para o teclado aberto
+  não esconder o que está sendo escrito. Vale anotação do print
+  do mapa, da imagem do card e anotações comuns.
+- **Provas e limites honestos:** prova do Caderno com 4
+  verificações novas (editor livre, anexo empilhado, cabeçalho
+  fora da frente e foco no centro) e `npm run check` inteiro
+  verde. Publicação aprovada por Genildo em 18 dez 2026 às
+  15:12 -03, junto da retirada das músicas rejeitadas e das 3
+  escolhidas para a História. **Não testado:** o celular de Genildo — editor livre,
+  imagem inteira e teclado no aparelho só o olho dele prova.
+
+## Músicas: remoção das rejeitadas e candidatas novas (18 dez 2026, preparado localmente)
+
+- Às 14:46 -03 Genildo disse que não gostou de nenhuma das
+  épicas/medievais publicadas, que as medievais cantadas saem, e
+  pediu outra relação de 15 a 20 para ele testar e escolher a
+  critério dele; só então colocar, inclusive para tocar ao abrir
+  a cronologia (cards e mapa, parecendo filme, com opção de
+  parar), que é etapa seguinte à escolha.
+- **Remoção preparada localmente, sem publicar:** as 7 faixas
+  (Holst, Wagner, Mussorgsky, Grieg, Cantiga 100, Breves dies
+  hominis e O frondens virga) saíram do player, junto com os
+  grupos "Épicas instrumentais"/"Medievais", a transmissão do
+  Commons e os campos de categoria/crédito/fonte. O player volta
+  a ter só as 5 faixas da leitura (Kevin MacLeod, CC BY 4.0),
+  com volume por barra e −/+ mantidos. Escolha salva numa faixa
+  retirada volta para a primeira faixa válida, sem erro e sem
+  perder volume/opções (o `loadPrefs` já conferia o id salvo).
+- **Nenhuma candidata entrou no aplicativo.** As 18 abaixo são
+  só para ele testar/ouvir na página da fonte e escolher.
+  Composição e gravação em domínio público ou licença aberta
+  conferidas uma a uma na página da fonte em 18 dez 2026; nada
+  cantado. Limite honesto: medieval instrumental autêntico com
+  licença conferível é escasso e curto (nº 17 é MIDI de 1:06);
+  o resto é épico clássico ou estilo medieval/épico moderno de
+  compositor vivo com licença aberta. Faixas longas declaradas.
+  1. Sinfonia nº 5, I. Allegro con brio — Beethoven (m. 1827),
+     Skidmore College Orchestra, 8:20, gravação liberada em
+     domínio público (Musopen). Clima: destino batendo à porta,
+     tensão de batalha. https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_symphony_no._5_in_c_minor,_op._67_-_i._allegro_con_brio.ogg
+  2. Sinfonia nº 5, IV. Allegro — Beethoven (m. 1827), Skidmore
+     College Orchestra, 11:47, domínio público (Musopen).
+     Clima: vitória e triunfo depois da luta.
+     https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_symphony_no._5_in_c_minor,_op._67_-_iv._allegro.ogg
+  3. Abertura Egmont, Op. 84 — Beethoven (m. 1827), Czech
+     National Symphony Orchestra (Musopen Symphony), 9:01,
+     CC0 1.0. Clima: opressão, resistência e libertação.
+     https://commons.wikimedia.org/wiki/File:Beethoven_EgmontOvertureOp.84_LudwigVanBeethoven-EgmontOvertureOp.84.ogg
+  4. Sinfonia nº 9 "Do Novo Mundo", III. Molto vivace — Dvořák
+     (m. 1904), gravação do Musopen (intérprete não nomeado na
+     página), 8:26, domínio público. Clima: dança vigorosa,
+     viagem e horizonte aberto.
+     https://commons.wikimedia.org/wiki/File:Antonin_Dvorak_-_symphony_no._9_in_e_minor_'from_the_new_world',_op._95_-_iii._molto_vivace.ogg
+  5. Sinfonia nº 9 "Do Novo Mundo", IV. Allegro con fuoco —
+     Dvořák (m. 1904), gravação do Musopen (intérprete não
+     nomeado na página), 11:43, domínio público. Clima: épico
+     de filme, tema heroico do começo ao fim.
+     https://commons.wikimedia.org/wiki/File:Antonin_Dvorak_-_symphony_no._9_in_e_minor_'from_the_new_world',_op._95_-_iv._allegro_con_fuoco.ogg
+  6. Abertura 1812 — Tchaikovsky (m. 1893), Skidmore College
+     Orchestra, 16:39, domínio público (Musopen). Clima:
+     guerra, sinos e canhões no final; longa.
+     https://commons.wikimedia.org/wiki/File:Pyotr_Ilyich_Tchaikovsky_-_1812_overture.ogg
+  7. Marcha Húngara (A danação de Fausto) — Berlioz (m. 1869),
+     United States Marine Band, 4:57, domínio público
+     (composição antiga e gravação de banda do governo dos
+     EUA). Clima: marcha militar brilhante e rápida.
+     https://commons.wikimedia.org/wiki/File:Marche_Hongroise_-_U.S._Marine_Band.ogg
+  8. Marcha Triunfal de Aida — Verdi (m. 1901), United States
+     Marine Band, dir. Timothy Foley, 5:08, domínio público
+     (idem). Clima: entrada triunfal no Egito antigo, trompetes
+     de cerimônia. https://commons.wikimedia.org/wiki/File:Triumphal_March_from_Aida.ogg
+  9. Sinfonia nº 4 "Italiana", IV. Saltarello — Mendelssohn
+     (m. 1847), Musopen Symphony, 6:08, domínio público
+     (Musopen). Clima: dança antiga acelerada, leve e alegre.
+     https://commons.wikimedia.org/wiki/File:Mendelssohn_-_Symphony_No._4_in_A_major,_Op._90_%27Italian%27_-_IV._Saltarello._Presto_(Musopen_Symphony).flac
+  10. Má vlast — Vltava (O Moldava) — Smetana (m. 1884),
+      Musopen Symphony Orchestra, 12:51, CC0 1.0. Clima: rio
+      correndo por paisagens e castelos; longa e fluida.
+      https://commons.wikimedia.org/wiki/File:Smetana,_M%C3%A1_vlast_-_Vltava_-_The_Moldau.ogg
+  11. Danse macabre, Op. 40 — Saint-Saëns (m. 1921), arranjo e
+      gravação de Kevin MacLeod (vivo), 6:46, CC BY 3.0.
+      Clima: dança sombria e misteriosa, violino e xilofone.
+      https://commons.wikimedia.org/wiki/File:Danse_Macabre_(ISRC_USUAN1100546).mp3
+  12. Heroic Age — Kevin MacLeod (vivo), 1:37, CC BY 3.0.
+      Clima: heroico e brilhante, curto como abertura.
+      https://commons.wikimedia.org/wiki/File:Heroic_Age_(ISRC_USUAN1100848).mp3
+  13. Curse of the Scarab — Kevin MacLeod (vivo), 5:27,
+      CC BY 3.0. Clima: batalha com toque egípcio e do deserto.
+      https://commons.wikimedia.org/wiki/File:Curse_of_the_Scarab_(ISRC_USUAN1600014).mp3
+  14. Noble Race — Kevin MacLeod (vivo), 5:15, CC BY 3.0.
+      Clima: orquestra intensa, corrida e mistério.
+      https://commons.wikimedia.org/wiki/File:Noble_Race_(ISRC_USUAN1100888).mp3
+  15. Undaunted — Kevin MacLeod (vivo), 3:32, CC BY 3.0.
+      Clima: tambores grandes, sensação de filme de guerra.
+      https://commons.wikimedia.org/wiki/File:Undaunted_%28ISRC_USUAN1400025%29.mp3
+  16. Legionnaire — Scott Buckley (vivo), cerca de 3:07,
+      CC BY 4.0 na página oficial do compositor. Clima:
+      orquestra militar, metais e tambores épicos.
+      https://www.scottbuckley.com.au/library/legionnaire/
+  17. Ecco la primavera — Francesco Landini (m. 1397), versão
+      MIDI de Tetraktys, 1:06, domínio público. Clima: medieval
+      autêntico, leve e dançante, mas MIDI e curto.
+      https://commons.wikimedia.org/wiki/File:Landini_-_Ecco_la_primavera.ogg
+  18. Battle of the Creek — Alexander Nakarada (vivo), 2:46,
+      CC BY 4.0 declarada na página de divulgação e nos
+      créditos do álbum. Clima: medieval cinematográfico
+      instrumental, batalha e aventura. Conferir a licença de
+      novo antes de colocar: o site oficial do compositor mudou
+      para venda. https://www.free-stock-music.com/alexander-nakarada-battle-of-the-creek.html
+- **Provas e limites honestos:** prova de áudio reescrita (só 5
+  faixas, nenhuma rejeitada, escolha salva retirada volta para
+  faixa válida, sem Commons/categorias, volume −/+ mantido) e
+  `npm run check` inteiro verde. Preparado localmente,
+  aguardando escolha dele e aprovação para publicar; nada
+  enviado ao GitHub, sem deploy e sem SQL nesta etapa, e a
+  correção do Caderno livre acima não foi desfeita nem misturada
+  além de manter o check verde. **Não testado:** o celular e a
+  web de Genildo, nem a audição dele das candidatas.
+
+### Música da História: as 3 escolhidas, só na cronologia (18 dez 2026, preparado localmente)
+
+- Genildo escolheu da lista de 18: **nº 6 Abertura 1812**
+  (Tchaikovsky, m. 1893, Skidmore College Orchestra, 16:39,
+  gravação liberada em domínio público pelo Musopen), **nº 13
+  Curse of the Scarab** e **nº 14 Noble Race** (Kevin MacLeod,
+  CC BY 3.0). Licenças e endereços de transmissão conferidos de
+  novo na API do Wikimedia Commons em 18 dez 2026; crédito curto
+  com licença visível no controle, ligado à página da fonte.
+- **Regra firme dele:** estas músicas são apenas do módulo de
+  História — cronologia, cards passando e mapa, parecendo um
+  filme — e **não tocam quando a tela do texto bíblico está
+  acionada**. Serviço próprio
+  (`src/dalet/services/historiaMusicService.ts`), fora do player
+  da leitura: ao montar o módulo da cronologia toca; ao desmontar
+  (Leitor ou qualquer outra tela) pausa e solta o arquivo, para
+  não tocar nem baixar por trás. Uma pausa a outra: a da História
+  pausa a da leitura ao começar, e tocar a da leitura para a da
+  História.
+- Controle discreto no topo da cronologia: parar/continuar,
+  escolha entre as três (botões 1/2/3) e volume fino −/+; faixa,
+  parada e volume persistem (`dalet_historia_music_prefs_v1`) —
+  parado pelo usuário, reabrir continua parado. Ao terminar uma
+  faixa, passa para a próxima das três, voltando à primeira.
+  Transmissão progressiva do Commons só ao tocar; nada baixa ao
+  abrir o aplicativo. Som automático recusado pelo navegador
+  vira estado honesto "bloqueada", com botão Tocar visível.
+- **Provas e limites honestos:** prova de áudio em 37
+  verificações (10 novas das 3 faixas, licenças/créditos,
+  sequência, parada persistida, bloqueio honesto, saída soltando
+  o arquivo, pausa mútua e ciclo de vida do módulo) e
+  `npm run check` inteiro verde. Publicação de tudo aprovada por
+  Genildo em 18 dez 2026 às 15:12 -03 (Caderno livre, retirada
+  das rejeitadas e as 3 escolhidas). **Não testado:** o celular e a web de Genildo — som
+  automático, transmissão da faixa longa e a parada ao sair para
+  o texto bíblico no aparelho só o uso dele prova.

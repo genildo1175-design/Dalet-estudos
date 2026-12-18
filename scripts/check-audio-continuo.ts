@@ -213,29 +213,79 @@ check(
     leitor.includes('continueNextChapter={audioPrefs.continueNextChapter}'),
 );
 
-/* Músicas épicas e medievais em domínio público (18 dez 2026) */
+/* Remoção das épicas/medievais rejeitadas (18 dez 2026) */
+// Escolha salva numa faixa retirada, antes de importar o serviço:
+// tem de voltar para uma faixa válida, sem erro e sem perder o resto.
+store.set(
+  'dalet_reader_music_prefs_v1',
+  JSON.stringify({ trackId: 'holst-marte', volume: 0.5, repeatOne: true, crossfade: false }),
+);
 const musica = await import('../src/dalet/services/readerMusicService');
-const epicas = musica.READER_MUSIC_TRACKS.filter((t) => t.categoria === 'epica');
-const medievais = musica.READER_MUSIC_TRACKS.filter((t) => t.categoria === 'medieval');
-check('faixas épicas e medievais no mesmo player, sem duplicar',
-  epicas.length >= 4 && medievais.length >= 3 &&
-  musica.READER_MUSIC_TRACKS.filter((t) => t.categoria === 'leitura').length === 5);
-check('toda faixa nova com crédito, licença e página da fonte conferível',
-  [...epicas, ...medievais].every((t) =>
-    Boolean(t.credito) && Boolean(t.fonteUrl?.startsWith('https://commons.wikimedia.org/')) &&
-    /domínio público|CC BY-SA/.test(t.credito ?? '') &&
-    musica.readerMusicCredit(t).includes(t.artista)));
-check('transmissão progressiva do Commons, sem binário grande no projeto',
-  [...epicas, ...medievais].every((t) =>
-    t.url?.startsWith('https://upload.wikimedia.org/') && !t.file));
+check('player volta a ter só as 5 faixas da leitura',
+  musica.READER_MUSIC_TRACKS.length === 5 &&
+  musica.READER_MUSIC_TRACKS.every((t) => Boolean(t.file)));
+check('nenhuma faixa épica ou medieval rejeitada continua na lista',
+  !musica.READER_MUSIC_TRACKS.some((t) =>
+    ['holst-marte', 'wagner-valquirias', 'mussorgsky-porta-kiev', 'grieg-rei-montanha',
+     'cantiga-santa-maria-100', 'breves-dies-hominis', 'hildegard-o-frondens'].includes(t.id)));
+check('escolha salva em faixa retirada volta para faixa válida, sem perder volume/opções',
+  musica.currentReaderMusicTrack().id === musica.READER_MUSIC_TRACKS[0].id);
+const servicoMusica = readFileSync('src/dalet/services/readerMusicService.ts', 'utf8');
+check('sem transmissão do Commons nem categorias no serviço',
+  !servicoMusica.includes('upload.wikimedia.org') &&
+  !servicoMusica.includes('ReaderMusicCategoria'));
 const painelMusica = readFileSync('src/dalet/components/ReaderMusic.tsx', 'utf8');
-check('painel agrupa leitura, épicas e medievais com crédito e fonte',
-  painelMusica.includes('READER_MUSIC_CATEGORIA_LABELS') &&
-  painelMusica.includes('página da fonte e da licença'));
+check('painel lista só as faixas da leitura, sem grupos épico/medieval',
+  !painelMusica.includes('READER_MUSIC_CATEGORIA_LABELS') &&
+  !painelMusica.includes('Épicas') && !painelMusica.includes('Medievais'));
 check('volume com controle fino de menos e mais, além da barra',
   painelMusica.includes('Diminuir volume') &&
   painelMusica.includes('Aumentar volume') &&
   painelMusica.includes('music.volume - 0.05') &&
   painelMusica.includes('music.volume + 0.05'));
+
+/* Música da História: as 3 escolhidas por Genildo (18 dez 2026) */
+store.set('dalet_historia_music_prefs_v1',
+  JSON.stringify({ trackId: 'faixa-inexistente', volume: 0.55, paradoPeloUsuario: true }));
+const historia = await import('../src/dalet/services/historiaMusicService');
+check('só as 3 faixas escolhidas, na ordem da escolha',
+  historia.HISTORIA_MUSIC_TRACKS.map((t) => t.id).join(',') ===
+    'tchaikovsky-1812,curse-of-the-scarab,noble-race');
+check('transmissão do Commons e crédito com licença em cada faixa',
+  historia.HISTORIA_MUSIC_TRACKS.every((t) =>
+    t.url.startsWith('https://upload.wikimedia.org/') &&
+    t.fonteUrl.startsWith('https://commons.wikimedia.org/wiki/File:') &&
+    /Domínio público|By Attribution 3\.0/.test(t.credito)));
+check('ao terminar passa para a próxima das três e volta à primeira',
+  historia.proximaFaixaHistoria('tchaikovsky-1812') === 'curse-of-the-scarab' &&
+  historia.proximaFaixaHistoria('noble-race') === 'tchaikovsky-1812');
+const prefsHistoria = historia.loadHistoriaMusicPrefs();
+check('parada guardada persiste e faixa inválida volta para a primeira',
+  prefsHistoria.paradoPeloUsuario === true &&
+  prefsHistoria.trackId === 'tchaikovsky-1812' &&
+  prefsHistoria.volume === 0.55);
+const servicoHistoria = readFileSync('src/dalet/services/historiaMusicService.ts', 'utf8');
+check('som automático recusado vira estado honesto bloqueada, sem fingir',
+  servicoHistoria.includes("status: 'bloqueada'") &&
+  servicoHistoria.includes('NotAllowedError'));
+check('sair solta o arquivo para não tocar nem baixar por trás',
+  servicoHistoria.includes("removeAttribute('src')") &&
+  servicoHistoria.includes('pararMusicaHistoriaAoSair'));
+check('uma pausa a outra: História pausa a leitura e vice-versa',
+  servicoHistoria.includes('pausarMusicaLeituraSeTocando()') &&
+  readFileSync('src/dalet/components/ReaderMusic.tsx', 'utf8')
+    .includes('pararMusicaHistoriaPelaLeitura(); toggleReaderMusic'));
+const cronologia = readFileSync('src/dalet/modules/CronologiaBiblicaModule.tsx', 'utf8');
+check('cronologia toca ao abrir e para ao sair, pelo ciclo de vida do módulo',
+  cronologia.includes('iniciarMusicaHistoria();') &&
+  cronologia.includes('return () => pararMusicaHistoriaAoSair();'));
+check('controle discreto com parar, escolha entre as três e volume fino',
+  cronologia.includes('Parar a música da cronologia') &&
+  cronologia.includes('Escolher a música da cronologia') &&
+  cronologia.includes('musica.volume - 0.05') &&
+  cronologia.includes('musica.volume + 0.05'));
+check('música da História não entra no player da leitura',
+  !readFileSync('src/dalet/services/readerMusicService.ts', 'utf8')
+    .includes('upload.wikimedia.org'));
 
 console.log(`\nÁudio contínuo: ${passed} verificações verdes.`);
