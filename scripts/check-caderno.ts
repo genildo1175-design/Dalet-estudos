@@ -786,4 +786,90 @@ check('toque fora do modo intacto: palavra, barrinha e fechar',
   listaVersiculos.includes('data-dalet-verse-bar="true"') &&
   leitor.includes('proximaSelecaoBarrinha('));
 
+/* Correção do celular (17 dez 2026, print de Genildo em Gênesis 1
+   no Estudo): a barra cobria quase a tela inteira e não dava para
+   ver o texto para marcar. Faixa compacta fixa no topo + gaveta
+   com teto de altura, texto visível e tocável. */
+check('compacta: celular em pé/deitado e Workspace estreito; rica no computador',
+  anotacoes.barraAnotacoesCompacta(360, 740) === true &&
+  anotacoes.barraAnotacoesCompacta(915, 412) === true &&
+  anotacoes.barraAnotacoesCompacta(520, 739) === true &&
+  anotacoes.barraAnotacoesCompacta(800, 600) === true &&
+  anotacoes.barraAnotacoesCompacta(800, 739) === false &&
+  anotacoes.barraAnotacoesCompacta(1120, 739) === false &&
+  anotacoes.barraAnotacoesCompacta(736, 1024) === false &&
+  leitor.includes('barraAnotacoesCompacta(larguraBlocoFixo, alturaTela)') &&
+  leitor.includes('compacta={barraCompacta}'));
+check('tetos de altura: faixa, recolhida e gaveta em dvh com rolagem própria',
+  anotacoes.FAIXA_ANOTACOES_ALTURA_MAX_PX <= 100 &&
+  anotacoes.FAIXA_ANOTACOES_RECOLHIDA_ALTURA_MAX_PX <= 56 &&
+  anotacoes.GAVETA_ANOTACOES_MAX_DVH === 40 &&
+  barra.includes('max-h-[40dvh]') &&
+  barra.includes('overflow-y-auto overflow-x-hidden overscroll-contain') &&
+  barra.includes('absolute inset-x-0 top-[calc(100%+6px)]'));
+check('orçamento de tela: texto continua visível em pé e deitado',
+  (() => {
+    // Bloco fixo = faixa + respiro de 8px do cabeçalho.
+    const bloco = anotacoes.FAIXA_ANOTACOES_ALTURA_MAX_PX + 8;
+    const recolhido = anotacoes.FAIXA_ANOTACOES_RECOLHIDA_ALTURA_MAX_PX + 8;
+    const gaveta = (altura: number) =>
+      Math.floor((altura * anotacoes.GAVETA_ANOTACOES_MAX_DVH) / 100);
+    // Em pé (360 × 740, navegação inferior de ~64px): faixa deixa
+    // mais de 3/4 da tela para o texto; mesmo com a gaveta aberta,
+    // sobra mais de 1/3. Deitado (915 × 412): faixa deixa mais de
+    // 2/3; com gaveta, ainda sobra texto visível e rolável.
+    return 740 - bloco - 64 > 740 * 0.75 &&
+      740 - bloco - gaveta(740) - 64 > 740 / 3 &&
+      412 - bloco > 412 * 0.66 &&
+      412 - bloco - gaveta(412) > 100 &&
+      recolhido < bloco;
+  })());
+check('faixa compacta só com o essencial: voltar, ferramenta atual, cores, desfazer, recolher',
+  barra.includes('data-dalet-annotation-bar="compacta"') &&
+  barra.includes('Ferramenta atual: ${ferramentaAtual.label}') &&
+  barra.includes('aria-label="Desfazer"') &&
+  barra.includes('Recolher a barra de anotações — ver mais texto') &&
+  barra.includes('Expandir a barra de anotações') &&
+  barra.includes('flex h-10 min-w-0 flex-1') &&
+  barra.includes('h-7 w-7 shrink-0 rounded-full border'));
+check('recolher/expandir persiste como o usuário deixou',
+  barra.includes("'dalet-reader-annotation-bar-recolhida-v1'") &&
+  barra.includes('booleanValue') &&
+  barra.includes('aria-expanded={!recolhida}'));
+check('gaveta: avançado dos dois modos dentro, fechando ao escolher',
+  barra.includes("abrirGaveta('opcoes')") &&
+  barra.includes("abrirGaveta('lista')") &&
+  barra.includes("abrirGaveta('ajuda')") &&
+  barra.includes('botaoFerramenta(f.id, f.label, f.icon, true)') &&
+  (barra.match(/if \(fecharAoEscolher\) fecharGaveta\(\)/g) ?? []).length >= 5 &&
+  barra.includes('Pronto — voltar ao texto') &&
+  barra.includes('Fechar e voltar ao texto'));
+check('gaveta fecha ao tocar fora/Escape sem roubar o toque no texto',
+  barra.includes("document.addEventListener('click', handleClick, true)") &&
+  barra.includes('window.setTimeout(() => {') &&
+  barra.includes("event.key !== 'Escape'") &&
+  barra.includes("target?.closest('[data-dalet-bottom-sheet]')") &&
+  !barra.includes('fixed inset-0'));
+check('texto tocável com a barra aberta: palavra e número marcam, sem camada por cima',
+  listaVersiculos.includes('handlers.applyWordAnnotation(verse.number, idx)') &&
+  listaVersiculos.includes('handlers.applyVerseAnnotation(verse.number)') &&
+  !barra.includes('fixed inset-0') &&
+  leitor.includes('annotationMode && barraCompacta'));
+check('cabeçalho do capítulo sai só nas anotações compactas e volta ao sair',
+  (leitor.match(/!\(annotationMode && barraCompacta\)/g) ?? []).length >= 3 &&
+  leitor.includes('capturarRolagemCabecalho();') &&
+  leitor.includes('useLayoutEffect(compensarRolagemCabecalho, [annotationMode])'));
+check('computador mantém a barra rica, agora com teto de altura próprio',
+  barra.includes('data-dalet-annotation-bar="rica"') &&
+  barra.includes('max-h-[calc(100dvh-176px)]') &&
+  barra.includes('coresRicas') &&
+  barra.includes('opcoesEstudo(false)') &&
+  barra.includes('listaConteudo(false)'));
+check('compacta sem rolagem horizontal e nome claro sem ícone mudo',
+  !barra.includes('overflow-x-auto') &&
+  barra.includes('min-w-0 flex-1') &&
+  barra.includes('truncate') &&
+  (barra.match(/aria-label=/g) ?? []).length >= 12 &&
+  (barra.match(/title=/g) ?? []).length >= 8);
+
 console.log(`\nCaderno: ${passed} verificações verdes.`);
