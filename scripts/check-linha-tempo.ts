@@ -1272,4 +1272,34 @@ check('lista da direita rolável até a última rota, sem corte preso',
   atlas.includes('grupo.era.label') &&
   atlas.includes('onClick={() => selectRoute(chip.id)}'));
 
+/* Tabernáculo animado (18 dez 2026): trajeto do sacerdote por
+   camadas leves, reaproveitando as fichas que já existem. */
+const tabAnimado = ler('src/dalet/tabernacle/TabernaculoAnimado.tsx');
+const tabVista = ler('src/dalet/tabernacle/TabernacleWorkspaceView.tsx');
+const tabDados = ler('src/dalet/tabernacle/tabernacleData.ts');
+const imagensTab = readdirSync('src/assets/images/tabernaculo').filter((n) => n.endsWith('.webp'));
+check('trajeto completo: átrio, porta, altar, bacia, tenda, Lugar Santo, véu, Santo dos Santos e arca',
+  ['chegada','porta','altar','bacia','entrada-tenda','lugar-santo','candelabro','mesa','incenso-veu','santo-dos-santos','arca']
+    .every((id) => tabAnimado.includes(`id: '${id}'`)) &&
+  tabAnimado.includes('uma vez por ano, no Dia da Expiação') &&
+  tabAnimado.includes("bookName: 'Levítico', chapter: 16"));
+check('paradas abrem as fichas existentes, sem duplicar conteúdo nem módulo',
+  ['patio-externo','altar-bronze','pia-bronze','lugar-santo','candelabro','mesa-paes','altar-incenso','santo-dos-santos','arca-alianca']
+    .every((id) => tabAnimado.includes(`elementoId: '${id}'`) && tabDados.includes(`id: '${id}'`)) &&
+  tabVista.includes('<TabernaculoAnimado') &&
+  tabAnimado.includes('onSelectElementById(parada.elementoId)') &&
+  tabAnimado.includes('hostBridge.openVerseInReader'));
+check('leve por camadas: 11 cenas WebP, nenhuma acima de 150 KB, só a próxima pré-carrega',
+  imagensTab.length === 11 &&
+  imagensTab.every((n) => statSync(`src/assets/images/tabernaculo/${n}`).size <= 150 * 1024) &&
+  tabAnimado.includes('img.src = proxima.imagem') &&
+  !tabAnimado.includes('<video'));
+check('tocar/pausar e velocidade persistidos; pausa fora da tela; movimento reduzido; tela cheia só símbolo',
+  tabAnimado.includes('dalet-tabernaculo-velocidade-v1') &&
+  tabAnimado.includes('dalet-tabernaculo-tocando-v1') &&
+  tabAnimado.includes('IntersectionObserver') &&
+  tabAnimado.includes('prefers-reduced-motion') &&
+  tabAnimado.includes('aria-label="Tela cheia"') &&
+  tabAnimado.includes('⛶'));
+
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

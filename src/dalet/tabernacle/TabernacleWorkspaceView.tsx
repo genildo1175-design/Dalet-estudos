@@ -3,6 +3,7 @@ import type { DaletDestino } from '../core/destinos';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { SanctuaryElementDossierPanel } from './SanctuaryElementDossierPanel';
 import { TabernacleFloorplanDiagram } from './TabernacleFloorplanDiagram';
+import { TabernaculoAnimado } from './TabernaculoAnimado';
 import {
   ConstructionHistoryTimeline,
   TempleComparisonTable,
@@ -214,6 +215,11 @@ export function TabernacleWorkspaceView({
         />
       ) : (
         <div className="min-w-0 space-y-5">
+          <TabernaculoAnimado
+            hostBridge={hostBridge}
+            onSelectElementById={handleSelectElementById}
+          />
+
           <TabernacleFloorplanDiagram
             selectedElementId={selectedElement?.id ?? ''}
             onSelectElementById={handleSelectElementById}

@@ -6573,3 +6573,48 @@ Preparado localmente, sem publicar, a pedido de Genildo.
   aprovada por Genildo em 18 dez 2026 às 19:05 -03. **Não
   testado:** celular e web de Genildo — ordem, rolagem até a
   última rota e toque no aparelho só o olho dele prova.
+
+## Tabernáculo animado: trajeto do sacerdote (18 dez 2026, preparado localmente)
+
+- Pedido de Genildo às 19:22 -03: na página Tabernáculo e Templo
+  do módulo História, mantendo as informações que já existem,
+  animação do sacerdote entrando, no gráfico escuro/dourado das
+  imagens dele, imagens uma a uma animadas como o processo do
+  mapa — carregando aos poucos, por camadas, leve no celular e
+  no PC fraco.
+- Trajeto com 11 paradas: chegada ao átrio (cortinas ao redor),
+  porta do átrio, altar do holocausto, bacia de bronze, entrada
+  da tenda, Lugar Santo, candelabro, mesa dos pães, altar do
+  incenso e o véu, Santo dos Santos e arca. Honestidade do
+  relato declarada na parada: só o sumo sacerdote, uma vez por
+  ano, no Dia da Expiação (Lv 16).
+- Funcionamento: câmera avançando com aproximação lenta e
+  cruzamento para a cena seguinte; tocar/pausar e velocidade
+  −/+ (0,5x–2x) persistidos (`dalet-tabernaculo-tocando-v1`,
+  `dalet-tabernaculo-velocidade-v1`); jeito livre pelos chips
+  das paradas; tela cheia só símbolo, com expansão na página
+  como alternativa; pausa fora da tela e com aba escondida;
+  movimento reduzido não anima sozinho. “Detalhes desta peça”
+  abre a ficha que já existe na página (13 itens preservados,
+  sem duplicar conteúdo nem módulo) e a referência abre no
+  Leitor pela ponte do módulo.
+- Imagens: 4 cenas-base geradas para o projeto no estilo
+  escuro/dourado, sem texto dentro da imagem e rosto inteiro
+  (átrio por fora, altar e bacia, Lugar Santo, Santo dos
+  Santos com a arca), das quais saíram 11 recortes WebP
+  960×540 em `src/assets/images/tabernaculo/`, entre 52 e
+  79 KB cada, 758 KB no total da pasta. Leve por camadas: só a
+  cena atual e a próxima carregam (primeira vista ≈ 140 KB);
+  sem vídeo. Origem registrada aqui, sem selo sobre a imagem.
+- Arquivos: `src/dalet/tabernacle/TabernaculoAnimado.tsx` novo,
+  `TabernacleWorkspaceView.tsx` (animação no topo da planta,
+  informações existentes preservadas abaixo),
+  `scripts/check-linha-tempo.ts` (4 verificações novas, 210 no
+  total) e as 11 imagens.
+- **Provas e limites honestos:** `npm run check` inteiro verde.
+  Publicação aprovada por Genildo em 18 dez 2026 às 19:25 -03;
+  imagens enviadas por upload ao GitHub. **Não testado:**
+  celular e web de Genildo — fluidez,
+  toque nas paradas e tela cheia no aparelho só o olho dele
+  prova. As cenas são ilustração didática gerada, não
+  reconstrução arqueológica exata.
