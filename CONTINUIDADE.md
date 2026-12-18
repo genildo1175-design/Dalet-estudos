@@ -4513,3 +4513,133 @@ tudo neste aparelho, sem sincronização.
 - Publicação aprovada por Genildo em 17 dez 2026 às 21:26
   -03. Lote 0003 do Henry segue **LOCAL**, aguardando
   aprovação própria para rodar, fora desta etapa.
+
+## Correção da barra de anotações no celular — publicação aprovada por Genildo em 17 dez 2026 às 21:55 -03 (print das 21:45 -03)
+
+Preparada localmente sobre a `main` publicada em `cc494f6` (topo
+remoto conferido; evolução da barra de anotações), a partir do
+print de Genildo em Gênesis 1 ARC no celular, Modo Estudo: a barra
+nova ocupava a tela quase inteira — ferramentas em várias linhas
+nomeadas, cores grandes, estilo embaixo — sem rolagem alcançável e
+sem ver o texto bíblico. Ele está certo: era para ser uma aba em
+que visse o texto e pudesse fazer alterações usando lápis e
+borracha; marcar exige ver o texto. **Publicação aprovada por
+Genildo em 17 dez 2026 às 21:55 -03** (GitHub + deploy na Vercel,
+sem SQL).
+A cópia local segue misturando arquivos já publicados (não foi
+resetada); trabalhou-se arquivo a arquivo contra o remoto e a
+lista abaixo é só a mudança real desta correção. Lote 0003 do
+Henry segue **LOCAL**, aguardando aprovação separada para rodar;
+os 4 SQL em `supabase/data/henry-completo/lote-0003-genesis-3-parte-01.sql`
+a `parte-04.sql` ficaram intactos e fora da etapa, conferidos por
+SHA-256 antes e depois (iguais).
+
+### Causa
+
+A barra evoluída morava dentro do cabeçalho fixo (`sticky`) com
+tudo sempre aberto e empilhado: fileiras de ferramentas nomeadas
+quebrando em linhas + painel de opções sempre visível (cores,
+estilo, categoria, projeto/referência/Strong, texto de ajuda) +
+lista/ajuda por baixo, sem teto de altura nem rolagem própria. No
+celular, esse bloco fixo crescia até cobrir quase a tela toda e o
+texto bíblico ficava atrás/embaixo, sem como marcar vendo o texto.
+
+### O que corrige
+
+- **Faixa compacta fixa no topo** em coluna estreita (< 640px:
+  celular em pé, painel estreito do Workspace) ou tela baixa
+  (< 640px de altura: celular deitado, janela baixa) — decisão
+  pura `barraAnotacoesCompacta` em `core/anotacoesBarra.ts`, com a
+  largura medida do bloco fixo e a altura da tela. Fica no topo
+  porque é onde a barra já morava, dentro do cabeçalho fixo medido
+  que alimenta o `scroll-margin` dos versículos (nenhum versículo
+  para escondido atrás dela); embaixo já há a navegação inferior
+  do celular e o áudio. Só o essencial sempre visível: **Voltar,
+  ferramenta atual** (ícone + nome curto, com a faixa pendente
+  nomeada), **as 10 cores** numa fileira só em tamanho de toque
+  sem exagero (toque dividindo a largura, amostra de 28px),
+  **Desfazer** e **recolher/expandir** com um toque — recolhida
+  fica só a fileira, e a escolha **persiste** como o usuário
+  deixou (`dalet-reader-annotation-bar-recolhida-v1`). Orçamento:
+  faixa ≤ 100px, recolhida ≤ 56px (mais 8px de respiro do bloco
+  fixo); em 360 × 740 sobram mais de 3/4 da tela para o texto
+  (descontada a navegação inferior) e em 915 × 412 mais de 2/3.
+- **Texto visível, rolável e tocável:** nas anotações compactas o
+  cabeçalho do capítulo sai do bloco fixo (só a faixa fica; Voltar
+  devolve o cabeçalho como estava, inclusive recolhido/expandido)
+  e entrar/sair compensa a rolagem para o versículo não pular.
+  Nenhuma camada cobre o texto: tocar numa palavra ou no número
+  marca de verdade com a barra aberta, como antes.
+- **Gaveta recolhível com teto de altura:** o resto abre tocando
+  na ferramenta atual, numa gaveta sob a faixa com
+  `max-height: 40dvh` e rolagem própria (sem rolagem horizontal),
+  uma de cada vez — ferramentas nomeadas, Desfazer/Refazer
+  nomeados, lista e ajuda; no Estudo também faixa, estilo,
+  categoria, projeto, referência cruzada e Strong; no Simples,
+  favorito, escrever, ver deste capítulo e ajuda, sem avançado
+  vazando. Fecha ao escolher (ferramenta, estilo, categoria,
+  projeto, item da lista, Pronto/Enter nos campos), no botão
+  Fechar, com Escape (folha/editor por cima ficam com o Escape
+  deles) ou ao tocar fora — e tocar no texto com a gaveta aberta
+  **marca primeiro** e só então ela fecha, sem roubar o toque nem
+  deslocar o versículo no meio do gesto. Nada cobre a tela
+  inteira sem saída óbvia; mesmo com a gaveta aberta sobra texto
+  visível em pé (> 1/3) e deitado (> 100px).
+- **Nome claro sem várias linhas:** ferramenta atual nomeada na
+  faixa, nomes completos na gaveta, `aria-label`/`title` em todo
+  ícone (desfazer e recolher incluídos) — sem voltar a ícone mudo.
+  Letra grande: nome trunca com largura mínima zero, cores
+  dividem a largura, gaveta quebra em linhas e rola por dentro.
+- **Computador sem regressão:** com coluna larga e altura de
+  sobra (ex.: 1600 × 739) a barra rica continua como estava —
+  ferramentas nomeadas, cores com nome, opções do Estudo sempre
+  visíveis, lista e ajuda empilhadas — agora com teto de altura
+  próprio (`max-h-[calc(100dvh-176px)]`, rolagem interna) para
+  nunca cobrir a tela toda com lista e ajuda abertas juntas.
+  Workspace usa o mesmo Leitor: coluna estreita vira faixa
+  compacta, coluna larga mantém a rica. Temas claro/linho/escuro/
+  preto e painel colorido pelos tokens de sempre (faixa nos
+  tokens da barra, gaveta em superfície/tinta/borda do tema).
+- **Sem duplicar:** modo lido da fonte única `useModoApp` na
+  barra (a prop nova `compacta` é medida de tela, não modo), base
+  única `dalet_caderno_v1` e chaves do Leitor como estavam, toque
+  fora do modo intacto (palavra abre ficha, número/texto abre a
+  barrinha, tocar de novo recolhe).
+
+### Arquivos da etapa
+
+- `src/dalet/components/reader/ReaderAnnotationBar.tsx` (faixa
+  compacta + gaveta com teto, recolher persistindo, barra rica do
+  computador com teto de altura), `src/dalet/modules/LeituraBiblicaModule.tsx`
+  (medida da coluna/altura, cabeçalho fora só nas anotações
+  compactas, compensação de rolagem ao entrar/sair),
+  `src/dalet/core/anotacoesBarra.ts` (decisão compacta e tetos
+  puros), `scripts/check-caderno.ts` (prova estendida) e esta
+  seção. Sem SQL, conta, gasto, chave, `.env`, `node_modules/`,
+  `dist/`, prints, binários nem `package-lock` na lista.
+
+### Provas e limites honestos
+
+- `npm run check` inteiro verde (fronteiras, servidor, portal,
+  Strong, referências, destinos, semântica, modo, biblioteca,
+  comentários, Henry, cores, leitura, persistência, áudio,
+  Caderno, tipos e build), com a prova do Caderno em 107
+  verificações (96 anteriores + 11 novas: decisão compacta nos
+  casos em pé/deitado/Workspace/computador, tetos de altura e
+  orçamento de tela com números, faixa só com o essencial,
+  recolher persistindo, gaveta fechando ao escolher/fora/Escape
+  sem camada sobre o texto, texto tocável marcando, cabeçalho
+  saindo e voltando, computador rico com teto e sem rolagem
+  horizontal nem ícone mudo). Classes novas conferidas no CSS do
+  build (`40dvh`, gaveta absoluta sob a faixa, teto da barra
+  rica).
+- **Não testado:** prova visual (nem em computador) e o celular de
+  Genildo — só o aparelho dele prova a faixa em Gênesis 1 nos dois
+  modos, marcar com o dedo vendo o texto, gaveta abrindo/fechando
+  e rolando por dentro, recolher e reabrir mantendo a escolha,
+  celular deitado, letra grande, teclado aberto nos campos da
+  gaveta e temas claro/escuro. O que só o olho prova não foi
+  declarado feito.
+- Publicação aprovada por Genildo em 17 dez 2026 às 21:55
+  -03. Lote 0003 do Henry segue **LOCAL**, aguardando
+  aprovação própria para rodar, fora desta etapa.
