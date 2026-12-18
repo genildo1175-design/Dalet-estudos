@@ -3000,45 +3000,13 @@ export default function LeituraBiblicaModule({
                 'border-b border-[var(--dalet-border)] pb-1 pt-1 lg:pb-2 lg:pt-2'
         }`}
       >
-        {!(annotationMode && barraCompacta) && (
-          <button
-            type="button"
-            onClick={toggleReaderHeaderCollapsed}
-            aria-expanded={!readerHeaderCollapsed}
-            aria-controls="dalet-reader-fixed-header"
-            aria-label={
-              readerHeaderCollapsed
-                ? 'Mostrar cabeçalho do capítulo'
-                : 'Recolher cabeçalho — ler só o texto'
-            }
-            title={
-              readerHeaderCollapsed
-                ? 'Mostrar cabeçalho'
-                : 'Recolher cabeçalho'
-            }
-            className={`absolute h-[44px] w-[44px] items-center justify-center rounded-full text-[var(--dalet-ink-muted)] transition-colors hover:bg-[var(--dalet-ivory-soft)] hover:text-[var(--dalet-olive-950)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
-              readerHeaderCollapsed
-                ? // Recolhido: seta na faixa fina do livro/capítulo;
-                  // na web ela fica fora da coluna, flutuando sobre
-                  // a área de leitura com fundo do tema.
-                  'right-4 top-0 inline-flex sm:right-6 lg:-right-9 lg:bg-[#2C3B24] lg:shadow-sm lg:ring-1 lg:ring-[var(--dalet-border)]'
-                : // Expandido: no celular a seta de recolher mora na
-                  // fileira de ícones do cabeçalho (título encostado
-                  // no topo); na web, no topo direito da coluna.
-                  'right-4 top-0 hidden sm:right-6 lg:-right-9 lg:inline-flex'
-            }`}
-          >
-            <DaletIcon
-              name={readerHeaderCollapsed ? 'chevron-down' : 'chevron-up'}
-              size={20}
-            />
-          </button>
-        )}
-
         {readerHeaderCollapsed && !(annotationMode && barraCompacta) && (
-          // pr-[44px] reserva o lugar da seta de expandir (44px) no
-          // celular; na web ela flutua fora da coluna.
-          <div className="flex min-h-[44px] items-center gap-2 pr-[44px] lg:mx-auto lg:max-w-[800px] lg:pr-2">
+          // Faixa recolhida na mesma grade: voltar, título,
+          // nota/fones e a seta de expandir no fim da fileira,
+          // dentro da barra e no mesmo centro (17 dez 2026,
+          // verificação visual: antes a seta flutuava absoluta,
+          // estourando por cima e pela direita no computador).
+          <div className="flex min-h-[44px] items-center gap-2 lg:mx-auto lg:max-w-[800px]">
             {onGoBack && <DaletBackArrow onGoBack={onGoBack} dark />}
             <button
               type="button"
@@ -3070,6 +3038,17 @@ export default function LeituraBiblicaModule({
               iconSize={20}
               className="h-[44px] w-[44px] shrink-0"
             />
+            <button
+              type="button"
+              onClick={toggleReaderHeaderCollapsed}
+              aria-expanded="false"
+              aria-controls="dalet-reader-fixed-header"
+              aria-label="Mostrar cabeçalho do capítulo"
+              title="Mostrar cabeçalho"
+              className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory-soft)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+            >
+              <DaletIcon name="chevron-down" size={20} />
+            </button>
           </div>
         )}
 
