@@ -18,6 +18,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronUp,
+  Compass,
   Crosshair,
   Layers,
   Loader2,
@@ -29,6 +30,7 @@ import {
   Plus,
   RotateCcw,
   Route as RouteIcon,
+  Scroll,
   Satellite,
   Search,
   X,
@@ -84,9 +86,16 @@ import {
  * Mapa bíblico em tela cheia, na experiência dos aplicativos de mapa
  * (sem marca nem dados do Google): mapa ocupando a tela, controles
  * flutuando por cima e cartão inferior deslizável com as especificações
- * bíblicas da rota/cidade selecionada. Três fundos para escolher, todos
+ * bíblicas da rota/cidade selecionada. Fundos para escolher, todos
  * de fontes abertas e gratuitas, sem chave, com crédito na tela:
  *  - Mapa: OpenFreeMap (dados OpenStreetMap);
+ *  - Mapa antigo (protótipo local, 18 dez 2026, da imagem de
+ *    referência de Genildo): o mesmo estilo vetorial recolorido em
+ *    pergaminho/areia sobre mar azul-escuro, relevo sombreado e
+ *    terreno 3D de dados abertos de altura (Mapterhorn), inclinação
+ *    suave com bússola para voltar ao plano. Os dados de altura só
+ *    baixam quando este fundo é escolhido, da região visível e com
+ *    resolução limitada (maxzoom 10);
  *  - Relevo: terreno sombreado da EOX + camada de nomes/divisas da EOX;
  *  - Satélite: Sentinel-2 cloudless 2016 da EOX (CC BY 4.0) + nomes.
  * Controles só com símbolos (camadas, rotas, zoom) e cartão inferior
@@ -172,7 +181,7 @@ export interface SatelliteAtlasViewProps {
   destinoRequestNonce?: number;
 }
 
-type BasemapMode = 'mapa' | 'relevo' | 'satelite';
+type BasemapMode = 'mapa' | 'antigo' | 'relevo' | 'satelite';
 
 const BASEMAP_STORAGE_KEY = 'dalet_atlas_basemap_v1';
 const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
@@ -182,17 +191,28 @@ const TERRAIN_TILES = `${EOX_TILES}/terrain_3857/default/g/{z}/{y}/{x}.jpg`;
 // antiga "s2cloudless-2016_3857" foi aposentada (404) — a atual é esta.
 const SATELLITE_TILES = `${EOX_TILES}/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg`;
 const OVERLAY_TILES = `${EOX_TILES}/overlay_3857/default/g/{z}/{y}/{x}.png`;
+// Dados abertos de altura do Mapa antigo (Mapterhorn, Terrarium,
+// crédito em mapterhorn.com/attribution). A fonte só é criada quando
+// o fundo é escolhido: nada baixa ao abrir o aplicativo nem nos
+// outros fundos. maxzoom 10 limita a resolução e o custo de rede —
+// uma vista nova baixa só os blocos da região visível (ordem de
+// 0,3–1,2 MB na primeira vista, depois o navegador reaproveita).
+const ANTIGO_DEM_TILEJSON = 'https://tiles.mapterhorn.com/tilejson.json';
+const ANTIGO_PITCH = 42;
+const ANTIGO_PLANO_STORAGE_KEY = 'dalet_atlas_antigo_plano_v1';
 const MIN_ZOOM = 3.5;
 const MAX_ZOOM = 12;
 
 const BASEMAP_OPTIONS: Array<{ mode: BasemapMode; label: string }> = [
   { mode: 'mapa', label: 'Mapa' },
+  { mode: 'antigo', label: 'Mapa antigo' },
   { mode: 'relevo', label: 'Relevo' },
   { mode: 'satelite', label: 'Satélite' },
 ];
 
 const BASEMAP_CREDITS: Record<BasemapMode, string> = {
   mapa: 'OpenFreeMap © OpenMapTiles · Dados © OpenStreetMap',
+  antigo: 'Mapa antigo: © OpenMapTiles · Dados © OpenStreetMap · Relevo © Mapterhorn',
   relevo: 'Relevo: dados © OpenStreetMap e outros, desenho © EOX',
   satelite: 'Sentinel-2 cloudless 2016 · EOX (CC BY 4.0)',
 };
@@ -428,11 +448,22 @@ export function SatelliteAtlasView({
   const [basemap, setBasemap] = useState<BasemapMode>(() => {
     try {
       const saved = window.localStorage.getItem(BASEMAP_STORAGE_KEY);
-      return saved === 'satelite' || saved === 'relevo' ? saved : 'mapa';
+      return saved === 'satelite' || saved === 'relevo' || saved === 'antigo'
+        ? saved
+        : 'mapa';
     } catch {
       return 'mapa';
     }
   });
+  // Mapa antigo inclinado ou plano, como o usuário deixar: a
+  // bússola alterna e a escolha persiste (regra de 17 dez 2026).
+  const [antigoPlano, setAntigoPlanoState] = useState<boolean>(() =>
+    loadPersistedValue(ANTIGO_PLANO_STORAGE_KEY, false, booleanValue),
+  );
+  const setAntigoPlano = (plano: boolean) => {
+    setAntigoPlanoState(plano);
+    persistValue(ANTIGO_PLANO_STORAGE_KEY, plano);
+  };
   const [mapReady, setMapReady] = useState(false);
   const [tilesFailed, setTilesFailed] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
@@ -502,6 +533,12 @@ export function SatelliteAtlasView({
   const styleLoadedRef = useRef(false);
   const failedModesRef = useRef<Set<BasemapMode>>(new Set());
   const tileErrorTimestampsRef = useRef<number[]>([]);
+  // Pintura original das camadas do estilo vetorial, guardada na
+  // montagem para o Mapa antigo recolorir e os outros fundos
+  // restaurarem exatamente como estavam.
+  const estiloOriginalRef = useRef<
+    Map<string, { paint: Record<string, unknown>; visibility?: string }>
+  >(new Map());
   const tilesFailedRef = useRef(false);
   tilesFailedRef.current = tilesFailed;
   const eventTimerRef = useRef<number | null>(null);
@@ -945,14 +982,173 @@ export function SatelliteAtlasView({
   const applyBasemap = useCallback((mode: BasemapMode) => {
     const map = mapRef.current;
     if (!map || !styleLoadedRef.current) return;
+    const antigo = mode === 'antigo';
+
+    // Mapa antigo: a fonte de altura e as camadas de relevo/costa só
+    // nascem na primeira escolha do fundo — nada baixa nos outros.
+    if (antigo && !map.getSource('dalet-antigo-dem')) {
+      map.addSource('dalet-antigo-dem', {
+        type: 'raster-dem',
+        url: ANTIGO_DEM_TILEJSON,
+        tileSize: 512,
+        encoding: 'terrarium',
+        maxzoom: 10,
+        attribution:
+          '<a href="https://mapterhorn.com/attribution">© Mapterhorn</a>',
+      });
+    }
+    if (antigo && !map.getLayer('dalet-antigo-relevo')) {
+      const firstSymbol = map
+        .getStyle()
+        .layers?.find((layer) => layer.type === 'symbol')?.id;
+      map.addLayer(
+        {
+          id: 'dalet-antigo-relevo',
+          type: 'hillshade',
+          source: 'dalet-antigo-dem',
+          layout: { visibility: 'none' },
+          paint: {
+            'hillshade-exaggeration': 0.55,
+            'hillshade-shadow-color': '#5a3d1e',
+            'hillshade-highlight-color': '#fff2d0',
+            'hillshade-accent-color': '#8a6a35',
+            'hillshade-illumination-direction': 315,
+          },
+        },
+        firstSymbol,
+      );
+      if (map.getSource('openmaptiles')) {
+        // Costa destacada em dourado, como na referência.
+        map.addLayer(
+          {
+            id: 'dalet-antigo-costa',
+            type: 'line',
+            source: 'openmaptiles',
+            'source-layer': 'water',
+            layout: { visibility: 'none', 'line-join': 'round' },
+            paint: {
+              'line-color': '#d9b96a',
+              'line-opacity': 0.85,
+              'line-width': ['interpolate', ['linear'], ['zoom'], 4, 1, 7, 2, 10, 3],
+            },
+          },
+          firstSymbol,
+        );
+      }
+    }
+
     const visibility: Array<[string, boolean]> = [
       ['dalet-relevo', mode === 'relevo'],
       ['dalet-satelite', mode === 'satelite'],
-      ['dalet-nomes', mode !== 'mapa'],
+      // Nomes/divisas da EOX só nos fundos de imagem; no Mapa antigo
+      // os nomes são os do estilo vetorial, recoloridos.
+      ['dalet-nomes', mode === 'relevo' || mode === 'satelite'],
+      ['dalet-antigo-relevo', antigo],
+      ['dalet-antigo-costa', antigo],
     ];
     for (const [layerId, visible] of visibility) {
       if (map.getLayer(layerId)) {
         map.setLayoutProperty(layerId, 'visibility', visible ? 'visible' : 'none');
+      }
+    }
+
+    // Terreno 3D só no Mapa antigo; nos outros fundos, plano.
+    try {
+      if (antigo && map.getSource('dalet-antigo-dem')) {
+        map.setTerrain({ source: 'dalet-antigo-dem', exaggeration: 1.2 });
+      } else {
+        map.setTerrain(null);
+      }
+    } catch {
+      // Sem terreno neste aparelho: o relevo sombreado continua.
+    }
+
+    // Recolorir o estilo vetorial em pergaminho/mar profundo, ou
+    // restaurar a pintura original guardada na montagem.
+    const propsRecoloridas = [
+      'background-color', 'fill-color', 'fill-opacity', 'fill-outline-color',
+      'line-color', 'line-opacity', 'text-color', 'text-halo-color',
+      'text-halo-width', 'raster-opacity', 'raster-saturation',
+    ];
+    for (const [layerId, original] of estiloOriginalRef.current) {
+      if (!map.getLayer(layerId)) continue;
+      if (!antigo) {
+        for (const prop of propsRecoloridas) {
+          map.setPaintProperty(
+            layerId,
+            prop as never,
+            (original.paint[prop] ?? undefined) as never,
+          );
+        }
+        map.setLayoutProperty(
+          layerId,
+          'visibility',
+          (original.visibility ?? 'visible') as 'visible' | 'none',
+        );
+        continue;
+      }
+      const layer = map.getStyle().layers?.find((l) => l.id === layerId);
+      if (!layer) continue;
+      const id = layerId.toLowerCase();
+      // Detalhe moderno fora: ruas menores, pontos de interesse e
+      // números de casa não combinam com o mapa antigo.
+      if (
+        id.startsWith('road_minor') || id.startsWith('road_service') ||
+        id.startsWith('road_path') || id.startsWith('road_track') ||
+        id.startsWith('poi') || id.includes('housenumber') ||
+        id.startsWith('aeroway')
+      ) {
+        map.setLayoutProperty(layerId, 'visibility', 'none');
+        continue;
+      }
+      map.setLayoutProperty(
+        layerId,
+        'visibility',
+        (original.visibility ?? 'visible') as 'visible' | 'none',
+      );
+      if (layer.type === 'background') {
+        map.setPaintProperty(layerId, 'background-color', '#0a2e44');
+      } else if (layer.type === 'raster') {
+        map.setPaintProperty(layerId, 'raster-opacity', 0.22);
+        map.setPaintProperty(layerId, 'raster-saturation', -0.25);
+      } else if (layer.type === 'fill') {
+        if (id === 'water') {
+          map.setPaintProperty(layerId, 'fill-color', '#0d3d5c');
+          map.setPaintProperty(layerId, 'fill-opacity', 1);
+        } else if (id.includes('wood')) {
+          map.setPaintProperty(layerId, 'fill-color', '#b7a06b');
+          map.setPaintProperty(layerId, 'fill-opacity', 0.45);
+        } else if (id.includes('sand')) {
+          map.setPaintProperty(layerId, 'fill-color', '#e3c98f');
+        } else if (id.includes('building')) {
+          map.setPaintProperty(layerId, 'fill-color', '#bfa06e');
+          map.setPaintProperty(layerId, 'fill-outline-color', '#8a6a35');
+        } else {
+          map.setPaintProperty(layerId, 'fill-color', '#d8bd8a');
+          map.setPaintProperty(layerId, 'fill-opacity', 0.55);
+        }
+      } else if (layer.type === 'line') {
+        if (id.startsWith('waterway')) {
+          map.setPaintProperty(layerId, 'line-color', '#2a6b8a');
+        } else if (id.includes('boundary')) {
+          map.setPaintProperty(layerId, 'line-color', '#8a6a35');
+          map.setPaintProperty(layerId, 'line-opacity', 0.7);
+        } else if (id.includes('casing')) {
+          map.setPaintProperty(layerId, 'line-color', '#8a6a35');
+        } else if (id.startsWith('road')) {
+          map.setPaintProperty(layerId, 'line-color', '#e8d5a8');
+        } else {
+          map.setPaintProperty(layerId, 'line-color', '#a07c3f');
+        }
+      } else if (layer.type === 'symbol') {
+        const agua = id.includes('water') || id.includes('marine') || id.includes('ocean');
+        map.setPaintProperty(layerId, 'text-color', agua ? '#cfe6f2' : '#3d2c14');
+        map.setPaintProperty(
+          layerId,
+          'text-halo-color',
+          agua ? 'rgba(10,46,68,0.85)' : '#f3e2b8',
+        );
+        map.setPaintProperty(layerId, 'text-halo-width', 1.2);
       }
     }
   }, []);
@@ -1088,11 +1284,16 @@ export function SatelliteAtlasView({
         ]);
         if (cancelled || !mapHostRef.current) return;
         if (!libertyStyle) {
+          // Sem o estilo vetorial, Mapa e Mapa antigo não desenham:
+          // os dois caem para o Relevo, com aviso honesto.
           failedModesRef.current.add('mapa');
-          if (basemapRef.current === 'mapa') {
+          failedModesRef.current.add('antigo');
+          if (basemapRef.current === 'mapa' || basemapRef.current === 'antigo') {
+            const rotulo =
+              basemapRef.current === 'antigo' ? 'Mapa antigo' : 'Mapa';
             setBasemap('relevo');
             setNotice(
-              'O fundo Mapa não carregou agora — mostrando o Relevo. Toque no botão de camadas para tentar de novo.',
+              `O fundo ${rotulo} não carregou agora — mostrando o Relevo. Toque no botão de camadas para tentar de novo.`,
             );
           }
         }
@@ -1195,6 +1396,7 @@ export function SatelliteAtlasView({
             'dalet-relevo-fonte': 'relevo',
             'dalet-satelite-fonte': 'satelite',
             'dalet-nomes-fonte': basemapRef.current,
+            'dalet-antigo-dem': 'antigo',
             openmaptiles: 'mapa',
             ne2_shaded: 'mapa',
           };
@@ -1282,6 +1484,20 @@ export function SatelliteAtlasView({
               );
             }
           }
+          // Pintura original do estilo, para o Mapa antigo
+          // recolorir sem perder o desenho dos outros fundos.
+          estiloOriginalRef.current = new Map(
+            (map.getStyle().layers ?? [])
+              .filter((layer) => !layer.id.startsWith('dalet-'))
+              .map((layer) => [
+                layer.id,
+                {
+                  paint: { ...((layer as { paint?: object }).paint ?? {}) },
+                  visibility: (layer as { layout?: { visibility?: string } })
+                    .layout?.visibility,
+                },
+              ]),
+          );
           applyBasemap(basemapRef.current);
           drawRoutes();
           // Pontos dos lugares bíblicos, na mesma montagem das rotas:
@@ -1356,7 +1572,16 @@ export function SatelliteAtlasView({
       // Sem armazenamento: a escolha vale só nesta visita.
     }
     applyBasemap(basemap);
-  }, [basemap, applyBasemap, mapReady]);
+    // Inclinação suave do Mapa antigo, como na referência; a
+    // bússola volta ao plano e a escolha persiste. Nos outros
+    // fundos o mapa volta ao plano.
+    if (mapReady && mapRef.current) {
+      const alvo = basemap === 'antigo' && !antigoPlano ? ANTIGO_PITCH : 0;
+      if (Math.abs(mapRef.current.getPitch() - alvo) > 1) {
+        mapRef.current.easeTo({ pitch: alvo, duration: 700 });
+      }
+    }
+  }, [basemap, antigoPlano, applyBasemap, mapReady]);
 
   // Anel do lugar bíblico escolhido.
   useEffect(() => {
@@ -1388,6 +1613,7 @@ export function SatelliteAtlasView({
       markersRef.current = [];
       markerDotsRef.current.clear();
       const satellite = basemap === 'satelite';
+      const antigo = basemap === 'antigo';
 
       const addLabel = (
         name: string,
@@ -1410,18 +1636,20 @@ export function SatelliteAtlasView({
           label.name,
           label.lat,
           label.lon,
-          satellite
-            ? `font-size:${label.size}px;color:rgba(255,255,255,0.9);text-shadow:0 1px 5px rgba(0,0,0,0.85);`
+          satellite || antigo
+            ? `font-size:${label.size}px;color:${antigo ? '#f3d27a' : 'rgba(255,255,255,0.9)'};text-shadow:0 1px 5px rgba(0,0,0,0.85);`
             : `font-size:${label.size}px;color:#3f6d96;text-shadow:0 1px 0 rgba(255,255,255,0.75);`,
         );
       }
-      if (satellite && zoomLevel >= 5) {
+      if ((satellite || antigo) && zoomLevel >= 5) {
         for (const label of REGION_LABELS) {
           addLabel(
             label.name,
             label.lat,
             label.lon,
-            'font-size:11px;color:rgba(255,255,255,0.85);text-shadow:0 1px 5px rgba(0,0,0,0.9);',
+            antigo
+              ? 'font-size:11px;color:#5a4318;text-shadow:0 1px 0 rgba(243,226,184,0.9);'
+              : 'font-size:11px;color:rgba(255,255,255,0.85);text-shadow:0 1px 5px rgba(0,0,0,0.9);',
           );
         }
       }
@@ -1444,12 +1672,18 @@ export function SatelliteAtlasView({
           'width:34px;height:34px;padding:0;border:0;background:transparent;cursor:pointer;';
         const dotSize = isSelected ? 17 : 13;
         el.innerHTML =
-          `<span aria-hidden="true" data-dalet-dot="1" style="position:absolute;left:50%;top:50%;width:${dotSize}px;height:${dotSize}px;transform:translate(-50%,-50%);border-radius:999px;background:${journey.color};border:2.5px solid #fff;box-shadow:0 1px 5px rgba(15,35,55,0.45)${isSelected ? `,0 0 0 5px ${journey.color}33` : ''};"></span>` +
+          `<span aria-hidden="true" data-dalet-dot="1" style="position:absolute;left:50%;top:50%;width:${dotSize}px;height:${dotSize}px;transform:translate(-50%,-50%);border-radius:999px;${
+            antigo
+              ? `background:radial-gradient(circle at 35% 30%,#ffe9a8,#d9a83c 70%);border:2.5px solid ${journey.color};box-shadow:0 1px 5px rgba(40,26,4,0.6)${isSelected ? `,0 0 0 5px ${journey.color}55` : ''}`
+              : `background:${journey.color};border:2.5px solid #fff;box-shadow:0 1px 5px rgba(15,35,55,0.45)${isSelected ? `,0 0 0 5px ${journey.color}33` : ''}`
+          };"></span>` +
           (showLabel
             ? `<span aria-hidden="true" style="position:absolute;left:26px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12.5px;font-weight:650;line-height:1;padding:3px 8px;border-radius:999px;${
-                satellite
-                  ? 'color:#fff;background:rgba(8,22,34,0.48);text-shadow:0 1px 3px rgba(0,0,0,0.8);'
-                  : 'color:#243447;background:rgba(255,255,255,0.88);box-shadow:0 1px 4px rgba(15,35,55,0.18);'
+                antigo
+                  ? 'color:#f3d27a;background:rgba(10,32,48,0.82);border:1px solid rgba(217,168,60,0.65);text-shadow:0 1px 3px rgba(0,0,0,0.8);'
+                  : satellite
+                    ? 'color:#fff;background:rgba(8,22,34,0.48);text-shadow:0 1px 3px rgba(0,0,0,0.8);'
+                    : 'color:#243447;background:rgba(255,255,255,0.88);box-shadow:0 1px 4px rgba(15,35,55,0.18);'
               }">${escapeHtml(stop.name)}</span>`
             : '');
         el.addEventListener('click', (event) => {
@@ -1749,6 +1983,7 @@ export function SatelliteAtlasView({
 
   const basemapIcons: Record<BasemapMode, React.ReactNode> = {
     mapa: <MapIcon size={18} />,
+    antigo: <Scroll size={18} />,
     relevo: <Mountain size={18} />,
     satelite: <Satellite size={18} />,
   };
@@ -1759,7 +1994,13 @@ export function SatelliteAtlasView({
         className={`relative ${alturaClassName ?? 'h-[calc(100dvh-120px)] min-h-[400px] lg:h-[calc(100dvh-16px)]'} w-full select-none overflow-hidden`}
         style={{
           background:
-            basemap === 'satelite' ? '#173f52' : basemap === 'relevo' ? '#dfe8d8' : '#e8f0e9',
+            basemap === 'antigo'
+              ? '#0a2e44'
+              : basemap === 'satelite'
+                ? '#173f52'
+                : basemap === 'relevo'
+                  ? '#dfe8d8'
+                  : '#e8f0e9',
         }}
         role="application"
         aria-label={`Atlas Bíblico: ${activeTitle}`}
@@ -2072,7 +2313,7 @@ export function SatelliteAtlasView({
                 },
                 {
                   id: 'camadas' as const,
-                  label: 'Tipos de mapa: Mapa, Relevo ou Satélite',
+                  label: 'Tipos de mapa: Mapa, Mapa antigo, Relevo ou Satélite',
                   icon: <Layers size={20} aria-hidden />,
                 },
                 {
@@ -2147,6 +2388,41 @@ export function SatelliteAtlasView({
                   </button>
                 ))}
               </div>
+
+              {/* Bússola do Mapa antigo: alterna a inclinação 3D e
+                  o plano, guardando a escolha. O norte fica para
+                  cima (o mapa não gira), como na referência. */}
+              {basemap === 'antigo' ? (
+                <button
+                  type="button"
+                  aria-pressed={!antigoPlano}
+                  aria-label={
+                    antigoPlano
+                      ? 'Inclinar o Mapa antigo em 3D'
+                      : 'Voltar o Mapa antigo ao plano'
+                  }
+                  title={
+                    antigoPlano
+                      ? 'Inclinar o Mapa antigo em 3D'
+                      : 'Voltar o Mapa antigo ao plano'
+                  }
+                  onClick={() => setAntigoPlano(!antigoPlano)}
+                  className="relative flex h-11 w-11 items-center justify-center rounded-full border shadow"
+                  style={{
+                    background: 'rgba(10,32,48,0.88)',
+                    borderColor: 'rgba(217,168,60,0.75)',
+                    color: '#f3d27a',
+                  }}
+                >
+                  <Compass size={21} aria-hidden />
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-1 top-0.5 text-[8px] font-black leading-none"
+                  >
+                    N
+                  </span>
+                </button>
+              ) : null}
             </div>
           </div>
         </div>
@@ -2163,8 +2439,13 @@ export function SatelliteAtlasView({
           }`}
           style={{
             background:
-              basemap === 'satelite' ? 'rgba(0,0,0,0.4)' : 'rgba(255,255,255,0.8)',
-            color: basemap === 'satelite' ? 'rgba(255,255,255,0.92)' : '#44566b',
+              basemap === 'satelite' || basemap === 'antigo'
+                ? 'rgba(0,0,0,0.4)'
+                : 'rgba(255,255,255,0.8)',
+            color:
+              basemap === 'satelite' || basemap === 'antigo'
+                ? 'rgba(255,255,255,0.92)'
+                : '#44566b',
           }}
         >
           {basemap === 'mapa' ? (
@@ -2179,6 +2460,27 @@ export function SatelliteAtlasView({
                 OpenStreetMap
               </a>{' '}
               · OpenFreeMap
+            </>
+          ) : basemap === 'antigo' ? (
+            <>
+              ©{' '}
+              <a
+                href="https://www.openstreetmap.org/copyright"
+                target="_blank"
+                rel="noreferrer"
+                className="underline"
+              >
+                OpenStreetMap
+              </a>{' '}
+              · Relevo ©{' '}
+              <a
+                href="https://mapterhorn.com/attribution"
+                target="_blank"
+                rel="noreferrer"
+                className="underline"
+              >
+                Mapterhorn
+              </a>
             </>
           ) : basemap === 'relevo' ? (
             '© OpenStreetMap · EOX'

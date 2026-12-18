@@ -1040,4 +1040,37 @@ check('espaço ganho na primeira tela ao tirar a barra de cima',
   // baixo numa fileira só, ganho de ~67px
   73 - (86 - 46) >= 30 && 73 - (56 - 46) >= 60);
 
+/* Mapa antigo: protótipo local (18 dez 2026, 16:55) */
+check('Mapa antigo ao lado de Mapa, Relevo e Satélite, no mapa único',
+  atlas.includes("{ mode: 'antigo', label: 'Mapa antigo' }") &&
+  atlas.includes("type BasemapMode = 'mapa' | 'antigo' | 'relevo' | 'satelite'") &&
+  atlas.includes('Tipos de mapa: Mapa, Mapa antigo, Relevo ou Satélite'));
+check('pergaminho sobre mar profundo, costa dourada e relevo sombreado',
+  atlas.includes("'background-color', '#0a2e44'") &&
+  atlas.includes("'fill-color', '#0d3d5c'") &&
+  atlas.includes("'fill-color', '#d8bd8a'") &&
+  atlas.includes("'dalet-antigo-costa'") &&
+  atlas.includes("type: 'hillshade'") &&
+  atlas.includes("'hillshade-shadow-color': '#5a3d1e'"));
+check('altura só ao escolher o fundo, resolução limitada e crédito visível',
+  atlas.includes("if (antigo && !map.getSource('dalet-antigo-dem'))") &&
+  atlas.includes('https://tiles.mapterhorn.com/tilejson.json') &&
+  atlas.includes('maxzoom: 10') &&
+  atlas.includes('Relevo ©') &&
+  atlas.includes('https://mapterhorn.com/attribution'));
+check('terreno 3D e inclinação suave, bússola volta ao plano e persiste',
+  atlas.includes('map.setTerrain({ source:') &&
+  atlas.includes('map.setTerrain(null)') &&
+  atlas.includes('const ANTIGO_PITCH = 42') &&
+  atlas.includes('Voltar o Mapa antigo ao plano') &&
+  atlas.includes('dalet_atlas_antigo_plano_v1') &&
+  atlas.includes("saved === 'antigo'"));
+check('marcadores dourados e falha do fundo volta com aviso honesto',
+  atlas.includes('radial-gradient(circle at 35% 30%,#ffe9a8,#d9a83c 70%)') &&
+  atlas.includes("'dalet-antigo-dem': 'antigo'") &&
+  atlas.includes('nextBasemapAfterFailure('));
+check('outros fundos restauram a pintura original do estilo',
+  atlas.includes('estiloOriginalRef') &&
+  atlas.includes('Pintura original do estilo'));
+
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

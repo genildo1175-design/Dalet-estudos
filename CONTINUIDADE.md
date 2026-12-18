@@ -6264,3 +6264,52 @@ Preparado localmente, sem publicar, a pedido de Genildo.
   **Não testado:** celular e web de Genildo, e a resposta da IA
   com a chave real do servidor — localmente sem chave, a rota
   responde o erro limpo já existente.
+
+## Mapa antigo: protótipo local (18 dez 2026, 16:55 -03, sem publicar)
+
+- Genildo aprovou preparar localmente, a partir da imagem de
+  referência dele (mapa bíblico esculpido, pergaminho/areia, mar
+  azul-escuro, marcadores dourados, bússola, card do lugar), um
+  fundo novo **“Mapa antigo”** no mapa único do Atlas, ao lado de
+  Mapa, Relevo e Satélite — sem outro mapa nem motor duplicado, e
+  sem usar a ilustração como mapa ou fundo fixo (ela tem erros de
+  escrita, “GALRLEIA”/“SIAZARIA”; aqui os nomes são os reais).
+- **Como ficou:** o mesmo estilo vetorial do fundo Mapa recolorido
+  na hora — terra em pergaminho/areia, mar azul-escuro profundo,
+  costa destacada em dourado, nomes de regiões e cidades legíveis
+  em marrom sobre halo de pergaminho, detalhe moderno fora (ruas
+  menores, pontos de interesse, números de casa). Relevo sombreado
+  de verdade e terreno 3D de dados abertos de altura do
+  **Mapterhorn** (Terrarium, crédito visível no canto ligado a
+  mapterhorn.com/attribution, junto do crédito do OpenStreetMap;
+  crédito completo também no texto das rotas). Marcadores dourados
+  com o anel na cor da rota e rótulo escuro com texto dourado;
+  rotas, paradas, animação, tela cheia, painel recolhido e era
+  combinando com a rota seguem funcionando nos dois lugares do
+  mapa (Atlas e Linha do Tempo), pois é o mesmo componente.
+- **Inclinação e bússola:** ao escolher o fundo, o mapa inclina
+  suave (42°) como na referência; a bússola dourada com “N” no
+  canto alterna entre inclinado e plano, e a escolha persiste
+  (`dalet_atlas_antigo_plano_v1`), como a escolha do fundo
+  (`dalet_atlas_basemap_v1`). Nos outros fundos o mapa volta ao
+  plano e a pintura original do estilo é restaurada exatamente.
+- **Peso e rapidez:** a fonte de altura só é criada na primeira
+  escolha do fundo — nada baixa ao abrir o aplicativo nem nos
+  outros fundos. Blocos só da região visível, resolução limitada
+  (maxzoom 10, blocos WebP de 512px): ordem de 0,3–1,2 MB na
+  primeira vista de uma região nova, depois o navegador
+  reaproveita. Uma fonte só para relevo e terreno, para não
+  baixar os dados duas vezes. Se os blocos de altura falharem
+  repetidamente, o fundo cai para o próximo (Mapa) com aviso
+  honesto, como já acontece com o Relevo; sem o estilo vetorial,
+  Mapa antigo cai para o Relevo com aviso.
+- **Provas e limites honestos:** 6 verificações novas na prova da
+  Linha do Tempo (178 no total) e `npm run check` inteiro verde.
+  Publicação aprovada por Genildo em 18 dez 2026 às 17:02 -03.
+  **Não testado:** celular e web de Genildo, nem prova visual do
+  protótipo neste ambiente (sem navegador local) — o visual
+  esculpido, a inclinação e o peso no aparelho só o olho dele
+  prova. O que não dá para igualar da ilustração: a costa
+  esculpida à mão e o card desenhado na imagem; aqui é mapa real,
+  arrastável e aproximável, com lugares nas coordenadas certas,
+  vestindo o estilo antigo.
