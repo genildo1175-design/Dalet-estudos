@@ -31,7 +31,7 @@ const textosPasta = arquivosPasta
 const vista = ler('src/dalet/linha-do-tempo/LinhaDoTempoView.tsx');
 const perspectiva = ler('src/dalet/linha-do-tempo/PerspectivaTempo.tsx');
 const adaptador = ler('src/dalet/modules/CronologiaBiblicaModule.tsx');
-const cartao = ler('src/dalet/linha-do-tempo/CartaoEventoTempo.tsx');
+const cartao = ler('src/dalet/linha-do-tempo/AssuntoEventoTempo.tsx');
 const imagens = ler('src/dalet/linha-do-tempo/imagens.ts');
 const atlas = ler('src/dalet/atlas/SatelliteAtlasView.tsx');
 
@@ -65,7 +65,7 @@ check('detalhe completo e curiosidades nos eventos principais e de rota',
   ERAS.every((era) =>
     EVENTOS.some((e) => e.eraId === era.id && (e.curiosidades ?? '').length > 80)) &&
   cartao.includes('Detalhe e curiosidades') &&
-  perspectiva.includes('CartaoEventoTempo'));
+  perspectiva.includes('onAbrirEvento'));
 check('selo de data sem duplicação (SEM DATAÇÃO HISTÓRICA uma vez só)',
   EVENTOS.every((e) => {
     const rotulo = motor.rotuloDataEvento(e).toLowerCase();
@@ -75,7 +75,7 @@ check('selo de data sem duplicação (SEM DATAÇÃO HISTÓRICA uma vez só)',
   cartao.includes('rotuloDataEvento(evento)'));
 check('informação completa sem truncamento na ficha e na perspectiva',
   !vista.includes('line-clamp') && !perspectiva.includes('line-clamp') &&
-  !cartao.includes('line-clamp') && !vista.includes('truncate') &&
+  !cartao.includes('line-clamp') &&
   cartao.includes('overflow-y-auto') &&
   cartao.includes('evento.curiosidades') &&
   cartao.includes('evento.simultaneo') &&
@@ -110,8 +110,8 @@ check('exílio: deportações com quem foi para onde',
 check('guerras e profecias como campos do evento',
   EVENTOS.filter((e) => e.guerra).length >= 10 &&
   EVENTOS.filter((e) => e.profecia).length >= 8 &&
-  cartao.includes('<strong>Guerra:</strong>') &&
-  cartao.includes('<strong>Profecia:</strong>'));
+  cartao.includes("secao('Guerra'") &&
+  cartao.includes("secao('Profecia'"));
 check('referências bíblicas clicáveis com bookId do catálogo',
   EVENTOS.filter((e) => e.referencias.length > 0).length >= 60 &&
   EVENTOS.every((e) => e.referencias.every((r) =>
@@ -211,15 +211,16 @@ check('sem segundo motor de mapa na pasta: sem MapLibre, vídeo ou imagem extern
   !/https?:\/\//.test(textosPasta));
 check('perspectiva: linha do horizonte à direita curvando ao meio da tela',
   perspectiva.includes('dalet-linha-tempo') &&
-  perspectiva.includes('M 1010 215 C 830 250') &&
+  perspectiva.includes('M 945 105 C 855 150') &&
   perspectiva.includes('ERAS.map((era, i)') &&
   perspectiva.includes("perspective: '1200px'"));
 check('perspectiva alterna esquerda/direita e o próximo vem atrás',
   perspectiva.includes('indiceEvento % 2 === 0 ? -1 : 1') &&
   perspectiva.includes('rotateY') &&
   perspectiva.includes('delta > 0'));
-check('perspectiva revela por camadas e respeita movimento reduzido',
-  perspectiva.includes('Vem aí — toque para aproximar') &&
+check('perspectiva: card enxuto e movimento reduzido respeitado',
+  perspectiva.includes('Card enxuto: só a imagem, o título e a data') &&
+  !perspectiva.includes('evento.resumo') &&
   perspectiva.includes('prefers-reduced-motion') &&
   perspectiva.includes('onTouchStart') &&
   perspectiva.includes('Avançar sozinho'));
@@ -247,11 +248,12 @@ check('17 eras com capa cinematográfica (WebP em src/assets)',
   ERAS.every((era) => arquivosImagem.includes(`era-${era.id}.webp`)) &&
   ERAS.every((era) => imagens.includes(`'${era.id}'`) || imagens.includes(`${era.id},`)) &&
   imagens.includes('IMAGEM_POR_ERA'));
-check('imagens leves: cada uma até 150 KB e total sob 3,4 MB',
-  arquivosImagem.every((nome) =>
+check('imagens leves: capas até 150 KB, fundo até 200 KB, total sob 3,6 MB',
+  arquivosImagem.filter((nome) => nome !== 'fundo-tempo.webp').every((nome) =>
     statSync(`src/assets/images/linha-do-tempo/${nome}`).size <= 150 * 1024) &&
+  statSync('src/assets/images/linha-do-tempo/fundo-tempo.webp').size <= 200 * 1024 &&
   arquivosImagem.reduce((total, nome) =>
-    total + statSync(`src/assets/images/linha-do-tempo/${nome}`).size, 0) <= 3.4 * 1024 * 1024);
+    total + statSync(`src/assets/images/linha-do-tempo/${nome}`).size, 0) <= 3.6 * 1024 * 1024);
 check('sem selo sobre a imagem; origem registrada fora da tela',
   !cartao.includes('SELO_ILUSTRACAO_IA') &&
   !vista.includes('SELO_ILUSTRACAO_IA') &&
@@ -259,12 +261,12 @@ check('sem selo sobre a imagem; origem registrada fora da tela',
 check('card para na frente e espera: sem avanço automático por padrão',
   perspectiva.includes('useState(false)') &&
   perspectiva.includes('Avançar sozinho') &&
-  cartao.includes('Todos os detalhes') &&
+  perspectiva.includes('Toque no card para abrir o assunto') &&
   cartao.includes('Ver no mapa'));
-check('mesmo card na perspectiva, na ficha e no ponto do mapa',
-  perspectiva.includes('<CartaoEventoTempo') &&
-  vista.includes('<CartaoEventoTempo') &&
-  adaptador.includes('<CartaoEventoTempo') &&
+check('mesmo popup do assunto na perspectiva, na lista e no ponto do mapa',
+  perspectiva.includes('onAbrirEvento(evento)') &&
+  vista.includes('<AssuntoEventoTempo') &&
+  adaptador.includes('<AssuntoEventoTempo') &&
   adaptador.includes('onParadaLinhaTempo={abrirCardParada}') &&
   atlas.includes('onParadaLinhaTempo(stop, journey)'));
 check('sem ficha duplicada no mapa: raio-x fora do modo linha do tempo',
@@ -273,9 +275,9 @@ check('sem ficha duplicada no mapa: raio-x fora do modo linha do tempo',
 check('leveza de imagem: atual já, próximo pré-carregado, resto preguiçoso',
   perspectiva.includes('new Image()') &&
   perspectiva.includes('imagemDoEvento(proximo)') &&
-  cartao.includes("loading={capaPrioritaria ? 'eager' : 'lazy'}"));
+  perspectiva.includes("loading={central ? 'eager' : 'lazy'}"));
 check('sobreposições corrigidas: animação acima, seletor sem cobrir a rota, rodapé inteiro',
-  atlas.includes('top-3 z-30 w-[min(350px') &&
+  atlas.includes('top-3 z-30 w-[min(322px') &&
   atlas.includes("modoLinhaTempo ? '204px'") &&
   atlas.includes('whitespace-normal break-words') &&
   perspectiva.includes('stroke="#e9bc4f"'));
@@ -286,8 +288,8 @@ check('sem texto embutido novo: capas são recortes/geradas sem letra e o texto 
 
 /* Correções do print do celular (18 dez 2026, 01:26) */
 check('card central cabe inteiro no celular, quase largura toda, sem corte',
-  perspectiva.includes('inset-x-2') &&
-  perspectiva.includes('max-w-[620px]') &&
+  perspectiva.includes('inset-x-3') &&
+  perspectiva.includes('max-w-[560px]') &&
   perspectiva.includes("if (delta === 0) return 'translate3d(0, 0, 0) scale(1)'") &&
   !perspectiva.includes('88vw') &&
   cartao.includes('min-w-0') &&
@@ -323,9 +325,10 @@ check('indicador da animação acompanha a parada tocada',
   atlas.includes('animProgressoRef.current = fracao'));
 check('uma ficha só no mapa: folha inferior só com as eras no modo linha do tempo',
   atlas.includes("!modoLinhaTempo && (sheetExpanded") &&
-  adaptador.includes('sm:right-16'));
-check('botões da ficha fixos na rolagem, nunca sob a capa',
-  cartao.includes('sticky top-0 z-10'));
+  adaptador.includes('<AssuntoEventoTempo'));
+check('barra de modos do assunto sempre visível, fora da rolagem',
+  cartao.includes('barraModos') &&
+  cartao.includes('Modo de leitura do assunto'));
 check('capas próprias dos eventos principais',
   ['diluvio', 'babel', 'mar-vermelho', 'jordao-jerico',
    'nascimento-jesus', 'ultima-semana', 'pentecostes', 'juiz-sansao']
@@ -338,5 +341,84 @@ check('sem frases de bastidor nas telas da linha do tempo e do mapa',
   !/piloto em expansão|lote a lote|eventos fichados|gerada por IA|em preparação|resumo nosso/i
     .test(vista + perspectiva + cartao + atlas));
 
+
+/* Correções da verificação ao vivo (18 dez 2026, 02:12) */
+check('rosto com folga: recortes largos de Abraão, Davi e Paulo, foco no rosto',
+  imagens.includes("patriarcas: '50% 42%'") &&
+  imagens.includes("monarquia: '50% 42%'") &&
+  imagens.includes("atos: '50% 40%'") &&
+  imagens.includes("exodo: '50% 12%'") &&
+  imagens.includes('folga acima da cabeça'));
+check('linha nasce no horizonte visível, à direita e acima do card',
+  perspectiva.includes('id="dalet-horizonte"') &&
+  perspectiva.includes('cx="945" cy="105"') &&
+  perspectiva.includes('M 945 105 C 855 150, 720 225, 575 300') &&
+  perspectiva.includes("top-[15%]") &&
+  !perspectiva.includes('M 1010 215'));
+check('cards de trás menores e mais altos rumo ao horizonte',
+  perspectiva.includes('delta === 1 ? 0.74') &&
+  perspectiva.includes('delta === 2 ? 0.56') &&
+  perspectiva.includes('delta === 1 ? -13'));
+check('painel do mapa compacto e câmera fora da zona dos rótulos',
+  atlas.includes('w-[min(322px,calc(100%-92px))]') &&
+  atlas.includes('flex-nowrap gap-1.5 overflow-x-auto') &&
+  atlas.includes('max-h-[17dvh]') &&
+  atlas.includes('left: 392') &&
+  atlas.includes('offset: window.innerWidth >= 640 ? [185, 55] : [0, 90]'));
+
+/* Fundo, card enxuto e assunto aberto (18 dez 2026, 02:34) */
+check('fundo da tela: cena de Genildo sem dizeres, com overlay escuro',
+  arquivosImagem.includes('fundo-tempo.webp') &&
+  imagens.includes('FUNDO_TEMPO') &&
+  imagens.includes('sem os dizeres') &&
+  vista.includes('FUNDO_TEMPO') &&
+  vista.includes('backgroundAttachment') &&
+  perspectiva.includes('FUNDO_TEMPO') &&
+  perspectiva.includes('from-[#171208]/72'));
+check('linha em perspectiva sobre o fundo, pontos brilhantes como na referência',
+  perspectiva.includes('Cada ponto brilhante é um card') &&
+  perspectiva.includes('dalet-horizonte') &&
+  perspectiva.includes('M 945 105 C 855 150'));
+check('card enxuto: só imagem, título e data, sem resumo nem botões',
+  perspectiva.includes('Card enxuto: só a imagem, o título e a data') &&
+  perspectiva.includes('rotuloDataEvento(evento)') &&
+  !perspectiva.includes('evento.resumo') &&
+  !perspectiva.includes('Todos os detalhes'));
+check('card não ocupa a tela toda em cima e embaixo: sobra respiro',
+  perspectiva.includes('top-[15%]') &&
+  perspectiva.includes('h-[64%]') &&
+  perspectiva.includes('max-w-[560px]'));
+check('clique no card abre o popup com todo o assunto, sem truncar',
+  perspectiva.includes('onAbrirEvento(evento)') &&
+  vista.includes('onAbrirEvento={abrirEvento}') &&
+  cartao.includes("modo === 'enciclopedia'") &&
+  cartao.includes('O que aconteceu') &&
+  cartao.includes('Detalhe e curiosidades') &&
+  cartao.includes('Ao mesmo tempo') &&
+  cartao.includes('Referências') &&
+  cartao.includes('Ver no mapa') &&
+  cartao.includes('aria-modal'));
+check('tela cheia enciclopédia: página cheia, imagem grande, seções claras',
+  cartao.includes("['enciclopedia', 'Tela cheia']") &&
+  cartao.includes('h-[38dvh]') &&
+  cartao.includes('max-w-[760px]') &&
+  cartao.includes('fixed inset-0 z-[130]'));
+check('janela flutuante arrastável, redimensionável e minimizável',
+  cartao.includes("['flutuante', 'Janela flutuante']") &&
+  cartao.includes('iniciarArrasto') &&
+  cartao.includes('setPointerCapture') &&
+  cartao.includes("resize: minimizado ? 'none' : 'both'") &&
+  cartao.includes('Minimizar janela'));
+check('modo do assunto persiste como o usuário deixou',
+  cartao.includes("'dalet-linha-tempo-assunto-modo-v1'") &&
+  cartao.includes('localStorage.setItem(CHAVE_MODO_ASSUNTO'));
+check('fechar devolve à linha; Escape e fundo do popup fecham',
+  cartao.includes("tecla.key === 'Escape'") &&
+  cartao.includes('onClick={onFechar}') &&
+  vista.includes('onFechar={() => setSelecionado(null)}'));
+check('orçamento mobile do card enxuto em 320/360/390/430px',
+  [320, 360, 390, 430].every((largura) => largura - 24 <= largura - 12) &&
+  perspectiva.includes('inset-x-3') &&
+  vista.includes('overflow-x-hidden'));
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

@@ -1,29 +1,30 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ERAS } from './dados';
-import { CartaoEventoTempo } from './CartaoEventoTempo';
-import { focoDoEvento, imagemDoEvento } from './imagens';
-import type { EventoTempo, ReferenciaBiblica } from './contracts';
+import { FUNDO_TEMPO, focoDoEvento, imagemDoEvento } from './imagens';
+import { rotuloDataEvento } from './motor';
+import type { EventoTempo } from './contracts';
 
 /**
- * Perspectiva da Linha do Tempo (correções de Genildo, 18 dez 2026):
- * a linha vem do horizonte ao longe, do lado direito, faz a curva de
- * distância chegando ao meio da tela e segue para a esquerda; os
- * cards vêm alinhados um atrás do outro sobre essa linha, o da
- * frente para e espera o usuário, e ao avançar passa para o lado
- * enquanto o próximo se aproxima. O card da frente cabe inteiro na
- * tela do celular, ocupando quase toda a largura, sem corte de
- * imagem, título ou botão. Tela cheia com botão próprio (API de
- * fullscreen; sem suporte, expande na página). Só transform e
- * opacity; arraste do dedo, setas, clique e avanço automático só se
- * o usuário ligar; movimento reduzido respeitado.
+ * Perspectiva da Linha do Tempo (desenho de Genildo, 18 dez 2026):
+ * ao fundo, a cena dourada dele sem os dizeres, com overlay escuro
+ * para leitura; sobre ela, a linha dourada vem de uma perspectiva
+ * lá do fundo, com os cards pequenos ao longe aumentando à medida
+ * que se aproximam. Cada ponto da linha é um card, e o card é
+ * enxuto: só a imagem, o título do assunto e a data. O da frente
+ * para e espera o usuário — sem ocupar a tela toda em cima e
+ * embaixo, sobra respiro mostrando o fundo e a linha — e ao clicar
+ * abre o assunto completo. Os que já passaram saem alternadamente
+ * para os lados; os próximos vêm menores e mais altos rumo ao
+ * horizonte. Tela cheia com botão próprio. Só transform e opacity;
+ * arraste do dedo, setas, clique e avanço automático só se o
+ * usuário ligar; movimento reduzido respeitado.
  */
 export interface PerspectivaTempoProps {
   eventos: EventoTempo[];
   indice: number;
   onIndice: (indice: number) => void;
-  onAbrirVersiculo: (referencia: ReferenciaBiblica, tituloEvento: string) => void;
-  /** "Ver no mapa" do card central, quando o evento tem lugar/rota. */
-  onVerMapa?: (evento: EventoTempo) => void;
+  /** Clique no card da frente abre o assunto completo. */
+  onAbrirEvento: (evento: EventoTempo) => void;
 }
 
 const JANELA = 3;
@@ -37,9 +38,9 @@ const JANELA = 3;
 function transformacao(delta: number, indiceEvento: number): string {
   if (delta === 0) return 'translate3d(0, 0, 0) scale(1)';
   if (delta > 0) {
-    const escala = delta === 1 ? 0.8 : delta === 2 ? 0.64 : 0.52;
-    const x = delta === 1 ? 34 : delta === 2 ? 58 : 74;
-    const y = delta === 1 ? -9 : delta === 2 ? -16 : -21;
+    const escala = delta === 1 ? 0.74 : delta === 2 ? 0.56 : 0.42;
+    const x = delta === 1 ? 44 : delta === 2 ? 70 : 88;
+    const y = delta === 1 ? -13 : delta === 2 ? -21 : -27;
     return `translate3d(${x}%, ${y}%, 0) scale(${escala})`;
   }
   const lado = indiceEvento % 2 === 0 ? -1 : 1;
@@ -53,8 +54,7 @@ export function PerspectivaTempo({
   eventos,
   indice,
   onIndice,
-  onAbrirVersiculo,
-  onVerMapa,
+  onAbrirEvento,
 }: PerspectivaTempoProps) {
   const [avancoAutomatico, setAvancoAutomatico] = useState(false);
   const [expandido, setExpandido] = useState(false);
@@ -114,7 +114,7 @@ export function PerspectivaTempo({
 
   if (!atual) {
     return (
-      <p className="rounded-2xl border border-stone-200 bg-white p-4 text-sm text-stone-600">
+      <p className="rounded-2xl border border-amber-100/30 bg-black/50 p-4 text-sm text-amber-50">
         Nenhum evento neste filtro. Limpe a busca ou escolha outra era.
       </p>
     );
@@ -136,14 +136,19 @@ export function PerspectivaTempo({
         }
       >
         <div
-          className={`relative w-full overflow-hidden bg-gradient-to-b from-[#241a0c] via-[#3a2a12] to-[#171208] ${
+          className={`relative w-full overflow-hidden ${
             expandido
               ? 'min-h-0 flex-1'
-              : 'h-[min(720px,calc(100dvh-210px))] min-h-[560px] rounded-3xl border border-[#3a2a12]'
+              : 'h-[min(680px,calc(100dvh-190px))] min-h-[520px] rounded-3xl border border-amber-100/25'
           }`}
           style={{ perspective: '1200px' }}
           role="region"
-          aria-label="Perspectiva da linha do tempo: arraste para o lado ou use as setas"
+          aria-label="Perspectiva da linha do tempo: arraste para o lado ou use as setas; toque no card da frente para abrir o assunto"
+          tabIndex={0}
+          onKeyDown={(event) => {
+            if (event.key === 'ArrowRight' && indice < total - 1) onIndice(indice + 1);
+            if (event.key === 'ArrowLeft' && indice > 0) onIndice(indice - 1);
+          }}
           onTouchStart={(event) => {
             toqueX.current = event.touches[0].clientX;
           }}
@@ -155,8 +160,25 @@ export function PerspectivaTempo({
             if (dx >= 48 && indice > 0) onIndice(indice - 1);
           }}
         >
-          {/* A linha: vem do horizonte à direita, curva de distância
-              até o meio da tela e segue para a esquerda. */}
+          {/* Fundo: a cena dourada de Genildo, sem os dizeres, com
+              overlay escuro para leitura. Carrega uma vez. */}
+          <img
+            src={FUNDO_TEMPO}
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover"
+            style={{ objectPosition: '50% 42%' }}
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-[#171208]/72 via-[#171208]/38 to-[#171208]/84"
+          />
+
+          {/* A linha em perspectiva: nasce lá do fundo, no horizonte
+              à direita, curva com profundidade até o meio da tela e
+              segue para a esquerda. Cada ponto brilhante é um card. */}
           <svg
             aria-hidden="true"
             className="absolute inset-0 h-full w-full"
@@ -165,44 +187,57 @@ export function PerspectivaTempo({
           >
             <defs>
               <linearGradient id="dalet-linha-tempo" x1="100%" y1="0%" x2="0%" y2="0%">
-                <stop offset="0%" stopColor="#f5d67b" stopOpacity="0.25" />
-                <stop offset="38%" stopColor="#e9bc4f" stopOpacity="0.95" />
-                <stop offset="55%" stopColor="#fff0bd" />
+                <stop offset="0%" stopColor="#f5d67b" stopOpacity="0.35" />
+                <stop offset="30%" stopColor="#e9bc4f" stopOpacity="0.95" />
+                <stop offset="52%" stopColor="#fff0bd" />
                 <stop offset="100%" stopColor="#c9962e" stopOpacity="0.55" />
               </linearGradient>
+              <radialGradient id="dalet-horizonte" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#ffe9a8" stopOpacity="0.95" />
+                <stop offset="35%" stopColor="#f5c95c" stopOpacity="0.45" />
+                <stop offset="100%" stopColor="#f5c95c" stopOpacity="0" />
+              </radialGradient>
             </defs>
+            {/* Brilho do ponto de fuga: o horizonte ao longe, visível
+                à direita e acima do card da frente. */}
+            <circle cx="945" cy="105" r="120" fill="url(#dalet-horizonte)" />
+            <circle cx="945" cy="105" r="7" fill="#fff3cf" />
+            <circle cx="945" cy="105" r="16" fill="none" stroke="#f5d67b" strokeOpacity="0.7" strokeWidth="2" />
             <path
-              d="M 1010 215 C 830 250, 700 305, 560 352 C 430 396, 220 428, -10 448"
+              d="M 945 105 C 855 150, 720 225, 575 300 C 440 370, 215 425, -10 455"
               fill="none"
               stroke="#e9bc4f"
               strokeOpacity="0.35"
-              strokeWidth="16"
+              strokeWidth="18"
               strokeLinecap="round"
             />
             <path
-              d="M 1010 215 C 830 250, 700 305, 560 352 C 430 396, 220 428, -10 448"
+              d="M 945 105 C 855 150, 720 225, 575 300 C 440 370, 215 425, -10 455"
               fill="none"
               stroke="url(#dalet-linha-tempo)"
-              strokeWidth="4.5"
+              strokeWidth="5"
               strokeLinecap="round"
             />
-            {/* Nós das eras ao longo da linha, menores ao longe. */}
+            {/* Pontos brilhantes das eras ao longo da linha, menores
+                ao longe e maiores perto, como na referência. */}
             {ERAS.map((era, i) => {
               const t = i / Math.max(ERAS.length - 1, 1);
-              const x = 985 - t * 950;
-              const y = 222 + Math.pow(t, 1.35) * 218;
-              const r = 3 + t * 5;
+              const x = 930 - t * 905;
+              const y = 112 + Math.pow(t, 1.3) * 330;
+              const r = 2.5 + t * 6;
               return (
-                <circle
-                  key={era.id}
-                  cx={x}
-                  cy={y}
-                  r={r}
-                  fill={era.cor}
-                  stroke="#fff3cf"
-                  strokeWidth="1.6"
-                  opacity={0.55 + t * 0.45}
-                />
+                <g key={era.id}>
+                  <circle cx={x} cy={y} r={r * 2.6} fill="url(#dalet-horizonte)" />
+                  <circle
+                    cx={x}
+                    cy={y}
+                    r={r}
+                    fill="#fff3cf"
+                    stroke={era.cor}
+                    strokeWidth="2"
+                    opacity={0.65 + t * 0.35}
+                  />
+                </g>
               );
             })}
           </svg>
@@ -224,63 +259,61 @@ export function PerspectivaTempo({
               <article
                 key={evento.id}
                 aria-hidden={!central}
-                className="dalet-perspectiva-cartao absolute inset-x-2 top-3 mx-auto flex h-[calc(100%-24px)] w-auto max-w-[620px] flex-col overflow-hidden rounded-3xl border bg-white shadow-2xl sm:inset-x-4"
+                role={central ? 'button' : undefined}
+                tabIndex={central ? 0 : -1}
+                aria-label={
+                  central
+                    ? `${evento.titulo}, ${rotuloDataEvento(evento)}. Toque para abrir o assunto completo.`
+                    : undefined
+                }
+                className="dalet-perspectiva-cartao absolute inset-x-3 top-[15%] mx-auto flex h-[64%] w-auto max-w-[560px] cursor-pointer flex-col overflow-hidden rounded-3xl border bg-white shadow-2xl sm:inset-x-4"
                 style={{
                   transform: transformacao(delta, i),
                   transformOrigin: delta > 0 ? '85% 30%' : '50% 50%',
                   opacity:
-                    Math.abs(delta) > 2 ? 0 : central ? 1 : delta > 0 ? 0.66 : 0.5,
+                    Math.abs(delta) > 2 ? 0 : central ? 1 : delta > 0 ? 0.72 : 0.55,
                   zIndex: 30 - Math.abs(delta) * 5 + (delta > 0 ? 2 : 0),
-                  borderColor: `${era?.cor ?? '#8a6d3b'}66`,
+                  borderColor: `${era?.cor ?? '#8a6d3b'}88`,
                   pointerEvents: Math.abs(delta) > 1 ? 'none' : 'auto',
                 }}
                 onClick={() => {
-                  if (!central) onIndice(i);
+                  if (central) onAbrirEvento(evento);
+                  else onIndice(i);
+                }}
+                onKeyDown={(event) => {
+                  if (central && (event.key === 'Enter' || event.key === ' ')) {
+                    event.preventDefault();
+                    onAbrirEvento(evento);
+                  }
                 }}
               >
-                {central ? (
-                  <CartaoEventoTempo
-                    key={evento.id}
-                    evento={evento}
-                    capaPrioritaria
-                    onAbrirVersiculo={onAbrirVersiculo}
-                    onVerMapa={
-                      onVerMapa && (evento.rotaId || evento.lugares.length > 0)
-                        ? () => onVerMapa(evento)
-                        : undefined
-                    }
-                  />
-                ) : (
-                  <>
-                    <img
-                      src={imagemDoEvento(evento)}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="h-[190px] w-full shrink-0 object-cover sm:h-[230px]"
-                      style={{ objectPosition: focoDoEvento(evento) }}
-                    />
-                    <div className="min-w-0 p-4">
-                      <p
-                        className="text-[11px] font-bold uppercase tracking-wide"
-                        style={{ color: era?.cor ?? '#8a6d3b' }}
-                      >
-                        {era?.titulo} · {evento.data}
-                      </p>
-                      <h3 className="mt-1 text-lg font-bold leading-snug text-stone-900">
-                        {evento.titulo}
-                      </h3>
-                      <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-stone-400">
-                        {delta > 0
-                          ? 'Vem aí — toque para aproximar'
-                          : 'Já passou — toque para voltar'}
-                      </p>
-                    </div>
-                  </>
-                )}
+                {/* Card enxuto: só a imagem, o título e a data. */}
+                <img
+                  src={imagemDoEvento(evento)}
+                  alt=""
+                  loading={central ? 'eager' : 'lazy'}
+                  decoding="async"
+                  className="min-h-0 w-full flex-1 object-cover"
+                  style={{ objectPosition: focoDoEvento(evento) }}
+                />
+                <div className="min-w-0 shrink-0 px-4 py-3">
+                  <p
+                    className="text-[11px] font-bold uppercase tracking-wide"
+                    style={{ color: era?.cor ?? '#8a6d3b' }}
+                  >
+                    {era?.titulo} · {rotuloDataEvento(evento)}
+                  </p>
+                  <h3 className="mt-0.5 text-lg font-bold leading-snug text-stone-900 sm:text-xl">
+                    {evento.titulo}
+                  </h3>
+                </div>
               </article>
             );
           })}
+
+          <p className="pointer-events-none absolute inset-x-0 bottom-3 z-40 text-center text-xs font-semibold text-amber-100/90">
+            Toque no card para abrir o assunto
+          </p>
         </div>
 
         <div
@@ -296,7 +329,7 @@ export function PerspectivaTempo({
             className={`min-h-[48px] rounded-full px-4 text-sm font-bold disabled:opacity-40 ${
               expandido
                 ? 'bg-white/10 text-amber-100'
-                : 'border border-stone-300 bg-white text-stone-800'
+                : 'border border-amber-100/40 bg-black/45 text-amber-50'
             }`}
           >
             ← Anterior
@@ -304,7 +337,7 @@ export function PerspectivaTempo({
           <div className="text-center">
             <p
               className={`text-sm font-bold ${
-                expandido ? 'text-amber-100' : 'text-stone-800'
+                expandido ? 'text-amber-100' : 'text-amber-50'
               }`}
             >
               {indice + 1} de {total}
@@ -314,7 +347,7 @@ export function PerspectivaTempo({
               aria-pressed={avancoAutomatico}
               onClick={() => setAvancoAutomatico(!avancoAutomatico)}
               className={`min-h-[44px] px-2 text-xs font-bold underline ${
-                expandido ? 'text-amber-200' : 'text-emerald-800'
+                expandido ? 'text-amber-200' : 'text-amber-100'
               }`}
             >
               {avancoAutomatico ? 'Parar avanço automático' : 'Avançar sozinho'}
@@ -328,7 +361,7 @@ export function PerspectivaTempo({
             className={`min-h-[48px] rounded-full px-4 text-sm font-bold disabled:opacity-40 ${
               expandido
                 ? 'bg-white/10 text-amber-100'
-                : 'border border-stone-300 bg-white text-stone-800'
+                : 'border border-amber-100/40 bg-black/45 text-amber-50'
             }`}
           >
             Próximo →

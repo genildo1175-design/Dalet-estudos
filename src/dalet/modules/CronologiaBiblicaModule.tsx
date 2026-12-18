@@ -4,7 +4,7 @@ import type {
   EventoTempo,
   PonteLinhaTempo,
 } from '../linha-do-tempo/contracts';
-import { CartaoEventoTempo } from '../linha-do-tempo/CartaoEventoTempo';
+import { AssuntoEventoTempo } from '../linha-do-tempo/AssuntoEventoTempo';
 import { EVENTOS } from '../linha-do-tempo/dados';
 import { eraForMapId } from '../atlas/atlasTimeline';
 import type { JourneyMap, MapStop } from '../atlas/journeyMaps';
@@ -54,8 +54,8 @@ export default function CronologiaBiblicaModule({
     [onNavigateModule, onOpenContextPanel, onSelectTool],
   );
 
-  // Card específico do ponto tocado no mapa: o mesmo card flutuante
-  // da Perspectiva, aberto sobre o mapa (uma ficha só).
+  // Assunto do ponto tocado no mapa: o mesmo popup da Perspectiva
+  // (popup, tela cheia enciclopédia ou janela flutuante), uma ficha só.
   const [cardMapa, setCardMapa] = useState<EventoTempo | null>(null);
   const abrirCardParada = useCallback((stop: MapStop, journey: JourneyMap) => {
     const evento =
@@ -183,16 +183,12 @@ export default function CronologiaBiblicaModule({
             />
           </Suspense>
           {cardMapa ? (
-            <div className="absolute inset-x-2 bottom-16 z-40 flex max-h-[80%] flex-col overflow-hidden rounded-3xl border border-[#D8DFCE] bg-white shadow-2xl sm:inset-x-auto sm:bottom-3 sm:right-16 sm:w-[420px]">
-              <CartaoEventoTempo
-                key={cardMapa.id}
-                evento={cardMapa}
-                detalhesAbertos
-                capaPrioritaria
-                onAbrirVersiculo={abrirVersiculo}
-                onFechar={() => setCardMapa(null)}
-              />
-            </div>
+            <AssuntoEventoTempo
+              key={cardMapa.id}
+              evento={cardMapa}
+              onAbrirVersiculo={abrirVersiculo}
+              onFechar={() => setCardMapa(null)}
+            />
           ) : null}
         </div>
       ),

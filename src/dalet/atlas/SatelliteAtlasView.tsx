@@ -538,6 +538,9 @@ export function SatelliteAtlasView({
       if (animTocandoRef.current && animCameraRef.current) {
         map.easeTo({
           center: viajante,
+          // Desloca o centro para a direita/baixo: o viajante e os
+          // rótulos das paradas não ficam sob o painel de animação.
+          offset: window.innerWidth >= 640 ? [185, 55] : [0, 90],
           zoom: Math.max(map.getZoom(), 5.4),
           duration: 140,
           easing: (t: number) => t,
@@ -682,14 +685,18 @@ export function SatelliteAtlasView({
       ],
       {
         // Espaço para os controles de cima e o cartão inferior.
-        padding: wide
-          ? { top: 64, bottom: 96, left: 56, right: 72 }
-          : { top: 64, bottom: 96, left: 32, right: 72 },
+        padding: modoLinhaTempo
+          ? wide
+            ? { top: 210, bottom: 120, left: 392, right: 84 }
+            : { top: 230, bottom: 120, left: 36, right: 84 }
+          : wide
+            ? { top: 64, bottom: 96, left: 56, right: 72 }
+            : { top: 64, bottom: 96, left: 32, right: 72 },
         maxZoom: 7.8,
         duration: animate ? 650 : 0,
       },
     );
-  }, []);
+  }, [modoLinhaTempo]);
 
   const applyBasemap = useCallback((mode: BasemapMode) => {
     const map = mapRef.current;
@@ -1452,7 +1459,7 @@ export function SatelliteAtlasView({
 
         {modoLinhaTempo ? (
           <div
-            className="absolute left-3 top-3 z-30 w-[min(350px,calc(100%-92px))] rounded-2xl border border-black/10 bg-white/95 p-3 shadow-xl backdrop-blur"
+            className="absolute left-3 top-3 z-30 w-[min(322px,calc(100%-92px))] rounded-2xl border border-black/10 bg-white/95 p-2.5 shadow-xl backdrop-blur"
             onClick={(event) => event.stopPropagation()}
           >
             <style>{`@keyframes dalet-viajante-pulso{0%{transform:scale(0.55);opacity:0.7}70%{transform:scale(1.5);opacity:0}100%{transform:scale(1.5);opacity:0}}.dalet-viajante-anel{animation:dalet-viajante-pulso 1.6s ease-out infinite}@media (prefers-reduced-motion: reduce){.dalet-viajante-anel{animation:none}}`}</style>
@@ -1462,7 +1469,7 @@ export function SatelliteAtlasView({
                   Animação da rota · {era.shortLabel}
                 </p>
                 <div
-                  className="mt-1.5 flex flex-wrap gap-1.5"
+                  className="mt-1.5 flex flex-nowrap gap-1.5 overflow-x-auto pb-1"
                   role="group"
                   aria-label="Escolher a rota para animar"
                 >
@@ -1569,7 +1576,7 @@ export function SatelliteAtlasView({
                     </button>
                   ) : null}
                 </div>
-                <div className="mt-1 max-h-[30dvh] overflow-y-auto rounded-xl bg-stone-50 p-2.5">
+                <div className="mt-1 max-h-[17dvh] overflow-y-auto rounded-xl bg-stone-50 p-2.5">
                   <p className="text-sm font-bold text-stone-900">
                     {animParadaIdx + 1} de {animJourney.stops.length} · {animParada.name}
                     {animParada.trecho === 'mar' ? ' · trecho de mar' : ''}

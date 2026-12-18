@@ -16,8 +16,8 @@ import type {
 import { ERAS, EVENTOS, MAPA_IDS_ANTIGOS } from './dados';
 import { filtrarEventos, resolverEvento } from './motor';
 import { PerspectivaTempo } from './PerspectivaTempo';
-import { CartaoEventoTempo } from './CartaoEventoTempo';
-import { CAPA_MODULO } from './imagens';
+import { AssuntoEventoTempo } from './AssuntoEventoTempo';
+import { FUNDO_TEMPO } from './imagens';
 
 const CHAVE_MODELO = 'dalet-linha-tempo-modelo-v1';
 
@@ -97,22 +97,21 @@ export function LinhaDoTempoView({
   };
 
   return (
-    <div className="mx-auto w-full max-w-[1440px] overflow-x-hidden px-2 py-4 sm:px-5">
-      <figure className="relative mb-4 overflow-hidden rounded-3xl">
-        <img
-          src={CAPA_MODULO}
-          alt="Painéis cinematográficos das eras da história bíblica"
-          loading="lazy"
-          decoding="async"
-          className="h-[132px] w-full object-cover sm:h-[168px]"
-        />
-      </figure>
+    <div
+      className="relative mx-auto w-full max-w-[1440px] overflow-x-hidden rounded-3xl px-2 py-4 sm:px-5"
+      style={{
+        backgroundImage: `linear-gradient(rgba(23,18,8,0.78), rgba(23,18,8,0.62) 38%, rgba(23,18,8,0.86)), url(${FUNDO_TEMPO})`,
+        backgroundSize: 'cover',
+        backgroundPosition: '50% 42%',
+        backgroundAttachment: 'fixed',
+      }}
+    >
       <header className="space-y-2">
-        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8B6B2B]">
+        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-300">
           Da criação aos dias de hoje
         </p>
-        <h2 className="text-2xl font-bold text-[#24301D]">Linha do Tempo Bíblica</h2>
-        <p className="max-w-[760px] text-sm leading-relaxed text-[#374151]">
+        <h2 className="text-2xl font-bold text-amber-50">Linha do Tempo Bíblica</h2>
+        <p className="max-w-[760px] text-sm leading-relaxed text-amber-50/90">
           Patriarcas, juízes, reis, profetas, guerras, o exílio e o
           retorno, Jesus, a igreja em Atos, a Reforma e os dias de hoje —
           no mapa, com as rotas animadas, ou em perspectiva, card a card.
@@ -140,7 +139,7 @@ export function LinhaDoTempoView({
             className={`inline-flex h-[48px] items-center justify-center rounded-xl px-3 text-sm font-bold ${
               modelo === id
                 ? 'bg-[#2C3B24] text-white'
-                : 'border border-[#C9D2C0] bg-white text-[#24301D]'
+                : 'border border-amber-100/40 bg-black/45 text-amber-50'
             }`}
           >
             {rotulo}
@@ -172,7 +171,7 @@ export function LinhaDoTempoView({
           className={`inline-flex h-[44px] shrink-0 items-center rounded-full px-4 text-sm font-semibold ${
             eraId === 'todas'
               ? 'bg-[#2C3B24] text-white'
-              : 'border border-[#C9D2C0] bg-white'
+              : 'border border-amber-100/40 bg-black/45 text-amber-50'
           }`}
         >
           Todas as eras
@@ -186,7 +185,7 @@ export function LinhaDoTempoView({
             className={`inline-flex h-[44px] shrink-0 items-center rounded-full px-4 text-sm font-semibold ${
               eraId === era.id
                 ? 'text-white'
-                : 'border border-[#C9D2C0] bg-white'
+                : 'border border-amber-100/40 bg-black/45 text-amber-50'
             }`}
             style={eraId === era.id ? { backgroundColor: era.cor } : undefined}
           >
@@ -195,10 +194,10 @@ export function LinhaDoTempoView({
         ))}
       </div>
 
-      <section className="mt-2 rounded-2xl border border-[#E5E7EB] bg-[#FBFBF7] p-1.5 sm:p-3">
+      <section className="mt-2 rounded-2xl border border-amber-100/25 bg-black/35 p-1.5 sm:p-3">
         {modelo === 'mapa' ? (
           <>
-            <p className="mb-2 px-1 text-sm text-[#4B5563]">
+            <p className="mb-2 px-1 text-sm text-amber-50/90">
               Todas as rotas no mapa, cada uma na sua cor: Abraão, o
               Êxodo, Jesus e as viagens de Paulo. Escolha uma rota para
               animar, com a câmera acompanhando, e toque num ponto para
@@ -221,20 +220,14 @@ export function LinhaDoTempoView({
             eventos={eventos}
             indice={indicePerspectiva}
             onIndice={setIndicePerspectiva}
-            onAbrirVersiculo={ponte.abrirVersiculo}
-            onVerMapa={(evento) => {
-              setSelecionado(evento);
-              if (evento.rotaId) setRotaId(evento.rotaId);
-              setMapaNonce((n) => n + 1);
-              trocarModelo('mapa');
-            }}
+            onAbrirEvento={abrirEvento}
           />
         )}
       </section>
 
       {/* Lista de eventos do filtro */}
       <section className="mt-5" aria-label="Eventos da linha do tempo">
-        <h3 className="text-base font-bold text-[#24301D]">
+        <h3 className="text-base font-bold text-amber-50">
           {eraId !== 'todas' ? eraPorId.get(eraId)?.titulo : 'Todos os eventos'}
         </h3>
         {eventos.length === 0 ? (
@@ -274,30 +267,25 @@ export function LinhaDoTempoView({
         )}
       </section>
 
-      {/* Ficha completa: o mesmo card flutuante, aberto */}
+      {/* Assunto aberto: popup, tela cheia enciclopédia ou janela
+          flutuante, como o usuário deixou. */}
       {selecionado && (
-        <section
-          className="mt-5 flex max-h-[86dvh] flex-col overflow-hidden rounded-3xl border border-[#D8DFCE] bg-white shadow-xl"
-          aria-label={`Ficha: ${selecionado.titulo}`}
-        >
-          <CartaoEventoTempo
-            key={selecionado.id}
-            evento={selecionado}
-            detalhesAbertos
-            capaPrioritaria
-            onAbrirVersiculo={ponte.abrirVersiculo}
-            onFechar={() => setSelecionado(null)}
-            onVerMapa={
-              selecionado.rotaId || selecionado.lugares.length > 0
-                ? () => {
-                    if (selecionado.rotaId) setRotaId(selecionado.rotaId);
-                    setMapaNonce((n) => n + 1);
-                    trocarModelo('mapa');
-                  }
-                : undefined
-            }
-          />
-        </section>
+        <AssuntoEventoTempo
+          key={selecionado.id}
+          evento={selecionado}
+          onAbrirVersiculo={ponte.abrirVersiculo}
+          onFechar={() => setSelecionado(null)}
+          onVerMapa={
+            selecionado.rotaId || selecionado.lugares.length > 0
+              ? () => {
+                  if (selecionado.rotaId) setRotaId(selecionado.rotaId);
+                  setMapaNonce((n) => n + 1);
+                  setSelecionado(null);
+                  trocarModelo('mapa');
+                }
+              : undefined
+          }
+        />
       )}
     </div>
   );

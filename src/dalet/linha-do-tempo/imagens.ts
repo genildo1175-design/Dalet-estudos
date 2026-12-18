@@ -12,9 +12,13 @@
  *
  * Cada capa tem ponto focal (object-position): se a imagem tem
  * rosto, o rosto aparece inteiro no card, no celular e na web —
- * diminui a imagem em vez de cortar o rosto.
+ * diminui a imagem em vez de cortar o rosto. Abraão, Davi e Paulo
+ * (de costas) são recortes largos com fundo desfocado da própria
+ * cena: o rosto inteiro, com folga acima da cabeça, cabe na capa
+ * larga do card sem a testa encostar na margem (18 dez 2026).
  */
 import capaModulo from '../../assets/images/linha-do-tempo/era-capa.webp';
+import fundoTempo from '../../assets/images/linha-do-tempo/fundo-tempo.webp';
 import criacao from '../../assets/images/linha-do-tempo/era-criacao.webp';
 import eden from '../../assets/images/linha-do-tempo/era-eden.webp';
 import patriarcas from '../../assets/images/linha-do-tempo/era-patriarcas.webp';
@@ -43,6 +47,15 @@ import eventoPentecostes from '../../assets/images/linha-do-tempo/evento-penteco
 import eventoSansao from '../../assets/images/linha-do-tempo/evento-sansao.webp';
 
 export const CAPA_MODULO: string = capaModulo;
+
+/**
+ * Fundo da tela da Linha do Tempo: a cena dourada de Genildo
+ * ("A história da redenção") editada sem os dizeres — sem título,
+ * sem rótulos e sem a linha horizontal da imagem; quem manda é a
+ * linha em perspectiva desenhada pelo aplicativo, sobre overlay
+ * escuro para leitura. WebP leve, carrega uma vez.
+ */
+export const FUNDO_TEMPO: string = fundoTempo;
 
 export const IMAGEM_POR_ERA: Record<string, string> = {
   criacao,
@@ -84,18 +97,18 @@ export const IMAGEM_POR_EVENTO: Record<string, string> = {
  */
 export const FOCO_POR_ERA: Record<string, string> = {
   criacao: '50% 38%',
-  patriarcas: '50% 18%',
-  exodo: '50% 16%',
+  patriarcas: '50% 42%',
+  exodo: '50% 12%',
   conquista: '42% 42%',
   juizes: '30% 30%',
-  monarquia: '50% 22%',
+  monarquia: '50% 42%',
   reinos: '50% 45%',
   profetas: '38% 38%',
   exilio: '50% 42%',
   retorno: '50% 45%',
   intertestamentario: '50% 40%',
   jesus: '72% 42%',
-  atos: '50% 20%',
+  atos: '50% 40%',
   'igreja-antiga': '50% 35%',
   'idade-media': '50% 40%',
   reforma: '35% 40%',

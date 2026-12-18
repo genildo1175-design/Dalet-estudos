@@ -5248,3 +5248,80 @@ linha da perspectiva sem profundidade de verdade. Correção preparada
   e 4 recortes) entram por upload de arquivos na publicação, como
   as 19 anteriores. Publicação aprovada por Genildo em 18 dez 2026
   às 01:36 -03.
+
+### Correção do rosto, da linha e do painel — preparada localmente (18 dez 2026, 02:12)
+
+- Verificação ao vivo em computador 1600 × 683 achou: testa do
+  Abraão cortada na capa, horizonte da linha escondido atrás do
+  card e painel de animação tapando rótulos de paradas no mapa.
+- **Rostos refeitos** a partir das imagens originais de Genildo, em
+  recorte largo com fundo desfocado da própria cena, rosto inteiro
+  com folga acima da cabeça e sem texto do pôster: Abraão
+  (Patriarcas, 31 KB), Davi (Monarquia, 44 KB — os olhos também
+  estavam cortados) e Paulo de costas (Atos, 16 KB — saía texto do
+  pôster). Auditoria das demais capas com pessoa: Moisés, Sansão e
+  cenas distantes já mostravam o rosto inteiro; só o foco do Êxodo
+  subiu para dar mais folga. Conferência visual dos recortes feita
+  simulando a capa do card na web e no celular.
+- **Linha do horizonte visível:** ponto de fuga com brilho no canto
+  superior direito, acima e ao lado do card; a linha nasce ali,
+  curva com profundidade até o meio da tela e segue para a
+  esquerda, nós das eras menores ao longe; cards de trás menores e
+  mais altos rumo ao horizonte. Card da frente desceu um pouco para
+  o horizonte aparecer, sem corte no celular.
+- **Painel do mapa compacto** (322px, rotas em faixa única rolável,
+  detalhe mais baixo) e câmera/enquadramento deslocados no modo
+  Linha do Tempo para os rótulos da rota não ficarem sob o painel;
+  Atlas fora desse modo sem mudança.
+- **Provas e limites honestos:** prova da Linha do Tempo ampliada
+  (rosto com folga, horizonte visível, painel fora dos rótulos) e
+  `npm run check` inteiro verde. **Não testado:** o celular de
+  Genildo. Os 3 recortes novos entram por upload de arquivos na
+  publicação, substituindo os de mesmo nome. Preparado localmente,
+  aguardando aprovação dele para publicar; nada enviado ao GitHub,
+  sem deploy e sem SQL nesta etapa.
+
+### Fundo da tela, card enxuto e assunto em popup/tela cheia/janela flutuante — preparado localmente (18 dez 2026, 02:34)
+
+- Pedido de Genildo com a imagem "Linha do Tempo Bíblica — A
+  história da redenção" (arca, pirâmides, Golias e Davi, cruzes e
+  túmulo, linha horizontal embaixo com pontos e rótulos das eras):
+  a imagem vira fundo da tela sem os dizeres, a linha horizontal
+  sai e quem manda é a linha em perspectiva do aplicativo.
+- **Fundo tratado:** edição da imagem dele removendo título,
+  rótulos, datas, ícones e a faixa inferior inteira, estendendo a
+  cena dourada; `fundo-tempo.webp` 1600×900, 196 KB, carrega uma
+  vez. Fundo da tela inteira com overlay escuro (gradiente) e da
+  cena da Perspectiva; textos da tela em tom claro sobre o fundo.
+- **Linha em perspectiva sobre o fundo:** nasce lá do fundo, no
+  horizonte à direita com brilho, curva com profundidade até o
+  meio da tela; cards pequenos ao longe aumentando ao aproximar,
+  cada ponto brilhante da linha é um card, passados saem
+  alternadamente para os lados, próximo vem atrás, card da frente
+  para e espera (avanço automático só se ligar).
+- **Card enxuto:** só imagem, título do assunto e data da era/tempo
+  — sem resumo nem botões. Não ocupa a tela toda em cima e embaixo
+  (topo em 15%, altura de 64% da cena): sobra respiro mostrando o
+  fundo e a linha. Rosto inteiro nas capas e card inteiro no
+  celular continuam valendo.
+- **Clique abre o assunto** (`AssuntoEventoTempo.tsx`, substitui o
+  card antigo): popup dentro da tela com imagem e todo o assunto
+  sem truncar (detalhe, curiosidades, simultâneo, guerra,
+  profecia, pessoas, lugares, referências para o Leitor, "Ver no
+  mapa"), rolagem interna, fechar devolve à linha no mesmo ponto;
+  no mapa, tocar num ponto abre o mesmo popup. Dois modos a mais,
+  por botões claros e com a escolha persistida
+  (`dalet-linha-tempo-assunto-modo-v1`): **tela cheia enciclopédia**
+  (página cheia, imagem grande no topo, texto completo em seções)
+  e **janela flutuante** (arrastável pelo título, redimensionável
+  pela quina, minimizável, sem perder a linha atrás).
+- Mantidos: mapa único do Atlas com as 7 rotas animáveis e tela
+  cheia, 17 eras, busca/filtro, dados completos, sem bastidores.
+- **Provas e limites honestos:** prova da Linha do Tempo ampliada
+  (fundo sem texto com overlay, card enxuto com respiro, popup,
+  enciclopédia, janela flutuante, persistência do modo) e
+  `npm run check` inteiro verde. **Não testado:** o celular de
+  Genildo (arrastar a janela com o dedo, popup e card no aparelho
+  só o olho dele prova). O fundo novo entra por upload de arquivo
+  na publicação, como as capas. Publicação de tudo aprovada por
+  Genildo em 18 dez 2026 às 02:37 -03.
