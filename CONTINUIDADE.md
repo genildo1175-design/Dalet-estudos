@@ -5613,3 +5613,77 @@ linha da perspectiva sem profundidade de verdade. Correção preparada
   web e o celular de Genildo além do relato que motivou — a
   visão do fundo acima da faixa e o card sem branco no aparelho
   só o olho dele prova.
+
+### Web na primeira tela, mapa limpo e rapidez — preparado localmente (18 dez 2026, 12:04 -03)
+
+- Pedidos de Genildo a partir de prints da web: a imagem abria
+  cortada; tirar o texto de apresentação também na web e diminuir
+  fontes/tamanhos para caber tudo ao abrir, do "Da criação aos
+  dias de hoje" até os controles de velocidade. Mapa lento e sem
+  abrir em tela cheia; dois cards sobre o mapa com função
+  parecida — o de baixo desaparece e a animação de rota fica bem
+  discreta. Rapidez extrema de toda a cronologia e a pergunta:
+  o mapa é um módulo isolado, separado do core?
+- **Primeira tela web:** texto de apresentação removido nos dois
+  modelos; título, alternância, busca e chips de era contidos na
+  web (40/40/36px) e cena dos cards com altura pela tela
+  (`clamp(300px, 100dvh-420px, 440px)`), mapa com altura pela
+  tela (`clamp(380px, 100dvh-380px, 620px)`, antes 76dvh com
+  mínimo de 520px). Orçamento em 800px de altura útil: ~660px do
+  título aos controles.
+- **Tela cheia do mapa:** causa achada no código — a altura era
+  percentual (`h-full`) sem pai com altura definida, e o mapa
+  colapsava dentro da tela cheia, que parecia não abrir. Altura
+  explícita no contêiner (`100dvh`) e raiz do mapa com altura
+  cheia; botão de sair claro sobre o mapa, controles dentro.
+- **Mapa limpo:** a folha inferior (card de baixo com deslize e
+  chips de era) não existe mais no modo Linha do Tempo — no
+  Atlas ela continua. Um controle só, discreto e recolhível
+  (288px): era em lista, rotas, tocar/pausar, progresso,
+  velocidade −/+ e parada com referência; sem o parágrafo de
+  detalhe (a ficha abre ao tocar no ponto) e sem o botão de
+  rotas duplicado da margem. Era escolhida no mapa volta para o
+  filtro da vista: uma escolha só.
+- **Rapidez, causas medidas no código:** (1) a animação da rota
+  atualizava o estado a cada quadro (~60/s), re-renderizando a
+  vista inteira do mapa; agora o estado atualiza ~10/s, a linha
+  ~30/s e a câmera a cada ~120ms. (2) Cada parada da animação
+  recriava os ~80 marcadores HTML das cidades; agora só o ponto
+  da parada muda de destaque. (3) Canvas do mapa com teto de
+  resolução 1,5x (antes a densidade cheia da tela) e altura
+  menor: numa tela de 1200px, de ~3,1 milhões para ~1,2 milhão
+  de pixels desenhados (estimativa). (4) Cards: atualização a
+  ~30 quadros/s, nenhum quadro rodando pausado e pausa fora da
+  tela; fundo sem `background-attachment: fixed` (repintura na
+  rolagem). Pedaços medidos antes/depois: módulo da cronologia
+  87.659 → 87.602 bytes (gzip 30.401 → 30.342); vista do mapa
+  53.007 → 53.789 (gzip 16.493 → 16.778, o controle discreto);
+  MapLibre 1.124.945 (gzip 304.302) + worker 524.620 (gzip
+  150.855), só baixados no modelo Mapa, preguiçosos e
+  compartilhados com o Atlas — nos Cards, nada de mapa carrega.
+- **Isolamento (resposta a Genildo):** a pasta
+  `src/dalet/linha-do-tempo/` é isolada — só importa React, os
+  próprios arquivos e as imagens; nada de core, Atlas, Leitor ou
+  banco, com cerca de fronteiras conferindo. O mapa NÃO é
+  isolado nem duplicado: por decisão dele (18 dez 2026, um mapa
+  só), o adaptador `modules/CronologiaBiblicaModule.tsx` entrega
+  o mesmo `SatelliteAtlasView` do Atlas (MapLibre), que importa
+  dados do Atlas e utilidades do core (persistência/destinos).
+  Significa: o peso do MapLibre é pago uma vez e compartilhado,
+  correções no mapa valem para Atlas e Linha do Tempo juntos, e
+  a cronologia em si (dados/cards/ficha) continua leve e
+  separada. Isolar mais sem duplicar mapa seria extrair o motor
+  do Atlas para uma pasta própria com contrato fino — opção
+  separada, sem aprovação, ganho sobretudo de manutenção.
+- Mantido o desenho aprovado: cards embaixo sem branco, margens
+  cheias no celular, botões juntinhos, dois cards no celular,
+  movimento/velocidade/pausa, popup/enciclopédia/janela
+  flutuante, 7 rotas animáveis, eras/busca/filtro, dados
+  completos, sem bastidores, persistência, rosto inteiro.
+- **Provas e limites honestos:** prova da Linha do Tempo em 135
+  verificações e `npm run check` inteiro verde. Publicação
+  aprovada por Genildo em 18 dez 2026 às 12:10 -03. **Não
+  testado:** a web e o celular de Genildo — primeira tela sem
+  rolar, tela cheia do mapa e a rapidez no aparelho fraco só o
+  olho e o uso dele provam; os números são do código e do build
+  local, não medição no aparelho.

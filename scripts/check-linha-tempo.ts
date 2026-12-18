@@ -162,7 +162,7 @@ check('animação profissional no mapa: controles completos',
   atlas.includes('Aumentar velocidade') &&
   atlas.includes('Progresso da rota') &&
   atlas.includes('Retomar câmera') &&
-  atlas.includes('abrir no Leitor'));
+  atlas.includes('· Leitor'));
 check('animação: linha se desenhando, câmera, viajante e parada acesa',
   atlas.includes('dalet-animacao-brilho') &&
   atlas.includes('dalet-animacao-contorno') &&
@@ -232,8 +232,9 @@ check('dados locais síncronos: sem espera de rede nem carregamento',
   !vista.includes('useEffect(() => {\n    let cancelled') &&
   !vista.includes('isLoading') &&
   vista.includes('filtrarEventos(EVENTOS'));
-check('alvos de toque de pelo menos 44px nos controles',
-  (vista.match(/h-\[44px\]|h-\[48px\]/g) ?? []).length >= 4 &&
+check('alvos de toque contidos: 40px no celular, chips de 36px na web',
+  (vista.match(/h-\[40px\]/g) ?? []).length >= 3 &&
+  vista.includes('sm:h-[36px]') &&
   ((perspectiva + cartao).match(/h-\[44px\]|min-h-\[44px\]|min-h-\[48px\]/g) ?? []).length >= 4 &&
   (atlas.match(/h-\[44px\]/g) ?? []).length >= 4);
 check('prova ligada no npm run check',
@@ -280,8 +281,8 @@ check('leveza de imagem: atual já, seguinte pré-carregado, resto preguiçoso',
   perspectiva.includes('imagemDoEvento(seguinte)') &&
   perspectiva.includes("loading={principal ? 'eager' : 'lazy'}"));
 check('sobreposições corrigidas: animação acima, seletor sem cobrir a rota, rodapé inteiro',
-  atlas.includes('top-3 z-30 w-[min(322px') &&
-  atlas.includes("modoLinhaTempo ? '204px'") &&
+  atlas.includes('z-30 w-[min(288px') &&
+  atlas.includes('{!modoLinhaTempo ? (') &&
   atlas.includes('whitespace-normal break-words') &&
   !perspectiva.includes('stroke="#e9bc4f"'));
 check('sem texto embutido novo: capas são recortes/geradas sem letra e o texto é do app',
@@ -326,7 +327,7 @@ check('todas as rotas animáveis pelo seletor da animação',
 check('indicador da animação acompanha a parada tocada',
   atlas.includes('sincronizarAnimacaoComParada') &&
   atlas.includes('animProgressoRef.current = fracao'));
-check('uma ficha só no mapa: folha inferior só com as eras no modo linha do tempo',
+check('uma ficha só no mapa: sem folha inferior no modo linha do tempo',
   atlas.includes("!modoLinhaTempo && (sheetExpanded") &&
   adaptador.includes('<AssuntoEventoTempo'));
 check('barra de modos do assunto sempre visível, fora da rolagem',
@@ -361,11 +362,11 @@ check('vizinhos lado a lado, menores e apagados, sem giro',
   perspectiva.includes('Math.abs(deslocamento) < alcance') &&
   !perspectiva.includes('rotateY'));
 check('painel do mapa compacto e câmera fora da zona dos rótulos',
-  atlas.includes('w-[min(322px,calc(100%-92px))]') &&
-  atlas.includes('flex-nowrap gap-1.5 overflow-x-auto') &&
-  atlas.includes('max-h-[17dvh]') &&
-  atlas.includes('left: 392') &&
-  atlas.includes('offset: window.innerWidth >= 640 ? [185, 55] : [0, 90]'));
+  atlas.includes('w-[min(288px,calc(100%-84px))]') &&
+  atlas.includes('flex flex-nowrap gap-1 overflow-x-auto') &&
+  !atlas.includes('max-h-[17dvh]') &&
+  atlas.includes('left: 316') &&
+  atlas.includes('offset: window.innerWidth >= 640 ? [150, 40] : [0, 70]'));
 
 /* Fundo, card enxuto e assunto aberto (18 dez 2026, 02:34) */
 check('fundo da tela: cena de Genildo sem dizeres, com overlay escuro',
@@ -373,7 +374,7 @@ check('fundo da tela: cena de Genildo sem dizeres, com overlay escuro',
   imagens.includes('FUNDO_TEMPO') &&
   imagens.includes('sem os dizeres') &&
   vista.includes('FUNDO_TEMPO') &&
-  vista.includes('backgroundAttachment') &&
+  !vista.includes('backgroundAttachment') &&
   perspectiva.includes('FUNDO_TEMPO') &&
   perspectiva.includes('from-[#171208]/86'));
 check('fundo visível atrás dos cards: imagem e overlay, sem diagonal',
@@ -527,16 +528,15 @@ check('orçamento mobile da faixa em 320/360/390/430px, sem rolagem horizontal',
   vista.includes('overflow-x-hidden'));
 
 /* Prints do celular: cabeçalho enxuto, horizontal 2D, controles (18 dez 2026, 11:19) */
-check('cabeçalho enxuto no celular: apresentação só na web, cena ganha a tela',
-  vista.includes('Primeira tela do celular sem rolagem') &&
-  vista.includes('hidden max-w-[760px]') &&
-  vista.includes('sm:block') &&
-  vista.includes('text-base font-bold leading-tight text-amber-50 sm:text-2xl'));
+check('cabeçalho enxuto no celular e na web: sem apresentação, cena ganha a tela',
+  vista.includes('Primeira tela sem rolagem no celular e na web') &&
+  !vista.includes('hidden max-w-[760px]') &&
+  vista.includes('text-base font-bold leading-tight text-amber-50 sm:text-xl'));
 check('alternância, busca e eras contidas no celular',
   vista.includes("['perspectiva', 'Cards']") &&
   vista.includes('h-[40px] items-center justify-center rounded-xl px-2 text-xs') &&
   vista.includes('placeholder="Buscar na linha do tempo…"') &&
-  vista.includes('px-2.5 text-[11px] font-semibold sm:h-[44px] sm:px-4 sm:text-sm'));
+  vista.includes('px-2.5 text-[11px] font-semibold sm:h-[36px] sm:px-3 sm:text-xs'));
 check('sem a linha brilhosa diagonal: fundo visível, linha só ligando os cards',
   !perspectiva.includes('<svg') &&
   !perspectiva.includes('dalet-horizonte') &&
@@ -550,7 +550,7 @@ check('passagem horizontal 2D contínua, com velocidade e pausa na tela',
   perspectiva.includes("'dalet-linha-tempo-velocidade-v1'"));
 check('cards menores lado a lado, principal em destaque sem ocupar a tela',
   perspectiva.includes('larguraCard') &&
-  perspectiva.includes('sm:h-[440px]') &&
+  perspectiva.includes('sm:h-[clamp(300px,calc(100dvh-420px),440px)]') &&
   perspectiva.includes('aspect-[16/9]') &&
   perspectiva.includes('h-[224px]'));
 check('controles numa fileira só, alinhados, fonte de celular',
@@ -617,7 +617,7 @@ check('primeira tela do celular: título até os controles sem rolar',
   // + cena 224 + controles 40 = 442px de conteúdo; mesmo somando
   // barras do aplicativo e do navegador (~180px), cabe em 640px
   8 + 20 + 40 + 40 + 40 + 6 + 6 + 6 + 4 + 8 + 224 + 40 + 180 <= 640 &&
-  vista.includes('Primeira tela do celular sem rolagem') &&
+  vista.includes('Primeira tela sem rolagem no celular e na web') &&
   vista.includes('text-base font-bold leading-tight') &&
   vista.includes('h-[40px] items-center justify-center rounded-xl px-2 text-xs') &&
   vista.includes('h-[40px] w-full max-w-full') &&
@@ -674,7 +674,7 @@ check('data do card sem reticências no celular e botão Tela cheia sem tapar o 
 
 /* Cards na parte inferior, sem branco no card (18 dez 2026, 11:46) */
 check('web: faixa dos cards na parte inferior, fundo visível acima',
-  perspectiva.includes('sm:h-[440px]') &&
+  perspectiva.includes('sm:h-[clamp(300px,calc(100dvh-420px),440px)]') &&
   perspectiva.includes("'bottom-[26px] sm:bottom-[34px]'") &&
   perspectiva.includes('PARTE INFERIOR da cena') &&
   perspectiva.includes('espaço livre maior acima') &&
@@ -712,5 +712,51 @@ check('linha ligando na altura da faixa inferior, atrás dos cards',
   perspectiva.includes("'bottom-[90px] sm:bottom-[112px]'") &&
   perspectiva.includes("'bottom-[160px] sm:bottom-[182px]'") &&
   perspectiva.includes('rgba(233,188,79,0.8)'));
+
+/* Web na primeira tela, mapa limpo e rapidez (18 dez 2026, 12:04) */
+check('web sem texto de apresentação, do título aos controles sem rolar',
+  !vista.includes('Patriarcas, juízes, reis, profetas, guerras, o exílio') &&
+  !vista.includes('Todas as rotas no mapa, cada uma na sua cor') &&
+  vista.includes('Da criação aos dias de hoje') &&
+  vista.includes('sm:text-xl') &&
+  vista.includes('sm:h-[40px] sm:px-3 sm:text-[13px]') &&
+  vista.includes('sm:h-[36px] sm:px-3 sm:text-xs') &&
+  perspectiva.includes('sm:h-[clamp(300px,calc(100dvh-420px),440px)]') &&
+  52 + 40 + 40 + 36 + 32 + 380 + 44 + 36 <= 800);
+check('mapa limpo: um controle discreto e recolhível, sem card de baixo',
+  atlas.includes('Um controle só, bem discreto e recolhível') &&
+  atlas.includes('animPainelAberto') &&
+  atlas.includes('Recolher o controle da rota') &&
+  atlas.includes('id="dalet-era-mapa"') &&
+  atlas.includes('{!modoLinhaTempo ? (') &&
+  !atlas.includes('Animação da rota ·') &&
+  atlas.includes("btn.id !== 'rotas'") &&
+  vista.includes('onEraSelecionada') &&
+  adaptador.includes('onEraSelecionada={pedido.onEraSelecionada}'));
+check('tela cheia do mapa com altura explícita, sem colapsar',
+  adaptador.includes('h-[100dvh] w-full bg-[#eef3ea]') &&
+  adaptador.includes('colapsava dentro da tela cheia') &&
+  atlas.includes('<div className="h-full w-full">') &&
+  adaptador.includes('Sair da tela cheia'));
+check('rapidez do mapa: menos trabalho por quadro e canvas contido',
+  atlas.includes('pixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)') &&
+  atlas.includes('animUltimoEstadoRef') &&
+  atlas.includes('>= 100 || novo >= 1') &&
+  atlas.includes('animUltimoDesenhoRef') &&
+  atlas.includes('animUltimaCameraRef') &&
+  atlas.includes('markerDotsRef') &&
+  !atlas.includes('uniqueStops, basemap, mapReady, selected, zoomLevel'));
+check('rapidez dos cards: pausa fora da tela e metade das atualizações',
+  perspectiva.includes('IntersectionObserver') &&
+  perspectiva.includes('cenaVisivel') &&
+  perspectiva.includes('agora - ultimoDesenho < 32') &&
+  perspectiva.includes('!tocando && alvoRef.current === null') &&
+  !vista.includes('backgroundAttachment'));
+check('mapa só carrega no modelo Mapa, preguiçoso e compartilhado',
+  adaptador.includes('lazy(() =>') &&
+  adaptador.includes("import('../atlas/SatelliteAtlasView')") &&
+  vista.includes("modelo === 'mapa'") &&
+  !textosPasta.includes('maplibre') &&
+  !textosPasta.includes('SatelliteAtlasView'));
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

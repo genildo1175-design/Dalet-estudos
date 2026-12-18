@@ -88,6 +88,8 @@ export interface PedidoMapaTempo {
   eraId: string;
   rotaId: string | null;
   nonce: number;
+  /** Era escolhida no controle do mapa, de volta para o filtro. */
+  onEraSelecionada?: (eraId: string) => void;
 }
 
 export interface LinhaDoTempoProps {

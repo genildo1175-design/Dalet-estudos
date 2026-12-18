@@ -126,32 +126,26 @@ export function LinhaDoTempoView({
         backgroundImage: `linear-gradient(rgba(23,18,8,0.86), rgba(23,18,8,0.72) 38%, rgba(23,18,8,0.92)), url(${FUNDO_TEMPO})`,
         backgroundSize: 'cover',
         backgroundPosition: '50% 42%',
-        backgroundAttachment: 'fixed',
       }}
     >
-      {/* Primeira tela do celular sem rolagem (print de Genildo):
-          do título aos botões de pausar/acelerar tudo aparece ao
-          abrir — título menor, botões de cima menores, busca e
-          eras contidas e cena mais baixa. A apresentação completa
-          só aparece na web; a lista de eventos rola depois. */}
-      <header className="space-y-0.5 sm:space-y-2">
+      {/* Primeira tela sem rolagem no celular e na web (prints de
+          Genildo, 18 dez 2026): do "Da criação aos dias de hoje" e
+          do título até os controles de velocidade tudo aparece ao
+          abrir — sem texto de apresentação, fontes e botões
+          contidos e cena com altura pela tela. A lista de eventos
+          rola depois. */}
+      <header className="space-y-0.5 sm:space-y-0">
         <p className="hidden text-[11px] font-bold uppercase tracking-[0.16em] text-amber-300 sm:block">
           Da criação aos dias de hoje
         </p>
-        <h2 className="text-base font-bold leading-tight text-amber-50 sm:text-2xl">
+        <h2 className="text-base font-bold leading-tight text-amber-50 sm:text-xl">
           Linha do Tempo Bíblica
         </h2>
-        <p className="hidden max-w-[760px] text-sm leading-relaxed text-amber-50/90 sm:block">
-          Patriarcas, juízes, reis, profetas, guerras, o exílio e o
-          retorno, Jesus, a igreja em Atos, a Reforma e os dias de hoje —
-          no mapa, com as rotas animadas, ou nos cards, um ao lado do
-          outro.
-        </p>
       </header>
 
       {/* Dois modelos, escolha persistida */}
       <div
-        className="mt-1.5 grid grid-cols-2 gap-1.5 sm:mt-4 sm:gap-2"
+        className="mt-1.5 grid grid-cols-2 gap-1.5 sm:mt-2 sm:gap-2"
         role="tablist"
         aria-label="Modelo da linha do tempo"
       >
@@ -167,7 +161,7 @@ export function LinhaDoTempoView({
             role="tab"
             aria-selected={modelo === id}
             onClick={() => trocarModelo(id)}
-            className={`inline-flex h-[40px] items-center justify-center rounded-xl px-2 text-xs font-bold sm:h-[48px] sm:px-3 sm:text-sm ${
+            className={`inline-flex h-[40px] items-center justify-center rounded-xl px-2 text-xs font-bold sm:h-[40px] sm:px-3 sm:text-[13px] ${
               modelo === id
                 ? 'bg-[#2C3B24] text-white'
                 : 'border border-amber-100/40 bg-black/45 text-amber-50'
@@ -179,27 +173,27 @@ export function LinhaDoTempoView({
       </div>
 
       {/* Busca */}
-      <label className="mt-1.5 block sm:mt-3">
+      <label className="mt-1.5 block sm:mt-2">
         <span className="sr-only">Buscar na linha do tempo</span>
         <input
           type="search"
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
           placeholder="Buscar na linha do tempo…"
-          className="h-[40px] w-full max-w-full rounded-xl border border-[#C9D2C0] bg-white px-3 text-sm sm:h-[44px] sm:px-4 sm:text-base"
+          className="h-[40px] w-full max-w-full rounded-xl border border-[#C9D2C0] bg-white px-3 text-sm sm:px-4 sm:text-sm"
         />
       </label>
 
       {/* Faixa de eras: rola por dentro, nunca a página */}
       <div
-        className="mt-1.5 flex max-w-full gap-1.5 overflow-x-auto pb-1 sm:mt-3 sm:gap-2 sm:pb-2"
+        className="mt-1.5 flex max-w-full gap-1.5 overflow-x-auto pb-1 sm:mt-2 sm:gap-1.5 sm:pb-1"
         aria-label="Filtrar por era"
       >
         <button
           type="button"
           onClick={() => escolherEra('todas')}
           aria-pressed={eraId === 'todas'}
-          className={`inline-flex h-[40px] shrink-0 items-center rounded-full px-2.5 text-[11px] font-semibold sm:h-[44px] sm:px-4 sm:text-sm ${
+          className={`inline-flex h-[40px] shrink-0 items-center rounded-full px-2.5 text-[11px] font-semibold sm:h-[36px] sm:px-3 sm:text-xs ${
             eraId === 'todas'
               ? 'bg-[#2C3B24] text-white'
               : 'border border-amber-100/40 bg-black/45 text-amber-50'
@@ -213,7 +207,7 @@ export function LinhaDoTempoView({
             type="button"
             onClick={() => escolherEra(era.id)}
             aria-pressed={eraId === era.id}
-            className={`inline-flex h-[40px] shrink-0 items-center rounded-full px-2.5 text-[11px] font-semibold sm:h-[44px] sm:px-4 sm:text-sm ${
+            className={`inline-flex h-[40px] shrink-0 items-center rounded-full px-2.5 text-[11px] font-semibold sm:h-[36px] sm:px-3 sm:text-xs ${
               eraId === era.id
                 ? 'text-white'
                 : 'border border-amber-100/40 bg-black/45 text-amber-50'
@@ -228,17 +222,18 @@ export function LinhaDoTempoView({
       <section className="mt-1 p-0 sm:mt-2 sm:rounded-2xl sm:border sm:border-amber-100/25 sm:bg-black/35 sm:p-3">
         {modelo === 'mapa' ? (
           <>
-            <p className="mb-2 hidden px-1 text-sm text-amber-50/90 sm:block">
-              Todas as rotas no mapa, cada uma na sua cor: Abraão, o
-              Êxodo, Jesus e as viagens de Paulo. Escolha uma rota para
-              animar, com a câmera acompanhando, e toque num ponto para
-              abrir a ficha daquele lugar.
-            </p>
             {ponte.renderMapa ? (
               (ponte.renderMapa({
                 eraId: eraId === 'todas' ? (selecionado?.eraId ?? 'exodo') : eraId,
                 rotaId,
                 nonce: mapaNonce,
+                // Era escolhida no controle discreto do mapa volta
+                // para o filtro da vista: uma escolha só, sem dois
+                // seletores brigando.
+                onEraSelecionada: (novaEraId) => {
+                  setEraId(novaEraId);
+                  setIndicePerspectiva(0);
+                },
               }) as ReactNode)
             ) : (
               <p className="rounded-xl border border-[#E5E7EB] bg-white p-4 text-sm">

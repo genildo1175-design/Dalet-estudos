@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ERAS } from './dados';
 import { FUNDO_TEMPO, focoDoEvento, imagemDoEvento } from './imagens';
@@ -114,6 +114,8 @@ export function PerspectivaTempo({
     null,
   );
   const cliqueSuprimidoRef = useRef(0);
+  const [alvoNonce, setAlvoNonce] = useState(0);
+  const [cenaVisivel, setCenaVisivel] = useState(true);
   const cenaRef = useRef<HTMLDivElement | null>(null);
   const palcoRef = useRef<HTMLDivElement | null>(null);
   const [larguraPalco, setLarguraPalco] = useState(0);
@@ -157,17 +159,40 @@ export function PerspectivaTempo({
     setPosicao(indice);
   }, [indice, total]);
 
+  // Fora da tela não há trabalho: o movimento só roda com a cena
+  // visível (rapidez em aparelho fraco, 18 dez 2026).
+  useEffect(() => {
+    const cena = cenaRef.current;
+    if (!cena || typeof IntersectionObserver === 'undefined') return;
+    const observador = new IntersectionObserver(
+      (entradas) => setCenaVisivel(entradas[0]?.isIntersecting ?? true),
+      { threshold: 0.05 },
+    );
+    observador.observe(cena);
+    return () => observador.disconnect();
+  }, []);
+
   // Movimento contínuo e lento na horizontal, com a velocidade
   // escolhida. Pausa com o assunto aberto, arrastando, aba
-  // escondida ou movimento reduzido; fechar o assunto retoma.
+  // escondida, cena fora da tela ou movimento reduzido; fechar o
+  // assunto retoma. Pausado e sem destino, nenhum quadro roda.
+  // A passagem é lenta (7s por card): atualizar a ~30 quadros por
+  // segundo basta e corta metade das re-renderizações.
   useEffect(() => {
-    if (total <= 1 || pausadoExterno) return;
+    if (total <= 1 || pausadoExterno || !cenaVisivel) return;
+    if (!tocando && alvoRef.current === null) return;
     if (movimentoReduzido()) return;
     let quadro = 0;
     let anterior = performance.now();
+    let ultimoDesenho = 0;
     const passo = (agora: number) => {
+      if (agora - ultimoDesenho < 32 && alvoRef.current === null) {
+        quadro = requestAnimationFrame(passo);
+        return;
+      }
       const dt = Math.min(agora - anterior, 100);
       anterior = agora;
+      ultimoDesenho = agora;
       if (!document.hidden && !arrastoRef.current) {
         if (alvoRef.current !== null) {
           const alvo = alvoRef.current;
@@ -185,11 +210,13 @@ export function PerspectivaTempo({
           );
         }
       }
-      quadro = requestAnimationFrame(passo);
+      if (tocando || alvoRef.current !== null) {
+        quadro = requestAnimationFrame(passo);
+      }
     };
     quadro = requestAnimationFrame(passo);
     return () => cancelAnimationFrame(quadro);
-  }, [total, tocando, velocidade, pausadoExterno, aplicarPosicao]);
+  }, [total, tocando, velocidade, pausadoExterno, cenaVisivel, alvoNonce, aplicarPosicao]);
 
   const irPara = useCallback(
     (destino: number) => {
@@ -199,6 +226,7 @@ export function PerspectivaTempo({
         return;
       }
       alvoRef.current = ((destino % total) + total) % total;
+      setAlvoNonce((n) => n + 1);
     },
     [total, aplicarPosicao],
   );
@@ -289,6 +317,7 @@ export function PerspectivaTempo({
         )
       : 140;
   const passoCard = larguraCard + respiro;
+  const eraPorId = useMemo(() => new Map(ERAS.map((e) => [e.id, e])), []);
   const alcance = cardsInteiros / 2 + 0.55;
   const visiveis = eventos
     .map((evento, i) => {
@@ -393,7 +422,7 @@ export function PerspectivaTempo({
         className={`relative w-full overflow-hidden ${
           expandido
             ? 'min-h-0 flex-1'
-            : 'h-[224px] rounded-2xl border border-amber-100/25 sm:h-[440px] sm:rounded-3xl'
+            : 'h-[224px] rounded-2xl border border-amber-100/25 sm:h-[clamp(300px,calc(100dvh-420px),440px)] sm:rounded-3xl'
         }`}
         role="region"
         aria-label="Dois cards da linha do tempo ligados por uma linha, passando na horizontal; arraste para o lado ou use as setas; toque num card para abrir o assunto"
@@ -473,7 +502,7 @@ export function PerspectivaTempo({
         </button>
 
         {visiveis.map(({ evento, i, delta, deslocamento }) => {
-          const era = ERAS.find((e) => e.id === evento.eraId);
+          const era = eraPorId.get(evento.eraId);
           const principal = Math.abs(delta) < 0.5;
           const destaque = destaqueEm(delta, cardsInteiros);
           const clicavel = delta > -0.75 && delta < cardsInteiros - 0.25;

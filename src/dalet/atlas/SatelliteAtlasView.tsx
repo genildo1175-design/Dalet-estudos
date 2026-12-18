@@ -394,6 +394,12 @@ export function SatelliteAtlasView({
   const [animVelocidadeIdx, setAnimVelocidadeIdx] = useState(2);
   const [animProgresso, setAnimProgresso] = useState(0);
   const [animCameraSeguindo, setAnimCameraSeguindo] = useState(true);
+  // Controle da animação bem discreto e recolhível (print da web,
+  // 18 dez 2026): um controle só, pequeno, sem tapar o mapa.
+  const [animPainelAberto, setAnimPainelAberto] = useState(true);
+  const animUltimoEstadoRef = useRef(0);
+  const animUltimoDesenhoRef = useRef(0);
+  const animUltimaCameraRef = useRef(0);
   const animProgressoRef = useRef(0);
   const animTocandoRef = useRef(false);
   animTocandoRef.current = animTocando;
@@ -411,6 +417,11 @@ export function SatelliteAtlasView({
   const mapHostRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const markersRef = useRef<Marker[]>([]);
+  // Ponto de cada marcador, para destacar a parada escolhida sem
+  // recriar todos os marcadores a cada parada da animação.
+  const markerDotsRef = useRef(
+    new Map<string, { dot: HTMLElement; color: string }>(),
+  );
   const basemapRef = useRef<BasemapMode>(basemap);
   basemapRef.current = basemap;
   const fittedForRef = useRef<string>('');
@@ -530,19 +541,32 @@ export function SatelliteAtlasView({
           },
           geometry: { type: 'LineString' as const, coordinates: coords },
         }));
-      const source = map.getSource('dalet-animacao') as
-        | { setData: (d: unknown) => void }
-        | undefined;
-      source?.setData({ type: 'FeatureCollection', features });
+      // Rapidez: redesenhar a fonte GeoJSON e mandar a câmera a
+      // cada quadro pesava no aparelho fraco. A linha atualiza a
+      // ~30 quadros/s e a câmera a cada ~120ms; o marcador do
+      // viajante continua suave a cada quadro.
+      const agoraMs = performance.now();
+      if (agoraMs - animUltimoDesenhoRef.current >= 33 || progresso >= 1) {
+        animUltimoDesenhoRef.current = agoraMs;
+        const source = map.getSource('dalet-animacao') as
+          | { setData: (d: unknown) => void }
+          | undefined;
+        source?.setData({ type: 'FeatureCollection', features });
+      }
       viajanteMarkerRef.current?.setLngLat(viajante);
-      if (animTocandoRef.current && animCameraRef.current) {
+      if (
+        animTocandoRef.current &&
+        animCameraRef.current &&
+        agoraMs - animUltimaCameraRef.current >= 120
+      ) {
+        animUltimaCameraRef.current = agoraMs;
         map.easeTo({
           center: viajante,
           // Desloca o centro para a direita/baixo: o viajante e os
           // rótulos das paradas não ficam sob o painel de animação.
-          offset: window.innerWidth >= 640 ? [185, 55] : [0, 90],
+          offset: window.innerWidth >= 640 ? [150, 40] : [0, 70],
           zoom: Math.max(map.getZoom(), 5.4),
-          duration: 140,
+          duration: 170,
           easing: (t: number) => t,
         });
       }
@@ -636,7 +660,13 @@ export function SatelliteAtlasView({
         1,
       );
       animProgressoRef.current = novo;
-      setAnimProgresso(novo);
+      // O estado (slider, parada, painel) atualiza ~10x por
+      // segundo: a cada quadro ele re-renderizava a vista inteira
+      // do mapa, causa principal da lentidão na animação.
+      if (agora - animUltimoEstadoRef.current >= 100 || novo >= 1) {
+        animUltimoEstadoRef.current = agora;
+        setAnimProgresso(novo);
+      }
       desenharAnimacaoRef.current(novo);
       if (novo >= 1) {
         setAnimTocando(false);
@@ -687,8 +717,8 @@ export function SatelliteAtlasView({
         // Espaço para os controles de cima e o cartão inferior.
         padding: modoLinhaTempo
           ? wide
-            ? { top: 210, bottom: 120, left: 392, right: 84 }
-            : { top: 230, bottom: 120, left: 36, right: 84 }
+            ? { top: 180, bottom: 64, left: 316, right: 84 }
+            : { top: 200, bottom: 64, left: 36, right: 84 }
           : wide
             ? { top: 64, bottom: 96, left: 56, right: 72 }
             : { top: 64, bottom: 96, left: 32, right: 72 },
@@ -868,6 +898,10 @@ export function SatelliteAtlasView({
           minZoom: MIN_ZOOM,
           maxZoom: MAX_ZOOM,
           attributionControl: false,
+          // Teto de resolução do canvas: em tela de alta densidade
+          // o padrão multiplica os pixels desenhados e o mapa fica
+          // lento no aparelho fraco, sem ganho visível aqui.
+          pixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
           dragRotate: false,
           pitchWithRotate: false,
           touchPitch: false,
@@ -1138,6 +1172,7 @@ export function SatelliteAtlasView({
       if (cancelled || !mapRef.current) return;
       markersRef.current.forEach((marker) => marker.remove());
       markersRef.current = [];
+      markerDotsRef.current.clear();
       const satellite = basemap === 'satelite';
 
       const addLabel = (
@@ -1180,7 +1215,8 @@ export function SatelliteAtlasView({
       for (const { stop, journey } of uniqueStops) {
         const showLabel = stop.major || zoomLevel >= 5.2;
         const isSelected =
-          selected?.stop.name === stop.name && selected?.stop.lat === stop.lat;
+          selectedRef.current?.stop.name === stop.name &&
+          selectedRef.current?.stop.lat === stop.lat;
         const el = document.createElement('button');
         el.type = 'button';
         el.setAttribute('aria-label', `${stop.name}, ${stop.refLabel}`);
@@ -1194,7 +1230,7 @@ export function SatelliteAtlasView({
           'width:34px;height:34px;padding:0;border:0;background:transparent;cursor:pointer;';
         const dotSize = isSelected ? 17 : 13;
         el.innerHTML =
-          `<span aria-hidden="true" style="position:absolute;left:50%;top:50%;width:${dotSize}px;height:${dotSize}px;transform:translate(-50%,-50%);border-radius:999px;background:${journey.color};border:2.5px solid #fff;box-shadow:0 1px 5px rgba(15,35,55,0.45)${isSelected ? `,0 0 0 5px ${journey.color}33` : ''};"></span>` +
+          `<span aria-hidden="true" data-dalet-dot="1" style="position:absolute;left:50%;top:50%;width:${dotSize}px;height:${dotSize}px;transform:translate(-50%,-50%);border-radius:999px;background:${journey.color};border:2.5px solid #fff;box-shadow:0 1px 5px rgba(15,35,55,0.45)${isSelected ? `,0 0 0 5px ${journey.color}33` : ''};"></span>` +
           (showLabel
             ? `<span aria-hidden="true" style="position:absolute;left:26px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12.5px;font-weight:650;line-height:1;padding:3px 8px;border-radius:999px;${
                 satellite
@@ -1219,12 +1255,34 @@ export function SatelliteAtlasView({
           .setLngLat([stop.lon, stop.lat])
           .addTo(mapRef.current!);
         markersRef.current.push(marker);
+        const dot = el.querySelector<HTMLElement>('[data-dalet-dot]');
+        if (dot) {
+          markerDotsRef.current.set(`${stop.name}:${stop.lat}:${stop.lon}`, {
+            dot,
+            color: journey.color,
+          });
+        }
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [uniqueStops, basemap, mapReady, selected, zoomLevel, modoLinhaTempo, onParadaLinhaTempo]);
+    // Sem `selected`: trocar a parada só muda o destaque do ponto
+    // (efeito abaixo), não recria os ~80 marcadores HTML.
+  }, [uniqueStops, basemap, mapReady, zoomLevel, modoLinhaTempo, onParadaLinhaTempo]);
+
+  // Destaque da parada escolhida direto no ponto do marcador.
+  useEffect(() => {
+    markerDotsRef.current.forEach(({ dot, color }, key) => {
+      const ativo =
+        selected !== null &&
+        key === `${selected.stop.name}:${selected.stop.lat}:${selected.stop.lon}`;
+      const tamanho = ativo ? 17 : 13;
+      dot.style.width = `${tamanho}px`;
+      dot.style.height = `${tamanho}px`;
+      dot.style.boxShadow = `0 1px 5px rgba(15,35,55,0.45)${ativo ? `,0 0 0 5px ${color}33` : ''}`;
+    });
+  }, [selected, mapReady, uniqueStops]);
 
   /** Parada tocada vira o ponto atual da animação da rota dela. */
   const sincronizarAnimacaoComParada = (stop: MapStop, journey: JourneyMap) => {
@@ -1444,7 +1502,7 @@ export function SatelliteAtlasView({
   };
 
   return (
-    <div className="w-full">
+    <div className="h-full w-full">
       <div
         className={`relative ${alturaClassName ?? 'h-[calc(100dvh-120px)] min-h-[400px] lg:h-[calc(100dvh-16px)]'} w-full select-none overflow-hidden`}
         style={{
@@ -1459,17 +1517,58 @@ export function SatelliteAtlasView({
 
         {modoLinhaTempo ? (
           <div
-            className="absolute left-3 top-3 z-30 w-[min(322px,calc(100%-92px))] rounded-2xl border border-black/10 bg-white/95 p-2.5 shadow-xl backdrop-blur"
+            className="absolute left-2 top-2 z-30 w-[min(288px,calc(100%-84px))] rounded-2xl border border-black/10 bg-white/95 p-2 shadow-xl backdrop-blur sm:left-3 sm:top-3"
             onClick={(event) => event.stopPropagation()}
           >
             <style>{`@keyframes dalet-viajante-pulso{0%{transform:scale(0.55);opacity:0.7}70%{transform:scale(1.5);opacity:0}100%{transform:scale(1.5);opacity:0}}.dalet-viajante-anel{animation:dalet-viajante-pulso 1.6s ease-out infinite}@media (prefers-reduced-motion: reduce){.dalet-viajante-anel{animation:none}}`}</style>
-            {animJourney && animParada ? (
+            {/* Um controle só, bem discreto e recolhível (print da
+                web, 18 dez 2026): era, rota, tocar/pausar,
+                velocidade e parada — sem o card de baixo e sem
+                tapar o mapa. A ficha completa abre ao tocar no
+                ponto. */}
+            <div className="flex items-center gap-1.5">
+              <label className="sr-only" htmlFor="dalet-era-mapa">
+                Era no mapa
+              </label>
+              <select
+                id="dalet-era-mapa"
+                value={eraId}
+                onChange={(event) => {
+                  const proxima = ATLAS_ERAS.find(
+                    (item) => item.id === event.target.value,
+                  );
+                  if (proxima) selectEra(proxima);
+                }}
+                className="h-9 min-w-0 flex-1 rounded-full border border-stone-300 bg-white px-2 text-xs font-bold text-stone-800"
+              >
+                {ATLAS_ERAS.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.label}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="button"
+                aria-expanded={animPainelAberto}
+                aria-label={
+                  animPainelAberto
+                    ? 'Recolher o controle da rota'
+                    : 'Abrir o controle da rota'
+                }
+                onClick={() => setAnimPainelAberto((valor) => !valor)}
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-stone-300 bg-white text-stone-800"
+              >
+                {animPainelAberto ? (
+                  <ChevronUp size={16} aria-hidden />
+                ) : (
+                  <ChevronDown size={16} aria-hidden />
+                )}
+              </button>
+            </div>
+            {animPainelAberto && animJourney && animParada ? (
               <>
-                <p className="text-[11px] font-bold uppercase tracking-wide text-stone-500">
-                  Animação da rota · {era.shortLabel}
-                </p>
                 <div
-                  className="mt-1.5 flex flex-nowrap gap-1.5 overflow-x-auto pb-1"
+                  className="mt-1.5 flex flex-nowrap gap-1 overflow-x-auto pb-0.5"
                   role="group"
                   aria-label="Escolher a rota para animar"
                 >
@@ -1484,7 +1583,7 @@ export function SatelliteAtlasView({
                         setEraId(eraForMapId(journey.id));
                         setSelected(null);
                       }}
-                      className="flex min-h-[36px] items-center gap-1.5 rounded-full border px-2.5 text-xs font-bold"
+                      className="flex min-h-[32px] shrink-0 items-center gap-1.5 rounded-full border px-2 text-[11px] font-bold"
                       style={{
                         borderColor: journey.color,
                         background:
@@ -1494,7 +1593,7 @@ export function SatelliteAtlasView({
                     >
                       <span
                         aria-hidden="true"
-                        className="inline-block h-[5px] w-4 rounded-full"
+                        className="inline-block h-[5px] w-3.5 rounded-full"
                         style={{
                           background:
                             journey.id === animJourney.id ? '#ffffff' : journey.color,
@@ -1504,10 +1603,7 @@ export function SatelliteAtlasView({
                     </button>
                   ))}
                 </div>
-                <p className="mt-1.5 text-sm font-bold leading-snug text-stone-900">
-                  {animJourney.title}
-                </p>
-                <div className="mt-2 flex items-center gap-2">
+                <div className="mt-1 flex items-center gap-1.5">
                   <button
                     type="button"
                     aria-label={animTocando ? 'Pausar animação da rota' : 'Tocar animação da rota'}
@@ -1519,10 +1615,10 @@ export function SatelliteAtlasView({
                       setAnimCameraSeguindo(true);
                       setAnimTocando(!animTocando);
                     }}
-                    className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full text-white shadow"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white shadow"
                     style={{ backgroundColor: animJourney.color }}
                   >
-                    {animTocando ? <Pause size={20} /> : <Play size={20} />}
+                    {animTocando ? <Pause size={16} /> : <Play size={16} />}
                   </button>
                   <input
                     type="range"
@@ -1536,21 +1632,18 @@ export function SatelliteAtlasView({
                       animProgressoRef.current = valor;
                       setAnimProgresso(valor);
                     }}
-                    className="h-[44px] min-w-0 flex-1 accent-stone-700"
+                    className="h-9 min-w-0 flex-1 accent-stone-700"
                   />
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold text-stone-600">Velocidade</span>
                   <button
                     type="button"
                     aria-label="Diminuir velocidade"
                     disabled={animVelocidadeIdx === 0}
                     onClick={() => setAnimVelocidadeIdx(Math.max(0, animVelocidadeIdx - 1))}
-                    className="flex h-[44px] w-[44px] items-center justify-center rounded-full border border-stone-300 bg-white text-stone-800 disabled:opacity-40"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-stone-300 bg-white text-stone-800 disabled:opacity-40"
                   >
-                    <Minus size={18} />
+                    <Minus size={15} />
                   </button>
-                  <span className="min-w-[44px] text-center text-sm font-bold text-stone-900">
+                  <span className="min-w-[34px] shrink-0 text-center text-xs font-bold text-stone-900">
                     {VELOCIDADES_ANIMACAO[animVelocidadeIdx].toLocaleString('pt-BR')}×
                   </span>
                   <button
@@ -1562,50 +1655,39 @@ export function SatelliteAtlasView({
                         Math.min(VELOCIDADES_ANIMACAO.length - 1, animVelocidadeIdx + 1),
                       )
                     }
-                    className="flex h-[44px] w-[44px] items-center justify-center rounded-full border border-stone-300 bg-white text-stone-800 disabled:opacity-40"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-stone-300 bg-white text-stone-800 disabled:opacity-40"
                   >
-                    <Plus size={18} />
+                    <Plus size={15} />
                   </button>
+                </div>
+                <div className="flex min-w-0 items-center gap-1.5">
+                  <p className="min-w-0 flex-1 truncate text-xs font-bold text-stone-900">
+                    {animJourney.title} · {animParadaIdx + 1}/
+                    {animJourney.stops.length} {animParada.name}
+                    {animParada.trecho === 'mar' ? ' · mar' : ''}
+                  </p>
                   {!animCameraSeguindo && animTocando ? (
                     <button
                       type="button"
                       onClick={() => setAnimCameraSeguindo(true)}
-                      className="ml-auto min-h-[44px] rounded-full bg-stone-900 px-3 text-xs font-bold text-white"
+                      className="min-h-[32px] shrink-0 rounded-full bg-stone-900 px-2.5 text-[11px] font-bold text-white"
                     >
                       Retomar câmera
                     </button>
-                  ) : null}
-                </div>
-                <div className="mt-1 max-h-[17dvh] overflow-y-auto rounded-xl bg-stone-50 p-2.5">
-                  <p className="text-sm font-bold text-stone-900">
-                    {animParadaIdx + 1} de {animJourney.stops.length} · {animParada.name}
-                    {animParada.trecho === 'mar' ? ' · trecho de mar' : ''}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => onOpenPassage(animParada)}
-                    className="mt-1 min-h-[44px] rounded-full bg-emerald-800 px-3 text-sm font-bold text-white"
-                  >
-                    {animParada.refLabel} · abrir no Leitor
-                  </button>
-                  <p className="mt-1 text-sm leading-relaxed text-stone-700">
-                    {animParada.detalhe ?? animParada.note}
-                  </p>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => onOpenPassage(animParada)}
+                      className="min-h-[32px] shrink-0 rounded-full bg-emerald-800 px-2.5 text-[11px] font-bold text-white"
+                    >
+                      {animParada.refLabel} · Leitor
+                    </button>
+                  )}
                 </div>
               </>
-            ) : (
-              <>
-                <p className="text-[11px] font-bold uppercase tracking-wide text-stone-500">
-                  Animação da rota · {era.shortLabel}
-                </p>
-                <p className="mt-1 text-sm leading-relaxed text-stone-700">
-                  {'Escolha uma rota — Abraão, Êxodo, Jesus ou uma viagem de Paulo — para animar com a câmera acompanhando.'}
-                </p>
-              </>
-            )}
+            ) : null}
           </div>
         ) : null}
-
 
         {tilesFailed ? (
           <FallbackCoastline
@@ -1728,7 +1810,9 @@ export function SatelliteAtlasView({
                   label: 'Escolher a rota bíblica',
                   icon: <RouteIcon size={20} aria-hidden />,
                 },
-              ].map((btn) => (
+              ]
+                .filter((btn) => !modoLinhaTempo || btn.id !== 'rotas')
+                .map((btn) => (
                 <button
                   key={btn.id}
                   type="button"
@@ -1800,8 +1884,12 @@ export function SatelliteAtlasView({
         {/* Crédito do fundo ativo: pequeno, no canto, sempre visível
             (o crédito completo fica no cartão inferior). */}
         <span
-          className={`absolute bottom-[212px] right-2 max-w-[calc(100%-24px)] whitespace-normal break-words rounded px-1.5 py-0.5 text-right text-[9.5px] leading-tight sm:bottom-2 ${
-            sheetExpanded ? 'hidden sm:block' : ''
+          className={`absolute max-w-[calc(100%-24px)] whitespace-normal break-words rounded px-1.5 py-0.5 text-[9.5px] leading-tight ${
+            modoLinhaTempo
+              ? 'bottom-2 left-2 text-left'
+              : `bottom-[212px] right-2 text-right sm:bottom-2 ${
+                  sheetExpanded ? 'hidden sm:block' : ''
+                }`
           }`}
           style={{
             background:
@@ -1891,7 +1979,12 @@ export function SatelliteAtlasView({
 
         {/* Celular: aba de baixo para cima. Web com cidade tocada:
             pop-up ao lado do ponto clicado, sobre o mapa visível, sem
-            borrão e sem escurecer a tela (pedido de Genildo). */}
+            borrão e sem escurecer a tela (pedido de Genildo). No modo
+            Linha do Tempo a folha não existe: o card de baixo
+            duplicava o controle da rota e tapava o mapa (print da
+            web, 18 dez 2026) — a era fica no controle discreto e
+            nos chips da vista, e a ficha abre ao tocar no ponto. */}
+        {!modoLinhaTempo ? (
         <section
           key={selected && isWeb ? `popup-${selected.stop.name}` : 'sheet'}
           aria-label={selected ? `Raio-X da cidade: ${selected.stop.name}` : `Rota: ${activeTitle}`}
@@ -2286,6 +2379,7 @@ export function SatelliteAtlasView({
             </p>
           </div>
         </section>
+        ) : null}
 
         {selectedPlace ? (
           <BiblePlaceCard

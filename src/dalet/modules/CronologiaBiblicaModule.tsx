@@ -102,6 +102,9 @@ export default function CronologiaBiblicaModule({
 
   // Tela cheia do mapa (pedido de Genildo): botão claro sobre o
   // mapa; sem suporte a fullscreen, expande na própria página.
+  // A altura é explícita nos dois estados: com altura percentual
+  // sem pai com altura, o mapa colapsava dentro da tela cheia e
+  // ela "não abria" (print da web, 18 dez 2026).
   const mapaWrapRef = useRef<HTMLDivElement | null>(null);
   const [mapaExpandido, setMapaExpandido] = useState(false);
   useEffect(() => {
@@ -139,7 +142,7 @@ export default function CronologiaBiblicaModule({
           ref={mapaWrapRef}
           className={
             mapaExpandido
-              ? 'fixed inset-0 z-[90] bg-[#eef3ea]'
+              ? 'fixed inset-0 z-[90] h-[100dvh] w-full bg-[#eef3ea]'
               : 'relative overflow-hidden rounded-2xl border border-[#D8DFCE]'
           }
         >
@@ -154,7 +157,7 @@ export default function CronologiaBiblicaModule({
           </button>
           <Suspense
             fallback={
-              <p className="flex h-[68dvh] min-h-[480px] items-center justify-center bg-[#eef3ea] text-sm font-semibold text-[#374151]">
+              <p className="flex h-[clamp(380px,calc(100dvh-380px),620px)] items-center justify-center bg-[#eef3ea] text-sm font-semibold text-[#374151]">
                 Abrindo o mapa…
               </p>
             }
@@ -162,9 +165,12 @@ export default function CronologiaBiblicaModule({
             <SatelliteAtlasView
               modoLinhaTempo
               alturaClassName={
-                mapaExpandido ? 'h-full min-h-0' : 'h-[76dvh] min-h-[520px]'
+                mapaExpandido
+                  ? 'h-full min-h-0'
+                  : 'h-[clamp(380px,calc(100dvh-380px),620px)]'
               }
               eraControladaId={pedido.eraId}
+              onEraSelecionada={pedido.onEraSelecionada}
               rotaControladaId={pedido.rotaId}
               controleNonce={pedido.nonce}
               onParadaLinhaTempo={abrirCardParada}
