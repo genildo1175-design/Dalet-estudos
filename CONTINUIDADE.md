@@ -4425,3 +4425,91 @@ SHA-256 antes e depois (iguais).
   18:53 -03** (GitHub + deploy de produção na Vercel, sem SQL).
   Lote 0003 do Henry segue **LOCAL**, aguardando aprovação
   própria para rodar, fora desta etapa.
+
+## Barra do modo de anotações evoluída (17 dez 2026, publicação aprovada por Genildo às 21:26 -03)
+
+Preparada localmente sobre a `main` publicada em `90e906b`
+(topo remoto conferido), a partir do print de Gênesis 1 CVC no
+computador; publicação aprovada por Genildo às 21:26 -03
+(GitHub + deploy de produção na Vercel, sem SQL). A cópia
+local segue misturando
+arquivos já publicados (não foi resetada); trabalhou-se arquivo
+a arquivo e a lista abaixo é só a mudança real desta etapa.
+Lote 0003 do Henry segue **LOCAL**, aguardando aprovação
+separada para rodar; os 4 SQL ficaram intactos e fora da etapa,
+conferidos por SHA-256 antes e depois (iguais).
+
+### Função atual da barra (linguagem simples)
+
+É o modo de marcar o texto: marcador de palavra/versículo,
+borracha, desfazer e anotação escrita ligada ao versículo,
+tudo neste aparelho, sem sincronização.
+
+### O que entrou
+
+- **Modo Simples, enxuto e nomeado:** Voltar, Marcar, Apagar,
+  Escrever (editor Simples do Caderno), Favorito, Desfazer,
+  Refazer, Ver deste capítulo (marcas/notas/favoritos do
+  capítulo com contagem honesta, toque vai ao versículo) e
+  Ajuda curta na própria barra. Cores: as 4 de antes mais 6
+  vivas (amarelo, verde, azul, rosa, roxo e laranja vivos),
+  também na barrinha do versículo.
+- **Modo Estudo, extremamente avançado:** tudo do Simples mais
+  Faixa de versículos (dois toques, desfaz de uma vez),
+  estilos além da cor (marca-texto, sublinhado, caixa e
+  símbolo ◆ na margem, em palavra e versículo), 6 categorias
+  com significado (Promessa, Ordem, Oração, Ensino, Aplicação,
+  Dúvida) virando etiqueta `marca/...` no Caderno, ligação da
+  marca a projeto existente do Caderno, referência cruzada e
+  ficha Strong (formato validado; inválido entra sem Strong,
+  declarado na tela), nota abrindo o editor Estudo, lista com
+  alcance capítulo/livro, busca e filtros por tipo/categoria/
+  cor, contagem honesta e exportar marcas e notas do capítulo
+  em arquivo `.md`.
+- **Sem duplicar:** cor nas chaves do Leitor de sempre; estilo,
+  categoria/etiqueta, projeto, referência cruzada e Strong na
+  entrada `destaque` da base única `dalet_caderno_v1`
+  (`aplicarMarcaNaBase`/`removerMarcaDaBase`/`mapaMarcasDaBase`),
+  nota continua a anotação única do Caderno. Modo lido da fonte
+  única (`useModoApp`) na barra; faixa salva no Simples volta a
+  Marcar. Opções novas persistem como o usuário deixou
+  (ferramenta, cor, estilo, categoria, projeto, referência,
+  Strong e alcance da lista); busca/filtros são passageiros.
+  Sem rolagem horizontal (tudo quebra em linhas), sem botão
+  morto, toque fora do modo intacto.
+- **Workspace:** o modo de anotações não é um painel separado;
+  é o mesmo Leitor (coluna principal do Workspace), então a
+  barra abre e funciona também com o Workspace ligado, nos
+  dois modos.
+
+### Arquivos da etapa
+
+- Novos: `src/dalet/core/anotacoesBarra.ts` (contrato puro).
+- Alterados: `ReaderAnnotationBar.tsx` (reescrita nomeada
+  Simples/Estudo), `LeituraBiblicaModule.tsx` (ferramentas,
+  faixa, favorito, desfazer/refazer em lote, lista do livro,
+  espelho na base única), `ReaderVerseList.tsx` (estilos no
+  texto, faixa pendente), `readerShared.ts` (cores vivas e
+  traço), `core/biblicalBooks.ts` (6 tons vivos),
+  `core/cadernoBase.ts` (marca na base única),
+  `core/iconName.ts` + `ui/DaletIcons.tsx` (ícone refazer),
+  `scripts/check-caderno.ts` e `scripts/check-cores-painel.ts`
+  (provas estendidas: 19 destaques com contraste) e esta seção.
+  Sem SQL, conta, gasto, chave, `.env`, `node_modules/`,
+  `dist/`, prints, binários nem `package-lock` na lista.
+
+### Provas e limites honestos
+
+- `npm run check` inteiro verde, com a prova do Caderno em 96
+  verificações (85 anteriores + 11 novas da barra).
+- Fora desta etapa, declarado: sincronização/login (não
+  existe), abrir referência cruzada/Strong direto da marca
+  (ficam guardados e buscáveis no Caderno; abrir é pelo
+  editor/busca existentes) e categoria no Simples.
+- **Não testado:** prova visual (nem em computador) e celular
+  de Genildo (barra nomeada nos dois modos, cores vivas,
+  faixa com o dedo, estilos, lista, exportar e sem rolagem
+  horizontal). O que só o olho prova não foi declarado feito.
+- Publicação aprovada por Genildo em 17 dez 2026 às 21:26
+  -03. Lote 0003 do Henry segue **LOCAL**, aguardando
+  aprovação própria para rodar, fora desta etapa.
