@@ -4966,3 +4966,44 @@ centro, as colunas laterais encolhiam ainda mais.
 - Publicação aprovada por Genildo em 17 dez 2026 às 22:30
   -03. Lote 0003 do Henry segue **LOCAL**, aguardando
   aprovação própria para rodar, fora desta etapa.
+
+## Barra superior do Leitor em duas fileiras no celular (17 dez 2026, print de Genildo às 23:11 -03)
+
+- Pedido: as três fileiras da barra verde-oliva estavam grossas
+  demais e comiam espaço do texto; encaixar todas as
+  funcionalidades em **duas linhas**, sem ícone sobrepondo outro.
+  Arranjo aprovado por Genildo às 23:21 -03; edição e teste
+  locais autorizados às 23:22 -03, **sem publicar**.
+- **Fileira 1:** voltar, título (encolhe e trunca, nunca empurra
+  ícone), nota da música, capítulo anterior/próximo (toque de
+  44px de altura × 40px de largura) e chave de boca no Estudo.
+  A nota da música mora aqui nos dois modos: no Simples sempre
+  aparece e abre o painel; no Estudo só com sessão ativa,
+  encolhendo o título, sem terceira fileira (começar a música
+  no Estudo continua pela chave de boca).
+- **Fileira 2:** original א/α (só Estudo), versão ARC/CVC de
+  64px e as ferramentas anotar, busca, áudio, Aa e recolher,
+  distribuídas por igual com as margens encostadas; em tela
+  estreita as células encolhem por igual mantendo 44px de
+  altura (36,5px de largura em 320px de tela, 43,2px em 360px,
+  no Estudo). Sem balões, sem subtítulo e sem estrela, como na
+  simplificação das 22:27. Computador, faixa recolhida e barra
+  de anotações sem mudança.
+- **Altura:** de 141,2px (3 fileiras) para 97,2px (2 fileiras)
+  no bloco fixo expandido do celular — 44px devolvidos ao texto.
+- **Arquivos da etapa:** `src/dalet/components/reader/ReaderChapterHeader.tsx`,
+  `scripts/check-caderno.ts` (provas da barra atualizadas para
+  duas fileiras, orçamentos de largura em 320/360/390/430px com
+  e sem música, nos dois modos) e esta seção. Sem SQL, conta,
+  gasto, chave, `.env`, `node_modules/`, `dist/`, prints,
+  binários nem `package-lock` na lista.
+- **Provas e limites honestos:** `npm run check` inteiro verde
+  neste ambiente, com a prova do Caderno em 135 verificações.
+  **Não testado:** prova visual e o celular de Genildo — título
+  longo truncando com as setas na fileira 1, música tocando
+  encolhendo o título, Modo Simples, celular deitado, letra
+  grande e temas só o olho dele prova. Publicação aprovada por
+  Genildo em 17 dez 2026 às 23:26 -03. Lote 0003 do Henry segue
+  **LOCAL** no ambiente
+  anterior, aguardando aprovação própria para rodar, fora
+  desta etapa.

@@ -471,27 +471,25 @@ export function ReaderChapterHeader({
           aria-label="Controles do Leitor Bíblico"
           className="lg:hidden"
         >
-          {/* Grade da barra superior no celular (print de Genildo,
-              17 dez 2026, Gênesis 1): três fileiras de 44px, mesma
-              margem lateral (o px-4/px-6 do bloco fixo), centros
-              verticais na mesma linha e toques de 44px em px fixo.
-              Antes cada fileira tinha uma altura (voltar e chave
-              h-11 = 50,6px com a raiz da letra em 115%, pílulas
-              h-9 = 41,4px, ícones h-10 = 46px, título em px), a
-              fileira do meio flutuava só à direita e a nota da
-              música, ao aparecer, empurrava as pílulas. Agora:
-              fileira 1 = voltar, título e chave de boca (ou nota,
-              no Simples); fileira 2 = original e versão à
-              esquerda, nota da música no centro (só com sessão,
-              sem mover os lados) e capítulo anterior/próximo à
-              direita; fileira 3 = ferramentas distribuídas por
+          {/* Barra superior no celular em DUAS fileiras de 44px
+              (print de Genildo, 17 dez 2026 às 23:11, Gênesis 1):
+              as três fileiras da organização anterior comiam espaço
+              demais do texto. Agora: fileira 1 = voltar, título
+              (encolhe e trunca, nunca empurra ícone), nota da
+              música, capítulo anterior/próximo e chave de boca;
+              fileira 2 = original, versão e as ferramentas
+              (anotar, busca, áudio, Aa, recolher) distribuídas por
               igual, primeira e última encostadas nas margens.
-              Simplificação de 17 dez 2026 (prints das 22:27):
-              saíram os balões da fileira do meio (o ARC sobrepunha
-              o balão das setas), o subtítulo "ARC · N versículos"
-              (duplicava a versão) e a estrela de favoritos
-              (duplicava a barrinha do versículo). */}
-          <div className="flex min-h-[44px] items-center gap-2">
+              A nota da música mora na fileira 1 nos dois modos: no
+              Simples ela sempre aparece e abre o painel; no Estudo
+              só aparece com sessão ativa, encolhendo o título, sem
+              criar terceira fileira nem sobrepor (começar a música
+              no Estudo continua pela chave de boca). Sem balões,
+              sem subtítulo "ARC · N versículos" e sem estrela,
+              como na simplificação das 22:27. Em tela estreita as
+              células da fileira 2 encolhem por igual (altura de
+              toque de 44px mantida), sem rolagem horizontal. */}
+          <div className="flex min-h-[44px] items-center gap-1">
             {onGoBack && <DaletBackArrow onGoBack={onGoBack} dark />}
             <button
               type="button"
@@ -513,13 +511,36 @@ export function ReaderChapterHeader({
               </span>
             </button>
 
-            {modoSimples ? (
-              <MusicStatusButton
-                openPanelWhenIdle
-                iconSize={20}
-                className="h-[44px] w-[44px] shrink-0"
-              />
-            ) : (
+            <MusicStatusButton
+              openPanelWhenIdle={modoSimples}
+              iconSize={20}
+              className="h-[44px] w-[44px] shrink-0"
+            />
+
+            <div className="flex h-[44px] shrink-0 items-center">
+              <button
+                type="button"
+                disabled={isAtBeginning}
+                onClick={handlePreviousChapter}
+                aria-label="Capítulo anterior"
+                title="Capítulo anterior"
+                className="inline-flex h-[44px] w-[40px] shrink-0 items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              >
+                <DaletIcon name="chevron-left" size={20} />
+              </button>
+              <button
+                type="button"
+                disabled={isAtEnd}
+                onClick={handleNextChapter}
+                aria-label="Próximo capítulo"
+                title="Próximo capítulo"
+                className="inline-flex h-[44px] w-[40px] shrink-0 items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              >
+                <DaletIcon name="chevron-right" size={20} />
+              </button>
+            </div>
+
+            {!modoSimples && (
             <button
               type="button"
               onClick={onOpenToolsMenu}
@@ -547,116 +568,67 @@ export function ReaderChapterHeader({
             )}
           </div>
 
-          {/* Fileira 2 sem balões (17 dez 2026): original, versão
-              e setas são controles limpos, sem borda nem fundo.
-              A grade antiga (1fr_auto_1fr) deixava o conteúdo da
-              esquerda vazar da coluna e o balão do ARC sobrepunha
-              o balão das setas; agora os lados têm a largura do
-              conteúdo (auto) e o centro encolhe (minmax(0,1fr)),
-              então nada sobrepõe em largura nenhuma e a nota da
-              música, ao aparecer no centro, não move os lados
-              (começar a música continua pela chave de boca). No
-              Simples não há original nem chave: fica a versão à
-              esquerda e o capítulo à direita, nas mesmas margens. */}
-          <div className="grid min-h-[44px] grid-cols-[auto_minmax(0,1fr)_auto] items-center">
-            <div className="flex min-w-0 items-center gap-1 justify-self-start">
-              {!modoSimples && (
-              <button
-                type="button"
-                onClick={onToggleInterlinear}
-                aria-pressed={interlinearOn}
-                aria-label={
+          {/* Fileira 2: original e versão sem balão, seguidos das
+              ferramentas. Recolher mora no fim para o título ficar
+              encostado no topo; recolhido, a faixa fina mostra
+              livro/capítulo e a seta de expandir. No Simples não
+              há original nem chave: ficam a versão e as
+              ferramentas, nas mesmas margens. */}
+          <div className="flex min-h-[44px] items-center justify-between">
+            {!modoSimples && (
+            <button
+              type="button"
+              onClick={onToggleInterlinear}
+              aria-pressed={interlinearOn}
+              aria-label={
+                interlinearOn
+                  ? 'Desligar o original embaixo de cada versículo'
+                  : 'Ligar o original embaixo de cada versículo, com transliteração e significado em português'
+              }
+              title={
+                interlinearOn
+                  ? 'Original ligado — toque para voltar ao texto limpo'
+                  : `Original (${currentBook.testament === 'NT' ? 'grego' : 'hebraico'}) embaixo de cada versículo`
+              }
+              className={`inline-flex h-[44px] min-w-0 max-w-[44px] flex-1 items-center justify-center rounded-full font-serif text-[18px] font-semibold leading-none transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                interlinearOn
+                  ? 'text-[var(--dalet-olive-950)]'
+                  : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)]'
+              }`}
+            >
+              <span
+                className={`border-b-2 pb-[2px] ${
                   interlinearOn
-                    ? 'Desligar o original embaixo de cada versículo'
-                    : 'Ligar o original embaixo de cada versículo, com transliteração e significado em português'
-                }
-                title={
-                  interlinearOn
-                    ? 'Original ligado — toque para voltar ao texto limpo'
-                    : `Original (${currentBook.testament === 'NT' ? 'grego' : 'hebraico'}) embaixo de cada versículo`
-                }
-                className={`inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full font-serif text-[18px] font-semibold leading-none transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
-                  interlinearOn
-                    ? 'text-[var(--dalet-olive-950)]'
-                    : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)]'
+                    ? 'border-[var(--dalet-gold-600)]'
+                    : 'border-transparent'
                 }`}
               >
-                <span
-                  className={`border-b-2 pb-[2px] ${
-                    interlinearOn
-                      ? 'border-[var(--dalet-gold-600)]'
-                      : 'border-transparent'
-                  }`}
-                >
-                  {currentBook.testament === 'NT' ? 'α' : 'א'}
-                </span>
-              </button>
-              )}
-              <select
-                aria-label="Selecionar edição ou tradução"
-                title={currentEdition.name}
-                value={selectedEditionId}
-                onChange={(e) => {
-                  const nextEdition = e.target.value as BibleTranslationId;
-                  setSelectedEditionId(nextEdition);
-                  commitLocationAndHistory(
-                    currentBook,
-                    currentChapter,
-                    selectedVerseNumber ?? focusedVerseNumber,
-                    nextEdition,
-                  );
-                }}
-                className="h-[44px] w-[64px] shrink-0 rounded-md bg-transparent px-1 text-center text-[14px] font-bold text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-ivory)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] cursor-pointer"
-              >
-                {BIBLE_TRANSLATIONS.map((opt) => (
-                  <option key={opt.id} value={opt.id}>
-                    {opt.shortLabel}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="flex min-w-0 items-center justify-center">
-              {!modoSimples && (
-                <MusicStatusButton
-                  iconSize={20}
-                  className="h-[44px] w-[44px] shrink-0"
-                />
-              )}
-            </div>
-
-            <div className="flex h-[44px] items-center justify-self-end">
-              <button
-                type="button"
-                disabled={isAtBeginning}
-                onClick={handlePreviousChapter}
-                aria-label="Capítulo anterior"
-                title="Capítulo anterior"
-                className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-              >
-                <DaletIcon name="chevron-left" size={20} />
-              </button>
-              <button
-                type="button"
-                disabled={isAtEnd}
-                onClick={handleNextChapter}
-                aria-label="Próximo capítulo"
-                title="Próximo capítulo"
-                className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-              >
-                <DaletIcon name="chevron-right" size={20} />
-              </button>
-            </div>
-          </div>
-
-          {/* Fileira 3: ferramentas distribuídas por igual —
-              anotar, busca, áudio, Aa e recolher, todos
-              com toque de 44px e ícone de 20px no mesmo centro. Em
-              tela muito estreita as células encolhem por igual, sem
-              rolagem horizontal. Recolher mora aqui para o título
-              ficar encostado no topo; recolhido, a faixa fina
-              mostra livro/capítulo e a seta de expandir. */}
-          <div className="flex min-h-[44px] items-center justify-between">
+                {currentBook.testament === 'NT' ? 'α' : 'א'}
+              </span>
+            </button>
+            )}
+            <select
+              aria-label="Selecionar edição ou tradução"
+              title={currentEdition.name}
+              value={selectedEditionId}
+              onChange={(e) => {
+                const nextEdition = e.target.value as BibleTranslationId;
+                setSelectedEditionId(nextEdition);
+                commitLocationAndHistory(
+                  currentBook,
+                  currentChapter,
+                  selectedVerseNumber ?? focusedVerseNumber,
+                  nextEdition,
+                );
+              }}
+              className="h-[44px] w-[64px] shrink-0 rounded-md bg-transparent px-1 text-center text-[14px] font-bold text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-ivory)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] cursor-pointer"
+            >
+              {BIBLE_TRANSLATIONS.map((opt) => (
+                <option key={opt.id} value={opt.id}>
+                  {opt.shortLabel}
+                </option>
+              ))}
+            </select>
             <button
               type="button"
               onClick={enterAnnotationMode}
@@ -727,7 +699,6 @@ export function ReaderChapterHeader({
             </button>
           </div>
         </section>
-
         {/* Menu Aa "LEITURA" na casca comum dos painéis. */}
         <DaletBottomSheet
           isOpen={typographyOpen}

@@ -591,28 +591,30 @@ check('print do celular: cabeçalho sem quebrar Gênesis 1 nem cortar ARC',
   cabecalho.includes('text-[21px]') &&
   !cabecalho.includes('break-words'));
 
-/* Barra superior do Leitor organizada no celular (print de
-   Genildo, 17 dez 2026, Gênesis 1): grade de três fileiras de
-   44px em px fixo — a raiz da letra é 115%, então h-11/h-10/h-9
-   viravam 50,6/46/41,4px e cada fileira tinha um centro. */
+/* Barra superior do Leitor no celular em DUAS fileiras de 44px
+   em px fixo (print de Genildo, 17 dez 2026 às 23:11, Gênesis 1:
+   as três fileiras anteriores comiam espaço demais do texto).
+   A raiz da letra é 115%, então h-11/h-10/h-9 virariam
+   50,6/46/41,4px e cada fileira teria um centro. */
 const secaoCelular = cabecalho.slice(
   cabecalho.indexOf('aria-label="Controles do Leitor Bíblico"'),
   cabecalho.indexOf('Menu Aa "LEITURA" na casca comum'));
 const setaVoltar = readFileSync('src/dalet/ui/DaletBackArrow.tsx', 'utf8');
-check('barra do celular: três fileiras de 44px, sem altura em rem misturada',
-  (secaoCelular.match(/min-h-\[44px\]/g) ?? []).length === 4 &&
+check('barra do celular: duas fileiras de 44px, sem altura em rem misturada',
+  (secaoCelular.match(/min-h-\[44px\]/g) ?? []).length === 3 &&
   !/className="[^"]*\bh-(9|10|11)\b/.test(secaoCelular) &&
   !/className=\{`[^`]*\bh-(9|10|11)\b/.test(secaoCelular) &&
   setaVoltar.includes('h-[44px] w-[44px]'));
-check('barra do celular: fileira 2 organizada, nota no centro sem mover os lados',
-  secaoCelular.includes('grid-cols-[auto_minmax(0,1fr)_auto]') &&
-  secaoCelular.includes('justify-self-start') &&
-  secaoCelular.includes('flex min-w-0 items-center justify-center') &&
-  secaoCelular.includes('justify-self-end') &&
-  !secaoCelular.includes('justify-end gap-1.5'));
+check('barra do celular: fileira 1 com título que encolhe, nota, setas e chave',
+  secaoCelular.includes('flex min-h-[44px] items-center gap-1') &&
+  secaoCelular.includes('min-w-0 flex-1 flex-col justify-center') &&
+  secaoCelular.includes('openPanelWhenIdle={modoSimples}') &&
+  (secaoCelular.match(/w-\[40px\] shrink-0/g) ?? []).length === 2 &&
+  secaoCelular.includes('{!modoSimples && (') &&
+  !secaoCelular.includes('grid-cols-[auto_minmax(0,1fr)_auto]'));
 check('barra do celular: ferramentas por igual, margens encostadas, sem rolagem horizontal',
   secaoCelular.includes('items-center justify-between') &&
-  (secaoCelular.match(/max-w-\[44px\] flex-1/g) ?? []).length === 5 &&
+  (secaoCelular.match(/max-w-\[44px\] flex-1/g) ?? []).length === 6 &&
   !secaoCelular.includes('overflow-x'));
 check('barra do celular: nenhuma ferramenta some nem duplica, tudo com nome',
   ['Abrir modo de anotações',
@@ -631,20 +633,22 @@ check('ponto dourado explicado: conteúdo extra do versículo em foco',
   cabecalho.includes('selectedVerseNumber ?? focusedVerseNumber ?? verses[0]?.number') &&
   leitor.includes('toolsMenuHasExtra={livingVerseAvailable || verseScopeAvailable}'));
 /* Orçamento de altura do bloco fixo expandido no celular:
-   antes 50,6 + 41,4 + 46 + respiro 13,8 = 151,8px (156,4px com a
-   nota da música, que empurrava a fileira do meio); agora
-   3 × 44 + respiro 9,2 = 141,2px, com ou sem música. */
-const alturaAntes = 50.6 + 41.4 + 46 + 13.8;
-const alturaAgora = 3 * 44 + 9.2;
-check('barra do celular não rouba texto: 141,2px contra 151,8px de antes',
-  Math.abs(alturaAgora - 141.2) < 0.01 && alturaAgora < alturaAntes &&
+   três fileiras eram 3 × 44 + respiro 9,2 = 141,2px; agora duas
+   fileiras são 2 × 44 + respiro 9,2 = 97,2px, com ou sem música
+   — 44px devolvidos ao texto. */
+const alturaAntes = 3 * 44 + 9.2;
+const alturaAgora = 2 * 44 + 9.2;
+check('barra do celular não rouba texto: 97,2px contra 141,2px de antes',
+  Math.abs(alturaAgora - 97.2) < 0.01 && alturaAgora < alturaAntes &&
   leitor.includes("'border-b border-[var(--dalet-border)] pb-1 pt-1 lg:pb-2 lg:pt-2'"));
-/* Largura: em 320px (conteúdo 320 − 2 × 18,4 = 283,2px) a fileira
-   de ferramentas cabe com 5 toques de 44px e vãos iguais; em
-   360px os vãos são (323,2 − 220) / 4 = 25,8px. */
-check('barra do celular cabe em 320px e distribui os vãos em 360px',
-  5 * 44 <= 320 - 2 * 18.4 &&
-  Math.abs(((360 - 2 * 18.4) - 5 * 44) / 4 - 25.8) < 0.01);
+/* Largura da fileira 2 no Estudo: ARC de 64px + 6 células que
+   encolhem por igual. Em 320px (conteúdo 283,2px) cada célula
+   fica com (283,2 − 64) / 6 = 36,5px de largura e 44px de
+   altura; em 360px, 43,2px. No Simples são 5 células. */
+check('barra do celular cabe em 320px sem sobrepor, células por igual',
+  Math.abs(((320 - 2 * 18.4) - 64) / 6 - 36.53) < 0.01 &&
+  ((360 - 2 * 18.4) - 64) / 6 >= 43 &&
+  ((320 - 2 * 18.4) - 64) / 5 >= 43);
 check('faixa recolhida e computador na mesma grade de centros',
   leitor.includes('min-h-[44px] items-center gap-2 lg:mx-auto lg:max-w-[800px]') &&
   !leitor.includes('pr-[44px]') &&
@@ -684,18 +688,27 @@ check('fileira do meio sem balão: א/α, ARC e setas limpos, ligados com traço
   secaoCelular.includes('w-[64px] shrink-0 rounded-md bg-transparent') &&
   secaoCelular.includes('border-b-2 pb-[2px]') &&
   secaoCelular.includes("border-[var(--dalet-gold-600)]") &&
-  secaoCelular.includes('flex h-[44px] items-center justify-self-end'));
-/* Orçamento da fileira 2 no Estudo: א 44 + vão 4 + ARC 64 +
-   setas 88 = 200px fixos; sobra para o centro (nota de 44px) em
-   320/360/390/430px de tela (conteúdo = largura − 2 × 18,4 do
-   px-4 com a raiz em 115%). No Simples são 64 + 88 = 152px. */
-check('fileira do meio sem sobreposição em 320/360/390/430px, com e sem música',
+  secaoCelular.includes('flex h-[44px] shrink-0 items-center'));
+/* Orçamento das duas fileiras em 320/360/390/430px (conteúdo =
+   largura − 2 × 18,4 do px-4 com a raiz em 115%; vão gap-1 =
+   4,6px). Fileira 1 no Estudo sem música: voltar 44 + setas 80
+   + chave 44 + 3 vãos; o título fica com o resto (101px em
+   320px, 141px em 360px). Com música, a nota de 44px + 1 vão
+   sai do título, que trunca sem sobrepor. No Simples a nota
+   sempre está e não há chave: mesmo total fixo. Fileira 2:
+   ARC 64 + 6 células (Estudo) ou 5 (Simples) encolhendo por
+   igual, nunca abaixo de 36px de largura. */
+check('duas fileiras sem sobreposição em 320/360/390/430px, com e sem música',
   [320, 360, 390, 430].every((largura) => {
     const conteudo = largura - 2 * 18.4;
-    return conteudo - (44 + 4 + 64 + 88) >= 44 &&
-      conteudo - (64 + 88) >= 44;
+    const tituloSemMusica = conteudo - (44 + 80 + 44 + 3 * 4.6);
+    const tituloComMusica = tituloSemMusica - (44 + 4.6);
+    return tituloSemMusica >= 100 &&
+      tituloComMusica >= 50 &&
+      (conteudo - 64) / 6 >= 36 &&
+      (conteudo - 64) / 5 >= 43;
   }) &&
-  secaoCelular.includes('grid-cols-[auto_minmax(0,1fr)_auto]') &&
+  secaoCelular.includes('openPanelWhenIdle={modoSimples}') &&
   !secaoCelular.includes('overflow-x'));
 check('sem subtítulo duplicado: versão só no controle ARC, nos dois tamanhos',
   !cabecalho.includes('${verses.length} versículos') &&
@@ -743,7 +756,7 @@ check('faixa recolhida: expandir em fluxo no fim da fileira, 44px e nome certo',
   leitor.includes('aria-expanded="false"') &&
   leitor.indexOf('Mostrar cabeçalho do capítulo') >
     leitor.indexOf('min-h-[44px] items-center gap-2 lg:mx-auto'));
-check('celular e tablet: recolher segue na fileira 3 com toque de 44px',
+check('celular e tablet: recolher segue na fileira 2 com toque de 44px',
   secaoCelular.includes('onClick={onCollapseHeader}') &&
   secaoCelular.includes('h-[44px] min-w-0 max-w-[44px] flex-1') &&
   secaoCelular.includes('items-center justify-between'));
