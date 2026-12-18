@@ -14,8 +14,10 @@ import type {
   ModeloLinhaTempo,
 } from './contracts';
 import { ERAS, EVENTOS, MAPA_IDS_ANTIGOS, SELO_PILOTO } from './dados';
-import { filtrarEventos, resolverEvento, rotuloDataEvento } from './motor';
+import { filtrarEventos, resolverEvento } from './motor';
 import { PerspectivaTempo } from './PerspectivaTempo';
+import { CartaoEventoTempo } from './CartaoEventoTempo';
+import { CAPA_MODULO, SELO_ILUSTRACAO_IA } from './imagens';
 
 const CHAVE_MODELO = 'dalet-linha-tempo-modelo-v1';
 
@@ -96,6 +98,18 @@ export function LinhaDoTempoView({
 
   return (
     <div className="mx-auto w-full max-w-[1100px] overflow-x-hidden px-4 py-5 sm:px-6">
+      <figure className="relative mb-4 overflow-hidden rounded-3xl">
+        <img
+          src={CAPA_MODULO}
+          alt="Painéis cinematográficos das eras da história bíblica"
+          loading="lazy"
+          decoding="async"
+          className="h-[132px] w-full object-cover sm:h-[168px]"
+        />
+        <span className="absolute bottom-2 left-2 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-bold text-amber-100">
+          {SELO_ILUSTRACAO_IA}
+        </span>
+      </figure>
       <header className="space-y-2">
         <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8B6B2B]">
           Da criação aos dias de hoje
@@ -210,6 +224,12 @@ export function LinhaDoTempoView({
             indice={indicePerspectiva}
             onIndice={setIndicePerspectiva}
             onAbrirVersiculo={ponte.abrirVersiculo}
+            onVerMapa={(evento) => {
+              setSelecionado(evento);
+              if (evento.rotaId) setRotaId(evento.rotaId);
+              setMapaNonce((n) => n + 1);
+              trocarModelo('mapa');
+            }}
           />
         )}
       </section>
@@ -257,102 +277,30 @@ export function LinhaDoTempoView({
         )}
       </section>
 
-      {/* Ficha completa do evento */}
+      {/* Ficha completa: o mesmo card flutuante, aberto */}
       {selecionado && (
         <section
-          className="mt-5 rounded-2xl border border-[#D8DFCE] bg-white p-4 sm:p-5"
+          className="mt-5 flex max-h-[86dvh] flex-col overflow-hidden rounded-3xl border border-[#D8DFCE] bg-white shadow-xl"
           aria-label={`Ficha: ${selecionado.titulo}`}
         >
-          <div className="flex flex-wrap items-start justify-between gap-2">
-            <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8B6B2B]">
-                {eraPorId.get(selecionado.eraId)?.titulo} ·{' '}
-                {rotuloDataEvento(selecionado)}
-                {selecionado.fonteHistorica
-                  ? ' · História da igreja: fonte histórica, perspectiva declarada'
-                  : ''}
-              </p>
-              <h3 className="mt-1 text-xl font-bold text-[#24301D]">
-                {selecionado.titulo}
-              </h3>
-            </div>
-            <button
-              type="button"
-              onClick={() => setSelecionado(null)}
-              aria-label="Fechar ficha"
-              className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[#C9D2C0] text-lg"
-            >
-              ×
-            </button>
-          </div>
-          <p className="mt-2 text-sm font-medium text-[#374151]">
-            {selecionado.resumo}
-          </p>
-          <p className="mt-2 text-sm leading-relaxed text-[#374151]">
-            {selecionado.detalhe}
-          </p>
-          {selecionado.curiosidades && (
-            <div className="mt-3 rounded-2xl bg-amber-50 p-3">
-              <p className="text-[11px] font-bold uppercase tracking-wide text-amber-800">
-                Detalhe e curiosidades
-              </p>
-              <p className="mt-1 text-sm leading-relaxed text-[#374151]">
-                {selecionado.curiosidades}
-              </p>
-            </div>
-          )}
-          {selecionado.pessoas.length > 0 && (
-            <p className="mt-3 text-sm">
-              <strong>Pessoas:</strong> {selecionado.pessoas.join(', ')}
-            </p>
-          )}
-          {selecionado.lugares.length > 0 && (
-            <p className="mt-1 text-sm">
-              <strong>Lugares:</strong>{' '}
-              {selecionado.lugares.map((l) => l.nome).join(', ')}
-            </p>
-          )}
-          {selecionado.simultaneo && (
-            <p className="mt-1 text-sm">
-              <strong>Ao mesmo tempo:</strong> {selecionado.simultaneo}
-            </p>
-          )}
-          {selecionado.guerra && (
-            <p className="mt-1 text-sm">
-              <strong>Guerra:</strong> {selecionado.guerra}
-            </p>
-          )}
-          {selecionado.profecia && (
-            <p className="mt-1 text-sm">
-              <strong>Profecia:</strong> {selecionado.profecia}
-            </p>
-          )}
-          <div className="mt-3 flex flex-wrap gap-2">
-            {selecionado.referencias.map((referencia) => (
-              <button
-                key={referencia.rotulo}
-                type="button"
-                onClick={() => ponte.abrirVersiculo(referencia, selecionado.titulo)}
-                className="inline-flex h-[44px] items-center rounded-full bg-[#2C3B24] px-4 text-sm font-semibold text-white"
-              >
-                {referencia.rotulo} no Leitor
-              </button>
-            ))}
-            {selecionado.rotaId && (
-              <button
-                type="button"
-                onClick={() => {
-                  setRotaId(selecionado.rotaId as string);
-                  setMapaNonce((n) => n + 1);
-                  trocarModelo('mapa');
-                }}
-                className="inline-flex h-[44px] items-center rounded-full border border-[#2C3B24] bg-white px-4 text-sm font-semibold text-[#2C3B24]"
-              >
-                Ver rota no mapa
-              </button>
-            )}
-          </div>
-          <p className="mt-3 text-xs text-[#6B7280]">{SELO_PILOTO}</p>
+          <CartaoEventoTempo
+            key={selecionado.id}
+            evento={selecionado}
+            detalhesAbertos
+            capaPrioritaria
+            onAbrirVersiculo={ponte.abrirVersiculo}
+            onFechar={() => setSelecionado(null)}
+            onVerMapa={
+              selecionado.rotaId || selecionado.lugares.length > 0
+                ? () => {
+                    if (selecionado.rotaId) setRotaId(selecionado.rotaId);
+                    setMapaNonce((n) => n + 1);
+                    trocarModelo('mapa');
+                  }
+                : undefined
+            }
+          />
+          <p className="shrink-0 px-4 pb-3 text-xs text-[#6B7280]">{SELO_PILOTO}</p>
         </section>
       )}
     </div>

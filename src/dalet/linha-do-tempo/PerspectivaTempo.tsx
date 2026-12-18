@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ERAS } from './dados';
-import { rotuloDataEvento } from './motor';
+import { CartaoEventoTempo } from './CartaoEventoTempo';
+import { imagemDoEvento } from './imagens';
 import type { EventoTempo, ReferenciaBiblica } from './contracts';
 
 /**
@@ -21,6 +22,8 @@ export interface PerspectivaTempoProps {
   indice: number;
   onIndice: (indice: number) => void;
   onAbrirVersiculo: (referencia: ReferenciaBiblica, tituloEvento: string) => void;
+  /** "Ver no mapa" do card central, quando o evento tem lugar/rota. */
+  onVerMapa?: (evento: EventoTempo) => void;
 }
 
 const JANELA = 3;
@@ -44,6 +47,7 @@ export function PerspectivaTempo({
   indice,
   onIndice,
   onAbrirVersiculo,
+  onVerMapa,
 }: PerspectivaTempoProps) {
   const [avancoAutomatico, setAvancoAutomatico] = useState(false);
   const toqueX = useRef<number | null>(null);
@@ -59,6 +63,14 @@ export function PerspectivaTempo({
     );
     return () => window.clearInterval(timer);
   }, [avancoAutomatico, indice, total, onIndice]);
+
+  // Leveza: só o card atual carrega já; o próximo é pré-carregado.
+  useEffect(() => {
+    const proximo = eventos[indice + 1];
+    if (!proximo) return;
+    const img = new Image();
+    img.src = imagemDoEvento(proximo);
+  }, [eventos, indice]);
 
   if (!atual) {
     return (
@@ -76,7 +88,7 @@ export function PerspectivaTempo({
     <div>
       <style>{`.dalet-perspectiva-cartao{transition:transform 680ms cubic-bezier(0.22,0.9,0.28,1),opacity 680ms ease;will-change:transform,opacity}@media (prefers-reduced-motion: reduce){.dalet-perspectiva-cartao{transition:none}}`}</style>
       <div
-        className="relative h-[540px] overflow-hidden rounded-3xl border border-stone-200 bg-gradient-to-b from-[#f7f2e7] via-[#efe7d6] to-[#e7dcc4]"
+        className="relative h-[560px] overflow-hidden rounded-3xl border border-stone-200 bg-gradient-to-b from-[#f7f2e7] via-[#efe7d6] to-[#e7dcc4]"
         style={{ perspective: '1100px' }}
         role="region"
         aria-label="Perspectiva da linha do tempo: arraste para o lado ou use as setas"
@@ -93,8 +105,8 @@ export function PerspectivaTempo({
       >
         {/* Linha do tempo desenhada: trilho com gradiente, brilho e nós. */}
         <div aria-hidden="true" className="absolute inset-x-0 top-1/2 -translate-y-1/2">
-          <div className="h-[10px] w-full bg-gradient-to-r from-transparent via-[#8a6d3b]/25 to-transparent blur-[3px]" />
-          <div className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-gradient-to-r from-transparent via-[#8a6d3b] to-transparent shadow-[0_1px_0_rgba(255,255,255,0.7)]" />
+          <div className="h-[18px] w-full bg-gradient-to-r from-transparent via-[#b8860b]/45 to-transparent blur-[4px]" />
+          <div className="absolute inset-x-0 top-1/2 h-[5px] -translate-y-1/2 rounded-full bg-gradient-to-r from-transparent via-[#8a6d3b] to-transparent shadow-[0_0_14px_rgba(184,134,11,0.75),0_1px_0_rgba(255,255,255,0.8)]" />
         </div>
         {visiveis.map(({ evento, i, delta }) => {
           const era = ERAS.find((e) => e.id === evento.eraId);
@@ -134,7 +146,7 @@ export function PerspectivaTempo({
               aria-hidden={!central}
               className="dalet-perspectiva-cartao absolute left-1/2 top-1/2 flex w-[min(348px,88vw)] flex-col overflow-hidden rounded-3xl border bg-white shadow-2xl"
               style={{
-                height: central ? 492 : 420,
+                height: central ? 512 : 420,
                 transform: transformacao(delta, i),
                 opacity: Math.abs(delta) > 2 ? 0 : central ? 1 : delta > 0 ? 0.62 : 0.55,
                 zIndex: 30 - Math.abs(delta) * 5 + (delta > 0 ? 2 : 0),
@@ -145,91 +157,43 @@ export function PerspectivaTempo({
                 if (!central) onIndice(i);
               }}
             >
-              <div
-                className="h-2 w-full shrink-0"
-                style={{
-                  background: `linear-gradient(90deg, ${era?.cor ?? '#8a6d3b'}, ${(era?.cor ?? '#8a6d3b')}88)`,
-                }}
-              />
-              <div className="min-h-0 flex-1 overflow-y-auto p-4">
-                <p
-                  className="text-[11px] font-bold uppercase tracking-wide"
-                  style={{ color: era?.cor ?? '#8a6d3b' }}
-                >
-                  {era?.titulo} · {rotuloDataEvento(evento)}
-                  {evento.fonteHistorica ? ' · fonte histórica' : ''}
-                </p>
-                <h3 className="mt-1 text-xl font-bold leading-snug text-stone-900">
-                  {evento.titulo}
-                </h3>
-                <p className="mt-1.5 text-sm font-medium leading-relaxed text-stone-700">
-                  {evento.resumo}
-                </p>
-                {central ? (
-                  <>
-                    <p className="mt-3 text-sm leading-relaxed text-stone-800">
-                      {evento.detalhe}
+              {central ? (
+                <CartaoEventoTempo
+                  key={evento.id}
+                  evento={evento}
+                  capaPrioritaria
+                  onAbrirVersiculo={onAbrirVersiculo}
+                  onVerMapa={
+                    onVerMapa && (evento.rotaId || evento.lugares.length > 0)
+                      ? () => onVerMapa(evento)
+                      : undefined
+                  }
+                />
+              ) : (
+                <>
+                  <img
+                    src={imagemDoEvento(evento)}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="h-[150px] w-full shrink-0 object-cover"
+                  />
+                  <div className="p-4">
+                    <p
+                      className="text-[11px] font-bold uppercase tracking-wide"
+                      style={{ color: era?.cor ?? '#8a6d3b' }}
+                    >
+                      {era?.titulo} · {evento.data}
                     </p>
-                    {evento.curiosidades ? (
-                      <div className="mt-3 rounded-2xl bg-amber-50 p-3">
-                        <p className="text-[11px] font-bold uppercase tracking-wide text-amber-800">
-                          Detalhe e curiosidades
-                        </p>
-                        <p className="mt-1 text-sm leading-relaxed text-stone-800">
-                          {evento.curiosidades}
-                        </p>
-                      </div>
-                    ) : null}
-                    {evento.simultaneo ? (
-                      <p className="mt-3 text-sm leading-relaxed text-stone-700">
-                        <strong>Ao mesmo tempo:</strong> {evento.simultaneo}
-                      </p>
-                    ) : null}
-                    {evento.guerra ? (
-                      <p className="mt-2 text-sm leading-relaxed text-stone-700">
-                        <strong>Guerra:</strong> {evento.guerra}
-                      </p>
-                    ) : null}
-                    {evento.profecia ? (
-                      <p className="mt-2 text-sm leading-relaxed text-stone-700">
-                        <strong>Profecia:</strong> {evento.profecia}
-                      </p>
-                    ) : null}
-                    {evento.pessoas.length > 0 ? (
-                      <p className="mt-3 text-sm text-stone-600">
-                        <strong>Pessoas:</strong> {evento.pessoas.join(', ')}
-                      </p>
-                    ) : null}
-                    {evento.lugares.length > 0 ? (
-                      <p className="mt-1 text-sm text-stone-600">
-                        <strong>Lugares:</strong>{' '}
-                        {evento.lugares.map((lugar) => lugar.nome).join(', ')}
-                      </p>
-                    ) : null}
-                    {evento.referencias.length > 0 ? (
-                      <div className="mt-3 flex flex-wrap gap-2 pb-1">
-                        {evento.referencias.map((referencia) => (
-                          <button
-                            key={`${referencia.bookId}-${referencia.chapter}-${referencia.verse}`}
-                            type="button"
-                            onClick={(event) => {
-                              event.stopPropagation();
-                              onAbrirVersiculo(referencia, evento.titulo);
-                            }}
-                            className="min-h-[44px] rounded-full bg-emerald-800 px-3 text-sm font-bold text-white"
-                          >
-                            {referencia.rotulo}
-                          </button>
-                        ))}
-                      </div>
-                    ) : null}
-                  </>
-                ) : (
-                  <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-stone-400">
-                    {delta > 0 ? 'Vem aí — toque para aproximar' : 'Já passou — toque para voltar'}
-                  </p>
-                )}
-              </div>
+                    <h3 className="mt-1 text-lg font-bold leading-snug text-stone-900">
+                      {evento.titulo}
+                    </h3>
+                    <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-stone-400">
+                      {delta > 0 ? 'Vem aí — toque para aproximar' : 'Já passou — toque para voltar'}
+                    </p>
+                  </div>
+                </>
+              )}
             </article>
           );
         })}

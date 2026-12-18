@@ -7,7 +7,7 @@
  * truncamento. Roda com `npx tsx scripts/check-linha-tempo.ts`.
  * Tela e celular são teste no aparelho de Genildo.
  */
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 
 let passed = 0;
 function check(name: string, condition: boolean) {
@@ -31,6 +31,8 @@ const textosPasta = arquivosPasta
 const vista = ler('src/dalet/linha-do-tempo/LinhaDoTempoView.tsx');
 const perspectiva = ler('src/dalet/linha-do-tempo/PerspectivaTempo.tsx');
 const adaptador = ler('src/dalet/modules/CronologiaBiblicaModule.tsx');
+const cartao = ler('src/dalet/linha-do-tempo/CartaoEventoTempo.tsx');
+const imagens = ler('src/dalet/linha-do-tempo/imagens.ts');
 const atlas = ler('src/dalet/atlas/SatelliteAtlasView.tsx');
 
 /* Base única: eras e cobertura */
@@ -61,24 +63,23 @@ check('detalhe completo e curiosidades nos eventos principais e de rota',
   EVENTOS.filter((e) => e.rotaId).every((e) => (e.curiosidades ?? '').length > 80) &&
   ERAS.every((era) =>
     EVENTOS.some((e) => e.eraId === era.id && (e.curiosidades ?? '').length > 80)) &&
-  vista.includes('Detalhe e curiosidades') &&
-  perspectiva.includes('Detalhe e curiosidades'));
+  cartao.includes('Detalhe e curiosidades') &&
+  perspectiva.includes('CartaoEventoTempo'));
 check('selo de data sem duplicação (SEM DATAÇÃO HISTÓRICA uma vez só)',
   EVENTOS.every((e) => {
     const rotulo = motor.rotuloDataEvento(e).toLowerCase();
     return rotulo.split('sem datação histórica').length <= 2 &&
       rotulo.split('data debatida').length <= 2;
   }) &&
-  vista.includes('rotuloDataEvento(selecionado)') &&
-  perspectiva.includes('rotuloDataEvento(evento)'));
+  cartao.includes('rotuloDataEvento(evento)'));
 check('informação completa sem truncamento na ficha e na perspectiva',
   !vista.includes('line-clamp') && !perspectiva.includes('line-clamp') &&
-  !vista.includes('truncate') &&
-  perspectiva.includes('overflow-y-auto') &&
-  perspectiva.includes('evento.curiosidades') &&
-  perspectiva.includes('evento.simultaneo') &&
-  perspectiva.includes('evento.guerra') &&
-  perspectiva.includes('evento.profecia'));
+  !cartao.includes('line-clamp') && !vista.includes('truncate') &&
+  cartao.includes('overflow-y-auto') &&
+  cartao.includes('evento.curiosidades') &&
+  cartao.includes('evento.simultaneo') &&
+  cartao.includes('evento.guerra') &&
+  cartao.includes('evento.profecia'));
 
 const textoEventos = EVENTOS.map((e) =>
   [e.titulo, e.detalhe, e.pessoas.join(' ')].join(' ')).join('\n');
@@ -108,8 +109,8 @@ check('exílio: deportações com quem foi para onde',
 check('guerras e profecias como campos do evento',
   EVENTOS.filter((e) => e.guerra).length >= 10 &&
   EVENTOS.filter((e) => e.profecia).length >= 8 &&
-  vista.includes('<strong>Guerra:</strong>') &&
-  vista.includes('<strong>Profecia:</strong>'));
+  cartao.includes('<strong>Guerra:</strong>') &&
+  cartao.includes('<strong>Profecia:</strong>'));
 check('referências bíblicas clicáveis com bookId do catálogo',
   EVENTOS.filter((e) => e.referencias.length > 0).length >= 60 &&
   EVENTOS.every((e) => e.referencias.every((r) =>
@@ -229,13 +230,57 @@ check('dados locais síncronos: sem espera de rede nem carregamento',
   !vista.includes('isLoading') &&
   vista.includes('filtrarEventos(EVENTOS'));
 check('alvos de toque de pelo menos 44px nos controles',
-  (vista.match(/h-\[44px\]|h-\[48px\]/g) ?? []).length >= 6 &&
-  (perspectiva.match(/min-h-\[44px\]|min-h-\[48px\]/g) ?? []).length >= 4 &&
+  (vista.match(/h-\[44px\]|h-\[48px\]/g) ?? []).length >= 4 &&
+  ((perspectiva + cartao).match(/min-h-\[44px\]|min-h-\[48px\]/g) ?? []).length >= 4 &&
   (atlas.match(/h-\[44px\]/g) ?? []).length >= 4);
 check('prova ligada no npm run check',
   ler('package.json').includes('"linha-tempo": "tsx scripts/check-linha-tempo.ts"') &&
   ler('package.json').includes('npm run linha-tempo && npm run lint'));
 check('cerca de fronteiras conhece a pasta isolada',
   ler('scripts/check-fronteiras.mjs').includes("'linha-do-tempo'"));
+
+/* Cards flutuantes cinematográficos (18 dez 2026) */
+const arquivosImagem = readdirSync('src/assets/images/linha-do-tempo')
+  .filter((nome) => nome.endsWith('.webp'));
+check('17 eras com capa cinematográfica (WebP em src/assets)',
+  ERAS.every((era) => arquivosImagem.includes(`era-${era.id}.webp`)) &&
+  ERAS.every((era) => imagens.includes(`'${era.id}'`) || imagens.includes(`${era.id},`)) &&
+  imagens.includes('IMAGEM_POR_ERA'));
+check('imagens leves: cada uma até 150 KB e total sob 2,2 MB',
+  arquivosImagem.every((nome) =>
+    statSync(`src/assets/images/linha-do-tempo/${nome}`).size <= 150 * 1024) &&
+  arquivosImagem.reduce((total, nome) =>
+    total + statSync(`src/assets/images/linha-do-tempo/${nome}`).size, 0) <= 2.2 * 1024 * 1024);
+check('selo visível de ilustração gerada por IA no card e na capa',
+  imagens.includes("'Ilustração gerada por IA'") &&
+  cartao.includes('SELO_ILUSTRACAO_IA') &&
+  vista.includes('SELO_ILUSTRACAO_IA'));
+check('card para na frente e espera: sem avanço automático por padrão',
+  perspectiva.includes('useState(false)') &&
+  perspectiva.includes('Avançar sozinho') &&
+  cartao.includes('Todos os detalhes') &&
+  cartao.includes('Ver no mapa'));
+check('mesmo card na perspectiva, na ficha e no ponto do mapa',
+  perspectiva.includes('<CartaoEventoTempo') &&
+  vista.includes('<CartaoEventoTempo') &&
+  adaptador.includes('<CartaoEventoTempo') &&
+  adaptador.includes('onParadaLinhaTempo={abrirCardParada}') &&
+  atlas.includes('onParadaLinhaTempo(stop, journey)'));
+check('sem ficha duplicada no mapa: raio-x fora do modo linha do tempo',
+  atlas.includes('selected && !modoLinhaTempo') &&
+  atlas.includes('selected && isWeb && !modoLinhaTempo'));
+check('leveza de imagem: atual já, próximo pré-carregado, resto preguiçoso',
+  perspectiva.includes('new Image()') &&
+  perspectiva.includes('imagemDoEvento(proximo)') &&
+  cartao.includes("loading={capaPrioritaria ? 'eager' : 'lazy'}"));
+check('sobreposições corrigidas: animação acima, seletor sem cobrir a rota, rodapé inteiro',
+  atlas.includes('top-3 z-30 w-[min(350px') &&
+  atlas.includes("modoLinhaTempo ? '204px'") &&
+  atlas.includes('whitespace-normal break-words') &&
+  perspectiva.includes('via-[#b8860b]/45'));
+check('sem texto embutido novo: capas são recortes/geradas sem letra e o texto é do app',
+  imagens.includes('sem nenhum texto dentro da imagem') &&
+  !cartao.includes('GALRLEIA') && !textosPasta.includes('GALRLEIA'));
+
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

@@ -5154,3 +5154,43 @@ centro, as colunas laterais encolhiam ainda mais.
   o celular de Genildo — animação no relevo, perspectiva com o dedo
   e ficha da parada só o olho dele prova. Publicação do ajuste
   aprovada por Genildo em 18 dez 2026 às 00:20 -03.
+
+### Linha do Tempo — cards flutuantes cinematográficos (18 dez 2026, preparado localmente)
+
+- Pedido de Genildo (00:47–00:48 -03), com 10 imagens dele como
+  modelo: cards flutuantes no estilo cinematográfico escuro e
+  dourado, vindo de longe, parando na frente à espera do usuário;
+  no mapa, tocar no ponto abre o card específico com todos os
+  detalhes e curiosidades. Aprovado preparar com as imagens dele e
+  gerar as eras que faltam, **sem publicar**.
+- **Imagens:** 17 eras com capa WebP em
+  `src/assets/images/linha-do-tempo/` (16–150 KB cada, ~1,9 MB no
+  total com capa do módulo e Éden). Criação (cosmos), Patriarcas,
+  Êxodo, Monarquia e Atos são recortes das imagens dele fugindo de
+  todo texto embutido e dos erros dos pôsteres (o mapa de Paulo
+  errado nunca entra como mapa; só recorte de Paulo e do navio);
+  Éden é recorte do jardim sem o casal (app também é para crianças).
+  Conquista, Juízes, Reinos, Profetas, Exílio, Retorno, Entre
+  Testamentos, Jesus, Igreja antiga, Idade Média, Reforma e Igreja
+  hoje foram geradas no mesmo estilo, sem nenhum texto dentro da
+  imagem. Selo visível "Ilustração gerada por IA"; texto sempre
+  texto real do aplicativo. Carrega o card atual, pré-carrega o
+  próximo, resto preguiçoso.
+- **Um card só** (`CartaoEventoTempo.tsx`): flutuando na Perspectiva
+  (para na frente e espera; avanço automático só se o usuário
+  ligar; passa alternadamente para os lados), na ficha da lista e
+  ao tocar num ponto/parada do mapa do Atlas, via
+  `onParadaLinhaTempo` no adaptador — sem ficha duplicada: no modo
+  Linha do Tempo o Raio-X da cidade não abre por cima. Botões
+  "Todos os detalhes" (ficha completa sem truncar) e "Ver no mapa".
+- **Sobreposições da verificação corrigidas:** cartão de animação
+  acima de tudo (z-30), sheet do mapa recolhido mais alto no modo
+  Linha do Tempo para o seletor de eras não cobrir o nome da rota,
+  crédito do rodapé sem truncar à direita, linha atrás dos cartões
+  mais visível e profissional.
+- **Provas e limites honestos:** `npm run check` inteiro verde,
+  prova da Linha do Tempo em 54 verificações. **Não testado:** prova
+  visual em largura de celular e o celular de Genildo. Publicação
+  aprovada por Genildo em 18 dez 2026 às 00:52 -03; as 19 imagens
+  WebP entram no GitHub por upload de arquivos (binários não vão no
+  envio de texto) e o código pelo envio de texto, antes do deploy.

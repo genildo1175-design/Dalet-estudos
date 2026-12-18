@@ -139,6 +139,12 @@ export interface SatelliteAtlasViewProps {
   controleNonce?: number;
   onEraSelecionada?: (eraId: string) => void;
   onRotaSelecionada?: (rotaId: string) => void;
+  /**
+   * Toque numa parada no modo Linha do Tempo: quem hospeda abre o
+   * card específico daquele ponto (o mesmo card flutuante), em vez
+   * do Raio-X da cidade — uma ficha só, sem duplicar.
+   */
+  onParadaLinhaTempo?: (stop: MapStop, journey: JourneyMap) => void;
   /** Enquadramento vindo do mini-mapa do Leitor ou do Assistente. */
   initialFocus?: SatelliteAtlasInitialFocus | null;
   /** Pedido da busca universal: `lugar:<placeId>` ou `cidade:<nome>`. */
@@ -318,6 +324,7 @@ export function SatelliteAtlasView({
   controleNonce,
   onEraSelecionada,
   onRotaSelecionada,
+  onParadaLinhaTempo,
   initialFocus,
   initialDestino,
   destinoRequestNonce,
@@ -1179,7 +1186,11 @@ export function SatelliteAtlasView({
           if (point) setPopupAnchor({ x: point.x, y: point.y });
           setSelectedPlace(null);
           setSelected({ stop, journey });
-          setSheetExpanded(true);
+          if (modoLinhaTempo && onParadaLinhaTempo) {
+            onParadaLinhaTempo(stop, journey);
+          } else {
+            setSheetExpanded(true);
+          }
         });
         const marker = new maplibregl.Marker({ element: el, anchor: 'center' })
           .setLngLat([stop.lon, stop.lat])
@@ -1190,7 +1201,7 @@ export function SatelliteAtlasView({
     return () => {
       cancelled = true;
     };
-  }, [uniqueStops, basemap, mapReady, selected, zoomLevel]);
+  }, [uniqueStops, basemap, mapReady, selected, zoomLevel, modoLinhaTempo, onParadaLinhaTempo]);
 
   const chips: Array<{ id: string; label: string; color?: string }> = [
     { id: 'paulo', label: 'Viagens de Paulo' },
@@ -1201,7 +1212,11 @@ export function SatelliteAtlasView({
   const focusStop = (stop: MapStop, journey: JourneyMap) => {
     setSelectedPlace(null);
     setSelected({ stop, journey });
-    setSheetExpanded(true);
+    if (modoLinhaTempo && onParadaLinhaTempo) {
+      onParadaLinhaTempo(stop, journey);
+    } else {
+      setSheetExpanded(true);
+    }
     const host = mapHostRef.current;
     if (host) setPopupAnchor({ x: host.clientWidth / 2, y: host.clientHeight / 2 });
     mapRef.current?.flyTo({
@@ -1401,7 +1416,7 @@ export function SatelliteAtlasView({
 
         {modoLinhaTempo ? (
           <div
-            className="absolute left-3 top-3 z-20 w-[min(350px,calc(100%-92px))] rounded-2xl border border-black/10 bg-white/95 p-3 shadow-xl backdrop-blur"
+            className="absolute left-3 top-3 z-30 w-[min(350px,calc(100%-92px))] rounded-2xl border border-black/10 bg-white/95 p-3 shadow-xl backdrop-blur"
             onClick={(event) => event.stopPropagation()}
           >
             <style>{`@keyframes dalet-viajante-pulso{0%{transform:scale(0.55);opacity:0.7}70%{transform:scale(1.5);opacity:0}100%{transform:scale(1.5);opacity:0}}.dalet-viajante-anel{animation:dalet-viajante-pulso 1.6s ease-out infinite}@media (prefers-reduced-motion: reduce){.dalet-viajante-anel{animation:none}}`}</style>
@@ -1708,7 +1723,7 @@ export function SatelliteAtlasView({
         {/* Crédito do fundo ativo: pequeno, no canto, sempre visível
             (o crédito completo fica no cartão inferior). */}
         <span
-          className={`absolute bottom-[156px] right-2 rounded px-1.5 py-0.5 text-[9.5px] leading-tight sm:bottom-2 ${
+          className={`absolute bottom-[212px] right-2 max-w-[calc(100%-24px)] whitespace-normal break-words rounded px-1.5 py-0.5 text-right text-[9.5px] leading-tight sm:bottom-2 ${
             sheetExpanded ? 'hidden sm:block' : ''
           }`}
           style={{
@@ -1804,7 +1819,7 @@ export function SatelliteAtlasView({
           key={selected && isWeb ? `popup-${selected.stop.name}` : 'sheet'}
           aria-label={selected ? `Raio-X da cidade: ${selected.stop.name}` : `Rota: ${activeTitle}`}
           className={
-            selected && isWeb
+            selected && isWeb && !modoLinhaTempo
               ? 'dalet-atlas-popup absolute z-20 flex w-[400px] flex-col rounded-[24px] border shadow-[0_18px_50px_rgba(15,35,55,0.35)]'
               : 'absolute inset-x-0 bottom-0 z-10 flex flex-col rounded-t-[28px] border-t shadow-[0_-8px_30px_rgba(15,35,55,0.25)] transition-[max-height] duration-300 sm:inset-x-auto sm:bottom-3 sm:left-3 sm:w-[410px] sm:rounded-[28px] sm:border'
           }
@@ -1812,7 +1827,7 @@ export function SatelliteAtlasView({
             background: 'var(--dalet-surface)',
             borderColor: 'var(--dalet-border)',
             color: 'var(--dalet-ink)',
-            ...(selected && isWeb
+            ...(selected && isWeb && !modoLinhaTempo
               ? (() => {
                   const host = mapHostRef.current;
                   const w = host?.clientWidth ?? 1200;
@@ -1829,11 +1844,11 @@ export function SatelliteAtlasView({
                   );
                   return { left, top, maxHeight: 'min(78%, 640px)' };
                 })()
-              : { maxHeight: sheetExpanded ? (selected ? '78%' : '58%') : '148px' }),
+              : { maxHeight: sheetExpanded ? (selected && !modoLinhaTempo ? '78%' : '58%') : modoLinhaTempo ? '204px' : '148px' }),
           }}
           onClick={(event) => event.stopPropagation()}
         >
-          {!(selected && isWeb) ? (
+          {!(selected && isWeb && !modoLinhaTempo) ? (
             <div className="shrink-0 px-4 pt-2.5" aria-label="Linha do tempo">
               <div className="flex items-baseline justify-between gap-2">
                 <span className="min-w-0 truncate text-[13px] font-bold">
@@ -1886,7 +1901,7 @@ export function SatelliteAtlasView({
             aria-expanded={sheetExpanded}
             aria-label={sheetExpanded ? 'Recolher o cartão' : 'Expandir o cartão'}
             onClick={() => setSheetExpanded((value) => !value)}
-            className={`flex w-full shrink-0 flex-col items-center px-4 pb-1 pt-1 ${selected && isWeb ? 'hidden' : ''}`}
+            className={`flex w-full shrink-0 flex-col items-center px-4 pb-1 pt-1 ${selected && isWeb && !modoLinhaTempo ? 'hidden' : ''}`}
           >
             <span
               aria-hidden
@@ -1918,8 +1933,8 @@ export function SatelliteAtlasView({
             )}
           </button>
 
-          <div className={`min-h-0 overflow-y-auto px-4 pb-4 ${sheetExpanded || (selected && isWeb) ? '' : 'hidden'}`}>
-            {selected ? (
+          <div className={`min-h-0 overflow-y-auto px-4 pb-4 ${sheetExpanded || (selected && isWeb && !modoLinhaTempo) ? '' : 'hidden'}`}>
+            {selected && !modoLinhaTempo ? (
               <div>
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">

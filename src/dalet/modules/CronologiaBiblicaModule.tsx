@@ -1,7 +1,13 @@
-import { Suspense, lazy, useCallback, useMemo } from 'react';
+import { Suspense, lazy, useCallback, useMemo, useState } from 'react';
 import { LinhaDoTempoView } from '../linha-do-tempo/LinhaDoTempoView';
-import type { PonteLinhaTempo } from '../linha-do-tempo/contracts';
-import type { MapStop } from '../atlas/journeyMaps';
+import type {
+  EventoTempo,
+  PonteLinhaTempo,
+} from '../linha-do-tempo/contracts';
+import { CartaoEventoTempo } from '../linha-do-tempo/CartaoEventoTempo';
+import { EVENTOS } from '../linha-do-tempo/dados';
+import { eraForMapId } from '../atlas/atlasTimeline';
+import type { JourneyMap, MapStop } from '../atlas/journeyMaps';
 import type { DaletModuleProps } from '../types/navigation';
 
 /**
@@ -48,11 +54,57 @@ export default function CronologiaBiblicaModule({
     [onNavigateModule, onOpenContextPanel, onSelectTool],
   );
 
+  // Card específico do ponto tocado no mapa: o mesmo card flutuante
+  // da Perspectiva, aberto sobre o mapa (uma ficha só).
+  const [cardMapa, setCardMapa] = useState<EventoTempo | null>(null);
+  const abrirCardParada = useCallback((stop: MapStop, journey: JourneyMap) => {
+    const evento =
+      EVENTOS.find(
+        (e) =>
+          e.rotaId === journey.id &&
+          e.referencias.some(
+            (r) =>
+              r.bookId === stop.bookId &&
+              r.chapter === stop.chapter &&
+              r.verse === stop.verse,
+          ),
+      ) ??
+      EVENTOS.find(
+        (e) =>
+          e.rotaId === journey.id &&
+          e.lugares.some((l) => l.nome.startsWith(stop.name)),
+      );
+    setCardMapa(
+      evento ?? {
+        id: `parada-${journey.id}-${stop.name}`,
+        eraId: eraForMapId(journey.id),
+        titulo: stop.name,
+        data: journey.subtitle,
+        certeza: 'cerca-de',
+        anoOrdem: 0,
+        resumo: stop.note,
+        detalhe: stop.detalhe ?? stop.note,
+        pessoas: [],
+        lugares: [{ nome: stop.name, lat: stop.lat, lon: stop.lon }],
+        referencias: [
+          {
+            bookId: stop.bookId,
+            bookName: stop.refLabel,
+            chapter: stop.chapter,
+            verse: stop.verse,
+            rotulo: stop.refLabel,
+          },
+        ],
+        rotaId: journey.id,
+      },
+    );
+  }, []);
+
   const ponte = useMemo<PonteLinhaTempo>(
     () => ({
       abrirVersiculo,
       renderMapa: (pedido) => (
-        <div className="overflow-hidden rounded-2xl border border-[#D8DFCE]">
+        <div className="relative overflow-hidden rounded-2xl border border-[#D8DFCE]">
           <Suspense
             fallback={
               <p className="flex h-[68dvh] min-h-[480px] items-center justify-center bg-[#eef3ea] text-sm font-semibold text-[#374151]">
@@ -66,6 +118,7 @@ export default function CronologiaBiblicaModule({
               eraControladaId={pedido.eraId}
               rotaControladaId={pedido.rotaId}
               controleNonce={pedido.nonce}
+              onParadaLinhaTempo={abrirCardParada}
               onOpenPassage={(stop: MapStop) =>
                 abrirVersiculo(
                   {
@@ -80,10 +133,22 @@ export default function CronologiaBiblicaModule({
               }
             />
           </Suspense>
+          {cardMapa ? (
+            <div className="absolute inset-x-3 bottom-3 z-40 flex max-h-[82%] flex-col overflow-hidden rounded-3xl border border-[#D8DFCE] bg-white shadow-2xl sm:left-auto sm:right-3 sm:w-[400px]">
+              <CartaoEventoTempo
+                key={cardMapa.id}
+                evento={cardMapa}
+                detalhesAbertos
+                capaPrioritaria
+                onAbrirVersiculo={abrirVersiculo}
+                onFechar={() => setCardMapa(null)}
+              />
+            </div>
+          ) : null}
         </div>
       ),
     }),
-    [abrirVersiculo],
+    [abrirVersiculo, abrirCardParada, cardMapa],
   );
 
   return (
