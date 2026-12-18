@@ -14,8 +14,12 @@ import type { EventoTempo } from './contracts';
  * horizontal fina ligando um card ao outro — é a linha do tempo.
  * Nada de linha diagonal brilhosa com pontinhos riscando o fundo:
  * atrás fica a imagem dele, sem os dizeres, com overlay escuro,
- * visível em volta dos cards. Na web, três ou mais
- * visíveis com o mesmo respiro, sem card gigante. A faixa dos
+ * visível em volta dos cards. Na web são SETE cards aparecendo
+ * na tela (pedido de Genildo, 18 dez 2026, 12:43), com a mesma
+ * distância entre eles que já existia e cards menores se preciso,
+ * sem espaço sobrando dos lados. Entrada e saída com fade suave
+ * nas duas pontas: quem entra aparece levemente, sem salto, e
+ * quem sai apaga no mesmo ritmo. A faixa dos
  * cards passa na PARTE INFERIOR da cena (pedido de Genildo,
  * 18 dez 2026, 11:46): espaço livre maior acima mostrando a
  * imagem de fundo, card um pouco menor na web e altura justa ao
@@ -83,11 +87,18 @@ function destaqueEm(
   delta: number,
   cardsInteiros: number,
 ): { escala: number; opacidade: number } {
-  const saindo = delta < 0 ? 1 + delta * 1.7 : 1;
+  // Fade in e fade out simétricos, ao longo de um card inteiro de
+  // passagem: quem entra (delta de cardsInteiros até
+  // cardsInteiros - 1) aparece levemente, de 0 a 1, sem salto;
+  // quem sai (delta de 0 até -1) apaga no mesmo ritmo. Curva suave
+  // nas pontas, para não haver degrau ao arrastar nem ao retomar.
+  const suave = (t: number) => {
+    const x = Math.min(1, Math.max(0, t));
+    return x * x * (3 - 2 * x);
+  };
+  const saindo = delta < 0 ? suave(1 + delta) : 1;
   const entrando =
-    delta > cardsInteiros - 1
-      ? 1 - (delta - (cardsInteiros - 1)) * 1.7
-      : 1;
+    delta > cardsInteiros - 1 ? suave(cardsInteiros - delta) : 1;
   return {
     escala: Math.abs(delta) < 0.5 ? 1 : 0.985,
     opacidade: Math.max(0, Math.min(saindo, entrando)),
@@ -249,7 +260,7 @@ export function PerspectivaTempo({
   // pré-carregado e o resto espera a vez.
   const indiceAtual = total === 0 ? 0 : Math.round(posicao) % total;
   useEffect(() => {
-    const seguinte = eventos[(indiceAtual + 2) % Math.max(total, 1)];
+    const seguinte = eventos[(indiceAtual + 7) % Math.max(total, 1)];
     if (!seguinte) return;
     const img = new Image();
     img.src = imagemDoEvento(seguinte);
@@ -295,25 +306,18 @@ export function PerspectivaTempo({
   }
 
   // Dois cards inteiros lado a lado no celular (respiro pequeno e
-  // igual entre eles e nas margens); na web, três ou mais com o
-  // mesmo respiro e teto de tamanho, sem card gigante. Quem entra
-  // ou sai pelas pontas apaga, sem corte seco.
+  // igual entre eles e nas margens); na web, SETE cards aparecendo
+  // na tela com a mesma distância entre eles (respiro de 14px),
+  // cards menores se preciso e sem espaço sobrando dos lados —
+  // a largura sai da conta exata dos sete com os respiros. Quem
+  // entra ou sai pelas pontas apaga em fade, sem corte seco.
   const respiro = larguraPalco > 0 && larguraPalco < 640 ? 10 : 14;
-  const cardsInteiros =
-    larguraPalco > 0 && larguraPalco < 640
-      ? 2
-      : Math.max(
-          3,
-          Math.min(5, Math.floor((larguraPalco + respiro) / (190 + respiro))),
-        );
+  const cardsInteiros = larguraPalco > 0 && larguraPalco < 640 ? 2 : 7;
   const larguraCard =
     larguraPalco > 0
       ? Math.max(
-          72,
-          Math.min(
-            196,
-            (larguraPalco - (cardsInteiros + 1) * respiro) / cardsInteiros,
-          ),
+          64,
+          (larguraPalco - (cardsInteiros + 1) * respiro) / cardsInteiros,
         )
       : 140;
   const passoCard = larguraCard + respiro;
@@ -425,7 +429,7 @@ export function PerspectivaTempo({
             : 'h-[224px] rounded-2xl border border-amber-100/25 sm:h-[clamp(300px,calc(100dvh-420px),440px)] sm:rounded-3xl'
         }`}
         role="region"
-        aria-label="Dois cards da linha do tempo ligados por uma linha, passando na horizontal; arraste para o lado ou use as setas; toque num card para abrir o assunto"
+        aria-label="Cards da linha do tempo ligados por uma linha, passando na horizontal; arraste para o lado ou use as setas; toque num card para abrir o assunto"
         tabIndex={0}
         onKeyDown={(event) => {
           if (event.key === 'ArrowRight') irPara(indiceAtual + 1);
@@ -493,12 +497,11 @@ export function PerspectivaTempo({
           onClick={alternarTelaCheia}
           aria-pressed={expandido}
           aria-label={expandido ? 'Sair da tela cheia' : 'Tela cheia'}
-          className="absolute right-1.5 top-1.5 z-40 flex h-[40px] min-w-[40px] items-center justify-center gap-1 rounded-full bg-black/60 px-2 text-[11px] font-bold text-amber-100 shadow-lg sm:right-3 sm:top-3 sm:h-[44px] sm:px-3 sm:text-[13px]"
+          className="absolute right-1.5 top-1.5 z-40 flex h-[44px] w-[44px] items-center justify-center rounded-full bg-black/60 text-base font-bold text-amber-100 shadow-lg sm:right-3 sm:top-3"
         >
+          {/* Só o símbolo, sem o nome sujando a tela (pedido de
+              Genildo, 18 dez 2026); o rótulo acessível fica. */}
           <span aria-hidden="true">{expandido ? '⤢' : '⛶'}</span>
-          <span className="hidden sm:inline">
-            {expandido ? 'Sair da tela cheia' : 'Tela cheia'}
-          </span>
         </button>
 
         {visiveis.map(({ evento, i, delta, deslocamento }) => {
@@ -556,7 +559,7 @@ export function PerspectivaTempo({
               <img
                 src={imagemDoEvento(evento)}
                 alt=""
-                loading={principal ? 'eager' : 'lazy'}
+                loading={delta > -0.5 && delta < cardsInteiros - 0.5 ? 'eager' : 'lazy'}
                 decoding="async"
                 className="aspect-[16/9] w-full shrink-0 object-cover"
                 style={{ objectPosition: focoDoEvento(evento) }}

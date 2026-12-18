@@ -241,7 +241,268 @@ export const ABRAHAM_MAP: JourneyMap = {
   ],
 };
 
-export const OTHER_MAPS: JourneyMap[] = [EXODUS_MAP, JESUS_MAP, ABRAHAM_MAP];
+
+/**
+ * Rotas acrescentadas a pedido de Genildo (18 dez 2026): toda
+ * caminhada do Antigo e do Novo Testamento com paradas nomeadas no
+ * relato e lugar real identificável. Onde o texto não nomeia a
+ * cidade (Egito de José e da fuga, ribeiro de Querite, rio Quebar,
+ * rio Aava, campos de Moabe), a parada é a REGIÃO, declarada como
+ * tal na nota — nunca ponto exato inventado. O traçado entre as
+ * paradas é esquemático, como nas demais rotas.
+ */
+const parada = (
+  name: string,
+  lat: number,
+  lon: number,
+  refLabel: string,
+  bookId: string,
+  chapter: number,
+  verse: number,
+  note: string,
+  major = false,
+): MapStop => ({ name, lat, lon, refLabel, bookId, chapter, verse, note, major });
+
+export const JACOB_MAP: JourneyMap = {
+  id: 'jaco',
+  title: 'Jacó: ida a Harã e volta a Canaã',
+  shortTitle: 'Jacó',
+  subtitle: 'Gênesis 28–35 · Berseba, Harã, Peniel e Hebrom',
+  color: '#B45309',
+  stops: [
+    parada('Berseba', 31.2457, 34.8408, 'Gn 28:10', 'gen', 28, 10, 'Jacó sai de Berseba fugindo de Esaú, rumo a Harã.', true),
+    parada('Betel', 31.926, 35.222, 'Gn 28:19', 'gen', 28, 19, 'Sonho da escada; Jacó chama o lugar Casa de Deus.'),
+    parada('Harã', 36.8639, 39.0311, 'Gn 29:4', 'gen', 29, 4, 'Casa de Labão: Lia, Raquel, filhos e rebanhos.', true),
+    parada('Gileade', 32.2, 35.8, 'Gn 31:21', 'gen', 31, 21, 'Fuga de Labão e aliança no monte de Gileade (região).'),
+    parada('Maanaim', 32.42, 35.68, 'Gn 32:2', 'gen', 32, 2, 'Anjos de Deus encontram Jacó; local exato debatido.'),
+    parada('Peniel', 32.18, 35.69, 'Gn 32:30', 'gen', 32, 30, 'Luta até o amanhecer; Jacó recebe o nome Israel. Local debatido.'),
+    parada('Sucote', 32.2, 35.62, 'Gn 33:17', 'gen', 33, 17, 'Jacó faz casa e currais para o gado.'),
+    parada('Siquém', 32.2139, 35.2817, 'Gn 33:18', 'gen', 33, 18, 'Compra o campo e levanta altar em Canaã.'),
+    parada('Hebrom', 31.5326, 35.0998, 'Gn 35:27', 'gen', 35, 27, 'Volta a Isaque, em Manre, junto a Hebrom.', true),
+  ],
+};
+
+export const JOSEPH_MAP: JourneyMap = {
+  id: 'jose-egito',
+  title: 'José levado ao Egito',
+  shortTitle: 'José ao Egito',
+  subtitle: 'Gênesis 37–47 · De Hebrom ao Egito e a família em Gósen',
+  color: '#C2410C',
+  stops: [
+    parada('Hebrom', 31.5326, 35.0998, 'Gn 37:14', 'gen', 37, 14, 'Jacó envia José do vale de Hebrom para ver os irmãos.', true),
+    parada('Siquém', 32.2139, 35.2817, 'Gn 37:14', 'gen', 37, 14, 'José procura os irmãos e um homem o orienta a Dotã.'),
+    parada('Dotã', 32.4135, 35.2399, 'Gn 37:17', 'gen', 37, 17, 'Poço, venda aos ismaelitas e a túnica ensanguentada.'),
+    parada('Egito (cidade não nomeada)', 30.5, 31.5, 'Gn 39:1', 'gen', 39, 1, 'José é vendido a Potifar no Egito; o texto não nomeia a cidade — ponto na região do Delta.'),
+    parada('Gósen (região)', 30.9, 32.0, 'Gn 47:27', 'gen', 47, 27, 'A família de Jacó se estabelece em Gósen e prospera.'),
+  ],
+};
+
+export const JOSHUA_MAP: JourneyMap = {
+  id: 'conquista-josue',
+  title: 'Campanhas de Josué',
+  shortTitle: 'Josué',
+  subtitle: 'Josué 2–24 · Jericó, Ai, Gibeão, Hazor e Siquém',
+  color: '#15803D',
+  stops: [
+    parada('Sitim, planícies de Moabe', 31.85, 35.6, 'Js 2:1', 'jos', 2, 1, 'Josué envia dois espias a Jericó.', true),
+    parada('Jericó', 31.8711, 35.4444, 'Js 6:20', 'jos', 6, 20, 'Travessia do Jordão e queda dos muros, segundo o relato.', true),
+    parada('Ai', 31.917, 35.261, 'Js 8:19', 'jos', 8, 19, 'Emboscada depois do pecado de Acã; sítio exato debatido.'),
+    parada('Gibeão', 31.8475, 35.1834, 'Js 9:17', 'jos', 9, 17, 'Aliança com os gibeonitas; batalha e sol parado no relato.'),
+    parada('Hazor', 33.0183, 35.5692, 'Js 11:11', 'jos', 11, 11, 'Vitória sobre Jabim e os reis do norte.', true),
+    parada('Siló', 32.0557, 35.2895, 'Js 18:1', 'jos', 18, 1, 'Tabernáculo armado e repartição das tribos restantes.'),
+    parada('Siquém', 32.2139, 35.2817, 'Js 24:1', 'jos', 24, 1, 'Renovação da aliança: “Eu e a minha casa serviremos ao Senhor”.', true),
+  ],
+};
+
+export const RUTH_MAP: JourneyMap = {
+  id: 'rute',
+  title: 'Rute: de Moabe a Belém',
+  shortTitle: 'Rute',
+  subtitle: 'Rute 1 · Noemi e Rute voltam a Belém',
+  color: '#DB2777',
+  stops: [
+    parada('Belém', 31.7054, 35.2024, 'Rt 1:1', 'rut', 1, 1, 'Fome em Belém; Elimeleque leva a família a Moabe.', true),
+    parada('Campos de Moabe (região)', 31.5, 35.8, 'Rt 1:2', 'rut', 1, 2, 'Mortes de Elimeleque, Malom e Quiliom; o texto não nomeia a cidade — região a leste do mar Morto.'),
+    parada('Belém', 31.7054, 35.2024, 'Rt 1:19', 'rut', 1, 19, '“O teu povo é o meu povo, e o teu Deus é o meu Deus.”', true),
+  ],
+};
+
+export const DAVID_MAP: JourneyMap = {
+  id: 'davi-fuga',
+  title: 'Davi fugindo de Saul',
+  shortTitle: 'Davi',
+  subtitle: '1 Samuel 16–2 Samuel 2 · De Belém a Hebrom',
+  color: '#7C2D12',
+  stops: [
+    parada('Belém', 31.7054, 35.2024, '1Sm 16:13', '1sa', 16, 13, 'Samuel unge Davi no meio dos irmãos.', true),
+    parada('Gibeá de Saul', 31.82, 35.23, '1Sm 18:6', '1sa', 18, 6, 'Davi na corte; ciúme e lanças de Saul.'),
+    parada('Naiote, em Ramá', 31.88, 35.21, '1Sm 19:18', '1sa', 19, 18, 'Davi foge para Samuel; mensageiros profetizam.'),
+    parada('Nobe', 31.79, 35.24, '1Sm 21:1', '1sa', 21, 1, 'Pães da proposição e a espada de Golias.'),
+    parada('Gate', 31.7, 34.85, '1Sm 21:10', '1sa', 21, 10, 'Davi se finge de louco diante de Aquis; sítio debatido.'),
+    parada('Caverna de Adulão', 31.65, 35.0, '1Sm 22:1', '1sa', 22, 1, 'Homens em aperto se juntam a Davi.'),
+    parada('Mispa de Moabe (região)', 31.5, 35.8, '1Sm 22:3', '1sa', 22, 3, 'Pais de Davi sob proteção do rei de Moabe; cidade não nomeada.'),
+    parada('Queila', 31.62, 34.98, '1Sm 23:5', '1sa', 23, 5, 'Davi livra Queila dos filisteus e escapa de Saul.'),
+    parada('Deserto de Zife', 31.45, 35.12, '1Sm 23:14', '1sa', 23, 14, 'Jônatas fortalece Davi; zifeus denunciam o esconderijo.'),
+    parada('En-Gedi', 31.45, 35.39, '1Sm 24:1', '1sa', 24, 1, 'Davi poupa Saul na caverna e corta a ponta do manto.'),
+    parada('Hebrom', 31.5326, 35.0998, '2Sm 2:4', '2sa', 2, 4, 'Depois da morte de Saul, Judá unge Davi rei em Hebrom.', true),
+  ],
+};
+
+export const ELIJAH_MAP: JourneyMap = {
+  id: 'elias',
+  title: 'Elias: Querite, Carmelo e Horebe',
+  shortTitle: 'Elias',
+  subtitle: '1 Reis 17–19 · Corvos, viúva, fogo do céu e 40 dias ao Horebe',
+  color: '#0369A1',
+  stops: [
+    parada('Ribeiro de Querite (região)', 32.25, 35.65, '1Rs 17:3', '1re', 17, 3, 'A leste do Jordão, corvos trazem pão e carne; o ribeiro exato não é identificado.'),
+    parada('Sarepta de Sidom', 33.45, 35.29, '1Rs 17:9', '1re', 17, 9, 'Viúva, farinha e azeite que não acabam; filho ressuscitado.'),
+    parada('Monte Carmelo', 32.6725, 35.0233, '1Rs 18:19', '1re', 18, 19, 'Confronto com os profetas de Baal e fogo do céu.', true),
+    parada('Jezreel', 32.5579, 35.328, '1Rs 18:46', '1re', 18, 46, 'Elias corre diante do carro de Acabe; ameaça de Jezabel.'),
+    parada('Berseba', 31.2457, 34.8408, '1Rs 19:3', '1re', 19, 3, 'Elias deixa o moço e entra no deserto pedindo a morte.'),
+    parada('Deserto ao sul de Berseba (região)', 30.8, 34.8, '1Rs 19:8', '1re', 19, 8, 'Comida do anjo e 40 dias e 40 noites até o Horebe; paradas não nomeadas.'),
+    parada('Monte Horebe (Sinai)', 28.5392, 33.975, '1Rs 19:8', '1re', 19, 8, 'Vento, terremoto, fogo e a voz mansa e delicada; identificação tradicional do monte.', true),
+  ],
+};
+
+export const JONAH_MAP: JourneyMap = {
+  id: 'jonas',
+  title: 'Jonas: Jope e Nínive',
+  shortTitle: 'Jonas',
+  subtitle: 'Jonas 1–4 · Fuga, grande peixe e arrependimento de Nínive',
+  color: '#0F766E',
+  stops: [
+    parada('Gate-Hefer', 32.72, 35.33, '2Rs 14:25', '2re', 14, 25, 'Terra de Jonas, filho de Amitai, segundo 2 Reis.'),
+    parada('Jope', 32.0545, 34.753, 'Jn 1:3', 'jon', 1, 3, 'Jonas embarca para Társis, fugindo da presença do Senhor; Társis não é localizada com certeza e não entra como ponto.', true),
+    parada('Nínive', 36.3594, 43.1528, 'Jn 3:3', 'jon', 3, 3, 'Depois do grande peixe, Jonas prega e a cidade se arrepende. O desembarque não é localizado; a linha é esquemática.', true),
+    parada('Leste de Nínive', 36.36, 43.35, 'Jn 4:5', 'jon', 4, 5, 'Cabana, aboboreira e a pergunta de Deus sobre a grande cidade.'),
+  ],
+};
+
+export const EXILE_MAP: JourneyMap = {
+  id: 'exilio-babilonia',
+  title: 'Exílio: Jerusalém à Babilônia',
+  shortTitle: 'Exílio',
+  subtitle: '2 Reis 24–25 e Ezequiel 1 · Deportações de 597 e 586 a.C.',
+  color: '#991B1B',
+  stops: [
+    parada('Jerusalém', 31.7767, 35.2345, '2Rs 24:12', '2re', 24, 12, 'Joaquim e os principais são deportados em 597 a.C.; Daniel já fora em 605.', true),
+    parada('Ribla', 34.43, 36.55, '2Rs 25:6', '2re', 25, 6, 'Zedequias é julgado diante de Nabucodonosor depois da queda de Jerusalém.'),
+    parada('Babilônia', 32.5433, 44.4222, '2Rs 25:7', '2re', 25, 7, 'Cegado, Zedequias é levado preso à Babilônia; tesouros do Templo também vão.', true),
+    parada('Rio Quebar (região)', 32.1, 44.7, 'Ez 1:1', 'eze', 1, 1, 'Ezequiel vê os céus abertos entre os exilados; o canal exato é debatido.'),
+  ],
+};
+
+export const RETURN_MAP: JourneyMap = {
+  id: 'retorno-exilio',
+  title: 'Retorno do exílio',
+  shortTitle: 'Retorno',
+  subtitle: 'Esdras e Neemias · Babilônia, Susã e Jerusalém',
+  color: '#65A30D',
+  stops: [
+    parada('Babilônia', 32.5433, 44.4222, 'Ed 1:11', 'esd', 1, 11, 'Édito de Ciro: vasos do Templo e o povo voltam com Sesbazar.', true),
+    parada('Rio Aava (região)', 32.8, 44.0, 'Ed 8:15', 'esd', 8, 15, 'Esdras reúne o grupo, jejua e pede caminho seguro; local exato debatido.'),
+    parada('Jerusalém', 31.7767, 35.2345, 'Ed 8:32', 'esd', 8, 32, 'Chegada de Esdras; antes, o altar e os alicerces já tinham sido restaurados.', true),
+    parada('Susã', 32.1892, 48.2578, 'Ne 2:1', 'nee', 2, 1, 'Neemias, copeiro de Artaxerxes, pede licença para reconstruir os muros.'),
+    parada('Jerusalém', 31.7767, 35.2345, 'Ne 2:11', 'nee', 2, 11, 'Neemias inspeciona os muros de noite e levanta o povo para a obra.', true),
+  ],
+};
+
+export const FLIGHT_EGYPT_MAP: JourneyMap = {
+  id: 'fuga-egito',
+  title: 'Fuga para o Egito e volta',
+  shortTitle: 'Fuga ao Egito',
+  subtitle: 'Mateus 2 · Belém, Egito e Nazaré',
+  color: '#7E22CE',
+  stops: [
+    parada('Belém', 31.7054, 35.2024, 'Mt 2:13', 'mat', 2, 13, 'Anjo avisa José em sonho: Herodes quer matar o menino.', true),
+    parada('Egito (cidade não nomeada)', 30.5, 31.5, 'Mt 2:14', 'mat', 2, 14, 'Família foge de noite e fica no Egito até a morte de Herodes; Mateus não nomeia a cidade — região do Delta.'),
+    parada('Nazaré', 32.6996, 35.3035, 'Mt 2:23', 'mat', 2, 23, 'Com medo de Arquelau, José se retira para a Galileia e habita em Nazaré.', true),
+  ],
+};
+
+export const PETER_MAP: JourneyMap = {
+  id: 'pedro-atos',
+  title: 'Pedro em Atos',
+  shortTitle: 'Pedro',
+  subtitle: 'Atos 2–12 e Gálatas 2 · Jerusalém, Samaria, Jope e Cesareia',
+  color: '#2563EB',
+  stops: [
+    parada('Jerusalém', 31.7767, 35.2345, 'At 2:14', 'ato', 2, 14, 'Sermão de Pentecostes e igreja nascendo.', true),
+    parada('Samaria', 32.2761, 35.195, 'At 8:14', 'ato', 8, 14, 'Pedro e João descem e impõem as mãos sobre os samaritanos.'),
+    parada('Lida', 31.951, 34.888, 'At 9:32', 'ato', 9, 32, 'Cura de Eneias, paralítico havia oito anos.'),
+    parada('Jope', 32.0545, 34.753, 'At 9:38', 'ato', 9, 38, 'Ressurreição de Tabita e a visão do lençol na casa de Simão.', true),
+    parada('Cesareia Marítima', 32.5, 34.892, 'At 10:24', 'ato', 10, 24, 'Casa de Cornélio: o evangelho chega aos gentios.', true),
+    parada('Antioquia da Síria', 36.2021, 36.1606, 'Gl 2:11', 'gal', 2, 11, 'Pedro em Antioquia; Paulo o repreende. A data exata na cronologia é debatida.', true),
+  ],
+};
+
+export const PHILIP_MAP: JourneyMap = {
+  id: 'filipe-atos',
+  title: 'Filipe em Atos',
+  shortTitle: 'Filipe',
+  subtitle: 'Atos 8 · Samaria, estrada de Gaza, Azoto e Cesareia',
+  color: '#0891B2',
+  stops: [
+    parada('Jerusalém', 31.7767, 35.2345, 'At 8:1', 'ato', 8, 1, 'Perseguição espalha a igreja; Filipe sai pregando.', true),
+    parada('Samaria', 32.2761, 35.195, 'At 8:5', 'ato', 8, 5, 'Grande alegria na cidade; Simão, o mágico, crê e é repreendido.'),
+    parada('Estrada de Gaza (trecho esquemático)', 31.6, 34.9, 'At 8:26', 'ato', 8, 26, 'Anjo manda Filipe à estrada deserta de Jerusalém a Gaza; encontro e batismo do eunuco etíope. Ponto esquemático da estrada.'),
+    parada('Azoto', 31.806, 34.655, 'At 8:40', 'ato', 8, 40, 'Filipe aparece em Azoto pregando pelas cidades da costa.'),
+    parada('Cesareia Marítima', 32.5, 34.892, 'At 8:40', 'ato', 8, 40, 'Filipe se estabelece em Cesareia; anos depois hospeda Paulo.', true),
+  ],
+};
+
+export const SEVEN_CHURCHES_MAP: JourneyMap = {
+  id: 'sete-igrejas',
+  title: 'Sete igrejas do Apocalipse',
+  shortTitle: 'Sete igrejas',
+  subtitle: 'Apocalipse 1–3 · Cartas na ordem do texto, de Patmos a Laodiceia',
+  color: '#B91C1C',
+  stops: [
+    parada('Patmos', 37.309, 26.547, 'Ap 1:9', 'apo', 1, 9, 'João, exilado por causa da palavra, recebe a visão. A linha segue a ordem das cartas; não é viagem comprovada de João.', true),
+    parada('Éfeso', 37.941, 27.342, 'Ap 2:1', 'apo', 2, 1, 'Igreja que abandonou o primeiro amor.', true),
+    parada('Esmirna', 38.4189, 27.1378, 'Ap 2:8', 'apo', 2, 8, 'Igreja pobre e perseguida: “Sê fiel até à morte”.'),
+    parada('Pérgamo', 39.1322, 27.1842, 'Ap 2:12', 'apo', 2, 12, 'Onde está o trono de Satanás; Antipas, testemunha fiel.'),
+    parada('Tiatira', 38.9202, 27.8366, 'Ap 2:18', 'apo', 2, 18, 'Obras crescentes e a tolerância com Jezabel.'),
+    parada('Sardes', 38.4883, 28.0403, 'Ap 3:1', 'apo', 3, 1, 'Nome de que vive, mas está morta: “Sê vigilante”.'),
+    parada('Filadélfia', 38.35, 28.5167, 'Ap 3:7', 'apo', 3, 7, 'Porta aberta que ninguém pode fechar.'),
+    parada('Laodiceia', 37.8358, 29.1075, 'Ap 3:14', 'apo', 3, 14, 'Nem fria nem quente; Cristo bate à porta.', true),
+  ],
+};
+
+export const APOLLO_MAP: JourneyMap = {
+  id: 'apolo-atos',
+  title: 'Apolo: Alexandria, Éfeso e Corinto',
+  shortTitle: 'Apolo',
+  subtitle: 'Atos 18 · Eloquente nas Escrituras, ensinado por Áquila e Priscila',
+  color: '#9333EA',
+  stops: [
+    parada('Alexandria', 31.1825, 29.8965, 'At 18:24', 'ato', 18, 24, 'Judeu alexandrino, eloquente e poderoso nas Escrituras.', true),
+    parada('Éfeso', 37.941, 27.342, 'At 18:24', 'ato', 18, 24, 'Ensina com fervor; Áquila e Priscila expõem o caminho mais exatamente.', true),
+    parada('Corinto (Acaia)', 37.906, 22.879, 'At 18:27', 'ato', 18, 27, 'Irmãos o recomendam à Acaia; ajuda muito os que creram e refuta os judeus.', true),
+  ],
+};
+
+
+export const OTHER_MAPS: JourneyMap[] = [
+  ABRAHAM_MAP,
+  JACOB_MAP,
+  JOSEPH_MAP,
+  EXODUS_MAP,
+  JOSHUA_MAP,
+  RUTH_MAP,
+  DAVID_MAP,
+  ELIJAH_MAP,
+  JONAH_MAP,
+  EXILE_MAP,
+  RETURN_MAP,
+  JESUS_MAP,
+  FLIGHT_EGYPT_MAP,
+  PETER_MAP,
+  PHILIP_MAP,
+  APOLLO_MAP,
+  SEVEN_CHURCHES_MAP,
+];
 
 export const MAP_CREDIT =
   'Fundos gratuitos, sem chave: Mapa — OpenFreeMap © OpenMapTiles, dados © OpenStreetMap. Relevo — terreno sombreado e nomes por EOX (dados © OpenStreetMap e outros, desenho © EOX). Satélite — Sentinel-2 cloudless 2016 por EOX IT Services GmbH (contém dados modificados do Copernicus Sentinel 2016), CC BY 4.0, com nomes da EOX. Coordenadas: OpenBible.info Bible Geocoding Data (CC BY 4.0) e Pleiades (CC BY 3.0). As linhas ligam as paradas na ordem do relato, com curva suave — traçado esquemático, não a estrada exata.';

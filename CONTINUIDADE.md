@@ -5737,3 +5737,79 @@ mostrava era "Igreja em Atos" com a rota "Abraão" selecionada.
   **Não testado:** a web e o celular de Genildo — painel
   recolhido, chips inteiros e era/rota no aparelho só o olho
   dele prova.
+
+## Sete cards, fade, símbolo e mais rotas animadas (18 dez 2026, 12:43 -03)
+
+Ajuste e expansão preparados localmente, sem publicar, a partir do
+pedido de Genildo na web: sete cards aparecendo, fade nas duas
+pontas, tela cheia só com o símbolo e análise do Antigo e do Novo
+Testamento para animar toda rota com dados reais do relato.
+
+- **Sete cards na web:** faixa inferior com sete cards aparecendo
+  na tela, mesma distância entre eles (respiro de 14px), largura
+  pela conta exata dos sete com os respiros, sem espaço sobrando
+  dos lados e sem branco no card; fundo visível acima. No celular
+  continuam dois inteiros. Imagens da fileira visível carregam já
+  e o card que vai entrar é pré-carregado.
+- **Fade nas duas pontas:** entrada e saída simétricas ao longo
+  de um card inteiro de passagem, curva suave — quem entra
+  aparece levemente, sem salto, e quem sai apaga no mesmo ritmo,
+  também ao arrastar e ao pausar/retomar. Movimento reduzido
+  respeitado.
+- **Tela cheia só o símbolo:** cards e mapa, mobile e web, botão
+  de 44px só com o símbolo, sem o nome sujando a tela; rótulo
+  acessível mantido. O seletor de modo do assunto (Popup / Tela
+  cheia / Janela flutuante) mantém o nome, porque ali ele é a
+  escolha, não botão sobre a cena.
+- **Rotas novas (14), total de 21 animáveis:** Jacó (Berseba,
+  Betel, Harã, Gileade, Maanaim, Peniel, Sucote, Siquém, Hebrom —
+  Gn 28–35); José ao Egito (Hebrom, Siquém, Dotã, Egito e Gósen
+  como regiões declaradas — Gn 37–47); campanhas de Josué
+  (Sitim, Jericó, Ai, Gibeão, Hazor, Siló, Siquém — Js 2–24);
+  Rute (Belém, campos de Moabe como região, Belém — Rt 1); Davi
+  fugindo de Saul (Belém, Gibeá, Naiote, Nobe, Gate, Adulão,
+  Mispa de Moabe, Queila, Zife, En-Gedi, Hebrom — 1Sm 16–2Sm 2);
+  Elias (Querite como região, Sarepta, Carmelo, Jezreel, Berseba,
+  deserto ao sul e Horebe tradicional — 1Rs 17–19); Jonas
+  (Gate-Hefer, Jope, Nínive, leste de Nínive — Jn 1–4, Társis sem
+  ponto por não ser localizada com certeza); exílio (Jerusalém,
+  Ribla, Babilônia, rio Quebar como região — 2Rs 24–25, Ez 1);
+  retorno (Babilônia, rio Aava como região, Jerusalém, Susã,
+  Jerusalém — Esdras e Neemias); fuga ao Egito (Belém, Egito como
+  região, Nazaré — Mt 2); Pedro em Atos (Jerusalém, Samaria, Lida,
+  Jope, Cesareia, Antioquia — At 2–12, Gl 2); Filipe em Atos
+  (Jerusalém, Samaria, estrada de Gaza esquemática, Azoto,
+  Cesareia — At 8); Apolo (Alexandria, Éfeso, Corinto — At 18); e
+  as sete igrejas do Apocalipse (Patmos, Éfeso, Esmirna, Pérgamo,
+  Tiatira, Sardes, Filadélfia, Laodiceia — Ap 1–3, na ordem das
+  cartas, declarado que não é viagem comprovada de João). Cada
+  rota com cor própria, paradas com referência clicável e nota
+  honesta, era combinando em todos os caminhos e o mesmo painel
+  recolhido e discreto, agora com a lista de rotas rolando por
+  dentro sem tapar o mapa. No mapa aparecem as linhas da era
+  atual — com 21 rotas, desenhar todas de uma vez sujaria o mapa
+  e pesaria no aparelho fraco; o painel lista todas para animar.
+- **Descartadas por falta de dados reais:** ponto exato de Éden,
+  Babel e da arca (criação sem rota, região do relato); Társis de
+  Jonas como ponto (localização incerta); cidade do Egito de José
+  e da fuga, ribeiro de Querite, rio Quebar, rio Aava e cidade de
+  Moabe de Rute como pontos exatos (entraram como região
+  declarada); Barnabé e Marcos a Chipre (At 15:39 só nomeia
+  Chipre, sem paradas novas além das da 1ª viagem de Paulo);
+  conversão de Paulo como rota separada (Damasco e Jerusalém já
+  estão nas viagens e o trecho da Arábia, Gl 1:17, não tem
+  paradas nomeadas); campanhas macabeias e rotas da Reforma e da
+  igreja hoje (história fora do relato bíblico, etapa separada se
+  Genildo quiser). Restam sem rota animável: criação, entre os
+  Testamentos, Idade Média, Reforma e igreja hoje.
+- Mantidos: mapa limpo com um controle discreto, era combinando
+  com rota, primeira tela compacta, botões juntinhos,
+  popup/enciclopédia/janela flutuante, dados completos, sem
+  bastidores, persistência e rapidez.
+- **Provas e limites honestos:** prova da Linha do Tempo em 153
+  verificações e `npm run check` inteiro verde. Publicação
+  aprovada por Genildo em 18 dez 2026 às 12:50 -03. **Não
+  testado:** a web e o celular de Genildo — sete cards, fade,
+  símbolo e rotas novas no aparelho só o olho dele prova;
+  coordenadas são das identificações modernas mais aceitas e o
+  traçado entre paradas é esquemático, declarado na tela.

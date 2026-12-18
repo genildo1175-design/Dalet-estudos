@@ -144,7 +144,7 @@ check('Êxodo com estações expandidas e detalhe completo por parada',
   (ROTAS_ATLAS.find((r) => r.id === 'exodo')?.stops ?? [])
     .every((parada) => (parada.detalhe ?? '').length > 80));
 check('toda parada tem coordenada, referência e nota',
-  ROTAS_ATLAS.every((r) => r.stops.length >= 5 && r.stops.every((parada) =>
+  ROTAS_ATLAS.every((r) => r.stops.length >= 3 && r.stops.every((parada) =>
     Math.abs(parada.lat) <= 90 && Math.abs(parada.lon) <= 180 &&
     parada.refLabel.length > 2 && parada.note.length > 10)));
 check('trechos de mar distinguíveis nas viagens de Paulo',
@@ -279,7 +279,8 @@ check('sem ficha duplicada no mapa: raio-x fora do modo linha do tempo',
 check('leveza de imagem: atual já, seguinte pré-carregado, resto preguiçoso',
   perspectiva.includes('new Image()') &&
   perspectiva.includes('imagemDoEvento(seguinte)') &&
-  perspectiva.includes("loading={principal ? 'eager' : 'lazy'}"));
+  perspectiva.includes("delta > -0.5 && delta < cardsInteiros - 0.5 ? 'eager' : 'lazy'") &&
+  perspectiva.includes('indiceAtual + 7'));
 check('sobreposições corrigidas: animação acima, seletor sem cobrir a rota, rodapé inteiro',
   atlas.includes('z-30 rounded-2xl') &&
   atlas.includes('w-[min(288px,calc(100%-84px))]') &&
@@ -316,10 +317,11 @@ check('tela cheia nos cards e no mapa, com alternativa na página',
   adaptador.includes('requestFullscreen') &&
   adaptador.includes('Tela cheia') &&
   adaptador.includes('fullscreenchange'));
-check('todas as rotas visíveis no mapa, cada uma na sua cor',
-  atlas.includes('if (modoLinhaTempo) return ALL_JOURNEYS;') &&
-  ROTAS_ATLAS.length === 7 &&
-  new Set(ROTAS_ATLAS.map((r) => r.color)).size === 7);
+check('rotas da era visíveis no mapa, cada uma na sua cor, sem sujar',
+  atlas.includes('as rotas da era no mapa, cada uma na sua cor') &&
+  atlas.includes('rotasAnimaveisDaEra(era)') &&
+  ROTAS_ATLAS.length === 21 &&
+  new Set(ROTAS_ATLAS.map((r) => r.id)).size === 21);
 check('todas as rotas animáveis pelo seletor da animação',
   atlas.includes('Escolher a rota para animar') &&
   atlas.includes('ALL_JOURNEYS.map((journey)') &&
@@ -582,11 +584,10 @@ check('dois cards inteiros no celular, respiro igual entre eles e nas margens',
   perspectiva.includes('? 2') &&
   perspectiva.includes('(larguraPalco - (cardsInteiros + 1) * respiro) / cardsInteiros') &&
   perspectiva.includes('deslocamento * passoCard'));
-check('web proporcional: três ou mais com o mesmo respiro, sem card gigante',
-  perspectiva.includes('Math.min(') &&
-  perspectiva.includes('196,') &&
+check('web proporcional: sete cards com o mesmo respiro, sem sobrar dos lados',
+  perspectiva.includes('larguraPalco < 640 ? 2 : 7') &&
   perspectiva.includes('larguraPalco < 640 ? 10 : 14') &&
-  perspectiva.includes('Math.min(5,') &&
+  perspectiva.includes('(larguraPalco - (cardsInteiros + 1) * respiro) / cardsInteiros') &&
   perspectiva.includes('alcance'));
 check('linha horizontal ligando os cards, atrás, aparecendo no espaço',
   perspectiva.includes('A linha do tempo: linha horizontal fina atrás dos') &&
@@ -665,13 +666,13 @@ check('dois cards inteiros com a largura cheia, vizinho sem ocupar a margem',
     const card = (palco - 3 * 10) / 2;
     return 2 * card + 3 * 10 <= palco + 0.001 && card >= 130;
   }) &&
-  perspectiva.includes('1 + delta * 1.7') &&
+  perspectiva.includes('suave(1 + delta)') &&
   perspectiva.includes('cardsInteiros / 2 + 0.55'));
 check('data do card sem reticências no celular e botão Tela cheia sem tapar o vizinho',
   perspectiva.includes('<span className="sm:hidden">{evento.data}</span>') &&
   !perspectiva.includes('truncate text-[9px]') &&
   perspectiva.includes('aria-label={expandido ? \'Sair da tela cheia\' : \'Tela cheia\'}') &&
-  perspectiva.includes('right-1.5 top-1.5 z-40 flex h-[40px] min-w-[40px]'));
+  perspectiva.includes('right-1.5 top-1.5 z-40 flex h-[44px] w-[44px]'));
 
 
 /* Cards na parte inferior, sem branco no card (18 dez 2026, 11:46) */
@@ -705,11 +706,11 @@ check('título longo quebra linha sem cortar nem sobrar branco',
   26 + Math.round(137 * 9 / 16) + 12 + 22 + 5 * 15 <= 224 &&
   perspectiva.includes('título longo') &&
   perspectiva.includes('leading-tight text-stone-900'));
-check('card um pouco menor na web, mais espaço para a linha e o fundo',
-  perspectiva.includes('196,') &&
-  perspectiva.includes('(190 + respiro)') &&
+check('card menor na web com sete na tela, mais espaço para o fundo',
+  perspectiva.includes('SETE cards aparecendo') &&
+  perspectiva.includes('larguraPalco < 640 ? 2 : 7') &&
   !perspectiva.includes('230,') &&
-  perspectiva.includes('card um pouco menor na web'));
+  perspectiva.includes('cards menores se preciso'));
 check('linha ligando na altura da faixa inferior, atrás dos cards',
   perspectiva.includes("'bottom-[90px] sm:bottom-[112px]'") &&
   perspectiva.includes("'bottom-[160px] sm:bottom-[182px]'") &&
@@ -772,12 +773,11 @@ check('painel da rota abre recolhido e pequeno, escolha persistida',
   atlas.includes('Abrir o controle da rota'));
 check('chips de rota sem corte: quebram linha dentro do painel',
   atlas.includes('Chips quebrando linha: nenhum cortado na borda') &&
-  atlas.includes('className="mt-1.5 flex flex-wrap gap-1"') &&
+  atlas.includes('className="mt-1.5 flex max-h-[104px] flex-wrap gap-1 overflow-y-auto pr-0.5"') &&
   !atlas.includes('flex-nowrap gap-1 overflow-x-auto'));
-check('era e rota sempre combinando nas 17 eras e 7 rotas',
+check('era e rota sempre combinando nas 17 eras e 21 rotas',
   atlasTimeline.ATLAS_ERAS.every((era) =>
-    [null, 'abraao', 'exodo', 'jesus', 'paulo-1', 'paulo-2', 'paulo-3',
-     'paulo-roma', 'paulo', 'rota-inventada'].every((rota) => {
+    [null, ...ROTAS_ATLAS.map((r) => r.id), 'paulo', 'rota-inventada'].every((rota) => {
       const r = atlasTimeline.reconciliarEraRota(era.id, rota);
       const rotas = atlasTimeline.rotasAnimaveisDaEra(era);
       return r.eraId === era.id &&
@@ -790,10 +790,11 @@ check('reconciliação: era salva manda, Êxodo em Conquista fica, sem rota é n
   atlasTimeline.reconciliarEraRota('atos', 'paulo-3').rotaId === 'paulo-3' &&
   atlasTimeline.reconciliarEraRota('conquista', 'exodo').rotaId === 'exodo' &&
   atlasTimeline.reconciliarEraRota('patriarcas', 'paulo-2').rotaId === 'abraao' &&
-  atlasTimeline.reconciliarEraRota('juizes', 'abraao').rotaId === null &&
-  atlasTimeline.ATLAS_ERAS.filter((e) => e.mapIds.length === 0).length === 12);
-check('cada uma das 7 rotas pertence à era que ela aponta',
-  ['abraao', 'exodo', 'jesus', 'paulo-1', 'paulo-2', 'paulo-3', 'paulo-roma']
+  atlasTimeline.reconciliarEraRota('juizes', 'abraao').rotaId === 'rute' &&
+  atlasTimeline.reconciliarEraRota('criacao', 'abraao').rotaId === null &&
+  atlasTimeline.ATLAS_ERAS.filter((e) => e.mapIds.length === 0).length === 5);
+check('cada uma das 21 rotas pertence à era que ela aponta',
+  ROTAS_ATLAS.map((r) => r.id)
     .every((rota) => {
       const era = atlasTimeline.ATLAS_ERAS.find(
         (e) => e.id === atlasTimeline.eraForMapId(rota));
@@ -816,5 +817,93 @@ check('era sem rota: estado honesto, sem traço nem viajante da anterior',
   atlas.includes('apaga o traço e o viajante da rota') &&
   atlas.includes("source?.setData({ type: 'FeatureCollection', features: [] })") &&
   !atlas.includes("useState<string>('abraao')"));
+
+/* Sete cards, fade nas pontas, símbolo e rotas novas (18 dez 2026, 12:43) */
+check('sete cards na web com a mesma distância, dois inteiros no celular',
+  [768, 1024, 1280, 1600].every((palco) => {
+    const respiro = 14;
+    const card = (palco - 8 * respiro) / 7;
+    return Math.abs(7 * card + 8 * respiro - palco) < 0.001 && card >= 90;
+  }) &&
+  perspectiva.includes('SETE cards aparecendo') &&
+  perspectiva.includes('larguraPalco < 640 ? 2 : 7') &&
+  perspectiva.includes('mesma distância entre eles') &&
+  perspectiva.includes('sem espaço sobrando dos lados'));
+check('fade in e fade out simétricos nas duas pontas, sem salto',
+  perspectiva.includes('Fade in e fade out simétricos') &&
+  perspectiva.includes('suave(cardsInteiros - delta)') &&
+  perspectiva.includes('suave(1 + delta)') &&
+  perspectiva.includes('x * x * (3 - 2 * x)') &&
+  !perspectiva.includes('1.7'));
+check('tela cheia só o símbolo nos cards e no mapa, mobile e web',
+  perspectiva.includes("aria-label={expandido ? 'Sair da tela cheia' : 'Tela cheia'}") &&
+  perspectiva.includes('h-[44px] w-[44px]') &&
+  !perspectiva.includes("<span className=\"hidden sm:inline\">\n            {expandido ? 'Sair da tela cheia' : 'Tela cheia'}") &&
+  adaptador.includes("aria-label={mapaExpandido ? 'Sair da tela cheia' : 'Tela cheia'}") &&
+  adaptador.includes('h-[44px] w-[44px]') &&
+  !adaptador.includes("{mapaExpandido ? 'Sair da tela cheia' : 'Tela cheia'}\n          </button>") &&
+  perspectiva.includes('Só o símbolo, sem o nome sujando a tela') &&
+  adaptador.includes('Só o símbolo, sem o nome sujando a tela'));
+const ROTAS_NOVAS = ['jaco', 'jose-egito', 'conquista-josue', 'rute',
+  'davi-fuga', 'elias', 'jonas', 'exilio-babilonia', 'retorno-exilio',
+  'fuga-egito', 'pedro-atos', 'filipe-atos', 'apolo-atos', 'sete-igrejas'];
+check('rotas novas do Antigo e do Novo Testamento, com paradas reais',
+  ROTAS_NOVAS.every((id) => ROTAS_ATLAS.some((r) => r.id === id)) &&
+  ROTAS_ATLAS.length === 21);
+check('Elias: Querite, Sarepta, Carmelo, Berseba e 40 dias ao Horebe',
+  (() => {
+    const elias = ROTAS_ATLAS.find((r) => r.id === 'elias');
+    return elias !== undefined &&
+      elias.stops.map((parada) => parada.refLabel).join(',') ===
+        '1Rs 17:3,1Rs 17:9,1Rs 18:19,1Rs 18:46,1Rs 19:3,1Rs 19:8,1Rs 19:8' &&
+      elias.stops[0].note.includes('não é identificado') &&
+      elias.stops[6].note.includes('identificação tradicional');
+  })());
+check('exílio e retorno: Jerusalém, Ribla, Babilônia, Quebar, Aava, Susã',
+  (() => {
+    const exilio = ROTAS_ATLAS.find((r) => r.id === 'exilio-babilonia');
+    const retorno = ROTAS_ATLAS.find((r) => r.id === 'retorno-exilio');
+    return exilio?.stops.map((parada) => parada.name).join('|') ===
+        'Jerusalém|Ribla|Babilônia|Rio Quebar (região)' &&
+      retorno?.stops.map((parada) => parada.name).join('|') ===
+        'Babilônia|Rio Aava (região)|Jerusalém|Susã|Jerusalém';
+  })());
+check('sete igrejas na ordem das cartas, sem fingir viagem de João',
+  (() => {
+    const igrejas = ROTAS_ATLAS.find((r) => r.id === 'sete-igrejas');
+    return igrejas !== undefined &&
+      igrejas.stops.map((parada) => parada.name).join('|') ===
+        'Patmos|Éfeso|Esmirna|Pérgamo|Tiatira|Sardes|Filadélfia|Laodiceia' &&
+      igrejas.stops[0].note.includes('não é viagem comprovada');
+  })());
+check('lugar não nomeado vira região declarada, nunca ponto inventado',
+  ['jose-egito', 'rute', 'fuga-egito'].every((id) =>
+    ROTAS_ATLAS.find((r) => r.id === id)?.stops
+      .some((parada) => parada.name.includes('região') ||
+        parada.name.includes('não nomeada'))) &&
+  (ROTAS_ATLAS.find((r) => r.id === 'jonas')?.stops
+    .some((parada) => parada.note.includes('Társis não é localizada')) ?? false));
+check('rotas novas: referência clicável, era combinando e cor própria',
+  ROTAS_NOVAS.every((id) => {
+    const rota = ROTAS_ATLAS.find((r) => r.id === id);
+    const era = atlasTimeline.ATLAS_ERAS.find(
+      (e) => e.id === atlasTimeline.eraForMapId(id));
+    return rota !== undefined && era !== undefined &&
+      atlasTimeline.rotasAnimaveisDaEra(era).includes(id) &&
+      rota.stops.every((parada) =>
+        /^[a-z0-9]{2,3}$/.test(parada.bookId) &&
+        parada.chapter >= 1 && parada.verse >= 1 &&
+        parada.note.length > 20);
+  }));
+check('só cinco eras sem rota: criação, entre testamentos e história da igreja',
+  atlasTimeline.ATLAS_ERAS.filter((e) => e.mapIds.length === 0)
+    .map((e) => e.id).join(',') ===
+    'criacao,intertestamentario,idade-media,reforma,igreja-hoje');
+check('painel discreto com todas as rotas, sem tapar o mapa',
+  atlas.includes('max-h-[104px]') &&
+  atlas.includes('overflow-y-auto') &&
+  atlas.includes('ALL_JOURNEYS.map((journey)') &&
+  atlas.includes('abre RECOLHIDO e pequeno'));
+
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

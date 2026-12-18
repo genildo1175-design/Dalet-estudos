@@ -497,16 +497,20 @@ export function SatelliteAtlasView({
   const eraRef = useRef<AtlasEra>(era);
   eraRef.current = era;
   const visibleJourneys = useMemo<JourneyMap[]>(() => {
-    // Linha do Tempo: TODAS as rotas no mapa, cada uma na sua cor —
-    // Abraão, Êxodo, Jesus e as quatro viagens de Paulo (pedido de
-    // Genildo, 18 dez 2026). A era enquadra a região; a rota
-    // escolhida é a que anima.
-    if (modoLinhaTempo) return ALL_JOURNEYS;
+    // Linha do Tempo: as rotas da era no mapa, cada uma na sua cor.
+    // Com as rotas novas (18 dez 2026) são vinte e uma ao todo; desenhar
+    // todas de uma vez sujaria o mapa e pesaria no aparelho fraco,
+    // então a era mostra as dela e o painel lista todas para
+    // animar — escolher uma rota de outra era leva a era junto.
+    if (modoLinhaTempo) {
+      const ids = rotasAnimaveisDaEra(era);
+      return ALL_JOURNEYS.filter((journey) => ids.includes(journey.id));
+    }
     if (era.status === 'em-preparacao') return [];
     if (selectedMapId === 'paulo') return PAUL_JOURNEYS;
     const found = ALL_JOURNEYS.find((m) => m.id === selectedMapId);
     return found ? [found] : PAUL_JOURNEYS;
-  }, [selectedMapId, era.status, modoLinhaTempo]);
+  }, [selectedMapId, era, modoLinhaTempo]);
   const visibleJourneysRef = useRef(visibleJourneys);
   visibleJourneysRef.current = visibleJourneys;
 
@@ -1726,7 +1730,7 @@ export function SatelliteAtlasView({
                 {/* Chips quebrando linha: nenhum cortado na borda
                     do painel, em nenhuma largura. */}
                 <div
-                  className="mt-1.5 flex flex-wrap gap-1"
+                  className="mt-1.5 flex max-h-[104px] flex-wrap gap-1 overflow-y-auto pr-0.5"
                   role="group"
                   aria-label="Escolher a rota para animar"
                 >

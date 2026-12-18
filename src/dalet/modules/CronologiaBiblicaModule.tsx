@@ -150,10 +150,12 @@ export default function CronologiaBiblicaModule({
             type="button"
             onClick={alternarTelaCheiaMapa}
             aria-pressed={mapaExpandido}
-            className="absolute bottom-3 right-3 z-50 flex min-h-[44px] items-center gap-2 rounded-full bg-black/65 px-4 text-sm font-bold text-amber-100 shadow-lg"
+            aria-label={mapaExpandido ? 'Sair da tela cheia' : 'Tela cheia'}
+            className="absolute bottom-3 right-3 z-50 flex h-[44px] w-[44px] items-center justify-center rounded-full bg-black/65 text-base font-bold text-amber-100 shadow-lg"
           >
+            {/* Só o símbolo, sem o nome sujando a tela (pedido de
+                Genildo, 18 dez 2026); o rótulo acessível fica. */}
             <span aria-hidden="true">{mapaExpandido ? '⤢' : '⛶'}</span>
-            {mapaExpandido ? 'Sair da tela cheia' : 'Tela cheia'}
           </button>
           <Suspense
             fallback={

@@ -56,19 +56,19 @@ export interface AtlasEra {
  */
 export const ATLAS_ERAS: AtlasEra[] = [
   { id: 'criacao', label: 'Criação e história primitiva', shortLabel: 'Criação', dateLabel: 'sem datação histórica', status: 'em-preparacao', mapIds: [], center: [44, 33], zoom: 4.4, summary: 'Éden, dilúvio e Babel: a região do relato, sem ponto exato inventado.' },
-  { id: 'patriarcas', label: 'Patriarcas', shortLabel: 'Patriarcas', dateLabel: 'cerca de 2000–1700 a.C. (datas debatidas)', status: 'pronto', mapIds: ['abraao'], center: [39, 33], zoom: 4.6, summary: 'A jornada de Abraão, de Ur a Canaã pelo Crescente Fértil.' },
+  { id: 'patriarcas', label: 'Patriarcas', shortLabel: 'Patriarcas', dateLabel: 'cerca de 2000–1700 a.C. (datas debatidas)', status: 'pronto', mapIds: ['abraao', 'jaco', 'jose-egito'], center: [39, 33], zoom: 4.6, summary: 'Abraão, Jacó e José: de Ur e Harã a Canaã e ao Egito.' },
   { id: 'exodo', label: 'Escravidão, Êxodo e deserto', shortLabel: 'Êxodo', dateLabel: 'data debatida', status: 'pronto', mapIds: ['exodo'], center: [34.5, 30.5], zoom: 5.4, summary: 'Do Egito ao Jordão pela rota tradicional, estação por estação, rotulada como tradição onde a identificação é debatida.' },
-  { id: 'conquista', label: 'Conquista e tribos', shortLabel: 'Conquista', dateLabel: 'data debatida', status: 'pronto', mapIds: ['exodo'], center: [35.4, 31.9], zoom: 6.2, summary: 'Travessia do Jordão, Jericó e as campanhas de Josué pela terra.' },
-  { id: 'juizes', label: 'Juízes', shortLabel: 'Juízes', dateLabel: 'cerca de 1200–1050 a.C.', status: 'em-preparacao', mapIds: [], center: [35.2, 31.8], zoom: 6.4, summary: 'Batalhas e regiões de cada juiz, de Otniel a Sansão.' },
-  { id: 'monarquia', label: 'Monarquia unida', shortLabel: 'Monarquia', dateLabel: 'cerca de 1050–931 a.C.', status: 'em-preparacao', mapIds: [], center: [35.3, 31.9], zoom: 6.4, summary: 'Saul, Davi e Salomão: guerras, Jerusalém e o Templo.' },
-  { id: 'reinos', label: 'Reinos divididos', shortLabel: 'Reinos', dateLabel: '931–586 a.C.', status: 'em-preparacao', mapIds: [], center: [35.6, 32.2], zoom: 6.2, summary: 'Israel e Judá, rei por rei, com Assíria e Babilônia ao fundo.' },
-  { id: 'profetas', label: 'Profetas', shortLabel: 'Profetas', dateLabel: 'séculos VIII–V a.C.', status: 'em-preparacao', mapIds: [], center: [37, 33], zoom: 5.2, summary: 'Onde cada profeta estava, sob qual rei e para qual povo falou.' },
-  { id: 'exilio', label: 'Exílio', shortLabel: 'Exílio', dateLabel: '605–539 a.C.', status: 'em-preparacao', mapIds: [], center: [40, 33.5], zoom: 4.6, summary: 'Deportações de 605, 597 e 586: quem foi para onde e onde estavam os profetas.' },
-  { id: 'retorno', label: 'Retorno e Segundo Templo', shortLabel: 'Retorno', dateLabel: '539–cerca de 400 a.C.', status: 'em-preparacao', mapIds: [], center: [40, 33], zoom: 4.8, summary: 'Édito de Ciro, retorno, Esdras e Neemias.' },
+  { id: 'conquista', label: 'Conquista e tribos', shortLabel: 'Conquista', dateLabel: 'data debatida', status: 'pronto', mapIds: ['exodo', 'conquista-josue'], center: [35.4, 31.9], zoom: 6.2, summary: 'Travessia do Jordão, Jericó e as campanhas de Josué pela terra.' },
+  { id: 'juizes', label: 'Juízes', shortLabel: 'Juízes', dateLabel: 'cerca de 1200–1050 a.C.', status: 'pronto', mapIds: ['rute'], center: [35.2, 31.8], zoom: 6.4, summary: 'Batalhas e regiões de cada juiz, de Otniel a Sansão; e Rute, de Moabe a Belém.' },
+  { id: 'monarquia', label: 'Monarquia unida', shortLabel: 'Monarquia', dateLabel: 'cerca de 1050–931 a.C.', status: 'pronto', mapIds: ['davi-fuga'], center: [35.3, 31.9], zoom: 6.4, summary: 'Saul, Davi e Salomão: guerras, Jerusalém e o Templo; Davi fugindo de Saul, parada por parada.' },
+  { id: 'reinos', label: 'Reinos divididos', shortLabel: 'Reinos', dateLabel: '931–586 a.C.', status: 'pronto', mapIds: ['elias'], center: [35.6, 32.2], zoom: 6.2, summary: 'Israel e Judá, rei por rei, com Assíria e Babilônia ao fundo; Elias do Querite ao Horebe.' },
+  { id: 'profetas', label: 'Profetas', shortLabel: 'Profetas', dateLabel: 'séculos VIII–V a.C.', status: 'pronto', mapIds: ['jonas'], center: [37, 33], zoom: 5.2, summary: 'Onde cada profeta estava, sob qual rei e para qual povo falou; Jonas de Jope a Nínive.' },
+  { id: 'exilio', label: 'Exílio', shortLabel: 'Exílio', dateLabel: '605–539 a.C.', status: 'pronto', mapIds: ['exilio-babilonia'], center: [40, 33.5], zoom: 4.6, summary: 'Deportações de 605, 597 e 586: quem foi para onde e onde estavam os profetas.' },
+  { id: 'retorno', label: 'Retorno e Segundo Templo', shortLabel: 'Retorno', dateLabel: '539–cerca de 400 a.C.', status: 'pronto', mapIds: ['retorno-exilio'], center: [40, 33], zoom: 4.8, summary: 'Édito de Ciro, retorno, Esdras e Neemias.' },
   { id: 'intertestamentario', label: 'Entre os Testamentos', shortLabel: 'Entre Testamentos', dateLabel: 'cerca de 400–4 a.C.', status: 'em-preparacao', mapIds: [], center: [33, 35.5], zoom: 4.8, summary: 'Alexandre, selêucidas, macabeus, asmoneus e Herodes.' },
-  { id: 'jesus', label: 'Jesus', shortLabel: 'Jesus', dateLabel: 'cerca de 6 a.C.–30 d.C.', status: 'pronto', mapIds: ['jesus'], center: [35.3, 32.2], zoom: 6.6, summary: 'Caminhadas de Jesus entre Galileia, Samaria e Judeia.' },
-  { id: 'atos', label: 'Igreja em Atos', shortLabel: 'Atos', dateLabel: 'cerca de 30–70 d.C.', status: 'pronto', mapIds: ['paulo'], center: [27, 37.5], zoom: 4.6, summary: 'As quatro viagens de Paulo, de Antioquia a Roma, cada uma animável.' },
-  { id: 'igreja-antiga', label: 'Igreja depois dos apóstolos', shortLabel: 'Igreja antiga', dateLabel: 'séculos I–V', status: 'em-preparacao', mapIds: [], center: [24, 39], zoom: 4.2, summary: 'Pais da igreja, perseguições, Constantino e concílios.' },
+  { id: 'jesus', label: 'Jesus', shortLabel: 'Jesus', dateLabel: 'cerca de 6 a.C.–30 d.C.', status: 'pronto', mapIds: ['jesus', 'fuga-egito'], center: [35.3, 32.2], zoom: 6.6, summary: 'Caminhadas de Jesus entre Galileia, Samaria e Judeia; e a fuga ao Egito.' },
+  { id: 'atos', label: 'Igreja em Atos', shortLabel: 'Atos', dateLabel: 'cerca de 30–70 d.C.', status: 'pronto', mapIds: ['paulo', 'pedro-atos', 'filipe-atos', 'apolo-atos'], center: [27, 37.5], zoom: 4.6, summary: 'As quatro viagens de Paulo, de Antioquia a Roma, e as caminhadas de Pedro, Filipe e Apolo em Atos.' },
+  { id: 'igreja-antiga', label: 'Igreja depois dos apóstolos', shortLabel: 'Igreja antiga', dateLabel: 'séculos I–V', status: 'pronto', mapIds: ['sete-igrejas'], center: [24, 39], zoom: 4.2, summary: 'Pais da igreja, perseguições, Constantino e concílios; e as sete igrejas do Apocalipse, na ordem das cartas.' },
   { id: 'idade-media', label: 'Idade Média', shortLabel: 'Idade Média', dateLabel: 'séculos V–XV', status: 'em-preparacao', mapIds: [], center: [16, 43], zoom: 3.9, summary: 'Expansão, cisma de 1054, cruzadas e pré-reformadores.' },
   { id: 'reforma', label: 'Reforma', shortLabel: 'Reforma', dateLabel: '1517–século XVII', status: 'em-preparacao', mapIds: [], center: [12, 49], zoom: 4.4, summary: 'Lutero, Zuínglio, Calvino, anabatistas e a Bíblia impressa.' },
   { id: 'igreja-hoje', label: 'Da Reforma até hoje', shortLabel: 'Igreja hoje', dateLabel: 'século XVII–hoje', status: 'em-preparacao', mapIds: [], center: [10, 25], zoom: 2.8, summary: 'Avivamentos, missões, Brasil, pentecostalismo e a igreja hoje.' },
@@ -206,11 +206,28 @@ export function getCityProfile(name: string): CityProfile | null {
   return CITY_PROFILES[name] ?? null;
 }
 
+const ERA_POR_ROTA: Record<string, AtlasEraId> = {
+  abraao: 'patriarcas',
+  jaco: 'patriarcas',
+  'jose-egito': 'patriarcas',
+  exodo: 'exodo',
+  'conquista-josue': 'conquista',
+  rute: 'juizes',
+  'davi-fuga': 'monarquia',
+  elias: 'reinos',
+  jonas: 'profetas',
+  'exilio-babilonia': 'exilio',
+  'retorno-exilio': 'retorno',
+  jesus: 'jesus',
+  'fuga-egito': 'jesus',
+  'pedro-atos': 'atos',
+  'filipe-atos': 'atos',
+  'apolo-atos': 'atos',
+  'sete-igrejas': 'igreja-antiga',
+};
+
 export function eraForMapId(mapId: string): AtlasEraId {
-  if (mapId === 'abraao') return 'patriarcas';
-  if (mapId === 'exodo') return 'exodo';
-  if (mapId === 'jesus') return 'jesus';
-  return 'atos';
+  return ERA_POR_ROTA[mapId] ?? 'atos';
 }
 
 /** As quatro viagens de Paulo, na ordem da animação. */
