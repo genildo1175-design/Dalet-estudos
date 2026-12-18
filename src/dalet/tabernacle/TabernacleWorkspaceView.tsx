@@ -104,7 +104,7 @@ export function TabernacleWorkspaceView({
   const historyTimeline = dataset?.historyTimeline ?? [];
 
   return (
-    <div className="mx-auto max-w-[1440px] space-y-5 px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto w-full max-w-[1440px] space-y-5 px-4 py-6 sm:px-5 lg:px-6">
       {/* Cabeçalho do micronúcleo */}
       <header className="rounded-xl border border-[#E5E3DC] bg-white p-5 sm:p-6 dark:border-[#323B36] dark:bg-[#1D2320]">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">

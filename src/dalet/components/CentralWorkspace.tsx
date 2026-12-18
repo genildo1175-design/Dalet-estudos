@@ -83,6 +83,11 @@ export function CentralWorkspace({
                 // laterais, o fundo da imagem preenche os lados.
                 // Na web mantém o respiro e o teto da vista.
                 'max-w-none px-0 pt-0 pb-24 sm:px-6 sm:pt-6 sm:pb-24 lg:px-10 lg:py-9'
+              : activeModule.id === 'tabernaculo-templo'
+              ? // Tabernáculo largo na web, como a cronologia (print
+                // de Genildo, 18 dez 2026): sem o teto estreito que
+                // deixava a cena só no centro; celular como estava.
+                'max-w-none px-4 pt-6 pb-24 sm:px-6 sm:pt-6 sm:pb-24 lg:px-10 lg:py-9'
               : activeModule.id === 'assistente-investigacao'
               ? // Assistente de margem a margem no celular e tela inteira na
                 // web (pedido de Genildo, 13 dez 2026): sem teto de largura.

@@ -6618,3 +6618,44 @@ Preparado localmente, sem publicar, a pedido de Genildo.
   toque nas paradas e tela cheia no aparelho só o olho dele
   prova. As cenas são ilustração didática gerada, não
   reconstrução arqueológica exata.
+
+## Tabernáculo animado: cenas coerentes e margens largas (18 dez 2026, preparado localmente)
+
+- Revisão de Genildo no aparelho às 19:45 -03, parada por
+  parada. Mantidas as aprovadas: chegada ao átrio, porta do
+  átrio, bacia de bronze com o sacerdote lavando as mãos,
+  Lugar Santo, candelabro acendendo as lâmpadas, mesa dos
+  pães, Santo dos Santos de joelhos e arca da aliança.
+- Três imagens reconstruídas no mesmo gráfico escuro/dourado,
+  sem texto na imagem e rosto inteiro, substituindo os mesmos
+  nomes em `src/assets/images/tabernaculo/` (WebP 960×540):
+  `altar-holocausto.webp` (sacerdote cuidando do sacrifício no
+  altar com fogo e oferta, sem bacia em destaque),
+  `entrada-tenda.webp` (sacerdote caminhando de costas para a
+  cortina da entrada da tenda) e `altar-incenso-veu.webp`
+  (sacerdote queimando incenso no altar de ouro diante do véu,
+  sem candelabro). Análise das 11 paradas contra título e
+  relato não achou outra incoerência além dessas três.
+  Amostra atualizada em `~/workspace/amostra-tabernaculo-animado.jpg`.
+- Margens na web: a página tinha muito espaço lateral e a cena
+  ficava só no centro por causa do teto estreito do contêiner
+  geral. `tabernaculo-templo` ganhou exceção no
+  `CentralWorkspace.tsx` como a cronologia (sem teto de
+  1160px; celular como estava) e a vista usa a largura toda
+  até 1440px; enquadramento da cena ancorado em 35% da altura
+  para o rosto não cortar na cena larga. Sem rolagem
+  horizontal; trajeto, controles, leveza por camadas e
+  informações da página intactos.
+- Arquivos: as 3 imagens, `CentralWorkspace.tsx`,
+  `TabernacleWorkspaceView.tsx`, `TabernaculoAnimado.tsx`
+  (enquadramento), `scripts/check-linha-tempo.ts` e este
+  registro. Na publicação, as imagens vão por upload ao
+  GitHub substituindo os mesmos nomes.
+- **Provas e limites honestos:** 2 verificações novas na prova
+  da Linha do Tempo e `npm run check` inteiro verde.
+  Publicação aprovada por Genildo em 18 dez 2026 às 19:47 -03;
+  imagens enviadas por upload ao GitHub. **Não testado:**
+  celular e web de Genildo —
+  cenas novas, margens largas e rosto inteiro no aparelho só
+  o olho dele prova. As cenas são ilustração didática gerada,
+  não reconstrução arqueológica exata.

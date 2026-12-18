@@ -1302,4 +1302,17 @@ check('tocar/pausar e velocidade persistidos; pausa fora da tela; movimento redu
   tabAnimado.includes('aria-label="Tela cheia"') &&
   tabAnimado.includes('⛶'));
 
+check('cenas reconstruídas nos mesmos nomes, leves e sem trocar as aprovadas',
+  ['altar-holocausto.webp', 'entrada-tenda.webp', 'altar-incenso-veu.webp']
+    .every((n) => imagensTab.includes(n) &&
+      statSync(`src/assets/images/tabernaculo/${n}`).size <= 150 * 1024) &&
+  tabAnimado.includes("imagem: IMG_ALTAR") &&
+  tabAnimado.includes("imagem: IMG_ENTRADA") &&
+  tabAnimado.includes("imagem: IMG_INCENSO_VEU"));
+check('Tabernáculo largo na web como a cronologia, sem teto estreito nem rolagem horizontal',
+  workspace.includes("activeModule.id === 'tabernaculo-templo'") &&
+  workspace.includes("'max-w-none px-4 pt-6 pb-24 sm:px-6 sm:pt-6 sm:pb-24 lg:px-10 lg:py-9'") &&
+  tabVista.includes('mx-auto w-full max-w-[1440px]') &&
+  tabAnimado.includes('object-[center_35%]'));
+
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

@@ -288,7 +288,7 @@ export function TabernaculoAnimado({ hostBridge, onSelectElementById }: Tabernac
           key={parada.id}
           src={parada.imagem}
           alt={parada.titulo}
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover object-[center_35%]"
           style={{ transform: `scale(${escala})` }}
           draggable={false}
         />
@@ -297,7 +297,7 @@ export function TabernaculoAnimado({ hostBridge, onSelectElementById }: Tabernac
             src={proxima.imagem}
             alt=""
             aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover object-[center_35%]"
             style={{ opacity: opacidadeProxima }}
             draggable={false}
           />
