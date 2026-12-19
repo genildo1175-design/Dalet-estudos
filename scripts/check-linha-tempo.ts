@@ -2186,4 +2186,55 @@ check('publicação IV ligada ao sumário e à navegação, capítulos fora do e
   genVista.includes('<ReisIsraelJuda hostBridge={hostBridge} />') &&
   genVista.includes("publicacaoId === 'reis-israel-juda'"));
 
+/* DALET | GENEALOGIAS, lote 6 (19 dez 2026): Publicação V —
+   genealogias pós-exílicas, grupos, listas e identidade. */
+const genPosExilico = ler('src/dalet/genealogies/PosExilico.tsx');
+check('genealogias pós-exílicas: artigo completo do retorno',
+  ['O retorno: uma genealogia que vira documento',
+   'Famílias por casa e por cidade',
+   'Sacerdotes: quatro casas',
+   'Levitas, cantores, porteiros e servos do templo',
+   'Descendentes de Davi: a casa real sem trono',
+   'Quem não comprovou a genealogia',
+   'genealogias-pos-exilico-artigo',
+   'retorno-familias-jerusalem.webp',
+   'sacerdotes-levitas-retorno.webp',
+   'registro-das-familias.webp']
+    .every((t) => genPosExilico.includes(t)) &&
+  ['retorno-familias-jerusalem.webp',
+   'sacerdotes-levitas-retorno.webp',
+   'registro-das-familias.webp']
+    .every((img) => statSync(`src/assets/images/genealogias/${img}`).size <= 150 * 1024) &&
+  [...genPosExilico.matchAll(/r\('([a-z0-9]+)',/g)].length >= 40 &&
+  [...genPosExilico.matchAll(/r\('([a-z0-9]+)',/g)]
+    .every((m) => idsLivrosValidos.has(m[1])));
+check('grupos do retorno clicáveis, sem fingir ficha de cada retornado',
+  ['genealogias-pos-exilico-grupos','genealogias-pos-exilico-ficha-grupo',
+   'dalet-genealogias-grupo-retorno-v1','aria-pressed',
+   'sem fingir ficha de cada','42.360','973','1.052','1.247','1.017',
+   'Levitas: 74','Habaías, Coz e Barzilai','Urim e Tumim']
+    .every((t) => genPosExilico.includes(t)) &&
+  ['familias','sacerdotes','levitas','davi','sem-prova']
+    .every((id) => genPosExilico.includes(`id: '${id}'`)));
+check('Esdras 2 × Neemias 7 com divergências declaradas, sem correção silenciosa',
+  ['genealogias-pos-exilico-listas','Esdras 2 × Neemias 7',
+   'sem correção silenciosa','775','652','1.222','2.322','3.630','3.930',
+   'a soma dos itens não feche com o total','sm:hidden']
+    .every((t) => genPosExilico.includes(t)));
+check('investigação da identidade familiar após o exílio',
+  ['genealogias-pos-exilico-identidade',
+   'O nome como documento: identidade sem rei e sem terra',
+   'Genealogia, terra e função: o que a prova garantia',
+   'Listas vivas: por que Esdras 2 e Neemias 7 divergem',
+   'Fronteira e memória: quem fica dentro, quem fica fora',
+   'hipóteses declaradas','contraponto interno']
+    .every((t) => genPosExilico.includes(t)));
+check('publicação V ligada ao sumário e à navegação, capítulos fora do em breve',
+  ['genealogias-pos-exilico-artigo','genealogias-pos-exilico-grupos',
+   'genealogias-pos-exilico-listas','genealogias-pos-exilico-identidade']
+    .every((a) => genRevista.includes(`ancora: '${a}'`) &&
+      genVista.includes(`id: '${a}'`)) &&
+  genVista.includes('<PosExilico hostBridge={hostBridge} />') &&
+  genVista.includes("publicacaoId === 'pos-exilico'"));
+
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

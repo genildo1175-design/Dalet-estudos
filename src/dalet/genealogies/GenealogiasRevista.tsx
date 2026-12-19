@@ -137,10 +137,10 @@ export const PUBLICACOES_GENEALOGIAS: PublicacaoGenealogias[] = [
     legenda:
       'O retorno do exílio e a reconstrução — ilustração a partir de Esdras e Neemias.',
     capitulos: [
-      { titulo: 'Famílias que retornaram', descricao: 'As listas de Esdras 2 e Neemias 7 e o que elas provavam.' },
-      { titulo: 'Sacerdotes e levitas', descricao: 'Quem podia servir e como a genealogia comprovava a função.' },
-      { titulo: 'Descendentes de Davi', descricao: 'A casa de Davi depois do exílio nas listas de Crônicas.' },
-      { titulo: 'Quem não comprovou a genealogia', descricao: 'Identidade familiar preservada — e os limites do registro.' },
+      { titulo: 'Artigo: o retorno e as listas', descricao: 'Famílias que voltaram, sacerdotes, levitas, descendentes de Davi e quem não comprovou a genealogia.', ancora: 'genealogias-pos-exilico-artigo' },
+      { titulo: 'Os grupos do retorno', descricao: 'Famílias, sacerdócio, servidores, casa de Davi e quem ficou sem prova, grupo por grupo.', ancora: 'genealogias-pos-exilico-grupos' },
+      { titulo: 'Esdras 2 × Neemias 7', descricao: 'A mesma assembleia contada duas vezes, divergências declaradas sem correção silenciosa.', ancora: 'genealogias-pos-exilico-listas' },
+      { titulo: 'Identidade familiar depois do exílio', descricao: 'O nome como documento, terra e função, listas vivas e a fronteira da comunidade.', ancora: 'genealogias-pos-exilico-identidade' },
     ],
   },
   {

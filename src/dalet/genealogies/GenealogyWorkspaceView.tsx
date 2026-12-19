@@ -19,6 +19,7 @@ import { AdaoNoe } from './AdaoNoe';
 import { NoeAbraao } from './NoeAbraao';
 import { AbraaoPatriarcas } from './AbraaoPatriarcas';
 import { ReisIsraelJuda } from './ReisIsraelJuda';
+import { PosExilico } from './PosExilico';
 import { GENEALOGY_COMPARISONS } from './genealogyData';
 import { getPersonById } from './genealogyProvider';
 import type {
@@ -338,6 +339,14 @@ export function GenealogyWorkspaceView({
             { id: 'genealogias-reis-sucessao', titulo: 'Descendência × sucessão' },
           ]
         : []),
+      ...(publicacaoId === 'pos-exilico'
+        ? [
+            { id: 'genealogias-pos-exilico-artigo', titulo: 'Genealogias pós-exílicas: artigo' },
+            { id: 'genealogias-pos-exilico-grupos', titulo: 'Os grupos do retorno' },
+            { id: 'genealogias-pos-exilico-listas', titulo: 'Esdras 2 × Neemias 7' },
+            { id: 'genealogias-pos-exilico-identidade', titulo: 'Identidade depois do exílio' },
+          ]
+        : []),
       { id: 'genealogias-busca', titulo: 'Busca e linhagens' },
       { id: 'genealogias-arvore', titulo: 'Árvore genealógica' },
       ...(inspectorOpen && selectedPerson
@@ -381,6 +390,10 @@ export function GenealogyWorkspaceView({
 
       {publicacaoId === 'reis-israel-juda' ? (
         <ReisIsraelJuda hostBridge={hostBridge} />
+      ) : null}
+
+      {publicacaoId === 'pos-exilico' ? (
+        <PosExilico hostBridge={hostBridge} />
       ) : null}
 
       <section
