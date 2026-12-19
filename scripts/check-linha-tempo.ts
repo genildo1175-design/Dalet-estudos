@@ -2651,4 +2651,62 @@ check('Tempos de Deus: ids canônicos de livro no laboratório',
    "r('rut', 'Rute'"]
     .every((x) => temposLab.includes(x)));
 
+/* DALET | OS TEMPOS DE DEUS, Publicação III (19 dez 2026):
+   Do princípio ao fim — dezoito etapas do tempo na história
+   da redenção, cronologia navegável, selo por conexão, sem
+   data absoluta como certeza nem calendário profético. */
+const temposRedencao = ler('src/dalet/calendar/TempoRedencao.tsx');
+check('Tempos de Deus: Publicação III com quatro capítulos ancorados',
+  ['tempos-redencao-origens','tempos-redencao-exodo',
+   'tempos-redencao-reinos','tempos-redencao-cristo']
+    .every((x) => temposRedencao.includes(`id: '${x}'`) &&
+      temposRevista.includes(`ancora: '${x}'`)));
+check('Tempos de Deus: redenção ligada preguiçosa só na sua publicação',
+  temposVista.includes("import('./TempoRedencao')") &&
+  temposVista.includes("publicacaoId === 'tempo-redencao'") &&
+  temposVista.includes('<TempoRedencao hostBridge={hostBridge} />') &&
+  temposVista.includes('SECOES_TEMPO_REDENCAO'));
+check('Tempos de Deus: dezoito etapas navegáveis da criação à nova criação',
+  [...temposRedencao.matchAll(/numero: (?:[1-9]|1[0-8]),\n {8}titulo:/g)].length === 18 &&
+  ['Criação e organização do tempo','Dilúvio e ciclos naturais',
+   'Aliança com Abraão','Libertação do Egito',
+   'Instituição do calendário religioso','Tempos determinados',
+   'Calendário sacerdotal','Tempo, descanso e jubileu',
+   'Tempos e estações na monarquia','Calendário no exílio',
+   'Restauração das celebrações','período do Segundo Templo',
+   'Festas no ministério de Jesus','Morte e ressurreição de Cristo',
+   'Pentecostes','Comunidade cristã apostólica','Tempos proféticos',
+   'Nova criação','tempos-redencao-etapa-','irParaEtapa']
+    .every((x) => temposRedencao.includes(x)));
+check('Tempos de Deus: selo de evidência e referência clicável por etapa',
+  temposRedencao.includes('<SeloEvidencia nivel={etapa.nivel} />') &&
+  temposRedencao.includes('hostBridge.openVerseInReader') &&
+  [...temposRedencao.matchAll(/nivel: [1-5],/g)].length === 18 &&
+  ["r('gen', 'Gênesis', 8, 22","r('exo', 'Êxodo', 12, 2",
+   "r('lev', 'Levítico', 25, 10","r('1re', '1 Reis', 12, 32",
+   "r('nee', 'Neemias', 8, 17","r('ato', 'Atos', 2, 1",
+   "r('mat', 'Mateus', 24, 36","r('apo', 'Apocalipse', 22, 2"]
+    .every((x) => temposRedencao.includes(x)));
+check('Tempos de Deus: sem data absoluta como certeza nem correção silenciosa',
+  ['nunca aparece como certeza quando depende de pressupostos',
+   'sem que esta revista os harmonize em silêncio',
+   'reconstrução histórica, declarada como tal',
+   'não como tabela de eventos futuros',
+   'sem que o texto afirme a extinção dos astros']
+    .every((x) => temposRedencao.includes(x)) &&
+  !temposRedencao.includes('overflow-y-auto') &&
+  !temposRedencao.includes('max-h-'));
+check('Tempos de Deus: quatro imagens próprias da redenção com lazy',
+  ['redencao-origens.webp','redencao-exodo.webp',
+   'redencao-restauracao.webp','redencao-nova-criacao.webp',
+   'loading="lazy"']
+    .every((x) => temposRedencao.includes(x)));
+check('Tempos de Deus: ids canônicos de livro na redenção',
+  !/r\('(ecc|zec|act|luk|psa|rev|jas|jol|ezk|deut|1ki|2ki|neh|ezr)'/.test(temposRedencao) &&
+  ["r('1re', '1 Reis'","r('2cr', '2 Crônicas'","r('esd', 'Esdras'",
+   "r('nee', 'Neemias'","r('dan', 'Daniel'","r('joa', 'João'",
+   "r('2pe', '2 Pedro'","r('apo', 'Apocalipse'"]
+    .every((x) => temposRedencao.includes(x)));
+
+
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

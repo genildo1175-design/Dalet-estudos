@@ -54,6 +54,17 @@ const LaboratorioAstronomico = lazy(() =>
   })),
 );
 
+const TempoRedencao = lazy(() =>
+  import('./TempoRedencao').then((m) => ({ default: m.TempoRedencao })),
+);
+
+const SECOES_TEMPO_REDENCAO = [
+  { id: 'tempos-redencao-origens', titulo: 'Criação, Dilúvio e Abraão' },
+  { id: 'tempos-redencao-exodo', titulo: 'Êxodo e tempos determinados' },
+  { id: 'tempos-redencao-reinos', titulo: 'Monarquia, exílio e restauração' },
+  { id: 'tempos-redencao-cristo', titulo: 'Jesus, Pentecostes e nova criação' },
+];
+
 const SECOES_LABORATORIO = [
   { id: 'tempos-lab-ciclo-lunar', titulo: 'O ciclo lunar, fase por fase' },
   { id: 'tempos-lab-lua-nova', titulo: 'Lua nova e o início dos meses' },
@@ -359,6 +370,7 @@ export function CalendarWorkspaceView({
       { id: 'tempos-sumario', titulo: 'Sumário da publicação' },
       ...(publicacaoId === 'quarto-dia' ? SECOES_QUARTO_DIA : []),
       ...(publicacaoId === 'laboratorio-astronomico' ? SECOES_LABORATORIO : []),
+      ...(publicacaoId === 'tempo-redencao' ? SECOES_TEMPO_REDENCAO : []),
       { id: 'tempos-evidencia', titulo: 'Classificação da evidência' },
       { id: 'tempos-calendario-anual', titulo: 'Calendário anual e festas' },
       ...(fichaAberta && selectedFeast
@@ -417,6 +429,18 @@ export function CalendarWorkspaceView({
           }
         >
           <LaboratorioAstronomico hostBridge={hostBridge} />
+        </Suspense>
+      ) : null}
+
+      {publicacaoId === 'tempo-redencao' ? (
+        <Suspense
+          fallback={
+            <div className="rounded-2xl border border-[#E5E3DC] bg-white p-10 text-center text-sm text-[#6B6F66] dark:border-[#323B36] dark:bg-[#1D2320] dark:text-[#A4ADA6]">
+              Carregando a Publicação III — O tempo na história da redenção...
+            </div>
+          }
+        >
+          <TempoRedencao hostBridge={hostBridge} />
         </Suspense>
       ) : null}
 

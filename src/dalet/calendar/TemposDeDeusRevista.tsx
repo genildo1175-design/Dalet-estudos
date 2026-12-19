@@ -99,10 +99,10 @@ export const PUBLICACOES_TEMPOS: PublicacaoTempos[] = [
     legenda:
       'O tempo na história da redenção — ilustração do percurso de Gênesis a Apocalipse.',
     capitulos: [
-      { titulo: 'Criação, Dilúvio e aliança com Abraão', descricao: 'O tempo organizado, os ciclos naturais depois do Dilúvio e a promessa a Abraão.' },
-      { titulo: 'Êxodo, tempos determinados e calendário sacerdotal', descricao: 'Êxodo 12:2, Levítico 23, Números 28–29 e o descanso do jubileu.' },
-      { titulo: 'Monarquia, exílio, restauração e Segundo Templo', descricao: 'O calendário atravessando reinos, cativeiro e reconstrução.' },
-      { titulo: 'Jesus, Pentecostes, tempos proféticos e nova criação', descricao: 'As festas no ministério, a morte e a ressurreição e o fim da história.' },
+      { titulo: 'Criação, Dilúvio e aliança com Abraão', descricao: 'O tempo organizado, os ciclos naturais depois do Dilúvio e a promessa a Abraão.', ancora: 'tempos-redencao-origens' },
+      { titulo: 'Êxodo, tempos determinados e calendário sacerdotal', descricao: 'Êxodo 12:2, Levítico 23, Números 28–29 e o descanso do jubileu.', ancora: 'tempos-redencao-exodo' },
+      { titulo: 'Monarquia, exílio, restauração e Segundo Templo', descricao: 'O calendário atravessando reinos, cativeiro e reconstrução.', ancora: 'tempos-redencao-reinos' },
+      { titulo: 'Jesus, Pentecostes, tempos proféticos e nova criação', descricao: 'As festas no ministério, a morte e a ressurreição e o fim da história.', ancora: 'tempos-redencao-cristo' },
     ],
   },
   {
