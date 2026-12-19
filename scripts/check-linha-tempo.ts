@@ -1457,10 +1457,38 @@ const refsTabernaculo = [...`${tabAnimado}\n${tabDados}`.matchAll(
 )];
 check('referência abre o Leitor no versículo: destino tipado, sem painel por cima, saindo da tela cheia',
   tabModulo.includes("import { abrirVersiculo } from '../core/destinos'") &&
-  tabModulo.includes("onNavigateModule('leitura-biblica', abrirVersiculo(bookId, chapter, verse))") &&
+  tabModulo.includes("abrirVersiculo(bookId, chapter, verse, loadReaderPosition().translationId)") &&
   !tabModulo.includes('onOpenContextPanel') &&
   tabModulo.includes('Passagem aberta a partir de') &&
   tabModulo.includes('document.exitFullscreen()'));
+
+/* Janela flutuante do versículo (pedido de Genildo, 18 dez 2026,
+   23:44): clicar no link do texto bíblico abre a janela sobre a
+   página, com o texto na edição que ele usa, fixar na direita
+   persistido e "Ir ao texto completo" pelo destino tipado. A
+   ponte única continua servindo animação, fichas e histórico. */
+const janelaVersiculo = ler('src/dalet/components/JanelaVersiculoFlutuante.tsx');
+check('clique na referência abre janela flutuante sem sair da página',
+  tabModulo.includes('JanelaVersiculoFlutuante') &&
+  tabModulo.includes('setVersiculoAberto(payload)') &&
+  janelaVersiculo.includes('createPortal') &&
+  janelaVersiculo.includes('document.fullscreenElement') &&
+  janelaVersiculo.includes('getBiblicalTextService()') &&
+  janelaVersiculo.includes('loadReaderPosition().translationId'));
+check('janela arrasta pelo título, fixa na direita persistido e fecha',
+  janelaVersiculo.includes('iniciarArrasto') &&
+  janelaVersiculo.includes('setPointerCapture') &&
+  janelaVersiculo.includes("'dalet_janela_versiculo_fixada_v1'") &&
+  janelaVersiculo.includes("'direita'") &&
+  janelaVersiculo.includes('Fixar na direita') &&
+  janelaVersiculo.includes('Desafixar') &&
+  janelaVersiculo.includes('sm:right-0') &&
+  janelaVersiculo.includes('inset-x-2 bottom-2'));
+check('janela tem ir ao texto completo pelo destino tipado',
+  janelaVersiculo.includes('Ir ao texto completo') &&
+  janelaVersiculo.includes('onIrTextoCompleto') &&
+  tabModulo.includes('onIrTextoCompleto={irAoTextoCompleto}') &&
+  tabModulo.includes("onNavigateModule(\n      'leitura-biblica',"));
 check('ponte única: animação, fichas e histórico usam a mesma abertura de referência',
   tabAnimado.includes('hostBridge.openVerseInReader({') &&
   tabPainel.includes('hostBridge.openVerseInReader({') &&

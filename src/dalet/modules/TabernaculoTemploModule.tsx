@@ -1,8 +1,13 @@
-import { useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { TabernacleWorkspaceView } from '../tabernacle/TabernacleWorkspaceView';
 import { createTabernacleProvider } from '../tabernacle/tabernacleProvider';
 import type { TabernacleHostBridge } from '../tabernacle/contracts';
 import { abrirVersiculo } from '../core/destinos';
+import { loadReaderPosition } from '../services/readerPersistenceService';
+import {
+  JanelaVersiculoFlutuante,
+  type ReferenciaJanelaVersiculo,
+} from '../components/JanelaVersiculoFlutuante';
 import type { DaletModuleProps } from '../types/navigation';
 
 /**
@@ -16,48 +21,72 @@ export default function TabernaculoTemploModule({
   destinoRequestNonce,
 }: DaletModuleProps) {
   const provider = useMemo(() => createTabernacleProvider(), []);
+  // Referência tocada abre a janela flutuante do versículo sobre a
+  // página (pedido de Genildo, 18 dez 2026, 23:44), sem sair dela.
+  const [versiculoAberto, setVersiculoAberto] =
+    useState<ReferenciaJanelaVersiculo | null>(null);
 
   const hostBridge = useMemo<TabernacleHostBridge>(
     () => ({
-      openVerseInReader: ({ bookId, bookName, chapter, verse, elementName }) => {
-        // Dentro da tela cheia da animação, sair dela antes de
-        // trocar de tela: senão o Leitor abre atrás da cena cheia.
-        if (document.fullscreenElement) {
-          void document.exitFullscreen().catch(() => undefined);
-        }
-        onSelectTool({
-          id: `tab-ref-${bookName}-${chapter}-${verse}`,
-          code: 'TAB-REF',
-          title: `${bookName} ${chapter}:${verse}`,
-          category: 'Tabernáculo e Templo',
-          // "aberta a partir de" é o sinal que o shell usa para não
-          // abrir o painel de contexto por cima do texto bíblico.
-          summary: `Passagem aberta a partir de "${elementName}" no Leitor Bíblico.`,
-          availabilityLabel: 'Via Tabernáculo e Templo',
-          iconName: 'landmark',
-          targetModuleId: 'leitura-biblica',
-          contextNotes: [
-            `Elemento / Estrutura: ${elementName}`,
-            `Referência bíblica selecionada: ${bookName} ${chapter}:${verse}`,
-          ],
-        });
-        // Destino tipado com livro, capítulo e versículo: sem ele
-        // o Leitor abria na última posição salva, não na passagem
-        // tocada (print de Genildo, 18 dez 2026, 23:06 — "Êxodo
-        // 27:1" não direcionava ao texto). O Leitor rola até o
-        // versículo ao receber o destino.
-        onNavigateModule('leitura-biblica', abrirVersiculo(bookId, chapter, verse));
+      openVerseInReader: (payload) => {
+        setVersiculoAberto(payload);
       },
     }),
-    [onNavigateModule, onSelectTool],
+    [],
   );
 
+  // "Ir ao texto completo" da janela: aí sim troca de tela, com o
+  // destino tipado livro/capítulo/versículo na edição que ele usa.
+  const irAoTextoCompleto = useCallback(() => {
+    if (!versiculoAberto) return;
+    const { bookId, bookName, chapter, verse, elementName } = versiculoAberto;
+    // Dentro da tela cheia da animação, sair dela antes de trocar
+    // de tela: senão o Leitor abre atrás da cena cheia.
+    if (document.fullscreenElement) {
+      void document.exitFullscreen().catch(() => undefined);
+    }
+    onSelectTool({
+      id: `tab-ref-${bookName}-${chapter}-${verse}`,
+      code: 'TAB-REF',
+      title: `${bookName} ${chapter}:${verse}`,
+      category: 'Tabernáculo e Templo',
+      // "aberta a partir de" é o sinal que o shell usa para não
+      // abrir o painel de contexto por cima do texto bíblico.
+      summary: `Passagem aberta a partir de "${elementName}" no Leitor Bíblico.`,
+      availabilityLabel: 'Via Tabernáculo e Templo',
+      iconName: 'landmark',
+      targetModuleId: 'leitura-biblica',
+      contextNotes: [
+        `Elemento / Estrutura: ${elementName}`,
+        `Referência bíblica selecionada: ${bookName} ${chapter}:${verse}`,
+      ],
+    });
+    // Destino tipado com livro, capítulo e versículo: sem ele o
+    // Leitor abria na última posição salva, não na passagem tocada
+    // (print de Genildo, 18 dez 2026, 23:06). O Leitor rola até o
+    // versículo ao receber o destino.
+    onNavigateModule(
+      'leitura-biblica',
+      abrirVersiculo(bookId, chapter, verse, loadReaderPosition().translationId),
+    );
+    setVersiculoAberto(null);
+  }, [onNavigateModule, onSelectTool, versiculoAberto]);
+
   return (
-    <TabernacleWorkspaceView
-      provider={provider}
-      hostBridge={hostBridge}
-      initialDestino={initialDestino}
-      destinoRequestNonce={destinoRequestNonce}
-    />
+    <>
+      <TabernacleWorkspaceView
+        provider={provider}
+        hostBridge={hostBridge}
+        initialDestino={initialDestino}
+        destinoRequestNonce={destinoRequestNonce}
+      />
+      {versiculoAberto ? (
+        <JanelaVersiculoFlutuante
+          referencia={versiculoAberto}
+          onFechar={() => setVersiculoAberto(null)}
+          onIrTextoCompleto={irAoTextoCompleto}
+        />
+      ) : null}
+    </>
   );
 }

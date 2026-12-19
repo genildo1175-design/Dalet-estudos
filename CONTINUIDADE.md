@@ -7050,3 +7050,43 @@ Preparado localmente, sem publicar, a pedido de Genildo.
   só o olho dele prova. A edição aberta é a padrão do destino
   tipado (ARC), como nas demais aberturas de versículo do
   aplicativo.
+
+## Janela flutuante do versículo no Tabernáculo e Templo (18 dez 2026, 23:44, preparado localmente)
+
+- Pedido de Genildo: ao clicar no link do texto bíblico, abrir
+  janela flutuante com possibilidade de deixar fixa na direita e
+  de ir ao texto completo, sem sair da página.
+- Nova `src/dalet/components/JanelaVersiculoFlutuante.tsx`:
+  referência, texto do versículo na edição que ele usa no Leitor
+  (ARC/CVC salva na posição de leitura, pela mesma fonte do
+  Leitor), carregando/erro honesto com tentar de novo, fechar,
+  arrastar pelo título no mesmo padrão da janela flutuante do
+  assunto da Linha do Tempo (a pasta isolada não importa de fora,
+  então o arrasto é o mesmo desenho, não componente compartilhado).
+  Dentro da tela cheia da animação a janela entra por portal no
+  elemento em tela cheia; saindo, volta para a página.
+- "Fixar na direita" encosta a janela na margem direita como
+  painel lateral e a página continua utilizável; "Desafixar"
+  volta a flutuar. A escolha persiste em
+  `dalet_janela_versiculo_fixada_v1`, como ele deixar. No celular,
+  fixar vira faixa inferior contida, sem corte nem rolagem
+  horizontal — escolha declarada.
+- "Ir ao texto completo" abre o Leitor no livro, capítulo e
+  versículo certos pelo destino tipado `abrirVersiculo` na edição
+  dele, saindo da tela cheia antes e sem painel de contexto sobre
+  o texto, como corrigido na etapa anterior.
+- Vale para o conjunto pela ponte única do módulo: 11 paradas da
+  animação inclusive em tela cheia, fichas dos 13 assuntos e
+  histórico/comparação. Etiquetas das imagens frontais continuam
+  abrindo a ficha da peça.
+- Arquivos: `src/dalet/components/JanelaVersiculoFlutuante.tsx`
+  (novo), `src/dalet/modules/TabernaculoTemploModule.tsx`,
+  `scripts/check-linha-tempo.ts` (3 verificações novas) e este
+  registro. Sem `package-lock`/`dist`/`node_modules` nas
+  mudanças da etapa.
+- **Provas e limites honestos:** `npm run check` inteiro verde.
+  Preparado localmente, aguardando aprovação dele para publicar;
+  nada enviado ao GitHub, sem deploy e sem SQL nesta etapa.
+  **Não testado:** celular e web de Genildo — arrastar com o dedo,
+  fixar na direita, janela dentro da tela cheia e texto do
+  versículo no aparelho só o olho dele prova.
