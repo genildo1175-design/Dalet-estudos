@@ -4,6 +4,7 @@ import { SanctuaryElementDossierPanel } from './SanctuaryElementDossierPanel';
 import { TabernacleFloorplanDiagram } from './TabernacleFloorplanDiagram';
 import { TabernaculoAnimado } from './TabernaculoAnimado';
 import { FiguraDoVerdadeiro } from './FiguraDoVerdadeiro';
+import { SacerdocioSacrificios } from './SacerdocioSacrificios';
 import { SantuarioRevista } from './SantuarioRevista';
 import {
   ConstructionHistoryTimeline,
@@ -219,6 +220,13 @@ export function TabernacleWorkspaceView({
               figura do verdadeiro”, sem joguinho, sem comparação
               repetindo a imagem frontal e sem perder nenhuma ficha. */}
           <FiguraDoVerdadeiro hostBridge={hostBridge} />
+
+          {/* DALET | SANTUÁRIO, lote 2 (19 dez 2026): O
+              sacerdócio e a Enciclopédia dos Sacrifícios na
+              publicação Tabernáculo de Moisés, sem duplicar
+              vestes, curiosidades, sacrifícios curtos e
+              tipologia já existentes. */}
+          <SacerdocioSacrificios hostBridge={hostBridge} />
         </div>
       )}
 

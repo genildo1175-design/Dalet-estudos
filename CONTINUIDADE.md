@@ -7278,3 +7278,14 @@ Preparado localmente, sem publicar, a pedido de Genildo.
   rodando. As capas dos templos reaproveitam as imagens das
   fichas daqueles assuntos, então abrir a ficha do templo
   mostra a mesma imagem da capa mais abaixo na página.
+
+## DALET | SANTUÁRIO, lote 2 — sacerdócio e Enciclopédia dos Sacrifícios (19 dez 2026, preparado localmente, aguardando aprovação)
+
+- Aprovado por Genildo em 19 dez 2026 à 01:02 -03 preparar o lote 2, sem publicar. Nada enviado ao GitHub, sem deploy e sem SQL nesta etapa; `main` publicada segue em `84eb786`, com o lote 1 no ar.
+- Novo componente independente `src/dalet/tabernacle/SacerdocioSacrificios.tsx`, só na pasta da página, sem tocar no core e sem duplicar vestes clicáveis, curiosidades, sacrifícios/festas curtos e tipologia já existentes — referenciados como seção da mesma publicação.
+- **O sacerdócio** em artigo de revista com 8 seções: origem e instituição, Arão e filhos, sacerdotes × levitas, coatitas/gersonitas/meraritas, consagração e lavagem cerimonial, vestes/Urim e Tumim/lâmina de ouro, sumo sacerdote e limites de acesso, serviço diário/turnos/proibições. Selo curto texto/tradição/interpretação e referência clicável na janela flutuante já existente em cada afirmação principal.
+- **Enciclopédia dos Sacrifícios**: os cinco de Levítico com nome em português, hebraico, pronúncia, significado, finalidade, quem oferecia, animal/material, procedimento passo a passo, participação do sacerdote e do ofertante, destino do sangue, da carne e das cinzas, aliança e relação com o Novo Testamento sem forçar; voluntário × obrigatório declarado em cada ficha e explicado no fecho.
+- Três imagens próprias novas no padrão escuro/dourado, sem texto dentro, rosto inteiro, conferidas visualmente, carregadas por camadas: `consagracao-arao.webp` (92 KB), `levitas-transporte.webp` (97 KB) e `ofertante-cordeiro.webp` (80 KB), em `src/assets/images/tabernaculo/`; na publicação vão por upload ao GitHub. Sem repetir a imagem frontal nem a das vestes na mesma tela.
+- Capítulos “O sacerdócio” e “Enciclopédia dos Sacrifícios” do sumário deixam de ser “em breve” e levam aos artigos pelas âncoras `santuario-sacerdocio` e `santuario-enciclopedia-sacrificios`.
+- Arquivos da etapa: `src/dalet/tabernacle/SacerdocioSacrificios.tsx` (novo), `TabernacleWorkspaceView.tsx`, `SantuarioRevista.tsx`, `scripts/check-linha-tempo.ts` (5 verificações novas) e este registro, mais as 3 imagens. Sem `package-lock`/`dist`/`node_modules`.
+- Limites honestos: sem prova no celular e na web de Genildo — leitura dos artigos, troca de ficha de sacrifício, janela flutuante por referência e respiro da revista no aparelho só o olho dele prova. Amostra visual é folha do bloco, não captura do aplicativo rodando. Aguardando aprovação dele para publicar.

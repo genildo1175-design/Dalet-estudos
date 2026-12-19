@@ -1277,7 +1277,7 @@ check('lista da direita rolável até a última rota, sem corte preso',
 const tabAnimado = ler('src/dalet/tabernacle/TabernaculoAnimado.tsx');
 const tabVista = ler('src/dalet/tabernacle/TabernacleWorkspaceView.tsx');
 const tabDados = ler('src/dalet/tabernacle/tabernacleData.ts');
-const imagensTab = readdirSync('src/assets/images/tabernaculo').filter((n) => n.endsWith('.webp') && !n.startsWith('assunto-') && !n.startsWith('mini-') && n !== 'tabernaculo-3d-frontal.webp' && n !== 'templo-salomao-3d-frontal-v2.webp' && n !== 'vestes-sumo-sacerdote.webp' && !n.startsWith('capa-'));
+const imagensTab = readdirSync('src/assets/images/tabernaculo').filter((n) => n.endsWith('.webp') && !n.startsWith('assunto-') && !n.startsWith('mini-') && n !== 'tabernaculo-3d-frontal.webp' && n !== 'templo-salomao-3d-frontal-v2.webp' && n !== 'vestes-sumo-sacerdote.webp' && !n.startsWith('capa-') && !['consagracao-arao.webp','levitas-transporte.webp','ofertante-cordeiro.webp'].includes(n));
 const imagensAssuntos = readdirSync('src/assets/images/tabernaculo').filter((n) => n.startsWith('assunto-') && n.endsWith('.webp'));
 check('trajeto completo: átrio, porta, altar, bacia, tenda, Lugar Santo, véu, Santo dos Santos e arca',
   ['chegada','porta','altar','bacia','entrada-tenda','lugar-santo','candelabro','mesa','incenso-veu','santo-dos-santos','arca']
@@ -1645,5 +1645,42 @@ check('capítulos futuros nomeados como em breve, sem artigo fingido',
 check('publicação escolhida persiste como o usuário deixou',
   tabRevista.includes("'dalet-santuario-publicacao-v1'") &&
   tabRevista.includes('localStorage.setItem(CHAVE_PUBLICACAO, publicacaoId)'));
+
+/* DALET | SANTUÁRIO, lote 2 (19 dez 2026): O sacerdócio e a
+   Enciclopédia dos Sacrifícios na publicação Tabernáculo de
+   Moisés, sem duplicar vestes, curiosidades, sacrifícios
+   curtos e tipologia; capítulos deixam de ser “em breve”. */
+const tabSacerdocio = ler('src/dalet/tabernacle/SacerdocioSacrificios.tsx');
+check('artigo do sacerdócio completo, com selo e referência clicável',
+  ['O sacerdócio','Origem e instituição','Arão e seus filhos','Sacerdotes e levitas: quem fazia o quê',
+   'Coatitas, gersonitas e meraritas','Consagração e lavagem cerimonial',
+   'Vestes, Urim e Tumim e a lâmina de ouro','O sumo sacerdote e os limites de acesso',
+   'Serviço diário, turnos e proibições']
+    .every((t) => tabSacerdocio.includes(t)) &&
+  tabSacerdocio.includes('id="santuario-sacerdocio"') &&
+  tabSacerdocio.includes('SeloFonte') &&
+  tabSacerdocio.includes('hostBridge.openVerseInReader') &&
+  !tabSacerdocio.includes("from '../core/") &&
+  tabVista.includes('<SacerdocioSacrificios'));
+check('enciclopédia dos cinco sacrifícios com hebraico e destinos completos',
+  ['Enciclopédia dos Sacrifícios','Holocausto','Oferta de manjares','Sacrifício pacífico',
+   'Oferta pelo pecado','Oferta pela culpa','עֹלָה','מִנְחָה','חַטָּאת','אָשָׁם',
+   'Procedimento ritual','Destino do sangue','Destino da carne','Destino das cinzas',
+   'Participação do sacerdote','Participação do ofertante','Voluntário','Obrigatório']
+    .every((t) => tabSacerdocio.includes(t)) &&
+  tabSacerdocio.includes('id="santuario-enciclopedia-sacrificios"'));
+check('capítulos do lote 2 levam ao artigo e não são mais em breve',
+  tabRevista.includes("ancora: 'santuario-sacerdocio'") &&
+  tabRevista.includes("ancora: 'santuario-enciclopedia-sacrificios'") &&
+  !tabRevista.includes("titulo: 'O sacerdócio', descricao: 'Origem, Arão e seus filhos, levitas e famílias, consagração, Urim e Tumim e limites de acesso.' }"));
+check('imagens novas próprias, leves, preguiçosas e sem repetir a frontal',
+  ['consagracao-arao.webp','levitas-transporte.webp','ofertante-cordeiro.webp']
+    .every((img) => tabSacerdocio.includes(img) && statSync(`src/assets/images/tabernaculo/${img}`).size <= 150 * 1024) &&
+  tabSacerdocio.includes('loading="lazy"') &&
+  !tabSacerdocio.includes('tabernaculo-3d-frontal.webp') &&
+  !tabSacerdocio.includes('vestes-sumo-sacerdote.webp'));
+check('referências do lote 2 com ids de livro válidos',
+  [...tabSacerdocio.matchAll(/bookId: '([a-z0-9]+)'/g)].length >= 30 &&
+  [...tabSacerdocio.matchAll(/bookId: '([a-z0-9]+)'/g)].every((m) => idsLivrosValidos.has(m[1])));
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);
