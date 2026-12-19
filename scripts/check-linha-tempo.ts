@@ -2779,4 +2779,80 @@ check('Tempos de Deus: ids canônicos de livro na primavera',
    "r('joe', 'Joel'","r('ato', 'Atos'","r('apo', 'Apocalipse'"]
     .every((x) => temposPrimavera.includes(x)));
 
+/* DALET | OS TEMPOS DE DEUS, Publicação IV (19 dez 2026):
+   festas de outono e ciclos de descanso em artigo completo,
+   diagrama animado de Levítico 16, seção declarada fora de
+   Levítico 23, selo por conexão e bibliografia verificável. */
+const temposOutono = ler('src/dalet/calendar/FestasOutono.tsx');
+check('Tempos de Deus: Publicação IV outono com capítulos ancorados',
+  ['tempos-festas-trombetas','tempos-festas-expiacao',
+   'tempos-festas-expiacao-diagrama','tempos-festas-tabernaculos',
+   'tempos-festas-descanso','tempos-festas-dedicacao-purim']
+    .every((x) => temposOutono.includes(`id: '${x}'`) || temposOutono.includes(`id="${x}"`)) &&
+  ['tempos-festas-trombetas','tempos-festas-expiacao',
+   'tempos-festas-expiacao-diagrama','tempos-festas-tabernaculos',
+   'tempos-festas-descanso','tempos-festas-dedicacao-purim']
+    .every((x) => temposRevista.includes(`ancora: '${x}'`)) &&
+  !temposRevista.includes('Festas do outono em artigo completo'));
+check('Tempos de Deus: outono ligado preguiçoso só na sua publicação',
+  temposVista.includes("import('./FestasOutono')") &&
+  temposVista.includes('<FestasOutono hostBridge={hostBridge} />') &&
+  temposVista.includes('tempos-festas-expiacao-diagrama'));
+check('Tempos de Deus: três festas de outono nas quatro dimensões',
+  [...temposOutono.matchAll(/titulo: 'Instituição no Antigo Testamento'/g)].length === 4 &&
+  [...temposOutono.matchAll(/titulo: 'Significado histórico e ritual para Israel'/g)].length === 5 &&
+  [...temposOutono.matchAll(/titulo: 'Desenvolvimento na história judaica'/g)].length === 5 &&
+  [...temposOutono.matchAll(/titulo: 'Relação com Cristo e o Novo Testamento'/g)].length === 5 &&
+  ['Yom Teruah — a Festa das Trombetas','Yom Kippur — o Dia da Expiação',
+   'Sukkot — a Festa dos Tabernáculos']
+    .every((x) => temposOutono.includes(x)));
+check('Tempos de Deus: dados do outono com sacrifícios de Números 29',
+  ['Data e mês','Duração','Elementos materiais','Alimentos',
+   'Sacrifícios (Nm 29)','Função sacerdotal','Contexto agrícola',
+   'Números 29:2–5','Números 29:8–11','Números 29:12–38']
+    .every((x) => temposOutono.includes(x)));
+check('Tempos de Deus: Trombetas sem forçar trombeta profética',
+  ['Rosh Hashaná','desenvolvimento posterior',
+   "r('joe', 'Joel', 2, 1","r('mat', 'Mateus', 24, 31",
+   "r('1co', '1 Coríntios', 15, 52","r('1te', '1 Tessalonicenses', 4, 16",
+   "r('apo', 'Apocalipse', 8, 6",'nivel: 5']
+    .every((x) => temposOutono.includes(x)));
+check('Tempos de Deus: Expiação completa até Hebreus com selos',
+  ['dois bodes','propiciatório','bode emissário','Azazel',
+   "r('heb', 'Hebreus', 9, 12","r('heb', 'Hebreus', 10, 19",
+   "r('dan', 'Daniel', 9, 24","r('dan', 'Daniel', 8, 14",
+   'uma vez por todas']
+    .every((x) => temposOutono.includes(x)));
+check('Tempos de Deus: diagrama de Levítico 16 animado e persistido',
+  ['DiagramaExpiacao','PASSOS_RITUAL','dalet-tempos-expiacao-passo-v1',
+   'dalet-tempos-expiacao-velocidade-v1','SANTO DOS SANTOS','véu',
+   'Pausar','Tocar','Diminuir a velocidade','Aumentar a velocidade',
+   'Levítico 16 passo a passo']
+    .every((x) => temposOutono.includes(x)) &&
+  [...temposOutono.matchAll(/zona: '/g)].length === 10 &&
+  !temposOutono.includes('overflow-y-auto') &&
+  !temposOutono.includes('max-h-'));
+check('Tempos de Deus: Tabernáculos com tradição declarada',
+  ['libação de água','iluminação festiva','tradição do Segundo Templo',
+   'não texto de Levítico 23',"r('joa', 'João', 7, 37",
+   "r('joa', 'João', 8, 12","r('nee', 'Neemias', 8, 17",
+   "r('zac', 'Zacarias', 14, 16","r('apo', 'Apocalipse', 21, 3"]
+    .every((x) => temposOutono.includes(x)));
+check('Tempos de Deus: descanso e fora de Levítico 23 declarados',
+  ['Sábados, ano sabático e jubileu','prática histórica',
+   'Fora de Levítico 23 — Dedicação (Hanucá) e Purim',
+   '1 Macabeus 4','deuterocanônico',"r('luc', 'Lucas', 4, 18",
+   "r('heb', 'Hebreus', 4, 9","r('joa', 'João', 10, 22",
+   "r('est', 'Ester', 9, 27"]
+    .every((x) => temposOutono.includes(x)));
+check('Tempos de Deus: selo, bibliografia e imagens próprias do outono',
+  temposOutono.includes('<SeloEvidencia nivel={conexao.nivel} />') &&
+  temposOutono.includes('hostBridge.openVerseInReader') &&
+  ['Sacha Stern','James C. VanderKam','domínio público','Fonte primária',
+   'festas-trombetas.webp','festas-expiacao.webp',
+   'festas-tabernaculos.webp','festas-descanso-jubileu.webp',
+   'loading="lazy"']
+    .every((x) => temposOutono.includes(x)) &&
+  !/r\('(ecc|zec|act|luk|psa|rev|jas|jol|ezk|deut|1ki|2ki|neh|ezr|joh|1th)'/.test(temposOutono));
+
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

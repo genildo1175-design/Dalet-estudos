@@ -62,6 +62,10 @@ const FestasPrimavera = lazy(() =>
   import('./FestasPrimavera').then((m) => ({ default: m.FestasPrimavera })),
 );
 
+const FestasOutono = lazy(() =>
+  import('./FestasOutono').then((m) => ({ default: m.FestasOutono })),
+);
+
 const SECOES_FESTAS_PRIMAVERA = [
   { id: 'tempos-festas-pascoa', titulo: 'Pessach — a Páscoa' },
   { id: 'tempos-festas-azimos', titulo: 'Chag ha-Matzot — os Pães Asmos' },
@@ -69,6 +73,13 @@ const SECOES_FESTAS_PRIMAVERA = [
   { id: 'tempos-festas-shavuot', titulo: 'Shavuot — Semanas, Pentecostes' },
   { id: 'tempos-festas-omer', titulo: 'Calculadora da contagem do Ômer' },
   { id: 'tempos-festas-bibliografia', titulo: 'Bibliografia das festas de primavera' },
+  { id: 'tempos-festas-trombetas', titulo: 'Yom Teruah — as Trombetas' },
+  { id: 'tempos-festas-expiacao', titulo: 'Yom Kippur — a Expiação' },
+  { id: 'tempos-festas-expiacao-diagrama', titulo: 'Diagrama de Levítico 16' },
+  { id: 'tempos-festas-tabernaculos', titulo: 'Sukkot — os Tabernáculos' },
+  { id: 'tempos-festas-descanso', titulo: 'Sábados, shemitá e jubileu' },
+  { id: 'tempos-festas-dedicacao-purim', titulo: 'Dedicação e Purim' },
+  { id: 'tempos-festas-outono-bibliografia', titulo: 'Bibliografia das festas de outono' },
 ];
 
 const SECOES_TEMPO_REDENCAO = [
@@ -467,6 +478,18 @@ export function CalendarWorkspaceView({
           }
         >
           <FestasPrimavera hostBridge={hostBridge} />
+        </Suspense>
+      ) : null}
+
+      {publicacaoId === 'festas-senhor' ? (
+        <Suspense
+          fallback={
+            <div className="rounded-2xl border border-[#E5E3DC] bg-white p-10 text-center text-sm text-[#6B6F66] dark:border-[#323B36] dark:bg-[#1D2320] dark:text-[#A4ADA6]">
+              Carregando a Publicação IV — Festas de outono e descanso...
+            </div>
+          }
+        >
+          <FestasOutono hostBridge={hostBridge} />
         </Suspense>
       ) : null}
 
