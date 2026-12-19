@@ -260,7 +260,7 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
         iconName: 'git-fork',
         targetModuleId: 'genealogias-biblicas',
         categoryLabel: 'História',
-        description: 'Linhagens bíblicas interativas, idades registradas e comparação entre genealogias.',
+        description: 'DALET | GENEALOGIAS — das origens da humanidade à genealogia de Jesus Cristo, com árvore, busca e comparações.',
       },
     ],
   },

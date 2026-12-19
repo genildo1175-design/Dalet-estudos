@@ -13,6 +13,7 @@ import {
 } from '../core/modoApp';
 import { DaletIcon } from '../ui/DaletIcons';
 import { LoadingState } from '../ui/LoadingState';
+import { BotaoRetornoRevista } from './NavegacaoEditorialRevista';
 
 interface CentralWorkspaceProps {
   activeModule: DaletModuleDefinition;
@@ -92,6 +93,11 @@ export function CentralWorkspace({
                 // margens, margem a margem, como a cronologia
                 // (print do celular, 18 dez 2026).
                 'max-w-none px-0 pt-0 pb-24 sm:px-6 sm:pt-2 sm:pb-24 lg:px-10 lg:pb-9 lg:pt-3'
+              : activeModule.id === 'genealogias-biblicas'
+              ? // DALET | GENEALOGIAS largo como o Santuário (lote 1,
+                // 19 dez 2026): revista sem teto estreito, respiro
+                // lateral da própria página no celular.
+                'max-w-none px-4 pt-3 pb-24 sm:px-6 sm:pt-4 sm:pb-24 lg:px-10 lg:pb-9 lg:pt-4'
               : activeModule.id === 'assistente-investigacao'
               ? // Assistente de margem a margem no celular e tela inteira na
                 // web (pedido de Genildo, 13 dez 2026): sem teto de largura.
@@ -163,6 +169,13 @@ export function CentralWorkspace({
         </Suspense>
         )}
       </div>
+      {/* Retorno exato das revistas (lote 1 de Genealogias):
+          botão visível no Leitor para voltar à publicação no
+          ponto exato de leitura. */}
+      <BotaoRetornoRevista
+        ativoNoLeitor={activeModule.id === 'leitura-biblica'}
+        onVoltar={(moduleId) => onNavigateModule(moduleId)}
+      />
     </main>
   );
 }

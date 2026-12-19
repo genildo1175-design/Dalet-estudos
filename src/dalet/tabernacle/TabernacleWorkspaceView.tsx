@@ -15,6 +15,12 @@ import {
   TempleComparisonTable,
 } from './TempleComparisonAndHistoryView';
 import { getElementById } from './tabernacleProvider';
+import { NavegacaoEditorialRevista } from '../components/NavegacaoEditorialRevista';
+import {
+  consumirRetornoRevista,
+  guardarEstadoRevista,
+  lerEstadoRevista,
+} from '../components/retornoRevista';
 import type {
   SanctuaryElementEntry,
   TabernacleDataProvider,
@@ -32,17 +38,42 @@ interface TabernacleWorkspaceViewProps {
 
 type TabernacleViewMode = 'planta' | 'comparacao' | 'historico';
 
+const CHAVE_ESTADO_SANTUARIO = 'dalet-santuario-estado-v1';
+
+const SECOES_SANTUARIO = [
+  { id: 'santuario-sumario', titulo: 'Sumário da publicação' },
+  { id: 'santuario-planta', titulo: 'Planta interativa' },
+  { id: 'santuario-curiosidades', titulo: 'Curiosidades' },
+  { id: 'santuario-sacerdocio', titulo: 'O sacerdócio' },
+  { id: 'santuario-enciclopedia-sacrificios', titulo: 'Enciclopédia dos Sacrifícios' },
+  { id: 'santuario-rituais', titulo: 'Rituais e cerimônias' },
+  { id: 'santuario-materiais', titulo: 'Atlas dos materiais' },
+  { id: 'santuario-rotina', titulo: 'Um dia de serviço do sacerdote' },
+  { id: 'santuario-herodes-complexo', titulo: 'Templo de Herodes' },
+  { id: 'santuario-glossario', titulo: 'Glossário' },
+  { id: 'santuario-bibliografia', titulo: 'Bibliografia' },
+  { id: 'santuario-conteudo', titulo: 'Conteúdo da revista' },
+];
+
 export function TabernacleWorkspaceView({
   provider,
   hostBridge,
   initialDestino,
   destinoRequestNonce,
 }: TabernacleWorkspaceViewProps) {
-  const [viewMode, setViewMode] = useState<TabernacleViewMode>('planta');
+  const estadoInicialRef = useRef(lerEstadoRevista(CHAVE_ESTADO_SANTUARIO));
+  const [viewMode, setViewMode] = useState<TabernacleViewMode>(() => {
+    const salvo = estadoInicialRef.current?.viewMode;
+    return salvo === 'comparacao' || salvo === 'historico' ? salvo : 'planta';
+  });
   const [dataset, setDataset] = useState<TabernacleDatasetSlice | null>(null);
   const [loading, setLoading] = useState(true);
   const [selectedElement, setSelectedElement] =
-    useState<SanctuaryElementEntry | null>(null);
+    useState<SanctuaryElementEntry | null>(() => {
+      const id = estadoInicialRef.current?.selectedElementId;
+      return typeof id === 'string' ? (getElementById(id) ?? null) : null;
+    });
+  const retornoTratadoRef = useRef(false);
   const detalheRef = useRef<HTMLDivElement | null>(null);
   const rolarAoDetalhe = () =>
     requestAnimationFrame(() =>
@@ -69,6 +100,41 @@ export function TabernacleWorkspaceView({
       html.style.overflowY = anteriorHtml;
       body.style.overflowY = anteriorBody;
     };
+  }, []);
+
+  // Navegação editorial e retorno exato (lote 1 de
+  // Genealogias, 19 dez 2026): só navegação nova; conteúdo e
+  // funcionalidades do Santuário não mudam. O estado vivo fica
+  // guardado para voltar do texto completo no mesmo ponto.
+  useEffect(() => {
+    guardarEstadoRevista(CHAVE_ESTADO_SANTUARIO, {
+      viewMode,
+      selectedElementId: selectedElement?.id ?? null,
+    });
+  }, [viewMode, selectedElement]);
+
+  useEffect(() => {
+    if (retornoTratadoRef.current) return;
+    retornoTratadoRef.current = true;
+    const retorno = consumirRetornoRevista('tabernaculo-templo');
+    if (!retorno) return;
+    const modo = retorno.estado?.viewMode;
+    if (modo === 'planta' || modo === 'comparacao' || modo === 'historico') {
+      setViewMode(modo);
+    }
+    const elementoId = retorno.estado?.selectedElementId;
+    if (typeof elementoId === 'string') {
+      const elemento = getElementById(elementoId);
+      if (elemento) {
+        buscaAlvoRef.current = elemento.id;
+        setSelectedElement(elemento);
+      }
+    }
+    window.setTimeout(() => {
+      document
+        .getElementById('dalet-workspace')
+        ?.scrollTo({ top: retorno.scrollTop, behavior: 'auto' });
+    }, 180);
   }, []);
 
   useEffect(() => {
@@ -217,6 +283,12 @@ export function TabernacleWorkspaceView({
 
   return (
     <div id="santuario-pagina" className="mx-auto w-full max-w-[1440px] space-y-4 px-4 py-3 sm:px-5 sm:py-4 lg:px-6">
+      <NavegacaoEditorialRevista
+        rotulo="DALET | SANTUÁRIO"
+        sumarioId="santuario-sumario"
+        secoes={SECOES_SANTUARIO}
+      />
+
       {viewMode === 'planta' && (
         <TabernaculoAnimado hostBridge={hostBridge} />
       )}

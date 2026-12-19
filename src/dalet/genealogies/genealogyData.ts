@@ -24,7 +24,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
       'Gênesis 5:4 menciona "outros filhos e filhas" sem nomeá-los. A Septuaginta registra 230 anos (em vez de 130) ao gerar Sete.',
     references: [
       { bookId: 'gen', bookName: 'Gênesis', chapter: 5, verse: 3, note: 'Nascimento de Sete aos 130 anos' },
-      { bookId: 'luk', bookName: 'Lucas', chapter: 3, verse: 38, note: 'Ponto extremo ascendente da linhagem lucana' },
+      { bookId: 'luc', bookName: 'Lucas', chapter: 3, verse: 38, note: 'Ponto extremo ascendente da linhagem lucana' },
     ],
   },
   // === LINHAGEM DE CAIM (Gn 4:17–24) ===
@@ -339,7 +339,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
       'No Texto Massorético hebraico, Arfaxade gera diretamente Salá. Na Septuaginta grega e em Lucas 3:36, figura um "Cainã" intermediário entre Arfaxade e Salá.',
     references: [
       { bookId: 'gen', bookName: 'Gênesis', chapter: 11, verse: 12, note: 'Arfaxade em Gênesis 11' },
-      { bookId: 'luk', bookName: 'Lucas', chapter: 3, verse: 36, note: 'Presença de Cainã entre Salá e Arfaxade' },
+      { bookId: 'luc', bookName: 'Lucas', chapter: 3, verse: 36, note: 'Presença de Cainã entre Salá e Arfaxade' },
     ],
   },
   {
@@ -358,7 +358,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
     textualOmissionsOrDivergences:
       'Exemplo clássico de divergência textual entre TM (que omite ou não contém) e LXX/Lucas. Manuscritos como o Papiro P75 e o Códice Sinaítico trazem o nome em Lc 3:36.',
     references: [
-      { bookId: 'luk', bookName: 'Lucas', chapter: 3, verse: 36, note: '"filho de Salá, filho de Cainã, filho de Arfaxade"' },
+      { bookId: 'luc', bookName: 'Lucas', chapter: 3, verse: 36, note: '"filho de Salá, filho de Cainã, filho de Arfaxade"' },
     ],
   },
   {
@@ -461,7 +461,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
       'Se Tera gerou Abrão exatamente aos 70 anos e morreu aos 205 (Gn 11:32), Abrão teria 135 anos ao sair de Harã, contradizendo Gn 12:4 (75 anos) e Atos 7:4 (após a morte de seu pai). Isso indica que os 70 anos marcam o nascimento do filho mais velho (provavelmente Harã ou Naor), tendo Abrão nascido quando Tera tinha 130 anos.',
     references: [
       { bookId: 'gen', bookName: 'Gênesis', chapter: 11, verse: 31, note: 'Saída de Ur para Harã' },
-      { bookId: 'act', bookName: 'Atos', chapter: 7, verse: 4, note: 'Partida após a morte de Tera' },
+      { bookId: 'ato', bookName: 'Atos', chapter: 7, verse: 4, note: 'Partida após a morte de Tera' },
     ],
   },
 
@@ -657,7 +657,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
     fatherId: 'jaco',
     childrenIds: [],
     summary: 'Quinto filho de Jacó (primeiro de Bila, serva de Raquel); migrou posteriormente para Laís/Dã no norte.',
-    references: [{ bookId: 'jdg', bookName: 'Juízes', chapter: 18, verse: 29, note: 'Migração da tribo de Dã' }],
+    references: [{ bookId: 'jui', bookName: 'Juízes', chapter: 18, verse: 29, note: 'Migração da tribo de Dã' }],
   },
   {
     id: 'naftali',
@@ -747,7 +747,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
     summary: 'Filho de Esrom e pai de Aminadabe.',
     textualOmissionsOrDivergences:
       'Em Lucas 3:33, manuscritos gregos antigos divergem entre "Arão", "Arni" e a inserção adicional de "Admin" entre Aminadabe e Esrom.',
-    references: [{ bookId: '1ch', bookName: '1 Crônicas', chapter: 2, verse: 9, note: 'Rão, filho de Esrom' }],
+    references: [{ bookId: '1cr', bookName: '1 Crônicas', chapter: 2, verse: 9, note: 'Rão, filho de Esrom' }],
   },
   {
     id: 'aminadabe',
@@ -830,7 +830,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
       'Rei de Judá e Israel a partir do qual as genealogias de Mateus e Lucas bifurcam-se por dois filhos distintos de Davi e Bate-Seba: Salomão (Mateus) e Natã (Lucas).',
     references: [
       { bookId: '2sa', bookName: '2 Samuel', chapter: 5, verse: 4, note: 'Idade ao começar a reinar e duração do reinado' },
-      { bookId: '1ch', bookName: '1 Crônicas', chapter: 3, verse: 5, note: 'Salomão e Natã como filhos de Davi e Bate-Seba' },
+      { bookId: '1cr', bookName: '1 Crônicas', chapter: 3, verse: 5, note: 'Salomão e Natã como filhos de Davi e Bate-Seba' },
     ],
   },
 
@@ -883,7 +883,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
     fatherId: 'salatiel',
     childrenIds: ['jaco-pai-jose', 'eli'],
     summary: 'Líder do retorno do exílio e da reconstrução do Templo; após ele, Mateus e Lucas seguem nomes distintos (Abiúde vs. Resa) até José.',
-    references: [{ bookId: 'luk', bookName: 'Lucas', chapter: 3, verse: 27, note: 'Zorobabel na linhagem de Lucas' }],
+    references: [{ bookId: 'luc', bookName: 'Lucas', chapter: 3, verse: 27, note: 'Zorobabel na linhagem de Lucas' }],
   },
   {
     id: 'jaco-pai-jose',
@@ -907,7 +907,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
     fatherId: 'davi',
     childrenIds: ['eli'],
     summary: 'Filho de Davi e Bate-Seba nascido em Jerusalém (1Cr 3:5); tronco seguido por Lucas 3:31 até Neri/Salatiel e, depois de Zorobabel, até Eli.',
-    references: [{ bookId: 'luk', bookName: 'Lucas', chapter: 3, verse: 31, note: 'Linhagem por Natã, filho de Davi' }],
+    references: [{ bookId: 'luc', bookName: 'Lucas', chapter: 3, verse: 31, note: 'Linhagem por Natã, filho de Davi' }],
   },
   {
     id: 'eli',
@@ -919,7 +919,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
     summary: 'Filho de Matate e citado em Lucas 3:23 imediatamente antes de José.',
     textualOmissionsOrDivergences:
       'Explicações clássicas para "Jacó" (Mt) vs. "Eli" (Lc): (1) Júlio Africano (séc. III) propôs levirato entre meios-irmãos Jacó e Eli; (2) muitos intérpretes modernos sugerem que Lucas registra a ascendência de Maria sendo José genro de Eli; (3) outros veem transmissão de títulos legais vs. biológicos.',
-    references: [{ bookId: 'luk', bookName: 'Lucas', chapter: 3, verse: 23, note: 'José, filho (como se cuidava) de Eli' }],
+    references: [{ bookId: 'luc', bookName: 'Lucas', chapter: 3, verse: 23, note: 'José, filho (como se cuidava) de Eli' }],
   },
 
   // === JOSÉ, MARIA & JESUS ===
@@ -935,7 +935,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
       'Carpinteiro de Nazaré, descendente da casa de Davi (Lc 1:27; Mt 1:20). Tanto Mateus quanto Lucas ressalvam expressamente a concepção virginal de Jesus por Maria.',
     references: [
       { bookId: 'mat', bookName: 'Mateus', chapter: 1, verse: 16, note: 'José, marido de Maria, da qual nasceu Jesus' },
-      { bookId: 'luk', bookName: 'Lucas', chapter: 3, verse: 23, note: 'Expressão "como se supunha" (hōs enomizeto)' },
+      { bookId: 'luc', bookName: 'Lucas', chapter: 3, verse: 23, note: 'Expressão "como se supunha" (hōs enomizeto)' },
     ],
   },
   {
@@ -950,7 +950,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
       'Apresentado em Mateus 1 como herdeiro real da promessa a Abraão e Davi, e em Lucas 3 como ligado a toda a humanidade até Adão.',
     references: [
       { bookId: 'mat', bookName: 'Mateus', chapter: 1, verse: 1, note: 'Livro da genealogia de Jesus Cristo' },
-      { bookId: 'luk', bookName: 'Lucas', chapter: 3, verse: 23, note: 'Início da genealogia ascendente aos ~30 anos' },
+      { bookId: 'luc', bookName: 'Lucas', chapter: 3, verse: 23, note: 'Início da genealogia ascendente aos ~30 anos' },
     ],
   },
 ];
@@ -979,7 +979,7 @@ export const GENEALOGY_COMPARISONS: GenealogyComparisonEntry[] = [
     ],
     references: [
       { bookId: 'mat', bookName: 'Mateus', chapter: 1, verse: 17, note: 'Estrutura tripla de catorze gerações' },
-      { bookId: 'luk', bookName: 'Lucas', chapter: 3, verse: 23, note: 'Linhagem ascendente até Adão' },
+      { bookId: 'luc', bookName: 'Lucas', chapter: 3, verse: 23, note: 'Linhagem ascendente até Adão' },
     ],
   },
   {
@@ -1002,7 +1002,7 @@ export const GENEALOGY_COMPARISONS: GenealogyComparisonEntry[] = [
     ],
     references: [
       { bookId: 'gen', bookName: 'Gênesis', chapter: 11, verse: 12, note: 'Arfaxade e Salá em Gênesis 11' },
-      { bookId: 'luk', bookName: 'Lucas', chapter: 3, verse: 36, note: 'Cainã II em Lucas 3:36' },
+      { bookId: 'luc', bookName: 'Lucas', chapter: 3, verse: 36, note: 'Cainã II em Lucas 3:36' },
     ],
   },
   {
@@ -1048,7 +1048,7 @@ export const GENEALOGY_COMPARISONS: GenealogyComparisonEntry[] = [
     ],
     references: [
       { bookId: 'gen', bookName: 'Gênesis', chapter: 49, verse: 28, note: 'As doze tribos de Israel' },
-      { bookId: 'rev', bookName: 'Apocalipse', chapter: 7, verse: 5, note: 'Lista das tribos em Apocalipse 7' },
+      { bookId: 'apo', bookName: 'Apocalipse', chapter: 7, verse: 5, note: 'Lista das tribos em Apocalipse 7' },
     ],
   },
 ];

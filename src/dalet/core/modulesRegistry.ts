@@ -354,10 +354,10 @@ export const DALET_MODULES: DaletModuleDefinition[] = [
   },
   {
     id: 'genealogias-biblicas',
-    label: 'Genealogias Bíblicas',
+    label: 'DALET | GENEALOGIAS',
     shortLabel: 'Genealogias',
     group: 'instrumentos',
-    description: 'Árvore genealógica interativa, idades registradas, linhagens de AT/NT e comparação de variantes.',
+    description: 'Das origens da humanidade à genealogia de Jesus Cristo: revista de genealogia, cronologia e história das gerações, com árvore, busca e comparações.',
     iconName: 'git-fork',
     supportsContextPanel: true,
     modos: ['estudo'],

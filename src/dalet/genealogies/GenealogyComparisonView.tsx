@@ -35,6 +35,7 @@ export function GenealogyComparisonView({
 
       {comparisons.map((entry) => (
         <article
+          id={`genealogias-comparacao-${entry.id}`}
           key={entry.id}
           className="bg-white dark:bg-[#1D2320] border border-[#E6E4DC] dark:border-[#323B36] rounded-xl p-5 sm:p-6 shadow-sm space-y-5"
         >

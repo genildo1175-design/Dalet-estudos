@@ -1459,7 +1459,7 @@ const refsTabernaculo = [...`${tabAnimado}\n${tabDados}`.matchAll(
 )];
 check('referência abre o Leitor no versículo: destino tipado, sem painel por cima, saindo da tela cheia',
   tabModulo.includes("import { abrirVersiculo } from '../core/destinos'") &&
-  tabModulo.includes("abrirVersiculo(bookId, chapter, verse, loadReaderPosition().translationId)") &&
+  tabModulo.includes("abrirVersiculo(bookId, chapter, verse, traducao)") &&
   !tabModulo.includes('onOpenContextPanel') &&
   tabModulo.includes('Passagem aberta a partir de') &&
   tabModulo.includes('document.exitFullscreen()'));
@@ -1877,5 +1877,88 @@ check('fechamento ligado à página e ao sumário, referências válidas',
     .every((a) => tabRevista.includes(`'${a}'`)) &&
   [...tabFechamento.matchAll(/r\('([a-z0-9]+)',/g)].length >= 30 &&
   [...tabFechamento.matchAll(/r\('([a-z0-9]+)',/g)].every((m) => idsLivrosValidos.has(m[1])));
+
+/* DALET | GENEALOGIAS, lote 1 (19 dez 2026): estrutura da
+   revista substituindo a página antiga, capas das oito
+   publicações, sumário com “em breve” honesto, navegação
+   editorial única das duas revistas, janela completa e
+   retorno exato — sem nada antigo por baixo e com uma
+   linguagem de rolagem só. */
+const genRevista = ler('src/dalet/genealogies/GenealogiasRevista.tsx');
+const genVista = ler('src/dalet/genealogies/GenealogyWorkspaceView.tsx');
+const genArvore = ler('src/dalet/genealogies/GenealogyTreeCanvas.tsx');
+const genComparacoes = ler('src/dalet/genealogies/GenealogyComparisonView.tsx');
+const genDados = ler('src/dalet/genealogies/genealogyData.ts');
+const genModulo = ler('src/dalet/modules/GenealogiasBiblicasModule.tsx');
+const navRevista = ler('src/dalet/components/NavegacaoEditorialRevista.tsx');
+const retornoRevista = ler('src/dalet/components/retornoRevista.ts');
+const centralWorkspace = ler('src/dalet/components/CentralWorkspace.tsx');
+const registroModulos = ler('src/dalet/core/modulesRegistry.ts');
+check('oito publicações com capa própria leve e sumário navegável',
+  ['Adão até Noé','Noé até Abraão','Abraão, patriarcas e doze tribos',
+   'Reis de Israel e de Judá','Genealogias pós-exílicas',
+   'Genealogia de Jesus Cristo','profecias messiânicas',
+   'Grandes curiosidades genealógicas','Das origens da humanidade',
+   'genealogias-sumario','Em breve','loading="lazy"']
+    .every((t) => genRevista.includes(t)) &&
+  ['capa-adao-noe.webp','capa-noe-abraao.webp','capa-abraao-patriarcas.webp',
+   'capa-reis-israel-juda.webp','capa-pos-exilico.webp',
+   'capa-genealogia-jesus.webp','capa-profecias-messianicas.webp',
+   'capa-curiosidades-genealogicas.webp']
+    .every((img) => genRevista.includes(img) &&
+      statSync(`src/assets/images/genealogias/${img}`).size <= 150 * 1024));
+check('revista substitui a página antiga, ficha na página e uma rolagem só',
+  genVista.includes('<GenealogiasRevista') &&
+  genVista.includes('<NavegacaoEditorialRevista') &&
+  genVista.includes("id=\"genealogias-ficha\"") &&
+  genVista.includes("document.documentElement") &&
+  genVista.includes("html.style.overflow = 'hidden'") &&
+  !genVista.includes('DaletBottomSheet') &&
+  !genVista.includes('Genealogias Bíblicas') &&
+  !genArvore.includes('overflow-y-auto') &&
+  genArvore.includes('overflow-x-auto') &&
+  genArvore.includes('deslizar de lado') &&
+  genComparacoes.includes('genealogias-comparacao-${entry.id}'));
+check('navegação editorial única nas duas revistas, sem tocar no conteúdo do Santuário',
+  ['Progresso de leitura','Voltar ao topo da revista','Seção anterior',
+   'Próxima seção','Sumário','dalet-workspace','print:hidden']
+    .every((t) => navRevista.includes(t)) &&
+  genVista.includes('sumarioId="genealogias-sumario"') &&
+  tabVista.includes('<NavegacaoEditorialRevista') &&
+  tabVista.includes('sumarioId="santuario-sumario"') &&
+  tabVista.includes('<SantuarioRevista') &&
+  tabVista.includes('<FechamentoEditorial'));
+check('janela completa uma vez só: tradução, vizinhos, copiar e expandir',
+  ['BIBLE_TRANSLATIONS','Versículo anterior','Próximo versículo',
+   'Copiar o texto do versículo','Expandir janela para leitura maior',
+   'dalet_janela_versiculo_traducao_v1',
+   'dalet_janela_versiculo_expandida_v1','navigator.clipboard',
+   'loadReaderPosition().translationId','BIBLICAL_BOOKS']
+    .every((t) => janelaVersiculo.includes(t)) &&
+  janelaVersiculo.includes('onIrTextoCompleto(atual, traducao)') &&
+  !janelaVersiculo.includes('>Fixar na direita<'));
+check('Genealogias usa a janela existente, sem ponte antiga nem painel por cima',
+  genModulo.includes('JanelaVersiculoFlutuante') &&
+  genModulo.includes('setVersiculoAberto({') &&
+  !genModulo.includes('onOpenContextPanel') &&
+  genModulo.includes('abrirVersiculo(') &&
+  genModulo.includes('traducao,') &&
+  registroModulos.includes("label: 'DALET | GENEALOGIAS'"));
+check('retorno exato com botão visível no Leitor nas duas revistas',
+  ['guardarRetornoRevista','consumirRetornoRevista','scrollTop',
+   'dalet-retorno-revista-v1'].every((t) => retornoRevista.includes(t)) &&
+  genModulo.includes("guardarRetornoRevista(\n        'genealogias-biblicas'") &&
+  tabModulo.includes("guardarRetornoRevista(\n      'tabernaculo-templo'") &&
+  genVista.includes("consumirRetornoRevista('genealogias-biblicas')") &&
+  tabVista.includes("consumirRetornoRevista('tabernaculo-templo')") &&
+  navRevista.includes('Voltar a {retorno.rotulo}') &&
+  centralWorkspace.includes('<BotaoRetornoRevista') &&
+  centralWorkspace.includes("activeModule.id === 'genealogias-biblicas'"));
+check('ids de livro de Genealogias todos no padrão do catálogo',
+  [...genDados.matchAll(/bookId: '([a-z0-9]+)'/g)].length >= 50 &&
+  [...genDados.matchAll(/bookId: '([a-z0-9]+)'/g)]
+    .every((m) => idsLivrosValidos.has(m[1])) &&
+  !/bookId: '(1ch|act|jdg|luk|rev)'/.test(genDados));
+
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

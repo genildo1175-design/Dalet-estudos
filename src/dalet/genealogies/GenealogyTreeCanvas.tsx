@@ -151,6 +151,12 @@ export function GenealogyTreeCanvas({
         </div>
       )}
 
+      <p className="text-xs leading-relaxed text-[#52564E] dark:text-[#C2C7C0]">
+        {orientation === 'horizontal'
+          ? 'A árvore pode deslizar de lado; a página continua rolando na vertical.'
+          : 'Antepassados, filhos e irmãos aparecem na mesma página, sem rolagem presa dentro da árvore.'}
+      </p>
+
       {orientation === 'vertical' ? (
         <div className="space-y-4">
           {/* Nível 1: Antepassado imediato / cadeia recente */}
@@ -311,7 +317,7 @@ export function GenealogyTreeCanvas({
                   <p className="text-[10px] font-mono uppercase tracking-[0.12em] text-[#6B7267] dark:text-[#A4ADA6]">
                     Irmãos ({siblings.length})
                   </p>
-                  <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+                  <div className="space-y-1.5 pr-1">
                     {siblings.map((sib) => (
                       <button
                         key={`h-sib-${sib.id}`}
@@ -334,7 +340,7 @@ export function GenealogyTreeCanvas({
                   <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#6B7267] dark:text-[#A4ADA6]">
                     Descendentes ({children.length})
                   </p>
-                  <div className="space-y-2 max-h-80 overflow-y-auto pr-1">
+                  <div className="space-y-2 pr-1">
                     {children.map((child) => (
                       <TreePersonCard
                         key={`h-ch-${child.id}`}
@@ -355,7 +361,7 @@ export function GenealogyTreeCanvas({
                   <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#6B7267] dark:text-[#A4ADA6]">
                     Netos ({grandchildren.length})
                   </p>
-                  <div className="space-y-2 max-h-80 overflow-y-auto pr-1">
+                  <div className="space-y-2 pr-1">
                     {grandchildren.slice(0, 6).map(({ parentName, node }) => (
                       <TreePersonCard
                         key={`h-gc-${node.id}`}

@@ -3,12 +3,16 @@ import { TabernacleWorkspaceView } from '../tabernacle/TabernacleWorkspaceView';
 import { createTabernacleProvider } from '../tabernacle/tabernacleProvider';
 import type { TabernacleHostBridge } from '../tabernacle/contracts';
 import { abrirVersiculo } from '../core/destinos';
-import { loadReaderPosition } from '../services/readerPersistenceService';
 import {
   JanelaVersiculoFlutuante,
   type ReferenciaJanelaVersiculo,
 } from '../components/JanelaVersiculoFlutuante';
 import type { DaletModuleProps } from '../types/navigation';
+import {
+  guardarRetornoRevista,
+  lerEstadoRevista,
+} from '../components/retornoRevista';
+import type { BibleTranslationId } from '../services/biblicalTextService';
 import {
   carregarCaderno,
   criarEntrada,
@@ -58,10 +62,17 @@ export default function TabernaculoTemploModule({
   );
 
   // "Ir ao texto completo" da janela: aí sim troca de tela, com o
-  // destino tipado livro/capítulo/versículo na edição que ele usa.
-  const irAoTextoCompleto = useCallback(() => {
-    if (!versiculoAberto) return;
-    const { bookId, bookName, chapter, verse, elementName } = versiculoAberto;
+  // destino tipado livro/capítulo/versículo na tradução escolhida
+  // na janela e retorno exato ao ponto de leitura (lote 1 de
+  // Genealogias, 19 dez 2026).
+  const irAoTextoCompleto = useCallback(
+    (referencia: ReferenciaJanelaVersiculo, traducao: BibleTranslationId) => {
+    const { bookId, bookName, chapter, verse, elementName } = referencia;
+    guardarRetornoRevista(
+      'tabernaculo-templo',
+      'DALET | SANTUÁRIO',
+      lerEstadoRevista('dalet-santuario-estado-v1'),
+    );
     // Dentro da tela cheia da animação, sair dela antes de trocar
     // de tela: senão o Leitor abre atrás da cena cheia.
     if (document.fullscreenElement) {
@@ -89,10 +100,12 @@ export default function TabernaculoTemploModule({
     // versículo ao receber o destino.
     onNavigateModule(
       'leitura-biblica',
-      abrirVersiculo(bookId, chapter, verse, loadReaderPosition().translationId),
+      abrirVersiculo(bookId, chapter, verse, traducao),
     );
     setVersiculoAberto(null);
-  }, [onNavigateModule, onSelectTool, versiculoAberto]);
+    },
+    [onNavigateModule, onSelectTool],
+  );
 
   return (
     <>
