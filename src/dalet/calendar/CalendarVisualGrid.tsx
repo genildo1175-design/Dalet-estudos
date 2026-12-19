@@ -239,7 +239,7 @@ export function CalendarVisualGrid({
                 key={month.sacredOrder}
                 id={`tempos-mes-${month.sacredOrder}`}
                 onClick={() => setFocusedMonthOrder(month.sacredOrder)}
-                className={`flex cursor-pointer flex-col justify-between rounded-xl border bg-white dark:bg-[#1D2320] p-4 transition-colors ${
+                className={`flex scroll-mt-20 cursor-pointer flex-col justify-between rounded-xl border bg-white dark:bg-[#1D2320] p-4 transition-colors ${
                   isFocused
                     ? 'border-[#2C3B24] dark:border-[#6BC2B2] ring-1 ring-[#2C3B24]/20 dark:ring-[#6BC2B2]/30'
                     : 'border-[#E5E3DC] dark:border-[#323B36] hover:border-[#B8B2A2] dark:hover:border-[#4D5852]'

@@ -6,6 +6,8 @@ import {
   consumirRetornoRevista,
   guardarEstadoRevista,
   lerEstadoRevista,
+  rolarParaAncoraRevista,
+  rolarParaPontoExatoRevista,
 } from '../components/retornoRevista';
 import { AlertCircle, GitFork, Search, ShieldCheck, X } from 'lucide-react';
 import { GenealogyPersonInspector } from './GenealogyPersonInspector';
@@ -229,11 +231,7 @@ export function GenealogyWorkspaceView({
       }
     }
     setInspectorOpen(estado?.inspectorOpen === true);
-    window.setTimeout(() => {
-      document
-        .getElementById('dalet-workspace')
-        ?.scrollTo({ top: retorno.scrollTop, behavior: 'auto' });
-    }, 180);
+    rolarParaPontoExatoRevista(retorno.scrollTop);
     // Só na abertura da página.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -285,6 +283,15 @@ export function GenealogyWorkspaceView({
       setPublicacaoId(secao.publicacaoId);
     }
     irParaAncora(secao.ancora);
+  };
+
+  // Escolha explícita no card: abre a publicação e rola até o
+  // início dela (o sumário), em vez de ficar nos cards.
+  // Restaurar estado guardado usa setPublicacaoId direto e
+  // não rola.
+  const escolherPublicacao = (id: string) => {
+    setPublicacaoId(id);
+    rolarParaAncoraRevista('genealogias-sumario');
   };
 
   const abrirCapitulo = (capitulo: CapituloGenealogias) => {
@@ -439,7 +446,7 @@ export function GenealogyWorkspaceView({
 
       <GenealogiasRevista
         publicacaoId={publicacaoId}
-        onEscolherPublicacao={setPublicacaoId}
+        onEscolherPublicacao={escolherPublicacao}
         onAbrirCapitulo={abrirCapitulo}
       />
 

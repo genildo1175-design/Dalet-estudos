@@ -11,6 +11,8 @@ import {
   consumirRetornoRevista,
   guardarEstadoRevista,
   lerEstadoRevista,
+  rolarParaAncoraRevista,
+  rolarParaPontoExatoRevista,
 } from '../components/retornoRevista';
 import { CalendarAnnualTimeline } from './CalendarAnnualTimeline';
 import { CalendarSystemComparisonView } from './CalendarSystemComparisonView';
@@ -321,11 +323,7 @@ export function CalendarWorkspaceView({
     const retorno = consumirRetornoRevista('calendario-festas');
     if (!retorno) return;
     restaurarEstado(retorno.estado);
-    window.setTimeout(() => {
-      document
-        .getElementById('dalet-workspace')
-        ?.scrollTo({ top: retorno.scrollTop, behavior: 'auto' });
-    }, 180);
+    rolarParaPontoExatoRevista(retorno.scrollTop);
     // Só na abertura da página.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -415,6 +413,15 @@ export function CalendarWorkspaceView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialDestino, destinoRequestNonce, dataset]);
 
+  // Escolha explícita no card: abre a publicação e rola até o
+  // início dela (o sumário), em vez de ficar nos cards
+  // (observação do lote 8). Restaurar estado guardado usa
+  // setPublicacaoId direto e não rola.
+  const escolherPublicacao = (id: string) => {
+    setPublicacaoId(id);
+    rolarParaAncoraRevista('tempos-sumario');
+  };
+
   const abrirCapitulo = (capitulo: CapituloTempos) => {
     if (capitulo.vista) setViewMode(capitulo.vista);
     if (capitulo.ancora) irParaAncora(capitulo.ancora);
@@ -467,7 +474,7 @@ export function CalendarWorkspaceView({
 
       <TemposDeDeusRevista
         publicacaoId={publicacaoId}
-        onEscolherPublicacao={setPublicacaoId}
+        onEscolherPublicacao={escolherPublicacao}
         onAbrirCapitulo={abrirCapitulo}
       />
 
