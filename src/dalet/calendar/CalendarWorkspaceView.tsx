@@ -70,6 +70,16 @@ const SimbolosFestas = lazy(() =>
   import('./SimbolosFestas').then((m) => ({ default: m.SimbolosFestas })),
 );
 
+const JesusFestas = lazy(() =>
+  import('./JesusFestas').then((m) => ({ default: m.JesusFestas })),
+);
+
+const CalendarioMinisterio = lazy(() =>
+  import('./CalendarioMinisterio').then((m) => ({
+    default: m.CalendarioMinisterio,
+  })),
+);
+
 const SECOES_FESTAS_PRIMAVERA = [
   { id: 'tempos-festas-pascoa', titulo: 'Pessach — a Páscoa' },
   { id: 'tempos-festas-azimos', titulo: 'Chag ha-Matzot — os Pães Asmos' },
@@ -93,6 +103,18 @@ const SECOES_SIMBOLOS = [
   { id: 'tempos-simbolos-santuario', titulo: 'Trombetas, véu e bode emissário' },
   { id: 'tempos-simbolos-cabanas', titulo: 'Cabanas, luz e descanso' },
   { id: 'tempos-simbolos-bibliografia', titulo: 'Bibliografia dos símbolos' },
+];
+
+const SECOES_JESUS = [
+  { id: 'tempos-jesus-tabela', titulo: 'Tabela sombra × realidade' },
+  { id: 'tempos-jesus-artigos', titulo: 'Colossenses 2 e Hebreus 8–10' },
+  { id: 'tempos-jesus-bibliografia', titulo: 'Bibliografia de Jesus e as festas' },
+];
+
+const SECOES_MINISTERIO = [
+  { id: 'tempos-ministerio-comparador', titulo: 'Comparador dos Evangelhos' },
+  { id: 'tempos-ministerio-cronologia', titulo: 'Cronologia do ministério' },
+  { id: 'tempos-ministerio-bibliografia', titulo: 'Bibliografia do ministério' },
 ];
 
 const SECOES_TEMPO_REDENCAO = [
@@ -410,6 +432,8 @@ export function CalendarWorkspaceView({
       ...(publicacaoId === 'tempo-redencao' ? SECOES_TEMPO_REDENCAO : []),
       ...(publicacaoId === 'festas-senhor' ? SECOES_FESTAS_PRIMAVERA : []),
       ...(publicacaoId === 'simbolos-festas' ? SECOES_SIMBOLOS : []),
+      ...(publicacaoId === 'jesus-festas' ? SECOES_JESUS : []),
+      ...(publicacaoId === 'calendario-ministerio' ? SECOES_MINISTERIO : []),
       { id: 'tempos-evidencia', titulo: 'Classificação da evidência' },
       { id: 'tempos-calendario-anual', titulo: 'Calendário anual e festas' },
       ...(fichaAberta && selectedFeast
@@ -516,6 +540,30 @@ export function CalendarWorkspaceView({
           }
         >
           <SimbolosFestas hostBridge={hostBridge} />
+        </Suspense>
+      ) : null}
+
+      {publicacaoId === 'jesus-festas' ? (
+        <Suspense
+          fallback={
+            <div className="rounded-2xl border border-[#E5E3DC] bg-white p-10 text-center text-sm text-[#6B6F66] dark:border-[#323B36] dark:bg-[#1D2320] dark:text-[#A4ADA6]">
+              Carregando a Publicação VI — Jesus e as festas...
+            </div>
+          }
+        >
+          <JesusFestas hostBridge={hostBridge} />
+        </Suspense>
+      ) : null}
+
+      {publicacaoId === 'calendario-ministerio' ? (
+        <Suspense
+          fallback={
+            <div className="rounded-2xl border border-[#E5E3DC] bg-white p-10 text-center text-sm text-[#6B6F66] dark:border-[#323B36] dark:bg-[#1D2320] dark:text-[#A4ADA6]">
+              Carregando a Publicação VII — O calendário no ministério...
+            </div>
+          }
+        >
+          <CalendarioMinisterio hostBridge={hostBridge} />
         </Suspense>
       ) : null}
 

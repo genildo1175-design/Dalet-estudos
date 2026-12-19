@@ -166,10 +166,10 @@ export const PUBLICACOES_TEMPOS: PublicacaoTempos[] = [
     legenda:
       'Jesus e as festas — ilustração a partir dos Evangelhos, sem retrato histórico.',
     capitulos: [
-      { titulo: 'Cristo, o Cordeiro, e os pães sem fermento', descricao: 'João 1:29, João 19, 1 Coríntios 5 e 1 Pedro 1, distinguindo ritual original e leitura cristológica.' },
-      { titulo: 'Primícias, Pentecostes e o Espírito', descricao: '1 Coríntios 15 e Atos 2, com a relação Sinai–Pentecostes declarada como interpretação.' },
-      { titulo: 'Sombra e realidade: Colossenses 2 e Hebreus 8–10', descricao: 'O que os textos afirmam e o que eles não afirmam sobre cada festa.' },
-      { titulo: 'Tabernáculos, presença divina e nova criação', descricao: 'João 7–8, Zacarias 14 e Apocalipse 21 sem forçar cumprimento cronológico.' },
+      { titulo: 'Cristo, o Cordeiro, e os pães sem fermento', descricao: 'João 1:29, João 19, 1 Coríntios 5 e 1 Pedro 1, distinguindo ritual original e leitura cristológica.', ancora: 'tempos-jesus-tabela' },
+      { titulo: 'Primícias, Pentecostes e o Espírito', descricao: '1 Coríntios 15 e Atos 2, com a relação Sinai–Pentecostes declarada como interpretação.', ancora: 'tempos-jesus-primicias' },
+      { titulo: 'Sombra e realidade: Colossenses 2 e Hebreus 8–10', descricao: 'O que os textos afirmam e o que eles não afirmam sobre cada festa.', ancora: 'tempos-jesus-artigos' },
+      { titulo: 'Tabernáculos, presença divina e nova criação', descricao: 'João 7–8, Zacarias 14 e Apocalipse 21 sem forçar cumprimento cronológico.', ancora: 'tempos-jesus-tabernaculos' },
     ],
   },
   {
@@ -185,10 +185,10 @@ export const PUBLICACOES_TEMPOS: PublicacaoTempos[] = [
     legenda:
       'As festas no ministério de Jesus — ilustração a partir dos Evangelhos.',
     capitulos: [
-      { titulo: 'As festas durante o ministério', descricao: 'Páscoa da infância, festas em João, Tabernáculos e Dedicação, evento por evento.' },
-      { titulo: 'Cronologia comparativa dos quatro Evangelhos', descricao: 'Mateus, Marcos, Lucas e João lado a lado, clicável até cada texto.' },
-      { titulo: 'A última Páscoa e a crucificação', descricao: 'As diferenças cronológicas, as hipóteses acadêmicas e os limites das reconstruções.' },
-      { titulo: 'Ressurreição, ascensão e Pentecostes', descricao: 'Primícias, quarenta dias e os cinquenta dias até Atos 2.' },
+      { titulo: 'As festas durante o ministério', descricao: 'Páscoa da infância, festas em João, Tabernáculos e Dedicação, evento por evento.', ancora: 'tempos-ministerio-cronologia' },
+      { titulo: 'Cronologia comparativa dos quatro Evangelhos', descricao: 'Mateus, Marcos, Lucas e João lado a lado, clicável até cada texto.', ancora: 'tempos-ministerio-comparador' },
+      { titulo: 'A última Páscoa e a crucificação', descricao: 'As diferenças cronológicas, as hipóteses acadêmicas e os limites das reconstruções.', ancora: 'tempos-ministerio-ultima-ceia' },
+      { titulo: 'Ressurreição, ascensão e Pentecostes', descricao: 'Primícias, quarenta dias e os cinquenta dias até Atos 2.', ancora: 'tempos-ministerio-ressurreicao-primicias' },
     ],
   },
   {
