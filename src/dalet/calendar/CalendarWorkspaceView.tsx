@@ -66,6 +66,10 @@ const FestasOutono = lazy(() =>
   import('./FestasOutono').then((m) => ({ default: m.FestasOutono })),
 );
 
+const SimbolosFestas = lazy(() =>
+  import('./SimbolosFestas').then((m) => ({ default: m.SimbolosFestas })),
+);
+
 const SECOES_FESTAS_PRIMAVERA = [
   { id: 'tempos-festas-pascoa', titulo: 'Pessach — a Páscoa' },
   { id: 'tempos-festas-azimos', titulo: 'Chag ha-Matzot — os Pães Asmos' },
@@ -80,6 +84,15 @@ const SECOES_FESTAS_PRIMAVERA = [
   { id: 'tempos-festas-descanso', titulo: 'Sábados, shemitá e jubileu' },
   { id: 'tempos-festas-dedicacao-purim', titulo: 'Dedicação e Purim' },
   { id: 'tempos-festas-outono-bibliografia', titulo: 'Bibliografia das festas de outono' },
+];
+
+const SECOES_SIMBOLOS = [
+  { id: 'tempos-simbolos-rede', titulo: 'Rede de conexões dos símbolos' },
+  { id: 'tempos-simbolos-cordeiro', titulo: 'Cordeiro, sangue e ázimos' },
+  { id: 'tempos-simbolos-colheita', titulo: 'Água, vinho e colheita' },
+  { id: 'tempos-simbolos-santuario', titulo: 'Trombetas, véu e bode emissário' },
+  { id: 'tempos-simbolos-cabanas', titulo: 'Cabanas, luz e descanso' },
+  { id: 'tempos-simbolos-bibliografia', titulo: 'Bibliografia dos símbolos' },
 ];
 
 const SECOES_TEMPO_REDENCAO = [
@@ -396,6 +409,7 @@ export function CalendarWorkspaceView({
       ...(publicacaoId === 'laboratorio-astronomico' ? SECOES_LABORATORIO : []),
       ...(publicacaoId === 'tempo-redencao' ? SECOES_TEMPO_REDENCAO : []),
       ...(publicacaoId === 'festas-senhor' ? SECOES_FESTAS_PRIMAVERA : []),
+      ...(publicacaoId === 'simbolos-festas' ? SECOES_SIMBOLOS : []),
       { id: 'tempos-evidencia', titulo: 'Classificação da evidência' },
       { id: 'tempos-calendario-anual', titulo: 'Calendário anual e festas' },
       ...(fichaAberta && selectedFeast
@@ -490,6 +504,18 @@ export function CalendarWorkspaceView({
           }
         >
           <FestasOutono hostBridge={hostBridge} />
+        </Suspense>
+      ) : null}
+
+      {publicacaoId === 'simbolos-festas' ? (
+        <Suspense
+          fallback={
+            <div className="rounded-2xl border border-[#E5E3DC] bg-white p-10 text-center text-sm text-[#6B6F66] dark:border-[#323B36] dark:bg-[#1D2320] dark:text-[#A4ADA6]">
+              Carregando a Publicação V — Símbolos das festas...
+            </div>
+          }
+        >
+          <SimbolosFestas hostBridge={hostBridge} />
         </Suspense>
       ) : null}
 

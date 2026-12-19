@@ -146,10 +146,11 @@ export const PUBLICACOES_TEMPOS: PublicacaoTempos[] = [
     legenda:
       'Os símbolos das festas — ilustração de estudo a partir de Levítico 23.',
     capitulos: [
-      { titulo: 'Cordeiro, sangue e pães sem fermento', descricao: 'Função original, profetas, Evangelhos, cartas e Apocalipse, com o nível da evidência declarado.' },
-      { titulo: 'Água, vinho, trigo, cevada e primeira colheita', descricao: 'O que a colheita dizia a Israel e como o Novo Testamento retoma essas imagens.' },
-      { titulo: 'Trombetas, fogo, incenso, véu e bode emissário', descricao: 'Som, presença e expiação nos símbolos do santuário e das festas.' },
-      { titulo: 'Cabanas, ramos, luz, descanso e alegria', descricao: 'Peregrinação e presença divina, de Levítico 23 à nova criação.' },
+      { titulo: 'Cordeiro, sangue e pães sem fermento', descricao: 'Função original, profetas, Evangelhos, cartas e Apocalipse, com o nível da evidência declarado.', ancora: 'tempos-simbolos-cordeiro' },
+      { titulo: 'Água, vinho, trigo, cevada e primeira colheita', descricao: 'O que a colheita dizia a Israel e como o Novo Testamento retoma essas imagens.', ancora: 'tempos-simbolos-colheita' },
+      { titulo: 'Trombetas, fogo, incenso, véu e bode emissário', descricao: 'Som, presença e expiação nos símbolos do santuário e das festas.', ancora: 'tempos-simbolos-santuario' },
+      { titulo: 'Cabanas, ramos, luz, descanso e alegria', descricao: 'Peregrinação e presença divina, de Levítico 23 à nova criação.', ancora: 'tempos-simbolos-cabanas' },
+      { titulo: 'Rede de conexões dos símbolos', descricao: 'Cada símbolo ligado aos outros, com selo de evidência em cada ligação.', ancora: 'tempos-simbolos-rede' },
     ],
   },
   {
