@@ -7090,3 +7090,33 @@ Preparado localmente, sem publicar, a pedido de Genildo.
   **Não testado:** celular e web de Genildo — arrastar com o dedo,
   fixar na direita, janela dentro da tela cheia e texto do
   versículo no aparelho só o olho dele prova.
+
+## Símbolos no topo da janela flutuante do versículo (18 dez 2026, 23:52, preparado localmente)
+
+- Correção pedida por Genildo: os textos "Fixar na direita" e
+  "Ir ao texto completo" sujavam a janela. O rodapé com botões
+  de texto saiu; no topo da janela ficam só símbolos, como nas
+  outras janelas flutuantes do aplicativo: painel/janelinha
+  (`window-drawer`) para fixar na direita e janelinha solta
+  (`window-popup`) quando já está fixada, com fundo dourado e
+  `aria-pressed` deixando o estado claro sem palavra; tela
+  cheia (`fullscreen`) para ir ao texto completo no Leitor; e
+  fechar (`close`). Sem texto visível nos botões; o nome fica
+  no rótulo acessível e na dica ao passar o mouse. Toque de
+  44 × 44px em cada símbolo, inclusive no celular.
+- Conferidas as outras janelas: `DaletBottomSheet` e as janelas
+  do Workspace já usam só símbolos no topo
+  (`window-popup`/`window-drawer`, `fullscreen`/`restore-window`,
+  fechar), então nada mudou nelas. Os botões de modo do assunto
+  da Linha do Tempo (Popup/Tela cheia/Janela flutuante) são a
+  escolha do modo, aprovada como está, e não foram mexidos.
+- Arquivos: `src/dalet/components/JanelaVersiculoFlutuante.tsx`,
+  `scripts/check-linha-tempo.ts` (1 verificação nova, 236 no
+  total) e este registro. Sem `package-lock`/`dist`/
+  `node_modules` nas mudanças da etapa.
+- **Provas e limites honestos:** `npm run check` inteiro verde.
+  Preparado localmente, aguardando aprovação dele para
+  publicar; nada enviado ao GitHub, sem deploy e sem SQL nesta
+  etapa. **Não testado:** celular e web de Genildo — símbolos
+  no topo, estado fixado e toque no aparelho só o olho dele
+  prova.

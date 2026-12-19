@@ -2,15 +2,19 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { getBiblicalTextService } from '../services/biblicalTextService';
 import { loadReaderPosition } from '../services/readerPersistenceService';
+import { DaletIcon } from '../ui/DaletIcons';
 
 /**
  * Janela flutuante do versículo (pedido de Genildo, 18 dez 2026,
  * 23:44): clicar no link do texto bíblico não sai da página — abre
  * esta janela sobre ela com o texto do versículo, arrastável pelo
- * título como a janela flutuante do assunto da Linha do Tempo,
- * com botão de deixar fixa na direita (a página continua
- * utilizável atrás) e botão "Ir ao texto completo" para abrir o
- * Leitor na passagem. A escolha de fixar persiste como ele deixar.
+ * título como a janela flutuante do assunto da Linha do Tempo.
+ * No topo, só símbolos como nas outras janelas flutuantes
+ * (pedido de Genildo, 18 dez 2026, 23:52): janelinha/painel para
+ * fixar na direita ou soltar, tela cheia para ir ao texto
+ * completo no Leitor e fechar. Sem texto visível nos botões;
+ * o nome fica no rótulo acessível. A escolha de fixar persiste
+ * como ele deixar.
  *
  * No celular, fixar na direita vira faixa inferior contida, sem
  * corte nem rolagem horizontal. Dentro da tela cheia da animação,
@@ -186,10 +190,46 @@ export function JanelaVersiculoFlutuante({
         onPointerUp={terminarArrasto}
         onPointerCancel={terminarArrasto}
       >
-        <p className="truncate text-sm font-bold text-amber-100">{rotulo}</p>
-        <p className="truncate text-xs text-amber-100/80">
-          A partir de {referencia.elementName}
-        </p>
+        <div className="flex items-center gap-1">
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-bold text-amber-100">{rotulo}</p>
+            <p className="truncate text-xs text-amber-100/80">
+              A partir de {referencia.elementName}
+            </p>
+          </div>
+          <button
+            type="button"
+            aria-label={fixada ? 'Desafixar janela' : 'Fixar janela na direita'}
+            aria-pressed={fixada}
+            title={fixada ? 'Desafixar janela' : 'Fixar janela na direita'}
+            onClick={alternarFixada}
+            className={`flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 ${
+              fixada
+                ? 'bg-amber-100 text-[#2C3B24] ring-1 ring-amber-300'
+                : 'text-amber-100 hover:bg-white/10'
+            }`}
+          >
+            <DaletIcon name={fixada ? 'window-popup' : 'window-drawer'} size={19} />
+          </button>
+          <button
+            type="button"
+            aria-label="Ir ao texto completo"
+            title="Ir ao texto completo"
+            onClick={onIrTextoCompleto}
+            className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full text-amber-100 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+          >
+            <DaletIcon name="fullscreen" size={18} />
+          </button>
+          <button
+            type="button"
+            aria-label="Fechar janela do versículo"
+            title="Fechar"
+            onClick={onFechar}
+            className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full text-amber-100 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+          >
+            <DaletIcon name="close" size={19} />
+          </button>
+        </div>
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-4 py-3">
@@ -219,37 +259,6 @@ export function JanelaVersiculoFlutuante({
             </p>
           </>
         )}
-      </div>
-
-      <div className="flex shrink-0 flex-wrap items-center gap-2 border-t border-stone-200 bg-white px-3 py-2">
-        <button
-          type="button"
-          onClick={onIrTextoCompleto}
-          className="min-h-[44px] rounded-full bg-[#2C3B24] px-4 text-sm font-bold text-white"
-        >
-          Ir ao texto completo
-        </button>
-        <button
-          type="button"
-          aria-pressed={fixada}
-          onClick={alternarFixada}
-          className={`min-h-[44px] rounded-full px-4 text-sm font-bold ${
-            fixada
-              ? 'bg-amber-100 text-amber-900 ring-1 ring-amber-700'
-              : 'border border-stone-300 bg-white text-stone-800'
-          }`}
-        >
-          {fixada ? 'Desafixar' : 'Fixar na direita'}
-        </button>
-        <span className="flex-1" />
-        <button
-          type="button"
-          aria-label="Fechar janela do versículo"
-          onClick={onFechar}
-          className="flex h-[44px] w-[44px] items-center justify-center rounded-full border border-stone-300 bg-white text-xl font-bold text-stone-800"
-        >
-          ×
-        </button>
       </div>
     </div>
   );

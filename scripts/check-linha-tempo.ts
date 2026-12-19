@@ -1465,8 +1465,10 @@ check('referência abre o Leitor no versículo: destino tipado, sem painel por c
 /* Janela flutuante do versículo (pedido de Genildo, 18 dez 2026,
    23:44): clicar no link do texto bíblico abre a janela sobre a
    página, com o texto na edição que ele usa, fixar na direita
-   persistido e "Ir ao texto completo" pelo destino tipado. A
-   ponte única continua servindo animação, fichas e histórico. */
+   persistido e ir ao texto completo pelo destino tipado. A
+   ponte única continua servindo animação, fichas e histórico.
+   Correção de 23:52: os botões saem do rodapé com texto e viram
+   só símbolos no topo, como nas outras janelas flutuantes. */
 const janelaVersiculo = ler('src/dalet/components/JanelaVersiculoFlutuante.tsx');
 check('clique na referência abre janela flutuante sem sair da página',
   tabModulo.includes('JanelaVersiculoFlutuante') &&
@@ -1480,15 +1482,30 @@ check('janela arrasta pelo título, fixa na direita persistido e fecha',
   janelaVersiculo.includes('setPointerCapture') &&
   janelaVersiculo.includes("'dalet_janela_versiculo_fixada_v1'") &&
   janelaVersiculo.includes("'direita'") &&
-  janelaVersiculo.includes('Fixar na direita') &&
-  janelaVersiculo.includes('Desafixar') &&
+  janelaVersiculo.includes("aria-label={fixada ? 'Desafixar janela' : 'Fixar janela na direita'}") &&
+  janelaVersiculo.includes("name={fixada ? 'window-popup' : 'window-drawer'}") &&
+  janelaVersiculo.includes('aria-pressed={fixada}') &&
+  !janelaVersiculo.includes('>Fixar na direita<') &&
+  !janelaVersiculo.includes('>Desafixar<') &&
   janelaVersiculo.includes('sm:right-0') &&
   janelaVersiculo.includes('inset-x-2 bottom-2'));
 check('janela tem ir ao texto completo pelo destino tipado',
-  janelaVersiculo.includes('Ir ao texto completo') &&
+  janelaVersiculo.includes('aria-label="Ir ao texto completo"') &&
+  janelaVersiculo.includes('<DaletIcon name="fullscreen"') &&
+  !janelaVersiculo.includes('>Ir ao texto completo<') &&
   janelaVersiculo.includes('onIrTextoCompleto') &&
   tabModulo.includes('onIrTextoCompleto={irAoTextoCompleto}') &&
   tabModulo.includes("onNavigateModule(\n      'leitura-biblica',"));
+const janelaPadrao = ler('src/dalet/ui/DaletBottomSheet.tsx');
+const workspaceJanelas = ler('src/dalet/workspace/DaletWorkspace.tsx');
+check('símbolos no topo alinhados às outras janelas, toque de 44px e sem texto visível',
+  janelaVersiculo.includes("import { DaletIcon } from '../ui/DaletIcons'") &&
+  janelaVersiculo.includes('h-[44px] w-[44px]') &&
+  janelaVersiculo.includes('<DaletIcon name="close"') &&
+  janelaPadrao.includes("name={isDrawer ? 'window-popup' : 'window-drawer'}") &&
+  janelaPadrao.includes("name={isFullscreen ? 'restore-window' : 'fullscreen'}") &&
+  workspaceJanelas.includes('name="panel-close"') &&
+  workspaceJanelas.includes("name={win.maximized ? 'restore-window' : 'fullscreen'}"));
 check('ponte única: animação, fichas e histórico usam a mesma abertura de referência',
   tabAnimado.includes('hostBridge.openVerseInReader({') &&
   tabPainel.includes('hostBridge.openVerseInReader({') &&
