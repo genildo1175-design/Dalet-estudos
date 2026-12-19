@@ -17,6 +17,7 @@ import {
 } from './GenealogiasRevista';
 import { AdaoNoe } from './AdaoNoe';
 import { NoeAbraao } from './NoeAbraao';
+import { AbraaoPatriarcas } from './AbraaoPatriarcas';
 import { GENEALOGY_COMPARISONS } from './genealogyData';
 import { getPersonById } from './genealogyProvider';
 import type {
@@ -93,7 +94,7 @@ function irParaAncora(id: string) {
  * a página antiga, sem nada antigo por baixo e com uma linguagem
  * de rolagem só — quem rola é a área central do aplicativo; a
  * janela fica travada enquanto a revista está aberta e volta ao
- * estado anterior ao sair. Árvore focal, busca, 71 pessoas e 4
+ * estado anterior ao sair. Árvore focal, busca, 85 pessoas e 4
  * comparações entram como recursos dentro da revista; a ficha é
  * seção da própria página, sem gaveta nem rolagem interna.
  */
@@ -321,6 +322,13 @@ export function GenealogyWorkspaceView({
             { id: 'genealogias-laboratorio-tradicoes', titulo: 'Laboratório das tradições' },
           ]
         : []),
+      ...(publicacaoId === 'abraao-patriarcas'
+        ? [
+            { id: 'genealogias-abraao-patriarcas-artigo', titulo: 'Abraão e patriarcas: artigo' },
+            { id: 'genealogias-abraao-patriarcas-tribos', titulo: 'Árvore das doze tribos' },
+            { id: 'genealogias-abraao-patriarcas-curiosidades', titulo: 'Primogenitura e direito familiar' },
+          ]
+        : []),
       { id: 'genealogias-busca', titulo: 'Busca e linhagens' },
       { id: 'genealogias-arvore', titulo: 'Árvore genealógica' },
       ...(inspectorOpen && selectedPerson
@@ -356,6 +364,10 @@ export function GenealogyWorkspaceView({
 
       {publicacaoId === 'noe-abraao' ? (
         <NoeAbraao hostBridge={hostBridge} />
+      ) : null}
+
+      {publicacaoId === 'abraao-patriarcas' ? (
+        <AbraaoPatriarcas hostBridge={hostBridge} />
       ) : null}
 
       <section

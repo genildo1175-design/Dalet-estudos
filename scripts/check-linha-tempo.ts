@@ -2073,4 +2073,65 @@ check('publicação II ligada ao sumário e à navegação, capítulos fora do e
   genVista.includes("publicacaoId === 'noe-abraao'"));
 
 
+
+/* DALET | GENEALOGIAS, lote 4 (19 dez 2026): Publicação III —
+   Abraão, patriarcas e doze tribos, mulheres como pessoas
+   próprias, árvore das tribos e curiosidades. */
+const genAbraao = ler('src/dalet/genealogies/AbraaoPatriarcas.tsx');
+const genPessoas = ler('src/dalet/genealogies/genealogyData.ts');
+check('Abraão e patriarcas: artigo completo da família com referências clicáveis',
+  ['Abraão e Sara: a família da promessa','Ló e Ismael: os ramos que saem da casa',
+   'Isaque e Rebeca: o filho da promessa','Esaú e Edom: o irmão que vira nação',
+   'Jacó, Lia, Raquel, Bila e Zilpa','José, Efraim e Manassés',
+   'Judá, Tamar e Perez','genealogias-abraao-patriarcas-artigo',
+   'abraao-sara-tendas.webp','jaco-bencao-filhos.webp','jose-jaco-egito.webp']
+    .every((t) => genAbraao.includes(t)) &&
+  ['abraao-sara-tendas.webp','jaco-bencao-filhos.webp','jose-jaco-egito.webp']
+    .every((img) => statSync(`src/assets/images/genealogias/${img}`).size <= 150 * 1024) &&
+  [...genAbraao.matchAll(/r\('([a-z0-9]+)',/g)].length >= 40 &&
+  [...genAbraao.matchAll(/r\('([a-z0-9]+)',/g)]
+    .every((m) => idsLivrosValidos.has(m[1])));
+check('mulheres como pessoas próprias nas fichas, sem dado inventado',
+  ['sara','agar','rebeca','lia','raquel','bila','zilpa','dina','tamar','azenate',
+   'lo','efraim','manasses','zera']
+    .every((id) => genPessoas.includes(`id: '${id}'`)) &&
+  ['motherId: \'sara\'','motherId: \'rebeca\'','motherId: \'lia\'',
+   'motherId: \'raquel\'','motherId: \'bila\'','motherId: \'zilpa\'',
+   'motherId: \'tamar\'','motherId: \'azenate\'']
+    .every((t) => genPessoas.includes(t)) &&
+  genPessoas.includes('sem fechar o que o texto não fecha'));
+check('árvore das doze tribos agrupada pelas mães, escolha persistida',
+  ['genealogias-abraao-patriarcas-tribos','Os doze filhos de Jacó, agrupados pelas mães',
+   'Diná, a filha','dalet-genealogias-tribo-v1','aria-pressed']
+    .every((t) => genAbraao.includes(t)));
+check('ficha de cada tribo com hebraico, território e as duas bênçãos',
+  ['genealogias-abraao-patriarcas-ficha-tribo','Significado do nome',
+   'Pai e mãe do patriarca','Território associado','Bênção de Jacó',
+   'Bênção de Moisés','Não consta bênção de Simeão em Deuteronômio 33',
+   'רְאוּבֵן','יְהוּדָה','בִּנְיָמִין']
+    .every((t) => genAbraao.includes(t)) &&
+  ['ruben','simeao','levi','juda','da','naftali','gade','aser',
+   'issacar','zebulom','jose','benjamim']
+    .every((id) => genAbraao.includes(`id: '${id}'`)));
+check('curiosidades de primogenitura, Levi, Judá e direito familiar',
+  ['genealogias-abraao-patriarcas-curiosidades',
+   'Por que Efraim e Manassés viraram tribos?',
+   'Por que Levi recebeu uma função diferente?',
+   'Primogenitura: o direito do mais velho',
+   'Por que Judá ganhou destaque na linhagem messiânica?',
+   'Descendência natural × direito familiar',
+   'Casamentos e relações familiares dos patriarcas',
+   'A palavra “Siló” é debatida']
+    .every((t) => genAbraao.includes(t)));
+check('publicação III ligada ao sumário e à navegação, capítulos fora do em breve',
+  ['genealogias-abraao-patriarcas-artigo',
+   'genealogias-abraao-patriarcas-tribos',
+   'genealogias-abraao-patriarcas-curiosidades']
+    .every((a) => genRevista.includes(`ancora: '${a}'`) &&
+      genVista.includes(`id: '${a}'`)) &&
+  genRevista.includes("ancora: 'genealogias-abraao-patriarcas-ficha-tribo'") &&
+  genVista.includes('<AbraaoPatriarcas hostBridge={hostBridge} />') &&
+  genVista.includes("publicacaoId === 'abraao-patriarcas'"));
+
+
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

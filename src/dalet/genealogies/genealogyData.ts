@@ -504,7 +504,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
     lineageSections: ['abraao_isaque_jaco'],
     generationLabel: 'Irmão de Abraão (Gn 11:27)',
     fatherId: 'tera',
-    childrenIds: [],
+    childrenIds: ['lo'],
     summary: 'Irmão de Abraão que morreu em Ur dos Caldeus; pai de Ló, Milca e Iscá.',
     references: [{ bookId: 'gen', bookName: 'Gênesis', chapter: 11, verse: 27, note: 'Ló, filho de Harã' }],
   },
@@ -514,6 +514,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
     lineageSections: ['abraao_isaque_jaco'],
     generationLabel: 'Primogênito de Abraão e Agar (Gn 16:15; 25:12)',
     fatherId: 'abraao',
+    motherId: 'agar',
     childrenIds: [],
     ages: {
       totalLifespan: '137 anos (Gn 25:17)',
@@ -527,6 +528,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
     lineageSections: ['abraao_isaque_jaco', 'casa_davi', 'mateus_jesus', 'lucas_jesus'],
     generationLabel: '2º Patriarca (Gn 21; 25; 35)',
     fatherId: 'abraao',
+    motherId: 'sara',
     spouseNames: ['Rebeca'],
     childrenIds: ['esau', 'jaco'],
     ages: {
@@ -546,6 +548,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
     lineageSections: ['abraao_isaque_jaco'],
     generationLabel: 'Gêmeo primogênito de Isaque (Gn 36)',
     fatherId: 'isaque',
+    motherId: 'rebeca',
     childrenIds: [],
     summary: 'Irmão mais velho de Jacó e ancestral dos edomitas (Gênesis 36).',
     references: [{ bookId: 'gen', bookName: 'Gênesis', chapter: 36, verse: 1, note: 'Gerações de Esaú / Edom' }],
@@ -557,6 +560,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
     lineageSections: ['abraao_isaque_jaco', 'doze_tribos', 'casa_davi', 'mateus_jesus', 'lucas_jesus'],
     generationLabel: '3º Patriarca · Pai das 12 Tribos (Gn 35:22–26)',
     fatherId: 'isaque',
+    motherId: 'rebeca',
     spouseNames: ['Lia', 'Raquel', 'Zilpa', 'Bila'],
     childrenIds: [
       'ruben',
@@ -569,6 +573,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
       'naftali',
       'gade',
       'aser',
+      'dina',
       'jose',
       'benjamim',
     ],
@@ -582,6 +587,214 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
     ],
   },
 
+  // === MULHERES E FAMÍLIA DOS PATRIARCAS (lote 4, 19 dez 2026) ===
+  {
+    id: 'sara',
+    name: 'Sara',
+    alternateNames: ['Sarai (antes de Gn 17:15)'],
+    lineageSections: ['abraao_isaque_jaco'],
+    generationLabel: 'Esposa de Abraão, mãe de Isaque (Gn 17; 21; 23)',
+    spouseNames: ['Abraão'],
+    childrenIds: ['isaque'],
+    ages: { totalLifespan: '127 anos (Gn 23:1)' },
+    summary:
+      'Esposa de Abraão e mãe de Isaque aos 90 anos, segundo o relato; seu nome muda de Sarai para Sara na aliança de Gênesis 17. Morreu em Hebrom e foi sepultada na caverna de Macpela.',
+    textualOmissionsOrDivergences:
+      'A relação de parentesco com Abraão é declarada de modos diferentes: “minha irmã” em Gênesis 20:12 e filha de Terá na leitura de Gênesis 11:29–31; a revista declara as duas declarações sem fechar o que o texto não fecha.',
+    references: [
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 17, verse: 15, note: 'Sarai passa a chamar-se Sara' },
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 21, verse: 2, note: 'Sara gera Isaque na velhice' },
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 23, verse: 1, note: '127 anos de Sara' },
+    ],
+  },
+  {
+    id: 'agar',
+    name: 'Agar',
+    lineageSections: ['abraao_isaque_jaco'],
+    generationLabel: 'Serva egípcia de Sara, mãe de Ismael (Gn 16; 21)',
+    spouseNames: ['Abraão'],
+    childrenIds: ['ismael'],
+    summary:
+      'Egípcia, serva de Sara, dada a Abraão; mãe de Ismael. Fugiu para o deserto, foi encontrada pelo anjo junto à fonte e chamou o Senhor de “Deus que me vê” (El Roi).',
+    references: [
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 16, verse: 13, note: 'Agar chama o Senhor de Deus que me vê' },
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 21, verse: 17, note: 'Deus ouve o menino no deserto' },
+    ],
+  },
+  {
+    id: 'lo',
+    name: 'Ló',
+    lineageSections: ['abraao_isaque_jaco'],
+    generationLabel: 'Sobrinho de Abraão (Gn 11:31; 13; 19)',
+    fatherId: 'hara',
+    childrenIds: [],
+    summary:
+      'Filho de Harã e sobrinho de Abraão; escolheu a campina do Jordão, habitou em Sodoma e foi resgatado na destruição da cidade. De suas filhas nascem Moabe e Ben-Ami, ancestrais de moabitas e amonitas, segundo Gênesis 19.',
+    references: [
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 13, verse: 11, note: 'Ló escolhe a campina do Jordão' },
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 19, verse: 37, note: 'Moabe, pai dos moabitas' },
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 19, verse: 38, note: 'Ben-Ami, pai dos amonitas' },
+    ],
+  },
+  {
+    id: 'rebeca',
+    name: 'Rebeca',
+    lineageSections: ['abraao_isaque_jaco'],
+    generationLabel: 'Esposa de Isaque, mãe de Esaú e Jacó (Gn 24–27)',
+    spouseNames: ['Isaque'],
+    childrenIds: ['esau', 'jaco'],
+    summary:
+      'Filha de Betuel, da família de Naor em Harã; esposa de Isaque e mãe dos gêmeos Esaú e Jacó. Recebeu o oráculo de que o mais velho serviria ao mais novo e agiu para que a bênção fosse a Jacó.',
+    references: [
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 24, verse: 67, note: 'Isaque toma Rebeca por esposa' },
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 25, verse: 23, note: 'Oráculo sobre os dois filhos' },
+    ],
+  },
+  {
+    id: 'lia',
+    name: 'Lia',
+    lineageSections: ['abraao_isaque_jaco', 'doze_tribos'],
+    generationLabel: 'Esposa de Jacó, mãe de seis filhos e Diná (Gn 29–30)',
+    spouseNames: ['Jacó'],
+    childrenIds: ['ruben', 'simeao', 'levi', 'juda', 'issacar', 'zebulom', 'dina'],
+    summary:
+      'Filha mais velha de Labão, dada a Jacó no lugar de Raquel; mãe de Rúben, Simeão, Levi, Judá, Issacar, Zebulom e Diná. “O Senhor viu que Lia era desprezada” e lhe abriu a madre.',
+    references: [
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 29, verse: 31, note: 'O Senhor abre a madre de Lia' },
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 35, verse: 23, note: 'Filhos de Lia na lista de Jacó' },
+    ],
+  },
+  {
+    id: 'raquel',
+    name: 'Raquel',
+    lineageSections: ['abraao_isaque_jaco', 'doze_tribos'],
+    generationLabel: 'Esposa de Jacó, mãe de José e Benjamim (Gn 29–35)',
+    spouseNames: ['Jacó'],
+    childrenIds: ['jose', 'benjamim'],
+    summary:
+      'Filha mais nova de Labão, esposa amada de Jacó; mãe de José e de Benjamim, em cujo parto morreu no caminho de Efrata/Belém. Seu túmulo virou marco de memória em Israel.',
+    references: [
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 30, verse: 24, note: 'Nascimento de José' },
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 35, verse: 19, note: 'Morte de Raquel e sepultura em Belém' },
+    ],
+  },
+  {
+    id: 'bila',
+    name: 'Bila',
+    lineageSections: ['abraao_isaque_jaco', 'doze_tribos'],
+    generationLabel: 'Serva de Raquel, mãe de Dã e Naftali (Gn 30)',
+    spouseNames: ['Jacó'],
+    childrenIds: ['da', 'naftali'],
+    summary:
+      'Serva de Raquel, dada a Jacó pela senhora; mãe de Dã e Naftali, contados como filhos da casa de Raquel no costume da época.',
+    references: [
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 30, verse: 6, note: 'Nascimento de Dã' },
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 35, verse: 25, note: 'Filhos de Bila na lista de Jacó' },
+    ],
+  },
+  {
+    id: 'zilpa',
+    name: 'Zilpa',
+    lineageSections: ['abraao_isaque_jaco', 'doze_tribos'],
+    generationLabel: 'Serva de Lia, mãe de Gade e Aser (Gn 30)',
+    spouseNames: ['Jacó'],
+    childrenIds: ['gade', 'aser'],
+    summary:
+      'Serva de Lia, dada a Jacó pela senhora; mãe de Gade e Aser, contados como filhos da casa de Lia.',
+    references: [
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 30, verse: 11, note: 'Nascimento de Gade' },
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 35, verse: 26, note: 'Filhos de Zilpa na lista de Jacó' },
+    ],
+  },
+  {
+    id: 'dina',
+    name: 'Diná',
+    lineageSections: ['abraao_isaque_jaco', 'doze_tribos'],
+    generationLabel: 'Filha de Jacó e Lia (Gn 30:21; 34)',
+    fatherId: 'jaco',
+    motherId: 'lia',
+    childrenIds: [],
+    summary:
+      'Única filha nomeada entre os filhos de Jacó na lista de Gênesis 35; o episódio de Siquém em Gênesis 34 marca a família e a censura de Jacó a Simeão e Levi.',
+    references: [
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 30, verse: 21, note: 'Nascimento de Diná' },
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 34, verse: 2, note: 'Diná e Siquém' },
+    ],
+  },
+  {
+    id: 'tamar',
+    name: 'Tamar',
+    lineageSections: ['abraao_isaque_jaco', 'casa_davi', 'mateus_jesus'],
+    generationLabel: 'Nora de Judá, mãe de Perez e Zerá (Gn 38)',
+    spouseNames: ['Er', 'Onã'],
+    childrenIds: ['perez', 'zera'],
+    summary:
+      'Nora de Judá, viúva de Er e de Onã; ao ser-lhe negado Selá, gerou de Judá os gêmeos Perez e Zerá. Judá reconheceu: “Mais justa é ela do que eu”. Entra na genealogia de Mateus 1.',
+    references: [
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 38, verse: 26, note: 'Judá reconhece a justiça de Tamar' },
+      { bookId: 'mat', bookName: 'Mateus', chapter: 1, verse: 3, note: 'Tamar na genealogia de Jesus' },
+    ],
+  },
+  {
+    id: 'azenate',
+    name: 'Azenate',
+    lineageSections: ['abraao_isaque_jaco', 'doze_tribos'],
+    generationLabel: 'Esposa de José, mãe de Manassés e Efraim (Gn 41)',
+    spouseNames: ['José'],
+    childrenIds: ['manasses', 'efraim'],
+    summary:
+      'Filha de Potífera, sacerdote de Om, dada por Faraó a José; mãe de Manassés e Efraim, adotados por Jacó como cabeças de tribos.',
+    references: [
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 41, verse: 45, note: 'Faraó dá Azenate a José' },
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 41, verse: 51, note: 'Nascimento de Manassés' },
+    ],
+  },
+  {
+    id: 'manasses',
+    name: 'Manassés',
+    lineageSections: ['doze_tribos', 'abraao_isaque_jaco'],
+    generationLabel: 'Filho mais velho de José, cabeça de tribo (Gn 41; 48)',
+    fatherId: 'jose',
+    motherId: 'azenate',
+    childrenIds: [],
+    summary:
+      'Primogênito de José e Azenate; adotado por Jacó como filho próprio, mas a bênção cruzada deu a precedência a Efraim, o mais novo.',
+    references: [
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 48, verse: 5, note: 'Jacó adota Efraim e Manassés' },
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 48, verse: 14, note: 'Mãos cruzadas na bênção' },
+    ],
+  },
+  {
+    id: 'efraim',
+    name: 'Efraim',
+    lineageSections: ['doze_tribos', 'abraao_isaque_jaco'],
+    generationLabel: 'Filho mais novo de José, cabeça de tribo (Gn 41; 48)',
+    fatherId: 'jose',
+    motherId: 'azenate',
+    childrenIds: [],
+    summary:
+      'Segundo filho de José e Azenate; posto por Jacó diante de Manassés na bênção. A tribo de Efraim tornou-se o centro do Reino do Norte, a ponto de “Efraim” nomear o reino inteiro nos profetas.',
+    references: [
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 48, verse: 20, note: 'Efraim posto diante de Manassés' },
+      { bookId: 'ose', bookName: 'Oseias', chapter: 11, verse: 3, note: 'Efraim como nome do povo do Norte' },
+    ],
+  },
+  {
+    id: 'zera',
+    name: 'Zerá',
+    lineageSections: ['abraao_isaque_jaco', 'casa_davi'],
+    generationLabel: 'Filho de Judá e Tamar, gêmeo de Perez (Gn 38)',
+    fatherId: 'juda',
+    motherId: 'tamar',
+    childrenIds: [],
+    summary:
+      'Gêmeo de Perez, marcado pelo fio escarlate na mão; de sua descendência vem Acã, segundo Josué 7, e parte das famílias de Judá em 1 Crônicas 2.',
+    references: [
+      { bookId: 'gen', bookName: 'Gênesis', chapter: 38, verse: 30, note: 'Nascimento de Zerá' },
+      { bookId: 'jos', bookName: 'Josué', chapter: 7, verse: 18, note: 'Acã, da família de Zerá' },
+    ],
+  },
+
   // === AS DOZE TRIBOS DE ISRAEL ===
   {
     id: 'ruben',
@@ -589,6 +802,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
     lineageSections: ['doze_tribos'],
     generationLabel: 'Tribo 1 · Primogênito (mãe: Lia)',
     fatherId: 'jaco',
+    motherId: 'lia',
     childrenIds: [],
     summary: 'Primogênito de Jacó e Lia; perdeu os direitos da primogenitura, que passaram a José (1Cr 5:1).',
     references: [{ bookId: 'gen', bookName: 'Gênesis', chapter: 49, verse: 3, note: 'Bênção e censura a Rúben' }],
@@ -599,6 +813,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
     lineageSections: ['doze_tribos'],
     generationLabel: 'Tribo 2 (mãe: Lia)',
     fatherId: 'jaco',
+    motherId: 'lia',
     childrenIds: [],
     summary: 'Segundo filho de Jacó e Lia; território tribal posteriormente absorvido no sul de Judá.',
     references: [{ bookId: 'jos', bookName: 'Josué', chapter: 19, verse: 1, note: 'Herança de Simeão dentro de Judá' }],
@@ -609,6 +824,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
     lineageSections: ['doze_tribos'],
     generationLabel: 'Tribo 3 · Sacerdotal (mãe: Lia)',
     fatherId: 'jaco',
+    motherId: 'lia',
     childrenIds: [],
     summary: 'Tribo sacerdotal de Moisés e Arão; não recebeu território contínuo na partilha de Canaã, sendo substituída na contagem territorial por Efraim e Manassés.',
     textualOmissionsOrDivergences:
@@ -621,8 +837,9 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
     lineageSections: ['doze_tribos', 'casa_davi', 'mateus_jesus', 'lucas_jesus'],
     generationLabel: 'Tribo 4 · Linhagem Real (mãe: Lia)',
     fatherId: 'jaco',
+    motherId: 'lia',
     spouseNames: ['Filha de Sua', 'Tamar'],
-    childrenIds: ['perez'],
+    childrenIds: ['perez', 'zera'],
     summary: 'Quarto filho de Jacó e Lia; herdou a bênção do cetro real (Gn 49:10) e originou a casa de Davi.',
     references: [
       { bookId: 'gen', bookName: 'Gênesis', chapter: 49, verse: 10, note: 'O cetro não se apartará de Judá' },
@@ -635,6 +852,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
     lineageSections: ['doze_tribos'],
     generationLabel: 'Tribo 5 (mãe: Lia)',
     fatherId: 'jaco',
+    motherId: 'lia',
     childrenIds: [],
     summary: 'Nono filho de Jacó (quinto de Lia).',
     references: [{ bookId: 'gen', bookName: 'Gênesis', chapter: 30, verse: 18, note: 'Nascimento de Issacar' }],
@@ -645,6 +863,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
     lineageSections: ['doze_tribos'],
     generationLabel: 'Tribo 6 (mãe: Lia)',
     fatherId: 'jaco',
+    motherId: 'lia',
     childrenIds: [],
     summary: 'Décimo filho de Jacó (sexto de Lia), estabelecido na Baixa Galileia.',
     references: [{ bookId: 'gen', bookName: 'Gênesis', chapter: 30, verse: 20, note: 'Nascimento de Zebulom' }],
@@ -655,6 +874,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
     lineageSections: ['doze_tribos'],
     generationLabel: 'Tribo 7 (mãe: Bila)',
     fatherId: 'jaco',
+    motherId: 'bila',
     childrenIds: [],
     summary: 'Quinto filho de Jacó (primeiro de Bila, serva de Raquel); migrou posteriormente para Laís/Dã no norte.',
     references: [{ bookId: 'jui', bookName: 'Juízes', chapter: 18, verse: 29, note: 'Migração da tribo de Dã' }],
@@ -665,6 +885,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
     lineageSections: ['doze_tribos'],
     generationLabel: 'Tribo 8 (mãe: Bila)',
     fatherId: 'jaco',
+    motherId: 'bila',
     childrenIds: [],
     summary: 'Sexto filho de Jacó (segundo de Bila), estabelecido na Alta Galileia.',
     references: [{ bookId: 'gen', bookName: 'Gênesis', chapter: 30, verse: 8, note: 'Nascimento de Naftali' }],
@@ -675,6 +896,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
     lineageSections: ['doze_tribos'],
     generationLabel: 'Tribo 9 (mãe: Zilpa)',
     fatherId: 'jaco',
+    motherId: 'zilpa',
     childrenIds: [],
     summary: 'Sétimo filho de Jacó (primeiro de Zilpa, serva de Lia); estabeleceu-se na Transjordânia.',
     references: [{ bookId: 'num', bookName: 'Números', chapter: 32, verse: 1, note: 'Pedido de herança na Transjordânia' }],
@@ -685,6 +907,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
     lineageSections: ['doze_tribos'],
     generationLabel: 'Tribo 10 (mãe: Zilpa)',
     fatherId: 'jaco',
+    motherId: 'zilpa',
     childrenIds: [],
     summary: 'Oitavo filho de Jacó (segundo de Zilpa), na costa norte próxima à Fenícia.',
     references: [{ bookId: 'gen', bookName: 'Gênesis', chapter: 30, verse: 13, note: 'Nascimento de Aser' }],
@@ -695,8 +918,9 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
     lineageSections: ['doze_tribos', 'abraao_isaque_jaco'],
     generationLabel: 'Tribo 11 · Porção dupla (mãe: Raquel)',
     fatherId: 'jaco',
+    motherId: 'raquel',
     spouseNames: ['Azenate'],
-    childrenIds: [],
+    childrenIds: ['manasses', 'efraim'],
     ages: {
       totalLifespan: '110 anos (Gn 50:26)',
     },
@@ -709,6 +933,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
     lineageSections: ['doze_tribos'],
     generationLabel: 'Tribo 12 · Caçula (mãe: Raquel)',
     fatherId: 'jaco',
+    motherId: 'raquel',
     childrenIds: [],
     summary: 'Filho mais novo de Jacó e Raquel; tribo do rei Saul e do apóstolo Paulo (Fp 3:5).',
     references: [{ bookId: 'gen', bookName: 'Gênesis', chapter: 35, verse: 18, note: 'Nascimento de Benjamim' }],
@@ -722,6 +947,7 @@ export const GENEALOGY_PEOPLE: GenealogyPersonNode[] = [
     lineageSections: ['casa_davi', 'mateus_jesus', 'lucas_jesus'],
     generationLabel: 'Linhagem de Davi (Rt 4:18; Mt 1:3)',
     fatherId: 'juda',
+    motherId: 'tamar',
     childrenIds: ['esrom'],
     summary: 'Filho de Judá e Tamar; tronco direto da linhagem real de Davi.',
     references: [{ bookId: 'rut', bookName: 'Rute', chapter: 4, verse: 18, note: 'Gerações de Perez até Davi' }],

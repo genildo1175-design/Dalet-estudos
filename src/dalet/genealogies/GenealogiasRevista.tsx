@@ -11,7 +11,7 @@ import type { GenealogyLineageSection } from './contracts';
 /**
  * DALET | GENEALOGIAS — estrutura da revista (lote 1, 19 dez
  * 2026): oito publicações com capa própria, sumário navegável e
- * capítulos. O que já existe — árvore focal, busca, 71 pessoas
+ * capítulos. O que já existe — árvore focal, busca, 85 pessoas
  * e 4 comparações — entra como recurso dentro da revista; a
  * página antiga não fica por baixo. Capítulo futuro aparece
  * como “em breve”, sem fingir artigo pronto.
@@ -96,11 +96,12 @@ export const PUBLICACOES_GENEALOGIAS: PublicacaoGenealogias[] = [
     legenda:
       'A família da promessa em Canaã — ilustração a partir de Gênesis 12–50.',
     capitulos: [
+      { titulo: 'Artigo: a família de Abraão', descricao: 'Abraão e Sara, Ló, Ismael, Isaque, Rebeca, Esaú, Jacó e as mães das tribos, José e Judá com Tamar.', ancora: 'genealogias-abraao-patriarcas-artigo' },
       { titulo: 'Árvore de Abraão, Isaque e Jacó', descricao: 'A família patriarcal pessoa por pessoa, com cônjuges, filhos e referências.', secao: 'abraao_isaque_jaco', ancora: 'genealogias-arvore' },
-      { titulo: 'Árvore das doze tribos', descricao: 'Os filhos de Jacó e a formação das tribos de Israel.', secao: 'doze_tribos', ancora: 'genealogias-arvore' },
+      { titulo: 'Árvore das doze tribos', descricao: 'Os doze filhos de Jacó agrupados pelas mães, com ficha de cada tribo.', ancora: 'genealogias-abraao-patriarcas-tribos' },
+      { titulo: 'Ficha de cada tribo', descricao: 'Hebraico, significado, mãe, descendência, território, bênçãos de Jacó e de Moisés.', ancora: 'genealogias-abraao-patriarcas-ficha-tribo' },
       { titulo: 'Variações nas listas das tribos', descricao: 'Levi, José, Efraim e Manassés: por que as listas mudam conforme o contexto.', ancora: 'genealogias-comparacao-cmp-doze-tribos' },
-      { titulo: 'Ficha de cada tribo', descricao: 'Mãe, significado do nome, território, bênçãos de Jacó e de Moisés.' },
-      { titulo: 'Primogenitura e direito familiar', descricao: 'Como funcionavam herança, bênção e destaque de Judá na linhagem.' },
+      { titulo: 'Primogenitura e direito familiar', descricao: 'Efraim e Manassés, Levi, herança, adoção e o destaque de Judá na linhagem.', ancora: 'genealogias-abraao-patriarcas-curiosidades' },
     ],
   },
   {
