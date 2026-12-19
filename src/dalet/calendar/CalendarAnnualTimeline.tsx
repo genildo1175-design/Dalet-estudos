@@ -34,8 +34,8 @@ export function CalendarAnnualTimeline({
         </p>
 
         {/* Faixa horizontal condensada dos 12 meses */}
-        <div className="mt-4 overflow-x-auto pb-2">
-          <div className="flex min-w-[780px] gap-1.5">
+        <div className="mt-4">
+          <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-4 xl:grid-cols-12">
             {months.map((month) => {
               const monthFeasts = getFeastsByIds(month.feastIds);
               const hasSelectedFeast = monthFeasts.some(
@@ -45,7 +45,7 @@ export function CalendarAnnualTimeline({
               return (
                 <div
                   key={`strip-${month.sacredOrder}`}
-                  className={`flex-1 rounded-lg border p-2 text-center ${
+                  className={`min-w-0 rounded-lg border p-2 text-center ${
                     hasSelectedFeast
                       ? 'border-[#1A524F] dark:border-[#6BC2B2] bg-[#EEF6F5] dark:bg-[#192824]'
                       : monthFeasts.length > 0

@@ -330,14 +330,14 @@ export const DALET_MODULES: DaletModuleDefinition[] = [
   },
   {
     id: 'calendario-festas',
-    label: 'Calendário e Festas',
-    shortLabel: 'Calendário',
+    label: 'DALET | OS TEMPOS DE DEUS',
+    shortLabel: 'Tempos de Deus',
     group: 'instrumentos',
-    description: 'Calendário hebraico lunissolar, meses bíblicos, festas de Levítico 23, ciclos sabáticos e comparação com o calendário rabínico e gregoriano.',
+    description: 'Da criação dos luminares à consumação em Jesus Cristo: revista de calendário, festas do Senhor, simbologia e cumprimento das Escrituras.',
     iconName: 'calendar',
     supportsContextPanel: true,
     modos: ['estudo'],
-    defaultContextTitle: 'Ciclos & Festas Bíblicas',
+    defaultContextTitle: 'Tempos Determinados & Festas',
     component: lazy(() => import('../modules/CalendarioFestasModule')),
   },
   {

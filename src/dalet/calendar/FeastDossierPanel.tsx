@@ -26,7 +26,7 @@ export function FeastDossierPanel({
   return (
     <aside
       aria-labelledby="feast-dossier-title"
-      className="rounded-xl border border-[#E5E3DC] dark:border-[#323B36] bg-white dark:bg-[#1D2320] xl:sticky xl:top-4 overflow-hidden"
+      className="overflow-hidden rounded-2xl border border-[#E5E3DC] dark:border-[#323B36] bg-white dark:bg-[#1D2320]"
     >
       {/* Cabeçalho editorial da ficha */}
       <header className="border-b border-[#EFECE4] dark:border-[#323B36] bg-[#FAF8F2] dark:bg-[#242B27] p-5">
@@ -68,7 +68,7 @@ export function FeastDossierPanel({
       </header>
 
       {/* Corpo da ficha */}
-      <div className="max-h-[calc(100vh-14rem)] space-y-4 overflow-y-auto p-5 text-sm leading-relaxed text-[#383C34] dark:text-[#D5DAD2]">
+      <div className="space-y-4 p-5 text-sm leading-relaxed text-[#383C34] dark:text-[#D5DAD2]">
         {/* Estação e vínculo agrícola */}
         <section>
           <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#787B72] dark:text-[#9AA39C]">
@@ -111,7 +111,7 @@ export function FeastDossierPanel({
         {/* Referências bíblicas clicáveis */}
         <section className="border-t border-[#EFECE4] dark:border-[#323B36] pt-3.5">
           <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#787B72] dark:text-[#9AA39C]">
-            Referências Bíblicas (Abrir no Leitor)
+            Referências Bíblicas
           </h3>
           <div className="mt-2 flex flex-col gap-1.5">
             {feast.references.map((ref) => (
@@ -135,8 +135,11 @@ export function FeastDossierPanel({
                   </span>
                   <span className="ml-2 text-[#52564E] dark:text-[#B5BDB6]">{ref.note}</span>
                 </div>
-                <span className="shrink-0 font-medium text-[#A6843E] dark:text-[#DFB85C]">
-                  Ler →
+                <span
+                  aria-hidden="true"
+                  className="shrink-0 font-medium text-[#A6843E] dark:text-[#DFB85C]"
+                >
+                  →
                 </span>
               </button>
             ))}

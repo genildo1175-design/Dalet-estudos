@@ -2486,4 +2486,50 @@ check('retorno ao ponto ligado nas duas revistas com estado',
   tabVista.includes('dalet-santuario-restaurar-publicacao') &&
   santuarioRevistaPonto.includes('dalet-santuario-restaurar-publicacao'));
 
+/* DALET | OS TEMPOS DE DEUS, lote 1 (19 dez 2026): estrutura
+   da revista substituindo a página antiga de Calendário e
+   Festas, capas, sumário, dois botões de retorno, janela
+   flutuante, base reaproveitada sem gaveta e selo de evidência. */
+const temposRevista = ler('src/dalet/calendar/TemposDeDeusRevista.tsx');
+const temposVista = ler('src/dalet/calendar/CalendarWorkspaceView.tsx');
+const temposModulo = ler('src/dalet/modules/CalendarioFestasModule.tsx');
+const temposFicha = ler('src/dalet/calendar/FeastDossierPanel.tsx');
+const temposEvidencia = ler('src/dalet/calendar/SeloEvidencia.tsx');
+check('Tempos de Deus: onze publicações e fechamento com capa própria',
+  [...temposRevista.matchAll(/numero: 'Publicação [IVX]+'/g)].length === 11 &&
+  temposRevista.includes("numero: 'Fechamento editorial'") &&
+  [...temposRevista.matchAll(/capa-[a-z-]+\.webp/g)].length === 12 &&
+  ['O quarto dia','Laboratório astronômico','As festas do Senhor',
+   'Jesus Cristo: a realidade','O calendário e as profecias de Daniel',
+   'Em breve','tempos-sumario'].every((x) => temposRevista.includes(x)));
+check('Tempos de Deus: navegação editorial com os dois botões e estado',
+  temposVista.includes('moduleId="calendario-festas"') &&
+  temposVista.includes('capturarEstado') &&
+  temposVista.includes('restaurarEstado') &&
+  temposVista.includes("html.style.overflow = 'hidden'") &&
+  retornoPonto.includes("'calendario-festas'"));
+check('Tempos de Deus: janela flutuante no lugar da saída direta',
+  temposModulo.includes('JanelaVersiculoFlutuante') &&
+  temposModulo.includes("guardarRetornoRevista(") &&
+  temposModulo.includes('abrirVersiculo(') &&
+  !temposModulo.includes('onOpenContextPanel'));
+check('Tempos de Deus: base reaproveitada sem gaveta nem rolagem interna',
+  ['tempos-calendario-anual','tempos-ficha-festa','CalendarVisualGrid',
+   'CalendarAnnualTimeline','CalendarSystemComparisonView','FeastDossierPanel']
+    .every((x) => temposVista.includes(x)) &&
+  !temposVista.includes('DaletBottomSheet') &&
+  !temposFicha.includes('overflow-y-auto') &&
+  !temposFicha.includes('max-h-'));
+check('Tempos de Deus: destinos da busca festa/mês nas seções novas',
+  temposVista.includes("initialDestino.tipo === 'festa'") &&
+  temposVista.includes("initialDestino.tipo === 'mes'") &&
+  temposVista.includes("setPublicacaoId('festas-senhor')") &&
+  temposVista.includes('tempos-mes-'));
+check('Tempos de Deus: selo reutilizável dos cinco níveis de evidência',
+  ['Declaração explícita','Citação ou alusão identificável',
+   'Correspondência tipológica','Interpretação acadêmica ou teológica',
+   'Hipótese investigativa','SeloEvidencia','LegendaEvidencia',
+   'tempos-evidencia'].every((x) => temposEvidencia.includes(x)) &&
+  temposVista.includes('<LegendaEvidencia'));
+
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

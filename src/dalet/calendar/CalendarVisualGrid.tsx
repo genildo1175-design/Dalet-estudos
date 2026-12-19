@@ -12,6 +12,9 @@ interface CalendarVisualGridProps {
   selectedFeastId: string;
   onSelectFeast: (feast: BiblicalFeastEntry) => void;
   hostBridge: CalendarHostBridge;
+  /** Mês em foco controlado pela revista (busca universal). */
+  focusedMonthOrder?: number;
+  onFocusMonth?: (sacredOrder: number) => void;
 }
 
 function getSeasonTone(seasonLabel: BiblicalMonthEntry['seasonLabel']): {
@@ -53,8 +56,16 @@ export function CalendarVisualGrid({
   selectedFeastId,
   onSelectFeast,
   hostBridge,
+  focusedMonthOrder: focusedMonthOrderProp,
+  onFocusMonth,
 }: CalendarVisualGridProps) {
-  const [focusedMonthOrder, setFocusedMonthOrder] = useState<number>(1);
+  const [focusedMonthOrderLocal, setFocusedMonthOrderLocal] =
+    useState<number>(1);
+  const focusedMonthOrder = focusedMonthOrderProp ?? focusedMonthOrderLocal;
+  const setFocusedMonthOrder = (sacredOrder: number) => {
+    setFocusedMonthOrderLocal(sacredOrder);
+    onFocusMonth?.(sacredOrder);
+  };
 
   const focusedMonth =
     months.find((m) => m.sacredOrder === focusedMonthOrder) ?? months[0] ?? null;
@@ -226,6 +237,7 @@ export function CalendarVisualGrid({
             return (
               <article
                 key={month.sacredOrder}
+                id={`tempos-mes-${month.sacredOrder}`}
                 onClick={() => setFocusedMonthOrder(month.sacredOrder)}
                 className={`flex cursor-pointer flex-col justify-between rounded-xl border bg-white dark:bg-[#1D2320] p-4 transition-colors ${
                   isFocused

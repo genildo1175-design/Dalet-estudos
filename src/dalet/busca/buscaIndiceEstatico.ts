@@ -557,7 +557,7 @@ async function montarIndice(): Promise<IndiceEstatico> {
         grupo: 'assuntos',
         titulo: festa.name,
         subtitulo: `${festa.biblicalTiming} — ${festa.meaning}`,
-        caminho: ['Calendário e Festas', 'Festas', festa.name],
+        caminho: ['DALET | OS TEMPOS DE DEUS', 'As festas do Senhor', festa.name],
         moduleId: 'calendario-festas',
         destino: abrirPorId('festa', festa.id),
         apelidos: juntar(festa.hebrewName, festa.transliteration, festa.meaning, festa.categoryLabel),
@@ -587,7 +587,7 @@ async function montarIndice(): Promise<IndiceEstatico> {
         grupo: 'assuntos',
         titulo: mes.postExilicName,
         subtitulo: `${mes.sacredOrder}º mês sagrado · ${mes.gregorianApprox}`,
-        caminho: ['Calendário e Festas', 'Meses', mes.postExilicName],
+        caminho: ['DALET | OS TEMPOS DE DEUS', 'Calendário anual', mes.postExilicName],
         moduleId: 'calendario-festas',
         destino: abrirMes(mes.sacredOrder),
         apelidos: juntar(

@@ -240,11 +240,11 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
       },
       {
         id: 'nav-calendario-festas',
-        label: 'Calendário e festas',
+        label: 'Os Tempos de Deus',
         iconName: 'calendar',
         targetModuleId: 'calendario-festas',
         categoryLabel: 'História',
-        description: 'Calendário hebraico, meses bíblicos, festas de Levítico 23, sábados, anos sabáticos, jubileu e ciclo agrícola.',
+        description: 'DALET | OS TEMPOS DE DEUS — da criação dos luminares às festas do Senhor e à consumação em Jesus Cristo.',
       },
       {
         id: 'nav-tabernaculo-templo',

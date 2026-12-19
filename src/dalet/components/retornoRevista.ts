@@ -6,7 +6,10 @@
  * a página restaura o ponto ao voltar. Só nesta sessão.
  */
 
-export type ModuloRevista = 'genealogias-biblicas' | 'tabernaculo-templo';
+export type ModuloRevista =
+  | 'genealogias-biblicas'
+  | 'tabernaculo-templo'
+  | 'calendario-festas';
 
 export interface RetornoRevista {
   moduleId: ModuloRevista;
@@ -46,7 +49,8 @@ export function lerRetornoRevista(): RetornoRevista | null {
     const retorno = JSON.parse(bruto) as Partial<RetornoRevista>;
     if (
       (retorno.moduleId !== 'genealogias-biblicas' &&
-        retorno.moduleId !== 'tabernaculo-templo') ||
+        retorno.moduleId !== 'tabernaculo-templo' &&
+        retorno.moduleId !== 'calendario-festas') ||
       typeof retorno.rotulo !== 'string' ||
       typeof retorno.scrollTop !== 'number' ||
       retorno.pendente !== true
