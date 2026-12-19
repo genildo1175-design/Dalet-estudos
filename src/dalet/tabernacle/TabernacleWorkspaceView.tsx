@@ -6,6 +6,7 @@ import { TabernaculoAnimado } from './TabernaculoAnimado';
 import { FiguraDoVerdadeiro } from './FiguraDoVerdadeiro';
 import { SacerdocioSacrificios } from './SacerdocioSacrificios';
 import { RituaisMateriaisRotina } from './RituaisMateriaisRotina';
+import { SalomaoPosExilico } from './SalomaoPosExilico';
 import { SantuarioRevista } from './SantuarioRevista';
 import {
   ConstructionHistoryTimeline,
@@ -236,6 +237,12 @@ export function TabernacleWorkspaceView({
               enciclopédia, vestes, tipologia e sacrifícios
               curtos já existentes. */}
           <RituaisMateriaisRotina hostBridge={hostBridge} />
+
+          {/* DALET | SANTUÁRIO, lote 4 (19 dez 2026): Templo
+              de Salomão e Templo Pós-Exílico em artigo completo,
+              sem duplicar frontal, planta, fichas, comparação e
+              histórico já existentes. */}
+          <SalomaoPosExilico hostBridge={hostBridge} />
         </div>
       )}
 

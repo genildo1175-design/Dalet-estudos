@@ -1277,7 +1277,7 @@ check('lista da direita rolável até a última rota, sem corte preso',
 const tabAnimado = ler('src/dalet/tabernacle/TabernaculoAnimado.tsx');
 const tabVista = ler('src/dalet/tabernacle/TabernacleWorkspaceView.tsx');
 const tabDados = ler('src/dalet/tabernacle/tabernacleData.ts');
-const imagensTab = readdirSync('src/assets/images/tabernaculo').filter((n) => n.endsWith('.webp') && !n.startsWith('assunto-') && !n.startsWith('mini-') && n !== 'tabernaculo-3d-frontal.webp' && n !== 'templo-salomao-3d-frontal-v2.webp' && n !== 'vestes-sumo-sacerdote.webp' && !n.startsWith('capa-') && !['consagracao-arao.webp','levitas-transporte.webp','ofertante-cordeiro.webp','bode-emissario.webp','materiais-sagrados.webp','sacerdote-amanhecer.webp'].includes(n));
+const imagensTab = readdirSync('src/assets/images/tabernaculo').filter((n) => n.endsWith('.webp') && !n.startsWith('assunto-') && !n.startsWith('mini-') && n !== 'tabernaculo-3d-frontal.webp' && n !== 'templo-salomao-3d-frontal-v2.webp' && n !== 'vestes-sumo-sacerdote.webp' && !n.startsWith('capa-') && !['consagracao-arao.webp','levitas-transporte.webp','ofertante-cordeiro.webp','bode-emissario.webp','materiais-sagrados.webp','sacerdote-amanhecer.webp','dedicacao-salomao.webp','fundamentos-segundo-templo.webp'].includes(n));
 const imagensAssuntos = readdirSync('src/assets/images/tabernaculo').filter((n) => n.startsWith('assunto-') && n.endsWith('.webp'));
 check('trajeto completo: átrio, porta, altar, bacia, tenda, Lugar Santo, véu, Santo dos Santos e arca',
   ['chegada','porta','altar','bacia','entrada-tenda','lugar-santo','candelabro','mesa','incenso-veu','santo-dos-santos','arca']
@@ -1622,7 +1622,7 @@ check('revista com masthead e subtítulo do projeto, sem tocar no core',
 check('quatro capas editoriais distintas, leves e preguiçosas',
   ['Tabernáculo de Moisés','Templo de Salomão','Templo Pós-Exílico','Templo de Herodes']
     .every((t) => tabRevista.includes(`titulo: '${t}'`)) &&
-  ['capa-tabernaculo-moises.webp','assunto-templo-salomao.webp','assunto-templo-pos-exilico.webp','assunto-templo-herodes.webp']
+  ['capa-tabernaculo-moises.webp','capa-templo-salomao.webp','capa-templo-pos-exilico.webp','assunto-templo-herodes.webp']
     .every((img) => tabRevista.includes(img) && statSync(`src/assets/images/tabernaculo/${img}`).size <= 150 * 1024) &&
   tabRevista.includes('loading="lazy"') &&
   !tabRevista.includes('tabernaculo-3d-frontal.webp') &&
@@ -1729,5 +1729,57 @@ check('imagens novas próprias, leves, preguiçosas e sem repetir a frontal',
 check('referências do lote 3 com ids de livro válidos',
   [...tabRituais.matchAll(/bookId: '([a-z0-9]+)'/g)].length >= 40 &&
   [...tabRituais.matchAll(/bookId: '([a-z0-9]+)'/g)].every((m) => idsLivrosValidos.has(m[1])));
+
+
+/* DALET | SANTUÁRIO, lote 4 (19 dez 2026): Templo de Salomão
+   e Templo Pós-Exílico em artigo completo, capas próprias e
+   capítulos fora do “em breve”, sem duplicar o que existe. */
+const tabSalomao = ler('src/dalet/tabernacle/SalomaoPosExilico.tsx');
+check('Salomão completo: Davi, construção, utensílios, dedicação e destruição',
+  ['Templo de Salomão','Davi e a preparação','Construção e artesãos',
+   'Utensílios de bronze e ouro','Dedicação e oração de Salomão',
+   'A destruição pelos babilônios','eira de Araúna','Jaquim','Boaz',
+   'mar de fundição','dez pias','câmaras laterais','cedro']
+    .every((t) => tabSalomao.includes(t)) &&
+  ['santuario-salomo-davi','santuario-salomo-construcao','santuario-salomo-utensilios',
+   'santuario-salomo-dedicacao','santuario-salomo-destruicao']
+    .every((a) => tabSalomao.includes(`id="${a}"`) || tabSalomao.includes(`id: '${a}'`)) &&
+  tabSalomao.includes('SeloFonte') &&
+  tabSalomao.includes('hostBridge.openVerseInReader') &&
+  !tabSalomao.includes("from '../core/") &&
+  tabVista.includes('<SalomaoPosExilico'));
+check('Pós-Exílico completo: Ciro, retorno, oposição, profetas, diferenças e cronologia',
+  ['Templo Pós-Exílico','Decreto de Ciro e o retorno','Os fundamentos lançados',
+   'Oposição e interrupção da obra','Ageu e Zacarias',
+   'Conclusão, dedicação e diferenças do primeiro templo','Zorobabel',
+   'Josué','Cronologia dos marcos','Da destruição à reconstrução','cerca de']
+    .every((t) => tabSalomao.includes(t)) &&
+  ['santuario-posexilico-retorno','santuario-posexilico-fundamentos',
+   'santuario-posexilico-oposicao','santuario-posexilico-profetas',
+   'santuario-posexilico-diferencas','santuario-posexilico-cronologia']
+    .every((a) => tabSalomao.includes(a)));
+check('capítulos do lote 4 levam ao artigo e não são mais em breve',
+  ['santuario-salomo-davi','santuario-salomo-construcao','santuario-salomo-utensilios',
+   'santuario-salomo-dedicacao','santuario-salomo-destruicao',
+   'santuario-posexilico-retorno','santuario-posexilico-oposicao',
+   'santuario-posexilico-profetas','santuario-posexilico-diferencas',
+   'santuario-posexilico-cronologia']
+    .every((a) => tabRevista.includes(`ancora: '${a}'`)));
+check('capas próprias de Salomão e Pós-Exílico, leves e sem repetir a ficha',
+  tabRevista.includes('capa-templo-salomao.webp') &&
+  tabRevista.includes('capa-templo-pos-exilico.webp') &&
+  !tabRevista.includes('assunto-templo-salomao.webp') &&
+  !tabRevista.includes('assunto-templo-pos-exilico.webp') &&
+  statSync('src/assets/images/tabernaculo/capa-templo-salomao.webp').size <= 150 * 1024 &&
+  statSync('src/assets/images/tabernaculo/capa-templo-pos-exilico.webp').size <= 150 * 1024);
+check('imagens novas próprias, leves, preguiçosas e sem repetir a frontal',
+  ['dedicacao-salomao.webp','fundamentos-segundo-templo.webp']
+    .every((img) => tabSalomao.includes(img) && statSync(`src/assets/images/tabernaculo/${img}`).size <= 150 * 1024) &&
+  tabSalomao.includes('loading="lazy"') &&
+  !tabSalomao.includes('templo-salomao-3d-frontal') &&
+  !tabSalomao.includes('tabernaculo-3d-frontal.webp'));
+check('referências do lote 4 com ids de livro válidos',
+  [...tabSalomao.matchAll(/bookId: '([a-z0-9]+)'/g)].length >= 40 &&
+  [...tabSalomao.matchAll(/bookId: '([a-z0-9]+)'/g)].every((m) => idsLivrosValidos.has(m[1])));
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

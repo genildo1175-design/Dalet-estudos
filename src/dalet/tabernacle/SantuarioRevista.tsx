@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import CAPA_TABERNACULO from '../../assets/images/tabernaculo/capa-tabernaculo-moises.webp';
-import CAPA_SALOMAO from '../../assets/images/tabernaculo/assunto-templo-salomao.webp';
-import CAPA_POS_EXILICO from '../../assets/images/tabernaculo/assunto-templo-pos-exilico.webp';
+import CAPA_SALOMAO from '../../assets/images/tabernaculo/capa-templo-salomao.webp';
+import CAPA_POS_EXILICO from '../../assets/images/tabernaculo/capa-templo-pos-exilico.webp';
 import CAPA_HERODES from '../../assets/images/tabernaculo/assunto-templo-herodes.webp';
 
 /**
@@ -86,11 +86,11 @@ const PUBLICACOES: Publicacao[] = [
       { titulo: 'A planta interativa', descricao: 'Imagem frontal de pedra com as peças nas mesmas posições do Tabernáculo.', ancora: 'santuario-planta' },
       { titulo: 'Comparação dos santuários', descricao: 'Tabernáculo e os três templos lado a lado, critério por critério.', modo: 'comparacao' },
       { titulo: 'Histórico das construções', descricao: 'Do Sinai à destruição romana, marco por marco.', modo: 'historico' },
-      { titulo: 'Davi e a preparação', descricao: 'A eira de Araúna, os materiais reunidos e o projeto entregue a Salomão.' },
-      { titulo: 'Construção e artesãos', descricao: 'Cedro do Líbano, pedras lavradas, Hiram e os trabalhadores da obra.' },
-      { titulo: 'Utensílios de bronze e ouro', descricao: 'Mar de fundição, dez pias, dez bases e os móveis do Lugar Santo.' },
-      { titulo: 'Dedicação e oração de Salomão', descricao: 'A arca instalada, a glória que enche a casa e a oração de dedicação.' },
-      { titulo: 'A destruição pelos babilônios', descricao: 'O cerco de Jerusalém e o fim do primeiro templo em 586 a.C.' },
+      { titulo: 'Davi e a preparação', descricao: 'A eira de Araúna, os materiais reunidos e o projeto entregue a Salomão.', ancora: 'santuario-salomo-davi' },
+      { titulo: 'Construção e artesãos', descricao: 'Cedro do Líbano, pedras lavradas, Hiram e os trabalhadores da obra.', ancora: 'santuario-salomo-construcao' },
+      { titulo: 'Utensílios de bronze e ouro', descricao: 'Mar de fundição, dez pias, dez bases e os móveis do Lugar Santo.', ancora: 'santuario-salomo-utensilios' },
+      { titulo: 'Dedicação e oração de Salomão', descricao: 'A arca instalada, a glória que enche a casa e a oração de dedicação.', ancora: 'santuario-salomo-dedicacao' },
+      { titulo: 'A destruição pelos babilônios', descricao: 'O cerco de Jerusalém e o fim do primeiro templo em 586 a.C.', ancora: 'santuario-salomo-destruicao' },
     ],
   },
   {
@@ -109,11 +109,11 @@ const PUBLICACOES: Publicacao[] = [
       { titulo: 'A planta interativa', descricao: 'O santuário pós-exílico na mesma disposição das peças.', ancora: 'santuario-planta' },
       { titulo: 'Histórico das construções', descricao: 'Exílio, retorno e reconstrução na linha das construções.', modo: 'historico' },
       { titulo: 'Comparação dos santuários', descricao: 'O que mudou do primeiro para o segundo templo.', modo: 'comparacao' },
-      { titulo: 'Decreto de Ciro e o retorno', descricao: 'Os utensílios devolvidos e as famílias que voltaram a Jerusalém.' },
-      { titulo: 'Oposição e interrupção da obra', descricao: 'As cartas, a parada da construção e os anos de desânimo.' },
-      { titulo: 'Ageu e Zacarias', descricao: 'Os profetas que chamaram o povo de volta à obra.' },
-      { titulo: 'Diferenças do primeiro templo', descricao: 'Sem arca, sem a mesma glória — e a promessa de Ageu 2.' },
-      { titulo: 'Continuidade até Herodes', descricao: 'Como o templo de Zorobabel virou o complexo ampliado por Herodes.' },
+      { titulo: 'Decreto de Ciro e o retorno', descricao: 'Os utensílios devolvidos e as famílias que voltaram a Jerusalém.', ancora: 'santuario-posexilico-retorno' },
+      { titulo: 'Oposição e interrupção da obra', descricao: 'As cartas, a parada da construção e os anos de desânimo.', ancora: 'santuario-posexilico-oposicao' },
+      { titulo: 'Ageu e Zacarias', descricao: 'Os profetas que chamaram o povo de volta à obra.', ancora: 'santuario-posexilico-profetas' },
+      { titulo: 'Diferenças do primeiro templo', descricao: 'Sem arca, sem a mesma glória — e a promessa de Ageu 2.', ancora: 'santuario-posexilico-diferencas' },
+      { titulo: 'Continuidade até Herodes', descricao: 'Como o templo de Zorobabel virou o complexo ampliado por Herodes, com a cronologia dos marcos.', ancora: 'santuario-posexilico-cronologia' },
     ],
   },
   {
