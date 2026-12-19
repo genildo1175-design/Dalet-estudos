@@ -59,11 +59,11 @@ export const PUBLICACOES_TEMPOS: PublicacaoTempos[] = [
     legenda:
       'Os luminares no quarto dia — ilustração a partir de Gênesis 1:14–19.',
     capitulos: [
-      { titulo: 'Exegese de Gênesis 1:14–19, palavra por palavra', descricao: 'Ma’or, shemesh, yareach, kochavim, otot, mo’adim, yamim e shanim: hebraico, pronúncia, significado e ocorrências.' },
-      { titulo: 'Por que os luminares aparecem no quarto dia?', descricao: 'Luz do primeiro dia, governo do dia e da noite e o significado literário e teológico da sequência.' },
-      { titulo: 'Os luminares e o calendário bíblico', descricao: 'Sol e dia, Lua e mês, estações, colheitas e tempos determinados, de Êxodo 12 a Levítico 23.' },
-      { titulo: 'O quarto dia no restante da Bíblia', descricao: 'Sol, Lua, estrelas e tempos do Antigo ao Novo Testamento, com a natureza de cada conexão declarada.' },
-      { titulo: 'Sol e Lua na consumação', descricao: 'Gênesis 1 diante de Isaías 60 e Apocalipse 21:23; 22:5, sem transformar imagem profética em afirmação astronômica.' },
+      { titulo: 'Exegese de Gênesis 1:14–19, palavra por palavra', descricao: 'Ma’or, shemesh, yareach, kochavim, otot, mo’adim, yamim e shanim: hebraico, pronúncia, significado e ocorrências.', ancora: 'tempos-quarto-exegese' },
+      { titulo: 'Por que os luminares aparecem no quarto dia?', descricao: 'Luz do primeiro dia, governo do dia e da noite e o significado literário e teológico da sequência.', ancora: 'tempos-quarto-porque' },
+      { titulo: 'Os luminares e o calendário bíblico', descricao: 'Sol e dia, Lua e mês, estações, colheitas e tempos determinados, de Êxodo 12 a Levítico 23.', ancora: 'tempos-quarto-calendario' },
+      { titulo: 'O quarto dia no restante da Bíblia', descricao: 'Sol, Lua, estrelas e tempos do Antigo ao Novo Testamento, com a natureza de cada conexão declarada.', ancora: 'tempos-quarto-restante' },
+      { titulo: 'Sol e Lua na consumação', descricao: 'Gênesis 1 diante de Isaías 60 e Apocalipse 21:23; 22:5, sem transformar imagem profética em afirmação astronômica.', ancora: 'tempos-quarto-consumacao' },
     ],
   },
   {

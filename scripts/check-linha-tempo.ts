@@ -2532,4 +2532,69 @@ check('Tempos de Deus: selo reutilizável dos cinco níveis de evidência',
    'tempos-evidencia'].every((x) => temposEvidencia.includes(x)) &&
   temposVista.includes('<LegendaEvidencia'));
 
+/* DALET | OS TEMPOS DE DEUS, Publicação I (19 dez 2026):
+   O quarto dia — exegese, calendário lunissolar, panorama
+   bíblico com natureza e selo, consumação, imagens próprias
+   e ligação preguiçosa na vista, sem duplicar outras revistas. */
+const temposQuartoDia = ler('src/dalet/calendar/QuartoDia.tsx');
+check('Tempos de Deus: Publicação I com cinco capítulos ancorados',
+  ['tempos-quarto-exegese','tempos-quarto-porque','tempos-quarto-calendario',
+   'tempos-quarto-restante','tempos-quarto-consumacao']
+    .every((x) => temposQuartoDia.includes(`id="${x}"`) &&
+      temposRevista.includes(`ancora: '${x}'`)));
+check('Tempos de Deus: quarto dia ligado preguiçoso só na sua publicação',
+  temposVista.includes("import('./QuartoDia')") &&
+  temposVista.includes("publicacaoId === 'quarto-dia'") &&
+  temposVista.includes('<QuartoDia hostBridge={hostBridge} />') &&
+  temposVista.includes('SECOES_QUARTO_DIA') &&
+  temposVista.includes('<LegendaEvidencia') &&
+  temposVista.includes('tempos-calendario-anual'));
+check('Tempos de Deus: exegese das oito palavras com Strong e ocorrências',
+  ['H3974','H8121','H3394','H3556','H226','H4150','H3117','H8141',
+   'מָאוֹר','שֶׁמֶשׁ','יָרֵחַ','כּוֹכָבִים','אֹתוֹת','מוֹעֲדִים','יָמִים','שָׁנִים',
+   '19 vezes em 16 versículos','134 vezes em 127 versículos',
+   '26 vezes em 26 versículos','37 vezes em 37 versículos',
+   '79 vezes em 77 versículos','223 vezes em 213 versículos',
+   '2.304 vezes em 1.930 versículos','880 vezes em 647 versículos',
+   'Blue Letter Bible','Não aparece em Gênesis 1:14–19']
+    .every((x) => temposQuartoDia.includes(x)));
+check('Tempos de Deus: mo’adim comparado com Levítico 23 sem forçar',
+  ['mo’adei YHWH','bemo’adam','não nomeia Páscoa',
+   "r('lev', 'Levítico', 23, 2","r('lev', 'Levítico', 23, 4",
+   "r('lev', 'Levítico', 23, 37","r('lev', 'Levítico', 23, 44"]
+    .every((x) => temposQuartoDia.includes(x)));
+check('Tempos de Deus: diagrama lunissolar leve sem laboratório antecipado',
+  ['DiagramaLunissolar','Mês intercalar','12 meses lunares',
+   'Publicação II','equinócio']
+    .every((x) => temposQuartoDia.includes(x)) &&
+  !temposQuartoDia.includes('overflow-y-auto') &&
+  !temposQuartoDia.includes('max-h-'));
+check('Tempos de Deus: panorama AT e NT com natureza e selo por conexão',
+  ['CONEXOES_AT','CONEXOES_NT','SeloEvidencia','nem todos os textos tratam diretamente',
+   "r('gen', 'Gênesis', 8, 22","r('jos', 'Josué', 10, 12",
+   "r('1sa', '1 Samuel', 20, 5","r('ecl', 'Eclesiastes', 3, 1",
+   "r('eze', 'Ezequiel', 32, 7","r('joe', 'Joel', 2, 31",
+   "r('amo', 'Amós', 5, 8","r('zac', 'Zacarias', 14, 6",
+   "r('mat', 'Mateus', 27, 45","r('mar', 'Marcos', 13, 24",
+   "r('luc', 'Lucas', 21, 25","r('ato', 'Atos', 2, 20",
+   "r('rom', 'Romanos', 8, 19","r('col', 'Colossenses', 2, 16",
+   "r('tia', 'Tiago', 1, 17","r('apo', 'Apocalipse', 16, 8"]
+    .every((x) => temposQuartoDia.includes(x)));
+check('Tempos de Deus: consumação sem extinção dos astros',
+  ['não de extinção dos','imagem profética em afirmação astronômica',
+   "r('isa', 'Isaías', 60, 19","r('apo', 'Apocalipse', 21, 23",
+   "r('apo', 'Apocalipse', 22, 5"]
+    .every((x) => temposQuartoDia.includes(x)));
+check('Tempos de Deus: três imagens próprias do quarto dia com lazy',
+  ['quarto-dia-luminares.webp','quarto-dia-calendario.webp',
+   'quarto-dia-consumacao.webp','loading="lazy"']
+    .every((x) => temposQuartoDia.includes(x)) &&
+  [...temposQuartoDia.matchAll(/loading="lazy"/g)].length >= 1);
+check('Tempos de Deus: ids canônicos de livro no quarto dia',
+  !/r\('(ecc|zec|act|luk|psa|rev|jas|jol|ezk)'/.test(temposQuartoDia) &&
+  ["r('ecl', 'Eclesiastes'","r('zac', 'Zacarias'","r('ato', 'Atos'",
+   "r('luc', 'Lucas'","r('sal', 'Salmos'","r('apo', 'Apocalipse'",
+   "r('tia', 'Tiago'","r('joe', 'Joel'","r('eze', 'Ezequiel'"]
+    .every((x) => temposQuartoDia.includes(x)));
+
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

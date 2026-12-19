@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import type { DaletDestino } from '../core/destinos';
 import {
   loadPersistedValue,
@@ -41,6 +41,20 @@ interface CalendarWorkspaceViewProps {
 }
 
 const CHAVE_ESTADO = 'dalet-tempos-estado-v1';
+
+// Publicação I sob demanda: o artigo do quarto dia só baixa
+// quando essa publicação está aberta, como nos outros módulos.
+const QuartoDia = lazy(() =>
+  import('./QuartoDia').then((m) => ({ default: m.QuartoDia })),
+);
+
+const SECOES_QUARTO_DIA = [
+  { id: 'tempos-quarto-exegese', titulo: 'Exegese de Gênesis 1:14–19' },
+  { id: 'tempos-quarto-porque', titulo: 'Por que o quarto dia?' },
+  { id: 'tempos-quarto-calendario', titulo: 'Luminares e calendário bíblico' },
+  { id: 'tempos-quarto-restante', titulo: 'O quarto dia no restante da Bíblia' },
+  { id: 'tempos-quarto-consumacao', titulo: 'Sol e Lua na consumação' },
+];
 
 const CATEGORY_FILTERS: { id: FeastCategory; label: string }[] = [
   { id: 'todas', label: 'Todas as Solenidades' },
@@ -329,13 +343,14 @@ export function CalendarWorkspaceView({
   const secoesNavegacao = useMemo(
     () => [
       { id: 'tempos-sumario', titulo: 'Sumário da publicação' },
+      ...(publicacaoId === 'quarto-dia' ? SECOES_QUARTO_DIA : []),
       { id: 'tempos-evidencia', titulo: 'Classificação da evidência' },
       { id: 'tempos-calendario-anual', titulo: 'Calendário anual e festas' },
       ...(fichaAberta && selectedFeast
         ? [{ id: 'tempos-ficha-festa', titulo: `Ficha: ${selectedFeast.name}` }]
         : []),
     ],
-    [fichaAberta, selectedFeast],
+    [publicacaoId, fichaAberta, selectedFeast],
   );
 
   return (
@@ -365,6 +380,18 @@ export function CalendarWorkspaceView({
         onEscolherPublicacao={setPublicacaoId}
         onAbrirCapitulo={abrirCapitulo}
       />
+
+      {publicacaoId === 'quarto-dia' ? (
+        <Suspense
+          fallback={
+            <div className="rounded-2xl border border-[#E5E3DC] bg-white p-10 text-center text-sm text-[#6B6F66] dark:border-[#323B36] dark:bg-[#1D2320] dark:text-[#A4ADA6]">
+              Carregando a Publicação I — O quarto dia...
+            </div>
+          }
+        >
+          <QuartoDia hostBridge={hostBridge} />
+        </Suspense>
+      ) : null}
 
       <LegendaEvidencia />
 
