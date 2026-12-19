@@ -364,6 +364,28 @@ export function GenealogiasRevista({
               );
             })}
           </ol>
+          <nav aria-label="Fechamento editorial" className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/10 pt-4">
+            <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#DFB85C]">
+              Fechamento editorial
+            </span>
+            {[
+              { titulo: 'Marcadores', ancora: 'genealogias-marcadores' },
+              { titulo: 'Glossário', ancora: 'genealogias-glossario' },
+              { titulo: 'Bibliografia', ancora: 'genealogias-bibliografia' },
+              { titulo: 'Notas e PDF', ancora: 'genealogias-notas' },
+            ].map((item) => (
+              <button
+                key={item.ancora}
+                type="button"
+                onClick={() =>
+                  onAbrirCapitulo({ titulo: item.titulo, descricao: '', ancora: item.ancora })
+                }
+                className="rounded-full border border-[#C69B3A]/60 px-3 py-1.5 text-xs font-bold text-[#DFB85C] cursor-pointer"
+              >
+                {item.titulo}
+              </button>
+            ))}
+          </nav>
         </div>
       </div>
     </section>

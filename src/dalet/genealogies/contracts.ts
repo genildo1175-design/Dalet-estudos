@@ -60,6 +60,9 @@ export interface GenealogyComparisonEntry {
 export interface GenealogyQueryFilter {
   searchQuery: string;
   section: GenealogyLineageSection;
+  /** Pesquisa acadêmica (lote 9): período e tribo/família. */
+  periodo?: string;
+  grupo?: string;
 }
 
 export interface GenealogyDatasetSlice {
@@ -82,4 +85,10 @@ export interface GenealogyHostBridge {
     verse: number;
     personName: string;
   }) => void;
+  /** Nota de pesquisa na base única do Caderno (lote 9). */
+  anotarNoCaderno?: (nota: {
+    titulo: string;
+    corpo: string;
+    etiqueta: string;
+  }) => boolean;
 }

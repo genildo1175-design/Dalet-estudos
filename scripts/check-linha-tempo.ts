@@ -2382,4 +2382,60 @@ check('publicações VII e VIII ligadas ao sumário e à navegação, fora do em
   genVista.includes("publicacaoId === 'curiosidades'") &&
   genRevistaUi.includes('export function BlocoArtigo'));
 
+/* DALET | GENEALOGIAS, lote 9 (19 dez 2026): fechamento —
+   fichas biográficas completas das 85 pessoas, pesquisa
+   acadêmica, glossário hebraico e grego, bibliografia,
+   marcadores, notas no Caderno e PDF pela impressão. */
+const genFichas = ler('src/dalet/genealogies/fichasData.ts');
+const genInspetor = ler('src/dalet/genealogies/GenealogyPersonInspector.tsx');
+const genProvedor = ler('src/dalet/genealogies/genealogyProvider.ts');
+const genFechamento = ler('src/dalet/genealogies/FechamentoGenealogias.tsx');
+const idsPessoas = [...genDados.matchAll(/id: '([^']+)',\s*\n\s*name:/g)].map((m) => m[1]);
+check('ficha biográfica completa para cada pessoa fichada, sem inventar dado',
+  idsPessoas.length === 85 &&
+  idsPessoas.every((id) => genFichas.includes(`'${id}': [`) || genFichas.includes(`  ${id}: [`)) &&
+  ['Nome original','Pronúncia','Significado do nome','Período · tribo/família',
+   'Acontecimentos, contexto e participação','Mãe','Antepassados (',
+   'Descendentes fichados (','Conexões na revista','Referências cruzadas',
+   'Curiosidade e nota acadêmica','Não informada no texto',
+   'Significado não explicado no texto; etimologia debatida']
+    .every((t) => genInspetor.includes(t) || genFichas.includes(t)) &&
+  genFichas.includes("'H1732'") && genFichas.includes("'G2424'"));
+check('pesquisa acadêmica reaproveita a busca, sem duplicar',
+  ['Pesquisa acadêmica, árvore e comparações','Período','Tribo ou família',
+   'PERIODOS_GENEALOGIAS','GRUPOS_GENEALOGIAS',
+   'referência bíblica, palavra hebraica ou grega e número Strong']
+    .every((t) => genVista.includes(t)) &&
+  ['FICHAS_BIOGRAFICAS','filter.periodo','filter.grupo','getDescendants',
+   'getCrossReferenced'].every((t) => genProvedor.includes(t)));
+check('glossário hebraico e grego com busca e referência clicável',
+  ['genealogias-glossario','Glossário hebraico e grego','Buscar no glossário',
+   'sefer toledot','genealogia','eschatos adam','almah / parthenos',
+   'hebraico','grego'].every((t) => genFechamento.includes(t)) &&
+  [...genFechamento.matchAll(/r\('([a-z0-9]+)',/g)].length >= 28 &&
+  [...genFechamento.matchAll(/r\('([a-z0-9]+)',/g)]
+    .every((m) => idsLivrosValidos.has(m[1])));
+check('bibliografia verificável das oito publicações com selo de fonte',
+  ['genealogias-bibliografia','Texto bíblico','Tradição textual','Fonte antiga',
+   'Obra de referência','Publicação I · Adão até Noé',
+   'Publicação VIII · Curiosidades e fechamento',
+   'Nenhuma obra','protegida foi copiada']
+    .every((t) => genFechamento.includes(t)));
+check('marcadores persistidos, continuar lendo, notas e PDF honesto',
+  ['genealogias-marcadores','dalet-genealogias-marcadores-v1',
+   'dalet-genealogias-ultima-leitura-v1','Continuar de onde parei',
+   'genealogias-notas','Guardar no Caderno','base única de anotações',
+   'Guardar a revista em PDF','Salvar como PDF','@media print',
+   '#genealogias-pagina'].every((t) => genFechamento.includes(t)) &&
+  genVista.includes('id="genealogias-pagina"') &&
+  genVista.includes('<FechamentoGenealogias') &&
+  genModulo.includes('anotarNoCaderno') &&
+  genModulo.includes('gravarEntradaNaBase') &&
+  genRevista.includes('Fechamento editorial'));
+check('fechamento ligado à navegação editorial, uma rolagem só',
+  ['genealogias-marcadores','genealogias-glossario',
+   'genealogias-bibliografia','genealogias-notas']
+    .every((a) => genVista.includes(`id: '${a}'`)) &&
+  genVista.includes("html.style.overflow = 'hidden'"));
+
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

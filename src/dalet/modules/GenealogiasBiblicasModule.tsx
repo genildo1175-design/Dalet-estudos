@@ -13,6 +13,12 @@ import {
 } from '../components/retornoRevista';
 import type { BibleTranslationId } from '../services/biblicalTextService';
 import type { DaletModuleProps } from '../types/navigation';
+import {
+  carregarCaderno,
+  criarEntrada,
+  gravarEntradaNaBase,
+  salvarCaderno,
+} from '../core/cadernoBase';
 
 /**
  * Adaptador fino do DALET | GENEALOGIAS (lote 1, 19 dez 2026).
@@ -42,6 +48,22 @@ export default function GenealogiasBiblicasModule({
           verse,
           elementName: personName,
         });
+      },
+      // Nota de pesquisa do fechamento na base única do
+      // Caderno (lote 9), sem segunda base escondida.
+      anotarNoCaderno: ({ titulo, corpo, etiqueta }) => {
+        try {
+          const entrada = criarEntrada({
+            tipo: 'anotacao',
+            titulo,
+            corpo,
+            tags: [etiqueta],
+            origem: 'genealogias-biblicas',
+          });
+          return salvarCaderno(gravarEntradaNaBase(carregarCaderno(), entrada));
+        } catch {
+          return false;
+        }
       },
     }),
     [],

@@ -23,6 +23,8 @@ import { PosExilico } from './PosExilico';
 import { GenealogiaJesus } from './GenealogiaJesus';
 import { ProfeciasMessianicas } from './ProfeciasMessianicas';
 import { CuriosidadesGenealogicas } from './CuriosidadesGenealogicas';
+import { FechamentoGenealogias } from './FechamentoGenealogias';
+import { GRUPOS_GENEALOGIAS, PERIODOS_GENEALOGIAS } from './fichasData';
 import { GENEALOGY_COMPARISONS } from './genealogyData';
 import { getPersonById } from './genealogyProvider';
 import type {
@@ -145,6 +147,8 @@ export function GenealogyWorkspaceView({
       const id = textoSalvo(estadoInicial, 'selectedPersonId');
       return id ? (getPersonById(id) ?? null) : null;
     });
+  const [periodo, setPeriodo] = useState('');
+  const [grupo, setGrupo] = useState('');
   const [inspectorOpen, setInspectorOpen] = useState(
     () => estadoInicial?.inspectorOpen === true,
   );
@@ -229,7 +233,7 @@ export function GenealogyWorkspaceView({
     setLoading(true);
 
     provider
-      .loadGenealogySlice({ searchQuery, section })
+      .loadGenealogySlice({ searchQuery, section, periodo, grupo })
       .then((slice) => {
         if (!active) return;
         setPeople(slice.people);
@@ -255,13 +259,23 @@ export function GenealogyWorkspaceView({
     return () => {
       active = false;
     };
-  }, [provider, searchQuery, section]);
+  }, [provider, searchQuery, section, periodo, grupo]);
 
   const handleSelectPerson = (person: GenealogyPersonNode) => {
     buscaAlvoRef.current = person.id;
     setSelectedPerson(person);
     setInspectorOpen(true);
     irParaAncora('genealogias-ficha');
+  };
+
+  const irParaSecaoFechamento = (secao: {
+    ancora: string;
+    publicacaoId: string;
+  }) => {
+    if (secao.publicacaoId && secao.publicacaoId !== publicacaoId) {
+      setPublicacaoId(secao.publicacaoId);
+    }
+    irParaAncora(secao.ancora);
   };
 
   const abrirCapitulo = (capitulo: CapituloGenealogias) => {
@@ -374,7 +388,7 @@ export function GenealogyWorkspaceView({
             { id: 'genealogias-curiosidades-identidade', titulo: 'Primogênitos, herança e identidade' },
           ]
         : []),
-      { id: 'genealogias-busca', titulo: 'Busca e linhagens' },
+      { id: 'genealogias-busca', titulo: 'Pesquisa acadêmica e linhagens' },
       { id: 'genealogias-arvore', titulo: 'Árvore genealógica' },
       ...(inspectorOpen && selectedPerson
         ? [{ id: 'genealogias-ficha', titulo: `Ficha de ${selectedPerson.name}` }]
@@ -385,12 +399,16 @@ export function GenealogyWorkspaceView({
         id: `genealogias-comparacao-${entry.id}`,
         titulo: entry.title,
       })),
+      { id: 'genealogias-marcadores', titulo: 'Marcadores de leitura' },
+      { id: 'genealogias-glossario', titulo: 'Glossário hebraico e grego' },
+      { id: 'genealogias-bibliografia', titulo: 'Bibliografia' },
+      { id: 'genealogias-notas', titulo: 'Notas de pesquisa' },
     ],
     [publicacaoId, inspectorOpen, selectedPerson, comparacoesOrdenadas],
   );
 
   return (
-    <div className="space-y-5">
+    <div id="genealogias-pagina" className="space-y-5">
       <NavegacaoEditorialRevista
         rotulo="DALET | GENEALOGIAS"
         sumarioId="genealogias-sumario"
@@ -442,15 +460,15 @@ export function GenealogyWorkspaceView({
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#A6843E] dark:text-[#DFB85C]">
             <GitFork className="h-3.5 w-3.5" />
-            <span>Árvore, busca e comparações</span>
+            <span>Pesquisa acadêmica, árvore e comparações</span>
           </div>
           <h3 className="font-serif text-[26px] leading-tight text-[#1D2618] dark:text-[#F0EDE4]">
             Investigação genealógica
           </h3>
           <p className="text-sm leading-relaxed text-[#5C6458] dark:text-[#B5BDB6]">
-            Navegue pelas linhagens de Adão, Sete, Caim, Noé, Sem, Abraão,
-            Isaque, Jacó, as Doze Tribos, a Casa de Davi e as genealogias de
-            Jesus em Mateus e Lucas. Toque numa referência bíblica para ler o
+            Pesquise por nome, família, tribo, linhagem, período, personagem,
+            referência bíblica, palavra hebraica ou grega e número Strong quando
+            registrado na ficha. Toque numa referência bíblica para ler o
             versículo sem sair da revista.
           </p>
         </div>
@@ -462,7 +480,7 @@ export function GenealogyWorkspaceView({
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Buscar personagem, nome alternativo (ex: Jeconias, Eli), livro ou variante..."
+              placeholder="Buscar nome, família, referência (ex: Gênesis 5:3), hebraico, grego ou Strong (ex: H1732)..."
               className="w-full rounded-xl border border-[#D8D4C8] bg-[#FAFAF7] py-2.5 pl-10 pr-9 text-sm text-[#1D2618] placeholder:text-[#7E857A] transition-colors focus:border-[#2C3B24] focus:bg-white focus:outline-none dark:border-[#424E47] dark:bg-[#161B18] dark:text-[#F0EDE4] dark:placeholder:text-[#8A948D] dark:focus:border-[#6BC2B2] dark:focus:bg-[#1D2320]"
             />
             {searchQuery && (
@@ -503,6 +521,35 @@ export function GenealogyWorkspaceView({
               </button>
             );
           })}
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label className="block text-xs text-[#5C6458] dark:text-[#B5BDB6]">
+            Período
+            <select
+              value={periodo}
+              onChange={(e) => setPeriodo(e.target.value)}
+              className="mt-1 w-full rounded-xl border border-[#D8D4C8] bg-[#FAFAF7] px-3 py-2.5 text-sm text-[#1D2618] focus:border-[#2C3B24] focus:outline-none dark:border-[#424E47] dark:bg-[#161B18] dark:text-[#F0EDE4]"
+            >
+              <option value="">Todos os períodos</option>
+              {PERIODOS_GENEALOGIAS.map((item) => (
+                <option key={item} value={item}>{item}</option>
+              ))}
+            </select>
+          </label>
+          <label className="block text-xs text-[#5C6458] dark:text-[#B5BDB6]">
+            Tribo ou família
+            <select
+              value={grupo}
+              onChange={(e) => setGrupo(e.target.value)}
+              className="mt-1 w-full rounded-xl border border-[#D8D4C8] bg-[#FAFAF7] px-3 py-2.5 text-sm text-[#1D2618] focus:border-[#2C3B24] focus:outline-none dark:border-[#424E47] dark:bg-[#161B18] dark:text-[#F0EDE4]"
+            >
+              <option value="">Todas as tribos e famílias</option>
+              {GRUPOS_GENEALOGIAS.map((item) => (
+                <option key={item} value={item}>{item}</option>
+              ))}
+            </select>
+          </label>
         </div>
 
         <div className="flex items-start gap-2.5 rounded-lg border border-[#D8E0D2] bg-[#F4F6F2] p-3 text-xs text-[#2A3324] dark:border-[#314A43] dark:bg-[#192824] dark:text-[#D5DAD2]">
@@ -647,6 +694,12 @@ export function GenealogyWorkspaceView({
           hostBridge={hostBridge}
         />
       </section>
+
+      <FechamentoGenealogias
+        hostBridge={hostBridge}
+        publicacaoId={publicacaoId}
+        onIrParaSecao={irParaSecaoFechamento}
+      />
     </div>
   );
 }
