@@ -75,13 +75,12 @@ export const PUBLICACOES_GENEALOGIAS: PublicacaoGenealogias[] = [
     legenda:
       'Depois do Dilúvio, as famílias se espalham — ilustração a partir de Gênesis 6–11.',
     capitulos: [
+      { titulo: 'Artigo: das águas à chamada', descricao: 'Noé, Sem, Cam e Jafé, as nações, Babel e a linhagem de Sem até Terá.', ancora: 'genealogias-noe-abraao-artigo' },
       { titulo: 'Árvore de Noé e Sem', descricao: 'A linhagem de Sem até Abraão, com idades e lacunas declaradas.', secao: 'noe_sem', ancora: 'genealogias-arvore' },
+      { titulo: 'Tabela de Gênesis 11', descricao: 'Idade ao gerar, anos depois, total de vida e ano de nascimento na contagem, tradição por tradição.', ancora: 'genealogias-noe-abraao-tabela' },
+      { titulo: 'O que a genealogia não conta', descricao: 'Gerações omitidas, “gerou” como ancestral e genealogia biológica, familiar, legal e dinástica.', ancora: 'genealogias-noe-abraao-lacunas' },
+      { titulo: 'Laboratório das tradições textuais', descricao: 'Massorético, Samaritano e Septuaginta em conjuntos separados, nunca misturados, pessoa por pessoa.', ancora: 'genealogias-laboratorio-tradicoes' },
       { titulo: 'Massorético × Septuaginta em Gênesis 11', descricao: 'Cainã II, os cem anos a mais e o que muda na cronologia pós-diluviana.', ancora: 'genealogias-comparacao-cmp-gn11-tm-lxx' },
-      { titulo: 'Descendência de Cam e de Jafé', descricao: 'Os outros dois ramos de Noé e os povos ligados a cada nome.' },
-      { titulo: 'A origem das nações', descricao: 'Gênesis 10 família por família, sem transformar lista antiga em mapa moderno.' },
-      { titulo: 'Torre de Babel e dispersão', descricao: 'A divisão das famílias e dos povos em Gênesis 11.' },
-      { titulo: 'O que a genealogia não conta', descricao: 'Gerações omitidas, “gerou” como ancestral e genealogia biológica, legal e dinástica.' },
-      { titulo: 'Laboratório das tradições textuais', descricao: 'Massorético, Samaritano e Septuaginta em colunas separadas, nunca misturados.' },
     ],
   },
   {

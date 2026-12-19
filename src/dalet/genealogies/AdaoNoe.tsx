@@ -1,5 +1,14 @@
 import { useMemo, useState } from 'react';
 import type { GenealogyHostBridge } from './contracts';
+import {
+  TRADICOES,
+  PATRIARCAS_GN5,
+  montarCronologiaGn5,
+  type Tradicao,
+} from './cronologiaTradicoes';
+import { Figura, Ref, Selo, r, type SecaoArtigo } from './RevistaGenealogiasUi';
+
+
 import IMG_ADAO_EVA from '../../assets/images/genealogias/adao-eva-jardim.webp';
 import IMG_CAIM_ABEL from '../../assets/images/genealogias/caim-abel-ofertas.webp';
 import IMG_ENOQUE from '../../assets/images/genealogias/enoque-andando-com-deus.webp';
@@ -17,248 +26,6 @@ import IMG_ENOQUE from '../../assets/images/genealogias/enoque-andando-com-deus.
  * é confundido com primeiro filho. Referência clicável abre a
  * janela flutuante já existente. Sem tocar no core.
  */
-
-type Tradicao = 'massoretico' | 'samaritano' | 'septuaginta';
-
-const TRADICOES: Array<{ id: Tradicao; nome: string; nota: string }> = [
-  {
-    id: 'massoretico',
-    nome: 'Texto Massorético',
-    nota: 'O texto hebraico preservado pelos massoretas, base das traduções em português do aplicativo.',
-  },
-  {
-    id: 'samaritano',
-    nome: 'Pentateuco Samaritano',
-    nota: 'A Torá preservada pela comunidade samaritana; em Gênesis 5 encurta Jarede, Matusalém e Lameque.',
-  },
-  {
-    id: 'septuaginta',
-    nome: 'Septuaginta',
-    nota: 'A antiga tradução grega; em Gênesis 5 soma cem anos à idade de gerar de vários patriarcas.',
-  },
-];
-
-interface IdadesTradicao {
-  /** Idade ao gerar o descendente mencionado. */
-  gerar: number;
-  /** Anos de vida depois de gerar o descendente mencionado. */
-  depois: number;
-  /** Total de anos de vida. */
-  total: number;
-}
-
-interface PatriarcaGn5 {
-  nome: string;
-  descendente: string;
-  versiculo: number;
-  idades: Record<Tradicao, IdadesTradicao>;
-  observacao?: string;
-}
-
-/** Gênesis 5, número por número, tradição por tradição. */
-const PATRIARCAS_GN5: PatriarcaGn5[] = [
-  {
-    nome: 'Adão', descendente: 'Sete', versiculo: 3,
-    idades: {
-      massoretico: { gerar: 130, depois: 800, total: 930 },
-      samaritano: { gerar: 130, depois: 800, total: 930 },
-      septuaginta: { gerar: 230, depois: 700, total: 930 },
-    },
-    observacao: 'Teve outros filhos e filhas, sem nome na lista (Gn 5:4).',
-  },
-  {
-    nome: 'Sete', descendente: 'Enos', versiculo: 6,
-    idades: {
-      massoretico: { gerar: 105, depois: 807, total: 912 },
-      samaritano: { gerar: 105, depois: 807, total: 912 },
-      septuaginta: { gerar: 205, depois: 707, total: 912 },
-    },
-  },
-  {
-    nome: 'Enos', descendente: 'Cainã', versiculo: 9,
-    idades: {
-      massoretico: { gerar: 90, depois: 815, total: 905 },
-      samaritano: { gerar: 90, depois: 815, total: 905 },
-      septuaginta: { gerar: 190, depois: 715, total: 905 },
-    },
-  },
-  {
-    nome: 'Cainã', descendente: 'Maalalel', versiculo: 12,
-    idades: {
-      massoretico: { gerar: 70, depois: 840, total: 910 },
-      samaritano: { gerar: 70, depois: 840, total: 910 },
-      septuaginta: { gerar: 170, depois: 740, total: 910 },
-    },
-  },
-  {
-    nome: 'Maalalel', descendente: 'Jarede', versiculo: 15,
-    idades: {
-      massoretico: { gerar: 65, depois: 830, total: 895 },
-      samaritano: { gerar: 65, depois: 830, total: 895 },
-      septuaginta: { gerar: 165, depois: 730, total: 895 },
-    },
-  },
-  {
-    nome: 'Jarede', descendente: 'Enoque', versiculo: 18,
-    idades: {
-      massoretico: { gerar: 162, depois: 800, total: 962 },
-      samaritano: { gerar: 62, depois: 785, total: 847 },
-      septuaginta: { gerar: 162, depois: 800, total: 962 },
-    },
-  },
-  {
-    nome: 'Enoque', descendente: 'Matusalém', versiculo: 21,
-    idades: {
-      massoretico: { gerar: 65, depois: 300, total: 365 },
-      samaritano: { gerar: 65, depois: 300, total: 365 },
-      septuaginta: { gerar: 165, depois: 200, total: 365 },
-    },
-    observacao: 'Não morre na fórmula da lista: “Deus para si o tomou” (Gn 5:24).',
-  },
-  {
-    nome: 'Matusalém', descendente: 'Lameque', versiculo: 25,
-    idades: {
-      massoretico: { gerar: 187, depois: 782, total: 969 },
-      samaritano: { gerar: 67, depois: 653, total: 720 },
-      septuaginta: { gerar: 167, depois: 802, total: 969 },
-    },
-    observacao: 'Na Septuaginta há manuscritos com 187 anos ao gerar Lameque.',
-  },
-  {
-    nome: 'Lameque', descendente: 'Noé', versiculo: 28,
-    idades: {
-      massoretico: { gerar: 182, depois: 595, total: 777 },
-      samaritano: { gerar: 53, depois: 600, total: 653 },
-      septuaginta: { gerar: 188, depois: 565, total: 753 },
-    },
-    observacao: 'Ao nascer Noé, Lameque fala de consolo em meio ao trabalho e à terra amaldiçoada (Gn 5:29).',
-  },
-  {
-    nome: 'Noé', descendente: 'Sem, Cam e Jafé', versiculo: 32,
-    idades: {
-      massoretico: { gerar: 500, depois: 350, total: 950 },
-      samaritano: { gerar: 500, depois: 350, total: 950 },
-      septuaginta: { gerar: 500, depois: 350, total: 950 },
-    },
-    observacao: 'Os três filhos são nomeados juntos aos 500 anos (Gn 5:32); o Dilúvio vem aos 600 (Gn 7:6).',
-  },
-];
-
-interface LinhaCronologia {
-  patriarca: PatriarcaGn5;
-  posicao: number;
-  nascimento: number;
-  fim: number;
-  gerar: number;
-}
-
-function montarCronologia(tradicao: Tradicao): {
-  linhas: LinhaCronologia[];
-  nascimentoNoe: number;
-  anoDiluvio: number;
-} {
-  const linhas: LinhaCronologia[] = [];
-  let acumulado = 0;
-  PATRIARCAS_GN5.forEach((patriarca, indice) => {
-    const idades = patriarca.idades[tradicao];
-    linhas.push({
-      patriarca,
-      posicao: indice + 1,
-      nascimento: acumulado,
-      fim: acumulado + idades.total,
-      gerar: idades.gerar,
-    });
-    if (indice < PATRIARCAS_GN5.length - 1) acumulado += idades.gerar;
-  });
-  const nascimentoNoe = linhas[linhas.length - 1].nascimento;
-  return { linhas, nascimentoNoe, anoDiluvio: nascimentoNoe + 600 };
-}
-
-interface Referencia {
-  bookId: string;
-  bookName: string;
-  chapter: number;
-  verse: number;
-  rotulo: string;
-}
-
-const r = (
-  bookId: string,
-  bookName: string,
-  chapter: number,
-  verse: number,
-  rotulo: string,
-): Referencia => ({ bookId, bookName, chapter, verse, rotulo });
-
-function Ref({
-  hostBridge,
-  referencia,
-  contexto,
-}: {
-  hostBridge: GenealogyHostBridge;
-  referencia: Referencia;
-  contexto: string;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={() =>
-        hostBridge.openVerseInReader({
-          bookId: referencia.bookId,
-          bookName: referencia.bookName,
-          chapter: referencia.chapter,
-          verse: referencia.verse,
-          personName: contexto,
-        })
-      }
-      className="cursor-pointer rounded-full border border-[#A6843E]/70 px-3.5 py-1.5 text-xs font-bold text-[#8A6D2F] transition-colors hover:bg-[#A6843E]/10 dark:text-[#DFB85C]"
-    >
-      {referencia.rotulo}
-    </button>
-  );
-}
-
-function Selo({ children }: { children: string }) {
-  return (
-    <span className="rounded-full bg-[#FFF3D6] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-[#8A6D2F] dark:bg-[#2A2110] dark:text-[#DFB85C]">
-      {children}
-    </span>
-  );
-}
-
-function Figura({
-  src,
-  alt,
-  legenda,
-}: {
-  src: string;
-  alt: string;
-  legenda: string;
-}) {
-  return (
-    <figure className="min-w-0">
-      <img
-        src={src}
-        alt={alt}
-        width={960}
-        height={540}
-        loading="lazy"
-        decoding="async"
-        className="aspect-video w-full rounded-2xl object-cover"
-      />
-      <figcaption className="mt-2 text-xs leading-relaxed text-[#6B6F66] dark:text-[#9AA39C]">
-        {legenda}
-      </figcaption>
-    </figure>
-  );
-}
-
-interface SecaoArtigo {
-  titulo: string;
-  selo: string;
-  paragrafos: string[];
-  referencias: Referencia[];
-}
 
 const ARTIGO: SecaoArtigo[] = [
   {
@@ -444,7 +211,7 @@ export function AdaoNoe({
   const [tradicao, setTradicao] = useState<Tradicao>(tradicaoSalva);
   const [pessoaCalculadora, setPessoaCalculadora] = useState('noe');
   const { linhas, nascimentoNoe, anoDiluvio } = useMemo(
-    () => montarCronologia(tradicao),
+    () => montarCronologiaGn5(tradicao),
     [tradicao],
   );
   const nomeTradicao =
@@ -615,7 +382,7 @@ export function AdaoNoe({
             </thead>
             <tbody>
               {linhas.map((linha) => {
-                const idades = linha.patriarca.idades[tradicao];
+                const idades = linha.patriarca.idades[tradicao]!;
                 return (
                   <tr
                     key={linha.patriarca.nome}
@@ -659,7 +426,7 @@ export function AdaoNoe({
 
         <div className="space-y-2.5 sm:hidden">
           {linhas.map((linha) => {
-            const idades = linha.patriarca.idades[tradicao];
+            const idades = linha.patriarca.idades[tradicao]!;
             return (
               <div
                 key={linha.patriarca.nome}
@@ -785,7 +552,7 @@ export function AdaoNoe({
               nota:
                 linhaEscolhida.patriarca.nome === 'Enoque'
                   ? 'transladado, sem o refrão “e morreu”'
-                  : `total de ${linhaEscolhida.patriarca.idades[tradicao].total.toLocaleString('pt-BR')} anos de vida`,
+                  : `total de ${linhaEscolhida.patriarca.idades[tradicao]!.total.toLocaleString('pt-BR')} anos de vida`,
             },
           ].map((cartao) => (
             <div

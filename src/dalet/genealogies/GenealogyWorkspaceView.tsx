@@ -16,6 +16,7 @@ import {
   type CapituloGenealogias,
 } from './GenealogiasRevista';
 import { AdaoNoe } from './AdaoNoe';
+import { NoeAbraao } from './NoeAbraao';
 import { GENEALOGY_COMPARISONS } from './genealogyData';
 import { getPersonById } from './genealogyProvider';
 import type {
@@ -312,6 +313,14 @@ export function GenealogyWorkspaceView({
             { id: 'genealogias-adao-noe-curiosidades', titulo: 'Curiosidades de Adão a Noé' },
           ]
         : []),
+      ...(publicacaoId === 'noe-abraao'
+        ? [
+            { id: 'genealogias-noe-abraao-artigo', titulo: 'Noé até Abraão: artigo' },
+            { id: 'genealogias-noe-abraao-tabela', titulo: 'Tabela de Gênesis 11' },
+            { id: 'genealogias-noe-abraao-lacunas', titulo: 'O que a genealogia não conta' },
+            { id: 'genealogias-laboratorio-tradicoes', titulo: 'Laboratório das tradições' },
+          ]
+        : []),
       { id: 'genealogias-busca', titulo: 'Busca e linhagens' },
       { id: 'genealogias-arvore', titulo: 'Árvore genealógica' },
       ...(inspectorOpen && selectedPerson
@@ -343,6 +352,10 @@ export function GenealogyWorkspaceView({
 
       {publicacaoId === 'adao-noe' ? (
         <AdaoNoe hostBridge={hostBridge} />
+      ) : null}
+
+      {publicacaoId === 'noe-abraao' ? (
+        <NoeAbraao hostBridge={hostBridge} />
       ) : null}
 
       <section

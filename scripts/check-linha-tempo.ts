@@ -1964,19 +1964,21 @@ check('ids de livro de Genealogias todos no padrão do catálogo',
    Adão até Noé completa, idades estruturadas por tradição sem
    misturar, calculadora, sobreposição e curiosidades. */
 const genAdaoNoe = ler('src/dalet/genealogies/AdaoNoe.tsx');
+const genCronologia = ler('src/dalet/genealogies/cronologiaTradicoes.ts');
+const genRevistaUi = ler('src/dalet/genealogies/RevistaGenealogiasUi.tsx');
 check('Adão a Noé: artigo completo com os dois ramos e referências clicáveis',
   ['Adão e Eva: o começo da linhagem','Caim e Abel: o ramo que se encerra',
    'Sete e Enos','Cainã, Maalalel e Jarede','Enoque: andou com Deus',
-   'Matusalém, Lameque e Noé','genealogias-adao-noe-artigo',
-   'openVerseInReader','adao-eva-jardim.webp','caim-abel-ofertas.webp',
-   'enoque-andando-com-deus.webp','loading="lazy"']
-    .every((t) => genAdaoNoe.includes(t)) &&
+   'Matusalém, Lameque e Noé','genealogias-adao-noe-artigo','adao-eva-jardim.webp','caim-abel-ofertas.webp',
+   'enoque-andando-com-deus.webp']
+    .every((t) => genAdaoNoe.includes(t)) && genRevistaUi.includes('loading="lazy"') &&
   ['adao-eva-jardim.webp','caim-abel-ofertas.webp',
    'enoque-andando-com-deus.webp']
     .every((img) => statSync(`src/assets/images/genealogias/${img}`).size <= 150 * 1024) &&
   [...genAdaoNoe.matchAll(/r\('([a-z0-9]+)',/g)].length >= 25 &&
   [...genAdaoNoe.matchAll(/r\('([a-z0-9]+)',/g)]
-    .every((m) => idsLivrosValidos.has(m[1])));
+    .every((m) => idsLivrosValidos.has(m[1])) &&
+  genRevistaUi.includes('openVerseInReader'));
 check('tabela de Gênesis 5 por tradição separada, sem misturar números',
   ['Texto Massorético','Pentateuco Samaritano','Septuaginta',
    'Tradição em uso','nunca são somados entre si',
@@ -1985,13 +1987,14 @@ check('tabela de Gênesis 5 por tradição separada, sem misturar números',
    'septuaginta: { gerar: 230, depois: 700, total: 930 }',
    'samaritano: { gerar: 53, depois: 600, total: 653 }',
    'massoretico: { gerar: 187, depois: 782, total: 969 }']
-    .every((t) => genAdaoNoe.includes(t)));
+    .every((t) => genAdaoNoe.includes(t) || genCronologia.includes(t)) &&
+  genAdaoNoe.includes("from './cronologiaTradicoes'"));
 check('calculadora soma intervalos até Noé e até o Dilúvio sem confundir filho',
   ['genealogias-adao-noe-calculadora','Total até Noé','Até o Dilúvio',
    'descendente mencionado, não primeiro filho',
    'não é data do calendário','nascimentoNoe + 600',
    'contado desde Adão']
-    .every((t) => genAdaoNoe.includes(t)));
+    .every((t) => genAdaoNoe.includes(t) || genCronologia.includes(t)));
 check('sobreposição e curiosidades com hipótese declarada',
   ['genealogias-adao-noe-sobreposicao','genealogias-adao-noe-curiosidades',
    'Quem viveu na mesma época?','Quem viveu mais tempo na Bíblia?',
@@ -2007,6 +2010,67 @@ check('publicação I ligada ao sumário e à navegação, capítulos fora do em
       genVista.includes(`id: '${a}'`)) &&
   genVista.includes("<AdaoNoe hostBridge={hostBridge} />") &&
   genVista.includes("publicacaoId === 'adao-noe'"));
+
+
+/* DALET | GENEALOGIAS, lote 3 (19 dez 2026): Publicação II —
+   Noé até Abraão completa, tabela de Gênesis 11, lacunas e
+   laboratório das tradições sem misturar conjuntos. */
+const genNoeAbraao = ler('src/dalet/genealogies/NoeAbraao.tsx');
+check('Noé a Abraão: artigo completo com nações, Babel e referências clicáveis',
+  ['Noé: justo em suas gerações','Sem, Cam e Jafé: três filhos',
+   'A origem das nações: a tábua de Gênesis 10',
+   'Torre de Babel: um só povo','De Sem a Terá',
+   'Filhos de Jafé','Filhos de Cam','Filhos de Sem',
+   'genealogias-noe-abraao-artigo','noe-familia-arca.webp',
+   'babel-dispersao.webp','tera-abraao-caravana.webp']
+    .every((t) => genNoeAbraao.includes(t)) &&
+  ['noe-familia-arca.webp','babel-dispersao.webp',
+   'tera-abraao-caravana.webp']
+    .every((img) => statSync(`src/assets/images/genealogias/${img}`).size <= 150 * 1024) &&
+  [...genNoeAbraao.matchAll(/r\('([a-z0-9]+)',/g)].length >= 25 &&
+  [...genNoeAbraao.matchAll(/r\('([a-z0-9]+)',/g)]
+    .every((m) => idsLivrosValidos.has(m[1])));
+check('tabela de Gênesis 11 por tradição, Cainã II só na Septuaginta',
+  ['genealogias-noe-abraao-tabela','Tradição em uso',
+   'dois anos depois do Dilúvio','não consta',
+   'modelo declarado, não','data absoluta']
+    .every((t) => genNoeAbraao.includes(t)) &&
+  ['PATRIARCAS_GN11','Cainã II',
+   'massoretico: { gerar: 35, depois: 403, total: 438 }',
+   'samaritano: { gerar: 135, depois: 303, total: 438 }',
+   'septuaginta: { gerar: 130, depois: 330, total: 460 }',
+   'samaritano: { gerar: 70, depois: 75, total: 145 }',
+   'montarCronologiaCompleta']
+    .every((t) => genCronologia.includes(t)) &&
+  genNoeAbraao.includes("from './cronologiaTradicoes'") &&
+  !genNoeAbraao.includes('PATRIARCAS_GN5:'));
+check('seção das lacunas sem preencher nome ou data inventada',
+  ['genealogias-noe-abraao-lacunas','O que a genealogia não conta',
+   'Gerações omitidas','nem sempre pai imediato',
+   'Biológica, familiar, legal e dinástica',
+   'não inventa o nome da mulher de Noé',
+   'Lacuna declarada é informação honesta']
+    .every((t) => genNoeAbraao.includes(t)));
+check('laboratório compara as três tradições sem misturar conjuntos',
+  ['genealogias-laboratorio-tradicoes',
+   'Massorético × Samaritano × Septuaginta, sem misturar',
+   'nunca se soma número de','Confiabilidade:',
+   'Adão ao Dilúvio','Dilúvio a Abrão','Adão a Abrão',
+   'Como a diferença altera a cronologia',
+   'O modelo de Terá, declarado','sem apresentar nenhum dos dois como data']
+    .every((t) => genNoeAbraao.includes(t)));
+check('laboratório cobre Adão a Jacó com lacuna declarada onde falta idade',
+  ['montarLaboratorio','Abraão','Isaque','Jacó',
+   'A idade de Jacó ao gerar Judá não é registrada',
+   'Consta só na Septuaginta','Posição estimada']
+    .every((t) => genNoeAbraao.includes(t)));
+check('publicação II ligada ao sumário e à navegação, capítulos fora do em breve',
+  ['genealogias-noe-abraao-artigo','genealogias-noe-abraao-tabela',
+   'genealogias-noe-abraao-lacunas','genealogias-laboratorio-tradicoes']
+    .every((a) => genRevista.includes(`ancora: '${a}'`) &&
+      genVista.includes(`id: '${a}'`)) &&
+  genVista.includes('<NoeAbraao hostBridge={hostBridge} />') &&
+  genVista.includes("publicacaoId === 'noe-abraao'"));
 
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);
