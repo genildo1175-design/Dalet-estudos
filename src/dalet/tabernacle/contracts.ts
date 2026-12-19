@@ -91,4 +91,10 @@ export interface TabernacleHostBridge {
     verse: number;
     elementName: string;
   }) => void;
+  /** Nota de pesquisa na base única do Caderno (lote 6). */
+  anotarNoCaderno?: (nota: {
+    titulo: string;
+    corpo: string;
+    etiqueta: string;
+  }) => boolean;
 }

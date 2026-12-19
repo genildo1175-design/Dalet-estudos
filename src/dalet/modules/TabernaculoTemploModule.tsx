@@ -9,6 +9,12 @@ import {
   type ReferenciaJanelaVersiculo,
 } from '../components/JanelaVersiculoFlutuante';
 import type { DaletModuleProps } from '../types/navigation';
+import {
+  carregarCaderno,
+  criarEntrada,
+  gravarEntradaNaBase,
+  salvarCaderno,
+} from '../core/cadernoBase';
 
 /**
  * Adaptador fino do micronúcleo independente Tabernáculo e Templo.
@@ -30,6 +36,22 @@ export default function TabernaculoTemploModule({
     () => ({
       openVerseInReader: (payload) => {
         setVersiculoAberto(payload);
+      },
+      // Nota de pesquisa do fechamento editorial na base única
+      // do Caderno (lote 6), sem segunda base escondida.
+      anotarNoCaderno: ({ titulo, corpo, etiqueta }) => {
+        try {
+          const entrada = criarEntrada({
+            tipo: 'anotacao',
+            titulo,
+            corpo,
+            tags: [etiqueta],
+            origem: 'tabernaculo-templo',
+          });
+          return salvarCaderno(gravarEntradaNaBase(carregarCaderno(), entrada));
+        } catch {
+          return false;
+        }
       },
     }),
     [],

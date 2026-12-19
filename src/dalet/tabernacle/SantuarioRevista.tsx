@@ -313,6 +313,29 @@ export function SantuarioRevista({ onSelectElementById, onViewMode }: SantuarioR
           </ol>
         </div>
       </div>
+
+      {/* Fechamento editorial: vale para as quatro
+          publicações, sem repetir capítulo em cada sumário. */}
+      <nav aria-label="Fechamento editorial" className="flex flex-wrap items-center gap-2">
+        <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#A6843E] dark:text-[#DFB85C]">
+          Fechamento editorial
+        </span>
+        {[
+          ['santuario-marcadores', 'Marcadores de leitura'],
+          ['santuario-glossario', 'Glossário hebraico'],
+          ['santuario-bibliografia', 'Bibliografia'],
+          ['santuario-notas', 'Notas de pesquisa'],
+        ].map(([ancora, rotulo]) => (
+          <button
+            key={ancora}
+            type="button"
+            onClick={() => irParaAncora(ancora)}
+            className="rounded-full border border-[#A6843E]/70 px-3.5 py-1.5 text-xs font-bold text-[#8A6D2F] transition-colors hover:bg-[#A6843E]/10 cursor-pointer dark:text-[#DFB85C]"
+          >
+            {rotulo}
+          </button>
+        ))}
+      </nav>
     </section>
   );
 }

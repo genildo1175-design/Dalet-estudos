@@ -1824,4 +1824,45 @@ check('referências do lote 5 com ids de livro válidos',
   [...tabHerodes.matchAll(/bookId: '([a-z0-9]+)'/g)].length >= 25 &&
   [...tabHerodes.matchAll(/bookId: '([a-z0-9]+)'/g)].every((m) => idsLivrosValidos.has(m[1])));
 
+/* DALET | SANTUÁRIO, lote 6 (19 dez 2026): fechamento editorial
+   — glossário, bibliografia, marcadores, continuar lendo, notas
+   no Caderno e PDF pela impressão do navegador. */
+const tabFechamento = ler('src/dalet/tabernacle/FechamentoEditorial.tsx');
+const tabModuloSantuario = ler('src/dalet/modules/TabernaculoTemploModule.tsx');
+check('glossário hebraico com busca, ordem alfabética e referência clicável',
+  ['Glossário hebraico','hebraico','transliteracao','pronuncia','significado',
+   'localeCompare','type="search"','hostBridge.openVerseInReader','santuario-glossario']
+    .every((t) => tabFechamento.includes(t)) &&
+  (tabFechamento.match(/portugues: '/g) ?? []).length >= 30 &&
+  !tabFechamento.includes("from '../core/"));
+check('bibliografia verificável por publicação, sem obra protegida copiada',
+  ['Bibliografia','Texto bíblico','Fonte antiga','Arqueologia','Josefo','Mishná',
+   'Cilindro de Ciro','santuario-bibliografia','Nenhuma']
+    .every((t) => tabFechamento.includes(t)) &&
+  ['Publicação I','Publicação II','Publicação III','Publicação IV']
+    .every((t) => tabFechamento.includes(t)));
+check('marcadores persistidos e continuar de onde parou',
+  ['dalet-santuario-marcadores-v1','dalet-santuario-ultima-leitura-v1',
+   'Marcadores de leitura','Continuar de onde parei','IntersectionObserver',
+   'aria-pressed','santuario-marcadores']
+    .every((t) => tabFechamento.includes(t)));
+check('notas de pesquisa na base única do Caderno, sem segunda base',
+  tabFechamento.includes('anotarNoCaderno') &&
+  tabFechamento.includes('base única') &&
+  tabModuloSantuario.includes('gravarEntradaNaBase(carregarCaderno()') &&
+  tabModuloSantuario.includes('salvarCaderno') &&
+  !tabFechamento.includes('dalet_caderno'));
+check('PDF pela impressão do navegador, sem biblioteca pesada nem botões',
+  ['window.print()','@media print','#santuario-pagina','Salvar como PDF',
+   'button, #santuario-pagina input']
+    .every((t) => tabFechamento.includes(t)) &&
+  tabVista.includes('id="santuario-pagina"') &&
+  !/jspdf|html2pdf|pdfmake/i.test(tabFechamento));
+check('fechamento ligado à página e ao sumário, referências válidas',
+  tabVista.includes('<FechamentoEditorial') &&
+  ['santuario-marcadores','santuario-glossario','santuario-bibliografia','santuario-notas']
+    .every((a) => tabRevista.includes(`'${a}'`)) &&
+  [...tabFechamento.matchAll(/r\('([a-z0-9]+)',/g)].length >= 30 &&
+  [...tabFechamento.matchAll(/r\('([a-z0-9]+)',/g)].every((m) => idsLivrosValidos.has(m[1])));
+
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

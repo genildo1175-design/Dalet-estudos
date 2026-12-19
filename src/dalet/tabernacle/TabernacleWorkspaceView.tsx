@@ -8,6 +8,7 @@ import { SacerdocioSacrificios } from './SacerdocioSacrificios';
 import { RituaisMateriaisRotina } from './RituaisMateriaisRotina';
 import { SalomaoPosExilico } from './SalomaoPosExilico';
 import { TemploHerodes } from './TemploHerodes';
+import { FechamentoEditorial } from './FechamentoEditorial';
 import { SantuarioRevista } from './SantuarioRevista';
 import {
   ConstructionHistoryTimeline,
@@ -173,7 +174,7 @@ export function TabernacleWorkspaceView({
   );
 
   return (
-    <div className="mx-auto w-full max-w-[1440px] space-y-4 px-4 py-3 sm:px-5 sm:py-4 lg:px-6">
+    <div id="santuario-pagina" className="mx-auto w-full max-w-[1440px] space-y-4 px-4 py-3 sm:px-5 sm:py-4 lg:px-6">
       {viewMode === 'planta' && (
         <TabernaculoAnimado
           hostBridge={hostBridge}
@@ -250,6 +251,12 @@ export function TabernacleWorkspaceView({
               clicáveis, sem duplicar planta, fichas, comparação
               e histórico já existentes. */}
           <TemploHerodes hostBridge={hostBridge} />
+
+          {/* DALET | SANTUÁRIO, lote 6 (19 dez 2026): fechamento
+              editorial — glossário, bibliografia, marcadores,
+              continuar lendo, notas no Caderno e PDF pela
+              impressão do navegador. */}
+          <FechamentoEditorial hostBridge={hostBridge} />
         </div>
       )}
 
