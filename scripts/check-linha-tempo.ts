@@ -2597,4 +2597,58 @@ check('Tempos de Deus: ids canônicos de livro no quarto dia',
    "r('tia', 'Tiago'","r('joe', 'Joel'","r('eze', 'Ezequiel'"]
     .every((x) => temposQuartoDia.includes(x)));
 
+
+/* DALET | OS TEMPOS DE DEUS, Publicação II (19 dez 2026):
+   Laboratório Astronômico — ciclo lunar, lua nova, estações,
+   ano agrícola e simulador lunissolar em SVG leve, cálculo
+   local, método e limites declarados, sem biblioteca 3D. */
+const temposLab = ler('src/dalet/calendar/LaboratorioAstronomico.tsx');
+check('Tempos de Deus: Publicação II com cinco capítulos ancorados',
+  ['tempos-lab-ciclo-lunar','tempos-lab-lua-nova','tempos-lab-estacoes',
+   'tempos-lab-agricultura','tempos-lab-simulador']
+    .every((x) => temposLab.includes(`id="${x}"`) &&
+      temposRevista.includes(`ancora: '${x}'`)));
+check('Tempos de Deus: laboratório ligado preguiçoso só na sua publicação',
+  temposVista.includes("import('./LaboratorioAstronomico')") &&
+  temposVista.includes("publicacaoId === 'laboratorio-astronomico'") &&
+  temposVista.includes('<LaboratorioAstronomico hostBridge={hostBridge} />') &&
+  temposVista.includes('SECOES_LABORATORIO'));
+check('Tempos de Deus: ciclo lunar com oito fases e hemisfério sul',
+  ['Lua nova','Lua crescente','Quarto crescente','Gibosa crescente',
+   'Lua cheia','Gibosa minguante','Quarto minguante','Lua minguante',
+   '29,53','Fase não é posição no céu','Hemisfério sul (Brasil)']
+    .every((x) => temposLab.includes(x)));
+check('Tempos de Deus: lua nova sem confundir conjunção e crescente',
+  ['Conjunção astronômica','Primeiro crescente visível','Calendário calculado',
+   'não descreve o','29 ou 30 dias','mês intercalar']
+    .every((x) => temposLab.includes(x)));
+check('Tempos de Deus: estações com eixo, Jerusalém e método médio',
+  ['23,44','Equinócio de primavera','Solstício de verão',
+   'Dia em Jerusalém','não nomeia equinócio nem solstício','fórmula média']
+    .every((x) => temposLab.includes(x)));
+check('Tempos de Deus: ano agrícola sem Lua determinando produtividade',
+  ['ANO_AGRICOLA','calendário de Gezer','Não há evidência científica',
+   'Separar relógio de causa','Êxodo 23:16']
+    .every((x) => temposLab.includes(x)));
+check('Tempos de Deus: simulador lunissolar com método e limites',
+  ['en-u-ca-hebrew','Adar II','Método declarado','Limites honestos',
+   'calendário calculado moderno','pôr do sol da véspera','saduceia, a partir do sábado semanal']
+    .every((x) => temposLab.includes(x)));
+check('Tempos de Deus: animações com pausar, velocidade e movimento reduzido',
+  ['useAnimacao','ControlesAnimacao','prefers-reduced-motion',
+   'dalet-tempos-lab-','Pausar a animação','Diminuir a velocidade']
+    .every((x) => temposLab.includes(x)) &&
+  !temposLab.includes('overflow-y-auto') &&
+  !temposLab.includes('max-h-'));
+check('Tempos de Deus: imagens próprias do laboratório com lazy',
+  ['laboratorio-primeiro-crescente.webp','laboratorio-ano-agricola.webp',
+   'loading="lazy"']
+    .every((x) => temposLab.includes(x)));
+check('Tempos de Deus: ids canônicos de livro no laboratório',
+  !/r\('(ecc|zec|act|luk|psa|rev|jas|jol|ezk|deut)'/.test(temposLab) &&
+  ["r('gen', 'Gênesis'","r('sal', 'Salmos'","r('num', 'Números'",
+   "r('1sa', '1 Samuel'","r('deu', 'Deuteronômio'","r('joe', 'Joel'",
+   "r('rut', 'Rute'"]
+    .every((x) => temposLab.includes(x)));
+
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

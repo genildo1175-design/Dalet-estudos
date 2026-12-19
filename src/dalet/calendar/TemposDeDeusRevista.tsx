@@ -79,10 +79,11 @@ export const PUBLICACOES_TEMPOS: PublicacaoTempos[] = [
     legenda:
       'Observação dos luminares — ilustração de estudo, sem instrumento histórico retratado.',
     capitulos: [
-      { titulo: 'O ciclo lunar, fase por fase', descricao: 'Da Lua nova à cheia e de volta, avançando e recuando no ciclo sinódico.' },
-      { titulo: 'Lua nova e o início dos meses', descricao: 'Conjunção invisível, primeiro crescente visível e calendário calculado, sem confundir os três.' },
-      { titulo: 'Sol, estações e o ano agrícola', descricao: 'Solstícios, equinócios, chuvas e colheitas na Terra de Israel.' },
-      { titulo: 'Simulador do calendário lunissolar', descricao: 'Ano e mês à escolha, fases da Lua, meses hebraicos, festas e comparação com o gregoriano, com o método declarado.' },
+      { titulo: 'O ciclo lunar, fase por fase', descricao: 'Da Lua nova à cheia e de volta, avançando e recuando no ciclo sinódico.', ancora: 'tempos-lab-ciclo-lunar' },
+      { titulo: 'Lua nova e o início dos meses', descricao: 'Conjunção invisível, primeiro crescente visível e calendário calculado, sem confundir os três.', ancora: 'tempos-lab-lua-nova' },
+      { titulo: 'Sol, estações e o ano agrícola', descricao: 'Solstícios, equinócios, inclinação do eixo e a duração do dia em Jerusalém.', ancora: 'tempos-lab-estacoes' },
+      { titulo: 'Ciclos celestes e o ano agrícola', descricao: 'Cevada, trigo, vindima, azeitonas, chuvas e seca, mês a mês, ligados às festas.', ancora: 'tempos-lab-agricultura' },
+      { titulo: 'Simulador do calendário lunissolar', descricao: 'Ano e mês à escolha, fases da Lua, meses hebraicos, festas e comparação com o gregoriano, com o método declarado.', ancora: 'tempos-lab-simulador' },
     ],
   },
   {

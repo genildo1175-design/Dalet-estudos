@@ -48,6 +48,20 @@ const QuartoDia = lazy(() =>
   import('./QuartoDia').then((m) => ({ default: m.QuartoDia })),
 );
 
+const LaboratorioAstronomico = lazy(() =>
+  import('./LaboratorioAstronomico').then((m) => ({
+    default: m.LaboratorioAstronomico,
+  })),
+);
+
+const SECOES_LABORATORIO = [
+  { id: 'tempos-lab-ciclo-lunar', titulo: 'O ciclo lunar, fase por fase' },
+  { id: 'tempos-lab-lua-nova', titulo: 'Lua nova e o início dos meses' },
+  { id: 'tempos-lab-estacoes', titulo: 'Sol, estações e o ano agrícola' },
+  { id: 'tempos-lab-agricultura', titulo: 'Ciclos celestes e o ano agrícola' },
+  { id: 'tempos-lab-simulador', titulo: 'Simulador do calendário lunissolar' },
+];
+
 const SECOES_QUARTO_DIA = [
   { id: 'tempos-quarto-exegese', titulo: 'Exegese de Gênesis 1:14–19' },
   { id: 'tempos-quarto-porque', titulo: 'Por que o quarto dia?' },
@@ -344,6 +358,7 @@ export function CalendarWorkspaceView({
     () => [
       { id: 'tempos-sumario', titulo: 'Sumário da publicação' },
       ...(publicacaoId === 'quarto-dia' ? SECOES_QUARTO_DIA : []),
+      ...(publicacaoId === 'laboratorio-astronomico' ? SECOES_LABORATORIO : []),
       { id: 'tempos-evidencia', titulo: 'Classificação da evidência' },
       { id: 'tempos-calendario-anual', titulo: 'Calendário anual e festas' },
       ...(fichaAberta && selectedFeast
@@ -390,6 +405,18 @@ export function CalendarWorkspaceView({
           }
         >
           <QuartoDia hostBridge={hostBridge} />
+        </Suspense>
+      ) : null}
+
+      {publicacaoId === 'laboratorio-astronomico' ? (
+        <Suspense
+          fallback={
+            <div className="rounded-2xl border border-[#E5E3DC] bg-white p-10 text-center text-sm text-[#6B6F66] dark:border-[#323B36] dark:bg-[#1D2320] dark:text-[#A4ADA6]">
+              Carregando a Publicação II — Laboratório astronômico...
+            </div>
+          }
+        >
+          <LaboratorioAstronomico hostBridge={hostBridge} />
         </Suspense>
       ) : null}
 
