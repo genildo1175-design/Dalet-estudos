@@ -1277,7 +1277,7 @@ check('lista da direita rolável até a última rota, sem corte preso',
 const tabAnimado = ler('src/dalet/tabernacle/TabernaculoAnimado.tsx');
 const tabVista = ler('src/dalet/tabernacle/TabernacleWorkspaceView.tsx');
 const tabDados = ler('src/dalet/tabernacle/tabernacleData.ts');
-const imagensTab = readdirSync('src/assets/images/tabernaculo').filter((n) => n.endsWith('.webp') && !n.startsWith('assunto-') && !n.startsWith('mini-') && n !== 'tabernaculo-3d-frontal.webp' && n !== 'templo-salomao-3d-frontal-v2.webp' && n !== 'vestes-sumo-sacerdote.webp' && !n.startsWith('capa-') && !['consagracao-arao.webp','levitas-transporte.webp','ofertante-cordeiro.webp','bode-emissario.webp','materiais-sagrados.webp','sacerdote-amanhecer.webp','dedicacao-salomao.webp','fundamentos-segundo-templo.webp','herodes-complexo-aereo.webp','herodes-monte-oliveiras.webp','jesus-no-templo.webp'].includes(n));
+const imagensTab = readdirSync('src/assets/images/tabernaculo').filter((n) => n.endsWith('.webp') && !n.startsWith('assunto-') && !n.startsWith('mini-') && n !== 'tabernaculo-3d-frontal.webp' && n !== 'templo-salomao-3d-frontal-v2.webp' && n !== 'templo-salomao-3d-frontal.webp' && n !== 'vestes-sumo-sacerdote.webp' && !n.startsWith('capa-') && !['consagracao-arao.webp','levitas-transporte.webp','ofertante-cordeiro.webp','bode-emissario.webp','materiais-sagrados.webp','sacerdote-amanhecer.webp','dedicacao-salomao.webp','fundamentos-segundo-templo.webp','herodes-complexo-aereo.webp','herodes-monte-oliveiras.webp','jesus-no-templo.webp'].includes(n));
 const imagensAssuntos = readdirSync('src/assets/images/tabernaculo').filter((n) => n.startsWith('assunto-') && n.endsWith('.webp'));
 check('trajeto completo: átrio, porta, altar, bacia, tenda, Lugar Santo, véu, Santo dos Santos e arca',
   ['chegada','porta','altar','bacia','entrada-tenda','lugar-santo','candelabro','mesa','incenso-veu','santo-dos-santos','arca']
@@ -2854,5 +2854,57 @@ check('Tempos de Deus: selo, bibliografia e imagens próprias do outono',
    'loading="lazy"']
     .every((x) => temposOutono.includes(x)) &&
   !/r\('(ecc|zec|act|luk|psa|rev|jas|jol|ezk|deut|1ki|2ki|neh|ezr|joh|1th)'/.test(temposOutono));
+
+/* DALET | OS TEMPOS DE DEUS, Publicação V (19 dez 2026):
+   símbolos das festas nas oito dimensões, rede de conexões
+   com selo por ligação e ligação ao Simbolismo sem repetir. */
+const temposSimbolos = ler('src/dalet/calendar/SimbolosFestas.tsx');
+const temposSimbolosDados = [
+  'simbolosDadosCordeiro.ts','simbolosDadosColheita.ts',
+  'simbolosDadosSantuario.ts','simbolosDadosCabanas.ts',
+].map((arquivo) => ler(`src/dalet/calendar/${arquivo}`)).join('\n');
+check('Tempos de Deus: Publicação V com capítulos ancorados',
+  ['tempos-simbolos-cordeiro','tempos-simbolos-colheita',
+   'tempos-simbolos-santuario','tempos-simbolos-cabanas',
+   'tempos-simbolos-rede','tempos-simbolos-bibliografia']
+    .every((x) => temposSimbolos.includes(`id: '${x}'`) || temposSimbolos.includes(`id="${x}"`)) &&
+  ['tempos-simbolos-cordeiro','tempos-simbolos-colheita',
+   'tempos-simbolos-santuario','tempos-simbolos-cabanas',
+   'tempos-simbolos-rede']
+    .every((x) => temposRevista.includes(`ancora: '${x}'`)));
+check('Tempos de Deus: símbolos ligados preguiçosos só na sua publicação',
+  temposVista.includes("import('./SimbolosFestas')") &&
+  temposVista.includes("publicacaoId === 'simbolos-festas'") &&
+  temposVista.includes('<SimbolosFestas hostBridge={hostBridge} />') &&
+  temposVista.includes('SECOES_SIMBOLOS'));
+check('Tempos de Deus: 26 símbolos nomeados nas oito dimensões',
+  ['cordeiro','sangue','paes-sem-fermento','fermento','agua','vinho',
+   'trigo','cevada','frutos','primeira-colheita','sete-semanas',
+   'cinquenta-dias','trombetas','som','fogo','incenso',
+   'sangue-santuario','veu','sacerdote','bode-emissario','cabanas',
+   'ramos','luz','descanso','alegria','peregrinacao']
+    .every((x) => temposSimbolosDados.includes(`id: '${x}'`)) &&
+  [...temposSimbolosDados.matchAll(/dimensoes\(\[/g)].length === 26);
+check('Tempos de Deus: rede de conexões com selo em cada ligação',
+  temposSimbolos.includes('<SeloEvidencia nivel={conexao.nivel} />') &&
+  temposSimbolos.includes('hostBridge.openVerseInReader') &&
+  temposSimbolos.includes('dalet-tempos-simbolo-v1') &&
+  [...temposSimbolosDados.matchAll(/para: '/g)].length === 78 &&
+  [...temposSimbolosDados.matchAll(/nivel: [1-5],/g)].length === 78);
+check('Tempos de Deus: Simbolismo ligado sem repetir fichas',
+  temposSimbolos.includes('No módulo Simbolismo: ficha') &&
+  ['simbolismo:'].every((x) => temposSimbolosDados.includes(x)) &&
+  !temposSimbolos.includes('overflow-y-auto') &&
+  !temposSimbolos.includes('max-h-'));
+check('Tempos de Deus: quatro imagens próprias dos símbolos com lazy',
+  ['simbolos-cordeiro-azimos.webp','simbolos-colheita.webp',
+   'simbolos-santuario.webp','simbolos-cabanas-luz.webp',
+   'loading="lazy"','Cordeiro vivo']
+    .every((x) => temposSimbolos.includes(x)));
+check('Tempos de Deus: bibliografia e ids canônicos nos símbolos',
+  ['Sacha Stern','James C. VanderKam','domínio público','Fonte primária']
+    .every((x) => temposSimbolos.includes(x)) &&
+  !/r\('(ecc|zec|act|luk|psa|rev|jas|jol|ezk|deut|1ki|2ki|neh|ezr|joh|1th)'/.test(temposSimbolosDados));
+
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);
