@@ -6977,3 +6977,42 @@ Preparado localmente, sem publicar, a pedido de Genildo.
   e toque nas etiquetas no aparelho só o olho dele prova. A
   imagem é ilustração didática gerada, não reconstrução
   arqueológica exata.
+
+## Troca da imagem errada do Templo de Salomão (18 dez 2026, 22:47, preparado localmente)
+
+- Genildo apontou que a imagem do Templo de Salomão publicada
+  estava errada — peças em andar de cima e outras embaixo —,
+  mandou tirar e aprovou a imagem corrigida criada na conversa,
+  com as peças nas mesmas posições do Tabernáculo, todas no
+  mesmo chão, e só a construção de pedra. A referência à imagem
+  errada saiu do código e o arquivo antigo saiu da cópia local.
+- A corrigida entrou com nome versionado novo,
+  `src/assets/images/tabernaculo/templo-salomao-3d-frontal-v2.webp`
+  (1280 × 720, 133 KB, abaixo do teto de 150 KB), inteira sem
+  corte (`object-contain`) na web e no celular, para não cair
+  no cache da imagem errada. Origem: arte própria gerada para o
+  projeto no padrão escuro e dourado; sem selo sobre a imagem,
+  legenda curta embaixo declarando ilustração didática de
+  reconstrução.
+- Etiquetas com nome embaixo de cada peça, clicáveis abrindo a
+  ficha, nas mesmas posições relativas do Tabernáculo e na
+  ordem do caminho: portão do pátio, altar de bronze, mar de
+  fundição, colunas Jaquim e Boaz, candelabro à esquerda, mesa
+  dos pães à direita, altar do incenso no centro de frente
+  para o véu, véu e arca da aliança; compartimentos pátio,
+  Lugar Santo e Santo dos Santos também clicáveis. No celular,
+  número na peça e legenda com os nomes embaixo da imagem. A
+  aba do Tabernáculo não foi mexida.
+- Arquivos: `TabernacleFloorplanDiagram.tsx`,
+  `scripts/check-linha-tempo.ts` e este registro, mais a
+  imagem corrigida v2. Sem `package-lock`/`dist`/
+  `node_modules` nas mudanças da etapa; na publicação a imagem
+  nova vai por upload ao GitHub.
+- **Provas e limites honestos:** `npm run check` inteiro verde.
+  Troca aprovada por Genildo em 18 dez 2026 às 22:47 -03 e
+  preparada localmente, aguardando a publicação. **Não
+  testado:** celular e web de Genildo — posição das etiquetas
+  sobre cada peça do Templo corrigido, legenda do celular e
+  toque nas etiquetas no aparelho só o olho dele prova. A
+  imagem é ilustração didática gerada, não reconstrução
+  arqueológica exata.

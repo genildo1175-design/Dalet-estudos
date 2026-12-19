@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { SanctuaryComplexId } from './contracts';
 import IMG_TABERNACULO_3D from '../../assets/images/tabernaculo/tabernaculo-3d-frontal.webp';
-import IMG_SALOMAO_3D from '../../assets/images/tabernaculo/templo-salomao-3d-frontal.webp';
+import IMG_SALOMAO_3D from '../../assets/images/tabernaculo/templo-salomao-3d-frontal-v2.webp';
 
 interface TabernacleFloorplanDiagramProps {
  selectedElementId: string;
@@ -77,29 +77,33 @@ const COMPARTIMENTOS_TABERNACULO: Compartimento3D[] = [
  { nome: 'Santo dos Santos', elementoId: 'santo-dos-santos', esquerda: '50%', topo: '6%' },
 ];
 
-// Templo de Salomão frontal em 3D (18 dez 2026, 22:30):
-// Genildo pediu a mesma posição das peças do Tabernáculo
-// também no Templo, com a imagem de pedra criada na conversa —
-// construção enorme de pedra, muros de pedra, cidade ao redor,
-// sem cerca de tecido; só o véu é de tecido. Etiquetas nas
-// mesmas posições relativas e na ordem do caminho, tocáveis,
-// abrindo a ficha; celular com número e legenda embaixo.
+// Templo de Salomão frontal em 3D (correção aprovada por
+// Genildo em 18 dez 2026, 22:47): a imagem anterior estava
+// errada, com peças em andar de cima e outras embaixo, e saiu.
+// A corrigida mantém as peças nas mesmas posições do
+// Tabernáculo, todas no mesmo chão; muda só a construção, de
+// pedra, com muros de pedra e a cidade ao redor, sem cerca de
+// tecido — só o véu é de tecido. Nome de arquivo versionado
+// (v2) para não cair no cache da imagem errada. Etiquetas nas
+// mesmas posições relativas do Tabernáculo e na ordem do
+// caminho, tocáveis, abrindo a ficha; celular com número e
+// legenda embaixo.
 const ETIQUETAS_SALOMAO: Etiqueta3D[] = [
- { numero: 1, nome: 'Portão do pátio', elementoId: 'patio-externo', esquerda: '30%', topo: '93%' },
- { numero: 2, nome: 'Altar de bronze', elementoId: 'altar-bronze', esquerda: '49%', topo: '68%' },
- { numero: 3, nome: 'Mar de fundição', elementoId: 'pia-bronze', esquerda: '33%', topo: '66%' },
- { numero: 4, nome: 'Jaquim e Boaz', elementoId: 'templo-salomao', esquerda: '70%', topo: '56%' },
- { numero: 5, nome: 'Candelabro', elementoId: 'candelabro', esquerda: '48%', topo: '38%' },
- { numero: 6, nome: 'Mesa dos pães', elementoId: 'mesa-paes', esquerda: '66%', topo: '39%' },
- { numero: 7, nome: 'Altar do incenso', elementoId: 'altar-incenso', esquerda: '58%', topo: '56%' },
- { numero: 8, nome: 'Véu', elementoId: 'veu', esquerda: '58%', topo: '47%' },
- { numero: 9, nome: 'Arca da aliança', elementoId: 'arca-alianca', esquerda: '60%', topo: '33%' },
+ { numero: 1, nome: 'Portão do pátio', elementoId: 'patio-externo', esquerda: '22%', topo: '90%' },
+ { numero: 2, nome: 'Altar de bronze', elementoId: 'altar-bronze', esquerda: '50%', topo: '91%' },
+ { numero: 3, nome: 'Mar de fundição', elementoId: 'pia-bronze', esquerda: '50%', topo: '66%' },
+ { numero: 4, nome: 'Jaquim e Boaz', elementoId: 'templo-salomao', esquerda: '72%', topo: '56%' },
+ { numero: 5, nome: 'Candelabro', elementoId: 'candelabro', esquerda: '38%', topo: '55%' },
+ { numero: 6, nome: 'Mesa dos pães', elementoId: 'mesa-paes', esquerda: '62%', topo: '56%' },
+ { numero: 7, nome: 'Altar do incenso', elementoId: 'altar-incenso', esquerda: '50%', topo: '55%' },
+ { numero: 8, nome: 'Véu', elementoId: 'veu', esquerda: '43%', topo: '39%' },
+ { numero: 9, nome: 'Arca da aliança', elementoId: 'arca-alianca', esquerda: '50%', topo: '24%' },
 ];
 
 const COMPARTIMENTOS_SALOMAO: Compartimento3D[] = [
- { nome: 'Pátio', elementoId: 'patio-externo', esquerda: '18%', topo: '62%' },
- { nome: 'Lugar Santo', elementoId: 'lugar-santo', esquerda: '46%', topo: '12%' },
- { nome: 'Santo dos Santos', elementoId: 'santo-dos-santos', esquerda: '62%', topo: '7%' },
+ { nome: 'Pátio', elementoId: 'patio-externo', esquerda: '13%', topo: '54%' },
+ { nome: 'Lugar Santo', elementoId: 'lugar-santo', esquerda: '69%', topo: '17%' },
+ { nome: 'Santo dos Santos', elementoId: 'santo-dos-santos', esquerda: '50%', topo: '6%' },
 ];
 
 // Vista frontal em 3D com nome embaixo de cada peça: um
@@ -292,7 +296,7 @@ export function TabernacleFloorplanDiagram({
     {complex === 'salomao' && (
      <VistaFrontal3D
       imagem={IMG_SALOMAO_3D}
-      alt="Templo de Salomão frontal em 3D, construção de pedra com muros de pedra e a cidade ao redor, mostrando o portão do pátio, o altar de bronze, o mar de fundição, as colunas Jaquim e Boaz, o candelabro à esquerda, a mesa dos pães à direita, o altar do incenso de frente para o véu e a arca da aliança no Santo dos Santos"
+      alt="Templo de Salomão frontal em 3D, construção de pedra com muros de pedra e a cidade ao redor, com as peças nas mesmas posições do Tabernáculo e todas no mesmo chão, mostrando o portão do pátio, o altar de bronze, o mar de fundição, as colunas Jaquim e Boaz, o candelabro à esquerda, a mesa dos pães à direita, o altar do incenso de frente para o véu e a arca da aliança no Santo dos Santos"
       etiquetas={ETIQUETAS_SALOMAO}
       compartimentos={COMPARTIMENTOS_SALOMAO}
       legenda="Vista frontal em 3D do Templo de Salomão, de pedra, com as peças nas mesmas posições do Tabernáculo. Toque no nome de cada peça para abrir a ficha dela. Ilustração didática de reconstrução, não registro arqueológico direto."

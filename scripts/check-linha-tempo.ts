@@ -1277,7 +1277,7 @@ check('lista da direita rolável até a última rota, sem corte preso',
 const tabAnimado = ler('src/dalet/tabernacle/TabernaculoAnimado.tsx');
 const tabVista = ler('src/dalet/tabernacle/TabernacleWorkspaceView.tsx');
 const tabDados = ler('src/dalet/tabernacle/tabernacleData.ts');
-const imagensTab = readdirSync('src/assets/images/tabernaculo').filter((n) => n.endsWith('.webp') && !n.startsWith('assunto-') && !n.startsWith('mini-') && n !== 'tabernaculo-3d-frontal.webp' && n !== 'templo-salomao-3d-frontal.webp');
+const imagensTab = readdirSync('src/assets/images/tabernaculo').filter((n) => n.endsWith('.webp') && !n.startsWith('assunto-') && !n.startsWith('mini-') && n !== 'tabernaculo-3d-frontal.webp' && n !== 'templo-salomao-3d-frontal-v2.webp');
 const imagensAssuntos = readdirSync('src/assets/images/tabernaculo').filter((n) => n.startsWith('assunto-') && n.endsWith('.webp'));
 check('trajeto completo: átrio, porta, altar, bacia, tenda, Lugar Santo, véu, Santo dos Santos e arca',
   ['chegada','porta','altar','bacia','entrada-tenda','lugar-santo','candelabro','mesa','incenso-veu','santo-dos-santos','arca']
@@ -1408,13 +1408,23 @@ check('etiquetas tocáveis abrem a ficha; no celular número na peça e legenda 
   tabPlanta.includes('hidden sm:inline') &&
   tabPlanta.includes('flex flex-wrap gap-1.5 sm:hidden') &&
   tabPlanta.includes('Legenda do celular'));
-check('Templo de Salomão frontal de pedra: leve, inteira e peças nas mesmas posições do Tabernáculo',
-  statSync('src/assets/images/tabernaculo/templo-salomao-3d-frontal.webp').size <= 150 * 1024 &&
-  tabPlanta.includes('templo-salomao-3d-frontal.webp') &&
+check('Templo de Salomão frontal de pedra corrigido: arquivo v2 leve, sem a imagem errada e peças nas mesmas posições do Tabernáculo',
+  statSync('src/assets/images/tabernaculo/templo-salomao-3d-frontal-v2.webp').size <= 150 * 1024 &&
+  tabPlanta.includes('templo-salomao-3d-frontal-v2.webp') &&
+  !tabPlanta.includes("templo-salomao-3d-frontal.webp'") &&
   tabPlanta.includes('Templo de Salomão frontal em 3D') &&
   tabPlanta.includes('muros de pedra') &&
+  tabPlanta.includes('todas no mesmo chão') &&
   ['Portão do pátio','Mar de fundição','Jaquim e Boaz','Pátio']
     .every((nome) => tabPlanta.includes(`nome: '${nome}'`)) &&
+  [
+    "{ numero: 2, nome: 'Altar de bronze', elementoId: 'altar-bronze', esquerda: '50%', topo: '91%' }",
+    "{ numero: 3, nome: 'Mar de fundição', elementoId: 'pia-bronze', esquerda: '50%', topo: '66%' }",
+    "{ numero: 5, nome: 'Candelabro', elementoId: 'candelabro', esquerda: '38%', topo: '55%' }",
+    "{ numero: 6, nome: 'Mesa dos pães', elementoId: 'mesa-paes', esquerda: '62%', topo: '56%' }",
+    "{ numero: 7, nome: 'Altar do incenso', elementoId: 'altar-incenso', esquerda: '50%', topo: '55%' }",
+    "{ numero: 9, nome: 'Arca da aliança', elementoId: 'arca-alianca', esquerda: '50%', topo: '24%' }",
+  ].every((etiqueta) => tabPlanta.includes(etiqueta)) &&
   (tabPlanta.match(/<VistaFrontal3D/g) ?? []).length === 2 &&
   tabPlanta.includes('ETIQUETAS_SALOMAO') && tabPlanta.includes('COMPARTIMENTOS_SALOMAO'));
 check('cards do índice com a imagem do assunto: miniatura leve, preguiçosa e inteira',
