@@ -58,6 +58,19 @@ const TempoRedencao = lazy(() =>
   import('./TempoRedencao').then((m) => ({ default: m.TempoRedencao })),
 );
 
+const FestasPrimavera = lazy(() =>
+  import('./FestasPrimavera').then((m) => ({ default: m.FestasPrimavera })),
+);
+
+const SECOES_FESTAS_PRIMAVERA = [
+  { id: 'tempos-festas-pascoa', titulo: 'Pessach — a Páscoa' },
+  { id: 'tempos-festas-azimos', titulo: 'Chag ha-Matzot — os Pães Asmos' },
+  { id: 'tempos-festas-primicias', titulo: 'Primícias e o molho do Ômer' },
+  { id: 'tempos-festas-shavuot', titulo: 'Shavuot — Semanas, Pentecostes' },
+  { id: 'tempos-festas-omer', titulo: 'Calculadora da contagem do Ômer' },
+  { id: 'tempos-festas-bibliografia', titulo: 'Bibliografia das festas de primavera' },
+];
+
 const SECOES_TEMPO_REDENCAO = [
   { id: 'tempos-redencao-origens', titulo: 'Criação, Dilúvio e Abraão' },
   { id: 'tempos-redencao-exodo', titulo: 'Êxodo e tempos determinados' },
@@ -371,6 +384,7 @@ export function CalendarWorkspaceView({
       ...(publicacaoId === 'quarto-dia' ? SECOES_QUARTO_DIA : []),
       ...(publicacaoId === 'laboratorio-astronomico' ? SECOES_LABORATORIO : []),
       ...(publicacaoId === 'tempo-redencao' ? SECOES_TEMPO_REDENCAO : []),
+      ...(publicacaoId === 'festas-senhor' ? SECOES_FESTAS_PRIMAVERA : []),
       { id: 'tempos-evidencia', titulo: 'Classificação da evidência' },
       { id: 'tempos-calendario-anual', titulo: 'Calendário anual e festas' },
       ...(fichaAberta && selectedFeast
@@ -441,6 +455,18 @@ export function CalendarWorkspaceView({
           }
         >
           <TempoRedencao hostBridge={hostBridge} />
+        </Suspense>
+      ) : null}
+
+      {publicacaoId === 'festas-senhor' ? (
+        <Suspense
+          fallback={
+            <div className="rounded-2xl border border-[#E5E3DC] bg-white p-10 text-center text-sm text-[#6B6F66] dark:border-[#323B36] dark:bg-[#1D2320] dark:text-[#A4ADA6]">
+              Carregando a Publicação IV — Festas de primavera...
+            </div>
+          }
+        >
+          <FestasPrimavera hostBridge={hostBridge} />
         </Suspense>
       ) : null}
 

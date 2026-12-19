@@ -2709,4 +2709,74 @@ check('Tempos de Deus: ids canônicos de livro na redenção',
     .every((x) => temposRedencao.includes(x)));
 
 
+
+/* DALET | OS TEMPOS DE DEUS, Publicação IV (19 dez 2026):
+   festas de primavera em artigo completo nas quatro
+   dimensões, calculadora do Ômer nos dois métodos, selo
+   por conexão e bibliografia verificável. */
+const temposPrimavera = ler('src/dalet/calendar/FestasPrimavera.tsx');
+check('Tempos de Deus: Publicação IV primavera com capítulos ancorados',
+  ['tempos-festas-pascoa','tempos-festas-azimos','tempos-festas-primicias',
+   'tempos-festas-shavuot','tempos-festas-omer']
+    .every((x) => temposPrimavera.includes(`id: '${x}'`) || temposPrimavera.includes(`id="${x}"`)) &&
+  ['tempos-festas-pascoa','tempos-festas-azimos','tempos-festas-primicias',
+   'tempos-festas-shavuot','tempos-festas-omer']
+    .every((x) => temposRevista.includes(`ancora: '${x}'`)));
+check('Tempos de Deus: primavera ligada preguiçosa só na sua publicação',
+  temposVista.includes("import('./FestasPrimavera')") &&
+  temposVista.includes("publicacaoId === 'festas-senhor'") &&
+  temposVista.includes('<FestasPrimavera hostBridge={hostBridge} />') &&
+  temposVista.includes('SECOES_FESTAS_PRIMAVERA'));
+check('Tempos de Deus: quatro festas nas quatro dimensões',
+  [...temposPrimavera.matchAll(/titulo: 'Instituição no Antigo Testamento'/g)].length === 4 &&
+  [...temposPrimavera.matchAll(/titulo: 'Significado histórico e ritual para Israel'/g)].length === 4 &&
+  [...temposPrimavera.matchAll(/titulo: 'Desenvolvimento na história judaica'/g)].length === 4 &&
+  [...temposPrimavera.matchAll(/titulo: 'Relação com Cristo e o Novo Testamento'/g)].length === 4 &&
+  ['Pessach — a Páscoa','Chag ha-Matzot','Reshit Katzir','Shavuot — a Festa das Semanas']
+    .every((x) => temposPrimavera.includes(x)));
+check('Tempos de Deus: dados de cada festa com sacrifícios de Números 28–29',
+  ['Data e mês','Duração','Elementos materiais','Alimentos',
+   'Sacrifícios (Nm 28–29)','Função sacerdotal','Contexto agrícola',
+   'Números 28:19–24','Números 28:27–30','sem harmonização silenciosa']
+    .every((x) => temposPrimavera.includes(x)));
+check('Tempos de Deus: Páscoa sem confundir Seder com Êxodo',
+  ['Seder de Pessach','não é o ritual de Êxodo 12','primogenitura',
+   "r('joa', 'João', 1, 29","r('joa', 'João', 19, 36",
+   "r('1co', '1 Coríntios', 5, 7","r('1pe', '1 Pedro', 1, 19",
+   "r('apo', 'Apocalipse', 5, 6"]
+    .every((x) => temposPrimavera.includes(x)));
+check('Tempos de Deus: Ázimos, Primícias e Shavuot com debate declarado',
+  ['pão da aflição','asmos da sinceridade e da verdade',
+   'fariseus entenderam','saduceus entenderam','Qumran',
+   "r('1co', '1 Coríntios', 15, 20","r('rut', 'Rute', 2, 23",
+   "r('ato', 'Atos', 2, 1","r('joe', 'Joel', 2, 28",
+   'Sinai–Pentecostes','nenhum texto bíblico afirma']
+    .every((x) => temposPrimavera.includes(x)));
+check('Tempos de Deus: calculadora do Ômer nos dois métodos persistida',
+  ['CalculadoraOmer','dalet-tempos-omer-metodo-v1',
+   'dalet-tempos-omer-ano-v1','dalet-tempos-omer-dia-v1',
+   'Rabínico · 16 de Nisã','Saduceu · domingo dos Ázimos',
+   'en-u-ca-hebrew','Método declarado','Limites honestos',
+   'pôr do sol da véspera','length: 50']
+    .every((x) => temposPrimavera.includes(x)) &&
+  !temposPrimavera.includes('overflow-y-auto') &&
+  !temposPrimavera.includes('max-h-'));
+check('Tempos de Deus: selo de evidência e bibliografia verificável na primavera',
+  temposPrimavera.includes('<SeloEvidencia nivel={conexao.nivel} />') &&
+  temposPrimavera.includes('hostBridge.openVerseInReader') &&
+  ['Sacha Stern','Calendars in Antiquity','James C. VanderKam',
+   'Calendars in the Dead Sea Scrolls','Michael LeFebvre',
+   'Collections, Codes, and Torah','domínio público','Fonte primária']
+    .every((x) => temposPrimavera.includes(x)));
+check('Tempos de Deus: quatro imagens próprias da primavera com lazy',
+  ['festas-pascoa.webp','festas-paes-asmos.webp','festas-primicias.webp',
+   'festas-pentecostes.webp','loading="lazy"','cordeiro vivo ao lado da mesa']
+    .every((x) => temposPrimavera.includes(x)));
+check('Tempos de Deus: ids canônicos de livro na primavera',
+  !/r\('(ecc|zec|act|luk|psa|rev|jas|jol|ezk|deut|1ki|2ki|neh|ezr|joh)'/.test(temposPrimavera) &&
+  ["r('exo', 'Êxodo'","r('lev', 'Levítico'","r('deu', 'Deuteronômio'",
+   "r('joa', 'João'","r('luc', 'Lucas'","r('rut', 'Rute'",
+   "r('joe', 'Joel'","r('ato', 'Atos'","r('apo', 'Apocalipse'"]
+    .every((x) => temposPrimavera.includes(x)));
+
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

@@ -120,7 +120,11 @@ export const PUBLICACOES_TEMPOS: PublicacaoTempos[] = [
     capitulos: [
       { titulo: 'Calendário anual: os 12 meses e as solenidades', descricao: 'Grade dos meses lunissolares, estações, ciclo agrícola e ficha de cada festa.', ancora: 'tempos-calendario-anual', vista: 'calendario' },
       { titulo: 'Linha do tempo anual das festas', descricao: 'O ano bíblico mês a mês, das chuvas às colheitas e às convocações sagradas.', ancora: 'tempos-calendario-anual', vista: 'linha_tempo' },
-      { titulo: 'Festas da primavera em artigo completo', descricao: 'Páscoa, Pães Asmos, Primícias e Pentecostes: instituição, ritual, história judaica e relação com Cristo.' },
+      { titulo: 'Pessach — a Páscoa', descricao: 'Êxodo 12, cordeiro, sangue e primogenitura, do ritual original ao Cordeiro de Deus, com selo de evidência.', ancora: 'tempos-festas-pascoa' },
+      { titulo: 'Chag ha-Matzot — os Pães Asmos', descricao: 'Sete dias sem fermento: pressa do Êxodo, pureza e os asmos da sinceridade e da verdade.', ancora: 'tempos-festas-azimos' },
+      { titulo: 'Primícias e o molho do Ômer', descricao: 'A primeira cevada movida diante do Senhor e o debate do dia da contagem, fariseus e saduceus.', ancora: 'tempos-festas-primicias' },
+      { titulo: 'Shavuot — Semanas, Pentecostes', descricao: 'Cinquenta dias até o trigo novo, Rute na respiga, Atos 2 e a ligação Sinai–Pentecostes declarada.', ancora: 'tempos-festas-shavuot' },
+      { titulo: 'Calculadora da contagem do Ômer', descricao: 'Os cinquenta dias dia a dia, nos métodos rabínico e saduceu, com método e limites declarados.', ancora: 'tempos-festas-omer' },
       { titulo: 'Festas do outono em artigo completo', descricao: 'Trombetas, Expiação e Tabernáculos, com o ritual de Levítico 16 passo a passo.' },
       { titulo: 'Sábados, anos sabáticos e jubileu', descricao: 'O ritmo de sete dias, sete anos e cinquenta anos, e as festas fora de Levítico 23 declaradas.' },
     ],
