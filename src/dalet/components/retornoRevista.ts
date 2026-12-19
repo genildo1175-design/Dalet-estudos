@@ -192,3 +192,142 @@ export function desempilharPontoLeitura(
   gravarPilhaPontos(moduleId, nova);
   return { ponto, pilha: nova };
 }
+
+/**
+ * Rolagem das revistas (correção das observações do lote 8 dos
+ * Tempos de Deus, 19 dez 2026): quem rola é sempre a área
+ * central (#dalet-workspace) e o movimento respeita
+ * prefers-reduced-motion. Só navegação: nenhuma chave nem
+ * valor guardado muda.
+ */
+
+export function comportamentoRolagemRevista(): ScrollBehavior {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ? 'auto'
+    : 'smooth';
+}
+
+/**
+ * Rola até o início de uma âncora da revista (ex.: o sumário da
+ * publicação escolhida no card). Espera dois quadros para a
+ * troca de publicação já estar desenhada; a margem de rolagem
+ * da âncora (scroll-mt-20) deixa o título abaixo da barra fixa.
+ */
+export function rolarParaAncoraRevista(id: string): void {
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      document
+        .getElementById(id)
+        ?.scrollIntoView({
+          behavior: comportamentoRolagemRevista(),
+          block: 'start',
+        });
+    }),
+  );
+}
+
+let retornoExatoEmCurso = 0;
+
+/**
+ * Volta ao ponto exato guardado (botão ↩ e retorno do Leitor).
+ * Uma rolagem só até o scrollTop guardado não basta: restaurar
+ * a publicação troca o artigo (inclusive o carregamento sob
+ * demanda) e recarrega listas, então a altura da página muda
+ * depois da rolagem — a posição era cortada pelo fim da página
+ * ainda curta ou deslocada pelo assentamento do conteúdo, e a
+ * volta parava um pouco acima do ponto. Aqui a posição é
+ * reaplicada quadro a quadro até a altura assentar, com a
+ * ancoragem de rolagem do navegador desligada só durante a
+ * volta; qualquer gesto de rolagem do usuário cancela a
+ * correção na hora e devolve o controle a ele.
+ */
+export function rolarParaPontoExatoRevista(
+  scrollTop: number,
+  opcoes?: { suave?: boolean },
+): void {
+  const area = document.getElementById('dalet-workspace');
+  if (!area) return;
+  const curso = ++retornoExatoEmCurso;
+  const suave =
+    opcoes?.suave === true && comportamentoRolagemRevista() === 'smooth';
+  const ancoragemAnterior = area.style.overflowAnchor;
+  area.style.overflowAnchor = 'none';
+
+  let cancelado = false;
+  const cancelar = () => {
+    cancelado = true;
+  };
+  const gestos: (keyof WindowEventMap)[] = [
+    'wheel',
+    'touchstart',
+    'pointerdown',
+    'keydown',
+  ];
+  gestos.forEach((gesto) =>
+    window.addEventListener(gesto, cancelar, { passive: true }),
+  );
+  const encerrar = () => {
+    gestos.forEach((gesto) => window.removeEventListener(gesto, cancelar));
+    if (curso === retornoExatoEmCurso) {
+      area.style.overflowAnchor = ancoragemAnterior;
+    }
+  };
+
+  // Um quadro para o estado restaurado desenhar antes de rolar.
+  requestAnimationFrame(() => {
+    if (cancelado || curso !== retornoExatoEmCurso) {
+      encerrar();
+      return;
+    }
+    if (suave) {
+      area.scrollTo({ top: scrollTop, behavior: 'smooth' });
+    } else {
+      area.scrollTop = scrollTop;
+    }
+
+    const inicio = performance.now();
+    let faseSuave = suave;
+    let ultimoScrollTop = area.scrollTop;
+    let quadrosParado = 0;
+    let ultimaAltura = area.scrollHeight;
+    let quadrosEstavel = 0;
+
+    const passo = () => {
+      if (cancelado || curso !== retornoExatoEmCurso) {
+        encerrar();
+        return;
+      }
+      const decorrido = performance.now() - inicio;
+      if (faseSuave) {
+        // Espera a animação chegar (ou parar, se a página ainda
+        // curta cortou o destino) antes de corrigir.
+        quadrosParado =
+          Math.abs(area.scrollTop - ultimoScrollTop) < 0.5
+            ? quadrosParado + 1
+            : 0;
+        ultimoScrollTop = area.scrollTop;
+        if (
+          Math.abs(area.scrollTop - scrollTop) <= 1 ||
+          quadrosParado >= 4 ||
+          decorrido > 1400
+        ) {
+          faseSuave = false;
+        }
+      } else {
+        if (Math.abs(area.scrollTop - scrollTop) > 0.5) {
+          area.scrollTop = scrollTop;
+        }
+        quadrosEstavel =
+          area.scrollHeight === ultimaAltura ? quadrosEstavel + 1 : 0;
+        ultimaAltura = area.scrollHeight;
+        const noPonto = Math.abs(area.scrollTop - scrollTop) <= 0.5;
+        if ((noPonto && quadrosEstavel >= 18) || decorrido > 3500) {
+          encerrar();
+          return;
+        }
+      }
+      requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  });
+}

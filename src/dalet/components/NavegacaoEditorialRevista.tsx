@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { DaletIcon } from '../ui/DaletIcons';
 import {
+  comportamentoRolagemRevista,
   desempilharPontoLeitura,
   empilharPontoLeitura,
   lerPilhaPontos,
   limparRetornoRevista,
   lerRetornoRevista,
+  rolarParaAncoraRevista,
+  rolarParaPontoExatoRevista,
   type ModuloRevista,
 } from './retornoRevista';
 
@@ -30,9 +33,7 @@ function areaDeRolagem(): HTMLElement | null {
 }
 
 function irParaSecao(id: string) {
-  document
-    .getElementById(id)
-    ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  rolarParaAncoraRevista(id);
 }
 
 export function NavegacaoEditorialRevista({
@@ -108,9 +109,9 @@ export function NavegacaoEditorialRevista({
     setPontosGuardados(pilha.length);
     if (!ponto) return;
     restaurarRef.current?.(ponto.estado);
-    window.setTimeout(() => {
-      areaDeRolagem()?.scrollTo({ top: ponto.scrollTop, behavior: 'smooth' });
-    }, 240);
+    // Ponto exato mesmo com o artigo assentando depois da
+    // restauração (ver rolarParaPontoExatoRevista).
+    rolarParaPontoExatoRevista(ponto.scrollTop, { suave: true });
   };
 
   useEffect(() => {
@@ -157,58 +158,71 @@ export function NavegacaoEditorialRevista({
 
   return (
     <>
-      <nav
-        aria-label={`Navegação da revista ${rotulo}`}
-        className="sticky top-2 z-30 overflow-hidden rounded-full border border-[#3A2E18] bg-[#14100A] shadow-lg print:hidden"
-      >
-        <div className="flex items-center gap-1 px-2 py-1.5">
-          <button
-            type="button"
-            onClick={() => irParaSecao(sumarioId)}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 text-xs font-bold text-[#F5EBD0] hover:bg-white/10 cursor-pointer"
-          >
-            <DaletIcon name="list-tree" size={16} />
-            Sumário
-          </button>
-          <span className="hidden min-w-0 flex-1 truncate px-1 text-xs text-[#C9B98F] sm:block">
-            {secaoAtual >= 0 ? secoes[secaoAtual]?.titulo : rotulo}
-          </span>
-          <span className="flex-1 sm:hidden" />
-          <button
-            type="button"
-            disabled={!anterior}
-            onClick={() => anterior && irParaSecao(anterior.id)}
-            aria-label="Seção anterior"
-            title="Seção anterior"
-            className="flex h-[44px] w-[44px] items-center justify-center rounded-full text-[#F5EBD0] hover:bg-white/10 disabled:opacity-35 cursor-pointer disabled:cursor-default"
-          >
-            <DaletIcon name="chevron-left" size={19} />
-          </button>
-          <button
-            type="button"
-            disabled={!proxima}
-            onClick={() => proxima && irParaSecao(proxima.id)}
-            aria-label="Próxima seção"
-            title="Próxima seção"
-            className="flex h-[44px] w-[44px] items-center justify-center rounded-full text-[#F5EBD0] hover:bg-white/10 disabled:opacity-35 cursor-pointer disabled:cursor-default"
-          >
-            <DaletIcon name="chevron-right" size={19} />
-          </button>
-        </div>
-        <div
-          role="progressbar"
-          aria-label="Progresso de leitura"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={Math.round(progresso * 100)}
-          className="h-[3px] bg-white/10"
+      {/*
+        Faixa opaca colada ao topo da área de rolagem (correção
+        do lote 8): sem ela, a linha de texto que passa por
+        baixo aparecia cortada na faixa fina entre o cabeçalho
+        e a barra (o respiro de 8px do antigo top-2) e nos
+        cantos arredondados da barra. A faixa tem a cor do
+        fundo da área central, cobre esse vão inteiro e o
+        -mt-2/pt-2 mantém a barra exatamente onde ela já
+        nascia; as margens negativas cobrem o respiro lateral
+        do contêiner da revista (px-4 sm:px-5 lg:px-6 nas três).
+      */}
+      <div className="dalet-linen-texture sticky top-0 z-30 -mx-4 -mt-2 bg-[var(--dalet-ivory)] px-4 pt-2 sm:-mx-5 sm:px-5 lg:-mx-6 lg:px-6 print:hidden">
+        <nav
+          aria-label={`Navegação da revista ${rotulo}`}
+          className="overflow-hidden rounded-full border border-[#3A2E18] bg-[#14100A] shadow-lg"
         >
+          <div className="flex items-center gap-1 px-2 py-1.5">
+            <button
+              type="button"
+              onClick={() => irParaSecao(sumarioId)}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 text-xs font-bold text-[#F5EBD0] hover:bg-white/10 cursor-pointer"
+            >
+              <DaletIcon name="list-tree" size={16} />
+              Sumário
+            </button>
+            <span className="hidden min-w-0 flex-1 truncate px-1 text-xs text-[#C9B98F] sm:block">
+              {secaoAtual >= 0 ? secoes[secaoAtual]?.titulo : rotulo}
+            </span>
+            <span className="flex-1 sm:hidden" />
+            <button
+              type="button"
+              disabled={!anterior}
+              onClick={() => anterior && irParaSecao(anterior.id)}
+              aria-label="Seção anterior"
+              title="Seção anterior"
+              className="flex h-[44px] w-[44px] items-center justify-center rounded-full text-[#F5EBD0] hover:bg-white/10 disabled:opacity-35 cursor-pointer disabled:cursor-default"
+            >
+              <DaletIcon name="chevron-left" size={19} />
+            </button>
+            <button
+              type="button"
+              disabled={!proxima}
+              onClick={() => proxima && irParaSecao(proxima.id)}
+              aria-label="Próxima seção"
+              title="Próxima seção"
+              className="flex h-[44px] w-[44px] items-center justify-center rounded-full text-[#F5EBD0] hover:bg-white/10 disabled:opacity-35 cursor-pointer disabled:cursor-default"
+            >
+              <DaletIcon name="chevron-right" size={19} />
+            </button>
+          </div>
           <div
-            className="h-full bg-[#DFB85C] transition-[width] duration-150"
-            style={{ width: `${Math.round(progresso * 100)}%` }}
-          />
-        </div>
-      </nav>
+            role="progressbar"
+            aria-label="Progresso de leitura"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(progresso * 100)}
+            className="h-[3px] bg-white/10"
+          >
+            <div
+              className="h-full bg-[#DFB85C] transition-[width] duration-150"
+              style={{ width: `${Math.round(progresso * 100)}%` }}
+            />
+          </div>
+        </nav>
+      </div>
 
       {pontosGuardados > 0 || mostrarTopo ? (
         <div className="fixed bottom-24 right-4 z-40 flex items-center gap-2 lg:bottom-8 print:hidden">
@@ -228,7 +242,10 @@ export function NavegacaoEditorialRevista({
             <button
               type="button"
               onClick={() =>
-                areaDeRolagem()?.scrollTo({ top: 0, behavior: 'smooth' })
+                areaDeRolagem()?.scrollTo({
+                  top: 0,
+                  behavior: comportamentoRolagemRevista(),
+                })
               }
               aria-label="Voltar ao topo da revista"
               title="Voltar ao topo"
