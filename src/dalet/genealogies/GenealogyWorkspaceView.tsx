@@ -404,7 +404,7 @@ export function GenealogyWorkspaceView({
   );
 
   return (
-    <div id="genealogias-pagina" className="space-y-5">
+    <div id="genealogias-pagina" className="mx-auto w-full max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6">
       <NavegacaoEditorialRevista
         rotulo="DALET | GENEALOGIAS"
         sumarioId="genealogias-sumario"

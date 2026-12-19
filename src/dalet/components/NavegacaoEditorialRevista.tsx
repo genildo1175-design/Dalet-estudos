@@ -159,7 +159,7 @@ export function NavegacaoEditorialRevista({
     <>
       <nav
         aria-label={`Navegação da revista ${rotulo}`}
-        className="sticky top-2 z-30 overflow-hidden rounded-full border border-[#3A2E18] bg-[#14100A]/95 shadow-lg backdrop-blur print:hidden"
+        className="sticky top-2 z-30 overflow-hidden rounded-full border border-[#3A2E18] bg-[#14100A] shadow-lg print:hidden"
       >
         <div className="flex items-center gap-1 px-2 py-1.5">
           <button
