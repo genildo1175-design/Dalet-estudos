@@ -167,6 +167,21 @@ export function SantuarioRevista({ onSelectElementById, onViewMode }: SantuarioR
     }
   }, [publicacaoId]);
 
+  // Retorno ao ponto de leitura: restaura a publicação guardada
+  // antes do salto, sem rolar por conta própria.
+  useEffect(() => {
+    const restaurar = (evento: Event) => {
+      const id = (evento as CustomEvent<string>).detail;
+      if (PUBLICACOES.some((p) => p.id === id)) setPublicacaoId(id);
+    };
+    window.addEventListener('dalet-santuario-restaurar-publicacao', restaurar);
+    return () =>
+      window.removeEventListener(
+        'dalet-santuario-restaurar-publicacao',
+        restaurar,
+      );
+  }, []);
+
   const publicacao = PUBLICACOES.find((p) => p.id === publicacaoId) ?? PUBLICACOES[0];
 
   const irParaAncora = (ancora: string) => {

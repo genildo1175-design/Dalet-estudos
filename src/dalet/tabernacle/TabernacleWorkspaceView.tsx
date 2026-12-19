@@ -287,6 +287,37 @@ export function TabernacleWorkspaceView({
         rotulo="DALET | SANTUÁRIO"
         sumarioId="santuario-sumario"
         secoes={SECOES_SANTUARIO}
+        moduleId="tabernaculo-templo"
+        capturarEstado={() => ({
+          viewMode,
+          selectedElementId: selectedElement?.id ?? null,
+          publicacaoId:
+            window.localStorage.getItem('dalet-santuario-publicacao-v1') ??
+            undefined,
+        })}
+        restaurarEstado={(estado) => {
+          const modo = estado?.viewMode;
+          if (modo === 'planta' || modo === 'comparacao' || modo === 'historico') {
+            setViewMode(modo);
+          }
+          const elementoId = estado?.selectedElementId;
+          if (typeof elementoId === 'string') {
+            const elemento = getElementById(elementoId);
+            if (elemento) {
+              buscaAlvoRef.current = elemento.id;
+              setSelectedElement(elemento);
+            }
+          } else if (elementoId === null) {
+            setSelectedElement(null);
+          }
+          if (typeof estado?.publicacaoId === 'string') {
+            window.dispatchEvent(
+              new CustomEvent('dalet-santuario-restaurar-publicacao', {
+                detail: estado.publicacaoId,
+              }),
+            );
+          }
+        }}
       />
 
       {viewMode === 'planta' && (

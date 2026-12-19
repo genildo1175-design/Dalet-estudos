@@ -409,6 +409,32 @@ export function GenealogyWorkspaceView({
         rotulo="DALET | GENEALOGIAS"
         sumarioId="genealogias-sumario"
         secoes={secoesNavegacao}
+        moduleId="genealogias-biblicas"
+        capturarEstado={() => ({
+          publicacaoId,
+          searchQuery,
+          section,
+          selectedPersonId: selectedPerson?.id ?? null,
+          inspectorOpen,
+        })}
+        restaurarEstado={(estado) => {
+          const publicacao = textoSalvo(estado, 'publicacaoId');
+          if (publicacao) setPublicacaoId(publicacao);
+          setSearchQuery(textoSalvo(estado, 'searchQuery') ?? '');
+          const secao = textoSalvo(estado, 'section');
+          if (LINEAGE_SECTION_OPTIONS.some((opcao) => opcao.id === secao)) {
+            setSection(secao as GenealogyLineageSection);
+          }
+          const pessoaId = textoSalvo(estado, 'selectedPersonId');
+          if (pessoaId) {
+            const pessoa = getPersonById(pessoaId);
+            if (pessoa) {
+              buscaAlvoRef.current = pessoa.id;
+              setSelectedPerson(pessoa);
+            }
+          }
+          setInspectorOpen(estado?.inspectorOpen === true);
+        }}
       />
 
       <GenealogiasRevista

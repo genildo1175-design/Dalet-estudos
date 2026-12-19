@@ -2463,4 +2463,27 @@ check('comparações antigas fora da revista, destinos redirecionados',
   genVista.includes('personagens nesta seleção'));
 
 
+/* Acréscimo de 19 dez 2026 (15:12): botão de retorno ao ponto
+   exato de leitura ao lado da seta de topo, nas duas revistas,
+   com pilha de retornos e restauração de publicação/ficha. */
+const navEditorialPonto = ler('src/dalet/components/NavegacaoEditorialRevista.tsx');
+const retornoPonto = ler('src/dalet/components/retornoRevista.ts');
+const santuarioRevistaPonto = ler('src/dalet/tabernacle/SantuarioRevista.tsx');
+check('botão de retorno ao ponto de leitura ao lado da seta de topo',
+  ['Voltar ao ponto onde eu estava lendo','data-sem-retorno',
+   'name="undo"','pontosGuardados','voltarAoPonto',
+   "addEventListener('click', aoClicar, true)"]
+    .every((t) => navEditorialPonto.includes(t)) &&
+  ['PontoLeitura','empilharPontoLeitura','desempilharPontoLeitura',
+   'dalet-pontos-leitura-','MAXIMO_PONTOS']
+    .every((t) => retornoPonto.includes(t)));
+check('retorno ao ponto ligado nas duas revistas com estado',
+  genVista.includes('moduleId="genealogias-biblicas"') &&
+  genVista.includes('capturarEstado') &&
+  genVista.includes('restaurarEstado') &&
+  tabVista.includes('moduleId="tabernaculo-templo"') &&
+  tabVista.includes('capturarEstado') &&
+  tabVista.includes('dalet-santuario-restaurar-publicacao') &&
+  santuarioRevistaPonto.includes('dalet-santuario-restaurar-publicacao'));
+
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

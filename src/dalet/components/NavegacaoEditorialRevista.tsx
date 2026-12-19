@@ -1,6 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { DaletIcon } from '../ui/DaletIcons';
 import {
+  desempilharPontoLeitura,
+  empilharPontoLeitura,
+  lerPilhaPontos,
   limparRetornoRevista,
   lerRetornoRevista,
   type ModuloRevista,
@@ -36,14 +39,79 @@ export function NavegacaoEditorialRevista({
   rotulo,
   sumarioId,
   secoes,
+  moduleId,
+  capturarEstado,
+  restaurarEstado,
 }: {
   rotulo: string;
   sumarioId: string;
   secoes: SecaoEditorial[];
+  moduleId: ModuloRevista;
+  /** Estado vivo da revista (publicação, ficha, modo) no ponto. */
+  capturarEstado?: () => Record<string, unknown>;
+  restaurarEstado?: (estado?: Record<string, unknown>) => void;
 }) {
   const [progresso, setProgresso] = useState(0);
   const [secaoAtual, setSecaoAtual] = useState(-1);
   const [mostrarTopo, setMostrarTopo] = useState(false);
+  const [pontosGuardados, setPontosGuardados] = useState(
+    () => lerPilhaPontos(moduleId).length,
+  );
+  const capturarRef = useRef(capturarEstado);
+  capturarRef.current = capturarEstado;
+  const restaurarRef = useRef(restaurarEstado);
+  restaurarRef.current = restaurarEstado;
+
+  // Ponto exato de leitura (pedido de Genildo, 19 dez 2026):
+  // qualquer clique dentro da revista que faça a página saltar
+  // para outro ponto — capítulo, sumário, nome, ficha, peça,
+  // marcador, continuar lendo, seta de topo — guarda antes o
+  // ponto onde ele estava, com o estado da revista naquele
+  // momento. Clique que não move a página (abrir a janela do
+  // versículo, por exemplo) não guarda nada, sem duplicar o
+  // retorno exato que a janela já tem.
+  useEffect(() => {
+    const area = areaDeRolagem();
+    if (!area) return;
+    let vigia = 0;
+    const aoClicar = (evento: Event) => {
+      const alvo = evento.target as HTMLElement | null;
+      if (alvo?.closest('[data-sem-retorno], input, select, textarea')) {
+        return;
+      }
+      const ponto = {
+        scrollTop: area.scrollTop,
+        estado: capturarRef.current?.(),
+        criadoEm: Date.now(),
+      };
+      window.clearInterval(vigia);
+      let tentativas = 0;
+      vigia = window.setInterval(() => {
+        tentativas += 1;
+        if (Math.abs(area.scrollTop - ponto.scrollTop) > 180) {
+          window.clearInterval(vigia);
+          setPontosGuardados(empilharPontoLeitura(moduleId, ponto).length);
+        } else if (tentativas >= 16) {
+          window.clearInterval(vigia);
+        }
+      }, 100);
+    };
+    area.addEventListener('click', aoClicar, true);
+    return () => {
+      window.clearInterval(vigia);
+      area.removeEventListener('click', aoClicar, true);
+    };
+  }, [moduleId]);
+
+  const voltarAoPonto = () => {
+    const { ponto, pilha } = desempilharPontoLeitura(moduleId);
+    setPontosGuardados(pilha.length);
+    if (!ponto) return;
+    restaurarRef.current?.(ponto.estado);
+    window.setTimeout(() => {
+      areaDeRolagem()?.scrollTo({ top: ponto.scrollTop, behavior: 'smooth' });
+    }, 240);
+  };
 
   useEffect(() => {
     const area = areaDeRolagem();
@@ -142,18 +210,34 @@ export function NavegacaoEditorialRevista({
         </div>
       </nav>
 
-      {mostrarTopo ? (
-        <button
-          type="button"
-          onClick={() =>
-            areaDeRolagem()?.scrollTo({ top: 0, behavior: 'smooth' })
-          }
-          aria-label="Voltar ao topo da revista"
-          title="Voltar ao topo"
-          className="fixed bottom-24 right-4 z-40 flex h-[48px] w-[48px] items-center justify-center rounded-full border border-[#C69B3A] bg-[#14100A] text-[#DFB85C] shadow-xl hover:bg-[#241B0C] cursor-pointer lg:bottom-8 print:hidden"
-        >
-          <DaletIcon name="chevron-up" size={22} />
-        </button>
+      {pontosGuardados > 0 || mostrarTopo ? (
+        <div className="fixed bottom-24 right-4 z-40 flex items-center gap-2 lg:bottom-8 print:hidden">
+          {pontosGuardados > 0 ? (
+            <button
+              type="button"
+              data-sem-retorno
+              onClick={voltarAoPonto}
+              aria-label="Voltar ao ponto onde eu estava lendo"
+              title="Voltar ao ponto onde eu estava lendo"
+              className="flex h-[48px] w-[48px] items-center justify-center rounded-full border border-[#C69B3A] bg-[#14100A] text-[#DFB85C] shadow-xl hover:bg-[#241B0C] cursor-pointer"
+            >
+              <DaletIcon name="undo" size={21} />
+            </button>
+          ) : null}
+          {mostrarTopo ? (
+            <button
+              type="button"
+              onClick={() =>
+                areaDeRolagem()?.scrollTo({ top: 0, behavior: 'smooth' })
+              }
+              aria-label="Voltar ao topo da revista"
+              title="Voltar ao topo"
+              className="flex h-[48px] w-[48px] items-center justify-center rounded-full border border-[#C69B3A] bg-[#14100A] text-[#DFB85C] shadow-xl hover:bg-[#241B0C] cursor-pointer"
+            >
+              <DaletIcon name="chevron-up" size={22} />
+            </button>
+          ) : null}
+        </div>
       ) : null}
     </>
   );

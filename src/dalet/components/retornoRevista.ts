@@ -106,3 +106,85 @@ export function lerEstadoRevista(
     return undefined;
   }
 }
+
+/**
+ * Pilha de pontos de leitura dentro da revista (pedido de
+ * Genildo, 19 dez 2026): ao clicar em algo do texto e a página
+ * saltar para outro ponto, o ponto exato anterior fica guardado;
+ * o botão ao lado da seta de topo volta exatamente para onde ele
+ * estava, passo a passo quando houve mais de um salto. Só nesta
+ * sessão, uma pilha por revista, sem duplicar o retorno exato da
+ * janela flutuante do versículo nem o retorno do Leitor.
+ */
+
+export interface PontoLeitura {
+  scrollTop: number;
+  estado?: Record<string, unknown>;
+  criadoEm: number;
+}
+
+const MAXIMO_PONTOS = 20;
+
+function chavePontos(moduleId: ModuloRevista): string {
+  return `dalet-pontos-leitura-${moduleId}-v1`;
+}
+
+export function lerPilhaPontos(moduleId: ModuloRevista): PontoLeitura[] {
+  try {
+    const bruto = window.sessionStorage.getItem(chavePontos(moduleId));
+    if (!bruto) return [];
+    const lista = JSON.parse(bruto) as unknown;
+    if (!Array.isArray(lista)) return [];
+    return lista.filter(
+      (item): item is PontoLeitura =>
+        Boolean(item) &&
+        typeof item === 'object' &&
+        typeof (item as PontoLeitura).scrollTop === 'number',
+    );
+  } catch {
+    return [];
+  }
+}
+
+function gravarPilhaPontos(
+  moduleId: ModuloRevista,
+  pilha: PontoLeitura[],
+): void {
+  try {
+    window.sessionStorage.setItem(
+      chavePontos(moduleId),
+      JSON.stringify(pilha.slice(-MAXIMO_PONTOS)),
+    );
+  } catch {
+    /* sem armazenamento, a pilha continua na tela */
+  }
+}
+
+export function empilharPontoLeitura(
+  moduleId: ModuloRevista,
+  ponto: PontoLeitura,
+): PontoLeitura[] {
+  const pilha = lerPilhaPontos(moduleId);
+  const ultimo = pilha[pilha.length - 1];
+  if (
+    ultimo &&
+    Math.abs(ultimo.scrollTop - ponto.scrollTop) < 4 &&
+    JSON.stringify(ultimo.estado ?? null) ===
+      JSON.stringify(ponto.estado ?? null)
+  ) {
+    return pilha;
+  }
+  const nova = [...pilha, ponto].slice(-MAXIMO_PONTOS);
+  gravarPilhaPontos(moduleId, nova);
+  return nova;
+}
+
+export function desempilharPontoLeitura(
+  moduleId: ModuloRevista,
+): { ponto: PontoLeitura | null; pilha: PontoLeitura[] } {
+  const pilha = lerPilhaPontos(moduleId);
+  const ponto = pilha[pilha.length - 1] ?? null;
+  const nova = pilha.slice(0, -1);
+  gravarPilhaPontos(moduleId, nova);
+  return { ponto, pilha: nova };
+}
