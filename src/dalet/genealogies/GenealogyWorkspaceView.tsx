@@ -18,6 +18,7 @@ import {
 import { AdaoNoe } from './AdaoNoe';
 import { NoeAbraao } from './NoeAbraao';
 import { AbraaoPatriarcas } from './AbraaoPatriarcas';
+import { ReisIsraelJuda } from './ReisIsraelJuda';
 import { GENEALOGY_COMPARISONS } from './genealogyData';
 import { getPersonById } from './genealogyProvider';
 import type {
@@ -329,6 +330,14 @@ export function GenealogyWorkspaceView({
             { id: 'genealogias-abraao-patriarcas-curiosidades', titulo: 'Primogenitura e direito familiar' },
           ]
         : []),
+      ...(publicacaoId === 'reis-israel-juda'
+        ? [
+            { id: 'genealogias-reis-artigo', titulo: 'Reis de Israel e de Judá: artigo' },
+            { id: 'genealogias-reis-arvores', titulo: 'Árvores dos dois reinos' },
+            { id: 'genealogias-reis-tabelas', titulo: 'Tabelas de reinado' },
+            { id: 'genealogias-reis-sucessao', titulo: 'Descendência × sucessão' },
+          ]
+        : []),
       { id: 'genealogias-busca', titulo: 'Busca e linhagens' },
       { id: 'genealogias-arvore', titulo: 'Árvore genealógica' },
       ...(inspectorOpen && selectedPerson
@@ -368,6 +377,10 @@ export function GenealogyWorkspaceView({
 
       {publicacaoId === 'abraao-patriarcas' ? (
         <AbraaoPatriarcas hostBridge={hostBridge} />
+      ) : null}
+
+      {publicacaoId === 'reis-israel-juda' ? (
+        <ReisIsraelJuda hostBridge={hostBridge} />
       ) : null}
 
       <section

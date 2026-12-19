@@ -117,11 +117,11 @@ export const PUBLICACOES_GENEALOGIAS: PublicacaoGenealogias[] = [
     legenda:
       'A casa de Davi e os dois reinos — ilustração a partir de Samuel, Reis e Crônicas.',
     capitulos: [
+      { titulo: 'Artigo: de Davi ao exílio', descricao: 'Jessé, Davi, Salomão e Natã, a divisão, as casas do Norte, Atalia e Joás, Ezequias, Josias, Jeconias e Zedequias.', ancora: 'genealogias-reis-artigo' },
       { titulo: 'Árvore da casa de Davi', descricao: 'Jessé, Davi, Salomão e os descendentes já fichados até Zorobabel.', secao: 'casa_davi', ancora: 'genealogias-arvore' },
-      { titulo: 'Linhagem dos reis do Norte', descricao: 'Israel depois da divisão: dinastias, sucessões e reis sem sucessor direto.' },
-      { titulo: 'Linhagem dos reis do Sul', descricao: 'Judá de Roboão a Zedequias, com Atalia, Joás, Ezequias e Josias.' },
-      { titulo: 'Tabelas de reinado', descricao: 'Parentesco, duração do reinado e divergências de cronologia declaradas.' },
-      { titulo: 'Descendência × sucessão ao trono', descricao: 'Família e política nem sempre andam juntas na sucessão real.' },
+      { titulo: 'Árvores dos dois reinos', descricao: 'Norte e Sul linhagem por linhagem, clicáveis até a ficha de cada rei.', ancora: 'genealogias-reis-arvores' },
+      { titulo: 'Tabelas de reinado', descricao: 'Parentesco, sucessão, duração do reinado e divergências Reis × Crônicas declaradas.', ancora: 'genealogias-reis-tabelas' },
+      { titulo: 'Descendência × sucessão ao trono', descricao: 'Família e política nem sempre andam juntas: golpes, usurpação e reis nomeados por estrangeiros.', ancora: 'genealogias-reis-sucessao' },
     ],
   },
   {

@@ -2134,4 +2134,56 @@ check('publicação III ligada ao sumário e à navegação, capítulos fora do 
   genVista.includes("publicacaoId === 'abraao-patriarcas'"));
 
 
+
+/* DALET | GENEALOGIAS, lote 5 (19 dez 2026): Publicação IV —
+   reis de Israel e de Judá, duas árvores, tabelas e sucessão. */
+const genReis = ler('src/dalet/genealogies/ReisIsraelJuda.tsx');
+check('reis de Israel e de Judá: artigo completo de Davi ao exílio',
+  ['Jessé e Davi: o filho mais novo','Salomão e Natã: dois filhos',
+   'Roboão e Jeroboão: a divisão do reino','O Reino do Norte: nove casas',
+   'O Reino do Sul: a casa de Davi, Atalia','Ezequias, Manassés e Josias',
+   'Jeconias, Zedequias e o exílio','genealogias-reis-artigo',
+   'jesse-davi-samuel.webp','divisao-do-reino.webp','josias-livro-da-lei.webp']
+    .every((t) => genReis.includes(t)) &&
+  ['jesse-davi-samuel.webp','divisao-do-reino.webp','josias-livro-da-lei.webp']
+    .every((img) => statSync(`src/assets/images/genealogias/${img}`).size <= 150 * 1024) &&
+  [...genReis.matchAll(/r\('([a-z0-9]+)',/g)].length >= 60 &&
+  [...genReis.matchAll(/r\('([a-z0-9]+)',/g)]
+    .every((m) => idsLivrosValidos.has(m[1])));
+check('duas árvores separadas, clicáveis até a ficha de cada rei',
+  ['genealogias-reis-arvores','Reino do Norte · Israel','Reino do Sul · Judá',
+   'genealogias-reis-ficha','dalet-genealogias-rei-v1','aria-pressed',
+   'Parentesco','Sucessão ao trono','Duração do reinado']
+    .every((t) => genReis.includes(t)) &&
+  ['jeroboao-1','nadabe','baasa','ela','zinri','onri','acabe','acazias-norte',
+   'jorao-norte','jeu','jeoacaz-norte','jeoas-norte','jeroboao-2',
+   'zacarias-norte','salum','menaem','pecaias','peca','oseias-rei']
+    .every((id) => genReis.includes(`id: '${id}'`)) &&
+  ['davi-rei','salomao-rei','roboao','abias','asa','josafa','jorao-sul',
+   'acazias-sul','atalia','joas-sul','amazias','uzias','jotao','acaz',
+   'ezequias','manasses','amom','josias','jeoacaz-sul','jeoiaquim',
+   'jeconias-rei','zedequias']
+    .every((id) => genReis.includes(`id: '${id}'`)));
+check('tabelas com parentesco, sucessão e duração, sem data absoluta como certeza',
+  ['genealogias-reis-tabelas','dezenove reis',
+   'nenhuma data absoluta é','apresentada como certeza',
+   'Co-regências e sincronismos','sm:hidden']
+    .every((t) => genReis.includes(t)));
+check('descendência × sucessão, sem sucessor direto e divergências declaradas',
+  ['genealogias-reis-sucessao',
+   'Descendência familiar × sucessão política ao trono',
+   'Reis sem sucessor direto: onde a linha quebra',
+   'Reis × Crônicas: divergências declaradas, sem correção silenciosa',
+   'Única a reinar em Judá sem ser descendente de Davi',
+   '42 no texto hebraico de 2 Crônicas 22:2',
+   '8 no texto hebraico de 2 Crônicas 36:9']
+    .every((t) => genReis.includes(t)));
+check('publicação IV ligada ao sumário e à navegação, capítulos fora do em breve',
+  ['genealogias-reis-artigo','genealogias-reis-arvores',
+   'genealogias-reis-tabelas','genealogias-reis-sucessao']
+    .every((a) => genRevista.includes(`ancora: '${a}'`) &&
+      genVista.includes(`id: '${a}'`)) &&
+  genVista.includes('<ReisIsraelJuda hostBridge={hostBridge} />') &&
+  genVista.includes("publicacaoId === 'reis-israel-juda'"));
+
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);
