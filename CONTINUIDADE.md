@@ -7016,3 +7016,37 @@ Preparado localmente, sem publicar, a pedido de Genildo.
   toque nas etiquetas no aparelho só o olho dele prova. A
   imagem é ilustração didática gerada, não reconstrução
   arqueológica exata.
+
+## Referência do Tabernáculo abre o texto bíblico (18 dez 2026, 23:06, preparado localmente)
+
+- Print da web de Genildo: na animação, o botão da referência no
+  canto direito de cada parada (ex.: "Êxodo 27:1" no Altar do
+  holocausto) não direcionava à página do texto bíblico.
+- Causa: a ponte do módulo (`TabernaculoTemploModule.tsx`)
+  navegava para o Leitor **sem destino tipado** — o Leitor abria
+  na última posição salva, não na passagem tocada — e ainda abria
+  o painel de contexto por cima do texto. Os ids de livro das
+  paradas e fichas já estavam no padrão do aplicativo
+  (`exo`, `lev`, `heb` etc.), conferidos um a um contra os 66
+  livros.
+- Correção na ponte única, que serve as 11 paradas da animação,
+  as referências das fichas dos assuntos e as do
+  histórico/comparação: navega com `abrirVersiculo(bookId,
+  chapter, verse)` de `core/destinos.ts` (o Leitor abre no livro,
+  capítulo e versículo certos e rola até o versículo), sai da
+  tela cheia da animação antes de trocar de tela e não abre
+  painel de contexto sobre o texto. Etiquetas clicáveis das
+  imagens frontais continuam abrindo a ficha da peça, como
+  aprovado. Sem funcionalidade duplicada.
+- Arquivos: `src/dalet/modules/TabernaculoTemploModule.tsx`,
+  `scripts/check-linha-tempo.ts` (3 verificações novas, 232 no
+  total) e este registro. Sem `package-lock`/`dist`/
+  `node_modules` nas mudanças da etapa.
+- **Provas e limites honestos:** `npm run check` inteiro verde.
+  Preparado localmente, aguardando aprovação dele para
+  publicar; nada enviado ao GitHub, sem deploy e sem SQL nesta
+  etapa. **Não testado:** celular e web de Genildo — tocar na
+  referência em cada parada, nas fichas e dentro da tela cheia
+  só o olho dele prova. A edição aberta é a padrão do destino
+  tipado (ARC), como nas demais aberturas de versículo do
+  aplicativo.

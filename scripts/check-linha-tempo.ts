@@ -1441,4 +1441,35 @@ check('comparação de escala sem corte no celular',
   tabPlanta.includes('sm:grid-cols-[150px_1fr_130px]') &&
   !tabPlanta.includes('grid-cols-[150px_1fr_130px] items-center gap-3'));
 
+/* Referência da animação não abria o texto (print da web de
+   Genildo, 18 dez 2026, 23:06): a ponte do módulo navegava para
+   o Leitor sem destino tipado e abria o painel de contexto por
+   cima. Agora livro, capítulo e versículo vão no destino, a
+   tela cheia sai antes e nenhum painel cobre o texto. A ponte é
+   única: animação, fichas e histórico passam por ela. */
+const tabModulo = ler('src/dalet/modules/TabernaculoTemploModule.tsx');
+const livrosBiblicos = ler('src/dalet/core/biblicalBooks.ts');
+const idsLivrosValidos = new Set(
+  [...livrosBiblicos.matchAll(/\{ id: '([a-z0-9]+)', order:/g)].map((m) => m[1]),
+);
+const refsTabernaculo = [...`${tabAnimado}\n${tabDados}`.matchAll(
+  /bookId: '([a-z0-9]+)', bookName: '[^']+', chapter: (\d+), verse: (\d+)/g,
+)];
+check('referência abre o Leitor no versículo: destino tipado, sem painel por cima, saindo da tela cheia',
+  tabModulo.includes("import { abrirVersiculo } from '../core/destinos'") &&
+  tabModulo.includes("onNavigateModule('leitura-biblica', abrirVersiculo(bookId, chapter, verse))") &&
+  !tabModulo.includes('onOpenContextPanel') &&
+  tabModulo.includes('Passagem aberta a partir de') &&
+  tabModulo.includes('document.exitFullscreen()'));
+check('ponte única: animação, fichas e histórico usam a mesma abertura de referência',
+  tabAnimado.includes('hostBridge.openVerseInReader({') &&
+  tabPainel.includes('hostBridge.openVerseInReader({') &&
+  tabComparacao.includes('hostBridge.openVerseInReader({') &&
+  tabVista.includes('hostBridge={hostBridge}'));
+check('todas as referências da página com id de livro do padrão do aplicativo',
+  idsLivrosValidos.size === 66 &&
+  refsTabernaculo.length >= 60 &&
+  refsTabernaculo.every((m) => idsLivrosValidos.has(m[1]) && Number(m[2]) >= 1 && Number(m[3]) >= 1) &&
+  tabAnimado.includes("bookId: 'exo', bookName: 'Êxodo', chapter: 27, verse: 1"));
+
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);
