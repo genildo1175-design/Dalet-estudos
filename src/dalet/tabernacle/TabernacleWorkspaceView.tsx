@@ -51,6 +51,26 @@ export function TabernacleWorkspaceView({
   // Alvo da busca universal: a recarga não pode substituí-lo.
   const buscaAlvoRef = useRef<string | null>(null);
 
+  // Uma rolagem só (prints da web de Genildo, 19 dez 2026): a
+  // área central do aplicativo já rola por dentro
+  // (main#dalet-workspace, overflow-y-auto) e a janela também
+  // ganhava a barra dela ao lado, prendendo a leitura entre
+  // duas rolagens. Enquanto esta página está aberta, a janela
+  // fica travada e só a rolagem normal da página anda; ao sair,
+  // o estado anterior da janela volta como estava.
+  useEffect(() => {
+    const html = document.documentElement;
+    const body = document.body;
+    const anteriorHtml = html.style.overflowY;
+    const anteriorBody = body.style.overflowY;
+    html.style.overflowY = 'hidden';
+    body.style.overflowY = 'hidden';
+    return () => {
+      html.style.overflowY = anteriorHtml;
+      body.style.overflowY = anteriorBody;
+    };
+  }, []);
+
   useEffect(() => {
     let active = true;
     setLoading(true);
@@ -60,12 +80,15 @@ export function TabernacleWorkspaceView({
       .then((slice) => {
         if (!active) return;
         setDataset(slice);
+        // Nenhuma ficha antiga aberta por padrão (19 dez 2026):
+        // a resposta de cada peça aparece quando o usuário clica
+        // nela na planta interativa, sem ocupar a página antes.
         setSelectedElement((prev) => {
           if (prev && prev.id === buscaAlvoRef.current) return prev;
           if (prev && slice.elements.some((el) => el.id === prev.id)) {
             return slice.elements.find((el) => el.id === prev.id) ?? prev;
           }
-          return slice.elements[0] ?? null;
+          return null;
         });
       })
       .finally(() => {
@@ -78,6 +101,21 @@ export function TabernacleWorkspaceView({
   }, [provider]);
 
   const handleSelectElementById = (id: string) => {
+    // Assunto antigo “Altar de Bronze (Holocaustos)” removido
+    // (19 dez 2026): o clique no altar da planta não fica sem
+    // resposta — vai ao conteúdo correspondente da revista, a
+    // Enciclopédia dos Sacrifícios, sem duplicar a ficha antiga.
+    if (id === 'altar-bronze') {
+      setViewMode('planta');
+      window.setTimeout(
+        () =>
+          document
+            .getElementById('santuario-enciclopedia-sacrificios')
+            ?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+        60,
+      );
+      return;
+    }
     const found =
       dataset?.elements.find((el) => el.id === id) ?? getElementById(id);
     if (found) {
@@ -90,6 +128,10 @@ export function TabernacleWorkspaceView({
   useEffect(() => {
     if (initialDestino?.tipo !== 'elemento') return;
     const id = initialDestino.id;
+    if (id === 'altar-bronze') {
+      handleSelectElementById(id);
+      return;
+    }
     const alvo = getElementById(id);
     if (!alvo) return;
     buscaAlvoRef.current = id;
@@ -176,10 +218,7 @@ export function TabernacleWorkspaceView({
   return (
     <div id="santuario-pagina" className="mx-auto w-full max-w-[1440px] space-y-4 px-4 py-3 sm:px-5 sm:py-4 lg:px-6">
       {viewMode === 'planta' && (
-        <TabernaculoAnimado
-          hostBridge={hostBridge}
-          onSelectElementById={handleSelectElementById}
-        />
+        <TabernaculoAnimado hostBridge={hostBridge} />
       )}
 
       {cabecalho}

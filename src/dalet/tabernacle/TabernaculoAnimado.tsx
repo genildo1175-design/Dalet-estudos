@@ -15,8 +15,10 @@ import IMG_ARCA from '../../assets/images/tabernaculo/arca-alianca.webp';
 /**
  * Trajeto animado do sacerdote pelo Tabernáculo (18 dez 2026).
  * Leve por camadas: só a cena atual e a próxima carregam; sem vídeo.
- * Cada parada abre a ficha que já existe na página (sem duplicar
- * conteúdo) e as referências abrem no Leitor pela ponte do módulo.
+ * Banner animado do começo da página (19 dez 2026): sem botão
+ * de detalhes da peça; ficam cena, título, texto da parada,
+ * referência clicável, controles e chips. Quem leva à resposta
+ * de cada peça é a planta interativa, logo abaixo na revista.
  */
 
 interface ParadaTrajeto {
@@ -161,10 +163,9 @@ const DURACAO_PARADA_MS = 7000;
 
 interface TabernaculoAnimadoProps {
   hostBridge: TabernacleHostBridge;
-  onSelectElementById: (id: string) => void;
 }
 
-export function TabernaculoAnimado({ hostBridge, onSelectElementById }: TabernaculoAnimadoProps) {
+export function TabernaculoAnimado({ hostBridge }: TabernaculoAnimadoProps) {
   const [indice, setIndice] = useState(0);
   const [progresso, setProgresso] = useState(0);
   const [velocidade, setVelocidade] = useState(() => {
@@ -398,13 +399,6 @@ export function TabernaculoAnimado({ hostBridge, onSelectElementById }: Tabernac
           </h2>
         </div>
         <div className="flex shrink-0 flex-wrap gap-[8px]">
-          <button
-            type="button"
-            onClick={() => onSelectElementById(parada.elementoId)}
-            className="rounded-full border border-[#A6843E]/70 bg-[#A6843E]/10 px-[12px] py-[6px] text-[12px] font-semibold transition-colors hover:bg-[#A6843E]/20 cursor-pointer dark:border-amber-300/60 dark:bg-amber-300/10 dark:text-amber-100 dark:hover:bg-amber-300/20"
-          >
-            Detalhes desta peça
-          </button>
           <button
             type="button"
             onClick={() =>

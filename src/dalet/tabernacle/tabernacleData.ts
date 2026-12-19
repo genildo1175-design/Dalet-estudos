@@ -13,8 +13,6 @@ import type {
 // sem baixar a imagem grande de todos de uma vez.
 import IMG_PATIO from '../../assets/images/tabernaculo/assunto-patio-externo.webp';
 import MINI_PATIO from '../../assets/images/tabernaculo/mini-assunto-patio-externo.webp';
-import IMG_ALTAR_BRONZE from '../../assets/images/tabernaculo/assunto-altar-bronze.webp';
-import MINI_ALTAR_BRONZE from '../../assets/images/tabernaculo/mini-assunto-altar-bronze.webp';
 import IMG_PIA from '../../assets/images/tabernaculo/assunto-pia-bronze.webp';
 import MINI_PIA from '../../assets/images/tabernaculo/mini-assunto-pia-bronze.webp';
 import IMG_LUGAR_SANTO from '../../assets/images/tabernaculo/assunto-lugar-santo.webp';
@@ -39,7 +37,7 @@ import IMG_HERODES from '../../assets/images/tabernaculo/assunto-templo-herodes.
 import MINI_HERODES from '../../assets/images/tabernaculo/mini-assunto-templo-herodes.webp';
 
 /**
- * Catálogo completo dos 13 elementos solicitados para Tabernáculo e Templos,
+ * Catálogo dos 12 elementos solicitados para Tabernáculo e Templos,
  * diferenciando rigorosamente dados textuais bíblicos, fontes históricas/arqueológicas
  * e reconstruções didáticas hipotéticas.
  */
@@ -81,44 +79,8 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
     ],
   },
   {
-    id: 'altar-bronze',
-    orderNumber: 2,
-    name: 'Altar de Bronze (Holocaustos)',
-    hebrewTerm: 'מִזְבַּח הָעֹלָה / מִזְבַּח הַנְּחֹשֶׁת',
-    transliteration: 'Mizbaḥ hā-ʿŌlāh / Mizbaḥ ha-Nəḥōšet',
-    category: 'objetos',
-    categoryLabel: 'Mobiliário do Pátio',
-    complexIds: ['tabernaculo', 'salomao', 'pos_exilico', 'herodes'],
-    zoneLabel: 'Pátio Externo (Entrada Oriental)',
-    biblicalDimensions: '5 × 5 × 3 côvados (Tabernáculo); 20 × 20 × 10 côvados (Salomão, 2 Cr 4:1)',
-    metricApprox: 'aprox. 2,25 × 2,25 × 1,35 m (Tabernáculo) | 9 × 9 × 4,5 m (Salomão)',
-    materials: [
-      'Madeira de acácia (Tabernáculo)',
-      'Revestimento integral de bronze (cobre/liga de bronze)',
-      'Grelha em forma de rede de bronze, argolas e varais de transporte',
-      'Pedras não lavradas (altar pós-exílico / herodiano segundo tradições)',
-    ],
-    liturgicalFunction:
-      'Ponto central da reconciliação sacrificial no pátio: recebia holocaustos contínuos (tāmîd manhã e tarde), ofertas pacíficas, de cereais, pelo pecado e pela culpa, com aspersão de sangue na base e nos quatro chifres.',
-    textualData:
-      'Êxodo 27:1–8 descreve estrutura oca com quatro pontas ("chifres") nos cantos e grelha metálica a meia altura. Em 2 Crônicas 4:1 o altar salomônico mede 20 × 20 × 10 côvados.',
-    archaeologicalAndHistoricalContext:
-      'Altares de pedra com quatro chifres nos cantos são amplamente atestados na arqueologia da Idade do Ferro na região de Israel e Judá (ex.: Tel Beer-Sheva e Tel Arad), corroborando a morfologia geral dos "chifres do altar" mencionada no texto bíblico.',
-    hypotheticalReconstructions:
-      'Se a cavidade do altar portátil de Êxodo 27 era preenchida com terra/pedras (cf. Êx 20:24) durante o acampamento ou sustentada por rampa específica é uma dedução interpretativa, não detalhada explicitamente.',
-    didacticImageUrl: IMG_ALTAR_BRONZE,
-    cardImageUrl: MINI_ALTAR_BRONZE,
-    didacticImageCaption:
-      'O altar de bronze com seus quatro chifres, fogo e fumaça, logo depois da porta do átrio.',
-    references: [
-      { bookId: 'exo', bookName: 'Êxodo', chapter: 27, verse: 1, note: 'Projeto do altar de madeira revestido de bronze' },
-      { bookId: 'lev', bookName: 'Levítico', chapter: 1, verse: 5, note: 'Aspersão de sangue ao redor do altar' },
-      { bookId: '2cr', bookName: '2 Crônicas', chapter: 4, verse: 1, note: 'Ampliação no Templo de Salomão' },
-    ],
-  },
-  {
     id: 'pia-bronze',
-    orderNumber: 3,
+    orderNumber: 2,
     name: 'Pia de Bronze (Bacia / Mar de Fundição)',
     hebrewTerm: 'כִּיּוֹר נְחֹשֶׁת',
     transliteration: 'Kiyyôr Nəḥōšet',
@@ -153,7 +115,7 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
   },
   {
     id: 'lugar-santo',
-    orderNumber: 4,
+    orderNumber: 3,
     name: 'Lugar Santo (Hêkāl)',
     hebrewTerm: 'הַקֹּדֶשׁ / הֵיכָל',
     transliteration: 'Ha-Qōdeš / Hêkāl',
@@ -187,7 +149,7 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
   },
   {
     id: 'candelabro',
-    orderNumber: 5,
+    orderNumber: 4,
     name: 'Candelabro de Ouro (Menorá)',
     hebrewTerm: 'מְנוֹרַת זָהָב',
     transliteration: 'Mənôrat Zāhāb',
@@ -222,7 +184,7 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
   },
   {
     id: 'mesa-paes',
-    orderNumber: 6,
+    orderNumber: 5,
     name: 'Mesa dos Pães da Proposição',
     hebrewTerm: 'שֻׁלְחַן לֶחֶם הַפָּנִים',
     transliteration: 'Šulḥan Leḥem ha-Pānîm',
@@ -258,7 +220,7 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
   },
   {
     id: 'altar-incenso',
-    orderNumber: 7,
+    orderNumber: 6,
     name: 'Altar de Incenso (Altar de Ouro)',
     hebrewTerm: 'מִזְבַּח הַקְּטֹרֶת / מִזְבַּח הַזָּהָב',
     transliteration: 'Mizbaḥ ha-Qəṭōret / Mizbaḥ ha-Zāhāb',
@@ -294,7 +256,7 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
   },
   {
     id: 'veu',
-    orderNumber: 8,
+    orderNumber: 7,
     name: 'Véu (Pārōḵet)',
     hebrewTerm: 'פָּרֹכֶת',
     transliteration: 'Pārōḵet',
@@ -330,7 +292,7 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
   },
   {
     id: 'santo-dos-santos',
-    orderNumber: 9,
+    orderNumber: 8,
     name: 'Santo dos Santos (Dəbîr)',
     hebrewTerm: 'קֹדֶשׁ הַקֳּדָשִׁים / דְּבִיר',
     transliteration: 'Qōdeš ha-Qŏdāšîm / Dəbîr',
@@ -365,7 +327,7 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
   },
   {
     id: 'arca-alianca',
-    orderNumber: 10,
+    orderNumber: 9,
     name: 'Arca da Aliança e Propiciatório',
     hebrewTerm: 'אֲרוֹן הַבְּרִית / כַּפֹּרֶת',
     transliteration: 'ʾĂrôn ha-Bərît / Kappōret',
@@ -401,7 +363,7 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
   },
   {
     id: 'templo-salomao',
-    orderNumber: 11,
+    orderNumber: 10,
     name: 'Templo de Salomão (Primeiro Templo)',
     hebrewTerm: 'בֵּית הַמִּקְדָּשׁ הָרִאשׁוֹן',
     transliteration: 'Bêt ha-Miqdāš hā-Riʾšôn',
@@ -437,7 +399,7 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
   },
   {
     id: 'templo-pos-exilico',
-    orderNumber: 12,
+    orderNumber: 11,
     name: 'Templo Pós-Exílico (Zorobabel)',
     hebrewTerm: 'בֵּית הַמִּקְדָּשׁ הַשֵּׁנִי (שִׁיבַת צִיּוֹן)',
     transliteration: 'Bêt ha-Miqdāš ha-Šēnî',
@@ -472,7 +434,7 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
   },
   {
     id: 'templo-herodes',
-    orderNumber: 13,
+    orderNumber: 12,
     name: 'Templo de Herodes (Segundo Templo Ampliado)',
     hebrewTerm: 'מִקְדַּשׁ הוֹרְדוֹס',
     transliteration: 'Miqdaš Hôrdôs',

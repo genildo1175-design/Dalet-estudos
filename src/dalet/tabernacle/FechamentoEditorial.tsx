@@ -193,6 +193,7 @@ function irPara(ancora: string) {
 
 const estiloImpressao = `
 @media print {
+  html, body { overflow: visible !important; }
   body * { visibility: hidden !important; }
   #santuario-pagina, #santuario-pagina * { visibility: visible !important; }
   #santuario-pagina {

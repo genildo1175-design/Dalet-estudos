@@ -1284,12 +1284,13 @@ check('trajeto completo: átrio, porta, altar, bacia, tenda, Lugar Santo, véu, 
     .every((id) => tabAnimado.includes(`id: '${id}'`)) &&
   tabAnimado.includes('uma vez por ano, no Dia da Expiação') &&
   tabAnimado.includes("bookName: 'Levítico', chapter: 16"));
-check('paradas abrem as fichas existentes, sem duplicar conteúdo nem módulo',
-  ['patio-externo','altar-bronze','pia-bronze','lugar-santo','candelabro','mesa-paes','altar-incenso','santo-dos-santos','arca-alianca']
-    .every((id) => tabAnimado.includes(`elementoId: '${id}'`) && tabDados.includes(`id: '${id}'`)) &&
-  tabVista.includes('<TabernaculoAnimado') &&
-  tabAnimado.includes('onSelectElementById(parada.elementoId)') &&
-  tabAnimado.includes('hostBridge.openVerseInReader'));
+check('banner animado sem botão de detalhes; referência e controles permanecem',
+  !tabAnimado.includes('Detalhes desta peça') &&
+  !tabAnimado.includes('onSelectElementById') &&
+  tabVista.includes('<TabernaculoAnimado hostBridge={hostBridge} />') &&
+  tabAnimado.includes('hostBridge.openVerseInReader') &&
+  tabAnimado.includes('Paradas do trajeto') &&
+  tabAnimado.includes('alternarTocando'));
 check('leve por camadas: 11 cenas WebP, nenhuma acima de 150 KB, só a próxima pré-carrega',
   imagensTab.length === 11 &&
   imagensTab.every((n) => statSync(`src/assets/images/tabernaculo/${n}`).size <= 150 * 1024) &&
@@ -1318,8 +1319,8 @@ check('Tabernáculo largo na web como a cronologia, sem teto estreito nem rolage
 
 check('cena livre: nada sobre a imagem além do botão de tela cheia; informações logo abaixo',
   !tabAnimado.includes('bg-gradient-to-t from-black/85') &&
-  tabAnimado.indexOf('Detalhes desta peça') > tabAnimado.indexOf('Faixa compacta logo abaixo da cena') &&
-  tabAnimado.indexOf('Detalhes desta peça') > tabAnimado.indexOf("aria-label={expandido ? 'Sair da tela cheia'") &&
+  tabAnimado.indexOf('{parada.referencia.rotulo}') > tabAnimado.indexOf('Faixa compacta logo abaixo da cena') &&
+  tabAnimado.indexOf('{parada.referencia.rotulo}') > tabAnimado.indexOf("aria-label={expandido ? 'Sair da tela cheia'") &&
   tabAnimado.includes('-mx-4 text-[#1E241C]') &&
   tabAnimado.includes('sm:rounded-xl'));
 check('controles juntinhos numa fileira só em px e chips em faixa rolável contida',
@@ -1347,7 +1348,7 @@ check('cena grande pela altura da tela, sem tarja preta nem teto de 520px',
   !tabAnimado.includes("overflow-hidden bg-[#14100A] text-[#F0EDE4] ${"));
 check('faixa compacta abaixo da cena; texto completo depois de controles e chips',
   tabAnimado.includes('Faixa compacta logo abaixo da cena') &&
-  tabAnimado.indexOf('Detalhes desta peça') < tabAnimado.indexOf('Controles juntinhos') &&
+  tabAnimado.indexOf('{parada.referencia.rotulo}') < tabAnimado.indexOf('Controles juntinhos') &&
   tabAnimado.indexOf('{parada.texto}') > tabAnimado.indexOf('Paradas do trajeto') &&
   tabAnimado.includes('{!expandido && ('));
 check('ponto focal por parada e zoom contido: rosto e peça inteiros nas 11 cenas',
@@ -1362,11 +1363,13 @@ check('ponto focal por parada e zoom contido: rosto e peça inteiros nas 11 cena
 const tabPainel = ler('src/dalet/tabernacle/SanctuaryElementDossierPanel.tsx');
 const tabComparacao = ler('src/dalet/tabernacle/TempleComparisonAndHistoryView.tsx');
 const tabPlanta = ler('src/dalet/tabernacle/TabernacleFloorplanDiagram.tsx');
-check('13 assuntos, 13 imagens próprias distintas e leves, sem prancha repetida',
-  imagensAssuntos.length === 13 &&
+check('12 assuntos antigos restantes, imagens próprias distintas e leves, sem o altar removido',
   imagensAssuntos.every((n) => statSync(`src/assets/images/tabernaculo/${n}`).size <= 150 * 1024) &&
-  (tabDados.match(/didacticImageUrl: IMG_/g) ?? []).length === 13 &&
-  new Set([...tabDados.matchAll(/didacticImageUrl: (IMG_[A-Z_]+)/g)].map((m) => m[1])).size === 13 &&
+  (tabDados.match(/didacticImageUrl: IMG_/g) ?? []).length === 12 &&
+  new Set([...tabDados.matchAll(/didacticImageUrl: (IMG_[A-Z_]+)/g)].map((m) => m[1])).size === 12 &&
+  !tabDados.includes("id: 'altar-bronze'") &&
+  !tabDados.includes('Altar de Bronze (Holocaustos)') &&
+  !tabDados.includes('assunto-altar-bronze.webp') &&
   !tabDados.includes('didactic_cutaway') && !tabDados.includes('IMG_TABERNACLE_PLATE') &&
   !tabDados.includes('IMG_VESSELS_PLATE'));
 check('ficha na própria página, sem gaveta por cima cortando índice e textos',
@@ -1512,7 +1515,7 @@ check('ponte única: animação, fichas e histórico usam a mesma abertura de re
   tabVista.includes('hostBridge={hostBridge}'));
 check('todas as referências da página com id de livro do padrão do aplicativo',
   idsLivrosValidos.size === 66 &&
-  refsTabernaculo.length >= 60 &&
+  refsTabernaculo.length >= 57 &&
   refsTabernaculo.every((m) => idsLivrosValidos.has(m[1]) && Number(m[2]) >= 1 && Number(m[3]) >= 1) &&
   tabAnimado.includes("bookId: 'exo', bookName: 'Êxodo', chapter: 27, verse: 1"));
 
@@ -1521,12 +1524,22 @@ check('todas as referências da página com id de livro do padrão do aplicativo
    curiosidades “Você sabia?” no lugar, visual de revista
    eletrônica, nenhuma ficha perdida. */
 const tabFigura = ler('src/dalet/tabernacle/FiguraDoVerdadeiro.tsx');
-check('nenhuma ficha perdida: os 13 assuntos alcançáveis pela animação e pela planta',
-  ['patio-externo','altar-bronze','pia-bronze','lugar-santo','candelabro','mesa-paes','altar-incenso','santo-dos-santos','arca-alianca']
-    .every((id) => tabAnimado.includes(`elementoId: '${id}'`)) &&
+check('planta responde ao clique: 12 fichas restantes e altar vai à Enciclopédia da revista',
+  ['patio-externo','pia-bronze','lugar-santo','candelabro','mesa-paes','altar-incenso','santo-dos-santos','arca-alianca']
+    .every((id) => tabPlanta.includes(`'${id}'`) && tabDados.includes(`id: '${id}'`)) &&
   ['veu','templo-salomao','templo-pos-exilico','templo-herodes']
     .every((id) => tabPlanta.includes(`'${id}'`)) &&
-  (tabDados.match(/didacticImageUrl: IMG_/g) ?? []).length === 13);
+  tabPlanta.includes("elementoId: 'altar-bronze'") &&
+  tabVista.includes("if (id === 'altar-bronze')") &&
+  tabVista.includes("getElementById('santuario-enciclopedia-sacrificios')") &&
+  (tabDados.match(/didacticImageUrl: IMG_/g) ?? []).length === 12);
+check('uma rolagem só nesta página e nenhuma ficha antiga aberta por padrão',
+  tabVista.includes("html.style.overflowY = 'hidden'") &&
+  tabVista.includes("body.style.overflowY = 'hidden'") &&
+  tabVista.includes('html.style.overflowY = anteriorHtml') &&
+  tabVista.includes('body.style.overflowY = anteriorBody') &&
+  tabVista.includes('Nenhuma ficha antiga aberta por padrão') &&
+  !tabVista.includes('return slice.elements[0] ?? null'));
 check('sem joguinho, sem comparação e sem repetir a imagem frontal no bloco editorial',
   !tabFigura.includes('Jornada do Sacerdote') &&
   !tabFigura.includes('const QUIZ') &&
