@@ -1277,7 +1277,7 @@ check('lista da direita rolável até a última rota, sem corte preso',
 const tabAnimado = ler('src/dalet/tabernacle/TabernaculoAnimado.tsx');
 const tabVista = ler('src/dalet/tabernacle/TabernacleWorkspaceView.tsx');
 const tabDados = ler('src/dalet/tabernacle/tabernacleData.ts');
-const imagensTab = readdirSync('src/assets/images/tabernaculo').filter((n) => n.endsWith('.webp') && !n.startsWith('assunto-') && !n.startsWith('mini-') && n !== 'tabernaculo-3d-frontal.webp' && n !== 'templo-salomao-3d-frontal-v2.webp');
+const imagensTab = readdirSync('src/assets/images/tabernaculo').filter((n) => n.endsWith('.webp') && !n.startsWith('assunto-') && !n.startsWith('mini-') && n !== 'tabernaculo-3d-frontal.webp' && n !== 'templo-salomao-3d-frontal-v2.webp' && n !== 'vestes-sumo-sacerdote.webp');
 const imagensAssuntos = readdirSync('src/assets/images/tabernaculo').filter((n) => n.startsWith('assunto-') && n.endsWith('.webp'));
 check('trajeto completo: átrio, porta, altar, bacia, tenda, Lugar Santo, véu, Santo dos Santos e arca',
   ['chegada','porta','altar','bacia','entrada-tenda','lugar-santo','candelabro','mesa','incenso-veu','santo-dos-santos','arca']
@@ -1427,15 +1427,14 @@ check('Templo de Salomão frontal de pedra corrigido: arquivo v2 leve, sem a ima
   ].every((etiqueta) => tabPlanta.includes(etiqueta)) &&
   (tabPlanta.match(/<VistaFrontal3D/g) ?? []).length === 2 &&
   tabPlanta.includes('ETIQUETAS_SALOMAO') && tabPlanta.includes('COMPARTIMENTOS_SALOMAO'));
-check('cards do índice com a imagem do assunto: miniatura leve, preguiçosa e inteira',
-  imagensMini.length === 13 &&
-  imagensMini.every((n) => statSync(`src/assets/images/tabernaculo/${n}`).size <= 40 * 1024) &&
-  (tabDados.match(/cardImageUrl: MINI_/g) ?? []).length === 13 &&
-  new Set([...tabDados.matchAll(/cardImageUrl: (MINI_[A-Z_]+)/g)].map((m) => m[1])).size === 13 &&
-  tabVista.includes('src={item.cardImageUrl}') &&
-  tabVista.includes('loading="lazy"') &&
-  tabVista.includes('aspect-[16/9] w-full shrink-0 object-cover') &&
-  !tabVista.includes('line-clamp') && !tabVista.includes('truncate'));
+check('cards do índice removidos: sem duplicar a explicação da animação e da planta',
+  !tabVista.includes('catalogo-elementos') &&
+  !tabVista.includes('Ambientes, Mobiliário e Templos') &&
+  !tabVista.includes('src={item.cardImageUrl}') &&
+  tabVista.includes('<VivaTabernaculo') &&
+  tabVista.includes('<TabernaculoAnimado') &&
+  tabVista.includes('<TabernacleFloorplanDiagram') &&
+  tabVista.includes('<SanctuaryElementDossierPanel'));
 check('comparação de escala sem corte no celular',
   tabPlanta.includes('grid-cols-[104px_1fr]') &&
   tabPlanta.includes('sm:grid-cols-[150px_1fr_130px]') &&
@@ -1516,5 +1515,63 @@ check('todas as referências da página com id de livro do padrão do aplicativo
   refsTabernaculo.length >= 60 &&
   refsTabernaculo.every((m) => idsLivrosValidos.has(m[1]) && Number(m[2]) >= 1 && Number(m[3]) >= 1) &&
   tabAnimado.includes("bookId: 'exo', bookName: 'Êxodo', chapter: 27, verse: 1"));
+
+/* “Viva o Tabernáculo” (19 dez 2026): cards do índice fora,
+   experiência nova no lugar, visual de revista eletrônica,
+   nenhuma ficha perdida. */
+const tabViva = ler('src/dalet/tabernacle/VivaTabernaculo.tsx');
+check('nenhuma ficha perdida: os 13 assuntos alcançáveis pela animação e pela planta',
+  ['patio-externo','altar-bronze','pia-bronze','lugar-santo','candelabro','mesa-paes','altar-incenso','santo-dos-santos','arca-alianca']
+    .every((id) => tabAnimado.includes(`elementoId: '${id}'`)) &&
+  ['veu','templo-salomao','templo-pos-exilico','templo-herodes']
+    .every((id) => tabPlanta.includes(`'${id}'`)) &&
+  (tabDados.match(/didacticImageUrl: IMG_/g) ?? []).length === 13);
+check('jornada jogável: sacerdote se locomove pelo caminho certo sobre a imagem 3D',
+  tabViva.includes('A Jornada do Sacerdote') &&
+  tabViva.includes('transition-all duration-[900ms]') &&
+  tabViva.includes('animate-ping') &&
+  ['Vestir-se para o serviço','O sacrifício da manhã','Lavar as mãos e os pés','Entrar no Lugar Santo','Preparar as lâmpadas','Os pães diante do Senhor','O incenso da manhã','Diante do véu, o caminho para']
+    .every((t) => tabViva.includes(t)) &&
+  tabViva.indexOf('Preparar as lâmpadas') < tabViva.indexOf('Os pães diante do Senhor') &&
+  tabViva.includes('candelabro à esquerda') && tabViva.includes('mesa à direita'));
+check('segundo percurso do Dia da Expiação até o Santo dos Santos, com quiz no fim',
+  tabViva.includes('Dia da Expiação') &&
+  tabViva.includes('O sangue sobre o propiciatório') &&
+  tabViva.includes('O bode emissário') &&
+  tabViva.includes('const QUIZ') &&
+  tabViva.includes('Percurso concluído') &&
+  tabViva.includes("'dalet-viva-tabernaculo-jornada-v1'"));
+check('jornada usa a janela flutuante do versículo e a ficha da peça, sem duplicar',
+  tabViva.includes('hostBridge.openVerseInReader({') &&
+  tabViva.includes('onSelectElementById(atual.elementoId)') &&
+  tabViva.includes('Ficha da peça'));
+check('comparação viva dos quatro santuários com controle deslizante',
+  tabViva.includes('Sobrepor Tabernáculo e Templo de Salomão') &&
+  tabViva.includes('clipPath') &&
+  ['Tabernáculo','Templo de Salomão','Templo Pós-Exílico','Templo de Herodes']
+    .every((n) => tabViva.includes(`nome: '${n}'`)) &&
+  tabViva.includes('sem a arca'));
+check('vestes do sumo sacerdote: imagem própria leve, itens e doze tribos clicáveis',
+  statSync('src/assets/images/tabernaculo/vestes-sumo-sacerdote.webp').size <= 150 * 1024 &&
+  tabViva.includes('vestes-sumo-sacerdote.webp') &&
+  tabViva.includes('rosto inteiro') &&
+  ['Peitoral do juízo','Éfode e ombreiras','Manto azul','Mitra e lâmina de ouro','Túnica e cinto']
+    .every((n) => tabViva.includes(n)) &&
+  ['Rúben','Judá','Benjamim'].every((t) => tabViva.includes(`'${t}'`)));
+check('tipologia com selo honesto texto × interpretação',
+  tabViva.includes('Sombra e cumprimento') &&
+  tabViva.includes("selo: 'Texto'") && tabViva.includes("selo: 'Interpretação'") &&
+  tabViva.includes('figura e sombra'));
+check('escala humana, conversor de côvados, sacrifícios no lugar e arqueologia com certeza',
+  tabViva.includes('Qual era o tamanho disso?') &&
+  tabViva.includes('Conversor de côvados') &&
+  tabViva.includes('Sacrifícios e festas, cada um no seu lugar') &&
+  tabViva.includes('O que se sabe de verdade') &&
+  tabViva.includes('Evidência direta') && tabViva.includes('Reconstrução pelo texto'));
+check('visual de revista eletrônica e referências da edição com ids válidos',
+  tabViva.includes('Edição especial · o santuário por dentro') &&
+  tabViva.includes('Viva o Tabernáculo') &&
+  tabVista.includes('Revista do santuário') &&
+  [...tabViva.matchAll(/bookId: '([a-z0-9]+)'/g)].every((m) => idsLivrosValidos.has(m[1])));
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

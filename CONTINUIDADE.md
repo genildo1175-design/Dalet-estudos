@@ -7120,3 +7120,58 @@ Preparado localmente, sem publicar, a pedido de Genildo.
   etapa. **Não testado:** celular e web de Genildo — símbolos
   no topo, estado fixado e toque no aparelho só o olho dele
   prova.
+
+## “Viva o Tabernáculo” no lugar dos cards (19 dez 2026, 00:06, preparado localmente)
+
+- Genildo apontou a triplicação: a explicação de cada peça se
+  alcançava pela animação (“Detalhes desta peça”), pela planta
+  interativa e pelos cards do índice. Animação e planta
+  permanecem; os cards do índice saíram, com a busca e os
+  filtros que só serviam a eles. Nenhuma informação se perdeu:
+  as 13 fichas continuam abrindo pela animação, pelas etiquetas
+  da planta e pelas abas dos templos, com anterior/próximo na
+  ficha e busca universal abrindo o assunto exato.
+- No lugar entrou a edição **“Viva o Tabernáculo”**, visual de
+  revista eletrônica (capa da edição, chamadas, seções com
+  respiro, imagens grandes no padrão escuro/dourado):
+  **Jornada do Sacerdote jogável** sobre a imagem frontal 3D —
+  o sacerdote se locomove até cada peça pelo caminho certo
+  (porta, altar de bronze, pia, entrada, candelabro à esquerda,
+  mesa à direita, incenso de frente para o véu), destino
+  pulsante tocável, texto curto, referência na janela flutuante,
+  ficha da peça e quiz de 3 perguntas no fim; segundo percurso,
+  **Dia da Expiação**, até atrás do véu e o bode emissário.
+  Percurso escolhido persiste
+  (`dalet-viva-tabernaculo-jornada-v1`). Leve por camadas: só a
+  cena do passo e a próxima, reaproveitando as cenas da
+  animação.
+- **Comparação viva dos quatro santuários**: controle deslizante
+  sobrepondo Tabernáculo × Salomão nas mesmas posições (tecido
+  vira pedra) e os quatro santuários com época, medida e ficha.
+  **Vestes do sumo sacerdote**: imagem própria gerada no padrão
+  (`vestes-sumo-sacerdote.webp`, 1280 × 720, 131 KB, rosto
+  inteiro, doze pedras), itens clicáveis e as doze tribos do
+  peitoral. **Tipologia** sombra/cumprimento com selo honesto
+  texto × interpretação. **Escala humana** com comparação de
+  altura e conversor de côvados. **Sacrifícios e festas** cada
+  um no lugar onde acontecia. **Arqueologia** com grau de
+  certeza declarado por item.
+- Arquivos: `src/dalet/tabernacle/VivaTabernaculo.tsx` (novo),
+  `TabernacleWorkspaceView.tsx` (cards/busca/filtros fora,
+  cabeçalho de revista, bloco novo), `scripts/check-linha-tempo.ts`
+  (9 verificações novas, 245 no total) e este registro, mais a
+  imagem das vestes. Sem `package-lock`/`dist`/`node_modules`
+  nas mudanças; na publicação a imagem das vestes vai por upload
+  ao GitHub. Amostra visual em
+  `~/workspace/amostra-viva-tabernaculo.jpg`.
+- **Provas e limites honestos:** `npm run check` inteiro verde.
+  Preparado localmente, aguardando aprovação dele para publicar;
+  nada enviado ao GitHub, sem deploy e sem SQL nesta etapa.
+  **Não testado:** celular e web de Genildo — locomover o
+  sacerdote com o dedo, controle deslizante, quiz e respiro da
+  revista no aparelho só o olho dele prova. A jornada é guiada
+  por passos sobre a imagem 3D, não um jogo 3D livre de andar
+  pelo cenário; se ele quiser o andar livre, é lote seguinte.
+  Datas e medidas seguem o texto com “cerca de” e datação
+  debatida declaradas; a altura do candelabro é estimativa
+  tradicional declarada, sem medida no texto.

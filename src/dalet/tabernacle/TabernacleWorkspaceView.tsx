@@ -3,13 +3,13 @@ import type { DaletDestino } from '../core/destinos';
 import { SanctuaryElementDossierPanel } from './SanctuaryElementDossierPanel';
 import { TabernacleFloorplanDiagram } from './TabernacleFloorplanDiagram';
 import { TabernaculoAnimado } from './TabernaculoAnimado';
+import { VivaTabernaculo } from './VivaTabernaculo';
 import {
   ConstructionHistoryTimeline,
   TempleComparisonTable,
 } from './TempleComparisonAndHistoryView';
 import { getElementById } from './tabernacleProvider';
 import type {
-  SanctuaryElementCategory,
   SanctuaryElementEntry,
   TabernacleDataProvider,
   TabernacleDatasetSlice,
@@ -26,21 +26,12 @@ interface TabernacleWorkspaceViewProps {
 
 type TabernacleViewMode = 'planta' | 'comparacao' | 'historico';
 
-const CATEGORY_FILTERS: { id: SanctuaryElementCategory; label: string }[] = [
-  { id: 'todas', label: 'Todos' },
-  { id: 'ambientes', label: 'Ambientes e Véu' },
-  { id: 'objetos', label: 'Objetos Sagrados' },
-  { id: 'templos', label: 'Templos Históricos' },
-];
-
 export function TabernacleWorkspaceView({
   provider,
   hostBridge,
   initialDestino,
   destinoRequestNonce,
 }: TabernacleWorkspaceViewProps) {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [category, setCategory] = useState<SanctuaryElementCategory>('todas');
   const [viewMode, setViewMode] = useState<TabernacleViewMode>('planta');
   const [dataset, setDataset] = useState<TabernacleDatasetSlice | null>(null);
   const [loading, setLoading] = useState(true);
@@ -59,7 +50,7 @@ export function TabernacleWorkspaceView({
     setLoading(true);
 
     provider
-      .loadTabernacleData({ searchQuery, category })
+      .loadTabernacleData({ searchQuery: '', category: 'todas' })
       .then((slice) => {
         if (!active) return;
         setDataset(slice);
@@ -78,7 +69,7 @@ export function TabernacleWorkspaceView({
     return () => {
       active = false;
     };
-  }, [provider, searchQuery, category]);
+  }, [provider]);
 
   const handleSelectElementById = (id: string) => {
     const found =
@@ -96,8 +87,6 @@ export function TabernacleWorkspaceView({
     const alvo = getElementById(id);
     if (!alvo) return;
     buscaAlvoRef.current = id;
-    setSearchQuery('');
-    setCategory('todas');
     setSelectedElement(alvo);
     rolarAoDetalhe();
   }, [initialDestino, destinoRequestNonce]);
@@ -126,15 +115,15 @@ export function TabernacleWorkspaceView({
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A6843E] dark:text-[#DFB85C]">
-              Arquitetura sagrada e história do culto
+              Revista do santuário · arquitetura sagrada e história do culto
             </p>
             <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-[#1E241C] dark:text-[#F0EDE4]">
               Tabernáculo e Templo
             </h1>
             <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-[#52564E] dark:text-[#C2C7C0]">
-              Planta interativa, ambientes, mobiliário, medidas em côvados, materiais, função
-              litúrgica e histórico dos templos bíblicos — distinguindo dados textuais, fontes
-              arqueológicas e reconstruções didáticas hipotéticas.
+              Animação do sacerdote, planta interativa em 3D e a edição “Viva o Tabernáculo”:
+              jornada jogável, comparação dos quatro santuários, vestes, tipologia e escala —
+              distinguindo texto bíblico, história e reconstrução hipotética.
             </p>
           </div>
 
@@ -148,7 +137,7 @@ export function TabernacleWorkspaceView({
                   : 'border-[#DCD8CD] bg-[#FAF9F5] text-[#2C3B24] hover:border-[#A6843E] dark:border-[#3A453F] dark:bg-[#242B27] dark:text-[#C2C7C0] dark:hover:border-[#DFB85C]'
               }`}
             >
-              Planta Interativa &amp; Elementos
+              Planta &amp; Viva o Tabernáculo
             </button>
             <button
               type="button"
@@ -175,46 +164,6 @@ export function TabernacleWorkspaceView({
           </div>
         </div>
 
-        {/* Barra de pesquisa e filtros */}
-        <div className="mt-5 flex flex-col gap-3 border-t border-[#EFECE4] pt-4 lg:flex-row lg:items-center lg:justify-between dark:border-[#323B36]">
-          <div className="relative w-full lg:max-w-md">
-            <label htmlFor="tabernacle-search-input" className="sr-only">
-              Pesquisar ambientes, objetos, materiais ou templos
-            </label>
-            <input
-              id="tabernacle-search-input"
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Buscar Arca, Menorá, Véu, Acácia, Salomão, Herodes..."
-              className="w-full rounded-lg border border-[#D9D5C9] bg-[#FAF9F5] px-3.5 py-2 text-sm text-[#1E241C] placeholder:text-[#8A8D84] focus:border-[#1A524F] focus:bg-white focus:outline-none dark:border-[#424E47] dark:bg-[#161B18] dark:text-[#F0EDE4] dark:placeholder:text-[#8A948D] dark:focus:border-[#6BC2B2] dark:focus:bg-[#1D2320]"
-            />
-          </div>
-
-          <div
-            className="flex flex-wrap gap-1.5"
-            role="group"
-            aria-label="Filtros por categoria de elemento"
-          >
-            {CATEGORY_FILTERS.map((item) => {
-              const active = category === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setCategory(item.id)}
-                  className={`whitespace-nowrap shrink-0 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-                    active
-                      ? 'border-[#1A524F] bg-[#1A524F] text-white dark:border-[#6BC2B2] dark:bg-[#6BC2B2] dark:text-[#131715]'
-                      : 'border-[#E2DFD6] bg-white text-[#4A4E46] hover:border-[#A6843E] hover:text-[#1E241C] dark:border-[#3A453F] dark:bg-[#242B27] dark:text-[#C2C7C0] dark:hover:border-[#DFB85C] dark:hover:text-[#F0EDE4]'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
       </header>
   );
 
@@ -248,99 +197,14 @@ export function TabernacleWorkspaceView({
             onSelectElementById={handleSelectElementById}
           />
 
-          {/* Catálogo estruturado dos 13 elementos */}
-          <section
-            aria-labelledby="catalogo-elementos-heading"
-            className="rounded-xl border border-[#E5E3DC] bg-white p-5 space-y-4 dark:border-[#323B36] dark:bg-[#1D2320]"
-          >
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A6843E] dark:text-[#DFB85C]">
-                  Índice
-                </p>
-                <h2
-                  id="catalogo-elementos-heading"
-                  className="font-serif text-2xl font-semibold text-[#1E241C] dark:text-[#F0EDE4]"
-                >
-                  Ambientes, Mobiliário e Templos
-                </h2>
-              </div>
-              <span className="text-xs text-[#6B6F66] dark:text-[#9AA39C]">
-                Selecione qualquer item para abrir sua ficha explicativa
-              </span>
-            </div>
-
-            {elements.length === 0 ? (
-              <div className="rounded-lg border border-[#EFECE4] bg-[#FAF9F5] p-6 text-center text-sm text-[#52564E] dark:border-[#323B36] dark:bg-[#242B27] dark:text-[#C2C7C0]">
-                Nenhum item corresponde aos filtros informados.
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-                {elements.map((item) => {
-                  const active = selectedElement?.id === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => {
-                        setSelectedElement(item);
-                        rolarAoDetalhe();
-                      }}
-                        className={`flex flex-col overflow-hidden rounded-xl border text-left transition-colors cursor-pointer ${
-                          active
-                            ? 'border-[#1A524F] bg-[#EEF6F5] dark:border-[#6BC2B2] dark:bg-[#1D312D]'
-                            : 'border-[#E5E3DC] bg-[#FCFAF6] hover:border-[#A6843E] hover:bg-white dark:border-[#323B36] dark:bg-[#242B27] dark:hover:border-[#DFB85C] dark:hover:bg-[#29312D]'
-                        }`}
-                      >
-                        {/* Imagem do próprio assunto no topo do card
-                            (18 dez 2026, 21:04): miniatura leve,
-                            preguiçosa, inteira na proporção 16:9 —
-                            sem cortar rosto nem peça. */}
-                        {item.cardImageUrl && (
-                          <img
-                            src={item.cardImageUrl}
-                            alt=""
-                            loading="lazy"
-                            decoding="async"
-                            width={480}
-                            height={270}
-                            className="aspect-[16/9] w-full shrink-0 object-cover"
-                          />
-                        )}
-                        <div className="flex flex-1 flex-col justify-between p-4">
-                        <div>
-                          <div className="flex items-baseline justify-between gap-2 text-xs text-[#6E7669] dark:text-[#9AA39C]">
-                            <span>
-                              <strong className="font-mono tabular-nums text-[#2C3B24] dark:text-[#82D0C2]">
-                                {String(item.orderNumber).padStart(2, '0')}
-                              </strong>{' '}
-                              · {item.categoryLabel}
-                            </span>
-                            <span
-                              dir="rtl"
-                              className="font-serif text-sm text-[#1A524F] dark:text-[#6BC2B2]"
-                            >
-                              {item.hebrewTerm.split('/')[0].trim()}
-                            </span>
-                          </div>
-                          <h3 className="mt-1 font-serif text-lg font-semibold text-[#1E241C] dark:text-[#F0EDE4]">
-                            {item.name}
-                          </h3>
-                          <p className="mt-1 text-xs leading-relaxed text-[#52564E] dark:text-[#C2C7C0]">
-                            {item.liturgicalFunction}
-                          </p>
-                        </div>
-
-                        <p className="mt-2.5 border-t border-[#ECE8DD] pt-2 text-[11px] font-mono tabular-nums leading-relaxed text-[#6B6F66] dark:border-[#3A453F] dark:text-[#9AA39C]">
-                          {item.biblicalDimensions}
-                        </p>
-                        </div>
-                      </button>
-                  );
-                })}
-              </div>
-            )}
-          </section>
+          {/* Cards do índice removidos (19 dez 2026): duplicavam a
+              explicação já alcançável pela animação e pela planta
+              interativa. No lugar, a edição “Viva o Tabernáculo” —
+              experiência nova, sem perder nenhuma ficha. */}
+          <VivaTabernaculo
+            hostBridge={hostBridge}
+            onSelectElementById={handleSelectElementById}
+          />
         </div>
       )}
 
