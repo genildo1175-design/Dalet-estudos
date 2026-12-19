@@ -20,6 +20,7 @@ import { NoeAbraao } from './NoeAbraao';
 import { AbraaoPatriarcas } from './AbraaoPatriarcas';
 import { ReisIsraelJuda } from './ReisIsraelJuda';
 import { PosExilico } from './PosExilico';
+import { GenealogiaJesus } from './GenealogiaJesus';
 import { GENEALOGY_COMPARISONS } from './genealogyData';
 import { getPersonById } from './genealogyProvider';
 import type {
@@ -347,6 +348,14 @@ export function GenealogyWorkspaceView({
             { id: 'genealogias-pos-exilico-identidade', titulo: 'Identidade depois do exílio' },
           ]
         : []),
+      ...(publicacaoId === 'genealogia-jesus'
+        ? [
+            { id: 'genealogias-jesus-mateus', titulo: 'Mateus: filho de Davi e de Abraão' },
+            { id: 'genealogias-jesus-mulheres', titulo: 'As mulheres da genealogia' },
+            { id: 'genealogias-jesus-lucas', titulo: 'Lucas: de Jesus a Adão' },
+            { id: 'genealogias-jesus-comparador', titulo: 'Comparador Mateus × Lucas' },
+          ]
+        : []),
       { id: 'genealogias-busca', titulo: 'Busca e linhagens' },
       { id: 'genealogias-arvore', titulo: 'Árvore genealógica' },
       ...(inspectorOpen && selectedPerson
@@ -394,6 +403,10 @@ export function GenealogyWorkspaceView({
 
       {publicacaoId === 'pos-exilico' ? (
         <PosExilico hostBridge={hostBridge} />
+      ) : null}
+
+      {publicacaoId === 'genealogia-jesus' ? (
+        <GenealogiaJesus hostBridge={hostBridge} />
       ) : null}
 
       <section

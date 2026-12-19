@@ -2237,4 +2237,64 @@ check('publicação V ligada ao sumário e à navegação, capítulos fora do em
   genVista.includes('<PosExilico hostBridge={hostBridge} />') &&
   genVista.includes("publicacaoId === 'pos-exilico'"));
 
+/* DALET | GENEALOGIAS, lote 7 (19 dez 2026): Publicação VI —
+   genealogia de Jesus, Mateus e Lucas nome por nome e
+   comparador com hipóteses e limites declarados. */
+const genJesus = ler('src/dalet/genealogies/GenealogiaJesus.tsx');
+check('Mateus completo nos três blocos de quatorze, omitidos declarados',
+  ['Filho de Davi, filho de Abraão: a tese de Mateus',
+   'Três blocos de quatorze: estrutura, não acidente',
+   'De Abraão a Davi — quatorze gerações',
+   'De Davi ao exílio na Babilônia — quatorze gerações',
+   'Do exílio a Cristo — quatorze gerações',
+   'Nomes omitidos por Mateus, declarados',
+   'genealogias-jesus-mateus',
+   'jose-maria-belem.webp','mulheres-genealogia-jesus.webp',
+   'batismo-jordao-lucas.webp']
+    .every((t) => genJesus.includes(t)) &&
+  ['jose-maria-belem.webp','mulheres-genealogia-jesus.webp',
+   'batismo-jordao-lucas.webp']
+    .every((img) => statSync(`src/assets/images/genealogias/${img}`).size <= 150 * 1024) &&
+  ['Acazias','Joás','Amazias','Jeoiaquim']
+    .every((nome) => genJesus.includes(`nome: '${nome}'`)) &&
+  [...genJesus.matchAll(/r\('([a-z0-9]+)',/g)].length >= 30 &&
+  [...genJesus.matchAll(/r\('([a-z0-9]+)',/g)]
+    .every((m) => idsLivrosValidos.has(m[1])));
+check('as quatro mulheres e Maria, sem apagar o passado',
+  ['genealogias-jesus-mulheres',
+   'Tamar, Raabe, Rute e a mulher de Urias: as quatro nomeadas',
+   'Maria: a quinta mulher e a quebra do padrão',
+   'mais justa é ela do que eu','cordão escarlate',
+   'interpretação declarada']
+    .every((t) => genJesus.includes(t)));
+check('Lucas completo em sentido inverso, Eli e Natã sem inventar explicação',
+  ['De Jesus a Adão: a genealogia ao contrário',
+   '“Como se cuidava, filho de José”: a ressalva de Lucas',
+   'Natã, o outro filho de Davi',
+   'genealogias-jesus-lucas',
+   'Setenta e seis nomes de Jesus a Adão',
+   'não inventa a explicação que o texto não dá',
+   "n('Cainã', 36, 'só na Septuaginta e em Lucas')",
+   "n('Adão', 38), n('Deus', 38)"]
+    .every((t) => genJesus.includes(t)));
+check('comparador Mateus × Lucas por trechos, hipóteses sem fato comprovado',
+  ['genealogias-jesus-comparador','genealogias-jesus-comparador-trecho',
+   'dalet-genealogias-comparador-jesus-v1','aria-pressed',
+   'Mateus × Lucas, trecho por trecho',
+   'Hipótese do levirato: Jacó e Eli, meios-irmãos',
+   'Hipótese de Maria: Lucas traria a linhagem da mãe',
+   'Linha real × linha familiar, e fontes independentes',
+   'não apresenta “Mateus é de José, Lucas é de Maria” como fato comprovado',
+   'Dificuldades declaradas']
+    .every((t) => genJesus.includes(t)) &&
+  ['abraao-davi','davi-salatiel','zorobabel-jose','antes-abraao']
+    .every((id) => genJesus.includes(`id: '${id}'`)));
+check('publicação VI ligada ao sumário e à navegação, capítulos fora do em breve',
+  ['genealogias-jesus-mateus','genealogias-jesus-mulheres',
+   'genealogias-jesus-lucas','genealogias-jesus-comparador']
+    .every((a) => genRevista.includes(`ancora: '${a}'`) &&
+      genVista.includes(`id: '${a}'`)) &&
+  genVista.includes('<GenealogiaJesus hostBridge={hostBridge} />') &&
+  genVista.includes("publicacaoId === 'genealogia-jesus'"));
+
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

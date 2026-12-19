@@ -156,11 +156,13 @@ export const PUBLICACOES_GENEALOGIAS: PublicacaoGenealogias[] = [
     legenda:
       'A linhagem que chega a Jesus — ilustração a partir de Mateus 1 e Lucas 3.',
     capitulos: [
+      { titulo: 'Artigo: Mateus, filho de Davi e de Abraão', descricao: 'Os três blocos de quatorze gerações, nome por nome, com os omitidos declarados.', ancora: 'genealogias-jesus-mateus' },
+      { titulo: 'As mulheres da genealogia', descricao: 'Tamar, Raabe, Rute, a mulher de Urias e Maria na lista de Mateus.', ancora: 'genealogias-jesus-mulheres' },
+      { titulo: 'Artigo: Lucas, de Jesus a Adão', descricao: 'A árvore em sentido inverso por Natã, “como se cuidava, filho de José” e quem é Eli.', ancora: 'genealogias-jesus-lucas' },
+      { titulo: 'Comparador Mateus × Lucas', descricao: 'Listas completas lado a lado por trecho, coincidências, divergências e hipóteses com limites.', ancora: 'genealogias-jesus-comparador' },
       { titulo: 'Árvore de Jesus em Mateus 1', descricao: 'De Abraão a Jesus pela linhagem real de Davi e Salomão.', secao: 'mateus_jesus', ancora: 'genealogias-arvore' },
       { titulo: 'Árvore de Jesus em Lucas 3', descricao: 'De Jesus de volta até Adão, por Natã, filho de Davi.', secao: 'lucas_jesus', ancora: 'genealogias-arvore' },
-      { titulo: 'Mateus × Lucas', descricao: 'Comparação escrita: omissões, mulheres, Eli e Jacó e as hipóteses com seus limites.', ancora: 'genealogias-comparacao-cmp-mateus-lucas' },
-      { titulo: 'Comparador nome a nome', descricao: 'Listas completas lado a lado, coincidências, divergências e gerações omitidas.' },
-      { titulo: 'As mulheres da genealogia', descricao: 'Tamar, Raabe, Rute, Bate-Seba e Maria na lista de Mateus.' },
+      { titulo: 'Mateus × Lucas: comparação escrita', descricao: 'Omissões, mulheres, Eli e Jacó e as hipóteses com seus limites.', ancora: 'genealogias-comparacao-cmp-mateus-lucas' },
     ],
   },
   {
