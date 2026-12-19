@@ -5,6 +5,7 @@ import { TabernacleFloorplanDiagram } from './TabernacleFloorplanDiagram';
 import { TabernaculoAnimado } from './TabernaculoAnimado';
 import { FiguraDoVerdadeiro } from './FiguraDoVerdadeiro';
 import { SacerdocioSacrificios } from './SacerdocioSacrificios';
+import { RituaisMateriaisRotina } from './RituaisMateriaisRotina';
 import { SantuarioRevista } from './SantuarioRevista';
 import {
   ConstructionHistoryTimeline,
@@ -227,6 +228,14 @@ export function TabernacleWorkspaceView({
               vestes, curiosidades, sacrifícios curtos e
               tipologia já existentes. */}
           <SacerdocioSacrificios hostBridge={hostBridge} />
+
+          {/* DALET | SANTUÁRIO, lote 3 (19 dez 2026): Rituais
+              e cerimônias, Atlas dos materiais e Um dia de
+              serviço do sacerdote na publicação Tabernáculo de
+              Moisés, sem duplicar curiosidades, sacerdócio,
+              enciclopédia, vestes, tipologia e sacrifícios
+              curtos já existentes. */}
+          <RituaisMateriaisRotina hostBridge={hostBridge} />
         </div>
       )}
 

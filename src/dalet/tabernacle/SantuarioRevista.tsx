@@ -65,9 +65,9 @@ const PUBLICACOES: Publicacao[] = [
       { titulo: 'O que se sabe de verdade', descricao: 'Evidência e arqueologia com grau de certeza declarado.', ancora: 'santuario-arqueologia' },
       { titulo: 'O sacerdócio', descricao: 'Origem, Arão e seus filhos, levitas e famílias, consagração, Urim e Tumim e limites de acesso.', ancora: 'santuario-sacerdocio' },
       { titulo: 'Enciclopédia dos Sacrifícios', descricao: 'Os cinco sacrifícios de Levítico: hebraico, procedimento, sangue, carne e cinzas.', ancora: 'santuario-enciclopedia-sacrificios' },
-      { titulo: 'Rituais e cerimônias', descricao: 'Dia da Expiação, purificação, ofertas contínuas, pureza, votos e Jubileu.' },
-      { titulo: 'Atlas dos materiais', descricao: 'Azul, púrpura, carmesim, linho, ouro, bronze, acácia, peles, óleos e incenso.' },
-      { titulo: 'Um dia de serviço do sacerdote', descricao: 'A rotina visual: lavagem, vestes, lâmpadas, pães, incenso e cinzas.' },
+      { titulo: 'Rituais e cerimônias', descricao: 'Dia da Expiação, purificação, ofertas contínuas, pureza, votos e Jubileu.', ancora: 'santuario-rituais' },
+      { titulo: 'Atlas dos materiais', descricao: 'Azul, púrpura, carmesim, linho, ouro, bronze, acácia, peles, óleos e incenso.', ancora: 'santuario-materiais' },
+      { titulo: 'Um dia de serviço do sacerdote', descricao: 'A rotina visual: lavagem, vestes, lâmpadas, pães, incenso e cinzas.', ancora: 'santuario-rotina' },
     ],
   },
   {

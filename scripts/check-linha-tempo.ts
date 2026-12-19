@@ -1277,7 +1277,7 @@ check('lista da direita rolável até a última rota, sem corte preso',
 const tabAnimado = ler('src/dalet/tabernacle/TabernaculoAnimado.tsx');
 const tabVista = ler('src/dalet/tabernacle/TabernacleWorkspaceView.tsx');
 const tabDados = ler('src/dalet/tabernacle/tabernacleData.ts');
-const imagensTab = readdirSync('src/assets/images/tabernaculo').filter((n) => n.endsWith('.webp') && !n.startsWith('assunto-') && !n.startsWith('mini-') && n !== 'tabernaculo-3d-frontal.webp' && n !== 'templo-salomao-3d-frontal-v2.webp' && n !== 'vestes-sumo-sacerdote.webp' && !n.startsWith('capa-') && !['consagracao-arao.webp','levitas-transporte.webp','ofertante-cordeiro.webp'].includes(n));
+const imagensTab = readdirSync('src/assets/images/tabernaculo').filter((n) => n.endsWith('.webp') && !n.startsWith('assunto-') && !n.startsWith('mini-') && n !== 'tabernaculo-3d-frontal.webp' && n !== 'templo-salomao-3d-frontal-v2.webp' && n !== 'vestes-sumo-sacerdote.webp' && !n.startsWith('capa-') && !['consagracao-arao.webp','levitas-transporte.webp','ofertante-cordeiro.webp','bode-emissario.webp','materiais-sagrados.webp','sacerdote-amanhecer.webp'].includes(n));
 const imagensAssuntos = readdirSync('src/assets/images/tabernaculo').filter((n) => n.startsWith('assunto-') && n.endsWith('.webp'));
 check('trajeto completo: átrio, porta, altar, bacia, tenda, Lugar Santo, véu, Santo dos Santos e arca',
   ['chegada','porta','altar','bacia','entrada-tenda','lugar-santo','candelabro','mesa','incenso-veu','santo-dos-santos','arca']
@@ -1682,5 +1682,52 @@ check('imagens novas próprias, leves, preguiçosas e sem repetir a frontal',
 check('referências do lote 2 com ids de livro válidos',
   [...tabSacerdocio.matchAll(/bookId: '([a-z0-9]+)'/g)].length >= 30 &&
   [...tabSacerdocio.matchAll(/bookId: '([a-z0-9]+)'/g)].every((m) => idsLivrosValidos.has(m[1])));
+
+/* DALET | SANTUÁRIO, lote 3 (19 dez 2026): Rituais e
+   cerimônias, Atlas dos materiais e Um dia de serviço do
+   sacerdote na publicação Tabernáculo de Moisés, sem duplicar
+   o que existe; capítulos deixam de ser “em breve”. */
+const tabRituais = ler('src/dalet/tabernacle/RituaisMateriaisRotina.tsx');
+check('rituais e cerimônias completos, com selo e referência clicável',
+  ['Rituais e cerimônias','O Dia da Expiação e o bode emissário','A consagração do altar',
+   'As ofertas contínuas da manhã e da tarde','O incenso da manhã e da tarde',
+   'Purificação de pessoas e de objetos','Pureza ritual: limpo e impuro',
+   'Votos e ofertas especiais','Páscoa, Pentecostes e Tabernáculos no santuário',
+   'Ano sabático e Jubileu','Como acontecia','Quem participava','Finalidade']
+    .every((t) => tabRituais.includes(t)) &&
+  tabRituais.includes('id="santuario-rituais"') &&
+  tabRituais.includes('SeloFonte') &&
+  tabRituais.includes('hostBridge.openVerseInReader') &&
+  !tabRituais.includes("from '../core/") &&
+  tabVista.includes('<RituaisMateriaisRotina'));
+check('atlas dos materiais com origem, uso, posição e simbolismo separado',
+  ['Atlas dos materiais','Azul','Púrpura','Carmesim','Linho fino','Ouro','Prata','Bronze',
+   'Madeira de acácia','Peles de carneiro tingidas de vermelho','Peles da cobertura externa',
+   'Pedras preciosas','Óleos e especiarias','Incenso aromático',
+   'Origem','Características','Utilização','Posição na construção',
+   'Simbolismo — explícito × interpretação','tahash']
+    .every((t) => tabRituais.includes(t)) &&
+  tabRituais.includes('id="santuario-materiais"'));
+check('rotina do sacerdote em sequência visual completa',
+  ['Um dia de serviço do sacerdote','Preparação e sorteio das tarefas',
+   'Retirada das cinzas e fogo reacendido','Lavagem e vestimenta','O cordeiro da manhã',
+   'Lâmpadas preparadas e incenso queimado','Ofertas do povo e ensino','Os pães trocados',
+   'O cordeiro da tarde e o incenso','Guarda do santuário','Encerramento e volta para casa']
+    .every((t) => tabRituais.includes(t)) &&
+  tabRituais.includes('id="santuario-rotina"'));
+check('capítulos do lote 3 levam ao artigo e não são mais em breve',
+  tabRevista.includes("ancora: 'santuario-rituais'") &&
+  tabRevista.includes("ancora: 'santuario-materiais'") &&
+  tabRevista.includes("ancora: 'santuario-rotina'") &&
+  !tabRevista.includes("titulo: 'Rituais e cerimônias', descricao: 'Dia da Expiação, purificação, ofertas contínuas, pureza, votos e Jubileu.' }"));
+check('imagens novas próprias, leves, preguiçosas e sem repetir a frontal',
+  ['bode-emissario.webp','materiais-sagrados.webp','sacerdote-amanhecer.webp']
+    .every((img) => tabRituais.includes(img) && statSync(`src/assets/images/tabernaculo/${img}`).size <= 150 * 1024) &&
+  tabRituais.includes('loading="lazy"') &&
+  !tabRituais.includes('tabernaculo-3d-frontal.webp') &&
+  !tabRituais.includes('vestes-sumo-sacerdote.webp'));
+check('referências do lote 3 com ids de livro válidos',
+  [...tabRituais.matchAll(/bookId: '([a-z0-9]+)'/g)].length >= 40 &&
+  [...tabRituais.matchAll(/bookId: '([a-z0-9]+)'/g)].every((m) => idsLivrosValidos.has(m[1])));
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);
