@@ -93,3 +93,44 @@ export interface SecaoArtigo {
   referencias: Referencia[];
 }
 
+export function BlocoArtigo({
+  secoes,
+  hostBridge,
+}: {
+  secoes: SecaoArtigo[];
+  hostBridge: GenealogyHostBridge;
+}) {
+  return (
+    <div className="space-y-6">
+      {secoes.map((secao) => (
+        <article key={secao.titulo} className="space-y-2.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <h4 className="font-serif text-[21px] font-semibold leading-snug text-[#1D2618] dark:text-[#F0EDE4]">
+              {secao.titulo}
+            </h4>
+            <Selo>{secao.selo}</Selo>
+          </div>
+          {secao.paragrafos.map((paragrafo) => (
+            <p
+              key={paragrafo.slice(0, 40)}
+              className="max-w-3xl text-[15px] leading-relaxed text-[#3E463B] dark:text-[#D5DAD2]"
+            >
+              {paragrafo}
+            </p>
+          ))}
+          <div className="flex flex-wrap gap-1.5 pt-0.5">
+            {secao.referencias.map((referencia) => (
+              <Ref
+                key={referencia.rotulo}
+                hostBridge={hostBridge}
+                referencia={referencia}
+                contexto={secao.titulo}
+              />
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+

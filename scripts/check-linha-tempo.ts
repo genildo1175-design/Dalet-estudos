@@ -2297,4 +2297,89 @@ check('publicação VI ligada ao sumário e à navegação, capítulos fora do e
   genVista.includes('<GenealogiaJesus hostBridge={hostBridge} />') &&
   genVista.includes("publicacaoId === 'genealogia-jesus'"));
 
+/* DALET | GENEALOGIAS, lote 8 (19 dez 2026): Publicações VII
+   e VIII — profecias messiânicas com contexto e interpretação
+   declarada e curiosidades em artigos com critério e modelo. */
+const genProfecias = ler('src/dalet/genealogies/ProfeciasMessianicas.tsx');
+const genCuriosidades = ler('src/dalet/genealogies/CuriosidadesGenealogicas.tsx');
+check('profecias da mulher e de Abraão com fundamento e contexto',
+  ['genealogias-profecias-mulher-abraao',
+   'O fio da promessa, elo por elo',
+   'Gênesis 3:15: inimizade, descendência e cabeça ferida',
+   'Gênesis 12:1–3: uma família para abençoar todas as famílias',
+   'Gênesis 17: aliança, Sara, Isaque e reis na descendência',
+   'Gênesis 22:18: depois do monte, bênção para as nações',
+   'protoevangelho','interpretação teológica posterior',
+   'promessa-descendencia-abraao.webp','rebento-jesse-belem.webp']
+    .every((t) => genProfecias.includes(t)) &&
+  ['promessa-descendencia-abraao.webp','rebento-jesse-belem.webp']
+    .every((img) => statSync(`src/assets/images/genealogias/${img}`).size <= 150 * 1024) &&
+  [...genProfecias.matchAll(/r\('([a-z0-9]+)',/g)].length >= 45 &&
+  [...genProfecias.matchAll(/r\('([a-z0-9]+)',/g)]
+    .every((m) => idsLivrosValidos.has(m[1])));
+check('Judá, Davi e Jessé sem esconder debate nem exílio',
+  ['genealogias-profecias-juda-davi',
+   'Gênesis 49:10: o cetro de Judá e a palavra debatida',
+   'Números 24:17: estrela e cetro na boca de Balaão',
+   '2 Samuel 7: casa, filho e trono para sempre',
+   'Salmo 89: aliança cantada depois da humilhação',
+   'Isaías 11:1: rebento do tronco de Jessé',
+   'A palavra traduzida “Siló” é debatida',
+   'Mateus não cita Números 24:17 diretamente']
+    .every((t) => genProfecias.includes(t)));
+check('Belém e último Adão com camadas de leitura declaradas',
+  ['genealogias-profecias-belem','genealogias-profecias-ultimo-adao',
+   'Isaías 7:14: sinal a Acaz, Emanuel e debate de tradução',
+   'Isaías 9:6–7: criança, governo e trono de Davi',
+   'Jeremias 23:5: Renovo justo para Davi',
+   'Miquéias 5:2: Belém pequena, governante antigo',
+   'Filho de Davi, filho de Abraão: os títulos reunidos',
+   'Último Adão: a genealogia chega à nova humanidade',
+   'sinal histórico a Acaz','leitura canônica e cristã']
+    .every((t) => genProfecias.includes(t)));
+check('curiosidades de gerações e tempo com critério e modelo',
+  ['genealogias-curiosidades-geracoes-tempo',
+   'Quantas gerações de Adão a Abraão e de Adão a Jesus?',
+   'Quanto tempo de Adão a Abraão — e até Jesus?',
+   'Mateus e Lucas contam gerações diferentes por quê?',
+   '20 nomes','21 nomes','41 nomes','56 nomes','76 nomes',
+   '1.948 anos','2.249 anos','3.314 anos',
+   'cerca de 3,9–5,3 mil anos','modelo apenas ilustrativo',
+   'nenhuma data absoluta é apresentada como certeza',
+   'geracoes-mesma-epoca.webp','heranca-tribo-sacerdocio.webp']
+    .every((t) => genCuriosidades.includes(t)) &&
+  ['geracoes-mesma-epoca.webp','heranca-tribo-sacerdocio.webp']
+    .every((img) => statSync(`src/assets/images/genealogias/${img}`).size <= 150 * 1024) &&
+  [...genCuriosidades.matchAll(/r\('([a-z0-9]+)',/g)].length >= 45 &&
+  [...genCuriosidades.matchAll(/r\('([a-z0-9]+)',/g)]
+    .every((m) => idsLivrosValidos.has(m[1])));
+check('contemporâneos, mulheres, listas e identidade em artigos completos',
+  ['genealogias-curiosidades-contemporaneos-mulheres',
+   'genealogias-curiosidades-listas',
+   'genealogias-curiosidades-identidade',
+   'Quem viveu na mesma época que quem?',
+   'Quantas gerações poderiam conviver ao mesmo tempo?',
+   'Quais genealogias apresentam mulheres — e por quê?',
+   'Qual é a genealogia mais extensa da Bíblia?',
+   'Quais genealogias são interrompidas — e o que isso significa?',
+   'Por que algumas listas começam pelo pai e outras pelo filho?',
+   'Qual é a importância dos primogênitos',
+   'Como as genealogias preservavam a identidade das tribos?',
+   'Genealogia, herança e sacerdócio: nome que abre portas',
+   'Por que as genealogias eram tão importantes para Israel?']
+    .every((t) => genCuriosidades.includes(t)));
+check('publicações VII e VIII ligadas ao sumário e à navegação, fora do em breve',
+  ['genealogias-profecias-mulher-abraao','genealogias-profecias-juda-davi',
+   'genealogias-profecias-belem','genealogias-profecias-ultimo-adao',
+   'genealogias-curiosidades-geracoes-tempo',
+   'genealogias-curiosidades-contemporaneos-mulheres',
+   'genealogias-curiosidades-listas','genealogias-curiosidades-identidade']
+    .every((a) => genRevista.includes(`ancora: '${a}'`) &&
+      genVista.includes(`id: '${a}'`)) &&
+  genVista.includes('<ProfeciasMessianicas hostBridge={hostBridge} />') &&
+  genVista.includes('<CuriosidadesGenealogicas hostBridge={hostBridge} />') &&
+  genVista.includes("publicacaoId === 'profecias-messianicas'") &&
+  genVista.includes("publicacaoId === 'curiosidades'") &&
+  genRevistaUi.includes('export function BlocoArtigo'));
+
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

@@ -178,10 +178,10 @@ export const PUBLICACOES_GENEALOGIAS: PublicacaoGenealogias[] = [
     legenda:
       'O rebento de Jessé e a estrela sobre Belém — ilustração a partir de Isaías 11 e Miqueias 5.',
     capitulos: [
-      { titulo: 'Descendência da mulher e de Abraão', descricao: 'Gênesis 3:15, 12, 17 e 22:18 com fundamento e contexto.' },
-      { titulo: 'Judá, Davi e o rebento de Jessé', descricao: 'Gênesis 49:10, Números 24:17, 2 Samuel 7, Salmo 89 e Isaías 11.' },
-      { titulo: 'Belém e o Filho de Davi', descricao: 'Isaías 7 e 9, Jeremias 23:5 e Miqueias 5:2 sem forçar a leitura.' },
-      { titulo: 'Último Adão', descricao: 'Jesus entre a primeira e a nova humanidade.' },
+      { titulo: 'Descendência da mulher e de Abraão', descricao: 'Gênesis 3:15, 12, 17 e 22:18 com fundamento, contexto e interpretação declarada.', ancora: 'genealogias-profecias-mulher-abraao' },
+      { titulo: 'Judá, Davi e o rebento de Jessé', descricao: 'Gênesis 49:10, Números 24:17, 2 Samuel 7, Salmo 89 e Isaías 11.', ancora: 'genealogias-profecias-juda-davi' },
+      { titulo: 'Belém e o Filho de Davi', descricao: 'Isaías 7 e 9, Jeremias 23:5 e Miqueias 5:2 sem forçar a leitura.', ancora: 'genealogias-profecias-belem' },
+      { titulo: 'Último Adão', descricao: 'Filho de Davi, filho de Abraão e cabeça de uma nova humanidade.', ancora: 'genealogias-profecias-ultimo-adao' },
     ],
   },
   {
@@ -197,10 +197,10 @@ export const PUBLICACOES_GENEALOGIAS: PublicacaoGenealogias[] = [
     legenda:
       'Investigação genealógica — ilustração de estudo, sem documento histórico retratado.',
     capitulos: [
-      { titulo: 'Quantas gerações de Adão a Jesus?', descricao: 'Contagens de Mateus e Lucas e o que cada lista quer mostrar.' },
-      { titulo: 'Quem viveu na mesma época?', descricao: 'Sobreposição de vidas dos patriarcas pelas idades registradas.' },
-      { titulo: 'Mulheres nas genealogias', descricao: 'Quando elas aparecem, por que aparecem e o que isso significa.' },
-      { titulo: 'Herança, tribo e sacerdócio', descricao: 'Por que genealogia era identidade, terra e função em Israel.' },
+      { titulo: 'Quantas gerações, quanto tempo?', descricao: 'Adão, Abraão e Jesus com lista, tradição, critério e modelo declarados.', ancora: 'genealogias-curiosidades-geracoes-tempo' },
+      { titulo: 'Quem viveu junto — e onde estão as mulheres?', descricao: 'Sobreposição de vidas e mulheres nomeadas quando a linhagem muda de rumo.', ancora: 'genealogias-curiosidades-contemporaneos-mulheres' },
+      { titulo: 'Listas extensas, interrompidas e em duas direções', descricao: 'Recordes por critério, linhas que param e listas que descem ou sobem.', ancora: 'genealogias-curiosidades-listas' },
+      { titulo: 'Primogênitos, tribos, herança e sacerdócio', descricao: 'Por que genealogia era identidade, terra e função em Israel.', ancora: 'genealogias-curiosidades-identidade' },
     ],
   },
 ];

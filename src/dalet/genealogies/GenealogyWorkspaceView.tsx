@@ -21,6 +21,8 @@ import { AbraaoPatriarcas } from './AbraaoPatriarcas';
 import { ReisIsraelJuda } from './ReisIsraelJuda';
 import { PosExilico } from './PosExilico';
 import { GenealogiaJesus } from './GenealogiaJesus';
+import { ProfeciasMessianicas } from './ProfeciasMessianicas';
+import { CuriosidadesGenealogicas } from './CuriosidadesGenealogicas';
 import { GENEALOGY_COMPARISONS } from './genealogyData';
 import { getPersonById } from './genealogyProvider';
 import type {
@@ -356,6 +358,22 @@ export function GenealogyWorkspaceView({
             { id: 'genealogias-jesus-comparador', titulo: 'Comparador Mateus × Lucas' },
           ]
         : []),
+      ...(publicacaoId === 'profecias-messianicas'
+        ? [
+            { id: 'genealogias-profecias-mulher-abraao', titulo: 'Descendência da mulher e de Abraão' },
+            { id: 'genealogias-profecias-juda-davi', titulo: 'Judá, Davi e o rebento de Jessé' },
+            { id: 'genealogias-profecias-belem', titulo: 'Belém e o Filho de Davi' },
+            { id: 'genealogias-profecias-ultimo-adao', titulo: 'Último Adão' },
+          ]
+        : []),
+      ...(publicacaoId === 'curiosidades'
+        ? [
+            { id: 'genealogias-curiosidades-geracoes-tempo', titulo: 'Quantas gerações, quanto tempo?' },
+            { id: 'genealogias-curiosidades-contemporaneos-mulheres', titulo: 'Quem viveu junto — e as mulheres' },
+            { id: 'genealogias-curiosidades-listas', titulo: 'Listas extensas e interrompidas' },
+            { id: 'genealogias-curiosidades-identidade', titulo: 'Primogênitos, herança e identidade' },
+          ]
+        : []),
       { id: 'genealogias-busca', titulo: 'Busca e linhagens' },
       { id: 'genealogias-arvore', titulo: 'Árvore genealógica' },
       ...(inspectorOpen && selectedPerson
@@ -407,6 +425,14 @@ export function GenealogyWorkspaceView({
 
       {publicacaoId === 'genealogia-jesus' ? (
         <GenealogiaJesus hostBridge={hostBridge} />
+      ) : null}
+
+      {publicacaoId === 'profecias-messianicas' ? (
+        <ProfeciasMessianicas hostBridge={hostBridge} />
+      ) : null}
+
+      {publicacaoId === 'curiosidades' ? (
+        <CuriosidadesGenealogicas hostBridge={hostBridge} />
       ) : null}
 
       <section
