@@ -11,8 +11,8 @@ import type { GenealogyLineageSection } from './contracts';
 /**
  * DALET | GENEALOGIAS — estrutura da revista (lote 1, 19 dez
  * 2026): oito publicações com capa própria, sumário navegável e
- * capítulos. O que já existe — árvore focal, busca, 85 pessoas
- * e 4 comparações — entra como recurso dentro da revista; a
+ * capítulos. Árvore, pesquisa acadêmica, índice e fichas das
+ * 85 pessoas são recursos dentro da revista; a
  * página antiga não fica por baixo. Capítulo futuro aparece
  * como “em breve”, sem fingir artigo pronto.
  */
@@ -55,7 +55,7 @@ export const PUBLICACOES_GENEALOGIAS: PublicacaoGenealogias[] = [
       { titulo: 'Artigo: dez gerações até o Dilúvio', descricao: 'Adão e Eva, Caim e Abel, Sete, Enoque, Matusalém, Lameque e Noé, com os dois ramos diferenciados.', ancora: 'genealogias-adao-noe-artigo' },
       { titulo: 'Árvore de Adão e Sete', descricao: 'A linhagem de Sete pessoa por pessoa, com antepassados, filhos e ficha de cada nome.', secao: 'adao_sete', ancora: 'genealogias-arvore' },
       { titulo: 'Descendência de Caim', descricao: 'O ramo de Caim até os filhos de Lameque, sem idades registradas.', secao: 'caim', ancora: 'genealogias-arvore' },
-      { titulo: 'Caim × Sete', descricao: 'Comparação das duas listas antediluvianas, nomes parecidos e contraste teológico.', ancora: 'genealogias-comparacao-cmp-sete-caim' },
+      { titulo: 'Os nomes de Caim e de Sete no hebraico', descricao: 'Cada nome das duas descendências com hebraico, pronúncia e significado, debatido declarado.', ancora: 'genealogias-adao-noe-nomes' },
       { titulo: 'Tabela cronológica das gerações', descricao: 'Idade ao gerar, anos depois, total de vida e posição na linhagem, geração por geração, tradição por tradição.', ancora: 'genealogias-adao-noe-tabela' },
       { titulo: 'Calculadora de Adão até Noé', descricao: 'Soma dos intervalos até Noé e até o Dilúvio, sem confundir descendente mencionado com primeiro filho.', ancora: 'genealogias-adao-noe-calculadora' },
       { titulo: 'Sobreposição de gerações', descricao: 'Quem viveu na mesma época e quantas gerações Adão alcançou, em gráfico leve.', ancora: 'genealogias-adao-noe-sobreposicao' },
@@ -80,7 +80,7 @@ export const PUBLICACOES_GENEALOGIAS: PublicacaoGenealogias[] = [
       { titulo: 'Tabela de Gênesis 11', descricao: 'Idade ao gerar, anos depois, total de vida e ano de nascimento na contagem, tradição por tradição.', ancora: 'genealogias-noe-abraao-tabela' },
       { titulo: 'O que a genealogia não conta', descricao: 'Gerações omitidas, “gerou” como ancestral e genealogia biológica, familiar, legal e dinástica.', ancora: 'genealogias-noe-abraao-lacunas' },
       { titulo: 'Laboratório das tradições textuais', descricao: 'Massorético, Samaritano e Septuaginta em conjuntos separados, nunca misturados, pessoa por pessoa.', ancora: 'genealogias-laboratorio-tradicoes' },
-      { titulo: 'Massorético × Septuaginta em Gênesis 11', descricao: 'Cainã II, os cem anos a mais e o que muda na cronologia pós-diluviana.', ancora: 'genealogias-comparacao-cmp-gn11-tm-lxx' },
+      { titulo: 'Massorético × Septuaginta em Gênesis 11', descricao: 'Cainã II, os cem anos a mais e o que muda na cronologia, no laboratório das tradições.', ancora: 'genealogias-laboratorio-tradicoes' },
     ],
   },
   {
@@ -100,7 +100,7 @@ export const PUBLICACOES_GENEALOGIAS: PublicacaoGenealogias[] = [
       { titulo: 'Árvore de Abraão, Isaque e Jacó', descricao: 'A família patriarcal pessoa por pessoa, com cônjuges, filhos e referências.', secao: 'abraao_isaque_jaco', ancora: 'genealogias-arvore' },
       { titulo: 'Árvore das doze tribos', descricao: 'Os doze filhos de Jacó agrupados pelas mães, com ficha de cada tribo.', ancora: 'genealogias-abraao-patriarcas-tribos' },
       { titulo: 'Ficha de cada tribo', descricao: 'Hebraico, significado, mãe, descendência, território, bênçãos de Jacó e de Moisés.', ancora: 'genealogias-abraao-patriarcas-ficha-tribo' },
-      { titulo: 'Variações nas listas das tribos', descricao: 'Levi, José, Efraim e Manassés: por que as listas mudam conforme o contexto.', ancora: 'genealogias-comparacao-cmp-doze-tribos' },
+      { titulo: 'Variações nas listas das tribos', descricao: 'Levi, José, Efraim e Manassés: por que as listas mudam conforme o contexto.', ancora: 'genealogias-abraao-patriarcas-curiosidades' },
       { titulo: 'Primogenitura e direito familiar', descricao: 'Efraim e Manassés, Levi, herança, adoção e o destaque de Judá na linhagem.', ancora: 'genealogias-abraao-patriarcas-curiosidades' },
     ],
   },
@@ -162,7 +162,6 @@ export const PUBLICACOES_GENEALOGIAS: PublicacaoGenealogias[] = [
       { titulo: 'Comparador Mateus × Lucas', descricao: 'Listas completas lado a lado por trecho, coincidências, divergências e hipóteses com limites.', ancora: 'genealogias-jesus-comparador' },
       { titulo: 'Árvore de Jesus em Mateus 1', descricao: 'De Abraão a Jesus pela linhagem real de Davi e Salomão.', secao: 'mateus_jesus', ancora: 'genealogias-arvore' },
       { titulo: 'Árvore de Jesus em Lucas 3', descricao: 'De Jesus de volta até Adão, por Natã, filho de Davi.', secao: 'lucas_jesus', ancora: 'genealogias-arvore' },
-      { titulo: 'Mateus × Lucas: comparação escrita', descricao: 'Omissões, mulheres, Eli e Jacó e as hipóteses com seus limites.', ancora: 'genealogias-comparacao-cmp-mateus-lucas' },
     ],
   },
   {

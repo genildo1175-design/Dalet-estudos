@@ -7,6 +7,8 @@ import {
   type Tradicao,
 } from './cronologiaTradicoes';
 import { Figura, Ref, Selo, r, type SecaoArtigo } from './RevistaGenealogiasUi';
+import { FICHAS_BIOGRAFICAS } from './fichasData';
+import { GENEALOGY_PEOPLE } from './genealogyData';
 
 
 import IMG_ADAO_EVA from '../../assets/images/genealogias/adao-eva-jardim.webp';
@@ -190,6 +192,106 @@ const CURIOSIDADES: SecaoArtigo[] = [
   },
 ];
 
+
+/**
+ * Nomes das duas descendências de Adão (19 dez 2026): ramo de
+ * Caim (Gn 4) e ramo de Sete até Noé (Gn 5), reaproveitando
+ * nome e ficha já existentes — hebraico, transliteração,
+ * pronúncia e significado vêm de fichasData.ts, sem duplicar
+ * dado. Significado debatido ou não explicado no texto fica
+ * declarado; nenhuma frase profética é forçada a partir da
+ * sequência dos nomes.
+ */
+const NOMES_CAIM: Array<{ id: string; posicao: string; versiculo: number }> = [
+  { id: 'adao', posicao: 'Origem', versiculo: 1 },
+  { id: 'caim', posicao: 'Filho de Adão', versiculo: 1 },
+  { id: 'abel', posicao: 'Filho de Adão · sem descendência registrada', versiculo: 2 },
+  { id: 'enoque-caim', posicao: 'Filho de Caim', versiculo: 17 },
+  { id: 'irade', posicao: 'Filho de Enoque', versiculo: 18 },
+  { id: 'meujael', posicao: 'Filho de Irade', versiculo: 18 },
+  { id: 'metusael', posicao: 'Filho de Meujael', versiculo: 18 },
+  { id: 'lameque-caim', posicao: 'Filho de Metusael', versiculo: 18 },
+  { id: 'jabal', posicao: 'Filho de Lameque e Ada', versiculo: 20 },
+  { id: 'jubal', posicao: 'Filho de Lameque e Ada', versiculo: 21 },
+  { id: 'tubalcaim', posicao: 'Filho de Lameque e Zilá', versiculo: 22 },
+  { id: 'naama', posicao: 'Filha de Lameque e Zilá', versiculo: 22 },
+];
+
+const NOMES_SETE: Array<{ id: string; posicao: string; versiculo: number; capitulo: number }> = [
+  { id: 'adao', posicao: '1ª geração', versiculo: 1, capitulo: 5 },
+  { id: 'sete', posicao: '2ª geração', versiculo: 25, capitulo: 4 },
+  { id: 'enos', posicao: '3ª geração', versiculo: 26, capitulo: 4 },
+  { id: 'caina', posicao: '4ª geração', versiculo: 12, capitulo: 5 },
+  { id: 'maalalel', posicao: '5ª geração', versiculo: 15, capitulo: 5 },
+  { id: 'jarede', posicao: '6ª geração', versiculo: 18, capitulo: 5 },
+  { id: 'enoque-sete', posicao: '7ª geração', versiculo: 21, capitulo: 5 },
+  { id: 'matusalem', posicao: '8ª geração', versiculo: 25, capitulo: 5 },
+  { id: 'lameque-sete', posicao: '9ª geração', versiculo: 28, capitulo: 5 },
+  { id: 'noe', posicao: '10ª geração', versiculo: 29, capitulo: 5 },
+];
+
+function ListaNomes({
+  titulo,
+  descricao,
+  itens,
+  capituloPadrao,
+  hostBridge,
+}: {
+  titulo: string;
+  descricao: string;
+  itens: Array<{ id: string; posicao: string; versiculo: number; capitulo?: number }>;
+  capituloPadrao: number;
+  hostBridge: GenealogyHostBridge;
+}) {
+  return (
+    <div className="min-w-0 space-y-3">
+      <div>
+        <h4 className="font-serif text-[21px] font-semibold leading-snug text-[#1D2618] dark:text-[#F0EDE4]">
+          {titulo}
+        </h4>
+        <p className="mt-1 text-sm leading-relaxed text-[#5C6458] dark:text-[#B5BDB6]">
+          {descricao}
+        </p>
+      </div>
+      <ol className="divide-y divide-[#E6E4DC] overflow-hidden rounded-xl border border-[#E6E4DC] dark:divide-[#323B36] dark:border-[#323B36]">
+        {itens.map((item) => {
+          const pessoa = GENEALOGY_PEOPLE.find((entry) => entry.id === item.id);
+          const ficha = FICHAS_BIOGRAFICAS[item.id];
+          if (!pessoa || !ficha) return null;
+          const nome = pessoa.name.replace(/\s*\(.*\)$/, '');
+          const capitulo = item.capitulo ?? capituloPadrao;
+          return (
+            <li key={item.id} className="space-y-1.5 bg-[#FAFAF7] p-3.5 dark:bg-[#242B27]">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                <p className="font-serif text-[18px] font-semibold leading-snug text-[#1D2618] dark:text-[#F0EDE4]">
+                  {nome}{' '}
+                  <span lang="he" dir="rtl" className="font-normal">
+                    {ficha.original}
+                  </span>
+                </p>
+                <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#A6843E] dark:text-[#DFB85C]">
+                  {item.posicao}
+                </span>
+              </div>
+              <p className="text-xs text-[#5C6458] dark:text-[#B5BDB6]">
+                {ficha.transliteracao} · pronuncia-se {ficha.pronuncia}
+              </p>
+              <p className="text-sm leading-relaxed text-[#3E463B] dark:text-[#D5DAD2]">
+                {ficha.significado}
+              </p>
+              <Ref
+                hostBridge={hostBridge}
+                referencia={r('gen', 'Gênesis', capitulo, item.versiculo, `Gn ${capitulo}:${item.versiculo}`)}
+                contexto={`${nome} em Gênesis ${capitulo}`}
+              />
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
+
 const CHAVE_TRADICAO = 'dalet-genealogias-tradicao-gn5-v1';
 
 function tradicaoSalva(): Tradicao {
@@ -317,6 +419,56 @@ export function AdaoNoe({
             ) : null}
           </article>
         ))}
+      </section>
+
+
+      {/* Nomes e significados das duas descendências */}
+      <section
+        id="genealogias-adao-noe-nomes"
+        className="scroll-mt-20 space-y-5 rounded-2xl border border-[#E6E4DC] bg-white p-5 shadow-sm dark:border-[#323B36] dark:bg-[#1D2320] sm:p-6"
+      >
+        <div className="space-y-2">
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#A6843E] dark:text-[#DFB85C]">
+            Publicação I · nomes no hebraico
+          </p>
+          <h3 className="font-serif text-[26px] font-semibold leading-tight text-[#1D2618] dark:text-[#F0EDE4] sm:text-[32px]">
+            Os nomes das gerações de Caim e de Sete
+          </h3>
+          <p className="max-w-3xl text-sm leading-relaxed text-[#5C6458] dark:text-[#B5BDB6]">
+            Nome em português, hebraico, transliteração, pronúncia e
+            significado de cada nome das duas descendências de Adão.
+            Quando o próprio texto explica o nome, a explicação é
+            citada; quando não explica, o significado aparece como
+            debatido ou não explicado — sem etimologia inventada.
+            Também não se força uma frase profética a partir da
+            sequência dos nomes: essa leitura popular depende de
+            significados que o texto não confirma para vários deles.
+          </p>
+          <p className="max-w-3xl text-sm leading-relaxed text-[#5C6458] dark:text-[#B5BDB6]">
+            Os dois ramos têm nomes iguais ou parecidos — Enoque e
+            Lameque nos dois lados; Caim e Cainã, Irade e Jarede,
+            Meujael e Maalalel, Metusael e Matusalém como pares
+            próximos. São listas distintas, e cada nome abaixo fica
+            no seu ramo, com a sua referência.
+          </p>
+        </div>
+
+        <div className="grid gap-6 lg:grid-cols-2">
+          <ListaNomes
+            titulo="Descendência de Adão por Caim"
+            descricao="Gênesis 4: a lista sem idades, da cidade de Enoque aos filhos de Lameque. Abel entra porque é nomeado, mas não deixa descendência registrada."
+            itens={NOMES_CAIM}
+            capituloPadrao={4}
+            hostBridge={hostBridge}
+          />
+          <ListaNomes
+            titulo="Descendência de Adão por Sete até Noé"
+            descricao="Gênesis 4:25–5:32: as dez gerações com idades que atravessam o Dilúvio em Noé."
+            itens={NOMES_SETE}
+            capituloPadrao={5}
+            hostBridge={hostBridge}
+          />
+        </div>
       </section>
 
       {/* Tradição em uso + tabela cronológica */}

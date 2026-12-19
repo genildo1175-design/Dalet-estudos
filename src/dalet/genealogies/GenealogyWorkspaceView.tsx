@@ -8,7 +8,6 @@ import {
   lerEstadoRevista,
 } from '../components/retornoRevista';
 import { AlertCircle, GitFork, Search, ShieldCheck, X } from 'lucide-react';
-import { GenealogyComparisonView } from './GenealogyComparisonView';
 import { GenealogyPersonInspector } from './GenealogyPersonInspector';
 import { GenealogyTreeCanvas } from './GenealogyTreeCanvas';
 import {
@@ -25,10 +24,8 @@ import { ProfeciasMessianicas } from './ProfeciasMessianicas';
 import { CuriosidadesGenealogicas } from './CuriosidadesGenealogicas';
 import { FechamentoGenealogias } from './FechamentoGenealogias';
 import { GRUPOS_GENEALOGIAS, PERIODOS_GENEALOGIAS } from './fichasData';
-import { GENEALOGY_COMPARISONS } from './genealogyData';
 import { getPersonById } from './genealogyProvider';
 import type {
-  GenealogyComparisonEntry,
   GenealogyDataProvider,
   GenealogyHostBridge,
   GenealogyLineageSection,
@@ -73,11 +70,32 @@ const PUBLICACAO_DA_LINHAGEM: Partial<
   lucas_jesus: 'genealogia-jesus',
 };
 
-const PUBLICACAO_DA_COMPARACAO: Record<string, string> = {
-  'cmp-sete-caim': 'adao-noe',
-  'cmp-gn11-tm-lxx': 'noe-abraao',
-  'cmp-doze-tribos': 'abraao-patriarcas',
-  'cmp-mateus-lucas': 'genealogia-jesus',
+/**
+ * Destinos antigos de comparação (busca universal) caem nas
+ * seções novas da revista que tratam do mesmo assunto — o
+ * bloco antigo de comparações escritas saiu por duplicar as
+ * publicações, sem perder o caminho de quem chega pela busca.
+ */
+const DESTINO_DA_COMPARACAO: Record<
+  string,
+  { publicacaoId: string; ancora: string }
+> = {
+  'cmp-sete-caim': {
+    publicacaoId: 'adao-noe',
+    ancora: 'genealogias-adao-noe-nomes',
+  },
+  'cmp-gn11-tm-lxx': {
+    publicacaoId: 'noe-abraao',
+    ancora: 'genealogias-laboratorio-tradicoes',
+  },
+  'cmp-doze-tribos': {
+    publicacaoId: 'abraao-patriarcas',
+    ancora: 'genealogias-abraao-patriarcas-curiosidades',
+  },
+  'cmp-mateus-lucas': {
+    publicacaoId: 'genealogia-jesus',
+    ancora: 'genealogias-jesus-comparador',
+  },
 };
 
 function textoSalvo(
@@ -101,8 +119,8 @@ function irParaAncora(id: string) {
  * a página antiga, sem nada antigo por baixo e com uma linguagem
  * de rolagem só — quem rola é a área central do aplicativo; a
  * janela fica travada enquanto a revista está aberta e volta ao
- * estado anterior ao sair. Árvore focal, busca, 85 pessoas e 4
- * comparações entram como recursos dentro da revista; a ficha é
+ * estado anterior ao sair. Árvore, pesquisa acadêmica, índice
+ * e fichas das 85 pessoas são recursos dentro da revista; a ficha é
  * seção da própria página, sem gaveta nem rolagem interna.
  */
 export function GenealogyWorkspaceView({
@@ -136,12 +154,6 @@ export function GenealogyWorkspaceView({
   );
 
   const [people, setPeople] = useState<GenealogyPersonNode[]>([]);
-  const [comparisons, setComparisons] = useState<GenealogyComparisonEntry[]>(
-    [],
-  );
-  const [comparacaoAlvoId, setComparacaoAlvoId] = useState<string | null>(
-    () => textoSalvo(estadoInicial, 'comparacaoAlvoId') ?? null,
-  );
   const [selectedPerson, setSelectedPerson] =
     useState<GenealogyPersonNode | null>(() => {
       const id = textoSalvo(estadoInicial, 'selectedPersonId');
@@ -182,7 +194,6 @@ export function GenealogyWorkspaceView({
       searchQuery,
       section,
       orientation,
-      comparacaoAlvoId,
       selectedPersonId: selectedPerson?.id ?? null,
       inspectorOpen,
     });
@@ -191,7 +202,6 @@ export function GenealogyWorkspaceView({
     searchQuery,
     section,
     orientation,
-    comparacaoAlvoId,
     selectedPerson,
     inspectorOpen,
   ]);
@@ -237,7 +247,6 @@ export function GenealogyWorkspaceView({
       .then((slice) => {
         if (!active) return;
         setPeople(slice.people);
-        setComparisons(slice.comparisons);
         setNotice(slice.notice);
 
         setSelectedPerson((prev) => {
@@ -286,18 +295,16 @@ export function GenealogyWorkspaceView({
     if (capitulo.ancora) irParaAncora(capitulo.ancora);
   };
 
-  // Busca universal: `comparacao:<id>` abre a publicação dela e
-  // rola até o quadro pedido, dentro da revista.
+  // Busca universal: `comparacao:<id>` abre a publicação e a
+  // seção nova da revista que trata do mesmo assunto.
   useEffect(() => {
     if (initialDestino?.tipo !== 'comparacao') return;
-    const id = initialDestino.id;
-    if (!GENEALOGY_COMPARISONS.some((entry) => entry.id === id)) return;
+    const destino = DESTINO_DA_COMPARACAO[initialDestino.id];
+    if (!destino) return;
     setSearchQuery('');
     setSection('todas');
-    setComparacaoAlvoId(id);
-    const publicacao = PUBLICACAO_DA_COMPARACAO[id];
-    if (publicacao) setPublicacaoId(publicacao);
-    irParaAncora(`genealogias-comparacao-${id}`);
+    setPublicacaoId(destino.publicacaoId);
+    irParaAncora(destino.ancora);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialDestino, destinoRequestNonce]);
 
@@ -314,19 +321,13 @@ export function GenealogyWorkspaceView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialDestino, destinoRequestNonce]);
 
-  const comparacoesOrdenadas = comparacaoAlvoId
-    ? [
-        ...comparisons.filter((entry) => entry.id === comparacaoAlvoId),
-        ...comparisons.filter((entry) => entry.id !== comparacaoAlvoId),
-      ]
-    : comparisons;
-
   const secoesNavegacao = useMemo(
     () => [
       { id: 'genealogias-sumario', titulo: 'Sumário da publicação' },
       ...(publicacaoId === 'adao-noe'
         ? [
             { id: 'genealogias-adao-noe-artigo', titulo: 'Adão até Noé: artigo' },
+            { id: 'genealogias-adao-noe-nomes', titulo: 'Nomes de Caim e de Sete no hebraico' },
             { id: 'genealogias-adao-noe-tabela', titulo: 'Tabela de Gênesis 5' },
             { id: 'genealogias-adao-noe-calculadora', titulo: 'Calculadora de gerações' },
             { id: 'genealogias-adao-noe-sobreposicao', titulo: 'Sobreposição de gerações' },
@@ -394,17 +395,12 @@ export function GenealogyWorkspaceView({
         ? [{ id: 'genealogias-ficha', titulo: `Ficha de ${selectedPerson.name}` }]
         : []),
       { id: 'genealogias-indice', titulo: 'Índice de personagens' },
-      { id: 'genealogias-comparacoes', titulo: 'Comparações' },
-      ...comparacoesOrdenadas.map((entry) => ({
-        id: `genealogias-comparacao-${entry.id}`,
-        titulo: entry.title,
-      })),
       { id: 'genealogias-marcadores', titulo: 'Marcadores de leitura' },
       { id: 'genealogias-glossario', titulo: 'Glossário hebraico e grego' },
       { id: 'genealogias-bibliografia', titulo: 'Bibliografia' },
       { id: 'genealogias-notas', titulo: 'Notas de pesquisa' },
     ],
-    [publicacaoId, inspectorOpen, selectedPerson, comparacoesOrdenadas],
+    [publicacaoId, inspectorOpen, selectedPerson],
   );
 
   return (
@@ -460,7 +456,7 @@ export function GenealogyWorkspaceView({
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#A6843E] dark:text-[#DFB85C]">
             <GitFork className="h-3.5 w-3.5" />
-            <span>Pesquisa acadêmica, árvore e comparações</span>
+            <span>Pesquisa acadêmica e árvore genealógica</span>
           </div>
           <h3 className="font-serif text-[26px] leading-tight text-[#1D2618] dark:text-[#F0EDE4]">
             Investigação genealógica
@@ -499,7 +495,7 @@ export function GenealogyWorkspaceView({
             <span className="font-mono font-semibold tabular-nums text-[#1D2618] dark:text-[#F0EDE4]">
               {people.length}
             </span>
-            <span>personagem(ns) no recorte</span>
+            <span>personagens nesta seleção</span>
           </div>
         </div>
 
@@ -556,7 +552,7 @@ export function GenealogyWorkspaceView({
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#2C3B24] dark:text-[#6BC2B2]" />
           <p className="leading-relaxed">
             {notice ||
-              'Rigor textual: parentescos, idades e lacunas seguem exclusivamente o registro bíblico (TM, LXX e NT), sem preenchimento artificial de elos omitidos.'}
+              'Parentescos, idades e lacunas seguem o registro bíblico no Texto Massorético, na Septuaginta e no Novo Testamento, sem preencher elos omitidos.'}
           </p>
         </div>
       </section>
@@ -688,12 +684,6 @@ export function GenealogyWorkspaceView({
         </section>
       )}
 
-      <section id="genealogias-comparacoes" className="scroll-mt-20">
-        <GenealogyComparisonView
-          comparisons={comparacoesOrdenadas}
-          hostBridge={hostBridge}
-        />
-      </section>
 
       <FechamentoGenealogias
         hostBridge={hostBridge}

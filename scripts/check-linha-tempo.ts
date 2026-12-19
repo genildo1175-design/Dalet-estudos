@@ -1887,7 +1887,6 @@ check('fechamento ligado à página e ao sumário, referências válidas',
 const genRevista = ler('src/dalet/genealogies/GenealogiasRevista.tsx');
 const genVista = ler('src/dalet/genealogies/GenealogyWorkspaceView.tsx');
 const genArvore = ler('src/dalet/genealogies/GenealogyTreeCanvas.tsx');
-const genComparacoes = ler('src/dalet/genealogies/GenealogyComparisonView.tsx');
 const genDados = ler('src/dalet/genealogies/genealogyData.ts');
 const genModulo = ler('src/dalet/modules/GenealogiasBiblicasModule.tsx');
 const navRevista = ler('src/dalet/components/NavegacaoEditorialRevista.tsx');
@@ -1917,8 +1916,7 @@ check('revista substitui a página antiga, ficha na página e uma rolagem só',
   !genVista.includes('Genealogias Bíblicas') &&
   !genArvore.includes('overflow-y-auto') &&
   genArvore.includes('overflow-x-auto') &&
-  genArvore.includes('deslizar de lado') &&
-  genComparacoes.includes('genealogias-comparacao-${entry.id}'));
+  genArvore.includes('deslizar de lado'));
 check('navegação editorial única nas duas revistas, sem tocar no conteúdo do Santuário',
   ['Progresso de leitura','Voltar ao topo da revista','Seção anterior',
    'Próxima seção','Sumário','dalet-workspace','print:hidden']
@@ -2402,7 +2400,7 @@ check('ficha biográfica completa para cada pessoa fichada, sem inventar dado',
     .every((t) => genInspetor.includes(t) || genFichas.includes(t)) &&
   genFichas.includes("'H1732'") && genFichas.includes("'G2424'"));
 check('pesquisa acadêmica reaproveita a busca, sem duplicar',
-  ['Pesquisa acadêmica, árvore e comparações','Período','Tribo ou família',
+  ['Pesquisa acadêmica e árvore genealógica','Período','Tribo ou família',
    'PERIODOS_GENEALOGIAS','GRUPOS_GENEALOGIAS',
    'referência bíblica, palavra hebraica ou grega e número Strong']
     .every((t) => genVista.includes(t)) &&
@@ -2437,5 +2435,32 @@ check('fechamento ligado à navegação editorial, uma rolagem só',
    'genealogias-bibliografia','genealogias-notas']
     .every((a) => genVista.includes(`id: '${a}'`)) &&
   genVista.includes("html.style.overflow = 'hidden'"));
+
+/* Correção de 19 dez 2026: auditoria do antigo — bloco de
+   comparações escritas removido por duplicar as publicações,
+   destinos antigos redirecionados às seções novas, siglas
+   expandidas; nomes de Caim e de Sete no hebraico. */
+const genAdaoNoeNomes = ler('src/dalet/genealogies/AdaoNoe.tsx');
+check('nomes de Caim e de Sete no hebraico, sem etimologia inventada',
+  ['genealogias-adao-noe-nomes','Os nomes das gerações de Caim e de Sete',
+   'Descendência de Adão por Caim','Descendência de Adão por Sete até Noé',
+   'NOMES_CAIM','NOMES_SETE','FICHAS_BIOGRAFICAS','GENEALOGY_PEOPLE',
+   'sem etimologia inventada','frase profética','lang="he"','dir="rtl"',
+   'Tubalcaim','Naamá','Matusalém']
+    .every((t) => genAdaoNoeNomes.includes(t)) &&
+  genRevista.includes("ancora: 'genealogias-adao-noe-nomes'") &&
+  genVista.includes("id: 'genealogias-adao-noe-nomes'"));
+check('comparações antigas fora da revista, destinos redirecionados',
+  !genVista.includes('GenealogyComparisonView') &&
+  !genVista.includes('genealogias-comparacoes') &&
+  !genRevista.includes('comparacao-cmp-') &&
+  ['DESTINO_DA_COMPARACAO','genealogias-adao-noe-nomes',
+   'genealogias-laboratorio-tradicoes',
+   'genealogias-abraao-patriarcas-curiosidades',
+   'genealogias-jesus-comparador']
+    .every((t) => genVista.includes(t)) &&
+  !/\b(TM|LXX)\b/.test(genDados) &&
+  genVista.includes('personagens nesta seleção'));
+
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);
