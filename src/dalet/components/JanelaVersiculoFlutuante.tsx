@@ -383,7 +383,7 @@ export function JanelaVersiculoFlutuante({
         <div className="flex items-center gap-1">
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-bold text-amber-100">{rotulo}</p>
-            <p className="truncate text-xs text-amber-100/80">
+            <p className="break-words text-xs leading-snug text-amber-100/80">
               A partir de {atual.elementName}
             </p>
           </div>

@@ -2907,4 +2907,22 @@ check('Tempos de Deus: bibliografia e ids canônicos nos símbolos',
   !/r\('(ecc|zec|act|luk|psa|rev|jas|jol|ezk|deut|1ki|2ki|neh|ezr|joh|1th)'/.test(temposSimbolosDados));
 
 
+/* Margens unificadas das revistas (prints de Genildo, 19 dez 2026) */
+const navegacaoRevista = ler('src/dalet/components/NavegacaoEditorialRevista.tsx');
+check('Revistas: mesma margem ampla do Santuário nas três, sem teto estreito nem margem dupla',
+  workspace.includes("activeModule.id === 'tabernaculo-templo' ||") &&
+  workspace.includes("activeModule.id === 'genealogias-biblicas' ||") &&
+  workspace.includes("activeModule.id === 'calendario-festas'") &&
+  workspace.includes("'max-w-none px-0 pt-0 pb-24 sm:px-6 sm:pt-2 sm:pb-24 lg:px-10 lg:pb-9 lg:pt-3'") &&
+  !workspace.includes("'max-w-none px-4 pt-3 pb-24 sm:px-6 sm:pt-4 sm:pb-24 lg:px-10 lg:pb-9 lg:pt-4'"));
+check('Revistas: contêiner igual nas três, 1440px com o mesmo respiro lateral',
+  tabVista.includes('mx-auto w-full max-w-[1440px] space-y-4 px-4 py-3 sm:px-5 sm:py-4 lg:px-6') &&
+  genVista.includes('mx-auto w-full max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6') &&
+  temposVista.includes('mx-auto w-full max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6') &&
+  !temposVista.includes('px-4 py-6 sm:px-6 lg:px-8'));
+check('Revistas: barra do sumário sólida e subtítulo da janela sem corte',
+  navegacaoRevista.includes('bg-[#14100A] shadow-lg') &&
+  !navegacaoRevista.includes('bg-[#14100A]/95') &&
+  janelaVersiculo.includes('break-words text-xs leading-snug text-amber-100/80'));
+
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);
