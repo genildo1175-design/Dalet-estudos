@@ -11,7 +11,7 @@ import { FICHAS_BIOGRAFICAS } from './fichasData';
 import { GENEALOGY_PEOPLE } from './genealogyData';
 
 
-import IMG_ADAO_EVA from '../../assets/images/genealogias/adao-eva-jardim.webp';
+import IMG_ADAO_EVA from '../../assets/images/genealogias/adao-eva-peles-v2.webp';
 import IMG_CAIM_ABEL from '../../assets/images/genealogias/caim-abel-ofertas.webp';
 import IMG_ENOQUE from '../../assets/images/genealogias/enoque-andando-com-deus.webp';
 
@@ -373,8 +373,8 @@ export function AdaoNoe({
 
         <Figura
           src={IMG_ADAO_EVA}
-          alt="Adão e Eva vestidos no jardim, junto ao rio e às árvores frutíferas em luz dourada"
-          legenda="Adão e Eva no jardim — ilustração a partir de Gênesis 1–3, sem retrato histórico do casal."
+          alt="Adão e Eva com vestes de peles de animais no jardim, junto ao rio em luz dourada"
+          legenda="Adão e Eva com vestes de peles (Gênesis 3:21) — ilustração a partir de Gênesis 1–3, sem retrato histórico do casal."
         />
 
         {ARTIGO.map((secao, indice) => (

@@ -1967,10 +1967,10 @@ const genRevistaUi = ler('src/dalet/genealogies/RevistaGenealogiasUi.tsx');
 check('Adão a Noé: artigo completo com os dois ramos e referências clicáveis',
   ['Adão e Eva: o começo da linhagem','Caim e Abel: o ramo que se encerra',
    'Sete e Enos','Cainã, Maalalel e Jarede','Enoque: andou com Deus',
-   'Matusalém, Lameque e Noé','genealogias-adao-noe-artigo','adao-eva-jardim.webp','caim-abel-ofertas.webp',
+   'Matusalém, Lameque e Noé','genealogias-adao-noe-artigo','adao-eva-peles-v2.webp','caim-abel-ofertas.webp',
    'enoque-andando-com-deus.webp']
     .every((t) => genAdaoNoe.includes(t)) && genRevistaUi.includes('loading="lazy"') &&
-  ['adao-eva-jardim.webp','caim-abel-ofertas.webp',
+  ['adao-eva-peles-v2.webp','caim-abel-ofertas.webp',
    'enoque-andando-com-deus.webp']
     .every((img) => statSync(`src/assets/images/genealogias/${img}`).size <= 150 * 1024) &&
   [...genAdaoNoe.matchAll(/r\('([a-z0-9]+)',/g)].length >= 25 &&
