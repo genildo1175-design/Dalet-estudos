@@ -2925,4 +2925,79 @@ check('Revistas: barra do sumário sólida e subtítulo da janela sem corte',
   !navegacaoRevista.includes('bg-[#14100A]/95') &&
   janelaVersiculo.includes('break-words text-xs leading-snug text-amber-100/80'));
 
+
+/* DALET | OS TEMPOS DE DEUS, Publicações VI e VII (19 dez 2026):
+   Jesus e as festas e o calendário no ministério, tabela sombra
+   × realidade e comparador dos Evangelhos, selo em cada conexão. */
+const temposJesus = ler('src/dalet/calendar/JesusFestas.tsx');
+const temposMinisterio = ler('src/dalet/calendar/CalendarioMinisterio.tsx');
+const temposJesusDados = [
+  'jesusDadosSombras.ts','jesusDadosMinisterio.ts',
+].map((arquivo) => ler(`src/dalet/calendar/${arquivo}`)).join('\n');
+check('Tempos de Deus: Publicações VI e VII com capítulos ancorados',
+  ['tempos-jesus-tabela','tempos-jesus-artigos','tempos-jesus-bibliografia']
+    .every((x) => temposJesus.includes(`id="${x}"`)) &&
+  ['tempos-ministerio-comparador','tempos-ministerio-cronologia',
+   'tempos-ministerio-bibliografia']
+    .every((x) => temposMinisterio.includes(`id="${x}"`)) &&
+  ['tempos-jesus-tabela','tempos-jesus-primicias','tempos-jesus-artigos',
+   'tempos-jesus-tabernaculos','tempos-ministerio-cronologia',
+   'tempos-ministerio-comparador','tempos-ministerio-ultima-ceia',
+   'tempos-ministerio-ressurreicao-primicias']
+    .every((x) => temposRevista.includes(`ancora: '${x}'`)));
+check('Tempos de Deus: Jesus e ministério preguiçosos só nas suas publicações',
+  temposVista.includes("import('./JesusFestas')") &&
+  temposVista.includes("import('./CalendarioMinisterio')") &&
+  temposVista.includes("publicacaoId === 'jesus-festas'") &&
+  temposVista.includes("publicacaoId === 'calendario-ministerio'") &&
+  temposVista.includes('<JesusFestas hostBridge={hostBridge} />') &&
+  temposVista.includes('<CalendarioMinisterio hostBridge={hostBridge} />') &&
+  temposVista.includes('SECOES_JESUS') &&
+  temposVista.includes('SECOES_MINISTERIO'));
+check('Tempos de Deus: 12 linhas sombra × realidade e 3 artigos',
+  ['pascoa-cordeiro','paes-azimos','primicias','pentecostes','trombetas',
+   'expiacao','tabernaculos','sabado-descanso','dedicacao','purim',
+   'jubileu','sacrificios-diarios','colossenses-2','hebreus-8-10',
+   'galatas-4-efesios-1']
+    .every((x) => temposJesusDados.includes(`id: '${x}'`)) &&
+  [...temposJesusDados.matchAll(/limite:/g)].length === 12);
+check('Tempos de Deus: 12 eventos do ministério com comparador completo',
+  ['pascoa-infancia','primeira-pascoa-templo','festa-joao-5',
+   'pascoa-joao-6','tabernaculos-joao-7','dedicacao-joao-10',
+   'ultima-ceia','crucificacao','sepultamento',
+   'ressurreicao-primicias','ascensao','pentecostes-atos-2']
+    .every((x) => temposJesusDados.includes(`id: '${x}'`)) &&
+  [...temposJesusDados.matchAll(/evangelho: '/g)].length === 48 &&
+  [...temposJesusDados.matchAll(/referencia: null/g)].length === 20);
+check('Tempos de Deus: natureza e selo em cada conexão de Jesus e do ministério',
+  temposJesus.includes('<SeloEvidencia nivel={conexao.nivel} />') &&
+  temposMinisterio.includes('<SeloEvidencia nivel={conexao.nivel} />') &&
+  temposJesus.includes('hostBridge.openVerseInReader') &&
+  temposMinisterio.includes('hostBridge.openVerseInReader') &&
+  temposJesus.includes('dalet-tempos-jesus-natureza-v1') &&
+  temposMinisterio.includes('dalet-tempos-ministerio-evento-v1') &&
+  [...temposJesusDados.matchAll(/nivel: [1-5],/g)].length === 69 &&
+  [...temposJesusDados.matchAll(/natureza: '/g)].length === 69);
+check('Tempos de Deus: sem cumprimento forçado e divergências declaradas',
+  temposJesus.includes('sem') &&
+  ['não declara','hipótese','Limite honesto']
+    .every((x) => temposJesus.includes(x) || temposJesusDados.includes(x)) &&
+  ['calendários diferentes','sábado grande','três anos e meio']
+    .every((x) => temposJesusDados.includes(x)) &&
+  !temposJesus.includes('overflow-y-auto') &&
+  !temposMinisterio.includes('overflow-y-auto') &&
+  !temposJesus.includes('max-h-') &&
+  !temposMinisterio.includes('max-h-'));
+check('Tempos de Deus: quatro imagens próprias de Jesus e do ministério com lazy',
+  ['jesus-cordeiro-ceia.webp','jesus-veu-rasgado.webp']
+    .every((x) => temposJesus.includes(x)) &&
+  ['ministerio-peregrinos.webp','ministerio-ressurreicao-amanhecer.webp']
+    .every((x) => temposMinisterio.includes(x)) &&
+  temposJesus.includes('loading="lazy"') &&
+  temposMinisterio.includes('loading="lazy"'));
+check('Tempos de Deus: bibliografia e ids canônicos em Jesus e no ministério',
+  ['Sacha Stern','James C. VanderKam','domínio público','Fonte primária']
+    .every((x) => temposJesus.includes(x) && temposMinisterio.includes(x)) &&
+  !/r\('(ecc|zec|act|luk|psa|rev|jas|jol|ezk|deut|1ki|2ki|neh|ezr|joh|1th)'/.test(temposJesusDados));
+
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);
