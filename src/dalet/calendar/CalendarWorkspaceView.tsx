@@ -422,7 +422,7 @@ export function CalendarWorkspaceView({
   return (
     <div
       id="tempos-pagina"
-      className="mx-auto max-w-[1440px] space-y-5 px-4 py-6 sm:px-6 lg:px-8"
+      className="mx-auto w-full max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6"
     >
       <NavegacaoEditorialRevista
         rotulo="DALET | OS TEMPOS DE DEUS"

@@ -84,20 +84,17 @@ export function CentralWorkspace({
                 // laterais, o fundo da imagem preenche os lados.
                 // Na web mantém o respiro e o teto da vista.
                 'max-w-none px-0 pt-0 pb-24 sm:px-6 sm:pt-6 sm:pb-24 lg:px-10 lg:py-9'
-              : activeModule.id === 'tabernaculo-templo'
-              ? // Tabernáculo largo na web, como a cronologia (print
-                // de Genildo, 18 dez 2026): sem o teto estreito que
-                // deixava a cena só no centro. No celular, sem
-                // respiro lateral do contêiner: a vista guarda o
-                // respiro dela e a cena animada completa as
-                // margens, margem a margem, como a cronologia
-                // (print do celular, 18 dez 2026).
+              : activeModule.id === 'tabernaculo-templo' ||
+                  activeModule.id === 'genealogias-biblicas' ||
+                  activeModule.id === 'calendario-festas'
+              ? // Revistas com a mesma margem ampla do Santuário
+                // (prints de Genildo, 19 dez 2026): Santuário,
+                // Genealogias e Tempos de Deus sem teto estreito
+                // nem margem dupla; o respiro lateral é o do
+                // contêiner de cada revista, igual nas três, e a
+                // cena do Santuário segue margem a margem no
+                // celular.
                 'max-w-none px-0 pt-0 pb-24 sm:px-6 sm:pt-2 sm:pb-24 lg:px-10 lg:pb-9 lg:pt-3'
-              : activeModule.id === 'genealogias-biblicas'
-              ? // DALET | GENEALOGIAS largo como o Santuário (lote 1,
-                // 19 dez 2026): revista sem teto estreito, respiro
-                // lateral da própria página no celular.
-                'max-w-none px-4 pt-3 pb-24 sm:px-6 sm:pt-4 sm:pb-24 lg:px-10 lg:pb-9 lg:pt-4'
               : activeModule.id === 'assistente-investigacao'
               ? // Assistente de margem a margem no celular e tela inteira na
                 // web (pedido de Genildo, 13 dez 2026): sem teto de largura.
