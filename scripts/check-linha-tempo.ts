@@ -1277,7 +1277,7 @@ check('lista da direita rolável até a última rota, sem corte preso',
 const tabAnimado = ler('src/dalet/tabernacle/TabernaculoAnimado.tsx');
 const tabVista = ler('src/dalet/tabernacle/TabernacleWorkspaceView.tsx');
 const tabDados = ler('src/dalet/tabernacle/tabernacleData.ts');
-const imagensTab = readdirSync('src/assets/images/tabernaculo').filter((n) => n.endsWith('.webp') && !n.startsWith('assunto-') && !n.startsWith('mini-') && n !== 'tabernaculo-3d-frontal.webp' && n !== 'templo-salomao-3d-frontal-v2.webp' && n !== 'vestes-sumo-sacerdote.webp');
+const imagensTab = readdirSync('src/assets/images/tabernaculo').filter((n) => n.endsWith('.webp') && !n.startsWith('assunto-') && !n.startsWith('mini-') && n !== 'tabernaculo-3d-frontal.webp' && n !== 'templo-salomao-3d-frontal-v2.webp' && n !== 'vestes-sumo-sacerdote.webp' && !n.startsWith('capa-'));
 const imagensAssuntos = readdirSync('src/assets/images/tabernaculo').filter((n) => n.startsWith('assunto-') && n.endsWith('.webp'));
 check('trajeto completo: átrio, porta, altar, bacia, tenda, Lugar Santo, véu, Santo dos Santos e arca',
   ['chegada','porta','altar','bacia','entrada-tenda','lugar-santo','candelabro','mesa','incenso-veu','santo-dos-santos','arca']
@@ -1431,7 +1431,7 @@ check('cards do índice removidos: sem duplicar a explicação da animação e d
   !tabVista.includes('catalogo-elementos') &&
   !tabVista.includes('Ambientes, Mobiliário e Templos') &&
   !tabVista.includes('src={item.cardImageUrl}') &&
-  tabVista.includes('<VivaTabernaculo') &&
+  tabVista.includes('<FiguraDoVerdadeiro') &&
   tabVista.includes('<TabernaculoAnimado') &&
   tabVista.includes('<TabernacleFloorplanDiagram') &&
   tabVista.includes('<SanctuaryElementDossierPanel'));
@@ -1516,62 +1516,134 @@ check('todas as referências da página com id de livro do padrão do aplicativo
   refsTabernaculo.every((m) => idsLivrosValidos.has(m[1]) && Number(m[2]) >= 1 && Number(m[3]) >= 1) &&
   tabAnimado.includes("bookId: 'exo', bookName: 'Êxodo', chapter: 27, verse: 1"));
 
-/* “Viva o Tabernáculo” (19 dez 2026): cards do índice fora,
-   experiência nova no lugar, visual de revista eletrônica,
-   nenhuma ficha perdida. */
-const tabViva = ler('src/dalet/tabernacle/VivaTabernaculo.tsx');
+/* “Tabernáculo: uma figura do verdadeiro” (19 dez 2026):
+   joguinho e comparação fora por repetirem a imagem frontal;
+   curiosidades “Você sabia?” no lugar, visual de revista
+   eletrônica, nenhuma ficha perdida. */
+const tabFigura = ler('src/dalet/tabernacle/FiguraDoVerdadeiro.tsx');
 check('nenhuma ficha perdida: os 13 assuntos alcançáveis pela animação e pela planta',
   ['patio-externo','altar-bronze','pia-bronze','lugar-santo','candelabro','mesa-paes','altar-incenso','santo-dos-santos','arca-alianca']
     .every((id) => tabAnimado.includes(`elementoId: '${id}'`)) &&
   ['veu','templo-salomao','templo-pos-exilico','templo-herodes']
     .every((id) => tabPlanta.includes(`'${id}'`)) &&
   (tabDados.match(/didacticImageUrl: IMG_/g) ?? []).length === 13);
-check('jornada jogável: sacerdote se locomove pelo caminho certo sobre a imagem 3D',
-  tabViva.includes('A Jornada do Sacerdote') &&
-  tabViva.includes('transition-all duration-[900ms]') &&
-  tabViva.includes('animate-ping') &&
-  ['Vestir-se para o serviço','O sacrifício da manhã','Lavar as mãos e os pés','Entrar no Lugar Santo','Preparar as lâmpadas','Os pães diante do Senhor','O incenso da manhã','Diante do véu, o caminho para']
-    .every((t) => tabViva.includes(t)) &&
-  tabViva.indexOf('Preparar as lâmpadas') < tabViva.indexOf('Os pães diante do Senhor') &&
-  tabViva.includes('candelabro à esquerda') && tabViva.includes('mesa à direita'));
-check('segundo percurso do Dia da Expiação até o Santo dos Santos, com quiz no fim',
-  tabViva.includes('Dia da Expiação') &&
-  tabViva.includes('O sangue sobre o propiciatório') &&
-  tabViva.includes('O bode emissário') &&
-  tabViva.includes('const QUIZ') &&
-  tabViva.includes('Percurso concluído') &&
-  tabViva.includes("'dalet-viva-tabernaculo-jornada-v1'"));
-check('jornada usa a janela flutuante do versículo e a ficha da peça, sem duplicar',
-  tabViva.includes('hostBridge.openVerseInReader({') &&
-  tabViva.includes('onSelectElementById(atual.elementoId)') &&
-  tabViva.includes('Ficha da peça'));
-check('comparação viva dos quatro santuários com controle deslizante',
-  tabViva.includes('Sobrepor Tabernáculo e Templo de Salomão') &&
-  tabViva.includes('clipPath') &&
-  ['Tabernáculo','Templo de Salomão','Templo Pós-Exílico','Templo de Herodes']
-    .every((n) => tabViva.includes(`nome: '${n}'`)) &&
-  tabViva.includes('sem a arca'));
+check('sem joguinho, sem comparação e sem repetir a imagem frontal no bloco editorial',
+  !tabFigura.includes('Jornada do Sacerdote') &&
+  !tabFigura.includes('const QUIZ') &&
+  !tabFigura.includes('animate-ping') &&
+  !tabFigura.includes('ComparacaoViva') &&
+  !tabFigura.includes('clipPath') &&
+  !tabFigura.includes('tabernaculo-3d-frontal.webp') &&
+  !tabFigura.includes('templo-salomao-3d-frontal-v2.webp') &&
+  !tabFigura.includes('assunto-templo-pos-exilico.webp') &&
+  !tabFigura.includes('assunto-templo-herodes.webp') &&
+  tabPlanta.includes('tabernaculo-3d-frontal.webp') &&
+  tabPlanta.includes('templo-salomao-3d-frontal-v2.webp'));
+check('título do bloco é “Tabernáculo: uma figura do verdadeiro”, sem “Viva o Tabernáculo”',
+  tabFigura.includes('Tabernáculo: uma figura do verdadeiro') &&
+  tabFigura.includes('apontando para Cristo') &&
+  tabVista.includes('Planta &amp; Figura do verdadeiro') &&
+  !tabFigura.includes('Viva o Tabernáculo') &&
+  !tabVista.includes('Viva o Tabernáculo'));
+check('curiosidades pedidas: resguardo, animal, dois bodes, santidade e roupas',
+  [
+    'O sumo sacerdote ficava resguardado antes do Dia da Expiação?',
+    'O animal ficava dias sendo observado pela família?',
+    'Por que havia dois bodes: um sacrificado e outro para Azazel?',
+    'O que acontecia se o sacerdote entrasse sem estar em santidade?',
+    'A roupa do Dia da Expiação era diferente da roupa normal?',
+  ].every((pergunta) => tabFigura.includes(pergunta)) &&
+  tabFigura.includes('tradição judaica posterior') &&
+  tabFigura.includes('sentido exato de “Azazel” é debatido') &&
+  tabFigura.includes('somente linho simples'));
+check('curiosidades no mesmo nível: sinos, corda, fogo, idades, cordeiro, sal, cinzas, lenha, turnos, pia e pães',
+  [
+    'Para que serviam os sinos na barra da roupa?',
+    'Amarravam uma corda no tornozelo do sumo sacerdote?',
+    'O que foi o “fogo estranho” de Nadabe e Abiú?',
+    'Com que idade o levita começava e parava de servir?',
+    'Por que o cordeiro era escolhido no dia 10?',
+    'Toda oferta levava sal?',
+    'Quem tirava as cinzas do altar — e com que roupa?',
+    'O fogo do altar podia apagar durante a noite?',
+    'Todos os sacerdotes serviam ao mesmo tempo?',
+    'De onde veio o bronze da pia?',
+    'Quando os doze pães eram trocados?',
+  ].every((pergunta) => tabFigura.includes(pergunta)) &&
+  (tabFigura.match(/pergunta: '/g) ?? []).length === 16);
+check('curiosidades separam texto, tradição e interpretação com selo curto',
+  tabFigura.includes("selo: 'Texto bíblico'") &&
+  tabFigura.includes("selo: 'Tradição judaica'") &&
+  tabFigura.includes("selo: 'Texto + tradição'") &&
+  tabFigura.includes('sem base no relato bíblico') &&
+  tabFigura.includes('declara se vem do texto bíblico, da tradição ou da interpretação'));
+check('referência de cada curiosidade abre pela ponte única da janela flutuante',
+  tabFigura.includes('Você sabia? · sacerdote, santuário e sacrifício') &&
+  tabFigura.includes('curiosidade.referencias.map') &&
+  tabFigura.includes('hostBridge.openVerseInReader({') &&
+  tabFigura.includes('elementName: curiosidade.pergunta') &&
+  janelaVersiculo.includes("'Fixar janela na direita'") &&
+  janelaVersiculo.includes("name={fixada ? 'window-popup' : 'window-drawer'}") &&
+  janelaVersiculo.includes('inset-x-2 bottom-2') &&
+  janelaVersiculo.includes('<DaletIcon name="fullscreen"'));
 check('vestes do sumo sacerdote: imagem própria leve, itens e doze tribos clicáveis',
   statSync('src/assets/images/tabernaculo/vestes-sumo-sacerdote.webp').size <= 150 * 1024 &&
-  tabViva.includes('vestes-sumo-sacerdote.webp') &&
-  tabViva.includes('rosto inteiro') &&
+  tabFigura.includes('vestes-sumo-sacerdote.webp') &&
+  tabFigura.includes('rosto inteiro') &&
   ['Peitoral do juízo','Éfode e ombreiras','Manto azul','Mitra e lâmina de ouro','Túnica e cinto']
-    .every((n) => tabViva.includes(n)) &&
-  ['Rúben','Judá','Benjamim'].every((t) => tabViva.includes(`'${t}'`)));
+    .every((n) => tabFigura.includes(n)) &&
+  ['Rúben','Judá','Benjamim'].every((t) => tabFigura.includes(`'${t}'`)));
 check('tipologia com selo honesto texto × interpretação',
-  tabViva.includes('Sombra e cumprimento') &&
-  tabViva.includes("selo: 'Texto'") && tabViva.includes("selo: 'Interpretação'") &&
-  tabViva.includes('figura e sombra'));
+  tabFigura.includes('Sombra e cumprimento') &&
+  tabFigura.includes("selo: 'Texto'") && tabFigura.includes("selo: 'Interpretação'") &&
+  tabFigura.includes('figura e sombra'));
 check('escala humana, conversor de côvados, sacrifícios no lugar e arqueologia com certeza',
-  tabViva.includes('Qual era o tamanho disso?') &&
-  tabViva.includes('Conversor de côvados') &&
-  tabViva.includes('Sacrifícios e festas, cada um no seu lugar') &&
-  tabViva.includes('O que se sabe de verdade') &&
-  tabViva.includes('Evidência direta') && tabViva.includes('Reconstrução pelo texto'));
+  tabFigura.includes('Qual era o tamanho disso?') &&
+  tabFigura.includes('Conversor de côvados') &&
+  tabFigura.includes('Sacrifícios e festas, cada um no seu lugar') &&
+  tabFigura.includes('O que se sabe de verdade') &&
+  tabFigura.includes('Evidência direta') && tabFigura.includes('Reconstrução pelo texto'));
 check('visual de revista eletrônica e referências da edição com ids válidos',
-  tabViva.includes('Edição especial · o santuário por dentro') &&
-  tabViva.includes('Viva o Tabernáculo') &&
-  tabVista.includes('Revista do santuário') &&
-  [...tabViva.matchAll(/bookId: '([a-z0-9]+)'/g)].every((m) => idsLivrosValidos.has(m[1])));
+  tabFigura.includes('Edição especial · o santuário por dentro') &&
+  tabFigura.includes('Curiosidades do serviço sagrado') &&
+  tabVista.includes('DALET | SANTUÁRIO') &&
+  [...tabFigura.matchAll(/bookId: '([a-z0-9]+)'/g)].every((m) => idsLivrosValidos.has(m[1])));
+
+/* DALET | SANTUÁRIO, lote 1 (19 dez 2026): estrutura da
+   revista incorporando as curiosidades — capas das quatro
+   publicações, sumário e capítulos, conteúdo existente como
+   seção sem duplicar, capítulo futuro como “em breve”. */
+const tabRevista = ler('src/dalet/tabernacle/SantuarioRevista.tsx');
+check('revista com masthead e subtítulo do projeto, sem tocar no core',
+  tabRevista.includes('DALET') && tabRevista.includes('SANTUÁRIO') &&
+  tabRevista.includes('Arquitetura, Sacerdócio, Sacrifícios e História dos Templos Bíblicos') &&
+  !tabRevista.includes("from '../core/") &&
+  tabVista.includes('<SantuarioRevista'));
+check('quatro capas editoriais distintas, leves e preguiçosas',
+  ['Tabernáculo de Moisés','Templo de Salomão','Templo Pós-Exílico','Templo de Herodes']
+    .every((t) => tabRevista.includes(`titulo: '${t}'`)) &&
+  ['capa-tabernaculo-moises.webp','assunto-templo-salomao.webp','assunto-templo-pos-exilico.webp','assunto-templo-herodes.webp']
+    .every((img) => tabRevista.includes(img) && statSync(`src/assets/images/tabernaculo/${img}`).size <= 150 * 1024) &&
+  tabRevista.includes('loading="lazy"') &&
+  !tabRevista.includes('tabernaculo-3d-frontal.webp') &&
+  !tabRevista.includes('templo-salomao-3d-frontal-v2.webp'));
+check('sumário navegável leva ao conteúdo existente sem duplicar',
+  ['santuario-planta','santuario-curiosidades','santuario-vestes','santuario-tipologia','santuario-escala','santuario-sacrificios','santuario-arqueologia']
+    .every((a) => tabRevista.includes(`ancora: '${a}'`)) &&
+  ['santuario-planta'].every((a) => tabVista.includes(`id="${a}"`)) &&
+  ['santuario-curiosidades','santuario-vestes','santuario-tipologia','santuario-escala','santuario-sacrificios','santuario-arqueologia']
+    .every((a) => tabFigura.includes(`id="${a}"`)) &&
+  ["elementoId: 'patio-externo'","elementoId: 'templo-salomao'","elementoId: 'templo-pos-exilico'","elementoId: 'templo-herodes'"]
+    .every((e) => tabRevista.includes(e)) &&
+  tabRevista.includes("modo: 'comparacao'") && tabRevista.includes("modo: 'historico'") &&
+  tabVista.includes('<TabernaculoAnimado') && tabVista.includes('<FiguraDoVerdadeiro'));
+check('capítulos futuros nomeados como em breve, sem artigo fingido',
+  tabRevista.includes('Em breve') &&
+  ['O sacerdócio','Enciclopédia dos Sacrifícios','Atlas dos materiais','Um dia de serviço do sacerdote','Davi e a preparação','Decreto de Ciro e o retorno','Átrios e quem podia entrar','Portas históricas','Vista do Monte das Oliveiras','Jesus e o templo']
+    .every((t) => tabRevista.includes(`titulo: '${t}'`)) &&
+  !tabRevista.includes('piloto') && !tabRevista.includes('lote'));
+check('publicação escolhida persiste como o usuário deixou',
+  tabRevista.includes("'dalet-santuario-publicacao-v1'") &&
+  tabRevista.includes('localStorage.setItem(CHAVE_PUBLICACAO, publicacaoId)'));
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

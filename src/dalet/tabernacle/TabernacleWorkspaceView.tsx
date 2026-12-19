@@ -3,7 +3,8 @@ import type { DaletDestino } from '../core/destinos';
 import { SanctuaryElementDossierPanel } from './SanctuaryElementDossierPanel';
 import { TabernacleFloorplanDiagram } from './TabernacleFloorplanDiagram';
 import { TabernaculoAnimado } from './TabernaculoAnimado';
-import { VivaTabernaculo } from './VivaTabernaculo';
+import { FiguraDoVerdadeiro } from './FiguraDoVerdadeiro';
+import { SantuarioRevista } from './SantuarioRevista';
 import {
   ConstructionHistoryTimeline,
   TempleComparisonTable,
@@ -115,15 +116,15 @@ export function TabernacleWorkspaceView({
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A6843E] dark:text-[#DFB85C]">
-              Revista do santuário · arquitetura sagrada e história do culto
+              DALET | SANTUÁRIO · arquitetura, sacerdócio, sacrifícios e história dos templos
             </p>
             <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-[#1E241C] dark:text-[#F0EDE4]">
               Tabernáculo e Templo
             </h1>
             <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-[#52564E] dark:text-[#C2C7C0]">
-              Animação do sacerdote, planta interativa em 3D e a edição “Viva o Tabernáculo”:
-              jornada jogável, comparação dos quatro santuários, vestes, tipologia e escala —
-              distinguindo texto bíblico, história e reconstrução hipotética.
+              Revista eletrônica em quatro publicações: animação do sacerdote, planta
+              interativa em 3D, fichas, curiosidades, vestes, tipologia e escala —
+              distinguindo texto bíblico, tradição, arqueologia e interpretação.
             </p>
           </div>
 
@@ -137,7 +138,7 @@ export function TabernacleWorkspaceView({
                   : 'border-[#DCD8CD] bg-[#FAF9F5] text-[#2C3B24] hover:border-[#A6843E] dark:border-[#3A453F] dark:bg-[#242B27] dark:text-[#C2C7C0] dark:hover:border-[#DFB85C]'
               }`}
             >
-              Planta &amp; Viva o Tabernáculo
+              Planta &amp; Figura do verdadeiro
             </button>
             <button
               type="button"
@@ -178,33 +179,46 @@ export function TabernacleWorkspaceView({
 
       {cabecalho}
 
+      {/* DALET | SANTUÁRIO, lote 1 (19 dez 2026): capas das
+          quatro publicações e sumário de capítulos incorporando
+          as curiosidades; o conteúdo existente entra como seção
+          sem duplicar e capítulo futuro aparece como “em breve”. */}
+      <SantuarioRevista
+        onSelectElementById={handleSelectElementById}
+        onViewMode={setViewMode}
+      />
+
       {/* Conteúdo principal */}
       {loading && !dataset ? (
         <div className="rounded-xl border border-[#E5E3DC] bg-white p-10 text-center text-sm text-[#6B6F66] dark:border-[#323B36] dark:bg-[#1D2320] dark:text-[#9AA39C]">
           Carregando planta interativa e fichas do Tabernáculo e Templos...
         </div>
       ) : viewMode === 'comparacao' ? (
-        <TempleComparisonTable rows={comparisons} />
+        <div id="santuario-conteudo" className="min-w-0 scroll-mt-4">
+          <TempleComparisonTable rows={comparisons} />
+        </div>
       ) : viewMode === 'historico' ? (
-        <ConstructionHistoryTimeline
-          entries={historyTimeline}
-          hostBridge={hostBridge}
-        />
-      ) : (
-        <div className="min-w-0 space-y-5">
-          <TabernacleFloorplanDiagram
-            selectedElementId={selectedElement?.id ?? ''}
-            onSelectElementById={handleSelectElementById}
+        <div id="santuario-conteudo" className="min-w-0 scroll-mt-4">
+          <ConstructionHistoryTimeline
+            entries={historyTimeline}
+            hostBridge={hostBridge}
           />
+        </div>
+      ) : (
+        <div id="santuario-conteudo" className="min-w-0 scroll-mt-4 space-y-5">
+          <div id="santuario-planta" className="min-w-0 scroll-mt-4">
+            <TabernacleFloorplanDiagram
+              selectedElementId={selectedElement?.id ?? ''}
+              onSelectElementById={handleSelectElementById}
+            />
+          </div>
 
           {/* Cards do índice removidos (19 dez 2026): duplicavam a
               explicação já alcançável pela animação e pela planta
-              interativa. No lugar, a edição “Viva o Tabernáculo” —
-              experiência nova, sem perder nenhuma ficha. */}
-          <VivaTabernaculo
-            hostBridge={hostBridge}
-            onSelectElementById={handleSelectElementById}
-          />
+              interativa. No lugar, a edição “Tabernáculo: uma
+              figura do verdadeiro”, sem joguinho, sem comparação
+              repetindo a imagem frontal e sem perder nenhuma ficha. */}
+          <FiguraDoVerdadeiro hostBridge={hostBridge} />
         </div>
       )}
 

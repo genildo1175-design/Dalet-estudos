@@ -7175,3 +7175,106 @@ Preparado localmente, sem publicar, a pedido de Genildo.
   Datas e medidas seguem o texto com “cerca de” e datação
   debatida declaradas; a altura do candelabro é estimativa
   tradicional declarada, sem medida no texto.
+
+## Curiosidades no lugar do joguinho e da comparação (19 dez 2026, 00:31, preparado localmente)
+
+- Genildo não gostou do joguinho do sacerdote nem da
+  comparação dos quatro santuários, porque a imagem frontal 3D
+  se repetia várias vezes na página. Saíram a Jornada do
+  Sacerdote jogável, o controle deslizante Tabernáculo ×
+  Salomão e os cartões dos quatro santuários que repetiam as
+  imagens frontais. A imagem frontal continua só onde já
+  estava aprovada: planta interativa e aba do templo. Nenhuma
+  informação se perdeu: as 13 fichas continuam abrindo pela
+  animação, pelas etiquetas da planta e pelas abas, com
+  anterior/próximo e busca universal.
+- O título do bloco deixou de ser “Viva o Tabernáculo” e
+  virou **“Tabernáculo: uma figura do verdadeiro”**, ligando
+  à figura de Cristo e combinando com a tipologia existente.
+  O arquivo do bloco foi renomeado para
+  `FiguraDoVerdadeiro.tsx`; na publicação, o arquivo antigo
+  `VivaTabernaculo.tsx` precisa sair do repositório junto.
+- No lugar entrou a área **“Você sabia?”**, visual de revista
+  eletrônica, com 16 curiosidades sobre o sacerdote, o
+  santuário, o sacrifício e a cultura judaica: resguardo do
+  sumo sacerdote (sete dias na tradição posterior; consagração
+  de sete dias no texto), animal observado pela família (sem
+  período geral; cordeiro da Páscoa separado no dia 10),
+  dois bodes e Azazel com sentido debatido declarado, entrar
+  sem santidade, roupas normais × linho do Dia da Expiação,
+  sinos na orla, corda no tornozelo declarada tradição
+  posterior sem base no texto, fogo estranho de Nadabe e
+  Abiú, idade de serviço dos levitas, cordeiro do dia 10,
+  sal em toda oferta de cereais, cinzas, lenha e fogo
+  contínuo, 24 turnos dos sacerdotes, pia feita dos espelhos
+  das mulheres e pães trocados no sábado. Cada curiosidade
+  tem selo curto — texto bíblico, tradição judaica ou texto +
+  tradição — e referência clicável abrindo na janela
+  flutuante do versículo já existente, com símbolo de fixar
+  na direita na web, faixa embaixo no celular e símbolo de
+  tela cheia para o texto completo.
+- Vestes, tipologia, escala humana, sacrifícios/festas e
+  arqueologia permanecem, sem repetir imagem frontal.
+  Arquivos: `src/dalet/tabernacle/FiguraDoVerdadeiro.tsx`
+  (novo, substituindo `VivaTabernaculo.tsx`),
+  `TabernacleWorkspaceView.tsx`, `scripts/check-linha-tempo.ts`
+  (provas refeitas, 247 no total) e este registro. Sem
+  `package-lock`/`dist`/`node_modules` nas mudanças da etapa.
+  Amostra visual em `~/workspace/amostra-curiosidades-tabernaculo.jpg`.
+- **Provas e limites honestos:** `npm run check` inteiro
+  verde. Preparado localmente, aguardando aprovação dele para
+  publicar; nada enviado ao GitHub, sem deploy e sem SQL
+  nesta etapa. **Não testado:** celular e web de Genildo —
+  leitura das curiosidades, janela flutuante a partir de cada
+  referência e respiro da revista no aparelho só o olho dele
+  prova.
+
+## DALET | SANTUÁRIO — lote 1 da revista (19 dez 2026, 00:54, preparado localmente)
+
+- Genildo aprovou começar o lote 1 já incorporando as
+  curiosidades. Estrutura da revista eletrônica **DALET |
+  SANTUÁRIO** — Arquitetura, Sacerdócio, Sacrifícios e
+  História dos Templos Bíblicos — dentro da pasta da página,
+  sem tocar no core e sem recriar o que existe.
+- **Quatro capas editoriais**: Tabernáculo de Moisés com capa
+  nova própria no padrão escuro/dourado
+  (`capa-tabernaculo-moises.webp`, 960×540, 64 KB, sem texto
+  na imagem, coluna de fogo sobre a tenda; na publicação vai
+  por upload ao GitHub); Salomão, Pós-Exílico e Herodes
+  reaproveitam as imagens de assunto já existentes, distintas
+  entre si e sem repetir a imagem frontal da planta.
+  Carregamento preguiçoso por camadas.
+- **Sumário navegável por publicação**, com capítulos
+  numerados: o que já existe entra como seção sem duplicar —
+  planta interativa, fichas, curiosidades “Você sabia?”,
+  vestes, tipologia, escala humana, sacrifícios/festas,
+  arqueologia, comparação e histórico — e o clique leva à
+  seção, à ficha ou à vista existente; referências continuam
+  na janela flutuante já existente. Capítulo futuro aparece
+  nomeado como **“em breve”**, sem fingir artigo pronto e sem
+  bastidores na tela: sacerdócio, Enciclopédia dos
+  Sacrifícios, rituais, atlas de materiais, rotina do
+  sacerdote, Davi e preparação, decreto de Ciro, átrios e
+  acessos, portas históricas, Monte das Oliveiras e Jesus e
+  o templo, entre outros.
+- Publicação escolhida persiste em
+  `dalet-santuario-publicacao-v1`, como o usuário deixar.
+  Cabeçalho da página passou a identificar a revista.
+  Arquivos: `src/dalet/tabernacle/SantuarioRevista.tsx`
+  (novo), `TabernacleWorkspaceView.tsx`,
+  `FiguraDoVerdadeiro.tsx` (âncoras das seções),
+  `scripts/check-linha-tempo.ts` (5 verificações novas, 252
+  no total) e este registro, mais a capa nova. Sem
+  `package-lock`/`dist`/`node_modules` nas mudanças da etapa.
+  Amostra visual em `~/workspace/amostra-dalet-santuario-lote1.jpg`.
+- **Provas e limites honestos:** `npm run check` inteiro
+  verde; chunk do módulo emitido no build local com a capa.
+  Preparado localmente, aguardando aprovação dele para
+  publicar; nada enviado ao GitHub, sem deploy e sem SQL
+  nesta etapa. **Não testado:** celular e web de Genildo —
+  capas, sumário, rolagem até cada seção e respiro da
+  revista no aparelho só o olho dele prova. A amostra é uma
+  folha visual da estrutura, não captura do aplicativo
+  rodando. As capas dos templos reaproveitam as imagens das
+  fichas daqueles assuntos, então abrir a ficha do templo
+  mostra a mesma imagem da capa mais abaixo na página.
