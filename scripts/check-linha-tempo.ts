@@ -1277,7 +1277,7 @@ check('lista da direita rolável até a última rota, sem corte preso',
 const tabAnimado = ler('src/dalet/tabernacle/TabernaculoAnimado.tsx');
 const tabVista = ler('src/dalet/tabernacle/TabernacleWorkspaceView.tsx');
 const tabDados = ler('src/dalet/tabernacle/tabernacleData.ts');
-const imagensTab = readdirSync('src/assets/images/tabernaculo').filter((n) => n.endsWith('.webp') && !n.startsWith('assunto-') && !n.startsWith('mini-') && n !== 'tabernaculo-3d-frontal.webp' && n !== 'templo-salomao-3d-frontal-v2.webp' && n !== 'vestes-sumo-sacerdote.webp' && !n.startsWith('capa-') && !['consagracao-arao.webp','levitas-transporte.webp','ofertante-cordeiro.webp','bode-emissario.webp','materiais-sagrados.webp','sacerdote-amanhecer.webp','dedicacao-salomao.webp','fundamentos-segundo-templo.webp'].includes(n));
+const imagensTab = readdirSync('src/assets/images/tabernaculo').filter((n) => n.endsWith('.webp') && !n.startsWith('assunto-') && !n.startsWith('mini-') && n !== 'tabernaculo-3d-frontal.webp' && n !== 'templo-salomao-3d-frontal-v2.webp' && n !== 'vestes-sumo-sacerdote.webp' && !n.startsWith('capa-') && !['consagracao-arao.webp','levitas-transporte.webp','ofertante-cordeiro.webp','bode-emissario.webp','materiais-sagrados.webp','sacerdote-amanhecer.webp','dedicacao-salomao.webp','fundamentos-segundo-templo.webp','herodes-complexo-aereo.webp','herodes-monte-oliveiras.webp','jesus-no-templo.webp'].includes(n));
 const imagensAssuntos = readdirSync('src/assets/images/tabernaculo').filter((n) => n.startsWith('assunto-') && n.endsWith('.webp'));
 check('trajeto completo: átrio, porta, altar, bacia, tenda, Lugar Santo, véu, Santo dos Santos e arca',
   ['chegada','porta','altar','bacia','entrada-tenda','lugar-santo','candelabro','mesa','incenso-veu','santo-dos-santos','arca']
@@ -1622,7 +1622,7 @@ check('revista com masthead e subtítulo do projeto, sem tocar no core',
 check('quatro capas editoriais distintas, leves e preguiçosas',
   ['Tabernáculo de Moisés','Templo de Salomão','Templo Pós-Exílico','Templo de Herodes']
     .every((t) => tabRevista.includes(`titulo: '${t}'`)) &&
-  ['capa-tabernaculo-moises.webp','capa-templo-salomao.webp','capa-templo-pos-exilico.webp','assunto-templo-herodes.webp']
+  ['capa-tabernaculo-moises.webp','capa-templo-salomao.webp','capa-templo-pos-exilico.webp','capa-templo-herodes.webp']
     .every((img) => tabRevista.includes(img) && statSync(`src/assets/images/tabernaculo/${img}`).size <= 150 * 1024) &&
   tabRevista.includes('loading="lazy"') &&
   !tabRevista.includes('tabernaculo-3d-frontal.webp') &&
@@ -1781,5 +1781,47 @@ check('imagens novas próprias, leves, preguiçosas e sem repetir a frontal',
 check('referências do lote 4 com ids de livro válidos',
   [...tabSalomao.matchAll(/bookId: '([a-z0-9]+)'/g)].length >= 40 &&
   [...tabSalomao.matchAll(/bookId: '([a-z0-9]+)'/g)].every((m) => idsLivrosValidos.has(m[1])));
+
+/* DALET | SANTUÁRIO, lote 5 (19 dez 2026): Templo de Herodes
+   completo, capa própria, imagem com etiquetas clicáveis em
+   português e capítulos fora do “em breve”. */
+const tabHerodes = ler('src/dalet/tabernacle/TemploHerodes.tsx');
+check('Herodes completo: arquitetura, acessos, portas, pedras, Oliveiras e Jesus',
+  ['Templo de Herodes','Arquitetura geral','Divisões e acessos','Portas históricas',
+   'Pedras e construção','Vista do Monte das Oliveiras','Jesus e o templo',
+   'Porta Formosa','Porta Dourada','soreg','Josefo','70 d.C.']
+    .every((t) => tabHerodes.includes(t)) &&
+  ['santuario-herodes-arquitetura','santuario-herodes-acessos','santuario-herodes-portas',
+   'santuario-herodes-pedras','santuario-herodes-oliveiras','santuario-herodes-jesus']
+    .every((a) => tabHerodes.includes(`id: '${a}'`)) &&
+  tabHerodes.includes('SeloFonte') &&
+  tabHerodes.includes('hostBridge.openVerseInReader') &&
+  !tabHerodes.includes("from '../core/") &&
+  tabVista.includes('<TemploHerodes'));
+check('quadro de acessos de Herodes, do gentio ao Santo dos Santos',
+  ['Átrio dos gentios','Átrio das mulheres','Átrio de Israel','Átrio dos sacerdotes',
+   'Lugar Santo','Santo dos Santos','Uma vez por ano']
+    .every((t) => tabHerodes.includes(t)) && tabHerodes.includes('ACESSOS'));
+check('etiquetas em português clicáveis abrindo explicação no popup',
+  ['Santuário','Átrio dos sacerdotes e altar','Porta de Nicanor','Átrio das mulheres',
+   'Câmaras dos cantos','Átrio dos gentios','Pórtico de Salomão','Pórtico Real']
+    .every((t) => tabHerodes.includes(t)) &&
+  tabHerodes.includes('PARTES') && tabHerodes.includes('role="dialog"') &&
+  tabHerodes.includes('setParteId'));
+check('capítulos do lote 5 levam ao artigo e não são mais em breve',
+  ['santuario-herodes-arquitetura','santuario-herodes-acessos','santuario-herodes-portas',
+   'santuario-herodes-pedras','santuario-herodes-oliveiras','santuario-herodes-jesus']
+    .every((a) => tabRevista.includes(`ancora: '${a}'`)));
+check('capa própria de Herodes e imagens novas leves, sem copiar referência',
+  tabRevista.includes('capa-templo-herodes.webp') &&
+  !tabRevista.includes('assunto-templo-herodes.webp') &&
+  ['capa-templo-herodes.webp','herodes-complexo-aereo.webp',
+   'herodes-monte-oliveiras.webp','jesus-no-templo.webp']
+    .every((img) => statSync(`src/assets/images/tabernaculo/${img}`).size <= 150 * 1024) &&
+  tabHerodes.includes('loading="lazy"') &&
+  !tabHerodes.includes('1797652'));
+check('referências do lote 5 com ids de livro válidos',
+  [...tabHerodes.matchAll(/bookId: '([a-z0-9]+)'/g)].length >= 25 &&
+  [...tabHerodes.matchAll(/bookId: '([a-z0-9]+)'/g)].every((m) => idsLivrosValidos.has(m[1])));
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

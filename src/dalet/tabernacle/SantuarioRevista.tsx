@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import CAPA_TABERNACULO from '../../assets/images/tabernaculo/capa-tabernaculo-moises.webp';
 import CAPA_SALOMAO from '../../assets/images/tabernaculo/capa-templo-salomao.webp';
 import CAPA_POS_EXILICO from '../../assets/images/tabernaculo/capa-templo-pos-exilico.webp';
-import CAPA_HERODES from '../../assets/images/tabernaculo/assunto-templo-herodes.webp';
+import CAPA_HERODES from '../../assets/images/tabernaculo/capa-templo-herodes.webp';
 
 /**
  * DALET | SANTUÁRIO — estrutura da revista eletrônica (19 dez
@@ -132,11 +132,12 @@ const PUBLICACOES: Publicacao[] = [
       { titulo: 'A planta interativa', descricao: 'Átrios e santuário na disposição das peças.', ancora: 'santuario-planta' },
       { titulo: 'O que se sabe de verdade', descricao: 'Pedra de aviso, muros e escavações com grau de certeza.', ancora: 'santuario-arqueologia' },
       { titulo: 'Histórico das construções', descricao: 'Da ampliação de Herodes à demolição romana em 70 d.C.', modo: 'historico' },
-      { titulo: 'Átrios e quem podia entrar', descricao: 'Gentios, mulheres, Israel e sacerdotes: limites de acesso de cada área.' },
-      { titulo: 'Portas históricas', descricao: 'Porta Formosa de Atos 3, portas do complexo e a Porta Dourada, com tradição separada de fato.' },
-      { titulo: 'Pedras e construção', descricao: 'Blocos gigantes, técnicas, ouro e mármore — as “pedras magníficas” de Lucas 21.' },
-      { titulo: 'Vista do Monte das Oliveiras', descricao: 'Jerusalém e a fachada oriental do templo no tempo de Jesus.' },
-      { titulo: 'Jesus e o templo', descricao: 'Apresentação, purificação, ensino, oferta da viúva e o discurso da destruição.' },
+      { titulo: 'Arquitetura geral e complexo com etiquetas', descricao: 'Plataforma, muros, pórticos e a imagem aérea com nome clicável em cada parte.', ancora: 'santuario-herodes-arquitetura' },
+      { titulo: 'Átrios e quem podia entrar', ancora: 'santuario-herodes-acessos', descricao: 'Gentios, mulheres, Israel e sacerdotes: limites de acesso de cada área.' },
+      { titulo: 'Portas históricas', ancora: 'santuario-herodes-portas', descricao: 'Porta Formosa de Atos 3, portas do complexo e a Porta Dourada, com tradição separada de fato.' },
+      { titulo: 'Pedras e construção', ancora: 'santuario-herodes-pedras', descricao: 'Blocos gigantes, técnicas, ouro e mármore — as “pedras magníficas” de Lucas 21.' },
+      { titulo: 'Vista do Monte das Oliveiras', ancora: 'santuario-herodes-oliveiras', descricao: 'Jerusalém e a fachada oriental do templo no tempo de Jesus.' },
+      { titulo: 'Jesus e o templo', ancora: 'santuario-herodes-jesus', descricao: 'Apresentação, purificação, ensino, oferta da viúva e o discurso da destruição.' },
     ],
   },
 ];

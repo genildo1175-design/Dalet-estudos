@@ -7,6 +7,7 @@ import { FiguraDoVerdadeiro } from './FiguraDoVerdadeiro';
 import { SacerdocioSacrificios } from './SacerdocioSacrificios';
 import { RituaisMateriaisRotina } from './RituaisMateriaisRotina';
 import { SalomaoPosExilico } from './SalomaoPosExilico';
+import { TemploHerodes } from './TemploHerodes';
 import { SantuarioRevista } from './SantuarioRevista';
 import {
   ConstructionHistoryTimeline,
@@ -243,6 +244,12 @@ export function TabernacleWorkspaceView({
               sem duplicar frontal, planta, fichas, comparação e
               histórico já existentes. */}
           <SalomaoPosExilico hostBridge={hostBridge} />
+
+          {/* DALET | SANTUÁRIO, lote 5 (19 dez 2026): Templo
+              de Herodes completo, imagens próprias com etiquetas
+              clicáveis, sem duplicar planta, fichas, comparação
+              e histórico já existentes. */}
+          <TemploHerodes hostBridge={hostBridge} />
         </div>
       )}
 
