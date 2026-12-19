@@ -1277,7 +1277,7 @@ check('lista da direita rolável até a última rota, sem corte preso',
 const tabAnimado = ler('src/dalet/tabernacle/TabernaculoAnimado.tsx');
 const tabVista = ler('src/dalet/tabernacle/TabernacleWorkspaceView.tsx');
 const tabDados = ler('src/dalet/tabernacle/tabernacleData.ts');
-const imagensTab = readdirSync('src/assets/images/tabernaculo').filter((n) => n.endsWith('.webp') && !n.startsWith('assunto-'));
+const imagensTab = readdirSync('src/assets/images/tabernaculo').filter((n) => n.endsWith('.webp') && !n.startsWith('assunto-') && !n.startsWith('mini-') && n !== 'tabernaculo-3d-frontal.webp');
 const imagensAssuntos = readdirSync('src/assets/images/tabernaculo').filter((n) => n.startsWith('assunto-') && n.endsWith('.webp'));
 check('trajeto completo: átrio, porta, altar, bacia, tenda, Lugar Santo, véu, Santo dos Santos e arca',
   ['chegada','porta','altar','bacia','entrada-tenda','lugar-santo','candelabro','mesa','incenso-veu','santo-dos-santos','arca']
@@ -1382,5 +1382,44 @@ check('sem corte: planta inteira, comparação em cartões e ficha sem rolagem i
 check('referências com os ids de livro do aplicativo',
   !/bookId: '(psa|2ch|1ki|luk|2ki|ezr|hag|joh|act)'/.test(tabDados) &&
   tabDados.includes("bookId: 'sal'") && tabDados.includes("bookId: 'joa'"));
+
+/* Esboço novo e cards com imagem (18 dez 2026, 21:04, prints
+   da web): planta vista de cima no padrão escuro/dourado e a
+   imagem de cada assunto apresentável no card do índice. */
+const imagensMini = readdirSync('src/assets/images/tabernaculo').filter((n) => n.startsWith('mini-assunto-') && n.endsWith('.webp'));
+check('plantas dos templos no padrão escuro/dourado e peças clicáveis',
+  tabPlanta.includes('bg-[#14100A]') &&
+  !tabPlanta.includes('bg-[#FBF9F4]') && !tabPlanta.includes('fill-[#F6F3EA]') &&
+  ['templo-salomao','templo-pos-exilico','templo-herodes']
+    .every((id) => tabPlanta.includes(`onSelectElementById('${id}')`)));
+check('imagem 3D validada no lugar do esboço: leve, inteira e com nome embaixo de cada peça',
+  statSync('src/assets/images/tabernaculo/tabernaculo-3d-frontal.webp').size <= 150 * 1024 &&
+  tabPlanta.includes('tabernaculo-3d-frontal.webp') &&
+  tabPlanta.includes('Tabernáculo frontal em 3D') &&
+  tabPlanta.includes('block h-auto w-full object-contain') &&
+  !tabPlanta.includes('planta-fundo') && !tabPlanta.includes('Bússola dourada') &&
+  ['Porta do cercado','Altar de bronze','Pia de bronze','Candelabro','Mesa dos pães','Altar do incenso','Véu','Arca da aliança','Átrio','Lugar Santo','Santo dos Santos']
+    .every((nome) => tabPlanta.includes(`nome: '${nome}'`)) &&
+  ['patio-externo','altar-bronze','pia-bronze','candelabro','altar-incenso','mesa-paes','veu','arca-alianca','lugar-santo','santo-dos-santos']
+    .every((id) => tabPlanta.includes(`elementoId: '${id}'`)));
+check('etiquetas tocáveis abrem a ficha; no celular número na peça e legenda embaixo',
+  tabPlanta.includes('onClick={() => onSelectElementById(etiqueta.elementoId)}') &&
+  tabPlanta.includes('onClick={() => onSelectElementById(comp.elementoId)}') &&
+  tabPlanta.includes('hidden sm:inline') &&
+  tabPlanta.includes('flex flex-wrap gap-1.5 sm:hidden') &&
+  tabPlanta.includes('Legenda do celular'));
+check('cards do índice com a imagem do assunto: miniatura leve, preguiçosa e inteira',
+  imagensMini.length === 13 &&
+  imagensMini.every((n) => statSync(`src/assets/images/tabernaculo/${n}`).size <= 40 * 1024) &&
+  (tabDados.match(/cardImageUrl: MINI_/g) ?? []).length === 13 &&
+  new Set([...tabDados.matchAll(/cardImageUrl: (MINI_[A-Z_]+)/g)].map((m) => m[1])).size === 13 &&
+  tabVista.includes('src={item.cardImageUrl}') &&
+  tabVista.includes('loading="lazy"') &&
+  tabVista.includes('aspect-[16/9] w-full shrink-0 object-cover') &&
+  !tabVista.includes('line-clamp') && !tabVista.includes('truncate'));
+check('comparação de escala sem corte no celular',
+  tabPlanta.includes('grid-cols-[104px_1fr]') &&
+  tabPlanta.includes('sm:grid-cols-[150px_1fr_130px]') &&
+  !tabPlanta.includes('grid-cols-[150px_1fr_130px] items-center gap-3'));
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);

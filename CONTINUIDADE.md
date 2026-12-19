@@ -6800,3 +6800,140 @@ Preparado localmente, sem publicar, a pedido de Genildo.
   ficha, planta e imagens no aparelho só o olho dele prova.
   As cenas são ilustração gerada, não reconstrução
   arqueológica exata.
+
+## Esboço da planta no padrão do aplicativo e imagem nos cards (18 dez 2026, 21:04, preparado localmente)
+
+- Prints da web de Genildo: a planta vista de cima ainda era o
+  desenho claro fora do padrão, e os cards dos assuntos do
+  índice eram só texto, sem a imagem de cada assunto.
+- Esboço atualizado: desenho vetorial no código vestindo o
+  gráfico escuro e dourado dos cards — fundo escuro em
+  gradiente, linhas douradas, peças em ouro/bronze, véu em
+  gradiente roxo, bússola dourada com N, colunas das cortinas,
+  fogo e chifres do altar, água da pia, sete chamas da menorá,
+  doze pães em duas fileiras, fumaça do incenso, querubins
+  sobre a arca e cortina da tenda. Átrio, porta a leste, altar,
+  pia, tenda, Lugar Santo, véu, Santo dos Santos e arca, com
+  norte/sul/leste/oeste e medidas; rótulos pelo aplicativo,
+  inteiros sem corte na web e no celular; peças clicáveis
+  abrindo a ficha como já era. As outras três plantas
+  (Salomão, Pós-Exílico e Herodes) e a comparação de escala
+  vestiram o mesmo padrão; a comparação não corta mais no
+  celular. Nenhuma imagem gerada com texto dentro.
+- Cards do índice com a respectiva imagem no topo: miniatura
+  leve de 480px da imagem própria de cada assunto
+  (`mini-assunto-*.webp`, 13 arquivos entre 8 e 17 KB),
+  carregamento preguiçoso por camada e proporção 16:9 inteira,
+  sem cortar rosto nem peça. Título, texto e medidas inteiros
+  sem corte, como já estavam. A imagem grande continua só na
+  ficha do assunto aberto, com pré-carga da próxima.
+- Arquivos: `TabernacleFloorplanDiagram.tsx`,
+  `TabernacleWorkspaceView.tsx`, `tabernacleData.ts`,
+  `contracts.ts`, `scripts/check-linha-tempo.ts` (3 verificações
+  novas, 226 no total), as 13 miniaturas e este registro. Sem
+  `package-lock`/`dist`/`node_modules` nas mudanças da etapa;
+  na publicação as miniaturas vão por upload ao GitHub.
+  Amostra: `~/workspace/amostra-tabernaculo-esboco-cards.jpg`.
+- **Provas e limites honestos:** `npm run check` inteiro verde.
+  Preparado localmente, aguardando aprovação dele para
+  publicar; nada enviado ao GitHub, sem deploy e sem SQL nesta
+  etapa. **Não testado:** celular e web de Genildo — esboço,
+  rótulos, cards com imagem e toque nas peças no aparelho só o
+  olho dele prova. O esboço é desenho didático esquemático,
+  não reconstrução arqueológica exata.
+
+## Imagem 3D lateral validada com nome embaixo de cada peça (18 dez 2026, 21:16, preparado localmente)
+
+- Genildo aprovou os cards com imagem e recusou o esboço da
+  planta vista de cima: no lugar dele, imagem do Tabernáculo
+  visto de lado em 3D, com as peças nas posições dentro do
+  corte lateral, no padrão escuro e dourado. A imagem criada
+  na conversa foi validada por ele às 21:16 -03, com o pedido
+  do nome das peças embaixo de cada peça.
+- A imagem validada entrou otimizada em
+  `src/assets/images/tabernaculo/tabernaculo-3d-lateral.webp`
+  (1280 × 720, 133 KB, abaixo do teto de 150 KB), inteira sem
+  corte (`object-contain`, altura pela proporção), largura
+  toda da seção com as margens largas já aprovadas e margem a
+  margem no celular pelo contêiner do módulo. Origem: imagem
+  gerada para o projeto e validada por Genildo na conversa;
+  sem selo sobre a imagem, legenda curta embaixo declarando
+  ilustração didática de reconstrução.
+- Nome embaixo de cada peça, em etiqueta discreta e legível
+  sobre a imagem, tocável e abrindo a ficha da peça: porta do
+  átrio, altar de bronze, pia de bronze, candelabro, altar do
+  incenso, mesa dos pães, véu e arca da aliança; compartimentos
+  átrio, Lugar Santo e Santo dos Santos em etiqueta no topo da
+  cena, também tocáveis. No celular a etiqueta inteira cobriria
+  a peça e cortaria na margem: fica o número na peça e a
+  legenda com os nomes embaixo da imagem, também tocável.
+  Etiqueta da peça selecionada acende em dourado.
+- Cards dos assuntos com imagem, já aprovados por ele, entram
+  junto como preparados na etapa anterior (13 miniaturas
+  `mini-assunto-*.webp` entre 8 e 17 KB). Plantas de Salomão,
+  Pós-Exílico e Herodes e a comparação de escala mantêm o
+  padrão escuro/dourado já preparado, sem duplicar; só a vista
+  do Tabernáculo trocou o esboço pela imagem 3D.
+- Arquivos: `TabernacleFloorplanDiagram.tsx`,
+  `scripts/check-linha-tempo.ts` (228 verificações no total) e
+  este registro, mais a imagem 3D e as 13 miniaturas. Sem
+  `package-lock`/`dist`/`node_modules` nas mudanças da etapa;
+  na publicação a imagem e as miniaturas vão por upload ao
+  GitHub.
+- **Provas e limites honestos:** `npm run check` inteiro verde
+  e imagem emitida no build local. Preparado localmente,
+  aguardando aprovação dele para publicar; nada enviado ao
+  GitHub, sem deploy e sem SQL nesta etapa. **Não testado:**
+  celular e web de Genildo — posição das etiquetas sobre cada
+  peça, legenda do celular e toque nas etiquetas no aparelho
+  só o olho dele prova. A imagem é ilustração didática gerada,
+  não reconstrução arqueológica exata; as posições seguem a
+  ordem do relato, com a pia e o candelabro em primeiro plano
+  no corte lateral.
+
+## Imagem frontal 3D validada com nome embaixo de cada peça (18 dez 2026, 21:57, preparado localmente)
+
+- Genildo corrigiu a disposição das peças pelo caminho do
+  sacerdote e mandou um modelo de referência frontal; a imagem
+  refeita nos padrões do aplicativo foi validada por ele às
+  21:57 -03, com o pedido de usar essa com os nomes embaixo das
+  peças. Disposição conferida por ele: porta do cercado, altar
+  do holocausto, pia de bronze, candelabro à esquerda, mesa
+  dos pães à direita, altar do incenso no centro de frente
+  para o véu e arca no fundo.
+- A imagem frontal validada substituiu a lateral preparada na
+  etapa anterior, otimizada em
+  `src/assets/images/tabernaculo/tabernaculo-3d-frontal.webp`
+  (1280 × 720, 121 KB, abaixo do teto de 150 KB), inteira sem
+  corte (`object-contain`, altura pela proporção) na web e no
+  celular. Origem: disposição pelo modelo de referência dele,
+  arte própria gerada para o projeto no padrão escuro e
+  dourado, sem copiar a referência; sem selo sobre a imagem,
+  legenda curta embaixo declarando ilustração didática de
+  reconstrução. A imagem lateral anterior saiu do projeto.
+- Etiquetas reposicionadas para a vista frontal, nome embaixo
+  de cada peça, tocáveis e abrindo a ficha: porta do cercado,
+  altar de bronze, pia de bronze, candelabro, mesa dos pães,
+  altar do incenso, véu e arca da aliança; compartimentos
+  átrio, Lugar Santo e Santo dos Santos também tocáveis. No
+  celular fica o número na peça e a legenda com os nomes
+  embaixo da imagem, como já preparado, para a etiqueta não
+  cobrir a peça nem cortar na margem.
+- Cards dos assuntos com imagem, já aprovados por ele, entram
+  junto como preparados (13 miniaturas `mini-assunto-*.webp`
+  entre 8 e 17 KB). Plantas de Salomão, Pós-Exílico e Herodes
+  e a comparação de escala mantêm o padrão escuro/dourado já
+  preparado, sem duplicar.
+- Arquivos: `TabernacleFloorplanDiagram.tsx`,
+  `scripts/check-linha-tempo.ts` e este registro, mais a imagem
+  frontal e as 13 miniaturas. Sem `package-lock`/`dist`/
+  `node_modules` nas mudanças da etapa; na publicação a imagem
+  e as miniaturas vão por upload ao GitHub.
+- **Provas e limites honestos:** `npm run check` inteiro verde.
+  Publicação aprovada por Genildo em 18 dez 2026 às 21:59 -03;
+  imagem frontal e miniaturas enviadas por upload ao GitHub.
+  **Não testado:** celular e web de Genildo — posição
+  das etiquetas sobre cada peça na vista frontal, legenda do
+  celular e toque nas etiquetas no aparelho só o olho dele
+  prova. A imagem é ilustração didática gerada, não
+  reconstrução arqueológica exata.

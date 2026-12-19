@@ -286,12 +286,28 @@ export function TabernacleWorkspaceView({
                         setSelectedElement(item);
                         rolarAoDetalhe();
                       }}
-                        className={`flex flex-col justify-between rounded-xl border p-4 text-left transition-colors cursor-pointer ${
+                        className={`flex flex-col overflow-hidden rounded-xl border text-left transition-colors cursor-pointer ${
                           active
                             ? 'border-[#1A524F] bg-[#EEF6F5] dark:border-[#6BC2B2] dark:bg-[#1D312D]'
                             : 'border-[#E5E3DC] bg-[#FCFAF6] hover:border-[#A6843E] hover:bg-white dark:border-[#323B36] dark:bg-[#242B27] dark:hover:border-[#DFB85C] dark:hover:bg-[#29312D]'
                         }`}
                       >
+                        {/* Imagem do próprio assunto no topo do card
+                            (18 dez 2026, 21:04): miniatura leve,
+                            preguiçosa, inteira na proporção 16:9 —
+                            sem cortar rosto nem peça. */}
+                        {item.cardImageUrl && (
+                          <img
+                            src={item.cardImageUrl}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            width={480}
+                            height={270}
+                            className="aspect-[16/9] w-full shrink-0 object-cover"
+                          />
+                        )}
+                        <div className="flex flex-1 flex-col justify-between p-4">
                         <div>
                           <div className="flex items-baseline justify-between gap-2 text-xs text-[#6E7669] dark:text-[#9AA39C]">
                             <span>
@@ -318,6 +334,7 @@ export function TabernacleWorkspaceView({
                         <p className="mt-2.5 border-t border-[#ECE8DD] pt-2 text-[11px] font-mono tabular-nums leading-relaxed text-[#6B6F66] dark:border-[#3A453F] dark:text-[#9AA39C]">
                           {item.biblicalDimensions}
                         </p>
+                        </div>
                       </button>
                   );
                 })}

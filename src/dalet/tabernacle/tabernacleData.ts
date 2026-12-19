@@ -7,20 +7,36 @@ import type {
 // Uma imagem própria por assunto (18 dez 2026, pedido de Genildo):
 // gráfico escuro e dourado dos cards da Linha do Tempo, sem texto
 // na imagem. Antes eram 4 pranchas repetidas para 12 assuntos e o
-// Templo Pós-Exílico não tinha imagem nenhuma.
+// Templo Pós-Exílico não tinha imagem nenhuma. Cada assunto tem
+// também a miniatura leve (mini-*, 480px) para o card do índice
+// (18 dez 2026, 21:04): a imagem do assunto apresentável no card
+// sem baixar a imagem grande de todos de uma vez.
 import IMG_PATIO from '../../assets/images/tabernaculo/assunto-patio-externo.webp';
+import MINI_PATIO from '../../assets/images/tabernaculo/mini-assunto-patio-externo.webp';
 import IMG_ALTAR_BRONZE from '../../assets/images/tabernaculo/assunto-altar-bronze.webp';
+import MINI_ALTAR_BRONZE from '../../assets/images/tabernaculo/mini-assunto-altar-bronze.webp';
 import IMG_PIA from '../../assets/images/tabernaculo/assunto-pia-bronze.webp';
+import MINI_PIA from '../../assets/images/tabernaculo/mini-assunto-pia-bronze.webp';
 import IMG_LUGAR_SANTO from '../../assets/images/tabernaculo/assunto-lugar-santo.webp';
+import MINI_LUGAR_SANTO from '../../assets/images/tabernaculo/mini-assunto-lugar-santo.webp';
 import IMG_CANDELABRO from '../../assets/images/tabernaculo/assunto-candelabro.webp';
+import MINI_CANDELABRO from '../../assets/images/tabernaculo/mini-assunto-candelabro.webp';
 import IMG_MESA from '../../assets/images/tabernaculo/assunto-mesa-paes.webp';
+import MINI_MESA from '../../assets/images/tabernaculo/mini-assunto-mesa-paes.webp';
 import IMG_ALTAR_INCENSO from '../../assets/images/tabernaculo/assunto-altar-incenso.webp';
+import MINI_ALTAR_INCENSO from '../../assets/images/tabernaculo/mini-assunto-altar-incenso.webp';
 import IMG_VEU from '../../assets/images/tabernaculo/assunto-veu.webp';
+import MINI_VEU from '../../assets/images/tabernaculo/mini-assunto-veu.webp';
 import IMG_SANTO_SANTOS from '../../assets/images/tabernaculo/assunto-santo-dos-santos.webp';
+import MINI_SANTO_SANTOS from '../../assets/images/tabernaculo/mini-assunto-santo-dos-santos.webp';
 import IMG_ARCA from '../../assets/images/tabernaculo/assunto-arca-alianca.webp';
+import MINI_ARCA from '../../assets/images/tabernaculo/mini-assunto-arca-alianca.webp';
 import IMG_SALOMAO from '../../assets/images/tabernaculo/assunto-templo-salomao.webp';
+import MINI_SALOMAO from '../../assets/images/tabernaculo/mini-assunto-templo-salomao.webp';
 import IMG_POS_EXILICO from '../../assets/images/tabernaculo/assunto-templo-pos-exilico.webp';
+import MINI_POS_EXILICO from '../../assets/images/tabernaculo/mini-assunto-templo-pos-exilico.webp';
 import IMG_HERODES from '../../assets/images/tabernaculo/assunto-templo-herodes.webp';
+import MINI_HERODES from '../../assets/images/tabernaculo/mini-assunto-templo-herodes.webp';
 
 /**
  * Catálogo completo dos 13 elementos solicitados para Tabernáculo e Templos,
@@ -55,6 +71,7 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
     hypotheticalReconstructions:
       'A exata disposição interna de tendas auxiliares, ângulo das estacas e aparência dos tecidos bordados da entrada de 20 côvados são reconstruções didáticas baseadas no texto de Êxodo.',
     didacticImageUrl: IMG_PATIO,
+    cardImageUrl: MINI_PATIO,
     didacticImageCaption:
       'O átrio do Tabernáculo cercado pelas cortinas de linho, com a porta bordada voltada para o oriente.',
     references: [
@@ -90,6 +107,7 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
     hypotheticalReconstructions:
       'Se a cavidade do altar portátil de Êxodo 27 era preenchida com terra/pedras (cf. Êx 20:24) durante o acampamento ou sustentada por rampa específica é uma dedução interpretativa, não detalhada explicitamente.',
     didacticImageUrl: IMG_ALTAR_BRONZE,
+    cardImageUrl: MINI_ALTAR_BRONZE,
     didacticImageCaption:
       'O altar de bronze com seus quatro chifres, fogo e fumaça, logo depois da porta do átrio.',
     references: [
@@ -124,6 +142,7 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
     hypotheticalReconstructions:
       'O formato exato da bacia mosaica (circular, oitavada, com torneiras ou conchas) é totalmente hipotético, visto que Êxodo 30 omite medidas e geometria.',
     didacticImageUrl: IMG_PIA,
+    cardImageUrl: MINI_PIA,
     didacticImageCaption:
       'A pia de bronze entre o altar e a tenda, onde os sacerdotes lavavam mãos e pés.',
     references: [
@@ -157,6 +176,7 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
     hypotheticalReconstructions:
       'A tradução exata de עוֹרֹת תְּחָשִׁים (ʿōrōt təḥāšîm, pele exterior da cobertura em Êx 25:5 — "texugo", "foca", "dugongo" ou "couro tingido") e o formato do teto (plano ou em duas águas) permanecem debatidos.',
     didacticImageUrl: IMG_LUGAR_SANTO,
+    cardImageUrl: MINI_LUGAR_SANTO,
     didacticImageCaption:
       'O Lugar Santo por dentro: candelabro, mesa dos pães e altar de incenso diante do véu.',
     references: [
@@ -191,6 +211,7 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
     hypotheticalReconstructions:
       'A curvatura precisa dos braços (semicirculares vs. diagonais retilíneos segundo Maimônides) e o formato da base original do Tabernáculo não são detalhados no texto de Êxodo.',
     didacticImageUrl: IMG_CANDELABRO,
+    cardImageUrl: MINI_CANDELABRO,
     didacticImageCaption:
       'A menorá de ouro com suas sete lâmpadas acesas no Lugar Santo.',
     references: [
@@ -226,6 +247,7 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
     hypotheticalReconstructions:
       'O formato exato das travessas/prateleiras que separavam os pães empilhados (descrito mais tarde na Mishná Menachot 11) é uma inferência pós-bíblica que não consta em Êxodo.',
     didacticImageUrl: IMG_MESA,
+    cardImageUrl: MINI_MESA,
     didacticImageCaption:
       'A mesa de ouro com os doze pães da proposição renovados a cada sábado.',
     references: [
@@ -261,6 +283,7 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
     hypotheticalReconstructions:
       'A forma exata da grelha de brasas ou braseiro portátil usado sobre a tampa superior de ouro e os detalhes ornamentais da moldura são reconstruções visuais didáticas.',
     didacticImageUrl: IMG_ALTAR_INCENSO,
+    cardImageUrl: MINI_ALTAR_INCENSO,
     didacticImageCaption:
       'O altar de ouro do incenso, com a fumaça subindo diante do véu.',
     references: [
@@ -296,6 +319,7 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
     hypotheticalReconstructions:
       'O estilo iconográfico exato dos querubins bordados e a espessura exata do tecido ("espessura de um palmo" na literatura rabínica posterior) são reconstituições textuais/artísticas e não evidências materiais recuperadas.',
     didacticImageUrl: IMG_VEU,
+    cardImageUrl: MINI_VEU,
     didacticImageCaption:
       'O véu bordado com querubins, separando o Lugar Santo do Santo dos Santos.',
     references: [
@@ -330,6 +354,7 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
     hypotheticalReconstructions:
       'A posição exata do Santo dos Santos sobre a Esplanada das Mesquitas (eixo central alinhado à Rocha vs. eixo norte/sul alternativo) é objeto de hipóteses arquitetônicas concorrentes.',
     didacticImageUrl: IMG_SANTO_SANTOS,
+    cardImageUrl: MINI_SANTO_SANTOS,
     didacticImageCaption:
       'O Santo dos Santos, câmara escura e vedada, acessível só ao sumo sacerdote uma vez por ano.',
     references: [
@@ -365,6 +390,7 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
     hypotheticalReconstructions:
       'A anatomia exata dos querubins (seres híbridos alados inspirados nos karibu mesopotâmicos/egípcios vs. figuras humanas aladas renascentistas) é uma reconstrução visual especulativa.',
     didacticImageUrl: IMG_ARCA,
+    cardImageUrl: MINI_ARCA,
     didacticImageCaption:
       'A Arca da Aliança com o propiciatório e os dois querubins de ouro.',
     references: [
@@ -400,6 +426,7 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
     hypotheticalReconstructions:
       'A aparência da fachada do pórtico (ʾŪlām), a altura de 120 côvados citada em 2 Cr 3:4 (frequentemente discutida por críticos textuais frente a 1 Rs 6:2) e o traçado exato dos átrios são reconstruções arquitetônicas hipotéticas.',
     didacticImageUrl: IMG_SALOMAO,
+    cardImageUrl: MINI_SALOMAO,
     didacticImageCaption:
       'O Templo de Salomão com o pórtico, as duas colunas de bronze e o Mar de Fundição no átrio.',
     references: [
@@ -434,6 +461,7 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
     hypotheticalReconstructions:
       'Como não há descrição detalhada de interiores como em 1 Reis 6, todas as plantas visuais do Templo de Zorobabel são reconstruções hipotéticas combinando Esdras 6:3–4 com a memória do Primeiro Templo e descrições tardias de Hecateu de Abdera e 1 Macabeus.',
     didacticImageUrl: IMG_POS_EXILICO,
+    cardImageUrl: MINI_POS_EXILICO,
     didacticImageCaption:
       'O Templo pós-exílico em reconstrução, mais modesto que o de Salomão, com o altar já em uso no átrio.',
     references: [
@@ -468,6 +496,7 @@ export const SANCTUARY_ELEMENTS: SanctuaryElementEntry[] = [
     hypotheticalReconstructions:
       'A aparência da superestrutura do santuário central e dos átrios internos (totalmente destruídos em 70 d.C.) é uma reconstrução didática baseada principalmente nos relatos literários de Flávio Josefo (Antiguidades 15; Guerra 5) e do tratado talmúdico Middot.',
     didacticImageUrl: IMG_HERODES,
+    cardImageUrl: MINI_HERODES,
     didacticImageCaption:
       'A esplanada monumental do Templo de Herodes, com seus átrios e pórticos.',
     references: [

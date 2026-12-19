@@ -41,6 +41,8 @@ export interface SanctuaryElementEntry {
   archaeologicalAndHistoricalContext: string;
   hypotheticalReconstructions: string;
   didacticImageUrl?: string;
+  /** Miniatura leve (480px) da mesma imagem, para o card do índice. */
+  cardImageUrl?: string;
   didacticImageCaption?: string;
   references: TabernacleBiblicalRef[];
 }
