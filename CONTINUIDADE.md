@@ -6937,3 +6937,43 @@ Preparado localmente, sem publicar, a pedido de Genildo.
   celular e toque nas etiquetas no aparelho só o olho dele
   prova. A imagem é ilustração didática gerada, não
   reconstrução arqueológica exata.
+
+## Templo de Salomão frontal de pedra com nome embaixo de cada peça (18 dez 2026, 22:30, preparado localmente)
+
+- Com dois prints da web, Genildo pediu a mesma posição das
+  peças do Tabernáculo também no Templo de Salomão. Entrou a
+  imagem de pedra criada na conversa — construção enorme de
+  pedra, muros de pedra, cidade ao redor, sem cerca de tecido;
+  só o véu é de tecido — otimizada em
+  `src/assets/images/tabernaculo/templo-salomao-3d-frontal.webp`
+  (1280 × 720, 144 KB, abaixo do teto de 150 KB), inteira sem
+  corte (`object-contain`) na web e no celular, no lugar do
+  esboço da aba do Templo de Salomão. Origem: arte própria
+  gerada para o projeto no padrão escuro e dourado; sem selo
+  sobre a imagem, legenda curta embaixo declarando ilustração
+  didática de reconstrução.
+- Nomes embaixo de cada peça, clicáveis abrindo a ficha, nas
+  mesmas posições relativas do Tabernáculo e na ordem do
+  caminho: portão do pátio, altar de bronze, mar de fundição,
+  colunas Jaquim e Boaz, candelabro à esquerda, mesa dos pães
+  à direita, altar do incenso no centro de frente para o véu,
+  véu e arca da aliança; compartimentos pátio, Lugar Santo e
+  Santo dos Santos também clicáveis. No celular, número na
+  peça e legenda com os nomes embaixo da imagem, como no
+  Tabernáculo. Um desenho só de vista frontal para os dois,
+  sem duplicar; Tabernáculo publicado sem mudança de
+  comportamento, Pós-Exílico, Herodes e comparação mantêm o
+  padrão preparado.
+- Arquivos: `TabernacleFloorplanDiagram.tsx`,
+  `scripts/check-linha-tempo.ts` e este registro, mais a
+  imagem frontal do Templo. Sem `package-lock`/`dist`/
+  `node_modules` nas mudanças da etapa; na publicação a imagem
+  vai por upload ao GitHub.
+- **Provas e limites honestos:** `npm run check` inteiro verde.
+  Publicação aprovada por Genildo em 18 dez 2026 às 22:34 -03,
+  só a aba do Templo de Salomão; imagem enviada por upload ao
+  GitHub. **Não testado:** celular e web de Genildo — posição
+  das etiquetas sobre cada peça do Templo, legenda do celular
+  e toque nas etiquetas no aparelho só o olho dele prova. A
+  imagem é ilustração didática gerada, não reconstrução
+  arqueológica exata.

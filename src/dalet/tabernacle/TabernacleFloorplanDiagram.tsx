@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { SanctuaryComplexId } from './contracts';
 import IMG_TABERNACULO_3D from '../../assets/images/tabernaculo/tabernaculo-3d-frontal.webp';
+import IMG_SALOMAO_3D from '../../assets/images/tabernaculo/templo-salomao-3d-frontal.webp';
 
 interface TabernacleFloorplanDiagramProps {
  selectedElementId: string;
@@ -44,13 +45,22 @@ const COMPLEX_TABS: { id: SanctuaryComplexId; label: string; scaleNote: string }
 // pelo aplicativo, tocáveis, abrindo a ficha; no celular,
 // número na peça e legenda embaixo da imagem, para a etiqueta
 // não cobrir a peça nem cortar na margem.
-const ETIQUETAS_3D: {
+type Etiqueta3D = {
  numero: number;
  nome: string;
  elementoId: string;
  esquerda: string;
  topo: string;
-}[] = [
+};
+
+type Compartimento3D = {
+ nome: string;
+ elementoId: string;
+ esquerda: string;
+ topo: string;
+};
+
+const ETIQUETAS_TABERNACULO: Etiqueta3D[] = [
  { numero: 1, nome: 'Porta do cercado', elementoId: 'patio-externo', esquerda: '22%', topo: '90%' },
  { numero: 2, nome: 'Altar de bronze', elementoId: 'altar-bronze', esquerda: '50%', topo: '91%' },
  { numero: 3, nome: 'Pia de bronze', elementoId: 'pia-bronze', esquerda: '50%', topo: '66%' },
@@ -61,16 +71,131 @@ const ETIQUETAS_3D: {
  { numero: 8, nome: 'Arca da aliança', elementoId: 'arca-alianca', esquerda: '50%', topo: '24%' },
 ];
 
-const COMPARTIMENTOS_3D: {
- nome: string;
- elementoId: string;
- esquerda: string;
- topo: string;
-}[] = [
+const COMPARTIMENTOS_TABERNACULO: Compartimento3D[] = [
  { nome: 'Átrio', elementoId: 'patio-externo', esquerda: '13%', topo: '54%' },
  { nome: 'Lugar Santo', elementoId: 'lugar-santo', esquerda: '69%', topo: '17%' },
  { nome: 'Santo dos Santos', elementoId: 'santo-dos-santos', esquerda: '50%', topo: '6%' },
 ];
+
+// Templo de Salomão frontal em 3D (18 dez 2026, 22:30):
+// Genildo pediu a mesma posição das peças do Tabernáculo
+// também no Templo, com a imagem de pedra criada na conversa —
+// construção enorme de pedra, muros de pedra, cidade ao redor,
+// sem cerca de tecido; só o véu é de tecido. Etiquetas nas
+// mesmas posições relativas e na ordem do caminho, tocáveis,
+// abrindo a ficha; celular com número e legenda embaixo.
+const ETIQUETAS_SALOMAO: Etiqueta3D[] = [
+ { numero: 1, nome: 'Portão do pátio', elementoId: 'patio-externo', esquerda: '30%', topo: '93%' },
+ { numero: 2, nome: 'Altar de bronze', elementoId: 'altar-bronze', esquerda: '49%', topo: '68%' },
+ { numero: 3, nome: 'Mar de fundição', elementoId: 'pia-bronze', esquerda: '33%', topo: '66%' },
+ { numero: 4, nome: 'Jaquim e Boaz', elementoId: 'templo-salomao', esquerda: '70%', topo: '56%' },
+ { numero: 5, nome: 'Candelabro', elementoId: 'candelabro', esquerda: '48%', topo: '38%' },
+ { numero: 6, nome: 'Mesa dos pães', elementoId: 'mesa-paes', esquerda: '66%', topo: '39%' },
+ { numero: 7, nome: 'Altar do incenso', elementoId: 'altar-incenso', esquerda: '58%', topo: '56%' },
+ { numero: 8, nome: 'Véu', elementoId: 'veu', esquerda: '58%', topo: '47%' },
+ { numero: 9, nome: 'Arca da aliança', elementoId: 'arca-alianca', esquerda: '60%', topo: '33%' },
+];
+
+const COMPARTIMENTOS_SALOMAO: Compartimento3D[] = [
+ { nome: 'Pátio', elementoId: 'patio-externo', esquerda: '18%', topo: '62%' },
+ { nome: 'Lugar Santo', elementoId: 'lugar-santo', esquerda: '46%', topo: '12%' },
+ { nome: 'Santo dos Santos', elementoId: 'santo-dos-santos', esquerda: '62%', topo: '7%' },
+];
+
+// Vista frontal em 3D com nome embaixo de cada peça: um
+// desenho só para Tabernáculo e Salomão, sem duplicar.
+function VistaFrontal3D({
+ imagem,
+ alt,
+ etiquetas,
+ compartimentos,
+ legenda,
+ selectedElementId,
+ onSelectElementById,
+}: {
+ imagem: string;
+ alt: string;
+ etiquetas: Etiqueta3D[];
+ compartimentos: Compartimento3D[];
+ legenda: string;
+ selectedElementId: string;
+ onSelectElementById: (id: string) => void;
+}) {
+ const isSelected = (id: string) => selectedElementId === id;
+ return (
+  <figure className="m-0">
+   <div className="relative w-full">
+    <img
+     src={imagem}
+     alt={alt}
+     width={1280}
+     height={720}
+     loading="lazy"
+     decoding="async"
+     className="block h-auto w-full object-contain"
+    />
+    {compartimentos.map((comp) => (
+     <button
+      key={comp.nome}
+      type="button"
+      onClick={() => onSelectElementById(comp.elementoId)}
+      aria-label={`Abrir a ficha: ${comp.nome}`}
+      style={{ left: comp.esquerda, top: comp.topo }}
+      className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border px-2 py-[3px] text-[10px] font-semibold uppercase tracking-[0.08em] backdrop-blur-[2px] transition-colors cursor-pointer sm:px-2.5 sm:text-[11px] ${
+       isSelected(comp.elementoId)
+        ? 'border-[#F0D488] bg-[#C69B3A] text-[#14100A]'
+        : 'border-[#C69B3A]/70 bg-black/55 text-[#F5EBD0] hover:bg-black/75'
+      }`}
+     >
+      {comp.nome}
+     </button>
+    ))}
+    {etiquetas.map((etiqueta) => (
+     <button
+      key={etiqueta.numero}
+      type="button"
+      onClick={() => onSelectElementById(etiqueta.elementoId)}
+      aria-label={`Abrir a ficha: ${etiqueta.nome}`}
+      style={{ left: etiqueta.esquerda, top: etiqueta.topo }}
+      className={`absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-1 whitespace-nowrap rounded-full border px-1.5 py-[3px] text-[11px] font-semibold backdrop-blur-[2px] transition-colors cursor-pointer sm:px-2.5 ${
+       isSelected(etiqueta.elementoId)
+        ? 'border-[#F0D488] bg-[#C69B3A] text-[#14100A]'
+        : 'border-[#C69B3A]/70 bg-black/65 text-[#F5EBD0] hover:bg-black/80'
+      }`}
+     >
+      <span aria-hidden="true" className="font-mono tabular-nums">{etiqueta.numero}</span>
+      <span className="hidden sm:inline">{etiqueta.nome}</span>
+     </button>
+    ))}
+   </div>
+   {/* Legenda do celular: número na peça, nome embaixo da
+       imagem — a etiqueta inteira cobriria a peça e cortaria
+       na margem numa tela estreita. */}
+   <figcaption className="px-1 pt-2.5">
+    <span className="flex flex-wrap gap-1.5 sm:hidden">
+     {etiquetas.map((etiqueta) => (
+      <button
+       key={etiqueta.numero}
+       type="button"
+       onClick={() => onSelectElementById(etiqueta.elementoId)}
+       className={`whitespace-nowrap rounded-full border px-2 py-1 text-[11px] font-medium cursor-pointer ${
+        isSelected(etiqueta.elementoId)
+         ? 'border-[#F0D488] bg-[#C69B3A] text-[#14100A]'
+         : 'border-[#3A2E18] bg-[#1E170B] text-[#F5EBD0]'
+       }`}
+      >
+       {etiqueta.numero} · {etiqueta.nome}
+      </button>
+     ))}
+    </span>
+    <span className="mt-2 block text-[11px] leading-relaxed text-[#C9B98F] sm:mt-0">
+     {legenda}
+    </span>
+   </figcaption>
+  </figure>
+ );
+}
+
 export function TabernacleFloorplanDiagram({
  selectedElementId,
  onSelectElementById,
@@ -153,262 +278,27 @@ export function TabernacleFloorplanDiagram({
    {/* Diagrama SVG Interativo (Orientação Oeste à esquerda — Leste à direita) */}
    <div className="overflow-hidden rounded-lg border border-[#3A2E18] bg-[#100C06] p-2 sm:p-3">
     {complex === 'tabernaculo' && (
-     <figure className="m-0">
-      <div className="relative w-full">
-       <img
-        src={IMG_TABERNACULO_3D}
-        alt="Tabernáculo frontal em 3D pelo caminho do sacerdote, mostrando a porta do cercado, o altar de bronze, a pia de bronze, o candelabro à esquerda, a mesa dos pães à direita, o altar do incenso de frente para o véu e a arca da aliança no fundo"
-        width={1280}
-        height={720}
-        loading="lazy"
-        decoding="async"
-        className="block h-auto w-full object-contain"
-       />
-       {COMPARTIMENTOS_3D.map((comp) => (
-        <button
-         key={comp.nome}
-         type="button"
-         onClick={() => onSelectElementById(comp.elementoId)}
-         aria-label={`Abrir a ficha: ${comp.nome}`}
-         style={{ left: comp.esquerda, top: comp.topo }}
-         className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border px-2 py-[3px] text-[10px] font-semibold uppercase tracking-[0.08em] backdrop-blur-[2px] transition-colors cursor-pointer sm:px-2.5 sm:text-[11px] ${
-          isSelected(comp.elementoId)
-           ? 'border-[#F0D488] bg-[#C69B3A] text-[#14100A]'
-           : 'border-[#C69B3A]/70 bg-black/55 text-[#F5EBD0] hover:bg-black/75'
-         }`}
-        >
-         {comp.nome}
-        </button>
-       ))}
-       {ETIQUETAS_3D.map((etiqueta) => (
-        <button
-         key={etiqueta.numero}
-         type="button"
-         onClick={() => onSelectElementById(etiqueta.elementoId)}
-         aria-label={`Abrir a ficha: ${etiqueta.nome}`}
-         style={{ left: etiqueta.esquerda, top: etiqueta.topo }}
-         className={`absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-1 whitespace-nowrap rounded-full border px-1.5 py-[3px] text-[11px] font-semibold backdrop-blur-[2px] transition-colors cursor-pointer sm:px-2.5 ${
-          isSelected(etiqueta.elementoId)
-           ? 'border-[#F0D488] bg-[#C69B3A] text-[#14100A]'
-           : 'border-[#C69B3A]/70 bg-black/65 text-[#F5EBD0] hover:bg-black/80'
-         }`}
-        >
-         <span aria-hidden="true" className="font-mono tabular-nums">{etiqueta.numero}</span>
-         <span className="hidden sm:inline">{etiqueta.nome}</span>
-        </button>
-       ))}
-      </div>
-      {/* Legenda do celular: número na peça, nome embaixo da
-          imagem — a etiqueta inteira cobriria a peça e cortaria
-          na margem numa tela estreita. */}
-      <figcaption className="px-1 pt-2.5">
-       <span className="flex flex-wrap gap-1.5 sm:hidden">
-        {ETIQUETAS_3D.map((etiqueta) => (
-         <button
-          key={etiqueta.numero}
-          type="button"
-          onClick={() => onSelectElementById(etiqueta.elementoId)}
-          className={`whitespace-nowrap rounded-full border px-2 py-1 text-[11px] font-medium cursor-pointer ${
-           isSelected(etiqueta.elementoId)
-            ? 'border-[#F0D488] bg-[#C69B3A] text-[#14100A]'
-            : 'border-[#3A2E18] bg-[#1E170B] text-[#F5EBD0]'
-          }`}
-         >
-          {etiqueta.numero} · {etiqueta.nome}
-         </button>
-        ))}
-       </span>
-       <span className="mt-2 block text-[11px] leading-relaxed text-[#C9B98F] sm:mt-0">
-        Vista frontal em 3D do Tabernáculo pelo caminho do sacerdote, com as peças nas suas posições. Toque no nome
-        de cada peça para abrir a ficha dela. Ilustração didática de reconstrução, não
-        registro arqueológico direto.
-       </span>
-      </figcaption>
-     </figure>
+     <VistaFrontal3D
+      imagem={IMG_TABERNACULO_3D}
+      alt="Tabernáculo frontal em 3D pelo caminho do sacerdote, mostrando a porta do cercado, o altar de bronze, a pia de bronze, o candelabro à esquerda, a mesa dos pães à direita, o altar do incenso de frente para o véu e a arca da aliança no fundo"
+      etiquetas={ETIQUETAS_TABERNACULO}
+      compartimentos={COMPARTIMENTOS_TABERNACULO}
+      legenda="Vista frontal em 3D do Tabernáculo pelo caminho do sacerdote, com as peças nas suas posições. Toque no nome de cada peça para abrir a ficha dela. Ilustração didática de reconstrução, não registro arqueológico direto."
+      selectedElementId={selectedElementId}
+      onSelectElementById={onSelectElementById}
+     />
     )}
 
     {complex === 'salomao' && (
-     <svg
-      viewBox="0 0 820 400"
-      className="mx-auto h-auto w-full max-w-[820px] select-none"
-      role="img"
-      aria-label="Planta interativa do Templo de Salomão com câmaras laterais, Jaquim e Boaz e Mar de Fundição"
-     >
-      {/* Grande Átrio */}
-      <g onClick={() => onSelectElementById('templo-salomao')} className="cursor-pointer">
-       <rect
-        x="36"
-        y="28"
-        width="748"
-        height="344"
-        rx="4"
-        className="fill-[#241A0D] stroke-[#C69B3A] "
-        strokeWidth="1.75"
-       />
-       <text x="54" y="50" fontSize="12" fontWeight="600" className="fill-[#DFB85C] ">
-        11. Complexo do Templo de Salomão (1 Rs 6–8 · c. 960–586 a.C.)
-       </text>
-      </g>
-
-      {/* Câmaras laterais (3 andares em torno de N, O, S) */}
-      <rect
-       x="92"
-       y="92"
-       width="380"
-       height="220"
-       className="fill-[#2E2110] stroke-[#DFB85C] "
-       strokeWidth="1.2"
-       strokeDasharray="5 3"
-      />
-      <text x="282" y="108" fontSize="10" className="fill-[#DFB85C] " textAnchor="middle">
-       Câmaras Laterais (3 andares: 5, 6 e 7 côv. de largura · 1 Rs 6:5–6)
-      </text>
-
-      {/* 9. Santo dos Santos (20 x 20 x 20) */}
-      <g onClick={() => onSelectElementById('santo-dos-santos')} className="cursor-pointer">
-       <rect
-        x="118"
-        y="120"
-        width="130"
-        height="164"
-        className={
-         isSelected('santo-dos-santos')
-          ? 'fill-[#453310] stroke-[#F0D488] '
-          : 'fill-[#33250F] stroke-[#C69B3A] '
-        }
-        strokeWidth={isSelected('santo-dos-santos') ? 2.5 : 1.75}
-       />
-       <text x="183" y="142" fontSize="11" fontWeight="700" className="fill-[#F5EBD0] " textAnchor="middle">
-        9. Santo dos Santos
-       </text>
-       <text x="183" y="156" fontSize="10" className="fill-[#C9B98F] " textAnchor="middle">
-        20 × 20 × 20 côv.
-       </text>
-      </g>
-
-      {/* 10. Arca + Querubins de oliveira */}
-      <g onClick={() => onSelectElementById('arca-alianca')} className="cursor-pointer">
-       <rect
-        x="155"
-        y="186"
-        width="56"
-        height="34"
-        rx="3"
-        className="fill-[#C69B3A] stroke-[#DFB85C] "
-        strokeWidth={isSelected('arca-alianca') ? 2.5 : 1.5}
-       />
-       <text x="183" y="236" fontSize="9.5" fontWeight="600" className="fill-[#F5EBD0] " textAnchor="middle">
-        10. Arca + Querubins
-       </text>
-      </g>
-
-      {/* 4. Lugar Santo (40 x 20 x 30) */}
-      <g onClick={() => onSelectElementById('lugar-santo')} className="cursor-pointer">
-       <rect
-        x="248"
-        y="120"
-        width="224"
-        height="164"
-        className={
-         isSelected('lugar-santo')
-          ? 'fill-[#453310] stroke-[#F0D488] '
-          : 'fill-[#2A1E0F] stroke-[#C69B3A] '
-        }
-        strokeWidth={isSelected('lugar-santo') ? 2.5 : 1.75}
-       />
-       <text x="360" y="142" fontSize="11" fontWeight="700" className="fill-[#F5EBD0] " textAnchor="middle">
-        4. Lugar Santo (Hêkāl)
-       </text>
-       <text x="360" y="156" fontSize="10" className="fill-[#C9B98F] " textAnchor="middle">
-        40 × 20 × 30 côv. · 10 Candelabros e 10 Mesas
-       </text>
-      </g>
-
-      {/* 8. Véu + Portas de oliveira */}
-      <g onClick={() => onSelectElementById('veu')} className="cursor-pointer">
-       <rect x="244" y="120" width="8" height="164" className="fill-[#7A4FA3] " />
-      </g>
-
-      {/* 7. Altar de Incenso / 5. Candelabros / 6. Mesas */}
-      <g onClick={() => onSelectElementById('altar-incenso')} className="cursor-pointer">
-       <rect x="266" y="190" width="24" height="24" rx="3" className="fill-[#B98F35] stroke-[#DFB85C] " />
-       <text x="278" y="229" fontSize="9" className="fill-[#F5EBD0] " textAnchor="middle">
-        7. Incenso
-       </text>
-      </g>
-      <g onClick={() => onSelectElementById('mesa-paes')} className="cursor-pointer">
-       <rect x="330" y="170" width="90" height="18" rx="2" className="fill-[#B98F35] stroke-[#DFB85C] " />
-       <text x="375" y="182" fontSize="9" className="fill-[#F5EBD0] " textAnchor="middle">
-        6. Mesas (Norte)
-       </text>
-      </g>
-      <g onClick={() => onSelectElementById('candelabro')} className="cursor-pointer">
-       <rect x="330" y="220" width="90" height="18" rx="2" className="fill-[#D9B45C] stroke-[#DFB85C] " />
-       <text x="375" y="232" fontSize="9" className="fill-[#F5EBD0] " textAnchor="middle">
-        5. Candelabros (Sul)
-       </text>
-      </g>
-
-      {/* Pórtico (10 x 20 côv) + Colunas Jaquim e Boaz */}
-      <g onClick={() => onSelectElementById('templo-salomao')} className="cursor-pointer">
-       <rect x="472" y="120" width="56" height="164" className="fill-[#33250F] stroke-[#C69B3A] " strokeWidth="1.75" />
-       <text x="500" y="206" fontSize="9.5" fontWeight="600" className="fill-[#DFB85C] " textAnchor="middle" transform="rotate(-90 500 206)">
-        Pórtico (10 × 20 côv.)
-       </text>
-       <circle cx="536" cy="148" r="10" className="fill-[#B97F4A] stroke-[#E0BC96] dark:stroke-[#CFA076]" strokeWidth="1.5" />
-       <text x="536" y="132" fontSize="9" fontWeight="600" className="fill-[#9D663B] " textAnchor="middle">
-        Boaz
-       </text>
-       <circle cx="536" cy="256" r="10" className="fill-[#B97F4A] stroke-[#E0BC96] dark:stroke-[#CFA076]" strokeWidth="1.5" />
-       <text x="536" y="278" fontSize="9" fontWeight="600" className="fill-[#9D663B] " textAnchor="middle">
-        Jaquim
-       </text>
-      </g>
-
-      {/* 3. Mar de Fundição */}
-      <g onClick={() => onSelectElementById('pia-bronze')} className="cursor-pointer">
-       <circle
-        cx="602"
-        cy="272"
-        r="28"
-        className={
-         isSelected('pia-bronze')
-          ? 'fill-[#4E8F8A] stroke-[#F0D488] '
-          : 'fill-[#2E5F5B] stroke-[#82D0C2] '
-        }
-        strokeWidth="1.75"
-       />
-       <text x="602" y="269" fontSize="9.5" fontWeight="700" className="fill-[#F5EBD0] " textAnchor="middle">
-        3. Mar de
-       </text>
-       <text x="602" y="281" fontSize="9.5" fontWeight="700" className="fill-[#F5EBD0] " textAnchor="middle">
-        Fundição
-       </text>
-      </g>
-
-      {/* 2. Altar de Bronze 20x20 */}
-      <g onClick={() => onSelectElementById('altar-bronze')} className="cursor-pointer">
-       <rect
-        x="650"
-        y="148"
-        width="92"
-        height="92"
-        rx="4"
-        className={
-         isSelected('altar-bronze')
-          ? 'fill-[#B97F4A] stroke-[#F0D488] '
-          : 'fill-[#9D663B] stroke-[#E0BC96] dark:stroke-[#CFA076]'
-        }
-        strokeWidth="1.75"
-       />
-       <text x="696" y="192" fontSize="11" fontWeight="700" className="fill-[#F5EBD0] " textAnchor="middle">
-        2. Altar
-       </text>
-       <text x="696" y="207" fontSize="9.5" className="fill-[#E8CFB6] " textAnchor="middle">
-        20 × 20 côv.
-       </text>
-      </g>
-     </svg>
+     <VistaFrontal3D
+      imagem={IMG_SALOMAO_3D}
+      alt="Templo de Salomão frontal em 3D, construção de pedra com muros de pedra e a cidade ao redor, mostrando o portão do pátio, o altar de bronze, o mar de fundição, as colunas Jaquim e Boaz, o candelabro à esquerda, a mesa dos pães à direita, o altar do incenso de frente para o véu e a arca da aliança no Santo dos Santos"
+      etiquetas={ETIQUETAS_SALOMAO}
+      compartimentos={COMPARTIMENTOS_SALOMAO}
+      legenda="Vista frontal em 3D do Templo de Salomão, de pedra, com as peças nas mesmas posições do Tabernáculo. Toque no nome de cada peça para abrir a ficha dela. Ilustração didática de reconstrução, não registro arqueológico direto."
+      selectedElementId={selectedElementId}
+      onSelectElementById={onSelectElementById}
+     />
     )}
 
     {complex === 'pos_exilico' && (

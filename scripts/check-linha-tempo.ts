@@ -1277,7 +1277,7 @@ check('lista da direita rolável até a última rota, sem corte preso',
 const tabAnimado = ler('src/dalet/tabernacle/TabernaculoAnimado.tsx');
 const tabVista = ler('src/dalet/tabernacle/TabernacleWorkspaceView.tsx');
 const tabDados = ler('src/dalet/tabernacle/tabernacleData.ts');
-const imagensTab = readdirSync('src/assets/images/tabernaculo').filter((n) => n.endsWith('.webp') && !n.startsWith('assunto-') && !n.startsWith('mini-') && n !== 'tabernaculo-3d-frontal.webp');
+const imagensTab = readdirSync('src/assets/images/tabernaculo').filter((n) => n.endsWith('.webp') && !n.startsWith('assunto-') && !n.startsWith('mini-') && n !== 'tabernaculo-3d-frontal.webp' && n !== 'templo-salomao-3d-frontal.webp');
 const imagensAssuntos = readdirSync('src/assets/images/tabernaculo').filter((n) => n.startsWith('assunto-') && n.endsWith('.webp'));
 check('trajeto completo: átrio, porta, altar, bacia, tenda, Lugar Santo, véu, Santo dos Santos e arca',
   ['chegada','porta','altar','bacia','entrada-tenda','lugar-santo','candelabro','mesa','incenso-veu','santo-dos-santos','arca']
@@ -1408,6 +1408,15 @@ check('etiquetas tocáveis abrem a ficha; no celular número na peça e legenda 
   tabPlanta.includes('hidden sm:inline') &&
   tabPlanta.includes('flex flex-wrap gap-1.5 sm:hidden') &&
   tabPlanta.includes('Legenda do celular'));
+check('Templo de Salomão frontal de pedra: leve, inteira e peças nas mesmas posições do Tabernáculo',
+  statSync('src/assets/images/tabernaculo/templo-salomao-3d-frontal.webp').size <= 150 * 1024 &&
+  tabPlanta.includes('templo-salomao-3d-frontal.webp') &&
+  tabPlanta.includes('Templo de Salomão frontal em 3D') &&
+  tabPlanta.includes('muros de pedra') &&
+  ['Portão do pátio','Mar de fundição','Jaquim e Boaz','Pátio']
+    .every((nome) => tabPlanta.includes(`nome: '${nome}'`)) &&
+  (tabPlanta.match(/<VistaFrontal3D/g) ?? []).length === 2 &&
+  tabPlanta.includes('ETIQUETAS_SALOMAO') && tabPlanta.includes('COMPARTIMENTOS_SALOMAO'));
 check('cards do índice com a imagem do assunto: miniatura leve, preguiçosa e inteira',
   imagensMini.length === 13 &&
   imagensMini.every((n) => statSync(`src/assets/images/tabernaculo/${n}`).size <= 40 * 1024) &&
