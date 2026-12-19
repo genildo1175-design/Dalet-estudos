@@ -52,12 +52,14 @@ export const PUBLICACOES_GENEALOGIAS: PublicacaoGenealogias[] = [
     legenda:
       'Das origens ao Dilúvio — ilustração a partir de Gênesis 1–5, sem retrato histórico dos patriarcas.',
     capitulos: [
+      { titulo: 'Artigo: dez gerações até o Dilúvio', descricao: 'Adão e Eva, Caim e Abel, Sete, Enoque, Matusalém, Lameque e Noé, com os dois ramos diferenciados.', ancora: 'genealogias-adao-noe-artigo' },
       { titulo: 'Árvore de Adão e Sete', descricao: 'A linhagem de Sete pessoa por pessoa, com antepassados, filhos e ficha de cada nome.', secao: 'adao_sete', ancora: 'genealogias-arvore' },
       { titulo: 'Descendência de Caim', descricao: 'O ramo de Caim até os filhos de Lameque, sem idades registradas.', secao: 'caim', ancora: 'genealogias-arvore' },
       { titulo: 'Caim × Sete', descricao: 'Comparação das duas listas antediluvianas, nomes parecidos e contraste teológico.', ancora: 'genealogias-comparacao-cmp-sete-caim' },
-      { titulo: 'Tabela cronológica das gerações', descricao: 'Idade ao gerar, anos depois, total de vida e posição na linhagem, geração por geração.' },
-      { titulo: 'Calculadora de Adão até Noé', descricao: 'Soma dos intervalos até Noé e até o Dilúvio, sem confundir descendente mencionado com primeiro filho.' },
-      { titulo: 'Curiosidades das primeiras gerações', descricao: 'Matusalém, Enoque, sobreposição de vidas e quantas gerações Adão poderia ter conhecido.' },
+      { titulo: 'Tabela cronológica das gerações', descricao: 'Idade ao gerar, anos depois, total de vida e posição na linhagem, geração por geração, tradição por tradição.', ancora: 'genealogias-adao-noe-tabela' },
+      { titulo: 'Calculadora de Adão até Noé', descricao: 'Soma dos intervalos até Noé e até o Dilúvio, sem confundir descendente mencionado com primeiro filho.', ancora: 'genealogias-adao-noe-calculadora' },
+      { titulo: 'Sobreposição de gerações', descricao: 'Quem viveu na mesma época e quantas gerações Adão alcançou, em gráfico leve.', ancora: 'genealogias-adao-noe-sobreposicao' },
+      { titulo: 'Curiosidades das primeiras gerações', descricao: 'Matusalém, Enoque, anos até o Dilúvio e por que Caim e Sete são apresentados separados.', ancora: 'genealogias-adao-noe-curiosidades' },
     ],
   },
   {

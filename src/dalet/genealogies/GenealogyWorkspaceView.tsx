@@ -15,6 +15,7 @@ import {
   GenealogiasRevista,
   type CapituloGenealogias,
 } from './GenealogiasRevista';
+import { AdaoNoe } from './AdaoNoe';
 import { GENEALOGY_COMPARISONS } from './genealogyData';
 import { getPersonById } from './genealogyProvider';
 import type {
@@ -302,6 +303,15 @@ export function GenealogyWorkspaceView({
   const secoesNavegacao = useMemo(
     () => [
       { id: 'genealogias-sumario', titulo: 'Sumário da publicação' },
+      ...(publicacaoId === 'adao-noe'
+        ? [
+            { id: 'genealogias-adao-noe-artigo', titulo: 'Adão até Noé: artigo' },
+            { id: 'genealogias-adao-noe-tabela', titulo: 'Tabela de Gênesis 5' },
+            { id: 'genealogias-adao-noe-calculadora', titulo: 'Calculadora de gerações' },
+            { id: 'genealogias-adao-noe-sobreposicao', titulo: 'Sobreposição de gerações' },
+            { id: 'genealogias-adao-noe-curiosidades', titulo: 'Curiosidades de Adão a Noé' },
+          ]
+        : []),
       { id: 'genealogias-busca', titulo: 'Busca e linhagens' },
       { id: 'genealogias-arvore', titulo: 'Árvore genealógica' },
       ...(inspectorOpen && selectedPerson
@@ -314,7 +324,7 @@ export function GenealogyWorkspaceView({
         titulo: entry.title,
       })),
     ],
-    [inspectorOpen, selectedPerson, comparacoesOrdenadas],
+    [publicacaoId, inspectorOpen, selectedPerson, comparacoesOrdenadas],
   );
 
   return (
@@ -330,6 +340,10 @@ export function GenealogyWorkspaceView({
         onEscolherPublicacao={setPublicacaoId}
         onAbrirCapitulo={abrirCapitulo}
       />
+
+      {publicacaoId === 'adao-noe' ? (
+        <AdaoNoe hostBridge={hostBridge} />
+      ) : null}
 
       <section
         id="genealogias-busca"

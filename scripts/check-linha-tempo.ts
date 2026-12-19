@@ -1960,5 +1960,53 @@ check('ids de livro de Genealogias todos no padrão do catálogo',
     .every((m) => idsLivrosValidos.has(m[1])) &&
   !/bookId: '(1ch|act|jdg|luk|rev)'/.test(genDados));
 
+/* DALET | GENEALOGIAS, lote 2 (19 dez 2026): Publicação I —
+   Adão até Noé completa, idades estruturadas por tradição sem
+   misturar, calculadora, sobreposição e curiosidades. */
+const genAdaoNoe = ler('src/dalet/genealogies/AdaoNoe.tsx');
+check('Adão a Noé: artigo completo com os dois ramos e referências clicáveis',
+  ['Adão e Eva: o começo da linhagem','Caim e Abel: o ramo que se encerra',
+   'Sete e Enos','Cainã, Maalalel e Jarede','Enoque: andou com Deus',
+   'Matusalém, Lameque e Noé','genealogias-adao-noe-artigo',
+   'openVerseInReader','adao-eva-jardim.webp','caim-abel-ofertas.webp',
+   'enoque-andando-com-deus.webp','loading="lazy"']
+    .every((t) => genAdaoNoe.includes(t)) &&
+  ['adao-eva-jardim.webp','caim-abel-ofertas.webp',
+   'enoque-andando-com-deus.webp']
+    .every((img) => statSync(`src/assets/images/genealogias/${img}`).size <= 150 * 1024) &&
+  [...genAdaoNoe.matchAll(/r\('([a-z0-9]+)',/g)].length >= 25 &&
+  [...genAdaoNoe.matchAll(/r\('([a-z0-9]+)',/g)]
+    .every((m) => idsLivrosValidos.has(m[1])));
+check('tabela de Gênesis 5 por tradição separada, sem misturar números',
+  ['Texto Massorético','Pentateuco Samaritano','Septuaginta',
+   'Tradição em uso','nunca são somados entre si',
+   'dalet-genealogias-tradicao-gn5-v1','genealogias-adao-noe-tabela',
+   'massoretico: { gerar: 130, depois: 800, total: 930 }',
+   'septuaginta: { gerar: 230, depois: 700, total: 930 }',
+   'samaritano: { gerar: 53, depois: 600, total: 653 }',
+   'massoretico: { gerar: 187, depois: 782, total: 969 }']
+    .every((t) => genAdaoNoe.includes(t)));
+check('calculadora soma intervalos até Noé e até o Dilúvio sem confundir filho',
+  ['genealogias-adao-noe-calculadora','Total até Noé','Até o Dilúvio',
+   'descendente mencionado, não primeiro filho',
+   'não é data do calendário','nascimentoNoe + 600',
+   'contado desde Adão']
+    .every((t) => genAdaoNoe.includes(t)));
+check('sobreposição e curiosidades com hipótese declarada',
+  ['genealogias-adao-noe-sobreposicao','genealogias-adao-noe-curiosidades',
+   'Quem viveu na mesma época?','Quem viveu mais tempo na Bíblia?',
+   'Quantos anos entre Adão e o Dilúvio?','1.656 anos no Texto Massorético',
+   '1.307 no Pentateuco Samaritano','2.242 na Septuaginta',
+   'hipótese sem prova no texto','Por que Caim e Sete são apresentados separados?']
+    .every((t) => genAdaoNoe.includes(t)));
+check('publicação I ligada ao sumário e à navegação, capítulos fora do em breve',
+  ['genealogias-adao-noe-artigo','genealogias-adao-noe-tabela',
+   'genealogias-adao-noe-calculadora','genealogias-adao-noe-sobreposicao',
+   'genealogias-adao-noe-curiosidades']
+    .every((a) => genRevista.includes(`ancora: '${a}'`) &&
+      genVista.includes(`id: '${a}'`)) &&
+  genVista.includes("<AdaoNoe hostBridge={hostBridge} />") &&
+  genVista.includes("publicacaoId === 'adao-noe'"));
+
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);
