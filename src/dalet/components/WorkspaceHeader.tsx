@@ -46,7 +46,7 @@ export function WorkspaceHeader({
     {/* Barra superior verde-oliva em todas as páginas (17 dez
         2026): mesmo tom em qualquer tema; os tokens dentro dela
         são remapeados pela classe dalet-topbar (dalet-theme.css). */}
-    <header className={`dalet-topbar sticky top-0 z-20 ${visualInicio ? 'h-[72px] lg:h-[92px]' : 'h-16'} shrink-0 border-b px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 transition-colors ${visualInicio ? 'dalet-topbar-inicio shadow-[0_2px_18px_rgba(10,35,18,0.28)]' : ''}`}>
+    <header className={`dalet-topbar sticky top-0 z-20 ${visualInicio ? 'h-[72px] lg:h-[92px]' : 'h-16'} shrink-0 border-b px-3 ${visualInicio ? 'sm:px-5 lg:px-6' : 'sm:px-6 lg:px-8'} flex items-center justify-between gap-2 transition-colors ${visualInicio ? 'dalet-topbar-inicio shadow-[0_2px_18px_rgba(10,35,18,0.28)]' : ''}`}>
       <div className="flex items-center gap-2.5 lg:gap-4 min-w-0">
         {onGoBack && <DaletBackArrow onGoBack={onGoBack} dark />}
         {visualInicio && onToggleSidebar && (

@@ -69,7 +69,12 @@ export function CentralWorkspace({
     >
       <div
         className={`mx-auto w-full ${
-          activeModule.id === 'leitura-biblica'
+          activeModule.id === 'inicio'
+            ? // Inicial revista (20 dez 2026): margens laterais
+              // menores, conteúdo perto das bordas; o respiro é o
+              // do próprio InicioModule. Sem rolagem horizontal.
+              'max-w-none px-0 pt-0 pb-0'
+            : activeModule.id === 'leitura-biblica'
             ? 'max-w-[1160px] px-4 pt-6 pb-24 sm:px-6 sm:pt-8 sm:pb-24 lg:h-full lg:max-w-none lg:px-0 lg:py-0'
             : activeModule.id === 'atlas-biblico'
               ? // Atlas em tela cheia, como aplicativo de mapas (pedido de
