@@ -850,11 +850,13 @@ check(
     decidirRolagemCarrossel({ deltaX: 0, deltaY: 3, deltaMode: 1, ctrlKey: false, scrollLeft: 200, scrollWidth: 1200, clientWidth: 600 }) === 48,
 );
 check(
-  'inicial 02:13: área de trabalho afastada só um pouco mais das margens, sem rolagem horizontal',
+  'inicial 15:44: área de trabalho afastada só mais um pouco das margens, sem rolagem horizontal',
   centralFonte.includes("activeModule.id === 'inicio'") &&
     centralFonte.includes("'max-w-none px-0 pt-0 pb-0'") &&
-    inicioFonte.includes('p-3 sm:p-5 lg:px-12 xl:px-14 lg:py-6') &&
-    inicioFonte.includes('max-w-[1440px]') &&
+    inicioFonte.includes('p-3 sm:p-5 lg:px-14 xl:px-16 lg:py-6') &&
+    inicioFonte.includes('max-w-[1400px]') &&
+    !inicioFonte.includes('max-w-[1440px]') &&
+    !inicioFonte.includes('lg:px-12 xl:px-14') &&
     !inicioFonte.includes('max-w-[1600px]') &&
     !inicioFonte.includes('max-w-[1480px]') &&
     !inicioFonte.includes('max-w-[1320px]') &&
@@ -883,9 +885,11 @@ check(
     !/inicio-(hero-cruz-amanhecer|continuar-biblia-verde|descobrir-pergaminhos-azul|strong-biblia-vinho|interlinear-pergaminho-roxo|paisagem-amanhecer|biblia-amanhecer)\.webp/.test(inicioFonte + inicioCssFonte + navFonte),
 );
 check(
-  'inicial 02:13: respiro lateral um pouco maior (48/56px, teto 1440px), celular sem apertar',
-  inicioFonte.includes('p-3 sm:p-5 lg:px-12 xl:px-14') &&
-    inicioFonte.includes('max-w-[1440px] mx-auto') &&
+  'inicial 15:44: respiro lateral só mais um pouco (56/64px, teto 1400px), celular sem apertar',
+  inicioFonte.includes('p-3 sm:p-5 lg:px-14 xl:px-16') &&
+    inicioFonte.includes('max-w-[1400px] mx-auto') &&
+    !inicioFonte.includes('max-w-[1440px]') &&
+    !inicioFonte.includes('lg:px-12') &&
     inicioFonte.includes('overflow-x-clip') &&
     !inicioFonte.includes('max-w-[1600px]') &&
     !inicioFonte.includes('max-w-[1480px]') &&
@@ -944,6 +948,24 @@ check(
     navFonte.includes("collapsed ? 'w-[64px]'") &&
     navFonte.includes('width={52} height={52}') &&
     navFonte.includes('width={26} height={26}'),
+);
+
+// Ajustes de 20 dez 2026 às 15:44 (print da web de Genildo): sol
+// no horizonte na barra superior da web igual ao celular e área de
+// trabalho só mais um pouco afastada das margens. O sol do arquivo
+// fica a 60,5% da altura; a 42% a web larga mostra só céu/nuvens.
+check(
+  'inicial 15:44: sol na barra web (57% de 640px em diante), celular a 42% intacto, margens 56/64px teto 1400px',
+  inicioCssFonte.includes('inicio-paisagem-amanhecer-v2.webp') &&
+    inicioCssFonte.includes('background-position: center 42%') &&
+    inicioCssFonte.includes('@media (min-width: 640px)') &&
+    inicioCssFonte.includes('background-position: center 57%') &&
+    inicioCssFonte.indexOf('background-position: center 57%') >
+      inicioCssFonte.indexOf('@media (min-width: 640px)') &&
+    headerFonte.includes("visualInicio ? 'h-[72px] lg:h-[92px]' : 'h-16'") &&
+    inicioFonte.includes('p-3 sm:p-5 lg:px-14 xl:px-16') &&
+    inicioFonte.includes('max-w-[1400px] mx-auto') &&
+    !inicioFonte.includes('max-w-[1440px]'),
 );
 
 console.log(`\nmodo-app: ${passed} verificações aprovadas`);
