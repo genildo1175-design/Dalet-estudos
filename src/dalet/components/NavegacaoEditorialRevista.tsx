@@ -122,16 +122,26 @@ export function NavegacaoEditorialRevista({
       cancelAnimationFrame(quadro);
       quadro = requestAnimationFrame(() => {
         const total = area.scrollHeight - area.clientHeight;
-        setProgresso(total > 0 ? Math.min(1, area.scrollTop / total) : 0);
+        // Progresso arredondado ao milésimo (20 dez 2026): a barra
+        // não redesenha a cada quadro da rolagem por uma fração
+        // invisível; o desenho final é o mesmo.
+        const bruto = total > 0 ? Math.min(1, area.scrollTop / total) : 0;
+        setProgresso(Math.round(bruto * 1000) / 1000);
         setMostrarTopo(area.scrollTop > 600);
         const limite = area.getBoundingClientRect().top + 160;
         let atual = -1;
-        secoes.forEach((secao, indice) => {
-          const elemento = document.getElementById(secao.id);
-          if (elemento && elemento.getBoundingClientRect().top <= limite) {
+        // Seções em ordem de leitura: a primeira que ainda não
+        // passou do limite encerra a medição — sem medir o resto
+        // da revista a cada quadro da rolagem.
+        for (let indice = 0; indice < secoes.length; indice += 1) {
+          const elemento = document.getElementById(secoes[indice].id);
+          if (!elemento) continue;
+          if (elemento.getBoundingClientRect().top <= limite) {
             atual = indice;
+          } else {
+            break;
           }
-        });
+        }
         setSecaoAtual(atual);
       });
     };

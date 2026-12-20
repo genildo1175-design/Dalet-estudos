@@ -15,7 +15,6 @@ import {
   type SetStateAction,
 } from 'react';
 import { createPortal } from 'react-dom';
-import { ReaderBookSelector } from '../ReaderBookSelector';
 import type { VerseAnnotation } from '../VerseStudyPanel';
 import type { WordStudyContext } from '../WordStudySheet';
 
@@ -54,6 +53,18 @@ import type { DaletModuleId } from '../../types/navigation';
 const VerseScopeSheet = lazy(() =>
   import('../VerseScopeSheet').then((m) => ({
     default: m.VerseScopeSheet,
+  })),
+);
+
+// Seletor de livros sob demanda (20 dez 2026): montava sempre,
+// mesmo fechado, pesando a abertura do Leitor. Baixa em tempo
+// ocioso (sem economia de dados) ou no primeiro toque; depois de
+// aberto uma vez, continua montado como antes, com a mesma
+// animação de fechar.
+const carregarSeletorLivros = () => import('../ReaderBookSelector');
+const ReaderBookSelector = lazy(() =>
+  carregarSeletorLivros().then((m) => ({
+    default: m.ReaderBookSelector,
   })),
 );
 
@@ -391,6 +402,32 @@ export function ReaderSheets({
       typeof window !== 'undefined' &&
       window.matchMedia('(min-width: 1024px)').matches,
   );
+  const [seletorJaAbriu, setSeletorJaAbriu] = useState(false);
+  useEffect(() => {
+    if (bookSelectorOpen) setSeletorJaAbriu(true);
+  }, [bookSelectorOpen]);
+  useEffect(() => {
+    const conexao = (navigator as Navigator & {
+      connection?: { saveData?: boolean };
+    }).connection;
+    if (conexao?.saveData) return;
+    const janela = window as Window & {
+      requestIdleCallback?: (
+        callback: () => void,
+        opcoes?: { timeout: number },
+      ) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const baixar = () => {
+      void carregarSeletorLivros().catch(() => undefined);
+    };
+    if (janela.requestIdleCallback) {
+      const id = janela.requestIdleCallback(baixar, { timeout: 3000 });
+      return () => janela.cancelIdleCallback?.(id);
+    }
+    const id = window.setTimeout(baixar, 2000);
+    return () => window.clearTimeout(id);
+  }, []);
   useEffect(() => {
     const query = window.matchMedia('(min-width: 1024px)');
     const onChange = (event: MediaQueryListEvent) =>
@@ -743,6 +780,8 @@ setStudyPanelOpen(false);
         )}
       </DaletBottomSheet>
 
+      {(bookSelectorOpen || seletorJaAbriu) && (
+      <Suspense fallback={null}>
       <ReaderBookSelector
         isOpen={bookSelectorOpen}
         onClose={() => setBookSelectorOpen(false)}
@@ -753,6 +792,8 @@ setStudyPanelOpen(false);
         demoVerseCount={verses.length || 12}
         verseCount={verses.length}
       />
+      </Suspense>
+      )}
     </>
   );
 }
