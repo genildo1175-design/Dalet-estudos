@@ -391,7 +391,6 @@ export function DaletShell() {
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
         desktopHidden={activeModuleId === 'leitura-biblica'}
-        visualInicio={activeModuleId === 'inicio'}
       />
 
       <div className="flex flex-1 min-w-0 flex-col">
@@ -401,7 +400,6 @@ export function DaletShell() {
             onOpenMobileMenu={() => setMobileMenuOpen(true)}
             onNavigateHome={() => handleNavigateModule('inicio')}
             onGoBack={handleGoBack}
-            visualInicio={activeModuleId === 'inicio'}
             onToggleSidebar={() => setSidebarCollapsed((prev) => !prev)}
           />
         )}

@@ -19,7 +19,7 @@ export function ModoAppButton({
   /** Só o ícone, para o menu recolhido do desktop. */
   compacto?: boolean;
   onDepoisTrocar?: () => void;
-  /** Menu verde da tela inicial: texto claro e ícone dourado. */
+  /** Lateral verde da casca única: texto claro e ícone dourado. */
   sobreVerde?: boolean;
 }) {
   const { modo, setModo } = useModoApp();
@@ -41,9 +41,13 @@ export function ModoAppButton({
         onClick={trocar}
         aria-label={rotulo}
         title={rotulo}
-        className="w-full min-h-[40px] flex items-center justify-center rounded-md px-2 py-2 text-[var(--dalet-gold-700)] transition-colors cursor-pointer hover:bg-[var(--dalet-ivory)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+        className={`w-full min-h-[44px] flex items-center justify-center px-2 py-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C476] ${
+          sobreVerde
+            ? 'rounded-full text-[#E8C476] hover:bg-white/12 hover:text-white'
+            : 'rounded-md text-[var(--dalet-gold-700)] hover:bg-[var(--dalet-ivory)]'
+        }`}
       >
-        <DaletIcon name={paraEstudo ? 'compass' : 'book'} size={17} />
+        <DaletIcon name={paraEstudo ? 'compass' : 'book'} size={sobreVerde ? 20 : 17} />
       </button>
     );
   }
