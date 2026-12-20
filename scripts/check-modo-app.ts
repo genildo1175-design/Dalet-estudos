@@ -892,13 +892,16 @@ check(
     !inicioFonte.includes('max-w-[1320px]'),
 );
 check(
-  'inicial 01:28: artes clássicas mantidas com crédito, Biblioteca sem repetir o Jerônimo do Caderno',
-  inicioFonte.includes('domínio público') &&
-    inicioFonte.includes('ART.codex') &&
-    inicioFonte.includes('Códice Sinaítico, British Library · domínio público') &&
-    inicioFonte.includes("label: 'Caderno'") &&
-    inicioFonte.includes('ART_CARDS.map') &&
-    inicioFonte.includes('SHORTCUTS.filter'),
+  'inicial 15:13: faixa Para hoje até o fim com 39 imagens próprias -v4, nenhuma duplicada nem arte externa',
+  (() => {
+    const faixa = inicioFonte + readFileSync(new URL('../src/dalet/components/QuizBiblico.tsx', import.meta.url), 'utf8');
+    const imagens = [...faixa.matchAll(/inicio-[a-z0-9-]+-v4\.webp/g)].map((m) => m[0]);
+    return imagens.length === 39 && new Set(imagens).size === 39 &&
+      !faixa.includes('wikimediaThumb') && !/[^_]ART\./.test(faixa) &&
+      inicioFonte.includes('ORIGINAL_ART[i % ORIGINAL_ART.length]') &&
+      inicioFonte.includes('words.slice(0, 14)') &&
+      !faixa.includes('domínio público via Wikimedia');
+  })(),
 );
 
 check(

@@ -2,7 +2,9 @@ import { useCallback, useState } from 'react';
 import {
   ArrowRight, BookOpen, Check, HelpCircle, RotateCcw, Trophy, X,
 } from 'lucide-react';
-import { wikimediaThumb } from '../data/wikimediaThumb';
+import imgQuizBaixo from '../../assets/images/inicio-quiz-baixo-v4.webp';
+import imgQuizMedio from '../../assets/images/inicio-quiz-medio-v4.webp';
+import imgQuizAvancado from '../../assets/images/inicio-quiz-avancado-v4.webp';
 import { oneOf, usePersistedState } from '../core/usePersistedState';
 import {
   generateQuizRound,
@@ -22,24 +24,21 @@ import {
 
 type Phase = 'choose' | 'loading' | 'playing' | 'finished' | 'error';
 
-const WIKI = (file: string) => wikimediaThumb(file, 500);
-
-/** Imagem de fundo por nível — domínio público, com crédito no cartão;
- *  se falhar, o gradiente sustenta. */
+/** Imagem de fundo por nível no padrão da aplicação, cada nível com a sua; se falhar, o gradiente sustenta. */
 const LEVEL_STYLES: Record<QuizLevel, {
-  bg: string; ink: string; art: { src: string; credit: string };
+  bg: string; ink: string; art: { src: string };
 }> = {
   baixo: {
     bg: 'linear-gradient(135deg,#3E6B35,#1A524F)', ink: '#fff',
-    art: { src: WIKI('David_with_the_Head_of_Goliath-Caravaggio_(1610).jpg'), credit: 'Caravaggio, Davi e Golias · domínio público' },
+    art: { src: imgQuizBaixo },
   },
   medio: {
     bg: 'linear-gradient(135deg,#224B79,#0F5E6B)', ink: '#fff',
-    art: { src: WIKI('Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg'), credit: 'Rembrandt, Cristo na Tempestade · domínio público' },
+    art: { src: imgQuizMedio },
   },
   avancado: {
     bg: 'linear-gradient(135deg,#6B4C9A,#3B2A5D)', ink: '#fff',
-    art: { src: WIKI('Codex_Sinaiticus.jpg'), credit: 'Códice Sinaítico, British Library · domínio público' },
+    art: { src: imgQuizAvancado },
   },
 };
 
@@ -140,7 +139,6 @@ export default function QuizBiblico({
                 <span className="relative block text-[13px] opacity-90">{info.description}</span>
                 {/* Crédito no fluxo, abaixo da descrição: visível e sem
                     sobrepor quando quebra de linha em cartão estreito. */}
-                <span className="relative block text-right text-[11px] leading-tight text-white/80 break-words">{LEVEL_STYLES[info.id].art.credit}</span>
               </button>
             ))}
           </div>
