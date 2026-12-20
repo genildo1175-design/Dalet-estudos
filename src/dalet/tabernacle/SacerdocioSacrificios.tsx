@@ -383,7 +383,7 @@ function CabecalhoArtigo({ chamada, titulo, texto }: {
 
 function Sacerdocio({ hostBridge }: { hostBridge: TabernacleHostBridge }) {
   return (
-    <section id="santuario-sacerdocio" aria-labelledby="sacerdocio-heading" className="scroll-mt-4 space-y-6">
+    <section id="santuario-sacerdocio" aria-labelledby="sacerdocio-heading" className="scroll-mt-20 space-y-6">
       <CabecalhoArtigo
         chamada="Publicação I · Tabernáculo de Moisés"
         titulo="O sacerdócio"
@@ -446,7 +446,7 @@ function CampoFicha({ rotulo, texto }: { rotulo: string; texto: string }) {
 function EnciclopediaSacrificios({ hostBridge }: { hostBridge: TabernacleHostBridge }) {
   const [sacrificio, setSacrificio] = useState<Sacrificio>(SACRIFICIOS[0]);
   return (
-    <section id="santuario-enciclopedia-sacrificios" aria-labelledby="enciclopedia-sacrificios-heading" className="scroll-mt-4 space-y-5">
+    <section id="santuario-enciclopedia-sacrificios" aria-labelledby="enciclopedia-sacrificios-heading" className="scroll-mt-20 space-y-5">
       <CabecalhoArtigo
         chamada="Publicação I · Levítico 1–7"
         titulo="Enciclopédia dos Sacrifícios"

@@ -558,7 +558,7 @@ function Campo({ rotulo, texto }: { rotulo: string; texto: string }) {
 
 function RituaisCerimonias({ hostBridge }: { hostBridge: TabernacleHostBridge }) {
   return (
-    <section id="santuario-rituais" aria-labelledby="rituais-heading" className="scroll-mt-4 space-y-6">
+    <section id="santuario-rituais" aria-labelledby="rituais-heading" className="scroll-mt-20 space-y-6">
       <CabecalhoArtigo
         chamada="Publicação I · Tabernáculo de Moisés"
         titulo="Rituais e cerimônias"
@@ -606,7 +606,7 @@ function RituaisCerimonias({ hostBridge }: { hostBridge: TabernacleHostBridge })
 function AtlasMateriais({ hostBridge }: { hostBridge: TabernacleHostBridge }) {
   const [material, setMaterial] = useState<Material>(MATERIAIS[0]);
   return (
-    <section id="santuario-materiais" aria-labelledby="materiais-heading" className="scroll-mt-4 space-y-5">
+    <section id="santuario-materiais" aria-labelledby="materiais-heading" className="scroll-mt-20 space-y-5">
       <CabecalhoArtigo
         chamada="Publicação I · Êxodo 25–28 e 35–39"
         titulo="Atlas dos materiais"
@@ -672,7 +672,7 @@ function AtlasMateriais({ hostBridge }: { hostBridge: TabernacleHostBridge }) {
 
 function RotinaSacerdote({ hostBridge }: { hostBridge: TabernacleHostBridge }) {
   return (
-    <section id="santuario-rotina" aria-labelledby="rotina-heading" className="scroll-mt-4 space-y-5">
+    <section id="santuario-rotina" aria-labelledby="rotina-heading" className="scroll-mt-20 space-y-5">
       <CabecalhoArtigo
         chamada="Publicação I · o serviço diário"
         titulo="Um dia de serviço do sacerdote"
