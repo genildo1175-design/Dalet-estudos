@@ -25,11 +25,11 @@ import { wikimediaSrcSet, wikimediaThumb } from '../data/wikimediaThumb';
 import type { DaletModuleId, DaletModuleProps } from '../types/navigation';
 import { decidirRolagemCarrossel } from '../core/carrosselInicio';
 import './inicio-home.css';
-import heroAmanhecer from '../../assets/images/inicio-hero-cruz-amanhecer.webp';
-import imgContinuar from '../../assets/images/inicio-continuar-biblia-verde.webp';
-import imgDescobrir from '../../assets/images/inicio-descobrir-pergaminhos-azul.webp';
-import imgStrong from '../../assets/images/inicio-strong-biblia-vinho.webp';
-import imgInterlinear from '../../assets/images/inicio-interlinear-pergaminho-roxo.webp';
+import heroAmanhecer from '../../assets/images/inicio-hero-cruz-amanhecer-v2.webp';
+import imgContinuar from '../../assets/images/inicio-continuar-biblia-verde-v2.webp';
+import imgDescobrir from '../../assets/images/inicio-descobrir-pergaminhos-azul-v2.webp';
+import imgStrong from '../../assets/images/inicio-strong-biblia-vinho-v2.webp';
+import imgInterlinear from '../../assets/images/inicio-interlinear-pergaminho-roxo-v2.webp';
 
 // Quiz sob demanda: não baixa na abertura da inicial. Baixa em tempo
 // ocioso logo depois dela (ver efeito no componente), ou antes se o
@@ -289,7 +289,7 @@ const SHORTCUTS: Array<{
   { label: 'Caderno', subtitle: 'Suas anotações', moduleId: 'notas-estudo', icon: NotebookPen, bg: '#2F7A32', ink: '#fff', art: ART.jeronimo },
   { label: 'Ouvir', subtitle: 'Áudio do capítulo', moduleId: 'leitura-biblica', icon: Headphones, bg: '#8E2455', ink: '#fff', art: ART.sermao },
   { label: 'Morfologia', subtitle: 'Forma das palavras', moduleId: 'analise-morfologica', icon: Languages, bg: '#08707E', ink: '#fff', art: ART.sinai },
-  { label: 'Biblioteca', subtitle: 'Prateleiras para ler', moduleId: 'biblioteca-biblica', icon: BookMarked, bg: '#3E4A2A', ink: '#fff', art: ART.jeronimo, soSimples: true },
+  { label: 'Biblioteca', subtitle: 'Prateleiras para ler', moduleId: 'biblioteca-biblica', icon: BookMarked, bg: '#3E4A2A', ink: '#fff', art: ART.codex, soSimples: true },
   { label: 'Assistente', subtitle: 'Pergunte sobre a Bíblia', moduleId: 'assistente-investigacao', icon: Sparkles, bg: '#0B4F9E', ink: '#fff', art: ART.sermao, soSimples: true },
 ];
 
@@ -536,8 +536,15 @@ export default function InicioModule({
   const sectionTitle = 'dalet-home-serif text-[1.65rem] sm:text-[1.95rem] font-semibold text-[var(--home-ink)]';
 
   return (
-    <div data-home-theme={homeTheme} className="dalet-home-scope p-3 sm:p-5 lg:px-6 lg:py-6 pb-24 lg:pb-8 min-h-full overflow-x-clip">
-      <div className="max-w-[1600px] mx-auto space-y-5">
+    <div data-home-theme={homeTheme} className="dalet-home-scope p-3 sm:p-5 lg:px-10 xl:px-12 lg:py-6 pb-24 lg:pb-8 min-h-full overflow-x-clip">
+      {/* Área de trabalho afastada só um pouco das margens laterais
+          (Genildo em 20 dez 2026 às 01:41: "só falta afastar só um
+          pouco"): respiro moderado no computador, 40px em lg e 48px
+          em xl, teto de 1480px (publicado: 24px + teto 1600px;
+          preparado anterior, 64/96px + teto menor, foi reduzido);
+          no celular, p-3/sm:p-5 como estava, sem apertar nem rolar
+          na horizontal. */}
+      <div className="max-w-[1480px] mx-auto space-y-5">
         {/* Revista digital (imagem aprovada por Genildo em 20 dez
             2026 às 00:26): cabeçalho editorial com filete dourado,
             manchete com a saudação real, sumário "Nesta edição"
@@ -596,7 +603,7 @@ export default function InicioModule({
             Nada de artigo inventado. */}
         <section aria-label="Matéria de capa">
           <button type="button" onClick={() => onNavigateModule('leitura-biblica')} aria-label={`Matéria de capa: retome a leitura de hoje em ${continueLabel}`} className="dalet-home-hero rounded-[1.75rem] dalet-revista-capa relative block w-full overflow-hidden text-left text-white cursor-pointer" style={{ background: 'linear-gradient(100deg,#07271F 0%,#0B3D2E 42%,#7A4A16 100%)' }}>
-            <CardArt art={{ src: heroAmanhecer }} sizes="(max-width: 1440px) 100vw, 1440px" opacity={1} posicao="center" veil="linear-gradient(90deg,rgba(3,31,27,0.84) 0%,rgba(3,31,27,0.72) 30%,rgba(4,38,32,0.42) 54%,rgba(4,38,32,0) 72%)" />
+            <CardArt art={{ src: heroAmanhecer }} sizes="(max-width: 1480px) 100vw, 1480px" opacity={1} posicao="center" veil="linear-gradient(90deg,rgba(3,31,27,0.84) 0%,rgba(3,31,27,0.72) 30%,rgba(4,38,32,0.42) 54%,rgba(4,38,32,0) 72%)" />
             {/* Véu localizado só atrás do texto: corrige o branco
                 sobre o céu claro sem escurecer a foto inteira. */}
             <span aria-hidden="true" className="dalet-revista-capa-veu absolute inset-y-0 left-0 w-[86%] sm:w-[72%] lg:w-[58%] pointer-events-none" />
@@ -671,7 +678,7 @@ export default function InicioModule({
         {/* Biblioteca ilustrada: prateleiras para ler */}
         <section id="inicio-biblioteca" aria-label="Biblioteca" className="scroll-mt-28">
           <button type="button" onClick={() => onNavigateModule('biblioteca-biblica', abrirLeitura())} className="dalet-home-vivid-card relative w-full overflow-hidden rounded-[1.75rem] p-6 sm:p-8 text-left text-white cursor-pointer" style={{ background: 'linear-gradient(100deg,#0B3A3A,#12524C 55%,#1B7A6B)' }}>
-            <CardArt art={ART.jeronimo} opacity={1} posicao="82% center" veil="linear-gradient(90deg,rgba(6,42,40,0.70) 0%,rgba(10,66,60,0.34) 34%,rgba(10,66,60,0.02) 54%,rgba(10,66,60,0) 66%)" />
+            <CardArt art={ART.codex} opacity={1} posicao="82% center" veil="linear-gradient(90deg,rgba(6,42,40,0.70) 0%,rgba(10,66,60,0.34) 34%,rgba(10,66,60,0.02) 54%,rgba(10,66,60,0) 66%)" />
             <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.55)' }}>
               <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]">Biblioteca</p>
               <h3 className="dalet-home-serif text-2xl font-semibold mt-1">Prateleiras para ler</h3>
