@@ -133,20 +133,31 @@ function mapRow(row: StrongEntryRow): DiscoverWord | null {
 
 async function fetchStrongRows(
   params: Record<string, string>,
+  options?: { cacheKey?: string; cacheTtlMs?: number },
 ): Promise<StrongEntryRow[]> {
-  return strongService.fetchRowsOrThrow<StrongEntryRow>({
-    select: SELECT_FIELDS,
-    ...params,
-  });
+  return strongService.fetchRowsOrThrow<StrongEntryRow>(
+    {
+      select: SELECT_FIELDS,
+      ...params,
+    },
+    options,
+  );
 }
 
 /** Busca os códigos da vitrine preservando a ordem editorial definida. */
 export async function fetchFeaturedDiscoverWords(): Promise<DiscoverWord[]> {
   const codes = [...new Set(DISCOVER_FEATURED_CODES)];
-  const rows = await fetchStrongRows({
-    strong_number: `in.(${codes.join(',')})`,
-    definition_pt: 'not.is.null',
-  });
+  // A vitrine é a mesma na inicial e no Descobrir e era pedida de
+  // novo a cada volta à tela: validade curta de 5 minutos em
+  // memória (pedidos iguais ao mesmo tempo dividem a viagem) e
+  // depois busca de novo — nunca texto velho guardado no aparelho.
+  const rows = await fetchStrongRows(
+    {
+      strong_number: `in.(${codes.join(',')})`,
+      definition_pt: 'not.is.null',
+    },
+    { cacheKey: 'descobrir-vitrine-v1', cacheTtlMs: 5 * 60_000 },
+  );
   const byCode = new Map(
     rows
       .map(mapRow)

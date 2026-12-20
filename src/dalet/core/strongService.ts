@@ -456,6 +456,7 @@ export function createStrongService(portal: DataPortal = dataPortal) {
   /** Mesmas linhas, lançando o erro tipado com as mensagens atuais. */
   async function fetchRowsOrThrow<TRow>(
     params: Record<string, string>,
+    options?: { cacheKey?: string; cacheTtlMs?: number },
   ): Promise<TRow[]> {
     const { data } = await portal.tableOrThrow<unknown>(
       'strong_entries',
@@ -463,6 +464,10 @@ export function createStrongService(portal: DataPortal = dataPortal) {
       {
         notConfiguredMessage: 'Acervo indisponível no momento.',
         httpMessage: (status) => `O dicionário Strong não respondeu agora.`,
+        // Cache só para quem pede, com validade declarada
+        // (vitrine do Descobrir, 20 dez 2026).
+        cacheKey: options?.cacheKey,
+        cacheTtlMs: options?.cacheTtlMs,
       },
     );
     return Array.isArray(data) ? (data as TRow[]) : [];

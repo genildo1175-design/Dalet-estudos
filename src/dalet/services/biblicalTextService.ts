@@ -271,6 +271,7 @@ function deduplicateAndSortVerses(
 class SupabaseBiblicalTextService implements BiblicalTextService {
   private readonly memoryCache = new Map<string, BibleChapterResult>();
   private readonly inFlightChapters = new Map<string, Promise<BibleChapterResult>>();
+  private readonly inFlightVerses = new Map<string, Promise<BibleVerseRecord | null>>();
 
   getAvailableTranslations(): BibleTranslationInfo[] {
     return BIBLE_TRANSLATIONS;
@@ -495,12 +496,86 @@ class SupabaseBiblicalTextService implements BiblicalTextService {
     verse: number,
     translationId: BibleTranslationId = 'ARC',
   ): Promise<BibleVerseRecord | null> {
-    const chapterData = await this.getChapterVerses(
-      bookIdOrName,
-      chapter,
-      translationId,
-    );
-    return chapterData.verses.find((v) => v.verseNumber === verse) ?? null;
+    const book = this.resolveBook(bookIdOrName);
+    if (!book) {
+      throw new Error(`Livro bíblico não encontrado: "${bookIdOrName}".`);
+    }
+    const validChapter = Math.min(Math.max(1, Math.trunc(chapter)), book.chapters);
+    const validVerse = Math.trunc(verse);
+    if (!Number.isInteger(validVerse) || validVerse < 1) return null;
+    const translation =
+      BIBLE_TRANSLATIONS.find((t) => t.id === translationId) ??
+      BIBLE_TRANSLATIONS[0];
+    const cacheKey = `${translation.id}:${book.id}:${validChapter}`;
+
+    // Capítulo já na memória, na sessão ou a caminho: reaproveita,
+    // sem pedido novo (é o caso do versículo do capítulo aberto).
+    if (
+      this.memoryCache.has(cacheKey) ||
+      this.inFlightChapters.has(cacheKey) ||
+      readSessionChapter(cacheKey)
+    ) {
+      const chapterData = await this.getChapterVerses(
+        book.id,
+        validChapter,
+        translation.id,
+      );
+      return chapterData.verses.find((v) => v.verseNumber === validVerse) ?? null;
+    }
+
+    // Sem o capítulo em mãos, pede só a linha do versículo
+    // (20 dez 2026): antes baixava o capítulo inteiro para mostrar
+    // um versículo — Palavra de hoje na abertura, comparação
+    // ARC × CVC e quiz. Sem guardar o resultado: pedido repetido
+    // depois busca de novo, nunca serve texto velho; só pedidos
+    // iguais ao mesmo tempo dividem a mesma viagem.
+    if (!dataPortal.isConfigured()) {
+      const chapterData = await this.getChapterVerses(
+        book.id,
+        validChapter,
+        translation.id,
+      );
+      return chapterData.verses.find((v) => v.verseNumber === validVerse) ?? null;
+    }
+
+    const verseKey = `${cacheKey}:${validVerse}`;
+    const existing = this.inFlightVerses.get(verseKey);
+    if (existing) return existing;
+
+    const isArc = translation.tableSource === 'verses';
+    const params = new URLSearchParams({
+      select: 'id,verse,text',
+      book: `eq.${isArc ? book.name : getCvcBookKey(book)}`,
+      chapter: `eq.${validChapter}`,
+      verse: `eq.${validVerse}`,
+      order: 'id.asc',
+      limit: '1',
+    });
+    if (isArc) params.set('version', 'eq.ARC');
+
+    const request = dataPortal
+      .tableOrThrow<VerseRow[]>(translation.tableSource, params)
+      .then((result) => {
+        const verses = deduplicateAndSortVerses(
+          result.data ?? [],
+          book,
+          validChapter,
+          translation,
+        );
+        return verses.find((v) => v.verseNumber === validVerse) ?? null;
+      })
+      .catch((error) => {
+        throw new Error(
+          `Erro ao consultar ${book.name} ${validChapter}:${validVerse} (${translation.code}): ${
+            error instanceof Error ? error.message : 'falha de consulta'
+          }`,
+        );
+      })
+      .finally(() => {
+        this.inFlightVerses.delete(verseKey);
+      });
+    this.inFlightVerses.set(verseKey, request);
+    return request;
   }
 
   async getPassage(
@@ -660,6 +735,7 @@ class SupabaseBiblicalTextService implements BiblicalTextService {
   clearCache(): void {
     this.memoryCache.clear();
     this.inFlightChapters.clear();
+    this.inFlightVerses.clear();
     try {
       if (typeof window !== 'undefined' && window.sessionStorage) {
         window.sessionStorage.removeItem(SESSION_CACHE_KEY);
