@@ -579,7 +579,8 @@ check(
   'inicial aprovada: lateral verde-oliva em degradê vivo, Dalet ד, Página Inicial em pílula verde viva',
   inicioCssFonte.includes('#3A5F1B') &&
     inicioCssFonte.includes('#1A380B') &&
-    navFonte.includes('width={52} height={52}') &&
+    navFonte.includes('width={44} height={44}') &&
+    !navFonte.includes('width={52} height={52}') &&
     !navFonte.includes('width={72}') &&
     !navFonte.includes('width={60}') &&
     navFonte.includes('ESTUDOS') &&
@@ -791,10 +792,11 @@ check(
     inicioCssFonte.includes('rgba(24, 38, 20, 0.10)'),
 );
 check(
-  'lateral mais fina (00:56), fontes e letra Dalet um degrau menores (02:13)',
+  'lateral mais fina (00:56), fontes menores (02:13) e letra Dalet mais um degrau menor (16:05)',
   navFonte.includes("visualInicio ? 'w-[224px]'") &&
     !navFonte.includes("visualInicio ? 'w-[268px]'") &&
-    navFonte.includes('width={52} height={52}') &&
+    navFonte.includes('width={44} height={44}') &&
+    !navFonte.includes('width={52} height={52}') &&
     !navFonte.includes('width={72}') &&
     !navFonte.includes('width={60}') &&
     navFonte.includes('text-[1.9rem]') &&
@@ -815,9 +817,10 @@ check(
     inicioFonte.includes('Abrir a interlinear'),
 );
 check(
-  'lateral recolhida com ícones visíveis, contraste e toque, Dalet visível (26px em 02:13)',
+  'lateral recolhida com ícones visíveis, contraste e toque, Dalet visível (22px em 16:05)',
   navFonte.includes("collapsed ? 'w-[64px]'") &&
-    navFonte.includes('width={26} height={26}') &&
+    navFonte.includes('width={22} height={22}') &&
+    !navFonte.includes('width={26} height={26}') &&
     !navFonte.includes('width={36}') &&
     !navFonte.includes('width={30}') &&
     navFonte.includes("visualInicio ? 20 : 17") &&
@@ -909,9 +912,11 @@ check(
 );
 
 check(
-  'inicial 02:13: letra Dalet um degrau menor (52px expandida, 26px recolhida), resto da lateral intacto',
-  navFonte.includes('width={52} height={52}') &&
-    navFonte.includes('width={26} height={26}') &&
+  'inicial 16:05: letra Dalet mais um degrau menor (44px expandida, 22px recolhida), resto da lateral intacto',
+  navFonte.includes('width={44} height={44}') &&
+    navFonte.includes('width={22} height={22}') &&
+    !navFonte.includes('width={52} height={52}') &&
+    !navFonte.includes('width={26} height={26}') &&
     !navFonte.includes('width={72}') &&
     !navFonte.includes('width={60}') &&
     !navFonte.includes('width={36}') &&
@@ -946,8 +951,8 @@ check(
     !navFonte.includes('text-[13.5px]') &&
     navFonte.includes("visualInicio ? 'w-[224px]'") &&
     navFonte.includes("collapsed ? 'w-[64px]'") &&
-    navFonte.includes('width={52} height={52}') &&
-    navFonte.includes('width={26} height={26}'),
+    navFonte.includes('width={44} height={44}') &&
+    navFonte.includes('width={22} height={22}'),
 );
 
 // Ajustes de 20 dez 2026 às 15:44 (print da web de Genildo): sol
