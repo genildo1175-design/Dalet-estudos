@@ -42,12 +42,22 @@
   --dalet-gold-600: #E8C476;
   --dalet-gold-100: rgba(232, 196, 118, 0.20);
 }
-/* Só o menu global esconde a barrinha de rolagem, como na
- * inicial; a lista de livros do Leitor mantém a dela. */
-.dalet-casca-lateral-global nav {
+/* As laterais da casca escondem a barrinha de rolagem, como na
+ * inicial: menu global (aberto, recolhido e folha do celular) e,
+ * desde 20 dez 2026 às 16:39 (pedido de Genildo com print),
+ * também a lateral própria do Leitor (livros/capítulos). Só a
+ * barrinha some: a rolagem segue por rodinha, toque e teclado
+ * (overflow-y-auto intacto nos dois nav). Alcance exato: os
+ * painéis do texto, as folhas e as listas transitórias do
+ * Leitor mantêm a barrinha deles — ali ela é o sinal de que há
+ * mais conteúdo. */
+.dalet-casca-lateral-global nav,
+.dalet-casca-lateral-leitor nav {
   scrollbar-width: none;
+  -ms-overflow-style: none;
 }
-.dalet-casca-lateral-global nav::-webkit-scrollbar {
+.dalet-casca-lateral-global nav::-webkit-scrollbar,
+.dalet-casca-lateral-leitor nav::-webkit-scrollbar {
   display: none;
 }
 

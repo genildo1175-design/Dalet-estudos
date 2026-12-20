@@ -14,11 +14,20 @@
  *
  * Casca única (20 dez 2026 às 16:18): esta lateral própria do
  * Leitor veste o verde-oliva da tela inicial (dalet-casca.css,
- * com os tokens remapeados para texto claro). Só visual:
- * largura 300/64px, marca compacta, itens, buscas, livros/
- * capítulos, tema e conta ficam exatamente como estavam; sem
- * cartão da Bíblia aqui, porque a lista de livros ocupa o
- * rodapé.
+ * com os tokens remapeados para texto claro). Sem cartão da
+ * Bíblia aqui, porque a lista de livros ocupa o rodapé.
+ *
+ * Lateral igual à da inicial (20 dez 2026 às 16:39, print de
+ * Genildo): largura 300 -> 224px aberta (recolhida segue 64px,
+ * igual à inicial), fontes um degrau menores (itens/buscas/
+ * livros/conta 14 -> 13px; abas e números de capítulo 13 ->
+ * 12,5px; aviso 12 -> 11,5px; marca compacta um degrau menor
+ * para caber sem cortar; Ctrl K segue 10px, já é o mínimo) e
+ * rolagem sem a barrinha aparecer (dalet-casca-lateral-leitor
+ * em dalet-casca.css; overflow-y-auto intacto: rodinha, toque
+ * e teclado seguem rolando). Só visual: itens, destinos,
+ * buscas, livros/capítulos, tema, conta e persistência
+ * exatamente como estavam.
  */
 import { useRef, type Dispatch, type RefObject, type SetStateAction } from 'react';
 import { DaletBrandMark } from '../../ui/DaletBrandMark';
@@ -170,8 +179,8 @@ export function ReaderWebSidebar({
   ];
 
   const navButtonClass = (item: { current?: boolean; muted?: boolean }) =>
-    `flex min-h-[40px] w-full items-center rounded-md text-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
-      collapsed ? 'justify-center px-0 py-2' : 'gap-3 px-3 py-2'
+    `flex min-h-[40px] w-full items-center rounded-md text-[13px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+      collapsed ? 'justify-center px-0 py-2' : 'gap-2.5 px-2.5 py-2'
     } ${
       item.current
         ? 'bg-[var(--dalet-olive-100)] font-semibold text-[var(--dalet-olive-950)]'
@@ -201,8 +210,8 @@ export function ReaderWebSidebar({
       {/* ===== Menu lateral esquerdo — só na versão web (lg+) ===== */}
       <aside
         aria-label="Menu do Leitor"
-        className={`dalet-casca-lateral relative hidden lg:flex shrink-0 flex-col border-r border-[#0E240B] text-white transition-[width] duration-200 ${
-          collapsed ? 'w-[64px]' : 'w-[300px]'
+        className={`dalet-casca-lateral dalet-casca-lateral-leitor relative hidden lg:flex shrink-0 flex-col border-r border-[#0E240B] text-white transition-[width] duration-200 ${
+          collapsed ? 'w-[64px]' : 'w-[224px]'
         }`}
       >
         {collapsed ? (
@@ -211,13 +220,17 @@ export function ReaderWebSidebar({
             {toggleButton}
           </div>
         ) : (
-          <div className="flex h-12 shrink-0 items-center justify-between gap-2 px-4">
-            <DaletBrandMark size="sm" tone="ivory" />
+          <div className="flex h-12 shrink-0 items-center justify-between gap-2 px-3">
+            <DaletBrandMark
+              size="sm"
+              tone="ivory"
+              className="gap-2 [&_.font-dalet-display]:text-[1.1rem] [&_.font-dalet-sans]:text-[0.64rem] [&_.font-dalet-sans]:tracking-[0.12em]"
+            />
             {toggleButton}
           </div>
         )}
 
-        <nav className={`min-w-0 flex-1 overflow-y-auto overflow-x-hidden py-2 ${collapsed ? 'px-2' : 'px-3'}`}>
+        <nav className={`min-w-0 flex-1 overflow-y-auto overflow-x-hidden py-2 ${collapsed ? 'px-2' : 'px-2.5'}`}>
           <div className="space-y-0.5">
             {mainItems.map((item) => (
               <button
@@ -285,7 +298,7 @@ export function ReaderWebSidebar({
                   submitWebSearch();
                 }}
               >
-                <label className="flex items-center gap-2 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-ivory)] px-3 py-2 focus-within:border-[var(--dalet-gold-600)]">
+                <label className="flex items-center gap-1.5 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-ivory)] px-2.5 py-2 focus-within:border-[var(--dalet-gold-600)]">
                   <DaletIcon name="search" size={15} className="text-[var(--dalet-ink-subtle)]" />
                   <input
                     ref={webSearchInputRef}
@@ -293,7 +306,7 @@ export function ReaderWebSidebar({
                     onChange={(e) => setWebSearchQuery(e.target.value)}
                     placeholder="Buscar na Bíblia"
                     aria-label="Buscar na Bíblia"
-                    className="min-w-0 flex-1 bg-transparent text-sm text-[var(--dalet-ink)] placeholder:text-[var(--dalet-ink-subtle)] focus:outline-none"
+                    className="min-w-0 flex-1 bg-transparent text-[13px] text-[var(--dalet-ink)] placeholder:text-[var(--dalet-ink-subtle)] focus:outline-none"
                   />
                   <kbd className="shrink-0 rounded border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-1.5 py-0.5 font-dalet-mono text-[10px] text-[var(--dalet-ink-subtle)]">
                     Ctrl K
@@ -307,7 +320,7 @@ export function ReaderWebSidebar({
                     key={item.label}
                     type="button"
                     onClick={() => setWebSidebarNotice(item.notice)}
-                    className="flex min-h-[38px] w-full items-center gap-3 rounded-lg border border-[var(--dalet-border)] px-3 py-1.5 text-left text-sm text-[var(--dalet-ink)] hover:bg-[var(--dalet-ivory)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+                    className="flex min-h-[38px] w-full items-center gap-2.5 rounded-lg border border-[var(--dalet-border)] px-2.5 py-1.5 text-left text-[13px] text-[var(--dalet-ink)] hover:bg-[var(--dalet-ivory)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
                   >
                     <DaletIcon name={item.icon} size={15} className="shrink-0 text-[var(--dalet-olive-800)]" />
                     <span className="min-w-0 leading-tight">{item.label}</span>
@@ -322,7 +335,7 @@ export function ReaderWebSidebar({
                   submitGoTo();
                 }}
               >
-                <label className="flex items-center gap-2 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-ivory)] px-3 py-2 focus-within:border-[var(--dalet-gold-600)]">
+                <label className="flex items-center gap-1.5 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-ivory)] px-2.5 py-2 focus-within:border-[var(--dalet-gold-600)]">
                   <DaletIcon name="compass" size={15} className="text-[var(--dalet-ink-subtle)]" />
                   <input
                     ref={goToInputRef}
@@ -330,7 +343,7 @@ export function ReaderWebSidebar({
                     onChange={(e) => setGoToQuery(e.target.value)}
                     placeholder="Ir para... Jo 3:16"
                     aria-label="Ir para uma referência"
-                    className="min-w-0 flex-1 bg-transparent text-sm text-[var(--dalet-ink)] placeholder:text-[var(--dalet-ink-subtle)] focus:outline-none"
+                    className="min-w-0 flex-1 bg-transparent text-[13px] text-[var(--dalet-ink)] placeholder:text-[var(--dalet-ink-subtle)] focus:outline-none"
                   />
                 </label>
               </form>
@@ -338,7 +351,7 @@ export function ReaderWebSidebar({
               {webSidebarNotice && (
                 <p
                   role="status"
-                  className="mt-3 rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-gold-100)]/60 px-3 py-2 text-xs leading-relaxed text-[var(--dalet-ink-muted)]"
+                  className="mt-3 rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-gold-100)]/60 px-3 py-2 text-[11.5px] leading-relaxed text-[var(--dalet-ink-muted)]"
                 >
                   {webSidebarNotice}
                 </p>
@@ -348,8 +361,9 @@ export function ReaderWebSidebar({
                   (17 dez 2026, verificação visual: em linha única
                   "Novo Testamento" cortava na borda da coluna de
                   300px com a letra em 115% e a coluna ganhava
-                  barrinha horizontal). Rótulo inteiro, sem truncar
-                  nem abreviar, em 100% e 115% (e até 140%). */}
+                  barrinha horizontal). Na coluna de 224px
+                  (16:39) o rótulo segue inteiro, sem truncar nem
+                  abreviar, em 100% e 115%. */}
               <div
                 className="mt-5 grid grid-cols-2 gap-2 border-b border-[var(--dalet-border)]"
                 role="tablist"
@@ -368,7 +382,7 @@ export function ReaderWebSidebar({
                     aria-selected={sidebarTestament === tab.id}
                     aria-label={`${tab.primeira} ${tab.segunda}`}
                     onClick={() => setSidebarTestament(tab.id)}
-                    className={`-mb-px min-w-0 border-b-2 px-1 pb-2 text-center text-[13px] leading-[1.2] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                    className={`-mb-px min-w-0 border-b-2 px-1 pb-2 text-center text-[12.5px] leading-[1.2] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                       sidebarTestament === tab.id
                         ? 'border-[var(--dalet-gold-600)] font-semibold text-[var(--dalet-olive-950)]'
                         : 'border-transparent text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-olive-950)]'
@@ -392,7 +406,7 @@ export function ReaderWebSidebar({
                         onClick={() =>
                           setSidebarExpandedBookId(expanded ? null : book.id)
                         }
-                        className={`flex min-h-[36px] w-full items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                        className={`flex min-h-[36px] w-full items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-[13px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                           isCurrent
                             ? 'font-semibold text-[var(--dalet-olive-950)]'
                             : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)]'
@@ -406,7 +420,7 @@ export function ReaderWebSidebar({
                         />
                       </button>
                       {expanded && (
-                        <div className="grid w-full min-w-0 grid-cols-[repeat(6,minmax(0,1fr))] gap-1.5 px-2.5 pb-3 pt-1">
+                        <div className="grid w-full min-w-0 grid-cols-[repeat(6,minmax(0,1fr))] gap-1 px-1.5 pb-3 pt-1">
                           {Array.from({ length: book.chapters }, (_, i) => i + 1).map(
                             (chapter) => {
                               const active =
@@ -420,7 +434,7 @@ export function ReaderWebSidebar({
                                   onClick={() =>
                                     handleSelectLocation(book, chapter)
                                   }
-                                  className={`flex h-9 min-w-0 items-center justify-center rounded-md border px-0 text-[13px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                                  className={`flex h-9 min-w-0 items-center justify-center rounded-md border px-0 text-[12.5px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                                     active
                                       ? 'border-transparent bg-[linear-gradient(90deg,#699A30,#4F7F29_55%,#3E6B25)] font-bold text-white'
                                       : 'border-[var(--dalet-border)] bg-[var(--dalet-ivory)] text-[var(--dalet-ink)] hover:border-[var(--dalet-gold-600)]'
@@ -449,7 +463,7 @@ export function ReaderWebSidebar({
             role="status"
             className="absolute left-full top-24 z-50 ml-2 w-64 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-3 py-2.5 shadow-xl"
           >
-            <p className="pr-6 text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
+            <p className="pr-6 text-[11.5px] leading-relaxed text-[var(--dalet-ink-muted)]">
               {webSidebarNotice}
             </p>
             <button
@@ -467,7 +481,7 @@ export function ReaderWebSidebar({
           className={`flex shrink-0 border-t border-[var(--dalet-border)] ${
             collapsed
               ? 'flex-col items-center gap-2 px-1 py-3'
-              : 'items-center justify-between gap-2 px-4 py-3'
+              : 'items-center justify-between gap-2 px-3 py-3'
           }`}
         >
           <button
@@ -488,7 +502,7 @@ export function ReaderWebSidebar({
             {collapsed ? (
               <DaletIcon name="users" size={17} />
             ) : (
-              <span className="block text-sm font-semibold leading-tight text-[var(--dalet-olive-950)]">
+              <span className="block text-[13px] font-semibold leading-tight text-[var(--dalet-olive-950)]">
                 Entrar ou criar conta
               </span>
             )}
