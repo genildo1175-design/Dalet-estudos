@@ -11,7 +11,7 @@ import { ModoAppButton } from './ModoAppButton';
 import { DaletSymbol } from '../ui/DaletSymbol';
 import { DaletIcon } from '../ui/DaletIcons';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
-import bibliaAmanhecer from '../../assets/images/inicio-biblia-amanhecer-v2.webp';
+import bibliaAmanhecer from '../../assets/images/inicio-biblia-amanhecer-v3-leve.webp';
 
 interface DaletNavigationMenuProps {
   activeModuleId: DaletModuleId;
