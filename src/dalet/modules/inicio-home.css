@@ -159,6 +159,7 @@
      verdes. Véu só um fio nas pontas para o texto; nenhum
      contêiner/pílula sobre a paisagem. */
   background-image:
+    linear-gradient(rgba(24, 38, 20, 0.10), rgba(24, 38, 20, 0.10)),
     linear-gradient(90deg, rgba(9, 32, 11, 0.34) 0%, rgba(9, 32, 11, 0.04) 30%, rgba(9, 32, 11, 0) 55%, rgba(9, 32, 11, 0.26) 100%),
     url('../../assets/images/inicio-paisagem-amanhecer.webp');
   background-size: cover;
@@ -220,7 +221,7 @@
   overflow: hidden;
 }
 .dalet-sidebar-biblia img {
-  filter: saturate(1.3) contrast(1.08) brightness(1.08);
+  filter: saturate(1.02) contrast(1.00) brightness(0.98);
 }
 
 /* Revista digital da tela inicial (imagem aprovada por Genildo em
@@ -335,4 +336,18 @@
 }
 .dalet-home-scope[data-home-theme='linen'] .dalet-revista-manchete {
   color: #2E241B;
+}
+
+/* Carrosséis da inicial (Para hoje, No original, Descobrir —
+   20 dez 2026): arraste/toque nativo com encaixe suave, sem
+   prender a rolagem vertical da página; a rodinha é tratada no
+   componente (libera no fim/início). */
+.dalet-home-carrossel {
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dalet-home-carrossel { scroll-behavior: auto; }
 }

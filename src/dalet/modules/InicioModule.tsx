@@ -5,7 +5,7 @@ import {
 } from 'react';
 import {
   ArrowRight, BookMarked, BookOpen, Compass, Flame, Headphones,
-  History, Languages, NotebookPen, Search, Sparkles, Star,
+  ChevronLeft, ChevronRight, History, Languages, NotebookPen, Search, Sparkles, Star,
 } from 'lucide-react';
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
 import { loadStudyNotes } from '../notes/studyNotesStore';
@@ -23,6 +23,7 @@ import { DALET_MODULES } from '../core/modulesRegistry';
 import { dailyWordFor } from '../data/dailyWord';
 import { wikimediaSrcSet, wikimediaThumb } from '../data/wikimediaThumb';
 import type { DaletModuleId, DaletModuleProps } from '../types/navigation';
+import { decidirRolagemCarrossel } from '../core/carrosselInicio';
 import './inicio-home.css';
 import heroAmanhecer from '../../assets/images/inicio-hero-cruz-amanhecer.webp';
 import imgContinuar from '../../assets/images/inicio-continuar-biblia-verde.webp';
@@ -190,13 +191,81 @@ function CardArt({ art, veil, opacity = 0.5, sizes = '(max-width: 767px) 100vw, 
   return (
     <>
       <img src={art.src} srcSet={art.srcSet} sizes={sizes} alt="" aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer"
-        className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity, objectPosition: posicao, transform: espelhar ? 'scaleX(-1)' : undefined, filter: 'saturate(1.38) contrast(1.10) brightness(1.10)' }}
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity, objectPosition: posicao, transform: espelhar ? 'scaleX(-1)' : undefined, filter: 'saturate(1.02) contrast(1.00) brightness(0.98)' }}
         onError={(e) => { e.currentTarget.style.display = 'none'; }} />
       <span aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ background: veil }} />
       {!creditoNoFluxo && art.credit && (
         <span className="absolute bottom-1.5 right-2.5 text-[10px] leading-tight text-white/70 pointer-events-none">{art.credit}</span>
       )}
     </>
+  );
+}
+
+
+/** Carrossel horizontal da inicial (Para hoje, No original e
+ *  Descobrir — 20 dez 2026): rodinha do mouse sobre ele move na
+ *  horizontal e libera a página no fim/início (decisão pura em
+ *  carrosselInicio.ts); arraste/toque rolam nativamente e as setas
+ *  andam uma tela. Conteúdo e destinos são os mesmos de antes. */
+function CarrosselInicio({ rotulo, children }: { rotulo: string; children: ReactNode }) {
+  const trilhoRef = useRef<HTMLDivElement | null>(null);
+  const [podeVoltar, setPodeVoltar] = useState(false);
+  const [podeAvancar, setPodeAvancar] = useState(false);
+
+  useEffect(() => {
+    const trilho = trilhoRef.current;
+    if (!trilho) return;
+    const atualizarSetas = () => {
+      const maximo = trilho.scrollWidth - trilho.clientWidth;
+      setPodeVoltar(trilho.scrollLeft > 1);
+      setPodeAvancar(trilho.scrollLeft < maximo - 1);
+    };
+    const aoRodarRodinha = (evento: WheelEvent) => {
+      const delta = decidirRolagemCarrossel({
+        deltaX: evento.deltaX,
+        deltaY: evento.deltaY,
+        deltaMode: evento.deltaMode,
+        ctrlKey: evento.ctrlKey,
+        scrollLeft: trilho.scrollLeft,
+        scrollWidth: trilho.scrollWidth,
+        clientWidth: trilho.clientWidth,
+      });
+      if (delta === null) return;
+      evento.preventDefault();
+      trilho.scrollLeft += delta;
+    };
+    atualizarSetas();
+    trilho.addEventListener('wheel', aoRodarRodinha, { passive: false });
+    trilho.addEventListener('scroll', atualizarSetas, { passive: true });
+    window.addEventListener('resize', atualizarSetas);
+    return () => {
+      trilho.removeEventListener('wheel', aoRodarRodinha);
+      trilho.removeEventListener('scroll', atualizarSetas);
+      window.removeEventListener('resize', atualizarSetas);
+    };
+  }, [children]);
+
+  const andar = (direcao: 1 | -1) => {
+    const trilho = trilhoRef.current;
+    if (!trilho) return;
+    trilho.scrollBy({ left: direcao * trilho.clientWidth * 0.8, behavior: 'smooth' });
+  };
+  const classeSeta = 'inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--home-border)] bg-[var(--home-surface)] text-[var(--home-ink)] shadow-sm transition-opacity cursor-pointer disabled:opacity-35 disabled:cursor-default focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C69B3A]';
+
+  return (
+    <div>
+      <div className="mb-2 flex justify-end gap-2">
+        <button type="button" onClick={() => andar(-1)} disabled={!podeVoltar} aria-label={`Voltar no carrossel ${rotulo}`} className={classeSeta}>
+          <ChevronLeft aria-hidden="true" className="h-5 w-5" />
+        </button>
+        <button type="button" onClick={() => andar(1)} disabled={!podeAvancar} aria-label={`Avançar no carrossel ${rotulo}`} className={classeSeta}>
+          <ChevronRight aria-hidden="true" className="h-5 w-5" />
+        </button>
+      </div>
+      <div ref={trilhoRef} role="region" aria-label={`Carrossel ${rotulo}`} className="dalet-home-carrossel flex gap-3.5 overflow-x-auto pb-2">
+        {children}
+      </div>
+    </div>
   );
 }
 
@@ -467,8 +536,8 @@ export default function InicioModule({
   const sectionTitle = 'dalet-home-serif text-[1.65rem] sm:text-[1.95rem] font-semibold text-[var(--home-ink)]';
 
   return (
-    <div data-home-theme={homeTheme} className="dalet-home-scope -m-4 sm:-m-6 lg:-m-8 p-4 sm:p-6 lg:px-10 lg:py-8 pb-24 lg:pb-10 min-h-full overflow-x-clip">
-      <div className="max-w-[1440px] mx-auto space-y-6">
+    <div data-home-theme={homeTheme} className="dalet-home-scope p-3 sm:p-5 lg:px-6 lg:py-6 pb-24 lg:pb-8 min-h-full overflow-x-clip">
+      <div className="max-w-[1600px] mx-auto space-y-5">
         {/* Revista digital (imagem aprovada por Genildo em 20 dez
             2026 às 00:26): cabeçalho editorial com filete dourado,
             manchete com a saudação real, sumário "Nesta edição"
@@ -531,14 +600,14 @@ export default function InicioModule({
             {/* Véu localizado só atrás do texto: corrige o branco
                 sobre o céu claro sem escurecer a foto inteira. */}
             <span aria-hidden="true" className="dalet-revista-capa-veu absolute inset-y-0 left-0 w-[86%] sm:w-[72%] lg:w-[58%] pointer-events-none" />
-            <span className="relative flex min-h-[17.5rem] lg:min-h-[21rem] flex-col justify-center p-6 sm:p-9 lg:px-12 lg:py-11" style={{ textShadow: '0 1px 16px rgba(0,0,0,0.65), 0 0 42px rgba(3,31,27,0.55)' }}>
+            <span className="relative flex min-h-[13.5rem] lg:min-h-[15.5rem] flex-col justify-center p-5 sm:p-7 lg:px-10 lg:py-8" style={{ textShadow: '0 1px 16px rgba(0,0,0,0.65), 0 0 42px rgba(3,31,27,0.55)' }}>
               <span className="flex items-center gap-3 text-[13px] sm:text-sm font-bold tracking-[0.24em] uppercase text-[#F2C94C]">
                 Matéria de capa
                 <span aria-hidden="true" className="inline-block h-px w-12 bg-[#F2C94C]/80" />
               </span>
-              <span className="dalet-home-serif mt-2 block max-w-[36rem] text-[2.3rem] sm:text-[3rem] lg:text-[3.3rem] font-semibold leading-[1.05]" style={{ textWrap: 'balance' }}>Retome a leitura de hoje</span>
+              <span className="dalet-home-serif mt-2 block max-w-[36rem] text-[2rem] sm:text-[2.5rem] lg:text-[2.7rem] font-semibold leading-[1.05]" style={{ textWrap: 'balance' }}>Retome a leitura de hoje</span>
               <span className="mt-3 block max-w-[30rem] text-[15.5px] sm:text-[16.5px] leading-relaxed text-white/95">Sua leitura está em {continueLabel} — retome exatamente de onde parou, com áudio e anotações.</span>
-              <span className="mt-6 inline-flex min-h-[52px] w-fit items-center gap-2.5 rounded-full bg-[#F2C94C] px-7 text-base font-bold text-[#173F1B] shadow-lg">Continuar em {continueLabel} <ArrowRight aria-hidden="true" className="w-[18px] h-[18px]" /></span>
+              <span className="mt-4 inline-flex min-h-[48px] w-fit items-center gap-2.5 rounded-full bg-[#F2C94C] px-6 text-base font-bold text-[#173F1B] shadow-lg">Continuar em {continueLabel} <ArrowRight aria-hidden="true" className="w-[18px] h-[18px]" /></span>
             </span>
           </button>
         </section>
@@ -550,24 +619,24 @@ export default function InicioModule({
 
         {/* Continue lendo + próximo passo */}
         <section id="inicio-continuar" aria-label="Continue lendo" className="grid grid-cols-1 md:grid-cols-2 gap-4 scroll-mt-28">
-          <button type="button" onClick={() => onNavigateModule('leitura-biblica')} className="dalet-home-vivid-card relative overflow-hidden rounded-[1.75rem] p-6 sm:p-8 text-left text-white cursor-pointer min-h-[15rem] lg:min-h-[16.5rem]" style={{ background: 'linear-gradient(100deg,#173011,#2E5A1B 55%,#58862A)' }}>
+          <button type="button" onClick={() => onNavigateModule('leitura-biblica')} className="dalet-home-vivid-card relative overflow-hidden rounded-[1.75rem] p-5 sm:p-6 text-left text-white cursor-pointer min-h-[11.5rem] lg:min-h-[12.5rem]" style={{ background: 'linear-gradient(100deg,#173011,#2E5A1B 55%,#58862A)' }}>
             <CardArt art={{ src: imgContinuar }} opacity={1} posicao="center" veil="linear-gradient(90deg,rgba(16,38,8,0.68) 0%,rgba(24,52,12,0.34) 32%,rgba(24,52,12,0.02) 52%,rgba(24,52,12,0) 64%)" />
             <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.55)' }}>
             <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]">Seu próximo passo</p>
-            <h3 className="dalet-home-serif text-[2rem] lg:text-[2.15rem] leading-tight font-semibold mt-2">Continue em {continueLabel}</h3>
+            <h3 className="dalet-home-serif text-[1.65rem] lg:text-[1.8rem] leading-tight font-semibold mt-2">Continue em {continueLabel}</h3>
             <p className="text-[15px] leading-relaxed text-white/92 mt-2 max-w-[25rem]">Retome exatamente de onde parou, com áudio e anotações.</p>
-            <span className="inline-flex mt-6 min-h-[52px] items-center gap-2.5 rounded-full bg-[#F2C94C] px-7 text-base font-bold text-[#173F1B] shadow-lg"><span aria-hidden="true">▶</span> Continuar</span>
+            <span className="inline-flex mt-4 min-h-[46px] items-center gap-2.5 rounded-full bg-[#F2C94C] px-7 text-base font-bold text-[#173F1B] shadow-lg"><span aria-hidden="true">▶</span> Continuar</span>
             </span>
           </button>
-          <button id="inicio-descobrir" type="button" onClick={() => onNavigateModule('descobrir')} className="dalet-home-vivid-card scroll-mt-28 relative overflow-hidden rounded-[1.75rem] p-6 sm:p-8 text-left text-white cursor-pointer min-h-[15rem] lg:min-h-[16.5rem]" style={{ background: 'linear-gradient(100deg,#071F4D,#0B4F9E 55%,#1B7FB8)' }}>
+          <button id="inicio-descobrir" type="button" onClick={() => onNavigateModule('descobrir')} className="dalet-home-vivid-card scroll-mt-28 relative overflow-hidden rounded-[1.75rem] p-5 sm:p-6 text-left text-white cursor-pointer min-h-[11.5rem] lg:min-h-[12.5rem]" style={{ background: 'linear-gradient(100deg,#071F4D,#0B4F9E 55%,#1B7FB8)' }}>
             <CardArt art={{ src: imgDescobrir }} opacity={1} posicao="center" veil="linear-gradient(90deg,rgba(4,25,64,0.66) 0%,rgba(7,43,92,0.32) 32%,rgba(7,43,92,0.02) 52%,rgba(7,43,92,0) 64%)" />
             <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.55)' }}>
             <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]">Descobrir</p>
-            <h3 className="dalet-home-serif text-[2rem] lg:text-[2.15rem] leading-tight font-semibold mt-2">{simples ? 'Buscar na Bíblia' : 'Palavras no original, em português'}</h3>
+            <h3 className="dalet-home-serif text-[1.65rem] lg:text-[1.8rem] leading-tight font-semibold mt-2">{simples ? 'Buscar na Bíblia' : 'Palavras no original, em português'}</h3>
             <p className="text-[14px] text-white/90 mt-1">{simples
               ? 'Encontre uma passagem, uma palavra ou um personagem.'
               : 'Hebraico e grego com Strong, ocorrências e referências cruzadas.'}</p>
-            <span className="inline-flex mt-6 min-h-[52px] items-center gap-2.5 rounded-full bg-[#F2C94C] px-7 text-base font-bold text-[#173F1B] shadow-lg"><Compass className="w-[18px] h-[18px]" /> Explorar</span>
+            <span className="inline-flex mt-4 min-h-[46px] items-center gap-2.5 rounded-full bg-[#F2C94C] px-7 text-base font-bold text-[#173F1B] shadow-lg"><Compass className="w-[18px] h-[18px]" /> Explorar</span>
             </span>
           </button>
         </section>
@@ -578,22 +647,22 @@ export default function InicioModule({
             como os próprios módulos. */}
         {!simples && (
         <section aria-label="Dicionário Strong e Bíblia Interlinear" className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <button id="inicio-strong" type="button" onClick={() => onNavigateModule('dicionario-strong')} className="dalet-home-vivid-card scroll-mt-28 relative overflow-hidden rounded-[1.75rem] p-6 sm:p-8 text-left text-white cursor-pointer min-h-[13.5rem]" style={{ background: 'linear-gradient(100deg,#4A1020,#7A1730 55%,#A83246)' }}>
+          <button id="inicio-strong" type="button" onClick={() => onNavigateModule('dicionario-strong')} className="dalet-home-vivid-card scroll-mt-28 relative overflow-hidden rounded-[1.75rem] p-5 sm:p-6 text-left text-white cursor-pointer min-h-[11.5rem] lg:min-h-[12.5rem]" style={{ background: 'linear-gradient(100deg,#4A1020,#7A1730 55%,#A83246)' }}>
             <CardArt art={{ src: imgStrong }} opacity={1} posicao="center" veil="linear-gradient(90deg,rgba(58,8,24,0.62) 0%,rgba(90,16,38,0.28) 34%,rgba(90,16,38,0.02) 54%,rgba(90,16,38,0) 66%)" />
             <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.55)' }}>
             <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]">Estudos avançados</p>
-            <h3 className="dalet-home-serif text-[2rem] lg:text-[2.15rem] leading-tight font-semibold mt-2">Dicionário Strong</h3>
+            <h3 className="dalet-home-serif text-[1.65rem] lg:text-[1.8rem] leading-tight font-semibold mt-2">Dicionário Strong</h3>
             <p className="text-[15px] leading-relaxed text-white/92 mt-2 max-w-[25rem]">Verbetes hebraicos e gregos em português, com raízes e ocorrências.</p>
-            <span className="inline-flex mt-5 min-h-[48px] items-center rounded-full bg-[#F2C94C] px-6 text-[15px] font-bold text-[#3D0A18] shadow-lg">Abrir o dicionário</span>
+            <span className="inline-flex mt-4 min-h-[46px] items-center rounded-full bg-[#F2C94C] px-6 text-[15px] font-bold text-[#3D0A18] shadow-lg">Abrir o dicionário</span>
             </span>
           </button>
-          <button id="inicio-interlinear" type="button" onClick={() => onNavigateModule('biblia-interlinear')} className="dalet-home-vivid-card scroll-mt-28 relative overflow-hidden rounded-[1.75rem] p-6 sm:p-8 text-left text-white cursor-pointer min-h-[13.5rem]" style={{ background: 'linear-gradient(100deg,#2E1454,#4B2380 55%,#6B3FA8)' }}>
+          <button id="inicio-interlinear" type="button" onClick={() => onNavigateModule('biblia-interlinear')} className="dalet-home-vivid-card scroll-mt-28 relative overflow-hidden rounded-[1.75rem] p-5 sm:p-6 text-left text-white cursor-pointer min-h-[11.5rem] lg:min-h-[12.5rem]" style={{ background: 'linear-gradient(100deg,#2E1454,#4B2380 55%,#6B3FA8)' }}>
             <CardArt art={{ src: imgInterlinear }} opacity={1} posicao="center" veil="linear-gradient(90deg,rgba(38,14,74,0.62) 0%,rgba(64,28,112,0.28) 34%,rgba(64,28,112,0.02) 54%,rgba(64,28,112,0) 66%)" />
             <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.55)' }}>
             <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]">Ferramentas</p>
-            <h3 className="dalet-home-serif text-[2rem] lg:text-[2.15rem] leading-tight font-semibold mt-2">Bíblia Interlinear</h3>
+            <h3 className="dalet-home-serif text-[1.65rem] lg:text-[1.8rem] leading-tight font-semibold mt-2">Bíblia Interlinear</h3>
             <p className="text-[15px] leading-relaxed text-white/92 mt-2 max-w-[25rem]">O texto original alinhado palavra por palavra com a tradução.</p>
-            <span className="inline-flex mt-5 min-h-[48px] items-center rounded-full bg-[#F2C94C] px-6 text-[15px] font-bold text-[#2E1454] shadow-lg">Abrir a interlinear</span>
+            <span className="inline-flex mt-4 min-h-[46px] items-center rounded-full bg-[#F2C94C] px-6 text-[15px] font-bold text-[#2E1454] shadow-lg">Abrir a interlinear</span>
             </span>
           </button>
         </section>
@@ -616,7 +685,7 @@ export default function InicioModule({
         <section id="inicio-palavra-hoje" aria-labelledby="palavra-hoje-heading" className="space-y-4 scroll-mt-28">
           <h2 id="palavra-hoje-heading" className={sectionTitle}>Palavra de hoje</h2>
           <div className="rounded-3xl overflow-hidden relative text-white shadow-md" style={{ background: daily.gradient }}>
-            <img src={daily.art.src} srcSet={daily.art.srcSet} sizes="(max-width: 767px) 100vw, 50vw" alt={daily.art.credit} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover opacity-[0.94]" style={{ filter: 'saturate(1.38) contrast(1.10) brightness(1.10)' }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+            <img src={daily.art.src} srcSet={daily.art.srcSet} sizes="(max-width: 767px) 100vw, 50vw" alt={daily.art.credit} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover opacity-[0.94]" style={{ filter: 'saturate(1.02) contrast(1.00) brightness(0.98)' }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
             <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg,rgba(10,8,20,0.12),rgba(10,8,20,0.36))' }} />
             <button type="button" onClick={() => setStoryOpen(true)} aria-label={`Abrir Palavra de hoje: ${daily.phrase} ${dailyReference}`} className="relative block w-full text-left p-6 sm:p-8 cursor-pointer">
               <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#E4C77B]">Story do dia · {daily.theme}</p>
@@ -633,7 +702,7 @@ export default function InicioModule({
         {/* Atalhos */}
         <section aria-labelledby="atalhos-heading" className="space-y-4">
           <h2 id="atalhos-heading" className={sectionTitle}>Para hoje</h2>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <CarrosselInicio rotulo="Para hoje">
             {SHORTCUTS.filter((item) => {
               const definicao = DALET_MODULES.find((m) => m.id === item.moduleId);
               if (!definicao || !moduloVisivelNoModo(definicao, modo)) return false;
@@ -641,7 +710,7 @@ export default function InicioModule({
             }).map((item) => {
               const Icon = item.icon;
               return (
-                <button key={item.label} type="button" onClick={() => onNavigateModule(item.moduleId)} className="dalet-home-vivid-card relative overflow-hidden rounded-[1.75rem] p-4 sm:p-5 text-left cursor-pointer min-h-[150px] flex flex-col justify-between gap-3" style={{ backgroundColor: item.bg, color: item.ink }}>
+                <button key={item.label} type="button" onClick={() => onNavigateModule(item.moduleId)} className="dalet-home-vivid-card relative w-[11.5rem] sm:w-[15rem] shrink-0 snap-start overflow-hidden rounded-[1.75rem] p-4 sm:p-5 text-left cursor-pointer min-h-[150px] flex flex-col justify-between gap-3" style={{ backgroundColor: item.bg, color: item.ink }}>
                   <CardArt art={item.art} sizes="(max-width: 639px) 50vw, 25vw" opacity={1} posicao="72% center" veil="linear-gradient(180deg,rgba(0,0,0,0) 34%,rgba(0,0,0,0.36) 100%)" creditoNoFluxo />
                   <Icon className="relative w-7 h-7" />
                   <span className="relative">
@@ -655,7 +724,7 @@ export default function InicioModule({
                 </button>
               );
             })}
-          </div>
+          </CarrosselInicio>
         </section>
 
         {/* No original — só no Estudo */}
@@ -673,10 +742,9 @@ export default function InicioModule({
           ) : words.length === 0 ? (
             <p className="dalet-home-card p-5 text-[15px] text-[var(--home-ink-muted)]">Carregando palavras do original…</p>
           ) : (
-            <div className="overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0">
-              <div className="flex gap-3.5 min-w-max">
+            <CarrosselInicio rotulo="No original">
                 {words.slice(0, 14).map((word, i) => (
-                  <button key={word.code} type="button" onClick={() => openWord(word)} className="relative overflow-hidden w-52 shrink-0 rounded-3xl p-5 pb-8 text-left text-white cursor-pointer shadow-sm" style={{ background: ['linear-gradient(150deg,#1A524F,#0F3B4C)','linear-gradient(150deg,#6B4C9A,#3B2A5D)','linear-gradient(150deg,#9B4436,#7A2E4D)','linear-gradient(150deg,#224B79,#0F5E6B)'][i % 4] }}>
+                  <button key={word.code} type="button" onClick={() => openWord(word)} className="relative overflow-hidden w-52 shrink-0 snap-start rounded-3xl p-5 pb-8 text-left text-white cursor-pointer shadow-sm" style={{ background: ['linear-gradient(150deg,#1A524F,#0F3B4C)','linear-gradient(150deg,#6B4C9A,#3B2A5D)','linear-gradient(150deg,#9B4436,#7A2E4D)','linear-gradient(150deg,#224B79,#0F5E6B)'][i % 4] }}>
                     <CardArt art={word.language === 'hebrew' ? ART.sinai : ART.sermao} sizes="208px" opacity={0.74} veil="linear-gradient(165deg,rgba(0,0,0,0.20),rgba(0,0,0,0.40))" />
                     <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.55)' }}>
                     <span className="text-xs font-semibold tracking-wider text-white/80">{word.code} · {word.language === 'hebrew' ? 'Hebraico' : 'Grego'} · PT · IA</span>
@@ -689,8 +757,7 @@ export default function InicioModule({
                     </span>
                   </button>
                 ))}
-              </div>
-            </div>
+            </CarrosselInicio>
           )}
         </section>
 
@@ -762,11 +829,10 @@ export default function InicioModule({
             <h2 id="arte-heading" className={sectionTitle}>Descobrir</h2>
             <p className="text-[15px] text-[var(--home-ink-muted)]">Passagens que marcaram a arte clássica — toque para ler no Leitor.</p>
           </div>
-          <div className="overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0">
-            <div className="flex gap-4 min-w-max">
+          <CarrosselInicio rotulo="Descobrir">
               {ART_CARDS.map((card) => (
-                <button key={card.reference} type="button" onClick={() => openDiscover(card.reference)} className="w-72 sm:w-80 shrink-0 rounded-3xl overflow-hidden relative text-left text-white cursor-pointer shadow-md aspect-[4/3]" style={{ background: card.gradient }}>
-                  <img src={card.art.src} srcSet={card.art.srcSet} sizes="(max-width: 639px) 80vw, 320px" alt={card.art.credit} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                <button key={card.reference} type="button" onClick={() => openDiscover(card.reference)} className="w-72 sm:w-80 shrink-0 snap-start rounded-3xl overflow-hidden relative text-left text-white cursor-pointer shadow-md aspect-[4/3]" style={{ background: card.gradient }}>
+                  <img src={card.art.src} srcSet={card.art.srcSet} sizes="(max-width: 639px) 80vw, 320px" alt={card.art.credit} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'saturate(1.02) contrast(1.00) brightness(0.98)' }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                   <span className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
                   <span className="relative flex h-full flex-col justify-end p-5 space-y-1">
                     <span className="text-xs font-semibold tracking-[0.16em] uppercase text-[#E4C77B]">{card.kicker}</span>
@@ -776,8 +842,7 @@ export default function InicioModule({
                   </span>
                 </button>
               ))}
-            </div>
-          </div>
+          </CarrosselInicio>
         </section>
 
         )}
