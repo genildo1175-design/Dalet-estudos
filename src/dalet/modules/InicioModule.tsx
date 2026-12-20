@@ -21,7 +21,6 @@ import { DaletSymbol } from '../ui/DaletSymbol';
 import { moduloVisivelNoModo, useModoApp } from '../core/modoApp';
 import { DALET_MODULES } from '../core/modulesRegistry';
 import { dailyWordFor } from '../data/dailyWord';
-import { wikimediaSrcSet, wikimediaThumb } from '../data/wikimediaThumb';
 import type { DaletModuleId, DaletModuleProps } from '../types/navigation';
 import { decidirRolagemCarrossel } from '../core/carrosselInicio';
 import './inicio-home.css';
@@ -31,6 +30,42 @@ import imgDescobrir from '../../assets/images/inicio-descobrir-pergaminhos-azul-
 import imgStrong from '../../assets/images/inicio-strong-chave-vinho-v3.webp';
 import imgInterlinear from '../../assets/images/inicio-interlinear-colunas-roxo-v3.webp';
 import imgBiblioteca from '../../assets/images/inicio-biblioteca-prateleiras-v3.webp';
+import imgHojeBiblia from '../../assets/images/inicio-hoje-biblia-v4.webp';
+import imgHojeDescobrir from '../../assets/images/inicio-hoje-descobrir-v4.webp';
+import imgHojePesquisa from '../../assets/images/inicio-hoje-pesquisa-v4.webp';
+import imgHojeCaderno from '../../assets/images/inicio-hoje-caderno-v4.webp';
+import imgHojeOuvir from '../../assets/images/inicio-hoje-ouvir-v4.webp';
+import imgHojeMorfologia from '../../assets/images/inicio-hoje-morfologia-v4.webp';
+import imgHojeBiblioteca from '../../assets/images/inicio-hoje-biblioteca-v4.webp';
+import imgHojeAssistente from '../../assets/images/inicio-hoje-assistente-v4.webp';
+import imgOriginal01 from '../../assets/images/inicio-original-01-v4.webp';
+import imgOriginal02 from '../../assets/images/inicio-original-02-v4.webp';
+import imgOriginal03 from '../../assets/images/inicio-original-03-v4.webp';
+import imgOriginal04 from '../../assets/images/inicio-original-04-v4.webp';
+import imgOriginal05 from '../../assets/images/inicio-original-05-v4.webp';
+import imgOriginal06 from '../../assets/images/inicio-original-06-v4.webp';
+import imgOriginal07 from '../../assets/images/inicio-original-07-v4.webp';
+import imgOriginal08 from '../../assets/images/inicio-original-08-v4.webp';
+import imgOriginal09 from '../../assets/images/inicio-original-09-v4.webp';
+import imgOriginal10 from '../../assets/images/inicio-original-10-v4.webp';
+import imgOriginal11 from '../../assets/images/inicio-original-11-v4.webp';
+import imgOriginal12 from '../../assets/images/inicio-original-12-v4.webp';
+import imgOriginal13 from '../../assets/images/inicio-original-13-v4.webp';
+import imgOriginal14 from '../../assets/images/inicio-original-14-v4.webp';
+import imgSemana from '../../assets/images/inicio-semana-v4.webp';
+import imgDescCriacao from '../../assets/images/inicio-descobrir-criacao-v4.webp';
+import imgDescProdigo from '../../assets/images/inicio-descobrir-prodigo-v4.webp';
+import imgDescSinai from '../../assets/images/inicio-descobrir-sinai-v4.webp';
+import imgDescMateus from '../../assets/images/inicio-descobrir-mateus-v4.webp';
+import imgDescTempestade from '../../assets/images/inicio-descobrir-tempestade-v4.webp';
+import imgDescDavi from '../../assets/images/inicio-descobrir-davi-v4.webp';
+import imgDescSermao from '../../assets/images/inicio-descobrir-sermao-v4.webp';
+import imgRetomeBiblia from '../../assets/images/inicio-retome-biblia-v4.webp';
+import imgRetomeAnotacoes from '../../assets/images/inicio-retome-anotacoes-v4.webp';
+import imgRetomeMarcacoes from '../../assets/images/inicio-retome-marcacoes-v4.webp';
+import imgRetomeFavoritos from '../../assets/images/inicio-retome-favoritos-v4.webp';
+import imgComunidade from '../../assets/images/inicio-comunidade-v4.webp';
+import imgCursos from '../../assets/images/inicio-cursos-v4.webp';
 
 // Quiz sob demanda: não baixa na abertura da inicial. Baixa em tempo
 // ocioso logo depois dela (ver efeito no componente), ou antes se o
@@ -128,57 +163,14 @@ class QuizErroLimite extends Component<
  * - marcações/notas são as reais do aparelho.
  * O que ainda não existe (comunidade, cursos) aparece como
  * "em preparação", sem fingir conteúdo nem contagens.
- * Imagens: arte clássica em domínio público via Wikimedia Commons,
- * com crédito visível; se a imagem não carregar, o gradiente sustenta
- * o cartão.
+ * Imagens no padrão da aplicação, cada cartão com a sua; se a
+ * imagem não carregar, o gradiente sustenta o cartão.
  */
 
-// Miniatura direta de 500px nos cartões (srcSet até 960 para telas
-// densas/grandes), sem os redirecionamentos do Special:FilePath.
-const arte = (file: string, credit: string, width = 500) => ({
-  src: wikimediaThumb(file, width),
-  srcSet: wikimediaSrcSet(file, [330, 500, 960]),
-  credit,
-});
-
-const ART = {
-  criacao: {
-    ...arte('Creation_of_Adam.jpg', 'Michelangelo, A Criação de Adão · domínio público'),
-  },
-  prodigo: {
-    ...arte('Rembrandt_-_The_Return_of_the_Prodigal_Son_-_WGA19133.jpg', 'Rembrandt, O Filho Pródigo · domínio público'),
-  },
-  sinai: {
-    ...arte('038.The_Giving_of_the_Law_on_Mount_Sinai.jpg', 'Gustave Doré, A Lei no Sinai (1866) · domínio público'),
-  },
-  mateus: {
-    ...arte('The_Calling_of_Saint_Matthew-Caravaggo_(1599-1600).jpg', 'Caravaggio, A Vocação de Mateus · domínio público'),
-  },
-  tempestade: {
-    ...arte('Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg', 'Rembrandt, Cristo na Tempestade · domínio público'),
-  },
-  davi: {
-    ...arte('David_with_the_Head_of_Goliath-Caravaggio_(1610).jpg', 'Caravaggio, Davi e Golias · domínio público'),
-  },
-  sermao: {
-    ...arte('Bloch-SermonOnTheMount.jpg', 'Carl Bloch, O Sermão do Monte · domínio público'),
-  },
-  caminante: {
-    ...arte('Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg', 'Caspar David Friedrich, O Caminhante · domínio público', 960),
-  },
-  amanhecer: {
-    ...arte('Monet_-_Impression,_Sunrise.jpg', 'Claude Monet, Impressão, Nascer do Sol · domínio público'),
-  },
-  babel: {
-    ...arte('The_Tower_of_Babel_(Bruegel).jpg', 'Pieter Bruegel, A Torre de Babel (1563) · domínio público'),
-  },
-  codex: {
-    ...arte('Codex_Sinaiticus.jpg', 'Códice Sinaítico, British Library · domínio público'),
-  },
-  jeronimo: {
-    ...arte('Saint_Jerome_Writing-Caravaggio_(1605-6).jpg', 'Caravaggio, São Jerônimo Escrevendo · domínio público'),
-  },
-};
+// Imagens da faixa Para hoje até o fim recriadas no padrão da
+// aplicação (20 dez 2026): pintura clássica sóbria, cada cartão com
+// imagem própria do seu assunto, nenhuma duplicada.
+const ORIGINAL_ART = [imgOriginal01,imgOriginal02,imgOriginal03,imgOriginal04,imgOriginal05,imgOriginal06,imgOriginal07,imgOriginal08,imgOriginal09,imgOriginal10,imgOriginal11,imgOriginal12,imgOriginal13,imgOriginal14].map((src) => ({ src }));
 
 /** Imagem de fundo do cartão com véu de legibilidade e crédito discreto.
  *  Se a imagem falhar, some e o gradiente/cor do cartão sustenta.
@@ -280,31 +272,31 @@ function greeting(date: Date): string {
 
 const SHORTCUTS: Array<{
   label: string; subtitle: string; moduleId: DaletModuleId;
-  icon: typeof BookOpen; bg: string; ink: string; art: typeof ART.criacao;
+  icon: typeof BookOpen; bg: string; ink: string; art: { src: string };
   /** Atalho que só faz sentido no simples (no estudo já está no menu). */
   soSimples?: boolean;
 }> = [
-  { label: 'Bíblia', subtitle: 'Leitor com áudio', moduleId: 'leitura-biblica', icon: BookOpen, bg: '#176B3A', ink: '#fff', art: ART.criacao },
-  { label: 'Descobrir', subtitle: 'Buscar e explorar', moduleId: 'descobrir', icon: Compass, bg: '#0B4F9E', ink: '#fff', art: ART.caminante },
-  { label: 'Pesquisa', subtitle: 'Busca avançada', moduleId: 'pesquisa-avancada', icon: Search, bg: '#9A6206', ink: '#fff', art: ART.mateus },
-  { label: 'Caderno', subtitle: 'Suas anotações', moduleId: 'notas-estudo', icon: NotebookPen, bg: '#2F7A32', ink: '#fff', art: ART.jeronimo },
-  { label: 'Ouvir', subtitle: 'Áudio do capítulo', moduleId: 'leitura-biblica', icon: Headphones, bg: '#8E2455', ink: '#fff', art: ART.sermao },
-  { label: 'Morfologia', subtitle: 'Forma das palavras', moduleId: 'analise-morfologica', icon: Languages, bg: '#08707E', ink: '#fff', art: ART.sinai },
-  { label: 'Biblioteca', subtitle: 'Prateleiras para ler', moduleId: 'biblioteca-biblica', icon: BookMarked, bg: '#3E4A2A', ink: '#fff', art: ART.codex, soSimples: true },
-  { label: 'Assistente', subtitle: 'Pergunte sobre a Bíblia', moduleId: 'assistente-investigacao', icon: Sparkles, bg: '#0B4F9E', ink: '#fff', art: ART.sermao, soSimples: true },
+  { label: 'Bíblia', subtitle: 'Leitor com áudio', moduleId: 'leitura-biblica', icon: BookOpen, bg: '#176B3A', ink: '#fff', art: { src: imgHojeBiblia } },
+  { label: 'Descobrir', subtitle: 'Buscar e explorar', moduleId: 'descobrir', icon: Compass, bg: '#0B4F9E', ink: '#fff', art: { src: imgHojeDescobrir } },
+  { label: 'Pesquisa', subtitle: 'Busca avançada', moduleId: 'pesquisa-avancada', icon: Search, bg: '#9A6206', ink: '#fff', art: { src: imgHojePesquisa } },
+  { label: 'Caderno', subtitle: 'Suas anotações', moduleId: 'notas-estudo', icon: NotebookPen, bg: '#2F7A32', ink: '#fff', art: { src: imgHojeCaderno } },
+  { label: 'Ouvir', subtitle: 'Áudio do capítulo', moduleId: 'leitura-biblica', icon: Headphones, bg: '#8E2455', ink: '#fff', art: { src: imgHojeOuvir } },
+  { label: 'Morfologia', subtitle: 'Forma das palavras', moduleId: 'analise-morfologica', icon: Languages, bg: '#08707E', ink: '#fff', art: { src: imgHojeMorfologia } },
+  { label: 'Biblioteca', subtitle: 'Prateleiras para ler', moduleId: 'biblioteca-biblica', icon: BookMarked, bg: '#3E4A2A', ink: '#fff', art: { src: imgHojeBiblioteca }, soSimples: true },
+  { label: 'Assistente', subtitle: 'Pergunte sobre a Bíblia', moduleId: 'assistente-investigacao', icon: Sparkles, bg: '#0B4F9E', ink: '#fff', art: { src: imgHojeAssistente }, soSimples: true },
 ];
 
 const ART_CARDS: Array<{
   kicker: string; title: string; reference: string;
-  art: typeof ART.criacao; gradient: string;
+  art: { src: string }; gradient: string;
 }> = [
-  { kicker: 'GÊNESIS', title: 'No princípio, Deus', reference: 'Gênesis 1:1', art: ART.criacao, gradient: 'linear-gradient(135deg,#3B2A5D,#7A2E4D)' },
-  { kicker: 'PARÁBOLA', title: 'O pai que corre ao encontro', reference: 'Lucas 15:20', art: ART.prodigo, gradient: 'linear-gradient(135deg,#5D3A1A,#9B4436)' },
-  { kicker: 'ÊXODO', title: 'A Lei dada no Sinai', reference: 'Êxodo 20:1', art: ART.sinai, gradient: 'linear-gradient(135deg,#1A3A4F,#224B79)' },
-  { kicker: 'EVANGELHO', title: 'Segue-me', reference: 'Mateus 9:9', art: ART.mateus, gradient: 'linear-gradient(135deg,#2A2A2A,#5D4A1A)' },
-  { kicker: 'FÉ NA TEMPESTADE', title: 'Quem é este?', reference: 'Marcos 4:41', art: ART.tempestade, gradient: 'linear-gradient(135deg,#0F3B4C,#1A524F)' },
-  { kicker: 'HISTÓRIA', title: 'Davi diante de Golias', reference: '1 Samuel 17:45', art: ART.davi, gradient: 'linear-gradient(135deg,#4A1F1F,#7A2E2E)' },
-  { kicker: 'SERMÃO DO MONTE', title: 'Bem-aventurados', reference: 'Mateus 5:3', art: ART.sermao, gradient: 'linear-gradient(135deg,#3E6B35,#1A524F)' },
+  { kicker: 'GÊNESIS', title: 'No princípio, Deus', reference: 'Gênesis 1:1', art: { src: imgDescCriacao }, gradient: 'linear-gradient(135deg,#3B2A5D,#7A2E4D)' },
+  { kicker: 'PARÁBOLA', title: 'O pai que corre ao encontro', reference: 'Lucas 15:20', art: { src: imgDescProdigo }, gradient: 'linear-gradient(135deg,#5D3A1A,#9B4436)' },
+  { kicker: 'ÊXODO', title: 'A Lei dada no Sinai', reference: 'Êxodo 20:1', art: { src: imgDescSinai }, gradient: 'linear-gradient(135deg,#1A3A4F,#224B79)' },
+  { kicker: 'EVANGELHO', title: 'Segue-me', reference: 'Mateus 9:9', art: { src: imgDescMateus }, gradient: 'linear-gradient(135deg,#2A2A2A,#5D4A1A)' },
+  { kicker: 'FÉ NA TEMPESTADE', title: 'Quem é este?', reference: 'Marcos 4:41', art: { src: imgDescTempestade }, gradient: 'linear-gradient(135deg,#0F3B4C,#1A524F)' },
+  { kicker: 'HISTÓRIA', title: 'Davi diante de Golias', reference: '1 Samuel 17:45', art: { src: imgDescDavi }, gradient: 'linear-gradient(135deg,#4A1F1F,#7A2E2E)' },
+  { kicker: 'SERMÃO DO MONTE', title: 'Bem-aventurados', reference: 'Mateus 5:3', art: { src: imgDescSermao }, gradient: 'linear-gradient(135deg,#3E6B35,#1A524F)' },
 ];
 
 export default function InicioModule({
@@ -726,10 +718,6 @@ export default function InicioModule({
                   <span className="relative">
                     <span className="block text-[17px] font-semibold leading-snug">{item.label}</span>
                     <span className="block text-[13px] opacity-90">{item.subtitle}</span>
-                    {/* Crédito no fluxo, abaixo do subtítulo: visível e
-                        sem sobrepor em nenhuma largura (o cartão cresce
-                        quando o crédito quebra de linha). */}
-                    <span className="mt-1.5 block text-right text-[11px] leading-tight text-white/80 break-words">{item.art.credit}</span>
                   </span>
                 </button>
               );
@@ -755,7 +743,7 @@ export default function InicioModule({
             <CarrosselInicio rotulo="No original">
                 {words.slice(0, 14).map((word, i) => (
                   <button key={word.code} type="button" onClick={() => openWord(word)} className="relative overflow-hidden w-52 shrink-0 snap-start rounded-3xl p-5 pb-8 text-left text-white cursor-pointer shadow-sm" style={{ background: ['linear-gradient(150deg,#1A524F,#0F3B4C)','linear-gradient(150deg,#6B4C9A,#3B2A5D)','linear-gradient(150deg,#9B4436,#7A2E4D)','linear-gradient(150deg,#224B79,#0F5E6B)'][i % 4] }}>
-                    <CardArt art={word.language === 'hebrew' ? ART.sinai : ART.sermao} sizes="208px" opacity={0.74} veil="linear-gradient(165deg,rgba(0,0,0,0.20),rgba(0,0,0,0.40))" />
+                    <CardArt art={ORIGINAL_ART[i % ORIGINAL_ART.length]} sizes="208px" opacity={0.74} veil="linear-gradient(165deg,rgba(0,0,0,0.20),rgba(0,0,0,0.40))" />
                     <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.55)' }}>
                     <span className="text-xs font-semibold tracking-wider text-white/80">{word.code} · {word.language === 'hebrew' ? 'Hebraico' : 'Grego'} · PT · IA</span>
                     <span className="block text-[2.6rem] leading-tight font-semibold mt-2" dir={word.language === 'hebrew' ? 'rtl' : 'ltr'}>{word.originalWord}</span>
@@ -798,8 +786,7 @@ export default function InicioModule({
           </div>
 
           <div className="dalet-home-card relative overflow-hidden p-5 sm:p-6 pb-8 space-y-4">
-            <img src={ART.amanhecer.src} srcSet={ART.amanhecer.srcSet} sizes="(max-width: 767px) 100vw, 50vw" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.16 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
-            <span className="absolute bottom-1.5 right-2.5 text-[10px] leading-tight text-[var(--home-ink-subtle)] pointer-events-none">{ART.amanhecer.credit}</span>
+            <img src={imgSemana} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.16 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
             <div className="relative flex items-center justify-between gap-2">
               <h3 className="text-[13px] font-semibold uppercase tracking-wider text-[var(--home-ink-muted)]">Sua semana</h3>
               <span className="text-sm font-semibold text-[#C2512C]">
@@ -832,23 +819,22 @@ export default function InicioModule({
           </div>
         </section>
 
-        {/* Descobrir com arte clássica — só no Estudo neste lote */}
+        {/* Descobrir — só no Estudo neste lote */}
         {!simples && (
         <section aria-labelledby="arte-heading" className="space-y-4">
           <div>
             <h2 id="arte-heading" className={sectionTitle}>Descobrir</h2>
-            <p className="text-[15px] text-[var(--home-ink-muted)]">Passagens que marcaram a arte clássica — toque para ler no Leitor.</p>
+            <p className="text-[15px] text-[var(--home-ink-muted)]">Passagens para descobrir — toque para ler no Leitor.</p>
           </div>
           <CarrosselInicio rotulo="Descobrir">
               {ART_CARDS.map((card) => (
                 <button key={card.reference} type="button" onClick={() => openDiscover(card.reference)} className="w-72 sm:w-80 shrink-0 snap-start rounded-3xl overflow-hidden relative text-left text-white cursor-pointer shadow-md aspect-[4/3]" style={{ background: card.gradient }}>
-                  <img src={card.art.src} srcSet={card.art.srcSet} sizes="(max-width: 639px) 80vw, 320px" alt={card.art.credit} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'saturate(1.02) contrast(1.00) brightness(0.98)' }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                  <img src={card.art.src} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'saturate(1.02) contrast(1.00) brightness(0.98)' }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                   <span className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
                   <span className="relative flex h-full flex-col justify-end p-5 space-y-1">
                     <span className="text-xs font-semibold tracking-[0.16em] uppercase text-[#E4C77B]">{card.kicker}</span>
                     <span className="dalet-home-serif text-2xl font-semibold leading-snug">{card.title}</span>
                     <span className="text-sm text-white/90">{card.reference} · Abrir no Leitor →</span>
-                    <span className="text-[11px] text-white/70">{card.art.credit}</span>
                   </span>
                 </button>
               ))}
@@ -862,29 +848,25 @@ export default function InicioModule({
           <h2 id="retome-heading" className={sectionTitle}>Retome de onde parou</h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             <button type="button" onClick={() => onNavigateModule('leitura-biblica')} className="dalet-home-card relative overflow-hidden p-5 pb-7 text-left cursor-pointer min-h-[132px]">
-              <img src={ART.amanhecer.src} srcSet={ART.amanhecer.srcSet} sizes="(max-width: 767px) 100vw, 50vw" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.2 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
-              <span className="absolute bottom-1.5 right-2.5 text-[10px] leading-tight text-[var(--home-ink-subtle)] pointer-events-none">{ART.amanhecer.credit}</span>
+              <img src={imgRetomeBiblia} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.2 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
               <BookOpen className="relative w-6 h-6 text-[#1A524F]" />
               <p className="relative font-semibold text-[var(--home-ink)] mt-3">Na Bíblia</p>
               <p className="relative text-[13px] text-[var(--home-ink-muted)]">{continueLabel}</p>
             </button>
             <button type="button" onClick={() => onNavigateModule('notas-estudo')} className="dalet-home-card relative overflow-hidden p-5 pb-7 text-left cursor-pointer min-h-[132px]">
-              <img src={ART.jeronimo.src} srcSet={ART.jeronimo.srcSet} sizes="(max-width: 767px) 100vw, 50vw" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.18 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
-              <span className="absolute bottom-1.5 right-2.5 text-[10px] leading-tight text-[var(--home-ink-subtle)] pointer-events-none">{ART.jeronimo.credit}</span>
+              <img src={imgRetomeAnotacoes} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.18 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
               <NotebookPen className="relative w-6 h-6 text-[#6B4C9A]" />
               <p className="relative font-semibold text-[var(--home-ink)] mt-3">Anotações</p>
               <p className="relative text-[13px] text-[var(--home-ink-muted)]">{notes.length === 0 ? 'Nenhuma nota ainda' : `${notes.length} ${notes.length === 1 ? 'nota' : 'notas'} neste aparelho`}</p>
             </button>
             <button type="button" onClick={() => onNavigateModule('notas-estudo', abrirAnotacoes())} className="dalet-home-card relative overflow-hidden p-5 pb-7 text-left cursor-pointer min-h-[132px]">
-              <img src={ART.sermao.src} srcSet={ART.sermao.srcSet} sizes="(max-width: 767px) 100vw, 50vw" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.18 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
-              <span className="absolute bottom-1.5 right-2.5 text-[10px] leading-tight text-[var(--home-ink-subtle)] pointer-events-none">{ART.sermao.credit}</span>
+              <img src={imgRetomeMarcacoes} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.18 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
               <Sparkles className="relative w-6 h-6 text-[#C69B3A]" />
               <p className="relative font-semibold text-[var(--home-ink)] mt-3">Marcações</p>
               <p className="relative text-[13px] text-[var(--home-ink-muted)]">{Object.keys(highlights).length === 0 ? 'Nenhuma marcação ainda' : `${Object.keys(highlights).length} versículos marcados`}</p>
             </button>
             <button type="button" onClick={() => onNavigateModule('biblioteca-biblica', abrirFavoritos())} className="dalet-home-card relative overflow-hidden p-5 pb-7 text-left cursor-pointer min-h-[132px]">
-              <img src={ART.davi.src} srcSet={ART.davi.srcSet} sizes="(max-width: 767px) 100vw, 50vw" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.18 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
-              <span className="absolute bottom-1.5 right-2.5 text-[10px] leading-tight text-[var(--home-ink-subtle)] pointer-events-none">{ART.davi.credit}</span>
+              <img src={imgRetomeFavoritos} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.18 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
               <Star className="relative w-6 h-6 text-[#9B4436]" fill="currentColor" />
               <p className="relative font-semibold text-[var(--home-ink)] mt-3">Favoritos</p>
               <p className="relative text-[13px] text-[var(--home-ink-muted)]">{Object.keys(favorites).length === 0 ? 'Nenhum favorito ainda' : `${Object.keys(favorites).length} versículos favoritos`}</p>
@@ -939,8 +921,8 @@ export default function InicioModule({
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {[
-              { title: 'Comunidade', text: 'Estudos e esboços compartilhados pela comunidade Dalet.', bg: 'linear-gradient(135deg,#3B2A5D,#6B4C9A)', art: ART.sermao },
-              { title: 'Cursos', text: 'Aulas de hebraico, grego e exegese, passo a passo.', bg: 'linear-gradient(135deg,#7A2E4D,#C2512C)', art: ART.mateus },
+              { title: 'Comunidade', text: 'Estudos e esboços compartilhados pela comunidade Dalet.', bg: 'linear-gradient(135deg,#3B2A5D,#6B4C9A)', art: { src: imgComunidade } },
+              { title: 'Cursos', text: 'Aulas de hebraico, grego e exegese, passo a passo.', bg: 'linear-gradient(135deg,#7A2E4D,#C2512C)', art: { src: imgCursos } },
             ].map((item) => (
               <div key={item.title} className="relative overflow-hidden rounded-3xl p-5 pb-8 text-white shadow-sm" style={{ background: item.bg }}>
                 <CardArt art={item.art} sizes="(max-width: 767px) 100vw, 50vw" opacity={0.86} veil="linear-gradient(160deg,rgba(0,0,0,0.10),rgba(0,0,0,0.36))" />
@@ -951,7 +933,7 @@ export default function InicioModule({
             ))}
           </div>
           <p className="text-[13px] text-[var(--home-ink-subtle)]">
-            Favoritos de ferramentas: {favoriteInstrumentIds.length}. Imagens de arte clássica em domínio público via Wikimedia Commons, com crédito em cada cartão.
+            Favoritos de ferramentas: {favoriteInstrumentIds.length}.
           </p>
         </section>
         )}
