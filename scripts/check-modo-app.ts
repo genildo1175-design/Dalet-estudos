@@ -543,8 +543,9 @@ check(
     heroFonte.includes('onAbrirColecao(colecao.id)'),
 );
 
-// Novo visual da tela inicial (19 dez 2026): só a inicial e a
-// lateral/cabeçalho que a servem; funções e persistência intactas.
+// Visual da tela inicial (19 dez 2026) e casca única (20 dez
+// 2026 às 16:18): o padrão da inicial vale em todas as páginas;
+// funções e persistência intactas.
 const inicioFonte = readFileSync(
   new URL('../src/dalet/modules/InicioModule.tsx', import.meta.url),
   'utf8',
@@ -569,16 +570,22 @@ const inicioCssFonte = readFileSync(
   new URL('../src/dalet/modules/inicio-home.css', import.meta.url),
   'utf8',
 );
+const cascaCssFonte = readFileSync(
+  new URL('../src/styles/dalet-casca.css', import.meta.url),
+  'utf8',
+);
 check(
-  'inicial aprovada 23:46: visual verde ligado só quando a tela ativa é a inicial',
-  shellFonte.includes("visualInicio={activeModuleId === 'inicio'}") &&
-    navFonte.includes('dalet-sidebar-inicio') &&
-    headerFonte.includes('dalet-topbar-inicio'),
+  'casca única 16:18: visual verde/paisagem sem condição de página (sem visualInicio)',
+  !shellFonte.includes('visualInicio') &&
+    !navFonte.includes('visualInicio') &&
+    !headerFonte.includes('visualInicio') &&
+    navFonte.includes('dalet-casca-lateral') &&
+    headerFonte.includes('dalet-casca-topo'),
 );
 check(
   'inicial aprovada: lateral verde-oliva em degradê vivo, Dalet ד, Página Inicial em pílula verde viva',
-  inicioCssFonte.includes('#3A5F1B') &&
-    inicioCssFonte.includes('#1A380B') &&
+  cascaCssFonte.includes('#3A5F1B') &&
+    cascaCssFonte.includes('#1A380B') &&
     navFonte.includes('width={44} height={44}') &&
     !navFonte.includes('width={52} height={52}') &&
     !navFonte.includes('width={72}') &&
@@ -596,8 +603,8 @@ check(
     navFonte.includes("'nav-hebraico'") &&
     navFonte.includes('Σ') &&
     navFonte.includes('א') &&
-    navFonte.includes('{!visualInicio && (') &&
-    !navFonte.includes('sobreVerde={visualInicio}'),
+    navFonte.includes("{activeModuleId !== 'inicio' && (") &&
+    navFonte.includes('sobreVerde'),
 );
 check(
   'inicial aprovada: símbolo é a letra Dalet ד em vetor de curvas arredondadas, sem fonte fina nem quadrado',
@@ -608,13 +615,14 @@ check(
 );
 check(
   'inicial aprovada: topbar é paisagem por trás de toda a barra, sem pílula, altura e círculos da imagem',
-  inicioCssFonte.includes('inicio-paisagem-amanhecer-v2.webp') &&
-    !inicioCssFonte.includes('dalet-topbar-inicio-pill') &&
-    !headerFonte.includes('dalet-topbar-inicio-pill') &&
-    headerFonte.includes("visualInicio ? 'h-[72px] lg:h-[92px]' : 'h-16'") &&
+  cascaCssFonte.includes('inicio-paisagem-amanhecer-v2.webp') &&
+    !cascaCssFonte.includes('dalet-casca-topo-pill') &&
+    !headerFonte.includes('dalet-casca-topo-pill') &&
+    headerFonte.includes('h-[72px] lg:h-[92px]') &&
+    !headerFonte.includes('h-16') &&
     headerFonte.includes('lg:h-[52px]') &&
-    inicioCssFonte.includes("'Cormorant Garamond', Georgia, serif") &&
-    inicioCssFonte.includes("'Plus Jakarta Sans', system-ui"),
+    cascaCssFonte.includes("'Cormorant Garamond', Georgia, serif") &&
+    cascaCssFonte.includes("'Plus Jakarta Sans', system-ui"),
 );
 check(
   'inicial aprovada: centro creme sem paisagem vazando atrás do balão',
@@ -788,20 +796,20 @@ check(
   !inicioFonte.includes('saturate(1.38)') &&
     !inicioCssFonte.includes('saturate(1.3)') &&
     inicioFonte.split('saturate(1.02) contrast(1.00) brightness(0.98)').length >= 4 &&
-    inicioCssFonte.includes('saturate(1.02) contrast(1.00) brightness(0.98)') &&
-    inicioCssFonte.includes('rgba(24, 38, 20, 0.10)'),
+    cascaCssFonte.includes('saturate(1.02) contrast(1.00) brightness(0.98)') &&
+    cascaCssFonte.includes('rgba(24, 38, 20, 0.10)'),
 );
 check(
   'lateral mais fina (00:56), fontes menores (02:13) e letra Dalet mais um degrau menor (16:05)',
-  navFonte.includes("visualInicio ? 'w-[224px]'") &&
-    !navFonte.includes("visualInicio ? 'w-[268px]'") &&
+  navFonte.includes("'w-[224px]'") && !navFonte.includes('w-[280px]') &&
+    !navFonte.includes('w-[268px]') &&
     navFonte.includes('width={44} height={44}') &&
     !navFonte.includes('width={52} height={52}') &&
     !navFonte.includes('width={72}') &&
     !navFonte.includes('width={60}') &&
     navFonte.includes('text-[1.9rem]') &&
     !navFonte.includes('text-[13.5px]') &&
-    navFonte.includes("text-[13px]'") &&
+    navFonte.includes('text-[13px]') &&
     navFonte.includes('text-[12.5px]') &&
     !navFonte.includes('text-[15.5px]') &&
     !navFonte.includes('text-[14.5px]'),
@@ -823,9 +831,9 @@ check(
     !navFonte.includes('width={26} height={26}') &&
     !navFonte.includes('width={36}') &&
     !navFonte.includes('width={30}') &&
-    navFonte.includes("visualInicio ? 20 : 17") &&
+    navFonte.includes('size={20}') &&
     navFonte.includes("'text-[#E8C476] hover:bg-white/12 hover:text-white'") &&
-    navFonte.includes("'rounded-full text-white hover:bg-white/12'") &&
+    navFonte.includes('rounded-full text-white hover:bg-white/12') &&
     navFonte.includes('min-h-[44px]'),
 );
 check(
@@ -883,9 +891,9 @@ check(
     inicioFonte.includes('inicio-descobrir-pergaminhos-azul-v2.webp') &&
     inicioFonte.includes('inicio-strong-chave-vinho-v3.webp') &&
     inicioFonte.includes('inicio-interlinear-colunas-roxo-v3.webp') &&
-    inicioCssFonte.includes('inicio-paisagem-amanhecer-v2.webp') &&
+    cascaCssFonte.includes('inicio-paisagem-amanhecer-v2.webp') &&
     navFonte.includes('inicio-biblia-amanhecer-v2.webp') &&
-    !/inicio-(hero-cruz-amanhecer|continuar-biblia-verde|descobrir-pergaminhos-azul|strong-biblia-vinho|interlinear-pergaminho-roxo|paisagem-amanhecer|biblia-amanhecer)\.webp/.test(inicioFonte + inicioCssFonte + navFonte),
+    !/inicio-(hero-cruz-amanhecer|continuar-biblia-verde|descobrir-pergaminhos-azul|strong-biblia-vinho|interlinear-pergaminho-roxo|paisagem-amanhecer|biblia-amanhecer)\.webp/.test(inicioFonte + inicioCssFonte + cascaCssFonte + navFonte),
 );
 check(
   'inicial 15:44: respiro lateral só mais um pouco (56/64px, teto 1400px), celular sem apertar',
@@ -920,7 +928,7 @@ check(
     !navFonte.includes('width={72}') &&
     !navFonte.includes('width={60}') &&
     !navFonte.includes('width={36}') &&
-    navFonte.includes("visualInicio ? 'w-[224px]'") &&
+    navFonte.includes("'w-[224px]'") && !navFonte.includes('w-[280px]') &&
     navFonte.includes("collapsed ? 'w-[64px]'") &&
     navFonte.includes('text-[1.9rem]') &&
     navFonte.includes('tracking-[0.34em]') &&
@@ -946,10 +954,10 @@ check(
 );
 check(
   'inicial 02:13: fontes da lateral só um pouco menores (13/12,5px), lateral fina e ícones mantidos',
-  navFonte.includes("text-[13px]'") &&
+  navFonte.includes('text-[13px]') &&
     navFonte.includes('text-[12.5px]') &&
     !navFonte.includes('text-[13.5px]') &&
-    navFonte.includes("visualInicio ? 'w-[224px]'") &&
+    navFonte.includes("'w-[224px]'") && !navFonte.includes('w-[280px]') &&
     navFonte.includes("collapsed ? 'w-[64px]'") &&
     navFonte.includes('width={44} height={44}') &&
     navFonte.includes('width={22} height={22}'),
@@ -961,16 +969,133 @@ check(
 // fica a 60,5% da altura; a 42% a web larga mostra só céu/nuvens.
 check(
   'inicial 15:44: sol na barra web (57% de 640px em diante), celular a 42% intacto, margens 56/64px teto 1400px',
-  inicioCssFonte.includes('inicio-paisagem-amanhecer-v2.webp') &&
-    inicioCssFonte.includes('background-position: center 42%') &&
-    inicioCssFonte.includes('@media (min-width: 640px)') &&
-    inicioCssFonte.includes('background-position: center 57%') &&
-    inicioCssFonte.indexOf('background-position: center 57%') >
-      inicioCssFonte.indexOf('@media (min-width: 640px)') &&
-    headerFonte.includes("visualInicio ? 'h-[72px] lg:h-[92px]' : 'h-16'") &&
+  cascaCssFonte.includes('inicio-paisagem-amanhecer-v2.webp') &&
+    cascaCssFonte.includes('background-position: center 42%') &&
+    cascaCssFonte.includes('@media (min-width: 640px)') &&
+    cascaCssFonte.includes('background-position: center 57%') &&
+    cascaCssFonte.indexOf('background-position: center 57%') >
+      cascaCssFonte.indexOf('@media (min-width: 640px)') &&
+    headerFonte.includes('h-[72px] lg:h-[92px]') &&
+    !headerFonte.includes('h-16') &&
     inicioFonte.includes('p-3 sm:p-5 lg:px-14 xl:px-16') &&
     inicioFonte.includes('max-w-[1400px] mx-auto') &&
     !inicioFonte.includes('max-w-[1440px]'),
 );
+
+// Casca única em todas as páginas (pedido de Genildo, 20 dez
+// 2026 às 16:18): lateral verde e barra superior com paisagem
+// da tela inicial em todo o aplicativo, só visual. O miolo da
+// direita (revistas, Linha do Tempo, Atlas, Leitor, painéis)
+// permanece o mesmo modelo; tema claro/escuro/linho/preto e
+// cor de painel escolhidos seguem valendo no miolo — a casca
+// verde/paisagem é o pedido expresso dele.
+const indexCssFonte = readFileSync(
+  new URL('../src/index.css', import.meta.url),
+  'utf8',
+);
+const leitorFonte = readFileSync(
+  new URL('../src/dalet/modules/LeituraBiblicaModule.tsx', import.meta.url),
+  'utf8',
+);
+const leitorLateralFonte = readFileSync(
+  new URL(
+    '../src/dalet/components/reader/ReaderWebSidebar.tsx',
+    import.meta.url,
+  ),
+  'utf8',
+);
+const inferiorFonte = readFileSync(
+  new URL('../src/dalet/components/DaletBottomNav.tsx', import.meta.url),
+  'utf8',
+);
+const temaCssFonte = readFileSync(
+  new URL('../src/styles/dalet-theme.css', import.meta.url),
+  'utf8',
+);
+check(
+  'casca única 16:18: CSS da casca sempre carregado pelo index, sem depender da inicial nem duplicar',
+  indexCssFonte.includes('@import "./styles/dalet-casca.css"') &&
+    indexCssFonte.indexOf('dalet-casca.css') >
+      indexCssFonte.indexOf('dalet-theme.css') &&
+    cascaCssFonte.includes('.dalet-casca-lateral') &&
+    cascaCssFonte.includes('.dalet-casca-topo') &&
+    cascaCssFonte.includes('.dalet-casca-biblia') &&
+    !inicioCssFonte.includes('.dalet-casca-lateral {') &&
+    !inicioCssFonte.includes('.dalet-casca-topo {') &&
+    !inicioCssFonte.includes('inicio-paisagem-amanhecer'),
+);
+check(
+  'casca única 16:18: lateral verde sempre (224/64px, Dalet 44/22, fontes 13/12,5, Bíblia no rodapé, folha do celular verde)',
+  navFonte.includes('dalet-casca-lateral dalet-casca-lateral-global relative border-[#0E240B] text-white') &&
+    navFonte.includes("collapsed ? 'w-[64px]' : 'w-[224px]'") &&
+    !navFonte.includes('w-[280px]') &&
+    navFonte.includes('width={44} height={44}') &&
+    navFonte.includes('width={22} height={22}') &&
+    navFonte.includes('text-[13px]') &&
+    navFonte.includes('text-[12.5px]') &&
+    navFonte.includes('dalet-casca-biblia') &&
+    navFonte.includes('Conheça a Palavra de Deus em profundidade') &&
+    navFonte.split('dalet-casca-lateral').length >= 3 &&
+    cascaCssFonte.includes('linear-gradient(102deg, #3A5F1B'),
+);
+check(
+  'casca única 16:18: barra superior paisagem sempre onde há WorkspaceHeader (72/92px, retorno, Aa, tema, música, sem bonequinho)',
+  shellFonte.includes("const showWorkspaceHeader = activeModuleId !== 'leitura-biblica'") &&
+    headerFonte.includes('dalet-topbar sticky top-0 z-20 dalet-casca-topo h-[72px] lg:h-[92px]') &&
+    headerFonte.includes('{onGoBack && <DaletBackArrow onGoBack={onGoBack} dark />}') &&
+    headerFonte.includes('setAppearanceOpen(true)') &&
+    headerFonte.includes('onClick={toggleHomeTheme}') &&
+    headerFonte.includes('<MusicStatusButton') &&
+    headerFonte.includes('onToggleSidebar') &&
+    !/CircleUser|UserRound|UserCircle/.test(headerFonte) &&
+    cascaCssFonte.includes("url('../assets/images/inicio-paisagem-amanhecer-v2.webp')"),
+);
+check(
+  'casca única 16:18: troca Simples/Estudo preservada fora da inicial sobre o verde, sem duplicar na inicial',
+  navFonte.includes("{activeModuleId !== 'inicio' && (") &&
+    navFonte.includes('sobreVerde') &&
+    inicioFonte.includes('<ModoAppButton') &&
+    navFonte.includes('categoriasMenuDoModo'),
+);
+check(
+  'casca única 16:18: Leitor com visual equivalente (paisagem no cabeçalho próprio, lateral própria verde) e controles intactos',
+  leitorFonte.includes('dalet-topbar sticky top-0 z-40 dalet-casca-topo') &&
+    leitorFonte.includes('<ReaderChapterHeader') &&
+    leitorFonte.includes('<ReaderAnnotationBar') &&
+    leitorLateralFonte.includes('dalet-casca-lateral relative hidden lg:flex') &&
+    leitorLateralFonte.includes("collapsed ? 'w-[64px]' : 'w-[300px]'") &&
+    leitorLateralFonte.includes('handleSelectLocation(book, chapter)') &&
+    leitorLateralFonte.includes('onClick={toggleHomeTheme}') &&
+    shellFonte.includes("desktopHidden={activeModuleId === 'leitura-biblica'}"),
+);
+check(
+  'casca única 16:18: miolo intacto (revistas, Linha do Tempo, Atlas, inicial e Leitor com os mesmos contêineres)',
+  centralFonte.includes("activeModule.id === 'inicio'") &&
+    centralFonte.includes("activeModule.id === 'leitura-biblica'") &&
+    centralFonte.includes("activeModule.id === 'atlas-biblico'") &&
+    centralFonte.includes("activeModule.id === 'cronologia-biblica'") &&
+    centralFonte.includes("activeModule.id === 'tabernaculo-templo'") &&
+    centralFonte.includes("activeModule.id === 'genealogias-biblicas'") &&
+    centralFonte.includes("activeModule.id === 'calendario-festas'") &&
+    centralFonte.includes('max-w-[1160px] px-4 pt-6 pb-24'),
+);
+check(
+  'casca única 16:18: barra inferior do celular já era igual na inicial e nas demais (tema e abas do modo intactos)',
+  inferiorFonte.includes('abasInferioresDoModo(modo)') &&
+    inferiorFonte.includes("homeTheme === 'dark' || homeTheme === 'black'") &&
+    inferiorFonte.includes('bg-[#6B4C9A]') &&
+    shellFonte.includes('<DaletBottomNav'),
+);
+check(
+  'casca única 16:18: tema e cor do miolo preservados (tokens da barra, temas da inicial e persistência da casca)',
+  temaCssFonte.includes('.dalet-topbar {') &&
+    temaCssFonte.includes('background-color: #2C3B24') &&
+    inicioCssFonte.includes("[data-home-theme='dark']") &&
+    inicioCssFonte.includes("[data-home-theme='linen']") &&
+    inicioCssFonte.includes("[data-home-theme='black']") &&
+    shellFonte.includes("'dalet-shell-menu-recolhido-v1'") &&
+    shellFonte.includes("'dalet-shell-favoritos-v1'"),
+);
+
 
 console.log(`\nmodo-app: ${passed} verificações aprovadas`);

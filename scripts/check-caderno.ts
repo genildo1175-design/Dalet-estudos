@@ -806,9 +806,10 @@ check('aba escolhida e gaveta estreita intactas: mesmo estado, sem chave nova',
   colunaEsquerda.includes('aria-selected={sidebarTestament === tab.id}') &&
   colunaEsquerda.indexOf('role="tablist"') >
     colunaEsquerda.indexOf('collapsed ? ('));
-check('botão e coluna nos tokens do tema, sem cor fixa de um tema só',
+check('botão nos tokens do tema e coluna do Leitor na casca verde única, sem cor fixa de um tema só',
   secaoComputador.includes('bg-[var(--dalet-surface)] text-[var(--dalet-ink-muted)]') &&
-  colunaEsquerda.includes('bg-[var(--dalet-reader-sidebar)]') &&
+  colunaEsquerda.includes('dalet-casca-lateral') &&
+  !colunaEsquerda.includes('bg-[var(--dalet-reader-sidebar)]') &&
   !colunaEsquerda.includes('#2C3B24'));
 
 
