@@ -11,6 +11,14 @@
  * símbolo do Dalet e os ícones (nome no title/aria-label); a seta
  * >> traz o menu completo de volta. A escolha fica salva no
  * aparelho (webSidebarCollapsed nas preferências do Leitor).
+ *
+ * Casca única (20 dez 2026 às 16:18): esta lateral própria do
+ * Leitor veste o verde-oliva da tela inicial (dalet-casca.css,
+ * com os tokens remapeados para texto claro). Só visual:
+ * largura 300/64px, marca compacta, itens, buscas, livros/
+ * capítulos, tema e conta ficam exatamente como estavam; sem
+ * cartão da Bíblia aqui, porque a lista de livros ocupa o
+ * rodapé.
  */
 import { useRef, type Dispatch, type RefObject, type SetStateAction } from 'react';
 import { DaletBrandMark } from '../../ui/DaletBrandMark';
@@ -193,18 +201,18 @@ export function ReaderWebSidebar({
       {/* ===== Menu lateral esquerdo — só na versão web (lg+) ===== */}
       <aside
         aria-label="Menu do Leitor"
-        className={`relative hidden lg:flex shrink-0 flex-col border-r border-[var(--dalet-border)] bg-[var(--dalet-reader-sidebar)] transition-[width] duration-200 ${
+        className={`dalet-casca-lateral relative hidden lg:flex shrink-0 flex-col border-r border-[#0E240B] text-white transition-[width] duration-200 ${
           collapsed ? 'w-[64px]' : 'w-[300px]'
         }`}
       >
         {collapsed ? (
           <div className="flex shrink-0 flex-col items-center gap-1.5 px-1 pb-1 pt-2">
-            <DaletBrandMark size="sm" tone="olive" compact />
+            <DaletBrandMark size="sm" tone="ivory" compact />
             {toggleButton}
           </div>
         ) : (
           <div className="flex h-12 shrink-0 items-center justify-between gap-2 px-4">
-            <DaletBrandMark size="sm" tone="olive" />
+            <DaletBrandMark size="sm" tone="ivory" />
             {toggleButton}
           </div>
         )}
@@ -414,7 +422,7 @@ export function ReaderWebSidebar({
                                   }
                                   className={`flex h-9 min-w-0 items-center justify-center rounded-md border px-0 text-[13px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                                     active
-                                      ? 'border-[var(--dalet-gold-600)] bg-[var(--dalet-gold-600)] font-bold text-white'
+                                      ? 'border-transparent bg-[linear-gradient(90deg,#699A30,#4F7F29_55%,#3E6B25)] font-bold text-white'
                                       : 'border-[var(--dalet-border)] bg-[var(--dalet-ivory)] text-[var(--dalet-ink)] hover:border-[var(--dalet-gold-600)]'
                                   }`}
                                 >

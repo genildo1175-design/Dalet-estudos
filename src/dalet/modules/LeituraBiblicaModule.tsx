@@ -2968,10 +2968,11 @@ export default function LeituraBiblicaModule({
         }`}
       >
       {/* Cabeçalho fixo; cartões e texto rolam por baixo. Na web a faixa alarga até 1120px e olha a largura real dela; abaixo de 1024px nada muda. */}
+      {/* Casca única (20 dez 2026 às 16:18): fundo em paisagem da inicial (dalet-casca-topo); altura, largura, controles e funções intactos. */}
       <div
         ref={stickyHeaderRef}
         id="dalet-reader-fixed-header"
-        className={`dalet-topbar sticky top-0 z-40 mx-auto w-full shrink-0 max-w-[800px] px-4 sm:px-6 lg:px-0 lg:@container ${
+        className={`dalet-topbar sticky top-0 z-40 dalet-casca-topo mx-auto w-full shrink-0 max-w-[800px] px-4 sm:px-6 lg:px-0 lg:@container ${
           // Ambiente de Estudo: cabeçalho na largura da área de
           // trabalho (15 dez 2026); leitura normal até 1120px.
           studyModeEfetivo ? 'lg:max-w-none' : 'lg:max-w-[1120px]'
