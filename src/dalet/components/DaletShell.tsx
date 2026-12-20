@@ -391,6 +391,7 @@ export function DaletShell() {
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
         desktopHidden={activeModuleId === 'leitura-biblica'}
+        visualInicio={activeModuleId === 'inicio'}
       />
 
       <div className="flex flex-1 min-w-0 flex-col">
@@ -399,7 +400,9 @@ export function DaletShell() {
             activeModule={activeModule}
             onOpenMobileMenu={() => setMobileMenuOpen(true)}
             onNavigateHome={() => handleNavigateModule('inicio')}
-            onGoBack={activeModuleId !== 'inicio' ? handleGoBack : null}
+            onGoBack={handleGoBack}
+            visualInicio={activeModuleId === 'inicio'}
+            onToggleSidebar={() => setSidebarCollapsed((prev) => !prev)}
           />
         )}
 
