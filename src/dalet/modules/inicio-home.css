@@ -136,53 +136,11 @@
   font-family: var(--dalet-font-display, 'Cormorant Garamond', Georgia, serif);
 }
 
-/* Novo visual da tela inicial (19 dez 2026, imagem aprovada por
-   Genildo às 23:46 -03): lateral verde-oliva em degradê vivo,
-   topbar com paisagem de amanhecer por trás de toda a barra,
-   centro creme e balões com foto viva à direita e véu mínimo só
-   atrás do texto. Fora da inicial nada muda. */
-.dalet-sidebar-inicio {
-  background:
-    radial-gradient(130% 42% at 0% 0%, rgba(138, 184, 64, 0.50), transparent 60%),
-    radial-gradient(120% 36% at 0% 100%, rgba(105, 154, 48, 0.28), transparent 62%),
-    linear-gradient(102deg, #3A5F1B 0%, #2C5216 34%, #22450F 68%, #1A380B 100%);
-}
-.dalet-sidebar-inicio nav {
-  scrollbar-width: none;
-}
-.dalet-sidebar-inicio nav::-webkit-scrollbar {
-  display: none;
-}
-.dalet-topbar-inicio {
-  /* Paisagem recriada para o projeto: árvores escuras nas duas
-     pontas, sol baixo ao centro ao fundo, colinas e campo
-     verdes. Véu só um fio nas pontas para o texto; nenhum
-     contêiner/pílula sobre a paisagem. */
-  background-image:
-    linear-gradient(rgba(24, 38, 20, 0.10), rgba(24, 38, 20, 0.10)),
-    linear-gradient(90deg, rgba(9, 32, 11, 0.34) 0%, rgba(9, 32, 11, 0.04) 30%, rgba(9, 32, 11, 0) 55%, rgba(9, 32, 11, 0.26) 100%),
-    url('../../assets/images/inicio-paisagem-amanhecer-v2.webp');
-  background-size: cover;
-  background-position: center 42%;
-  border-color: rgba(14, 36, 11, 0.55);
-  text-shadow: 0 1px 10px rgba(6, 24, 8, 0.55);
-}
-/* Sol no horizonte também na web (Genildo em 20 dez 2026 às
-   15:44, print da web sem o sol que o celular mostra): o sol do
-   arquivo (1600x686) fica baixo, a 60,5% da altura. Com cover a
-   42%, o celular (390x72) mostra a fatia de 24-67% da imagem e o
-   sol aparece a 87% da barra; na web larga (ex.: 1376x92) a
-   mesma posição mostra só 35-51% (céu e nuvens) e o sol fica
-   abaixo do recorte. Da largura de tablet/web em diante, descer
-   o recorte para 57% põe o sol a 70-86% da barra (800 a 1856px
-   de largura), igual ao celular, com as colinas logo abaixo e
-   o véu/texto como estavam. Abaixo de 640px nada muda: o
-   celular continua a 42%, como Genildo aprovou pelo olho. */
-@media (min-width: 640px) {
-  .dalet-topbar-inicio {
-    background-position: center 57%;
-  }
-}
+/* A casca (lateral verde, barra superior com paisagem e cartão
+   da Bíblia) saiu daqui em 20 dez 2026 às 16:18: ela vale para
+   TODAS as páginas e mora em src/styles/dalet-casca.css,
+   importado sempre por src/index.css. Aqui fica só o miolo da
+   tela inicial. */
 .dalet-home-scope {
   --home-bg: #F7F1E3;
   --home-gold: #E8C476;
@@ -219,33 +177,12 @@
   .dalet-home-vivid-card { transition: none; }
   .dalet-home-vivid-card:hover { transform: none; }
 }
-/* Fontes das duas barras: marca/títulos em serifada elegante,
-   itens em sans limpa. */
-.dalet-sidebar-inicio,
-.dalet-topbar-inicio {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  letter-spacing: 0.01em;
-}
-.dalet-sidebar-inicio .font-dalet-display,
-.dalet-topbar-inicio .font-dalet-display {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-}
-/* Cartão da Bíblia no rodapé da lateral: Bíblia aberta ao
-   amanhecer, frase serifada branca centrada, bordas arredondadas. */
-.dalet-sidebar-biblia {
-  border-radius: 1rem;
-  overflow: hidden;
-}
-.dalet-sidebar-biblia img {
-  filter: saturate(1.02) contrast(1.00) brightness(0.98);
-}
-
 /* Revista digital da tela inicial (imagem aprovada por Genildo em
    20 dez 2026 às 00:26): cabeçalho editorial com filete dourado,
    manchete serifada sobre o creme, sumário "Nesta edição",
-   matéria de capa larga e rodapé editorial. Só a inicial; lateral
-   verde, letra Dalet, Bíblia no rodapé e topbar paisagem como
-   publicados, sem regressão. */
+   matéria de capa larga e rodapé editorial. Só o miolo da inicial; a casca
+   (lateral verde, letra Dalet, Bíblia no rodapé e topbar
+   paisagem) é a de todas as páginas, sem regressão. */
 .dalet-revista-cabecalho {
   display: flex;
   align-items: center;

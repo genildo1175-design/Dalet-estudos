@@ -1,0 +1,112 @@
+/* Casca única do Dalet Estudos (pedido de Genildo, 20 dez 2026
+ * às 16:18): TODAS as páginas seguem o padrão gráfico da tela
+ * inicial — lateral verde-oliva em degradê vivo e barra superior
+ * com a paisagem de amanhecer (árvores nas pontas, sol baixo ao
+ * centro) por trás de toda a barra. Só a casca ao redor muda; o
+ * miolo de cada página (revistas, Linha do Tempo, Atlas, Leitor,
+ * painéis e cores escolhidas pelo usuário) permanece o mesmo
+ * modelo, com o tema claro/escuro/linho/preto e a cor de painel
+ * que o usuário deixou.
+ *
+ * Este arquivo é importado por src/index.css, ou seja, carrega
+ * sempre, em qualquer página — não depende do InicioModule nem
+ * do inicio-home.css (que guarda só o miolo da inicial). As
+ * regras abaixo nasceram na inicial (19 dez 2026) e foram
+ * movidas para cá sem duplicar: uma fonte só para a casca. */
+
+/* Lateral verde-oliva em degradê vivo, igual em todas as
+ * páginas: menu global (aberto, recolhido e folha do celular) e
+ * menu próprio do Leitor na web. Os tokens remapeados servem
+ * aos controles que já leem var(--dalet-*) dentro da lateral
+ * (livros/capítulos e buscas do Leitor): texto claro, véu
+ * branco leve no passar do dedo/mouse e dourado nos ícones,
+ * sem reescrever cada botão. Fora da lateral nada muda. */
+.dalet-casca-lateral {
+  background:
+    radial-gradient(130% 42% at 0% 0%, rgba(138, 184, 64, 0.50), transparent 60%),
+    radial-gradient(120% 36% at 0% 100%, rgba(105, 154, 48, 0.28), transparent 62%),
+    linear-gradient(102deg, #3A5F1B 0%, #2C5216 34%, #22450F 68%, #1A380B 100%);
+  color: #FFFFFF;
+  --dalet-border: rgba(255, 255, 255, 0.20);
+  --dalet-border-strong: rgba(255, 255, 255, 0.35);
+  --dalet-surface: #2C5216;
+  --dalet-ivory: rgba(255, 255, 255, 0.10);
+  --dalet-reader-sidebar: transparent;
+  --dalet-olive-100: rgba(255, 255, 255, 0.16);
+  --dalet-olive-950: #FFFFFF;
+  --dalet-olive-800: #E8C476;
+  --dalet-ink: #F7FAF2;
+  --dalet-ink-muted: rgba(255, 255, 255, 0.84);
+  --dalet-ink-subtle: rgba(255, 255, 255, 0.68);
+  --dalet-gold-700: #E8C476;
+  --dalet-gold-600: #E8C476;
+  --dalet-gold-100: rgba(232, 196, 118, 0.20);
+}
+/* Só o menu global esconde a barrinha de rolagem, como na
+ * inicial; a lista de livros do Leitor mantém a dela. */
+.dalet-casca-lateral-global nav {
+  scrollbar-width: none;
+}
+.dalet-casca-lateral-global nav::-webkit-scrollbar {
+  display: none;
+}
+
+/* Barra superior com a paisagem recriada para o projeto:
+ * árvores escuras nas duas pontas, sol baixo ao centro ao
+ * fundo, colinas e campo verdes. Véu só um fio nas pontas para
+ * o texto; nenhum contêiner/pílula sobre a paisagem. Vale para
+ * o cabeçalho compartilhado (WorkspaceHeader, todas as páginas
+ * fora do Leitor) e, como visual equivalente, para o cabeçalho
+ * fixo próprio do Leitor — lá os controles, a altura e as
+ * funções ficam exatamente como estavam, só o fundo muda. */
+.dalet-casca-topo {
+  background-image:
+    linear-gradient(rgba(24, 38, 20, 0.10), rgba(24, 38, 20, 0.10)),
+    linear-gradient(90deg, rgba(9, 32, 11, 0.34) 0%, rgba(9, 32, 11, 0.04) 30%, rgba(9, 32, 11, 0) 55%, rgba(9, 32, 11, 0.26) 100%),
+    url('../assets/images/inicio-paisagem-amanhecer-v2.webp');
+  background-size: cover;
+  background-position: center 42%;
+  border-color: rgba(14, 36, 11, 0.55);
+  text-shadow: 0 1px 10px rgba(6, 24, 8, 0.55);
+}
+/* Sol no horizonte também na web (Genildo em 20 dez 2026 às
+ * 15:44, print da web sem o sol que o celular mostra): o sol do
+ * arquivo (1600x686) fica baixo, a 60,5% da altura. Com cover a
+ * 42%, o celular (390x72) mostra a fatia de 24-67% da imagem e o
+ * sol aparece a 87% da barra; na web larga (ex.: 1376x92) a
+ * mesma posição mostra só 35-51% (céu e nuvens) e o sol fica
+ * abaixo do recorte. Da largura de tablet/web em diante, descer
+ * o recorte para 57% põe o sol a 70-86% da barra (800 a 1856px
+ * de largura), igual ao celular, com as colinas logo abaixo e
+ * o véu/texto como estavam. Abaixo de 640px nada muda: o
+ * celular continua a 42%, como Genildo aprovou pelo olho. */
+@media (min-width: 640px) {
+  .dalet-casca-topo {
+    background-position: center 57%;
+  }
+}
+
+/* Fontes das duas barras da casca: marca/títulos em serifada
+ * elegante, itens em sans limpa — em todas as páginas. */
+.dalet-casca-lateral,
+.dalet-casca-topo {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.01em;
+}
+.dalet-casca-lateral .font-dalet-display,
+.dalet-casca-topo .font-dalet-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Cartão da Bíblia no rodapé da lateral global: Bíblia aberta
+ * ao amanhecer, frase serifada branca centrada, bordas
+ * arredondadas. Recolhida, a lateral mostra só símbolo e
+ * ícones, sem cartão; o menu próprio do Leitor não leva o
+ * cartão (a lista de livros/capítulos ocupa o rodapé dele). */
+.dalet-casca-biblia {
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.dalet-casca-biblia img {
+  filter: saturate(1.02) contrast(1.00) brightness(0.98);
+}

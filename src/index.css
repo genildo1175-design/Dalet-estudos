@@ -6,6 +6,9 @@
    do painel (mesma causa do texto preto sobre verde escuro). */
 @custom-variant dark (&:where(.dark, .dark *:not([data-dalet-panel-modo='claro'], [data-dalet-panel-modo='claro'] *), [data-dalet-panel-modo='escuro'], [data-dalet-panel-modo='escuro'] *));
 @import "./styles/dalet-theme.css";
+/* Casca única (lateral verde + barra superior com paisagem) em
+   todas as páginas: carrega sempre, sem depender da inicial. */
+@import "./styles/dalet-casca.css";
 
 /* Pop-up do raio-X da cidade na web: abre ao lado do ponto clicado,
    sobre o mapa visível, sem borrão nem escurecimento. */
