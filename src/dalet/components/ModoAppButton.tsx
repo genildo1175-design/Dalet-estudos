@@ -12,12 +12,15 @@ export function ModoAppButton({
   variante = 'menu',
   compacto = false,
   onDepoisTrocar,
+  sobreVerde = false,
 }: {
   /** `destaque` na inicial simples; `menu` no menu; `discreto` no estudo. */
   variante?: 'destaque' | 'menu' | 'discreto';
   /** Só o ícone, para o menu recolhido do desktop. */
   compacto?: boolean;
   onDepoisTrocar?: () => void;
+  /** Menu verde da tela inicial: texto claro e ícone dourado. */
+  sobreVerde?: boolean;
 }) {
   const { modo, setModo } = useModoApp();
   const paraEstudo = modo === 'simples';
@@ -50,24 +53,24 @@ export function ModoAppButton({
       <button
         type="button"
         onClick={trocar}
-        className="w-full rounded-3xl border border-[var(--dalet-gold-300,#E4C77B)] bg-[var(--dalet-surface)] p-5 sm:p-6 text-left shadow-sm transition-colors cursor-pointer hover:bg-[var(--dalet-ivory)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+        className="w-full rounded-[2rem] border border-[#699A30]/60 bg-gradient-to-r from-[#173011] via-[#2E5A1B] to-[#58862A] p-5 sm:p-6 text-left text-white shadow-[0_14px_34px_rgba(20,60,25,0.28)] transition-transform cursor-pointer hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C476]"
       >
         <span className="flex items-center gap-4">
-          <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--dalet-olive-900)] text-[var(--dalet-gold-300)]">
+          <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#E8C476] text-[#173F1B]">
             <DaletIcon name="compass" size={22} />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-lg font-semibold text-[var(--dalet-ink)]">
+            <span className="block font-dalet-display text-[1.55rem] font-semibold leading-tight text-white">
               Modo Estudo
             </span>
-            <span className="block text-sm text-[var(--dalet-ink-muted)]">
+            <span className="block text-sm text-white/88">
               {descricao}. Toque para abrir tudo que é avançado.
             </span>
           </span>
           <DaletIcon
             name="arrow-right"
             size={20}
-            className="shrink-0 text-[var(--dalet-gold-700)]"
+            className="shrink-0 text-[#E8C476]"
           />
         </span>
       </button>
@@ -79,29 +82,37 @@ export function ModoAppButton({
       type="button"
       onClick={trocar}
       aria-label={rotulo}
-      className={`w-full min-h-[44px] flex items-center gap-3 rounded-md px-3 py-2 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
-        variante === 'menu' && paraEstudo
-          ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)] hover:opacity-95'
-          : 'text-[var(--dalet-ink)] hover:bg-[var(--dalet-ivory)]'
+      className={`w-full flex items-center gap-3 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C476] ${
+        variante === 'discreto'
+          ? 'min-h-[52px] rounded-2xl px-2 py-2 text-[var(--home-ink,#141A16)] hover:bg-black/[0.04]'
+          : sobreVerde
+            ? 'min-h-[48px] rounded-2xl px-3.5 py-2 text-white hover:bg-white/10'
+            : `min-h-[44px] rounded-md px-3 py-2 ${
+                variante === 'menu' && paraEstudo
+                  ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)] hover:opacity-95'
+                  : 'text-[var(--dalet-ink)] hover:bg-[var(--dalet-ivory)]'
+              }`
       }`}
     >
       <DaletIcon
         name={paraEstudo ? 'compass' : 'book'}
-        size={17}
+        size={variante === 'discreto' ? 30 : sobreVerde ? 19 : 17}
         className={
-          variante === 'menu' && paraEstudo
-            ? 'text-[var(--dalet-gold-300)]'
-            : 'text-[var(--dalet-gold-700)]'
+          sobreVerde || variante === 'discreto'
+            ? 'text-[#D9A441]'
+            : variante === 'menu' && paraEstudo
+              ? 'text-[var(--dalet-gold-300)]'
+              : 'text-[var(--dalet-gold-700)]'
         }
       />
       <span className="min-w-0 flex-1">
-        <span className="block truncate whitespace-nowrap text-sm font-semibold">
+        <span className={`block truncate whitespace-nowrap font-semibold ${variante === 'discreto' ? 'font-dalet-display text-[1.9rem] leading-tight' : sobreVerde ? 'text-[15px]' : 'text-sm'}`}>
           {rotulo}
         </span>
         {variante === 'menu' && (
           <span
             className={`block truncate text-xs ${
-              paraEstudo ? 'text-[var(--dalet-ivory)]/80' : 'text-[var(--dalet-ink-muted)]'
+              sobreVerde ? 'text-white/72' : paraEstudo ? 'text-[var(--dalet-ivory)]/80' : 'text-[var(--dalet-ink-muted)]'
             }`}
           >
             {descricao}

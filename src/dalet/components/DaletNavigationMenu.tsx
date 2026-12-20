@@ -9,8 +9,10 @@ import { DALET_MODULES } from '../core/modulesRegistry';
 import type { DaletModuleId } from '../types/navigation';
 import { ModoAppButton } from './ModoAppButton';
 import { DaletBrandMark } from '../ui/DaletBrandMark';
+import { DaletSymbol } from '../ui/DaletSymbol';
 import { DaletIcon } from '../ui/DaletIcons';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
+import bibliaAmanhecer from '../../assets/images/inicio-biblia-amanhecer.webp';
 
 interface DaletNavigationMenuProps {
   activeModuleId: DaletModuleId;
@@ -28,6 +30,8 @@ interface DaletNavigationMenuProps {
    * desktop dessa tela. No celular nada muda (bottom sheet).
    */
   desktopHidden?: boolean;
+  /** Novo visual verde só servindo a tela inicial (19 dez 2026). */
+  visualInicio?: boolean;
 }
 
 /**
@@ -53,6 +57,7 @@ export function DaletNavigationMenu({
   mobileOpen,
   onCloseMobile,
   desktopHidden = false,
+  visualInicio = false,
 }: DaletNavigationMenuProps) {
   const { modo } = useModoApp();
   const categorias = categoriasMenuDoModo(
@@ -116,10 +121,24 @@ export function DaletNavigationMenu({
 
   const isHomeActive = activeModuleId === 'inicio' && !activeNavItemId;
 
+  // Na lateral da inicial, rótulos e ícones seguem a imagem
+  // aprovada (19 dez 2026 às 23:46): "Ler a Bíblia", estrela no
+  // Hebraico, Σ no Grego, א nos Idiomas Originais. Fora da
+  // inicial, nada muda.
+  const rotuloItem = (item: DaletNavToolItem) =>
+    visualInicio && item.id === 'nav-leitor-biblico' ? 'Ler a Bíblia' : item.label;
+  const iconeItem = (item: DaletNavToolItem) => {
+    if (!visualInicio) return item.iconName;
+    if (item.id === 'nav-hebraico') return 'star' as const;
+    if (item.id === 'nav-dicionario-strong') return 'book' as const;
+    if (item.id === 'nav-lexico-hebraico') return 'notes' as const;
+    return item.iconName;
+  };
+
   const renderNavigationBody = (isCompact: boolean) => (
     <nav
       aria-label="Menu de navegação DALET ESTUDOS"
-      className="flex-1 overflow-y-auto px-3 py-4 space-y-4"
+      className={`flex-1 overflow-y-auto px-3 ${visualInicio ? 'py-3 space-y-1' : 'py-4 space-y-4'}`}
     >
       {/* Acesso principal à página inicial */}
       <div>
@@ -128,33 +147,43 @@ export function DaletNavigationMenu({
           onClick={handleHomeClick}
           aria-current={isHomeActive ? 'page' : undefined}
           title={isCompact ? 'Início' : undefined}
-          className={`w-full min-h-[40px] flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
-            isCompact ? 'justify-center px-2' : ''
-          } ${
+          className={`w-full flex items-center gap-3 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C476] ${
+            visualInicio
+              ? 'min-h-[50px] rounded-full px-4 py-2.5 text-[15.5px]'
+              : 'min-h-[40px] rounded-md px-3 py-2 text-sm'
+          } ${isCompact ? 'justify-center px-2' : ''} ${
             isHomeActive
-              ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)] font-medium'
-              : 'text-[var(--dalet-ink)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)]'
+              ? visualInicio
+                ? 'bg-[linear-gradient(90deg,#7DB83E,#57A639_55%,#458A2B)] text-white font-semibold shadow-[0_6px_18px_rgba(0,0,0,0.28)]'
+                : 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)] font-medium'
+              : visualInicio
+                ? 'text-white/92 hover:bg-white/10 hover:text-white'
+                : 'text-[var(--dalet-ink)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)]'
           }`}
         >
           <DaletIcon
             name="home"
-            size={17}
-            className={isHomeActive ? 'text-[var(--dalet-gold-300)]' : 'text-[var(--dalet-olive-800)]'}
+            size={visualInicio ? 21 : 17}
+            className={visualInicio ? 'text-white' : isHomeActive ? 'text-[var(--dalet-gold-300)]' : 'text-[var(--dalet-olive-800)]'}
           />
-          {!isCompact && <span className="truncate whitespace-nowrap">Página inicial</span>}
+          {!isCompact && <span className="truncate whitespace-nowrap">Página Inicial</span>}
         </button>
       </div>
 
-      {/* Troca Simples × Modo Estudo, bem visível nas duas caras */}
-      <div>
-        <ModoAppButton
-          variante="menu"
-          compacto={isCompact}
-          onDepoisTrocar={onCloseMobile}
-        />
-      </div>
-
-      <div className="h-px bg-[var(--dalet-border)]" aria-hidden="true" />
+      {/* Troca Simples × Modo Estudo: na inicial ela já mora no
+          centro da tela, então a lateral verde não duplica. */}
+      {!visualInicio && (
+        <>
+          <div>
+            <ModoAppButton
+              variante="menu"
+              compacto={isCompact}
+              onDepoisTrocar={onCloseMobile}
+            />
+          </div>
+          <div className="h-px bg-[var(--dalet-border)]" aria-hidden="true" />
+        </>
+      )}
 
       {/* Categorias do modo atual, organizadas e recolhíveis */}
       {isCompact ? (
@@ -185,7 +214,7 @@ export function DaletNavigationMenu({
           })}
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className={visualInicio ? 'space-y-0.5' : 'space-y-3'}>
           {categorias.map((category) => {
             const isExpanded = !!expandedCategories[category.id];
             const hasActiveChild = category.items.some(
@@ -206,35 +235,53 @@ export function DaletNavigationMenu({
                   onClick={() => toggleCategory(category.id)}
                   aria-expanded={isExpanded}
                   aria-controls={`${category.id}-panel`}
-                  className={`w-full min-h-[38px] flex items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
-                    hasActiveChild
-                      ? 'bg-[var(--dalet-ivory)] text-[var(--dalet-olive-950)]'
-                      : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)]/70 hover:text-[var(--dalet-olive-950)]'
+                  className={`w-full flex items-center justify-between gap-2 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C476] ${
+                    visualInicio
+                      ? 'min-h-[46px] rounded-full px-3.5 py-2'
+                      : 'min-h-[38px] rounded-md px-2.5 py-1.5'
+                  } ${
+                    visualInicio
+                      ? hasActiveChild
+                        ? 'bg-white/12 text-white'
+                        : 'text-white hover:bg-white/8'
+                      : hasActiveChild
+                        ? 'bg-[var(--dalet-ivory)] text-[var(--dalet-olive-950)]'
+                        : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)]/70 hover:text-[var(--dalet-olive-950)]'
                   }`}
                 >
                   <span className="flex items-center gap-2.5 min-w-0">
                     <span
-                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded border ${
-                        hasActiveChild || isExpanded
-                          ? 'bg-[var(--dalet-surface)] border-[var(--dalet-gold-300)] text-[var(--dalet-gold-700)]'
-                          : 'bg-[var(--dalet-ivory)] border-[var(--dalet-border)] text-[var(--dalet-olive-700)]'
+                      className={`flex shrink-0 items-center justify-center ${
+                        visualInicio
+                          ? 'h-7 w-7 text-[#E8C476]'
+                          : `h-6 w-6 rounded border ${
+                              hasActiveChild || isExpanded
+                                ? 'bg-[var(--dalet-surface)] border-[var(--dalet-gold-300)] text-[var(--dalet-gold-700)]'
+                                : 'bg-[var(--dalet-ivory)] border-[var(--dalet-border)] text-[var(--dalet-olive-700)]'
+                            }`
                       }`}
                     >
-                      <DaletIcon name={category.iconName} size={13} />
+                      {visualInicio && category.id === 'cat-idiomas' ? (
+                        <span aria-hidden="true" className="font-dalet-display text-[1.35rem] font-semibold leading-none">א</span>
+                      ) : (
+                        <DaletIcon name={category.iconName} size={visualInicio ? 20 : 13} />
+                      )}
                     </span>
-                    <span className="text-xs font-semibold tracking-[0.04em] truncate whitespace-nowrap">
+                    <span className={`truncate whitespace-nowrap ${visualInicio ? 'text-[15.5px] font-semibold tracking-normal' : 'text-xs font-semibold tracking-[0.04em]'}`}>
                       {category.title}
                     </span>
                   </span>
 
                   <span className="flex items-center gap-1.5 shrink-0">
-                    <span className="font-dalet-mono text-[11px] text-[var(--dalet-ink-subtle)]">
-                      {category.items.length}
-                    </span>
+                    {!visualInicio && (
+                      <span className="font-dalet-mono text-[11px] text-[var(--dalet-ink-subtle)]">
+                        {category.items.length}
+                      </span>
+                    )}
                     <DaletIcon
                       name={isExpanded ? 'chevron-down' : 'chevron-right'}
                       size={14}
-                      className="text-[var(--dalet-ink-subtle)]"
+                      className={visualInicio ? 'text-white/70' : 'text-[var(--dalet-ink-subtle)]'}
                     />
                   </span>
                 </button>
@@ -242,7 +289,7 @@ export function DaletNavigationMenu({
                 {isExpanded && (
                   <div
                     id={`${category.id}-panel`}
-                    className="pl-2.5 space-y-0.5 pt-0.5 pb-1"
+                    className={visualInicio ? 'space-y-0.5 pb-1' : 'pl-2.5 space-y-0.5 pt-0.5 pb-1'}
                   >
                     {category.items.map((item) => {
                       const isItemActive = activeNavItemId
@@ -255,23 +302,37 @@ export function DaletNavigationMenu({
                           type="button"
                           onClick={() => handleToolClick(item)}
                           aria-current={isItemActive ? 'page' : undefined}
-                          className={`w-full min-h-[36px] flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-[13px] transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                          className={`w-full flex items-center gap-2.5 text-left transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C476] ${
+                            visualInicio
+                              ? 'min-h-[44px] rounded-full px-3.5 py-2 text-[14.5px]'
+                              : 'min-h-[36px] rounded-md px-2.5 py-1.5 text-[13px]'
+                          } ${
                             isItemActive
-                              ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)] font-medium'
-                              : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)]'
+                              ? visualInicio
+                                ? 'bg-[linear-gradient(90deg,#699A30,#4F7F29_55%,#3E6B25)] text-white font-semibold'
+                                : 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)] font-medium'
+                              : visualInicio
+                                ? 'text-white/88 hover:bg-white/10 hover:text-white'
+                                : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)]'
                           }`}
                         >
+                          {visualInicio && item.id === 'nav-grego' ? (
+                            <span aria-hidden="true" className="w-[18px] shrink-0 text-center font-dalet-display text-[1.15rem] font-semibold leading-none text-[#E8C476]">Σ</span>
+                          ) : (
                           <DaletIcon
-                            name={item.iconName}
-                            size={15}
+                            name={iconeItem(item)}
+                            size={visualInicio ? 18 : 15}
                             className={
-                              isItemActive
-                                ? 'text-[var(--dalet-gold-300)]'
-                                : 'text-[var(--dalet-olive-700)]'
+                              visualInicio
+                                ? isItemActive ? 'text-white' : 'text-[#E8C476]'
+                                : isItemActive
+                                  ? 'text-[var(--dalet-gold-300)]'
+                                  : 'text-[var(--dalet-olive-700)]'
                             }
                           />
-                          <span className="truncate whitespace-nowrap flex-1">
-                            {item.label}
+                          )}
+                          <span className={visualInicio ? 'flex-1 leading-snug' : 'truncate whitespace-nowrap flex-1'}>
+                            {rotuloItem(item)}
                           </span>
                         </button>
                       );
@@ -287,9 +348,9 @@ export function DaletNavigationMenu({
       {/* Rodapé discreto para utilitários; "Todas as ferramentas" é
           módulo só-estudo e some no simples junto do avançado. */}
       {modo === 'estudo' && (
-      <div className="pt-3 border-t border-[var(--dalet-border)] space-y-1">
+      <div className={`pt-3 space-y-1 ${visualInicio ? '' : 'border-t border-[var(--dalet-border)]'}`}>
         {!isCompact && (
-          <p className="px-2.5 pb-1 text-[11px] font-medium tracking-[0.05em] text-[var(--dalet-ink-subtle)]">
+          <p className={`px-2.5 pb-1 text-[11px] font-medium tracking-[0.05em] ${visualInicio ? 'text-white/60' : 'text-[var(--dalet-ink-subtle)]'}`}>
             Mais
           </p>
         )}
@@ -304,13 +365,17 @@ export function DaletNavigationMenu({
             isCompact ? 'justify-center px-2' : ''
           } ${
             activeModuleId === 'biblioteca-modulos' && !activeNavItemId
-              ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)] font-medium'
-              : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)]'
+              ? visualInicio
+                ? 'bg-[linear-gradient(90deg,#7DB83E,#57A639_55%,#458A2B)] text-white font-semibold'
+                : 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)] font-medium'
+              : visualInicio
+                ? 'text-white/88 hover:bg-white/10 hover:text-white'
+                : 'text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)]'
           }`}
         >
           <DaletIcon
             name="layers"
-            size={15}
+            size={visualInicio ? 18 : 15}
             className={
               activeModuleId === 'biblioteca-modulos' && !activeNavItemId
                 ? 'text-[var(--dalet-gold-300)]'
@@ -324,6 +389,32 @@ export function DaletNavigationMenu({
     </nav>
   );
 
+
+  /* Cartão da Bíblia no rodapé da lateral, como na referência de
+     Gênesis 1 (19 dez 2026 às 23:23): Bíblia aberta ao amanhecer,
+     imagem viva, bordas arredondadas e a frase sobre véu leve.
+     Recolhida, a lateral mostra só símbolo e ícones, sem cartão. */
+  const cartaoBiblia = (
+    <div className="dalet-sidebar-biblia relative h-[136px] shrink-0 shadow-[0_10px_28px_rgba(0,0,0,0.35)]">
+      <img
+        src={bibliaAmanhecer}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 h-full w-full object-cover object-[center_78%]"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute inset-0"
+        style={{ background: 'linear-gradient(180deg, rgba(8,28,10,0.54) 0%, rgba(8,28,10,0.10) 48%, rgba(8,28,10,0) 66%)' }}
+      />
+      <p className="font-dalet-display absolute inset-x-3 top-2.5 text-center text-[1.18rem] font-semibold leading-snug text-white [text-shadow:0_1px_10px_rgba(6,24,8,0.85)]">
+        Conheça a Palavra de Deus em profundidade
+      </p>
+    </div>
+  );
+
   return (
     <>
       {/* Desktop Collapsible Sidebar */}
@@ -332,25 +423,45 @@ export function DaletNavigationMenu({
         className={
           desktopHidden
             ? 'hidden'
-            : `hidden lg:flex flex-col shrink-0 bg-[var(--dalet-surface)] border-r border-[var(--dalet-border)] transition-[width] duration-200 ${
-                collapsed ? 'w-[76px]' : 'w-[280px]'
-              }`
+            : `hidden lg:flex flex-col shrink-0 border-r transition-[width] duration-200 ${
+                visualInicio
+                  ? 'dalet-sidebar-inicio relative border-[#0E240B] text-white'
+                  : 'bg-[var(--dalet-surface)] border-[var(--dalet-border)]'
+              } ${collapsed ? 'w-[76px]' : visualInicio ? 'w-[268px]' : 'w-[280px]'}`
         }
       >
         <div
-          className={`h-16 shrink-0 flex items-center border-b border-[var(--dalet-border)] px-4 ${
-            collapsed ? 'justify-center' : 'justify-between gap-2'
+          className={`shrink-0 flex items-center px-4 ${
+            visualInicio
+              ? collapsed
+                ? 'h-24 justify-center border-b border-white/15'
+                : 'flex-col justify-center gap-0.5 py-4 text-center'
+              : `h-16 border-b border-[var(--dalet-border)] ${
+                  collapsed ? 'justify-center' : 'justify-between gap-2'
+                }`
           }`}
         >
-          <DaletBrandMark compact={collapsed} size="sm" tone="olive" />
+          {visualInicio ? (
+            collapsed ? (
+              <DaletSymbol size="lg" tone="ivory" framed={false} />
+            ) : (
+              <>
+                <DaletSymbol size="xl" tone="ivory" framed={false} width={104} height={104} aria-hidden="true" />
+                <span className="font-dalet-display text-[2.6rem] leading-none font-semibold text-white">Dalet</span>
+                <span className="mt-1 text-[0.92rem] font-bold tracking-[0.38em] text-[#E8C476]">ESTUDOS</span>
+              </>
+            )
+          ) : (
+            <DaletBrandMark compact={collapsed} size="sm" tone="olive" />
+          )}
 
-          {!collapsed && (
+          {!collapsed && !visualInicio && (
             <button
               type="button"
               onClick={onToggleCollapse}
               aria-label="Recolher menu de navegação"
               title="Recolher menu"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[var(--dalet-ink-subtle)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-ink)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              className={`inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C476] ${visualInicio ? 'absolute right-3 top-3 text-white/75 hover:bg-white/10 hover:text-white' : 'rounded-md text-[var(--dalet-ink-subtle)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-ink)]'}`}
             >
               <DaletIcon name="chevron-left" size={16} />
             </button>
@@ -359,7 +470,7 @@ export function DaletNavigationMenu({
 
         {renderNavigationBody(collapsed)}
 
-        <div className="shrink-0 border-t border-[var(--dalet-border)] p-3">
+        <div className={`shrink-0 p-3 ${visualInicio ? '' : 'border-t border-[var(--dalet-border)]'}`}>
           {collapsed ? (
             <button
               type="button"
@@ -370,6 +481,14 @@ export function DaletNavigationMenu({
             >
               <DaletIcon name="chevron-right" size={16} />
             </button>
+          ) : visualInicio ? (
+            <>
+              <div className="flex items-center justify-between border-t border-white/18 px-1.5 py-2.5 text-[13px] text-white/85">
+                <span>Navegação independente</span>
+                <DaletIcon name="chevron-down" size={15} className="text-white/70" />
+              </div>
+              {cartaoBiblia}
+            </>
           ) : (
             <div className="px-2 py-1 flex items-center justify-between text-xs text-[var(--dalet-ink-subtle)]">
               <span>Navegação independente</span>
@@ -394,9 +513,18 @@ export function DaletNavigationMenu({
         defaultExpanded
         contentClassName="p-0"
       >
-        <div className="flex flex-col">
+        <div className={`flex flex-col ${visualInicio ? 'dalet-sidebar-inicio text-white' : ''}`}>
           {renderNavigationBody(false)}
-          <div className="shrink-0 border-t border-[var(--dalet-border)] px-5 py-3 text-xs text-[var(--dalet-ink-subtle)]">
+          {visualInicio && (
+            <div className="shrink-0 px-3 pb-3">
+              <div className="flex items-center justify-between border-t border-white/18 px-1.5 py-2.5 text-[13px] text-white/85">
+                <span>Navegação independente</span>
+                <DaletIcon name="chevron-down" size={15} className="text-white/70" />
+              </div>
+              {cartaoBiblia}
+            </div>
+          )}
+          <div className={`shrink-0 border-t px-5 py-3 text-xs ${visualInicio ? 'border-white/15 text-white/65' : 'border-[var(--dalet-border)] text-[var(--dalet-ink-subtle)]'}`}>
             DALET ESTUDOS · Estudos Bíblicos
           </div>
         </div>
