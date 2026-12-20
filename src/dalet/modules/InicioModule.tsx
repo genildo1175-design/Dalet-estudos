@@ -15,7 +15,6 @@ import { useDaletHomeTheme } from '../services/homeTheme';
 import {
   loadReaderFavorites, loadReaderHighlights, loadReaderHistory, loadReaderPosition,
 } from '../services/readerPersistenceService';
-import DailyWordStory from '../components/DailyWordStory';
 import { ModoAppButton } from '../components/ModoAppButton';
 import { DaletSymbol } from '../ui/DaletSymbol';
 import { moduloVisivelNoModo, useModoApp } from '../core/modoApp';
@@ -73,6 +72,10 @@ import imgCursos from '../../assets/images/inicio-cursos-v4.webp';
 // Fábrica (não um lazy único) para "Tentar novamente" baixar de novo
 // após uma falha, em vez de repetir o erro guardado do lazy.
 const criarQuizBiblico = () => lazy(() => import('../components/QuizBiblico'));
+
+// História da Palavra de hoje sob demanda: só baixa ao tocar para
+// abrir (20 dez 2026); a inicial não paga o pedaço na abertura.
+const DailyWordStory = lazy(() => import('../components/DailyWordStory'));
 
 /** Espaço do quiz antes/durante a baixa: mesma altura aproximada da
  *  tela de escolha de nível, para a página não pular (rem acompanha
@@ -178,12 +181,15 @@ const ORIGINAL_ART = [imgOriginal01,imgOriginal02,imgOriginal03,imgOriginal04,im
  *  (abaixo do subtítulo) em vez de absoluto no canto — nos cartões
  *  estreitos o crédito absoluto quebra em 2–3 linhas e sobe por cima
  *  do subtítulo; no fluxo, o cartão cresce e nunca sobrepõe. */
-function CardArt({ art, veil, opacity = 0.5, sizes = '(max-width: 767px) 100vw, 50vw', creditoNoFluxo = false, posicao = 'center', espelhar = false }: {
+function CardArt({ art, veil, opacity = 0.5, sizes = '(max-width: 767px) 100vw, 50vw', creditoNoFluxo = false, posicao = 'center', espelhar = false, prioridade = false }: {
   art: { src: string; srcSet?: string; credit?: string }; veil: string; opacity?: number; sizes?: string; creditoNoFluxo?: boolean; posicao?: string; espelhar?: boolean;
+  /** Só a matéria de capa (primeira tela): baixa já, sem esperar a
+   *  rolagem — era lazy e a capa pintava atrasada (20 dez 2026). */
+  prioridade?: boolean;
 }) {
   return (
     <>
-      <img src={art.src} srcSet={art.srcSet} sizes={sizes} alt="" aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer"
+      <img src={art.src} srcSet={art.srcSet} sizes={sizes} alt="" aria-hidden="true" loading={prioridade ? 'eager' : 'lazy'} fetchPriority={prioridade ? 'high' : undefined} decoding="async" referrerPolicy="no-referrer"
         className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity, objectPosition: posicao, transform: espelhar ? 'scaleX(-1)' : undefined, filter: 'saturate(1.02) contrast(1.00) brightness(0.98)' }}
         onError={(e) => { e.currentTarget.style.display = 'none'; }} />
       <span aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ background: veil }} />
@@ -595,7 +601,7 @@ export default function InicioModule({
             Nada de artigo inventado. */}
         <section aria-label="Matéria de capa">
           <button type="button" onClick={() => onNavigateModule('leitura-biblica')} aria-label={`Matéria de capa: retome a leitura de hoje em ${continueLabel}`} className="dalet-home-hero rounded-[1.75rem] dalet-revista-capa relative block w-full overflow-hidden text-left text-white cursor-pointer" style={{ background: 'linear-gradient(100deg,#07271F 0%,#0B3D2E 42%,#7A4A16 100%)' }}>
-            <CardArt art={{ src: heroAmanhecer }} sizes="(max-width: 1400px) 100vw, 1400px" opacity={1} posicao="center" veil="linear-gradient(90deg,rgba(3,31,27,0.84) 0%,rgba(3,31,27,0.72) 30%,rgba(4,38,32,0.42) 54%,rgba(4,38,32,0) 72%)" />
+            <CardArt art={{ src: heroAmanhecer }} sizes="(max-width: 1400px) 100vw, 1400px" opacity={1} posicao="center" prioridade veil="linear-gradient(90deg,rgba(3,31,27,0.84) 0%,rgba(3,31,27,0.72) 30%,rgba(4,38,32,0.42) 54%,rgba(4,38,32,0) 72%)" />
             {/* Véu localizado só atrás do texto: corrige o branco
                 sobre o céu claro sem escurecer a foto inteira. */}
             <span aria-hidden="true" className="dalet-revista-capa-veu absolute inset-y-0 left-0 w-[86%] sm:w-[72%] lg:w-[58%] pointer-events-none" />
@@ -949,6 +955,7 @@ export default function InicioModule({
         </footer>
       </div>
       {storyOpen && (
+        <Suspense fallback={null}>
         <DailyWordStory
           entry={daily}
           reference={dailyReference}
@@ -956,6 +963,7 @@ export default function InicioModule({
           onClose={() => setStoryOpen(false)}
           onOpenReader={() => { setStoryOpen(false); openVerse(dailyReference); }}
         />
+        </Suspense>
       )}
     </div>
   );
