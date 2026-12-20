@@ -20,6 +20,7 @@ import {
   consumirRetornoRevista,
   guardarEstadoRevista,
   lerEstadoRevista,
+  rolarParaPontoExatoRevista,
 } from '../components/retornoRevista';
 import type {
   SanctuaryElementEntry,
@@ -130,11 +131,7 @@ export function TabernacleWorkspaceView({
         setSelectedElement(elemento);
       }
     }
-    window.setTimeout(() => {
-      document
-        .getElementById('dalet-workspace')
-        ?.scrollTo({ top: retorno.scrollTop, behavior: 'auto' });
-    }, 180);
+    rolarParaPontoExatoRevista(retorno.scrollTop);
   }, []);
 
   useEffect(() => {
@@ -341,19 +338,19 @@ export function TabernacleWorkspaceView({
           Carregando planta interativa e fichas do Tabernáculo e Templos...
         </div>
       ) : viewMode === 'comparacao' ? (
-        <div id="santuario-conteudo" className="min-w-0 scroll-mt-4">
+        <div id="santuario-conteudo" className="min-w-0 scroll-mt-20">
           <TempleComparisonTable rows={comparisons} />
         </div>
       ) : viewMode === 'historico' ? (
-        <div id="santuario-conteudo" className="min-w-0 scroll-mt-4">
+        <div id="santuario-conteudo" className="min-w-0 scroll-mt-20">
           <ConstructionHistoryTimeline
             entries={historyTimeline}
             hostBridge={hostBridge}
           />
         </div>
       ) : (
-        <div id="santuario-conteudo" className="min-w-0 scroll-mt-4 space-y-5">
-          <div id="santuario-planta" className="min-w-0 scroll-mt-4">
+        <div id="santuario-conteudo" className="min-w-0 scroll-mt-20 space-y-5">
+          <div id="santuario-planta" className="min-w-0 scroll-mt-20">
             <TabernacleFloorplanDiagram
               selectedElementId={selectedElement?.id ?? ''}
               onSelectElementById={handleSelectElementById}
@@ -407,7 +404,7 @@ export function TabernacleWorkspaceView({
           e os textos ao lado. Aqui nada fica por cima de nada:
           índice inteiro, ficha inteira, sem rolagem horizontal. */}
       {viewMode === 'planta' && selectedElement && (
-        <div ref={detalheRef} className="min-w-0 scroll-mt-4">
+        <div ref={detalheRef} className="min-w-0 scroll-mt-20">
           <SanctuaryElementDossierPanel
             element={selectedElement}
             hostBridge={hostBridge}

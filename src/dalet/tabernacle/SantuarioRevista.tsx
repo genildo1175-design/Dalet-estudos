@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { rolarParaAncoraRevista } from '../components/retornoRevista';
 import CAPA_TABERNACULO from '../../assets/images/tabernaculo/capa-tabernaculo-moises.webp';
 import CAPA_SALOMAO from '../../assets/images/tabernaculo/capa-templo-salomao.webp';
 import CAPA_POS_EXILICO from '../../assets/images/tabernaculo/capa-templo-pos-exilico.webp';
@@ -207,9 +208,7 @@ export function SantuarioRevista({ onSelectElementById, onViewMode }: SantuarioR
 
   const escolherPublicacao = (id: string) => {
     setPublicacaoId(id);
-    requestAnimationFrame(() =>
-      document.getElementById('santuario-sumario')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
-    );
+    rolarParaAncoraRevista('santuario-sumario');
   };
 
   return (
@@ -271,7 +270,7 @@ export function SantuarioRevista({ onSelectElementById, onViewMode }: SantuarioR
         })}
       </div>
 
-      <div id="santuario-sumario" className="scroll-mt-4 overflow-hidden rounded-2xl border border-[#3A2E18] bg-[#14100A]">
+      <div id="santuario-sumario" className="scroll-mt-20 overflow-hidden rounded-2xl border border-[#3A2E18] bg-[#14100A]">
         <div className="p-5 sm:p-6">
           <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#DFB85C]">
             {publicacao.numero} · sumário

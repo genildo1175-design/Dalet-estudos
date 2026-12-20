@@ -314,7 +314,7 @@ export function FechamentoEditorial({ hostBridge }: { hostBridge: TabernacleHost
       </div>
 
       {/* Marcadores de leitura */}
-      <div id="santuario-marcadores" className="scroll-mt-4 rounded-2xl border border-[#3A2E18] bg-[#14100A] p-5 sm:p-6">
+      <div id="santuario-marcadores" className="scroll-mt-20 rounded-2xl border border-[#3A2E18] bg-[#14100A] p-5 sm:p-6">
         <h3 className="font-serif text-[24px] font-semibold text-[#F5EBD0]">Marcadores de leitura</h3>
         <p className="mt-1 text-sm leading-relaxed text-[#C9B98F]">
           Marque os capítulos que quer revisitar; eles ficam guardados neste aparelho,
@@ -359,7 +359,7 @@ export function FechamentoEditorial({ hostBridge }: { hostBridge: TabernacleHost
       </div>
 
       {/* Glossário hebraico */}
-      <div id="santuario-glossario" className="scroll-mt-4 rounded-2xl border border-[#E5E3DC] bg-white p-5 sm:p-6 dark:border-[#323B36] dark:bg-[#1D2320]">
+      <div id="santuario-glossario" className="scroll-mt-20 rounded-2xl border border-[#E5E3DC] bg-white p-5 sm:p-6 dark:border-[#323B36] dark:bg-[#1D2320]">
         <h3 className="font-serif text-[24px] font-semibold text-[#1E241C] dark:text-[#F0EDE4]">Glossário hebraico</h3>
         <p className="mt-1 text-sm leading-relaxed text-[#52564E] dark:text-[#C2C7C0]">
           {GLOSSARIO.length} termos das quatro publicações, em ordem alfabética,
@@ -399,7 +399,7 @@ export function FechamentoEditorial({ hostBridge }: { hostBridge: TabernacleHost
       </div>
 
       {/* Bibliografia */}
-      <div id="santuario-bibliografia" className="scroll-mt-4 rounded-2xl border border-[#E5E3DC] bg-white p-5 sm:p-6 dark:border-[#323B36] dark:bg-[#1D2320]">
+      <div id="santuario-bibliografia" className="scroll-mt-20 rounded-2xl border border-[#E5E3DC] bg-white p-5 sm:p-6 dark:border-[#323B36] dark:bg-[#1D2320]">
         <h3 className="font-serif text-[24px] font-semibold text-[#1E241C] dark:text-[#F0EDE4]">Bibliografia</h3>
         <p className="mt-1 text-sm leading-relaxed text-[#52564E] dark:text-[#C2C7C0]">
           As fontes de cada publicação: texto bíblico como fonte primária, fontes
@@ -429,7 +429,7 @@ export function FechamentoEditorial({ hostBridge }: { hostBridge: TabernacleHost
       </div>
 
       {/* Notas de pesquisa no Caderno */}
-      <div id="santuario-notas" className="scroll-mt-4 rounded-2xl border border-[#E5E3DC] bg-white p-5 sm:p-6 dark:border-[#323B36] dark:bg-[#1D2320]">
+      <div id="santuario-notas" className="scroll-mt-20 rounded-2xl border border-[#E5E3DC] bg-white p-5 sm:p-6 dark:border-[#323B36] dark:bg-[#1D2320]">
         <h3 className="font-serif text-[24px] font-semibold text-[#1E241C] dark:text-[#F0EDE4]">Notas de pesquisa</h3>
         <p className="mt-1 text-sm leading-relaxed text-[#52564E] dark:text-[#C2C7C0]">
           Escreva o que você quer guardar do estudo e mande para o seu Caderno de
