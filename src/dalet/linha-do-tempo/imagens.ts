@@ -16,6 +16,13 @@
  * Cada capa tem ponto focal (object-position): rosto de
  * personagem aparece inteiro no card, no celular e na web —
  * diminui a imagem em vez de cortar o rosto.
+ *
+ * Correção de 19 dez 2026: três capas antigas (patriarcas,
+ * monarquia e atos) traziam laterais desfocadas embutidas no
+ * arquivo, com a cena nítida em faixa estreita no centro;
+ * foram trocadas por imagens deitadas novas (arquivos -v2),
+ * com a cena inteira de margem a margem. Os arquivos antigos
+ * ficam órfãos no GitHub, remover só se Genildo pedir.
  */
 import capaModulo from '../../assets/images/linha-do-tempo/era-capa.webp';
 import fundoTempo from '../../assets/images/linha-do-tempo/fundo-tempo.webp';
@@ -23,7 +30,7 @@ import img_criacao from '../../assets/images/linha-do-tempo/era-criacao.webp';
 import img_queda from '../../assets/images/linha-do-tempo/era-eden.webp';
 import img_diluvio from '../../assets/images/linha-do-tempo/evento-diluvio.webp';
 import img_babel from '../../assets/images/linha-do-tempo/evento-babel.webp';
-import img_chamado_abraao from '../../assets/images/linha-do-tempo/era-patriarcas.webp';
+import img_chamado_abraao from '../../assets/images/linha-do-tempo/era-patriarcas-v2.webp';
 import img_isaque_alianca from '../../assets/images/linha-do-tempo/evento-isaque-alianca.webp';
 import img_jaco_israel from '../../assets/images/linha-do-tempo/evento-jaco-israel.webp';
 import img_jose_egito from '../../assets/images/linha-do-tempo/evento-jose-egito.webp';
@@ -47,7 +54,7 @@ import img_juiz_jefte from '../../assets/images/linha-do-tempo/evento-juiz-jefte
 import img_juiz_sansao from '../../assets/images/linha-do-tempo/evento-sansao.webp';
 import img_eli_samuel from '../../assets/images/linha-do-tempo/evento-eli-samuel.webp';
 import img_saul_rei from '../../assets/images/linha-do-tempo/evento-saul-rei.webp';
-import img_davi_rei from '../../assets/images/linha-do-tempo/era-monarquia.webp';
+import img_davi_rei from '../../assets/images/linha-do-tempo/era-monarquia-v2.webp';
 import img_salomao_templo from '../../assets/images/linha-do-tempo/evento-salomao-templo.webp';
 import img_salomao_queda from '../../assets/images/linha-do-tempo/evento-salomao-queda.webp';
 import img_divisao_reinos from '../../assets/images/linha-do-tempo/era-reinos.webp';
@@ -88,7 +95,7 @@ import img_pentecostes from '../../assets/images/linha-do-tempo/evento-pentecost
 import img_estevao_saulo from '../../assets/images/linha-do-tempo/evento-estevao-saulo.webp';
 import img_cornelio_antioquia from '../../assets/images/linha-do-tempo/evento-cornelio-antioquia.webp';
 import img_concilio_jerusalem from '../../assets/images/linha-do-tempo/evento-concilio-jerusalem.webp';
-import img_viagens_paulo from '../../assets/images/linha-do-tempo/era-atos.webp';
+import img_viagens_paulo from '../../assets/images/linha-do-tempo/era-atos-v2.webp';
 import img_paulo_roma_70 from '../../assets/images/linha-do-tempo/evento-paulo-roma-70.webp';
 import img_pais_perseguicoes from '../../assets/images/linha-do-tempo/era-igreja-antiga.webp';
 import img_constantino_niceia from '../../assets/images/linha-do-tempo/evento-constantino-niceia.webp';
@@ -256,18 +263,18 @@ export const IMAGEM_POR_EVENTO: Record<string, string> = {
  */
 export const FOCO_POR_ERA: Record<string, string> = {
   criacao: '50% 38%',
-  patriarcas: '50% 42%',
+  patriarcas: '18% 30%',
   exodo: '50% 12%',
   conquista: '42% 42%',
   juizes: '30% 30%',
-  monarquia: '50% 42%',
+  monarquia: '18% 30%',
   reinos: '50% 45%',
   profetas: '38% 38%',
   exilio: '50% 42%',
   retorno: '50% 45%',
   intertestamentario: '50% 40%',
   jesus: '72% 42%',
-  atos: '50% 40%',
+  atos: '18% 30%',
   'igreja-antiga': '50% 35%',
   'idade-media': '50% 40%',
   reforma: '35% 40%',
@@ -279,14 +286,14 @@ export const FOCO_POR_EVENTO: Record<string, string> = {
   queda: '50% 35%',
   diluvio: '50% 45%',
   babel: '50% 40%',
-  'chamado-abraao': '50% 42%',
+  'chamado-abraao': '18% 30%',
   'mar-vermelho': '50% 42%',
   'sinai-lei': '50% 12%',
   'jordao-jerico': '50% 45%',
   'campanhas-josue': '42% 42%',
   'juiz-gideao': '30% 30%',
   'juiz-sansao': '50% 22%',
-  'davi-rei': '50% 42%',
+  'davi-rei': '18% 30%',
   'divisao-reinos': '50% 45%',
   'profeta-isaias': '38% 38%',
   'vida-exilio': '50% 42%',
@@ -296,7 +303,7 @@ export const FOCO_POR_EVENTO: Record<string, string> = {
   'ministerio-galileia': '72% 42%',
   'ultima-semana': '50% 40%',
   pentecostes: '50% 38%',
-  'viagens-paulo': '50% 40%',
+  'viagens-paulo': '18% 30%',
   'pais-perseguicoes': '50% 35%',
   'cruzadas-escolastica': '50% 40%',
   'lutero-1517': '35% 40%',

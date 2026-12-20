@@ -425,9 +425,9 @@ check('sem frases de bastidor nas telas da linha do tempo e do mapa',
 
 /* Correções da verificação ao vivo (18 dez 2026, 02:12) */
 check('rosto com folga: recortes largos de Abraão, Davi e Paulo, foco no rosto',
-  imagens.includes("patriarcas: '50% 42%'") &&
-  imagens.includes("monarquia: '50% 42%'") &&
-  imagens.includes("atos: '50% 40%'") &&
+  imagens.includes("patriarcas: '18% 30%'") &&
+  imagens.includes("monarquia: '18% 30%'") &&
+  imagens.includes("atos: '18% 30%'") &&
   imagens.includes("exodo: '50% 12%'") &&
   imagens.includes('folga acima da cabeça'));
 check('sem diagonal sobre o fundo: imagem com overlay, cards pequenos na frente',
@@ -536,6 +536,14 @@ check('imagem da enciclopédia inteira sem cortar cabeça e sem laterais desfoca
   cartao.includes('block h-auto w-full object-contain') &&
   !cartao.includes('blur-xl') &&
   cartao.includes('sem cortar cabeça'));
+check('nenhuma capa com laterais desfocadas embutidas: patriarcas, monarquia e atos em imagem deitada nova',
+  imagens.includes('era-patriarcas-v2.webp') &&
+  imagens.includes('era-monarquia-v2.webp') &&
+  imagens.includes('era-atos-v2.webp') &&
+  !imagens.includes("era-patriarcas.webp'") &&
+  !imagens.includes("era-monarquia.webp'") &&
+  !imagens.includes("era-atos.webp'") &&
+  imagens.includes('laterais desfocadas embutidas'));
 check('orçamento mobile do card menor em 320/360/390/430px',
   [320, 360, 390, 430].every((largura) => {
     const palco = largura - 24;
