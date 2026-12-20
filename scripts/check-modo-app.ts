@@ -542,4 +542,155 @@ check(
     heroFonte.includes('onAbrirColecao(colecao.id)'),
 );
 
+// Novo visual da tela inicial (19 dez 2026): só a inicial e a
+// lateral/cabeçalho que a servem; funções e persistência intactas.
+const inicioFonte = readFileSync(
+  new URL('../src/dalet/modules/InicioModule.tsx', import.meta.url),
+  'utf8',
+);
+const shellFonte = readFileSync(
+  new URL('../src/dalet/components/DaletShell.tsx', import.meta.url),
+  'utf8',
+);
+const navFonte = readFileSync(
+  new URL('../src/dalet/components/DaletNavigationMenu.tsx', import.meta.url),
+  'utf8',
+);
+const headerFonte = readFileSync(
+  new URL('../src/dalet/components/WorkspaceHeader.tsx', import.meta.url),
+  'utf8',
+);
+const simboloFonte = readFileSync(
+  new URL('../src/dalet/ui/DaletSymbol.tsx', import.meta.url),
+  'utf8',
+);
+const inicioCssFonte = readFileSync(
+  new URL('../src/dalet/modules/inicio-home.css', import.meta.url),
+  'utf8',
+);
+check(
+  'inicial aprovada 23:46: visual verde ligado só quando a tela ativa é a inicial',
+  shellFonte.includes("visualInicio={activeModuleId === 'inicio'}") &&
+    navFonte.includes('dalet-sidebar-inicio') &&
+    headerFonte.includes('dalet-topbar-inicio'),
+);
+check(
+  'inicial aprovada: lateral verde-oliva em degradê vivo, Dalet ד grande, Página Inicial em pílula verde viva',
+  inicioCssFonte.includes('#3A5F1B') &&
+    inicioCssFonte.includes('#1A380B') &&
+    navFonte.includes('width={104}') &&
+    navFonte.includes('ESTUDOS') &&
+    navFonte.includes('Página Inicial') &&
+    navFonte.includes('#57A639') &&
+    navFonte.includes('Navegação independente') &&
+    navFonte.includes('Conheça a Palavra de Deus em profundidade') &&
+    navFonte.includes('inicio-biblia-amanhecer.webp'),
+);
+check(
+  'inicial aprovada: itens e ícones dourados da lateral, sem contagem e sem duplicar a troca de modo',
+  navFonte.includes("'Ler a Bíblia'") &&
+    navFonte.includes("'nav-hebraico'") &&
+    navFonte.includes('Σ') &&
+    navFonte.includes('א') &&
+    navFonte.includes('{!visualInicio && (') &&
+    !navFonte.includes('sobreVerde={visualInicio}'),
+);
+check(
+  'inicial aprovada: símbolo é a letra Dalet ד em vetor de curvas arredondadas, sem fonte fina nem quadrado',
+  simboloFonte.includes('M29 9 C23 12 19.5 18 19.5 25') &&
+    simboloFonte.includes('M34 47 C27 54 23.5 68 24 88') &&
+    !simboloFonte.includes('Noto Serif Hebrew') &&
+    !simboloFonte.includes('<text'),
+);
+check(
+  'inicial aprovada: topbar é paisagem por trás de toda a barra, sem pílula, altura e círculos da imagem',
+  inicioCssFonte.includes('inicio-paisagem-amanhecer.webp') &&
+    !inicioCssFonte.includes('dalet-topbar-inicio-pill') &&
+    !headerFonte.includes('dalet-topbar-inicio-pill') &&
+    headerFonte.includes("visualInicio ? 'h-[72px] lg:h-[92px]' : 'h-16'") &&
+    headerFonte.includes('lg:h-[52px]') &&
+    inicioCssFonte.includes("'Cormorant Garamond', Georgia, serif") &&
+    inicioCssFonte.includes("'Plus Jakarta Sans', system-ui"),
+);
+check(
+  'inicial aprovada: centro creme sem paisagem vazando atrás do balão',
+  inicioCssFonte.includes('--home-bg: #F7F1E3') &&
+    inicioCssFonte.includes('background-image: none') &&
+    !inicioCssFonte.includes('background-size: 100% 13rem'),
+);
+check(
+  'inicial aprovada: hero cruz/amanhecer à direita, continuar Bíblia verde, descobrir pergaminhos azul',
+  inicioFonte.includes('inicio-hero-cruz-amanhecer.webp') &&
+    inicioFonte.includes('inicio-continuar-biblia-verde.webp') &&
+    inicioFonte.includes('inicio-descobrir-pergaminhos-azul.webp') &&
+    !inicioFonte.includes('evento-ultima-semana.webp') &&
+    !inicioFonte.includes('evento-esdras-lei.webp') &&
+    !inicioFonte.includes('registro-das-familias.webp'),
+);
+check(
+  'inicial aprovada: busca em pílula branca com um só botão circular verde de seta dentro dela',
+  inicioFonte.includes('rounded-full bg-white p-1.5 pl-5') &&
+    inicioFonte.includes("backgroundColor: '#57A639'") &&
+    inicioFonte.split('aria-label="Pesquisar"').length === 2 &&
+    inicioFonte.includes('openDiscoverSearch(searchQuery)'),
+);
+check(
+  'inicial aprovada: balões vinho Strong e roxo Interlinear depois, sem duplicar nos atalhos',
+  inicioFonte.includes('inicio-strong-biblia-vinho.webp') &&
+    inicioFonte.includes('inicio-interlinear-pergaminho-roxo.webp') &&
+    inicioFonte.includes('Estudos avançados') &&
+    inicioFonte.includes('Dicionário Strong') &&
+    inicioFonte.includes('Bíblia Interlinear') &&
+    !inicioFonte.includes("label: 'Strong'") &&
+    !inicioFonte.includes("label: 'Interlinear'"),
+);
+check(
+  'inicial aprovada: overlay mínimo só atrás do texto e bordas bem arredondadas com recorte',
+  inicioFonte.includes('saturate(1.38)') &&
+    inicioFonte.includes('rgba(3,31,27,0.72)') &&
+    inicioFonte.includes('rgba(4,38,32,0) 64%') &&
+    inicioFonte.includes('dalet-home-hero rounded-[1.75rem]') &&
+    inicioFonte.includes('dalet-home-vivid-card relative overflow-hidden rounded-[1.75rem]') &&
+    inicioCssFonte.includes('border-radius: 1.75rem;') &&
+    inicioCssFonte.includes('overflow: hidden;'),
+);
+check(
+  'inicial aprovada: funções preservadas, sem botão fingido',
+  inicioFonte.includes("onNavigateModule('leitura-biblica')") &&
+    inicioFonte.includes("onNavigateModule('dicionario-strong')") &&
+    inicioFonte.includes("onNavigateModule('biblia-interlinear')") &&
+    inicioFonte.includes('<ModoAppButton') &&
+    headerFonte.includes('Aa'),
+);
+// Condições de Genildo ao liberar publicar (19 dez 2026 às 23:57):
+// só visual, informações/funções intactas, botão de retorno presente
+// e nenhum bonequinho/perfil acrescentado no topo direito.
+check(
+  'inicial liberada 23:57: botão de retorno visível também na inicial, mesma função de antes',
+  shellFonte.includes('onGoBack={handleGoBack}') &&
+    !shellFonte.includes("activeModuleId !== 'inicio' ? handleGoBack : null") &&
+    headerFonte.includes('{onGoBack && <DaletBackArrow onGoBack={onGoBack} dark />}') &&
+    shellFonte.includes('goBackNavigation(navHistoryRef.current'),
+);
+check(
+  'inicial liberada 23:57: nenhum ícone de perfil/bonequinho no topo direito',
+  !/CircleUser|UserRound|UserCircle/.test(headerFonte) &&
+    !/aria-label="(Perfil|Minha conta|Conta)"/.test(headerFonte) &&
+    !/CircleUser|UserRound|UserCircle/.test(inicioFonte) &&
+    headerFonte.includes('<MusicStatusButton') &&
+    headerFonte.includes('onClick={toggleHomeTheme}'),
+);
+check(
+  'inicial liberada 23:57: busca, continuar, modo, navegação, Aa, tema e música intactos',
+  inicioFonte.includes('openDiscoverSearch(searchQuery)') &&
+    inicioFonte.includes('Continue em {continueLabel}') &&
+    inicioFonte.includes('<ModoAppButton') &&
+    navFonte.includes('onSelectNavItem') &&
+    navFonte.includes('onSelectSystemModule') &&
+    headerFonte.includes('setAppearanceOpen(true)') &&
+    headerFonte.includes('toggleHomeTheme') &&
+    headerFonte.includes('<MusicStatusButton'),
+);
+
+
 console.log(`\nmodo-app: ${passed} verificações aprovadas`);
