@@ -7724,3 +7724,22 @@ Preparado localmente, sem publicar, a pedido de Genildo.
 - Arquivos texto desta publicação, em lotes pequenos: `src/dalet/modules/inicio-home.css`, `src/dalet/modules/InicioModule.tsx`, `scripts/check-modo-app.ts` e este registro. Sem binários, `.env`, chaves, `node_modules`, `dist`, prints ou `package-lock`.
 - **Plano de volta:** se não funcionar, voltar ao estado publicado `d2629ef` (reverter esta etapa e republicar esse estado), sem tocar em dados nem funções.
 - **Limite honesto:** publicação verificada por código/HTTP e deploy; sem prova no celular e na web de Genildo.
+
+## Tela inicial — letra Dalet da lateral mais um degrau menor (20 dez 2026 às 16:05 -03, LOCAL aguardando aprovação)
+
+- **Pedido e estado:** Genildo pediu em 20 dez 2026 às 16:05 -03 diminuir mais a letra Dalet do topo da barra lateral. **LOCAL, aguardando aprovação para publicar — nada enviado, sem commit, deploy, SQL ou gasto; `package-lock` fora.** Estado publicado de referência: `main` em `9c3b39d`. Cópia de trabalho `~/workspace/dalet-tempos-lote7` (confirmação dele ciente do risco sobre a cópia às 20:26 de 19 dez 2026).
+- **Conferência antes de mexer:** os tamanhos moram só em `src/dalet/components/DaletNavigationMenu.tsx`, no ramo `visualInicio` do topo da lateral (aberta e recolhida). Fora da inicial, o topo usa `DaletBrandMark` tamanho `sm` (outro lugar, sem mexer); os demais usos de `DaletSymbol` (painel contextual, rodapé da inicial, sistema visual, carregamento) não são o topo da lateral e ficaram intactos. Nenhuma outra página nem símbolo alterado.
+- **Mudança:** letra Dalet 52 → **44px** com a lateral aberta e 26 → **22px** recolhida (15,4% menor nas duas, mesmo degrau proporcional das reduções anteriores). Só `width`/`height`; mesmo vetor arredondado de `DaletSymbol.tsx` (arquivo sem mexer), nome "Dalet/ESTUDOS", fontes, largura da lateral (224/64px) e todo o resto intactos.
+- **Arquivos exatos desta etapa:** `src/dalet/components/DaletNavigationMenu.tsx` (2 valores), `scripts/check-modo-app.ts` (5 expectativas atualizadas para 44/22px, com negativos para 52/26px) e este registro. Os demais arquivos alterados na cópia são de etapas já publicadas, não reenviar.
+- **Amostra visual antes/depois** em `~/workspace/amostra-letra-dalet-44-22.jpg` (folha visual declarada na própria imagem como não sendo captura do aplicativo; painéis e letra em tamanho real, 1 px da folha = 1 px do código, cores e vetor do código; fonte do nome aproximada na folha), conferida abrindo a imagem.
+- **Verificação:** `npm run check` inteiro verde na cópia (fronteiras, suítes, lint `tsc --noEmit` e build Vite; modo/inicial com 93 verificações aprovadas).
+- **Limites honestos:** sem prova no celular e na web de Genildo; a lateral verde com a letra grande é da tela inicial na web — no celular o menu sobe de baixo e não mostra essa letra no topo. O tamanho final só o olho dele prova.
+- **Plano de volta:** se não funcionar, voltar ao estado publicado `9c3b39d` (reverter esta etapa e republicar esse estado), sem tocar em dados nem funções.
+
+## Tela inicial — aprovação para publicar letra Dalet menor 44/22px (20 dez 2026 às 16:08 -03)
+
+- Genildo aprovou publicar em 20 dez 2026 às 16:08 -03 o ajuste preparado às 16:05 do mesmo dia: letra Dalet do topo da barra lateral da tela inicial mais um degrau menor, 52 → **44px** com a lateral aberta e 26 → **22px** recolhida. Só `width`/`height` em `src/dalet/components/DaletNavigationMenu.tsx`; mesmo vetor arredondado, nome "Dalet/ESTUDOS", fontes, largura da lateral (224/64px), informações e funções intactos.
+- Topo remoto da `main` conferido em `9c3b39d` antes do envio e `npm run check` inteiro verde na cópia `~/workspace/dalet-tempos-lote7` (confirmação dele ciente do risco sobre a cópia às 20:26 de 19 dez 2026).
+- Arquivos texto desta publicação, em lotes pequenos: `src/dalet/components/DaletNavigationMenu.tsx`, `scripts/check-modo-app.ts` e este registro. Sem binários, `.env`, chaves, `node_modules`, `dist`, prints ou `package-lock`.
+- **Plano de volta:** se não funcionar, voltar ao estado publicado `9c3b39d` (reverter esta etapa e republicar esse estado), sem tocar em dados nem funções.
+- **Limite honesto:** publicação verificada por código/HTTP e deploy; sem prova no celular e na web de Genildo.
