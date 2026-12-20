@@ -529,14 +529,14 @@ export default function InicioModule({
   const sectionTitle = 'dalet-home-serif text-[1.65rem] sm:text-[1.95rem] font-semibold text-[var(--home-ink)]';
 
   return (
-    <div data-home-theme={homeTheme} className="dalet-home-scope p-3 sm:p-5 lg:px-12 xl:px-14 lg:py-6 pb-24 lg:pb-8 min-h-full overflow-x-clip">
-      {/* Área de trabalho afastada só um pouco mais das margens
-          laterais (Genildo em 20 dez 2026 às 02:13, a partir do
-          print dele): respiro de 48px em lg e 56px em xl, teto de
-          1440px (publicado: 40/48px + teto de 1480px); no celular,
+    <div data-home-theme={homeTheme} className="dalet-home-scope p-3 sm:p-5 lg:px-14 xl:px-16 lg:py-6 pb-24 lg:pb-8 min-h-full overflow-x-clip">
+      {/* Área de trabalho afastada só mais um pouco das margens
+          laterais (Genildo em 20 dez 2026 às 15:44; antes, às
+          02:13): respiro de 56px em lg e 64px em xl, teto de
+          1400px (publicado: 48/56px + teto de 1440px); no celular,
           p-3/sm:p-5 como estava, sem apertar nem rolar na
           horizontal. */}
-      <div className="max-w-[1440px] mx-auto space-y-5">
+      <div className="max-w-[1400px] mx-auto space-y-5">
         {/* Revista digital (imagem aprovada por Genildo em 20 dez
             2026 às 00:26): cabeçalho editorial com filete dourado,
             manchete com a saudação real, sumário "Nesta edição"
@@ -595,7 +595,7 @@ export default function InicioModule({
             Nada de artigo inventado. */}
         <section aria-label="Matéria de capa">
           <button type="button" onClick={() => onNavigateModule('leitura-biblica')} aria-label={`Matéria de capa: retome a leitura de hoje em ${continueLabel}`} className="dalet-home-hero rounded-[1.75rem] dalet-revista-capa relative block w-full overflow-hidden text-left text-white cursor-pointer" style={{ background: 'linear-gradient(100deg,#07271F 0%,#0B3D2E 42%,#7A4A16 100%)' }}>
-            <CardArt art={{ src: heroAmanhecer }} sizes="(max-width: 1440px) 100vw, 1440px" opacity={1} posicao="center" veil="linear-gradient(90deg,rgba(3,31,27,0.84) 0%,rgba(3,31,27,0.72) 30%,rgba(4,38,32,0.42) 54%,rgba(4,38,32,0) 72%)" />
+            <CardArt art={{ src: heroAmanhecer }} sizes="(max-width: 1400px) 100vw, 1400px" opacity={1} posicao="center" veil="linear-gradient(90deg,rgba(3,31,27,0.84) 0%,rgba(3,31,27,0.72) 30%,rgba(4,38,32,0.42) 54%,rgba(4,38,32,0) 72%)" />
             {/* Véu localizado só atrás do texto: corrige o branco
                 sobre o céu claro sem escurecer a foto inteira. */}
             <span aria-hidden="true" className="dalet-revista-capa-veu absolute inset-y-0 left-0 w-[86%] sm:w-[72%] lg:w-[58%] pointer-events-none" />

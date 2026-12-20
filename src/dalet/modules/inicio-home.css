@@ -167,6 +167,22 @@
   border-color: rgba(14, 36, 11, 0.55);
   text-shadow: 0 1px 10px rgba(6, 24, 8, 0.55);
 }
+/* Sol no horizonte também na web (Genildo em 20 dez 2026 às
+   15:44, print da web sem o sol que o celular mostra): o sol do
+   arquivo (1600x686) fica baixo, a 60,5% da altura. Com cover a
+   42%, o celular (390x72) mostra a fatia de 24-67% da imagem e o
+   sol aparece a 87% da barra; na web larga (ex.: 1376x92) a
+   mesma posição mostra só 35-51% (céu e nuvens) e o sol fica
+   abaixo do recorte. Da largura de tablet/web em diante, descer
+   o recorte para 57% põe o sol a 70-86% da barra (800 a 1856px
+   de largura), igual ao celular, com as colinas logo abaixo e
+   o véu/texto como estavam. Abaixo de 640px nada muda: o
+   celular continua a 42%, como Genildo aprovou pelo olho. */
+@media (min-width: 640px) {
+  .dalet-topbar-inicio {
+    background-position: center 57%;
+  }
+}
 .dalet-home-scope {
   --home-bg: #F7F1E3;
   --home-gold: #E8C476;
