@@ -49,6 +49,7 @@ import {
 import { readFileSync } from 'node:fs';
 import { DALET_MODULES } from '../src/dalet/core/modulesRegistry';
 import { DALET_NAVIGATION_CATEGORIES } from '../src/dalet/core/navigationMenuData';
+import { decidirRolagemCarrossel } from '../src/dalet/core/carrosselInicio';
 
 let passed = 0;
 function check(name: string, condition: boolean) {
@@ -575,10 +576,10 @@ check(
     headerFonte.includes('dalet-topbar-inicio'),
 );
 check(
-  'inicial aprovada: lateral verde-oliva em degradê vivo, Dalet ד grande, Página Inicial em pílula verde viva',
+  'inicial aprovada: lateral verde-oliva em degradê vivo, Dalet ד, Página Inicial em pílula verde viva',
   inicioCssFonte.includes('#3A5F1B') &&
     inicioCssFonte.includes('#1A380B') &&
-    navFonte.includes('width={104}') &&
+    navFonte.includes('width={72}') &&
     navFonte.includes('ESTUDOS') &&
     navFonte.includes('Página Inicial') &&
     navFonte.includes('#57A639') &&
@@ -646,7 +647,7 @@ check(
 );
 check(
   'inicial aprovada: overlay mínimo só atrás do texto e bordas bem arredondadas com recorte',
-  inicioFonte.includes('saturate(1.38)') &&
+  inicioFonte.includes('saturate(1.02) contrast(1.00) brightness(0.98)') &&
     inicioFonte.includes('rgba(3,31,27,0.84)') &&
     inicioFonte.includes('rgba(4,38,32,0) 72%') &&
     inicioFonte.includes('dalet-home-hero rounded-[1.75rem]') &&
@@ -767,6 +768,88 @@ check(
     !/CircleUser|UserRound|UserCircle/.test(headerFonte) &&
     !/CircleUser|UserRound|UserCircle/.test(inicioFonte) &&
     headerFonte.includes('<MusicStatusButton'),
+);
+
+
+// Correções da inicial revista a partir dos prints de Genildo em
+// 20 dez 2026 às 00:56: tom natural, lateral mais fina com fontes
+// e Dalet menores, cinco primeiros balões mais baixos, ícones
+// visíveis na lateral recolhida, carrosséis com rodinha e
+// margens menores. Só visual; conteúdo/funções intactos.
+const centralFonte = readFileSync(
+  new URL('../src/dalet/components/CentralWorkspace.tsx', import.meta.url),
+  'utf8',
+);
+check(
+  'correções 00:56: imagens em tom natural, sem filtro agressivo nos balões, capa, lateral e topbar',
+  !inicioFonte.includes('saturate(1.38)') &&
+    !inicioCssFonte.includes('saturate(1.3)') &&
+    inicioFonte.split('saturate(1.02) contrast(1.00) brightness(0.98)').length >= 4 &&
+    inicioCssFonte.includes('saturate(1.02) contrast(1.00) brightness(0.98)') &&
+    inicioCssFonte.includes('rgba(24, 38, 20, 0.10)'),
+);
+check(
+  'correções 00:56: lateral mais fina, fontes menores e letra Dalet menor',
+  navFonte.includes("visualInicio ? 'w-[224px]'") &&
+    !navFonte.includes("visualInicio ? 'w-[268px]'") &&
+    navFonte.includes('width={72}') &&
+    navFonte.includes('text-[1.9rem]') &&
+    navFonte.includes("text-[13.5px]'") &&
+    navFonte.includes('text-[13px]') &&
+    !navFonte.includes('text-[15.5px]') &&
+    !navFonte.includes('text-[14.5px]'),
+);
+check(
+  'correções 00:56: capa e quatro balões seguintes mais baixos, sem cortar texto/botão',
+  inicioFonte.includes('min-h-[13.5rem] lg:min-h-[15.5rem]') &&
+    !inicioFonte.includes('lg:min-h-[21rem]') &&
+    inicioFonte.split('min-h-[11.5rem] lg:min-h-[12.5rem]').length === 5 &&
+    !inicioFonte.includes('lg:min-h-[16.5rem]') &&
+    inicioFonte.includes('Continuar em {continueLabel}') &&
+    inicioFonte.includes('Abrir o dicionário') &&
+    inicioFonte.includes('Abrir a interlinear'),
+);
+check(
+  'correções 00:56: lateral recolhida com ícones visíveis, contraste e toque, Dalet visível',
+  navFonte.includes("collapsed ? 'w-[64px]'") &&
+    navFonte.includes('width={36} height={36}') &&
+    navFonte.includes("visualInicio ? 20 : 17") &&
+    navFonte.includes("'text-[#E8C476] hover:bg-white/12 hover:text-white'") &&
+    navFonte.includes("'rounded-full text-white hover:bg-white/12'") &&
+    navFonte.includes('min-h-[44px]'),
+);
+check(
+  'correções 00:56: Para hoje, No original e Descobrir em carrossel com rodinha, setas e toque',
+  inicioFonte.includes('<CarrosselInicio rotulo="Para hoje">') &&
+    inicioFonte.includes('<CarrosselInicio rotulo="No original">') &&
+    inicioFonte.includes('<CarrosselInicio rotulo="Descobrir">') &&
+    inicioFonte.includes("addEventListener('wheel', aoRodarRodinha, { passive: false })") &&
+    inicioFonte.includes('decidirRolagemCarrossel') &&
+    inicioFonte.includes('Voltar no carrossel') &&
+    inicioFonte.includes('Avançar no carrossel') &&
+    inicioCssFonte.includes('.dalet-home-carrossel') &&
+    inicioFonte.includes('SHORTCUTS.filter') &&
+    inicioFonte.includes('words.slice(0, 14)') &&
+    inicioFonte.includes('ART_CARDS.map'),
+);
+check(
+  'correções 00:56: rodinha move no meio e libera a página no fim/início, sem prender nem roubar zoom',
+  decidirRolagemCarrossel({ deltaX: 0, deltaY: 120, deltaMode: 0, ctrlKey: false, scrollLeft: 200, scrollWidth: 1200, clientWidth: 600 }) === 120 &&
+    decidirRolagemCarrossel({ deltaX: 0, deltaY: 120, deltaMode: 0, ctrlKey: false, scrollLeft: 600, scrollWidth: 1200, clientWidth: 600 }) === null &&
+    decidirRolagemCarrossel({ deltaX: 0, deltaY: -120, deltaMode: 0, ctrlKey: false, scrollLeft: 0, scrollWidth: 1200, clientWidth: 600 }) === null &&
+    decidirRolagemCarrossel({ deltaX: 0, deltaY: -120, deltaMode: 0, ctrlKey: false, scrollLeft: 200, scrollWidth: 1200, clientWidth: 600 }) === -120 &&
+    decidirRolagemCarrossel({ deltaX: 0, deltaY: 120, deltaMode: 0, ctrlKey: true, scrollLeft: 200, scrollWidth: 1200, clientWidth: 600 }) === null &&
+    decidirRolagemCarrossel({ deltaX: 0, deltaY: 120, deltaMode: 0, ctrlKey: false, scrollLeft: 0, scrollWidth: 600, clientWidth: 600 }) === null &&
+    decidirRolagemCarrossel({ deltaX: 0, deltaY: 3, deltaMode: 1, ctrlKey: false, scrollLeft: 200, scrollWidth: 1200, clientWidth: 600 }) === 48,
+);
+check(
+  'correções 00:56: margens laterais menores na inicial, sem rolagem horizontal',
+  centralFonte.includes("activeModule.id === 'inicio'") &&
+    centralFonte.includes("'max-w-none px-0 pt-0 pb-0'") &&
+    inicioFonte.includes('p-3 sm:p-5 lg:px-6 lg:py-6') &&
+    inicioFonte.includes('max-w-[1600px]') &&
+    inicioFonte.includes('overflow-x-clip') &&
+    !inicioFonte.includes('-m-4 sm:-m-6 lg:-m-8'),
 );
 
 
