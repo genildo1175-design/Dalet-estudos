@@ -26,10 +26,11 @@ import type { DaletModuleId, DaletModuleProps } from '../types/navigation';
 import { decidirRolagemCarrossel } from '../core/carrosselInicio';
 import './inicio-home.css';
 import heroAmanhecer from '../../assets/images/inicio-hero-cruz-amanhecer-v2.webp';
-import imgContinuar from '../../assets/images/inicio-continuar-biblia-verde-v2.webp';
+import imgContinuar from '../../assets/images/inicio-continuar-caminho-verde-v3.webp';
 import imgDescobrir from '../../assets/images/inicio-descobrir-pergaminhos-azul-v2.webp';
-import imgStrong from '../../assets/images/inicio-strong-biblia-vinho-v2.webp';
-import imgInterlinear from '../../assets/images/inicio-interlinear-pergaminho-roxo-v2.webp';
+import imgStrong from '../../assets/images/inicio-strong-chave-vinho-v3.webp';
+import imgInterlinear from '../../assets/images/inicio-interlinear-colunas-roxo-v3.webp';
+import imgBiblioteca from '../../assets/images/inicio-biblioteca-prateleiras-v3.webp';
 
 // Quiz sob demanda: não baixa na abertura da inicial. Baixa em tempo
 // ocioso logo depois dela (ver efeito no componente), ou antes se o
@@ -536,15 +537,14 @@ export default function InicioModule({
   const sectionTitle = 'dalet-home-serif text-[1.65rem] sm:text-[1.95rem] font-semibold text-[var(--home-ink)]';
 
   return (
-    <div data-home-theme={homeTheme} className="dalet-home-scope p-3 sm:p-5 lg:px-10 xl:px-12 lg:py-6 pb-24 lg:pb-8 min-h-full overflow-x-clip">
-      {/* Área de trabalho afastada só um pouco das margens laterais
-          (Genildo em 20 dez 2026 às 01:41: "só falta afastar só um
-          pouco"): respiro moderado no computador, 40px em lg e 48px
-          em xl, teto de 1480px (publicado: 24px + teto 1600px;
-          preparado anterior, 64/96px + teto menor, foi reduzido);
-          no celular, p-3/sm:p-5 como estava, sem apertar nem rolar
-          na horizontal. */}
-      <div className="max-w-[1480px] mx-auto space-y-5">
+    <div data-home-theme={homeTheme} className="dalet-home-scope p-3 sm:p-5 lg:px-12 xl:px-14 lg:py-6 pb-24 lg:pb-8 min-h-full overflow-x-clip">
+      {/* Área de trabalho afastada só um pouco mais das margens
+          laterais (Genildo em 20 dez 2026 às 02:13, a partir do
+          print dele): respiro de 48px em lg e 56px em xl, teto de
+          1440px (publicado: 40/48px + teto de 1480px); no celular,
+          p-3/sm:p-5 como estava, sem apertar nem rolar na
+          horizontal. */}
+      <div className="max-w-[1440px] mx-auto space-y-5">
         {/* Revista digital (imagem aprovada por Genildo em 20 dez
             2026 às 00:26): cabeçalho editorial com filete dourado,
             manchete com a saudação real, sumário "Nesta edição"
@@ -603,7 +603,7 @@ export default function InicioModule({
             Nada de artigo inventado. */}
         <section aria-label="Matéria de capa">
           <button type="button" onClick={() => onNavigateModule('leitura-biblica')} aria-label={`Matéria de capa: retome a leitura de hoje em ${continueLabel}`} className="dalet-home-hero rounded-[1.75rem] dalet-revista-capa relative block w-full overflow-hidden text-left text-white cursor-pointer" style={{ background: 'linear-gradient(100deg,#07271F 0%,#0B3D2E 42%,#7A4A16 100%)' }}>
-            <CardArt art={{ src: heroAmanhecer }} sizes="(max-width: 1480px) 100vw, 1480px" opacity={1} posicao="center" veil="linear-gradient(90deg,rgba(3,31,27,0.84) 0%,rgba(3,31,27,0.72) 30%,rgba(4,38,32,0.42) 54%,rgba(4,38,32,0) 72%)" />
+            <CardArt art={{ src: heroAmanhecer }} sizes="(max-width: 1440px) 100vw, 1440px" opacity={1} posicao="center" veil="linear-gradient(90deg,rgba(3,31,27,0.84) 0%,rgba(3,31,27,0.72) 30%,rgba(4,38,32,0.42) 54%,rgba(4,38,32,0) 72%)" />
             {/* Véu localizado só atrás do texto: corrige o branco
                 sobre o céu claro sem escurecer a foto inteira. */}
             <span aria-hidden="true" className="dalet-revista-capa-veu absolute inset-y-0 left-0 w-[86%] sm:w-[72%] lg:w-[58%] pointer-events-none" />
@@ -627,7 +627,7 @@ export default function InicioModule({
         {/* Continue lendo + próximo passo */}
         <section id="inicio-continuar" aria-label="Continue lendo" className="grid grid-cols-1 md:grid-cols-2 gap-4 scroll-mt-28">
           <button type="button" onClick={() => onNavigateModule('leitura-biblica')} className="dalet-home-vivid-card relative overflow-hidden rounded-[1.75rem] p-5 sm:p-6 text-left text-white cursor-pointer min-h-[11.5rem] lg:min-h-[12.5rem]" style={{ background: 'linear-gradient(100deg,#173011,#2E5A1B 55%,#58862A)' }}>
-            <CardArt art={{ src: imgContinuar }} opacity={1} posicao="center" veil="linear-gradient(90deg,rgba(16,38,8,0.68) 0%,rgba(24,52,12,0.34) 32%,rgba(24,52,12,0.02) 52%,rgba(24,52,12,0) 64%)" />
+            <CardArt art={{ src: imgContinuar }} opacity={1} posicao="center 55%" veil="linear-gradient(90deg,rgba(16,38,8,0.68) 0%,rgba(24,52,12,0.34) 32%,rgba(24,52,12,0.02) 52%,rgba(24,52,12,0) 64%)" />
             <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.55)' }}>
             <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]">Seu próximo passo</p>
             <h3 className="dalet-home-serif text-[1.65rem] lg:text-[1.8rem] leading-tight font-semibold mt-2">Continue em {continueLabel}</h3>
@@ -655,7 +655,7 @@ export default function InicioModule({
         {!simples && (
         <section aria-label="Dicionário Strong e Bíblia Interlinear" className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <button id="inicio-strong" type="button" onClick={() => onNavigateModule('dicionario-strong')} className="dalet-home-vivid-card scroll-mt-28 relative overflow-hidden rounded-[1.75rem] p-5 sm:p-6 text-left text-white cursor-pointer min-h-[11.5rem] lg:min-h-[12.5rem]" style={{ background: 'linear-gradient(100deg,#4A1020,#7A1730 55%,#A83246)' }}>
-            <CardArt art={{ src: imgStrong }} opacity={1} posicao="center" veil="linear-gradient(90deg,rgba(58,8,24,0.62) 0%,rgba(90,16,38,0.28) 34%,rgba(90,16,38,0.02) 54%,rgba(90,16,38,0) 66%)" />
+            <CardArt art={{ src: imgStrong }} opacity={1} posicao="center 68%" veil="linear-gradient(90deg,rgba(58,8,24,0.62) 0%,rgba(90,16,38,0.28) 34%,rgba(90,16,38,0.02) 54%,rgba(90,16,38,0) 66%)" />
             <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.55)' }}>
             <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]">Estudos avançados</p>
             <h3 className="dalet-home-serif text-[1.65rem] lg:text-[1.8rem] leading-tight font-semibold mt-2">Dicionário Strong</h3>
@@ -664,7 +664,7 @@ export default function InicioModule({
             </span>
           </button>
           <button id="inicio-interlinear" type="button" onClick={() => onNavigateModule('biblia-interlinear')} className="dalet-home-vivid-card scroll-mt-28 relative overflow-hidden rounded-[1.75rem] p-5 sm:p-6 text-left text-white cursor-pointer min-h-[11.5rem] lg:min-h-[12.5rem]" style={{ background: 'linear-gradient(100deg,#2E1454,#4B2380 55%,#6B3FA8)' }}>
-            <CardArt art={{ src: imgInterlinear }} opacity={1} posicao="center" veil="linear-gradient(90deg,rgba(38,14,74,0.62) 0%,rgba(64,28,112,0.28) 34%,rgba(64,28,112,0.02) 54%,rgba(64,28,112,0) 66%)" />
+            <CardArt art={{ src: imgInterlinear }} opacity={1} posicao="center 55%" veil="linear-gradient(90deg,rgba(38,14,74,0.62) 0%,rgba(64,28,112,0.28) 34%,rgba(64,28,112,0.02) 54%,rgba(64,28,112,0) 66%)" />
             <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.55)' }}>
             <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]">Ferramentas</p>
             <h3 className="dalet-home-serif text-[1.65rem] lg:text-[1.8rem] leading-tight font-semibold mt-2">Bíblia Interlinear</h3>
@@ -675,10 +675,13 @@ export default function InicioModule({
         </section>
         )}
 
-        {/* Biblioteca ilustrada: prateleiras para ler */}
+        {/* Biblioteca ilustrada: prateleiras para ler — imagem de
+            biblioteca no padrão pintura clássica sóbria (20 dez 2026
+            às 02:13), no lugar do códice aberto, para não repetir o
+            livro dos balões vizinhos. */}
         <section id="inicio-biblioteca" aria-label="Biblioteca" className="scroll-mt-28">
           <button type="button" onClick={() => onNavigateModule('biblioteca-biblica', abrirLeitura())} className="dalet-home-vivid-card relative w-full overflow-hidden rounded-[1.75rem] p-6 sm:p-8 text-left text-white cursor-pointer" style={{ background: 'linear-gradient(100deg,#0B3A3A,#12524C 55%,#1B7A6B)' }}>
-            <CardArt art={ART.codex} opacity={1} posicao="82% center" veil="linear-gradient(90deg,rgba(6,42,40,0.70) 0%,rgba(10,66,60,0.34) 34%,rgba(10,66,60,0.02) 54%,rgba(10,66,60,0) 66%)" />
+            <CardArt art={{ src: imgBiblioteca }} opacity={1} posicao="center 48%" veil="linear-gradient(90deg,rgba(6,42,40,0.70) 0%,rgba(10,66,60,0.34) 34%,rgba(10,66,60,0.02) 54%,rgba(10,66,60,0) 66%)" />
             <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.55)' }}>
               <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]">Biblioteca</p>
               <h3 className="dalet-home-serif text-2xl font-semibold mt-1">Prateleiras para ler</h3>
