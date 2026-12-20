@@ -7688,3 +7688,18 @@ Preparado localmente, sem publicar, a pedido de Genildo.
 - Arquivos texto desta publicação: `src/dalet/modules/InicioModule.tsx`, `src/dalet/components/DaletNavigationMenu.tsx`, `scripts/check-modo-app.ts` e este registro. Sem binários, `.env`, chaves, `node_modules`, `dist`, prints ou `package-lock`.
 - **Plano de volta:** se não funcionar, voltar ao estado publicado `7f59f89` (reverter esta etapa e republicar esse estado), sem tocar em dados nem funções.
 - **Limite honesto:** publicação verificada por código/HTTP e deploy; sem prova no celular e na web de Genildo.
+
+## Tela inicial — imagens de Para hoje até o fim (20 dez 2026 às 15:13 -03, LOCAL aguardando aprovação)
+
+- Pedido de Genildo com 4 prints: imagens da faixa do módulo Para hoje até o final fora do padrão da aplicação; recriar todas, sem duplicar, cada uma tendo tudo a ver com o assunto. LOCAL, aguardando aprovação — nada enviado, sem commit, deploy, SQL ou gasto. Publicado segue `926ad02`; plano de volta a esse estado.
+- Inventário e recriação: 39 imagens `-v4` novas em `src/assets/images/` — Para hoje 8 (Bíblia, Descobrir, Pesquisa, Caderno, Ouvir, Morfologia, Biblioteca e Assistente do Simples), No original 14 fundos distintos um por palavra do carrossel, Quiz 3 níveis, Sua semana 1, Descobrir 7 passagens, Retome 4 e Em preparação 2 (Comunidade/Cursos). Pintura clássica sóbria, tons naturais, luz suave, sem texto legível, conferidas visualmente uma a uma. Palavra de hoje fica antes da faixa pedida e não foi mexida.
+- Créditos das artes externas substituídas retirados dos cartões da faixa; nenhum crédito falso. Só visual: informações, funções, destinos e carrosséis intactos. Amostras por módulo em `~/workspace/amostra-inicial-faixa-1.jpg` a `-5.jpg` (folhas visuais, não capturas).
+- Arquivos texto: `src/dalet/modules/InicioModule.tsx`, `src/dalet/components/QuizBiblico.tsx`, `scripts/check-modo-app.ts` e este registro, mais os 39 binários `-v4`. As artes antigas eram externas (Wikimedia), sem arquivo no GitHub para ficar órfão nesta faixa.
+- Limite: sem prova no celular/web de Genildo.
+
+## Tela inicial — aprovação para publicar imagens -v4 (20 dez 2026 às 15:17 -03)
+
+- Genildo aprovou publicar em 20 dez 2026 às 15:17 -03 as 39 imagens `-v4` da tela inicial (faixa do módulo Para hoje até o final, sem duplicar, cada uma coerente com o assunto), preparadas às 15:13 do mesmo dia. As 39 imagens já subiram ao GitHub em `814cf28` sobre o estado publicado `926ad02`; topo remoto da `main` conferido em `814cf28` antes do envio dos arquivos texto e `npm run check` inteiro verde na cópia `~/workspace/dalet-tempos-lote7` (confirmação dele ciente do risco sobre a cópia às 20:26 de 19 dez 2026).
+- Arquivos texto desta publicação, em lotes pequenos: `src/dalet/modules/InicioModule.tsx`, `src/dalet/components/QuizBiblico.tsx`, `scripts/check-modo-app.ts` e este registro. Sem binários novos, `.env`, chaves, `node_modules`, `dist`, prints ou `package-lock`; imagens antigas **não** remover nesta etapa.
+- **Plano de volta:** se não funcionar, voltar ao estado publicado `926ad02` (reverter esta etapa e republicar esse estado), sem tocar em dados nem funções.
+- **Limite honesto:** publicação verificada por código/HTTP e deploy; sem prova no celular e na web de Genildo.
