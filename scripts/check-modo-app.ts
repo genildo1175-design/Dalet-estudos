@@ -579,13 +579,14 @@ check(
   'inicial aprovada: lateral verde-oliva em degradê vivo, Dalet ד, Página Inicial em pílula verde viva',
   inicioCssFonte.includes('#3A5F1B') &&
     inicioCssFonte.includes('#1A380B') &&
-    navFonte.includes('width={72}') &&
+    navFonte.includes('width={60} height={60}') &&
+    !navFonte.includes('width={72}') &&
     navFonte.includes('ESTUDOS') &&
     navFonte.includes('Página Inicial') &&
     navFonte.includes('#57A639') &&
     navFonte.includes('Navegação independente') &&
     navFonte.includes('Conheça a Palavra de Deus em profundidade') &&
-    navFonte.includes('inicio-biblia-amanhecer.webp'),
+    navFonte.includes('inicio-biblia-amanhecer-v2.webp'),
 );
 check(
   'inicial aprovada: itens e ícones dourados da lateral, sem contagem e sem duplicar a troca de modo',
@@ -605,7 +606,7 @@ check(
 );
 check(
   'inicial aprovada: topbar é paisagem por trás de toda a barra, sem pílula, altura e círculos da imagem',
-  inicioCssFonte.includes('inicio-paisagem-amanhecer.webp') &&
+  inicioCssFonte.includes('inicio-paisagem-amanhecer-v2.webp') &&
     !inicioCssFonte.includes('dalet-topbar-inicio-pill') &&
     !headerFonte.includes('dalet-topbar-inicio-pill') &&
     headerFonte.includes("visualInicio ? 'h-[72px] lg:h-[92px]' : 'h-16'") &&
@@ -621,9 +622,9 @@ check(
 );
 check(
   'inicial aprovada: hero cruz/amanhecer à direita, continuar Bíblia verde, descobrir pergaminhos azul',
-  inicioFonte.includes('inicio-hero-cruz-amanhecer.webp') &&
-    inicioFonte.includes('inicio-continuar-biblia-verde.webp') &&
-    inicioFonte.includes('inicio-descobrir-pergaminhos-azul.webp') &&
+  inicioFonte.includes('inicio-hero-cruz-amanhecer-v2.webp') &&
+    inicioFonte.includes('inicio-continuar-biblia-verde-v2.webp') &&
+    inicioFonte.includes('inicio-descobrir-pergaminhos-azul-v2.webp') &&
     !inicioFonte.includes('evento-ultima-semana.webp') &&
     !inicioFonte.includes('evento-esdras-lei.webp') &&
     !inicioFonte.includes('registro-das-familias.webp'),
@@ -637,8 +638,8 @@ check(
 );
 check(
   'inicial aprovada: balões vinho Strong e roxo Interlinear depois, sem duplicar nos atalhos',
-  inicioFonte.includes('inicio-strong-biblia-vinho.webp') &&
-    inicioFonte.includes('inicio-interlinear-pergaminho-roxo.webp') &&
+  inicioFonte.includes('inicio-strong-biblia-vinho-v2.webp') &&
+    inicioFonte.includes('inicio-interlinear-pergaminho-roxo-v2.webp') &&
     inicioFonte.includes('Estudos avançados') &&
     inicioFonte.includes('Dicionário Strong') &&
     inicioFonte.includes('Bíblia Interlinear') &&
@@ -734,7 +735,7 @@ check(
   inicioFonte.includes('Matéria de capa') &&
     inicioFonte.includes('Retome a leitura de hoje') &&
     inicioFonte.includes('dalet-revista-capa') &&
-    inicioFonte.includes('inicio-hero-cruz-amanhecer.webp') &&
+    inicioFonte.includes('inicio-hero-cruz-amanhecer-v2.webp') &&
     inicioFonte.includes('Continuar em {continueLabel}') &&
     !inicioFonte.includes('A cruz no alto da montanha') &&
     !inicioFonte.includes('Ler matéria de capa'),
@@ -792,7 +793,8 @@ check(
   'correções 00:56: lateral mais fina, fontes menores e letra Dalet menor',
   navFonte.includes("visualInicio ? 'w-[224px]'") &&
     !navFonte.includes("visualInicio ? 'w-[268px]'") &&
-    navFonte.includes('width={72}') &&
+    navFonte.includes('width={60} height={60}') &&
+    !navFonte.includes('width={72}') &&
     navFonte.includes('text-[1.9rem]') &&
     navFonte.includes("text-[13.5px]'") &&
     navFonte.includes('text-[13px]') &&
@@ -812,7 +814,8 @@ check(
 check(
   'correções 00:56: lateral recolhida com ícones visíveis, contraste e toque, Dalet visível',
   navFonte.includes("collapsed ? 'w-[64px]'") &&
-    navFonte.includes('width={36} height={36}') &&
+    navFonte.includes('width={30} height={30}') &&
+    !navFonte.includes('width={36} height={36}') &&
     navFonte.includes("visualInicio ? 20 : 17") &&
     navFonte.includes("'text-[#E8C476] hover:bg-white/12 hover:text-white'") &&
     navFonte.includes("'rounded-full text-white hover:bg-white/12'") &&
@@ -843,14 +846,66 @@ check(
     decidirRolagemCarrossel({ deltaX: 0, deltaY: 3, deltaMode: 1, ctrlKey: false, scrollLeft: 200, scrollWidth: 1200, clientWidth: 600 }) === 48,
 );
 check(
-  'correções 00:56: margens laterais menores na inicial, sem rolagem horizontal',
+  'inicial 01:41: área de trabalho afastada só um pouco das margens, sem rolagem horizontal',
   centralFonte.includes("activeModule.id === 'inicio'") &&
     centralFonte.includes("'max-w-none px-0 pt-0 pb-0'") &&
-    inicioFonte.includes('p-3 sm:p-5 lg:px-6 lg:py-6') &&
-    inicioFonte.includes('max-w-[1600px]') &&
+    inicioFonte.includes('p-3 sm:p-5 lg:px-10 xl:px-12 lg:py-6') &&
+    inicioFonte.includes('max-w-[1480px]') &&
+    !inicioFonte.includes('max-w-[1600px]') &&
+    !inicioFonte.includes('max-w-[1320px]') &&
+    !inicioFonte.includes('lg:px-16') &&
+    !inicioFonte.includes('xl:px-24') &&
+    !inicioFonte.includes('lg:px-6 lg:py-6') &&
     inicioFonte.includes('overflow-x-clip') &&
     !inicioFonte.includes('-m-4 sm:-m-6 lg:-m-8'),
 );
 
+
+// Inicial no padrão das Genealogias (imagem aprovada por Genildo em
+// 20 dez 2026 às 01:28): as 7 imagens recriadas (-v2) e a área de
+// trabalho afastada das margens. Só visual; carrosséis com rodinha,
+// lateral fina/recolhida, balões baixos, tom natural, retorno
+// visível e sem bonequinho seguem provados nas verificações acima.
+check(
+  'inicial 01:28: as 7 imagens recriadas -v2 ligadas, nenhuma antiga na inicial',
+  inicioFonte.includes('inicio-hero-cruz-amanhecer-v2.webp') &&
+    inicioFonte.includes('inicio-continuar-biblia-verde-v2.webp') &&
+    inicioFonte.includes('inicio-descobrir-pergaminhos-azul-v2.webp') &&
+    inicioFonte.includes('inicio-strong-biblia-vinho-v2.webp') &&
+    inicioFonte.includes('inicio-interlinear-pergaminho-roxo-v2.webp') &&
+    inicioCssFonte.includes('inicio-paisagem-amanhecer-v2.webp') &&
+    navFonte.includes('inicio-biblia-amanhecer-v2.webp') &&
+    !/inicio-(hero-cruz-amanhecer|continuar-biblia-verde|descobrir-pergaminhos-azul|strong-biblia-vinho|interlinear-pergaminho-roxo|paisagem-amanhecer|biblia-amanhecer)\.webp/.test(inicioFonte + inicioCssFonte + navFonte),
+);
+check(
+  'inicial 01:41: respiro lateral moderado (40/48px, teto 1480px), celular sem apertar',
+  inicioFonte.includes('p-3 sm:p-5 lg:px-10 xl:px-12') &&
+    inicioFonte.includes('max-w-[1480px] mx-auto') &&
+    inicioFonte.includes('overflow-x-clip') &&
+    !inicioFonte.includes('max-w-[1600px]') &&
+    !inicioFonte.includes('max-w-[1320px]'),
+);
+check(
+  'inicial 01:28: artes clássicas mantidas com crédito, Biblioteca sem repetir o Jerônimo do Caderno',
+  inicioFonte.includes('domínio público') &&
+    inicioFonte.includes('ART.codex') &&
+    inicioFonte.includes('Códice Sinaítico, British Library · domínio público') &&
+    inicioFonte.includes("label: 'Caderno'") &&
+    inicioFonte.includes('ART_CARDS.map') &&
+    inicioFonte.includes('SHORTCUTS.filter'),
+);
+
+check(
+  'inicial 01:43: letra Dalet um pouco menor (60px expandida, 30px recolhida), resto da lateral intacto',
+  navFonte.includes('width={60} height={60}') &&
+    navFonte.includes('width={30} height={30}') &&
+    !navFonte.includes('width={72}') &&
+    !navFonte.includes('width={36}') &&
+    navFonte.includes("visualInicio ? 'w-[224px]'") &&
+    navFonte.includes("collapsed ? 'w-[64px]'") &&
+    navFonte.includes('text-[1.9rem]') &&
+    navFonte.includes('tracking-[0.34em]') &&
+    simboloFonte.includes('M29 9 C23 12 19.5 18 19.5 25'),
+);
 
 console.log(`\nmodo-app: ${passed} verificações aprovadas`);

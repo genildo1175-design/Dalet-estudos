@@ -12,7 +12,7 @@ import { DaletBrandMark } from '../ui/DaletBrandMark';
 import { DaletSymbol } from '../ui/DaletSymbol';
 import { DaletIcon } from '../ui/DaletIcons';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
-import bibliaAmanhecer from '../../assets/images/inicio-biblia-amanhecer.webp';
+import bibliaAmanhecer from '../../assets/images/inicio-biblia-amanhecer-v2.webp';
 
 interface DaletNavigationMenuProps {
   activeModuleId: DaletModuleId;
@@ -453,10 +453,10 @@ export function DaletNavigationMenu({
         >
           {visualInicio ? (
             collapsed ? (
-              <DaletSymbol size="lg" tone="ivory" framed={false} width={36} height={36} aria-hidden="true" />
+              <DaletSymbol size="lg" tone="ivory" framed={false} width={30} height={30} aria-hidden="true" />
             ) : (
               <>
-                <DaletSymbol size="xl" tone="ivory" framed={false} width={72} height={72} aria-hidden="true" />
+                <DaletSymbol size="xl" tone="ivory" framed={false} width={60} height={60} aria-hidden="true" />
                 <span className="font-dalet-display text-[1.9rem] leading-none font-semibold text-white">Dalet</span>
                 <span className="mt-0.5 text-[0.72rem] font-bold tracking-[0.34em] text-[#E8C476]">ESTUDOS</span>
               </>
