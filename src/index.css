@@ -23,3 +23,21 @@
 @media (prefers-reduced-motion: reduce) {
   .dalet-atlas-popup { animation: none; }
 }
+
+/* Texto bíblico em duas colunas como livro digital (20 dez 2026).
+   Só a lista de versículos entra nas colunas; cartões, ferramentas,
+   painéis e navegação ficam fora. A regra olha a largura da área do
+   texto (consulta de contêiner), não a da tela: em painel estreito
+   do Workspace ou celular em pé, fica uma coluna para não apertar,
+   sem apagar a escolha salva. A leitura segue da esquerda para a
+   direita e a rolagem continua a mesma — sem virar página fingida. */
+@container (min-width: 700px) {
+  .dalet-reader-two-columns {
+    column-count: 2;
+    column-gap: 2.75rem;
+    column-rule: 1px solid var(--dalet-border);
+  }
+  .dalet-reader-two-columns > * {
+    break-inside: avoid;
+  }
+}

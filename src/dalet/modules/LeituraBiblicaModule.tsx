@@ -2660,7 +2660,9 @@ export default function LeituraBiblicaModule({
         className={`mx-auto mt-3 w-full space-y-3 ${
           displayPrefs.textAlignment === 'justificado'
             ? 'max-w-none px-2 sm:px-3 lg:px-4'
-            : 'max-w-[800px] px-4 sm:px-6 lg:px-0'
+            : displayPrefs.twoColumns
+              ? 'max-w-[1080px] px-4 sm:px-6 lg:px-4'
+              : 'max-w-[800px] px-4 sm:px-6 lg:px-0'
         }`}
         style={
           {
@@ -2829,6 +2831,7 @@ export default function LeituraBiblicaModule({
         headingSpacingPercent={displayPrefs.headingSpacingPercent}
         cleanReading={displayPrefs.cleanReading}
         lineHeight={displayPrefs.lineSpacingValue}
+        twoColumns={displayPrefs.twoColumns}
         interlinearEnabled={recursos.interlinear && displayPrefs.interlinear}
         interlinearStatus={
           !recursos.interlinear || !displayPrefs.interlinear
