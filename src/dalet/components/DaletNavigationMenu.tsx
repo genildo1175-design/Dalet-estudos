@@ -453,10 +453,10 @@ export function DaletNavigationMenu({
         >
           {visualInicio ? (
             collapsed ? (
-              <DaletSymbol size="lg" tone="ivory" framed={false} width={26} height={26} aria-hidden="true" />
+              <DaletSymbol size="lg" tone="ivory" framed={false} width={22} height={22} aria-hidden="true" />
             ) : (
               <>
-                <DaletSymbol size="xl" tone="ivory" framed={false} width={52} height={52} aria-hidden="true" />
+                <DaletSymbol size="xl" tone="ivory" framed={false} width={44} height={44} aria-hidden="true" />
                 <span className="font-dalet-display text-[1.9rem] leading-none font-semibold text-white">Dalet</span>
                 <span className="mt-0.5 text-[0.72rem] font-bold tracking-[0.34em] text-[#E8C476]">ESTUDOS</span>
               </>
