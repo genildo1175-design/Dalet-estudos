@@ -111,6 +111,13 @@ export interface ReaderDisplayPrefs {
    * continua possível nos dois modos.
    */
   interlinearAlwaysOpen: boolean;
+  /**
+   * Texto bíblico em duas colunas, como livro digital (20 dez
+   * 2026). Desligado por padrão; a escolha fica salva neste
+   * aparelho. Em área estreita a tela mantém uma coluna para não
+   * apertar o texto, sem apagar a escolha.
+   */
+  twoColumns: boolean;
 }
 
 export const READER_DISPLAY_PREFS_KEY = 'dalet_reader_display_prefs_v1';
@@ -136,6 +143,7 @@ export const DEFAULT_READER_DISPLAY_PREFS: ReaderDisplayPrefs = {
   interlinearMorphology: false,
   interlinearStrong: true,
   interlinearAlwaysOpen: true,
+  twoColumns: false,
 };
 
 /**
@@ -498,6 +506,7 @@ export function sanitizeReaderDisplayPrefs(raw: unknown): ReaderDisplayPrefs {
     interlinearMorphology: value.interlinearMorphology === true,
     interlinearStrong: value.interlinearStrong !== false,
     interlinearAlwaysOpen: value.interlinearAlwaysOpen !== false,
+    twoColumns: value.twoColumns === true,
   };
 }
 

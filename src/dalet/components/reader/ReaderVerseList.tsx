@@ -195,6 +195,8 @@ export interface ReaderVerseListProps {
   cleanReading: boolean;
   /** Altura da linha escolhida no menu Aa (1,4–2,2). */
   lineHeight: number;
+  /** Duas colunas como livro digital (menu Aa); estreito fica uma. */
+  twoColumns: boolean;
   /** Botão do original (א/α) ligado: faixa interlinear sob cada versículo. */
   interlinearEnabled: boolean;
   interlinearStatus: 'idle' | 'loading' | ReaderInterlinearStatus;
@@ -261,6 +263,7 @@ export function ReaderVerseList({
   headingSpacingPercent,
   cleanReading,
   lineHeight,
+  twoColumns,
   interlinearEnabled,
   interlinearStatus,
   interlinearTokensByVerse,
@@ -503,7 +506,7 @@ export function ReaderVerseList({
       {/* Área principal sempre centrada no texto bíblico — espaço máximo para leitura */}
       <div className="grid grid-cols-1 items-start">
         {/* Folha editorial do texto bíblico sem cabeçalho repetido acima */}
-        <article className="w-full pb-6 pt-1 sm:pb-7 lg:pb-8">
+        <article className="@container w-full pb-6 pt-1 sm:pb-7 lg:pb-8">
           {showInterlinear && !loadingChapter && !chapterError && (
             <>
               {interlinearStatus === 'loading' && (
@@ -533,7 +536,7 @@ export function ReaderVerseList({
             </>
           )}
           {/* Lista integral dos versículos em coluna ampla e numeração discreta à esquerda */}
-          <div className={`pb-4 ${verseDensityClasses.list}`}>
+          <div className={`pb-4 ${verseDensityClasses.list} ${twoColumns ? 'dalet-reader-two-columns' : ''}`}>
             {loadingChapter ? (
               <div className="py-12 text-center text-sm text-[var(--dalet-ink-muted)]">
                 Carregando {currentBook.name} {currentChapter} ({currentEdition.code})...

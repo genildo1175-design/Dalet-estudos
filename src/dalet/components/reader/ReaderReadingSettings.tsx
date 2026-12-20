@@ -590,6 +590,12 @@ export function ReaderReadingSettings({
         </div>
         <div>
           <SwitchRow
+            title="Texto em duas colunas"
+            description="Como livro digital; em tela estreita fica uma coluna para não apertar."
+            checked={prefs.twoColumns}
+            onChange={(next) => onChangePrefs({ twoColumns: next })}
+          />
+          <SwitchRow
             title="Leitura limpa"
             description={
               modoSimples
