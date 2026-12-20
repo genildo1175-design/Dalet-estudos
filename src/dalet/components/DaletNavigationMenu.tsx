@@ -149,7 +149,7 @@ export function DaletNavigationMenu({
           title={isCompact ? 'Início' : undefined}
           className={`w-full flex items-center gap-3 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C476] ${
             visualInicio
-              ? 'min-h-[44px] rounded-full px-3.5 py-2 text-[13.5px]'
+              ? 'min-h-[44px] rounded-full px-3.5 py-2 text-[13px]'
               : 'min-h-[40px] rounded-md px-3 py-2 text-sm'
           } ${isCompact ? 'justify-center px-2' : ''} ${
             isHomeActive
@@ -273,7 +273,7 @@ export function DaletNavigationMenu({
                         <DaletIcon name={category.iconName} size={visualInicio ? 18 : 13} />
                       )}
                     </span>
-                    <span className={`truncate whitespace-nowrap ${visualInicio ? 'text-[13.5px] font-semibold tracking-normal' : 'text-xs font-semibold tracking-[0.04em]'}`}>
+                    <span className={`truncate whitespace-nowrap ${visualInicio ? 'text-[13px] font-semibold tracking-normal' : 'text-xs font-semibold tracking-[0.04em]'}`}>
                       {category.title}
                     </span>
                   </span>
@@ -310,7 +310,7 @@ export function DaletNavigationMenu({
                           aria-current={isItemActive ? 'page' : undefined}
                           className={`w-full flex items-center gap-2.5 text-left transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C476] ${
                             visualInicio
-                              ? 'min-h-[40px] rounded-full px-3 py-1.5 text-[13px]'
+                              ? 'min-h-[40px] rounded-full px-3 py-1.5 text-[12.5px]'
                               : 'min-h-[36px] rounded-md px-2.5 py-1.5 text-[13px]'
                           } ${
                             isItemActive
@@ -453,10 +453,10 @@ export function DaletNavigationMenu({
         >
           {visualInicio ? (
             collapsed ? (
-              <DaletSymbol size="lg" tone="ivory" framed={false} width={30} height={30} aria-hidden="true" />
+              <DaletSymbol size="lg" tone="ivory" framed={false} width={26} height={26} aria-hidden="true" />
             ) : (
               <>
-                <DaletSymbol size="xl" tone="ivory" framed={false} width={60} height={60} aria-hidden="true" />
+                <DaletSymbol size="xl" tone="ivory" framed={false} width={52} height={52} aria-hidden="true" />
                 <span className="font-dalet-display text-[1.9rem] leading-none font-semibold text-white">Dalet</span>
                 <span className="mt-0.5 text-[0.72rem] font-bold tracking-[0.34em] text-[#E8C476]">ESTUDOS</span>
               </>

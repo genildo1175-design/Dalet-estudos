@@ -579,8 +579,9 @@ check(
   'inicial aprovada: lateral verde-oliva em degradê vivo, Dalet ד, Página Inicial em pílula verde viva',
   inicioCssFonte.includes('#3A5F1B') &&
     inicioCssFonte.includes('#1A380B') &&
-    navFonte.includes('width={60} height={60}') &&
+    navFonte.includes('width={52} height={52}') &&
     !navFonte.includes('width={72}') &&
+    !navFonte.includes('width={60}') &&
     navFonte.includes('ESTUDOS') &&
     navFonte.includes('Página Inicial') &&
     navFonte.includes('#57A639') &&
@@ -621,9 +622,9 @@ check(
     !inicioCssFonte.includes('background-size: 100% 13rem'),
 );
 check(
-  'inicial aprovada: hero cruz/amanhecer à direita, continuar Bíblia verde, descobrir pergaminhos azul',
+  'inicial: hero cruz/amanhecer, continuar caminho verde (02:13), descobrir pergaminhos azul mantido',
   inicioFonte.includes('inicio-hero-cruz-amanhecer-v2.webp') &&
-    inicioFonte.includes('inicio-continuar-biblia-verde-v2.webp') &&
+    inicioFonte.includes('inicio-continuar-caminho-verde-v3.webp') &&
     inicioFonte.includes('inicio-descobrir-pergaminhos-azul-v2.webp') &&
     !inicioFonte.includes('evento-ultima-semana.webp') &&
     !inicioFonte.includes('evento-esdras-lei.webp') &&
@@ -637,9 +638,9 @@ check(
     inicioFonte.includes('openDiscoverSearch(searchQuery)'),
 );
 check(
-  'inicial aprovada: balões vinho Strong e roxo Interlinear depois, sem duplicar nos atalhos',
-  inicioFonte.includes('inicio-strong-biblia-vinho-v2.webp') &&
-    inicioFonte.includes('inicio-interlinear-pergaminho-roxo-v2.webp') &&
+  'inicial: balões Strong chave vinho e Interlinear colunas roxo (02:13), sem duplicar nos atalhos',
+  inicioFonte.includes('inicio-strong-chave-vinho-v3.webp') &&
+    inicioFonte.includes('inicio-interlinear-colunas-roxo-v3.webp') &&
     inicioFonte.includes('Estudos avançados') &&
     inicioFonte.includes('Dicionário Strong') &&
     inicioFonte.includes('Bíblia Interlinear') &&
@@ -790,14 +791,16 @@ check(
     inicioCssFonte.includes('rgba(24, 38, 20, 0.10)'),
 );
 check(
-  'correções 00:56: lateral mais fina, fontes menores e letra Dalet menor',
+  'lateral mais fina (00:56), fontes e letra Dalet um degrau menores (02:13)',
   navFonte.includes("visualInicio ? 'w-[224px]'") &&
     !navFonte.includes("visualInicio ? 'w-[268px]'") &&
-    navFonte.includes('width={60} height={60}') &&
+    navFonte.includes('width={52} height={52}') &&
     !navFonte.includes('width={72}') &&
+    !navFonte.includes('width={60}') &&
     navFonte.includes('text-[1.9rem]') &&
-    navFonte.includes("text-[13.5px]'") &&
-    navFonte.includes('text-[13px]') &&
+    !navFonte.includes('text-[13.5px]') &&
+    navFonte.includes("text-[13px]'") &&
+    navFonte.includes('text-[12.5px]') &&
     !navFonte.includes('text-[15.5px]') &&
     !navFonte.includes('text-[14.5px]'),
 );
@@ -812,10 +815,11 @@ check(
     inicioFonte.includes('Abrir a interlinear'),
 );
 check(
-  'correções 00:56: lateral recolhida com ícones visíveis, contraste e toque, Dalet visível',
+  'lateral recolhida com ícones visíveis, contraste e toque, Dalet visível (26px em 02:13)',
   navFonte.includes("collapsed ? 'w-[64px]'") &&
-    navFonte.includes('width={30} height={30}') &&
-    !navFonte.includes('width={36} height={36}') &&
+    navFonte.includes('width={26} height={26}') &&
+    !navFonte.includes('width={36}') &&
+    !navFonte.includes('width={30}') &&
     navFonte.includes("visualInicio ? 20 : 17") &&
     navFonte.includes("'text-[#E8C476] hover:bg-white/12 hover:text-white'") &&
     navFonte.includes("'rounded-full text-white hover:bg-white/12'") &&
@@ -846,14 +850,15 @@ check(
     decidirRolagemCarrossel({ deltaX: 0, deltaY: 3, deltaMode: 1, ctrlKey: false, scrollLeft: 200, scrollWidth: 1200, clientWidth: 600 }) === 48,
 );
 check(
-  'inicial 01:41: área de trabalho afastada só um pouco das margens, sem rolagem horizontal',
+  'inicial 02:13: área de trabalho afastada só um pouco mais das margens, sem rolagem horizontal',
   centralFonte.includes("activeModule.id === 'inicio'") &&
     centralFonte.includes("'max-w-none px-0 pt-0 pb-0'") &&
-    inicioFonte.includes('p-3 sm:p-5 lg:px-10 xl:px-12 lg:py-6') &&
-    inicioFonte.includes('max-w-[1480px]') &&
+    inicioFonte.includes('p-3 sm:p-5 lg:px-12 xl:px-14 lg:py-6') &&
+    inicioFonte.includes('max-w-[1440px]') &&
     !inicioFonte.includes('max-w-[1600px]') &&
+    !inicioFonte.includes('max-w-[1480px]') &&
     !inicioFonte.includes('max-w-[1320px]') &&
-    !inicioFonte.includes('lg:px-16') &&
+    !inicioFonte.includes('lg:px-10 xl:px-12') &&
     !inicioFonte.includes('xl:px-24') &&
     !inicioFonte.includes('lg:px-6 lg:py-6') &&
     inicioFonte.includes('overflow-x-clip') &&
@@ -867,22 +872,23 @@ check(
 // lateral fina/recolhida, balões baixos, tom natural, retorno
 // visível e sem bonequinho seguem provados nas verificações acima.
 check(
-  'inicial 01:28: as 7 imagens recriadas -v2 ligadas, nenhuma antiga na inicial',
+  'inicial: imagens -v2 mantidas (capa, descobrir, paisagem, Bíblia da lateral) e -v3 de 02:13 ligadas',
   inicioFonte.includes('inicio-hero-cruz-amanhecer-v2.webp') &&
-    inicioFonte.includes('inicio-continuar-biblia-verde-v2.webp') &&
+    inicioFonte.includes('inicio-continuar-caminho-verde-v3.webp') &&
     inicioFonte.includes('inicio-descobrir-pergaminhos-azul-v2.webp') &&
-    inicioFonte.includes('inicio-strong-biblia-vinho-v2.webp') &&
-    inicioFonte.includes('inicio-interlinear-pergaminho-roxo-v2.webp') &&
+    inicioFonte.includes('inicio-strong-chave-vinho-v3.webp') &&
+    inicioFonte.includes('inicio-interlinear-colunas-roxo-v3.webp') &&
     inicioCssFonte.includes('inicio-paisagem-amanhecer-v2.webp') &&
     navFonte.includes('inicio-biblia-amanhecer-v2.webp') &&
     !/inicio-(hero-cruz-amanhecer|continuar-biblia-verde|descobrir-pergaminhos-azul|strong-biblia-vinho|interlinear-pergaminho-roxo|paisagem-amanhecer|biblia-amanhecer)\.webp/.test(inicioFonte + inicioCssFonte + navFonte),
 );
 check(
-  'inicial 01:41: respiro lateral moderado (40/48px, teto 1480px), celular sem apertar',
-  inicioFonte.includes('p-3 sm:p-5 lg:px-10 xl:px-12') &&
-    inicioFonte.includes('max-w-[1480px] mx-auto') &&
+  'inicial 02:13: respiro lateral um pouco maior (48/56px, teto 1440px), celular sem apertar',
+  inicioFonte.includes('p-3 sm:p-5 lg:px-12 xl:px-14') &&
+    inicioFonte.includes('max-w-[1440px] mx-auto') &&
     inicioFonte.includes('overflow-x-clip') &&
     !inicioFonte.includes('max-w-[1600px]') &&
+    !inicioFonte.includes('max-w-[1480px]') &&
     !inicioFonte.includes('max-w-[1320px]'),
 );
 check(
@@ -896,16 +902,45 @@ check(
 );
 
 check(
-  'inicial 01:43: letra Dalet um pouco menor (60px expandida, 30px recolhida), resto da lateral intacto',
-  navFonte.includes('width={60} height={60}') &&
-    navFonte.includes('width={30} height={30}') &&
+  'inicial 02:13: letra Dalet um degrau menor (52px expandida, 26px recolhida), resto da lateral intacto',
+  navFonte.includes('width={52} height={52}') &&
+    navFonte.includes('width={26} height={26}') &&
     !navFonte.includes('width={72}') &&
+    !navFonte.includes('width={60}') &&
     !navFonte.includes('width={36}') &&
     navFonte.includes("visualInicio ? 'w-[224px]'") &&
     navFonte.includes("collapsed ? 'w-[64px]'") &&
     navFonte.includes('text-[1.9rem]') &&
     navFonte.includes('tracking-[0.34em]') &&
     simboloFonte.includes('M29 9 C23 12 19.5 18 19.5 25'),
+);
+
+// Ajustes de 20 dez 2026 às 02:13 (print de Genildo): margens um
+// pouco maiores, letra Dalet e fontes da lateral um degrau menores
+// e fim do livro repetido nos balões — caminho, pergaminhos, chave,
+// colunas e prateleiras, cada balão com motivo próprio.
+check(
+  'inicial 02:13: sem livro repetido — caminho, pergaminhos, chave, colunas e prateleiras',
+  inicioFonte.includes('inicio-continuar-caminho-verde-v3.webp') &&
+    inicioFonte.includes('inicio-descobrir-pergaminhos-azul-v2.webp') &&
+    inicioFonte.includes('inicio-strong-chave-vinho-v3.webp') &&
+    inicioFonte.includes('inicio-interlinear-colunas-roxo-v3.webp') &&
+    inicioFonte.includes('inicio-biblioteca-prateleiras-v3.webp') &&
+    inicioFonte.includes('imgBiblioteca') &&
+    !inicioFonte.includes('inicio-continuar-biblia-verde') &&
+    !inicioFonte.includes('inicio-strong-biblia-vinho') &&
+    !inicioFonte.includes('inicio-interlinear-pergaminho-roxo') &&
+    inicioFonte.includes('Prateleiras para ler'),
+);
+check(
+  'inicial 02:13: fontes da lateral só um pouco menores (13/12,5px), lateral fina e ícones mantidos',
+  navFonte.includes("text-[13px]'") &&
+    navFonte.includes('text-[12.5px]') &&
+    !navFonte.includes('text-[13.5px]') &&
+    navFonte.includes("visualInicio ? 'w-[224px]'") &&
+    navFonte.includes("collapsed ? 'w-[64px]'") &&
+    navFonte.includes('width={52} height={52}') &&
+    navFonte.includes('width={26} height={26}'),
 );
 
 console.log(`\nmodo-app: ${passed} verificações aprovadas`);
