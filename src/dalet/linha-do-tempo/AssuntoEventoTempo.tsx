@@ -12,8 +12,13 @@ import type { EventoTempo, ReferenciaBiblica, RespostaPesquisaIa } from './contr
  * botões claros e cuja escolha persiste como ele deixou:
  *
  * - popup: janela dentro da tela, sobre a linha, rolagem interna;
- * - tela cheia: enciclopédia digital, página cheia com imagem
- *   grande no topo e o texto completo bem diagramado em seções;
+ * - tela cheia: página de revista no padrão do DALET | OS TEMPOS
+ *   DE DEUS (pedido de Genildo, 19 dez 2026): barra escura
+ *   arredondada com os modos e o fechar, cabeçalho com linha fina,
+ *   selo dourado, título serifado grande e subtítulo com era e
+ *   data, a imagem do evento inteira na largura ampla (sem
+ *   laterais desfocadas e sem cortar cabeça) e a ficha em card
+ *   largo, com rótulos dourados e texto de leitura confortável;
  * - janela flutuante: janela sobre a tela, arrastável pelo título,
  *   redimensionável pela quina e minimizável, sem perder a linha
  *   atrás.
@@ -154,6 +159,43 @@ export function AssuntoEventoTempo({
     </div>
   );
 
+  // Tela cheia em formato de revista: os mesmos controles (modos e
+  // fechar, sem duplicar) dentro da barra escura arredondada do
+  // padrão das revistas, fixa no topo da rolagem da página.
+  const barraRevista = (
+    <div
+      className="sticky top-3 z-10 flex flex-wrap items-center gap-1.5 rounded-3xl border border-[#3A2E18] bg-[#14100A] px-2 py-1.5 shadow-lg"
+      role="tablist"
+      aria-label="Modo de leitura do assunto"
+    >
+      {ROTULOS_MODO.map(([id, rotulo]) => (
+        <button
+          key={id}
+          type="button"
+          role="tab"
+          aria-selected={modo === id}
+          onClick={() => trocarModo(id)}
+          className={`min-h-[44px] rounded-full border px-3.5 text-sm font-bold transition-colors cursor-pointer ${
+            modo === id
+              ? 'border-[#C69B3A] bg-[#C69B3A] text-[#14100A]'
+              : 'border-[#C69B3A]/60 text-[#DFB85C] hover:bg-white/10'
+          }`}
+        >
+          {rotulo}
+        </button>
+      ))}
+      <span className="flex-1" />
+      <button
+        type="button"
+        aria-label="Fechar assunto"
+        onClick={onFechar}
+        className="flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[#C69B3A] bg-[#C69B3A] text-xl font-bold text-[#14100A] cursor-pointer"
+      >
+        ×
+      </button>
+    </div>
+  );
+
   const conteudo = (
     <ConteudoAssunto
       evento={evento}
@@ -169,14 +211,16 @@ export function AssuntoEventoTempo({
   if (modo === 'enciclopedia') {
     return (
       <div
-        className="fixed inset-0 z-[130] flex flex-col bg-[#171208]"
+        className="fixed inset-0 z-[130] flex flex-col bg-[#FBF7EC] dark:bg-[#14100A]"
         role="dialog"
         aria-modal="true"
         aria-label={`Assunto: ${evento.titulo}`}
       >
-        {barraModos}
-        <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden bg-[#FBF7EC]">
-          {conteudo}
+        <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
+          <div className="mx-auto w-full max-w-[1440px] space-y-5 px-4 pb-6 pt-3 sm:px-5 sm:pt-4 lg:px-6">
+            {barraRevista}
+            {conteudo}
+          </div>
         </div>
       </div>
     );
@@ -256,8 +300,9 @@ export function AssuntoEventoTempo({
 
 /**
  * O assunto completo, sem truncar: imagem, título, data, resumo e
- * todas as seções. Na tela cheia vira enciclopédia: imagem grande,
- * coluna de leitura e seções com título próprio.
+ * todas as seções. Popup e janela flutuante seguem como estavam;
+ * na tela cheia o mesmo conteúdo vira página de revista, no
+ * padrão visual do DALET | OS TEMPOS DE DEUS.
  */
 function ConteudoAssunto({
   evento,
@@ -300,59 +345,230 @@ function ConteudoAssunto({
   const secao = (titulo: string, corpo: React.ReactNode) => (
     <section className={enciclopedia ? 'mt-7' : 'mt-4'}>
       <h4
-        className={`font-bold uppercase tracking-wide ${
-          enciclopedia ? 'text-sm' : 'text-[11px]'
-        }`}
-        style={{ color: cor }}
+        className={
+          enciclopedia
+            ? 'text-[11px] font-bold uppercase tracking-[0.22em] text-[#A6843E] dark:text-[#DFB85C]'
+            : 'text-[11px] font-bold uppercase tracking-wide'
+        }
+        style={enciclopedia ? undefined : { color: cor }}
       >
         {titulo}
       </h4>
       <div
-        className={`mt-1.5 leading-relaxed text-stone-800 ${
-          enciclopedia ? 'text-[17px]' : 'text-sm'
-        }`}
+        className={
+          enciclopedia
+            ? 'mt-1.5 max-w-3xl text-[15px] leading-relaxed text-[#3E463B] dark:text-[#D5DAD2]'
+            : 'mt-1.5 text-sm leading-relaxed text-stone-800'
+        }
       >
         {corpo}
       </div>
     </section>
   );
 
-  return (
-    <article className="min-w-0">
-      <figure
-        className={`relative shrink-0 overflow-hidden ${
-          enciclopedia ? 'bg-[#171208]' : ''
-        }`}
-      >
-        {enciclopedia ? (
-          /* Fundo desfocado da própria cena preenche a faixa larga;
-             a imagem inteira entra por cima, sem cortar cabeça. */
+  const acoes = (
+    <div className={enciclopedia ? 'flex flex-wrap gap-2' : 'mt-4 flex flex-wrap gap-2'}>
+      {onVerMapa ? (
+        <button
+          type="button"
+          onClick={onVerMapa}
+          className="min-h-[44px] rounded-full bg-[#2C3B24] px-4 text-sm font-bold text-white"
+        >
+          Ver no mapa
+        </button>
+      ) : null}
+      {onPesquisarIa ? (
+        <button
+          type="button"
+          onClick={() => void pesquisar()}
+          disabled={pesquisa.estado === 'buscando'}
+          aria-label={`Pesquisa por IA sobre ${evento.titulo}`}
+          className="min-h-[44px] rounded-full border border-amber-700 bg-amber-50 px-4 text-sm font-bold text-amber-900 disabled:opacity-60"
+        >
+          {pesquisa.estado === 'buscando'
+            ? 'Pesquisando…'
+            : '✦ Pesquisa por IA'}
+        </button>
+      ) : null}
+    </div>
+  );
+  const blocoPesquisa = (
+    <>
+      {pesquisa.estado === 'buscando' ? (
+        <p
+          className={`mt-3 text-sm font-medium ${
+            enciclopedia ? 'text-[#52564E] dark:text-[#C2C7C0]' : 'text-stone-600'
+          }`}
+          role="status"
+        >
+          Consultando fontes e preparando a resposta detalhada…
+        </p>
+      ) : null}
+      {pesquisa.estado === 'erro' ? (
+        <div className="mt-3 rounded-2xl border border-red-200 bg-red-50 p-3" role="alert">
+          <p className="text-sm font-medium text-red-900">{pesquisa.mensagem}</p>
+          <button
+            type="button"
+            onClick={() => void pesquisar()}
+            className="mt-2 min-h-[44px] rounded-full bg-[#2C3B24] px-4 text-sm font-bold text-white"
+          >
+            Tentar de novo
+          </button>
+        </div>
+      ) : null}
+      {pesquisa.estado === 'pronto' ? (
+        <section
+          className="mt-4 rounded-2xl border border-amber-200 bg-amber-50/70 p-4"
+          aria-label="Resposta da pesquisa por IA"
+        >
+          <div className="flex items-start gap-2">
+            <h4 className="flex-1 text-base font-bold text-stone-900">
+              {pesquisa.dados.titulo}
+            </h4>
+            <button
+              type="button"
+              aria-label="Fechar resposta da pesquisa por IA"
+              onClick={() => setPesquisa({ estado: 'parado' })}
+              className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border border-stone-300 bg-white text-lg font-bold text-stone-800"
+            >
+              ×
+            </button>
+          </div>
+          <p className="mt-1 text-[11px] font-bold uppercase tracking-wide text-amber-800">
+            {pesquisa.dados.selo}
+          </p>
+          <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-stone-800">
+            {pesquisa.dados.resposta}
+          </p>
+          {pesquisa.dados.pontos.length > 0 ? (
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-stone-800">
+              {pesquisa.dados.pontos.map((ponto) => (
+                <li key={ponto}>{ponto}</li>
+              ))}
+            </ul>
+          ) : null}
+          {pesquisa.dados.limites ? (
+            <p className="mt-3 text-sm italic leading-relaxed text-stone-600">
+              {pesquisa.dados.limites}
+            </p>
+          ) : null}
+          {pesquisa.dados.fontes.length > 0 ? (
+            <p className="mt-3 text-sm text-stone-700">
+              Fontes consultadas:{' '}
+              {pesquisa.dados.fontes.map((fonte, indice) => (
+                <span key={fonte.url}>
+                  {indice > 0 ? ' · ' : ''}
+                  <a
+                    href={fonte.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-semibold text-emerald-800 underline"
+                  >
+                    {fonte.titulo}
+                  </a>
+                </span>
+              ))}
+            </p>
+          ) : null}
+        </section>
+      ) : null}
+    </>
+  );
+  const secoes = (
+    <>
+      {secao('O que aconteceu', <p>{evento.detalhe}</p>)}
+      {evento.curiosidades
+        ? secao('Detalhe e curiosidades', <p>{evento.curiosidades}</p>)
+        : null}
+      {evento.simultaneo ? secao('Ao mesmo tempo', <p>{evento.simultaneo}</p>) : null}
+      {evento.guerra ? secao('Guerra', <p>{evento.guerra}</p>) : null}
+      {evento.profecia ? secao('Profecia', <p>{evento.profecia}</p>) : null}
+      {evento.pessoas.length > 0
+        ? secao('Pessoas', <p>{evento.pessoas.join(', ')}</p>)
+        : null}
+      {evento.lugares.length > 0
+        ? secao(
+            'Lugares',
+            <p>{evento.lugares.map((lugar) => lugar.nome).join(', ')}</p>,
+          )
+        : null}
+      {evento.referencias.length > 0
+        ? secao(
+            'Referências',
+            <span className="flex flex-wrap gap-2">
+              {evento.referencias.map((referencia) => (
+                <button
+                  key={`${referencia.bookId}-${referencia.chapter}-${referencia.verse}-${referencia.rotulo}`}
+                  type="button"
+                  onClick={() => onAbrirVersiculo(referencia, evento.titulo)}
+                  className="min-h-[44px] rounded-full bg-emerald-800 px-3 text-sm font-bold text-white"
+                >
+                  {referencia.rotulo} no Leitor
+                </button>
+              ))}
+            </span>,
+          )
+        : null}
+    </>
+  );
+
+  if (enciclopedia) {
+    // Página de revista: cabeçalho da referência, imagem inteira
+    // na largura ampla e a ficha em card largo. As classes são as
+    // mesmas do DALET | OS TEMPOS DE DEUS (TemposDeDeusRevista e
+    // CalendarWorkspaceView), copiadas sem importar a revista.
+    return (
+      <article className="min-w-0 space-y-5">
+        <header className="border-y-2 border-[#1E241C] py-4 text-center dark:border-[#F0EDE4]">
+          <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#A6843E] dark:text-[#DFB85C]">
+            Revista eletrônica de estudos bíblicos
+          </p>
+          <h3 className="mt-1 font-serif text-[30px] font-semibold leading-tight tracking-tight text-[#1E241C] dark:text-[#F0EDE4] sm:text-[44px]">
+            {evento.titulo}
+          </h3>
+          <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#A6843E] dark:text-[#DFB85C]">
+            {tituloEra} · {rotuloDataEvento(evento)}
+            {evento.fonteHistorica ? ' · fonte histórica' : ''}
+          </p>
+          <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-[#52564E] dark:text-[#C2C7C0]">
+            {evento.resumo}
+          </p>
+        </header>
+        <figure className="overflow-hidden rounded-2xl border border-[#E5E3DC] bg-white dark:border-[#323B36] dark:bg-[#1D2320]">
+          {/* Imagem inteira, na proporção dela, ocupando a largura
+              ampla: sem laterais desfocadas e sem cortar cabeça. */}
           <img
             src={imagemDoEvento(evento)}
-            alt=""
-            aria-hidden="true"
+            alt={`Ilustração da era ${tituloEra}: ${evento.titulo}`}
             loading="eager"
             decoding="async"
-            className="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-xl"
-            style={{ objectPosition: focoDoEvento(evento) }}
+            className="block h-auto w-full object-contain"
           />
-        ) : null}
+        </figure>
+        <div className="overflow-hidden rounded-2xl border border-[#E5E3DC] bg-white dark:border-[#323B36] dark:bg-[#1D2320]">
+          <div className="p-5 sm:p-6">
+            {onVerMapa || onPesquisarIa ? acoes : null}
+            {blocoPesquisa}
+            {secoes}
+          </div>
+        </div>
+      </article>
+    );
+  }
+
+  return (
+    <article className="min-w-0">
+      <figure className="relative shrink-0 overflow-hidden">
         <img
           src={imagemDoEvento(evento)}
           alt={`Ilustração da era ${tituloEra}: ${evento.titulo}`}
           loading="eager"
           decoding="async"
-          className={`relative w-full ${
-            enciclopedia
-              ? 'h-[38dvh] min-h-[240px] object-contain'
-              : 'h-[212px] object-cover sm:h-[252px]'
-          }`}
+          className="relative h-[212px] w-full object-cover sm:h-[252px]"
           style={{ objectPosition: focoDoEvento(evento) }}
         />
       </figure>
-      <div
-        className={`mx-auto min-w-0 px-4 pb-6 ${enciclopedia ? 'max-w-[760px] sm:px-6' : ''}`}
-      >
+      <div className="mx-auto min-w-0 px-4 pb-6">
         <p
           className="pt-4 text-[11px] font-bold uppercase tracking-wide"
           style={{ color: cor }}
@@ -360,152 +576,15 @@ function ConteudoAssunto({
           {tituloEra} · {rotuloDataEvento(evento)}
           {evento.fonteHistorica ? ' · fonte histórica' : ''}
         </p>
-        <h3
-          className={`mt-1 font-bold leading-snug text-stone-900 ${
-            enciclopedia ? 'text-3xl sm:text-4xl' : 'text-xl'
-          }`}
-        >
+        <h3 className="mt-1 text-xl font-bold leading-snug text-stone-900">
           {evento.titulo}
         </h3>
-        <p
-          className={`mt-2 font-medium leading-relaxed text-stone-700 ${
-            enciclopedia ? 'text-lg' : 'text-sm'
-          }`}
-        >
+        <p className="mt-2 text-sm font-medium leading-relaxed text-stone-700">
           {evento.resumo}
         </p>
-
-        <div className="mt-4 flex flex-wrap gap-2">
-          {onVerMapa ? (
-            <button
-              type="button"
-              onClick={onVerMapa}
-              className="min-h-[44px] rounded-full bg-[#2C3B24] px-4 text-sm font-bold text-white"
-            >
-              Ver no mapa
-            </button>
-          ) : null}
-          {onPesquisarIa ? (
-            <button
-              type="button"
-              onClick={() => void pesquisar()}
-              disabled={pesquisa.estado === 'buscando'}
-              aria-label={`Pesquisa por IA sobre ${evento.titulo}`}
-              className="min-h-[44px] rounded-full border border-amber-700 bg-amber-50 px-4 text-sm font-bold text-amber-900 disabled:opacity-60"
-            >
-              {pesquisa.estado === 'buscando'
-                ? 'Pesquisando…'
-                : '✦ Pesquisa por IA'}
-            </button>
-          ) : null}
-        </div>
-        {pesquisa.estado === 'buscando' ? (
-          <p className="mt-3 text-sm font-medium text-stone-600" role="status">
-            Consultando fontes e preparando a resposta detalhada…
-          </p>
-        ) : null}
-        {pesquisa.estado === 'erro' ? (
-          <div className="mt-3 rounded-2xl border border-red-200 bg-red-50 p-3" role="alert">
-            <p className="text-sm font-medium text-red-900">{pesquisa.mensagem}</p>
-            <button
-              type="button"
-              onClick={() => void pesquisar()}
-              className="mt-2 min-h-[44px] rounded-full bg-[#2C3B24] px-4 text-sm font-bold text-white"
-            >
-              Tentar de novo
-            </button>
-          </div>
-        ) : null}
-        {pesquisa.estado === 'pronto' ? (
-          <section
-            className="mt-4 rounded-2xl border border-amber-200 bg-amber-50/70 p-4"
-            aria-label="Resposta da pesquisa por IA"
-          >
-            <div className="flex items-start gap-2">
-              <h4 className="flex-1 text-base font-bold text-stone-900">
-                {pesquisa.dados.titulo}
-              </h4>
-              <button
-                type="button"
-                aria-label="Fechar resposta da pesquisa por IA"
-                onClick={() => setPesquisa({ estado: 'parado' })}
-                className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border border-stone-300 bg-white text-lg font-bold text-stone-800"
-              >
-                ×
-              </button>
-            </div>
-            <p className="mt-1 text-[11px] font-bold uppercase tracking-wide text-amber-800">
-              {pesquisa.dados.selo}
-            </p>
-            <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-stone-800">
-              {pesquisa.dados.resposta}
-            </p>
-            {pesquisa.dados.pontos.length > 0 ? (
-              <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-stone-800">
-                {pesquisa.dados.pontos.map((ponto) => (
-                  <li key={ponto}>{ponto}</li>
-                ))}
-              </ul>
-            ) : null}
-            {pesquisa.dados.limites ? (
-              <p className="mt-3 text-sm italic leading-relaxed text-stone-600">
-                {pesquisa.dados.limites}
-              </p>
-            ) : null}
-            {pesquisa.dados.fontes.length > 0 ? (
-              <p className="mt-3 text-sm text-stone-700">
-                Fontes consultadas:{' '}
-                {pesquisa.dados.fontes.map((fonte, indice) => (
-                  <span key={fonte.url}>
-                    {indice > 0 ? ' · ' : ''}
-                    <a
-                      href={fonte.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="font-semibold text-emerald-800 underline"
-                    >
-                      {fonte.titulo}
-                    </a>
-                  </span>
-                ))}
-              </p>
-            ) : null}
-          </section>
-        ) : null}
-
-        {secao('O que aconteceu', <p>{evento.detalhe}</p>)}
-        {evento.curiosidades
-          ? secao('Detalhe e curiosidades', <p>{evento.curiosidades}</p>)
-          : null}
-        {evento.simultaneo ? secao('Ao mesmo tempo', <p>{evento.simultaneo}</p>) : null}
-        {evento.guerra ? secao('Guerra', <p>{evento.guerra}</p>) : null}
-        {evento.profecia ? secao('Profecia', <p>{evento.profecia}</p>) : null}
-        {evento.pessoas.length > 0
-          ? secao('Pessoas', <p>{evento.pessoas.join(', ')}</p>)
-          : null}
-        {evento.lugares.length > 0
-          ? secao(
-              'Lugares',
-              <p>{evento.lugares.map((lugar) => lugar.nome).join(', ')}</p>,
-            )
-          : null}
-        {evento.referencias.length > 0
-          ? secao(
-              'Referências',
-              <span className="flex flex-wrap gap-2">
-                {evento.referencias.map((referencia) => (
-                  <button
-                    key={`${referencia.bookId}-${referencia.chapter}-${referencia.verse}-${referencia.rotulo}`}
-                    type="button"
-                    onClick={() => onAbrirVersiculo(referencia, evento.titulo)}
-                    className="min-h-[44px] rounded-full bg-emerald-800 px-3 text-sm font-bold text-white"
-                  >
-                    {referencia.rotulo} no Leitor
-                  </button>
-                ))}
-              </span>,
-            )
-          : null}
+        {acoes}
+        {blocoPesquisa}
+        {secoes}
       </div>
     </article>
   );
