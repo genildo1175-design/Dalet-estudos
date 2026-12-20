@@ -424,4 +424,61 @@ check(
   })(),
 );
 
+/* Duas colunas como livro digital (20 dez 2026): interruptor no Aa,
+   escolha salva, colunas só na lista de versículos e uma coluna em
+   área estreita, sem duplicar controle nem quebrar painéis. */
+check(
+  'duas colunas nascem desligadas e só ligam com escolha salva verdadeira',
+  DEFAULT_READER_DISPLAY_PREFS.twoColumns === false &&
+    sanitizeReaderDisplayPrefs({}).twoColumns === false &&
+    sanitizeReaderDisplayPrefs({ twoColumns: true }).twoColumns === true &&
+    sanitizeReaderDisplayPrefs({ twoColumns: 'sim' as never }).twoColumns === false,
+);
+persistReaderDisplayPrefs({
+  ...DEFAULT_READER_DISPLAY_PREFS,
+  twoColumns: true,
+});
+check(
+  'duas colunas relidas iguais ao fechar e reabrir',
+  loadReaderDisplayPrefs().twoColumns === true,
+);
+const indexCss = readFileSync('src/index.css', 'utf8');
+check(
+  'interruptor único no Aa, nos dois modos, com aviso do estreito',
+  settings.includes('title="Texto em duas colunas"') &&
+    settings.includes('checked={prefs.twoColumns}') &&
+    settings.includes('onChangePrefs({ twoColumns: next })') &&
+    settings.includes('em tela estreita fica uma coluna') &&
+    (settings.match(/Texto em duas colunas/g) ?? []).length === 1,
+);
+check(
+  'colunas só na lista de versículos; cartões e navegação fora',
+  verseList.includes('twoColumns: boolean') &&
+    verseList.includes("twoColumns ? 'dalet-reader-two-columns' : ''") &&
+    verseList.includes('<article className="@container') &&
+    moduleSource.includes('twoColumns={displayPrefs.twoColumns}') &&
+    moduleSource.includes("displayPrefs.twoColumns") &&
+    moduleSource.includes('max-w-[1080px]') &&
+    !verseList.includes('column-count'),
+);
+check(
+  'regra de largura do painel: 700px ou mais duas colunas, abaixo uma',
+  indexCss.includes('@container (min-width: 700px)') &&
+    indexCss.includes('.dalet-reader-two-columns') &&
+    indexCss.includes('column-count: 2') &&
+    indexCss.includes('column-gap: 2.75rem') &&
+    indexCss.includes('break-inside: avoid') &&
+    !indexCss.includes('@media (min-width: 700px)'),
+);
+check(
+  'desligado volta ao atual e painéis/ferramentas seguem no módulo',
+  DEFAULT_READER_DISPLAY_PREFS.twoColumns === false &&
+    moduleSource.includes('max-w-[800px] px-4 sm:px-6 lg:px-0') &&
+    moduleSource.includes('<ReaderToolsRail') &&
+    moduleSource.includes('<ReaderCadernoCapitulo') &&
+    verseList.includes('handlePreviousChapter') &&
+    verseList.includes('handleNextChapter'),
+);
+
+
 console.log(`\n${passed} verificações do popup de leitura passaram.`);
