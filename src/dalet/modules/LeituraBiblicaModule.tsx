@@ -18,7 +18,6 @@ import type { VerseAnnotation } from '../components/VerseStudyPanel';
 import type { WordStudyContext } from '../components/WordStudySheet';
 import { ReaderWebSidebar } from '../components/reader/ReaderWebSidebar';
 import { ReaderChapterHeader } from '../components/reader/ReaderChapterHeader';
-import { ReaderAnnotationBar } from '../components/reader/ReaderAnnotationBar';
 import { ReaderVerseList } from '../components/reader/ReaderVerseList';
 import { usePanelContext } from '../workspace/usePanelContext';
 import { useWorkspaceLeitor } from '../workspace/useWorkspaceLeitor';
@@ -194,6 +193,42 @@ const SignificadoSimplesSheet = lazy(() =>
     default: m.SignificadoSimplesSheet,
   })),
 );
+
+// Barra de anotações sob demanda (20 dez 2026): só aparece no modo
+// anotação, que nasce desligado — não precisa pesar a abertura do
+// Leitor. Baixa em tempo ocioso logo depois da abertura (sem
+// economia de dados) para o toque abrir sem espera; com economia
+// de dados, baixa no primeiro toque.
+const carregarBarraAnotacoes = () =>
+  import('../components/reader/ReaderAnnotationBar');
+const ReaderAnnotationBar = lazy(() =>
+  carregarBarraAnotacoes().then((m) => ({
+    default: m.ReaderAnnotationBar,
+  })),
+);
+
+/** Agenda trabalho para o tempo ocioso do aparelho, com teto de
+ *  espera e retorno de cancelamento. Economia de dados ligada:
+ *  não agenda nada (quem chama decide o caminho do toque). */
+function agendarOcioso(tarefa: () => void, tetoMs: number): () => void {
+  const conexao = (navigator as Navigator & {
+    connection?: { saveData?: boolean };
+  }).connection;
+  if (conexao?.saveData) return () => undefined;
+  const janela = window as Window & {
+    requestIdleCallback?: (
+      callback: () => void,
+      opcoes?: { timeout: number },
+    ) => number;
+    cancelIdleCallback?: (id: number) => void;
+  };
+  if (janela.requestIdleCallback) {
+    const id = janela.requestIdleCallback(tarefa, { timeout: tetoMs });
+    return () => janela.cancelIdleCallback?.(id);
+  }
+  const id = window.setTimeout(tarefa, Math.min(tetoMs, 2000));
+  return () => window.clearTimeout(id);
+}
 
 /** Compartilhar versículo: texto + referência (antes só a referência). */
 /** Mapas vazios estáveis enquanto a faixa interlinear carrega. */
@@ -965,6 +1000,49 @@ export default function LeituraBiblicaModule({
       active = false;
     };
   }, [bibleService, currentBook.id, currentChapter, selectedEditionId, reloadToken]);
+
+  // Barra de anotações em tempo ocioso: pronta para o toque sem
+  // pesar a abertura do Leitor (ver carregarBarraAnotacoes).
+  useEffect(() => agendarOcioso(() => {
+    void carregarBarraAnotacoes().catch(() => undefined);
+  }, 3000), []);
+
+  // Próximo capítulo em tempo ocioso (20 dez 2026): virar a página
+  // — e a leitura contínua por voz — não espera a rede pelo texto
+  // seguinte, que já fica na memória/sessão pelo caminho normal do
+  // serviço. Só o capítulo seguinte, só depois de o atual carregar,
+  // e nunca com economia de dados ligada.
+  useEffect(() => {
+    if (loadingChapter || chapterError) return;
+    if (
+      versesLoadedFor !==
+      `${currentBook.id}:${currentChapter}:${selectedEditionId}`
+    ) {
+      return;
+    }
+    const indiceLivro = BIBLICAL_BOOKS.findIndex((b) => b.id === currentBook.id);
+    const proximo =
+      currentChapter < currentBook.chapters
+        ? { bookId: currentBook.id, chapter: currentChapter + 1 }
+        : indiceLivro >= 0 && indiceLivro + 1 < BIBLICAL_BOOKS.length
+          ? { bookId: BIBLICAL_BOOKS[indiceLivro + 1].id, chapter: 1 }
+          : null;
+    if (!proximo) return;
+    return agendarOcioso(() => {
+      void bibleService
+        .getChapterVerses(proximo.bookId, proximo.chapter, selectedEditionId)
+        .catch(() => undefined);
+    }, 4000);
+  }, [
+    bibleService,
+    chapterError,
+    currentBook.chapters,
+    currentBook.id,
+    currentChapter,
+    loadingChapter,
+    selectedEditionId,
+    versesLoadedFor,
+  ]);
 
   // Carrega vozes em português disponíveis no aparelho e cancela narração ao desmontar
   useEffect(() => {
@@ -3119,6 +3197,7 @@ export default function LeituraBiblicaModule({
 
         {annotationMode && (
           <div className={`${barraCompacta ? 'mt-0' : 'mt-2'} lg:mx-auto lg:max-w-[800px]`}>
+      <Suspense fallback={null}>
       <ReaderAnnotationBar
         annotationHelpOpen={annotationHelpOpen}
         annotationMode={annotationMode}
@@ -3151,6 +3230,7 @@ export default function LeituraBiblicaModule({
         setStrong={setAnnotationStrong}
         undoAnnotation={undoAnnotation}
       />
+      </Suspense>
           </div>
         )}
       </div>
