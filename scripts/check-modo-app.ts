@@ -595,7 +595,7 @@ check(
     navFonte.includes('#57A639') &&
     navFonte.includes('Navegação independente') &&
     navFonte.includes('Conheça a Palavra de Deus em profundidade') &&
-    navFonte.includes('inicio-biblia-amanhecer-v2.webp'),
+    navFonte.includes('inicio-biblia-amanhecer-v3-leve.webp'),
 );
 check(
   'inicial aprovada: itens e ícones dourados da lateral, sem contagem e sem duplicar a troca de modo',
@@ -615,7 +615,7 @@ check(
 );
 check(
   'inicial aprovada: topbar é paisagem por trás de toda a barra, sem pílula, altura e círculos da imagem',
-  cascaCssFonte.includes('inicio-paisagem-amanhecer-v2.webp') &&
+  cascaCssFonte.includes('inicio-paisagem-amanhecer-v3-leve.webp') &&
     !cascaCssFonte.includes('dalet-casca-topo-pill') &&
     !headerFonte.includes('dalet-casca-topo-pill') &&
     headerFonte.includes('h-[72px] lg:h-[92px]') &&
@@ -891,8 +891,8 @@ check(
     inicioFonte.includes('inicio-descobrir-pergaminhos-azul-v2.webp') &&
     inicioFonte.includes('inicio-strong-chave-vinho-v3.webp') &&
     inicioFonte.includes('inicio-interlinear-colunas-roxo-v3.webp') &&
-    cascaCssFonte.includes('inicio-paisagem-amanhecer-v2.webp') &&
-    navFonte.includes('inicio-biblia-amanhecer-v2.webp') &&
+    cascaCssFonte.includes('inicio-paisagem-amanhecer-v3-leve.webp') &&
+    navFonte.includes('inicio-biblia-amanhecer-v3-leve.webp') &&
     !/inicio-(hero-cruz-amanhecer|continuar-biblia-verde|descobrir-pergaminhos-azul|strong-biblia-vinho|interlinear-pergaminho-roxo|paisagem-amanhecer|biblia-amanhecer)\.webp/.test(inicioFonte + inicioCssFonte + cascaCssFonte + navFonte),
 );
 check(
@@ -969,7 +969,7 @@ check(
 // fica a 60,5% da altura; a 42% a web larga mostra só céu/nuvens.
 check(
   'inicial 15:44: sol na barra web (57% de 640px em diante), celular a 42% intacto, margens 56/64px teto 1400px',
-  cascaCssFonte.includes('inicio-paisagem-amanhecer-v2.webp') &&
+  cascaCssFonte.includes('inicio-paisagem-amanhecer-v3-leve.webp') &&
     cascaCssFonte.includes('background-position: center 42%') &&
     cascaCssFonte.includes('@media (min-width: 640px)') &&
     cascaCssFonte.includes('background-position: center 57%') &&
@@ -1048,7 +1048,7 @@ check(
     headerFonte.includes('<MusicStatusButton') &&
     headerFonte.includes('onToggleSidebar') &&
     !/CircleUser|UserRound|UserCircle/.test(headerFonte) &&
-    cascaCssFonte.includes("url('../assets/images/inicio-paisagem-amanhecer-v2.webp')"),
+    cascaCssFonte.includes("url('../assets/images/inicio-paisagem-amanhecer-v3-leve.webp')"),
 );
 check(
   'casca única 16:18: troca Simples/Estudo preservada fora da inicial sobre o verde, sem duplicar na inicial',
