@@ -477,10 +477,10 @@ check('clique no card abre o popup com todo o assunto, sem truncar',
   cartao.includes('Referências') &&
   cartao.includes('Ver no mapa') &&
   cartao.includes('aria-modal'));
-check('tela cheia enciclopédia: página cheia, imagem grande, seções claras',
+check('tela cheia enciclopédia: página de revista, imagem inteira, seções claras',
   cartao.includes("['enciclopedia', 'Tela cheia']") &&
-  cartao.includes('h-[38dvh]') &&
-  cartao.includes('max-w-[760px]') &&
+  cartao.includes('max-w-[1440px]') &&
+  cartao.includes('Revista eletrônica de estudos bíblicos') &&
   cartao.includes('fixed inset-0 z-[130]'));
 check('janela flutuante arrastável, redimensionável e minimizável',
   cartao.includes("['flutuante', 'Janela flutuante']") &&
@@ -532,11 +532,10 @@ check('vários cards lado a lado, principal em destaque, pontas apagando',
   perspectiva.includes('Math.abs(deslocamento) < alcance') &&
   perspectiva.includes('destaqueEm(delta, cardsInteiros)') &&
   perspectiva.includes('passoCard'));
-check('faixa da enciclopédia sem cortar cabeça: imagem inteira sobre fundo desfocado',
-  cartao.includes('object-contain') &&
-  cartao.includes('blur-xl') &&
-  cartao.includes('sem cortar cabeça') &&
-  cartao.includes('h-[38dvh]'));
+check('imagem da enciclopédia inteira sem cortar cabeça e sem laterais desfocadas',
+  cartao.includes('block h-auto w-full object-contain') &&
+  !cartao.includes('blur-xl') &&
+  cartao.includes('sem cortar cabeça'));
 check('orçamento mobile do card menor em 320/360/390/430px',
   [320, 360, 390, 430].every((largura) => {
     const palco = largura - 24;
@@ -2999,5 +2998,32 @@ check('Tempos de Deus: bibliografia e ids canônicos em Jesus e no ministério',
   ['Sacha Stern','James C. VanderKam','domínio público','Fonte primária']
     .every((x) => temposJesus.includes(x) && temposMinisterio.includes(x)) &&
   !/r\('(ecc|zec|act|luk|psa|rev|jas|jol|ezk|deut|1ki|2ki|neh|ezr|joh|1th)'/.test(temposJesusDados));
+
+/* Correções das observações do lote 8 + tela cheia de revista (19 dez 2026) */
+const retornoRevistaNovo = ler('src/dalet/components/retornoRevista.ts');
+const navegacaoRevistaNova = ler('src/dalet/components/NavegacaoEditorialRevista.tsx');
+const santuarioVista = ler('src/dalet/tabernacle/TabernacleWorkspaceView.tsx');
+check('revistas: escolher publicação no card rola ao sumário nas três',
+  retornoRevistaNovo.includes('rolarParaAncoraRevista') &&
+  temposVista.includes("rolarParaAncoraRevista('tempos-sumario')") &&
+  ler('src/dalet/genealogies/GenealogyWorkspaceView.tsx')
+    .includes("rolarParaAncoraRevista('genealogias-sumario')") &&
+  ler('src/dalet/tabernacle/SantuarioRevista.tsx')
+    .includes("rolarParaAncoraRevista('santuario-sumario')"));
+check('revistas: barra fixa com faixa opaca sem vão para o texto passar',
+  navegacaoRevistaNova.includes('sticky top-0') &&
+  navegacaoRevistaNova.includes('bg-[var(--dalet-ivory)]') &&
+  !navegacaoRevistaNova.includes('sticky top-2'));
+check('revistas: retorno exato reaplica a posição até o layout assentar',
+  retornoRevistaNovo.includes('rolarParaPontoExatoRevista') &&
+  navegacaoRevistaNova.includes('rolarParaPontoExatoRevista') &&
+  temposVista.includes('rolarParaPontoExatoRevista') &&
+  santuarioVista.includes('rolarParaPontoExatoRevista'));
+check('Linha do Tempo: tela cheia do evento como página de revista',
+  cartao.includes('max-w-[1440px]') &&
+  cartao.includes('Revista eletrônica de estudos bíblicos') &&
+  cartao.includes('block h-auto w-full object-contain') &&
+  !cartao.includes('blur-xl') &&
+  cartao.includes('Pesquisa por IA'));
 
 console.log(`\nLinha do Tempo: ${passed} verificações verdes.`);
