@@ -647,8 +647,8 @@ check(
 check(
   'inicial aprovada: overlay mínimo só atrás do texto e bordas bem arredondadas com recorte',
   inicioFonte.includes('saturate(1.38)') &&
-    inicioFonte.includes('rgba(3,31,27,0.72)') &&
-    inicioFonte.includes('rgba(4,38,32,0) 64%') &&
+    inicioFonte.includes('rgba(3,31,27,0.84)') &&
+    inicioFonte.includes('rgba(4,38,32,0) 72%') &&
     inicioFonte.includes('dalet-home-hero rounded-[1.75rem]') &&
     inicioFonte.includes('dalet-home-vivid-card relative overflow-hidden rounded-[1.75rem]') &&
     inicioCssFonte.includes('border-radius: 1.75rem;') &&
@@ -689,6 +689,83 @@ check(
     navFonte.includes('onSelectSystemModule') &&
     headerFonte.includes('setAppearanceOpen(true)') &&
     headerFonte.includes('toggleHomeTheme') &&
+    headerFonte.includes('<MusicStatusButton'),
+);
+
+
+// Revista digital da tela inicial (imagem aprovada por Genildo em
+// 20 dez 2026 às 00:26): cabeçalho editorial, manchete, sumário,
+// matéria de capa e rodapé — só visual, destinos reais, sem
+// número de página/edição fingido.
+check(
+  'revista: cabeçalho editorial com filete dourado, sem número de edição inventado',
+  inicioFonte.includes('EDIÇÃO DE HOJE · BIBLIOTECA DALET') &&
+    inicioFonte.includes('ESTUDOS BÍBLICOS · ORIGINAIS · FERRAMENTAS') &&
+    inicioFonte.includes('dalet-revista-filete') &&
+    inicioCssFonte.includes('.dalet-revista-cabecalho') &&
+    !/Nº\s*\d/.test(inicioFonte) &&
+    !inicioFonte.includes('PÁG.'),
+);
+check(
+  'revista: manchete serifada com a saudação e o subtítulo reais existentes',
+  inicioFonte.includes('dalet-revista-manchete') &&
+    inicioFonte.includes('{greeting(now)}.') &&
+    inicioFonte.includes('O que você quer estudar hoje?') &&
+    inicioFonte.includes('O que você quer ler hoje?') &&
+    inicioFonte.includes('Estudos, palavras no original, dicionário Strong em português e a Bíblia completa'),
+);
+check(
+  'revista: sumário Nesta edição só com seções reais, rolando até o balão, sem página fingida',
+  inicioFonte.includes('Nesta edição') &&
+    inicioFonte.includes("alvo: 'inicio-continuar'") &&
+    inicioFonte.includes("alvo: 'inicio-descobrir'") &&
+    inicioFonte.includes("alvo: 'inicio-strong'") &&
+    inicioFonte.includes("alvo: 'inicio-interlinear'") &&
+    inicioFonte.includes('id="inicio-continuar"') &&
+    inicioFonte.includes('id="inicio-descobrir"') &&
+    inicioFonte.includes('id="inicio-strong"') &&
+    inicioFonte.includes('id="inicio-interlinear"') &&
+    inicioFonte.includes('scrollIntoView') &&
+    !inicioFonte.includes('PÁG.'),
+);
+check(
+  'revista: matéria de capa larga com a foto publicada e destino real de continuar a leitura',
+  inicioFonte.includes('Matéria de capa') &&
+    inicioFonte.includes('Retome a leitura de hoje') &&
+    inicioFonte.includes('dalet-revista-capa') &&
+    inicioFonte.includes('inicio-hero-cruz-amanhecer.webp') &&
+    inicioFonte.includes('Continuar em {continueLabel}') &&
+    !inicioFonte.includes('A cruz no alto da montanha') &&
+    !inicioFonte.includes('Ler matéria de capa'),
+);
+check(
+  'revista: balões como artigos e rodapé editorial com letra Dalet, sem número inventado',
+  inicioFonte.includes('Seu próximo passo') &&
+    inicioFonte.includes('Estudos avançados') &&
+    inicioFonte.includes('Ferramentas') &&
+    inicioFonte.includes('DALET ESTUDOS — REVISTA DIGITAL DE PESQUISA BÍBLICA') &&
+    inicioFonte.includes('<DaletSymbol') &&
+    !/Nº\s*\d/.test(inicioFonte),
+);
+check(
+  'revista: contraste corrigido com véu localizado na capa e no cartão da lateral',
+  inicioFonte.includes('dalet-revista-capa-veu') &&
+    inicioCssFonte.includes('.dalet-revista-capa-veu') &&
+    navFonte.includes('rgba(8,28,10,0.68)') &&
+    navFonte.includes('Conheça a Palavra de Deus em profundidade'),
+);
+check(
+  'revista: celular com sumário empilhado compacto e sem rolagem horizontal',
+  inicioFonte.includes('grid-cols-2 lg:grid-cols-1') &&
+    inicioFonte.includes('overflow-x-clip') &&
+    inicioCssFonte.includes('.dalet-revista-sumario'),
+);
+check(
+  'revista: retorno presente na inicial e nenhum perfil/bonequinho no topo direito',
+  shellFonte.includes('onGoBack={handleGoBack}') &&
+    headerFonte.includes('{onGoBack && <DaletBackArrow onGoBack={onGoBack} dark />}') &&
+    !/CircleUser|UserRound|UserCircle/.test(headerFonte) &&
+    !/CircleUser|UserRound|UserCircle/.test(inicioFonte) &&
     headerFonte.includes('<MusicStatusButton'),
 );
 

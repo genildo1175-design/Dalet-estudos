@@ -407,9 +407,9 @@ export function DaletNavigationMenu({
       <span
         aria-hidden="true"
         className="absolute inset-0"
-        style={{ background: 'linear-gradient(180deg, rgba(8,28,10,0.54) 0%, rgba(8,28,10,0.10) 48%, rgba(8,28,10,0) 66%)' }}
+        style={{ background: 'linear-gradient(180deg, rgba(8,28,10,0.68) 0%, rgba(8,28,10,0.34) 52%, rgba(8,28,10,0) 78%)' }}
       />
-      <p className="font-dalet-display absolute inset-x-3 top-2.5 text-center text-[1.18rem] font-semibold leading-snug text-white [text-shadow:0_1px_10px_rgba(6,24,8,0.85)]">
+      <p className="font-dalet-display absolute inset-x-3 top-2.5 text-center text-[1.18rem] font-semibold leading-snug text-white [text-shadow:0_1px_12px_rgba(6,24,8,0.95),0_0_28px_rgba(6,24,8,0.65)]">
         Conheça a Palavra de Deus em profundidade
       </p>
     </div>
