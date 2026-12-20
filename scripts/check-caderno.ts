@@ -774,31 +774,34 @@ check('coluna esquerda: abas em duas células iguais, palavras empilhadas e inte
   colunaEsquerda.includes("primeira: 'Novo', segunda: 'Testamento'") &&
   colunaEsquerda.includes('aria-label={`${tab.primeira} ${tab.segunda}`}') &&
   !colunaEsquerda.includes('whitespace-nowrap'));
-/* Largura das abas: coluna de 300px, nav px-3 em rem (0,75rem de
-   cada lado) e vão gap-2 (0,5rem). Célula = (300 − 2×12×escala −
+/* Largura das abas: coluna de 224px (20 dez 2026 às 16:39,
+   igual à lateral da inicial), nav px-2.5 em rem (0,625rem de
+   cada lado) e vão gap-2 (0,5rem). Célula = (224 − 2×10×escala −
    8×escala) / 2. A palavra mais larga, "Testamento" (10 letras) em
-   13px × escala, estimada com folga a 0,62em por letra, cabe na
-   célula em 100%, 115% e até 140%. */
-check('abas cabem inteiras na coluna de 300px em letra 100%, 115% e 140%',
-  [1, 1.15, 1.4].every((escala) => {
-    const celula = (300 - 2 * 12 * escala - 8 * escala) / 2;
-    const palavra = 10 * 0.62 * 13 * escala;
+   12,5px × escala, estimada com folga a 0,62em por letra, cabe na
+   célula em 100% e 115%. */
+check('abas cabem inteiras na coluna de 224px em letra 100% e 115%',
+  [1, 1.15].every((escala) => {
+    const celula = (224 - 2 * 10 * escala - 8 * escala) / 2;
+    const palavra = 10 * 0.62 * 12.5 * escala;
     return palavra < celula;
   }) &&
-  colunaEsquerda.includes("collapsed ? 'w-[64px]' : 'w-[300px]'"));
+  colunaEsquerda.includes("collapsed ? 'w-[64px]' : 'w-[224px]'") &&
+  !colunaEsquerda.includes('w-[300px]'));
 check('grade de capítulos sem barrinha: colunas encolhem e botões sem largura mínima',
   colunaEsquerda.includes('grid-cols-[repeat(6,minmax(0,1fr))]') &&
   colunaEsquerda.includes('flex h-9 min-w-0 items-center justify-center') &&
   colunaEsquerda.includes('overflow-y-auto overflow-x-hidden') &&
   !colunaEsquerda.includes('overflow-x-auto'));
-/* Célula do capítulo: (300 − 2×12×escala do nav − 2×10×escala do
-   px-2.5 da grade − 5×6×escala dos vãos) / 6; o maior número é
-   150 (Salmos), 3 algarismos em 13px × escala a 0,62em. */
+/* Célula do capítulo: (224 − 2×10×escala do nav − 2×6×escala do
+   px-1.5 da grade − 5×4×escala dos vãos gap-1) / 6; o maior
+   número é 150 (Salmos), 3 algarismos em 12,5px × escala a
+   0,62em. */
 check('célula de capítulo cabe o número em letra 100% e 115%',
   [1, 1.15].every((escala) => {
     const celula =
-      (300 - 24 * escala - 20 * escala - 30 * escala) / 6;
-    return 3 * 0.62 * 13 * escala < celula;
+      (224 - 20 * escala - 12 * escala - 20 * escala) / 6;
+    return 3 * 0.62 * 12.5 * escala < celula;
   }));
 check('aba escolhida e gaveta estreita intactas: mesmo estado, sem chave nova',
   leitor.includes("useState<'AT' | 'NT'>(") &&

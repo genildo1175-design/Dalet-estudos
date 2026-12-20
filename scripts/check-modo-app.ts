@@ -1062,8 +1062,8 @@ check(
   leitorFonte.includes('dalet-topbar sticky top-0 z-40 dalet-casca-topo') &&
     leitorFonte.includes('<ReaderChapterHeader') &&
     leitorFonte.includes('<ReaderAnnotationBar') &&
-    leitorLateralFonte.includes('dalet-casca-lateral relative hidden lg:flex') &&
-    leitorLateralFonte.includes("collapsed ? 'w-[64px]' : 'w-[300px]'") &&
+    leitorLateralFonte.includes('dalet-casca-lateral dalet-casca-lateral-leitor relative hidden lg:flex') &&
+    leitorLateralFonte.includes("collapsed ? 'w-[64px]' : 'w-[224px]'") &&
     leitorLateralFonte.includes('handleSelectLocation(book, chapter)') &&
     leitorLateralFonte.includes('onClick={toggleHomeTheme}') &&
     shellFonte.includes("desktopHidden={activeModuleId === 'leitura-biblica'}"),
@@ -1097,5 +1097,41 @@ check(
     shellFonte.includes("'dalet-shell-favoritos-v1'"),
 );
 
+
+// Lateral do texto bíblico igual à da inicial (20 dez 2026 às
+// 16:39, print de Genildo): 224/64px, fontes um degrau menores
+// e rolagem sem barrinha — só nesta lateral.
+check(
+  'lateral do Leitor 16:39: largura igual à da inicial (224px aberta, 64px recolhida, sem 300px)',
+  leitorLateralFonte.includes("collapsed ? 'w-[64px]' : 'w-[224px]'") &&
+    !leitorLateralFonte.includes('w-[300px]') &&
+    navFonte.includes("collapsed ? 'w-[64px]' : 'w-[224px]'"),
+);
+check(
+  'lateral do Leitor 16:39: fontes um degrau menores (14->13 itens/buscas/livros/conta, 13->12,5 abas/capítulos, 12->11,5 aviso, sem text-sm)',
+  !leitorLateralFonte.includes('text-sm') &&
+    leitorLateralFonte.split('text-[13px]').length - 1 >= 6 &&
+    leitorLateralFonte.split('text-[12.5px]').length - 1 === 2 &&
+    leitorLateralFonte.split('text-[11.5px]').length - 1 === 2 &&
+    leitorLateralFonte.includes('text-[10px]'),
+);
+check(
+  'lateral do Leitor 16:39: rolagem sem barrinha só nela (classe própria, scrollbar-width none e webkit oculto, overflow-y-auto intacto)',
+  leitorLateralFonte.includes('dalet-casca-lateral dalet-casca-lateral-leitor relative hidden lg:flex') &&
+    leitorLateralFonte.includes('overflow-y-auto overflow-x-hidden') &&
+    cascaCssFonte.includes('.dalet-casca-lateral-leitor nav') &&
+    cascaCssFonte.includes('.dalet-casca-lateral-leitor nav::-webkit-scrollbar') &&
+    cascaCssFonte.includes('scrollbar-width: none') &&
+    cascaCssFonte.includes('-ms-overflow-style: none'),
+);
+check(
+  'lateral do Leitor 16:39: funções e persistência intactas (destinos, capítulos, tema e recolher como estavam)',
+  leitorLateralFonte.includes('handleSelectLocation(book, chapter)') &&
+    leitorLateralFonte.includes('onClick={toggleHomeTheme}') &&
+    leitorLateralFonte.includes('onClick={onToggleCollapsed}') &&
+    leitorLateralFonte.includes("onNavigateModule('inicio')") &&
+    leitorLateralFonte.includes('submitWebSearch()') &&
+    leitorLateralFonte.includes('submitGoTo()'),
+);
 
 console.log(`\nmodo-app: ${passed} verificações aprovadas`);
