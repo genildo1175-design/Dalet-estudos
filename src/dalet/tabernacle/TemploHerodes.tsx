@@ -251,7 +251,7 @@ export function TemploHerodes({ hostBridge }: { hostBridge: TabernacleHostBridge
         </p>
       </div>
 
-      <div id="santuario-herodes-complexo" className="scroll-mt-4 space-y-3">
+      <div id="santuario-herodes-complexo" className="scroll-mt-20 space-y-3">
         <figure className="min-w-0">
           <div className="relative overflow-hidden rounded-2xl">
             <img src={IMG_COMPLEXO}
@@ -297,7 +297,7 @@ export function TemploHerodes({ hostBridge }: { hostBridge: TabernacleHostBridge
       </div>
 
       {SECOES.map((secao) => (
-        <article key={secao.id} id={secao.id} className="scroll-mt-4 space-y-3">
+        <article key={secao.id} id={secao.id} className="scroll-mt-20 space-y-3">
           <div className="flex flex-wrap items-center gap-2">
             <h4 className="font-serif text-[22px] font-semibold leading-tight text-[#1E241C] dark:text-[#F0EDE4]">
               {secao.titulo}

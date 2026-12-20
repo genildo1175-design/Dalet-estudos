@@ -275,7 +275,7 @@ function BlocoPublicacao({ numero, titulo, abertura, secoes, hostBridge, figura 
         </p>
         <div className="mt-6 space-y-8">
           {secoes.map((secao) => (
-            <article key={secao.id} id={secao.id} className="scroll-mt-4">
+            <article key={secao.id} id={secao.id} className="scroll-mt-20">
               <div className="flex flex-wrap items-center gap-3">
                 <h4 className="font-serif text-[21px] font-semibold leading-snug text-[#1E241C] dark:text-[#F0EDE4]">
                   {secao.titulo}
@@ -337,7 +337,7 @@ export function SalomaoPosExilico({ hostBridge }: { hostBridge: TabernacleHostBr
       <section
         id="santuario-posexilico-cronologia"
         aria-labelledby="santuario-cronologia-heading"
-        className="scroll-mt-4 overflow-hidden rounded-2xl border border-[#3A2E18] bg-[#14100A]"
+        className="scroll-mt-20 overflow-hidden rounded-2xl border border-[#3A2E18] bg-[#14100A]"
       >
         <div className="p-5 sm:p-7">
           <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#DFB85C]">

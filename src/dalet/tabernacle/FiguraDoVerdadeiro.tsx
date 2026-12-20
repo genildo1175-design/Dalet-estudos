@@ -216,7 +216,7 @@ const CURIOSIDADES: Curiosidade[] = [
 
 function Curiosidades({ hostBridge }: { hostBridge: TabernacleHostBridge }) {
   return (
-    <section id="santuario-curiosidades" aria-labelledby="curiosidades-heading" className="space-y-5">
+    <section id="santuario-curiosidades" aria-labelledby="curiosidades-heading" className="scroll-mt-20 space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <CabecalhoRevista
           chamada="Você sabia? · sacerdote, santuário e sacrifício"
@@ -301,7 +301,7 @@ function VestesSacerdote({ hostBridge }: { hostBridge: TabernacleHostBridge }) {
   const [item, setItem] = useState<(typeof VESTES)[number]>(VESTES[0]);
   const [tribo, setTribo] = useState<string | null>(null);
   return (
-    <section id="santuario-vestes" aria-labelledby="vestes-heading" className="space-y-4">
+    <section id="santuario-vestes" aria-labelledby="vestes-heading" className="scroll-mt-20 space-y-4">
       <CabecalhoRevista
         chamada="Retrato · Êxodo 28"
         titulo="As vestes do sumo sacerdote"
@@ -391,7 +391,7 @@ const TIPOLOGIA = [
 
 function Tipologia({ hostBridge }: { hostBridge: TabernacleHostBridge }) {
   return (
-    <section id="santuario-tipologia" aria-labelledby="tipologia-heading" className="space-y-4">
+    <section id="santuario-tipologia" aria-labelledby="tipologia-heading" className="scroll-mt-20 space-y-4">
       <CabecalhoRevista
         chamada="Sombra e cumprimento"
         titulo="O que cada peça apontava"
@@ -446,7 +446,7 @@ function EscalaHumana() {
   ];
   const max = 4.5;
   return (
-    <section id="santuario-escala" aria-labelledby="escala-heading" className="space-y-4">
+    <section id="santuario-escala" aria-labelledby="escala-heading" className="scroll-mt-20 space-y-4">
       <CabecalhoRevista
         chamada="Medidas · côvado ≈ 45 cm"
         titulo="Qual era o tamanho disso?"
@@ -533,7 +533,7 @@ const SACRIFICIOS = [
 function SacrificiosFestas({ hostBridge }: { hostBridge: TabernacleHostBridge }) {
   const [item, setItem] = useState<(typeof SACRIFICIOS)[number]>(SACRIFICIOS[0]);
   return (
-    <section id="santuario-sacrificios" aria-labelledby="sacrificios-heading" className="space-y-4">
+    <section id="santuario-sacrificios" aria-labelledby="sacrificios-heading" className="scroll-mt-20 space-y-4">
       <CabecalhoRevista
         chamada="O culto em movimento"
         titulo="Sacrifícios e festas, cada um no seu lugar"
@@ -600,7 +600,7 @@ const EVIDENCIAS = [
 
 function Arqueologia() {
   return (
-    <section id="santuario-arqueologia" aria-labelledby="arqueologia-heading" className="space-y-4">
+    <section id="santuario-arqueologia" aria-labelledby="arqueologia-heading" className="scroll-mt-20 space-y-4">
       <CabecalhoRevista
         chamada="Evidência · grau de certeza"
         titulo="O que se sabe de verdade"
