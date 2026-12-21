@@ -19,9 +19,12 @@
  * O modo NÃO vem por prop de cada superfície (correção de 17 dez
  * 2026: no Simples o editor abriu como Estudo): o editor lê o modo
  * do aplicativo direto da fonte única (`useModoApp`), então
- * versículo, faixa do capítulo, Caderno e painel do Workspace
- * abrem sempre no modo certo — Simples enxuto, Estudo avançado,
- * sem inverso. Salvar/cancelar no topo e ao fim da rolagem,
+ * versículo, faixa do capítulo e painel do Workspace abrem sempre
+ * no modo certo — Simples enxuto, Estudo avançado, sem inverso.
+ * Única exceção (lote 3 da Minha Biblioteca, 20 dez 2026): a tela
+ * de Anotações passa `completo` conforme o nível que o usuário
+ * escolheu e que persiste (Básico enxuto; Estudante/Professor
+ * completo). Sem a prop, vale o modo do aplicativo. Salvar/cancelar no topo e ao fim da rolagem,
  * sem barra fixa na frente da área de escrever (print de
  * Genildo em 18 dez 2026: o rodapé fixo tapava a anotação).
  */
@@ -383,6 +386,11 @@ interface Props {
    * com o conteúdo e a página rola — nada fixo na frente.
    */
   preencherAltura?: boolean;
+  /**
+   * Só a tela de Anotações passa: nível Básico = enxuto,
+   * Estudante/Professor = completo. Ausente = modo do aplicativo.
+   */
+  completo?: boolean;
   onSalvar: (e: CadernoEntrada) => void;
   onCancelar: () => void;
   onAbrirEntrada: (id: string) => void;
@@ -398,12 +406,21 @@ interface Props {
 
 export default function CadernoEditor({
   entrada, projetos, outras, pastas, etiquetas, preencherAltura = false,
+  completo,
   onSalvar, onCancelar, onAbrirEntrada,
   carregarLugares, onAbrirLugar, onCriarProjeto, onAbrirCaderno,
 }: Props) {
   // Modo certo em toda superfície, da fonte única do aplicativo.
   const { modo } = useModoApp();
-  const modoEstudo = modo === 'estudo';
+  const modoEstudo = completo ?? modo === 'estudo';
+  const rotuloEditor =
+    completo !== undefined
+      ? completo
+        ? 'Editor completo'
+        : 'Editor enxuto'
+      : modoEstudo
+        ? 'Modo Estudo'
+        : 'Modo Simples';
   const [draft, setDraft] = useState<CadernoEntrada>(entrada);
   const [aviso, setAviso] = useState<string | null>(null);
   const [novaTarefa, setNovaTarefa] = useState('');
@@ -647,7 +664,7 @@ export default function CadernoEditor({
 
   return (
     <section
-      aria-label={`Editar ${CADERNO_TIPO_LABELS[draft.tipo]} · ${modoEstudo ? 'Modo Estudo' : 'Modo Simples'}`}
+      aria-label={`Editar ${CADERNO_TIPO_LABELS[draft.tipo]} · ${rotuloEditor}`}
       onFocusCapture={(e) => {
         const alvo = e.target as HTMLElement;
         if (alvo.matches('input, textarea, select, [contenteditable="true"]')) {
@@ -665,7 +682,7 @@ export default function CadernoEditor({
         <h3 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
           {`${CADERNO_TIPO_LABELS[draft.tipo]}${draft.extra.modelo ? ` · ${rotuloModelo(draft.extra.modelo)}` : ''}`}
           <span className="ml-2 align-middle text-xs font-medium text-[var(--dalet-ink-muted)]">
-            {modoEstudo ? 'Modo Estudo' : 'Modo Simples'}
+            {rotuloEditor}
           </span>
         </h3>
         {modoEstudo && (
