@@ -138,6 +138,13 @@ export interface ReaderDisplayPrefs {
   strongAboveWord: boolean;
   /** Cor do número Strong acima da palavra; persiste com o interruptor. */
   strongAboveWordColor: ReaderStrongAboveColorId;
+  /**
+   * Tamanho do número Strong acima da palavra, em porcentagem do
+   * tamanho de sempre (70% a 160%, passo 10; 100% = 0,52em da
+   * letra, piso de 9px). Escolha salva neste aparelho e volta
+   * igual ao fechar e reabrir (20 dez 2026).
+   */
+  strongAboveWordSizePercent: number;
 }
 
 export const READER_DISPLAY_PREFS_KEY = 'dalet_reader_display_prefs_v1';
@@ -166,6 +173,7 @@ export const DEFAULT_READER_DISPLAY_PREFS: ReaderDisplayPrefs = {
   twoColumns: false,
   strongAboveWord: false,
   strongAboveWordColor: 'vermelho',
+  strongAboveWordSizePercent: 100,
 };
 
 /**
@@ -342,6 +350,52 @@ export const READER_STRONG_ABOVE_COLORS: {
   { id: 'roxo', label: 'Roxo vivo', swatch: '#6D28D9', swatchDark: '#D1B3FF' },
   { id: 'rosa', label: 'Rosa vivo', swatch: '#9D174D', swatchDark: '#FFA8C5' },
 ];
+
+export const READER_STRONG_ABOVE_SIZE_MIN = 70;
+export const READER_STRONG_ABOVE_SIZE_MAX = 160;
+export const READER_STRONG_ABOVE_SIZE_STEP = 10;
+
+/** Normaliza qualquer valor salvo para a faixa e o passo atuais. */
+export function normalizeReaderStrongAboveSize(value: unknown): number {
+  const numeric = typeof value === 'number' ? value : Number(value);
+  if (!Number.isFinite(numeric)) {
+    return DEFAULT_READER_DISPLAY_PREFS.strongAboveWordSizePercent;
+  }
+  const stepped =
+    Math.round(numeric / READER_STRONG_ABOVE_SIZE_STEP) *
+    READER_STRONG_ABOVE_SIZE_STEP;
+  return Math.min(
+    READER_STRONG_ABOVE_SIZE_MAX,
+    Math.max(READER_STRONG_ABOVE_SIZE_MIN, stepped),
+  );
+}
+
+export function stepReaderStrongAboveSize(
+  current: number,
+  direction: -1 | 1,
+): number {
+  return normalizeReaderStrongAboveSize(
+    current + direction * READER_STRONG_ABOVE_SIZE_STEP,
+  );
+}
+
+/**
+ * Altura da linha com o número Strong ligado: no tamanho de sempre
+ * (100%) o respiro é 1,9, como já era; número maior pede um pouco
+ * mais de respiro para não encostar na linha de cima, e número
+ * menor não aperta a linha abaixo do respiro de sempre.
+ * Espaçamento maior escolhido no Aa continua valendo.
+ */
+export function readerStrongAboveLineHeight(
+  lineSpacingValue: number,
+  sizePercent: number,
+): number {
+  const extra = Math.max(
+    0,
+    (normalizeReaderStrongAboveSize(sizePercent) - 100) / 200,
+  );
+  return Math.max(lineSpacingValue, Number((1.9 + extra).toFixed(2)));
+}
 
 export const READER_LINE_SPACING_MIN = 1.4;
 export const READER_LINE_SPACING_MAX = 2.2;
@@ -560,6 +614,9 @@ export function sanitizeReaderDisplayPrefs(raw: unknown): ReaderDisplayPrefs {
     )
       ? (value.strongAboveWordColor as ReaderStrongAboveColorId)
       : DEFAULT_READER_DISPLAY_PREFS.strongAboveWordColor,
+    strongAboveWordSizePercent: normalizeReaderStrongAboveSize(
+      value.strongAboveWordSizePercent,
+    ),
   };
 }
 
