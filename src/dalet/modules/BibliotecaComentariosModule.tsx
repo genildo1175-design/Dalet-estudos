@@ -7,6 +7,10 @@ import type {
 } from '../commentary-library/contracts';
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
 import type { DaletModuleProps } from '../types/navigation';
+import { CabecalhoRevistaMinhaBiblioteca } from '../minha-biblioteca/MinhaBibliotecaRevista';
+import imgRevistaComentarios from '../../assets/images/inicio-hoje-pesquisa-v4.webp';
+import '../minha-biblioteca/minha-biblioteca-revista.css';
+import '../biblioteca/biblioteca-revista.css';
 
 /**
  * Adaptador fino do micronúcleo independente Biblioteca de Comentários.
@@ -58,13 +62,24 @@ export default function BibliotecaComentariosModule({
     [onNavigateModule, onOpenContextPanel, onSelectTool],
   );
 
+  // Visual revista digital da Biblioteca (21 dez 2026, mesmo modelo
+  // da Minha Biblioteca): cabeçalho editorial e CSS isolado em volta
+  // da tela de comentários, sem tocar no micronúcleo nem em função,
+  // destino ou dado nenhum.
   return (
-    <CommentaryLibraryView
-      books={books}
-      provider={provider}
-      hostBridge={hostBridge}
-      initialDestino={initialDestino}
-      destinoRequestNonce={destinoRequestNonce}
-    />
+    <div className="min-w-0 space-y-6 dalet-mb-revista dalet-bib-revista">
+      <CabecalhoRevistaMinhaBiblioteca
+        selo="Biblioteca"
+        titulo="Comentários"
+        imagem={imgRevistaComentarios}
+      />
+      <CommentaryLibraryView
+        books={books}
+        provider={provider}
+        hostBridge={hostBridge}
+        initialDestino={initialDestino}
+        destinoRequestNonce={destinoRequestNonce}
+      />
+    </div>
   );
 }
