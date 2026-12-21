@@ -28,6 +28,7 @@ import {
 import { LivrosBibliaView } from '../biblioteca/LivrosBibliaView';
 import { abrirItemBiblioteca, abrirPorId, abrirVersiculo } from '../core/destinos';
 import { FavoritosView } from '../minha-biblioteca/FavoritosView';
+import { MinhaLeituraView } from '../minha-biblioteca/MinhaLeituraView';
 import {
   loadReaderHistory,
   persistClearHistory,
@@ -344,6 +345,66 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
           }}
           onNavigateModule={onNavigateModule}
         />
+      ) : aba === 'minha-leitura' ? (
+        <MinhaLeituraView
+          onNavigateModule={onNavigateModule}
+          leiturasBiblioteca={
+            erroCatalogo ? (
+              <section aria-label="Leituras da Biblioteca" className="space-y-3">
+                <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">Leituras da Biblioteca</h3>
+                <p className="text-sm text-[var(--dalet-ink-muted)]">
+                  Não foi possível abrir as prateleiras agora; sua posição na Bíblia, capítulos marcados e planos continuam aqui neste aparelho.
+                </p>
+                <button type="button" onClick={() => {
+                  setErroCatalogo(false);
+                  carregarCatalogoBiblioteca()
+                    .then(setItens)
+                    .catch(() => setErroCatalogo(true));
+                }} className="min-h-[48px] cursor-pointer rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 text-sm font-semibold text-[var(--dalet-ink)]">
+                  Tentar de novo
+                </button>
+              </section>
+            ) : !itens ? (
+              <section aria-label="Leituras da Biblioteca" className="space-y-3">
+                <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">Leituras da Biblioteca</h3>
+                <p className="text-sm text-[var(--dalet-ink-muted)]">Abrindo as leituras da Biblioteca…</p>
+              </section>
+            ) : minhaLeitura.continuar.length === 0 && minhaLeitura.terminados.length === 0 ? (
+              <section aria-label="Leituras da Biblioteca" className="space-y-3">
+                <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">Leituras da Biblioteca</h3>
+                <EmptyState title="Sua leitura começa aqui" description="Quando você começar uma leitura nas prateleiras, ela aparece aqui para continuar de onde parou, guardada neste aparelho." actionLabel="Ver as prateleiras" onAction={() => trocarAba('ler')} />
+              </section>
+            ) : (
+              <div className="min-w-0 space-y-8">
+                {minhaLeitura.continuar.length > 0 ? (
+                  <section aria-label="Continuar lendo" className="space-y-3">
+                    <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">Continuar lendo</h3>
+                    <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-4">
+                      {minhaLeitura.continuar.map((item) => (
+                        <button key={item.id} type="button" onClick={() => lerItem(item)} aria-label={`Continuar ${item.titulo}, ${rotuloTemposItem(item)}`} className="cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] rounded-md">
+                          <BibliotecaCapa item={item} className="w-full" />
+                          <span className="mt-1 block text-xs font-semibold text-[var(--dalet-ink-muted)]">{Math.round((progresso[item.id]?.progresso ?? 0) * 100)}% lido</span>
+                        </button>
+                      ))}
+                    </div>
+                  </section>
+                ) : null}
+                {minhaLeitura.terminados.length > 0 ? (
+                  <section aria-label="Leituras concluídas" className="space-y-3">
+                    <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">Concluídas ({minhaLeitura.terminados.length})</h3>
+                    <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-4">
+                      {minhaLeitura.terminados.map((item) => (
+                        <button key={item.id} type="button" onClick={() => lerItem(item)} aria-label={`Reler ${item.titulo}`} className="cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] rounded-md">
+                          <BibliotecaCapa item={item} className="w-full" />
+                        </button>
+                      ))}
+                    </div>
+                  </section>
+                ) : null}
+              </div>
+            )
+          }
+        />
       ) : erroCatalogo ? (
         <EmptyState
           title="Não foi possível abrir as prateleiras"
@@ -409,37 +470,6 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
                   </li>
                 ))}
               </ul>
-            </section>
-          ) : null}
-        </div>
-      ) : aba === 'minha-leitura' ? (
-        <div className="min-w-0 space-y-8">
-          {minhaLeitura.continuar.length === 0 && minhaLeitura.terminados.length === 0 ? (
-            <EmptyState title="Sua leitura começa aqui" description="Quando você começar uma leitura nas prateleiras, ela aparece aqui para continuar de onde parou, guardada neste aparelho." actionLabel="Ver as prateleiras" onAction={() => trocarAba('ler')} />
-          ) : null}
-          {minhaLeitura.continuar.length > 0 ? (
-            <section aria-label="Continuar lendo" className="space-y-3">
-              <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">Continuar lendo</h3>
-              <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-4">
-                {minhaLeitura.continuar.map((item) => (
-                  <button key={item.id} type="button" onClick={() => lerItem(item)} aria-label={`Continuar ${item.titulo}, ${rotuloTemposItem(item)}`} className="cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] rounded-md">
-                    <BibliotecaCapa item={item} className="w-full" />
-                    <span className="mt-1 block text-xs font-semibold text-[var(--dalet-ink-muted)]">{Math.round((progresso[item.id]?.progresso ?? 0) * 100)}% lido</span>
-                  </button>
-                ))}
-              </div>
-            </section>
-          ) : null}
-          {minhaLeitura.terminados.length > 0 ? (
-            <section aria-label="Leituras concluídas" className="space-y-3">
-              <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">Concluídas ({minhaLeitura.terminados.length})</h3>
-              <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-4">
-                {minhaLeitura.terminados.map((item) => (
-                  <button key={item.id} type="button" onClick={() => lerItem(item)} aria-label={`Reler ${item.titulo}`} className="cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] rounded-md">
-                    <BibliotecaCapa item={item} className="w-full" />
-                  </button>
-                ))}
-              </div>
             </section>
           ) : null}
         </div>
