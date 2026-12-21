@@ -25,6 +25,7 @@
  */
 import { readFileSync, statSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
+import { inflateSync } from 'node:zlib';
 
 let passed = 0;
 function check(name: string, condition: boolean) {
@@ -73,11 +74,107 @@ check(
 );
 const [appleLargura, appleAltura] = tamanhoPng('public/icons/apple-touch-icon.png');
 check('ícone Apple 180x180', appleLargura === 180 && appleAltura === 180);
+// Tetos apertados de volta em 21 dez 2026 à 01:51: Genildo firmou
+// a forma exata do Dalet (letra arredondada, ponta esquerda de cima
+// curvada, canto direito arredondado descendo em haste única com pé
+// arredondado) e o ícone virou essa letra dourada sobre verde-oliva,
+// sem foto — cabe de novo em 60 mil. Nenhuma proteção afrouxada: os
+// tetos baixaram (120/90 mil -> 60 mil) e entrou a prova de forma
+// abaixo, para nunca voltar a ser Hê (ה, com perna esquerda).
 check(
   'ícones leves para celular fraco',
   statSync('public/icons/dalet-512.png').size < 60_000 &&
-    statSync('public/icons/dalet-192.png').size < 30_000,
+    statSync('public/icons/dalet-maskable-512.png').size < 60_000 &&
+    statSync('public/icons/dalet-192.png').size < 30_000 &&
+    statSync('public/icons/apple-touch-icon.png').size < 30_000,
 );
+
+// Forma do Dalet conferida nos pixels: barra de cima e haste única à
+// direita em dourado, e nada dourado onde ficaria a perna esquerda
+// do Hê. Decodificador PNG mínimo (RGB/RGBA 8 bits) só para a prova.
+function pixelsPng(path: string): { largura: number; altura: number; rgb: Uint8Array } {
+  const buf = readFileSync(path);
+  let pos = 8;
+  let largura = 0;
+  let altura = 0;
+  let canais = 3;
+  const idat: Buffer[] = [];
+  while (pos < buf.length) {
+    const tam = buf.readUInt32BE(pos);
+    const tipo = buf.toString('ascii', pos + 4, pos + 8);
+    const dados = buf.subarray(pos + 8, pos + 8 + tam);
+    if (tipo === 'IHDR') {
+      largura = dados.readUInt32BE(0);
+      altura = dados.readUInt32BE(4);
+      if (dados[8] !== 8 || (dados[9] !== 2 && dados[9] !== 6)) {
+        throw new Error(`PNG fora do formato da prova: ${path}`);
+      }
+      canais = dados[9] === 6 ? 4 : 3;
+    } else if (tipo === 'IDAT') {
+      idat.push(Buffer.from(dados));
+    }
+    pos += 12 + tam;
+  }
+  const bruto = inflateSync(Buffer.concat(idat));
+  const passo = largura * canais;
+  const rgb = new Uint8Array(largura * altura * 3);
+  let anterior = new Uint8Array(passo);
+  for (let y = 0; y < altura; y += 1) {
+    const filtro = bruto[y * (passo + 1)];
+    const linha = bruto.subarray(y * (passo + 1) + 1, (y + 1) * (passo + 1));
+    const atual = new Uint8Array(passo);
+    for (let i = 0; i < passo; i += 1) {
+      const esq = i >= canais ? atual[i - canais] : 0;
+      const cima = anterior[i];
+      const diag = i >= canais ? anterior[i - canais] : 0;
+      let valor = linha[i];
+      if (filtro === 1) valor += esq;
+      else if (filtro === 2) valor += cima;
+      else if (filtro === 3) valor += (esq + cima) >> 1;
+      else if (filtro === 4) {
+        const p = esq + cima - diag;
+        const pa = Math.abs(p - esq);
+        const pb = Math.abs(p - cima);
+        const pc = Math.abs(p - diag);
+        valor += pa <= pb && pa <= pc ? esq : pb <= pc ? cima : diag;
+      }
+      atual[i] = valor & 0xff;
+    }
+    for (let x = 0; x < largura; x += 1) {
+      rgb.set(atual.subarray(x * canais, x * canais + 3), (y * largura + x) * 3);
+    }
+    anterior = atual;
+  }
+  return { largura, altura, rgb };
+}
+function fracaoDourada(
+  img: { largura: number; altura: number; rgb: Uint8Array },
+  y0: number,
+  y1: number,
+  x0: number,
+  x1: number,
+): number {
+  let dourados = 0;
+  let total = 0;
+  for (let y = Math.floor(img.altura * y0); y < img.altura * y1; y += 1) {
+    for (let x = Math.floor(img.largura * x0); x < img.largura * x1; x += 1) {
+      const i = (y * img.largura + x) * 3;
+      const [r, g, b] = [img.rgb[i], img.rgb[i + 1], img.rgb[i + 2]];
+      if (r > 180 && g > 140 && b < 175 && r - b > 40) dourados += 1;
+      total += 1;
+    }
+  }
+  return dourados / total;
+}
+for (const nome of ['dalet-512.png', 'dalet-maskable-512.png']) {
+  const img = pixelsPng(`public/icons/${nome}`);
+  check(
+    `ícone ${nome} é Dalet: barra e haste direita, sem perna de Hê`,
+    fracaoDourada(img, 0.16, 0.34, 0.22, 0.78) > 0.08 &&
+      fracaoDourada(img, 0.52, 0.82, 0.5, 0.74) > 0.15 &&
+      fracaoDourada(img, 0.45, 0.86, 0.12, 0.42) < 0.005,
+  );
+}
 
 // --- Ligação na página e no servidor ---
 const indexHtml = read('index.html');
