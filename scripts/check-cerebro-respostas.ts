@@ -508,5 +508,111 @@ check(
   !/GEMINI_API_KEY|apiKey|service_role/.test(cliente),
 );
 
+// --- Provedor sobrecarregado (diagnóstico 21 dez 2026) ---------------
+// Ao vivo, o provedor devolveu 503/504 em todos os modelos: a IA
+// falhava rápido ou só respondia no reserva depois de 50s+, porque
+// cada modelo esperava até 45s um depois do outro, sem orçamento
+// total. Prova com cliente falso, sem rede e sem chave real.
+{
+  const { GeminiProvider, AiProviderError } = await import(
+    '../api/_lib/aiProvider'
+  );
+  const erroStatus = (status: number, tag: string) => {
+    const erro = new Error(`${status} ${tag}`) as Error & { status: number };
+    erro.status = status;
+    return erro;
+  };
+  // Todos falham rápido na 1ª rodada; a 2ª rodada responde.
+  let chamadas503 = 0;
+  const provedor503 = new GeminiProvider('chave-de-prova', {
+    models: {
+      generateContent: async () => {
+        chamadas503 += 1;
+        if (chamadas503 <= 3) throw erroStatus(503, 'UNAVAILABLE');
+        return { text: JSON.stringify({ ok: true }) };
+      },
+    },
+  });
+  const resultado503 = await provedor503.generateStructured({
+    systemInstruction: 'prova',
+    prompt: 'prova',
+    responseSchema: { type: 'OBJECT' },
+    timeoutMs: 1_000,
+    totalTimeoutMs: 10_000,
+  });
+  check(
+    'provedor 503 em todos: segunda rodada curta responde',
+    chamadas503 === 4 && resultado503.data.ok === true,
+  );
+  // Modelo pendurado não estoura o orçamento total nem a função.
+  let chamadasPendurado = 0;
+  const provedorPendurado = new GeminiProvider('chave-de-prova', {
+    models: {
+      generateContent: (params: Record<string, unknown>) =>
+        new Promise((_resolve, reject) => {
+          chamadasPendurado += 1;
+          const config = params.config as { abortSignal: AbortSignal };
+          config.abortSignal.addEventListener('abort', () =>
+            reject(Object.assign(new Error('timed out'), { name: 'AbortError' })),
+          );
+        }),
+    },
+  });
+  const inicioPendurado = Date.now();
+  // Mantém o processo vivo até o AbortSignal disparar (no servidor,
+  // quem mantém é a própria requisição da função).
+  const manterVivo = setInterval(() => {}, 100);
+  let erroPendurado: unknown = null;
+  try {
+    await provedorPendurado.generateStructured({
+      systemInstruction: 'prova',
+      prompt: 'prova',
+      responseSchema: { type: 'OBJECT' },
+      timeoutMs: 400,
+      totalTimeoutMs: 1_200,
+    });
+  } catch (err) {
+    erroPendurado = err;
+  } finally {
+    clearInterval(manterVivo);
+  }
+  check(
+    'modelo pendurado: para no orçamento e declara provedor sobrecarregado',
+    erroPendurado instanceof AiProviderError &&
+      erroPendurado.code === 'provider_error' &&
+      erroPendurado.message.includes('sobrecarregado') &&
+      Date.now() - inicioPendurado < 3_000 &&
+      chamadasPendurado >= 2,
+  );
+  // Modelo indisponível (404) não repete rodada: 3 chamadas e para.
+  let chamadas404 = 0;
+  const provedor404 = new GeminiProvider('chave-de-prova', {
+    models: {
+      generateContent: async () => {
+        chamadas404 += 1;
+        throw erroStatus(404, 'NOT_FOUND');
+      },
+    },
+  });
+  let erro404: unknown = null;
+  try {
+    await provedor404.generateStructured({
+      systemInstruction: 'prova',
+      prompt: 'prova',
+      responseSchema: { type: 'OBJECT' },
+      timeoutMs: 1_000,
+      totalTimeoutMs: 10_000,
+    });
+  } catch (err) {
+    erro404 = err;
+  }
+  check(
+    'modelo indisponível: sem segunda rodada, erro de configuração',
+    chamadas404 === 3 &&
+      erro404 instanceof AiProviderError &&
+      erro404.code === 'model_unavailable',
+  );
+}
+
 globalThis.fetch = realFetch;
 console.log(`\nCérebro de respostas: ${passed} verificações ok.`);
