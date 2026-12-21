@@ -37,6 +37,7 @@ const {
   READER_LINE_SPACING_MIN,
   READER_LINE_SPACING_STEP,
   READER_TEXT_COLORS,
+  READER_STRONG_ABOVE_COLORS,
   loadReaderDisplayPrefs,
   normalizeReaderHeadingFontSize,
   normalizeReaderLineSpacing,
@@ -478,6 +479,182 @@ check(
     moduleSource.includes('<ReaderCadernoCapitulo') &&
     verseList.includes('handlePreviousChapter') &&
     verseList.includes('handleNextChapter'),
+);
+
+
+/* Número Strong acima da palavra (20 dez 2026): interruptor e cor
+   no Aa, persistência, paleta viva com contraste e cobertura
+   honesta — só palavra com correspondência confirmada ganha
+   número, hebraico e grego, sem inventar onde não há. */
+check(
+  'Strong acima nasce desligado, cor padrão vermelho vivo, só liga com escolha verdadeira',
+  DEFAULT_READER_DISPLAY_PREFS.strongAboveWord === false &&
+    DEFAULT_READER_DISPLAY_PREFS.strongAboveWordColor === 'vermelho' &&
+    sanitizeReaderDisplayPrefs({}).strongAboveWord === false &&
+    sanitizeReaderDisplayPrefs({ strongAboveWord: true }).strongAboveWord ===
+      true &&
+    sanitizeReaderDisplayPrefs({ strongAboveWord: 'sim' as never })
+      .strongAboveWord === false &&
+    sanitizeReaderDisplayPrefs({ strongAboveWordColor: 'inexistente' as never })
+      .strongAboveWordColor === 'vermelho',
+);
+persistReaderDisplayPrefs({
+  ...DEFAULT_READER_DISPLAY_PREFS,
+  strongAboveWord: true,
+  strongAboveWordColor: 'roxo',
+});
+check(
+  'interruptor e cor do Strong relidos iguais ao fechar e reabrir',
+  loadReaderDisplayPrefs().strongAboveWord === true &&
+    loadReaderDisplayPrefs().strongAboveWordColor === 'roxo',
+);
+check(
+  'paleta viva com 8 cores, nomes em português sem repetir',
+  READER_STRONG_ABOVE_COLORS.length === 8 &&
+    new Set(READER_STRONG_ABOVE_COLORS.map((color) => color.label)).size ===
+      8 &&
+    new Set(READER_STRONG_ABOVE_COLORS.map((color) => color.id)).size === 8,
+);
+const { PANEL_COLORS } = await import('../src/dalet/ui/panelColors');
+const panelLight = PANEL_COLORS.filter((c) => c.modo === 'claro').flatMap(
+  (c) => [c.fundo, c.cartao, c.apoio, c.realce],
+);
+const panelDark = PANEL_COLORS.filter((c) => c.modo === 'escuro').flatMap(
+  (c) => [c.fundo, c.cartao, c.apoio, c.realce],
+);
+for (const color of READER_STRONG_ABOVE_COLORS) {
+  const worstLight = Math.min(
+    ...[...lightBackgrounds, '#FFFFFF', '#FFF9EC', ...panelLight].map((bg) =>
+      contrast(color.swatch, bg),
+    ),
+  );
+  const worstDark = Math.min(
+    ...[...darkBackgrounds, '#1D2320', '#101010', ...panelDark].map((bg) =>
+      contrast(color.swatchDark, bg),
+    ),
+  );
+  check(
+    `cor do Strong ${color.label}: contraste ≥ 4,5 em temas e painéis (claro ${worstLight.toFixed(2)}, escuro ${worstDark.toFixed(2)})`,
+    worstLight >= 4.5 && worstDark >= 4.5,
+  );
+}
+check(
+  'token do Strong no CSS: 8 cores × tema claro/escuro × painel claro/escuro',
+  READER_STRONG_ABOVE_COLORS.every(
+    (color) =>
+      theme.includes(
+        `html[data-dalet-strong-above-color='${color.id}'] { --dalet-strong-above: ${color.swatch}; }`,
+      ) &&
+      theme.includes(
+        `html[data-dalet-theme='dark'][data-dalet-strong-above-color='${color.id}']`,
+      ) &&
+      theme.includes(
+        `html[data-dalet-strong-above-color='${color.id}'] [data-dalet-panel-modo='claro']`,
+      ) &&
+      theme.includes(
+        `html[data-dalet-strong-above-color='${color.id}'] [data-dalet-panel-modo='escuro']`,
+      ),
+  ),
+);
+check(
+  'interruptor e paleta únicos no Aa, nos dois modos, com aviso honesto',
+  settings.includes('title="Número Strong acima da palavra"') &&
+    settings.includes('checked={prefs.strongAboveWord}') &&
+    settings.includes('onChangePrefs({ strongAboveWord: next })') &&
+    settings.includes('label="Cor do número Strong"') &&
+    settings.includes('options={READER_STRONG_ABOVE_COLORS}') &&
+    settings.includes('strongAboveWordColor: next') &&
+    settings.includes('Sem correspondência, fica sem número') &&
+    (settings.match(/title="Número Strong acima da palavra"/g) ?? []).length === 1,
+);
+check(
+  'módulo busca uma vez só, aplica a cor e repassa ao texto',
+  moduleSource.includes('fetchChapterWordStrongCodes') &&
+    moduleSource.includes('applyReaderStrongAboveColor(displayPrefs.strongAboveWordColor)') &&
+    moduleSource.includes('strongAboveWord={displayPrefs.strongAboveWord}') &&
+    moduleSource.includes('strongAboveCodes={strongAboveCodes}') &&
+    !moduleSource.includes('fetchChapterLinkedWordKeys'),
+);
+check(
+  'número em ruby sobre a palavra, toque no caminho de sempre com o verbete',
+  verseList.includes('className="dalet-strong-ruby"') &&
+    verseList.includes('<rt aria-hidden="true">{strongCode}</rt>') &&
+    verseList.includes('strongCode,\n                          part.contentIndex') &&
+    verseList.includes('Math.max(lineHeight, 1.9)') &&
+    indexCss.includes('.dalet-strong-ruby rt') &&
+    indexCss.includes('font-size: max(9px, 0.52em)') &&
+    indexCss.includes('color: var(--dalet-strong-above'),
+);
+const { buildChapterWordStrongCodes } = await import(
+  '../src/dalet/services/wordStudyService'
+);
+const genesis = buildChapterWordStrongCodes(
+  [{ number: 1, text: 'No princípio, Deus criou os céus e a terra.' }],
+  new Map([
+    [
+      1,
+      [
+        { code: 'H7225', partOfSpeech: 'substantivo', lexicalMeaning: 'beginning' },
+        { code: 'H1254', partOfSpeech: 'verbo', lexicalMeaning: 'create' },
+        { code: 'H0430', partOfSpeech: 'substantivo', lexicalMeaning: 'god' },
+        { code: 'H0853', partOfSpeech: 'particula', lexicalMeaning: 'object marker' },
+        { code: 'H8064', partOfSpeech: 'substantivo', lexicalMeaning: 'heaven' },
+        { code: 'H0776', partOfSpeech: 'substantivo', lexicalMeaning: 'earth land' },
+      ],
+    ],
+  ]),
+);
+check(
+  'cobertura AT (hebraico): princípio/Deus/criou/céus/terra ganham o Strong certo',
+  genesis.get('1:0') === 'H7225' &&
+    genesis.get('1:1') === 'H0430' &&
+    genesis.get('1:2') === 'H1254' &&
+    genesis.get('1:3') === 'H8064' &&
+    genesis.get('1:4') === 'H0776' &&
+    genesis.size === 5,
+);
+const joao = buildChapterWordStrongCodes(
+  [
+    {
+      number: 1,
+      text: 'No princípio era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus.',
+    },
+  ],
+  new Map([
+    [
+      1,
+      [
+        { code: 'G0746', partOfSpeech: 'substantivo', lexicalMeaning: 'beginning' },
+        { code: 'G1510', partOfSpeech: 'verbo', lexicalMeaning: 'was is' },
+        { code: 'G3056', partOfSpeech: 'substantivo', lexicalMeaning: 'word' },
+        { code: 'G2316', partOfSpeech: 'substantivo', lexicalMeaning: 'god' },
+      ],
+    ],
+  ]),
+);
+check(
+  'cobertura NT (grego): Verbo e Deus ganham G3056/G2316',
+  [...joao.values()].includes('G3056') &&
+    [...joao.values()].includes('G2316') &&
+    [...joao.values()].every((code) => code.startsWith('G')),
+);
+const semCorrespondencia = buildChapterWordStrongCodes(
+  [
+    { number: 1, text: 'A mesa de madeira ficou na sala.' },
+    { number: 2, text: 'Deus é amor.' },
+  ],
+  new Map([
+    [
+      1,
+      [
+        { code: 'H7979', partOfSpeech: 'substantivo', lexicalMeaning: 'table' },
+      ],
+    ],
+  ]),
+);
+check(
+  'sem correspondência confirmada ou sem tokens: palavra fica sem número, nada inventado',
+  semCorrespondencia.size === 0,
 );
 
 
