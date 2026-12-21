@@ -110,7 +110,7 @@ export function ModoAppButton({
         }
       />
       <span className="min-w-0 flex-1">
-        <span className={`block truncate whitespace-nowrap font-semibold ${variante === 'discreto' ? 'font-dalet-display text-[1.9rem] leading-tight' : sobreVerde ? 'text-[15px]' : 'text-sm'}`}>
+        <span className={`block font-semibold ${variante === 'discreto' ? 'font-dalet-display text-[1.45rem] sm:text-[1.9rem] leading-tight' : `truncate whitespace-nowrap ${sobreVerde ? 'text-[15px]' : 'text-sm'}`}`}>
           {rotulo}
         </span>
         {variante === 'menu' && (

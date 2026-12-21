@@ -322,6 +322,20 @@ export default function InicioModule({
   const simples = modo === 'simples';
   const [homeTheme] = useDaletHomeTheme();
   const [searchQuery, setSearchQuery] = useState('');
+  // Celular estreito (21 dez 2026, print de Genildo): o exemplo
+  // longo da busca cortava na tela; abaixo de 640px o exemplo é
+  // curto e cabe inteiro. Na web o exemplo de sempre não muda.
+  const [telaEstreita, setTelaEstreita] = useState(
+    () => typeof window !== 'undefined'
+      && window.matchMedia('(max-width: 639px)').matches,
+  );
+  useEffect(() => {
+    const consulta = window.matchMedia('(max-width: 639px)');
+    const aoMudar = () => setTelaEstreita(consulta.matches);
+    aoMudar();
+    consulta.addEventListener('change', aoMudar);
+    return () => consulta.removeEventListener('change', aoMudar);
+  }, []);
   const [words, setWords] = useState<DiscoverWord[]>([]);
   const [wordsError, setWordsError] = useState(false);
   const [dailyText, setDailyText] = useState<string | null>(null);
@@ -532,7 +546,7 @@ export default function InicioModule({
       ];
 
 
-  const sectionTitle = 'dalet-home-serif text-[1.65rem] sm:text-[1.95rem] font-semibold text-[var(--home-ink)]';
+  const sectionTitle = 'dalet-home-serif text-[1.45rem] sm:text-[1.95rem] font-semibold text-[var(--home-ink)]';
 
   return (
     <div data-home-theme={homeTheme} className="dalet-home-scope p-3 sm:p-5 lg:px-14 xl:px-16 lg:py-6 pb-24 lg:pb-8 min-h-full overflow-x-clip">
@@ -549,40 +563,42 @@ export default function InicioModule({
             só com seções reais e matéria de capa larga. Só visual:
             informações e funções são as mesmas de antes. */}
         <div className="dalet-revista-cabecalho" aria-label="Edição de hoje, Biblioteca Dalet">
-          <span aria-hidden="true" className="dalet-revista-filete w-8 sm:w-14 shrink-0" />
+          <span aria-hidden="true" className="dalet-revista-filete w-5 sm:w-14 shrink-0" />
           <p className="dalet-revista-cabecalho-texto">EDIÇÃO DE HOJE · BIBLIOTECA DALET</p>
-          <span aria-hidden="true" className="dalet-revista-filete flex-1" />
+          <span aria-hidden="true" className="dalet-revista-filete flex-1 min-w-3" />
           <p className="dalet-revista-cabecalho-texto hidden md:block">ESTUDOS BÍBLICOS · ORIGINAIS · FERRAMENTAS</p>
         </div>
 
         {/* Manchete + busca + sumário */}
-        <section aria-labelledby="home-search-heading" className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_21.5rem] gap-6 lg:gap-12 items-start">
+        <section aria-labelledby="home-search-heading" className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_21.5rem] gap-5 lg:gap-12 items-start">
           <div className="min-w-0">
-            <h2 id="home-search-heading" className="dalet-home-serif dalet-revista-manchete text-[2.35rem] sm:text-[3rem] lg:text-[3.35rem] xl:text-[3.65rem] font-semibold leading-[1.05]" style={{ textWrap: 'balance' }}>
+            <h2 id="home-search-heading" className="dalet-home-serif dalet-revista-manchete text-[1.92rem] sm:text-[3rem] lg:text-[3.35rem] xl:text-[3.65rem] font-semibold leading-[1.12] sm:leading-[1.05]" style={{ textWrap: 'balance' }}>
               {greeting(now)}. {simples ? 'O que você quer ler hoje?' : 'O que você quer estudar hoje?'}
             </h2>
-            <p className="mt-3 text-[16px] sm:text-[17.5px] leading-relaxed text-[var(--home-ink-muted)] max-w-[46rem]">{simples
+            <p className="mt-2.5 sm:mt-3 text-[15px] sm:text-[17.5px] leading-relaxed text-[var(--home-ink-muted)] max-w-[46rem]">{simples
               ? 'Leia e escute a Bíblia, busque uma passagem e guarde suas anotações — pergunte com as suas palavras.'
               : 'Estudos, palavras no original, dicionário Strong em português e a Bíblia completa — pergunte com as suas palavras.'}</p>
-            <form onSubmit={handleSearchSubmit} role="search" aria-label="Pesquisa na Biblioteca Dalet" className="dalet-revista-busca mt-6 flex items-center gap-2 rounded-full bg-white p-1.5 pl-5 shadow-[0_10px_28px_rgba(60,45,10,0.14)] focus-within:ring-2 focus-within:ring-[#C69B3A] lg:max-w-[62rem]">
+            <form onSubmit={handleSearchSubmit} role="search" aria-label="Pesquisa na Biblioteca Dalet" className="dalet-revista-busca mt-5 sm:mt-6 flex items-center gap-2 rounded-full bg-white p-1.5 pl-4 sm:pl-5 shadow-[0_10px_28px_rgba(60,45,10,0.14)] focus-within:ring-2 focus-within:ring-[#C69B3A] lg:max-w-[62rem]">
               <Search className="w-5 h-5 shrink-0 text-[#374151] pointer-events-none" />
-              <input type="search" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder={simples ? 'Ex.: Romanos 8:1 · graça · quem foi Davi?' : 'Ex.: quem foram os filisteus? · graça · Romanos 8:1'} aria-label="Campo principal de pesquisa" className="min-w-0 flex-1 bg-transparent py-3 text-[15px] text-[#141A16] placeholder:italic placeholder:text-[#505953] focus:outline-none" />
-              <button type="submit" aria-label="Pesquisar" className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-white shadow-[0_6px_18px_rgba(60,90,20,0.30)] cursor-pointer" style={{ backgroundColor: '#57A639' }}>
+              <input type="search" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder={telaEstreita ? (simples ? 'Ex.: Romanos 8:1 · graça' : 'Ex.: graça · Romanos 8:1') : (simples ? 'Ex.: Romanos 8:1 · graça · quem foi Davi?' : 'Ex.: quem foram os filisteus? · graça · Romanos 8:1')} aria-label="Campo principal de pesquisa" className="min-w-0 flex-1 bg-transparent py-2.5 sm:py-3 text-[14px] sm:text-[15px] text-[#141A16] placeholder:italic placeholder:text-[#505953] focus:outline-none" />
+              <button type="submit" aria-label="Pesquisar" className="inline-flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-full text-white shadow-[0_6px_18px_rgba(60,90,20,0.30)] cursor-pointer" style={{ backgroundColor: '#57A639' }}>
                 <ArrowRight className="w-5 h-5" />
               </button>
             </form>
           </div>
 
-          {/* Sumário: no celular empilhado abaixo da manchete, em
-              2 colunas compactas; no computador, lista à direita. */}
+          {/* Sumário: no celular estreito empilhado abaixo da
+              manchete em 1 coluna tocável (2 colunas apertavam e
+              cortavam no print de 21 dez 2026); de 480px em
+              diante, 2 colunas; no computador, lista à direita. */}
           <nav aria-label="Nesta edição" className="dalet-revista-sumario">
             <p className="dalet-revista-sumario-titulo">Nesta edição</p>
-            <ol className="mt-2 grid grid-cols-2 lg:grid-cols-1 gap-x-5">
+            <ol className="mt-2 grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-1 gap-x-5">
               {sumario.map((item, i) => (
                 <li key={item.alvo}>
-                  <button type="button" onClick={() => irParaSecao(item.alvo)} className="dalet-revista-sumario-item group flex w-full min-h-[44px] items-center gap-2.5 py-2 text-left cursor-pointer">
+                  <button type="button" onClick={() => irParaSecao(item.alvo)} className="dalet-revista-sumario-item group flex w-full min-h-[48px] lg:min-h-[44px] items-center gap-2.5 py-2.5 lg:py-2 text-left cursor-pointer">
                     <span className="dalet-revista-sumario-numero">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="dalet-home-serif text-[1.02rem] leading-snug font-medium text-[var(--home-ink)]">{item.rotulo}</span>
+                    <span className="dalet-home-serif min-w-0 flex-1 sm:flex-none text-[1.02rem] leading-snug font-medium text-[var(--home-ink)]">{item.rotulo}</span>
                     <span aria-hidden="true" className="dalet-revista-pontilhado hidden sm:block" />
                     <ArrowRight aria-hidden="true" className="w-4 h-4 shrink-0 text-[#8A6414] transition-transform group-hover:translate-x-0.5" />
                   </button>
@@ -606,13 +622,13 @@ export default function InicioModule({
                 sobre o céu claro sem escurecer a foto inteira. */}
             <span aria-hidden="true" className="dalet-revista-capa-veu absolute inset-y-0 left-0 w-[86%] sm:w-[72%] lg:w-[58%] pointer-events-none" />
             <span className="relative flex min-h-[13.5rem] lg:min-h-[15.5rem] flex-col justify-center p-5 sm:p-7 lg:px-10 lg:py-8" style={{ textShadow: '0 1px 16px rgba(0,0,0,0.65), 0 0 42px rgba(3,31,27,0.55)' }}>
-              <span className="flex items-center gap-3 text-[13px] sm:text-sm font-bold tracking-[0.24em] uppercase text-[#F2C94C]">
+              <span className="flex items-center gap-2.5 sm:gap-3 text-[11.5px] sm:text-sm font-bold tracking-[0.18em] sm:tracking-[0.24em] uppercase text-[#F2C94C]">
                 Matéria de capa
-                <span aria-hidden="true" className="inline-block h-px w-12 bg-[#F2C94C]/80" />
+                <span aria-hidden="true" className="inline-block h-px w-8 sm:w-12 shrink-0 bg-[#F2C94C]/80" />
               </span>
-              <span className="dalet-home-serif mt-2 block max-w-[36rem] text-[2rem] sm:text-[2.5rem] lg:text-[2.7rem] font-semibold leading-[1.05]" style={{ textWrap: 'balance' }}>Retome a leitura de hoje</span>
-              <span className="mt-3 block max-w-[30rem] text-[15.5px] sm:text-[16.5px] leading-relaxed text-white/95">Sua leitura está em {continueLabel} — retome exatamente de onde parou, com áudio e anotações.</span>
-              <span className="mt-4 inline-flex min-h-[48px] w-fit items-center gap-2.5 rounded-full bg-[#F2C94C] px-6 text-base font-bold text-[#173F1B] shadow-lg">Continuar em {continueLabel} <ArrowRight aria-hidden="true" className="w-[18px] h-[18px]" /></span>
+              <span className="dalet-home-serif mt-2 block max-w-[36rem] text-[1.75rem] sm:text-[2.5rem] lg:text-[2.7rem] font-semibold leading-[1.08] sm:leading-[1.05]" style={{ textWrap: 'balance' }}>Retome a leitura de hoje</span>
+              <span className="mt-2.5 sm:mt-3 block max-w-[30rem] text-[15px] sm:text-[16.5px] leading-relaxed text-white/95">Sua leitura está em {continueLabel} — retome exatamente de onde parou, com áudio e anotações.</span>
+              <span className="mt-4 inline-flex min-h-[48px] w-fit max-w-full flex-wrap items-center gap-2.5 rounded-full bg-[#F2C94C] px-5 sm:px-6 py-2 text-[15px] sm:text-base leading-snug font-bold text-[#173F1B] shadow-lg">Continuar em {continueLabel} <ArrowRight aria-hidden="true" className="w-[18px] h-[18px]" /></span>
             </span>
           </button>
         </section>
@@ -628,7 +644,7 @@ export default function InicioModule({
             <CardArt art={{ src: imgContinuar }} opacity={1} posicao="center 55%" veil="linear-gradient(90deg,rgba(16,38,8,0.68) 0%,rgba(24,52,12,0.34) 32%,rgba(24,52,12,0.02) 52%,rgba(24,52,12,0) 64%)" />
             <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.55)' }}>
             <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]">Seu próximo passo</p>
-            <h3 className="dalet-home-serif text-[1.65rem] lg:text-[1.8rem] leading-tight font-semibold mt-2">Continue em {continueLabel}</h3>
+            <h3 className="dalet-home-serif text-[1.5rem] sm:text-[1.65rem] lg:text-[1.8rem] leading-tight font-semibold mt-2">Continue em {continueLabel}</h3>
             <p className="text-[15px] leading-relaxed text-white/92 mt-2 max-w-[25rem]">Retome exatamente de onde parou, com áudio e anotações.</p>
             <span className="inline-flex mt-4 min-h-[46px] items-center gap-2.5 rounded-full bg-[#F2C94C] px-7 text-base font-bold text-[#173F1B] shadow-lg"><span aria-hidden="true">▶</span> Continuar</span>
             </span>
@@ -637,7 +653,7 @@ export default function InicioModule({
             <CardArt art={{ src: imgDescobrir }} opacity={1} posicao="center" veil="linear-gradient(90deg,rgba(4,25,64,0.66) 0%,rgba(7,43,92,0.32) 32%,rgba(7,43,92,0.02) 52%,rgba(7,43,92,0) 64%)" />
             <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.55)' }}>
             <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]">Descobrir</p>
-            <h3 className="dalet-home-serif text-[1.65rem] lg:text-[1.8rem] leading-tight font-semibold mt-2">{simples ? 'Buscar na Bíblia' : 'Palavras no original, em português'}</h3>
+            <h3 className="dalet-home-serif text-[1.5rem] sm:text-[1.65rem] lg:text-[1.8rem] leading-tight font-semibold mt-2">{simples ? 'Buscar na Bíblia' : 'Palavras no original, em português'}</h3>
             <p className="text-[14px] text-white/90 mt-1">{simples
               ? 'Encontre uma passagem, uma palavra ou um personagem.'
               : 'Hebraico e grego com Strong, ocorrências e referências cruzadas.'}</p>
@@ -656,7 +672,7 @@ export default function InicioModule({
             <CardArt art={{ src: imgStrong }} opacity={1} posicao="center 68%" veil="linear-gradient(90deg,rgba(58,8,24,0.62) 0%,rgba(90,16,38,0.28) 34%,rgba(90,16,38,0.02) 54%,rgba(90,16,38,0) 66%)" />
             <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.55)' }}>
             <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]">Estudos avançados</p>
-            <h3 className="dalet-home-serif text-[1.65rem] lg:text-[1.8rem] leading-tight font-semibold mt-2">Dicionário Strong</h3>
+            <h3 className="dalet-home-serif text-[1.5rem] sm:text-[1.65rem] lg:text-[1.8rem] leading-tight font-semibold mt-2">Dicionário Strong</h3>
             <p className="text-[15px] leading-relaxed text-white/92 mt-2 max-w-[25rem]">Verbetes hebraicos e gregos em português, com raízes e ocorrências.</p>
             <span className="inline-flex mt-4 min-h-[46px] items-center rounded-full bg-[#F2C94C] px-6 text-[15px] font-bold text-[#3D0A18] shadow-lg">Abrir o dicionário</span>
             </span>
@@ -665,7 +681,7 @@ export default function InicioModule({
             <CardArt art={{ src: imgInterlinear }} opacity={1} posicao="center 55%" veil="linear-gradient(90deg,rgba(38,14,74,0.62) 0%,rgba(64,28,112,0.28) 34%,rgba(64,28,112,0.02) 54%,rgba(64,28,112,0) 66%)" />
             <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.55)' }}>
             <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]">Ferramentas</p>
-            <h3 className="dalet-home-serif text-[1.65rem] lg:text-[1.8rem] leading-tight font-semibold mt-2">Bíblia Interlinear</h3>
+            <h3 className="dalet-home-serif text-[1.5rem] sm:text-[1.65rem] lg:text-[1.8rem] leading-tight font-semibold mt-2">Bíblia Interlinear</h3>
             <p className="text-[15px] leading-relaxed text-white/92 mt-2 max-w-[25rem]">O texto original alinhado palavra por palavra com a tradução.</p>
             <span className="inline-flex mt-4 min-h-[46px] items-center rounded-full bg-[#F2C94C] px-6 text-[15px] font-bold text-[#2E1454] shadow-lg">Abrir a interlinear</span>
             </span>
@@ -678,11 +694,11 @@ export default function InicioModule({
             às 02:13), no lugar do códice aberto, para não repetir o
             livro dos balões vizinhos. */}
         <section id="inicio-biblioteca" aria-label="Biblioteca" className="scroll-mt-28">
-          <button type="button" onClick={() => onNavigateModule('biblioteca-biblica', abrirLeitura())} className="dalet-home-vivid-card relative w-full overflow-hidden rounded-[1.75rem] p-6 sm:p-8 text-left text-white cursor-pointer" style={{ background: 'linear-gradient(100deg,#0B3A3A,#12524C 55%,#1B7A6B)' }}>
+          <button type="button" onClick={() => onNavigateModule('biblioteca-biblica', abrirLeitura())} className="dalet-home-vivid-card relative w-full overflow-hidden rounded-[1.75rem] p-5 sm:p-8 text-left text-white cursor-pointer" style={{ background: 'linear-gradient(100deg,#0B3A3A,#12524C 55%,#1B7A6B)' }}>
             <CardArt art={{ src: imgBiblioteca }} opacity={1} posicao="center 48%" veil="linear-gradient(90deg,rgba(6,42,40,0.70) 0%,rgba(10,66,60,0.34) 34%,rgba(10,66,60,0.02) 54%,rgba(10,66,60,0) 66%)" />
             <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.55)' }}>
               <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]">Biblioteca</p>
-              <h3 className="dalet-home-serif text-2xl font-semibold mt-1">Prateleiras para ler</h3>
+              <h3 className="dalet-home-serif text-[1.4rem] sm:text-2xl font-semibold mt-1">Prateleiras para ler</h3>
               <p className="text-[14px] text-white/90 mt-1 max-w-xl">Clássicos da fé, personagens, povos e mundos e a introdução de cada livro — com capas ilustradas e leitura em página.</p>
               <span className="inline-flex mt-5 min-h-[46px] items-center rounded-full bg-[#F2C94C] px-6 text-[15px] font-bold text-[#3D0A18] shadow-lg">Abrir a Biblioteca</span>
             </span>
@@ -695,12 +711,12 @@ export default function InicioModule({
           <div className="rounded-3xl overflow-hidden relative text-white shadow-md" style={{ background: daily.gradient }}>
             <img src={daily.art.src} srcSet={daily.art.srcSet} sizes="(max-width: 767px) 100vw, 50vw" alt={daily.art.credit} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover opacity-[0.94]" style={{ filter: 'saturate(1.02) contrast(1.00) brightness(0.98)' }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
             <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg,rgba(10,8,20,0.12),rgba(10,8,20,0.36))' }} />
-            <button type="button" onClick={() => setStoryOpen(true)} aria-label={`Abrir Palavra de hoje: ${daily.phrase} ${dailyReference}`} className="relative block w-full text-left p-6 sm:p-8 cursor-pointer">
-              <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#E4C77B]">Story do dia · {daily.theme}</p>
-              <p className="dalet-home-serif text-[1.9rem] sm:text-4xl font-bold leading-tight max-w-3xl mt-2" style={{ textWrap: 'balance' }}>{daily.phrase}</p>
+            <button type="button" onClick={() => setStoryOpen(true)} aria-label={`Abrir Palavra de hoje: ${daily.phrase} ${dailyReference}`} className="relative block w-full text-left p-5 sm:p-8 cursor-pointer">
+              <p className="text-[11px] sm:text-xs font-semibold tracking-[0.14em] sm:tracking-[0.18em] uppercase text-[#E4C77B]">Story do dia · {daily.theme}</p>
+              <p className="dalet-home-serif text-[1.65rem] sm:text-4xl font-bold leading-tight max-w-3xl mt-2" style={{ textWrap: 'balance' }}>{daily.phrase}</p>
               <p className="text-[15px] text-white/90 mt-2">{dailyReference} · ARC — toque para ver e compartilhar</p>
             </button>
-            <div className="relative px-6 sm:px-8 pb-6 flex flex-wrap items-center gap-3">
+            <div className="relative px-5 sm:px-8 pb-5 sm:pb-6 flex flex-wrap items-center gap-3">
               <button type="button" onClick={() => openVerse(dailyReference)} className="min-h-[44px] rounded-full bg-white px-5 text-sm font-semibold text-[#241A3D] cursor-pointer">Abrir no Leitor</button>
               <span className="text-xs text-white/75">{daily.art.credit}</span>
             </div>
@@ -752,7 +768,7 @@ export default function InicioModule({
                     <CardArt art={ORIGINAL_ART[i % ORIGINAL_ART.length]} sizes="208px" opacity={0.74} veil="linear-gradient(165deg,rgba(0,0,0,0.20),rgba(0,0,0,0.40))" />
                     <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.55)' }}>
                     <span className="text-xs font-semibold tracking-wider text-white/80">{word.code} · {word.language === 'hebrew' ? 'Hebraico' : 'Grego'} · PT · IA</span>
-                    <span className="block text-[2.6rem] leading-tight font-semibold mt-2" dir={word.language === 'hebrew' ? 'rtl' : 'ltr'}>{word.originalWord}</span>
+                    <span className="block max-w-full text-[2.3rem] sm:text-[2.6rem] leading-tight font-semibold mt-2 [overflow-wrap:anywhere]" dir={word.language === 'hebrew' ? 'rtl' : 'ltr'}>{word.originalWord}</span>
                     <span className="block italic text-[15px] text-white/90">{word.transliteration}</span>
                     <span className="block text-[15px] font-medium mt-1">{word.shortDefinitionPt}</span>
                     {word.occurrencesCount !== null && (
@@ -793,7 +809,7 @@ export default function InicioModule({
 
           <div className="dalet-home-card relative overflow-hidden p-5 sm:p-6 pb-8 space-y-4">
             <img src={imgSemana} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.16 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
-            <div className="relative flex items-center justify-between gap-2">
+            <div className="relative flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
               <h3 className="text-[13px] font-semibold uppercase tracking-wider text-[var(--home-ink-muted)]">Sua semana</h3>
               <span className="text-sm font-semibold text-[#C2512C]">
                 {weekActiveCount > 0 ? `${weekActiveCount} ${weekActiveCount === 1 ? 'dia' : 'dias'} de leitura` : 'Comece hoje'}
@@ -803,7 +819,7 @@ export default function InicioModule({
               {week.map((day) => (
                 <div key={day.label} className="space-y-1.5">
                   <p className={`text-[13px] ${day.today ? 'font-bold text-[#C2512C]' : 'text-[var(--home-ink-muted)]'}`}>{day.label}</p>
-                  <div className="mx-auto w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center" style={{
+                  <div className="mx-auto aspect-square w-full max-w-10 sm:max-w-12 rounded-full flex items-center justify-center" style={{
                     backgroundColor: day.active ? '#FDEBD7' : 'var(--home-surface-soft)',
                     outline: day.today ? '2px solid #E06A2C' : 'none',
                   }}>
@@ -834,12 +850,12 @@ export default function InicioModule({
           </div>
           <CarrosselInicio rotulo="Descobrir">
               {ART_CARDS.map((card) => (
-                <button key={card.reference} type="button" onClick={() => openDiscover(card.reference)} className="w-72 sm:w-80 shrink-0 snap-start rounded-3xl overflow-hidden relative text-left text-white cursor-pointer shadow-md aspect-[4/3]" style={{ background: card.gradient }}>
+                <button key={card.reference} type="button" onClick={() => openDiscover(card.reference)} className="w-[16.5rem] sm:w-80 shrink-0 snap-start rounded-3xl overflow-hidden relative text-left text-white cursor-pointer shadow-md aspect-[4/3]" style={{ background: card.gradient }}>
                   <img src={card.art.src} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'saturate(1.02) contrast(1.00) brightness(0.98)' }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                   <span className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
                   <span className="relative flex h-full flex-col justify-end p-5 space-y-1">
                     <span className="text-xs font-semibold tracking-[0.16em] uppercase text-[#E4C77B]">{card.kicker}</span>
-                    <span className="dalet-home-serif text-2xl font-semibold leading-snug">{card.title}</span>
+                    <span className="dalet-home-serif text-[1.35rem] sm:text-2xl font-semibold leading-snug">{card.title}</span>
                     <span className="text-sm text-white/90">{card.reference} · Abrir no Leitor →</span>
                   </span>
                 </button>
@@ -853,25 +869,25 @@ export default function InicioModule({
         <section aria-labelledby="retome-heading" className="space-y-4">
           <h2 id="retome-heading" className={sectionTitle}>Retome de onde parou</h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            <button type="button" onClick={() => onNavigateModule('leitura-biblica')} className="dalet-home-card relative overflow-hidden p-5 pb-7 text-left cursor-pointer min-h-[132px]">
+            <button type="button" onClick={() => onNavigateModule('leitura-biblica')} className="dalet-home-card relative overflow-hidden p-4 sm:p-5 pb-6 sm:pb-7 text-left cursor-pointer min-h-[132px]">
               <img src={imgRetomeBiblia} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.2 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
               <BookOpen className="relative w-6 h-6 text-[#1A524F]" />
               <p className="relative font-semibold text-[var(--home-ink)] mt-3">Na Bíblia</p>
-              <p className="relative text-[13px] text-[var(--home-ink-muted)]">{continueLabel}</p>
+              <p className="relative text-[13px] text-[var(--home-ink-muted)] break-words">{continueLabel}</p>
             </button>
-            <button type="button" onClick={() => onNavigateModule('notas-estudo')} className="dalet-home-card relative overflow-hidden p-5 pb-7 text-left cursor-pointer min-h-[132px]">
+            <button type="button" onClick={() => onNavigateModule('notas-estudo')} className="dalet-home-card relative overflow-hidden p-4 sm:p-5 pb-6 sm:pb-7 text-left cursor-pointer min-h-[132px]">
               <img src={imgRetomeAnotacoes} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.18 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
               <NotebookPen className="relative w-6 h-6 text-[#6B4C9A]" />
               <p className="relative font-semibold text-[var(--home-ink)] mt-3">Anotações</p>
               <p className="relative text-[13px] text-[var(--home-ink-muted)]">{notes.length === 0 ? 'Nenhuma nota ainda' : `${notes.length} ${notes.length === 1 ? 'nota' : 'notas'} neste aparelho`}</p>
             </button>
-            <button type="button" onClick={() => onNavigateModule('notas-estudo', abrirAnotacoes())} className="dalet-home-card relative overflow-hidden p-5 pb-7 text-left cursor-pointer min-h-[132px]">
+            <button type="button" onClick={() => onNavigateModule('notas-estudo', abrirAnotacoes())} className="dalet-home-card relative overflow-hidden p-4 sm:p-5 pb-6 sm:pb-7 text-left cursor-pointer min-h-[132px]">
               <img src={imgRetomeMarcacoes} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.18 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
               <Sparkles className="relative w-6 h-6 text-[#C69B3A]" />
               <p className="relative font-semibold text-[var(--home-ink)] mt-3">Marcações</p>
               <p className="relative text-[13px] text-[var(--home-ink-muted)]">{Object.keys(highlights).length === 0 ? 'Nenhuma marcação ainda' : `${Object.keys(highlights).length} versículos marcados`}</p>
             </button>
-            <button type="button" onClick={() => onNavigateModule('biblioteca-biblica', abrirFavoritos())} className="dalet-home-card relative overflow-hidden p-5 pb-7 text-left cursor-pointer min-h-[132px]">
+            <button type="button" onClick={() => onNavigateModule('biblioteca-biblica', abrirFavoritos())} className="dalet-home-card relative overflow-hidden p-4 sm:p-5 pb-6 sm:pb-7 text-left cursor-pointer min-h-[132px]">
               <img src={imgRetomeFavoritos} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.18 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
               <Star className="relative w-6 h-6 text-[#9B4436]" fill="currentColor" />
               <p className="relative font-semibold text-[var(--home-ink)] mt-3">Favoritos</p>

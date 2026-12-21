@@ -304,3 +304,39 @@
 @media (prefers-reduced-motion: reduce) {
   .dalet-home-carrossel { scroll-behavior: auto; }
 }
+
+/* Celular estreito (print de Genildo em 21 dez 2026 às 12:27:
+   fontes fora da tela na inicial). Só abaixo de 640px; a web
+   não muda. O selo encolhe e pode quebrar em duas linhas
+   centradas em vez de cortar à direita, mesmo com a fonte do
+   aparelho ampliada; o rodapé editorial segue a mesma regra. */
+@media (max-width: 639px) {
+  .dalet-revista-cabecalho {
+    gap: 0.55rem;
+  }
+  .dalet-revista-cabecalho-texto {
+    font-size: 0.63rem;
+    letter-spacing: 0.09em;
+    white-space: normal;
+    text-align: center;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  .dalet-revista-sumario-titulo {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+  }
+  .dalet-revista-rodape {
+    gap: 0.5rem 0.75rem;
+  }
+  .dalet-revista-rodape-texto {
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+    text-align: center;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  .dalet-home-carrossel {
+    max-width: 100%;
+  }
+}
