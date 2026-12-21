@@ -744,7 +744,16 @@ function parseQuestion(query: string, reference: string): ParsedQuestion {
     scope,
     mentions,
     wantsExplanation:
-      /\b(significa|significado|quer dizer|explica|explicar|explique|por que|porque|o que e|o que sao|sentido|interpreta|interpretacao|ensina|fala sobre|queria entender|me ajuda a entender|entender esses|entender essas|explica esses|explica cada)\b/.test(
+      // Identidade e fato ("quem foi Jesus?", "onde nasceu...?",
+      // "quando...?", "como era...?") também são explicação a partir
+      // do texto e dos comentários — antes "quem foi Jesus?" caía em
+      // tema genérico e os termos de fonte vinham vazios (21 dez 2026).
+      /\b(significa|significado|quer dizer|explica|explicar|explique|por que|porque|o que e|o que sao|quem foi|quem e|quem era|quem foram|quem sao|onde fica|onde ficava|onde nasceu|onde morreu|onde esta|onde estava|onde aconteceu|quando nasceu|quando morreu|quando aconteceu|quando foi|quando comecou|como era|como foi|como aconteceu|como funcionava|como se chamava|diferenca entre|sentido|interpreta|interpretacao|ensina|fala sobre|queria entender|me ajuda a entender|entender esses|entender essas|explica esses|explica cada)\b/.test(
+        text,
+      ) ||
+      // Verbo afastado do interrogativo: "quando Jesus morreu?",
+      // "onde Jesus nasceu?", "como Jesus era?".
+      /\b(quem|onde|quando|como)\b[^?]*\b(foi|era|nasceu|morreu|aconteceu|ficava|estava|comecou|voltou|volta|funcionava)\b/.test(
         text,
       ),
     wantsCommentaries:
@@ -1174,6 +1183,18 @@ export function questionTerms(query: string, max = 4): string[] {
     const term = singular.length >= 4 ? singular : raw;
     if (!terms.includes(term)) terms.push(term);
     if (terms.length >= max) break;
+  }
+  // Assunto central sozinho ("quem foi Jesus?", "quem é Deus?"):
+  // Jesus/Deus/Cristo são palavras vazias quando há outro tema, mas
+  // sem nenhum termo a concordância e os comentários não consultam
+  // fonte nenhuma. Nesse caso o assunto volta como termo de fonte.
+  if (terms.length === 0) {
+    for (const raw of text.replace(/[^a-z0-9\s-]/g, ' ').split(/\s+/)) {
+      if (['jesus', 'deus', 'cristo', 'senhor'].includes(raw)) {
+        terms.push(raw);
+        break;
+      }
+    }
   }
   return terms;
 }
