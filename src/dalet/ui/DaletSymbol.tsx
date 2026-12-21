@@ -91,17 +91,18 @@ export function DaletSymbol({
       )}
 
       {/*
-        Letra hebraica Dalet (ד) em vetor de curvas, retraçada do contorno da referência de Genildo
-        (19 dez 2026 às 23:30, conferida ampliada lado a lado):
-        traços grossos e arredondados, ponta esquerda de cima
-        curvada para cima, haste direita com leve curva e pé
-        arredondado afilando, e a ponta esquerda descendo em
-        traço curvo separado. Nada quadrado/grosseiro nem fonte
-        fina do aparelho: o desenho é o mesmo em todo aparelho.
+        Letra hebraica Dalet (ד) em vetor de curvas, na forma exata
+        da referência de Genildo (correção de 21 dez 2026 às 13:27:
+        a forma anterior tinha um segundo traço descendo à esquerda,
+        que é a perna solta do Hê ה, não Dalet). Um contorno só:
+        barra de cima grossa e arredondada, ponta esquerda curvada
+        para cima, canto direito arredondado descendo em haste
+        única com leve curva e pé arredondado afilando. Sem perna
+        esquerda, nada quadrado e sem fonte do aparelho: o desenho
+        é o mesmo em todo aparelho, igual ao ícone instalável.
       */}
-      <g fill={palette.stroke} transform="translate(0.7 1.5) scale(0.4)">
-        <path d="M29 9 C23 12 19.5 18 19.5 25 C19.5 32 24 36 32 36.5 L62 36.5 C64 36.5 65.5 38 65.8 42 C66.5 56 67 72 68 83 C68.6 89 71 92 73.5 90 C76 88 76.8 78 76.8 64 C76.8 50 76.5 36 73.5 28 C70.5 20 62 17.5 52 17.5 L37 18 C33.5 18 31 15.5 30 12 C29.7 10.8 29.3 9.8 29 9 Z" />
-        <path d="M34 47 C27 54 23.5 68 24 88 C29 88.5 34 84 35.5 73 C36.5 62 36 53 34 47 Z" />
+      <g fill={palette.stroke} transform="translate(9.5 3.5) scale(0.33)">
+        <path d="M7 0.5 C4.2 3.5 1.4 7.5 0.7 12.5 C0 18.5 3 23.5 9.5 24.6 L41 24.9 C46.5 24.9 49.5 26.2 47.8 30.5 C45.8 34 41.5 37 40.3 45 C39.2 56 39.6 74 40.3 88 C40.7 94 40 98.2 39 100 C43 99.8 48.6 96.5 50.4 89.5 C52 76 51.6 56 50.8 43 C50.2 33 53.5 28 57.8 23.5 C61.8 19 63.4 12 59 8.2 C51 4.8 37 6.2 23.5 7.8 C15.5 8.7 10.6 8.2 8.6 4.6 C7.9 3.1 7.4 1.6 7 0.5 Z" />
       </g>
     </svg>
   );
