@@ -50,6 +50,11 @@ const {
   sanitizeReaderDisplayPrefs,
   stepReaderHeadingFontSize,
   stepReaderLineSpacing,
+  READER_STRONG_ABOVE_SIZE_MAX,
+  READER_STRONG_ABOVE_SIZE_MIN,
+  normalizeReaderStrongAboveSize,
+  readerStrongAboveLineHeight,
+  stepReaderStrongAboveSize,
 } = await import('../src/dalet/services/readerDisplayPrefs');
 
 let passed = 0;
@@ -577,12 +582,15 @@ check(
 );
 check(
   'número em ruby sobre a palavra, toque no caminho de sempre com o verbete',
-  verseList.includes('className="dalet-strong-ruby"') &&
-    verseList.includes('<rt aria-hidden="true">{strongCode}</rt>') &&
+  verseList.includes('dalet-strong-ruby') &&
+    verseList.includes('aria-hidden="true"') &&
+    verseList.includes('{strongCode}') &&
     verseList.includes('strongCode,\n                          part.contentIndex') &&
-    verseList.includes('Math.max(lineHeight, 1.9)') &&
+    verseList.includes('readerStrongAboveLineHeight(') &&
     indexCss.includes('.dalet-strong-ruby rt') &&
-    indexCss.includes('font-size: max(9px, 0.52em)') &&
+    indexCss.includes(
+      'font-size: max(9px, calc(0.52em * var(--dalet-strong-above-scale, 1)))',
+    ) &&
     indexCss.includes('color: var(--dalet-strong-above'),
 );
 const { buildChapterWordStrongCodes } = await import(
@@ -657,5 +665,194 @@ check(
   semCorrespondencia.size === 0,
 );
 
+
+
+/* Melhorias do número Strong (20 dez 2026 às 21:22): tamanho com
+   − e + salvo, número clicável com prévia ao passar o mouse (ao
+   lado e um pouco acima) e seleção separada palavra × número.
+   Clique continua abrindo o popup completo que já existe; no
+   celular o toque abre o completo e toque longo não vira prévia,
+   para não conflitar com marcação/anotação. */
+check(
+  'tamanho do Strong nasce em 100% (o de sempre) e normaliza faixa/passo',
+  DEFAULT_READER_DISPLAY_PREFS.strongAboveWordSizePercent === 100 &&
+    sanitizeReaderDisplayPrefs({}).strongAboveWordSizePercent === 100 &&
+    normalizeReaderStrongAboveSize(137) === 140 &&
+    normalizeReaderStrongAboveSize(10) === READER_STRONG_ABOVE_SIZE_MIN &&
+    normalizeReaderStrongAboveSize(999) === READER_STRONG_ABOVE_SIZE_MAX &&
+    normalizeReaderStrongAboveSize('grande' as never) === 100 &&
+    stepReaderStrongAboveSize(100, 1) === 110 &&
+    stepReaderStrongAboveSize(100, -1) === 90 &&
+    stepReaderStrongAboveSize(READER_STRONG_ABOVE_SIZE_MAX, 1) ===
+      READER_STRONG_ABOVE_SIZE_MAX &&
+    stepReaderStrongAboveSize(READER_STRONG_ABOVE_SIZE_MIN, -1) ===
+      READER_STRONG_ABOVE_SIZE_MIN,
+);
+persistReaderDisplayPrefs({
+  ...DEFAULT_READER_DISPLAY_PREFS,
+  strongAboveWord: true,
+  strongAboveWordColor: 'azul',
+  strongAboveWordSizePercent: 150,
+});
+check(
+  'tamanho do Strong relido igual ao fechar e reabrir, junto de interruptor e cor',
+  loadReaderDisplayPrefs().strongAboveWordSizePercent === 150 &&
+    loadReaderDisplayPrefs().strongAboveWord === true &&
+    loadReaderDisplayPrefs().strongAboveWordColor === 'azul',
+);
+check(
+  'respiro da linha acompanha o tamanho sem apertar o de sempre',
+  readerStrongAboveLineHeight(1.4, 100) === 1.9 &&
+    readerStrongAboveLineHeight(1.4, 70) === 1.9 &&
+    readerStrongAboveLineHeight(1.4, 160) === 2.2 &&
+    readerStrongAboveLineHeight(2.2, 100) === 2.2 &&
+    readerStrongAboveLineHeight(2.2, 160) === 2.2,
+);
+check(
+  'Aa tem − e + do tamanho do Strong uma vez só, com limites e aviso de salvo',
+  settings.includes('label="Tamanho do número Strong"') &&
+    (settings.match(/label="Tamanho do número Strong"/g) ?? []).length === 1 &&
+    settings.includes('minusLabel="Diminuir o tamanho do número Strong"') &&
+    settings.includes('plusLabel="Aumentar o tamanho do número Strong"') &&
+    settings.includes('stepReaderStrongAboveSize(') &&
+    settings.includes('strongAboveWordSizePercent: stepReaderStrongAboveSize(') &&
+    settings.includes('100% é o tamanho de sempre') &&
+    settings.includes('volta') &&
+    moduleSource.includes(
+      'strongAboveWordSizePercent={displayPrefs.strongAboveWordSizePercent}',
+    ) &&
+    verseList.includes("'--dalet-strong-above-scale'"),
+);
+check(
+  'seleção separada: palavra pinta só a palavra, número pinta só o número',
+  verseList.includes("kind: 'palavra' | 'numero'") &&
+    verseList.includes("setHoverStrong({ idx, kind: 'palavra' })") &&
+    verseList.includes("setHoverStrong({ idx, kind: 'numero' })") &&
+    verseList.includes('palavraSelecionada') &&
+    verseList.includes('numeroSelecionado') &&
+    verseList.includes("'dalet-strong-rt-selecionado'") &&
+    indexCss.includes('.dalet-strong-ruby rt.dalet-strong-rt-selecionado') &&
+    verseList.includes('handlers.hideStrongPreview()'),
+);
+check(
+  'prévia só com mouse de verdade; celular toca e abre o completo, sem toque longo',
+  verseList.includes("window.matchMedia('(hover: hover) and (pointer: fine)')") &&
+    !verseList.includes('onTouchStart') &&
+    !verseList.includes('onContextMenu') &&
+    verseList.includes('handlers.showStrongPreview(strongCode, {') &&
+    verseList.includes('fetchStrongEntryResult(code)') &&
+    verseList.includes('role="tooltip"') &&
+    verseList.includes('Clique no número para abrir o verbete completo.') &&
+    verseList.includes('Clique no número para ver o significado completo.'),
+);
+check(
+  'clique no número reaproveita o popup completo existente, sem popup novo',
+  verseList.includes('handlers.openWordStudy(') &&
+    !verseList.includes('WordStudySheet') &&
+    !verseList.includes('SignificadoSimplesSheet') &&
+    !verseList.includes('DaletBottomSheet'),
+);
+check(
+  'modo de anotações fora da prévia/seleção separada: toque continua marcando',
+  verseList.includes('!!strongCode && !!part.clean && !annotationMode') &&
+    verseList.includes('handlers.applyWordAnnotation(verse.number, idx)'),
+);
+const { buildStrongPreview, strongPreviewPosition } = await import(
+  '../src/dalet/services/strongPreview'
+);
+const previaOk = buildStrongPreview('H0430', {
+  status: 'ok',
+  entry: {
+    code: 'H0430',
+    numericId: 430,
+    area: 'hebraico',
+    originalWord: 'אֱלֹהִים',
+    scriptText: 'אֱלֹהִים',
+    transliteration: 'elohim',
+    pronunciation: '',
+    rootInfo: '',
+    partOfSpeech: 'substantivo',
+    definition: 'Deus; deuses no sentido comum.',
+    definitionPtStatus: 'ia',
+    occurrences: [],
+    occurrencesCount: 2602,
+    derivedWords: [],
+    isDemonstrativeSample: false,
+    sourceNotice: '',
+  },
+});
+const previaLonga = buildStrongPreview('H0430', {
+  status: 'ok',
+  entry: {
+    ...({
+      code: 'H0430',
+      numericId: 430,
+      area: 'hebraico',
+      originalWord: 'אֱלֹהִים',
+      scriptText: 'אֱלֹהִים',
+      transliteration: 'elohim',
+      pronunciation: '',
+      rootInfo: '',
+      partOfSpeech: 'substantivo',
+      occurrences: [],
+      derivedWords: [],
+      isDemonstrativeSample: false,
+      sourceNotice: '',
+    } as const),
+    definition: 'palavra '.repeat(60).trim(),
+    definitionPtStatus: null,
+  },
+});
+check(
+  'prévia com dado real do verbete, selo honesto e corte com reticências',
+  previaOk.original === 'אֱלֹהִים' &&
+    previaOk.transliteration === 'elohim' &&
+    previaOk.text === 'Deus; deuses no sentido comum.' &&
+    previaOk.note.includes('traduzido por IA') &&
+    previaOk.occurrencesCount === 2602 &&
+    previaLonga.text.endsWith('…') &&
+    previaLonga.text.length <= 171 &&
+    previaLonga.note.includes('inglês original') &&
+    previaLonga.occurrencesCount === null,
+);
+check(
+  'prévia sem verbete e com falha são estados honestos diferentes',
+  buildStrongPreview('G2717', { status: 'absent', code: 'G2717' }).text ===
+    'Sem verbete nesta base para este número.' &&
+    buildStrongPreview('H0430', {
+      status: 'error',
+      error: undefined as never,
+    }).text.startsWith('Prévia indisponível agora.'),
+);
+check(
+  'prévia nasce ao lado e um pouco acima, virando na borda e dentro da tela',
+  (() => {
+    const direita = strongPreviewPosition(
+      { left: 100, right: 140, top: 200 },
+      { width: 1200, height: 800 },
+    );
+    const esquerda = strongPreviewPosition(
+      { left: 1100, right: 1140, top: 200 },
+      { width: 1200, height: 800 },
+    );
+    const topo = strongPreviewPosition(
+      { left: 100, right: 140, top: 10 },
+      { width: 1200, height: 800 },
+    );
+    const baixo = strongPreviewPosition(
+      { left: 100, right: 140, top: 790 },
+      { width: 1200, height: 800 },
+    );
+    return (
+      direita.side === 'direita' &&
+      direita.left === 150 &&
+      direita.top === 170 &&
+      esquerda.side === 'esquerda' &&
+      esquerda.left + 272 <= 1200 - 8 &&
+      topo.top === 8 &&
+      baixo.top + 230 <= 800 - 8
+    );
+  })(),
+);
 
 console.log(`\n${passed} verificações do popup de leitura passaram.`);

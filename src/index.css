@@ -47,15 +47,30 @@
    (piso de 9px), sem alargar a palavra nem partir a linha. A
    altura da linha do parágrafo sobe um pouco quando o interruptor
    está ligado (ReaderVerseList), para o número não encostar na
-   linha de cima. */
+   linha de cima. O tamanho escolhido no Aa (− e +, salvo no
+   aparelho) escala o número por --dalet-strong-above-scale
+   (1 = o tamanho de sempre, 0,52em). */
 .dalet-strong-ruby {
   ruby-align: center;
 }
 .dalet-strong-ruby rt {
-  font-size: max(9px, 0.52em);
+  font-size: max(9px, calc(0.52em * var(--dalet-strong-above-scale, 1)));
   line-height: 1.15;
   font-weight: 700;
   letter-spacing: 0.01em;
   color: var(--dalet-strong-above, #991B1B);
   user-select: none;
+  border-radius: 999px;
+  padding: 0 0.28em;
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+.dalet-strong-ruby.dalet-strong-interativo rt {
+  cursor: pointer;
+}
+/* Mouse sobre o número: seleciona SÓ o número (pílula em volta
+   dele), sem pintar a palavra bíblica junto. Mouse sobre a
+   palavra seleciona só a palavra (ReaderVerseList). */
+.dalet-strong-ruby rt.dalet-strong-rt-selecionado {
+  background-color: var(--dalet-gold-100);
+  box-shadow: 0 0 0 1px var(--dalet-gold-600);
 }
