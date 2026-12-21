@@ -197,7 +197,7 @@ export interface ReaderVerseListProps {
   openPanelTab: (tab: 'contexto' | 'salvos' | 'historico', options?: { focusNote?: boolean }) => void;
   /** Lápis da barrinha: abre o editor completo do Caderno neste versículo. */
   openVerseNote: (verseNumber: number) => void;
-  openWordStudy: (rawWord: string, verseNumber: number, verseText: string, initialStrongCode?: string, wordContentIndex?: number | null) => void;
+  openWordStudy: (rawWord: string, verseNumber: number, verseText: string, initialStrongCode?: string, wordContentIndex?: number | null, origemToque?: 'palavra' | 'numero-strong') => void;
   selectedVerseNumber: number | null;
   setReloadToken: Dispatch<SetStateAction<number>>;
   showInlineMarkers: boolean;
@@ -547,6 +547,8 @@ export function ReaderVerseList({
           verseNumber,
           verseText,
           token.strongCode,
+          null,
+          'numero-strong',
         ),
     }),
     [
@@ -1181,10 +1183,13 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                   // Número Strong acima da palavra (Aa): só palavra
                   // com código confirmado ganha o ruby; sem código,
                   // a palavra fica exatamente como sempre. Clicar/
-                  // tocar no número segue o caminho de sempre da
-                  // palavra, já com o verbete deste Strong aberto
-                  // (Estudo) ou o significado (Simples) — o popup
-                  // completo existente, sem caminho duplicado.
+                  // tocar no número segue o caminho de sempre, já
+                  // com o verbete deste Strong aberto (Estudo) ou o
+                  // significado (Simples) — o popup completo
+                  // existente, sem caminho duplicado. Tocar na
+                  // palavra segue o mesmo caminho, salvo nome
+                  // reconhecido do dicionário de nomes, que abre o
+                  // verbete completo dele (21 dez 2026).
                   // Seleção separada: mouse na palavra pinta só a
                   // palavra; mouse no número pinta só o número e
                   // abre a prévia ao lado e um pouco acima. No modo
@@ -1305,12 +1310,22 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                       }
                       onClick={(e) => {
                         e.stopPropagation();
+                        // Toque no NÚMERO Strong (o <rt> acima da
+                        // palavra) segue o caminho de sempre: ficha
+                        // daquele Strong. Toque na PALAVRA também,
+                        // salvo nome reconhecido do dicionário de
+                        // nomes, que o Leitor abre completo
+                        // (redesign DALET | NOMES, 21 dez 2026).
+                        const tocouNumero =
+                          strongInterativo &&
+                          (e.target as HTMLElement).closest('rt') !== null;
                         handlers.openWordStudy(
                           part.clean,
                           verse.number,
                           verse.text,
                           strongCode,
                           part.contentIndex,
+                          tocouNumero ? 'numero-strong' : 'palavra',
                         );
                       }}
                       aria-label={
