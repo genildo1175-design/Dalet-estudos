@@ -746,6 +746,39 @@ check(
     verseList.includes('Clique no número para ver o significado completo.'),
 );
 check(
+  'número Strong sem título nativo sobre a prévia, nome acessível no aria-label',
+  // A frase do sistema ("passe o mouse no número para a prévia…")
+  // não existe mais em nenhum lugar do Leitor.
+  !verseList.includes('passe o mouse no número para a prévia') &&
+    // Com número, title é undefined; sem número, título de sempre.
+    verseList.includes('strongCode\n                          ? undefined') &&
+    verseList.includes('`Significado de “${part.clean}”`') &&
+    verseList.includes(
+      '`Estudar “${part.clean}” — ocorrências em toda a Bíblia`',
+    ) &&
+    // Acessibilidade mantida nos dois modos, com o código Strong.
+    verseList.includes(
+      '`Ver o significado de ${part.clean}, Strong ${strongCode}`',
+    ) &&
+    verseList.includes(
+      '`Estudar a palavra ${part.clean}, Strong ${strongCode}`',
+    ) &&
+    // Caso parecido conferido: prévia de referência clicável
+    // também não tem título nativo e mantém aria-label.
+    (() => {
+      const referencias = readFileSync(
+        'src/dalet/components/TextoComReferencias.tsx',
+        'utf8',
+      );
+      return (
+        !referencias.includes('title=') &&
+        referencias.includes(
+          'aria-label={`Abrir ${reference.canonical} no Leitor`}',
+        )
+      );
+    })(),
+);
+check(
   'clique no número reaproveita o popup completo existente, sem popup novo',
   verseList.includes('handlers.openWordStudy(') &&
     !verseList.includes('WordStudySheet') &&

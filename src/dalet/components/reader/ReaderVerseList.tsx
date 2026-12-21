@@ -1315,16 +1315,23 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                       }}
                       aria-label={
                         modoSimples
-                          ? `Ver o significado de ${part.clean}`
+                          ? strongCode
+                            ? `Ver o significado de ${part.clean}, Strong ${strongCode}`
+                            : `Ver o significado de ${part.clean}`
                           : strongCode
                             ? `Estudar a palavra ${part.clean}, Strong ${strongCode}`
                             : `Estudar a palavra ${part.clean}`
                       }
+                      // Com número Strong, sem título nativo: a
+                      // frase do sistema aparecia por cima da
+                      // prévia ao passar o mouse no número (print
+                      // de Genildo, 20 dez 2026). O nome acessível
+                      // fica no aria-label acima; a prévia e o
+                      // clique no popup completo seguem iguais.
+                      // Sem número, o título de sempre continua.
                       title={
                         strongCode
-                          ? modoSimples
-                            ? `Significado de “${part.clean}” · Strong ${strongCode}: passe o mouse no número para a prévia, clique para abrir`
-                            : `Estudar “${part.clean}” · Strong ${strongCode}: passe o mouse no número para a prévia, clique para abrir o verbete`
+                          ? undefined
                           : modoSimples
                             ? `Significado de “${part.clean}”`
                             : `Estudar “${part.clean}” — ocorrências em toda a Bíblia`
