@@ -18,7 +18,6 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { DaletDestino } from '../core/destinos';
-import { useModoApp } from '../core/modoApp';
 import type { DaletModuleId } from '../core/navigation';
 import { DaletIcon, EmptyState, type DaletIconName } from '../ui';
 import {
@@ -48,11 +47,14 @@ import {
   rotuloFonteSingular,
   type AgrupamentoHistorico,
   type FonteHistorico,
-  type HistoricoPrefs,
-  type NivelHistorico,
   type PeriodoHistorico,
   type RetencaoDias,
 } from './historicoUnificado';
+import { mesclarPreferenciaSalva } from './nivelMinhaBiblioteca';
+import {
+  SeletorNivelMinhaBiblioteca,
+  useNivelMinhaBiblioteca,
+} from './NivelMinhaBiblioteca';
 import {
   armazenamentoMinhaBibliotecaDoAparelho,
   lerHistoricoMinhaBiblioteca,
@@ -108,18 +110,19 @@ export function HistoricoView({
   onAbrirLeitura,
   onNavigateModule,
 }: HistoricoViewProps) {
-  const { modo } = useModoApp();
   const [versao, setVersao] = useState(0);
-  const [prefs, setPrefs] = useState<HistoricoPrefs>(() =>
-    parseHistoricoPrefs(
-      armazenamentoHistoricoDoAparelho()?.getItem(
-        HISTORICO_PREFS_STORAGE_KEY,
-      ) ?? null,
-      {
-        nivel: modo === 'estudo' ? 'estudante' : 'basico',
-        retencaoDias: null,
-      },
-    ),
+  // Nível unificado da Minha Biblioteca (lote 6): vale para as
+  // quatro telas. Nesta chave da tela continua só a retenção.
+  const { nivel, fonte, divergentes, mudarNivel } =
+    useNivelMinhaBiblioteca();
+  const [retencaoDias, setRetencaoDias] = useState<RetencaoDias>(
+    () =>
+      parseHistoricoPrefs(
+        armazenamentoHistoricoDoAparelho()?.getItem(
+          HISTORICO_PREFS_STORAGE_KEY,
+        ) ?? null,
+        { nivel: 'basico', retencaoDias: null },
+      ).retencaoDias,
   );
   const [termo, setTermo] = useState('');
   const [fonteFiltro, setFonteFiltro] = useState<FonteHistorico | ''>('');
@@ -131,7 +134,6 @@ export function HistoricoView({
   const [aviso, setAviso] = useState('');
   const limpezaInicialFeita = useRef(false);
 
-  const nivel = prefs.nivel;
   const comFiltros = nivel !== 'basico';
   const professor = nivel === 'professor';
 
@@ -143,7 +145,7 @@ export function HistoricoView({
     const storage = armazenamentoHistoricoDoAparelho();
     if (!storage) return;
     const exemplos = removerExemplosSemeados(storage);
-    const retencao = aplicarRetencaoHistorico(storage, prefs.retencaoDias);
+    const retencao = aplicarRetencaoHistorico(storage, retencaoDias);
     if (exemplos > 0 || retencao.passagensRemovidas + retencao.leiturasRemovidas > 0) {
       setVersao((v) => v + 1);
     }
@@ -185,13 +187,18 @@ export function HistoricoView({
   const contagemFonte = (fonte: FonteHistorico) =>
     itens.filter((item) => fonteDoItem(item) === fonte).length;
 
-  const atualizarPrefs = (proximas: HistoricoPrefs) => {
-    setPrefs(proximas);
+  const gravarRetencao = (dias: RetencaoDias) => {
+    setRetencaoDias(dias);
     try {
-      armazenamentoHistoricoDoAparelho()?.setItem(
-        HISTORICO_PREFS_STORAGE_KEY,
-        JSON.stringify(proximas),
+      const storage = armazenamentoHistoricoDoAparelho();
+      if (!storage) return;
+      const mesclado = mesclarPreferenciaSalva(
+        storage.getItem(HISTORICO_PREFS_STORAGE_KEY),
+        { retencaoDias: dias },
       );
+      if (mesclado !== null) {
+        storage.setItem(HISTORICO_PREFS_STORAGE_KEY, mesclado);
+      }
     } catch {
       // Preferência não gravada não trava a tela.
     }
@@ -245,7 +252,7 @@ export function HistoricoView({
   };
 
   const mudarRetencao = (dias: RetencaoDias) => {
-    atualizarPrefs({ ...prefs, retencaoDias: dias });
+    gravarRetencao(dias);
     const storage = armazenamentoHistoricoDoAparelho();
     if (!storage || dias === null) {
       setAviso('Retenção sem limite: nada sai do histórico por idade.');
@@ -308,32 +315,13 @@ export function HistoricoView({
         ) : null}
       </section>
 
-      <section aria-label="Nível do histórico" className="space-y-2">
-        <span className={classeRotulo}>Nível</span>
-        <div className="flex flex-wrap gap-2">
-          {NIVEIS_HISTORICO.map((n) => (
-            <button
-              key={n.id}
-              type="button"
-              aria-pressed={nivel === n.id}
-              onClick={() =>
-                atualizarPrefs({ ...prefs, nivel: n.id as NivelHistorico })
-              }
-              className={
-                nivel === n.id
-                  ? 'min-h-[48px] cursor-pointer rounded-full bg-[var(--dalet-olive-900)] px-4 text-sm font-semibold text-[var(--dalet-ivory)]'
-                  : classeBotao
-              }
-            >
-              {n.rotulo}
-            </button>
-          ))}
-        </div>
-        <p className="text-sm text-[var(--dalet-ink-muted)]">
-          {NIVEIS_HISTORICO.find((n) => n.id === nivel)?.descricao} A escolha
-          fica guardada neste aparelho.
-        </p>
-      </section>
+      <SeletorNivelMinhaBiblioteca
+        opcoes={NIVEIS_HISTORICO}
+        nivel={nivel}
+        fonte={fonte}
+        divergentes={divergentes}
+        onMudarNivel={mudarNivel}
+      />
 
       <section aria-label="Buscar no histórico" className="space-y-3">
         <label className="block space-y-1">
@@ -414,7 +402,7 @@ export function HistoricoView({
           <label className="block space-y-1">
             <span className={classeRotulo}>Guardar no histórico</span>
             <select
-              value={prefs.retencaoDias === null ? '' : String(prefs.retencaoDias)}
+              value={retencaoDias === null ? '' : String(retencaoDias)}
               onChange={(e) =>
                 mudarRetencao(
                   e.target.value === ''

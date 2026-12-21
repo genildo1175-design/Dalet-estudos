@@ -18,7 +18,6 @@
 
 import { useMemo, useState } from 'react';
 import type { DaletDestino } from '../core/destinos';
-import { useModoApp } from '../core/modoApp';
 import type { DaletModuleId } from '../core/navigation';
 import { DaletIcon, EmptyState, type DaletIconName } from '../ui';
 import {
@@ -36,10 +35,13 @@ import {
   parseFavoritosPrefs,
   rotuloCategoria,
   type CategoriaFavorito,
-  type FavoritosPrefs,
-  type NivelFavoritos,
   type OrdenacaoFavoritos,
 } from './favoritosOrganizacao';
+import { mesclarPreferenciaSalva } from './nivelMinhaBiblioteca';
+import {
+  SeletorNivelMinhaBiblioteca,
+  useNivelMinhaBiblioteca,
+} from './NivelMinhaBiblioteca';
 import {
   armazenamentoFavoritosDoAparelho,
   criarColecaoTematica,
@@ -102,17 +104,19 @@ export function FavoritosView({
   onAbrirLeitura,
   onNavigateModule,
 }: FavoritosViewProps) {
-  const { modo } = useModoApp();
   const [versao, setVersao] = useState(0);
-  const [prefs, setPrefs] = useState<FavoritosPrefs>(() =>
-    parseFavoritosPrefs(
-      armazenamentoFavoritosDoAparelho()?.getItem(FAVORITOS_PREFS_STORAGE_KEY) ??
-        null,
-      {
-        nivel: modo === 'estudo' ? 'estudante' : 'basico',
-        ordenacao: 'recentes',
-      },
-    ),
+  // Nível unificado da Minha Biblioteca (lote 6): vale para as
+  // quatro telas. Nesta chave da tela continua só a ordenação.
+  const { nivel, fonte, divergentes, mudarNivel } =
+    useNivelMinhaBiblioteca();
+  const [ordenacao, setOrdenacao] = useState<OrdenacaoFavoritos>(
+    () =>
+      parseFavoritosPrefs(
+        armazenamentoFavoritosDoAparelho()?.getItem(
+          FAVORITOS_PREFS_STORAGE_KEY,
+        ) ?? null,
+        { nivel: 'basico', ordenacao: 'recentes' },
+      ).ordenacao,
   );
   const [termo, setTermo] = useState('');
   const [categoria, setCategoria] = useState<CategoriaFavorito | ''>('');
@@ -138,7 +142,6 @@ export function FavoritosView({
   >(null);
   const [aviso, setAviso] = useState('');
 
-  const nivel = prefs.nivel;
   const comOrganizacao = nivel !== 'basico';
   const comColecoes = nivel === 'professor';
 
@@ -173,7 +176,7 @@ export function FavoritosView({
           etiqueta: comOrganizacao ? etiquetaFiltro : '',
           colecao: comColecoes ? colecaoFiltro : '',
         }),
-        prefs.ordenacao,
+        ordenacao,
       ),
     [
       itens,
@@ -184,7 +187,7 @@ export function FavoritosView({
       colecaoFiltro,
       comOrganizacao,
       comColecoes,
-      prefs.ordenacao,
+      ordenacao,
     ],
   );
 
@@ -192,13 +195,18 @@ export function FavoritosView({
   const contagemCategoria = (cat: CategoriaFavorito) =>
     itens.filter((item) => categoriaDoFavorito(item) === cat).length;
 
-  const atualizarPrefs = (proximas: FavoritosPrefs) => {
-    setPrefs(proximas);
+  const mudarOrdenacao = (nova: OrdenacaoFavoritos) => {
+    setOrdenacao(nova);
     try {
-      armazenamentoFavoritosDoAparelho()?.setItem(
-        FAVORITOS_PREFS_STORAGE_KEY,
-        JSON.stringify(proximas),
+      const storage = armazenamentoFavoritosDoAparelho();
+      if (!storage) return;
+      const mesclado = mesclarPreferenciaSalva(
+        storage.getItem(FAVORITOS_PREFS_STORAGE_KEY),
+        { ordenacao: nova },
       );
+      if (mesclado !== null) {
+        storage.setItem(FAVORITOS_PREFS_STORAGE_KEY, mesclado);
+      }
     } catch {
       // Preferência não gravada não trava a tela.
     }
@@ -520,34 +528,13 @@ export function FavoritosView({
         Guardados só neste aparelho, sem conta e sem sincronização.
       </p>
 
-      <div>
-        <p className="mb-2 text-sm font-semibold text-[var(--dalet-ink)]">
-          Nível da tela
-        </p>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Nível da tela de Favoritos">
-          {NIVEIS_FAVORITOS.map((n) => (
-            <button
-              key={n.id}
-              type="button"
-              onClick={() =>
-                atualizarPrefs({ ...prefs, nivel: n.id as NivelFavoritos })
-              }
-              aria-pressed={nivel === n.id}
-              className={`${classeBotao} ${
-                nivel === n.id
-                  ? 'bg-[var(--dalet-olive-900)] font-bold text-[var(--dalet-ivory)]'
-                  : ''
-              }`}
-            >
-              {n.rotulo}
-            </button>
-          ))}
-        </div>
-        <p className="mt-1 text-xs text-[var(--dalet-ink-subtle)]">
-          {NIVEIS_FAVORITOS.find((n) => n.id === nivel)?.descricao} A escolha
-          fica guardada neste aparelho.
-        </p>
-      </div>
+      <SeletorNivelMinhaBiblioteca
+        opcoes={NIVEIS_FAVORITOS}
+        nivel={nivel}
+        fonte={fonte}
+        divergentes={divergentes}
+        onMudarNivel={mudarNivel}
+      />
 
       {itens.length === 0 ? (
         <EmptyState
@@ -579,12 +566,9 @@ export function FavoritosView({
               </label>
               <select
                 id="favoritos-ordem"
-                value={prefs.ordenacao}
+                value={ordenacao}
                 onChange={(e) =>
-                  atualizarPrefs({
-                    ...prefs,
-                    ordenacao: e.target.value as OrdenacaoFavoritos,
-                  })
+                  mudarOrdenacao(e.target.value as OrdenacaoFavoritos)
                 }
                 className={classeCampo}
               >
@@ -960,7 +944,7 @@ export function FavoritosView({
               actionLabel="Limpar busca e filtros"
               onAction={limparFiltros}
             />
-          ) : prefs.ordenacao === 'categoria' ? (
+          ) : ordenacao === 'categoria' ? (
             CATEGORIAS_FAVORITOS.map((c) => {
               const doGrupo = visiveis.filter(
                 (item) => categoriaDoFavorito(item) === c.id,
