@@ -72,7 +72,7 @@ function fakeStorage(inicial: Record<string, string> = {}): ModoAppStorage & {
 }
 
 // --- Declaração no registro -------------------------------------------
-check('registro tem 34 módulos', DALET_MODULES.length === 34);
+check('registro tem 35 módulos (34 + DALET | NOMES, 21 dez 2026)', DALET_MODULES.length === 35);
 check(
   'todo módulo declara modo válido e sem repetição',
   DALET_MODULES.every(

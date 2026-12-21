@@ -75,6 +75,7 @@
     "feature->feature: src/dalet/busca/buscaIndiceEstatico.ts -> src/dalet/civilizations/contracts",
     "feature->feature: src/dalet/busca/buscaIndiceEstatico.ts -> src/dalet/genealogies/contracts",
     "feature->feature: src/dalet/busca/buscaIndiceEstatico.ts -> src/dalet/genealogies/genealogyData",
+    "feature->feature: src/dalet/busca/buscaIndiceEstatico.ts -> src/dalet/nomes/nomesData",
     "feature->feature: src/dalet/busca/buscaIndiceEstatico.ts -> src/dalet/symbolism/contracts",
     "feature->feature: src/dalet/busca/buscaIndiceEstatico.ts -> src/dalet/symbolism/symbolismData",
     "feature->feature: src/dalet/busca/buscaIndiceEstatico.ts -> src/dalet/tabernacle/contracts",
