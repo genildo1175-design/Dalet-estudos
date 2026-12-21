@@ -14,6 +14,12 @@
  * própria capa, conferidos um a um no arquivo final, e áreas
  * clicáveis sobre cada livro, nos mesmos destinos.
  *
+ * Correção de Genildo (21 dez 2026 às 08:34): tirar a animação
+ * colocada sobre a estante e voltar o globo à imagem original —
+ * imagem larga estática, sem globo girando, sem árvores/vegetação
+ * balançando, sem chama tremulando e sem botão de movimento,
+ * funcionando apenas com os seis livros clicáveis dentro dela.
+ *
  * Só visual: esta prova confere o isolamento do CSS, a ligação nas
  * páginas, a imagem nova leve e distinta das vizinhas, e que
  * funções, destinos, buscas, filtros e persistência continuam
@@ -112,23 +118,23 @@ check('imagem na mesma largura dos outros banners, mais larga e mais baixa', her
 check('botões dentro do contêiner da imagem, depois dela', hero.indexOf('bib-estante-arte') < hero.indexOf('<img') && hero.indexOf('<img') < hero.indexOf('bib-livro-imagem') && hero.includes('aspect-[1920/913]'));
 check('livros da imagem abrem as prateleiras reais de sempre', hero.includes('onClick={() => onAbrirColecao(colecao.id)}') && hero.includes('BIBLIOTECA_COLECOES.map') && hero.includes('AREAS_LIVROS[indice'));
 check('nome acessível e contagem real, sem rótulo repetido sobre a capa', hero.includes('Abrir a prateleira ${colecao.titulo}') && !hero.includes('bib-livro-rotulo') && !css.includes('bib-livro-rotulo'));
-check('sem lombada fora da imagem nem função duplicada', !hero.includes('bib-lombada') && !hero.includes('LOMBADAS') && !css.includes('bib-lombada') && (hero.match(/<button/g) ?? []).length === 2);
+check('sem lombada fora da imagem nem função duplicada: um só botão-modelo, o dos livros', !hero.includes('bib-lombada') && !hero.includes('LOMBADAS') && !css.includes('bib-lombada') && (hero.match(/<button/g) ?? []).length === 1);
 check('título, instrução e contagens da estante preservados', hero.includes('Escolha um livro e comece a ler') && hero.includes('Toque numa lombada para abrir a prateleira.') && hero.includes('Sua estante · {total}') && hero.includes('bib-estante-contagens'));
 
-/* --- movimento lento: globo, vegetação da janela, plantas e chama --- */
-const texturaGlobo = 'src/assets/images/biblioteca-estante-globo-textura-v2.webp';
-check('textura do globo existe e é leve (WebP < 60 KB)', existsSync(texturaGlobo) && statSync(texturaGlobo).size < 60 * 1024 && hero.includes('biblioteca-estante-globo-textura-v2.webp'));
-check('globo em canvas redondo 1:1 sobre a esfera, sem amassar, abaixo dos livros', hero.includes('<canvas') && hero.includes('bib-globo') && hero.indexOf('bib-globo') < hero.indexOf('bib-livro-imagem') && css.includes('.bib-globo') && css.includes('aspect-ratio: 1 / 1') && css.includes('left: 23.2%') && css.includes('top: 38.9%') && css.includes('width: 10.7%') && !css.includes('202 / 160'));
-check('giro lento, leve e com sombreamento fixo', hero.includes('VOLTA_GLOBO_MS = 60000') && hero.includes('Math.asin') && hero.includes('createRadialGradient') && hero.includes('Math.min(window.devicePixelRatio || 1, 1.5)'));
-check('árvores e plantas recortadas da própria imagem, balanço mínimo', hero.includes('bib-arvores-janela') && hero.includes('bib-plantas-penduradas') && css.includes('mask-image') && css.includes('@keyframes bib-arvores-balanco') && css.includes('@keyframes bib-plantas-balanco') && css.includes('rotate(0.16deg)') && css.includes('ellipse 7% 24% at 9.5% 34%') && css.includes('ellipse 9% 9% at 14% 60%') && css.includes('bib-arvores-balanco 11s'));
-check('chama da lamparina tremulando devagar, luz acompanhando sem piscar forte', hero.includes('bib-lamparina') && hero.includes('bib-lamparina-chama') && hero.includes('bib-lamparina-nucleo') && hero.includes('bib-lamparina-luz') && hero.indexOf('bib-lamparina') < hero.indexOf('bib-livro-imagem') && css.includes('left: 30.5%') && css.includes('top: 13.2%') && css.includes('@keyframes bib-chama-tremula') && css.includes('@keyframes bib-luz-lamparina') && css.includes('bib-chama-tremula 2.9s') && css.includes('bib-luz-lamparina 3.8s') && css.includes('mix-blend-mode: screen'));
-check('pausa fora da tela vale para globo, vegetação, plantas e chama', hero.includes('IntersectionObserver') && hero.includes('document.hidden') && hero.includes('bib-estante-fora-tela') && hero.includes('setNaTela') && css.includes('.bib-estante-fora-tela .bib-arvores-janela') && css.includes('.bib-estante-fora-tela .bib-lamparina-chama') && css.includes('animation-play-state: paused'));
-check('redução de movimento vale para tudo, chama incluída', hero.includes("prefers-reduced-motion: reduce") && css.includes('@media (prefers-reduced-motion: reduce)') && css.includes('.bib-estante-movendo .bib-lamparina-chama') && css.includes('animation: none'));
-check('botão pausar/retomar com escolha guardada neste aparelho', hero.includes('bib-movimento-botao') && hero.includes('aria-pressed={movendo}') && hero.includes('dalet-biblioteca-estante-movimento-v1') && hero.includes('Pausar o movimento da estante'));
-check('sem textura, fica a imagem estática de sempre', hero.includes('textura.onerror') && hero.includes("canvas.style.display = 'none'"));
+/* --- imagem estática: sem animação colocada, globo original --- */
+check('uma só imagem, sem canvas nem textura de globo por cima', (hero.match(/<img/g) ?? []).length === 1 && !hero.includes('<canvas') && !hero.includes('globo-textura') && !hero.includes('imgGloboTextura'));
+check('globo original é o pintado na imagem larga estática', hero.includes('biblioteca-estante-larga-seis-livros-v5.webp') && hero.includes('aspect-[1920/913]') && hero.includes('width={1920}') && hero.includes('height={913}'));
+const classesMovimento = ['bib-globo', 'bib-arvores-janela', 'bib-plantas-penduradas', 'bib-lamparina', 'bib-estante-movendo', 'bib-estante-fora-tela', 'bib-movimento-botao'];
+check('nenhuma camada de movimento no código nem na tela', classesMovimento.every((c) => !hero.includes(c) && !css.includes(c)));
+check('CSS sem animação da estante: sem quadros, máscaras ou redução de movimento', !css.includes('@keyframes') && !css.includes('animation:') && !css.includes('mask-image') && !css.includes('prefers-reduced-motion'));
+check('sem botão de pausar/retomar, estado ou escolha guardada de movimento', !hero.includes('Pausar') && !hero.includes('Retomar') && !hero.includes('aria-pressed') && !hero.includes('dalet-biblioteca-estante-movimento-v1') && !/useEffect|useState|useRef|localStorage|IntersectionObserver|requestAnimationFrame/.test(hero));
+check('textura do globo fora do código (arquivo órfão só sai com aprovação separada)', !hero.includes('biblioteca-estante-globo-textura-v2') && !css.includes('biblioteca-estante-globo-textura-v2'));
+const altura360 = (360 * 913) / 1920;
+check('celular de 360px: cada livro segue alvo tocável (largura e altura >= 44px)', areas.every(([, , w, h]) => (w / 100) * 360 >= 44 && (h / 100) * altura360 >= 44));
+check('celular de 360px: imagem na largura inteira, sem rolagem horizontal', hero.includes('w-full') && hero.includes('overflow-hidden') && hero.includes('aspect-[1920/913]') && css.includes('@media (max-width: 480px)') && css.includes('overflow-wrap: break-word'));
 
 /* --- nenhuma função, destino, busca ou persistência mudou --- */
-check('peças visuais sem armazenamento, rede ou navegação', !/localStorage|sessionStorage|fetch\(|setItem/.test(css + cabecalho));
+check('peças visuais sem armazenamento, rede ou navegação', !/localStorage|sessionStorage|fetch\(|setItem/.test(css + cabecalho + hero));
 check('busca e filtros do Ler intactos', lerView.includes('placeholder="Buscar na Biblioteca: título, autor, personagem, povo, livro..."') && lerView.includes('Até 3 min') && lerView.includes('Só favoritos') && lerView.includes('Começados'));
 check('busca, filtros e grade dos Livros intactos', livrosView.includes('placeholder="Pesquisar livro por nome (ex.: Salmos, Atos)..."') && livrosView.includes('Antigo Testamento (39)') && livrosView.includes('Novo Testamento (27)') && livrosView.includes('<BookLibraryCard'));
 check('pesquisa e categorias dos Comentários intactas', comentariosView.includes('placeholder="Ex.: Calvino, Henry, Westcott..."') && comentariosView.includes('Consultar Acervo'));
