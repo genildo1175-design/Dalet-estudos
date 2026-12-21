@@ -86,6 +86,7 @@ const CATEGORIA_POR_TIPO: Record<MinhaBibliotecaTipoItem, CategoriaFavorito> = {
   ferramenta: 'ferramentas',
   'entrada-caderno': 'caderno',
   passagem: 'caderno',
+  busca: 'ferramentas',
   modulo: 'ferramentas',
 };
 

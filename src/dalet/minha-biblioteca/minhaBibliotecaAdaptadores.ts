@@ -51,6 +51,7 @@ import {
   type CadernoEntrada,
 } from '../core/cadernoBase';
 import {
+  abrirBusca,
   abrirEstudoSalvo,
   abrirItemBiblioteca,
   abrirNota,
@@ -79,6 +80,7 @@ export const MINHA_BIBLIOTECA_CHAVES_LIDAS: readonly string[] = [
   'dalet_commentary_favorites_v1',
   'dalet-shell-favoritos-v1',
   'dalet-shell-recentes-v1',
+  'dalet_busca_recentes_v1',
   'dalet_study_notes_v1',
   'dalet_assistant_saved_studies_v1',
 ];
@@ -268,6 +270,7 @@ interface Retrato {
   progressoBiblioteca: ProgressoLeitura[];
   favoritosComentarios: string[];
   favoritosCasca: string[];
+  buscasRecentes: string[];
   recentesCasca: Array<{
     id: string;
     titulo: string;
@@ -483,6 +486,24 @@ function retrato(storage: MinhaBibliotecaArmazenamentoLeitura): Retrato {
     }
   }
 
+  // Buscas recentes da busca universal: só o termo, sem data
+  // guardada — a tela mostra "sem data registrada", nunca inventa.
+  const buscasBruto = lerJSON(storage, 'dalet_busca_recentes_v1');
+  const buscasRecentes: string[] = [];
+  if (Array.isArray(buscasBruto)) {
+    const vistosBusca = new Set<string>();
+    for (const valor of buscasBruto) {
+      if (typeof valor !== 'string') continue;
+      const termo = valor.trim().replace(/\s+/g, ' ');
+      if (termo.length < 2) continue;
+      const chaveBusca = termo.toLowerCase();
+      if (vistosBusca.has(chaveBusca)) continue;
+      vistosBusca.add(chaveBusca);
+      buscasRecentes.push(termo.slice(0, 200));
+      if (buscasRecentes.length >= 8) break;
+    }
+  }
+
   const notasAntigasBruto = lerJSON(storage, 'dalet_study_notes_v1');
   const notasAntigas: Retrato['notasAntigas'] = [];
   if (Array.isArray(notasAntigasBruto)) {
@@ -576,6 +597,7 @@ function retrato(storage: MinhaBibliotecaArmazenamentoLeitura): Retrato {
     progressoBiblioteca,
     favoritosComentarios,
     favoritosCasca,
+    buscasRecentes,
     recentesCasca,
     notasAntigas,
     estudosSalvos,
@@ -1156,6 +1178,29 @@ function montarHistorico(r: Retrato): MinhaBibliotecaItem[] {
     );
   }
 
+  for (const termo of r.buscasRecentes) {
+    itens.push(
+      itemBase({
+        id: `historico:busca:${termo}`,
+        submodulo: 'historico',
+        tipo: 'busca',
+        titulo: termo,
+        subtitulo: 'Busca recente · sem data registrada · neste aparelho',
+        referencia: null,
+        origem: 'dalet_busca_recentes_v1',
+        favorito: false,
+        fixado: false,
+        progresso: null,
+        criadoEm: null,
+        atualizadoEm: null,
+        destino: {
+          moduleId: 'pesquisa-avancada',
+          destino: abrirBusca(termo),
+        },
+      }),
+    );
+  }
+
   return ordenarPorData(itens);
 }
 
@@ -1182,7 +1227,7 @@ export function lerMinhaLeituraMinhaBiblioteca(
   return montarMinhaLeitura(retrato(storage));
 }
 
-/** Histórico unificado: passagens, leituras recentes e módulos recentes reais. */
+/** Histórico unificado: passagens, leituras, buscas e módulos recentes reais. */
 export function lerHistoricoMinhaBiblioteca(
   storage: MinhaBibliotecaArmazenamentoLeitura,
 ): MinhaBibliotecaItem[] {

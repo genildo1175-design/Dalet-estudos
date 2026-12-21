@@ -64,6 +64,7 @@ export type MinhaBibliotecaTipoItem =
   | 'ferramenta'
   | 'entrada-caderno'
   | 'passagem'
+  | 'busca'
   | 'modulo';
 
 /** Para onde o toque num item leva: módulo + destino tipado exato. */
