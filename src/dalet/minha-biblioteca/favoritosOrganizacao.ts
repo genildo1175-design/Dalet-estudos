@@ -15,8 +15,9 @@
  * - `estudante`: + pastas, etiquetas, observação, seleção
  *   múltipla e organização em lote;
  * - `professor`: + coleções temáticas e exportação.
- * A preferência de nível e ordenação persiste neste aparelho
- * (chave própria de preferência, sem dado do usuário nela).
+ * O nível é o unificado da Minha Biblioteca (lote 6,
+ * `nivelMinhaBiblioteca.ts`); a ordenação continua nesta chave
+ * de preferência da tela, sem dado do usuário nela.
  */
 
 import type {
@@ -24,7 +25,10 @@ import type {
   MinhaBibliotecaTipoItem,
 } from './minhaBibliotecaTipos';
 
-export type NivelFavoritos = 'basico' | 'estudante' | 'professor';
+import type { NivelMinhaBiblioteca } from './nivelMinhaBiblioteca';
+
+/** Nível unificado da Minha Biblioteca (lote 6). */
+export type NivelFavoritos = NivelMinhaBiblioteca;
 
 export const NIVEIS_FAVORITOS: readonly {
   id: NivelFavoritos;

@@ -28,12 +28,14 @@
  * - `professor`: + plano por tema com dias da semana e
  *   cronograma, metas por período, vários planos ao mesmo
  *   tempo e relatório/estatísticas exportáveis.
- * Nível persiste neste aparelho (chave de preferência própria,
- * sem dado do usuário). Tudo só neste aparelho, sem conta, sem
+ * O nível é o unificado da Minha Biblioteca (lote 6,
+ * `nivelMinhaBiblioteca.ts`), guardado neste aparelho. Tudo só
+ * neste aparelho, sem conta, sem
  * sincronização e sem promessa de nuvem.
  */
 
 import { BIBLICAL_BOOKS, type BiblicalBook } from '../core/biblicalBooks';
+import type { NivelMinhaBiblioteca } from './nivelMinhaBiblioteca';
 
 const LIVRO_POR_ID = new Map<string, BiblicalBook>(
   BIBLICAL_BOOKS.map((livro) => [livro.id, livro]),
@@ -46,7 +48,8 @@ export const TOTAL_CAPITULOS_BIBLIA = BIBLICAL_BOOKS.reduce(
 
 /* ---------- níveis e preferência persistida ---------- */
 
-export type NivelMinhaLeitura = 'basico' | 'estudante' | 'professor';
+/** Nível unificado da Minha Biblioteca (lote 6). */
+export type NivelMinhaLeitura = NivelMinhaBiblioteca;
 
 export const NIVEIS_MINHA_LEITURA: readonly {
   id: NivelMinhaLeitura;

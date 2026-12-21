@@ -23,8 +23,9 @@
  *   referências vinculadas, fontes bibliográficas, modelos do
  *   usuário e exportações de conjunto (projeto, selecionadas,
  *   bibliografia) em Markdown/JSON reais.
- * A preferência de nível e ordenação persiste neste aparelho
- * (chave própria de preferência, sem dado do usuário nela).
+ * O nível é o unificado da Minha Biblioteca (lote 6,
+ * `nivelMinhaBiblioteca.ts`); a ordenação continua nesta chave
+ * de preferência da tela, sem dado do usuário nela.
  * Tudo continua só neste aparelho, sem conta e sem sincronização.
  */
 
@@ -39,7 +40,10 @@ import {
   type CadernoTipo,
 } from '../core/cadernoBase';
 
-export type NivelAnotacoes = 'basico' | 'estudante' | 'professor';
+import type { NivelMinhaBiblioteca } from './nivelMinhaBiblioteca';
+
+/** Nível unificado da Minha Biblioteca (lote 6). */
+export type NivelAnotacoes = NivelMinhaBiblioteca;
 
 export const NIVEIS_ANOTACOES: readonly {
   id: NivelAnotacoes;

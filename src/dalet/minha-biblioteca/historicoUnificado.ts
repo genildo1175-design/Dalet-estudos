@@ -42,8 +42,9 @@
  * - `professor`: + agrupamento por livro/assunto ou período,
  *   livros mais consultados a partir dos dados reais, relatório
  *   de atividade e exportação (Markdown/JSON).
- * Nível e retenção persistem neste aparelho (chave própria de
- * preferência, sem dado do usuário nela).
+ * O nível é o unificado da Minha Biblioteca (lote 6,
+ * `nivelMinhaBiblioteca.ts`); a retenção continua nesta chave
+ * de preferência da tela, sem dado do usuário nela.
  */
 
 import { BIBLICAL_BOOKS } from '../core/biblicalBooks';
@@ -52,7 +53,10 @@ import type { MinhaBibliotecaItem } from './minhaBibliotecaTipos';
 
 /* ---------- níveis e preferência persistida ---------- */
 
-export type NivelHistorico = 'basico' | 'estudante' | 'professor';
+import type { NivelMinhaBiblioteca } from './nivelMinhaBiblioteca';
+
+/** Nível unificado da Minha Biblioteca (lote 6). */
+export type NivelHistorico = NivelMinhaBiblioteca;
 
 export const NIVEIS_HISTORICO: readonly {
   id: NivelHistorico;
