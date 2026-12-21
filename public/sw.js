@@ -1,0 +1,199 @@
+/*
+ * Trabalhador de cache do Dalet Estudos (etapa 1 das plataformas,
+ * 21 dez 2026): instalável e funcionando sem internet para o que já
+ * foi aberto neste aparelho.
+ *
+ * Estratégias, pensando em celular fraco e em nunca prender a
+ * pessoa numa versão velha:
+ * - Página (navegação): rede primeiro; sem rede, a cópia guardada
+ *   da página inicial abre o aplicativo. Versão nova publicada
+ *   entra na próxima abertura com internet.
+ * - Arquivos com nome de versão (/assets/...): guardados na
+ *   primeira vez que são abertos e reusados sem baixar de novo.
+ *   Nada é baixado por antecipação além da casca mínima: imagem,
+ *   música e tela só entram no aparelho quando a pessoa abre.
+ * - Demais arquivos do próprio site (capas, músicas, ícones) e
+ *   fontes: mostra o guardado e atualiza por trás.
+ * - Texto bíblico e dados de leitura (Supabase, só leitura, GET):
+ *   rede primeiro; sem rede, vale a última cópia do que já foi
+ *   aberto (capítulo lido continua legível sem internet). O que
+ *   nunca foi aberto não existe no aparelho — a tela avisa.
+ * - IA e serviços do servidor (/api/): só com internet, nunca
+ *   guardados. Pedido que não é leitura (POST etc.) e pedido de
+ *   pedaço de áudio (Range) passam direto, sem cache.
+ * - Atualização: trabalhador novo espera; a tela oferece
+ *   "Atualizar agora" e só então ele assume, apagando os caches
+ *   de versões anteriores. Para forçar a limpeza numa publicação,
+ *   mudar VERSAO abaixo.
+ */
+const VERSAO = 'v1';
+const CACHE_CASCA = `dalet-casca-${VERSAO}`;
+const CACHE_RECURSOS = `dalet-recursos-${VERSAO}`;
+const CACHE_DADOS = `dalet-dados-${VERSAO}`;
+const CACHES_ATUAIS = [CACHE_CASCA, CACHE_RECURSOS, CACHE_DADOS];
+
+// Casca mínima: só o necessário para abrir sem internet. O resto
+// entra sob demanda, quando a pessoa abre cada tela.
+const CASCA_MINIMA = [
+  '/',
+  '/index.html',
+  '/offline.html',
+  '/manifest.webmanifest',
+  '/icons/dalet-192.png',
+  '/icons/dalet-512.png',
+  '/icons/dalet-maskable-512.png',
+  '/icons/apple-touch-icon.png',
+];
+
+// Teto de itens por cache: celular fraco não vira depósito. Ao
+// passar do teto, os itens mais antigos saem primeiro.
+const TETO_RECURSOS = 400;
+const TETO_DADOS = 300;
+
+self.addEventListener('install', (evento) => {
+  evento.waitUntil(
+    caches.open(CACHE_CASCA).then(async (cache) => {
+      // Um por um: se um item falhar, os outros ainda entram.
+      await Promise.allSettled(CASCA_MINIMA.map((url) => cache.add(url)));
+    }),
+  );
+});
+
+self.addEventListener('activate', (evento) => {
+  evento.waitUntil(
+    (async () => {
+      const nomes = await caches.keys();
+      await Promise.all(
+        nomes
+          .filter((nome) => nome.startsWith('dalet-') && !CACHES_ATUAIS.includes(nome))
+          .map((nome) => caches.delete(nome)),
+      );
+      await self.clients.claim();
+    })(),
+  );
+});
+
+// A tela pede a atualização quando a pessoa toca em "Atualizar agora".
+self.addEventListener('message', (evento) => {
+  if (evento.data && evento.data.tipo === 'dalet-atualizar') {
+    self.skipWaiting();
+  }
+});
+
+async function guardar(cacheNome, pedido, resposta, teto) {
+  if (!resposta || (resposta.status !== 200 && resposta.type !== 'opaque')) return;
+  // Clonar já, antes de qualquer espera: depois que a tela lê a
+  // resposta, clonar não é mais possível e a cópia se perderia.
+  const copia = resposta.clone();
+  const cache = await caches.open(cacheNome);
+  // Apagar antes de gravar move o item para o fim da fila: o que é
+  // usado de novo não é o primeiro a sair quando o teto aperta.
+  await cache.delete(pedido);
+  await cache.put(pedido, copia);
+  const chaves = await cache.keys();
+  const excesso = chaves.length - teto;
+  if (excesso > 0) {
+    await Promise.all(chaves.slice(0, excesso).map((chave) => cache.delete(chave)));
+  }
+}
+
+async function pagina(evento) {
+  try {
+    const resposta = await fetch(evento.request);
+    if (resposta.ok) {
+      evento.waitUntil(guardar(CACHE_CASCA, '/index.html', resposta, 20));
+    }
+    return resposta;
+  } catch {
+    const casca = await caches.match('/index.html');
+    if (casca) return casca;
+    const aviso = await caches.match('/offline.html');
+    if (aviso) return aviso;
+    return new Response('Sem internet e nada guardado neste aparelho ainda.', {
+      status: 503,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    });
+  }
+}
+
+async function redePrimeiro(evento, cacheNome, teto) {
+  try {
+    const resposta = await fetch(evento.request);
+    if (resposta.ok) {
+      evento.waitUntil(guardar(cacheNome, evento.request, resposta, teto));
+    }
+    return resposta;
+  } catch (erro) {
+    const guardado = await caches.match(evento.request, { ignoreVary: true });
+    if (guardado) return guardado;
+    throw erro;
+  }
+}
+
+async function guardadoPrimeiro(evento, atualizarPorTras) {
+  const guardado = await caches.match(evento.request, { ignoreVary: true });
+  // Arquivo com nome de versão já guardado: nem vai à rede.
+  if (guardado && !atualizarPorTras) return guardado;
+  const daRede = fetch(evento.request)
+    .then((resposta) => {
+      if (resposta.ok || resposta.type === 'opaque') {
+        evento.waitUntil(guardar(CACHE_RECURSOS, evento.request, resposta, TETO_RECURSOS));
+      }
+      return resposta;
+    })
+    .catch(() => null);
+  if (guardado) {
+    // Com cópia em mãos, a rede só atualiza por trás (ou nem vai,
+    // nos arquivos com nome de versão, que nunca mudam).
+    if (!atualizarPorTras) return guardado;
+    evento.waitUntil(daRede);
+    return guardado;
+  }
+  const resposta = await daRede;
+  if (resposta) return resposta;
+  return new Response('', { status: 504 });
+}
+
+self.addEventListener('fetch', (evento) => {
+  const pedido = evento.request;
+  if (pedido.method !== 'GET') return;
+  if (pedido.headers.has('range')) return;
+
+  const url = new URL(pedido.url);
+  const mesmoSite = url.origin === self.location.origin;
+
+  if (pedido.mode === 'navigate') {
+    evento.respondWith(pagina(evento));
+    return;
+  }
+
+  // IA e serviços do servidor: só com internet, nunca guardados.
+  if (mesmoSite && url.pathname.startsWith('/api/')) return;
+
+  // Texto bíblico e dados de leitura: rede primeiro, cópia do que
+  // já foi aberto quando não há internet.
+  if (url.pathname.includes('/rest/v1/')) {
+    evento.respondWith(redePrimeiro(evento, CACHE_DADOS, TETO_DADOS));
+    return;
+  }
+
+  // Fontes do Google: guardadas depois da primeira abertura.
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
+    evento.respondWith(guardadoPrimeiro(evento, true));
+    return;
+  }
+
+  if (!mesmoSite) return;
+
+  // Arquivos com nome de versão: uma vez guardados, não baixam de novo.
+  if (url.pathname.startsWith('/assets/')) {
+    evento.respondWith(guardadoPrimeiro(evento, false));
+    return;
+  }
+
+  // Capas, músicas, ícones e demais arquivos do site: guardado na
+  // hora, atualizado por trás.
+  if (/\.(?:png|jpe?g|webp|svg|ico|mp3|woff2?|css|js|webmanifest)$/.test(url.pathname)) {
+    evento.respondWith(guardadoPrimeiro(evento, true));
+  }
+});
