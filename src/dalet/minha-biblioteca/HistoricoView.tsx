@@ -55,6 +55,8 @@ import {
   SeletorNivelMinhaBiblioteca,
   useNivelMinhaBiblioteca,
 } from './NivelMinhaBiblioteca';
+import { CopiaSegurancaMinhaBiblioteca } from './CopiaSegurancaMinhaBiblioteca';
+import { EVENTO_COPIA_IMPORTADA } from './copiaSeguranca';
 import {
   armazenamentoMinhaBibliotecaDoAparelho,
   lerHistoricoMinhaBiblioteca,
@@ -210,6 +212,25 @@ export function HistoricoView({
     setAviso(mensagem);
   };
 
+  // Cópia de segurança importada (lote 7): relê histórico e
+  // retenção na hora, sem recarregar a tela na mão.
+  useEffect(() => {
+    const aoImportar = () => {
+      setVersao((v) => v + 1);
+      setRetencaoDias(
+        parseHistoricoPrefs(
+          armazenamentoHistoricoDoAparelho()?.getItem(
+            HISTORICO_PREFS_STORAGE_KEY,
+          ) ?? null,
+          { nivel: 'basico', retencaoDias: null },
+        ).retencaoDias,
+      );
+    };
+    window.addEventListener(EVENTO_COPIA_IMPORTADA, aoImportar);
+    return () =>
+      window.removeEventListener(EVENTO_COPIA_IMPORTADA, aoImportar);
+  }, []);
+
   const abrirItem = (item: MinhaBibliotecaItem) => {
     if (fonteDoItem(item) === 'leitura') {
       onAbrirLeitura(item.id.replace(/^historico:leitura:/, ''));
@@ -322,6 +343,8 @@ export function HistoricoView({
         divergentes={divergentes}
         onMudarNivel={mudarNivel}
       />
+
+      <CopiaSegurancaMinhaBiblioteca nivel={nivel} />
 
       <section aria-label="Buscar no histórico" className="space-y-3">
         <label className="block space-y-1">

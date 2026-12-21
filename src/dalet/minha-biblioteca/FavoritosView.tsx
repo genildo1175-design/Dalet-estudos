@@ -16,7 +16,7 @@
  * superior da casca ficam intactas: a transformação é só aqui.
  */
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { DaletDestino } from '../core/destinos';
 import type { DaletModuleId } from '../core/navigation';
 import { DaletIcon, EmptyState, type DaletIconName } from '../ui';
@@ -42,6 +42,8 @@ import {
   SeletorNivelMinhaBiblioteca,
   useNivelMinhaBiblioteca,
 } from './NivelMinhaBiblioteca';
+import { CopiaSegurancaMinhaBiblioteca } from './CopiaSegurancaMinhaBiblioteca';
+import { EVENTO_COPIA_IMPORTADA } from './copiaSeguranca';
 import {
   armazenamentoFavoritosDoAparelho,
   criarColecaoTematica,
@@ -216,6 +218,26 @@ export function FavoritosView({
     setVersao((v) => v + 1);
     setAviso(mensagem);
   };
+
+  // Cópia de segurança importada (lote 7): relê favoritos e
+  // ordenação na hora, sem recarregar a tela na mão.
+  useEffect(() => {
+    const aoImportar = () => {
+      setVersao((v) => v + 1);
+      setSelecionados(new Set());
+      setOrdenacao(
+        parseFavoritosPrefs(
+          armazenamentoFavoritosDoAparelho()?.getItem(
+            FAVORITOS_PREFS_STORAGE_KEY,
+          ) ?? null,
+          { nivel: 'basico', ordenacao: 'recentes' },
+        ).ordenacao,
+      );
+    };
+    window.addEventListener(EVENTO_COPIA_IMPORTADA, aoImportar);
+    return () =>
+      window.removeEventListener(EVENTO_COPIA_IMPORTADA, aoImportar);
+  }, []);
 
   const abrirItem = (item: MinhaBibliotecaItem) => {
     const fonte = fonteDoFavorito(item);
@@ -535,6 +557,8 @@ export function FavoritosView({
         divergentes={divergentes}
         onMudarNivel={mudarNivel}
       />
+
+      <CopiaSegurancaMinhaBiblioteca nivel={nivel} />
 
       {itens.length === 0 ? (
         <EmptyState
