@@ -78,10 +78,6 @@
     inset 0 0 0 3px #e4c77b,
     0 0 0 2px rgba(14, 20, 12, 0.9);
 }
-.dalet-bib-revista .bib-estante-contagens {
-  overflow-wrap: break-word;
-}
-
 /* Imagem estática (pedido de Genildo, 21 dez 2026 às 08:34): a
    animação colocada sobre a estante foi retirada por inteiro do
    CSS — sem camadas, sem quadros de animação e sem botão de
@@ -89,13 +85,11 @@
    sobre ela ficam só as áreas clicáveis dos seis livros, com a
    indicação discreta de passar o mouse, tocar e foco acima. */
 
-/* Celular estreito: a imagem larga mantém a proporção 1920/913
-   na largura inteira, sem rolagem horizontal, e cada livro segue
-   alvo tocável (cerca de um sexto da largura e um terço da
-   altura da imagem); a legenda de contagens abaixo quebra dentro
-   da própria linha. */
-@media (max-width: 480px) {
-  .dalet-bib-revista .bib-estante-contagens {
-    padding-inline: 0.75rem;
-  }
-}
+/* Ajuste de Genildo (21 dez 2026 às 12:19): sem linha de
+   contagens nem descrição embaixo da imagem e com a faixa
+   verde-oliva de cima compacta, a imagem aumentou no mesmo
+   bloco (contêiner 1920/1024, corte de 5,4% em cada lateral,
+   livros e globo inteiros). Celular estreito: a imagem mantém
+   a largura inteira, sem rolagem horizontal, e cada livro
+   segue alvo tocável maior que antes (cerca de 18,5% da
+   largura e um terço da altura da imagem). */

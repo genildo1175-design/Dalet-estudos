@@ -19,8 +19,20 @@ import imgEstante from '../../assets/images/biblioteca-estante-larga-seis-livros
  * abrindo a prateleira real correspondente nos mesmos destinos de
  * sempre, com nome acessível, foco visível e indicação discreta ao
  * passar o mouse ou tocar. Sem rótulo repetido sobre a capa (o nome
- * já está nela) e sem função duplicada: a linha de contagens
- * abaixo é só legenda.
+ * já está nela) e sem função duplicada.
+ *
+ * Ajuste de Genildo (21 dez 2026 às 12:19, com print): saíram a
+ * linha de contagens embaixo da imagem (nome e número de cada
+ * prateleira, um depois do outro) e a descrição de toque na
+ * lombada, que ocupavam muito espaço; o
+ * espaço verde-oliva acima da imagem diminuiu (selo e título numa
+ * faixa compacta só) e, no mesmo espaço, a imagem aumentou: o
+ * contêiner passou da proporção anterior, 2,10, para 1920/1024, ou seja,
+ * a imagem aparece 12% maior em largura e altura, com corte de
+ * 5,4% em cada lateral (cortina e hera das pontas) — os seis
+ * livros e o globo original continuam inteiros e sem esticar. A
+ * contagem de cada prateleira continua no nome acessível de cada
+ * livro e o total no selo "Sua estante".
  *
  * Imagem estática (pedido de Genildo em 21 dez 2026 às 08:34):
  * a animação colocada sobre a estante foi retirada por inteiro —
@@ -32,13 +44,16 @@ import imgEstante from '../../assets/images/biblioteca-estante-larga-seis-livros
  *
  * A imagem segue a mesma largura dos outros banners da aplicação
  * (largura inteira do conteúdo, como a faixa .mb-imagem das
- * revistas, sem teto de largura nem respiro lateral), mais larga
- * e mais baixa (1920 × 913, proporção 2,10), sem esticar nem
- * amassar globo, livros ou nomes.
+ * revistas, sem teto de largura nem respiro lateral), no
+ * contêiner 1920/1024 (proporção 1,875) com a imagem centrada
+ * (object-position 50% 50%), sem esticar nem amassar globo,
+ * livros ou nomes.
  *
- * As áreas são coordenadas proporcionais (%) medidas sobre a
- * imagem (1920 × 913, proporção mantida no contêiner, sem
- * corte), na mesma ordem de BIBLIOTECA_COLECOES.
+ * As áreas são coordenadas proporcionais (%) do contêiner
+ * 1920/1024, recalculadas das medidas sobre a imagem
+ * (1920 × 913) com o corte lateral de 5,4% de cada lado
+ * (visível: 89,2% da largura da imagem), na mesma ordem de
+ * BIBLIOTECA_COLECOES.
  */
 const AREAS_LIVROS: Array<{
   esquerda: string;
@@ -46,12 +61,12 @@ const AREAS_LIVROS: Array<{
   largura: string;
   altura: string;
 }> = [
-  { esquerda: '41.0%', topo: '9.4%', largura: '16.6%', altura: '31.2%' },
-  { esquerda: '58.3%', topo: '9.4%', largura: '16.5%', altura: '31.2%' },
-  { esquerda: '76.0%', topo: '9.4%', largura: '16.3%', altura: '31.2%' },
-  { esquerda: '41.2%', topo: '45.1%', largura: '16.3%', altura: '32.1%' },
-  { esquerda: '58.4%', topo: '45.2%', largura: '16.4%', altura: '32.0%' },
-  { esquerda: '75.9%', topo: '45.2%', largura: '16.3%', altura: '32.0%' },
+  { esquerda: '39.9%', topo: '9.4%', largura: '18.6%', altura: '31.2%' },
+  { esquerda: '59.3%', topo: '9.4%', largura: '18.5%', altura: '31.2%' },
+  { esquerda: '79.2%', topo: '9.4%', largura: '18.3%', altura: '31.2%' },
+  { esquerda: '40.1%', topo: '45.1%', largura: '18.3%', altura: '32.1%' },
+  { esquerda: '59.4%', topo: '45.2%', largura: '18.4%', altura: '32.0%' },
+  { esquerda: '79.0%', topo: '45.2%', largura: '18.3%', altura: '32.0%' },
 ];
 
 interface BibliotecaHeroProps {
@@ -75,28 +90,30 @@ export function BibliotecaHero({ contagens, onAbrirColecao }: BibliotecaHeroProp
           'radial-gradient(120% 90% at 50% 0%, #2c3a26 0%, #1a2417 55%, #121a10 100%)',
       }}
     >
-      <div className="bib-estante-titulo space-y-1.5 p-4 pb-3 text-white sm:p-6 sm:pb-4">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E4C77B]">
+      {/* Faixa verde-oliva compacta (21 dez 2026 às 12:19): só o
+          selo com o total e o título, lado a lado quando cabem,
+          sem descrição embaixo — o espaço que sobra vai para a
+          imagem, que ficou maior no mesmo bloco. */}
+      <div className="bib-estante-titulo flex flex-wrap items-baseline gap-x-3 gap-y-0.5 px-4 pb-2 pt-3 text-white sm:px-6 sm:pb-2.5 sm:pt-3.5">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E4C77B]">
           Sua estante · {total} {total === 1 ? 'leitura' : 'leituras'}
         </p>
-        <h3 className="font-dalet-display text-3xl font-semibold leading-tight sm:text-4xl">
+        <h3 className="font-dalet-display text-[22px] font-semibold leading-tight sm:text-[26px]">
           Escolha um livro e comece a ler
         </h3>
-        <p className="text-[15px] leading-relaxed text-white/85">
-          Toque numa lombada para abrir a prateleira.
-        </p>
       </div>
 
       {/* A imagem larga estática da estante, com o globo original
           dela e os seis livros clicáveis dentro dela: largura
           inteira do bloco, como os outros banners da aplicação
-          (sem teto de largura nem respiro lateral), proporção
-          1920/913 fixa e sem corte, para as áreas em % caírem
-          sempre sobre o mesmo livro, em qualquer tela e sem
-          rolagem horizontal no celular. Nada sobre a imagem além
-          das áreas clicáveis dos livros. */}
+          (sem teto de largura nem respiro lateral), contêiner
+          1920/1024 fixo com a imagem centrada e corte de 5,4% em
+          cada lateral, para as áreas em % caírem sempre sobre o
+          mesmo livro, em qualquer tela e sem rolagem horizontal
+          no celular. Nada sobre a imagem além das áreas
+          clicáveis dos livros, e nada embaixo dela. */}
       <div>
-        <div className="bib-estante-arte relative aspect-[1920/913] w-full overflow-hidden">
+        <div className="bib-estante-arte relative aspect-[1920/1024] w-full overflow-hidden">
           <img
             src={imgEstante}
             alt=""
@@ -105,7 +122,7 @@ export function BibliotecaHero({ contagens, onAbrirColecao }: BibliotecaHeroProp
             decoding="async"
             width={1920}
             height={913}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover object-center"
             onError={(e) => {
               e.currentTarget.style.display = 'none';
             }}
@@ -132,12 +149,6 @@ export function BibliotecaHero({ contagens, onAbrirColecao }: BibliotecaHeroProp
           })}
         </div>
       </div>
-
-      <p className="bib-estante-contagens px-4 pb-4 pt-3 text-center text-[12px] leading-relaxed text-white/70 sm:px-6 sm:pb-5">
-        {BIBLIOTECA_COLECOES.map(
-          (colecao) => `${colecao.titulo}: ${contagens[colecao.id] ?? 0}`,
-        ).join(' · ')}
-      </p>
     </section>
   );
 }
