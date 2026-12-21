@@ -23,7 +23,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { BIBLICAL_BOOKS } from '../core/biblicalBooks';
 import { abrirVersiculo, type DaletDestino } from '../core/destinos';
-import { useModoApp } from '../core/modoApp';
 import type { DaletModuleId } from '../core/navigation';
 import { DaletIcon } from '../ui';
 import {
@@ -50,9 +49,7 @@ import {
   exportarRelatorioMarkdown,
   formatarDataCurta,
   livroPorId,
-  MINHA_LEITURA_PREFS_STORAGE_KEY,
   NIVEIS_MINHA_LEITURA,
-  parseMinhaLeituraPrefs,
   progressoDaBiblia,
   progressoDoLivro,
   progressoDoPlano,
@@ -64,12 +61,14 @@ import {
   sequenciasDeLeitura,
   type EstadoPlano,
   type MinhaLeituraEstado,
-  type MinhaLeituraPrefs,
-  type NivelMinhaLeitura,
   type PeriodoMeta,
   type PlanoLeitura,
   type SegmentoPlano,
 } from './minhaLeituraPlanos';
+import {
+  SeletorNivelMinhaBiblioteca,
+  useNivelMinhaBiblioteca,
+} from './NivelMinhaBiblioteca';
 
 export interface MinhaLeituraViewProps {
   /**
@@ -133,16 +132,11 @@ export function MinhaLeituraView({
   leiturasBiblioteca,
   onNavigateModule,
 }: MinhaLeituraViewProps) {
-  const { modo } = useModoApp();
   const hoje = useMemo(() => dataLocalDe(new Date()), []);
-  const [prefs, setPrefs] = useState<MinhaLeituraPrefs>(() =>
-    parseMinhaLeituraPrefs(
-      armazenamentoMinhaLeituraDoAparelho()?.getItem(
-        MINHA_LEITURA_PREFS_STORAGE_KEY,
-      ) ?? null,
-      { nivel: modo === 'estudo' ? 'estudante' : 'basico' },
-    ),
-  );
+  // Nível unificado da Minha Biblioteca (lote 6): vale para as
+  // quatro telas, guardado neste aparelho.
+  const { nivel, fonte, divergentes, mudarNivel } =
+    useNivelMinhaBiblioteca();
   const [estado, setEstado] = useState<MinhaLeituraEstado>(() => {
     const storage = armazenamentoMinhaLeituraDoAparelho();
     return storage
@@ -209,7 +203,6 @@ export function MinhaLeituraView({
   const [periodoMeta, setPeriodoMeta] = useState<PeriodoMeta>('semana');
   const [alvoMeta, setAlvoMeta] = useState('');
 
-  const nivel = prefs.nivel;
   const comPlanos = nivel !== 'basico';
   const professor = nivel === 'professor';
 
@@ -220,18 +213,6 @@ export function MinhaLeituraView({
   const livroAtual = livroPorId(livroSelecionado);
   const progressoLivroAtual = progressoDoLivro(estado, livroSelecionado);
   const stats = professor ? estatisticasDeLeitura(estado, hoje) : null;
-
-  const atualizarPrefs = (proximas: MinhaLeituraPrefs) => {
-    setPrefs(proximas);
-    try {
-      armazenamentoMinhaLeituraDoAparelho()?.setItem(
-        MINHA_LEITURA_PREFS_STORAGE_KEY,
-        JSON.stringify(proximas),
-      );
-    } catch {
-      // Preferência não gravada não trava a tela.
-    }
-  };
 
   const atualizarEstado = (proximo: MinhaLeituraEstado, mensagem: string) => {
     setEstado(proximo);
@@ -584,36 +565,13 @@ export function MinhaLeituraView({
           Capítulo só conta quando você marca. Guardado só neste aparelho,
           sem conta e sem sincronização.
         </p>
-        <div>
-          <p className="mb-2 text-sm font-semibold text-[var(--dalet-ink)]">
-            Nível da tela
-          </p>
-          <div
-            className="flex flex-wrap gap-2"
-            role="group"
-            aria-label="Nível da tela de Minha leitura"
-          >
-            {NIVEIS_MINHA_LEITURA.map((n) => (
-              <button
-                key={n.id}
-                type="button"
-                onClick={() => atualizarPrefs({ nivel: n.id })}
-                aria-pressed={nivel === n.id}
-                className={`${classeBotao} ${
-                  nivel === n.id
-                    ? 'bg-[var(--dalet-olive-900)] font-bold text-[var(--dalet-ivory)]'
-                    : ''
-                }`}
-              >
-                {n.rotulo}
-              </button>
-            ))}
-          </div>
-          <p className="mt-1 text-xs text-[var(--dalet-ink-subtle)]">
-            {NIVEIS_MINHA_LEITURA.find((n) => n.id === nivel)?.descricao} A
-            escolha fica guardada neste aparelho.
-          </p>
-        </div>
+        <SeletorNivelMinhaBiblioteca
+          opcoes={NIVEIS_MINHA_LEITURA}
+          nivel={nivel}
+          fonte={fonte}
+          divergentes={divergentes}
+          onMudarNivel={mudarNivel}
+        />
         <p aria-live="polite" className="min-h-[20px] text-sm font-semibold text-[var(--dalet-olive-900)]">
           {aviso}
         </p>

@@ -40,6 +40,11 @@ import {
   type NivelAnotacoes,
 } from '../minha-biblioteca/anotacoesOrganizacao';
 import { AnotacoesProfessor } from '../minha-biblioteca/AnotacoesProfessor';
+import { mesclarPreferenciaSalva } from '../minha-biblioteca/nivelMinhaBiblioteca';
+import {
+  SeletorNivelMinhaBiblioteca,
+  useNivelMinhaBiblioteca,
+} from '../minha-biblioteca/NivelMinhaBiblioteca';
 
 function formatDate(iso: string): string {
   const date = new Date(iso);
@@ -80,7 +85,15 @@ export default function NotasEstudoModule({
   const { modo } = useModoApp();
   const modoEstudo = modo === 'estudo';
   const [base, setBase] = useState<CadernoBase>(() => carregarCaderno());
-  const [prefs, setPrefs] = useState<AnotacoesPrefs>(() => {
+  // Nível unificado da Minha Biblioteca (lote 6): vale para as
+  // quatro telas. Nesta chave da tela continua só a ordenação.
+  const {
+    nivel,
+    fonte: fonteNivel,
+    divergentes: nivelDivergente,
+    mudarNivel: mudarNivelUnificado,
+  } = useNivelMinhaBiblioteca();
+  const [ordem, setOrdem] = useState<AnotacoesPrefs['ordenacao']>(() => {
     let bruto: string | null = null;
     try {
       bruto = window.localStorage.getItem(ANOTACOES_PREFS_STORAGE_KEY);
@@ -88,12 +101,10 @@ export default function NotasEstudoModule({
       bruto = null;
     }
     return parseAnotacoesPrefs(bruto, {
-      nivel: modo === 'estudo' ? 'estudante' : 'basico',
+      nivel: 'basico',
       ordenacao: 'recentes',
-    });
+    }).ordenacao;
   });
-  const nivel = prefs.nivel;
-  const ordem = prefs.ordenacao;
   const comOrganizacao = nivel !== 'basico';
   const professor = nivel === 'professor';
   const [search, setSearch] = useState('');
@@ -120,20 +131,23 @@ export default function NotasEstudoModule({
 
   const tiposVisiveis = tiposDoNivel(nivel);
 
-  function gravarPrefs(nova: AnotacoesPrefs) {
-    setPrefs(nova);
+  function gravarOrdem(nova: AnotacoesPrefs['ordenacao']) {
+    setOrdem(nova);
     try {
-      window.localStorage.setItem(
-        ANOTACOES_PREFS_STORAGE_KEY,
-        JSON.stringify(nova),
+      const mesclado = mesclarPreferenciaSalva(
+        window.localStorage.getItem(ANOTACOES_PREFS_STORAGE_KEY),
+        { ordenacao: nova },
       );
+      if (mesclado !== null) {
+        window.localStorage.setItem(ANOTACOES_PREFS_STORAGE_KEY, mesclado);
+      }
     } catch {
       // Preferência não gravada não bloqueia o Caderno.
     }
   }
 
   function mudarNivel(novo: NivelAnotacoes) {
-    gravarPrefs({ ...prefs, nivel: novo });
+    mudarNivelUnificado(novo);
     if (novo === 'basico') {
       setTipoFiltro('');
       setPastaFiltro('');
@@ -359,31 +373,15 @@ export default function NotasEstudoModule({
           Fica salvo neste aparelho, sem conta e sem sincronização.
           Exporte uma cópia para não perder.
         </p>
-        <div
-          className="flex flex-wrap gap-2 pt-2"
-          role="group"
-          aria-label="Nível das Anotações"
-        >
-          {NIVEIS_ANOTACOES.map((n) => (
-            <button
-              key={n.id}
-              type="button"
-              aria-pressed={nivel === n.id}
-              onClick={() => mudarNivel(n.id)}
-              className={`min-h-[48px] cursor-pointer rounded-full border px-4 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
-                nivel === n.id
-                  ? 'border-[var(--dalet-gold-600)] bg-[var(--dalet-ivory)] text-[var(--dalet-olive-950)]'
-                  : 'border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink-muted)]'
-              }`}
-            >
-              {n.rotulo}
-            </button>
-          ))}
+        <div className="pt-2">
+          <SeletorNivelMinhaBiblioteca
+            opcoes={NIVEIS_ANOTACOES}
+            nivel={nivel}
+            fonte={fonteNivel}
+            divergentes={nivelDivergente}
+            onMudarNivel={mudarNivel}
+          />
         </div>
-        <p className="max-w-2xl text-sm text-[var(--dalet-ink-muted)]">
-          {NIVEIS_ANOTACOES.find((n) => n.id === nivel)?.descricao}{' '}
-          O nível fica guardado neste aparelho e continua ao reabrir.
-        </p>
       </header>
       )}
 
@@ -447,10 +445,9 @@ export default function NotasEstudoModule({
               ))}
             </select>
             <select aria-label="Ordenar" value={ordem}
-              onChange={(e) => gravarPrefs({
-                ...prefs,
-                ordenacao: e.target.value as AnotacoesPrefs['ordenacao'],
-              })}
+              onChange={(e) =>
+                gravarOrdem(e.target.value as AnotacoesPrefs['ordenacao'])
+              }
               className="rounded-md border border-[var(--dalet-border-strong)] bg-[var(--dalet-ivory)] px-3 py-2 text-sm">
               <option value="recentes">Mais recentes</option>
               <option value="antigos">Mais antigos</option>
