@@ -20,7 +20,7 @@
  * verde e barra superior da casca intactas.
  */
 
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { BIBLICAL_BOOKS } from '../core/biblicalBooks';
 import { abrirVersiculo, type DaletDestino } from '../core/destinos';
 import type { DaletModuleId } from '../core/navigation';
@@ -69,6 +69,8 @@ import {
   SeletorNivelMinhaBiblioteca,
   useNivelMinhaBiblioteca,
 } from './NivelMinhaBiblioteca';
+import { CopiaSegurancaMinhaBiblioteca } from './CopiaSegurancaMinhaBiblioteca';
+import { EVENTO_COPIA_IMPORTADA } from './copiaSeguranca';
 
 export interface MinhaLeituraViewProps {
   /**
@@ -150,6 +152,7 @@ export function MinhaLeituraView({
         };
   });
   const [aviso, setAviso] = useState('');
+  const [versaoCopia, setVersaoCopia] = useState(0);
 
   // Posição real salva no Leitor (adaptadores do lote 1: sem chave
   // salva, sem posição — nada inventado).
@@ -168,7 +171,9 @@ export function MinhaLeituraView({
       verse: destino.verse ?? null,
       edition: destino.edition,
     };
-  }, []);
+    // versaoCopia: posição relida depois de importar cópia.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [versaoCopia]);
 
   const [livroSelecionado, setLivroSelecionado] = useState(
     () => posicao?.bookId ?? 'gen',
@@ -213,6 +218,25 @@ export function MinhaLeituraView({
   const livroAtual = livroPorId(livroSelecionado);
   const progressoLivroAtual = progressoDoLivro(estado, livroSelecionado);
   const stats = professor ? estatisticasDeLeitura(estado, hoje) : null;
+
+  // Cópia de segurança importada (lote 7): relê capítulos, planos,
+  // metas e posição na hora, sem recarregar a tela na mão.
+  useEffect(() => {
+    const aoImportar = () => {
+      const storage = armazenamentoMinhaLeituraDoAparelho();
+      if (storage) {
+        const relido = carregarMinhaLeitura(storage);
+        setEstado(relido);
+        setMetaDiariaTexto(
+          relido.metaDiaria === null ? '' : String(relido.metaDiaria),
+        );
+      }
+      setVersaoCopia((v) => v + 1);
+    };
+    window.addEventListener(EVENTO_COPIA_IMPORTADA, aoImportar);
+    return () =>
+      window.removeEventListener(EVENTO_COPIA_IMPORTADA, aoImportar);
+  }, []);
 
   const atualizarEstado = (proximo: MinhaLeituraEstado, mensagem: string) => {
     setEstado(proximo);
@@ -572,6 +596,7 @@ export function MinhaLeituraView({
           divergentes={divergentes}
           onMudarNivel={mudarNivel}
         />
+        <CopiaSegurancaMinhaBiblioteca nivel={nivel} />
         <p aria-live="polite" className="min-h-[20px] text-sm font-semibold text-[var(--dalet-olive-900)]">
           {aviso}
         </p>

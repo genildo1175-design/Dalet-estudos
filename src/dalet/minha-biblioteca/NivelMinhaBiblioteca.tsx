@@ -30,6 +30,7 @@ import {
   type EstadoNivelMinhaBiblioteca,
   type NivelMinhaBiblioteca,
 } from './nivelMinhaBiblioteca';
+import { EVENTO_COPIA_IMPORTADA } from './copiaSeguranca';
 
 export type { NivelMinhaBiblioteca };
 
@@ -83,9 +84,17 @@ function assinar(ouvinte: () => void): () => void {
     }
   };
   window.addEventListener('storage', aoMudarArmazenamento);
+  // Cópia de segurança importada (lote 7) pode trazer outro nível:
+  // relê do aparelho e avisa as quatro telas na hora.
+  const aoImportarCopia = () => {
+    estadoAtual = null;
+    avisarOuvintes();
+  };
+  window.addEventListener(EVENTO_COPIA_IMPORTADA, aoImportarCopia);
   return () => {
     ouvintes.delete(ouvinte);
     window.removeEventListener('storage', aoMudarArmazenamento);
+    window.removeEventListener(EVENTO_COPIA_IMPORTADA, aoImportarCopia);
   };
 }
 
