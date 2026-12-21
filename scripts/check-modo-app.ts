@@ -641,7 +641,7 @@ check(
 );
 check(
   'inicial aprovada: busca em pílula branca com um só botão circular verde de seta dentro dela',
-  inicioFonte.includes('rounded-full bg-white p-1.5 pl-5') &&
+  inicioFonte.includes('rounded-full bg-white p-1.5 pl-4 sm:pl-5') &&
     inicioFonte.includes("backgroundColor: '#57A639'") &&
     inicioFonte.split('aria-label="Pesquisar"').length === 2 &&
     inicioFonte.includes('openDiscoverSearch(searchQuery)'),
@@ -767,10 +767,69 @@ check(
     navFonte.includes('Conheça a Palavra de Deus em profundidade'),
 );
 check(
-  'revista: celular com sumário empilhado compacto e sem rolagem horizontal',
-  inicioFonte.includes('grid-cols-2 lg:grid-cols-1') &&
+  'revista: celular com sumário empilhado tocável e sem rolagem horizontal',
+  inicioFonte.includes('grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-1') &&
+    inicioFonte.includes('min-h-[48px] lg:min-h-[44px]') &&
     inicioFonte.includes('overflow-x-clip') &&
     inicioCssFonte.includes('.dalet-revista-sumario'),
+);
+
+// Correção mobile da inicial (print de Genildo em 21 dez 2026 às
+// 12:27: fontes fora da tela). Só celular estreito; web intacta.
+const modoBotaoFonte = readFileSync(
+  new URL('../src/dalet/components/ModoAppButton.tsx', import.meta.url),
+  'utf8',
+);
+check(
+  'inicial mobile: selo EDIÇÃO DE HOJE cabe sem cortar (menor, espaçamento curto e quebra centrada abaixo de 640px)',
+  inicioCssFonte.includes('@media (max-width: 639px)') &&
+    inicioCssFonte.includes('font-size: 0.63rem') &&
+    inicioCssFonte.includes('letter-spacing: 0.09em') &&
+    inicioCssFonte.includes('white-space: normal') &&
+    inicioFonte.includes('dalet-revista-filete w-5 sm:w-14') &&
+    // Estimativa conservadora em 320px (conteúdo de 296px com
+    // p-3): 33 caracteres a 0,60em (a média real do selo é
+    // ≈0,56em, com espaços e letras estreitas) + espaçamento,
+    // filete e vãos; com fonte ampliada, a quebra centrada
+    // impede o corte.
+    33 * (0.63 * 16 * 0.6 + 0.09 * 16) + 20 + 2 * 0.55 * 16 <= 296,
+);
+check(
+  'inicial mobile: manchete e apoio menores só no celular, tamanhos da web preservados',
+  inicioFonte.includes('text-[1.92rem] sm:text-[3rem] lg:text-[3.35rem] xl:text-[3.65rem]') &&
+    !inicioFonte.includes('text-[2.35rem]') &&
+    inicioFonte.includes('text-[15px] sm:text-[17.5px]'),
+);
+check(
+  'inicial mobile: exemplo da busca curto e legível no celular, exemplo longo preservado na web',
+  inicioFonte.includes("window.matchMedia('(max-width: 639px)')") &&
+    inicioFonte.includes("'Ex.: Romanos 8:1 · graça'") &&
+    inicioFonte.includes("'Ex.: graça · Romanos 8:1'") &&
+    inicioFonte.includes("'Ex.: Romanos 8:1 · graça · quem foi Davi?'") &&
+    inicioFonte.includes("'Ex.: quem foram os filisteus? · graça · Romanos 8:1'") &&
+    inicioFonte.includes('text-[14px] sm:text-[15px]') &&
+    inicioFonte.includes('h-11 w-11 sm:h-12 sm:w-12'),
+);
+check(
+  'inicial mobile: casos parecidos conferidos (capa, balões, Palavra de hoje, original, semana, Descobrir, Retome, rodapé e volta ao simples)',
+  inicioFonte.includes('max-w-full flex-wrap') &&
+    inicioFonte.includes('text-[1.75rem] sm:text-[2.5rem]') &&
+    inicioFonte.split('text-[1.5rem] sm:text-[1.65rem] lg:text-[1.8rem]').length === 5 &&
+    inicioFonte.includes('text-[1.65rem] sm:text-4xl') &&
+    inicioFonte.includes('[overflow-wrap:anywhere]') &&
+    inicioFonte.includes('aspect-square w-full max-w-10 sm:max-w-12') &&
+    !inicioFonte.includes('w-10 h-10 sm:w-12 sm:h-12') &&
+    inicioFonte.includes('w-[16.5rem] sm:w-80') &&
+    inicioFonte.split('p-4 sm:p-5 pb-6 sm:pb-7').length === 5 &&
+    inicioCssFonte.includes('.dalet-revista-rodape-texto') &&
+    modoBotaoFonte.includes('text-[1.45rem] sm:text-[1.9rem]'),
+);
+check(
+  'inicial mobile: web sem regressão (selo, sumário lateral e carrosséis como estavam)',
+  inicioCssFonte.includes('font-size: 0.72rem') &&
+    inicioCssFonte.includes('letter-spacing: 0.32em') &&
+    inicioFonte.includes('lg:grid-cols-[minmax(0,1fr)_21.5rem]') &&
+    inicioFonte.includes('overflow-x-auto'),
 );
 check(
   'revista: retorno presente na inicial e nenhum perfil/bonequinho no topo direito',
