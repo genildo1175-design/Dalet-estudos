@@ -18,6 +18,7 @@
  * - entrada (modules/): um arquivo por módulo; entrada NÃO importa outra entrada.
  * - feature (ferramentas/domínios): archaeology, assistant, atlas, biblioteca,
  *   busca, calendar, characters, chronology, civilizations, linha-do-tempo, commentary-library,
+ *   minha-biblioteca (contrato e adaptadores somente leitura da Minha Biblioteca),
  *   concordance, cross-references, exegesis, genealogies, greek-lexicon,
  *   hebrew-lexicon, hermeneutics, interlinear, morphology, notes, symbolism,
  *   semantica, syntax, tabernacle, translation-comparator, workspace.
@@ -79,6 +80,7 @@ const FEATURE = new Set([
   'archaeology', 'assistant', 'atlas', 'biblioteca', 'busca', 'calendar', 'characters',
   'chronology', 'civilizations', 'linha-do-tempo', 'commentary-library', 'concordance', 'cross-references',
   'exegesis', 'genealogies', 'greek-lexicon', 'hebrew-lexicon', 'hermeneutics', 'interlinear',
+  'minha-biblioteca',
   'morphology', 'notes', 'symbolism', 'semantica', 'syntax', 'tabernacle', 'translation-comparator', 'workspace',
 ]);
 
