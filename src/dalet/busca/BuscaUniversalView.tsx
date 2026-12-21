@@ -6,6 +6,16 @@
  *
  * Separação honesta: "Nas bases do Dalet" é fato com caminho; a IA
  * só entra pelo botão explícito e mora no Assistente, com selo.
+ * Pergunta identificada (perguntaBusca.ts) responde primeiro pelo
+ * painel composto pela entrada, com o cérebro do Assistente; os
+ * resultados vêm depois como exploração. Busca comum não muda.
+ *
+ * Página da pergunta em modelo de revista eletrônica (pedido de
+ * Genildo em 21 dez 2026, imagem de DALET | GENEALOGIAS): cabeçalho
+ * serifado central, barra escura de sumário com os capítulos reais
+ * da página e cartões largos com capa própria por área. Só quando
+ * é pergunta — a busca comum mantém a tela de sempre, e a casca
+ * (lateral verde e barra superior com paisagem) não é tocada.
  *
  * Busca por modo (lote 4 do Modo Simples): no Estudo, completa
  * como sempre; no simples só abre destino simples e o resultado
@@ -16,7 +26,7 @@
  * declaração `modos` do registro; esta tela não decide sozinha.
  */
 
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { ArrowRight, Clock, Compass, Search, Sparkles, X } from 'lucide-react';
 import {
   grupoBuscaVisivelNoModo,
@@ -31,10 +41,21 @@ import {
   limparRecentes,
   maisVersiculos,
   registrarRecente,
+  resultadoDireto,
   sugerirBusca,
   type BuscaChip,
 } from './buscaUniversalService';
-import { BUSCA_GRUPOS, type BuscaDestino, type BuscaResposta, type BuscaResultado } from './buscaTipos';
+import { BUSCA_GRUPOS, type BuscaDestino, type BuscaGrupoId, type BuscaResposta, type BuscaResultado } from './buscaTipos';
+import { classificarConsultaBusca } from './perguntaBusca';
+import CAPA_BIBLIA from '../../assets/images/inicio-hoje-biblia-v4.webp';
+import CAPA_ORIGINAL from '../../assets/images/inicio-descobrir-sinai-v4.webp';
+import CAPA_PESSOAS from '../../assets/images/inicio-comunidade-v4.webp';
+import CAPA_LUGARES from '../../assets/images/inicio-original-01-v4.webp';
+import CAPA_BIBLIOTECA from '../../assets/images/inicio-hoje-biblioteca-v4.webp';
+import CAPA_COMENTARIOS from '../../assets/images/inicio-cursos-v4.webp';
+import CAPA_ASSUNTOS from '../../assets/images/inicio-descobrir-criacao-v4.webp';
+import CAPA_NOTAS from '../../assets/images/inicio-hoje-caderno-v4.webp';
+import CAPA_FERRAMENTAS from '../../assets/images/inicio-hoje-pesquisa-v4.webp';
 
 const CHIPS: Array<{ id: BuscaChip; rotulo: string }> = [
   { id: 'tudo', rotulo: 'Tudo' },
@@ -53,6 +74,63 @@ const CHIPS: Array<{ id: BuscaChip; rotulo: string }> = [
 
 const MOSTRAR_POR_GRUPO = 8;
 
+/**
+ * Capas dos capítulos de exploração da página da pergunta: imagens
+ * que já existem na aplicação, uma por área, motivo diferente em
+ * cada uma e sem texto legível. A legenda honesta fica no alt e na
+ * descrição do capítulo — ilustração da área, não do resultado.
+ */
+const CAPAS_GRUPO: Record<
+  BuscaGrupoId,
+  { src: string; alt: string; descricao: string }
+> = {
+  biblia: {
+    src: CAPA_BIBLIA,
+    alt: 'Bíblia aberta sobre mesa de madeira, com lamparina acesa',
+    descricao: 'Versículos que tratam do assunto, para conferir no texto.',
+  },
+  original: {
+    src: CAPA_ORIGINAL,
+    alt: 'Montanha rochosa e tábuas de pedra lisas no deserto',
+    descricao: 'Palavras do hebraico e do grego, com o número Strong.',
+  },
+  pessoas: {
+    src: CAPA_PESSOAS,
+    alt: 'Família antiga reunida à mesa em pátio de pedra',
+    descricao: 'Personagens e povos citados, com ficha de cada um.',
+  },
+  lugares: {
+    src: CAPA_LUGARES,
+    alt: 'Oliveira antiga sobre colinas e vale ao longe',
+    descricao: 'Lugares do Atlas ligados ao assunto.',
+  },
+  biblioteca: {
+    src: CAPA_BIBLIOTECA,
+    alt: 'Prateleiras altas de livros antigos com escada de madeira',
+    descricao: 'Leituras e livros da Biblioteca sobre o tema.',
+  },
+  comentarios: {
+    src: CAPA_COMENTARIOS,
+    alt: 'Mestre ensinando discípulos sentados, com pergaminhos abertos',
+    descricao: 'Comentários clássicos que já existem no Dalet, com crédito.',
+  },
+  assuntos: {
+    src: CAPA_ASSUNTOS,
+    alt: 'Luz sobre rio e árvores na criação, em pintura clássica',
+    descricao: 'Assuntos e temas relacionados para continuar o estudo.',
+  },
+  notas: {
+    src: CAPA_NOTAS,
+    alt: 'Caderno fechado com pena e tinteiro sobre mesa de madeira',
+    descricao: 'Suas anotações guardadas neste aparelho.',
+  },
+  ferramentas: {
+    src: CAPA_FERRAMENTAS,
+    alt: 'Pergaminho aberto com lupa sobre mesa de estudo',
+    descricao: 'Ferramentas do Dalet para aprofundar a pergunta.',
+  },
+};
+
 export interface BuscaUniversalViewProps {
   consultaInicial?: string;
   autoFocus?: boolean;
@@ -64,6 +142,17 @@ export interface BuscaUniversalViewProps {
   onVerTodosEspecializado?: (chip: BuscaChip, consulta: string) => void;
   /** Avisa a página quando há consulta (Descobrir esconde as abas). */
   onConsultaChange?: (consulta: string) => void;
+  /**
+   * Painel de resposta à pergunta, composto por quem monta a busca
+   * (a busca não importa o Assistente; a entrada compõe). Recebe a
+   * pergunta, o contador do Enter e o aviso para registrar recente.
+   * Sem ele, pergunta cai no botão explícito de IA de sempre.
+   */
+  renderRespostaPergunta?: (
+    pergunta: string,
+    responderAgora: number,
+    aoResponder: (pergunta: string) => void,
+  ) => ReactNode;
 }
 
 export function BuscaUniversalView({
@@ -73,6 +162,7 @@ export function BuscaUniversalView({
   onPerguntarIA,
   onVerTodosEspecializado,
   onConsultaChange,
+  renderRespostaPergunta,
 }: BuscaUniversalViewProps) {
   const [consulta, setConsulta] = useState(consultaInicial);
   const [chip, setChip] = useState<BuscaChip>('tudo');
@@ -89,8 +179,11 @@ export function BuscaUniversalView({
     (item) => item.id === 'tudo' || grupoBuscaVisivelNoModo(item.id, modo),
   );
   const [carregandoMais, setCarregandoMais] = useState(false);
+  // Enter numa pergunta incrementa: o painel responde sem novo toque.
+  const [responderAgora, setResponderAgora] = useState(0);
   const [semMaisVersiculos, setSemMaisVersiculos] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const raizRef = useRef<HTMLDivElement | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const sequenciaRef = useRef(0);
 
@@ -183,8 +276,57 @@ export function BuscaUniversalView({
     return separarResultadosBuscaDoModo(todos, DALET_MODULES, modo);
   }, [resposta, versiculosExtras, modo]);
 
+  // Fidelidade à pergunta (21 dez 2026): pergunta identificada
+  // responde primeiro; os resultados viram exploração depois.
+  // Termo/referência/código continua sendo busca comum.
+  const classificacao = useMemo(
+    () =>
+      classificarConsultaBusca(consulta, {
+        direto: resultadoDireto(consulta.trim()) !== null,
+      }),
+    [consulta],
+  );
+  const ehPergunta =
+    classificacao.tipo === 'pergunta' && Boolean(renderRespostaPergunta);
+  // Uma vez pergunta, o painel fica montado (oculto na busca comum)
+  // para o seguimento não perder a conversa ao apagar e redigitar.
+  const [conversaIniciada, setConversaIniciada] = useState(false);
+  useEffect(() => {
+    if (ehPergunta) setConversaIniciada(true);
+  }, [ehPergunta]);
+
+  // Capítulos reais da página da pergunta para a barra de sumário:
+  // só entra área com resultado que abre neste modo, com a contagem
+  // verdadeira; o convite ao Estudo vira capítulo próprio.
+  const capitulosExplorar = (resposta?.grupos ?? [])
+    .map(({ grupo, resultados, temMais }) => {
+      const doGrupo =
+        grupo.id === 'biblia'
+          ? [...resultados, ...versiculosExtras]
+          : resultados;
+      const abrem = separarResultadosBuscaDoModo(
+        doGrupo,
+        DALET_MODULES,
+        modo,
+      ).abrem.length;
+      return { grupo, abrem, temMais };
+    })
+    .filter((capitulo) => capitulo.abrem > 0);
+  const irParaCapitulo = (ancora: string) => {
+    raizRef.current
+      ?.querySelector(`[data-pergunta-ancora="${ancora}"]`)
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   const enviar = (event: FormEvent) => {
     event.preventDefault();
+    // Enter numa pergunta responde a pergunta — não abre o primeiro
+    // resultado da busca como se ela fosse um termo.
+    if (ehPergunta) {
+      setRecentes(registrarRecente(consulta));
+      setResponderAgora((atual) => atual + 1);
+      return;
+    }
     // Enter abre o primeiro resultado que abre neste modo; nunca
     // ativa o Estudo sozinho — isso é toque explícito no convite.
     const primeiro = separados.abrem[0];
@@ -226,7 +368,7 @@ export function BuscaUniversalView({
     (simples ? separados.abrem.length <= 3 : total <= 3);
 
   return (
-    <div className="min-w-0 space-y-4">
+    <div ref={raizRef} className="min-w-0 space-y-4">
       <form onSubmit={enviar} role="search" aria-label="Buscar em todo o Dalet">
         <div className="relative min-w-0">
           <Search
@@ -240,8 +382,8 @@ export function BuscaUniversalView({
             onChange={(event) => setConsulta(event.target.value)}
             placeholder={
               simples
-                ? 'Palavra, passagem, pessoa, leitura… Ex.: graça · Romanos 8:1'
-                : 'Palavra, assunto, pessoa, lugar, Jo 3:16, H7225…'
+                ? 'Palavra, passagem, pessoa ou pergunta… Ex.: quem foi Jesus?'
+                : 'Palavra, assunto, pessoa, Jo 3:16, H7225 ou pergunta…'
             }
             aria-label="Buscar em todo o Dalet Estudos"
             autoComplete="off"
@@ -329,7 +471,7 @@ export function BuscaUniversalView({
         </p>
       )}
 
-      {buscandoTexto && sugestoes.length > 0 && (
+      {buscandoTexto && !ehPergunta && sugestoes.length > 0 && (
         <div className="flex flex-wrap gap-1.5" aria-label="Sugestões">
           {sugestoes.map((sugestao) => (
             <button
@@ -344,17 +486,183 @@ export function BuscaUniversalView({
         </div>
       )}
 
+      {ehPergunta && (
+        <>
+          {/* Cabeçalho da revista: mesmo modelo de DALET |
+              GENEALOGIAS — título serifado central entre filetes. */}
+          <div className="border-y-2 border-[var(--dalet-olive-950)] px-1 py-4 text-center">
+            <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-[var(--dalet-gold-700)]">
+              Revista eletrônica de estudos bíblicos
+            </p>
+            <h2 className="mt-1 font-serif text-[32px] font-semibold leading-tight tracking-tight text-[var(--dalet-olive-950)] sm:text-[44px]">
+              DALET{' '}
+              <span className="text-[var(--dalet-gold-700)]">|</span>{' '}
+              PERGUNTAS
+            </h2>
+            <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
+              Sua pergunta respondida a partir do texto bíblico e dos
+              comentários que já existem no Dalet, com fontes e selo —
+              e, depois, os caminhos para explorar e conferir.
+            </p>
+          </div>
+
+          {/* Barra escura de sumário, como nas Genealogias: a
+              pergunta é a manchete e cada capítulo leva ao trecho
+              real da página, com a contagem verdadeira. */}
+          <nav
+            aria-label="Sumário desta página"
+            className="min-w-0 overflow-hidden rounded-2xl border border-[#3A2E18] bg-[#14100A]"
+          >
+            <div className="p-5 sm:p-6">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#DFB85C]">
+                Nesta página · sumário
+              </p>
+              <h3 className="mt-1 font-serif text-[26px] font-semibold leading-tight text-[#F5EBD0] [overflow-wrap:anywhere] sm:text-[32px]">
+                {consulta.trim()}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#C9B98F]">
+                Pergunta identificada: a resposta vem primeiro; abaixo,
+                resultados para explorar no Dalet, sem substituir a
+                resposta.
+              </p>
+              <ol className="mt-4 divide-y divide-white/10">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => irParaCapitulo('resposta')}
+                    className="grid w-full min-w-0 grid-cols-[40px_1fr_auto] items-baseline gap-3 py-3 text-left cursor-pointer"
+                  >
+                    <span className="font-serif text-[19px] font-semibold tabular-nums text-[#DFB85C]">
+                      01
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-serif text-[17px] font-semibold leading-snug text-[#F5EBD0]">
+                        Resposta
+                      </span>
+                      <span className="mt-0.5 block text-sm leading-relaxed text-[#C9B98F]">
+                        O artigo principal, com fontes, selo e limite
+                        honesto.
+                      </span>
+                    </span>
+                    <span aria-hidden="true" className="text-[#DFB85C]">
+                      →
+                    </span>
+                  </button>
+                </li>
+                {capitulosExplorar.map((capitulo, indice) => (
+                  <li key={capitulo.grupo.id}>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        irParaCapitulo(`grupo-${capitulo.grupo.id}`)
+                      }
+                      className="grid w-full min-w-0 grid-cols-[40px_1fr_auto] items-baseline gap-3 py-3 text-left cursor-pointer"
+                    >
+                      <span className="font-serif text-[19px] font-semibold tabular-nums text-[#DFB85C]">
+                        {String(indice + 2).padStart(2, '0')}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block font-serif text-[17px] font-semibold leading-snug text-[#F5EBD0]">
+                          Explorar · {capitulo.grupo.rotulo}
+                        </span>
+                        <span className="mt-0.5 block text-sm leading-relaxed text-[#C9B98F]">
+                          {CAPAS_GRUPO[capitulo.grupo.id].descricao}{' '}
+                          {capitulo.abrem}
+                          {capitulo.temMais &&
+                          capitulo.grupo.id === 'biblia' &&
+                          !semMaisVersiculos
+                            ? '+'
+                            : ''}{' '}
+                          {capitulo.abrem === 1
+                            ? 'resultado'
+                            : 'resultados'}
+                          .
+                        </span>
+                      </span>
+                      <span aria-hidden="true" className="text-[#DFB85C]">
+                        →
+                      </span>
+                    </button>
+                  </li>
+                ))}
+                {recursosBusca.conviteEstudo &&
+                  separados.conviteEstudo.length > 0 && (
+                    <li>
+                      <button
+                        type="button"
+                        onClick={() => irParaCapitulo('modo-estudo')}
+                        className="grid w-full min-w-0 grid-cols-[40px_1fr_auto] items-baseline gap-3 py-3 text-left cursor-pointer"
+                      >
+                        <span className="font-serif text-[19px] font-semibold tabular-nums text-[#DFB85C]">
+                          {String(capitulosExplorar.length + 2).padStart(
+                            2,
+                            '0',
+                          )}
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block font-serif text-[17px] font-semibold leading-snug text-[#F5EBD0]">
+                            Explorar · No Modo Estudo
+                          </span>
+                          <span className="mt-0.5 block text-sm leading-relaxed text-[#C9B98F]">
+                            {separados.conviteEstudo.length}{' '}
+                            {separados.conviteEstudo.length === 1
+                              ? 'resultado avançado'
+                              : 'resultados avançados'}{' '}
+                            nas ferramentas de estudo.
+                          </span>
+                        </span>
+                        <span aria-hidden="true" className="text-[#DFB85C]">
+                          →
+                        </span>
+                      </button>
+                    </li>
+                  )}
+                {capitulosExplorar.length === 0 && (
+                  <li className="grid grid-cols-[40px_1fr] items-baseline gap-3 py-3">
+                    <span className="font-serif text-[19px] font-semibold tabular-nums text-[#8A7A55]">
+                      02
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-serif text-[17px] font-semibold leading-snug text-[#C9B98F]">
+                        Explorar no Dalet
+                      </span>
+                      <span className="mt-0.5 block text-sm leading-relaxed text-[#8A7A55]">
+                        {buscando
+                          ? 'Buscando os caminhos para explorar…'
+                          : 'Nada encontrado para explorar; a resposta continua acima.'}
+                      </span>
+                    </span>
+                  </li>
+                )}
+              </ol>
+            </div>
+          </nav>
+        </>
+      )}
+
+      {conversaIniciada && renderRespostaPergunta && (
+        <div className={ehPergunta ? undefined : 'hidden'}>
+          {renderRespostaPergunta(consulta.trim(), responderAgora, (pergunta) =>
+            setRecentes(registrarRecente(pergunta)),
+          )}
+        </div>
+      )}
+
       {buscandoTexto && (
         <div aria-live="polite" className="min-w-0 space-y-6">
-          <p className="text-sm text-[var(--dalet-ink-muted)]" role="status">
-            {buscando
-              ? 'Buscando no Dalet…'
-              : total > 0
-                ? simples && separados.conviteEstudo.length > 0
-                  ? `${separados.abrem.length} ${separados.abrem.length === 1 ? 'resultado para abrir agora' : 'resultados para abrir agora'} e ${separados.conviteEstudo.length} no Modo Estudo para “${consulta.trim()}”`
-                  : `${total} ${total === 1 ? 'resultado' : 'resultados'} no Dalet para “${consulta.trim()}”`
-                : `Nada no Dalet para “${consulta.trim()}”`}
-          </p>
+          {/* Na pergunta, quem diz isso é o sumário escuro acima;
+              repetir aqui seria a mesma frase duas vezes na tela. */}
+          {!ehPergunta && (
+            <p className="text-sm text-[var(--dalet-ink-muted)]" role="status">
+              {buscando
+                ? 'Buscando no Dalet…'
+                : total > 0
+                  ? simples && separados.conviteEstudo.length > 0
+                    ? `${separados.abrem.length} ${separados.abrem.length === 1 ? 'resultado para abrir agora' : 'resultados para abrir agora'} e ${separados.conviteEstudo.length} no Modo Estudo para “${consulta.trim()}”`
+                    : `${total} ${total === 1 ? 'resultado' : 'resultados'} no Dalet para “${consulta.trim()}”`
+                  : `Nada no Dalet para “${consulta.trim()}”`}
+            </p>
+          )}
 
           {resposta && resposta.fontes.indice === 'erro' && (
             <p className="rounded-2xl border border-[var(--dalet-gold-300)] bg-[var(--dalet-gold-100)] p-4 text-sm text-[var(--dalet-ink-muted)]">
@@ -373,6 +681,25 @@ export function BuscaUniversalView({
               </p>
             )}
 
+          {ehPergunta && total > 0 && (
+            <div
+              data-pergunta-ancora="explorar"
+              className="scroll-mt-24 border-t-2 border-[var(--dalet-olive-950)] pt-5 text-center"
+            >
+              <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-[var(--dalet-gold-700)]">
+                Depois da resposta
+              </p>
+              <h3 className="mt-1 font-serif text-[30px] font-semibold leading-tight text-[var(--dalet-olive-950)] sm:text-[36px]">
+                Explorar no Dalet
+              </h3>
+              <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
+                {total} {total === 1 ? 'resultado' : 'resultados'} para
+                conferir e continuar o estudo, área por área — sem
+                substituir a resposta acima.
+              </p>
+            </div>
+          )}
+
           {resposta?.grupos.map(({ grupo, resultados, temMais }) => {
             const expandido = expandidos.has(grupo.id);
             const doGrupo =
@@ -390,28 +717,91 @@ export function BuscaUniversalView({
             const visiveis = expandido
               ? todos
               : todos.slice(0, MOSTRAR_POR_GRUPO);
+            const capa = CAPAS_GRUPO[grupo.id];
             return (
-              <section key={grupo.id} aria-label={grupo.rotulo} className="space-y-2">
-                <div className="flex flex-wrap items-end justify-between gap-2">
-                  <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">
-                    {grupo.rotulo}
-                  </h3>
-                  <span className="text-xs text-[var(--dalet-ink-subtle)]">
-                    {todos.length}
-                    {temMais && grupo.id === 'biblia' && !semMaisVersiculos ? '+' : ''}{' '}
-                    {todos.length === 1 ? 'resultado' : 'resultados'}
-                  </span>
-                </div>
-                <ul className="divide-y divide-[var(--dalet-border)] rounded-3xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)]">
+              <section
+                key={grupo.id}
+                aria-label={grupo.rotulo}
+                data-pergunta-ancora={`grupo-${grupo.id}`}
+                className={
+                  ehPergunta
+                    ? 'min-w-0 scroll-mt-24 overflow-hidden rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] shadow-sm'
+                    : 'space-y-2'
+                }
+              >
+                {ehPergunta && (
+                  <img
+                    src={capa.src}
+                    alt={capa.alt}
+                    width={960}
+                    height={540}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-36 w-full object-cover sm:h-52"
+                  />
+                )}
+                <div
+                  className={
+                    ehPergunta ? 'min-w-0 space-y-3 p-5 sm:p-6' : 'space-y-2'
+                  }
+                >
+                  <div className="min-w-0">
+                    {ehPergunta && (
+                      <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[var(--dalet-gold-700)]">
+                        Explorar ·{' '}
+                        {todos.length}
+                        {temMais && grupo.id === 'biblia' && !semMaisVersiculos
+                          ? '+'
+                          : ''}{' '}
+                        {todos.length === 1 ? 'resultado' : 'resultados'}
+                      </p>
+                    )}
+                    <div className="flex flex-wrap items-end justify-between gap-2">
+                      <h3
+                        className={
+                          ehPergunta
+                            ? 'mt-1 font-serif text-[26px] font-semibold leading-tight text-[var(--dalet-olive-950)] sm:text-[30px]'
+                            : 'font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]'
+                        }
+                      >
+                        {grupo.rotulo}
+                      </h3>
+                      {!ehPergunta && (
+                        <span className="text-xs text-[var(--dalet-ink-subtle)]">
+                          {todos.length}
+                          {temMais && grupo.id === 'biblia' && !semMaisVersiculos ? '+' : ''}{' '}
+                          {todos.length === 1 ? 'resultado' : 'resultados'}
+                        </span>
+                      )}
+                    </div>
+                    {ehPergunta && (
+                      <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
+                        {capa.descricao}
+                      </p>
+                    )}
+                  </div>
+                  <ul
+                    className={
+                      ehPergunta
+                        ? 'divide-y divide-[var(--dalet-border)]'
+                        : 'divide-y divide-[var(--dalet-border)] rounded-3xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)]'
+                    }
+                  >
                   {visiveis.map((resultado) => (
                     <li key={resultado.id}>
                       <button
                         type="button"
                         onClick={() => abrir(resultado)}
-                        className="flex min-h-[56px] w-full min-w-0 items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-black/[0.03] active:bg-black/[0.05]"
+                        className={`flex min-h-[56px] w-full min-w-0 items-start gap-3 py-3 text-left transition-colors hover:bg-black/[0.03] active:bg-black/[0.05] ${ehPergunta ? 'px-1' : 'px-4'}`}
                       >
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-base font-semibold text-[var(--dalet-ink)]">
+                          <span
+                            className={
+                              ehPergunta
+                                ? 'block truncate font-serif text-[18px] font-semibold leading-snug text-[var(--dalet-ink)]'
+                                : 'block truncate text-base font-semibold text-[var(--dalet-ink)]'
+                            }
+                          >
                             {resultado.titulo}
                           </span>
                           {resultado.subtitulo && (
@@ -470,6 +860,7 @@ export function BuscaUniversalView({
                           : 'Abrir no Dicionário Strong'}
                       </button>
                     )}
+                  </div>
                 </div>
               </section>
             );
@@ -477,9 +868,28 @@ export function BuscaUniversalView({
 
           {recursosBusca.conviteEstudo &&
             separados.conviteEstudo.length > 0 && (
-              <section aria-label="No Modo Estudo" className="space-y-2">
+              <section
+                aria-label="No Modo Estudo"
+                data-pergunta-ancora="modo-estudo"
+                className={
+                  ehPergunta
+                    ? 'min-w-0 scroll-mt-24 space-y-3 rounded-2xl border border-dashed border-[var(--dalet-gold-600)] bg-[var(--dalet-surface)] p-5 shadow-sm sm:p-6'
+                    : 'space-y-2'
+                }
+              >
+                {ehPergunta && (
+                  <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[var(--dalet-gold-700)]">
+                    Explorar · ferramentas de estudo
+                  </p>
+                )}
                 <div className="flex flex-wrap items-end justify-between gap-2">
-                  <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">
+                  <h3
+                    className={
+                      ehPergunta
+                        ? 'font-serif text-[26px] font-semibold leading-tight text-[var(--dalet-olive-950)] sm:text-[30px]'
+                        : 'font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]'
+                    }
+                  >
                     No Modo Estudo
                   </h3>
                   <span className="text-xs text-[var(--dalet-ink-subtle)]">
@@ -496,7 +906,13 @@ export function BuscaUniversalView({
                   resultado exato e fica salvo neste aparelho; você pode
                   voltar ao simples quando quiser.
                 </p>
-                <ul className="divide-y divide-[var(--dalet-border)] rounded-3xl border border-dashed border-[var(--dalet-gold-600)] bg-[var(--dalet-surface)]">
+                <ul
+                  className={
+                    ehPergunta
+                      ? 'divide-y divide-[var(--dalet-border)]'
+                      : 'divide-y divide-[var(--dalet-border)] rounded-3xl border border-dashed border-[var(--dalet-gold-600)] bg-[var(--dalet-surface)]'
+                  }
+                >
                   {(conviteExpandido
                     ? separados.conviteEstudo
                     : separados.conviteEstudo.slice(0, MOSTRAR_POR_GRUPO)
@@ -547,7 +963,7 @@ export function BuscaUniversalView({
               </section>
             )}
 
-          {!buscando && (
+          {!buscando && !ehPergunta && (
             <div className="rounded-3xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5">
               <p className="text-base leading-relaxed text-[var(--dalet-ink-muted)]">
                 {total === 0

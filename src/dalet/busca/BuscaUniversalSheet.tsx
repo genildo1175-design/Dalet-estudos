@@ -10,6 +10,7 @@ import type { DaletDestino } from '../core/destinos';
 import { useModoApp } from '../core/modoApp';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { ASSISTANT_PREFILL_KEY } from '../assistant/contracts';
+import type { ReactNode } from 'react';
 import type { DaletModuleId } from '../types/navigation';
 import { BuscaUniversalView } from './BuscaUniversalView';
 import type { BuscaChip } from './buscaUniversalService';
@@ -25,6 +26,12 @@ export interface BuscaUniversalSheetProps {
    * da leitura). Devolva true se tratou; senão navega normal.
    */
   onDestinoLocal?: (destino: BuscaDestino) => boolean;
+  /** Painel de resposta à pergunta, composto pela entrada (Leitor). */
+  renderRespostaPergunta?: (
+    pergunta: string,
+    responderAgora: number,
+    aoResponder: (pergunta: string) => void,
+  ) => ReactNode;
 }
 
 export function BuscaUniversalSheet({
@@ -33,6 +40,7 @@ export function BuscaUniversalSheet({
   consultaInicial = '',
   onNavigateModule,
   onDestinoLocal,
+  renderRespostaPergunta,
 }: BuscaUniversalSheetProps) {
   const { modo } = useModoApp();
   const abrirDestino = (destino: BuscaDestino) => {
@@ -81,6 +89,7 @@ export function BuscaUniversalSheet({
           onAbrirDestino={abrirDestino}
           onPerguntarIA={perguntarIA}
           onVerTodosEspecializado={verTodosEspecializado}
+          renderRespostaPergunta={renderRespostaPergunta}
         />
       )}
     </DaletBottomSheet>
