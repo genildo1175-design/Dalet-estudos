@@ -1,0 +1,160 @@
+/* Visual revista digital da Minha Biblioteca (20 dez 2026, modelo da
+ * imagem de referência de Genildo e padrão das Genealogias): barra
+ * escura arredondada de sumário, cabeçalho editorial serifado com
+ * filetes, busca em pílula branca com círculo verde e cartões claros
+ * de cantos generosos. SÓ visual, isolado sob .dalet-mb-revista —
+ * nenhuma função, destino, dado, nível ou persistência muda. A
+ * lateral verde e a barra superior da casca ficam como estão.
+ * Cores de texto/fundo dos cartões usam as variáveis do tema (claro,
+ * linho, escuro, preto e painéis coloridos seguem legíveis); a barra
+ * do sumário e a pílula de busca são fixas como na referência. */
+
+.dalet-mb-revista {
+  --mb-barra: #1c2a17;
+  --mb-barra-clara: #2c4423;
+  --mb-dourado: #c69b3a;
+  --mb-dourado-claro: #e8c476;
+  --mb-creme: #f7f1e3;
+}
+
+/* Barra escura arredondada de sumário (abas reais da Biblioteca em
+   Favoritos/Minha leitura/Histórico; faixa do Caderno em Anotações). */
+.dalet-mb-revista .mb-sumario {
+  background: linear-gradient(180deg, var(--mb-barra-clara), var(--mb-barra));
+  border: 1px solid rgba(198, 155, 58, 0.4);
+  border-radius: 999px;
+  box-shadow: 0 14px 32px rgba(16, 43, 20, 0.28);
+  color: var(--mb-creme);
+}
+.dalet-mb-revista .mb-sumario-rotulo {
+  font-family: var(--dalet-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--mb-dourado-claro);
+  white-space: nowrap;
+}
+.dalet-mb-revista .mb-sumario-texto {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(247, 241, 227, 0.88);
+  white-space: nowrap;
+}
+.dalet-mb-revista nav.mb-sumario button {
+  color: rgba(247, 241, 227, 0.88);
+  background: transparent;
+}
+.dalet-mb-revista nav.mb-sumario button:hover {
+  color: #ffffff;
+}
+.dalet-mb-revista nav.mb-sumario button[aria-current='page'] {
+  background: var(--mb-dourado-claro);
+  color: var(--mb-barra);
+}
+
+/* Cabeçalho editorial: filete, selo em caixa-alta espaçada, manchete
+   serifada centrada e faixa de imagem da casa de cada página. */
+.dalet-mb-revista .mb-filete {
+  height: 2px;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--dalet-ink) 12%,
+    var(--dalet-ink) 88%,
+    transparent
+  );
+  opacity: 0.72;
+}
+.dalet-mb-revista .mb-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--dalet-gold-700);
+}
+.dalet-mb-revista .mb-manchete {
+  font-family: var(--dalet-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(2.35rem, 6vw, 3.9rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: center;
+  color: var(--dalet-olive-950);
+  overflow-wrap: break-word;
+}
+.dalet-mb-revista .mb-subtitulo {
+  text-align: center;
+  margin-inline: auto;
+}
+.dalet-mb-revista .mb-imagem {
+  display: block;
+  width: 100%;
+  height: clamp(104px, 18vw, 168px);
+  object-fit: cover;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(198, 155, 58, 0.35);
+  box-shadow: 0 14px 32px rgba(16, 43, 20, 0.2);
+}
+
+/* Busca em pílula branca com círculo verde de lupa à direita, como na
+   referência. O círculo é desenho do próprio campo (a busca segue ao
+   digitar, sem botão novo); no Caderno, o botão real de limpar cai
+   sobre o círculo e continua funcionando. */
+.dalet-mb-revista input[type='search'] {
+  min-height: 52px;
+  border-radius: 999px;
+  border: 1px solid #e3d9be;
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%232c4a24'/%3E%3Ccircle cx='17.5' cy='17.5' r='6' fill='none' stroke='%23f7f1e3' stroke-width='2.4'/%3E%3Cpath d='M22 22 L27 27' stroke='%23f7f1e3' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+  background-size: 40px 40px;
+  padding-right: 3.6rem;
+  color: #1c2a17;
+  box-shadow: 0 10px 26px rgba(16, 43, 20, 0.14);
+}
+.dalet-mb-revista input[type='search']::placeholder {
+  color: #6b7268;
+}
+.dalet-mb-revista input[type='search'] + button {
+  right: 6px;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  color: var(--mb-creme);
+}
+.dalet-mb-revista input[type='search'] + button:hover {
+  background: rgba(247, 241, 227, 0.18);
+  color: #ffffff;
+}
+
+/* Demais campos no mesmo desenho editorial, sem mudar comportamento. */
+.dalet-mb-revista select,
+.dalet-mb-revista input[type='text'],
+.dalet-mb-revista input[type='number'],
+.dalet-mb-revista input[type='date'] {
+  border-radius: 999px;
+}
+.dalet-mb-revista textarea {
+  border-radius: 1rem;
+}
+
+/* Cartões claros de cantos generosos: vale para os cartões que as
+   quatro páginas já têm (seção/artigo/item/bloco com fundo de
+   superfície), sem criar cartão novo nem esconder conteúdo. */
+.dalet-mb-revista
+  :is(section, article, li, div)[class*='bg-[var(--dalet-surface)]']:not(
+    .mb-sumario
+  ) {
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 28px rgba(16, 43, 20, 0.1);
+}
+
+/* Títulos de seção e de cartão em serifada editorial. */
+.dalet-mb-revista h3,
+.dalet-mb-revista h4 {
+  font-family: var(--dalet-font-display, 'Cormorant Garamond', Georgia, serif);
+}
