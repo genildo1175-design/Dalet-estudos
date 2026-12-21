@@ -23,6 +23,7 @@ const CATALOG_PANELS: Record<
     () => import('./panels/ConcordanciaPanel'),
   ),
   'catalogo:strong': lazy(() => import('./panels/StrongPanel')),
+  'catalogo:nomes-biblicos': lazy(() => import('./panels/NomesPanel')),
   'catalogo:ficha-palavra': lazy(
     () => import('./panels/FichaPalavraPanel'),
   ),
