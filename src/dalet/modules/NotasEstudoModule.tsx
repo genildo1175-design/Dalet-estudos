@@ -3,8 +3,6 @@ import { abrirPorId, abrirVersiculo } from '../core/destinos';
 import { useModoApp } from '../core/modoApp';
 import {
   CADERNO_MODELOS,
-  CADERNO_TIPOS,
-  CADERNO_TIPOS_SIMPLES,
   CADERNO_TIPO_LABELS,
   buscarEntradas,
   carregarCaderno,
@@ -28,6 +26,20 @@ import {
   CadernoLugaresLista,
   CadernoTextoFormatado,
 } from '../components/caderno/CadernoTextoFormatado';
+import {
+  alternarSelecaoAnotacoes,
+  alternarSelecaoVisiveisAnotacoes,
+  ANOTACOES_PREFS_STORAGE_KEY,
+  exportarAnotacoesJSON,
+  exportarAnotacoesMarkdown,
+  NIVEIS_ANOTACOES,
+  organizarAnotacoesEmLote,
+  parseAnotacoesPrefs,
+  tiposDoNivel,
+  type AnotacoesPrefs,
+  type NivelAnotacoes,
+} from '../minha-biblioteca/anotacoesOrganizacao';
+import { AnotacoesProfessor } from '../minha-biblioteca/AnotacoesProfessor';
 
 function formatDate(iso: string): string {
   const date = new Date(iso);
@@ -43,6 +55,13 @@ function excerpt(body: string, max = 160): string {
 }
 
 /**
+ * Anotações nos três níveis (Minha Biblioteca profissional, lote
+ * 3, 20 dez 2026): Básico enxuto, Estudante com organização e
+ * seleção múltipla, Professor com projetos, relações, referências
+ * vinculadas, fontes registradas, modelos do usuário e exportações
+ * de conjunto — sobre o Caderno existente, sem duplicar base nem
+ * editor. Nível e ordenação persistem neste aparelho.
+ *
  * Caderno de Anotações reformulado (17 dez 2026): base única
  * (`dalet_caderno_v1`) para Modo Simples e Modo Estudo. O Simples
  * mostra o essencial (anotação, destaque, favorito, devocional,
@@ -61,11 +80,34 @@ export default function NotasEstudoModule({
   const { modo } = useModoApp();
   const modoEstudo = modo === 'estudo';
   const [base, setBase] = useState<CadernoBase>(() => carregarCaderno());
+  const [prefs, setPrefs] = useState<AnotacoesPrefs>(() => {
+    let bruto: string | null = null;
+    try {
+      bruto = window.localStorage.getItem(ANOTACOES_PREFS_STORAGE_KEY);
+    } catch {
+      bruto = null;
+    }
+    return parseAnotacoesPrefs(bruto, {
+      nivel: modo === 'estudo' ? 'estudante' : 'basico',
+      ordenacao: 'recentes',
+    });
+  });
+  const nivel = prefs.nivel;
+  const ordem = prefs.ordenacao;
+  const comOrganizacao = nivel !== 'basico';
+  const professor = nivel === 'professor';
   const [search, setSearch] = useState('');
   const [tipoFiltro, setTipoFiltro] = useState<CadernoTipo | ''>('');
   const [pastaFiltro, setPastaFiltro] = useState('');
   const [etiquetaFiltro, setEtiquetaFiltro] = useState('');
-  const [ordem, setOrdem] = useState('recentes');
+  const [projetoFiltro, setProjetoFiltro] = useState('');
+  const [selecionados, setSelecionados] = useState<ReadonlySet<string>>(
+    new Set(),
+  );
+  const [lotePasta, setLotePasta] = useState('');
+  const [loteEtiqueta, setLoteEtiqueta] = useState('');
+  const [loteProjeto, setLoteProjeto] = useState('');
+  const [confirmarLixeiraLote, setConfirmarLixeiraLote] = useState(false);
   const [somenteFixados, setSomenteFixados] = useState(false);
   const [verLixeira, setVerLixeira] = useState(false);
   const [editando, setEditando] = useState<CadernoEntrada | null>(null);
@@ -76,7 +118,31 @@ export default function NotasEstudoModule({
   const [novaEtiqueta, setNovaEtiqueta] = useState('');
   const importarRef = useRef<HTMLInputElement>(null);
 
-  const tiposVisiveis = modoEstudo ? CADERNO_TIPOS : CADERNO_TIPOS_SIMPLES;
+  const tiposVisiveis = tiposDoNivel(nivel);
+
+  function gravarPrefs(nova: AnotacoesPrefs) {
+    setPrefs(nova);
+    try {
+      window.localStorage.setItem(
+        ANOTACOES_PREFS_STORAGE_KEY,
+        JSON.stringify(nova),
+      );
+    } catch {
+      // Preferência não gravada não bloqueia o Caderno.
+    }
+  }
+
+  function mudarNivel(novo: NivelAnotacoes) {
+    gravarPrefs({ ...prefs, nivel: novo });
+    if (novo === 'basico') {
+      setTipoFiltro('');
+      setPastaFiltro('');
+      setEtiquetaFiltro('');
+      setProjetoFiltro('');
+      setSelecionados(new Set());
+    }
+    if (novo !== 'professor') setProjetoFiltro('');
+  }
 
   function gravar(nova: CadernoBase, mensagem?: string) {
     if (!salvarCaderno(nova)) {
@@ -129,8 +195,11 @@ export default function NotasEstudoModule({
       ordem,
       somenteFixados,
       somenteLixeira: verLixeira,
-    }).filter((e) => modoEstudo || CADERNO_TIPOS_SIMPLES.includes(e.tipo)),
-    [base, search, tipoFiltro, pastaFiltro, etiquetaFiltro, ordem, somenteFixados, verLixeira, modoEstudo],
+      projetoId: professor ? projetoFiltro : '',
+    }).filter((e) => tiposVisiveis.includes(e.tipo)),
+    // tiposVisiveis deriva do nível.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [base, search, tipoFiltro, pastaFiltro, etiquetaFiltro, ordem, somenteFixados, verLixeira, nivel, professor, projetoFiltro],
   );
 
   const stats = useMemo(() => estatisticasCaderno(base), [base]);
@@ -287,8 +356,33 @@ export default function NotasEstudoModule({
             : 'Suas anotações, devocionais, orações e versículos marcados num lugar só, ligados ao texto bíblico.'}
         </p>
         <p className="max-w-2xl text-xs leading-relaxed text-[var(--dalet-ink-subtle)]">
-          Fica salvo neste aparelho. Exporte uma cópia para não perder.
-          A sincronização na nuvem ainda não está disponível.
+          Fica salvo neste aparelho, sem conta e sem sincronização.
+          Exporte uma cópia para não perder.
+        </p>
+        <div
+          className="flex flex-wrap gap-2 pt-2"
+          role="group"
+          aria-label="Nível das Anotações"
+        >
+          {NIVEIS_ANOTACOES.map((n) => (
+            <button
+              key={n.id}
+              type="button"
+              aria-pressed={nivel === n.id}
+              onClick={() => mudarNivel(n.id)}
+              className={`min-h-[48px] cursor-pointer rounded-full border px-4 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                nivel === n.id
+                  ? 'border-[var(--dalet-gold-600)] bg-[var(--dalet-ivory)] text-[var(--dalet-olive-950)]'
+                  : 'border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink-muted)]'
+              }`}
+            >
+              {n.rotulo}
+            </button>
+          ))}
+        </div>
+        <p className="max-w-2xl text-sm text-[var(--dalet-ink-muted)]">
+          {NIVEIS_ANOTACOES.find((n) => n.id === nivel)?.descricao}{' '}
+          O nível fica guardado neste aparelho e continua ao reabrir.
         </p>
       </header>
       )}
@@ -301,6 +395,7 @@ export default function NotasEstudoModule({
 
       {editando ? (
         <CadernoEditor
+          completo={comOrganizacao}
           entrada={editando}
           projetos={projetos}
           outras={base.entradas.filter((e) => !e.excluidoEm && e.id !== editando.id)}
@@ -326,7 +421,7 @@ export default function NotasEstudoModule({
                   {`+ ${CADERNO_TIPO_LABELS[t]}`}
                 </DaletButton>
               ))}
-            {modoEstudo && ['sermao', 'aula', 'celula', 'artigo'].map((m) => (
+            {comOrganizacao && ['sermao', 'aula', 'celula', 'artigo'].map((m) => (
               <DaletButton key={m} variant="ghost" size="sm" onClick={() => novoModelo(m)}>
                 {`Modelo: ${rotuloModelo(m)}`}
               </DaletButton>
@@ -352,7 +447,10 @@ export default function NotasEstudoModule({
               ))}
             </select>
             <select aria-label="Ordenar" value={ordem}
-              onChange={(e) => setOrdem(e.target.value)}
+              onChange={(e) => gravarPrefs({
+                ...prefs,
+                ordenacao: e.target.value as AnotacoesPrefs['ordenacao'],
+              })}
               className="rounded-md border border-[var(--dalet-border-strong)] bg-[var(--dalet-ivory)] px-3 py-2 text-sm">
               <option value="recentes">Mais recentes</option>
               <option value="antigos">Mais antigos</option>
@@ -373,6 +471,7 @@ export default function NotasEstudoModule({
             </button>
           </div>
 
+          {comOrganizacao && (
           <section aria-label="Pastas e etiquetas"
             className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 space-y-3">
             <h3 className="font-dalet-display text-lg font-semibold text-[var(--dalet-olive-950)]">
@@ -457,8 +556,9 @@ export default function NotasEstudoModule({
               </p>
             )}
           </section>
+          )}
 
-          {modoEstudo && (
+          {comOrganizacao && (
             <div className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 space-y-3">
               <h3 className="font-dalet-display text-lg font-semibold text-[var(--dalet-olive-950)]">
                 Seu caderno em números
@@ -491,6 +591,147 @@ export default function NotasEstudoModule({
                 ))}
               </div>
             </div>
+          )}
+
+          {professor && (
+            <AnotacoesProfessor
+              base={base}
+              projetoFiltro={projetoFiltro}
+              onFiltrarProjeto={setProjetoFiltro}
+              onGravar={gravar}
+              onAbrirEntrada={(entrada) => setEditando(entrada)}
+              onNovaEntrada={(entrada) => setEditando(entrada)}
+              onAbrirVersiculo={(bookId, chapter, verse) =>
+                onNavigateModule(
+                  'leitura-biblica',
+                  abrirVersiculo(bookId, chapter, verse ?? undefined),
+                )}
+            />
+          )}
+
+          {comOrganizacao && !verLixeira && (
+            <section
+              aria-label="Seleção múltipla"
+              className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 space-y-3"
+            >
+              <h3 className="font-dalet-display text-lg font-semibold text-[var(--dalet-olive-950)]">
+                Seleção múltipla
+              </h3>
+              <p className="text-sm text-[var(--dalet-ink-muted)]">
+                Marque anotações na lista e organize várias de uma vez.
+                {selecionados.size > 0
+                  ? ` ${selecionados.size} selecionada(s).`
+                  : ' Nenhuma selecionada.'}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <DaletButton variant="subtle" size="sm" onClick={() =>
+                  setSelecionados(
+                    alternarSelecaoVisiveisAnotacoes(selecionados, visiveis),
+                  )}>
+                  Selecionar / limpar visíveis
+                </DaletButton>
+                <DaletButton variant="ghost" size="sm" onClick={() => {
+                  const alvo = visiveis.filter((e) => selecionados.has(e.id));
+                  if (alvo.length) baixarArquivo(
+                    'anotacoes-selecionadas.md',
+                    exportarAnotacoesMarkdown(alvo, 'Anotações selecionadas'),
+                    'text/markdown',
+                  );
+                }}>
+                  Exportar selecionadas (.md)
+                </DaletButton>
+                {professor && (
+                  <DaletButton variant="ghost" size="sm" onClick={() => {
+                    const alvo = visiveis.filter((e) => selecionados.has(e.id));
+                    if (alvo.length) baixarArquivo(
+                      'anotacoes-selecionadas.json',
+                      exportarAnotacoesJSON(alvo),
+                      'application/json',
+                    );
+                  }}>
+                    Exportar selecionadas (.json)
+                  </DaletButton>
+                )}
+              </div>
+              {selecionados.size > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  <input value={lotePasta} onChange={(e) => setLotePasta(e.target.value)}
+                    placeholder="Pasta para as selecionadas"
+                    aria-label="Pasta para as selecionadas"
+                    className="min-h-[48px] flex-1 basis-48 rounded-md border border-[var(--dalet-border-strong)] bg-[var(--dalet-ivory)] px-3 text-base" />
+                  <DaletButton variant="subtle" size="sm" onClick={() => {
+                    if (gravar(
+                      organizarAnotacoesEmLote(base, selecionados, { pasta: lotePasta.trim() }),
+                      'Pasta aplicada às selecionadas.',
+                    )) setLotePasta('');
+                  }}>
+                    Aplicar pasta
+                  </DaletButton>
+                  <input value={loteEtiqueta} onChange={(e) => setLoteEtiqueta(e.target.value)}
+                    placeholder="Etiqueta para acrescentar"
+                    aria-label="Etiqueta para acrescentar às selecionadas"
+                    className="min-h-[48px] flex-1 basis-48 rounded-md border border-[var(--dalet-border-strong)] bg-[var(--dalet-ivory)] px-3 text-base" />
+                  <DaletButton variant="subtle" size="sm" onClick={() => {
+                    const etiqueta = loteEtiqueta.trim().replace(/^#/, '');
+                    if (!etiqueta) return;
+                    if (gravar(
+                      organizarAnotacoesEmLote(base, selecionados, { etiqueta }),
+                      `Etiqueta #${etiqueta} acrescentada às selecionadas.`,
+                    )) setLoteEtiqueta('');
+                  }}>
+                    Acrescentar etiqueta
+                  </DaletButton>
+                  {professor && (
+                    <>
+                      <select aria-label="Projeto para as selecionadas"
+                        value={loteProjeto}
+                        onChange={(e) => setLoteProjeto(e.target.value)}
+                        className="min-h-[48px] flex-1 basis-48 rounded-md border border-[var(--dalet-border-strong)] bg-[var(--dalet-ivory)] px-3 text-base">
+                        <option value="">Escolha o projeto…</option>
+                        {projetos.map((projeto) => (
+                          <option key={projeto.id} value={projeto.id}>
+                            {projeto.titulo}
+                          </option>
+                        ))}
+                      </select>
+                      <DaletButton variant="subtle" size="sm" onClick={() => {
+                        if (!loteProjeto) return;
+                        gravar(
+                          organizarAnotacoesEmLote(base, selecionados, { projetoId: loteProjeto }),
+                          'Selecionadas ligadas ao projeto.',
+                        );
+                      }}>
+                        Ligar ao projeto
+                      </DaletButton>
+                    </>
+                  )}
+                  <DaletButton variant="ghost" size="sm" onClick={() =>
+                    gravar(
+                      organizarAnotacoesEmLote(base, selecionados, { fixado: true }),
+                      'Selecionadas fixadas no topo.',
+                    )}>
+                    Fixar selecionadas
+                  </DaletButton>
+                  <DaletButton variant="ghost" size="sm" onClick={() => {
+                    if (!confirmarLixeiraLote) {
+                      setConfirmarLixeiraLote(true);
+                      return;
+                    }
+                    if (gravar(
+                      organizarAnotacoesEmLote(base, selecionados, { lixeira: true }),
+                      'Selecionadas movidas para a lixeira. Você pode restaurar.',
+                    )) {
+                      setSelecionados(new Set());
+                      setConfirmarLixeiraLote(false);
+                    }
+                  }}>
+                    {confirmarLixeiraLote
+                      ? 'Confirmar mover para a lixeira?'
+                      : 'Mover selecionadas para a lixeira'}
+                  </DaletButton>
+                </div>
+              )}
+            </section>
           )}
 
           <div className="flex flex-wrap gap-2">
@@ -532,6 +773,20 @@ export default function NotasEstudoModule({
                   className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-5 space-y-2">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="space-y-1 min-w-0">
+                      {comOrganizacao && !verLixeira && (
+                        <label className="flex min-h-[48px] items-center gap-2 text-sm text-[var(--dalet-ink-muted)]">
+                          <input
+                            type="checkbox"
+                            checked={selecionados.has(e.id)}
+                            aria-label={`Selecionar ${e.titulo}`}
+                            onChange={() =>
+                              setSelecionados(
+                                alternarSelecaoAnotacoes(selecionados, e.id),
+                              )}
+                          />
+                          Selecionar
+                        </label>
+                      )}
                       <h3 className="font-dalet-display text-lg font-semibold text-[var(--dalet-olive-950)]">
                         {e.fixado ? '📌 ' : ''}{e.titulo}
                       </h3>
@@ -558,6 +813,20 @@ export default function NotasEstudoModule({
                       ) : null}
                     </div>
                   </div>
+                  {professor && (e.projetoId || e.ligacoes.length > 0 || e.extra.fonte || e.versoes.length > 0) && (
+                    <p className="text-xs text-[var(--dalet-ink-subtle)]">
+                      {e.projetoId
+                        ? `Projeto: ${projetos.find((x) => x.id === e.projetoId)?.titulo ?? 'projeto removido'}`
+                        : ''}
+                      {e.ligacoes.length > 0
+                        ? `${e.projetoId ? ' · ' : ''}${e.ligacoes.length} relação(ões)`
+                        : ''}
+                      {e.extra.fonte ? ` · Fonte: ${e.extra.fonte}` : ''}
+                      {e.versoes.length > 0
+                        ? ` · ${e.versoes.length} versão(ões) anterior(es)`
+                        : ''}
+                    </p>
+                  )}
                   {(e.tabelas.length > 0 || e.desenhos.length > 0) && (
                     <p className="text-xs text-[var(--dalet-ink-subtle)]">
                       {e.tabelas.length > 0
