@@ -47,6 +47,7 @@ import {
   CADERNO_STORAGE_KEY,
   CADERNO_TIPO_LABELS,
   sanearBase,
+  type CadernoColecao,
   type CadernoEntrada,
 } from '../core/cadernoBase';
 import {
@@ -233,7 +234,11 @@ interface ProgressoLeitura {
 }
 
 interface Retrato {
+  /** Todas as entradas, inclusive lixeira (organização preservada). */
   caderno: CadernoEntrada[];
+  pastasCaderno: string[];
+  etiquetasCaderno: string[];
+  colecoesCaderno: CadernoColecao[];
   favoritosLeitor: Array<{
     chave: string;
     bookId: string;
@@ -296,9 +301,8 @@ interface Retrato {
 }
 
 function retrato(storage: MinhaBibliotecaArmazenamentoLeitura): Retrato {
-  const caderno = sanearBase(lerJSON(storage, CADERNO_STORAGE_KEY)).entradas.filter(
-    (entrada) => !entrada.excluidoEm,
-  );
+  const baseCaderno = sanearBase(lerJSON(storage, CADERNO_STORAGE_KEY));
+  const caderno = baseCaderno.entradas;
 
   const favoritosBrutos = desembrulhar(
     lerFatiaLeitor(storage, 'dalet_reader_favorites_v1',
@@ -561,6 +565,9 @@ function retrato(storage: MinhaBibliotecaArmazenamentoLeitura): Retrato {
 
   return {
     caderno,
+    pastasCaderno: baseCaderno.pastas,
+    etiquetasCaderno: baseCaderno.etiquetas,
+    colecoesCaderno: baseCaderno.colecoes,
     favoritosLeitor,
     anotacoesLeitor,
     destaquesLeitor,
@@ -579,9 +586,57 @@ function retrato(storage: MinhaBibliotecaArmazenamentoLeitura): Retrato {
 /* ---------- montagem dos itens por submódulo ---------- */
 
 function itemBase(
-  parcial: Omit<MinhaBibliotecaItem, 'armazenamento'>,
+  parcial: Omit<
+    MinhaBibliotecaItem,
+    'armazenamento' | 'pasta' | 'etiquetas' | 'observacao' | 'colecoes'
+  > &
+    Partial<
+      Pick<
+        MinhaBibliotecaItem,
+        'pasta' | 'etiquetas' | 'observacao' | 'colecoes'
+      >
+    >,
 ): MinhaBibliotecaItem {
-  return { ...parcial, armazenamento: 'neste-aparelho' };
+  return {
+    pasta: '',
+    etiquetas: [],
+    observacao: '',
+    colecoes: [],
+    ...parcial,
+    armazenamento: 'neste-aparelho',
+  };
+}
+
+/** Prefixo da etiqueta que liga um favorito a uma coleção temática. */
+export const PREFIXO_ETIQUETA_COLECAO = 'colecao/';
+
+/**
+ * Organização guardada na entrada do Caderno: pasta, etiquetas
+ * comuns, observação (o corpo da entrada `favorito`) e nomes das
+ * coleções temáticas ligadas pela etiqueta `colecao/<slug>`.
+ */
+function organizacaoDeEntrada(
+  entrada: CadernoEntrada,
+  colecoes: CadernoColecao[],
+): Pick<MinhaBibliotecaItem, 'pasta' | 'etiquetas' | 'observacao' | 'colecoes'> {
+  const etiquetas: string[] = [];
+  const nomesColecoes: string[] = [];
+  for (const tag of entrada.tags) {
+    if (tag.startsWith(PREFIXO_ETIQUETA_COLECAO)) {
+      const registro = colecoes.find((c) => c.etiqueta === tag);
+      nomesColecoes.push(
+        registro?.nome ?? tag.slice(PREFIXO_ETIQUETA_COLECAO.length).replace(/-/g, ' '),
+      );
+    } else {
+      etiquetas.push(tag);
+    }
+  }
+  return {
+    pasta: entrada.pasta,
+    etiquetas,
+    observacao: entrada.corpo.trim(),
+    colecoes: nomesColecoes,
+  };
 }
 
 /** Mais recente primeiro; sem data vai para o fim, na ordem da fonte. */
@@ -624,6 +679,12 @@ function destinoEntradaCaderno(
     if (entrada.origem === 'dalet_commentary_favorites_v1') {
       return { moduleId: 'biblioteca-comentarios' };
     }
+    if (entrada.extra.ferramenta) {
+      const instrumento = DALET_HOME_INSTRUMENTS.find(
+        (i) => i.id === entrada.extra.ferramenta,
+      );
+      if (instrumento) return { moduleId: instrumento.moduleId };
+    }
   }
   return { moduleId: 'notas-estudo', destino: abrirNota(entrada.id) };
 }
@@ -631,6 +692,7 @@ function destinoEntradaCaderno(
 function itemEntradaCaderno(
   entrada: CadernoEntrada,
   submodulo: 'favoritos' | 'anotacoes',
+  colecoes: CadernoColecao[] = [],
 ): MinhaBibliotecaItem {
   const rotuloTipo = CADERNO_TIPO_LABELS[entrada.tipo];
   const apoio = trecho(entrada.corpo);
@@ -650,6 +712,9 @@ function itemEntradaCaderno(
     criadoEm: entrada.criadoEm || null,
     atualizadoEm: entrada.atualizadoEm || null,
     destino: destinoEntradaCaderno(entrada),
+    ...(submodulo === 'favoritos'
+      ? organizacaoDeEntrada(entrada, colecoes)
+      : {}),
   });
 }
 
@@ -665,9 +730,10 @@ interface ItemLegado {
  */
 function juntarComCaderno(
   legados: ItemLegado[],
-  entradas: CadernoEntrada[],
+  entradasTodas: CadernoEntrada[],
   submodulo: 'favoritos' | 'anotacoes',
 ): MinhaBibliotecaItem[] {
+  const entradas = entradasTodas.filter((entrada) => !entrada.excluidoEm);
   const legadoPorId = new Map(legados.map((l) => [l.legadoId, l.item]));
   const itens: MinhaBibliotecaItem[] = [];
   const legadosSubstituidos = new Set<string>();
@@ -754,17 +820,12 @@ function montarFavoritos(r: Retrato): MinhaBibliotecaItem[] {
     });
   }
 
-  const itens = juntarComCaderno(
-    legados,
-    r.caderno.filter((entrada) => entrada.tipo === 'favorito'),
-    'favoritos',
-  );
-
   for (const instrumentoId of r.favoritosCasca) {
     const instrumento = DALET_HOME_INSTRUMENTS.find((i) => i.id === instrumentoId);
     if (!instrumento) continue;
-    itens.push(
-      itemBase({
+    legados.push({
+      legadoId: `legado:ferramenta:${instrumento.id}`,
+      item: itemBase({
         id: `favoritos:ferramenta:${instrumento.id}`,
         submodulo: 'favoritos',
         tipo: 'ferramenta',
@@ -779,7 +840,34 @@ function montarFavoritos(r: Retrato): MinhaBibliotecaItem[] {
         atualizadoEm: null,
         destino: { moduleId: instrumento.moduleId },
       }),
-    );
+    });
+  }
+
+  // Junção do lote 2: o item da fonte real (versículo, leitura,
+  // comentário, ferramenta) manda no título e no destino exato; a
+  // entrada `favorito` do Caderno entra só com a organização
+  // (pasta, etiquetas, observação, coleções) e o fixado — inclusive
+  // se estiver na lixeira, porque remover o favorito preserva a
+  // organização para quando ele voltar, sem perder dado. Entrada
+  // do Caderno sem fonte correspondente (favorito criado direto no
+  // Caderno) aparece como item próprio, fora da lixeira.
+  const entradasFavorito = r.caderno.filter(
+    (entrada) => entrada.tipo === 'favorito',
+  );
+  const entradaPorLegado = new Map(entradasFavorito.map((e) => [e.id, e]));
+  const itens: MinhaBibliotecaItem[] = legados.map((legado) => {
+    const entrada = entradaPorLegado.get(legado.legadoId);
+    if (!entrada) return legado.item;
+    return {
+      ...legado.item,
+      fixado: entrada.fixado,
+      ...organizacaoDeEntrada(entrada, r.colecoesCaderno),
+    };
+  });
+  const legadosIds = new Set(legados.map((l) => l.legadoId));
+  for (const entrada of entradasFavorito) {
+    if (entrada.excluidoEm || legadosIds.has(entrada.id)) continue;
+    itens.push(itemEntradaCaderno(entrada, 'favoritos', r.colecoesCaderno));
   }
 
   return ordenarPorData(itens);
@@ -1125,5 +1213,36 @@ export function lerMinhaBiblioteca(
       historico: historico.length,
     },
     armazenamento: 'neste-aparelho',
+  };
+}
+
+/** Organização existente no Caderno, para filtros e seletores da tela. */
+export interface OrganizacaoFavoritos {
+  pastas: string[];
+  /** Etiquetas comuns (sem as de coleção `colecao/<slug>`). */
+  etiquetas: string[];
+  /** Coleções temáticas de favoritos (registros do Caderno). */
+  colecoes: CadernoColecao[];
+}
+
+export function lerOrganizacaoFavoritos(
+  storage: MinhaBibliotecaArmazenamentoLeitura,
+): OrganizacaoFavoritos {
+  const r = retrato(storage);
+  const pastas = new Set(r.pastasCaderno);
+  const etiquetas = new Set(
+    r.etiquetasCaderno.filter((t) => !t.startsWith(PREFIXO_ETIQUETA_COLECAO)),
+  );
+  for (const entrada of r.caderno) {
+    if (entrada.excluidoEm) continue;
+    if (entrada.pasta) pastas.add(entrada.pasta);
+    for (const tag of entrada.tags) {
+      if (!tag.startsWith(PREFIXO_ETIQUETA_COLECAO)) etiquetas.add(tag);
+    }
+  }
+  return {
+    pastas: [...pastas].sort((a, b) => a.localeCompare(b, 'pt-BR')),
+    etiquetas: [...etiquetas].sort((a, b) => a.localeCompare(b, 'pt-BR')),
+    colecoes: r.colecoesCaderno.filter((c) => c.tipo === 'favorito'),
   };
 }
