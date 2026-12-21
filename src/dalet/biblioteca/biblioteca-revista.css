@@ -1,0 +1,308 @@
+/* Visual revista digital da Biblioteca (21 dez 2026, mesmo modelo da
+ * Minha Biblioteca publicado em 1ba1ea2): complementa o CSS isolado
+ * .dalet-mb-revista (barra escura de sumário, manchete serifada com
+ * filetes, busca em pílula branca com círculo verde e cartões claros)
+ * nas páginas Ler, Livros da Bíblia e Comentários, incluindo
+ * coleção, ficha e leitura abertas a partir do Ler. SÓ visual,
+ * isolado sob .dalet-bib-revista — nenhuma função, destino, dado ou
+ * persistência muda. A lateral verde-oliva e a barra superior com
+ * paisagem/sol da casca ficam como estão. */
+
+.dalet-bib-revista {
+  min-width: 0;
+}
+
+/* Cartões claros de cantos generosos também nos cabeçalhos internos
+   (Livros da Bíblia e Comentários) e nos cartões-botão (livros). */
+.dalet-bib-revista
+  :is(header, section, article, li, div, button)[class*='bg-[var(--dalet-surface)]']:not(
+    .mb-sumario
+  ),
+.dalet-bib-revista
+  :is(header, section, article, li, div, button)[class*='bg-[var(--dalet-surface-subtle)]'] {
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 28px rgba(16, 43, 20, 0.1);
+}
+
+/* Filtros e ações primárias em pílula, como os chips do Ler; o
+   livro clicável da imagem da estante nunca vira pílula. */
+.dalet-bib-revista
+  button[class*='bg-[var(--dalet-olive-900)]']:not(.bib-livro-imagem),
+.dalet-bib-revista
+  button[class*='bg-[var(--dalet-olive)]']:not(.bib-livro-imagem) {
+  border-radius: 999px;
+}
+
+/* Títulos internos em serifada editorial (a manchete já vem do
+   cabeçalho compartilhado). */
+.dalet-bib-revista h2 {
+  font-family: var(--dalet-font-display, 'Cormorant Garamond', Georgia, serif);
+}
+
+/* Estante da aba Ler (correção de Genildo, 21 dez 2026 às 00:34,
+   com foto de referência): a cena da foto dele no modelo de imagem
+   da aplicação — biblioteca clássica, janela arqueada com cidade
+   antiga, mesa com mapa antigo, globo, cadeira de couro e estante
+   de madeira — com os seis livros grandes da nossa Biblioteca
+   (2 × 3), ícone e nome legível na própria capa. Cada área
+   clicável fica sobre o livro da imagem, em coordenadas
+   proporcionais, com foco visível e indicação discreta ao passar
+   o mouse ou tocar; sem rótulo repetido sobre a capa. */
+.dalet-bib-revista .bib-estante {
+  border-radius: 1.25rem;
+  border: 1px solid rgba(198, 155, 58, 0.35);
+  box-shadow: 0 14px 32px rgba(16, 43, 20, 0.22);
+}
+/* Largura inteira do bloco, de ponta a ponta como os outros
+   banners (faixa .mb-imagem das revistas): sem teto, sem respiro
+   lateral e sem canto próprio — quem arredonda é a seção. */
+.dalet-bib-revista .bib-estante-arte {
+  width: 100%;
+  max-width: none;
+}
+.dalet-bib-revista .bib-livro-imagem {
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+.dalet-bib-revista .bib-livro-imagem:hover,
+.dalet-bib-revista .bib-livro-imagem:active {
+  background: rgba(255, 244, 214, 0.13);
+  box-shadow: inset 0 0 0 2px rgba(228, 199, 123, 0.85);
+}
+.dalet-bib-revista .bib-livro-imagem:focus-visible {
+  background: rgba(255, 244, 214, 0.13);
+  box-shadow:
+    inset 0 0 0 3px #e4c77b,
+    0 0 0 2px rgba(14, 20, 12, 0.9);
+}
+.dalet-bib-revista .bib-estante-contagens {
+  overflow-wrap: break-word;
+}
+
+/* Movimento lento da estante (pedido de Genildo, 21 dez 2026 às
+   00:38): a imagem é estática, então as árvores balançam por
+   camadas recortadas da própria imagem (máscaras sobre a janela e
+   as plantas penduradas) e o globo gira num canvas sobre a esfera,
+   com textura amostrada da própria imagem. Amplitude mínima para
+   não deformar janela, mesa, livros nem nomes; as áreas clicáveis
+   dos seis livros ficam por cima. Sem a classe de movimento, as
+   camadas ficam paradas sobre a imagem, iguais a ela. */
+.dalet-bib-revista .bib-arvores-janela {
+  /* Vegetação lá fora da janela (ajuste de 21 dez 2026 às
+     00:58): copa da árvore à esquerda, folhagem do meio e
+     arbustos embaixo da janela, sem tocar na cidade ao fundo,
+     no caixilho nem no vidro. */
+  -webkit-mask-image:
+    radial-gradient(ellipse 7% 24% at 9.5% 34%, #000 52%, transparent 78%),
+    radial-gradient(ellipse 6% 17% at 13% 47%, #000 52%, transparent 80%),
+    radial-gradient(ellipse 9% 9% at 14% 60%, #000 52%, transparent 80%),
+    radial-gradient(ellipse 7% 8% at 22% 61%, #000 52%, transparent 80%),
+    radial-gradient(ellipse 4% 10% at 27% 58%, #000 52%, transparent 80%);
+  mask-image:
+    radial-gradient(ellipse 7% 24% at 9.5% 34%, #000 52%, transparent 78%),
+    radial-gradient(ellipse 6% 17% at 13% 47%, #000 52%, transparent 80%),
+    radial-gradient(ellipse 9% 9% at 14% 60%, #000 52%, transparent 80%),
+    radial-gradient(ellipse 7% 8% at 22% 61%, #000 52%, transparent 80%),
+    radial-gradient(ellipse 4% 10% at 27% 58%, #000 52%, transparent 80%);
+  transform-origin: 15% 62%;
+  will-change: transform;
+}
+.dalet-bib-revista .bib-plantas-penduradas {
+  -webkit-mask-image:
+    radial-gradient(ellipse 3.5% 15% at 35% 37%, #000 55%, transparent 80%),
+    radial-gradient(ellipse 3% 30% at 98% 34%, #000 55%, transparent 80%);
+  mask-image:
+    radial-gradient(ellipse 3.5% 15% at 35% 37%, #000 55%, transparent 80%),
+    radial-gradient(ellipse 3% 30% at 98% 34%, #000 55%, transparent 80%);
+  transform-origin: 35% 29%;
+  will-change: transform;
+}
+.dalet-bib-revista .bib-globo {
+  /* Esfera perfeitamente redonda medida na imagem larga
+     (1920 × 913): x 444–649, y 353–572, círculo de cerca de
+     205px. Canvas em círculo 1:1 sobre ela — nunca elipse,
+     para o globo não ficar amassado (correção de 21 dez 2026). */
+  left: 23.2%;
+  top: 38.9%;
+  width: 10.7%;
+  aspect-ratio: 1 / 1;
+}
+.dalet-bib-revista .bib-estante-movendo .bib-arvores-janela {
+  animation: bib-arvores-balanco 11s ease-in-out infinite alternate;
+}
+.dalet-bib-revista .bib-estante-movendo .bib-plantas-penduradas {
+  animation: bib-plantas-balanco 7s ease-in-out infinite alternate;
+}
+@keyframes bib-arvores-balanco {
+  from {
+    transform: translate3d(-0.18%, 0, 0) rotate(-0.16deg);
+  }
+  to {
+    transform: translate3d(0.18%, -0.12%, 0) rotate(0.16deg);
+  }
+}
+@keyframes bib-plantas-balanco {
+  from {
+    transform: translate3d(-0.1%, 0, 0) rotate(-0.35deg);
+  }
+  to {
+    transform: translate3d(0.1%, -0.06%, 0) rotate(0.35deg);
+  }
+}
+
+/* Chama da lamparina da parede (ajuste de Genildo, 21 dez 2026
+   às 00:58): camadas leves de CSS sobre o vidro da lamparina
+   (chama pintada medida na imagem larga: centro em cerca de
+   31,8% × 19,2%). Chama tremulando devagar e natural, núcleo
+   mais claro acompanhando e luz quente em volta variando pouco,
+   sem piscar forte. Parada (pausa ou redução de movimento),
+   fica só um brilho suave sobre a chama já pintada. */
+.dalet-bib-revista .bib-lamparina {
+  left: 30.5%;
+  top: 13.2%;
+  width: 2.6%;
+  aspect-ratio: 50 / 110;
+}
+.dalet-bib-revista .bib-lamparina-luz,
+.dalet-bib-revista .bib-lamparina-chama,
+.dalet-bib-revista .bib-lamparina-nucleo {
+  position: absolute;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.dalet-bib-revista .bib-lamparina-luz {
+  inset: -70% -160%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    rgba(255, 190, 92, 0.34) 0%,
+    rgba(255, 160, 64, 0.14) 45%,
+    rgba(255, 140, 48, 0) 72%
+  );
+  opacity: 0.65;
+}
+.dalet-bib-revista .bib-lamparina-chama {
+  left: 33%;
+  bottom: 16%;
+  width: 34%;
+  height: 54%;
+  border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%;
+  background: radial-gradient(
+    ellipse 50% 42% at 50% 68%,
+    rgba(255, 248, 220, 0.95) 0%,
+    rgba(255, 214, 120, 0.82) 42%,
+    rgba(255, 150, 52, 0.38) 72%,
+    rgba(255, 120, 32, 0) 100%
+  );
+  filter: blur(1px);
+  opacity: 0.72;
+  transform-origin: 50% 92%;
+  will-change: transform, opacity;
+}
+.dalet-bib-revista .bib-lamparina-nucleo {
+  left: 42%;
+  bottom: 18%;
+  width: 16%;
+  height: 34%;
+  border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%;
+  background: radial-gradient(
+    ellipse 50% 45% at 50% 70%,
+    rgba(255, 255, 246, 0.98) 0%,
+    rgba(255, 232, 168, 0.72) 55%,
+    rgba(255, 200, 96, 0) 100%
+  );
+  filter: blur(0.5px);
+  opacity: 0.8;
+  transform-origin: 50% 92%;
+  will-change: transform, opacity;
+}
+.dalet-bib-revista .bib-estante-movendo .bib-lamparina-chama {
+  animation: bib-chama-tremula 2.9s ease-in-out infinite;
+}
+.dalet-bib-revista .bib-estante-movendo .bib-lamparina-nucleo {
+  animation: bib-chama-tremula 2.9s ease-in-out -0.45s infinite;
+}
+.dalet-bib-revista .bib-estante-movendo .bib-lamparina-luz {
+  animation: bib-luz-lamparina 3.8s ease-in-out infinite alternate;
+}
+@keyframes bib-chama-tremula {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1.6deg) scale(0.97, 0.95);
+    opacity: 0.68;
+  }
+  22% {
+    transform: translate3d(1.5%, -1%, 0) rotate(1.1deg) scale(1.02, 1.05);
+    opacity: 0.8;
+  }
+  45% {
+    transform: translate3d(-1%, 0, 0) rotate(-0.6deg) scale(0.99, 0.98);
+    opacity: 0.72;
+  }
+  68% {
+    transform: translate3d(2%, -1.5%, 0) rotate(2.2deg) scale(1.03, 1.07);
+    opacity: 0.84;
+  }
+  85% {
+    transform: translate3d(-1.5%, 0, 0) rotate(-2deg) scale(0.96, 0.94);
+    opacity: 0.66;
+  }
+}
+@keyframes bib-luz-lamparina {
+  from {
+    opacity: 0.55;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 0.78;
+    transform: scale(1.04);
+  }
+}
+/* Fora da tela, nenhuma animação de CSS roda (o globo já pausa
+   pelo observador): vegetação, plantas e chama esperam. */
+.dalet-bib-revista .bib-estante-fora-tela .bib-arvores-janela,
+.dalet-bib-revista .bib-estante-fora-tela .bib-plantas-penduradas,
+.dalet-bib-revista .bib-estante-fora-tela .bib-lamparina-luz,
+.dalet-bib-revista .bib-estante-fora-tela .bib-lamparina-chama,
+.dalet-bib-revista .bib-estante-fora-tela .bib-lamparina-nucleo {
+  animation-play-state: paused;
+}
+
+.dalet-bib-revista .bib-movimento-botao {
+  background: rgba(18, 26, 16, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(228, 199, 123, 0.55);
+  backdrop-filter: blur(2px);
+  -webkit-tap-highlight-color: transparent;
+}
+.dalet-bib-revista .bib-movimento-botao:hover,
+.dalet-bib-revista .bib-movimento-botao:active {
+  background: rgba(18, 26, 16, 0.88);
+}
+.dalet-bib-revista .bib-movimento-botao:focus-visible {
+  box-shadow:
+    inset 0 0 0 2px #e4c77b,
+    0 0 0 2px rgba(14, 20, 12, 0.9);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dalet-bib-revista .bib-estante-movendo .bib-arvores-janela,
+  .dalet-bib-revista .bib-estante-movendo .bib-plantas-penduradas,
+  .dalet-bib-revista .bib-estante-movendo .bib-lamparina-luz,
+  .dalet-bib-revista .bib-estante-movendo .bib-lamparina-chama,
+  .dalet-bib-revista .bib-estante-movendo .bib-lamparina-nucleo {
+    animation: none;
+  }
+}
+
+/* Celular estreito: a imagem larga mantém a proporção 1920/913
+   na largura inteira, sem rolagem horizontal, e cada livro segue
+   alvo tocável (cerca de um sexto da largura e um terço da
+   altura da imagem); a legenda de contagens abaixo quebra dentro
+   da própria linha. */
+@media (max-width: 480px) {
+  .dalet-bib-revista .bib-estante-contagens {
+    padding-inline: 0.75rem;
+  }
+}
