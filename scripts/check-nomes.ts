@@ -1,5 +1,5 @@
 /**
- * Prova do DALET | NOMES lote 1 (21 dez 2026): estrutura completa da
+ * Prova do DALET | NOMES lote 1 + bloco 2 (21 dez 2026): estrutura completa da
  * revista (capa, índice A–Z, busca com/sem acento, filtro por tipo,
  * verbete com selo de tradução por IA, original/Strong, referências
  * clicáveis, vínculos sem duplicar Personagens/Genealogias/Povos/
@@ -28,7 +28,12 @@ function check(rotulo: string, ok: boolean) {
 const ler = (caminho: string) => readFileSync(caminho, 'utf8');
 
 // Amostra: tamanho, ids únicos, campos obrigatórios.
-check('amostra com pelo menos 50 verbetes', NOMES_AMOSTRA.length >= 50);
+check('105 verbetes (61 do lote 1 + 44 do bloco 2)', NOMES_AMOSTRA.length === 105);
+const idsBloco2 = ['abel','ana','babilonia','boaz','caifas','ciro','dalila','damasco','eliseu','esdras','febe','filemom','gamaliel','getsemani','habacuque','hulda','ismael','isabel','jeremias','joao','josue','lazaro','lia','marta','mateus','neemias','nicodemos','obede','onesimo','priscila','pergamo','quis','quetura','rebeca','ruben','sansao','saul','tiago','tome','urim','uz','vasni','zedequias','zipora'];
+check('bloco 2 com 44 verbetes', idsBloco2.length === 44);
+for (const id of idsBloco2) {
+  check(`bloco 2 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
+}
 check(
   'ids únicos',
   new Set(NOMES_AMOSTRA.map((v) => v.id)).size === NOMES_AMOSTRA.length,
@@ -62,7 +67,7 @@ for (const verbete of NOMES_AMOSTRA) {
 // Índice A–Z: 26 letras, amostra espalhada, vazias declaradas.
 check('26 letras', LETRAS_NOMES.length === 26);
 const letrasComVerbete = new Set(NOMES_AMOSTRA.map(letraDoVerbete));
-check('amostra cobre pelo menos 20 letras', letrasComVerbete.size >= 20);
+check('amostra cobre 22 letras', letrasComVerbete.size === 22);
 for (const letra of ['K', 'W', 'X', 'Y']) {
   check(`letra ${letra} sem verbete neste lote (declarado)`, !letrasComVerbete.has(letra));
 }
@@ -74,6 +79,12 @@ check('busca pelo nome da fonte', buscarNomes('beth-lehem').some((v) => v.id ===
 check('busca pelo significado', buscarNomes('casa do pão').some((v) => v.id === 'belem'));
 check('busca vazia devolve a amostra', buscarNomes('').length === NOMES_AMOSTRA.length);
 check('busca sem resultado é vazia, sem inventar', buscarNomes('zzzz').length === 0);
+check('busca sem acento acha João (bloco 2)', buscarNomes('joao').some((v) => v.id === 'joao'));
+check('busca com acento acha Zípora (bloco 2)', buscarNomes('Zípora').some((v) => v.id === 'zipora'));
+check('busca pelo nome da fonte acha Quetura', buscarNomes('keturah').some((v) => v.id === 'quetura'));
+check('busca pelo nome da fonte acha Febe', buscarNomes('phebe').some((v) => v.id === 'febe'));
+check('busca pelo significado acha Quetura', buscarNomes('incenso').some((v) => v.id === 'quetura'));
+check('busca pelo significado acha Onésimo', buscarNomes('proveitoso').some((v) => v.id === 'onesimo'));
 
 // Tipos presentes sem inventar povo onde não há.
 const tipos = new Set(NOMES_AMOSTRA.map((v) => v.tipo));
@@ -100,6 +111,8 @@ check('adaptador monta o mesmo módulo', ler('src/dalet/workspace/panels/NomesPa
 const vista = ler('src/dalet/nomes/NomesWorkspaceView.tsx');
 check('selo de tradução por IA na tela', vista.includes('Tradução por IA, não revisada'));
 check('cobertura honesta na tela', vista.includes('ainda não é o dicionário inteiro'));
+check('letras com verbete contadas na tela', vista.includes('letras com verbete') && vista.includes('contagemPorLetra.size'));
+check('K W X Y declaradas sem verbete', vista.includes('K, W, X e Y ainda não'));
 check('opção da fonte persiste', vista.includes('dalet-nomes-mostrar-fonte-v1'));
 check('busca com/sem acento declarada', vista.includes('com ou sem acento'));
 const dados = ler('src/dalet/nomes/nomesData.ts');
