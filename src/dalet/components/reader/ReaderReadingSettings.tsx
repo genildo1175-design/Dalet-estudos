@@ -39,6 +39,7 @@ import {
   READER_LINKED_COLORS,
   READER_SPACING_PERCENT_MAX,
   READER_SPACING_PERCENT_MIN,
+  READER_STRONG_ABOVE_COLORS,
   READER_TEXT_COLORS,
   readerFontFamilyStyle,
   stepReaderHeadingFontSize,
@@ -47,6 +48,7 @@ import {
   type ReaderDisplayPrefs,
   type ReaderHeadingFontFamily,
   type ReaderLinkedColorId,
+  type ReaderStrongAboveColorId,
   type ReaderTextColorId,
 } from '../../services/readerDisplayPrefs';
 import { READER_DEFAULT_FONT_SIZE_PX } from '../../services/readerPersistenceService';
@@ -189,6 +191,7 @@ function ColorSwatches<T extends string>({
   onChange,
   isDarkTheme,
   fontFamily,
+  previewText = 'Aa',
 }: {
   label: string;
   selectedLabel: string;
@@ -197,6 +200,8 @@ function ColorSwatches<T extends string>({
   onChange: (next: T) => void;
   isDarkTheme: boolean;
   fontFamily: string;
+  /** Prévia dentro da amostra; padrão "Aa", Strong usa "H430". */
+  previewText?: string;
 }) {
   return (
     <div>
@@ -231,7 +236,7 @@ function ColorSwatches<T extends string>({
                 fontFamily,
               }}
             >
-              Aa
+              {previewText}
             </button>
           );
         })}
@@ -319,6 +324,10 @@ export function ReaderReadingSettings({
   const linkedColorLabel =
     READER_LINKED_COLORS.find((item) => item.id === prefs.linkedColor)
       ?.label ?? '';
+  const strongAboveColorLabel =
+    READER_STRONG_ABOVE_COLORS.find(
+      (item) => item.id === prefs.strongAboveWordColor,
+    )?.label ?? '';
   const headingColorLabel =
     READER_HEADING_COLORS.find((item) => item.id === prefs.headingColor)
       ?.label ?? '';
@@ -614,6 +623,31 @@ export function ReaderReadingSettings({
             />
           )}
         </div>
+      </div>
+
+      {/* Número Strong acima da palavra e a cor dele: vale nos dois
+          modos, nasce desligado e a escolha/cor ficam salvas. Só
+          palavra com correspondência confirmada com o original
+          (hebraico e grego) ganha número. */}
+      <div className="mt-2.5 grid grid-cols-1 gap-x-5 gap-y-2.5 border-t border-[var(--dalet-border)] pt-2.5 @min-[560px]:grid-cols-2">
+        <SwitchRow
+          title="Número Strong acima da palavra"
+          description="Pequeno, sobre a palavra, onde há correspondência confirmada com o original (hebraico e grego). Sem correspondência, fica sem número."
+          checked={prefs.strongAboveWord}
+          onChange={(next) => onChangePrefs({ strongAboveWord: next })}
+        />
+        <ColorSwatches<ReaderStrongAboveColorId>
+          label="Cor do número Strong"
+          selectedLabel={strongAboveColorLabel}
+          options={READER_STRONG_ABOVE_COLORS}
+          value={prefs.strongAboveWordColor}
+          onChange={(next) =>
+            onChangePrefs({ strongAboveWordColor: next })
+          }
+          isDarkTheme={isDarkTheme}
+          fontFamily={previewFontFamily}
+          previewText="H430"
+        />
       </div>
     </div>
   );

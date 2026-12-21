@@ -62,6 +62,7 @@ const ReaderInterlinearStrip = lazy(() =>
 const EMPTY_WORD_TONES: Record<number, VerseHighlightTone> = {};
 const EMPTY_LINKED_CONTENT_INDEXES: ReadonlySet<number> = new Set();
 const EMPTY_INTERLINEAR_MEANINGS = new Map<string, string>();
+const EMPTY_STRONG_CODES: Record<number, string> = {};
 
 interface ReaderVerseRowHandlers {
   applyVerseAnnotation: (verseNumber: number) => void;
@@ -121,6 +122,10 @@ interface ReaderVerseRowProps {
   /** Modo Simples: barrinha sem Estudo & Exegese, palavra = significado. */
   modoSimples: boolean;
   linkedContentIndexes: ReadonlySet<number>;
+  /** Número Strong acima da palavra (Aa) ligado neste capítulo. */
+  strongAboveWord: boolean;
+  /** contentIndex → código Strong confirmado, só deste versículo. */
+  strongCodes: Record<number, string>;
   wordTones: Record<number, VerseHighlightTone>;
   /** Estilo/categoria da marca do versículo (Estudo). */
   verseMeta: MarcaMeta | null;
@@ -197,6 +202,10 @@ export interface ReaderVerseListProps {
   lineHeight: number;
   /** Duas colunas como livro digital (menu Aa); estreito fica uma. */
   twoColumns: boolean;
+  /** Número Strong acima da palavra (menu Aa), nos dois modos. */
+  strongAboveWord: boolean;
+  /** `${versículo}:${contentIndex}` → código Strong confirmado. */
+  strongAboveCodes: Map<string, string>;
   /** Botão do original (א/α) ligado: faixa interlinear sob cada versículo. */
   interlinearEnabled: boolean;
   interlinearStatus: 'idle' | 'loading' | ReaderInterlinearStatus;
@@ -264,6 +273,8 @@ export function ReaderVerseList({
   cleanReading,
   lineHeight,
   twoColumns,
+  strongAboveWord,
+  strongAboveCodes,
   interlinearEnabled,
   interlinearStatus,
   interlinearTokensByVerse,
@@ -501,6 +512,45 @@ export function ReaderVerseList({
     previousLinkedRef.current = linkedContentIndexesByVerse;
   }, [linkedContentIndexesByVerse]);
 
+  // Códigos Strong por versículo (número acima da palavra), mesmo
+  // cuidado de reaproveitar objetos para a linha memoizada não
+  // re-renderizar à toa. Desligado, mapa vazio e texto limpo.
+  const previousStrongRef = useRef(
+    new Map<number, Record<number, string>>(),
+  );
+  const strongCodesByVerse = useMemo(() => {
+    const result = new Map<number, Record<number, string>>();
+    if (strongAboveWord) {
+      for (const [key, code] of strongAboveCodes) {
+        const [versePart, indexPart] = key.split(':');
+        const verseNumber = Number(versePart);
+        const contentIndex = Number(indexPart);
+        if (!Number.isInteger(verseNumber) || !Number.isInteger(contentIndex)) {
+          continue;
+        }
+        const codes = result.get(verseNumber) ?? {};
+        codes[contentIndex] = code;
+        result.set(verseNumber, codes);
+      }
+      for (const [verseNumber, codes] of result) {
+        const previous = previousStrongRef.current.get(verseNumber);
+        if (
+          previous &&
+          Object.keys(previous).length === Object.keys(codes).length &&
+          Object.entries(codes).every(
+            ([idx, code]) => previous[Number(idx)] === code,
+          )
+        ) {
+          result.set(verseNumber, previous);
+        }
+      }
+    }
+    return result;
+  }, [strongAboveWord, strongAboveCodes]);
+  useEffect(() => {
+    previousStrongRef.current = strongCodesByVerse;
+  }, [strongCodesByVerse]);
+
   return (
     <>
       {/* Área principal sempre centrada no texto bíblico — espaço máximo para leitura */}
@@ -605,6 +655,11 @@ export function ReaderVerseList({
                     linkedContentIndexes={
                       linkedContentIndexesByVerse.get(verse.number) ??
                       EMPTY_LINKED_CONTENT_INDEXES
+                    }
+                    strongAboveWord={strongAboveWord}
+                    strongCodes={
+                      strongCodesByVerse.get(verse.number) ??
+                      EMPTY_STRONG_CODES
                     }
                     wordTones={
                       wordTonesByVerse.get(verse.number) ?? EMPTY_WORD_TONES
@@ -716,6 +771,8 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
   studyMode,
   modoSimples,
   linkedContentIndexes,
+  strongAboveWord,
+  strongCodes,
   wordTones,
   verseMeta,
   wordMetas,
@@ -884,7 +941,12 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
               }`}
               style={{
                 fontSize: `${fontSizePx}px`,
-                lineHeight,
+                // Com o número Strong acima, a linha ganha respiro
+                // uniforme para o número não encostar na linha de
+                // cima; espaçamento maior escolhido no Aa continua.
+                lineHeight: strongAboveWord
+                  ? Math.max(lineHeight, 1.9)
+                  : lineHeight,
                 textAlign,
                 ...readerFontFamilyStyle(fontFamily),
               }}
@@ -925,6 +987,28 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                         ◆
                       </span>
                     ) : null;
+                  // Número Strong acima da palavra (Aa): só palavra
+                  // com código confirmado ganha o ruby; sem código,
+                  // a palavra fica exatamente como sempre. Tocar
+                  // segue o caminho de sempre da palavra, já com o
+                  // verbete deste Strong aberto (Estudo) ou o
+                  // significado (Simples) — sem caminho duplicado.
+                  const strongCode =
+                    strongAboveWord && part.contentIndex !== null
+                      ? strongCodes[part.contentIndex]
+                      : undefined;
+                  const wordContent = strongCode ? (
+                    <ruby className="dalet-strong-ruby">
+                      {wordSymbol}
+                      {part.text}
+                      <rt aria-hidden="true">{strongCode}</rt>
+                    </ruby>
+                  ) : (
+                    <>
+                      {wordSymbol}
+                      {part.text}
+                    </>
+                  );
                   if (annotationMode) {
                     return (
                       <button
@@ -947,16 +1031,14 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                         }
                         className={`cursor-pointer rounded-sm hover:outline hover:outline-1 hover:outline-[var(--dalet-gold-600)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${wordClass}`}
                       >
-                        {wordSymbol}
-                        {part.text}
+                        {wordContent}
                       </button>
                     );
                   }
                   if (!part.clean)
                     return (
                       <span key={idx} className={wordClass}>
-                        {wordSymbol}
-                        {part.text}
+                        {wordContent}
                       </span>
                     );
                   const isLinkedWord =
@@ -974,14 +1056,16 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                           part.clean,
                           verse.number,
                           verse.text,
-                          undefined,
+                          strongCode,
                           part.contentIndex,
                         );
                       }}
                       aria-label={
                         modoSimples
                           ? `Ver o significado de ${part.clean}`
-                          : `Estudar a palavra ${part.clean}`
+                          : strongCode
+                            ? `Estudar a palavra ${part.clean}, Strong ${strongCode}`
+                            : `Estudar a palavra ${part.clean}`
                       }
                       title={
                         modoSimples
@@ -994,8 +1078,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                           : ''
                       }`}
                     >
-                      {wordSymbol}
-                      {part.text}
+                      {wordContent}
                     </button>
                   );
                 })}
