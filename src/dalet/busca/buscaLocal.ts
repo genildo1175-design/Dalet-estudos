@@ -1,10 +1,26 @@
 /**
- * Índice do que mora só no aparelho: Caderno, anotações do Leitor,
+ * Índice do que mora só no aparelho: Caderno novo
+ * (`dalet_caderno_v1`), notas antigas, anotações do Leitor,
  * favoritos, destaques, estudos salvos da IA e favoritos da
  * Biblioteca. Nada disso sai do aparelho — a busca lê as mesmas
  * chaves que as telas já usam e devolve resultados com caminho.
+ *
+ * Correção do lote 1 da Minha Biblioteca (20 dez 2026): até aqui a
+ * busca só indexava as notas legadas e NÃO achava anotação criada
+ * no Caderno novo. Agora a base única entra no índice, lida crua e
+ * saneada, sem gravar nem disparar a migração (buscar não pode
+ * escrever no aparelho). Entrada migrada e não editada não duplica
+ * o resultado legado correspondente; entrada migrada e editada no
+ * Caderno substitui o legado, porque é a versão que vale. Entrada
+ * na lixeira não aparece.
  */
 
+import {
+  CADERNO_STORAGE_KEY,
+  CADERNO_TIPO_LABELS,
+  sanearBase,
+  type CadernoEntrada,
+} from '../core/cadernoBase';
 import { abrirEstudoSalvo, abrirItemBiblioteca, abrirNota, abrirVersiculo } from '../core/destinos';
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
 import { loadStudyNotes } from '../notes/studyNotesStore';
@@ -54,11 +70,47 @@ function referenciaDeChave(chave: string): {
   };
 }
 
+/**
+ * Entradas do Caderno novo, somente leitura: lê a chave crua e
+ * saneia, sem `carregarCaderno()` (que gravaria a migração).
+ * Sem a chave (Caderno nunca aberto), devolve vazio e os legados
+ * abaixo continuam cobrindo o que existe.
+ */
+function lerEntradasCaderno(): CadernoEntrada[] {
+  try {
+    if (typeof window === 'undefined') return [];
+    const bruto = window.localStorage.getItem(CADERNO_STORAGE_KEY);
+    if (!bruto) return [];
+    return sanearBase(JSON.parse(bruto) as unknown).entradas.filter(
+      (entrada) => !entrada.excluidoEm,
+    );
+  } catch {
+    return [];
+  }
+}
+
+/** Entrada migrada e depois editada no Caderno: a versão nova vale. */
+function editadaNoCaderno(entrada: CadernoEntrada): boolean {
+  return (
+    entrada.atualizadoEm !==
+    (entrada.extra.legadoAtualizadoEm ?? entrada.atualizadoEm)
+  );
+}
+
 /** Monta o índice local na hora (leitura leve, sem rede). */
 export function carregarIndiceLocal(): BuscaItemIndice[] {
   const itens: BuscaItemIndice[] = [];
+  const entradasCaderno = lerEntradasCaderno();
+  const editadas = new Set(
+    entradasCaderno.filter(editadaNoCaderno).map((entrada) => entrada.id),
+  );
+  // Ids migrados já representados por um resultado legado abaixo:
+  // a entrada correspondente do Caderno não entra de novo.
+  const representadas = new Set<string>();
 
   for (const nota of loadStudyNotes()) {
+    if (editadas.has(`legado:nota:${nota.id}`)) continue;
+    representadas.add(`legado:nota:${nota.id}`);
     itens.push(
       item({
         id: `notas:caderno:${nota.id}`,
@@ -75,6 +127,8 @@ export function carregarIndiceLocal(): BuscaItemIndice[] {
   }
 
   for (const anotacao of Object.values(loadReaderNotes())) {
+    if (editadas.has(`legado:versiculo:${anotacao.key}`)) continue;
+    representadas.add(`legado:versiculo:${anotacao.key}`);
     const ref = referenciaDeChave(anotacao.key);
     itens.push(
       item({
@@ -99,6 +153,9 @@ export function carregarIndiceLocal(): BuscaItemIndice[] {
   }
 
   for (const favorito of Object.values(loadReaderFavorites())) {
+    const legadoId = `legado:favorito:${favorito.bookId}:${favorito.chapter}:${favorito.verse}`;
+    if (editadas.has(legadoId)) continue;
+    representadas.add(legadoId);
     const book = BIBLICAL_BOOKS.find((b) => b.id === favorito.bookId);
     const rotulo =
       favorito.reference ||
@@ -122,6 +179,8 @@ export function carregarIndiceLocal(): BuscaItemIndice[] {
   for (const chave of Object.keys(loadReaderHighlights())) {
     const ref = referenciaDeChave(chave);
     if (!ref) continue;
+    if (editadas.has(`legado:destaque:${chave}`)) continue;
+    representadas.add(`legado:destaque:${chave}`);
     itens.push(
       item({
         id: `notas:destaque:${chave}`,
@@ -139,6 +198,8 @@ export function carregarIndiceLocal(): BuscaItemIndice[] {
   }
 
   for (const estudo of loadSavedStudies()) {
+    if (editadas.has(`legado:estudo:${estudo.id}`)) continue;
+    representadas.add(`legado:estudo:${estudo.id}`);
     const corpoResultado = [
       estudo.result?.summaryTitle ?? '',
       estudo.result?.directSynthesis ?? '',
@@ -169,6 +230,9 @@ export function carregarIndiceLocal(): BuscaItemIndice[] {
   const progresso = carregarProgressoBiblioteca();
   for (const [itemId, dados] of Object.entries(progresso)) {
     if (!dados.favorito && dados.progresso <= 0) continue;
+    if (dados.favorito) {
+      representadas.add(`legado:biblioteca-favorito:${itemId}`);
+    }
     const nome = itemId.split(':').slice(1).join(' ').replace(/-/g, ' ');
     itens.push(
       item({
@@ -184,6 +248,52 @@ export function carregarIndiceLocal(): BuscaItemIndice[] {
         },
         apelidos: 'biblioteca favorito leitura continuar',
         corpo: itemId.replace(/[:_-]/g, ' '),
+      }),
+    );
+  }
+
+  // Caderno novo: toda entrada fora da lixeira que ainda não foi
+  // representada por um resultado legado acima (ou cuja versão
+  // editada no Caderno substituiu o legado).
+  for (const entrada of entradasCaderno) {
+    if (representadas.has(entrada.id) && !editadas.has(entrada.id)) continue;
+    const rotuloTipo = CADERNO_TIPO_LABELS[entrada.tipo];
+    const trechoCorpo = entrada.corpo.replace(/\s+/g, ' ').trim().slice(0, 110);
+    itens.push(
+      item({
+        id: `notas:caderno-novo:${entrada.id}`,
+        titulo: entrada.titulo,
+        subtitulo: entrada.referencia
+          ? `${entrada.referencia} · ${trechoCorpo || rotuloTipo}`
+          : trechoCorpo || rotuloTipo,
+        caminho: [
+          'Minha Biblioteca',
+          entrada.tipo === 'favorito' ? 'Favoritos' : 'Anotações',
+          entrada.titulo,
+        ],
+        destino: { moduleId: 'notas-estudo', destino: abrirNota(entrada.id) },
+        ...(entrada.origem === 'dalet_assistant_saved_studies_v1'
+          ? { selo: 'Resposta de IA salva · não revisada' }
+          : {}),
+        apelidos: `${rotuloTipo} ${entrada.referencia} ${entrada.tags.join(' ')} ${entrada.pasta} caderno anotacao`,
+        corpo: [
+          entrada.corpo,
+          entrada.referencia,
+          entrada.pasta,
+          ...entrada.tags,
+          ...Object.values(entrada.extra),
+          ...entrada.tarefas.map((tarefa) => tarefa.texto),
+          ...entrada.nos.map((no) => no.texto),
+          ...entrada.tabelas.flatMap((tabela) => [
+            tabela.titulo,
+            ...tabela.linhas.flat(),
+          ]),
+          ...entrada.lugares.flatMap((lugar) => [
+            lugar.nome,
+            lugar.nomeModerno ?? '',
+            lugar.tipo,
+          ]),
+        ].join('\n'),
       }),
     );
   }
