@@ -20,6 +20,15 @@
  * balançando, sem chama tremulando e sem botão de movimento,
  * funcionando apenas com os seis livros clicáveis dentro dela.
  *
+ * Ajuste de Genildo (21 dez 2026 às 12:19, com print): retirar as
+ * descrições embaixo da imagem (a linha de contagens de cada
+ * prateleira) e a descrição de toque, diminuir o espaço
+ * verde-oliva acima da imagem e, no mesmo espaço, aumentar a
+ * imagem (contêiner 1920/1024, 12% maior em cada lado, corte de
+ * 5,4% em cada lateral com livros e globo inteiros), mantendo
+ * imagem estática, globo original e os seis livros clicáveis
+ * dentro da imagem nos mesmos destinos.
+ *
  * Só visual: esta prova confere o isolamento do CSS, a ligação nas
  * páginas, a imagem nova leve e distinta das vizinhas, e que
  * funções, destinos, buscas, filtros e persistência continuam
@@ -56,7 +65,8 @@ check('cartões claros de cantos generosos, cabeçalhos internos incluídos', cs
 check('filtros e ações em pílula, livro da imagem nunca pílula', css.includes('border-radius: 999px') && css.includes(':not(.bib-livro-imagem)') && css.includes('.bib-livro-imagem'));
 check('títulos internos em serifada editorial', css.includes('.dalet-bib-revista h2') && css.includes('Cormorant Garamond'));
 check('livro da imagem com indicação discreta e foco visível', css.includes('.bib-livro-imagem:hover') && css.includes('.bib-livro-imagem:active') && css.includes('.bib-livro-imagem:focus-visible') && css.includes('inset 0 0 0 3px'));
-check('celular estreito: contagens quebram sem rolagem horizontal', css.includes('@media (max-width: 480px)') && css.includes('.bib-estante-contagens') && css.includes('overflow-wrap: break-word'));
+check('sem linha de contagens nem descrição embaixo da imagem', !hero.includes('bib-estante-contagens') && !css.includes('bib-estante-contagens') && !hero.includes('Toque numa lombada'));
+check('faixa verde-oliva de cima compacta, selo e título lado a lado', hero.includes('bib-estante-titulo flex flex-wrap items-baseline') && hero.includes('px-4 pb-2 pt-3') && hero.includes('text-[22px]') && hero.includes('sm:text-[26px]') && !hero.includes('text-3xl') && !hero.includes('sm:text-4xl'));
 const seletores = css
   .replace(/\/\*[\s\S]*?\*\//g, '')
   .split('}')
@@ -107,31 +117,31 @@ const areas = [...hero.matchAll(/esquerda: '([\d.]+)%', topo: '([\d.]+)%', largu
 check('seis áreas clicáveis proporcionais, uma por prateleira', areas.length === 6);
 check(
   'áreas dentro da imagem, sem sobrepor, em grade 3 × 2 sobre os livros',
-  areas.every(([x, y, w, h]) => x >= 40 && y >= 0 && x + w <= 100 && y + h <= 100 && w >= 15 && h >= 28) &&
+  areas.every(([x, y, w, h]) => x >= 39 && y >= 0 && x + w <= 100 && y + h <= 100 && w >= 18 && h >= 28) &&
     areas[0][1] === areas[1][1] && areas[1][1] === areas[2][1] &&
     areas[3][1] > areas[0][1] + areas[0][3] &&
     Math.abs(areas[3][1] - areas[4][1]) < 1 && Math.abs(areas[4][1] - areas[5][1]) < 1 &&
     areas[0][0] + areas[0][2] < areas[1][0] && areas[1][0] + areas[1][2] < areas[2][0] &&
     areas[3][0] + areas[3][2] < areas[4][0] && areas[4][0] + areas[4][2] < areas[5][0],
 );
-check('imagem na mesma largura dos outros banners, mais larga e mais baixa', hero.includes('aspect-[1920/913]') && hero.includes('w-full') && !hero.includes('max-w-[1080px]') && !hero.includes('aspect-[8/5]') && css.includes('max-width: none') && cssMb.includes('width: 100%'));
-check('botões dentro do contêiner da imagem, depois dela', hero.indexOf('bib-estante-arte') < hero.indexOf('<img') && hero.indexOf('<img') < hero.indexOf('bib-livro-imagem') && hero.includes('aspect-[1920/913]'));
+check('imagem na mesma largura dos outros banners, maior no mesmo bloco (1920/1024, centrada)', hero.includes('aspect-[1920/1024]') && hero.includes('object-center') && !hero.includes('aspect-[1920/913]') && hero.includes('w-full') && !hero.includes('max-w-[1080px]') && !hero.includes('aspect-[8/5]') && css.includes('max-width: none') && cssMb.includes('width: 100%'));
+check('botões dentro do contêiner da imagem, depois dela', hero.indexOf('bib-estante-arte') < hero.indexOf('<img') && hero.indexOf('<img') < hero.indexOf('bib-livro-imagem') && hero.includes('aspect-[1920/1024]'));
 check('livros da imagem abrem as prateleiras reais de sempre', hero.includes('onClick={() => onAbrirColecao(colecao.id)}') && hero.includes('BIBLIOTECA_COLECOES.map') && hero.includes('AREAS_LIVROS[indice'));
 check('nome acessível e contagem real, sem rótulo repetido sobre a capa', hero.includes('Abrir a prateleira ${colecao.titulo}') && !hero.includes('bib-livro-rotulo') && !css.includes('bib-livro-rotulo'));
 check('sem lombada fora da imagem nem função duplicada: um só botão-modelo, o dos livros', !hero.includes('bib-lombada') && !hero.includes('LOMBADAS') && !css.includes('bib-lombada') && (hero.match(/<button/g) ?? []).length === 1);
-check('título, instrução e contagens da estante preservados', hero.includes('Escolha um livro e comece a ler') && hero.includes('Toque numa lombada para abrir a prateleira.') && hero.includes('Sua estante · {total}') && hero.includes('bib-estante-contagens'));
+check('selo com total e título preservados, contagem de cada livro no nome acessível', hero.includes('Escolha um livro e comece a ler') && hero.includes('Sua estante · {total}') && hero.includes('contagens[colecao.id]'));
 
 /* --- imagem estática: sem animação colocada, globo original --- */
 check('uma só imagem, sem canvas nem textura de globo por cima', (hero.match(/<img/g) ?? []).length === 1 && !hero.includes('<canvas') && !hero.includes('globo-textura') && !hero.includes('imgGloboTextura'));
-check('globo original é o pintado na imagem larga estática', hero.includes('biblioteca-estante-larga-seis-livros-v5.webp') && hero.includes('aspect-[1920/913]') && hero.includes('width={1920}') && hero.includes('height={913}'));
+check('globo original é o pintado na imagem larga estática', hero.includes('biblioteca-estante-larga-seis-livros-v5.webp') && hero.includes('aspect-[1920/1024]') && hero.includes('width={1920}') && hero.includes('height={913}'));
 const classesMovimento = ['bib-globo', 'bib-arvores-janela', 'bib-plantas-penduradas', 'bib-lamparina', 'bib-estante-movendo', 'bib-estante-fora-tela', 'bib-movimento-botao'];
 check('nenhuma camada de movimento no código nem na tela', classesMovimento.every((c) => !hero.includes(c) && !css.includes(c)));
 check('CSS sem animação da estante: sem quadros, máscaras ou redução de movimento', !css.includes('@keyframes') && !css.includes('animation:') && !css.includes('mask-image') && !css.includes('prefers-reduced-motion'));
 check('sem botão de pausar/retomar, estado ou escolha guardada de movimento', !hero.includes('Pausar') && !hero.includes('Retomar') && !hero.includes('aria-pressed') && !hero.includes('dalet-biblioteca-estante-movimento-v1') && !/useEffect|useState|useRef|localStorage|IntersectionObserver|requestAnimationFrame/.test(hero));
 check('textura do globo fora do código (arquivo órfão só sai com aprovação separada)', !hero.includes('biblioteca-estante-globo-textura-v2') && !css.includes('biblioteca-estante-globo-textura-v2'));
-const altura360 = (360 * 913) / 1920;
+const altura360 = (360 * 1024) / 1920;
 check('celular de 360px: cada livro segue alvo tocável (largura e altura >= 44px)', areas.every(([, , w, h]) => (w / 100) * 360 >= 44 && (h / 100) * altura360 >= 44));
-check('celular de 360px: imagem na largura inteira, sem rolagem horizontal', hero.includes('w-full') && hero.includes('overflow-hidden') && hero.includes('aspect-[1920/913]') && css.includes('@media (max-width: 480px)') && css.includes('overflow-wrap: break-word'));
+check('celular de 360px: imagem na largura inteira e maior (360 × 192), sem rolagem horizontal', hero.includes('w-full') && hero.includes('overflow-hidden') && hero.includes('aspect-[1920/1024]') && altura360 === 192);
 
 /* --- nenhuma função, destino, busca ou persistência mudou --- */
 check('peças visuais sem armazenamento, rede ou navegação', !/localStorage|sessionStorage|fetch\(|setItem/.test(css + cabecalho + hero));
