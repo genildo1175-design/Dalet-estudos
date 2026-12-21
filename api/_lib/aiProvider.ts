@@ -41,8 +41,17 @@ export interface AiStructuredRequest {
   prompt: string;
   /** Schema no formato do SDK (Type.OBJECT etc.). */
   responseSchema: Record<string, unknown>;
-  /** Teto de espera por tentativa (ms); padrão do cliente: 45s. */
+  /** Teto de espera por tentativa/modelo (ms); padrão 25s. */
   timeoutMs?: number;
+  /**
+   * Orçamento total (ms) de todas as tentativas somadas; padrão
+   * 50s, abaixo dos 60s da função publicada. Sem ele, três modelos
+   * esperando 45s um depois do outro estouravam a função e a tela
+   * só via o erro genérico (diagnóstico de 21 dez 2026: provedor
+   * devolvendo 503/504 em todos os modelos, respostas boas só no
+   * reserva e depois de 50s ou mais).
+   */
+  totalTimeoutMs?: number;
   /** Teto de saída; padrão 4096. */
   maxOutputTokens?: number;
 }
@@ -230,140 +239,184 @@ export class GeminiProvider implements AiProvider {
     request: AiStructuredRequest,
   ): Promise<AiStructuredResult> {
     const candidates = this.candidateModels();
+    const totalMs = request.totalTimeoutMs ?? 50_000;
+    const attemptCapMs = request.timeoutMs ?? 25_000;
+    const minAttemptMs = Math.min(6_000, Math.max(250, totalMs / 4));
+    const deadline = Date.now() + totalMs;
+    const unavailable = new Set<string>();
     let houveFalhaTransitoria = false;
+    let ultimoErroVazio: AiProviderError | null = null;
 
-    for (const model of candidates) {
-      let response;
-      try {
-        response = await this.client.models.generateContent({
-          model,
-          contents: request.prompt,
-          config: {
-            systemInstruction: request.systemInstruction,
-            responseMimeType: 'application/json',
-            // O SDK tipa o schema de forma estrita; o nosso é montado
-            // com os mesmos Type.* e validado em tempo de execução.
-            responseSchema: request.responseSchema as never,
-            // Resposta de estudo, não conversa infinita: teto de saída
-            // protege o limite gratuito e mantém a resposta direta.
-            // Sem temperature/top_p/top_k: parâmetros de amostragem
-            // foram descontinuados nas gerações atuais do modelo.
-            maxOutputTokens: request.maxOutputTokens ?? 4096,
-            ...(request.timeoutMs
-              ? { abortSignal: AbortSignal.timeout(request.timeoutMs) }
-              : {}),
-          },
-        });
-      } catch (err) {
-        if (isInvalidKeyError(err)) {
-          console.error(
-            '[ai:provider] chave recusada pelo provedor, status',
-            providerStatus(err) ?? '',
-            providerErrorTag(err),
-          );
-          throw new AiProviderError(
-            'invalid_api_key',
-            'A chave da IA guardada no servidor foi recusada pelo provedor. ' +
-              'Quem cuida do app precisa conferir a chave no servidor ' +
-              '(nome GEMINI_API_KEY, ambiente Production, chave ativa do AI Studio). ' +
-              'O restante do Dalet continua funcionando.',
-          );
+    // Duas rodadas no máximo, dentro do orçamento total: quando o
+    // provedor está sobrecarregado, todos os modelos podem falhar
+    // rápido (503 em ~1s cada) e uma segunda rodada curta, após
+    // pausa breve, costuma pegar a janela em que ele volta. Modelo
+    // indisponível (404) não entra na segunda rodada.
+    for (let round = 0; round < 2; round += 1) {
+      if (round > 0) {
+        const remaining = deadline - Date.now();
+        const pauseMs = Math.min(1_500, totalMs * 0.1);
+        if (!houveFalhaTransitoria || remaining < pauseMs + minAttemptMs) {
+          break;
         }
-        if (isQuotaError(err)) {
-          console.error(
-            '[ai:provider] limite do provedor, status',
-            providerStatus(err) ?? '',
-            providerErrorTag(err),
-          );
-          throw new AiProviderError(
-            'quota_exceeded',
-            'O limite gratuito da IA foi atingido por agora. ' +
-              'O restante do Dalet continua funcionando — tente de novo mais tarde.',
-          );
-        }
-        if (isModelUnavailableError(err)) {
-          // Modelo aposentado/indisponível para esta chave: tenta o
-          // próximo reserva gratuito antes de desistir. Nome do
-          // modelo não é segredo e ajuda no diagnóstico.
-          console.error(
-            '[ai:provider] modelo indisponível:',
+        await new Promise((resolve) => setTimeout(resolve, pauseMs));
+      }
+      for (const model of candidates) {
+        if (unavailable.has(model)) continue;
+        const remaining = deadline - Date.now();
+        if (remaining < minAttemptMs) break;
+        const attemptStartedAt = Date.now();
+        let response;
+        try {
+          response = await this.client.models.generateContent({
             model,
-            'status',
-            providerStatus(err) ?? '',
-            providerErrorTag(err),
-          );
-          continue;
-        }
-        if (isTransientProviderError(err)) {
-          houveFalhaTransitoria = true;
+            contents: request.prompt,
+            config: {
+              systemInstruction: request.systemInstruction,
+              responseMimeType: 'application/json',
+              // O SDK tipa o schema de forma estrita; o nosso é montado
+              // com os mesmos Type.* e validado em tempo de execução.
+              responseSchema: request.responseSchema as never,
+              // Resposta de estudo, não conversa infinita: teto de saída
+              // protege o limite gratuito e mantém a resposta direta.
+              // Sem temperature/top_p/top_k: parâmetros de amostragem
+              // foram descontinuados nas gerações atuais do modelo.
+              maxOutputTokens: request.maxOutputTokens ?? 4096,
+              abortSignal: AbortSignal.timeout(
+                Math.min(attemptCapMs, remaining),
+              ),
+            },
+          });
+        } catch (err) {
+          if (isInvalidKeyError(err)) {
+            console.error(
+              '[ai:provider] chave recusada pelo provedor, status',
+              providerStatus(err) ?? '',
+              providerErrorTag(err),
+            );
+            throw new AiProviderError(
+              'invalid_api_key',
+              'A chave da IA guardada no servidor foi recusada pelo provedor. ' +
+                'Quem cuida do app precisa conferir a chave no servidor ' +
+                '(nome GEMINI_API_KEY, ambiente Production, chave ativa do AI Studio). ' +
+                'O restante do Dalet continua funcionando.',
+            );
+          }
+          if (isQuotaError(err)) {
+            console.error(
+              '[ai:provider] limite do provedor, status',
+              providerStatus(err) ?? '',
+              providerErrorTag(err),
+            );
+            throw new AiProviderError(
+              'quota_exceeded',
+              'O limite gratuito da IA foi atingido por agora. ' +
+                'O restante do Dalet continua funcionando — tente de novo mais tarde.',
+            );
+          }
+          if (isModelUnavailableError(err)) {
+            // Modelo aposentado/indisponível para esta chave: tenta o
+            // próximo reserva gratuito antes de desistir. Nome do
+            // modelo não é segredo e ajuda no diagnóstico.
+            unavailable.add(model);
+            console.error(
+              '[ai:provider] modelo indisponível:',
+              model,
+              'status',
+              providerStatus(err) ?? '',
+              providerErrorTag(err),
+            );
+            continue;
+          }
+          if (isTransientProviderError(err)) {
+            houveFalhaTransitoria = true;
+            console.error(
+              '[ai:provider] falha transitória, tentando reserva:',
+              model,
+              'status',
+              providerStatus(err) ?? '',
+              providerErrorTag(err),
+              err instanceof Error ? err.name : 'UnknownError',
+              `tentativa ${Date.now() - attemptStartedAt}ms rodada ${round + 1}`,
+            );
+            continue;
+          }
+          // Nunca logar a mensagem bruta: ela pode ecoar trechos da
+          // requisição. Só nome do erro, status e código conhecido.
           console.error(
-            '[ai:provider] falha transitória, tentando reserva:',
-            model,
-            'status',
-            providerStatus(err) ?? '',
-            providerErrorTag(err),
+            '[ai:provider]',
             err instanceof Error ? err.name : 'UnknownError',
+            providerStatus(err) ?? '',
+            providerErrorTag(err),
           );
+          throw new AiProviderError(
+            'provider_error',
+            'A IA não respondeu agora. Tente de novo em instantes; ' +
+              'o restante do Dalet continua funcionando.',
+          );
+        }
+
+        const rawJson = (response.text ?? '').trim();
+        if (!rawJson) {
+          const blocked =
+            response.promptFeedback?.blockReason ||
+            response.candidates?.[0]?.finishReason;
+          const emptyError = new AiProviderError(
+            'empty_response',
+            blocked && blocked !== 'STOP'
+              ? 'A IA não conseguiu responder a esta pergunta (resposta vazia ou bloqueada pelo provedor). Tente reformular a pergunta.'
+              : 'A IA retornou uma resposta vazia. Tente reformular a pergunta.',
+          );
+          // Bloqueio declarado não muda trocando de modelo; vazio
+          // sem bloqueio pode ser tropeço do modelo — tenta o próximo.
+          if (blocked && blocked !== 'STOP') throw emptyError;
+          ultimoErroVazio = emptyError;
+          houveFalhaTransitoria = true;
           continue;
         }
-        // Nunca logar a mensagem bruta: ela pode ecoar trechos da
-        // requisição. Só nome do erro, status e código conhecido.
-        console.error(
-          '[ai:provider]',
-          err instanceof Error ? err.name : 'UnknownError',
-          providerStatus(err) ?? '',
-          providerErrorTag(err),
-        );
-        throw new AiProviderError(
-          'provider_error',
-          'A IA não respondeu agora. Tente de novo em instantes; ' +
-            'o restante do Dalet continua funcionando.',
-        );
-      }
-
-      const rawJson = (response.text ?? '').trim();
-      if (!rawJson) {
-        const blocked =
-          response.promptFeedback?.blockReason ||
-          response.candidates?.[0]?.finishReason;
-        throw new AiProviderError(
-          'empty_response',
-          blocked && blocked !== 'STOP'
-            ? 'A IA não conseguiu responder a esta pergunta (resposta vazia ou bloqueada pelo provedor). Tente reformular a pergunta.'
-            : 'A IA retornou uma resposta vazia. Tente reformular a pergunta.',
-        );
-      }
-      try {
-        const parsed: unknown = JSON.parse(rawJson);
-        if (
-          typeof parsed !== 'object' ||
-          parsed === null ||
-          Array.isArray(parsed)
-        ) {
-          throw new Error('not-an-object');
-        }
-        if (model !== this.model) {
-          console.error(
-            '[ai:provider] respondeu o modelo reserva:',
-            model,
-            '(configurado:',
-            this.model + ')',
+        try {
+          const parsed: unknown = JSON.parse(rawJson);
+          if (
+            typeof parsed !== 'object' ||
+            parsed === null ||
+            Array.isArray(parsed)
+          ) {
+            throw new Error('not-an-object');
+          }
+          if (model !== this.model) {
+            console.error(
+              '[ai:provider] respondeu o modelo reserva:',
+              model,
+              '(configurado:',
+              this.model + ')',
+            );
+          }
+          return { data: parsed as Record<string, unknown>, model };
+        } catch {
+          ultimoErroVazio = new AiProviderError(
+            'invalid_response',
+            'Não foi possível interpretar a resposta da IA. Tente de novo.',
           );
+          houveFalhaTransitoria = true;
+          continue;
         }
-        return { data: parsed as Record<string, unknown>, model };
-      } catch {
-        throw new AiProviderError(
-          'invalid_response',
-          'Não foi possível interpretar a resposta da IA. Tente de novo.',
-        );
       }
     }
 
     if (houveFalhaTransitoria) {
+      // Limite externo declarado com honestidade: não é a chave,
+      // não é a pergunta — o provedor está sobrecarregado agora.
       throw new AiProviderError(
-        'provider_error',
-        'A IA não respondeu agora. Tente de novo em instantes; ' +
-          'o restante do Dalet continua funcionando.',
+        ultimoErroVazio && unavailable.size === 0 && deadline - Date.now() > minAttemptMs
+          ? ultimoErroVazio.code
+          : 'provider_error',
+        ultimoErroVazio && unavailable.size === 0 && deadline - Date.now() > minAttemptMs
+          ? ultimoErroVazio.message
+          : 'O provedor da IA está sobrecarregado agora e não respondeu ' +
+              'dentro do tempo, mesmo tentando os modelos reserva. ' +
+              'Não é a sua pergunta: tente de novo em instantes. ' +
+              'O restante do Dalet continua funcionando.',
+        30,
       );
     }
     // Todos os candidatos responderam modelo indisponível.

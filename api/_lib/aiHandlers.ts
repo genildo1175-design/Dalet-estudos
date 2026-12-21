@@ -262,7 +262,7 @@ async function runAi(
   systemInstruction: string,
   prompt: string,
   responseSchema: Record<string, unknown>,
-  opcoes: { timeoutMs?: number; maxOutputTokens?: number } = {},
+  opcoes: { timeoutMs?: number; totalTimeoutMs?: number; maxOutputTokens?: number } = {},
 ): Promise<
   | { ok: true; model: string; data: Record<string, unknown> }
   | { ok: false; response: ApiResponseLike; code: string }
@@ -302,6 +302,7 @@ async function runAi(
       prompt,
       responseSchema,
       timeoutMs: opcoes.timeoutMs,
+      totalTimeoutMs: opcoes.totalTimeoutMs,
       maxOutputTokens: opcoes.maxOutputTokens,
     });
     return { ok: true, model: result.model, data: result.data };
@@ -1122,6 +1123,7 @@ async function handlePesquisaLinhaTempo(
   // estourar a função, como podia acontecer antes.
   let result = await runAi(instrucao, prompt, PESQUISA_IA_SCHEMA, {
     timeoutMs: 25_000,
+    totalTimeoutMs: 25_000,
     maxOutputTokens: 3072,
   });
   const codigosConfiguracao = [
@@ -1151,6 +1153,7 @@ async function handlePesquisaLinhaTempo(
       .join('\n\n');
     result = await runAi(instrucao, promptEnxuto, PESQUISA_IA_SCHEMA, {
       timeoutMs: 20_000,
+      totalTimeoutMs: 20_000,
       maxOutputTokens: 2048,
     });
   }
