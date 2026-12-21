@@ -312,7 +312,7 @@ export function HistoricoView({
   );
 
   return (
-    <div className="min-w-0 space-y-6">
+    <div className="dalet-mb-revista min-w-0 space-y-6">
       <section aria-label="Resumo do histórico" className="space-y-3">
         <p className="text-sm text-[var(--dalet-ink-muted)]">
           Passagens consultadas, leituras realizadas, buscas e módulos
@@ -601,7 +601,7 @@ export function HistoricoView({
                         onClick={() => abrirItem(item)}
                         className="min-h-[48px] min-w-0 flex-1 cursor-pointer text-left"
                       >
-                        <span className="block truncate font-semibold text-[var(--dalet-ink)]">
+                        <span className="block truncate font-dalet-display text-lg font-semibold leading-snug text-[var(--dalet-ink)]">
                           {item.titulo}
                         </span>
                         <span className="block text-xs text-[var(--dalet-ink-subtle)]">

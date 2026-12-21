@@ -369,7 +369,7 @@ export function FavoritosView({
             aria-label={`Abrir ${item.titulo}`}
             className="min-h-[48px] min-w-0 flex-1 cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
           >
-            <span className="block break-words font-semibold text-[var(--dalet-ink)]">
+            <span className="block break-words font-dalet-display text-lg font-semibold leading-snug text-[var(--dalet-ink)]">
               {item.fixado ? 'Fixado · ' : ''}
               {item.titulo}
             </span>
@@ -538,7 +538,7 @@ export function FavoritosView({
   };
 
   return (
-    <div className="min-w-0 space-y-5">
+    <div className="dalet-mb-revista min-w-0 space-y-5">
       <p className="text-sm text-[var(--dalet-ink-muted)]">
         {itens.length === 0
           ? 'Nenhum favorito ainda neste aparelho.'
