@@ -607,9 +607,14 @@ check(
     navFonte.includes('sobreVerde'),
 );
 check(
-  'inicial aprovada: símbolo é a letra Dalet ד em vetor de curvas arredondadas, sem fonte fina nem quadrado',
-  simboloFonte.includes('M29 9 C23 12 19.5 18 19.5 25') &&
-    simboloFonte.includes('M34 47 C27 54 23.5 68 24 88') &&
+  'símbolo é Dalet ד de contorno único (21 dez 13:27): ponta esquerda curvada, haste única, sem perna de Hê ה',
+  // Prova de forma: um único <path> (contorno só) — a perna
+  // esquerda solta do Hê era um segundo traço e não pode voltar.
+  (simboloFonte.match(/<path /g) ?? []).length === 1 &&
+    simboloFonte.includes('M7 0.5 C4.2 3.5 1.4 7.5 0.7 12.5') &&
+    simboloFonte.includes('C50.2 33 53.5 28 57.8 23.5') &&
+    !simboloFonte.includes('M34 47') &&
+    !simboloFonte.includes('M29 9') &&
     !simboloFonte.includes('Noto Serif Hebrew') &&
     !simboloFonte.includes('<text'),
 );
@@ -991,7 +996,7 @@ check(
     navFonte.includes("collapsed ? 'w-[64px]'") &&
     navFonte.includes('text-[1.9rem]') &&
     navFonte.includes('tracking-[0.34em]') &&
-    simboloFonte.includes('M29 9 C23 12 19.5 18 19.5 25'),
+    simboloFonte.includes('M7 0.5 C4.2 3.5 1.4 7.5 0.7 12.5'),
 );
 
 // Ajustes de 20 dez 2026 às 02:13 (print de Genildo): margens um
