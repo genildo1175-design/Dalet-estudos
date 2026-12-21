@@ -19,7 +19,11 @@ import {
   Type,
 } from './aiProvider.ts';
 import { buildGroundedContext } from './grounding.ts';
-import { understandQuestion } from './questionBrain.ts';
+import {
+  intentToContext,
+  isMeasuredKind,
+  understandQuestion,
+} from './questionBrain.ts';
 import { BIBLICAL_BOOKS } from '../../src/dalet/core/biblicalBooks.ts';
 
 export interface ApiRequestLike {
@@ -251,7 +255,8 @@ const COMMON_RULES =
   '6) Definições Strong em português e resumos de comentários clássicos são tradução/resumo por IA não revisados — quando usá-los, não os apresente como texto original dos autores. ' +
   '7) A base é o que já existe no aplicativo (texto, comentários clássicos internos, dicionário Strong, referências cruzadas); a sua síntese é complemento e posição sobre essa base, não substituto dela. Quando usar o que um comentarista clássico diz, mencione-o pelo nome (ex.: "Matthew Henry observa que…"), sem inventar citação nem atribuir a ele o que não está nas bases fornecidas. Quando houver verbete no original ligado à pergunta, traga a palavra em hebraico/grego com transliteração e código Strong. ' +
   '8) Pergunta de número ou lista (quantos, quais) só se responde com a RESPOSTA MEDIDA NA BASE quando ela vier nas bases; nunca estime contagem. Se não houver resposta medida, declare que a contagem não foi feita nesta consulta. ' +
-  '9) Responda estritamente no JSON especificado.';
+  '9) Quando houver RESPOSTA MEDIDA NA BASE com lista numerada, não reordene, não resuma a lista nem troque itens: explique a partir dela. Pergunta de seguimento herda a anterior conforme o entendimento declarado no prompt. ' +
+  '10) Responda estritamente no JSON especificado.';
 
 async function runAi(
   systemInstruction: string,
@@ -342,6 +347,8 @@ async function safeGroundedContext(input: {
   query: string;
   reference: string;
   strongCode: string;
+  previousContext?: unknown;
+  previousQuery?: string;
 }) {
   try {
     return await buildGroundedContext(input);
@@ -367,7 +374,16 @@ async function safeGroundedContext(input: {
       commentaries: [],
       originalWords: [],
       media: [],
-      intent: understandQuestion(input.query, input.reference),
+      intent: understandQuestion(
+        input.query,
+        input.reference,
+        input.previousQuery
+          ? intentToContext(
+              understandQuestion(input.previousQuery),
+              input.previousQuery,
+            )
+          : null,
+      ),
       measured: null,
     };
   }
@@ -460,6 +476,8 @@ async function handleAssistant(body: unknown): Promise<ApiResponseLike> {
     { field: 'strongCode', maxLength: 24 },
     { field: 'verifiedContext', maxLength: 6000 },
     { field: 'researcherNotes', maxLength: 1500 },
+    { field: 'previousQuery', maxLength: 600 },
+    { field: 'previousContext', maxLength: 4000 },
   ]);
   if (!validation.ok) return validation.response;
   const data = validation.data;
@@ -472,11 +490,59 @@ async function handleAssistant(body: unknown): Promise<ApiResponseLike> {
 
   // Fundamentação no servidor, nas bases reais — o contexto que a
   // tela manda entra como complemento, nunca como única fonte.
+  let previousContext: unknown = null;
+  if (data.previousContext) {
+    try {
+      previousContext = JSON.parse(data.previousContext);
+    } catch {
+      previousContext = null;
+    }
+  }
   const grounded = await safeGroundedContext({
     query: data.query,
     reference: data.reference,
     strongCode: data.strongCode,
+    previousContext,
+    previousQuery: data.previousQuery,
   });
+  const questionContext = intentToContext(grounded.intent, data.query);
+
+  // Medição pedida e não feita, sem pedido de explicação: resposta
+  // honesta direta, sem chamar a IA para chutar número/lista.
+  if (
+    !grounded.measured &&
+    isMeasuredKind(grounded.intent.kind) &&
+    !grounded.intent.wantsExplanation &&
+    !grounded.intent.wantsCommentaries
+  ) {
+    return json(200, {
+      model: 'base do Dalet',
+      provenance: 'measured_unavailable',
+      seal: 'Medição na base indisponível nesta consulta',
+      summaryTitle: 'Não foi possível medir agora',
+      directSynthesis:
+        'Não consegui medir isso na base ARC nesta consulta (base indisponível ou leitura incompleta), então não vou estimar número nem lista. Tente de novo em instantes.',
+      measuredCriterion: '',
+      measuredTiming: '',
+      understoodAs: grounded.intent.understoodAs,
+      questionContext,
+      hasSufficientData: false,
+      insufficientDataNotice:
+        'A medição na base real não foi concluída nesta consulta; nenhum número foi inventado.',
+      nonAuthoritativeNotice:
+        'Contagem e lista do Dalet são medidas sobre o texto ARC como está na base; outra tradução ou edição pode dividir os versículos de outro jeito.',
+      biblicalReferences: [],
+      consultedSources: grounded.sources,
+      textualAndHistoricalFacts: [],
+      hypotheses: [],
+      interpretations: [],
+      studyOutline: [],
+      investigationQuestions: [],
+      classicCommentaries: [],
+      originalWords: [],
+      media: [],
+    });
+  }
 
   // Pergunta só de número/lista: a resposta medida na base vai
   // direto para a tela, sem chamar a IA — número calculado, sem
@@ -491,10 +557,13 @@ async function handleAssistant(body: unknown): Promise<ApiResponseLike> {
     return json(200, {
       model: 'base do Dalet',
       provenance: 'measured_in_base',
-      seal: 'Contagem feita na base do Dalet · confira nos versículos',
+      seal: 'Contagem/lista feita na base do Dalet · confira nos versículos',
       summaryTitle: measured.title,
       directSynthesis: measured.synthesis,
       measuredCriterion: measured.criterion,
+      measuredTiming: measured.timing,
+      understoodAs: grounded.intent.understoodAs,
+      questionContext,
       hasSufficientData: true,
       insufficientDataNotice: '',
       nonAuthoritativeNotice:
@@ -522,6 +591,9 @@ async function handleAssistant(body: unknown): Promise<ApiResponseLike> {
     `Entendimento da pergunta: ${grounded.intent.understoodAs}`,
     data.reference ? `Referência em foco: ${data.reference}` : '',
     data.strongCode ? `Código Strong consultado: ${data.strongCode}` : '',
+    data.previousQuery && grounded.intent.isFollowUp
+      ? `Pergunta anterior da conversa:\n${data.previousQuery}`
+      : '',
     data.query ? `Pergunta:\n${data.query}` : '',
     `BASES DO DALET CONSULTADAS NO SERVIDOR:\n${grounded.text}`,
     data.verifiedContext
@@ -593,7 +665,7 @@ async function handleAssistant(body: unknown): Promise<ApiResponseLike> {
       Number(item.verse),
       String(item.relevanceNote ?? ''),
     );
-    if (validRefs.length >= 8) break;
+    if (validRefs.length >= Math.max(8, grounded.measured?.references.length ?? 0)) break;
   }
   if (validRefs.length === 0) {
     for (const item of grounded.references.slice(0, 6)) {
@@ -603,13 +675,30 @@ async function handleAssistant(body: unknown): Promise<ApiResponseLike> {
 
   // Fontes exibidas são as que o servidor realmente consultou —
   // não as que o modelo alega ter consultado.
+  const aiSynthesis = String(result.data.directSynthesis ?? '');
+  const aiFacts = Array.isArray(result.data.textualAndHistoricalFacts)
+    ? (result.data.textualAndHistoricalFacts as string[])
+    : [];
   return json(200, {
     model: result.model,
     provenance: 'ai_assisted',
-    seal: 'Resposta gerada por IA a partir das bases do Dalet · não revisada',
+    seal: grounded.measured
+      ? 'Lista/número medidos na base do Dalet · explicação gerada por IA, não revisada'
+      : 'Resposta gerada por IA a partir das bases do Dalet · não revisada',
     ...result.data,
-    biblicalReferences: validRefs.slice(0, 8),
+    // A lista/número medidos vão na frente, intactos: a IA explica,
+    // não reordena nem resume a medição.
+    directSynthesis: grounded.measured
+      ? `${grounded.measured.synthesis}\n\n${aiSynthesis}`
+      : aiSynthesis,
+    textualAndHistoricalFacts: grounded.measured
+      ? [...grounded.measured.facts, ...aiFacts]
+      : aiFacts,
+    biblicalReferences: validRefs.slice(0, Math.max(8, grounded.measured?.references.length ?? 0)),
     measuredCriterion: grounded.measured?.criterion ?? '',
+    measuredTiming: grounded.measured?.timing ?? '',
+    understoodAs: grounded.intent.understoodAs,
+    questionContext,
     consultedSources: grounded.sources,
     // Seções estruturadas do que o servidor realmente consultou:
     // comentários internos com autor citado, verbetes no original
@@ -700,11 +789,25 @@ async function handleExegesis(body: unknown): Promise<ApiResponseLike> {
     EXEGESIS_SCHEMA,
   );
   if (!result.ok) return result.response;
+  const aiSynthesis = String(result.data.directSynthesis ?? '');
+  const aiFacts = Array.isArray(result.data.textualAndHistoricalFacts)
+    ? (result.data.textualAndHistoricalFacts as string[])
+    : [];
   return json(200, {
     model: result.model,
     provenance: 'ai_assisted',
-    seal: 'Resposta gerada por IA a partir das bases do Dalet · não revisada',
+    seal: grounded.measured
+      ? 'Lista/número medidos na base do Dalet · explicação gerada por IA, não revisada'
+      : 'Resposta gerada por IA a partir das bases do Dalet · não revisada',
     ...result.data,
+    // A lista/número medidos vão na frente, intactos: a IA explica,
+    // não reordena nem resume a medição.
+    directSynthesis: grounded.measured
+      ? `${grounded.measured.synthesis}\n\n${aiSynthesis}`
+      : aiSynthesis,
+    textualAndHistoricalFacts: grounded.measured
+      ? [...grounded.measured.facts, ...aiFacts]
+      : aiFacts,
   });
 }
 
@@ -794,11 +897,25 @@ async function handleHermeneutics(body: unknown): Promise<ApiResponseLike> {
     HERMENEUTICS_SCHEMA,
   );
   if (!result.ok) return result.response;
+  const aiSynthesis = String(result.data.directSynthesis ?? '');
+  const aiFacts = Array.isArray(result.data.textualAndHistoricalFacts)
+    ? (result.data.textualAndHistoricalFacts as string[])
+    : [];
   return json(200, {
     model: result.model,
     provenance: 'ai_assisted',
-    seal: 'Resposta gerada por IA a partir das bases do Dalet · não revisada',
+    seal: grounded.measured
+      ? 'Lista/número medidos na base do Dalet · explicação gerada por IA, não revisada'
+      : 'Resposta gerada por IA a partir das bases do Dalet · não revisada',
     ...result.data,
+    // A lista/número medidos vão na frente, intactos: a IA explica,
+    // não reordena nem resume a medição.
+    directSynthesis: grounded.measured
+      ? `${grounded.measured.synthesis}\n\n${aiSynthesis}`
+      : aiSynthesis,
+    textualAndHistoricalFacts: grounded.measured
+      ? [...grounded.measured.facts, ...aiFacts]
+      : aiFacts,
   });
 }
 
