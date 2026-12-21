@@ -580,7 +580,7 @@ export function MinhaLeituraView({
     .toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
 
   return (
-    <div className="min-w-0 space-y-8">
+    <div className="dalet-mb-revista min-w-0 space-y-8">
       <div className="space-y-4">
         <p className="text-sm text-[var(--dalet-ink-muted)]">
           {biblia.lidos === 0
@@ -606,7 +606,7 @@ export function MinhaLeituraView({
         <h3 className={classeTituloSecao}>Continuar a Bíblia</h3>
         {posicao ? (
           <div className={classeCartao}>
-            <p className="flex items-center gap-2 text-lg font-bold text-[var(--dalet-ink)]">
+            <p className="flex items-center gap-2 font-dalet-display text-2xl font-bold leading-snug text-[var(--dalet-ink)]">
               <DaletIcon name="book" size={20} className="text-[var(--dalet-gold-700)]" />
               {posicao.rotulo}
             </p>
