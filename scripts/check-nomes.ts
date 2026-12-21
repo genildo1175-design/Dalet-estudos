@@ -1,5 +1,5 @@
 /**
- * Prova do DALET | NOMES lote 1 + blocos 2 a 4 + redesign
+ * Prova do DALET | NOMES lote 1 + blocos 2 a 5 + redesign
  * (21 dez 2026): sem banner verde grande; ao abrir, só os nomes
  * (índice A–Z, busca com/sem acento, filtro por tipo, sem
  * significado na lista); tocar num nome abre o verbete completo
@@ -34,7 +34,7 @@ function check(rotulo: string, ok: boolean) {
 const ler = (caminho: string) => readFileSync(caminho, 'utf8');
 
 // Amostra: tamanho, ids únicos, campos obrigatórios.
-check('193 verbetes (61 do lote 1 + 44 do bloco 2 + 44 do bloco 3 + 44 do bloco 4)', NOMES_AMOSTRA.length === 193);
+check('237 verbetes (61 do lote 1 + 44 do bloco 2 + 44 do bloco 3 + 44 do bloco 4 + 44 do bloco 5)', NOMES_AMOSTRA.length === 237);
 const idsBloco2 = ['abel','ana','babilonia','boaz','caifas','ciro','dalila','damasco','eliseu','esdras','febe','filemom','gamaliel','getsemani','habacuque','hulda','ismael','isabel','jeremias','joao','josue','lazaro','lia','marta','mateus','neemias','nicodemos','obede','onesimo','priscila','pergamo','quis','quetura','rebeca','ruben','sansao','saul','tiago','tome','urim','uz','vasni','zedequias','zipora'];
 check('bloco 2 com 44 verbetes', idsBloco2.length === 44);
 for (const id of idsBloco2) {
@@ -50,7 +50,12 @@ check('bloco 4 com 44 verbetes', idsBloco4.length === 44);
 for (const id of idsBloco4) {
   check(`bloco 4 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
 }
-check('bloco 4 sem verbete novo em V (Vasti, Vasni e Vofsi são os únicos da fonte)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
+const idsBloco5 = ['ananias','apolo','asafe','balaao','balaque','cades','cornelio','dorcas','demetrio','emaus','efeso','fenicia','frigia','gade','gomorra','hazor','heber','idumeia','iscariotes','josias','jerico','jordao','laquis','listra','malaquias','marcos','nabucodonosor','naum','ogue','obede-edom','persia','ponto','quisom','quenaz','reuel','rimom','siquem','sodoma','tamar','tera','uziel','utai','zadoque','zila'];
+check('bloco 5 com 44 verbetes', idsBloco5.length === 44);
+for (const id of idsBloco5) {
+  check(`bloco 5 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
+}
+check('bloco 5 sem verbete novo em V (Vasti, Vasni e Vofsi são os únicos da fonte)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
 check(
   'ids únicos',
   new Set(NOMES_AMOSTRA.map((v) => v.id)).size === NOMES_AMOSTRA.length,
@@ -114,6 +119,12 @@ check('busca pelo nome da fonte acha Quiliom', buscarNomes('chilion').some((v) =
 check('busca pelo nome da fonte acha Mardoqueu', buscarNomes('mordecai').some((v) => v.id === 'mardoqueu'));
 check('busca pelo significado acha Betânia', buscarNomes('casa de cântico').some((v) => v.id === 'betania'));
 check('busca pelo significado acha Jônatas', buscarNomes('dado por Deus').some((v) => v.id === 'jonatas'));
+check('busca sem acento acha Nabucodonosor (bloco 5)', buscarNomes('nabucodonosor').some((v) => v.id === 'nabucodonosor'));
+check('busca com acento acha Éfeso (bloco 5)', buscarNomes('Éfeso').some((v) => v.id === 'efeso'));
+check('busca pelo nome da fonte acha Cades', buscarNomes('kadesh').some((v) => v.id === 'cades'));
+check('busca pelo nome da fonte acha Quenaz', buscarNomes('kenaz').some((v) => v.id === 'quenaz'));
+check('busca pelo significado acha Jordão', buscarNomes('rio do juízo').some((v) => v.id === 'jordao'));
+check('busca pelo significado acha Tamar', buscarNomes('palmeira').some((v) => v.id === 'tamar'));
 
 // Tipos presentes sem inventar povo onde não há.
 const tipos = new Set(NOMES_AMOSTRA.map((v) => v.tipo));
@@ -146,6 +157,7 @@ check('lia minúscula não é nome', reconhecerNomeNoTexto('lia') === null);
 check('sara minúscula não é nome', reconhecerNomeNoTexto('sara') === null);
 check('nome sem verbete não é reconhecido (Saulo)', reconhecerNomeNoTexto('Saulo') === null);
 check('reconhece Simão no texto (bloco 4)', reconhecerNomeNoTexto('Simão')?.id === 'simao');
+check('reconhece Nabucodonosor no texto (bloco 5)', reconhecerNomeNoTexto('Nabucodonosor')?.id === 'nabucodonosor');
 check('palavra comum não é nome', reconhecerNomeNoTexto('Graça') === null);
 check(
   'todo verbete é reconhecido na própria forma',
