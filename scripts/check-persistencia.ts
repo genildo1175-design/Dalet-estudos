@@ -301,4 +301,56 @@ check(
     vistaPovos.includes('povosLigadosAoContexto'),
 );
 
+/* Nomes bíblicos no painel do Workspace (21 dez 2026): entra no
+ * registro no grupo Análise lexical, logo depois do Dicionário
+ * Strong, uma vez só, e a escolha persiste no arranjo salvo. */
+const nomesEntry = registro.WORKSPACE_ALL_MODULES.find(
+  (entry) => entry.id === 'catalogo:nomes-biblicos',
+);
+const indiceStrong = registro.WORKSPACE_ALL_MODULES.findIndex(
+  (entry) => entry.id === 'catalogo:strong',
+);
+check(
+  'Nomes bíblicos no seletor, grupo Análise lexical, depois do Strong, uma vez só',
+  nomesEntry?.label === 'Nomes bíblicos' &&
+    nomesEntry?.category === 'Análise lexical' &&
+    nomesEntry?.kind === 'catalogo' &&
+    registro.WORKSPACE_ALL_MODULES[indiceStrong + 1]?.id ===
+      'catalogo:nomes-biblicos' &&
+    registro.WORKSPACE_ALL_MODULES.filter(
+      (entry) => entry.id === 'catalogo:nomes-biblicos',
+    ).length === 1,
+);
+const arranjoNomes = {
+  ...structuredClone(tipos.WORKSPACE_CONFIG_PADRAO),
+  panelModuleIds: [
+    tipos.WORKSPACE_CONFIG_PADRAO.panelModuleIds[0],
+    'catalogo:nomes-biblicos',
+    ...tipos.WORKSPACE_CONFIG_PADRAO.panelModuleIds.slice(2),
+  ],
+};
+ambientes.saveArranjoAtual(arranjoNomes);
+check(
+  'painel com Nomes bíblicos relido igual ao reiniciar (arranjo salvo)',
+  ambientes.loadArranjoAtual(sanitizeOptions)?.panelModuleIds[1] ===
+    'catalogo:nomes-biblicos',
+);
+const painelNomes = readFileSync(
+  'src/dalet/workspace/panels/NomesPanel.tsx',
+  'utf8',
+);
+const tiposPainel = readFileSync(
+  'src/dalet/workspace/panels/panelTipos.ts',
+  'utf8',
+);
+check(
+  'painel monta o mesmo DALET | NOMES, sem cópia nem módulo novo',
+  catalogoPainel.includes("'catalogo:nomes-biblicos'") &&
+    painelNomes.includes(
+      "from '../../modules/DicionarioNomesModule'",
+    ) &&
+    painelNomes.includes('<DicionarioNomesModule') &&
+    tiposPainel.includes("'catalogo:nomes-biblicos'"),
+);
+
 console.log(`\n${passed} verificações de persistência passaram.`);

@@ -42,6 +42,7 @@
     "core->feature: src/dalet/services/readerInterlinearService.ts -> src/dalet/interlinear/interlinearProvider",
     "core->feature: src/dalet/services/wordStudyService.ts -> src/dalet/interlinear/interlinearProvider",
     "feature->entrada: src/dalet/workspace/panels/InterlinearPanel.tsx -> src/dalet/modules/BibliaInterlinearModule",
+    "feature->entrada: src/dalet/workspace/panels/NomesPanel.tsx -> src/dalet/modules/DicionarioNomesModule",
     "feature->entrada: src/dalet/workspace/panels/PesquisaAvancadaPanel.tsx -> src/dalet/modules/PesquisaAvancadaModule",
     "feature->entrada: src/dalet/workspace/panels/StrongPanel.tsx -> src/dalet/modules/DicionarioStrongModule",
     "feature->feature: src/dalet/assistant/verifiableSourcesRetriever.ts -> src/dalet/archaeology/archaeologyProvider",

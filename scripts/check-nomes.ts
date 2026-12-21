@@ -90,6 +90,11 @@ const busca = ler('src/dalet/busca/buscaIndiceEstatico.ts');
 check('busca universal indexa verbetes', busca.includes("'nomesBiblicos'") && busca.includes("abrirPorId('nome', verbete.id)"));
 check('destino nome tipado', ler('src/dalet/core/destinos.ts').includes("{ tipo: 'nome'; id: string }"));
 check('fronteira conhece a zona nomes', ler('scripts/check-fronteiras.mjs').includes("'nomes'"));
+// Painéis do Workspace (21 dez 2026): mesmo módulo, grupo lexical.
+const registroPaineis = ler('src/dalet/workspace/workspaceRegistro.ts');
+check('nomes na relação dos painéis', registroPaineis.includes("id: 'catalogo:nomes-biblicos', label: 'Nomes bíblicos', category: 'Análise lexical'"));
+check('painel preguiçoso ligado', ler('src/dalet/workspace/WorkspaceCatalogPanel.tsx').includes("'catalogo:nomes-biblicos': lazy(() => import('./panels/NomesPanel'))"));
+check('adaptador monta o mesmo módulo', ler('src/dalet/workspace/panels/NomesPanel.tsx').includes("from '../../modules/DicionarioNomesModule'"));
 
 // Tela: selo, cobertura honesta, persistência da opção, sem SQL.
 const vista = ler('src/dalet/nomes/NomesWorkspaceView.tsx');
