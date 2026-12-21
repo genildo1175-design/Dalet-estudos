@@ -50,6 +50,7 @@ import { oneOf, usePersistedState } from '../core/usePersistedState';
 import {
   applyReaderHeadingColor,
   applyReaderLinkedColor,
+  applyReaderStrongAboveColor,
   applyReaderTextColor,
   readerVerseGapBasePx,
   loadReaderDisplayPrefs,
@@ -346,6 +347,11 @@ export default function LeituraBiblicaModule({
   const [linkedWordKeys, setLinkedWordKeys] = useState<Set<string>>(
     () => new Set(),
   );
+  // Número Strong acima da palavra (Aa): códigos confirmados por
+  // palavra do capítulo, do mesmo mapa da pintura das ligadas.
+  const [strongAboveCodes, setStrongAboveCodes] = useState<
+    Map<string, string>
+  >(() => new Map());
 
   // Trocar para o simples com ferramenta avançada aberta fecha o
   // avançado na hora, sem perder posição, favoritos nem anotações.
@@ -392,6 +398,9 @@ export default function LeituraBiblicaModule({
   useEffect(() => {
     applyReaderHeadingColor(displayPrefs.headingColor);
   }, [displayPrefs.headingColor]);
+  useEffect(() => {
+    applyReaderStrongAboveColor(displayPrefs.strongAboveWordColor);
+  }, [displayPrefs.strongAboveWordColor]);
   const toolbarPopoversRef = useRef<HTMLDivElement | null>(null);
   // Cabeçalho fixo no topo; cartões e texto rolam por baixo
   // (Genildo, 14 dez 2026). A altura medida alimenta o
@@ -682,42 +691,54 @@ export default function LeituraBiblicaModule({
     setSidebarExpandedBookId(currentBook.id);
   }, [currentBook.id, currentBook.testament]);
 
-  // Modo Estudo: busca as palavras do capítulo com ligação
-  // confirmada ao original e pinta só essas — na web e no celular
-  // (print de Genildo, 13 dez 2026). Leitura limpa desliga.
+  // Palavras ligadas ao original (Modo Estudo) e número Strong
+  // acima da palavra (Aa, 20 dez 2026) leem o MESMO mapa de
+  // códigos confirmados do capítulo, numa consulta só: pintar e
+  // numerar nunca divergem. A pintura continua só no Estudo com
+  // leitura limpa desligada; o número vale nos dois modos e mesmo
+  // na leitura limpa, porque é interruptor próprio ligado de
+  // propósito. Desligados os dois, nada é buscado e o texto fica
+  // limpo. Palavra sem correspondência confirmada não entra no
+  // mapa: fica sem pintura e sem número, sem inventar.
+  const paintLinked =
+    studyModeEfetivo &&
+    workspaceConfig.paintLinkedWords &&
+    !displayPrefs.cleanReading;
   useEffect(() => {
     if (
-      !studyModeEfetivo ||
-      !workspaceConfig.paintLinkedWords ||
-      displayPrefs.cleanReading ||
+      (!paintLinked && !displayPrefs.strongAboveWord) ||
       loadingChapter ||
       versesRef.current.length === 0
     ) {
       setLinkedWordKeys(new Set());
+      setStrongAboveCodes(new Map());
       return;
     }
     let active = true;
     import('../services/wordStudyService')
-      .then(({ fetchChapterLinkedWordKeys }) =>
-        fetchChapterLinkedWordKeys(
+      .then(({ fetchChapterWordStrongCodes }) =>
+        fetchChapterWordStrongCodes(
           currentBook.id,
           currentChapter,
           versesRef.current.map((v) => ({ number: v.number, text: v.text })),
         ),
       )
-      .then((keys) => {
-        if (active) setLinkedWordKeys(keys);
+      .then((codes) => {
+        if (!active) return;
+        setStrongAboveCodes(codes);
+        setLinkedWordKeys(new Set(codes.keys()));
       })
       .catch(() => {
-        if (active) setLinkedWordKeys(new Set());
+        if (!active) return;
+        setLinkedWordKeys(new Set());
+        setStrongAboveCodes(new Map());
       });
     return () => {
       active = false;
     };
   }, [
-    studyModeEfetivo,
-    workspaceConfig.paintLinkedWords,
-    displayPrefs.cleanReading,
+    paintLinked,
+    displayPrefs.strongAboveWord,
     loadingChapter,
     currentBook.id,
     currentChapter,
@@ -2910,6 +2931,8 @@ export default function LeituraBiblicaModule({
         cleanReading={displayPrefs.cleanReading}
         lineHeight={displayPrefs.lineSpacingValue}
         twoColumns={displayPrefs.twoColumns}
+        strongAboveWord={displayPrefs.strongAboveWord}
+        strongAboveCodes={strongAboveCodes}
         interlinearEnabled={recursos.interlinear && displayPrefs.interlinear}
         interlinearStatus={
           !recursos.interlinear || !displayPrefs.interlinear
