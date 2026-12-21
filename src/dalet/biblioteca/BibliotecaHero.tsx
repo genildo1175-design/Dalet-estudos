@@ -1,10 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
 import {
   BIBLIOTECA_COLECOES,
   type BibliotecaColecaoId,
 } from './bibliotecaTipos';
 import imgEstante from '../../assets/images/biblioteca-estante-larga-seis-livros-v5.webp';
-import imgGloboTextura from '../../assets/images/biblioteca-estante-globo-textura-v2.webp';
 
 /**
  * Estante da Biblioteca em revista digital (21 dez 2026, correção
@@ -24,47 +22,19 @@ import imgGloboTextura from '../../assets/images/biblioteca-estante-globo-textur
  * já está nela) e sem função duplicada: a linha de contagens
  * abaixo é só legenda.
  *
- * Correção de Genildo em 21 dez 2026 às 00:47: o globo em
- * movimento ficou amassado (o canvas estava em elipse 202 × 160).
- * A imagem inteira foi refeita no padrão da casa, pintura
- * clássica sóbria, com o globo perfeitamente redondo (esfera de
- * 200 × 200 medida no arquivo) e o canvas do giro em círculo
- * 1:1 sobre ela, sem achatar nem deformar. Nomes das seis capas
- * conferidos um a um no arquivo final, todos certos, sem rótulo
- * composto por cima.
+ * Imagem estática (pedido de Genildo em 21 dez 2026 às 08:34):
+ * a animação colocada sobre a estante foi retirada por inteiro —
+ * nada gira, balança ou tremula sobre a imagem, e não há botão de
+ * movimento sobre ela. O globo que se vê é o globo original
+ * pintado na própria imagem larga, como estava no começo, sem
+ * camada nem textura por cima. Só os seis livros seguem clicáveis
+ * dentro da imagem.
  *
- * Movimento lento (pedido de Genildo, 21 dez 2026 às 00:38): a
- * imagem é estática, então o globo gira por um canvas leve em
- * círculo 1:1 sobre a esfera, com textura de mapa-múndi antigo
- * gerada no mesmo estilo sóbrio da pintura (a imagem só mostra a
- * frente; amostrar e espelhar a frente deformava no giro, então a
- * textura traz o mapa inteiro e o verso gira de verdade), e as
- * árvores balançam por camadas recortadas da
- * própria imagem sobre a janela e as plantas. Livros, nomes, mesa
- * e janela não se deformam; as áreas clicáveis ficam por cima.
- * Pausa fora da tela e com a aba escondida, respeito à redução de
- * movimento do aparelho e botão de pausar/retomar com a escolha
- * guardada neste aparelho. Se a textura não carregar, fica a
- * imagem estática de sempre.
- *
- * Ajuste de Genildo em 21 dez 2026 às 00:58: movimento também
- * na chama acesa da lamparina da parede (tremulando devagar e
- * natural, com a luz acompanhando sem piscar forte, por camadas
- * leves de CSS sobre o vidro da lamparina) e na vegetação lá
- * fora da janela (copa da árvore à esquerda e arbustos embaixo,
- * balanço lento pelas máscaras recortadas da própria imagem).
- * Pausa fora da tela, redução de movimento e pausar/retomar
- * valem para tudo: globo, vegetação, plantas e chama.
- *
- * Ajuste de Genildo em 21 dez 2026 às 00:54: a imagem segue a
- * mesma largura dos outros banners da aplicação (largura inteira
- * do conteúdo, como a faixa .mb-imagem das revistas, sem o teto
- * de 1080px nem respiro lateral), mais larga e mais baixa: a
- * cena foi estendida para a direita com a continuação natural da
- * estante (1920 × 913, proporção 2,10 contra 8:5 de antes) e os
- * seis livros se espalharam em 3 colunas × 2 fileiras na parte
- * estendida, sem esticar nem amassar globo, livros ou nomes.
- * Nomes conferidos um a um no arquivo final, todos certos.
+ * A imagem segue a mesma largura dos outros banners da aplicação
+ * (largura inteira do conteúdo, como a faixa .mb-imagem das
+ * revistas, sem teto de largura nem respiro lateral), mais larga
+ * e mais baixa (1920 × 913, proporção 2,10), sem esticar nem
+ * amassar globo, livros ou nomes.
  *
  * As áreas são coordenadas proporcionais (%) medidas sobre a
  * imagem (1920 × 913, proporção mantida no contêiner, sem
@@ -84,10 +54,6 @@ const AREAS_LIVROS: Array<{
   { esquerda: '75.9%', topo: '45.2%', largura: '16.3%', altura: '32.0%' },
 ];
 
-const CHAVE_MOVIMENTO = 'dalet-biblioteca-estante-movimento-v1';
-/** Uma volta completa do globo em 60 segundos: giro bem lento. */
-const VOLTA_GLOBO_MS = 60000;
-
 interface BibliotecaHeroProps {
   /** Quantidade real de leituras por coleção. */
   contagens: Partial<Record<BibliotecaColecaoId, number>>;
@@ -99,144 +65,6 @@ export function BibliotecaHero({ contagens, onAbrirColecao }: BibliotecaHeroProp
     (soma, colecao) => soma + (contagens[colecao.id] ?? 0),
     0,
   );
-  const arteRef = useRef<HTMLDivElement | null>(null);
-  const globoRef = useRef<HTMLCanvasElement | null>(null);
-  const visivelRef = useRef(true);
-  const [naTela, setNaTela] = useState(true);
-  const [movendo, setMovendo] = useState(() => {
-    try {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-      return window.localStorage.getItem(CHAVE_MOVIMENTO) !== '0';
-    } catch {
-      return true;
-    }
-  });
-
-  // Pausa fora da tela: o observador só marca a visibilidade.
-  useEffect(() => {
-    const el = arteRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-    const obs = new IntersectionObserver(
-      (entradas) => {
-        const visivel = entradas[0]?.isIntersecting ?? true;
-        visivelRef.current = visivel;
-        // Pausa também as animações de CSS (vegetação, plantas e
-        // chama), não só o canvas do globo.
-        setNaTela(visivel);
-      },
-      { threshold: 0.12 },
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
-  // Globo girando devagar: canvas leve, colunas da textura com
-  // encurtamento nas bordas da esfera, sombreamento fixo por cima.
-  useEffect(() => {
-    if (!movendo) return;
-    const canvas = globoRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    let raf = 0;
-    let cancelado = false;
-    let fase = 0.12; // África de frente no início, como na imagem
-    let ultimo = performance.now();
-    let ultimoQuadro = 0;
-    const textura = new Image();
-    textura.decoding = 'async';
-
-    const desenhar = (agora: number) => {
-      raf = requestAnimationFrame(desenhar);
-      const dt = agora - ultimo;
-      ultimo = agora;
-      if (!visivelRef.current || document.hidden) return;
-      if (agora - ultimoQuadro < 33) return; // cerca de 30 quadros/s
-      ultimoQuadro = agora;
-      fase -= (dt * Math.PI * 2) / VOLTA_GLOBO_MS;
-      const larguraCss = canvas.clientWidth;
-      const alturaCss = canvas.clientHeight;
-      if (!larguraCss || !alturaCss) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      const largura = Math.round(larguraCss * dpr);
-      const altura = Math.round(alturaCss * dpr);
-      if (canvas.width !== largura || canvas.height !== altura) {
-        canvas.width = largura;
-        canvas.height = altura;
-      }
-      ctx.clearRect(0, 0, largura, altura);
-      ctx.save();
-      ctx.beginPath();
-      ctx.ellipse(largura / 2, altura / 2, largura / 2, altura / 2, 0, 0, Math.PI * 2);
-      ctx.clip();
-      const passo = 2;
-      for (let x = 0; x < largura; x += passo) {
-        const nx = ((x + passo / 2) / largura) * 2 - 1;
-        const corda = altura * Math.sqrt(Math.max(0, 1 - nx * nx));
-        if (corda < 1) continue;
-        const lon = Math.asin(Math.max(-1, Math.min(1, nx))) + fase;
-        const tx = (((lon + Math.PI) / (Math.PI * 2)) % 1 + 1) % 1;
-        ctx.drawImage(
-          textura,
-          tx * textura.naturalWidth,
-          0,
-          Math.max(1, textura.naturalWidth / largura),
-          textura.naturalHeight,
-          x,
-          (altura - corda) / 2,
-          passo + 0.6,
-          corda,
-        );
-      }
-      // Luz fixa da cena: brilho à esquerda, sombra à direita.
-      const luz = ctx.createRadialGradient(
-        largura * 0.34,
-        altura * 0.32,
-        largura * 0.08,
-        largura * 0.52,
-        altura * 0.52,
-        largura * 0.72,
-      );
-      luz.addColorStop(0, 'rgba(255,244,214,0.20)');
-      luz.addColorStop(0.55, 'rgba(255,244,214,0)');
-      luz.addColorStop(1, 'rgba(59,32,6,0.34)');
-      ctx.fillStyle = luz;
-      ctx.fillRect(0, 0, largura, altura);
-      ctx.restore();
-      ctx.beginPath();
-      ctx.ellipse(largura / 2, altura / 2, largura / 2 - 0.5, altura / 2 - 0.5, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(90,55,20,0.45)';
-      ctx.lineWidth = Math.max(1, dpr);
-      ctx.stroke();
-    };
-
-    textura.onload = () => {
-      if (cancelado) return;
-      ultimo = performance.now();
-      raf = requestAnimationFrame(desenhar);
-    };
-    textura.onerror = () => {
-      // Sem textura, fica a imagem estática de sempre.
-      canvas.style.display = 'none';
-    };
-    textura.src = imgGloboTextura;
-    return () => {
-      cancelado = true;
-      cancelAnimationFrame(raf);
-    };
-  }, [movendo]);
-
-  const alternarMovimento = () => {
-    setMovendo((atual) => {
-      const proximo = !atual;
-      try {
-        window.localStorage.setItem(CHAVE_MOVIMENTO, proximo ? '1' : '0');
-      } catch {
-        // Sem guardar, a escolha vale só nesta visita.
-      }
-      return proximo;
-    });
-  };
 
   return (
     <section
@@ -259,20 +87,16 @@ export function BibliotecaHero({ contagens, onAbrirColecao }: BibliotecaHeroProp
         </p>
       </div>
 
-      {/* A imagem da estante com os livros clicáveis dentro dela:
-          largura inteira do bloco, como os outros banners da
-          aplicação (sem teto de largura nem respiro lateral),
-          proporção 1920/913 fixa e sem corte, para as áreas em %
-          caírem sempre sobre o mesmo livro, em qualquer tela e
-          sem rolagem horizontal no celular. Camadas de movimento
-          por cima da imagem e abaixo dos livros: árvores
-          recortadas da própria imagem e o canvas do globo sobre
-          a esfera. */}
+      {/* A imagem larga estática da estante, com o globo original
+          dela e os seis livros clicáveis dentro dela: largura
+          inteira do bloco, como os outros banners da aplicação
+          (sem teto de largura nem respiro lateral), proporção
+          1920/913 fixa e sem corte, para as áreas em % caírem
+          sempre sobre o mesmo livro, em qualquer tela e sem
+          rolagem horizontal no celular. Nada sobre a imagem além
+          das áreas clicáveis dos livros. */}
       <div>
-        <div
-          ref={arteRef}
-          className={`bib-estante-arte relative aspect-[1920/913] w-full overflow-hidden${movendo ? ' bib-estante-movendo' : ''}${naTela ? '' : ' bib-estante-fora-tela'}`}
-        >
+        <div className="bib-estante-arte relative aspect-[1920/913] w-full overflow-hidden">
           <img
             src={imgEstante}
             alt=""
@@ -285,42 +109,6 @@ export function BibliotecaHero({ contagens, onAbrirColecao }: BibliotecaHeroProp
             onError={(e) => {
               e.currentTarget.style.display = 'none';
             }}
-          />
-          <img
-            src={imgEstante}
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            decoding="async"
-            width={1920}
-            height={913}
-            className="bib-arvores-janela pointer-events-none absolute inset-0 h-full w-full object-cover"
-            onError={(e) => {
-              e.currentTarget.style.display = 'none';
-            }}
-          />
-          <img
-            src={imgEstante}
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            decoding="async"
-            width={1920}
-            height={913}
-            className="bib-plantas-penduradas pointer-events-none absolute inset-0 h-full w-full object-cover"
-            onError={(e) => {
-              e.currentTarget.style.display = 'none';
-            }}
-          />
-          <div aria-hidden="true" className="bib-lamparina pointer-events-none absolute">
-            <div className="bib-lamparina-luz" />
-            <div className="bib-lamparina-chama" />
-            <div className="bib-lamparina-nucleo" />
-          </div>
-          <canvas
-            ref={globoRef}
-            aria-hidden="true"
-            className="bib-globo pointer-events-none absolute"
           />
           {BIBLIOTECA_COLECOES.map((colecao, indice) => {
             const area = AREAS_LIVROS[indice % AREAS_LIVROS.length];
@@ -342,15 +130,6 @@ export function BibliotecaHero({ contagens, onAbrirColecao }: BibliotecaHeroProp
               </button>
             );
           })}
-          <button
-            type="button"
-            onClick={alternarMovimento}
-            aria-pressed={movendo}
-            aria-label={movendo ? 'Pausar o movimento da estante' : 'Retomar o movimento da estante'}
-            className="bib-movimento-botao absolute bottom-2 left-2 z-20 cursor-pointer rounded-full px-3 py-1.5 text-[12px] font-semibold text-white focus-visible:outline-none"
-          >
-            {movendo ? '❚❚ Pausar movimento' : '▶ Retomar movimento'}
-          </button>
         </div>
       </div>
 
