@@ -1,5 +1,5 @@
 /**
- * Prova do DALET | NOMES lote 1 + bloco 2 (21 dez 2026): estrutura completa da
+ * Prova do DALET | NOMES lote 1 + bloco 2 + bloco 3 (21 dez 2026): estrutura completa da
  * revista (capa, índice A–Z, busca com/sem acento, filtro por tipo,
  * verbete com selo de tradução por IA, original/Strong, referências
  * clicáveis, vínculos sem duplicar Personagens/Genealogias/Povos/
@@ -28,11 +28,16 @@ function check(rotulo: string, ok: boolean) {
 const ler = (caminho: string) => readFileSync(caminho, 'utf8');
 
 // Amostra: tamanho, ids únicos, campos obrigatórios.
-check('105 verbetes (61 do lote 1 + 44 do bloco 2)', NOMES_AMOSTRA.length === 105);
+check('149 verbetes (61 do lote 1 + 44 do bloco 2 + 44 do bloco 3)', NOMES_AMOSTRA.length === 149);
 const idsBloco2 = ['abel','ana','babilonia','boaz','caifas','ciro','dalila','damasco','eliseu','esdras','febe','filemom','gamaliel','getsemani','habacuque','hulda','ismael','isabel','jeremias','joao','josue','lazaro','lia','marta','mateus','neemias','nicodemos','obede','onesimo','priscila','pergamo','quis','quetura','rebeca','ruben','sansao','saul','tiago','tome','urim','uz','vasni','zedequias','zipora'];
 check('bloco 2 com 44 verbetes', idsBloco2.length === 44);
 for (const id of idsBloco2) {
   check(`bloco 2 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
+}
+const idsBloco3 = ['abigail','absalao','betsaida','betel','cafarnaum','calebe','dina','dario','enoque','ezequiel','filadelfia','festo','galacia','golgota','hermom','hazael','isbosete','icabode','juda','jezabel','judas','lameque','lo','miria','mefibosete','naama','ninive','ofir','onri','patmos','penuel','quedorlaomer','quebar','raabe','roma','samaria','siao','tabor','tessalonica','ur','uri','vofsi','zebedeu','zilpa'];
+check('bloco 3 com 44 verbetes', idsBloco3.length === 44);
+for (const id of idsBloco3) {
+  check(`bloco 3 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
 }
 check(
   'ids únicos',
@@ -85,6 +90,12 @@ check('busca pelo nome da fonte acha Quetura', buscarNomes('keturah').some((v) =
 check('busca pelo nome da fonte acha Febe', buscarNomes('phebe').some((v) => v.id === 'febe'));
 check('busca pelo significado acha Quetura', buscarNomes('incenso').some((v) => v.id === 'quetura'));
 check('busca pelo significado acha Onésimo', buscarNomes('proveitoso').some((v) => v.id === 'onesimo'));
+check('busca sem acento acha Gólgota (bloco 3)', buscarNomes('golgota').some((v) => v.id === 'golgota'));
+check('busca com acento acha Sião (bloco 3)', buscarNomes('Sião').some((v) => v.id === 'siao'));
+check('busca pelo nome da fonte acha Quedorlaomer', buscarNomes('chedorlaomer').some((v) => v.id === 'quedorlaomer'));
+check('busca pelo nome da fonte acha Vofsi', buscarNomes('vophsi').some((v) => v.id === 'vofsi'));
+check('busca pelo significado acha Betel', buscarNomes('casa de Deus').some((v) => v.id === 'betel'));
+check('busca pelo significado acha Icabode', buscarNomes('onde está a glória').some((v) => v.id === 'icabode'));
 
 // Tipos presentes sem inventar povo onde não há.
 const tipos = new Set(NOMES_AMOSTRA.map((v) => v.tipo));
