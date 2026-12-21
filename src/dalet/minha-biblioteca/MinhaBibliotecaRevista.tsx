@@ -17,25 +17,31 @@ export function CabecalhoRevistaMinhaBiblioteca({
   selo?: string;
   /** Título atual da página, sem texto novo. */
   titulo: string;
-  /** Imagem já existente da casa para este assunto (decorativa). */
-  imagem: string;
+  /**
+   * Imagem já existente da casa para este assunto (decorativa).
+   * Ausente quando a própria página já abre com a imagem do assunto
+   * (aba Ler da Biblioteca: a estante), para não duplicar o motivo.
+   */
+  imagem?: string;
 }) {
   return (
     <div className="min-w-0 space-y-3">
       <hr className="mb-filete" aria-hidden="true" />
       {selo ? <p className="mb-kicker">{selo}</p> : null}
       <h2 className="mb-manchete">{titulo}</h2>
-      <img
-        src={imagem}
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        decoding="async"
-        className="mb-imagem"
-        onError={(e) => {
-          e.currentTarget.style.display = 'none';
-        }}
-      />
+      {imagem ? (
+        <img
+          src={imagem}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className="mb-imagem"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none';
+          }}
+        />
+      ) : null}
     </div>
   );
 }
