@@ -1,5 +1,5 @@
 /**
- * Prova do DALET | NOMES lote 1 + bloco 2 + bloco 3 + redesign
+ * Prova do DALET | NOMES lote 1 + blocos 2 a 4 + redesign
  * (21 dez 2026): sem banner verde grande; ao abrir, só os nomes
  * (índice A–Z, busca com/sem acento, filtro por tipo, sem
  * significado na lista); tocar num nome abre o verbete completo
@@ -34,7 +34,7 @@ function check(rotulo: string, ok: boolean) {
 const ler = (caminho: string) => readFileSync(caminho, 'utf8');
 
 // Amostra: tamanho, ids únicos, campos obrigatórios.
-check('149 verbetes (61 do lote 1 + 44 do bloco 2 + 44 do bloco 3)', NOMES_AMOSTRA.length === 149);
+check('193 verbetes (61 do lote 1 + 44 do bloco 2 + 44 do bloco 3 + 44 do bloco 4)', NOMES_AMOSTRA.length === 193);
 const idsBloco2 = ['abel','ana','babilonia','boaz','caifas','ciro','dalila','damasco','eliseu','esdras','febe','filemom','gamaliel','getsemani','habacuque','hulda','ismael','isabel','jeremias','joao','josue','lazaro','lia','marta','mateus','neemias','nicodemos','obede','onesimo','priscila','pergamo','quis','quetura','rebeca','ruben','sansao','saul','tiago','tome','urim','uz','vasni','zedequias','zipora'];
 check('bloco 2 com 44 verbetes', idsBloco2.length === 44);
 for (const id of idsBloco2) {
@@ -45,6 +45,12 @@ check('bloco 3 com 44 verbetes', idsBloco3.length === 44);
 for (const id of idsBloco3) {
   check(`bloco 3 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
 }
+const idsBloco4 = ['aser','andre','amos','bate-seba','betania','cedrom','cirene','da','dota','efraim','esau','filipos','fineias','gaza','gileade','hama','horebe','iconio','itamar','jesse','joel','jonatas','laodiceia','lidia','manasses','mardoqueu','naftali','nata','orfa','otniel','penina','potifar','quiliom','querite','rama','rodes','simao','safira','tabita','tarso','uriel','uza','zebulom','zofar'];
+check('bloco 4 com 44 verbetes', idsBloco4.length === 44);
+for (const id of idsBloco4) {
+  check(`bloco 4 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
+}
+check('bloco 4 sem verbete novo em V (Vasti, Vasni e Vofsi são os únicos da fonte)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
 check(
   'ids únicos',
   new Set(NOMES_AMOSTRA.map((v) => v.id)).size === NOMES_AMOSTRA.length,
@@ -102,6 +108,12 @@ check('busca pelo nome da fonte acha Quedorlaomer', buscarNomes('chedorlaomer').
 check('busca pelo nome da fonte acha Vofsi', buscarNomes('vophsi').some((v) => v.id === 'vofsi'));
 check('busca pelo significado acha Betel', buscarNomes('casa de Deus').some((v) => v.id === 'betel'));
 check('busca pelo significado acha Icabode', buscarNomes('onde está a glória').some((v) => v.id === 'icabode'));
+check('busca sem acento acha Bate-Seba (bloco 4)', buscarNomes('bate-seba').some((v) => v.id === 'bate-seba'));
+check('busca com acento acha Simão (bloco 4)', buscarNomes('Simão').some((v) => v.id === 'simao'));
+check('busca pelo nome da fonte acha Quiliom', buscarNomes('chilion').some((v) => v.id === 'quiliom'));
+check('busca pelo nome da fonte acha Mardoqueu', buscarNomes('mordecai').some((v) => v.id === 'mardoqueu'));
+check('busca pelo significado acha Betânia', buscarNomes('casa de cântico').some((v) => v.id === 'betania'));
+check('busca pelo significado acha Jônatas', buscarNomes('dado por Deus').some((v) => v.id === 'jonatas'));
 
 // Tipos presentes sem inventar povo onde não há.
 const tipos = new Set(NOMES_AMOSTRA.map((v) => v.tipo));
@@ -133,7 +145,7 @@ check('pronome lo minúsculo não é nome', reconhecerNomeNoTexto('lo') === null
 check('lia minúscula não é nome', reconhecerNomeNoTexto('lia') === null);
 check('sara minúscula não é nome', reconhecerNomeNoTexto('sara') === null);
 check('nome sem verbete não é reconhecido (Saulo)', reconhecerNomeNoTexto('Saulo') === null);
-check('nome sem verbete não é reconhecido (Simão)', reconhecerNomeNoTexto('Simão') === null);
+check('reconhece Simão no texto (bloco 4)', reconhecerNomeNoTexto('Simão')?.id === 'simao');
 check('palavra comum não é nome', reconhecerNomeNoTexto('Graça') === null);
 check(
   'todo verbete é reconhecido na própria forma',
