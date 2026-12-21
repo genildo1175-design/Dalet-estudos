@@ -98,6 +98,18 @@ export interface MinhaBibliotecaItem {
   criadoEm: string | null;
   atualizadoEm: string | null;
   destino: MinhaBibliotecaDestino;
+  /**
+   * Organização do lote 2 (Favoritos completos): pasta, etiquetas,
+   * observação e coleções temáticas moram na entrada `favorito` do
+   * Caderno (`dalet_caderno_v1`), a base única que já existe — sem
+   * base nova nem cópia. Item sem organização traz vazio, nunca
+   * valor inventado. Etiqueta de coleção tem a forma
+   * `colecao/<slug>` e `colecoes` traz o nome legível dela.
+   */
+  pasta: string;
+  etiquetas: string[];
+  observacao: string;
+  colecoes: string[];
 }
 
 /** Leitura unificada dos quatro submódulos, num retrato só. */
