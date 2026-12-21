@@ -296,3 +296,27 @@ export const ROTULO_TIPO_NOME: Record<TipoNome, string> = {
   povo: 'Povo',
   outro: 'Outro',
 };
+
+/**
+ * Reconhecimento do nome no texto bíblico (redesign 21 dez 2026):
+ * só nome que já tem verbete nesta edição, na forma portuguesa do
+ * verbete e com inicial maiúscula, como o nome próprio aparece no
+ * texto. Inicial maiúscula evita confundir palavra comum com nome
+ * ("lo", "lia", "sara" minúsculas não abrem verbete); forma que
+ * ainda não tem verbete (Saulo, Simão e os demais nomes fora dos
+ * 149) não é reconhecida — o toque segue o caminho de sempre da
+ * palavra, sem inventar correspondência.
+ */
+const VERBETE_POR_NOME_NO_TEXTO = new Map(
+  NOMES_AMOSTRA.map((verbete) => [normalizarNome(verbete.nomePt), verbete]),
+);
+
+export function reconhecerNomeNoTexto(palavra: string): VerbeteNome | null {
+  const limpa = palavra.trim();
+  if (!limpa) return null;
+  const inicial = limpa.charAt(0);
+  if (inicial !== inicial.toUpperCase() || inicial === inicial.toLowerCase()) {
+    return null;
+  }
+  return VERBETE_POR_NOME_NO_TEXTO.get(normalizarNome(limpa)) ?? null;
+}
