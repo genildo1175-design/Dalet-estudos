@@ -132,6 +132,8 @@ export interface AssistantInvestigationResult {
   fromCache: boolean;
   summaryTitle: string;
   directSynthesis: string;
+  /** Critério medido da contagem/lista, quando houve (linha na tela). */
+  measuredCriterion?: string;
   hasSufficientData: boolean;
   insufficientDataNotice: string;
   nonAuthoritativeNotice: string;

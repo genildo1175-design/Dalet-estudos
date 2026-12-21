@@ -19,6 +19,8 @@ import {
   Type,
 } from './aiProvider.ts';
 import { buildGroundedContext } from './grounding.ts';
+import { understandQuestion } from './questionBrain.ts';
+import { BIBLICAL_BOOKS } from '../../src/dalet/core/biblicalBooks.ts';
 
 export interface ApiRequestLike {
   method: string;
@@ -248,7 +250,8 @@ const COMMON_RULES =
   '5) Separe fato documentado, hipótese e interpretação; nenhuma leitura teológica é apresentada como verdade absoluta nem com autoridade doutrinária. ' +
   '6) Definições Strong em português e resumos de comentários clássicos são tradução/resumo por IA não revisados — quando usá-los, não os apresente como texto original dos autores. ' +
   '7) A base é o que já existe no aplicativo (texto, comentários clássicos internos, dicionário Strong, referências cruzadas); a sua síntese é complemento e posição sobre essa base, não substituto dela. Quando usar o que um comentarista clássico diz, mencione-o pelo nome (ex.: "Matthew Henry observa que…"), sem inventar citação nem atribuir a ele o que não está nas bases fornecidas. Quando houver verbete no original ligado à pergunta, traga a palavra em hebraico/grego com transliteração e código Strong. ' +
-  '8) Responda estritamente no JSON especificado.';
+  '8) Pergunta de número ou lista (quantos, quais) só se responde com a RESPOSTA MEDIDA NA BASE quando ela vier nas bases; nunca estime contagem. Se não houver resposta medida, declare que a contagem não foi feita nesta consulta. ' +
+  '9) Responda estritamente no JSON especificado.';
 
 async function runAi(
   systemInstruction: string,
@@ -364,6 +367,8 @@ async function safeGroundedContext(input: {
       commentaries: [],
       originalWords: [],
       media: [],
+      intent: understandQuestion(input.query, input.reference),
+      measured: null,
     };
   }
 }
@@ -473,8 +478,48 @@ async function handleAssistant(body: unknown): Promise<ApiResponseLike> {
     strongCode: data.strongCode,
   });
 
+  // Pergunta só de número/lista: a resposta medida na base vai
+  // direto para a tela, sem chamar a IA — número calculado, sem
+  // custo novo e sem risco de estimativa inventada. O selo diz
+  // exatamente isso; não finge que foi a IA.
+  const measured = grounded.measured;
+  if (
+    measured &&
+    !grounded.intent.wantsExplanation &&
+    !grounded.intent.wantsCommentaries
+  ) {
+    return json(200, {
+      model: 'base do Dalet',
+      provenance: 'measured_in_base',
+      seal: 'Contagem feita na base do Dalet · confira nos versículos',
+      summaryTitle: measured.title,
+      directSynthesis: measured.synthesis,
+      measuredCriterion: measured.criterion,
+      hasSufficientData: true,
+      insufficientDataNotice: '',
+      nonAuthoritativeNotice:
+        'Contagem sobre o texto ARC como está no Dalet; outra tradução ou edição pode dividir os versículos de outro jeito.',
+      biblicalReferences: measured.references.map((item) => ({
+        bookName: item.bookName,
+        chapter: item.chapter,
+        verse: item.verse,
+        relevanceNote: item.note,
+      })),
+      consultedSources: grounded.sources,
+      textualAndHistoricalFacts: measured.facts,
+      hypotheses: [],
+      interpretations: [],
+      studyOutline: [],
+      investigationQuestions: [],
+      classicCommentaries: [],
+      originalWords: [],
+      media: [],
+    });
+  }
+
   const prompt = [
     `Eixo de investigação: ${data.modeLabel || data.mode || 'passagens'}`,
+    `Entendimento da pergunta: ${grounded.intent.understoodAs}`,
     data.reference ? `Referência em foco: ${data.reference}` : '',
     data.strongCode ? `Código Strong consultado: ${data.strongCode}` : '',
     data.query ? `Pergunta:\n${data.query}` : '',
@@ -494,6 +539,68 @@ async function handleAssistant(body: unknown): Promise<ApiResponseLike> {
   );
   if (!result.ok) return result.response;
 
+  // Referências clicáveis só as que existem: livro do catálogo,
+  // capítulo dentro do livro, sem duplicar. Referência que a IA
+  // inventou fora do catálogo é descartada aqui, não vai à tela.
+  const normalizeName = (value: string) =>
+    value
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim();
+  const seenRefs = new Set<string>();
+  const validRefs: {
+    bookName: string;
+    chapter: number;
+    verse: number;
+    relevanceNote: string;
+  }[] = [];
+  const pushRef = (
+    bookName: string,
+    chapter: number,
+    verse: number,
+    relevanceNote: string,
+  ) => {
+    const book = BIBLICAL_BOOKS.find(
+      (item) =>
+        normalizeName(item.name) === normalizeName(bookName) ||
+        normalizeName(item.abbr) === normalizeName(bookName),
+    );
+    if (!book) return;
+    if (!Number.isInteger(chapter) || chapter < 1 || chapter > book.chapters)
+      return;
+    if (!Number.isInteger(verse) || verse < 1 || verse > 200) return;
+    const key = `${book.id}:${chapter}:${verse}`;
+    if (seenRefs.has(key)) return;
+    seenRefs.add(key);
+    validRefs.push({
+      bookName: book.name,
+      chapter,
+      verse,
+      relevanceNote: relevanceNote.slice(0, 300),
+    });
+  };
+  for (const item of grounded.measured?.references ?? []) {
+    pushRef(item.bookName, item.chapter, item.verse, item.note);
+  }
+  const aiRefs = Array.isArray(result.data.biblicalReferences)
+    ? (result.data.biblicalReferences as Record<string, unknown>[])
+    : [];
+  for (const item of aiRefs) {
+    pushRef(
+      String(item.bookName ?? ''),
+      Number(item.chapter),
+      Number(item.verse),
+      String(item.relevanceNote ?? ''),
+    );
+    if (validRefs.length >= 8) break;
+  }
+  if (validRefs.length === 0) {
+    for (const item of grounded.references.slice(0, 6)) {
+      pushRef(item.bookName, item.chapter, item.verse, 'Passagem consultada na base do Dalet.');
+    }
+  }
+
   // Fontes exibidas são as que o servidor realmente consultou —
   // não as que o modelo alega ter consultado.
   return json(200, {
@@ -501,6 +608,8 @@ async function handleAssistant(body: unknown): Promise<ApiResponseLike> {
     provenance: 'ai_assisted',
     seal: 'Resposta gerada por IA a partir das bases do Dalet · não revisada',
     ...result.data,
+    biblicalReferences: validRefs.slice(0, 8),
+    measuredCriterion: grounded.measured?.criterion ?? '',
     consultedSources: grounded.sources,
     // Seções estruturadas do que o servidor realmente consultou:
     // comentários internos com autor citado, verbetes no original

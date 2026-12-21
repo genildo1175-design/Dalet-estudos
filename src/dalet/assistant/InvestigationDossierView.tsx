@@ -216,6 +216,11 @@ export function InvestigationDossierView({
           <p className="mt-1.5 text-[17px] leading-relaxed text-[var(--dalet-ink)]">
             {result.directSynthesis}
           </p>
+          {result.measuredCriterion?.trim() && (
+            <p className="mt-2 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] p-3 text-[15px] leading-relaxed text-[var(--dalet-ink-muted)] [overflow-wrap:anywhere]">
+              {result.measuredCriterion}
+            </p>
+          )}
         </div>
       </section>
 

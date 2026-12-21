@@ -81,6 +81,9 @@ export function buildInvestigationMarkdown(params: {
     '',
     '## Síntese Investigativa',
     result.directSynthesis,
+    result.measuredCriterion?.trim()
+      ? `\n**Critério medido:** ${result.measuredCriterion}`
+      : '',
     '',
   ].filter((line) => line !== '');
 

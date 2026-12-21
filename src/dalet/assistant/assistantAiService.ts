@@ -116,6 +116,7 @@ export function createAssistantAiService(): AssistantAiService {
         fromCache: false,
         summaryTitle: payload.summaryTitle ?? 'Investigação Bíblica',
         directSynthesis: payload.directSynthesis ?? '',
+        measuredCriterion: payload.measuredCriterion ?? '',
         hasSufficientData: Boolean(payload.hasSufficientData ?? true),
         insufficientDataNotice: payload.insufficientDataNotice ?? '',
         nonAuthoritativeNotice:

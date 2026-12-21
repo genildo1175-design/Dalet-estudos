@@ -24,12 +24,20 @@ import { BIBLICAL_BOOKS, type BiblicalBook } from '../../src/dalet/core/biblical
 import {
   classicCommentariesFor,
   classicCommentariesForChapter,
+  CLASSIC_COMMENTARY_AUTHORS,
   CLASSIC_COMMENTARY_SEAL,
+  CLASSIC_COMMENTARY_SECTIONS,
 } from '../../src/dalet/data/classicCommentary.ts';
 import {
   matchAssistantMedia,
   type AssistantMediaItem,
 } from '../../src/dalet/data/assistantMedia.ts';
+import {
+  countVerseWords,
+  questionTerms,
+  understandQuestion,
+  type QuestionIntent,
+} from './questionBrain.ts';
 
 export type { AssistantMediaItem };
 
@@ -58,6 +66,31 @@ export interface GroundedOriginalWord {
   occurrences: number | null;
 }
 
+/**
+ * Resposta medida na base real (contagem/lista): número calculado
+ * pelo servidor sobre o texto ARC, nunca estimado pela IA. Quando a
+ * pergunta é só de número/lista, esta resposta vai direto para a
+ * tela, sem chamar o provedor de IA (sem custo e sem invenção).
+ */
+export interface MeasuredAnswer {
+  title: string;
+  /** Frase principal, já com o número e o critério declarado. */
+  synthesis: string;
+  /** Critério medido, em português simples (linha na tela). */
+  criterion: string;
+  facts: string[];
+  references: {
+    bookId: string;
+    bookName: string;
+    chapter: number;
+    verse: number;
+    label: string;
+    note: string;
+  }[];
+  sourceName: string;
+  sourceScope: string;
+}
+
 export interface GroundedContext {
   /** Texto pronto para o prompt, com fontes rotuladas. */
   text: string;
@@ -79,6 +112,10 @@ export interface GroundedContext {
   originalWords: GroundedOriginalWord[];
   /** Imagens/mapas curados ligados ao tema (seção "Imagem e mapa"). */
   media: AssistantMediaItem[];
+  /** Intenção entendida da pergunta (cérebro de respostas). */
+  intent: QuestionIntent;
+  /** Contagem/lista medida na base, quando a pergunta pede número. */
+  measured: MeasuredAnswer | null;
 }
 
 interface SupabaseConfig {
@@ -553,23 +590,13 @@ function commentaryToLines(commentaries: GroundedCommentary[]): string[] {
   ];
 }
 
-const STOP_WORDS = new Set([
-  'sobre', 'quais', 'qual', 'como', 'entre', 'para', 'com', 'sem',
-  'dos', 'das', 'nos', 'nas', 'uma', 'que', 'por', 'significa',
-  'quer', 'dizer', 'biblia', 'versiculo', 'texto', 'palavra',
-  'explique', 'explica', 'analise', 'investigue', 'compare',
-  'resuma', 'estudo', 'deus', 'jesus', 'cristo', 'senhor',
-]);
-
+/**
+ * Termos do tema da pergunta (cérebro de respostas): as palavras da
+ * própria pergunta — "quantos", "versículos", "linha", "comentários"
+ * — não são tema e não entram na concordância nem nos comentários.
+ */
 function questionKeywords(query: string): string[] {
-  return [
-    ...new Set(
-      normalize(query)
-        .replace(/[^a-z0-9\s]/g, ' ')
-        .split(/\s+/)
-        .filter((word) => word.length >= 4 && !STOP_WORDS.has(word)),
-    ),
-  ].slice(0, 3);
+  return questionTerms(query, 3);
 }
 
 interface ConcordanceRow {
@@ -612,7 +639,7 @@ async function fetchConcordance(
     if (!rows || rows.length === 0) continue;
     const total = rows[0].total_count;
     lines.push(
-      `Concordância real da palavra "${keyword}" na ARC${typeof total === 'number' ? ` (${total} ocorrência(s))` : ''}, primeiros versículos:`,
+      `Concordância real da palavra "${keyword}" na ARC${typeof total === 'number' ? ` (${total} versículo(s) contêm a palavra)` : ''}, primeiros versículos:`,
     );
     for (const row of rows) {
       if (!row.book_name || row.chapter == null || row.verse == null) continue;
@@ -632,6 +659,429 @@ async function fetchConcordance(
     }
   }
   return { lines, references };
+}
+
+// ----------------------------------------------------------------
+// Resposta medida: contagem/lista calculada na base ARC real
+// ----------------------------------------------------------------
+
+interface ShortVerseRow {
+  book: string;
+  chapter: number;
+  verse: number;
+  text: string;
+}
+
+/**
+ * Cache em memória da instância (6h): a contagem de versículos
+ * curtos da Bíblia inteira lê só os candidatos curtos da base, e o
+ * resultado se repete igual até a base mudar. Sem dado da pessoa.
+ */
+const measuredCache = new Map<string, { at: number; value: MeasuredAnswer }>();
+const MEASURED_CACHE_MS = 6 * 60 * 60 * 1000;
+
+function scopeBookNames(intent: QuestionIntent): string[] | null {
+  if (intent.scope.book) return [intent.scope.book.name];
+  if (intent.scope.testament) {
+    return BIBLICAL_BOOKS.filter(
+      (book) => book.testament === intent.scope.testament,
+    ).map((book) => book.name);
+  }
+  return null;
+}
+
+function verseReference(
+  row: ShortVerseRow,
+  note: string,
+): MeasuredAnswer['references'][number] | null {
+  const book = BIBLICAL_BOOKS.find(
+    (item) => normalize(item.name) === normalize(row.book),
+  );
+  if (!book) return null;
+  return {
+    bookId: book.id,
+    bookName: book.name,
+    chapter: row.chapter,
+    verse: row.verse,
+    label: `${book.name} ${row.chapter}:${row.verse}`,
+    note,
+  };
+}
+
+/**
+ * Versículos curtos medidos no texto ARC. "Uma linha" depende da
+ * tela e da edição, então o critério declarado é por palavras (ou
+ * caracteres, quando a pessoa pede assim) — e a resposta mostra as
+ * faixas vizinhas para a pessoa conferir sem travar a pergunta.
+ * Leitura leve: o filtro `not.ilike` com sublinhados pede à base só
+ * os textos até o teto de caracteres; a contagem de palavras é
+ * feita aqui, versículo a versículo.
+ */
+async function measureShortVerses(
+  config: SupabaseConfig,
+  intent: QuestionIntent,
+): Promise<MeasuredAnswer | null> {
+  const cacheKey = [
+    'curtos',
+    intent.scope.book?.id ?? intent.scope.testament ?? 'biblia',
+    intent.scope.chapter ?? '',
+    intent.maxWords,
+    intent.maxChars ?? '',
+  ].join(':');
+  const cached = measuredCache.get(cacheKey);
+  if (cached && Date.now() - cached.at < MEASURED_CACHE_MS) {
+    return cached.value;
+  }
+
+  const charCap = Math.min(
+    220,
+    Math.max(intent.maxChars ?? 0, intent.maxWords * 18, 90),
+  );
+  const names = scopeBookNames(intent);
+  const rows: ShortVerseRow[] = [];
+  const pageSize = 1000;
+  for (let page = 0; page < 24; page += 1) {
+    const params = new URLSearchParams({
+      select: 'book,chapter,verse,text',
+      version: 'eq.ARC',
+      // Sublinhado no ilike = um caractere: "não casa com N+1
+      // caracteres" é "tem no máximo N caracteres", sem SQL novo.
+      text: `not.ilike.${'_'.repeat(charCap + 1)}`,
+      order: 'id.asc',
+      limit: String(pageSize),
+      offset: String(page * pageSize),
+    });
+    if (names && names.length === 1) params.set('book', `eq.${names[0]}`);
+    if (names && names.length > 1) {
+      params.set('book', `in.(${names.map((name) => `"${name}"`).join(',')})`);
+    }
+    if (intent.scope.chapter) {
+      params.set('chapter', `eq.${intent.scope.chapter}`);
+    }
+    const batch = await supabaseFetch<ShortVerseRow[]>(
+      config,
+      `verses?${params.toString()}`,
+    );
+    if (!batch) return null;
+    rows.push(...batch);
+    if (batch.length < pageSize) break;
+  }
+  if (rows.length === 0) return null;
+
+  const measured = rows
+    .map((row) => ({
+      row,
+      words: countVerseWords(row.text ?? ''),
+      chars: (row.text ?? '').trim().length,
+    }))
+    .filter((item) => item.words > 0);
+  const within = measured.filter((item) =>
+    intent.maxChars
+      ? item.chars <= intent.maxChars
+      : item.words <= intent.maxWords,
+  );
+  const bands = [2, 3, 4, 5, 6, 8, 10]
+    .filter((band) => band !== intent.maxWords)
+    .map(
+      (band) =>
+        `Até ${band} palavras: ${measured.filter((item) => item.words <= band).length.toLocaleString('pt-BR')} versículo(s).`,
+    );
+  const examples = [...within]
+    .sort((a, b) => a.words - b.words || a.chars - b.chars)
+    .slice(0, 8)
+    .map((item) =>
+      verseReference(
+        item.row,
+        `“${clip(item.row.text, 160)}” (${item.words} palavra(s))`,
+      ),
+    )
+    .filter(
+      (item): item is MeasuredAnswer['references'][number] => item !== null,
+    );
+
+  const criterion = intent.maxChars
+    ? `Critério medido: versículo com até ${intent.maxChars} caracteres no texto ARC ${intent.scope.label}. "Uma linha" muda com a tela e com o tamanho da letra; por isso a contagem é por tamanho do texto, e você pode pedir outro limite.`
+    : `Critério medido: versículo com até ${intent.maxWords} palavras no texto ARC ${intent.scope.label} — o que cabe numa linha de celular em letra comum. "Uma linha" muda com a tela e com o tamanho da letra; por isso a contagem é por palavras, e as faixas abaixo mostram os limites vizinhos.`;
+  const answer: MeasuredAnswer = {
+    title:
+      intent.kind === 'lista_versiculos_curtos'
+        ? 'Versículos curtos'
+        : 'Quantos versículos curtos há',
+    synthesis: `${within.length.toLocaleString('pt-BR')} versículo(s) ${intent.scope.label} têm ${intent.maxChars ? `até ${intent.maxChars} caracteres` : `até ${intent.maxWords} palavras`} no texto ARC. A contagem foi feita versículo a versículo na base do Dalet, não é estimativa.`,
+    criterion,
+    facts: [
+      ...bands,
+      'Toque numa referência abaixo para abrir o versículo no Leitor e conferir.',
+    ],
+    references: examples,
+    sourceName: 'Texto bíblico ARC (contagem na base)',
+    sourceScope: `Versículos ${intent.maxChars ? `até ${intent.maxChars} caracteres` : `até ${intent.maxWords} palavras`} ${intent.scope.label}`,
+  };
+  measuredCache.set(cacheKey, { at: Date.now(), value: answer });
+  return answer;
+}
+
+/** Total de versículos do escopo, contado pela própria base. */
+async function measureTotalVerses(
+  config: SupabaseConfig,
+  intent: QuestionIntent,
+): Promise<MeasuredAnswer | null> {
+  const names = scopeBookNames(intent);
+  const params = new URLSearchParams({
+    select: 'verse',
+    version: 'eq.ARC',
+    limit: '1',
+  });
+  if (names && names.length === 1) params.set('book', `eq.${names[0]}`);
+  if (names && names.length > 1) {
+    params.set('book', `in.(${names.map((name) => `"${name}"`).join(',')})`);
+  }
+  if (intent.scope.chapter) {
+    params.set('chapter', `eq.${intent.scope.chapter}`);
+  }
+  let total: number | null = null;
+  try {
+    const res = await fetch(`${config.url}/rest/v1/verses?${params.toString()}`, {
+      headers: {
+        apikey: config.anonKey,
+        Authorization: `Bearer ${config.anonKey}`,
+        Prefer: 'count=exact',
+        Range: '0-0',
+      },
+      signal: AbortSignal.timeout(8_000),
+    });
+    const range = res.headers.get('content-range') ?? '';
+    const parsed = Number(range.split('/')[1]);
+    if (res.ok && Number.isInteger(parsed) && parsed >= 0) total = parsed;
+  } catch {
+    total = null;
+  }
+  if (total === null) return null;
+  return {
+    title: 'Quantos versículos há',
+    synthesis: `Há ${total.toLocaleString('pt-BR')} versículo(s) ${intent.scope.label} na base ARC do Dalet.`,
+    criterion:
+      'Critério medido: contagem das linhas do texto ARC na base do Dalet, no escopo pedido.',
+    facts: [
+      'Outras traduções e edições podem dividir ou juntar versículos de outro jeito; o número acima é o da ARC como está no Dalet.',
+    ],
+    references: [],
+    sourceName: 'Texto bíblico ARC (contagem na base)',
+    sourceScope: `Total de versículos ${intent.scope.label}`,
+  };
+}
+
+/** Estrutura (livros/capítulos): catálogo real dos 66 livros. */
+function measureStructure(intent: QuestionIntent): MeasuredAnswer {
+  const books = intent.scope.book
+    ? [intent.scope.book]
+    : BIBLICAL_BOOKS.filter(
+        (book) =>
+          !intent.scope.testament || book.testament === intent.scope.testament,
+      );
+  const chapters = books.reduce((sum, book) => sum + book.chapters, 0);
+  const isBooks = intent.structureUnit === 'livros';
+  return {
+    title: isBooks ? 'Quantos livros há' : 'Quantos capítulos há',
+    synthesis: isBooks
+      ? `Há ${books.length} livro(s) ${intent.scope.label}, no cânon de 66 livros usado pelo Dalet.`
+      : `Há ${chapters.toLocaleString('pt-BR')} capítulo(s) ${intent.scope.label}.`,
+    criterion:
+      'Critério medido: catálogo dos 66 livros do Dalet, com os capítulos de cada livro.',
+    facts: intent.scope.book
+      ? [`${intent.scope.book.name} tem ${intent.scope.book.chapters} capítulo(s).`]
+      : [
+          `Antigo Testamento: ${BIBLICAL_BOOKS.filter((b) => b.testament === 'AT').length} livros. Novo Testamento: ${BIBLICAL_BOOKS.filter((b) => b.testament === 'NT').length} livros.`,
+        ],
+    references: [],
+    sourceName: 'Catálogo de livros do Dalet',
+    sourceScope: intent.scope.label,
+  };
+}
+
+/** Palavra: concordância real, contando versículos que a contêm. */
+async function measureWord(
+  config: SupabaseConfig,
+  intent: QuestionIntent,
+): Promise<MeasuredAnswer | null> {
+  if (!intent.term) return null;
+  const rows = await supabaseFetch<ConcordanceRow[]>(
+    config,
+    'rpc/dalet_concordance_search',
+    {
+      method: 'POST',
+      body: {
+        p_term: intent.term,
+        p_match_mode: intent.term.includes(' ') ? 'phrase' : 'exact_word',
+        p_testament: intent.scope.testament,
+        p_book_id: intent.scope.book?.id ?? null,
+        p_chapter: intent.scope.chapter,
+        p_verse: null,
+        p_original_script: null,
+        p_strong_filter: null,
+        p_sort_by: 'book_order',
+        p_limit: 8,
+        p_offset: 0,
+      },
+    },
+  );
+  if (!rows) return null;
+  const total = rows[0]?.total_count ?? 0;
+  const references = rows
+    .map((row) => {
+      const book = BIBLICAL_BOOKS.find((item) => item.id === row.book_id);
+      if (!book || row.chapter == null || row.verse == null) return null;
+      return {
+        bookId: book.id,
+        bookName: book.name,
+        chapter: row.chapter,
+        verse: row.verse,
+        label: `${book.name} ${row.chapter}:${row.verse}`,
+        note: `“${clip(row.verse_text ?? '', 200)}”`,
+      };
+    })
+    .filter(
+      (item): item is MeasuredAnswer['references'][number] => item !== null,
+    );
+  return {
+    title: `A palavra “${intent.term}”`,
+    synthesis: `A palavra “${intent.term}” aparece em ${Number(total).toLocaleString('pt-BR')} versículo(s) ${intent.scope.label}, no texto ARC.`,
+    criterion:
+      'Critério medido: concordância do Dalet sobre o texto ARC, contando os versículos que contêm a palavra inteira (um versículo com a palavra duas vezes conta uma vez nesta lista).',
+    facts:
+      references.length > 0
+        ? ['Os primeiros versículos estão abaixo; toque para abrir no Leitor.']
+        : ['Nenhum versículo com essa palavra foi achado neste escopo.'],
+    references,
+    sourceName: 'Concordância ARC do Dalet',
+    sourceScope: `Palavra “${intent.term}” ${intent.scope.label}`,
+  };
+}
+
+async function measureAnswer(
+  config: SupabaseConfig,
+  intent: QuestionIntent,
+): Promise<MeasuredAnswer | null> {
+  switch (intent.kind) {
+    case 'contagem_versiculos_curtos':
+    case 'lista_versiculos_curtos':
+      return measureShortVerses(config, intent);
+    case 'contagem_total_versiculos':
+      return measureTotalVerses(config, intent);
+    case 'contagem_estrutura':
+      return measureStructure(intent);
+    case 'contagem_palavra':
+      return measureWord(config, intent);
+    default:
+      return null;
+  }
+}
+
+/**
+ * Comentários existentes ligados ao TEMA da pergunta: procura os
+ * termos nas seções clássicas já publicadas no app (604 seções, 9
+ * autores) e no Henry completo já traduzido (busca da base). Só
+ * entra seção que realmente contém o termo, com crédito do autor.
+ */
+function thematicClassicCommentaries(
+  terms: string[],
+  exclude: Set<string>,
+): GroundedCommentary[] {
+  if (terms.length === 0) return [];
+  const scored = CLASSIC_COMMENTARY_SECTIONS.map((section) => {
+    const haystack = normalize(section.textPt);
+    const hits = terms.filter((term) => haystack.includes(term)).length;
+    return { section, hits };
+  })
+    .filter((item) => item.hits > 0)
+    .sort((a, b) => b.hits - a.hits);
+  const found: GroundedCommentary[] = [];
+  const authorsSeen = new Set<string>();
+  for (const { section } of scored) {
+    const author = CLASSIC_COMMENTARY_AUTHORS.find(
+      (item) => item.id === section.authorId,
+    );
+    const book = BIBLICAL_BOOKS.find((item) => item.id === section.bookId);
+    if (!author || !book) continue;
+    const key = `${author.name}|${section.bookId}:${section.chapter}:${section.verseStart}-${section.verseEnd}`;
+    if (exclude.has(key) || authorsSeen.has(author.id)) continue;
+    exclude.add(key);
+    authorsSeen.add(author.id);
+    found.push({
+      authorName: author.name,
+      authorYears: author.years,
+      credit: author.credit,
+      seal: author.seal ?? CLASSIC_COMMENTARY_SEAL,
+      bookId: book.id,
+      bookName: book.name,
+      chapter: section.chapter,
+      verseStart: section.verseStart,
+      verseEnd: section.verseEnd,
+      label: `${book.abbr} ${section.chapter}:${section.verseStart}–${section.verseEnd}`,
+      excerpt: clip(section.textPt, 900),
+    });
+    if (found.length >= 3) break;
+  }
+  return found;
+}
+
+interface FullCommentarySearchItem {
+  book_id?: string;
+  chapter?: number;
+  verse_start?: number | null;
+  verse_end?: number | null;
+  excerpt?: string;
+  attributed_author?: string;
+}
+
+/** Henry completo já traduzido no Dalet, buscado pelo tema. */
+async function thematicFullCommentary(
+  config: SupabaseConfig,
+  terms: string[],
+  exclude: Set<string>,
+): Promise<GroundedCommentary[]> {
+  const term = terms[0];
+  if (!term) return [];
+  const data = await supabaseFetch<{ items?: FullCommentarySearchItem[] }>(
+    config,
+    'rpc/dalet_full_commentary_search',
+    {
+      method: 'POST',
+      body: {
+        p_work_id: 'henry-completo',
+        p_term: term,
+        p_mode: 'universal',
+        p_limit: 3,
+        p_offset: 0,
+      },
+    },
+  );
+  const found: GroundedCommentary[] = [];
+  for (const item of data?.items ?? []) {
+    const book = BIBLICAL_BOOKS.find((entry) => entry.id === item.book_id);
+    if (!book || item.chapter == null || !item.excerpt) continue;
+    const verseStart = item.verse_start ?? 1;
+    const verseEnd = item.verse_end ?? verseStart;
+    const key = `${item.attributed_author?.trim() || 'Matthew Henry'}|${book.id}:${item.chapter}:${verseStart}-${verseEnd}`;
+    if (exclude.has(key)) continue;
+    exclude.add(key);
+    found.push({
+      authorName: item.attributed_author?.trim() || 'Matthew Henry',
+      authorYears: '1662–1714',
+      credit:
+        'Matthew Henry · Comentário completo · original em inglês em domínio público',
+      seal: 'Tradução por IA · não revisada',
+      bookId: book.id,
+      bookName: book.name,
+      chapter: item.chapter,
+      verseStart,
+      verseEnd,
+      label: `${book.abbr} ${item.chapter}:${verseStart}–${verseEnd}`,
+      excerpt: clip(item.excerpt, 900),
+    });
+    if (found.length >= 2) break;
+  }
+  return found;
 }
 
 export interface GroundingInput {
@@ -667,7 +1117,35 @@ export async function buildGroundedContext(
   // Mídia curada é lista local conferida: não depende do Supabase.
   const media = matchAssistantMedia(input.query, input.reference);
 
+  // Cérebro de respostas: entender a intenção antes de consultar.
+  // Contagem/lista é medida na base; explicação/tema vai à IA com
+  // as fontes certas já consultadas abaixo.
+  const intent = understandQuestion(input.query, input.reference);
+
   if (!config) {
+    // Estrutura (livros/capítulos) é catálogo local: responde mesmo
+    // sem a base configurada, sem inventar número.
+    const localMeasured =
+      intent.kind === 'contagem_estrutura' ? measureStructure(intent) : null;
+    if (localMeasured) {
+      return {
+        text: `RESPOSTA MEDIDA NA BASE (número calculado, não estimativa):\n${localMeasured.synthesis}\n${localMeasured.criterion}`,
+        sources: [
+          {
+            sourceName: localMeasured.sourceName,
+            scopeOrEntry: localMeasured.sourceScope,
+            status: 'verificada_no_contexto',
+          },
+        ],
+        references,
+        hasGrounding: true,
+        commentaries: [],
+        originalWords: [],
+        media,
+        intent,
+        measured: localMeasured,
+      };
+    }
     return {
       text:
         'BASES DO DALET: não configuradas neste ambiente do servidor. ' +
@@ -685,7 +1163,50 @@ export async function buildGroundedContext(
       commentaries: [],
       originalWords: [],
       media,
+      intent,
+      measured: null,
     };
+  }
+
+  // Pergunta de número/lista: medir na base real primeiro. Se a
+  // pessoa também quer explicação ou comentários, o número medido
+  // entra como fato no contexto da IA; se é só o número, a resposta
+  // medida vai direto para a tela, sem chamar a IA.
+  const measured = await measureAnswer(config, intent);
+  if (measured) {
+    blocks.push(
+      'RESPOSTA MEDIDA NA BASE (número calculado pelo servidor sobre ' +
+        'o texto ARC; use exatamente este número, sem recalcular nem ' +
+        `estimar):\n${measured.synthesis}\n${measured.criterion}\n` +
+        measured.facts.map((fact) => `  ${fact}`).join('\n'),
+    );
+    sources.push({
+      sourceName: measured.sourceName,
+      scopeOrEntry: measured.sourceScope,
+      status: 'verificada_no_contexto',
+    });
+    for (const item of measured.references) {
+      references.push({
+        bookId: item.bookId,
+        bookName: item.bookName,
+        chapter: item.chapter,
+        verse: item.verse,
+        label: item.label,
+      });
+    }
+    if (!intent.wantsExplanation && !intent.wantsCommentaries) {
+      return {
+        text: blocks.join('\n\n'),
+        sources,
+        references,
+        hasGrounding: true,
+        commentaries: [],
+        originalWords: [],
+        media,
+        intent,
+        measured,
+      };
+    }
   }
 
   if (ref) {
@@ -733,7 +1254,7 @@ export async function buildGroundedContext(
   // Sem referência na pergunta: concordância real pelos termos, e os
   // versículos achados viram alvo dos comentários clássicos.
   let concordanceReferences: GroundedContext['references'] = [];
-  if (!ref && input.query.trim()) {
+  if (!ref && input.query.trim() && intent.kind !== 'contagem_palavra') {
     const concordance = await fetchConcordance(config, input.query);
     if (concordance.lines.length > 0) {
       blocks.push(concordance.lines.join('\n'));
@@ -766,6 +1287,27 @@ export async function buildGroundedContext(
         )
         .slice(0, 4);
   const commentaries = collectCommentaries(commentaryTargets);
+  // Tema sem referência (ou pedido explícito de comentários): buscar
+  // também nos comentários que já existem no Dalet pelo assunto —
+  // seções clássicas publicadas e Henry completo já traduzido.
+  const terms = questionKeywords(input.query);
+  if (
+    terms.length > 0 &&
+    (intent.wantsCommentaries || !ref || commentaries.length === 0)
+  ) {
+    const seen = new Set(
+      commentaries.map(
+        (item) =>
+          `${item.authorName}|${item.bookId}:${item.chapter}:${item.verseStart}-${item.verseEnd}`,
+      ),
+    );
+    const full = await thematicFullCommentary(config, terms, seen);
+    const thematic = thematicClassicCommentaries(terms, seen);
+    for (const item of [...full, ...thematic]) {
+      if (commentaries.length >= 4) break;
+      commentaries.push(item);
+    }
+  }
   if (commentaries.length > 0) {
     blocks.push(commentaryToLines(commentaries).join('\n'));
     sources.push({
@@ -846,6 +1388,8 @@ export async function buildGroundedContext(
       commentaries,
       originalWords: shownWords,
       media,
+      intent,
+      measured,
     };
   }
 
@@ -859,5 +1403,7 @@ export async function buildGroundedContext(
     commentaries,
     originalWords: shownWords,
     media,
+    intent,
+    measured,
   };
 }
