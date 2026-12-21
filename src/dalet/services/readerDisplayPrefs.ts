@@ -33,6 +33,16 @@ export type ReaderLinkedColorId =
   | 'marrom';
 
 export type ReaderTextColorId = 'padrao' | ReaderLinkedColorId;
+/** Cor viva do número Strong acima da palavra (menu Aa). */
+export type ReaderStrongAboveColorId =
+  | 'vermelho'
+  | 'laranja'
+  | 'ambar'
+  | 'verde'
+  | 'turquesa'
+  | 'azul'
+  | 'roxo'
+  | 'rosa';
 /** Fontes manuscritas só para o subtítulo (pilhas do aparelho). */
 export type ReaderHandwritingFontFamily =
   | 'manuscrita'
@@ -118,6 +128,16 @@ export interface ReaderDisplayPrefs {
    * apertar o texto, sem apagar a escolha.
    */
   twoColumns: boolean;
+  /**
+   * Número Strong pequeno acima de cada palavra do texto bíblico
+   * (20 dez 2026). Desligado por padrão; ligado, só palavra com
+   * correspondência confirmada com o original (hebraico no AT,
+   * grego no NT, mesmo mapeamento honesto do toque/pintura) ganha
+   * número — palavra sem correspondência fica sem, nunca inventado.
+   */
+  strongAboveWord: boolean;
+  /** Cor do número Strong acima da palavra; persiste com o interruptor. */
+  strongAboveWordColor: ReaderStrongAboveColorId;
 }
 
 export const READER_DISPLAY_PREFS_KEY = 'dalet_reader_display_prefs_v1';
@@ -144,6 +164,8 @@ export const DEFAULT_READER_DISPLAY_PREFS: ReaderDisplayPrefs = {
   interlinearStrong: true,
   interlinearAlwaysOpen: true,
   twoColumns: false,
+  strongAboveWord: false,
+  strongAboveWordColor: 'vermelho',
 };
 
 /**
@@ -294,6 +316,31 @@ export const READER_LINKED_COLORS: {
   { id: 'verde', label: 'Verde', swatch: '#2E6B34', swatchDark: '#8FD69A' },
   { id: 'vinho', label: 'Vinho', swatch: '#9C2B3F', swatchDark: '#F0A3B0' },
   { id: 'marrom', label: 'Marrom', swatch: '#7A4A21', swatchDark: '#E0B07F' },
+];
+
+/**
+ * Paleta viva do número Strong acima da palavra. `swatch` é o tom
+ * dos temas claros (Claro/Linho e painel claro) e `swatchDark` o
+ * dos temas Escuro/Preto e painel escuro; os dois foram conferidos
+ * com contraste acima de 4,5:1 sobre as superfícies dos temas e
+ * das 15 cores de painel (prova em check-leitura-aa.ts). Os valores
+ * do texto vivem em dalet-theme.css
+ * (html[data-dalet-strong-above-color=...]).
+ */
+export const READER_STRONG_ABOVE_COLORS: {
+  id: ReaderStrongAboveColorId;
+  label: string;
+  swatch: string;
+  swatchDark: string;
+}[] = [
+  { id: 'vermelho', label: 'Vermelho vivo', swatch: '#991B1B', swatchDark: '#FFA39E' },
+  { id: 'laranja', label: 'Laranja vivo', swatch: '#9A3412', swatchDark: '#FFB74D' },
+  { id: 'ambar', label: 'Âmbar', swatch: '#92400E', swatchDark: '#FFD54F' },
+  { id: 'verde', label: 'Verde vivo', swatch: '#166534', swatchDark: '#69F0AE' },
+  { id: 'turquesa', label: 'Turquesa', swatch: '#115E59', swatchDark: '#64FFDA' },
+  { id: 'azul', label: 'Azul vivo', swatch: '#1D4ED8', swatchDark: '#A8C7FA' },
+  { id: 'roxo', label: 'Roxo vivo', swatch: '#6D28D9', swatchDark: '#D1B3FF' },
+  { id: 'rosa', label: 'Rosa vivo', swatch: '#9D174D', swatchDark: '#FFA8C5' },
 ];
 
 export const READER_LINE_SPACING_MIN = 1.4;
@@ -507,6 +554,12 @@ export function sanitizeReaderDisplayPrefs(raw: unknown): ReaderDisplayPrefs {
     interlinearStrong: value.interlinearStrong !== false,
     interlinearAlwaysOpen: value.interlinearAlwaysOpen !== false,
     twoColumns: value.twoColumns === true,
+    strongAboveWord: value.strongAboveWord === true,
+    strongAboveWordColor: READER_STRONG_ABOVE_COLORS.some(
+      (item) => item.id === value.strongAboveWordColor,
+    )
+      ? (value.strongAboveWordColor as ReaderStrongAboveColorId)
+      : DEFAULT_READER_DISPLAY_PREFS.strongAboveWordColor,
   };
 }
 
@@ -600,4 +653,20 @@ export function persistReaderStudyMode(on: boolean): void {
   } catch {
     // Armazenamento indisponível: a escolha vale só nesta sessão.
   }
+}
+
+/**
+ * A cor do número Strong vira atributo no <html>; dalet-theme.css
+ * troca o token --dalet-strong-above conforme o tema e o modo do
+ * painel. O atributo vai sempre (inclusive na cor padrão), para o
+ * tom certo valer também dentro de painel claro/escuro.
+ */
+export function applyReaderStrongAboveColor(
+  color: ReaderStrongAboveColorId,
+): void {
+  if (typeof document === 'undefined') return;
+  document.documentElement.setAttribute(
+    'data-dalet-strong-above-color',
+    color,
+  );
 }

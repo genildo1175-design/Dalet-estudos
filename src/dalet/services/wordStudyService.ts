@@ -177,25 +177,52 @@ export async function fetchVerseStrongTokens(
 }
 
 /**
- * Palavras do capítulo com ligação confirmada ao original, para o
- * "Modo Estudo" da versão web pintar só o que tem correspondência real.
+ * Códigos Strong confirmados por palavra do capítulo, chave
+ * `${versículo}:${contentIndex}` (contentIndex como em
+ * splitVerseWords). É a fonte única da pintura das palavras
+ * ligadas (Modo Estudo) e do número Strong acima da palavra
+ * (menu Aa, 20 dez 2026): os dois leem o MESMO mapa, da MESMA
+ * consulta aos tokens do capítulo inteiro e do MESMO mapeamento
+ * honesto do clique (mapClickedWordToStrong: posição + glossário).
  *
- * Uma única consulta aos tokens do capítulo inteiro; cada palavra de
- * conteúdo em português passa pelo mesmo mapeamento honesto do clique
- * (mapClickedWordToStrong: posição + glossário). Palavra sem código
- * confirmado NÃO entra no conjunto e não é pintada — sem alinhamento
- * PT por palavra no banco (Fase 2b), pintar tudo seria inventar.
- *
- * Retorna chaves `${versículo}:${contentIndex}` (contentIndex como em
- * splitVerseWords). Sem configuração/rede, conjunto vazio.
+ * Cobertura real, sem inventar: só entra palavra de conteúdo em
+ * português cuja correspondência com um token do original
+ * (hebraico no AT, grego no NT) é confirmada por esse mapeamento.
+ * Palavra funcional (artigo, preposição…), palavra fora do
+ * glossário PT→EN do mapeamento, token sem Strong e versículo sem
+ * tokens ficam SEM código — na tela, sem número e sem pintura.
+ * Não há alinhamento PT por palavra no banco (Fase 2b); mostrar
+ * número em toda palavra seria inventar correspondência.
+ * Sem configuração/rede, mapa vazio.
  */
-export async function fetchChapterLinkedWordKeys(
+export function buildChapterWordStrongCodes(
+  verses: { number: number; text: string }[],
+  tokensByVerse: Map<number, OrderedInterlinearToken[]>,
+): Map<string, string> {
+  const codes = new Map<string, string>();
+  for (const verse of verses) {
+    const tokens = tokensByVerse.get(verse.number);
+    if (!tokens || tokens.length === 0) continue;
+    for (const part of splitVerseWords(verse.text)) {
+      if (part.contentIndex === null || !part.clean) continue;
+      const code = mapClickedWordToStrong({
+        verseText: verse.text,
+        wordContentIndex: part.contentIndex,
+        clickedWord: part.clean,
+        tokens,
+      });
+      if (code) codes.set(`${verse.number}:${part.contentIndex}`, code);
+    }
+  }
+  return codes;
+}
+
+export async function fetchChapterWordStrongCodes(
   bookId: string,
   chapter: number,
   verses: { number: number; text: string }[],
-): Promise<Set<string>> {
-  const linked = new Set<string>();
-  if (!dataPortal.isConfigured() || verses.length === 0) return linked;
+): Promise<Map<string, string>> {
+  if (!dataPortal.isConfigured() || verses.length === 0) return new Map();
   try {
     const params = new URLSearchParams({
       select: 'verse,token_order,strong_number,lexical_meaning,part_of_speech',
@@ -213,10 +240,9 @@ export async function fetchChapterLinkedWordKeys(
         part_of_speech: string | null;
       }[]
     >('interlinear_words', params);
-    if (resultado.status !== 'ok') return linked;
-    const rows = resultado.data;
+    if (resultado.status !== 'ok') return new Map();
     const tokensByVerse = new Map<number, OrderedInterlinearToken[]>();
-    for (const row of rows) {
+    for (const row of resultado.data) {
       const code = (row.strong_number ?? '').trim().toUpperCase();
       if (!code) continue;
       const list = tokensByVerse.get(row.verse) ?? [];
@@ -227,24 +253,24 @@ export async function fetchChapterLinkedWordKeys(
       });
       tokensByVerse.set(row.verse, list);
     }
-    for (const verse of verses) {
-      const tokens = tokensByVerse.get(verse.number);
-      if (!tokens || tokens.length === 0) continue;
-      for (const part of splitVerseWords(verse.text)) {
-        if (part.contentIndex === null || !part.clean) continue;
-        const code = mapClickedWordToStrong({
-          verseText: verse.text,
-          wordContentIndex: part.contentIndex,
-          clickedWord: part.clean,
-          tokens,
-        });
-        if (code) linked.add(`${verse.number}:${part.contentIndex}`);
-      }
-    }
-    return linked;
+    return buildChapterWordStrongCodes(verses, tokensByVerse);
   } catch {
-    return linked;
+    return new Map();
   }
+}
+
+/**
+ * Palavras do capítulo com ligação confirmada ao original, para o
+ * "Modo Estudo" pintar só o que tem correspondência real — as
+ * chaves do mesmo mapa de códigos acima, sem segunda consulta.
+ */
+export async function fetchChapterLinkedWordKeys(
+  bookId: string,
+  chapter: number,
+  verses: { number: number; text: string }[],
+): Promise<Set<string>> {
+  const codes = await fetchChapterWordStrongCodes(bookId, chapter, verses);
+  return new Set(codes.keys());
 }
 
 export interface StrongOccurrenceHighlightTarget {
