@@ -175,6 +175,9 @@ export function NomesWorkspaceView({
             {NOMES_AMOSTRA.length} verbetes nesta edição
           </span>
           <span className="rounded-full bg-white/10 px-3 py-1.5">
+            {contagemPorLetra.size} letras com verbete
+          </span>
+          <span className="rounded-full bg-white/10 px-3 py-1.5">
             Fonte com mais de 2.500 nomes
           </span>
           <span className="rounded-full bg-[#FFF3D6] px-3 py-1.5 text-[#8A6D2F]">
@@ -336,8 +339,9 @@ export function NomesWorkspaceView({
           ficaram de fora dela.
         </p>
         <p className="mt-2">
-          Esta edição traz {NOMES_AMOSTRA.length} verbetes verificados, de A
-          a Z — ainda não é o dicionário inteiro. O significado em português
+          Esta edição traz {NOMES_AMOSTRA.length} verbetes verificados em{' '}
+          {contagemPorLetra.size} letras, de A a Z — K, W, X e Y ainda não
+          têm verbete em português nesta edição — ainda não é o dicionário inteiro. O significado em português
           é tradução por IA, não revisada; o original hebraico ou grego e o
           número Strong só aparecem onde a correspondência é segura, e a
           contagem de ocorrências fica no verbete Strong, medido na base do
