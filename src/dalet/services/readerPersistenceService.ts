@@ -6,6 +6,13 @@ import {
 } from '../data/biblicalBooks';
 import type { BibleTranslationId } from './biblicalTextService';
 import type { VerseAnnotation } from '../components/VerseStudyPanel';
+import {
+  aplicarFavoritoVersiculoNaBase,
+  CADERNO_STORAGE_KEY,
+  cadernoStorageDoAparelho,
+  salvarCaderno,
+  sanearBase,
+} from '../core/cadernoBase';
 
 export const READER_STORAGE_VERSION = 1;
 
@@ -537,6 +544,35 @@ export function persistFavoriteToggle(
   }
 
   const result = safeSetEnvelope(READER_STORAGE_KEYS.favorites, next);
+  // Espelho no Caderno (Minha Biblioteca, lote 2): favoritar pelo
+  // Leitor entra na base única na hora e desfavoritar manda a
+  // entrada para a lixeira preservando pasta/etiquetas/observação.
+  // Nenhuma chave é apagada; se o espelho falhar, o favorito do
+  // Leitor continua valendo e a migração reconcilia ao abrir o
+  // Caderno, como antes.
+  try {
+    const storage = cadernoStorageDoAparelho();
+    if (storage) {
+      const bruto = storage.getItem(CADERNO_STORAGE_KEY);
+      const base = sanearBase(bruto ? (JSON.parse(bruto) as unknown) : null);
+      const gravado = next[targetKey];
+      const nova = aplicarFavoritoVersiculoNaBase(
+        base,
+        {
+          chave: targetKey,
+          referencia: entry.reference,
+          bookId: entry.bookId,
+          chapter: entry.chapter,
+          verse: entry.verse,
+          criadoEm: gravado?.createdAt ?? entry.createdAt ?? '',
+        },
+        Boolean(gravado),
+      );
+      if (nova !== base) salvarCaderno(nova, storage);
+    }
+  } catch {
+    // Espelho é reconciliação, nunca trava o favorito do Leitor.
+  }
   return { next, result };
 }
 

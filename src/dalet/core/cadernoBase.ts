@@ -1229,3 +1229,80 @@ export function lugarOpcaoDeAtlas(lugar: {
 export function corpoDosBlocos(blocos: CadernoBloco[]): string {
   return textoPuroDosBlocos(blocos);
 }
+
+/**
+ * Espelho do favorito de versículo do Leitor na base única
+ * (Minha Biblioteca, lote 2 — Favoritos completos, 20 dez 2026).
+ *
+ * Antes, favoritar pelo Leitor só entrava no Caderno quando a
+ * migração rodava ao abrir o Caderno, e desfavoritar nunca saía:
+ * as duas casas divergiam. Agora o alternar do Leitor espelha na
+ * hora, na MESMA entrada determinística da migração
+ * (`legado:favorito:<livro>:<cap>:<ver>`), sem apagar chave
+ * nenhuma e sem perder dado:
+ * - favoritar cria a entrada ou tira ela da lixeira, preservando
+ *   pasta, etiquetas, observação e coleções já organizadas;
+ * - desfavoritar manda a entrada para a lixeira (restaurável no
+ *   Caderno), preservando a organização para quando o versículo
+ *   voltar a ser favorito. Sem túmulo: a fonte sumiu, a migração
+ *   não recria, e a entrada na lixeira guarda o que foi organizado.
+ */
+export interface FavoritoVersiculoAlvo {
+  /** Chave do Leitor: `livro:capitulo:versiculo`. */
+  chave: string;
+  referencia: string;
+  bookId: string;
+  chapter: number;
+  verse: number;
+  criadoEm: string;
+}
+
+export function idFavoritoVersiculo(chave: string): string {
+  return `legado:favorito:${chave}`;
+}
+
+export function aplicarFavoritoVersiculoNaBase(
+  base: CadernoBase,
+  alvo: FavoritoVersiculoAlvo,
+  favorito: boolean,
+): CadernoBase {
+  const id = idFavoritoVersiculo(alvo.chave);
+  const existente = base.entradas.find((e) => e.id === id);
+  if (!favorito) {
+    if (!existente || existente.excluidoEm) return base;
+    return {
+      ...base,
+      entradas: base.entradas.map((e) =>
+        e.id === id ? { ...e, excluidoEm: new Date().toISOString() } : e,
+      ),
+    };
+  }
+  const entrada = existente
+    ? {
+        ...existente,
+        excluidoEm: null,
+        titulo: existente.titulo || alvo.referencia,
+        referencia: existente.referencia || alvo.referencia,
+        bookId: existente.bookId ?? alvo.bookId,
+        chapter: existente.chapter ?? alvo.chapter,
+        verse: existente.verse ?? alvo.verse,
+      }
+    : criarEntrada({
+        id,
+        tipo: 'favorito',
+        origem: 'dalet_reader_favorites_v1',
+        titulo: alvo.referencia,
+        referencia: alvo.referencia,
+        bookId: alvo.bookId,
+        chapter: alvo.chapter,
+        verse: alvo.verse,
+        criadoEm: alvo.criadoEm || new Date().toISOString(),
+        atualizadoEm: alvo.criadoEm || new Date().toISOString(),
+        extra: { legadoAtualizadoEm: alvo.criadoEm },
+      });
+  const gravada = gravarEntradaNaBase(base, entrada);
+  return {
+    ...gravada,
+    tumulosLegado: gravada.tumulosLegado.filter((t) => t !== id),
+  };
+}
