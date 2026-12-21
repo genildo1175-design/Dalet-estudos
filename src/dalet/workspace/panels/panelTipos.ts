@@ -150,8 +150,25 @@ export function panelModuleProps(
       }
       if (target === 'dicionario-strong') {
         props.onOpenModule('catalogo:strong', {
-          strongCode: lastTool?.code,
+          strongCode:
+            destino?.tipo === 'strong' ? destino.code : lastTool?.code,
         });
+        return;
+      }
+      if (target === 'dicionario-nomes') {
+        props.onOpenModule('catalogo:nomes-biblicos', {
+          nomeId: destino?.tipo === 'nome' ? destino.id : undefined,
+        });
+        return;
+      }
+      if (target === 'povos-civilizacoes') {
+        props.onOpenModule('catalogo:povos-do-mundo');
+        return;
+      }
+      if (target === 'atlas-biblico') {
+        props.onOpenAtlas(
+          destino?.tipo === 'lugar' ? destino.id : undefined,
+        );
         return;
       }
       if (target === 'laboratorio-idiomas') {

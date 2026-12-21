@@ -103,6 +103,8 @@ export interface WorkspacePanelWordStudy {
 export interface WorkspacePanelSeed {
   term?: string;
   strongCode?: string;
+  /** Verbete do DALET | NOMES pedido por outra ferramenta. */
+  nomeId?: string;
   referenceLabel?: string;
   /** Ficha da palavra clicada no texto (painel do Ambiente). */
   wordContext?: WorkspaceWordContext;
