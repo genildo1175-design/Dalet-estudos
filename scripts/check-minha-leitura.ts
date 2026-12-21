@@ -439,7 +439,8 @@ const modulo = readFileSync(
 check(
   'tela mostra selo honesto e níveis, sem promessa de nuvem',
   view.includes('sem conta e sem sincronização') &&
-    view.includes('Nível da tela') &&
+    view.includes('<SeletorNivelMinhaBiblioteca') &&
+    view.includes('opcoes={NIVEIS_MINHA_LEITURA}') &&
     !view.includes('na nuvem'),
 );
 check(

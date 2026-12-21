@@ -289,8 +289,9 @@ const editor = readFileSync(
   'utf8',
 );
 check(
-  'tela tem seletor dos três níveis persistido e selo deste aparelho',
-  modulo.includes('NIVEIS_ANOTACOES.map') &&
+  'tela tem o seletor unificado dos três níveis (lote 6) e selo deste aparelho',
+  modulo.includes('<SeletorNivelMinhaBiblioteca') &&
+    modulo.includes('opcoes={NIVEIS_ANOTACOES}') &&
     modulo.includes('ANOTACOES_PREFS_STORAGE_KEY') &&
     modulo.includes('sem conta e sem sincronização'),
 );
