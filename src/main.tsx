@@ -1,5 +1,6 @@
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
+import {AvisosInstalavel, registrarInstalavel} from './instalavel.tsx';
 import './index.css';
 
 // Depois de uma publicação, uma página aberta há tempos pode pedir
@@ -17,4 +18,12 @@ window.addEventListener('vite:preloadError', (evento) => {
   }
 });
 
-createRoot(document.getElementById('root')!).render(<App />);
+createRoot(document.getElementById('root')!).render(
+  <>
+    <App />
+    <AvisosInstalavel />
+  </>,
+);
+
+// Instalável e sem internet para o que já foi aberto (21 dez 2026).
+registrarInstalavel();
