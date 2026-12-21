@@ -47,6 +47,9 @@ import {
 } from '../minha-biblioteca/NivelMinhaBiblioteca';
 import { CopiaSegurancaMinhaBiblioteca } from '../minha-biblioteca/CopiaSegurancaMinhaBiblioteca';
 import { EVENTO_COPIA_IMPORTADA } from '../minha-biblioteca/copiaSeguranca';
+import { CabecalhoRevistaMinhaBiblioteca } from '../minha-biblioteca/MinhaBibliotecaRevista';
+import imgRevistaAnotacoes from '../../assets/images/inicio-retome-anotacoes-v4.webp';
+import '../minha-biblioteca/minha-biblioteca-revista.css';
 
 function formatDate(iso: string): string {
   const date = new Date(iso);
@@ -381,21 +384,30 @@ export default function NotasEstudoModule({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="dalet-mb-revista min-w-0 space-y-6">
       {!editando && (
-      <header className="space-y-1.5 pb-6 border-b border-[var(--dalet-border)]">
-        <p className="text-xs font-medium tracking-[0.06em] text-[var(--dalet-gold-700)]">
-          {`MINHA BIBLIOTECA · ${modoEstudo ? 'MODO ESTUDO' : 'MODO SIMPLES'}`}
-        </p>
-        <h2 className="font-dalet-display text-3xl font-semibold text-[var(--dalet-olive-950)]">
-          Caderno de Anotações
-        </h2>
-        <p className="max-w-2xl text-sm text-[var(--dalet-ink-muted)]">
+      <header className="space-y-4 pb-6 border-b border-[var(--dalet-border)]">
+        {/* Visual revista digital (20 dez 2026): barra escura de
+            sumário com o selo que a página já mostrava, manchete
+            serifada e imagem da casa; textos e funções intactos. */}
+        <div className="mb-sumario flex min-h-[52px] items-center gap-3 overflow-x-auto px-5 py-2">
+          <span className="mb-sumario-rotulo" aria-hidden="true">
+            Sumário
+          </span>
+          <p className="mb-sumario-texto">
+            {`MINHA BIBLIOTECA · ${modoEstudo ? 'MODO ESTUDO' : 'MODO SIMPLES'}`}
+          </p>
+        </div>
+        <CabecalhoRevistaMinhaBiblioteca
+          titulo="Caderno de Anotações"
+          imagem={imgRevistaAnotacoes}
+        />
+        <p className="mb-subtitulo max-w-2xl text-sm text-[var(--dalet-ink-muted)]">
           {modoEstudo
             ? 'Tudo que você escreveu e marcou num lugar só, ligado ao texto bíblico: anotações, projetos, esboços, fichas, citações e mais.'
             : 'Suas anotações, devocionais, orações e versículos marcados num lugar só, ligados ao texto bíblico.'}
         </p>
-        <p className="max-w-2xl text-xs leading-relaxed text-[var(--dalet-ink-subtle)]">
+        <p className="mb-subtitulo max-w-2xl text-xs leading-relaxed text-[var(--dalet-ink-subtle)]">
           Fica salvo neste aparelho, sem conta e sem sincronização.
           Exporte uma cópia para não perder.
         </p>

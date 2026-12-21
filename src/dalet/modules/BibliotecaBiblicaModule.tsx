@@ -33,7 +33,12 @@ import { MinhaLeituraView } from '../minha-biblioteca/MinhaLeituraView';
 import { EVENTO_COPIA_IMPORTADA } from '../minha-biblioteca/copiaSeguranca';
 import type { DaletModuleProps } from '../types/navigation';
 import { EmptyState, LoadingState } from '../ui';
+import { CabecalhoRevistaMinhaBiblioteca } from '../minha-biblioteca/MinhaBibliotecaRevista';
+import imgRevistaFavoritos from '../../assets/images/inicio-retome-favoritos-v4.webp';
+import imgRevistaMinhaLeitura from '../../assets/images/inicio-retome-biblia-v4.webp';
+import imgRevistaHistorico from '../../assets/images/inicio-retome-marcacoes-v4.webp';
 import '../biblioteca/biblioteca.css';
+import '../minha-biblioteca/minha-biblioteca-revista.css';
 
 /**
  * Biblioteca do Dalet (transformada em 14 dez 2026): uma casa só com
@@ -280,29 +285,62 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
     return { continuar, favoritos, terminados, recentes };
   }, [itens, progresso]);
 
+  // Visual revista digital só nas páginas da Minha Biblioteca
+  // (Favoritos, Minha leitura, Histórico — 20 dez 2026): barra escura
+  // de sumário com as mesmas abas, cabeçalho editorial e imagem da
+  // casa de cada assunto. Ler, Livros e Comentários ficam como estão;
+  // nenhuma função, destino ou dado muda.
+  const revista =
+    aba === 'favoritos' || aba === 'minha-leitura' || aba === 'historico';
+  const tituloAtual =
+    aba === 'livros'
+      ? 'Livros da Bíblia'
+      : aba === 'minha-leitura'
+        ? 'Minha leitura'
+        : aba === 'favoritos'
+          ? 'Favoritos'
+          : aba === 'historico'
+            ? 'Histórico'
+            : 'Para ler e estudar';
+  const imagemRevista =
+    aba === 'favoritos'
+      ? imgRevistaFavoritos
+      : aba === 'historico'
+        ? imgRevistaHistorico
+        : imgRevistaMinhaLeitura;
+
   return (
-    <div className="min-w-0 space-y-6">
-      <header className="space-y-4">
-        <div className="space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--dalet-gold-700)]">
-            Biblioteca
-          </p>
-          <h2 className="font-dalet-display text-3xl font-semibold text-[var(--dalet-olive-950)] sm:text-4xl">
-            {aba === 'livros'
-              ? 'Livros da Bíblia'
-              : aba === 'minha-leitura'
-                ? 'Minha leitura'
-                : aba === 'favoritos'
-                  ? 'Favoritos'
-                  : aba === 'historico'
-                    ? 'Histórico'
-                : 'Para ler e estudar'}
-          </h2>
-        </div>
+    <div className={`min-w-0 space-y-6${revista ? ' dalet-mb-revista' : ''}`}>
+      <header className={revista ? 'flex flex-col gap-4' : 'space-y-4'}>
+        {revista ? (
+          <CabecalhoRevistaMinhaBiblioteca
+            selo="Minha Biblioteca"
+            titulo={tituloAtual}
+            imagem={imagemRevista}
+          />
+        ) : (
+          <div className="space-y-1">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--dalet-gold-700)]">
+              Biblioteca
+            </p>
+            <h2 className="font-dalet-display text-3xl font-semibold text-[var(--dalet-olive-950)] sm:text-4xl">
+              {tituloAtual}
+            </h2>
+          </div>
+        )}
         <nav
           aria-label="Seções da Biblioteca"
-          className="flex gap-1 overflow-x-auto rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-1"
+          className={
+            revista
+              ? 'mb-sumario order-first flex items-center gap-1 overflow-x-auto p-1.5'
+              : 'flex gap-1 overflow-x-auto rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-1'
+          }
         >
+          {revista ? (
+            <span className="mb-sumario-rotulo px-3" aria-hidden="true">
+              Sumário
+            </span>
+          ) : null}
           {ABAS.map((itemAba) => {
             const ativa = aba === itemAba.id;
             return (
