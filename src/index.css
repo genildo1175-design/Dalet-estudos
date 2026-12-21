@@ -41,3 +41,21 @@
     break-inside: avoid;
   }
 }
+
+/* Número Strong acima da palavra (menu Aa, 20 dez 2026): anotação
+   ruby centrada sobre a palavra, pequena mas legível no celular
+   (piso de 9px), sem alargar a palavra nem partir a linha. A
+   altura da linha do parágrafo sobe um pouco quando o interruptor
+   está ligado (ReaderVerseList), para o número não encostar na
+   linha de cima. */
+.dalet-strong-ruby {
+  ruby-align: center;
+}
+.dalet-strong-ruby rt {
+  font-size: max(9px, 0.52em);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--dalet-strong-above, #991B1B);
+  user-select: none;
+}

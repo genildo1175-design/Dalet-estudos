@@ -465,6 +465,62 @@ html[data-dalet-reader-heading-color='marrom'] [data-dalet-panel-modo='claro'] {
 html[data-dalet-reader-heading-color='marrom'] [data-dalet-panel-modo='escuro'] { --dalet-reader-heading: #E0B07F; }
 
 
+
+/*
+ * Cor do número Strong acima da palavra escolhida no menu Aa
+ * (readerDisplayPrefs.strongAboveWordColor, 20 dez 2026). Paleta
+ * viva própria: tom profundo nos temas claros (Claro/Linho) e tom
+ * claro no Escuro/Preto, sempre acima de 4,5:1 sobre as
+ * superfícies dos temas e das 15 cores de painel — dentro do
+ * painel vale o tom do modo da cor do painel, como texto,
+ * subtítulo e palavra ligada. Sem atributo, o padrão é o
+ * vermelho vivo no tom do tema/painel.
+ */
+:root { --dalet-strong-above: #991B1B; }
+html[data-dalet-strong-above-color='vermelho'] { --dalet-strong-above: #991B1B; }
+html[data-dalet-strong-above-color='laranja'] { --dalet-strong-above: #9A3412; }
+html[data-dalet-strong-above-color='ambar'] { --dalet-strong-above: #92400E; }
+html[data-dalet-strong-above-color='verde'] { --dalet-strong-above: #166534; }
+html[data-dalet-strong-above-color='turquesa'] { --dalet-strong-above: #115E59; }
+html[data-dalet-strong-above-color='azul'] { --dalet-strong-above: #1D4ED8; }
+html[data-dalet-strong-above-color='roxo'] { --dalet-strong-above: #6D28D9; }
+html[data-dalet-strong-above-color='rosa'] { --dalet-strong-above: #9D174D; }
+
+html[data-dalet-theme='dark'][data-dalet-strong-above-color='vermelho'],
+html[data-dalet-theme='black'][data-dalet-strong-above-color='vermelho'] { --dalet-strong-above: #FFA39E; }
+html[data-dalet-theme='dark'][data-dalet-strong-above-color='laranja'],
+html[data-dalet-theme='black'][data-dalet-strong-above-color='laranja'] { --dalet-strong-above: #FFB74D; }
+html[data-dalet-theme='dark'][data-dalet-strong-above-color='ambar'],
+html[data-dalet-theme='black'][data-dalet-strong-above-color='ambar'] { --dalet-strong-above: #FFD54F; }
+html[data-dalet-theme='dark'][data-dalet-strong-above-color='verde'],
+html[data-dalet-theme='black'][data-dalet-strong-above-color='verde'] { --dalet-strong-above: #69F0AE; }
+html[data-dalet-theme='dark'][data-dalet-strong-above-color='turquesa'],
+html[data-dalet-theme='black'][data-dalet-strong-above-color='turquesa'] { --dalet-strong-above: #64FFDA; }
+html[data-dalet-theme='dark'][data-dalet-strong-above-color='azul'],
+html[data-dalet-theme='black'][data-dalet-strong-above-color='azul'] { --dalet-strong-above: #A8C7FA; }
+html[data-dalet-theme='dark'][data-dalet-strong-above-color='roxo'],
+html[data-dalet-theme='black'][data-dalet-strong-above-color='roxo'] { --dalet-strong-above: #D1B3FF; }
+html[data-dalet-theme='dark'][data-dalet-strong-above-color='rosa'],
+html[data-dalet-theme='black'][data-dalet-strong-above-color='rosa'] { --dalet-strong-above: #FFA8C5; }
+[data-dalet-panel-modo='claro'] { --dalet-strong-above: #991B1B; }
+[data-dalet-panel-modo='escuro'] { --dalet-strong-above: #FFA39E; }
+html[data-dalet-strong-above-color='vermelho'] [data-dalet-panel-modo='claro'] { --dalet-strong-above: #991B1B; }
+html[data-dalet-strong-above-color='vermelho'] [data-dalet-panel-modo='escuro'] { --dalet-strong-above: #FFA39E; }
+html[data-dalet-strong-above-color='laranja'] [data-dalet-panel-modo='claro'] { --dalet-strong-above: #9A3412; }
+html[data-dalet-strong-above-color='laranja'] [data-dalet-panel-modo='escuro'] { --dalet-strong-above: #FFB74D; }
+html[data-dalet-strong-above-color='ambar'] [data-dalet-panel-modo='claro'] { --dalet-strong-above: #92400E; }
+html[data-dalet-strong-above-color='ambar'] [data-dalet-panel-modo='escuro'] { --dalet-strong-above: #FFD54F; }
+html[data-dalet-strong-above-color='verde'] [data-dalet-panel-modo='claro'] { --dalet-strong-above: #166534; }
+html[data-dalet-strong-above-color='verde'] [data-dalet-panel-modo='escuro'] { --dalet-strong-above: #69F0AE; }
+html[data-dalet-strong-above-color='turquesa'] [data-dalet-panel-modo='claro'] { --dalet-strong-above: #115E59; }
+html[data-dalet-strong-above-color='turquesa'] [data-dalet-panel-modo='escuro'] { --dalet-strong-above: #64FFDA; }
+html[data-dalet-strong-above-color='azul'] [data-dalet-panel-modo='claro'] { --dalet-strong-above: #1D4ED8; }
+html[data-dalet-strong-above-color='azul'] [data-dalet-panel-modo='escuro'] { --dalet-strong-above: #A8C7FA; }
+html[data-dalet-strong-above-color='roxo'] [data-dalet-panel-modo='claro'] { --dalet-strong-above: #6D28D9; }
+html[data-dalet-strong-above-color='roxo'] [data-dalet-panel-modo='escuro'] { --dalet-strong-above: #D1B3FF; }
+html[data-dalet-strong-above-color='rosa'] [data-dalet-panel-modo='claro'] { --dalet-strong-above: #9D174D; }
+html[data-dalet-strong-above-color='rosa'] [data-dalet-panel-modo='escuro'] { --dalet-strong-above: #FFA8C5; }
+
 /*
  * Cores da formatação do Caderno (17 dez 2026): paleta do
  * aplicativo + cores vivas (vermelho vivo, azul vivo, amarelo
