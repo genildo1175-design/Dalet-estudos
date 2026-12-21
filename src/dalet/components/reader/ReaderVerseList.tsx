@@ -15,6 +15,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type CSSProperties,
   type Dispatch,
   type SetStateAction,
 } from 'react';
@@ -29,10 +30,19 @@ import type { BibleTranslationInfo } from '../../services/biblicalTextService';
 import type { ChapterAudioStatus } from '../ChapterAudioBar';
 import type { ReaderFavoriteEntry } from '../../services/readerPersistenceService';
 import type { VerseAnnotation } from '../VerseStudyPanel';
-import { splitVerseWords } from '../../services/wordStudyService';
+import {
+  fetchStrongEntryResult,
+  splitVerseWords,
+} from '../../services/wordStudyService';
+import {
+  buildStrongPreview,
+  strongPreviewPosition,
+  type StrongPreviewContent,
+} from '../../services/strongPreview';
 import {
   readerFontFamilyStyle,
   readerHeadingFontSizePx,
+  readerStrongAboveLineHeight,
   type ReaderDisplayPrefs,
   type ReaderFontFamily,
   type ReaderHeadingFontFamily,
@@ -77,6 +87,12 @@ interface ReaderVerseRowHandlers {
   openVerseNote: (verseNumber: number) => void;
   openPanelTab: ReaderVerseListProps['openPanelTab'];
   openWordStudy: ReaderVerseListProps['openWordStudy'];
+  /** Prévia do número Strong (mouse sobre o número, só computador). */
+  showStrongPreview: (
+    code: string,
+    anchor: { left: number; right: number; top: number },
+  ) => void;
+  hideStrongPreview: () => void;
   toggleInterlinearVerse: (verseNumber: number) => void;
   toggleInterlinearSettings: (verseNumber: number) => void;
   changeInterlinearShow: (patch: Partial<ReaderDisplayPrefs>) => void;
@@ -124,6 +140,8 @@ interface ReaderVerseRowProps {
   linkedContentIndexes: ReadonlySet<number>;
   /** Número Strong acima da palavra (Aa) ligado neste capítulo. */
   strongAboveWord: boolean;
+  /** Tamanho do número Strong, % do de sempre (menu Aa, salvo). */
+  strongAboveWordSizePercent: number;
   /** contentIndex → código Strong confirmado, só deste versículo. */
   strongCodes: Record<number, string>;
   wordTones: Record<number, VerseHighlightTone>;
@@ -204,6 +222,8 @@ export interface ReaderVerseListProps {
   twoColumns: boolean;
   /** Número Strong acima da palavra (menu Aa), nos dois modos. */
   strongAboveWord: boolean;
+  /** Tamanho do número Strong, % do de sempre (menu Aa, salvo). */
+  strongAboveWordSizePercent: number;
   /** `${versículo}:${contentIndex}` → código Strong confirmado. */
   strongAboveCodes: Map<string, string>;
   /** Botão do original (א/α) ligado: faixa interlinear sob cada versículo. */
@@ -274,6 +294,7 @@ export function ReaderVerseList({
   lineHeight,
   twoColumns,
   strongAboveWord,
+  strongAboveWordSizePercent,
   strongAboveCodes,
   interlinearEnabled,
   interlinearStatus,
@@ -292,6 +313,103 @@ export function ReaderVerseList({
   faixaInicio,
 }: ReaderVerseListProps) {
   const showInterlinear = interlinearEnabled && !annotationMode;
+
+  /*
+   * Prévia do número Strong acima da palavra (20 dez 2026): passar
+   * o mouse sobre o número abre um cartão pequeno ao lado e um
+   * pouco mais para cima, com o essencial do verbete real (mesma
+   * busca/cache da ficha completa); clicar no número abre o popup
+   * completo que já existe — nenhum popup novo. Só com mouse de
+   * verdade (hover + ponteiro fino): no celular o toque no número
+   * abre direto o completo, como já era, e toque longo NÃO vira
+   * prévia, para não conflitar com marcação/anotação/seleção.
+   * Fecha ao sair do número, rolar, redimensionar, trocar de
+   * capítulo, entrar no modo de anotações ou apertar Escape.
+   */
+  const [strongPreview, setStrongPreview] = useState<{
+    code: string;
+    left: number;
+    top: number;
+    content: StrongPreviewContent | null;
+  } | null>(null);
+  const strongPreviewTimerRef = useRef<number | null>(null);
+  const strongPreviewTokenRef = useRef(0);
+  const hideStrongPreview = useCallback(() => {
+    strongPreviewTokenRef.current += 1;
+    if (strongPreviewTimerRef.current !== null) {
+      window.clearTimeout(strongPreviewTimerRef.current);
+      strongPreviewTimerRef.current = null;
+    }
+    setStrongPreview(null);
+  }, []);
+  const showStrongPreview = useCallback(
+    (
+      code: string,
+      anchor: { left: number; right: number; top: number },
+    ) => {
+      if (
+        typeof window === 'undefined' ||
+        !window.matchMedia('(hover: hover) and (pointer: fine)').matches
+      ) {
+        return;
+      }
+      if (strongPreviewTimerRef.current !== null) {
+        window.clearTimeout(strongPreviewTimerRef.current);
+      }
+      const token = strongPreviewTokenRef.current + 1;
+      strongPreviewTokenRef.current = token;
+      strongPreviewTimerRef.current = window.setTimeout(() => {
+        strongPreviewTimerRef.current = null;
+        const position = strongPreviewPosition(anchor, {
+          width: window.innerWidth,
+          height: window.innerHeight,
+        });
+        setStrongPreview({ code, ...position, content: null });
+        void fetchStrongEntryResult(code)
+          .then((result) => {
+            if (strongPreviewTokenRef.current !== token) return;
+            setStrongPreview((prev) =>
+              prev && prev.code === code
+                ? { ...prev, content: buildStrongPreview(code, result) }
+                : prev,
+            );
+          })
+          .catch(() => {
+            if (strongPreviewTokenRef.current !== token) return;
+            setStrongPreview((prev) =>
+              prev && prev.code === code
+                ? {
+                    ...prev,
+                    content: buildStrongPreview(code, {
+                      status: 'error',
+                      error: undefined as never,
+                    }),
+                  }
+                : prev,
+            );
+          });
+      }, 220);
+    },
+    [],
+  );
+  useEffect(() => {
+    hideStrongPreview();
+  }, [currentBook.id, currentChapter, annotationMode, hideStrongPreview]);
+  useEffect(() => {
+    if (!strongPreview) return;
+    const close = () => hideStrongPreview();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') hideStrongPreview();
+    };
+    window.addEventListener('scroll', close, { capture: true, passive: true });
+    window.addEventListener('resize', close);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('scroll', close, { capture: true });
+      window.removeEventListener('resize', close);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [strongPreview, hideStrongPreview]);
 
   // Faixa interlinear por versículo: "Sempre aberto" ligado abre
   // todas ao ligar o original; desligado, cada versículo abre pela
@@ -413,8 +531,12 @@ export function ReaderVerseList({
         latestHandlersRef.current.openPanelTab(tab, options),
       openVerseNote: (verseNumber) =>
         latestHandlersRef.current.openVerseNote(verseNumber),
-      openWordStudy: (...args) =>
-        latestHandlersRef.current.openWordStudy(...args),
+      openWordStudy: (...args) => {
+        hideStrongPreview();
+        latestHandlersRef.current.openWordStudy(...args);
+      },
+      showStrongPreview,
+      hideStrongPreview,
       toggleInterlinearVerse: handleToggleInterlinearVerse,
       toggleInterlinearSettings: handleToggleInterlinearSettings,
       changeInterlinearShow: handleChangeInterlinearShow,
@@ -431,6 +553,8 @@ export function ReaderVerseList({
       handleToggleInterlinearVerse,
       handleToggleInterlinearSettings,
       handleChangeInterlinearShow,
+      showStrongPreview,
+      hideStrongPreview,
     ],
   );
 
@@ -657,6 +781,7 @@ export function ReaderVerseList({
                       EMPTY_LINKED_CONTENT_INDEXES
                     }
                     strongAboveWord={strongAboveWord}
+                    strongAboveWordSizePercent={strongAboveWordSizePercent}
                     strongCodes={
                       strongCodesByVerse.get(verse.number) ??
                       EMPTY_STRONG_CODES
@@ -729,6 +854,57 @@ export function ReaderVerseList({
         </article>
 
       </div>
+
+      {/* Prévia do número Strong: cartão pequeno ao lado e um pouco
+          acima do número, só leitura (o clique continua no número e
+          abre o popup completo que já existe). */}
+      {strongPreview && (
+        <div
+          role="tooltip"
+          aria-label={`Prévia do Strong ${strongPreview.code}`}
+          className="pointer-events-none fixed z-50 w-[272px] max-w-[calc(100vw-16px)] rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-3 shadow-lg"
+          style={{ left: strongPreview.left, top: strongPreview.top }}
+        >
+          <div className="flex items-baseline gap-2">
+            <span className="rounded-full bg-[var(--dalet-gold-100)] px-2 py-0.5 text-xs font-bold text-[var(--dalet-strong-above)]">
+              {strongPreview.code}
+            </span>
+            {strongPreview.content?.original && (
+              <span className="font-serif text-lg font-semibold leading-none text-[var(--dalet-ink)]">
+                {strongPreview.content.original}
+              </span>
+            )}
+            {strongPreview.content?.transliteration && (
+              <span className="truncate text-sm text-[var(--dalet-ink-muted)]">
+                {strongPreview.content.transliteration}
+              </span>
+            )}
+          </div>
+          <p className="mt-1.5 text-sm leading-snug text-[var(--dalet-ink)]">
+            {strongPreview.content
+              ? strongPreview.content.text
+              : 'Buscando prévia…'}
+          </p>
+          {strongPreview.content?.occurrencesCount && (
+            <p className="mt-1 text-xs text-[var(--dalet-ink-muted)]">
+              {strongPreview.content.occurrencesCount.toLocaleString('pt-BR')}{' '}
+              {strongPreview.content.occurrencesCount === 1
+                ? 'ocorrência na Bíblia'
+                : 'ocorrências na Bíblia'}
+            </p>
+          )}
+          {strongPreview.content?.note && (
+            <p className="mt-1 text-[11px] leading-snug text-[var(--dalet-ink-muted)]">
+              {strongPreview.content.note}
+            </p>
+          )}
+          <p className="mt-2 border-t border-[var(--dalet-border)] pt-1.5 text-[11px] font-medium text-[var(--dalet-ink-muted)]">
+            {modoSimples
+              ? 'Clique no número para ver o significado completo.'
+              : 'Clique no número para abrir o verbete completo.'}
+          </p>
+        </div>
+      )}
     </>
   );
 }
@@ -772,6 +948,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
   modoSimples,
   linkedContentIndexes,
   strongAboveWord,
+  strongAboveWordSizePercent,
   strongCodes,
   wordTones,
   verseMeta,
@@ -803,6 +980,13 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
   // nos demais acompanha o alinhamento escolhido.
   const headingTextAlign =
     textAlignment === 'justificado' ? 'left' : textAlign;
+  // Seleção separada (20 dez 2026): mouse sobre a palavra seleciona
+  // só a palavra; mouse sobre o número Strong seleciona só o
+  // número e abre a prévia, sem pintar o texto bíblico junto.
+  const [hoverStrong, setHoverStrong] = useState<{
+    idx: number;
+    kind: 'palavra' | 'numero';
+  } | null>(null);
   return (
       <div style={{ marginTop: isFirstVerse ? 0 : verseGapPx }}>
         {sectionHeading && (
@@ -943,13 +1127,20 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                 fontSize: `${fontSizePx}px`,
                 // Com o número Strong acima, a linha ganha respiro
                 // uniforme para o número não encostar na linha de
-                // cima; espaçamento maior escolhido no Aa continua.
+                // cima (número maior, respiro um pouco maior);
+                // espaçamento maior escolhido no Aa continua.
                 lineHeight: strongAboveWord
-                  ? Math.max(lineHeight, 1.9)
+                  ? readerStrongAboveLineHeight(
+                      lineHeight,
+                      strongAboveWordSizePercent,
+                    )
                   : lineHeight,
                 textAlign,
+                // Tamanho do número escolhido no Aa (− e +, salvo).
+                ['--dalet-strong-above-scale' as string]:
+                  strongAboveWordSizePercent / 100,
                 ...readerFontFamilyStyle(fontFamily),
-              }}
+              } as CSSProperties}
             >
               {isNarrated && audioPlaying && (
                 <DaletIcon
@@ -989,19 +1180,71 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                     ) : null;
                   // Número Strong acima da palavra (Aa): só palavra
                   // com código confirmado ganha o ruby; sem código,
-                  // a palavra fica exatamente como sempre. Tocar
-                  // segue o caminho de sempre da palavra, já com o
-                  // verbete deste Strong aberto (Estudo) ou o
-                  // significado (Simples) — sem caminho duplicado.
+                  // a palavra fica exatamente como sempre. Clicar/
+                  // tocar no número segue o caminho de sempre da
+                  // palavra, já com o verbete deste Strong aberto
+                  // (Estudo) ou o significado (Simples) — o popup
+                  // completo existente, sem caminho duplicado.
+                  // Seleção separada: mouse na palavra pinta só a
+                  // palavra; mouse no número pinta só o número e
+                  // abre a prévia ao lado e um pouco acima. No modo
+                  // de anotações nada disso entra: o toque continua
+                  // marcando/anotando como sempre.
                   const strongCode =
                     strongAboveWord && part.contentIndex !== null
                       ? strongCodes[part.contentIndex]
                       : undefined;
+                  const strongInterativo =
+                    !!strongCode && !!part.clean && !annotationMode;
+                  const numeroSelecionado =
+                    strongInterativo &&
+                    hoverStrong?.idx === idx &&
+                    hoverStrong.kind === 'numero';
+                  const palavraSelecionada =
+                    strongInterativo &&
+                    hoverStrong?.idx === idx &&
+                    hoverStrong.kind === 'palavra';
                   const wordContent = strongCode ? (
-                    <ruby className="dalet-strong-ruby">
+                    <ruby
+                      className={`dalet-strong-ruby${strongInterativo ? ' dalet-strong-interativo' : ''}`}
+                    >
                       {wordSymbol}
-                      {part.text}
-                      <rt aria-hidden="true">{strongCode}</rt>
+                      {strongInterativo ? (
+                        <span
+                          onMouseEnter={() => {
+                            setHoverStrong({ idx, kind: 'palavra' });
+                            handlers.hideStrongPreview();
+                          }}
+                        >
+                          {part.text}
+                        </span>
+                      ) : (
+                        part.text
+                      )}
+                      <rt
+                        aria-hidden="true"
+                        className={
+                          numeroSelecionado
+                            ? 'dalet-strong-rt-selecionado'
+                            : undefined
+                        }
+                        onMouseEnter={
+                          strongInterativo
+                            ? (e) => {
+                                setHoverStrong({ idx, kind: 'numero' });
+                                const rect =
+                                  e.currentTarget.getBoundingClientRect();
+                                handlers.showStrongPreview(strongCode, {
+                                  left: rect.left,
+                                  right: rect.right,
+                                  top: rect.top,
+                                });
+                              }
+                            : undefined
+                        }
+                      >
+                        {strongCode}
+                      </rt>
                     </ruby>
                   ) : (
                     <>
@@ -1050,6 +1293,16 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                     <button
                       key={idx}
                       type="button"
+                      onMouseLeave={
+                        strongInterativo
+                          ? () => {
+                              setHoverStrong((prev) =>
+                                prev?.idx === idx ? null : prev,
+                              );
+                              handlers.hideStrongPreview();
+                            }
+                          : undefined
+                      }
                       onClick={(e) => {
                         e.stopPropagation();
                         handlers.openWordStudy(
@@ -1068,12 +1321,25 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                             : `Estudar a palavra ${part.clean}`
                       }
                       title={
-                        modoSimples
-                          ? `Significado de “${part.clean}”`
-                          : `Estudar “${part.clean}” — ocorrências em toda a Bíblia`
+                        strongCode
+                          ? modoSimples
+                            ? `Significado de “${part.clean}” · Strong ${strongCode}: passe o mouse no número para a prévia, clique para abrir`
+                            : `Estudar “${part.clean}” · Strong ${strongCode}: passe o mouse no número para a prévia, clique para abrir o verbete`
+                          : modoSimples
+                            ? `Significado de “${part.clean}”`
+                            : `Estudar “${part.clean}” — ocorrências em toda a Bíblia`
                       }
-                      className={`cursor-pointer rounded-sm hover:bg-[var(--dalet-gold-100)] hover:text-[var(--dalet-olive-950)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${wordClass} ${
-                        isLinkedWord
+                      className={`cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${wordClass} ${
+                        // Com número Strong, a pintura da palavra é
+                        // por estado (só palavra × só número); sem
+                        // número, o hover de sempre.
+                        strongInterativo
+                          ? palavraSelecionada
+                            ? 'bg-[var(--dalet-gold-100)] text-[var(--dalet-olive-950)]'
+                            : ''
+                          : 'hover:bg-[var(--dalet-gold-100)] hover:text-[var(--dalet-olive-950)]'
+                      } ${
+                        isLinkedWord && !palavraSelecionada
                           ? 'text-[var(--dalet-linked-word)]'
                           : ''
                       }`}

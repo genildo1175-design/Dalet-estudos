@@ -40,11 +40,14 @@ import {
   READER_SPACING_PERCENT_MAX,
   READER_SPACING_PERCENT_MIN,
   READER_STRONG_ABOVE_COLORS,
+  READER_STRONG_ABOVE_SIZE_MAX,
+  READER_STRONG_ABOVE_SIZE_MIN,
   READER_TEXT_COLORS,
   readerFontFamilyStyle,
   stepReaderHeadingFontSize,
   stepReaderLineSpacing,
   stepReaderSpacingPercent,
+  stepReaderStrongAboveSize,
   type ReaderDisplayPrefs,
   type ReaderHeadingFontFamily,
   type ReaderLinkedColorId,
@@ -630,12 +633,57 @@ export function ReaderReadingSettings({
           palavra com correspondência confirmada com o original
           (hebraico e grego) ganha número. */}
       <div className="mt-2.5 grid grid-cols-1 gap-x-5 gap-y-2.5 border-t border-[var(--dalet-border)] pt-2.5 @min-[560px]:grid-cols-2">
-        <SwitchRow
-          title="Número Strong acima da palavra"
-          description="Pequeno, sobre a palavra, onde há correspondência confirmada com o original (hebraico e grego). Sem correspondência, fica sem número."
-          checked={prefs.strongAboveWord}
-          onChange={(next) => onChangePrefs({ strongAboveWord: next })}
-        />
+        <div>
+          <SwitchRow
+            title="Número Strong acima da palavra"
+            description="Pequeno, sobre a palavra, onde há correspondência confirmada com o original (hebraico e grego). Sem correspondência, fica sem número."
+            checked={prefs.strongAboveWord}
+            onChange={(next) => onChangePrefs({ strongAboveWord: next })}
+          />
+          <Stepper
+            label="Tamanho do número Strong"
+            value={`${prefs.strongAboveWordSizePercent}%`}
+            onMinus={() =>
+              onChangePrefs({
+                strongAboveWordSizePercent: stepReaderStrongAboveSize(
+                  prefs.strongAboveWordSizePercent,
+                  -1,
+                ),
+              })
+            }
+            onPlus={() =>
+              onChangePrefs({
+                strongAboveWordSizePercent: stepReaderStrongAboveSize(
+                  prefs.strongAboveWordSizePercent,
+                  1,
+                ),
+              })
+            }
+            minusDisabled={
+              prefs.strongAboveWordSizePercent <=
+              READER_STRONG_ABOVE_SIZE_MIN
+            }
+            plusDisabled={
+              prefs.strongAboveWordSizePercent >=
+              READER_STRONG_ABOVE_SIZE_MAX
+            }
+            minusLabel="Diminuir o tamanho do número Strong"
+            plusLabel="Aumentar o tamanho do número Strong"
+          />
+          <p className="text-xs leading-snug text-[var(--dalet-ink-muted)]">
+            100% é o tamanho de sempre. A escolha fica salva e volta
+            igual ao fechar e reabrir.{' '}
+            <span
+              aria-hidden="true"
+              className="font-bold text-[var(--dalet-strong-above)]"
+              style={{
+                fontSize: `${Math.max(9, (18 * 0.52 * prefs.strongAboveWordSizePercent) / 100)}px`,
+              }}
+            >
+              H430
+            </span>
+          </p>
+        </div>
         <ColorSwatches<ReaderStrongAboveColorId>
           label="Cor do número Strong"
           selectedLabel={strongAboveColorLabel}
