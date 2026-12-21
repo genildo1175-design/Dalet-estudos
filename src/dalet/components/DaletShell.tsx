@@ -73,9 +73,13 @@ export function DaletShell() {
       (id): id is string => typeof id === 'string' && validIds.has(id),
     );
   });
+  // Histórico unificado (lote 5): recente de exemplo semeado não
+  // ocupa mais lugar de histórico real — nasce vazio, lista vazia
+  // salva continua vazia e os 3 exemplos antigos saem da leitura
+  // sem tocar em nenhum recente real do usuário.
   const [recentStudies, setRecentStudies] = usePersistedState<
     DaletRecentStudy[]
-  >('dalet-shell-recentes-v1', INITIAL_RECENT_STUDIES, (raw) => {
+  >('dalet-shell-recentes-v1', [], (raw) => {
     if (!Array.isArray(raw)) return undefined;
     const validModuleIds = new Set(DALET_MODULES.map((item) => item.id));
     const items = raw.filter(
@@ -87,9 +91,14 @@ export function DaletShell() {
         typeof (item as DaletRecentStudy).reference === 'string' &&
         typeof (item as DaletRecentStudy).discipline === 'string' &&
         typeof (item as DaletRecentStudy).timeLabel === 'string' &&
-        validModuleIds.has((item as DaletRecentStudy).moduleId),
+        validModuleIds.has((item as DaletRecentStudy).moduleId) &&
+        !INITIAL_RECENT_STUDIES.some(
+          (exemplo) =>
+            exemplo.id === (item as DaletRecentStudy).id &&
+            exemplo.title === (item as DaletRecentStudy).title,
+        ),
     );
-    return items.length > 0 ? items.slice(0, 4) : undefined;
+    return items.slice(0, 4);
   });
 
   const activeModule = getDaletModuleById(activeModuleId);

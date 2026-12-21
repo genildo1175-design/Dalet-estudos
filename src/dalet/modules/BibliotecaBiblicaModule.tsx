@@ -26,16 +26,12 @@ import {
   type BibliotecaReferencia,
 } from '../biblioteca/bibliotecaTipos';
 import { LivrosBibliaView } from '../biblioteca/LivrosBibliaView';
-import { abrirItemBiblioteca, abrirPorId, abrirVersiculo } from '../core/destinos';
+import { abrirItemBiblioteca, abrirPorId } from '../core/destinos';
 import { FavoritosView } from '../minha-biblioteca/FavoritosView';
+import { HistoricoView } from '../minha-biblioteca/HistoricoView';
 import { MinhaLeituraView } from '../minha-biblioteca/MinhaLeituraView';
-import {
-  loadReaderHistory,
-  persistClearHistory,
-  type ReaderHistoryEntry,
-} from '../services/readerPersistenceService';
 import type { DaletModuleProps } from '../types/navigation';
-import { DaletIcon, EmptyState, LoadingState } from '../ui';
+import { EmptyState, LoadingState } from '../ui';
 import '../biblioteca/biblioteca.css';
 
 /**
@@ -72,10 +68,6 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
     carregarProgressoBiblioteca(),
   );
   const [partesDoItem, setPartesDoItem] = useState<string[] | null>(null);
-  const [historicoLeitura, setHistoricoLeitura] = useState<ReaderHistoryEntry[]>(
-    () => loadReaderHistory(),
-  );
-  const [confirmarLimparHistorico, setConfirmarLimparHistorico] = useState(false);
   const secaoAplicadaRef = useRef<number>(-1);
   // Item pedido pela busca universal enquanto o catálogo carrega.
   const itemPendenteRef = useRef<string | null>(null);
@@ -149,7 +141,6 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
     ) {
       setAba(initialDestino.tipo);
       setRota({ tipo: 'vitrine' });
-      setHistoricoLeitura(loadReaderHistory());
       setProgresso(carregarProgressoBiblioteca());
     } else if (initialDestino.tipo === 'leitura' && initialDestino.colecao) {
       abrirColecao(initialDestino.colecao as BibliotecaColecaoId);
@@ -279,14 +270,6 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
     return { continuar, favoritos, terminados, recentes };
   }, [itens, progresso]);
 
-  const formatarData = (valor: string | number | undefined) => {
-    if (!valor) return '';
-    const data = new Date(valor);
-    return Number.isNaN(data.getTime())
-      ? ''
-      : data.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
-  };
-
   return (
     <div className="min-w-0 space-y-6">
       <header className="space-y-4">
@@ -405,6 +388,18 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
             )
           }
         />
+      ) : aba === 'historico' ? (
+        <HistoricoView
+          titulosLeitura={Object.fromEntries(
+            (itens ?? []).map((item) => [item.id, item.titulo]),
+          )}
+          onAbrirLeitura={(itemId) => {
+            const item = itens?.find((i) => i.id === itemId);
+            if (item) lerItem(item);
+            else onNavigateModule('biblioteca-biblica', abrirItemBiblioteca(itemId));
+          }}
+          onNavigateModule={onNavigateModule}
+        />
       ) : erroCatalogo ? (
         <EmptyState
           title="Não foi possível abrir as prateleiras"
@@ -422,57 +417,6 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
           title="Abrindo a Biblioteca"
           description="Arrumando as prateleiras com o acervo do Dalet."
         />
-      ) : aba === 'historico' ? (
-        <div className="min-w-0 space-y-8">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-[var(--dalet-ink-muted)]">
-              {historicoLeitura.length} {historicoLeitura.length === 1 ? 'passagem recente' : 'passagens recentes'} e {minhaLeitura.recentes.length} {minhaLeitura.recentes.length === 1 ? 'leitura recente' : 'leituras recentes'}, só neste aparelho.
-            </p>
-            {historicoLeitura.length > 0 ? (
-              <button type="button" onClick={() => {
-                if (!confirmarLimparHistorico) { setConfirmarLimparHistorico(true); return; }
-                setHistoricoLeitura(persistClearHistory().next);
-                setConfirmarLimparHistorico(false);
-              }} className="min-h-[48px] cursor-pointer rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 text-sm font-semibold text-[var(--dalet-ink)]">
-                {confirmarLimparHistorico ? 'Confirmar limpar passagens?' : 'Limpar passagens'}
-              </button>
-            ) : null}
-          </div>
-          {historicoLeitura.length === 0 && minhaLeitura.recentes.length === 0 ? (
-            <EmptyState title="Nada por aqui ainda" description="As passagens e leituras que você abrir aparecem neste histórico, guardadas só neste aparelho." actionLabel="Abrir o Leitor" onAction={() => onNavigateModule('leitura-biblica')} />
-          ) : null}
-          {historicoLeitura.length > 0 ? (
-            <section aria-label="Passagens recentes" className="space-y-3">
-              <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">Passagens recentes</h3>
-              <ul className="divide-y divide-[var(--dalet-border)] overflow-hidden rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)]">
-                {historicoLeitura.map((item) => (
-                  <li key={item.id}>
-                    <button type="button" onClick={() => onNavigateModule('leitura-biblica', abrirVersiculo(item.bookId, item.chapter, item.verse ?? undefined, item.translationId))} className="flex min-h-[56px] w-full cursor-pointer items-center gap-3 px-4 py-2 text-left">
-                      <DaletIcon name="history" size={18} className="text-[var(--dalet-gold-700)]" />
-                      <span className="flex-1"><span className="block font-semibold text-[var(--dalet-ink)]">{item.reference}</span><span className="block text-xs text-[var(--dalet-ink-subtle)]">{item.translationId} · {formatarData(item.visitedAt)}</span></span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-          {minhaLeitura.recentes.length > 0 ? (
-            <section aria-label="Leituras recentes" className="space-y-3">
-              <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">Leituras recentes</h3>
-              <ul className="divide-y divide-[var(--dalet-border)] overflow-hidden rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)]">
-                {minhaLeitura.recentes.map((item) => (
-                  <li key={item.id}>
-                    <button type="button" onClick={() => lerItem(item)} className="flex min-h-[56px] w-full cursor-pointer items-center gap-3 px-4 py-2 text-left">
-                      <DaletIcon name="book" size={18} className="text-[var(--dalet-gold-700)]" />
-                      <span className="flex-1"><span className="block font-semibold text-[var(--dalet-ink)]">{item.titulo}</span><span className="block text-xs text-[var(--dalet-ink-subtle)]">{Math.round((progresso[item.id]?.progresso ?? 0) * 100)}% lido · {formatarData(progresso[item.id]?.atualizadoEm)}</span></span>
-                      {progresso[item.id]?.favorito ? <DaletIcon name="star" size={16} fill="currentColor" className="text-[var(--dalet-gold-700)]" /> : null}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-        </div>
       ) : rota.tipo === 'colecao' ? (
         <BibliotecaColecaoView
           colecaoId={rota.colecaoId}
