@@ -204,6 +204,19 @@ const SignificadoSimplesSheet = lazy(() =>
   })),
 );
 
+// Verbete completo do dicionário de nomes (redesign DALET | NOMES,
+// 21 dez 2026): tocar num nome reconhecido no texto abre esta
+// folha sobre o capítulo, sem sair do ponto de leitura. Preguiçosa
+// como as outras peças do Leitor; baixa em tempo ocioso para o
+// toque abrir sem espera (com economia de dados, no primeiro toque).
+const carregarNomeVerbeteSheet = () =>
+  import('../nomes/NomeVerbeteCompleto');
+const NomeVerbeteSheet = lazy(() =>
+  carregarNomeVerbeteSheet().then((m) => ({
+    default: m.NomeVerbeteSheet,
+  })),
+);
+
 // Barra de anotações sob demanda (20 dez 2026): só aparece no modo
 // anotação, que nasce desligado — não precisa pesar a abertura do
 // Leitor. Baixa em tempo ocioso logo depois da abertura (sem
@@ -653,6 +666,11 @@ export default function LeituraBiblicaModule({
   // Significado simples da palavra tocada (só no Modo Simples).
   const [significadoSimples, setSignificadoSimples] =
     useState<WordStudyContext | null>(null);
+  // Verbete completo de nome reconhecido tocado no texto (21 dez
+  // 2026): folha sobre o capítulo, nos dois modos; fechar volta ao
+  // ponto exato, porque o Leitor nunca desmonta.
+  const [nomeVerbeteAbertoId, setNomeVerbeteAbertoId] =
+    useState<string | null>(null);
   // Ocorrências dos Strong do versículo selecionado (painel de estudo).
   const [verseOccurrences, setVerseOccurrences] = useState<
     VerseStrongOccurrence[] | undefined
@@ -1036,6 +1054,12 @@ export default function LeituraBiblicaModule({
   useEffect(() => agendarOcioso(() => {
     void carregarBarraAnotacoes().catch(() => undefined);
   }, 3000), []);
+
+  // Dicionário de nomes em tempo ocioso: reconhecer o nome tocado
+  // e abrir o verbete completo sem espera no toque.
+  useEffect(() => agendarOcioso(() => {
+    void carregarNomeVerbeteSheet().catch(() => undefined);
+  }, 3500), []);
 
   // Próximo capítulo em tempo ocioso (20 dez 2026): virar a página
   // — e a leitura contínua por voz — não espera a rede pelo texto
@@ -1813,6 +1837,14 @@ export default function LeituraBiblicaModule({
    * wordContentIndex é o índice da palavra entre as palavras de
    * conteúdo do versículo — o sheet usa ele para sugerir o Strong
    * correspondente por posição (ver mapClickedWordToStrong).
+   *
+   * Redesign DALET | NOMES (21 dez 2026): palavra que é nome
+   * reconhecido do dicionário de nomes abre o verbete completo
+   * dele, nos dois modos. Toque no NÚMERO Strong
+   * (origemToque 'numero-strong', inclusive faixa interlinear) e
+   * palavra comum seguem exatamente o caminho de sempre, sem
+   * duplicar: significado simples no Simples, ficha/painel no
+   * Estudo. Nome sem verbete nesta edição não é reconhecido.
    */
   const openWordStudy = useCallback(
     (
@@ -1821,6 +1853,7 @@ export default function LeituraBiblicaModule({
       verseText: string,
       initialStrongCode?: string,
       wordContentIndex?: number | null,
+      origemToque?: 'palavra' | 'numero-strong',
     ) => {
     const selection = window.getSelection();
     if (selection && !selection.isCollapsed) return;
@@ -1838,30 +1871,46 @@ export default function LeituraBiblicaModule({
       translationLabel: currentEdition.shortLabel,
       wordContentIndex: wordContentIndex ?? null,
     };
-    // Modo Simples: toque na palavra abre o significado simples,
-    // sem código Strong nem ficha completa.
-    if (modoSimples) {
-      setSignificadoSimples(context);
-      return;
-    }
-    // Modo Estudo na web (15 dez 2026): a ficha abre num painel do
-    // Ambiente, sem tela inteira e sem perder a posição. Fora dele,
-    // popup na web e folha de baixo para cima no celular.
-    if (
-      studyModeEfetivo &&
-      window.matchMedia('(min-width: 1024px)').matches
-    ) {
-      setWordPanelRequest((prev) => ({
-        context,
+    const abrirPalavraComoSempre = () => {
+      // Modo Simples: toque na palavra abre o significado simples,
+      // sem código Strong nem ficha completa.
+      if (modoSimples) {
+        setSignificadoSimples(context);
+        return;
+      }
+      // Modo Estudo na web (15 dez 2026): a ficha abre num painel do
+      // Ambiente, sem tela inteira e sem perder a posição. Fora dele,
+      // popup na web e folha de baixo para cima no celular.
+      if (
+        studyModeEfetivo &&
+        window.matchMedia('(min-width: 1024px)').matches
+      ) {
+        setWordPanelRequest((prev) => ({
+          context,
+          initialStrongCode: initialStrongCode ?? null,
+          nonce: (prev?.nonce ?? 0) + 1,
+        }));
+        return;
+      }
+      setWordStudy({
+        ...context,
         initialStrongCode: initialStrongCode ?? null,
-        nonce: (prev?.nonce ?? 0) + 1,
-      }));
+      });
+    };
+    if (origemToque === 'palavra') {
+      import('../nomes/nomesData')
+        .then(({ reconhecerNomeNoTexto }) => {
+          const verbete = reconhecerNomeNoTexto(rawWord);
+          if (verbete) {
+            setNomeVerbeteAbertoId(verbete.id);
+          } else {
+            abrirPalavraComoSempre();
+          }
+        })
+        .catch(abrirPalavraComoSempre);
       return;
     }
-    setWordStudy({
-      ...context,
-      initialStrongCode: initialStrongCode ?? null,
-    });
+    abrirPalavraComoSempre();
     },
     [
       currentBook.id,
@@ -1871,6 +1920,57 @@ export default function LeituraBiblicaModule({
       modoSimples,
       studyModeEfetivo,
     ],
+  );
+
+  // Ações do verbete completo aberto sobre o texto: referência vai
+  // ao versículo no próprio Leitor; Strong e vínculo abrem pelos
+  // destinos que já existem (no Simples, o toque muda para o
+  // Estudo, como já faz o significado simples ao abrir o estudo).
+  const nomeVerbeteHostBridge = useMemo(
+    () => ({
+      openVerse: (referencia: {
+        bookId: string;
+        chapter: number;
+        verse: number;
+      }) => {
+        const book = BIBLICAL_BOOKS.find((b) => b.id === referencia.bookId);
+        if (!book) return;
+        setNomeVerbeteAbertoId(null);
+        handleSelectLocation(
+          book,
+          Math.min(referencia.chapter, book.chapters),
+          referencia.verse,
+        );
+      },
+      openStrong: (code: string) => {
+        setNomeVerbeteAbertoId(null);
+        if (modoSimples) setModoApp('estudo');
+        onNavigateModule('dicionario-strong', abrirStrong(code));
+      },
+      openVinculo: (vinculo: {
+        tipo: 'personagem' | 'povo' | 'genealogias' | 'atlas';
+        id?: string;
+      }) => {
+        setNomeVerbeteAbertoId(null);
+        if (modoSimples) setModoApp('estudo');
+        if (vinculo.tipo === 'personagem' && vinculo.id) {
+          onNavigateModule(
+            'enciclopedia-personagens',
+            abrirPorId('personagem', vinculo.id),
+          );
+        } else if (vinculo.tipo === 'povo' && vinculo.id) {
+          onNavigateModule('povos-civilizacoes', abrirPorId('povo', vinculo.id));
+        } else if (vinculo.tipo === 'genealogias') {
+          onNavigateModule('genealogias-biblicas');
+        } else if (vinculo.tipo === 'atlas') {
+          onNavigateModule('atlas-biblico');
+        }
+      },
+    }),
+    // handleSelectLocation é recriado a cada render do módulo; o
+    // bridge lê sempre o estado atual pelas dependências abaixo.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [modoSimples, onNavigateModule, setModoApp, selectedEditionId, currentBook, currentChapter],
   );
 
   const handleSelectVerse = (verseNumber: number) => {
@@ -1961,6 +2061,7 @@ export default function LeituraBiblicaModule({
   const camadaAcimaAberta =
     cadernoVersiculoAlvo !== null || typographyOpen || settingsOpen ||
     wordStudy !== null || significadoSimples !== null ||
+    nomeVerbeteAbertoId !== null ||
     bookSelectorOpen || toolsMenuOpen || verseScopeOpen ||
     buscaUniversalOpen || studyPanelOpen || palavra.open;
   useEffect(() => {
@@ -2211,6 +2312,7 @@ export default function LeituraBiblicaModule({
     palavra.fechar();
     setWordStudy(null);
     setSignificadoSimples(null);
+    setNomeVerbeteAbertoId(null);
     setAnnotationMode(true);
     carregarMarcasDoCaderno();
   };
@@ -2659,6 +2761,7 @@ export default function LeituraBiblicaModule({
     palavra.fechar();
     setWordStudy(null);
     setSignificadoSimples(null);
+    setNomeVerbeteAbertoId(null);
     setBookSelectorOpen(true);
   };
 
@@ -3493,6 +3596,18 @@ export default function LeituraBiblicaModule({
                 handleSelectLocation(targetBook, chapterNum, verseNum);
               }
             }}
+          />
+        </Suspense>
+      )}
+
+      {nomeVerbeteAbertoId && (
+        <Suspense
+          fallback={avisoCarregando('Carregando verbete…')}
+        >
+          <NomeVerbeteSheet
+            nomeId={nomeVerbeteAbertoId}
+            hostBridge={nomeVerbeteHostBridge}
+            onFechar={() => setNomeVerbeteAbertoId(null)}
           />
         </Suspense>
       )}
