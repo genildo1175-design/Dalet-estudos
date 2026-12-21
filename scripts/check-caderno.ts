@@ -164,8 +164,8 @@ const modulo = readFileSync('src/dalet/modules/NotasEstudoModule.tsx', 'utf8');
 const editor = readFileSync('src/dalet/components/caderno/CadernoEditor.tsx', 'utf8');
 const leitor = readFileSync('src/dalet/modules/LeituraBiblicaModule.tsx', 'utf8');
 const registro = readFileSync('src/dalet/workspace/workspaceRegistro.ts', 'utf8');
-check('tela do Caderno usa a base única e separa Simples de Estudo',
-  modulo.includes('carregarCaderno') && modulo.includes('CADERNO_TIPOS_SIMPLES') &&
+check('tela do Caderno usa a base única e tipos por nível (lote 3)',
+  modulo.includes('carregarCaderno') && modulo.includes('tiposDoNivel(nivel)') &&
   modulo.includes('verLixeira') && modulo.includes('Exportar cópia do caderno'));
 check('editor tem voz com estado honesto, lembrete, anexos e imagem',
   editor.includes('SpeechRecognition') && editor.includes('não está disponível neste aparelho') &&
@@ -823,20 +823,24 @@ check('botão nos tokens do tema e coluna do Leitor na casca verde única, sem c
 const notasModulo = readFileSync(
   'src/dalet/modules/NotasEstudoModule.tsx', 'utf8');
 const baseUnica = readFileSync('src/dalet/core/cadernoBase.ts', 'utf8');
-check('editor lê o modo da fonte única, sem prop de superfície',
+check('editor lê o modo da fonte única; completo só do nível de Anotações (lote 3)',
   editor.includes("import { useModoApp } from '../../core/modoApp'") &&
-  editor.includes("const modoEstudo = modo === 'estudo'") &&
+  editor.includes("const modoEstudo = completo ?? modo === 'estudo'") &&
   !editor.includes('modoEstudo: boolean'));
 check('nenhuma superfície passa ou fixa o modo do editor',
   !folhaVersiculo.includes('modoEstudo={') &&
   !faixa.includes('modoEstudo') &&
   !painel.includes('modoEstudo') &&
-  !notasModulo.includes('modoEstudo={modoEstudo}') &&
+  notasModulo.includes('completo={comOrganizacao}') &&
+  !folhaVersiculo.includes('completo=') &&
+  !faixa.includes('completo=') &&
+  !painel.includes('completo=') &&
   !leitor.includes('modoEstudo={!modoSimples}'));
 check('título do editor nomeia o modo certo nos dois modos',
   folhaVersiculo.includes("'Caderno de Anotações · Modo Estudo'") &&
   folhaVersiculo.includes("'Caderno de Anotações · Modo Simples'") &&
-  editor.includes("modoEstudo ? 'Modo Estudo' : 'Modo Simples'") &&
+  editor.includes("'Editor completo'") &&
+  editor.includes("'Editor enxuto'") &&
   notasModulo.includes("'MODO ESTUDO' : 'MODO SIMPLES'"));
 check('Simples enxuto: avançado não vaza (quadro, histórico, tipos, exportações)',
   editor.includes("Mais opções: pasta, etiquetas, lembrete e anexo") &&
