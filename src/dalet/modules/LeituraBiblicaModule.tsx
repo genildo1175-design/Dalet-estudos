@@ -1,4 +1,5 @@
 import { abrirPorId, abrirStrong } from '../core/destinos';
+import { ASSISTANT_PREFILL_KEY } from '../assistant/contracts';
 import {
   lazy,
   Suspense,
@@ -134,6 +135,14 @@ import {
 const BuscaUniversalSheet = lazy(() =>
   import('../busca/BuscaUniversalSheet').then((m) => ({
     default: m.BuscaUniversalSheet,
+  })),
+);
+
+// Resposta à pergunta na busca da lupa (21 dez 2026): painel do
+// Assistente composto aqui, na entrada; só baixa se houver pergunta.
+const RespostaPerguntaBusca = lazy(() =>
+  import('../assistant/RespostaPerguntaBusca').then((m) => ({
+    default: m.RespostaPerguntaBusca,
   })),
 );
 
@@ -3330,6 +3339,44 @@ export default function LeituraBiblicaModule({
             consultaInicial={buscaConsultaInicial}
             onNavigateModule={onNavigateModule}
             onDestinoLocal={abrirDestinoBusca}
+            renderRespostaPergunta={(pergunta, responderAgora, aoResponder) => (
+              <Suspense
+                fallback={
+                  <p className="text-sm text-[var(--dalet-ink-muted)]" role="status">
+                    Preparando a resposta…
+                  </p>
+                }
+              >
+                <RespostaPerguntaBusca
+                  pergunta={pergunta}
+                  responderAgora={responderAgora}
+                  aoResponder={aoResponder}
+                  onAbrirVersiculo={(bookId, chapter, verse) => {
+                    const book = BIBLICAL_BOOKS.find((b) => b.id === bookId);
+                    if (!book) return;
+                    setBuscaUniversalOpen(false);
+                    handleSelectLocation(
+                      book,
+                      Math.min(chapter, book.chapters),
+                      verse,
+                    );
+                  }}
+                  onAbrirStrong={(code) => {
+                    setBuscaUniversalOpen(false);
+                    onNavigateModule('dicionario-strong', abrirStrong(code));
+                  }}
+                  onContinuarNoAssistente={(consulta) => {
+                    try {
+                      window.localStorage.setItem(ASSISTANT_PREFILL_KEY, consulta);
+                    } catch {
+                      // sem localStorage, abre o Assistente mesmo assim
+                    }
+                    setBuscaUniversalOpen(false);
+                    onNavigateModule('assistente-investigacao');
+                  }}
+                />
+              </Suspense>
+            )}
           />
         </Suspense>
       )}

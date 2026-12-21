@@ -1,4 +1,4 @@
-import { abrirBusca, abrirLeitura } from '../core/destinos';
+import { abrirBusca, abrirLeitura, abrirStrong, abrirVersiculo } from '../core/destinos';
 import {
   abaDescobrirVisivelNoModo,
   moduloVisivelNoModo,
@@ -42,6 +42,15 @@ import { EmptyState } from '../ui';
 const BuscaUniversalView = lazy(() =>
   import('../busca/BuscaUniversalView').then((m) => ({
     default: m.BuscaUniversalView,
+  })),
+);
+
+// Resposta à pergunta na busca (21 dez 2026): painel do Assistente
+// composto aqui, na entrada, para a busca não importar a ferramenta.
+// Só baixa quando uma pergunta é identificada na tela.
+const RespostaPerguntaBusca = lazy(() =>
+  import('../assistant/RespostaPerguntaBusca').then((m) => ({
+    default: m.RespostaPerguntaBusca,
   })),
 );
 
@@ -590,6 +599,38 @@ export default function BuscaDescobrirModule({
               }
               onNavigateModule('assistente-investigacao');
             }}
+            renderRespostaPergunta={(pergunta, responderAgora, aoResponder) => (
+              <Suspense
+                fallback={
+                  <p className="text-sm text-[var(--dalet-ink-muted)]" role="status">
+                    Preparando a resposta…
+                  </p>
+                }
+              >
+                <RespostaPerguntaBusca
+                  pergunta={pergunta}
+                  responderAgora={responderAgora}
+                  aoResponder={aoResponder}
+                  onAbrirVersiculo={(bookId, chapter, verse) =>
+                    onNavigateModule(
+                      'leitura-biblica',
+                      abrirVersiculo(bookId, chapter, verse),
+                    )
+                  }
+                  onAbrirStrong={(code) =>
+                    onNavigateModule('dicionario-strong', abrirStrong(code))
+                  }
+                  onContinuarNoAssistente={(consulta) => {
+                    try {
+                      window.localStorage.setItem(ASSISTANT_PREFILL_KEY, consulta);
+                    } catch {
+                      // sem localStorage, abre o Assistente mesmo assim
+                    }
+                    onNavigateModule('assistente-investigacao');
+                  }}
+                />
+              </Suspense>
+            )}
             onVerTodosEspecializado={(chip, consulta) => {
               if (chip === 'biblia') {
                 onNavigateModule('pesquisa-avancada', abrirBusca(consulta));
