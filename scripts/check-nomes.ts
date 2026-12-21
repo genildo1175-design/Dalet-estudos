@@ -1,11 +1,16 @@
 /**
- * Prova do DALET | NOMES lote 1 + bloco 2 + bloco 3 (21 dez 2026): estrutura completa da
- * revista (capa, índice A–Z, busca com/sem acento, filtro por tipo,
- * verbete com selo de tradução por IA, original/Strong, referências
+ * Prova do DALET | NOMES lote 1 + bloco 2 + bloco 3 + redesign
+ * (21 dez 2026): sem banner verde grande; ao abrir, só os nomes
+ * (índice A–Z, busca com/sem acento, filtro por tipo, sem
+ * significado na lista); tocar num nome abre o verbete completo
+ * (selo de tradução por IA, original/Strong, referências
  * clicáveis, vínculos sem duplicar Personagens/Genealogias/Povos/
- * Atlas/Strong/busca) e amostra verificável de Hitchcock
- * (1869/1874, domínio público). Cobertura declarada: amostra, não
- * os mais de 2.500 nomes da fonte.
+ * Atlas/Strong/busca), igual na página, no painel e na folha
+ * sobre o texto bíblico; nome reconhecido tocado no texto abre o
+ * verbete completo sem quebrar o toque no número Strong nem o da
+ * palavra comum. Amostra verificável de Hitchcock (1869/1874,
+ * domínio público). Cobertura declarada: amostra, não os mais de
+ * 2.500 nomes da fonte.
  *
  * Roda com `npx tsx scripts/check-nomes.ts`.
  */
@@ -15,6 +20,7 @@ import {
   NOMES_AMOSTRA,
   buscarNomes,
   letraDoVerbete,
+  reconhecerNomeNoTexto,
 } from '../src/dalet/nomes/nomesData';
 import { BIBLICAL_BOOKS } from '../src/dalet/core/biblicalBooks';
 
@@ -118,17 +124,54 @@ check('nomes na relação dos painéis', registroPaineis.includes("id: 'catalogo
 check('painel preguiçoso ligado', ler('src/dalet/workspace/WorkspaceCatalogPanel.tsx').includes("'catalogo:nomes-biblicos': lazy(() => import('./panels/NomesPanel'))"));
 check('adaptador monta o mesmo módulo', ler('src/dalet/workspace/panels/NomesPanel.tsx').includes("from '../../modules/DicionarioNomesModule'"));
 
-// Tela: selo, cobertura honesta, persistência da opção, sem SQL.
+// Reconhecimento no texto bíblico: só verbete existente, com
+// inicial maiúscula; palavra comum e nome sem verbete não abrem.
+check('reconhece Abraão no texto', reconhecerNomeNoTexto('Abraão')?.id === 'abraao');
+check('reconhece Belém no texto', reconhecerNomeNoTexto('Belém')?.id === 'belem');
+check('reconhece Ló com acento e maiúscula', reconhecerNomeNoTexto('Ló')?.id === 'lo');
+check('pronome lo minúsculo não é nome', reconhecerNomeNoTexto('lo') === null);
+check('lia minúscula não é nome', reconhecerNomeNoTexto('lia') === null);
+check('sara minúscula não é nome', reconhecerNomeNoTexto('sara') === null);
+check('nome sem verbete não é reconhecido (Saulo)', reconhecerNomeNoTexto('Saulo') === null);
+check('nome sem verbete não é reconhecido (Simão)', reconhecerNomeNoTexto('Simão') === null);
+check('palavra comum não é nome', reconhecerNomeNoTexto('Graça') === null);
+check(
+  'todo verbete é reconhecido na própria forma',
+  NOMES_AMOSTRA.every(
+    (verbete) => reconhecerNomeNoTexto(verbete.nomePt)?.id === verbete.id,
+  ),
+);
+
+// Tela redesenhada: sem banner, lista só de nomes, verbete
+// completo único, retorno exato, persistência da opção, sem SQL.
 const vista = ler('src/dalet/nomes/NomesWorkspaceView.tsx');
-check('selo de tradução por IA na tela', vista.includes('Tradução por IA, não revisada'));
-check('cobertura honesta na tela', vista.includes('ainda não é o dicionário inteiro'));
+const completo = ler('src/dalet/nomes/NomeVerbeteCompleto.tsx');
+check('sem banner verde grande', !vista.includes('nomes-capa') && !vista.includes('from-[#2E3B2A]'));
+check('lista apresenta só nomes, sem significado', vista.includes('Abrir o verbete de') && !vista.includes('significadoPt'));
+check('toque no nome abre o verbete completo', vista.includes('<VerbeteNomeCompleto'));
+check('voltar aos nomes no ponto exato', vista.includes('Voltar aos nomes') && vista.includes('pontoDaListaRef') && vista.includes('rolarParaPontoExatoRevista(ponto.top)'));
+check('selo de tradução por IA no verbete completo', completo.includes('Tradução por IA, não revisada'));
+check('verbete completo tem referências, Strong e vínculo', completo.includes('hostBridge.openVerse') && completo.includes('hostBridge.openStrong') && completo.includes('hostBridge.openVinculo'));
+check('folha sobre o texto fecha e volta ao ponto', completo.includes('NomeVerbeteSheet') && completo.includes('data-dalet-bottom-sheet'));
+check('cobertura honesta na tela', vista.includes('ainda não é o') && completo.includes('dicionário inteiro da fonte'));
 check('letras com verbete contadas na tela', vista.includes('letras com verbete') && vista.includes('contagemPorLetra.size'));
 check('K W X Y declaradas sem verbete', vista.includes('K, W, X e Y ainda não'));
-check('opção da fonte persiste', vista.includes('dalet-nomes-mostrar-fonte-v1'));
+check('opção da fonte persiste na mesma chave', completo.includes('dalet-nomes-mostrar-fonte-v1'));
 check('busca com/sem acento declarada', vista.includes('com ou sem acento'));
 const dados = ler('src/dalet/nomes/nomesData.ts');
 check('fonte e licença registradas', dados.includes('domínio público') && dados.includes('ccel.org'));
-check('sem SQL nem tabela nova', !dados.includes('/rest/v1') && !vista.includes('/rest/v1'));
+check('sem SQL nem tabela nova', !dados.includes('/rest/v1') && !vista.includes('/rest/v1') && !completo.includes('/rest/v1'));
+
+// Texto bíblico: nome reconhecido abre o verbete completo; toque
+// no número Strong e palavra comum seguem o caminho de sempre.
+const listaVersiculos = ler('src/dalet/components/reader/ReaderVerseList.tsx');
+const leitor = ler('src/dalet/modules/LeituraBiblicaModule.tsx');
+check('toque no número Strong distinguido do toque na palavra', listaVersiculos.includes("tocouNumero ? 'numero-strong' : 'palavra'") && listaVersiculos.includes("closest('rt')"));
+check('faixa interlinear segue ficha Strong', listaVersiculos.includes("'numero-strong',\n        ),"));
+check('nome reconhecido abre verbete completo no Leitor', leitor.includes('reconhecerNomeNoTexto(rawWord)') && leitor.includes('setNomeVerbeteAbertoId(verbete.id)'));
+check('palavra comum e número Strong como sempre', leitor.includes('abrirPalavraComoSempre') && leitor.includes("origemToque === 'palavra'"));
+check('folha do verbete preguiçosa no Leitor', leitor.includes("import('../nomes/NomeVerbeteCompleto')") && leitor.includes('<NomeVerbeteSheet'));
+check('modo de anotações intacto (toque marca, não abre nome)', listaVersiculos.includes('handlers.applyWordAnnotation(verse.number, idx)'));
 
 if (falhas > 0) {
   console.error(`check-nomes: ${falhas} falha(s)`);
