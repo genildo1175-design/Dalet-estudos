@@ -262,6 +262,14 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
         categoryLabel: 'História',
         description: 'DALET | GENEALOGIAS — das origens da humanidade à genealogia de Jesus Cristo, com árvore, busca e comparações.',
       },
+      {
+        id: 'nav-nomes',
+        label: 'Nomes bíblicos',
+        iconName: 'lexicon',
+        targetModuleId: 'dicionario-nomes',
+        categoryLabel: 'História',
+        description: 'DALET | NOMES — dicionário de nomes bíblicos de Hitchcock (1869/1874, domínio público), índice A–Z e significado traduzido com selo.',
+      },
     ],
   },
   {

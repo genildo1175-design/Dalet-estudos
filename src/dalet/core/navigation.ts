@@ -33,6 +33,7 @@ export type DaletModuleId =
   | 'calendario-festas'
   | 'tabernaculo-templo'
   | 'genealogias-biblicas'
+  | 'dicionario-nomes'
   | 'enciclopedia-personagens'
   | 'povos-civilizacoes'
   | 'notas-estudo'

@@ -44,7 +44,8 @@ export type DaletDestino =
   | { tipo: 'simbolo'; id: string }
   | { tipo: 'elemento'; id: string }
   | { tipo: 'pessoa'; id: string }
-  | { tipo: 'comparacao'; id: string };
+  | { tipo: 'comparacao'; id: string }
+  | { tipo: 'nome'; id: string };
 
 /** Intenções de navegação: quem chama diz o que quer abrir, não o texto. */
 export const abrirVersiculo = (
@@ -74,7 +75,7 @@ export const abrirQuiz = (): DaletDestino => ({ tipo: 'quiz' });
 
 const ID_TIPOS = [
   'personagem', 'povo', 'lugar', 'evento', 'artefato', 'festa',
-  'simbolo', 'elemento', 'pessoa', 'comparacao',
+  'simbolo', 'elemento', 'pessoa', 'comparacao', 'nome',
 ] as const;
 export type DaletDestinoIdTipo = (typeof ID_TIPOS)[number];
 export const abrirPorId = (tipo: DaletDestinoIdTipo, id: string): DaletDestino =>

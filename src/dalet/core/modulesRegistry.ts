@@ -365,6 +365,18 @@ export const DALET_MODULES: DaletModuleDefinition[] = [
     component: lazy(() => import('../modules/GenealogiasBiblicasModule')),
   },
   {
+    id: 'dicionario-nomes',
+    label: 'DALET | NOMES',
+    shortLabel: 'Nomes',
+    group: 'instrumentos',
+    description: 'Dicionário de Nomes Bíblicos: significado de pessoas, lugares e povos a partir de Hitchcock (1869/1874, domínio público), com índice A–Z, original e Strong quando confirmados.',
+    iconName: 'lexicon',
+    supportsContextPanel: true,
+    modos: ['estudo'],
+    defaultContextTitle: 'Significado dos Nomes',
+    component: lazy(() => import('../modules/DicionarioNomesModule')),
+  },
+  {
     id: 'enciclopedia-personagens',
     label: 'Enciclopédia de Personagens',
     shortLabel: 'Personagens',
