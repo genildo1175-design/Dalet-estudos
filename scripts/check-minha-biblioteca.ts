@@ -470,7 +470,10 @@ check(
 check(
   'chaves lidas são só as existentes declaradas',
   adaptadores.MINHA_BIBLIOTECA_CHAVES_LIDAS.includes('dalet_caderno_v1') &&
-    adaptadores.MINHA_BIBLIOTECA_CHAVES_LIDAS.length === 12,
+    adaptadores.MINHA_BIBLIOTECA_CHAVES_LIDAS.includes(
+      'dalet_busca_recentes_v1',
+    ) &&
+    adaptadores.MINHA_BIBLIOTECA_CHAVES_LIDAS.length === 13,
 );
 
 console.log(`\nMinha Biblioteca lote 1: ${passed} verificações OK.`);
