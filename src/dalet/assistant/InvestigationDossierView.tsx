@@ -213,12 +213,23 @@ export function InvestigationDossierView({
           <h3 className="text-[15px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-olive-950)]">
             Síntese Investigativa
           </h3>
-          <p className="mt-1.5 text-[17px] leading-relaxed text-[var(--dalet-ink)]">
+          {result.understoodAs?.trim() && (
+            <p className="mt-1.5 text-[15px] leading-relaxed text-[var(--dalet-ink-muted)] [overflow-wrap:anywhere]">
+              Entendi assim: {result.understoodAs}
+            </p>
+          )}
+          <p className="mt-1.5 whitespace-pre-line text-[17px] leading-relaxed text-[var(--dalet-ink)] [overflow-wrap:anywhere]">
             {result.directSynthesis}
           </p>
           {result.measuredCriterion?.trim() && (
             <p className="mt-2 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] p-3 text-[15px] leading-relaxed text-[var(--dalet-ink-muted)] [overflow-wrap:anywhere]">
               {result.measuredCriterion}
+              {result.measuredTiming?.trim() && (
+                <>
+                  <br />
+                  {result.measuredTiming}
+                </>
+              )}
             </p>
           )}
         </div>

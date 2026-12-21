@@ -115,6 +115,34 @@ export interface AssistantStudyOutlineSection {
   supportingRefs: string;
 }
 
+/**
+ * Forma da pergunta anterior, devolvida pelo servidor para a
+ * pergunta de seguimento ("e no Novo Testamento?", "mostra mais
+ * 10"). Só a intenção/escopo — o servidor valida tudo de novo.
+ */
+export interface AssistantQuestionContext {
+  query: string;
+  kind: string;
+  scope: {
+    testament: 'AT' | 'NT' | null;
+    bookId: string | null;
+    chapter: number | null;
+    verse: number | null;
+    label: string;
+  };
+  maxWords: number;
+  maxChars: number | null;
+  term: string | null;
+  themeTerm: string | null;
+  structureUnit: string | null;
+  listCount: number | null;
+  listOffset: number;
+  order: string | null;
+  metric: string;
+  comparison: unknown;
+  measure: string | null;
+}
+
 export interface AssistantInvestigationRequest {
   mode: InvestigationModeId;
   query: string;
@@ -122,6 +150,9 @@ export interface AssistantInvestigationRequest {
   strongCode: string;
   researcherNotes: string;
   forceRefresh?: boolean;
+  /** Pergunta anterior da conversa (seguimento), se houver. */
+  previousQuery?: string;
+  previousContext?: AssistantQuestionContext | null;
 }
 
 export interface AssistantInvestigationResult {
@@ -134,6 +165,12 @@ export interface AssistantInvestigationResult {
   directSynthesis: string;
   /** Critério medido da contagem/lista, quando houve (linha na tela). */
   measuredCriterion?: string;
+  /** Tempo/cache da medição, declarado na tela. */
+  measuredTiming?: string;
+  /** "Entendi assim: ..." do cérebro de respostas. */
+  understoodAs?: string;
+  /** Contexto para a próxima pergunta de seguimento. */
+  questionContext?: AssistantQuestionContext | null;
   hasSufficientData: boolean;
   insufficientDataNotice: string;
   nonAuthoritativeNotice: string;

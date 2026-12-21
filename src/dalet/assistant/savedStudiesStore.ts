@@ -84,6 +84,9 @@ export function buildInvestigationMarkdown(params: {
     result.measuredCriterion?.trim()
       ? `\n**Critério medido:** ${result.measuredCriterion}`
       : '',
+    result.measuredTiming?.trim()
+      ? `\n**Tempo/cache da medição:** ${result.measuredTiming}`
+      : '',
     '',
   ].filter((line) => line !== '');
 

@@ -22,6 +22,8 @@ function buildRequestCacheKey(req: AssistantInvestigationRequest): string {
     normalizeKeyPart(req.strongCode),
     normalizeKeyPart(req.query),
     normalizeKeyPart(req.researcherNotes),
+    normalizeKeyPart(req.previousQuery ?? ''),
+    req.previousContext ? JSON.stringify(req.previousContext) : '',
   ].join('::');
 }
 
@@ -86,6 +88,10 @@ export function createAssistantAiService(): AssistantAiService {
           strongCode: request.strongCode,
           verifiedContext: sourcesBundle.serializedContext,
           researcherNotes: request.researcherNotes,
+          previousQuery: request.previousQuery ?? '',
+          previousContext: request.previousContext
+            ? JSON.stringify(request.previousContext)
+            : '',
         }),
       });
 
@@ -117,6 +123,9 @@ export function createAssistantAiService(): AssistantAiService {
         summaryTitle: payload.summaryTitle ?? 'Investigação Bíblica',
         directSynthesis: payload.directSynthesis ?? '',
         measuredCriterion: payload.measuredCriterion ?? '',
+        measuredTiming: payload.measuredTiming ?? '',
+        understoodAs: payload.understoodAs ?? '',
+        questionContext: payload.questionContext ?? null,
         hasSufficientData: Boolean(payload.hasSufficientData ?? true),
         insufficientDataNotice: payload.insufficientDataNotice ?? '',
         nonAuthoritativeNotice:

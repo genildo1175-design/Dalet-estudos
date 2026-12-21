@@ -12,6 +12,7 @@ import {
   ASSISTANT_PREFILL_KEY,
   type AssistantHostBridge,
   AssistantInvestigationResult,
+  type AssistantQuestionContext,
   GroundedSourceSnippet,
   InvestigationModeId,
   SavedInvestigationStudy,
@@ -70,6 +71,13 @@ export function AssistantWorkspaceView({
   const [loadingAi, setLoadingAi] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [result, setResult] = useState<AssistantInvestigationResult | null>(null);
+  // Conversa: a última pergunta e a forma dela, para o seguimento
+  // ("e no Novo Testamento?", "mostra mais 10"). Estado passageiro:
+  // não persiste ao fechar o app, e "Nova conversa" limpa.
+  const [lastExchange, setLastExchange] = useState<{
+    query: string;
+    context: AssistantQuestionContext | null;
+  } | null>(null);
 
   const [savedStudies, setSavedStudies] = useState<SavedInvestigationStudy[]>(() =>
     loadSavedStudies(),
@@ -169,15 +177,23 @@ export function AssistantWorkspaceView({
 
     setLoadingAi(true);
     try {
+      const askedQuery =
+        query.trim() || `Investigar ${activeModeMeta.label.toLowerCase()}`;
       const response = await aiService.runInvestigation({
         mode: selectedMode,
-        query: query.trim() || `Investigar ${activeModeMeta.label.toLowerCase()}`,
+        query: askedQuery,
         reference: reference.trim(),
         strongCode: strongCode.trim(),
         researcherNotes: researcherNotes.trim(),
         forceRefresh,
+        previousQuery: lastExchange?.query ?? '',
+        previousContext: lastExchange?.context ?? null,
       });
       setResult(response);
+      setLastExchange({
+        query: askedQuery,
+        context: response.questionContext ?? null,
+      });
       setForceRefresh(false);
       window.setTimeout(() => {
         resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -223,6 +239,10 @@ export function AssistantWorkspaceView({
     setQuery(study.query);
     setResearcherNotes(study.researcherNotes);
     setResult(study.result);
+    setLastExchange({
+      query: study.query,
+      context: study.result.questionContext ?? null,
+    });
     setActiveTab('perguntar');
   };
 
@@ -301,13 +321,35 @@ export function AssistantWorkspaceView({
                 />
               </div>
 
+              {lastExchange && (
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] px-3.5 py-2 text-[15px] leading-relaxed text-[var(--dalet-ink-muted)] [overflow-wrap:anywhere]">
+                  <span className="min-w-0">
+                    Continuando a conversa: “{lastExchange.query}” — você pode
+                    perguntar “e no Novo Testamento?”, “e os maiores?” ou
+                    “mostra mais 10”.
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLastExchange(null);
+                      setResult(null);
+                      setQuery('');
+                      setErrorMessage(null);
+                    }}
+                    className="min-h-[44px] shrink-0 font-semibold text-[var(--dalet-linked-word)] underline-offset-4 hover:underline cursor-pointer"
+                  >
+                    Nova conversa
+                  </button>
+                </div>
+              )}
+
               <button
                 type="submit"
                 disabled={loadingAi}
                 className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl border border-[var(--dalet-olive-900)] bg-[var(--dalet-olive-900)] px-6 py-3.5 text-[17px] font-semibold text-[var(--dalet-on-olive)] transition-opacity disabled:opacity-60 cursor-pointer sm:w-auto"
               >
                 <Sparkles className="h-5 w-5 shrink-0" aria-hidden />
-                {loadingAi ? 'Perguntando à IA…' : 'Pergunte à IA'}
+                {loadingAi ? 'Medindo na base e perguntando…' : 'Pergunte à IA'}
               </button>
 
               {errorMessage && (
