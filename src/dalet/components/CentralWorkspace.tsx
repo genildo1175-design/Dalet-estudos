@@ -91,7 +91,8 @@ export function CentralWorkspace({
                 'max-w-none px-0 pt-0 pb-24 sm:px-6 sm:pt-6 sm:pb-24 lg:px-10 lg:py-9'
               : activeModule.id === 'tabernaculo-templo' ||
                   activeModule.id === 'genealogias-biblicas' ||
-                  activeModule.id === 'calendario-festas'
+                  activeModule.id === 'calendario-festas' ||
+                  activeModule.id === 'dicionario-nomes'
               ? // Revistas com a mesma margem ampla do Santuário
                 // (prints de Genildo, 19 dez 2026): Santuário,
                 // Genealogias e Tempos de Deus sem teto estreito

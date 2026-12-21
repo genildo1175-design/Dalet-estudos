@@ -236,6 +236,7 @@ async function montarIndice(): Promise<IndiceEstatico> {
     simbolismoMod,
     tabernaculoMod,
     genealogiasMod,
+    nomesMod,
     quizMod,
     registroMod,
   ] = await Promise.all([
@@ -254,6 +255,7 @@ async function montarIndice(): Promise<IndiceEstatico> {
     import('../symbolism/symbolismData'),
     import('../tabernacle/tabernacleData'),
     import('../genealogies/genealogyData'),
+    import('../nomes/nomesData'),
     import('../services/quizService'),
     import('../registry/modulesRegistry'),
   ]);
@@ -727,6 +729,30 @@ async function montarIndice(): Promise<IndiceEstatico> {
           comparacao.omissionsAndVariants.join(' · '),
           comparacao.interpretiveApproaches.join(' · '),
           referenciasTexto(comparacao.references),
+        ),
+      }),
+    ),
+  );
+
+  registrar(
+    'nomesBiblicos',
+    nomesMod.NOMES_AMOSTRA.map((verbete) =>
+      montarItem({
+        id: `assuntos:nome:${verbete.id}`,
+        grupo: 'assuntos',
+        titulo: verbete.nomePt,
+        subtitulo: `Significado do nome: ${verbete.significadoPt}`,
+        caminho: ['Nomes bíblicos', verbete.nomePt],
+        moduleId: 'dicionario-nomes',
+        destino: abrirPorId('nome', verbete.id),
+        selo: 'Tradução por IA, não revisada',
+        apelidos: juntar(verbete.nomeFonte, verbete.transliteracao, verbete.strong),
+        corpo: juntar(
+          verbete.significadoPt,
+          verbete.significadoFonte,
+          verbete.original,
+          verbete.incerteza,
+          referenciasTexto(verbete.referencias),
         ),
       }),
     ),
