@@ -8,6 +8,10 @@
  * Garante:
  * - manifesto completo (nome, tela cheia, ícones 192/512/maskable)
  *   e ícones PNG nos tamanhos declarados;
+ * - ícone da aba (favicon) e do atalho com nome versionado novo
+ *   (21 dez 2026: o desenho foi corrigido de Hê para Dalet no mesmo
+ *   endereço e o navegador guardou o Hê no cache da aba; nome novo
+ *   força baixar o Dalet), com a mesma prova de forma por pixel;
  * - página ligada ao manifesto, com ícone e cor da barra;
  * - casca mínima guardada na instalação, sem baixar o aplicativo
  *   inteiro (nada de imagens/músicas por antecipação);
@@ -58,9 +62,9 @@ function tamanhoPng(path: string): [number, number] {
 
 const icones = new Map(manifesto.icons.map((i: { src: string }) => [i.src, i]));
 for (const [src, lado] of [
-  ['/icons/dalet-192.png', 192],
-  ['/icons/dalet-512.png', 512],
-  ['/icons/dalet-maskable-512.png', 512],
+  ['/icons/dalet-192-v2.png', 192],
+  ['/icons/dalet-512-v2.png', 512],
+  ['/icons/dalet-maskable-512-v2.png', 512],
 ] as const) {
   const [largura, altura] = tamanhoPng(`public${src}`);
   check(
@@ -72,8 +76,25 @@ check(
   'ícone maskable declarado para recorte do aparelho',
   manifesto.icons.some((i: { purpose: string }) => i.purpose === 'maskable'),
 );
-const [appleLargura, appleAltura] = tamanhoPng('public/icons/apple-touch-icon.png');
-check('ícone Apple 180x180', appleLargura === 180 && appleAltura === 180);
+const [appleLargura, appleAltura] = tamanhoPng(
+  'public/icons/apple-touch-icon-dalet-v2.png',
+);
+check('ícone Apple versionado 180x180', appleLargura === 180 && appleAltura === 180);
+const [favLargura, favAltura] = tamanhoPng('public/icons/favicon-dalet-v2.png');
+const [fav32Largura, fav32Altura] = tamanhoPng('public/icons/favicon-dalet-v2-32.png');
+check(
+  'favicon da aba versionado 192x192 e 32x32 (nome novo fura o cache do Hê)',
+  favLargura === 192 && favAltura === 192 && fav32Largura === 32 && fav32Altura === 32,
+);
+// Endereço padrão que o navegador pede sozinho (favoritos, página
+// sem ligação de ícone): precisa existir e ser o Dalet, não cair
+// em 404 nem em desenho antigo. Cabeçalho ICO: reservado 0, tipo 1,
+// pelo menos 3 tamanhos (16/32/48).
+const ico = readFileSync('public/favicon.ico');
+check(
+  'favicon.ico padrão existe com 16/32/48',
+  ico.readUInt16LE(0) === 0 && ico.readUInt16LE(2) === 1 && ico.readUInt16LE(4) >= 3,
+);
 // Tetos apertados de volta em 21 dez 2026 à 01:51: Genildo firmou
 // a forma exata do Dalet (letra arredondada, ponta esquerda de cima
 // curvada, canto direito arredondado descendo em haste única com pé
@@ -83,10 +104,13 @@ check('ícone Apple 180x180', appleLargura === 180 && appleAltura === 180);
 // abaixo, para nunca voltar a ser Hê (ה, com perna esquerda).
 check(
   'ícones leves para celular fraco',
-  statSync('public/icons/dalet-512.png').size < 60_000 &&
-    statSync('public/icons/dalet-maskable-512.png').size < 60_000 &&
-    statSync('public/icons/dalet-192.png').size < 30_000 &&
-    statSync('public/icons/apple-touch-icon.png').size < 30_000,
+  statSync('public/icons/dalet-512-v2.png').size < 60_000 &&
+    statSync('public/icons/dalet-maskable-512-v2.png').size < 60_000 &&
+    statSync('public/icons/dalet-192-v2.png').size < 30_000 &&
+    statSync('public/icons/apple-touch-icon-dalet-v2.png').size < 30_000 &&
+    statSync('public/icons/favicon-dalet-v2.png').size < 30_000 &&
+    statSync('public/icons/favicon-dalet-v2-32.png').size < 10_000 &&
+    statSync('public/favicon.ico').size < 10_000,
 );
 
 // Forma do Dalet conferida nos pixels: barra de cima e haste única à
@@ -166,7 +190,12 @@ function fracaoDourada(
   }
   return dourados / total;
 }
-for (const nome of ['dalet-512.png', 'dalet-maskable-512.png']) {
+for (const nome of [
+  'dalet-512-v2.png',
+  'dalet-maskable-512-v2.png',
+  'favicon-dalet-v2.png',
+  'apple-touch-icon-dalet-v2.png',
+]) {
   const img = pixelsPng(`public/icons/${nome}`);
   check(
     `ícone ${nome} é Dalet: barra e haste direita, sem perna de Hê`,
@@ -185,11 +214,28 @@ check(
     indexHtml.includes('apple-touch-icon') &&
     indexHtml.includes('mobile-web-app-capable'),
 );
+// Nenhuma referência pode voltar ao endereço antigo sem versão: era
+// ele que o navegador tinha guardado com o Hê na aba.
+check(
+  'aba e atalho apontam só para os ícones versionados do Dalet',
+  indexHtml.includes('href="/icons/favicon-dalet-v2-32.png"') &&
+    indexHtml.includes('href="/icons/favicon-dalet-v2.png"') &&
+    indexHtml.includes('href="/icons/apple-touch-icon-dalet-v2.png"') &&
+    !indexHtml.includes('href="/icons/dalet-192.png"') &&
+    !indexHtml.includes('href="/icons/apple-touch-icon.png"') &&
+    manifesto.icons.every((i: { src: string }) => i.src.endsWith('-v2.png')),
+);
 const vercel = JSON.parse(read('vercel.json'));
 const fontesCabecalho = vercel.headers.map((h: { source: string }) => h.source);
 check(
   'trabalhador de cache e manifesto nunca servidos velhos pelo servidor',
   fontesCabecalho.includes('/sw.js') && fontesCabecalho.includes('/manifest.webmanifest'),
+);
+// Ícone com nome versionado pode ficar guardado no navegador: a
+// próxima troca ganha nome novo em vez de corrigir no mesmo endereço.
+check(
+  'ícones versionados guardáveis sem prender desenho antigo',
+  fontesCabecalho.includes('/icons/(.*)') && fontesCabecalho.includes('/favicon.ico'),
 );
 
 // --- Avisos na tela ---
@@ -327,8 +373,12 @@ async function buscar(p: PedidoFalso): Promise<Response | null> {
 await disparar('install', {});
 const casca = cachesFalsos.get('dalet-casca-v1')!;
 check(
-  'instalação guarda só a casca mínima (8 itens, sem imagens nem músicas)',
-  casca.itens.size === 8 &&
+  'instalação guarda só a casca mínima (9 itens, sem imagens nem músicas)',
+  casca.itens.size === 9 &&
+    [...casca.itens.keys()].some((url) => url.endsWith('/icons/favicon-dalet-v2.png')) &&
+    [...casca.itens.keys()].every(
+      (url) => !url.endsWith('/icons/dalet-192.png') && !url.endsWith('/icons/apple-touch-icon.png'),
+    ) &&
     [...casca.itens.keys()].every(
       (url) => !url.includes('/assets/') && !url.endsWith('.mp3') && !url.endsWith('.webp'),
     ),
@@ -437,7 +487,8 @@ const offlineHtml = read('public/offline.html');
 check(
   'página sem internet explica e manda conectar uma vez',
   offlineHtml.includes('Sem internet agora') &&
-    offlineHtml.includes('ainda não foi aberto neste aparelho'),
+    offlineHtml.includes('ainda não foi aberto neste aparelho') &&
+    offlineHtml.includes('href="/icons/favicon-dalet-v2-32.png"'),
 );
 
 console.log(`\n${passed} verificações do instalável/sem internet passaram.`);

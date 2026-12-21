@@ -39,10 +39,11 @@ const CASCA_MINIMA = [
   '/index.html',
   '/offline.html',
   '/manifest.webmanifest',
-  '/icons/dalet-192.png',
-  '/icons/dalet-512.png',
-  '/icons/dalet-maskable-512.png',
-  '/icons/apple-touch-icon.png',
+  '/icons/dalet-192-v2.png',
+  '/icons/dalet-512-v2.png',
+  '/icons/dalet-maskable-512-v2.png',
+  '/icons/apple-touch-icon-dalet-v2.png',
+  '/icons/favicon-dalet-v2.png',
 ];
 
 // Teto de itens por cache: celular fraco não vira depósito. Ao
