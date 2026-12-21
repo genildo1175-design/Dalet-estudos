@@ -2932,6 +2932,7 @@ export default function LeituraBiblicaModule({
         lineHeight={displayPrefs.lineSpacingValue}
         twoColumns={displayPrefs.twoColumns}
         strongAboveWord={displayPrefs.strongAboveWord}
+        strongAboveWordSizePercent={displayPrefs.strongAboveWordSizePercent}
         strongAboveCodes={strongAboveCodes}
         interlinearEnabled={recursos.interlinear && displayPrefs.interlinear}
         interlinearStatus={
