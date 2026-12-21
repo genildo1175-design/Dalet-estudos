@@ -30,6 +30,7 @@ import { abrirItemBiblioteca, abrirPorId } from '../core/destinos';
 import { FavoritosView } from '../minha-biblioteca/FavoritosView';
 import { HistoricoView } from '../minha-biblioteca/HistoricoView';
 import { MinhaLeituraView } from '../minha-biblioteca/MinhaLeituraView';
+import { EVENTO_COPIA_IMPORTADA } from '../minha-biblioteca/copiaSeguranca';
 import type { DaletModuleProps } from '../types/navigation';
 import { EmptyState, LoadingState } from '../ui';
 import '../biblioteca/biblioteca.css';
@@ -189,6 +190,15 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
       vivo = false;
     };
   }, [rota]);
+
+  // Cópia de segurança importada (lote 7): progresso/favorito das
+  // capas relidos na hora, sem recarregar na mão.
+  useEffect(() => {
+    const aoImportar = () => setProgresso(carregarProgressoBiblioteca());
+    window.addEventListener(EVENTO_COPIA_IMPORTADA, aoImportar);
+    return () =>
+      window.removeEventListener(EVENTO_COPIA_IMPORTADA, aoImportar);
+  }, []);
 
   const aoProgresso = useCallback((item: BibliotecaItem, valor: number) => {
     setProgresso((atual) => salvarProgressoItem(atual, item.id, valor));

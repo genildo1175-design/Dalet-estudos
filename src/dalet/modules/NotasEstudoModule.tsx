@@ -45,6 +45,8 @@ import {
   SeletorNivelMinhaBiblioteca,
   useNivelMinhaBiblioteca,
 } from '../minha-biblioteca/NivelMinhaBiblioteca';
+import { CopiaSegurancaMinhaBiblioteca } from '../minha-biblioteca/CopiaSegurancaMinhaBiblioteca';
+import { EVENTO_COPIA_IMPORTADA } from '../minha-biblioteca/copiaSeguranca';
 
 function formatDate(iso: string): string {
   const date = new Date(iso);
@@ -199,6 +201,30 @@ export default function NotasEstudoModule({
     setBase(atual);
     setEditando(alvo);
   }, [initialDestino, destinoRequestNonce]);
+
+  // Cópia de segurança importada (lote 7): relê o Caderno e a
+  // ordenação na hora, sem recarregar a tela na mão. Editor aberto
+  // fecha para texto velho não sobrescrever o que foi importado.
+  useEffect(() => {
+    const aoImportar = () => {
+      setBase(carregarCaderno());
+      setEditando(null);
+      setSelecionados(new Set());
+      try {
+        setOrdem(
+          parseAnotacoesPrefs(
+            window.localStorage.getItem(ANOTACOES_PREFS_STORAGE_KEY),
+            { nivel: 'basico', ordenacao: 'recentes' },
+          ).ordenacao,
+        );
+      } catch {
+        // Ordenação atual fica; o Caderno já foi relido.
+      }
+    };
+    window.addEventListener(EVENTO_COPIA_IMPORTADA, aoImportar);
+    return () =>
+      window.removeEventListener(EVENTO_COPIA_IMPORTADA, aoImportar);
+  }, []);
 
   const visiveis = useMemo(
     () => buscarEntradas(base, {
@@ -381,6 +407,9 @@ export default function NotasEstudoModule({
             divergentes={nivelDivergente}
             onMudarNivel={mudarNivel}
           />
+        </div>
+        <div className="pt-3">
+          <CopiaSegurancaMinhaBiblioteca nivel={nivel} />
         </div>
       </header>
       )}
