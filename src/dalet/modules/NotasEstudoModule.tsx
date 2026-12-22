@@ -20,7 +20,13 @@ import {
   type CadernoTipo,
 } from '../core/cadernoBase';
 import type { DaletModuleProps } from '../types/navigation';
-import { DaletButton, DaletSearchInput, EmptyState } from '../ui';
+import {
+  BannerRevista,
+  DaletButton,
+  DaletSearchInput,
+  EmptyState,
+  SumarioRevista,
+} from '../ui';
 import CadernoEditor, { baixarArquivo } from '../components/caderno/CadernoEditor';
 import {
   CadernoLugaresLista,
@@ -47,7 +53,6 @@ import {
 } from '../minha-biblioteca/NivelMinhaBiblioteca';
 import { CopiaSegurancaMinhaBiblioteca } from '../minha-biblioteca/CopiaSegurancaMinhaBiblioteca';
 import { EVENTO_COPIA_IMPORTADA } from '../minha-biblioteca/copiaSeguranca';
-import { CabecalhoRevistaMinhaBiblioteca } from '../minha-biblioteca/MinhaBibliotecaRevista';
 import imgRevistaAnotacoes from '../../assets/images/inicio-retome-anotacoes-v4.webp';
 import '../minha-biblioteca/minha-biblioteca-revista.css';
 
@@ -384,29 +389,46 @@ export default function NotasEstudoModule({
   }
 
   return (
-    <div className="dalet-mb-revista min-w-0 space-y-6">
+    <div className="dalet-mb-revista mx-auto w-full min-w-0 max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6">
       {!editando && (
       <header className="space-y-4 pb-6 border-b border-[var(--dalet-border)]">
-        {/* Visual revista digital (20 dez 2026): barra escura de
-            sumário com o selo que a página já mostrava, manchete
-            serifada e imagem da casa; textos e funções intactos. */}
-        <div className="mb-sumario flex min-h-[52px] items-center gap-3 overflow-x-auto px-5 py-2">
-          <span className="mb-sumario-rotulo" aria-hidden="true">
-            Sumário
-          </span>
-          <p className="mb-sumario-texto">
-            {`MINHA BIBLIOTECA · ${modoEstudo ? 'MODO ESTUDO' : 'MODO SIMPLES'}`}
-          </p>
-        </div>
-        <CabecalhoRevistaMinhaBiblioteca
-          titulo="Caderno de Anotações"
-          imagem={imgRevistaAnotacoes}
+        {/* Padrão revista Genealogias (22 dez 2026): barra escura
+            de sumário clicável com painel numerado, linha,
+            manchete DALET | ANOTAÇÕES, linha, banner da casa e o
+            assunto; margem ampla única. A barra falsa anterior
+            (sem clique, com rolagem horizontal própria) saiu;
+            textos, selo e funções intactos. */}
+        <SumarioRevista
+          rotulo="DALET | ANOTAÇÕES"
+          titulo="DALET | ANOTAÇÕES"
+          chamada={
+            modoEstudo
+              ? 'Tudo que você escreveu e marcou num lugar só, ligado ao texto bíblico: anotações, projetos, esboços, fichas, citações e mais.'
+              : 'Suas anotações, devocionais, orações e versículos marcados num lugar só, ligados ao texto bíblico.'
+          }
+          itens={[
+            { id: 'anotacoes-novo-busca', rotulo: 'Novo item e busca' },
+            ...(comOrganizacao
+              ? [{ id: 'anotacoes-organizacao', rotulo: 'Pastas e etiquetas' }]
+              : []),
+            ...(comOrganizacao
+              ? [{ id: 'anotacoes-numeros', rotulo: 'Seu caderno em números' }]
+              : []),
+            ...(professor
+              ? [{ id: 'anotacoes-professor', rotulo: 'Professor — visão do conjunto' }]
+              : []),
+            ...(comOrganizacao && !verLixeira
+              ? [{ id: 'anotacoes-selecao', rotulo: 'Seleção múltipla' }]
+              : []),
+            { id: 'anotacoes-lista', rotulo: 'Suas anotações' },
+          ]}
         />
-        <p className="mb-subtitulo max-w-2xl text-sm text-[var(--dalet-ink-muted)]">
-          {modoEstudo
-            ? 'Tudo que você escreveu e marcou num lugar só, ligado ao texto bíblico: anotações, projetos, esboços, fichas, citações e mais.'
-            : 'Suas anotações, devocionais, orações e versículos marcados num lugar só, ligados ao texto bíblico.'}
-        </p>
+        <BannerRevista
+          imagem={imgRevistaAnotacoes}
+          imagemAlt=""
+          selo={`Minha Biblioteca · ${modoEstudo ? 'Modo Estudo' : 'Modo Simples'}`}
+          titulo="Caderno de Anotações"
+        />
         <p className="mb-subtitulo max-w-2xl text-xs leading-relaxed text-[var(--dalet-ink-subtle)]">
           Fica salvo neste aparelho, sem conta e sem sincronização.
           Exporte uma cópia para não perder.
@@ -452,7 +474,7 @@ export default function NotasEstudoModule({
         />
       ) : (
         <>
-          <div className="flex flex-wrap gap-2" aria-label="Novo item do caderno">
+          <div id="anotacoes-novo-busca" className="flex scroll-mt-24 flex-wrap gap-2" aria-label="Novo item do caderno">
             {tiposVisiveis
               .filter((t) => t !== 'destaque' && t !== 'favorito' && t !== 'modelo')
               .map((t) => (
@@ -510,8 +532,8 @@ export default function NotasEstudoModule({
           </div>
 
           {comOrganizacao && (
-          <section aria-label="Pastas e etiquetas"
-            className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 space-y-3">
+          <section id="anotacoes-organizacao" aria-label="Pastas e etiquetas"
+            className="scroll-mt-24 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 space-y-3">
             <h3 className="font-dalet-display text-lg font-semibold text-[var(--dalet-olive-950)]">
               Pastas e etiquetas
             </h3>
@@ -597,7 +619,7 @@ export default function NotasEstudoModule({
           )}
 
           {comOrganizacao && (
-            <div className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 space-y-3">
+            <div id="anotacoes-numeros" className="scroll-mt-24 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 space-y-3">
               <h3 className="font-dalet-display text-lg font-semibold text-[var(--dalet-olive-950)]">
                 Seu caderno em números
               </h3>
@@ -632,6 +654,7 @@ export default function NotasEstudoModule({
           )}
 
           {professor && (
+            <div id="anotacoes-professor" className="min-w-0 scroll-mt-24">
             <AnotacoesProfessor
               base={base}
               projetoFiltro={projetoFiltro}
@@ -645,12 +668,14 @@ export default function NotasEstudoModule({
                   abrirVersiculo(bookId, chapter, verse ?? undefined),
                 )}
             />
+            </div>
           )}
 
           {comOrganizacao && !verLixeira && (
             <section
+              id="anotacoes-selecao"
               aria-label="Seleção múltipla"
-              className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 space-y-3"
+              className="scroll-mt-24 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 space-y-3"
             >
               <h3 className="font-dalet-display text-lg font-semibold text-[var(--dalet-olive-950)]">
                 Seleção múltipla
@@ -772,7 +797,7 @@ export default function NotasEstudoModule({
             </section>
           )}
 
-          <div className="flex flex-wrap gap-2">
+          <div id="anotacoes-lista" className="flex scroll-mt-24 flex-wrap gap-2">
             <DaletButton variant="subtle" size="sm" onClick={() =>
               baixarArquivo('caderno-dalet.json', exportarCadernoJSON(base), 'application/json')}>
               Exportar cópia do caderno
