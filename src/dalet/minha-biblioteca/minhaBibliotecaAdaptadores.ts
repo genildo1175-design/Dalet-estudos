@@ -692,6 +692,36 @@ function destinoEntradaCaderno(
         destino: abrirVersiculo(alvo.bookId, alvo.chapter, alvo.verse),
       };
     }
+    // Favorito de livro ou capítulo (Livros e capítulos): livro
+    // real com capítulo válido abre o Leitor nesse capítulo
+    // (versículo só quando houver); livro real sem capítulo abre
+    // o capítulo 1. Capítulo fora do livro não vira navegação.
+    const livroFavorito = entrada.bookId
+      ? LIVRO_POR_ID.get(entrada.bookId.trim())
+      : undefined;
+    if (livroFavorito) {
+      const capituloValido =
+        entrada.chapter !== null &&
+        Number.isInteger(entrada.chapter) &&
+        entrada.chapter >= 1 &&
+        entrada.chapter <= livroFavorito.chapters;
+      if (capituloValido || entrada.chapter === null) {
+        const versiculo =
+          entrada.verse !== null &&
+          Number.isInteger(entrada.verse) &&
+          entrada.verse >= 1
+            ? entrada.verse
+            : undefined;
+        return {
+          moduleId: 'leitura-biblica',
+          destino: abrirVersiculo(
+            livroFavorito.id,
+            capituloValido ? (entrada.chapter as number) : 1,
+            versiculo,
+          ),
+        };
+      }
+    }
     if (entrada.extra.itemBiblioteca) {
       return {
         moduleId: 'biblioteca-biblica',
