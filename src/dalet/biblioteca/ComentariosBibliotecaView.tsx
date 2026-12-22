@@ -12,7 +12,7 @@ import { BIBLICAL_BOOKS } from '../core/biblicalBooks';
 import { useModoApp } from '../core/modoApp';
 import { abrirVersiculo } from '../core/destinos';
 import type { DaletModuleProps } from '../types/navigation';
-import { SumarioInterno } from '../ui/SumarioInterno';
+import { SumarioRevista } from '../ui/SumarioRevista';
 import { TextoComReferencias } from '../components/TextoComReferencias';
 import { interpretarReferenciaComentario } from './comentariosBibliotecaPagina';
 import type {
@@ -213,8 +213,8 @@ export function ComentariosBibliotecaView({
         </p>
       ) : (
         <>
-          <SumarioInterno
-            itens={[
+          <SumarioRevista
+rotulo="DALET | COMENTÁRIOS"             itens={[
               { id: 'comentarios-autores', rotulo: 'Comentaristas' },
               { id: 'comentarios-leitura', rotulo: 'Ler por referência' },
               { id: 'comentarios-acervo', rotulo: 'Acervo bibliográfico' },
