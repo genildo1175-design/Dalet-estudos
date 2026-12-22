@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
-import { DaletIcon, DaletSearchInput, EmptyState } from '../ui';
-import { arteDaChave, creditoCompleto } from './bibliotecaCapas';
+import { DaletSearchInput, EmptyState } from '../ui';
 import {
   BibliotecaCapa,
   BibliotecaPrateleira,
   rotuloTemposItem,
 } from './BibliotecaCapa';
 import { BibliotecaHero } from './BibliotecaHero';
+import { BibliotecaAutores } from './BibliotecaAutores';
 import {
   estaComecado,
   type BibliotecaProgressoMapa,
@@ -21,7 +21,7 @@ import {
 interface BibliotecaLerViewProps {
   itens: BibliotecaItem[];
   progresso: BibliotecaProgressoMapa;
-  onAbrirColecao: (colecaoId: BibliotecaColecaoId) => void;
+  onAbrirColecao: (colecaoId: BibliotecaColecaoId, filtroInicial?: string) => void;
   onAbrirItem: (item: BibliotecaItem) => void;
   onContinuarItem: (item: BibliotecaItem) => void;
 }
@@ -73,13 +73,6 @@ export function BibliotecaLerView({
     [itens, progresso],
   );
 
-  // Destaque rotativo entre as coleções reais, um por dia.
-  const destaque = useMemo(() => {
-    const dia = Math.floor(Date.now() / 86400000);
-    return BIBLIOTECA_COLECOES[dia % BIBLIOTECA_COLECOES.length];
-  }, []);
-  const arteDestaque = arteDaChave(destaque.arteId);
-  const primeiroDoDestaque = itens.find((i) => i.colecaoId === destaque.id);
 
   const limparFiltros = () => {
     setBusca('');
@@ -168,69 +161,14 @@ export function BibliotecaLerView({
             onAbrirColecao={onAbrirColecao}
           />
 
-          {/* Destaque ilustrado da coleção do dia */}
-          <section
-            aria-label={`Destaque: ${destaque.titulo}`}
-            className="relative overflow-hidden rounded-2xl shadow-md ring-1 ring-black/15"
-            style={{ backgroundColor: 'var(--dalet-olive-900)' }}
-          >
-            {arteDestaque ? (
-              <img
-                src={arteDestaque.arquivo}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                width={400}
-                height={600}
-                className="absolute inset-0 h-full w-full object-cover"
-                style={{ objectPosition: '50% 30%' }}
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none';
-                }}
-              />
-            ) : null}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0"
-              style={{
-                background:
-                  'linear-gradient(100deg, rgba(14,18,12,0.9) 30%, rgba(14,18,12,0.55) 65%, rgba(14,18,12,0.25) 100%)',
-              }}
-            />
-            <div className="relative max-w-xl space-y-3 p-6 text-white sm:p-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E4C77B]">
-                Coleção em destaque
-              </p>
-              <h3 className="font-dalet-display text-3xl font-semibold leading-tight sm:text-4xl">
-                {destaque.titulo}
-              </h3>
-              <p className="text-[15px] leading-relaxed text-white/90">
-                {destaque.descricao}
-              </p>
-              <div className="flex flex-wrap gap-3 pt-1">
-                {primeiroDoDestaque ? (
-                  <button
-                    type="button"
-                    onClick={() => onAbrirItem(primeiroDoDestaque)}
-                    className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-[#1F2A1A]"
-                  >
-                    <DaletIcon name="book" size={16} />
-                    Começar a ler
-                  </button>
-                ) : null}
-                <button
-                  type="button"
-                  onClick={() => onAbrirColecao(destaque.id)}
-                  className="inline-flex min-h-[48px] cursor-pointer items-center rounded-full border border-white/60 px-6 text-sm font-semibold text-white"
-                >
-                  Ver a coleção
-                </button>
-              </div>
-              {arteDestaque ? (
-                <p className="pt-1 text-[11px] text-white/70">{creditoCompleto(arteDestaque)}</p>
-              ) : null}
-            </div>
-          </section>
+          {/* Autores depois do banner, no padrão das revistas;
+              o destaque rotativo saiu para não duplicar a entrada
+              das coleções que o banner já abre. */}
+          <BibliotecaAutores
+            itens={itens}
+            onAbrirColecao={onAbrirColecao}
+            onAbrirItem={onAbrirItem}
+          />
 
           {continuar.length > 0 ? (
             <section aria-label="Continuar lendo" className="min-w-0 space-y-3">
