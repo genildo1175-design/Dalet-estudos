@@ -16,7 +16,7 @@ import {
 } from '../interlinear/interlinearProvider';
 import type { DaletModuleProps } from '../types/navigation';
 import type { PanelContext } from '../workspace/workspaceTipos';
-import { DaletBottomSheet } from '../ui';
+import { DaletBottomSheet, SumarioRevista } from '../ui';
 import { oneOf, usePersistedState } from '../core/usePersistedState';
 import {
   loadReaderDisplayPrefs,
@@ -236,27 +236,60 @@ export default function BibliaInterlinearModule({
   const showPortugueseOrderWarning =
     orderMode === 'portuguese' && isLive && !result?.portugueseOrderAvailable;
 
+  // Página cheia no padrão revista Genealogias (22 dez 2026);
+  // no painel do Workspace (panelContext presente) fica enxuto,
+  // sem manchete nem sumário, como sempre foi.
+  const emPagina = !panelContext;
+
   return (
-    <div className="@container min-w-0 space-y-6">
-      {/* Cabeçalho de controle: referência, ordem e opções */}
-      <header className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-4 @[640px]:p-8 space-y-5">
-        <div className="flex min-w-0 flex-col gap-4 @[760px]:flex-row @[760px]:items-end @[760px]:justify-between">
-          <div className="max-w-2xl space-y-2">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-medium text-[var(--dalet-gold-700)]">
-              <span>BÍBLIA INTERLINEAR</span>
-              <span aria-hidden="true">·</span>
-              <span>{passage.languageLabel}</span>
+    <div
+      className={
+        emPagina
+          ? '@container mx-auto w-full min-w-0 max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6'
+          : '@container min-w-0 space-y-6'
+      }
+    >
+      {emPagina ? (
+        <SumarioRevista
+          rotulo="DALET | BÍBLIA INTERLINEAR"
+          titulo="DALET | BÍBLIA INTERLINEAR"
+          chamada="Alinhamento palavra por palavra: investigue cada palavra no idioma original alinhada à tradução portuguesa, consulte números Strong e compare a ordem sintática original."
+          itens={[
+            { id: 'interlinear-referencia', rotulo: 'Referência e opções' },
+            { id: 'interlinear-comparacao', rotulo: 'Comparação sintática' },
+            { id: 'interlinear-palavras', rotulo: 'Palavra por palavra' },
+          ]}
+        />
+      ) : null}
+      {/* Controle: referência, ordem e opções (na página cheia, a
+          abertura é a manchete; fica só o idioma da passagem) */}
+      <header
+        id={emPagina ? 'interlinear-referencia' : undefined}
+        className={`rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-4 @[640px]:p-8 space-y-5 ${emPagina ? 'scroll-mt-24' : ''}`}
+      >
+        {emPagina ? (
+          <p className="text-xs font-medium text-[var(--dalet-gold-700)]">
+            {passage.languageLabel}
+          </p>
+        ) : (
+          <div className="flex min-w-0 flex-col gap-4 @[760px]:flex-row @[760px]:items-end @[760px]:justify-between">
+            <div className="max-w-2xl space-y-2">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-medium text-[var(--dalet-gold-700)]">
+                <span>BÍBLIA INTERLINEAR</span>
+                <span aria-hidden="true">·</span>
+                <span>{passage.languageLabel}</span>
+              </div>
+
+              <h2 className="font-dalet-display text-3xl @[640px]:text-4xl font-semibold text-[var(--dalet-olive-950)]">
+                Alinhamento palavra por palavra
+              </h2>
+
+              <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--dalet-ink-muted)]">
+                Investigue cada palavra no idioma original alinhada à tradução portuguesa, consulte números Strong e compare a ordem sintática original.
+              </p>
             </div>
-
-            <h2 className="font-dalet-display text-3xl @[640px]:text-4xl font-semibold text-[var(--dalet-olive-950)]">
-              Alinhamento palavra por palavra
-            </h2>
-
-            <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--dalet-ink-muted)]">
-              Investigue cada palavra no idioma original alinhada à tradução portuguesa, consulte números Strong e compare a ordem sintática original.
-            </p>
           </div>
-        </div>
+        )}
 
         {/* Seletor de referência: livro, capítulo e versículo */}
         <div className="flex flex-wrap items-end gap-3">
@@ -423,8 +456,9 @@ export default function BibliaInterlinearModule({
         <div className="space-y-5">
           {/* Comparação entre tradução portuguesa e ordem do texto original */}
           <section
+            id={emPagina ? 'interlinear-comparacao' : undefined}
             aria-label="Comparação entre tradução portuguesa e ordem original"
-            className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-5 space-y-3"
+            className={`rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-5 space-y-3 ${emPagina ? 'scroll-mt-24' : ''}`}
           >
             <div className="flex items-center justify-between gap-2 pb-2 border-b border-[var(--dalet-border)]">
               <h3 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
@@ -459,8 +493,9 @@ export default function BibliaInterlinearModule({
 
           {/* Alinhamento palavra por palavra */}
           <section
+            id={emPagina ? 'interlinear-palavras' : undefined}
             aria-label="Alinhamento interlinear palavra por palavra"
-            className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-5 space-y-4"
+            className={`rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-5 space-y-4 ${emPagina ? 'scroll-mt-24' : ''}`}
           >
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--dalet-ink-subtle)]">
               <span>
