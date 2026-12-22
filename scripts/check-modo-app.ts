@@ -37,6 +37,7 @@ import {
 } from '../src/dalet/core/modoApp';
 import {
   abrirComentario,
+  abrirComentarios,
   abrirEstudoSalvo,
   abrirItemBiblioteca,
   abrirLeitura,
@@ -72,7 +73,7 @@ function fakeStorage(inicial: Record<string, string> = {}): ModoAppStorage & {
 }
 
 // --- Declaração no registro -------------------------------------------
-check('registro tem 35 módulos (34 + DALET | NOMES, 21 dez 2026)', DALET_MODULES.length === 35);
+check('registro tem 34 módulos (35 − Comentários dentro da Biblioteca, 22 dez 2026)', DALET_MODULES.length === 34);
 check(
   'todo módulo declara modo válido e sem repetição',
   DALET_MODULES.every(
@@ -415,7 +416,7 @@ check(
     destinoBusca('povos-civilizacoes', abrirPorId('povo', 'filisteus')),
     destinoBusca('cronologia-biblica', abrirPorId('evento', 'exodo')),
     destinoBusca('pesquisa-avancada'),
-    destinoBusca('biblioteca-comentarios'),
+    destinoBusca('biblioteca-biblica', abrirComentarios()),
   ].every(
     (destino) => acessoDestinoBusca(destino, DALET_MODULES) === 'estudo',
   ),
