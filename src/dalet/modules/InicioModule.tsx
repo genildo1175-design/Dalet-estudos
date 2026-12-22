@@ -17,6 +17,7 @@ import {
 } from '../services/readerPersistenceService';
 import { ModoAppButton } from '../components/ModoAppButton';
 import { DaletSymbol } from '../ui/DaletSymbol';
+import { SumarioRevista } from '../ui/SumarioRevista';
 import { moduloVisivelNoModo, useModoApp } from '../core/modoApp';
 import { DALET_MODULES } from '../core/modulesRegistry';
 import { dailyWordFor } from '../data/dailyWord';
@@ -523,14 +524,10 @@ export default function InicioModule({
     openDiscoverSearch(searchQuery);
   };
 
-  // Sumário "Nesta edição" da revista digital (20 dez 2026): só
-  // aponta para balões reais desta tela, rolando até eles. Sem
-  // número de página fingido — o número é só a ordem do sumário.
-  // No Simples, Strong/Interlinear não estão na tela, então o
-  // sumário lista as seções reais do Simples.
-  const irParaSecao = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+  // Sumário da barra escura (padrão revista Genealogias, 22 dez
+  // 2026): só aponta para seções reais desta tela. No Simples,
+  // Strong/Interlinear não estão na tela, então o sumário lista
+  // as seções reais do Simples.
   const sumario: Array<{ rotulo: string; alvo: string }> = simples
     ? [
         { rotulo: `Continue em ${continueLabel}`, alvo: 'inicio-continuar' },
@@ -549,35 +546,28 @@ export default function InicioModule({
   const sectionTitle = 'dalet-home-serif text-[1.45rem] sm:text-[1.95rem] font-semibold text-[var(--home-ink)]';
 
   return (
-    <div data-home-theme={homeTheme} className="dalet-home-scope p-3 sm:p-5 lg:px-14 xl:px-16 lg:py-6 pb-24 lg:pb-8 min-h-full overflow-x-clip">
-      {/* Área de trabalho afastada só mais um pouco das margens
-          laterais (Genildo em 20 dez 2026 às 15:44; antes, às
-          02:13): respiro de 56px em lg e 64px em xl, teto de
-          1400px (publicado: 48/56px + teto de 1440px); no celular,
-          p-3/sm:p-5 como estava, sem apertar nem rolar na
-          horizontal. */}
-      <div className="max-w-[1400px] mx-auto space-y-5">
-        {/* Revista digital (imagem aprovada por Genildo em 20 dez
-            2026 às 00:26): cabeçalho editorial com filete dourado,
-            manchete com a saudação real, sumário "Nesta edição"
-            só com seções reais e matéria de capa larga. Só visual:
-            informações e funções são as mesmas de antes. */}
-        <div className="dalet-revista-cabecalho" aria-label="Edição de hoje, Biblioteca Dalet">
-          <span aria-hidden="true" className="dalet-revista-filete w-5 sm:w-14 shrink-0" />
-          <p className="dalet-revista-cabecalho-texto">EDIÇÃO DE HOJE · BIBLIOTECA DALET</p>
-          <span aria-hidden="true" className="dalet-revista-filete flex-1 min-w-3" />
-          <p className="dalet-revista-cabecalho-texto hidden md:block">ESTUDOS BÍBLICOS · ORIGINAIS · FERRAMENTAS</p>
-        </div>
+    <div data-home-theme={homeTheme} className="dalet-home-scope min-h-full overflow-x-clip">
+      {/* Margem ampla única do padrão revista Genealogias
+          (22 dez 2026), a mesma de Arqueologia/Descobrir. */}
+      <div className="mx-auto w-full max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6 min-w-0 overflow-x-hidden pb-8">
+        {/* Padrão revista Genealogias: barra de sumário escura,
+            manchete DALET | INÍCIO e o assunto (saudação, busca,
+            matéria de capa e balões de destino, como estavam). */}
+        <SumarioRevista
+          rotulo="DALET | INÍCIO"
+          titulo="DALET | INÍCIO"
+          chamada={simples
+            ? 'Leia e escute a Bíblia, busque uma passagem e guarde suas anotações — pergunte com as suas palavras.'
+            : 'Estudos, palavras no original, dicionário Strong em português e a Bíblia completa — pergunte com as suas palavras.'}
+          itens={sumario.map((item) => ({ id: item.alvo, rotulo: item.rotulo }))}
+        />
 
-        {/* Manchete + busca + sumário */}
-        <section aria-labelledby="home-search-heading" className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_21.5rem] gap-5 lg:gap-12 items-start">
+        {/* Saudação real + busca */}
+        <section aria-labelledby="home-search-heading">
           <div className="min-w-0">
             <h2 id="home-search-heading" className="dalet-home-serif dalet-revista-manchete text-[1.92rem] sm:text-[3rem] lg:text-[3.35rem] xl:text-[3.65rem] font-semibold leading-[1.12] sm:leading-[1.05]" style={{ textWrap: 'balance' }}>
               {greeting(now)}. {simples ? 'O que você quer ler hoje?' : 'O que você quer estudar hoje?'}
             </h2>
-            <p className="mt-2.5 sm:mt-3 text-[15px] sm:text-[17.5px] leading-relaxed text-[var(--home-ink-muted)] max-w-[46rem]">{simples
-              ? 'Leia e escute a Bíblia, busque uma passagem e guarde suas anotações — pergunte com as suas palavras.'
-              : 'Estudos, palavras no original, dicionário Strong em português e a Bíblia completa — pergunte com as suas palavras.'}</p>
             <form onSubmit={handleSearchSubmit} role="search" aria-label="Pesquisa na Biblioteca Dalet" className="dalet-revista-busca mt-5 sm:mt-6 flex items-center gap-2 rounded-full bg-white p-1.5 pl-4 sm:pl-5 shadow-[0_10px_28px_rgba(60,45,10,0.14)] focus-within:ring-2 focus-within:ring-[#C69B3A] lg:max-w-[62rem]">
               <Search className="w-5 h-5 shrink-0 text-[#374151] pointer-events-none" />
               <input type="search" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder={telaEstreita ? (simples ? 'Ex.: Romanos 8:1 · graça' : 'Ex.: graça · Romanos 8:1') : (simples ? 'Ex.: Romanos 8:1 · graça · quem foi Davi?' : 'Ex.: quem foram os filisteus? · graça · Romanos 8:1')} aria-label="Campo principal de pesquisa" className="min-w-0 flex-1 bg-transparent py-2.5 sm:py-3 text-[14px] sm:text-[15px] text-[#141A16] placeholder:italic placeholder:text-[#505953] focus:outline-none" />
@@ -586,29 +576,6 @@ export default function InicioModule({
               </button>
             </form>
           </div>
-
-          {/* Sumário: no celular estreito empilhado abaixo da
-              manchete em 1 coluna tocável (2 colunas apertavam e
-              cortavam no print de 21 dez 2026); de 480px em
-              diante, 2 colunas; no computador, lista à direita. */}
-          <nav aria-label="Nesta edição" className="dalet-revista-sumario">
-            <p className="dalet-revista-sumario-titulo">Nesta edição</p>
-            <ol className="mt-2 grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-1 gap-x-5">
-              {sumario.map((item, i) => (
-                <li key={item.alvo}>
-                  <button type="button" onClick={() => irParaSecao(item.alvo)} className="dalet-revista-sumario-item group flex w-full min-h-[48px] lg:min-h-[44px] items-center gap-2.5 py-2.5 lg:py-2 text-left cursor-pointer">
-                    <span className="dalet-revista-sumario-numero">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="dalet-home-serif min-w-0 flex-1 sm:flex-none text-[1.02rem] leading-snug font-medium text-[var(--home-ink)]">{item.rotulo}</span>
-                    <span aria-hidden="true" className="dalet-revista-pontilhado hidden sm:block" />
-                    <ArrowRight aria-hidden="true" className="w-4 h-4 shrink-0 text-[#8A6414] transition-transform group-hover:translate-x-0.5" />
-                  </button>
-                </li>
-              ))}
-            </ol>
-            <p className="dalet-revista-sumario-nota hidden lg:block">{simples
-              ? 'Leitura, busca e anotações para todos os dias.'
-              : 'Leitura, línguas originais e profundidade para todos os dias.'}</p>
-          </nav>
         </section>
 
         {/* Matéria de capa: foto da cruz/amanhecer já publicada.
