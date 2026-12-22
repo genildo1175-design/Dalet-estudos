@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { DaletDestino } from '../core/destinos';
-import { ChevronLeft, ChevronRight, Landmark, Search } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
+import { BannerRevista, CabecalhoRevista } from '../ui/CabecalhoRevista';
+import { SumarioInterno } from '../ui/SumarioInterno';
+import IMG_JOSIAS from '../../assets/images/genealogias/josias-livro-da-lei.webp';
 import { ARCHAEOLOGY_CATALOG } from './archaeologyData';
 import { ArchaeologyDossierPanel } from './ArchaeologyDossierPanel';
 import { ArchaeologyTimelineBar } from './ArchaeologyTimelineBar';
@@ -161,25 +164,35 @@ export function ArchaeologyWorkspaceView({
   const endIndex = Math.min(result.total, result.page * result.pageSize);
 
   return (
-    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-      {/* Cabeçalho curatorial */}
-      <header className="bg-white border border-[#E6E4DC] rounded-xl p-5 sm:p-6 shadow-sm space-y-4 dark:bg-[#1D2320] dark:border-[#323B36]">
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-[#A6843E] dark:text-[#DFB85C]">
-              <Landmark className="w-3.5 h-3.5" />
-              <span>Acervo Arqueológico & Epigráfico</span>
-            </div>
-            <h1 className="font-serif text-3xl sm:text-4xl text-[#1D2618] tracking-tight text-balance dark:text-[#F0EDE4]">
-              Arqueologia Bíblica
-            </h1>
-            <p className="text-sm text-[#5C6458] max-w-3xl leading-relaxed dark:text-[#C2C7C0]">
-              Catálogo documental de inscrições, manuscritos, cerâmicas, moedas,
-              monumentos e ruínas do mundo bíblico, distinguindo rigorosamente evidência
-              material, hipótese acadêmica e interpretação religiosa.
-            </p>
-          </div>
-
+    <div className="mx-auto max-w-[1440px] space-y-5 px-4 py-6 sm:px-6 lg:px-8">
+      {/* Padrão revista Genealogias (22 dez 2026): manchete,
+          sumário único e banner; fotos do acervo mantidas como
+          documento, com crédito na ficha. */}
+      <CabecalhoRevista
+        titulo="DALET | ARQUEOLOGIA"
+        chamada="Inscrições, manuscritos, cerâmicas, moedas, monumentos e ruínas do mundo bíblico — evidência material, hipótese acadêmica e interpretação religiosa, cada uma no seu lugar."
+      />
+      <SumarioInterno
+        itens={[
+          { id: 'arqueologia-acervo', rotulo: 'Acervo e filtros' },
+          { id: 'arqueologia-linha', rotulo: 'Linha histórica' },
+          { id: 'arqueologia-catalogo', rotulo: 'Catálogo' },
+        ]}
+      />
+      <div className="border-t border-[var(--dalet-border)] pt-5">
+        <BannerRevista
+          imagem={IMG_JOSIAS}
+          imagemAlt="Josias e o livro da Lei encontrado no templo"
+          selo="Acervo arqueológico e epigráfico"
+          titulo="O que a terra guardou do mundo da Bíblia"
+        />
+      </div>
+      <header
+        id="arqueologia-acervo"
+        className="scroll-mt-24 space-y-4 rounded-xl border border-[#E6E4DC] bg-white p-5 shadow-sm dark:border-[#323B36] dark:bg-[#1D2320] sm:p-6"
+      >
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <h2 className="font-dalet-display text-2xl font-semibold text-[#1D2618] dark:text-[#F0EDE4]">Acervo e filtros</h2>
           <div className="w-full lg:w-80">
             <label htmlFor="archaeology-search" className="sr-only">
               Pesquisar descoberta, local, museu ou livro bíblico
@@ -197,7 +210,6 @@ export function ArchaeologyWorkspaceView({
             </div>
           </div>
         </div>
-
         {/* Filtros: Testamentos + Regiões/Civilizações */}
         <div className="pt-3 border-t border-[#E6E4DC] space-y-3 dark:border-[#323B36]">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -269,14 +281,16 @@ export function ArchaeologyWorkspaceView({
       </header>
 
       {/* Linha histórica cronológica dos achados */}
+      <div id="arqueologia-linha" className="scroll-mt-24">
       <ArchaeologyTimelineBar
         items={result.timelineItems}
         selectedId={selectedArtifact?.id ?? null}
         onSelect={handleSelectArtifact}
       />
+      </div>
 
       {/* Catálogo em largura ampla (ficha museológica abre em Bottom Sheet) */}
-      <div className="space-y-5">
+      <div id="arqueologia-catalogo" className="scroll-mt-24 space-y-5">
         <div className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5C6458] dark:text-[#C2C7C0]">
             <p className="tabular-nums">
