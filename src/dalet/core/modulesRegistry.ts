@@ -281,18 +281,6 @@ export const DALET_MODULES: DaletModuleDefinition[] = [
     component: lazy(() => import('../modules/AssistenteInvestigacaoModule')),
   },
   {
-    id: 'biblioteca-comentarios',
-    label: 'Biblioteca de Comentários',
-    shortLabel: 'Comentários',
-    group: 'instrumentos',
-    description: 'Acervo acadêmico de comentários, obras de referência em domínio público, fichas bibliográficas e comparação.',
-    iconName: 'commentary',
-    supportsContextPanel: true,
-    modos: ['estudo'],
-    defaultContextTitle: 'Acervo & Bibliografia',
-    component: lazy(() => import('../modules/BibliotecaComentariosModule')),
-  },
-  {
     id: 'atlas-biblico',
     label: 'Atlas Bíblico',
     shortLabel: 'Atlas',
