@@ -14,6 +14,11 @@ import {
   SERMOES_SPURGEON,
   carregarTextoSermao,
 } from '../src/dalet/biblioteca/sermoesSpurgeon.ts';
+import {
+  CLASSICOS_TEXTO_COMPLETO_METAS,
+  carregarTextoCompletoClassico,
+  minutosTextoCompletoClassico,
+} from '../src/dalet/biblioteca/classicosTextoCompleto.ts';
 import { readFileSync } from 'node:fs';
 import {
   BIBLIOTECA_ARTES,
@@ -87,6 +92,63 @@ for (const sermao of SERMOES_SPURGEON) {
   const texto = await carregarTextoSermao(sermao.id);
   afirmar(Boolean(texto) && (texto?.partes.length ?? 0) >= 3, `texto monta: ${sermao.id}`);
 }
+
+// Clássicos da fé em texto completo (Murray lote 1, 22 dez 2026):
+// meditações 1–8 de 31 de "Abide in Christ", texto monta, palavras
+// reais batem com o metadado e a cobertura é declarada sem fingir
+// a obra inteira.
+afirmar(
+  CLASSICOS_TEXTO_COMPLETO_METAS.length === 1 &&
+    CLASSICOS_TEXTO_COMPLETO_METAS[0].fonteId ===
+      'murray-permanecer-cristo' &&
+    CLASSICOS_TEXTO_COMPLETO_METAS[0].cobertura ===
+      'Meditações 1–8 de 31',
+  'Murray lote 1 registrado com cobertura honesta',
+);
+for (const meta of CLASSICOS_TEXTO_COMPLETO_METAS) {
+  const texto = await carregarTextoCompletoClassico(meta.fonteId);
+  afirmar(Boolean(texto), `texto completo monta: ${meta.fonteId}`);
+  afirmar(
+    (texto?.partes.length ?? 0) === 8,
+    `oito meditações: ${meta.fonteId}`,
+  );
+  const palavras = [
+    texto?.abertura ?? '',
+    ...(texto?.partes.flatMap((parte) => [
+      parte.titulo,
+      parte.citacao ?? '',
+      ...parte.paragrafos,
+    ]) ?? []),
+    texto?.conclusao ?? '',
+  ]
+    .join(' ')
+    .split(/\s+/)
+    .filter(Boolean).length;
+  afirmar(
+    palavras === meta.palavras,
+    `palavras reais de ${meta.fonteId}: ${palavras} = ${meta.palavras}`,
+  );
+  afirmar(
+    (minutosTextoCompletoClassico(meta.fonteId) ?? 0) >= 30,
+    `tempo do texto completo: ${meta.fonteId}`,
+  );
+  afirmar(
+    meta.selo.includes('não revisada') &&
+      meta.credito.includes('domínio público') &&
+      meta.credito.includes('Internet Archive'),
+    `selo e crédito: ${meta.fonteId}`,
+  );
+}
+const leituraViewFonte = readFileSync(
+  'src/dalet/biblioteca/BibliotecaLeituraView.tsx',
+  'utf8',
+);
+afirmar(
+  leituraViewFonte.includes('dalet-classicos-aba-v1') &&
+    leituraViewFonte.includes('Texto completo') &&
+    leituraViewFonte.includes('corpoCompletoClassico'),
+  'abas Resumo × Texto completo dos Clássicos na leitura',
+);
 
 // Capas: nenhuma ficha Mackintosh de Gênesis (nem o banner da
 // coleção) com a legenda do Sinai, tema de Êxodo. A arte do Sinai
