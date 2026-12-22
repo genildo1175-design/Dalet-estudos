@@ -200,7 +200,7 @@ const totalItens = DALET_NAVIGATION_CATEGORIES.reduce(
   0,
 );
 check(
-  'menu do estudo é o completo de sempre (6 categorias, todos os itens)',
+  'menu do estudo é o completo de sempre (todas as categorias e itens)',
   menuEstudo.length === DALET_NAVIGATION_CATEGORIES.length &&
     menuEstudo.reduce((soma, categoria) => soma + categoria.items.length, 0) ===
       totalItens,
@@ -244,22 +244,78 @@ check(
   menuSimples.reduce((soma, categoria) => soma + categoria.items.length, 0) <
     totalItens / 2,
 );
-// Duplicidade relatada por Genildo (16 dez 2026): “Livros e
-// capítulos” aparecia em Bíblia e em Biblioteca, mesmo destino
-// (biblioteca-biblica, destino livros). Fica uma vez só, em Bíblia,
-// ao lado do Leitor; a aba “Livros da Bíblia” dentro da Biblioteca
-// continua existindo, só o item repetido do menu saiu.
-const itensLivrosCapitulos = DALET_NAVIGATION_CATEGORIES.flatMap((categoria) =>
+// Coerência do menu lateral com as seis páginas da Biblioteca
+// (print de Genildo, 22 dez 2026): a esquerda tinha Biblioteca >
+// Biblioteca/Comentários e Minha Biblioteca > Favoritos/Anotações/
+// Minha leitura/Histórico, enquanto a barra horizontal da casa é
+// Ler, Livros da Bíblia, Comentários, Minha leitura, Favoritos e
+// Histórico. Agora a categoria Biblioteca espelha as seis, mesmos
+// nomes, mesma ordem e destinos tipados; "Livros e capítulos" de
+// Bíblia (mesmo destino de Livros da Bíblia) saiu; Anotações, que
+// não é uma das seis, fica em entrada própria (Suas notas).
+const categoriaBiblioteca = DALET_NAVIGATION_CATEGORIES.find(
+  (categoria) => categoria.id === 'cat-biblioteca',
+)!;
+check(
+  'Biblioteca na esquerda espelha as seis páginas, na ordem da barra horizontal',
+  JSON.stringify(categoriaBiblioteca.items.map((item) => item.label)) ===
+    JSON.stringify([
+      'Ler',
+      'Livros da Bíblia',
+      'Comentários',
+      'Minha leitura',
+      'Favoritos',
+      'Histórico',
+    ]) &&
+    JSON.stringify(
+      categoriaBiblioteca.items.map((item) => item.targetDestino?.tipo),
+    ) ===
+      JSON.stringify([
+        'leitura',
+        'livros',
+        'comentarios',
+        'minha-leitura',
+        'favoritos',
+        'historico',
+      ]) &&
+    categoriaBiblioteca.items.every(
+      (item) =>
+        item.targetModuleId === 'biblioteca-biblica' &&
+        item.categoryLabel === 'Biblioteca',
+    ),
+);
+check(
+  'sem "Biblioteca" dentro de Biblioteca nem categoria Minha Biblioteca no menu',
+  !categoriaBiblioteca.items.some((item) => item.label === 'Biblioteca') &&
+    !DALET_NAVIGATION_CATEGORIES.some(
+      (categoria) =>
+        categoria.id === 'cat-minha-biblioteca' ||
+        categoria.title === 'Minha Biblioteca',
+    ),
+);
+const categoriaSuasNotas = DALET_NAVIGATION_CATEGORIES.find(
+  (categoria) => categoria.id === 'cat-suas-notas',
+)!;
+check(
+  'Anotações em entrada própria, fora das seis páginas',
+  categoriaSuasNotas.items.length === 1 &&
+    categoriaSuasNotas.items[0].label === 'Anotações' &&
+    categoriaSuasNotas.items[0].targetModuleId === 'notas-estudo' &&
+    categoriaSuasNotas.items[0].targetDestino?.tipo === 'anotacoes',
+);
+const itensLivros = DALET_NAVIGATION_CATEGORIES.flatMap((categoria) =>
   categoria.items
-    .filter((item) => item.label === 'Livros e capítulos')
+    .filter((item) => item.targetDestino?.tipo === 'livros')
     .map((item) => ({ categoria: categoria.id, item })),
 );
 check(
-  '“Livros e capítulos” aparece uma vez só no menu, em Bíblia',
-  itensLivrosCapitulos.length === 1 &&
-    itensLivrosCapitulos[0].categoria === 'cat-biblia' &&
-    itensLivrosCapitulos[0].item.targetModuleId === 'biblioteca-biblica' &&
-    itensLivrosCapitulos[0].item.targetDestino?.tipo === 'livros',
+  'Livros da Bíblia uma vez só no menu, dentro de Biblioteca',
+  itensLivros.length === 1 &&
+    itensLivros[0].categoria === 'cat-biblioteca' &&
+    itensLivros[0].item.label === 'Livros da Bíblia' &&
+    !DALET_NAVIGATION_CATEGORIES.some((categoria) =>
+      categoria.items.some((item) => item.label === 'Livros e capítulos'),
+    ),
 );
 const chavesMenu = DALET_NAVIGATION_CATEGORIES.flatMap((categoria) =>
   categoria.items.map(
@@ -272,27 +328,12 @@ check(
   new Set(chavesMenu).size === chavesMenu.length,
 );
 check(
-  '“Livros e capítulos” presente nos menus simples e estudo',
-  [menuSimples, menuEstudo].every(
-    (menu) =>
-      menu
-        .flatMap((categoria) => categoria.items)
-        .filter((item) => item.label === 'Livros e capítulos').length === 1,
-  ),
-);
-// Minha Biblioteca reorganizada (16 dez 2026): Favoritos e
-// Histórico eram âncoras da inicial; Anotações, Caderno de estudos
-// e Cadernos eram três entradas para o mesmo módulo sem destino.
-// Fica uma entrada por função, cada uma com destino próprio.
-const minhaBiblioteca = DALET_NAVIGATION_CATEGORIES.find(
-  (categoria) => categoria.id === 'cat-minha-biblioteca',
-)!;
-check(
-  'Minha Biblioteca: Favoritos, Anotações, Minha leitura e Histórico, uma vez cada',
-  JSON.stringify(minhaBiblioteca.items.map((item) => item.label)) ===
-    JSON.stringify(['Favoritos', 'Anotações', 'Minha leitura', 'Histórico']) &&
-    JSON.stringify(minhaBiblioteca.items.map((item) => item.targetDestino?.tipo)) ===
-      JSON.stringify(['favoritos', 'anotacoes', 'minha-leitura', 'historico']),
+  'seis páginas e Anotações presentes iguais nos menus simples e estudo',
+  [menuSimples, menuEstudo].every((menu) => {
+    const biblioteca = menu.find((c) => c.id === 'cat-biblioteca');
+    const notas = menu.find((c) => c.id === 'cat-suas-notas');
+    return biblioteca?.items.length === 6 && notas?.items.length === 1;
+  }),
 );
 check(
   'nenhum destino do menu repete módulo e destino tipado',
@@ -307,13 +348,6 @@ check(
     const comDestino = chaves.filter((chave) => !chave.endsWith('|null'));
     return new Set(comDestino).size === comDestino.length;
   })(),
-);
-check(
-  'Minha Biblioteca presente igual nos menus simples e estudo',
-  [menuSimples, menuEstudo].every((menu) => {
-    const categoria = menu.find((c) => c.id === 'cat-minha-biblioteca');
-    return categoria?.items.length === 4;
-  }),
 );
 check(
   'item para módulo fora do registro some dos dois menus',
