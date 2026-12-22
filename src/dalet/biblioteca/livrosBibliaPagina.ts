@@ -319,3 +319,187 @@ export function destinoFerramentaDoLivro(
     traducao === 'CVC' ? 'CVC' : 'ARC',
   );
 }
+
+/* --- Capítulos lidos e favoritos (fechamento, 22 dez 2026) --- */
+
+/**
+ * Registro local dos capítulos que o usuário marcou como lidos,
+ * salvo só neste aparelho. Progresso sai apenas deste registro —
+ * abrir um capítulo não marca nada sozinho e nenhum número é
+ * estimado.
+ */
+export const CHAVE_CAPITULOS_LIDOS = 'dalet-livros-capitulos-lidos-v1';
+
+export type CapitulosLidos = Record<string, number[]>;
+
+export const CAPITULOS_LIDOS_PADRAO: CapitulosLidos = {};
+
+/**
+ * Saneia o registro salvo: só livros reais do catálogo, capítulos
+ * inteiros dentro do intervalo do livro, sem duplicar e em ordem.
+ * Livro sem capítulo válido some do registro.
+ */
+export function sanearCapitulosLidos(
+  bruto: unknown,
+  livros: readonly BibliotecaBookEntry[] = BIBLIOTECA_BOOKS,
+): CapitulosLidos | undefined {
+  if (typeof bruto !== 'object' || bruto === null || Array.isArray(bruto)) {
+    return undefined;
+  }
+  const registro = bruto as Record<string, unknown>;
+  const saneado: CapitulosLidos = {};
+  for (const livro of livros) {
+    const lista = registro[livro.id];
+    if (!Array.isArray(lista)) continue;
+    const validos = [
+      ...new Set(
+        lista.filter(
+          (capitulo): capitulo is number =>
+            typeof capitulo === 'number' &&
+            Number.isInteger(capitulo) &&
+            capitulo >= 1 &&
+            capitulo <= livro.chapters,
+        ),
+      ),
+    ].sort((a, b) => a - b);
+    if (validos.length > 0) saneado[livro.id] = validos;
+  }
+  return saneado;
+}
+
+export function capituloEstaLido(
+  registro: CapitulosLidos,
+  livro: BibliotecaBookEntry,
+  capitulo: number,
+): boolean {
+  return (registro[livro.id] ?? []).includes(capitulo);
+}
+
+/**
+ * Liga ou desliga a marca de lido de um capítulo, devolvendo um
+ * registro novo e saneado. Capítulo fora do livro não muda nada.
+ */
+export function alternarCapituloLido(
+  registro: CapitulosLidos,
+  livro: BibliotecaBookEntry,
+  capitulo: number,
+): CapitulosLidos {
+  const atual = sanearCapitulosLidos(registro) ?? {};
+  if (
+    !Number.isInteger(capitulo) ||
+    capitulo < 1 ||
+    capitulo > livro.chapters
+  ) {
+    return atual;
+  }
+  const lista = atual[livro.id] ?? [];
+  const nova = lista.includes(capitulo)
+    ? lista.filter((item) => item !== capitulo)
+    : [...lista, capitulo].sort((a, b) => a - b);
+  const proximo = { ...atual };
+  if (nova.length > 0) proximo[livro.id] = nova;
+  else delete proximo[livro.id];
+  return proximo;
+}
+
+export interface ProgressoLeitura {
+  lidos: number;
+  total: number;
+  /** Percentual inteiro, calculado do registro real. */
+  percentual: number;
+}
+
+export function progressoDoLivro(
+  registro: CapitulosLidos,
+  livro: BibliotecaBookEntry,
+): ProgressoLeitura {
+  const lidos = (sanearCapitulosLidos(registro)?.[livro.id] ?? []).length;
+  return {
+    lidos,
+    total: livro.chapters,
+    percentual:
+      livro.chapters > 0 ? Math.round((lidos / livro.chapters) * 100) : 0,
+  };
+}
+
+/** Progresso de todos os livros: lidos do registro, total do catálogo. */
+export function progressoGeral(
+  registro: CapitulosLidos,
+  livros: readonly BibliotecaBookEntry[] = BIBLIOTECA_BOOKS,
+): ProgressoLeitura {
+  const saneado = sanearCapitulosLidos(registro, livros) ?? {};
+  const lidos = Object.values(saneado).reduce(
+    (soma, lista) => soma + lista.length,
+    0,
+  );
+  const total = livros.reduce((soma, livro) => soma + livro.chapters, 0);
+  return {
+    lidos,
+    total,
+    percentual: total > 0 ? Math.round((lidos / total) * 100) : 0,
+  };
+}
+
+/**
+ * Favoritar livro ou capítulo usa a base única que já guarda os
+ * Favoritos — nenhum sistema novo. Aqui ficam só o id
+ * determinístico e os campos da entrada (lógica pura); quem grava
+ * na base é livrosFavoritos.ts.
+ */
+export function idFavoritoLivro(bookId: string): string {
+  return `livros:favorito:livro:${bookId}`;
+}
+
+export function idFavoritoCapitulo(bookId: string, capitulo: number): string {
+  return `livros:favorito:capitulo:${bookId}:${capitulo}`;
+}
+
+export interface EntradaFavoritoLivro {
+  id: string;
+  tipo: 'favorito';
+  origem: 'livros-capitulos';
+  titulo: string;
+  referencia: string;
+  bookId: string;
+  chapter: number | null;
+  verse: null;
+  extra: { tipoFavorito: 'livro' | 'capitulo' };
+}
+
+export function entradaFavoritoLivro(
+  livro: BibliotecaBookEntry,
+): EntradaFavoritoLivro {
+  return {
+    id: idFavoritoLivro(livro.id),
+    tipo: 'favorito',
+    origem: 'livros-capitulos',
+    titulo: livro.name,
+    referencia: livro.name,
+    bookId: livro.id,
+    chapter: null,
+    verse: null,
+    extra: { tipoFavorito: 'livro' },
+  };
+}
+
+export function entradaFavoritoCapitulo(
+  livro: BibliotecaBookEntry,
+  capitulo: number,
+): EntradaFavoritoLivro {
+  const capituloReal = Math.min(
+    Math.max(1, Math.trunc(capitulo) || 1),
+    livro.chapters,
+  );
+  const rotulo = `${livro.name} ${capituloReal}`;
+  return {
+    id: idFavoritoCapitulo(livro.id, capituloReal),
+    tipo: 'favorito',
+    origem: 'livros-capitulos',
+    titulo: rotulo,
+    referencia: rotulo,
+    bookId: livro.id,
+    chapter: capituloReal,
+    verse: null,
+    extra: { tipoFavorito: 'capitulo' },
+  };
+}
