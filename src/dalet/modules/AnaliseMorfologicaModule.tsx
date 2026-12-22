@@ -96,11 +96,14 @@ export default function AnaliseMorfologicaModule({
   );
 
   return (
-    <MorphologyWorkspaceView
-      provider={provider}
-      hostBridge={hostBridge}
-      initialQueryText={initialQueryText}
-      pageSize={16}
-    />
+    <div className="mx-auto w-full min-w-0 max-w-[1440px] px-4 py-3 sm:px-5 sm:py-4 lg:px-6">
+      <MorphologyWorkspaceView
+        provider={provider}
+        hostBridge={hostBridge}
+        initialQueryText={initialQueryText}
+        pageSize={16}
+        revista
+      />
+    </div>
   );
 }
