@@ -24,6 +24,10 @@ import {
   minutosTextoCompletoPovo,
   temTextoCompletoPovo,
 } from '../data/povosTextoCompleto';
+import {
+  metaTextoCompletoClassico,
+  minutosTextoCompletoClassico,
+} from './classicosTextoCompleto';
 
 export interface BibliotecaFontes {
   classicos: ClassicContentItem[];
@@ -150,13 +154,18 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
   const itens: BibliotecaItem[] = [];
 
   for (const item of fontes.classicos) {
+    const completo = metaTextoCompletoClassico(item.id);
     itens.push({
       id: `classicos:${item.id}`,
       colecaoId: 'classicos',
       titulo: item.titlePt,
-      etiqueta: item.author,
+      etiqueta: completo
+        ? `${item.author} · texto completo`
+        : item.author,
       resumo: item.introPt,
-      selo: 'Resumo editorial do original em domínio público · não revisado',
+      selo: completo
+        ? `Resumo de 1 minuto e texto completo (${completo.cobertura.toLowerCase()}) em tradução por IA do original em domínio público · não revisada`
+        : 'Resumo editorial do original em domínio público · não revisado',
       minutos: minutosDeLeitura([
         item.introPt,
         ...item.pointsPt,
@@ -165,10 +174,13 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
       arteId: `autor:${item.author}`,
       variacao: variacaoDe(item.id),
       busca: normalizarBusca(
-        `${item.titlePt} ${item.author} ${item.theme} ${item.reference} ${item.work} classicos da fe ${item.kind === 'esboco' ? 'esboco sermao' : 'estudo'}`,
+        `${item.titlePt} ${item.author} ${item.theme} ${item.reference} ${item.work} classicos da fe ${item.kind === 'esboco' ? 'esboco sermao' : 'estudo'}${completo ? ' texto completo' : ''}`,
       ),
       filtro: item.author,
       fonteId: item.id,
+      textoCompleto: completo ? true : undefined,
+      minutosTextoCompleto:
+        minutosTextoCompletoClassico(item.id) ?? undefined,
     });
   }
 
