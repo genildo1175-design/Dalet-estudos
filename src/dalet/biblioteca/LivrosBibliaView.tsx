@@ -19,19 +19,28 @@ import {
   type BibliotecaBookEntry,
   type BibliotecaCategoryId,
 } from '../data/bibliotecaBiblicaData';
-import { loadReaderPosition } from '../services/readerPersistenceService';
+import {
+  loadReaderFavorites,
+  loadReaderHistory,
+  loadReaderPosition,
+  persistReaderPosition,
+} from '../services/readerPersistenceService';
 import { LivroInternoView } from './LivroInternoView';
 import type { DaletModuleProps } from '../types/navigation';
 import { BookLibraryCard, DaletSearchInput, EmptyState } from '../ui';
 import {
   CHAVE_FILTROS_LIVROS,
+  continuarLendo,
   destinoLeitorDoLivro,
+  favoritosRecentes,
   FILTROS_LIVROS_PADRAO,
   filtrarLivros,
   indicadoresLivros,
   sanearFiltrosLivros,
   type FiltrosLivros,
+  type ReferenciaLeitura,
   type TestamentoFiltro,
+  type TraducaoLivros,
 } from './livrosBibliaPagina';
 import './livros-biblia.css';
 
@@ -59,6 +68,18 @@ export function LivrosBibliaView({ onNavigateModule }: DaletModuleProps) {
     null,
   );
   const [secaoAtiva, setSecaoAtiva] = useState<SecaoSumario>('visao-geral');
+  // Contexto real do aparelho — última referência do
+  // histórico, favoritos recentes e a tradução salva no Leitor,
+  // visível e trocável aqui sem perder o contexto.
+  const [traducao, setTraducao] = useState<TraducaoLivros>(
+    () => loadReaderPosition().translationId,
+  );
+  const [ultimaLeitura] = useState(() =>
+    continuarLendo(loadReaderHistory()),
+  );
+  const [favoritos] = useState(() =>
+    favoritosRecentes(Object.values(loadReaderFavorites())),
+  );
   const paginaRef = useRef<HTMLDivElement>(null);
 
   const indicadores = useMemo(() => indicadoresLivros(), []);
@@ -130,11 +151,25 @@ export function LivrosBibliaView({ onNavigateModule }: DaletModuleProps) {
   // Contrato tipado livro → Leitor, preservando a tradução que o
   // usuário deixou salva no Leitor (ARC/CVC).
   const handleOpenInReader = (book: BibliotecaBookEntry, chapter: number) => {
-    const traducao = loadReaderPosition().translationId;
     onNavigateModule(
       'leitura-biblica',
       destinoLeitorDoLivro(book, chapter, traducao),
     );
+  };
+
+  const abrirReferencia = (ref: ReferenciaLeitura) => {
+    onNavigateModule(
+      'leitura-biblica',
+      destinoLeitorDoLivro(ref.livro, ref.capitulo, traducao, ref.versiculo),
+    );
+  };
+
+  // Trocar a tradução aqui grava na mesma posição do Leitor
+  // (livro/capítulo/versículo/fonte preservados): ao abrir, o
+  // Leitor já nasce na tradução escolhida.
+  const trocarTraducao = (nova: TraducaoLivros) => {
+    setTraducao(nova);
+    persistReaderPosition({ ...loadReaderPosition(), translationId: nova });
   };
 
   if (livroAberto) {
@@ -282,6 +317,84 @@ export function LivrosBibliaView({ onNavigateModule }: DaletModuleProps) {
             </div>
           ))}
         </dl>
+
+
+        {/* Continuar lendo e tradução: contexto real do aparelho,
+            sem inventar histórico. Favoritos/Histórico completos
+            continuam nas abas próprias da Biblioteca. */}
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 py-4">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold-700)]">
+              Continuar lendo
+            </p>
+            {ultimaLeitura ? (
+              <>
+                <p className="mt-1 font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
+                  {ultimaLeitura.rotulo}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => abrirReferencia(ultimaLeitura)}
+                  className="mt-2 min-h-[40px] cursor-pointer rounded-full bg-[var(--dalet-olive-900)] px-4 text-sm font-medium text-[var(--dalet-ivory)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+                >
+                  Continuar em {traducao}
+                </button>
+              </>
+            ) : (
+              <p className="mt-1 text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
+                Você ainda não leu neste aparelho. Escolha um livro
+                abaixo e comece — a última referência aparece aqui.
+              </p>
+            )}
+            {favoritos.length > 0 ? (
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {favoritos.map((fav) => (
+                  <button
+                    key={fav.rotulo}
+                    type="button"
+                    onClick={() => abrirReferencia(fav)}
+                    aria-label={`Abrir favorito ${fav.rotulo}`}
+                    className="min-h-[40px] cursor-pointer rounded-full border border-[var(--dalet-border)] px-3 text-xs font-medium text-[var(--dalet-ink-muted)] hover:border-[var(--dalet-olive-700)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+                  >
+                    ★ {fav.rotulo}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </div>
+
+          <div className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 py-4">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold-700)]">
+              Tradução da leitura
+            </p>
+            <div
+              role="group"
+              aria-label="Escolher a tradução"
+              className="mt-2 inline-flex items-center gap-1 rounded-full border border-[var(--dalet-border)] p-1"
+            >
+              {(['ARC', 'CVC'] as const).map((opcao) => (
+                <button
+                  key={opcao}
+                  type="button"
+                  onClick={() => trocarTraducao(opcao)}
+                  aria-pressed={traducao === opcao}
+                  className={`min-h-[40px] cursor-pointer rounded-full px-4 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                    traducao === opcao
+                      ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                      : 'text-[var(--dalet-ink-muted)]'
+                  }`}
+                >
+                  {opcao}
+                </button>
+              ))}
+            </div>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
+              {traducao === 'ARC'
+                ? 'Almeida Revista e Corrigida — vale para o capítulo que você abrir e fica como você deixou.'
+                : 'CVC — vale para o capítulo que você abrir e fica como você deixou.'}
+            </p>
+          </div>
+        </div>
 
         <DaletSearchInput
           value={busca}
