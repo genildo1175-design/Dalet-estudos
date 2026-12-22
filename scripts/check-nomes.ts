@@ -1,5 +1,5 @@
 /**
- * Prova do DALET | NOMES lote 1 + blocos 2 a 23 + redesign
+ * Prova do DALET | NOMES lote 1 + blocos 2 a 24 + redesign
  * (21 dez 2026): sem banner verde grande; ao abrir, só os nomes
  * (índice A–Z, busca com/sem acento, filtro por tipo, sem
  * significado na lista); tocar num nome abre o verbete completo
@@ -35,7 +35,7 @@ function check(rotulo: string, ok: boolean) {
 const ler = (caminho: string) => readFileSync(caminho, 'utf8');
 
 // Amostra: tamanho, ids únicos, campos obrigatórios.
-check('1029 verbetes (61 do lote 1 + 44 de cada bloco 2 a 23)', NOMES_AMOSTRA.length === 1029);
+check('1381 verbetes (61 do lote 1 + 44 de cada bloco 2 a 31)', NOMES_AMOSTRA.length === 1381);
 const idsBloco2 = ['abel','ana','babilonia','boaz','caifas','ciro','dalila','damasco','eliseu','esdras','febe','filemom','gamaliel','getsemani','habacuque','hulda','ismael','isabel','jeremias','joao','josue','lazaro','lia','marta','mateus','neemias','nicodemos','obede','onesimo','priscila','pergamo','quis','quetura','rebeca','ruben','sansao','saul','tiago','tome','urim','uz','vasni','zedequias','zipora'];
 check('bloco 2 com 44 verbetes', idsBloco2.length === 44);
 for (const id of idsBloco2) {
@@ -150,6 +150,56 @@ for (const id of idsBloco23) {
   check(`bloco 23 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
 }
 check('bloco 23 sem verbete novo em F, O, U e V (letras fechadas)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'F').length === 25 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'O').length === 37 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'U').length === 23 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
+const idsBloco24 = ['abagta', 'abda', 'abi', 'abi-albom', 'abiasafe', 'abibe', 'baalate', 'baal-berite', 'cabom', 'cabul', 'dabesete', 'decar', 'ebede', 'eber', 'gabai', 'galal', 'haastari', 'habaias', 'idbas', 'igeal', 'jaacoba', 'jaalam', 'jaanai', 'jaasau', 'jaasiel', 'jaazanias', 'lada', 'lasa', 'maacati', 'maai', 'nage', 'naaliel', 'padom', 'palal', 'quedmoneus', 'quir-haresete', 'ragau', 'raguel', 'sabta', 'sabteca', 'tabate', 'tabeal', 'zabdi', 'zacai'];
+check('bloco 24 com 44 verbetes', idsBloco24.length === 44);
+for (const id of idsBloco24) {
+  check(`bloco 24 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
+}
+check('bloco 24 sem verbete novo em F, O, U e V (letras fechadas)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'F').length === 25 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'O').length === 37 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'U').length === 23 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
+const idsBloco25 = ['aava', 'abida', 'abiel', 'abiezer', 'abiail', 'abilene', 'baal-gade', 'baal-hamom', 'calcol', 'calne', 'delaias', 'dibom-gade', 'ebiasafe', 'ebrona', 'gamul', 'garebe', 'habazinias', 'habor', 'imra', 'ifedeias', 'jaaza', 'jada', 'jadau', 'jagur', 'jaate', 'jadiel', 'lebaote', 'leumim', 'maale-acrabim', 'maarate', 'naalal', 'naam', 'palti', 'parbar', 'quiriate-huzote', 'quiriate-sana', 'raao', 'racom', 'sacar', 'sala', 'tabrimom', 'talmai', 'zaa', 'zair'];
+check('bloco 25 com 44 verbetes', idsBloco25.length === 44);
+for (const id of idsBloco25) {
+  check(`bloco 25 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
+}
+check('bloco 25 sem verbete novo em F, O, U e V (letras fechadas)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'F').length === 25 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'O').length === 37 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'U').length === 23 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
+const idsBloco26 = ['abimael', 'abinadabe', 'abinoao', 'abirao', 'abisalao', 'abisua', 'baal-hermom', 'baali', 'calno', 'camom', 'di-zaabe', 'dimona', 'eder', 'edrei', 'garmita', 'gata', 'hacmoni', 'hadadrimom', 'itra', 'iri', 'jado', 'jamai', 'jazeel', 'jecameao', 'jalom', 'jamleque', 'lubim', 'luite', 'maasiai', 'maate', 'neelamita', 'naate', 'parmasta', 'parnaque', 'quisiom', 'quitlis', 'ramate', 'ramate-mizpa', 'salca', 'salai', 'tama', 'taneumete', 'zalafe', 'zatu'];
+check('bloco 26 com 44 verbetes', idsBloco26.length === 44);
+for (const id of idsBloco26) {
+  check(`bloco 26 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
+}
+check('bloco 26 sem verbete novo em F, O, U e V (letras fechadas)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'F').length === 25 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'O').length === 37 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'U').length === 23 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
+check('bloco 26 fecha L com 52 verbetes (Ladã a Luíte são os últimos nomes seguros da letra)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'L').length === 52);
+const idsBloco27 = ['abisur', 'abital', 'abitube', 'abiude', 'acade', 'aco', 'acaico', 'baalim', 'baal-meom', 'carcas', 'carsena', 'disom', 'dodanim', 'egla', 'eglaim', 'gazabar', 'gazer', 'hadar', 'hacoz', 'ir-semes', 'isi', 'janoa', 'janum', 'jaflete', 'jara', 'jarebe', 'jaresias', 'jaribe', 'maaz', 'macbena', 'naabi', 'nafis', 'paros', 'parsandata', 'quitrom', 'quelal', 'rafa', 'reelaias', 'salma', 'samla', 'tafate', 'tapua', 'zaza', 'zebina'];
+check('bloco 27 com 44 verbetes', idsBloco27.length === 44);
+for (const id of idsBloco27) {
+  check(`bloco 27 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
+}
+check('bloco 27 sem verbete novo em F, O, U e V (letras fechadas)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'F').length === 25 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'O').length === 37 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'U').length === 23 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
+const idsBloco28 = ['acbor', 'aquim', 'acmeta', 'acor', 'acsafe', 'aczibe', 'adada', 'baal-peor', 'baal-perazim', 'casifia', 'casluim', 'dodava', 'dodo', 'equer', 'elada', 'gazez', 'gazao', 'hadide', 'hadlai', 'issias', 'isma', 'jarva', 'jasem', 'jemuel', 'jasube', 'jasiel', 'jatniel', 'jeova-sama', 'maqui', 'macnadebai', 'nason', 'nata-meleque', 'parua', 'pasaque', 'quelube', 'quelui', 'regem', 'reabias', 'sanedrim', 'sansana', 'tequel', 'tarala', 'zebuda', 'zedade'];
+check('bloco 28 com 44 verbetes', idsBloco28.length === 44);
+for (const id of idsBloco28) {
+  check(`bloco 28 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
+}
+check('bloco 28 sem verbete novo em F, O, U e V (letras fechadas)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'F').length === 25 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'O').length === 37 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'U').length === 23 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
+check('bloco 28 fecha D com 57 verbetes (Dabesete a Dodô são os últimos nomes seguros da letra)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'D').length === 57);
+const idsBloco29 = ['adaias', 'adalias', 'adama', 'adami', 'adar', 'adbeel', 'ageu', 'adom', 'baal-salisa', 'baal-tamar', 'caldea', 'clauda', 'ela', 'elasa', 'gebal', 'geber', 'hadorao', 'hadraque', 'ismerai', 'isode', 'jaziz', 'jearim', 'jeaterai', 'jeberequias', 'jecamias', 'jecolias', 'jedeias', 'jediel', 'madai', 'madia', 'nea', 'nearias', 'pas-damim', 'pasea', 'quelubai', 'quemarins', 'rezom', 'requem', 'safe', 'safir', 'tarea', 'tarpeleus', 'zela', 'zeleque'];
+check('bloco 29 com 44 verbetes', idsBloco29.length === 44);
+for (const id of idsBloco29) {
+  check(`bloco 29 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
+}
+check('bloco 29 sem verbete novo em F, O, U e V (letras fechadas)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'F').length === 25 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'O').length === 37 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'U').length === 23 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
+const idsBloco30 = ['adiel', 'adim', 'aditaim', 'adlai', 'adma', 'admata', 'adna', 'adoni-bezeque', 'baal-zefom', 'baara', 'clemente', 'cnido', 'elate', 'el-betel', 'gebim', 'geder', 'hala', 'hagari', 'ispa', 'iste-tobe', 'jeezer', 'jeleleel', 'jedias', 'jeezquel', 'jeias', 'jeisquias', 'jeoada', 'jeozabade', 'madmena', 'madom', 'nebai', 'nebalate', 'peda-zur', 'pecaias', 'quenaana', 'quefira', 'remom', 'refaias', 'sargom', 'saride', 'tartaque', 'teba', 'zelza', 'zemaraim'];
+check('bloco 30 com 44 verbetes', idsBloco30.length === 44);
+for (const id of idsBloco30) {
+  check(`bloco 30 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
+}
+check('bloco 30 sem verbete novo em F, O, U e V (letras fechadas)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'F').length === 25 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'O').length === 37 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'U').length === 23 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
+const idsBloco31 = ['adonicao', 'adonirao', 'adoraim', 'adorao', 'adrameleque', 'adramitio', 'adriel', 'adumim', 'baaseias', 'baque', 'col-hoze', 'cos', 'eldaa', 'eleade', 'gederotaim', 'gelilote', 'halul', 'hacata', 'ismaquias', 'izri', 'jeoanan', 'jeoiaquim', 'jeoiaribe', 'jeonata', 'jeova-jire', 'jeova-nissi', 'jeova-salom', 'jeova-zidquenu', 'magbis', 'magdala', 'nedabias', 'neginote', 'pecode', 'pelaias', 'quera', 'queretins', 'resem', 'rezefe', 'sarsequim', 'saruque', 'tebalias', 'teina', 'zemira', 'zefate'];
+check('bloco 31 com 44 verbetes', idsBloco31.length === 44);
+for (const id of idsBloco31) {
+  check(`bloco 31 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
+}
+check('bloco 31 sem verbete novo em F, O, U e V (letras fechadas)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'F').length === 25 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'O').length === 37 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'U').length === 23 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
 check('bloco 16 sem verbete novo em F, U e V (letras fechadas)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'F').length === 25 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'U').length === 23 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
 check('bloco 17 sem verbete novo em F, U e V (letras fechadas)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'F').length === 25 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'U').length === 23 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
 check('bloco 18 sem verbete novo em F, U e V (letras fechadas)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'F').length === 25 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'U').length === 23 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
@@ -411,6 +461,30 @@ check('reconhece Ezequias no texto (bloco 22)', reconhecerNomeNoTexto('Ezequias'
 check('reconhece Serafins no texto (bloco 22)', reconhecerNomeNoTexto('Serafins')?.id === 'serafins');
 check('reconhece Armagedom no texto (bloco 23)', reconhecerNomeNoTexto('Armagedom')?.id === 'armagedom');
 check('reconhece Estevão no texto (bloco 23)', reconhecerNomeNoTexto('Estevão')?.id === 'estevao');
+check('busca sem acento acha Abagta (bloco 24)', buscarNomes('abagta').some((v) => v.id === 'abagta'));
+check('reconhece Abagta no texto (bloco 24)', reconhecerNomeNoTexto('Abagta')?.id === 'abagta');
+check('reconhece Jaacoba no texto (bloco 24)', reconhecerNomeNoTexto('Jaacoba')?.id === 'jaacoba');
+check('busca sem acento acha Aava (bloco 25)', buscarNomes('aava').some((v) => v.id === 'aava'));
+check('reconhece Aava no texto (bloco 25)', reconhecerNomeNoTexto('Aava')?.id === 'aava');
+check('reconhece Jaaza no texto (bloco 25)', reconhecerNomeNoTexto('Jaaza')?.id === 'jaaza');
+check('busca sem acento acha Abimael (bloco 26)', buscarNomes('abimael').some((v) => v.id === 'abimael'));
+check('reconhece Abimael no texto (bloco 26)', reconhecerNomeNoTexto('Abimael')?.id === 'abimael');
+check('reconhece Jado no texto (bloco 26)', reconhecerNomeNoTexto('Jado')?.id === 'jado');
+check('busca sem acento acha Abisur (bloco 27)', buscarNomes('abisur').some((v) => v.id === 'abisur'));
+check('reconhece Abisur no texto (bloco 27)', reconhecerNomeNoTexto('Abisur')?.id === 'abisur');
+check('reconhece Janoa no texto (bloco 27)', reconhecerNomeNoTexto('Janoa')?.id === 'janoa');
+check('busca sem acento acha Acbor (bloco 28)', buscarNomes('acbor').some((v) => v.id === 'acbor'));
+check('reconhece Acbor no texto (bloco 28)', reconhecerNomeNoTexto('Acbor')?.id === 'acbor');
+check('reconhece Jarvá no texto (bloco 28)', reconhecerNomeNoTexto('Jarvá')?.id === 'jarva');
+check('busca sem acento acha Adaías (bloco 29)', buscarNomes('adaias').some((v) => v.id === 'adaias'));
+check('reconhece Adaías no texto (bloco 29)', reconhecerNomeNoTexto('Adaías')?.id === 'adaias');
+check('reconhece Jaziz no texto (bloco 29)', reconhecerNomeNoTexto('Jaziz')?.id === 'jaziz');
+check('busca sem acento acha Adiel (bloco 30)', buscarNomes('adiel').some((v) => v.id === 'adiel'));
+check('reconhece Adiel no texto (bloco 30)', reconhecerNomeNoTexto('Adiel')?.id === 'adiel');
+check('reconhece Jeezer no texto (bloco 30)', reconhecerNomeNoTexto('Jeezer')?.id === 'jeezer');
+check('busca sem acento acha Adonicão (bloco 31)', buscarNomes('adonicao').some((v) => v.id === 'adonicao'));
+check('reconhece Adonicão no texto (bloco 31)', reconhecerNomeNoTexto('Adonicão')?.id === 'adonicao');
+check('reconhece Jeoanan no texto (bloco 31)', reconhecerNomeNoTexto('Jeoanan')?.id === 'jeoanan');
 check('palavra comum não é nome', reconhecerNomeNoTexto('Graça') === null);
 check(
   'todo verbete é reconhecido na própria forma',
