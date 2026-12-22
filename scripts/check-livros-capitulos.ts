@@ -112,7 +112,7 @@ check('arte reaproveitada da Biblioteca, sem imagem nova',
   existsSync('src/assets/images/biblioteca-estante-larga-seis-livros-v5.webp') &&
   view.includes('alt=""') && view.includes('decoding="async"') && view.includes('onError'));
 check('sumário interno discreto com seções reais e ativa identificável',
-  view.includes('<SumarioInterno') && view.includes('Visão geral') &&
+  view.includes('<SumarioRevista') && view.includes('Visão geral') &&
   view.includes('irParaSecao') && view.includes('scrollIntoView') &&
   view.includes('prefers-reduced-motion'));
 check('sumário não repete as abas da Biblioteca (sem Minha leitura/Favoritos)',
