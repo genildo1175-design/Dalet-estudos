@@ -384,7 +384,7 @@ check(
     (item) => item.resultado.id === 'notas:caderno-novo:caderno-1' &&
       item.corpoNorm.includes('zumbido') &&
       item.resultado.caminho.join(' › ') ===
-        'Minha Biblioteca › Anotações › Graça sobre graça' &&
+        'Suas notas › Anotações › Graça sobre graça' &&
       item.resultado.destino.moduleId === 'notas-estudo' &&
       item.resultado.destino.destino?.tipo === 'nota' &&
       item.resultado.destino.destino.id === 'caderno-1',
