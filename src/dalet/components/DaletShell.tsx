@@ -41,7 +41,7 @@ import {
 
 /**
  * Estrutura visual e responsiva principal da plataforma DALET ESTUDOS.
- * Integra o menu de navegação independente de 6 categorias, cabeçalho,
+ * Integra o menu de navegação independente por categorias, cabeçalho,
  * área central com carregamento sob demanda e painel contextual direito.
  */
 export function DaletShell() {
@@ -487,6 +487,7 @@ export function DaletShell() {
       <DaletNavigationMenu
         activeModuleId={activeModuleId}
         activeNavItemId={activeNavItemId}
+        activeDestino={moduleDestino}
         onSelectHome={handleBottomHome}
         onSelectNavItem={handleSelectNavItem}
         onSelectSystemModule={(id) => handleNavigateModule(id)}
