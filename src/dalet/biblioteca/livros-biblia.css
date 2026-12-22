@@ -1,0 +1,69 @@
+/* Página "Livros e capítulos" (aba Livros da Bíblia, 22 dez 2026):
+ * cabeçalho editorial verde profundo/dourado/papel no arranjo
+ * aprovado, sumário interno discreto e grade que responde à
+ * largura do contêiner (consulta de contêiner, mesmo padrão das
+ * ferramentas do catálogo), não só à da janela — em painel estreito
+ * ou celular de 390px ficam duas colunas, sem rolagem horizontal
+ * da página. Só apresentação; dados e destinos vivem no componente
+ * e em livrosBibliaPagina.ts. */
+
+.dalet-livros-pagina {
+  container-type: inline-size;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.dalet-livros-secao {
+  scroll-margin-top: 1rem;
+  min-width: 0;
+}
+
+/* Manchete do cabeçalho: cresce com o contêiner, sem estourar. */
+.dalet-livros-manchete {
+  font-size: clamp(2rem, 9cqw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+}
+
+/* Sumário interno: rola só dentro da própria faixa no celular. */
+.dalet-livros-sumario {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.dalet-livros-sumario::-webkit-scrollbar {
+  display: none;
+}
+
+/* Indicadores: 2 × 2 no celular, quatro lado a lado no largo. */
+.dalet-livros-indicadores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+@container (min-width: 620px) {
+  .dalet-livros-indicadores {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.875rem;
+  }
+}
+
+/* Grade dos livros: duas colunas no celular (390px), três e
+ * quatro conforme o contêiner alarga. minmax(0, 1fr) impede o
+ * cartão de empurrar a página para o lado. */
+.dalet-livros-grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+@container (min-width: 620px) {
+  .dalet-livros-grade {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.875rem;
+  }
+}
+@container (min-width: 940px) {
+  .dalet-livros-grade {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
