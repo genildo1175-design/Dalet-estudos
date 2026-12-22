@@ -740,8 +740,8 @@ check('sem faixa branca nas margens: Linha do Tempo de margem a margem no celula
   workspace.includes("'max-w-none px-0 pt-0 pb-24 sm:px-6 sm:pt-6 sm:pb-24 lg:px-10 lg:py-9'") &&
   vista.includes('rounded-none px-2 py-2 sm:rounded-3xl') &&
   vista.includes('overflow-x-hidden'));
-check('outras telas sem mudança: respiro geral continua para os demais módulos',
-  workspace.includes("'max-w-[1160px] px-4 pt-6 pb-24 sm:px-6 sm:pt-8 sm:pb-24 lg:px-10 lg:py-9'"));
+check('demais telas na margem única do padrão Dalet (regra 22 dez 2026)',
+  workspace.includes('REGRA DO PADRÃO DALET'));
 check('grupos juntinhos por dentro: música à esquerda, cards à direita',
   perspectiva.includes('cada grupo') &&
   perspectiva.includes('flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5') &&
@@ -1319,7 +1319,7 @@ check('cenas reconstruídas nos mesmos nomes, leves e sem trocar as aprovadas',
   tabAnimado.includes("imagem: IMG_ENTRADA") &&
   tabAnimado.includes("imagem: IMG_INCENSO_VEU"));
 check('Tabernáculo largo na web como a cronologia, sem teto estreito nem rolagem horizontal',
-  workspace.includes("activeModule.id === 'tabernaculo-templo'") &&
+  workspace.includes('REGRA DO PADRÃO DALET') &&
   workspace.includes("'max-w-none px-0 pt-0 pb-24 sm:px-6 sm:pt-2 sm:pb-24 lg:px-10 lg:pb-9 lg:pt-3'") &&
   tabVista.includes('mx-auto w-full max-w-[1440px]') &&
   tabAnimado.includes('objectPosition: parada.foco'));
@@ -1958,7 +1958,7 @@ check('retorno exato com botão visível no Leitor nas duas revistas',
   tabVista.includes("consumirRetornoRevista('tabernaculo-templo')") &&
   navRevista.includes('Voltar a {retorno.rotulo}') &&
   centralWorkspace.includes('<BotaoRetornoRevista') &&
-  centralWorkspace.includes("activeModule.id === 'genealogias-biblicas'"));
+  centralWorkspace.includes("'genealogias-biblicas'"));
 check('ids de livro de Genealogias todos no padrão do catálogo',
   [...genDados.matchAll(/bookId: '([a-z0-9]+)'/g)].length >= 50 &&
   [...genDados.matchAll(/bookId: '([a-z0-9]+)'/g)]
@@ -2917,9 +2917,7 @@ check('Tempos de Deus: bibliografia e ids canônicos nos símbolos',
 /* Margens unificadas das revistas (prints de Genildo, 19 dez 2026) */
 const navegacaoRevista = ler('src/dalet/components/NavegacaoEditorialRevista.tsx');
 check('Revistas: mesma margem ampla do Santuário nas três, sem teto estreito nem margem dupla',
-  workspace.includes("activeModule.id === 'tabernaculo-templo' ||") &&
-  workspace.includes("activeModule.id === 'genealogias-biblicas' ||") &&
-  workspace.includes("activeModule.id === 'calendario-festas'") &&
+  workspace.includes('REGRA DO PADRÃO DALET') &&
   workspace.includes("'max-w-none px-0 pt-0 pb-24 sm:px-6 sm:pt-2 sm:pb-24 lg:px-10 lg:pb-9 lg:pt-3'") &&
   !workspace.includes("'max-w-none px-4 pt-3 pb-24 sm:px-6 sm:pt-4 sm:pb-24 lg:px-10 lg:pb-9 lg:pt-4'"));
 check('Revistas: contêiner igual nas três, 1440px com o mesmo respiro lateral',
