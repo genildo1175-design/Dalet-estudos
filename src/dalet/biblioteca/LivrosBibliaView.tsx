@@ -30,6 +30,9 @@ import { LivroInternoView } from './LivroInternoView';
 import type { DaletModuleProps } from '../types/navigation';
 import { BookLibraryCard, DaletSearchInput, EmptyState } from '../ui';
 import {
+  alternarCapituloLido,
+  CAPITULOS_LIDOS_PADRAO,
+  CHAVE_CAPITULOS_LIDOS,
   CHAVE_FILTROS_LIVROS,
   continuarLendo,
   destinoFerramentaDoLivro,
@@ -38,7 +41,11 @@ import {
   FILTROS_LIVROS_PADRAO,
   filtrarLivros,
   indicadoresLivros,
+  progressoDoLivro,
+  progressoGeral,
+  sanearCapitulosLidos,
   sanearFiltrosLivros,
+  type CapitulosLidos,
   type FiltrosLivros,
   type ReferenciaLeitura,
   type TestamentoFiltro,
@@ -63,6 +70,14 @@ export function LivrosBibliaView({ onNavigateModule }: DaletModuleProps) {
     FILTROS_LIVROS_PADRAO,
     sanearFiltrosLivros,
   );
+  // Capítulos marcados como lidos neste aparelho: progresso sai
+  // só deste registro, nunca de abrir um capítulo.
+  const [capitulosLidos, setCapitulosLidos] =
+    usePersistedState<CapitulosLidos>(
+      CHAVE_CAPITULOS_LIDOS,
+      CAPITULOS_LIDOS_PADRAO,
+      sanearCapitulosLidos,
+    );
   const [focusedBook, setFocusedBook] =
     useState<BibliotecaBookEntry>(BIBLIOTECA_BOOKS[0]);
   // Página interna do livro aberto; null = catálogo. Voltar não
@@ -86,6 +101,10 @@ export function LivrosBibliaView({ onNavigateModule }: DaletModuleProps) {
   const paginaRef = useRef<HTMLDivElement>(null);
 
   const indicadores = useMemo(() => indicadoresLivros(), []);
+  const progresso = useMemo(
+    () => progressoGeral(capitulosLidos),
+    [capitulosLidos],
+  );
   const { busca, testamento, categoria } = filtros;
 
   const availableCategories = useMemo(() => {
@@ -187,6 +206,12 @@ export function LivrosBibliaView({ onNavigateModule }: DaletModuleProps) {
         onAbrirCapitulo={handleOpenInReader}
         modoEstudo={modo === 'estudo'}
         traducao={traducao}
+        capitulosLidos={capitulosLidos}
+        onAlternarCapituloLido={(book, chapter) =>
+          setCapitulosLidos((atual) =>
+            alternarCapituloLido(atual, book, chapter),
+          )
+        }
         onAbrirFerramenta={(book, chapter, ferramenta) =>
           onNavigateModule(
             'leitura-biblica',
@@ -329,6 +354,32 @@ export function LivrosBibliaView({ onNavigateModule }: DaletModuleProps) {
           ))}
         </dl>
 
+
+        <div className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 py-4">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold-700)]">
+            Capítulos lidos
+          </p>
+          <p className="mt-1 text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
+            {progresso.lidos > 0
+              ? `${numero(progresso.lidos)} de ${numero(progresso.total)} capítulos lidos · ${progresso.percentual}%`
+              : 'Nenhum capítulo marcado como lido ainda. Abra um livro e marque os capítulos que você já leu.'}
+          </p>
+          <div
+            role="progressbar"
+            aria-label="Progresso geral de leitura da Bíblia"
+            aria-valuemin={0}
+            aria-valuemax={progresso.total}
+            aria-valuenow={progresso.lidos}
+            aria-valuetext={`${numero(progresso.lidos)} de ${numero(progresso.total)} capítulos lidos, ${progresso.percentual}%`}
+            className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[var(--dalet-border)]"
+          >
+            <div
+              aria-hidden="true"
+              className="h-full rounded-full bg-[var(--dalet-gold-500)] transition-[width]"
+              style={{ width: `${progresso.percentual}%` }}
+            />
+          </div>
+        </div>
 
         {/* Continuar lendo e tradução: contexto real do aparelho,
             sem inventar histórico. Favoritos/Histórico completos
@@ -553,14 +604,28 @@ export function LivrosBibliaView({ onNavigateModule }: DaletModuleProps) {
                   </div>
 
                   <div className="dalet-livros-grade">
-                    {books.map((book) => (
-                      <BookLibraryCard
-                        key={book.id}
-                        book={book}
-                        isSelected={focusedBook.id === book.id}
-                        onSelectBook={handleOpenBookSelector}
-                      />
-                    ))}
+                    {books.map((book) => {
+                      const progressoLivro = progressoDoLivro(
+                        capitulosLidos,
+                        book,
+                      );
+                      return (
+                        <div key={book.id} className="min-w-0 space-y-1.5">
+                          <BookLibraryCard
+                            book={book}
+                            isSelected={focusedBook.id === book.id}
+                            onSelectBook={handleOpenBookSelector}
+                          />
+                          {progressoLivro.lidos > 0 ? (
+                            <p className="px-1 font-dalet-mono text-[11px] text-[var(--dalet-ink-subtle)]">
+                              {numero(progressoLivro.lidos)} de{' '}
+                              {numero(progressoLivro.total)} lidos ·{' '}
+                              {progressoLivro.percentual}%
+                            </p>
+                          ) : null}
+                        </div>
+                      );
+                    })}
                   </div>
                 </section>
               );
