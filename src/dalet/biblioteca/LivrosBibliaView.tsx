@@ -13,6 +13,7 @@
 import { useMemo, useRef, useState } from 'react';
 import imgEstante from '../../assets/images/biblioteca-estante-larga-seis-livros-v5.webp';
 import { usePersistedState } from '../core/usePersistedState';
+import { useModoApp } from '../core/modoApp';
 import {
   BIBLIOTECA_BOOKS,
   BIBLIOTECA_CATEGORIES,
@@ -31,6 +32,7 @@ import { BookLibraryCard, DaletSearchInput, EmptyState } from '../ui';
 import {
   CHAVE_FILTROS_LIVROS,
   continuarLendo,
+  destinoFerramentaDoLivro,
   destinoLeitorDoLivro,
   favoritosRecentes,
   FILTROS_LIVROS_PADRAO,
@@ -54,6 +56,7 @@ const SUMARIO: Array<{ id: SecaoSumario; rotulo: string }> = [
 ];
 
 export function LivrosBibliaView({ onNavigateModule }: DaletModuleProps) {
+  const { modo } = useModoApp();
   // Busca e filtros persistem no aparelho (regra de Genildo).
   const [filtros, setFiltros] = usePersistedState<FiltrosLivros>(
     CHAVE_FILTROS_LIVROS,
@@ -182,6 +185,14 @@ export function LivrosBibliaView({ onNavigateModule }: DaletModuleProps) {
           setLivroAberto(livro);
         }}
         onAbrirCapitulo={handleOpenInReader}
+        modoEstudo={modo === 'estudo'}
+        traducao={traducao}
+        onAbrirFerramenta={(book, chapter, ferramenta) =>
+          onNavigateModule(
+            'leitura-biblica',
+            destinoFerramentaDoLivro(book, chapter, ferramenta.id, traducao),
+          )
+        }
       />
     );
   }
