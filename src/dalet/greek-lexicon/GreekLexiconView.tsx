@@ -16,6 +16,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
+import { SumarioRevista } from '../ui/SumarioRevista';
 import { GreekLexicalSheet } from './GreekLexicalSheet';
 import type {
   GreekLexiconEntry,
@@ -33,6 +34,13 @@ export interface GreekLexiconViewProps {
   hostBridge: GreekLexiconHostBridge;
   initialStrongOrTerm?: string;
   pageSize?: number;
+  /**
+   * Página cheia no padrão revista Genealogias (22 dez 2026):
+   * barra de sumário escura e manchete DALET | LÉXICO GREGO.
+   * No painel do Workspace a prop não vem e a view fica enxuta,
+   * sem manchete nem sumário, como sempre foi.
+   */
+  revista?: boolean;
 }
 
 const SEARCH_MODES: {
@@ -105,6 +113,7 @@ export function GreekLexiconView({
   hostBridge,
   initialStrongOrTerm,
   pageSize = 12,
+  revista = false,
 }: GreekLexiconViewProps) {
   const [term, setTerm] = useState(initialStrongOrTerm ?? '');
   const [mode, setMode] = useState<GreekLexiconSearchMode>('all');
@@ -235,23 +244,44 @@ export function GreekLexiconView({
   };
 
   return (
-    <div className="@container w-full min-w-0 space-y-6">
-      {/* Cabeçalho e painel de busca */}
-      <section className="min-w-0 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 sm:p-6">
-        <div className="flex min-w-0 flex-wrap items-start justify-between gap-4 border-b border-[var(--dalet-border)] pb-4">
-          <div className="min-w-0 max-w-2xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold)]">
-              Idiomas Originais · Novo Testamento
-            </p>
-            <h2 className="dalet-serif mt-1 text-2xl font-semibold text-[var(--dalet-text)]">
-              Léxico Grego
-            </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-[var(--dalet-text-muted)]">
-              Investigação lexical do grego koiné com forma canônica, flexões,
-              diferentes sentidos, comparação de traduções, contexto de uso na
-              Septuaginta e preparação para integração com Thayer e Abbott-Smith.
-            </p>
-          </div>
+    <div className={`@container w-full min-w-0 ${revista ? 'space-y-5' : 'space-y-6'}`}>
+      {/* Padrão revista Genealogias (22 dez 2026): barra escura,
+          linha, manchete, linha e então o assunto. */}
+      {revista ? (
+        <SumarioRevista
+          rotulo="DALET | LÉXICO GREGO"
+          titulo="DALET | LÉXICO GREGO"
+          chamada="Investigação lexical do grego koiné com forma canônica, flexões, diferentes sentidos, comparação de traduções e contexto de uso na Septuaginta."
+          itens={[
+            { id: 'lexico-grego-busca', rotulo: 'Busca de verbetes' },
+            { id: 'lexico-grego-verbetes', rotulo: 'Verbetes' },
+            { id: 'lexico-grego-historico', rotulo: 'Histórico e fontes' },
+          ]}
+        />
+      ) : null}
+      {/* Painel de busca (na página cheia, a abertura é a manchete) */}
+      <section
+        id={revista ? 'lexico-grego-busca' : undefined}
+        className={`min-w-0 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 sm:p-6 ${revista ? 'scroll-mt-24' : ''}`}
+      >
+        <div
+          className={`flex min-w-0 flex-wrap items-start gap-4 border-b border-[var(--dalet-border)] pb-4 ${revista ? 'justify-end' : 'justify-between'}`}
+        >
+          {!revista ? (
+            <div className="min-w-0 max-w-2xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold)]">
+                Idiomas Originais · Novo Testamento
+              </p>
+              <h2 className="dalet-serif mt-1 text-2xl font-semibold text-[var(--dalet-text)]">
+                Léxico Grego
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--dalet-text-muted)]">
+                Investigação lexical do grego koiné com forma canônica, flexões,
+                diferentes sentidos, comparação de traduções, contexto de uso na
+                Septuaginta e preparação para integração com Thayer e Abbott-Smith.
+              </p>
+            </div>
+          ) : null}
 
           <div className="flex flex-wrap items-center gap-2.5 text-xs text-[var(--dalet-text-muted)]">
             <Database
@@ -405,7 +435,10 @@ export function GreekLexiconView({
 
       {/* Resultados e painel lateral */}
       <div className="grid min-w-0 grid-cols-1 gap-6 @[900px]:grid-cols-12">
-        <div className="min-w-0 space-y-4 @[900px]:col-span-8">
+        <div
+          id={revista ? 'lexico-grego-verbetes' : undefined}
+          className={`min-w-0 space-y-4 @[900px]:col-span-8 ${revista ? 'scroll-mt-24' : ''}`}
+        >
           {isLoading && (
             <div className="flex flex-col items-center justify-center rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-6 py-12 text-center">
               <Loader2 className="h-6 w-6 animate-spin text-[var(--dalet-olive)]" />
@@ -558,7 +591,10 @@ export function GreekLexiconView({
         </div>
 
         {/* Coluna lateral: Histórico e Preparação de Léxicos */}
-        <aside className="min-w-0 space-y-4 @[900px]:col-span-4">
+        <aside
+          id={revista ? 'lexico-grego-historico' : undefined}
+          className={`min-w-0 space-y-4 @[900px]:col-span-4 ${revista ? 'scroll-mt-24' : ''}`}
+        >
           <div className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5">
             <div className="flex items-center justify-between gap-2 border-b border-[var(--dalet-border)] pb-3">
               <div className="flex items-center gap-2">
