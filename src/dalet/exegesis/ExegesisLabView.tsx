@@ -42,6 +42,14 @@ export interface ExegesisLabViewProps {
    * Fora do Workspace, o botão continua como sempre.
    */
   syntaxAvailable?: boolean;
+  /**
+   * Página cheia no padrão revista Genealogias: a manchete
+   * DALET | LABORATÓRIO DE EXEGESE vem do módulo, então aqui
+   * o título repetido sai e fica só o seletor de passagem com
+   * copiar/exportar. No painel do Workspace (padrão), o
+   * cabeçalho enxuto continua como sempre.
+   */
+  variante?: 'pagina' | 'painel';
 }
 
 const EMPTY_NOTES: ExegesisResearcherNotes = {
@@ -212,6 +220,7 @@ export function ExegesisLabView({
   initialVerse = 1,
   initialTranslationId,
   syntaxAvailable = true,
+  variante = 'painel',
 }: ExegesisLabViewProps) {
   const normalizedInitialBookId = normalizeCanonicalBookId(initialBookId);
   const [selectedBookId, setSelectedBookId] = useState(normalizedInitialBookId);
@@ -376,21 +385,30 @@ export function ExegesisLabView({
   return (
     <div className="@container min-w-0 space-y-6">
       {/* Cabeçalho e seletor de passagem bíblica */}
-      <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6">
+      <section
+        id="lab-exegese-passagem"
+        className="scroll-mt-24 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6"
+      >
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--dalet-border)] pb-4">
-          <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold)]">
-              Pesquisa
-            </p>
-            <h2 className="dalet-serif mt-1 text-2xl font-semibold text-[var(--dalet-text)]">
-              Laboratório de Exegese
+          {variante === 'painel' ? (
+            <div className="max-w-2xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold)]">
+                Pesquisa
+              </p>
+              <h2 className="dalet-serif mt-1 text-2xl font-semibold text-[var(--dalet-text)]">
+                Laboratório de Exegese
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--dalet-text-muted)]">
+                Roteiro exegético em 7 etapas integrando texto bíblico, gênero
+                literário, contexto histórico-cultural, investigação linguística,
+                referências cruzadas, notas do pesquisador e exportação.
+              </p>
+            </div>
+          ) : (
+            <h2 className="dalet-serif text-xl font-semibold text-[var(--dalet-text)]">
+              Passagem e roteiro em 7 etapas
             </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-[var(--dalet-text-muted)]">
-              Roteiro exegético em 7 etapas integrando texto bíblico, gênero
-              literário, contexto histórico-cultural, investigação linguística,
-              referências cruzadas, notas do pesquisador e exportação.
-            </p>
-          </div>
+          )}
 
           {dossier && (
             <div className="flex flex-wrap items-center gap-2">
@@ -541,7 +559,7 @@ export function ExegesisLabView({
           {/* Estrutura exegética em 7 etapas */}
           <div className="min-w-0 space-y-6 @[900px]:col-span-8">
             {/* Etapa 1: Texto bíblico */}
-            <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
+            <section id="lab-exegese-texto" className="scroll-mt-24 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--dalet-border)] pb-3">
                 <div>
                   <span className="font-mono text-xs font-semibold text-[var(--dalet-gold)]">
@@ -615,7 +633,7 @@ export function ExegesisLabView({
             </section>
 
             {/* Etapa 2: Observação e Gênero Literário */}
-            <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
+            <section id="lab-exegese-observacao" className="scroll-mt-24 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
               <div className="border-b border-[var(--dalet-border)] pb-3">
                 <span className="font-mono text-xs font-semibold text-[var(--dalet-gold)]">
                   02. Observação
@@ -643,7 +661,7 @@ export function ExegesisLabView({
             </section>
 
             {/* Etapa 3: Contexto Literário, Histórico e Cultural */}
-            <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
+            <section id="lab-exegese-contexto" className="scroll-mt-24 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
               <div className="border-b border-[var(--dalet-border)] pb-3">
                 <span className="font-mono text-xs font-semibold text-[var(--dalet-gold)]">
                   03. Contexto
@@ -689,7 +707,7 @@ export function ExegesisLabView({
             </section>
 
             {/* Etapa 4: Investigação Linguística */}
-            <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
+            <section id="lab-exegese-linguistica" className="scroll-mt-24 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--dalet-border)] pb-3">
                 <div>
                   <span className="font-mono text-xs font-semibold text-[var(--dalet-gold)]">
@@ -812,7 +830,7 @@ export function ExegesisLabView({
             </section>
 
             {/* Etapa 5: Interpretação */}
-            <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
+            <section id="lab-exegese-interpretacao" className="scroll-mt-24 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
               <div className="border-b border-[var(--dalet-border)] pb-3">
                 <span className="font-mono text-xs font-semibold text-[var(--dalet-gold)]">
                   05. Interpretação
@@ -837,7 +855,7 @@ export function ExegesisLabView({
             </section>
 
             {/* Etapa 6: Relações Bíblicas */}
-            <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
+            <section id="lab-exegese-relacoes" className="scroll-mt-24 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
               <div className="border-b border-[var(--dalet-border)] pb-3">
                 <span className="font-mono text-xs font-semibold text-[var(--dalet-gold)]">
                   06. Relações Bíblicas
@@ -901,7 +919,7 @@ export function ExegesisLabView({
             </section>
 
             {/* Etapa 7: Conclusão & Fontes Bibliográficas */}
-            <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
+            <section id="lab-exegese-conclusao" className="scroll-mt-24 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
               <div className="border-b border-[var(--dalet-border)] pb-3">
                 <span className="font-mono text-xs font-semibold text-[var(--dalet-gold)]">
                   07. Conclusão
@@ -943,7 +961,7 @@ export function ExegesisLabView({
           </div>
 
           {/* Assistência Gemini à direita */}
-          <div className="@[900px]:col-span-4">
+          <div id="lab-exegese-assistencia" className="min-w-0 scroll-mt-24 @[900px]:col-span-4">
             <div className="@[900px]:sticky @[900px]:top-6">
               <ExegesisGeminiPanel
                 dossier={dossier}
