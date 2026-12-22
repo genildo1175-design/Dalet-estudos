@@ -36,6 +36,12 @@ interface SumarioInternoProps {
   itens: ItemSumarioInterno[];
   /** Seção inicial destacada; padrão: a primeira. */
   secaoInicial?: string;
+  /**
+   * Seção ativa controlada pela página (abas do Descobrir e do
+   * Assistente, 22 dez 2026): quando presente, manda no destaque
+   * e o toque só avisa por `onSelecionar` do item.
+   */
+  secaoAtiva?: string;
   /** Acompanhar a rolagem para marcar a seção ativa. */
   acompanharRolagem?: boolean;
   className?: string;
@@ -44,12 +50,14 @@ interface SumarioInternoProps {
 export function SumarioInterno({
   itens,
   secaoInicial,
+  secaoAtiva,
   acompanharRolagem = true,
   className = '',
 }: SumarioInternoProps) {
-  const [ativa, setAtiva] = useState<string>(
+  const [ativaInterna, setAtiva] = useState<string>(
     secaoInicial ?? itens[0]?.id ?? '',
   );
+  const ativa = secaoAtiva ?? ativaInterna;
   const faixaRef = useRef<HTMLElement>(null);
   const botoesRef = useRef(new Map<string, HTMLButtonElement>());
   const chaveItens = itens.map((item) => item.id).join('|');
@@ -57,7 +65,7 @@ export function SumarioInterno({
   // Se a seção ativa sair da página (filtro, nível, busca), volta
   // para a primeira seção real — nunca destaca destino ausente.
   useEffect(() => {
-    if (itens.length > 0 && !itens.some((item) => item.id === ativa)) {
+    if (secaoAtiva === undefined && itens.length > 0 && !itens.some((item) => item.id === ativa)) {
       setAtiva(itens[0].id);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
