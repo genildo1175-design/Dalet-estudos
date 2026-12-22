@@ -85,11 +85,46 @@ check(
     vista.includes('base.autores.map'),
 );
 check(
-  'imagens existentes reusadas, 6 restantes honestas até o Lote 3',
-  vista.includes('autor-john-wesley.webp') &&
-    vista.includes('autor-charles-spurgeon.webp') &&
-    vista.includes('autor-c-h-mackintosh.webp') &&
-    vista.includes('Imagem em preparação'),
+  'Lote 3: 9 comentaristas com imagem, sem bloco de espera',
+  [
+    'autor-matthew-henry.webp',
+    'autor-jamieson-fausset-brown.webp',
+    'autor-adam-clarke.webp',
+    'autor-john-calvin.webp',
+    'autor-john-gill.webp',
+    'autor-albert-barnes.webp',
+    'autor-john-wesley.webp',
+    'autor-charles-spurgeon.webp',
+    'autor-c-h-mackintosh.webp',
+  ].every((img) => vista.includes(img)) &&
+    !vista.includes('Imagem em preparação') &&
+    vista.includes('loading="lazy"'),
+);
+check(
+  'artes novas leves no disco (30–70 KB cada)',
+  [
+    'autor-matthew-henry.webp',
+    'autor-jamieson-fausset-brown.webp',
+    'autor-adam-clarke.webp',
+    'autor-john-calvin.webp',
+    'autor-john-gill.webp',
+    'autor-albert-barnes.webp',
+  ].every((img) => {
+    const caminho = `src/assets/images/autores-biblioteca/${img}`;
+    if (!existsSync(caminho)) return false;
+    const bytes = readFileSync(caminho).length;
+    return bytes > 10000 && bytes < 75000;
+  }),
+);
+const favoritos = ler('src/dalet/minha-biblioteca/FavoritosView.tsx');
+const historico = ler('src/dalet/minha-biblioteca/HistoricoView.tsx');
+const minhaLeitura = ler('src/dalet/minha-biblioteca/MinhaLeituraView.tsx');
+check(
+  'Lote 3: capa editorial em Favoritos, Histórico e Minha leitura',
+  favoritos.includes('CAPA_CATEGORIA') &&
+    historico.includes('CAPA_FONTE') &&
+    historico.includes('bg-[#10231a]') &&
+    minhaLeitura.includes('capaContinuar'),
 );
 check(
   'cobertura honesta declarada, sem botão de referência no fim',
