@@ -143,3 +143,28 @@ check('Arqueologia no modelo: barra antes do cabeçalho, sem pílulas claras',
   arqueologia.includes('rotulo="DALET | ARQUEOLOGIA"') &&
   !arqueologia.includes('<SumarioInterno'));
 console.log('modelo Genealogias corrigido conferido.');
+
+/* --- uma rolagem só e margem das Genealogias (prints 22 dez 2026) --- */
+const casca = ler('src/dalet/components/CentralWorkspace.tsx');
+const tema = ler('src/styles/dalet-theme.css');
+const biblioteca = ler('src/dalet/modules/BibliotecaBiblicaModule.tsx');
+const MARGEM_REVISTA = 'max-w-[1440px]';
+check('raiz sem rolagem própria: quem rola é só a área central',
+  tema.includes('body {\n    overflow: hidden;') &&
+  tema.includes('overflow-x: clip') &&
+  !tema.includes('overflow-x: hidden') &&
+  casca.includes('id="dalet-workspace"') &&
+  casca.includes('overflow-y-auto overflow-x-hidden'));
+check('módulos do padrão na margem ampla das Genealogias, sem teto estreito',
+  ['arqueologia-biblica', 'descobrir', 'assistente-investigacao',
+   'enciclopedia-personagens', 'povos-civilizacoes',
+   'simbolismo-tipologia', 'biblioteca-biblica']
+    .every((id) => casca.includes(`activeModule.id === '${id}'`)) &&
+  casca.includes('mesma margem ampla das Genealogias'));
+check('contêiner único de 1440px nas páginas do padrão, banner na margem',
+  [arqueologia, simbolismo, descobrir, assistente, personagens, povos, biblioteca]
+    .every((pagina) => pagina.includes(MARGEM_REVISTA) &&
+      pagina.includes('px-4 py-3 sm:px-5 sm:py-4 lg:px-6')) &&
+  !descobrir.includes('max-w-6xl') &&
+  !arqueologia.includes('lg:px-8'));
+console.log('uma rolagem só e margem única conferidas.');
