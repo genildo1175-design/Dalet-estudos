@@ -9068,3 +9068,14 @@ Pedido de Genildo com 3 prints: página Biblioteca no padrão DALET | GENEALOGIA
 - **Limites honestos:** tradução por IA não revisada; sem prova no celular/web de Genildo.
 - **Plano de volta:** voltar ao estado publicado `ceb3aba`, sem tocar em dados ou preferências.
 - **Próximo passo:** aprovação de Genildo para publicar só este lote; silêncio não é autorização.
+
+## Clássicos da fé em texto completo: Murray lote 3 (meditações 17–24), LOCAL, aguardando aprovação de Genildo (22 dez 2026)
+
+- Genildo disse "continue" após a publicação do lote 2; preparado localmente o lote 3 de Andrew Murray, sem publicar. Preparado sobre a `main` publicada `f23468d` (Murray lote 2), cópia `~/workspace/dalet-nomes-40-47`. **Nada publicado:** sem commit, sem envio ao GitHub, sem deploy, sem SQL.
+- **O que entrou:** "Abide in Christ" (1882), meditações 17–24 em texto completo traduzido por IA (Pelo Espírito Santo 1.619 palavras; Em quietude de alma 1.693; Na aflição e na prova 1.560; Para que deis muito fruto 1.633; Assim tereis poder na oração 1.669; E no seu amor 1.766, com nota de rodapé do original; Como Cristo no Pai 1.644; Obedecendo aos seus mandamentos 1.595; lote com 13.179 palavras, cerca de 73 min). Cobertura acumulada declarada "Meditações 1–24 de 31", total 40.273 palavras, cerca de 224 min, aba Resumo mantida e Texto completo ao lado, selo "Tradução por IA · não revisada" e crédito uma vez só, referências clicáveis no meio do texto, sem botões de referência no fim.
+- **Fonte:** edição Fleming H. Revell, 1895, original em domínio público (Murray, 1828–1917), texto via Internet Archive. Nenhuma tradução portuguesa moderna consultada. OCR com deformações pontuais resolvidas pelo sentido sem inventar (ex.: referências marginais dos Salmos na abertura da meditação 18); nenhuma das oito tem fecho em oração separado no original.
+- **Arquivos exatos:** `src/dalet/biblioteca/classicos/murrayPermanecer.ts`, `src/dalet/biblioteca/classicosTextoCompleto.ts`, `scripts/check-biblioteca.ts` (provas atualizadas para 24 meditações) e este registro. Sem `.env`, chaves, `node_modules`, `dist`, prints ou `package-lock`.
+- **Falta da obra:** meditações 25–31 (lote 4, fechamento), com aprovação própria.
+- **Limites honestos:** tradução por IA não revisada; sem prova no celular/web de Genildo.
+- **Plano de volta:** voltar ao estado publicado `f23468d`, sem tocar em dados ou preferências.
+- **Próximo passo:** aprovação de Genildo para publicar só este lote; silêncio não é autorização.
