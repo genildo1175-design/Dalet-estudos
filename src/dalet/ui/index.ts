@@ -1,4 +1,5 @@
 export { BookLibraryCard } from './BookLibraryCard';
+export { BannerRevista, CabecalhoRevista } from './CabecalhoRevista';
 export {
   DaletBottomSheet,
   type DaletBottomSheetProps,
