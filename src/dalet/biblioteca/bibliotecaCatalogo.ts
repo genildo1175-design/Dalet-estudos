@@ -81,11 +81,11 @@ export const LIVROS_COM_RESUMO_COMPLETO = ['gen', 'joa', 'rom'];
 
 /**
  * Agrupa as 10 categorias de livro nas 6 artes de capa.
- * Exceção do Pentateuco: a arte da categoria é "A entrega da Lei
- * no monte Sinai" (tema de Êxodo 19–20); só a ficha de Êxodo a
- * usa. Gênesis, Levítico, Números e Deuteronômio usam a arte
- * genérica de livro, com legenda verdadeira, para a legenda não
- * prometer uma cena que não é a do livro.
+ * Exceção do Pentateuco: a arte da categoria é "A travessia do
+ * Mar Vermelho" (tema de Êxodo 14); só a ficha de Êxodo a usa.
+ * Gênesis, Levítico, Números e Deuteronômio usam a arte genérica
+ * de livro, com legenda verdadeira, para a legenda não prometer
+ * uma cena que não é a do livro.
  */
 export function chaveArteLivro(categoriaId: string, livroId?: string): string {
   switch (categoriaId) {
@@ -125,29 +125,16 @@ function variacaoDe(id: string): number {
 }
 
 /**
- * Arte de capa por leitura do Mackintosh: nenhuma leitura de
- * Gênesis usa a arte genérica do Pentateuco ("A entrega da Lei no
- * monte Sinai"), cuja legenda não corresponde ao capítulo — o
- * banner da coleção e o padrão do autor já apontam para a arte
- * genérica de livro em bibliotecaCapas.ts, o que cobre Gênesis
- * 1–26 (inclusive 25 e 26). Gênesis 28 usa "O sonho de Jacó"
- * (Doré), que é a cena do capítulo; as leituras de 27 em diante
- * declaram a arte genérica aqui, explícitas.
+ * Arte de capa por leitura do Mackintosh: item de autor conhecido
+ * usa a arte gerada do próprio autor (22 dez 2026, padrão visual
+ * da Biblioteca), a mesma do card de autores e do banner da
+ * coleção — nenhuma leitura de Gênesis usa cena de outro tema
+ * (antes: arte genérica de livro e, em Gênesis 28, o sonho de
+ * Jacó de Doré). O parâmetro fica para a prova e para um futuro
+ * lote por capítulo, se Genildo pedir.
  */
-const ARTE_MACKINTOSH_POR_LEITURA: Record<string, string> = {
-  'mackintosh-genesis-27': 'colecao:livros',
-  'mackintosh-genesis-28': 'personagens:patriarcas',
-  'mackintosh-genesis-29-31': 'colecao:livros',
-  'mackintosh-genesis-32-34': 'colecao:livros',
-  'mackintosh-genesis-35': 'colecao:livros',
-  'mackintosh-genesis-36-38': 'colecao:livros',
-  'mackintosh-genesis-39-45': 'colecao:livros',
-  'mackintosh-genesis-46-50': 'colecao:livros',
-};
-
-/** Chave da arte de uma leitura do Mackintosh (padrão: autor). */
-export function arteIdLeituraMackintosh(notaId: string): string {
-  return ARTE_MACKINTOSH_POR_LEITURA[notaId] ?? 'autor:C. H. Mackintosh';
+export function arteIdLeituraMackintosh(_notaId: string): string {
+  return 'autor:C. H. Mackintosh';
 }
 
 function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
