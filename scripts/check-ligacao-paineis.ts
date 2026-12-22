@@ -227,4 +227,78 @@ check(
     host.includes('saveData'),
 );
 
+/* --- Lote 4 Livros e capítulos: ferramenta pedida de fora --- */
+const sync = await import('../src/dalet/workspace/workspaceSync');
+const tipos = await import('../src/dalet/workspace/workspaceTipos');
+const base = structuredClone(tipos.WORKSPACE_CONFIG_PADRAO);
+const colocada = sync.colocarFerramentaNoAmbiente(
+  base,
+  'catalogo:interlinear',
+  [0, 1],
+);
+check(
+  'ferramenta pedida entra no painel que acompanha o principal',
+  colocada.panelModuleIds[1] === 'catalogo:interlinear' &&
+    colocada.panelModuleIds[0] === 'leitor',
+);
+const comIndependente = structuredClone(base);
+comIndependente.panelSync[1] = {
+  mode: 'independente',
+  reference: { bookId: 'sal', chapter: 23, verse: 1, translationId: 'ARC' },
+};
+comIndependente.layout = 'tres-principal-esquerda';
+const semArrastar = sync.colocarFerramentaNoAmbiente(
+  comIndependente,
+  'catalogo:strong',
+  [0, 1, 2],
+);
+check(
+  'independente não é arrastado: ferramenta vai ao painel que acompanha',
+  semArrastar.panelModuleIds[2] === 'catalogo:strong' &&
+    semArrastar.panelSync[1].mode === 'independente' &&
+    semArrastar.panelSync[1].reference?.chapter === 23,
+);
+const jaAcompanha = sync.colocarFerramentaNoAmbiente(
+  colocada,
+  'catalogo:interlinear',
+  [0, 1],
+);
+check(
+  'ferramenta já no painel que acompanha: nada muda, sem duplicar',
+  jaAcompanha === colocada,
+);
+const telaUnica = structuredClone(base);
+telaUnica.layout = 'tela-unica';
+const abriuDupla = sync.colocarFerramentaNoAmbiente(
+  telaUnica,
+  'catalogo:assistente',
+  [0],
+);
+check(
+  'tela única: toque explícito na ferramenta abre a divisão dupla',
+  abriuDupla.layout === 'dupla-vertical' &&
+    abriuDupla.panelModuleIds[1] === 'catalogo:assistente',
+);
+const destinos = await import('../src/dalet/core/destinos');
+const destinoFerr = destinos.abrirFerramentaEstudo(
+  'catalogo:interlinear',
+  'gen',
+  12,
+  undefined,
+  'CVC',
+);
+const relidoFerr = destinos.lerDestinoSalvo(destinoFerr);
+check(
+  'destino da ferramenta sobrevive a guardar e reler',
+  relidoFerr?.tipo === 'ferramenta-estudo' &&
+    relidoFerr.ferramentaId === 'catalogo:interlinear' &&
+    relidoFerr.chapter === 12 &&
+    relidoFerr.edition === 'CVC',
+);
+check(
+  'Leitor valida a ferramenta no registro antes de abrir painel',
+  leitor.includes('WORKSPACE_ALL_MODULES.some(') &&
+    leitor.includes('setAmbienteToolRequest('),
+);
+
 console.log(`\n${passed} verificações de ligação passaram.`);
