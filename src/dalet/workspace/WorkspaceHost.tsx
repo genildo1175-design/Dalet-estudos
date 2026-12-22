@@ -455,10 +455,13 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [contextRevision]);
 
-  // Ficha da palavra clicada no texto principal (15 dez 2026):
-  // reaproveita o painel da ficha; havendo Dicionário Strong aberto
-  // e código conhecido, semeia ele; senão abre a ficha num painel
-  // visível sem duplicar — em tela única, abre a divisão dupla.
+  // Palavra clicada no texto principal (22 dez 2026, regra de
+  // Genildo): a resposta ocorre só nos painéis habilitados. Este
+  // pedido atualiza a Ficha da palavra se ela já estiver num
+  // painel; sem Ficha, semeia o Strong se ele já estiver num
+  // painel e houver código. Sem nenhum dos dois, nada é criado
+  // nem trocado — os demais painéis respondem pela palavra no
+  // contexto (Nomes, Concordância, léxicos, Morfologia etc.).
   const wordRequestNonceRef = useRef(0);
   const wordStudyRequest = props.wordStudyRequest;
   useEffect(() => {
@@ -474,39 +477,14 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
       'catalogo:ficha-palavra',
     );
     const hasStrong = config.panelModuleIds.includes('catalogo:strong');
-    if (!hasFicha && hasStrong && code) {
-      openModule(primarySlot, 'catalogo:strong', { strongCode: code });
-      return;
-    }
-    if (!hasFicha && config.layout === 'tela-unica') {
-      const panelModuleIds = [...config.panelModuleIds];
-      panelModuleIds[1] = 'catalogo:ficha-palavra';
-      seedNonceRef.current += 1;
-      setSeeds((prev) => ({
-        ...prev,
-        [1]: {
-          wordContext: wordStudyRequest.context,
-          strongCode: code,
-          nonce: seedNonceRef.current,
-        },
-      }));
-      onConfigChange({
-        ...config,
-        layout: 'dupla-vertical',
-        panelModuleIds,
-        panelWordStudies: {
-          1: {
-            wordContext: wordStudyRequest.context,
-            ...(code ? { strongCode: code } : {}),
-          },
-        },
+    if (hasFicha) {
+      openModule(primarySlot, 'catalogo:ficha-palavra', {
+        wordContext: wordStudyRequest.context,
+        strongCode: code,
       });
-      return;
+    } else if (hasStrong && code) {
+      openModule(primarySlot, 'catalogo:strong', { strongCode: code });
     }
-    openModule(primarySlot, 'catalogo:ficha-palavra', {
-      wordContext: wordStudyRequest.context,
-      strongCode: code,
-    });
     // Só o nonce do pedido dispara; config/openModule atuais bastam.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wordStudyRequest]);
