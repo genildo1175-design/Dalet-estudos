@@ -24,7 +24,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { BIBLICAL_BOOKS } from '../core/biblicalBooks';
 import { abrirVersiculo, type DaletDestino } from '../core/destinos';
 import type { DaletModuleId } from '../core/navigation';
-import { DaletIcon } from '../ui';
+import { DaletIcon, SumarioInterno } from '../ui';
 import {
   armazenamentoMinhaBibliotecaDoAparelho,
   lerMinhaLeituraMinhaBiblioteca,
@@ -602,7 +602,31 @@ export function MinhaLeituraView({
         </p>
       </div>
 
-      <section aria-label="Continuar a leitura da Bíblia" className="space-y-3">
+      {/* Sumário interno da página (componente único da casa):
+          só seções reais do nível atual, sem repetir as abas. */}
+      <SumarioInterno
+        className="-mt-4"
+        itens={[
+          { id: 'ml-continuar', rotulo: 'Continuar' },
+          ...(comPlanos
+            ? [
+                { id: 'ml-capitulos', rotulo: 'Capítulos por livro' },
+                { id: 'ml-dias', rotulo: 'Dias' },
+                { id: 'ml-planos', rotulo: 'Planos' },
+              ]
+            : []),
+          ...(professor
+            ? [
+                { id: 'ml-metas', rotulo: 'Metas' },
+                ...(stats
+                  ? [{ id: 'ml-relatorio', rotulo: 'Relatório' }]
+                  : []),
+              ]
+            : []),
+        ]}
+      />
+
+      <section id="ml-continuar" aria-label="Continuar a leitura da Bíblia" className="dalet-sumario-secao space-y-3">
         <h3 className={classeTituloSecao}>Continuar a Bíblia</h3>
         {posicao ? (
           <div className={classeCartao}>
@@ -677,7 +701,7 @@ export function MinhaLeituraView({
       {leiturasBiblioteca}
 
       {comPlanos ? (
-        <section aria-label="Capítulos lidos por livro" className="space-y-3">
+        <section id="ml-capitulos" aria-label="Capítulos lidos por livro" className="dalet-sumario-secao space-y-3">
           <h3 className={classeTituloSecao}>Capítulos por livro</h3>
           <p className="text-sm text-[var(--dalet-ink-muted)]">
             Toque num capítulo para marcar como lido hoje; toque de novo para
@@ -753,7 +777,7 @@ export function MinhaLeituraView({
       ) : null}
 
       {comPlanos ? (
-        <section aria-label="Calendário e meta diária" className="space-y-4">
+        <section id="ml-dias" aria-label="Calendário e meta diária" className="dalet-sumario-secao space-y-4">
           <h3 className={classeTituloSecao}>Dias de leitura</h3>
           <p className="text-sm text-[var(--dalet-ink-muted)]">
             {sequencias.diasComLeitura === 0
@@ -880,7 +904,7 @@ export function MinhaLeituraView({
       ) : null}
 
       {comPlanos ? (
-        <section aria-label="Planos de leitura" className="space-y-4">
+        <section id="ml-planos" aria-label="Planos de leitura" className="dalet-sumario-secao space-y-4">
           <h3 className={classeTituloSecao}>Planos de leitura</h3>
           <p className="text-sm text-[var(--dalet-ink-muted)]">
             Planos criados por você, guardados neste aparelho.
@@ -1149,7 +1173,7 @@ export function MinhaLeituraView({
       ) : null}
 
       {professor ? (
-        <section aria-label="Metas por período" className="space-y-4">
+        <section id="ml-metas" aria-label="Metas por período" className="dalet-sumario-secao space-y-4">
           <h3 className={classeTituloSecao}>Metas por período</h3>
           {estado.metasPeriodo.length === 0 ? (
             <p className="text-sm text-[var(--dalet-ink-muted)]">
@@ -1267,7 +1291,7 @@ export function MinhaLeituraView({
       ) : null}
 
       {professor && stats ? (
-        <section aria-label="Relatório e estatísticas" className="space-y-4">
+        <section id="ml-relatorio" aria-label="Relatório e estatísticas" className="dalet-sumario-secao space-y-4">
           <h3 className={classeTituloSecao}>Relatório e estatísticas</h3>
           <div className={classeCartao}>
             <ul className="space-y-1 text-sm text-[var(--dalet-ink-muted)]">
