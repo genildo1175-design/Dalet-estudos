@@ -15,13 +15,26 @@ import { useEffect, useState } from 'react';
 import type { BibliotecaBookEntry } from '../data/bibliotecaBiblicaData';
 import type { BookIntroduction } from '../data/bookIntroductions';
 import { DaletIcon } from '../ui/DaletIcons';
-import { capitulosDoLivro, vizinhosDoLivro } from './livrosBibliaPagina';
+import {
+  capitulosDoLivro,
+  ferramentasDoCapitulo,
+  vizinhosDoLivro,
+  type FerramentaCapitulo,
+} from './livrosBibliaPagina';
 
 interface LivroInternoViewProps {
   livro: BibliotecaBookEntry;
   onVoltar: () => void;
   onTrocarLivro: (livro: BibliotecaBookEntry) => void;
   onAbrirCapitulo: (livro: BibliotecaBookEntry, capitulo: number) => void;
+  /** Só no Modo Estudo: ferramentas reais do capítulo selecionado. */
+  modoEstudo?: boolean;
+  traducao?: 'ARC' | 'CVC';
+  onAbrirFerramenta?: (
+    livro: BibliotecaBookEntry,
+    capitulo: number,
+    ferramenta: FerramentaCapitulo,
+  ) => void;
 }
 
 export function LivroInternoView({
@@ -29,7 +42,16 @@ export function LivroInternoView({
   onVoltar,
   onTrocarLivro,
   onAbrirCapitulo,
+  modoEstudo = false,
+  traducao = 'ARC',
+  onAbrirFerramenta,
 }: LivroInternoViewProps) {
+  // Capítulo em estudo: no Estudo, tocar num capítulo seleciona;
+  // abrir no Leitor é o botão próprio, sem perder o contexto.
+  const [capituloEstudo, setCapituloEstudo] = useState(1);
+  useEffect(() => {
+    setCapituloEstudo(1);
+  }, [livro.id]);
   // Ficha dos 66 sob demanda: só baixa ao abrir um livro, sem
   // pesar a página de livros nem o Modo Simples.
   const [ficha, setFicha] = useState<BookIntroduction | null>(null);
@@ -171,7 +193,9 @@ export function LivroInternoView({
           </h3>
           <span className="font-dalet-mono text-xs text-[var(--dalet-ink-subtle)]">
             {livro.chapters} {livro.chapters === 1 ? 'capítulo' : 'capítulos'} ·
-            toque para abrir no Leitor
+            {modoEstudo
+              ? ' toque para selecionar o capítulo em estudo'
+              : ' toque para abrir no Leitor'}
           </span>
         </div>
         <div className="dalet-livro-capitulos">
@@ -179,15 +203,82 @@ export function LivroInternoView({
             <button
               key={capitulo}
               type="button"
-              onClick={() => onAbrirCapitulo(livro, capitulo)}
-              aria-label={`Abrir ${livro.name} ${capitulo} no Leitor`}
-              className="min-h-[44px] cursor-pointer rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface)] font-dalet-mono text-sm font-medium text-[var(--dalet-ink)] transition-colors hover:border-[var(--dalet-olive-700)] hover:bg-[var(--dalet-ivory)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              onClick={() =>
+                modoEstudo
+                  ? setCapituloEstudo(capitulo)
+                  : onAbrirCapitulo(livro, capitulo)
+              }
+              aria-pressed={modoEstudo ? capituloEstudo === capitulo : undefined}
+              aria-label={
+                modoEstudo
+                  ? `Selecionar ${livro.name} ${capitulo} para estudo`
+                  : `Abrir ${livro.name} ${capitulo} no Leitor`
+              }
+              className={`min-h-[44px] cursor-pointer rounded-md border font-dalet-mono text-sm font-medium transition-colors hover:border-[var(--dalet-olive-700)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                modoEstudo && capituloEstudo === capitulo
+                  ? 'border-[var(--dalet-gold-600)] bg-[#10231a] text-[#f3ead2]'
+                  : 'border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink)] hover:bg-[var(--dalet-ivory)]'
+              }`}
             >
               {capitulo}
             </button>
           ))}
         </div>
       </section>
+
+      {/* Modo Estudo: ferramentas reais do capítulo selecionado.
+          No Simples esta área não existe. Abrir uma ferramenta é
+          toque explícito: ela entra no ambiente de estudo no
+          painel que acompanha o texto principal; painel
+          independente ou de grupo não é arrastado. */}
+      {modoEstudo && onAbrirFerramenta ? (
+        <section aria-labelledby="livro-ferramentas-titulo" className="space-y-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-[var(--dalet-gold-500)]/50 pb-2.5">
+            <h3
+              id="livro-ferramentas-titulo"
+              className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]"
+            >
+              Estudar {livro.name} {capituloEstudo}
+            </h3>
+            <span className="font-dalet-mono text-xs text-[var(--dalet-ink-subtle)]">
+              {livro.name} {capituloEstudo} · {traducao}
+            </span>
+          </div>
+          <p className="max-w-3xl text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
+            Ferramentas do ambiente de estudo para este capítulo. A
+            ferramenta abre no painel que acompanha o texto
+            principal; painel independente ou de grupo continua
+            onde você deixou.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {ferramentasDoCapitulo(livro).map((ferramenta) => (
+              <button
+                key={ferramenta.id}
+                type="button"
+                onClick={() =>
+                  onAbrirFerramenta(livro, capituloEstudo, ferramenta)
+                }
+                aria-label={`Abrir ${ferramenta.rotulo} em ${livro.name} ${capituloEstudo}`}
+                className="inline-flex min-h-[44px] cursor-pointer flex-col items-start justify-center rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-3.5 py-2 text-left text-sm font-medium text-[var(--dalet-olive-900)] transition-colors hover:border-[var(--dalet-gold-600)] hover:bg-[var(--dalet-ivory)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              >
+                {ferramenta.rotulo}
+                {ferramenta.nota ? (
+                  <span className="text-[11px] font-normal text-[var(--dalet-ink-subtle)]">
+                    {ferramenta.nota}
+                  </span>
+                ) : null}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => onAbrirCapitulo(livro, capituloEstudo)}
+            className="inline-flex min-h-[44px] cursor-pointer items-center rounded-full bg-[#10231a] px-5 text-sm font-semibold text-[#f3ead2] transition-colors hover:bg-[#1a3628] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+          >
+            Abrir {livro.name} {capituloEstudo} no Leitor
+          </button>
+        </section>
+      ) : null}
 
       {/* Anterior/próximo na ordem canônica e volta ao catálogo,
           que reabre com busca e filtros como o usuário deixou. */}
