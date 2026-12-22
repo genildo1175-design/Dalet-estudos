@@ -9115,3 +9115,10 @@ Pedido de Genildo com 3 prints: página Biblioteca no padrão DALET | GENEALOGIA
 - **Falta dos lotes seguintes, cada um com aprovação própria:** Lote 3 continuar lendo e tradução visível; registro de capítulos lidos/progresso e favoritar livro/capítulo (aprovados, em lote posterior); Lote 4 ferramentas do Modo Estudo; Lote 5 fechamento e regressão.
 - **Plano de volta:** voltar ao estado publicado `38fc4b5`, sem tocar em dados ou preferências.
 - **Próximo passo:** aprovação de Genildo para publicar só o Lote 2; silêncio não é autorização.
+
+## Livros e capítulos, Lote 3 (continuar lendo e tradução visível), LOCAL, aguardando aprovação de Genildo (22 dez 2026)
+
+- Genildo pediu "lote 3" em 22 dez 2026 às 15:19, após a publicação do Lote 2 (main `2b8add2`). Preparado localmente na cópia `~/workspace/dalet-nomes-40-47`. **Nada publicado:** sem GitHub, sem deploy, sem SQL.
+- **O que entrou** na visão geral da aba Livros da Bíblia: cartão **Continuar lendo** com a última referência real do histórico do Leitor (livro, capítulo e versículo quando houver), abrindo no Leitor na tradução escolhida; sem histórico, estado vazio declarado ("Você ainda não leu neste aparelho") — a posição padrão Gênesis 1 nunca é apresentada como leitura. **Favoritos recentes** reais do Leitor (máx. 3, mais novos primeiro) como atalhos, sem duplicar as abas Favoritos/Histórico/Minha leitura. Cartão **Tradução da leitura** ARC/CVC visível e trocável, gravando na mesma posição salva do Leitor (livro/capítulo/versículo/fonte preservados) e valendo para capítulo, continuar e favoritos abertos daqui. Mesma página nos dois modos, sem Workspace, sem rolagem horizontal no celular.
+- **Não antecipado:** registro local de capítulos lidos/progresso e favoritar livro/capítulo (aprovados nas recomendações) seguem em lote posterior, pois a auditoria não os colocou no Lote 3; ferramentas do Modo Estudo são o Lote 4.
+- Arquivos: `src/dalet/biblioteca/LivrosBibliaView.tsx`, `src/dalet/biblioteca/livrosBibliaPagina.ts`, `scripts/check-livros-capitulos.ts`, `CONTINUIDADE.md`. Provas: 56 de Livros e capítulos (Lotes 1–3). Não testado no celular/web de Genildo.
