@@ -1,10 +1,14 @@
 /* Biblioteca ilustrada: prateleiras, capas compostas, leitura e impressão. */
 
-/* Fileira de prateleira: deslize interno, sem barra visível. */
+/* Fileira de prateleira (FileiraCarrossel): deslize interno, sem
+   barra visível. Sem overscroll-behavior: contain — nas pontas a
+   rolagem encadeia para a página, a fileira nunca prende. */
 .dalet-prateleira-fileira {
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
   scroll-snap-type: x proximity;
+  overscroll-behavior: auto;
+  max-width: 100%;
 }
 .dalet-prateleira-fileira::-webkit-scrollbar {
   display: none;
