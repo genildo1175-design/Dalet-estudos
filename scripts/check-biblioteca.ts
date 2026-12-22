@@ -93,24 +93,24 @@ for (const sermao of SERMOES_SPURGEON) {
   afirmar(Boolean(texto) && (texto?.partes.length ?? 0) >= 3, `texto monta: ${sermao.id}`);
 }
 
-// Clássicos da fé em texto completo (Murray lotes 1–3, 22 dez 2026):
-// meditações 1–24 de 31 de "Abide in Christ", texto monta, palavras
-// reais batem com o metadado e a cobertura é declarada sem fingir
-// a obra inteira.
+// Clássicos da fé em texto completo (Murray lotes 1–4, 22 dez 2026):
+// "Abide in Christ" completo, as 31 meditações, texto monta,
+// palavras reais batem com o metadado e a cobertura declara a
+// obra inteira.
 afirmar(
   CLASSICOS_TEXTO_COMPLETO_METAS.length === 1 &&
     CLASSICOS_TEXTO_COMPLETO_METAS[0].fonteId ===
       'murray-permanecer-cristo' &&
     CLASSICOS_TEXTO_COMPLETO_METAS[0].cobertura ===
-      'Meditações 1–24 de 31',
-  'Murray lotes 1–3 registrados com cobertura honesta',
+      'Obra completa · 31 meditações',
+  'Murray lotes 1–4 registrados com cobertura honesta',
 );
 for (const meta of CLASSICOS_TEXTO_COMPLETO_METAS) {
   const texto = await carregarTextoCompletoClassico(meta.fonteId);
   afirmar(Boolean(texto), `texto completo monta: ${meta.fonteId}`);
   afirmar(
-    (texto?.partes.length ?? 0) === 24,
-    `vinte e quatro meditações: ${meta.fonteId}`,
+    (texto?.partes.length ?? 0) === 31,
+    `trinta e uma meditações: ${meta.fonteId}`,
   );
   const palavras = [
     texto?.abertura ?? '',
