@@ -285,6 +285,7 @@ export interface DestinoBuscaModo {
 
 const TIPOS_DESTINO_SO_ESTUDO: ReadonlySet<string> = new Set([
   'comentario',
+  'comentarios',
   'strong',
 ]);
 
