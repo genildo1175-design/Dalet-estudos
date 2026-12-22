@@ -1185,3 +1185,46 @@ export function reconhecerNomeNoTexto(palavra: string): VerbeteNome | null {
   return VERBETE_POR_NOME_NO_TEXTO.get(normalizarNome(limpa)) ?? null;
 }
 
+/**
+ * Nomes do capítulo aberto (ligação com o módulo de Bíblia,
+ * 21 dez 2026): varre o texto dos versículos já carregados e
+ * devolve só os nomes que têm verbete real nesta edição, na
+ * ordem em que aparecem, com os versículos de cada um. Nome
+ * próprio ainda sem verbete não entra e nada é inventado — a
+ * tela declara o limite. Mesma regra do toque no texto: forma
+ * portuguesa do verbete, com inicial maiúscula.
+ */
+export interface NomeNoCapitulo {
+  verbete: VerbeteNome;
+  /** Versículos do capítulo onde o nome aparece, sem repetir. */
+  versiculos: number[];
+  /** Total de ocorrências no capítulo. */
+  ocorrencias: number;
+}
+
+export function nomesNoTexto(
+  versiculos: readonly { number: number; text: string }[],
+): NomeNoCapitulo[] {
+  const porId = new Map<string, NomeNoCapitulo>();
+  for (const versiculo of versiculos) {
+    const palavras = versiculo.text.match(/[\p{L}][\p{L}'’-]*/gu) ?? [];
+    for (const palavra of palavras) {
+      const verbete = reconhecerNomeNoTexto(palavra);
+      if (!verbete) continue;
+      const atual = porId.get(verbete.id);
+      if (atual) {
+        atual.ocorrencias += 1;
+        if (!atual.versiculos.includes(versiculo.number)) {
+          atual.versiculos.push(versiculo.number);
+        }
+      } else {
+        porId.set(verbete.id, {
+          verbete,
+          versiculos: [versiculo.number],
+          ocorrencias: 1,
+        });
+      }
+    }
+  }
+  return [...porId.values()];
+}

@@ -18,8 +18,17 @@ import {
   VerbeteNomeCompleto,
   type NomesHostBridge,
 } from './NomeVerbeteCompleto';
+import {
+  NomesNoCapitulo,
+  type CapituloAtualNomes,
+} from './NomesNoCapitulo';
+import {
+  getBiblicalTextService,
+  type BibleTranslationId,
+} from '../services/biblicalTextService';
 
 export type { NomesHostBridge };
+export type { CapituloAtualNomes };
 
 /**
  * DALET | NOMES — Dicionário de Nomes Bíblicos.
@@ -82,16 +91,30 @@ export function NomesWorkspaceView({
   hostBridge,
   initialNomeId,
   destinoRequestNonce,
+  capituloAtual,
 }: {
   hostBridge: NomesHostBridge;
   /** Pedido da busca universal ou da semente do painel: abrir o verbete exato. */
   initialNomeId?: string | null;
   destinoRequestNonce?: number;
+  /**
+   * Capítulo em leitura quando a vista está no painel do
+   * Workspace: a faixa de nomes acompanha a leitura e muda com
+   * o contexto do painel. Na página inteira não vem — lá quem
+   * mostra a faixa é o próprio Leitor, acima do texto.
+   */
+  capituloAtual?: CapituloAtualNomes & {
+    onIrVersiculo: (verse: number) => void;
+  };
 }) {
   const [letra, setLetra] = useState<string | null>(null);
   const [busca, setBusca] = useState('');
   const [tipo, setTipo] = useState<FiltroTipo>('todos');
   const [abertoId, setAbertoId] = useState<string | null>(null);
+  const [versiculosCapitulo, setVersiculosCapitulo] = useState<
+    { number: number; text: string }[] | null
+  >(null);
+  const [erroCapitulo, setErroCapitulo] = useState(false);
   const raizRef = useRef<HTMLDivElement>(null);
   const pontoDaListaRef = useRef<{ el: HTMLElement; top: number } | null>(
     null,
@@ -119,6 +142,42 @@ export function NomesWorkspaceView({
     // Só na abertura da página.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Painel acompanhando a leitura: o texto do capítulo vem do
+  // mesmo serviço do Leitor (cache compartilhado, sem base
+  // duplicada) e a faixa muda quando o contexto do painel muda.
+  const chaveCapitulo = capituloAtual
+    ? `${capituloAtual.translationId}:${capituloAtual.bookId}:${capituloAtual.chapter}`
+    : null;
+  useEffect(() => {
+    if (!capituloAtual || !chaveCapitulo) return;
+    let vivo = true;
+    setVersiculosCapitulo(null);
+    setErroCapitulo(false);
+    getBiblicalTextService()
+      .getChapterVerses(
+        capituloAtual.bookId,
+        capituloAtual.chapter,
+        capituloAtual.translationId as BibleTranslationId,
+      )
+      .then((resultado) => {
+        if (!vivo) return;
+        setVersiculosCapitulo(
+          resultado.verses.map((verse) => ({
+            number: verse.verseNumber,
+            text: verse.text,
+          })),
+        );
+      })
+      .catch(() => {
+        if (vivo) setErroCapitulo(true);
+      });
+    return () => {
+      vivo = false;
+    };
+    // Só quando o capítulo do contexto muda de verdade.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chaveCapitulo]);
 
   // Busca universal / semente do painel: abre o verbete pedido, na letra dele.
   useEffect(() => {
@@ -223,6 +282,16 @@ export function NomesWorkspaceView({
       ref={raizRef}
       className="mx-auto w-full max-w-[1440px] space-y-4 px-4 py-3 sm:px-5 sm:py-4 lg:px-6"
     >
+      {capituloAtual ? (
+        <NomesNoCapitulo
+          rotuloCapitulo={`${capituloAtual.bookName} ${capituloAtual.chapter}`}
+          versiculos={versiculosCapitulo}
+          erro={erroCapitulo}
+          versiculoFoco={capituloAtual.verse}
+          onAbrirVerbete={abrirVerbete}
+          onIrVersiculo={capituloAtual.onIrVersiculo}
+        />
+      ) : null}
       {verbeteAberto ? (
         <>
           <button
