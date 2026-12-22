@@ -8,7 +8,7 @@
  * Importar este registro NÃO baixa texto nenhum.
  *
  * Cobertura honesta: Andrew Murray, "Abide in Christ" (1882),
- * meditações 1–8 de 31 (lote 1). As meditações 9–31 chegam em
+ * meditações 1–16 de 31 (lotes 1–2). As meditações 17–31 chegam em
  * lotes seguintes, com aprovação de Genildo. O resumo atual fica
  * como aba Resumo; o texto completo entra ao lado, na aba Texto
  * completo, declarando que a obra ainda não está inteira.
@@ -25,7 +25,7 @@
 export interface ClassicoTextoCompletoMeta {
   /** Id do item em classicSermonsStudies.ts. */
   fonteId: string;
-  /** Cobertura declarada na tela, ex.: "Meditações 1–8 de 31". */
+  /** Cobertura declarada na tela, ex.: "Meditações 1–16 de 31". */
   cobertura: string;
   /** Palavras reais do texto completo (abertura + partes + fecho). */
   palavras: number;
@@ -50,8 +50,8 @@ export interface ClassicoTextoCompleto {
 export const CLASSICOS_TEXTO_COMPLETO_METAS: ClassicoTextoCompletoMeta[] = [
   {
     fonteId: 'murray-permanecer-cristo',
-    cobertura: 'Meditações 1–8 de 31',
-    palavras: 13305,
+    cobertura: 'Meditações 1–16 de 31',
+    palavras: 27054,
     selo: 'Tradução por IA · não revisada',
     credito:
       'Andrew Murray (1828–1917), “Abide in Christ: Thoughts on the Blessed Life of Fellowship with the Son of God” (1882), edição Fleming H. Revell, 1895. Original em domínio público, texto via Internet Archive. Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada. Murray escreve na tradição devocional reformada de santidade: a vida cristã como permanência e entrega total a Cristo.',
