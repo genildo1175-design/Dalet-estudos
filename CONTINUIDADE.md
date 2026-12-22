@@ -9079,3 +9079,14 @@ Pedido de Genildo com 3 prints: página Biblioteca no padrão DALET | GENEALOGIA
 - **Limites honestos:** tradução por IA não revisada; sem prova no celular/web de Genildo.
 - **Plano de volta:** voltar ao estado publicado `f23468d`, sem tocar em dados ou preferências.
 - **Próximo passo:** aprovação de Genildo para publicar só este lote; silêncio não é autorização.
+
+## Clássicos da fé em texto completo: Murray lote 4, fechamento (meditações 25–31), LOCAL, aguardando aprovação de Genildo (22 dez 2026)
+
+- Genildo disse "continue" após a publicação do lote 3; preparado localmente o lote 4 de fechamento de Andrew Murray, sem publicar. Preparado sobre a `main` publicada `a8fc47e` (Murray lote 3), cópia `~/workspace/dalet-nomes-40-47`. **Nada publicado:** sem commit, sem envio ao GitHub, sem deploy, sem SQL.
+- **O que entrou:** "Abide in Christ" (1882), meditações 25–31 em texto completo traduzido por IA (Para que a vossa alegria seja completa 1.734 palavras; E no amor aos irmãos 1.683; Para não pecar 1.956, com Nota final e citação de Adolph Saphir; Como sua Força 1.705, com nota de rodapé do original; E não em si mesmo 2.159, com Nota e citação de Marshall; Como Fiador da Aliança 1.550; O Glorificado 1.607, fechando com 1 João 2:28 em destaque como no original; lote com 12.394 palavras nas partes, cerca de 69 min). **Obra completa:** cobertura declarada "Obra completa · 31 meditações", total 52.661 palavras, cerca de 293 min, aba Resumo mantida e Texto completo ao lado, selo "Tradução por IA · não revisada" e crédito uma vez só, referências clicáveis no meio do texto, sem botões de referência no fim.
+- **Fonte:** edição Fleming H. Revell, 1895, original em domínio público (Murray, 1828–1917), texto via Internet Archive. Nenhuma tradução portuguesa moderna consultada. OCR com deformações pontuais resolvidas pelo sentido sem inventar (ex.: "Eisen" por Risen na meditação 31, Ezequiel 36:27 na 29); referências de citações internas acrescentadas onde o original só cita o texto.
+- **Arquivos exatos:** `src/dalet/biblioteca/classicos/murrayPermanecer.ts`, `src/dalet/biblioteca/classicosTextoCompleto.ts`, `scripts/check-biblioteca.ts` (provas atualizadas para 31 meditações) e este registro. Sem `.env`, chaves, `node_modules`, `dist`, prints ou `package-lock`.
+- **Falta da obra:** nada — Murray fechado. Próximo autor sugerido pela auditoria: Moody, com aprovação própria, sem preparar ainda.
+- **Limites honestos:** tradução por IA não revisada; sem prova no celular/web de Genildo.
+- **Plano de volta:** voltar ao estado publicado `a8fc47e`, sem tocar em dados ou preferências.
+- **Próximo passo:** aprovação de Genildo para publicar só este fechamento; silêncio não é autorização.
