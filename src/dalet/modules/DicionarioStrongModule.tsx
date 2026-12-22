@@ -26,6 +26,7 @@ import {
 } from '../services/studyContextBridge';
 import type { DaletModuleProps } from '../types/navigation';
 import { DaletBottomSheet, DaletButton, DaletIcon, DaletSearchInput, EmptyState } from '../ui';
+import { SumarioRevista } from '../ui/SumarioRevista';
 
 const SEARCH_MODES: { id: StrongSearchMode; label: string; placeholder: string }[] = [
   {
@@ -313,7 +314,24 @@ export default function DicionarioStrongModule({
   };
 
   return (
-    <div className="@container w-full min-w-0 space-y-7">
+    <div className="@container mx-auto w-full max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6 min-w-0 overflow-x-hidden pb-8">
+      {/* Padrão revista Genealogias (22 dez 2026): barra de
+          sumário escura, manchete DALET | página e o assunto.
+          A faixa de contexto do Leitor entra depois da manchete. */}
+      <SumarioRevista
+        rotulo="DALET | DICIONÁRIO STRONG"
+        titulo="DALET | DICIONÁRIO STRONG"
+        chamada={
+          usingSupabase
+            ? 'Pesquise por código Strong, palavra original ou significado em português. Dicionário Strong completo, em hebraico e grego; as definições em português trazem a indicação “traduzida por IA — não revisada” e as demais seguem no inglês original de Strong.'
+            : 'Pesquise por código Strong, palavra original ou significado em português. Estes verbetes são exemplos, enquanto o dicionário completo não responde.'
+        }
+        itens={[
+          { id: 'strong-busca', rotulo: 'Busca no dicionário' },
+          { id: 'strong-entradas', rotulo: 'Entradas lexicais' },
+        ]}
+      />
+
       {incomingContext && (
         <StudyContextBanner
           context={incomingContext}
@@ -343,29 +361,12 @@ export default function DicionarioStrongModule({
         />
       )}
 
-      {/* Cabeçalho e seletor das duas áreas: Hebraico e Grego */}
-      <header className="min-w-0 rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-4 @[640px]:p-8 space-y-6">
-        <div className="flex min-w-0 flex-col gap-4 @[760px]:flex-row @[760px]:items-end @[760px]:justify-between">
-          <div className="min-w-0 max-w-2xl space-y-2">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-medium text-[var(--dalet-gold-700)]">
-              <span>DICIONÁRIO STRONG</span>
-              <span aria-hidden="true">·</span>
-              <span className="font-dalet-mono">
-                H0001–H{HEBREW_MAX_ID} &amp; G0001–G{GREEK_MAX_ID}
-              </span>
-            </div>
-
-            <h2 className="font-dalet-display text-3xl @[640px]:text-4xl font-semibold break-words text-[var(--dalet-olive-950)]">
-              Léxico estrutural hebraico e grego
-            </h2>
-
-            <p className="text-sm sm:text-[15px] leading-relaxed break-words text-[var(--dalet-ink-muted)]">
-              Pesquise por código Strong, palavra original ou significado em português.{' '}
-              {usingSupabase
-                ? 'Dicionário Strong completo, em hebraico e grego. As definições em português trazem a indicação “traduzida por IA — não revisada”; as demais seguem no inglês original de Strong.'
-                : 'Estes verbetes são exemplos, enquanto o dicionário completo não responde.'}
-            </p>
-          </div>
+      {/* Seletor das duas áreas: Hebraico e Grego */}
+      <header id="strong-busca" className="scroll-mt-24 min-w-0 rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-4 @[640px]:p-8 space-y-6">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
+          <p className="font-dalet-mono text-xs font-medium text-[var(--dalet-gold-700)]">
+            H0001–H{HEBREW_MAX_ID} &amp; G0001–G{GREEK_MAX_ID}
+          </p>
 
           {/* Seletor das duas áreas — em grade de 2 colunas no celular: as
               duas abas juntas (com `whitespace-nowrap`) somavam ~366px e
@@ -494,7 +495,7 @@ export default function DicionarioStrongModule({
       )}
 
       {/* Lista de entradas demonstrativas da área selecionada */}
-      <section aria-labelledby="strong-entries-heading" className="space-y-4">
+      <section id="strong-entradas" aria-labelledby="strong-entries-heading" className="scroll-mt-24 space-y-4">
         <div className="flex flex-col gap-1 @[560px]:flex-row @[560px]:items-end @[560px]:justify-between">
           <div>
             <p className="text-xs font-medium tracking-[0.06em] text-[var(--dalet-gold-700)]">
