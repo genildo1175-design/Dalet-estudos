@@ -4,6 +4,7 @@ import {
   useMemo,
   useState,
   type FormEvent,
+  type ReactNode,
 } from 'react';
 import {
   ArrowLeft,
@@ -17,6 +18,7 @@ import {
 } from 'lucide-react';
 import { normalizeCanonicalBookId } from '../services/studyContextBridge';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
+import { SumarioRevista } from '../ui/SumarioRevista';
 import {
   CrossReferenceNetworkGraph,
   NATURE_META,
@@ -41,6 +43,15 @@ export interface CrossReferencesWorkspaceViewProps {
   initialChapter?: number;
   initialVerse?: number | null;
   keywordRequest?: { term: string; nonce: number } | null;
+  /**
+   * Página cheia no padrão revista Genealogias (22 dez 2026):
+   * barra de sumário escura + manchete DALET | página. No painel
+   * estreito do Workspace fica desligado e a view mantém o
+   * cabeçalho enxuto de sempre.
+   */
+  aberturaRevista?: boolean;
+  /** Faixa de contexto do Leitor, logo depois da manchete. */
+  faixaContexto?: ReactNode;
 }
 
 const SEARCH_MODES: Array<{ id: CrossRefSearchMode; label: string }> = [
@@ -70,6 +81,8 @@ export function CrossReferencesWorkspaceView({
   initialChapter = 3,
   initialVerse = null,
   keywordRequest = null,
+  aberturaRevista = false,
+  faixaContexto,
 }: CrossReferencesWorkspaceViewProps) {
   const normalizedInitialBookId = normalizeCanonicalBookId(initialBookId);
   const [mode, setMode] = useState<CrossRefSearchMode>('versiculo');
@@ -284,23 +297,46 @@ export function CrossReferencesWorkspaceView({
   };
 
   return (
-    <div className="space-y-6">
-      {/* Cabeçalho e controles de busca */}
-      <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-5">
-        <div className="border-b border-[var(--dalet-border)] pb-4">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold)]">
-            Pesquisa
-          </p>
-          <h2 className="dalet-serif mt-1 text-2xl font-semibold text-[var(--dalet-text)]">
-            Referências Cruzadas & Rede Intertextual
-          </h2>
-          <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-[var(--dalet-text-muted)]">
-            Mapeamento paginado de conexões bíblicas por versículo, palavra, tema,
-            personagem, acontecimento, profecia, citação direta, alusão, paralelo
-            narrativo e tipologia — distinguindo sempre a natureza documentada de cada
-            vínculo.
-          </p>
-        </div>
+    <div
+      className={
+        aberturaRevista
+          ? 'mx-auto w-full max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6 min-w-0 overflow-x-hidden pb-8'
+          : 'space-y-6'
+      }
+    >
+      {aberturaRevista && (
+        <SumarioRevista
+          rotulo="DALET | REFERÊNCIAS CRUZADAS"
+          titulo="DALET | REFERÊNCIAS CRUZADAS"
+          chamada="Mapeamento paginado de conexões bíblicas por versículo, palavra, tema, personagem, acontecimento, profecia, citação direta, alusão, paralelo narrativo e tipologia — distinguindo sempre a natureza documentada de cada vínculo."
+          itens={[
+            { id: 'referencias-busca', rotulo: 'Busca na rede' },
+            { id: 'referencias-rede', rotulo: 'Rede de conexões' },
+            { id: 'referencias-passagens', rotulo: 'Passagens relacionadas' },
+          ]}
+        />
+      )}
+
+      {faixaContexto}
+
+      {/* Controles de busca (no painel, com o cabeçalho enxuto) */}
+      <section id="referencias-busca" className="scroll-mt-24 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 sm:p-6 space-y-5">
+        {!aberturaRevista && (
+          <div className="border-b border-[var(--dalet-border)] pb-4">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold)]">
+              Pesquisa
+            </p>
+            <h2 className="dalet-serif mt-1 text-2xl font-semibold text-[var(--dalet-text)]">
+              Referências Cruzadas & Rede Intertextual
+            </h2>
+            <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-[var(--dalet-text-muted)]">
+              Mapeamento paginado de conexões bíblicas por versículo, palavra, tema,
+              personagem, acontecimento, profecia, citação direta, alusão, paralelo
+              narrativo e tipologia — distinguindo sempre a natureza documentada de cada
+              vínculo.
+            </p>
+          </div>
+        )}
 
         {/* Modos de investigação (11 eixos) */}
         <div className="flex flex-wrap gap-1.5">
@@ -565,6 +601,7 @@ export function CrossReferencesWorkspaceView({
         <div className="space-y-6">
           {/* Coluna principal em largura total: Rede visual + Lista paginada */}
           <div className="space-y-6">
+            <div id="referencias-rede" className="scroll-mt-24">
             <CrossReferenceNetworkGraph
               anchorLabel={result.anchorLabel}
               anchorTestament={result.anchorTestament}
@@ -575,9 +612,10 @@ export function CrossReferencesWorkspaceView({
                 setConnectionSheetOpen(true);
               }}
             />
+            </div>
 
             {/* Lista estruturada e paginada das conexões */}
-            <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
+            <section id="referencias-passagens" className="scroll-mt-24 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 sm:p-6 space-y-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--dalet-border)] pb-3">
                 <div>
                   <h3 className="dalet-serif text-xl font-semibold text-[var(--dalet-text)]">
