@@ -25,6 +25,7 @@ export default function AssistentePanel(props: PanelToolProps) {
   );
   return (
     <AssistantWorkspaceView
+      variante="painel"
       hostBridge={hostBridge}
       initialReference={props.seed?.referenceLabel ?? props.contextLabel}
       initialStrongCode={
