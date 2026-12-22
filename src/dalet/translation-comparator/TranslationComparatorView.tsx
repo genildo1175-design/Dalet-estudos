@@ -33,6 +33,7 @@ import type {
   TranslationComparisonSlice,
   TranslationEditionInfo,
 } from './contracts';
+import { SumarioRevista } from '../ui/SumarioRevista';
 
 export interface TranslationComparatorViewProps {
   books: ComparatorBookOption[];
@@ -397,25 +398,24 @@ export function TranslationComparatorView({
   };
 
   return (
-    <div className="space-y-6">
-      {/* Painel de controle superior */}
-      <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-5">
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--dalet-border)] pb-4">
-          <div className="max-w-3xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold)]">
-              Bíblia
-            </p>
-            <h2 className="dalet-serif mt-1 text-2xl font-semibold text-[var(--dalet-text)]">
-              Comparador de Traduções
-            </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-[var(--dalet-text-muted)]">
-              Confronto paralelo com leitura confortável, destaque
-              discreto de divergências vocabulares, comparação de palavras ou
-              expressões, alinhamento original e acesso direto ao Dicionário Strong.
-            </p>
-          </div>
+    <div className="mx-auto w-full max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6 min-w-0 overflow-x-hidden pb-8">
+      {/* Padrão revista Genealogias (22 dez 2026): barra de
+          sumário escura, manchete DALET | página e o assunto. */}
+      <SumarioRevista
+        rotulo="DALET | COMPARADOR DE TRADUÇÕES"
+        titulo="DALET | COMPARADOR DE TRADUÇÕES"
+        chamada="Confronto paralelo com leitura confortável, destaque discreto de divergências vocabulares, comparação de palavras ou expressões, alinhamento original e acesso direto ao Dicionário Strong."
+        itens={[
+          { id: 'comparador-passagem', rotulo: 'Passagem e traduções' },
+          { id: 'comparador-modos', rotulo: 'Modos de comparação' },
+          { id: 'comparador-comparacao', rotulo: 'Comparação' },
+        ]}
+      />
 
-          {slice && (
+      {/* Painel de controle superior */}
+      <section id="comparador-passagem" className="scroll-mt-24 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 sm:p-6 space-y-5">
+        {slice && (
+        <div className="flex flex-wrap items-start justify-end gap-4 border-b border-[var(--dalet-border)] pb-4">
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
@@ -455,8 +455,8 @@ export function TranslationComparatorView({
                 <span>Exportar (.md)</span>
               </button>
             </div>
-          )}
         </div>
+        )}
 
         {/* Seleção de Livro, Capítulo e Versículo + Palavra/Expressão */}
         <form
@@ -607,7 +607,7 @@ export function TranslationComparatorView({
         </div>
 
         {/* Barra de alternância dos 4 modos + opções de contexto/diferenças + amostras */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--dalet-border)] pt-4">
+        <div id="comparador-modos" className="scroll-mt-24 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--dalet-border)] pt-4">
           <div className="flex flex-wrap gap-1.5">
             {VIEW_MODES.map((m) => (
               <button
@@ -691,7 +691,7 @@ export function TranslationComparatorView({
       </section>
 
       {isLoading && (
-        <div className="flex flex-col items-center justify-center rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] py-12">
+        <div id="comparador-comparacao" className="scroll-mt-24 flex flex-col items-center justify-center rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] py-12">
           <Loader2 className="h-6 w-6 animate-spin text-[var(--dalet-olive)]" />
           <p className="mt-3 text-sm text-[var(--dalet-text-muted)]">
             Carregando somente o trecho e traduções selecionados...
@@ -700,7 +700,7 @@ export function TranslationComparatorView({
       )}
 
       {!isLoading && slice && (
-        <div className="space-y-6">
+        <div id="comparador-comparacao" className="scroll-mt-24 space-y-6">
           {/* Barra de informação da consulta atual */}
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-5 py-3 text-xs">
             <div className="flex flex-wrap items-baseline gap-2">
