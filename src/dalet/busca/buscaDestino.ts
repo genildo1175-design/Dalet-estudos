@@ -8,14 +8,15 @@ import type { DaletDestino } from '../core/destinos';
 
 export type DestinoLeitor = Extract<
   DaletDestino,
-  { tipo: 'versiculo' } | { tipo: 'comentario' }
+  { tipo: 'versiculo' } | { tipo: 'comentario' } | { tipo: 'ferramenta-estudo' }
 >;
 
 export function parseDestinoLeitor(
   destino: DaletDestino | undefined | null,
 ): DestinoLeitor | null {
   if (!destino) return null;
-  return destino.tipo === 'versiculo' || destino.tipo === 'comentario'
+  return destino.tipo === 'versiculo' || destino.tipo === 'comentario' ||
+    destino.tipo === 'ferramenta-estudo'
     ? destino
     : null;
 }
