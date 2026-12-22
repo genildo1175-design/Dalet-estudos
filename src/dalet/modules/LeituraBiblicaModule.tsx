@@ -1902,6 +1902,23 @@ export default function LeituraBiblicaModule({
       translationLabel: currentEdition.shortLabel,
       wordContentIndex: wordContentIndex ?? null,
     };
+    // Workspace ligado (22 dez 2026, print de Genildo): a resposta
+    // ao clique ocorre SÓ nos painéis habilitados. Nome reconhecido
+    // não abre folha de Nomes por cima e nenhum módulo fora dos
+    // painéis é puxado: a palavra já viajou no contexto acima
+    // (Nomes/Strong/Concordância/léxicos respondem se estiverem em
+    // painel) e o pedido abaixo só atualiza a Ficha/Strong se já
+    // estiverem num painel — o WorkspaceHost não cria painel novo.
+    if (studyModeEfetivo) {
+      setNomeVerbeteAbertoId(null);
+      setWordStudy(null);
+      setWordPanelRequest((prev) => ({
+        context,
+        initialStrongCode: initialStrongCode ?? null,
+        nonce: (prev?.nonce ?? 0) + 1,
+      }));
+      return;
+    }
     const abrirPalavraComoSempre = () => {
       // Modo Simples: toque na palavra abre o significado simples,
       // sem código Strong nem ficha completa.
@@ -3642,7 +3659,7 @@ export default function LeituraBiblicaModule({
         verseOccurrencesLoading={verseOccurrencesLoading}
         verseScopeOpen={verseScopeOpen}
         verses={verses}
-        wordStudy={wordStudy}
+        wordStudy={studyModeEfetivo ? null : wordStudy}
         modoSimples={modoSimples}
         onOpenCadernoEditor={() => {
           if (selectedVerse) abrirAnotacaoVersiculo(selectedVerse.number);
@@ -3697,7 +3714,7 @@ export default function LeituraBiblicaModule({
         </div>
       )}
 
-      {nomeVerbeteAbertoId && (
+      {!studyModeEfetivo && nomeVerbeteAbertoId && (
         <Suspense
           fallback={avisoCarregando('Carregando verbete…')}
         >
