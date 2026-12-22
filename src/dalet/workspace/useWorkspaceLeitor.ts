@@ -29,6 +29,7 @@ import {
   saveArranjoAtual,
   setActiveAmbiente,
 } from './workspaceAmbientes';
+import { colocarFerramentaNoAmbiente } from './workspaceSync';
 import {
   WORKSPACE_CONFIG_PADRAO,
   type WorkspaceConfig,
@@ -56,6 +57,9 @@ export function useWorkspaceLeitor(input: {
   studyMode: boolean;
   studyToolRequest: ReaderStudyToolRequest | null;
   clearStudyToolRequest: () => void;
+  /** Ferramenta pedida de fora do Leitor (Livros e capítulos). */
+  ambienteToolRequest?: { moduleId: string; nonce: number } | null;
+  clearAmbienteToolRequest?: () => void;
   /** Versículo de contexto, para restaurar a posição ao alternar. */
   contextVerseNumber: number | null;
 }) {
@@ -75,6 +79,8 @@ export function useWorkspaceLeitor(input: {
     });
   };
   const { studyMode, studyToolRequest, clearStudyToolRequest } = input;
+  const ambienteToolRequest = input.ambienteToolRequest ?? null;
+  const clearAmbienteToolRequest = input.clearAmbienteToolRequest;
   // Lote 5: na primeira ativação da sessão, abre o ambiente da
   // política salva (padrão, último usado ou composição inicial).
   // Só a organização é restaurada aqui — a posição global de
@@ -112,22 +118,29 @@ export function useWorkspaceLeitor(input: {
   useEffect(() => {
     if (!studyMode || !studyToolRequest) return;
     const moduleId = `ferramenta:${studyToolRequest.id}`;
-    setConfig((prev) => {
-      const layout =
-        prev.layout === 'tela-unica' ? 'dupla-vertical' : prev.layout;
-      const panelModuleIds = [...prev.panelModuleIds];
-      const atual = panelModuleIds.indexOf(moduleId);
-      const visiveis = VISIBLE_SLOTS[layout];
-      if (atual < 0) {
-        panelModuleIds[1] = moduleId;
-      } else if (!visiveis.includes(atual)) {
-        panelModuleIds[atual] = panelModuleIds[1];
-        panelModuleIds[1] = moduleId;
-      }
-      return { ...prev, layout, panelModuleIds };
-    });
+    setConfig((prev) =>
+      colocarFerramentaNoAmbiente(prev, moduleId, VISIBLE_SLOTS[prev.layout]),
+    );
     clearStudyToolRequest();
   }, [studyMode, studyToolRequest, clearStudyToolRequest]);
+
+  // Pedido vindo de Livros e capítulos (Lote 4): mesma colocação,
+  // só no painel que acompanha o principal; independente e grupo
+  // não são arrastados.
+  const ambienteNonceRef = useRef(0);
+  useEffect(() => {
+    if (!studyMode || !ambienteToolRequest) return;
+    if (ambienteNonceRef.current === ambienteToolRequest.nonce) return;
+    ambienteNonceRef.current = ambienteToolRequest.nonce;
+    setConfig((prev) =>
+      colocarFerramentaNoAmbiente(
+        prev,
+        ambienteToolRequest.moduleId,
+        VISIBLE_SLOTS[prev.layout],
+      ),
+    );
+    clearAmbienteToolRequest?.();
+  }, [studyMode, ambienteToolRequest, clearAmbienteToolRequest]);
 
   // Ligar/desligar troca a casca ao redor da coluna e a rolagem
   // recomeça: traz o versículo de contexto de volta à vista para a
