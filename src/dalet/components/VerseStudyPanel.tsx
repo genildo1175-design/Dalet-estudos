@@ -5,6 +5,7 @@ import type {
   VerseHighlightTone,
 } from '../data/biblicalBooks';
 import type { DaletModuleId } from '../types/navigation';
+import { abrirComentarios, type DaletDestino } from '../core/destinos';
 import type { ReaderHistoryEntry } from '../services/readerPersistenceService';
 import { parseBibleReference } from '../services/advancedSearchService';
 import type { VerseStrongOccurrence } from '../services/wordStudyService';
@@ -59,7 +60,7 @@ interface VerseStudyPanelProps {
   onCopyVerse?: () => void;
   onShareVerse: () => void;
   copiedFeedback: boolean;
-  onNavigateModule: (moduleId: DaletModuleId) => void;
+  onNavigateModule: (moduleId: DaletModuleId, destino?: DaletDestino) => void;
   onOpenStudyTool?: (moduleId: DaletModuleId, selectedTerm?: string) => void;
   selectedTerm?: string;
   onChangeSelectedTerm?: (term: string) => void;
@@ -210,6 +211,7 @@ export function VerseStudyPanel({
 
   const studyAndComplementaryActions: {
     moduleId: DaletModuleId;
+    destino?: DaletDestino;
     label: string;
     title: string;
     icon: Parameters<typeof DaletIcon>[0]['name'];
@@ -239,9 +241,10 @@ export function VerseStudyPanel({
       icon: 'link',
     },
     {
-      moduleId: 'biblioteca-comentarios',
+      moduleId: 'biblioteca-biblica',
+      destino: abrirComentarios(undefined, book.id, chapter, selectedVerse?.number),
       label: 'Comentários',
-      title: 'Abrir Biblioteca de Comentários',
+      title: 'Abrir Comentários na Biblioteca',
       icon: 'commentary',
     },
     {
@@ -270,7 +273,7 @@ export function VerseStudyPanel({
         <button
           key={action.moduleId}
           type="button"
-          onClick={() => triggerStudyNavigation(action.moduleId)}
+          onClick={() => action.destino ? onNavigateModule(action.moduleId, action.destino) : triggerStudyNavigation(action.moduleId)}
           title={action.title}
           className="min-h-[40px] flex items-center gap-2 rounded-lg bg-[var(--dalet-ivory)]/80 border border-[var(--dalet-border)] px-2.5 py-1.5 text-left text-xs font-medium text-[var(--dalet-olive-950)] hover:border-[var(--dalet-olive-700)] hover:bg-[var(--dalet-ivory)] transition-colors cursor-pointer"
         >
