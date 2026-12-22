@@ -118,7 +118,7 @@ check('sumário interno discreto com seções reais e ativa identificável',
 check('sumário não repete as abas da Biblioteca (sem Minha leitura/Favoritos)',
   !view.includes('Minha leitura') && modulo.includes("rotulo: 'Livros da Bíblia'"));
 check('sem manchete/faixa duplicada da casca na aba Livros',
-  modulo.includes("aba === 'livros' ? null") && !modulo.includes('imgRevistaLivros'));
+  modulo.includes("aba === 'livros' || aba === 'comentarios' ? null") && !modulo.includes('imgRevistaLivros'));
 
 /* --- busca com limpar e teclado --- */
 check('busca com limpar e Esc (campo da casa)', buscaInput.includes('Limpar pesquisa') && buscaInput.includes("event.key === 'Escape'") && view.includes('<DaletSearchInput'));
