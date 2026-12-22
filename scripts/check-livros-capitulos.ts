@@ -23,7 +23,9 @@ import {
   CHAVE_FILTROS_LIVROS,
   continuarLendo,
   favoritosRecentes,
+  destinoFerramentaDoLivro,
   destinoLeitorDoLivro,
+  ferramentasDoCapitulo,
   FILTROS_LIVROS_PADRAO,
   filtrarLivros,
   indicadoresLivros,
@@ -218,4 +220,35 @@ check('continuar e favoritos abrem na tradução escolhida, com versículo',
 check('sem duplicar Minha leitura/Histórico completos nesta página',
   !view.includes('Minha leitura') && view.includes('Continuar lendo'));
 
-console.log(`\n${passed} provas de Livros e capítulos (Lotes 1–3) verdes.`);
+/* --- Lote 4: ferramentas do Modo Estudo --- */
+const registro = ler('src/dalet/workspace/workspaceRegistro.ts');
+const idsRegistro = new Set(
+  [...registro.matchAll(/id: '([^']+)'/g)].map((m) => m[1]),
+);
+const ferramentasGen = ferramentasDoCapitulo(genesis);
+const joao = BIBLIOTECA_BOOKS.find((l) => l.name === 'João')!;
+check('ferramentas do capítulo são só ids reais do registro',
+  ferramentasGen.length >= 14 &&
+  ferramentasGen.every((f) => idsRegistro.has(f.id)) &&
+  new Set(ferramentasGen.map((f) => f.id)).size === ferramentasGen.length);
+check('léxico acompanha o testamento (hebraico AT, grego NT)',
+  ferramentasGen.some((f) => f.id === 'catalogo:lexico-hebraico') &&
+  ferramentasDoCapitulo(joao).some((f) => f.id === 'catalogo:lexico-grego'));
+check('cobertura parcial declarada (Resumo e Chave), ficha honesta',
+  ferramentasGen.find((f) => f.id === 'ferramenta:resumo-livro')?.nota?.includes('parcial') === true &&
+  ferramentasGen.find((f) => f.id === 'ferramenta:chave-exegetica')?.nota?.includes('parcial') === true &&
+  ferramentasGen.find((f) => f.id === 'catalogo:ficha-palavra')?.nota?.includes('clicar numa palavra') === true);
+const destinoFerr = destinoFerramentaDoLivro(genesis, 12, 'catalogo:interlinear', 'CVC');
+check('destino da ferramenta carrega livro, capítulo e tradução',
+  destinoFerr.tipo === 'ferramenta-estudo' && destinoFerr.bookId === 'gen' &&
+  destinoFerr.chapter === 12 && destinoFerr.edition === 'CVC' &&
+  destinoFerr.ferramentaId === 'catalogo:interlinear');
+check('ferramentas só no Estudo; Simples mantém toque que abre o Leitor',
+  interno.includes('modoEstudo && onAbrirFerramenta') &&
+  interno.includes('setCapituloEstudo(capitulo)') &&
+  interno.includes('onAbrirCapitulo(livro, capitulo)') &&
+  view.includes("modoEstudo={modo === 'estudo'}"));
+check('página de livros continua sem importar o ambiente de painéis',
+  !/from '[^']*workspace/i.test(view) && !/from '[^']*workspace/i.test(interno));
+
+console.log(`\n${passed} provas de Livros e capítulos (Lotes 1–4) verdes.`);
