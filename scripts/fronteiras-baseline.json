@@ -48,7 +48,7 @@
     "feature->feature: src/dalet/assistant/verifiableSourcesRetriever.ts -> src/dalet/archaeology/archaeologyProvider",
     "feature->feature: src/dalet/assistant/verifiableSourcesRetriever.ts -> src/dalet/chronology/chronologyProvider",
     "feature->feature: src/dalet/assistant/verifiableSourcesRetriever.ts -> src/dalet/civilizations/civilizationProvider",
-    "feature->feature: src/dalet/assistant/verifiableSourcesRetriever.ts -> src/dalet/commentary-library/commentaryProvider",
+    "feature->feature: src/dalet/assistant/verifiableSourcesRetriever.ts -> src/dalet/biblioteca/comentarios-acervo/commentaryProvider",
     "feature->feature: src/dalet/assistant/verifiableSourcesRetriever.ts -> src/dalet/cross-references/crossRefProvider",
     "feature->feature: src/dalet/assistant/verifiableSourcesRetriever.ts -> src/dalet/genealogies/genealogyProvider",
     "feature->feature: src/dalet/assistant/verifiableSourcesRetriever.ts -> src/dalet/greek-lexicon/lexiconProvider",
