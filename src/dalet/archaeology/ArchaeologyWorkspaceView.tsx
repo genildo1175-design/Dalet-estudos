@@ -16,6 +16,8 @@ import type {
   ArchaeologyHostBridge,
   ArchaeologyPagedResult,
   ArchaeologyRegionFilter,
+  ArchaeologyRelationFilter,
+  ArchaeologySortOrder,
   ArchaeologyTestamentScope,
 } from './contracts';
 
@@ -58,6 +60,30 @@ const CATEGORY_OPTIONS: Array<{ id: ArchaeologyArtifactCategory; label: string }
 
 const PAGE_SIZE = 6;
 
+const RELATION_OPTIONS: Array<{ id: ArchaeologyRelationFilter; label: string }> = [
+  { id: 'todas', label: 'Toda relação bíblica' },
+  { id: 'direto', label: 'Relação direta' },
+  { id: 'convergente', label: 'Convergente' },
+  { id: 'contextual', label: 'Contextual' },
+];
+
+/** Indicadores calculados do acervo real — nenhum número fictício. */
+function indicadoresDoAcervo() {
+  const catalogo = ARCHAEOLOGY_CATALOG;
+  const contar = (fn: (item: (typeof catalogo)[number]) => boolean) =>
+    catalogo.filter(fn).length;
+  return [
+    { rotulo: 'Registros documentados', valor: catalogo.length },
+    { rotulo: 'Inscrições', valor: contar((i) => i.category === 'inscricao') },
+    { rotulo: 'Manuscritos', valor: contar((i) => i.category === 'manuscrito') },
+    { rotulo: 'Monumentos e ruínas', valor: contar((i) => i.category === 'monumento' || i.category === 'ruina') },
+    { rotulo: 'Cerâmica, moeda e objetos', valor: contar((i) => ['ceramica', 'moeda', 'objeto'].includes(i.category)) },
+    { rotulo: 'Antigo Testamento', valor: contar((i) => i.testament === 'AT') },
+    { rotulo: 'Novo Testamento', valor: contar((i) => i.testament === 'NT') },
+    { rotulo: 'Com fotografia licenciada', valor: contar((i) => i.imageCredit.status === 'licenciada') },
+  ];
+}
+
 export function ArchaeologyWorkspaceView({
   provider,
   hostBridge,
@@ -68,6 +94,8 @@ export function ArchaeologyWorkspaceView({
   const [testament, setTestament] = useState<ArchaeologyTestamentScope>('todos');
   const [region, setRegion] = useState<ArchaeologyRegionFilter>('todas');
   const [category, setCategory] = useState<ArchaeologyArtifactCategory>('todos');
+  const [relation, setRelation] = useState<ArchaeologyRelationFilter>('todas');
+  const [sort, setSort] = useState<ArchaeologySortOrder>('datacao');
   const [page, setPage] = useState(1);
 
   const [result, setResult] = useState<ArchaeologyPagedResult>({
@@ -98,6 +126,8 @@ export function ArchaeologyWorkspaceView({
         testament,
         region,
         category,
+        relation,
+        sort,
         page,
         pageSize: PAGE_SIZE,
       })
@@ -118,7 +148,7 @@ export function ArchaeologyWorkspaceView({
     return () => {
       cancelled = true;
     };
-  }, [category, page, provider, region, searchQuery, selectedArtifact, testament]);
+  }, [category, page, provider, region, relation, searchQuery, selectedArtifact, sort, testament]);
 
   const handleSelectTestament = useCallback((value: ArchaeologyTestamentScope) => {
     setTestament(value);
@@ -156,6 +186,7 @@ export function ArchaeologyWorkspaceView({
     setTestament('todos');
     setRegion('todas');
     setCategory('todos');
+    setRelation('todas');
     setPage(1);
     handleSelectArtifact(alvo);
   }, [initialDestino, destinoRequestNonce, handleSelectArtifact]);
@@ -174,9 +205,11 @@ export function ArchaeologyWorkspaceView({
       />
       <SumarioInterno
         itens={[
+          { id: 'arqueologia-visao', rotulo: 'Visão geral' },
           { id: 'arqueologia-acervo', rotulo: 'Acervo e filtros' },
           { id: 'arqueologia-linha', rotulo: 'Linha histórica' },
           { id: 'arqueologia-catalogo', rotulo: 'Catálogo' },
+          { id: 'arqueologia-metodo', rotulo: 'Método e fontes' },
         ]}
       />
       <div className="border-t border-[var(--dalet-border)] pt-5">
@@ -187,6 +220,50 @@ export function ArchaeologyWorkspaceView({
           titulo="O que a terra guardou do mundo da Bíblia"
         />
       </div>
+      <section id="arqueologia-visao" className="scroll-mt-24 space-y-4">
+        <div className="space-y-2">
+          <h2 className="font-dalet-display text-2xl font-semibold text-[#1D2618] dark:text-[#F0EDE4]">
+            Visão geral
+          </h2>
+          <p className="max-w-3xl text-sm leading-relaxed text-[#5C6458] dark:text-[#C2C7C0]">
+            A arqueologia bíblica estuda a cultura material do mundo das Escrituras —
+            inscrições, manuscritos, cerâmica, moedas, monumentos e cidades escavadas.
+            Cada ficha separa evidência material, informação histórica, relação bíblica,
+            interpretação acadêmica, hipótese e limites do que se pode afirmar.
+          </p>
+        </div>
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-[#E6E4DC] bg-[#E6E4DC] dark:border-[#323B36] dark:bg-[#323B36] sm:grid-cols-4">
+          {indicadoresDoAcervo().map((ind) => (
+            <div key={ind.rotulo} className="bg-white px-4 py-3 dark:bg-[#1D2320]">
+              <dd className="font-dalet-display text-2xl font-semibold tabular-nums text-[#2C3B24] dark:text-[#DFB85C]">
+                {ind.valor}
+              </dd>
+              <dt className="text-[11px] uppercase tracking-[0.12em] text-[#5C6458] dark:text-[#9AA39C]">
+                {ind.rotulo}
+              </dt>
+            </div>
+          ))}
+        </dl>
+        <div className="space-y-2">
+          <h3 className="text-xs font-mono uppercase tracking-[0.14em] text-[#5C6458] dark:text-[#9AA39C]">
+            Destaques do acervo
+          </h3>
+          <div className="flex flex-wrap gap-1.5">
+            {ARCHAEOLOGY_CATALOG.filter((i) => i.relationDegree === 'direto')
+              .slice(0, 8)
+              .map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleSelectArtifact(item)}
+                  className="rounded-md border border-[#E0DDD3] bg-white px-2.5 py-1 text-xs font-medium text-[#2C3B24] hover:border-[#A6843E] dark:border-[#3A453F] dark:bg-[#242B27] dark:text-[#F0EDE4] dark:hover:border-[#DFB85C]"
+                >
+                  {item.title}
+                </button>
+              ))}
+          </div>
+        </div>
+      </section>
       <header
         id="arqueologia-acervo"
         className="scroll-mt-24 space-y-4 rounded-xl border border-[#E6E4DC] bg-white p-5 shadow-sm dark:border-[#323B36] dark:bg-[#1D2320] sm:p-6"
@@ -277,6 +354,46 @@ export function ArchaeologyWorkspaceView({
               );
             })}
           </div>
+
+          <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#F0EEE6] dark:border-[#323B36]">
+            <span className="text-xs font-medium text-[#5C6458] mr-1 dark:text-[#9AA39C]">
+              Relação bíblica:
+            </span>
+            {RELATION_OPTIONS.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => { setRelation(opt.id); setPage(1); }}
+                className={`px-2.5 py-1 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 ${
+                  relation === opt.id
+                    ? 'bg-[#2C3B24] text-[#F5F5F0] border-[#2C3B24] dark:bg-[#6BC2B2] dark:text-[#131715] dark:border-[#6BC2B2]'
+                    : 'bg-[#FAFAF7] text-[#5C6458] border-[#E0DDD3] hover:border-[#2C3B24]/40 dark:bg-[#242B27] dark:text-[#C2C7C0] dark:border-[#3A453F] dark:hover:border-[#6BC2B2]'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+            <span className="text-xs font-medium text-[#5C6458] ml-3 mr-1 dark:text-[#9AA39C]">
+              Ordenar:
+            </span>
+            {([
+              { id: 'datacao', label: 'Datação' },
+              { id: 'nome', label: 'Nome' },
+            ] as Array<{ id: ArchaeologySortOrder; label: string }>).map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => { setSort(opt.id); setPage(1); }}
+                className={`px-2.5 py-1 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 ${
+                  sort === opt.id
+                    ? 'bg-[#A6843E]/15 text-[#2C3B24] border-[#A6843E] dark:bg-[#DFB85C]/20 dark:text-[#DFB85C] dark:border-[#DFB85C]'
+                    : 'bg-white text-[#5C6458] border-[#E0DDD3] hover:border-[#A6843E]/60 dark:bg-[#242B27] dark:text-[#C2C7C0] dark:border-[#3A453F] dark:hover:border-[#DFB85C]'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
         </div>
       </header>
 
@@ -318,6 +435,7 @@ export function ArchaeologyWorkspaceView({
                   setTestament('todos');
                   setRegion('todas');
                   setCategory('todos');
+                  setRelation('todas');
                   setPage(1);
                 }}
                 className="mt-2 px-4 py-2 text-xs font-medium rounded-md bg-[#2C3B24] text-[#F5F5F0] dark:bg-[#6BC2B2] dark:text-[#131715]"
@@ -451,6 +569,33 @@ export function ArchaeologyWorkspaceView({
           />
         </DaletBottomSheet>
       </div>
+
+      <section
+        id="arqueologia-metodo"
+        className="scroll-mt-24 space-y-3 border-t border-[var(--dalet-border)] pt-5"
+      >
+        <h2 className="font-dalet-display text-2xl font-semibold text-[#1D2618] dark:text-[#F0EDE4]">
+          Método e fontes
+        </h2>
+        <div className="grid gap-4 text-sm leading-relaxed text-[#5C6458] dark:text-[#C2C7C0] sm:grid-cols-3">
+          <p>
+            <strong className="text-[#2C3B24] dark:text-[#F0EDE4]">Evidência antes de conclusão.</strong>{' '}
+            Cada registro distingue o objeto documentado, o que fontes antigas registram,
+            a relação com o texto bíblico e o que segue hipótese ou debate.
+          </p>
+          <p>
+            <strong className="text-[#2C3B24] dark:text-[#F0EDE4]">Imagem com procedência.</strong>{' '}
+            Fotografia só entra com licença conferida e crédito na ficha. Sem licença
+            segura, a placa editorial declara a ausência — ilustração gerada nunca é
+            apresentada como foto do achado.
+          </p>
+          <p>
+            <strong className="text-[#2C3B24] dark:text-[#F0EDE4]">Fontes verificáveis.</strong>{' '}
+            As referências científicas de cada ficha são reais e conferíveis; datação
+            aproximada aparece como faixa, e controvérsia relevante não é escondida.
+          </p>
+        </div>
+      </section>
     </div>
   );
 }
