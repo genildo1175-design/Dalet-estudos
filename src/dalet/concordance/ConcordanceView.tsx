@@ -38,6 +38,7 @@ import type {
   ConcordanceSortBy,
   ConcordanceTestamentFilter,
 } from './contracts';
+import { SumarioRevista } from '../ui/SumarioRevista';
 
 export interface ConcordanceViewProps {
   books: ConcordanceBookOption[];
@@ -54,6 +55,13 @@ export interface ConcordanceViewProps {
   initialBookId?: string;
   initialChapter?: number;
   initialVerse?: number | null;
+  /**
+   * Página cheia no padrão revista Genealogias (22 dez 2026):
+   * barra de sumário escura + manchete DALET | página. No painel
+   * estreito do Workspace fica desligado e a view mantém o
+   * cabeçalho enxuto de sempre.
+   */
+  aberturaRevista?: boolean;
 }
 
 const MATCH_MODES: {
@@ -163,6 +171,7 @@ export function ConcordanceView({
   initialBookId,
   initialChapter,
   initialVerse,
+  aberturaRevista = false,
 }: ConcordanceViewProps) {
   const [term, setTerm] = useState(initialTerm ?? '');
   // Casamento e ordenação lembrados; termo/código semeado por outra
@@ -464,23 +473,44 @@ export function ConcordanceView({
   };
 
   return (
-    <div className="@container min-w-0 space-y-6">
-      {/* Cabeçalho editorial do módulo */}
-      <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6">
+    <div
+      className={
+        aberturaRevista
+          ? '@container mx-auto w-full max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6 min-w-0 overflow-x-hidden pb-8'
+          : '@container min-w-0 space-y-6'
+      }
+    >
+      {aberturaRevista && (
+        <SumarioRevista
+          rotulo="DALET | CONCORDÂNCIA BÍBLICA"
+          titulo="DALET | CONCORDÂNCIA BÍBLICA"
+          chamada="Localize ocorrências exatas, expressões, lemas em hebraico ou grego e referências por livro, capítulo e versículo, com consulta paginada e resultados salvos neste aparelho."
+          itens={[
+            { id: 'concordancia-busca', rotulo: 'Busca na concordância' },
+            { id: 'concordancia-resultados', rotulo: 'Ocorrências' },
+            { id: 'concordancia-historico', rotulo: 'Histórico de concordância' },
+          ]}
+        />
+      )}
+
+      {/* Controles de busca (no painel, com o cabeçalho enxuto) */}
+      <section id="concordancia-busca" className="scroll-mt-24 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--dalet-border)] pb-4">
-          <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold)]">
-              Pesquisa Lexical & Textual
-            </p>
-            <h2 className="dalet-serif mt-1 text-2xl font-semibold text-[var(--dalet-text)]">
-              Concordância Bíblica
-            </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-[var(--dalet-text-muted)]">
-              Localize ocorrências exatas, expressões, lemas em hebraico ou grego e
-              referências por livro, capítulo e versículo com consulta paginada,
-              resultados salvos neste aparelho.
-            </p>
-          </div>
+          {!aberturaRevista && (
+            <div className="max-w-2xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold)]">
+                Pesquisa Lexical & Textual
+              </p>
+              <h2 className="dalet-serif mt-1 text-2xl font-semibold text-[var(--dalet-text)]">
+                Concordância Bíblica
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--dalet-text-muted)]">
+                Localize ocorrências exatas, expressões, lemas em hebraico ou grego e
+                referências por livro, capítulo e versículo com consulta paginada,
+                resultados salvos neste aparelho.
+              </p>
+            </div>
+          )}
 
           <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--dalet-text-muted)]">
             <span className="inline-flex items-center gap-1.5">
@@ -746,7 +776,7 @@ export function ConcordanceView({
 
       {/* Área principal de resultados + histórico lateral */}
       <div className="grid min-w-0 grid-cols-1 gap-6 @[900px]:grid-cols-12">
-        <div className="min-w-0 space-y-4 @[900px]:col-span-8">
+        <div id="concordancia-resultados" className="scroll-mt-24 min-w-0 space-y-4 @[900px]:col-span-8">
           {/* Barra de sumário e contagem */}
           {response && (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 py-3 text-xs">
@@ -1033,7 +1063,7 @@ export function ConcordanceView({
         </div>
 
         {/* Coluna lateral: Histórico de pesquisas */}
-        <aside className="@[900px]:col-span-4">
+        <aside id="concordancia-historico" className="scroll-mt-24 @[900px]:col-span-4">
           <div className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5">
             <div className="flex items-center justify-between gap-2 border-b border-[var(--dalet-border)] pb-3">
               <div className="flex items-center gap-2">
