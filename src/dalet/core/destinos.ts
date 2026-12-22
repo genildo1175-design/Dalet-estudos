@@ -28,6 +28,7 @@ export type DaletDestino =
   | { tipo: 'item-biblioteca'; id: string }
   | { tipo: 'leitura'; colecao?: string }
   | { tipo: 'livros' }
+  | { tipo: 'comentarios'; authorId?: string; bookId?: string; chapter?: number; verse?: number }
   | { tipo: 'minha-leitura' }
   | { tipo: 'favoritos' }
   | { tipo: 'historico' }
@@ -79,6 +80,14 @@ export const abrirEstudoSalvo = (id: string): DaletDestino => ({ tipo: 'estudo',
 export const abrirItemBiblioteca = (id: string): DaletDestino => ({ tipo: 'item-biblioteca', id });
 export const abrirLeitura = (colecao?: string): DaletDestino => ({ tipo: 'leitura', colecao });
 export const abrirLivros = (): DaletDestino => ({ tipo: 'livros' });
+/** Aba Comentários da Biblioteca (Lote 2 das seis páginas): autor e
+ *  referência opcionais para busca/menu abrirem no ponto certo. */
+export const abrirComentarios = (
+  authorId?: string,
+  bookId?: string,
+  chapter?: number,
+  verse?: number,
+): DaletDestino => ({ tipo: 'comentarios', authorId, bookId, chapter, verse });
 export const abrirMinhaLeitura = (): DaletDestino => ({ tipo: 'minha-leitura' });
 export const abrirFavoritos = (): DaletDestino => ({ tipo: 'favoritos' });
 export const abrirHistorico = (): DaletDestino => ({ tipo: 'historico' });
@@ -116,6 +125,8 @@ export function encodeDestino(destino: DaletDestino | null | undefined): string 
     case 'item-biblioteca': return `item:${destino.id}`;
     case 'leitura': return destino.colecao ? `ler:${destino.colecao}` : 'ler';
     case 'livros': return 'livros';
+    case 'comentarios':
+      return `comentarios:${destino.authorId ?? ''}:${destino.bookId ?? ''}:${destino.chapter ?? 0}:${destino.verse ?? 0}`;
     case 'minha-leitura': return 'minha-leitura';
     case 'favoritos': return 'favoritos';
     case 'historico': return 'historico';
@@ -153,6 +164,7 @@ export function decodeDestinoLegado(
   const valor = texto.trim();
   if (valor === 'ler') return abrirLeitura();
   if (valor === 'livros') return abrirLivros();
+  if (valor === 'comentarios') return abrirComentarios();
   if (valor === 'minha-leitura') return abrirMinhaLeitura();
   if (valor === 'favoritos') return abrirFavoritos();
   if (valor === 'historico') return abrirHistorico();
@@ -192,6 +204,15 @@ export function decodeDestinoLegado(
       if (!bookId || chapter === null) return null;
       if (!/^(leitor|(ferramenta|catalogo):[a-z-]+)$/.test(ferramentaId ?? '')) return null;
       return abrirFerramentaEstudo(ferramentaId, bookId, chapter, Number(vers) || undefined, edicao === 'CVC' ? 'CVC' : 'ARC');
+    }
+    case 'comentarios': {
+      const [authorId, bookId, cap, vers] = resto.split(':');
+      return abrirComentarios(
+        authorId || undefined,
+        bookId || undefined,
+        inteiroPositivo(cap) ?? undefined,
+        Number(vers) || undefined,
+      );
     }
     case 'strong':
       return /^[HG]\d+$/i.test(resto.trim()) ? abrirStrong(resto.trim()) : null;
