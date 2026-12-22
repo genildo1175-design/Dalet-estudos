@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import type { DaletDestino } from '../core/destinos';
 import { oneOf, usePersistedState } from '../core/usePersistedState';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
+import { BannerRevista, CabecalhoRevista } from '../ui/CabecalhoRevista';
+import { SumarioInterno } from '../ui/SumarioInterno';
+import IMG_OFERTAS from '../../assets/images/genealogias/caim-abel-ofertas.webp';
 import { SymbolConnectionNetwork } from './SymbolConnectionNetwork';
 import { SymbolDossierPanel } from './SymbolDossierPanel';
 import { getSymbolById } from './symbolismProvider';
@@ -97,60 +100,43 @@ export function SymbolismWorkspaceView({
 
   return (
     <div className="mx-auto max-w-[1440px] space-y-5 px-4 py-6 sm:px-6 lg:px-8">
-      {/* Cabeçalho do micronúcleo */}
+      {/* Padrão revista Genealogias (22 dez 2026): o sumário
+          único é também a troca de vista — sem botões duplicados. */}
+      <CabecalhoRevista
+        titulo="DALET | SIMBOLISMO"
+        chamada="Símbolos, imagens, números e padrões de Gênesis a Apocalipse — o que o texto identifica, o que é padrão interpretativo e o que é especulação, sem significado fixo para toda ocorrência."
+      />
+      <SumarioInterno
+        secaoAtiva={viewMode}
+        acompanharRolagem={false}
+        itens={[
+          {
+            id: 'rede',
+            rotulo: 'Rede e arco Gênesis–Apocalipse',
+            onSelecionar: () => setViewMode('rede'),
+          },
+          {
+            id: 'catalogo',
+            rotulo: `Catálogo e paralelos (${items.length})`,
+            onSelecionar: () => setViewMode('catalogo'),
+          },
+          {
+            id: 'interpretacoes',
+            rotulo: 'Critério e leituras',
+            onSelecionar: () => setViewMode('interpretacoes'),
+          },
+        ]}
+      />
+      <div className="border-t border-[var(--dalet-border)] pt-5">
+        <BannerRevista
+          imagem={IMG_OFERTAS}
+          imagemAlt="As ofertas de Caim e Abel"
+          selo="Investigação simbólica, numérica e tipológica"
+          titulo="As imagens que a Bíblia repete e aprofunda"
+        />
+      </div>
       <header className="rounded-xl border border-[#E5E3DC] bg-white p-5 sm:p-6 dark:border-[#323B36] dark:bg-[#1D2320]">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A6843E] dark:text-[#DFB85C]">
-              Investigação simbólica, numérica e tipológica
-            </p>
-            <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-[#1E241C] dark:text-[#F0EDE4]">
-              Simbolismo e Tipologia Bíblica
-            </h1>
-            <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-[#52564E] dark:text-[#C2C7C0]">
-              Investigação de símbolos, imagens, números e padrões de Gênesis até Apocalipse —
-              distinguindo simbolismo explicitamente identificado pelo texto, padrões interpretativos
-              e especulações, sem atribuir significado simbólico fixo a toda ocorrência.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => setViewMode('rede')}
-              className={`whitespace-nowrap shrink-0 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                viewMode === 'rede'
-                  ? 'border-[#2C3B24] bg-[#2C3B24] text-white dark:border-[#6BC2B2] dark:bg-[#6BC2B2] dark:text-[#131715]'
-                  : 'border-[#DCD8CD] bg-[#FAF9F5] text-[#2C3B24] hover:border-[#A6843E] dark:border-[#3A453F] dark:bg-[#242B27] dark:text-[#C2C7C0] dark:hover:border-[#DFB85C]'
-              }`}
-            >
-              Rede Visual &amp; Arco Gênesis–Apocalipse
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('catalogo')}
-              className={`whitespace-nowrap shrink-0 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                viewMode === 'catalogo'
-                  ? 'border-[#1A524F] bg-[#1A524F] text-white dark:border-[#6BC2B2] dark:bg-[#6BC2B2] dark:text-[#131715]'
-                  : 'border-[#DCD8CD] bg-[#FAF9F5] text-[#1A524F] hover:border-[#1A524F] dark:border-[#3A453F] dark:bg-[#242B27] dark:text-[#82D0C2] dark:hover:border-[#6BC2B2]'
-              }`}
-            >
-              Catálogo &amp; Paralelos ({items.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('interpretacoes')}
-              className={`whitespace-nowrap shrink-0 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                viewMode === 'interpretacoes'
-                  ? 'border-[#A6843E] bg-[#A6843E] text-white dark:border-[#DFB85C] dark:bg-[#DFB85C] dark:text-[#141816]'
-                  : 'border-[#DCD8CD] bg-[#FAF9F5] text-[#8C6D2E] hover:border-[#A6843E] dark:border-[#3A453F] dark:bg-[#242B27] dark:text-[#DFB85C] dark:hover:border-[#DFB85C]'
-              }`}
-            >
-              Critério Epistêmico &amp; Leituras
-            </button>
-          </div>
-        </div>
-
+        <h2 className="font-dalet-display text-2xl font-semibold text-[#1E241C] dark:text-[#F0EDE4]">Pesquisa e categorias</h2>
         {/* Pesquisa dupla: símbolo/termo + número bíblico */}
         <div className="mt-5 grid grid-cols-1 gap-3 lg:grid-cols-12">
           <div className="lg:col-span-6">
@@ -167,7 +153,7 @@ export function SymbolismWorkspaceView({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Ex.: luz, cordeiro, serpente, tabernáculo, Hebreus, Apocalipse..."
-                className="w-full rounded-lg border border-[#DCD8CD] bg-[#FAF9F5] px-3.5 py-2.5 text-sm text-[#1E241C] placeholder:text-[#8A8D84] focus:border-[#1A524F] focus:bg-white focus:outline-none dark:border-[#424E47] dark:bg-[#161B18] dark:text-[#F0EDE4] dark:placeholder:text-[#8A948D] dark:focus:border-[#6BC2B2] dark:focus:bg-[#1D2320]"
+                className="w-full rounded-lg border border-[#DCD8CD] bg-[#FAF9F5] px-3.5 py-2.5 text-sm text-[#1E241C] placeholder:text-[#8A8D84] focus:border-[#2C3B24] focus:bg-white focus:outline-none dark:border-[#424E47] dark:bg-[#161B18] dark:text-[#F0EDE4] dark:placeholder:text-[#8A948D] dark:focus:border-[#6BC2B2] dark:focus:bg-[#1D2320]"
               />
               {searchQuery && (
                 <button
@@ -196,7 +182,7 @@ export function SymbolismWorkspaceView({
                 value={numberQuery}
                 onChange={(e) => setNumberQuery(e.target.value)}
                 placeholder="Ex.: 7, 12, 40, 666"
-                className="w-40 rounded-lg border border-[#DCD8CD] bg-[#FAF9F5] px-3 py-2 font-mono text-sm tabular-nums text-[#1E241C] placeholder:text-[#8A8D84] focus:border-[#1A524F] focus:bg-white focus:outline-none dark:border-[#424E47] dark:bg-[#161B18] dark:text-[#F0EDE4] dark:placeholder:text-[#8A948D] dark:focus:border-[#6BC2B2] dark:focus:bg-[#1D2320]"
+                className="w-40 rounded-lg border border-[#DCD8CD] bg-[#FAF9F5] px-3 py-2 font-mono text-sm tabular-nums text-[#1E241C] placeholder:text-[#8A8D84] focus:border-[#2C3B24] focus:bg-white focus:outline-none dark:border-[#424E47] dark:bg-[#161B18] dark:text-[#F0EDE4] dark:placeholder:text-[#8A948D] dark:focus:border-[#6BC2B2] dark:focus:bg-[#1D2320]"
               />
               <div className="flex flex-wrap gap-1.5">
                 {QUICK_NUMBERS.map((num) => {
@@ -210,8 +196,8 @@ export function SymbolismWorkspaceView({
                       }
                       className={`whitespace-nowrap rounded-md border px-2.5 py-1.5 font-mono text-xs font-semibold tabular-nums transition-colors cursor-pointer ${
                         active
-                          ? 'border-[#1A524F] bg-[#1A524F] text-white dark:border-[#6BC2B2] dark:bg-[#6BC2B2] dark:text-[#131715]'
-                          : 'border-[#DCD8CD] bg-[#FAF9F5] text-[#2C3B24] hover:border-[#1A524F] dark:border-[#3A453F] dark:bg-[#242B27] dark:text-[#82D0C2] dark:hover:border-[#6BC2B2]'
+                          ? 'border-[#2C3B24] bg-[#2C3B24] text-white dark:border-[#6BC2B2] dark:bg-[#6BC2B2] dark:text-[#131715]'
+                          : 'border-[#DCD8CD] bg-[#FAF9F5] text-[#2C3B24] hover:border-[#2C3B24] dark:border-[#3A453F] dark:bg-[#242B27] dark:text-[#DFB85C] dark:hover:border-[#6BC2B2]'
                       }`}
                     >
                       {num}
@@ -264,8 +250,8 @@ export function SymbolismWorkspaceView({
                   onClick={() => setCategory(cat.id)}
                   className={`whitespace-nowrap rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                     active
-                      ? 'border-[#1A524F] bg-[#1A524F] text-white dark:border-[#6BC2B2] dark:bg-[#6BC2B2] dark:text-[#131715]'
-                      : 'border-[#DCD8CD] bg-[#FAF9F5] text-[#383C34] hover:border-[#1A524F] dark:border-[#3A453F] dark:bg-[#242B27] dark:text-[#C2C7C0] dark:hover:border-[#6BC2B2]'
+                      ? 'border-[#2C3B24] bg-[#2C3B24] text-white dark:border-[#6BC2B2] dark:bg-[#6BC2B2] dark:text-[#131715]'
+                      : 'border-[#DCD8CD] bg-[#FAF9F5] text-[#383C34] hover:border-[#2C3B24] dark:border-[#3A453F] dark:bg-[#242B27] dark:text-[#C2C7C0] dark:hover:border-[#6BC2B2]'
                   }`}
                 >
                   {cat.label}
@@ -287,7 +273,7 @@ export function SymbolismWorkspaceView({
           {items.length > 0 && viewMode === 'rede' && (
             <section className="rounded-xl border border-[#E5E3DC] bg-white p-4 dark:border-[#323B36] dark:bg-[#1D2320]">
               <div className="flex items-center justify-between gap-2 mb-2.5">
-                <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#2C3B24] dark:text-[#82D0C2]">
+                <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#2C3B24] dark:text-[#DFB85C]">
                   Símbolos e Números Filtrados
                 </h2>
                 <span className="text-xs text-[#6B6F66] dark:text-[#9AA39C]">
@@ -345,7 +331,7 @@ export function SymbolismWorkspaceView({
                   setNumberQuery('');
                   setCategory('todas');
                 }}
-                className="mt-3 rounded-lg border border-[#1A524F] bg-[#1A524F] px-4 py-2 text-xs font-semibold text-white cursor-pointer dark:border-[#6BC2B2] dark:bg-[#6BC2B2] dark:text-[#131715]"
+                className="mt-3 rounded-lg border border-[#2C3B24] bg-[#2C3B24] px-4 py-2 text-xs font-semibold text-white cursor-pointer dark:border-[#6BC2B2] dark:bg-[#6BC2B2] dark:text-[#131715]"
               >
                 Restaurar todas as 17 categorias
               </button>
@@ -386,7 +372,7 @@ export function SymbolismWorkspaceView({
                         className={`whitespace-nowrap shrink-0 rounded-lg border px-3 py-1.5 text-xs font-semibold cursor-pointer ${
                           isSelected
                             ? 'border-[#2C3B24] bg-[#2C3B24] text-white dark:border-[#6BC2B2] dark:bg-[#6BC2B2] dark:text-[#131715]'
-                            : 'border-[#DCD8CD] bg-[#FAF9F5] text-[#2C3B24] hover:border-[#A6843E] dark:border-[#3A453F] dark:bg-[#242B27] dark:text-[#82D0C2] dark:hover:border-[#DFB85C]'
+                            : 'border-[#DCD8CD] bg-[#FAF9F5] text-[#2C3B24] hover:border-[#A6843E] dark:border-[#3A453F] dark:bg-[#242B27] dark:text-[#DFB85C] dark:hover:border-[#DFB85C]'
                         }`}
                       >
                         {isSelected ? 'Ficha Aberta' : 'Abrir Ficha & Rede'}
@@ -399,7 +385,7 @@ export function SymbolismWorkspaceView({
 
                     <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                       <div className="rounded-lg border border-[#D4E2DC] bg-[#F4F9F6] p-2.5 dark:border-[#314A43] dark:bg-[#192824]">
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#1A524F] dark:text-[#6BC2B2]">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#2C3B24] dark:text-[#6BC2B2]">
                           Explícito no Texto
                         </p>
                         <p className="mt-1 line-clamp-3 text-xs text-[#25312D] dark:text-[#CDE0D9]">
@@ -468,7 +454,7 @@ export function SymbolismWorkspaceView({
 
                       <div className="mt-2.5 grid grid-cols-1 gap-2.5 md:grid-cols-3">
                         <div className="rounded-lg border border-[#D4E2DC] bg-white p-2.5 text-xs dark:border-[#314A43] dark:bg-[#19221E]">
-                          <p className="font-semibold text-[#1A524F] dark:text-[#6BC2B2]">
+                          <p className="font-semibold text-[#2C3B24] dark:text-[#6BC2B2]">
                             Texto Explícito
                           </p>
                           <p className="mt-1 leading-relaxed text-[#383C34] dark:text-[#D5DAD2]">
