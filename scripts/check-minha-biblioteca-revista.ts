@@ -74,7 +74,7 @@ check('imagem decorativa com queda honesta se falhar', cabecalho.includes('alt="
 check('peças novas sem armazenamento, rede ou navegação', !/localStorage|sessionStorage|fetch\(|onNavigate|setItem/.test(cabecalho + css));
 check('buscas seguem ao digitar, mesmos campos', favoritos.includes('placeholder="Ex.: Romanos 8, fé, promessas"') && historico.includes('placeholder="Referência, leitura, termo buscado…"') && notas.includes('placeholder="Buscar no caderno..."'));
 check('nível unificado e cópia de segurança nas quatro páginas', [favoritos, historico, minhaLeitura, notas].every((t) => t.includes('SeletorNivelMinhaBiblioteca') && t.includes('CopiaSegurancaMinhaBiblioteca')));
-check('destinos preservados (Leitor e abas)', favoritos.includes("onNavigateModule('leitura-biblica')") && minhaLeitura.includes("onNavigateModule('leitura-biblica')") && biblioteca.includes("onNavigateModule('biblioteca-comentarios')"));
+check('destinos preservados (Leitor e abas)', favoritos.includes("onNavigateModule('leitura-biblica')") && minhaLeitura.includes("onNavigateModule('leitura-biblica')") && biblioteca.includes('<ComentariosBibliotecaView'));
 check('título dos cartões serifado nas três listas', favoritos.includes('font-dalet-display text-lg') && historico.includes('font-dalet-display text-lg') && notas.includes('font-dalet-display text-lg'));
 for (const core of [
   'src/App.tsx',
