@@ -52,7 +52,7 @@ type AbaBiblioteca = 'ler' | 'livros' | 'minha-leitura' | 'favoritos' | 'histori
 
 type RotaInterna =
   | { tipo: 'vitrine' }
-  | { tipo: 'colecao'; colecaoId: BibliotecaColecaoId }
+  | { tipo: 'colecao'; colecaoId: BibliotecaColecaoId; filtroInicial?: string }
   | { tipo: 'item'; item: BibliotecaItem; de: RotaInterna }
   | { tipo: 'leitura'; item: BibliotecaItem; de: RotaInterna };
 
@@ -95,11 +95,14 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
     };
   }, [aba, itens]);
 
-  const abrirColecao = useCallback((colecaoId: BibliotecaColecaoId) => {
-    setAba('ler');
-    setRota({ tipo: 'colecao', colecaoId });
-    document.getElementById('dalet-workspace')?.scrollTo({ top: 0 });
-  }, []);
+  const abrirColecao = useCallback(
+    (colecaoId: BibliotecaColecaoId, filtroInicial?: string) => {
+      setAba('ler');
+      setRota({ tipo: 'colecao', colecaoId, filtroInicial });
+      document.getElementById('dalet-workspace')?.scrollTo({ top: 0 });
+    },
+    [],
+  );
 
   const abrirItem = useCallback((item: BibliotecaItem) => {
     setAba('ler');
@@ -304,7 +307,7 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
           ? 'Favoritos'
           : aba === 'historico'
             ? 'Histórico'
-            : 'Para ler e estudar';
+            : 'DALET | BIBLIOTECA';
   const imagemRevista =
     aba === 'favoritos'
       ? imgRevistaFavoritos
@@ -324,8 +327,19 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
     >
       <header className="flex flex-col gap-4">
         <CabecalhoRevistaMinhaBiblioteca
-          selo={minhaBiblioteca ? 'Minha Biblioteca' : 'Biblioteca'}
+          selo={
+            minhaBiblioteca
+              ? 'Minha Biblioteca'
+              : aba === 'ler'
+                ? 'Revista eletrônica de estudos bíblicos'
+                : 'Biblioteca'
+          }
           titulo={tituloAtual}
+          subtitulo={
+            aba === 'ler'
+              ? 'Clássicos da fé, sermões, notas, personagens, povos e cada livro da Bíblia — para ler e estudar, no seu ritmo.'
+              : undefined
+          }
           imagem={imagemRevista}
         />
         <nav
@@ -462,6 +476,7 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
       ) : rota.tipo === 'colecao' ? (
         <BibliotecaColecaoView
           colecaoId={rota.colecaoId}
+          filtroInicial={rota.filtroInicial}
           itens={itens}
           onVoltar={() => setRota({ tipo: 'vitrine' })}
           onAbrirItem={abrirItem}
