@@ -363,9 +363,6 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
           aria-label="Seções da Biblioteca"
           className="mb-sumario order-first flex items-center gap-1 overflow-x-auto p-1.5"
         >
-          <span className="mb-sumario-rotulo px-3" aria-hidden="true">
-            Sumário
-          </span>
           {ABAS.map((itemAba) => {
             const ativa = aba === itemAba.id;
             return (
