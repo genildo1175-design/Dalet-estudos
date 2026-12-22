@@ -35,7 +35,7 @@ function check(rotulo: string, ok: boolean) {
 const ler = (caminho: string) => readFileSync(caminho, 'utf8');
 
 // Amostra: tamanho, ids únicos, campos obrigatórios.
-check('1381 verbetes (61 do lote 1 + 44 de cada bloco 2 a 31)', NOMES_AMOSTRA.length === 1381);
+check('1733 verbetes (61 do lote 1 + 44 de cada bloco 2 a 39)', NOMES_AMOSTRA.length === 1733);
 const idsBloco2 = ['abel','ana','babilonia','boaz','caifas','ciro','dalila','damasco','eliseu','esdras','febe','filemom','gamaliel','getsemani','habacuque','hulda','ismael','isabel','jeremias','joao','josue','lazaro','lia','marta','mateus','neemias','nicodemos','obede','onesimo','priscila','pergamo','quis','quetura','rebeca','ruben','sansao','saul','tiago','tome','urim','uz','vasni','zedequias','zipora'];
 check('bloco 2 com 44 verbetes', idsBloco2.length === 44);
 for (const id of idsBloco2) {
@@ -200,6 +200,58 @@ for (const id of idsBloco31) {
   check(`bloco 31 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
 }
 check('bloco 31 sem verbete novo em F, O, U e V (letras fechadas)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'F').length === 25 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'O').length === 37 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'U').length === 23 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
+const idsBloco32 = ['aara', 'aareel', 'asbai', 'aia', 'aian', 'aiezer', 'aiude', 'ailude', 'baalate-beer', 'baalis', 'carea', 'cades-barneia', 'eleale', 'el-elohe-israel', 'gamali', 'genubate', 'haquila', 'halaque', 'isui', 'ita-cazim', 'jaca', 'jaza', 'jaazias', 'jeuba', 'jeucal', 'jeudi', 'jeudias', 'jeus', 'magdiel', 'magor-missabibe', 'nebusazba', 'neum', 'pelalias', 'pelatias', 'quiriate', 'quiriate-arim', 'rab-saque', 'racal', 'sabeus', 'sarepta', 'taanate-silo', 'taapenes', 'zarea', 'zarede'];
+check('bloco 32 com 44 verbetes', idsBloco32.length === 44);
+for (const id of idsBloco32) {
+  check(`bloco 32 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
+}
+check('bloco 32 sem verbete novo em D, F, L, O, U e V (letras fechadas)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'D').length === 57 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'F').length === 25 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'L').length === 52 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'O').length === 37 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'U').length === 23 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
+const idsBloco33 = ['aima', 'aimeleque', 'aimote', 'ainadabe', 'ainoa', 'aio', 'aira', 'aisamaque', 'baurim', 'bajite', 'carcaa', 'carcor', 'elefe', 'el-hana', 'gera', 'geter', 'hali', 'haloes', 'iva', 'izraias', 'jecabzeel', 'jecutiel', 'jeremai', 'jerias', 'jeribai', 'jeriel', 'jerimote', 'jeriote', 'magpias', 'maalate', 'neiel', 'necoda', 'peletitas', 'perazim', 'quilmade', 'quislote-tabor', 'remfa', 'resa', 'sebate', 'secaca', 'taarea', 'tela', 'zefo', 'zer'];
+check('bloco 33 com 44 verbetes', idsBloco33.length === 44);
+for (const id of idsBloco33) {
+  check(`bloco 33 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
+}
+check('bloco 33 sem verbete novo em D, F, L, O, U e V (letras fechadas)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'D').length === 57 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'F').length === 25 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'L').length === 52 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'O').length === 37 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'U').length === 23 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
+check('bloco 33 fecha Q com 65 verbetes (Quiriate a Quislote-Tabor são os últimos nomes seguros da letra)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'Q').length === 65);
+const idsBloco34 = ['aisaar', 'aisar', 'aitube', 'alabe', 'alai', 'aoa', 'aumai', 'ausao', 'auzate', 'aiate', 'balada', 'baraquel', 'carnaim', 'cosa', 'eliada', 'eliasafe', 'geuel', 'gia', 'hamate-zoba', 'hamedata', 'iram', 'ir', 'jeruel', 'jesaias', 'jesebeabe', 'jeser', 'jesimom', 'jesoaias', 'jesias', 'jesimiel', 'mali', 'maane-da', 'nemuel', 'nefisesim', 'peres', 'perez', 'ribai', 'rina', 'secu', 'segube', 'telasar', 'telem', 'zeraias', 'zeredata'];
+check('bloco 34 com 44 verbetes', idsBloco34.length === 44);
+for (const id of idsBloco34) {
+  check(`bloco 34 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
+}
+check('bloco 34 sem verbete novo em D, F, L, O, U e V (letras fechadas)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'D').length === 57 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'F').length === 25 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'L').length === 52 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'O').length === 37 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'U').length === 23 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
+const idsBloco35 = ['aim', 'aijalom', 'acube', 'acrabim', 'alameleque', 'alemete', 'alia', 'aleluia', 'alom', 'alom-bacute', 'almodade', 'barjonas', 'bealias', 'coz', 'cozeba', 'eliasibe', 'eliata', 'gibbar', 'gidel', 'hameleque', 'hamom', 'imanuel', 'jesui', 'jetete', 'jetla', 'jeuel', 'jezanias', 'jezer', 'jezias', 'jezoar', 'maarai', 'maaziote', 'neftoa', 'nergal-sarezer', 'perez-uza', 'perida', 'rissa', 'ritma', 'sela', 'sela-hamalequote', 'tel-harsa', 'tel-mela', 'zeror', 'zerua'];
+check('bloco 35 com 44 verbetes', idsBloco35.length === 44);
+for (const id of idsBloco35) {
+  check(`bloco 35 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
+}
+check('bloco 35 sem verbete novo em D, F, L, O, U e V (letras fechadas)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'D').length === 57 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'F').length === 25 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'L').length === 52 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'O').length === 37 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'U').length === 23 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
+check('bloco 35 fecha I com 70 verbetes (Isui a Imanuel são os últimos nomes seguros da letra)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'I').length === 70);
+const idsBloco36 = ['almom', 'almom-diblataim', 'alus', 'amade', 'amal', 'amana', 'amasai', 'ami', 'amiel', 'amiude', 'amisadai', 'amizabade', 'bealote', 'bebai', 'cum', 'cusa-risataim', 'elidade', 'eliel', 'gideoni', 'gilalai', 'hamona', 'hamom-gogue', 'jezraias', 'jibsam', 'jidlafe', 'jimna', 'jifta', 'jiftael', 'joa', 'joela', 'maer-salal-has-baz', 'malcao', 'nerias', 'netanias', 'petaias', 'peultai', 'rogelim', 'roga', 'selede', 'semaquias', 'tema', 'tetrarca', 'zetar', 'zia'];
+check('bloco 36 com 44 verbetes', idsBloco36.length === 44);
+for (const id of idsBloco36) {
+  check(`bloco 36 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
+}
+check('bloco 36 sem verbete novo em D, F, L, O, U e V (letras fechadas)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'D').length === 57 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'F').length === 25 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'L').length === 52 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'O').length === 37 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'U').length === 23 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
+const idsBloco37 = ['amoque', 'amoreu', 'ampliato', 'anrao', 'anrafel', 'anzi', 'anabe', 'anarate', 'anamim', 'anameleque', 'anani', 'anatema', 'bequer', 'becorate', 'cuza', 'coa', 'elienai', 'eliorefe', 'gilo', 'ginzo', 'hamote', 'hamul', 'joezer', 'jogbea', 'jogli', 'jona', 'jora', 'jorim', 'josabade', 'josa', 'malquias', 'malquiel', 'netinins', 'nezias', 'pi-besete', 'pinom', 'romanti-ezer', 'romano', 'semaias', 'semei', 'tebes', 'tibate', 'zibia', 'zidim'];
+check('bloco 37 com 44 verbetes', idsBloco37.length === 44);
+for (const id of idsBloco37) {
+  check(`bloco 37 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
+}
+check('bloco 37 sem verbete novo em D, F, L, O, U e V (letras fechadas)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'D').length === 57 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'F').length === 25 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'L').length === 52 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'O').length === 37 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'U').length === 23 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
+const idsBloco38 = ['anem', 'aner', 'anim', 'antotias', 'anube', 'apaim', 'arabe', 'arade', 'arauna', 'arba', 'arde', 'ardom', 'areli', 'bedade', 'bedaias', 'colaias', 'elica', 'elim', 'ginate', 'gispa', 'hana', 'hananeel', 'josavias', 'josbecasa', 'josibias', 'josifias', 'jotbata', 'jozacar', 'jucal', 'jupiter', 'malote', 'maluque', 'nezibe', 'nibaz', 'pirao', 'piratom', 'ros', 'ruma', 'senaa', 'sene', 'tibni', 'ticva', 'zidquias', 'ziltai'];
+check('bloco 38 com 44 verbetes', idsBloco38.length === 44);
+for (const id of idsBloco38) {
+  check(`bloco 38 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
+}
+check('bloco 38 sem verbete novo em D, F, L, O, U e V (letras fechadas)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'D').length === 57 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'F').length === 25 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'L').length === 52 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'O').length === 37 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'U').length === 23 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
+check('bloco 38 fecha C com 76 e R com 77 verbetes (últimos nomes seguros das letras)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'C').length === 76 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'R').length === 77);
+const idsBloco39 = ['aretas', 'argobe', 'ariel', 'arioque', 'aristobulo', 'asael', 'asaias', 'asareel', 'asbel', 'asima', 'asquenaz', 'asna', 'astarote', 'asur', 'asia', 'asiel', 'asquelom', 'beda', 'beer', 'elioenai', 'elisa', 'gate-hefer', 'gitim', 'hanes', 'haniel', 'jusabe-hesede', 'jeoas', 'jerede', 'jocdeao', 'joquim', 'jocmeao', 'jocneao', 'manaem', 'maom', 'nibsa', 'ninfas', 'poquerete', 'porata', 'saalbim', 'saasgaz', 'tilom', 'timna', 'zima', 'zina'];
+check('bloco 39 com 44 verbetes', idsBloco39.length === 44);
+for (const id of idsBloco39) {
+  check(`bloco 39 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
+}
+check('bloco 39 sem verbete novo em D, F, L, O, U e V (letras fechadas)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'D').length === 57 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'F').length === 25 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'L').length === 52 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'O').length === 37 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'U').length === 23 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
+check('bloco 39 fecha J com 216 verbetes (Jacã a Jocneão são os últimos nomes seguros da letra)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'J').length === 216);
 check('bloco 16 sem verbete novo em F, U e V (letras fechadas)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'F').length === 25 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'U').length === 23 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
 check('bloco 17 sem verbete novo em F, U e V (letras fechadas)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'F').length === 25 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'U').length === 23 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
 check('bloco 18 sem verbete novo em F, U e V (letras fechadas)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'F').length === 25 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'U').length === 23 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
@@ -485,6 +537,22 @@ check('reconhece Jeezer no texto (bloco 30)', reconhecerNomeNoTexto('Jeezer')?.i
 check('busca sem acento acha Adonicão (bloco 31)', buscarNomes('adonicao').some((v) => v.id === 'adonicao'));
 check('reconhece Adonicão no texto (bloco 31)', reconhecerNomeNoTexto('Adonicão')?.id === 'adonicao');
 check('reconhece Jeoanan no texto (bloco 31)', reconhecerNomeNoTexto('Jeoanan')?.id === 'jeoanan');
+check('busca sem acento acha Aará (bloco 32)', buscarNomes('aara').some((v) => v.id === 'aara'));
+check('reconhece Aará no texto (bloco 32)', reconhecerNomeNoTexto('Aará')?.id === 'aara');
+check('busca sem acento acha Aimã (bloco 33)', buscarNomes('aima').some((v) => v.id === 'aima'));
+check('reconhece Aimã no texto (bloco 33)', reconhecerNomeNoTexto('Aimã')?.id === 'aima');
+check('busca sem acento acha Aisaar (bloco 34)', buscarNomes('aisaar').some((v) => v.id === 'aisaar'));
+check('reconhece Aisaar no texto (bloco 34)', reconhecerNomeNoTexto('Aisaar')?.id === 'aisaar');
+check('busca sem acento acha Aim (bloco 35)', buscarNomes('aim').some((v) => v.id === 'aim'));
+check('reconhece Aim no texto (bloco 35)', reconhecerNomeNoTexto('Aim')?.id === 'aim');
+check('busca sem acento acha Almom (bloco 36)', buscarNomes('almom').some((v) => v.id === 'almom'));
+check('reconhece Almom no texto (bloco 36)', reconhecerNomeNoTexto('Almom')?.id === 'almom');
+check('busca sem acento acha Amoque (bloco 37)', buscarNomes('amoque').some((v) => v.id === 'amoque'));
+check('reconhece Amoque no texto (bloco 37)', reconhecerNomeNoTexto('Amoque')?.id === 'amoque');
+check('busca sem acento acha Anem (bloco 38)', buscarNomes('anem').some((v) => v.id === 'anem'));
+check('reconhece Anem no texto (bloco 38)', reconhecerNomeNoTexto('Anem')?.id === 'anem');
+check('busca sem acento acha Aretas (bloco 39)', buscarNomes('aretas').some((v) => v.id === 'aretas'));
+check('reconhece Aretas no texto (bloco 39)', reconhecerNomeNoTexto('Aretas')?.id === 'aretas');
 check('palavra comum não é nome', reconhecerNomeNoTexto('Graça') === null);
 check(
   'todo verbete é reconhecido na própria forma',
