@@ -6,7 +6,11 @@ import {
   PovoLeituraAbas,
   type PovoTextoVisivel,
 } from '../components/PovoLeituraAbas';
-import { loadPersistedValue, oneOf } from '../core/usePersistedState';
+import {
+  loadPersistedValue,
+  oneOf,
+  usePersistedState,
+} from '../core/usePersistedState';
 import {
   CHAVE_ABA_POVOS,
   minutosAbaPovo,
@@ -62,6 +66,12 @@ export function BibliotecaLeituraView({
   const [povoVisivel, setPovoVisivel] = useState<PovoTextoVisivel | null>(
     null,
   );
+  // Aba Resumo × Texto completo dos Clássicos da fé (Murray lote 1),
+  // salva no aparelho como a dos Povos (regra de Genildo: opção
+  // mudada continua ao reiniciar).
+  const [abaClassico, setAbaClassico] = usePersistedState<
+    'resumo' | 'completo'
+  >('dalet-classicos-aba-v1', 'resumo', oneOf(['resumo', 'completo']));
   const povoVisivelRef = useRef<PovoTextoVisivel | null>(null);
   const ultimoSalvoRef = useRef(0);
   const colecao = colecaoPorId(item.colecaoId);
@@ -177,8 +187,24 @@ export function BibliotecaLeituraView({
       item.colecaoId === 'povos' && povoVisivel?.povoId === item.fonteId
         ? povoVisivel
         : null;
-    const textos =
-      visivel && visivel.aba === 'completo'
+    const classicoCompleto =
+      item.colecaoId === 'classicos' &&
+      abaClassico === 'completo' &&
+      leitura.textoCompleto
+        ? leitura.textoCompleto
+        : null;
+    const textos = classicoCompleto
+      ? [
+          item.titulo,
+          classicoCompleto.abertura,
+          ...classicoCompleto.partes.flatMap((parte) => [
+            parte.titulo,
+            ...(parte.citacao ? [parte.citacao] : []),
+            ...parte.paragrafos,
+          ]),
+          classicoCompleto.conclusao,
+        ]
+      : visivel && visivel.aba === 'completo'
         ? visivel.estado === 'completo' && visivel.textoCompleto
           ? [
               item.titulo,
@@ -389,7 +415,71 @@ export function BibliotecaLeituraView({
             ),
             item.minutos,
           )
-      : item.minutos;
+      : item.colecaoId === 'classicos' &&
+          leitura.textoCompleto &&
+          abaClassico === 'completo' &&
+          item.minutosTextoCompleto
+        ? item.minutosTextoCompleto
+        : item.minutos;
+
+  // Corpo do Texto completo dos Clássicos: selo e crédito uma vez
+  // só no topo, cobertura declarada, referências clicáveis no meio
+  // do texto e nenhum botão de referência no fim.
+  const completoClassico = leitura.textoCompleto;
+  const corpoCompletoClassico = completoClassico ? (
+    <div className="space-y-10">
+      <div className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--dalet-gold-700)]">
+          {completoClassico.cobertura} · {completoClassico.selo}
+        </p>
+        <p className="mt-2">
+          <TextoComReferencias
+            text={completoClassico.abertura}
+            onOpenReference={abrirReferenciaNoTexto}
+          />
+        </p>
+        <p className="mt-2 text-xs italic text-[var(--dalet-ink-subtle)]">
+          {completoClassico.credito}
+        </p>
+      </div>
+      {completoClassico.partes.map((parte, indice) => (
+        <section key={`${parte.titulo}-${indice}`} aria-label={parte.titulo}>
+          <h3 className="font-dalet-display mb-3 flex items-baseline gap-3 text-[1.35em] font-semibold leading-snug text-[var(--dalet-gold-700)]">
+            <span className="font-dalet-mono text-[0.55em] font-medium text-[var(--dalet-gold-700)]">
+              {String(indice + 1).padStart(2, '0')}
+            </span>
+            {parte.titulo}
+          </h3>
+          <div className="space-y-4">
+            {parte.citacao ? (
+              <blockquote className="border-l-4 border-[var(--dalet-gold-600)] bg-[var(--dalet-surface)] px-5 py-4 italic">
+                <TextoComReferencias
+                  text={parte.citacao}
+                  onOpenReference={abrirReferenciaNoTexto}
+                />
+              </blockquote>
+            ) : null}
+            {parte.paragrafos.map((paragrafo, pIndice) => (
+              <p key={pIndice}>
+                <TextoComReferencias
+                  text={paragrafo}
+                  onOpenReference={abrirReferenciaNoTexto}
+                />
+              </p>
+            ))}
+          </div>
+        </section>
+      ))}
+      <section aria-label="Fecho deste lote">
+        <p>
+          <TextoComReferencias
+            text={completoClassico.conclusao}
+            onOpenReference={abrirReferenciaNoTexto}
+          />
+        </p>
+      </section>
+    </div>
+  ) : null;
 
   return (
     <article className="dalet-biblioteca-imprimivel mx-auto w-full max-w-[760px] min-w-0">
@@ -513,6 +603,45 @@ export function BibliotecaLeituraView({
             }
             resumo={corpoLeitura}
           />
+        ) : item.colecaoId === 'classicos' && corpoCompletoClassico ? (
+          <div>
+            <div
+              role="tablist"
+              aria-label="Resumo ou texto completo"
+              className="dalet-biblioteca-nao-imprimir mb-8 flex flex-wrap gap-2"
+            >
+              {(
+                [
+                  ['resumo', `Resumo · ${item.minutos} min`],
+                  [
+                    'completo',
+                    `Texto completo${item.minutosTextoCompleto ? ` · ${item.minutosTextoCompleto} min` : ''}`,
+                  ],
+                ] as const
+              ).map(([valor, rotulo]) => (
+                <button
+                  key={valor}
+                  type="button"
+                  role="tab"
+                  aria-selected={abaClassico === valor}
+                  onClick={() => {
+                    pararVoz();
+                    setAbaClassico(valor);
+                  }}
+                  className={
+                    abaClassico === valor
+                      ? 'inline-flex min-h-[44px] cursor-pointer items-center rounded-full bg-[var(--dalet-olive-900)] px-5 text-sm font-semibold text-[var(--dalet-ivory)]'
+                      : 'inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-5 text-sm font-semibold text-[var(--dalet-ink)]'
+                  }
+                >
+                  {rotulo}
+                </button>
+              ))}
+            </div>
+            {abaClassico === 'completo'
+              ? corpoCompletoClassico
+              : corpoLeitura}
+          </div>
         ) : (
           corpoLeitura
         )}
