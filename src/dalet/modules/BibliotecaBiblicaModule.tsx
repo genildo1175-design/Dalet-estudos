@@ -26,6 +26,7 @@ import {
   type BibliotecaReferencia,
 } from '../biblioteca/bibliotecaTipos';
 import { LivrosBibliaView } from '../biblioteca/LivrosBibliaView';
+import { ComentariosBibliotecaView } from '../biblioteca/ComentariosBibliotecaView';
 import { abrirItemBiblioteca, abrirPorId } from '../core/destinos';
 import { FavoritosView } from '../minha-biblioteca/FavoritosView';
 import { HistoricoView } from '../minha-biblioteca/HistoricoView';
@@ -44,10 +45,17 @@ import '../biblioteca/biblioteca-revista.css';
 /**
  * Biblioteca do Dalet (transformada em 14 dez 2026): uma casa só com
  * abas Ler (prateleiras ilustradas), Livros da Bíblia (66 livros,
- * intacto), Comentários (abre a biblioteca atual) e Minha leitura.
+ * intacto), Comentários (aba da casa desde o Lote 2 das seis
+ * páginas, substituindo o módulo separado) e Minha leitura.
  */
 
-type AbaBiblioteca = 'ler' | 'livros' | 'minha-leitura' | 'favoritos' | 'historico';
+type AbaBiblioteca =
+  | 'ler'
+  | 'livros'
+  | 'comentarios'
+  | 'minha-leitura'
+  | 'favoritos'
+  | 'historico';
 
 type RotaInterna =
   | { tipo: 'vitrine' }
@@ -55,7 +63,7 @@ type RotaInterna =
   | { tipo: 'item'; item: BibliotecaItem; de: RotaInterna }
   | { tipo: 'leitura'; item: BibliotecaItem; de: RotaInterna };
 
-const ABAS: Array<{ id: AbaBiblioteca | 'comentarios'; rotulo: string }> = [
+const ABAS: Array<{ id: AbaBiblioteca; rotulo: string }> = [
   { id: 'ler', rotulo: 'Ler' },
   { id: 'livros', rotulo: 'Livros da Bíblia' },
   { id: 'comentarios', rotulo: 'Comentários' },
@@ -75,12 +83,18 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
     carregarProgressoBiblioteca(),
   );
   const [partesDoItem, setPartesDoItem] = useState<string[] | null>(null);
+  const [pedidoComentarios, setPedidoComentarios] = useState<{
+    authorId?: string;
+    bookId?: string;
+    chapter?: number;
+    verse?: number;
+  } | null>(null);
   const secaoAplicadaRef = useRef<number>(-1);
   // Item pedido pela busca universal enquanto o catálogo carrega.
   const itemPendenteRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (aba === 'livros' || itens) return;
+    if (aba === 'livros' || aba === 'comentarios' || itens) return;
     let vivo = true;
     carregarCatalogoBiblioteca()
       .then((catalogo) => {
@@ -143,6 +157,15 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
     if (!initialDestino) return;
     if (initialDestino.tipo === 'livros') {
       setAba('livros');
+      setRota({ tipo: 'vitrine' });
+    } else if (initialDestino.tipo === 'comentarios') {
+      setPedidoComentarios({
+        authorId: initialDestino.authorId,
+        bookId: initialDestino.bookId,
+        chapter: initialDestino.chapter,
+        verse: initialDestino.verse,
+      });
+      setAba('comentarios');
       setRota({ tipo: 'vitrine' });
     } else if (
       initialDestino.tipo === 'minha-leitura' ||
@@ -259,11 +282,7 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
     return undefined;
   };
 
-  const trocarAba = (nova: AbaBiblioteca | 'comentarios') => {
-    if (nova === 'comentarios') {
-      onNavigateModule('biblioteca-comentarios');
-      return;
-    }
+  const trocarAba = (nova: AbaBiblioteca) => {
     setAba(nova);
     setRota({ tipo: 'vitrine' });
     document.getElementById('dalet-workspace')?.scrollTo({ top: 0 });
@@ -297,7 +316,7 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
   // Nenhuma função, destino ou dado muda.
   const minhaBiblioteca =
     aba === 'favoritos' || aba === 'minha-leitura' || aba === 'historico';
-  // A aba Livros da Bíblia traz o próprio cabeçalho editorial
+  // As abas Livros da Bíblia e Comentários trazem o próprio cabeçalho editorial
   // DALET | LIVROS (22 dez 2026); aqui ela não ganha manchete nem
   // faixa repetidas — só a barra de abas continua por cima.
   const tituloAtual =
@@ -324,7 +343,7 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
       }`}
     >
       <header className="flex flex-col gap-4">
-        {aba === 'livros' ? null : (
+        {aba === 'livros' || aba === 'comentarios' ? null : (
           <CabecalhoRevistaMinhaBiblioteca
             selo={
               minhaBiblioteca
@@ -370,6 +389,12 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
 
       {aba === 'livros' ? (
         <LivrosBibliaView {...props} />
+      ) : aba === 'comentarios' ? (
+        <ComentariosBibliotecaView
+          key={JSON.stringify(pedidoComentarios)}
+          props={props}
+          pedidoInicial={pedidoComentarios}
+        />
       ) : aba === 'favoritos' ? (
         <FavoritosView
           titulosLeitura={Object.fromEntries(
