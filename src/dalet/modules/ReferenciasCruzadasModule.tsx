@@ -82,40 +82,40 @@ export default function ReferenciasCruzadasModule({
   );
 
   return (
-    <div className="space-y-4">
-      {incomingContext && (
-        <StudyContextBanner
-          context={incomingContext}
-          onApplyTerm={(term) =>
-            setKeywordRequest({ term, nonce: Date.now() })
-          }
-          onReturnToReader={() => {
-            onNavigateModule('leitura-biblica');
-            onSelectTool({
-              id: `return-reader-${incomingContext.handoffId}`,
-              code: incomingContext.translationId,
-              title: incomingContext.reference,
-              category: 'Leitura Bíblica',
-              summary: `Retorno à passagem ${incomingContext.reference} (${incomingContext.translationId}).`,
-              availabilityLabel: 'Retorno de Referências Cruzadas',
-              iconName: 'book',
-              targetModuleId: 'leitura-biblica',
-              contextNotes: [`Passagem: ${incomingContext.reference}`],
-            });
-          }}
-          onDismiss={() => setIncomingContext(null)}
-        />
-      )}
-
-      <CrossReferencesWorkspaceView
-        books={books}
-        provider={provider}
-        hostBridge={hostBridge}
-        initialBookId={incomingContext?.bookId ?? 'gen'}
-        initialChapter={incomingContext?.chapter ?? 3}
-        initialVerse={incomingContext?.verse ?? null}
-        keywordRequest={keywordRequest}
-      />
-    </div>
+    <CrossReferencesWorkspaceView
+      books={books}
+      provider={provider}
+      hostBridge={hostBridge}
+      initialBookId={incomingContext?.bookId ?? 'gen'}
+      initialChapter={incomingContext?.chapter ?? 3}
+      initialVerse={incomingContext?.verse ?? null}
+      keywordRequest={keywordRequest}
+      aberturaRevista
+      faixaContexto={
+        incomingContext ? (
+          <StudyContextBanner
+            context={incomingContext}
+            onApplyTerm={(term) =>
+              setKeywordRequest({ term, nonce: Date.now() })
+            }
+            onReturnToReader={() => {
+              onNavigateModule('leitura-biblica');
+              onSelectTool({
+                id: `return-reader-${incomingContext.handoffId}`,
+                code: incomingContext.translationId,
+                title: incomingContext.reference,
+                category: 'Leitura Bíblica',
+                summary: `Retorno à passagem ${incomingContext.reference} (${incomingContext.translationId}).`,
+                availabilityLabel: 'Retorno de Referências Cruzadas',
+                iconName: 'book',
+                targetModuleId: 'leitura-biblica',
+                contextNotes: [`Passagem: ${incomingContext.reference}`],
+              });
+            }}
+            onDismiss={() => setIncomingContext(null)}
+          />
+        ) : undefined
+      }
+    />
   );
 }
