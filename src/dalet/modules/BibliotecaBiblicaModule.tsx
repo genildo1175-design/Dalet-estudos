@@ -37,7 +37,6 @@ import { CabecalhoRevistaMinhaBiblioteca } from '../minha-biblioteca/MinhaBiblio
 import imgRevistaFavoritos from '../../assets/images/inicio-retome-favoritos-v4.webp';
 import imgRevistaMinhaLeitura from '../../assets/images/inicio-retome-biblia-v4.webp';
 import imgRevistaHistorico from '../../assets/images/inicio-retome-marcacoes-v4.webp';
-import imgRevistaLivros from '../../assets/images/inicio-hoje-biblia-v4.webp';
 import '../biblioteca/biblioteca.css';
 import '../minha-biblioteca/minha-biblioteca-revista.css';
 import '../biblioteca/biblioteca-revista.css';
@@ -298,26 +297,25 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
   // Nenhuma função, destino ou dado muda.
   const minhaBiblioteca =
     aba === 'favoritos' || aba === 'minha-leitura' || aba === 'historico';
+  // A aba Livros da Bíblia traz o próprio cabeçalho editorial
+  // DALET | LIVROS (22 dez 2026); aqui ela não ganha manchete nem
+  // faixa repetidas — só a barra de abas continua por cima.
   const tituloAtual =
-    aba === 'livros'
-      ? 'Livros da Bíblia'
-      : aba === 'minha-leitura'
-        ? 'Minha leitura'
-        : aba === 'favoritos'
-          ? 'Favoritos'
-          : aba === 'historico'
-            ? 'Histórico'
-            : 'DALET | BIBLIOTECA';
+    aba === 'minha-leitura'
+      ? 'Minha leitura'
+      : aba === 'favoritos'
+        ? 'Favoritos'
+        : aba === 'historico'
+          ? 'Histórico'
+          : 'DALET | BIBLIOTECA';
   const imagemRevista =
     aba === 'favoritos'
       ? imgRevistaFavoritos
       : aba === 'historico'
         ? imgRevistaHistorico
-        : aba === 'livros'
-          ? imgRevistaLivros
-          : aba === 'minha-leitura'
-            ? imgRevistaMinhaLeitura
-            : undefined;
+        : aba === 'minha-leitura'
+          ? imgRevistaMinhaLeitura
+          : undefined;
 
   return (
     <div
@@ -326,22 +324,22 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
       }`}
     >
       <header className="flex flex-col gap-4">
-        <CabecalhoRevistaMinhaBiblioteca
-          selo={
-            minhaBiblioteca
-              ? 'Minha Biblioteca'
-              : aba === 'ler'
-                ? 'Revista eletrônica de estudos bíblicos'
-                : 'Biblioteca'
-          }
-          titulo={tituloAtual}
-          subtitulo={
-            aba === 'ler'
-              ? 'Clássicos da fé, sermões, notas, personagens, povos e cada livro da Bíblia — para ler e estudar, no seu ritmo.'
-              : undefined
-          }
-          imagem={imagemRevista}
-        />
+        {aba === 'livros' ? null : (
+          <CabecalhoRevistaMinhaBiblioteca
+            selo={
+              minhaBiblioteca
+                ? 'Minha Biblioteca'
+                : 'Revista eletrônica de estudos bíblicos'
+            }
+            titulo={tituloAtual}
+            subtitulo={
+              aba === 'ler'
+                ? 'Clássicos da fé, sermões, notas, personagens, povos e cada livro da Bíblia — para ler e estudar, no seu ritmo.'
+                : undefined
+            }
+            imagem={imagemRevista}
+          />
+        )}
         <nav
           aria-label="Seções da Biblioteca"
           className="mb-sumario order-first flex items-center gap-1 overflow-x-auto p-1.5"
