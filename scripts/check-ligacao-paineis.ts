@@ -146,6 +146,25 @@ check(
     painel('NomesPanel').includes('capituloAtual'),
 );
 check(
+  'Workspace: clique na palavra não abre folha de Nomes nem popup',
+  leitor.includes('a resposta') &&
+    leitor.includes('SÓ nos painéis habilitados') &&
+    leitor.includes('{!studyModeEfetivo && nomeVerbeteAbertoId && (') &&
+    leitor.includes('wordStudy={studyModeEfetivo ? null : wordStudy}'),
+);
+check(
+  'Workspace: pedido de palavra não cria painel nem troca módulo',
+  host.includes('nada é criado') &&
+    !host.includes("layout: 'dupla-vertical'") &&
+    host.includes('if (hasFicha)') &&
+    host.includes('else if (hasStrong && code)'),
+);
+check(
+  'Fora do Workspace: nome reconhecido segue abrindo o verbete',
+  leitor.includes('reconhecerNomeNoTexto(rawWord)') &&
+    leitor.includes('setNomeVerbeteAbertoId(verbete.id)'),
+);
+check(
   'Ficha da palavra declara quando é de outro versículo',
   painel('FichaPalavraPanel').includes('foraDoVersiculo'),
 );
