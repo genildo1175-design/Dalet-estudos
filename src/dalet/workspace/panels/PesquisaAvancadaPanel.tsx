@@ -1,30 +1,32 @@
 /**
- * Adaptador de painel: Pesquisa Avançada existente. A consulta só é
- * semeada quando outra ferramenta pede (ou pela palavra em estudo);
- * trocar de versículo no Leitor não apaga a pesquisa em andamento.
+ * Adaptador de painel: Pesquisa Avançada existente.
+ * Ligação com o texto (21 dez 2026): palavra/Strong clicados no
+ * texto principal viram a consulta e já executam; clicar outro
+ * versículo sem palavra não apaga a pesquisa em andamento.
+ * Antes a consulta ficava congelada na abertura do painel. O
+ * destino é memorizado para o efeito do módulo não reexecutar
+ * a busca a cada desenho do ambiente.
  */
-import { useState } from 'react';
+import { useMemo } from 'react';
 import PesquisaAvancadaModule from '../../modules/PesquisaAvancadaModule';
 import { panelModuleProps, type PanelToolProps } from './panelTipos';
 import { abrirBusca } from '../../core/destinos';
 
 export default function PesquisaAvancadaPanel(props: PanelToolProps) {
-  const [initial] = useState(() => {
-    const term =
-      props.seed?.term ??
-      props.seed?.strongCode ??
-      props.context.word ??
-      props.context.strongCode;
-    return term ? abrirBusca(term) : null;
-  });
-  const seedDestino = props.seed
-    ? abrirBusca(props.seed.term ?? props.seed.strongCode ?? '')
-    : initial;
+  const term =
+    props.seed?.term ??
+    props.seed?.strongCode ??
+    props.context.strongCode ??
+    props.context.word;
+  const destino = useMemo(
+    () => (term ? abrirBusca(term) : null),
+    [term],
+  );
   return (
     <PesquisaAvancadaModule
       {...panelModuleProps(props, 'pesquisa-avancada', {
-        initialDestino: seedDestino,
-        destinoRequestNonce: props.seed?.nonce ?? 0,
+        initialDestino: destino,
+        destinoRequestNonce: props.seed?.nonce ?? props.context.revision,
       })}
     />
   );

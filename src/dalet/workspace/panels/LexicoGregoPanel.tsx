@@ -3,10 +3,16 @@ import { useMemo } from 'react';
 import { GreekLexiconView } from '../../greek-lexicon/GreekLexiconView';
 import type { GreekLexiconHostBridge } from '../../greek-lexicon/contracts';
 import { createGreekLexiconProvider } from '../../greek-lexicon/lexiconProvider';
-import type { PanelToolProps } from './panelTipos';
+import { useUltimoTermo, type PanelToolProps } from './panelTipos';
 
 export default function LexicoGregoPanel(props: PanelToolProps) {
   const provider = useMemo(() => createGreekLexiconProvider(), []);
+  const termo = useUltimoTermo(
+    props.seed?.strongCode ??
+      props.seed?.term ??
+      props.context.strongCode ??
+      props.context.word,
+  );
   const { onJumpToReference, onOpenModule } = props;
   const hostBridge = useMemo<GreekLexiconHostBridge>(
     () => ({
@@ -24,15 +30,9 @@ export default function LexicoGregoPanel(props: PanelToolProps) {
   );
   return (
     <GreekLexiconView
-      key={props.seed?.nonce ?? 0}
       provider={provider}
       hostBridge={hostBridge}
-      initialStrongOrTerm={
-        props.seed?.strongCode ??
-        props.seed?.term ??
-        props.context.strongCode ??
-        props.context.word
-      }
+      initialStrongOrTerm={termo}
       pageSize={12}
     />
   );

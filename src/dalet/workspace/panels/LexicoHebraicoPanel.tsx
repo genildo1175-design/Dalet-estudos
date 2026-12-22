@@ -3,10 +3,16 @@ import { useMemo } from 'react';
 import { HebrewLexiconView } from '../../hebrew-lexicon/HebrewLexiconView';
 import type { HebrewLexiconHostBridge } from '../../hebrew-lexicon/contracts';
 import { createHebrewLexiconProvider } from '../../hebrew-lexicon/lexiconProvider';
-import type { PanelToolProps } from './panelTipos';
+import { useUltimoTermo, type PanelToolProps } from './panelTipos';
 
 export default function LexicoHebraicoPanel(props: PanelToolProps) {
   const provider = useMemo(() => createHebrewLexiconProvider(), []);
+  const termo = useUltimoTermo(
+    props.seed?.strongCode ??
+      props.seed?.term ??
+      props.context.strongCode ??
+      props.context.word,
+  );
   const { onJumpToReference, onOpenModule } = props;
   const hostBridge = useMemo<HebrewLexiconHostBridge>(
     () => ({
@@ -24,15 +30,9 @@ export default function LexicoHebraicoPanel(props: PanelToolProps) {
   );
   return (
     <HebrewLexiconView
-      key={props.seed?.nonce ?? 0}
       provider={provider}
       hostBridge={hostBridge}
-      initialStrongOrTerm={
-        props.seed?.strongCode ??
-        props.seed?.term ??
-        props.context.strongCode ??
-        props.context.word
-      }
+      initialStrongOrTerm={termo}
       pageSize={12}
     />
   );
