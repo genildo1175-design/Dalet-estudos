@@ -26,6 +26,7 @@
 import {
   WORKSPACE_PANEL_SLOTS,
   type PanelContext,
+  type PanelSyncMode,
   type WorkspaceConfig,
   type WorkspacePanelSync,
   type WorkspaceSyncGroup,
@@ -296,4 +297,61 @@ export function applyPanelNavigation(
     }
   }
   return { config, target: 'principal' };
+}
+
+/**
+ * Coloca uma ferramenta pedida explicitamente pelo usuário (ex.:
+ * atalho do capítulo em Livros e capítulos, Lote 4) num painel que
+ * acompanha a Bíblia principal, para ela nascer no capítulo
+ * pedido. Painel independente ou de grupo não é arrastado: a
+ * sincronização é do lugar e fica onde está; se a ferramenta já
+ * está num lugar que acompanha, nada muda. Sem lugar visível que
+ * acompanhe, o pedido explícito abre a divisão dupla (tela única)
+ * ou usa o primeiro lugar de ferramenta visível passando-o a
+ * acompanhar — só pelo toque dele na ferramenta, nunca por
+ * selecionar livro ou capítulo.
+ */
+export function colocarFerramentaNoAmbiente(
+  config: WorkspaceConfig,
+  moduleId: string,
+  visibleSlots: readonly number[],
+): WorkspaceConfig {
+  const panelModuleIds = [...config.panelModuleIds];
+  const principal = Math.max(0, panelModuleIds.indexOf('leitor'));
+  if (moduleId === 'leitor') return config;
+  const acompanha = (slot: number) =>
+    panelSyncOf(config, slot).mode === 'sincronizado';
+  const atual = panelModuleIds.indexOf(moduleId);
+  if (atual >= 0 && visibleSlots.includes(atual) && acompanha(atual)) {
+    return config;
+  }
+  let layout = config.layout;
+  let alvo = visibleSlots.find(
+    (slot) => slot !== principal && acompanha(slot),
+  );
+  let panelSync = config.panelSync;
+  let closedSlots = config.closedSlots;
+  if (alvo === undefined) {
+    if (layout === 'tela-unica') {
+      layout = 'dupla-vertical';
+      alvo = principal === 1 ? 0 : 1;
+      closedSlots = (closedSlots ?? []).filter((slot) => slot !== alvo);
+    } else {
+      alvo =
+        visibleSlots.find((slot) => slot !== principal) ??
+        (principal === 1 ? 0 : 1);
+    }
+    panelSync = Array.from(
+      { length: WORKSPACE_PANEL_SLOTS },
+      (_, index) =>
+        index === alvo
+          ? { mode: 'sincronizado' as PanelSyncMode }
+          : panelSyncOf(config, index),
+    );
+  }
+  if (atual >= 0 && atual !== alvo) {
+    panelModuleIds[atual] = panelModuleIds[alvo];
+  }
+  panelModuleIds[alvo] = moduleId;
+  return { ...config, layout, panelModuleIds, panelSync, closedSlots };
 }
