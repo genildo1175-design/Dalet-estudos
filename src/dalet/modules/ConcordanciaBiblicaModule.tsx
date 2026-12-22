@@ -82,6 +82,7 @@ export default function ConcordanciaBiblicaModule({
       provider={provider}
       hostBridge={hostBridge}
       pageSize={20}
+      aberturaRevista
     />
   );
 }
