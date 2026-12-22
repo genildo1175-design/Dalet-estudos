@@ -26,6 +26,7 @@ import {
 import { readStudyHandoffForModule } from '../services/studyContextBridge';
 import type { DaletModuleProps } from '../types/navigation';
 import { DaletBottomSheet, DaletButton, DaletIcon, DaletSearchInput, EmptyState } from '../ui';
+import { SumarioRevista } from '../ui/SumarioRevista';
 
 const PAGE_SIZE = 10;
 
@@ -250,33 +251,30 @@ export default function PesquisaAvancadaModule({
   };
 
   return (
-    <div className="@container min-w-0 space-y-7">
-      {/* Cabeçalho da Pesquisa Avançada */}
+    <div className="@container mx-auto w-full max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6 min-w-0 overflow-x-hidden pb-8">
+      {/* Padrão revista Genealogias (22 dez 2026): barra de
+          sumário escura, manchete DALET | página e o assunto. */}
+      <SumarioRevista
+        rotulo="DALET | PESQUISA AVANÇADA"
+        titulo="DALET | PESQUISA AVANÇADA"
+        chamada="Combine dez modos de pesquisa e filtros estruturais. Os resultados vêm da base bíblica real; sem base para um modo (tema), o sistema informa e não simula resultados. Referências cruzadas vêm da base OpenBible.info (CC BY 4.0)."
+        itens={[
+          { id: 'pesquisa-modo', rotulo: 'Modo de pesquisa' },
+          { id: 'pesquisa-filtros', rotulo: 'Filtros de pesquisa' },
+          { id: 'pesquisa-resultados', rotulo: 'Resultados' },
+          { id: 'pesquisa-historico', rotulo: 'Histórico de pesquisas' },
+        ]}
+      />
+
       <header className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-4 @[640px]:p-8 space-y-5">
-        <div className="flex min-w-0 flex-col gap-3 @[760px]:flex-row @[760px]:items-end @[760px]:justify-between">
-          <div className="max-w-2xl space-y-2">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-medium text-[var(--dalet-gold-700)]">
-              <span>PESQUISA AVANÇADA</span>
-              <span aria-hidden="true">·</span>
-              <span>
-                {supabaseConnected
-                  ? 'Acervo disponível'
-                  : 'Acervo indisponível no momento'}
-              </span>
-            </div>
-
-            <h2 className="font-dalet-display text-3xl @[640px]:text-4xl font-semibold text-[var(--dalet-olive-950)]">
-              Instrumento de investigação textual
-            </h2>
-
-            <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--dalet-ink-muted)]">
-              Combine dez modos de pesquisa e filtros estruturais. Com o Supabase conectado, os resultados vêm da base bíblica real; sem base para um modo (tema), o sistema informa e não simula resultados. Referências cruzadas vêm da base OpenBible.info (CC BY 4.0).
-            </p>
-          </div>
-        </div>
+        <p className="text-xs font-medium text-[var(--dalet-gold-700)]">
+          {supabaseConnected
+            ? 'Acervo disponível'
+            : 'Acervo indisponível no momento'}
+        </p>
 
         {/* 10 Ferramentas de Pesquisa */}
-        <div className="space-y-2.5 pt-2 border-t border-[var(--dalet-border)]">
+        <div id="pesquisa-modo" className="scroll-mt-24 space-y-2.5 pt-2 border-t border-[var(--dalet-border)]">
           <p className="text-xs font-medium text-[var(--dalet-olive-900)]">
             Modo de pesquisa
           </p>
@@ -352,7 +350,7 @@ export default function PesquisaAvancadaModule({
           </div>
 
           {/* 7 Filtros combinados */}
-          <div className="pt-4 border-t border-[var(--dalet-border)] space-y-4">
+          <div id="pesquisa-filtros" className="scroll-mt-24 pt-4 border-t border-[var(--dalet-border)] space-y-4">
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-semibold tracking-[0.04em] text-[var(--dalet-olive-900)]">
                 Filtros de pesquisa
@@ -540,7 +538,7 @@ export default function PesquisaAvancadaModule({
 
       {/* Resultados (modelo visual estrutural) + Histórico de pesquisas */}
       <div className="grid grid-cols-1 @[900px]:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-6 items-start">
-        <section aria-labelledby="results-section-heading" className="space-y-4">
+        <section id="pesquisa-resultados" aria-labelledby="results-section-heading" className="scroll-mt-24 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3
@@ -596,11 +594,13 @@ export default function PesquisaAvancadaModule({
           )}
         </section>
 
-        <SearchHistoryPanel
-          history={history}
-          onApplyHistoryEntry={handleApplyHistoryEntry}
-          onClearHistory={() => setHistory([])}
-        />
+        <div id="pesquisa-historico" className="scroll-mt-24 min-w-0">
+          <SearchHistoryPanel
+            history={history}
+            onApplyHistoryEntry={handleApplyHistoryEntry}
+            onClearHistory={() => setHistory([])}
+          />
+        </div>
       </div>
 
       {/* Bottom Sheet de contexto completo do resultado */}
