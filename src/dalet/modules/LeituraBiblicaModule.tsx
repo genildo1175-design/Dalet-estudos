@@ -217,15 +217,6 @@ const NomeVerbeteSheet = lazy(() =>
   })),
 );
 
-// Faixa de nomes do capítulo aberto (ligação DALET | NOMES com
-// o módulo de Bíblia, 21 dez 2026): mesmo componente do painel
-// do Workspace, preguiçoso para não pesar a abertura do Leitor.
-const NomesNoCapitulo = lazy(() =>
-  import('../nomes/NomesNoCapitulo').then((m) => ({
-    default: m.NomesNoCapitulo,
-  })),
-);
-
 // Barra de anotações sob demanda (20 dez 2026): só aparece no modo
 // anotação, que nasce desligado — não precisa pesar a abertura do
 // Leitor. Baixa em tempo ocioso logo depois da abertura (sem
@@ -3068,35 +3059,6 @@ export default function LeituraBiblicaModule({
       />
       </Suspense>
       )}
-
-      {/* Nomes do capítulo aberto (21 dez 2026): só verbetes
-          reais, nos dois modos; some nas anotações e na leitura
-          limpa para nunca cobrir nem empurrar o texto marcado. */}
-      {!annotationMode &&
-        !displayPrefs.cleanReading &&
-        !loadingChapter &&
-        verses.length > 0 && (
-          <Suspense fallback={null}>
-            <NomesNoCapitulo
-              rotuloCapitulo={`${currentBook.name} ${currentChapter}`}
-              versiculos={verses}
-              versiculoFoco={focusedVerseNumber ?? selectedVerseNumber}
-              onAbrirVerbete={(nomeId) => setNomeVerbeteAbertoId(nomeId)}
-              onIrVersiculo={(verseNumber) => {
-                setSelectedVerseNumber(null);
-                setFocusedVerseNumber(verseNumber);
-                commitLocationAndHistory(
-                  currentBook,
-                  currentChapter,
-                  verseNumber,
-                );
-                document
-                  .getElementById(`dalet-verse-${verseNumber}`)
-                  ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-              }}
-            />
-          </Suspense>
-        )}
 
       <ReaderVerseList
         annotationMode={annotationMode}
