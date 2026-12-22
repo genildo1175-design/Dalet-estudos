@@ -9032,3 +9032,13 @@ Preparado localmente, sem publicar, a pedido de Genildo.
 - **Próximo passo:** aprovação de Genildo para publicar o fechamento (blocos 53 e 54 juntos); depois, prova dele no celular e na web.
 
 - **Verificação inteira do fechamento (blocos 53 e 54, 22 dez 2026):** `npm run check` inteiro verde (todas as provas, lint e build), sem falhas; aviso conhecido de chunks grandes no build, sem erro. Preparação só local, nada publicado.
+
+## Workspace: clique na palavra responde só nos painéis habilitados, LOCAL, aguardando aprovação de Genildo (22 dez 2026 às 00:54 -03)
+
+- Genildo relatou com print (Painel 1 Bíblia, Painel 2 Ficha da palavra, clique em Abrão em Gênesis 12 abrindo popup de Nomes por cima) e mandou corrigir: "se eu clico numa palavra do texto bíblico, a resposta tem que ocorrer no ou nos painéis que estiverem habilitados e não puxar de um módulo que não esteja nos painéis". Preparado sobre a `main` publicada `f590694` (Nomes fechado, 2.396 verbetes), cópia `~/workspace/dalet-nomes-40-47`. **Nada publicado:** sem commit, sem envio ao GitHub, sem deploy, sem SQL.
+- **Correção:** com o Workspace ligado, clique em palavra/nome no texto só publica a palavra/Strong no contexto dos painéis (sincronização principal/independente/grupo intacta) e atualiza a Ficha da palavra se ela já estiver num painel, ou semeia o Strong se ele já estiver num painel e houver código. Não abre folha/popup de Nomes, não abre popup da ficha, não cria painel novo, não troca módulo de painel e não abre divisão dupla. Nomes em painel habilitado abre o verbete nesse painel pela palavra no contexto, como já fazia. Fora do Workspace, comportamento aprovado intacto: nome reconhecido abre verbete em folha/popup, palavra comum no caminho de sempre, significado simples no Simples.
+- **Casos parecidos tratados:** popup da ficha da palavra (não abre no Workspace e não força painel), Strong semeado só se já em painel, tela única não vira dupla pelo clique. Painel de estudo do versículo pela barrinha/ícone continua sendo ação explícita dele, sem mudança.
+- **Arquivos exatos:** `src/dalet/modules/LeituraBiblicaModule.tsx`, `src/dalet/workspace/WorkspaceHost.tsx`, `scripts/check-ligacao-paineis.ts` (três provas novas) e este registro. Sem `.env`, chaves, `node_modules`, `dist`, prints ou `package-lock`.
+- **Limites honestos:** sem prova no celular/web de Genildo; o print é dele e o reteste no mesmo arranjo (Painel 1 Bíblia, Painel 2 Ficha, clique em Abrão) é dele depois de publicar.
+- **Plano de volta:** voltar ao estado publicado `f590694`, sem tocar em dados ou preferências.
+- **Próximo passo:** aprovação de Genildo para publicar só esta correção; silêncio não é autorização.
