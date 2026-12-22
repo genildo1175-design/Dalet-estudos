@@ -28,7 +28,12 @@ import {
 } from '../services/readerPersistenceService';
 import { LivroInternoView } from './LivroInternoView';
 import type { DaletModuleProps } from '../types/navigation';
-import { BookLibraryCard, DaletSearchInput, EmptyState } from '../ui';
+import {
+  BookLibraryCard,
+  DaletSearchInput,
+  EmptyState,
+  SumarioInterno,
+} from '../ui';
 import {
   alternarCapituloLido,
   CAPITULOS_LIDOS_PADRAO,
@@ -85,7 +90,6 @@ export function LivrosBibliaView({ onNavigateModule }: DaletModuleProps) {
   const [livroAberto, setLivroAberto] = useState<BibliotecaBookEntry | null>(
     null,
   );
-  const [secaoAtiva, setSecaoAtiva] = useState<SecaoSumario>('visao-geral');
   // Contexto real do aparelho — última referência do
   // histórico, favoritos recentes e a tradução salva no Leitor,
   // visível e trocável aqui sem perder o contexto.
@@ -137,7 +141,6 @@ export function LivrosBibliaView({ onNavigateModule }: DaletModuleProps) {
   };
 
   const irParaSecao = (secao: SecaoSumario) => {
-    setSecaoAtiva(secao);
     if (secao === 'visao-geral') {
       rolarPara('livros-visao-geral');
     } else if (secao === 'categorias') {
@@ -272,37 +275,18 @@ export function LivrosBibliaView({ onNavigateModule }: DaletModuleProps) {
         </div>
       </header>
 
-      {/* Sumário interno discreto: rola para as seções reais desta
-          página, sem repetir as abas da Biblioteca. */}
-      <nav
-        aria-label="Sumário desta página"
-        className="dalet-livros-sumario -mt-3 flex items-center gap-1.5 px-0.5 py-1"
-      >
-        <span
-          aria-hidden="true"
-          className="shrink-0 px-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--dalet-gold-700)]"
-        >
-          Sumário
-        </span>
-        {SUMARIO.map((item) => {
-          const ativa = secaoAtiva === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => irParaSecao(item.id)}
-              aria-current={ativa ? 'true' : undefined}
-              className={`min-h-[40px] shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3.5 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
-                ativa
-                  ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
-                  : 'text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
-              }`}
-            >
-              {item.rotulo}
-            </button>
-          );
-        })}
-      </nav>
+      {/* Sumário interno discreto (componente único da casa): rola
+          para as seções reais desta página, sem repetir as abas da
+          Biblioteca. Antigo/Novo dividem a mesma grade, por isso a
+          seção ativa aqui vem do toque, não da rolagem. */}
+      <SumarioInterno
+        className="-mt-3"
+        acompanharRolagem={false}
+        itens={SUMARIO.map((item) => ({
+          ...item,
+          onSelecionar: () => irParaSecao(item.id),
+        }))}
+      />
 
       {/* Visão geral: indicadores reais calculados do catálogo. */}
       <section
