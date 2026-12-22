@@ -21,6 +21,8 @@ import {
 import {
   capitulosDoLivro,
   CHAVE_FILTROS_LIVROS,
+  continuarLendo,
+  favoritosRecentes,
   destinoLeitorDoLivro,
   FILTROS_LIVROS_PADRAO,
   filtrarLivros,
@@ -102,7 +104,7 @@ check('sumário interno discreto com seções reais e ativa identificável',
   view.includes("aria-current={ativa ? 'true' : undefined}") && view.includes('scrollIntoView') &&
   view.includes('prefers-reduced-motion'));
 check('sumário não repete as abas da Biblioteca (sem Minha leitura/Favoritos)',
-  !view.includes('Minha leitura') && !view.includes('Favoritos') && modulo.includes("rotulo: 'Livros da Bíblia'"));
+  !view.includes('Minha leitura') && modulo.includes("rotulo: 'Livros da Bíblia'"));
 check('sem manchete/faixa duplicada da casca na aba Livros',
   modulo.includes("aba === 'livros' ? null") && !modulo.includes('imgRevistaLivros'));
 
@@ -193,4 +195,27 @@ check('página interna sem Workspace e sem bastidores',
   !/workspace/i.test(internoSemComentarios) &&
   !/lote|piloto/i.test(internoSemComentarios));
 
-console.log(`\n${passed} provas de Livros e capítulos (Lotes 1–2) verdes.`);
+/* --- Lote 3: continuar lendo e tradução visível --- */
+check('sem histórico, continuar lendo é vazio declarado (nada inventado)',
+  continuarLendo([]) === null && view.includes('Você ainda não leu neste aparelho'));
+const ultima = continuarLendo([{ bookId: 'gen', chapter: 12, verse: 1, translationId: 'CVC' }]);
+check('última referência real com livro, capítulo, versículo e tradução',
+  ultima?.rotulo === 'Gênesis 12:1' && ultima.traducao === 'CVC' && ultima.capitulo === 12);
+check('histórico de livro desconhecido não vira referência',
+  continuarLendo([{ bookId: 'xxx', chapter: 1, verse: null, translationId: 'ARC' }]) === null);
+const favs = favoritosRecentes([
+  { bookId: 'sal', chapter: 23, verse: 1, translationId: 'ARC', reference: 'Salmos 23:1', createdAt: '2026-12-20T00:00:00Z' },
+  { bookId: 'joa', chapter: 1, verse: 1, translationId: 'ARC', reference: 'João 1:1', createdAt: '2026-12-22T00:00:00Z' },
+]);
+check('favoritos recentes reais, mais novos primeiro, no máximo 3',
+  favs.length === 2 && favs[0].rotulo === 'João 1:1' && favoritosRecentes([]).length === 0);
+check('tradução visível e trocável, gravada na posição do Leitor',
+  view.includes('Tradução da leitura') && view.includes('trocarTraducao') &&
+  view.includes('persistReaderPosition({ ...loadReaderPosition(), translationId: nova })') &&
+  view.includes("aria-pressed={traducao === opcao}"));
+check('continuar e favoritos abrem na tradução escolhida, com versículo',
+  view.includes('destinoLeitorDoLivro(ref.livro, ref.capitulo, traducao, ref.versiculo)'));
+check('sem duplicar Minha leitura/Histórico completos nesta página',
+  !view.includes('Minha leitura') && view.includes('Continuar lendo'));
+
+console.log(`\n${passed} provas de Livros e capítulos (Lotes 1–3) verdes.`);
