@@ -371,7 +371,7 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
 
   return (
     <div
-      className={`min-w-0 space-y-6 dalet-mb-revista${
+      className={`mx-auto w-full min-w-0 max-w-[1440px] space-y-6 px-4 py-3 sm:px-5 sm:py-4 lg:px-6 dalet-mb-revista${
         minhaBiblioteca ? '' : ' dalet-bib-revista'
       }`}
     >
