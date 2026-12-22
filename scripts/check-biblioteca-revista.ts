@@ -146,7 +146,7 @@ check('celular de 360px: imagem na largura inteira e maior (360 × 192), sem rol
 /* --- nenhuma função, destino, busca ou persistência mudou --- */
 check('peças visuais sem armazenamento, rede ou navegação', !/localStorage|sessionStorage|fetch\(|setItem/.test(css + cabecalho + hero));
 check('busca e filtros do Ler intactos', lerView.includes('placeholder="Buscar na Biblioteca: título, autor, personagem, povo, livro..."') && lerView.includes('Até 3 min') && lerView.includes('Só favoritos') && lerView.includes('Começados'));
-check('busca, filtros e grade dos Livros intactos', livrosView.includes('placeholder="Pesquisar livro por nome (ex.: Salmos, Atos)..."') && livrosView.includes('Antigo Testamento (39)') && livrosView.includes('Novo Testamento (27)') && livrosView.includes('<BookLibraryCard'));
+check('busca, filtros e grade dos Livros na página editorial (22 dez 2026)', livrosView.includes('placeholder="Buscar livro por nome ou abreviação') && livrosView.includes('Antigo Testamento (${numero(indicadores.antigoTestamento)})') && livrosView.includes('Novo Testamento (${numero(indicadores.novoTestamento)})') && livrosView.includes('<BookLibraryCard') && livrosView.includes('DALET') && !biblioteca.includes('imgRevistaLivros'));
 check('pesquisa e categorias dos Comentários intactas', comentariosView.includes('placeholder="Ex.: Calvino, Henry, Westcott..."') && comentariosView.includes('Consultar Acervo'));
 check('destinos preservados (Comentários, coleção, item, leitura)', biblioteca.includes("onNavigateModule('biblioteca-comentarios')") && biblioteca.includes('onAbrirColecao={abrirColecao}') && biblioteca.includes('onAbrirItem={abrirItem}') && biblioteca.includes('onContinuarItem={lerItem}'));
 for (const core of [
