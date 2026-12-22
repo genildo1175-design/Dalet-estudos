@@ -318,3 +318,44 @@ export function BotaoRetornoRevista({
     </div>
   );
 }
+
+/**
+ * Setas do padrão Dalet (ordem de Genildo, 22 dez 2026):
+ * retorno ao último passo e retorno ao topo, em todas as
+ * páginas do padrão revista. As revistas com
+ * NavegacaoEditorialRevista já têm o par flutuante próprio
+ * (ponto de leitura + topo) e não recebem este — uma entrada
+ * por função. Último passo usa o voltar do app (mesmo
+ * histórico do navegador/Android), sem duplicar navegação.
+ */
+export function SetasPadraoDalet({ onUltimoPasso }: { onUltimoPasso?: () => void }) {
+  const [mostrarTopo, setMostrarTopo] = useState(false);
+  useEffect(() => {
+    const area = areaDeRolagem();
+    if (!area) return;
+    const atualizar = () => setMostrarTopo(area.scrollTop > 600);
+    atualizar();
+    area.addEventListener('scroll', atualizar, { passive: true });
+    return () => area.removeEventListener('scroll', atualizar);
+  }, []);
+  if (!onUltimoPasso && !mostrarTopo) return null;
+  const classe =
+    'flex h-[48px] w-[48px] items-center justify-center rounded-full border border-[#C69B3A] bg-[#14100A] text-[#DFB85C] shadow-xl hover:bg-[#241B0C] cursor-pointer';
+  return (
+    <div className="fixed bottom-24 right-4 z-40 flex items-center gap-2 lg:bottom-8 print:hidden">
+      {onUltimoPasso ? (
+        <button type="button" data-sem-retorno onClick={onUltimoPasso}
+          aria-label="Voltar ao último passo" title="Voltar ao último passo" className={classe}>
+          <DaletIcon name="undo" size={21} />
+        </button>
+      ) : null}
+      {mostrarTopo ? (
+        <button type="button" data-sem-retorno
+          onClick={() => areaDeRolagem()?.scrollTo({ top: 0, behavior: comportamentoRolagemRevista() })}
+          aria-label="Voltar ao topo da página" title="Voltar ao topo" className={classe}>
+          <DaletIcon name="chevron-up" size={22} />
+        </button>
+      ) : null}
+    </div>
+  );
+}
