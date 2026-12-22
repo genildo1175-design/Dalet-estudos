@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { DaletSearchInput, EmptyState, SumarioInterno } from '../ui';
+import { DaletSearchInput, EmptyState, SumarioRevista } from '../ui';
 import {
   BibliotecaCapa,
   BibliotecaPrateleira,
@@ -124,8 +124,8 @@ export function BibliotecaLerView({
           rola para as seções reais, sem repetir as abas da
           Biblioteca. Na busca ele sai, porque as seções saem. */}
       {!buscando ? (
-        <SumarioInterno
-          className="-mt-4"
+        <SumarioRevista
+rotulo="DALET | BIBLIOTECA"
           itens={[
             { id: 'ler-estante', rotulo: 'Estante' },
             { id: 'ler-autores', rotulo: 'Autores' },
