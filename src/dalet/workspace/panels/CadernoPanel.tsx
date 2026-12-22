@@ -80,6 +80,11 @@ export default function CadernoPanel(props: PanelToolProps) {
   if (editando) {
     return (
       <div className="p-3">
+        <p className="mb-2 text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
+          Editando anotação — o texto está em {props.contextLabel}.
+          Fechar o editor volta às anotações deste capítulo, sem
+          perder o que foi guardado.
+        </p>
         <Suspense
           fallback={
             <p role="status" className="text-sm text-[var(--dalet-ink-muted)]">

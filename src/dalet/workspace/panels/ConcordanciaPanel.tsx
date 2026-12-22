@@ -26,7 +26,6 @@ export default function ConcordanciaPanel(props: PanelToolProps) {
   );
   return (
     <ConcordanceView
-      key={props.seed?.nonce ?? 0}
       books={books}
       provider={provider}
       hostBridge={hostBridge}

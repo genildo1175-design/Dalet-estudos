@@ -16,7 +16,20 @@ export default function FichaPalavraPanel(props: PanelToolProps) {
       </p>
     );
   }
+  const foraDoVersiculo =
+    context.bookId !== props.context.bookId ||
+    context.chapter !== props.context.chapter ||
+    context.verse !== props.context.verse;
   return (
+    <>
+      {foraDoVersiculo && (
+        <p className="mb-2 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] px-3 py-2 text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
+          Ficha de “{context.word}” ({context.bookName}{' '}
+          {context.chapter}:{context.verse}). O texto está em{' '}
+          {props.contextLabel} — clique numa palavra dele e a ficha
+          troca para ela.
+        </p>
+      )}
     <WordStudySheet
       key={`${context.bookId}:${context.chapter}:${context.verse}:${context.word}:${props.seed?.strongCode ?? ''}`}
       context={context}
@@ -29,5 +42,6 @@ export default function FichaPalavraPanel(props: PanelToolProps) {
         })
       }
     />
+    </>
   );
 }

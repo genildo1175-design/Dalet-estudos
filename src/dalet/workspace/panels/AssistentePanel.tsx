@@ -1,17 +1,17 @@
 /**
- * Adaptador de painel: Assistente de Estudo Bíblico existente,
- * semeado com a referência do contexto ao abrir. Trocar de
- * versículo depois não apaga a conversa em andamento.
+ * Adaptador de painel: Assistente de Estudo Bíblico existente.
+ * Ligação com o texto (21 dez 2026): a referência acompanha o
+ * versículo clicado e o Strong acompanha a palavra clicada, sem
+ * apagar a conversa nem a pergunta em andamento — só os campos
+ * de contexto mudam. Antes a referência ficava congelada na
+ * abertura do painel.
  */
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { AssistantWorkspaceView } from '../../assistant/AssistantWorkspaceView';
 import type { AssistantHostBridge } from '../../assistant/contracts';
 import type { PanelToolProps } from './panelTipos';
 
 export default function AssistentePanel(props: PanelToolProps) {
-  const [initialReference] = useState(
-    () => props.seed?.referenceLabel ?? props.contextLabel,
-  );
   const { onJumpToReference, onOpenModule, onOpenAtlas } = props;
   const hostBridge = useMemo<AssistantHostBridge>(
     () => ({
@@ -25,9 +25,8 @@ export default function AssistentePanel(props: PanelToolProps) {
   );
   return (
     <AssistantWorkspaceView
-      key={props.seed?.nonce ?? 0}
       hostBridge={hostBridge}
-      initialReference={initialReference}
+      initialReference={props.seed?.referenceLabel ?? props.contextLabel}
       initialStrongCode={
         props.seed?.strongCode ?? props.context.strongCode ?? ''
       }
