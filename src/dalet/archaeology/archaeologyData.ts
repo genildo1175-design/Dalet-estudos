@@ -1,9 +1,3 @@
-import telDanImg from '../../assets/images/artifact_tel_dan_stele_1796616302743.jpg';
-import lakhishImg from '../../assets/images/artifact_lakhish_ostracon_1796616304154.jpg';
-import cyrusImg from '../../assets/images/artifact_cyrus_cylinder_1796616302674.jpg';
-import deadSeaImg from '../../assets/images/artifact_dead_sea_scrolls_1796616302481.jpg';
-import pilateImg from '../../assets/images/artifact_pilate_stone_1796616304326.jpg';
-import potteryImg from '../../assets/images/artifact_ancient_coin_pottery_1796616304831.jpg';
 import type { ArchaeologyArtifactRecord } from './contracts';
 
 /**
@@ -27,6 +21,9 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
     museumOrInstitution: 'Museu Egípcio do Cairo, Egito',
     imageCaption:
       'Representação esquemática de estela real egípcia em granito com determinativo de povo (linha 27).',
+    imageCredit: { status: 'sem-foto' },
+    evidenceMarker: 'bem-documentado',
+    evidenceLimits: 'A estela atesta o nome Israel no fim do século XIII a.C.; não descreve o Êxodo nem confirma a narrativa bíblica dos acontecimentos.',
     materialAndDimensions: 'Granito preto reaproveitado · 318 × 163 × 32 cm',
     description:
       'Estela comemorativa das campanhas do faraó Merneptah na Líbia e em Canaã. A antepenúltima linha contém a mais antiga menção extrabíblica conhecida ao nome "Israel" (ysrỉꜣr), grafado com o determinativo hieroglífico de grupo étnico ou povo seminômade, em contraste com cidades-Estado fortificadas.',
@@ -75,9 +72,21 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
     periodLabel: 'Idade do Ferro II · Monarquia Dividida',
     discoveryLocation: 'Tel Dan (Laís), norte de Israel (escavação de Avraham Biran, 1993–1994)',
     museumOrInstitution: 'Museu de Israel, Jerusalém',
-    imageUrl: telDanImg,
     imageCaption:
-      'Placa museológica ilustrativa de estela em basalto com escrita aramaica incisa (referência tipológica à Estela de Tel Dã).',
+      'Estela de Tel Dã em exposição no Israel Museum, Jerusalém.',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/JRSLM_300116_Tel_Dan_Stele_01.jpg/960px-JRSLM_300116_Tel_Dan_Stele_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20160224084511',
+    imageCredit: {
+      status: 'licenciada',
+      titulo: 'JRSLM 300116 Tel Dan Stele 01',
+      autor: 'Oren Rozen',
+      instituicao: 'Israel Museum, Jerusalém (objeto); Wikimedia Commons (fotografia)',
+      licenca: 'CC BY-SA 4.0',
+      fonteUrl: 'https://commons.wikimedia.org/wiki/File:JRSLM_300116_Tel_Dan_Stele_01.jpg',
+      acessadoEm: '22 dez 2026',
+      alteracao: 'Miniatura da Wikimedia Commons, sem corte próprio do Dalet',
+    },
+    evidenceMarker: 'bem-documentado',
+    evidenceLimits: 'A leitura "casa de Davi" é amplamente aceita, mas o fragmento não prova por si só os relatos dos livros de Samuel e Reis.',
     materialAndDimensions: 'Basalto vulcânico esculpido · Fragmento A: 32 × 22 cm',
     description:
       'Inscrição triunfal fragmentária atribuída geralmente a Hazael, rei de Arã-Damasco, celebrando vitórias militares sobre os reis de Israel e da "Casa de Davi" (bytdwd, linha 9). É a primeira referência epigráfica reconhecida amplamente ao nome dinástico de Davi fora do texto bíblico.',
@@ -128,6 +137,9 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
     museumOrInstitution: 'Museu do Louvre, Paris',
     imageCaption:
       'Placa esquemática de estela moabita em basalto com 34 linhas em escrita semítica noroeste.',
+    imageCredit: { status: 'sem-foto' },
+    evidenceMarker: 'bem-documentado',
+    evidenceLimits: 'É a versão moabita dos fatos: confirma nomes e conflitos, sem ser relato neutro nem prova de cada detalhe bíblico.',
     materialAndDimensions: 'Basalto negro · 124 × 71 cm · 34 linhas',
     description:
       'Monumento erguido pelo rei Mesha de Moabe comemorando sua rebelião bem-sucedida contra o domínio do Reino de Israel após a morte de Acabe. Menciona o rei Onri de Israel, a tribo de Gade e o nome divino YHWH (linha 18).',
@@ -178,6 +190,9 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
     museumOrInstitution: 'British Museum, Londres',
     imageCaption:
       'Esquema museológico do segundo registro do obelisco mostrando a prostração de Jeú diante de Salmaneser III.',
+    imageCredit: { status: 'sem-foto' },
+    evidenceMarker: 'identificacao-provavel',
+    evidenceLimits: 'A identificação da figura com Jeú é provável e debatida; o relevo é propaganda real assíria, não retrato fiel.',
     materialAndDimensions: 'Calcário escuro (alabastro negro) · 197,8 × 45 cm',
     description:
       'Obelisco com vinte relevos e epígrafe em cuneiforme acádio enumerando as campanhas de Salmaneser III. O segundo registro retrata visualmente um emissário israelita — ou o próprio rei Jeú ("Ia-ú-a, filho de Onri") — prostrando-se e entregando prata, ouro e vasos ao monarca assírio.',
@@ -227,6 +242,9 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
     museumOrInstitution: 'British Museum, Londres (exemplares irmãos em Chicago e Jerusalém)',
     imageCaption:
       'Esquema hexagonal de prisma cuneiforme narrando o cerco a Jerusalém em 701 a.C.',
+    imageCredit: { status: 'sem-foto' },
+    evidenceMarker: 'bem-documentado',
+    evidenceLimits: 'É o relato oficial assírio da campanha; silencia sobre o desfecho em Jerusalém e não confirma a explicação bíblica do livramento.',
     materialAndDimensions: 'Argila cozida hexagonal · 38 cm de altura · 6 colunas acádias',
     description:
       'Anais reais do rei assírio Senaqueribe descrevendo sua terceira campanha militar contra o Levante em 701 a.C. Relata a tomada de 46 cidades fortificadas de Judá e o bloqueio de "Ezequias, o judeu", mantido "como um pássaro na gaiola dentro de Jerusalém, sua cidade real".',
@@ -276,6 +294,9 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
     museumOrInstitution: 'Museus Arqueológicos de Istambul, Turquia',
     imageCaption:
       'Painel paleográfico esquemático das 6 linhas em hebraico antigo gravadas na rocha calcária do túnel.',
+    imageCredit: { status: 'sem-foto' },
+    evidenceMarker: 'bem-documentado',
+    evidenceLimits: 'A inscrição não nomeia Ezequias; a ligação com a obra dele é inferência histórica bem fundamentada, não assinatura do rei.',
     materialAndDimensions: 'Calcário entalhado · 50 × 66 cm · 6 linhas em paleo-hebraico',
     description:
       'Inscrição gravada na parede interna do túnel de 533 metros que conduz as águas da fonte de Giom até o reservatório de Siloé, comemorando o momento em que duas equipes de escavadores vindas de direções opostas ouviram o som dos golpes e se encontraram rocha adentro.',
@@ -323,9 +344,11 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
     periodLabel: 'Fim do Reino de Judá · Campanha Babilônica',
     discoveryLocation: 'Tel Lachish (Tell ed-Duweir), Judeia (J. L. Starkey, 1935–1938)',
     museumOrInstitution: 'British Museum (Londres) e Museu de Israel (Jerusalém)',
-    imageUrl: lakhishImg,
     imageCaption:
       'Fotografia museológica ilustrativa de fragmento cerâmico (óstraco) com escrita paleo-hebraica a tinta da Idade do Ferro.',
+    imageCredit: { status: 'sem-foto' },
+    evidenceMarker: 'bem-documentado',
+    evidenceLimits: 'As cartas mostram o clima dos últimos dias de Judá; leituras de trechos danificados seguem debatidas linha a linha.',
     materialAndDimensions: 'Fragmentos de jarros cerâmicos da Sefelá · tinta à base de carbono/ferro',
     description:
       'Conjunto de cacos de cerâmica escritos em hebraico antigo encontrados na camada de destruição incendiada de Laquis. As mensagens tratam de comunicações militares urgentes entre postos avançados e o comandante Yaosh, mencionando o apagamento dos sinais de fogo de Azeca.',
@@ -375,6 +398,9 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
     museumOrInstitution: 'Vorderasiatisches Museum (Pergamonmuseum), Berlim',
     imageCaption:
       'Esquema de tabuinha administrativa babilônica em argila listando rações de óleo de gergelim para cativos reais.',
+    imageCredit: { status: 'sem-foto' },
+    evidenceMarker: 'bem-documentado',
+    evidenceLimits: 'Atestam Joaquim e sua casa em Babilônia recebendo rações; não relatam o exílio inteiro nem as condições de todos os deportados.',
     materialAndDimensions: 'Tabuinhas de argila crua/cozida · registro administrativo oficial',
     description:
       'Registros contábeis dos armazéns palacianos da Babilônia que enumeram entregas mensais de óleo para estrangeiros ilustres mantidos na corte. Quatro tabuinhas mencionam expressamente "Ya’u-kînu, rei da terra de Yahudu" (Joaquim, rei de Judá) e seus cinco filhos.',
@@ -422,9 +448,21 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
     periodLabel: 'Início do Império Aquemênida (Pérsia)',
     discoveryLocation: 'Templo de Esagila, Babilônia, Iraque (Hormuzd Rassam, 1879)',
     museumOrInstitution: 'British Museum, Londres',
-    imageUrl: cyrusImg,
     imageCaption:
-      'Fotografia museológica em vitrine de cilindro mesopotâmico de argila cozida com escrita cuneiforme acádia.',
+      'Cilindro de Ciro no British Museum, Londres.',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Cyrus_Cylinder%2C_Babylon%2C_Iraq%2C_mid_500s_BC%2C_cuneiform_on_clay_-_British_Museum_-_DSC01316.jpg/960px-Cyrus_Cylinder%2C_Babylon%2C_Iraq%2C_mid_500s_BC%2C_cuneiform_on_clay_-_British_Museum_-_DSC01316.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20240718135410',
+    imageCredit: {
+      status: 'licenciada',
+      titulo: 'Cyrus Cylinder, Babylon, Iraq, mid 500s BC, cuneiform on clay - British Museum - DSC01316',
+      autor: 'Daderot',
+      instituicao: 'British Museum (objeto); Wikimedia Commons (fotografia)',
+      licenca: 'CC0 1.0',
+      fonteUrl: 'https://commons.wikimedia.org/wiki/File:Cyrus_Cylinder,_Babylon,_Iraq,_mid_500s_BC,_cuneiform_on_clay_-_British_Museum_-_DSC01316.jpg',
+      acessadoEm: '22 dez 2026',
+      alteracao: 'Miniatura da Wikimedia Commons, sem corte próprio do Dalet',
+    },
+    evidenceMarker: 'relacao-contextual',
+    evidenceLimits: 'O cilindro não menciona os judeus nem Jerusalém; a relação com o retorno é contextual, pela política persa que ele documenta.',
     materialAndDimensions: 'Argila cozida em forma de barril · 22,5 × 10 cm · 45 linhas acádias',
     description:
       'Declaração fundacional emitida em nome de Ciro II após a conquista pacífica da Babilônia em 539 a.C. O texto legitima seu governo sob Marduque, critica Nabonido e decreta a devolução de imagens sagradas e o retorno de populações deslocadas aos seus santuários de origem.',
@@ -472,9 +510,11 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
     periodLabel: 'Período Helenístico Tardio / Asmoneu',
     discoveryLocation: 'Caverna 1 de Qumran, margem noroeste do Mar Morto (1947)',
     museumOrInstitution: 'Santuário do Livro — Museu de Israel, Jerusalém',
-    imageUrl: deadSeaImg,
     imageCaption:
       'Fotografia museológica em vitrine de pergaminho hebraico antigo (alusiva ao Grande Rolo de Isaías de Qumran).',
+    imageCredit: { status: 'sem-foto' },
+    evidenceMarker: 'bem-documentado',
+    evidenceLimits: 'Mostra o texto de Isaías séculos antes dos códices medievais; variantes existem e a datação é faixa, não ano exato.',
     materialAndDimensions: '17 folhas de pergaminho de pele costuradas · 7,34 m de comprimento · 54 colunas',
     description:
       'O mais completo manuscrito bíblico preservado dentre os Manuscritos do Mar Morto, contendo praticamente todos os 66 capítulos do livro de Isaías em escrita hebraica asmoneia, cerca de mil anos mais antigo que os grandes códices massoréticos medievais.',
@@ -522,9 +562,21 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
     periodLabel: 'Judeia Romana · Principado de Tibério',
     discoveryLocation: 'Teatro Romano de Cesareia Marítima, Israel (Antonio Frova, 1961)',
     museumOrInstitution: 'Museu de Israel, Jerusalém (réplica exposta em Cesareia)',
-    imageUrl: pilateImg,
     imageCaption:
-      'Ilustração tipológica de epigrafia romana em pedra calcária (a inscrição original de Cesareia conserva as linhas "[...]S TIBERIEVM / [...]NTIVS PILATVS / [...]ECTVS IVDA[EAE]").',
+      'Inscrição de Pôncio Pilatos, de Cesareia Marítima, no Israel Museum, Jerusalém.',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Limestone_Inscription_with_Name_of_Pontius_Pilate%2C_Caesarea%2C_26-36_AD_%2842500903014%29.jpg/960px-Limestone_Inscription_with_Name_of_Pontius_Pilate%2C_Caesarea%2C_26-36_AD_%2842500903014%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20191128131257',
+    imageCredit: {
+      status: 'licenciada',
+      titulo: 'Limestone Inscription with Name of Pontius Pilate, Caesarea, 26-36 AD (42500903014)',
+      autor: 'Gary Todd',
+      instituicao: 'Israel Museum, Jerusalém (objeto); Wikimedia Commons (fotografia)',
+      licenca: 'CC0 1.0',
+      fonteUrl: 'https://commons.wikimedia.org/wiki/File:Limestone_Inscription_with_Name_of_Pontius_Pilate,_Caesarea,_26-36_AD_(42500903014).jpg',
+      acessadoEm: '22 dez 2026',
+      alteracao: 'Miniatura da Wikimedia Commons, sem corte próprio do Dalet',
+    },
+    evidenceMarker: 'bem-documentado',
+    evidenceLimits: 'Confirma Pilatos e seu título de prefeito; nada diz sobre o julgamento de Jesus.',
     materialAndDimensions: 'Bloco calcário reutilizado em escadaria · 82 × 65 cm',
     description:
       'Bloco calcário dedicatório no qual o nome e o título oficial do governador romano da Judeia aparecem gravados em latim: "[Pô]ncio Pilatos, [Prefe]ito da Jude[ia]". Constitui a única inscrição contemporânea conhecida que nomeia Pôncio Pilatos.',
@@ -574,6 +626,9 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
     museumOrInstitution: 'Museu Arqueológico de Delfos, Grécia',
     imageCaption:
       'Esquema epigráfico de carta imperial grega de Cláudio mencionando o procônsul Lúcio Júnio Gálio.',
+    imageCredit: { status: 'sem-foto' },
+    evidenceMarker: 'bem-documentado',
+    evidenceLimits: 'Ajuda a datar a passagem de Paulo por Corinto; a data exata depende de reconstrução das letras perdidas.',
     materialAndDimensions: 'Nove fragmentos de calcário gravados em grego koiné',
     description:
       'Carta do imperador romano Cláudio à cidade de Delfos fazendo referência explícita ao procônsul da Acaia, Lúcio Júnio Gálio (irmão do filósofo Sêneca). A datação pelas aclamações imperiais de Cláudio fixa o proconsulado de Gálio entre 51 e 52 d.C.',
@@ -623,6 +678,9 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
     museumOrInstitution: 'Parque Arqueológico de Cafarnaum / Custódia Franciscana',
     imageCaption:
       'Planta arqueológica esquemática da ínsula residencial e das fundações basálticas sob a sinagoga monumental.',
+    imageCredit: { status: 'sem-foto' },
+    evidenceMarker: 'relacao-contextual',
+    evidenceLimits: 'As estruturas visíveis são em grande parte posteriores ao século I; a casa de Pedro é identificação tradicional debatida.',
     materialAndDimensions: 'Basalto vulcânico local (séc. I) e calcário branco posterior',
     description:
       'Escavações revelaram uma vila pesqueira organizada em ínsulas domésticas de pedra basáltica negra do século I d.C., incluindo um complexo residencial com reboco antigo e grafites cristãos posteriores, além de fundações basálticas sob a sinagoga monumental tardia.',
@@ -670,9 +728,11 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
     periodLabel: 'Final do Segundo Templo / Judeia Romana',
     discoveryLocation: 'Escavações de Jerusalém, Massada e Qumran',
     museumOrInstitution: 'Museu de Israel (Jerusalém) e British Museum',
-    imageUrl: potteryImg,
     imageCaption:
       'Fotografia museológica de moeda judaica antiga em prata com legenda paleo-hebraica ao lado de lucerna cerâmica a óleo.',
+    imageCredit: { status: 'sem-foto' },
+    evidenceMarker: 'evidencia-indireta',
+    evidenceLimits: 'Moedas e lucerna ilustram o mundo material do período; nenhum exemplar específico está ligado a uma cena bíblica.',
     materialAndDimensions: 'Prata pura (~14 g no siclo) e terracota moldada',
     description:
       'Exemplares representativos da cultura material judaica do século I d.C.: moedas cunhadas em caracteres paleo-hebraicos ("Jerusalém a Santa" / "Ano Um da Redenção") durante a Primeira Revolta contra Roma e lucernas domésticas de cerâmica moldada.',
@@ -722,6 +782,9 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
     museumOrInstitution: 'Parco Archeologico del Colosseo, Roma',
     imageCaption:
       'Desenho arquitetônico do painel interno sul exibindo a menorá de sete braços e a mesa dos pães.',
+    imageCredit: { status: 'sem-foto' },
+    evidenceMarker: 'bem-documentado',
+    evidenceLimits: 'O relevo é propaganda imperial romana do saque de 70 d.C.; detalhes dos objetos são representação artística, não inventário.',
     materialAndDimensions: 'Mármore pentélico · Arco honorífico de ~15,4 m de altura',
     description:
       'Arco triunfal comemorando a vitória romana na Guerra Judaica (66–73 d.C.) e a destruição de Jerusalém em 70 d.C. O painel interno meridional retrata soldados romanos carregando em procissão os utensílios sagrados do Templo, incluindo a Menorá de ouro.',
@@ -771,6 +834,9 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
     museumOrInstitution: 'John Rylands Research Institute and Library, Manchester',
     imageCaption:
       'Representação paleográfica frente/verso (recto e verso) em papiro com escrita uncial grega de João 18:31–33, 37–38.',
+    imageCredit: { status: 'sem-foto' },
+    evidenceMarker: 'interpretacao-debatida',
+    evidenceLimits: 'É fragmento pequeno de João 18; a datação no início do século II é faixa debatida, não prova de data exata do evangelho.',
     materialAndDimensions: 'Fragmento de folha de códice em papiro · 8,9 × 6 cm',
     description:
       'O mais antigo fragmento manuscrito sobrevivente amplamente reconhecido do Novo Testamento. Escrito em grego koiné em ambos os lados de uma folha de códice (formato livro, não rolo), preserva trechos de João 18:31–33 (recto) e 18:37–38 (verso).',
