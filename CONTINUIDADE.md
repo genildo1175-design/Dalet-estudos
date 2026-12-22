@@ -9167,3 +9167,7 @@ Pedido de Genildo com 3 prints: página Biblioteca no padrão DALET | GENEALOGIA
 - Modo Simples: conteúdo segue do Modo Estudo, como era; a aba mostra convite e não monta a base. Destino de busca `comentarios` classificado só-Estudo.
 - Prova nova `check-comentarios-biblioteca` (15 verificações) ligada ao `npm run check`. Sem publicar; publicação só com aprovação de Genildo. Plano de volta: main publicada `277b01b`.
 - Acervo bibliográfico do antigo módulo (fichas, comparador, favoritos, bibliografia) preservado como seção da aba, sob demanda; prova do lote com 16 verificações.
+
+### Seis páginas da Biblioteca — Lote 3 preparado localmente (22 dez 2026, aguardando aprovação, NÃO publicado)
+
+Cards editoriais com imagem: 6 artes novas dos comentaristas (Matthew Henry, Jamieson/Fausset/Brown em cena de três estudiosos sem rosto único, Adam Clarke, João Calvino, John Gill, Albert Barnes — WebP 1024×640, 38–59 KB, rosto conferido, ambiente de época, sem texto legível) completando os 9 cards de Comentários; capa editorial por categoria em Favoritos (arte existente reaproveitada), miniatura por fonte e faixa verde/dourada de agrupamento no Histórico, imagem no cartão Continuar de Minha leitura. Binários sobem pela página do GitHub só na publicação aprovada, imagens antes do texto. Plano de volta: main publicada 87288d7.
