@@ -27,7 +27,17 @@ import {
 } from '../biblioteca/bibliotecaTipos';
 import { LivrosBibliaView } from '../biblioteca/LivrosBibliaView';
 import { ComentariosBibliotecaView } from '../biblioteca/ComentariosBibliotecaView';
-import { abrirItemBiblioteca, abrirPorId } from '../core/destinos';
+import {
+  abrirComentarios,
+  abrirFavoritos,
+  abrirHistorico,
+  abrirItemBiblioteca,
+  abrirLeitura,
+  abrirLivros,
+  abrirMinhaLeitura,
+  abrirPorId,
+  type DaletDestino,
+} from '../core/destinos';
 import { FavoritosView } from '../minha-biblioteca/FavoritosView';
 import { HistoricoView } from '../minha-biblioteca/HistoricoView';
 import { MinhaLeituraView } from '../minha-biblioteca/MinhaLeituraView';
@@ -282,10 +292,33 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
     return undefined;
   };
 
+  // Trocar de aba pela barra horizontal grava o mesmo destino
+  // tipado do menu lateral: esquerda, horizontal e última tela
+  // apontam para a mesma página (22 dez 2026). O destino volta
+  // pela casca e reaplica a aba; estado interno não se perde.
+  const destinoDaAba = (nova: AbaBiblioteca): DaletDestino => {
+    switch (nova) {
+      case 'ler':
+        return abrirLeitura();
+      case 'livros':
+        return abrirLivros();
+      case 'comentarios':
+        return abrirComentarios();
+      case 'minha-leitura':
+        return abrirMinhaLeitura();
+      case 'favoritos':
+        return abrirFavoritos();
+      case 'historico':
+        return abrirHistorico();
+    }
+  };
   const trocarAba = (nova: AbaBiblioteca) => {
-    setAba(nova);
-    setRota({ tipo: 'vitrine' });
-    document.getElementById('dalet-workspace')?.scrollTo({ top: 0 });
+    if (nova === aba) {
+      setRota({ tipo: 'vitrine' });
+      document.getElementById('dalet-workspace')?.scrollTo({ top: 0 });
+      return;
+    }
+    onNavigateModule('biblioteca-biblica', destinoDaAba(nova));
   };
 
   const minhaLeitura = useMemo(() => {
