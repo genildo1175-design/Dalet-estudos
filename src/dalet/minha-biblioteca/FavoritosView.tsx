@@ -19,7 +19,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { DaletDestino } from '../core/destinos';
 import type { DaletModuleId } from '../core/navigation';
-import { DaletIcon, EmptyState, type DaletIconName } from '../ui';
+import { DaletIcon, EmptyState, SumarioInterno, type DaletIconName } from '../ui';
 import {
   alternarSelecao,
   alternarSelecaoVisiveis,
@@ -196,6 +196,29 @@ export function FavoritosView({
   const itensSelecionados = itens.filter((item) => selecionados.has(item.id));
   const contagemCategoria = (cat: CategoriaFavorito) =>
     itens.filter((item) => categoriaDoFavorito(item) === cat).length;
+
+  // Sumário interno: leva ao grupo do tipo na própria página.
+  // Agrupar por categoria e limpar busca/filtros garante que a
+  // seção de destino existe; os chips continuam sendo o filtro.
+  const irParaGrupoFavoritos = (cat: CategoriaFavorito) => {
+    setTermo('');
+    setCategoria('');
+    setPastaFiltro('');
+    setEtiquetaFiltro('');
+    setColecaoFiltro('');
+    mudarOrdenacao('categoria');
+    requestAnimationFrame(() => {
+      document
+        .getElementById(`favoritos-grupo-${cat}`)
+        ?.scrollIntoView({
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)')
+            .matches
+            ? 'auto'
+            : 'smooth',
+          block: 'start',
+        });
+    });
+  };
 
   const mudarOrdenacao = (nova: OrdenacaoFavoritos) => {
     setOrdenacao(nova);
@@ -560,6 +583,25 @@ export function FavoritosView({
 
       <CopiaSegurancaMinhaBiblioteca nivel={nivel} />
 
+      {itens.length > 0 ? (
+        <SumarioInterno
+          className="-mt-2"
+          acompanharRolagem={false}
+          itens={[
+            ...CATEGORIAS_FAVORITOS.filter(
+              (c) => contagemCategoria(c.id) > 0,
+            ).map((c) => ({
+              id: `favoritos-grupo-${c.id}`,
+              rotulo: c.rotulo,
+              onSelecionar: () => irParaGrupoFavoritos(c.id),
+            })),
+            ...(comColecoes
+              ? [{ id: 'favoritos-colecoes', rotulo: 'Coleções' }]
+              : []),
+          ]}
+        />
+      ) : null}
+
       {itens.length === 0 ? (
         <EmptyState
           title="Seus favoritos aparecem aqui"
@@ -696,6 +738,7 @@ export function FavoritosView({
 
           {comColecoes ? (
             <section
+              id="favoritos-colecoes"
               aria-label="Coleções temáticas"
               className="min-w-0 space-y-3 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 py-3"
             >
@@ -975,7 +1018,7 @@ export function FavoritosView({
               );
               if (doGrupo.length === 0) return null;
               return (
-                <section key={c.id} aria-label={`${c.rotulo} favoritos`} className="space-y-3">
+                <section key={c.id} id={`favoritos-grupo-${c.id}`} aria-label={`${c.rotulo} favoritos`} className="dalet-sumario-secao space-y-3">
                   <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">
                     {c.rotulo} ({doGrupo.length})
                   </h3>
