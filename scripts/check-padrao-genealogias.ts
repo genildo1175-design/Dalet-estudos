@@ -92,4 +92,41 @@ check('Assistente mantém investigação fundamentada e estudos salvos',
   assistente.includes('previewVerifiableSources') &&
   assistente.includes('Estudos salvos (${savedStudies.length})'));
 
-console.log(`\n${passed} verificações do padrão Genealogias (Lote 1) passaram.`);
+
+/* --- Leva ferramentas: Arqueologia, Personagens, Povos, Simbolismo --- */
+const arqueologia = ler('src/dalet/archaeology/ArchaeologyWorkspaceView.tsx');
+const personagens = ler('src/dalet/characters/CharacterWorkspaceView.tsx');
+const povos = ler('src/dalet/civilizations/CivilizationWorkspaceView.tsx');
+const simbolismo = ler('src/dalet/symbolism/SymbolismWorkspaceView.tsx');
+const redeSimbolos = ler('src/dalet/symbolism/SymbolConnectionNetwork.tsx');
+const fichaSimbolo = ler('src/dalet/symbolism/SymbolDossierPanel.tsx');
+
+check('Arqueologia em revista, fotos documentais mantidas',
+  arqueologia.includes('titulo="DALET | ARQUEOLOGIA"') &&
+  arqueologia.includes('<SumarioInterno') &&
+  arqueologia.includes('genealogias/josias-livro-da-lei.webp') &&
+  arqueologia.includes('LazyArtifactImage') &&
+  arqueologia.includes('id="arqueologia-catalogo"'));
+check('Personagens em revista com banner dos patriarcas',
+  personagens.includes('titulo="DALET | PERSONAGENS"') &&
+  personagens.includes('<SumarioInterno') &&
+  personagens.includes('genealogias/capa-abraao-patriarcas.webp') &&
+  personagens.includes('CharacterDirectoryGrid'));
+check('Povos em revista com banner de Babel, mapa e catálogo',
+  povos.includes('titulo="DALET | POVOS"') &&
+  povos.includes('<SumarioInterno') &&
+  povos.includes('genealogias/babel-dispersao.webp') &&
+  povos.includes('id="povos-mapa"') &&
+  povos.includes('CivilizationMapCanvas'));
+check('Simbolismo em revista, sumário único troca a vista sem duplicar botões',
+  simbolismo.includes('titulo="DALET | SIMBOLISMO"') &&
+  simbolismo.includes('secaoAtiva={viewMode}') &&
+  simbolismo.includes('genealogias/caim-abel-ofertas.webp') &&
+  !simbolismo.includes('Rede Visual &amp; Arco'));
+check('Simbolismo sem teal fora do padrão',
+  !simbolismo.includes('#1A524F') && !redeSimbolos.includes('#1A524F') &&
+  !fichaSimbolo.includes('#1A524F') && !simbolismo.includes('#82D0C2'));
+check('Linha do Tempo intocada nesta leva (decisão de Genildo)',
+  !arqueologia.includes('LinhaDoTempo') && !simbolismo.includes('LinhaDoTempo'));
+
+console.log(`\n${passed} verificações do padrão Genealogias (Lote 1 + leva ferramentas) passaram.`);
