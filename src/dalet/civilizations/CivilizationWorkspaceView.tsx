@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import type { DaletDestino } from '../core/destinos';
 import { MapPin, Search, ShieldCheck, X } from 'lucide-react';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
-import { BannerRevista, CabecalhoRevista } from '../ui/CabecalhoRevista';
-import { SumarioInterno } from '../ui/SumarioInterno';
+import { BannerRevista } from '../ui/CabecalhoRevista';
+import { SumarioRevista } from '../ui/SumarioRevista';
 import IMG_BABEL from '../../assets/images/genealogias/babel-dispersao.webp';
 import { CivilizationDossierPanel } from './CivilizationDossierPanel';
 import { CivilizationMapCanvas } from './CivilizationMapCanvas';
@@ -101,11 +101,10 @@ export function CivilizationWorkspaceView({
   return (
     <div className="space-y-5">
       {/* Padrão revista Genealogias (22 dez 2026). */}
-      <CabecalhoRevista
+      <SumarioRevista
+        rotulo="DALET | POVOS"
         titulo="DALET | POVOS"
         chamada="Os 15 povos que interagiram com Israel e a igreja primitiva — mapas, religião, economia, governantes e fontes, com a evidência distinguida da hipótese."
-      />
-      <SumarioInterno
         itens={[
           { id: 'povos-pesquisa', rotulo: 'Pesquisa e regiões' },
           { id: 'povos-mapa', rotulo: 'Mapa' },
