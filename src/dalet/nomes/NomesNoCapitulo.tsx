@@ -5,16 +5,18 @@ import { NOMES_AMOSTRA, nomesNoTexto } from './nomesData';
 
 /**
  * Nomes do capítulo aberto (ligação do DALET | NOMES com o
- * módulo de Bíblia, 21 dez 2026): faixa compacta acima do texto
- * no Leitor e no topo do painel do Workspace, sempre o mesmo
- * componente e a mesma base — sem duplicar módulo nem verbete.
+ * módulo de Bíblia, 21 dez 2026): faixa compacta só no topo do
+ * painel Nomes do Workspace, na mesma base do dicionário — sem
+ * duplicar módulo nem verbete. No Leitor ela não aparece acima
+ * do subtítulo nem do texto (pedido de Genildo, 21 dez 2026);
+ * ali o nome reconhecido continua clicável no próprio texto.
  * Mostra só nomes com verbete real nesta edição, na ordem em
  * que aparecem no capítulo, com os versículos de cada um;
  * tocar no nome abre o verbete completo de sempre e tocar no
  * versículo leva a leitura até ele. Nome próprio ainda sem
  * verbete não aparece e o limite fica declarado na faixa.
- * Abrir/fechar é opção do usuário, salva neste aparelho e
- * valendo nas duas superfícies (regra de 17 dez 2026).
+ * Abrir/fechar é opção do usuário, salva neste aparelho na
+ * mesma chave de sempre (regra de 17 dez 2026).
  */
 
 export interface CapituloAtualNomes {

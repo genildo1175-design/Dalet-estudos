@@ -407,7 +407,8 @@ check('faixa declara só verbetes reais e o limite', faixa.includes('Só nomes c
 check('faixa abrir/fechar persiste na chave própria', faixa.includes('dalet-nomes-capitulo-aberto-v1'));
 check('faixa nome abre verbete e versículo leva à leitura', faixa.includes('onAbrirVerbete(verbete.id)') && faixa.includes('onIrVersiculo?.(verse)'));
 check('faixa destaca nome do versículo em foco', faixa.includes('no versículo em foco'));
-check('Leitor mostra a faixa fora de anotações e leitura limpa', leitor.includes('<NomesNoCapitulo') && leitor.includes('!displayPrefs.cleanReading'));
+check('Leitor sem faixa Nomes neste capítulo acima do subtítulo', !leitor.includes('<NomesNoCapitulo') && !leitor.includes("import('../nomes/NomesNoCapitulo')") && !leitor.includes('Nomes neste capítulo'));
+check('faixa continua só no painel Nomes, sem duplicar', vista.includes('<NomesNoCapitulo') && vista.includes('capituloAtual ?'));
 check('retorno exato guarda ponto antes do salto da folha', leitor.includes('setRetornoNomeVerbete({') && leitor.includes('voltarAoPontoDoNome') && leitor.includes('rolarParaPontoExatoRevista(retorno.scrollTop)'));
 const painelNomes = ler('src/dalet/workspace/panels/NomesPanel.tsx');
 check('painel acompanha o capítulo do contexto', painelNomes.includes('capituloAtual={{') && painelNomes.includes('props.context.chapter') && painelNomes.includes('onJumpToReference'));
