@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import type { DaletDestino } from '../core/destinos';
-import { Search, ShieldCheck, Users, X } from 'lucide-react';
+import { Search, ShieldCheck, X } from 'lucide-react';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
+import { BannerRevista, CabecalhoRevista } from '../ui/CabecalhoRevista';
+import { SumarioInterno } from '../ui/SumarioInterno';
+import IMG_PATRIARCAS from '../../assets/images/genealogias/capa-abraao-patriarcas.webp';
 import { CharacterDirectoryGrid } from './CharacterDirectoryGrid';
 import { CharacterDossierInspector } from './CharacterDossierInspector';
 import { CHARACTER_CATEGORY_LABELS } from './characterData';
@@ -135,25 +138,32 @@ export function CharacterWorkspaceView({
   }, [initialDestino, destinoRequestNonce, provider]);
 
   return (
-    <div className="space-y-6">
-      {/* Cabeçalho de pesquisa e filtros */}
-      <section className="bg-white dark:bg-[#1D2320] border border-[#E6E4DC] dark:border-[#323B36] rounded-xl p-5 sm:p-6 shadow-sm space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-1 max-w-3xl">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#A6843E] dark:text-[#DFB85C]">
-              <Users className="w-3.5 h-3.5" />
-              <span>Acervo Biográfico & Prosopografia Bíblica</span>
-            </div>
-            <h2 className="font-serif text-3xl text-[#1D2618] dark:text-[#F0EDE4] leading-tight">
-              Enciclopédia de Personagens
-            </h2>
-            <p className="text-sm text-[#5C6458] dark:text-[#B5BDB6] leading-relaxed">
-              Pesquise personagens do Antigo e Novo Testamento com nome no idioma original,
-              etimologia documentada, árvore familiar, linha de vida, contexto histórico e
-              desambiguação de homônimos.
-            </p>
-          </div>
-
+    <div className="space-y-5">
+      {/* Padrão revista Genealogias (22 dez 2026). */}
+      <CabecalhoRevista
+        titulo="DALET | PERSONAGENS"
+        chamada="Patriarcas, profetas, reis, sacerdotes, apóstolos e mulheres da Bíblia — nome no original, família, linha de vida e contexto histórico."
+      />
+      <SumarioInterno
+        itens={[
+          { id: 'personagens-pesquisa', rotulo: 'Pesquisa e categorias' },
+          { id: 'personagens-catalogo', rotulo: 'Catálogo' },
+        ]}
+      />
+      <div className="border-t border-[var(--dalet-border)] pt-5">
+        <BannerRevista
+          imagem={IMG_PATRIARCAS}
+          imagemAlt="Abraão e os patriarcas"
+          selo="Acervo biográfico bíblico"
+          titulo="As pessoas que Deus chamou pelo nome"
+        />
+      </div>
+      <section
+        id="personagens-pesquisa"
+        className="scroll-mt-24 space-y-4 rounded-xl border border-[#E6E4DC] bg-white p-5 shadow-sm dark:border-[#323B36] dark:bg-[#1D2320] sm:p-6"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="font-dalet-display text-2xl font-semibold text-[#1D2618] dark:text-[#F0EDE4]">Pesquisa e categorias</h2>
           <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FAFAF7] dark:bg-[#242B27] border border-[#E6E4DC] dark:border-[#323B36] text-xs text-[#5C6458] dark:text-[#B5BDB6] shrink-0">
             <span className="font-mono tabular-nums font-semibold text-[#1D2618] dark:text-[#F0EDE4]">
               {total}
@@ -161,7 +171,6 @@ export function CharacterWorkspaceView({
             <span>personagem(ns) catalogado(s)</span>
           </div>
         </div>
-
         {/* Pesquisa por nome, idioma original, local ou termo */}
         <div className="relative">
           <Search className="w-4 h-4 text-[#6B7267] dark:text-[#9AA39C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -215,7 +224,7 @@ export function CharacterWorkspaceView({
       </section>
 
       {/* Grid paginado em largura ampla (dossiê abre em Bottom Sheet) */}
-      <div>
+      <div id="personagens-catalogo" className="scroll-mt-24">
         <CharacterDirectoryGrid
           items={items}
           selectedId={selectedCharacter?.id ?? null}
