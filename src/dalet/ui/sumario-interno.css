@@ -1,0 +1,19 @@
+/* Sumário interno reutilizável das páginas da Biblioteca
+ * (22 dez 2026): a faixa rola só dentro dela mesma no celular,
+ * sem rolagem horizontal da página; as seções de destino ganham
+ * respiro no topo ao receber a rolagem. */
+
+.dalet-sumario-interno {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+.dalet-sumario-interno::-webkit-scrollbar {
+  display: none;
+}
+
+.dalet-sumario-secao {
+  scroll-margin-top: 1rem;
+  min-width: 0;
+}
