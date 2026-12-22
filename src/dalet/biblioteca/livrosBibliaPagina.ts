@@ -7,7 +7,11 @@
  * daqui, e a prova scripts/check-livros-capitulos.ts confere estes
  * números e comportamentos direto nos dados reais.
  */
-import { abrirVersiculo, type DaletDestino } from '../core/destinos';
+import {
+  abrirFerramentaEstudo,
+  abrirVersiculo,
+  type DaletDestino,
+} from '../core/destinos';
 import type { BiblicalTestament } from '../data/biblicalBooks';
 import {
   BIBLIOTECA_BOOKS,
@@ -250,4 +254,68 @@ export function favoritosRecentes(
       return ref ? [{ ...ref, rotulo: fav.reference || ref.rotulo }] : [];
     })
     .slice(0, Math.max(0, limite));
+}
+
+/* --- Ferramentas do capítulo no Modo Estudo (Lote 4) --- */
+
+export interface FerramentaCapitulo {
+  /** Id no registro de painéis do ambiente de estudo. */
+  id: string;
+  rotulo: string;
+  /** Cobertura parcial declarada, quando a base não cobre tudo. */
+  nota?: string;
+}
+
+/**
+ * Só ferramentas reais já registradas no ambiente de estudo —
+ * nenhum atalho para função inexistente ou demonstração. A prova
+ * confere cada id contra o registro; esta lista não importa o
+ * ambiente, para o Modo Simples continuar sem baixá-lo. Léxico
+ * acompanha o testamento do livro (hebraico no AT, grego no NT).
+ */
+export function ferramentasDoCapitulo(
+  livro: BibliotecaBookEntry,
+): FerramentaCapitulo[] {
+  return [
+    { id: 'leitor', rotulo: 'Bíblia principal' },
+    { id: 'ferramenta:comparar', rotulo: 'Comparar versões' },
+    { id: 'catalogo:interlinear', rotulo: 'Bíblia Interlinear' },
+    { id: 'ferramenta:original', rotulo: 'Original' },
+    { id: 'catalogo:strong', rotulo: 'Dicionário Strong' },
+    livro.testament === 'AT'
+      ? { id: 'catalogo:lexico-hebraico', rotulo: 'Léxico Hebraico' }
+      : { id: 'catalogo:lexico-grego', rotulo: 'Léxico Grego' },
+    { id: 'catalogo:morfologia', rotulo: 'Análise Morfológica' },
+    { id: 'catalogo:ficha-palavra', rotulo: 'Ficha da palavra', nota: 'abre ao clicar numa palavra do texto' },
+    { id: 'catalogo:nomes-biblicos', rotulo: 'Nomes bíblicos' },
+    { id: 'catalogo:referencias-cruzadas', rotulo: 'Referências Cruzadas' },
+    { id: 'catalogo:concordancia', rotulo: 'Concordância Bíblica' },
+    { id: 'ferramenta:comentarios', rotulo: 'Comentários' },
+    { id: 'ferramenta:chave-exegetica', rotulo: 'Chave exegética', nota: 'cobertura parcial declarada na ferramenta' },
+    { id: 'ferramenta:resumo-livro', rotulo: 'Resumo do livro', nota: 'cobertura parcial declarada na ferramenta' },
+    { id: 'catalogo:pesquisa-avancada', rotulo: 'Pesquisa Avançada' },
+    { id: 'catalogo:laboratorio-exegese', rotulo: 'Laboratório de Exegese' },
+    { id: 'catalogo:assistente', rotulo: 'Assistente de Estudo Bíblico' },
+    { id: 'catalogo:caderno', rotulo: 'Caderno de Anotações' },
+  ];
+}
+
+/** Contrato tipado capítulo → ferramenta do ambiente de estudo. */
+export function destinoFerramentaDoLivro(
+  livro: BibliotecaBookEntry,
+  capitulo: number,
+  ferramentaId: string,
+  traducao: TraducaoLivros,
+): DaletDestino {
+  const capituloReal = Math.min(
+    Math.max(1, Math.trunc(capitulo) || 1),
+    livro.chapters,
+  );
+  return abrirFerramentaEstudo(
+    ferramentaId,
+    livro.id,
+    capituloReal,
+    undefined,
+    traducao === 'CVC' ? 'CVC' : 'ARC',
+  );
 }
