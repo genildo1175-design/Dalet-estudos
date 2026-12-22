@@ -81,7 +81,7 @@ check(
 check(
   'manchete, sumário interno e cards dos 9',
   vista.includes('DALET | COMENTÁRIOS') &&
-    vista.includes('<SumarioInterno') &&
+    vista.includes('<SumarioRevista') &&
     vista.includes('base.autores.map'),
 );
 check(
