@@ -2,6 +2,12 @@ import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import imgWesley from '../../assets/images/autores-biblioteca/autor-john-wesley.webp';
 import imgSpurgeon from '../../assets/images/autores-biblioteca/autor-charles-spurgeon.webp';
 import imgMackintosh from '../../assets/images/autores-biblioteca/autor-c-h-mackintosh.webp';
+import imgHenry from '../../assets/images/autores-biblioteca/autor-matthew-henry.webp';
+import imgJamieson from '../../assets/images/autores-biblioteca/autor-jamieson-fausset-brown.webp';
+import imgClarke from '../../assets/images/autores-biblioteca/autor-adam-clarke.webp';
+import imgCalvino from '../../assets/images/autores-biblioteca/autor-john-calvin.webp';
+import imgGill from '../../assets/images/autores-biblioteca/autor-john-gill.webp';
+import imgBarnes from '../../assets/images/autores-biblioteca/autor-albert-barnes.webp';
 import { BIBLICAL_BOOKS } from '../core/biblicalBooks';
 import { useModoApp } from '../core/modoApp';
 import { abrirVersiculo } from '../core/destinos';
@@ -21,9 +27,10 @@ import type {
  * (data/classicCommentary.ts — 9 autores, seções resumidas ligadas
  * ao texto, Henry completo em Gênesis 1–2 e Mackintosh em
  * Gênesis 1–50 declarados na cobertura), carregada sob demanda só
- * ao abrir esta aba. Imagens de Wesley, Spurgeon e Mackintosh já
- * existem; os outros 6 comentaristas ficam com bloco honesto até
- * o Lote 3 gerar as artes conferidas — nenhum rosto inventado.
+ * ao abrir esta aba. Lote 3 (22 dez 2026): os 9 comentaristas
+ * com imagem de época conferida uma a uma; Jamieson, Fausset e
+ * Brown, três autores, em cena de trabalho sem rosto único
+ * inventado.
  * No Modo Simples o conteúdo continua sendo do Modo Estudo, como
  * era no módulo separado: a aba mostra o convite, sem montar a
  * base.
@@ -39,6 +46,12 @@ const CommentaryLibraryView = lazy(() =>
 );
 
 const IMAGENS: Record<string, string> = {
+  'matthew-henry': imgHenry,
+  'jamieson-fausset-brown': imgJamieson,
+  'adam-clarke': imgClarke,
+  'john-calvin': imgCalvino,
+  'john-gill': imgGill,
+  'albert-barnes': imgBarnes,
   'john-wesley': imgWesley,
   'charles-spurgeon': imgSpurgeon,
   'c-h-mackintosh': imgMackintosh,
@@ -234,19 +247,13 @@ export function ComentariosBibliotecaView({
                         : 'border-[var(--dalet-border)]'
                     } bg-[var(--dalet-surface)]`}
                   >
-                    {imagem ? (
-                      <img
-                        src={imagem}
-                        alt=""
-                        loading="lazy"
-                        className="aspect-[16/10] w-full object-cover"
-                        style={{ objectPosition: '50% 28%' }}
-                      />
-                    ) : (
-                      <span className="flex aspect-[16/10] w-full items-center justify-center bg-[#10231a] px-4 text-center text-sm font-semibold text-[var(--dalet-gold-600)]">
-                        Imagem em preparação
-                      </span>
-                    )}
+                    <img
+                      src={imagem}
+                      alt=""
+                      loading="lazy"
+                      className="aspect-[16/10] w-full object-cover"
+                      style={{ objectPosition: '50% 28%' }}
+                    />
                     <span className="block space-y-1 p-4">
                       <span className="block text-xs font-semibold uppercase tracking-wide text-[var(--dalet-ink-muted)]">
                         {autor.years} · {secoesPorAutor.get(autor.id) ?? 0}{' '}
