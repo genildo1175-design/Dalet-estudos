@@ -19,17 +19,27 @@ import {
   BIBLIOTECA_CATEGORIES,
 } from '../src/dalet/data/bibliotecaBiblicaData';
 import {
+  alternarCapituloLido,
+  capituloEstaLido,
   capitulosDoLivro,
+  CHAVE_CAPITULOS_LIDOS,
   CHAVE_FILTROS_LIVROS,
   continuarLendo,
   favoritosRecentes,
   destinoFerramentaDoLivro,
   destinoLeitorDoLivro,
+  entradaFavoritoCapitulo,
+  entradaFavoritoLivro,
   ferramentasDoCapitulo,
   FILTROS_LIVROS_PADRAO,
   filtrarLivros,
+  idFavoritoCapitulo,
+  idFavoritoLivro,
   indicadoresLivros,
   normalizarBusca,
+  progressoDoLivro,
+  progressoGeral,
+  sanearCapitulosLidos,
   sanearFiltrosLivros,
   vizinhosDoLivro,
 } from '../src/dalet/biblioteca/livrosBibliaPagina';
@@ -251,4 +261,122 @@ check('ferramentas só no Estudo; Simples mantém toque que abre o Leitor',
 check('página de livros continua sem importar o ambiente de painéis',
   !/from '[^']*workspace/i.test(view) && !/from '[^']*workspace/i.test(interno));
 
-console.log(`\n${passed} provas de Livros e capítulos (Lotes 1–4) verdes.`);
+/* --- Fechamento: capítulos lidos, progresso e favoritos --- */
+const adaptadores = ler('src/dalet/minha-biblioteca/minhaBibliotecaAdaptadores.ts');
+const favoritosFonte = ler('src/dalet/biblioteca/livrosFavoritos.ts');
+const paginaFonte = ler('src/dalet/biblioteca/livrosBibliaPagina.ts');
+check('chave própria do registro de capítulos lidos',
+  CHAVE_CAPITULOS_LIDOS === 'dalet-livros-capitulos-lidos-v1' &&
+  view.includes('usePersistedState<CapitulosLidos>') &&
+  view.includes('CHAVE_CAPITULOS_LIDOS'));
+const saneado = sanearCapitulosLidos({
+  gen: [3, 1, 1, 0, 51, 2.5, '4'],
+  xxx: [1],
+  sal: [150, 151],
+  exo: 'nada',
+});
+check('saneamento: só livro real, inteiro no intervalo, sem duplicar, ordenado',
+  JSON.stringify(saneado) === JSON.stringify({ gen: [1, 3], sal: [150] }));
+check('registro salvo inválido não quebra a página',
+  sanearCapitulosLidos('lixo') === undefined &&
+  sanearCapitulosLidos([1, 2]) === undefined &&
+  JSON.stringify(sanearCapitulosLidos({})) === '{}');
+const ligado = alternarCapituloLido({}, genesis, 12);
+const desligado = alternarCapituloLido(ligado, genesis, 12);
+check('alternar marca e desmarca o capítulo, sem mutar o registro anterior',
+  capituloEstaLido(ligado, genesis, 12) &&
+  !capituloEstaLido(desligado, genesis, 12) &&
+  JSON.stringify(desligado) === '{}' &&
+  capituloEstaLido({ gen: [12] }, genesis, 12));
+check('capítulo fora do livro não entra no registro',
+  JSON.stringify(alternarCapituloLido({}, genesis, 51)) === '{}' &&
+  JSON.stringify(alternarCapituloLido({}, genesis, 0)) === '{}');
+const metade = progressoDoLivro(
+  { gen: Array.from({ length: 25 }, (_, i) => i + 1) },
+  genesis,
+);
+check('progresso do livro real (25 de 50 = 50%) e zero honesto',
+  metade.lidos === 25 && metade.total === 50 && metade.percentual === 50 &&
+  progressoDoLivro({}, genesis).lidos === 0 &&
+  progressoDoLivro({}, genesis).percentual === 0);
+const geral = progressoGeral({
+  gen: Array.from({ length: 50 }, (_, i) => i + 1),
+  [apocalipse.id]: [1],
+  xxx: [1, 2, 3],
+});
+check('progresso geral só do registro, sobre os capítulos do catálogo',
+  geral.lidos === 51 && geral.total === 1189 && geral.percentual === 4 &&
+  progressoGeral({}).lidos === 0 && progressoGeral({}).total === 1189);
+check('ids determinísticos de favorito de livro e de capítulo',
+  idFavoritoLivro('gen') === 'livros:favorito:livro:gen' &&
+  idFavoritoCapitulo('gen', 12) === 'livros:favorito:capitulo:gen:12');
+const favLivro = entradaFavoritoLivro(genesis);
+const favCapitulo = entradaFavoritoCapitulo(genesis, 12);
+check('entrada favorita do livro na base única, sem capítulo nem versículo',
+  favLivro.id === 'livros:favorito:livro:gen' && favLivro.tipo === 'favorito' &&
+  favLivro.origem === 'livros-capitulos' && favLivro.titulo === 'Gênesis' &&
+  favLivro.referencia === 'Gênesis' && favLivro.bookId === 'gen' &&
+  favLivro.chapter === null && favLivro.verse === null &&
+  favLivro.extra.tipoFavorito === 'livro');
+check('entrada favorita do capítulo com referência exata',
+  favCapitulo.id === 'livros:favorito:capitulo:gen:12' &&
+  favCapitulo.titulo === 'Gênesis 12' && favCapitulo.referencia === 'Gênesis 12' &&
+  favCapitulo.chapter === 12 && favCapitulo.verse === null &&
+  favCapitulo.extra.tipoFavorito === 'capitulo' &&
+  entradaFavoritoCapitulo(genesis, 999).chapter === 50);
+check('lógica pura não importa a base do Caderno; quem grava é o arquivo próprio',
+  !paginaFonte.includes('cadernoBase') &&
+  favoritosFonte.includes('carregarCaderno') &&
+  favoritosFonte.includes('salvarCaderno') &&
+  favoritosFonte.includes('criarEntrada') &&
+  favoritosFonte.includes('atualizarEntrada') &&
+  favoritosFonte.includes('gravarEntradaNaBase') &&
+  favoritosFonte.includes('dalet_caderno_v1'));
+check('desfavoritar vai para a lixeira e refavoritar tira dela',
+  favoritosFonte.includes('excluidoEm: estavaFavoritado ? agora : null') &&
+  favoritosFonte.includes('favoritosDeLivrosAtivos'));
+check('destino nos Favoritos: capítulo válido abre o Leitor nele, livro sem capítulo abre o 1',
+  adaptadores.includes('Favorito de livro ou capítulo') &&
+  adaptadores.includes('capituloValido ? (entrada.chapter as number) : 1') &&
+  adaptadores.includes('entrada.chapter === null') &&
+  adaptadores.includes('LIVRO_POR_ID.get(entrada.bookId.trim())'));
+check('destinos atuais preservados (versículo, leitura, ferramenta, nota)',
+  adaptadores.includes('alvoVersiculo(entrada.bookId, entrada.chapter, entrada.verse)') &&
+  adaptadores.includes('abrirItemBiblioteca(entrada.extra.itemBiblioteca)') &&
+  adaptadores.includes("entrada.origem === 'dalet_commentary_favorites_v1'") &&
+  adaptadores.includes('DALET_HOME_INSTRUMENTS.find') &&
+  adaptadores.includes('abrirNota(entrada.id)'));
+check('página do livro: favoritar no cabeçalho com estado acessível',
+  interno.includes('aria-pressed={livroFavoritado}') &&
+  interno.includes("livroFavoritado ? '★' : '☆'") &&
+  interno.includes('Favoritar livro') &&
+  interno.includes('favoritosDeLivrosAtivos()'));
+check('página do livro: progresso real com barra acessível e zero honesto',
+  interno.includes('role="progressbar"') &&
+  interno.includes('aria-valuenow={progresso.lidos}') &&
+  interno.includes('Nenhum capítulo marcado como lido ainda') &&
+  interno.includes('capítulos lidos'));
+check('grade marca capítulo lido sem mudar o toque de cada modo',
+  interno.includes("lido ? ', lido' : ''") &&
+  interno.includes('✓') &&
+  interno.includes('setCapituloEstudo(capitulo)') &&
+  interno.includes('onAbrirCapitulo(livro, capitulo)'));
+check('controles do capítulo em foco nos dois modos, sem abrir o Leitor',
+  interno.includes('id="livro-capitulo-foco"') &&
+  interno.includes('value={capituloEstudo}') &&
+  interno.includes('como não lido') &&
+  interno.includes('como lido') &&
+  interno.includes('Favoritar capítulo') &&
+  interno.includes('aria-pressed={capituloFocoLido}') &&
+  interno.includes('aria-pressed={capituloFavoritado}'));
+check('visão geral: progresso geral real e progresso no cartão só quando há lidos',
+  view.includes('progressoGeral(capitulosLidos)') &&
+  view.includes('role="progressbar"') &&
+  view.includes('Nenhum capítulo marcado como lido ainda') &&
+  view.includes('progressoLivro.lidos > 0'));
+check('fechamento sem importar o ambiente de painéis e sem bastidores',
+  !/from '[^']*workspace/i.test(favoritosFonte) &&
+  !/lote|piloto/i.test(interno.replace(/\/\*[\s\S]*?\*\//g, '')) &&
+  !/lote|piloto/i.test(view.replace(/\/\*[\s\S]*?\*\//g, '')));
+
+console.log(`\n${passed} provas de Livros e capítulos (Lotes 1–5) verdes.`);
