@@ -32,7 +32,7 @@ import {
   BookLibraryCard,
   DaletSearchInput,
   EmptyState,
-  SumarioInterno,
+  SumarioRevista,
 } from '../ui';
 import {
   alternarCapituloLido,
@@ -279,8 +279,8 @@ export function LivrosBibliaView({ onNavigateModule }: DaletModuleProps) {
           para as seções reais desta página, sem repetir as abas da
           Biblioteca. Antigo/Novo dividem a mesma grade, por isso a
           seção ativa aqui vem do toque, não da rolagem. */}
-      <SumarioInterno
-        className="-mt-3"
+      <SumarioRevista
+rotulo="DALET | LIVROS"
         acompanharRolagem={false}
         itens={SUMARIO.map((item) => ({
           ...item,
