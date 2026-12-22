@@ -12,6 +12,7 @@ import {
   type StudyHandoffContext,
 } from '../services/studyContextBridge';
 import type { DaletModuleProps } from '../types/navigation';
+import { SumarioRevista } from '../ui';
 
 /**
  * Adaptador fino do micronúcleo independente Laboratório de Exegese.
@@ -139,7 +140,26 @@ export default function LaboratorioExegeseModule({
   );
 
   return (
-    <div className="space-y-4">
+    <div className="mx-auto w-full min-w-0 max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6">
+      {/* Padrão revista Genealogias (22 dez 2026): barra escura,
+          linha, manchete, linha e o assunto; margem ampla única.
+          O painel do Workspace usa a variante enxuta da vista. */}
+      <SumarioRevista
+        rotulo="DALET | LABORATÓRIO DE EXEGESE"
+        titulo="DALET | LABORATÓRIO DE EXEGESE"
+        chamada="Roteiro exegético em 7 etapas integrando texto bíblico, gênero literário, contexto histórico-cultural, investigação linguística, referências cruzadas, notas do pesquisador e exportação."
+        itens={[
+          { id: 'lab-exegese-passagem', rotulo: 'Passagem e roteiro' },
+          { id: 'lab-exegese-texto', rotulo: '01 · Texto bíblico' },
+          { id: 'lab-exegese-observacao', rotulo: '02 · Observação' },
+          { id: 'lab-exegese-contexto', rotulo: '03 · Contexto' },
+          { id: 'lab-exegese-linguistica', rotulo: '04 · Investigação linguística' },
+          { id: 'lab-exegese-interpretacao', rotulo: '05 · Interpretação' },
+          { id: 'lab-exegese-relacoes', rotulo: '06 · Relações bíblicas' },
+          { id: 'lab-exegese-conclusao', rotulo: '07 · Conclusão e fontes' },
+          { id: 'lab-exegese-assistencia', rotulo: 'Assistência metodológica de IA' },
+        ]}
+      />
       {incomingContext && (
         <StudyContextBanner
           context={incomingContext}
@@ -169,6 +189,7 @@ export default function LaboratorioExegeseModule({
         initialChapter={incomingContext?.chapter ?? 1}
         initialVerse={incomingContext?.verse ?? 1}
         initialTranslationId={incomingContext?.translationId}
+        variante="pagina"
       />
     </div>
   );
