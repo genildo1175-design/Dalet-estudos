@@ -9,6 +9,7 @@ import {
   DaletSymbol,
   EmptyState,
   LoadingState,
+  SumarioRevista,
   ToolCard,
   type DaletIconName,
 } from '../ui';
@@ -45,21 +46,23 @@ export default function SistemaVisualModule({
   const sampleTools = DALET_STRUCTURAL_TOOLS.slice(0, 2);
 
   return (
-    <div className="space-y-8">
-      <header className="space-y-2 pb-6 border-b border-[var(--dalet-border)]">
-        <p className="text-xs font-medium tracking-[0.06em] text-[var(--dalet-gold-700)]">
-          Identidade visual independente
-        </p>
-        <h2 className="font-dalet-display text-3xl sm:text-4xl font-semibold text-[var(--dalet-olive-950)]">
-          Sistema Visual DALET ESTUDOS
-        </h2>
-        <p className="max-w-2xl text-sm sm:text-base leading-relaxed text-[var(--dalet-ink-muted)]">
-          Catálogo dos elementos visuais autônomos da plataforma: marca tipográfica, símbolo hebraico Dalet (ד), paleta institucional, iconografia, controles de ação, pesquisa e estados de interface.
-        </p>
-      </header>
+    <div className="mx-auto w-full min-w-0 max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6">
+      {/* Padrão revista Genealogias (22 dez 2026): barra escura,
+          linha, manchete, linha e o assunto; margem ampla única. */}
+      <SumarioRevista
+        rotulo="DALET | SISTEMA VISUAL"
+        titulo="DALET | SISTEMA VISUAL"
+        chamada="Identidade visual independente — catálogo dos elementos visuais autônomos da plataforma: marca tipográfica, símbolo hebraico Dalet (ד), paleta institucional, iconografia, controles de ação, pesquisa e estados de interface."
+        itens={[
+          { id: 'sistema-visual-marca', rotulo: 'Logotipo textual e símbolo Dalet' },
+          { id: 'sistema-visual-paleta', rotulo: 'Paleta cromática e tipografia' },
+          { id: 'sistema-visual-controles', rotulo: 'Ícones, botões e campo de pesquisa' },
+          { id: 'sistema-visual-estados', rotulo: 'Estados de seleção, carregamento e ausência' },
+        ]}
+      />
 
       {/* 1 & 2. Logotipo textual e símbolo hebraico Dalet */}
-      <section className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-6 space-y-6">
+      <section id="sistema-visual-marca" className="scroll-mt-24 rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-6 space-y-6">
         <div>
           <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">
             01. Logotipo textual e símbolo hebraico Dalet (ד)
@@ -92,7 +95,7 @@ export default function SistemaVisualModule({
       </section>
 
       {/* Paleta e Tipografia */}
-      <section className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-6 space-y-6">
+      <section id="sistema-visual-paleta" className="scroll-mt-24 rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-6 space-y-6">
         <div>
           <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">
             02. Paleta cromática e hierarquia tipográfica
@@ -149,7 +152,7 @@ export default function SistemaVisualModule({
       </section>
 
       {/* Ícones, Botões e Pesquisa */}
-      <section className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-6 space-y-6">
+      <section id="sistema-visual-controles" className="scroll-mt-24 rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-6 space-y-6">
         <div>
           <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">
             03. Ícones consistentes, botões e campo de pesquisa
@@ -190,7 +193,7 @@ export default function SistemaVisualModule({
       </section>
 
       {/* Estados de seleção, carregamento e ausência de resultados */}
-      <section className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-6 space-y-6">
+      <section id="sistema-visual-estados" className="scroll-mt-24 rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-6 space-y-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">
