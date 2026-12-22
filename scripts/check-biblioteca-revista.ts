@@ -90,7 +90,7 @@ check('modelo da Minha Biblioteca reaproveitado, não duplicado', cssMb.includes
 /* --- ligação nas páginas da Biblioteca --- */
 check('todas as abas dentro do escopo da revista', biblioteca.includes('dalet-mb-revista') && biblioteca.includes("minhaBiblioteca ? '' : ' dalet-bib-revista'"));
 check('sumário escuro são as abas reais, com aria-current', biblioteca.includes('mb-sumario order-first') && biblioteca.includes("aria-current={ativa ? 'page' : undefined}") && biblioteca.includes('onClick={() => trocarAba(itemAba.id)}'));
-check('manchete com selo e títulos que já existiam', biblioteca.includes("minhaBiblioteca ? 'Minha Biblioteca' : 'Biblioteca'") && biblioteca.includes('Para ler e estudar') && biblioteca.includes('Livros da Bíblia'));
+check('manchete com selo e títulos que já existiam', biblioteca.includes("'Minha Biblioteca'") && biblioteca.includes('Revista eletrônica de estudos bíblicos') && biblioteca.includes('DALET | BIBLIOTECA') && biblioteca.includes('Livros da Bíblia'));
 check('Comentários com cabeçalho editorial em volta do micronúcleo', comentarios.includes('dalet-mb-revista dalet-bib-revista') && comentarios.includes('titulo="Comentários"') && comentarios.includes('<CommentaryLibraryView'));
 check('CSS importado pelos dois módulos da Biblioteca', biblioteca.includes('biblioteca-revista.css') && comentarios.includes('biblioteca-revista.css'));
 check('coleção, ficha e leitura herdam o escopo da aba Ler', biblioteca.includes('<BibliotecaColecaoView') && biblioteca.includes('<BibliotecaItemView') && biblioteca.includes('<BibliotecaLeituraView'));
@@ -159,5 +159,16 @@ for (const core of [
 ]) {
   check(`core/casca/micronúcleo sem a revista: ${core}`, !ler(core).includes('dalet-bib-revista'));
 }
+
+/* --- reorganização 22 dez 2026: padrão Genealogias + autores --- */
+const autores = ler('src/dalet/biblioteca/BibliotecaAutores.tsx');
+const colecaoView = ler('src/dalet/biblioteca/BibliotecaColecaoView.tsx');
+check('manchete DALET | BIBLIOTECA com selo e subtítulo de revista', biblioteca.includes('DALET | BIBLIOTECA') && biblioteca.includes('Revista eletrônica de estudos bíblicos') && biblioteca.includes('subtitulo='));
+check('banner da estante antes dos autores, uma rolagem só', lerView.indexOf('<BibliotecaHero') > -1 && lerView.indexOf('<BibliotecaHero') < lerView.indexOf('<BibliotecaAutores'));
+check('destaque rotativo removido, sem entrada duplicada de coleção', !lerView.includes('Coleção em destaque'));
+check('nove autores com imagem própria leve e lazy', ['john-wesley','charles-spurgeon','d-l-moody','charles-finney','r-a-torrey','andrew-murray','c-h-mackintosh','orville-nave','m-g-easton'].every((n) => { const f = `src/assets/images/autores-biblioteca/autor-${n}.webp`; return existsSync(f) && statSync(f).size < 120 * 1024 && autores.includes(`autor-${n}.webp`); }) && autores.includes('loading="lazy"'));
+check('card de autor pousa filtrado ou no item direto, sem destino morto', autores.includes('onAbrirColecao(autor.colecaoId, autor.filtro)') && autores.includes('itemDireto') && colecaoView.includes('filtroInicial') && biblioteca.includes('filtroInicial={rota.filtroInicial}'));
+check('Nave e Easton sem rosto inventado, declarado na tela', autores.includes('sem retrato livre conhecido') && autores.includes('sem rosto definido'));
+check('contagem de autor calculada dos itens, sem número fixo', autores.includes('autor.contar(itens)') && !autores.includes('184 leituras'));
 
 console.log(`\n${passed} verificações do visual revista da Biblioteca passaram.`);
