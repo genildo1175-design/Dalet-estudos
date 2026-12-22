@@ -16,6 +16,10 @@ import {
 } from './bibliotecaCatalogo';
 import { carregarTextoSermao } from './sermoesSpurgeon';
 import { carregarTextoMackintosh } from './notasMackintosh';
+import {
+  carregarTextoCompletoClassico,
+  metaTextoCompletoClassico,
+} from './classicosTextoCompleto';
 import type {
   BibliotecaItem,
   BibliotecaLeitura,
@@ -79,6 +83,13 @@ async function leituraClassico(item: BibliotecaItem): Promise<BibliotecaLeitura 
   const fonte = fontes.classicos.find((c) => c.id === item.fonteId);
   if (!fonte) return null;
   const refs = referenciasDe([fonte.reference, ...fonte.supportRefs]);
+  // Texto completo ao lado do Resumo (Murray, lote 1): só baixa o
+  // chunk da obra ao abrir esta leitura; falha de chunk não derruba
+  // o Resumo — a aba completa mostra estado honesto na tela.
+  const metaCompleto = metaTextoCompletoClassico(fonte.id);
+  const completo = metaCompleto
+    ? await carregarTextoCompletoClassico(fonte.id).catch(() => null)
+    : null;
   return {
     abertura: `${fonte.kind === 'esboco' ? 'Esboço' : 'Estudo'} de ${fonte.author} (${fonte.authorYears}), a partir de “${fonte.work}”, sobre ${fonte.reference} — tema: ${fonte.theme.toLowerCase()}.`,
     partes: [
@@ -94,6 +105,21 @@ async function leituraClassico(item: BibliotecaItem): Promise<BibliotecaLeitura 
     ],
     conclusao: fonte.conclusionPt,
     referencias: refs,
+    textoCompleto:
+      metaCompleto && completo
+        ? {
+            cobertura: metaCompleto.cobertura,
+            selo: metaCompleto.selo,
+            credito: metaCompleto.credito,
+            abertura: completo.abertura,
+            partes: completo.partes.map((parte) => ({
+              titulo: parte.titulo,
+              paragrafos: parte.paragrafos,
+              citacao: parte.citacao,
+            })),
+            conclusao: completo.conclusao,
+          }
+        : undefined,
   };
 }
 
