@@ -558,10 +558,19 @@ export function SatelliteAtlasView({
   useEffect(() => {
     const el = faixaErasRef.current;
     if (!el) return;
-    el.querySelector<HTMLElement>('[aria-pressed="true"]')?.scrollIntoView({
-      block: 'nearest',
-      inline: 'nearest',
-    });
+    // Rola só a faixa: scrollIntoView no chip rolaria a página
+    // junto (defeito de 22 dez 2026 na Biblioteca).
+    const chipAtivo = el.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (chipAtivo) {
+      const inicio =
+        chipAtivo.getBoundingClientRect().left -
+        el.getBoundingClientRect().left +
+        el.scrollLeft;
+      const fim = inicio + chipAtivo.offsetWidth;
+      if (inicio < el.scrollLeft) el.scrollTo({ left: inicio - 8 });
+      else if (fim > el.scrollLeft + el.clientWidth)
+        el.scrollTo({ left: fim - el.clientWidth + 8 });
+    }
     atualizarBordasFaixa();
   }, [eraId, cartaoEstado, atualizarBordasFaixa]);
   useEffect(() => {
