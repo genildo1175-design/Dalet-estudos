@@ -19,7 +19,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { DaletDestino } from '../core/destinos';
 import type { DaletModuleId } from '../core/navigation';
-import { DaletIcon, EmptyState, type DaletIconName } from '../ui';
+import { DaletIcon, EmptyState, SumarioInterno, type DaletIconName } from '../ui';
 import {
   AGRUPAMENTOS_HISTORICO,
   aplicarRetencaoHistorico,
@@ -313,7 +313,7 @@ export function HistoricoView({
 
   return (
     <div className="dalet-mb-revista min-w-0 space-y-6">
-      <section aria-label="Resumo do histórico" className="space-y-3">
+      <section id="historico-resumo" aria-label="Resumo do histórico" className="dalet-sumario-secao space-y-3">
         <p className="text-sm text-[var(--dalet-ink-muted)]">
           Passagens consultadas, leituras realizadas, buscas e módulos
           recentes numa lista só, do mais recente para o mais antigo —
@@ -335,6 +335,19 @@ export function HistoricoView({
           </p>
         ) : null}
       </section>
+
+      {/* Sumário interno da página (componente único da casa):
+          só seções reais do nível atual, sem repetir as abas. */}
+      <SumarioInterno
+        className="-mt-3"
+        itens={[
+          { id: 'historico-resumo', rotulo: 'Resumo' },
+          ...(professor
+            ? [{ id: 'historico-relatorio', rotulo: 'Relatório' }]
+            : []),
+          { id: 'historico-registros', rotulo: 'Registros' },
+        ]}
+      />
 
       <SeletorNivelMinhaBiblioteca
         opcoes={NIVEIS_HISTORICO}
@@ -455,7 +468,7 @@ export function HistoricoView({
       ) : null}
 
       {professor ? (
-        <section aria-label="Relatório de atividade" className="space-y-3">
+        <section id="historico-relatorio" aria-label="Relatório de atividade" className="dalet-sumario-secao space-y-3">
           <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">
             Relatório de atividade
           </h3>
@@ -556,7 +569,7 @@ export function HistoricoView({
         </section>
       ) : null}
 
-      <section aria-label="Registros do histórico" className="space-y-4">
+      <section id="historico-registros" aria-label="Registros do histórico" className="dalet-sumario-secao space-y-4">
         <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">
           {visiveis.length === itens.length
             ? `Registros (${itens.length})`
