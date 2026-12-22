@@ -43,7 +43,7 @@ export type { CapituloAtualNomes };
  *
  * Cobertura honesta na própria tela: verbetes da fonte de
  * Hitchcock (1869/1874, domínio público, mais de 2.500 nomes),
- * ainda não o dicionário inteiro.
+ * fechamento dos nomes com forma portuguesa segura; remissões, variantes e nomes inseguros da fonte ficaram fora, declarados na tela.
  */
 
 const CHAVE_ESTADO = 'dalet-nomes-estado-v1';
@@ -479,10 +479,10 @@ export function NomesWorkspaceView({
             </p>
             {resultados.length === 0 ? (
               <div className="rounded-3xl border border-dashed border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 text-center text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
-                Nenhum verbete nesta edição para esse recorte. O dicionário
-                completo da fonte tem mais de 2.500 nomes; esta edição traz{' '}
-                {NOMES_AMOSTRA.length} deles, e os demais entram em edições
-                seguintes, letra a letra.
+                Nenhum verbete nesta edição para esse recorte. A fonte reúne
+                mais de 2.500 nomes contando remissões e variantes; esta
+                edição traz {NOMES_AMOSTRA.length} verbetes, todos os de
+                nome português seguro e referência conferida.
               </div>
             ) : (
               grupos.map(([l, verbetes]) => (
@@ -533,9 +533,12 @@ export function NomesWorkspaceView({
             </p>
             <p className="mt-2">
               Esta edição traz {NOMES_AMOSTRA.length} verbetes verificados em{' '}
-              {contagemPorLetra.size} letras, de A a Z — K, W, X e Y ainda não
-              têm verbete em português nesta edição — ainda não é o
-              dicionário inteiro. O significado em português é tradução por
+              {contagemPorLetra.size} letras, de A a Z — K, W, X e Y não têm
+              verbete em português nesta edição. É o fechamento da fonte:
+              todos os nomes com forma portuguesa segura e referência
+              conferida estão aqui; ficaram fora as remissões da fonte,
+              variantes de verbete já existente, nomes sem forma
+              portuguesa segura e colisões com palavra comum. O significado em português é tradução por
               IA, não revisada; o original hebraico ou grego e o número
               Strong só aparecem onde a correspondência é segura, e a
               contagem de ocorrências fica no verbete Strong, medido na base
