@@ -5,6 +5,7 @@ import {
   type DaletNavToolItem,
 } from '../navigation/navigationMenuData';
 import { categoriasMenuDoModo, useModoApp } from '../core/modoApp';
+import type { DaletDestino } from '../core/destinos';
 import { DALET_MODULES } from '../core/modulesRegistry';
 import type { DaletModuleId } from '../types/navigation';
 import { ModoAppButton } from './ModoAppButton';
@@ -16,6 +17,8 @@ import bibliaAmanhecer from '../../assets/images/inicio-biblia-amanhecer-v3-leve
 interface DaletNavigationMenuProps {
   activeModuleId: DaletModuleId;
   activeNavItemId: string | null;
+  /** Destino tipado aberto dentro do módulo (ex.: aba da Biblioteca). */
+  activeDestino?: DaletDestino | null;
   onSelectHome: () => void;
   onSelectNavItem: (item: DaletNavToolItem) => void;
   onSelectSystemModule: (moduleId: DaletModuleId) => void;
@@ -33,13 +36,14 @@ interface DaletNavigationMenuProps {
 
 /**
  * Menu de navegação independente e recolhível do DALET ESTUDOS.
- * Organiza todas as ferramentas em 6 categorias acadêmicas com recolhimento
+ * Organiza as ferramentas em categorias acadêmicas com recolhimento
  * individual por seção, modo compacto em desktop e gaveta responsiva em tablet/celular.
  *
  * Duas caras desde o lote 2 do Modo Simples: as categorias leem a
  * declaração `modos` de cada módulo (core/modoApp.ts) — no simples o
- * menu fica curto (Bíblia, Descobrir/Assistente, Biblioteca, Minha
- * Biblioteca) com o botão "Modo Estudo" bem visível; no estudo é o
+ * menu fica curto (Bíblia, Descobrir/Assistente, Biblioteca com as
+ * seis páginas e Suas notas) com o botão "Modo Estudo" bem visível;
+ * no estudo é o
  * menu completo de sempre, com a volta ao simples. Atlas segue só
  * no Estudo neste lote, decisão de Genildo pode mudar depois.
  *
@@ -55,6 +59,7 @@ interface DaletNavigationMenuProps {
 export function DaletNavigationMenu({
   activeModuleId,
   activeNavItemId,
+  activeDestino = null,
   onSelectHome,
   onSelectNavItem,
   onSelectSystemModule,
@@ -76,7 +81,7 @@ export function DaletNavigationMenu({
     'cat-pesquisa': false,
     'cat-historia': false,
     'cat-biblioteca': false,
-    'cat-minha-biblioteca': false,
+    'cat-suas-notas': false,
   });
 
   useEffect(() => {
@@ -139,6 +144,28 @@ export function DaletNavigationMenu({
     return item.iconName;
   };
 
+  // Item ativo: pelo item tocado ou pelo destino tipado aberto
+  // (aba da Biblioteca vinda da barra horizontal, busca ou última
+  // tela). Módulo com vários itens nunca acende todos de uma vez;
+  // sem destino conhecido, só acende módulo de item único.
+  const itemAtivo = (item: DaletNavToolItem) => {
+    if (activeModuleId === 'inicio') return false;
+    if (activeNavItemId) return activeNavItemId === item.id;
+    if (item.targetModuleId !== activeModuleId) return false;
+    if (activeDestino?.tipo === 'item-biblioteca') {
+      return item.targetDestino?.tipo === 'leitura';
+    }
+    if (activeDestino && item.targetDestino) {
+      return item.targetDestino.tipo === activeDestino.tipo;
+    }
+    const doModulo = categorias.flatMap((categoria) =>
+      categoria.items.filter(
+        (candidato) => candidato.targetModuleId === activeModuleId,
+      ),
+    );
+    return doModulo.length === 1;
+  };
+
   const renderNavigationBody = (isCompact: boolean) => (
     <nav
       aria-label="Menu de navegação DALET ESTUDOS"
@@ -187,11 +214,7 @@ export function DaletNavigationMenu({
       {isCompact ? (
         <div className="space-y-1.5">
           {categorias.map((category) => {
-            const hasActiveChild = category.items.some(
-              (item) =>
-                item.id === activeNavItemId ||
-                (!activeNavItemId && item.targetModuleId === activeModuleId && activeModuleId !== 'inicio'),
-            );
+            const hasActiveChild = category.items.some(itemAtivo);
 
             return (
               <button
@@ -215,11 +238,7 @@ export function DaletNavigationMenu({
         <div className="space-y-0.5">
           {categorias.map((category) => {
             const isExpanded = !!expandedCategories[category.id];
-            const hasActiveChild = category.items.some(
-              (item) =>
-                item.id === activeNavItemId ||
-                (!activeNavItemId && item.targetModuleId === activeModuleId && activeModuleId !== 'inicio'),
-            );
+            const hasActiveChild = category.items.some(itemAtivo);
 
             return (
               <section
@@ -267,9 +286,7 @@ export function DaletNavigationMenu({
                     className="space-y-0.5 pb-1"
                   >
                     {category.items.map((item) => {
-                      const isItemActive = activeNavItemId
-                        ? activeNavItemId === item.id
-                        : activeModuleId !== 'inicio' && item.targetModuleId === activeModuleId;
+                      const isItemActive = itemAtivo(item);
 
                       return (
                         <button
