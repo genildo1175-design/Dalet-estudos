@@ -211,7 +211,7 @@ export function SymbolConnectionNetwork({
               >
                 <div>
                   <div className="flex items-center justify-between border-b border-[#ECE8DD] pb-2 dark:border-[#3A453F]">
-                    <span className="text-xs font-semibold text-[#2C3B24] dark:text-[#82D0C2]">
+                    <span className="text-xs font-semibold text-[#2C3B24] dark:text-[#DFB85C]">
                       0{idx + 1}. {stage}
                     </span>
                     <span className="font-mono text-[11px] tabular-nums text-[#787B72] dark:text-[#9AA39C]">
@@ -238,7 +238,7 @@ export function SymbolConnectionNetwork({
                                   symbolTitle: entry.title,
                                 })
                               }
-                              className="font-semibold text-[#1A524F] hover:underline cursor-pointer dark:text-[#6BC2B2]"
+                              className="font-semibold text-[#2C3B24] hover:underline cursor-pointer dark:text-[#6BC2B2]"
                             >
                               {occ.bookName} {occ.chapter}:{occ.verse} →
                             </button>
