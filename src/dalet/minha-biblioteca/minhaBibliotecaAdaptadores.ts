@@ -52,6 +52,7 @@ import {
 } from '../core/cadernoBase';
 import {
   abrirBusca,
+  abrirComentarios,
   abrirEstudoSalvo,
   abrirItemBiblioteca,
   abrirNota,
@@ -552,7 +553,7 @@ function retrato(storage: MinhaBibliotecaArmazenamentoLeitura): Retrato {
         titulo: verbeteId,
         corpo: texto(valor.noteText),
         atualizadoEm: texto(valor.updatedAt, 40).trim() || null,
-        destinoModulo: 'biblioteca-comentarios',
+        destinoModulo: 'biblioteca-biblica',
         alvo: null,
       });
     } else if (
@@ -729,7 +730,7 @@ function destinoEntradaCaderno(
       };
     }
     if (entrada.origem === 'dalet_commentary_favorites_v1') {
-      return { moduleId: 'biblioteca-comentarios' };
+      return { moduleId: 'biblioteca-biblica', destino: abrirComentarios() };
     }
     if (entrada.extra.ferramenta) {
       const instrumento = DALET_HOME_INSTRUMENTS.find(
@@ -867,7 +868,7 @@ function montarFavoritos(r: Retrato): MinhaBibliotecaItem[] {
         progresso: null,
         criadoEm: null,
         atualizadoEm: null,
-        destino: { moduleId: 'biblioteca-comentarios' },
+        destino: { moduleId: 'biblioteca-biblica', destino: abrirComentarios() },
       }),
     });
   }
@@ -1010,7 +1011,7 @@ function montarAnotacoes(r: Retrato): MinhaBibliotecaItem[] {
       item: itemBase({
         id: `anotacoes:legado:${nota.legadoId}`,
         submodulo: 'anotacoes',
-        tipo: nota.destinoModulo === 'biblioteca-comentarios' ? 'comentario' : 'entrada-caderno',
+        tipo: nota.destinoModulo === 'biblioteca-biblica' ? 'comentario' : 'entrada-caderno',
         titulo: nota.titulo,
         subtitulo: trecho(nota.corpo),
         referencia: nota.alvo?.rotulo ?? null,
@@ -1025,7 +1026,7 @@ function montarAnotacoes(r: Retrato): MinhaBibliotecaItem[] {
               moduleId: 'leitura-biblica',
               destino: abrirVersiculo(nota.alvo.bookId, nota.alvo.chapter, nota.alvo.verse),
             }
-          : { moduleId: nota.destinoModulo },
+          : { moduleId: nota.destinoModulo, destino: abrirComentarios() },
       }),
     });
   }
