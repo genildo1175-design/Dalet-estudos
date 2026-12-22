@@ -112,8 +112,8 @@ check('arte reaproveitada da Biblioteca, sem imagem nova',
   existsSync('src/assets/images/biblioteca-estante-larga-seis-livros-v5.webp') &&
   view.includes('alt=""') && view.includes('decoding="async"') && view.includes('onError'));
 check('sumário interno discreto com seções reais e ativa identificável',
-  view.includes('aria-label="Sumário desta página"') && view.includes('Visão geral') &&
-  view.includes("aria-current={ativa ? 'true' : undefined}") && view.includes('scrollIntoView') &&
+  view.includes('<SumarioInterno') && view.includes('Visão geral') &&
+  view.includes('irParaSecao') && view.includes('scrollIntoView') &&
   view.includes('prefers-reduced-motion'));
 check('sumário não repete as abas da Biblioteca (sem Minha leitura/Favoritos)',
   !view.includes('Minha leitura') && modulo.includes("rotulo: 'Livros da Bíblia'"));
@@ -141,7 +141,10 @@ check('página é contêiner e a grade responde à largura dele',
   css.includes('container-type: inline-size') && css.includes('@container (min-width: 620px)') && css.includes('@container (min-width: 940px)'));
 check('celular em duas colunas por construção (minmax(0, 1fr))',
   css.includes('.dalet-livros-grade') && css.includes('grid-template-columns: repeat(2, minmax(0, 1fr))') && css.includes('min-width: 0'));
-check('sumário rola só dentro da própria faixa', css.includes('.dalet-livros-sumario') && css.includes('overflow-x: auto'));
+check('sumário rola só dentro da própria faixa (componente único)',
+  ler('src/dalet/ui/sumario-interno.css').includes('.dalet-sumario-interno') &&
+  ler('src/dalet/ui/sumario-interno.css').includes('overflow-x: auto') &&
+  !css.includes('.dalet-livros-sumario'));
 check('indicadores 2 × 2 no celular e quatro no largo',
   css.includes('.dalet-livros-indicadores') && css.includes('repeat(4, minmax(0, 1fr))'));
 
