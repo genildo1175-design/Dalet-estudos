@@ -3,6 +3,7 @@ import { ArchaeologyWorkspaceView } from '../archaeology/ArchaeologyWorkspaceVie
 import { createArchaeologyProvider } from '../archaeology/archaeologyProvider';
 import type { ArchaeologyHostBridge } from '../archaeology/contracts';
 import type { DaletModuleProps } from '../types/navigation';
+import { abrirCidade, abrirPorId } from '../core/destinos';
 
 /**
  * Adaptador fino do micronúcleo independente Arqueologia Bíblica.
@@ -36,6 +37,12 @@ export default function ArqueologiaBiblicaModule({
         });
         onOpenContextPanel();
         onNavigateModule('leitura-biblica');
+      },
+      openInAtlas: (destino) => {
+        onNavigateModule(
+          'atlas-biblico',
+          destino.tipo === 'lugar' ? abrirPorId('lugar', destino.id) : abrirCidade(destino.nome),
+        );
       },
     }),
     [onNavigateModule, onOpenContextPanel, onSelectTool],
