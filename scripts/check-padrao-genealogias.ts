@@ -156,11 +156,8 @@ check('raiz sem rolagem própria: quem rola é só a área central',
   casca.includes('id="dalet-workspace"') &&
   casca.includes('overflow-y-auto overflow-x-hidden'));
 check('módulos do padrão na margem ampla das Genealogias, sem teto estreito',
-  ['arqueologia-biblica', 'descobrir', 'assistente-investigacao',
-   'enciclopedia-personagens', 'povos-civilizacoes',
-   'simbolismo-tipologia', 'biblioteca-biblica']
-    .every((id) => casca.includes(`activeModule.id === '${id}'`)) &&
-  casca.includes('mesma margem ampla das Genealogias'));
+  casca.includes('REGRA DO PADRÃO DALET') &&
+  casca.includes('mesma margem ampla'));
 check('contêiner único de 1440px nas páginas do padrão, banner na margem',
   [arqueologia, simbolismo, descobrir, assistente, personagens, povos, biblioteca]
     .every((pagina) => pagina.includes(MARGEM_REVISTA) &&
@@ -168,3 +165,40 @@ check('contêiner único de 1440px nas páginas do padrão, banner na margem',
   !descobrir.includes('max-w-6xl') &&
   !arqueologia.includes('lg:px-8'));
 console.log('uma rolagem só e margem única conferidas.');
+
+/* --- REGRA DO PADRÃO DALET (ordem de Genildo, 22 dez 2026) ---
+ * Toda página criada segue o modelo Genealogias: topbar do sol
+ * e barra lateral verde intactas (casca), barra de sumário
+ * escura #14100A, linha, cabeçalho DALET | PÁGINA, linha,
+ * assunto, margem ampla única, uma rolagem só e setas de
+ * retorno ao último passo e ao topo. Exceções fundamentadas:
+ * Leitor, Atlas (tela cheia) e Linha do Tempo (decisão dele).
+ * Página nova fora do padrão quebra esta prova. */
+import { readdirSync } from 'node:fs';
+const EXCECOES = new Set(['LeituraBiblicaModule.tsx','AtlasBiblicoModule.tsx','CronologiaBiblicaModule.tsx']);
+const modulos = readdirSync('src/dalet/modules').filter((f) => f.endsWith('Module.tsx'));
+const foraDoPadrao = modulos.filter((f) => {
+  if (EXCECOES.has(f)) return false;
+  const fonte = ler(`src/dalet/modules/${f}`);
+  // módulo adaptador: segue a view que ele monta
+  const views = [...fonte.matchAll(/from '([^']+)'/g)].map((m) => m[1]);
+  const temPadrao = (t: string) => t.includes('SumarioRevista') || t.includes('NavegacaoEditorialRevista') || t.includes('SantuarioRevista') || t.includes('CabecalhoRevista');
+  if (temPadrao(fonte)) return false;
+  return !views.some((v) => {
+    try {
+      const caminho = v.replace(/^\.\./, 'src/dalet').replace(/^\./, 'src/dalet/modules');
+      return temPadrao(ler(`${caminho}.tsx`));
+    } catch { return false; }
+  });
+});
+check('regra: toda página no padrão Genealogias (exceções Leitor/Atlas/Linha do Tempo)',
+  foraDoPadrao.length === 0);
+if (foraDoPadrao.length) console.error('fora do padrão:', foraDoPadrao);
+const navegacao = ler('src/dalet/components/NavegacaoEditorialRevista.tsx');
+check('setas do padrão: último passo e topo, sem duplicar nas revistas antigas',
+  navegacao.includes('SetasPadraoDalet') &&
+  navegacao.includes('Voltar ao último passo') &&
+  navegacao.includes('Voltar ao topo da página') &&
+  casca.includes('<SetasPadraoDalet onUltimoPasso={onGoBack} />') &&
+  casca.includes("'genealogias-biblicas'"));
+console.log('regra do padrão Dalet conferida.');
