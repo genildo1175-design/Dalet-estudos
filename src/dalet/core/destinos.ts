@@ -20,6 +20,7 @@
 export type DaletDestino =
   | { tipo: 'versiculo'; bookId: string; chapter: number; verse?: number; edition: 'ARC' | 'CVC' }
   | { tipo: 'comentario'; authorId: string; bookId: string; chapter: number; verse?: number }
+  | { tipo: 'ferramenta-estudo'; ferramentaId: string; bookId: string; chapter: number; verse?: number; edition: 'ARC' | 'CVC' }
   | { tipo: 'strong'; code: string }
   | { tipo: 'busca'; termo: string }
   | { tipo: 'nota'; id: string }
@@ -60,6 +61,17 @@ export const abrirComentario = (
   chapter: number,
   verse?: number,
 ): DaletDestino => ({ tipo: 'comentario', authorId, bookId, chapter, verse: verse || undefined });
+/** Ferramenta do ambiente de estudo aberta a partir de um capítulo
+ *  (Livros e capítulos, Lote 4): o id é o do registro de painéis
+ *  (`ferramenta:…`/`catalogo:…`/`leitor`); quem recebe valida no
+ *  registro antes de abrir — id fora dele só abre o capítulo. */
+export const abrirFerramentaEstudo = (
+  ferramentaId: string,
+  bookId: string,
+  chapter: number,
+  verse?: number,
+  edition: 'ARC' | 'CVC' = 'ARC',
+): DaletDestino => ({ tipo: 'ferramenta-estudo', ferramentaId, bookId, chapter, verse: verse || undefined, edition });
 export const abrirStrong = (code: string): DaletDestino => ({ tipo: 'strong', code });
 export const abrirBusca = (termo: string): DaletDestino => ({ tipo: 'busca', termo });
 export const abrirNota = (id: string): DaletDestino => ({ tipo: 'nota', id });
@@ -95,6 +107,8 @@ export function encodeDestino(destino: DaletDestino | null | undefined): string 
       return `ref:${destino.bookId}:${destino.chapter}:${destino.verse ?? 0}:${destino.edition}`;
     case 'comentario':
       return `comentario:${destino.authorId}:${destino.bookId}:${destino.chapter}:${destino.verse ?? 0}`;
+    case 'ferramenta-estudo':
+      return `ferramenta-estudo:${destino.ferramentaId.replace(':', '/')}:${destino.bookId}:${destino.chapter}:${destino.verse ?? 0}:${destino.edition}`;
     case 'strong': return `strong:${destino.code}`;
     case 'busca': return `q:${encodeURIComponent(destino.termo)}`;
     case 'nota': return `nota:${destino.id}`;
@@ -162,6 +176,22 @@ export function decodeDestinoLegado(
       const chapter = inteiroPositivo(cap);
       if (!authorId || !bookId || chapter === null) return null;
       return abrirComentario(authorId, bookId, chapter, Number(vers) || undefined);
+    }
+    case 'ferramenta-estudo': {
+      const [ferramentaBruta, bookId, cap, vers, edicao] = resto.split(':');
+      const ferramentaId = (ferramentaBruta ?? '').replace('/', ':');
+      const chapter = inteiroPositivo(cap);
+      if (!bookId || chapter === null) return null;
+      if (!/^(leitor|(ferramenta|catalogo):[a-z-]+)$/.test(ferramentaId ?? '')) return null;
+      return abrirFerramentaEstudo(ferramentaId, bookId, chapter, Number(vers) || undefined, edicao === 'CVC' ? 'CVC' : 'ARC');
+    }
+    case 'ferramenta-estudo': {
+      const [ferramentaBruta, bookId, cap, vers, edicao] = resto.split(':');
+      const ferramentaId = (ferramentaBruta ?? '').replace('/', ':');
+      const chapter = inteiroPositivo(cap);
+      if (!bookId || chapter === null) return null;
+      if (!/^(leitor|(ferramenta|catalogo):[a-z-]+)$/.test(ferramentaId ?? '')) return null;
+      return abrirFerramentaEstudo(ferramentaId, bookId, chapter, Number(vers) || undefined, edicao === 'CVC' ? 'CVC' : 'ARC');
     }
     case 'strong':
       return /^[HG]\d+$/i.test(resto.trim()) ? abrirStrong(resto.trim()) : null;
