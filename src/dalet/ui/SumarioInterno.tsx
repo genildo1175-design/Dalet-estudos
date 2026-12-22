@@ -99,10 +99,25 @@ export function SumarioInterno({
   }, [chaveItens, acompanharRolagem]);
 
   // A seção ativa continua visível dentro da faixa no celular.
+  // Rola SÓ a faixa na horizontal: `scrollIntoView` no botão
+  // rolaria também a página para revelar a faixa no topo —
+  // era o defeito relatado em 22 dez 2026 (rolar com o mouse
+  // e o texto voltar ao topo sozinho quando a seção ativa
+  // mudava). Aqui nenhum ancestral além da faixa se move.
   useEffect(() => {
-    botoesRef.current
-      .get(ativa)
-      ?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    const faixa = faixaRef.current;
+    const botao = botoesRef.current.get(ativa);
+    if (!faixa || !botao) return;
+    const inicioBotao =
+      botao.getBoundingClientRect().left -
+      faixa.getBoundingClientRect().left +
+      faixa.scrollLeft;
+    const fimBotao = inicioBotao + botao.offsetWidth;
+    if (inicioBotao < faixa.scrollLeft) {
+      faixa.scrollTo({ left: inicioBotao - 8 });
+    } else if (fimBotao > faixa.scrollLeft + faixa.clientWidth) {
+      faixa.scrollTo({ left: fimBotao - faixa.clientWidth + 8 });
+    }
   }, [ativa]);
 
   const selecionar = (item: ItemSumarioInterno) => {
