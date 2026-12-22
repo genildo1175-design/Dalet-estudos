@@ -15,7 +15,13 @@ import {
   type LanguageLabArea,
 } from '../data/originalLanguagesData';
 import type { DaletModuleProps } from '../types/navigation';
-import { DaletBottomSheet, DaletIcon, DaletSearchInput, EmptyState } from '../ui';
+import {
+  DaletBottomSheet,
+  DaletIcon,
+  DaletSearchInput,
+  EmptyState,
+  SumarioRevista,
+} from '../ui';
 
 type GreekGrammarFilter = 'Todos' | 'Substantivo' | 'Verbo' | 'Flexão';
 
@@ -155,31 +161,73 @@ export default function LaboratorioIdiomasModule({
     filteredGreekGrammar.length > 0 ||
     filteredWords.length > 0;
 
+  // Sumário só com as seções reais da área ativa, já respeitando
+  // a pesquisa: seção filtrada fora não entra no sumário.
+  const itensSumario = [
+    { id: 'laboratorio-busca', rotulo: 'Área e busca' },
+    ...(activeArea === 'hebraico'
+      ? [
+          ...(filteredHebrewLetters.length > 0
+            ? [{ id: 'laboratorio-heb-alfabeto', rotulo: 'Alfabeto hebraico (22 letras)' }]
+            : []),
+          ...(!q
+            ? [{ id: 'laboratorio-heb-sofit', rotulo: 'Formas finais das letras (Sofit)' }]
+            : []),
+          ...(filteredVowels.length > 0
+            ? [{ id: 'laboratorio-heb-vogais', rotulo: 'Vogais e pontuação (Niqqud)' }]
+            : []),
+          ...(filteredMasoretic.length > 0
+            ? [{ id: 'laboratorio-heb-massoreticos', rotulo: 'Sinais massoréticos' }]
+            : []),
+          ...(filteredHebrewRoots.length > 0
+            ? [{ id: 'laboratorio-heb-raizes', rotulo: 'Raízes hebraicas' }]
+            : []),
+          ...(filteredWords.length > 0
+            ? [{ id: 'laboratorio-heb-exemplos', rotulo: 'Exemplos de palavras bíblicas' }]
+            : []),
+        ]
+      : [
+          ...(filteredGreekLetters.length > 0
+            ? [{ id: 'laboratorio-gre-alfabeto', rotulo: 'Alfabeto grego (24 letras)' }]
+            : []),
+          ...(filteredDiacritics.length > 0
+            ? [{ id: 'laboratorio-gre-diacriticos', rotulo: 'Acentos e espíritos' }]
+            : []),
+          ...(filteredGreekGrammar.length > 0
+            ? [
+                {
+                  id: 'laboratorio-gre-gramatica',
+                  rotulo: 'Substantivos, verbos e flexões gramaticais',
+                },
+              ]
+            : []),
+          ...(filteredWords.length > 0
+            ? [{ id: 'laboratorio-gre-exemplos', rotulo: 'Exemplos de palavras bíblicas' }]
+            : []),
+        ]),
+  ];
+
   return (
-    <div className="space-y-8">
-      {/* Cabeçalho e alternância entre Hebraico Bíblico e Grego Bíblico */}
-      <header className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-6 sm:p-8 space-y-6">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl space-y-2">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-medium text-[var(--dalet-gold-700)]">
-              <span>LABORATÓRIO DE IDIOMAS ORIGINAIS</span>
-              <span aria-hidden="true">·</span>
-              <span>HEBRAICO &amp; GREGO BÍBLICO</span>
-            </div>
-
-            <h2 className="font-dalet-display text-3xl sm:text-4xl font-semibold text-[var(--dalet-olive-950)]">
-              Estudo estrutural das línguas bíblicas
-            </h2>
-
-            <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--dalet-ink-muted)]">
-              Consulte cartões de letras, tabelas interativas de pontuação e morfologia, pesquise elementos e abra páginas individuais. Raízes e palavras de exemplo são identificadas como tal.
-            </p>
-          </div>
-
+    <div className="mx-auto w-full min-w-0 max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6">
+      {/* Padrão revista Genealogias (22 dez 2026): barra escura,
+          linha, manchete, linha e então o assunto. */}
+      <SumarioRevista
+        rotulo="DALET | LABORATÓRIO DE IDIOMAS"
+        titulo="DALET | LABORATÓRIO DE IDIOMAS"
+        chamada="Estudo estrutural das línguas bíblicas: cartões de letras, tabelas interativas de pontuação e morfologia e pesquisa de elementos do hebraico e do grego. Raízes e palavras de exemplo são identificadas como tal."
+        itens={itensSumario}
+      />
+      {/* Alternância entre Hebraico Bíblico e Grego Bíblico e busca
+          (a abertura é a manchete, sem cabeçalho duplicado) */}
+      <header
+        id="laboratorio-busca"
+        className="scroll-mt-24 rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-4 sm:p-6 space-y-4"
+      >
+        <div className="flex flex-col gap-4">
           <div
             role="tablist"
             aria-label="Áreas do Laboratório de Idiomas Originais"
-            className="inline-flex items-center gap-1 rounded-md bg-[var(--dalet-ivory)] border border-[var(--dalet-border)] p-1 self-start shrink-0"
+            className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-md bg-[var(--dalet-ivory)] border border-[var(--dalet-border)] p-1 self-start"
           >
             <button
               type="button"
@@ -242,7 +290,7 @@ export default function LaboratorioIdiomasModule({
 
           {/* 1, 2, 4, 5, 6. Cartões das 22 letras do alfabeto hebraico */}
           {filteredHebrewLetters.length > 0 && (
-            <section aria-labelledby="heb-alphabet-heading" className="space-y-4">
+            <section id="laboratorio-heb-alfabeto" aria-labelledby="heb-alphabet-heading" className="scroll-mt-24 space-y-4">
               <div className="flex flex-wrap items-end justify-between gap-2 pb-2 border-b border-[var(--dalet-border)]">
                 <div>
                   <h3
@@ -312,7 +360,7 @@ export default function LaboratorioIdiomasModule({
 
           {/* 3. Formas finais (Sofit) */}
           {!q && (
-            <section aria-labelledby="heb-sofit-heading" className="space-y-3">
+            <section id="laboratorio-heb-sofit" aria-labelledby="heb-sofit-heading" className="scroll-mt-24 space-y-3">
               <div>
                 <h3
                   id="heb-sofit-heading"
@@ -354,7 +402,7 @@ export default function LaboratorioIdiomasModule({
 
           {/* 8. Tabela interativa de vogais e pontuação (Niqqud) */}
           {filteredVowels.length > 0 && (
-            <section aria-labelledby="heb-vowels-heading" className="space-y-3">
+            <section id="laboratorio-heb-vogais" aria-labelledby="heb-vowels-heading" className="scroll-mt-24 space-y-3">
               <div>
                 <h3
                   id="heb-vowels-heading"
@@ -417,7 +465,7 @@ export default function LaboratorioIdiomasModule({
 
           {/* 7. Sinais massoréticos */}
           {filteredMasoretic.length > 0 && (
-            <section aria-labelledby="heb-masoretic-heading" className="space-y-3">
+            <section id="laboratorio-heb-massoreticos" aria-labelledby="heb-masoretic-heading" className="scroll-mt-24 space-y-3">
               <div>
                 <h3
                   id="heb-masoretic-heading"
@@ -468,7 +516,10 @@ export default function LaboratorioIdiomasModule({
           {(filteredHebrewRoots.length > 0 || filteredWords.length > 0) && (
             <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {filteredHebrewRoots.length > 0 && (
-                <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] overflow-hidden">
+                <div
+                  id="laboratorio-heb-raizes"
+                  className="scroll-mt-24 rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] overflow-hidden"
+                >
                   <div className="px-5 py-4 border-b border-[var(--dalet-border)]">
                     <h3 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
                       Raízes hebraicas
@@ -506,7 +557,10 @@ export default function LaboratorioIdiomasModule({
               )}
 
               {filteredWords.length > 0 && (
-                <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] overflow-hidden">
+                <div
+                  id="laboratorio-heb-exemplos"
+                  className="scroll-mt-24 rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] overflow-hidden"
+                >
                   <div className="px-5 py-4 border-b border-[var(--dalet-border)]">
                     <h3 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
                       Exemplos de palavras bíblicas
@@ -561,7 +615,7 @@ export default function LaboratorioIdiomasModule({
 
           {/* 1, 2, 3, 4. Cartões das 24 letras gregas (maiúsculas e minúsculas) */}
           {filteredGreekLetters.length > 0 && (
-            <section aria-labelledby="gre-alphabet-heading" className="space-y-4">
+            <section id="laboratorio-gre-alfabeto" aria-labelledby="gre-alphabet-heading" className="scroll-mt-24 space-y-4">
               <div className="flex flex-wrap items-end justify-between gap-2 pb-2 border-b border-[var(--dalet-border)]">
                 <div>
                   <h3
@@ -623,7 +677,7 @@ export default function LaboratorioIdiomasModule({
 
           {/* 5 & 6. Acentos e Espíritos */}
           {filteredDiacritics.length > 0 && (
-            <section aria-labelledby="gre-diacritics-heading" className="space-y-3">
+            <section id="laboratorio-gre-diacriticos" aria-labelledby="gre-diacritics-heading" className="scroll-mt-24 space-y-3">
               <div>
                 <h3
                   id="gre-diacritics-heading"
@@ -675,7 +729,7 @@ export default function LaboratorioIdiomasModule({
 
           {/* 7, 8, 9. Substantivos, Verbos e Flexões gramaticais */}
           {filteredGreekGrammar.length > 0 && (
-            <section aria-labelledby="gre-grammar-heading" className="space-y-3">
+            <section id="laboratorio-gre-gramatica" aria-labelledby="gre-grammar-heading" className="scroll-mt-24 space-y-3">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <h3
@@ -754,7 +808,10 @@ export default function LaboratorioIdiomasModule({
 
           {/* 10. Exemplos de palavras bíblicas gregas (Demonstração) */}
           {filteredWords.length > 0 && (
-            <section className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] overflow-hidden">
+            <section
+              id="laboratorio-gre-exemplos"
+              className="scroll-mt-24 rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] overflow-hidden"
+            >
               <div className="px-5 py-4 border-b border-[var(--dalet-border)]">
                 <h3 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
                   Exemplos de palavras bíblicas
