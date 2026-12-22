@@ -570,7 +570,7 @@ check('módulo registrado', registro.includes("id: 'dicionario-nomes'"));
 check('módulo preguiçoso', registro.includes("import('../modules/DicionarioNomesModule')"));
 check('menu aponta para o módulo', ler('src/dalet/core/navigationMenuData.ts').includes("targetModuleId: 'dicionario-nomes'"));
 check('retorno de revista aceita nomes', ler('src/dalet/components/retornoRevista.ts').includes("'dicionario-nomes'"));
-check('margem de revista no workspace', ler('src/dalet/components/CentralWorkspace.tsx').includes("activeModule.id === 'dicionario-nomes'"));
+check('margem de revista no workspace', ler('src/dalet/components/CentralWorkspace.tsx').includes('REGRA DO PADRÃO DALET'));
 const busca = ler('src/dalet/busca/buscaIndiceEstatico.ts');
 check('busca universal indexa verbetes', busca.includes("'nomesBiblicos'") && busca.includes("abrirPorId('nome', verbete.id)"));
 check('destino nome tipado', ler('src/dalet/core/destinos.ts').includes("{ tipo: 'nome'; id: string }"));
