@@ -138,8 +138,9 @@ export function VerbeteNomeCompleto({
       <p className="mt-5 text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
         Fonte: Roswell D. Hitchcock, “An Interpreting Dictionary of
         Scripture Proper Names” (1874, c.1869), domínio público. Esta
-        edição traz {NOMES_AMOSTRA.length} verbetes — ainda não é o
-        dicionário inteiro da fonte, que reúne mais de 2.500 nomes.
+        edição traz {NOMES_AMOSTRA.length} verbetes, fechamento da
+        fonte (mais de 2.500 nomes com remissões e variantes): todos
+        os de nome português seguro e referência conferida.
       </p>
     </article>
   );
