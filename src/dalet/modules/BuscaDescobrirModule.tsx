@@ -34,7 +34,7 @@ import {
 import { loadReaderPosition } from '../services/readerPersistenceService';
 import type { DaletModuleId, DaletModuleProps } from '../types/navigation';
 import { ASSISTANT_PREFILL_KEY } from '../assistant/contracts';
-import { BannerRevista, CabecalhoRevista, EmptyState, SumarioInterno } from '../ui';
+import { BannerRevista, EmptyState, SumarioRevista } from '../ui';
 import IMG_PATRIARCAS from '../../assets/images/genealogias/capa-abraao-patriarcas.webp';
 import IMG_ADAO_NOE from '../../assets/images/genealogias/capa-adao-noe.webp';
 import IMG_NOE_ABRAAO from '../../assets/images/genealogias/capa-noe-abraao.webp';
@@ -594,9 +594,17 @@ export default function BuscaDescobrirModule({
     <div className="mx-auto w-full min-w-0 max-w-6xl space-y-5 overflow-x-hidden pb-8">
       {/* Padrão revista Genealogias (22 dez 2026): manchete,
           busca, sumário interno único e linha fina. */}
-      <CabecalhoRevista
+      <SumarioRevista
+        rotulo="DALET | DESCOBRIR"
         titulo="DALET | DESCOBRIR"
         chamada="Pergunte, busque uma palavra, um nome ou uma referência — e descubra onde a Bíblia fala disso."
+        acompanharRolagem={false}
+        secaoAtiva={activeTab}
+        itens={tabsDoModo.map((tab) => ({
+          id: tab.id,
+          rotulo: tab.label,
+          onSelecionar: () => setActiveTab(tab.id),
+        }))}
       />
       <header className="space-y-4">
         {/* Busca universal (fase 1): a mesma da lupa, com resultados
@@ -671,22 +679,6 @@ export default function BuscaDescobrirModule({
             }}
           />
         </Suspense>
-
-
-        {!buscando && (
-          <>
-            <SumarioInterno
-              acompanharRolagem={false}
-              secaoAtiva={activeTab}
-              itens={tabsDoModo.map((tab) => ({
-                id: tab.id,
-                rotulo: tab.label,
-                onSelecionar: () => setActiveTab(tab.id),
-              }))}
-            />
-            <hr className="border-0 border-t border-[var(--dalet-border)]" />
-          </>
-        )}
       </header>
 
       {buscando ? null : activeTab === 'para-voce' ? (
