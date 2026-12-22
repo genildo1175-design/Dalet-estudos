@@ -283,7 +283,7 @@ export function AssistantWorkspaceView({
     'block text-sm font-semibold text-[var(--dalet-ink-muted)]';
 
   return (
-    <div className="w-full min-w-0 space-y-4">
+    <div className={variante === 'pagina' ? 'mx-auto w-full min-w-0 max-w-[1440px] space-y-4 px-4 py-3 sm:px-5 sm:py-4 lg:px-6' : 'w-full min-w-0 space-y-4'}>
       {variante === 'pagina' ? (
         <>
           {/* Padrão revista Genealogias (22 dez 2026): manchete,
