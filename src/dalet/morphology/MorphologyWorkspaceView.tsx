@@ -108,6 +108,8 @@ export function MorphologyWorkspaceView({
 
   useEffect(() => {
     let active = true;
+    // Palavra clicada depois da abertura: o campo acompanha.
+    if (initialQueryText?.trim()) setTerm(initialQueryText.trim());
     void provider.getInterlinearPassages().then((items) => {
       if (!active) return;
       setPassages(items);

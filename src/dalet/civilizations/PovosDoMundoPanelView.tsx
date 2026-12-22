@@ -87,6 +87,12 @@ export function PovosDoMundoPanelView(
   if (selected) {
     return (
       <div className="min-w-0 space-y-3">
+        <p className="text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
+          Contexto atual: {props.contextLabel}
+          {ligados.length > 0
+            ? ` · povos ligados: ${ligados.map((l) => l.povo.name).join(', ')}`
+            : ' · nenhum povo ligado a este capítulo'}
+        </p>
         <button
           type="button"
           onClick={() => setSelectedId(null)}

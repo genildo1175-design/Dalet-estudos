@@ -320,6 +320,68 @@ export function ConcordanceView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Ligação com o texto (21 dez 2026): palavra/Strong clicados
+  // depois da abertura viram a consulta e já buscam; versículo
+  // clicado sem palavra move os filtros para ele e limpa o
+  // resultado velho, sem ficar estagnado. Histórico e escolhas
+  // de casamento/ordenação do usuário ficam.
+  const contextoRef = useRef<string | null>(null);
+  useEffect(() => {
+    const assinatura = [
+      initialTerm ?? '',
+      initialStrongFilter ?? '',
+      initialBookId ?? '',
+      initialChapter ?? '',
+      initialVerse ?? '',
+    ].join(':');
+    if (contextoRef.current === null) {
+      contextoRef.current = assinatura;
+      return;
+    }
+    if (contextoRef.current === assinatura) return;
+    contextoRef.current = assinatura;
+    const termo = initialTerm?.trim() ?? '';
+    const codigo = initialStrongFilter?.trim().toUpperCase() ?? '';
+    if (termo || codigo) {
+      setTerm(termo);
+      setStrongFilter(codigo);
+      setMatchMode('exact_word');
+      setTestament('ALL');
+      setBookId('ALL');
+      setChapterInput('');
+      setVerseInput('');
+      void runSearch(
+        {
+          term: termo,
+          matchMode: 'exact_word',
+          testament: 'ALL',
+          bookId: 'ALL',
+          chapter: null,
+          verse: null,
+          originalScript: 'ALL',
+          strongFilter: codigo,
+          sortBy,
+          page: 1,
+          pageSize,
+        },
+        false,
+      );
+      return;
+    }
+    if (initialBookId) {
+      setTerm('');
+      setStrongFilter('');
+      setBookId(initialBookId);
+      setChapterInput(initialChapter ? String(initialChapter) : '');
+      setVerseInput(initialVerse ? String(initialVerse) : '');
+      setResponse(null);
+      setLastExecutedQuery(null);
+      setPage(1);
+    }
+    // sortBy/pageSize atuais bastam; a assinatura dispara.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialTerm, initialStrongFilter, initialBookId, initialChapter, initialVerse]);
+
   const canSubmit = Boolean(
     term.trim() || strongFilter.trim() || bookId !== 'ALL',
   );
