@@ -19,7 +19,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { DaletDestino } from '../core/destinos';
 import type { DaletModuleId } from '../core/navigation';
-import { EmptyState, SumarioInterno } from '../ui';
+import { EmptyState, SumarioRevista } from '../ui';
 import {
   AGRUPAMENTOS_HISTORICO,
   aplicarRetencaoHistorico,
@@ -345,8 +345,8 @@ export function HistoricoView({
 
       {/* Sumário interno da página (componente único da casa):
           só seções reais do nível atual, sem repetir as abas. */}
-      <SumarioInterno
-        className="-mt-3"
+      <SumarioRevista
+rotulo="Histórico"
         itens={[
           { id: 'historico-resumo', rotulo: 'Resumo' },
           ...(professor
