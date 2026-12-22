@@ -56,6 +56,18 @@ export interface BibliotecaLeitura {
   /** Fecho opcional (conclusão do clássico, por exemplo). */
   conclusao?: string;
   referencias: BibliotecaReferencia[];
+  /**
+   * Texto completo traduzido ao lado do Resumo (Clássicos da fé,
+   * lote Murray 1–8). Ausente = só o Resumo, sem aba.
+   */
+  textoCompleto?: {
+    cobertura: string;
+    selo: string;
+    credito: string;
+    abertura: string;
+    partes: BibliotecaParte[];
+    conclusao: string;
+  };
 }
 
 /** Item de prateleira: metadados + ponteiro para a fonte. */
@@ -97,7 +109,7 @@ export const BIBLIOTECA_COLECOES: BibliotecaColecao[] = [
     id: 'classicos',
     titulo: 'Clássicos da fé',
     descricao:
-      'Esboços e estudos de pregadores clássicos, em resumo traduzido do original em domínio público.',
+      'Esboços e estudos de pregadores clássicos, em resumo traduzido do original em domínio público — e texto completo chegando autor a autor, começando por Andrew Murray.',
     arteId: 'colecao:classicos',
   },
   {
