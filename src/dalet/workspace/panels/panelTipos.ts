@@ -7,8 +7,10 @@
  * principal, outra ferramenta abre num painel do ambiente. Fora do
  * Workspace, os módulos continuam exatamente como eram.
  */
+import { useState } from 'react';
 import { BIBLICAL_BOOKS } from '../../data/biblicalBooks';
 import type { CadernoLugarOpcao } from '../../core/cadernoBase';
+import type { DaletDestino } from '../../core/destinos';
 import type {
   DaletModuleId,
   DaletModuleProps,
@@ -45,6 +47,16 @@ export interface PanelToolProps {
    * com id de lugar, abre já naquele ponto do mapa.
    */
   onOpenAtlas: (lugarId?: string) => void;
+  /**
+   * Abre um módulo do aplicativo fora do catálogo de painéis
+   * (ex.: ficha em Personagens ou Genealogias a partir do
+   * verbete de um nome), como o Atlas já saía do ambiente.
+   * Sem ele, esses destinos não abrem nada — nunca fingir.
+   */
+  onOpenAppModule?: (
+    moduleId: DaletModuleId,
+    destino?: DaletDestino,
+  ) => void;
   /** Lugares do Atlas para o editor do Caderno (baixa ao buscar). */
   carregarLugaresAtlas?: () => Promise<CadernoLugarOpcao[]>;
 }
@@ -59,6 +71,22 @@ export function panelBookOptions() {
     testament: book.testament,
     chapters: book.chapters,
   }));
+}
+
+/**
+ * Termo de ferramenta de palavra (21 dez 2026): palavra/Strong
+ * clicados mandam; clicar outro versículo sem palavra mantém a
+ * última palavra em estudo, em vez de limpar a ferramenta e
+ * reexecutar busca vazia. Semente de outra ferramenta também
+ * entra como termo atual.
+ */
+export function useUltimoTermo(termoAtual: string | undefined) {
+  const [ultimo, setUltimo] = useState(termoAtual);
+  if (termoAtual && termoAtual !== ultimo) {
+    setUltimo(termoAtual);
+    return termoAtual;
+  }
+  return ultimo;
 }
 
 /** Livro do contexto, com retorno seguro ao primeiro livro. */
@@ -163,6 +191,16 @@ export function panelModuleProps(
       }
       if (target === 'povos-civilizacoes') {
         props.onOpenModule('catalogo:povos-do-mundo');
+        return;
+      }
+      if (
+        target === 'enciclopedia-personagens' ||
+        target === 'genealogias-biblicas'
+      ) {
+        // Sem painel próprio no catálogo: sai do ambiente para o
+        // módulo de sempre, como o Atlas — antes o botão do
+        // vínculo no verbete de nome não abria nada no painel.
+        props.onOpenAppModule?.(target, destino);
         return;
       }
       if (target === 'atlas-biblico') {

@@ -24,6 +24,8 @@
  * divisórias.
  */
 import {
+  Suspense,
+  lazy,
   useCallback,
   useEffect,
   useMemo,
@@ -36,7 +38,17 @@ import {
   type BiblicalBook,
   type ReaderVerse,
 } from '../data/biblicalBooks';
-import { ReaderStudyPanelContent } from '../components/reader/ReaderStudyPanel';
+// Ferramentas do Leitor sob demanda (21 dez 2026, velocidade
+// medida): o hospedeiro não baixa mais o painel de ferramentas
+// nem os comentários clássicos (352 kB) só para abrir o
+// ambiente — quem usa só painéis do catálogo não paga esse
+// peso, e quem usa ferramenta do Leitor vê o ambiente montar
+// enquanto ela chega, em paralelo.
+const ReaderStudyPanelContent = lazy(() =>
+  import('../components/reader/ReaderStudyPanel').then((m) => ({
+    default: m.ReaderStudyPanelContent,
+  })),
+);
 import {
   getBiblicalTextService,
   type BibleTranslationId,
@@ -111,6 +123,11 @@ export interface WorkspaceHostProps {
   onOpenWord: (code: string, verse: ReaderVerse) => void;
   onJumpToReference: (bookId: string, chapter: number, verse: number) => void;
   onOpenAtlas: (lugarId?: string) => void;
+  /** Módulo do aplicativo fora do catálogo (Personagens, Genealogias). */
+  onOpenAppModule?: (
+    moduleId: import('../core/navigation').DaletModuleId,
+    destino?: import('../core/destinos').DaletDestino,
+  ) => void;
   carregarLugaresAtlas?: () => Promise<
     import('../core/cadernoBase').CadernoLugarOpcao[]
   >;
@@ -194,6 +211,34 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
     () => workspaceActiveSlots(config),
     [config],
   );
+
+  // Pré-carga ociosa da Ficha da Palavra e do Strong (21 dez
+  // 2026): clicar numa palavra abre um dos dois; com o pedaço já
+  // no aparelho, a abertura não espera a rede. Nunca com
+  // economia de dados ligada.
+  useEffect(() => {
+    const conexao = (navigator as Navigator & {
+      connection?: { saveData?: boolean };
+    }).connection;
+    if (conexao?.saveData) return;
+    const janela = window as Window & {
+      requestIdleCallback?: (
+        callback: () => void,
+        opcoes?: { timeout: number },
+      ) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const baixar = () => {
+      void import('./panels/FichaPalavraPanel').catch(() => undefined);
+      void import('./panels/StrongPanel').catch(() => undefined);
+    };
+    if (janela.requestIdleCallback) {
+      const id = janela.requestIdleCallback(baixar, { timeout: 4000 });
+      return () => janela.cancelIdleCallback?.(id);
+    }
+    const id = window.setTimeout(baixar, 2000);
+    return () => window.clearTimeout(id);
+  }, []);
 
   const effective = useMemo(
     () =>
@@ -383,6 +428,33 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
     [config, effective, onConfigChange, props],
   );
 
+  // Semente de abertura é pedido de uma vez (21 dez 2026): quando
+  // o texto principal muda de versículo/palavra, a semente antiga
+  // expira e o contexto novo manda — sem isto, um Strong semeado
+  // uma vez ficava preso naquele verbete para sempre. A Ficha da
+  // Palavra é exceção: a semente dela é o próprio conteúdo.
+  // Declarado antes do efeito da ficha para a semente nova do
+  // clique não ser apagada junto com as antigas.
+  const contextRevision = context.revision;
+  const primeiraRevisaoRef = useRef(true);
+  useEffect(() => {
+    if (primeiraRevisaoRef.current) {
+      primeiraRevisaoRef.current = false;
+      return;
+    }
+    setSeeds((prev) => {
+      const entries = Object.entries(prev).filter(([slot]) =>
+        config.panelModuleIds[Number(slot)] ===
+        'catalogo:ficha-palavra',
+      );
+      return entries.length === Object.keys(prev).length
+        ? prev
+        : Object.fromEntries(entries);
+    });
+    // Só a revisão do contexto dispara; config atual basta.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [contextRevision]);
+
   // Ficha da palavra clicada no texto principal (15 dez 2026):
   // reaproveita o painel da ficha; havendo Dicionário Strong aberto
   // e código conhecido, semeia ele; senão abre a ficha num painel
@@ -558,6 +630,11 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
       : referenceLabelOf(reference);
     const panelContext: PanelContext = {
       ...reference,
+      // Palavra/Strong clicados no texto principal só vão para
+      // painel sincronizado; independente e grupo mantêm a
+      // referência própria, sem palavra emprestada.
+      word: followsPrimary ? context.word : undefined,
+      strongCode: followsPrimary ? context.strongCode : undefined,
       panelId: `painel-${slot + 1}`,
       referenceLabel: label,
       origin: followsPrimary
@@ -578,6 +655,13 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
     const readerTool = () => {
       if (followsPrimary) {
         return (
+          <Suspense
+            fallback={
+              <p role="status" className="p-4 text-sm text-[var(--dalet-ink-muted)]">
+                Carregando ferramenta…
+              </p>
+            }
+          >
           <ReaderStudyPanelContent
             key={entry.id}
             request={{
@@ -596,7 +680,11 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
               navigatePanel(slot, bookId, chapter, verse)
             }
             onOpenAtlas={props.onOpenAtlas}
+            onOpenLab={() =>
+              openModule(slot, 'catalogo:laboratorio-exegese')
+            }
           />
+          </Suspense>
         );
       }
       const key = chapterKey(reference);
@@ -629,6 +717,13 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
         data.verses[0] ??
         null;
       return (
+        <Suspense
+          fallback={
+            <p role="status" className="p-4 text-sm text-[var(--dalet-ink-muted)]">
+              Carregando ferramenta…
+            </p>
+          }
+        >
         <ReaderStudyPanelContent
           key={entry.id}
           request={{
@@ -651,7 +746,11 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
             navigatePanel(slot, bookId, chapter, verseNumber)
           }
           onOpenAtlas={props.onOpenAtlas}
+          onOpenLab={() =>
+            openModule(slot, 'catalogo:laboratorio-exegese')
+          }
         />
+        </Suspense>
       );
     };
 
@@ -699,6 +798,7 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
                 openModule(slot, targetId, seed)
               }
               onOpenAtlas={props.onOpenAtlas}
+              onOpenAppModule={props.onOpenAppModule}
               carregarLugaresAtlas={props.carregarLugaresAtlas}
             />
           ) : (
