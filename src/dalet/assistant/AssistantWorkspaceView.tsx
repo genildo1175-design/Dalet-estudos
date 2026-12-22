@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { ChevronDown, Sparkles } from 'lucide-react';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
+import { BannerRevista, CabecalhoRevista, SumarioInterno } from '../ui';
+import IMG_ABRAAO_SARA from '../../assets/images/genealogias/abraao-sara-tendas.webp';
 import {
   loadPersistedValue,
   oneOf,
@@ -33,6 +35,12 @@ interface AssistantWorkspaceViewProps {
   /** Busca universal: estudo salvo para abrir direto. */
   initialSavedStudyId?: string;
   savedStudyRequestNonce?: number;
+  /**
+   * Página cheia (padrão revista Genealogias, 22 dez 2026) ou
+   * painel estreito do Workspace: no painel, sem manchete de
+   * página, sem banner e sem sumário — só o cabeçalho enxuto.
+   */
+  variante?: 'pagina' | 'painel';
   hostBridge: AssistantHostBridge;
 }
 
@@ -43,6 +51,7 @@ export function AssistantWorkspaceView({
   initialQuery = '',
   initialSavedStudyId,
   savedStudyRequestNonce,
+  variante = 'pagina',
   hostBridge,
 }: AssistantWorkspaceViewProps) {
   const aiService = useMemo(() => createAssistantAiService(), []);
@@ -275,29 +284,71 @@ export function AssistantWorkspaceView({
 
   return (
     <div className="w-full min-w-0 space-y-4">
-      {/* Cabeçalho enxuto (pedido de Genildo, 13 dez 2026): título, frase
-          curta e acesso discreto aos estudos salvos — nada antes da pergunta */}
-      <header>
-        <h1 className="font-serif text-[26px] font-semibold leading-tight tracking-tight text-[var(--dalet-olive-950)] sm:text-3xl">
-          Assistente de Investigação
-        </h1>
-        <div className="mt-0.5 flex items-center justify-between gap-3">
-          <p className="min-w-0 text-base text-[var(--dalet-ink-muted)]">
-            Pergunte qualquer coisa sobre a Bíblia.
-          </p>
-          <button
-            type="button"
-            onClick={() =>
-              setActiveTab((tab) => (tab === 'salvos' ? 'perguntar' : 'salvos'))
-            }
-            className="min-h-[44px] shrink-0 whitespace-nowrap px-1 text-sm font-semibold text-[var(--dalet-linked-word)] underline-offset-4 hover:underline cursor-pointer"
-          >
-            {activeTab === 'salvos'
-              ? 'Voltar à pergunta'
-              : `Estudos salvos (${savedStudies.length})`}
-          </button>
-        </div>
-      </header>
+      {variante === 'pagina' ? (
+        <>
+          {/* Padrão revista Genealogias (22 dez 2026): manchete,
+              sumário interno único, linha fina e banner. */}
+          <CabecalhoRevista
+            titulo="DALET | INVESTIGAÇÃO"
+            chamada="Pergunte com calma: a resposta vem das bases do Dalet, com as fontes que foram consultadas."
+          />
+          <SumarioInterno
+            acompanharRolagem={false}
+            secaoAtiva={activeTab}
+            itens={[
+              {
+                id: 'perguntar',
+                rotulo: 'Perguntar',
+                onSelecionar: () => setActiveTab('perguntar'),
+              },
+              {
+                id: 'salvos',
+                rotulo: `Estudos salvos (${savedStudies.length})`,
+                onSelecionar: () => setActiveTab('salvos'),
+              },
+            ]}
+          />
+          <hr className="border-0 border-t border-[var(--dalet-border)]" />
+          {activeTab === 'perguntar' && !result && (
+            <BannerRevista
+              imagem={IMG_ABRAAO_SARA}
+              imagemAlt="Abraão e Sara junto às tendas em pintura clássica"
+              selo="Investigação em destaque"
+              titulo="Quem foi Abraão — e por que ele saiu de Ur?"
+              rotuloAcessivel="Preencher a pergunta: quem foi Abraão, e por que ele saiu de Ur?"
+              onAbrir={() =>
+                setQuery('Quem foi Abraão — e por que ele saiu de Ur?')
+              }
+            />
+          )}
+        </>
+      ) : (
+        /* Painel do Workspace: cabeçalho enxuto, sem manchete de
+           página cheia — título, frase curta e estudos salvos. */
+        <header>
+          <h2 className="font-serif text-[26px] font-semibold leading-tight tracking-tight text-[var(--dalet-olive-950)] sm:text-3xl">
+            Assistente de Investigação
+          </h2>
+          <div className="mt-0.5 flex items-center justify-between gap-3">
+            <p className="min-w-0 text-base text-[var(--dalet-ink-muted)]">
+              Pergunte qualquer coisa sobre a Bíblia.
+            </p>
+            <button
+              type="button"
+              onClick={() =>
+                setActiveTab((tab) =>
+                  tab === 'salvos' ? 'perguntar' : 'salvos',
+                )
+              }
+              className="min-h-[44px] shrink-0 whitespace-nowrap px-1 text-sm font-semibold text-[var(--dalet-linked-word)] underline-offset-4 hover:underline cursor-pointer"
+            >
+              {activeTab === 'salvos'
+                ? 'Voltar à pergunta'
+                : `Estudos salvos (${savedStudies.length})`}
+            </button>
+          </div>
+        </header>
+      )}
 
       {activeTab === 'perguntar' ? (
         <>
