@@ -41,6 +41,7 @@ export type DaletDestino =
   | { tipo: 'autor'; nome: string }
   | { tipo: 'evento'; id: string }
   | { tipo: 'artefato'; id: string }
+  | { tipo: 'entidade-arqueologica'; id: string }
   | { tipo: 'festa'; id: string }
   | { tipo: 'mes'; valor: string }
   | { tipo: 'simbolo'; id: string }
@@ -95,7 +96,7 @@ export const abrirAnotacoes = (): DaletDestino => ({ tipo: 'anotacoes' });
 export const abrirQuiz = (): DaletDestino => ({ tipo: 'quiz' });
 
 const ID_TIPOS = [
-  'personagem', 'povo', 'lugar', 'evento', 'artefato', 'festa',
+  'personagem', 'povo', 'lugar', 'evento', 'artefato', 'entidade-arqueologica', 'festa',
   'simbolo', 'elemento', 'pessoa', 'comparacao', 'nome',
 ] as const;
 export type DaletDestinoIdTipo = (typeof ID_TIPOS)[number];
