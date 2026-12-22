@@ -1,5 +1,9 @@
 import type { ArchaeologyArtifactRecord } from './contracts';
 
+/** Fase 2: entidades geográficas, reexportadas para a busca universal
+ *  sem criar import novo entre features (cerca de fronteiras). */
+export { ARCHAEOLOGY_GEOGRAPHY } from './geographyData';
+
 /**
  * Catálogo verificado de descobertas arqueológicas reais ligadas ao Antigo Oriente Próximo
  * e ao mundo greco-romano do Novo Testamento.
