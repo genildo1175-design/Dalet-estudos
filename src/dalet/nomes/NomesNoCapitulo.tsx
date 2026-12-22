@@ -94,8 +94,8 @@ export function NomesNoCapitulo({
         ) : nomes.length === 0 ? (
           <p className="pb-1.5 text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
             Nenhum nome com verbete nesta edição aparece neste capítulo.
-            Esta edição traz {NOMES_AMOSTRA.length} verbetes; os demais
-            nomes do texto entram em edições seguintes — nada é inventado.
+            Esta edição traz {NOMES_AMOSTRA.length} verbetes, fechamento
+            da fonte; nome sem verbete seguro fica fora — nada é inventado.
           </p>
         ) : (
           <>
