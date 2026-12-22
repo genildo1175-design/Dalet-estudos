@@ -23,7 +23,10 @@ export interface DaletNavCategory {
 
 /**
  * Estrutura declarativa e independente do menu de navegação do DALET ESTUDOS.
- * Mapeia todas as 6 categorias para os módulos existentes sem duplicar rotas ou módulos.
+ * Mapeia as categorias para os módulos existentes sem duplicar rotas ou módulos.
+ * A categoria Biblioteca espelha as seis páginas da barra horizontal
+ * da Biblioteca, mesmos nomes, mesma ordem e destinos tipados
+ * (correção de coerência pedida por Genildo em 22 dez 2026).
  */
 export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
   {
@@ -38,15 +41,6 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
         targetModuleId: 'leitura-biblica',
         categoryLabel: 'Bíblia',
         description: 'Leitura textual contínua em coluna acadêmica com suporte a painel contextual.',
-      },
-      {
-        id: 'nav-livros-capitulos',
-        label: 'Livros e capítulos',
-        iconName: 'list-tree',
-        targetModuleId: 'biblioteca-biblica',
-        targetDestino: { tipo: 'livros' },
-        categoryLabel: 'Bíblia',
-        description: 'Biblioteca Bíblica completa com os 66 livros organizados por testamento e categoria.',
       },
       {
         id: 'nav-comparacao-traducoes',
@@ -279,12 +273,21 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
     items: [
       {
         id: 'nav-biblioteca-ler',
-        label: 'Biblioteca',
+        label: 'Ler',
         iconName: 'library',
         targetModuleId: 'biblioteca-biblica',
         targetDestino: { tipo: 'leitura' },
         categoryLabel: 'Biblioteca',
         description: 'Prateleiras ilustradas para ler: clássicos da fé, personagens, povos e mundos e a introdução de cada livro.',
+      },
+      {
+        id: 'nav-livros-biblia',
+        label: 'Livros da Bíblia',
+        iconName: 'list-tree',
+        targetModuleId: 'biblioteca-biblica',
+        targetDestino: { tipo: 'livros' },
+        categoryLabel: 'Biblioteca',
+        description: 'Os 66 livros organizados por testamento e categoria, com capítulos e ficha de cada livro.',
       },
       {
         id: 'nav-comentarios',
@@ -295,39 +298,23 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
         categoryLabel: 'Biblioteca',
         description: 'Nove comentaristas clássicos em domínio público, na aba Comentários da Biblioteca.',
       },
-    ],
-  },
-  {
-    id: 'cat-minha-biblioteca',
-    title: 'Minha Biblioteca',
-    iconName: 'star',
-    items: [
-      {
-        id: 'nav-favoritos',
-        label: 'Favoritos',
-        iconName: 'star',
-        targetModuleId: 'biblioteca-biblica',
-        targetDestino: { tipo: 'favoritos' },
-        categoryLabel: 'Minha Biblioteca',
-        description: 'Versículos e leituras favoritados, com estrela preenchida e contagem.',
-      },
-      {
-        id: 'nav-anotacoes',
-        label: 'Anotações',
-        iconName: 'notes',
-        targetModuleId: 'notas-estudo',
-        targetDestino: { tipo: 'anotacoes' },
-        categoryLabel: 'Minha Biblioteca',
-        description: 'Casa única das suas notas do caderno, anotações em versículos e marcações.',
-      },
       {
         id: 'nav-minha-leitura',
         label: 'Minha leitura',
         iconName: 'book',
         targetModuleId: 'biblioteca-biblica',
         targetDestino: { tipo: 'minha-leitura' },
-        categoryLabel: 'Minha Biblioteca',
+        categoryLabel: 'Biblioteca',
         description: 'Continue leituras começadas e veja as concluídas neste aparelho.',
+      },
+      {
+        id: 'nav-favoritos',
+        label: 'Favoritos',
+        iconName: 'star',
+        targetModuleId: 'biblioteca-biblica',
+        targetDestino: { tipo: 'favoritos' },
+        categoryLabel: 'Biblioteca',
+        description: 'Versículos e leituras favoritados, com estrela preenchida e contagem.',
       },
       {
         id: 'nav-historico',
@@ -335,8 +322,26 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
         iconName: 'history',
         targetModuleId: 'biblioteca-biblica',
         targetDestino: { tipo: 'historico' },
-        categoryLabel: 'Minha Biblioteca',
+        categoryLabel: 'Biblioteca',
         description: 'Passagens e leituras abertas recentemente neste aparelho.',
+      },
+    ],
+  },
+  {
+    // Anotações não é uma das seis páginas da Biblioteca: entrada
+    // própria, sem repetir destino das abas (22 dez 2026).
+    id: 'cat-suas-notas',
+    title: 'Suas notas',
+    iconName: 'notes',
+    items: [
+      {
+        id: 'nav-anotacoes',
+        label: 'Anotações',
+        iconName: 'notes',
+        targetModuleId: 'notas-estudo',
+        targetDestino: { tipo: 'anotacoes' },
+        categoryLabel: 'Suas notas',
+        description: 'Casa única das suas notas do caderno, anotações em versículos e marcações.',
       },
     ],
   },
