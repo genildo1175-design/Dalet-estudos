@@ -15,6 +15,7 @@ import {
   Search,
 } from 'lucide-react';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
+import { SumarioRevista } from '../ui/SumarioRevista';
 import { SyntaxContextInspector } from './SyntaxContextInspector';
 import {
   SyntaxDiagramCanvas,
@@ -133,24 +134,27 @@ export function SyntaxWorkspaceView({
   };
 
   return (
-    <div className="space-y-6">
-      {/* Cabeçalho e controles */}
-      <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--dalet-border)] pb-4">
-          <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold)]">
-              Idiomas Originais
-            </p>
-            <h2 className="dalet-serif mt-1 text-2xl font-semibold text-[var(--dalet-text)]">
-              Análise Sintática
-            </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-[var(--dalet-text-muted)]">
-              Investigação estrutural das frases em hebraico e grego: sujeito,
-              predicado, objetos, complementos, orações principais e
-              subordinadas, conectivos, construções verbais e comparação com a
-              ordem em português.
-            </p>
-          </div>
+    <div className="min-w-0 space-y-5">
+      {/* Padrão revista Genealogias (22 dez 2026): barra escura,
+          linha, manchete, linha e então o assunto. Esta view só
+          roda como página cheia (sem painel no Workspace). */}
+      <SumarioRevista
+        rotulo="DALET | ANÁLISE SINTÁTICA"
+        titulo="DALET | ANÁLISE SINTÁTICA"
+        chamada="Investigação estrutural das frases em hebraico e grego: sujeito, predicado, objetos, complementos, orações principais e subordinadas, conectivos, construções verbais e comparação com a ordem em português."
+        itens={[
+          { id: 'sintaxe-busca', rotulo: 'Busca e passagens' },
+          { id: 'sintaxe-sintese', rotulo: 'Síntese estrutural' },
+          { id: 'sintaxe-diagrama', rotulo: 'Diagrama' },
+          { id: 'sintaxe-comparacao', rotulo: 'Comparação com o português' },
+        ]}
+      />
+      {/* Controles (a abertura é a manchete) */}
+      <section
+        id="sintaxe-busca"
+        className="scroll-mt-24 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 sm:p-6"
+      >
+        <div className="flex flex-wrap items-start justify-end gap-4 border-b border-[var(--dalet-border)] pb-4">
 
           <div className="flex items-center gap-2 text-xs text-[var(--dalet-text-muted)]">
             <Database
@@ -295,7 +299,10 @@ export function SyntaxWorkspaceView({
       {!isLoading && activePassage && (
         <>
           {/* Síntese estrutural, conectivos e construções verbais */}
-          <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6">
+          <section
+            id="sintaxe-sintese"
+            className="scroll-mt-24 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 sm:p-6"
+          >
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:divide-x lg:divide-[var(--dalet-border)]">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--dalet-gold)]">
@@ -335,17 +342,22 @@ export function SyntaxWorkspaceView({
 
           {/* Diagrama + Comparação estrutural */}
           <div className="space-y-6">
-            <SyntaxDiagramCanvas
-              passage={activePassage}
-              selected={selectedElement}
-              onSelect={(element) => {
-                setSelectedElement(element);
-                setInspectorOpen(true);
-              }}
-            />
+            <div id="sintaxe-diagrama" className="scroll-mt-24">
+              <SyntaxDiagramCanvas
+                passage={activePassage}
+                selected={selectedElement}
+                onSelect={(element) => {
+                  setSelectedElement(element);
+                  setInspectorOpen(true);
+                }}
+              />
+            </div>
 
               {/* Comparação entre ordem original e tradução portuguesa */}
-              <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6">
+              <section
+                id="sintaxe-comparacao"
+                className="scroll-mt-24 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 sm:p-6"
+              >
                 <div className="flex items-center gap-2 border-b border-[var(--dalet-border)] pb-3">
                   <ArrowLeftRight
                     className="h-4 w-4 text-[var(--dalet-olive)]"
