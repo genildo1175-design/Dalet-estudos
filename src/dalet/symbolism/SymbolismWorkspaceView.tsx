@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import type { DaletDestino } from '../core/destinos';
 import { oneOf, usePersistedState } from '../core/usePersistedState';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
-import { BannerRevista, CabecalhoRevista } from '../ui/CabecalhoRevista';
-import { SumarioInterno } from '../ui/SumarioInterno';
+import { BannerRevista } from '../ui/CabecalhoRevista';
+import { SumarioRevista } from '../ui/SumarioRevista';
 import IMG_OFERTAS from '../../assets/images/genealogias/caim-abel-ofertas.webp';
 import { SymbolConnectionNetwork } from './SymbolConnectionNetwork';
 import { SymbolDossierPanel } from './SymbolDossierPanel';
@@ -102,11 +102,10 @@ export function SymbolismWorkspaceView({
     <div className="mx-auto max-w-[1440px] space-y-5 px-4 py-6 sm:px-6 lg:px-8">
       {/* Padrão revista Genealogias (22 dez 2026): o sumário
           único é também a troca de vista — sem botões duplicados. */}
-      <CabecalhoRevista
+      <SumarioRevista
+        rotulo="DALET | SIMBOLISMO"
         titulo="DALET | SIMBOLISMO"
         chamada="Símbolos, imagens, números e padrões de Gênesis a Apocalipse — o que o texto identifica, o que é padrão interpretativo e o que é especulação, sem significado fixo para toda ocorrência."
-      />
-      <SumarioInterno
         secaoAtiva={viewMode}
         acompanharRolagem={false}
         itens={[
