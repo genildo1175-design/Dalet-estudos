@@ -7,12 +7,11 @@
  * sem acento e filtros que continuam como o usuário deixou
  * (salvos no aparelho). Mesma página no Modo Simples e no Estudo;
  * nenhum módulo/menu novo — a entrada continua sendo esta aba, e o
- * clique no livro abre a folha de capítulos de sempre, sem perder
- * o contexto da página.
+ * clique no livro abre a página interna dele (Lote 2), sem perder
+ * busca nem filtros ao voltar.
  */
 import { useMemo, useRef, useState } from 'react';
 import imgEstante from '../../assets/images/biblioteca-estante-larga-seis-livros-v5.webp';
-import { BookChapterModal } from '../components/BookChapterModal';
 import { usePersistedState } from '../core/usePersistedState';
 import {
   BIBLIOTECA_BOOKS,
@@ -20,11 +19,13 @@ import {
   type BibliotecaBookEntry,
   type BibliotecaCategoryId,
 } from '../data/bibliotecaBiblicaData';
-import { bibliotecaNavigationAdapter } from '../interfaces/biblicalLibraryBridge';
+import { loadReaderPosition } from '../services/readerPersistenceService';
+import { LivroInternoView } from './LivroInternoView';
 import type { DaletModuleProps } from '../types/navigation';
 import { BookLibraryCard, DaletSearchInput, EmptyState } from '../ui';
 import {
   CHAVE_FILTROS_LIVROS,
+  destinoLeitorDoLivro,
   FILTROS_LIVROS_PADRAO,
   filtrarLivros,
   indicadoresLivros,
@@ -43,10 +44,7 @@ const SUMARIO: Array<{ id: SecaoSumario; rotulo: string }> = [
   { id: 'categorias', rotulo: 'Categorias' },
 ];
 
-export function LivrosBibliaView({
-  onNavigateModule,
-  onSelectTool,
-}: DaletModuleProps) {
+export function LivrosBibliaView({ onNavigateModule }: DaletModuleProps) {
   // Busca e filtros persistem no aparelho (regra de Genildo).
   const [filtros, setFiltros] = usePersistedState<FiltrosLivros>(
     CHAVE_FILTROS_LIVROS,
@@ -55,8 +53,11 @@ export function LivrosBibliaView({
   );
   const [focusedBook, setFocusedBook] =
     useState<BibliotecaBookEntry>(BIBLIOTECA_BOOKS[0]);
-  const [chapterModalBook, setChapterModalBook] =
-    useState<BibliotecaBookEntry | null>(null);
+  // Página interna do livro aberto; null = catálogo. Voltar não
+  // perde busca nem filtros, que vivem no estado persistido acima.
+  const [livroAberto, setLivroAberto] = useState<BibliotecaBookEntry | null>(
+    null,
+  );
   const [secaoAtiva, setSecaoAtiva] = useState<SecaoSumario>('visao-geral');
   const paginaRef = useRef<HTMLDivElement>(null);
 
@@ -123,17 +124,32 @@ export function LivrosBibliaView({
 
   const handleOpenBookSelector = (book: BibliotecaBookEntry) => {
     setFocusedBook(book);
-    setChapterModalBook(book);
+    setLivroAberto(book);
   };
 
+  // Contrato tipado livro → Leitor, preservando a tradução que o
+  // usuário deixou salva no Leitor (ARC/CVC).
   const handleOpenInReader = (book: BibliotecaBookEntry, chapter: number) => {
-    setChapterModalBook(null);
-    bibliotecaNavigationAdapter.openInReader(
-      { book, chapter },
-      onNavigateModule,
-      onSelectTool,
+    const traducao = loadReaderPosition().translationId;
+    onNavigateModule(
+      'leitura-biblica',
+      destinoLeitorDoLivro(book, chapter, traducao),
     );
   };
+
+  if (livroAberto) {
+    return (
+      <LivroInternoView
+        livro={livroAberto}
+        onVoltar={() => setLivroAberto(null)}
+        onTrocarLivro={(livro) => {
+          setFocusedBook(livro);
+          setLivroAberto(livro);
+        }}
+        onAbrirCapitulo={handleOpenInReader}
+      />
+    );
+  }
 
   const numero = (valor: number) => valor.toLocaleString('pt-BR');
 
@@ -371,8 +387,8 @@ export function LivrosBibliaView({
         </div>
       </section>
 
-      {/* Grade agrupada por categoria; o clique abre a folha de
-          capítulos de sempre, sem sair da página. */}
+      {/* Grade agrupada por categoria; o clique abre a página
+          interna do livro, sem sair desta aba. */}
       <div id="livros-grade" className="dalet-livros-secao">
         {groupedSections.length > 0 ? (
           <div className="space-y-9">
@@ -440,16 +456,6 @@ export function LivrosBibliaView({
         )}
       </div>
 
-      {/* Folha de capítulos existente, sem reforma neste lote. */}
-      <BookChapterModal
-        book={chapterModalBook}
-        onClose={() => setChapterModalBook(null)}
-        onSwitchBook={(nextBookSelection) => {
-          setFocusedBook(nextBookSelection);
-          setChapterModalBook(nextBookSelection);
-        }}
-        onOpenInReader={handleOpenInReader}
-      />
     </div>
   );
 }
