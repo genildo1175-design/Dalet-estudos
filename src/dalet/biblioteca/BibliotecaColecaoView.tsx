@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { DaletIcon, DaletSearchInput, EmptyState } from '../ui';
 import { oneOf, usePersistedState } from '../core/usePersistedState';
-import { arteDaChave, creditoCompleto } from './bibliotecaCapas';
+import { arteDaChave, creditoCompleto, filtroCapa } from './bibliotecaCapas';
+import { srcDaArte } from './bibliotecaCapasImagens';
 import { BibliotecaCapa, rotuloTemposItem } from './BibliotecaCapa';
 import {
   estaComecado,
@@ -87,19 +88,25 @@ export function BibliotecaColecaoView({
       </button>
 
       <header
-        className="relative overflow-hidden rounded-2xl shadow-md ring-1 ring-black/15"
+        className="relative overflow-hidden rounded-2xl shadow-md ring-1 ring-[#8a6d2f]/40"
         style={{ backgroundColor: 'var(--dalet-olive-900)' }}
       >
         {arte ? (
           <img
-            src={arte.arquivo}
+            src={srcDaArte(arte)}
             alt=""
             loading="lazy"
             decoding="async"
-            width={400}
-            height={600}
+            width={960}
+            height={540}
             className="absolute inset-0 h-full w-full object-cover"
-            style={{ objectPosition: '50% 30%' }}
+            style={{
+              objectPosition: `${arte.focoX}% 32%`,
+              filter: filtroCapa(arte),
+              // Assunto nasce à esquerda, onde vai o texto:
+              // espelhar só o banner o leva para a direita livre.
+              transform: arte.espelharBanner ? 'scaleX(-1)' : undefined,
+            }}
             onError={(e) => {
               e.currentTarget.style.display = 'none';
             }}
@@ -110,8 +117,13 @@ export function BibliotecaColecaoView({
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(100deg, rgba(14,18,12,0.9) 30%, rgba(14,18,12,0.55) 65%, rgba(14,18,12,0.25) 100%)',
+              'linear-gradient(100deg, rgba(14,16,10,0.92) 30%, rgba(14,16,10,0.58) 65%, rgba(14,16,10,0.28) 100%)',
           }}
+        />
+        {/* Moldura dourada fina, no padrão das capas */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-[6px] rounded-[10px] border border-[#E4C77B]/30"
         />
         <div className="relative max-w-xl space-y-2 p-6 text-white sm:p-8">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E4C77B]">
