@@ -20,6 +20,7 @@ import {
   NOMES_AMOSTRA,
   buscarNomes,
   letraDoVerbete,
+  nomesNoTexto,
   reconhecerNomeNoTexto,
 } from '../src/dalet/nomes/nomesData';
 import { BIBLICAL_BOOKS } from '../src/dalet/core/biblicalBooks';
@@ -388,6 +389,32 @@ check('nome reconhecido abre verbete completo no Leitor', leitor.includes('recon
 check('palavra comum e número Strong como sempre', leitor.includes('abrirPalavraComoSempre') && leitor.includes("origemToque === 'palavra'"));
 check('folha do verbete preguiçosa no Leitor', leitor.includes("import('../nomes/NomeVerbeteCompleto')") && leitor.includes('<NomeVerbeteSheet'));
 check('modo de anotações intacto (toque marca, não abre nome)', listaVersiculos.includes('handlers.applyWordAnnotation(verse.number, idx)'));
+
+// Ligação com o módulo de Bíblia (21 dez 2026): nomes do
+// capítulo aberto só com verbete real, painel acompanhando a
+// leitura, retorno exato da folha e vínculo do painel abrindo.
+const capituloTeste = nomesNoTexto([
+  { number: 1, text: 'Disse Deus a Abraão: sai da tua terra.' },
+  { number: 2, text: 'E Abraão partiu, e Ló foi com ele; Saulo não estava lá.' },
+  { number: 3, text: 'a graça e o lo minúsculo não são nomes.' },
+]);
+check('capítulo acha Abraão e Ló, na ordem', capituloTeste.map((n) => n.verbete.id).join(',') === 'abraao,lo');
+check('Abraão nos versículos 1 e 2, duas ocorrências', capituloTeste[0]?.versiculos.join(',') === '1,2' && capituloTeste[0]?.ocorrencias === 2);
+check('nome sem verbete fora da faixa, sem inventar (Saulo)', !capituloTeste.some((n) => n.verbete.nomePt === 'Saulo'));
+check('capítulo sem nome com verbete devolve vazio honesto', nomesNoTexto([{ number: 1, text: 'No princípio criou Deus os céus e a terra.' }]).length === 0);
+const faixa = ler('src/dalet/nomes/NomesNoCapitulo.tsx');
+check('faixa declara só verbetes reais e o limite', faixa.includes('Só nomes com verbete nesta edição') && faixa.includes('nada é inventado'));
+check('faixa abrir/fechar persiste na chave própria', faixa.includes('dalet-nomes-capitulo-aberto-v1'));
+check('faixa nome abre verbete e versículo leva à leitura', faixa.includes('onAbrirVerbete(verbete.id)') && faixa.includes('onIrVersiculo?.(verse)'));
+check('faixa destaca nome do versículo em foco', faixa.includes('no versículo em foco'));
+check('Leitor mostra a faixa fora de anotações e leitura limpa', leitor.includes('<NomesNoCapitulo') && leitor.includes('!displayPrefs.cleanReading'));
+check('retorno exato guarda ponto antes do salto da folha', leitor.includes('setRetornoNomeVerbete({') && leitor.includes('voltarAoPontoDoNome') && leitor.includes('rolarParaPontoExatoRevista(retorno.scrollTop)'));
+const painelNomes = ler('src/dalet/workspace/panels/NomesPanel.tsx');
+check('painel acompanha o capítulo do contexto', painelNomes.includes('capituloAtual={{') && painelNomes.includes('props.context.chapter') && painelNomes.includes('onJumpToReference'));
+check('vista busca o capítulo pelo serviço do Leitor', vista.includes('getChapterVerses(') && vista.includes('<NomesNoCapitulo'));
+const tiposPainel = ler('src/dalet/workspace/panels/panelTipos.ts');
+check('vínculo Personagens/Genealogias abre a partir do painel', tiposPainel.includes("'enciclopedia-personagens'") && tiposPainel.includes('props.onOpenAppModule?.(target, destino)'));
+check('navegação do aplicativo chega ao painel', ler('src/dalet/workspace/WorkspaceCatalogPanel.tsx').includes('onOpenAppModule={props.onOpenAppModule}') && ler('src/dalet/workspace/WorkspaceArea.tsx').includes('onOpenAppModule={props.onNavigateModule}'));
 
 if (falhas > 0) {
   console.error(`check-nomes: ${falhas} falha(s)`);
