@@ -6,6 +6,7 @@ import {
   rotuloTemposItem,
 } from './BibliotecaCapa';
 import { BibliotecaHero } from './BibliotecaHero';
+import { FileiraCarrossel } from './FileiraCarrossel';
 import { BibliotecaAutores } from './BibliotecaAutores';
 import {
   estaComecado,
@@ -196,7 +197,7 @@ export function BibliotecaLerView({
               <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">
                 Continuar lendo
               </h3>
-              <div className="dalet-prateleira-fileira -mx-4 flex gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
+              <FileiraCarrossel rotulo="Continuar lendo" className="-mx-4 sm:mx-0">
                 {continuar.map((item) => {
                   const feito = progresso[item.id]?.progresso ?? 0;
                   const faltam = Math.max(1, Math.round(item.minutos * (1 - feito)));
@@ -223,7 +224,7 @@ export function BibliotecaLerView({
                     </button>
                   );
                 })}
-              </div>
+              </FileiraCarrossel>
             </section>
           ) : null}
 
