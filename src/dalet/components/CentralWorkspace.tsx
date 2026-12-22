@@ -13,7 +13,7 @@ import {
 } from '../core/modoApp';
 import { DaletIcon } from '../ui/DaletIcons';
 import { LoadingState } from '../ui/LoadingState';
-import { BotaoRetornoRevista } from './NavegacaoEditorialRevista';
+import { BotaoRetornoRevista, SetasPadraoDalet } from './NavegacaoEditorialRevista';
 
 interface CentralWorkspaceProps {
   activeModule: DaletModuleDefinition;
@@ -69,45 +69,22 @@ export function CentralWorkspace({
     >
       <div
         className={`mx-auto w-full ${
-          activeModule.id === 'inicio'
-            ? // Inicial revista (20 dez 2026): margens laterais
-              // menores, conteúdo perto das bordas; o respiro é o
-              // do próprio InicioModule. Sem rolagem horizontal.
-              'max-w-none px-0 pt-0 pb-0'
-            : activeModule.id === 'leitura-biblica'
+          activeModule.id === 'leitura-biblica'
             ? 'max-w-[1160px] px-4 pt-6 pb-24 sm:px-6 sm:pt-8 sm:pb-24 lg:h-full lg:max-w-none lg:px-0 lg:py-0'
             : activeModule.id === 'atlas-biblico'
-              ? // Atlas em tela cheia, como aplicativo de mapas (pedido de
-                // Genildo, 13 dez 2026): mapa de margem a margem ocupando
-                // toda a área visível acima da navegação inferior, sem
-                // respiro nem rolagem da página; controles só com
-                // símbolos e cartão inferior recolhido por cima.
+              ? // Atlas em tela cheia, desenho próprio aprovado:
+                // exceção fundamentada à regra do padrão revista.
                 'max-w-none px-0 pt-0 pb-0'
               : activeModule.id === 'cronologia-biblica'
-              ? // Linha do Tempo de margem a margem no celular (print
-                // de Genildo, 18 dez 2026): sem faixa branca nas
-                // laterais, o fundo da imagem preenche os lados.
-                // Na web mantém o respiro e o teto da vista.
+              ? // Linha do Tempo: Genildo mandou deixar como está
+                // (22 dez 2026) — exceção registrada.
                 'max-w-none px-0 pt-0 pb-24 sm:px-6 sm:pt-6 sm:pb-24 lg:px-10 lg:py-9'
-              : activeModule.id === 'tabernaculo-templo' ||
-                  activeModule.id === 'genealogias-biblicas' ||
-                  activeModule.id === 'calendario-festas' ||
-                  activeModule.id === 'dicionario-nomes' ||
-                  activeModule.id === 'arqueologia-biblica' ||
-                  activeModule.id === 'descobrir' ||
-                  activeModule.id === 'assistente-investigacao' ||
-                  activeModule.id === 'enciclopedia-personagens' ||
-                  activeModule.id === 'povos-civilizacoes' ||
-                  activeModule.id === 'simbolismo-tipologia' ||
-                  activeModule.id === 'biblioteca-biblica'
-              ? // Revistas com a mesma margem ampla das Genealogias
-                // (prints de Genildo, 19 e 22 dez 2026): sem teto
-                // estreito nem margem dupla; a margem lateral é
-                // uma só — este respiro da casca mais o do
-                // contêiner de cada revista (1440px, px-4/5/6),
-                // igual em todas, banner seguindo a margem.
+              : // REGRA DO PADRÃO DALET (22 dez 2026): toda página
+                // segue o modelo Genealogias — mesma margem ampla,
+                // banner seguindo a margem, uma rolagem só.
+                // Página nova entra aqui por padrão; exceção só
+                // com decisão de Genildo registrada.
                 'max-w-none px-0 pt-0 pb-24 sm:px-6 sm:pt-2 sm:pb-24 lg:px-10 lg:pb-9 lg:pt-3'
-              : 'max-w-[1160px] px-4 pt-6 pb-24 sm:px-6 sm:pt-8 sm:pb-24 lg:px-10 lg:py-9'
         }`}
       >
         {convidarEstudo ? (
@@ -177,6 +154,12 @@ export function CentralWorkspace({
       {/* Retorno exato das revistas (lote 1 de Genealogias):
           botão visível no Leitor para voltar à publicação no
           ponto exato de leitura. */}
+      {/* Setas do padrão (último passo + topo): exceções são
+          Leitor, Atlas e Linha do Tempo (desenho próprio) e as
+          revistas que já têm o par flutuante próprio. */}
+      {!['leitura-biblica','atlas-biblico','cronologia-biblica','genealogias-biblicas','calendario-festas','dicionario-nomes','tabernaculo-templo'].includes(activeModule.id) ? (
+        <SetasPadraoDalet onUltimoPasso={onGoBack} />
+      ) : null}
       <BotaoRetornoRevista
         ativoNoLeitor={activeModule.id === 'leitura-biblica'}
         onVoltar={(moduleId) => onNavigateModule(moduleId)}
