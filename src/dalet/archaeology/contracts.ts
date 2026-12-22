@@ -134,4 +134,51 @@ export interface ArchaeologyHostBridge {
     verse: number;
     artifactTitle: string;
   }) => void;
+  /** Ponte para o Atlas existente (Fase 2), sem duplicar o motor. */
+  openInAtlas?: (destino: { tipo: 'lugar'; id: string } | { tipo: 'cidade'; nome: string }) => void;
+}
+
+/** Fase 2 (22 dez 2026): geografia e cidades como entidades próprias. */
+export type ArchaeologyGeographyKind = 'regiao' | 'cidade' | 'sitio';
+export type ArchaeologyGeographyKindFilter = 'todos' | ArchaeologyGeographyKind;
+
+export interface ArchaeologyCoordinate {
+  lat: number;
+  lon: number;
+  /** Fonte aberta creditada da coordenada (nunca coordenada sem fonte). */
+  fonte: string;
+}
+
+export interface ArchaeologyGeographyEntity {
+  id: string;
+  kind: ArchaeologyGeographyKind;
+  kindLabel: string;
+  /** Nome bíblico em português. */
+  nome: string;
+  nomeHistorico: string;
+  nomeAtual: string;
+  paisAtual: string;
+  regiaoHistorica: string;
+  /** Região-mãe (id de entidade 'regiao'), quando houver nesta leva. */
+  regiaoId?: string;
+  testament: Array<Exclude<ArchaeologyTestamentScope, 'todos'>>;
+  /** Regiões do filtro da Fase 1 a que a entidade pertence. */
+  filterRegions: Array<Exclude<ArchaeologyRegionFilter, 'todas'>>;
+  periodoLabel: string;
+  resumo: string;
+  historia: string;
+  arqueologia: string;
+  relacaoBiblica: string;
+  evidenceLimits: string;
+  evidenceMarker: ArchaeologyEvidenceMarker;
+  biblicalReferences: ArchaeologyBiblicalRef[];
+  /** Ids dos 16 registros da Fase 1 ligados a esta entidade. */
+  artifactIds: string[];
+  /** Ids de outras entidades geográficas ligadas. */
+  relatedEntityIds: string[];
+  coordinate?: ArchaeologyCoordinate;
+  /** Ponte tipada para o Atlas existente, sem duplicar o motor. */
+  atlasDestino?: { tipo: 'lugar'; id: string } | { tipo: 'cidade'; nome: string };
+  imageCredit: ArchaeologyImageCredit;
+  scientificReferences: string[];
 }
