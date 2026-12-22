@@ -26,7 +26,6 @@ export type DaletModuleId =
   | 'referencias-cruzadas'
   | 'simbolismo-tipologia'
   | 'assistente-investigacao'
-  | 'biblioteca-comentarios'
   | 'atlas-biblico'
   | 'arqueologia-biblica'
   | 'cronologia-biblica'
