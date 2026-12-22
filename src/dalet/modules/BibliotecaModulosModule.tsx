@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { DALET_MODULES } from '../registry/modulesRegistry';
 import type { DaletModuleProps } from '../types/navigation';
 import { DaletButton, DaletIcon, DaletSearchInput, EmptyState } from '../ui';
+import { SumarioRevista } from '../ui/SumarioRevista';
 
 /**
  * Módulo de inventário que demonstra os módulos independentes registrados para carregamento sob demanda.
@@ -24,28 +25,29 @@ export default function BibliotecaModulosModule({
   }, [searchTerm]);
 
   return (
-    <div className="space-y-6">
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between pb-6 border-b border-[var(--dalet-border)]">
-        <div className="space-y-1.5">
-          <p className="text-xs font-medium tracking-[0.06em] text-[var(--dalet-gold-700)]">
-            Registro modular · React.lazy
-          </p>
-          <h2 className="font-dalet-display text-3xl font-semibold text-[var(--dalet-olive-950)]">
-            Ferramentas do Dalet
-          </h2>
-          <p className="max-w-2xl text-sm text-[var(--dalet-ink-muted)]">
-            Todos os módulos abaixo residem em arquivos independentes e são carregados somente ao serem selecionados no menu.
-          </p>
-        </div>
+    <div className="mx-auto w-full max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6 min-w-0 overflow-x-hidden pb-8">
+      {/* Padrão revista Genealogias (22 dez 2026): barra de
+          sumário escura, manchete DALET | página e o assunto. */}
+      <SumarioRevista
+        rotulo="DALET | TODAS AS FERRAMENTAS"
+        titulo="DALET | TODAS AS FERRAMENTAS"
+        chamada={`As ${DALET_MODULES.length} ferramentas de estudo do Dalet num só lugar — pesquise pelo nome e abra a que você quer usar.`}
+        itens={[
+          { id: 'ferramentas-busca', rotulo: 'Pesquisar ferramenta' },
+          { id: 'ferramentas-lista', rotulo: 'Lista de ferramentas' },
+        ]}
+      />
 
+      <section id="ferramentas-busca" aria-label="Pesquisar ferramenta" className="scroll-mt-24">
         <DaletSearchInput
           value={searchTerm}
           onChange={setSearchTerm}
-          placeholder="Pesquisar módulo registrado..."
+          placeholder="Pesquisar ferramenta..."
           containerClassName="sm:max-w-xs"
         />
-      </header>
+      </section>
 
+      <section id="ferramentas-lista" aria-label="Lista de ferramentas" className="scroll-mt-24">
       {filteredModules.length > 0 ? (
         <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] divide-y divide-[var(--dalet-border)]">
           {filteredModules.map((mod) => {
@@ -113,6 +115,7 @@ export default function BibliotecaModulosModule({
           onAction={() => setSearchTerm('')}
         />
       )}
+      </section>
     </div>
   );
 }
