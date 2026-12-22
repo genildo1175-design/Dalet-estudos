@@ -767,12 +767,38 @@ html[data-dalet-theme='black'] {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     transition: background-color 180ms ease, color 180ms ease;
-    /* Nenhuma tela do app pode rolar para os lados no celular: trava a
-       rolagem horizontal na raiz. `clip` (quando suportado) evita criar
-       um novo contexto de rolagem; `hidden` é o fallback. */
-    overflow-x: hidden;
+    /* Uma rolagem só (print de Genildo, 22 dez 2026): a casca
+       ocupa a tela inteira e quem rola é a área central
+       (#dalet-workspace). Travar só a horizontal em html/body
+       fazia o navegador criar a rolagem do documento ao lado
+       da rolagem da área central — duas barras. A raiz fica
+       travada e sem rolagem própria; `clip` na horizontal
+       segue impedindo rolar para os lados no celular. */
+    height: 100%;
     overflow-x: clip;
-    overscroll-behavior-x: none;
+    overscroll-behavior: none;
+  }
+
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    overflow: hidden;
+  }
+
+  /* Imprimir continua podendo paginar o documento. */
+  @media print {
+    html,
+    body,
+    #root {
+      height: auto;
+    }
+
+    body {
+      overflow: visible;
+    }
   }
 
   /* Textos longos (definições em inglês, códigos, transliterações) nunca
