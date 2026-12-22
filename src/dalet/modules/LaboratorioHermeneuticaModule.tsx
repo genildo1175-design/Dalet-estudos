@@ -7,6 +7,7 @@ import type {
 } from '../hermeneutics/contracts';
 import { createHermeneuticsProvider } from '../hermeneutics/hermeneuticsProvider';
 import type { DaletModuleProps } from '../types/navigation';
+import { SumarioRevista } from '../ui';
 
 /**
  * Adaptador fino do micronúcleo independente Laboratório de Hermenêutica.
@@ -71,13 +72,32 @@ export default function LaboratorioHermeneuticaModule({
   );
 
   return (
-    <HermeneuticsLabView
-      books={books}
-      provider={provider}
-      hostBridge={hostBridge}
-      initialBookId="psa"
-      initialChapter={23}
-      initialVerse={1}
-    />
+    <div className="mx-auto w-full min-w-0 max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6">
+      {/* Padrão revista Genealogias (22 dez 2026): barra escura,
+          linha, manchete, linha e o assunto; margem ampla única. */}
+      <SumarioRevista
+        rotulo="DALET | LABORATÓRIO DE HERMENÊUTICA"
+        titulo="DALET | LABORATÓRIO DE HERMENÊUTICA"
+        chamada="Área de investigação interpretativa estruturada para examinar contextos, gênero literário, linguagem figurada, relações AT/NT, escolas históricas e distinguir o que o texto afirma, o que pode ser inferido, o que é teologia e o que permanece controverso."
+        itens={[
+          { id: 'lab-hermeneutica-passagem', rotulo: 'Passagem e investigação' },
+          { id: 'lab-hermeneutica-contextos', rotulo: '01 · Contextos e gênero literário' },
+          { id: 'lab-hermeneutica-recursos', rotulo: '02 · Recursos expressivos e proféticos' },
+          { id: 'lab-hermeneutica-relacoes', rotulo: '03 · Relações intertestamentárias' },
+          { id: 'lab-hermeneutica-historia', rotulo: '04 · História da interpretação e escolas' },
+          { id: 'lab-hermeneutica-investigacao', rotulo: '05 · Investigação e distinção epistêmica' },
+          { id: 'lab-hermeneutica-conclusoes', rotulo: '06 · Registro de conclusões' },
+          { id: 'lab-hermeneutica-assistencia', rotulo: 'Assistência metodológica de IA' },
+        ]}
+      />
+      <HermeneuticsLabView
+        books={books}
+        provider={provider}
+        hostBridge={hostBridge}
+        initialBookId="psa"
+        initialChapter={23}
+        initialVerse={1}
+      />
+    </div>
   );
 }
