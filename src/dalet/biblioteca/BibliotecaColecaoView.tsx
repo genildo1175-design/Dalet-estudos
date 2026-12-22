@@ -20,6 +20,7 @@ type Ordenacao = 'colecao' | 'az' | 'curtas';
 
 interface BibliotecaColecaoViewProps {
   colecaoId: BibliotecaColecaoId;
+  filtroInicial?: string;
   itens: BibliotecaItem[];
   onVoltar: () => void;
   onAbrirItem: (item: BibliotecaItem) => void;
@@ -27,6 +28,7 @@ interface BibliotecaColecaoViewProps {
 
 export function BibliotecaColecaoView({
   colecaoId,
+  filtroInicial,
   itens,
   onVoltar,
   onAbrirItem,
@@ -39,7 +41,7 @@ export function BibliotecaColecaoView({
     'colecao',
     oneOf(['colecao', 'az', 'curtas']),
   );
-  const [filtro, setFiltro] = useState<string>('todos');
+  const [filtro, setFiltro] = useState<string>(filtroInicial ?? 'todos');
 
   const daColecao = useMemo(
     () => itens.filter((i) => i.colecaoId === colecaoId),
