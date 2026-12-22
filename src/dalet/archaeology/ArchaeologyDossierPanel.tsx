@@ -2,9 +2,19 @@ import { BookOpen, Landmark, MapPin, Scale, Sparkles } from 'lucide-react';
 import { LazyArtifactImage } from './LazyArtifactImage';
 import type {
   ArchaeologyArtifactRecord,
+  ArchaeologyEvidenceMarker,
   ArchaeologyHostBridge,
   ArchaeologyRelationDegree,
 } from './contracts';
+
+const MARKER_LABELS: Record<ArchaeologyEvidenceMarker, string> = {
+  'bem-documentado': 'Bem documentado',
+  'identificacao-provavel': 'Identificação provável',
+  'interpretacao-debatida': 'Interpretação debatida',
+  hipotese: 'Hipótese',
+  'evidencia-indireta': 'Evidência indireta',
+  'relacao-contextual': 'Relação contextual',
+};
 
 interface ArchaeologyDossierPanelProps {
   artifact: ArchaeologyArtifactRecord | null;
@@ -45,8 +55,35 @@ export function ArchaeologyDossierPanel({
     <aside className="bg-white border border-[#E6E4DC] rounded-xl overflow-hidden shadow-sm xl:sticky xl:top-6 dark:bg-[#1D2320] dark:border-[#323B36]">
       <figure className="bg-[#FAFAF7] dark:bg-[#161B18]">
         <LazyArtifactImage artifact={artifact} aspectClassName="aspect-[4/3]" priority />
-        <figcaption className="px-5 py-2.5 text-xs font-serif italic text-[#5C6458] border-b border-[#E6E4DC] dark:text-[#C2C7C0] dark:border-[#323B36]">
-          {artifact.catalogCode} — {artifact.imageCaption}
+        <figcaption className="px-5 py-2.5 text-xs text-[#5C6458] border-b border-[#E6E4DC] dark:text-[#C2C7C0] dark:border-[#323B36]">
+          <span className="font-serif italic">
+            {artifact.catalogCode} — {artifact.imageCaption}
+          </span>
+          {artifact.imageCredit.status === 'licenciada' ? (
+            <span className="mt-1 block not-italic">
+              Fotografia: {artifact.imageCredit.autor} · {artifact.imageCredit.licenca} ·{' '}
+              {artifact.imageCredit.instituicao}
+              {artifact.imageCredit.fonteUrl && (
+                <>
+                  {' · '}
+                  <a
+                    href={artifact.imageCredit.fonteUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline decoration-[#A6843E] underline-offset-2"
+                  >
+                    fonte e licença
+                  </a>
+                </>
+              )}
+              {artifact.imageCredit.acessadoEm && <> · acessado em {artifact.imageCredit.acessadoEm}</>}
+              {artifact.imageCredit.alteracao && <> · {artifact.imageCredit.alteracao}</>}
+            </span>
+          ) : (
+            <span className="mt-1 block not-italic">
+              Sem fotografia licenciada neste registro — placa editorial do Dalet, não é foto do achado.
+            </span>
+          )}
         </figcaption>
       </figure>
 
@@ -59,6 +96,10 @@ export function ArchaeologyDossierPanel({
             <span>{artifact.categoryLabel}</span>
             <span aria-hidden="true">·</span>
             <span>{artifact.testament === 'AT' ? 'Antigo Testamento' : 'Novo Testamento'}</span>
+            <span aria-hidden="true">·</span>
+            <span className="font-medium text-[#7A5D20] dark:text-[#DFB85C]">
+              {MARKER_LABELS[artifact.evidenceMarker]}
+            </span>
           </div>
 
           <h2 className="font-serif text-2xl sm:text-3xl text-[#1D2618] leading-tight dark:text-[#F0EDE4]">
@@ -107,7 +148,7 @@ export function ArchaeologyDossierPanel({
         {/* Descrição do achado */}
         <div className="space-y-1.5">
           <h3 className="text-xs font-mono uppercase tracking-[0.14em] text-[#5C6458] dark:text-[#9AA39C]">
-            Descrição do Achado
+            Informação histórica
           </h3>
           <p className="text-sm text-[#2A3324] leading-relaxed dark:text-[#D5DAD2]">{artifact.description}</p>
         </div>
@@ -158,10 +199,19 @@ export function ArchaeologyDossierPanel({
           </div>
         </div>
 
+        <div className="p-3.5 rounded-lg border border-dashed border-[#C5BEAA] space-y-1 dark:border-[#424E47]">
+          <p className="text-xs font-semibold text-[#4B5246] dark:text-[#C2C7C0]">
+            Limites da evidência
+          </p>
+          <p className="text-xs text-[#5C6458] leading-relaxed dark:text-[#C2C7C0]">
+            {artifact.evidenceLimits}
+          </p>
+        </div>
+
         {/* Passagens bíblicas relacionadas */}
         <div className="space-y-2">
           <h3 className="text-xs font-mono uppercase tracking-[0.14em] text-[#5C6458] dark:text-[#9AA39C]">
-            Passagens Bíblicas Relacionadas
+            Relação bíblica — passagens relacionadas
           </h3>
           <div className="space-y-2">
             {artifact.biblicalReferences.map((ref) => (
