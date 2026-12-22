@@ -176,3 +176,78 @@ export function destinoLeitorDoLivro(
     traducao === 'CVC' ? 'CVC' : 'ARC',
   );
 }
+
+/* --- Continuar lendo e tradução (Lote 3, 22 dez 2026) --- */
+
+export type TraducaoLivros = 'ARC' | 'CVC';
+
+export interface ReferenciaLeitura {
+  livro: BibliotecaBookEntry;
+  capitulo: number;
+  versiculo?: number;
+  traducao: TraducaoLivros;
+  rotulo: string;
+}
+
+/**
+ * Última referência REAL do aparelho: vem do histórico do Leitor
+ * (primeiro item, o mais recente). Sem histórico, devolve null e a
+ * tela declara o estado vazio — a posição padrão de primeira
+ * abertura (Gênesis 1) nunca é apresentada como leitura feita.
+ */
+export function continuarLendo(
+  historico: readonly {
+    bookId: string;
+    chapter: number;
+    verse: number | null;
+    translationId: TraducaoLivros;
+  }[],
+  livros: readonly BibliotecaBookEntry[] = BIBLIOTECA_BOOKS,
+): ReferenciaLeitura | null {
+  const ultimo = historico[0];
+  if (!ultimo) return null;
+  const livro = livros.find((item) => item.id === ultimo.bookId);
+  if (!livro) return null;
+  const capitulo = Math.min(
+    Math.max(1, Math.trunc(ultimo.chapter) || 1),
+    livro.chapters,
+  );
+  const versiculo =
+    ultimo.verse !== null && Number.isInteger(ultimo.verse) && ultimo.verse >= 1
+      ? ultimo.verse
+      : undefined;
+  return {
+    livro,
+    capitulo,
+    versiculo,
+    traducao: ultimo.translationId === 'CVC' ? 'CVC' : 'ARC',
+    rotulo: versiculo
+      ? `${livro.name} ${capitulo}:${versiculo}`
+      : `${livro.name} ${capitulo}`,
+  };
+}
+
+/** Favoritos recentes reais do Leitor, mais novos primeiro (máx. 3). */
+export function favoritosRecentes(
+  favoritos: readonly {
+    bookId: string;
+    chapter: number;
+    verse: number;
+    translationId?: TraducaoLivros;
+    reference: string;
+    createdAt?: string;
+  }[],
+  limite = 3,
+  livros: readonly BibliotecaBookEntry[] = BIBLIOTECA_BOOKS,
+): ReferenciaLeitura[] {
+  return [...favoritos]
+    .sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? ''))
+    .flatMap((fav) => {
+      const ref = continuarLendo(
+        [{ ...fav, verse: fav.verse, translationId: fav.translationId ?? 'ARC' }],
+        livros,
+      );
+      return ref ? [{ ...ref, rotulo: fav.reference || ref.rotulo }] : [];
+    })
+    .slice(0, Math.max(0, limite));
+}
