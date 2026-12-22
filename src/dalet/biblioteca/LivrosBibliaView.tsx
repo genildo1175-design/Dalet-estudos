@@ -1,85 +1,129 @@
 /**
- * Aba "Livros da Bíblia" da Biblioteca: a antiga Biblioteca Bíblica,
- * intacta — 66 livros, busca, filtros e seletor de capítulos.
+ * Aba "Livros da Bíblia" da Biblioteca, elevada a página editorial
+ * "Livros e capítulos" (22 dez 2026, arranjo aprovado por Genildo):
+ * cabeçalho DALET | LIVROS verde profundo/dourado reaproveitando a
+ * arte da estante da Biblioteca, sumário interno discreto rolando
+ * para as seções reais, indicadores calculados do catálogo, busca
+ * sem acento e filtros que continuam como o usuário deixou
+ * (salvos no aparelho). Mesma página no Modo Simples e no Estudo;
+ * nenhum módulo/menu novo — a entrada continua sendo esta aba, e o
+ * clique no livro abre a folha de capítulos de sempre, sem perder
+ * o contexto da página.
  */
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
+import imgEstante from '../../assets/images/biblioteca-estante-larga-seis-livros-v5.webp';
 import { BookChapterModal } from '../components/BookChapterModal';
-import type { BiblicalTestament } from '../data/biblicalBooks';
+import { usePersistedState } from '../core/usePersistedState';
 import {
   BIBLIOTECA_BOOKS,
   BIBLIOTECA_CATEGORIES,
-  TOTAL_BIBLICAL_CHAPTERS,
   type BibliotecaBookEntry,
   type BibliotecaCategoryId,
 } from '../data/bibliotecaBiblicaData';
 import { bibliotecaNavigationAdapter } from '../interfaces/biblicalLibraryBridge';
 import type { DaletModuleProps } from '../types/navigation';
+import { BookLibraryCard, DaletSearchInput, EmptyState } from '../ui';
 import {
-  BookLibraryCard,
-  DaletButton,
-  DaletIcon,
-  DaletSearchInput,
-  EmptyState,
-} from '../ui';
+  CHAVE_FILTROS_LIVROS,
+  FILTROS_LIVROS_PADRAO,
+  filtrarLivros,
+  indicadoresLivros,
+  sanearFiltrosLivros,
+  type FiltrosLivros,
+  type TestamentoFiltro,
+} from './livrosBibliaPagina';
+import './livros-biblia.css';
 
-type TestamentFilter = 'ALL' | BiblicalTestament;
+type SecaoSumario = 'visao-geral' | 'antigo' | 'novo' | 'categorias';
+
+const SUMARIO: Array<{ id: SecaoSumario; rotulo: string }> = [
+  { id: 'visao-geral', rotulo: 'Visão geral' },
+  { id: 'antigo', rotulo: 'Antigo Testamento' },
+  { id: 'novo', rotulo: 'Novo Testamento' },
+  { id: 'categorias', rotulo: 'Categorias' },
+];
 
 export function LivrosBibliaView({
   onNavigateModule,
   onSelectTool,
 }: DaletModuleProps) {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [testamentFilter, setTestamentFilter] = useState<TestamentFilter>('ALL');
-  const [categoryFilter, setCategoryFilter] = useState<'ALL' | BibliotecaCategoryId>('ALL');
-  const [focusedBook, setFocusedBook] = useState<BibliotecaBookEntry>(BIBLIOTECA_BOOKS[0]);
-  const [chapterModalBook, setChapterModalBook] = useState<BibliotecaBookEntry | null>(null);
+  // Busca e filtros persistem no aparelho (regra de Genildo).
+  const [filtros, setFiltros] = usePersistedState<FiltrosLivros>(
+    CHAVE_FILTROS_LIVROS,
+    FILTROS_LIVROS_PADRAO,
+    sanearFiltrosLivros,
+  );
+  const [focusedBook, setFocusedBook] =
+    useState<BibliotecaBookEntry>(BIBLIOTECA_BOOKS[0]);
+  const [chapterModalBook, setChapterModalBook] =
+    useState<BibliotecaBookEntry | null>(null);
+  const [secaoAtiva, setSecaoAtiva] = useState<SecaoSumario>('visao-geral');
+  const paginaRef = useRef<HTMLDivElement>(null);
+
+  const indicadores = useMemo(() => indicadoresLivros(), []);
+  const { busca, testamento, categoria } = filtros;
 
   const availableCategories = useMemo(() => {
-    if (testamentFilter === 'ALL') return BIBLIOTECA_CATEGORIES;
-    return BIBLIOTECA_CATEGORIES.filter((c) => c.testament === testamentFilter);
-  }, [testamentFilter]);
+    if (testamento === 'ALL') return BIBLIOTECA_CATEGORIES;
+    return BIBLIOTECA_CATEGORIES.filter((c) => c.testament === testamento);
+  }, [testamento]);
 
-  const filteredBooks = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    return BIBLIOTECA_BOOKS.filter((book) => {
-      const matchesTestament =
-        testamentFilter === 'ALL' || book.testament === testamentFilter;
-      const matchesCategory =
-        categoryFilter === 'ALL' || book.libraryCategoryId === categoryFilter;
-      const matchesQuery =
-        q.length === 0 ||
-        book.name.toLowerCase().includes(q) ||
-        book.abbr.toLowerCase().includes(q) ||
-        book.libraryCategoryLabel.toLowerCase().includes(q);
-      return matchesTestament && matchesCategory && matchesQuery;
-    });
-  }, [searchQuery, testamentFilter, categoryFilter]);
+  const filteredBooks = useMemo(() => filtrarLivros(filtros), [filtros]);
 
   const groupedSections = useMemo(() => {
     return availableCategories
-      .filter((cat) => categoryFilter === 'ALL' || cat.id === categoryFilter)
-      .map((category) => ({
-        category,
-        books: filteredBooks.filter((b) => b.libraryCategoryId === category.id),
+      .filter((cat) => categoria === 'ALL' || cat.id === categoria)
+      .map((cat) => ({
+        category: cat,
+        books: filteredBooks.filter((b) => b.libraryCategoryId === cat.id),
       }))
       .filter((section) => section.books.length > 0);
-  }, [availableCategories, categoryFilter, filteredBooks]);
+  }, [availableCategories, categoria, filteredBooks]);
 
-  const focusedIndex = BIBLIOTECA_BOOKS.findIndex((b) => b.id === focusedBook.id);
-  const previousBook = focusedIndex > 0 ? BIBLIOTECA_BOOKS[focusedIndex - 1] : null;
-  const nextBook =
-    focusedIndex >= 0 && focusedIndex < BIBLIOTECA_BOOKS.length - 1
-      ? BIBLIOTECA_BOOKS[focusedIndex + 1]
-      : null;
+  const rolarPara = (id: string) => {
+    const alvo = paginaRef.current?.querySelector<HTMLElement>(`#${id}`);
+    if (!alvo) return;
+    const movimentoReduzido = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    alvo.scrollIntoView({
+      behavior: movimentoReduzido ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  };
+
+  const irParaSecao = (secao: SecaoSumario) => {
+    setSecaoAtiva(secao);
+    if (secao === 'visao-geral') {
+      rolarPara('livros-visao-geral');
+    } else if (secao === 'categorias') {
+      rolarPara('livros-categorias');
+    } else {
+      // Leva à seção real do testamento: o filtro acompanha para a
+      // seção existir na página; a busca digitada é preservada.
+      setFiltros((atual) => ({
+        ...atual,
+        testamento: secao === 'antigo' ? 'AT' : 'NT',
+        categoria: 'ALL',
+      }));
+      // Espera a grade remontar com o testamento escolhido.
+      requestAnimationFrame(() => rolarPara('livros-grade'));
+    }
+  };
+
+  const handleTestamentChange = (next: TestamentoFiltro) => {
+    setFiltros((atual) => ({ ...atual, testamento: next, categoria: 'ALL' }));
+  };
+
+  const handleCategoryChange = (next: 'ALL' | BibliotecaCategoryId) => {
+    setFiltros((atual) => ({ ...atual, categoria: next }));
+  };
+
+  const limparTudo = () => setFiltros(FILTROS_LIVROS_PADRAO);
 
   const handleOpenBookSelector = (book: BibliotecaBookEntry) => {
     setFocusedBook(book);
     setChapterModalBook(book);
-  };
-
-  const handleTestamentChange = (next: TestamentFilter) => {
-    setTestamentFilter(next);
-    setCategoryFilter('ALL');
   };
 
   const handleOpenInReader = (book: BibliotecaBookEntry, chapter: number) => {
@@ -91,104 +135,182 @@ export function LivrosBibliaView({
     );
   };
 
+  const numero = (valor: number) => valor.toLocaleString('pt-BR');
+
   return (
-    <div className="space-y-7">
-      {/* Cabeçalho estrutural da Biblioteca Bíblica */}
-      <header className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-6 sm:p-8 space-y-5">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl space-y-2">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-medium text-[var(--dalet-gold-700)]">
-              <span>BIBLIOTECA BÍBLICA</span>
-              <span aria-hidden="true">·</span>
-              <span className="font-dalet-mono">66 livros · {TOTAL_BIBLICAL_CHAPTERS} capítulos</span>
-            </div>
-
-            <h2 className="font-dalet-display text-3xl sm:text-4xl font-semibold text-[var(--dalet-olive-950)]">
-              Estrutura canônica das Escrituras
-            </h2>
-
-            <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--dalet-ink-muted)]">
-              Explore os 66 livros organizados por testamento e categoria literária. Selecione qualquer livro para navegar entre capítulos e enviar a referência ao Leitor Bíblico.
-            </p>
-          </div>
-
-          <DaletSearchInput
-            value={searchQuery}
-            onChange={setSearchQuery}
-            placeholder="Pesquisar livro por nome (ex.: Salmos, Atos)..."
-            aria-label="Pesquisar livro bíblico por nome"
-            containerClassName="lg:max-w-xs"
-          />
-        </div>
-
-        {/* Barra de navegação visual entre livros */}
-        <div className="pt-4 border-t border-[var(--dalet-border)] flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2 text-xs text-[var(--dalet-ink-muted)] min-w-0">
-            <span className="font-medium text-[var(--dalet-olive-900)] whitespace-nowrap">
-              Livro em foco:
+    <div ref={paginaRef} className="dalet-livros-pagina space-y-7">
+      {/* Cabeçalho editorial: arte existente da Biblioteca sob véu
+          verde profundo, manchete e caminho da página. */}
+      <header className="relative overflow-hidden rounded-2xl bg-[#10231a] text-[#f3ead2] shadow-[0_14px_32px_rgba(16,43,20,0.22)]">
+        <img
+          src={imgEstante}
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          width={1920}
+          height={913}
+          className="absolute inset-0 h-full w-full object-cover opacity-45"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none';
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#10231a] via-[#10231a]/82 to-[#3a2c12]/55"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-6 right-4 select-none font-dalet-display text-[9rem] leading-none text-[#d9b45c]/15"
+        >
+          ד
+        </span>
+        <div className="relative space-y-3 px-5 py-7 sm:px-9 sm:py-9">
+          <nav
+            aria-label="Caminho da página"
+            className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#cdbd8f]"
+          >
+            Dalet <span aria-hidden="true">/</span> Biblioteca{' '}
+            <span aria-hidden="true">/</span>{' '}
+            <span aria-current="page" className="text-[#e4c77b]">
+              Livros e capítulos
             </span>
-            <span className="font-dalet-display text-base font-semibold text-[var(--dalet-olive-950)] truncate">
-              {String(focusedBook.order).padStart(2, '0')}. {focusedBook.name}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span className="font-dalet-mono text-[11px] whitespace-nowrap">
-              {focusedBook.chapters} {focusedBook.chapters === 1 ? 'cap.' : 'caps.'}
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <DaletButton
-              variant="subtle"
-              size="sm"
-              disabled={!previousBook}
-              leadingIcon={<DaletIcon name="arrow-left" size={14} />}
-              onClick={() => previousBook && setFocusedBook(previousBook)}
-            >
-              {previousBook ? previousBook.abbr : 'Início'}
-            </DaletButton>
-
-            <DaletButton
-              variant="secondary"
-              size="sm"
-              onClick={() => setChapterModalBook(focusedBook)}
-            >
-              Capítulos de {focusedBook.abbr}
-            </DaletButton>
-
-            <DaletButton
-              variant="subtle"
-              size="sm"
-              disabled={!nextBook}
-              trailingIcon={<DaletIcon name="arrow-right" size={14} />}
-              onClick={() => nextBook && setFocusedBook(nextBook)}
-            >
-              {nextBook ? nextBook.abbr : 'Fim'}
-            </DaletButton>
-          </div>
+          </nav>
+          <h2 className="dalet-livros-manchete font-dalet-display font-semibold">
+            DALET <span className="text-[#e4c77b]">|</span> LIVROS
+          </h2>
+          <p className="max-w-2xl text-[15px] leading-relaxed text-[#e8dfc6] sm:text-base">
+            Explore os livros das Escrituras, navegue pelos capítulos e
+            aprofunde sua compreensão da Palavra de Deus.
+          </p>
         </div>
       </header>
 
-      {/* Filtros de Testamento e Categoria */}
-      <section aria-label="Filtros da Biblioteca Bíblica" className="space-y-3">
+      {/* Sumário interno discreto: rola para as seções reais desta
+          página, sem repetir as abas da Biblioteca. */}
+      <nav
+        aria-label="Sumário desta página"
+        className="dalet-livros-sumario -mt-3 flex items-center gap-1.5 px-0.5 py-1"
+      >
+        <span
+          aria-hidden="true"
+          className="shrink-0 px-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--dalet-gold-700)]"
+        >
+          Sumário
+        </span>
+        {SUMARIO.map((item) => {
+          const ativa = secaoAtiva === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => irParaSecao(item.id)}
+              aria-current={ativa ? 'true' : undefined}
+              className={`min-h-[40px] shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3.5 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                ativa
+                  ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                  : 'text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
+              }`}
+            >
+              {item.rotulo}
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* Visão geral: indicadores reais calculados do catálogo. */}
+      <section
+        id="livros-visao-geral"
+        aria-labelledby="livros-visao-geral-titulo"
+        className="dalet-livros-secao space-y-5"
+      >
+        <div className="space-y-1.5 text-center">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--dalet-gold-700)]">
+            Biblioteca Bíblica
+          </p>
+          <h3
+            id="livros-visao-geral-titulo"
+            className="font-dalet-display text-3xl font-semibold text-[var(--dalet-olive-950)] sm:text-4xl"
+          >
+            Os {numero(indicadores.livros)} livros em ordem canônica
+          </h3>
+          <p className="mx-auto max-w-xl text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
+            Agrupados por categoria — toque num livro para ver os capítulos e
+            abrir a leitura.
+          </p>
+          <div
+            aria-hidden="true"
+            className="mx-auto h-0.5 w-28 bg-[var(--dalet-gold-500)]"
+          />
+        </div>
+
+        <dl className="dalet-livros-indicadores">
+          {[
+            { valor: indicadores.livros, rotulo: 'Livros' },
+            { valor: indicadores.capitulos, rotulo: 'Capítulos' },
+            {
+              valor: indicadores.antigoTestamento,
+              rotulo: 'Antigo Testamento',
+            },
+            { valor: indicadores.novoTestamento, rotulo: 'Novo Testamento' },
+          ].map((indicador) => (
+            <div
+              key={indicador.rotulo}
+              className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-3 py-4 text-center"
+            >
+              <dd className="font-dalet-display text-3xl font-semibold text-[var(--dalet-olive-950)] sm:text-4xl">
+                {numero(indicador.valor)}
+              </dd>
+              <dt className="mt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold-700)]">
+                {indicador.rotulo}
+              </dt>
+            </div>
+          ))}
+        </dl>
+
+        <DaletSearchInput
+          value={busca}
+          onChange={(valor) =>
+            setFiltros((atual) => ({ ...atual, busca: valor }))
+          }
+          placeholder="Buscar livro por nome ou abreviação — ex.: genesis, Gn, salmos…"
+          aria-label="Buscar livro por nome, abreviação ou categoria"
+        />
+      </section>
+
+      {/* Filtros de testamento e categoria, salvos no aparelho. */}
+      <section
+        id="livros-categorias"
+        aria-label="Filtrar os livros"
+        className="dalet-livros-secao space-y-3"
+      >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div
             role="group"
             aria-label="Filtrar por testamento"
-            className="inline-flex flex-wrap items-center gap-1 rounded-md bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-1 self-start"
+            className="inline-flex max-w-full flex-wrap items-center gap-1 self-start rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-1"
           >
             {[
-              { id: 'ALL' as const, label: 'Todos (66)' },
-              { id: 'AT' as const, label: 'Antigo Testamento (39)' },
-              { id: 'NT' as const, label: 'Novo Testamento (27)' },
+              {
+                id: 'ALL' as const,
+                label: `Todos (${numero(indicadores.livros)})`,
+              },
+              {
+                id: 'AT' as const,
+                label: `Antigo Testamento (${numero(indicadores.antigoTestamento)})`,
+              },
+              {
+                id: 'NT' as const,
+                label: `Novo Testamento (${numero(indicadores.novoTestamento)})`,
+              },
             ].map((tab) => {
-              const active = testamentFilter === tab.id;
+              const active = testamento === tab.id;
               return (
                 <button
                   key={tab.id}
                   type="button"
                   onClick={() => handleTestamentChange(tab.id)}
                   aria-pressed={active}
-                  className={`px-3 py-1.5 rounded text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`min-h-[40px] cursor-pointer whitespace-nowrap rounded-full px-3.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                     active
                       ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
                       : 'text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
@@ -200,42 +322,46 @@ export function LivrosBibliaView({
             })}
           </div>
 
-          <span className="font-dalet-mono text-xs text-[var(--dalet-ink-subtle)]">
-            {filteredBooks.length} {filteredBooks.length === 1 ? 'livro exibido' : 'livros exibidos'}
+          <span
+            aria-live="polite"
+            className="font-dalet-mono text-xs text-[var(--dalet-ink-subtle)]"
+          >
+            {numero(filteredBooks.length)}{' '}
+            {filteredBooks.length === 1 ? 'livro exibido' : 'livros exibidos'}
+            {' · busca sem acento, filtros como você deixou'}
           </span>
         </div>
 
-        {/* Barra de categorias */}
         <div
           role="group"
-          aria-label="Filtrar por categoria bíblica"
+          aria-label="Filtrar por categoria literária"
           className="flex flex-wrap items-center gap-1.5"
         >
           <button
             type="button"
-            onClick={() => setCategoryFilter('ALL')}
-            aria-pressed={categoryFilter === 'ALL'}
-            className={`px-3 py-1.5 rounded-md border text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
-              categoryFilter === 'ALL'
-                ? 'bg-[var(--dalet-olive-900)] border-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
-                : 'bg-[var(--dalet-surface)] border-[var(--dalet-border)] text-[var(--dalet-ink-muted)] hover:border-[var(--dalet-olive-700)]'
+            onClick={() => handleCategoryChange('ALL')}
+            aria-pressed={categoria === 'ALL'}
+            className={`min-h-[40px] cursor-pointer whitespace-nowrap rounded-full border px-3.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+              categoria === 'ALL'
+                ? 'border-[var(--dalet-olive-900)] bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                : 'border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink-muted)] hover:border-[var(--dalet-olive-700)]'
             }`}
           >
             Todas as categorias
           </button>
 
           {availableCategories.map((cat) => {
-            const active = categoryFilter === cat.id;
+            const active = categoria === cat.id;
             return (
               <button
                 key={cat.id}
                 type="button"
-                onClick={() => setCategoryFilter(cat.id)}
+                onClick={() => handleCategoryChange(cat.id)}
                 aria-pressed={active}
-                className={`px-3 py-1.5 rounded-md border text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                className={`min-h-[40px] cursor-pointer whitespace-nowrap rounded-full border px-3.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                   active
-                    ? 'bg-[var(--dalet-olive-900)] border-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
-                    : 'bg-[var(--dalet-surface)] border-[var(--dalet-border)] text-[var(--dalet-ink-muted)] hover:border-[var(--dalet-olive-700)]'
+                    ? 'border-[var(--dalet-olive-900)] bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                    : 'border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink-muted)] hover:border-[var(--dalet-olive-700)]'
                 }`}
               >
                 {cat.title}
@@ -245,67 +371,76 @@ export function LivrosBibliaView({
         </div>
       </section>
 
-      {/* Grade de livros organizada por Testamento e Categoria */}
-      {groupedSections.length > 0 ? (
-        <div className="space-y-8">
-          {groupedSections.map(({ category, books }) => {
-            const sectionChapters = books.reduce((sum, b) => sum + b.chapters, 0);
-            return (
-              <section
-                key={category.id}
-                aria-labelledby={`cat-heading-${category.id}`}
-                className="space-y-4"
-              >
-                <div className="flex flex-col gap-1 pb-2.5 border-b border-[var(--dalet-border)] sm:flex-row sm:items-end sm:justify-between">
-                  <div>
-                    <p className="text-[11px] font-medium tracking-[0.06em] text-[var(--dalet-gold-700)]">
-                      {category.testamentLabel}
-                    </p>
-                    <h3
-                      id={`cat-heading-${category.id}`}
-                      className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]"
-                    >
-                      {category.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[var(--dalet-ink-muted)] mt-0.5">
-                      {category.description}
-                    </p>
+      {/* Grade agrupada por categoria; o clique abre a folha de
+          capítulos de sempre, sem sair da página. */}
+      <div id="livros-grade" className="dalet-livros-secao">
+        {groupedSections.length > 0 ? (
+          <div className="space-y-9">
+            {groupedSections.map(({ category: cat, books }) => {
+              const sectionChapters = books.reduce(
+                (sum, b) => sum + b.chapters,
+                0,
+              );
+              return (
+                <section
+                  key={cat.id}
+                  id={`livros-categoria-${cat.id}`}
+                  aria-labelledby={`cat-heading-${cat.id}`}
+                  className="dalet-livros-secao space-y-4"
+                >
+                  <div className="flex flex-col gap-1 border-b-2 border-[var(--dalet-gold-500)]/50 pb-2.5 sm:flex-row sm:items-end sm:justify-between">
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold-700)]">
+                        {cat.testamentLabel}
+                      </p>
+                      <h3
+                        id={`cat-heading-${cat.id}`}
+                        className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]"
+                      >
+                        {cat.title}
+                      </h3>
+                      <p className="mt-0.5 text-xs text-[var(--dalet-ink-muted)] sm:text-sm">
+                        {cat.description}
+                      </p>
+                    </div>
+
+                    <span className="shrink-0 font-dalet-mono text-xs text-[var(--dalet-ink-subtle)]">
+                      {numero(books.length)}{' '}
+                      {books.length === 1 ? 'livro' : 'livros'} ·{' '}
+                      {numero(sectionChapters)}{' '}
+                      {sectionChapters === 1 ? 'capítulo' : 'capítulos'}
+                    </span>
                   </div>
 
-                  <span className="font-dalet-mono text-xs text-[var(--dalet-ink-subtle)] shrink-0">
-                    {books.length} {books.length === 1 ? 'livro' : 'livros'} · {sectionChapters}{' '}
-                    {sectionChapters === 1 ? 'capítulo' : 'capítulos'}
-                  </span>
-                </div>
+                  <div className="dalet-livros-grade">
+                    {books.map((book) => (
+                      <BookLibraryCard
+                        key={book.id}
+                        book={book}
+                        isSelected={focusedBook.id === book.id}
+                        onSelectBook={handleOpenBookSelector}
+                      />
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
+        ) : (
+          <EmptyState
+            title="Nenhum livro encontrado"
+            description={
+              busca.trim()
+                ? `Não há livro correspondente a “${busca.trim()}” com os filtros atuais. Confira a escrita ou limpe a busca e os filtros.`
+                : 'Não há livros correspondentes aos filtros selecionados.'
+            }
+            actionLabel={`Mostrar os ${numero(indicadores.livros)} livros`}
+            onAction={limparTudo}
+          />
+        )}
+      </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3.5">
-                  {books.map((book) => (
-                    <BookLibraryCard
-                      key={book.id}
-                      book={book}
-                      isSelected={focusedBook.id === book.id}
-                      onSelectBook={handleOpenBookSelector}
-                    />
-                  ))}
-                </div>
-              </section>
-            );
-          })}
-        </div>
-      ) : (
-        <EmptyState
-          title="Nenhum livro encontrado"
-          description="Não há livros correspondentes ao termo pesquisado ou ao filtro de categoria selecionado."
-          actionLabel="Mostrar os 66 livros"
-          onAction={() => {
-            setSearchQuery('');
-            setTestamentFilter('ALL');
-            setCategoryFilter('ALL');
-          }}
-        />
-      )}
-
-      {/* Modal de seleção de capítulos e navegação visual entre livros */}
+      {/* Folha de capítulos existente, sem reforma neste lote. */}
       <BookChapterModal
         book={chapterModalBook}
         onClose={() => setChapterModalBook(null)}
