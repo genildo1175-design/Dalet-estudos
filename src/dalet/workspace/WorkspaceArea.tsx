@@ -47,7 +47,7 @@ export interface WorkspaceAreaProps {
     strongCode?: string,
   ) => void;
   onNavigateModule: (
-    moduleId: 'atlas-biblico',
+    moduleId: import('../core/navigation').DaletModuleId,
     destino?: DaletDestino,
   ) => void;
   carregarLugaresAtlas?: () => Promise<CadernoLugarOpcao[]>;
@@ -115,6 +115,7 @@ export function WorkspaceArea(props: WorkspaceAreaProps) {
             'atlas-biblico',
             lugarId ? abrirPorId('lugar', lugarId) : undefined,
           )}
+        onOpenAppModule={props.onNavigateModule}
         carregarLugaresAtlas={props.carregarLugaresAtlas}
         wordStudyRequest={props.wordStudyRequest}
       />
