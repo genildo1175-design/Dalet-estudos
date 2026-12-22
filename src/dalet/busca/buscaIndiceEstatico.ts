@@ -552,6 +552,28 @@ async function montarIndice(): Promise<IndiceEstatico> {
   );
 
   registrar(
+    'arqueologia-geografia',
+    arqueologiaMod.ARCHAEOLOGY_GEOGRAPHY.map((entidade) =>
+      montarItem({
+        id: `assuntos:arqueologia-geografia:${entidade.id}`,
+        grupo: 'assuntos',
+        titulo: entidade.nome,
+        subtitulo: `${entidade.kindLabel} · ${entidade.nomeAtual}, ${entidade.paisAtual}`,
+        caminho: ['Arqueologia', 'Geografia e cidades', entidade.nome],
+        moduleId: 'arqueologia-biblica',
+        destino: abrirPorId('entidade-arqueologica', entidade.id),
+        apelidos: juntar(entidade.nomeHistorico, entidade.nomeAtual, entidade.regiaoHistorica, entidade.kindLabel),
+        corpo: juntar(
+          entidade.resumo, entidade.historia, entidade.arqueologia,
+          entidade.relacaoBiblica, entidade.periodoLabel, entidade.evidenceLimits,
+          referenciasTexto(entidade.biblicalReferences),
+          entidade.scientificReferences.join(' · '),
+        ),
+      }),
+    ),
+  );
+
+  registrar(
     'festas',
     calendarioMod.BIBLICAL_FEASTS.map((festa: BiblicalFeastEntry) =>
       montarItem({
