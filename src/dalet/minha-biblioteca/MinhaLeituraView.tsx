@@ -25,6 +25,7 @@ import { BIBLICAL_BOOKS } from '../core/biblicalBooks';
 import { abrirVersiculo, type DaletDestino } from '../core/destinos';
 import type { DaletModuleId } from '../core/navigation';
 import { DaletIcon, SumarioInterno } from '../ui';
+import capaContinuar from '../../assets/images/inicio-continuar-caminho-verde-v3.webp';
 import {
   armazenamentoMinhaBibliotecaDoAparelho,
   lerMinhaLeituraMinhaBiblioteca,
@@ -629,7 +630,15 @@ export function MinhaLeituraView({
       <section id="ml-continuar" aria-label="Continuar a leitura da Bíblia" className="dalet-sumario-secao space-y-3">
         <h3 className={classeTituloSecao}>Continuar a Bíblia</h3>
         {posicao ? (
-          <div className={classeCartao}>
+          <div className={`${classeCartao} overflow-hidden !p-0`}>
+            <img
+              src={capaContinuar}
+              alt=""
+              loading="lazy"
+              className="aspect-[16/6] w-full object-cover"
+              style={{ objectPosition: '50% 35%' }}
+            />
+            <div className="p-4">
             <p className="flex items-center gap-2 font-dalet-display text-2xl font-bold leading-snug text-[var(--dalet-ink)]">
               <DaletIcon name="book" size={20} className="text-[var(--dalet-gold-700)]" />
               {posicao.rotulo}
@@ -665,6 +674,7 @@ export function MinhaLeituraView({
                   ? `Desmarcar ${rotuloCapitulo(posicao)}`
                   : `Marcar ${rotuloCapitulo(posicao)} como lido`}
               </button>
+            </div>
             </div>
           </div>
         ) : (
