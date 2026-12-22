@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { DaletSearchInput, EmptyState } from '../ui';
+import { DaletSearchInput, EmptyState, SumarioInterno } from '../ui';
 import {
   BibliotecaCapa,
   BibliotecaPrateleira,
@@ -119,6 +119,23 @@ export function BibliotecaLerView({
         </div>
       </div>
 
+      {/* Sumário interno da página (componente único da casa):
+          rola para as seções reais, sem repetir as abas da
+          Biblioteca. Na busca ele sai, porque as seções saem. */}
+      {!buscando ? (
+        <SumarioInterno
+          className="-mt-4"
+          itens={[
+            { id: 'ler-estante', rotulo: 'Estante' },
+            { id: 'ler-autores', rotulo: 'Autores' },
+            ...(continuar.length > 0
+              ? [{ id: 'ler-continuar', rotulo: 'Continuar lendo' }]
+              : []),
+            { id: 'ler-prateleiras', rotulo: 'Prateleiras' },
+          ]}
+        />
+      ) : null}
+
       {buscando ? (
         resultados.length > 0 ? (
           <section aria-label="Resultados da busca" className="space-y-4">
@@ -151,27 +168,31 @@ export function BibliotecaLerView({
       ) : (
         <>
           {/* Estante desenhada: cada prateleira real é um livro clicável */}
-          <BibliotecaHero
-            contagens={Object.fromEntries(
-              BIBLIOTECA_COLECOES.map((colecao) => [
-                colecao.id,
-                itens.filter((i) => i.colecaoId === colecao.id).length,
-              ]),
-            )}
-            onAbrirColecao={onAbrirColecao}
-          />
+          <div id="ler-estante" className="dalet-sumario-secao">
+            <BibliotecaHero
+              contagens={Object.fromEntries(
+                BIBLIOTECA_COLECOES.map((colecao) => [
+                  colecao.id,
+                  itens.filter((i) => i.colecaoId === colecao.id).length,
+                ]),
+              )}
+              onAbrirColecao={onAbrirColecao}
+            />
+          </div>
 
           {/* Autores depois do banner, no padrão das revistas;
               o destaque rotativo saiu para não duplicar a entrada
               das coleções que o banner já abre. */}
-          <BibliotecaAutores
-            itens={itens}
-            onAbrirColecao={onAbrirColecao}
-            onAbrirItem={onAbrirItem}
-          />
+          <div id="ler-autores" className="dalet-sumario-secao">
+            <BibliotecaAutores
+              itens={itens}
+              onAbrirColecao={onAbrirColecao}
+              onAbrirItem={onAbrirItem}
+            />
+          </div>
 
           {continuar.length > 0 ? (
-            <section aria-label="Continuar lendo" className="min-w-0 space-y-3">
+            <section id="ler-continuar" aria-label="Continuar lendo" className="dalet-sumario-secao min-w-0 space-y-3">
               <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">
                 Continuar lendo
               </h3>
@@ -206,6 +227,7 @@ export function BibliotecaLerView({
             </section>
           ) : null}
 
+          <div id="ler-prateleiras" className="dalet-sumario-secao space-y-8">
           {BIBLIOTECA_COLECOES.map((colecao) => {
             const daColecao = itens.filter((i) => i.colecaoId === colecao.id);
             return (
@@ -219,6 +241,7 @@ export function BibliotecaLerView({
               />
             );
           })}
+          </div>
         </>
       )}
     </div>
