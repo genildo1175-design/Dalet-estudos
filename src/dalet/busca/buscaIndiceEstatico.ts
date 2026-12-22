@@ -13,7 +13,7 @@
  * os arquivos de dados reais do aplicativo, lidos direto.
  */
 
-import { abrirAutor, abrirCidade, abrirComentario, abrirItemBiblioteca, abrirMes, abrirPorId, abrirQuiz, abrirVersiculo, type DaletDestino } from '../core/destinos';
+import { abrirCidade, abrirComentario, abrirComentarios, abrirItemBiblioteca, abrirMes, abrirPorId, abrirQuiz, abrirVersiculo, type DaletDestino } from '../core/destinos';
 import type { ArchaeologyArtifactRecord } from '../archaeology/contracts';
 import type {
   AtlasEra,
@@ -478,8 +478,8 @@ async function montarIndice(): Promise<IndiceEstatico> {
         titulo: autor.name,
         subtitulo: autor.work,
         caminho: ['Comentários', autor.name],
-        moduleId: 'biblioteca-comentarios',
-        destino: abrirAutor(autor.name),
+        moduleId: 'biblioteca-biblica',
+        destino: abrirComentarios(autor.id),
         apelidos: juntar(autor.years, autor.work),
         corpo: juntar(autor.work, autor.coverage, autor.credit, autor.years),
       }),
