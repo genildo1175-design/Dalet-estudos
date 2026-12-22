@@ -11,5 +11,6 @@ export { DaletSearchInput } from './DaletSearchInput';
 export { DaletSymbol, type DaletSymbolSize, type DaletSymbolTone } from './DaletSymbol';
 export { EmptyState } from './EmptyState';
 export { LoadingState } from './LoadingState';
+export { SumarioInterno, type ItemSumarioInterno } from './SumarioInterno';
 export { StudyInstrumentCard } from './StudyInstrumentCard';
 export { ToolCard } from './ToolCard';
