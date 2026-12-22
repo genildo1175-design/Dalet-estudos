@@ -4,8 +4,10 @@ import { NavegacaoEditorialRevista } from '../components/NavegacaoEditorialRevis
 import {
   consumirRetornoRevista,
   guardarEstadoRevista,
+  rolarParaAncoraRevista,
   rolarParaPontoExatoRevista,
 } from '../components/retornoRevista';
+import { CabecalhoRevista } from '../ui';
 import {
   LETRAS_NOMES,
   NOMES_AMOSTRA,
@@ -270,6 +272,7 @@ export function NomesWorkspaceView({
 
   const secoes = useMemo(
     () => [
+      { id: 'nomes-sumario', titulo: 'Sumário' },
       { id: 'nomes-indice', titulo: 'Índice A–Z e busca' },
       { id: 'nomes-lista', titulo: 'Nomes' },
       { id: 'nomes-fonte', titulo: 'Fonte, cobertura e limites' },
@@ -344,7 +347,7 @@ export function NomesWorkspaceView({
         <>
           <NavegacaoEditorialRevista
             rotulo="DALET | NOMES"
-            sumarioId="nomes-indice"
+            sumarioId="nomes-sumario"
             secoes={secoes}
             moduleId="dicionario-nomes"
             capturarEstado={() => ({ letra, busca, tipo, abertoId })}
@@ -357,24 +360,51 @@ export function NomesWorkspaceView({
             }}
           />
 
-          <header id="nomes-indice" className="scroll-mt-20">
-            <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#8A6D2F] dark:text-[#DFB85C]">
-              DALET | NOMES
-            </p>
-            <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <h1 className="text-2xl font-bold leading-tight text-[var(--dalet-ink)] sm:text-3xl">
-                Dicionário de Nomes Bíblicos
-              </h1>
-              <p className="text-sm font-semibold text-[var(--dalet-ink-muted)]">
-                {NOMES_AMOSTRA.length} verbetes · {contagemPorLetra.size}{' '}
-                letras com verbete · tradução por IA, não revisada
+          {/* Padrão revista Genealogias (22 dez 2026): barra escura
+              (acima, com o retorno ao ponto de leitura), linha,
+              manchete DALET | NOMES, linha, painel numerado e o
+              assunto. Margem ampla única já era a da página. */}
+          <CabecalhoRevista
+            titulo="DALET | NOMES"
+            chamada={`${NOMES_AMOSTRA.length} verbetes · ${contagemPorLetra.size} letras com verbete · tradução por IA, não revisada. Toque num nome para abrir o verbete completo; a busca aceita com ou sem acento e também acha pelo nome na fonte e pelo significado.`}
+          />
+
+          <div
+            id="nomes-sumario"
+            className="scroll-mt-24 overflow-hidden rounded-2xl border border-[#3A2E18] bg-[#14100A]"
+          >
+            <div className="p-5 sm:p-6">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#DFB85C]">
+                DALET | NOMES · sumário
               </p>
+              <h2 className="mt-1 font-serif text-[26px] font-semibold leading-tight text-[#F5EBD0] sm:text-[32px]">
+                Dicionário de Nomes Bíblicos
+              </h2>
+              <ol className="mt-3 divide-y divide-white/10">
+                {secoes.slice(1).map((secao, indice) => (
+                  <li key={secao.id}>
+                    <button
+                      type="button"
+                      onClick={() => rolarParaAncoraRevista(secao.id)}
+                      className="grid w-full grid-cols-[44px_1fr_auto] items-baseline gap-3 px-2 py-3 text-left cursor-pointer hover:bg-white/5"
+                    >
+                      <span className="font-serif text-[19px] font-semibold tabular-nums text-[#DFB85C]">
+                        {String(indice + 1).padStart(2, '0')}
+                      </span>
+                      <span className="min-w-0 font-serif text-[17px] font-semibold leading-snug text-[#F5EBD0]">
+                        {secao.titulo}
+                      </span>
+                      <span aria-hidden="true" className="text-[#DFB85C]">
+                        →
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
             </div>
-            <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">
-              Toque num nome para abrir o verbete completo. A busca aceita
-              com ou sem acento e também acha pelo nome na fonte e pelo
-              significado.
-            </p>
+          </div>
+
+          <header id="nomes-indice" className="scroll-mt-24">
 
             <div className="relative mt-3">
               <Search
@@ -471,7 +501,7 @@ export function NomesWorkspaceView({
             </div>
           </header>
 
-          <section id="nomes-lista" aria-live="polite" className="scroll-mt-20">
+          <section id="nomes-lista" aria-live="polite" className="scroll-mt-24">
             <p className="mb-2 text-sm font-semibold text-[var(--dalet-ink-muted)]">
               {resultados.length} nome{resultados.length === 1 ? '' : 's'}
               {letra ? ` na letra ${letra}` : ''}
@@ -514,7 +544,7 @@ export function NomesWorkspaceView({
 
           <section
             id="nomes-fonte"
-            className="scroll-mt-20 rounded-3xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 text-sm leading-relaxed text-[var(--dalet-ink-muted)] sm:p-6"
+            className="scroll-mt-24 rounded-3xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 text-sm leading-relaxed text-[var(--dalet-ink-muted)] sm:p-6"
           >
             <h2 className="text-lg font-bold text-[var(--dalet-ink)]">
               Fonte, cobertura e limites
