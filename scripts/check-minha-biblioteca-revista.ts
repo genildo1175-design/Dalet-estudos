@@ -53,8 +53,8 @@ check(
 );
 
 /* --- ligação nas quatro páginas (e, desde 21 dez 2026, em toda a Biblioteca) --- */
-check('selo Minha Biblioteca só em Favoritos, Minha leitura e Histórico', biblioteca.includes("aba === 'favoritos' || aba === 'minha-leitura' || aba === 'historico'") && biblioteca.includes("minhaBiblioteca ? 'Minha Biblioteca' : 'Biblioteca'"));
-check('Ler/Livros no mesmo modelo, títulos preservados (21 dez 2026)', biblioteca.includes('Para ler e estudar') && biblioteca.includes('dalet-mb-revista') && biblioteca.includes('dalet-bib-revista'));
+check('selo Minha Biblioteca só em Favoritos, Minha leitura e Histórico', biblioteca.includes("aba === 'favoritos' || aba === 'minha-leitura' || aba === 'historico'") && biblioteca.includes("'Minha Biblioteca'") && biblioteca.includes('Revista eletrônica de estudos bíblicos'));
+check('Ler/Livros no mesmo modelo, títulos preservados (21 dez 2026)', biblioteca.includes('DALET | BIBLIOTECA') && biblioteca.includes('dalet-mb-revista') && biblioteca.includes('dalet-bib-revista'));
 check('sumário da Biblioteca são as abas reais, com aria-current', biblioteca.includes('mb-sumario order-first') && biblioteca.includes("aria-current={ativa ? 'page' : undefined}") && biblioteca.includes('onClick={() => trocarAba(itemAba.id)}'));
 check('Anotações com barra de sumário e selo que já existia', notas.includes('mb-sumario flex') && notas.includes('MINHA BIBLIOTECA ·') && notas.includes('Caderno de Anotações'));
 check('quatro páginas dentro do escopo da revista', [favoritos, historico, minhaLeitura, notas].every((t) => t.includes('dalet-mb-revista')));
