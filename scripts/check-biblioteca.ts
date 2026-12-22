@@ -150,36 +150,130 @@ afirmar(
   'abas Resumo × Texto completo dos Clássicos na leitura',
 );
 
-// Capas: nenhuma ficha Mackintosh de Gênesis (nem o banner da
-// coleção) com a legenda do Sinai, tema de Êxodo. A arte do Sinai
-// fica só onde o tema é a Lei: a ficha de Êxodo.
+// Capas no padrão visual da aplicação (22 dez 2026): item de
+// autor conhecido usa a arte gerada do próprio autor — Mackintosh
+// inclusive, em todas as leituras e no banner — e nenhuma ficha
+// de Gênesis promete cena de Êxodo. A arte do Mar Vermelho fica
+// só onde o tema é a saída do Egito: a ficha de Êxodo.
 for (const nota of NOTAS_MACKINTOSH) {
   const arte = arteDaChave(arteIdLeituraMackintosh(nota.id));
   afirmar(Boolean(arte), `capa existe: ${nota.id}`);
   afirmar(
-    !arte!.tituloObra.includes('Sinai') && !arte!.credito.includes('Sinai'),
-    `sem legenda do Sinai: ${nota.id}`,
+    arte!.id === 'autor-c-h-mackintosh' &&
+      arte!.origem === 'gerada' &&
+      !arte!.tituloObra.includes('Sinai') &&
+      !arte!.credito.includes('Mar Vermelho'),
+    `Mackintosh com a arte do autor, sem cena de Êxodo: ${nota.id}`,
   );
 }
 for (const chave of ['colecao:mackintosh', 'autor:C. H. Mackintosh']) {
   const arte = arteDaChave(chave);
   afirmar(
-    Boolean(arte) && !arte!.credito.includes('Sinai'),
-    `sem legenda do Sinai: ${chave}`,
-  );
-}
-for (const livroId of ['gen', 'lev', 'num', 'deu']) {
-  const arte = arteDaChave(chaveArteLivro('pentateuco', livroId));
-  afirmar(
-    Boolean(arte) && !arte!.credito.includes('Sinai'),
-    `ficha ${livroId} sem legenda do Sinai`,
+    arte?.id === 'autor-c-h-mackintosh' && arte.origem === 'gerada',
+    `banner/autor Mackintosh com a arte gerada do autor: ${chave}`,
   );
 }
 afirmar(
-  arteDaChave(chaveArteLivro('pentateuco', 'exo'))?.tituloObra.includes('Sinai') ===
-    true,
-  'ficha de Êxodo mantém a arte do Sinai (tema do livro)',
+  arteDaChave('colecao:sermoes')?.id === 'autor-charles-spurgeon',
+  'banner de Sermões com a arte gerada de Spurgeon',
 );
+for (const livroId of ['gen', 'lev', 'num', 'deu']) {
+  const arte = arteDaChave(chaveArteLivro('pentateuco', livroId));
+  afirmar(
+    Boolean(arte) &&
+      !arte!.credito.includes('Sinai') &&
+      !arte!.credito.includes('Mar Vermelho'),
+    `ficha ${livroId} sem legenda de cena de Êxodo`,
+  );
+}
+afirmar(
+  arteDaChave(chaveArteLivro('pentateuco', 'exo'))?.tituloObra.includes(
+    'Mar Vermelho',
+  ) === true,
+  'ficha de Êxodo com a travessia do Mar Vermelho (tema do livro)',
+);
+
+// Origem honesta de cada capa: arte gerada declara que é gerada e
+// nunca recebe crédito de domínio público/Wikimedia; arte em
+// licença aberta declara a licença e nunca é chamada de gerada.
+// Toda arte gerada tem arquivo da casa resolvido em
+// bibliotecaCapasImagens.ts, leve para o celular.
+{
+  const fonteImagens = readFileSync(
+    new URL(
+      '../src/dalet/biblioteca/bibliotecaCapasImagens.ts',
+      import.meta.url,
+    ),
+    'utf8',
+  );
+  const importados = [
+    ...fonteImagens.matchAll(/from '(\.\.\/\.\.\/assets\/images\/[^']+)'/g),
+  ].map((m) => m[1].replace('../../', 'src/'));
+  for (const arte of Object.values(BIBLIOTECA_ARTES)) {
+    if (arte.origem === 'gerada') {
+      afirmar(
+        arte.credito.includes('imagem gerada para o Dalet Estudos') &&
+          !arte.credito.includes('Wikimedia') &&
+          !arte.credito.includes('Domínio público, via'),
+        `crédito honesto de arte gerada: ${arte.id}`,
+      );
+      afirmar(
+        fonteImagens.includes(`'${arte.id}':`) ||
+          fonteImagens.includes(`${arte.id}:`),
+        `arte gerada resolvida no mapa de imagens: ${arte.id}`,
+      );
+    } else {
+      afirmar(
+        arte.credito.includes('Wikimedia Commons') &&
+          !arte.credito.includes('gerada'),
+        `crédito honesto de arte em licença aberta: ${arte.id}`,
+      );
+    }
+  }
+  afirmar(
+    importados.length ===
+      Object.values(BIBLIOTECA_ARTES).filter((a) => a.origem === 'gerada')
+        .length,
+    'um arquivo da casa por arte gerada, sem binário sobrando',
+  );
+  for (const caminho of importados) {
+    const bytes = readFileSync(
+      new URL(`../${caminho}`, import.meta.url),
+    ).length;
+    afirmar(
+      bytes > 0 && bytes < 160_000,
+      `arte de capa leve para o celular: ${caminho} (${bytes} bytes)`,
+    );
+  }
+  // Autores das capas são os mesmos arquivos dos cards aprovados.
+  for (const autor of [
+    'john-wesley',
+    'charles-spurgeon',
+    'd-l-moody',
+    'charles-finney',
+    'r-a-torrey',
+    'andrew-murray',
+    'c-h-mackintosh',
+    'orville-nave',
+    'm-g-easton',
+  ]) {
+    afirmar(
+      fonteImagens.includes(
+        `autores-biblioteca/autor-${autor}.webp`,
+      ),
+      `capa do autor reaproveita a arte do card: ${autor}`,
+    );
+  }
+  afirmar(
+    arteDaChave('autor:Orville J. Nave')!.credito.includes(
+      'sem rosto definido',
+    ) &&
+      arteDaChave('autor:M. G. Easton')!.credito.includes(
+        'sem rosto definido',
+      ),
+    'Nave e Easton sem rosto inventado, declarado no crédito da capa',
+  );
+}
 
 // Capa dos Assírios: lamassu de Khorsabad, não a Porta de
 // Ishtar (babilônica, de Nabucodonosor II), que fica com
