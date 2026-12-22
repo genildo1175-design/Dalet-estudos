@@ -34,7 +34,14 @@ import {
 import { loadReaderPosition } from '../services/readerPersistenceService';
 import type { DaletModuleId, DaletModuleProps } from '../types/navigation';
 import { ASSISTANT_PREFILL_KEY } from '../assistant/contracts';
-import { EmptyState } from '../ui';
+import { BannerRevista, CabecalhoRevista, EmptyState, SumarioInterno } from '../ui';
+import IMG_PATRIARCAS from '../../assets/images/genealogias/capa-abraao-patriarcas.webp';
+import IMG_ADAO_NOE from '../../assets/images/genealogias/capa-adao-noe.webp';
+import IMG_NOE_ABRAAO from '../../assets/images/genealogias/capa-noe-abraao.webp';
+import IMG_REIS from '../../assets/images/genealogias/capa-reis-israel-juda.webp';
+import IMG_REGISTRO from '../../assets/images/genealogias/registro-das-familias.webp';
+import IMG_CARAVANA from '../../assets/images/genealogias/tera-abraao-caravana.webp';
+import IMG_JOSE from '../../assets/images/genealogias/jose-jaco-egito.webp';
 
 // Busca universal sob demanda: fora do pedaço inicial do Descobrir;
 // baixa ao abrir esta página (o campo mora aqui) ou reaproveita o
@@ -69,7 +76,8 @@ interface ModuleShortcut {
   title: string;
   description: string;
   icon: LucideIcon;
-  className: string;
+  imagem: string;
+  imagemAlt: string;
 }
 
 const MODULE_SHORTCUTS: ModuleShortcut[] = [
@@ -79,7 +87,8 @@ const MODULE_SHORTCUTS: ModuleShortcut[] = [
     title: 'Leitor Bíblico',
     description: 'Leia e escute ARC e CVC, toque numa palavra e guarde anotações.',
     icon: BookOpen,
-    className: 'bg-[#2C3B24] text-[#F5F5F0]',
+    imagem: IMG_ADAO_NOE,
+    imagemAlt: 'Adão, Eva e as primeiras gerações em pintura clássica',
   },
   {
     moduleId: 'biblia-interlinear',
@@ -87,7 +96,8 @@ const MODULE_SHORTCUTS: ModuleShortcut[] = [
     title: 'Bíblia Interlinear',
     description: 'Hebraico e grego palavra por palavra, com Strong e morfologia.',
     icon: Layers,
-    className: 'bg-[#243A4D] text-[#F5F5F0]',
+    imagem: IMG_REGISTRO,
+    imagemAlt: 'Registro antigo das famílias em pintura clássica',
   },
   {
     moduleId: 'dicionario-strong',
@@ -95,7 +105,8 @@ const MODULE_SHORTCUTS: ModuleShortcut[] = [
     title: 'Dicionário Strong',
     description: '14.197 verbetes hebraicos e gregos, agora com definição em português.',
     icon: BookMarked,
-    className: 'bg-[#5B2A35] text-[#FFF7ED]',
+    imagem: IMG_NOE_ABRAAO,
+    imagemAlt: 'De Noé a Abraão em pintura clássica',
   },
   {
     moduleId: 'analise-morfologica',
@@ -103,7 +114,8 @@ const MODULE_SHORTCUTS: ModuleShortcut[] = [
     title: 'Morfologia',
     description: 'Formas, classes e ocorrências no texto original.',
     icon: SlidersHorizontal,
-    className: 'bg-[#4A3B22] text-[#FFF7ED]',
+    imagem: IMG_REIS,
+    imagemAlt: 'Reis de Israel e Judá em pintura clássica',
   },
   {
     moduleId: 'pesquisa-avancada',
@@ -111,7 +123,8 @@ const MODULE_SHORTCUTS: ModuleShortcut[] = [
     title: 'Pesquisa Avançada',
     description: 'Palavra, expressão, referência, raiz e número Strong com filtros.',
     icon: Search,
-    className: 'bg-[#31524B] text-[#F5F5F0]',
+    imagem: IMG_CARAVANA,
+    imagemAlt: 'Caravana de Terá e Abraão em pintura clássica',
   },
   {
     moduleId: 'notas-estudo',
@@ -119,17 +132,9 @@ const MODULE_SHORTCUTS: ModuleShortcut[] = [
     title: 'Anotações',
     description: 'Suas anotações salvas neste aparelho, com referência bíblica.',
     icon: NotebookPen,
-    className: 'bg-[#ECE7D8] text-[#2C3B24]',
+    imagem: IMG_JOSE,
+    imagemAlt: 'José e Jacó no Egito em pintura clássica',
   },
-];
-
-const CARD_BACKGROUNDS = [
-  'bg-[#2C3B24] text-[#F5F5F0]',
-  'bg-[#243A4D] text-[#F5F5F0]',
-  'bg-[#5B2A35] text-[#FFF7ED]',
-  'bg-[#3E3358] text-[#F5F3FF]',
-  'bg-[#31524B] text-[#F5F5F0]',
-  'bg-[#4A3B22] text-[#FFF7ED]',
 ];
 
 function formatCount(value: number): string {
@@ -152,12 +157,10 @@ function isOutlineNote(note: StudyNote): boolean {
 
 function OriginalWordCard({
   word,
-  index,
   featured = false,
   onOpen,
 }: {
   word: DiscoverWord;
-  index: number;
   featured?: boolean;
   onOpen: (word: DiscoverWord) => void;
 }) {
@@ -167,19 +170,19 @@ function OriginalWordCard({
       type="button"
       onClick={() => onOpen(word)}
       aria-label={`Abrir ${word.code}, ${word.transliteration}, no Dicionário Strong`}
-      className={`group flex min-h-[190px] min-w-0 flex-col overflow-hidden rounded-3xl p-4 text-left shadow-sm transition-transform active:scale-[0.99] sm:min-h-[215px] sm:p-5 ${CARD_BACKGROUNDS[index % CARD_BACKGROUNDS.length]} ${featured ? 'col-span-2 sm:col-span-1 lg:col-span-2' : ''}`}
+      className={`group flex min-h-[190px] min-w-0 flex-col overflow-hidden rounded-2xl border border-[var(--dalet-border)] border-t-4 border-t-[var(--dalet-gold-600)] bg-[var(--dalet-surface)] p-4 text-left shadow-sm transition-transform active:scale-[0.99] sm:min-h-[215px] sm:p-5 ${featured ? 'col-span-2 sm:col-span-1 lg:col-span-2' : ''}`}
     >
-      <span className="flex min-w-0 items-start justify-between gap-2 text-[10px] font-bold tracking-[0.16em] uppercase opacity-80">
+      <span className="flex min-w-0 items-start justify-between gap-2 text-[10px] font-bold tracking-[0.16em] uppercase text-[var(--dalet-gold-700)]">
         <span className="truncate">
           {featured ? 'Palavra do original' : 'Original'} · {word.code}
         </span>
         {word.definitionPtStatus === 'ia' && (
-          <span className="shrink-0 rounded-full border border-white/35 px-1.5 py-0.5 text-[9px] tracking-normal normal-case">
+          <span className="shrink-0 rounded-full border border-[var(--dalet-gold-600)] px-1.5 py-0.5 text-[9px] tracking-normal normal-case">
             PT · IA
           </span>
         )}
         {word.definitionPtStatus === 'revisada' && (
-          <span className="shrink-0 rounded-full border border-white/35 px-1.5 py-0.5 text-[9px] tracking-normal normal-case">
+          <span className="shrink-0 rounded-full border border-[var(--dalet-gold-600)] px-1.5 py-0.5 text-[9px] tracking-normal normal-case">
             PT revisado
           </span>
         )}
@@ -188,18 +191,18 @@ function OriginalWordCard({
       <span
         dir={isHebrew ? 'rtl' : 'ltr'}
         lang={isHebrew ? 'he' : 'el'}
-        className={`mt-3 block min-w-0 break-words font-dalet-display font-semibold leading-none ${featured ? 'text-6xl sm:text-7xl' : 'text-5xl sm:text-6xl'}`}
+        className={`mt-3 block min-w-0 break-words font-dalet-display font-semibold leading-none text-[var(--dalet-olive-950)] ${featured ? 'text-6xl sm:text-7xl' : 'text-5xl sm:text-6xl'}`}
       >
         {word.originalWord}
       </span>
-      <span className="mt-2 block truncate text-sm italic text-[#E4C77B]">
+      <span className="mt-2 block truncate text-sm italic text-[var(--dalet-gold-700)]">
         {word.transliteration || (isHebrew ? 'Hebraico' : 'Grego')}
       </span>
-      <span className="mt-2 line-clamp-3 min-w-0 break-words text-sm leading-snug opacity-95">
+      <span className="mt-2 line-clamp-3 min-w-0 break-words text-sm leading-snug text-[var(--dalet-ink-muted)]">
         {word.shortDefinitionPt}
       </span>
 
-      <span className="mt-auto flex min-w-0 items-end justify-between gap-2 pt-4 text-[11px] opacity-80">
+      <span className="mt-auto flex min-w-0 items-end justify-between gap-2 pt-4 text-[11px] text-[var(--dalet-ink-subtle)]">
         <span className="truncate">
           {word.occurrencesCount !== null
             ? `${formatCount(word.occurrencesCount)} ${word.occurrencesCount === 1 ? 'ocorrência' : 'ocorrências'}`
@@ -225,21 +228,34 @@ function ModuleShortcutCard({
     <button
       type="button"
       onClick={() => onOpen(shortcut.moduleId)}
-      className={`flex min-h-[168px] min-w-0 flex-col rounded-3xl p-4 text-left shadow-sm transition-transform active:scale-[0.99] sm:p-5 ${shortcut.className}`}
+      className="flex min-h-[168px] min-w-0 flex-col overflow-hidden rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-left shadow-sm transition-transform active:scale-[0.99]"
     >
-      <span className="flex items-center justify-between gap-2">
-        <span className="text-[10px] font-bold tracking-[0.16em] uppercase opacity-75">
-          {shortcut.kicker}
+      <img
+        src={shortcut.imagem}
+        alt={shortcut.imagemAlt}
+        width={1024}
+        height={640}
+        loading="lazy"
+        decoding="async"
+        className="h-28 w-full object-cover sm:h-32"
+      />
+      <span className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
+        <span className="flex items-center justify-between gap-2">
+          <span className="text-[10px] font-bold tracking-[0.16em] uppercase text-[var(--dalet-gold-700)]">
+            {shortcut.kicker}
+          </span>
+          <Icon className="h-5 w-5 shrink-0 text-[var(--dalet-olive-900)]" />
         </span>
-        <Icon className="h-5 w-5 shrink-0 opacity-85" />
+        <span className="mt-3 block break-words font-dalet-display text-2xl font-semibold leading-tight text-[var(--dalet-olive-950)]">
+          {shortcut.title}
+        </span>
+        <span className="mt-2 line-clamp-3 break-words text-sm leading-snug text-[var(--dalet-ink-muted)]">
+          {shortcut.description}
+        </span>
+        <span className="mt-auto pt-4 text-xs font-semibold text-[var(--dalet-olive-900)]">
+          Abrir →
+        </span>
       </span>
-      <span className="mt-5 block break-words font-dalet-display text-2xl font-semibold leading-tight">
-        {shortcut.title}
-      </span>
-      <span className="mt-2 line-clamp-3 break-words text-sm leading-snug opacity-85">
-        {shortcut.description}
-      </span>
-      <span className="mt-auto pt-4 text-xs font-semibold">Abrir →</span>
     </button>
   );
 }
@@ -255,7 +271,7 @@ function NoteCard({
     <button
       type="button"
       onClick={onOpen}
-      className="flex min-h-[168px] min-w-0 flex-col rounded-3xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 text-left shadow-sm transition-transform active:scale-[0.99] sm:p-5"
+      className="flex min-h-[168px] min-w-0 flex-col rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 text-left shadow-sm transition-transform active:scale-[0.99] sm:p-5"
     >
       <span className="text-[10px] font-bold tracking-[0.16em] text-[var(--dalet-gold-700)] uppercase">
         Seu caderno{note.reference ? ` · ${note.reference}` : ''}
@@ -276,11 +292,9 @@ function NoteCard({
 
 function ClassicContentCard({
   item,
-  index,
   onOpen,
 }: {
   item: ClassicContentItem;
-  index: number;
   onOpen: (item: ClassicContentItem) => void;
 }) {
   return (
@@ -288,27 +302,38 @@ function ClassicContentCard({
       type="button"
       onClick={() => onOpen(item)}
       aria-label={`Abrir ${item.kind === 'esboco' ? 'esboço' : 'estudo'} ${item.titlePt}, de ${item.author}`}
-      className={`flex min-h-[190px] min-w-0 flex-col rounded-3xl p-4 text-left shadow-sm transition-transform active:scale-[0.99] sm:min-h-[215px] sm:p-5 ${CARD_BACKGROUNDS[index % CARD_BACKGROUNDS.length]}`}
+      className="flex min-h-[190px] min-w-0 flex-col overflow-hidden rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-left shadow-sm transition-transform active:scale-[0.99] sm:min-h-[215px]"
     >
-      <span className="flex min-w-0 items-start justify-between gap-2 text-[10px] font-bold tracking-[0.16em] uppercase opacity-80">
-        <span className="truncate">
-          {item.kind === 'esboco' ? 'Esboço' : 'Estudo'} · {item.reference}
+      <img
+        src={IMG_PATRIARCAS}
+        alt="Os patriarcas em pintura clássica"
+        width={1024}
+        height={640}
+        loading="lazy"
+        decoding="async"
+        className="h-28 w-full object-cover sm:h-32"
+      />
+      <span className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
+        <span className="flex min-w-0 items-start justify-between gap-2 text-[10px] font-bold tracking-[0.16em] uppercase text-[var(--dalet-gold-700)]">
+          <span className="truncate">
+            {item.kind === 'esboco' ? 'Esboço' : 'Estudo'} · {item.reference}
+          </span>
+          <span className="shrink-0 rounded-full border border-[var(--dalet-gold-600)] px-1.5 py-0.5 text-[9px] tracking-normal normal-case">
+            Domínio público
+          </span>
         </span>
-        <span className="shrink-0 rounded-full border border-white/35 px-1.5 py-0.5 text-[9px] tracking-normal normal-case">
-          Domínio público
+        <span className="mt-3 line-clamp-3 block break-words font-dalet-display text-2xl font-semibold leading-tight text-[var(--dalet-olive-950)]">
+          {item.titlePt}
         </span>
-      </span>
-      <span className="mt-4 line-clamp-3 block break-words font-dalet-display text-2xl font-semibold leading-tight">
-        {item.titlePt}
-      </span>
-      <span className="mt-2 line-clamp-3 break-words text-sm leading-snug opacity-90">
-        {item.introPt}
-      </span>
-      <span className="mt-auto flex min-w-0 items-end justify-between gap-2 pt-4 text-[11px] opacity-85">
-        <span className="truncate">
-          {item.author} ({item.authorYears})
+        <span className="mt-2 line-clamp-3 break-words text-sm leading-snug text-[var(--dalet-ink-muted)]">
+          {item.introPt}
         </span>
-        <ArrowRight className="h-4 w-4 shrink-0" />
+        <span className="mt-auto flex min-w-0 items-end justify-between gap-2 pt-4 text-[11px] text-[var(--dalet-ink-subtle)]">
+          <span className="truncate">
+            {item.author} ({item.authorYears})
+          </span>
+          <ArrowRight className="h-4 w-4 shrink-0" />
+        </span>
       </span>
     </button>
   );
@@ -567,6 +592,12 @@ export default function BuscaDescobrirModule({
 
   return (
     <div className="mx-auto w-full min-w-0 max-w-6xl space-y-5 overflow-x-hidden pb-8">
+      {/* Padrão revista Genealogias (22 dez 2026): manchete,
+          busca, sumário interno único e linha fina. */}
+      <CabecalhoRevista
+        titulo="DALET | DESCOBRIR"
+        chamada="Pergunte, busque uma palavra, um nome ou uma referência — e descubra onde a Bíblia fala disso."
+      />
       <header className="space-y-4">
         {/* Busca universal (fase 1): a mesma da lupa, com resultados
             agrupados e caminho visível. As abas de descoberta voltam
@@ -643,63 +674,81 @@ export default function BuscaDescobrirModule({
 
 
         {!buscando && (
-          <div
-            role="tablist"
-            aria-label="Áreas do Descobrir"
-            className={`grid gap-1.5 ${simples ? 'grid-cols-3' : 'grid-cols-4'}`}
-          >
-            {tabsDoModo.map((tab) => {
-              const active = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`min-w-0 truncate rounded-full px-2 py-2.5 text-[13px] font-semibold transition-colors sm:px-4 sm:text-sm ${
-                    active
-                      ? 'bg-[#1C2119] text-white shadow-sm'
-                      : 'bg-[#F0EBDD] text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
+          <>
+            <SumarioInterno
+              acompanharRolagem={false}
+              secaoAtiva={activeTab}
+              itens={tabsDoModo.map((tab) => ({
+                id: tab.id,
+                rotulo: tab.label,
+                onSelecionar: () => setActiveTab(tab.id),
+              }))}
+            />
+            <hr className="border-0 border-t border-[var(--dalet-border)]" />
+          </>
         )}
       </header>
 
       {buscando ? null : activeTab === 'para-voce' ? (
         <section className="min-w-0 space-y-7">
+          {simples ? (
+            <BannerRevista
+              imagem={IMG_ADAO_NOE}
+              imagemAlt="Adão, Eva e as primeiras gerações em pintura clássica"
+              selo="Continue lendo"
+              titulo={continueReference}
+              rotuloAcessivel={`Continuar lendo ${continueReference} no Leitor`}
+              onAbrir={() => onNavigateModule('leitura-biblica')}
+            />
+          ) : (
+            <BannerRevista
+              imagem={IMG_PATRIARCAS}
+              imagemAlt="Os patriarcas em pintura clássica"
+              selo="Comece por aqui"
+              titulo="Os patriarcas: de Abraão a José"
+              rotuloAcessivel="Abrir as Genealogias: os patriarcas, de Abraão a José"
+              onAbrir={() => onNavigateModule('genealogias-biblicas')}
+            />
+          )}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            <button
-              type="button"
-              onClick={() => onNavigateModule('leitura-biblica')}
-              className="col-span-2 flex min-h-[190px] min-w-0 flex-col rounded-3xl bg-[#243A4D] p-5 text-left text-[#F5F5F0] shadow-sm transition-transform active:scale-[0.99] sm:col-span-1 lg:col-span-2"
-            >
-              <span className="flex items-center justify-between gap-2 text-[10px] font-bold tracking-[0.16em] uppercase opacity-80">
-                Continue lendo
-                <BookOpen className="h-5 w-5" />
-              </span>
-              <span className="mt-6 block break-words font-dalet-display text-4xl font-semibold leading-tight">
-                {continueReference}
-              </span>
-              <span className="mt-2 text-sm opacity-85">
-                {readerPosition.translationId} · última posição salva neste
-                aparelho
-              </span>
-              <span className="mt-auto pt-5 text-xs font-semibold">
-                Abrir no Leitor →
-              </span>
-            </button>
+            {!simples && (
+              <button
+                type="button"
+                onClick={() => onNavigateModule('leitura-biblica')}
+                className="col-span-2 flex min-h-[190px] min-w-0 flex-col overflow-hidden rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-left shadow-sm transition-transform active:scale-[0.99] sm:col-span-1 lg:col-span-2"
+              >
+                <img
+                  src={IMG_NOE_ABRAAO}
+                  alt="De Noé a Abraão em pintura clássica"
+                  width={1024}
+                  height={640}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-28 w-full object-cover sm:h-32"
+                />
+                <span className="flex min-w-0 flex-1 flex-col p-5">
+                  <span className="flex items-center justify-between gap-2 text-[10px] font-bold tracking-[0.16em] uppercase text-[var(--dalet-gold-700)]">
+                    Continue lendo
+                    <BookOpen className="h-5 w-5 text-[var(--dalet-olive-900)]" />
+                  </span>
+                  <span className="mt-3 block break-words font-dalet-display text-4xl font-semibold leading-tight text-[var(--dalet-olive-950)]">
+                    {continueReference}
+                  </span>
+                  <span className="mt-2 text-sm text-[var(--dalet-ink-muted)]">
+                    {readerPosition.translationId} · última posição salva
+                    neste aparelho
+                  </span>
+                  <span className="mt-auto pt-5 text-xs font-semibold text-[var(--dalet-olive-900)]">
+                    Abrir no Leitor →
+                  </span>
+                </span>
+              </button>
+            )}
 
             {!simples && featuredWords.slice(0, 6).map((word, index) => (
               <OriginalWordCard
                 key={word.code}
                 word={word}
-                index={index}
                 featured={index === 0}
                 onOpen={openWord}
               />
@@ -718,7 +767,6 @@ export default function BuscaDescobrirModule({
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               <ClassicContentCard
                 item={classicOfDay}
-                index={2}
                 onOpen={setSelectedClassic}
               />
             </div>
@@ -809,7 +857,6 @@ export default function BuscaDescobrirModule({
                 <OriginalWordCard
                   key={word.code}
                   word={word}
-                  index={index}
                   featured={index === 0}
                   onOpen={openWord}
                 />
@@ -866,7 +913,7 @@ export default function BuscaDescobrirModule({
           <button
             type="button"
             onClick={() => onNavigateModule('biblioteca-biblica', abrirLeitura('classicos'))}
-            className="block w-full cursor-pointer rounded-3xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5 text-left shadow-sm"
+            className="block w-full cursor-pointer rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5 text-left shadow-sm"
           >
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--dalet-gold-700)]">
               Biblioteca · Clássicos da fé
@@ -926,7 +973,7 @@ export default function BuscaDescobrirModule({
           <button
             type="button"
             onClick={() => onNavigateModule('biblioteca-biblica', abrirLeitura('classicos'))}
-            className="block w-full cursor-pointer rounded-3xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5 text-left shadow-sm"
+            className="block w-full cursor-pointer rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5 text-left shadow-sm"
           >
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--dalet-gold-700)]">
               Biblioteca · Clássicos da fé
@@ -984,7 +1031,7 @@ export default function BuscaDescobrirModule({
             </div>
           </div>
 
-          <div className="flex min-w-0 gap-3 rounded-3xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5">
+          <div className="flex min-w-0 gap-3 rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5">
             <Compass className="mt-0.5 h-6 w-6 shrink-0 text-[var(--dalet-gold-700)]" />
             <div className="min-w-0">
               <h3 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
