@@ -14,6 +14,7 @@ import {
   Search,
 } from 'lucide-react';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
+import { SumarioRevista } from '../ui/SumarioRevista';
 import { MorphologicalWordPanel } from './MorphologicalWordPanel';
 import type {
   MorphologicalAnalysisRecord,
@@ -31,6 +32,13 @@ export interface MorphologyWorkspaceViewProps {
   hostBridge: MorphologyHostBridge;
   initialQueryText?: string;
   pageSize?: number;
+  /**
+   * Página cheia no padrão revista Genealogias (22 dez 2026):
+   * barra de sumário escura e manchete DALET | ANÁLISE
+   * MORFOLÓGICA. No painel do Workspace a prop não vem e a view
+   * fica enxuta, sem manchete nem sumário, como sempre foi.
+   */
+  revista?: boolean;
 }
 
 const POS_FILTERS_BY_LANGUAGE: Record<
@@ -69,6 +77,7 @@ export function MorphologyWorkspaceView({
   hostBridge,
   initialQueryText,
   pageSize = 16,
+  revista = false,
 }: MorphologyWorkspaceViewProps) {
   const [language, setLanguage] = usePersistedState<
     MorphologyLanguage | 'ALL'
@@ -197,23 +206,44 @@ export function MorphologyWorkspaceView({
   const availablePosFilters = POS_FILTERS_BY_LANGUAGE[language];
 
   return (
-    <div className="space-y-6">
-      {/* Cabeçalho de controle e filtros */}
-      <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--dalet-border)] pb-4">
-          <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold)]">
-              Idiomas Originais
-            </p>
-            <h2 className="dalet-serif mt-1 text-2xl font-semibold text-[var(--dalet-text)]">
-              Análise Morfológica
-            </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-[var(--dalet-text-muted)]">
-              Inspeção gramatical de formas nominais, verbais, pronominais,
-              artigos, prefixos e sufixos no hebraico bíblico e no grego koiné,
-              sem inferência heurística fora das bases morfológicas tagueadas.
-            </p>
-          </div>
+    <div className={`min-w-0 ${revista ? 'space-y-5' : 'space-y-6'}`}>
+      {/* Padrão revista Genealogias (22 dez 2026): barra escura,
+          linha, manchete, linha e então o assunto. */}
+      {revista ? (
+        <SumarioRevista
+          rotulo="DALET | ANÁLISE MORFOLÓGICA"
+          titulo="DALET | ANÁLISE MORFOLÓGICA"
+          chamada="Inspeção gramatical de formas nominais, verbais, pronominais, artigos, prefixos e sufixos no hebraico bíblico e no grego koiné, sem inferência fora das bases morfológicas tagueadas."
+          itens={[
+            { id: 'morfologia-busca', rotulo: 'Busca e filtros' },
+            { id: 'morfologia-selecao', rotulo: 'Seleção interlinear' },
+            { id: 'morfologia-ocorrencias', rotulo: 'Ocorrências tagueadas' },
+          ]}
+        />
+      ) : null}
+      {/* Controle e filtros (na página cheia, a abertura é a manchete) */}
+      <section
+        id={revista ? 'morfologia-busca' : undefined}
+        className={`rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 sm:p-6 ${revista ? 'scroll-mt-24' : ''}`}
+      >
+        <div
+          className={`flex flex-wrap items-start gap-4 border-b border-[var(--dalet-border)] pb-4 ${revista ? 'justify-end' : 'justify-between'}`}
+        >
+          {!revista ? (
+            <div className="max-w-2xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold)]">
+                Idiomas Originais
+              </p>
+              <h2 className="dalet-serif mt-1 text-2xl font-semibold text-[var(--dalet-text)]">
+                Análise Morfológica
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--dalet-text-muted)]">
+                Inspeção gramatical de formas nominais, verbais, pronominais,
+                artigos, prefixos e sufixos no hebraico bíblico e no grego koiné,
+                sem inferência heurística fora das bases morfológicas tagueadas.
+              </p>
+            </div>
+          ) : null}
 
           <div className="flex items-center gap-2 text-xs text-[var(--dalet-text-muted)]">
             <Database
@@ -346,7 +376,10 @@ export function MorphologyWorkspaceView({
       <div className="space-y-6">
         <div className="space-y-6">
           {/* Seleção interlinear direta */}
-          <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6">
+          <section
+            id={revista ? 'morfologia-selecao' : undefined}
+            className={`rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 sm:p-6 ${revista ? 'scroll-mt-24' : ''}`}
+          >
             <div className="border-b border-[var(--dalet-border)] pb-3">
               <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--dalet-gold)]">
                 Seleção Interlinear Sincronizada
@@ -431,7 +464,10 @@ export function MorphologyWorkspaceView({
           </section>
 
           {/* Índice filtrado de tokens morfológicos */}
-          <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6">
+          <section
+            id={revista ? 'morfologia-ocorrencias' : undefined}
+            className={`rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 sm:p-6 ${revista ? 'scroll-mt-24' : ''}`}
+          >
             <div className="flex items-baseline justify-between gap-2 border-b border-[var(--dalet-border)] pb-3">
               <h3 className="dalet-serif text-xl font-semibold text-[var(--dalet-text)]">
                 Ocorrências Tagueadas
