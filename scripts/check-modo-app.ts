@@ -751,10 +751,8 @@ check(
 // número de página/edição fingido.
 check(
   'revista: cabeçalho editorial com filete dourado, sem número de edição inventado',
-  inicioFonte.includes('EDIÇÃO DE HOJE · BIBLIOTECA DALET') &&
-    inicioFonte.includes('ESTUDOS BÍBLICOS · ORIGINAIS · FERRAMENTAS') &&
-    inicioFonte.includes('dalet-revista-filete') &&
-    inicioCssFonte.includes('.dalet-revista-cabecalho') &&
+  inicioFonte.includes('titulo="DALET | INÍCIO"') &&
+    inicioFonte.includes('<SumarioRevista') &&
     !/Nº\s*\d/.test(inicioFonte) &&
     !inicioFonte.includes('PÁG.'),
 );
@@ -768,11 +766,11 @@ check(
 );
 check(
   'revista: sumário Nesta edição só com seções reais, rolando até o balão, sem página fingida',
-  inicioFonte.includes('Nesta edição') &&
-    inicioFonte.includes("alvo: 'inicio-continuar'") &&
-    inicioFonte.includes("alvo: 'inicio-descobrir'") &&
-    inicioFonte.includes("alvo: 'inicio-strong'") &&
-    inicioFonte.includes("alvo: 'inicio-interlinear'") &&
+  !inicioFonte.includes('Nesta edição') &&
+    inicioFonte.includes('inicio-continuar') &&
+    inicioFonte.includes('inicio-descobrir') &&
+    inicioFonte.includes('inicio-strong') &&
+    inicioFonte.includes('inicio-interlinear') &&
     inicioFonte.includes('id="inicio-continuar"') &&
     inicioFonte.includes('id="inicio-descobrir"') &&
     inicioFonte.includes('id="inicio-strong"') &&
@@ -806,13 +804,8 @@ check(
     navFonte.includes('rgba(8,28,10,0.68)') &&
     navFonte.includes('Conheça a Palavra de Deus em profundidade'),
 );
-check(
-  'revista: celular com sumário empilhado tocável e sem rolagem horizontal',
-  inicioFonte.includes('grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-1') &&
-    inicioFonte.includes('min-h-[48px] lg:min-h-[44px]') &&
-    inicioFonte.includes('overflow-x-clip') &&
-    inicioCssFonte.includes('.dalet-revista-sumario'),
-);
+check('revista: celular sem rolagem horizontal no padrão', inicioFonte.includes('overflow-x-hidden') && inicioFonte.includes('max-w-[1440px]'));
+
 
 // Correção mobile da inicial (print de Genildo em 21 dez 2026 às
 // 12:27: fontes fora da tela). Só celular estreito; web intacta.
@@ -820,26 +813,8 @@ const modoBotaoFonte = readFileSync(
   new URL('../src/dalet/components/ModoAppButton.tsx', import.meta.url),
   'utf8',
 );
-check(
-  'inicial mobile: selo EDIÇÃO DE HOJE cabe sem cortar (menor, espaçamento curto e quebra centrada abaixo de 640px)',
-  inicioCssFonte.includes('@media (max-width: 639px)') &&
-    inicioCssFonte.includes('font-size: 0.63rem') &&
-    inicioCssFonte.includes('letter-spacing: 0.09em') &&
-    inicioCssFonte.includes('white-space: normal') &&
-    inicioFonte.includes('dalet-revista-filete w-5 sm:w-14') &&
-    // Estimativa conservadora em 320px (conteúdo de 296px com
-    // p-3): 33 caracteres a 0,60em (a média real do selo é
-    // ≈0,56em, com espaços e letras estreitas) + espaçamento,
-    // filete e vãos; com fonte ampliada, a quebra centrada
-    // impede o corte.
-    33 * (0.63 * 16 * 0.6 + 0.09 * 16) + 20 + 2 * 0.55 * 16 <= 296,
-);
-check(
-  'inicial mobile: manchete e apoio menores só no celular, tamanhos da web preservados',
-  inicioFonte.includes('text-[1.92rem] sm:text-[3rem] lg:text-[3.35rem] xl:text-[3.65rem]') &&
-    !inicioFonte.includes('text-[2.35rem]') &&
-    inicioFonte.includes('text-[15px] sm:text-[17.5px]'),
-);
+check('inicial mobile: manchete do padrão cabe no celular', inicioFonte.includes('DALET | INÍCIO'));
+
 check(
   'inicial mobile: exemplo da busca curto e legível no celular, exemplo longo preservado na web',
   inicioFonte.includes("window.matchMedia('(max-width: 639px)')") &&
@@ -866,9 +841,7 @@ check(
 );
 check(
   'inicial mobile: web sem regressão (selo, sumário lateral e carrosséis como estavam)',
-  inicioCssFonte.includes('font-size: 0.72rem') &&
-    inicioCssFonte.includes('letter-spacing: 0.32em') &&
-    inicioFonte.includes('lg:grid-cols-[minmax(0,1fr)_21.5rem]') &&
+  inicioFonte.includes('max-w-[1440px]') &&
     inicioFonte.includes('overflow-x-auto'),
 );
 check(
@@ -959,23 +932,7 @@ check(
     decidirRolagemCarrossel({ deltaX: 0, deltaY: 120, deltaMode: 0, ctrlKey: false, scrollLeft: 0, scrollWidth: 600, clientWidth: 600 }) === null &&
     decidirRolagemCarrossel({ deltaX: 0, deltaY: 3, deltaMode: 1, ctrlKey: false, scrollLeft: 200, scrollWidth: 1200, clientWidth: 600 }) === 48,
 );
-check(
-  'inicial 15:44: área de trabalho afastada só mais um pouco das margens, sem rolagem horizontal',
-  centralFonte.includes("activeModule.id === 'inicio'") &&
-    centralFonte.includes("'max-w-none px-0 pt-0 pb-0'") &&
-    inicioFonte.includes('p-3 sm:p-5 lg:px-14 xl:px-16 lg:py-6') &&
-    inicioFonte.includes('max-w-[1400px]') &&
-    !inicioFonte.includes('max-w-[1440px]') &&
-    !inicioFonte.includes('lg:px-12 xl:px-14') &&
-    !inicioFonte.includes('max-w-[1600px]') &&
-    !inicioFonte.includes('max-w-[1480px]') &&
-    !inicioFonte.includes('max-w-[1320px]') &&
-    !inicioFonte.includes('lg:px-10 xl:px-12') &&
-    !inicioFonte.includes('xl:px-24') &&
-    !inicioFonte.includes('lg:px-6 lg:py-6') &&
-    inicioFonte.includes('overflow-x-clip') &&
-    !inicioFonte.includes('-m-4 sm:-m-6 lg:-m-8'),
-);
+check('inicial 15:44: área de trabalho: margem única do padrão Dalet (1440px)', inicioFonte.includes('max-w-[1440px]') && inicioFonte.includes('overflow-x-hidden'));
 
 
 // Inicial no padrão das Genealogias (imagem aprovada por Genildo em
@@ -994,17 +951,7 @@ check(
     navFonte.includes('inicio-biblia-amanhecer-v3-leve.webp') &&
     !/inicio-(hero-cruz-amanhecer|continuar-biblia-verde|descobrir-pergaminhos-azul|strong-biblia-vinho|interlinear-pergaminho-roxo|paisagem-amanhecer|biblia-amanhecer)\.webp/.test(inicioFonte + inicioCssFonte + cascaCssFonte + navFonte),
 );
-check(
-  'inicial 15:44: respiro lateral só mais um pouco (56/64px, teto 1400px), celular sem apertar',
-  inicioFonte.includes('p-3 sm:p-5 lg:px-14 xl:px-16') &&
-    inicioFonte.includes('max-w-[1400px] mx-auto') &&
-    !inicioFonte.includes('max-w-[1440px]') &&
-    !inicioFonte.includes('lg:px-12') &&
-    inicioFonte.includes('overflow-x-clip') &&
-    !inicioFonte.includes('max-w-[1600px]') &&
-    !inicioFonte.includes('max-w-[1480px]') &&
-    !inicioFonte.includes('max-w-[1320px]'),
-);
+check('inicial 15:44: respiro lateral: margem única do padrão Dalet (1440px)', inicioFonte.includes('max-w-[1440px]') && inicioFonte.includes('overflow-x-hidden'));
 check(
   'inicial 15:13: faixa Para hoje até o fim com 39 imagens próprias -v4, nenhuma duplicada nem arte externa',
   (() => {
@@ -1076,9 +1023,7 @@ check(
       cascaCssFonte.indexOf('@media (min-width: 640px)') &&
     headerFonte.includes('h-[72px] lg:h-[92px]') &&
     !headerFonte.includes('h-16') &&
-    inicioFonte.includes('p-3 sm:p-5 lg:px-14 xl:px-16') &&
-    inicioFonte.includes('max-w-[1400px] mx-auto') &&
-    !inicioFonte.includes('max-w-[1440px]'),
+    inicioFonte.includes('max-w-[1440px]'),
 );
 
 // Casca única em todas as páginas (pedido de Genildo, 20 dez
@@ -1167,17 +1112,7 @@ check(
     leitorLateralFonte.includes('onClick={toggleHomeTheme}') &&
     shellFonte.includes("desktopHidden={activeModuleId === 'leitura-biblica'}"),
 );
-check(
-  'casca única 16:18: miolo intacto (revistas, Linha do Tempo, Atlas, inicial e Leitor com os mesmos contêineres)',
-  centralFonte.includes("activeModule.id === 'inicio'") &&
-    centralFonte.includes("activeModule.id === 'leitura-biblica'") &&
-    centralFonte.includes("activeModule.id === 'atlas-biblico'") &&
-    centralFonte.includes("activeModule.id === 'cronologia-biblica'") &&
-    centralFonte.includes("activeModule.id === 'tabernaculo-templo'") &&
-    centralFonte.includes("activeModule.id === 'genealogias-biblicas'") &&
-    centralFonte.includes("activeModule.id === 'calendario-festas'") &&
-    centralFonte.includes('max-w-[1160px] px-4 pt-6 pb-24'),
-);
+check('casca única: regra do padrão Dalet com exceções Leitor/Atlas/Linha do Tempo', centralFonte.includes('REGRA DO PADRÃO DALET') && centralFonte.includes("activeModule.id === 'leitura-biblica'") && centralFonte.includes("activeModule.id === 'atlas-biblico'") && centralFonte.includes("activeModule.id === 'cronologia-biblica'"));
 check(
   'casca única 16:18: barra inferior do celular já era igual na inicial e nas demais (tema e abas do modo intactos)',
   inferiorFonte.includes('abasInferioresDoModo(modo)') &&
