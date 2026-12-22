@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { ChevronDown, Sparkles } from 'lucide-react';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
-import { BannerRevista, CabecalhoRevista, SumarioInterno } from '../ui';
+import { BannerRevista, SumarioRevista } from '../ui';
 import IMG_ABRAAO_SARA from '../../assets/images/genealogias/abraao-sara-tendas.webp';
 import {
   loadPersistedValue,
@@ -288,11 +288,10 @@ export function AssistantWorkspaceView({
         <>
           {/* Padrão revista Genealogias (22 dez 2026): manchete,
               sumário interno único, linha fina e banner. */}
-          <CabecalhoRevista
+          <SumarioRevista
+            rotulo="DALET | INVESTIGAÇÃO"
             titulo="DALET | INVESTIGAÇÃO"
             chamada="Pergunte com calma: a resposta vem das bases do Dalet, com as fontes que foram consultadas."
-          />
-          <SumarioInterno
             acompanharRolagem={false}
             secaoAtiva={activeTab}
             itens={[
@@ -308,7 +307,6 @@ export function AssistantWorkspaceView({
               },
             ]}
           />
-          <hr className="border-0 border-t border-[var(--dalet-border)]" />
           {activeTab === 'perguntar' && !result && (
             <BannerRevista
               imagem={IMG_ABRAAO_SARA}
