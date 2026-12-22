@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import type { DaletDestino } from '../core/destinos';
-import { Globe, MapPin, Search, ShieldCheck, X } from 'lucide-react';
+import { MapPin, Search, ShieldCheck, X } from 'lucide-react';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
+import { BannerRevista, CabecalhoRevista } from '../ui/CabecalhoRevista';
+import { SumarioInterno } from '../ui/SumarioInterno';
+import IMG_BABEL from '../../assets/images/genealogias/babel-dispersao.webp';
 import { CivilizationDossierPanel } from './CivilizationDossierPanel';
 import { CivilizationMapCanvas } from './CivilizationMapCanvas';
 import { BIBLICAL_CIVILIZATIONS } from './civilizationsData';
@@ -96,23 +99,34 @@ export function CivilizationWorkspaceView({
   }, [provider, searchQuery, region]);
 
   return (
-    <div className="space-y-6">
-      {/* Cabeçalho e filtros */}
-      <section className="bg-white dark:bg-[#1D2320] border border-[#E6E4DC] dark:border-[#323B36] rounded-xl p-5 sm:p-6 shadow-sm space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-1 max-w-3xl">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#A6843E] dark:text-[#DFB85C]">
-              <Globe className="w-3.5 h-3.5" />
-              <span>História Comparada do Antigo Oriente Próximo e Mediterrâneo</span>
-            </div>
-            <h2 className="font-serif text-3xl text-[#1D2618] dark:text-[#F0EDE4] leading-tight">
-              Povos e Civilizações Bíblicas
-            </h2>
-            <p className="text-sm text-[#5C6458] dark:text-[#B5BDB6] leading-relaxed">
-              Estudo integrado dos 15 povos que interagiram com Israel e a igreja primitiva,
-              articulando mapas territoriais, religião, economia, governantes, fontes
-              arqueológicas e distinção rigorosa de evidências.
-            </p>
+    <div className="space-y-5">
+      {/* Padrão revista Genealogias (22 dez 2026). */}
+      <CabecalhoRevista
+        titulo="DALET | POVOS"
+        chamada="Os 15 povos que interagiram com Israel e a igreja primitiva — mapas, religião, economia, governantes e fontes, com a evidência distinguida da hipótese."
+      />
+      <SumarioInterno
+        itens={[
+          { id: 'povos-pesquisa', rotulo: 'Pesquisa e regiões' },
+          { id: 'povos-mapa', rotulo: 'Mapa' },
+          { id: 'povos-catalogo', rotulo: 'Catálogo' },
+        ]}
+      />
+      <div className="border-t border-[var(--dalet-border)] pt-5">
+        <BannerRevista
+          imagem={IMG_BABEL}
+          imagemAlt="Babel e a dispersão dos povos"
+          selo="História comparada do Antigo Oriente"
+          titulo="As nações ao redor do povo de Deus"
+        />
+      </div>
+      <section
+        id="povos-pesquisa"
+        className="scroll-mt-24 space-y-4 rounded-xl border border-[#E6E4DC] bg-white p-5 shadow-sm dark:border-[#323B36] dark:bg-[#1D2320] sm:p-6"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1">
+            <h2 className="font-dalet-display text-2xl font-semibold text-[#1D2618] dark:text-[#F0EDE4]">Pesquisa e regiões</h2>
             <p className="text-xs font-medium text-[#5C6458] dark:text-[#B5BDB6]">
               {(() => {
                 const cobertura = coberturaTextoCompletoPovos(
@@ -122,7 +136,6 @@ export function CivilizationWorkspaceView({
               })()}
             </p>
           </div>
-
           <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FAFAF7] dark:bg-[#242B27] border border-[#E6E4DC] dark:border-[#323B36] text-xs text-[#5C6458] dark:text-[#B5BDB6] shrink-0">
             <span className="font-mono tabular-nums font-semibold text-[#1D2618] dark:text-[#F0EDE4]">
               {civilizations.length}
@@ -130,7 +143,6 @@ export function CivilizationWorkspaceView({
             <span>povo(s) exibido(s)</span>
           </div>
         </div>
-
         {/* Pesquisa */}
         <div className="relative">
           <Search className="w-4 h-4 text-[#6B7267] dark:text-[#9AA39C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -185,11 +197,14 @@ export function CivilizationWorkspaceView({
 
       {/* Mapa + Catálogo */}
       <div className="space-y-6">
+        <div id="povos-mapa" className="scroll-mt-24">
         <CivilizationMapCanvas
           civilizations={civilizations}
           selectedId={selectedCiv?.id ?? null}
           onSelectCivilization={handleOpenCivilization}
         />
+        </div>
+        <div id="povos-catalogo" className="scroll-mt-24 space-y-6">
 
         {loading ? (
           <div className="bg-white dark:bg-[#1D2320] border border-[#E6E4DC] dark:border-[#323B36] rounded-xl p-8 text-center text-sm text-[#5C6458] dark:text-[#B5BDB6]">
@@ -292,6 +307,7 @@ export function CivilizationWorkspaceView({
             })}
           </div>
         )}
+        </div>
       </div>
 
       <DaletBottomSheet
