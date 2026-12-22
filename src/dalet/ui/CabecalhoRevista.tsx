@@ -21,7 +21,7 @@ export function CabecalhoRevista({
   kicker = 'Revista eletrônica de estudos bíblicos',
 }: CabecalhoRevistaProps) {
   return (
-    <header className="min-w-0 px-1 pt-2 text-center">
+    <header className="min-w-0 border-y-2 border-[#1E241C] px-1 py-4 text-center dark:border-[#F0EDE4]">
       <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-[var(--dalet-gold-700)]">
         {kicker}
       </p>
