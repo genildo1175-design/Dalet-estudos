@@ -25,16 +25,6 @@
   letter-spacing: 0.02em;
 }
 
-/* Sumário interno: rola só dentro da própria faixa no celular. */
-.dalet-livros-sumario {
-  overflow-x: auto;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-.dalet-livros-sumario::-webkit-scrollbar {
-  display: none;
-}
-
 /* Indicadores: 2 × 2 no celular, quatro lado a lado no largo. */
 .dalet-livros-indicadores {
   display: grid;
