@@ -27,7 +27,7 @@ const ler = (caminho: string) => readFileSync(caminho, 'utf8');
 
 const cabecalho = ler('src/dalet/ui/CabecalhoRevista.tsx');
 const indiceUi = ler('src/dalet/ui/index.ts');
-const sumario = ler('src/dalet/ui/SumarioInterno.tsx');
+const sumario = ler('src/dalet/ui/SumarioRevista.tsx');
 const descobrir = ler('src/dalet/modules/BuscaDescobrirModule.tsx');
 const assistente = ler('src/dalet/assistant/AssistantWorkspaceView.tsx');
 const painel = ler('src/dalet/workspace/panels/AssistentePanel.tsx');
@@ -45,9 +45,9 @@ check('sumário interno aceita seção ativa controlada pela página',
 /* --- Descobrir --- */
 check('Descobrir abre com manchete DALET | DESCOBRIR',
   descobrir.includes('titulo="DALET | DESCOBRIR"') &&
-  descobrir.includes('CabecalhoRevista'));
+  descobrir.includes('SumarioRevista'));
 check('Descobrir com sumário interno único das abas e linha fina',
-  descobrir.includes('<SumarioInterno') &&
+  descobrir.includes('<SumarioRevista') &&
   descobrir.includes('secaoAtiva={activeTab}') &&
   descobrir.includes('border-t border-[var(--dalet-border)]') &&
   !descobrir.includes('role="tablist"'));
@@ -76,7 +76,7 @@ check('Assistente página cheia com manchete DALET | INVESTIGAÇÃO',
   assistente.includes('titulo="DALET | INVESTIGAÇÃO"') &&
   assistente.includes("variante = 'pagina'"));
 check('Assistente com sumário interno único e banner das Genealogias',
-  assistente.includes('<SumarioInterno') &&
+  assistente.includes('<SumarioRevista') &&
   assistente.includes('secaoAtiva={activeTab}') &&
   assistente.includes('<BannerRevista') &&
   assistente.includes('genealogias/abraao-sara-tendas.webp'));
@@ -103,18 +103,18 @@ const fichaSimbolo = ler('src/dalet/symbolism/SymbolDossierPanel.tsx');
 
 check('Arqueologia em revista, fotos documentais mantidas',
   arqueologia.includes('titulo="DALET | ARQUEOLOGIA"') &&
-  arqueologia.includes('<SumarioInterno') &&
+  arqueologia.includes('<SumarioRevista') &&
   arqueologia.includes('genealogias/josias-livro-da-lei.webp') &&
   arqueologia.includes('LazyArtifactImage') &&
   arqueologia.includes('id="arqueologia-catalogo"'));
 check('Personagens em revista com banner dos patriarcas',
   personagens.includes('titulo="DALET | PERSONAGENS"') &&
-  personagens.includes('<SumarioInterno') &&
+  personagens.includes('<SumarioRevista') &&
   personagens.includes('genealogias/capa-abraao-patriarcas.webp') &&
   personagens.includes('CharacterDirectoryGrid'));
 check('Povos em revista com banner de Babel, mapa e catálogo',
   povos.includes('titulo="DALET | POVOS"') &&
-  povos.includes('<SumarioInterno') &&
+  povos.includes('<SumarioRevista') &&
   povos.includes('genealogias/babel-dispersao.webp') &&
   povos.includes('id="povos-mapa"') &&
   povos.includes('CivilizationMapCanvas'));
@@ -130,3 +130,16 @@ check('Linha do Tempo intocada nesta leva (decisão de Genildo)',
   !arqueologia.includes('LinhaDoTempo') && !simbolismo.includes('LinhaDoTempo'));
 
 console.log(`\n${passed} verificações do padrão Genealogias (Lote 1 + leva ferramentas) passaram.`);
+
+/* --- modelo exato das Genealogias (correção 22 dez 2026) --- */
+check('barra de sumário escura #14100A, painel numerado, cabeçalho entre linhas',
+  sumario.includes('bg-[#14100A]') &&
+  sumario.includes('aria-expanded={aberto}') &&
+  sumario.includes('padStart(2') &&
+  cabecalho.includes('border-y-2 border-[#1E241C]') &&
+  sumario.indexOf('Sumário') < sumario.indexOf('<CabecalhoRevista'));
+check('Arqueologia no modelo: barra antes do cabeçalho, sem pílulas claras',
+  arqueologia.includes('<SumarioRevista') &&
+  arqueologia.includes('rotulo="DALET | ARQUEOLOGIA"') &&
+  !arqueologia.includes('<SumarioInterno'));
+console.log('modelo Genealogias corrigido conferido.');
