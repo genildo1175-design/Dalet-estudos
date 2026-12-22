@@ -19,7 +19,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { DaletDestino } from '../core/destinos';
 import type { DaletModuleId } from '../core/navigation';
-import { DaletIcon, EmptyState, SumarioInterno, type DaletIconName } from '../ui';
+import { DaletIcon, EmptyState, SumarioInterno } from '../ui';
 import {
   alternarSelecao,
   alternarSelecaoVisiveis,
@@ -59,6 +59,22 @@ import {
   lerOrganizacaoFavoritos,
 } from './minhaBibliotecaAdaptadores';
 import type { MinhaBibliotecaItem } from './minhaBibliotecaTipos';
+import capaVersiculos from '../../assets/images/inicio-biblia-amanhecer-v3-leve.webp';
+import capaLeituras from '../../assets/images/inicio-biblioteca-prateleiras-v3.webp';
+import capaComentarios from '../../assets/images/autores-biblioteca/autor-charles-spurgeon.webp';
+import capaFerramentas from '../../assets/images/inicio-descobrir-pergaminhos-azul-v2.webp';
+import capaCaderno from '../../assets/images/inicio-comunidade-v4.webp';
+
+/** Capa editorial por categoria (Lote 3 das seis páginas, 22 dez
+ * 2026): arte já existente da casa, reaproveitada — item bíblico
+ * não fica sem imagem. */
+const CAPA_CATEGORIA: Record<CategoriaFavorito, string> = {
+  versiculos: capaVersiculos,
+  leituras: capaLeituras,
+  comentarios: capaComentarios,
+  ferramentas: capaFerramentas,
+  caderno: capaCaderno,
+};
 
 export interface FavoritosViewProps {
   /** Título bonito das leituras, do catálogo da Biblioteca. */
@@ -67,13 +83,6 @@ export interface FavoritosViewProps {
   onNavigateModule: (moduleId: DaletModuleId, destino?: DaletDestino) => void;
 }
 
-const ICONE_CATEGORIA: Record<CategoriaFavorito, DaletIconName> = {
-  versiculos: 'book',
-  leituras: 'library',
-  comentarios: 'commentary',
-  ferramentas: 'wrench',
-  caderno: 'notebook',
-};
 
 const classeBotao =
   'min-h-[48px] cursor-pointer rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 text-sm font-semibold text-[var(--dalet-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]';
@@ -381,10 +390,12 @@ export function FavoritosView({
               className="mt-3 h-5 w-5 shrink-0 cursor-pointer"
             />
           ) : null}
-          <DaletIcon
-            name={ICONE_CATEGORIA[cat]}
-            size={20}
-            className="mt-3 shrink-0 text-[var(--dalet-gold-700)]"
+          <img
+            src={CAPA_CATEGORIA[cat]}
+            alt=""
+            loading="lazy"
+            className="h-16 w-24 shrink-0 rounded-lg object-cover"
+            style={{ objectPosition: '50% 30%' }}
           />
           <button
             type="button"
