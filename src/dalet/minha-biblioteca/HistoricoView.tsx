@@ -19,7 +19,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { DaletDestino } from '../core/destinos';
 import type { DaletModuleId } from '../core/navigation';
-import { DaletIcon, EmptyState, SumarioInterno, type DaletIconName } from '../ui';
+import { EmptyState, SumarioInterno } from '../ui';
 import {
   AGRUPAMENTOS_HISTORICO,
   aplicarRetencaoHistorico,
@@ -62,6 +62,19 @@ import {
   lerHistoricoMinhaBiblioteca,
 } from './minhaBibliotecaAdaptadores';
 import type { MinhaBibliotecaItem } from './minhaBibliotecaTipos';
+import capaPassagem from '../../assets/images/inicio-biblia-amanhecer-v3-leve.webp';
+import capaLeitura from '../../assets/images/inicio-biblioteca-prateleiras-v3.webp';
+import capaBusca from '../../assets/images/inicio-descobrir-pergaminhos-azul-v2.webp';
+import capaModulo from '../../assets/images/inicio-continuar-caminho-verde-v3.webp';
+
+/** Miniatura editorial por fonte (Lote 3 das seis páginas,
+ * 22 dez 2026): arte existente da casa, reaproveitada. */
+const CAPA_FONTE: Record<FonteHistorico, string> = {
+  passagem: capaPassagem,
+  leitura: capaLeitura,
+  busca: capaBusca,
+  modulo: capaModulo,
+};
 
 export interface HistoricoViewProps {
   /** Título bonito das leituras, do catálogo da Biblioteca. */
@@ -70,12 +83,6 @@ export interface HistoricoViewProps {
   onNavigateModule: (moduleId: DaletModuleId, destino?: DaletDestino) => void;
 }
 
-const ICONE_FONTE: Record<FonteHistorico, DaletIconName> = {
-  passagem: 'history',
-  leitura: 'book',
-  busca: 'search',
-  modulo: 'compass',
-};
 
 const classeBotao =
   'min-h-[48px] cursor-pointer rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 text-sm font-semibold text-[var(--dalet-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]';
@@ -591,8 +598,12 @@ export function HistoricoView({
           grupos.map((grupo) => (
             <div key={grupo.rotulo || 'cronologico'} className="space-y-2">
               {grupo.rotulo ? (
-                <h4 className="font-semibold text-[var(--dalet-ink)]">
-                  {grupo.rotulo} ({grupo.itens.length})
+                <h4 className="rounded-lg bg-[#10231a] px-4 py-2 font-dalet-display text-lg font-semibold text-[var(--dalet-ivory)]">
+                  {grupo.rotulo}{' '}
+                  <span className="text-sm text-[var(--dalet-gold-600)]">
+                    · {grupo.itens.length}{' '}
+                    {grupo.itens.length === 1 ? 'registro' : 'registros'}
+                  </span>
                 </h4>
               ) : null}
               <ul className="divide-y divide-[var(--dalet-border)] overflow-hidden rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)]">
@@ -604,10 +615,12 @@ export function HistoricoView({
                       key={item.id}
                       className="flex flex-wrap items-center gap-3 px-4 py-2"
                     >
-                      <DaletIcon
-                        name={ICONE_FONTE[fonte]}
-                        size={18}
-                        className="shrink-0 text-[var(--dalet-gold-700)]"
+                      <img
+                        src={CAPA_FONTE[fonte]}
+                        alt=""
+                        loading="lazy"
+                        className="h-12 w-[4.5rem] shrink-0 rounded-md object-cover"
+                        style={{ objectPosition: '50% 30%' }}
                       />
                       <button
                         type="button"
