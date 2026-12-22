@@ -67,3 +67,22 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+/* Grade de capítulos da página interna do livro: cinco colunas no
+ * celular, mais conforme o contêiner alarga, sem rolagem
+ * horizontal da página. */
+.dalet-livro-capitulos {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+@container (min-width: 620px) {
+  .dalet-livro-capitulos {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+@container (min-width: 940px) {
+  .dalet-livro-capitulos {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+}
