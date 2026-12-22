@@ -1,5 +1,5 @@
 /**
- * Prova do DALET | NOMES lote 1 + blocos 2 a 13 + redesign
+ * Prova do DALET | NOMES lote 1 + blocos 2 a 15 + redesign
  * (21 dez 2026): sem banner verde grande; ao abrir, só os nomes
  * (índice A–Z, busca com/sem acento, filtro por tipo, sem
  * significado na lista); tocar num nome abre o verbete completo
@@ -34,7 +34,7 @@ function check(rotulo: string, ok: boolean) {
 const ler = (caminho: string) => readFileSync(caminho, 'utf8');
 
 // Amostra: tamanho, ids únicos, campos obrigatórios.
-check('589 verbetes (61 do lote 1 + 44 do bloco 2 + 44 do bloco 3 + 44 do bloco 4 + 44 do bloco 5 + 44 do bloco 6 + 44 do bloco 7 + 44 do bloco 8 + 44 do bloco 9 + 44 do bloco 10 + 44 do bloco 11 + 44 do bloco 12 + 44 do bloco 13)', NOMES_AMOSTRA.length === 589);
+check('677 verbetes (61 do lote 1 + 44 do bloco 2 + 44 do bloco 3 + 44 do bloco 4 + 44 do bloco 5 + 44 do bloco 6 + 44 do bloco 7 + 44 do bloco 8 + 44 do bloco 9 + 44 do bloco 10 + 44 do bloco 11 + 44 do bloco 12 + 44 do bloco 13 + 44 do bloco 14 + 44 do bloco 15)', NOMES_AMOSTRA.length === 677);
 const idsBloco2 = ['abel','ana','babilonia','boaz','caifas','ciro','dalila','damasco','eliseu','esdras','febe','filemom','gamaliel','getsemani','habacuque','hulda','ismael','isabel','jeremias','joao','josue','lazaro','lia','marta','mateus','neemias','nicodemos','obede','onesimo','priscila','pergamo','quis','quetura','rebeca','ruben','sansao','saul','tiago','tome','urim','uz','vasni','zedequias','zipora'];
 check('bloco 2 com 44 verbetes', idsBloco2.length === 44);
 for (const id of idsBloco2) {
@@ -95,6 +95,18 @@ check('bloco 13 com 44 verbetes', idsBloco13.length === 44);
 for (const id of idsBloco13) {
   check(`bloco 13 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
 }
+const idsBloco14 = ['abrao', 'acaz', 'amaleque', 'antioquia', 'apocalipse', 'babel', 'barrabas', 'calvario', 'candace', 'data', 'decapolis', 'eden', 'edom', 'gabata', 'galileia', 'hamate', 'havila', 'india', 'isca', 'jabneel', 'jaquim', 'jarede', 'jasom', 'java', 'lucio', 'lebeu', 'macedonia', 'macpela', 'narciso', 'nazareno', 'obote', 'oade', 'palestina', 'panfilia', 'quarto', 'quenitas', 'rab-mague', 'rab-saris', 'sabaote', 'saduceus', 'talita-cumi', 'tamuz', 'zanoa', 'zara'];
+check('bloco 14 com 44 verbetes', idsBloco14.length === 44);
+for (const id of idsBloco14) {
+  check(`bloco 14 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
+}
+const idsBloco15 = ['ararate', 'asdode', 'assuero', 'atalia', 'azazel', 'baruque', 'basa', 'capadocia', 'carquemis', 'deuteronomio', 'drusila', 'egito', 'elimeleque', 'galio', 'gedalias', 'hebreus', 'hesbom', 'italia', 'imla', 'jebuseu', 'jedidias', 'jeova', 'jerubaal', 'jope', 'libia', 'lo-ruama', 'madalena', 'magogue', 'neapolis', 'nebuzarada', 'olimpas', 'omri', 'para', 'peniel', 'quenizeus', 'queren-hapuque', 'raca', 'ramate-lei', 'salamina', 'sambalate', 'tarta', 'tebete', 'zarefate', 'zeboim'];
+check('bloco 15 com 44 verbetes', idsBloco15.length === 44);
+for (const id of idsBloco15) {
+  check(`bloco 15 tem ${id}`, NOMES_AMOSTRA.some((v) => v.id === id));
+}
+check('bloco 15 sem verbete novo em F, U e V (letras fechadas)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'F').length === 25 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'U').length === 23 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
+check('bloco 14 sem verbete novo em F, U e V (letras fechadas)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'F').length === 25 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'U').length === 23 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
 check('bloco 13 sem verbete novo em V (Vasti, Vasni e Vofsi são os únicos da fonte)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
 check('bloco 13 sem verbete novo em F e U (letras fechadas no bloco 12)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'F').length === 25 && NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'U').length === 23);
 check('bloco 12 sem verbete novo em V (Vasti, Vasni e Vofsi são os únicos da fonte)', NOMES_AMOSTRA.filter((v) => letraDoVerbete(v) === 'V').length === 3);
@@ -222,6 +234,18 @@ check('busca pelo nome da fonte acha Cadmiel', buscarNomes('kadmiel').some((v) =
 check('busca pelo nome da fonte acha Queelata', buscarNomes('kehelahath').some((v) => v.id === 'queeelata'));
 check('busca pelo significado acha Jabeze', buscarNomes('dor; aflição').some((v) => v.id === 'jabeze'));
 check('busca pelo significado acha Rabi', buscarNomes('meu mestre').some((v) => v.id === 'rabi'));
+check('busca sem acento acha Abrão (bloco 14)', buscarNomes('abrao').some((v) => v.id === 'abrao'));
+check('busca com acento acha Éden (bloco 14)', buscarNomes('Éden').some((v) => v.id === 'eden'));
+check('busca pelo nome da fonte acha Quenitas', buscarNomes('kenites').some((v) => v.id === 'quenitas'));
+check('busca pelo nome da fonte acha Talita-Cumi', buscarNomes('talitha-cumi').some((v) => v.id === 'talita-cumi'));
+check('busca pelo significado acha Babel', buscarNomes('confusão; mistura').some((v) => v.id === 'babel'));
+check('busca pelo significado acha Apocalipse', buscarNomes('descoberta, revelação').some((v) => v.id === 'apocalipse'));
+check('busca sem acento acha Jeová (bloco 15)', buscarNomes('jeova').some((v) => v.id === 'jeova'));
+check('busca com acento acha Líbia (bloco 15)', buscarNomes('Líbia').some((v) => v.id === 'libia'));
+check('busca pelo nome da fonte acha Queren-Hapuque', buscarNomes('keren-happuch').some((v) => v.id === 'queren-hapuque'));
+check('busca pelo nome da fonte acha Nebuzaradã', buscarNomes('nebuzar-adan').some((v) => v.id === 'nebuzarada'));
+check('busca pelo significado acha Egito', buscarNomes('angústia').some((v) => v.id === 'egito'));
+check('busca pelo significado acha Peniel', buscarNomes('face ou visão de Deus').some((v) => v.id === 'peniel'));
 
 // Tipos presentes sem inventar povo onde não há.
 const tipos = new Set(NOMES_AMOSTRA.map((v) => v.tipo));
@@ -265,6 +289,10 @@ check('reconhece Bartolomeu no texto (bloco 12)', reconhecerNomeNoTexto('Bartolo
 check('reconhece Jó no texto (bloco 12)', reconhecerNomeNoTexto('Jó')?.id === 'jo');
 check('reconhece Jabeze no texto (bloco 13)', reconhecerNomeNoTexto('Jabeze')?.id === 'jabeze');
 check('reconhece Ebede-Meleque no texto (bloco 13)', reconhecerNomeNoTexto('Ebede-Meleque')?.id === 'ebede-meleque');
+check('reconhece Abrão no texto (bloco 14)', reconhecerNomeNoTexto('Abrão')?.id === 'abrao');
+check('reconhece Galileia no texto (bloco 14)', reconhecerNomeNoTexto('Galileia')?.id === 'galileia');
+check('reconhece Jeová no texto (bloco 15)', reconhecerNomeNoTexto('Jeová')?.id === 'jeova');
+check('reconhece Madalena no texto (bloco 15)', reconhecerNomeNoTexto('Madalena')?.id === 'madalena');
 check('palavra comum não é nome', reconhecerNomeNoTexto('Graça') === null);
 check(
   'todo verbete é reconhecido na própria forma',
@@ -303,6 +331,7 @@ check('nome reconhecido abre verbete completo no Leitor', leitor.includes('recon
 check('palavra comum e número Strong como sempre', leitor.includes('abrirPalavraComoSempre') && leitor.includes("origemToque === 'palavra'"));
 check('folha do verbete preguiçosa no Leitor', leitor.includes("import('../nomes/NomeVerbeteCompleto')") && leitor.includes('<NomeVerbeteSheet'));
 check('modo de anotações intacto (toque marca, não abre nome)', listaVersiculos.includes('handlers.applyWordAnnotation(verse.number, idx)'));
+
 
 if (falhas > 0) {
   console.error(`check-nomes: ${falhas} falha(s)`);
