@@ -19,13 +19,17 @@ import {
   BIBLIOTECA_CATEGORIES,
 } from '../src/dalet/data/bibliotecaBiblicaData';
 import {
+  capitulosDoLivro,
   CHAVE_FILTROS_LIVROS,
+  destinoLeitorDoLivro,
   FILTROS_LIVROS_PADRAO,
   filtrarLivros,
   indicadoresLivros,
   normalizarBusca,
   sanearFiltrosLivros,
+  vizinhosDoLivro,
 } from '../src/dalet/biblioteca/livrosBibliaPagina';
+import { BOOK_INTRODUCTIONS } from '../src/dalet/data/bookIntroductions';
 
 let passed = 0;
 function check(name: string, condition: boolean) {
@@ -40,6 +44,7 @@ const css = ler('src/dalet/biblioteca/livros-biblia.css');
 const cartao = ler('src/dalet/ui/BookLibraryCard.tsx');
 const modulo = ler('src/dalet/modules/BibliotecaBiblicaModule.tsx');
 const buscaInput = ler('src/dalet/ui/DaletSearchInput.tsx');
+const interno = ler('src/dalet/biblioteca/LivroInternoView.tsx');
 
 /* --- indicadores reais, calculados dos dados --- */
 const ind = indicadoresLivros();
@@ -112,8 +117,10 @@ check('cartão mostra ordem, abreviação, AT/NT, nome, categoria e capítulos',
 check('cartão é um só botão, sem controle interno disputando o toque',
   (cartao.match(/<button/g) ?? []).length === 1 && cartao.includes('aria-label={`Abrir capítulos de ${book.name}'));
 check('seleção visual identificável no cartão', cartao.includes('aria-pressed={isSelected}') && view.includes('isSelected={focusedBook.id === book.id}'));
-check('clique mantém a folha de capítulos existente, sem reforma',
-  view.includes('<BookChapterModal') && view.includes('handleOpenBookSelector') && view.includes('bibliotecaNavigationAdapter.openInReader'));
+check('clique abre a página interna do livro, sem folha antiga duplicada',
+  view.includes('<LivroInternoView') && view.includes('handleOpenBookSelector') &&
+  !view.includes('BookChapterModal') && !existsSync('src/dalet/components/BookChapterModal.tsx') &&
+  !existsSync('src/dalet/interfaces/biblicalLibraryBridge.ts'));
 
 /* --- responsivo por contêiner, sem rolagem horizontal --- */
 check('página é contêiner e a grade responde à largura dele',
@@ -130,6 +137,60 @@ check('nenhum import do Workspace nesta página',
 check('sem bastidores na tela (nada de lote/piloto)',
   !/lote|piloto/i.test(view.replace(/\/\*[\s\S]*?\*\//g, '')));
 check('nenhum módulo ou menu novo: mesma aba de sempre',
-  modulo.includes('<LivrosBibliaView {...props} />') && !view.includes('onNavigateModule('));
+  modulo.includes('<LivrosBibliaView {...props} />') &&
+  view.includes("onNavigateModule(\n      'leitura-biblica'"));
 
-console.log(`\n${passed} provas de Livros e capítulos (Lote 1) verdes.`);
+
+/* --- Lote 2: página interna do livro + contrato tipado --- */
+const genesis = BIBLIOTECA_BOOKS[0];
+const apocalipse = BIBLIOTECA_BOOKS[BIBLIOTECA_BOOKS.length - 1];
+check('vizinhos na ordem canônica, pontas sem vizinho inventado',
+  vizinhosDoLivro(genesis).anterior === null &&
+  vizinhosDoLivro(genesis).proximo?.name === 'Êxodo' &&
+  vizinhosDoLivro(apocalipse).proximo === null &&
+  vizinhosDoLivro(apocalipse).anterior?.name === 'Judas');
+check('grade de capítulos real por livro (Gênesis 50, Salmos 150, Obadias 1)',
+  capitulosDoLivro(genesis).length === 50 &&
+  capitulosDoLivro(BIBLIOTECA_BOOKS.find((l) => l.name === 'Salmos')!).length === 150 &&
+  capitulosDoLivro(BIBLIOTECA_BOOKS.find((l) => l.name === 'Obadias')!).join() === '1');
+check('ficha honesta existe para os 66 livros',
+  BIBLIOTECA_BOOKS.every((livro) => {
+    const ficha = BOOK_INTRODUCTIONS[livro.id];
+    return ficha && ficha.author.length > 0 && ficha.era.length > 0 &&
+      ficha.theme.length > 0 && ficha.context.length > 0;
+  }));
+const destino = destinoLeitorDoLivro(genesis, 12, 'CVC');
+check('contrato tipado carrega livro, capítulo e tradução preservada',
+  destino.tipo === 'versiculo' && destino.bookId === 'gen' &&
+  destino.chapter === 12 && destino.edition === 'CVC' && destino.verse === undefined);
+const destinoVerso = destinoLeitorDoLivro(genesis, 1, 'ARC', 1);
+check('contrato tipado carrega versículo quando houver',
+  destinoVerso.tipo === 'versiculo' && destinoVerso.verse === 1 && destinoVerso.edition === 'ARC');
+const destinoLimitado = destinoLeitorDoLivro(genesis, 999, 'ARC', 0);
+check('capítulo fora do livro é limitado e versículo inválido some',
+  destinoLimitado.tipo === 'versiculo' && destinoLimitado.chapter === 50 &&
+  destinoLimitado.verse === undefined);
+check('página interna: breadcrumb, ficha, capítulos e vizinhos',
+  interno.includes('aria-label="Caminho da página"') &&
+  interno.includes('livro.testamentLabel') && interno.includes('livro.libraryCategoryLabel') &&
+  interno.includes('ficha.author') && interno.includes('ficha.era') &&
+  interno.includes('capitulosDoLivro(livro)') && interno.includes('vizinhosDoLivro(livro)') &&
+  interno.includes('Voltar aos livros'));
+check('ficha sob demanda e falha declarada, sem disfarçar ausência',
+  interno.includes("import('../data/bookIntroductions')") &&
+  interno.includes('não carregou agora'));
+check('abrir capítulo preserva a tradução salva do Leitor',
+  view.includes('loadReaderPosition().translationId') &&
+  view.includes('destinoLeitorDoLivro(book, chapter, traducao)'));
+check('voltar ao catálogo não perde busca nem filtros',
+  view.includes('onVoltar={() => setLivroAberto(null)}') &&
+  view.includes('usePersistedState<FiltrosLivros>'));
+check('grade de capítulos por contêiner, sem rolagem horizontal',
+  css.includes('.dalet-livro-capitulos') &&
+  css.includes('grid-template-columns: repeat(5, minmax(0, 1fr))'));
+const internoSemComentarios = interno.replace(/\/\*[\s\S]*?\*\//g, '');
+check('página interna sem Workspace e sem bastidores',
+  !/workspace/i.test(internoSemComentarios) &&
+  !/lote|piloto/i.test(internoSemComentarios));
+
+console.log(`\n${passed} provas de Livros e capítulos (Lotes 1–2) verdes.`);
