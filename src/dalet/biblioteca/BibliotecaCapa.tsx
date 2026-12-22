@@ -30,6 +30,9 @@ export function rotuloTemposItem(item: BibliotecaItem): string {
   if (item.colecaoId === 'povos') {
     return rotuloTemposPovo(item.fonteId, item.minutos);
   }
+  if (item.textoCompleto && item.minutosTextoCompleto) {
+    return `Resumo ${item.minutos} min · Texto completo ${item.minutosTextoCompleto} min`;
+  }
   return rotuloMinutos(item.minutos);
 }
 
