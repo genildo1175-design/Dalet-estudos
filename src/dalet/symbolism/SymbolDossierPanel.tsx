@@ -50,7 +50,7 @@ export function SymbolDossierPanel({
             {entry.categoryLabel}
           </span>
           {entry.numericKeys && entry.numericKeys.length > 0 && (
-            <span className="font-mono text-xs font-semibold tabular-nums text-[#1A524F] dark:text-[#6BC2B2]">
+            <span className="font-mono text-xs font-semibold tabular-nums text-[#2C3B24] dark:text-[#6BC2B2]">
               Números: {entry.numericKeys.join(' · ')}
             </span>
           )}
@@ -75,7 +75,7 @@ export function SymbolDossierPanel({
       {/* Separação Epistêmica em 3 Níveis */}
       <div className="space-y-3">
         <div className="rounded-lg border border-[#D4E2DC] bg-[#F4F9F6] p-3.5 dark:border-[#314A43] dark:bg-[#192824]">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1A524F] dark:text-[#6BC2B2]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#2C3B24] dark:text-[#6BC2B2]">
             1. Simbolismo Explícito no Texto
           </p>
           <p className="mt-1 text-xs leading-relaxed text-[#25312D] dark:text-[#CDE0D9]">
@@ -104,7 +104,7 @@ export function SymbolDossierPanel({
 
       {/* Paralelos entre Livros */}
       <div className="border-t border-[#ECE8DD] pt-3.5 dark:border-[#323B36]">
-        <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#2C3B24] dark:text-[#82D0C2]">
+        <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#2C3B24] dark:text-[#DFB85C]">
           Paralelos entre Livros
         </h3>
         <div className="mt-2 space-y-1.5">
@@ -122,7 +122,7 @@ export function SymbolDossierPanel({
       {/* Relações Temáticas Clicáveis */}
       {relatedSymbols.length > 0 && (
         <div className="border-t border-[#ECE8DD] pt-3.5 dark:border-[#323B36]">
-          <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#2C3B24] dark:text-[#82D0C2]">
+          <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#2C3B24] dark:text-[#DFB85C]">
             Conexões Temáticas Relacionadas
           </h3>
           <div className="mt-2 flex flex-wrap gap-1.5">
@@ -131,7 +131,7 @@ export function SymbolDossierPanel({
                 key={rel.id}
                 type="button"
                 onClick={() => onSelectSymbol(rel)}
-                className="whitespace-nowrap rounded-md border border-[#D4DDD9] bg-[#F5F9F7] px-2.5 py-1.5 text-xs font-medium text-[#1A524F] transition-colors hover:border-[#1A524F] hover:bg-[#EAF2EE] cursor-pointer dark:border-[#314A43] dark:bg-[#192824] dark:text-[#6BC2B2] dark:hover:border-[#6BC2B2] dark:hover:bg-[#213630]"
+                className="whitespace-nowrap rounded-md border border-[#D4DDD9] bg-[#F5F9F7] px-2.5 py-1.5 text-xs font-medium text-[#2C3B24] transition-colors hover:border-[#2C3B24] hover:bg-[#EAF2EE] cursor-pointer dark:border-[#314A43] dark:bg-[#192824] dark:text-[#6BC2B2] dark:hover:border-[#6BC2B2] dark:hover:bg-[#213630]"
               >
                 {rel.categoryLabel.replace(/^\d+\.\s*/, '')} →
               </button>
@@ -142,7 +142,7 @@ export function SymbolDossierPanel({
 
       {/* Comparação entre Interpretações */}
       <div className="border-t border-[#ECE8DD] pt-3.5 dark:border-[#323B36]">
-        <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#2C3B24] dark:text-[#82D0C2]">
+        <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#2C3B24] dark:text-[#DFB85C]">
           Comparação entre Interpretações
         </h3>
         <div className="mt-2 space-y-2">
@@ -165,7 +165,7 @@ export function SymbolDossierPanel({
       {/* Referências Cruzadas e Ocorrências Clicáveis */}
       <div className="border-t border-[#ECE8DD] pt-3.5 dark:border-[#323B36]">
         <div className="flex items-center justify-between">
-          <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#2C3B24] dark:text-[#82D0C2]">
+          <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#2C3B24] dark:text-[#DFB85C]">
             Ocorrências e Referências Cruzadas
           </h3>
           <span className="font-mono text-[11px] tabular-nums text-[#787B72] dark:text-[#9AA39C]">
@@ -191,7 +191,7 @@ export function SymbolDossierPanel({
                       symbolTitle: entry.title,
                     })
                   }
-                  className="font-semibold text-[#1A524F] hover:underline cursor-pointer dark:text-[#6BC2B2]"
+                  className="font-semibold text-[#2C3B24] hover:underline cursor-pointer dark:text-[#6BC2B2]"
                 >
                   {occ.bookName} {occ.chapter}:{occ.verse} →
                 </button>
