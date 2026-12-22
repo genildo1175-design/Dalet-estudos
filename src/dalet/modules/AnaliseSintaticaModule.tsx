@@ -90,10 +90,12 @@ export default function AnaliseSintaticaModule({
   );
 
   return (
-    <SyntaxWorkspaceView
-      provider={provider}
-      hostBridge={hostBridge}
-      initialReference={initialReference}
-    />
+    <div className="mx-auto w-full min-w-0 max-w-[1440px] px-4 py-3 sm:px-5 sm:py-4 lg:px-6">
+      <SyntaxWorkspaceView
+        provider={provider}
+        hostBridge={hostBridge}
+        initialReference={initialReference}
+      />
+    </div>
   );
 }
