@@ -51,12 +51,12 @@ const ler = (caminho: string) => readFileSync(caminho, 'utf8');
 const css = ler('src/dalet/biblioteca/biblioteca-revista.css');
 const cssMb = ler('src/dalet/minha-biblioteca/minha-biblioteca-revista.css');
 const biblioteca = ler('src/dalet/modules/BibliotecaBiblicaModule.tsx');
-const comentarios = ler('src/dalet/modules/BibliotecaComentariosModule.tsx');
+const comentarios = ler('src/dalet/biblioteca/ComentariosBibliotecaView.tsx');
 const hero = ler('src/dalet/biblioteca/BibliotecaHero.tsx');
 const lerView = ler('src/dalet/biblioteca/BibliotecaLerView.tsx');
 const livrosView = ler('src/dalet/biblioteca/LivrosBibliaView.tsx');
 const comentariosView = ler(
-  'src/dalet/commentary-library/CommentaryLibraryView.tsx',
+  'src/dalet/biblioteca/comentarios-acervo/CommentaryLibraryView.tsx',
 );
 const cabecalho = ler('src/dalet/minha-biblioteca/MinhaBibliotecaRevista.tsx');
 
@@ -91,8 +91,8 @@ check('modelo da Minha Biblioteca reaproveitado, não duplicado', cssMb.includes
 check('todas as abas dentro do escopo da revista', biblioteca.includes('dalet-mb-revista') && biblioteca.includes("minhaBiblioteca ? '' : ' dalet-bib-revista'"));
 check('sumário escuro são as abas reais, com aria-current', biblioteca.includes('mb-sumario order-first') && biblioteca.includes("aria-current={ativa ? 'page' : undefined}") && biblioteca.includes('onClick={() => trocarAba(itemAba.id)}'));
 check('manchete com selo e títulos que já existiam', biblioteca.includes("'Minha Biblioteca'") && biblioteca.includes('Revista eletrônica de estudos bíblicos') && biblioteca.includes('DALET | BIBLIOTECA') && biblioteca.includes('Livros da Bíblia'));
-check('Comentários com cabeçalho editorial em volta do micronúcleo', comentarios.includes('dalet-mb-revista dalet-bib-revista') && comentarios.includes('titulo="Comentários"') && comentarios.includes('<CommentaryLibraryView'));
-check('CSS importado pelos dois módulos da Biblioteca', biblioteca.includes('biblioteca-revista.css') && comentarios.includes('biblioteca-revista.css'));
+check('Comentários com manchete editorial própria na casa (Lote 2)', comentarios.includes('DALET | COMENTÁRIOS') && biblioteca.includes("aba === 'comentarios' ? null"));
+check('CSS da revista importado pela Biblioteca', biblioteca.includes('biblioteca-revista.css'));
 check('coleção, ficha e leitura herdam o escopo da aba Ler', biblioteca.includes('<BibliotecaColecaoView') && biblioteca.includes('<BibliotecaItemView') && biblioteca.includes('<BibliotecaLeituraView'));
 
 /* --- imagem nova da estante e faixas distintas --- */
@@ -147,15 +147,15 @@ check('celular de 360px: imagem na largura inteira e maior (360 × 192), sem rol
 check('peças visuais sem armazenamento, rede ou navegação', !/localStorage|sessionStorage|fetch\(|setItem/.test(css + cabecalho + hero));
 check('busca e filtros do Ler intactos', lerView.includes('placeholder="Buscar na Biblioteca: título, autor, personagem, povo, livro..."') && lerView.includes('Até 3 min') && lerView.includes('Só favoritos') && lerView.includes('Começados'));
 check('busca, filtros e grade dos Livros na página editorial (22 dez 2026)', livrosView.includes('placeholder="Buscar livro por nome ou abreviação') && livrosView.includes('Antigo Testamento (${numero(indicadores.antigoTestamento)})') && livrosView.includes('Novo Testamento (${numero(indicadores.novoTestamento)})') && livrosView.includes('<BookLibraryCard') && livrosView.includes('DALET') && !biblioteca.includes('imgRevistaLivros'));
-check('pesquisa e categorias dos Comentários intactas', comentariosView.includes('placeholder="Ex.: Calvino, Henry, Westcott..."') && comentariosView.includes('Consultar Acervo'));
-check('destinos preservados (Comentários, coleção, item, leitura)', biblioteca.includes("onNavigateModule('biblioteca-comentarios')") && biblioteca.includes('onAbrirColecao={abrirColecao}') && biblioteca.includes('onAbrirItem={abrirItem}') && biblioteca.includes('onContinuarItem={lerItem}'));
+check('Comentários dentro da Biblioteca, busca por referência (Lote 2)', comentarios.includes('DALET | COMENTÁRIOS') && comentarios.includes('Ler por referência') && comentarios.includes('Comentaristas'));
+check('destinos preservados (Comentários na casa, coleção, item, leitura)', biblioteca.includes('<ComentariosBibliotecaView') && !biblioteca.includes('biblioteca-comentarios') && biblioteca.includes('onAbrirColecao={abrirColecao}') && biblioteca.includes('onAbrirItem={abrirItem}') && biblioteca.includes('onContinuarItem={lerItem}'));
 for (const core of [
   'src/App.tsx',
   'src/main.tsx',
   'src/dalet/components/DaletShell.tsx',
   'src/dalet/components/CentralWorkspace.tsx',
   'src/styles/dalet-casca.css',
-  'src/dalet/commentary-library/CommentaryLibraryView.tsx',
+  'src/dalet/biblioteca/comentarios-acervo/CommentaryLibraryView.tsx',
 ]) {
   check(`core/casca/micronúcleo sem a revista: ${core}`, !ler(core).includes('dalet-bib-revista'));
 }
