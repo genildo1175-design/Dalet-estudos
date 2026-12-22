@@ -17,7 +17,7 @@
  *   foi resolvida no Lote 3 (catálogo dos 66 livros mora em core/).
  * - entrada (modules/): um arquivo por módulo; entrada NÃO importa outra entrada.
  * - feature (ferramentas/domínios): archaeology, assistant, atlas, biblioteca,
- *   busca, calendar, characters, chronology, civilizations, linha-do-tempo, commentary-library,
+ *   busca, calendar, characters, chronology, civilizations, linha-do-tempo,
  *   minha-biblioteca (contrato e adaptadores somente leitura da Minha Biblioteca),
  *   concordance, cross-references, exegesis, genealogies, greek-lexicon,
  *   hebrew-lexicon, hermeneutics, interlinear, morphology, notes, symbolism,
@@ -78,7 +78,7 @@ const DONO_STRONG = 'src/dalet/core/strongService.ts';
 const CATALOGO_SERVIDOR = 'src/dalet/core/biblicalBooks.ts';
 const FEATURE = new Set([
   'archaeology', 'assistant', 'atlas', 'biblioteca', 'busca', 'calendar', 'characters',
-  'chronology', 'civilizations', 'linha-do-tempo', 'commentary-library', 'concordance', 'cross-references',
+  'chronology', 'civilizations', 'linha-do-tempo', 'concordance', 'cross-references',
   'exegesis', 'genealogies', 'greek-lexicon', 'hebrew-lexicon', 'hermeneutics', 'interlinear',
   'minha-biblioteca', 'nomes',
   'morphology', 'notes', 'symbolism', 'semantica', 'syntax', 'tabernacle', 'translation-comparator', 'workspace',
