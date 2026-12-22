@@ -2,13 +2,15 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { DaletDestino } from '../core/destinos';
 import { ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
-import { BannerRevista, CabecalhoRevista } from '../ui/CabecalhoRevista';
-import { SumarioInterno } from '../ui/SumarioInterno';
+import { BannerRevista } from '../ui/CabecalhoRevista';
+import { SumarioRevista } from '../ui/SumarioRevista';
 import IMG_JOSIAS from '../../assets/images/genealogias/josias-livro-da-lei.webp';
 import { ARCHAEOLOGY_CATALOG } from './archaeologyData';
 import { ArchaeologyDossierPanel } from './ArchaeologyDossierPanel';
 import { ArchaeologyTimelineBar } from './ArchaeologyTimelineBar';
 import { LazyArtifactImage } from './LazyArtifactImage';
+import { GeographySection } from './GeographySection';
+import { ARCHAEOLOGY_GEOGRAPHY } from './geographyData';
 import type {
   ArchaeologyArtifactCategory,
   ArchaeologyArtifactRecord,
@@ -27,6 +29,8 @@ interface ArchaeologyWorkspaceViewProps {
   /** Pedido da busca universal: abrir o item exato (ver buscaTipos.ts). */
   initialDestino?: DaletDestino | null;
   destinoRequestNonce?: number;
+  /** Painel estreito do Workspace: variante enxuta, sem manchete/banner/sumário. */
+  compact?: boolean;
 }
 
 const TESTAMENT_OPTIONS: Array<{ id: ArchaeologyTestamentScope; label: string }> = [
@@ -81,6 +85,9 @@ function indicadoresDoAcervo() {
     { rotulo: 'Antigo Testamento', valor: contar((i) => i.testament === 'AT') },
     { rotulo: 'Novo Testamento', valor: contar((i) => i.testament === 'NT') },
     { rotulo: 'Com fotografia licenciada', valor: contar((i) => i.imageCredit.status === 'licenciada') },
+    { rotulo: 'Regiões', valor: ARCHAEOLOGY_GEOGRAPHY.filter((e) => e.kind === 'regiao').length },
+    { rotulo: 'Cidades', valor: ARCHAEOLOGY_GEOGRAPHY.filter((e) => e.kind === 'cidade').length },
+    { rotulo: 'Sítios arqueológicos', valor: ARCHAEOLOGY_GEOGRAPHY.filter((e) => e.kind === 'sitio').length },
   ];
 }
 
@@ -89,13 +96,25 @@ export function ArchaeologyWorkspaceView({
   hostBridge,
   initialDestino,
   destinoRequestNonce,
+  compact,
 }: ArchaeologyWorkspaceViewProps) {
+  // Opções como o usuário deixou, salvas no aparelho (Fase 2).
+  const salvo = (() => {
+    try { return JSON.parse(window.localStorage.getItem('dalet-arqueologia-filtros-v1') ?? '{}'); }
+    catch { return {}; }
+  })();
   const [searchQuery, setSearchQuery] = useState('');
-  const [testament, setTestament] = useState<ArchaeologyTestamentScope>('todos');
-  const [region, setRegion] = useState<ArchaeologyRegionFilter>('todas');
-  const [category, setCategory] = useState<ArchaeologyArtifactCategory>('todos');
-  const [relation, setRelation] = useState<ArchaeologyRelationFilter>('todas');
-  const [sort, setSort] = useState<ArchaeologySortOrder>('datacao');
+  const [testament, setTestament] = useState<ArchaeologyTestamentScope>(salvo.testament ?? 'todos');
+  const [region, setRegion] = useState<ArchaeologyRegionFilter>(salvo.region ?? 'todas');
+  const [category, setCategory] = useState<ArchaeologyArtifactCategory>(salvo.category ?? 'todos');
+  const [relation, setRelation] = useState<ArchaeologyRelationFilter>(salvo.relation ?? 'todas');
+  const [sort, setSort] = useState<ArchaeologySortOrder>(salvo.sort ?? 'datacao');
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('dalet-arqueologia-filtros-v1',
+        JSON.stringify({ testament, region, category, relation, sort }));
+    } catch { /* sem armazenamento, filtros valem na sessão */ }
+  }, [testament, region, category, relation, sort]);
   const [page, setPage] = useState(1);
 
   const [result, setResult] = useState<ArchaeologyPagedResult>({
@@ -199,16 +218,17 @@ export function ArchaeologyWorkspaceView({
       {/* Padrão revista Genealogias (22 dez 2026): manchete,
           sumário único e banner; fotos do acervo mantidas como
           documento, com crédito na ficha. */}
-      <CabecalhoRevista
+      {!compact && (<>
+      <SumarioRevista
+        rotulo="DALET | ARQUEOLOGIA"
         titulo="DALET | ARQUEOLOGIA"
         chamada="Inscrições, manuscritos, cerâmicas, moedas, monumentos e ruínas do mundo bíblico — evidência material, hipótese acadêmica e interpretação religiosa, cada uma no seu lugar."
-      />
-      <SumarioInterno
         itens={[
           { id: 'arqueologia-visao', rotulo: 'Visão geral' },
           { id: 'arqueologia-acervo', rotulo: 'Acervo e filtros' },
           { id: 'arqueologia-linha', rotulo: 'Linha histórica' },
           { id: 'arqueologia-catalogo', rotulo: 'Catálogo' },
+          { id: 'arqueologia-geografia', rotulo: 'Geografia e cidades' },
           { id: 'arqueologia-metodo', rotulo: 'Método e fontes' },
         ]}
       />
@@ -220,6 +240,7 @@ export function ArchaeologyWorkspaceView({
           titulo="O que a terra guardou do mundo da Bíblia"
         />
       </div>
+      </>)}
       <section id="arqueologia-visao" className="scroll-mt-24 space-y-4">
         <div className="space-y-2">
           <h2 className="font-dalet-display text-2xl font-semibold text-[#1D2618] dark:text-[#F0EDE4]">
@@ -569,6 +590,17 @@ export function ArchaeologyWorkspaceView({
           />
         </DaletBottomSheet>
       </div>
+
+      <GeographySection
+        searchQuery={searchQuery}
+        testament={testament}
+        region={region}
+        hostBridge={hostBridge}
+        onSelectArtifact={handleSelectArtifact}
+        compact={compact}
+        initialEntityId={initialDestino?.tipo === 'entidade-arqueologica' ? initialDestino.id : null}
+        destinoRequestNonce={destinoRequestNonce}
+      />
 
       <section
         id="arqueologia-metodo"
