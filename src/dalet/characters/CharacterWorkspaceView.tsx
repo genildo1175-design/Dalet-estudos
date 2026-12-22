@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import type { DaletDestino } from '../core/destinos';
 import { Search, ShieldCheck, X } from 'lucide-react';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
-import { BannerRevista, CabecalhoRevista } from '../ui/CabecalhoRevista';
-import { SumarioInterno } from '../ui/SumarioInterno';
+import { BannerRevista } from '../ui/CabecalhoRevista';
+import { SumarioRevista } from '../ui/SumarioRevista';
 import IMG_PATRIARCAS from '../../assets/images/genealogias/capa-abraao-patriarcas.webp';
 import { CharacterDirectoryGrid } from './CharacterDirectoryGrid';
 import { CharacterDossierInspector } from './CharacterDossierInspector';
@@ -140,11 +140,10 @@ export function CharacterWorkspaceView({
   return (
     <div className="space-y-5">
       {/* Padrão revista Genealogias (22 dez 2026). */}
-      <CabecalhoRevista
+      <SumarioRevista
+        rotulo="DALET | PERSONAGENS"
         titulo="DALET | PERSONAGENS"
         chamada="Patriarcas, profetas, reis, sacerdotes, apóstolos e mulheres da Bíblia — nome no original, família, linha de vida e contexto histórico."
-      />
-      <SumarioInterno
         itens={[
           { id: 'personagens-pesquisa', rotulo: 'Pesquisa e categorias' },
           { id: 'personagens-catalogo', rotulo: 'Catálogo' },
