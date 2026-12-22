@@ -217,6 +217,15 @@ const NomeVerbeteSheet = lazy(() =>
   })),
 );
 
+// Faixa de nomes do capítulo aberto (ligação DALET | NOMES com
+// o módulo de Bíblia, 21 dez 2026): mesmo componente do painel
+// do Workspace, preguiçoso para não pesar a abertura do Leitor.
+const NomesNoCapitulo = lazy(() =>
+  import('../nomes/NomesNoCapitulo').then((m) => ({
+    default: m.NomesNoCapitulo,
+  })),
+);
+
 // Barra de anotações sob demanda (20 dez 2026): só aparece no modo
 // anotação, que nasce desligado — não precisa pesar a abertura do
 // Leitor. Baixa em tempo ocioso logo depois da abertura (sem
@@ -663,6 +672,19 @@ export default function LeituraBiblicaModule({
   const [wordStudy, setWordStudy] = useState<
     (WordStudyContext & { initialStrongCode?: string | null }) | null
   >(null);
+  // Palavra clicada no texto principal (21 dez 2026): viaja no
+  // contexto do Workspace para cada painel aberto responder à
+  // palavra/Strong clicados, sem ficar estagnado no versículo
+  // anterior. Só vale no livro/capítulo/versículo dela: clicar
+  // outro versículo limpa a palavra do contexto (a ficha aberta
+  // continua sendo da palavra dela, declarada no painel).
+  const [palavraClicada, setPalavraClicada] = useState<{
+    word: string;
+    strongCode?: string;
+    bookId: string;
+    chapter: number;
+    verse: number;
+  } | null>(null);
   // Significado simples da palavra tocada (só no Modo Simples).
   const [significadoSimples, setSignificadoSimples] =
     useState<WordStudyContext | null>(null);
@@ -671,6 +693,17 @@ export default function LeituraBiblicaModule({
   // ponto exato, porque o Leitor nunca desmonta.
   const [nomeVerbeteAbertoId, setNomeVerbeteAbertoId] =
     useState<string | null>(null);
+  // Ponto exato de leitura guardado ao ir do verbete de um nome
+  // para uma referência em outro lugar do texto: o botão de
+  // retorno devolve livro, capítulo, versículo em foco e
+  // rolagem, sem perder onde estava (21 dez 2026).
+  const [retornoNomeVerbete, setRetornoNomeVerbete] = useState<{
+    bookId: string;
+    bookName: string;
+    chapter: number;
+    verse: number | null;
+    scrollTop: number;
+  } | null>(null);
   // Ocorrências dos Strong do versículo selecionado (painel de estudo).
   const [verseOccurrences, setVerseOccurrences] = useState<
     VerseStrongOccurrence[] | undefined
@@ -1861,6 +1894,13 @@ export default function LeituraBiblicaModule({
     // versículo. O versículo fica só em foco (destaque) ao fechar.
     setSelectedVerseNumber(null);
     setFocusedVerseNumber(verseNumber);
+    setPalavraClicada({
+      word: rawWord,
+      strongCode: initialStrongCode || undefined,
+      bookId: currentBook.id,
+      chapter: currentChapter,
+      verse: verseNumber,
+    });
     const context: WordStudyContext = {
       word: rawWord,
       bookId: currentBook.id,
@@ -1935,6 +1975,16 @@ export default function LeituraBiblicaModule({
       }) => {
         const book = BIBLICAL_BOOKS.find((b) => b.id === referencia.bookId);
         if (!book) return;
+        // Guarda o ponto exato antes do salto, para o botão de
+        // retorno devolver a leitura de onde ela saiu.
+        setRetornoNomeVerbete({
+          bookId: currentBook.id,
+          bookName: currentBook.name,
+          chapter: currentChapter,
+          verse: focusedVerseNumber,
+          scrollTop:
+            document.getElementById('dalet-workspace')?.scrollTop ?? 0,
+        });
         setNomeVerbeteAbertoId(null);
         handleSelectLocation(
           book,
@@ -1970,8 +2020,26 @@ export default function LeituraBiblicaModule({
     // handleSelectLocation é recriado a cada render do módulo; o
     // bridge lê sempre o estado atual pelas dependências abaixo.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [modoSimples, onNavigateModule, setModoApp, selectedEditionId, currentBook, currentChapter],
+    [modoSimples, onNavigateModule, setModoApp, selectedEditionId, currentBook, currentChapter, focusedVerseNumber],
   );
+
+  // Volta ao ponto exato guardado ao sair do verbete de um nome
+  // para uma referência: livro, capítulo, versículo em foco e
+  // rolagem como estavam.
+  const voltarAoPontoDoNome = () => {
+    const retorno = retornoNomeVerbete;
+    if (!retorno) return;
+    const book = BIBLICAL_BOOKS.find((b) => b.id === retorno.bookId);
+    setRetornoNomeVerbete(null);
+    if (!book) return;
+    handleSelectLocation(book, retorno.chapter, retorno.verse ?? undefined);
+    window.setTimeout(() => {
+      void import('../components/retornoRevista').then(
+        ({ rolarParaPontoExatoRevista }) =>
+          rolarParaPontoExatoRevista(retorno.scrollTop),
+      );
+    }, 80);
+  };
 
   const handleSelectVerse = (verseNumber: number) => {
     const capturedTerm = extractVerseSelectedTerm(verseNumber);
@@ -2853,11 +2921,20 @@ export default function LeituraBiblicaModule({
 
   // Contexto bíblico principal publicado para o Workspace
   // (contrato de painel, Lote 0).
+  const palavraDoContexto =
+    palavraClicada &&
+    palavraClicada.bookId === currentBook.id &&
+    palavraClicada.chapter === currentChapter &&
+    palavraClicada.verse === (contextVerse?.number ?? null)
+      ? palavraClicada
+      : null;
   const panelContext = usePanelContext({
     bookId: currentBook.id,
     chapter: currentChapter,
     verse: contextVerse?.number ?? null,
     translationId: selectedEditionId,
+    word: palavraDoContexto?.word,
+    strongCode: palavraDoContexto?.strongCode,
   });
 
   const sidebarBooks = BIBLICAL_BOOKS.filter(
@@ -2991,6 +3068,35 @@ export default function LeituraBiblicaModule({
       />
       </Suspense>
       )}
+
+      {/* Nomes do capítulo aberto (21 dez 2026): só verbetes
+          reais, nos dois modos; some nas anotações e na leitura
+          limpa para nunca cobrir nem empurrar o texto marcado. */}
+      {!annotationMode &&
+        !displayPrefs.cleanReading &&
+        !loadingChapter &&
+        verses.length > 0 && (
+          <Suspense fallback={null}>
+            <NomesNoCapitulo
+              rotuloCapitulo={`${currentBook.name} ${currentChapter}`}
+              versiculos={verses}
+              versiculoFoco={focusedVerseNumber ?? selectedVerseNumber}
+              onAbrirVerbete={(nomeId) => setNomeVerbeteAbertoId(nomeId)}
+              onIrVersiculo={(verseNumber) => {
+                setSelectedVerseNumber(null);
+                setFocusedVerseNumber(verseNumber);
+                commitLocationAndHistory(
+                  currentBook,
+                  currentChapter,
+                  verseNumber,
+                );
+                document
+                  .getElementById(`dalet-verse-${verseNumber}`)
+                  ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }}
+            />
+          </Suspense>
+        )}
 
       <ReaderVerseList
         annotationMode={annotationMode}
@@ -3428,6 +3534,10 @@ export default function LeituraBiblicaModule({
           setStudyToolRequest(null);
           onNavigateModule('atlas-biblico');
         }}
+        onOpenLab={() => {
+          setStudyToolRequest(null);
+          handleOpenStudyTool('laboratorio-exegese');
+        }}
       />
       </Suspense>
       )}
@@ -3598,6 +3708,31 @@ export default function LeituraBiblicaModule({
             }}
           />
         </Suspense>
+      )}
+
+      {retornoNomeVerbete && !nomeVerbeteAbertoId && (
+        <div className="fixed bottom-24 right-4 z-[130] flex items-center gap-1 rounded-full border border-[#C69B3A] bg-[#14100A] p-1 shadow-xl lg:bottom-8 print:hidden">
+          <button
+            type="button"
+            onClick={voltarAoPontoDoNome}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-sm font-bold text-[#F5EBD0] hover:bg-white/10"
+          >
+            ↩ Voltar a {retornoNomeVerbete.bookName}{' '}
+            {retornoNomeVerbete.chapter}
+            {retornoNomeVerbete.verse
+              ? `:${retornoNomeVerbete.verse}`
+              : ''}
+          </button>
+          <button
+            type="button"
+            aria-label="Descartar retorno ao ponto de leitura"
+            title="Descartar retorno"
+            onClick={() => setRetornoNomeVerbete(null)}
+            className="flex h-[44px] w-[44px] items-center justify-center rounded-full text-[#C9B98F] hover:bg-white/10"
+          >
+            ×
+          </button>
+        </div>
       )}
 
       {nomeVerbeteAbertoId && (

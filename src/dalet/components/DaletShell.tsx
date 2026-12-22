@@ -1,4 +1,5 @@
 import { abrirLeitura, type DaletDestino } from '../core/destinos';
+import { guardarUltimaTela, lerUltimaTela } from '../core/ultimaTela';
 import { moduloVisivelNoModo, useModoApp } from '../core/modoApp';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
@@ -47,13 +48,27 @@ export function DaletShell() {
   // Modo do app (lote 2 do Modo Simples): preferência salva manda,
   // quem já usava não é rebaixado (contrato em core/modoApp.ts).
   const { modo, setModo } = useModoApp();
-  const [activeModuleId, setActiveModuleId] = useState<DaletModuleId>('inicio');
-  const [activeNavItemId, setActiveNavItemId] = useState<string | null>(null);
+  // Última tela (21 dez 2026): fechar e reabrir volta exatamente
+  // onde estava — módulo, destino, ferramenta, aba e rolagem —
+  // não à inicial. Sem retrato salvo válido, nasce na inicial.
+  const [telaInicial] = useState(() =>
+    lerUltimaTela(new Set(DALET_MODULES.map((item) => item.id))),
+  );
+  const [activeModuleId, setActiveModuleId] = useState<DaletModuleId>(
+    telaInicial?.moduleId ?? 'inicio',
+  );
+  const [activeNavItemId, setActiveNavItemId] = useState<string | null>(
+    telaInicial?.navItemId ?? null,
+  );
   // Seção interna do módulo ativo (ex.: aba da Biblioteca) e contador
   // de pedidos, para reaplicar mesmo quando já estamos na tela.
-  const [moduleDestino, setModuleDestino] = useState<DaletDestino | null>(null);
+  const [moduleDestino, setModuleDestino] = useState<DaletDestino | null>(
+    telaInicial?.destino ?? null,
+  );
   const [destinoRequestNonce, setDestinoRequestNonce] = useState(0);
-  const [bottomTabOverride, setBottomTabOverride] = useState<'eu' | null>(null);
+  const [bottomTabOverride, setBottomTabOverride] = useState<'eu' | null>(
+    telaInicial?.bottomTabOverride ?? null,
+  );
   // Opções lembradas neste aparelho (regra de 17 dez 2026): menu
   // recolhido, favoritos e recentes voltam como o usuário deixou.
   const [sidebarCollapsed, setSidebarCollapsed] = usePersistedState(
@@ -63,7 +78,9 @@ export function DaletShell() {
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [contextPanelOpen, setContextPanelOpen] = useState(false);
-  const [selectedTool, setSelectedTool] = useState<DaletToolItem | null>(null);
+  const [selectedTool, setSelectedTool] = useState<DaletToolItem | null>(
+    telaInicial?.selectedTool ?? null,
+  );
   const [favoriteInstrumentIds, setFavoriteInstrumentIds] = usePersistedState<
     string[]
   >('dalet-shell-favoritos-v1', INITIAL_FAVORITE_INSTRUMENT_IDS, (raw) => {
@@ -108,14 +125,16 @@ export function DaletShell() {
   // de página dentro do app em vez de sair dele. A profundidade
   // gravada em cada entrada do navegador é o tamanho da pilha.
   const navHistoryRef = useRef<DaletNavigationHistory>({ past: [], future: [] });
-  const currentPageRef = useRef<DaletPageSnapshot>({
-    moduleId: 'inicio',
-    navItemId: null,
-    destino: null,
-    selectedTool: null,
-    bottomTabOverride: null,
-    scrollTop: 0,
-  });
+  const currentPageRef = useRef<DaletPageSnapshot>(
+    telaInicial ?? {
+      moduleId: 'inicio',
+      navItemId: null,
+      destino: null,
+      selectedTool: null,
+      bottomTabOverride: null,
+      scrollTop: 0,
+    },
+  );
   // Retrato vivo: a ferramenta/aba podem mudar depois da navegação
   // (ex.: passagem aberta no Leitor) e é esse estado que o voltar guarda.
   currentPageRef.current = {
@@ -156,6 +175,82 @@ export function DaletShell() {
       }
     }
   };
+
+  // Guarda a última tela a cada troca e na rolagem (com respiro
+  // de 250 ms), e de novo ao esconder/fechar a página — é esse
+  // retrato que a próxima abertura lê. A primeira passagem não
+  // guarda: ela apagaria a rolagem salva antes de restaurá-la.
+  const primeiraGuardaRef = useRef(true);
+  useEffect(() => {
+    if (primeiraGuardaRef.current) {
+      primeiraGuardaRef.current = false;
+      return;
+    }
+    guardarUltimaTela(captureCurrentPage());
+    // captureCurrentPage lê os refs vivos.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    activeModuleId,
+    activeNavItemId,
+    moduleDestino,
+    selectedTool,
+    bottomTabOverride,
+  ]);
+  useEffect(() => {
+    const area = document.getElementById('dalet-workspace');
+    let timer: number | null = null;
+    const guardar = () => guardarUltimaTela(captureCurrentPage());
+    const aoRolar = () => {
+      if (timer !== null) return;
+      timer = window.setTimeout(() => {
+        timer = null;
+        guardar();
+      }, 250);
+    };
+    const aoEsconder = () => {
+      if (document.visibilityState === 'hidden') guardar();
+    };
+    area?.addEventListener('scroll', aoRolar, { passive: true });
+    document.addEventListener('visibilitychange', aoEsconder);
+    window.addEventListener('pagehide', guardar);
+    return () => {
+      if (timer !== null) window.clearTimeout(timer);
+      area?.removeEventListener('scroll', aoRolar);
+      document.removeEventListener('visibilitychange', aoEsconder);
+      window.removeEventListener('pagehide', guardar);
+    };
+    // Só na montagem: captureCurrentPage lê os refs vivos.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // Restaura a rolagem da última tela; a tela pode ainda estar
+  // carregando sob demanda, então tenta de novo — mas nunca
+  // contra a mão do usuário: toque/rodinha cancelam a restauração.
+  useEffect(() => {
+    const alvo = telaInicial?.scrollTop ?? 0;
+    if (alvo <= 0) return;
+    let cancelado = false;
+    const cancelar = () => {
+      cancelado = true;
+    };
+    window.addEventListener('wheel', cancelar, { once: true, passive: true });
+    window.addEventListener('touchstart', cancelar, { once: true, passive: true });
+    const timers = [80, 400, 1200].map((delay) =>
+      window.setTimeout(() => {
+        if (!cancelado) {
+          document
+            .getElementById('dalet-workspace')
+            ?.scrollTo({ top: alvo });
+        }
+      }, delay),
+    );
+    return () => {
+      timers.forEach((timer) => window.clearTimeout(timer));
+      window.removeEventListener('wheel', cancelar);
+      window.removeEventListener('touchstart', cancelar);
+    };
+    // Só na abertura.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   /** Troca de página registrando a anterior; mesma página não empilha. */
   const navigateToPage = (next: DaletPageSnapshot) => {
