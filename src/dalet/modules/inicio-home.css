@@ -178,79 +178,21 @@
   .dalet-home-vivid-card:hover { transform: none; }
 }
 /* Revista digital da tela inicial (imagem aprovada por Genildo em
-   20 dez 2026 às 00:26): cabeçalho editorial com filete dourado,
-   manchete serifada sobre o creme, sumário "Nesta edição",
-   matéria de capa larga e rodapé editorial. Só o miolo da inicial; a casca
+   20 dez 2026 às 00:26; abertura no padrão Genealogias em 22 dez
+   2026, com a barra de sumário escura única): manchete serifada
+   sobre o creme, matéria de capa larga e rodapé editorial. Só o miolo da inicial; a casca
    (lateral verde, letra Dalet, Bíblia no rodapé e topbar
    paisagem) é a de todas as páginas, sem regressão. */
-.dalet-revista-cabecalho {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding-top: 0.25rem;
-}
 .dalet-revista-filete {
   height: 1px;
   background: linear-gradient(90deg, transparent, #C69B3A 18%, #C69B3A 82%, transparent);
   opacity: 0.75;
-}
-.dalet-revista-cabecalho-texto {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.32em;
-  color: #8A6414;
-  white-space: nowrap;
 }
 .dalet-revista-manchete {
   color: #173F1B;
 }
 .dalet-revista-busca {
   border: 1px solid #E3D9BE;
-}
-/* Sumário: filete dourado à esquerda no computador; no celular
-   empilhado abaixo da manchete, com filete no topo. */
-.dalet-revista-sumario {
-  border-top: 1px solid rgba(198, 155, 58, 0.55);
-  padding-top: 0.9rem;
-  min-width: 0;
-}
-@media (min-width: 1024px) {
-  .dalet-revista-sumario {
-    border-top: none;
-    border-left: 1px solid rgba(198, 155, 58, 0.55);
-    padding-top: 0.35rem;
-    padding-left: 1.75rem;
-  }
-}
-.dalet-revista-sumario-titulo {
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: #8A6414;
-}
-.dalet-revista-sumario-item {
-  border-bottom: 1px dotted rgba(138, 100, 20, 0.35);
-}
-.dalet-revista-sumario-numero {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #8A6414;
-  font-variant-numeric: tabular-nums;
-}
-.dalet-revista-pontilhado {
-  flex: 1;
-  min-width: 1.25rem;
-  border-bottom: 2px dotted rgba(138, 100, 20, 0.45);
-  transform: translateY(3px);
-}
-.dalet-revista-sumario-nota {
-  margin-top: 0.9rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid rgba(198, 155, 58, 0.45);
-  font-size: 0.92rem;
-  line-height: 1.55;
-  color: var(--home-ink-muted);
 }
 /* Véu localizado só atrás do texto da capa (contraste do branco
    sobre o céu claro, verificação de 20 dez 2026 às 00:10): a
@@ -279,14 +221,6 @@
 .dalet-home-scope[data-home-theme='black'] .dalet-revista-manchete {
   color: #F3F0E8;
 }
-.dalet-home-scope[data-home-theme='dark'] .dalet-revista-cabecalho-texto,
-.dalet-home-scope[data-home-theme='black'] .dalet-revista-cabecalho-texto,
-.dalet-home-scope[data-home-theme='dark'] .dalet-revista-sumario-titulo,
-.dalet-home-scope[data-home-theme='black'] .dalet-revista-sumario-titulo,
-.dalet-home-scope[data-home-theme='dark'] .dalet-revista-sumario-numero,
-.dalet-home-scope[data-home-theme='black'] .dalet-revista-sumario-numero {
-  color: #E8C476;
-}
 .dalet-home-scope[data-home-theme='linen'] .dalet-revista-manchete {
   color: #2E241B;
 }
@@ -311,21 +245,6 @@
    centradas em vez de cortar à direita, mesmo com a fonte do
    aparelho ampliada; o rodapé editorial segue a mesma regra. */
 @media (max-width: 639px) {
-  .dalet-revista-cabecalho {
-    gap: 0.55rem;
-  }
-  .dalet-revista-cabecalho-texto {
-    font-size: 0.63rem;
-    letter-spacing: 0.09em;
-    white-space: normal;
-    text-align: center;
-    min-width: 0;
-    overflow-wrap: break-word;
-  }
-  .dalet-revista-sumario-titulo {
-    font-size: 0.72rem;
-    letter-spacing: 0.2em;
-  }
   .dalet-revista-rodape {
     gap: 0.5rem 0.75rem;
   }
