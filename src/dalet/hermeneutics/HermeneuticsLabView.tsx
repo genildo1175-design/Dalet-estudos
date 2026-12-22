@@ -529,24 +529,17 @@ export function HermeneuticsLabView({
   }, [possibilities, tierFilter]);
 
   return (
-    <div className="space-y-6">
-      {/* Cabeçalho e seletor de passagem */}
-      <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6">
+    <div className="min-w-0 space-y-6">
+      {/* Seletor de passagem (a manchete DALET | LABORATÓRIO DE
+          HERMENÊUTICA vem do módulo, padrão revista Genealogias) */}
+      <section
+        id="lab-hermeneutica-passagem"
+        className="scroll-mt-24 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6"
+      >
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--dalet-border)] pb-4">
-          <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold)]">
-              Pesquisa
-            </p>
-            <h2 className="dalet-serif mt-1 text-2xl font-semibold text-[var(--dalet-text)]">
-              Laboratório de Hermenêutica
-            </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-[var(--dalet-text-muted)]">
-              Área de investigação interpretativa estruturada para examinar
-              contextos, gênero literário, linguagem figurada, relações AT/NT,
-              escolas históricas e distinguir o que o texto afirma, o que pode ser
-              inferido, o que é teologia e o que permanece controverso.
-            </p>
-          </div>
+          <h2 className="dalet-serif text-xl font-semibold text-[var(--dalet-text)]">
+            Passagem e investigação interpretativa
+          </h2>
 
           {dossier && (
             <div className="flex flex-wrap items-center gap-2">
@@ -706,10 +699,10 @@ export function HermeneuticsLabView({
       )}
 
       {!isLoadingDossier && dossier && (
-        <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-          <div className="space-y-6 xl:col-span-8">
+        <div className="grid min-w-0 grid-cols-1 gap-6 xl:grid-cols-12">
+          <div className="min-w-0 space-y-6 xl:col-span-8">
             {/* 01. Contexto Imediato, Histórico, Cultural, Literário e Gêneros */}
-            <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
+            <section id="lab-hermeneutica-contextos" className="scroll-mt-24 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--dalet-border)] pb-3">
                 <div>
                   <span className="font-mono text-xs font-semibold text-[var(--dalet-gold)]">
@@ -795,7 +788,7 @@ export function HermeneuticsLabView({
             </section>
 
             {/* 02. Linguagem Figurada, Metáforas, Parábolas, Simbolismos, Tipologia e Profecias */}
-            <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
+            <section id="lab-hermeneutica-recursos" className="scroll-mt-24 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--dalet-border)] pb-3">
                 <div>
                   <span className="font-mono text-xs font-semibold text-[var(--dalet-gold)]">
@@ -887,7 +880,7 @@ export function HermeneuticsLabView({
             </section>
 
             {/* 03. Relações entre Antigo e Novo Testamento */}
-            <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
+            <section id="lab-hermeneutica-relacoes" className="scroll-mt-24 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
               <div className="border-b border-[var(--dalet-border)] pb-3">
                 <span className="font-mono text-xs font-semibold text-[var(--dalet-gold)]">
                   03. Relações Intertestamentárias
@@ -954,7 +947,7 @@ export function HermeneuticsLabView({
             </section>
 
             {/* 04. Comparação de Interpretações Históricas & Escolas Interpretativas */}
-            <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
+            <section id="lab-hermeneutica-historia" className="scroll-mt-24 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--dalet-border)] pb-3">
                 <div>
                   <span className="font-mono text-xs font-semibold text-[var(--dalet-gold)]">
@@ -1052,7 +1045,7 @@ export function HermeneuticsLabView({
             </section>
 
             {/* 05. Área de Investigação & Matriz de Distinção Epistêmica (4 Níveis) */}
-            <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-5">
+            <section id="lab-hermeneutica-investigacao" className="scroll-mt-24 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-5">
               <div className="border-b border-[var(--dalet-border)] pb-3">
                 <span className="font-mono text-xs font-semibold text-[var(--dalet-gold)]">
                   05. Área de Investigação · Distinção Epistêmica
@@ -1300,7 +1293,7 @@ export function HermeneuticsLabView({
             </section>
 
             {/* 06. Registro de Conclusões */}
-            <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
+            <section id="lab-hermeneutica-conclusoes" className="scroll-mt-24 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
               <div className="border-b border-[var(--dalet-border)] pb-3">
                 <span className="font-mono text-xs font-semibold text-[var(--dalet-gold)]">
                   06. Registro de Conclusões
@@ -1357,7 +1350,7 @@ export function HermeneuticsLabView({
           </div>
 
           {/* Assistência Gemini à direita */}
-          <div className="xl:col-span-4">
+          <div id="lab-hermeneutica-assistencia" className="min-w-0 scroll-mt-24 xl:col-span-4">
             <div className="xl:sticky xl:top-6">
               <HermeneuticsGeminiPanel
                 dossier={dossier}
