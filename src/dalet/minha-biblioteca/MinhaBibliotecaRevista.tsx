@@ -11,12 +11,15 @@
 export function CabecalhoRevistaMinhaBiblioteca({
   selo,
   titulo,
+  subtitulo,
   imagem,
 }: {
   /** Selo curto que a página já mostra (ex.: "Minha Biblioteca"). */
   selo?: string;
   /** Título atual da página, sem texto novo. */
   titulo: string;
+  /** Linha de apresentação sob a manchete, quando a página tem uma. */
+  subtitulo?: string;
   /**
    * Imagem já existente da casa para este assunto (decorativa).
    * Ausente quando a própria página já abre com a imagem do assunto
@@ -29,6 +32,7 @@ export function CabecalhoRevistaMinhaBiblioteca({
       <hr className="mb-filete" aria-hidden="true" />
       {selo ? <p className="mb-kicker">{selo}</p> : null}
       <h2 className="mb-manchete">{titulo}</h2>
+      {subtitulo ? <p className="mb-subtitulo">{subtitulo}</p> : null}
       {imagem ? (
         <img
           src={imagem}
