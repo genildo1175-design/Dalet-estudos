@@ -28,6 +28,32 @@ export type ArchaeologyRegionFilter =
 
 export type ArchaeologyRelationDegree = 'direto' | 'contextual' | 'convergente';
 
+/** Marcador de segurança da afirmação histórica (Fase 1, 22 dez 2026). */
+export type ArchaeologyEvidenceMarker =
+  | 'bem-documentado'
+  | 'identificacao-provavel'
+  | 'interpretacao-debatida'
+  | 'hipotese'
+  | 'evidencia-indireta'
+  | 'relacao-contextual';
+
+/**
+ * Crédito e licença da imagem, conferidos um a um. Sem licença
+ * segura conferida, o registro fica sem fotografia ('sem-foto')
+ * e a tela mostra a placa editorial — nunca ilustração gerada
+ * apresentada como foto do achado.
+ */
+export interface ArchaeologyImageCredit {
+  status: 'licenciada' | 'sem-foto';
+  titulo?: string;
+  autor?: string;
+  instituicao?: string;
+  licenca?: string;
+  fonteUrl?: string;
+  acessadoEm?: string;
+  alteracao?: string;
+}
+
 export interface ArchaeologyBiblicalRef {
   bookId: string;
   bookName: string;
@@ -52,6 +78,10 @@ export interface ArchaeologyArtifactRecord {
   museumOrInstitution: string;
   imageUrl?: string;
   imageCaption: string;
+  imageCredit: ArchaeologyImageCredit;
+  evidenceMarker: ArchaeologyEvidenceMarker;
+  /** O que a evidência não permite afirmar com segurança. */
+  evidenceLimits: string;
   materialAndDimensions: string;
   description: string;
   relationDegree: ArchaeologyRelationDegree;
@@ -64,11 +94,16 @@ export interface ArchaeologyArtifactRecord {
   scientificReferences: string[];
 }
 
+export type ArchaeologyRelationFilter = 'todas' | ArchaeologyRelationDegree;
+export type ArchaeologySortOrder = 'datacao' | 'nome';
+
 export interface ArchaeologyQueryParams {
   searchQuery: string;
   testament: ArchaeologyTestamentScope;
   region: ArchaeologyRegionFilter;
   category: ArchaeologyArtifactCategory;
+  relation?: ArchaeologyRelationFilter;
+  sort?: ArchaeologySortOrder;
   page: number;
   pageSize: number;
 }
