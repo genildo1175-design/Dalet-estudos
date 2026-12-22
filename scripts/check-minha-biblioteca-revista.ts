@@ -56,7 +56,7 @@ check(
 check('selo Minha Biblioteca só em Favoritos, Minha leitura e Histórico', biblioteca.includes("aba === 'favoritos' || aba === 'minha-leitura' || aba === 'historico'") && biblioteca.includes("'Minha Biblioteca'") && biblioteca.includes('Revista eletrônica de estudos bíblicos'));
 check('Ler/Livros no mesmo modelo, títulos preservados (21 dez 2026)', biblioteca.includes('DALET | BIBLIOTECA') && biblioteca.includes('dalet-mb-revista') && biblioteca.includes('dalet-bib-revista'));
 check('sumário da Biblioteca são as abas reais, com aria-current', biblioteca.includes('mb-sumario order-first') && biblioteca.includes("aria-current={ativa ? 'page' : undefined}") && biblioteca.includes('onClick={() => trocarAba(itemAba.id)}'));
-check('Anotações com barra de sumário e selo que já existia', notas.includes('mb-sumario flex') && notas.includes('MINHA BIBLIOTECA ·') && notas.includes('Caderno de Anotações'));
+check('Anotações com barra de sumário e selo que já existia', notas.includes('<SumarioRevista') && notas.includes('DALET | ANOTAÇÕES') && notas.includes('Caderno de Anotações'));
 check('quatro páginas dentro do escopo da revista', [favoritos, historico, minhaLeitura, notas].every((t) => t.includes('dalet-mb-revista')));
 check('CSS importado pelos dois módulos das quatro páginas', biblioteca.includes("minha-biblioteca-revista.css") && notas.includes("minha-biblioteca-revista.css"));
 
