@@ -19,7 +19,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { DaletDestino } from '../core/destinos';
 import type { DaletModuleId } from '../core/navigation';
-import { DaletIcon, EmptyState, SumarioInterno } from '../ui';
+import { DaletIcon, EmptyState, SumarioRevista } from '../ui';
 import {
   alternarSelecao,
   alternarSelecaoVisiveis,
@@ -595,8 +595,8 @@ export function FavoritosView({
       <CopiaSegurancaMinhaBiblioteca nivel={nivel} />
 
       {itens.length > 0 ? (
-        <SumarioInterno
-          className="-mt-2"
+        <SumarioRevista
+rotulo="Favoritos"
           acompanharRolagem={false}
           itens={[
             ...CATEGORIAS_FAVORITOS.filter(
