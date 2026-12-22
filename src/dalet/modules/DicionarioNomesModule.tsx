@@ -1,5 +1,9 @@
 import { useCallback, useMemo, useState } from 'react';
-import { NomesWorkspaceView, type NomesHostBridge } from '../nomes/NomesWorkspaceView';
+import {
+  NomesWorkspaceView,
+  type CapituloAtualNomes,
+  type NomesHostBridge,
+} from '../nomes/NomesWorkspaceView';
 import { abrirPorId, abrirStrong, abrirVersiculo } from '../core/destinos';
 import {
   JanelaVersiculoFlutuante,
@@ -11,6 +15,7 @@ import {
 } from '../components/retornoRevista';
 import type { BibleTranslationId } from '../services/biblicalTextService';
 import type { DaletModuleProps } from '../types/navigation';
+import { reconhecerNomeNoTexto } from '../nomes/nomesData';
 
 /**
  * Adaptador fino do DALET | NOMES (lote 1, 21 dez 2026).
@@ -24,7 +29,25 @@ export default function DicionarioNomesModule({
   onNavigateModule,
   initialDestino,
   destinoRequestNonce,
-}: DaletModuleProps) {
+  capituloAtual,
+  palavraClicada,
+  palavraClicadaRevisao,
+}: DaletModuleProps & {
+  /**
+   * Só no painel do Workspace (21 dez 2026): palavra clicada no
+   * texto principal; se for nome reconhecido, o verbete abre
+   * aqui também. A revisão reaplica a cada clique.
+   */
+  palavraClicada?: string;
+  palavraClicadaRevisao?: number;
+  /**
+   * Só no painel do Workspace: capítulo em leitura, para a faixa
+   * de nomes acompanhar o contexto. Na página inteira não vem.
+   */
+  capituloAtual?: CapituloAtualNomes & {
+    onIrVersiculo: (verse: number) => void;
+  };
+}) {
   const [versiculoAberto, setVersiculoAberto] =
     useState<ReferenciaJanelaVersiculo | null>(null);
 
@@ -95,12 +118,25 @@ export default function DicionarioNomesModule({
     [onNavigateModule, onSelectTool],
   );
 
+  const nomeDaPalavra =
+    initialDestino?.tipo === 'nome' || !palavraClicada
+      ? null
+      : reconhecerNomeNoTexto(palavraClicada);
   return (
     <>
       <NomesWorkspaceView
         hostBridge={hostBridge}
-        initialNomeId={initialDestino?.tipo === 'nome' ? initialDestino.id : null}
-        destinoRequestNonce={destinoRequestNonce}
+        initialNomeId={
+          initialDestino?.tipo === 'nome'
+            ? initialDestino.id
+            : (nomeDaPalavra?.id ?? null)
+        }
+        destinoRequestNonce={
+          initialDestino?.tipo === 'nome'
+            ? destinoRequestNonce
+            : (palavraClicadaRevisao ?? destinoRequestNonce)
+        }
+        capituloAtual={capituloAtual}
       />
       {versiculoAberto ? (
         <JanelaVersiculoFlutuante

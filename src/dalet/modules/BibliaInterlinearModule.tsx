@@ -154,6 +154,27 @@ export default function BibliaInterlinearModule({
     }
   }, [passage.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Palavra clicada no texto principal (21 dez 2026): o token
+  // dela fica selecionado aqui, uma vez por clique — navegar
+  // nos tokens do painel depois não é desfeito.
+  const palavraSelecionadaRef = useMemo(
+    () => ({ assinatura: '' }),
+    [],
+  );
+  useEffect(() => {
+    const codigo = panelContext?.strongCode?.trim().toUpperCase();
+    if (!codigo || !isLive) return;
+    const assinatura = `${panelContext?.bookId}:${panelContext?.chapter}:${panelContext?.verse}:${codigo}`;
+    if (palavraSelecionadaRef.assinatura === assinatura) return;
+    const token = passage.tokens.find(
+      (t) => t.strongCode.trim().toUpperCase() === codigo,
+    );
+    if (token) {
+      palavraSelecionadaRef.assinatura = assinatura;
+      setSelectedTokenId(token.id);
+    }
+  }, [isLive, passage.tokens, panelContext, palavraSelecionadaRef]);
+
   const selectedToken = useMemo(
     () =>
       passage.tokens.find((t) => t.id === selectedTokenId) ?? passage.tokens[0] ?? null,
