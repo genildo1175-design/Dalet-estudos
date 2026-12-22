@@ -14,6 +14,8 @@
  * que não existe vira estado honesto.
  */
 import {
+  Suspense,
+  lazy,
   useEffect,
   useMemo,
   useState,
@@ -59,6 +61,15 @@ import type { ReaderStudyToolRequest } from './readerShared';
 import { ReaderBookSummary } from './ReaderBookSummary';
 import { ReaderExegeticalKey } from './ReaderExegeticalKey';
 
+// "Até onde o texto vai" no painel (21 dez 2026): mesmo
+// conteúdo da folha que já existia, sob demanda — antes o
+// painel caía em "chega em breve" e ficava desligado do texto.
+const VerseScopeSheet = lazy(() =>
+  import('../VerseScopeSheet').then((m) => ({
+    default: m.VerseScopeSheet,
+  })),
+);
+
 export interface ReaderStudyPanelProps {
   request: ReaderStudyToolRequest | null;
   currentBook: BiblicalBook;
@@ -72,6 +83,8 @@ export interface ReaderStudyPanelProps {
   onOpenWord: (code: string, verse: ReaderVerse) => void;
   onJumpToReference: (bookId: string, chapter: number, verse: number) => void;
   onOpenAtlas?: () => void;
+  /** Laboratório de Exegese completo, a partir do Até onde. */
+  onOpenLab?: () => void;
 }
 
 type PanelProps = Omit<ReaderStudyPanelProps, 'request'> & {
@@ -253,6 +266,38 @@ export function ReaderStudyPanelContent(
       return <Commentaries {...props} />;
     case 'versiculo-vivo':
       return <LivingVerse {...props} />;
+    case 'ate-onde-vai':
+      return props.contextVerse ? (
+        <Suspense
+          fallback={
+            <p role="status" className="text-sm text-[var(--dalet-ink-muted)]">
+              Carregando estudo do versículo…
+            </p>
+          }
+        >
+          <VerseScopeSheet
+            book={props.currentBook}
+            chapter={props.currentChapter}
+            verseNumber={props.contextVerse.number}
+            verseText={props.contextVerse.text}
+            translationId={
+              props.contextVerse.translationCode === 'CVC'
+                ? 'CVC'
+                : 'ARC'
+            }
+            onOpenStrongStudy={(code) =>
+              props.contextVerse &&
+              props.onOpenWord(code, props.contextVerse)
+            }
+            onJumpToReference={props.onJumpToReference}
+            onOpenFullLab={() => props.onOpenLab?.()}
+          />
+        </Suspense>
+      ) : (
+        <HonestEmpty>
+          Clique num versículo do texto para ver até onde ele vai.
+        </HonestEmpty>
+      );
     case 'decorar':
       return <Memorize {...props} />;
     case 'raio-x':
