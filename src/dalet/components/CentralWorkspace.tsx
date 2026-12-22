@@ -92,19 +92,21 @@ export function CentralWorkspace({
               : activeModule.id === 'tabernaculo-templo' ||
                   activeModule.id === 'genealogias-biblicas' ||
                   activeModule.id === 'calendario-festas' ||
-                  activeModule.id === 'dicionario-nomes'
-              ? // Revistas com a mesma margem ampla do Santuário
-                // (prints de Genildo, 19 dez 2026): Santuário,
-                // Genealogias e Tempos de Deus sem teto estreito
-                // nem margem dupla; o respiro lateral é o do
-                // contêiner de cada revista, igual nas três, e a
-                // cena do Santuário segue margem a margem no
-                // celular.
+                  activeModule.id === 'dicionario-nomes' ||
+                  activeModule.id === 'arqueologia-biblica' ||
+                  activeModule.id === 'descobrir' ||
+                  activeModule.id === 'assistente-investigacao' ||
+                  activeModule.id === 'enciclopedia-personagens' ||
+                  activeModule.id === 'povos-civilizacoes' ||
+                  activeModule.id === 'simbolismo-tipologia' ||
+                  activeModule.id === 'biblioteca-biblica'
+              ? // Revistas com a mesma margem ampla das Genealogias
+                // (prints de Genildo, 19 e 22 dez 2026): sem teto
+                // estreito nem margem dupla; a margem lateral é
+                // uma só — este respiro da casca mais o do
+                // contêiner de cada revista (1440px, px-4/5/6),
+                // igual em todas, banner seguindo a margem.
                 'max-w-none px-0 pt-0 pb-24 sm:px-6 sm:pt-2 sm:pb-24 lg:px-10 lg:pb-9 lg:pt-3'
-              : activeModule.id === 'assistente-investigacao'
-              ? // Assistente de margem a margem no celular e tela inteira na
-                // web (pedido de Genildo, 13 dez 2026): sem teto de largura.
-                'max-w-none px-3 pt-4 pb-24 sm:px-6 sm:pt-6 lg:px-10 lg:py-8'
               : 'max-w-[1160px] px-4 pt-6 pb-24 sm:px-6 sm:pt-8 sm:pb-24 lg:px-10 lg:py-9'
         }`}
       >
