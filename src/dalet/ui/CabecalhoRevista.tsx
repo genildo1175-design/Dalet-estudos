@@ -1,0 +1,96 @@
+/**
+ * Cabeçalho e banner no padrão revista das Genealogias
+ * (22 dez 2026, padronização aprovada por Genildo a partir da
+ * amostra): fundo creme da página, kicker dourado, manchete
+ * serifada "DALET | PÁGINA", chamada curta e banner com imagem
+ * pintura clássica e faixa verde escura. Peça única da casa de
+ * UI para as páginas entrarem no padrão sem duplicar arranjo;
+ * topbar do sol e menu verde são da casca e não passam por aqui.
+ */
+
+interface CabecalhoRevistaProps {
+  /** Manchete completa, ex.: "DALET | DESCOBRIR". */
+  titulo: string;
+  chamada: string;
+  kicker?: string;
+}
+
+export function CabecalhoRevista({
+  titulo,
+  chamada,
+  kicker = 'Revista eletrônica de estudos bíblicos',
+}: CabecalhoRevistaProps) {
+  return (
+    <header className="min-w-0 px-1 pt-2 text-center">
+      <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-[var(--dalet-gold-700)]">
+        {kicker}
+      </p>
+      <h1 className="font-dalet-display mt-2 break-words text-4xl font-semibold leading-tight text-[var(--dalet-olive-950)] sm:text-5xl">
+        {titulo}
+      </h1>
+      <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-[var(--dalet-ink-muted)]">
+        {chamada}
+      </p>
+    </header>
+  );
+}
+
+interface BannerRevistaProps {
+  imagem: string;
+  imagemAlt: string;
+  selo: string;
+  titulo: string;
+  onAbrir?: () => void;
+  rotuloAcessivel?: string;
+}
+
+/**
+ * Banner editorial: imagem pintura clássica em cima, faixa verde
+ * escura com selo dourado e título serifado embaixo. Com
+ * `onAbrir` é botão inteiro; sem, é só figura de abertura.
+ */
+export function BannerRevista({
+  imagem,
+  imagemAlt,
+  selo,
+  titulo,
+  onAbrir,
+  rotuloAcessivel,
+}: BannerRevistaProps) {
+  const conteudo = (
+    <>
+      <img
+        src={imagem}
+        alt={imagemAlt}
+        width={1024}
+        height={640}
+        loading="lazy"
+        decoding="async"
+        className="h-44 w-full object-cover sm:h-64"
+      />
+      <span className="block bg-[#22301C] px-5 py-4 text-left">
+        <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-[#DFB85C]">
+          {selo}
+        </span>
+        <span className="font-dalet-display mt-1 block break-words text-2xl font-semibold leading-tight text-[#F5EBD0]">
+          {titulo}
+        </span>
+      </span>
+    </>
+  );
+  const classe =
+    'block w-full min-w-0 overflow-hidden rounded-2xl border border-[var(--dalet-border)]';
+  if (!onAbrir) {
+    return <div className={classe}>{conteudo}</div>;
+  }
+  return (
+    <button
+      type="button"
+      onClick={onAbrir}
+      aria-label={rotuloAcessivel ?? titulo}
+      className={`${classe} cursor-pointer text-left transition-transform active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]`}
+    >
+      {conteudo}
+    </button>
+  );
+}
