@@ -23,6 +23,8 @@ function buildCacheKey(params: ArchaeologyQueryParams): string {
     t: params.testament,
     r: params.region,
     c: params.category,
+    rel: params.relation ?? 'todas',
+    ord: params.sort ?? 'datacao',
     p: params.page,
     s: params.pageSize,
   });
@@ -41,6 +43,9 @@ function filterArtifactsLocally(params: ArchaeologyQueryParams): ArchaeologyArti
     if (params.category !== 'todos' && item.category !== params.category) {
       return false;
     }
+    if (params.relation && params.relation !== 'todas' && item.relationDegree !== params.relation) {
+      return false;
+    }
     if (!query) return true;
 
     const haystack = normalizeText(
@@ -52,12 +57,18 @@ function filterArtifactsLocally(params: ArchaeologyQueryParams): ArchaeologyArti
         item.periodLabel,
         item.description,
         item.regions.join(' '),
-        item.biblicalReferences.map((ref) => `${ref.bookName} ${ref.chapter}`).join(' '),
+        item.biblicalReferences.map((ref) => `${ref.bookName} ${ref.chapter}:${ref.verse}`).join(' '),
+        item.categoryLabel,
+        item.evidenceMarker,
       ].join(' '),
     );
 
     return haystack.includes(query);
-  }).sort((a, b) => a.datingYearSort - b.datingYearSort);
+  }).sort((a, b) =>
+    params.sort === 'nome'
+      ? a.title.localeCompare(b.title, 'pt-BR')
+      : a.datingYearSort - b.datingYearSort,
+  );
 }
 
 export function createArchaeologyProvider(): ArchaeologyDataProvider {
@@ -104,7 +115,7 @@ export function createArchaeologyProvider(): ArchaeologyDataProvider {
       fromCache: false,
       supabaseConnected: false,
       notice:
-        'Artefatos e museus ligados ao mundo bíblico, com imagens e fontes.',
+        'Acervo documentado do mundo bíblico, com fontes e crédito de imagem.',
     };
 
     setCache(cacheKey, result);
