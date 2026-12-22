@@ -841,7 +841,7 @@ check('título do editor nomeia o modo certo nos dois modos',
   folhaVersiculo.includes("'Caderno de Anotações · Modo Simples'") &&
   editor.includes("'Editor completo'") &&
   editor.includes("'Editor enxuto'") &&
-  notasModulo.includes("'MODO ESTUDO' : 'MODO SIMPLES'"));
+  notasModulo.includes("'Modo Estudo' : 'Modo Simples'"));
 check('Simples enxuto: avançado não vaza (quadro, histórico, tipos, exportações)',
   editor.includes("Mais opções: pasta, etiquetas, lembrete e anexo") &&
   editor.includes('Anotar por voz') &&
