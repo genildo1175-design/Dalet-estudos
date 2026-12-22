@@ -16,11 +16,21 @@ import type { BibliotecaBookEntry } from '../data/bibliotecaBiblicaData';
 import type { BookIntroduction } from '../data/bookIntroductions';
 import { DaletIcon } from '../ui/DaletIcons';
 import {
+  capituloEstaLido,
   capitulosDoLivro,
   ferramentasDoCapitulo,
+  idFavoritoCapitulo,
+  idFavoritoLivro,
+  progressoDoLivro,
   vizinhosDoLivro,
+  type CapitulosLidos,
   type FerramentaCapitulo,
 } from './livrosBibliaPagina';
+import {
+  alternarFavoritoCapitulo,
+  alternarFavoritoLivro,
+  favoritosDeLivrosAtivos,
+} from './livrosFavoritos';
 
 interface LivroInternoViewProps {
   livro: BibliotecaBookEntry;
@@ -35,6 +45,12 @@ interface LivroInternoViewProps {
     capitulo: number,
     ferramenta: FerramentaCapitulo,
   ) => void;
+  /** Registro local de capítulos lidos, dono na página de livros. */
+  capitulosLidos?: CapitulosLidos;
+  onAlternarCapituloLido?: (
+    livro: BibliotecaBookEntry,
+    capitulo: number,
+  ) => void;
 }
 
 export function LivroInternoView({
@@ -45,6 +61,8 @@ export function LivroInternoView({
   modoEstudo = false,
   traducao = 'ARC',
   onAbrirFerramenta,
+  capitulosLidos = {},
+  onAlternarCapituloLido,
 }: LivroInternoViewProps) {
   // Capítulo em estudo: no Estudo, tocar num capítulo seleciona;
   // abrir no Leitor é o botão próprio, sem perder o contexto.
@@ -75,6 +93,28 @@ export function LivroInternoView({
 
   const { anterior, proximo } = vizinhosDoLivro(livro);
   const capitulos = capitulosDoLivro(livro);
+  const progresso = progressoDoLivro(capitulosLidos, livro);
+  // Favoritos de livro/capítulo lidos da base única ao abrir;
+  // alternar grava lá e só então muda o estado mostrado.
+  const [favoritosAtivos, setFavoritosAtivos] = useState<Set<string>>(
+    () => favoritosDeLivrosAtivos(),
+  );
+  const livroFavoritado = favoritosAtivos.has(idFavoritoLivro(livro.id));
+  const capituloFavoritado = favoritosAtivos.has(
+    idFavoritoCapitulo(livro.id, capituloEstudo),
+  );
+  const capituloFocoLido = capituloEstaLido(
+    capitulosLidos,
+    livro,
+    capituloEstudo,
+  );
+  const marcarFavorito = (id: string, ativo: boolean) =>
+    setFavoritosAtivos((atual) => {
+      const proximo = new Set(atual);
+      if (ativo) proximo.add(id);
+      else proximo.delete(id);
+      return proximo;
+    });
 
   return (
     <div className="dalet-livros-pagina space-y-7">
@@ -139,6 +179,25 @@ export function LivroInternoView({
               <dd>{livro.chapters}</dd>
             </div>
           </dl>
+          <button
+            type="button"
+            aria-pressed={livroFavoritado}
+            aria-label={
+              livroFavoritado
+                ? `Desfavoritar o livro ${livro.name}`
+                : `Favoritar o livro ${livro.name}`
+            }
+            onClick={() =>
+              marcarFavorito(
+                idFavoritoLivro(livro.id),
+                alternarFavoritoLivro(livro),
+              )
+            }
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[#d9b45c]/60 px-4 text-sm font-semibold text-[#f3ead2] transition-colors hover:border-[#e4c77b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e4c77b]"
+          >
+            <span aria-hidden="true">{livroFavoritado ? '★' : '☆'}</span>
+            {livroFavoritado ? 'Livro favoritado' : 'Favoritar livro'}
+          </button>
         </div>
       </header>
 
@@ -198,8 +257,86 @@ export function LivroInternoView({
               : ' toque para abrir no Leitor'}
           </span>
         </div>
+        <div className="space-y-2">
+          <p className="text-sm text-[var(--dalet-ink-muted)]">
+            {progresso.lidos > 0
+              ? `${progresso.lidos} de ${progresso.total} ${
+                  progresso.total === 1 ? 'capítulo lido' : 'capítulos lidos'
+                } · ${progresso.percentual}%`
+              : 'Nenhum capítulo marcado como lido ainda.'}
+          </p>
+          <div
+            role="progressbar"
+            aria-label={`Progresso de leitura de ${livro.name}`}
+            aria-valuemin={0}
+            aria-valuemax={progresso.total}
+            aria-valuenow={progresso.lidos}
+            aria-valuetext={`${progresso.lidos} de ${progresso.total} capítulos lidos, ${progresso.percentual}%`}
+            className="h-2 w-full overflow-hidden rounded-full bg-[var(--dalet-border)]"
+          >
+            <div
+              aria-hidden="true"
+              className="h-full rounded-full bg-[var(--dalet-gold-500)] transition-[width]"
+              style={{ width: `${progresso.percentual}%` }}
+            />
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <label
+            htmlFor="livro-capitulo-foco"
+            className="text-sm font-medium text-[var(--dalet-ink)]"
+          >
+            Capítulo
+          </label>
+          <select
+            id="livro-capitulo-foco"
+            value={capituloEstudo}
+            onChange={(evento) =>
+              setCapituloEstudo(Number(evento.target.value))
+            }
+            aria-label={`Escolher capítulo de ${livro.name} para marcar ou favoritar`}
+            className="min-h-[44px] cursor-pointer rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-3 text-sm font-medium text-[var(--dalet-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+          >
+            {capitulos.map((capitulo) => (
+              <option key={capitulo} value={capitulo}>
+                {livro.name} {capitulo}
+                {capituloEstaLido(capitulosLidos, livro, capitulo)
+                  ? ' · lido'
+                  : ''}
+              </option>
+            ))}
+          </select>
+          <button
+            type="button"
+            aria-pressed={capituloFocoLido}
+            onClick={() => onAlternarCapituloLido?.(livro, capituloEstudo)}
+            className="inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 text-sm font-medium text-[var(--dalet-olive-900)] transition-colors hover:border-[var(--dalet-olive-700)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+          >
+            {capituloFocoLido
+              ? `Marcar ${livro.name} ${capituloEstudo} como não lido`
+              : `Marcar ${livro.name} ${capituloEstudo} como lido`}
+          </button>
+          <button
+            type="button"
+            aria-pressed={capituloFavoritado}
+            onClick={() =>
+              marcarFavorito(
+                idFavoritoCapitulo(livro.id, capituloEstudo),
+                alternarFavoritoCapitulo(livro, capituloEstudo),
+              )
+            }
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 text-sm font-medium text-[var(--dalet-olive-900)] transition-colors hover:border-[var(--dalet-olive-700)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+          >
+            <span aria-hidden="true">{capituloFavoritado ? '★' : '☆'}</span>
+            {capituloFavoritado
+              ? `Desfavoritar ${livro.name} ${capituloEstudo}`
+              : `Favoritar capítulo ${livro.name} ${capituloEstudo}`}
+          </button>
+        </div>
         <div className="dalet-livro-capitulos">
-          {capitulos.map((capitulo) => (
+          {capitulos.map((capitulo) => {
+            const lido = capituloEstaLido(capitulosLidos, livro, capitulo);
+            return (
             <button
               key={capitulo}
               type="button"
@@ -209,20 +346,29 @@ export function LivroInternoView({
                   : onAbrirCapitulo(livro, capitulo)
               }
               aria-pressed={modoEstudo ? capituloEstudo === capitulo : undefined}
-              aria-label={
+              aria-label={`${
                 modoEstudo
                   ? `Selecionar ${livro.name} ${capitulo} para estudo`
                   : `Abrir ${livro.name} ${capitulo} no Leitor`
-              }
-              className={`min-h-[44px] cursor-pointer rounded-md border font-dalet-mono text-sm font-medium transition-colors hover:border-[var(--dalet-olive-700)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+              }${lido ? ', lido' : ''}`}
+              className={`relative min-h-[44px] cursor-pointer rounded-md border font-dalet-mono text-sm font-medium transition-colors hover:border-[var(--dalet-olive-700)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                 modoEstudo && capituloEstudo === capitulo
                   ? 'border-[var(--dalet-gold-600)] bg-[#10231a] text-[#f3ead2]'
                   : 'border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink)] hover:bg-[var(--dalet-ivory)]'
               }`}
             >
               {capitulo}
+              {lido ? (
+                <span
+                  aria-hidden="true"
+                  className="absolute right-1 top-0.5 text-[10px] leading-none text-[var(--dalet-gold-600)]"
+                >
+                  ✓
+                </span>
+              ) : null}
             </button>
-          ))}
+            );
+          })}
         </div>
       </section>
 
