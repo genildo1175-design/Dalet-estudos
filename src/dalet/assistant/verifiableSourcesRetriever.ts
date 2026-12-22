@@ -550,7 +550,7 @@ export async function retrieveVerifiableSources(params: {
     params.mode === 'perguntas'
   ) {
     const { createCommentaryProvider } = await import(
-      '../commentary-library/commentaryProvider'
+      '../biblioteca/comentarios-acervo/commentaryProvider'
     );
     consultedModuleNames.add('Biblioteca de Comentários');
     const commentaryProvider = createCommentaryProvider();
