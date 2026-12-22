@@ -214,7 +214,7 @@ export function ArchaeologyWorkspaceView({
   const endIndex = Math.min(result.total, result.page * result.pageSize);
 
   return (
-    <div className="mx-auto max-w-[1440px] space-y-5 px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto w-full max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6">
       {/* Padrão revista Genealogias (22 dez 2026): manchete,
           sumário único e banner; fotos do acervo mantidas como
           documento, com crédito na ficha. */}
