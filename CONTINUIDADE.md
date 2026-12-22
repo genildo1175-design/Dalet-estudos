@@ -9158,3 +9158,12 @@ Pedido de Genildo com 3 prints: página Biblioteca no padrão DALET | GENEALOGIA
 - **Limites honestos / não testado:** sem prova no celular/web de Genildo — toque no sumário, seção ativa rolando, deslize da faixa e primeira tela de cada aba são teste dele depois de publicar.
 - **Plano de volta:** voltar ao estado publicado `7e5c6d8`, sem tocar em dados ou preferências.
 - **Próximo passo:** aprovação de Genildo para publicar só o Lote 1; silêncio não é autorização. Depois, Lote 2 (Comentários dentro da Biblioteca), com aprovação própria.
+
+## Seis páginas da Biblioteca — Lote 2: Comentários dentro da casa (22 dez 2026, LOCAL, aguardando aprovação)
+
+- Decisão de Genildo (16:14): Comentários dentro da Biblioteca substituindo o módulo separado. Aba real no padrão Genealogias: manchete DALET | COMENTÁRIOS, sumário interno reutilizável (Comentaristas · Ler por referência · Cobertura), cards dos 9 comentaristas da base clássica única (604 seções resumidas; Henry completo Gênesis 1–2 e Mackintosh Gênesis 1–50 declarados), busca por referência com/sem acento, leitura por capítulo/versículo com autores lado a lado, referências clicáveis no texto, sem botões no fim. Base carregada sob demanda só ao abrir a aba.
+- Imagens: Wesley, Spurgeon e Mackintosh reaproveitadas; Henry, Jamieson/Fausset/Brown, Clarke, Calvino, Gill e Barnes com bloco honesto "Imagem em preparação" até o Lote 3.
+- Uma entrada por função: módulo `biblioteca-comentarios` removido do registro e o arquivo do módulo excluído; menu, busca de autores, painel do versículo e favoritos/notas legados apontam para a aba da casa com destino tipado `comentarios` (autor/referência opcionais, sobrevive a guardar/reler). Painel Comentários do Leitor/Workspace intocado.
+- Modo Simples: conteúdo segue do Modo Estudo, como era; a aba mostra convite e não monta a base. Destino de busca `comentarios` classificado só-Estudo.
+- Prova nova `check-comentarios-biblioteca` (15 verificações) ligada ao `npm run check`. Sem publicar; publicação só com aprovação de Genildo. Plano de volta: main publicada `277b01b`.
+- Acervo bibliográfico do antigo módulo (fichas, comparador, favoritos, bibliografia) preservado como seção da aba, sob demanda; prova do lote com 16 verificações.
