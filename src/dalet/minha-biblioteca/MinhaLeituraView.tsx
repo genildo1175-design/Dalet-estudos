@@ -24,7 +24,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { BIBLICAL_BOOKS } from '../core/biblicalBooks';
 import { abrirVersiculo, type DaletDestino } from '../core/destinos';
 import type { DaletModuleId } from '../core/navigation';
-import { DaletIcon, SumarioInterno } from '../ui';
+import { DaletIcon, SumarioRevista } from '../ui';
 import capaContinuar from '../../assets/images/inicio-continuar-caminho-verde-v3.webp';
 import {
   armazenamentoMinhaBibliotecaDoAparelho,
@@ -605,8 +605,8 @@ export function MinhaLeituraView({
 
       {/* Sumário interno da página (componente único da casa):
           só seções reais do nível atual, sem repetir as abas. */}
-      <SumarioInterno
-        className="-mt-4"
+      <SumarioRevista
+rotulo="Minha leitura"
         itens={[
           { id: 'ml-continuar', rotulo: 'Continuar' },
           ...(comPlanos
