@@ -7,6 +7,7 @@
  * daqui, e a prova scripts/check-livros-capitulos.ts confere estes
  * números e comportamentos direto nos dados reais.
  */
+import { abrirVersiculo, type DaletDestino } from '../core/destinos';
 import type { BiblicalTestament } from '../data/biblicalBooks';
 import {
   BIBLIOTECA_BOOKS,
@@ -124,4 +125,54 @@ export function sanearFiltrosLivros(
       ? categoriaValida.id
       : 'ALL';
   return { busca, testamento, categoria };
+}
+
+/* --- Página interna do livro (Lote 2, 22 dez 2026) --- */
+
+/** Livro anterior e próximo na ordem canônica (null nas pontas). */
+export function vizinhosDoLivro(
+  livro: BibliotecaBookEntry,
+  livros: readonly BibliotecaBookEntry[] = BIBLIOTECA_BOOKS,
+): { anterior: BibliotecaBookEntry | null; proximo: BibliotecaBookEntry | null } {
+  const indice = livros.findIndex((item) => item.id === livro.id);
+  if (indice < 0) return { anterior: null, proximo: null };
+  return {
+    anterior: indice > 0 ? livros[indice - 1] : null,
+    proximo: indice < livros.length - 1 ? livros[indice + 1] : null,
+  };
+}
+
+/** Capítulos reais do livro, do catálogo — nunca quantidade fixa. */
+export function capitulosDoLivro(livro: BibliotecaBookEntry): number[] {
+  return Array.from({ length: livro.chapters }, (_, i) => i + 1);
+}
+
+/**
+ * Contrato tipado livro → Leitor: livro, capítulo, versículo
+ * (quando houver) e tradução preservada, no destino que o Leitor
+ * já entende (`abrirVersiculo`). Capítulo fora do livro é
+ * limitado ao intervalo real e versículo inválido some — destino
+ * inventado nunca é navegação. Substitui a ponte antiga, que
+ * montava um item de ferramenta sem versículo nem tradução.
+ */
+export function destinoLeitorDoLivro(
+  livro: BibliotecaBookEntry,
+  capitulo: number,
+  traducao: 'ARC' | 'CVC',
+  versiculo?: number,
+): DaletDestino {
+  const capituloReal = Math.min(
+    Math.max(1, Math.trunc(capitulo) || 1),
+    livro.chapters,
+  );
+  const versiculoReal =
+    versiculo !== undefined && Number.isInteger(versiculo) && versiculo >= 1
+      ? versiculo
+      : undefined;
+  return abrirVersiculo(
+    livro.id,
+    capituloReal,
+    versiculoReal,
+    traducao === 'CVC' ? 'CVC' : 'ARC',
+  );
 }
