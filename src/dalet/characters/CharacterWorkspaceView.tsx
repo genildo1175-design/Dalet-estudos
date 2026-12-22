@@ -138,7 +138,7 @@ export function CharacterWorkspaceView({
   }, [initialDestino, destinoRequestNonce, provider]);
 
   return (
-    <div className="space-y-5">
+    <div className="mx-auto w-full max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6">
       {/* Padrão revista Genealogias (22 dez 2026). */}
       <SumarioRevista
         rotulo="DALET | PERSONAGENS"
