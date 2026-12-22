@@ -22,6 +22,7 @@ import { ReaderChapterHeader } from '../components/reader/ReaderChapterHeader';
 import { ReaderVerseList } from '../components/reader/ReaderVerseList';
 import { usePanelContext } from '../workspace/usePanelContext';
 import { useWorkspaceLeitor } from '../workspace/useWorkspaceLeitor';
+import { WORKSPACE_ALL_MODULES } from '../workspace/workspaceRegistro';
 import { WorkspaceArea } from '../workspace/WorkspaceArea';
 import { ReaderSheets } from '../components/reader/ReaderSheets';
 import {
@@ -359,11 +360,19 @@ export default function LeituraBiblicaModule({
   const studyModeEfetivo = recursos.workspace && studyMode;
   // Workspace do Modo Estudo: o arranjo atual fica salvo neste
   // aparelho e volta igual ao reiniciar; desligar não perde nada.
+  // Ferramenta pedida de Livros e capítulos (Lote 4): entra no
+  // ambiente existente, no painel que acompanha o principal.
+  const [ambienteToolRequest, setAmbienteToolRequest] = useState<{
+    moduleId: string;
+    nonce: number;
+  } | null>(null);
   const { config: workspaceConfig, setConfig: setWorkspaceConfig } =
     useWorkspaceLeitor({
       studyMode: studyModeEfetivo,
       studyToolRequest,
       clearStudyToolRequest: () => setStudyToolRequest(null),
+      ambienteToolRequest,
+      clearAmbienteToolRequest: () => setAmbienteToolRequest(null),
       contextVerseNumber: selectedVerseNumber ?? focusedVerseNumber ?? 1,
     });
   const [linkedWordKeys, setLinkedWordKeys] = useState<Set<string>>(
@@ -1700,6 +1709,25 @@ export default function LeituraBiblicaModule({
     const chapter = Math.min(alvo.chapter, book.chapters);
     if (alvo.tipo === 'versiculo') {
       handleSelectLocation(book, chapter, alvo.verse, alvo.edition);
+    } else if (alvo.tipo === 'ferramenta-estudo') {
+      handleSelectLocation(book, chapter, alvo.verse, alvo.edition);
+      // Só ferramenta real do registro abre no ambiente; id fora
+      // dele abre só o capítulo, sem inventar painel. Ligar o
+      // ambiente aqui é o toque explícito dele na ferramenta.
+      const registrada = WORKSPACE_ALL_MODULES.some(
+        (entry) => entry.id === alvo.ferramentaId,
+      );
+      if (registrada && !modoSimples && alvo.ferramentaId !== 'leitor') {
+        setStudyMode(true);
+        window.setTimeout(() => {
+          setAmbienteToolRequest({
+            moduleId: alvo.ferramentaId,
+            nonce: Date.now(),
+          });
+        }, 80);
+      } else if (registrada && !modoSimples) {
+        setStudyMode(true);
+      }
     } else {
       handleSelectLocation(book, chapter, alvo.verse);
       window.setTimeout(() => {
