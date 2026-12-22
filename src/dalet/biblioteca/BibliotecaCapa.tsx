@@ -1,21 +1,28 @@
 import { rotuloTemposPovo } from '../data/povosTextoCompleto';
-import { arteDaChave } from './bibliotecaCapas';
+import { FileiraCarrossel } from './FileiraCarrossel';
+import { arteDaChave, filtroCapa } from './bibliotecaCapas';
+import { srcDaArte } from './bibliotecaCapasImagens';
 import { rotuloMinutos, type BibliotecaItem } from './bibliotecaTipos';
 
 /**
- * Capa composta: arte em domínio público/licença aberta com título,
- * etiqueta e tempo de leitura em tipografia do Dalet por cima.
- * A variação muda corte e véu para itens da mesma arte não ficarem
- * idênticos. Sem arte (não deve acontecer), cai num fundo do tema.
+ * Capa composta no padrão escuro/dourado da aplicação: arte
+ * gerada da casa (ou, em Assírios/Mesopotâmia, arte arqueológica
+ * em licença aberta com filtro quente) sob véu escuro de oliva/
+ * marrom, moldura dourada fina e lombada, com título, etiqueta e
+ * tempo de leitura em tipografia do Dalet por cima. A variação
+ * muda o ângulo do véu e a altura do corte para itens da mesma
+ * arte não ficarem idênticos, sem mover o ponto focal horizontal
+ * registrado da arte (rosto/assunto nunca cortado). Sem arte
+ * (não deve acontecer), cai num fundo do tema.
  */
 
 const VEUS = [
-  'linear-gradient(180deg, rgba(12,14,10,0.18) 0%, rgba(12,14,10,0.55) 55%, rgba(12,14,10,0.88) 100%)',
-  'linear-gradient(165deg, rgba(43,33,24,0.25) 0%, rgba(43,33,24,0.62) 60%, rgba(24,18,12,0.9) 100%)',
-  'linear-gradient(195deg, rgba(20,36,32,0.22) 0%, rgba(20,36,32,0.6) 58%, rgba(10,20,18,0.9) 100%)',
-  'linear-gradient(180deg, rgba(30,20,36,0.2) 0%, rgba(30,20,36,0.58) 55%, rgba(16,10,22,0.9) 100%)',
-  'linear-gradient(170deg, rgba(54,26,18,0.22) 0%, rgba(54,26,18,0.6) 58%, rgba(30,14,10,0.9) 100%)',
-  'linear-gradient(190deg, rgba(16,26,44,0.22) 0%, rgba(16,26,44,0.6) 58%, rgba(8,14,26,0.9) 100%)',
+  'linear-gradient(180deg, rgba(16,18,11,0.16) 0%, rgba(16,18,11,0.52) 55%, rgba(12,13,8,0.9) 100%)',
+  'linear-gradient(165deg, rgba(43,33,18,0.22) 0%, rgba(43,33,18,0.58) 60%, rgba(24,18,10,0.92) 100%)',
+  'linear-gradient(195deg, rgba(24,32,18,0.2) 0%, rgba(24,32,18,0.56) 58%, rgba(13,17,10,0.92) 100%)',
+  'linear-gradient(180deg, rgba(36,28,16,0.18) 0%, rgba(36,28,16,0.55) 55%, rgba(20,15,9,0.92) 100%)',
+  'linear-gradient(170deg, rgba(48,32,16,0.2) 0%, rgba(48,32,16,0.57) 58%, rgba(27,18,10,0.92) 100%)',
+  'linear-gradient(190deg, rgba(20,24,14,0.2) 0%, rgba(20,24,14,0.57) 58%, rgba(11,13,8,0.92) 100%)',
 ];
 
 /**
@@ -36,14 +43,8 @@ export function rotuloTemposItem(item: BibliotecaItem): string {
   return rotuloMinutos(item.minutos);
 }
 
-const POSICOES = [
-  '50% 30%',
-  '50% 15%',
-  '35% 30%',
-  '65% 30%',
-  '50% 45%',
-  '50% 60%',
-];
+/** Altura do corte por variação; o x é o foco registrado da arte. */
+const POSICOES_Y = ['30%', '20%', '38%', '26%', '34%', '44%'];
 
 interface BibliotecaCapaProps {
   item: BibliotecaItem;
@@ -70,19 +71,22 @@ export function BibliotecaCapa({
   const variacao = item.variacao % VEUS.length;
   return (
     <span
-      className={`relative block shrink-0 overflow-hidden rounded-r-md rounded-l-[3px] shadow-md ring-1 ring-black/15 ${className}`}
+      className={`relative block shrink-0 overflow-hidden rounded-r-md rounded-l-[3px] shadow-md ring-1 ring-[#8a6d2f]/40 ${className}`}
       style={{ aspectRatio: '2 / 3', backgroundColor: 'var(--dalet-olive-900)' }}
     >
       {arte ? (
         <img
-          src={arte.arquivo}
+          src={srcDaArte(arte)}
           alt=""
           loading="lazy"
           decoding="async"
           width={400}
           height={600}
           className="absolute inset-0 h-full w-full object-cover"
-          style={{ objectPosition: POSICOES[variacao] }}
+          style={{
+            objectPosition: `${arte.focoX}% ${POSICOES_Y[variacao]}`,
+            filter: filtroCapa(arte),
+          }}
           onError={(e) => {
             e.currentTarget.style.display = 'none';
           }}
@@ -92,6 +96,11 @@ export function BibliotecaCapa({
         aria-hidden="true"
         className="absolute inset-0"
         style={{ background: VEUS[variacao] }}
+      />
+      {/* Moldura dourada fina, no padrão das artes da casa */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-[5px] rounded-r-[4px] rounded-l-[2px] border border-[#E4C77B]/35"
       />
       {/* Lombada */}
       <span
@@ -153,7 +162,7 @@ export function BibliotecaPrateleira({
           Ver tudo
         </button>
       </div>
-      <div className="dalet-prateleira-fileira -mx-4 flex gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
+      <FileiraCarrossel rotulo={titulo} className="-mx-4 sm:mx-0">
         {itens.map((item) => (
           <button
             key={item.id}
@@ -174,7 +183,7 @@ export function BibliotecaPrateleira({
             </span>
           </button>
         ))}
-      </div>
+      </FileiraCarrossel>
     </section>
   );
 }
