@@ -118,7 +118,7 @@ export function carregarIndiceLocal(): BuscaItemIndice[] {
         subtitulo: nota.reference
           ? `${nota.reference} · ${nota.body.replace(/\s+/g, ' ').slice(0, 110)}`
           : nota.body.replace(/\s+/g, ' ').slice(0, 130),
-        caminho: ['Minha Biblioteca', 'Anotações', nota.title],
+        caminho: ['Suas notas', 'Anotações', nota.title],
         destino: { moduleId: 'notas-estudo', destino: abrirNota(nota.id) },
         apelidos: `${nota.reference} ${nota.tags.join(' ')} caderno esboco sermao`,
         corpo: nota.body,
@@ -266,11 +266,10 @@ export function carregarIndiceLocal(): BuscaItemIndice[] {
         subtitulo: entrada.referencia
           ? `${entrada.referencia} · ${trechoCorpo || rotuloTipo}`
           : trechoCorpo || rotuloTipo,
-        caminho: [
-          'Minha Biblioteca',
-          entrada.tipo === 'favorito' ? 'Favoritos' : 'Anotações',
-          entrada.titulo,
-        ],
+        caminho:
+          entrada.tipo === 'favorito'
+            ? ['Biblioteca', 'Favoritos', entrada.titulo]
+            : ['Suas notas', 'Anotações', entrada.titulo],
         destino: { moduleId: 'notas-estudo', destino: abrirNota(entrada.id) },
         ...(entrada.origem === 'dalet_assistant_saved_studies_v1'
           ? { selo: 'Resposta de IA salva · não revisada' }
