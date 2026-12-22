@@ -57,6 +57,31 @@ check('faixa desliza dentro dela mesma, sem rolagem da página',
 check('seção ativa ausente volta para a primeira real',
   componente.includes('!itens.some((item) => item.id === ativa)'));
 check('sem itens, sem sumário morto', componente.includes('itens.length === 0'));
+/* Defeito relatado por Genildo em 22 dez 2026: rolar com o
+ * mouse e o texto voltar ao topo sozinho. Causa: o efeito da
+ * seção ativa chamava scrollIntoView no botão do sumário, e o
+ * navegador rolava a página para revelar a faixa no topo.
+ * Correção: rolar só a faixa na horizontal, nunca a página. */
+check('seção ativa rola só a faixa, nunca a página de volta ao topo',
+  !componente.includes("scrollIntoView({ block: 'nearest'") &&
+  componente.includes('faixa.scrollTo({ left:'));
+/* Print de Genildo em 22 dez 2026: dois "Sumário" na mesma
+ * página — o rótulo da barra das seis abas e o do sumário
+ * interno. Uma entrada por função: a barra superior é a
+ * navegação das abas (sem rótulo), "Sumário" fica só no
+ * sumário interno das seções. */
+const cascaBiblioteca = ler('src/dalet/modules/BibliotecaBiblicaModule.tsx');
+check('um sumário só: barra das abas sem rótulo Sumário, interno mantém',
+  !cascaBiblioteca.includes('mb-sumario-rotulo') &&
+  cascaBiblioteca.includes('aria-label="Seções da Biblioteca"') &&
+  componente.includes('aria-label="Sumário desta página"'));
+const linhaTempo = ler('src/dalet/linha-do-tempo/LinhaDoTempoView.tsx');
+const atlas = ler('src/dalet/atlas/SatelliteAtlasView.tsx');
+check('mesmo defeito fora da Biblioteca: faixa de eras sem scrollIntoView no chip',
+  !linhaTempo.includes("scrollIntoView({\n      block: 'nearest'") &&
+  !atlas.includes("scrollIntoView({\n      block: 'nearest'") &&
+  linhaTempo.includes('el.scrollTo({ left:') &&
+  atlas.includes('el.scrollTo({ left:'));
 
 /* --- Ler --- */
 check('Ler: Estante, Autores, Continuar lendo e Prateleiras reais',
