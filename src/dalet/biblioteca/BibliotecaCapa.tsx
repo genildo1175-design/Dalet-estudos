@@ -132,7 +132,6 @@ export function BibliotecaCapa({
 
 interface BibliotecaPrateleiraProps {
   titulo: string;
-  contagem: string;
   itens: BibliotecaItem[];
   onVerTudo: () => void;
   onAbrirItem: (item: BibliotecaItem) => void;
@@ -140,7 +139,6 @@ interface BibliotecaPrateleiraProps {
 
 export function BibliotecaPrateleira({
   titulo,
-  contagem,
   itens,
   onVerTudo,
   onAbrirItem,
@@ -152,7 +150,6 @@ export function BibliotecaPrateleira({
           <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">
             {titulo}
           </h3>
-          <p className="text-xs text-[var(--dalet-ink-muted)]">{contagem}</p>
         </div>
         <button
           type="button"
