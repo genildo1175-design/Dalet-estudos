@@ -89,6 +89,18 @@ export const DALET_MODULES: DaletModuleDefinition[] = [
     component: lazy(() => import('../modules/PodcastDaletModule')),
   },
   {
+    id: 'radio-dalet',
+    label: 'Rádio Dalet',
+    shortLabel: 'Rádio',
+    group: 'instrumentos',
+    description: 'Hinos instrumentais em sequência contínua pelo relógio, com crédito e licença na tela.',
+    iconName: 'headphones',
+    supportsContextPanel: false,
+    modos: ['estudo'],
+    defaultContextTitle: 'Rádio Dalet',
+    component: lazy(() => import('../modules/RadioDaletModule')),
+  },
+  {
     id: 'pesquisa-avancada',
     label: 'Pesquisa Avançada',
     shortLabel: 'Pesquisa',
