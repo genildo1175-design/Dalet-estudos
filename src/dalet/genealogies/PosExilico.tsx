@@ -392,7 +392,7 @@ export function PosExilico({
             As famílias que voltaram da Babilônia, os sacerdotes e levitas do
             serviço, os descendentes de Davi sem trono e quem não conseguiu
             comprovar a genealogia. Toque numa referência para ler o versículo
-            sem sair da revista.
+            
           </p>
         </div>
 
