@@ -123,10 +123,7 @@ function ReaderInterlinearSettings({
         ))}
       </div>
       <p className="mt-1.5 text-[11px] leading-snug text-[var(--dalet-ink-subtle)]">
-        Ordem do texto original ({testament === 'AT' ? 'MorphHB/WLC' : 'MorphGNT/SBLGNT'}).
-        O significado em português é o do verbete Strong (traduzido por IA,
-        não revisado), não a glosa exata da palavra neste versículo — a
-        tradução palavra por palavra alinhada ainda não está disponível.
+        Significado do verbete Strong, traduzido por IA e não revisado — não é a tradução exata desta palavra aqui.
         Toque num cartão para abrir a ficha.
       </p>
     </div>
