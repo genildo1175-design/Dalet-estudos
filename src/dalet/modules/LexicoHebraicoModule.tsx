@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { abrirVersiculo } from '../core/destinos';
 import { StudyContextBanner } from '../components/StudyContextBanner';
 import { HebrewLexiconView } from '../hebrew-lexicon/HebrewLexiconView';
 import type { HebrewLexiconHostBridge } from '../hebrew-lexicon/contracts';
@@ -57,14 +58,13 @@ export default function LexicoHebraicoModule({
         });
         onOpenContextPanel();
       },
-      openVerseInReader: ({
-        bookName,
+      openVerseInReader: ({ bookId, bookName,
         chapter,
         verse,
         hebrewWord,
         strongCode,
       }) => {
-        onNavigateModule('leitura-biblica');
+        onNavigateModule('leitura-biblica', abrirVersiculo(bookId, chapter, verse));
         onSelectTool({
           id: `lexico-hebraico-leitor-${bookName}-${chapter}-${verse}`,
           code: strongCode ?? 'LEX-HEB',
@@ -112,7 +112,15 @@ export default function LexicoHebraicoModule({
           context={incomingContext}
           onApplyTerm={(term) => setAppliedTerm(term)}
           onReturnToReader={() => {
-            onNavigateModule('leitura-biblica');
+            onNavigateModule(
+              'leitura-biblica',
+              abrirVersiculo(
+                incomingContext.bookId,
+                incomingContext.chapter,
+                incomingContext.verse,
+                incomingContext.translationId === 'CVC' ? 'CVC' : 'ARC',
+              ),
+            );
             onSelectTool({
               id: `return-reader-${incomingContext.handoffId}`,
               code: incomingContext.translationId,
