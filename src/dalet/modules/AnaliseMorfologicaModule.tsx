@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { abrirVersiculo } from '../core/destinos';
 import { MorphologyWorkspaceView } from '../morphology/MorphologyWorkspaceView';
 import type { MorphologyHostBridge } from '../morphology/contracts';
 import { createMorphologyProvider } from '../morphology/morphologyProvider';
@@ -67,8 +68,7 @@ export default function AnaliseMorfologicaModule({
         onOpenContextPanel();
         onNavigateModule(targetModule);
       },
-      openVerseInReader: ({
-        bookName,
+      openVerseInReader: ({ bookId, bookName,
         chapter,
         verse,
         surfaceForm,
@@ -89,7 +89,7 @@ export default function AnaliseMorfologicaModule({
           ],
         });
         onOpenContextPanel();
-        onNavigateModule('leitura-biblica');
+        onNavigateModule('leitura-biblica', abrirVersiculo(bookId, chapter, verse));
       },
     }),
     [onNavigateModule, onOpenContextPanel, onSelectTool],
