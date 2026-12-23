@@ -57,8 +57,7 @@ check('ligações contexto↔registro↔lugar↔material↔contexto resolvem de 
 
 check('imagem padrão da aplicação declarada como ilustração, sem foto sem licença',
   ARCHAEOLOGY_CONTEXT.every((e) => e.imageCredit.status === 'sem-foto') &&
-  ficha.includes('Ilustração padrão da aplicação') &&
-  ficha.includes('não é fotografia') &&
+  ficha.includes('Ilustração — não é fotografia de achado arqueológico') &&
   secao.includes('CONTEXT_IMAGES'));
 
 check('busca e filtros da Fase 1 cobrem o contexto histórico',
