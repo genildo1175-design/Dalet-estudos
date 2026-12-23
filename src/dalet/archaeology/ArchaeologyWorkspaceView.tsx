@@ -75,28 +75,6 @@ const RELATION_OPTIONS: Array<{ id: ArchaeologyRelationFilter; label: string }> 
   { id: 'contextual', label: 'Contextual' },
 ];
 
-/** Indicadores calculados do acervo real — nenhum número fictício. */
-function indicadoresDoAcervo() {
-  const catalogo = ARCHAEOLOGY_CATALOG;
-  const contar = (fn: (item: (typeof catalogo)[number]) => boolean) =>
-    catalogo.filter(fn).length;
-  return [
-    { rotulo: 'Registros documentados', valor: catalogo.length },
-    { rotulo: 'Inscrições', valor: contar((i) => i.category === 'inscricao') },
-    { rotulo: 'Manuscritos', valor: contar((i) => i.category === 'manuscrito') },
-    { rotulo: 'Monumentos e ruínas', valor: contar((i) => i.category === 'monumento' || i.category === 'ruina') },
-    { rotulo: 'Cerâmica, moeda e objetos', valor: contar((i) => ['ceramica', 'moeda', 'objeto'].includes(i.category)) },
-    { rotulo: 'Antigo Testamento', valor: contar((i) => i.testament === 'AT') },
-    { rotulo: 'Novo Testamento', valor: contar((i) => i.testament === 'NT') },
-    { rotulo: 'Com fotografia licenciada', valor: contar((i) => i.imageCredit.status === 'licenciada') },
-    { rotulo: 'Regiões', valor: ARCHAEOLOGY_GEOGRAPHY.filter((e) => e.kind === 'regiao').length },
-    { rotulo: 'Cidades', valor: ARCHAEOLOGY_GEOGRAPHY.filter((e) => e.kind === 'cidade').length },
-    { rotulo: 'Sítios arqueológicos', valor: ARCHAEOLOGY_GEOGRAPHY.filter((e) => e.kind === 'sitio').length },
-    { rotulo: 'Cultura material', valor: ARCHAEOLOGY_MATERIAL.length },
-    { rotulo: 'Contexto histórico', valor: ARCHAEOLOGY_CONTEXT.length },
-  ];
-}
-
 export function ArchaeologyWorkspaceView({
   provider,
   hostBridge,
@@ -231,7 +209,7 @@ export function ArchaeologyWorkspaceView({
         chamada="Inscrições, manuscritos, cerâmicas, moedas, monumentos e ruínas do mundo bíblico — evidência material, hipótese acadêmica e interpretação religiosa, cada uma no seu lugar."
         itens={[
           { id: 'arqueologia-visao', rotulo: 'Visão geral' },
-          { id: 'arqueologia-acervo', rotulo: 'Acervo e filtros' },
+          { id: 'arqueologia-acervo', rotulo: 'Achados e filtros' },
           { id: 'arqueologia-linha', rotulo: 'Linha histórica' },
           { id: 'arqueologia-catalogo', rotulo: 'Catálogo' },
           { id: 'arqueologia-geografia', rotulo: 'Geografia e cidades' },
@@ -244,7 +222,7 @@ export function ArchaeologyWorkspaceView({
         <BannerRevista
           imagem={IMG_JOSIAS}
           imagemAlt="Josias e o livro da Lei encontrado no templo"
-          selo="Acervo arqueológico e epigráfico"
+          selo="Arqueologia e inscrições"
           titulo="O que a terra guardou do mundo da Bíblia"
         />
       </div>
@@ -257,25 +235,12 @@ export function ArchaeologyWorkspaceView({
           <p className="max-w-3xl text-sm leading-relaxed text-[#5C6458] dark:text-[#C2C7C0]">
             A arqueologia bíblica estuda a cultura material do mundo das Escrituras —
             inscrições, manuscritos, cerâmica, moedas, monumentos e cidades escavadas.
-            Cada ficha separa evidência material, informação histórica, relação bíblica,
-            interpretação acadêmica, hipótese e limites do que se pode afirmar.
+            Evidência, hipótese e interpretação aparecem separadas em cada ficha.
           </p>
         </div>
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-[#E6E4DC] bg-[#E6E4DC] dark:border-[#323B36] dark:bg-[#323B36] sm:grid-cols-4">
-          {indicadoresDoAcervo().map((ind) => (
-            <div key={ind.rotulo} className="bg-white px-4 py-3 dark:bg-[#1D2320]">
-              <dd className="font-dalet-display text-2xl font-semibold tabular-nums text-[#2C3B24] dark:text-[#DFB85C]">
-                {ind.valor}
-              </dd>
-              <dt className="text-[11px] uppercase tracking-[0.12em] text-[#5C6458] dark:text-[#9AA39C]">
-                {ind.rotulo}
-              </dt>
-            </div>
-          ))}
-        </dl>
         <div className="space-y-2">
           <h3 className="text-xs font-mono uppercase tracking-[0.14em] text-[#5C6458] dark:text-[#9AA39C]">
-            Destaques do acervo
+            Destaques
           </h3>
           <div className="flex flex-wrap gap-1.5">
             {ARCHAEOLOGY_CATALOG.filter((i) => i.relationDegree === 'direto')
@@ -298,7 +263,7 @@ export function ArchaeologyWorkspaceView({
         className="scroll-mt-24 space-y-4 rounded-xl border border-[#E6E4DC] bg-white p-5 shadow-sm dark:border-[#323B36] dark:bg-[#1D2320] sm:p-6"
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="font-dalet-display text-2xl font-semibold text-[#1D2618] dark:text-[#F0EDE4]">Acervo e filtros</h2>
+          <h2 className="font-dalet-display text-2xl font-semibold text-[#1D2618] dark:text-[#F0EDE4]">Achados e filtros</h2>
           <div className="w-full lg:w-80">
             <label htmlFor="archaeology-search" className="sr-only">
               Pesquisar descoberta, local, museu ou livro bíblico
@@ -439,14 +404,7 @@ export function ArchaeologyWorkspaceView({
       <div id="arqueologia-catalogo" className="scroll-mt-24 space-y-5">
         <div className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5C6458] dark:text-[#C2C7C0]">
-            <p className="tabular-nums">
-              {isLoading
-                ? 'Carregando acervo arqueológico...'
-                : `Exibindo ${startIndex}–${endIndex} de ${result.total} descobertas`}
-            </p>
-            <p className="text-[11px] text-[#6B7267] dark:text-[#9AA39C]">
-              {result.fromCache ? 'Resultado salvo neste aparelho' : result.notice}
-            </p>
+            {isLoading ? <p>Carregando…</p> : <span />}
           </div>
 
           {result.items.length === 0 ? (
@@ -495,10 +453,6 @@ export function ArchaeologyWorkspaceView({
                       <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                         <div className="space-y-1.5">
                           <div className="flex items-center gap-1.5 text-[11px] text-[#5C6458] dark:text-[#9AA39C]">
-                            <span className="font-mono text-[#A6843E] dark:text-[#DFB85C]">
-                              {item.catalogCode}
-                            </span>
-                            <span aria-hidden="true">·</span>
                             <span>{item.categoryLabel}</span>
                             <span aria-hidden="true">·</span>
                             <span className="tabular-nums">{item.testament}</span>
@@ -585,7 +539,7 @@ export function ArchaeologyWorkspaceView({
           size="xl"
           subtitle={
             selectedArtifact
-              ? `${selectedArtifact.catalogCode} · ${selectedArtifact.categoryLabel}`
+              ? selectedArtifact.categoryLabel
               : undefined
           }
           title={selectedArtifact?.title}
@@ -642,19 +596,16 @@ export function ArchaeologyWorkspaceView({
         <div className="grid gap-4 text-sm leading-relaxed text-[#5C6458] dark:text-[#C2C7C0] sm:grid-cols-3">
           <p>
             <strong className="text-[#2C3B24] dark:text-[#F0EDE4]">Evidência antes de conclusão.</strong>{' '}
-            Cada registro distingue o objeto documentado, o que fontes antigas registram,
+            Cada ficha distingue o objeto documentado, o que fontes antigas registram,
             a relação com o texto bíblico e o que segue hipótese ou debate.
           </p>
           <p>
             <strong className="text-[#2C3B24] dark:text-[#F0EDE4]">Imagem com procedência.</strong>{' '}
-            Fotografia só entra com licença conferida e crédito na ficha. Sem licença
-            segura, a placa editorial declara a ausência — ilustração gerada nunca é
-            apresentada como foto do achado.
+            Fotografia com crédito na ficha; ilustração editorial nunca é apresentada como foto do achado.
           </p>
           <p>
             <strong className="text-[#2C3B24] dark:text-[#F0EDE4]">Fontes verificáveis.</strong>{' '}
-            As referências científicas de cada ficha são reais e conferíveis; datação
-            aproximada aparece como faixa, e controvérsia relevante não é escondida.
+            Referências de cada ficha para conferir; datação aproximada aparece como faixa.
           </p>
         </div>
       </section>
