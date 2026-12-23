@@ -51,7 +51,7 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
         note: 'Menção a cidades cananeias como Gezer no período inicial em Canaã',
       },
       {
-        bookId: 'jdg',
+        bookId: 'jui',
         bookName: 'Juízes',
         chapter: 5,
         verse: 11,
@@ -114,7 +114,7 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
         note: 'Promessa dinástica referente à "casa de Davi"',
       },
       {
-        bookId: '2ki',
+        bookId: '2re',
         bookName: '2 Reis',
         chapter: 8,
         verse: 28,
@@ -160,14 +160,14 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
       'Mostra como reinos vizinhos interpretavam vitórias e derrotas militares através de suas divindades nacionais (Quemós vs. YHWH), iluminando a teologia da história no Oriente Antigo.',
     biblicalReferences: [
       {
-        bookId: '2ki',
+        bookId: '2re',
         bookName: '2 Reis',
         chapter: 3,
         verse: 4,
         note: 'Tributo de Mesha, rei de Moabe, e sua rebelião contra Israel',
       },
       {
-        bookId: '1ki',
+        bookId: '1re',
         bookName: '1 Reis',
         chapter: 16,
         verse: 23,
@@ -213,15 +213,15 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
       'A inscrição não integra o texto bíblico de 2 Reis 10, mas contextualiza as pressões geopolíticas assírias que moldaram os oráculos proféticos do século VIII a.C.',
     biblicalReferences: [
       {
-        bookId: '2ki',
+        bookId: '2re',
         bookName: '2 Reis',
         chapter: 9,
         verse: 13,
         note: 'Ascensão de Jeú ao trono de Israel (c. 841 a.C.)',
       },
       {
-        bookId: 'hos',
-        bookName: 'Oseias',
+        bookId: 'ose',
+        bookName: 'Oséias',
         chapter: 1,
         verse: 4,
         note: 'Referência profética à casa de Jeú',
@@ -265,7 +265,7 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
       'A preservação milagrosa de Jerusalém é atribuída em 2 Reis 19 e Isaías 37 à intervenção divina, enquanto o registro assírio descreve o resultado em termos puramente tributários.',
     biblicalReferences: [
       {
-        bookId: '2ki',
+        bookId: '2re',
         bookName: '2 Reis',
         chapter: 18,
         verse: 13,
@@ -317,14 +317,14 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
       'Ilustra o preparo defensivo de Jerusalém narrado em 2 Crônicas 32, onde a fé em Deus convive com medidas de engenharia militar e abastecimento de água.',
     biblicalReferences: [
       {
-        bookId: '2ki',
+        bookId: '2re',
         bookName: '2 Reis',
         chapter: 20,
         verse: 20,
         note: 'Obra de Ezequias ao construir o açude e o aqueduto para a cidade',
       },
       {
-        bookId: '2ch',
+        bookId: '2cr',
         bookName: '2 Crônicas',
         chapter: 32,
         verse: 30,
@@ -421,14 +421,14 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
       'Para a teologia pós-exílica, a sobrevivência da casa real na Babilônia mantinha aberta a esperança messiânica associada à descendência de Davi.',
     biblicalReferences: [
       {
-        bookId: '2ki',
+        bookId: '2re',
         bookName: '2 Reis',
         chapter: 24,
         verse: 15,
         note: 'Deportação de Joaquim para a Babilônia em 597 a.C.',
       },
       {
-        bookId: '2ki',
+        bookId: '2re',
         bookName: '2 Reis',
         chapter: 25,
         verse: 27,
@@ -483,7 +483,7 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
       'Tradições bíblicas (Isaías 44–45; Esdras 1) interpretam a política imperial de Ciro como instrumento providencial de YHWH para o retorno de Judá.',
     biblicalReferences: [
       {
-        bookId: 'ezr',
+        bookId: 'esd',
         bookName: 'Esdras',
         chapter: 1,
         verse: 1,
@@ -542,7 +542,7 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
         note: 'Passagem citada no documento comunitário de Qumran (1QS) e nos Evangelhos',
       },
       {
-        bookId: 'luk',
+        bookId: 'luc',
         bookName: 'Lucas',
         chapter: 4,
         verse: 17,
@@ -597,14 +597,14 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
       'Corrobora a historicidade da figura política central no julgamento de Jesus, sem oferecer detalhes sobre o processo judicial narrado nos Evangelhos.',
     biblicalReferences: [
       {
-        bookId: 'luk',
+        bookId: 'luc',
         bookName: 'Lucas',
         chapter: 3,
         verse: 1,
         note: 'Sincronismo histórico mencionando Pôncio Pilatos como governador da Judeia',
       },
       {
-        bookId: 'jhn',
+        bookId: 'joa',
         bookName: 'João',
         chapter: 19,
         verse: 1,
@@ -649,7 +649,7 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
       'Demonstra o enraizamento cronológico concreto das narrativas de Atos no sistema administrativo do Império Romano.',
     biblicalReferences: [
       {
-        bookId: 'act',
+        bookId: 'ato',
         bookName: 'Atos',
         chapter: 18,
         verse: 12,
@@ -701,14 +701,14 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
       'A tradição eclesial venerou a ínsula octogonal bizantina como memória da casa de Simão Pedro e do ministério de Jesus na sinagoga de Cafarnaum.',
     biblicalReferences: [
       {
-        bookId: 'mrk',
+        bookId: 'mar',
         bookName: 'Marcos',
         chapter: 1,
         verse: 21,
         note: 'Ensino de Jesus na sinagoga de Cafarnaum',
       },
       {
-        bookId: 'mrk',
+        bookId: 'mar',
         bookName: 'Marcos',
         chapter: 2,
         verse: 1,
@@ -805,7 +805,7 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
       'Na leitura cristã e judaica, a destruição do Templo em 70 d.C. marca uma virada histórica decisiva (refletida nos discursos escatológicos sinóticos de Marcos 13 / Lucas 21).',
     biblicalReferences: [
       {
-        bookId: 'luk',
+        bookId: 'luc',
         bookName: 'Lucas',
         chapter: 21,
         verse: 20,
@@ -857,7 +857,7 @@ export const ARCHAEOLOGY_CATALOG: ArchaeologyArtifactRecord[] = [
       'Demonstra a rápida difusão geográfica dos escritos joaninos do Mediterrâneo Oriental até o Egito nas primeiras gerações cristãs.',
     biblicalReferences: [
       {
-        bookId: 'jhn',
+        bookId: 'joa',
         bookName: 'João',
         chapter: 18,
         verse: 37,
