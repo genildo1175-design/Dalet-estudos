@@ -18,9 +18,9 @@
  */
 
 export type DaletDestino =
-  | { tipo: 'versiculo'; bookId: string; chapter: number; verse?: number; edition: 'ARC' | 'CVC' }
+  | { tipo: 'versiculo'; bookId: string; chapter: number; verse?: number; edition?: 'ARC' | 'CVC' }
   | { tipo: 'comentario'; authorId: string; bookId: string; chapter: number; verse?: number }
-  | { tipo: 'ferramenta-estudo'; ferramentaId: string; bookId: string; chapter: number; verse?: number; edition: 'ARC' | 'CVC' }
+  | { tipo: 'ferramenta-estudo'; ferramentaId: string; bookId: string; chapter: number; verse?: number; edition?: 'ARC' | 'CVC' }
   | { tipo: 'strong'; code: string }
   | { tipo: 'busca'; termo: string }
   | { tipo: 'nota'; id: string }
@@ -50,19 +50,59 @@ export type DaletDestino =
   | { tipo: 'comparacao'; id: string }
   | { tipo: 'nome'; id: string };
 
+
+/**
+ * Códigos de livro fora do catálogo dos 66 (OSIS/inglês gravados em
+ * bases antigas, ex.: `jdg` por Juízes, `luk` por Lucas) traduzidos
+ * para o código canônico. Fonte única: destino bíblico nenhum sai
+ * daqui com código que o Leitor não reconhece — sem isto o Leitor
+ * recusava o destino e a pessoa caía em Gênesis (22 dez 2026).
+ */
+const CODIGOS_LIVRO_ALTERNATIVOS: Record<string, string> = {
+  rth: 'rut', jdg: 'jui', '1ki': '1re', '2ki': '2re', '1ch': '1cr',
+  '2ch': '2cr', ezr: 'esd', neh: 'nee', job: 'jo', psa: 'sal',
+  ecc: 'ecl', eccl: 'ecl', sng: 'can', son: 'can', ezk: 'eze',
+  hos: 'ose', jol: 'joe', obad: 'oba', mic: 'miq', nam: 'nau',
+  nah: 'nau', zep: 'sof', hag: 'age', zec: 'zac', matt: 'mat',
+  mrk: 'mar', luk: 'luc', jhn: 'joa', joh: 'joa', act: 'ato',
+  '1cor': '1co', '2cor': '2co', eph: 'efe', php: 'fil',
+  '1th': '1te', '2th': '2te', '1tim': '1ti', '2tim': '2ti',
+  phm: 'flm', jas: 'tia', '1pet': '1pe', '2pet': '2pe',
+  '1jn': '1jo', '2jn': '2jo', '3jn': '3jo', jude: 'jud', rev: 'apo',
+};
+
+/** Código canônico do livro no catálogo dos 66. */
+export function normalizarBookIdCanonico(bookId: string): string {
+  const limpo = bookId.trim().toLowerCase();
+  return CODIGOS_LIVRO_ALTERNATIVOS[limpo] ?? limpo;
+}
+
 /** Intenções de navegação: quem chama diz o que quer abrir, não o texto. */
 export const abrirVersiculo = (
   bookId: string,
   chapter: number,
   verse?: number,
-  edition: 'ARC' | 'CVC' = 'ARC',
-): DaletDestino => ({ tipo: 'versiculo', bookId, chapter, verse: verse || undefined, edition });
+  // Sem edição, o Leitor preserva a tradução que a pessoa está lendo.
+  edition?: 'ARC' | 'CVC',
+): DaletDestino => ({
+  tipo: 'versiculo',
+  bookId: normalizarBookIdCanonico(bookId),
+  chapter,
+  verse: verse || undefined,
+  edition,
+});
 export const abrirComentario = (
   authorId: string,
   bookId: string,
   chapter: number,
   verse?: number,
-): DaletDestino => ({ tipo: 'comentario', authorId, bookId, chapter, verse: verse || undefined });
+): DaletDestino => ({
+  tipo: 'comentario',
+  authorId,
+  bookId: normalizarBookIdCanonico(bookId),
+  chapter,
+  verse: verse || undefined,
+});
 /** Ferramenta do ambiente de estudo aberta a partir de um capítulo
  *  (Livros e capítulos, Lote 4): o id é o do registro de painéis
  *  (`ferramenta:…`/`catalogo:…`/`leitor`); quem recebe valida no
@@ -72,8 +112,15 @@ export const abrirFerramentaEstudo = (
   bookId: string,
   chapter: number,
   verse?: number,
-  edition: 'ARC' | 'CVC' = 'ARC',
-): DaletDestino => ({ tipo: 'ferramenta-estudo', ferramentaId, bookId, chapter, verse: verse || undefined, edition });
+  edition?: 'ARC' | 'CVC',
+): DaletDestino => ({
+  tipo: 'ferramenta-estudo',
+  ferramentaId,
+  bookId: normalizarBookIdCanonico(bookId),
+  chapter,
+  verse: verse || undefined,
+  edition,
+});
 export const abrirStrong = (code: string): DaletDestino => ({ tipo: 'strong', code });
 export const abrirBusca = (termo: string): DaletDestino => ({ tipo: 'busca', termo });
 export const abrirNota = (id: string): DaletDestino => ({ tipo: 'nota', id });
@@ -88,7 +135,13 @@ export const abrirComentarios = (
   bookId?: string,
   chapter?: number,
   verse?: number,
-): DaletDestino => ({ tipo: 'comentarios', authorId, bookId, chapter, verse });
+): DaletDestino => ({
+  tipo: 'comentarios',
+  authorId,
+  bookId: bookId ? normalizarBookIdCanonico(bookId) : undefined,
+  chapter,
+  verse,
+});
 export const abrirMinhaLeitura = (): DaletDestino => ({ tipo: 'minha-leitura' });
 export const abrirFavoritos = (): DaletDestino => ({ tipo: 'favoritos' });
 export const abrirHistorico = (): DaletDestino => ({ tipo: 'historico' });
@@ -114,11 +167,11 @@ export function encodeDestino(destino: DaletDestino | null | undefined): string 
   if (!destino) return null;
   switch (destino.tipo) {
     case 'versiculo':
-      return `ref:${destino.bookId}:${destino.chapter}:${destino.verse ?? 0}:${destino.edition}`;
+      return `ref:${normalizarBookIdCanonico(destino.bookId)}:${destino.chapter}:${destino.verse ?? 0}${destino.edition ? `:${destino.edition}` : ''}`;
     case 'comentario':
-      return `comentario:${destino.authorId}:${destino.bookId}:${destino.chapter}:${destino.verse ?? 0}`;
+      return `comentario:${destino.authorId}:${normalizarBookIdCanonico(destino.bookId)}:${destino.chapter}:${destino.verse ?? 0}`;
     case 'ferramenta-estudo':
-      return `ferramenta-estudo:${destino.ferramentaId.replace(':', '/')}:${destino.bookId}:${destino.chapter}:${destino.verse ?? 0}:${destino.edition}`;
+      return `ferramenta-estudo:${destino.ferramentaId.replace(':', '/')}:${normalizarBookIdCanonico(destino.bookId)}:${destino.chapter}:${destino.verse ?? 0}${destino.edition ? `:${destino.edition}` : ''}`;
     case 'strong': return `strong:${destino.code}`;
     case 'busca': return `q:${encodeURIComponent(destino.termo)}`;
     case 'nota': return `nota:${destino.id}`;
@@ -127,7 +180,7 @@ export function encodeDestino(destino: DaletDestino | null | undefined): string 
     case 'leitura': return destino.colecao ? `ler:${destino.colecao}` : 'ler';
     case 'livros': return 'livros';
     case 'comentarios':
-      return `comentarios:${destino.authorId ?? ''}:${destino.bookId ?? ''}:${destino.chapter ?? 0}:${destino.verse ?? 0}`;
+      return `comentarios:${destino.authorId ?? ''}:${destino.bookId ? normalizarBookIdCanonico(destino.bookId) : ''}:${destino.chapter ?? 0}:${destino.verse ?? 0}`;
     case 'minha-leitura': return 'minha-leitura';
     case 'favoritos': return 'favoritos';
     case 'historico': return 'historico';
@@ -182,7 +235,7 @@ export function decodeDestinoLegado(
       const chapter = inteiroPositivo(cap);
       if (!bookId || chapter === null) return null;
       const verse = Number(vers) || undefined;
-      return abrirVersiculo(bookId, chapter, verse, edicao === 'CVC' ? 'CVC' : 'ARC');
+      return abrirVersiculo(bookId, chapter, verse, edicao === 'CVC' ? 'CVC' : edicao === 'ARC' ? 'ARC' : undefined);
     }
     case 'comentario': {
       const [authorId, bookId, cap, vers] = resto.split(':');
@@ -196,7 +249,7 @@ export function decodeDestinoLegado(
       const chapter = inteiroPositivo(cap);
       if (!bookId || chapter === null) return null;
       if (!/^(leitor|(ferramenta|catalogo):[a-z-]+)$/.test(ferramentaId ?? '')) return null;
-      return abrirFerramentaEstudo(ferramentaId, bookId, chapter, Number(vers) || undefined, edicao === 'CVC' ? 'CVC' : 'ARC');
+      return abrirFerramentaEstudo(ferramentaId, bookId, chapter, Number(vers) || undefined, edicao === 'CVC' ? 'CVC' : edicao === 'ARC' ? 'ARC' : undefined);
     }
     case 'ferramenta-estudo': {
       const [ferramentaBruta, bookId, cap, vers, edicao] = resto.split(':');
@@ -204,7 +257,7 @@ export function decodeDestinoLegado(
       const chapter = inteiroPositivo(cap);
       if (!bookId || chapter === null) return null;
       if (!/^(leitor|(ferramenta|catalogo):[a-z-]+)$/.test(ferramentaId ?? '')) return null;
-      return abrirFerramentaEstudo(ferramentaId, bookId, chapter, Number(vers) || undefined, edicao === 'CVC' ? 'CVC' : 'ARC');
+      return abrirFerramentaEstudo(ferramentaId, bookId, chapter, Number(vers) || undefined, edicao === 'CVC' ? 'CVC' : edicao === 'ARC' ? 'ARC' : undefined);
     }
     case 'comentarios': {
       const [authorId, bookId, cap, vers] = resto.split(':');
