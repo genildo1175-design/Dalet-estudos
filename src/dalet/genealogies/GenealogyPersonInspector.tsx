@@ -204,7 +204,7 @@ export function GenealogyPersonInspector({
               ) : (
                 <span className="text-[#6B7267] dark:text-[#8A948D]">
                   {person.motherId === 'eva-ref'
-                    ? 'Eva (sem ficha própria nesta revista)'
+                    ? 'Eva (sem ficha própria)'
                     : 'Não informada no texto'}
                 </span>
               )}
