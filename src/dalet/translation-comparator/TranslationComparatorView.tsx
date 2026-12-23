@@ -452,7 +452,7 @@ export function TranslationComparatorView({
                 className="inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-3.5 py-1.5 text-xs font-medium text-[var(--dalet-on-olive)] hover:bg-[var(--dalet-olive-deep)]"
               >
                 <Download className="h-3.5 w-3.5" strokeWidth={1.75} />
-                <span>Exportar (.md)</span>
+                <span>Baixar lista</span>
               </button>
             </div>
         </div>
@@ -716,12 +716,6 @@ export function TranslationComparatorView({
             </div>
             <div className="flex items-center gap-2 font-mono text-[11px] tabular-nums text-[var(--dalet-text-subtle)]">
               <span>{slice.mainSegments.length} versão(ões)</span>
-              {slice.fromCache && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span>Cache local</span>
-                </>
-              )}
             </div>
           </div>
 
@@ -1136,7 +1130,7 @@ export function TranslationComparatorView({
                             >
                               {tok.renderingsByTranslation[tr.id] ?? (
                                 <span className="text-[11px] text-[var(--dalet-text-subtle)]">
-                                  Requer base licenciada
+                                  Sem licença para exibir
                                 </span>
                               )}
                             </td>
