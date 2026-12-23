@@ -2,8 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { SumarioRevista } from '../ui/SumarioRevista';
 import { abrirVersiculo } from '../core/destinos';
 import type { DaletModuleProps } from '../types/navigation';
-import capaMoody from '../../assets/images/podcast/capa-moody-bencao.webp';
-import capaMurray from '../../assets/images/podcast/capa-murray-amor.webp';
+import capaMoody from '../../assets/images/podcast/cartao-moody-perdao-v2.webp';
+import capaMurray from '../../assets/images/podcast/cartao-murray-amor-v2.webp';
+import {
+  READER_MUSIC_TRACKS,
+  READER_MUSIC_LICENSE_URL,
+  readerMusicCredit,
+} from '../services/readerMusicService';
 
 /**
  * Podcast do Dalet (23 dez 2026). Leituras narradas de textos
@@ -62,7 +67,7 @@ const EPISODIOS: Episodio[] = [
     duracaoSegundos: 698,
     chaveProgresso: 'dalet-podcast-progresso-murray-amor-v1',
     capa: capaMurray,
-    capaAlt: 'Ilustração: pomba branca sob luz dourada sobre Bíblia aberta, entre cortinas verdes',
+    capaAlt: 'Ilustração: Jesus ensinando os discípulos numa colina ao entardecer, pintura clássica verde e dourada',
     referencias: [
       { rotulo: 'João 15:9', bookId: 'joa', chapter: 15, verse: 9 },
       { rotulo: 'João 3:16', bookId: 'joa', chapter: 3, verse: 16 },
@@ -100,7 +105,7 @@ const EPISODIOS: Episodio[] = [
     duracaoSegundos: 626,
     chaveProgresso: 'dalet-podcast-progresso-v1',
     capa: capaMoody,
-    capaAlt: 'Ilustração: Bíblia aberta sob luz dourada, entre cortinas verdes',
+    capaAlt: 'Ilustração: o pai abraçando o filho que volta, ao amanhecer, pintura clássica verde e dourada',
     referencias: [
       { rotulo: 'Salmo 32:1', bookId: 'sal', chapter: 32, verse: 1 },
       { rotulo: 'Provérbios 28:13', bookId: 'pro', chapter: 28, verse: 13 },
@@ -121,7 +126,7 @@ function formatarTempo(segundos: number): string {
   return `${min}:${String(seg).padStart(2, '0')}`;
 }
 
-function PlayerEpisodio({ episodio }: { episodio: Episodio }) {
+function PlayerEpisodio({ episodio, aoTocar }: { episodio: Episodio; aoTocar: (id: string, tocando: boolean) => void }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [tocando, setTocando] = useState(false);
   const [posicao, setPosicao] = useState(0);
@@ -177,10 +182,11 @@ function PlayerEpisodio({ episodio }: { episodio: Episodio }) {
         ref={audioRef}
         src={episodio.audioSrc}
         preload="metadata"
-        onPlay={() => setTocando(true)}
-        onPause={() => setTocando(false)}
+        onPlay={() => { setTocando(true); aoTocar(episodio.id, true); }}
+        onPause={() => { setTocando(false); aoTocar(episodio.id, false); }}
         onEnded={() => {
           setTocando(false);
+          aoTocar(episodio.id, false);
           setPosicao(0);
           salvarProgresso(0);
         }}
@@ -252,7 +258,117 @@ function PlayerEpisodio({ episodio }: { episodio: Episodio }) {
   );
 }
 
-export default function PodcastDaletModule({ onNavigateModule }: DaletModuleProps) {
+
+/**
+ * Fundo musical instrumental do podcast (23 dez 2026, pedido de
+ * Genildo): faixas de Kevin MacLeod CC BY 4.0 já escolhidas para
+ * a leitura, desligado por padrão, volume baixo sob a voz,
+ * escolha salva no aparelho. Só toca junto com um episódio.
+ */
+const CHAVE_FUNDO = 'dalet-podcast-fundo-musical-v1';
+const VOLUME_FUNDO = 0.08;
+
+function FundoMusical({ episodioTocando }: { episodioTocando: boolean }) {
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [ligado, setLigado] = useState(false);
+  const [faixaId, setFaixaId] = useState(READER_MUSIC_TRACKS[0].id);
+
+  useEffect(() => {
+    try {
+      const salvo = JSON.parse(localStorage.getItem(CHAVE_FUNDO) ?? 'null') as
+        | { ligado?: boolean; faixaId?: string }
+        | null;
+      if (salvo) {
+        setLigado(salvo.ligado === true);
+        if (READER_MUSIC_TRACKS.some((t) => t.id === salvo.faixaId)) {
+          setFaixaId(salvo.faixaId as string);
+        }
+      }
+    } catch {
+      // sem armazenamento, fica desligado
+    }
+  }, []);
+
+  const salvar = (novoLigado: boolean, novaFaixa: string) => {
+    try {
+      localStorage.setItem(CHAVE_FUNDO, JSON.stringify({ ligado: novoLigado, faixaId: novaFaixa }));
+    } catch {
+      // preferência é conforto
+    }
+  };
+
+  const faixa = READER_MUSIC_TRACKS.find((t) => t.id === faixaId) ?? READER_MUSIC_TRACKS[0];
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.volume = VOLUME_FUNDO;
+    if (ligado && episodioTocando) {
+      void audio.play().catch(() => undefined);
+    } else {
+      audio.pause();
+    }
+  }, [ligado, episodioTocando, faixaId]);
+
+  return (
+    <div className="mt-6 rounded-2xl border border-black/10 bg-white/60 p-4 shadow-sm">
+      <audio
+        ref={audioRef}
+        src={`${import.meta.env.BASE_URL}musicas/${faixa.file}`}
+        loop
+        preload="none"
+      />
+      <div className="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          aria-pressed={ligado}
+          onClick={() => {
+            const novo = !ligado;
+            setLigado(novo);
+            salvar(novo, faixaId);
+          }}
+          className="rounded-full border border-black/15 px-5 py-2 text-sm font-semibold"
+        >
+          Fundo musical instrumental: {ligado ? 'ligado' : 'desligado'}
+        </button>
+        <label className="flex items-center gap-2 text-sm">
+          Faixa
+          <select
+            value={faixaId}
+            onChange={(e) => {
+              setFaixaId(e.target.value);
+              salvar(ligado, e.target.value);
+            }}
+            className="rounded-lg border border-black/15 bg-transparent px-2 py-1"
+          >
+            {READER_MUSIC_TRACKS.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.label}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <p className="mt-3 text-xs leading-relaxed">
+        {readerMusicCredit(faixa)}{' '}
+        <a href={READER_MUSIC_LICENSE_URL} target="_blank" rel="noreferrer" className="underline">
+          Licença CC BY 4.0
+        </a>
+        . Toca baixinho, sob a voz, só enquanto o episódio toca.
+      </p>
+    </div>
+  );
+}
+
+export default function PodcastDaletModule({ onNavigateModule, initialDestino, destinoRequestNonce }: DaletModuleProps) {
+  const [tocandoId, setTocandoId] = useState<string | null>(null);
+
+  // Cartão da inicial leva ao episódio exato.
+  useEffect(() => {
+    if (initialDestino?.tipo !== 'item-biblioteca') return;
+    const alvo = document.getElementById(`podcast-episodio-${initialDestino.id}`);
+    alvo?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [initialDestino, destinoRequestNonce]);
   return (
     <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-5 lg:px-6">
       <SumarioRevista
@@ -268,10 +384,12 @@ export default function PodcastDaletModule({ onNavigateModule }: DaletModuleProp
 
       <section id="podcast-episodios" className="py-8">
         <h2 className="dalet-serif text-3xl font-semibold">Episódios</h2>
+        <FundoMusical episodioTocando={tocandoId !== null} />
         {EPISODIOS.map((episodio) => (
           <article
             key={episodio.id}
-            className="mt-8 grid gap-6 border-t border-black/10 pt-8 first:mt-6 first:border-t-0 first:pt-0 md:grid-cols-[320px_1fr] md:items-start"
+            id={`podcast-episodio-${episodio.id}`}
+            className="mt-8 grid gap-6 border-t border-black/10 pt-8 first:mt-6 first:border-t-0 first:pt-0 md:grid-cols-[420px_1fr] md:items-start scroll-mt-28"
           >
             <img
               src={episodio.capa}
@@ -291,7 +409,7 @@ export default function PodcastDaletModule({ onNavigateModule }: DaletModuleProp
                 Duração {formatarTempo(episodio.duracaoSegundos)} · Narração por IA ·
                 Tradução por IA · não revisada
               </p>
-              <PlayerEpisodio episodio={episodio} />
+              <PlayerEpisodio episodio={episodio} aoTocar={(id, tocando) => setTocandoId(tocando ? id : null)} />
             </div>
           </article>
         ))}
