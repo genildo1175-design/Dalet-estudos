@@ -66,7 +66,7 @@ export function InvestigationDossierView({
         className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 text-center sm:p-5"
       >
         <p className="text-base font-semibold text-[var(--dalet-olive-950)]">
-          Consultando as bases e perguntando à IA…
+          Perguntando…
         </p>
         <p className="mt-1 text-[15px] leading-relaxed text-[var(--dalet-ink-muted)]">
           A IA lê primeiro as fontes Dalet. Isso leva alguns segundos.
@@ -137,7 +137,7 @@ export function InvestigationDossierView({
               <span className="text-[var(--dalet-ink-subtle)]">·</span>
               <span className="rounded-full border border-[var(--dalet-gold-300)] bg-[var(--dalet-gold-100)] px-2 py-0.5 normal-case tracking-normal text-[var(--dalet-gold-700)]">
                 {result.seal ??
-                  'Resposta gerada por IA a partir do acervo do Dalet · não revisada'}
+                  'Resposta gerada por IA · não revisada'}
               </span>
               {result.fromCache && (
                 <>
@@ -204,7 +204,7 @@ export function InvestigationDossierView({
             </p>
             <p className="mt-1 text-[15px] leading-relaxed text-[var(--dalet-ink)]">
               {result.insufficientDataNotice ||
-                'Não há dados completos no acervo para alguns detalhes; confira sempre no texto.'}
+                'O Dalet não cobre todos os detalhes; confira sempre no texto.'}
             </p>
           </div>
         )}
@@ -574,11 +574,8 @@ export function InvestigationDossierView({
         <div className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5 space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="text-[15px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-olive-950)]">
-              Fontes Consultadas &amp; Base Verificável
+              Fontes consultadas
             </h3>
-            <span className="font-mono text-[13px] tabular-nums text-[var(--dalet-ink-subtle)]">
-              {result.consultedSources.length + result.groundedSnippets.length} registros
-            </span>
           </div>
 
           <div className="space-y-2">
