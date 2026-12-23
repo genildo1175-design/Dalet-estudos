@@ -1,4 +1,5 @@
-import { abrirAnotacoes, abrirFavoritos, abrirLeitura } from '../core/destinos';
+import { abrirAnotacoes, abrirFavoritos, abrirLeitura, abrirVersiculo } from '../core/destinos';
+import { parseBibleReference } from '../core/bibleReference';
 import {
   Component, lazy, Suspense, useEffect, useMemo, useRef, useState,
   type FormEvent, type ReactNode,
@@ -487,7 +488,13 @@ export default function InicioModule({
   };
 
   const openVerse = (reference: string) => {
-    onNavigateModule('leitura-biblica');
+    const ref = parseBibleReference(reference);
+    onNavigateModule(
+      'leitura-biblica',
+      ref?.chapter
+        ? abrirVersiculo(ref.bookId, ref.chapter, ref.verse ?? undefined)
+        : undefined,
+    );
     onSelectTool({
       id: `inicio-verse-${Date.now()}`, code: reference, title: reference,
       category: 'Página inicial', summary: `Passagem ${reference} aberta a partir da página inicial.`,
