@@ -27,9 +27,9 @@ export interface CommentaryFichaInspectorProps {
 }
 
 const RIGHTS_LABEL: Record<CommentaryRightsStatus, string> = {
-  dominio_publico: 'Domínio Público · Síntese autorizada',
+  dominio_publico: 'Domínio público',
   licenca_aberta: 'Licença Aberta',
-  metadados_bibliograficos: 'Metadados Bibliográficos · Obra Protegida',
+  metadados_bibliograficos: 'Obra protegida — só a ficha, sem texto',
 };
 
 export function CommentaryFichaInspector({
@@ -64,7 +64,7 @@ export function CommentaryFichaInspector({
             Ficha Bibliográfica & Notas
           </p>
           <h3 className="dalet-serif mt-0.5 text-xl font-semibold text-[var(--dalet-text)]">
-            {entry ? entry.workTitle : 'Selecione uma obra no acervo'}
+            {entry ? entry.workTitle : 'Selecione uma obra'}
           </h3>
         </div>
 
@@ -131,7 +131,7 @@ export function CommentaryFichaInspector({
             </div>
             <div className="py-2">
               <dt className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--dalet-text-subtle)]">
-                Escopo Bíblico & Referência de Página
+                Passagem e páginas
               </dt>
               <dd className="mt-0.5 font-mono text-[var(--dalet-olive)] tabular-nums">
                 {entry.passageScopeLabel} — {entry.pageReference}
@@ -139,7 +139,7 @@ export function CommentaryFichaInspector({
             </div>
             <div className="py-2">
               <dt className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--dalet-text-subtle)]">
-                Enfoque Metodológico
+                Enfoque
               </dt>
               <dd className="mt-0.5 leading-relaxed text-[var(--dalet-text-muted)]">
                 {entry.methodologicalFocus}
@@ -147,7 +147,7 @@ export function CommentaryFichaInspector({
             </div>
             <div className="pt-2">
               <dt className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--dalet-text-subtle)]">
-                Síntese / Escopo Catalográfico
+                Resumo
               </dt>
               <dd className="mt-0.5 leading-relaxed text-[var(--dalet-text)]">
                 {entry.allowedSummary}
