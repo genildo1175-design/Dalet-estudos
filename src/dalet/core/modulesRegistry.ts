@@ -305,6 +305,18 @@ export const DALET_MODULES: DaletModuleDefinition[] = [
     component: lazy(() => import('../modules/AtlasBiblicoModule')),
   },
   {
+    id: 'mapas-biblicos',
+    label: 'Mapas Bíblicos',
+    shortLabel: 'Mapas',
+    group: 'instrumentos',
+    description: 'Coleção de doze mapas temáticos próprios, do mundo dos patriarcas ao Império Romano.',
+    iconName: 'map',
+    supportsContextPanel: false,
+    modos: ['estudo'],
+    defaultContextTitle: 'Mapas Bíblicos',
+    component: lazy(() => import('../modules/MapasBiblicosModule')),
+  },
+  {
     id: 'arqueologia-biblica',
     label: 'Arqueologia Bíblica',
     shortLabel: 'Arqueologia',
