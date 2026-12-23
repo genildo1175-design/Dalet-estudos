@@ -568,7 +568,7 @@ export function parseAmbientesStore(
       store: emptyAmbientesStore(),
       descartados: 0,
       avisos: [],
-      erro: 'Os ambientes salvos neste aparelho estão corrompidos. Nada foi apagado; você pode começar do zero no gerenciador.',
+      erro: 'Não consegui ler os ambientes salvos. Nada foi apagado; você pode começar do zero.',
     };
   }
   const migrated = migrateAmbientesRaw(parsed);
@@ -726,19 +726,19 @@ export function importAmbienteJson(
   try {
     parsed = JSON.parse(text);
   } catch {
-    return { erro: 'O arquivo não é um JSON válido.' };
+    return { erro: 'Este arquivo não é um ambiente do Dalet.' };
   }
   if (!isRecord(parsed) || parsed.formato !== WORKSPACE_AMBIENTE_FORMATO) {
     return { erro: 'O arquivo não é um ambiente exportado pelo Dalet.' };
   }
   if (parsed.versao !== WORKSPACE_AMBIENTES_VERSAO) {
     return {
-      erro: `Versão de formato não suportada (${String(parsed.versao)}). Nada foi importado.`,
+      erro: 'Este arquivo não pôde ser importado. Nada foi alterado.',
     };
   }
   const result = sanitizeEnvironment(parsed.ambiente, options);
   if (!result) {
-    return { erro: 'O ambiente do arquivo está inválido ou sem nome.' };
+    return { erro: 'Este arquivo não é um ambiente do Dalet.' };
   }
   const now = Date.now();
   return {
