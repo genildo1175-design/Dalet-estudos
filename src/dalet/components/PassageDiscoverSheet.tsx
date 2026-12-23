@@ -181,12 +181,7 @@ export function PassageDiscoverSheet({
                 Autoria e datas são as tradicionalmente atribuídas, com
                 aproximações onde a pesquisa não tem certeza.
               </p>
-            </>
-          ) : (
-            <p className="text-[var(--dalet-ink-muted)]">
-              A apresentação deste livro chega em breve.
-            </p>
-          )}
+            </> ) : null}
         </section>
 
         {/* Comentários clássicos da passagem, em acordeão por autor */}
@@ -260,9 +255,7 @@ export function PassageDiscoverSheet({
             </>
           ) : (
             <p className="text-[var(--dalet-ink-muted)]">
-              Ainda não há comentário clássico traduzido para esta passagem
-              no Dalet. Nem todo autor clássico comenta cada trecho
-              — onde nenhum cobre, nenhum comentário é inventado.
+              Sem comentário clássico para esta passagem.
             </p>
           )}
         </section>
@@ -362,13 +355,12 @@ export function PassageDiscoverSheet({
                 ))}
               </ul>
               <p className="text-xs text-[var(--dalet-ink-subtle)]">
-                {data.crossReferencesTotal} passagens ligadas a {reference} na
-                base de referências cruzadas. {CROSS_REFERENCES_ATTRIBUTION}
+                {data.crossReferencesTotal} passagens ligadas a {reference}. {CROSS_REFERENCES_ATTRIBUTION}
               </p>
             </>
           ) : (
             <p className="text-[var(--dalet-ink-muted)]">
-              Nenhuma passagem relacionada carregada agora.
+              Sem passagem relacionada.
             </p>
           )}
         </section>
