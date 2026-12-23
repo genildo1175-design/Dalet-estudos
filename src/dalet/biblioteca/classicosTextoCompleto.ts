@@ -8,17 +8,20 @@
  * Importar este registro NÃO baixa texto nenhum.
  *
  * Cobertura honesta: Andrew Murray, "Abide in Christ" (1882),
- * obra completa, as 31 meditações (lotes 1–4). O resumo atual
- * fica como aba Resumo; o texto completo entra ao lado, na aba
- * Texto completo.
+ * obra completa, as 31 meditações; D. L. Moody, os dois textos
+ * de "Short Talks" (1900) da prateleira, completos. O resumo
+ * atual fica como aba Resumo; o texto completo entra ao lado,
+ * na aba Texto completo.
  *
- * Fonte: edição Fleming H. Revell (Chicago/Nova York/Toronto,
- * 1895), original em domínio público, texto via Internet
- * Archive. Andrew Murray (1828–1917) morreu há mais de 70 anos:
- * original livre também no Brasil. Tradução nossa por IA, não
- * revisada; nenhuma tradução portuguesa moderna foi consultada.
- * Murray escreve na tradição devocional reformada de santidade
- * (vida de permanência e entrega total a Cristo).
+ * Fontes: edições Fleming H. Revell, originais em domínio
+ * público, texto via Internet Archive. Andrew Murray
+ * (1828–1917) e D. L. Moody (1837–1899) morreram há mais de
+ * 70 anos: originais livres também no Brasil. Tradução nossa
+ * por IA, não revisada; nenhuma tradução portuguesa moderna
+ * foi consultada. Murray escreve na tradição devocional
+ * reformada de santidade (vida de permanência e entrega total
+ * a Cristo); Moody, no evangelismo prático e direto das suas
+ * campanhas.
  */
 
 export interface ClassicoTextoCompletoMeta {
@@ -55,6 +58,22 @@ export const CLASSICOS_TEXTO_COMPLETO_METAS: ClassicoTextoCompletoMeta[] = [
     credito:
       'Andrew Murray (1828–1917), “Abide in Christ: Thoughts on the Blessed Life of Fellowship with the Son of God” (1882), edição Fleming H. Revell, 1895. Original em domínio público, texto via Internet Archive. Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada. Murray escreve na tradição devocional reformada de santidade: a vida cristã como permanência e entrega total a Cristo.',
   },
+  {
+    fonteId: 'moody-bencao-perdao',
+    cobertura: 'Texto completo · Short Talks (1900)',
+    palavras: 1462,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'D. L. Moody (1837–1899), “The Blessing of Sins Forgiven”, em “Short Talks”, edição Fleming H. Revell, 1900. Original em domínio público, texto via Internet Archive. Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada.',
+  },
+  {
+    fonteId: 'moody-sete-andares',
+    cobertura: 'Texto completo · Short Talks (1900)',
+    palavras: 3219,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'D. L. Moody (1837–1899), “The Seven Walks of Ephesians”, em “Short Talks”, edição Fleming H. Revell, 1900. Original em domínio público, texto via Internet Archive. Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada.',
+  },
 ];
 
 const CARREGADORES: Record<
@@ -62,6 +81,8 @@ const CARREGADORES: Record<
   () => Promise<{ default: ClassicoTextoCompleto }>
 > = {
   'murray-permanecer-cristo': () => import('./classicos/murrayPermanecer'),
+  'moody-bencao-perdao': () => import('./classicos/moodyBencaoPerdao'),
+  'moody-sete-andares': () => import('./classicos/moodySeteAndares'),
 };
 
 export function metaTextoCompletoClassico(
