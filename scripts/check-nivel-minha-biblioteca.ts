@@ -275,19 +275,17 @@ const seletor = readFileSync(
   'utf8',
 );
 check(
-  'seletor único declara as quatro telas e o selo deste aparelho',
+  'seletor único declara as quatro telas, sem bastidor de migração',
   seletor.includes('Nível da Minha Biblioteca') &&
     seletor.includes('Favoritos, Anotações, Minha leitura e') &&
-    seletor.includes('sem conta e sem') &&
-    seletor.includes('continua ao reabrir') &&
+    !seletor.includes('sem conta e sem') &&
     seletor.includes('aria-pressed') &&
     seletor.includes('min-h-[48px]') &&
     !seletor.includes('overflow-x-auto'),
 );
 check(
-  'aviso honesto quando a migração tinha níveis diferentes',
-  seletor.includes('Você tinha um nível diferente em cada tela') &&
-    seletor.includes('mantive o mais'),
+  'sem aviso de migração na tela',
+  !seletor.includes('Você tinha um nível diferente em cada tela'),
 );
 
 /* ---------- core e modo global intocados ---------- */
