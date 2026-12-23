@@ -64,9 +64,9 @@ export function LanguageItemDetailView({
       {item.isDemonstrativeSample && (
         <div className="rounded-md bg-[var(--dalet-surface-subtle)] border border-[var(--dalet-gold-300)]/80 px-4 py-3 text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
           <strong className="font-semibold text-[var(--dalet-gold-700)]">
-            Conteúdo de exemplo:
+            Exemplo:
           </strong>{' '}
-          exemplo exibido enquanto o acervo completo não está disponível.
+          exemplo.
         </div>
       )}
 
