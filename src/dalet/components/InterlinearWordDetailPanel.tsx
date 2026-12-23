@@ -125,7 +125,7 @@ export function InterlinearWordDetailPanel({
           <p className="text-sm font-medium text-[var(--dalet-olive-900)]">
             {token.portugueseText
               ? `Tradução alinhada: “${token.portugueseText}”`
-              : 'Tradução por palavra em português ainda não disponível.'}
+              : 'Sem tradução palavra por palavra em português.'}
           </p>
         </div>
 
@@ -194,11 +194,11 @@ export function InterlinearWordDetailPanel({
 
             <div className="space-y-1">
               <p className="text-xs font-medium text-[var(--dalet-ink-subtle)]">
-                Nota linguística estrutural
+                Nota linguística
               </p>
               <p className="text-[var(--dalet-ink-muted)] leading-relaxed">
                 {token.linguisticNotes ||
-                  'Nota linguística não disponível para este token.'}
+                  'Sem nota linguística para esta palavra.'}
               </p>
             </div>
 
