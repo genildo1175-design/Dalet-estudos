@@ -12,7 +12,6 @@ import {
   BookOpen,
   ChevronLeft,
   ChevronRight,
-  Database,
   History,
   Languages,
   Loader2,
@@ -220,7 +219,6 @@ export function ConcordanceView({
   const [response, setResponse] = useState<ConcordanceQueryResponse | null>(null);
   const [lastExecutedQuery, setLastExecutedQuery] = useState<ConcordanceQuery | null>(null);
   const [history, setHistory] = useState<ConcordanceHistoryItem[]>([]);
-  const [showAnatomySpecimen, setShowAnatomySpecimen] = useState(false);
 
   const isConfigured = useMemo(() => provider.isConfigured(), [provider]);
 
@@ -295,7 +293,7 @@ export function ConcordanceView({
             result.status === 'ready'
               ? `${result.totalOccurrences} ocorrências`
               : result.status === 'not_connected'
-                ? 'Aguardando conexão'
+                ? 'Não concluída'
                 : 'Erro na consulta';
 
           const entry: ConcordanceHistoryItem = {
@@ -484,7 +482,7 @@ export function ConcordanceView({
         <SumarioRevista
           rotulo="DALET | CONCORDÂNCIA BÍBLICA"
           titulo="DALET | CONCORDÂNCIA BÍBLICA"
-          chamada="Localize ocorrências exatas, expressões, lemas em hebraico ou grego e referências por livro, capítulo e versículo, com consulta paginada e resultados salvos neste aparelho."
+          chamada="Localize ocorrências exatas, expressões, lemas em hebraico ou grego e referências por livro, capítulo e versículo."
           itens={[
             { id: 'concordancia-busca', rotulo: 'Busca na concordância' },
             { id: 'concordancia-resultados', rotulo: 'Ocorrências' },
@@ -506,25 +504,10 @@ export function ConcordanceView({
               </h2>
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--dalet-text-muted)]">
                 Localize ocorrências exatas, expressões, lemas em hebraico ou grego e
-                referências por livro, capítulo e versículo com consulta paginada,
-                resultados salvos neste aparelho.
+                referências por livro, capítulo e versículo.
               </p>
             </div>
-          )}
-
-          <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--dalet-text-muted)]">
-            <span className="inline-flex items-center gap-1.5">
-              <Database className="h-3.5 w-3.5 text-[var(--dalet-olive)]" strokeWidth={1.75} />
-              {isConfigured
-                ? 'Texto bíblico disponível'
-                : 'Texto bíblico indisponível'}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span className="font-mono tabular-nums text-[var(--dalet-text-subtle)]">
-              {pageSize} por página
-            </span>
-          </div>
-        </div>
+          )}</div>
 
         {/* Modos de pesquisa */}
         <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Modo de concordância">
@@ -790,16 +773,6 @@ export function ConcordanceView({
                 <span className="text-[var(--dalet-text-muted)]">
                   {response.bookBreakdownCount} livro(s) nesta página
                 </span>
-                {response.fromCache && (
-                  <>
-                    <span aria-hidden="true" className="text-[var(--dalet-text-subtle)]">
-                      ·
-                    </span>
-                    <span className="font-mono text-[var(--dalet-gold)]">
-                      Cache local
-                    </span>
-                  </>
-                )}
               </div>
 
               {response.status === 'ready' && response.totalPages > 0 && (
@@ -817,9 +790,6 @@ export function ConcordanceView({
               <p className="mt-3 text-sm font-medium text-[var(--dalet-text)]">
                 Consultando o texto bíblico…
               </p>
-              <p className="mt-1 text-xs text-[var(--dalet-text-muted)]">
-                Carregando somente a página solicitada ({pageSize} registros).
-              </p>
             </div>
           )}
 
@@ -827,27 +797,12 @@ export function ConcordanceView({
           {!isLoading && !response && (
             <div className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6">
               <h3 className="dalet-serif text-lg font-semibold text-[var(--dalet-text)]">
-                Pronto para consulta de concordância
+                Buscar na concordância
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--dalet-text-muted)]">
-                Informe uma palavra, expressão, número Strong, termo em hebraico ou
-                grego, ou selecione um livro/capítulo acima para consultar o índice.
+                Informe uma palavra, expressão, número Strong ou termo em hebraico
+                ou grego.
               </p>
-              <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-[var(--dalet-border)] pt-4 text-xs text-[var(--dalet-text-subtle)]">
-                <span>Resultados por página, na ordem da Bíblia</span>
-                <span aria-hidden="true">·</span>
-                <span>Cache LRU em sessão</span>
-                <span aria-hidden="true">·</span>
-                <button
-                  type="button"
-                  onClick={() => setShowAnatomySpecimen((prev) => !prev)}
-                  className="font-medium text-[var(--dalet-olive)] underline-offset-4 hover:underline"
-                >
-                  {showAnatomySpecimen
-                    ? 'Ocultar modelo estrutural do resultado'
-                    : 'Inspecionar modelo estrutural do resultado'}
-                </button>
-              </div>
             </div>
           )}
 
@@ -856,14 +811,9 @@ export function ConcordanceView({
             <div className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--dalet-gold)]">
-                    {response.status === 'not_connected'
-                      ? 'Conexão de Banco Pendente'
-                      : 'Falha na Consulta'}
-                  </p>
                   <h3 className="dalet-serif mt-1 text-xl font-semibold text-[var(--dalet-text)]">
                     {response.status === 'not_connected'
-                      ? 'Texto bíblico indisponível no momento'
+                      ? 'Não consegui consultar agora'
                       : 'Não foi possível concluir a consulta'}
                   </h3>
                 </div>
@@ -872,37 +822,6 @@ export function ConcordanceView({
               <p className="mt-2 text-sm leading-relaxed text-[var(--dalet-text-muted)]">
                 {response.message}
               </p>
-
-              {lastExecutedQuery && (
-                <div className="mt-4 rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] p-3.5 text-xs">
-                  <p className="font-semibold text-[var(--dalet-text)]">
-                    Consulta preparada:
-                  </p>
-                  <p className="mt-1 font-mono text-[11px] text-[var(--dalet-text-muted)]">
-                    termo=&quot;{lastExecutedQuery.term || '—'}&quot; · modo=
-                    {lastExecutedQuery.matchMode} · testamento=
-                    {lastExecutedQuery.testament} · livro=
-                    {lastExecutedQuery.bookId} · ordenação=
-                    {lastExecutedQuery.sortBy} · limit={lastExecutedQuery.pageSize} ·
-                    offset={(lastExecutedQuery.page - 1) * lastExecutedQuery.pageSize}
-                  </p>
-                </div>
-              )}
-
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--dalet-border)] pt-4">
-                <span className="text-xs text-[var(--dalet-text-subtle)]">
-                  A consulta é registrada no histórico local para reexecução imediata assim que o banco estiver conectado.
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setShowAnatomySpecimen((prev) => !prev)}
-                  className="text-xs font-medium text-[var(--dalet-olive)] underline-offset-4 hover:underline"
-                >
-                  {showAnatomySpecimen
-                    ? 'Ocultar anatomia estrutural'
-                    : 'Visualizar anatomia estrutural do cartão'}
-                </button>
-              </div>
             </div>
           )}
 
@@ -982,84 +901,6 @@ export function ConcordanceView({
               </div>
             )}
 
-          {/* Espécime estrutural sem dados bíblicos inventados */}
-          {showAnatomySpecimen && (
-            <div className="rounded-lg border border-dashed border-[var(--dalet-border-strong)] bg-[var(--dalet-surface)] p-5">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--dalet-border)] pb-3">
-                <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--dalet-gold)]">
-                    Modelo Estrutural · Sem Dados Reais
-                  </span>
-                  <h4 className="dalet-serif text-lg font-semibold text-[var(--dalet-text)]">
-                    [Livro] [Cap.]:[Vers.] — Layout da Ocorrência
-                  </h4>
-                </div>
-                <span className="text-xs font-mono text-[var(--dalet-text-subtle)]">
-                  [Testamento] · [N ocorrências no livro]
-                </span>
-              </div>
-
-              <div className="mt-3 space-y-2.5 text-sm">
-                <p className="text-xs leading-relaxed text-[var(--dalet-text-subtle)]">
-                  <span className="mr-1.5 font-mono">v. anterior:</span>
-                  [Contexto do versículo imediatamente anterior recuperado na consulta indexada]
-                </p>
-
-                <p className="rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] px-3.5 py-2.5 leading-relaxed text-[var(--dalet-text)]">
-                  <span className="mr-1.5 font-mono text-xs font-semibold text-[var(--dalet-olive)]">
-                    v. alvo:
-                  </span>
-                  [Texto do versículo localizado com{' '}
-                  <mark className="rounded-[2px] bg-[var(--dalet-gold-100)] px-1 py-0.5 font-medium text-[var(--dalet-text)]">
-                    {term.trim() || 'termo destacado'}
-                  </mark>{' '}
-                  e vinculação morfológica]
-                </p>
-
-                <p className="text-xs leading-relaxed text-[var(--dalet-text-subtle)]">
-                  <span className="mr-1.5 font-mono">v. posterior:</span>
-                  [Contexto do versículo imediatamente posterior para continuidade de leitura]
-                </p>
-              </div>
-
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--dalet-border)] pt-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[11px] text-[var(--dalet-text-subtle)]">
-                    Strong vinculados:
-                  </span>
-                  {['H0000', 'G0000'].map((code) => (
-                    <button
-                      key={code}
-                      type="button"
-                      onClick={() =>
-                        hostBridge.openStrongEntry(code, 'Modelo Estrutural')
-                      }
-                      className="rounded border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] px-2 py-0.5 font-mono text-xs text-[var(--dalet-olive)] hover:border-[var(--dalet-olive)]"
-                    >
-                      {code}
-                    </button>
-                  ))}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    hostBridge.openVerseInReader({
-                      bookId: selectedBook?.id ?? books[0]?.id ?? 'gen',
-                      bookName: selectedBook?.name ?? books[0]?.name ?? 'Gênesis',
-                      chapter: Number.parseInt(chapterInput, 10) || 1,
-                      verse: Number.parseInt(verseInput, 10) || 1,
-                      strongCodes: [],
-                    })
-                  }
-                  className="inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] px-3 py-1.5 text-xs font-medium text-[var(--dalet-olive)] transition-colors hover:bg-[var(--dalet-olive)] hover:text-[var(--dalet-on-olive)]"
-                >
-                  <BookOpen className="h-3.5 w-3.5" strokeWidth={1.75} />
-                  <span>Abrir no Leitor Bíblico</span>
-                </button>
-              </div>
-            </div>
-          )}
         </div>
 
         {/* Coluna lateral: Histórico de pesquisas */}
@@ -1208,7 +1049,7 @@ function OccurrenceCard({
             </>
           ) : (
             <span className="text-[11px] text-[var(--dalet-text-subtle)]">
-              Sem vínculo Strong indexado neste registro
+              Sem número Strong
             </span>
           )}
         </div>
