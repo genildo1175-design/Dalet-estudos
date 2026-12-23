@@ -80,7 +80,7 @@ export function ReaderToolsMenu({
     {
       id: 'descobrir',
       label: 'Descobrir',
-      description: 'Buscar na Bíblia e no acervo',
+      description: 'Buscar na Bíblia',
       icon: 'compass',
       onClick: onOpenDiscover,
     },
