@@ -85,7 +85,7 @@ export const AUTORES_BIBLIOTECA: AutorBiblioteca[] = [
   {
     nome: 'Andrew Murray',
     anos: '1828–1917 · África do Sul',
-    chamada: 'Permanecer em Cristo, em texto completo chegando meditação a meditação.',
+    chamada: 'Permanecer em Cristo, em texto completo.',
     imagem: imgMurray,
     colecaoId: 'classicos',
     filtro: 'Andrew Murray',
@@ -167,7 +167,7 @@ export function BibliotecaAutores({
               key={autor.nome}
               type="button"
               onClick={abrir}
-              aria-label={`Abrir leituras de ${autor.nome}, ${total} ${total === 1 ? 'leitura' : 'leituras'}`}
+              aria-label={`Abrir leituras de ${autor.nome}`}
               className="group cursor-pointer overflow-hidden rounded-2xl bg-[var(--dalet-surface)] text-left shadow-sm ring-1 ring-[var(--dalet-border)] transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
             >
               <span className="block aspect-[16/10] overflow-hidden">
@@ -184,7 +184,7 @@ export function BibliotecaAutores({
               </span>
               <span className="block space-y-1 p-4">
                 <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--dalet-gold-700,#8a6d2f)]">
-                  {autor.anos} · {total} {total === 1 ? 'leitura' : 'leituras'}
+                  {autor.anos}
                 </span>
                 <span className="block font-dalet-display text-[21px] font-semibold leading-tight text-[var(--dalet-olive-950)]">
                   {autor.nome}
@@ -198,9 +198,7 @@ export function BibliotecaAutores({
         })}
       </div>
       <p className="text-center text-[11px] text-[var(--dalet-ink-muted)]">
-        Imagens geradas para o Dalet a partir de retratos em domínio público;
-        Nave e Easton, sem retrato livre conhecido, aparecem em cena de
-        trabalho sem rosto definido.
+Ilustrações a partir de retratos em domínio público; Nave e Easton sem retrato conhecido.
       </p>
     </section>
   );
