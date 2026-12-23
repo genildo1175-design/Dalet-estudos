@@ -182,7 +182,7 @@ function mapRpcItemToEntry(item: RpcLexiconItem): StrongLexicalEntry {
     item.lexicalSources?.[0]?.sourceName ??
     'Strong — Open Scriptures (domínio público)';
   const definition =
-    item.lexicalDefinitions?.[0] ?? 'Definição não disponível nesta edição.';
+    item.lexicalDefinitions?.[0] ?? 'Sem definição.';
   return {
     code,
     numericId: Number(code.slice(1)) || 0,
@@ -300,7 +300,7 @@ export function createStrongService(portal: DataPortal = dataPortal) {
         status: 'not_configured',
         error: new DataPortalError(
           'not_configured',
-          'Acervo indisponível no momento.',
+          'Não consegui carregar agora. Tente de novo.',
         ),
       };
     }
@@ -422,7 +422,7 @@ export function createStrongService(portal: DataPortal = dataPortal) {
       };
     }
     if (resultado.status === 'not_configured') {
-      throw new DataPortalError('not_configured', 'Acervo indisponível no momento.');
+      throw new DataPortalError('not_configured', 'Não consegui carregar agora. Tente de novo.');
     }
     if (resultado.status === 'absent') {
       throw new DataPortalError(
@@ -462,7 +462,7 @@ export function createStrongService(portal: DataPortal = dataPortal) {
       'strong_entries',
       params,
       {
-        notConfiguredMessage: 'Acervo indisponível no momento.',
+        notConfiguredMessage: 'Não consegui carregar agora. Tente de novo.',
         httpMessage: (status) => `O dicionário Strong não respondeu agora.`,
         // Cache só para quem pede, com validade declarada
         // (vitrine do Descobrir, 20 dez 2026).
