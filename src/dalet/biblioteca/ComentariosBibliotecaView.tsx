@@ -157,7 +157,7 @@ export function ComentariosBibliotecaView({
   const abrirNoLeitor = (bId: string, cap: number, ver?: number) => {
     props.onNavigateModule(
       'leitura-biblica',
-      abrirVersiculo(bId, cap, ver, 'ARC'),
+      abrirVersiculo(bId, cap, ver),
     );
   };
 
