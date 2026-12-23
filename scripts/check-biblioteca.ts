@@ -875,13 +875,10 @@ afirmar(
   lerFonte('src/dalet/biblioteca/bibliotecaCatalogo.ts').includes(
     "' texto completo'",
   ) &&
-    lerFonte('src/dalet/biblioteca/BibliotecaColecaoView.tsx').includes(
+    !lerFonte('src/dalet/biblioteca/BibliotecaColecaoView.tsx').includes(
       'texto completo: ${daColecao.filter',
-    ) &&
-    lerFonte('src/dalet/civilizations/CivilizationWorkspaceView.tsx').includes(
-      'coberturaTextoCompletoPovos(',
     ),
-  'catálogo busca texto completo e coberturas são calculadas',
+  'catálogo busca texto completo; contagem de cobertura fora da tela',
 );
 afirmar(
   lerFonte('src/dalet/modules/BibliotecaBiblicaModule.tsx').includes(
