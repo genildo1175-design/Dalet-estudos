@@ -1,4 +1,17 @@
 @import "tailwindcss";
+/* Fontes do padrão Dalet (ordem de Genildo, 22 dez 2026): as
+   fontes de todas as páginas seguem as da página inicial —
+   títulos Cormorant Garamond, texto Plus Jakarta Sans (ou Lora
+   no estilo confortável do Aa), código/números JetBrains Mono.
+   Sem isto, o font-serif/font-mono do Tailwind caía nas fontes
+   genéricas do navegador (Georgia/ui-monospace), fora do padrão
+   da inicial. O texto bíblico do Leitor tem família própria
+   (menu Aa) e não passa por aqui. */
+@theme {
+  --font-sans: var(--dalet-font-sans);
+  --font-serif: var(--dalet-font-display);
+  --font-mono: var(--dalet-font-mono);
+}
 /* `dark:` segue o tema — e também o modo da cor escolhida para o
    painel (data-dalet-panel-modo, 17 dez 2026): painel escuro em
    tema claro usa as variantes escuras, e painel claro em tema
