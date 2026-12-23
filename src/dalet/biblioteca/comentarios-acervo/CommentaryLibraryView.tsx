@@ -41,7 +41,7 @@ export interface CommentaryLibraryViewProps {
 }
 
 const CATEGORIES: Array<{ id: CommentaryCategoryId; label: string }> = [
-  { id: 'todos', label: 'Acervo Geral' },
+  { id: 'todos', label: 'Todas as obras' },
   { id: 'livro', label: 'Por livro' },
   { id: 'capitulo', label: 'Por capítulo' },
   { id: 'versiculo', label: 'Por versículo' },
@@ -57,7 +57,7 @@ const CATEGORIES: Array<{ id: CommentaryCategoryId; label: string }> = [
 const RIGHTS_SHORT_LABEL: Record<CommentaryRightsStatus, string> = {
   dominio_publico: 'Domínio Público',
   licenca_aberta: 'Licença Aberta',
-  metadados_bibliograficos: 'Metadados · Obra Protegida',
+  metadados_bibliograficos: 'Obra protegida — só a ficha',
 };
 
 const FAVORITES_STORAGE_KEY = 'dalet_commentary_favorites_v1';
@@ -316,7 +316,7 @@ export function CommentaryLibraryView({
   const handleDownloadBibliography = () => {
     if (!result) return;
     const lines = [
-      '# Bibliografia Catalogada — DALET ESTUDOS',
+      '# Bibliografia — DALET ESTUDOS',
       '',
       ...result.items.map(
         (i) => `- ${i.bibliographicCitation} [${RIGHTS_SHORT_LABEL[i.rightsStatus]}]`,
@@ -349,15 +349,6 @@ export function CommentaryLibraryView({
           <div className="max-w-3xl">
             <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold)]">
               Biblioteca
-            </p>
-            <h2 className="dalet-serif mt-1 text-2xl font-semibold text-[var(--dalet-text)]">
-              Biblioteca Acadêmica de Comentários & Referências
-            </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-[var(--dalet-text-muted)]">
-              Acervo estruturado por livro, capítulo, versículo, metodologia e
-              autores. Reúne sínteses de obras em Domínio Público e fichas
-              bibliográficas autorizadas de obras contemporâneas, com comparação
-              lado a lado, referências de página, favoritos e anotações.
             </p>
           </div>
 
@@ -541,7 +532,7 @@ export function CommentaryLibraryView({
               ) : (
                 <Search className="h-3.5 w-3.5" strokeWidth={1.75} />
               )}
-              <span>Consultar Acervo</span>
+              <span>Consultar</span>
             </button>
           </div>
         </form>
@@ -603,11 +594,6 @@ export function CommentaryLibraryView({
             </button>
           </div>
 
-          {result && (
-            <span className="font-mono text-xs tabular-nums text-[var(--dalet-text-subtle)]">
-              {result.totalItems} registro(s)
-            </span>
-          )}
         </div>
       </section>
 
@@ -620,7 +606,7 @@ export function CommentaryLibraryView({
                 Comparação de Comentários
               </p>
               <h3 className="dalet-serif text-xl font-semibold text-[var(--dalet-text)]">
-                Confronto Paralelo de Obras & Enfoques ({compareList.length}/3)
+                Comparar obras ({compareList.length}/3)
               </h3>
             </div>
 
@@ -637,9 +623,7 @@ export function CommentaryLibraryView({
 
           {compareList.length === 0 ? (
             <p className="text-xs leading-relaxed text-[var(--dalet-text-muted)]">
-              Clique em &ldquo;Comparar&rdquo; em até 3 obras do catálogo abaixo
-              para confrontar abordagem metodológica, referência de página,
-              estatuto autoral e síntese expositiva lado a lado.
+              Compare até 3 obras lado a lado.
             </p>
           ) : (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -717,7 +701,7 @@ export function CommentaryLibraryView({
                     Diretório de Autores & Pesquisadores
                   </h3>
                   <p className="mt-0.5 text-xs text-[var(--dalet-text-muted)]">
-                    Selecione um autor para filtrar suas obras e fichas no acervo.
+                    Selecione um autor para ver as obras dele.
                   </p>
                 </div>
 
@@ -772,10 +756,10 @@ export function CommentaryLibraryView({
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--dalet-border)] pb-3">
                   <div>
                     <h3 className="dalet-serif text-xl font-semibold text-[var(--dalet-text)]">
-                      Bibliografia Catalogada (Padrão Acadêmico)
+                      Bibliografia
                     </h3>
                     <p className="mt-0.5 text-xs text-[var(--dalet-text-muted)]">
-                      Referências bibliográficas completas com indicação de estatuto autoral.
+                      Referências das obras, com o aviso de direitos de cada uma.
                     </p>
                   </div>
 
@@ -798,7 +782,7 @@ export function CommentaryLibraryView({
                       className="inline-flex items-center gap-1.5 rounded border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-3 py-1.5 text-xs font-medium text-[var(--dalet-on-olive)] hover:bg-[var(--dalet-olive-deep)]"
                     >
                       <Download className="h-3.5 w-3.5" />
-                      <span>Exportar (.md)</span>
+                      <span>Baixar lista</span>
                     </button>
                   </div>
                 </div>
@@ -840,7 +824,7 @@ export function CommentaryLibraryView({
               <section className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 space-y-4">
                 <div className="border-b border-[var(--dalet-border)] pb-3">
                   <h3 className="dalet-serif text-xl font-semibold text-[var(--dalet-text)]">
-                    Catálogo de Comentários & Referências
+                    Comentários e referências
                   </h3>
                   <p className="mt-0.5 text-xs text-[var(--dalet-text-muted)]">
                     {result.notice}
