@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { abrirVersiculo } from '../core/destinos';
+import { parseBibleReference } from '../core/bibleReference';
 import { StrongEntryDetailView } from '../components/StrongEntryDetailView';
 import {
   loadPersistedValue,
@@ -310,7 +312,15 @@ export default function DicionarioStrongModule({
         'Integrado ao Leitor Bíblico via painel contextual.',
       ],
     });
-    onNavigateModule('leitura-biblica');
+    const ref = parseBibleReference(
+      `${occurrence.bookName} ${occurrence.chapter}:${occurrence.verse}`,
+    );
+    onNavigateModule(
+      'leitura-biblica',
+      ref?.chapter
+        ? abrirVersiculo(ref.bookId, ref.chapter, ref.verse ?? undefined)
+        : undefined,
+    );
   };
 
   return (
@@ -344,7 +354,15 @@ export default function DicionarioStrongModule({
             }
           }}
           onReturnToReader={() => {
-            onNavigateModule('leitura-biblica');
+            onNavigateModule(
+              'leitura-biblica',
+              abrirVersiculo(
+                incomingContext.bookId,
+                incomingContext.chapter,
+                incomingContext.verse,
+                incomingContext.translationId === 'CVC' ? 'CVC' : 'ARC',
+              ),
+            );
             onSelectTool({
               id: `return-reader-${incomingContext.handoffId}`,
               code: incomingContext.translationId,
