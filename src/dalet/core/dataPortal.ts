@@ -146,7 +146,7 @@ export function createDataPortal(deps: DataPortalDeps = {}) {
         status: 'not_configured',
         error: new DataPortalError(
           'not_configured',
-          'Acervo indisponível no momento.',
+          'Não consegui carregar agora. Tente de novo.',
         ),
       };
     }
@@ -238,7 +238,7 @@ export function createDataPortal(deps: DataPortalDeps = {}) {
         status: 'error',
         error: new DataPortalError(
           'invalid_response',
-          error instanceof Error ? error.message : 'Resposta inválida da base.',
+          error instanceof Error ? error.message : 'Não consegui carregar o texto agora. Tente de novo.',
           { status: response.status, cause: error },
         ),
       };
