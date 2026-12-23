@@ -15,7 +15,7 @@ import type {
 export const TRANSLATION_EDITIONS: TranslationEditionInfo[] = [
   {
     id: 'almeida-dp',
-    code: 'ACF-DP',
+    code: 'Almeida',
     name: 'Almeida Histórica (Domínio Público)',
     tradition: 'Equivalência formal clássica',
     year: 'Séc. XIX (DP)',
@@ -25,28 +25,28 @@ export const TRANSLATION_EDITIONS: TranslationEditionInfo[] = [
   },
   {
     id: 'literal-orig',
-    code: 'LIT-ORIG',
-    name: 'Literal Alinhada ao Original (Amostra)',
+    code: 'Literal',
+    name: 'Literal alinhada ao original (exemplo)',
     tradition: 'Fidelidade lexical e sintática ao TM/NA',
-    year: '2026 (Amostra)',
+    year: '',
     licenseType: 'licenca_aberta',
-    licenseLabel: 'Amostra Aberta DALET',
+    licenseLabel: 'Exemplo',
     hasLocalDemoText: true,
   },
   {
     id: 'equivalencia-demo',
-    code: 'EQV-DEMO',
-    name: 'Equivalência Funcional (Amostra)',
+    code: 'Funcional',
+    name: 'Equivalência funcional (exemplo)',
     tradition: 'Clareza semântica contemporânea',
-    year: '2026 (Amostra)',
+    year: '',
     licenseType: 'licenca_aberta',
-    licenseLabel: 'Amostra Aberta DALET',
+    licenseLabel: 'Exemplo',
     hasLocalDemoText: true,
   },
   {
     id: 'nvi-licenciada',
-    code: 'NVI-PT',
-    name: 'Nova Versão Internacional (Catálogo)',
+    code: 'NVI',
+    name: 'Nova Versão Internacional',
     tradition: 'Equivalência equilibrada (Biblica)',
     year: '2000',
     licenseType: 'licenca_restrita_catalogo',
@@ -55,8 +55,8 @@ export const TRANSLATION_EDITIONS: TranslationEditionInfo[] = [
   },
   {
     id: 'ara-licenciada',
-    code: 'ARA-SBB',
-    name: 'Almeida Revista e Atualizada (Catálogo)',
+    code: 'ARA',
+    name: 'Almeida Revista e Atualizada',
     tradition: 'Equivalência formal revisada (SBB)',
     year: '1993',
     licenseType: 'licenca_restrita_catalogo',
@@ -520,7 +520,7 @@ function buildSegmentsForVerse(
         licenseLabel: edition.licenseLabel,
         text: null,
         unavailableReason:
-          'Edição protegida por direitos autorais, ainda não disponível no Dalet.',
+          'Edição protegida; sem licença para exibir no Dalet.',
         isDemonstrative: false,
       };
     }
@@ -533,7 +533,7 @@ function buildSegmentsForVerse(
         translationName: edition.name,
         licenseLabel: edition.licenseLabel,
         text: null,
-        unavailableReason: `Sem texto de exemplo para ${book.name} ${chapter}:${verseNumber}. Experimente João 1:1, Gênesis 1:1, Salmos 23:1 ou Romanos 5:1.`,
+        unavailableReason: `Sem texto para ${book.name} ${chapter}:${verseNumber} nesta tradução.`,
         isDemonstrative: false,
       };
     }
@@ -666,8 +666,8 @@ export function createTranslationComparatorProvider(): TranslationComparatorProv
         fromCache: false,
         supabaseConnected: supabaseConfigured,
         notice: hasVerseDemo
-          ? 'Trecho de exemplo, com traduções em domínio público ou abertas.'
-          : 'Sem texto disponível para este versículo; nenhuma tradução foi inventada. Experimente João 1:1, Gênesis 1:1, Salmos 23:1 ou Romanos 5:1.',
+          ? 'Exemplo.'
+          : 'Sem texto para este versículo.',
       };
 
       cache.set(query, slice);
