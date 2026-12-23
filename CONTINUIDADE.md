@@ -9379,3 +9379,13 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Prova:** `scripts/check-podcast.ts` atualizada (cartões lado a lado, episódio exato, progresso na vitrine, Palavra de hoje à direita, fundo musical desligado/crédito/volume). Sem prova na web/celular de Genildo: visual, toque e som são teste dele.
 - **Plano de volta:** não publicar; ou restaurar os arquivos alterados a partir do estado publicado `5a7e670` e apagar as duas artes novas (a chave do fundo musical no aparelho é inofensiva se ficar).
 - **Próximo passo:** aprovação de Genildo para publicar só esta etapa; silêncio não é autorização. App: https://dalet-estudos.vercel.app/
+
+## Rádio Dalet com uma faixa, LOCAL, aguardando aprovação de Genildo (23 dez 2026)
+
+- Genildo pediu preparar a Rádio Dalet no app, sem publicar, só com a música "O Come All Ye Faithful", de Scott Buckley, ouvida e aprovada por ele. **Nada publicado:** sem envio ao GitHub, sem deploy, sem SQL. Publicação exige aprovação própria depois do resumo; o áudio novo sobe primeiro pela página do GitHub, só depois o texto.
+- **Faixa única:** arranjo orquestral do hino clássico, 2 min 26 s, `public/radio/scott-buckley-o-come-all-ye-faithful.mp3` (5,6 MB), licença CC BY 4.0 conferida na página oficial do autor, crédito completo e link da licença visíveis na tela. Grade pelo relógio: quem entra no mesmo horário ouve o mesmo ponto, em sequência contínua.
+- **Página DALET | RÁDIO** no padrão Genealogias: sumário escuro com tela de títulos (Tocando agora · Grade · Crédito e licença, títulos idênticos nas seções), margem única, uma rolagem só, sem bastidores. Tocar/pausar, posição na faixa, a seguir e grade. Entrada única no menu Ouvir, ao lado do Podcast, sem duplicar player. Só no Modo Estudo nesta etapa; levar ao Modo Simples é decisão de Genildo.
+- **Arquivos exatos desta etapa:** novos `src/dalet/modules/RadioDaletModule.tsx`, `scripts/check-radio.ts` e o áudio acima; alterados `src/dalet/core/navigation.ts`, `src/dalet/core/modulesRegistry.ts`, `src/dalet/core/navigationMenuData.ts`, `scripts/check-modo-app.ts` (36 módulos), `package.json` e este registro.
+- **Prova:** `scripts/check-radio.ts` nova e `npm run check` inteiro verde localmente. Sem prova na web/celular de Genildo: som, toque e entrada no ponto do relógio são teste dele.
+- **Plano de volta:** não publicar; ou apagar módulo, prova e áudio novos e restaurar os alterados.
+- **Próximo passo:** aprovação de Genildo para publicar só esta etapa; silêncio não é autorização. App: https://dalet-estudos.vercel.app/
