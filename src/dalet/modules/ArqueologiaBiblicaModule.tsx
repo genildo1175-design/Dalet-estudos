@@ -3,7 +3,7 @@ import { ArchaeologyWorkspaceView } from '../archaeology/ArchaeologyWorkspaceVie
 import { createArchaeologyProvider } from '../archaeology/archaeologyProvider';
 import type { ArchaeologyHostBridge } from '../archaeology/contracts';
 import type { DaletModuleProps } from '../types/navigation';
-import { abrirCidade, abrirPorId } from '../core/destinos';
+import { abrirCidade, abrirPorId, abrirVersiculo } from '../core/destinos';
 
 /**
  * Adaptador fino do micronúcleo independente Arqueologia Bíblica.
@@ -20,7 +20,7 @@ export default function ArqueologiaBiblicaModule({
 
   const hostBridge = useMemo<ArchaeologyHostBridge>(
     () => ({
-      openVerseInReader: ({ bookName, chapter, verse, artifactTitle }) => {
+      openVerseInReader: ({ bookId, bookName, chapter, verse, artifactTitle }) => {
         onSelectTool({
           id: `arq-ref-${bookName}-${chapter}-${verse}`,
           code: 'ARQ-REF',
@@ -36,7 +36,7 @@ export default function ArqueologiaBiblicaModule({
           ],
         });
         onOpenContextPanel();
-        onNavigateModule('leitura-biblica');
+        onNavigateModule('leitura-biblica', abrirVersiculo(bookId, chapter, verse));
       },
       openInAtlas: (destino) => {
         onNavigateModule(
