@@ -56,9 +56,11 @@ export function ContextualPanel({
           <>
             <div className="space-y-3 pb-5 border-b border-[var(--dalet-border)]">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-dalet-mono text-xs text-[var(--dalet-gold-700)]">
-                  {selectedTool.code}
-                </span>
+                {!/^INS-/.test(selectedTool.code) && selectedTool.code !== selectedTool.category.toUpperCase() && (
+                  <span className="font-dalet-mono text-xs text-[var(--dalet-gold-700)]">
+                    {selectedTool.code}
+                  </span>
+                )}
                 <span className="text-xs text-[var(--dalet-ink-subtle)]">
                   {selectedTool.category}
                 </span>
@@ -73,6 +75,7 @@ export function ContextualPanel({
               </p>
             </div>
 
+            {selectedTool.contextNotes.length > 0 && (
             <div className="space-y-3">
               <h4 className="text-xs font-semibold tracking-[0.04em] text-[var(--dalet-olive-900)]">
                 Sobre esta ferramenta
@@ -92,6 +95,7 @@ export function ContextualPanel({
                 ))}
               </ul>
             </div>
+            )}
           </>
         ) : (
           <div className="space-y-5">
