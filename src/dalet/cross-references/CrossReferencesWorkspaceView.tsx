@@ -632,12 +632,6 @@ export function CrossReferencesWorkspaceView({
                   <span>
                     Página {result.page} de {result.totalPages}
                   </span>
-                  {result.fromCache && (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <span>Cache local</span>
-                    </>
-                  )}
                 </div>
               </div>
 
@@ -834,7 +828,7 @@ export function CrossReferencesWorkspaceView({
 
                 <div className="rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] p-3">
                   <h4 className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--dalet-gold)]">
-                    Distinção Metodológica
+                    Evidência e hipótese
                   </h4>
                   <p className="mt-1 leading-relaxed text-[var(--dalet-text-muted)]">
                     {selectedConnection.methodologicalNote}
