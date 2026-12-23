@@ -220,28 +220,74 @@ function CarrosselInicio({ rotulo, children }: { rotulo: string; children: React
       setPodeVoltar(trilho.scrollLeft > 1);
       setPodeAvancar(trilho.scrollLeft < maximo - 1);
     };
+    // Alvo acumulado + aproximação suave por quadro (23 dez 2026,
+    // relato de Genildo: alguns carrosséis não giravam). O encaixe
+    // (scroll-snap) puxava giros curtos de volta, como já corrigido
+    // na aba Ler: desliga durante o giro e religa ao parar. O passo
+    // é curto e amortecido, sem movimento extravagante; nas pontas
+    // a rodinha volta para a página.
+    let alvo: number | null = null;
+    let quadro = 0;
+    let restaurarSnap: number | undefined;
+    const movimentoReduzido = () =>
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const aproximar = () => {
+      quadro = 0;
+      if (alvo === null) return;
+      const distancia = alvo - trilho.scrollLeft;
+      if (Math.abs(distancia) < 0.5) {
+        trilho.scrollLeft = alvo;
+        alvo = null;
+        return;
+      }
+      trilho.scrollLeft += distancia * 0.18;
+      quadro = window.requestAnimationFrame(aproximar);
+    };
     const aoRodarRodinha = (evento: WheelEvent) => {
       const delta = decidirRolagemCarrossel({
         deltaX: evento.deltaX,
         deltaY: evento.deltaY,
         deltaMode: evento.deltaMode,
         ctrlKey: evento.ctrlKey,
-        scrollLeft: trilho.scrollLeft,
+        scrollLeft: alvo ?? trilho.scrollLeft,
         scrollWidth: trilho.scrollWidth,
         clientWidth: trilho.clientWidth,
       });
       if (delta === null) return;
       evento.preventDefault();
-      trilho.scrollLeft += delta;
+      trilho.style.scrollSnapType = 'none';
+      window.clearTimeout(restaurarSnap);
+      restaurarSnap = window.setTimeout(() => {
+        trilho.style.scrollSnapType = '';
+      }, 220);
+      const maximo = trilho.scrollWidth - trilho.clientWidth;
+      alvo = Math.min(maximo, Math.max(0, (alvo ?? trilho.scrollLeft) + delta));
+      if (movimentoReduzido()) {
+        trilho.scrollLeft = alvo;
+        alvo = null;
+        return;
+      }
+      if (!quadro) quadro = window.requestAnimationFrame(aproximar);
+    };
+    const cancelarSuavidade = () => {
+      alvo = null;
+      if (quadro) window.cancelAnimationFrame(quadro);
+      quadro = 0;
     };
     atualizarSetas();
     trilho.addEventListener('wheel', aoRodarRodinha, { passive: false });
     trilho.addEventListener('scroll', atualizarSetas, { passive: true });
+    trilho.addEventListener('pointerdown', cancelarSuavidade);
+    trilho.addEventListener('touchstart', cancelarSuavidade, { passive: true });
     window.addEventListener('resize', atualizarSetas);
     return () => {
       trilho.removeEventListener('wheel', aoRodarRodinha);
       trilho.removeEventListener('scroll', atualizarSetas);
+      trilho.removeEventListener('pointerdown', cancelarSuavidade);
+      trilho.removeEventListener('touchstart', cancelarSuavidade);
       window.removeEventListener('resize', atualizarSetas);
+      cancelarSuavidade();
+      window.clearTimeout(restaurarSnap);
     };
   }, [children]);
 
@@ -262,7 +308,14 @@ function CarrosselInicio({ rotulo, children }: { rotulo: string; children: React
           <ChevronRight aria-hidden="true" className="h-5 w-5" />
         </button>
       </div>
-      <div ref={trilhoRef} role="region" aria-label={`Carrossel ${rotulo}`} className="dalet-home-carrossel flex gap-3.5 overflow-x-auto pb-2">
+      <div ref={trilhoRef} role="region" aria-label={`Carrossel ${rotulo}`} tabIndex={0}
+        onKeyDown={(evento) => {
+          if (evento.key === 'ArrowRight' || evento.key === 'ArrowLeft') {
+            evento.preventDefault();
+            andar(evento.key === 'ArrowRight' ? 1 : -1);
+          }
+        }}
+        className="dalet-home-carrossel flex gap-3.5 overflow-x-auto pb-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C69B3A]">
         {children}
       </div>
     </div>
