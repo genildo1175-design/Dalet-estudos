@@ -28,7 +28,8 @@ check('selo de narração e tradução por IA não revisada',
 check('progresso salvo no aparelho, um por episódio',
   pagina.includes('dalet-podcast-progresso-v1') &&
   pagina.includes('dalet-podcast-progresso-murray-amor-v1'));
-check('player com velocidade e busca', pagina.includes('playbackRate') && pagina.includes('type="range"'));
+const player = readFileSync('src/dalet/player/PlayerDalet.tsx', 'utf8');
+check('player modular com velocidade, busca, anterior e próxima', pagina.includes('PlayerDalet') && player.includes('playbackRate') && player.includes('type="range"') && player.includes('Anterior') && player.includes('Próxima') && player.includes('Surround'));
 check('sem bastidores na tela',
   !/piloto|em breve|em preparação|próximos episódios/i.test(
     pagina.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, ''),
