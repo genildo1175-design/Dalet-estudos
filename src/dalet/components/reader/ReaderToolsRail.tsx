@@ -98,7 +98,7 @@ export function buildReaderToolItems(
       icon: 'star',
       disabled: !livingVerseAvailable,
       disabledReason:
-        'Ainda não há esboço/estudo clássico com este versículo como texto-base',
+        'Sem esboço para este versículo',
     },
     {
       id: 'ate-onde-vai',
