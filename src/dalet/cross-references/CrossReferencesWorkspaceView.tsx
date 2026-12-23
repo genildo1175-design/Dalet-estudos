@@ -300,7 +300,7 @@ export function CrossReferencesWorkspaceView({
     <div
       className={
         aberturaRevista
-          ? 'mx-auto w-full max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6 min-w-0 overflow-x-hidden pb-8'
+          ? 'mx-auto w-full max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6 min-w-0 pb-8'
           : 'space-y-6'
       }
     >
