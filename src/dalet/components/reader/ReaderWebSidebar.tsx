@@ -135,47 +135,6 @@ export function ReaderWebSidebar({
       icon: 'notes',
       onClick: () => onNavigateModule('descobrir'),
     },
-    ...(modoSimples
-      ? []
-      : [
-          {
-            label: 'Curso de Teologia',
-            icon: 'theology' as DaletIconName,
-            muted: true,
-            onClick: () =>
-              setWebSidebarNotice('Curso de Teologia: em breve.'),
-          },
-        ]),
-    {
-      label: 'Minha conta',
-      icon: 'users',
-      muted: true,
-      onClick: () =>
-        setWebSidebarNotice(
-          'Minha conta: em breve. Suas notas e marcações ficam neste aparelho.',
-        ),
-    },
-  ];
-
-  const toolItems: { label: string; icon: DaletIconName; notice: string }[] = modoSimples ? [] : [
-    {
-      label: 'Prancheta',
-      icon: 'notes',
-      notice:
-        'Prancheta: em breve — mesa de preparo de esboços e estudos.',
-    },
-    {
-      label: 'Telão',
-      icon: 'columns',
-      notice:
-        'Telão: em breve — projeção de versículos.',
-    },
-    {
-      label: 'Torre de Oração',
-      icon: 'users',
-      notice:
-        'Torre de Oração: em breve.',
-    },
   ];
 
   const navButtonClass = (item: { current?: boolean; muted?: boolean }) =>
@@ -267,18 +226,6 @@ export function ReaderWebSidebar({
               >
                 <DaletIcon name="search" size={17} className="shrink-0 text-[var(--dalet-olive-800)]" />
               </button>
-              {toolItems.map((item) => (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={() => setWebSidebarNotice(item.notice)}
-                  aria-label={item.label}
-                  title={item.label}
-                  className={navButtonClass({})}
-                >
-                  <DaletIcon name={item.icon} size={17} className="shrink-0 text-[var(--dalet-olive-800)]" />
-                </button>
-              ))}
               <button
                 type="button"
                 onClick={() => expandAndFocus(goToInputRef)}
@@ -315,17 +262,6 @@ export function ReaderWebSidebar({
               </form>
 
               <div className="mt-3 space-y-0.5">
-                {toolItems.map((item) => (
-                  <button
-                    key={item.label}
-                    type="button"
-                    onClick={() => setWebSidebarNotice(item.notice)}
-                    className="flex min-h-[38px] w-full items-center gap-2.5 rounded-lg border border-[var(--dalet-border)] px-2.5 py-1.5 text-left text-[13px] text-[var(--dalet-ink)] hover:bg-[var(--dalet-ivory)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-                  >
-                    <DaletIcon name={item.icon} size={15} className="shrink-0 text-[var(--dalet-olive-800)]" />
-                    <span className="min-w-0 leading-tight">{item.label}</span>
-                  </button>
-                ))}
               </div>
 
               <form
@@ -484,29 +420,6 @@ export function ReaderWebSidebar({
               : 'items-center justify-between gap-2 px-3 py-3'
           }`}
         >
-          <button
-            type="button"
-            onClick={() =>
-              setWebSidebarNotice(
-                'Entrar ou criar conta: em breve. Suas notas e marcações ficam neste aparelho.',
-              )
-            }
-            aria-label={collapsed ? 'Entrar ou criar conta' : undefined}
-            title={collapsed ? 'Entrar ou criar conta' : undefined}
-            className={`cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] rounded-md ${
-              collapsed
-                ? 'inline-flex h-9 w-9 items-center justify-center text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)]'
-                : 'text-left'
-            }`}
-          >
-            {collapsed ? (
-              <DaletIcon name="users" size={17} />
-            ) : (
-              <span className="block text-[13px] font-semibold leading-tight text-[var(--dalet-olive-950)]">
-                Entrar ou criar conta
-              </span>
-            )}
-          </button>
           <button
             type="button"
             onClick={toggleHomeTheme}
