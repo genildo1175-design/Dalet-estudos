@@ -96,8 +96,7 @@ export function WorkspaceCatalogPanel(
   if (!Panel) {
     return (
       <p className="p-4 text-sm text-[var(--dalet-ink-muted)]">
-        Esta ferramenta chega em breve ao Ambiente de
-        Estudo.
+        Ferramenta indisponível neste painel.
       </p>
     );
   }
