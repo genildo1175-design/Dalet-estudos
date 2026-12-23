@@ -360,7 +360,7 @@ export function ReaderBookSummary(props: ReaderBookSummaryProps) {
 
   return (
     <div ref={rootRef} className="space-y-5 text-[15px] leading-relaxed">
-      <div className="grid grid-cols-3 gap-2" role="tablist" aria-label="Módulo do resumo">
+      <div className="grid grid-cols-3 gap-2" role="tablist" aria-label="Nível do resumo">
         {MODULES.map((item) => (
           <button
             key={item.id}
@@ -388,7 +388,7 @@ export function ReaderBookSummary(props: ReaderBookSummaryProps) {
                 ? '…'
                 : summary && minutes
                   ? `${minutes[item.id]} min`
-                  : 'em breve'}
+                  : 'sem resumo'}
             </span>
           </button>
         ))}
@@ -544,11 +544,7 @@ export function ReaderBookSummary(props: ReaderBookSummaryProps) {
           {module === 'essencial' ? (
             <section className="space-y-3">
               <HonestEmpty>
-                O resumo Essencial de {currentBook.name}, seção a seção, chega
-                em breve. Por
-                enquanto, aqui estão os subtítulos do livro
-                (Almeida de 1911, domínio público); toque para abrir no
-                Leitor.
+                Sem resumo de {currentBook.name}. Subtítulos do livro (Almeida de 1911, domínio público); toque para abrir no Leitor.
               </HonestEmpty>
               {headings.length === 0 ? (
                 <p className="text-[var(--dalet-ink-muted)]">
@@ -587,11 +583,7 @@ export function ReaderBookSummary(props: ReaderBookSummaryProps) {
             </section>
           ) : (
             <HonestEmpty>
-              O módulo {module === 'aprofundado' ? 'Aprofundado' : 'Estudo'} de{' '}
-              {currentBook.name} chega em breve, com
-              mapas, contexto e palavras no original.
-              João, Gênesis e Romanos já estão
-              completos nos três módulos.
+              Sem resumo neste nível para {currentBook.name}.
             </HonestEmpty>
           )}
         </div>
