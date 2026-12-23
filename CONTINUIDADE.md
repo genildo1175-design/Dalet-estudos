@@ -9237,3 +9237,9 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - Imagens: nenhuma fotografia nova — as 18 fichas declaram "sem fotografia licenciada" com placa honesta e selo de que reconstrução por IA nunca é foto de achado; foto só com licença conferida uma a uma em leva própria. Sem tabela nova, sem API paga, uma entrada por função.
 - Próximas levas declaradas na tela: inscrições de Arade e Yavne-Yam, Códice de Alepo e papiros P66/P75, cerâmica filisteia e grega, moedas hasmoneias e das revoltas, portões de Megido/Hazor/Gezer, ossuários e selos, e as fotografias licenciadas desta leva.
 - Provas em scripts/check-arqueologia-fase3.ts (9 verificações), ligadas no `npm run check`. Não publicado; sem prova na web/celular de Genildo.
+
+## Correção — duas barras de rolagem, causa restante (22 dez 2026, preparada localmente, sem publicar)
+- Prints de Genildo às 21:19 -03 (Laboratório de Hermenêutica e Arqueologia): duas barras de rolagem na borda direita — a do documento e a da área central. A correção anterior não resolveu no aparelho dele.
+- Causa real: a trava estava só no body, com `overflow-x: clip` no html. Com clip num eixo do html, a trava do body não se propaga para a viewport e o documento ganha rolagem própria ao lado da rolagem da área central (#dalet-workspace). Somava a casca em h-dvh dentro da raiz em height:100%, podendo passar da altura da raiz.
+- Correção: html e body travados nos dois eixos (`overflow: hidden`), sem rolagem do documento em nenhuma página; casca em h-full min-h-0 (altura exata da raiz); coluna interna min-h-0. Quem rola é só a área central; menu lateral segue rolável com barrinha escondida; topbar, sumário escuro colado, setas e imprimir (overflow visible no print) preservados.
+- Prova em check-padrao-genealogias atualizada para pegar a causa (trava html+body, sem overflow-x: clip, casca sem h-dvh). Não publicado; publicação com aprovação própria. Sem prova na web/celular de Genildo.
