@@ -25,7 +25,7 @@
  */
 
 export const EXEGETICAL_KEY_SEAL =
-  'Conteúdo gerado por IA a partir das bases do Dalet · não revisado';
+  'Gerado por IA · não revisado';
 
 export interface ExegeticalKeyword {
   /** Código Strong conferido nos tokens do versículo (ex.: "G3056"). */
