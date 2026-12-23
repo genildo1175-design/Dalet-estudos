@@ -891,7 +891,7 @@ export const ATLAS_ROUTES: AtlasJourneyRoute[] = [
       { label: 'Belém', placeId: 'bethlehem', lat: 31.7054, lon: 35.2024, biblicalRef: 'Lc 2:4' },
       { label: 'Nazaré', placeId: 'nazareth', lat: 32.6996, lon: 35.3035, biblicalRef: 'Lc 2:39' },
       { label: 'Cafarnaum', placeId: 'capernaum', lat: 32.8803, lon: 35.5753, biblicalRef: 'Mt 4:13' },
-      { label: 'Dã / Cesareia de Filipe', placeId: 'dan', lat: 33.2491, lon: 35.6524, biblicalRef: 'Mt 16:13' },
+      { label: 'Cesareia de Filipe', lat: 33.2486, lon: 35.6944, biblicalRef: 'Mt 16:13' },
       { label: 'Samaria / Siquém (Sicar)', placeId: 'shechem', lat: 32.2139, lon: 35.2817, biblicalRef: 'Jo 4:5' },
       { label: 'Jericó', placeId: 'jericho', lat: 31.8711, lon: 35.4444, biblicalRef: 'Lc 19:1' },
       { label: 'Jerusalém', placeId: 'jerusalem', lat: 31.7767, lon: 35.2345, biblicalRef: 'Lc 19:28' },
