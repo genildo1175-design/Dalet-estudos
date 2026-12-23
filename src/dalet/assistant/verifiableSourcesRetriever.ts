@@ -49,11 +49,11 @@ export const INVESTIGATION_MODES: InvestigationModeOption[] = [
     label: 'Consulta de números Strong',
     shortLabel: 'Strong',
     group: 'texto_linguas',
-    description: 'Verifica códigos Strong H/G disponíveis no acervo.',
+    description: 'Verbetes Strong H/G.',
     placeholder: 'Ex.: Consulte G3056, H7225 ou G5485 e relacione com as ocorrências registradas.',
     suggestedStrong: 'G3056',
     suggestedQuery: 'Verifique os dados documentados para o código Strong G3056 e suas palavras derivadas.',
-    sourcesLabel: 'Base Strong H/G',
+    sourcesLabel: 'Dicionário Strong',
   },
   {
     id: 'traducoes',
@@ -134,7 +134,7 @@ export const INVESTIGATION_MODES: InvestigationModeOption[] = [
     placeholder: 'Ex.: Organize um roteiro de estudo sobre a aliança abraâmica com etapas verificáveis.',
     suggestedReference: 'Gênesis 12:1',
     suggestedQuery: 'Organize um roteiro metodológico de estudo bíblico sobre Gênesis 12 e as alianças.',
-    sourcesLabel: 'Fontes do acervo',
+    sourcesLabel: 'Fontes',
   },
   {
     id: 'esboco',
@@ -357,8 +357,8 @@ export async function retrieveVerifiableSources(params: {
           moduleSource: 'Dicionário Strong',
           title: `${resolved.code} — ${resolved.originalWord} (${resolved.transliteration})`,
           referenceLabel: resolved.isDemonstrativeSample
-            ? 'Amostra verificada'
-            : 'Base Strong do Dalet',
+            ? 'Exemplo'
+            : 'Dicionário Strong',
           excerpt: `${resolved.definition} | Raiz: ${resolved.rootInfo}`,
           verificationStatus: resolved.isDemonstrativeSample
             ? 'verificada'
