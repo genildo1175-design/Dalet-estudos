@@ -182,7 +182,7 @@ export function AtlasWorkspaceView({
           <div className="space-y-1.5">
             <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-[#A6843E] dark:text-[#DFB85C]">
               <Compass className="w-3.5 h-3.5" />
-              <span>INS-07 · Geografia Histórica & Cartografia</span>
+              <span>Geografia Histórica & Cartografia</span>
             </div>
             <h1 className="font-serif text-3xl sm:text-4xl text-[#1D2618] tracking-tight dark:text-[#F0EDE4]">
               Atlas Bíblico Interativo
@@ -190,7 +190,7 @@ export function AtlasWorkspaceView({
             <p className="text-sm text-[#5C6458] max-w-3xl leading-relaxed dark:text-[#C2C7C0]">
               Explore cidades bíblicas, rios, mares, montes, fronteiras históricas por
               período, batalhas e rotas documentadas do Antigo e do Novo Testamento com
-              coordenadas WGS84 verificadas.
+              coordenadas dos lugares.
             </p>
           </div>
 
@@ -316,7 +316,7 @@ export function AtlasWorkspaceView({
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E4DC] pb-3 dark:border-[#323B36]">
               <div>
                 <h2 className="font-serif text-2xl text-[#1D2618] dark:text-[#F0EDE4]">
-                  Gazetteer Geográfico ({dataset.places.length} localidades)
+                  Lugares
                 </h2>
                 <p className="text-xs text-[#5C6458] mt-0.5 dark:text-[#C2C7C0]">
                   {isLoading
