@@ -44,10 +44,7 @@ export function MaterialDossierPanel({ entity, hostBridge, onSelectMaterial, onS
       <div className="rounded-xl border border-[#E6E4DC] bg-[#FAFAF7] px-4 py-6 text-center dark:border-[#323B36] dark:bg-[#161B18]">
         <Landmark className="mx-auto h-6 w-6 text-[#A6843E] dark:text-[#DFB85C]" />
         <p className="mt-2 text-xs font-medium text-[#5C6458] dark:text-[#C2C7C0]">
-          Sem fotografia licenciada nesta ficha — placa editorial, sem ilustração
-          gerada apresentada como foto do achado. Reconstrução ilustrativa gerada
-          por IA, quando houver, virá identificada e nunca como fotografia de
-          achado arqueológico original.
+          Ilustração editorial — não é fotografia do achado.
         </p>
       </div>
 
@@ -107,7 +104,7 @@ export function MaterialDossierPanel({ entity, hostBridge, onSelectMaterial, onS
       {artifacts.length > 0 && (
         <section className="space-y-2">
           <h3 className="text-xs font-mono uppercase tracking-[0.14em] text-[#5C6458] dark:text-[#9AA39C]">
-            Registros do acervo ligados
+            Achados ligados
           </h3>
           <div className="flex flex-wrap gap-1.5">
             {artifacts.map((a) => (
@@ -161,7 +158,7 @@ export function MaterialDossierPanel({ entity, hostBridge, onSelectMaterial, onS
 
       <section className="space-y-1.5">
         <h3 className="text-xs font-mono uppercase tracking-[0.14em] text-[#5C6458] dark:text-[#9AA39C]">
-          Bibliografia verificável
+          Fontes
         </h3>
         <ul className="list-disc space-y-1 pl-5 text-sm text-[#5C6458] dark:text-[#C2C7C0]">
           {entity.scientificReferences.map((ref) => <li key={ref}>{ref}</li>)}
