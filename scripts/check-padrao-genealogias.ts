@@ -209,3 +209,37 @@ check('setas do padrão: último passo e topo, sem duplicar nas revistas antigas
   casca.includes('<SetasPadraoDalet onUltimoPasso={onGoBack} />') &&
   casca.includes("'genealogias-biblicas'"));
 console.log('regra do padrão Dalet conferida.');
+
+/* --- sumário fixo, títulos e fontes da inicial (22 dez 2026) ---
+ * Regra de Genildo: a barra de sumário permanece no lugar
+ * enquanto a página rola; clicar abre a tela de títulos;
+ * clicar num título rola até o assunto; todo assunto do
+ * sumário tem o mesmo título na página; fontes das páginas
+ * seguem as da página inicial. */
+const indiceCss = ler('src/index.css');
+check('barra de sumário fixa: sticky solto na página, sem contêiner curto',
+  sumario.includes('sticky top-0 z-30') &&
+  !sumario.includes('min-w-0 space-y-5') &&
+  sumario.includes('o pai aqui é a página inteira'));
+check('clicar no sumário abre tela de títulos sobreposta, sem mover a página',
+  sumario.includes('absolute inset-x-0 top-full z-40') &&
+  sumario.includes('max-h-[70dvh]') &&
+  !sumario.includes('scrollIntoView') &&
+  navegacao.includes('setSumarioAberto') &&
+  navegacao.includes('absolute inset-x-4 top-full z-40'));
+check('clicar num título rola até o assunto com o título visível sob a barra',
+  sumario.includes('ALTURA_BARRA_SUMARIO') &&
+  sumario.includes("area.scrollTo({ top: Math.max(0, destino), behavior: 'smooth' })"));
+check('todo assunto do sumário tem o mesmo título na página',
+  sumario.includes('garantirTitulosDoSumario') &&
+  sumario.includes("titulo.className = 'dalet-sumario-titulo'") &&
+  navegacao.includes('garantirTitulosDoSumario(itens)') &&
+  tema.includes('.dalet-sumario-titulo'));
+check('raízes de página sem overflow-x-hidden prendendo o sticky',
+  [descobrir, arqueologia].every((pagina) => !pagina.includes('overflow-x-hidden pb-8')));
+check('fontes das páginas seguem as da página inicial',
+  indiceCss.includes('--font-serif: var(--dalet-font-display)') &&
+  indiceCss.includes('--font-sans: var(--dalet-font-sans)') &&
+  indiceCss.includes('--font-mono: var(--dalet-font-mono)') &&
+  tema.includes(".dalet-serif {\n  font-family: var(--dalet-font-display);"));
+console.log('sumário fixo, títulos idênticos e fontes da inicial conferidos.');
