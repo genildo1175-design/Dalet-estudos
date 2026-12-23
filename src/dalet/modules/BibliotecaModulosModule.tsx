@@ -15,8 +15,9 @@ export default function BibliotecaModulosModule({
 
   const filteredModules = useMemo(() => {
     const normalized = searchTerm.trim().toLowerCase();
-    if (!normalized) return DALET_MODULES;
-    return DALET_MODULES.filter(
+    const visiveis = DALET_MODULES.filter((m) => m.id !== 'sistema-visual');
+    if (!normalized) return visiveis;
+    return visiveis.filter(
       (item) =>
         item.label.toLowerCase().includes(normalized) ||
         item.description.toLowerCase().includes(normalized) ||
@@ -31,7 +32,7 @@ export default function BibliotecaModulosModule({
       <SumarioRevista
         rotulo="DALET | TODAS AS FERRAMENTAS"
         titulo="DALET | TODAS AS FERRAMENTAS"
-        chamada={`As ${DALET_MODULES.length} ferramentas de estudo do Dalet num só lugar — pesquise pelo nome e abra a que você quer usar.`}
+        chamada="Ferramentas de estudo do Dalet — pesquise pelo nome e abra a que você quer usar."
         itens={[
           { id: 'ferramentas-busca', rotulo: 'Pesquisar ferramenta' },
           { id: 'ferramentas-lista', rotulo: 'Lista de ferramentas' },
@@ -73,16 +74,13 @@ export default function BibliotecaModulosModule({
                       <h3 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
                         {mod.label}
                       </h3>
-                      <span className="font-dalet-mono text-xs text-[var(--dalet-ink-subtle)]">
-                        {mod.id}
-                      </span>
                       {isCurrent && (
                         <>
                           <span aria-hidden="true" className="text-[var(--dalet-ink-subtle)]">
                             ·
                           </span>
                           <span className="text-xs font-medium text-[var(--dalet-gold-700)]">
-                            Ativo
+                            Você está aqui
                           </span>
                         </>
                       )}
@@ -100,7 +98,7 @@ export default function BibliotecaModulosModule({
                     disabled={isCurrent}
                     onClick={() => onNavigateModule(mod.id)}
                   >
-                    {isCurrent ? 'Em exibição' : 'Carregar módulo'}
+                    {isCurrent ? 'Você está aqui' : 'Abrir'}
                   </DaletButton>
                 </div>
               </div>
@@ -109,8 +107,8 @@ export default function BibliotecaModulosModule({
         </div>
       ) : (
         <EmptyState
-          title="Nenhum módulo encontrado"
-          description="Não há módulos registrados com o termo informado na pesquisa."
+          title="Nenhuma ferramenta encontrada"
+          description="Nenhuma ferramenta com esse termo."
           actionLabel="Limpar pesquisa"
           onAction={() => setSearchTerm('')}
         />
