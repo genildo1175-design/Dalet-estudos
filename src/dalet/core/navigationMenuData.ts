@@ -342,6 +342,14 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
         categoryLabel: 'Ouvir',
         description: 'Leituras narradas dos clássicos da fé, para ouvir com a Bíblia aberta.',
       },
+      {
+        id: 'nav-radio',
+        label: 'Rádio Dalet',
+        iconName: 'headphones',
+        targetModuleId: 'radio-dalet',
+        categoryLabel: 'Ouvir',
+        description: 'Hinos instrumentais em sequência contínua, pelo relógio.',
+      },
     ],
   },
   {
