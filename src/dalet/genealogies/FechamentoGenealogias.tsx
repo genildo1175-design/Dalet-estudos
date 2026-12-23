@@ -157,7 +157,7 @@ const BIBLIOGRAFIA: BibliografiaPublicacao[] = [
   {
     publicacao: 'Publicação VIII · Curiosidades e fechamento',
     obras: [
-      { titulo: 'Listas e tabelas das publicações I–VII desta revista', autor: 'Texto bíblico', tipo: 'Texto bíblico', nota: 'Contagens e tempos sempre com lista, tradição, critério e modelo declarados; nenhuma data absoluta como certeza.' },
+      { titulo: 'Listas e tabelas das genealogias', autor: 'Texto bíblico', tipo: 'Texto bíblico', nota: 'Contagens e tempos sempre com lista, tradição, critério e modelo declarados; nenhuma data absoluta como certeza.' },
       { titulo: 'Concordância de Strong (números H/G)', autor: 'James Strong (1890), domínio público', tipo: 'Obra de referência', nota: 'Número de referência nas fichas quando registrado; a definição completa fica no estudo da palavra do aplicativo.' },
     ],
   },
@@ -294,7 +294,7 @@ export function FechamentoGenealogias({ hostBridge, publicacaoId, onIrParaSecao 
     const texto = nota.trim();
     if (!texto) { setAvisoNota('Escreva a nota antes de guardar no Caderno.'); return; }
     if (!hostBridge.anotarNoCaderno) {
-      setAvisoNota('O Caderno não está disponível nesta tela agora; a nota continua escrita aqui.');
+      setAvisoNota('Não consegui guardar agora; a nota continua escrita.');
       return;
     }
     const ok = hostBridge.anotarNoCaderno({
@@ -303,7 +303,7 @@ export function FechamentoGenealogias({ hostBridge, publicacaoId, onIrParaSecao 
       etiqueta: 'dalet-genealogias',
     });
     setAvisoNota(ok
-      ? 'Nota guardada no seu Caderno, na base única de anotações.'
+      ? 'Nota guardada no seu Caderno.'
       : 'Não consegui guardar no Caderno agora; a nota continua escrita aqui.');
     if (ok) setNota('');
   };
@@ -313,14 +313,13 @@ export function FechamentoGenealogias({ hostBridge, publicacaoId, onIrParaSecao 
       <style>{estiloImpressao}</style>
       <div className="border-y-2 border-[#1E241C] py-4 text-center dark:border-[#F0EDE4]">
         <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#A6843E] dark:text-[#DFB85C]">
-          Fechamento editorial
+          Glossário e fontes
         </p>
         <h2 id="genealogias-fechamento-heading" className="mt-1 font-serif text-[28px] font-semibold leading-tight text-[#1E241C] dark:text-[#F0EDE4] sm:text-[36px]">
           Glossário, fontes e a sua leitura
         </h2>
         <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-[#52564E] dark:text-[#C2C7C0]">
-          Os termos hebraicos e gregos das oito publicações, as fontes de cada
-          artigo, marcadores para voltar ao ponto e a revista para guardar em PDF.
+          Termos hebraicos e gregos, fontes, marcadores e a revista para guardar em PDF.
         </p>
         <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
           {secaoUltima ? (
@@ -335,9 +334,7 @@ export function FechamentoGenealogias({ hostBridge, publicacaoId, onIrParaSecao 
           </button>
         </div>
         <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-[#6B6F66] dark:text-[#9AA39C]">
-          O PDF sai pela tela de impressão do seu aparelho: escolha “Salvar como PDF”
-          no destino. Sai a publicação aberta com a investigação e o fechamento,
-          sem botões; para outra publicação, abra-a antes de imprimir.
+          Escolha “Salvar como PDF” no destino da impressão.
         </p>
       </div>
 
@@ -345,9 +342,7 @@ export function FechamentoGenealogias({ hostBridge, publicacaoId, onIrParaSecao 
       <div id="genealogias-marcadores" className="scroll-mt-20 rounded-2xl border border-[#3A2E18] bg-[#14100A] p-5 sm:p-6">
         <h3 className="font-serif text-[24px] font-semibold text-[#F5EBD0]">Marcadores de leitura</h3>
         <p className="mt-1 text-sm leading-relaxed text-[#C9B98F]">
-          Marque os capítulos que quer revisitar; eles ficam guardados neste aparelho,
-          do jeito que você deixar, e levam de volta ao ponto — inclusive trocando
-          de publicação quando o capítulo é de outra.
+          Marque os capítulos que quer revisitar.
         </p>
         {marcadas.length > 0 ? (
           <ul className="mt-3 flex flex-wrap gap-2">
@@ -391,7 +386,7 @@ export function FechamentoGenealogias({ hostBridge, publicacaoId, onIrParaSecao 
       <div id="genealogias-glossario" className="scroll-mt-20 rounded-2xl border border-[#E5E3DC] bg-white p-5 sm:p-6 dark:border-[#323B36] dark:bg-[#1D2320]">
         <h3 className="font-serif text-[24px] font-semibold text-[#1E241C] dark:text-[#F0EDE4]">Glossário hebraico e grego</h3>
         <p className="mt-1 text-sm leading-relaxed text-[#52564E] dark:text-[#C2C7C0]">
-          {GLOSSARIO.length} termos das oito publicações, em ordem alfabética,
+          Termos em ordem alfabética,
           com original, pronúncia e referência clicável.
         </p>
         <label className="mt-4 block">
@@ -462,7 +457,7 @@ export function FechamentoGenealogias({ hostBridge, publicacaoId, onIrParaSecao 
         <h3 className="font-serif text-[24px] font-semibold text-[#1E241C] dark:text-[#F0EDE4]">Notas de pesquisa</h3>
         <p className="mt-1 text-sm leading-relaxed text-[#52564E] dark:text-[#C2C7C0]">
           Escreva o que você quer guardar do estudo e mande para o seu Caderno de
-          Anotações — a mesma base única de sempre, sem segunda lista escondida.
+          Anotações.
         </p>
         <label className="mt-4 block">
           <span className="sr-only">Sua nota de pesquisa</span>
