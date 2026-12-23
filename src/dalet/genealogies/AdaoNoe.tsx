@@ -79,7 +79,7 @@ const ARTIGO: SecaoArtigo[] = [
     selo: 'Texto bíblico',
     paragrafos: [
       'De Cainã a Jarede, Gênesis 5 quase não conta histórias: nome, idade ao gerar o descendente mencionado, anos depois, outros filhos e filhas — e o refrão “e morreu”. O silêncio também é mensagem: geração após geração, mesmo vivendo mais de novecentos anos, todos morrem. A genealogia mede o tempo e, ao mesmo tempo, prega sobre a brevidade dele diante da eternidade.',
-      'Os números variam conforme a tradição textual. No Texto Massorético, Cainã gera Maalalel aos 70, Maalalel gera Jarede aos 65 e Jarede gera Enoque aos 162. Na Septuaginta, os dois primeiros ganham cem anos; no Pentateuco Samaritano, Jarede gera Enoque aos 62. A tabela desta publicação mostra cada tradição separada, sem misturar os números — a comparação completa fica para o laboratório das tradições.',
+      'Os números variam conforme a tradição textual. No Texto Massorético, Cainã gera Maalalel aos 70, Maalalel gera Jarede aos 65 e Jarede gera Enoque aos 162. Na Septuaginta, os dois primeiros ganham cem anos; no Pentateuco Samaritano, Jarede gera Enoque aos 62. A tabela mostra cada tradição separada, sem misturar os números — a comparação completa fica para o laboratório das tradições.',
     ],
     referencias: [
       r('gen', 'Gênesis', 5, 12, 'Gênesis 5:12'),
