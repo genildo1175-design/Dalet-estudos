@@ -9302,3 +9302,12 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Prova nova:** `scripts/check-arqueologia-fase6.ts` com 10 verificações, ligada ao `npm run check`, inteiro verde localmente (incluindo padrão Genealogias, sem-bastidores, lint/tsc e build; só o aviso conhecido de pedaços grandes).
 - **Plano de volta:** não publicar; ou restaurar os arquivos alterados a partir do estado publicado `64e70e2` e apagar a prova nova.
 - **Próximo passo:** aprovação de Genildo para publicar só a homologação; silêncio não é autorização. App: https://dalet-estudos.vercel.app/
+
+## Clássicos da fé, Moody lote 1 em texto completo, LOCAL, aguardando aprovação de Genildo (23 dez 2026)
+
+- Genildo disse "continue" após fechar a Arqueologia; próxima frente na ordem registrada: Moody. `main` remota conferida em `fcc9fcb`, sem mudança; cópia sincronizada com o publicado. **Nada publicado:** sem envio ao GitHub, sem deploy, sem SQL. Publicação exige aprovação própria depois do resumo.
+- **Entrou:** os dois textos de D. L. Moody (1837–1899) de "Short Talks" (edição Fleming H. Revell, 1900, original em domínio público via Internet Archive, archive.org/stream/shorttalksmdl00mood) que já estavam na prateleira, agora em texto completo traduzido por IA com selo "não revisada", nenhuma tradução portuguesa moderna consultada: "A bênção dos pecados perdoados" (5 partes, 1.462 palavras, cerca de 8 min) e "Os sete andares de Efésios" (7 partes, 3.219 palavras, cerca de 18 min). Resumo de 1 minuto mantido como aba Resumo; texto completo ao lado, no mesmo desenho do Murray. Referências bíblicas no texto no formato clicável da casa. Deformações pontuais do OCR resolvidas pelo sentido, sem inventar.
+- **Falta do Moody:** os dois sermões da prateleira ("Pedras que precisam ser removidas" e "Que farei para me salvar?"), em lote próprio; depois Wesley, Spurgeon, Finney, Torrey e Nave/Easton na ordem da auditoria.
+- **Prova:** `scripts/check-biblioteca.ts` atualizado (registro, partes, palavras reais = metadado, selo e crédito dos três clássicos completos); `npm run check` inteiro verde localmente. Sem prova na web/celular de Genildo: abas, toque, voz e rolagem são teste dele.
+- **Plano de volta:** não publicar; ou restaurar `classicosTextoCompleto.ts` e `check-biblioteca.ts` do estado publicado `fcc9fcb` e apagar os dois arquivos novos.
+- **Próximo passo:** aprovação de Genildo para publicar só este lote; silêncio não é autorização. App: https://dalet-estudos.vercel.app/
