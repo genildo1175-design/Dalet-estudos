@@ -840,6 +840,26 @@ html[data-dalet-theme='black'] {
   font-family: var(--dalet-font-display);
 }
 
+/* Classe antiga dos títulos das ferramentas: não tinha definição
+   e caía na fonte do corpo. Agora é a fonte de título da página
+   inicial, como manda o padrão (22 dez 2026). */
+.dalet-serif {
+  font-family: var(--dalet-font-display);
+}
+
+/* Título da seção do sumário, garantido na página pelo
+   SumarioRevista/NavegacaoEditorialRevista quando a seção não
+   traz título idêntico ao do sumário (regra de Genildo, 22 dez
+   2026): mesmo texto do sumário, fonte de título da inicial. */
+.dalet-sumario-titulo {
+  font-family: var(--dalet-font-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--dalet-olive-950);
+  margin: 0 0 0.75rem;
+}
+
 .font-dalet-sans {
   font-family: var(--dalet-font-sans);
 }
