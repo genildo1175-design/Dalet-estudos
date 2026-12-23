@@ -344,7 +344,7 @@ export function FavoritosView({
         exportarFavoritosJSON(alvos),
         'application/json',
       );
-      setAviso(`${alvos.length} favorito(s) exportado(s) em JSON.`);
+      setAviso('Favoritos baixados.');
     } else if (formato === 'md') {
       baixarArquivo(
         'favoritos-dalet.md',
@@ -862,10 +862,10 @@ rotulo="Favoritos"
               )}
               <div className="flex flex-wrap gap-2 border-t border-[var(--dalet-border)] pt-3">
                 <button type="button" onClick={() => exportar('md')} className={classeBotao}>
-                  Baixar lista (.md)
+                  Baixar lista
                 </button>
                 <button type="button" onClick={() => exportar('json')} className={classeBotao}>
-                  Baixar dados (.json)
+                  Baixar dados
                 </button>
                 <button type="button" onClick={() => exportar('copiar')} className={classeBotao}>
                   Copiar lista
