@@ -391,7 +391,9 @@ export default function NotasEstudoModule({
   return (
     <div className="dalet-mb-revista mx-auto w-full min-w-0 max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6">
       {!editando && (
-      <header className="space-y-4 pb-6 border-b border-[var(--dalet-border)]">
+      <>
+        {/* Barra de sumário fora do header: fixa durante toda a
+            rolagem da página (regra de 22 dez 2026). */}
         {/* Padrão revista Genealogias (22 dez 2026): barra escura
             de sumário clicável com painel numerado, linha,
             manchete DALET | ANOTAÇÕES, linha, banner da casa e o
@@ -423,6 +425,7 @@ export default function NotasEstudoModule({
             { id: 'anotacoes-lista', rotulo: 'Suas anotações' },
           ]}
         />
+      <header className="space-y-4 pb-6 border-b border-[var(--dalet-border)]">
         <BannerRevista
           imagem={imgRevistaAnotacoes}
           imagemAlt=""
@@ -446,6 +449,7 @@ export default function NotasEstudoModule({
           <CopiaSegurancaMinhaBiblioteca nivel={nivel} />
         </div>
       </header>
+      </>
       )}
 
       {aviso && (
