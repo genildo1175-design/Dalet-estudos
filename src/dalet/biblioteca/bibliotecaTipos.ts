@@ -109,7 +109,7 @@ export const BIBLIOTECA_COLECOES: BibliotecaColecao[] = [
     id: 'classicos',
     titulo: 'Clássicos da fé',
     descricao:
-      'Esboços e estudos de pregadores clássicos, em resumo traduzido do original em domínio público — e texto completo chegando autor a autor, começando por Andrew Murray.',
+      'Esboços e estudos de pregadores clássicos, em resumo traduzido do original em domínio público.',
     arteId: 'colecao:classicos',
   },
   {
@@ -123,7 +123,7 @@ export const BIBLIOTECA_COLECOES: BibliotecaColecao[] = [
     id: 'mackintosh',
     titulo: 'Notas de Mackintosh',
     descricao:
-      'C. H. Mackintosh comentando Gênesis capítulo a capítulo, em tradução do original em domínio público. Gênesis inteiro, 1–50, em texto completo; Êxodo a Deuteronômio chegam em breve.',
+      'C. H. Mackintosh comentando Gênesis capítulo a capítulo, em tradução do original em domínio público. Gênesis inteiro, 1–50, em texto completo.',
     arteId: 'colecao:mackintosh',
   },
   {
