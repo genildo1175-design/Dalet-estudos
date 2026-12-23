@@ -217,6 +217,14 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
         description: 'Cartografia histórica, topografia, cidades e rotas das Escrituras.',
       },
       {
+        id: 'nav-mapas-biblicos',
+        label: 'Mapas bíblicos',
+        iconName: 'map',
+        targetModuleId: 'mapas-biblicos',
+        categoryLabel: 'História',
+        description: 'Doze mapas temáticos: patriarcas, Êxodo, tribos, reis, profetas, Jesus, apóstolos, Paulo e Roma.',
+      },
+      {
         id: 'nav-arqueologia',
         label: 'Arqueologia',
         iconName: 'landmark',
