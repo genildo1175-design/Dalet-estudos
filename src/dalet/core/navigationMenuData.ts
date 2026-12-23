@@ -143,7 +143,7 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
         targetModuleId: 'descobrir',
         categoryLabel: 'Pesquisa',
         description:
-          'Busca na Bíblia e no acervo, palavras do original em português e atalhos de estudo.',
+          'Busca na Bíblia, palavras do original em português e atalhos de estudo.',
       },
       {
         id: 'nav-concordancia',
