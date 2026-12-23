@@ -300,7 +300,7 @@ export const ARCHAEOLOGY_GEOGRAPHY: ArchaeologyGeographyEntity[] = [
     historia: 'Núcleo jebuseu tomado por Davi segundo a Bíblia; ali ficaram palácio, casas de oficiais e o sistema de água que sustentou a cidade no cerco assírio.',
     arqueologia: 'Escavações de Kenyon, Shiloh, Reich e Mazar expuseram muralhas, a estrutura escalonada, casas com selos e bulas, e o túnel de cerca de 533 m com a inscrição de Siloé.',
     relacaoBiblica: 'Sião primitiva, fonte de Giom da coroação de Salomão e piscina de Siloé do evangelho de João.',
-    evidenceLimits: 'A atribuição de estruturas ao palácio de Davi é hipótese debatida; sem coordenada própria nesta leva — o ponto é o de Jerusalém no Atlas.',
+    evidenceLimits: 'A atribuição de estruturas ao palácio de Davi é hipótese debatida; o ponto no Atlas é o de Jerusalém.',
     evidenceMarker: 'interpretacao-debatida',
     biblicalReferences: [
       { bookId: '1re', bookName: '1 Reis', chapter: 1, verse: 38, note: 'Salomão ungido junto à fonte de Giom' },
@@ -345,7 +345,7 @@ export const ARCHAEOLOGY_GEOGRAPHY: ArchaeologyGeographyEntity[] = [
     historia: 'Assentamento do período do Segundo Templo, destruído pelos romanos cerca de 68 d.C.; os rolos foram escondidos nas cavernas ao redor, achados a partir de 1947.',
     arqueologia: 'Escavações de de Vaux revelaram salas comunais, cisternas rituais, cemitério e oficinas; 11 cavernas renderam centenas de manuscritos hebraicos, aramaicos e gregos.',
     relacaoBiblica: 'Nenhuma menção direta na Bíblia; os rolos são a mais antiga cópia extensa de livros bíblicos e iluminam o judaísmo do tempo de Jesus.',
-    evidenceLimits: 'Ligar o assentamento aos essênios e todos os rolos a uma só comunidade é hipótese majoritária, não consenso fechado; sem coordenada própria nesta leva.',
+    evidenceLimits: 'Ligar o assentamento aos essênios e todos os rolos a uma só comunidade é hipótese majoritária, não consenso fechado.',
     evidenceMarker: 'hipotese',
     biblicalReferences: [
       { bookId: 'isa', bookName: 'Isaías', chapter: 40, verse: 3, note: '“Voz que clama no deserto” — texto central para a comunidade dos rolos' },
@@ -426,6 +426,3 @@ export const ARCHAEOLOGY_GEOGRAPHY: ArchaeologyGeographyEntity[] = [
   },
 ];
 
-/** O que fica para as levas seguintes, declarado sem inflar o total. */
-export const GEOGRAFIA_PROXIMAS_LEVAS =
-  'Próximas levas: Samaria, Siquém, Berseba, Hebrom, Belém, Nazaré, Damasco, Tiro, Sidom, Gaza, Asquelom, Gezer, Arade, Massada, Delfos, Corinto, Éfeso, Roma e as regiões de Moabe, Edom, Fenícia, Filístia e Pérsia — cada ficha com o mesmo padrão de fonte, marcador e limites.';
