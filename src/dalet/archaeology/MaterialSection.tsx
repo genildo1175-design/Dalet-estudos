@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { filtrarMaterial } from './archaeologyProvider';
-import { ARCHAEOLOGY_MATERIAL, MATERIAL_PROXIMAS_LEVAS } from './materialData';
+import { ARCHAEOLOGY_MATERIAL } from './materialData';
 import { MaterialDossierPanel } from './MaterialDossierPanel';
 import { GeographyDossierPanel } from './GeographyDossierPanel';
 import type {
@@ -68,7 +68,6 @@ export function MaterialSection({ searchQuery, testament, region, hostBridge, on
     [searchQuery, testament, region, kind],
   );
   const total = ARCHAEOLOGY_MATERIAL.length;
-  const contar = (k: string) => ARCHAEOLOGY_MATERIAL.filter((e) => e.kind === k).length;
 
   return (
     <section id="arqueologia-material" className="@container scroll-mt-24 min-w-0 space-y-4">
@@ -78,11 +77,7 @@ export function MaterialSection({ searchQuery, testament, region, hostBridge, on
         </h2>
         {!compact && (
           <p className="max-w-3xl text-sm leading-relaxed text-[#5C6458] dark:text-[#C2C7C0]">
-            Leva completa da Fase 3: {total} fichas — {contar('inscricao')} inscrições,{' '}
-            {contar('manuscrito')} manuscritos, {contar('ceramica')} cerâmicas e ostraca,{' '}
-            {contar('moeda')} moedas, {contar('monumento')} monumentos e {contar('objeto')} objetos —
-            ligadas aos registros do acervo, aos lugares da geografia e às passagens
-            bíblicas. A busca e os filtros acima também valem aqui. {MATERIAL_PROXIMAS_LEVAS}
+            Inscrições, manuscritos, cerâmica, moedas, monumentos e objetos, ligados aos lugares e às passagens bíblicas. A busca e os filtros acima também valem aqui.
           </p>
         )}
       </div>
