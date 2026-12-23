@@ -27,7 +27,6 @@ export type DaletModuleId =
   | 'simbolismo-tipologia'
   | 'assistente-investigacao'
   | 'atlas-biblico'
-  | 'mapas-biblicos'
   | 'arqueologia-biblica'
   | 'cronologia-biblica'
   | 'calendario-festas'
