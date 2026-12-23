@@ -57,7 +57,7 @@ export function ArchaeologyDossierPanel({
         <LazyArtifactImage artifact={artifact} aspectClassName="aspect-[4/3]" priority />
         <figcaption className="px-5 py-2.5 text-xs text-[#5C6458] border-b border-[#E6E4DC] dark:text-[#C2C7C0] dark:border-[#323B36]">
           <span className="font-serif italic">
-            {artifact.catalogCode} — {artifact.imageCaption}
+            {artifact.imageCaption}
           </span>
           {artifact.imageCredit.status === 'licenciada' ? (
             <span className="mt-1 block not-italic">
@@ -76,12 +76,12 @@ export function ArchaeologyDossierPanel({
                   </a>
                 </>
               )}
-              {artifact.imageCredit.acessadoEm && <> · acessado em {artifact.imageCredit.acessadoEm}</>}
+              
               {artifact.imageCredit.alteracao && <> · {artifact.imageCredit.alteracao}</>}
             </span>
           ) : (
             <span className="mt-1 block not-italic">
-              Sem fotografia licenciada neste registro — placa editorial do Dalet, não é foto do achado.
+              Ilustração editorial — não é fotografia do achado.
             </span>
           )}
         </figcaption>
@@ -91,7 +91,6 @@ export function ArchaeologyDossierPanel({
         {/* Cabeçalho da ficha sem pílulas */}
         <div className="space-y-2 border-b border-[#E6E4DC] pb-4 dark:border-[#323B36]">
           <div className="flex flex-wrap items-center gap-2 text-xs text-[#5C6458] dark:text-[#C2C7C0]">
-            <span className="font-mono text-[#A6843E] dark:text-[#DFB85C]">{artifact.catalogCode}</span>
             <span aria-hidden="true">·</span>
             <span>{artifact.categoryLabel}</span>
             <span aria-hidden="true">·</span>
@@ -167,7 +166,7 @@ export function ArchaeologyDossierPanel({
         {/* Separação epistêmica rigorosa */}
         <div className="space-y-3 pt-1">
           <h3 className="text-xs font-mono uppercase tracking-[0.14em] text-[#5C6458] dark:text-[#9AA39C]">
-            Distinção Metodológica
+            Evidência e hipótese
           </h3>
 
           <div className="p-3.5 rounded-lg bg-[#F5F7F3] border border-[#D9E0D3] space-y-1 dark:bg-[#192824] dark:border-[#314A43]">
@@ -251,7 +250,7 @@ export function ArchaeologyDossierPanel({
         {/* Referências científicas */}
         <div className="space-y-2 border-t border-[#E6E4DC] pt-4 dark:border-[#323B36]">
           <h3 className="text-xs font-mono uppercase tracking-[0.14em] text-[#5C6458] dark:text-[#9AA39C]">
-            Referências Científicas & Acervo
+            Referências
           </h3>
           <ul className="space-y-1.5 text-xs text-[#5C6458] leading-relaxed list-disc pl-4 dark:text-[#C2C7C0]">
             {artifact.scientificReferences.map((citation, idx) => (
