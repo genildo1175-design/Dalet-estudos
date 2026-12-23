@@ -162,9 +162,7 @@ export function SyntaxWorkspaceView({
               strokeWidth={1.75}
             />
             <span>
-              {supabaseConnected
-                ? 'Análise sintática disponível'
-                : 'Exemplos anotados · ETCBC / MorphGNT'}
+              {supabaseConnected ? '' : 'Exemplos · ETCBC / MorphGNT'}
             </span>
           </div>
         </div>
@@ -268,9 +266,6 @@ export function SyntaxWorkspaceView({
       {response && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 py-3 text-xs">
           <p className="text-[var(--dalet-text-muted)]">{response.notice}</p>
-          {response.fromCache && (
-            <span className="font-mono text-[var(--dalet-gold)]">Cache local</span>
-          )}
         </div>
       )}
 
@@ -290,8 +285,8 @@ export function SyntaxWorkspaceView({
           </h3>
           <p className="mt-1.5 text-sm leading-relaxed text-[var(--dalet-text-muted)]">
             {supabaseConnected
-              ? 'Não há análise sintática anotada para a referência informada.'
-              : 'Sem a análise sintática completa, nenhuma árvore é inventada. Use as passagens de exemplo acima.'}
+              ? 'Sem análise sintática para esta referência.'
+              : 'Sem análise sintática para esta referência.'}
           </p>
         </div>
       )}
