@@ -85,6 +85,7 @@
     "feature->feature: src/dalet/busca/buscaLocal.ts -> src/dalet/biblioteca/bibliotecaProgresso",
     "feature->feature: src/dalet/busca/buscaLocal.ts -> src/dalet/notes/studyNotesStore",
     "feature->feature: src/dalet/exegesis/exegesisProvider.ts -> src/dalet/interlinear/interlinearProvider",
+    "feature->feature: src/dalet/workspace/panels/ArqueologiaPanel.tsx -> src/dalet/archaeology/LaboratorioSection",
     "feature->feature: src/dalet/workspace/panels/AssistentePanel.tsx -> src/dalet/assistant/AssistantWorkspaceView",
     "feature->feature: src/dalet/workspace/panels/AssistentePanel.tsx -> src/dalet/assistant/contracts",
     "feature->feature: src/dalet/workspace/panels/ConcordanciaPanel.tsx -> src/dalet/concordance/ConcordanceView",
