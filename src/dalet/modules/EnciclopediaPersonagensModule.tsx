@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { abrirVersiculo } from '../core/destinos';
 import { CharacterWorkspaceView } from '../characters/CharacterWorkspaceView';
 import { createCharacterProvider } from '../characters/characterProvider';
 import type { CharacterHostBridge } from '../characters/contracts';
@@ -19,7 +20,7 @@ export default function EnciclopediaPersonagensModule({
 
   const hostBridge = useMemo<CharacterHostBridge>(
     () => ({
-      openVerseInReader: ({ bookName, chapter, verse, characterName }) => {
+      openVerseInReader: ({ bookId, bookName, chapter, verse, characterName }) => {
         onSelectTool({
           id: `char-ref-${bookName}-${chapter}-${verse}`,
           code: 'PER-REF',
@@ -35,7 +36,7 @@ export default function EnciclopediaPersonagensModule({
           ],
         });
         onOpenContextPanel();
-        onNavigateModule('leitura-biblica');
+        onNavigateModule('leitura-biblica', abrirVersiculo(bookId, chapter, verse));
       },
       openInGenealogies: (characterName) => {
         onSelectTool({
