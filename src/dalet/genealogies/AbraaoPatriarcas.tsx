@@ -420,7 +420,7 @@ const CURIOSIDADES: SecaoArtigo[] = [
     selo: 'Texto bíblico',
     paragrafos: [
       'Os patriarcas casam dentro da família extensa: Isaque com Rebeca, neta de Naor, irmão de Abraão; Jacó com Lia e Raquel, filhas de Labão, seu tio. A endogamia preserva a linhagem e a herança num mundo sem registro civil — e também concentra os conflitos: sogro e genro disputam rebanhos, irmãs disputam filhos e mandrágoras, e a preferência declarada por uma esposa e por um filho marca a casa por gerações.',
-      'A poligamia aparece como fato narrado, não como modelo celebrado: Sara e Agar, Lia e Raquel, as servas dadas como esposas — cada arranjo gera dor que o texto não esconde. E as mulheres não são figurantes genealógicos: Sara ri e exige, Rebeca ouve o oráculo e age, Lia nomeia os filhos contando a própria história, Raquel negocia, Tamar força o direito que lhe era negado. Por isso, nesta publicação, cada uma tem ficha própria.',
+      'A poligamia aparece como fato narrado, não como modelo celebrado: Sara e Agar, Lia e Raquel, as servas dadas como esposas — cada arranjo gera dor que o texto não esconde. E as mulheres não são figurantes genealógicos: Sara ri e exige, Rebeca ouve o oráculo e age, Lia nomeia os filhos contando a própria história, Raquel negocia, Tamar força o direito que lhe era negado. Por isso cada uma tem ficha própria.',
     ],
     referencias: [
       r('gen', 'Gênesis', 24, 4, 'Gn 24:4'),
@@ -481,7 +481,7 @@ export function AbraaoPatriarcas({
             A família da promessa: Abraão e Sara, os ramos de Ló e Ismael,
             Isaque e Rebeca, Esaú e Edom, Jacó com Lia, Raquel, Bila e
             Zilpa, José no Egito e Judá com Tamar. Toque numa referência
-            para ler o versículo sem sair da revista.
+            para ler o versículo.
           </p>
         </div>
 
