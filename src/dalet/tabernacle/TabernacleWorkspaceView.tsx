@@ -42,7 +42,7 @@ type TabernacleViewMode = 'planta' | 'comparacao' | 'historico';
 const CHAVE_ESTADO_SANTUARIO = 'dalet-santuario-estado-v1';
 
 const SECOES_SANTUARIO = [
-  { id: 'santuario-sumario', titulo: 'Sumário da publicação' },
+  { id: 'santuario-sumario', titulo: 'Sumário' },
   { id: 'santuario-planta', titulo: 'Planta interativa' },
   { id: 'santuario-curiosidades', titulo: 'Curiosidades' },
   { id: 'santuario-sacerdocio', titulo: 'O sacerdócio' },
@@ -53,7 +53,7 @@ const SECOES_SANTUARIO = [
   { id: 'santuario-herodes-complexo', titulo: 'Templo de Herodes' },
   { id: 'santuario-glossario', titulo: 'Glossário' },
   { id: 'santuario-bibliografia', titulo: 'Bibliografia' },
-  { id: 'santuario-conteudo', titulo: 'Conteúdo da revista' },
+  { id: 'santuario-conteudo', titulo: 'Conteúdo' },
 ];
 
 export function TabernacleWorkspaceView({
