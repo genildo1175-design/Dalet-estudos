@@ -12,6 +12,7 @@ import { LazyArtifactImage } from './LazyArtifactImage';
 import { GeographySection } from './GeographySection';
 import { MaterialSection } from './MaterialSection';
 import { ContextSection } from './ContextSection';
+import { LaboratorioSection } from './LaboratorioSection';
 import { ARCHAEOLOGY_MATERIAL } from './materialData';
 import { ARCHAEOLOGY_GEOGRAPHY } from './geographyData';
 import { ARCHAEOLOGY_CONTEXT } from './contextData';
@@ -215,6 +216,7 @@ export function ArchaeologyWorkspaceView({
           { id: 'arqueologia-geografia', rotulo: 'Geografia e cidades' },
           { id: 'arqueologia-material', rotulo: 'Cultura material' },
           { id: 'arqueologia-contexto', rotulo: 'Contexto histórico' },
+          { id: 'arqueologia-laboratorio', rotulo: 'Laboratório de pesquisa' },
           { id: 'arqueologia-metodo', rotulo: 'Método e fontes' },
         ]}
       />
@@ -584,6 +586,12 @@ export function ArchaeologyWorkspaceView({
         compact={compact}
         initialEntityId={initialDestino?.tipo === 'entidade-arqueologica' ? initialDestino.id : null}
         destinoRequestNonce={destinoRequestNonce}
+      />
+
+      <LaboratorioSection
+        hostBridge={hostBridge}
+        onSelectArtifact={handleSelectArtifact}
+        compact={compact}
       />
 
       <section
