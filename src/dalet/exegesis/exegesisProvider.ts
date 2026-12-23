@@ -35,9 +35,9 @@ const SPECIMEN_DOSSIERS: Record<
     language: 'hebraico',
     isDemonstrativeSpecimen: true,
     passageText:
-      '[Exemplo] No princípio criou Deus os céus e a terra.  |  בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ',
+      'No princípio criou Deus os céus e a terra.  |  בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ',
     textNotice:
-      'Exemplo acadêmico, enquanto o acervo completo não está disponível.',
+      'Exemplo.',
     literaryGenre: 'Narrativa Cosmológica / Prólogo Histórico-Teológico (Pentateuco)',
     genreGuidelines:
       'Observar paralelismos estruturais (dias 1–3 de formação e dias 4–6 de preenchimento), linguagem fenomenológica e contraste polêmico com cosmogonias do Antigo Oriente Próximo.',
@@ -135,7 +135,7 @@ const SPECIMEN_DOSSIERS: Record<
       {
         id: 'bib-gn-2',
         citation: 'Open Scriptures Hebrew Bible (OSHB / WLC Morphological Database — CC BY 4.0).',
-        category: 'Base morfológica aberta',
+        category: 'Morfologia',
       },
       {
         id: 'bib-gn-3',
@@ -153,9 +153,9 @@ const SPECIMEN_DOSSIERS: Record<
     language: 'grego',
     isDemonstrativeSpecimen: true,
     passageText:
-      '[Exemplo] No princípio era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus.  |  Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος.',
+      'No princípio era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus.  |  Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος.',
     textNotice:
-      'Exemplo acadêmico, enquanto o acervo completo não está disponível.',
+      'Exemplo.',
     literaryGenre: 'Prólogo Teológico-Poético / Evangelho (Jo 1:1–18)',
     genreGuidelines:
       'Analisar o paralelismo em escada (anadiplose: λόγος ... λόγος, θεόν ... θεὸς), a progressão do Prólogo até v. 14 e a dupla herança judaico-helenística do termo λόγος.',
@@ -281,9 +281,9 @@ const SPECIMEN_DOSSIERS: Record<
     language: 'grego',
     isDemonstrativeSpecimen: true,
     passageText:
-      '[Exemplo] Porque pela graça sois salvos, por meio da fé; e isto não vem de vós, é dom de Deus.  |  τῇ γὰρ χάριτί ἐστε σεσωσμένοι διὰ πίστεως· καὶ τοῦτο οὐκ ἐξ ὑμῶν, θεοῦ τὸ δῶρον·',
+      'Porque pela graça sois salvos, por meio da fé; e isto não vem de vós, é dom de Deus.  |  τῇ γὰρ χάριτί ἐστε σεσωσμένοι διὰ πίστεως· καὶ τοῦτο οὐκ ἐξ ὑμῶν, θεοῦ τὸ δῶρον·',
     textNotice:
-      'Exemplo acadêmico, enquanto o acervo completo não está disponível.',
+      'Exemplo.',
     literaryGenre: 'Epístola Circular / Exortação Doutrinária (Epístolas Paulinas)',
     genreGuidelines:
       'Atentar para períodos longos com encadeamento causal (γάρ), particípios perfeitos perifrásticos e o contraste entre a antiga condição (Ef 2:1–3) e a nova realidade em Cristo (2:4–10).',
@@ -378,8 +378,7 @@ const SPECIMEN_DOSSIERS: Record<
   },
 };
 
-const NO_EDITORIAL_BASE =
-  'Ainda não há estudo editorial de exegese (gênero, contexto histórico-cultural, comentários) para este versículo. O que este dossiê traz: texto nas traduções, palavras no original com Strong e significados em português, morfologia e referências cruzadas. Use os campos de pesquisa para registrar sua análise.';
+const NO_EDITORIAL_BASE = 'Sem estudo editorial para este versículo.';
 
 function realBibliographicSources(language: 'hebraico' | 'grego') {
   return [
@@ -393,9 +392,9 @@ function realBibliographicSources(language: 'hebraico' | 'grego') {
       id: 'bib-interlinear',
       citation:
         language === 'hebraico'
-          ? 'MorphHB / Open Scriptures Hebrew Bible — texto WLC (domínio público), lema e morfologia CC BY 4.0 (interlinear do Dalet: 443.061 tokens).'
-          : 'MorphGNT / SBLGNT — texto CC BY 4.0, morfologia CC BY-SA 3.0 (interlinear do Dalet: 443.061 tokens).',
-      category: 'Base morfológica aberta',
+          ? 'MorphHB / Open Scriptures Hebrew Bible — texto WLC (domínio público), lema e morfologia CC BY 4.0 .'
+          : 'MorphGNT / SBLGNT — texto CC BY 4.0, morfologia CC BY-SA 3.0 .',
+      category: 'Morfologia',
     },
     {
       id: 'bib-xref',
@@ -494,8 +493,8 @@ export function createExegesisProvider(): ExegesisDataProvider {
           gloss: firstSense
             ? `${firstSense}${occurrences}`
             : token.lexicalMeaning
-              ? `${token.lexicalMeaning} (significado lexical em inglês da base interlinear)`
-              : 'sem significado mapeado nesta base',
+              ? `${token.lexicalMeaning} (significado em inglês)`
+              : 'sem significado aqui',
         };
       });
 
@@ -508,7 +507,7 @@ export function createExegesisProvider(): ExegesisDataProvider {
               chapter: item.chapter,
               verse: item.verseStart,
               relationType: `${item.reference} · ${item.votes.toLocaleString('pt-BR')} votos`,
-              note: item.text || 'Referência cruzada da base OpenBible.info.',
+              note: item.text || 'OpenBible.info (CC BY 4.0).',
             }))
           : [];
       const crossReferencesTotal =
@@ -520,7 +519,7 @@ export function createExegesisProvider(): ExegesisDataProvider {
               id: `tr-${activeTranslation.toLowerCase()}`,
               approachLabel: `Tradução ${activeTranslation}`,
               rendering: `"${officialVerseText}"`,
-              note: 'Texto do acervo do Dalet.',
+              note: 'Texto ARC/CVC.',
             }
           : null,
         otherVerseText
@@ -528,7 +527,7 @@ export function createExegesisProvider(): ExegesisDataProvider {
               id: `tr-${otherTranslation.toLowerCase()}`,
               approachLabel: `Tradução ${otherTranslation}`,
               rendering: `"${otherVerseText}"`,
-              note: 'Texto do acervo do Dalet, para comparar as escolhas de tradução.',
+              note: 'Para comparar as escolhas de tradução.',
             }
           : null,
       ].filter(
@@ -537,12 +536,12 @@ export function createExegesisProvider(): ExegesisDataProvider {
 
       const syntacticOverview =
         tokens.length > 0
-          ? `Sequência real dos ${tokens.length} tokens do interlinear, na ordem do original: ${tokens
+          ? `Sequência das ${tokens.length} palavras, na ordem do original: ${tokens
               .map(
                 (t) =>
                   `${t.originalWord}${t.strongCode ? ` (${t.strongCode})` : ''} — ${t.partOfSpeech}${t.morphology ? `, ${t.morphology}` : ''}`,
               )
-              .join('; ')}. A análise sintática em árvore chega em breve; aqui está a morfologia palavra por palavra.`
+              .join('; ')}. Aqui está a morfologia palavra por palavra.`
           : 'Sem palavras no interlinear para este versículo.';
 
       const specimen = candidates
@@ -551,17 +550,6 @@ export function createExegesisProvider(): ExegesisDataProvider {
           Boolean(entry),
         );
 
-      const realDataNotice = [
-        officialVerseText
-          ? `texto ${activeTranslation}`
-          : 'texto não carregado',
-        tokens.length > 0
-          ? `${tokens.length} palavras no original com Strong e significado em português`
-          : 'sem tokens interlineares',
-        realCrossReferences.length > 0
-          ? `${crossReferencesTotal.toLocaleString('pt-BR')} referências cruzadas reais (mostrando ${realCrossReferences.length})`
-          : 'sem referências cruzadas carregadas',
-      ].join(' · ');
 
       if (specimen) {
         // Amostra editorial escrita à mão (gênero/contextos) + dados
@@ -575,7 +563,7 @@ export function createExegesisProvider(): ExegesisDataProvider {
           passageText: officialVerseText
             ? `[${activeTranslation}] ${officialVerseText}`
             : specimen.passageText,
-          textNotice: `${realDataNotice} Gênero e contextos abaixo são um estudo editorial deste versículo.`,
+          textNotice: 'Estudo editorial deste versículo.',
           originalWords:
             originalWords.length > 0 ? originalWords : specimen.originalWords,
           translationComparisons:
@@ -605,7 +593,7 @@ export function createExegesisProvider(): ExegesisDataProvider {
         passageText: officialVerseText
           ? `[${activeTranslation}] ${officialVerseText}`
           : `Referência selecionada: ${reference}. O texto não foi carregado neste momento.`,
-        textNotice: `Dados reais: ${realDataNotice}.`,
+        textNotice: '',
         literaryGenre: NO_EDITORIAL_BASE,
         genreGuidelines:
           'Verifique se a perícope pertence a narrativa, poesia, profecia, literatura sapiencial, evangelho, epístola ou apocalíptica antes de concluir a interpretação — registre sua identificação nos campos de pesquisa.',
@@ -614,8 +602,8 @@ export function createExegesisProvider(): ExegesisDataProvider {
         culturalContext: NO_EDITORIAL_BASE,
         textualObservations:
           language === 'hebraico'
-            ? 'Texto do interlinear: WLC (MorphHB). Ainda não há aparato crítico de variantes no Dalet.'
-            : 'Texto do interlinear: SBLGNT (MorphGNT). Ainda não há aparato crítico de variantes no Dalet.',
+            ? 'Texto do interlinear: WLC (MorphHB). Sem aparato de variantes.'
+            : 'Texto do interlinear: SBLGNT (MorphGNT). Sem aparato de variantes.',
         syntacticOverview,
         originalWords,
         translationComparisons,
