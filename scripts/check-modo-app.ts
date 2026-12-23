@@ -936,6 +936,15 @@ check(
     decidirRolagemCarrossel({ deltaX: 0, deltaY: 3, deltaMode: 1, ctrlKey: false, scrollLeft: 200, scrollWidth: 1200, clientWidth: 600 }) === 48,
 );
 check('inicial 15:44: área de trabalho: margem única do padrão Dalet (1440px)', inicioFonte.includes('max-w-[1440px]') && !inicioFonte.includes('overflow-x-hidden pb-8'));
+check(
+  'carrosséis da inicial 23 dez: rodinha suave sem o encaixe puxar de volta, toque cancela e teclado anda',
+  inicioFonte.includes("trilho.style.scrollSnapType = 'none'") &&
+    inicioFonte.includes('requestAnimationFrame(aproximar)') &&
+    inicioFonte.includes('distancia * 0.18') &&
+    inicioFonte.includes("addEventListener('pointerdown', cancelarSuavidade)") &&
+    inicioFonte.includes("evento.key === 'ArrowRight'") &&
+    inicioFonte.includes('prefers-reduced-motion: reduce'),
+);
 
 
 // Inicial no padrão das Genealogias (imagem aprovada por Genildo em
