@@ -236,7 +236,7 @@ export function SimbolosFestas({
             id="tempos-simbolos-rede-titulo"
             className="mt-1 font-serif text-[24px] font-semibold leading-tight text-[#F5EBD0] sm:text-[30px]"
           >
-            {TODOS.length} símbolos, {totalConexoes} conexões com selo
+            Símbolos e conexões
           </h3>
           <p className="mt-1.5 text-sm leading-relaxed text-[#C9B98F]">
             Toque num símbolo para abrir as ligações dele. Toque no símbolo
