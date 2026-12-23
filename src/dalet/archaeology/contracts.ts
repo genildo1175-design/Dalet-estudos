@@ -220,3 +220,40 @@ export interface ArchaeologyMaterialEntity {
   imageCredit: ArchaeologyImageCredit;
   scientificReferences: string[];
 }
+
+/** Fase 4 (22 dez 2026): contexto histórico como entidades próprias. */
+export type ArchaeologyContextKind = 'povo' | 'imperio' | 'personagem' | 'evento';
+export type ArchaeologyContextKindFilter = 'todos' | ArchaeologyContextKind;
+
+export interface ArchaeologyContextEntity {
+  id: string;
+  kind: ArchaeologyContextKind;
+  kindLabel: string;
+  nome: string;
+  nomeHistorico: string;
+  testament: Array<Exclude<ArchaeologyTestamentScope, 'todos'>>;
+  filterRegions: Array<Exclude<ArchaeologyRegionFilter, 'todas'>>;
+  periodoLabel: string;
+  /** Datação com "cerca de" quando aproximada. */
+  datacaoLabel: string;
+  /** Ano para ordenar a cronologia (negativo a.C.). */
+  anoOrdenacao: number;
+  territorio: string;
+  resumo: string;
+  /** Evidência externa/material documentada, separada do texto bíblico. */
+  evidencia: string;
+  historia: string;
+  relacaoBiblica: string;
+  interpretacao: string;
+  evidenceLimits: string;
+  evidenceMarker: ArchaeologyEvidenceMarker;
+  biblicalReferences: ArchaeologyBiblicalRef[];
+  artifactIds: string[];
+  geographyIds: string[];
+  materialIds: string[];
+  relatedContextIds: string[];
+  /** Chave da ilustração padrão da aplicação (pintura da casa, nunca foto de achado). */
+  imagemPadrao: string;
+  imageCredit: ArchaeologyImageCredit;
+  scientificReferences: string[];
+}
