@@ -38,7 +38,7 @@ export function MorphologicalWordPanel({
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-[var(--dalet-text-muted)]">
           Clique em qualquer termo das linhas interlineares ou nos resultados
-          tagueados para inspecionar forma original, lema, identificação
+          para inspecionar forma original, lema, identificação
           gramatical, explicação e sistema de classificação utilizado.
         </p>
       </aside>
