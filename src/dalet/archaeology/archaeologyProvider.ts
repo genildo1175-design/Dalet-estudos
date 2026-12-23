@@ -2,6 +2,7 @@ import { dataPortal } from '../core/dataPortal';
 import { ARCHAEOLOGY_CATALOG } from './archaeologyData';
 import { ARCHAEOLOGY_GEOGRAPHY } from './geographyData';
 import { ARCHAEOLOGY_MATERIAL } from './materialData';
+import { ARCHAEOLOGY_CONTEXT } from './contextData';
 import type {
   ArchaeologyArtifactRecord,
   ArchaeologyDataProvider,
@@ -9,6 +10,8 @@ import type {
   ArchaeologyGeographyKindFilter,
   ArchaeologyMaterialEntity,
   ArchaeologyMaterialKindFilter,
+  ArchaeologyContextEntity,
+  ArchaeologyContextKindFilter,
   ArchaeologyPagedResult,
   ArchaeologyQueryParams,
 } from './contracts';
@@ -184,4 +187,26 @@ export function filtrarMaterial(params: {
     ].join(' '));
     return haystack.includes(query);
   });
+}
+
+/** Fase 4: busca/filtros da Fase 1 cobrindo o contexto histórico. */
+export function filtrarContexto(params: {
+  searchQuery: string;
+  testament: ArchaeologyQueryParams['testament'];
+  region: ArchaeologyQueryParams['region'];
+  kind: ArchaeologyContextKindFilter;
+}): ArchaeologyContextEntity[] {
+  const query = normalizeText(params.searchQuery);
+  return ARCHAEOLOGY_CONTEXT.filter((item) => {
+    if (params.kind !== 'todos' && item.kind !== params.kind) return false;
+    if (params.testament !== 'todos' && !item.testament.includes(params.testament)) return false;
+    if (params.region !== 'todas' && !item.filterRegions.includes(params.region)) return false;
+    if (!query) return true;
+    const haystack = normalizeText([
+      item.nome, item.nomeHistorico, item.periodoLabel, item.datacaoLabel,
+      item.territorio, item.resumo, item.evidencia, item.historia, item.kindLabel,
+      item.biblicalReferences.map((r) => `${r.bookName} ${r.chapter}:${r.verse}`).join(' '),
+    ].join(' '));
+    return haystack.includes(query);
+  }).sort((a, b) => a.anoOrdenacao - b.anoOrdenacao);
 }
