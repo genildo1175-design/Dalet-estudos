@@ -514,7 +514,7 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
       ) : erroCatalogo ? (
         <EmptyState
           title="Não foi possível abrir as prateleiras"
-          description="Algo falhou ao carregar o acervo da Biblioteca. Tente de novo em instantes."
+          description="Não foi possível carregar a Biblioteca. Tente de novo."
           actionLabel="Tentar de novo"
           onAction={() => {
             setErroCatalogo(false);
@@ -526,7 +526,7 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
       ) : !itens ? (
         <LoadingState
           title="Abrindo a Biblioteca"
-          description="Arrumando as prateleiras com o acervo do Dalet."
+          description="Carregando…"
         />
       ) : rota.tipo === 'colecao' ? (
         <BibliotecaColecaoView
