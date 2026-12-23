@@ -269,8 +269,7 @@ export function ReaderExegeticalKey(props: ReaderExegeticalKeyProps) {
             </p>
           ) : tokensNotice ? (
             <p className="rounded-xl border border-dashed border-[var(--dalet-border-strong)] bg-[var(--dalet-surface-subtle)] p-3.5 text-sm text-[var(--dalet-ink-muted)]">
-              {tokensNotice} As explicações abaixo continuam disponíveis;
-              o texto no original volta quando a base responder.
+              Não consegui carregar o original agora.
             </p>
           ) : null}
           {data.lexico.verses.map((verse) => {
