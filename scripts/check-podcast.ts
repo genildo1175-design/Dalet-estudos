@@ -92,3 +92,4 @@ if (falhas > 0) {
   process.exit(1);
 }
 console.log('check-podcast: dois episódios conferidos.');
+check('player expandir e recolher com estado salvo', readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('dalet-player-expandido-v1') && readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('Expandir tela do player'));
