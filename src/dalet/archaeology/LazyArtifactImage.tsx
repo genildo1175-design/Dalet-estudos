@@ -60,7 +60,6 @@ function ArchivalVectorPlate({
       </svg>
 
       <div className="relative flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.16em] text-[#5C6458] dark:text-[#9AA39C]">
-        <span>{artifact.catalogCode}</span>
         <span>{artifact.testament}</span>
       </div>
 
