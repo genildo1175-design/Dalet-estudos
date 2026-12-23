@@ -219,7 +219,7 @@ export const JESUS_MAP: JourneyMap = {
     { name: 'Belém', lat: 31.7054, lon: 35.2024, refLabel: 'Lc 2:4', bookId: 'luc', chapter: 2, verse: 4, note: 'Nascimento de Jesus.', major: true },
     { name: 'Nazaré', lat: 32.6996, lon: 35.3035, refLabel: 'Lc 2:39', bookId: 'luc', chapter: 2, verse: 39, note: 'Infância e início do ministério.', major: true },
     { name: 'Cafarnaum', lat: 32.8803, lon: 35.5753, refLabel: 'Mt 4:13', bookId: 'mat', chapter: 4, verse: 13, note: 'Base do ministério na Galileia.', major: true },
-    { name: 'Cesareia de Filipe', lat: 33.2491, lon: 35.6524, refLabel: 'Mt 16:13', bookId: 'mat', chapter: 16, verse: 13, note: 'A confissão de Pedro.' },
+    { name: 'Cesareia de Filipe', lat: 33.2486, lon: 35.6944, refLabel: 'Mt 16:13', bookId: 'mat', chapter: 16, verse: 13, note: 'A confissão de Pedro.' },
     { name: 'Sicar (Siquém)', lat: 32.2139, lon: 35.2817, refLabel: 'Jo 4:5', bookId: 'joa', chapter: 4, verse: 5, note: 'Conversa com a mulher samaritana.' },
     { name: 'Jericó', lat: 31.8711, lon: 35.4444, refLabel: 'Lc 19:1', bookId: 'luc', chapter: 19, verse: 1, note: 'Zaqueu sobe na figueira.' },
     { name: 'Jerusalém', lat: 31.7767, lon: 35.2345, refLabel: 'Lc 19:28', bookId: 'luc', chapter: 19, verse: 28, note: 'Entrada, cruz e ressurreição.', major: true },
