@@ -126,7 +126,7 @@ export default function BibliaInterlinearModule({
         reference: result.reference,
         demoPortugueseSentence: result.portugueseTranslationAvailable
           ? tokens.map((t) => t.portugueseText).join(' ')
-          : 'Tradução por palavra em português ainda não disponível — cada palavra abaixo traz o significado lexical em inglês.',
+          : 'Sem tradução palavra por palavra em português; significados em inglês.',
         demoOriginalOrderSentence: tokens.map((t) => t.originalWord).join(' · '),
         isDemonstrative: false as const,
         sourceNotice: result.notice,
@@ -396,7 +396,7 @@ export default function BibliaInterlinearModule({
             </div>
             {showPortugueseOrderWarning && (
               <span className="text-[11px] text-[var(--dalet-gold-700)]">
-                Ordem portuguesa ainda não disponível — exibindo a ordem original.
+                Na ordem original.
               </span>
             )}
           </div>
@@ -429,14 +429,14 @@ export default function BibliaInterlinearModule({
       {passage.isDemonstrative ? (
         <div className="rounded-md bg-[var(--dalet-surface-subtle)] border border-[var(--dalet-gold-300)]/80 px-4 py-3 text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
           <strong className="font-semibold text-[var(--dalet-gold-700)]">
-            Conteúdo de exemplo:
+            Exemplo:
           </strong>{' '}
           {passage.sourceNotice}
         </div>
       ) : (
         <div className="rounded-md bg-[var(--dalet-surface-subtle)] border border-[var(--dalet-border)] px-4 py-3 text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
           <strong className="font-semibold text-[var(--dalet-olive-800)]">
-            Interlinear completo:
+            Fonte:
           </strong>{' '}
           {passage.sourceNotice}
         </div>
@@ -510,7 +510,7 @@ export default function BibliaInterlinearModule({
                 Clique na palavra para abrir a ficha, no código Strong para o dicionário ou no termo original para dados linguísticos.
               </span>
               <span className="font-dalet-mono">
-                {orderedTokens.length} unidades
+                {orderedTokens.length} palavras
               </span>
             </div>
 
