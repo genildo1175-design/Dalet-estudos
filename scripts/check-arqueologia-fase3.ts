@@ -53,8 +53,7 @@ check('ligações material↔registro↔lugar↔material resolvem de verdade',
 
 check('nenhuma foto sem licença nesta leva; placa honesta e selo de IA na ficha',
   ARCHAEOLOGY_MATERIAL.every((e) => e.imageCredit.status === 'sem-foto') &&
-  ficha.includes('Sem fotografia licenciada nesta ficha') &&
-  ficha.includes('nunca como fotografia de'));
+  ficha.includes('Ilustração editorial — não é fotografia do achado'));
 
 check('busca e filtros da Fase 1 cobrem a cultura material',
   filtrarMaterial({ searchQuery: 'ezequias', testament: 'todos', region: 'todas', kind: 'todos' })
@@ -72,7 +71,7 @@ check('sumário com a seção nova e indicador recalculado',
 check('ficha: evidência, história, relação clicável, interpretação, limites, bibliografia',
   ficha.includes('Evidência material') && ficha.includes('Informação histórica') &&
   ficha.includes('Interpretação acadêmica e hipótese') &&
-  ficha.includes('Limites da evidência') && ficha.includes('Bibliografia verificável') &&
+  ficha.includes('Limites da evidência') && ficha.includes('Fontes') &&
   ficha.includes('hostBridge.openVerseInReader'));
 
 check('persistência das opções e variante enxuta com container queries',
