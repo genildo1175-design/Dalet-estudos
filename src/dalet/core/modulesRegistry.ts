@@ -77,6 +77,18 @@ export const DALET_MODULES: DaletModuleDefinition[] = [
     component: lazy(() => import('../modules/BibliotecaBiblicaModule')),
   },
   {
+    id: 'podcast-dalet',
+    label: 'Podcast',
+    shortLabel: 'Podcast',
+    group: 'instrumentos',
+    description: 'Leituras narradas dos clássicos da fé, com progresso salvo no aparelho.',
+    iconName: 'headphones',
+    supportsContextPanel: false,
+    modos: ['estudo'],
+    defaultContextTitle: 'Podcast',
+    component: lazy(() => import('../modules/PodcastDaletModule')),
+  },
+  {
     id: 'pesquisa-avancada',
     label: 'Pesquisa Avançada',
     shortLabel: 'Pesquisa',
