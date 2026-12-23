@@ -153,8 +153,8 @@ export const FONTES_HISTORICO: readonly {
   },
   {
     id: 'modulo',
-    rotulo: 'Módulos recentes',
-    rotuloSingular: 'Módulo recente',
+    rotulo: 'Ferramentas recentes',
+    rotuloSingular: 'Ferramenta recente',
     descricao: 'Ferramentas abertas na casca, sem data registrada.',
   },
 ];
@@ -210,7 +210,7 @@ export function assuntoDoItem(item: MinhaBibliotecaItem): string {
   }
   if (fonte === 'modulo') {
     const disciplina = item.subtitulo.split('·')[0]?.trim();
-    return disciplina ? `Módulos · ${disciplina}` : 'Módulos';
+    return disciplina ? `Ferramentas · ${disciplina}` : 'Ferramentas';
   }
   return 'Buscas';
 }
@@ -261,7 +261,7 @@ export interface FiltroHistorico {
 
 /**
  * Busca e filtros sobre os registros reunidos. Filtro de período
- * deixa de fora quem não tem data registrada (buscas e módulos):
+ * deixa de fora quem não tem data registrada (buscas e ferramentas):
  * sem data não dá para afirmar que foi no período.
  */
 export function filtrarHistorico(
