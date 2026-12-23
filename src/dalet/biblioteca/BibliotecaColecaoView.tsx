@@ -126,12 +126,6 @@ export function BibliotecaColecaoView({
           className="pointer-events-none absolute inset-[6px] rounded-[10px] border border-[#E4C77B]/30"
         />
         <div className="relative max-w-xl space-y-2 p-6 text-white sm:p-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E4C77B]">
-            {daColecao.length} leituras
-            {colecaoId === 'povos'
-              ? ` · texto completo: ${daColecao.filter((i) => i.textoCompleto).length} de ${daColecao.length}`
-              : ''}
-          </p>
           <h3 className="font-dalet-display text-3xl font-semibold leading-tight sm:text-4xl">
             {colecao.titulo}
           </h3>
@@ -259,7 +253,7 @@ export function BibliotecaItemView({
             {item.colecaoId === 'povos'
               ? item.textoCompleto && item.minutosTextoCompleto
                 ? `Resumo: ${item.minutos} min · Texto completo: ${item.minutosTextoCompleto} min`
-                : `Resumo: ${item.minutos} min · Texto completo: em breve`
+                : `Resumo: ${item.minutos} min`
               : rotuloMinutos(item.minutos)}
             {terminado ? ' · leitura concluída' : ''}
             {comecado
