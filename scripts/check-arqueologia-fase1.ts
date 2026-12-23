@@ -54,11 +54,11 @@ check('contrato de imagem, marcador e limites obrigatórios',
   contratos.includes('ArchaeologyEvidenceMarker') &&
   contratos.includes('evidenceLimits: string'));
 
-check('visão geral com indicadores calculados do acervo real',
-  view.includes('indicadoresDoAcervo') &&
-  view.includes('catalogo.length') &&
+check('visão geral sem indicadores de bastidor',
+  !view.includes('indicadoresDoAcervo') &&
   view.includes('id="arqueologia-visao"') &&
-  view.includes('Destaques do acervo'));
+  view.includes('Destaques') &&
+  !view.includes('Destaques do acervo'));
 
 check('sumário só com seções existentes',
   ['arqueologia-visao', 'arqueologia-acervo', 'arqueologia-linha',
@@ -82,7 +82,7 @@ check('ficha separa evidência, informação, relação, hipótese e limites',
 check('crédito e licença visíveis na ficha, ausência declarada',
   ficha.includes('Fotografia: {artifact.imageCredit.autor}') &&
   ficha.includes('fonte e licença') &&
-  ficha.includes('Sem fotografia licenciada neste registro'));
+  ficha.includes('Ilustração editorial — não é fotografia do achado'));
 
 check('referências clicáveis e destino da busca universal intactos',
   ficha.includes('hostBridge.openVerseInReader') &&
