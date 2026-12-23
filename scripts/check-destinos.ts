@@ -24,9 +24,9 @@ function check(name: string, condition: boolean) {
 const igual = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
 // Casos reais do texto antigo viram intenção tipada.
-check('ref vira versículo', igual(decodeDestinoLegado('ref:gen:1:1:ARC'), abrirVersiculo('gen', 1, 1)));
+check('ref vira versículo', igual(decodeDestinoLegado('ref:gen:1:1:ARC'), abrirVersiculo('gen', 1, 1, 'ARC')));
 check('ref CVC preserva edição', igual(decodeDestinoLegado('ref:jhn:3:16:CVC'), abrirVersiculo('jhn', 3, 16, 'CVC')));
-check('ref versículo 0 é capítulo', igual(decodeDestinoLegado('ref:gen:1:0:ARC'), abrirVersiculo('gen', 1)));
+check('ref versículo 0 é capítulo', igual(decodeDestinoLegado('ref:gen:1:0:ARC'), abrirVersiculo('gen', 1, undefined, 'ARC')));
 check('comentário tipado', decodeDestinoLegado('comentario:mackintosh:gen:1:1')?.tipo === 'comentario');
 check('strong tipado', igual(decodeDestinoLegado('strong:H7225'), abrirStrong('H7225')));
 check('q com codificação', igual(decodeDestinoLegado('q:cora%C3%A7%C3%A3o'), abrirBusca('coração')));
@@ -57,7 +57,7 @@ check('texto solto recusado', decodeDestinoLegado('classicos') === null);
 
 // Salvo novo e antigo leem igual; objeto malformado não passa.
 check('salvo tipado lê', igual(lerDestinoSalvo(abrirVersiculo('gen', 1, 1)), abrirVersiculo('gen', 1, 1)));
-check('salvo antigo lê', igual(lerDestinoSalvo('ref:gen:1:1:ARC'), abrirVersiculo('gen', 1, 1)));
+check('salvo antigo lê', igual(lerDestinoSalvo('ref:gen:1:1:ARC'), abrirVersiculo('gen', 1, 1, 'ARC')));
 check('salvo malformado recusado', lerDestinoSalvo({ tipo: 'versiculo', bookId: 'gen', chapter: 0 }) === null);
 check('salvo lixo recusado', lerDestinoSalvo(42) === null && lerDestinoSalvo({}) === null);
 
