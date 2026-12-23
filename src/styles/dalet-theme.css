@@ -24,8 +24,11 @@
 
   /* Tipografia e bordas */
   --dalet-ink: #1C2119;
-  --dalet-ink-muted: #525A4D;
-  --dalet-ink-subtle: #6E7669;
+  /* Tinta suave no tom das Genealogias (#3E463B é o corpo da
+     revista): escura e nítida, nunca cinza apagado (print de
+     Genildo, 22 dez 2026). */
+  --dalet-ink-muted: #394136;
+  --dalet-ink-subtle: #4A5347;
   --dalet-border: #DFDFD6;
   --dalet-border-strong: #C9C9BE;
 
@@ -116,8 +119,8 @@ html[data-dalet-theme='linen'] {
 
   /* Tinta marrom-escura quente e bordas de pergaminho */
   --dalet-ink: #2E241B;
-  --dalet-ink-muted: #5E5042;
-  --dalet-ink-subtle: #6B5A49;
+  --dalet-ink-muted: #463A2E;
+  --dalet-ink-subtle: #524334;
   --dalet-border: #E2D2B4;
   --dalet-border-strong: #C9B183;
 
@@ -198,8 +201,8 @@ html[data-dalet-theme='dark'] {
 
   /* Textos suaves e bordas discretas */
   --dalet-ink: #F0EDE4;
-  --dalet-ink-muted: #C2C7C0;
-  --dalet-ink-subtle: #9AA39C;
+  --dalet-ink-muted: #DDE2DA;
+  --dalet-ink-subtle: #B9C2BA;
   --dalet-border: #323B36;
   --dalet-border-strong: #46534C;
 
@@ -267,8 +270,8 @@ html[data-dalet-theme='black'] {
 
   /* Texto claro quente e bordas discretas */
   --dalet-ink: #F5F2EA;
-  --dalet-ink-muted: #CFC9BB;
-  --dalet-ink-subtle: #A8A294;
+  --dalet-ink-muted: #E2DCCB;
+  --dalet-ink-subtle: #C4BDA9;
   --dalet-border: #2A2A28;
   --dalet-border-strong: #3D3D3A;
 
@@ -858,6 +861,83 @@ html[data-dalet-theme='black'] {
   font-weight: 600;
   color: var(--dalet-olive-950);
   margin: 0 0 0.75rem;
+}
+
+/*
+ * Fontes escuras e nítidas no padrão Genealogias (prints de
+ * Genildo, 22 dez 2026 às 21:58: imagem 1 Genealogias é o
+ * padrão; imagem 2 Arqueologia estava clara/apagada).
+ *
+ * Causa: o corpo das Genealogias é 15px em #3E463B com título
+ * semibold; os cartões das outras páginas usavam descrição e
+ * meta em text-xs no cinza fixo #5C6458 (e vizinhos), kicker
+ * no dourado claro #A6843E e título serifado sem peso — a
+ * Cormorant só carrega 500/600/700, então sem peso ela cai no
+ * 500, fino e apagado. A classe dalet-pagina-padrao marca, na
+ * casca (CentralWorkspace), todas as páginas do padrão —
+ * exceções Leitor, Atlas e Linha do Tempo ficam fora, e o
+ * texto bíblico/menu Aa não passa por aqui.
+ *
+ * Correção na peça central, valendo para página nova também:
+ * cinzas apagados fixos remapeados para a tinta suave do tema
+ * (escura no claro, clara no escuro — o par dark: continua
+ * valendo pelo token), dourado de texto no tom fundo
+ * (--dalet-gold-700), título sempre semibold (bold explícito
+ * preservado), meta mono em peso 500 e descrição de cartão
+ * um ponto acima do text-xs. Sobre superfície escura da
+ * própria página (barra do sumário, banner), o tom claro
+ * volta — nada de tinta escura sobre fundo escuro.
+ * Regras fora de camada de propósito: vencem as utilidades
+ * de cor do Tailwind, como as de escala em px abaixo.
+ */
+.dalet-pagina-padrao {
+  color: var(--dalet-ink);
+  /* Subpixel em vez de antialiased: traço mais escuro e nítido
+     no Windows, como na página das Genealogias do print. */
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+.dalet-pagina-padrao :where(h1, h2, h3, h4):not(.font-bold):not(.font-extrabold):not(.font-black) {
+  font-weight: 600;
+}
+.dalet-pagina-padrao :where(.font-mono, .font-dalet-mono):not(.font-bold):not(.font-semibold) {
+  font-weight: 500;
+}
+.dalet-pagina-padrao :where(p, li, dd).text-xs:not([class*='sm:text-']) {
+  font-size: 0.8125rem;
+}
+.dalet-pagina-padrao :where(
+  .text-\[\#5C6458\], .text-\[\#52564E\], .text-\[\#6B6F66\],
+  .text-\[\#6B7267\], .text-\[\#787B72\], .text-\[\#8A948D\],
+  .text-\[\#8E8A7E\], .text-\[\#5D6158\], .text-\[\#4A4E46\],
+  .text-\[\#4E524A\]
+):not([class*='hover:text-']) {
+  color: var(--dalet-ink-muted);
+}
+.dalet-pagina-padrao .text-\[\#A6843E\]:not([class*='hover:text-']) {
+  color: var(--dalet-gold-700);
+}
+.dalet-pagina-padrao :where(input, textarea)::placeholder {
+  color: var(--dalet-ink-subtle);
+  opacity: 1;
+}
+/* Superfície escura dentro da página: tom claro de volta. */
+.dalet-pagina-padrao :where(
+  [class*='bg-[#14100A]'], [class*='bg-[#22301C]'],
+  [class*='bg-[#2C3B24]'], [class*='bg-[#1E241C]']
+) :where(.text-\[\#A6843E\]) {
+  color: #E8C476;
+}
+.dalet-pagina-padrao :where(
+  [class*='bg-[#14100A]'], [class*='bg-[#22301C]'],
+  [class*='bg-[#2C3B24]'], [class*='bg-[#1E241C]']
+) :where(
+  .text-\[\#5C6458\], .text-\[\#52564E\], .text-\[\#6B6F66\],
+  .text-\[\#6B7267\], .text-\[\#787B72\], .text-\[\#8A948D\],
+  .text-\[\#8E8A7E\], .text-\[\#5D6158\], .text-\[\#4A4E46\],
+  .text-\[\#4E524A\]
+) {
+  color: #D9DECF;
 }
 
 .font-dalet-sans {
