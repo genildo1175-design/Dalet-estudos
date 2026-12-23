@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { abrirVersiculo } from '../core/destinos';
 import { AssistantWorkspaceView } from '../assistant/AssistantWorkspaceView';
 import { READER_ATLAS_FOCUS_KEY } from '../components/reader/readerShared';
 import type { AssistantHostBridge } from '../assistant/contracts';
@@ -20,8 +21,7 @@ export default function AssistenteInvestigacaoModule({
     initialDestino?.tipo === 'estudo' ? initialDestino.id : undefined;
   const hostBridge = useMemo<AssistantHostBridge>(
     () => ({
-      openVerseInReader: ({
-        bookName,
+      openVerseInReader: ({ bookId, bookName,
         chapter,
         verse,
         investigationTitle,
@@ -41,7 +41,7 @@ export default function AssistenteInvestigacaoModule({
           ],
         });
         onOpenContextPanel();
-        onNavigateModule('leitura-biblica');
+        onNavigateModule('leitura-biblica', abrirVersiculo(bookId, chapter, verse));
       },
       openStrongEntry: (strongCode, contextTerm) => {
         onSelectTool({
