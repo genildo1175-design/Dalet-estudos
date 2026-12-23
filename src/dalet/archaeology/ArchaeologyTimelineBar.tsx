@@ -27,7 +27,7 @@ export function ArchaeologyTimelineBar({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-xs font-medium text-[#2C3B24] dark:text-[#82D0C2]">
           <Clock className="w-4 h-4 text-[#A6843E] dark:text-[#DFB85C]" />
-          <span>Linha Histórica dos Achados ({items.length} registros em ordem cronológica)</span>
+          <span>Linha histórica</span>
         </div>
         <span className="text-[11px] font-mono text-[#6B7267] tabular-nums dark:text-[#9AA39C]">
           {formatShortYear(items[0].datingYearSort)} —{' '}
