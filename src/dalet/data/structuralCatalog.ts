@@ -16,14 +16,10 @@ export const DALET_HOME_INSTRUMENTS: DaletStudyInstrument[] = [
     title: 'Leitor Bíblico',
     discipline: 'Texto Sagrado',
     description:
-      'Leitura contínua em coluna acadêmica, marcação de perícopes e apoio de notas no painel contextual.',
+      'Leitura da Bíblia com marcações e notas.',
     iconName: 'book',
     keywords: ['leitura', 'texto', 'capítulo', 'versículo', 'bíblia', 'romanos', 'salmos'],
-    contextNotes: [
-      'Tipografia otimizada para leitura prolongada em 65–75 caracteres por linha.',
-      'Integração direta com o painel lateral direito para aparato e referências.',
-      'Preserva o foco no texto sem poluição visual.',
-    ],
+    contextNotes: ['Preserva o foco no texto sem poluição visual.'],
   },
   {
     id: 'inst-dicionario-strong',
@@ -32,14 +28,10 @@ export const DALET_HOME_INSTRUMENTS: DaletStudyInstrument[] = [
     title: 'Dicionário Strong',
     discipline: 'Léxico Numerado',
     description:
-      'Consulta estruturada de entradas hebraicas (H) e gregas (G) com raízes, definições e ocorrências.',
+      'Verbetes hebraicos (H) e gregos (G) com raízes, definições e ocorrências.',
     iconName: 'book-marked',
     keywords: ['strong', 'dicionário', 'léxico', 'raiz', 'h1254', 'g3056', 'verbete'],
-    contextNotes: [
-      'Indexação preparada para códigos H (Antigo Testamento) e G (Novo Testamento).',
-      'Exibição limpa de transliteração, classe gramatical e campo semântico.',
-      'Verbetes em hebraico e grego, com raízes e ocorrências.',
-    ],
+    contextNotes: ['Verbetes em hebraico e grego, com raízes e ocorrências.'],
   },
   {
     id: 'inst-hebraico-biblico',
@@ -48,14 +40,10 @@ export const DALET_HOME_INSTRUMENTS: DaletStudyInstrument[] = [
     title: 'Hebraico Bíblico',
     discipline: 'Língua Original · AT',
     description:
-      'Ambiente dedicado ao texto massorético, morfologia nominal e verbal, binyanim e acentuação.',
+      'Texto massorético, raízes, troncos verbais e acentuação.',
     iconName: 'scroll',
     keywords: ['hebraico', 'massorético', 'binyan', 'torá', 'antigo testamento', 'dalet'],
-    contextNotes: [
-      'Suporte tipográfico apropriado para leitura da direita para a esquerda (RTL).',
-      'Organização por análise morfológica, raiz trilítera e notas sintáticas.',
-      'Texto massorético, raízes e morfologia do Antigo Testamento.',
-    ],
+    contextNotes: ['Texto massorético, raízes e morfologia do Antigo Testamento.'],
   },
   {
     id: 'inst-grego-biblico',
@@ -67,11 +55,7 @@ export const DALET_HOME_INSTRUMENTS: DaletStudyInstrument[] = [
       'Estudo do grego koiné com foco em análise verbal, casos sintáticos e aparato crítico do Novo Testamento.',
     iconName: 'lexicon',
     keywords: ['grego', 'koiné', 'novo testamento', 'morfologia', 'sintaxe', 'logos'],
-    contextNotes: [
-      'Estrutura pensada para conjugação, tempo, modo, voz e função sintática.',
-      'Separação nítida entre texto grego, análise gramatical e comentários.',
-      'Grego koiné, casos e verbos do Novo Testamento.',
-    ],
+    contextNotes: ['Grego koiné, casos e verbos do Novo Testamento.'],
   },
   {
     id: 'inst-biblia-interlinear',
@@ -80,14 +64,10 @@ export const DALET_HOME_INSTRUMENTS: DaletStudyInstrument[] = [
     title: 'Bíblia Interlinear',
     discipline: 'Comparação Textual',
     description:
-      'Alinhamento termo a termo entre o texto original, transliteração, código léxico e tradução em português.',
+      'Texto original, transliteração e tradução, palavra por palavra.',
     iconName: 'columns',
     keywords: ['interlinear', 'alinhamento', 'transliteração', 'palavra', 'paralelo'],
-    contextNotes: [
-      'Blocos verticais alinhados por termo original e equivalência lexical.',
-      'Facilita a conferência imediata com o Dicionário Strong e análise morfológica.',
-      'Visualização adaptável para computador, tablet e celular.',
-    ],
+    contextNotes: ['Texto original e tradução, palavra por palavra.'],
   },
   {
     id: 'inst-exegese',
@@ -96,14 +76,10 @@ export const DALET_HOME_INSTRUMENTS: DaletStudyInstrument[] = [
     title: 'Exegese',
     discipline: 'Método & Interpretação',
     description:
-      'Roteiro metodológico para delimitação de perícope, contexto histórico-literário, estrutura e síntese.',
+      'Delimitação da passagem, contexto, gramática e síntese.',
     iconName: 'compass',
     keywords: ['exegese', 'hermenêutica', 'perícope', 'contexto', 'estrutura', 'comentário'],
-    contextNotes: [
-      'Etapas organizadas: texto e tradução, contexto histórico, análise literária e teologia.',
-      'Permite acoplar notas no caderno de estudos e referências no painel direito.',
-      'Método histórico-gramatical, passo a passo.',
-    ],
+    contextNotes: ['Método histórico-gramatical, passo a passo.'],
   },
   {
     id: 'inst-atlas-biblico',
@@ -112,14 +88,10 @@ export const DALET_HOME_INSTRUMENTS: DaletStudyInstrument[] = [
     title: 'Atlas Bíblico',
     discipline: 'Geografia Histórica',
     description:
-      'Mapeamento de regiões, cidades, relevo, rotas comerciais e deslocamentos narrados nas Escrituras.',
+      'Regiões, cidades, relevo e rotas das Escrituras.',
     iconName: 'map',
     keywords: ['atlas', 'mapa', 'geografia', 'jerusalém', 'galileia', 'rotas', 'territórios'],
-    contextNotes: [
-      'Organização por períodos geográficos: Patriarcas, Êxodo, Monarquia e Viagens Paulinas.',
-      'Fichas descritivas de localidades conectadas às passagens bíblicas.',
-      'Regiões, cidades e rotas do mundo bíblico.',
-    ],
+    contextNotes: ['Regiões, cidades e rotas do mundo bíblico.'],
   },
   {
     id: 'inst-cronologia-biblica',
@@ -128,14 +100,10 @@ export const DALET_HOME_INSTRUMENTS: DaletStudyInstrument[] = [
     title: 'Cronologia Bíblica',
     discipline: 'História & Eras',
     description:
-      'Linha histórica articulando eras bíblicas, reinados de Judá e Israel, profetas e eventos intertestamentários.',
+      'Eras, reinados, profetas e eventos em ordem histórica.',
     iconName: 'clock',
     keywords: ['cronologia', 'linha do tempo', 'eras', 'reis', 'profetas', 'história'],
-    contextNotes: [
-      'Estrutura sequencial com marcos cronológicos, referências e contexto do Oriente Antigo.',
-      'Alinhamento tabular com numerais monoespaçados para precisão visual.',
-      'Eras, reis e profetas em ordem histórica.',
-    ],
+    contextNotes: ['Eras, reis e profetas em ordem histórica.'],
   },
 ];
 
@@ -189,7 +157,7 @@ export const DALET_STRUCTURAL_TOOLS: DaletToolItem[] = DALET_HOME_INSTRUMENTS.ma
   title: inst.title,
   category: inst.discipline,
   summary: inst.description,
-  availabilityLabel: 'Em breve',
+  availabilityLabel: '',
   iconName: inst.iconName,
   targetModuleId: inst.moduleId,
   contextNotes: inst.contextNotes,
