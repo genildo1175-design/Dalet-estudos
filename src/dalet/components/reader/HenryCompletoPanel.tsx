@@ -69,8 +69,7 @@ function WorkCredit({ work }: { work: FullCommentaryWork | null }) {
               (já está no cartão) e sem bastidor de lote. A cobertura
               honesta fica: tradução em andamento, capítulo a
               capítulo, e os continuadores de Romanos–Apocalipse. */}
-          {work.title} — tradução integral em andamento, capítulo a
-          capítulo. Gênesis–Atos de Matthew Henry; Romanos–Apocalipse,
+          {work.title}. Gênesis–Atos de Matthew Henry; Romanos–Apocalipse,
           dos continuadores dele
           {work.sourceEdition ? `. Fonte: ${work.sourceEdition}` : ''}
           {work.license ? ` · ${work.license}` : ''}.
