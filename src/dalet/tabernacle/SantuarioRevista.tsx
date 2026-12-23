@@ -224,8 +224,7 @@ export function SantuarioRevista({ onSelectElementById, onViewMode }: SantuarioR
           DALET <span className="text-[#A6843E] dark:text-[#DFB85C]">|</span> SANTUÁRIO
         </h2>
         <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-[#52564E] dark:text-[#C2C7C0]">
-          Arquitetura, Sacerdócio, Sacrifícios e História dos Templos Bíblicos — quatro
-          publicações, do Tabernáculo no deserto ao templo de Herodes, distinguindo texto
+          Arquitetura, Sacerdócio, Sacrifícios e História dos Templos Bíblicos — do Tabernáculo no deserto ao templo de Herodes, distinguindo texto
           bíblico, evidência arqueológica, fonte histórica e interpretação.
         </p>
       </div>
@@ -280,12 +279,10 @@ export function SantuarioRevista({ onSelectElementById, onViewMode }: SantuarioR
           </h3>
           <p className="mt-1.5 text-xs leading-relaxed text-[#C9B98F]">{publicacao.legenda}</p>
           <ol className="mt-4 divide-y divide-white/10">
-            {publicacao.capitulos.map((capitulo, indice) => {
-              const disponivel = Boolean(capitulo.ancora || capitulo.elementoId || capitulo.modo);
+            {publicacao.capitulos.filter((capitulo) => capitulo.ancora || capitulo.elementoId || capitulo.modo).map((capitulo, indice) => {
               return (
                 <li key={capitulo.titulo}>
-                  {disponivel ? (
-                    <button
+                  <button
                       type="button"
                       onClick={() => abrirCapitulo(capitulo)}
                       className="grid w-full grid-cols-[44px_1fr_auto] items-baseline gap-3 py-3 text-left cursor-pointer"
@@ -303,24 +300,6 @@ export function SantuarioRevista({ onSelectElementById, onViewMode }: SantuarioR
                       </span>
                       <span aria-hidden="true" className="text-[#DFB85C]">→</span>
                     </button>
-                  ) : (
-                    <div className="grid grid-cols-[44px_1fr_auto] items-baseline gap-3 py-3">
-                      <span className="font-serif text-[19px] font-semibold tabular-nums text-[#8A7A55]">
-                        {String(indice + 1).padStart(2, '0')}
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block font-serif text-[17px] font-semibold leading-snug text-[#C9B98F]">
-                          {capitulo.titulo}
-                        </span>
-                        <span className="mt-0.5 block text-sm leading-relaxed text-[#8A7A55]">
-                          {capitulo.descricao}
-                        </span>
-                      </span>
-                      <span className="rounded-full border border-[#C69B3A]/50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-[#DFB85C]">
-                        Em breve
-                      </span>
-                    </div>
-                  )}
                 </li>
               );
             })}
@@ -328,11 +307,11 @@ export function SantuarioRevista({ onSelectElementById, onViewMode }: SantuarioR
         </div>
       </div>
 
-      {/* Fechamento editorial: vale para as quatro
+      {/* Glossário e fontes: vale para as quatro
           publicações, sem repetir capítulo em cada sumário. */}
-      <nav aria-label="Fechamento editorial" className="flex flex-wrap items-center gap-2">
+      <nav aria-label="Glossário e fontes" className="flex flex-wrap items-center gap-2">
         <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#A6843E] dark:text-[#DFB85C]">
-          Fechamento editorial
+          Glossário e fontes
         </span>
         {[
           ['santuario-marcadores', 'Marcadores de leitura'],
