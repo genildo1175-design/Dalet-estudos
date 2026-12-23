@@ -681,7 +681,7 @@ export function createSyntaxProvider(): SyntaxDataProvider {
         fromCache: false,
         passages: filtered,
         notice:
-          'Exibindo passagens de exemplo anotadas (ETCBC/BHSA e MorphGNT/PROIEL). Nenhuma estrutura sintática é inventada fora das bases linguísticas anotadas.',
+          'Exemplos (ETCBC/BHSA e MorphGNT/PROIEL).',
       };
       cache.set(query, response);
       return response;
