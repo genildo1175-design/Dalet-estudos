@@ -88,6 +88,7 @@ export function MaterialSection({ searchQuery, testament, region, hostBridge, on
             key={opt.id}
             type="button"
             onClick={() => setKind(opt.id)}
+            aria-pressed={kind === opt.id}
             className={`shrink-0 whitespace-nowrap rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
               kind === opt.id
                 ? 'border-[#2C3B24] bg-[#2C3B24] text-[#F5F5F0] dark:border-[#6BC2B2] dark:bg-[#6BC2B2] dark:text-[#131715]'
