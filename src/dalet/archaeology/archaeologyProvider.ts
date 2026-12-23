@@ -124,7 +124,7 @@ export function createArchaeologyProvider(): ArchaeologyDataProvider {
       fromCache: false,
       supabaseConnected: false,
       notice:
-        'Acervo documentado do mundo bíblico, com fontes e crédito de imagem.',
+        '',
     };
 
     setCache(cacheKey, result);
