@@ -667,7 +667,7 @@ function aparelhoOrigem() {
       tela.includes('Confira antes de gravar') &&
       tela.includes('Juntar sem duplicar') &&
       tela.includes('Sim, substituir tudo') &&
-      tela.includes('Não é sincronização nem nuvem'),
+      tela.includes('sem conta, tudo fica só neste aparelho'),
   );
   check(
     'cópia aparece em todos os níveis, detalhe maior fora do Básico',
