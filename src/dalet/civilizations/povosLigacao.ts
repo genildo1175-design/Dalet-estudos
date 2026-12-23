@@ -20,24 +20,11 @@ import type {
   BiblicalCivilizationEntry,
   CivilizationBiblicalRef,
 } from './contracts';
-
-/** Códigos antigos da base -> código do catálogo dos 66 livros. */
-const CODIGOS_ANTIGOS: Record<string, string> = {
-  '1ki': '1re',
-  '2ki': '2re',
-  jdg: 'jui',
-  luk: 'luc',
-  act: 'ato',
-  psa: 'sal',
-  hos: 'ose',
-  nah: 'nau',
-  ezr: 'esd',
-  neh: 'nee',
-};
+import { normalizarBookIdCanonico } from '../core/destinos';
 
 /** Código do livro no catálogo atual, traduzindo código antigo. */
 export function normalizarCodigoLivro(bookId: string): string {
-  return CODIGOS_ANTIGOS[bookId] ?? bookId;
+  return normalizarBookIdCanonico(bookId);
 }
 
 export type LigacaoPovo = 'capitulo' | 'livro';
@@ -62,7 +49,7 @@ export function povosLigadosAoContexto(
   const ligados: PovoLigado[] = [];
   for (const povo of povos) {
     const doLivro = povo.biblicalReferences.filter(
-      (ref) => normalizarCodigoLivro(ref.bookId) === bookId,
+      (ref) => normalizarCodigoLivro(ref.bookId) === normalizarCodigoLivro(bookId),
     );
     if (doLivro.length === 0) continue;
     const doCapitulo = doLivro.filter(
