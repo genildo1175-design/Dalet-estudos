@@ -293,7 +293,7 @@ export function BibliotecaLeituraView({
     return (
       <LoadingState
         title={`Preparando ${item.titulo}`}
-        description="Montando a página de leitura a partir do acervo."
+        description="Abrindo a leitura…"
       />
     );
   }
@@ -470,7 +470,7 @@ export function BibliotecaLeituraView({
           </div>
         </section>
       ))}
-      <section aria-label="Fecho deste lote">
+      <section aria-label="Conclusão">
         <p>
           <TextoComReferencias
             text={completoClassico.conclusao}
