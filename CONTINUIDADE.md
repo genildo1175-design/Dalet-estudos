@@ -9397,3 +9397,10 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - Rádio sem explicação do relógio nem texto longo sob o título; ficou título, artista, grade compacta e crédito CC BY. Podcast mantém capa por episódio, velocidade, progresso salvo, fundo musical, sobre e referências.
 - **Arquivos:** novo `PlayerDalet.tsx`; alterados `RadioDaletModule.tsx`, `PodcastDaletModule.tsx`, `scripts/check-radio.ts`, `scripts/check-podcast.ts` e este registro. `npm run check` inteiro verde localmente. Sem prova de som/toque/surround na web/celular de Genildo: teste dele. Com uma faixa só na rádio, anterior/próxima reiniciam a mesma música.
 - App: https://dalet-estudos.vercel.app/
+
+## Player expansível (23 dez 2026)
+
+- Genildo pediu opção de expandir a tela do player no tablet, web e PC, abrindo na largura dos banners/páginas, podendo usar compacto ou aberto. Aprovou publicar em 23 dez 2026 às 20:19 -03.
+- Botão Expandir sobre a capa em telas médias para cima; expandido até 1440px, Recolher e Esc voltam, retorno visível, sem rolagem horizontal. Estado salvo no aparelho (`dalet-player-expandido-v1`), valendo para Rádio e Podcast pelo player modular fora do core.
+- **Arquivos:** `src/dalet/player/PlayerDalet.tsx`, provas em `scripts/check-radio.ts` e `scripts/check-podcast.ts`, e este registro. `npm run check` inteiro verde localmente na preparação. Sem prova de expandir/toque/som no tablet/web/PC de Genildo: teste dele.
+- App: https://dalet-estudos.vercel.app/
