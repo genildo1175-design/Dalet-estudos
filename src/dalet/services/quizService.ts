@@ -456,7 +456,7 @@ function completeVerseGenerator(level: QuizLevel, used: Set<string>): Generator 
         distractors: [...seed.distractors],
         reference,
         explanation: `O texto completo diz: “${text}”`,
-        sourceLabel: 'Texto ARC real da base do Dalet',
+        sourceLabel: 'Texto ARC',
         usesStrongPt: false,
       });
     }
@@ -493,7 +493,7 @@ function identifyReferenceGenerator(level: QuizLevel, used: Set<string>): Genera
         distractors: others,
         reference,
         explanation: `Esse é o texto de ${reference} na ARC.`,
-        sourceLabel: 'Texto ARC real da base do Dalet',
+        sourceLabel: 'Texto ARC',
         usesStrongPt: false,
       });
     }
@@ -537,7 +537,7 @@ function bookGenerator(level: QuizLevel, used: Set<string>): Generator {
           ],
           reference: `${book.name} 1:1`,
           explanation: `${book.name} é o livro nº ${book.order} da Bíblia, no ${correct}.`,
-          sourceLabel: 'Catálogo dos 66 livros do Dalet',
+          sourceLabel: 'Os 66 livros',
           usesStrongPt: false,
         });
       } else if (kind === 'categoria') {
@@ -556,7 +556,7 @@ function bookGenerator(level: QuizLevel, used: Set<string>): Generator {
           distractors: others,
           reference: `${book.name} 1:1`,
           explanation: `${book.name} faz parte do grupo ${book.category}, no ${book.testament === 'AT' ? 'Antigo' : 'Novo'} Testamento.`,
-          sourceLabel: 'Catálogo dos 66 livros do Dalet',
+          sourceLabel: 'Os 66 livros',
           usesStrongPt: false,
         });
       } else if (kind === 'capitulos') {
@@ -573,7 +573,7 @@ function bookGenerator(level: QuizLevel, used: Set<string>): Generator {
           distractors,
           reference: `${book.name} ${book.chapters}:1`,
           explanation: `${book.name} tem ${book.chapters} ${book.chapters === 1 ? 'capítulo' : 'capítulos'}.`,
-          sourceLabel: 'Catálogo dos 66 livros do Dalet',
+          sourceLabel: 'Os 66 livros',
           usesStrongPt: false,
         });
       } else if (kind === 'vizinho') {
@@ -598,7 +598,7 @@ function bookGenerator(level: QuizLevel, used: Set<string>): Generator {
           distractors: others,
           reference: `${neighbor.name} 1:1`,
           explanation: `Na ordem da Bíblia, ${neighbor.name} vem ${after ? 'depois' : 'antes'} de ${book.name}.`,
-          sourceLabel: 'Catálogo dos 66 livros do Dalet',
+          sourceLabel: 'Os 66 livros',
           usesStrongPt: false,
         });
       } else {
@@ -615,7 +615,7 @@ function bookGenerator(level: QuizLevel, used: Set<string>): Generator {
           distractors,
           reference: `${book.name} 1:1`,
           explanation: `${book.name} é o ${book.order}º livro da Bíblia (${book.testament === 'AT' ? 'Antigo' : 'Novo'} Testamento).`,
-          sourceLabel: 'Catálogo dos 66 livros do Dalet',
+          sourceLabel: 'Os 66 livros',
           usesStrongPt: false,
         });
       }
@@ -664,8 +664,8 @@ function strongMeaningGenerator(used: Set<string>): Generator {
         correct: word.shortDefinitionPt,
         distractors: others.map((w) => w.shortDefinitionPt),
         reference: 'João 1:1',
-        explanation: `A ficha ${word.code} da base Strong em português traz: “${word.definitionPt}”${word.occurrencesCount !== null ? ` São ${word.occurrencesCount.toLocaleString('pt-BR')} ocorrências no interlinear.` : ''}`,
-        sourceLabel: 'Base Strong em português do Dalet',
+        explanation: `O verbete ${word.code} traz: “${word.definitionPt}”${word.occurrencesCount !== null ? ` São ${word.occurrencesCount.toLocaleString('pt-BR')} ocorrências no interlinear.` : ''}`,
+        sourceLabel: 'Dicionário Strong em português',
         usesStrongPt: true,
       });
     }
@@ -702,7 +702,7 @@ function strongOccurrencesGenerator(used: Set<string>): Generator {
         distractors: options.filter((w) => w.code !== correct.code).map(label),
         reference: 'João 1:1',
         explanation: `${correct.originalWord} (${correct.code}) tem ${(correct.occurrencesCount ?? 0).toLocaleString('pt-BR')} ocorrências contadas no interlinear do Dalet, mais que as outras opções.`,
-        sourceLabel: 'Contagens reais do interlinear do Dalet',
+        sourceLabel: 'Interlinear',
         usesStrongPt: true,
       });
     } catch {
@@ -771,7 +771,7 @@ function crossReferenceGenerator(used: Set<string>): Generator {
           distractors,
           reference,
           explanation: `${correctLabel} aparece entre as referências cruzadas mais votadas de ${reference} (${correctItem.votes.toLocaleString('pt-BR')} votos). ${CROSS_REFERENCES_ATTRIBUTION}`,
-          sourceLabel: 'Referências cruzadas reais do Dalet',
+          sourceLabel: 'Referências cruzadas',
           usesStrongPt: false,
         });
       } catch {
