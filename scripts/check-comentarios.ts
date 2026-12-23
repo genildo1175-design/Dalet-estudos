@@ -165,14 +165,12 @@ check(
 );
 check(
   'painel sem cobertura não promete tradução a caminho',
-  painelFonte.includes('Ainda não há comentário clássico traduzido para') &&
+  painelFonte.includes('Sem comentário clássico para') &&
     !painelFonte.includes('Estamos traduzindo'),
 );
 check(
   'Descobrir sem cobertura não promete tradução a caminho',
-  descobrirFonte.includes(
-    'Ainda não há comentário clássico traduzido para esta passagem',
-  ) && !descobrirFonte.includes('Estamos traduzindo'),
+  descobrirFonte.includes('Sem comentário clássico para esta passagem') && !descobrirFonte.includes('Estamos traduzindo'),
 );
 check(
   'Raio-X do livro também não promete comentário em preparação',
