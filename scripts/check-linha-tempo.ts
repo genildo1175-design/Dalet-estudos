@@ -239,7 +239,7 @@ check('alvos de toque contidos: 40px no celular, chips de 36px na web',
   (atlas.match(/h-\[44px\]/g) ?? []).length >= 4);
 check('prova ligada no npm run check',
   ler('package.json').includes('"linha-tempo": "tsx scripts/check-linha-tempo.ts"') &&
-  ler('package.json').includes('npm run linha-tempo && npm run velocidade && npm run ligacao-paineis && npm run instalavel && npm run lint'));
+  ler('package.json').includes('npm run linha-tempo && npm run velocidade && npm run ligacao-paineis && npm run instalavel && npm run sem-bastidores && npm run lint'));
 check('cerca de fronteiras conhece a pasta isolada',
   ler('scripts/check-fronteiras.mjs').includes("'linha-do-tempo'"));
 
@@ -1657,8 +1657,8 @@ check('sumário navegável leva ao conteúdo existente sem duplicar',
     .every((e) => tabRevista.includes(e)) &&
   tabRevista.includes("modo: 'comparacao'") && tabRevista.includes("modo: 'historico'") &&
   tabVista.includes('<TabernaculoAnimado') && tabVista.includes('<FiguraDoVerdadeiro'));
-check('capítulos futuros nomeados como em breve, sem artigo fingido',
-  tabRevista.includes('Em breve') &&
+check('capítulos sem artigo fora do sumário, sem em breve',
+  !tabRevista.includes('Em breve') &&
   ['O sacerdócio','Enciclopédia dos Sacrifícios','Atlas dos materiais','Um dia de serviço do sacerdote','Davi e a preparação','Decreto de Ciro e o retorno','Átrios e quem podia entrar','Portas históricas','Vista do Monte das Oliveiras','Jesus e o templo']
     .every((t) => tabRevista.includes(`titulo: '${t}'`)) &&
   !tabRevista.includes('piloto') && !tabRevista.includes('lote'));
@@ -1905,7 +1905,7 @@ check('oito publicações com capa própria leve e sumário navegável',
    'Reis de Israel e de Judá','Genealogias pós-exílicas',
    'Genealogia de Jesus Cristo','profecias messiânicas',
    'Grandes curiosidades genealógicas','Das origens da humanidade',
-   'genealogias-sumario','Em breve','loading="lazy"']
+   'genealogias-sumario','loading="lazy"']
     .every((t) => genRevista.includes(t)) &&
   ['capa-adao-noe.webp','capa-noe-abraao.webp','capa-abraao-patriarcas.webp',
    'capa-reis-israel-juda.webp','capa-pos-exilico.webp',
@@ -2429,14 +2429,14 @@ check('bibliografia verificável das oito publicações com selo de fonte',
 check('marcadores persistidos, continuar lendo, notas e PDF honesto',
   ['genealogias-marcadores','dalet-genealogias-marcadores-v1',
    'dalet-genealogias-ultima-leitura-v1','Continuar de onde parei',
-   'genealogias-notas','Guardar no Caderno','base única de anotações',
+   'genealogias-notas','Guardar no Caderno',
    'Guardar a revista em PDF','Salvar como PDF','@media print',
    '#genealogias-pagina'].every((t) => genFechamento.includes(t)) &&
   genVista.includes('id="genealogias-pagina"') &&
   genVista.includes('<FechamentoGenealogias') &&
   genModulo.includes('anotarNoCaderno') &&
   genModulo.includes('gravarEntradaNaBase') &&
-  genRevista.includes('Fechamento editorial'));
+  genRevista.includes('Glossário e fontes'));
 check('fechamento ligado à navegação editorial, uma rolagem só',
   ['genealogias-marcadores','genealogias-glossario',
    'genealogias-bibliografia','genealogias-notas']
@@ -2504,11 +2504,11 @@ const temposFicha = ler('src/dalet/calendar/FeastDossierPanel.tsx');
 const temposEvidencia = ler('src/dalet/calendar/SeloEvidencia.tsx');
 check('Tempos de Deus: onze publicações e fechamento com capa própria',
   [...temposRevista.matchAll(/numero: 'Publicação [IVX]+'/g)].length === 11 &&
-  temposRevista.includes("numero: 'Fechamento editorial'") &&
+  temposRevista.includes("numero: 'Glossário e fontes'") &&
   [...temposRevista.matchAll(/capa-[a-z-]+\.webp/g)].length === 12 &&
   ['O quarto dia','Laboratório astronômico','As festas do Senhor',
    'Jesus Cristo: a realidade','O calendário e as profecias de Daniel',
-   'Em breve','tempos-sumario'].every((x) => temposRevista.includes(x)));
+   'tempos-sumario'].every((x) => temposRevista.includes(x)) && !temposRevista.includes('Em breve'));
 check('Tempos de Deus: navegação editorial com os dois botões e estado',
   temposVista.includes('moduleId="calendario-festas"') &&
   temposVista.includes('capturarEstado') &&
@@ -2638,7 +2638,7 @@ check('Tempos de Deus: ano agrícola sem Lua determinando produtividade',
    'Separar relógio de causa','Êxodo 23:16']
     .every((x) => temposLab.includes(x)));
 check('Tempos de Deus: simulador lunissolar com método e limites',
-  ['en-u-ca-hebrew','Adar II','Método declarado','Limites honestos',
+  ['en-u-ca-hebrew','Adar II','Método','Limites',
    'calendário calculado moderno','pôr do sol da véspera','saduceia, a partir do sábado semanal']
     .every((x) => temposLab.includes(x)));
 check('Tempos de Deus: animações com pausar, velocidade e movimento reduzido',
@@ -2763,7 +2763,7 @@ check('Tempos de Deus: calculadora do Ômer nos dois métodos persistida',
   ['CalculadoraOmer','dalet-tempos-omer-metodo-v1',
    'dalet-tempos-omer-ano-v1','dalet-tempos-omer-dia-v1',
    'Rabínico · 16 de Nisã','Saduceu · domingo dos Ázimos',
-   'en-u-ca-hebrew','Método declarado','Limites honestos',
+   'en-u-ca-hebrew','Método','Limites',
    'pôr do sol da véspera','length: 50']
     .every((x) => temposPrimavera.includes(x)) &&
   !temposPrimavera.includes('overflow-y-auto') &&
