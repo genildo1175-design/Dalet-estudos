@@ -1,5 +1,5 @@
 /**
- * Prova da Rádio Dalet (uma faixa, 23 dez 2026).
+ * Prova da Rádio Dalet (duas faixas, 23 dez 2026).
  * Confere registro único, página no padrão Genealogias,
  * grade pelo relógio, crédito CC BY visível, áudio presente
  * e entrada única no menu Ouvir.
@@ -22,7 +22,8 @@ check('rádio só no Modo Estudo nesta etapa', JSON.stringify(modulo[0]?.modos) 
 const pagina = readFileSync('src/dalet/modules/RadioDaletModule.tsx', 'utf8');
 check('página no padrão Genealogias (SumarioRevista)', pagina.includes('SumarioRevista'));
 check('manchete DALET | RÁDIO', pagina.includes('DALET | RÁDIO'));
-check('uma faixa só: O Come All Ye Faithful', pagina.includes('O Come All Ye Faithful'));
+check('duas faixas na grade', pagina.includes('O Come All Ye Faithful') && pagina.includes('Amazing Grace'));
+check('crédito USAF domínio público visível', pagina.includes('United States Air Force Band') && pagina.includes('domínio público') && pagina.includes('Wikimedia Commons'));
 check('crédito Scott Buckley CC BY visível',
   pagina.includes('Scott Buckley') && pagina.includes('CC-BY 4.0') &&
   pagina.includes('creativecommons.org/licenses/by/4.0'));
@@ -34,10 +35,10 @@ check('sem bastidores na tela',
     pagina.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, ''),
   ));
 
-const audio = 'public/radio/scott-buckley-o-come-all-ye-faithful.mp3';
-check('áudio da faixa presente', existsSync(audio));
-check('áudio leve para o celular (menos de 6 MB)',
-  existsSync(audio) && statSync(audio).size < 6 * 1024 * 1024);
+for (const audio of ['public/radio/scott-buckley-o-come-all-ye-faithful.mp3', 'public/radio/amazing-grace-usaf-band.mp3']) {
+  check(`áudio presente: ${audio}`, existsSync(audio));
+  check(`áudio leve: ${audio}`, existsSync(audio) && statSync(audio).size < 6 * 1024 * 1024);
+}
 
 const menu = readFileSync('src/dalet/core/navigationMenuData.ts', 'utf8');
 check('entrada única da rádio no menu', (menu.match(/nav-radio/g) ?? []).length === 1);
@@ -47,5 +48,5 @@ if (falhas > 0) {
   console.error(`check-radio: ${falhas} falha(s)`);
   process.exit(1);
 }
-console.log('check-radio: Rádio Dalet com uma faixa conferida.');
+console.log('check-radio: Rádio Dalet com duas faixas conferida.');
 check('player expandir e recolher com estado salvo', readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('dalet-player-expandido-v1') && readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('Expandir tela do player'));
