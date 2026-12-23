@@ -214,7 +214,7 @@ export default function LaboratorioIdiomasModule({
       <SumarioRevista
         rotulo="DALET | LABORATÓRIO DE IDIOMAS"
         titulo="DALET | LABORATÓRIO DE IDIOMAS"
-        chamada="Estudo estrutural das línguas bíblicas: cartões de letras, tabelas interativas de pontuação e morfologia e pesquisa de elementos do hebraico e do grego. Raízes e palavras de exemplo são identificadas como tal."
+        chamada="Letras, pontuação, morfologia e vocabulário do hebraico e do grego."
         itens={itensSumario}
       />
       {/* Alternância entre Hebraico Bíblico e Grego Bíblico e busca
@@ -525,7 +525,7 @@ export default function LaboratorioIdiomasModule({
                       Raízes hebraicas
                     </h3>
                     <p className="text-xs text-[var(--dalet-ink-muted)]">
-                      Preparado para integração com base morfológica hebraica confiável.
+                      Raízes trilíteras do hebraico.
                     </p>
                   </div>
                   <div className="divide-y divide-[var(--dalet-border)]">
@@ -739,7 +739,7 @@ export default function LaboratorioIdiomasModule({
                     Substantivos, verbos e flexões gramaticais
                   </h3>
                   <p className="text-xs text-[var(--dalet-ink-muted)]">
-                    Estrutura morfossintática preparada para análise do grego koiné.
+                    Morfologia e sintaxe do grego koiné.
                   </p>
                 </div>
 
