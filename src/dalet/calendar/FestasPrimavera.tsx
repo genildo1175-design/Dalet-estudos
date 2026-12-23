@@ -141,7 +141,7 @@ const FESTAS: Festa[] = [
         titulo: 'Relação com Cristo e o Novo Testamento',
         paragrafos: [
           'João Batista apresenta Jesus com a imagem direta: “Eis o Cordeiro de Deus, que tira o pecado do mundo”. Paulo escreve aos coríntios, sem rodeio, que “Cristo, nossa Páscoa, foi sacrificado por nós”, e tira daí uma ordem prática de santidade para a comunidade. Pedro fala do sangue precioso “como de um cordeiro sem defeito e sem mancha”, e o Apocalipse coloca no centro do trono “um Cordeiro, como havendo sido morto”, digno de abrir o livro. A relação não é semelhança vaga de símbolos: os próprios textos nomeiam Jesus com a linguagem da Páscoa.',
-          'Ao mesmo tempo, esta revista distingue o ritual original da interpretação cristológica. Êxodo 12 não fala de Jesus; quem faz a ligação é o Novo Testamento, séculos depois, lendo a noite do Egito à luz da cruz. Também há divergência cronológica conhecida entre os Evangelhos sobre a última semana: os sinóticos apresentam a última ceia como refeição pascal, enquanto João situa a morte de Jesus no dia da preparação, quando os cordeiros eram imolados — e registra que nenhum osso dele foi quebrado, citando a prescrição pascal. As hipóteses para harmonizar são várias; aqui elas ficam declaradas como debate, sem correção silenciosa, e a cronologia comparativa tem publicação própria nesta revista.',
+          'Ao mesmo tempo, distingue-se o ritual original da interpretação cristológica. Êxodo 12 não fala de Jesus; quem faz a ligação é o Novo Testamento, séculos depois, lendo a noite do Egito à luz da cruz. Também há divergência cronológica conhecida entre os Evangelhos sobre a última semana: os sinóticos apresentam a última ceia como refeição pascal, enquanto João situa a morte de Jesus no dia da preparação, quando os cordeiros eram imolados — e registra que nenhum osso dele foi quebrado, citando a prescrição pascal. As hipóteses para harmonizar são várias; aqui elas ficam declaradas como debate, sem correção silenciosa, e a cronologia comparativa tem publicação própria.',
         ],
       },
     ],
@@ -217,7 +217,7 @@ const FESTAS: Festa[] = [
         titulo: 'Desenvolvimento na história judaica',
         paragrafos: [
           'No judaísmo, a busca e a remoção do chametz — todo alimento fermentado de cereais — continua sendo o rito que abre a festa: a casa é limpa, o fermento é procurado à luz de vela na véspera e queimado na manhã seguinte, e por sete dias, oito na diáspora tradicional, só se come matzá. A matzá é lida como pão da humildade e da liberdade: fino, sem inchaço, o contrário do pão inflado do orgulho.',
-          'A semana dos Ázimos também guarda, dentro de si, o começo da contagem do Ômer, que leva a Shavuot — as duas festas de peregrinação da primavera ficam ligadas dia a dia por essa contagem, como a calculadora desta publicação mostra. A festa, portanto, não é só olhar para trás, para o Egito; ela já aponta para a colheita que vem.',
+          'A semana dos Ázimos também guarda, dentro de si, o começo da contagem do Ômer, que leva a Shavuot — as duas festas de peregrinação da primavera ficam ligadas dia a dia por essa contagem, como a calculadora abaixo mostra. A festa, portanto, não é só olhar para trás, para o Egito; ela já aponta para a colheita que vem.',
         ],
       },
       {
@@ -292,7 +292,7 @@ const FESTAS: Festa[] = [
         titulo: 'Desenvolvimento na história judaica',
         paragrafos: [
           'Toda a controvérsia desta festa está numa palavra: “sábado”. Levítico 23:11 manda mover o molho “no dia seguinte ao sábado”, e o versículo 15 manda contar “desde o dia seguinte ao sábado”. Os fariseus entenderam “sábado” como o primeiro dia festivo dos Ázimos, 15 de Nisã, fixando o Ômer sempre em 16 de Nisã; os saduceus entenderam o sábado semanal dentro da semana da festa, de modo que o Ômer caía sempre num domingo. A comunidade de Qumran deslocava ainda mais, para o domingo depois do fim da festa, dentro do seu calendário de 364 dias.',
-          'Depois da destruição do templo, sem molho para mover, ficou a contagem: a Sefirat ha-Ômer, contagem do Ômer, noite após noite, das sete semanas entre Pessach e Shavuot, na leitura rabínica a partir de 16 de Nisã. A calculadora desta publicação permite ver os dois métodos lado a lado, dia a dia, sem esconder que a divergência é antiga e real.',
+          'Depois da destruição do templo, sem molho para mover, ficou a contagem: a Sefirat ha-Ômer, contagem do Ômer, noite após noite, das sete semanas entre Pessach e Shavuot, na leitura rabínica a partir de 16 de Nisã. A calculadora abaixo permite ver os dois métodos lado a lado, dia a dia, sem esconder que a divergência é antiga e real.',
         ],
       },
       {
@@ -411,7 +411,7 @@ const BIBLIOGRAFIA: { fonte: string; tipo: string; nota: string }[] = [
   {
     fonte: 'Texto bíblico — Êxodo 12–13; Levítico 23; Números 9; 28–29; Deuteronômio 16; 26; Rute; Joel 2; Atos 2; 1 Coríntios 5; 15',
     tipo: 'Fonte primária',
-    nota: 'Toda afirmação de instituição, data, alimento e sacrifício desta publicação sai destes textos, clicáveis na janela flutuante.',
+    nota: 'Fontes:',
   },
   {
     fonte: 'Flávio Josefo, Antiguidades Judaicas e Guerra Judaica, na tradução inglesa de William Whiston',
@@ -666,26 +666,22 @@ function CalculadoraOmer() {
           </>
         ) : (
           <p className="text-sm leading-relaxed text-[#52564E] dark:text-[#C2C7C0]">
-            Não foi possível localizar o 16 de Nisã neste ano no calendário
-            do aparelho. Tente outro ano.
+            Não foi possível localizar o 16 de Nisã neste ano. Tente outro ano.
           </p>
         )}
 
         <div className="space-y-2 border-t border-[#E5E3DC] pt-4 text-xs leading-relaxed text-[#6B6F66] dark:border-[#323B36] dark:text-[#9AA39C]">
           <p>
-            <strong>Método declarado:</strong> o 16 de Nisã do ano escolhido
-            é localizado no calendário hebraico calculado do aparelho, e os
-            cinquenta dias são somados dia a dia, sem baixar nada. No método
+            <strong>Método:</strong> o 16 de Nisã do ano escolhido é localizado no calendário hebraico calculado, e os cinquenta dias são somados dia a dia. No método
             saduceu, o início é o domingo que cai dentro da semana dos
             Ázimos (15–21 de Nisã), entre 16 e 22 de Nisã.
           </p>
           <p>
-            <strong>Limites honestos:</strong> o calendário calculado moderno
+            <strong>Limites:</strong> o calendário calculado moderno
             não é o observacional do Segundo Templo, quando o mês começava
             pelo primeiro crescente visto e testemunhado; o dia hebraico
             começa ao pôr do sol da véspera, e as datas gregorianas aqui são
-            o dia claro correspondente. A contagem de Qumran, com calendário
-            de 364 dias, fica para a Publicação IX.
+            o dia claro correspondente. A contagem de Qumran usa calendário de 364 dias.
           </p>
         </div>
       </div>
