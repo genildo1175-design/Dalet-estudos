@@ -235,7 +235,6 @@ rotulo="DALET | BIBLIOTECA"
               <BibliotecaPrateleira
                 key={colecao.id}
                 titulo={colecao.titulo}
-                contagem={`${daColecao.length} leituras`}
                 itens={daColecao.slice(0, 14)}
                 onVerTudo={() => onAbrirColecao(colecao.id)}
                 onAbrirItem={onAbrirItem}
