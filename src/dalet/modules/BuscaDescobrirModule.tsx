@@ -11,7 +11,6 @@ import {
   ArrowRight,
   BookMarked,
   BookOpen,
-  Compass,
   Layers,
   NotebookPen,
   Search,
@@ -104,7 +103,7 @@ const MODULE_SHORTCUTS: ModuleShortcut[] = [
     moduleId: 'dicionario-strong',
     kicker: 'LÉXICO',
     title: 'Dicionário Strong',
-    description: '14.197 verbetes hebraicos e gregos, agora com definição em português.',
+    description: 'Verbetes hebraicos e gregos em português.',
     icon: BookMarked,
     imagem: IMG_NOE_ABRAAO,
     imagemAlt: 'De Noé a Abraão em pintura clássica',
@@ -131,7 +130,7 @@ const MODULE_SHORTCUTS: ModuleShortcut[] = [
     moduleId: 'notas-estudo',
     kicker: 'SEU CADERNO',
     title: 'Anotações',
-    description: 'Suas anotações salvas neste aparelho, com referência bíblica.',
+    description: 'Suas anotações, com referência bíblica.',
     icon: NotebookPen,
     imagem: IMG_JOSE,
     imagemAlt: 'José e Jacó no Egito em pintura clássica',
@@ -734,8 +733,7 @@ export default function BuscaDescobrirModule({
                     {continueReference}
                   </span>
                   <span className="mt-2 text-sm text-[var(--dalet-ink-muted)]">
-                    {readerPosition.translationId} · última posição salva
-                    neste aparelho
+                    {readerPosition.translationId} · última posição
                   </span>
                   <span className="mt-auto pt-5 text-xs font-semibold text-[var(--dalet-olive-900)]">
                     Abrir no Leitor →
@@ -797,7 +795,7 @@ export default function BuscaDescobrirModule({
               <p className="text-sm text-[var(--dalet-ink-muted)]">
                 {simples
                   ? 'O essencial para o dia a dia. As ferramentas de estudo ficam no Modo Estudo.'
-                  : 'Só módulos que já funcionam com as bases atuais.'}
+                  : 'Ferramentas de estudo do Dalet.'}
               </p>
             </div>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -842,7 +840,7 @@ export default function BuscaDescobrirModule({
               </p>
             </div>
             <span className="text-xs text-[var(--dalet-ink-subtle)]">
-              {originalWords.length} cartões carregados
+              {originalWords.length} palavras
             </span>
           </div>
 
@@ -866,7 +864,7 @@ export default function BuscaDescobrirModule({
               title="Palavras indisponíveis agora"
               description={
                 wordsError ??
-                'O dicionário Strong não devolveu cartões nesta consulta.'
+                'Não consegui carregar as palavras. Tente de novo.'
               }
               actionLabel="Tentar novamente"
               onAction={() => void loadFeatured()}
@@ -918,11 +916,10 @@ export default function BuscaDescobrirModule({
               Biblioteca · Clássicos da fé
             </p>
             <p className="font-dalet-display mt-1 text-2xl font-semibold text-[var(--dalet-olive-950)]">
-              Ler na prateleira ilustrada
+              Ler na Biblioteca
             </p>
             <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
-              Os esboços e estudos clássicos moram agora na Biblioteca, com
-              capa, tempo de leitura e página de leitura. {CLASSIC_CONTENT_SEAL}.
+              Leia na Biblioteca. {CLASSIC_CONTENT_SEAL}.
             </p>
             <span className="mt-4 inline-flex min-h-[48px] items-center rounded-full bg-[var(--dalet-olive-900)] px-6 text-sm font-semibold text-[var(--dalet-ivory)]">
               Abrir Clássicos da fé
@@ -978,11 +975,10 @@ export default function BuscaDescobrirModule({
               Biblioteca · Clássicos da fé
             </p>
             <p className="font-dalet-display mt-1 text-2xl font-semibold text-[var(--dalet-olive-950)]">
-              Ler na prateleira ilustrada
+              Ler na Biblioteca
             </p>
             <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
-              Os esboços e estudos clássicos moram agora na Biblioteca, com
-              capa, tempo de leitura e página de leitura. {CLASSIC_CONTENT_SEAL}.
+              Leia na Biblioteca. {CLASSIC_CONTENT_SEAL}.
             </p>
             <span className="mt-4 inline-flex min-h-[48px] items-center rounded-full bg-[var(--dalet-olive-900)] px-6 text-sm font-semibold text-[var(--dalet-ivory)]">
               Abrir Clássicos da fé
@@ -1027,21 +1023,6 @@ export default function BuscaDescobrirModule({
                   onOpen={onNavigateModule}
                 />
               ))}
-            </div>
-          </div>
-
-          <div className="flex min-w-0 gap-3 rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5">
-            <Compass className="mt-0.5 h-6 w-6 shrink-0 text-[var(--dalet-gold-700)]" />
-            <div className="min-w-0">
-              <h3 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">
-                O acervo continua crescendo
-              </h3>
-              <p className="mt-1 text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
-                Aulas, perguntas e raio-X chegam em breve. Os
-                estudos clássicos acima já estão disponíveis, sempre com
-                autor, crédito e indicação de
-                resumo não revisado.
-              </p>
             </div>
           </div>
         </section>
