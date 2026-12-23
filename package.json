@@ -13,7 +13,7 @@
     "tipos": "tsc --noEmit",
     "fronteiras": "node scripts/check-fronteiras.mjs",
     "fronteiras:baseline": "node scripts/check-fronteiras.mjs --write-baseline",
-    "check": "npm run fronteiras && npm run servidor && npm run cerebro-respostas && npm run fidelidade-perguntas && npm run portal && npm run strong && npm run referencias && npm run destinos && npm run semantica && npm run modo && npm run biblioteca && npm run minha-biblioteca && npm run favoritos && npm run anotacoes && npm run minha-leitura && npm run historico && npm run nivel-biblioteca && npm run copia-seguranca && npm run minha-biblioteca-revista && npm run biblioteca-revista && npm run livros-capitulos && npm run sumario-interno && npm run fileira-carrossel && npm run comentarios-biblioteca && npm run padrao-genealogias && npm run arqueologia-fase1 && npm run arqueologia-fase2 && npm run arqueologia-fase3 && npm run arqueologia-fase4 && npm run comentarios && npm run henry && npm run cores && npm run leitura && npm run persistencia && npm run audio && npm run caderno && npm run nomes && npm run linha-tempo && npm run velocidade && npm run ligacao-paineis && npm run instalavel && npm run lint && npm run build",
+    "check": "npm run fronteiras && npm run servidor && npm run cerebro-respostas && npm run fidelidade-perguntas && npm run portal && npm run strong && npm run referencias && npm run destinos && npm run links-biblicos && npm run semantica && npm run modo && npm run biblioteca && npm run minha-biblioteca && npm run favoritos && npm run anotacoes && npm run minha-leitura && npm run historico && npm run nivel-biblioteca && npm run copia-seguranca && npm run minha-biblioteca-revista && npm run biblioteca-revista && npm run livros-capitulos && npm run sumario-interno && npm run fileira-carrossel && npm run comentarios-biblioteca && npm run padrao-genealogias && npm run arqueologia-fase1 && npm run arqueologia-fase2 && npm run arqueologia-fase3 && npm run arqueologia-fase4 && npm run comentarios && npm run henry && npm run cores && npm run leitura && npm run persistencia && npm run audio && npm run caderno && npm run nomes && npm run linha-tempo && npm run velocidade && npm run ligacao-paineis && npm run instalavel && npm run lint && npm run build",
     "servidor": "node scripts/check-servidor.mjs",
     "portal": "tsx scripts/check-portal-dados.ts",
     "referencias": "tsx scripts/check-referencias.ts",
@@ -53,7 +53,8 @@
     "arqueologia-fase1": "tsx scripts/check-arqueologia-fase1.ts",
     "arqueologia-fase2": "tsx scripts/check-arqueologia-fase2.ts",
     "arqueologia-fase3": "tsx scripts/check-arqueologia-fase3.ts",
-    "arqueologia-fase4": "tsx scripts/check-arqueologia-fase4.ts"
+    "arqueologia-fase4": "tsx scripts/check-arqueologia-fase4.ts",
+    "links-biblicos": "tsx scripts/check-links-biblicos.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
