@@ -221,10 +221,10 @@ function Curiosidades({ hostBridge }: { hostBridge: TabernacleHostBridge }) {
         <CabecalhoRevista
           chamada="Você sabia? · sacerdote, santuário e sacrifício"
           titulo="Curiosidades do serviço sagrado"
-          texto="Detalhes da cultura judaica em volta do santuário: preparo, roupas, animais, cinzas, lenha e turnos. Cada curiosidade declara se vem do texto bíblico, da tradição ou da interpretação — e a referência abre na janela flutuante, sem sair da página."
+          texto="Detalhes da cultura judaica em volta do santuário: preparo, roupas, animais, cinzas, lenha e turnos. Cada curiosidade declara se vem do texto bíblico, da tradição ou da interpretação — e a referência abre ao toque."
         />
         <p className="shrink-0 border-y border-[#A6843E]/60 px-3 py-2 font-serif text-sm italic text-[#8A6D2F] dark:text-[#DFB85C]">
-          {CURIOSIDADES.length} perguntas de revista
+          Perguntas
         </p>
       </div>
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
