@@ -82,13 +82,13 @@ export function LegendaEvidencia() {
       className="scroll-mt-20 rounded-2xl border border-[#3A2E18] bg-[#14100A] p-5 sm:p-6"
     >
       <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#DFB85C]">
-        Método da revista
+        Níveis de evidência
       </p>
       <h3
         id="tempos-evidencia-heading"
         className="mt-1 font-serif text-[24px] font-semibold leading-tight text-[#F5EBD0] sm:text-[28px]"
       >
-        Como esta revista classifica a evidência
+        Níveis de evidência
       </h3>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#C9B98F]">
         Cada conexão entre textos bíblicos recebe um nível, mostrado no selo
