@@ -76,11 +76,6 @@ interface BibliotecaHeroProps {
 }
 
 export function BibliotecaHero({ contagens, onAbrirColecao }: BibliotecaHeroProps) {
-  const total = BIBLIOTECA_COLECOES.reduce(
-    (soma, colecao) => soma + (contagens[colecao.id] ?? 0),
-    0,
-  );
-
   return (
     <section
       aria-label="Prateleiras da Biblioteca"
@@ -96,7 +91,7 @@ export function BibliotecaHero({ contagens, onAbrirColecao }: BibliotecaHeroProp
           imagem, que ficou maior no mesmo bloco. */}
       <div className="bib-estante-titulo flex flex-wrap items-baseline gap-x-3 gap-y-0.5 px-4 pb-2 pt-3 text-white sm:px-6 sm:pb-2.5 sm:pt-3.5">
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E4C77B]">
-          Sua estante · {total} {total === 1 ? 'leitura' : 'leituras'}
+          Sua estante
         </p>
         <h3 className="font-dalet-display text-[22px] font-semibold leading-tight sm:text-[26px]">
           Escolha um livro e comece a ler
@@ -129,13 +124,12 @@ export function BibliotecaHero({ contagens, onAbrirColecao }: BibliotecaHeroProp
           />
           {BIBLIOTECA_COLECOES.map((colecao, indice) => {
             const area = AREAS_LIVROS[indice % AREAS_LIVROS.length];
-            const leituras = contagens[colecao.id] ?? 0;
             return (
               <button
                 key={colecao.id}
                 type="button"
                 onClick={() => onAbrirColecao(colecao.id)}
-                aria-label={`Abrir a prateleira ${colecao.titulo}, ${leituras} ${leituras === 1 ? 'leitura' : 'leituras'}`}
+                aria-label={`Abrir a prateleira ${colecao.titulo}`}
                 className="bib-livro-imagem absolute z-10 cursor-pointer rounded-[6px] focus-visible:outline-none"
                 style={{
                   left: area.esquerda,
