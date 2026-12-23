@@ -96,7 +96,7 @@ const DEVICE_LABELS: Record<LiteraryDeviceType, string> = {
 };
 
 const ORIGIN_LABELS: Record<HermeneuticsPossibilityItem['origin'], string> = {
-  specimen: 'Dossiê de exemplo',
+  specimen: 'Exemplo',
   researcher: 'Registro do pesquisador',
   ai_suggested: 'Organizado com IA (verificar)',
 };
@@ -571,7 +571,7 @@ export function HermeneuticsLabView({
                 className="inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-3.5 py-1.5 text-xs font-medium text-[var(--dalet-on-olive)] hover:bg-[var(--dalet-olive-deep)]"
               >
                 <Download className="h-3.5 w-3.5" strokeWidth={1.75} />
-                <span>Exportar (.md)</span>
+                <span>Baixar lista</span>
               </button>
             </div>
           )}
@@ -892,8 +892,7 @@ export function HermeneuticsLabView({
 
               {dossier.testamentRelations.length === 0 ? (
                 <p className="text-xs text-[var(--dalet-text-muted)]">
-                  Nenhuma conexão AT/NT pré-carregada para esta referência fora da
-                  base conectada. Mapeie citações, alusões ou padrões tipológicos no campo abaixo.
+                  Sem conexões AT/NT para esta referência.
                 </p>
               ) : (
                 <ul className="divide-y divide-[var(--dalet-border)]">
@@ -987,7 +986,7 @@ export function HermeneuticsLabView({
               {traditionTab === 'schools' ? (
                 dossier.interpretiveSchools.length === 0 ? (
                   <p className="text-xs text-[var(--dalet-text-muted)]">
-                    Nenhuma escola comparada automaticamente para esta passagem sem base conectada.
+                    Sem escolas comparadas para esta passagem.
                   </p>
                 ) : (
                   <ul className="divide-y divide-[var(--dalet-border)]">
@@ -1015,7 +1014,7 @@ export function HermeneuticsLabView({
                 )
               ) : dossier.historicalInterpretations.length === 0 ? (
                 <p className="text-xs text-[var(--dalet-text-muted)]">
-                  Nenhuma recepção histórica registrada automaticamente para esta referência sem base conectada.
+                  Sem recepção histórica para esta referência.
                 </p>
               ) : (
                 <ul className="divide-y divide-[var(--dalet-border)]">
