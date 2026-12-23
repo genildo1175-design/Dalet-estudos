@@ -360,7 +360,7 @@ async function main() {
   check(
     'selo, cobertura honesta curta, Continuar lendo e referências clicáveis',
     panelSource.includes('HENRY_COMPLETO_SEAL') &&
-      panelSource.includes('tradução integral em andamento') &&
+      !panelSource.includes('tradução integral em andamento') &&
       panelSource.includes('continuadores dele') &&
       panelSource.includes('Continuar lendo') &&
       panelSource.includes('TextoComReferencias'),
