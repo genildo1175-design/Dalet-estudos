@@ -55,7 +55,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
     rootInfo: 'Raiz primária semítica (exemplo)',
     partOfSpeech: 'Substantivo masculino',
     definition:
-      '[Exemplo] Termo referente a pai, ancestral, fundador ou cabeça de família. Verbete completo em breve.',
+      'Termo referente a pai, ancestral, fundador ou cabeça de família.',
     occurrences: [
       {
         id: 'occ-h0001-1',
@@ -84,7 +84,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
     ],
     isDemonstrativeSample: true,
     sourceNotice:
-      'Verbete de exemplo; dicionário completo em breve.',
+      'Exemplo.',
   },
   {
     code: 'H1254',
@@ -97,7 +97,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
     rootInfo: 'Raiz verbal trilítera ב-ר-א (b-r-ʼ)',
     partOfSpeech: 'Verbo',
     definition:
-      '[Exemplo] Verbo associado a criar, formar ou produzir algo novo. Verbete completo em breve.',
+      'Verbo associado a criar, formar ou produzir algo novo.',
     occurrences: [
       {
         id: 'occ-h1254-1',
@@ -126,7 +126,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
     ],
     isDemonstrativeSample: true,
     sourceNotice:
-      'Verbete de exemplo; dicionário completo em breve.',
+      'Exemplo.',
   },
   {
     code: 'H1696',
@@ -139,7 +139,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
     rootInfo: 'Raiz verbal primária ד-ב-ר (d-b-r)',
     partOfSpeech: 'Verbo',
     definition:
-      '[Exemplo] Verbo ligado ao ato de falar, declarar ou pronunciar palavras. Conteúdo provisório até conexão com dicionário licenciado.',
+      'Verbo ligado ao ato de falar, declarar ou pronunciar palavras. Exemplo.',
     occurrences: [
       {
         id: 'occ-h1696-1',
@@ -160,7 +160,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
     ],
     isDemonstrativeSample: true,
     sourceNotice:
-      'Verbete de exemplo; dicionário completo em breve.',
+      'Exemplo.',
   },
   {
     code: 'H1697',
@@ -174,7 +174,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
     rootCode: 'H1696',
     partOfSpeech: 'Substantivo masculino',
     definition:
-      '[Exemplo] Palavra, fala, assunto, decreto ou acontecimento. Definição técnica integral será exibida via dicionário licenciado.',
+      'Palavra, fala, assunto, decreto ou acontecimento. Exemplo.',
     occurrences: [
       {
         id: 'occ-h1697-1',
@@ -203,7 +203,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
     ],
     isDemonstrativeSample: true,
     sourceNotice:
-      'Verbete de exemplo; dicionário completo em breve.',
+      'Exemplo.',
   },
 
   // Grego (G0001 - G5624)
@@ -219,7 +219,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
     rootCode: 'G0025',
     partOfSpeech: 'Substantivo feminino',
     definition:
-      '[Exemplo] Amor abnegado, benevolência, afeição deliberada. A definição lexicográfica completa aguarda base licenciada.',
+      'Amor abnegado, benevolência, afeição deliberada. A definição lexicográfica completa aguarda base licenciada.',
     occurrences: [
       {
         id: 'occ-g0026-1',
@@ -254,7 +254,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
     ],
     isDemonstrativeSample: true,
     sourceNotice:
-      'Verbete de exemplo; dicionário completo em breve.',
+      'Exemplo.',
   },
   {
     code: 'G2316',
@@ -267,7 +267,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
     rootInfo: 'Substantivo grego primário (exemplo)',
     partOfSpeech: 'Substantivo masculino',
     definition:
-      '[Exemplo] Divindade; no Novo Testamento, referência ao Deus único. Definição completa condicionada à base lexical licenciada.',
+      'Divindade; no Novo Testamento, referência ao Deus único. Definição completa condicionada à base lexical licenciada.',
     occurrences: [
       {
         id: 'occ-g2316-1',
@@ -296,7 +296,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
     ],
     isDemonstrativeSample: true,
     sourceNotice:
-      'Verbete de exemplo; dicionário completo em breve.',
+      'Exemplo.',
   },
   {
     code: 'G3056',
@@ -310,7 +310,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
     rootCode: 'G3004',
     partOfSpeech: 'Substantivo masculino',
     definition:
-      '[Exemplo] Palavra, discurso, mensagem, razão ou relato. Verbete completo em breve.',
+      'Palavra, discurso, mensagem, razão ou relato.',
     occurrences: [
       {
         id: 'occ-g3056-1',
@@ -345,7 +345,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
     ],
     isDemonstrativeSample: true,
     sourceNotice:
-      'Verbete de exemplo; dicionário completo em breve.',
+      'Exemplo.',
   },
   {
     code: 'G5485',
@@ -359,7 +359,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
     rootCode: 'G5463',
     partOfSpeech: 'Substantivo feminino',
     definition:
-      '[Exemplo] Graça, favor imerecido, benignidade ou dádiva. Verbete completo em breve.',
+      'Graça, favor imerecido, benignidade ou dádiva.',
     occurrences: [
       {
         id: 'occ-g5485-1',
@@ -380,7 +380,7 @@ const DEMONSTRATIVE_ENTRIES: StrongLexicalEntry[] = [
     ],
     isDemonstrativeSample: true,
     sourceNotice:
-      'Verbete de exemplo; dicionário completo em breve.',
+      'Exemplo.',
   },
 ];
 
@@ -438,20 +438,20 @@ export function resolveStrongEntry(code: string): StrongLexicalEntry | null {
     code: parsed.code,
     numericId: parsed.numericId,
     area: parsed.area,
-    originalWord: 'Verbete em breve',
+    originalWord: 'Sem verbete',
     scriptText: '—',
     transliteration: 'Não atribuída sem fonte',
     pronunciation: 'Não atribuída sem fonte',
-    rootInfo: 'Em breve',
+    rootInfo: '',
     partOfSpeech: 'Não atribuída sem fonte',
     definition:
-      'Verbete completo em breve. Nenhuma definição foi inventada.',
+      'Sem verbete para este código.',
     occurrences: [],
     derivedWords: [],
     isDemonstrativeSample: false,
     sourceNotice: `Identificador válido (${parsed.code} dentro da faixa ${
       isHebrew ? 'H0001–H8674' : 'G0001–G5624'
-    }). Verbete completo em breve.`,
+    }).`,
   };
 }
 
