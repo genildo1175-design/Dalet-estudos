@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { abrirVersiculo } from '../core/destinos';
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
 import { HermeneuticsLabView } from '../hermeneutics/HermeneuticsLabView';
 import type {
@@ -35,7 +36,7 @@ export default function LaboratorioHermeneuticaModule({
 
   const hostBridge = useMemo<HermeneuticsHostBridge>(
     () => ({
-      openVerseInReader: ({ bookName, chapter, verse }) => {
+      openVerseInReader: ({ bookId, bookName, chapter, verse }) => {
         onSelectTool({
           id: `herm-leitor-${bookName}-${chapter}-${verse}`,
           code: 'HRM-REF',
@@ -50,7 +51,7 @@ export default function LaboratorioHermeneuticaModule({
           ],
         });
         onOpenContextPanel();
-        onNavigateModule('leitura-biblica');
+        onNavigateModule('leitura-biblica', abrirVersiculo(bookId, chapter, verse));
       },
       openExegesisModule: (reference) => {
         onSelectTool({
