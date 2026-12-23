@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { abrirVersiculo } from '../core/destinos';
 import { SymbolismWorkspaceView } from '../symbolism/SymbolismWorkspaceView';
 import { createSymbolismProvider } from '../symbolism/symbolismProvider';
 import type { SymbolismHostBridge } from '../symbolism/contracts';
@@ -19,7 +20,7 @@ export default function SimbolismoTipologiaModule({
 
   const hostBridge = useMemo<SymbolismHostBridge>(
     () => ({
-      openVerseInReader: ({ bookName, chapter, verse, symbolTitle }) => {
+      openVerseInReader: ({ bookId, bookName, chapter, verse, symbolTitle }) => {
         onSelectTool({
           id: `sym-ref-${bookName}-${chapter}-${verse}`,
           code: 'SYM-REF',
@@ -35,7 +36,7 @@ export default function SimbolismoTipologiaModule({
           ],
         });
         onOpenContextPanel();
-        onNavigateModule('leitura-biblica');
+        onNavigateModule('leitura-biblica', abrirVersiculo(bookId, chapter, verse));
       },
     }),
     [onNavigateModule, onOpenContextPanel, onSelectTool],
