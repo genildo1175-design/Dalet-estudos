@@ -13,7 +13,6 @@ import {
   SEARCH_TOOLS,
   SEARCH_TRANSLATION_SLOTS,
   executeAdvancedSearch,
-  getLayoutSpecimenResults,
   isSupabaseSearchConfigured,
   parseBibleReference,
   type AdvancedSearchFilters,
@@ -74,8 +73,6 @@ export default function PesquisaAvancadaModule({
     ),
   }));
   const [lastResponse, setLastResponse] = useState<AdvancedSearchResponse | null>(null);
-  const [showLayoutSpecimen, setShowLayoutSpecimen] = useState<boolean>(true);
-  const [specimenPage, setSpecimenPage] = useState<number>(1);
   const [history, setHistory] = useState<SearchHistoryEntry[]>([]);
   const [inspectedItem, setInspectedItem] =
     useState<AdvancedSearchResultItem | null>(null);
@@ -94,11 +91,6 @@ export default function PesquisaAvancadaModule({
     if (filters.testament === 'ALL') return BIBLICAL_BOOKS;
     return BIBLICAL_BOOKS.filter((b) => b.testament === filters.testament);
   }, [filters.testament]);
-
-  const specimenData = useMemo(
-    () => getLayoutSpecimenResults(query, selectedToolId, specimenPage),
-    [query, selectedToolId, specimenPage],
-  );
 
   const supabaseConnected = isSupabaseSearchConfigured();
 
@@ -134,7 +126,6 @@ export default function PesquisaAvancadaModule({
     });
 
     setLastResponse(response);
-    setSpecimenPage(1);
 
     const now = new Date();
     const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(
@@ -233,10 +224,8 @@ export default function PesquisaAvancadaModule({
       iconName: activeTool.iconName,
       targetModuleId: 'leitura-biblica',
       contextNotes: [
-        `Ferramenta ativa: ${activeTool.label}.`,
         `Palavra destacada: "${item.highlightedTerm}".`,
         `Filtros preparados: ${summarizeFilters(filters)}.`,
-        'Este contexto vem do registro encontrado no acervo.',
       ],
     });
   };
@@ -257,7 +246,7 @@ export default function PesquisaAvancadaModule({
       <SumarioRevista
         rotulo="DALET | PESQUISA AVANÇADA"
         titulo="DALET | PESQUISA AVANÇADA"
-        chamada="Combine dez modos de pesquisa e filtros estruturais. Os resultados vêm da base bíblica real; sem base para um modo (tema), o sistema informa e não simula resultados. Referências cruzadas vêm da base OpenBible.info (CC BY 4.0)."
+        chamada="Pesquise por palavra, referência, Strong e tema. Referências cruzadas: OpenBible.info (CC BY 4.0)."
         itens={[
           { id: 'pesquisa-modo', rotulo: 'Modo de pesquisa' },
           { id: 'pesquisa-filtros', rotulo: 'Filtros de pesquisa' },
@@ -267,11 +256,9 @@ export default function PesquisaAvancadaModule({
       />
 
       <header className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-4 @[640px]:p-8 space-y-5">
-        <p className="text-xs font-medium text-[var(--dalet-gold-700)]">
-          {supabaseConnected
-            ? 'Acervo disponível'
-            : 'Acervo indisponível no momento'}
-        </p>
+        {!supabaseConnected && (
+          <p className="text-xs font-medium text-[var(--dalet-gold-700)]">Não consegui carregar agora</p>
+        )}
 
         {/* 10 Ferramentas de Pesquisa */}
         <div id="pesquisa-modo" className="scroll-mt-24 space-y-2.5 pt-2 border-t border-[var(--dalet-border)]">
@@ -339,7 +326,7 @@ export default function PesquisaAvancadaModule({
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--dalet-ink-subtle)]">
-            <span>Exemplo para testar estrutura:</span>
+            <span>Exemplo:</span>
             <button
               type="button"
               onClick={() => setQuery(activeTool.exampleHint)}
@@ -507,32 +494,9 @@ export default function PesquisaAvancadaModule({
         </form>
       </header>
 
-      {/* Estado transparente da execução preparada para Supabase */}
-      {lastResponse && (
-        <section
-          aria-live="polite"
-          className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-gold-300)] p-5 sm:p-6 space-y-3"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-[var(--dalet-gold-700)]">
-              {lastResponse.status === 'ready'
-                ? 'Consulta concluída'
-                : lastResponse.status === 'error'
-                  ? 'Consulta com erro'
-                  : 'Consulta não executada'}
-            </span>
-            <span className="font-dalet-mono text-xs text-[var(--dalet-ink-subtle)]">
-              Modo: {activeTool.label}
-            </span>
-          </div>
-
-          <p className="text-sm leading-relaxed text-[var(--dalet-ink)]">
-            {lastResponse.message}
-          </p>
-
-          <div className="rounded-md bg-[var(--dalet-ivory)] border border-[var(--dalet-border)] px-3.5 py-2.5 text-xs text-[var(--dalet-ink-muted)] font-dalet-mono break-words">
-            termo=&quot;{lastResponse.payload.query}&quot; · ferramenta={lastResponse.payload.tool} · filtros=({summarizeFilters(lastResponse.payload.filters)})
-          </div>
+      {lastResponse && lastResponse.status === 'error' && (
+        <section aria-live="polite" className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-gold-300)] p-5 sm:p-6">
+          <p className="text-sm leading-relaxed text-[var(--dalet-ink)]">{lastResponse.message}</p>
         </section>
       )}
 
@@ -545,22 +509,10 @@ export default function PesquisaAvancadaModule({
                 id="results-section-heading"
                 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]"
               >
-                {showingRealResults ? 'Resultados' : 'Estrutura dos resultados'}
+                Resultados
               </h3>
-              <p className="text-xs text-[var(--dalet-ink-muted)]">
-                {showingRealResults
-                  ? 'Cartões com referência bíblica, texto, destaque da palavra e acesso ao contexto.'
-                  : 'Cartões com referência bíblica, texto, destaque da palavra e acesso ao contexto.'}
-              </p>
             </div>
 
-            <DaletButton
-              variant="subtle"
-              size="sm"
-              onClick={() => setShowLayoutSpecimen((prev) => !prev)}
-            >
-              {showLayoutSpecimen ? 'Ocultar modelo visual' : 'Exibir modelo visual'}
-            </DaletButton>
           </div>
 
           {showingRealResults && lastResponse ? (
@@ -574,22 +526,10 @@ export default function PesquisaAvancadaModule({
               onInspectContext={handleInspectResultContext}
               onOpenReader={abrirItemNoLeitor}
             />
-          ) : showLayoutSpecimen ? (
-            <AdvancedSearchResultsPreview
-              items={specimenData.items}
-              page={specimenPage}
-              totalPages={specimenData.totalPages}
-              totalCount={specimenData.totalCount}
-              onPageChange={setSpecimenPage}
-              onInspectContext={handleInspectResultContext}
-              onOpenReader={abrirItemNoLeitor}
-            />
           ) : (
             <EmptyState
-              title="Acervo indisponível"
-              description="Nenhum resultado simulado está sendo exibido. Tente novamente em instantes."
-              actionLabel="Exibir modelo visual"
-              onAction={() => setShowLayoutSpecimen(true)}
+              title="Sem resultados"
+              description="Faça uma pesquisa acima."
             />
           )}
         </section>
