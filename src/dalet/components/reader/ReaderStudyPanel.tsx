@@ -305,7 +305,7 @@ export function ReaderStudyPanelContent(
     default:
       return (
         <HonestEmpty>
-          Esta ferramenta chega em breve.
+          Sem conteúdo aqui.
         </HonestEmpty>
       );
   }
@@ -676,8 +676,8 @@ function ExegeticalKey(props: PanelProps) {
                     <p className="mt-1 text-[var(--dalet-ink)]">
                       {senses[0] ??
                         (token.lexicalMeaning
-                          ? `${token.lexicalMeaning} (significado lexical em inglês da base interlinear)`
-                          : 'Significado ainda não carregado.')}
+                          ? `${token.lexicalMeaning} (significado em inglês)`
+                          : 'Sem significado aqui.')}
                       {entry?.definitionPtStatus === 'ia'
                         ? ' · PT · IA, não revisada'
                         : ''}
@@ -772,16 +772,13 @@ function ExegeticalKey(props: PanelProps) {
                 </ul>
                 <p className="text-xs text-[var(--dalet-ink-subtle)]">
                   {discovery.crossReferencesTotal} referências no total ·{' '}
-                  {CROSS_REFERENCES_ATTRIBUTION}. O acervo não classifica se a
-                  ligação é citação, alusão ou tema.
+                  {CROSS_REFERENCES_ATTRIBUTION}.
                 </p>
               </>
             )}
           </section>
           <HonestEmpty>
-            Aplicação e interpretação escrita deste trecho ainda não têm estudo
-            editorial revisado no Dalet. Por enquanto, a hermenêutica aqui
-            reúne contexto, seção e passagens relacionadas.
+            Sem estudo de aplicação para este trecho.
           </HonestEmpty>
         </div>
       )}
@@ -835,11 +832,6 @@ function ExegeticalKey(props: PanelProps) {
                   </p>
                 </section>
               )}
-              <HonestEmpty>
-                A análise sintática completa (árvore de cláusulas) chega
-                em breve.
-                Aqui você tem a sequência, a morfologia e as repetições,
-              </HonestEmpty>
             </>
           )}
         </div>
@@ -882,7 +874,7 @@ function ExegeticalKey(props: PanelProps) {
                     <dd className="mt-1 text-[var(--dalet-ink-muted)]">
                       {senses.length > 0
                         ? senses.join('; ')
-                        : 'Significado ainda não carregado.'}
+                        : 'Sem significado aqui.'}
                       {entry?.definitionPtStatus === 'ia'
                         ? ' · tradução PT por IA, não revisada'
                         : ''}
@@ -1005,13 +997,7 @@ function OriginalInterlinear(props: PanelProps) {
             ))}
           </div>
           <p className="text-xs leading-relaxed text-[var(--dalet-ink-subtle)]">
-            Ordem do texto original (
-            {props.currentBook.testament === 'AT'
-              ? 'MorphHB/WLC'
-              : 'MorphGNT/SBLGNT'}
-            ). A tradução e a ordem em português palavra por palavra ainda não
-            estão disponíveis — por isso o significado lexical aparece
-            como está na fonte, sem fingir alinhamento.
+            Na ordem do texto original. Significado do verbete Strong, traduzido por IA e não revisado — não é a tradução exata desta palavra aqui.
           </p>
         </>
       )}
@@ -1054,8 +1040,7 @@ function CompareVersions(props: PanelProps) {
   return (
     <div className="space-y-4 text-[15px] leading-relaxed">
       <p className="text-[var(--dalet-ink-muted)]">
-        O mesmo versículo nas traduções que o Dalet já tem base para exibir.
-        Novas versões só entram com licença conferida.
+        O mesmo versículo em ARC e CVC.
       </p>
       {loading ? (
         <p className="text-[var(--dalet-ink-muted)]">Consultando as traduções…</p>
@@ -1180,15 +1165,7 @@ function Commentaries(props: PanelProps) {
       <VerseQuote props={props} />
       {summaryGroups.length === 0 ? (
         <HonestEmpty>
-          Ainda não há comentário clássico traduzido para{' '}
-          {request.scope === 'chapter'
-            ? `este capítulo de ${currentBook.name}`
-            : 'este versículo'}{' '}
-          no Dalet. Nem todo autor clássico comenta cada trecho —
-          onde nenhum cobre, nenhum comentário é inventado. O cartão do Matthew
-          Henry abaixo permite consultar, na aba Texto completo, a
-          tradução integral, se houver para este
-          capítulo.
+          Sem comentário clássico para {request.scope === 'chapter' ? `este capítulo de ${currentBook.name}` : 'este versículo'}.
         </HonestEmpty>
       ) : (
         <p className="text-sm text-[var(--dalet-ink-muted)]">
@@ -1215,12 +1192,7 @@ function Commentaries(props: PanelProps) {
           const resumo =
             sections.length === 0 ? (
               <p className="text-[var(--dalet-ink-muted)]">
-                Ainda não há resumo do Henry para{' '}
-                {request.scope === 'chapter'
-                  ? `este capítulo de ${currentBook.name}`
-                  : 'este versículo'}{' '}
-                no Dalet. A aba Texto completo consulta a tradução
-                integral do capítulo, se houver.
+                Sem resumo do Henry para {request.scope === 'chapter' ? `este capítulo de ${currentBook.name}` : 'este versículo'}.
               </p>
             ) : (
               <>
@@ -1385,9 +1357,7 @@ function LivingVerse(props: PanelProps) {
       <VerseQuote props={props} />
       {items.length === 0 ? (
         <HonestEmpty>
-          Ainda não há esboço ou estudo clássico cadastrado com este versículo
-          como texto-base. Quando houver, ele aparece aqui — sem inventar
-          estudo para preencher a tela.
+          Sem esboço para este versículo.
         </HonestEmpty>
       ) : (
         items.map((item) => <ClassicContentCard key={item.id} item={item} />)
@@ -1623,12 +1593,12 @@ function BookXRay(props: PanelProps) {
               ? `Comentário clássico já traduzido: ${chapterCommentaries
                   .map((c) => c.author.name)
                   .join(' · ')}.`
-              : 'Ainda não há comentário clássico traduzido para este capítulo no Dalet.'}
+              : 'Sem comentário clássico neste capítulo.'}
           </li>
           <li>
             {bookClassicContent.length > 0
-              ? `${bookClassicContent.length} esboço(s)/estudo(s) clássico(s) com texto-base neste livro.`
-              : 'Nenhum esboço/estudo clássico cadastrado neste livro ainda.'}
+              ? `${bookClassicContent.length} esboço(s)/estudo(s) clássico(s) neste livro.`
+              : 'Sem esboço neste livro.'}
           </li>
           {discovery && (
             <li>
@@ -1648,12 +1618,6 @@ function BookXRay(props: PanelProps) {
         <SectionTitle>Capítulos do livro</SectionTitle>
         <ChapterGrid props={props} />
       </section>
-
-      <HonestEmpty>
-        Este Raio-X reúne o que já está no Dalet. O panorama
-        editorial completo de cada livro — estrutura detalhada, personagens e
-        temas capítulo a capítulo — chega em breve.
-      </HonestEmpty>
     </div>
   );
 }
