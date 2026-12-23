@@ -1,4 +1,4 @@
-import { abrirAnotacoes, abrirFavoritos, abrirLeitura, abrirVersiculo } from '../core/destinos';
+import { abrirAnotacoes, abrirFavoritos, abrirItemBiblioteca, abrirLeitura, abrirVersiculo } from '../core/destinos';
 import { parseBibleReference } from '../core/bibleReference';
 import {
   Component, lazy, Suspense, useEffect, useMemo, useRef, useState,
@@ -65,7 +65,8 @@ import imgRetomeBiblia from '../../assets/images/inicio-retome-biblia-v4.webp';
 import imgRetomeAnotacoes from '../../assets/images/inicio-retome-anotacoes-v4.webp';
 import imgRetomeMarcacoes from '../../assets/images/inicio-retome-marcacoes-v4.webp';
 import imgRetomeFavoritos from '../../assets/images/inicio-retome-favoritos-v4.webp';
-import capaPodcastMurray from '../../assets/images/podcast/capa-murray-amor.webp';
+import cartaoPodcastMurray from '../../assets/images/podcast/cartao-murray-amor-v2.webp';
+import cartaoPodcastMoody from '../../assets/images/podcast/cartao-moody-perdao-v2.webp';
 
 // Quiz sob demanda: não baixa na abertura da inicial. Baixa em tempo
 // ocioso logo depois dela (ver efeito no componente), ou antes se o
@@ -394,6 +395,20 @@ export default function InicioModule({
   const [wordsError, setWordsError] = useState(false);
   const [dailyText, setDailyText] = useState<string | null>(null);
   const [storyOpen, setStoryOpen] = useState(false);
+  // Progresso salvo de cada episódio, para a vitrine do podcast
+  // mostrar onde a pessoa parou (23 dez 2026).
+  const [progressoPodcast] = useState<Record<string, number>>(() => {
+    const ler = (chave: string) => {
+      try {
+        const valor = Number(localStorage.getItem(chave));
+        return Number.isFinite(valor) && valor > 5 ? valor : 0;
+      } catch { return 0; }
+    };
+    return {
+      'murray-amor': ler('dalet-podcast-progresso-murray-amor-v1'),
+      'moody-bencao': ler('dalet-podcast-progresso-v1'),
+    };
+  });
   const quizRef = useRef<HTMLDivElement | null>(null);
   const [quizDestaque, setQuizDestaque] = useState(false);
   // Monta (e baixa) o quiz em tempo ocioso após a abertura, ou antes
@@ -732,21 +747,51 @@ export default function InicioModule({
           </button>
         </section>
 
-        {/* Podcast do Dalet (23 dez 2026): referência na inicial
-            pedida por Genildo, só no Modo Estudo como o módulo,
-            com capa e título reais do episódio publicado. A
-            entrada do menu continua única; aqui é a vitrine. */}
+        {/* Podcast do Dalet (23 dez 2026): os dois episódios lado
+            a lado, como os cartões da casa, só no Modo Estudo como
+            o módulo. Arte larga no padrão pintura clássica
+            escuro/dourado, cena à direita e texto à esquerda —
+            o recorte da capa quadrada cortava a cena. Toque leva
+            ao episódio exato. Entrada do menu continua única. */}
         {!simples && (
-        <section id="inicio-podcast" aria-label="Podcast" className="scroll-mt-28">
-          <button type="button" onClick={() => onNavigateModule('podcast-dalet')} aria-label="Podcast: ouvir O grande amor de Deus pelos homens, de Andrew Murray" className="dalet-home-vivid-card relative w-full overflow-hidden rounded-[1.75rem] p-5 sm:p-8 text-left text-white cursor-pointer" style={{ background: 'linear-gradient(100deg,#173F1B,#2E5A1B 55%,#7A5A16)' }}>
-            <CardArt art={{ src: capaPodcastMurray }} opacity={1} posicao="center 42%" veil="linear-gradient(90deg,rgba(16,44,18,0.78) 0%,rgba(28,66,24,0.44) 36%,rgba(28,66,24,0.04) 56%,rgba(28,66,24,0) 68%)" />
-            <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.55)' }}>
-              <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]">Podcast · Andrew Murray</p>
-              <h3 className="dalet-home-serif text-[1.4rem] sm:text-2xl font-semibold mt-1">O grande amor de Deus pelos homens</h3>
-              <p className="text-[14px] text-white/90 mt-1 max-w-xl">Leitura narrada do clássico da fé, 11 min 38 s, com o progresso salvo no aparelho. Narração por IA · Tradução por IA · não revisada.</p>
-              <span className="inline-flex mt-5 min-h-[46px] items-center gap-2.5 rounded-full bg-[#F2C94C] px-6 text-[15px] font-bold text-[#173F1B] shadow-lg"><Headphones className="w-[18px] h-[18px]" /> Ouvir o episódio</span>
-            </span>
-          </button>
+        <section id="inicio-podcast" aria-label="Podcast" className="scroll-mt-28 space-y-4">
+          <h2 className={sectionTitle}>Podcast</h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {[
+              {
+                id: 'murray-amor', autor: 'Andrew Murray',
+                titulo: 'O grande amor de Deus pelos homens',
+                duracao: '11 min 38 s', duracaoSegundos: 698,
+                arte: cartaoPodcastMurray,
+              },
+              {
+                id: 'moody-bencao', autor: 'D. L. Moody',
+                titulo: 'A bênção dos pecados perdoados',
+                duracao: '10 min 26 s', duracaoSegundos: 626,
+                arte: cartaoPodcastMoody,
+              },
+            ].map((episodio) => {
+              const parado = progressoPodcast[episodio.id] ?? 0;
+              const pct = Math.min(100, Math.round((parado / episodio.duracaoSegundos) * 100));
+              return (
+                <button key={episodio.id} type="button" onClick={() => onNavigateModule('podcast-dalet', abrirItemBiblioteca(episodio.id))} aria-label={`Podcast: ouvir ${episodio.titulo}, de ${episodio.autor}`} className="dalet-home-vivid-card relative w-full overflow-hidden rounded-[1.75rem] p-5 sm:p-6 text-left text-white cursor-pointer min-h-[15rem] flex flex-col justify-between gap-4" style={{ background: 'linear-gradient(100deg,#10281A,#1D3A24 55%,#3A2E10)' }}>
+                  <CardArt art={{ src: episodio.arte }} opacity={1} posicao="center" veil="linear-gradient(90deg,rgba(10,32,18,0.88) 0%,rgba(14,42,22,0.62) 42%,rgba(14,42,22,0.10) 68%,rgba(14,42,22,0) 82%)" />
+                  <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.6)' }}>
+                    <span className="block text-[12px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]">Podcast · {episodio.autor}</span>
+                    <span className="dalet-home-serif block text-[1.35rem] sm:text-2xl font-semibold mt-1 leading-snug max-w-[16rem]">{episodio.titulo}</span>
+                    <span className="block text-[13px] text-white/90 mt-2">{episodio.duracao} · Narração por IA · Tradução por IA · não revisada</span>
+                    {parado > 5 && (
+                      <span className="block mt-3 max-w-[14rem]">
+                        <span className="block h-1.5 rounded-full bg-white/25 overflow-hidden"><span className="block h-full rounded-full bg-[#F2C94C]" style={{ width: `${pct}%` }} /></span>
+                        <span className="block text-[12px] text-white/85 mt-1">Você parou em {Math.floor(parado / 60)}:{String(Math.floor(parado % 60)).padStart(2, '0')}</span>
+                      </span>
+                    )}
+                  </span>
+                  <span className="relative inline-flex self-start min-h-[44px] items-center gap-2.5 rounded-full bg-[#F2C94C] px-5 text-[14px] font-bold text-[#173F1B] shadow-lg"><Headphones className="w-[18px] h-[18px]" /> {parado > 5 ? 'Continuar ouvindo' : 'Ouvir o episódio'}</span>
+                </button>
+              );
+            })}
+          </div>
         </section>
         )}
 
@@ -754,11 +799,15 @@ export default function InicioModule({
         <section id="inicio-palavra-hoje" aria-labelledby="palavra-hoje-heading" className="space-y-4 scroll-mt-28">
           <h2 id="palavra-hoje-heading" className={sectionTitle}>Palavra de hoje</h2>
           <div className="rounded-3xl overflow-hidden relative text-white shadow-md" style={{ background: daily.gradient }}>
-            <img src={daily.art.src} srcSet={daily.art.srcSet} sizes="(max-width: 767px) 100vw, 50vw" alt={daily.art.credit} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover opacity-[0.94]" style={{ filter: 'saturate(1.02) contrast(1.00) brightness(0.98)' }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
-            <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg,rgba(10,8,20,0.12),rgba(10,8,20,0.36))' }} />
+            {/* Arte à direita no padrão dos cartões da casa (23 dez
+                2026, print de Genildo): o recorte largo de ponta a
+                ponta cortava os rostos e clareava a pintura. Cena
+                inteira à direita, véu escuro à esquerda. */}
+            <img src={daily.art.src} srcSet={daily.art.srcSet} sizes="(max-width: 767px) 70vw, 45vw" alt={daily.art.credit} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-y-0 right-0 w-[72%] sm:w-[52%] h-full object-cover opacity-[0.96]" style={{ objectPosition: 'center 22%', filter: 'saturate(1.02) contrast(1.00) brightness(0.98)' }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+            <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg,rgba(12,26,18,0.94) 0%,rgba(14,34,20,0.82) 38%,rgba(14,34,20,0.28) 62%,rgba(14,34,20,0) 80%)' }} />
             <button type="button" onClick={() => setStoryOpen(true)} aria-label={`Abrir Palavra de hoje: ${daily.phrase} ${dailyReference}`} className="relative block w-full text-left p-5 sm:p-8 cursor-pointer">
               <p className="text-[11px] sm:text-xs font-semibold tracking-[0.14em] sm:tracking-[0.18em] uppercase text-[#E4C77B]">Story do dia · {daily.theme}</p>
-              <p className="dalet-home-serif text-[1.65rem] sm:text-4xl font-bold leading-tight max-w-3xl mt-2" style={{ textWrap: 'balance' }}>{daily.phrase}</p>
+              <p className="dalet-home-serif text-[1.65rem] sm:text-4xl font-bold leading-tight max-w-xl mt-2" style={{ textWrap: 'balance' }}>{daily.phrase}</p>
               <p className="text-[15px] text-white/90 mt-2">{dailyReference} · ARC — toque para ver e compartilhar</p>
             </button>
             <div className="relative px-5 sm:px-8 pb-5 sm:pb-6 flex flex-wrap items-center gap-3">
