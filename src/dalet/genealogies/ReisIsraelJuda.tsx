@@ -227,8 +227,8 @@ const CURIOSIDADES: SecaoArtigo[] = [
     titulo: 'Reis × Crônicas: divergências declaradas, sem correção silenciosa',
     selo: 'Tradição textual',
     paragrafos: [
-      'Reis e Crônicas contam os mesmos reinados com ênfases e, às vezes, números diferentes. Abias em Reis é Abijão em Crônicas; Uzias também é Azarias. A idade de Acazias de Judá é 22 anos em 2 Reis e 42 no texto hebraico de 2 Crônicas; a de Jeconias é 18 em Reis e 8 em Crônicas. Manassés se arrepende só em Crônicas; a carta de Elias a Jorão só existe em Crônicas; a vitória e o discurso de Abias também. Nenhuma dessas divergências é escondida nesta publicação: a ficha de cada rei declara a sua.',
-      'As durações de reinado também pedem cuidado: co-regências — filho reinando junto com o pai, como Jotão durante a lepra de Uzias — e sincronismos entre Norte e Sul fazem as somas simples não fecharem. Por isso as tabelas desta publicação dão a duração registrada de cada reinado, sem converter para data absoluta como certeza. Cronologias modernas dos reis existem e divergem entre si em anos; aqui fica o que o texto registra, com a divergência à vista.',
+      'Reis e Crônicas contam os mesmos reinados com ênfases e, às vezes, números diferentes. Abias em Reis é Abijão em Crônicas; Uzias também é Azarias. A idade de Acazias de Judá é 22 anos em 2 Reis e 42 no texto hebraico de 2 Crônicas; a de Jeconias é 18 em Reis e 8 em Crônicas. Manassés se arrepende só em Crônicas; a carta de Elias a Jorão só existe em Crônicas; a vitória e o discurso de Abias também. Nenhuma dessas divergências é escondida: a ficha de cada rei declara a sua.',
+      'As durações de reinado também pedem cuidado: co-regências — filho reinando junto com o pai, como Jotão durante a lepra de Uzias — e sincronismos entre Norte e Sul fazem as somas simples não fecharem. Por isso as tabelas dão a duração registrada de cada reinado, sem converter para data absoluta como certeza. Cronologias modernas dos reis existem e divergem entre si em anos; aqui fica o que o texto registra, com a divergência à vista.',
     ],
     referencias: [
       r('2cr', '2 Crônicas', 22, 2, '2Cr 22:2'),
