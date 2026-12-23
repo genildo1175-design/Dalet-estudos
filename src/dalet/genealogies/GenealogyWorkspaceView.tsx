@@ -330,7 +330,7 @@ export function GenealogyWorkspaceView({
 
   const secoesNavegacao = useMemo(
     () => [
-      { id: 'genealogias-sumario', titulo: 'Sumário da publicação' },
+      { id: 'genealogias-sumario', titulo: 'Sumário' },
       ...(publicacaoId === 'adao-noe'
         ? [
             { id: 'genealogias-adao-noe-artigo', titulo: 'Adão até Noé: artigo' },
@@ -498,7 +498,7 @@ export function GenealogyWorkspaceView({
             Pesquise por nome, família, tribo, linhagem, período, personagem,
             referência bíblica, palavra hebraica ou grega e número Strong quando
             registrado na ficha. Toque numa referência bíblica para ler o
-            versículo sem sair da revista.
+            versículo 
           </p>
         </div>
 
