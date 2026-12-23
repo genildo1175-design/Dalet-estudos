@@ -182,3 +182,41 @@ export interface ArchaeologyGeographyEntity {
   imageCredit: ArchaeologyImageCredit;
   scientificReferences: string[];
 }
+
+/** Fase 3 (22 dez 2026): cultura material como entidades próprias. */
+export type ArchaeologyMaterialKind =
+  | 'inscricao' | 'manuscrito' | 'ceramica' | 'moeda' | 'monumento' | 'objeto';
+export type ArchaeologyMaterialKindFilter = 'todos' | ArchaeologyMaterialKind;
+
+export interface ArchaeologyMaterialEntity {
+  id: string;
+  kind: ArchaeologyMaterialKind;
+  kindLabel: string;
+  nome: string;
+  nomeTecnico: string;
+  testament: Array<Exclude<ArchaeologyTestamentScope, 'todos'>>;
+  filterRegions: Array<Exclude<ArchaeologyRegionFilter, 'todas'>>;
+  periodoLabel: string;
+  datacaoLabel: string;
+  localDescoberta: string;
+  conservacao: string;
+  material: string;
+  resumo: string;
+  /** Evidência material documentada. */
+  evidencia: string;
+  /** Informação histórica de fontes antigas/estudos. */
+  historia: string;
+  relacaoBiblica: string;
+  /** Interpretação acadêmica e hipótese/debate, separados da evidência. */
+  interpretacao: string;
+  evidenceLimits: string;
+  evidenceMarker: ArchaeologyEvidenceMarker;
+  biblicalReferences: ArchaeologyBiblicalRef[];
+  /** Ids dos 16 registros da Fase 1 ligados. */
+  artifactIds: string[];
+  /** Ids das entidades geográficas da Fase 2 ligadas. */
+  geographyIds: string[];
+  relatedMaterialIds: string[];
+  imageCredit: ArchaeologyImageCredit;
+  scientificReferences: string[];
+}
