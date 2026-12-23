@@ -1,4 +1,4 @@
-import { abrirPorId, abrirStrong } from '../core/destinos';
+import { abrirPorId, abrirStrong, normalizarBookIdCanonico } from '../core/destinos';
 import { ASSISTANT_PREFILL_KEY } from '../assistant/contracts';
 import {
   lazy,
@@ -292,7 +292,7 @@ export default function LeituraBiblicaModule({
   const [initialPosition] = useState<ReaderPositionState>(() => loadReaderPosition());
 
   const initialBook =
-    BIBLICAL_BOOKS.find((b) => b.id === initialPosition.bookId) ??
+    BIBLICAL_BOOKS.find((b) => b.id === normalizarBookIdCanonico(initialPosition.bookId)) ??
     BIBLICAL_BOOKS.find((b) => b.id === 'gen') ??
     BIBLICAL_BOOKS[0];
 
@@ -1704,7 +1704,7 @@ export default function LeituraBiblicaModule({
     if (destino.moduleId !== 'leitura-biblica') return false;
     const alvo = parseDestinoLeitor(destino.destino);
     if (!alvo) return false;
-    const book = BIBLICAL_BOOKS.find((b) => b.id === alvo.bookId);
+    const book = BIBLICAL_BOOKS.find((b) => b.id === normalizarBookIdCanonico(alvo.bookId));
     if (!book) return false;
     const chapter = Math.min(alvo.chapter, book.chapters);
     if (alvo.tipo === 'versiculo') {
@@ -2009,7 +2009,7 @@ export default function LeituraBiblicaModule({
         chapter: number;
         verse: number;
       }) => {
-        const book = BIBLICAL_BOOKS.find((b) => b.id === referencia.bookId);
+        const book = BIBLICAL_BOOKS.find((b) => b.id === normalizarBookIdCanonico(referencia.bookId));
         if (!book) return;
         // Guarda o ponto exato antes do salto, para o botão de
         // retorno devolver a leitura de onde ela saiu.
@@ -2065,7 +2065,7 @@ export default function LeituraBiblicaModule({
   const voltarAoPontoDoNome = () => {
     const retorno = retornoNomeVerbete;
     if (!retorno) return;
-    const book = BIBLICAL_BOOKS.find((b) => b.id === retorno.bookId);
+    const book = BIBLICAL_BOOKS.find((b) => b.id === normalizarBookIdCanonico(retorno.bookId));
     setRetornoNomeVerbete(null);
     if (!book) return;
     handleSelectLocation(book, retorno.chapter, retorno.verse ?? undefined);
@@ -2745,7 +2745,7 @@ export default function LeituraBiblicaModule({
         ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
-    const livro = BIBLICAL_BOOKS.find((b) => b.id === item.bookId);
+    const livro = BIBLICAL_BOOKS.find((b) => b.id === normalizarBookIdCanonico(item.bookId));
     if (livro) handleSelectLocation(livro, item.chapter, item.verse);
   };
 
@@ -3531,7 +3531,7 @@ export default function LeituraBiblicaModule({
           openWordStudy(code, verse.number, verse.text, code);
         }}
         onJumpToReference={(bookId, chapterNum, verseNum) => {
-          const targetBook = BIBLICAL_BOOKS.find((b) => b.id === bookId);
+          const targetBook = BIBLICAL_BOOKS.find((b) => b.id === normalizarBookIdCanonico(bookId));
           if (targetBook) {
             setStudyToolRequest(null);
             handleSelectLocation(targetBook, chapterNum, verseNum);
@@ -3611,7 +3611,7 @@ export default function LeituraBiblicaModule({
             currentChapter={currentChapter}
             verses={verses}
             onIrParaOcorrencia={(destino, fecharFolha, termo) => {
-              const book = BIBLICAL_BOOKS.find((b) => b.id === destino.bookId);
+              const book = BIBLICAL_BOOKS.find((b) => b.id === normalizarBookIdCanonico(destino.bookId));
               if (!book) return;
               handleSelectLocation(
                 book,
@@ -3707,7 +3707,7 @@ export default function LeituraBiblicaModule({
               setWordStudy({ ...context, initialStrongCode: null });
             }}
             onJumpToReference={(bookId, chapterNum, verseNum) => {
-              const targetBook = BIBLICAL_BOOKS.find((b) => b.id === bookId);
+              const targetBook = BIBLICAL_BOOKS.find((b) => b.id === normalizarBookIdCanonico(bookId));
               if (targetBook) {
                 setSignificadoSimples(null);
                 handleSelectLocation(targetBook, chapterNum, verseNum);
