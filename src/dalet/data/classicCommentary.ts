@@ -524,7 +524,7 @@ export const CLASSIC_COMMENTARY_AUTHORS: ClassicCommentaryAuthor[] = [
     years: '1820–1896',
     work: 'Notas sobre o Pentateuco',
     coverage:
-      'Pentateuco, capítulo a capítulo (no Dalet: Gênesis inteiro, 1–50; Êxodo a Deuteronômio em breve)',
+      'Pentateuco, capítulo a capítulo (no Dalet: Gênesis 1–50)',
     credit:
       'C. H. Mackintosh (1820–1896) · Notas sobre o Livro de Gênesis (1863) · original em inglês em domínio público (Project Gutenberg nº 37915)',
     seal: 'Gênesis 1–50 em tradução completa por IA · não revisado · perspectiva dos Irmãos (dispensacionalista)',
