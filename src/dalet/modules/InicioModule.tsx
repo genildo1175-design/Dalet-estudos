@@ -65,7 +65,7 @@ import imgRetomeBiblia from '../../assets/images/inicio-retome-biblia-v4.webp';
 import imgRetomeAnotacoes from '../../assets/images/inicio-retome-anotacoes-v4.webp';
 import imgRetomeMarcacoes from '../../assets/images/inicio-retome-marcacoes-v4.webp';
 import imgRetomeFavoritos from '../../assets/images/inicio-retome-favoritos-v4.webp';
-import capaPodcastMoody from '../../assets/images/podcast/capa-moody-bencao.webp';
+import capaPodcastMurray from '../../assets/images/podcast/capa-murray-amor.webp';
 
 // Quiz sob demanda: não baixa na abertura da inicial. Baixa em tempo
 // ocioso logo depois dela (ver efeito no componente), ou antes se o
@@ -685,12 +685,12 @@ export default function InicioModule({
             entrada do menu continua única; aqui é a vitrine. */}
         {!simples && (
         <section id="inicio-podcast" aria-label="Podcast" className="scroll-mt-28">
-          <button type="button" onClick={() => onNavigateModule('podcast-dalet')} aria-label="Podcast: ouvir A bênção dos pecados perdoados, de D. L. Moody" className="dalet-home-vivid-card relative w-full overflow-hidden rounded-[1.75rem] p-5 sm:p-8 text-left text-white cursor-pointer" style={{ background: 'linear-gradient(100deg,#173F1B,#2E5A1B 55%,#7A5A16)' }}>
-            <CardArt art={{ src: capaPodcastMoody }} opacity={1} posicao="center 42%" veil="linear-gradient(90deg,rgba(16,44,18,0.78) 0%,rgba(28,66,24,0.44) 36%,rgba(28,66,24,0.04) 56%,rgba(28,66,24,0) 68%)" />
+          <button type="button" onClick={() => onNavigateModule('podcast-dalet')} aria-label="Podcast: ouvir O grande amor de Deus pelos homens, de Andrew Murray" className="dalet-home-vivid-card relative w-full overflow-hidden rounded-[1.75rem] p-5 sm:p-8 text-left text-white cursor-pointer" style={{ background: 'linear-gradient(100deg,#173F1B,#2E5A1B 55%,#7A5A16)' }}>
+            <CardArt art={{ src: capaPodcastMurray }} opacity={1} posicao="center 42%" veil="linear-gradient(90deg,rgba(16,44,18,0.78) 0%,rgba(28,66,24,0.44) 36%,rgba(28,66,24,0.04) 56%,rgba(28,66,24,0) 68%)" />
             <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.55)' }}>
-              <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]">Podcast · D. L. Moody</p>
-              <h3 className="dalet-home-serif text-[1.4rem] sm:text-2xl font-semibold mt-1">A bênção dos pecados perdoados</h3>
-              <p className="text-[14px] text-white/90 mt-1 max-w-xl">Leitura narrada do clássico da fé, 10 min 26 s, com o progresso salvo no aparelho. Narração por IA · Tradução por IA · não revisada.</p>
+              <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]">Podcast · Andrew Murray</p>
+              <h3 className="dalet-home-serif text-[1.4rem] sm:text-2xl font-semibold mt-1">O grande amor de Deus pelos homens</h3>
+              <p className="text-[14px] text-white/90 mt-1 max-w-xl">Leitura narrada do clássico da fé, 11 min 38 s, com o progresso salvo no aparelho. Narração por IA · Tradução por IA · não revisada.</p>
               <span className="inline-flex mt-5 min-h-[46px] items-center gap-2.5 rounded-full bg-[#F2C94C] px-6 text-[15px] font-bold text-[#173F1B] shadow-lg"><Headphones className="w-[18px] h-[18px]" /> Ouvir o episódio</span>
             </span>
           </button>
