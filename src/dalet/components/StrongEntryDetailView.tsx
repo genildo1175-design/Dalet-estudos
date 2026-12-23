@@ -81,7 +81,7 @@ export function StrongEntryDetailView({
       {/* Aviso de transparência sobre dados demonstrativos / dicionários licenciados */}
       <div className="rounded-md bg-[var(--dalet-surface-subtle)] border border-[var(--dalet-gold-300)]/80 px-4 py-3 text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
         <strong className="font-semibold text-[var(--dalet-gold-700)]">
-          Transparência lexical:
+          Fonte:
         </strong>{' '}
         {entry.sourceNotice}
       </div>
@@ -102,7 +102,7 @@ export function StrongEntryDetailView({
               <span>
                 {entry.isDemonstrativeSample
                   ? 'Exemplo'
-                  : 'Dicionário Strong completo'}
+                  : 'Dicionário Strong'}
               </span>
             </div>
 
@@ -267,7 +267,7 @@ export function StrongEntryDetailView({
         ) : (
           <div className="px-6 py-8 text-base text-[var(--dalet-ink-muted)]">
             {entry.isDemonstrativeSample
-              ? <>A lista completa de ocorrências bíblicas para <strong>{entry.code}</strong> será preenchida após a integração da concordância léxica licenciada.</>
+              ? <>Sem lista de ocorrências neste verbete de exemplo.</>
               : <>São <strong>{(entry.occurrencesCount ?? 0).toLocaleString('pt-BR')} ocorrências</strong> de {entry.code} no texto original. Para ver as passagens uma a uma, toque na palavra no Leitor Bíblico ou busque <strong>{entry.code}</strong> na Pesquisa Avançada / Concordância.</>}
           </div>
         )}
@@ -285,9 +285,6 @@ export function StrongEntryDetailView({
           >
             Palavras derivadas e relacionadas
           </h3>
-          <p className="text-sm text-[var(--dalet-ink-muted)]">
-            Relações morfológicas exibidas quando os dados lexicais permitirem.
-          </p>
         </div>
 
         {entry.derivedWords.length > 0 ? (
