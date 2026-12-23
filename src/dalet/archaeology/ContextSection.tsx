@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { filtrarContexto } from './archaeologyProvider';
-import { ARCHAEOLOGY_CONTEXT, CONTEXTO_PROXIMAS_LEVAS } from './contextData';
+import { ARCHAEOLOGY_CONTEXT } from './contextData';
 import { CONTEXT_IMAGES } from './contextImages';
 import { ContextDossierPanel } from './ContextDossierPanel';
 import { GeographyDossierPanel } from './GeographyDossierPanel';
@@ -71,7 +71,6 @@ export function ContextSection({ searchQuery, testament, region, hostBridge, onS
     [searchQuery, testament, region, kind],
   );
   const total = ARCHAEOLOGY_CONTEXT.length;
-  const contar = (k: string) => ARCHAEOLOGY_CONTEXT.filter((e) => e.kind === k).length;
 
   return (
     <section id="arqueologia-contexto" className="@container scroll-mt-24 min-w-0 space-y-4">
@@ -81,13 +80,7 @@ export function ContextSection({ searchQuery, testament, region, hostBridge, onS
         </h2>
         {!compact && (
           <p className="max-w-3xl text-[15px] leading-relaxed text-[#3E463B] dark:text-[#C2C7C0]">
-            Leva completa da Fase 4: {total} fichas — {contar('povo')} povos,{' '}
-            {contar('imperio')} impérios, {contar('personagem')} personagens com
-            evidência externa e {contar('evento')} eventos de cronologia — ligadas
-            aos registros do acervo, aos lugares, à cultura material e às
-            passagens bíblicas, sem repetir Povos, Personagens e Linha do Tempo:
-            aqui a evidência externa fica separada do texto bíblico. A busca e
-            os filtros acima também valem aqui. {CONTEXTO_PROXIMAS_LEVAS}
+            Povos, impérios, personagens e eventos com evidência fora do texto bíblico, ligados aos achados, aos lugares e às passagens. A busca e os filtros acima também valem aqui.
           </p>
         )}
       </div>
