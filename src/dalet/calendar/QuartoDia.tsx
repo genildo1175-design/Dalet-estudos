@@ -312,7 +312,7 @@ const PALAVRAS: Palavra[] = [
     traducoes:
       'ARC: “tempos determinados” (Gn 1:14) e “solenidades” em Levítico 23. King James: “seasons” em Gênesis 1:14 e “feasts” em Levítico 23. Septuaginta: kairoi em Gênesis 1:14 — tempos oportunos, não simples estações do ano.',
     contexto:
-      'É a palavra-ponte desta publicação e ganha estudo próprio logo abaixo. Em Gênesis 1:14 os luminares servem “para sinais e para mo’adim, e para dias e anos”: o céu marca tempos determinados antes de existir qualquer festa no relato. A mesma palavra nomeia depois as solenidades do Senhor em Levítico 23.',
+      'É a palavra-ponte e ganha estudo próprio logo abaixo. Em Gênesis 1:14 os luminares servem “para sinais e para mo’adim, e para dias e anos”: o céu marca tempos determinados antes de existir qualquer festa no relato. A mesma palavra nomeia depois as solenidades do Senhor em Levítico 23.',
     referencias: [
       r('gen', 'Gênesis', 1, 14, 'Gn 1:14'),
       r('lev', 'Levítico', 23, 2, 'Lv 23:2'),
@@ -350,7 +350,7 @@ const PALAVRAS: Palavra[] = [
     ocorrencias: '880 vezes em 647 versículos',
     traducoes: 'ARC: “anos” (Gn 1:14). Septuaginta: eniautous. Vulgata: annos.',
     contexto:
-      'Sinais, mo’adim, dias e anos formam uma escala crescente em Gênesis 1:14: do marco visível ao ano inteiro. O ano bíblico se mede pela volta das estações e das colheitas, não só pela contagem de meses — é por isso que o calendário de Israel precisou reconciliar Lua e Sol, como mostra o capítulo 3 desta publicação.',
+      'Sinais, mo’adim, dias e anos formam uma escala crescente em Gênesis 1:14: do marco visível ao ano inteiro. O ano bíblico se mede pela volta das estações e das colheitas, não só pela contagem de meses — é por isso que o calendário de Israel precisou reconciliar Lua e Sol, como mostra o capítulo 3.',
     referencias: [
       r('gen', 'Gênesis', 1, 14, 'Gn 1:14'),
       r('gen', 'Gênesis', 8, 22, 'Gn 8:22'),
@@ -388,7 +388,7 @@ const CONEXOES_AT: ConexaoBiblica[] = [
   { referencia: r('isa', 'Isaías', 24, 23, 'Is 24:23'), natureza: 'Contraste', nivel: 2, texto: '“A lua se envergonhará e o sol se confundirá, quando o Senhor dos Exércitos reinar”: diante da glória de Deus, os luminares perdem o brilho — imagem, não astronomia.' },
   { referencia: r('isa', 'Isaías', 30, 26, 'Is 30:26'), natureza: 'Contraste', nivel: 2, texto: 'No dia da restauração, a luz da Lua será como a do Sol e a do Sol sete vezes maior: intensificação poética da luz, no sentido oposto ao escurecimento do juízo.' },
   { referencia: r('isa', 'Isaías', 38, 8, 'Is 38:8'), natureza: 'Tema', nivel: 4, texto: 'A sombra do Sol recua dez graus no relógio de Acaz como sinal (’ot) para Ezequias: o luminar serve de sinal, como em Gênesis 1:14, sem que o texto cite a criação.' },
-  { referencia: r('isa', 'Isaías', 60, 19, 'Is 60:19–20'), natureza: 'Contraste', nivel: 2, texto: '“Nunca mais te servirá o sol para luz do dia… porque o Senhor será a tua luz perpétua”: tratado em detalhe no capítulo 5 desta publicação.' },
+  { referencia: r('isa', 'Isaías', 60, 19, 'Is 60:19–20'), natureza: 'Contraste', nivel: 2, texto: '“Nunca mais te servirá o sol para luz do dia… porque o Senhor será a tua luz perpétua”: tratado em detalhe no capítulo 5.' },
   { referencia: r('jer', 'Jeremias', 31, 35, 'Jr 31:35–36'), natureza: 'Alusão', nivel: 2, texto: 'O Deus que dá o Sol para luz do dia e as ordenanças da Lua e das estrelas para luz da noite garante a permanência de Israel: a ordem do quarto dia vira penhor da aliança.' },
   { referencia: r('eze', 'Ezequiel', 32, 7, 'Ez 32:7–8'), natureza: 'Mesmo vocabulário', nivel: 2, texto: 'Contra o Egito: “todos os luminares brilhantes (me’orei ’or) dos céus escurecerei sobre ti”. Ma’or reaparece em juízo, como em Gênesis 1 em criação.' },
   { referencia: r('joe', 'Joel', 2, 10, 'Jl 2:10'), natureza: 'Contraste', nivel: 2, texto: 'Diante do exército do dia do Senhor, Sol e Lua escurecem e as estrelas retiram o resplendor: linguagem de juízo sobre a ordem criada.' },
@@ -563,7 +563,7 @@ export function QuartoDia({
             o relato da criação entrega o relógio e o calendário da Bíblia
             inteira: o dia, o mês, as estações, as festas e, no fim, a luz
             que dispensa os próprios luminares. Toque numa referência para
-            abrir o versículo sem sair da página.
+            abrir o versículo.
           </p>
           <Refs
             hostBridge={hostBridge}
