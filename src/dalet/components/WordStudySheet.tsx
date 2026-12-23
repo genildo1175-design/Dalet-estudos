@@ -789,12 +789,6 @@ export function WordStudySheet({
                 Dicionário Strong
               </DaletButton>
             </div>
-            <p className="text-[13px] leading-relaxed text-[var(--dalet-ink-subtle)]">
-              Comentários, referências cruzadas e temas sobre esta palavra
-              ainda não estão no Dalet. O
-              interlinear e a concordância acima já estão disponíveis
-              disponíveis até agora.
-            </p>
           </section>
         </>
       ) : (
@@ -995,7 +989,7 @@ export function WordStudySheet({
                 {splitDefinitionIntoSenses(strongEntry.definition).length ===
                 0 ? (
                   <p className="text-base text-[var(--dalet-ink-muted)]">
-                    Definição não disponível nesta edição.
+                    Sem definição.
                   </p>
                 ) : (
                   <ol className="list-decimal space-y-1.5 pl-5 font-serif text-lg leading-relaxed text-[var(--dalet-ink)]">
@@ -1025,8 +1019,7 @@ export function WordStudySheet({
                   NOTAS
                 </h4>
                 <p className="text-base leading-relaxed text-[var(--dalet-ink-muted)]">
-                  Ainda não há notas de estudo revisadas para esta palavra
-                  no Dalet.
+                  Sem notas para esta palavra.
                 </p>
               </section>
 
@@ -1274,7 +1267,7 @@ export function WordStudySheet({
           </h4>
           {senses.length === 0 ? (
             <p className="mt-4 text-base text-[var(--dalet-ink-muted)]">
-              Definição não disponível nesta edição.
+              Sem definição.
             </p>
           ) : (
             <ol className="mt-2 divide-y divide-[var(--dalet-border)]">
@@ -1352,8 +1345,7 @@ export function WordStudySheet({
           Notas
         </h4>
         <p className="text-base leading-relaxed text-[var(--dalet-ink-muted)]">
-          Ainda não há notas de estudo revisadas para esta palavra no
-          Dalet.
+          Sem notas para esta palavra.
         </p>
       </section>
 
