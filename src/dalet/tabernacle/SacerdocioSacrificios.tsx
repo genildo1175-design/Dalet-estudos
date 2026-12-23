@@ -168,7 +168,7 @@ const SACERDOCIO: SecaoSacerdocio[] = [
     selo: 'Texto bíblico',
     paragrafos: [
       'O sumo sacerdote era o único que entrava no Santo dos Santos, e só uma vez por ano, no Dia da Expiação, com sangue, vestindo linho simples em vez das vestes de glória. Nos outros dias, os sacerdotes entravam continuamente no Lugar Santo para o serviço das lâmpadas, dos pães e do incenso; o povo ficava no pátio, junto ao altar, e só até onde a oferta era apresentada. Cada espaço tinha seu limite: pátio para o ofertante, Lugar Santo para o sacerdote, Santo dos Santos para o sumo sacerdote, uma vez ao ano.',
-      'Hebreus lê esse desenho como ensino: enquanto o primeiro tabernáculo estava de pé, o caminho para o Santo dos Santos ainda não estava aberto. Com a morte de Cristo, o véu se rasga de alto a baixo e o acesso se abre — é a tipologia já tratada na seção “Uma figura do verdadeiro”, nesta publicação.',
+      'Hebreus lê esse desenho como ensino: enquanto o primeiro tabernáculo estava de pé, o caminho para o Santo dos Santos ainda não estava aberto. Com a morte de Cristo, o véu se rasga de alto a baixo e o acesso se abre — é a tipologia já tratada na seção “Uma figura do verdadeiro”.',
     ],
     referencias: [
       { bookId: 'lev', bookName: 'Levítico', chapter: 16, verse: 2, rotulo: 'Levítico 16:2' },
@@ -392,7 +392,7 @@ function Sacerdocio({ hostBridge }: { hostBridge: TabernacleHostBridge }) {
       <Figura
         src={IMG_CONSAGRACAO}
         alt="Moisés ungindo Arão com óleo diante da tenda do Tabernáculo, com os filhos de Arão em vestes de linho ao lado, altar de bronze aceso e pia"
-        legenda="A consagração de Arão e seus filhos — reconstrução ilustrada a partir de Levítico 8. As vestes, peça por peça, estão na seção própria desta publicação."
+        legenda="A consagração de Arão e seus filhos — reconstrução ilustrada a partir de Levítico 8. As vestes, peça por peça, estão na seção própria."
       />
       <div className="space-y-6">
         {SACERDOCIO.map((secao, indice) => (
@@ -531,7 +531,7 @@ function EnciclopediaSacrificios({ hostBridge }: { hostBridge: TabernacleHostBri
         manjares e o pacífico expressavam adoração, gratidão e comunhão de quem já estava
         em paz com Deus; a oferta pelo pecado e a oferta pela culpa tratavam da ruptura —
         uma purificava o santuário e o pecador, a outra reparava o dano causado. Onde cada
-        um acontecia no santuário está na seção “Sacrifícios e festas”, nesta publicação.
+        um acontecia no santuário está na seção “Sacrifícios e festas”.
       </p>
     </section>
   );
