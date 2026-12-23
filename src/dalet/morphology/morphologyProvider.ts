@@ -775,7 +775,7 @@ export function createMorphologyProvider(): MorphologyDataProvider {
         fromCache: false,
         items: pageItems,
         notice:
-          'Exibindo passagens de exemplo com marcação morfológica (OSHB / MorphGNT). Nenhuma análise gramatical é inferida para termos fora da base tagueada.',
+          'Exemplos (OSHB / MorphGNT).',
       };
 
       cache.set(query, response);
