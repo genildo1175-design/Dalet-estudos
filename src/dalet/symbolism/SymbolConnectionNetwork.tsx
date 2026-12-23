@@ -215,7 +215,7 @@ export function SymbolConnectionNetwork({
                       0{idx + 1}. {stage}
                     </span>
                     <span className="font-mono text-[11px] tabular-nums text-[#787B72] dark:text-[#9AA39C]">
-                      {stageOccurrences.length} reg.
+                      
                     </span>
                   </div>
 
