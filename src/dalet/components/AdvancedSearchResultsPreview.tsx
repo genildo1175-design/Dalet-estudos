@@ -64,7 +64,7 @@ export function AdvancedSearchResultsPreview({
   page,
   totalPages,
   totalCount,
-  isSpecimen = true,
+  isSpecimen = false,
   onPageChange,
   onInspectContext,
   onOpenReader,
