@@ -328,6 +328,23 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
     ],
   },
   {
+    // Podcast não é uma das seis páginas da Biblioteca: categoria
+    // própria, sem quebrar o espelho das seis (23 dez 2026).
+    id: 'cat-ouvir',
+    title: 'Ouvir',
+    iconName: 'headphones',
+    items: [
+      {
+        id: 'nav-podcast',
+        label: 'Podcast',
+        iconName: 'headphones',
+        targetModuleId: 'podcast-dalet',
+        categoryLabel: 'Ouvir',
+        description: 'Leituras narradas dos clássicos da fé, para ouvir com a Bíblia aberta.',
+      },
+    ],
+  },
+  {
     // Anotações não é uma das seis páginas da Biblioteca: entrada
     // própria, sem repetir destino das abas (22 dez 2026).
     id: 'cat-suas-notas',
