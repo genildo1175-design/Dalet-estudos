@@ -144,7 +144,7 @@ const CAPITULOS: Capitulo[] = [
           r('exo', 'Êxodo', 20, 11, 'Êxodo 20:11 — o sábado e a criação'),
         ],
         ligacao:
-          'A exegese de Gênesis 1:14–19 palavra por palavra está na Publicação I desta revista, sem repetir aqui.',
+          'A exegese de Gênesis 1:14–19 palavra por palavra está na Publicação I.',
       },
       {
         numero: 2,
@@ -232,7 +232,7 @@ const CAPITULOS: Capitulo[] = [
           '“Este mês vos será o princípio dos meses”: a contagem do ano recomeça a partir da libertação, sem apagar a contagem agrícola do outono.',
         paragrafos: [
           'Antes mesmo da saída, Deus reorganiza o ano de Israel: o mês da Páscoa, o mês de Abibe, passa a ser o primeiro dos meses. A identidade do povo passa a contar o tempo a partir da redenção — o ano religioso começa na primavera, com a libertação e a primeira colheita. Isso não apaga a outra contagem, ligada ao outono e ao fim da colheita, que aparece em textos como Êxodo 23:16 e na numeração dos meses do sétimo mês das grandes solenidades de outono. Israel convive com dois começos de ano em registros diferentes, e a tradição judaica posterior mantém essa dupla contagem de forma sistematizada.',
-          'Os nomes dos meses que o texto mais antigo usa são poucos e ligados às estações — Abibe, Zive, Etanim, Bul — enquanto os nomes mais conhecidos, como Nisã e Tisri, vêm do período posterior ao exílio, do contato com a Babilônia. Reconhecer isso evita anacronismo: Moisés não chamava o primeiro mês de Nisã, embora seja o mesmo mês. A grade dos doze meses desta revista mostra os dois conjuntos de nomes lado a lado.',
+          'Os nomes dos meses que o texto mais antigo usa são poucos e ligados às estações — Abibe, Zive, Etanim, Bul — enquanto os nomes mais conhecidos, como Nisã e Tisri, vêm do período posterior ao exílio, do contato com a Babilônia. Reconhecer isso evita anacronismo: Moisés não chamava o primeiro mês de Nisã, embora seja o mesmo mês. A grade dos doze meses mostra os dois conjuntos de nomes lado a lado.',
         ],
         conexao:
           'A dupla contagem primavera/outono é reconstrução a partir dos textos que numeram meses a partir da Páscoa e dos que falam da virada do ano no outono; o texto não a explica num versículo só.',
@@ -273,7 +273,7 @@ const CAPITULOS: Capitulo[] = [
           'O ano inteiro em ofertas: contínuo de manhã e à tarde, sábados, luas novas e cada festa com seus sacrifícios, cereais e libações contados.',
         paragrafos: [
           'Se Levítico 23 diz quando convocar, Números 28–29 diz o que oferecer em cada convocação. O capítulo organiza o tempo em camadas: a oferta contínua de cada manhã e cada tarde, o acréscimo dos sábados, o das luas novas e os sacrifícios próprios de cada festa, com quantidades de animais, farinha, azeite e vinho. O santuário funciona como um relógio nacional — o dia, a semana, o mês e o ano têm todos a sua oferta, e o povo inteiro sabe em que tempo está pelo que sobe no altar.',
-          'Esse calendário sacerdotal também mostra o custo do culto: centenas de animais por ano, sustentados pelas ofertas do povo e pelo serviço dos levitas em turnos. Quando o templo cai e os sacrifícios cessam, é esse relógio que para — e é por isso que a restauração das celebrações, séculos depois, começa pelo altar antes de começar pelo templo. O detalhe dos sacrifícios de cada festa tem publicação própria nesta revista e no DALET | SANTUÁRIO, sem repetir aqui.',
+          'Esse calendário sacerdotal também mostra o custo do culto: centenas de animais por ano, sustentados pelas ofertas do povo e pelo serviço dos levitas em turnos. Quando o templo cai e os sacrifícios cessam, é esse relógio que para — e é por isso que a restauração das celebrações, séculos depois, começa pelo altar antes de começar pelo templo. O detalhe dos sacrifícios de cada festa tem publicação própria e no DALET | SANTUÁRIO, sem repetir aqui.',
         ],
         conexao:
           'Hebreus 10:11 contrasta os sacerdotes que oferecem repetidas vezes os mesmos sacrifícios com a oferta única de Cristo: o texto usa o ritmo diário de Números 28 como fundo da comparação.',
@@ -400,7 +400,7 @@ CAPITULOS.push(
           'Sob persas, gregos e romanos, o calendário é guardado e disputado: novos meses nomeados, Purim instituído e grupos que contam os dias de modo diferente.',
         paragrafos: [
           'Nos séculos do Segundo Templo, o calendário de Levítico 23 continua no centro, mas o ambiente muda: os meses já trazem os nomes de origem babilônica, a festa de Purim é instituída nos dias de Ester para lembrar o livramento na Pérsia e, mais tarde, a Dedicação do templo passa a ser celebrada depois da profanação e purificação nos dias dos macabeus — festa que o Evangelho de João menciona no inverno. Ao mesmo tempo, grupos diferentes disputam a contagem: os manuscritos do Mar Morto guardam um calendário solar de 364 dias, em que as festas caem sempre no mesmo dia da semana, enquanto o templo de Jerusalém segue a contagem lunissolar. Nem todos os judeus do período marcavam a Páscoa no mesmo dia.',
-          'Os profetas do retorno, Ageu e Zacarias, datam as suas mensagens pelos anos dos reis persas e chamam o povo a reconstruir; Malaquias denuncia ofertas defeituosas no altar restaurado. A observação da Lua nova e a decisão sobre o mês intercalar, nesse período, são reconstruídas a partir de fontes posteriores — a tradição rabínica descreve testemunhas e sinais de fogo, mas projetar cada detalhe sobre os séculos anteriores é reconstrução histórica, declarada como tal nesta revista e aprofundada na publicação dos calendários da antiguidade.',
+          'Os profetas do retorno, Ageu e Zacarias, datam as suas mensagens pelos anos dos reis persas e chamam o povo a reconstruir; Malaquias denuncia ofertas defeituosas no altar restaurado. A observação da Lua nova e a decisão sobre o mês intercalar, nesse período, são reconstruídas a partir de fontes posteriores — a tradição rabínica descreve testemunhas e sinais de fogo, mas projetar cada detalhe sobre os séculos anteriores é reconstrução histórica, declarada como tal.',
         ],
         conexao:
           'Ester 9:27–28 registra a instituição de Purim pelos próprios judeus para as suas gerações: festa nascida na história, fora da lista de Levítico 23, e o texto diz isso.',
@@ -436,7 +436,7 @@ CAPITULOS.push(
           'Jesus sobe às festas como peregrino de Israel: Páscoas, Tabernáculos e Dedicação marcam o ritmo e o cenário dos seus ensinos.',
         paragrafos: [
           'Os Evangelhos colocam Jesus dentro do calendário de Israel, não fora dele. Lucas conta a Páscoa dos doze anos em Jerusalém; João organiza boa parte do ministério pelas festas — uma Páscoa no começo, uma festa não nomeada, Tabernáculos no meio, a Dedicação no inverno e a última Páscoa no fim. É durante Tabernáculos que Jesus fala da água viva e da luz do mundo, imagens ligadas aos ritos de água e de luz da festa no templo; é na Dedicação que ele se apresenta como o consagrado e enviado do Pai. O cenário festivo não é enfeite: é o pano de fundo que os ouvintes conheciam de cor.',
-          'Ao mesmo tempo, Jesus relativiza o calendário quando ele vira peso sobre as pessoas: cura no sábado, colhe espigas com os discípulos e declara que o sábado foi feito por causa do homem, e que o Filho do homem é senhor também do sábado. Quantas Páscoas houve no ministério e quanto ele durou são reconstruções a partir de João e dos sinóticos, com hipóteses diferentes entre estudiosos; a cronologia comparativa dos quatro Evangelhos tem publicação própria nesta revista, com os limites declarados.',
+          'Ao mesmo tempo, Jesus relativiza o calendário quando ele vira peso sobre as pessoas: cura no sábado, colhe espigas com os discípulos e declara que o sábado foi feito por causa do homem, e que o Filho do homem é senhor também do sábado. Quantas Páscoas houve no ministério e quanto ele durou são reconstruções a partir de João e dos sinóticos, com hipóteses diferentes entre estudiosos; a cronologia comparativa dos quatro Evangelhos tem publicação própria, com os limites declarados.',
         ],
         conexao:
           'João 7:37–38 liga a água viva ao último dia da festa dos Tabernáculos no próprio texto; a relação com o rito de água do templo é contexto histórico reconstruído.',
@@ -518,7 +518,7 @@ CAPITULOS.push(
           'A Escritura fala de tempos determinados por Deus para o juízo e a restauração, sem entregar ao leitor um calendário de datas futuras.',
         paragrafos: [
           'Daniel recebe números de tempo — setenta semanas, tempo, tempos e metade de um tempo, 1.290 e 1.335 dias — e ouve que as palavras estão seladas até o tempo do fim. Jesus, falando do fim, declara que daquele dia e hora ninguém sabe, nem os anjos, e troca a curiosidade por vigilância: as parábolas do tempo final pedem servos acordados, não calculistas de data. Pedro acrescenta que para o Senhor um dia é como mil anos, e que a aparente demora é paciência que dá lugar ao arrependimento.',
-          'As escolas de interpretação — preterista, futurista, historicista e idealista — leem esses tempos de modos diferentes, e a publicação de Daniel desta revista apresenta os métodos lado a lado. O que nenhuma leitura fiel pode fazer é transformar símbolo em data marcada: a história da igreja registra muitos calendários do fim que passaram, e o texto permanece. Tempos proféticos, nesta revista, são estudados como palavra de Deus sobre o seu governo do tempo, não como tabela de eventos futuros.',
+          'As escolas de interpretação — preterista, futurista, historicista e idealista — leem esses tempos de modos diferentes, e os métodos são apresentados lado a lado. O que nenhuma leitura fiel pode fazer é transformar símbolo em data marcada: a história da igreja registra muitos calendários do fim que passaram, e o texto permanece. Tempos proféticos são estudados como palavra de Deus sobre o seu governo do tempo, não como tabela de eventos futuros.',
         ],
         conexao:
           'Mateus 24:36 declara que o dia e a hora são desconhecidos: é o próprio texto limitando qualquer calendário profético de datas.',
