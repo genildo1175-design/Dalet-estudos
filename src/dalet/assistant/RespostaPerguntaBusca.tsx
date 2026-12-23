@@ -188,7 +188,7 @@ export function RespostaPerguntaBusca({
             {resultado && respostaEhDestaPergunta && (
               <span className="rounded-full border border-[var(--dalet-gold-300)] bg-[var(--dalet-gold-100)] px-2.5 py-0.5 text-xs font-semibold text-[var(--dalet-gold-700)]">
                 {resultado.seal ??
-                  'Resposta gerada por IA a partir do acervo do Dalet · não revisada'}
+                  'Resposta gerada por IA · não revisada'}
               </span>
             )}
           </div>
@@ -215,9 +215,7 @@ export function RespostaPerguntaBusca({
 
       {carregando && (
         <p className="text-base leading-relaxed text-[var(--dalet-ink-muted)]" role="status">
-          Consultando o texto bíblico e os comentários do Dalet…
-          Contagem e lista são medidas na base; explicação leva alguns
-          segundos.
+          Consultando o texto bíblico e os comentários… pode levar alguns segundos.
         </p>
       )}
 
@@ -284,7 +282,7 @@ export function RespostaPerguntaBusca({
               resultado.insufficientDataNotice.trim()) && (
               <p className="mt-3 rounded-2xl border border-[var(--dalet-gold-300)] bg-[var(--dalet-gold-100)] p-3.5 text-sm leading-relaxed text-[var(--dalet-ink)] [overflow-wrap:anywhere]">
                 {resultado.insufficientDataNotice ||
-                  'Não há base completa no Dalet para todos os detalhes desta pergunta; confira sempre no texto bíblico.'}
+                  'O Dalet não cobre todos os detalhes desta pergunta; confira no texto bíblico.'}
               </p>
             )}
           </div>
