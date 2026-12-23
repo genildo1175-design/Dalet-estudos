@@ -158,7 +158,7 @@ export function AtlasInspectorPanel({
         <div className="grid grid-cols-2 gap-2.5 text-xs">
           <div className="p-2.5 rounded-lg bg-[#FAFAF7] border border-[#E6E4DC] dark:bg-[#242B27] dark:border-[#323B36]">
             <span className="block text-[10px] font-mono uppercase tracking-[0.12em] text-[#6B7267] dark:text-[#9AA39C]">
-              Coordenadas WGS84
+              Coordenadas
             </span>
             <span className="mt-1 block font-mono text-[#1D2618] tabular-nums dark:text-[#F0EDE4]">
               {place.lat.toFixed(4)}° N, {place.lon.toFixed(4)}° E
