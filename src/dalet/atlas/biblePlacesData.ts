@@ -24,7 +24,7 @@
  * fonte, com os book_id reais do Dalet; `refCount` é o total de
  * referências de versículo na fonte. `detailOnly` marca pontos dentro
  * de Jerusalém e de Atenas, que só fazem sentido com o mapa bem
- * aproximado. Coordenadas WGS84 da identificação moderna mais aceita —
+ * aproximado. Coordenadas da identificação moderna mais aceita —
  * identificação provável, não certeza absoluta.
  */
 
