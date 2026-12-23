@@ -15,7 +15,7 @@
  */
 
 export const BOOK_SUMMARY_SEAL =
-  'Conteúdo gerado por IA a partir dos subtítulos da Almeida de 1911 e das bases do Dalet · não revisado';
+  'Gerado por IA a partir dos subtítulos da Almeida de 1911 · não revisado';
 
 export interface BookSummaryStructureBlock {
   label: string;
