@@ -14,7 +14,7 @@ import {
   gravarEntradaNaBase,
   salvarCaderno,
 } from '../core/cadernoBase';
-import { abrirNota } from '../core/destinos';
+import { abrirNota, abrirVersiculo as destinoVersiculo } from '../core/destinos';
 import type { CapturarPrintMapa } from '../atlas/SatelliteAtlasView';
 import {
   CHEGADA_LINHA_TEMPO_KEY,
@@ -330,7 +330,10 @@ export default function CronologiaBiblicaModule({
         ],
       });
       onOpenContextPanel();
-      onNavigateModule('leitura-biblica');
+      onNavigateModule(
+        'leitura-biblica',
+        destinoVersiculo(referencia.bookId, referencia.chapter, referencia.verse),
+      );
     },
     [onNavigateModule, onOpenContextPanel, onSelectTool],
   );
