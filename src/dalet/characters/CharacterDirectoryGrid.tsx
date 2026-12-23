@@ -125,11 +125,7 @@ export function CharacterDirectoryGrid({
       {/* Paginação */}
       <div className="bg-white dark:bg-[#1D2320] border border-[#E6E4DC] dark:border-[#323B36] rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-[#5C6458] dark:text-[#B5BDB6]">
-          Total de{' '}
-          <span className="font-mono tabular-nums font-semibold text-[#1D2618] dark:text-[#F0EDE4]">
-            {total}
-          </span>{' '}
-          personagem(ns) · Página{' '}
+          Página{' '}
           <span className="font-mono tabular-nums font-semibold text-[#1D2618] dark:text-[#F0EDE4]">
             {page}
           </span>{' '}
