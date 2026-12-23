@@ -49,7 +49,7 @@ const SEARCH_MODES: { id: StrongSearchMode; label: string; placeholder: string }
   {
     id: 'portuguese',
     label: 'Significado em português',
-    placeholder: 'Buscar no significado (tradução PT em revisão — poucos resultados por enquanto)...',
+    placeholder: 'Buscar no significado...',
   },
 ];
 
@@ -214,7 +214,7 @@ export default function DicionarioStrongModule({
         setRemoteDirectEntry(null);
         setDataSource('demo');
         setRemoteNotice(
-          'O dicionário Strong não respondeu; exibindo verbetes de exemplo.',
+          'Não consegui consultar agora. Exemplos abaixo.',
         );
       })
       .finally(() => {
@@ -333,12 +333,12 @@ export default function DicionarioStrongModule({
         titulo="DALET | DICIONÁRIO STRONG"
         chamada={
           usingSupabase
-            ? 'Pesquise por código Strong, palavra original ou significado em português. Dicionário Strong completo, em hebraico e grego; as definições em português trazem a indicação “traduzida por IA — não revisada” e as demais seguem no inglês original de Strong.'
-            : 'Pesquise por código Strong, palavra original ou significado em português. Estes verbetes são exemplos, enquanto o dicionário completo não responde.'
+            ? 'Pesquise por código Strong, palavra original ou significado em português. Definições em português: traduzidas por IA, não revisadas.'
+            : 'Pesquise por código Strong, palavra original ou significado em português. Exemplos:'
         }
         itens={[
           { id: 'strong-busca', rotulo: 'Busca no dicionário' },
-          { id: 'strong-entradas', rotulo: 'Entradas lexicais' },
+          { id: 'strong-entradas', rotulo: 'Verbetes' },
         ]}
       />
 
@@ -493,11 +493,11 @@ export default function DicionarioStrongModule({
         <section className="min-w-0 rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-gold-300)] p-5 flex flex-col gap-3 @[560px]:flex-row @[560px]:items-center @[560px]:justify-between">
           <div className="min-w-0 space-y-1">
             <p className="font-dalet-mono text-xs font-semibold text-[var(--dalet-gold-700)]">
-              Identificador válido encontrado: {directParsedEntry.code}
+              {directParsedEntry.code}
             </p>
             <p className="text-sm text-[var(--dalet-ink-muted)]">
               {usingSupabase
-                ? `Abrir a ficha completa de ${directParsedEntry.code} no dicionário Strong.`
+                ? `Abrir a ficha de ${directParsedEntry.code}.`
                 : `Abra a ficha de ${directParsedEntry.code}.`}
             </p>
           </div>
@@ -525,13 +525,13 @@ export default function DicionarioStrongModule({
               id="strong-entries-heading"
               className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]"
             >
-              {usingSupabase ? 'Entradas lexicais' : 'Entradas lexicais de exemplo'}
+              {usingSupabase ? 'Verbetes' : 'Verbetes de exemplo'}
             </h3>
           </div>
 
           <span className="min-w-0 font-dalet-mono text-xs break-words text-[var(--dalet-ink-subtle)]">
             {entries.length} {entries.length === 1 ? 'entrada' : 'entradas'}{' '}
-            {usingSupabase ? 'no acervo' : 'de exemplo'}
+            {usingSupabase ? '' : 'de exemplo'}
             {remoteNotice ? ` · ${remoteNotice}` : ''}
           </span>
         </div>
