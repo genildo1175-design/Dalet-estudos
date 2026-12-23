@@ -118,7 +118,7 @@ export const SEARCH_TOOLS: SearchToolDefinition[] = [
   {
     id: 'livro',
     label: 'Por livro',
-    description: 'Restringe a investigação estrutural ao escopo de um livro bíblico.',
+    description: 'Busca só num livro.',
     placeholder: 'Nome do livro ou termo dentro do livro...',
     exampleHint: 'Isaías',
     iconName: 'library',
@@ -134,7 +134,7 @@ export const SEARCH_TOOLS: SearchToolDefinition[] = [
   {
     id: 'tema',
     label: 'Por tema',
-    description: 'Agrupamento conceitual por temas bíblico-teológicos indexados.',
+    description: 'Busca por tema.',
     placeholder: 'Digite um tema (ex.: justificação, sábado)...',
     exampleHint: 'justificação',
     iconName: 'compass',
@@ -174,7 +174,7 @@ export const SEARCH_TOOLS: SearchToolDefinition[] = [
 ];
 
 export const SEARCH_TRANSLATION_SLOTS = [
-  { id: 'ALL', label: 'Todas as traduções (aguardando base)' },
+  { id: 'ALL', label: 'Todas as traduções' },
   { id: 'supabase-slot-pt', label: 'Português' },
   { id: 'supabase-slot-orig', label: 'Texto original' },
 ];
@@ -450,7 +450,7 @@ export async function executeAdvancedSearch(
       status: 'not_connected',
       provider: 'supabase',
       message:
-        'Acervo indisponível no momento. Nenhum resultado foi simulado.',
+        'Não consegui buscar agora. Tente de novo.',
       payload,
       items: [],
       totalCount: 0,
@@ -489,7 +489,7 @@ export async function executeAdvancedSearch(
       case 'tema':
         return emptyReadyResponse(
           payload,
-          `O tema "${query}" ainda não tem índice de temas no Dalet. Nenhum resultado foi inventado.`,
+          'Sem busca por tema no Dalet.',
         );
 
       case 'referencias-cruzadas': {
@@ -595,8 +595,8 @@ export async function executeAdvancedSearch(
           rows,
           '',
           rows.length === 0
-            ? `Versículo ${query} não encontrado na base.`
-            : `Versículo localizado na base (ARC).`,
+            ? `Versículo ${query} não encontrado.`
+            : `Versículo encontrado (ARC).`,
         );
       }
 
@@ -729,7 +729,7 @@ export async function executeAdvancedSearch(
     return {
       status: 'error',
       provider: 'supabase',
-      message: `Não foi possível consultar o acervo (${error instanceof Error ? error.message : 'erro de rede'}). Verifique a conexão e tente novamente.`,
+      message: 'Não consegui buscar agora. Verifique a conexão e tente de novo.',
       payload,
       items: [],
       totalCount: 0,
@@ -812,108 +812,5 @@ export async function searchConcordanceOccurrences(options: {
       originalWord: row.original_word ?? null,
       strongCodes: Array.isArray(row.strong_codes) ? row.strong_codes : [],
     })),
-  };
-}
-
-/**
- * Gera apenas modelos estruturais visuais (explicitamente marcados como layout)
- * para inspeção da anatomia do cartão de resultado, palavra destacada, acesso ao contexto e paginação.
- */
-export function getLayoutSpecimenResults(
-  query: string,
-  tool: SearchToolId,
-  page: number,
-): { items: AdvancedSearchResultItem[]; totalPages: number; totalCount: number } {
-  const term = query.trim() || SEARCH_TOOLS.find((t) => t.id === tool)?.exampleHint || 'termo';
-  const totalPages = 3;
-  const totalCount = 6;
-
-  const pageItems: Record<number, AdvancedSearchResultItem[]> = {
-    1: [
-      {
-        id: 'spec-1',
-        reference: 'Modelo estrutural · Bloco A (1)',
-        bookName: 'Estrutura de Exemplo',
-        chapter: 1,
-        verse: 1,
-        text: `Exemplo de resultado com o termo ${term} destacado no texto bíblico.`,
-        highlightedTerm: term,
-        originalLanguage: tool === 'raiz-hebraica' ? 'Hebraico' : 'Grego / Hebraico',
-        translationLabel: 'Exemplo',
-        strongCode: tool === 'numero-strong' ? term.toUpperCase() : 'H/G-REF',
-        isLayoutSpecimen: true,
-      },
-      {
-        id: 'spec-2',
-        reference: 'Modelo estrutural · Bloco A (2)',
-        bookName: 'Estrutura de Exemplo',
-        chapter: 2,
-        verse: 4,
-        text: `Segunda ocorrência ilustrativa demonstrando como ${term} aparece realçado com contraste acadêmico e botão direto para o contexto completo.`,
-        highlightedTerm: term,
-        originalLanguage: 'Hebraico / Grego',
-        translationLabel: 'Exemplo',
-        strongCode: 'REF-CTX',
-        isLayoutSpecimen: true,
-      },
-    ],
-    2: [
-      {
-        id: 'spec-3',
-        reference: 'Modelo estrutural · Bloco B (1)',
-        bookName: 'Estrutura de Exemplo',
-        chapter: 3,
-        verse: 8,
-        text: `Exemplo de resultado com ${term} destacado.`,
-        highlightedTerm: term,
-        originalLanguage: 'Grego Koiné',
-        translationLabel: 'Exemplo',
-        isLayoutSpecimen: true,
-      },
-      {
-        id: 'spec-4',
-        reference: 'Modelo estrutural · Bloco B (2)',
-        bookName: 'Estrutura de Exemplo',
-        chapter: 4,
-        verse: 12,
-        text: `Registro de modelo para validação de leitura com ${term} e acesso ao painel contextual à direita.`,
-        highlightedTerm: term,
-        originalLanguage: 'Hebraico Bíblico',
-        translationLabel: 'Exemplo',
-        isLayoutSpecimen: true,
-      },
-    ],
-    3: [
-      {
-        id: 'spec-5',
-        reference: 'Modelo estrutural · Bloco C (1)',
-        bookName: 'Estrutura de Exemplo',
-        chapter: 5,
-        verse: 2,
-        text: `Última página da pré-visualização estrutural com foco em ${term} e integração modular para o Leitor Bíblico.`,
-        highlightedTerm: term,
-        originalLanguage: 'Hebraico / Grego',
-        translationLabel: 'Exemplo',
-        isLayoutSpecimen: true,
-      },
-      {
-        id: 'spec-6',
-        reference: 'Modelo estrutural · Bloco C (2)',
-        bookName: 'Estrutura de Exemplo',
-        chapter: 6,
-        verse: 9,
-        text: `Item final do modelo de cartão demonstrando o realce tipográfico de ${term} sem simular conteúdo bíblico real.`,
-        highlightedTerm: term,
-        originalLanguage: 'Grego Koiné',
-        translationLabel: 'Exemplo',
-        isLayoutSpecimen: true,
-      },
-    ],
-  };
-
-  return {
-    items: pageItems[page] ?? pageItems[1],
-    totalPages,
-    totalCount,
   };
 }
