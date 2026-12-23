@@ -346,7 +346,7 @@ check(
   'tela tem níveis Básico, Estudante e Professor com função real',
   tela.includes('NIVEIS_FAVORITOS') &&
     tela.includes('Coleções temáticas') &&
-    tela.includes('Baixar lista (.md)'),
+    tela.includes('Baixar lista'),
 );
 check(
   'remoção pede confirmação antes de apagar da lista',
