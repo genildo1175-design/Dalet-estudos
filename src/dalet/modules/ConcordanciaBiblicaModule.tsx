@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { abrirVersiculo } from '../core/destinos';
 import { ConcordanceView } from '../concordance/ConcordanceView';
 import type {
   ConcordanceBookOption,
@@ -34,7 +35,7 @@ export default function ConcordanciaBiblicaModule({
 
   const hostBridge = useMemo<ConcordanceHostBridge>(
     () => ({
-      openVerseInReader: ({ bookName, chapter, verse, strongCodes }) => {
+      openVerseInReader: ({ bookId, bookName, chapter, verse, strongCodes }) => {
         onSelectTool({
           id: `concordancia-leitor-${bookName}-${chapter}-${verse}`,
           code: 'CONC-REF',
@@ -52,7 +53,7 @@ export default function ConcordanciaBiblicaModule({
           ],
         });
         onOpenContextPanel();
-        onNavigateModule('leitura-biblica');
+        onNavigateModule('leitura-biblica', abrirVersiculo(bookId, chapter, verse));
       },
       openStrongEntry: (strongCode, contextReference) => {
         onSelectTool({
