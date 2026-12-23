@@ -14,6 +14,9 @@ export function PlayerDalet({faixas,indice,aoTrocar,aoVoltar,rotuloVoltar='Volta
  const [duracao,setDuracao]=useState(faixa.duracaoSegundos); const [repetir,setRepetir]=useState(false);
  const [aleatorio,setAleatorio]=useState(false); const [surround,setSurround]=useState(false);
  const [velocidade,setVelocidade]=useState(1);
+ const [expandido,setExpandido]=useState(()=>{try{return localStorage.getItem('dalet-player-expandido-v1')==='1';}catch{return false;}});
+ const alternarExpandido=()=>{const novo=!expandido;setExpandido(novo);try{localStorage.setItem('dalet-player-expandido-v1',novo?'1':'0');}catch{/* aparelho sem armazenamento */}};
+ useEffect(()=>{if(!expandido)return;const tecla=(e:KeyboardEvent)=>{if(e.key==='Escape')alternarExpandido();};window.addEventListener('keydown',tecla);return()=>window.removeEventListener('keydown',tecla);});
  const ctxRef=useRef<AudioContext|null>(null); const nosRef=useRef<{seco:GainNode;molhado:GainNode}|null>(null);
  useEffect(()=>{setPosicao(posicaoInicial);setDuracao(faixa.duracaoSegundos);},[faixa.id,faixa.duracaoSegundos]);
  const tocar=(i:number)=>{aoTrocar(i);requestAnimationFrame(()=>{const a=audioRef.current;if(a){a.currentTime=0;void a.play().catch(()=>undefined);}});};
@@ -26,16 +29,17 @@ export function PlayerDalet({faixas,indice,aoTrocar,aoVoltar,rotuloVoltar='Volta
   void ctxRef.current.resume(); if(nosRef.current){nosRef.current.seco.gain.value=novo?0.85:1;nosRef.current.molhado.gain.value=novo?0.35:0;} }catch{setSurround(false);} };
  const btn="flex h-11 w-11 items-center justify-center rounded-full border border-black/15 text-lg transition hover:bg-black/5";
  const ativo="bg-[#1d3a24] text-[#f3e9c8] border-transparent";
- return(<div className="overflow-hidden rounded-3xl border border-black/10 bg-[#14100a] text-[#f7f0d8] shadow-lg">
+ return(<div className={expandido?"fixed inset-3 z-50 mx-auto flex max-w-[1440px] flex-col overflow-y-auto overflow-x-hidden rounded-3xl border border-black/10 bg-[#14100a] text-[#f7f0d8] shadow-lg md:inset-6":"overflow-hidden rounded-3xl border border-black/10 bg-[#14100a] text-[#f7f0d8] shadow-lg"}>
   <audio ref={audioRef} src={faixa.audioSrc} preload="metadata" loop={repetir}
    onPlay={()=>{setTocando(true);aoTocar?.(true);}} onPause={()=>{setTocando(false);aoTocar?.(false);}}
    onEnded={()=>{if(!repetir)proxima();}}
    onLoadedMetadata={e=>{if(Number.isFinite(e.currentTarget.duration))setDuracao(e.currentTarget.duration);e.currentTarget.playbackRate=velocidade;}}
    onTimeUpdate={e=>{setPosicao(e.currentTarget.currentTime);aoProgresso?.(e.currentTarget.currentTime);}} />
   <div className="relative">
-   {faixa.capa?<img src={faixa.capa} alt={faixa.capaAlt??''} className="aspect-[16/10] w-full object-cover" loading="lazy"/>:
-   <div className="flex aspect-[16/10] w-full items-center justify-center bg-gradient-to-br from-[#1d3a24] via-[#14100a] to-[#8a6d2f]" aria-hidden="true"><span className="dalet-serif text-[120px] leading-none text-[#f3e9c8]">ד</span></div>}
+   {faixa.capa?<img src={faixa.capa} alt={faixa.capaAlt??''} className={expandido?"max-h-[62vh] w-full flex-1 object-cover":"aspect-[16/10] w-full object-cover"} loading="lazy"/>:
+   <div className={`flex w-full items-center justify-center ${expandido?"min-h-[50vh] flex-1":"aspect-[16/10]"} bg-gradient-to-br from-[#1d3a24] via-[#14100a] to-[#8a6d2f]`} aria-hidden="true"><span className="dalet-serif text-[120px] leading-none text-[#f3e9c8]">ד</span></div>}
    {aoVoltar?<button type="button" onClick={aoVoltar} aria-label={rotuloVoltar} className="absolute left-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-black/55 text-xl text-white">‹</button>:null}
+   <button type="button" onClick={alternarExpandido} aria-expanded={expandido} aria-label={expandido?'Recolher player':'Expandir tela do player'} className={`absolute right-3 top-3 ${expandido?"flex":"hidden md:flex"} h-10 items-center justify-center gap-1 rounded-full bg-black/55 px-3 text-sm font-semibold text-white`}>{expandido?'⤡ Recolher':'⛶ Expandir'}</button>
   </div>
   <div className="px-4 pb-4 pt-3 sm:px-5">
    <h3 className="dalet-serif truncate text-2xl font-semibold leading-tight">{faixa.titulo}</h3>
