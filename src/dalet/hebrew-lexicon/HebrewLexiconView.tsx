@@ -284,18 +284,6 @@ export function HebrewLexiconView({
               </p>
             </div>
           ) : null}
-
-          <div className="flex flex-wrap items-center gap-2.5 text-xs text-[var(--dalet-text-muted)]">
-            <Database
-              className="h-3.5 w-3.5 text-[var(--dalet-olive)]"
-              strokeWidth={1.75}
-            />
-            <span>
-              {supabaseConnected
-                ? 'Léxico completo'
-                : 'Verbetes de exemplo (OSHB / BDB)'}
-            </span>
-          </div>
         </div>
 
         {/* Modos de busca */}
@@ -431,12 +419,6 @@ export function HebrewLexiconView({
           <p className="text-[var(--dalet-text-muted)]">{response.notice}</p>
           <div className="flex items-center gap-2 font-mono tabular-nums text-[var(--dalet-text-subtle)]">
             <span>{response.totalCount} verbete(s)</span>
-            {response.fromCache && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span className="text-[var(--dalet-gold)]">Cache local</span>
-              </>
-            )}
           </div>
         </div>
       )}
@@ -464,7 +446,7 @@ export function HebrewLexiconView({
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--dalet-text-muted)]">
                 {supabaseConnected
                   ? 'Não foram encontradas entradas para os critérios informados. Ajuste o termo ou o modo de busca.'
-                  : 'O termo pesquisado não está entre os verbetes de exemplo (OSHB / BDB). Nenhuma definição foi inventada fora das fontes.'}
+                  : 'Nada encontrado para esta busca.'}
               </p>
               <button
                 type="button"
@@ -472,7 +454,7 @@ export function HebrewLexiconView({
                 className="mt-4 inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] px-3.5 py-1.5 text-xs font-medium text-[var(--dalet-olive)] hover:bg-[var(--dalet-olive)] hover:text-[var(--dalet-on-olive)]"
               >
                 <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
-                <span>Ver todos os verbetes de exemplo</span>
+                <span>Ver os exemplos</span>
               </button>
             </div>
           )}
@@ -661,18 +643,6 @@ export function HebrewLexiconView({
                 ))}
               </ul>
             )}
-          </div>
-
-          <div className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] p-5 text-xs">
-            <h4 className="dalet-serif text-base font-semibold text-[var(--dalet-text)]">
-              Critério Filológico Dalet
-            </h4>
-            <p className="mt-1.5 leading-relaxed text-[var(--dalet-text-muted)]">
-              Cada ficha lexical separa explicitamente: (1) o sentido dicionarizado
-              do termo, (2) a nuance determinada pelo tronco verbal e pelo contexto,
-              e (3) desdobramentos teológicos posteriores. Etimologias debatidas são
-              assinaladas sem especulação.
-            </p>
           </div>
         </aside>
       </div>
