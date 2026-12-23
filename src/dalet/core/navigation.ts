@@ -38,6 +38,7 @@ export type DaletModuleId =
   | 'notas-estudo'
   | 'sistema-visual'
   | 'podcast-dalet'
+  | 'radio-dalet'
   | 'biblioteca-modulos';
 
 export interface DaletToolItem {
