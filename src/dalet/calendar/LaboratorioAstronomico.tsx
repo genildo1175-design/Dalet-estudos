@@ -659,7 +659,7 @@ const METODOS_MES = [
     nome: 'Calendário calculado',
     oQue: 'Regras fixas de aritmética (molad médio e regras de adiamento) decidem o primeiro dia de cada mês com anos de antecedência.',
     ve: 'Não depende do céu daquela noite: o mês pode começar um dia antes ou depois do primeiro crescente visível.',
-    uso: 'Calendário judaico rabínico atual e o simulador desta publicação.',
+    uso: 'Calendário judaico rabínico atual e o simulador abaixo.',
   },
 ];
 
@@ -1192,7 +1192,7 @@ function Agricultura({ hostBridge }: { hostBridge: CalendarHostBridge }) {
             certa, temperatura, solo, semente e trabalho. A Lua entrava no
             calendário como relógio dos meses e das festas — e a Lua cheia
             ajudava a enxergar à noite —, não como causa do crescimento da
-            planta. Separar relógio de causa é parte do rigor desta revista.
+            planta. Separar relógio de causa é o cuidado aqui.
           </P>
           <Refs
             hostBridge={hostBridge}
@@ -1467,25 +1467,21 @@ function Simulador({ hostBridge }: { hostBridge: CalendarHostBridge }) {
       )}
 
       <div className="grid gap-4 md:grid-cols-2">
-        <CaixaMetodo titulo="Método declarado">
+        <CaixaMetodo titulo="Como é calculado">
           <p>
-            As datas hebraicas vêm do calendário calculado rabínico embutido
-            no navegador (regras fixas de molad e adiamentos), convertido dia
-            a dia no aparelho, sem baixar nada. A fase de cada dia é a idade
+            As datas hebraicas vêm do calendário calculado rabínico (regras fixas de molad e adiamentos). A fase de cada dia é a idade
             média da Lua pelo ciclo sinódico de 29,53 dias, contada de uma
             conjunção conhecida — aproximação de horas, não efeméride.
           </p>
         </CaixaMetodo>
-        <CaixaMetodo titulo="Limites honestos">
+        <CaixaMetodo titulo="Limites">
           <p>
             Este é o calendário calculado moderno, não o observacional do
             Segundo Templo: projetá-lo para a época de Jesus dá uma
             aproximação, não a data provada de uma Páscoa antiga. O dia
             hebraico começa ao pôr do sol da véspera; aqui cada dia é casado
             com o dia civil gregoriano correspondente. Primícias e Pentecostes
-            seguem a contagem rabínica (16 de Nisã e 6 de Sivã); a contagem
-            saduceia, a partir do sábado semanal, é debatida e será tratada na
-            publicação das festas.
+            seguem a contagem rabínica (16 de Nisã e 6 de Sivã); a contagem saduceia, a partir do sábado semanal, é debatida.
           </p>
         </CaixaMetodo>
       </div>
