@@ -417,7 +417,7 @@ async function montarIndice(): Promise<IndiceEstatico> {
         subtitulo: era.dateLabel,
         caminho: ['Atlas', 'Linha do tempo', era.label],
         moduleId: 'atlas-biblico',
-        selo: era.status === 'em-preparacao' ? 'Em preparação' : undefined,
+        selo: undefined,
         apelidos: juntar(era.shortLabel, era.dateLabel),
         corpo: juntar(era.summary, era.dateLabel),
       }),
@@ -852,7 +852,7 @@ async function montarIndice(): Promise<IndiceEstatico> {
   /* 7. Ferramentas (módulos reais do registro) --------------------- */
   registrar(
     'ferramentas',
-    registroMod.DALET_MODULES.map((modulo) =>
+    registroMod.DALET_MODULES.filter((m) => m.id !== 'sistema-visual').map((modulo) =>
       montarItem({
         id: `ferramentas:${modulo.id}`,
         grupo: 'ferramentas',
