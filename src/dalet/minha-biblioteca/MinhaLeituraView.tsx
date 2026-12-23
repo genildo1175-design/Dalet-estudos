@@ -170,7 +170,7 @@ export function MinhaLeituraView({
       bookId: destino.bookId,
       chapter: destino.chapter,
       verse: destino.verse ?? null,
-      edition: destino.edition,
+      edition: destino.edition ?? 'ARC',
     };
     // versaoCopia: posição relida depois de importar cópia.
     // eslint-disable-next-line react-hooks/exhaustive-deps
