@@ -721,7 +721,7 @@ export function createCrossRefProvider(
                 notice:
                   totalItems === 0
                     ? 'Nenhuma referência cruzada encontrada para estes critérios.'
-                    : 'Resultados do acervo do Dalet.',
+                    : '',
               };
               cache.set(query, result);
               return result;
@@ -757,8 +757,8 @@ export function createCrossRefProvider(
         isDemonstrative: pageItems.length > 0,
         notice:
           pageItems.length > 0
-            ? 'Conexões de exemplo, com justificativa textual e fonte.'
-            : 'Nenhuma referência cruzada para este filtro. Experimente Gênesis 3, Isaías 53, Êxodo 12 ou Salmos 110.',
+            ? 'Exemplos.'
+            : 'Sem referências cruzadas para este filtro.',
       };
 
       cache.set(query, result);
