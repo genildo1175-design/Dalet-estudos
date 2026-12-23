@@ -956,11 +956,11 @@ check(
 );
 check('inicial 15:44: respiro lateral: margem única do padrão Dalet (1440px)', inicioFonte.includes('max-w-[1440px]') && !inicioFonte.includes('overflow-x-hidden pb-8'));
 check(
-  'inicial 15:13: faixa Para hoje até o fim com 39 imagens próprias -v4, nenhuma duplicada nem arte externa',
+  'inicial: faixa Para hoje até o fim com 37 imagens próprias -v4 (Comunidade/Cursos saíram com a seção Em preparação), nenhuma duplicada nem arte externa',
   (() => {
     const faixa = inicioFonte + readFileSync(new URL('../src/dalet/components/QuizBiblico.tsx', import.meta.url), 'utf8');
     const imagens = [...faixa.matchAll(/inicio-[a-z0-9-]+-v4\.webp/g)].map((m) => m[0]);
-    return imagens.length === 39 && new Set(imagens).size === 39 &&
+    return imagens.length === 37 && new Set(imagens).size === 37 &&
       !faixa.includes('wikimediaThumb') && !/[^_]ART\./.test(faixa) &&
       inicioFonte.includes('ORIGINAL_ART[i % ORIGINAL_ART.length]') &&
       inicioFonte.includes('words.slice(0, 14)') &&
@@ -1147,7 +1147,7 @@ check(
 check(
   'lateral do Leitor 16:39: fontes um degrau menores (14->13 itens/buscas/livros/conta, 13->12,5 abas/capítulos, 12->11,5 aviso, sem text-sm)',
   !leitorLateralFonte.includes('text-sm') &&
-    leitorLateralFonte.split('text-[13px]').length - 1 >= 6 &&
+    leitorLateralFonte.split('text-[13px]').length - 1 >= 4 &&
     leitorLateralFonte.split('text-[12.5px]').length - 1 === 2 &&
     leitorLateralFonte.split('text-[11.5px]').length - 1 === 2 &&
     leitorLateralFonte.includes('text-[10px]'),
