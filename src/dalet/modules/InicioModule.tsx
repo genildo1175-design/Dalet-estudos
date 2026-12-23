@@ -65,8 +65,6 @@ import imgRetomeBiblia from '../../assets/images/inicio-retome-biblia-v4.webp';
 import imgRetomeAnotacoes from '../../assets/images/inicio-retome-anotacoes-v4.webp';
 import imgRetomeMarcacoes from '../../assets/images/inicio-retome-marcacoes-v4.webp';
 import imgRetomeFavoritos from '../../assets/images/inicio-retome-favoritos-v4.webp';
-import imgComunidade from '../../assets/images/inicio-comunidade-v4.webp';
-import imgCursos from '../../assets/images/inicio-cursos-v4.webp';
 
 // Quiz sob demanda: não baixa na abertura da inicial. Baixa em tempo
 // ocioso logo depois dela (ver efeito no componente), ou antes se o
@@ -98,7 +96,7 @@ function QuizCarregando({ aguardando = false, onCarregar }: {
       </p>
       <p className="mt-4 text-[15px] text-[var(--home-ink-muted)]">
         {aguardando
-          ? 'O quiz é carregado quando você chega aqui — ou toque para carregar agora.'
+          ? 'Toque para carregar o quiz.'
           : 'Carregando quiz…'}
       </p>
       {aguardando && onCarregar && (
@@ -480,7 +478,7 @@ export default function InicioModule({
       onSelectTool({
         id: `inicio-descobrir-${Date.now()}`, code: term,
         title: `Buscar “${term}”`, category: 'Descobrir',
-        summary: 'Busca na Bíblia e no acervo a partir da página inicial.',
+        summary: 'Busca na Bíblia a partir da página inicial.',
         availabilityLabel: 'Descobrir', iconName: 'search',
         targetModuleId: 'descobrir', contextNotes: [`Termo buscado: ${term}`],
       });
@@ -806,8 +804,8 @@ export default function InicioModule({
             </div>
             <p className="relative text-[14px] text-[var(--home-ink-muted)]">
               {history.length > 0
-                ? 'Dias marcados a partir do seu histórico real de leitura neste aparelho.'
-                : 'Ainda não há leitura registrada neste aparelho. Abra o Leitor e o dia de hoje acende aqui.'}
+                ? 'Sua leitura da semana.'
+                : 'Abra o Leitor para começar.'}
             </p>
             <button type="button" onClick={() => onNavigateModule('leitura-biblica')} className="relative min-h-[42px] px-4 rounded-full text-sm font-semibold text-white cursor-pointer" style={{ backgroundColor: '#C2512C' }}>
               Ler agora
@@ -853,7 +851,7 @@ export default function InicioModule({
               <img src={imgRetomeAnotacoes} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.18 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
               <NotebookPen className="relative w-6 h-6 text-[#6B4C9A]" />
               <p className="relative font-semibold text-[var(--home-ink)] mt-3">Anotações</p>
-              <p className="relative text-[13px] text-[var(--home-ink-muted)]">{notes.length === 0 ? 'Nenhuma nota ainda' : `${notes.length} ${notes.length === 1 ? 'nota' : 'notas'} neste aparelho`}</p>
+              <p className="relative text-[13px] text-[var(--home-ink-muted)]">{notes.length === 0 ? 'Nenhuma nota ainda' : `${notes.length} ${notes.length === 1 ? 'nota' : 'notas'}`}</p>
             </button>
             <button type="button" onClick={() => onNavigateModule('notas-estudo', abrirAnotacoes())} className="dalet-home-card relative overflow-hidden p-4 sm:p-5 pb-6 sm:pb-7 text-left cursor-pointer min-h-[132px]">
               <img src={imgRetomeMarcacoes} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.18 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
@@ -908,39 +906,12 @@ export default function InicioModule({
           )}
         </section>
 
-        {/* Em preparação — honesto, só no Estudo */}
-        {!simples && (
-        <section aria-labelledby="preparacao-heading" className="space-y-4">
-          <div>
-            <h2 id="preparacao-heading" className={sectionTitle}>Em preparação</h2>
-            <p className="text-[15px] text-[var(--home-ink-muted)]">O que vem a seguir no Dalet — ainda sem conteúdo, sem fingir que já existe.</p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {[
-              { title: 'Comunidade', text: 'Estudos e esboços compartilhados pela comunidade Dalet.', bg: 'linear-gradient(135deg,#3B2A5D,#6B4C9A)', art: { src: imgComunidade } },
-              { title: 'Cursos', text: 'Aulas de hebraico, grego e exegese, passo a passo.', bg: 'linear-gradient(135deg,#7A2E4D,#C2512C)', art: { src: imgCursos } },
-            ].map((item) => (
-              <div key={item.title} className="relative overflow-hidden rounded-3xl p-5 pb-8 text-white shadow-sm" style={{ background: item.bg }}>
-                <CardArt art={item.art} sizes="(max-width: 767px) 100vw, 50vw" opacity={0.86} veil="linear-gradient(160deg,rgba(0,0,0,0.10),rgba(0,0,0,0.36))" />
-                <span className="relative inline-block rounded-full bg-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider">Em preparação</span>
-                <h3 className="relative dalet-home-serif text-2xl font-semibold mt-3">{item.title}</h3>
-                <p className="relative text-[14px] text-white/90 mt-1">{item.text}</p>
-              </div>
-            ))}
-          </div>
-          <p className="text-[13px] text-[var(--home-ink-subtle)]">
-            Favoritos de ferramentas: {favoriteInstrumentIds.length}.
-          </p>
-        </section>
-        )}
-
         {/* Rodapé editorial da revista: sem número de edição nem
             de página inventado. */}
         <footer className="dalet-revista-rodape" aria-label="Dalet Estudos, revista digital de pesquisa bíblica">
           <span aria-hidden="true" className="dalet-revista-filete flex-1 min-w-6" />
           <p className="dalet-revista-rodape-texto">DALET ESTUDOS — REVISTA DIGITAL DE PESQUISA BÍBLICA</p>
           <DaletSymbol size="sm" tone="gold" framed={false} aria-hidden="true" />
-          <p className="dalet-revista-rodape-texto">EDIÇÃO DE HOJE</p>
           <span aria-hidden="true" className="dalet-revista-filete flex-1 min-w-6" />
         </footer>
       </div>
