@@ -1,0 +1,50 @@
+/**
+ * Prova da Rádio Dalet (uma faixa, 23 dez 2026).
+ * Confere registro único, página no padrão Genealogias,
+ * grade pelo relógio, crédito CC BY visível, áudio presente
+ * e entrada única no menu Ouvir.
+ */
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { DALET_MODULES } from '../src/dalet/core/modulesRegistry.ts';
+
+let falhas = 0;
+function check(nome: string, condicao: boolean) {
+  if (!condicao) {
+    falhas += 1;
+    console.error(`FALHA: ${nome}`);
+  }
+}
+
+const modulo = DALET_MODULES.filter((m) => m.id === 'radio-dalet');
+check('rádio registrada uma única vez', modulo.length === 1);
+check('rádio só no Modo Estudo nesta etapa', JSON.stringify(modulo[0]?.modos) === '["estudo"]');
+
+const pagina = readFileSync('src/dalet/modules/RadioDaletModule.tsx', 'utf8');
+check('página no padrão Genealogias (SumarioRevista)', pagina.includes('SumarioRevista'));
+check('manchete DALET | RÁDIO', pagina.includes('DALET | RÁDIO'));
+check('uma faixa só: O Come All Ye Faithful', pagina.includes('O Come All Ye Faithful'));
+check('crédito Scott Buckley CC BY visível',
+  pagina.includes('Scott Buckley') && pagina.includes('CC-BY 4.0') &&
+  pagina.includes('creativecommons.org/licenses/by/4.0'));
+check('grade pelo relógio', pagina.includes('posicaoNoRelogio') && pagina.includes('Date.now()'));
+check('tocando agora e a seguir', pagina.includes('Tocando agora') && pagina.includes('A seguir'));
+check('tocar e pausar', pagina.includes('Ouvir a rádio') && pagina.includes('Pausar'));
+check('sem bastidores na tela',
+  !/piloto|em breve|em preparação|próximas faixas/i.test(
+    pagina.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, ''),
+  ));
+
+const audio = 'public/radio/scott-buckley-o-come-all-ye-faithful.mp3';
+check('áudio da faixa presente', existsSync(audio));
+check('áudio leve para o celular (menos de 6 MB)',
+  existsSync(audio) && statSync(audio).size < 6 * 1024 * 1024);
+
+const menu = readFileSync('src/dalet/core/navigationMenuData.ts', 'utf8');
+check('entrada única da rádio no menu', (menu.match(/nav-radio/g) ?? []).length === 1);
+check('rádio na categoria Ouvir', menu.includes("id: 'cat-ouvir'") && menu.includes("targetModuleId: 'radio-dalet'"));
+
+if (falhas > 0) {
+  console.error(`check-radio: ${falhas} falha(s)`);
+  process.exit(1);
+}
+console.log('check-radio: Rádio Dalet com uma faixa conferida.');
