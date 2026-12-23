@@ -146,14 +146,6 @@ export function ComentariosBibliotecaView({
       .filter((g) => g.sections.length > 0);
   }, [base, bookId, chapter, verse, autorId]);
 
-  const secoesPorAutor = useMemo(() => {
-    const mapa = new Map<string, number>();
-    for (const s of base?.secoes ?? []) {
-      mapa.set(s.authorId, (mapa.get(s.authorId) ?? 0) + 1);
-    }
-    return mapa;
-  }, [base]);
-
   const abrirNoLeitor = (bId: string, cap: number, ver?: number) => {
     props.onNavigateModule(
       'leitura-biblica',
@@ -182,9 +174,7 @@ export function ComentariosBibliotecaView({
           DALET | COMENTÁRIOS
         </h2>
         <p className="mx-auto mt-3 max-w-2xl text-sm text-[var(--dalet-ivory)]/85">
-          Nove comentaristas clássicos em domínio público, ligados ao texto
-          bíblico capítulo a capítulo — resumo/tradução nossa, não revisado,
-          com a cobertura de cada autor declarada.
+          Comentaristas clássicos em domínio público, ligados ao texto bíblico — resumo/tradução nossa, não revisado.
         </p>
       </header>
 
@@ -217,8 +207,7 @@ export function ComentariosBibliotecaView({
 rotulo="DALET | COMENTÁRIOS"             itens={[
               { id: 'comentarios-autores', rotulo: 'Comentaristas' },
               { id: 'comentarios-leitura', rotulo: 'Ler por referência' },
-              { id: 'comentarios-acervo', rotulo: 'Acervo bibliográfico' },
-              { id: 'comentarios-cobertura', rotulo: 'Cobertura' },
+              { id: 'comentarios-acervo', rotulo: 'Obras e fichas' },
             ]}
           />
 
@@ -256,8 +245,7 @@ rotulo="DALET | COMENTÁRIOS"             itens={[
                     />
                     <span className="block space-y-1 p-4">
                       <span className="block text-xs font-semibold uppercase tracking-wide text-[var(--dalet-ink-muted)]">
-                        {autor.years} · {secoesPorAutor.get(autor.id) ?? 0}{' '}
-                        seções no Dalet
+                        {autor.years}
                       </span>
                       <span className="font-dalet-display block text-xl font-semibold text-[var(--dalet-olive-950)]">
                         {autor.name}
@@ -351,8 +339,7 @@ rotulo="DALET | COMENTÁRIOS"             itens={[
 
             {grupos.length === 0 ? (
               <p className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5 text-sm text-[var(--dalet-ink-muted)]">
-                Ainda sem comentário clássico para esta referência na base do
-                Dalet. A cobertura cresce lote a lote, sem texto inventado.
+                Sem comentário clássico para esta referência.
               </p>
             ) : (
               grupos.map((grupo) => (
@@ -401,17 +388,13 @@ rotulo="DALET | COMENTÁRIOS"             itens={[
 
           <section id="comentarios-acervo" className="dalet-sumario-secao space-y-4">
             <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">
-              Acervo bibliográfico
+              Obras e fichas
             </h3>
-            <p className="text-sm text-[var(--dalet-ink-muted)]">
-              Fichas das obras, comparador, favoritos e bibliografia do
-              antigo módulo, preservados nesta casa.
-            </p>
             {provider ? (
               <Suspense
                 fallback={
                   <p className="text-sm text-[var(--dalet-ink-muted)]">
-                    Abrindo o acervo…
+                    Abrindo…
                   </p>
                 }
               >
@@ -433,22 +416,9 @@ rotulo="DALET | COMENTÁRIOS"             itens={[
               </Suspense>
             ) : (
               <p className="text-sm text-[var(--dalet-ink-muted)]">
-                Abrindo o acervo…
+                Abrindo…
               </p>
             )}
-          </section>
-
-          <section id="comentarios-cobertura" className="dalet-sumario-secao space-y-3">
-            <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">
-              Cobertura
-            </h3>
-            <p className="text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
-              {base.secoes.length} seções resumidas de {base.autores.length}{' '}
-              autores ligadas ao texto. Matthew Henry também em texto
-              completo em Gênesis 1–2 e C. H. Mackintosh em texto completo
-              em Gênesis 1–50, nas leituras e no painel do Leitor. Onde não
-              há seção, a página declara — nada é completado por invenção.
-            </p>
           </section>
         </>
       )}
