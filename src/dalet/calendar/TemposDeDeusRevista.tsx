@@ -92,7 +92,7 @@ export const PUBLICACOES_TEMPOS: PublicacaoTempos[] = [
     titulo: 'Do princípio ao fim: o tempo na história da redenção',
     periodo: 'Gênesis–Apocalipse',
     chamada:
-      'Da organização do tempo na criação à nova criação: dezoito etapas ligadas aos textos bíblicos.',
+      'Da organização do tempo na criação à nova criação, ligada aos textos bíblicos.',
     capa: CAPA_TEMPO_REDENCAO,
     capaAlt:
       'Caminho luminoso atravessando jardim, deserto e Jerusalém antiga até uma cidade celestial ao longe',
@@ -266,18 +266,18 @@ export const PUBLICACOES_TEMPOS: PublicacaoTempos[] = [
   },
   {
     id: 'fechamento',
-    numero: 'Fechamento editorial',
+    numero: 'Glossário e fontes',
     titulo: 'Glossário, bibliografia e pesquisa',
-    periodo: 'Instrumentos da revista',
+    periodo: 'Glossário e fontes',
     chamada:
       'Termos hebraicos e gregos, fontes verificáveis, pesquisa acadêmica, marcadores, notas e PDF.',
     capa: CAPA_FECHAMENTO,
     capaAlt:
       'Mesa de estudo antiga com pergaminhos em branco, esfera armilar, ampulheta, ramos e trigo',
     legenda:
-      'Instrumentos de estudo da revista — ilustração, sem documento histórico retratado.',
+      'Glossário e fontes — ilustração, sem documento histórico retratado.',
     capitulos: [
-      { titulo: 'Como esta revista classifica a evidência', descricao: 'Os cinco níveis que acompanham cada conexão entre textos, do explícito à hipótese.', ancora: 'tempos-evidencia' },
+      { titulo: 'Níveis de evidência', descricao: 'Os cinco níveis que acompanham cada conexão entre textos, do explícito à hipótese.', ancora: 'tempos-evidencia' },
       { titulo: 'Glossário hebraico e grego', descricao: 'Mo’ed, chag, pessach, kairos, chronos e os demais termos, com busca e ocorrências.' },
       { titulo: 'Bibliografia por publicação', descricao: 'Fontes verificáveis com selo do tipo de fonte, sem título inventado.' },
       { titulo: 'Pesquisa, marcadores, notas e PDF', descricao: 'Consulta acadêmica, continuar lendo, notas no Caderno e a revista em PDF.' },
@@ -397,12 +397,10 @@ export function TemposDeDeusRevista({
             {publicacao.legenda}
           </p>
           <ol className="mt-4 divide-y divide-white/10">
-            {publicacao.capitulos.map((capitulo, indice) => {
-              const disponivel = Boolean(capitulo.ancora || capitulo.vista);
+            {publicacao.capitulos.filter((capitulo) => capitulo.ancora || capitulo.vista).map((capitulo, indice) => {
               return (
                 <li key={capitulo.titulo}>
-                  {disponivel ? (
-                    <button
+                  <button
                       type="button"
                       onClick={() => onAbrirCapitulo(capitulo)}
                       className="grid w-full grid-cols-[44px_1fr_auto] items-baseline gap-3 py-3 text-left cursor-pointer"
@@ -422,24 +420,6 @@ export function TemposDeDeusRevista({
                         →
                       </span>
                     </button>
-                  ) : (
-                    <div className="grid grid-cols-[44px_1fr_auto] items-baseline gap-3 py-3">
-                      <span className="font-serif text-[19px] font-semibold tabular-nums text-[#8A7A55]">
-                        {String(indice + 1).padStart(2, '0')}
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block font-serif text-[17px] font-semibold leading-snug text-[#C9B98F]">
-                          {capitulo.titulo}
-                        </span>
-                        <span className="mt-0.5 block text-sm leading-relaxed text-[#8A7A55]">
-                          {capitulo.descricao}
-                        </span>
-                      </span>
-                      <span className="rounded-full border border-[#C69B3A]/50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-[#DFB85C]">
-                        Em breve
-                      </span>
-                    </div>
-                  )}
                 </li>
               );
             })}
