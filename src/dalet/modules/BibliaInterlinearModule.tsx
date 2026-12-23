@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
+import { abrirVersiculo } from '../core/destinos';
+import { parseBibleReference } from '../core/bibleReference';
 import {
   InterlinearWordDetailPanel,
   type WordPanelFocusTab,
@@ -229,7 +231,13 @@ export default function BibliaInterlinearModule({
         `Palavra selecionada: ${token.originalWord} (${token.strongCode}).`,
       ],
     });
-    onNavigateModule('leitura-biblica');
+    const ref = parseBibleReference(reference);
+    onNavigateModule(
+      'leitura-biblica',
+      ref?.chapter
+        ? abrirVersiculo(ref.bookId, ref.chapter, ref.verse ?? undefined)
+        : undefined,
+    );
   };
 
   const isRtlDisplay = testament === 'AT' && orderMode === 'original';
