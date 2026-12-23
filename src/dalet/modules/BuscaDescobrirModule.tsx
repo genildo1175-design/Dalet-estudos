@@ -1,4 +1,5 @@
 import { abrirBusca, abrirLeitura, abrirStrong, abrirVersiculo } from '../core/destinos';
+import { parseBibleReference } from '../core/bibleReference';
 import {
   abaDescobrirVisivelNoModo,
   moduloVisivelNoModo,
@@ -544,7 +545,13 @@ export default function BuscaDescobrirModule({
 
   const openClassicInReader = (item: ClassicContentItem) => {
     setSelectedClassic(null);
-    onNavigateModule('leitura-biblica');
+    const ref = parseBibleReference(item.reference);
+    onNavigateModule(
+      'leitura-biblica',
+      ref?.chapter
+        ? abrirVersiculo(ref.bookId, ref.chapter, ref.verse ?? undefined)
+        : undefined,
+    );
     onSelectTool({
       id: `descobrir-classico-${item.id}-${Date.now()}`,
       code: item.reference,
