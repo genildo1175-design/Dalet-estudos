@@ -278,22 +278,10 @@ export function GreekLexiconView({
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--dalet-text-muted)]">
                 Investigação lexical do grego koiné com forma canônica, flexões,
                 diferentes sentidos, comparação de traduções, contexto de uso na
-                Septuaginta e preparação para integração com Thayer e Abbott-Smith.
+                Septuaginta.
               </p>
             </div>
           ) : null}
-
-          <div className="flex flex-wrap items-center gap-2.5 text-xs text-[var(--dalet-text-muted)]">
-            <Database
-              className="h-3.5 w-3.5 text-[var(--dalet-olive)]"
-              strokeWidth={1.75}
-            />
-            <span>
-              {supabaseConnected
-                ? 'Léxico grego completo'
-                : 'Pronto para Thayer & Abbott-Smith'}
-            </span>
-          </div>
         </div>
 
         {/* Modos de busca */}
@@ -423,12 +411,6 @@ export function GreekLexiconView({
           <p className="text-[var(--dalet-text-muted)]">{response.notice}</p>
           <div className="flex items-center gap-2 font-mono tabular-nums text-[var(--dalet-text-subtle)]">
             <span>{response.totalCount} verbete(s)</span>
-            {response.fromCache && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span className="text-[var(--dalet-gold)]">Cache local</span>
-              </>
-            )}
           </div>
         </div>
       )}
@@ -456,7 +438,7 @@ export function GreekLexiconView({
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--dalet-text-muted)]">
                 {supabaseConnected
                   ? 'Não foram encontradas entradas para os critérios informados.'
-                  : 'O termo consultado não está entre os verbetes de exemplo. Nenhuma definição foi inventada fora das fontes (Thayer / Abbott-Smith).'}
+                  : 'Nada encontrado para esta busca.'}
               </p>
               <button
                 type="button"
@@ -464,7 +446,7 @@ export function GreekLexiconView({
                 className="mt-4 inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] px-3.5 py-1.5 text-xs font-medium text-[var(--dalet-olive)] hover:bg-[var(--dalet-olive)] hover:text-[var(--dalet-on-olive)]"
               >
                 <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
-                <span>Ver todos os verbetes de exemplo</span>
+                <span>Ver os exemplos</span>
               </button>
             </div>
           )}
@@ -655,18 +637,6 @@ export function GreekLexiconView({
                 ))}
               </ul>
             )}
-          </div>
-
-          <div className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] p-5 text-xs">
-            <h4 className="dalet-serif text-base font-semibold text-[var(--dalet-text)]">
-              Integração Thayer & Abbott-Smith
-            </h4>
-            <p className="mt-1.5 leading-relaxed text-[var(--dalet-text-muted)]">
-              O provedor do micronúcleo já define os contratos de metadados para
-              atribuição de fontes e licenças, permitindo conectar o léxico de
-              Thayer e o Manual Greek Lexicon de Abbott-Smith via Supabase sem
-              alterar a interface ou outros módulos.
-            </p>
           </div>
         </aside>
       </div>
