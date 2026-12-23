@@ -160,7 +160,7 @@ export function createInterlinearProvider(): InterlinearProvider {
           supabaseConnected: false,
           tokens: [],
           notice:
-            'Acervo indisponível no momento; exibindo passagem de exemplo.',
+            'Não consegui carregar agora. Exemplo:',
         };
       }
 
@@ -188,8 +188,8 @@ export function createInterlinearProvider(): InterlinearProvider {
             status: 'error',
             supabaseConnected: true,
             tokens: [],
-            notice: `A base interlinear não respondeu (HTTP ${status}).`,
-            error: `HTTP ${status} ao consultar interlinear_words para ${reference}.`,
+            notice: 'Não consegui carregar o interlinear agora. Tente de novo.',
+            error: 'Não consegui carregar o interlinear agora.',
           };
         }
 
@@ -237,7 +237,7 @@ export function createInterlinearProvider(): InterlinearProvider {
           status: 'not_configured',
           tokensByVerse: new Map(),
           notice:
-            'Acervo indisponível no momento; palavras do capítulo indisponíveis.',
+            'Não consegui carregar as palavras do capítulo agora.',
         };
       }
       try {
@@ -267,7 +267,7 @@ export function createInterlinearProvider(): InterlinearProvider {
             return {
               status: 'error',
               tokensByVerse: new Map(),
-              notice: `A base interlinear não respondeu (HTTP ${dataResultHttpStatus(resultado)}).`,
+              notice: 'Não consegui carregar o interlinear agora. Tente de novo.',
             };
           }
           const page = resultado.data;
