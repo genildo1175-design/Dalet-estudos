@@ -26,9 +26,9 @@ check('uma faixa só: O Come All Ye Faithful', pagina.includes('O Come All Ye Fa
 check('crédito Scott Buckley CC BY visível',
   pagina.includes('Scott Buckley') && pagina.includes('CC-BY 4.0') &&
   pagina.includes('creativecommons.org/licenses/by/4.0'));
-check('grade pelo relógio', pagina.includes('posicaoNoRelogio') && pagina.includes('Date.now()'));
+check('player modular com anterior e próxima', pagina.includes('PlayerDalet') && pagina.includes('ListaFaixas'));
 check('tocando agora e a seguir', pagina.includes('Tocando agora') && pagina.includes('A seguir'));
-check('tocar e pausar', pagina.includes('Ouvir a rádio') && pagina.includes('Pausar'));
+check('sem explicação de bastidores do relógio', !pagina.includes('ponto do relógio'));
 check('sem bastidores na tela',
   !/piloto|em breve|em preparação|próximas faixas/i.test(
     pagina.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, ''),
