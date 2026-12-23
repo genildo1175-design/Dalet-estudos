@@ -705,7 +705,7 @@ export default function NotasEstudoModule({
                     'text/markdown',
                   );
                 }}>
-                  Exportar selecionadas (.md)
+                  Baixar selecionadas (lista)
                 </DaletButton>
                 {professor && (
                   <DaletButton variant="ghost" size="sm" onClick={() => {
@@ -716,7 +716,7 @@ export default function NotasEstudoModule({
                       'application/json',
                     );
                   }}>
-                    Exportar selecionadas (.json)
+                    Baixar selecionadas (dados)
                   </DaletButton>
                 )}
               </div>
