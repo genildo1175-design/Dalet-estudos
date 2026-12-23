@@ -804,7 +804,10 @@ check(
     navFonte.includes('rgba(8,28,10,0.68)') &&
     navFonte.includes('Conheça a Palavra de Deus em profundidade'),
 );
-check('revista: celular sem rolagem horizontal no padrão', inicioFonte.includes('overflow-x-hidden') && inicioFonte.includes('max-w-[1440px]'));
+// Sem overflow-x-hidden na raiz da página: ele prendia a barra
+// de sumário fixa (22 dez 2026); quem corta o horizontal é a
+// área central (#dalet-workspace, overflow-x-hidden na casca).
+check('revista: celular sem rolagem horizontal no padrão', !inicioFonte.includes('overflow-x-hidden pb-8') && inicioFonte.includes('max-w-[1440px]'));
 
 
 // Correção mobile da inicial (print de Genildo em 21 dez 2026 às
@@ -932,7 +935,7 @@ check(
     decidirRolagemCarrossel({ deltaX: 0, deltaY: 120, deltaMode: 0, ctrlKey: false, scrollLeft: 0, scrollWidth: 600, clientWidth: 600 }) === null &&
     decidirRolagemCarrossel({ deltaX: 0, deltaY: 3, deltaMode: 1, ctrlKey: false, scrollLeft: 200, scrollWidth: 1200, clientWidth: 600 }) === 48,
 );
-check('inicial 15:44: área de trabalho: margem única do padrão Dalet (1440px)', inicioFonte.includes('max-w-[1440px]') && inicioFonte.includes('overflow-x-hidden'));
+check('inicial 15:44: área de trabalho: margem única do padrão Dalet (1440px)', inicioFonte.includes('max-w-[1440px]') && !inicioFonte.includes('overflow-x-hidden pb-8'));
 
 
 // Inicial no padrão das Genealogias (imagem aprovada por Genildo em
@@ -951,7 +954,7 @@ check(
     navFonte.includes('inicio-biblia-amanhecer-v3-leve.webp') &&
     !/inicio-(hero-cruz-amanhecer|continuar-biblia-verde|descobrir-pergaminhos-azul|strong-biblia-vinho|interlinear-pergaminho-roxo|paisagem-amanhecer|biblia-amanhecer)\.webp/.test(inicioFonte + inicioCssFonte + cascaCssFonte + navFonte),
 );
-check('inicial 15:44: respiro lateral: margem única do padrão Dalet (1440px)', inicioFonte.includes('max-w-[1440px]') && inicioFonte.includes('overflow-x-hidden'));
+check('inicial 15:44: respiro lateral: margem única do padrão Dalet (1440px)', inicioFonte.includes('max-w-[1440px]') && !inicioFonte.includes('overflow-x-hidden pb-8'));
 check(
   'inicial 15:13: faixa Para hoje até o fim com 39 imagens próprias -v4, nenhuma duplicada nem arte externa',
   (() => {
