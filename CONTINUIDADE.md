@@ -9357,3 +9357,13 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Prova:** `scripts/check-podcast.ts` atualizada (dois episódios, áudios/capas presentes e leves, progresso por episódio, quatorze referências válidas, vitrine com capa/título novos). Sem prova na web/celular de Genildo: som, toque e progresso são teste dele.
 - **Plano de volta:** não publicar; ou restaurar os arquivos alterados a partir do estado publicado `bf35b42` e apagar áudio e capa novos (a chave de progresso no aparelho é inofensiva se ficar).
 - **Próximo passo:** aprovação de Genildo para publicar só este episódio; silêncio não é autorização. App: https://dalet-estudos.vercel.app/
+
+## Carrosséis da página inicial com rodinha suave, LOCAL, aguardando aprovação de Genildo (23 dez 2026)
+
+- Genildo relatou que na página inicial alguns carrosséis não estavam girando e pediu a rodinha do mouse movimentando com suavidade, sem movimento extravagante. `main` remota conferida em `8007e3e`, sem mudança; cópia sincronizada com o publicado. **Nada publicado:** sem envio ao GitHub, sem deploy, sem SQL. Publicação exige aprovação própria depois do resumo. Sem binário novo.
+- **Auditoria e causa:** a inicial tem três carrosséis no componente único `CarrosselInicio` (Para hoje, No original e Descobrir). A rodinha já era tratada, mas o encaixe dos cartões (`scroll-snap`) puxava giros curtos de volta e o carrossel parecia travado — o mesmo defeito já corrigido na aba Ler da Biblioteca em 22 dez 2026, que não tinha sido aplicado aqui. Carrossel que cabe inteiro na largura segue liberando a página, como aprovado.
+- **Correção:** durante o giro o encaixe desliga e religa ao parar; o destino acumula e o trilho aproxima com passo curto amortecido por quadro, suave e sem extravagância; nas pontas a rodinha volta para a página; toque/arraste cancela a suavidade e rola nativo; setas e teclado (foco no trilho, setas esquerda/direita) preservados; movimento reduzido anda direto, sem animação. Uma rolagem só da página, sem bastidores, componente continua único.
+- **Arquivos exatos desta etapa:** alterados `src/dalet/modules/InicioModule.tsx`, `scripts/check-modo-app.ts` (prova da rodinha suave) e este registro. Sem `.env`, chaves, `node_modules`, `dist`, prints ou `package-lock`.
+- **Prova:** `npm run check` inteiro verde localmente (incluindo padrão Genealogias, sem-bastidores, lint/tsc e build). Sem prova na web/celular de Genildo: rodinha, toque e suavidade são teste dele.
+- **Plano de volta:** não publicar; ou restaurar os três arquivos a partir do estado publicado `8007e3e`.
+- **Próximo passo:** aprovação de Genildo para publicar só esta etapa; silêncio não é autorização. App: https://dalet-estudos.vercel.app/
