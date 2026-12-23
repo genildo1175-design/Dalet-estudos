@@ -112,7 +112,7 @@ const CAPAS_GRUPO: Record<
   comentarios: {
     src: CAPA_COMENTARIOS,
     alt: 'Mestre ensinando discípulos sentados, com pergaminhos abertos',
-    descricao: 'Comentários clássicos que já existem no Dalet, com crédito.',
+    descricao: 'Comentários clássicos, com crédito.',
   },
   assuntos: {
     src: CAPA_ASSUNTOS,
@@ -122,7 +122,7 @@ const CAPAS_GRUPO: Record<
   notas: {
     src: CAPA_NOTAS,
     alt: 'Caderno fechado com pena e tinteiro sobre mesa de madeira',
-    descricao: 'Suas anotações guardadas neste aparelho.',
+    descricao: 'Suas anotações.',
   },
   ferramentas: {
     src: CAPA_FERRAMENTAS,
@@ -433,7 +433,7 @@ export function BuscaUniversalView({
         <section aria-label="Buscas recentes" className="space-y-2">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-sm font-semibold text-[var(--dalet-ink-muted)]">
-              Recentes neste aparelho
+              Recentes
             </h3>
             <button
               type="button"
@@ -466,8 +466,8 @@ export function BuscaUniversalView({
       {!buscandoTexto && (
         <p className="text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
           {simples
-            ? 'Busque uma palavra, uma passagem como Romanos 8:1, uma pessoa ou uma leitura da Biblioteca. O que fica no Modo Estudo aparece agrupado no fim dos resultados, sem esconder que existe.'
-            : 'Busca em tudo que já existe no Dalet: Bíblia ARC e CVC, original hebraico e grego, personagens, povos, lugares do Atlas, Biblioteca, comentários clássicos, cronologia, festas, símbolos e suas notas. Cada resultado mostra o caminho de onde mora.'}
+            ? 'Palavra, passagem, pessoa ou pergunta.'
+            : 'Palavra, passagem, pessoa ou pergunta.'}
         </p>
       )}
 
@@ -500,9 +500,7 @@ export function BuscaUniversalView({
               PERGUNTAS
             </h2>
             <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
-              Sua pergunta respondida a partir do texto bíblico e dos
-              comentários que já existem no Dalet, com fontes e selo —
-              e, depois, os caminhos para explorar e conferir.
+              Resposta com fontes, a partir do texto bíblico e dos comentários.
             </p>
           </div>
 
@@ -520,11 +518,6 @@ export function BuscaUniversalView({
               <h3 className="mt-1 font-serif text-[26px] font-semibold leading-tight text-[#F5EBD0] [overflow-wrap:anywhere] sm:text-[32px]">
                 {consulta.trim()}
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#C9B98F]">
-                Pergunta identificada: a resposta vem primeiro; abaixo,
-                resultados para explorar no Dalet, sem substituir a
-                resposta.
-              </p>
               <ol className="mt-4 divide-y divide-white/10">
                 <li>
                   <button
@@ -666,18 +659,14 @@ export function BuscaUniversalView({
 
           {resposta && resposta.fontes.indice === 'erro' && (
             <p className="rounded-2xl border border-[var(--dalet-gold-300)] bg-[var(--dalet-gold-100)] p-4 text-sm text-[var(--dalet-ink-muted)]">
-              O acervo do aplicativo não carregou agora; os resultados abaixo
-              podem estar incompletos.
+              Parte da busca não respondeu agora; os resultados podem estar incompletos.
             </p>
           )}
           {resposta &&
             (resposta.fontes.biblia === 'erro' ||
               resposta.fontes.original === 'erro') && (
               <p className="rounded-2xl border border-[var(--dalet-gold-300)] bg-[var(--dalet-gold-100)] p-4 text-sm text-[var(--dalet-ink-muted)]">
-                Parte da base na nuvem não respondeu agora
-                {resposta.fontes.biblia === 'erro' ? ' (texto bíblico)' : ''}
-                {resposta.fontes.original === 'erro' ? ' (original)' : ''}. O
-                que está abaixo é o que foi encontrado de verdade.
+                Parte da busca não respondeu agora; os resultados podem estar incompletos.
               </p>
             )}
 
@@ -693,9 +682,7 @@ export function BuscaUniversalView({
                 Explorar no Dalet
               </h3>
               <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
-                {total} {total === 1 ? 'resultado' : 'resultados'} para
-                conferir e continuar o estudo, área por área — sem
-                substituir a resposta acima.
+                {total} {total === 1 ? 'resultado' : 'resultados'} para conferir e continuar o estudo.
               </p>
             </div>
           )}
@@ -900,11 +887,7 @@ export function BuscaUniversalView({
                   </span>
                 </div>
                 <p className="text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
-                  Isto também existe no Dalet e fica nas ferramentas de
-                  estudo — original e Strong, Atlas, comentários,
-                  cronologia e outras. Ativar o Modo Estudo abre o
-                  resultado exato e fica salvo neste aparelho; você pode
-                  voltar ao simples quando quiser.
+                  Estes resultados ficam nas ferramentas do Modo Estudo.
                 </p>
                 <ul
                   className={
@@ -967,10 +950,10 @@ export function BuscaUniversalView({
             <div className="rounded-3xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5">
               <p className="text-base leading-relaxed text-[var(--dalet-ink-muted)]">
                 {total === 0
-                  ? 'Isso não foi encontrado no Dalet. Pode ser palavra fora do texto bíblico, assunto ainda sem verbete ou grafia diferente. A IA pode explicar a relação com a Bíblia a partir do acervo, com as fontes indicadas.'
+                  ? 'Não encontrei. Quer perguntar à IA, com fontes?'
                   : poucosResultados
-                    ? 'Achou pouco? A IA pode aprofundar a partir do acervo do Dalet, com as fontes indicadas, separando o que é fato do acervo do que é resposta dela.'
-                    : 'Quer aprofundar? A IA responde a partir do acervo do Dalet, com as fontes indicadas.'}
+                    ? 'Achou pouco? A IA pode aprofundar, com fontes.'
+                    : 'Quer aprofundar? A IA responde com fontes.'}
               </p>
               <button
                 type="button"
@@ -983,11 +966,6 @@ export function BuscaUniversalView({
                 <Sparkles className="h-5 w-5" aria-hidden />
                 Perguntar à IA sobre isto
               </button>
-              <p className="mt-3 text-xs leading-relaxed text-[var(--dalet-ink-subtle)]">
-                Na Bíblia, a busca é pelo trecho exato e ainda sensível a
-                acento; tentamos também a forma acentuada comum
-                (coracao → coração).
-              </p>
             </div>
           )}
         </div>
