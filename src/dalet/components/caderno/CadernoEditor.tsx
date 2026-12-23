@@ -899,7 +899,7 @@ export default function CadernoEditor({
               )}
               {!buscaLugar.trim() && lugaresSugeridos.length === 0 && (
                 <p className="text-xs text-[var(--dalet-ink-muted)]">
-                  Nenhum lugar da base do Atlas está ligado a esta referência.
+                  Nenhum lugar do Atlas ligado a esta referência.
                   Busque pelo nome para inserir outro lugar.
                 </p>
               )}
