@@ -5,6 +5,7 @@ import {
 } from './biblicalBooks';
 import type { BibleTranslationId } from './biblicalContext';
 import type { DaletModuleId, DaletToolItem } from './navigation';
+import { normalizarBookIdCanonico } from './destinos';
 
 export interface StudyHandoffContext {
   handoffId: string;
@@ -30,47 +31,6 @@ const HANDOFF_GRACE_MS = 10_000;
 
 let memoryHandoff: StudyHandoffContext | null = null;
 
-/**
- * Mapa de equivalência entre abreviações externas/OSIS usadas em amostras
- * e os IDs canônicos de `BIBLICAL_BOOKS`.
- */
-const BOOK_ID_ALIASES: Record<string, string> = {
-  jdg: 'jui',
-  '1sa': '1sa',
-  '2sa': '2sa',
-  '1ki': '1re',
-  '2ki': '2re',
-  '1ch': '1cr',
-  '2ch': '2cr',
-  ezr: 'esd',
-  neh: 'nee',
-  est: 'est',
-  job: 'jo',
-  psa: 'sal',
-  ecc: 'ecl',
-  sng: 'can',
-  ezk: 'eze',
-  hos: 'ose',
-  jol: 'joe',
-  nam: 'nau',
-  zep: 'sof',
-  hag: 'age',
-  zec: 'zac',
-  mrk: 'mar',
-  luk: 'luc',
-  jhn: 'joa',
-  act: 'ato',
-  eph: 'efe',
-  php: 'fil',
-  '1th': '1te',
-  '2th': '2te',
-  phm: 'flm',
-  jas: 'tia',
-  '1jn': '1jo',
-  '2jn': '2jo',
-  '3jn': '3jo',
-  rev: 'apo',
-};
 
 const REVERSE_SPECIMEN_ALIASES: Record<string, string[]> = {
   joa: ['joa', 'jhn'],
@@ -86,8 +46,7 @@ const REVERSE_SPECIMEN_ALIASES: Record<string, string[]> = {
 };
 
 export function normalizeCanonicalBookId(bookId: string): string {
-  const lower = bookId.trim().toLowerCase();
-  return BOOK_ID_ALIASES[lower] ?? lower;
+  return normalizarBookIdCanonico(bookId);
 }
 
 export function getBookIdLookupCandidates(bookId: string): string[] {
