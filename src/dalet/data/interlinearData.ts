@@ -45,12 +45,12 @@ export const INTERLINEAR_DEMO_PASSAGES: Record<InterlinearTestament, Interlinear
     languageLabel: 'Hebraico Bíblico (AT)',
     reference: 'Gênesis 1:1 (Exemplo)',
     demoPortugueseSentence:
-      '[Demonstração] No princípio criou Deus os céus e a terra.',
+      'No princípio criou Deus os céus e a terra.',
     demoOriginalOrderSentence:
       '[Ordem original] Em-princípio · criou · Deus · [marc. obj.] · os-céus · e-[marc. obj.] · a-terra',
     isDemonstrative: true,
     sourceNotice:
-      'Passagem de exemplo em hebraico massorético, com o alinhamento interlinear da direita para a esquerda.',
+      'Exemplo em hebraico, da direita para a esquerda.',
     tokens: [
       {
         id: 'at-1',
@@ -195,12 +195,12 @@ export const INTERLINEAR_DEMO_PASSAGES: Record<InterlinearTestament, Interlinear
     languageLabel: 'Grego Koiné (NT)',
     reference: 'João 1:1a (Exemplo)',
     demoPortugueseSentence:
-      '[Demonstração] No princípio era o Verbo, e o Verbo estava com Deus.',
+      'No princípio era o Verbo, e o Verbo estava com Deus.',
     demoOriginalOrderSentence:
       '[Ordem original] Em princípio · era · o Verbo · e · o Verbo · era · junto-a · o Deus',
     isDemonstrative: true,
     sourceNotice:
-      'Passagem de exemplo em grego koiné, com alinhamento interlinear e ordem sintática.',
+      'Exemplo em grego koiné.',
     tokens: [
       {
         id: 'nt-1',
