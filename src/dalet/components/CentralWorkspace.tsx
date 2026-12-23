@@ -84,7 +84,7 @@ export function CentralWorkspace({
                 // banner seguindo a margem, uma rolagem só.
                 // Página nova entra aqui por padrão; exceção só
                 // com decisão de Genildo registrada.
-                'max-w-none px-0 pt-0 pb-24 sm:px-6 sm:pt-2 sm:pb-24 lg:px-10 lg:pb-9 lg:pt-3'
+                'dalet-pagina-padrao max-w-none px-0 pt-0 pb-24 sm:px-6 sm:pt-2 sm:pb-24 lg:px-10 lg:pb-9 lg:pt-3'
         }`}
       >
         {convidarEstudo ? (
