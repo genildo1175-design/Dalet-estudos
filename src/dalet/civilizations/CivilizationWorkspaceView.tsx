@@ -104,7 +104,7 @@ export function CivilizationWorkspaceView({
       <SumarioRevista
         rotulo="DALET | POVOS"
         titulo="DALET | POVOS"
-        chamada="Os 15 povos que interagiram com Israel e a igreja primitiva — mapas, religião, economia, governantes e fontes, com a evidência distinguida da hipótese."
+        chamada="Os povos que interagiram com Israel e a igreja primitiva — mapas, religião, economia, governantes e fontes, com a evidência distinguida da hipótese."
         itens={[
           { id: 'povos-pesquisa', rotulo: 'Pesquisa e regiões' },
           { id: 'povos-mapa', rotulo: 'Mapa' },
@@ -126,20 +126,6 @@ export function CivilizationWorkspaceView({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-1">
             <h2 className="font-dalet-display text-2xl font-semibold text-[#1D2618] dark:text-[#F0EDE4]">Pesquisa e regiões</h2>
-            <p className="text-xs font-medium text-[#5C6458] dark:text-[#B5BDB6]">
-              {(() => {
-                const cobertura = coberturaTextoCompletoPovos(
-                  BIBLICAL_CIVILIZATIONS.length,
-                );
-                return `Texto completo: ${cobertura.comTexto} de ${cobertura.total}`;
-              })()}
-            </p>
-          </div>
-          <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FAFAF7] dark:bg-[#242B27] border border-[#E6E4DC] dark:border-[#323B36] text-xs text-[#5C6458] dark:text-[#B5BDB6] shrink-0">
-            <span className="font-mono tabular-nums font-semibold text-[#1D2618] dark:text-[#F0EDE4]">
-              {civilizations.length}
-            </span>
-            <span>povo(s) exibido(s)</span>
           </div>
         </div>
         {/* Pesquisa */}
@@ -295,9 +281,6 @@ export function CivilizationWorkspaceView({
                           <span className="truncate">
                             {civ.keyCapitalsOrCenters[0]}
                           </span>
-                        </span>
-                        <span className="font-mono tabular-nums shrink-0">
-                          {civ.biblicalReferences.length} ref(s)
                         </span>
                       </div>
                     </div>
