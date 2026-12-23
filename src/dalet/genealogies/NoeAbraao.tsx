@@ -187,7 +187,7 @@ const LACUNAS: SecaoArtigo[] = [
   },
   {
     titulo: 'O que não se preenche: nomes, datas e mapas inventados',
-    selo: 'Regra desta revista',
+    selo: 'Regra',
     paragrafos: [
       'Onde a genealogia cala, esta revista cala junto: não inventa o nome da mulher de Noé, não dá data de calendário para Babel, não desenha fronteira moderna para cada filho de Jafé e não soma números de tradições diferentes para fechar uma conta bonita. Lacuna declarada é informação honesta; lacuna preenchida com invenção é erro com aparência de erudição. O laboratório abaixo mostra exatamente o que cada tradição permite somar — e onde a soma depende de pressuposto, como a idade de Terá quando Abrão nasceu.',
     ],
