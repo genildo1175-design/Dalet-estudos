@@ -984,7 +984,7 @@ export default function LeituraBiblicaModule({
           translationCode: chapterResult.translation.code,
           crossRefHints: [
             `Passagem oficial (${chapterResult.translation.code}): ${chapterResult.book.name} ${chapterResult.chapter}:${v.verseNumber}`,
-            'Use o módulo Referências Cruzadas para consultar conexões intertextuais detalhadas.',
+            'Veja em Referências Cruzadas.',
           ],
         }));
         setVerses(mapped);
