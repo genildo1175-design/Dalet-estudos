@@ -245,7 +245,7 @@ export function TemploHerodes({ hostBridge }: { hostBridge: TabernacleHostBridge
           Templo de Herodes
         </h3>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#52564E] dark:text-[#C2C7C0]">
-          O complexo monumental do tempo de Jesus, com a maior profundidade visual da revista:
+          O complexo monumental do tempo de Jesus:
           arquitetura, átrios e acessos, portas, pedras, a vista do Monte das Oliveiras e Jesus
           no templo — texto bíblico, Josefo e arqueologia separados por selo.
         </p>
