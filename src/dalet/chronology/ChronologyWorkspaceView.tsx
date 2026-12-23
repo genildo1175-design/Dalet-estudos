@@ -142,7 +142,7 @@ export function ChronologyWorkspaceView({
           <div className="space-y-1.5">
             <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-[#A6843E] dark:text-[#DFB85C]">
               <Clock className="w-3.5 h-3.5" />
-              <span>INS-08 · História & Sincronismos Bíblicos</span>
+              <span>História & Sincronismos Bíblicos</span>
             </div>
             <h1 className="font-serif text-3xl sm:text-4xl text-[#1D2618] dark:text-[#F0EDE4] tracking-tight text-balance">
               Cronologia Bíblica
