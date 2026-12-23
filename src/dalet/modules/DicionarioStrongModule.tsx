@@ -314,7 +314,7 @@ export default function DicionarioStrongModule({
   };
 
   return (
-    <div className="@container mx-auto w-full max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6 min-w-0 overflow-x-hidden pb-8">
+    <div className="@container mx-auto w-full max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6 min-w-0 pb-8">
       {/* Padrão revista Genealogias (22 dez 2026): barra de
           sumário escura, manchete DALET | página e o assunto.
           A faixa de contexto do Leitor entra depois da manchete. */}
