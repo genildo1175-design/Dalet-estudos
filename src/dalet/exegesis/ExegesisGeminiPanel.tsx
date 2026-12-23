@@ -132,7 +132,7 @@ export function ExegesisGeminiPanel({
           <div className="rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] p-3 text-[11px]">
             <p className="font-semibold uppercase tracking-[0.06em] text-[var(--dalet-gold)]">
               {assistResult.seal ??
-                'Resposta gerada por IA a partir do acervo do Dalet · não revisada'}
+                'Resposta gerada por IA · não revisada'}
             </p>
             <p className="mt-1 leading-relaxed text-[var(--dalet-text-muted)]">
               {assistResult.documentedBoundaryNote}
