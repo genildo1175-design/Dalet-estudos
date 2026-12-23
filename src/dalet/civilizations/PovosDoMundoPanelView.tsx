@@ -156,9 +156,7 @@ export function PovosDoMundoPanelView(
           Povos do mundo
         </p>
         <p className="text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
-          Os {cobertura.total} povos da Bíblia, com Resumo e Texto
-          completo ({cobertura.comTexto} de {cobertura.total} com
-          texto completo), ao lado do texto principal.
+          Povos da Bíblia, com resumo e texto completo.
         </p>
       </header>
 
@@ -180,17 +178,14 @@ export function PovosDoMundoPanelView(
           </div>
         ) : (
           <p className="rounded-xl border border-dashed border-[var(--dalet-border-strong)] bg-[var(--dalet-surface-subtle)] p-3.5 text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
-            Nenhum dos {cobertura.total} povos tem referência
-            registrada neste livro. Escolha qualquer um na lista
-            abaixo; ao trocar de livro no texto principal, os povos
-            ligados aparecem aqui.
+            Nenhum povo tem referência neste livro.
           </p>
         )}
       </section>
 
       <section aria-label="Todos os povos" className="min-w-0 space-y-2">
         <h3 className="text-sm font-semibold text-[var(--dalet-ink)]">
-          Todos os povos ({cobertura.total})
+          Todos os povos
         </h3>
         <div className="space-y-2">
           {BIBLICAL_CIVILIZATIONS.map((povo) =>
