@@ -681,9 +681,9 @@ check('voltar aos nomes no ponto exato', vista.includes('Voltar aos nomes') && v
 check('selo de tradução por IA no verbete completo', completo.includes('Tradução por IA, não revisada'));
 check('verbete completo tem referências, Strong e vínculo', completo.includes('hostBridge.openVerse') && completo.includes('hostBridge.openStrong') && completo.includes('hostBridge.openVinculo'));
 check('folha sobre o texto fecha e volta ao ponto', completo.includes('NomeVerbeteSheet') && completo.includes('data-dalet-bottom-sheet'));
-check('cobertura honesta na tela', vista.includes('fechamento da fonte') && completo.includes('fechamento da') && vista.includes('ficaram fora'));
-check('letras com verbete contadas na tela', vista.includes('letras com verbete') && vista.includes('contagemPorLetra.size'));
-check('K W X Y declaradas sem verbete', vista.includes('K, W, X e Y não têm'));
+check('selo honesto curto na tela, sem fechamento da fonte', vista.includes('Significado em português: tradução por IA, não revisada') && vista.includes('etimologia é debatida') && !vista.includes('fechamento da fonte'));
+check('sem contagem de letras/verbetes na tela', !vista.includes('letras com verbete'));
+check('sem declaração de letras vazias na tela', !vista.includes('K, W, X e Y não têm'));
 check('opção da fonte persiste na mesma chave', completo.includes('dalet-nomes-mostrar-fonte-v1'));
 check('busca com/sem acento declarada', vista.includes('com ou sem acento'));
 const dados = ler('src/dalet/nomes/nomesData.ts');
@@ -714,7 +714,7 @@ check('Abraão nos versículos 1 e 2, duas ocorrências', capituloTeste[0]?.vers
 check('nome sem verbete fora da faixa, sem inventar (Saulo)', !capituloTeste.some((n) => n.verbete.nomePt === 'Saulo'));
 check('capítulo sem nome com verbete devolve vazio honesto', nomesNoTexto([{ number: 1, text: 'No princípio criou Deus os céus e a terra.' }]).length === 0);
 const faixa = ler('src/dalet/nomes/NomesNoCapitulo.tsx');
-check('faixa declara só verbetes reais e o limite', faixa.includes('Só nomes com verbete nesta edição') && faixa.includes('nada é inventado'));
+check('faixa sem bastidor de edição', !faixa.includes('nesta edição') && !faixa.includes('nada é inventado'));
 check('faixa abrir/fechar persiste na chave própria', faixa.includes('dalet-nomes-capitulo-aberto-v1'));
 check('faixa nome abre verbete e versículo leva à leitura', faixa.includes('onAbrirVerbete(verbete.id)') && faixa.includes('onIrVersiculo?.(verse)'));
 check('faixa destaca nome do versículo em foco', faixa.includes('no versículo em foco'));
