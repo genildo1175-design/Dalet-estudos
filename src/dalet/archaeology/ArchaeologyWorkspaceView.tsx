@@ -10,6 +10,8 @@ import { ArchaeologyDossierPanel } from './ArchaeologyDossierPanel';
 import { ArchaeologyTimelineBar } from './ArchaeologyTimelineBar';
 import { LazyArtifactImage } from './LazyArtifactImage';
 import { GeographySection } from './GeographySection';
+import { MaterialSection } from './MaterialSection';
+import { ARCHAEOLOGY_MATERIAL } from './materialData';
 import { ARCHAEOLOGY_GEOGRAPHY } from './geographyData';
 import type {
   ArchaeologyArtifactCategory,
@@ -88,6 +90,7 @@ function indicadoresDoAcervo() {
     { rotulo: 'Regiões', valor: ARCHAEOLOGY_GEOGRAPHY.filter((e) => e.kind === 'regiao').length },
     { rotulo: 'Cidades', valor: ARCHAEOLOGY_GEOGRAPHY.filter((e) => e.kind === 'cidade').length },
     { rotulo: 'Sítios arqueológicos', valor: ARCHAEOLOGY_GEOGRAPHY.filter((e) => e.kind === 'sitio').length },
+    { rotulo: 'Cultura material', valor: ARCHAEOLOGY_MATERIAL.length },
   ];
 }
 
@@ -229,6 +232,7 @@ export function ArchaeologyWorkspaceView({
           { id: 'arqueologia-linha', rotulo: 'Linha histórica' },
           { id: 'arqueologia-catalogo', rotulo: 'Catálogo' },
           { id: 'arqueologia-geografia', rotulo: 'Geografia e cidades' },
+          { id: 'arqueologia-material', rotulo: 'Cultura material' },
           { id: 'arqueologia-metodo', rotulo: 'Método e fontes' },
         ]}
       />
@@ -592,6 +596,17 @@ export function ArchaeologyWorkspaceView({
       </div>
 
       <GeographySection
+        searchQuery={searchQuery}
+        testament={testament}
+        region={region}
+        hostBridge={hostBridge}
+        onSelectArtifact={handleSelectArtifact}
+        compact={compact}
+        initialEntityId={initialDestino?.tipo === 'entidade-arqueologica' ? initialDestino.id : null}
+        destinoRequestNonce={destinoRequestNonce}
+      />
+
+      <MaterialSection
         searchQuery={searchQuery}
         testament={testament}
         region={region}
