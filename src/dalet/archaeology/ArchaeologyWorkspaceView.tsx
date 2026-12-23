@@ -294,6 +294,7 @@ export function ArchaeologyWorkspaceView({
                     key={opt.id}
                     type="button"
                     onClick={() => handleSelectTestament(opt.id)}
+                    aria-pressed={active}
                     className={`px-3 py-1.5 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 ${
                       active
                         ? 'bg-[#2C3B24] text-[#F5F5F0] border-[#2C3B24] dark:bg-[#6BC2B2] dark:text-[#131715] dark:border-[#6BC2B2]'
@@ -314,6 +315,7 @@ export function ArchaeologyWorkspaceView({
                     key={cat.id}
                     type="button"
                     onClick={() => handleSelectCategory(cat.id)}
+                    aria-pressed={active}
                     className={`px-2.5 py-1 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 ${
                       active
                         ? 'bg-[#A6843E]/15 text-[#2C3B24] border-[#A6843E] dark:bg-[#DFB85C]/20 dark:text-[#DFB85C] dark:border-[#DFB85C]'
@@ -339,6 +341,7 @@ export function ArchaeologyWorkspaceView({
                   key={reg.id}
                   type="button"
                   onClick={() => handleSelectRegion(reg.id)}
+                  aria-pressed={active}
                   className={`px-2.5 py-1 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 ${
                     active
                       ? 'bg-[#2C3B24] text-[#F5F5F0] border-[#2C3B24] dark:bg-[#6BC2B2] dark:text-[#131715] dark:border-[#6BC2B2]'
@@ -360,6 +363,7 @@ export function ArchaeologyWorkspaceView({
                 key={opt.id}
                 type="button"
                 onClick={() => { setRelation(opt.id); setPage(1); }}
+                  aria-pressed={relation === opt.id}
                 className={`px-2.5 py-1 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 ${
                   relation === opt.id
                     ? 'bg-[#2C3B24] text-[#F5F5F0] border-[#2C3B24] dark:bg-[#6BC2B2] dark:text-[#131715] dark:border-[#6BC2B2]'
@@ -380,6 +384,7 @@ export function ArchaeologyWorkspaceView({
                 key={opt.id}
                 type="button"
                 onClick={() => { setSort(opt.id); setPage(1); }}
+                  aria-pressed={sort === opt.id}
                 className={`px-2.5 py-1 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 ${
                   sort === opt.id
                     ? 'bg-[#A6843E]/15 text-[#2C3B24] border-[#A6843E] dark:bg-[#DFB85C]/20 dark:text-[#DFB85C] dark:border-[#DFB85C]'
@@ -510,6 +515,7 @@ export function ArchaeologyWorkspaceView({
                       key={`pg-${pageNum}`}
                       type="button"
                       onClick={() => setPage(pageNum)}
+                      aria-current={result.page === pageNum ? 'page' : undefined}
                       className={`w-8 h-8 rounded-md transition-colors ${
                         pageNum === result.page
                           ? 'bg-[#2C3B24] text-[#F5F5F0] font-semibold dark:bg-[#6BC2B2] dark:text-[#131715]'
