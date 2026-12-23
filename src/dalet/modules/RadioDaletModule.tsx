@@ -3,16 +3,29 @@ import { SumarioRevista } from '../ui/SumarioRevista';
 import { ListaFaixas, PlayerDalet, type FaixaPlayer } from '../player/PlayerDalet';
 import type { DaletModuleProps } from '../types/navigation';
 
-/** Rádio Dalet: hinos instrumentais. Faixa de Scott Buckley,
- * CC BY 4.0, crédito visível. Player modular fora do core. */
-const FAIXAS: FaixaPlayer[] = [{
-  id: 'o-come-all-ye-faithful',
-  titulo: 'O Come All Ye Faithful',
-  artista: 'Scott Buckley · instrumental',
-  audioSrc: '/radio/scott-buckley-o-come-all-ye-faithful.mp3',
-  duracaoSegundos: 146,
-}];
-const CREDITO = "'O Come All Ye Faithful' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au";
+/** Rádio Dalet: hinos instrumentais. Scott Buckley CC BY 4.0 e
+ * banda da Força Aérea dos EUA, domínio público, créditos visíveis.
+ * Player modular fora do core. */
+const FAIXAS: FaixaPlayer[] = [
+  {
+    id: 'o-come-all-ye-faithful',
+    titulo: 'O Come All Ye Faithful',
+    artista: 'Scott Buckley · instrumental',
+    audioSrc: '/radio/scott-buckley-o-come-all-ye-faithful.mp3',
+    duracaoSegundos: 146,
+  },
+  {
+    id: 'amazing-grace-usaf-band',
+    titulo: 'Amazing Grace',
+    artista: 'Banda da Força Aérea dos EUA · cordas',
+    audioSrc: '/radio/amazing-grace-usaf-band.mp3',
+    duracaoSegundos: 125,
+  },
+];
+const CREDITOS = [
+  "'O Come All Ye Faithful' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+  "'Amazing Grace' — United States Air Force Band Strolling Strings, domínio público, via Wikimedia Commons.",
+];
 
 export default function RadioDaletModule({ onNavigateModule }: DaletModuleProps) {
   const [indice, setIndice] = useState(0);
@@ -35,7 +48,9 @@ export default function RadioDaletModule({ onNavigateModule }: DaletModuleProps)
       </section>
       <section id="radio-credito" className="mx-auto max-w-2xl border-t border-black/10 py-6">
         <h2 className="dalet-serif text-3xl font-semibold">Crédito e licença</h2>
-        <p className="mt-2 text-[15px] leading-relaxed">{CREDITO}</p>
+        {CREDITOS.map((credito) => (
+          <p key={credito} className="mt-2 text-[15px] leading-relaxed">{credito}</p>
+        ))}
         <p className="mt-2 text-sm"><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="underline">Licença CC BY 4.0</a></p>
       </section>
     </div>
