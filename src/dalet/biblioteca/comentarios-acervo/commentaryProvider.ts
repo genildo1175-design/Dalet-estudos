@@ -75,8 +75,8 @@ export const CATALOG_AUTHORS: CommentaryAuthorProfile[] = [
     traditionOrSchool: 'Crítica Textual do Novo Testamento · Princeton',
     primaryLanguages: 'Grego, Siríaco, Latim, Copta',
     academicProfile:
-      'Pesquisador de manuscritos bíblicos e membro do comitê editorial das Sociedades Bíblicas Unidas (UBS). Catalogado aqui apenas por metadados bibliográficos.',
-    worksCountLabel: 'Metadados Bibliográficos · Obra Protegida',
+      'Pesquisador de manuscritos bíblicos e membro do comitê editorial das Sociedades Bíblicas Unidas (UBS).',
+    worksCountLabel: 'Obra protegida — só a ficha',
   },
   {
     id: 'auth-wenham',
@@ -85,8 +85,8 @@ export const CATALOG_AUTHORS: CommentaryAuthorProfile[] = [
     traditionOrSchool: 'Exegese Literária e Histórico-Cultural do Antigo Testamento',
     primaryLanguages: 'Hebraico, Acadiano, Ugarítico',
     academicProfile:
-      'Especialista no Pentateuco e estrutura narrativa hebraica. Catalogado estritamente com metadados bibliográficos permitidos, sem reprodução do conteúdo protegido.',
-    worksCountLabel: 'Metadados Bibliográficos · Obra Protegida',
+      'Especialista no Pentateuco e estrutura narrativa hebraica.',
+    worksCountLabel: 'Obra protegida — só a ficha',
   },
   {
     id: 'auth-moo',
@@ -95,8 +95,8 @@ export const CATALOG_AUTHORS: CommentaryAuthorProfile[] = [
     traditionOrSchool: 'Exegese Neotestamentária · Literatura Paulina',
     primaryLanguages: 'Grego Koiné, Hebraico',
     academicProfile:
-      'Pesquisador das epístolas de Paulo e Tiago. Catalogado com referência de catálogo acadêmico sem transcrição de texto protegido.',
-    worksCountLabel: 'Metadados Bibliográficos · Obra Protegida',
+      'Pesquisador das epístolas de Paulo e Tiago.',
+    worksCountLabel: 'Obra protegida — só a ficha',
   },
   {
     id: 'auth-mackintosh',
@@ -105,7 +105,7 @@ export const CATALOG_AUTHORS: CommentaryAuthorProfile[] = [
     traditionOrSchool: 'Irmãos (dispensacionalista) · Exposição devocional e tipológica',
     primaryLanguages: 'Inglês',
     academicProfile:
-      'Autor das Notas sobre o Pentateuco, comentário capítulo a capítulo em forma de ensaio, lendo os tipos e figuras do Antigo Testamento à luz de Cristo e da Igreja. No Dalet Estudos, Gênesis inteiro (1–50) acompanha o texto bíblico e está na Biblioteca; Êxodo a Deuteronômio chegam em breve.',
+      'Autor das Notas sobre o Pentateuco, comentário capítulo a capítulo em forma de ensaio, lendo os tipos e figuras do Antigo Testamento à luz de Cristo e da Igreja. No Dalet Estudos, Gênesis inteiro (1–50) acompanha o texto bíblico e está na Biblioteca.',
     worksCountLabel: 'Domínio Público · Notas sobre o Pentateuco',
   },
 ];
@@ -150,7 +150,7 @@ export const CATALOG_ENTRIES: CommentaryCatalogEntry[] = [
     publisherOrSource: 'Londres (Edição original em domínio público)',
     language: 'Inglês (síntese em Português)',
     rightsStatus: 'dominio_publico',
-    rightsNotice: 'Obra em domínio público. Síntese estrutural de conteúdo autorizado.',
+    rightsNotice: 'Obra em domínio público.',
     categories: ['livro', 'capitulo', 'versiculo', 'teologico'],
     bookId: 'gen',
     bookName: 'Gênesis',
@@ -175,7 +175,7 @@ export const CATALOG_ENTRIES: CommentaryCatalogEntry[] = [
     publisherOrSource: 'Glasgow / Londres (Domínio Público)',
     language: 'Inglês (síntese em Português)',
     rightsStatus: 'dominio_publico',
-    rightsNotice: 'Obra em domínio público. Síntese exegético-histórica concisa.',
+    rightsNotice: 'Obra em domínio público.',
     categories: ['versiculo', 'historico', 'linguistico', 'exegetico'],
     bookId: 'gen',
     bookName: 'Gênesis',
@@ -253,7 +253,7 @@ export const CATALOG_ENTRIES: CommentaryCatalogEntry[] = [
     publisherOrSource: 'John Murray, Londres (Domínio Público)',
     language: 'Grego / Inglês (síntese em Português)',
     rightsStatus: 'dominio_publico',
-    rightsNotice: 'Obra em domínio público. Síntese filológica de domínio público.',
+    rightsNotice: 'Obra em domínio público.',
     categories: ['livro', 'capitulo', 'versiculo', 'linguistico', 'exegetico', 'teologico'],
     bookId: 'jhn',
     bookName: 'João',
@@ -278,7 +278,7 @@ export const CATALOG_ENTRIES: CommentaryCatalogEntry[] = [
     publisherOrSource: 'Estrasburgo (Domínio Público)',
     language: 'Latim (síntese em Português)',
     rightsStatus: 'dominio_publico',
-    rightsNotice: 'Obra em domínio público. Síntese temática autorizada.',
+    rightsNotice: 'Obra em domínio público.',
     categories: ['livro', 'capitulo', 'versiculo', 'exegetico', 'teologico'],
     bookId: 'rom',
     bookName: 'Romanos',
