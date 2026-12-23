@@ -233,8 +233,7 @@ export function GenealogiasRevista({
           GENEALOGIAS
         </h2>
         <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-[#52564E] dark:text-[#C2C7C0]">
-          Das origens da humanidade à genealogia de Jesus Cristo — oito
-          publicações de genealogia, cronologia e história das gerações,
+          Das origens da humanidade à genealogia de Jesus Cristo — genealogia, cronologia e história das gerações,
           distinguindo texto bíblico, tradição textual, cálculo e hipótese.
         </p>
       </div>
@@ -316,12 +315,10 @@ export function GenealogiasRevista({
             {publicacao.legenda}
           </p>
           <ol className="mt-4 divide-y divide-white/10">
-            {publicacao.capitulos.map((capitulo, indice) => {
-              const disponivel = Boolean(capitulo.ancora || capitulo.secao);
+            {publicacao.capitulos.filter((capitulo) => capitulo.ancora || capitulo.secao).map((capitulo, indice) => {
               return (
                 <li key={capitulo.titulo}>
-                  {disponivel ? (
-                    <button
+                  <button
                       type="button"
                       onClick={() => onAbrirCapitulo(capitulo)}
                       className="grid w-full grid-cols-[44px_1fr_auto] items-baseline gap-3 py-3 text-left cursor-pointer"
@@ -341,31 +338,13 @@ export function GenealogiasRevista({
                         →
                       </span>
                     </button>
-                  ) : (
-                    <div className="grid grid-cols-[44px_1fr_auto] items-baseline gap-3 py-3">
-                      <span className="font-serif text-[19px] font-semibold tabular-nums text-[#8A7A55]">
-                        {String(indice + 1).padStart(2, '0')}
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block font-serif text-[17px] font-semibold leading-snug text-[#C9B98F]">
-                          {capitulo.titulo}
-                        </span>
-                        <span className="mt-0.5 block text-sm leading-relaxed text-[#8A7A55]">
-                          {capitulo.descricao}
-                        </span>
-                      </span>
-                      <span className="rounded-full border border-[#C69B3A]/50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-[#DFB85C]">
-                        Em breve
-                      </span>
-                    </div>
-                  )}
                 </li>
               );
             })}
           </ol>
-          <nav aria-label="Fechamento editorial" className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/10 pt-4">
+          <nav aria-label="Glossário e fontes" className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/10 pt-4">
             <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#DFB85C]">
-              Fechamento editorial
+              Glossário e fontes
             </span>
             {[
               { titulo: 'Marcadores', ancora: 'genealogias-marcadores' },
