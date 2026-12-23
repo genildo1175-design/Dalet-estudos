@@ -16,7 +16,7 @@ import type {
   WorkspaceConfig,
   WorkspaceWordStudyRequest,
 } from './workspaceTipos';
-import { abrirPorId, type DaletDestino } from '../core/destinos';
+import { abrirPorId, normalizarBookIdCanonico, type DaletDestino } from '../core/destinos';
 import type { CadernoLugarOpcao } from '../core/cadernoBase';
 
 const WorkspaceHost = lazy(() =>
@@ -105,7 +105,7 @@ export function WorkspaceArea(props: WorkspaceAreaProps) {
           props.openWordStudy(code, verse.number, verse.text, code)
         }
         onJumpToReference={(bookId, chapterNum, verseNum) => {
-          const targetBook = BIBLICAL_BOOKS.find((b) => b.id === bookId);
+          const targetBook = BIBLICAL_BOOKS.find((b) => b.id === normalizarBookIdCanonico(bookId));
           if (targetBook) {
             props.handleSelectLocation(targetBook, chapterNum, verseNum);
           }
