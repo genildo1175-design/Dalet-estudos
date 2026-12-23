@@ -230,7 +230,7 @@ function mapSearchEntry(entry: StrongLexicalEntry): DiscoverWord | null {
     // honesta e a ficha completa continua acessível pelo toque.
     shortDefinitionPt: entry.definitionPtStatus
       ? firstDefinitionSense(entry.definition)
-      : 'Definição em português ainda não disponível nesta base.',
+      : 'Sem definição em português.',
     definitionPt: entry.definitionPtStatus ? entry.definition : '',
     definitionPtStatus: entry.definitionPtStatus ?? null,
     occurrencesCount: null,
