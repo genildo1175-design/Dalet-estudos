@@ -149,10 +149,17 @@ const casca = ler('src/dalet/components/CentralWorkspace.tsx');
 const tema = ler('src/styles/dalet-theme.css');
 const biblioteca = ler('src/dalet/modules/BibliotecaBiblicaModule.tsx');
 const MARGEM_REVISTA = 'max-w-[1440px]';
+const shell = ler('src/dalet/components/DaletShell.tsx');
 check('raiz sem rolagem própria: quem rola é só a área central',
-  tema.includes('body {\n    overflow: hidden;') &&
-  tema.includes('overflow-x: clip') &&
-  !tema.includes('overflow-x: hidden') &&
+  // Prints das 21:19: travar só o body com overflow-x: clip no
+  // html mantinha a rolagem do documento ao lado da central.
+  // A trava vale para html E body, nos dois eixos, e a casca
+  // ocupa a altura exata da raiz (h-full, nunca h-dvh).
+  tema.includes('html,\n  body {') &&
+  tema.includes('overflow: hidden;') &&
+  !tema.includes('overflow-x: clip;') &&
+  shell.includes('flex h-full min-h-0 w-full overflow-hidden') &&
+  !shell.includes('h-dvh') &&
   casca.includes('id="dalet-workspace"') &&
   casca.includes('overflow-y-auto overflow-x-hidden'));
 check('módulos do padrão na margem ampla das Genealogias, sem teto estreito',
