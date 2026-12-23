@@ -12,12 +12,6 @@ import type { ArchaeologyContextEntity } from './contracts';
  * ilustração — nunca fotografia de achado nem reconstrução por IA
  * apresentada como foto.
  */
-export const CONTEXTO_PROXIMAS_LEVAS =
-  'Próximas levas declaradas: egípcios, hititas, fenícios e gregos; ' +
-  'impérios medo e selêucida; personagens Acabe, Mesa, Ciro e Gálio; ' +
-  'eventos do Êxodo e da conquista como hipóteses datadas, batalha ' +
-  'de Megido (609 a.C.) e revoltas de 66–73 e 132–135 d.C.; e as ' +
-  'fotografias licenciadas das fichas desta leva.';
 
 const semFoto = { status: 'sem-foto' as const };
 
