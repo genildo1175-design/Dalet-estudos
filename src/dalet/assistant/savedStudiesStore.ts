@@ -67,8 +67,7 @@ export function buildInvestigationMarkdown(params: {
     `- **Eixo de investigação:** ${params.modeLabel}`,
     params.reference ? `- **Referência em foco:** ${params.reference}` : '',
     params.strongCode ? `- **Código Strong:** ${params.strongCode}` : '',
-    `- **Modelo:** ${result.model} (auxiliar de pesquisa, sem autoridade doutrinária)`,
-    `- **Selo:** ${result.seal ?? 'Resposta gerada por IA a partir do acervo do Dalet · não revisada'}`,
+    `- **Selo:** ${result.seal ?? 'Resposta gerada por IA · não revisada'}`,
     '',
     '## Aviso Metodológico',
     result.nonAuthoritativeNotice,
@@ -83,9 +82,6 @@ export function buildInvestigationMarkdown(params: {
     result.directSynthesis,
     result.measuredCriterion?.trim()
       ? `\n**Critério medido:** ${result.measuredCriterion}`
-      : '',
-    result.measuredTiming?.trim()
-      ? `\n**Tempo/cache da medição:** ${result.measuredTiming}`
       : '',
     '',
   ].filter((line) => line !== '');
