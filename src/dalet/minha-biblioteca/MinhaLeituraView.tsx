@@ -1370,7 +1370,7 @@ rotulo="Minha leitura"
                   setAviso('Relatório baixado em .md.');
                 }}
               >
-                Baixar relatório .md
+                Baixar relatório
               </button>
               <button
                 type="button"
@@ -1384,7 +1384,7 @@ rotulo="Minha leitura"
                   setAviso('Relatório baixado em .json.');
                 }}
               >
-                Baixar dados .json
+                Baixar dados
               </button>
               <button type="button" className={classeBotao} onClick={copiarRelatorio}>
                 Copiar relatório
