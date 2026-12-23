@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { SumarioRevista } from '../ui/SumarioRevista';
+import { ListaFaixas, PlayerDalet, type FaixaPlayer } from '../player/PlayerDalet';
 import { abrirVersiculo } from '../core/destinos';
 import type { DaletModuleProps } from '../types/navigation';
 import capaMoody from '../../assets/images/podcast/cartao-moody-perdao-v2.webp';
@@ -126,139 +127,6 @@ function formatarTempo(segundos: number): string {
   return `${min}:${String(seg).padStart(2, '0')}`;
 }
 
-function PlayerEpisodio({ episodio, aoTocar }: { episodio: Episodio; aoTocar: (id: string, tocando: boolean) => void }) {
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [tocando, setTocando] = useState(false);
-  const [posicao, setPosicao] = useState(0);
-  const [duracao, setDuracao] = useState(episodio.duracaoSegundos);
-  const [velocidade, setVelocidade] = useState(1);
-
-  // Progresso salvo no aparelho: reabrir volta onde parou.
-  useEffect(() => {
-    try {
-      const salvo = Number(localStorage.getItem(episodio.chaveProgresso));
-      if (Number.isFinite(salvo) && salvo > 5 && salvo < episodio.duracaoSegundos - 10) {
-        setPosicao(salvo);
-      }
-    } catch {
-      // sem armazenamento, o episódio começa do início
-    }
-  }, [episodio.chaveProgresso, episodio.duracaoSegundos]);
-
-  const salvarProgresso = (segundos: number) => {
-    try {
-      localStorage.setItem(episodio.chaveProgresso, String(Math.floor(segundos)));
-    } catch {
-      // aparelho sem espaço: ouvir continua normal
-    }
-  };
-
-  const alternar = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (audio.paused) {
-      if (audio.currentTime < 1 && posicao > 5) audio.currentTime = posicao;
-      void audio.play();
-    } else {
-      audio.pause();
-    }
-  };
-
-  const buscar = (segundos: number) => {
-    const audio = audioRef.current;
-    setPosicao(segundos);
-    salvarProgresso(segundos);
-    if (audio) audio.currentTime = segundos;
-  };
-
-  const mudarVelocidade = (valor: number) => {
-    setVelocidade(valor);
-    if (audioRef.current) audioRef.current.playbackRate = valor;
-  };
-
-  return (
-    <div className="mt-6 rounded-2xl border border-black/10 bg-white/60 p-4 shadow-sm">
-      <audio
-        ref={audioRef}
-        src={episodio.audioSrc}
-        preload="metadata"
-        onPlay={() => { setTocando(true); aoTocar(episodio.id, true); }}
-        onPause={() => { setTocando(false); aoTocar(episodio.id, false); }}
-        onEnded={() => {
-          setTocando(false);
-          aoTocar(episodio.id, false);
-          setPosicao(0);
-          salvarProgresso(0);
-        }}
-        onLoadedMetadata={(e) => {
-          if (Number.isFinite(e.currentTarget.duration)) {
-            setDuracao(e.currentTarget.duration);
-          }
-          e.currentTarget.playbackRate = velocidade;
-        }}
-        onTimeUpdate={(e) => {
-          setPosicao(e.currentTarget.currentTime);
-          salvarProgresso(e.currentTarget.currentTime);
-        }}
-      />
-      <div className="flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onClick={alternar}
-          aria-label={tocando ? `Pausar ${episodio.titulo}` : `Ouvir ${episodio.titulo}`}
-          className="rounded-full bg-[#1d3a24] px-6 py-3 text-sm font-semibold text-[#f3e9c8] shadow transition hover:bg-[#27492e]"
-        >
-          {tocando ? 'Pausar' : posicao > 5 ? 'Continuar ouvindo' : 'Ouvir'}
-        </button>
-        <button
-          type="button"
-          onClick={() => buscar(Math.max(0, posicao - 15))}
-          className="rounded-full border border-black/15 px-4 py-2 text-sm font-medium"
-        >
-          −15 s
-        </button>
-        <button
-          type="button"
-          onClick={() => buscar(Math.min(duracao, posicao + 15))}
-          className="rounded-full border border-black/15 px-4 py-2 text-sm font-medium"
-        >
-          +15 s
-        </button>
-        <span className="text-sm tabular-nums" aria-live="off">
-          {formatarTempo(posicao)} / {formatarTempo(duracao)}
-        </span>
-        <label className="ml-auto flex items-center gap-2 text-sm">
-          Velocidade
-          <select
-            value={velocidade}
-            onChange={(e) => mudarVelocidade(Number(e.target.value))}
-            className="rounded-lg border border-black/15 bg-transparent px-2 py-1"
-          >
-            <option value={0.75}>0,75×</option>
-            <option value={1}>1×</option>
-            <option value={1.25}>1,25×</option>
-            <option value={1.5}>1,5×</option>
-          </select>
-        </label>
-      </div>
-      <input
-        type="range"
-        min={0}
-        max={Math.floor(duracao)}
-        step={1}
-        value={Math.floor(posicao)}
-        onChange={(e) => buscar(Number(e.target.value))}
-        aria-label={`Posição de ${episodio.titulo}`}
-        className="mt-4 w-full accent-[#1d3a24]"
-      />
-      {posicao > 5 && !tocando ? (
-        <p className="mt-2 text-sm">Você parou em {formatarTempo(posicao)}.</p>
-      ) : null}
-    </div>
-  );
-}
-
-
 /**
  * Fundo musical instrumental do podcast (23 dez 2026, pedido de
  * Genildo): faixas de Kevin MacLeod CC BY 4.0 já escolhidas para
@@ -361,7 +229,10 @@ function FundoMusical({ episodioTocando }: { episodioTocando: boolean }) {
 }
 
 export default function PodcastDaletModule({ onNavigateModule, initialDestino, destinoRequestNonce }: DaletModuleProps) {
-  const [tocandoId, setTocandoId] = useState<string | null>(null);
+  const [tocando, setTocando] = useState(false);
+  const [indice, setIndice] = useState(0);
+  const episodio = EPISODIOS[indice];
+  const faixas: FaixaPlayer[] = EPISODIOS.map(e=>({id:e.id,titulo:e.titulo,artista:e.autor,audioSrc:e.audioSrc,duracaoSegundos:e.duracaoSegundos,capa:e.capa,capaAlt:e.capaAlt}));
 
   // Cartão da inicial leva ao episódio exato.
   useEffect(() => {
@@ -382,37 +253,17 @@ export default function PodcastDaletModule({ onNavigateModule, initialDestino, d
         ]}
       />
 
-      <section id="podcast-episodios" className="py-8">
+      <section id="podcast-episodios" className="mx-auto max-w-2xl py-6">
         <h2 className="dalet-serif text-3xl font-semibold">Episódios</h2>
-        <FundoMusical episodioTocando={tocandoId !== null} />
-        {EPISODIOS.map((episodio) => (
-          <article
-            key={episodio.id}
-            id={`podcast-episodio-${episodio.id}`}
-            className="mt-8 grid gap-6 border-t border-black/10 pt-8 first:mt-6 first:border-t-0 first:pt-0 md:grid-cols-[420px_1fr] md:items-start scroll-mt-28"
-          >
-            <img
-              src={episodio.capa}
-              alt={episodio.capaAlt}
-              className="w-full rounded-2xl border border-black/10 shadow"
-              loading="lazy"
-            />
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8a6d2f]">
-                {episodio.autor}
-              </p>
-              <h3 className="dalet-serif mt-2 text-4xl font-semibold leading-tight">
-                {episodio.titulo}
-              </h3>
-              <p className="mt-3 max-w-2xl text-[15px] leading-relaxed">{episodio.resumo}</p>
-              <p className="mt-3 text-sm">
-                Duração {formatarTempo(episodio.duracaoSegundos)} · Narração por IA ·
-                Tradução por IA · não revisada
-              </p>
-              <PlayerEpisodio episodio={episodio} aoTocar={(id, tocando) => setTocandoId(tocando ? id : null)} />
-            </div>
-          </article>
-        ))}
+        <div className="mt-4">
+          <PlayerDalet faixas={faixas} indice={indice} aoTrocar={setIndice} velocidadeControlavel
+            aoVoltar={() => onNavigateModule('inicio')} rotuloVoltar="Voltar ao início"
+            aoTocar={setTocando} posicaoInicial={(()=>{try{const v=Number(localStorage.getItem(episodio.chaveProgresso));return Number.isFinite(v)&&v>5&&v<episodio.duracaoSegundos-10?v:0;}catch{return 0;}})()} aoProgresso={s=>{try{localStorage.setItem(episodio.chaveProgresso,String(Math.floor(s)));}catch{}}} />
+        </div>
+        <p className="mt-3 text-sm">Duração {formatarTempo(episodio.duracaoSegundos)} · Narração por IA · Tradução por IA · não revisada</p>
+        <p className="mt-2 text-[15px] leading-relaxed">{episodio.resumo}</p>
+        <div className="mt-4"><ListaFaixas faixas={faixas} indice={indice} aoEscolher={setIndice} /></div>
+        <FundoMusical episodioTocando={tocando} />
       </section>
 
       <section id="podcast-sobre" className="border-t border-black/10 py-8">
