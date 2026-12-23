@@ -213,11 +213,11 @@ export function MorphologyWorkspaceView({
         <SumarioRevista
           rotulo="DALET | ANÁLISE MORFOLÓGICA"
           titulo="DALET | ANÁLISE MORFOLÓGICA"
-          chamada="Inspeção gramatical de formas nominais, verbais, pronominais, artigos, prefixos e sufixos no hebraico bíblico e no grego koiné, sem inferência fora das bases morfológicas tagueadas."
+          chamada="Formas nominais, verbais, pronominais, artigos, prefixos e sufixos no hebraico bíblico e no grego koiné."
           itens={[
             { id: 'morfologia-busca', rotulo: 'Busca e filtros' },
             { id: 'morfologia-selecao', rotulo: 'Seleção interlinear' },
-            { id: 'morfologia-ocorrencias', rotulo: 'Ocorrências tagueadas' },
+            { id: 'morfologia-ocorrencias', rotulo: 'Ocorrências' },
           ]}
         />
       ) : null}
@@ -240,7 +240,7 @@ export function MorphologyWorkspaceView({
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--dalet-text-muted)]">
                 Inspeção gramatical de formas nominais, verbais, pronominais,
                 artigos, prefixos e sufixos no hebraico bíblico e no grego koiné,
-                sem inferência heurística fora das bases morfológicas tagueadas.
+                
               </p>
             </div>
           ) : null}
@@ -251,9 +251,7 @@ export function MorphologyWorkspaceView({
               strokeWidth={1.75}
             />
             <span>
-              {supabaseConnected
-                ? 'Análise morfológica disponível'
-                : 'Exemplos anotados · OSHB / MorphGNT'}
+              {supabaseConnected ? '' : 'Exemplos · OSHB / MorphGNT'}
             </span>
           </div>
         </div>
@@ -361,13 +359,7 @@ export function MorphologyWorkspaceView({
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 py-3 text-xs">
           <p className="text-[var(--dalet-text-muted)]">{response.notice}</p>
           <div className="flex items-center gap-2 font-mono tabular-nums text-[var(--dalet-text-subtle)]">
-            <span>{response.totalCount} token(s)</span>
-            {response.fromCache && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span className="text-[var(--dalet-gold)]">Cache local</span>
-              </>
-            )}
+            <span>{response.totalCount} palavras</span>
           </div>
         </div>
       )}
@@ -470,7 +462,7 @@ export function MorphologyWorkspaceView({
           >
             <div className="flex items-baseline justify-between gap-2 border-b border-[var(--dalet-border)] pb-3">
               <h3 className="dalet-serif text-xl font-semibold text-[var(--dalet-text)]">
-                Ocorrências Tagueadas
+                Ocorrências
               </h3>
               <span className="font-mono text-xs tabular-nums text-[var(--dalet-text-subtle)]">
                 {response?.totalCount ?? 0} registro(s)
@@ -490,8 +482,8 @@ export function MorphologyWorkspaceView({
                 </p>
                 <p className="mt-1 text-xs leading-relaxed">
                   {supabaseConnected
-                    ? 'Nenhum registro morfológico corresponde ao filtro aplicado.'
-                    : 'Sem a análise completa, nada é inferido automaticamente. Use os exemplos acima ou limpe o filtro.'}
+                    ? 'Nada encontrado para esta busca.'
+                    : 'Nada encontrado para esta busca.'}
                 </p>
               </div>
             )}
