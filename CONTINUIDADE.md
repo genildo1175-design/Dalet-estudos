@@ -9389,3 +9389,11 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Prova:** `scripts/check-radio.ts` nova e `npm run check` inteiro verde localmente. Sem prova na web/celular de Genildo: som, toque e entrada no ponto do relógio são teste dele.
 - **Plano de volta:** não publicar; ou apagar módulo, prova e áudio novos e restaurar os alterados.
 - **Próximo passo:** aprovação de Genildo para publicar só esta etapa; silêncio não é autorização. App: https://dalet-estudos.vercel.app/
+
+## Player novo da Rádio e do Podcast (23 dez 2026)
+
+- Genildo mandou print de player de celular e pediu Rádio e Podcast nesse modelo: capa grande, título/artista, progresso com tempos, anterior, tocar/pausar grande, próxima, repetir/aleatório, retorno visível, surround leve se não pesar, lista compacta e sem textos de bastidores. Aprovou publicar em 23 dez 2026 às 20:10 -03.
+- **Player modular único** fora do core, `src/dalet/player/PlayerDalet.tsx`, usado pela Rádio e pelo Podcast: barra arrastável, anterior/próxima trocando e tocando (anterior com mais de 3 s volta ao início), surround leve por Web Audio desligado por padrão, sem biblioteca nova.
+- Rádio sem explicação do relógio nem texto longo sob o título; ficou título, artista, grade compacta e crédito CC BY. Podcast mantém capa por episódio, velocidade, progresso salvo, fundo musical, sobre e referências.
+- **Arquivos:** novo `PlayerDalet.tsx`; alterados `RadioDaletModule.tsx`, `PodcastDaletModule.tsx`, `scripts/check-radio.ts`, `scripts/check-podcast.ts` e este registro. `npm run check` inteiro verde localmente. Sem prova de som/toque/surround na web/celular de Genildo: teste dele. Com uma faixa só na rádio, anterior/próxima reiniciam a mesma música.
+- App: https://dalet-estudos.vercel.app/
