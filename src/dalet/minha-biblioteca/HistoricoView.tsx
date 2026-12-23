@@ -322,7 +322,7 @@ export function HistoricoView({
     <div className="dalet-mb-revista min-w-0 space-y-6">
       <section id="historico-resumo" aria-label="Resumo do histórico" className="dalet-sumario-secao space-y-3">
         <p className="text-sm text-[var(--dalet-ink-muted)]">
-          Passagens consultadas, leituras realizadas, buscas e módulos
+          Passagens consultadas, leituras realizadas, buscas e ferramentas
           recentes numa lista só, do mais recente para o mais antigo —
           guardados só neste aparelho, sem conta e sem sincronização.
         </p>
@@ -553,7 +553,7 @@ rotulo="Histórico"
                 )
               }
             >
-              Exportar Markdown
+              Baixar lista
             </button>
             <button
               type="button"
@@ -566,7 +566,7 @@ rotulo="Histórico"
                 )
               }
             >
-              Exportar JSON
+              Baixar dados
             </button>
           </div>
           <p className="text-sm text-[var(--dalet-ink-muted)]">
@@ -585,7 +585,7 @@ rotulo="Histórico"
         {itens.length === 0 ? (
           <EmptyState
             title="Nada por aqui ainda"
-            description="As passagens, leituras, buscas e módulos que você abrir aparecem neste histórico, guardados só neste aparelho."
+            description="As passagens, leituras, buscas e ferramentas que você abrir aparecem neste histórico, guardados só neste aparelho."
             actionLabel="Abrir o Leitor"
             onAction={() => onNavigateModule('leitura-biblica')}
           />
