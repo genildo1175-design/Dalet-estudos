@@ -38,7 +38,7 @@ export function GeographyDossierPanel({ entity, hostBridge, onSelectEntity, onSe
       <div className="rounded-xl border border-[#E6E4DC] bg-[#FAFAF7] px-4 py-6 text-center dark:border-[#323B36] dark:bg-[#161B18]">
         <Landmark className="mx-auto h-6 w-6 text-[#A6843E] dark:text-[#DFB85C]" />
         <p className="mt-2 text-xs font-medium text-[#5C6458] dark:text-[#C2C7C0]">
-          Sem fotografia licenciada nesta ficha — placa editorial, sem ilustração
+          Ilustração editorial — não é fotografia do lugar
           gerada apresentada como foto do lugar.
         </p>
       </div>
@@ -54,7 +54,7 @@ export function GeographyDossierPanel({ entity, hostBridge, onSelectEntity, onSe
           ['Segurança da identificação', MARKER_LABELS[entity.evidenceMarker]],
           ['Coordenada', entity.coordinate
             ? `${entity.coordinate.lat}, ${entity.coordinate.lon} · ${entity.coordinate.fonte}`
-            : 'Sem ponto único nesta leva (região ou sítio sem coordenada própria conferida)'],
+            : 'Região ampla, sem ponto único no mapa'],
         ].map(([rotulo, valor]) => (
           <div key={rotulo} className="bg-white px-4 py-2.5 dark:bg-[#1D2320]">
             <dt className="text-[11px] uppercase tracking-[0.12em] text-[#5C6458] dark:text-[#9AA39C]">{rotulo}</dt>
@@ -110,7 +110,7 @@ export function GeographyDossierPanel({ entity, hostBridge, onSelectEntity, onSe
       {artifacts.length > 0 && (
         <section className="space-y-2">
           <h3 className="text-xs font-mono uppercase tracking-[0.14em] text-[#5C6458] dark:text-[#9AA39C]">
-            Registros do acervo ligados a este lugar
+            Achados ligados a este lugar
           </h3>
           <div className="flex flex-wrap gap-1.5">
             {artifacts.map((a) => (
@@ -148,7 +148,7 @@ export function GeographyDossierPanel({ entity, hostBridge, onSelectEntity, onSe
 
       <section className="space-y-1.5">
         <h3 className="text-xs font-mono uppercase tracking-[0.14em] text-[#5C6458] dark:text-[#9AA39C]">
-          Bibliografia verificável
+          Fontes
         </h3>
         <ul className="list-disc space-y-1 pl-5 text-sm text-[#5C6458] dark:text-[#C2C7C0]">
           {entity.scientificReferences.map((ref) => <li key={ref}>{ref}</li>)}
