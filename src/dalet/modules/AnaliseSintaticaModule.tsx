@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { abrirVersiculo } from '../core/destinos';
 import { SyntaxWorkspaceView } from '../syntax/SyntaxWorkspaceView';
 import type { SyntaxHostBridge } from '../syntax/contracts';
 import { createSyntaxProvider } from '../syntax/syntaxProvider';
@@ -47,7 +48,7 @@ export default function AnaliseSintaticaModule({
         onOpenContextPanel();
         onNavigateModule('biblia-interlinear');
       },
-      openVerseInReader: ({ bookName, chapter, verse, strongCode }) => {
+      openVerseInReader: ({ bookId, bookName, chapter, verse, strongCode }) => {
         onSelectTool({
           id: `sintaxe-leitor-${bookName}-${chapter}-${verse}`,
           code: strongCode ?? 'SINT-REF',
@@ -65,7 +66,7 @@ export default function AnaliseSintaticaModule({
           ],
         });
         onOpenContextPanel();
-        onNavigateModule('leitura-biblica');
+        onNavigateModule('leitura-biblica', abrirVersiculo(bookId, chapter, verse));
       },
       openMorphologyForToken: (surfaceForm, strongCode) => {
         onSelectTool({
