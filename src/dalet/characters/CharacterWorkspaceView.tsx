@@ -153,7 +153,7 @@ export function CharacterWorkspaceView({
         <BannerRevista
           imagem={IMG_PATRIARCAS}
           imagemAlt="Abraão e os patriarcas"
-          selo="Acervo biográfico bíblico"
+          selo="Personagens da Bíblia"
           titulo="As pessoas que Deus chamou pelo nome"
         />
       </div>
@@ -163,12 +163,6 @@ export function CharacterWorkspaceView({
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-dalet-display text-2xl font-semibold text-[#1D2618] dark:text-[#F0EDE4]">Pesquisa e categorias</h2>
-          <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FAFAF7] dark:bg-[#242B27] border border-[#E6E4DC] dark:border-[#323B36] text-xs text-[#5C6458] dark:text-[#B5BDB6] shrink-0">
-            <span className="font-mono tabular-nums font-semibold text-[#1D2618] dark:text-[#F0EDE4]">
-              {total}
-            </span>
-            <span>personagem(ns) catalogado(s)</span>
-          </div>
         </div>
         {/* Pesquisa por nome, idioma original, local ou termo */}
         <div className="relative">
