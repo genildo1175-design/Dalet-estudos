@@ -64,10 +64,7 @@ export function ContextDossierPanel({ entity, hostBridge, onSelectContext, onSel
         <figure className="overflow-hidden rounded-xl border border-[#E6E4DC] dark:border-[#323B36]">
           <img src={imagem.src} alt={imagem.alt} loading="lazy" className="h-44 w-full object-cover sm:h-56" />
           <figcaption className="bg-[#FAFAF7] px-4 py-2 text-xs font-medium text-[#3E463B] dark:bg-[#161B18] dark:text-[#C2C7C0]">
-            Ilustração padrão da aplicação, pintura da casa — não é fotografia
-            de achado arqueológico. Sem fotografia licenciada nesta ficha;
-            reconstrução ilustrativa gerada por IA, quando houver, virá
-            identificada e nunca como fotografia de achado original.
+            Ilustração — não é fotografia de achado arqueológico.
           </figcaption>
         </figure>
       )}
@@ -125,7 +122,7 @@ export function ContextDossierPanel({ entity, hostBridge, onSelectContext, onSel
 
       {artifacts.length > 0 && (
         <section className="space-y-2">
-          <h3 className="text-xs font-mono uppercase tracking-[0.14em] text-[#3E463B] dark:text-[#9AA39C]">Registros do acervo ligados</h3>
+          <h3 className="text-xs font-mono uppercase tracking-[0.14em] text-[#3E463B] dark:text-[#9AA39C]">Achados ligados</h3>
           {chips(artifacts, (a) => a.title, onSelectArtifact)}
         </section>
       )}
@@ -156,7 +153,7 @@ export function ContextDossierPanel({ entity, hostBridge, onSelectContext, onSel
       </section>
 
       <section className="space-y-1.5">
-        <h3 className="text-xs font-mono uppercase tracking-[0.14em] text-[#3E463B] dark:text-[#9AA39C]">Bibliografia verificável</h3>
+        <h3 className="text-xs font-mono uppercase tracking-[0.14em] text-[#3E463B] dark:text-[#9AA39C]">Fontes</h3>
         <ul className="list-disc space-y-1 pl-5 text-sm text-[#3E463B] dark:text-[#C2C7C0]">
           {entity.scientificReferences.map((ref) => <li key={ref}>{ref}</li>)}
         </ul>
