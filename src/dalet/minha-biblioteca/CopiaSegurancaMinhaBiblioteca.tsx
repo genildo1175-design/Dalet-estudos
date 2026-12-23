@@ -186,22 +186,14 @@ export function CopiaSegurancaMinhaBiblioteca({
           Cópia de segurança da Minha Biblioteca
         </h3>
         <p className="max-w-2xl text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
-          Um arquivo só com Favoritos, Anotações, Minha leitura e
-          Histórico, com o nível e as preferências das telas. Serve
-          para não perder seu estudo ao trocar de aparelho ou limpar
-          o navegador: você guarda o arquivo onde quiser e traz de
-          volta aqui. Não é sincronização nem nuvem — sem conta, tudo
-          continua só neste aparelho. O arquivo não tem senha:
-          guarde em lugar seguro.
+          Um arquivo com Favoritos, Anotações, Minha leitura e Histórico,
+          para não perder seu estudo ao trocar de aparelho. Não vai para
+          a nuvem: sem conta, tudo fica só neste aparelho. O arquivo não
+          tem senha — guarde em lugar seguro.
         </p>
         {nivel !== 'basico' ? (
           <p className="max-w-2xl text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
-            Entra só o que é da Minha Biblioteca; tema, modo e o
-            resto do Dalet ficam de fora. Ao juntar, registro repetido
-            não duplica: fica o mais recente e, sem data para decidir,
-            fica o deste aparelho — nível e preferências daqui também
-            mandam, e o arquivo completa o que falta. Histórico,
-            buscas e módulos recentes têm os tetos que já têm hoje.
+            Ao juntar, item repetido não duplica: fica o mais recente.
           </p>
         ) : null}
       </div>
