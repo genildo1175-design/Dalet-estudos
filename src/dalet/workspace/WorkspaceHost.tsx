@@ -38,6 +38,7 @@ import {
   type BiblicalBook,
   type ReaderVerse,
 } from '../data/biblicalBooks';
+import { normalizarBookIdCanonico } from '../core/destinos';
 // Ferramentas do Leitor sob demanda (21 dez 2026, velocidade
 // medida): o hospedeiro não baixa mais o painel de ferramentas
 // nem os comentários clássicos (352 kB) só para abrir o
@@ -411,7 +412,8 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
    * mudam só o próprio contexto, sem tocar a posição global.
    */
   const navigatePanel = useCallback(
-    (slot: number, bookId: string, chapter: number, verse: number) => {
+    (slot: number, bookIdBruto: string, chapter: number, verse: number) => {
+      const bookId = normalizarBookIdCanonico(bookIdBruto);
       const reference: WorkspaceSyncReference = {
         bookId,
         chapter,
