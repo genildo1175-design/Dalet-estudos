@@ -64,7 +64,7 @@ export async function fetchCrossReferencesForVerse(
       p_offset: offset,
       p_min_votes: 0,
     },
-    { notConfiguredMessage: 'Acervo indisponível no momento.' },
+    { notConfiguredMessage: 'Não consegui carregar agora. Tente de novo.' },
   );
   const items = Array.isArray(data?.items) ? data.items : [];
   return {
