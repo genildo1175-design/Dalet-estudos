@@ -346,7 +346,7 @@ const BIBLIOGRAFIA: { fonte: string; tipo: string; nota: string }[] = [
   {
     fonte: 'Texto bíblico — Levítico 16; 23; 25; Números 10; 29; Deuteronômio 16; Neemias 8; Ester 9; Daniel 8–9; Joel 2; Zacarias 14; João 7–10; Hebreus 7–10; Apocalipse 8–11; 21',
     tipo: 'Fonte primária',
-    nota: 'Toda afirmação de instituição, data, rito e sacrifício desta publicação sai destes textos, clicáveis na janela flutuante.',
+    nota: 'Fontes:',
   },
   {
     fonte: 'Flávio Josefo, Antiguidades Judaicas, na tradução inglesa de William Whiston',
@@ -939,7 +939,7 @@ const FORA_LEVITICO: Festa = {
     },
   ],
   ligacao:
-    'As festas no ministério de Jesus, com a Dedicação no seu lugar cronológico, têm publicação própria nesta revista, a VII.',
+    'As festas no ministério de Jesus, com a Dedicação no seu lugar cronológico, estão na Publicação VII.',
 };
 
 export function FestasOutono({
