@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { abrirVersiculo } from '../core/destinos';
 import { StudyContextBanner } from '../components/StudyContextBanner';
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
 import { ExegesisLabView } from '../exegesis/ExegesisLabView';
@@ -52,8 +53,8 @@ export default function LaboratorioExegeseModule({
 
   const hostBridge = useMemo<ExegesisHostBridge>(
     () => ({
-      openVerseInReader: ({ bookName, chapter, verse, strongCode }) => {
-        onNavigateModule('leitura-biblica');
+      openVerseInReader: ({ bookId, bookName, chapter, verse, strongCode }) => {
+        onNavigateModule('leitura-biblica', abrirVersiculo(bookId, chapter, verse));
         onSelectTool({
           id: `exegese-leitor-${bookName}-${chapter}-${verse}`,
           code: strongCode ?? 'EXE-REF',
@@ -164,7 +165,15 @@ export default function LaboratorioExegeseModule({
         <StudyContextBanner
           context={incomingContext}
           onReturnToReader={() => {
-            onNavigateModule('leitura-biblica');
+            onNavigateModule(
+              'leitura-biblica',
+              abrirVersiculo(
+                incomingContext.bookId,
+                incomingContext.chapter,
+                incomingContext.verse,
+                incomingContext.translationId === 'CVC' ? 'CVC' : 'ARC',
+              ),
+            );
             onSelectTool({
               id: `return-reader-${incomingContext.handoffId}`,
               code: incomingContext.translationId,
