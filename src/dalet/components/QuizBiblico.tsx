@@ -114,7 +114,7 @@ export default function QuizBiblico({
             Escolha o nível e responda {QUIZ_QUESTIONS_PER_ROUND} perguntas sorteadas
           </h3>
           <p className="text-[15px] text-[var(--home-ink-muted)]">
-            Perguntas em português, geradas das bases reais do Dalet — a cada
+            Perguntas em português — a cada
             rodada, perguntas diferentes. Quem escolhe o nível é você.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
