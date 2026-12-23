@@ -259,6 +259,7 @@ export function LaboratorioSection({ hostBridge, onSelectArtifact, compact, cont
               key={c.id}
               type="button"
               onClick={() => { setColecao(c.id); setVisiveisBusca(8); }}
+              aria-pressed={colecao === c.id}
               className={chipClass(colecao === c.id)}
             >
               {c.label}
@@ -399,6 +400,7 @@ export function LaboratorioSection({ hostBridge, onSelectArtifact, compact, cont
               key={opt.id}
               type="button"
               onClick={() => setFiltroGaleria(opt.id)}
+              aria-pressed={filtroGaleria === opt.id}
               className={chipClass(filtroGaleria === opt.id)}
             >
               {opt.label}
