@@ -36,8 +36,7 @@ import {
   abrirLivros,
   abrirMinhaLeitura,
   abrirPorId,
-  type DaletDestino,
-} from '../core/destinos';
+  type DaletDestino, abrirVersiculo } from '../core/destinos';
 import { FavoritosView } from '../minha-biblioteca/FavoritosView';
 import { HistoricoView } from '../minha-biblioteca/HistoricoView';
 import { MinhaLeituraView } from '../minha-biblioteca/MinhaLeituraView';
@@ -252,7 +251,10 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
 
   const abrirReferencia = useCallback(
     (referencia: BibliotecaReferencia) => {
-      onNavigateModule('leitura-biblica');
+      onNavigateModule(
+        'leitura-biblica',
+        abrirVersiculo(referencia.bookId, referencia.chapter, referencia.verse),
+      );
       onSelectTool({
         id: `biblioteca-ref-${referencia.bookId}-${referencia.chapter}-${referencia.verse}-${Date.now()}`,
         code: referencia.rotulo,
