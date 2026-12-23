@@ -37,6 +37,7 @@ export type DaletModuleId =
   | 'povos-civilizacoes'
   | 'notas-estudo'
   | 'sistema-visual'
+  | 'podcast-dalet'
   | 'biblioteca-modulos';
 
 export interface DaletToolItem {
