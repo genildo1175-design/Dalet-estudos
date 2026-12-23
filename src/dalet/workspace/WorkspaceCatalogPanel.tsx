@@ -45,6 +45,7 @@ const CATALOG_PANELS: Record<
   ),
   'catalogo:assistente': lazy(() => import('./panels/AssistentePanel')),
   'catalogo:povos-do-mundo': lazy(() => import('./panels/PovosPanel')),
+  'catalogo:arqueologia': lazy(() => import('./panels/ArqueologiaPanel')),
   'catalogo:caderno': lazy(() => import('./panels/CadernoPanel')),
 };
 
