@@ -433,7 +433,7 @@ export function CalendarWorkspaceView({
 
   const secoesNavegacao = useMemo(
     () => [
-      { id: 'tempos-sumario', titulo: 'Sumário da publicação' },
+      { id: 'tempos-sumario', titulo: 'Sumário' },
       ...(publicacaoId === 'quarto-dia' ? SECOES_QUARTO_DIA : []),
       ...(publicacaoId === 'laboratorio-astronomico' ? SECOES_LABORATORIO : []),
       ...(publicacaoId === 'tempo-redencao' ? SECOES_TEMPO_REDENCAO : []),
