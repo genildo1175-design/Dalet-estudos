@@ -118,7 +118,7 @@ export function createAssistantAiService(): AssistantAiService {
         provenance: payload.provenance ?? 'ai_assisted',
         seal:
           payload.seal ??
-          'Resposta gerada por IA a partir do acervo do Dalet · não revisada',
+          'Resposta gerada por IA · não revisada',
         fromCache: false,
         summaryTitle: payload.summaryTitle ?? 'Investigação Bíblica',
         directSynthesis: payload.directSynthesis ?? '',
