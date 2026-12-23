@@ -129,7 +129,7 @@ check('botões dentro do contêiner da imagem, depois dela', hero.indexOf('bib-e
 check('livros da imagem abrem as prateleiras reais de sempre', hero.includes('onClick={() => onAbrirColecao(colecao.id)}') && hero.includes('BIBLIOTECA_COLECOES.map') && hero.includes('AREAS_LIVROS[indice'));
 check('nome acessível e contagem real, sem rótulo repetido sobre a capa', hero.includes('Abrir a prateleira ${colecao.titulo}') && !hero.includes('bib-livro-rotulo') && !css.includes('bib-livro-rotulo'));
 check('sem lombada fora da imagem nem função duplicada: um só botão-modelo, o dos livros', !hero.includes('bib-lombada') && !hero.includes('LOMBADAS') && !css.includes('bib-lombada') && (hero.match(/<button/g) ?? []).length === 1);
-check('selo com total e título preservados, contagem de cada livro no nome acessível', hero.includes('Escolha um livro e comece a ler') && hero.includes('Sua estante · {total}') && hero.includes('contagens[colecao.id]'));
+check('selo sem contagem de bastidor, título preservado', hero.includes('Escolha um livro e comece a ler') && !hero.includes('Sua estante · {total}') && !hero.includes('contagens[colecao.id]'));
 
 /* --- imagem estática: sem animação colocada, globo original --- */
 check('uma só imagem, sem canvas nem textura de globo por cima', (hero.match(/<img/g) ?? []).length === 1 && !hero.includes('<canvas') && !hero.includes('globo-textura') && !hero.includes('imgGloboTextura'));
@@ -168,7 +168,7 @@ check('banner da estante antes dos autores, uma rolagem só', lerView.indexOf('<
 check('destaque rotativo removido, sem entrada duplicada de coleção', !lerView.includes('Coleção em destaque'));
 check('nove autores com imagem própria leve e lazy', ['john-wesley','charles-spurgeon','d-l-moody','charles-finney','r-a-torrey','andrew-murray','c-h-mackintosh','orville-nave','m-g-easton'].every((n) => { const f = `src/assets/images/autores-biblioteca/autor-${n}.webp`; return existsSync(f) && statSync(f).size < 120 * 1024 && autores.includes(`autor-${n}.webp`); }) && autores.includes('loading="lazy"'));
 check('card de autor pousa filtrado ou no item direto, sem destino morto', autores.includes('onAbrirColecao(autor.colecaoId, autor.filtro)') && autores.includes('itemDireto') && colecaoView.includes('filtroInicial') && biblioteca.includes('filtroInicial={rota.filtroInicial}'));
-check('Nave e Easton sem rosto inventado, declarado na tela', autores.includes('sem retrato livre conhecido') && autores.includes('sem rosto definido'));
-check('contagem de autor calculada dos itens, sem número fixo', autores.includes('autor.contar(itens)') && !autores.includes('184 leituras'));
+check('Nave e Easton sem rosto inventado, declarado na tela', autores.includes('Nave e Easton sem retrato conhecido'));
+check('contagem só esconde autor vazio, sem número na tela', autores.includes('if (total === 0) return null') && !autores.includes('184 leituras') && autores.includes('aria-label={`Abrir leituras de ${autor.nome}`}'));
 
 console.log(`\n${passed} verificações do visual revista da Biblioteca passaram.`);
