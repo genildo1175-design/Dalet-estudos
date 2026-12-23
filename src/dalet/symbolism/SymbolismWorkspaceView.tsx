@@ -116,7 +116,7 @@ export function SymbolismWorkspaceView({
           },
           {
             id: 'catalogo',
-            rotulo: `Catálogo e paralelos (${items.length})`,
+            rotulo: 'Catálogo e paralelos',
             onSelecionar: () => setViewMode('catalogo'),
           },
           {
@@ -221,10 +221,7 @@ export function SymbolismWorkspaceView({
         <div className="mt-4 border-t border-[#ECE8DD] pt-4 dark:border-[#323B36]">
           <div className="flex items-center justify-between gap-2 mb-2">
             <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#52564E] dark:text-[#C2C7C0]">
-              Categorias Investigadas (17 eixos)
-            </span>
-            <span className="font-mono text-xs tabular-nums text-[#787B72] dark:text-[#9AA39C]">
-              {items.length} registro{items.length === 1 ? '' : 's'}
+              Categorias
             </span>
           </div>
 
@@ -238,7 +235,7 @@ export function SymbolismWorkspaceView({
                   : 'border-[#DCD8CD] bg-[#FAF9F5] text-[#383C34] hover:border-[#A6843E] dark:border-[#3A453F] dark:bg-[#242B27] dark:text-[#C2C7C0] dark:hover:border-[#DFB85C]'
               }`}
             >
-              Todas as 17 Categorias
+              Todas as categorias
             </button>
             {allCategories.map((cat) => {
               const active = category === cat.id;
