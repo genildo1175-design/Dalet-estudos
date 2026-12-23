@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { abrirVersiculo } from '../core/destinos';
 import { StudyContextBanner } from '../components/StudyContextBanner';
 import { CrossReferencesWorkspaceView } from '../cross-references/CrossReferencesWorkspaceView';
 import type {
@@ -59,8 +60,8 @@ export default function ReferenciasCruzadasModule({
 
   const hostBridge = useMemo<CrossRefHostBridge>(
     () => ({
-      openVerseInReader: ({ bookName, chapter, verse, relationLabel }) => {
-        onNavigateModule('leitura-biblica');
+      openVerseInReader: ({ bookId, bookName, chapter, verse, relationLabel }) => {
+        onNavigateModule('leitura-biblica', abrirVersiculo(bookId, chapter, verse));
         onSelectTool({
           id: `xref-leitor-${bookName}-${chapter}-${verse}`,
           code: 'XREF-LEITOR',
@@ -99,7 +100,15 @@ export default function ReferenciasCruzadasModule({
               setKeywordRequest({ term, nonce: Date.now() })
             }
             onReturnToReader={() => {
-              onNavigateModule('leitura-biblica');
+              onNavigateModule(
+                'leitura-biblica',
+                abrirVersiculo(
+                  incomingContext.bookId,
+                  incomingContext.chapter,
+                  incomingContext.verse,
+                  incomingContext.translationId === 'CVC' ? 'CVC' : 'ARC',
+                ),
+              );
               onSelectTool({
                 id: `return-reader-${incomingContext.handoffId}`,
                 code: incomingContext.translationId,
