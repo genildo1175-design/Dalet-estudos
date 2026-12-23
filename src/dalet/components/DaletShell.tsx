@@ -354,14 +354,10 @@ export function DaletShell() {
             title: item.label,
             category: item.categoryLabel,
             summary: item.description,
-            availabilityLabel: `Vinculado a ${targetModule.label}`,
+            availabilityLabel: '',
             iconName: item.iconName,
             targetModuleId: item.targetModuleId,
-            contextNotes: [
-              `Ferramenta organizada na categoria ${item.categoryLabel}.`,
-              `Abre a tela de ${targetModule.label}.`,
-              'Ferramenta de estudo do Dalet Estudos.',
-            ],
+            contextNotes: [],
           }
         : null,
       bottomTabOverride: null,
