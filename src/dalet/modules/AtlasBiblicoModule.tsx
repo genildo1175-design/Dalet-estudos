@@ -1,4 +1,5 @@
 import { useCallback, useMemo } from 'react';
+import { abrirVersiculo } from '../core/destinos';
 import {
   SatelliteAtlasView,
   type SatelliteAtlasInitialFocus,
@@ -35,7 +36,10 @@ export default function AtlasBiblicoModule({
         chapter: stop.chapter,
         selectedVerseNumber: stop.verse,
       });
-      onNavigateModule('leitura-biblica');
+      onNavigateModule(
+        'leitura-biblica',
+        abrirVersiculo(stop.bookId, stop.chapter, stop.verse),
+      );
     },
     [onNavigateModule],
   );
