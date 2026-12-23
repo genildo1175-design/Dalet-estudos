@@ -549,7 +549,7 @@ export default function InicioModule({
     <div data-home-theme={homeTheme} className="dalet-home-scope min-h-full overflow-x-clip">
       {/* Margem ampla única do padrão revista Genealogias
           (22 dez 2026), a mesma de Arqueologia/Descobrir. */}
-      <div className="mx-auto w-full max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6 min-w-0 overflow-x-hidden pb-8">
+      <div className="mx-auto w-full max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6 min-w-0 pb-8">
         {/* Padrão revista Genealogias: barra de sumário escura,
             manchete DALET | INÍCIO e o assunto (saudação, busca,
             matéria de capa e balões de destino, como estavam). */}
