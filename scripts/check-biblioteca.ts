@@ -93,24 +93,41 @@ for (const sermao of SERMOES_SPURGEON) {
   afirmar(Boolean(texto) && (texto?.partes.length ?? 0) >= 3, `texto monta: ${sermao.id}`);
 }
 
-// Clássicos da fé em texto completo (Murray lotes 1–4, 22 dez 2026):
-// "Abide in Christ" completo, as 31 meditações, texto monta,
-// palavras reais batem com o metadado e a cobertura declara a
-// obra inteira.
+// Clássicos da fé em texto completo: Murray, "Abide in Christ"
+// completo (31 meditações); Moody lote 1 (23 dez 2026), os dois
+// textos de "Short Talks" (1900) da prateleira, completos.
+// Texto monta, palavras reais batem com o metadado e a
+// cobertura declara o que há.
+const CLASSICOS_ESPERADOS: Record<string, { partes: number; cobertura: string }> = {
+  'murray-permanecer-cristo': {
+    partes: 31,
+    cobertura: 'Obra completa · 31 meditações',
+  },
+  'moody-bencao-perdao': {
+    partes: 5,
+    cobertura: 'Texto completo · Short Talks (1900)',
+  },
+  'moody-sete-andares': {
+    partes: 7,
+    cobertura: 'Texto completo · Short Talks (1900)',
+  },
+};
 afirmar(
-  CLASSICOS_TEXTO_COMPLETO_METAS.length === 1 &&
-    CLASSICOS_TEXTO_COMPLETO_METAS[0].fonteId ===
-      'murray-permanecer-cristo' &&
-    CLASSICOS_TEXTO_COMPLETO_METAS[0].cobertura ===
-      'Obra completa · 31 meditações',
-  'Murray lotes 1–4 registrados com cobertura honesta',
+  CLASSICOS_TEXTO_COMPLETO_METAS.length ===
+    Object.keys(CLASSICOS_ESPERADOS).length &&
+    CLASSICOS_TEXTO_COMPLETO_METAS.every(
+      (meta) =>
+        CLASSICOS_ESPERADOS[meta.fonteId]?.cobertura === meta.cobertura,
+    ),
+  'Clássicos em texto completo registrados com cobertura honesta',
 );
 for (const meta of CLASSICOS_TEXTO_COMPLETO_METAS) {
   const texto = await carregarTextoCompletoClassico(meta.fonteId);
   afirmar(Boolean(texto), `texto completo monta: ${meta.fonteId}`);
   afirmar(
-    (texto?.partes.length ?? 0) === 31,
-    `trinta e uma meditações: ${meta.fonteId}`,
+    (texto?.partes.length ?? 0) ===
+      CLASSICOS_ESPERADOS[meta.fonteId]?.partes,
+    `partes do texto completo: ${meta.fonteId}`,
   );
   const palavras = [
     texto?.abertura ?? '',
@@ -129,7 +146,7 @@ for (const meta of CLASSICOS_TEXTO_COMPLETO_METAS) {
     `palavras reais de ${meta.fonteId}: ${palavras} = ${meta.palavras}`,
   );
   afirmar(
-    (minutosTextoCompletoClassico(meta.fonteId) ?? 0) >= 30,
+    (minutosTextoCompletoClassico(meta.fonteId) ?? 0) >= 5,
     `tempo do texto completo: ${meta.fonteId}`,
   );
   afirmar(
