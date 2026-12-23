@@ -249,7 +249,7 @@ export function WorkspaceAmbientesMenu(props: WorkspaceAmbientesMenuProps) {
     link.click();
     URL.revokeObjectURL(url);
     setMensagem(
-      `Ambiente "${ambiente.name}" exportado em arquivo JSON, sem texto bíblico.`,
+      `Ambiente "${ambiente.name}" exportado.`,
     );
   };
 
@@ -326,8 +326,7 @@ export function WorkspaceAmbientesMenu(props: WorkspaceAmbientesMenuProps) {
       )}
       {loaded.descartados > 0 && (
         <p role="status" className="text-sm text-[var(--dalet-ink-muted)]">
-          {loaded.descartados} ambiente(s) corrompido(s) foram
-          ignorados; os demais estão intactos.
+          Alguns ambientes salvos não puderam ser lidos; os demais estão intactos.
         </p>
       )}
 
@@ -380,14 +379,14 @@ export function WorkspaceAmbientesMenu(props: WorkspaceAmbientesMenuProps) {
           className={botao}
           onClick={() => fileRef.current?.click()}
         >
-          Importar JSON
+          Importar ambiente
         </button>
         <input
           ref={fileRef}
           type="file"
           accept="application/json,.json"
           className="sr-only"
-          aria-label="Selecionar arquivo JSON de ambiente"
+          aria-label="Selecionar arquivo de ambiente"
           onChange={(event) => {
             const file = event.target.files?.[0];
             event.target.value = '';
