@@ -4,6 +4,7 @@ import type { ArchaeologyArtifactRecord } from './contracts';
  *  sem criar import novo entre features (cerca de fronteiras). */
 export { ARCHAEOLOGY_GEOGRAPHY } from './geographyData';
 export { ARCHAEOLOGY_MATERIAL } from './materialData';
+export { ARCHAEOLOGY_CONTEXT } from './contextData';
 
 /**
  * Catálogo verificado de descobertas arqueológicas reais ligadas ao Antigo Oriente Próximo
