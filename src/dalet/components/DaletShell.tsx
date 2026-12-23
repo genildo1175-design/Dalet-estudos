@@ -483,7 +483,7 @@ export function DaletShell() {
   const showWorkspaceHeader = activeModuleId !== 'leitura-biblica';
 
   return (
-    <div className="dalet-linen-texture flex h-dvh w-full overflow-hidden bg-[var(--dalet-ivory)] text-[var(--dalet-ink)]">
+    <div className="dalet-linen-texture flex h-full min-h-0 w-full overflow-hidden bg-[var(--dalet-ivory)] text-[var(--dalet-ink)]">
       <DaletNavigationMenu
         activeModuleId={activeModuleId}
         activeNavItemId={activeNavItemId}
@@ -498,7 +498,7 @@ export function DaletShell() {
         desktopHidden={activeModuleId === 'leitura-biblica'}
       />
 
-      <div className="flex flex-1 min-w-0 flex-col">
+      <div className="flex flex-1 min-h-0 min-w-0 flex-col">
         {showWorkspaceHeader && (
           <WorkspaceHeader
             activeModule={activeModule}
