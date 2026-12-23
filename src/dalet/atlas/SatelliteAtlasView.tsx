@@ -14,6 +14,7 @@ import {
 } from '../core/usePersistedState';
 import {
   BookOpen,
+  Camera,
   Clock3,
   ChevronDown,
   ChevronLeft,
@@ -144,6 +145,23 @@ export interface PrintMapa {
   dados: string;
   titulo: string;
   detalhe: string;
+  /** Referências exatas dos lugares da posição do print. */
+  referencias?: Array<{
+    bookId: string;
+    chapter: number;
+    verse: number;
+    rotulo: string;
+  }>;
+  /** Lugares da posição, para cartões nas Anotações. */
+  lugares?: Array<{
+    id: string;
+    nome: string;
+    tipo: string;
+    nomeModerno: string | null;
+    lat: number;
+    lng: number;
+    totalReferencias: number;
+  }>;
 }
 export type CapturarPrintMapa = () => Promise<PrintMapa | null>;
 
@@ -181,6 +199,12 @@ export interface SatelliteAtlasViewProps {
    * rótulos das paradas, com o crédito do fundo.
    */
   registrarCapturaMapa?: (capturar: CapturarPrintMapa | null) => void;
+  /**
+   * Botão de print no canto do Atlas (pedido de Genildo, 23 dez
+   * 2026): captura o mapa na posição e no zoom atuais e o
+   * hospedeiro oferece copiar para as Anotações/Caderno.
+   */
+  onCapturarPrint?: () => void;
   /**
    * Fora da Linha do Tempo (mapa do texto bíblico/Atlas): botão
    * “Linha do Tempo” levando à cronologia no modelo Mapa, com a
@@ -448,6 +472,7 @@ export function SatelliteAtlasView({
   onRotaSelecionada,
   onParadaLinhaTempo,
   registrarCapturaMapa,
+  onCapturarPrint,
   onAbrirLinhaTempo,
   initialFocus,
   initialDestino,
@@ -771,17 +796,94 @@ export function SatelliteAtlasView({
             ctx.fillText(credito, largura - larguraCredito + 6, altura - 7 * fatorY);
             const jornada = animJourneyRef.current;
             const parada = animParadaPrintRef.current;
+            // Informações detalhadas da posição do print (pedido
+            // de Genildo, 23 dez 2026): centro, zoom, era, rota,
+            // lugar selecionado e lugares/paradas visíveis no
+            // enquadramento, com referências exatas e crédito.
+            const centro = map.getCenter();
+            const zoom = map.getZoom();
+            const limites = map.getBounds();
+            const dentro = (lat: number, lon: number) =>
+              lat >= limites.getSouth() && lat <= limites.getNorth() &&
+              lon >= limites.getWest() && lon <= limites.getEast();
+            const paradasVisiveis = visibleJourneysRef.current
+              .flatMap((rota) =>
+                rota.stops
+                  .filter((stop) => dentro(stop.lat, stop.lon))
+                  .map((stop) => ({ rota, stop })),
+              )
+              .slice(0, 24);
+            const lugaresVisiveis = BIBLE_PLACES
+              .filter((lugar) => dentro(lugar.lat, lugar.lng))
+              .slice(0, 24);
+            const selecionada = selectedRef.current;
+            const lugarSelecionado = selectedPlaceRef.current;
+            const referenciasMap = new Map<string, { bookId: string; chapter: number; verse: number; rotulo: string }>();
+            const juntarRef = (bookId: string, chapter: number, verse: number, rotulo: string) => {
+              referenciasMap.set(`${bookId}:${chapter}:${verse}`, { bookId, chapter, verse, rotulo });
+            };
+            if (selecionada) juntarRef(selecionada.stop.bookId, selecionada.stop.chapter, selecionada.stop.verse, selecionada.stop.refLabel);
+            if (parada) juntarRef(parada.bookId, parada.chapter, parada.verse, parada.refLabel);
+            paradasVisiveis.forEach(({ stop }) => juntarRef(stop.bookId, stop.chapter, stop.verse, stop.refLabel));
+            lugarSelecionado?.refs.forEach((r) => juntarRef(r.bookId, r.chapter, r.verse, `${lugarSelecionado.name} — ${r.chapter}:${r.verse}`));
+            lugaresVisiveis.forEach((lugar) => lugar.refs.slice(0, 1).forEach((r) => juntarRef(r.bookId, r.chapter, r.verse, `${lugar.name} — ${r.chapter}:${r.verse}`)));
+            const eraAtual = ATLAS_ERAS.find((e) => e.id === eraIdRef.current) ?? ATLAS_ERAS[5];
             concluir({
               dados: tela.toDataURL('image/jpeg', 0.82),
               titulo: jornada
                 ? `Mapa — ${jornada.title}`
-                : `Mapa — ${(ATLAS_ERAS.find((e) => e.id === eraIdRef.current) ?? ATLAS_ERAS[5]).label}`,
+                : selecionada
+                  ? `Mapa — ${selecionada.stop.name}`
+                  : lugarSelecionado
+                    ? `Mapa — ${lugarSelecionado.name}`
+                    : `Mapa — ${eraAtual.label}`,
               detalhe: [
-                `Era: ${(ATLAS_ERAS.find((e) => e.id === eraIdRef.current) ?? ATLAS_ERAS[5]).label} (${(ATLAS_ERAS.find((e) => e.id === eraIdRef.current) ?? ATLAS_ERAS[5]).dateLabel}).`,
+                `Era: ${eraAtual.label} (${eraAtual.dateLabel}).`,
+                `Posição do print: centro ${centro.lat.toFixed(4)}, ${centro.lng.toFixed(4)} · zoom ${zoom.toFixed(1)}.`,
                 jornada ? `Rota: ${jornada.title} — ${jornada.subtitle}.` : '',
+                !jornada && visibleJourneysRef.current.length
+                  ? `Rota em vista: ${visibleJourneysRef.current.map((rota) => rota.title).join('; ')}.`
+                  : '',
                 parada ? `Parada: ${parada.name} (${parada.refLabel}). ${parada.note}` : '',
-                'Print do mapa da Linha do Tempo; traçado das rotas esquemático, ligando as paradas na ordem do relato.',
+                selecionada
+                  ? `Lugar selecionado: ${selecionada.stop.name} (${selecionada.stop.refLabel}), ${selecionada.stop.lat.toFixed(4)}, ${selecionada.stop.lon.toFixed(4)}. ${selecionada.stop.note}`
+                  : '',
+                lugarSelecionado
+                  ? `Lugar selecionado: ${lugarSelecionado.name}${lugarSelecionado.modernName ? ` (hoje ${lugarSelecionado.modernName})` : ''}, ${lugarSelecionado.lat.toFixed(4)}, ${lugarSelecionado.lng.toFixed(4)}.`
+                  : '',
+                paradasVisiveis.length
+                  ? `Paradas visíveis: ${paradasVisiveis.map(({ stop }) => `${stop.name} (${stop.refLabel})`).join('; ')}.`
+                  : '',
+                lugaresVisiveis.length
+                  ? `Lugares visíveis: ${lugaresVisiveis.map((lugar) => lugar.name).join('; ')}.`
+                  : '',
+                `Fundo: ${credito}. Lugares: OpenBible.info (CC BY 4.0). Traçado das rotas esquemático, ligando as paradas na ordem do relato.`,
               ].filter(Boolean).join('\n'),
+              referencias: [...referenciasMap.values()].slice(0, 24),
+              lugares: [
+                ...(lugarSelecionado
+                  ? [{
+                      id: lugarSelecionado.id,
+                      nome: lugarSelecionado.name,
+                      tipo: lugarSelecionado.kind,
+                      nomeModerno: lugarSelecionado.modernName,
+                      lat: lugarSelecionado.lat,
+                      lng: lugarSelecionado.lng,
+                      totalReferencias: lugarSelecionado.refCount,
+                    }]
+                  : []),
+                ...lugaresVisiveis
+                  .filter((lugar) => lugar.id !== lugarSelecionado?.id)
+                  .map((lugar) => ({
+                    id: lugar.id,
+                    nome: lugar.name,
+                    tipo: lugar.kind,
+                    nomeModerno: lugar.modernName,
+                    lat: lugar.lat,
+                    lng: lugar.lng,
+                    totalReferencias: lugar.refCount,
+                  })),
+              ].slice(0, 12),
             });
           } catch {
             concluir(null);
@@ -2789,6 +2891,26 @@ export function SatelliteAtlasView({
                   >
                     N
                   </span>
+                </button>
+              ) : null}
+
+              {/* Print do mapa na posição e no zoom atuais, para
+                  copiar nas Anotações (pedido de Genildo, 23 dez
+                  2026): símbolo no canto, como os demais. */}
+              {!modoLinhaTempo && onCapturarPrint ? (
+                <button
+                  type="button"
+                  aria-label="Print do mapa nesta posição, para copiar nas Anotações"
+                  title="Print do mapa nesta posição, para copiar nas Anotações"
+                  onClick={onCapturarPrint}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border shadow"
+                  style={{
+                    background: 'var(--dalet-surface)',
+                    borderColor: 'var(--dalet-border)',
+                    color: 'var(--dalet-ink)',
+                  }}
+                >
+                  <Camera size={19} aria-hidden />
                 </button>
               ) : null}
 
