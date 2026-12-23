@@ -164,7 +164,7 @@ export function carregarIndiceLocal(): BuscaItemIndice[] {
       item({
         id: `notas:favorito:${favorito.bookId}:${favorito.chapter}:${favorito.verse}`,
         titulo: rotulo,
-        subtitulo: 'Versículo favorito neste aparelho',
+        subtitulo: 'Versículo favorito',
         caminho: ['Suas notas', 'Favoritos', rotulo],
         destino: {
           moduleId: 'leitura-biblica',
@@ -185,7 +185,7 @@ export function carregarIndiceLocal(): BuscaItemIndice[] {
       item({
         id: `notas:destaque:${chave}`,
         titulo: ref.rotulo,
-        subtitulo: 'Versículo destacado neste aparelho',
+        subtitulo: 'Versículo destacado',
         caminho: ['Suas notas', 'Destaques', ref.rotulo],
         destino: {
           moduleId: 'leitura-biblica',
@@ -214,7 +214,7 @@ export function carregarIndiceLocal(): BuscaItemIndice[] {
         titulo: estudo.title,
         subtitulo: estudo.reference
           ? `${estudo.reference} · estudo salvo da IA`
-          : 'Estudo salvo da IA neste aparelho',
+          : 'Estudo salvo da IA',
         caminho: ['Suas notas', 'Estudos salvos', estudo.title],
         destino: {
           moduleId: 'assistente-investigacao',
@@ -239,7 +239,7 @@ export function carregarIndiceLocal(): BuscaItemIndice[] {
         id: `notas:biblioteca:${itemId}`,
         titulo: nome || itemId,
         subtitulo: dados.favorito
-          ? 'Favorito da Biblioteca neste aparelho'
+          ? 'Favorito da Biblioteca'
           : 'Leitura começada na Biblioteca',
         caminho: ['Suas notas', 'Minha leitura', nome || itemId],
         destino: {
