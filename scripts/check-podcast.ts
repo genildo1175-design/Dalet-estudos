@@ -38,13 +38,13 @@ const audio = 'public/podcast/moody-bencao-pecados-perdoados.mp3';
 check('áudio do episódio presente', existsSync(audio));
 check('áudio leve para o celular (menos de 6 MB)',
   existsSync(audio) && statSync(audio).size < 6 * 1024 * 1024);
-const capa = 'src/assets/images/podcast/capa-moody-bencao.webp';
+const capa = 'src/assets/images/podcast/cartao-moody-perdao-v2.webp';
 check('capa do episódio presente e leve',
   existsSync(capa) && statSync(capa).size < 200 * 1024);
 const audioMurray = 'public/podcast/murray-grande-amor-de-deus.mp3';
 check('áudio do episódio Murray presente e leve',
   existsSync(audioMurray) && statSync(audioMurray).size < 6 * 1024 * 1024);
-const capaMurray = 'src/assets/images/podcast/capa-murray-amor.webp';
+const capaMurray = 'src/assets/images/podcast/cartao-murray-amor-v2.webp';
 check('capa do episódio Murray presente e leve',
   existsSync(capaMurray) && statSync(capaMurray).size < 200 * 1024);
 check('dois episódios na página',
@@ -65,11 +65,22 @@ check('links abrem o Leitor pelo destino exato', pagina.includes('abrirVersiculo
 const inicio = readFileSync('src/dalet/modules/InicioModule.tsx', 'utf8');
 check('referência do podcast na inicial', inicio.includes('id="inicio-podcast"'));
 check('vitrine só no Modo Estudo', inicio.includes('{!simples && (') && inicio.includes('inicio-podcast'));
-check('capa real do episódio na inicial', inicio.includes('capa-murray-amor.webp'));
+check('cartões dos dois episódios na inicial', inicio.includes('cartao-murray-amor-v2.webp') && inicio.includes('cartao-moody-perdao-v2.webp'));
+check('dois podcasts lado a lado na inicial', inicio.includes('sm:grid-cols-2') && inicio.includes('A bênção dos pecados perdoados'));
+check('cartão leva ao episódio exato', inicio.includes('abrirItemBiblioteca(episodio.id)') && pagina.includes('podcast-episodio-'));
+check('progresso salvo na vitrine', inicio.includes('dalet-podcast-progresso-murray-amor-v1') && inicio.includes('Você parou em'));
+check('Palavra de hoje com arte à direita e véu escuro', inicio.includes('inset-y-0 right-0') && inicio.includes('rgba(12,26,18,0.94)'));
 check('título real do episódio na inicial', inicio.includes('O grande amor de Deus pelos homens'));
-check('vitrine leva ao módulo do podcast', inicio.includes("onNavigateModule('podcast-dalet')"));
+check('vitrine leva ao módulo do podcast', inicio.includes("onNavigateModule('podcast-dalet', abrirItemBiblioteca(episodio.id))"));
 check('selo honesto na vitrine', inicio.includes('Narração por IA · Tradução por IA · não revisada'));
 check('sumário da inicial aponta ao podcast', inicio.includes("{ rotulo: 'Podcast', alvo: 'inicio-podcast' }"));
+
+check('fundo musical desligado por padrão, escolha salva',
+  pagina.includes('dalet-podcast-fundo-musical-v1') && pagina.includes('useState(false)'));
+check('fundo musical Kevin MacLeod CC BY 4.0 com crédito',
+  pagina.includes('READER_MUSIC_TRACKS') && pagina.includes('readerMusicCredit') && pagina.includes('Licença CC BY 4.0'));
+check('fundo musical baixo sob a voz e só com episódio',
+  pagina.includes('VOLUME_FUNDO = 0.08') && pagina.includes('episodioTocando'));
 
 const menu = readFileSync('src/dalet/core/navigationMenuData.ts', 'utf8');
 check('entrada única do podcast no menu',
