@@ -49,6 +49,17 @@ check('referências com destino exato válido', refs.every(([, bookId, chapter])
 }));
 check('links abrem o Leitor pelo destino exato', pagina.includes('abrirVersiculo(ref.bookId, ref.chapter, ref.verse)'));
 
+// Referência na página inicial (23 dez 2026): vitrine só no
+// Modo Estudo, capa e título reais, levando ao módulo.
+const inicio = readFileSync('src/dalet/modules/InicioModule.tsx', 'utf8');
+check('referência do podcast na inicial', inicio.includes('id="inicio-podcast"'));
+check('vitrine só no Modo Estudo', inicio.includes('{!simples && (') && inicio.includes('inicio-podcast'));
+check('capa real do episódio na inicial', inicio.includes('capa-moody-bencao.webp'));
+check('título real do episódio na inicial', inicio.includes('A bênção dos pecados perdoados'));
+check('vitrine leva ao módulo do podcast', inicio.includes("onNavigateModule('podcast-dalet')"));
+check('selo honesto na vitrine', inicio.includes('Narração por IA · Tradução por IA · não revisada'));
+check('sumário da inicial aponta ao podcast', inicio.includes("{ rotulo: 'Podcast', alvo: 'inicio-podcast' }"));
+
 const menu = readFileSync('src/dalet/core/navigationMenuData.ts', 'utf8');
 check('entrada única do podcast no menu',
   (menu.match(/nav-podcast/g) ?? []).length === 1);
