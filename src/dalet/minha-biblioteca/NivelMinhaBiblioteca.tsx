@@ -191,20 +191,8 @@ export function SeletorNivelMinhaBiblioteca({
       </div>
       <p className="mt-1 max-w-2xl text-sm text-[var(--dalet-ink-muted)]">
         {descricaoAtual ? `${descricaoAtual} ` : ''}
-        Este nível vale para Favoritos, Anotações, Minha leitura e
-        Histórico. Fica guardado só neste aparelho, sem conta e sem
-        sincronização, e continua ao reabrir.
+        Este nível vale para Favoritos, Anotações, Minha leitura e Histórico.
       </p>
-      {fonte === 'migracao' && divergentes ? (
-        <p
-          role="status"
-          className="mt-1 max-w-2xl text-sm font-semibold text-[var(--dalet-olive-900)]"
-        >
-          Você tinha um nível diferente em cada tela; mantive o mais
-          alto para não esconder função que você já usava. Se quiser
-          outro, toque acima — vale para as quatro telas.
-        </p>
-      ) : null}
     </div>
   );
 }
