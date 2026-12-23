@@ -449,7 +449,7 @@ export function GenealogiaJesus({
           <p className="text-sm leading-relaxed text-[#5C6458] dark:text-[#B5BDB6]">
             De Abraão a Jesus pela linha real de Davi e Salomão, em três
             blocos de quatorze gerações. Toque num nome para ler o versículo
-            sem sair da revista.
+            
           </p>
         </div>
 
