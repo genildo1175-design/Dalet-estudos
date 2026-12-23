@@ -10,7 +10,7 @@ import { NOMES_AMOSTRA, nomesNoTexto } from './nomesData';
  * duplicar módulo nem verbete. No Leitor ela não aparece acima
  * do subtítulo nem do texto (pedido de Genildo, 21 dez 2026);
  * ali o nome reconhecido continua clicável no próprio texto.
- * Mostra só nomes com verbete real nesta edição, na ordem em
+ * Mostra só nomes com verbete real neste dicionário, na ordem em
  * que aparecem no capítulo, com os versículos de cada um;
  * tocar no nome abre o verbete completo de sempre e tocar no
  * versículo leva a leitura até ele. Nome próprio ainda sem
@@ -76,7 +76,7 @@ export function NomesNoCapitulo({
         </span>
         <span className="flex shrink-0 items-center gap-1.5 text-xs font-bold text-[#8A6D2F] dark:text-[#DFB85C]">
           {versiculos
-            ? `${nomes.length} com verbete`
+            ? 'abrir'
             : erro
               ? 'não carregou'
               : 'procurando…'}
@@ -93,9 +93,7 @@ export function NomesNoCapitulo({
           </p>
         ) : nomes.length === 0 ? (
           <p className="pb-1.5 text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
-            Nenhum nome com verbete nesta edição aparece neste capítulo.
-            Esta edição traz {NOMES_AMOSTRA.length} verbetes, fechamento
-            da fonte; nome sem verbete seguro fica fora — nada é inventado.
+            Nenhum nome deste capítulo tem verbete.
           </p>
         ) : (
           <>
@@ -144,10 +142,7 @@ export function NomesNoCapitulo({
               })}
             </div>
             <p className="pb-1 text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
-              Só nomes com verbete nesta edição ({NOMES_AMOSTRA.length});
-              outros nomes do capítulo ainda sem verbete não aparecem aqui.
-              Toque no nome para o significado; no versículo, para ir até
-              ele.
+              Toque no nome para o significado; no versículo, para ir até ele.
             </p>
           </>
         )
