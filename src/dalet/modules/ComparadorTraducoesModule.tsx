@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { abrirVersiculo } from '../core/destinos';
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
 import { TranslationComparatorView } from '../translation-comparator/TranslationComparatorView';
 import { createTranslationComparatorProvider } from '../translation-comparator/comparatorProvider';
@@ -52,7 +53,7 @@ export default function ComparadorTraducoesModule({
         onOpenContextPanel();
         onNavigateModule('dicionario-strong');
       },
-      openVerseInReader: ({ bookName, chapter, verse }) => {
+      openVerseInReader: ({ bookId, bookName, chapter, verse }) => {
         onSelectTool({
           id: `comp-leitor-${bookName}-${chapter}-${verse}`,
           code: 'COMP-REF',
@@ -65,7 +66,7 @@ export default function ComparadorTraducoesModule({
           contextNotes: [`Passagem selecionada: ${bookName} ${chapter}:${verse}`],
         });
         onOpenContextPanel();
-        onNavigateModule('leitura-biblica');
+        onNavigateModule('leitura-biblica', abrirVersiculo(bookId, chapter, verse));
       },
     }),
     [onNavigateModule, onOpenContextPanel, onSelectTool],
