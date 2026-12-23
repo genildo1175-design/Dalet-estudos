@@ -237,7 +237,7 @@ check(
 check(
   'resultados viram exploração depois da resposta',
   view.includes('Explorar no Dalet') &&
-    view.includes('a resposta vem primeiro'),
+    view.includes('Depois da resposta'),
 );
 check(
   'cartão antigo de IA não duplica quando já respondeu acima',
