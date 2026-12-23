@@ -431,7 +431,7 @@ export function ExegesisLabView({
                 className="inline-flex items-center gap-1.5 rounded-md border border-[var(--dalet-olive)] bg-[var(--dalet-olive)] px-3.5 py-1.5 text-xs font-medium text-[var(--dalet-on-olive)] hover:bg-[var(--dalet-olive-deep)]"
               >
                 <Download className="h-3.5 w-3.5" strokeWidth={1.75} />
-                <span>Exportar (.md)</span>
+                <span>Baixar lista</span>
               </button>
             </div>
           )}
@@ -522,7 +522,7 @@ export function ExegesisLabView({
         {/* Exemplos guiados com análise editorial */}
         <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--dalet-border)] pt-3.5 text-xs">
           <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--dalet-text-subtle)]">
-            Exemplos guiados (com análise editorial):
+            Exemplos:
           </span>
           {(
             [
