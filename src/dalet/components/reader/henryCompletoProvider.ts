@@ -218,14 +218,14 @@ export function createHenryCompletoProvider(portal: DataPortal = dataPortal) {
       }
       const payload = result.data;
       if (!payload || typeof payload !== 'object') {
-        return { status: 'erro', message: 'Resposta inválida da base.' };
+        return { status: 'erro', message: 'Não consegui carregar o texto agora. Tente de novo.' };
       }
       const { work: rawWork, sections: rawSections } = payload as {
         work?: unknown;
         sections?: unknown;
       };
       if (!Array.isArray(rawSections)) {
-        return { status: 'erro', message: 'Resposta inválida da base.' };
+        return { status: 'erro', message: 'Não consegui carregar o texto agora. Tente de novo.' };
       }
       const work = parseWork(rawWork);
       const sections = rawSections
