@@ -10,12 +10,6 @@ import type { ArchaeologyMaterialEntity } from './contracts';
  * uma. Nenhuma transcrição fictícia; reconstrução por IA nunca é
  * apresentada como foto de achado.
  */
-export const MATERIAL_PROXIMAS_LEVAS =
-  'Próximas levas declaradas: inscrições de Arade e de Yavne-Yam, ' +
-  'Códice de Alepo e papiros P66/P75, cerâmica filisteia e de ' +
-  'importação grega, moedas hasmoneias e das revoltas, portões de ' +
-  'Megido/Hazor/Gezer, ossuários e selos, e as fotografias ' +
-  'licenciadas das fichas desta leva.';
 
 const semFoto = { status: 'sem-foto' as const };
 
