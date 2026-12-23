@@ -183,14 +183,6 @@ export function AnotacoesProfessor({
     >
       <div className={classeSecao}>
         <h3 className={classeTitulo}>Professor — visão do conjunto</h3>
-        <p className={classeTexto}>
-          {projetos.length} projeto(s) · {relacoes.length} anotação(ões) com
-          relações · {referencias.length} referência(s) vinculada(s) ·{' '}
-          {fontes.length} fonte(s) registrada(s) por você · {modelos.length}{' '}
-          modelo(s) seu(s) · {comVersoes} anotação(ões) com histórico de
-          versões real da base. Tudo na mesma base do Caderno, neste
-          aparelho, sem conta e sem sincronização.
-        </p>
       </div>
 
       <details className={classeSecao} open>
@@ -270,7 +262,7 @@ export function AnotacoesProfessor({
                       )
                     }
                   >
-                    Exportar projeto (.md)
+                    Baixar projeto (lista)
                   </DaletButton>
                   <DaletButton
                     variant="ghost"
@@ -286,7 +278,7 @@ export function AnotacoesProfessor({
                       )
                     }
                   >
-                    Exportar projeto (.json)
+                    Baixar projeto (dados)
                   </DaletButton>
                 </div>
               </li>
@@ -464,7 +456,7 @@ export function AnotacoesProfessor({
               )
             }
           >
-            Exportar bibliografia (.md)
+            Baixar bibliografia
           </DaletButton>
         </div>
         {fontes.length === 0 ? (
@@ -589,9 +581,7 @@ export function AnotacoesProfessor({
       <details className={classeSecao}>
         <summary className={classeTitulo}>Exportações do conjunto</summary>
         <p className={classeTexto}>
-          Baixa arquivo real gerado neste aparelho. Word, PDF, imagem e
-          slides de uma anotação continuam no editor completo, ao abrir a
-          anotação.
+          Baixe a lista ou os dados das suas anotações.
         </p>
         <div className="flex flex-wrap gap-2">
           <DaletButton
@@ -605,7 +595,7 @@ export function AnotacoesProfessor({
               )
             }
           >
-            Todas as anotações (.md)
+            Todas as anotações (lista)
           </DaletButton>
           <DaletButton
             variant="ghost"
@@ -618,7 +608,7 @@ export function AnotacoesProfessor({
               )
             }
           >
-            Todas as anotações (.json)
+            Todas as anotações (dados)
           </DaletButton>
         </div>
       </details>
