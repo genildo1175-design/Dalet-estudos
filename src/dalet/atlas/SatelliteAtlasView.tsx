@@ -66,6 +66,9 @@ import {
   type AtlasEraId,
   type AtlasTimelineEvent,
 } from './atlasTimeline';
+
+/** Eras sem rota não aparecem na tela. */
+const ATLAS_ERAS_VISIVEIS = ATLAS_ERAS.filter((era) => era.status === 'pronto');
 import { BiblePlaceCard, BiblePlacesSearch } from './BiblePlacesPanels';
 import { BIBLE_PLACES, type BiblePlace } from './biblePlacesData';
 import {
@@ -2373,7 +2376,7 @@ export function SatelliteAtlasView({
                     }}
                     className="h-9 min-w-0 flex-1 rounded-full border border-stone-300 bg-white px-2 text-xs font-bold text-stone-800"
                   >
-                    {ATLAS_ERAS.map((item) => (
+                    {ATLAS_ERAS_VISIVEIS.map((item) => (
                       <option key={item.id} value={item.id}>
                         {item.label}
                       </option>
@@ -3066,10 +3069,10 @@ export function SatelliteAtlasView({
               <input
                 type="range"
                 min={0}
-                max={ATLAS_ERAS.length - 1}
+                max={ATLAS_ERAS_VISIVEIS.length - 1}
                 step={1}
-                value={ATLAS_ERAS.findIndex((e) => e.id === eraId)}
-                onChange={(event) => selectEra(ATLAS_ERAS[Number(event.target.value)])}
+                value={Math.max(0, ATLAS_ERAS_VISIVEIS.findIndex((e) => e.id === eraId))}
+                onChange={(event) => selectEra(ATLAS_ERAS_VISIVEIS[Number(event.target.value)])}
                 aria-label="Arrastar a linha do tempo por época"
                 className="mt-1 h-8 w-full accent-[#8B6B2B]"
               />
@@ -3091,7 +3094,7 @@ export function SatelliteAtlasView({
                   aria-label="Eras do mapa; use as setas ou role para ver todas"
                   className="flex min-w-0 flex-1 gap-1 overflow-x-auto pb-1.5 [scrollbar-width:thin]"
                 >
-                {ATLAS_ERAS.map((item) => (
+                {ATLAS_ERAS_VISIVEIS.map((item) => (
                   <button
                     key={item.id}
                     type="button"
@@ -3103,7 +3106,7 @@ export function SatelliteAtlasView({
                       background:
                         item.id === eraId ? 'var(--dalet-olive-800, #36472D)' : 'transparent',
                       color: item.id === eraId ? '#fff' : 'var(--dalet-ink-muted)',
-                      opacity: item.status === 'em-preparacao' && item.id !== eraId ? 0.65 : 1,
+                      opacity: 1,
                     }}
                   >
                     {item.shortLabel}
