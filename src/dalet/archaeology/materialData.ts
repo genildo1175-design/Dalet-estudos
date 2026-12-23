@@ -91,7 +91,7 @@ export const ARCHAEOLOGY_MATERIAL: ArchaeologyMaterialEntity[] = [
     ],
     artifactIds: ['sennacherib-prism', 'siloam-inscription'],
     geographyIds: ['cidade-jerusalem', 'sitio-cidade-de-davi', 'regiao-juda'],
-    relatedMaterialIds: ['mat-bulas-cidade-davi', 'mat-tunel-ezequias'],
+    relatedMaterialIds: ['mat-bulas-cidade-davi', 'mat-tunel-ezequias', 'mat-ketef-hinnom', 'mat-jarros-lmlk'],
     imageCredit: semFoto,
     scientificReferences: [
       'Mazar, E. The Ophel Excavations to the South of the Temple Mount in Jerusalem 2009-2013. Old City Press, 2015.',
@@ -248,7 +248,7 @@ export const ARCHAEOLOGY_MATERIAL: ArchaeologyMaterialEntity[] = [
     material: 'Fragmentos de cerâmica com tinta hebraica, 102 óstracos legíveis',
     resumo: 'Recibos da administração real de Samaria: jarros de vinho e azeite entregues ao palácio, com nomes de clãs de Manassés.',
     evidencia: 'Os óstracos registram ano, local de origem, produto e recebedor em hebraico antigo, achados em contexto de edifício administrativo da capital do Norte.',
-    historia: 'São o arquivo cotidiano do reino de Israel no século VIII a.C., contemporâneo de Amós e Oseias, mostrando a máquina de impostos em espécie.',
+    historia: 'São o arquivo cotidiano do reino de Israel no século VIII a.C., contemporâneo de Amós e Oséias, mostrando a máquina de impostos em espécie.',
     relacaoBiblica: 'Relação contextual: nomes de clãs como Abiezer, Heleque e Semida coincidem com as listas de Manassés em Números e Josué.',
     interpretacao: 'Debate-se se registram imposto, provisão da corte ou entregas de propriedades reais; as três leituras usam os mesmos dados.',
     evidenceLimits: 'Recibos curtos não contam a história política do reino nem provam episódios narrados nos livros dos Reis.',
@@ -259,7 +259,7 @@ export const ARCHAEOLOGY_MATERIAL: ArchaeologyMaterialEntity[] = [
     ],
     artifactIds: ['black-obelisk-shalmaneser'],
     geographyIds: ['regiao-galileia'],
-    relatedMaterialIds: ['mat-ostraca-arade', 'mat-jarros-lmlk'],
+    relatedMaterialIds: ['mat-ostraca-arade', 'mat-jarros-lmlk', 'mat-inscricao-galho'],
     imageCredit: semFoto,
     scientificReferences: [
       'Reisner, G. A.; Fisher, C. S.; Lyon, D. G. Harvard Excavations at Samaria. Harvard University Press, 1924.',
@@ -315,7 +315,7 @@ export const ARCHAEOLOGY_MATERIAL: ArchaeologyMaterialEntity[] = [
     ],
     artifactIds: ['lachish-ostraca'],
     geographyIds: ['regiao-juda'],
-    relatedMaterialIds: ['mat-ostraca-samaria', 'mat-inscricao-galho'],
+    relatedMaterialIds: ['mat-ostraca-samaria', 'mat-inscricao-galho', 'mat-kuntillet-ajrud'],
     imageCredit: semFoto,
     scientificReferences: [
       'Aharoni, Y. Arad Inscriptions. Israel Exploration Society, 1981.',
