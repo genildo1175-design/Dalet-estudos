@@ -59,7 +59,7 @@ export function createSupabaseConcordanceProvider(): ConcordanceDataProvider {
           fromCache: false,
           items: [],
           message:
-            'Acervo indisponível no momento. Nenhum resultado foi simulado.',
+            'Não consegui consultar agora. Tente de novo.',
         };
       }
 
@@ -144,7 +144,7 @@ export function createSupabaseConcordanceProvider(): ConcordanceDataProvider {
           totalPages,
           fromCache: false,
           items,
-          message: `${totalOccurrences} ocorrências indexadas localizadas.`,
+          message: `${totalOccurrences} ocorrências.`,
         };
 
         cache.set(query, response);
