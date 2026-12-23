@@ -247,9 +247,9 @@ check('ferramentas do capítulo são só ids reais do registro',
 check('léxico acompanha o testamento (hebraico AT, grego NT)',
   ferramentasGen.some((f) => f.id === 'catalogo:lexico-hebraico') &&
   ferramentasDoCapitulo(joao).some((f) => f.id === 'catalogo:lexico-grego'));
-check('cobertura parcial declarada (Resumo e Chave), ficha honesta',
-  ferramentasGen.find((f) => f.id === 'ferramenta:resumo-livro')?.nota?.includes('parcial') === true &&
-  ferramentasGen.find((f) => f.id === 'ferramenta:chave-exegetica')?.nota?.includes('parcial') === true &&
+check('sem nota de cobertura na tela (Resumo e Chave), ficha honesta',
+  !ferramentasGen.find((f) => f.id === 'ferramenta:resumo-livro')?.nota &&
+  !ferramentasGen.find((f) => f.id === 'ferramenta:chave-exegetica')?.nota &&
   ferramentasGen.find((f) => f.id === 'catalogo:ficha-palavra')?.nota?.includes('clicar numa palavra') === true);
 const destinoFerr = destinoFerramentaDoLivro(genesis, 12, 'catalogo:interlinear', 'CVC');
 check('destino da ferramenta carrega livro, capítulo e tradução',
