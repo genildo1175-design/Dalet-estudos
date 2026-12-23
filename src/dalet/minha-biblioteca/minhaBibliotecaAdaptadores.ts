@@ -812,7 +812,7 @@ function montarFavoritos(r: Retrato): MinhaBibliotecaItem[] {
         submodulo: 'favoritos',
         tipo: 'versiculo',
         titulo: favorito.referencia,
-        subtitulo: 'Versículo favorito neste aparelho',
+        subtitulo: 'Versículo favorito',
         referencia: favorito.referencia,
         origem: 'dalet_reader_favorites_v1',
         favorito: true,
@@ -989,7 +989,7 @@ function montarAnotacoes(r: Retrato): MinhaBibliotecaItem[] {
         submodulo: 'anotacoes',
         tipo: 'versiculo',
         titulo: alvo.rotulo,
-        subtitulo: 'Versículo destacado neste aparelho',
+        subtitulo: 'Versículo destacado',
         referencia: alvo.rotulo,
         origem: 'dalet_reader_highlights_v1',
         favorito: false,
@@ -1258,7 +1258,7 @@ export function lerMinhaLeituraMinhaBiblioteca(
   return montarMinhaLeitura(retrato(storage));
 }
 
-/** Histórico unificado: passagens, leituras, buscas e módulos recentes reais. */
+/** Histórico unificado: passagens, leituras, buscas e ferramentas recentes reais. */
 export function lerHistoricoMinhaBiblioteca(
   storage: MinhaBibliotecaArmazenamentoLeitura,
 ): MinhaBibliotecaItem[] {
