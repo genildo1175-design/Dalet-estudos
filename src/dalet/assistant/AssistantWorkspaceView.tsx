@@ -291,7 +291,7 @@ export function AssistantWorkspaceView({
           <SumarioRevista
             rotulo="DALET | INVESTIGAÇÃO"
             titulo="DALET | INVESTIGAÇÃO"
-            chamada="Pergunte com calma: a resposta vem das bases do Dalet, com as fontes que foram consultadas."
+            chamada="Pergunte com calma. As fontes usadas aparecem na resposta."
             acompanharRolagem={false}
             secaoAtiva={activeTab}
             itens={[
@@ -398,7 +398,7 @@ export function AssistantWorkspaceView({
                 className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl border border-[var(--dalet-olive-900)] bg-[var(--dalet-olive-900)] px-6 py-3.5 text-[17px] font-semibold text-[var(--dalet-on-olive)] transition-opacity disabled:opacity-60 cursor-pointer sm:w-auto"
               >
                 <Sparkles className="h-5 w-5 shrink-0" aria-hidden />
-                {loadingAi ? 'Medindo na base e perguntando…' : 'Pergunte à IA'}
+                {loadingAi ? 'Perguntando…' : 'Pergunte à IA'}
               </button>
 
               {errorMessage && (
@@ -533,12 +533,10 @@ export function AssistantWorkspaceView({
           {/* Prévia transparente das fontes que serão enviadas à IA */}
           <details className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-3.5 sm:p-5">
             <summary className="min-h-[44px] cursor-pointer text-base font-semibold text-[var(--dalet-olive-950)]">
-              Fontes do Dalet que acompanham a pergunta (
-              {loadingPreview ? 'consultando…' : `${previewSnippets.length} registros`})
+              Fontes que acompanham a pergunta{loadingPreview ? ' (consultando…)' : ''}
             </summary>
             <p className="mt-2 text-[15px] leading-relaxed text-[var(--dalet-ink-muted)]">
-              Só estes textos, encontrados no acervo do Dalet a partir da sua
-              pergunta, são enviados como contexto para a IA responder.
+              Estes textos acompanham a sua pergunta.
             </p>
             {previewSnippets.length > 0 ? (
               <div className="mt-3 space-y-2">
@@ -563,8 +561,7 @@ export function AssistantWorkspaceView({
               </div>
             ) : (
               <p className="mt-3 rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] p-3.5 text-[15px] leading-relaxed text-[var(--dalet-ink-muted)]">
-                Nenhum registro específico nas bases locais para esta pergunta ainda;
-                a IA informará os limites do que encontrou.
+                Nada encontrado no Dalet para esta pergunta.
               </p>
             )}
           </details>
