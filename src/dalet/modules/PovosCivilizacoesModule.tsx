@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { abrirVersiculo } from '../core/destinos';
 import { CivilizationWorkspaceView } from '../civilizations/CivilizationWorkspaceView';
 import { createCivilizationProvider } from '../civilizations/civilizationProvider';
 import type { CivilizationHostBridge } from '../civilizations/contracts';
@@ -19,7 +20,7 @@ export default function PovosCivilizacoesModule({
 
   const hostBridge = useMemo<CivilizationHostBridge>(
     () => ({
-      openVerseInReader: ({ bookName, chapter, verse, civilizationName }) => {
+      openVerseInReader: ({ bookId, bookName, chapter, verse, civilizationName }) => {
         onSelectTool({
           id: `civ-ref-${bookName}-${chapter}-${verse}`,
           code: 'POV-REF',
@@ -35,7 +36,7 @@ export default function PovosCivilizacoesModule({
           ],
         });
         onOpenContextPanel();
-        onNavigateModule('leitura-biblica');
+        onNavigateModule('leitura-biblica', abrirVersiculo(bookId, chapter, verse));
       },
     }),
     [onNavigateModule, onOpenContextPanel, onSelectTool],
