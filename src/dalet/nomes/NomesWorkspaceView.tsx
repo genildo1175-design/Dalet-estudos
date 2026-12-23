@@ -275,7 +275,7 @@ export function NomesWorkspaceView({
       { id: 'nomes-sumario', titulo: 'Sumário' },
       { id: 'nomes-indice', titulo: 'Índice A–Z e busca' },
       { id: 'nomes-lista', titulo: 'Nomes' },
-      { id: 'nomes-fonte', titulo: 'Fonte, cobertura e limites' },
+      { id: 'nomes-fonte', titulo: 'Fonte' },
     ],
     [],
   );
@@ -366,7 +366,7 @@ export function NomesWorkspaceView({
               assunto. Margem ampla única já era a da página. */}
           <CabecalhoRevista
             titulo="DALET | NOMES"
-            chamada={`${NOMES_AMOSTRA.length} verbetes · ${contagemPorLetra.size} letras com verbete · tradução por IA, não revisada. Toque num nome para abrir o verbete completo; a busca aceita com ou sem acento e também acha pelo nome na fonte e pelo significado.`}
+            chamada="Tradução por IA, não revisada. Toque num nome para abrir o verbete completo; a busca aceita com ou sem acento."
           />
 
           <div
@@ -456,7 +456,7 @@ export function NomesWorkspaceView({
                     type="button"
                     onClick={() => setLetra(letra === l ? null : l)}
                     aria-pressed={letra === l}
-                    aria-label={`Letra ${l}, ${total} verbete${total === 1 ? '' : 's'} nesta edição`}
+                    aria-label={`Letra ${l}`}
                     className={`min-h-[40px] rounded-full px-2.5 py-1.5 text-sm font-bold ${
                       letra === l
                         ? 'bg-[#3E4F35] text-[#F5EFE0]'
@@ -466,9 +466,6 @@ export function NomesWorkspaceView({
                     }`}
                   >
                     {l}
-                    {total > 0 ? (
-                      <span className="ml-1 text-[10px]">{total}</span>
-                    ) : null}
                   </button>
                 );
               })}
@@ -502,26 +499,15 @@ export function NomesWorkspaceView({
           </header>
 
           <section id="nomes-lista" aria-live="polite" className="scroll-mt-24">
-            <p className="mb-2 text-sm font-semibold text-[var(--dalet-ink-muted)]">
-              {resultados.length} nome{resultados.length === 1 ? '' : 's'}
-              {letra ? ` na letra ${letra}` : ''}
-              {busca ? ` para “${busca}”` : ''}
-            </p>
             {resultados.length === 0 ? (
               <div className="rounded-3xl border border-dashed border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 text-center text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
-                Nenhum verbete nesta edição para esse recorte. A fonte reúne
-                mais de 2.500 nomes contando remissões e variantes; esta
-                edição traz {NOMES_AMOSTRA.length} verbetes, todos os de
-                nome português seguro e referência conferida.
+                Nenhum nome encontrado para esse recorte.
               </div>
             ) : (
               grupos.map(([l, verbetes]) => (
                 <div key={l} className="mb-4">
                   <h2 className="mb-1.5 flex items-baseline gap-2 text-lg font-bold text-[var(--dalet-ink)]">
                     {l}
-                    <span className="text-xs font-semibold text-[var(--dalet-ink-muted)]">
-                      {verbetes.length} nome{verbetes.length === 1 ? '' : 's'}
-                    </span>
                   </h2>
                   <div className="grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-1.5">
                     {verbetes.map((verbete) => (
@@ -547,7 +533,7 @@ export function NomesWorkspaceView({
             className="scroll-mt-24 rounded-3xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 text-sm leading-relaxed text-[var(--dalet-ink-muted)] sm:p-6"
           >
             <h2 className="text-lg font-bold text-[var(--dalet-ink)]">
-              Fonte, cobertura e limites
+              Fonte
             </h2>
             <p className="mt-2">
               Fonte: Roswell D. Hitchcock, “An Interpreting Dictionary of
@@ -557,28 +543,15 @@ export function NomesWorkspaceView({
               </em>{' '}
               (Nova York: A. J. Johnson, 1874, c.1869, pp. 1104–1113). Texto
               eletrônico da Christian Classics Ethereal Library, declarado em
-              domínio público na própria fonte. A fonte reúne mais de 2.500
-              nomes e avisa que alguns nomes hebraicos de significado incerto
-              ficaram de fora dela.
+              domínio público na própria fonte. Alguns nomes hebraicos de significado incerto ficaram de fora dela.
             </p>
             <p className="mt-2">
-              Esta edição traz {NOMES_AMOSTRA.length} verbetes verificados em{' '}
-              {contagemPorLetra.size} letras, de A a Z — K, W, X e Y não têm
-              verbete em português nesta edição. É o fechamento da fonte:
-              todos os nomes com forma portuguesa segura e referência
-              conferida estão aqui; ficaram fora as remissões da fonte,
-              variantes de verbete já existente, nomes sem forma
-              portuguesa segura e colisões com palavra comum. O significado em português é tradução por
-              IA, não revisada; o original hebraico ou grego e o número
-              Strong só aparecem onde a correspondência é segura, e a
-              contagem de ocorrências fica no verbete Strong, medido na base
-              do aplicativo. Onde a etimologia é debatida, o verbete declara.
+              Significado em português: tradução por IA, não revisada. Original e Strong só onde a correspondência é segura. Onde a etimologia é debatida, o verbete declara.
             </p>
             <p className="mt-2">
               Para ir além do significado: a ficha da pessoa está em
               Personagens, a linhagem em Genealogias, o povo em Povos e o
-              lugar no Atlas — cada verbete aponta para lá quando o destino
-              já existe, sem repetir o conteúdo.
+              lugar no Atlas.
             </p>
           </section>
         </>
