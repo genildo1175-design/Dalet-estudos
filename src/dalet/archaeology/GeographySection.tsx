@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { DaletBottomSheet } from '../ui/DaletBottomSheet';
 import { filtrarGeografia } from './archaeologyProvider';
-import { ARCHAEOLOGY_GEOGRAPHY, GEOGRAFIA_PROXIMAS_LEVAS } from './geographyData';
+import { ARCHAEOLOGY_GEOGRAPHY } from './geographyData';
 import { GeographyDossierPanel } from './GeographyDossierPanel';
 import type {
   ArchaeologyArtifactRecord,
@@ -64,7 +64,6 @@ export function GeographySection({ searchQuery, testament, region, hostBridge, o
     [searchQuery, testament, region, kind],
   );
   const total = ARCHAEOLOGY_GEOGRAPHY.length;
-  const contar = (k: string) => ARCHAEOLOGY_GEOGRAPHY.filter((e) => e.kind === k).length;
 
   return (
     <section id="arqueologia-geografia" className="@container scroll-mt-24 min-w-0 space-y-4">
@@ -74,10 +73,7 @@ export function GeographySection({ searchQuery, testament, region, hostBridge, o
         </h2>
         {!compact && (
           <p className="max-w-3xl text-sm leading-relaxed text-[#5C6458] dark:text-[#C2C7C0]">
-            Primeira leva completa: {total} fichas — {contar('regiao')} regiões,{' '}
-            {contar('cidade')} cidades e {contar('sitio')} sítios arqueológicos — ligadas
-            aos registros do acervo, entre si e às passagens bíblicas. A busca e os
-            filtros de testamento e região acima também valem aqui. {GEOGRAFIA_PROXIMAS_LEVAS}
+            Regiões, cidades e sítios do mundo bíblico, ligados aos achados e às passagens. A busca e os filtros acima também valem aqui.
           </p>
         )}
       </div>
