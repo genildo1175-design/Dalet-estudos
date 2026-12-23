@@ -68,7 +68,7 @@ check('ponte do Atlas só para lugar existente no Atlas (sem repetir Cesareia de
 
 check('nenhuma foto sem licença nesta leva; placa honesta na ficha',
   ARCHAEOLOGY_GEOGRAPHY.every((e) => e.imageCredit.status === 'sem-foto') &&
-  ficha.includes('Sem fotografia licenciada nesta ficha'));
+  ficha.includes('Ilustração editorial — não é fotografia do lugar'));
 
 check('busca e filtros da Fase 1 cobrem as entidades novas',
   filtrarGeografia({ searchQuery: 'jerusalem', testament: 'todos', region: 'todas', kind: 'todos' })
@@ -81,12 +81,12 @@ check('busca e filtros da Fase 1 cobrem as entidades novas',
 check('sumário com a seção nova e indicadores recalculados',
   view.includes("id: 'arqueologia-geografia'") &&
   secao.includes('id="arqueologia-geografia"') &&
-  view.includes("rotulo: 'Sítios arqueológicos'"));
+  view.includes("rotulo: 'Geografia e cidades'"));
 
 check('ficha: identificação, história, arqueologia, relação clicável, limites, bibliografia',
-  ficha.includes('Limites da evidência') && ficha.includes('Bibliografia verificável') &&
+  ficha.includes('Limites da evidência') && ficha.includes('Fontes') &&
   ficha.includes('hostBridge.openVerseInReader') && ficha.includes('Ver no Atlas') &&
-  ficha.includes('Registros do acervo ligados a este lugar'));
+  ficha.includes('Achados ligados a este lugar'));
 
 check('persistência das opções e variante enxuta com container queries',
   view.includes('dalet-arqueologia-filtros-v1') &&
