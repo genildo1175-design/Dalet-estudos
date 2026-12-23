@@ -1320,7 +1320,7 @@ check('cenas reconstruídas nos mesmos nomes, leves e sem trocar as aprovadas',
   tabAnimado.includes("imagem: IMG_INCENSO_VEU"));
 check('Tabernáculo largo na web como a cronologia, sem teto estreito nem rolagem horizontal',
   workspace.includes('REGRA DO PADRÃO DALET') &&
-  workspace.includes("'max-w-none px-0 pt-0 pb-24 sm:px-6 sm:pt-2 sm:pb-24 lg:px-10 lg:pb-9 lg:pt-3'") &&
+  workspace.includes("'dalet-pagina-padrao max-w-none px-0 pt-0 pb-24 sm:px-6 sm:pt-2 sm:pb-24 lg:px-10 lg:pb-9 lg:pt-3'") &&
   tabVista.includes('mx-auto w-full max-w-[1440px]') &&
   tabAnimado.includes('objectPosition: parada.foco'));
 
@@ -2918,7 +2918,7 @@ check('Tempos de Deus: bibliografia e ids canônicos nos símbolos',
 const navegacaoRevista = ler('src/dalet/components/NavegacaoEditorialRevista.tsx');
 check('Revistas: mesma margem ampla do Santuário nas três, sem teto estreito nem margem dupla',
   workspace.includes('REGRA DO PADRÃO DALET') &&
-  workspace.includes("'max-w-none px-0 pt-0 pb-24 sm:px-6 sm:pt-2 sm:pb-24 lg:px-10 lg:pb-9 lg:pt-3'") &&
+  workspace.includes("'dalet-pagina-padrao max-w-none px-0 pt-0 pb-24 sm:px-6 sm:pt-2 sm:pb-24 lg:px-10 lg:pb-9 lg:pt-3'") &&
   !workspace.includes("'max-w-none px-4 pt-3 pb-24 sm:px-6 sm:pt-4 sm:pb-24 lg:px-10 lg:pb-9 lg:pt-4'"));
 check('Revistas: contêiner igual nas três, 1440px com o mesmo respiro lateral',
   tabVista.includes('mx-auto w-full max-w-[1440px] space-y-4 px-4 py-3 sm:px-5 sm:py-4 lg:px-6') &&
