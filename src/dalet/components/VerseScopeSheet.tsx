@@ -349,7 +349,7 @@ export function VerseScopeSheet({
           <div className="space-y-4">
             {loading ? (
               <div className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5 text-sm text-[var(--dalet-ink-muted)]">
-                Carregando palavras no original, definições em português e referências reais…
+                Carregando…
               </div>
             ) : (
               <>
@@ -460,25 +460,10 @@ export function VerseScopeSheet({
                     </div>
                   ) : (
                     <p className="text-sm text-[var(--dalet-ink-muted)]">
-                      Nenhuma referência cruzada carregada para este versículo.
+                      Sem referências cruzadas para este versículo.
                     </p>
                   )}
                 </section>
-
-                {/* Estado honesto: sem estudo doutrinário inventado */}
-                <div className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/75 p-4 space-y-1.5">
-                  <p className="text-xs font-semibold text-[var(--dalet-olive-950)]">
-                    Comparação entre tradições
-                  </p>
-                  <p className="text-xs leading-relaxed text-[var(--dalet-ink-muted)]">
-                    Os quadros editoriais “Inferência permitida”, “Não está escrito” e “Onde
-                    as igrejas se separam” ainda não estão disponíveis para {book.name}{' '}
-                    {chapter}:{verseNumber} (disponíveis em Gênesis 1:1, João
-                    1:1 e Efésios 2:8). Toque em{' '}
-                    <strong>Ver as provas</strong> para estudar todas as palavras no original
-                    em português.
-                  </p>
-                </div>
 
                 <button
                   type="button"
@@ -604,7 +589,7 @@ export function VerseScopeSheet({
           {dossier && dossier.translationComparisons.length > 0 && (
             <section className="space-y-2.5 pt-2 border-t border-[var(--dalet-border)]">
               <p className="text-[11px] font-bold uppercase tracking-[0.07em] text-[var(--dalet-gold-700)]">
-                Comparação real · ARC × CVC
+                ARC × CVC
               </p>
               <div className="space-y-2">
                 {dossier.translationComparisons.map((tr) => (
@@ -624,11 +609,11 @@ export function VerseScopeSheet({
             </section>
           )}
 
-          {/* Referências cruzadas reais */}
+          {/* Referências cruzadas */}
           {dossier && dossier.crossReferences.length > 0 && (
             <section className="space-y-2.5 pt-2 border-t border-[var(--dalet-border)]">
               <p className="text-[11px] font-bold uppercase tracking-[0.07em] text-[var(--dalet-gold-700)]">
-                Referências cruzadas reais ({dossier.crossReferences.length})
+                Referências cruzadas ({dossier.crossReferences.length})
               </p>
               <div className="space-y-1.5">
                 {dossier.crossReferences.slice(0, 6).map((cr) => (
@@ -660,7 +645,7 @@ export function VerseScopeSheet({
             <footer className="pt-3 border-t border-[var(--dalet-border)] space-y-3">
               <div className="space-y-1">
                 <p className="text-[11px] font-bold uppercase tracking-[0.07em] text-[var(--dalet-ink-muted)]">
-                  Bases utilizadas
+                  Fontes
                 </p>
                 <ul className="space-y-1 text-xs text-[var(--dalet-ink-muted)]">
                   {dossier.bibliographicSources.map((src) => (
