@@ -80,7 +80,7 @@ const DEMONSTRATIVE_HEBREW_LEXICON: HebrewLexiconEntry[] = [
       constructNotes: 'Forma lexical citada tradicionalmente na 3ª pessoa masculina singular do perfeito Qal.',
     },
     otOccurrencesCount: 54,
-    otOccurrencesScopeNote: 'Contagem de referência na tradição lexicográfica massorética (sujeita à base morfológica conectada).',
+    otOccurrencesScopeNote: 'Contagem de referência na tradição lexicográfica massorética.',
     derivedWords: [
       {
         hebrewWord: 'בְּרִיאָה',
@@ -141,7 +141,7 @@ const DEMONSTRATIVE_HEBREW_LEXICON: HebrewLexiconEntry[] = [
       sourceName: 'OSHB / Brown-Driver-Briggs (domínio público)',
       licenseType: 'Exemplo acadêmico (OSHB / BDB)',
       isDemonstrativeSpecimen: true,
-      verificationNote: 'Dados lexicais e contagens introdutórias de referência aberta; consulte o léxico completo após conectar a base licenciada.',
+      verificationNote: 'Exemplo (OSHB / BDB, domínio público).',
     },
   },
   {
@@ -258,7 +258,7 @@ const DEMONSTRATIVE_HEBREW_LEXICON: HebrewLexiconEntry[] = [
       sourceName: 'OSHB / Brown-Driver-Briggs (domínio público)',
       licenseType: 'Exemplo acadêmico (OSHB / BDB)',
       isDemonstrativeSpecimen: true,
-      verificationNote: 'Exemplo documental; a consulta completa chega em breve.',
+      verificationNote: 'Exemplo.',
     },
   },
   {
@@ -368,7 +368,7 @@ const DEMONSTRATIVE_HEBREW_LEXICON: HebrewLexiconEntry[] = [
       sourceName: 'OSHB / Brown-Driver-Briggs (domínio público)',
       licenseType: 'Exemplo acadêmico (OSHB / BDB)',
       isDemonstrativeSpecimen: true,
-      verificationNote: 'Verbete de exemplo, fiel à lexicografia padrão, sem invenção de etimologias.',
+      verificationNote: 'Exemplo.',
     },
   },
   {
@@ -485,7 +485,7 @@ const DEMONSTRATIVE_HEBREW_LEXICON: HebrewLexiconEntry[] = [
       sourceName: 'OSHB / Brown-Driver-Briggs (domínio público)',
       licenseType: 'Exemplo acadêmico (OSHB / BDB)',
       isDemonstrativeSpecimen: true,
-      verificationNote: 'Exemplo; consulta completa em breve.',
+      verificationNote: 'Exemplo.',
     },
   },
   {
@@ -604,7 +604,7 @@ const DEMONSTRATIVE_HEBREW_LEXICON: HebrewLexiconEntry[] = [
       sourceName: 'OSHB / Brown-Driver-Briggs (domínio público)',
       licenseType: 'Exemplo acadêmico (OSHB / BDB)',
       isDemonstrativeSpecimen: true,
-      verificationNote: 'Verbete de exemplo, com distinção lexical/contextual documentada.',
+      verificationNote: 'Exemplo.',
     },
   },
   {
@@ -698,7 +698,7 @@ const DEMONSTRATIVE_HEBREW_LEXICON: HebrewLexiconEntry[] = [
       sourceName: 'OSHB / Brown-Driver-Briggs (domínio público)',
       licenseType: 'Exemplo acadêmico (OSHB / BDB)',
       isDemonstrativeSpecimen: true,
-      verificationNote: 'Origem etimológica mantida explicitamente como debatida conforme rigor filológico.',
+      verificationNote: 'Etimologia debatida.',
     },
   },
   {
@@ -815,7 +815,7 @@ const DEMONSTRATIVE_HEBREW_LEXICON: HebrewLexiconEntry[] = [
       sourceName: 'OSHB / Brown-Driver-Briggs (domínio público)',
       licenseType: 'Exemplo acadêmico (OSHB / BDB)',
       isDemonstrativeSpecimen: true,
-      verificationNote: 'Verbete de exemplo, com distinção entre sentido lexical e recepção histórica.',
+      verificationNote: 'Exemplo.',
     },
   },
   {
@@ -1074,7 +1074,7 @@ export function createHebrewLexiconProvider(): HebrewLexiconProvider {
   }
 
   return {
-    providerName: 'Léxico Hebraico Dalet (acervo aberto)',
+    providerName: 'Léxico Hebraico',
 
     isSupabaseConfigured() {
       return strongService.isConfigured();
@@ -1110,7 +1110,7 @@ export function createHebrewLexiconProvider(): HebrewLexiconProvider {
             // não é escondido — o aviso explica que a base não respondeu).
             const fallback = searchDemonstrativeEntries(
               query,
-              `O dicionário Strong não respondeu; exibindo verbetes de exemplo.`,
+              'Não consegui consultar agora. Exemplos abaixo.',
               true,
             );
             cache.setSearch(query, fallback);
@@ -1141,7 +1141,7 @@ export function createHebrewLexiconProvider(): HebrewLexiconProvider {
           // Falha de rede: fallback para o acervo demonstrativo.
           const fallback = searchDemonstrativeEntries(
             query,
-            'Não foi possível consultar o léxico hebraico agora; exibindo verbetes de exemplo.',
+            'Não consegui consultar agora. Exemplos abaixo.',
             true,
           );
           cache.setSearch(query, fallback);
@@ -1151,7 +1151,7 @@ export function createHebrewLexiconProvider(): HebrewLexiconProvider {
 
       const response = searchDemonstrativeEntries(
         query,
-        'Exibindo verbetes de exemplo (OSHB / BDB, domínio público). A consulta completa chega em breve.',
+        'Exemplos (OSHB / BDB, domínio público).',
         false,
       );
 
