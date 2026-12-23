@@ -122,7 +122,7 @@ export const ARCHAEOLOGY_CONTEXT: ArchaeologyContextEntity[] = [
     ],
     artifactIds: ['tel-dan-stele'], geographyIds: ['sitio-tel-dan', 'sitio-tel-hazor'],
     materialIds: [],
-    relatedContextIds: ['ctx-assiria', 'ctx-davi', 'ctx-queda-samaria'],
+    relatedContextIds: ['ctx-assiria', 'ctx-davi', 'ctx-queda-samaria', 'ctx-jeu'],
     imagemPadrao: 'divisao-reino', imageCredit: semFoto,
     scientificReferences: [
       'Biran, A. & Naveh, J. "An Aramaic Stele Fragment from Tel Dan". Israel Exploration Journal, 1993.',
@@ -151,7 +151,7 @@ export const ARCHAEOLOGY_CONTEXT: ArchaeologyContextEntity[] = [
     artifactIds: ['black-obelisk-shalmaneser', 'sennacherib-prism', 'lachish-ostraca'],
     geographyIds: ['cidade-ninive', 'cidade-laquis', 'regiao-mesopotamia'],
     materialIds: ['mat-ostraca-samaria'],
-    relatedContextIds: ['ctx-arameus', 'ctx-jeu', 'ctx-ezequias', 'ctx-queda-samaria', 'ctx-cerco-701'],
+    relatedContextIds: ['ctx-arameus', 'ctx-jeu', 'ctx-ezequias', 'ctx-queda-samaria', 'ctx-cerco-701', 'ctx-filisteus', 'ctx-moabitas'],
     imagemPadrao: 'babel', imageCredit: semFoto,
     scientificReferences: [
       'Frahm, E. "The Neo-Assyrian Period (ca. 1000–609 BCE)". Em: A Companion to Assyria. Wiley, 2017.',
@@ -291,7 +291,7 @@ export const ARCHAEOLOGY_CONTEXT: ArchaeologyContextEntity[] = [
     biblicalReferences: [
       { bookId: '2re', bookName: '2 Reis', chapter: 9, verse: 6, note: 'Jeú ungido rei sobre Israel' },
       { bookId: '2re', bookName: '2 Reis', chapter: 10, verse: 30, note: 'Promessa de quatro gerações' },
-      { bookId: 'ose', bookName: 'Oseias', chapter: 1, verse: 4, note: 'O sangue de Jezreel cobrado da casa de Jeú' },
+      { bookId: 'ose', bookName: 'Oséias', chapter: 1, verse: 4, note: 'O sangue de Jezreel cobrado da casa de Jeú' },
     ],
     artifactIds: ['black-obelisk-shalmaneser'],
     geographyIds: ['regiao-mesopotamia'],
@@ -383,7 +383,7 @@ export const ARCHAEOLOGY_CONTEXT: ArchaeologyContextEntity[] = [
     artifactIds: ['pilate-inscription'],
     geographyIds: ['cidade-cesareia-maritima', 'cidade-jerusalem'],
     materialIds: ['mat-denario-tiberio', 'mat-ossuario-caifas'],
-    relatedContextIds: ['ctx-roma'],
+    relatedContextIds: ['ctx-roma', 'ctx-destruicao-templo'],
     imagemPadrao: 'batismo-jordao', imageCredit: semFoto,
     scientificReferences: [
       'Vardaman, J. "A New Inscription Which Mentions Pilate as Prefect". Journal of Biblical Literature, 1962.',
@@ -399,14 +399,14 @@ export const ARCHAEOLOGY_CONTEXT: ArchaeologyContextEntity[] = [
     territorio: 'Samaria e todo o reino de Israel',
     resumo: 'Após cerco de três anos, a Assíria tomou Samaria, deportou a elite e apagou o reino do norte do mapa.',
     evidencia: 'Anais de Sargão II registram a tomada de Samaria e a deportação de 27.290 pessoas; escavações em Samaria, Hazor e Megido mostram destruição e mudança administrativa assíria no fim do século VIII a.C.',
-    historia: 'Oseias, último rei, tentou trocar a Assíria pelo Egito. Salmaneser V cercou a capital e Sargão II concluiu a conquista, repovoando a região com deportados de outras províncias.',
-    relacaoBiblica: '2 Reis explica a queda como juízo por idolatria persistente; os profetas Oseias e Amós haviam anunciado o fim uma geração antes.',
+    historia: 'Oséias, último rei, tentou trocar a Assíria pelo Egito. Salmaneser V cercou a capital e Sargão II concluiu a conquista, repovoando a região com deportados de outras províncias.',
+    relacaoBiblica: '2 Reis explica a queda como juízo por idolatria persistente; os profetas Oséias e Amós haviam anunciado o fim uma geração antes.',
     interpretacao: 'A deportação atingiu sobretudo elite e artesãos; população camponesa permaneceu, o que ajuda a explicar a formação posterior dos samaritanos sem ruptura total.',
     evidenceLimits: 'O número de deportados vem dos anais do vencedor; a divisão exata entre Salmaneser V e Sargão II na conquista é debatida.',
     evidenceMarker: 'bem-documentado',
     biblicalReferences: [
       { bookId: '2re', bookName: '2 Reis', chapter: 17, verse: 6, note: 'O rei da Assíria toma Samaria' },
-      { bookId: 'ose', bookName: 'Oseias', chapter: 13, verse: 16, note: 'Samaria levará a sua culpa' },
+      { bookId: 'ose', bookName: 'Oséias', chapter: 13, verse: 16, note: 'Samaria levará a sua culpa' },
       { bookId: 'amo', bookName: 'Amós', chapter: 6, verse: 14, note: 'Opressão anunciada sobre Israel' },
     ],
     artifactIds: [], geographyIds: ['sitio-tel-hazor', 'sitio-tel-megido'],
@@ -469,7 +469,7 @@ export const ARCHAEOLOGY_CONTEXT: ArchaeologyContextEntity[] = [
     artifactIds: ['lachish-ostraca'],
     geographyIds: ['cidade-jerusalem', 'sitio-cidade-de-davi', 'cidade-laquis'],
     materialIds: ['mat-bulas-cidade-davi', 'mat-ostraca-arade'],
-    relatedContextIds: ['ctx-babilonia', 'ctx-joaquim', 'ctx-edomitas'],
+    relatedContextIds: ['ctx-babilonia', 'ctx-joaquim', 'ctx-edomitas', 'ctx-decreto-ciro'],
     imagemPadrao: 'babel', imageCredit: semFoto,
     scientificReferences: [
       'Shiloh, Y. Excavations at the City of David I. Qedem, 1984.',
