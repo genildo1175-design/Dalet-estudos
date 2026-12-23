@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { abrirVersiculo } from '../core/destinos';
 import { StudyContextBanner } from '../components/StudyContextBanner';
 import { GreekLexiconView } from '../greek-lexicon/GreekLexiconView';
 import type { GreekLexiconHostBridge } from '../greek-lexicon/contracts';
@@ -57,14 +58,13 @@ export default function LexicoGregoModule({
         });
         onOpenContextPanel();
       },
-      openVerseInReader: ({
-        bookName,
+      openVerseInReader: ({ bookId, bookName,
         chapter,
         verse,
         greekWord,
         strongCode,
       }) => {
-        onNavigateModule('leitura-biblica');
+        onNavigateModule('leitura-biblica', abrirVersiculo(bookId, chapter, verse));
         onSelectTool({
           id: `lexico-grego-leitor-${bookName}-${chapter}-${verse}`,
           code: strongCode ?? 'LEX-GR',
@@ -112,7 +112,15 @@ export default function LexicoGregoModule({
           context={incomingContext}
           onApplyTerm={(term) => setAppliedTerm(term)}
           onReturnToReader={() => {
-            onNavigateModule('leitura-biblica');
+            onNavigateModule(
+              'leitura-biblica',
+              abrirVersiculo(
+                incomingContext.bookId,
+                incomingContext.chapter,
+                incomingContext.verse,
+                incomingContext.translationId === 'CVC' ? 'CVC' : 'ARC',
+              ),
+            );
             onSelectTool({
               id: `return-reader-${incomingContext.handoffId}`,
               code: incomingContext.translationId,
