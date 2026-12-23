@@ -243,3 +243,63 @@ check('fontes das páginas seguem as da página inicial',
   indiceCss.includes('--font-mono: var(--dalet-font-mono)') &&
   tema.includes(".dalet-serif {\n  font-family: var(--dalet-font-display);"));
 console.log('sumário fixo, títulos idênticos e fontes da inicial conferidos.');
+
+/* --- fontes escuras e nítidas das Genealogias (prints 22 dez 2026) ---
+ * Regra de Genildo: o padrão de fontes é o da imagem 1
+ * (Genealogias), mais escuras e nítidas; a Arqueologia estava
+ * clara/apagada. Corpo da revista: 15px em #3E463B, título
+ * semibold. Cartão fora do padrão: descrição/meta text-xs em
+ * cinza fixo #5C6458, kicker #A6843E e título sem peso. */
+const genealogiasUi = ler('src/dalet/genealogies/RevistaGenealogiasUi.tsx');
+const coresPainel = ler('src/dalet/ui/panelColors.ts');
+check('referência das Genealogias: corpo 15px escuro e título semibold',
+  genealogiasUi.includes('text-[15px] leading-relaxed text-[#3E463B]') &&
+  genealogiasUi.includes('font-serif text-[21px] font-semibold'));
+check('classe do padrão só no ramo padrão da casca (Leitor/Atlas/Linha do Tempo fora)',
+  casca.includes("'dalet-pagina-padrao max-w-none") &&
+  casca.indexOf('dalet-pagina-padrao') > casca.indexOf('REGRA DO PADRÃO DALET') &&
+  (casca.match(/dalet-pagina-padrao/g) ?? []).length === 1);
+check('cinzas apagados remapeados para a tinta suave do tema, dourado no tom fundo',
+  tema.includes('.dalet-pagina-padrao :where(') &&
+  tema.includes('.text-\\[\\#5C6458\\]') &&
+  tema.includes('color: var(--dalet-ink-muted);') &&
+  tema.includes('.dalet-pagina-padrao .text-\\[\\#A6843E\\]') &&
+  tema.includes('color: var(--dalet-gold-700);') &&
+  tema.includes("bg-[#14100A]") && tema.includes('color: #E8C476;'));
+check('título semibold, meta mono peso 500 e descrição acima do text-xs',
+  tema.includes(':where(h1, h2, h3, h4):not(.font-bold)') &&
+  tema.includes(':where(.font-mono, .font-dalet-mono)') &&
+  tema.includes(':where(p, li, dd).text-xs') &&
+  tema.includes('font-size: 0.8125rem;') &&
+  tema.includes('-webkit-font-smoothing: auto;'));
+/* Contraste dos tokens de tinta suave nos quatro temas, sobre a
+ * superfície e o fundo de cada um: corpo/meta legível de verdade
+ * (>= 7:1), nunca cinza apagado; dourado de texto >= 4,5:1. */
+function luminancia(hex: string): number {
+  const canais = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * canais[0] + 0.7152 * canais[1] + 0.0722 * canais[2];
+}
+function contraste(a: string, b: string): number {
+  const [maior, menor] = [luminancia(a), luminancia(b)].sort((x, y) => y - x);
+  return (maior + 0.05) / (menor + 0.05);
+}
+const TEMAS_FONTES: Array<[string, string, string, string, string]> = [
+  // tema, tinta suave, tinta sutil, superfície, fundo
+  ['Claro', '#394136', '#4A5347', '#FFFFFF', '#F5F5F0'],
+  ['Linho', '#463A2E', '#524334', '#FFF9EC', '#FAF3E3'],
+  ['Escuro', '#DDE2DA', '#B9C2BA', '#1D2320', '#141816'],
+  ['Preto', '#E2DCCB', '#C4BDA9', '#101010', '#000000'],
+];
+check('tinta suave/sutil escura e nítida nos quatro temas (contraste >= 7:1)',
+  TEMAS_FONTES.every(([, suave, sutil, superficie, fundo]) =>
+    tema.includes(`--dalet-ink-muted: ${suave};`) &&
+    tema.includes(`--dalet-ink-subtle: ${sutil};`) &&
+    contraste(suave, superficie) >= 7 && contraste(suave, fundo) >= 7 &&
+    contraste(sutil, superficie) >= 7 && contraste(sutil, fundo) >= 7));
+check('dourado de texto no tom fundo legível (>= 4,5:1) e painel na mesma tinta',
+  contraste('#8B6B2B', '#FFFFFF') >= 4.5 &&
+  contraste('#7A5514', '#FFF9EC') >= 4.5 &&
+  coresPainel.includes("'--dalet-ink-muted': '#394136'") &&
+  coresPainel.includes("'--dalet-ink-muted': '#DDE2DA'"));
+console.log('fontes escuras e nítidas das Genealogias conferidas.');
