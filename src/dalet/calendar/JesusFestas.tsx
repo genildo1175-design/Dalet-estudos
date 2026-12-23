@@ -204,8 +204,7 @@ export function JesusFestas({
             id="tempos-jesus-tabela-titulo"
             className="mt-1 font-serif text-[24px] font-semibold leading-tight text-[#F5EBD0] sm:text-[30px]"
           >
-            {LINHAS_SOMBRA_REALIDADE.length} festas e ritos, {totalConexoes}{' '}
-            conexões com selo
+            Sombra e realidade
           </h3>
           <p className="mt-1.5 text-sm leading-relaxed text-[#C9B98F]">
             Filtre pela natureza da relação para ver só o cumprimento
