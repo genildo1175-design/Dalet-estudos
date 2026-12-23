@@ -43,10 +43,13 @@ function ferramentaSalva(
   ) {
     return null;
   }
+  const alvoSalvo =
+    item.targetModuleId === 'mapas-biblicos'
+      ? 'atlas-biblico'
+      : item.targetModuleId;
   const targetModuleId =
-    typeof item.targetModuleId === 'string' &&
-    moduleIds.has(item.targetModuleId)
-      ? (item.targetModuleId as DaletModuleId)
+    typeof alvoSalvo === 'string' && moduleIds.has(alvoSalvo)
+      ? (alvoSalvo as DaletModuleId)
       : undefined;
   const contextNotes = Array.isArray(item.contextNotes)
     ? item.contextNotes.filter(
@@ -75,9 +78,13 @@ export function sanearUltimaTela(
 ): DaletPageSnapshot | null {
   if (!bruto || typeof bruto !== 'object') return null;
   const item = bruto as Record<string, unknown>;
+  // Mapas Bíblicos foi excluído a pedido de Genildo (23 dez 2026):
+  // tela salva antiga nesse módulo abre no Atlas, sem quebrar.
+  const moduleIdSalvo =
+    item.moduleId === 'mapas-biblicos' ? 'atlas-biblico' : item.moduleId;
   if (
-    typeof item.moduleId !== 'string' ||
-    !moduleIds.has(item.moduleId)
+    typeof moduleIdSalvo !== 'string' ||
+    !moduleIds.has(moduleIdSalvo)
   ) {
     return null;
   }
@@ -87,10 +94,11 @@ export function sanearUltimaTela(
     item.scrollTop > 0
       ? Math.floor(item.scrollTop)
       : 0;
+  const veioDosMapas = item.moduleId === 'mapas-biblicos';
   return {
-    moduleId: item.moduleId as DaletModuleId,
-    navItemId: texto(item.navItemId),
-    destino: lerDestinoSalvo(item.destino),
+    moduleId: moduleIdSalvo as DaletModuleId,
+    navItemId: veioDosMapas ? 'nav-atlas-biblico' : texto(item.navItemId),
+    destino: veioDosMapas ? null : lerDestinoSalvo(item.destino),
     selectedTool: ferramentaSalva(item.selectedTool, moduleIds),
     bottomTabOverride: item.bottomTabOverride === 'eu' ? 'eu' : null,
     scrollTop,
