@@ -1,4 +1,5 @@
 import { abrirPorId, abrirStrong, normalizarBookIdCanonico } from '../core/destinos';
+import { radioLigada } from '../player/radioDalet';
 import { ASSISTANT_PREFILL_KEY } from '../assistant/contracts';
 import {
   lazy,
@@ -1278,6 +1279,7 @@ export default function LeituraBiblicaModule({
     index: number,
     options?: { newSession?: boolean },
   ) => {
+    if (radioLigada()) return;
     if (!isChapterSpeechSupported()) {
       setAudioOpen(true);
       setAudioBarVisible(true);
