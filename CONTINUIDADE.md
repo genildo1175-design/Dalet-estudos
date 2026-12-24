@@ -9544,3 +9544,9 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Publicado:** arte nova 1024×640 no padrão pintura clássica escura/dourada dos autores, rosto conferido contra o retrato de Princeton em domínio público (Henry Augustus Loop após Joseph Badger, via Wikimedia Commons), em `src/assets/images/autores-biblioteca/autor-jonathan-edwards.webp`. Entrou no card de autores da Biblioteca (abre direto a leitura dele), na capa da leitura nos Clássicos da fé e como capa de Edwards na Pregação, no lugar da arte genérica de avivamentos.
 - **Arquivos:** nova imagem acima; alterados `src/dalet/biblioteca/BibliotecaAutores.tsx`, `src/dalet/biblioteca/bibliotecaCapas.ts`, `src/dalet/biblioteca/bibliotecaCapasImagens.ts`, `src/dalet/modules/PregacaoDaletModule.tsx` e este registro. Imagem subiu primeiro pela página do GitHub (commit `e734439`), depois os textos e deploy manual na Vercel, junto da fila banner Ouvir/pregações.
 - App: https://dalet-estudos.vercel.app/
+
+## Rádio: Angels We Have Heard (piano) — publicado (24 dez 2026)
+- Genildo enviou em 24 dez 2026 às 17:02 -03 o MP3 e o link do Incompetech (ISRC USUAN1100891), pedindo colocar na rádio. Licença conferida: "Angels We Have Heard (piano)" Kevin MacLeod (incompetech.com), CC BY 4.0, crédito visível na página da Rádio. Piano, 4 min 4 s, 5.961.054 B.
+- **Publicado:** décima faixa da grade (`public/radio/kevin-macleod-angels-we-have-heard-piano.mp3`), grade pelo relógio, fade contínuo e miniplayer sem mudança de desenho. Publicação aprovada por Genildo às 17:03 -03; áudio subiu primeiro pela página do GitHub (commit `47ef421`), depois os textos e deploy manual na Vercel.
+- **Arquivos:** novo áudio acima; alterados `src/dalet/player/radioDalet.ts`, `scripts/check-radio.ts` e este registro. Sem prova de som/toque nos aparelhos de Genildo: teste dele.
+- App: https://dalet-estudos.vercel.app/
