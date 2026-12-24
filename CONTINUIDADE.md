@@ -9459,3 +9459,9 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **"Que farei para me salvar?"** (`moody-que-farei`): "What Must I Do?" (Atos 16:30), em "The Gospel Awakening" (1877). Original em domínio público via Internet Archive; tradução nossa por IA selada não revisada. 8 partes, 2.483 palavras, cerca de 14 min.
 - **Arquivos:** novos `src/dalet/biblioteca/classicos/moodyPedrasRemovidas.ts` e `moodyQueFarei.ts`; alterados `src/dalet/biblioteca/classicosTextoCompleto.ts`, `scripts/check-biblioteca.ts` e este registro. `npm run check` inteiro verde na preparação; sem prova web/celular de Genildo: leitura, abas e voz são teste dele.
 - App: https://dalet-estudos.vercel.app/
+
+## Player expandido: rolagem e equalizador — publicado (24 dez 2026)
+- Genildo relatou às 11:30 -03 que, com o player aberto em tela cheia/expandido, a barra de rolagem ficava presa e o equalizador não abria. Causa: contêiner fixo com altura fechada e `overflow-hidden` cortava o painel de efeitos abaixo da dobra, sem rolagem própria.
+- **Correção aprovada publicar por Genildo em 24 dez 2026 às 11:32 -03:** camada expandida com rolagem vertical própria (`overflow-y-auto overscroll-contain`), cartão crescendo com o conteúdo (`min-h-full`) e painel de efeitos rolando para dentro da vista ao abrir. Vale para Rádio e Podcast, celular/tablet e PC recuado.
+- **Arquivos:** `src/dalet/player/PlayerDalet.tsx`, `scripts/check-radio.ts`, `scripts/check-podcast.ts` e este registro.
+- App: https://dalet-estudos.vercel.app/
