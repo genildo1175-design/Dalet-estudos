@@ -239,7 +239,7 @@ check('alvos de toque contidos: 40px no celular, chips de 36px na web',
   (atlas.match(/h-\[44px\]/g) ?? []).length >= 4);
 check('prova ligada no npm run check',
   ler('package.json').includes('"linha-tempo": "tsx scripts/check-linha-tempo.ts"') &&
-  ler('package.json').includes('npm run linha-tempo && npm run velocidade && npm run ligacao-paineis && npm run instalavel && npm run podcast && npm run atlas-print && npm run sem-bastidores && npm run lint'));
+  ler('package.json').includes('npm run linha-tempo && npm run velocidade && npm run ligacao-paineis && npm run instalavel && npm run podcast && npm run pregacao && npm run atlas-print && npm run sem-bastidores && npm run lint'));
 check('cerca de fronteiras conhece a pasta isolada',
   ler('scripts/check-fronteiras.mjs').includes("'linha-do-tempo'"));
 
