@@ -9452,3 +9452,10 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Arquivos:** `src/dalet/player/PlayerDalet.tsx`, `scripts/check-radio.ts`, `scripts/check-podcast.ts` e este registro.
 - **Prova:** provas da Rádio/Podcast conferem as nove opções, persistência e ajuste manual; `npm run check` inteiro na preparação. Sem prova de som/toque nos aparelhos de Genildo: teste dele.
 - App: https://dalet-estudos.vercel.app/
+
+## Moody lote 2: os dois sermões restantes em texto completo — publicado (24 dez 2026)
+- Genildo escolheu preparar localmente os dois sermões restantes do Moody em texto completo, mesmo padrão do lote 1, e aprovou publicar em 24 dez 2026 às 10:15 -03. Com isso, os quatro textos do Moody na prateleira ficam completos; resumo mantido como aba Resumo e texto completo ao lado.
+- **"Pedras que precisam ser removidas"** (`moody-pedra-removida`): "Stones to Be Rolled Away" (João 11:39), em "New Sermons, Addresses and Prayers" (1877), páginas 9–15, incluindo a oração final. Original em domínio público via Internet Archive; tradução nossa por IA selada não revisada, nenhuma tradução portuguesa moderna consultada. 7 partes, 2.799 palavras, cerca de 16 min.
+- **"Que farei para me salvar?"** (`moody-que-farei`): "What Must I Do?" (Atos 16:30), em "The Gospel Awakening" (1877). Original em domínio público via Internet Archive; tradução nossa por IA selada não revisada. 8 partes, 2.483 palavras, cerca de 14 min.
+- **Arquivos:** novos `src/dalet/biblioteca/classicos/moodyPedrasRemovidas.ts` e `moodyQueFarei.ts`; alterados `src/dalet/biblioteca/classicosTextoCompleto.ts`, `scripts/check-biblioteca.ts` e este registro. `npm run check` inteiro verde na preparação; sem prova web/celular de Genildo: leitura, abas e voz são teste dele.
+- App: https://dalet-estudos.vercel.app/
