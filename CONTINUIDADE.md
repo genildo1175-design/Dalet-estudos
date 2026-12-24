@@ -9550,3 +9550,9 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Publicado:** décima faixa da grade (`public/radio/kevin-macleod-angels-we-have-heard-piano.mp3`), grade pelo relógio, fade contínuo e miniplayer sem mudança de desenho. Publicação aprovada por Genildo às 17:03 -03; áudio subiu primeiro pela página do GitHub (commit `47ef421`), depois os textos e deploy manual na Vercel.
 - **Arquivos:** novo áudio acima; alterados `src/dalet/player/radioDalet.ts`, `scripts/check-radio.ts` e este registro. Sem prova de som/toque nos aparelhos de Genildo: teste dele.
 - App: https://dalet-estudos.vercel.app/
+
+## Rádio: Brandenburg Concerto No4-1 BWV1049 — publicado (24 dez 2026)
+- Genildo enviou em 24 dez 2026 às 17:17 -03 o MP3 e o link do Incompetech (ISRC USUAN1100303). Licença conferida: "Brandenburg Concerto No4-1 BWV1049" Kevin MacLeod (incompetech.com), CC BY 4.0, crédito visível na página da Rádio junto da outra faixa dele. Clássico de J. S. Bach, 7 min 18 s, 14.156.353 B.
+- **Publicado:** décima primeira faixa da grade (`public/radio/kevin-macleod-brandenburg-no4-1-bwv1049.mp3`), grade pelo relógio, fade contínuo e miniplayer sem mudança de desenho. Publicação aprovada por Genildo às 17:18 -03; áudio subiu primeiro pela página do GitHub (commit `3334d2a`), depois os textos e deploy manual na Vercel.
+- **Arquivos:** novo áudio acima; alterados `src/dalet/player/radioDalet.ts`, `scripts/check-radio.ts` e este registro. Sem prova de som/toque nos aparelhos de Genildo: teste dele.
+- App: https://dalet-estudos.vercel.app/
