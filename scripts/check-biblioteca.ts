@@ -95,7 +95,8 @@ for (const sermao of SERMOES_SPURGEON) {
 
 // Clássicos da fé em texto completo: Murray, "Abide in Christ"
 // completo (31 meditações); Moody lote 1 (23 dez 2026), os dois
-// textos de "Short Talks" (1900) da prateleira, completos.
+// textos de "Short Talks" (1900) da prateleira, completos;
+// Moody lote 2 (24 dez 2026), os dois sermões restantes.
 // Texto monta, palavras reais batem com o metadado e a
 // cobertura declara o que há.
 const CLASSICOS_ESPERADOS: Record<string, { partes: number; cobertura: string }> = {
@@ -110,6 +111,14 @@ const CLASSICOS_ESPERADOS: Record<string, { partes: number; cobertura: string }>
   'moody-sete-andares': {
     partes: 7,
     cobertura: 'Texto completo · Short Talks (1900)',
+  },
+  'moody-pedra-removida': {
+    partes: 7,
+    cobertura: 'Texto completo · New Sermons (1877)',
+  },
+  'moody-que-farei': {
+    partes: 8,
+    cobertura: 'Texto completo · The Gospel Awakening (1877)',
   },
 };
 afirmar(

@@ -8,8 +8,10 @@
  * Importar este registro NÃO baixa texto nenhum.
  *
  * Cobertura honesta: Andrew Murray, "Abide in Christ" (1882),
- * obra completa, as 31 meditações; D. L. Moody, os dois textos
- * de "Short Talks" (1900) da prateleira, completos. O resumo
+ * obra completa, as 31 meditações; D. L. Moody, os quatro
+ * textos da prateleira completos — os dois de "Short Talks"
+ * (1900), "Stones to Be Rolled Away" (1877) e "What Must
+ * I Do?" (1877). O resumo
  * atual fica como aba Resumo; o texto completo entra ao lado,
  * na aba Texto completo.
  *
@@ -74,6 +76,22 @@ export const CLASSICOS_TEXTO_COMPLETO_METAS: ClassicoTextoCompletoMeta[] = [
     credito:
       'D. L. Moody (1837–1899), “The Seven Walks of Ephesians”, em “Short Talks”, edição Fleming H. Revell, 1900. Original em domínio público, texto via Internet Archive. Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada.',
   },
+  {
+    fonteId: 'moody-pedra-removida',
+    cobertura: 'Texto completo · New Sermons (1877)',
+    palavras: 2799,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'D. L. Moody (1837–1899), “Stones to Be Rolled Away”, em “New Sermons, Addresses and Prayers”, 1877, páginas 9–15, incluindo a oração final. Original em domínio público, texto via Internet Archive. Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada.',
+  },
+  {
+    fonteId: 'moody-que-farei',
+    cobertura: 'Texto completo · The Gospel Awakening (1877)',
+    palavras: 2483,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'D. L. Moody (1837–1899), “What Must I Do?”, em “The Gospel Awakening”, 1877. Original em domínio público, texto via Internet Archive. Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada.',
+  },
 ];
 
 const CARREGADORES: Record<
@@ -83,6 +101,8 @@ const CARREGADORES: Record<
   'murray-permanecer-cristo': () => import('./classicos/murrayPermanecer'),
   'moody-bencao-perdao': () => import('./classicos/moodyBencaoPerdao'),
   'moody-sete-andares': () => import('./classicos/moodySeteAndares'),
+  'moody-pedra-removida': () => import('./classicos/moodyPedrasRemovidas'),
+  'moody-que-farei': () => import('./classicos/moodyQueFarei'),
 };
 
 export function metaTextoCompletoClassico(
