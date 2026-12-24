@@ -1,0 +1,83 @@
+/**
+ * Medição e teto de tamanho do build (desempenho, 24 dez 2026).
+ *
+ * Roda no fim do `npm run check`, depois do `npm run build`, e
+ * imprime a medida de cada pedaço vigiado. Se algum passar do
+ * teto, reprova: regressão de peso não passa calada. Subir um
+ * teto é decisão consciente registrada no CONTINUIDADE.md, não
+ * ajuste automático — teto novo sem motivo desfaz a prova.
+ *
+ * Tetos de 24 dez 2026, sobre a medida do dia com folga curta:
+ * entrada 164 KB, Leitor 185 KB (com o índice leve de Nomes),
+ * base de Nomes 712 KB (só baixa no toque num nome ou ao abrir
+ * Nomes/busca), comentários clássicos 352 KB.
+ */
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
+
+const TETOS = [
+  // [rótulo, padrão do arquivo em dist/assets, teto bruto, teto gzip]
+  ['entrada (index)', /^index-[^.]+\.js$/, 180_000, 52_000],
+  ['React (vendor)', /^vendor-react-[^.]+\.js$/, 240_000, 75_000],
+  ['página inicial', /^InicioModule-[^.]+\.js$/, 60_000, 17_000],
+  ['Leitor', /^LeituraBiblicaModule-[^.]+\.js$/, 205_000, 60_000],
+  ['base de Nomes (só no toque)', /^nomesData-[^.]+\.js$/, 760_000, 185_000],
+  ['comentários clássicos', /^classicCommentary-[^.]+\.js$/, 390_000, 135_000],
+  ['CSS da entrada', /^index-[^.]+\.css$/, 265_000, 42_000],
+];
+const TETO_MAIOR_JS = [1_100_000, 300_000];
+const TETO_TOTAL_JS = 9_500_000;
+
+const arquivos = readdirSync('dist/assets');
+const kb = (bytes) => `${(bytes / 1000).toFixed(1)} KB`;
+
+let falhas = 0;
+function medir(rotulo, nome, tetoBruto, tetoGzip) {
+  const caminho = `dist/assets/${nome}`;
+  const bruto = statSync(caminho).size;
+  const gzip = gzipSync(readFileSync(caminho)).length;
+  const estourou = bruto > tetoBruto || gzip > tetoGzip;
+  if (estourou) falhas += 1;
+  console.log(
+    `${estourou ? 'ESTOUROU' : 'ok      '} ${rotulo}: ${kb(bruto)} ` +
+      `(gzip ${kb(gzip)}; teto ${kb(tetoBruto)}/${kb(tetoGzip)}) ${nome}`,
+  );
+}
+
+for (const [rotulo, padrao, tetoBruto, tetoGzip] of TETOS) {
+  const achados = arquivos.filter((nome) => padrao.test(nome));
+  if (achados.length !== 1) {
+    falhas += 1;
+    console.log(
+      `ESTOUROU ${rotulo}: esperava 1 arquivo, achei ${achados.length} (${achados.join(', ') || 'nenhum'})`,
+    );
+    continue;
+  }
+  medir(rotulo, achados[0], tetoBruto, tetoGzip);
+}
+
+const js = arquivos.filter((nome) => nome.endsWith('.js'));
+const maior = js
+  .map((nome) => [nome, statSync(`dist/assets/${nome}`).size])
+  .sort((a, b) => b[1] - a[1])[0];
+medir('maior pedaço JS', maior[0], TETO_MAIOR_JS[0], TETO_MAIOR_JS[1]);
+
+const totalJs = js.reduce(
+  (soma, nome) => soma + statSync(`dist/assets/${nome}`).size,
+  0,
+);
+const totalEstourou = totalJs > TETO_TOTAL_JS;
+if (totalEstourou) falhas += 1;
+console.log(
+  `${totalEstourou ? 'ESTOUROU' : 'ok      '} total JS do build: ${kb(totalJs)} ` +
+    `em ${js.length} pedaços (teto ${kb(TETO_TOTAL_JS)})`,
+);
+
+if (falhas > 0) {
+  console.error(
+    `\n${falhas} teto(s) de tamanho estourado(s). Cortar peso ou, ` +
+      'se o crescimento for decisão, subir o teto registrando o motivo.',
+  );
+  process.exit(1);
+}
+console.log('\nTamanhos dentro dos tetos.');

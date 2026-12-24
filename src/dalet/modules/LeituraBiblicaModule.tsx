@@ -1,4 +1,5 @@
 import { abrirPorId, abrirStrong, normalizarBookIdCanonico } from '../core/destinos';
+import { reconhecerIdNomeNoTexto } from '../nomes/nomesIndiceLeve';
 import { radioLigada } from '../player/radioDalet';
 import { ASSISTANT_PREFILL_KEY } from '../assistant/contracts';
 import {
@@ -208,9 +209,11 @@ const SignificadoSimplesSheet = lazy(() =>
 
 // Verbete completo do dicionário de nomes (redesign DALET | NOMES,
 // 21 dez 2026): tocar num nome reconhecido no texto abre esta
-// folha sobre o capítulo, sem sair do ponto de leitura. Preguiçosa
-// como as outras peças do Leitor; baixa em tempo ocioso para o
-// toque abrir sem espera (com economia de dados, no primeiro toque).
+// folha sobre o capítulo, sem sair do ponto de leitura. O
+// reconhecimento usa o índice leve (nomesIndiceLeve, cerca de
+// 17 KB); a folha e a base completa (cerca de 712 KB) só baixam
+// no toque num nome — nada de pré-carga em tempo ocioso
+// (desempenho, 24 dez 2026).
 const carregarNomeVerbeteSheet = () =>
   import('../nomes/NomeVerbeteCompleto');
 const NomeVerbeteSheet = lazy(() =>
@@ -1088,12 +1091,6 @@ export default function LeituraBiblicaModule({
   useEffect(() => agendarOcioso(() => {
     void carregarBarraAnotacoes().catch(() => undefined);
   }, 3000), []);
-
-  // Dicionário de nomes em tempo ocioso: reconhecer o nome tocado
-  // e abrir o verbete completo sem espera no toque.
-  useEffect(() => agendarOcioso(() => {
-    void carregarNomeVerbeteSheet().catch(() => undefined);
-  }, 3500), []);
 
   // Próximo capítulo em tempo ocioso (20 dez 2026): virar a página
   // — e a leitura contínua por voz — não espera a rede pelo texto
@@ -1976,16 +1973,15 @@ export default function LeituraBiblicaModule({
       });
     };
     if (origemToque === 'palavra') {
-      import('../nomes/nomesData')
-        .then(({ reconhecerNomeNoTexto }) => {
-          const verbete = reconhecerNomeNoTexto(rawWord);
-          if (verbete) {
-            setNomeVerbeteAbertoId(verbete.id);
-          } else {
-            abrirPalavraComoSempre();
-          }
-        })
-        .catch(abrirPalavraComoSempre);
+      // Índice leve, decisão na hora: nome reconhecido abre o
+      // verbete (a base completa baixa só agora, na folha);
+      // palavra comum segue o caminho de sempre sem espera.
+      const nomeId = reconhecerIdNomeNoTexto(rawWord);
+      if (nomeId) {
+        setNomeVerbeteAbertoId(nomeId);
+      } else {
+        abrirPalavraComoSempre();
+      }
       return;
     }
     abrirPalavraComoSempre();

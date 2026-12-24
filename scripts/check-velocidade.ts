@@ -109,6 +109,13 @@ check(
     folhasLeitor.includes('(bookSelectorOpen || seletorJaAbriu)'),
 );
 check(
+  'Leitor reconhece nome pelo índice leve, base de Nomes só no toque',
+  leitor.includes("from '../nomes/nomesIndiceLeve'") &&
+    leitor.includes('reconhecerIdNomeNoTexto(rawWord)') &&
+    !leitor.includes("import('../nomes/nomesData')") &&
+    !leitor.includes('carregarNomeVerbeteSheet().catch'),
+);
+check(
   'próximo capítulo em tempo ocioso, nunca com economia de dados',
   leitor.includes('Próximo capítulo em tempo ocioso') &&
     leitor.includes('agendarOcioso') &&

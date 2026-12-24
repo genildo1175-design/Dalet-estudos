@@ -161,8 +161,8 @@ check(
 );
 check(
   'Fora do Workspace: nome reconhecido segue abrindo o verbete',
-  leitor.includes('reconhecerNomeNoTexto(rawWord)') &&
-    leitor.includes('setNomeVerbeteAbertoId(verbete.id)'),
+  leitor.includes('reconhecerIdNomeNoTexto(rawWord)') &&
+    leitor.includes('setNomeVerbeteAbertoId(nomeId)'),
 );
 check(
   'Ficha da palavra declara quando é de outro versículo',

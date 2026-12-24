@@ -23,6 +23,7 @@ import {
   nomesNoTexto,
   reconhecerNomeNoTexto,
 } from '../src/dalet/nomes/nomesData';
+import { reconhecerIdNomeNoTexto } from '../src/dalet/nomes/nomesIndiceLeve';
 import { BIBLICAL_BOOKS } from '../src/dalet/core/biblicalBooks';
 
 let falhas = 0;
@@ -696,7 +697,25 @@ const listaVersiculos = ler('src/dalet/components/reader/ReaderVerseList.tsx');
 const leitor = ler('src/dalet/modules/LeituraBiblicaModule.tsx');
 check('toque no número Strong distinguido do toque na palavra', listaVersiculos.includes("tocouNumero ? 'numero-strong' : 'palavra'") && listaVersiculos.includes("closest('rt')"));
 check('faixa interlinear segue ficha Strong', listaVersiculos.includes("'numero-strong',\n        ),"));
-check('nome reconhecido abre verbete completo no Leitor', leitor.includes('reconhecerNomeNoTexto(rawWord)') && leitor.includes('setNomeVerbeteAbertoId(verbete.id)'));
+check('nome reconhecido abre verbete completo no Leitor', leitor.includes('reconhecerIdNomeNoTexto(rawWord)') && leitor.includes('setNomeVerbeteAbertoId(nomeId)'));
+check(
+  'Leitor não baixa a base de Nomes inteira sozinho (índice leve, verbete no toque)',
+  leitor.includes("from '../nomes/nomesIndiceLeve'") &&
+    !leitor.includes("import('../nomes/nomesData')") &&
+    !leitor.includes('carregarNomeVerbeteSheet().catch'),
+);
+check(
+  'índice leve equivalente à base, verbete a verbete',
+  NOMES_AMOSTRA.every(
+    (verbete) => reconhecerIdNomeNoTexto(verbete.nomePt) === verbete.id,
+  ) &&
+    reconhecerIdNomeNoTexto('Abraão') === 'abraao' &&
+    reconhecerIdNomeNoTexto('lo') === null &&
+    reconhecerIdNomeNoTexto('lia') === null &&
+    reconhecerIdNomeNoTexto('sara') === null &&
+    reconhecerIdNomeNoTexto('Graça') === null &&
+    reconhecerIdNomeNoTexto('Saulo') === null,
+);
 check('palavra comum e número Strong como sempre', leitor.includes('abrirPalavraComoSempre') && leitor.includes("origemToque === 'palavra'"));
 check('folha do verbete preguiçosa no Leitor', leitor.includes("import('../nomes/NomeVerbeteCompleto')") && leitor.includes('<NomeVerbeteSheet'));
 check('modo de anotações intacto (toque marca, não abre nome)', listaVersiculos.includes('handlers.applyWordAnnotation(verse.number, idx)'));
