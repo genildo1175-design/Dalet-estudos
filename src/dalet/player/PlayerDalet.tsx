@@ -13,7 +13,8 @@ export function PlayerDalet({faixas,indice,aoTrocar,aoVoltar,rotuloVoltar='Volta
  const [tocando,setTocando]=useState(false); const [posicao,setPosicao]=useState(0);
  const [duracao,setDuracao]=useState(faixa.duracaoSegundos); const [repetir,setRepetir]=useState(()=>{try{return localStorage.getItem('dalet-player-repetir-v1')==='1';}catch{return false;}});
  const [aleatorio,setAleatorio]=useState(()=>{try{return localStorage.getItem('dalet-player-aleatorio-v1')==='1';}catch{return false;}}); const [surround,setSurround]=useState(()=>{try{return Number(localStorage.getItem('dalet-player-surround-v1')??0);}catch{return 0;}}); const [crossfade,setCrossfade]=useState(()=>{try{return localStorage.getItem('dalet-player-crossfade-v1')==='1';}catch{return false;}}); const [eq,setEq]=useState<[number,number,number]>(()=>{try{const v=JSON.parse(localStorage.getItem('dalet-player-eq-v1')??'[0,0,0]');return [v[0]??0,v[1]??0,v[2]??0];}catch{return [0,0,0];}}); const cruzandoRef=useRef(false); const proximoRef=useRef<HTMLAudioElement|null>(null);
- const [velocidade,setVelocidade]=useState(1);
+ const [velocidade,setVelocidade]=useState(1); const [telaCheia,setTelaCheia]=useState(false);
+ useEffect(()=>{if(!telaCheia)return;const aoTeclar=(e:KeyboardEvent)=>{if(e.key==='Escape')setTelaCheia(false);};window.addEventListener('keydown',aoTeclar);return()=>window.removeEventListener('keydown',aoTeclar);},[telaCheia]);
  const [volume,setVolume]=useState(()=>{try{const v=Number(localStorage.getItem('dalet-player-volume-v1')??1);return Number.isFinite(v)?Math.min(1,Math.max(0,v)):1;}catch{return 1;}}); const volumeRef=useRef(volume); volumeRef.current=volume; const volumeAnteriorRef=useRef(volume>0?volume:1);
  const mudarVolume=(v:number)=>{const novo=Math.min(1,Math.max(0,v));setVolume(novo);volumeRef.current=novo;if(novo>0)volumeAnteriorRef.current=novo;try{localStorage.setItem('dalet-player-volume-v1',String(novo));}catch{/* sem armazenamento */}if(!cruzandoRef.current&&audioRef.current)audioRef.current.volume=novo;};
  const alternarMudo=()=>mudarVolume(volume>0?0:volumeAnteriorRef.current||1);
@@ -32,7 +33,7 @@ export function PlayerDalet({faixas,indice,aoTrocar,aoVoltar,rotuloVoltar='Volta
  const iniciarCrossfade=()=>{if(cruzandoRef.current||faixas.length<2)return;const a=audioRef.current;const prox=proximoRef.current;if(!a||!prox)return;cruzandoRef.current=true;const destino=destinoProxima();prox.src=faixas[destino].audioSrc;prox.playbackRate=velocidade;prox.volume=0;void prox.play().catch(()=>undefined);const inicio=Date.now();const passo=()=>{if(!cruzandoRef.current)return;const t=Math.min(1,(Date.now()-inicio)/5000);a.volume=Math.cos(t*Math.PI/2)*volumeRef.current;prox.volume=Math.sin(t*Math.PI/2)*volumeRef.current;if(t<1){requestAnimationFrame(passo);}else{a.pause();a.volume=volumeRef.current;prox.volume=volumeRef.current;cruzandoRef.current=false;audioRef.current=prox;proximoRef.current=a;aoTrocar(destino);}};requestAnimationFrame(passo);};
  const btn="flex h-11 w-11 items-center justify-center rounded-full border border-black/15 text-lg transition hover:bg-black/5";
  const ativo="bg-[#1d3a24] text-[#f3e9c8] border-transparent";
- return(<div className="overflow-hidden rounded-3xl border border-black/10 bg-[#14100a] text-[#f7f0d8] shadow-lg">
+ return(<div className={telaCheia?'fixed inset-0 z-[70] bg-[#14100a] lg:left-[224px] lg:top-[92px] lg:bg-black/20 lg:p-6':''} role={telaCheia?'dialog':undefined} aria-modal={telaCheia||undefined} aria-label={telaCheia?`Player em tela cheia: ${faixa.titulo}`:undefined}><div className={`flex flex-col overflow-hidden border border-black/10 bg-[#14100a] text-[#f7f0d8] shadow-lg ${telaCheia?'h-full w-full rounded-none lg:mx-auto lg:max-w-[1440px] lg:rounded-3xl':'rounded-3xl'}`}>
   <audio ref={audioRef} src={faixa.audioSrc} preload="metadata" loop={repetir}
    onPlay={e=>{if(e.currentTarget===audioRef.current){setTocando(true);aoTocar?.(true);}}} onPause={e=>{if(e.currentTarget===audioRef.current){setTocando(false);aoTocar?.(false);}}}
    onEnded={e=>{if(e.currentTarget===audioRef.current&&!repetir&&!cruzandoRef.current)proxima();}}
@@ -43,10 +44,11 @@ export function PlayerDalet({faixas,indice,aoTrocar,aoVoltar,rotuloVoltar='Volta
    onEnded={e=>{if(e.currentTarget===audioRef.current&&!repetir&&!cruzandoRef.current)proxima();}}
    onLoadedMetadata={e=>{if(e.currentTarget===audioRef.current&&Number.isFinite(e.currentTarget.duration))setDuracao(e.currentTarget.duration);e.currentTarget.playbackRate=velocidade;}}
    onTimeUpdate={e=>{if(e.currentTarget!==audioRef.current)return;const s=e.currentTarget.currentTime;if(Math.floor(s)!==Math.floor(posicao))setPosicao(s);aoProgresso?.(s);if(crossfade&&!repetir&&duracao>10&&s>=duracao-5)iniciarCrossfade();}} />
-  <div className="relative">
-   {faixa.capa?<img src={faixa.capa} alt={faixa.capaAlt??''} className="aspect-[16/10] w-full object-cover" loading="lazy"/>:
-   <div className="flex aspect-[16/10] w-full items-center justify-center bg-gradient-to-br from-[#1d3a24] via-[#14100a] to-[#8a6d2f]" aria-hidden="true"><span className="dalet-serif text-[120px] leading-none text-[#f3e9c8]">ד</span></div>}
+  <div className={`relative ${telaCheia?'min-h-0 flex-1':''}`}>
+   {faixa.capa?<img src={faixa.capa} alt={faixa.capaAlt??''} className={telaCheia?'h-full w-full object-cover':'aspect-[16/10] w-full object-cover'} loading="lazy"/>:
+   <div className={`flex w-full items-center justify-center ${telaCheia?'h-full':'aspect-[16/10]'} bg-gradient-to-br from-[#1d3a24] via-[#14100a] to-[#8a6d2f]`} aria-hidden="true"><span className="dalet-serif text-[120px] leading-none text-[#f3e9c8]">ד</span></div>}
    {aoVoltar?<button type="button" onClick={aoVoltar} aria-label={rotuloVoltar} className="absolute left-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-black/55 text-xl text-white">‹</button>:null}
+   <button type="button" onClick={()=>setTelaCheia(!telaCheia)} aria-label={telaCheia?'Recolher player':'Tela cheia do player'} aria-pressed={telaCheia} className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-black/55 text-lg text-white">{telaCheia?'⤡':'⛶'}</button>
   </div>
   <div className="px-4 pb-4 pt-3 sm:px-5">
    <h3 className="dalet-serif truncate text-2xl font-semibold leading-tight">{faixa.titulo}</h3>
@@ -71,7 +73,7 @@ export function PlayerDalet({faixas,indice,aoTrocar,aoVoltar,rotuloVoltar='Volta
     <label className="flex w-full max-w-[220px] items-center gap-2 text-xs">Volume<input type="range" min={0} max={100} step={1} value={Math.round(volume*100)} onChange={e=>mudarVolume(Number(e.target.value)/100)} aria-label="Volume do player" className="w-full accent-[#c9a84c]"/><span className="w-10 tabular-nums">{Math.round(volume*100)}%</span></label>
    </div>
    <div className="mt-3 grid grid-cols-3 gap-3 text-center text-xs">{(['Grave','Médio','Agudo'] as const).map((nome,i)=>(<label key={nome} className="flex flex-col gap-1">{nome}<input type="range" min={-12} max={12} step={1} value={eq[i]} onChange={e=>mudarEq(i,Number(e.target.value))} aria-label={`Equalizador ${nome}`} className="w-full accent-[#c9a84c]"/><span className="tabular-nums">{eq[i]>0?'+':''}{eq[i]} dB</span></label>))}</div>
-  </div></div>);
+  </div></div></div>);
 }
 export function ListaFaixas({faixas,indice,aoEscolher}:{faixas:FaixaPlayer[];indice:number;aoEscolher:(i:number)=>void}){
  return(<ol className="divide-y divide-black/10 overflow-hidden rounded-2xl border border-black/10 bg-white/60">

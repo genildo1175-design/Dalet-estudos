@@ -74,7 +74,7 @@ check('Palavra de hoje com arte à direita e véu escuro', inicio.includes('inse
 check('título real do episódio na inicial', inicio.includes('O grande amor de Deus pelos homens'));
 check('vitrine leva ao módulo do podcast', inicio.includes("onNavigateModule('podcast-dalet', abrirItemBiblioteca(episodio.id))"));
 check('selo honesto na vitrine', inicio.includes('Narração por IA · Tradução por IA · não revisada'));
-check('sumário da inicial aponta ao podcast', inicio.includes("{ rotulo: 'Podcast', alvo: 'inicio-podcast' }"));
+check('sumário da inicial aponta ao Ouvir', inicio.includes("{ rotulo: 'Ouvir', alvo: 'inicio-ouvir' }"));
 
 check('fundo musical desligado por padrão, escolha salva',
   pagina.includes('dalet-podcast-fundo-musical-v1') && pagina.includes('useState(false)'));
@@ -92,5 +92,7 @@ if (falhas > 0) {
   process.exit(1);
 }
 console.log('check-podcast: dois episódios conferidos.');
-check('player só compacto, sem banner nem tela cheia, com volume salvo', !readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('dalet-player-expandido-v1') && !readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('dalet-player-tela-v1') && !readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('modoTela') && readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('dalet-player-volume-v1') && readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('Volume do player') && readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('Hall 2') && readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('crossfade'));
+check('player compacto com tela cheia responsiva e volume salvo', !readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('dalet-player-expandido-v1') && !readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('dalet-player-tela-v1') && !readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('modoTela') && readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('dalet-player-volume-v1') && readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('Volume do player') && readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('Hall 2') && readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('crossfade'));
+check('tela cheia completa no celular/tablet e recuada no PC', (()=>{const t=readFileSync('src/dalet/player/PlayerDalet.tsx','utf8');return t.includes('fixed inset-0')&&t.includes('lg:left-[224px]')&&t.includes('lg:top-[92px]')&&t.includes('lg:p-6')&&t.includes('lg:max-w-[1440px]')&&t.includes('Tela cheia do player')&&t.includes('Escape');})());
+check('banner Ouvir na inicial com escolha', (()=>{const t=readFileSync('src/dalet/modules/InicioModule.tsx','utf8');return t.includes('id="inicio-ouvir"')&&t.includes('Rádio, Pregação e Podcast')&&t.includes("onNavigateModule('radio-dalet')")&&t.includes("onNavigateModule('podcast-dalet')")&&t.includes('Nenhuma pregação aqui ainda.');})());
 check('fade cruzado 5s e aleatorio salvo', (()=>{const t=readFileSync('src/dalet/player/PlayerDalet.tsx','utf8');return t.includes('/5000')&&t.includes('duracao-5')&&t.includes('destinoProxima')&&t.includes('dalet-player-aleatorio-v1');})());

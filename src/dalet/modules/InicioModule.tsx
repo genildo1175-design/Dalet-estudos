@@ -6,7 +6,7 @@ import {
 } from 'react';
 import {
   ArrowRight, BookMarked, BookOpen, Compass, Flame, Headphones,
-  ChevronLeft, ChevronRight, History, Languages, NotebookPen, Search, Sparkles, Star,
+  ChevronLeft, ChevronRight, History, Languages, NotebookPen, Radio, Search, Sparkles, Star,
 } from 'lucide-react';
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
 import { loadStudyNotes } from '../notes/studyNotesStore';
@@ -395,6 +395,8 @@ export default function InicioModule({
   const [wordsError, setWordsError] = useState(false);
   const [dailyText, setDailyText] = useState<string | null>(null);
   const [storyOpen, setStoryOpen] = useState(false);
+  const [escolhaOuvirAberta, setEscolhaOuvirAberta] = useState(false);
+  const [pregacaoAviso, setPregacaoAviso] = useState(false);
   // Progresso salvo de cada episódio, para a vitrine do podcast
   // mostrar onde a pessoa parou (23 dez 2026).
   const [progressoPodcast] = useState<Record<string, number>>(() => {
@@ -614,7 +616,7 @@ export default function InicioModule({
         { rotulo: 'Palavras no original', alvo: 'inicio-descobrir' },
         { rotulo: 'Dicionário Strong', alvo: 'inicio-strong' },
         { rotulo: 'Bíblia Interlinear', alvo: 'inicio-interlinear' },
-        { rotulo: 'Podcast', alvo: 'inicio-podcast' },
+        { rotulo: 'Ouvir', alvo: 'inicio-ouvir' },
       ];
 
 
@@ -753,6 +755,38 @@ export default function InicioModule({
             escuro/dourado, cena à direita e texto à esquerda —
             o recorte da capa quadrada cortava a cena. Toque leva
             ao episódio exato. Entrada do menu continua única. */}
+        {!simples && (
+        <section id="inicio-ouvir" aria-label="Ouvir" className="scroll-mt-28 space-y-4">
+          <h2 className={sectionTitle}>Ouvir</h2>
+          <button type="button" onClick={() => { setPregacaoAviso(false); setEscolhaOuvirAberta(true); }} aria-haspopup="dialog" aria-label="Rádio Dalet: escolher Rádio, Pregação ou Podcast" className="dalet-home-vivid-card relative w-full overflow-hidden rounded-[1.75rem] p-5 sm:p-8 text-left text-white cursor-pointer" style={{ background: 'linear-gradient(100deg,#10281A,#1D3A24 55%,#3A2E10)' }}>
+            <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.6)' }}>
+              <span className="flex items-center gap-2 text-[12px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]"><Radio className="w-[18px] h-[18px]" /> Rádio Dalet</span>
+              <span className="dalet-home-serif block text-[1.5rem] sm:text-3xl font-semibold mt-2 leading-tight">Rádio, Pregação e Podcast</span>
+              <span className="block text-[14px] text-white/90 mt-2 max-w-xl">Toque para escolher o que ouvir.</span>
+              <span className="inline-flex mt-5 min-h-[46px] items-center gap-2.5 rounded-full bg-[#F2C94C] px-6 text-[15px] font-bold text-[#173F1B] shadow-lg"><Headphones className="w-[18px] h-[18px]" /> Escolher</span>
+            </span>
+          </button>
+          {escolhaOuvirAberta && (
+            <div className="fixed inset-0 z-[70] flex items-end justify-center bg-black/55 p-0 sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label="Escolher o que ouvir">
+              <div className="w-full max-w-lg rounded-t-[1.75rem] bg-[#14100a] p-5 text-[#f7f0d8] shadow-2xl sm:rounded-[1.75rem] sm:p-6">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="text-[12px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]">Rádio Dalet</p>
+                    <h3 className="dalet-home-serif text-2xl font-semibold mt-1">O que você quer ouvir?</h3>
+                  </div>
+                  <button type="button" onClick={() => setEscolhaOuvirAberta(false)} aria-label="Fechar escolha" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/25 text-xl">×</button>
+                </div>
+                <div className="mt-5 grid gap-3">
+                  <button type="button" onClick={() => onNavigateModule('radio-dalet')} className="flex min-h-[56px] items-center gap-3 rounded-2xl border border-white/20 px-4 text-left font-semibold hover:bg-white/10"><Radio className="w-5 h-5 text-[#F2C94C]" /> Rádio</button>
+                  <button type="button" onClick={() => setPregacaoAviso(true)} aria-expanded={pregacaoAviso} className="flex min-h-[56px] items-center gap-3 rounded-2xl border border-white/20 px-4 text-left font-semibold hover:bg-white/10"><BookOpen className="w-5 h-5 text-[#F2C94C]" /> Pregação</button>
+                  {pregacaoAviso && <p className="px-1 text-sm text-[#d8c99a]">Nenhuma pregação aqui ainda.</p>}
+                  <button type="button" onClick={() => onNavigateModule('podcast-dalet')} className="flex min-h-[56px] items-center gap-3 rounded-2xl border border-white/20 px-4 text-left font-semibold hover:bg-white/10"><Headphones className="w-5 h-5 text-[#F2C94C]" /> Podcast</button>
+                </div>
+              </div>
+            </div>
+          )}
+        </section>
+        )}
         {!simples && (
         <section id="inicio-podcast" aria-label="Podcast" className="scroll-mt-28 space-y-4">
           <h2 className={sectionTitle}>Podcast</h2>
