@@ -9416,3 +9416,9 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - Genildo pediu e aprovou publicar em 23 dez 2026 às 21:37 -03: botão de expandir só com símbolo; três tamanhos (compacto, tipo banner dentro da workspace nas margens dos outros banners sem cobrir menu lateral nem topbar, e tela inteira); fade opcional entre faixas; surround para fone e caixa em Room, Hall 1 e Hall 2; equalizador Grave/Médio/Agudo. Tudo no player modular fora do core, valendo para Rádio e Podcast, estados salvos no aparelho.
 - **Arquivos:** `src/dalet/player/PlayerDalet.tsx`, provas em `scripts/check-radio.ts` e `scripts/check-podcast.ts`, e este registro. `npm run check` inteiro verde localmente na preparação. Sem prova de som/fade/surround/equalizador/tamanhos nos aparelhos de Genildo: teste dele. No fade pode haver micro-pausa na troca final da faixa.
 - App: https://dalet-estudos.vercel.app/
+
+## Rádio Dalet com cinco faixas — publicado (23 dez 2026)
+
+- Genildo mandou três MP3 de Sascha Ende (ende.app, CC BY 4.0 com crédito visível) e autorizou colocar na rádio se ainda não estivessem: "Ride On, Shining Glory" (cantada, 5min10), "Amazing Grace" instrumental (6min, gravação diferente da USAF já na grade) e "Emotional Piano" (2min48). Grade com cinco faixas aprovada e publicada por Genildo; três áudios subiram pelo GitHub no navegador (commit 5a722c1), textos em seguida, deploy manual na Vercel.
+- **Arquivos:** `public/radio/sascha-ende-ride-on-shining-glory.mp3`, `public/radio/sascha-ende-amazing-grace.mp3`, `public/radio/sascha-ende-emotional-piano.mp3`, `src/dalet/modules/RadioDaletModule.tsx`, `scripts/check-radio.ts` e este registro.
+- App: https://dalet-estudos.vercel.app/
