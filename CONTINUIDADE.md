@@ -9410,3 +9410,9 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - Genildo aprovou publicar a rádio com “Amazing Grace” também, em 23 dez 2026 às 20:29 -03. Grade com “O Come All Ye Faithful” (Scott Buckley, CC BY 4.0) e “Amazing Grace” (United States Air Force Band Strolling Strings, cordas, 2 min 5 s, domínio público via Wikimedia Commons), anterior/próxima trocando entre as duas, lista compacta e créditos visíveis.
 - **Arquivos:** áudio `public/radio/amazing-grace-usaf-band.mp3` subiu primeiro pela página do GitHub; textos `src/dalet/modules/RadioDaletModule.tsx`, `scripts/check-radio.ts` e este registro. `npm run check` inteiro verde localmente na preparação. Sem prova de som/toque/anterior-próxima na web/celular de Genildo: teste dele.
 - App: https://dalet-estudos.vercel.app/
+
+## Ajustes do player: tamanhos, fade, surround e equalizador (23 dez 2026)
+
+- Genildo pediu e aprovou publicar em 23 dez 2026 às 21:37 -03: botão de expandir só com símbolo; três tamanhos (compacto, tipo banner dentro da workspace nas margens dos outros banners sem cobrir menu lateral nem topbar, e tela inteira); fade opcional entre faixas; surround para fone e caixa em Room, Hall 1 e Hall 2; equalizador Grave/Médio/Agudo. Tudo no player modular fora do core, valendo para Rádio e Podcast, estados salvos no aparelho.
+- **Arquivos:** `src/dalet/player/PlayerDalet.tsx`, provas em `scripts/check-radio.ts` e `scripts/check-podcast.ts`, e este registro. `npm run check` inteiro verde localmente na preparação. Sem prova de som/fade/surround/equalizador/tamanhos nos aparelhos de Genildo: teste dele. No fade pode haver micro-pausa na troca final da faixa.
+- App: https://dalet-estudos.vercel.app/
