@@ -31,12 +31,13 @@ export const FAIXAS_RADIO: FaixaRadio[] = [
   { id: 'hymnus-a-patre-unigenite', titulo: 'Hymnus - A Patre unigenite', artista: 'Sascha Ende · coral', audioSrc: '/radio/sascha-ende-hymnus-a-patre-unigenite.mp3', duracaoSegundos: 229 },
   { id: 'hallelujah-sascha-ende', titulo: 'Hallelujah', artista: 'Sascha Ende · coral gospel', audioSrc: '/radio/sascha-ende-hallelujah.mp3', duracaoSegundos: 135 },
   { id: 'flying-angels-2025', titulo: 'Flying Angels 2025', artista: 'Sascha Ende · orquestra e coral', audioSrc: '/radio/sascha-ende-flying-angels-2025.mp3', duracaoSegundos: 206 },
+  { id: 'lift-me-up-sweet-jesus', titulo: 'Lift me up, sweet Jesus', artista: 'Sascha Ende · voz e coral gospel', audioSrc: '/radio/sascha-ende-lift-me-up-sweet-jesus.mp3', duracaoSegundos: 207 },
 ];
 
 export const CREDITOS_RADIO = [
   "'O Come All Ye Faithful' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
   "'Amazing Grace' — United States Air Force Band Strolling Strings, domínio público, via Wikimedia Commons.",
-  "'Ride On, Shining Glory', 'Amazing Grace', 'Emotional Piano', 'Hymnus - A Patre unigenite', 'Hallelujah' e 'Flying Angels 2025' by Sascha Ende - released under CC-BY 4.0. ende.app",
+  "'Ride On, Shining Glory', 'Amazing Grace', 'Emotional Piano', 'Hymnus - A Patre unigenite', 'Hallelujah', 'Flying Angels 2025' e 'Lift me up, sweet Jesus' by Sascha Ende - released under CC-BY 4.0. ende.app",
 ];
 
 export const EVENTO_RADIO_LIGOU = 'dalet-radio-ligou';

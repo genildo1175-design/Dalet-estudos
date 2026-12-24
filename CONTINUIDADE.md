@@ -9519,3 +9519,9 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Publicado com aprovação de Genildo:** oitava faixa da grade (`public/radio/sascha-ende-flying-angels-2025.mp3`), na fila depois da sexta (Hymnus) e da sétima (Hallelujah). Grade pelo relógio, fade contínuo e miniplayer sem mudança de desenho. Áudios subiram primeiro pela página do GitHub, depois os textos e deploy manual na Vercel. Grade com 8 faixas.
 - **Arquivos:** novo áudio acima; alterados `src/dalet/player/radioDalet.ts`, `scripts/check-radio.ts` e este registro. Sem prova de som/toque nos aparelhos de Genildo: teste dele.
 - App: https://dalet-estudos.vercel.app/
+
+## Rádio: Lift me up, sweet Jesus (Sascha Ende) — publicado (24 dez 2026)
+- Genildo enviou em 24 dez 2026 às 15:36 -03 o MP3 baixado por ele do ende.app (https://ende.app/en/song/13168-lift-me-up-sweet-jesus). Licença conferida nos metadados do arquivo e na página: "Lift me up, sweet Jesus" by Sascha Ende, CC BY 4.0, crédito visível na página da Rádio junto das outras faixas dele. Gospel cantado com voz e coral, 3 min 27 s, 8.308.416 B.
+- **Publicado com aprovação de Genildo em 24 dez 2026 às 15:37 -03:** nona faixa da grade (`public/radio/sascha-ende-lift-me-up-sweet-jesus.mp3`), grade pelo relógio, fade contínuo e miniplayer sem mudança de desenho. Áudio subiu primeiro pela página do GitHub (commit `0b0a6c0`), depois os textos e deploy manual na Vercel. Grade com 9 faixas.
+- **Arquivos:** novo áudio acima; alterados `src/dalet/player/radioDalet.ts`, `scripts/check-radio.ts` e este registro. Sem prova de som/toque nos aparelhos de Genildo: teste dele.
+- App: https://dalet-estudos.vercel.app/

@@ -1,5 +1,5 @@
 /**
- * Prova da Rádio Dalet (oito faixas, 24 dez 2026).
+ * Prova da Rádio Dalet (nove faixas, 24 dez 2026).
  * Confere registro único, página no padrão Genealogias,
  * grade pelo relógio, crédito CC BY visível, áudio presente
  * e entrada única no menu Ouvir.
@@ -24,7 +24,7 @@ const motor = readFileSync('src/dalet/player/radioDalet.ts', 'utf8');
 const mini = readFileSync('src/dalet/player/RadioMiniPlayer.tsx', 'utf8');
 check('página no padrão Genealogias (SumarioRevista)', pagina.includes('SumarioRevista'));
 check('manchete DALET | RÁDIO', pagina.includes('DALET | RÁDIO'));
-check('oito faixas na grade', motor.includes('O Come All Ye Faithful') && motor.includes('Amazing Grace') && motor.includes('Ride On, Shining Glory') && motor.includes('Emotional Piano') && motor.includes('Hymnus - A Patre unigenite') && motor.includes('Hallelujah') && motor.includes('Flying Angels 2025'));
+check('nove faixas na grade', motor.includes('O Come All Ye Faithful') && motor.includes('Amazing Grace') && motor.includes('Ride On, Shining Glory') && motor.includes('Emotional Piano') && motor.includes('Hymnus - A Patre unigenite') && motor.includes('Hallelujah') && motor.includes('Flying Angels 2025') && motor.includes('Lift me up, sweet Jesus'));
 check('crédito Sascha Ende CC BY visível', motor.includes('Sascha Ende') && motor.includes('ende.app'));
 check('crédito USAF domínio público visível', motor.includes('United States Air Force Band') && motor.includes('domínio público') && motor.includes('Wikimedia Commons'));
 check('crédito Scott Buckley CC BY visível',
@@ -69,4 +69,4 @@ if (falhas > 0) {
   console.error(`check-radio: ${falhas} falha(s)`);
   process.exit(1);
 }
-console.log('check-radio: Rádio Dalet com sete faixas conferida.');
+console.log('check-radio: Rádio Dalet com nove faixas conferida.');
