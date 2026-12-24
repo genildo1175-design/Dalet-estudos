@@ -1,56 +1,24 @@
-import { useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import { SumarioRevista } from '../ui/SumarioRevista';
-import { ListaFaixas, PlayerDalet, type FaixaPlayer } from '../player/PlayerDalet';
+import {
+  CREDITOS_RADIO,
+  FAIXAS_RADIO,
+  assinarRadio,
+  estadoRadio,
+  ligarRadio,
+  pararRadio,
+} from '../player/radioDalet';
 import type { DaletModuleProps } from '../types/navigation';
 
-/** Rádio Dalet: hinos instrumentais. Scott Buckley CC BY 4.0 e
- * banda da Força Aérea dos EUA, domínio público, créditos visíveis.
- * Player modular fora do core. */
-const FAIXAS: FaixaPlayer[] = [
-  {
-    id: 'o-come-all-ye-faithful',
-    titulo: 'O Come All Ye Faithful',
-    artista: 'Scott Buckley · instrumental',
-    audioSrc: '/radio/scott-buckley-o-come-all-ye-faithful.mp3',
-    duracaoSegundos: 146,
-  },
-  {
-    id: 'amazing-grace-usaf-band',
-    titulo: 'Amazing Grace',
-    artista: 'Banda da Força Aérea dos EUA · cordas',
-    audioSrc: '/radio/amazing-grace-usaf-band.mp3',
-    duracaoSegundos: 125,
-  },
-  {
-    id: 'ride-on-shining-glory',
-    titulo: 'Ride On, Shining Glory',
-    artista: 'Sascha Ende',
-    audioSrc: '/radio/sascha-ende-ride-on-shining-glory.mp3',
-    duracaoSegundos: 310,
-  },
-  {
-    id: 'amazing-grace-sascha-ende',
-    titulo: 'Amazing Grace',
-    artista: 'Sascha Ende · instrumental',
-    audioSrc: '/radio/sascha-ende-amazing-grace.mp3',
-    duracaoSegundos: 360,
-  },
-  {
-    id: 'emotional-piano',
-    titulo: 'Emotional Piano',
-    artista: 'Sascha Ende · piano',
-    audioSrc: '/radio/sascha-ende-emotional-piano.mp3',
-    duracaoSegundos: 168,
-  },
-];
-const CREDITOS = [
-  "'O Come All Ye Faithful' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
-  "'Amazing Grace' — United States Air Force Band Strolling Strings, domínio público, via Wikimedia Commons.",
-  "'Ride On, Shining Glory', 'Amazing Grace' e 'Emotional Piano' by Sascha Ende - released under CC-BY 4.0. ende.app",
-];
-
+/**
+ * Rádio Dalet (redesenho de 24 dez 2026): rádio de verdade. Ligar
+ * toca já, no ponto da grade, no miniplayer do canto que persiste
+ * entre telas. Sem player grande, sem adiantar/atrasar. Esta página
+ * guarda a grade e os créditos.
+ */
 export default function RadioDaletModule({ onNavigateModule }: DaletModuleProps) {
-  const [indice, setIndice] = useState(0);
+  const estado = useSyncExternalStore(assinarRadio, estadoRadio, estadoRadio);
+  const faixa = FAIXAS_RADIO[estado.indice];
   return (
     <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-5 lg:px-6">
       <SumarioRevista rotulo="DALET | RÁDIO" titulo="DALET | RÁDIO"
@@ -58,19 +26,45 @@ export default function RadioDaletModule({ onNavigateModule }: DaletModuleProps)
         itens={[{ id: 'radio-agora', rotulo: 'Tocando agora' }, { id: 'radio-grade', rotulo: 'Grade' }, { id: 'radio-credito', rotulo: 'Crédito e licença' }]} />
       <section id="radio-agora" className="mx-auto max-w-2xl py-6">
         <h2 className="dalet-serif text-3xl font-semibold">Tocando agora</h2>
-        <div className="mt-4">
-          <PlayerDalet faixas={FAIXAS} indice={indice} aoTrocar={setIndice}
-            aoVoltar={() => onNavigateModule('inicio')} rotuloVoltar="Voltar ao início" />
-        </div>
-        <p className="mt-3 text-sm">A seguir: {FAIXAS[(indice + 1) % FAIXAS.length].titulo}</p>
+        {estado.ligada ? (
+          <>
+            <p className="mt-3 text-lg font-semibold">{faixa.titulo}</p>
+            <p className="text-sm">{faixa.artista}</p>
+            <button type="button" onClick={pararRadio}
+              className="mt-4 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#173F1B] px-6 font-bold text-white cursor-pointer">
+              Parar a rádio
+            </button>
+          </>
+        ) : (
+          <button type="button" onClick={ligarRadio}
+            className="mt-4 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#173F1B] px-6 font-bold text-white cursor-pointer">
+            Ligar a rádio
+          </button>
+        )}
+        <button type="button" onClick={() => onNavigateModule('inicio')}
+          className="ml-3 mt-4 inline-flex min-h-[48px] items-center rounded-full border border-black/20 px-5 font-semibold cursor-pointer">
+          Voltar ao início
+        </button>
       </section>
       <section id="radio-grade" className="mx-auto max-w-2xl border-t border-black/10 py-6">
         <h2 className="dalet-serif text-3xl font-semibold">Grade</h2>
-        <div className="mt-3"><ListaFaixas faixas={FAIXAS} indice={indice} aoEscolher={setIndice} /></div>
+        <ul className="mt-3 divide-y divide-black/10">
+          {FAIXAS_RADIO.map((item, i) => (
+            <li key={item.id} className="flex items-baseline justify-between gap-3 py-2.5">
+              <span className={estado.ligada && i === estado.indice ? 'font-bold' : ''}>
+                {item.titulo}
+                <span className="block text-sm font-normal">{item.artista}</span>
+              </span>
+              {estado.ligada && i === estado.indice && (
+                <span className="shrink-0 text-sm font-semibold">Tocando</span>
+              )}
+            </li>
+          ))}
+        </ul>
       </section>
       <section id="radio-credito" className="mx-auto max-w-2xl border-t border-black/10 py-6">
         <h2 className="dalet-serif text-3xl font-semibold">Crédito e licença</h2>
-        {CREDITOS.map((credito) => (
+        {CREDITOS_RADIO.map((credito) => (
           <p key={credito} className="mt-2 text-[15px] leading-relaxed">{credito}</p>
         ))}
         <p className="mt-2 text-sm"><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="underline">Licença CC BY 4.0</a></p>
