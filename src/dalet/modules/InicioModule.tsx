@@ -74,6 +74,7 @@ import cartaoPodcastMoody from '../../assets/images/podcast/cartao-moody-perdao-
 // Fábrica (não um lazy único) para "Tentar novamente" baixar de novo
 // após uma falha, em vez de repetir o erro guardado do lazy.
 const criarQuizBiblico = () => lazy(() => import('../components/QuizBiblico'));
+import { ligarRadio } from '../player/radioDalet';
 
 // História da Palavra de hoje sob demanda: só baixa ao tocar para
 // abrir (20 dez 2026); a inicial não paga o pedaço na abertura.
@@ -776,7 +777,7 @@ export default function InicioModule({
                   <button type="button" onClick={() => setEscolhaOuvirAberta(false)} aria-label="Fechar escolha" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/25 text-xl">×</button>
                 </div>
                 <div className="mt-5 grid gap-3">
-                  <button type="button" onClick={() => onNavigateModule('radio-dalet')} className="flex min-h-[56px] items-center gap-3 rounded-2xl border border-white/20 px-4 text-left font-semibold hover:bg-white/10"><Radio className="w-5 h-5 text-[#F2C94C]" /> Rádio</button>
+                  <button type="button" onClick={() => { ligarRadio(); setEscolhaOuvirAberta(false); }} className="flex min-h-[56px] items-center gap-3 rounded-2xl border border-white/20 px-4 text-left font-semibold hover:bg-white/10"><Radio className="w-5 h-5 text-[#F2C94C]" /> Rádio</button>
                   <button type="button" onClick={() => onNavigateModule('pregacao-dalet')} className="flex min-h-[56px] items-center gap-3 rounded-2xl border border-white/20 px-4 text-left font-semibold hover:bg-white/10"><BookOpen className="w-5 h-5 text-[#F2C94C]" /> Pregação</button>
                   <button type="button" onClick={() => onNavigateModule('podcast-dalet')} className="flex min-h-[56px] items-center gap-3 rounded-2xl border border-white/20 px-4 text-left font-semibold hover:bg-white/10"><Headphones className="w-5 h-5 text-[#F2C94C]" /> Podcast</button>
                 </div>
