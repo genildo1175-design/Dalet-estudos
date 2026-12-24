@@ -39,6 +39,7 @@ export type DaletModuleId =
   | 'sistema-visual'
   | 'podcast-dalet'
   | 'radio-dalet'
+  | 'pregacao-dalet'
   | 'biblioteca-modulos';
 
 export interface DaletToolItem {

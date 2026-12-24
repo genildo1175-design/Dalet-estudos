@@ -101,6 +101,18 @@ export const DALET_MODULES: DaletModuleDefinition[] = [
     component: lazy(() => import('../modules/RadioDaletModule')),
   },
   {
+    id: 'pregacao-dalet',
+    label: 'Pregação',
+    shortLabel: 'Pregação',
+    group: 'instrumentos',
+    description: 'Pregações clássicas em texto completo, com narração e progresso salvo no aparelho.',
+    iconName: 'headphones',
+    supportsContextPanel: false,
+    modos: ['estudo'],
+    defaultContextTitle: 'Pregação',
+    component: lazy(() => import('../modules/PregacaoDaletModule')),
+  },
+  {
     id: 'pesquisa-avancada',
     label: 'Pesquisa Avançada',
     shortLabel: 'Pesquisa',

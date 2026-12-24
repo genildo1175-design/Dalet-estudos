@@ -343,6 +343,14 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
         description: 'Leituras narradas dos clássicos da fé, para ouvir com a Bíblia aberta.',
       },
       {
+        id: 'nav-pregacao',
+        label: 'Pregação',
+        iconName: 'headphones',
+        targetModuleId: 'pregacao-dalet',
+        categoryLabel: 'Ouvir',
+        description: 'Pregações clássicas em texto completo, para ouvir e ler.',
+      },
+      {
         id: 'nav-radio',
         label: 'Rádio Dalet',
         iconName: 'headphones',
