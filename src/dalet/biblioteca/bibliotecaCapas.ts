@@ -167,6 +167,11 @@ export const BIBLIOTECA_ARTES: Record<string, BibliotecaArte> = {
     19,
     true,
   ),
+  'autor-jonathan-edwards': autorGerado(
+    'autor-jonathan-edwards',
+    'Jonathan Edwards com o livro, diante do púlpito',
+    50,
+  ),
   'autor-orville-nave': autorSemRetrato(
     'autor-orville-nave',
     'Orville J. Nave organizando o estudo temático da Bíblia',
@@ -319,6 +324,7 @@ export const ARTE_POR_CHAVE: Record<string, string> = {
   'autor:Orville J. Nave': 'autor-orville-nave',
   'autor:R. A. Torrey': 'autor-r-a-torrey',
   'autor:C. H. Mackintosh': 'autor-c-h-mackintosh',
+  'autor:Jonathan Edwards': 'autor-jonathan-edwards',
   'colecao:classicos': 'classicos-da-fe',
   'colecao:livros': 'conheca-cada-livro',
   'colecao:personagens': 'personagens',

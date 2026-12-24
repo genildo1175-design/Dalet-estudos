@@ -22,6 +22,7 @@ import imgMurray from '../../assets/images/autores-biblioteca/autor-andrew-murra
 import imgMackintosh from '../../assets/images/autores-biblioteca/autor-c-h-mackintosh.webp';
 import imgNave from '../../assets/images/autores-biblioteca/autor-orville-nave.webp';
 import imgEaston from '../../assets/images/autores-biblioteca/autor-m-g-easton.webp';
+import imgEdwards from '../../assets/images/autores-biblioteca/autor-jonathan-edwards.webp';
 import imgPatriarcas from '../../assets/images/genealogias/capa-abraao-patriarcas.webp';
 import imgProfetas from '../../assets/images/linha-do-tempo/era-profetas.webp';
 import imgReis from '../../assets/images/genealogias/capa-reis-israel-juda.webp';
@@ -58,6 +59,7 @@ const IMAGEM_GERADA_POR_ID: Record<string, string> = {
   'autor-c-h-mackintosh': imgMackintosh,
   'autor-orville-nave': imgNave,
   'autor-m-g-easton': imgEaston,
+  'autor-jonathan-edwards': imgEdwards,
   'personagens-patriarcas': imgPatriarcas,
   'personagens-profetas': imgProfetas,
   'personagens-reis': imgReis,

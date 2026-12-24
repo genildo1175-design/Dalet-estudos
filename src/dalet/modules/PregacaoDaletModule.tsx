@@ -4,14 +4,14 @@ import { PlayerDalet, type FaixaPlayer } from '../player/PlayerDalet';
 import { abrirVersiculo } from '../core/destinos';
 import type { DaletModuleProps } from '../types/navigation';
 import type { PartePregacao } from '../pregacao/edwardsPecadores';
-import capaEdwards from '../../assets/images/linha-do-tempo/evento-avivamentos.webp';
+import capaEdwards from '../../assets/images/autores-biblioteca/autor-jonathan-edwards.webp';
 import capaSpurgeon from '../../assets/images/autores-biblioteca/autor-charles-spurgeon.webp';
 
 /**
  * Pregação do Dalet (24 dez 2026). Pregações clássicas em
  * texto completo, tradução nossa por IA selada não revisada
  * do original em domínio público, com narração por IA no
- * player modular da casa: Jonathan Edwards, "Pecadores nas
+ * player modular da casa, só com voz masculina brasileira adulta e ritmo de pregação: Jonathan Edwards, "Pecadores nas
  * mãos de um Deus irado" (1741), e Charles H. Spurgeon,
  * "Luz — natural e espiritual" (sermão nº 660, 1865), cujo
  * mesmo texto está nos Sermões de Spurgeon da Biblioteca.
@@ -47,8 +47,8 @@ const PREGACOES: Pregacao[] = [
     id: 'edwards-pecadores',
     titulo: 'Pecadores nas mãos de um Deus irado',
     artista: 'Jonathan Edwards · Enfield, 8 de julho de 1741',
-    audioSrc: '/pregacao/edwards-pecadores-maos-deus-irado.mp3',
-    duracaoSegundos: 3058,
+    audioSrc: '/pregacao/edwards-pecadores-maos-deus-irado-v2.mp3',
+    duracaoSegundos: 3166,
     capa: capaEdwards,
     capaAlt:
       'Ilustração: pregador do século XVIII falando a uma multidão ao ar livre, pintura clássica verde e dourada',
@@ -87,8 +87,8 @@ const PREGACOES: Pregacao[] = [
     id: 'spurgeon-luz',
     titulo: 'Luz — natural e espiritual',
     artista: 'Charles H. Spurgeon · sermão nº 660, 12 de novembro de 1865',
-    audioSrc: '/pregacao/spurgeon-luz-natural-espiritual.mp3',
-    duracaoSegundos: 3013,
+    audioSrc: '/pregacao/spurgeon-luz-natural-espiritual-v2.mp3',
+    duracaoSegundos: 3396,
     capa: capaSpurgeon,
     capaAlt:
       'Ilustração: Charles H. Spurgeon em seu púlpito, pintura clássica verde e dourada',

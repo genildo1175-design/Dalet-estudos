@@ -45,7 +45,7 @@ check('observação presente', paragrafos.some((p) => p.includes('senão o mero 
 check('aplicação presente', paragrafos.some((p) => p.includes('despertar as pessoas não convertidas')));
 check('termina na nota final', paragrafos[paragrafos.length - 1].includes('Uma cidade na vizinhança'));
 
-const audio = 'public/pregacao/edwards-pecadores-maos-deus-irado.mp3';
+const audio = 'public/pregacao/edwards-pecadores-maos-deus-irado-v2.mp3';
 check('áudio da pregação presente', existsSync(audio));
 check('áudio leve para o celular (menos de 25 MB)',
   existsSync(audio) && statSync(audio).size < 25 * 1024 * 1024);
@@ -66,11 +66,12 @@ check('texto de Spurgeon com mais de 7.500 palavras', palavrasSpurgeon > 7500);
 check('Spurgeon começa no texto-base', paragrafosSpurgeon[0].includes('No princípio, Deus criou os céus e a terra'));
 check('Spurgeon: decreto divino presente', paragrafosSpurgeon.some((p) => p.includes('educação') && p.includes('criação')));
 check('Spurgeon termina na nota da porção lida', paragrafosSpurgeon[paragrafosSpurgeon.length - 1].includes('Porção da Escritura lida antes do sermão'));
-const audioSpurgeon = 'public/pregacao/spurgeon-luz-natural-espiritual.mp3';
+const audioSpurgeon = 'public/pregacao/spurgeon-luz-natural-espiritual-v2.mp3';
 check('áudio de Spurgeon presente', existsSync(audioSpurgeon));
 check('áudio de Spurgeon leve para o celular (menos de 25 MB)',
   existsSync(audioSpurgeon) && statSync(audioSpurgeon).size < 25 * 1024 * 1024);
-check('escolha entre as duas pregações na página', pagina.includes('Escolher a pregação') && pagina.includes('spurgeon-luz-natural-espiritual.mp3'));
+check('áudios versionados em voz masculina', pagina.includes('edwards-pecadores-maos-deus-irado-v2.mp3') && pagina.includes('spurgeon-luz-natural-espiritual-v2.mp3') && pagina.includes('duracaoSegundos: 3166') && pagina.includes('duracaoSegundos: 3396'));
+check('escolha entre as duas pregações na página', pagina.includes('Escolher a pregação') && pagina.includes('spurgeon-luz-natural-espiritual-v2.mp3'));
 const adaptador = readFileSync('src/dalet/biblioteca/bibliotecaAdaptadores.ts', 'utf8');
 check('Sermões de Spurgeon reaproveita o texto da Pregação', adaptador.includes("import('../pregacao/spurgeonLuz')"));
 

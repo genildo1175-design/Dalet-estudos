@@ -7,6 +7,7 @@ import imgMurray from '../../assets/images/autores-biblioteca/autor-andrew-murra
 import imgNave from '../../assets/images/autores-biblioteca/autor-orville-nave.webp';
 import imgEaston from '../../assets/images/autores-biblioteca/autor-m-g-easton.webp';
 import imgMackintosh from '../../assets/images/autores-biblioteca/autor-c-h-mackintosh.webp';
+import imgEdwards from '../../assets/images/autores-biblioteca/autor-jonathan-edwards.webp';
 import type { BibliotecaColecaoId, BibliotecaItem } from './bibliotecaTipos';
 
 /**
@@ -15,7 +16,8 @@ import type { BibliotecaColecaoId, BibliotecaItem } from './bibliotecaTipos';
  * para o Dalet no estilo escuro/dourado, com rosto conferido contra
  * retratos em domínio público (Wesley: Romney; Spurgeon: Melville;
  * Moody, Finney, Torrey, Murray e Mackintosh: fotos/gravuras
- * antigas em domínio público). Nave e Easton não têm retrato livre
+ * antigas em domínio público); Edwards: retrato de Princeton
+ * (Loop após Badger), também em domínio público. Nave e Easton não têm retrato livre
  * conhecido: cena de trabalho sem rosto definido, sem inventar.
  * Cada card leva às leituras reais do autor; contagem calculada dos
  * itens, nunca número fixo.
@@ -98,6 +100,16 @@ export const AUTORES_BIBLIOTECA: AutorBiblioteca[] = [
     imagem: imgMackintosh,
     colecaoId: 'mackintosh',
     contar: (itens) => itens.filter((i) => i.colecaoId === 'mackintosh').length,
+  },
+  {
+    nome: 'Jonathan Edwards',
+    anos: '1703–1758 · Nova Inglaterra',
+    chamada: 'Pecadores nas mãos de um Deus irado, em texto completo.',
+    imagem: imgEdwards,
+    colecaoId: 'classicos',
+    filtro: 'Jonathan Edwards',
+    itemDireto: true,
+    contar: classicosDe('Jonathan Edwards'),
   },
   {
     nome: 'Orville J. Nave',
