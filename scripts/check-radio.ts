@@ -49,4 +49,4 @@ if (falhas > 0) {
   process.exit(1);
 }
 console.log('check-radio: Rádio Dalet com duas faixas conferida.');
-check('player expandir e recolher com estado salvo', readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('dalet-player-expandido-v1') && readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('Expandir tela do player'));
+check('player expandir e recolher com estado salvo', readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('dalet-player-expandido-v1') && readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('dalet-player-tela-v1') && readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('Hall 2') && readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('crossfade'));
