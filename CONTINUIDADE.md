@@ -9525,3 +9525,22 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Publicado com aprovação de Genildo em 24 dez 2026 às 15:37 -03:** nona faixa da grade (`public/radio/sascha-ende-lift-me-up-sweet-jesus.mp3`), grade pelo relógio, fade contínuo e miniplayer sem mudança de desenho. Áudio subiu primeiro pela página do GitHub (commit `0b0a6c0`), depois os textos e deploy manual na Vercel. Grade com 9 faixas.
 - **Arquivos:** novo áudio acima; alterados `src/dalet/player/radioDalet.ts`, `scripts/check-radio.ts` e este registro. Sem prova de som/toque nos aparelhos de Genildo: teste dele.
 - App: https://dalet-estudos.vercel.app/
+
+## Banner Ouvir com imagem, sem cartões duplicados — publicado (24 dez 2026)
+- Genildo apontou em 24 dez 2026 às 15:46 -03 que o banner Ouvir da inicial não tinha imagem e que os dois cartões de podcast logo abaixo repetiam a mesma entrada. Amostra aprovada por ele às 15:50 -03 para aplicar sem publicar e publicação aprovada às 15:51 -03.
+- **Publicado:** imagem nova em alta resolução (2048×1024, padrão pintura clássica verde/dourado: rádio antigo com ondas douradas, Bíblia aberta no púlpito, microfone e fone) em `src/assets/images/inicio-ouvir-radio-pregacao-podcast-v1.webp`, véu escuro à esquerda para o título e as três escolhas visíveis no banner (Rádio · Pregação · Podcast), mantendo a folha de escolha ao tocar. Saíram da inicial a seção Podcast e os dois cartões Murray/Moody, com o estado de progresso da vitrine; os episódios continuam dentro de Podcast, com progresso salvo lá. Depois do banner Ouvir, a inicial segue direto para Palavra de hoje. Uma entrada por função.
+- **Arquivos:** novo `src/assets/images/inicio-ouvir-radio-pregacao-podcast-v1.webp`; alterados `src/dalet/modules/InicioModule.tsx`, `scripts/check-podcast.ts` e este registro. Imagem subiu primeiro pela página do GitHub (commit `e2cf14c`), depois os textos e deploy manual na Vercel.
+- App: https://dalet-estudos.vercel.app/
+
+## Pregações só em voz masculina — publicado (24 dez 2026)
+- Genildo determinou em 24 dez 2026 às 15:52 -03 que o Podcast mantém voz masculina e feminina, mas a Pregação deve ter só voz masculina adulta, encorpada e com intensidade eloquente de quem prega para convencer. Amostra curta de Edwards aprovada por ele às 15:54 -03 e publicação aprovada às 16:02 -03.
+- **Narração refeita e publicada:** Edwards, “Pecadores nas mãos de um Deus irado”, 52 min 46 s, `public/pregacao/edwards-pecadores-maos-deus-irado-v2.mp3` (22.165.503 B, 56 kbps mono); Spurgeon, “Luz — natural e espiritual”, 56 min 36 s, `public/pregacao/spurgeon-luz-natural-espiritual-v2.mp3` (23.773.767 B, 56 kbps mono). Nomes versionados para vencer cache. Textos completos, títulos das partes e selo falado “Narração por IA. Tradução por IA, não revisada.” incluídos; selo na tela mantido.
+- **Podcast intacto:** nenhuma alteração nos episódios nem nas duas vozes do Podcast.
+- **Arquivos:** novos os dois áudios v2 acima; alterados `src/dalet/modules/PregacaoDaletModule.tsx`, `scripts/check-pregacao.ts` e este registro. Áudios subiram primeiro pela página do GitHub (commits `8e2598c` e `3280d96`), depois os textos e deploy manual na Vercel.
+- App: https://dalet-estudos.vercel.app/
+
+## Imagem de Jonathan Edwards — publicado (24 dez 2026)
+- Genildo apontou em 24 dez 2026 às 16:09 -03 que faltava a imagem de Jonathan Edwards nos Clássicos da fé. Amostra aprovada por ele às 16:12 -03 para aplicar sem publicar e publicação aprovada às 16:14 -03, junto da fila banner Ouvir/pregações.
+- **Publicado:** arte nova 1024×640 no padrão pintura clássica escura/dourada dos autores, rosto conferido contra o retrato de Princeton em domínio público (Henry Augustus Loop após Joseph Badger, via Wikimedia Commons), em `src/assets/images/autores-biblioteca/autor-jonathan-edwards.webp`. Entrou no card de autores da Biblioteca (abre direto a leitura dele), na capa da leitura nos Clássicos da fé e como capa de Edwards na Pregação, no lugar da arte genérica de avivamentos.
+- **Arquivos:** nova imagem acima; alterados `src/dalet/biblioteca/BibliotecaAutores.tsx`, `src/dalet/biblioteca/bibliotecaCapas.ts`, `src/dalet/biblioteca/bibliotecaCapasImagens.ts`, `src/dalet/modules/PregacaoDaletModule.tsx` e este registro. Imagem subiu primeiro pela página do GitHub (commit `e734439`), depois os textos e deploy manual na Vercel, junto da fila banner Ouvir/pregações.
+- App: https://dalet-estudos.vercel.app/
