@@ -21,10 +21,32 @@ const FAIXAS: FaixaPlayer[] = [
     audioSrc: '/radio/amazing-grace-usaf-band.mp3',
     duracaoSegundos: 125,
   },
+  {
+    id: 'ride-on-shining-glory',
+    titulo: 'Ride On, Shining Glory',
+    artista: 'Sascha Ende',
+    audioSrc: '/radio/sascha-ende-ride-on-shining-glory.mp3',
+    duracaoSegundos: 310,
+  },
+  {
+    id: 'amazing-grace-sascha-ende',
+    titulo: 'Amazing Grace',
+    artista: 'Sascha Ende · instrumental',
+    audioSrc: '/radio/sascha-ende-amazing-grace.mp3',
+    duracaoSegundos: 360,
+  },
+  {
+    id: 'emotional-piano',
+    titulo: 'Emotional Piano',
+    artista: 'Sascha Ende · piano',
+    audioSrc: '/radio/sascha-ende-emotional-piano.mp3',
+    duracaoSegundos: 168,
+  },
 ];
 const CREDITOS = [
   "'O Come All Ye Faithful' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
   "'Amazing Grace' — United States Air Force Band Strolling Strings, domínio público, via Wikimedia Commons.",
+  "'Ride On, Shining Glory', 'Amazing Grace' e 'Emotional Piano' by Sascha Ende - released under CC-BY 4.0. ende.app",
 ];
 
 export default function RadioDaletModule({ onNavigateModule }: DaletModuleProps) {
