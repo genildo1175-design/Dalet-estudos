@@ -9445,3 +9445,10 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Preparado sobre a `main` publicada `d1353fa` e aprovado publicar por Genildo em 24 dez 2026 às 02:19 -03:** no PC o player expandido começa abaixo da topbar e da barra de sumário (`lg:top-[168px]`), sem cobrir o sumário. Ícone de controles deslizantes sem texto visível abre/fecha o painel de efeitos com Grave/Médio/Agudo, Surround Room/Hall 1/Hall 2 e velocidade do Podcast; na tela principal ficam transporte, volume e o ícone. Botão de fade saiu e o fade cruzado contínuo de 5 segundos fica sempre ligado. Capa mais baixa (`21/9` no compacto, altura limitada no expandido) e painel fechado reduzem a altura do player.
 - **Arquivos:** `src/dalet/player/PlayerDalet.tsx`, `scripts/check-radio.ts`, `scripts/check-podcast.ts` e este registro.
 - App: https://dalet-estudos.vercel.app/
+
+## Predefinições do equalizador do player — publicado (24 dez 2026)
+- Genildo pediu dentro do equalizador do player as opções Acústico, Clássico, Dance, Pop, Hip Hop, Flat, Jazz, Rock e Speaker. Preparado sobre a `main` publicada `c36489c` e aprovado publicar por Genildo em 24 dez 2026 às 02:32 -03.
+- **Entrou:** nove predefinições no painel de efeitos do player modular da Rádio/Podcast, ajustando Grave/Médio/Agudo de uma vez dentro da faixa existente de −12 a +12 dB. Escolha e valores salvos no aparelho (`dalet-player-eq-preset-v1` e `dalet-player-eq-v1`); ajuste manual continua disponível e marca a escolha como Personalizado. Surround, volume, fade contínuo, aleatório e demais controles preservados.
+- **Arquivos:** `src/dalet/player/PlayerDalet.tsx`, `scripts/check-radio.ts`, `scripts/check-podcast.ts` e este registro.
+- **Prova:** provas da Rádio/Podcast conferem as nove opções, persistência e ajuste manual; `npm run check` inteiro na preparação. Sem prova de som/toque nos aparelhos de Genildo: teste dele.
+- App: https://dalet-estudos.vercel.app/
