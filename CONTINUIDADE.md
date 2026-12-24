@@ -9439,3 +9439,9 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Arquivos:** `src/dalet/player/PlayerDalet.tsx`, `src/dalet/modules/InicioModule.tsx`, `scripts/check-radio.ts`, `scripts/check-podcast.ts` e este registro. Amostra declarada fora do repositório em `~/workspace/amostra-player-ouvir-2026-12-24.html`.
 - **Prova:** provas da Rádio/Podcast e lint verdes na preparação; `npm run check` inteiro registrado no relatório da etapa. Sem prova visual/som/toque nos aparelhos de Genildo: teste dele.
 - App: https://dalet-estudos.vercel.app/
+
+## Player: sumário visível, ícone de equalizador e altura menor — publicado (24 dez 2026)
+- Genildo mandou print do PC: a barra de sumário ficou atrás do player expandido; pediu ícone só de equalizador/efeitos sem nomes abrindo painel com Grave/Médio/Agudo e Surround, tirar o botão de fade da tela, tela principal só com volume e player mais baixo com a linha da faixa mais para baixo.
+- **Preparado sobre a `main` publicada `d1353fa` e aprovado publicar por Genildo em 24 dez 2026 às 02:19 -03:** no PC o player expandido começa abaixo da topbar e da barra de sumário (`lg:top-[168px]`), sem cobrir o sumário. Ícone de controles deslizantes sem texto visível abre/fecha o painel de efeitos com Grave/Médio/Agudo, Surround Room/Hall 1/Hall 2 e velocidade do Podcast; na tela principal ficam transporte, volume e o ícone. Botão de fade saiu e o fade cruzado contínuo de 5 segundos fica sempre ligado. Capa mais baixa (`21/9` no compacto, altura limitada no expandido) e painel fechado reduzem a altura do player.
+- **Arquivos:** `src/dalet/player/PlayerDalet.tsx`, `scripts/check-radio.ts`, `scripts/check-podcast.ts` e este registro.
+- App: https://dalet-estudos.vercel.app/
