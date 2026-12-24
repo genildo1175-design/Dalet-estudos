@@ -9423,3 +9423,5 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Arquivos:** `public/radio/sascha-ende-ride-on-shining-glory.mp3`, `public/radio/sascha-ende-amazing-grace.mp3`, `public/radio/sascha-ende-emotional-piano.mp3`, `src/dalet/modules/RadioDaletModule.tsx`, `scripts/check-radio.ts` e este registro.
 - App: https://dalet-estudos.vercel.app/
 - **Fade cruzado de 5 segundos e aleatório — publicado (23 dez 2026):** Genildo aprovou publicar às 23:28 -03. com Fade ligado, nos 5 segundos finais a próxima faixa começa baixinho e cresce enquanto a atual termina; aleatório vale também no fade e fica salvo no aparelho, igual ao repetir.
+
+- 23 dez 2026: player mais leve e fade contínuo sem reinício, aprovado por Genildo às 23:41 -03 — troca de elementos sem parar a faixa que entra, segundo áudio sem pré-carga, posição atualizada 1×/s, EQ/surround nas duas faixas. Player já é preguiçoso e fora do core; não carrega na inicial. Sem prova de som/rolagem nos aparelhos de Genildo: teste dele.
