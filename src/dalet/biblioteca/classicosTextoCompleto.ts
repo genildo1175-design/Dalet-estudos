@@ -11,7 +11,9 @@
  * obra completa, as 31 meditações; D. L. Moody, os quatro
  * textos da prateleira completos — os dois de "Short Talks"
  * (1900), "Stones to Be Rolled Away" (1877) e "What Must
- * I Do?" (1877). O resumo
+ * I Do?" (1877); Jonathan Edwards, "Pecadores nas mãos de um
+ * Deus irado" (1741), reaproveitando o texto da Pregação sem
+ * duplicar. O resumo
  * atual fica como aba Resumo; o texto completo entra ao lado,
  * na aba Texto completo.
  *
@@ -92,6 +94,14 @@ export const CLASSICOS_TEXTO_COMPLETO_METAS: ClassicoTextoCompletoMeta[] = [
     credito:
       'D. L. Moody (1837–1899), “What Must I Do?”, em “The Gospel Awakening”, 1877. Original em domínio público, texto via Internet Archive. Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada.',
   },
+  {
+    fonteId: 'edwards-pecadores-maos',
+    cobertura: 'Texto completo · Enfield, 1741',
+    palavras: 6913,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'Jonathan Edwards (1703–1758), “Sinners in the Hands of an Angry God”, pregado em Enfield, Connecticut, em 8 de julho de 1741, sobre Deuteronômio 32:35. Original em domínio público, transcrição conferida em jonathan-edwards.org. Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada. O mesmo texto está na seção Pregação, com narração.',
+  },
 ];
 
 const CARREGADORES: Record<
@@ -103,6 +113,8 @@ const CARREGADORES: Record<
   'moody-sete-andares': () => import('./classicos/moodySeteAndares'),
   'moody-pedra-removida': () => import('./classicos/moodyPedrasRemovidas'),
   'moody-que-farei': () => import('./classicos/moodyQueFarei'),
+  'edwards-pecadores-maos': () =>
+    import('./classicos/edwardsPecadoresClassico'),
 };
 
 export function metaTextoCompletoClassico(

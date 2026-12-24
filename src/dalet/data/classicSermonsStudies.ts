@@ -10,6 +10,9 @@
  *   sermões; CCEL, edição Jackson 1872, domínio público).
  * - D. L. Moody (1837–1899), sermões e "Short Talks" (1900; texto
  *   integral no Internet Archive, domínio público).
+ * - Jonathan Edwards (1703–1758), "Sinners in the Hands of an
+ *   Angry God" (1741; original em domínio público, transcrição
+ *   conferida em jonathan-edwards.org).
  * - Charles G. Finney (1792–1875), "Lectures on Revivals of
  *   Religion" (1835; CCEL / Internet Archive, domínio público).
  * - R. A. Torrey (1856–1928), "What the Bible Teaches" (1898;
@@ -259,6 +262,28 @@ export const CLASSIC_SERMON_OUTLINES: ClassicContentItem[] = [
     conclusionPt:
       'Não adie a resposta. Quem crê em Cristo recebe perdão, paz e vida nova — hoje.',
     supportRefs: ['Atos 16:30–34', 'João 3:16', 'Romanos 10:9–10', 'Efésios 2:8'],
+  },
+  {
+    id: 'edwards-pecadores-maos',
+    kind: 'esboco',
+    titlePt: 'Pecadores nas mãos de um Deus irado',
+    originalTitle: 'Sinners in the Hands of an Angry God (1741)',
+    author: 'Jonathan Edwards',
+    authorYears: '1703–1758',
+    work: 'Sermão pregado em Enfield, 8 de julho de 1741',
+    reference: 'Deuteronômio 32:35',
+    bookId: 'deu', chapter: 32, verse: 35,
+    theme: 'Ira de Deus e arrependimento',
+    introPt:
+      'O sermão mais famoso do Grande Despertamento: nada mantém o pecador fora do inferno senão o mero prazer de Deus. Edwards mostra o perigo de quem está fora de Cristo — e termina com a porta da misericórdia aberta.',
+    pointsPt: [
+      'I. O texto — "o seu pé escorregará no tempo devido": o ímpio anda em terreno escorregadio, exposto a cair a qualquer momento.',
+      'II. A observação — não há nada que mantenha os homens ímpios fora do inferno senão o mero prazer de Deus, provado em dez considerações.',
+      'III. A aplicação — despertar os não convertidos: fuja da ira vindoura enquanto Cristo mantém aberta a porta da misericórdia.',
+    ],
+    conclusionPt:
+      'A mão que sustenta hoje pode soltar amanhã. Não adie: fuja para Cristo enquanto a porta está aberta.',
+    supportRefs: ['Deuteronômio 32:35', 'Salmo 73:18–19', 'João 3:18', 'Lucas 13:7'],
   },
   {
     id: 'finney-oracao-prevalecente',

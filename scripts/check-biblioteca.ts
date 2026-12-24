@@ -120,6 +120,10 @@ const CLASSICOS_ESPERADOS: Record<string, { partes: number; cobertura: string }>
     partes: 8,
     cobertura: 'Texto completo · The Gospel Awakening (1877)',
   },
+  'edwards-pecadores-maos': {
+    partes: 7,
+    cobertura: 'Texto completo · Enfield, 1741',
+  },
 };
 afirmar(
   CLASSICOS_TEXTO_COMPLETO_METAS.length ===
@@ -161,7 +165,8 @@ for (const meta of CLASSICOS_TEXTO_COMPLETO_METAS) {
   afirmar(
     meta.selo.includes('não revisada') &&
       meta.credito.includes('domínio público') &&
-      meta.credito.includes('Internet Archive'),
+      (meta.credito.includes('Internet Archive') ||
+        meta.credito.includes('jonathan-edwards.org')),
     `selo e crédito: ${meta.fonteId}`,
   );
 }
