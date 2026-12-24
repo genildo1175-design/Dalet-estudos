@@ -129,6 +129,13 @@ async function leituraSermao(item: BibliotecaItem): Promise<BibliotecaLeitura | 
   if (!meta) return null;
   const texto = await carregarTextoSermao(meta.id);
   if (!texto) return null;
+  // Texto completo ao lado do Resumo, reaproveitando o mesmo
+  // arquivo da seção Pregação, sem duplicar (Spurgeon, Luz).
+  const completo = meta.completoPalavras
+    ? await import('../pregacao/spurgeonLuz')
+        .then((m) => m.SPURGEON_LUZ_PARTES)
+        .catch(() => null)
+    : null;
   return {
     abertura: texto.abertura,
     partes: texto.partes.map((parte) => ({
@@ -139,8 +146,22 @@ async function leituraSermao(item: BibliotecaItem): Promise<BibliotecaLeitura | 
         ? referenciasDe(parte.referencias)
         : undefined,
     })),
-    conclusao: `${texto.conclusao}\n\nFonte: C. H. Spurgeon, “${meta.tituloOriginal}”, sermão nº ${meta.numero}, pregado em ${meta.pregadoEm}. Original em domínio público consultado em ${meta.fonteUrl}. Leitura em resumo traduzido; não é o sermão integral.`,
+    conclusao: `${texto.conclusao}\n\nFonte: C. H. Spurgeon, “${meta.tituloOriginal}”, sermão nº ${meta.numero}, pregado em ${meta.pregadoEm}. Original em domínio público consultado em ${meta.fonteUrl}. ${meta.completoPalavras ? 'Resumo traduzido; o sermão integral está na aba Texto completo.' : 'Leitura em resumo traduzido; não é o sermão integral.'}`,
     referencias: referenciasDe([meta.referencia, ...meta.supportRefs]),
+    textoCompleto: completo
+      ? {
+          cobertura: 'Texto completo · sermão nº 660, 1865',
+          selo: 'Tradução por IA · não revisada',
+          credito:
+            'Charles H. Spurgeon (1834–1892), “Light—Natural and Spiritual”, sermão nº 660, pregado em Bayswater, Londres, em 12 de novembro de 1865, sobre Gênesis 1:1–5. Original em domínio público, conferido no CCEL. Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada. O mesmo texto está na seção Pregação, com narração.',
+          abertura: '',
+          partes: completo.map((parte) => ({
+            titulo: parte.titulo,
+            paragrafos: parte.paragrafos,
+          })),
+          conclusao: '',
+        }
+      : undefined,
   };
 }
 
