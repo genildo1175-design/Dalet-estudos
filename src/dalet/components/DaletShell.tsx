@@ -23,6 +23,7 @@ import { DaletBottomNav, type DaletBottomTabId } from './DaletBottomNav';
 import { DaletNavigationMenu } from './DaletNavigationMenu';
 import { WorkspaceHeader } from './WorkspaceHeader';
 import { ReaderMusic } from './ReaderMusic';
+import { RadioMiniPlayer } from '../player/RadioMiniPlayer';
 // Folha do Descobrir sob demanda: ela arrasta os comentários clássicos
 // inteiros e as introduções dos livros, que só precisam carregar na
 // primeira abertura de uma passagem, nunca no pacote inicial.
@@ -567,6 +568,8 @@ export function DaletShell() {
 
       {/* Música da leitura no shell: continua entre telas. */}
       <ReaderMusic />
+      {/* Rádio no canto: persiste entre telas até o usuário parar. */}
+      <RadioMiniPlayer aoAbrirRadio={() => handleNavigateModule('radio-dalet')} />
 
       <DaletBottomNav
         activeModuleId={activeModuleId}

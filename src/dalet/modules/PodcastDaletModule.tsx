@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { SumarioRevista } from '../ui/SumarioRevista';
 import { ListaFaixas, PlayerDalet, type FaixaPlayer } from '../player/PlayerDalet';
+import { EVENTO_RADIO_LIGOU, radioLigada } from '../player/radioDalet';
 import { abrirVersiculo } from '../core/destinos';
 import type { DaletModuleProps } from '../types/navigation';
 import capaMoody from '../../assets/images/podcast/cartao-moody-perdao-v2.webp';
@@ -171,12 +172,17 @@ function FundoMusical({ episodioTocando }: { episodioTocando: boolean }) {
     const audio = audioRef.current;
     if (!audio) return;
     audio.volume = VOLUME_FUNDO;
-    if (ligado && episodioTocando) {
+    if (ligado && episodioTocando && !radioLigada()) {
       void audio.play().catch(() => undefined);
     } else {
       audio.pause();
     }
   }, [ligado, episodioTocando, faixaId]);
+  useEffect(() => {
+    const parar = () => audioRef.current?.pause();
+    window.addEventListener(EVENTO_RADIO_LIGOU, parar);
+    return () => window.removeEventListener(EVENTO_RADIO_LIGOU, parar);
+  }, []);
 
   return (
     <div className="mt-6 rounded-2xl border border-black/10 bg-white/60 p-4 shadow-sm">
