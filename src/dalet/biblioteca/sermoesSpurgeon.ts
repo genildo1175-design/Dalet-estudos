@@ -22,6 +22,8 @@ export interface SermaoSpurgeonMeta {
   testamento: 'Antigo Testamento' | 'Novo Testamento';
   supportRefs: string[];
   fonteUrl: string;
+  /** Palavras do texto completo, quando já traduzido integralmente. */
+  completoPalavras?: number;
 }
 
 export interface SermaoSpurgeonTexto {
@@ -95,6 +97,7 @@ export const SERMOES_SPURGEON: SermaoSpurgeonMeta[] = [
     testamento: 'Antigo Testamento',
     supportRefs: ['Gênesis 1:1', 'Gênesis 1:3', '2 Coríntios 4:6', 'João 3:7'],
     fonteUrl: 'https://ccel.org/ccel/spurgeon/sermons11.liii.html',
+    completoPalavras: 7645,
   },
   {
     id: 'spurgeon-recepcao-prodigo',

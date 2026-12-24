@@ -176,9 +176,13 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
       id: `sermoes:${sermao.id}`,
       colecaoId: 'sermoes',
       titulo: sermao.tituloPt,
-      etiqueta: 'Charles H. Spurgeon',
+      etiqueta: sermao.completoPalavras
+        ? 'Charles H. Spurgeon · texto completo'
+        : 'Charles H. Spurgeon',
       resumo: sermao.resumoPt,
-      selo: 'Tradução/resumo por IA · não revisado',
+      selo: sermao.completoPalavras
+        ? 'Resumo e texto completo em tradução por IA do original em domínio público · não revisada'
+        : 'Tradução/resumo por IA · não revisado',
       minutos: Math.max(1, Math.round(sermao.palavras / 180)),
       arteId: 'autor:Charles H. Spurgeon',
       variacao: variacaoDe(sermao.id),
@@ -187,6 +191,10 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
       ),
       filtro: sermao.testamento,
       fonteId: sermao.id,
+      textoCompleto: sermao.completoPalavras ? true : undefined,
+      minutosTextoCompleto: sermao.completoPalavras
+        ? Math.max(1, Math.round(sermao.completoPalavras / 180))
+        : undefined,
     });
   }
 
