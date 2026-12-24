@@ -20,6 +20,8 @@
  * de erros. Desligada, é como antes: um tocador só, sem pré-carga.
  */
 import { useSyncExternalStore } from 'react';
+import { EVENTO_RADIO_LIGOU, radioLigada } from '../player/radioDalet';
+if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') window.addEventListener(EVENTO_RADIO_LIGOU, () => stopReaderMusic());
 
 export interface ReaderMusicTrack {
   id: string;
@@ -807,6 +809,7 @@ async function resumeMusic() {
 }
 
 export function toggleReaderMusic(trackId?: string) {
+  if (radioLigada()) return;
   const target = trackId ?? state.trackId;
   if (target === state.trackId && active) {
     if (state.status === 'playing') {
@@ -825,6 +828,7 @@ export function toggleReaderMusic(trackId?: string) {
 }
 
 export function nextReaderMusicTrack() {
+  if (radioLigada()) return;
   // Próxima à mão é sempre a seguinte da sequência, já, mesmo no
   // meio de uma mistura ou com "repetir a faixa" ligado.
   void playTrack(sequenceNextTrackId(state.trackId));

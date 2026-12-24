@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { loadReaderPosition } from '../services/readerPersistenceService';
+import { radioLigada } from '../player/radioDalet';
 import { DaletIcon, LoadingState } from '../ui';
 import { TextoComReferencias } from '../components/TextoComReferencias';
 import {
@@ -236,6 +237,7 @@ export function BibliotecaLeituraView({
             ]),
             ...(leitura.conclusao ? ['Conclusão', leitura.conclusao] : []),
           ];
+    if (radioLigada()) return;
     window.speechSynthesis.cancel();
     for (const texto of textos) {
       const fala = new SpeechSynthesisUtterance(texto);

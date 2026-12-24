@@ -26,6 +26,8 @@
  */
 import { useSyncExternalStore } from 'react';
 import { pausarMusicaLeituraSeTocando } from './readerMusicService';
+import { EVENTO_RADIO_LIGOU, radioLigada } from '../player/radioDalet';
+if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') window.addEventListener(EVENTO_RADIO_LIGOU, () => pararMusicaHistoriaPelaLeitura());
 
 export interface HistoriaMusicTrack {
   id: string;
@@ -268,6 +270,7 @@ async function tocarFaixa(trackId: string) {
  * tiver parado — aí continua parado até ele mandar tocar.
  */
 export function iniciarMusicaHistoria() {
+  if (radioLigada()) return;
   if (state.paradoPeloUsuario) {
     emit({ status: 'parada' });
     return;
@@ -289,6 +292,7 @@ export function alternarMusicaHistoria() {
     persist();
     return;
   }
+  if (radioLigada()) return;
   emit({ paradoPeloUsuario: false });
   persist();
   void tocarFaixa(state.trackId);
@@ -301,7 +305,7 @@ export function escolherFaixaHistoria(trackId: string) {
   faixaGuardada = null;
   emit({ trackId });
   persist();
-  if (!state.paradoPeloUsuario) void tocarFaixa(trackId);
+  if (!state.paradoPeloUsuario && !radioLigada()) void tocarFaixa(trackId);
 }
 
 export function setHistoriaMusicVolume(volume: number) {
