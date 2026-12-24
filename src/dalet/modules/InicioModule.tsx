@@ -1,4 +1,4 @@
-import { abrirAnotacoes, abrirFavoritos, abrirItemBiblioteca, abrirLeitura, abrirVersiculo } from '../core/destinos';
+import { abrirAnotacoes, abrirFavoritos, abrirLeitura, abrirVersiculo } from '../core/destinos';
 import { parseBibleReference } from '../core/bibleReference';
 import {
   Component, lazy, Suspense, useEffect, useMemo, useRef, useState,
@@ -65,8 +65,7 @@ import imgRetomeBiblia from '../../assets/images/inicio-retome-biblia-v4.webp';
 import imgRetomeAnotacoes from '../../assets/images/inicio-retome-anotacoes-v4.webp';
 import imgRetomeMarcacoes from '../../assets/images/inicio-retome-marcacoes-v4.webp';
 import imgRetomeFavoritos from '../../assets/images/inicio-retome-favoritos-v4.webp';
-import cartaoPodcastMurray from '../../assets/images/podcast/cartao-murray-amor-v2.webp';
-import cartaoPodcastMoody from '../../assets/images/podcast/cartao-moody-perdao-v2.webp';
+import imgOuvir from '../../assets/images/inicio-ouvir-radio-pregacao-podcast-v1.webp';
 
 // Quiz sob demanda: não baixa na abertura da inicial. Baixa em tempo
 // ocioso logo depois dela (ver efeito no componente), ou antes se o
@@ -397,20 +396,6 @@ export default function InicioModule({
   const [dailyText, setDailyText] = useState<string | null>(null);
   const [storyOpen, setStoryOpen] = useState(false);
   const [escolhaOuvirAberta, setEscolhaOuvirAberta] = useState(false);
-  // Progresso salvo de cada episódio, para a vitrine do podcast
-  // mostrar onde a pessoa parou (23 dez 2026).
-  const [progressoPodcast] = useState<Record<string, number>>(() => {
-    const ler = (chave: string) => {
-      try {
-        const valor = Number(localStorage.getItem(chave));
-        return Number.isFinite(valor) && valor > 5 ? valor : 0;
-      } catch { return 0; }
-    };
-    return {
-      'murray-amor': ler('dalet-podcast-progresso-murray-amor-v1'),
-      'moody-bencao': ler('dalet-podcast-progresso-v1'),
-    };
-  });
   const quizRef = useRef<HTMLDivElement | null>(null);
   const [quizDestaque, setQuizDestaque] = useState(false);
   // Monta (e baixa) o quiz em tempo ocioso após a abertura, ou antes
@@ -749,20 +734,27 @@ export default function InicioModule({
           </button>
         </section>
 
-        {/* Podcast do Dalet (23 dez 2026): os dois episódios lado
-            a lado, como os cartões da casa, só no Modo Estudo como
-            o módulo. Arte larga no padrão pintura clássica
-            escuro/dourado, cena à direita e texto à esquerda —
-            o recorte da capa quadrada cortava a cena. Toque leva
-            ao episódio exato. Entrada do menu continua única. */}
+        {/* Ouvir (24 dez 2026): uma entrada só na inicial para
+            Rádio, Pregação e Podcast, com imagem própria no
+            padrão pintura clássica verde/dourado — rádio antigo,
+            Bíblia no púlpito, microfone e fone. Os dois cartões
+            de podcast que ficavam logo abaixo saíram por
+            duplicidade; os episódios continuam dentro de Podcast.
+            Só no Modo Estudo, como os módulos. */}
         {!simples && (
         <section id="inicio-ouvir" aria-label="Ouvir" className="scroll-mt-28 space-y-4">
           <h2 className={sectionTitle}>Ouvir</h2>
-          <button type="button" onClick={() => setEscolhaOuvirAberta(true)} aria-haspopup="dialog" aria-label="Rádio Dalet: escolher Rádio, Pregação ou Podcast" className="dalet-home-vivid-card relative w-full overflow-hidden rounded-[1.75rem] p-5 sm:p-8 text-left text-white cursor-pointer" style={{ background: 'linear-gradient(100deg,#10281A,#1D3A24 55%,#3A2E10)' }}>
+          <button type="button" onClick={() => setEscolhaOuvirAberta(true)} aria-haspopup="dialog" aria-label="Ouvir: escolher Rádio, Pregação ou Podcast" className="dalet-home-vivid-card relative w-full overflow-hidden rounded-[1.75rem] p-5 sm:p-8 text-left text-white cursor-pointer min-h-[17rem] sm:min-h-[19rem] flex items-center" style={{ background: 'linear-gradient(100deg,#10281A,#1D3A24 55%,#3A2E10)' }}>
+            <CardArt art={{ src: imgOuvir }} sizes="(max-width: 1400px) 100vw, 1400px" opacity={1} posicao="72% center" veil="linear-gradient(90deg,rgba(8,28,18,0.90) 0%,rgba(8,28,18,0.62) 38%,rgba(8,28,18,0.08) 68%,rgba(8,28,18,0) 82%)" />
             <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.6)' }}>
-              <span className="flex items-center gap-2 text-[12px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]"><Radio className="w-[18px] h-[18px]" /> Rádio Dalet</span>
-              <span className="dalet-home-serif block text-[1.5rem] sm:text-3xl font-semibold mt-2 leading-tight">Rádio, Pregação e Podcast</span>
+              <span className="flex items-center gap-2 text-[12px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]"><Radio className="w-[18px] h-[18px]" /> Ouvir</span>
+              <span className="dalet-home-serif block text-[1.65rem] sm:text-3xl font-semibold mt-2 leading-tight max-w-[22rem]">Rádio, Pregação e Podcast</span>
               <span className="block text-[14px] text-white/90 mt-2 max-w-xl">Toque para escolher o que ouvir.</span>
+              <span className="flex flex-wrap gap-2 mt-4" aria-hidden="true">
+                <span className="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[#F2C94C]/70 bg-black/45 px-4 text-[13px] font-bold"><Radio className="w-4 h-4 text-[#F2C94C]" /> Rádio</span>
+                <span className="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[#F2C94C]/70 bg-black/45 px-4 text-[13px] font-bold"><BookOpen className="w-4 h-4 text-[#F2C94C]" /> Pregação</span>
+                <span className="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[#F2C94C]/70 bg-black/45 px-4 text-[13px] font-bold"><Headphones className="w-4 h-4 text-[#F2C94C]" /> Podcast</span>
+              </span>
               <span className="inline-flex mt-5 min-h-[46px] items-center gap-2.5 rounded-full bg-[#F2C94C] px-6 text-[15px] font-bold text-[#173F1B] shadow-lg"><Headphones className="w-[18px] h-[18px]" /> Escolher</span>
             </span>
           </button>
@@ -784,47 +776,6 @@ export default function InicioModule({
               </div>
             </div>
           )}
-        </section>
-        )}
-        {!simples && (
-        <section id="inicio-podcast" aria-label="Podcast" className="scroll-mt-28 space-y-4">
-          <h2 className={sectionTitle}>Podcast</h2>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {[
-              {
-                id: 'murray-amor', autor: 'Andrew Murray',
-                titulo: 'O grande amor de Deus pelos homens',
-                duracao: '11 min 38 s', duracaoSegundos: 698,
-                arte: cartaoPodcastMurray,
-              },
-              {
-                id: 'moody-bencao', autor: 'D. L. Moody',
-                titulo: 'A bênção dos pecados perdoados',
-                duracao: '10 min 26 s', duracaoSegundos: 626,
-                arte: cartaoPodcastMoody,
-              },
-            ].map((episodio) => {
-              const parado = progressoPodcast[episodio.id] ?? 0;
-              const pct = Math.min(100, Math.round((parado / episodio.duracaoSegundos) * 100));
-              return (
-                <button key={episodio.id} type="button" onClick={() => onNavigateModule('podcast-dalet', abrirItemBiblioteca(episodio.id))} aria-label={`Podcast: ouvir ${episodio.titulo}, de ${episodio.autor}`} className="dalet-home-vivid-card relative w-full overflow-hidden rounded-[1.75rem] p-5 sm:p-6 text-left text-white cursor-pointer min-h-[15rem] flex flex-col justify-between gap-4" style={{ background: 'linear-gradient(100deg,#10281A,#1D3A24 55%,#3A2E10)' }}>
-                  <CardArt art={{ src: episodio.arte }} opacity={1} posicao="center" veil="linear-gradient(90deg,rgba(10,32,18,0.88) 0%,rgba(14,42,22,0.62) 42%,rgba(14,42,22,0.10) 68%,rgba(14,42,22,0) 82%)" />
-                  <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.6)' }}>
-                    <span className="block text-[12px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]">Podcast · {episodio.autor}</span>
-                    <span className="dalet-home-serif block text-[1.35rem] sm:text-2xl font-semibold mt-1 leading-snug max-w-[16rem]">{episodio.titulo}</span>
-                    <span className="block text-[13px] text-white/90 mt-2">{episodio.duracao} · Narração por IA · Tradução por IA · não revisada</span>
-                    {parado > 5 && (
-                      <span className="block mt-3 max-w-[14rem]">
-                        <span className="block h-1.5 rounded-full bg-white/25 overflow-hidden"><span className="block h-full rounded-full bg-[#F2C94C]" style={{ width: `${pct}%` }} /></span>
-                        <span className="block text-[12px] text-white/85 mt-1">Você parou em {Math.floor(parado / 60)}:{String(Math.floor(parado % 60)).padStart(2, '0')}</span>
-                      </span>
-                    )}
-                  </span>
-                  <span className="relative inline-flex self-start min-h-[44px] items-center gap-2.5 rounded-full bg-[#F2C94C] px-5 text-[14px] font-bold text-[#173F1B] shadow-lg"><Headphones className="w-[18px] h-[18px]" /> {parado > 5 ? 'Continuar ouvindo' : 'Ouvir o episódio'}</span>
-                </button>
-              );
-            })}
-          </div>
         </section>
         )}
 

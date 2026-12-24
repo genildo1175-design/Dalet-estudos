@@ -61,19 +61,18 @@ check('referências com destino exato válido', refs.every(([, bookId, chapter])
 }));
 check('links abrem o Leitor pelo destino exato', pagina.includes('abrirVersiculo(ref.bookId, ref.chapter, ref.verse)'));
 
-// Referência na página inicial (23 dez 2026): vitrine só no
-// Modo Estudo, capa e título reais, levando ao módulo.
+// Entrada Ouvir na inicial (24 dez 2026): banner único com
+// imagem própria e escolha Rádio/Pregação/Podcast, só no Modo
+// Estudo. Os dois cartões de podcast abaixo saíram por
+// duplicidade; episódios continuam dentro de Podcast.
 const inicio = readFileSync('src/dalet/modules/InicioModule.tsx', 'utf8');
-check('referência do podcast na inicial', inicio.includes('id="inicio-podcast"'));
-check('vitrine só no Modo Estudo', inicio.includes('{!simples && (') && inicio.includes('inicio-podcast'));
-check('cartões dos dois episódios na inicial', inicio.includes('cartao-murray-amor-v2.webp') && inicio.includes('cartao-moody-perdao-v2.webp'));
-check('dois podcasts lado a lado na inicial', inicio.includes('sm:grid-cols-2') && inicio.includes('A bênção dos pecados perdoados'));
-check('cartão leva ao episódio exato', inicio.includes('abrirItemBiblioteca(episodio.id)') && pagina.includes('podcast-episodio-'));
-check('progresso salvo na vitrine', inicio.includes('dalet-podcast-progresso-murray-amor-v1') && inicio.includes('Você parou em'));
+check('banner Ouvir único na inicial', inicio.includes('id="inicio-ouvir"') && !inicio.includes('id="inicio-podcast"'));
+check('sem cartões de podcast duplicados na inicial', !inicio.includes('cartao-murray-amor-v2.webp') && !inicio.includes('cartao-moody-perdao-v2.webp'));
+check('imagem do banner Ouvir presente', existsSync('src/assets/images/inicio-ouvir-radio-pregacao-podcast-v1.webp'));
+check('banner Ouvir usa a imagem nova', inicio.includes('inicio-ouvir-radio-pregacao-podcast-v1.webp'));
+check('banner Ouvir só no Modo Estudo', inicio.includes('{!simples && (') && inicio.includes('inicio-ouvir'));
+check('escolha leva a Rádio, Pregação e Podcast', inicio.includes('ligarRadio()') && inicio.includes("onNavigateModule('pregacao-dalet')") && inicio.includes("onNavigateModule('podcast-dalet')"));
 check('Palavra de hoje com arte à direita e véu escuro', inicio.includes('inset-y-0 right-0') && inicio.includes('rgba(12,26,18,0.94)'));
-check('título real do episódio na inicial', inicio.includes('O grande amor de Deus pelos homens'));
-check('vitrine leva ao módulo do podcast', inicio.includes("onNavigateModule('podcast-dalet', abrirItemBiblioteca(episodio.id))"));
-check('selo honesto na vitrine', inicio.includes('Narração por IA · Tradução por IA · não revisada'));
 check('sumário da inicial aponta ao Ouvir', inicio.includes("{ rotulo: 'Ouvir', alvo: 'inicio-ouvir' }"));
 
 check('fundo musical desligado por padrão, escolha salva',
