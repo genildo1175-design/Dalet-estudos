@@ -396,7 +396,6 @@ export default function InicioModule({
   const [dailyText, setDailyText] = useState<string | null>(null);
   const [storyOpen, setStoryOpen] = useState(false);
   const [escolhaOuvirAberta, setEscolhaOuvirAberta] = useState(false);
-  const [pregacaoAviso, setPregacaoAviso] = useState(false);
   // Progresso salvo de cada episódio, para a vitrine do podcast
   // mostrar onde a pessoa parou (23 dez 2026).
   const [progressoPodcast] = useState<Record<string, number>>(() => {
@@ -758,7 +757,7 @@ export default function InicioModule({
         {!simples && (
         <section id="inicio-ouvir" aria-label="Ouvir" className="scroll-mt-28 space-y-4">
           <h2 className={sectionTitle}>Ouvir</h2>
-          <button type="button" onClick={() => { setPregacaoAviso(false); setEscolhaOuvirAberta(true); }} aria-haspopup="dialog" aria-label="Rádio Dalet: escolher Rádio, Pregação ou Podcast" className="dalet-home-vivid-card relative w-full overflow-hidden rounded-[1.75rem] p-5 sm:p-8 text-left text-white cursor-pointer" style={{ background: 'linear-gradient(100deg,#10281A,#1D3A24 55%,#3A2E10)' }}>
+          <button type="button" onClick={() => setEscolhaOuvirAberta(true)} aria-haspopup="dialog" aria-label="Rádio Dalet: escolher Rádio, Pregação ou Podcast" className="dalet-home-vivid-card relative w-full overflow-hidden rounded-[1.75rem] p-5 sm:p-8 text-left text-white cursor-pointer" style={{ background: 'linear-gradient(100deg,#10281A,#1D3A24 55%,#3A2E10)' }}>
             <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.6)' }}>
               <span className="flex items-center gap-2 text-[12px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]"><Radio className="w-[18px] h-[18px]" /> Rádio Dalet</span>
               <span className="dalet-home-serif block text-[1.5rem] sm:text-3xl font-semibold mt-2 leading-tight">Rádio, Pregação e Podcast</span>
@@ -778,8 +777,7 @@ export default function InicioModule({
                 </div>
                 <div className="mt-5 grid gap-3">
                   <button type="button" onClick={() => onNavigateModule('radio-dalet')} className="flex min-h-[56px] items-center gap-3 rounded-2xl border border-white/20 px-4 text-left font-semibold hover:bg-white/10"><Radio className="w-5 h-5 text-[#F2C94C]" /> Rádio</button>
-                  <button type="button" onClick={() => setPregacaoAviso(true)} aria-expanded={pregacaoAviso} className="flex min-h-[56px] items-center gap-3 rounded-2xl border border-white/20 px-4 text-left font-semibold hover:bg-white/10"><BookOpen className="w-5 h-5 text-[#F2C94C]" /> Pregação</button>
-                  {pregacaoAviso && <p className="px-1 text-sm text-[#d8c99a]">Nenhuma pregação aqui ainda.</p>}
+                  <button type="button" onClick={() => onNavigateModule('pregacao-dalet')} className="flex min-h-[56px] items-center gap-3 rounded-2xl border border-white/20 px-4 text-left font-semibold hover:bg-white/10"><BookOpen className="w-5 h-5 text-[#F2C94C]" /> Pregação</button>
                   <button type="button" onClick={() => onNavigateModule('podcast-dalet')} className="flex min-h-[56px] items-center gap-3 rounded-2xl border border-white/20 px-4 text-left font-semibold hover:bg-white/10"><Headphones className="w-5 h-5 text-[#F2C94C]" /> Podcast</button>
                 </div>
               </div>

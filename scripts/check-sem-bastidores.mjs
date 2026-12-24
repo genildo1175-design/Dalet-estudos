@@ -67,6 +67,7 @@ const FORA = [
   'src/dalet/biblioteca/mackintosh/',
   'src/dalet/biblioteca/classicos/',
   'src/dalet/biblioteca/sermoes/',
+  'src/dalet/pregacao/',
   'src/dalet/data/povos/',
   'src/dalet/data/structuralCatalog.ts',
   'src/dalet/archaeology/archaeologyData.ts',
