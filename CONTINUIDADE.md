@@ -9425,3 +9425,9 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Fade cruzado de 5 segundos e aleatório — publicado (23 dez 2026):** Genildo aprovou publicar às 23:28 -03. com Fade ligado, nos 5 segundos finais a próxima faixa começa baixinho e cresce enquanto a atual termina; aleatório vale também no fade e fica salvo no aparelho, igual ao repetir.
 
 - 23 dez 2026: player mais leve e fade contínuo sem reinício, aprovado por Genildo às 23:41 -03 — troca de elementos sem parar a faixa que entra, segundo áudio sem pré-carga, posição atualizada 1×/s, EQ/surround nas duas faixas. Player já é preguiçoso e fora do core; não carrega na inicial. Sem prova de som/rolagem nos aparelhos de Genildo: teste dele.
+
+## Player só compacto e com volume — publicado (24 dez 2026)
+- Genildo pediu tirar do player da Rádio/Podcast a tela cheia e o tamanho banner, deixar só o tamanho pequeno/compacto, e colocar botão de volume. Preparado sobre a `main` publicada `2618299` e aprovado publicar por Genildo em 24 dez 2026 às 01:12 -03.
+- **Entrou:** saíram botão de expandir, modos banner/tela inteira e estado salvo de tela; player fica sempre compacto. Volume com botão silenciar/restaurar e controle deslizante 0–100%, salvo no aparelho (`dalet-player-volume-v1`), valendo também no fade cruzado sem reinício.
+- **Arquivos:** `src/dalet/player/PlayerDalet.tsx`, `scripts/check-radio.ts`, `scripts/check-podcast.ts` e este registro.
+- App: https://dalet-estudos.vercel.app/
