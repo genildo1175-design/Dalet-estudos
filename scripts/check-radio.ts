@@ -47,11 +47,6 @@ const menu = readFileSync('src/dalet/core/navigationMenuData.ts', 'utf8');
 check('entrada única da rádio no menu', (menu.match(/nav-radio/g) ?? []).length === 1);
 check('rádio na categoria Ouvir', menu.includes("id: 'cat-ouvir'") && menu.includes("targetModuleId: 'radio-dalet'"));
 
-if (falhas > 0) {
-  console.error(`check-radio: ${falhas} falha(s)`);
-  process.exit(1);
-}
-console.log('check-radio: Rádio Dalet com cinco faixas conferida.');
 check('player compacto com tela cheia responsiva e volume salvo', !readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('dalet-player-expandido-v1') && !readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('dalet-player-tela-v1') && !readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('modoTela') && readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('dalet-player-volume-v1') && readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('Volume do player') && readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('Hall 2') && readFileSync('src/dalet/player/PlayerDalet.tsx','utf8').includes('crossfade'));
 check('tela cheia completa no celular/tablet e recuada no PC', (()=>{const t=readFileSync('src/dalet/player/PlayerDalet.tsx','utf8');return t.includes('fixed inset-0')&&t.includes('lg:left-[224px]')&&t.includes('lg:top-[168px]')&&t.includes('lg:p-6')&&t.includes('lg:max-w-[1440px]')&&t.includes('Tela cheia do player')&&t.includes('Escape');})());
 check('banner Ouvir na inicial com escolha', (()=>{const t=readFileSync('src/dalet/modules/InicioModule.tsx','utf8');return t.includes('id="inicio-ouvir"')&&t.includes('Rádio, Pregação e Podcast')&&t.includes("ligarRadio()")&&t.includes("onNavigateModule('podcast-dalet')")&&t.includes("onNavigateModule('pregacao-dalet')");})());
@@ -65,3 +60,13 @@ check('rolagem própria no expandido e equalizador alcançável', (()=>{const t=
 check('miniplayer persistente no shell, antena, efeitos e parar', (()=>{const shell=readFileSync('src/dalet/components/DaletShell.tsx','utf8');return shell.includes('RadioMiniPlayer')&&mini.includes('dalet-antena')&&mini.includes('Equalizador e efeitos')&&mini.includes('Parar a rádio')&&mini.includes('bottom-20')&&!mini.includes('Anterior')&&!mini.includes('Próxima');})());
 check('rádio liga já no ponto da grade e persiste', motor.includes('pontoDaGrade')&&motor.includes('ligarRadio')&&motor.includes('pararRadio')&&readFileSync('src/dalet/modules/InicioModule.tsx','utf8').includes('ligarRadio()'));
 check('sem conflito: outros áudios não tocam com a rádio ligada', ['src/dalet/player/PlayerDalet.tsx','src/dalet/modules/PodcastDaletModule.tsx','src/dalet/services/readerMusicService.ts','src/dalet/services/historiaMusicService.ts','src/dalet/modules/LeituraBiblicaModule.tsx','src/dalet/biblioteca/BibliotecaLeituraView.tsx','src/dalet/components/WordStudySheet.tsx'].every(f=>readFileSync(f,'utf8').includes('radioLigada()'))&&motor.includes('EVENTO_RADIO_LIGOU')&&motor.includes('speechSynthesis'));
+
+check('rádio sem cortes: pré-carga, fade só com a entrante soando, vigia e retomada', (()=>{const m=motor;return m.includes('PRECARGA_SEGUNDOS = 25')&&m.includes('prepararProxima')&&m.includes('entranteSoando')&&m.includes('setInterval(vigiar, 1000)')&&m.includes('visibilitychange')&&m.includes('pointerdown')&&m.includes('aoErroAtual')&&m.includes('aoErroEntrante')&&m.includes('elemento === atual');})());
+check('rádio sem cortes: Media Session sem adiantar/atrasar e posição antes de tocar', motor.includes('mediaSession')&&motor.includes("'Rádio Dalet'")&&motor.includes("setActionHandler(acao, null)")&&motor.indexOf('atual.currentTime = ponto.posicao') < motor.indexOf('void atual.play()', motor.indexOf('atual.currentTime = ponto.posicao')));
+check('motor da rádio fora das páginas: singleton no shell', motor.includes('let atual: HTMLAudioElement | null')&&readFileSync('src/dalet/components/DaletShell.tsx','utf8').includes('<RadioMiniPlayer'));
+
+if (falhas > 0) {
+  console.error(`check-radio: ${falhas} falha(s)`);
+  process.exit(1);
+}
+console.log('check-radio: Rádio Dalet com cinco faixas conferida.');

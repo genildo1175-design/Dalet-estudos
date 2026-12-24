@@ -6,6 +6,13 @@
  * Enquanto ligada, nenhum outro áudio do Dalet toca por cima: os
  * outros players consultam `radioLigada()` antes de tocar e param
  * ao ouvir o evento de a rádio ligar. Só o usuário para a rádio.
+ *
+ * Sem cortes (reforço de Genildo, 24 dez 2026): a próxima faixa
+ * pré-carrega 25 segundos antes, o fade de 5 segundos só avança
+ * quando a que entra já está soando, e um vigia de 1 segundo
+ * retoma a rádio se o sistema pausar, se a rede falhar ou se a
+ * aba em segundo plano frear os eventos. Trocar de página não
+ * toca no motor: ele vive fora das telas, um só no app inteiro.
  */
 export type FaixaRadio = {
   id: string;
@@ -63,13 +70,6 @@ export function pontoDaGrade(agora = new Date()): { indice: number; posicao: num
   return { indice: 0, posicao: 0 };
 }
 
-// Dois elementos só: o que toca e o que entra no fade de 5 segundos,
-// que continua tocando sem reiniciar (regra do player da casa).
-let atual: HTMLAudioElement | null = null;
-let entrante: HTMLAudioElement | null = null;
-let cruzando = false;
-let timerFade: number | null = null;
-
 function volumeSalvo(): number {
   try {
     const v = Number(localStorage.getItem('dalet-player-volume-v1') ?? 1);
@@ -124,6 +124,11 @@ function garantirEfeitos() {
     agudo.connect(seco).connect(ctx.destination);
     agudo.connect(atraso).connect(filtro).connect(molhado).connect(ctx.destination);
     nos = { grave, medio, agudo, molhado, atraso };
+    ctx.onstatechange = () => {
+      if (estado.ligada && ctx?.state === 'suspended') {
+        void ctx.resume().catch(() => undefined);
+      }
+    };
     aplicarEfeitosSalvos();
     void ctx.resume().catch(() => undefined);
   } catch {
@@ -147,70 +152,264 @@ export function aplicarEfeitosSalvos() {
   }
 }
 
+// Dois elementos só: o que toca e o que entra no fade de 5 segundos,
+// que continua tocando sem reiniciar (regra do player da casa). A
+// próxima faixa pré-carrega bem antes para a troca nunca esperar rede.
+const PRECARGA_SEGUNDOS = 25;
+const FADE_SEGUNDOS = 5;
+
+let atual: HTMLAudioElement | null = null;
+let entrante: HTMLAudioElement | null = null;
+let cruzando = false;
+let timerFade: number | null = null;
+let vigia: number | null = null;
+let preparadaIndice: number | null = null;
+let ultimoPreparoIndice = -1;
+let ultimoPreparoEm = 0;
+let errosSeguidos = 0;
+
+function proximoIndice(): number {
+  return (estado.indice + 1) % FAIXAS_RADIO.length;
+}
+function duracaoAtual(): number {
+  return atual && Number.isFinite(atual.duration)
+    ? atual.duration
+    : FAIXAS_RADIO[estado.indice].duracaoSegundos;
+}
+function entranteSoando(): boolean {
+  return !!entrante && !entrante.paused && entrante.readyState >= 2;
+}
+
+function atualizarMediaSession() {
+  try {
+    if (!('mediaSession' in navigator)) return;
+    const faixa = FAIXAS_RADIO[estado.indice];
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: faixa.titulo,
+      artist: faixa.artista,
+      album: 'Rádio Dalet',
+    });
+    navigator.mediaSession.playbackState = estado.ligada ? 'playing' : 'none';
+    navigator.mediaSession.setActionHandler('play', () => ligarRadio());
+    navigator.mediaSession.setActionHandler('pause', () => pararRadio());
+    navigator.mediaSession.setActionHandler('stop', () => pararRadio());
+    // Rádio não adianta, não atrasa e não troca de faixa na mão.
+    for (const acao of ['seekbackward', 'seekforward', 'seekto', 'previoustrack', 'nexttrack'] as const) {
+      try {
+        navigator.mediaSession.setActionHandler(acao, null);
+      } catch {
+        /* sem suporte a esta ação */
+      }
+    }
+  } catch {
+    /* sem Media Session neste aparelho */
+  }
+}
+
+function prepararProxima() {
+  if (!entrante || cruzando) return;
+  const indice = proximoIndice();
+  if (preparadaIndice === indice) return;
+  // Faixa que falhou ao pré-carregar só tenta de novo depois de 5 s,
+  // para não martelar a rede a cada passada do vigia.
+  if (indice === ultimoPreparoIndice && Date.now() - ultimoPreparoEm < 5000) return;
+  ultimoPreparoIndice = indice;
+  ultimoPreparoEm = Date.now();
+  preparadaIndice = indice;
+  entrante.preload = 'auto';
+  entrante.src = FAIXAS_RADIO[indice].audioSrc;
+  entrante.volume = 0;
+  entrante.load();
+}
+
+function concluirTroca(indice: number) {
+  if (!atual || !entrante) return;
+  if (timerFade !== null) window.clearTimeout(timerFade);
+  timerFade = null;
+  atual.pause();
+  atual.removeAttribute('src');
+  atual.load();
+  const troca = atual;
+  atual = entrante;
+  entrante = troca;
+  entrante.preload = 'none';
+  entrante.volume = 0;
+  cruzando = false;
+  preparadaIndice = null;
+  atual.volume = volumeSalvo();
+  estado = { ligada: true, indice };
+  atualizarMediaSession();
+  emitir();
+}
+
+function iniciarFade() {
+  if (cruzando || !atual || !entrante) return;
+  prepararProxima();
+  cruzando = true;
+  const indice = proximoIndice();
+  entrante.currentTime = 0;
+  entrante.volume = 0;
+  void entrante.play().catch(() => undefined);
+  let acumulado = 0;
+  let ultimo = performance.now();
+  let esperandoDesde: number | null = null;
+  const passo = () => {
+    if (!estado.ligada || !atual || !entrante) return;
+    const agora = performance.now();
+    const dt = agora - ultimo;
+    ultimo = agora;
+    if (entranteSoando()) {
+      acumulado += dt;
+      errosSeguidos = 0;
+      esperandoDesde = null;
+    } else {
+      if (entrante.paused && entrante.readyState >= 2) {
+        void entrante.play().catch(() => undefined);
+      }
+      // A atual já acabou e a que entra não soa: espera um pouco a
+      // rede e, se não vier, desiste desta faixa em vez de ficar muda.
+      if (atual.ended) {
+        if (esperandoDesde === null) esperandoDesde = agora;
+        if (agora - esperandoDesde > 8000) {
+          if (timerFade !== null) window.clearTimeout(timerFade);
+          timerFade = null;
+          cruzando = false;
+          preparadaIndice = null;
+          estado = { ligada: true, indice };
+          avancarAgora();
+          return;
+        }
+      }
+    }
+    // O fade só avança com a que entra soando: nunca baixa a atual
+    // para o silêncio enquanto a próxima ainda está carregando.
+    const progresso = Math.min(1, acumulado / (FADE_SEGUNDOS * 1000));
+    const volume = volumeSalvo();
+    atual.volume = volume * (1 - progresso);
+    entrante.volume = volume * progresso;
+    if (progresso >= 1 || (atual.ended && entranteSoando())) {
+      concluirTroca(indice);
+      return;
+    }
+    timerFade = window.setTimeout(passo, 50);
+  };
+  passo();
+}
+
+/** Avança já, sem fade: fim da faixa, erro ou desistência no fade. */
+function avancarAgora() {
+  if (!estado.ligada || !atual || !entrante) return;
+  if (cruzando) {
+    if (entranteSoando()) concluirTroca(proximoIndice());
+    return;
+  }
+  const indice = proximoIndice();
+  estado = { ligada: true, indice };
+  if (preparadaIndice === indice) {
+    // Usa a pré-carregada: troca de elemento, sem baixar do zero.
+    atual.pause();
+    atual.removeAttribute('src');
+    atual.load();
+    const troca = atual;
+    atual = entrante;
+    entrante = troca;
+    entrante.preload = 'none';
+    preparadaIndice = null;
+    atual.currentTime = 0;
+  } else {
+    entrante.pause();
+    entrante.removeAttribute('src');
+    entrante.load();
+    atual.src = FAIXAS_RADIO[indice].audioSrc;
+  }
+  atual.volume = volumeSalvo();
+  void atual.play().catch(() => undefined);
+  atualizarMediaSession();
+  emitir();
+}
+
+/**
+ * Vigia da rádio: roda a cada segundo enquanto ligada, além dos
+ * eventos do elemento. Garante pré-carga e fade mesmo com a aba em
+ * segundo plano e retoma se o sistema pausar o áudio por fora.
+ */
+function vigiar() {
+  if (!estado.ligada || !atual) return;
+  if (ctx && ctx.state === 'suspended') void ctx.resume().catch(() => undefined);
+  if (cruzando) return;
+  if (atual.ended) {
+    avancarAgora();
+    return;
+  }
+  if (atual.paused) {
+    void atual.play().catch(() => undefined);
+    return;
+  }
+  const restante = duracaoAtual() - atual.currentTime;
+  if (restante <= PRECARGA_SEGUNDOS) prepararProxima();
+  if (restante <= FADE_SEGUNDOS && atual.currentTime > 1) iniciarFade();
+}
+
+function aoErroAtual() {
+  if (!estado.ligada) return;
+  errosSeguidos += 1;
+  if (errosSeguidos > FAIXAS_RADIO.length) {
+    pararRadio();
+    return;
+  }
+  if (cruzando) {
+    if (entranteSoando()) concluirTroca(proximoIndice());
+    return;
+  }
+  avancarAgora();
+}
+
+function aoErroEntrante() {
+  if (!estado.ligada) return;
+  preparadaIndice = null;
+  if (!cruzando) return;
+  // A que entra falhou: cancela o fade e devolve o volume à atual,
+  // que segue até o fim; o vigia tenta preparar de novo.
+  if (timerFade !== null) window.clearTimeout(timerFade);
+  timerFade = null;
+  cruzando = false;
+  if (atual) atual.volume = volumeSalvo();
+  if (atual?.ended) avancarAgora();
+}
+
 function prepararElementos() {
   if (atual && entrante) return;
   atual = new Audio();
   entrante = new Audio();
   atual.preload = 'auto';
   entrante.preload = 'none';
-  atual.addEventListener('timeupdate', vigiarFade);
-  entrante.addEventListener('timeupdate', vigiarFade);
-  atual.addEventListener('ended', avancarSemFade);
-  entrante.addEventListener('ended', avancarSemFade);
-}
-
-function vigiarFade() {
-  if (!estado.ligada || cruzando || !atual || !entrante) return;
-  const duracao = Number.isFinite(atual.duration)
-    ? atual.duration
-    : FAIXAS_RADIO[estado.indice].duracaoSegundos;
-  if (duracao - atual.currentTime > 5 || atual.currentTime < 1) return;
-  cruzando = true;
-  const proximoIndice = (estado.indice + 1) % FAIXAS_RADIO.length;
-  entrante.src = FAIXAS_RADIO[proximoIndice].audioSrc;
-  entrante.currentTime = 0;
-  entrante.volume = 0;
-  void entrante.play().catch(() => undefined);
-  const inicio = performance.now();
-  const passo = () => {
-    if (!estado.ligada || !atual || !entrante) return;
-    const progresso = Math.min(1, (performance.now() - inicio) / 5000);
-    const volume = volumeSalvo();
-    atual.volume = volume * (1 - progresso);
-    entrante.volume = volume * progresso;
-    if (progresso < 1) {
-      timerFade = window.setTimeout(passo, 100);
-      return;
-    }
-    // A que entrou continua tocando, sem parar nem reiniciar.
-    atual.pause();
-    atual.removeAttribute('src');
-    const troca = atual;
-    atual = entrante;
-    entrante = troca;
-    cruzando = false;
-    estado = { ligada: true, indice: proximoIndice };
-    emitir();
-  };
-  passo();
-}
-
-function avancarSemFade() {
-  if (!estado.ligada || cruzando || !atual) return;
-  const proximoIndice = (estado.indice + 1) % FAIXAS_RADIO.length;
-  estado = { ligada: true, indice: proximoIndice };
-  atual.src = FAIXAS_RADIO[proximoIndice].audioSrc;
-  atual.currentTime = 0;
-  atual.volume = volumeSalvo();
-  void atual.play().catch(() => undefined);
-  emitir();
+  for (const elemento of [atual, entrante]) {
+    elemento.addEventListener('timeupdate', vigiar);
+    elemento.addEventListener('ended', avancarAgora);
+    // Os elementos trocam de papel a cada faixa: o erro vale pelo
+    // papel de agora, não pelo elemento em que o ouvinte nasceu.
+    elemento.addEventListener('error', () => {
+      if (elemento === atual) aoErroAtual();
+      else aoErroEntrante();
+    });
+  }
+  // Voltar para a aba ou tocar na tela retoma contexto e áudio que o
+  // sistema tenha suspendido; com a rádio desligada, nada acontece.
+  document.addEventListener('visibilitychange', () => {
+    if (estado.ligada && !document.hidden) vigiar();
+  });
+  document.addEventListener('pointerdown', () => {
+    if (!estado.ligada) return;
+    if (ctx && ctx.state === 'suspended') void ctx.resume().catch(() => undefined);
+    if (atual?.paused && !cruzando) void atual.play().catch(() => undefined);
+  });
 }
 
 /** Liga já, no ponto da grade. Para qualquer outro áudio do Dalet. */
 export function ligarRadio() {
   if (estado.ligada) return;
   prepararElementos();
-  if (!atual) return;
+  if (!atual || !entrante) return;
   // Nenhum outro som por cima: voz do aparelho para e os demais
   // players ouvem o evento e param.
   try {
@@ -221,14 +420,27 @@ export function ligarRadio() {
   window.dispatchEvent(new Event(EVENTO_RADIO_LIGOU));
   const ponto = pontoDaGrade();
   estado = { ligada: true, indice: ponto.indice };
+  cruzando = false;
+  preparadaIndice = null;
+  errosSeguidos = 0;
+  entrante.pause();
+  entrante.removeAttribute('src');
+  entrante.load();
   atual.src = FAIXAS_RADIO[ponto.indice].audioSrc;
+  // Posição marcada antes de tocar: entra direto no ponto da grade,
+  // sem soar do zero e saltar depois.
+  if (ponto.posicao > 1) {
+    try {
+      atual.currentTime = ponto.posicao;
+    } catch {
+      /* busca inicial recusada; toca do começo da faixa */
+    }
+  }
   atual.volume = volumeSalvo();
-  const buscar = () => {
-    if (atual && ponto.posicao > 1) atual.currentTime = ponto.posicao;
-  };
-  atual.addEventListener('loadedmetadata', buscar, { once: true });
   garantirEfeitos();
   void atual.play().catch(() => undefined);
+  if (vigia === null) vigia = window.setInterval(vigiar, 1000);
+  atualizarMediaSession();
   emitir();
 }
 
@@ -236,7 +448,10 @@ export function ligarRadio() {
 export function pararRadio() {
   if (timerFade !== null) window.clearTimeout(timerFade);
   timerFade = null;
+  if (vigia !== null) window.clearInterval(vigia);
+  vigia = null;
   cruzando = false;
+  preparadaIndice = null;
   for (const elemento of [atual, entrante]) {
     if (!elemento) continue;
     elemento.pause();
@@ -244,6 +459,7 @@ export function pararRadio() {
     elemento.load();
   }
   estado = { ligada: false, indice: estado.indice };
+  atualizarMediaSession();
   emitir();
 }
 
