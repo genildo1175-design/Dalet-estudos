@@ -96,7 +96,8 @@ for (const sermao of SERMOES_SPURGEON) {
 // Clássicos da fé em texto completo: Murray, "Abide in Christ"
 // completo (31 meditações); Moody lote 1 (23 dez 2026), os dois
 // textos de "Short Talks" (1900) da prateleira, completos;
-// Moody lote 2 (24 dez 2026), os dois sermões restantes.
+// Moody lote 2 (24 dez 2026), os dois sermões restantes;
+// Wesley (24 dez 2026), os quatro sermões da prateleira.
 // Texto monta, palavras reais batem com o metadado e a
 // cobertura declara o que há.
 const CLASSICOS_ESPERADOS: Record<string, { partes: number; cobertura: string }> = {
@@ -123,6 +124,22 @@ const CLASSICOS_ESPERADOS: Record<string, { partes: number; cobertura: string }>
   'edwards-pecadores-maos': {
     partes: 7,
     cobertura: 'Texto completo · Enfield, 1741',
+  },
+  'wesley-novo-nascimento': {
+    partes: 4,
+    cobertura: 'Texto completo · Sermão 45',
+  },
+  'wesley-quase-cristao': {
+    partes: 7,
+    cobertura: 'Texto completo · Sermão 2 (1741)',
+  },
+  'wesley-salvacao-fe': {
+    partes: 3,
+    cobertura: 'Texto completo · Sermão 1 (1738)',
+  },
+  'wesley-meios-graca': {
+    partes: 12,
+    cobertura: 'Texto completo · Sermão 16',
   },
 };
 afirmar(
@@ -166,7 +183,8 @@ for (const meta of CLASSICOS_TEXTO_COMPLETO_METAS) {
     meta.selo.includes('não revisada') &&
       meta.credito.includes('domínio público') &&
       (meta.credito.includes('Internet Archive') ||
-        meta.credito.includes('jonathan-edwards.org')),
+        meta.credito.includes('jonathan-edwards.org') ||
+        meta.credito.includes('CCEL')),
     `selo e crédito: ${meta.fonteId}`,
   );
 }
