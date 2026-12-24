@@ -9503,3 +9503,19 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Arquivos:** novos `src/dalet/pregacao/spurgeonLuz.ts` e o áudio acima; alterados `src/dalet/modules/PregacaoDaletModule.tsx`, `src/dalet/biblioteca/sermoesSpurgeon.ts`, `src/dalet/biblioteca/bibliotecaCatalogo.ts`, `src/dalet/biblioteca/bibliotecaAdaptadores.ts`, `src/dalet/biblioteca/BibliotecaLeituraView.tsx`, `scripts/check-pregacao.ts` e este registro.
 - **Prova:** provas da Pregação e da Biblioteca verdes na preparação; `npm run check` inteiro registrado no relatório da etapa. Sem prova visual/som/toque nos aparelhos de Genildo: teste dele.
 - App: https://dalet-estudos.vercel.app/
+
+## Rádio: Hymnus - A Patre unigenite — publicado (24 dez 2026)
+- Genildo enviou em 24 dez 2026 às 15:10 -03 o MP3 baixado por ele do ende.app (https://ende.app/en/song/12316-hymnus-a-patre-unigenite). Licença conferida nos metadados do arquivo: "Hymnus - A Patre unigenite" by Sascha Ende, CC BY 4.0, crédito visível na página da Rádio junto das outras faixas dele. Coral sacro, 3 min 49 s, 8.679.360 B.
+- **Publicado com aprovação de Genildo:** sexta faixa da grade (`public/radio/sascha-ende-hymnus-a-patre-unigenite.mp3`), grade pelo relógio, fade contínuo e miniplayer sem mudança de desenho. Áudios subiram primeiro pela página do GitHub, depois os textos e deploy manual na Vercel. Grade com 8 faixas.
+- **Arquivos:** novo áudio acima; alterados `src/dalet/player/radioDalet.ts`, `scripts/check-radio.ts` e este registro. Sem prova de som/toque nos aparelhos de Genildo: teste dele.
+- App: https://dalet-estudos.vercel.app/
+
+## Rádio: Hallelujah (Sascha Ende) — publicado (24 dez 2026)
+- Genildo enviou em 24 dez 2026 às 15:12 -03 o MP3 baixado por ele do ende.app (https://ende.app/en/song/13363-hallelujah-christmas-gospel). Licença conferida nos metadados do arquivo e na página: "Hallelujah [christmas, gospel]" by Sascha Ende, CC BY 4.0, crédito visível na página da Rádio junto das outras faixas dele. Coral gospel cantado, 2 min 15 s, 5.422.912 B.
+- **Publicado com aprovação de Genildo:** sétima faixa da grade (`public/radio/sascha-ende-hallelujah.mp3`), depois da sexta (Hymnus) aprovada e em publicação. Grade pelo relógio, fade contínuo e miniplayer sem mudança de desenho. Áudios subiram primeiro pela página do GitHub, depois os textos e deploy manual na Vercel. Grade com 8 faixas.
+
+## Rádio: Flying Angels 2025 (Sascha Ende) — publicado (24 dez 2026)
+- Genildo enviou em 24 dez 2026 às 15:20 -03 o MP3 baixado por ele do ende.app (https://ende.app/en/song/13377-flying-angels-2025). Licença conferida nos metadados do arquivo: "Flying Angels 2025" by Sascha Ende, CC BY 4.0, crédito visível na página da Rádio junto das outras faixas dele. Orquestra e coral, 3 min 26 s, 8.267.840 B.
+- **Publicado com aprovação de Genildo:** oitava faixa da grade (`public/radio/sascha-ende-flying-angels-2025.mp3`), na fila depois da sexta (Hymnus) e da sétima (Hallelujah). Grade pelo relógio, fade contínuo e miniplayer sem mudança de desenho. Áudios subiram primeiro pela página do GitHub, depois os textos e deploy manual na Vercel. Grade com 8 faixas.
+- **Arquivos:** novo áudio acima; alterados `src/dalet/player/radioDalet.ts`, `scripts/check-radio.ts` e este registro. Sem prova de som/toque nos aparelhos de Genildo: teste dele.
+- App: https://dalet-estudos.vercel.app/

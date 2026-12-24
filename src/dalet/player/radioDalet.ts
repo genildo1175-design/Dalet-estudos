@@ -28,12 +28,15 @@ export const FAIXAS_RADIO: FaixaRadio[] = [
   { id: 'ride-on-shining-glory', titulo: 'Ride On, Shining Glory', artista: 'Sascha Ende', audioSrc: '/radio/sascha-ende-ride-on-shining-glory.mp3', duracaoSegundos: 310 },
   { id: 'amazing-grace-sascha-ende', titulo: 'Amazing Grace', artista: 'Sascha Ende · instrumental', audioSrc: '/radio/sascha-ende-amazing-grace.mp3', duracaoSegundos: 360 },
   { id: 'emotional-piano', titulo: 'Emotional Piano', artista: 'Sascha Ende · piano', audioSrc: '/radio/sascha-ende-emotional-piano.mp3', duracaoSegundos: 168 },
+  { id: 'hymnus-a-patre-unigenite', titulo: 'Hymnus - A Patre unigenite', artista: 'Sascha Ende · coral', audioSrc: '/radio/sascha-ende-hymnus-a-patre-unigenite.mp3', duracaoSegundos: 229 },
+  { id: 'hallelujah-sascha-ende', titulo: 'Hallelujah', artista: 'Sascha Ende · coral gospel', audioSrc: '/radio/sascha-ende-hallelujah.mp3', duracaoSegundos: 135 },
+  { id: 'flying-angels-2025', titulo: 'Flying Angels 2025', artista: 'Sascha Ende · orquestra e coral', audioSrc: '/radio/sascha-ende-flying-angels-2025.mp3', duracaoSegundos: 206 },
 ];
 
 export const CREDITOS_RADIO = [
   "'O Come All Ye Faithful' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
   "'Amazing Grace' — United States Air Force Band Strolling Strings, domínio público, via Wikimedia Commons.",
-  "'Ride On, Shining Glory', 'Amazing Grace' e 'Emotional Piano' by Sascha Ende - released under CC-BY 4.0. ende.app",
+  "'Ride On, Shining Glory', 'Amazing Grace', 'Emotional Piano', 'Hymnus - A Patre unigenite', 'Hallelujah' e 'Flying Angels 2025' by Sascha Ende - released under CC-BY 4.0. ende.app",
 ];
 
 export const EVENTO_RADIO_LIGOU = 'dalet-radio-ligou';

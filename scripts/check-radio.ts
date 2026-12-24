@@ -1,5 +1,5 @@
 /**
- * Prova da Rádio Dalet (cinco faixas, 23 dez 2026).
+ * Prova da Rádio Dalet (oito faixas, 24 dez 2026).
  * Confere registro único, página no padrão Genealogias,
  * grade pelo relógio, crédito CC BY visível, áudio presente
  * e entrada única no menu Ouvir.
@@ -24,7 +24,7 @@ const motor = readFileSync('src/dalet/player/radioDalet.ts', 'utf8');
 const mini = readFileSync('src/dalet/player/RadioMiniPlayer.tsx', 'utf8');
 check('página no padrão Genealogias (SumarioRevista)', pagina.includes('SumarioRevista'));
 check('manchete DALET | RÁDIO', pagina.includes('DALET | RÁDIO'));
-check('cinco faixas na grade', motor.includes('O Come All Ye Faithful') && motor.includes('Amazing Grace') && motor.includes('Ride On, Shining Glory') && motor.includes('Emotional Piano'));
+check('oito faixas na grade', motor.includes('O Come All Ye Faithful') && motor.includes('Amazing Grace') && motor.includes('Ride On, Shining Glory') && motor.includes('Emotional Piano') && motor.includes('Hymnus - A Patre unigenite') && motor.includes('Hallelujah') && motor.includes('Flying Angels 2025'));
 check('crédito Sascha Ende CC BY visível', motor.includes('Sascha Ende') && motor.includes('ende.app'));
 check('crédito USAF domínio público visível', motor.includes('United States Air Force Band') && motor.includes('domínio público') && motor.includes('Wikimedia Commons'));
 check('crédito Scott Buckley CC BY visível',
@@ -38,7 +38,7 @@ check('sem bastidores na tela',
     pagina.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, ''),
   ));
 
-for (const audio of ['public/radio/scott-buckley-o-come-all-ye-faithful.mp3', 'public/radio/amazing-grace-usaf-band.mp3', 'public/radio/sascha-ende-ride-on-shining-glory.mp3', 'public/radio/sascha-ende-amazing-grace.mp3', 'public/radio/sascha-ende-emotional-piano.mp3']) {
+for (const audio of ['public/radio/scott-buckley-o-come-all-ye-faithful.mp3', 'public/radio/amazing-grace-usaf-band.mp3', 'public/radio/sascha-ende-ride-on-shining-glory.mp3', 'public/radio/sascha-ende-amazing-grace.mp3', 'public/radio/sascha-ende-emotional-piano.mp3', 'public/radio/sascha-ende-hymnus-a-patre-unigenite.mp3', 'public/radio/sascha-ende-hallelujah.mp3', 'public/radio/sascha-ende-flying-angels-2025.mp3']) {
   check(`áudio presente: ${audio}`, existsSync(audio));
   check(`áudio leve: ${audio}`, existsSync(audio) && statSync(audio).size < 15 * 1024 * 1024);
 }
@@ -69,4 +69,4 @@ if (falhas > 0) {
   console.error(`check-radio: ${falhas} falha(s)`);
   process.exit(1);
 }
-console.log('check-radio: Rádio Dalet com cinco faixas conferida.');
+console.log('check-radio: Rádio Dalet com sete faixas conferida.');
