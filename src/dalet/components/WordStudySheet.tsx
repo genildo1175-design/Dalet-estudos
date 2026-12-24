@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { radioLigada } from '../player/radioDalet';
 import { Volume2 } from 'lucide-react';
 import {
   enrichOccurrencesWithSamples,
@@ -298,7 +299,7 @@ export function WordStudySheet({
 
   /** Lê a palavra original com a síntese de voz do aparelho. */
   const speakOriginal = (text: string, area: 'hebraico' | 'grego') => {
-    if (!speechSupported || !text) return;
+    if (!speechSupported || !text || radioLigada()) return;
     try {
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
