@@ -9431,3 +9431,11 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Entrou:** saíram botão de expandir, modos banner/tela inteira e estado salvo de tela; player fica sempre compacto. Volume com botão silenciar/restaurar e controle deslizante 0–100%, salvo no aparelho (`dalet-player-volume-v1`), valendo também no fade cruzado sem reinício.
 - **Arquivos:** `src/dalet/player/PlayerDalet.tsx`, `scripts/check-radio.ts`, `scripts/check-podcast.ts` e este registro.
 - App: https://dalet-estudos.vercel.app/
+
+## Player em tela cheia responsivo e banner Ouvir — publicado (24 dez 2026)
+- Genildo pediu, com print da Linha do Tempo no PC: player de áudio em tela cheia completa em celular/tablet; no PC sem tomar toda a tela, com margem do tamanho do banner, recuado da barra verde de menus e da topbar; banner de Rádio na inicial abrindo escolha entre Rádio, Pregação e Podcast, com Pregação ainda por fazer.
+- **Preparado sobre a `main` `73e3215` e aprovado publicar por Genildo em 24 dez 2026 às 01:38 -03:** botão só com símbolo ⛶/⤡ no player modular da Rádio/Podcast; expandido ocupa a tela inteira abaixo de `lg` e, no PC, fica recuado 224px da lateral verde e 92px da topbar, com margem de 24px e largura máxima de 1440px, sem cobrir menu/topbar. Esc recolhe. Volume, fade contínuo, aleatório, surround e equalizador preservados.
+- **Inicial:** seção Ouvir no padrão da casa, só no Modo Estudo como Rádio/Podcast, banner “Rádio, Pregação e Podcast” abrindo escolha em folha de baixo para cima no celular e cartão centrado nas telas maiores. Rádio e Podcast levam aos módulos existentes; Pregação mostra só “Nenhuma pregação aqui ainda.”, sem conteúdo inventado. Cartões dos episódios e entrada única no menu preservados; sumário da inicial aponta para Ouvir.
+- **Arquivos:** `src/dalet/player/PlayerDalet.tsx`, `src/dalet/modules/InicioModule.tsx`, `scripts/check-radio.ts`, `scripts/check-podcast.ts` e este registro. Amostra declarada fora do repositório em `~/workspace/amostra-player-ouvir-2026-12-24.html`.
+- **Prova:** provas da Rádio/Podcast e lint verdes na preparação; `npm run check` inteiro registrado no relatório da etapa. Sem prova visual/som/toque nos aparelhos de Genildo: teste dele.
+- App: https://dalet-estudos.vercel.app/
