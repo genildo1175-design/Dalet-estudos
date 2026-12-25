@@ -9673,3 +9673,14 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Arquivos:** novos `src/dalet/biblioteca/personagensTextoCompleto.ts` e `src/dalet/biblioteca/personagens-completos/{abraao,jaco,joseEgito,moises}.ts`; alterados `bibliotecaCatalogo.ts`, `bibliotecaAdaptadores.ts`, `BibliotecaLeituraView.tsx` (abas/voz/minutos também para Personagens), `scripts/check-biblioteca.ts`, `scripts/check-tamanhos.mjs` e este registro. Sem imagem/áudio novo: publicar é só texto pelo GitHub e deploy manual na Vercel.
 - Leitura, abas e voz nos aparelhos de Genildo não testadas: teste dele.
 - App: https://dalet-estudos.vercel.app/
+
+
+## Personagens: Elias, Isaías, Jeremias e Daniel em texto completo — preparado, sem publicar (25 dez 2026)
+
+- Genildo pediu em 25 dez 2026 às 01:08 -03 continuar Personagens da Bíblia com os profetas Elias, Isaías, Jeremias e Daniel, cerca de 15 min cada, detalhes da vida, cultura da época e referências, sem inventar. Preparado localmente, **sem publicar**, aguardando aprovação dele.
+- **Os quatro textos**, estudo nosso a partir das Escrituras, selo "Estudo gerado por IA · não revisado", resumo atual como aba Resumo e texto completo ao lado, cartão com os dois tempos, cada texto só baixando ao abrir a leitura: Elias (12 partes, 24 parágrafos, 2.850 palavras, cerca de 16 min, 43 referências); Isaías (12 partes, 24 parágrafos, 2.731 palavras, cerca de 15 min, 52 referências); Jeremias (11 partes, 22 parágrafos, 2.783 palavras, cerca de 15 min, 47 referências); Daniel (11 partes, 22 parágrafos, 2.771 palavras, cerca de 15 min, 31 referências).
+- **Honestidade editorial:** fato bíblico separado de contexto cultural (Reino do Norte/Baal/Fenícia; Judá entre Assíria, Egito e Babilônia; Babilônia e Pérsia); hipóteses, tradições e discussões rotuladas — autoria de Isaías e Daniel, tradição da morte de Isaías e Jeremias, localizações de Elias, Dario o medo e datas convencionais não afirmados como certos.
+- **Teto de tamanho (decisão registrada):** os quatro textos são pedaços preguiçosos; teto total de JS sobe de 9,65 para 9,75 MB em `scripts/check-tamanhos.mjs`, entrada e inicialização inalteradas (entrada segue 164,4 KB; total 9.677,4 KB).
+- **Arquivos:** novos `src/dalet/biblioteca/personagens-completos/{elias,isaias,jeremias,daniel}.ts`; alterados `personagensTextoCompleto.ts`, `scripts/check-biblioteca.ts`, `scripts/check-tamanhos.mjs` e este registro. Sem imagem/áudio novo: publicar é só texto pelo GitHub e deploy manual na Vercel.
+- Leitura, abas e voz nos aparelhos de Genildo não testadas: teste dele.
+- App: https://dalet-estudos.vercel.app/
