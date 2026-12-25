@@ -120,7 +120,10 @@ for (const arquivo of [
 // completo (31 meditações); Moody lote 1 (23 dez 2026), os dois
 // textos de "Short Talks" (1900) da prateleira, completos;
 // Moody lote 2 (24 dez 2026), os dois sermões restantes;
-// Wesley (24 dez 2026), os quatro sermões da prateleira.
+// Wesley (24 dez 2026), os quatro sermões da prateleira;
+// Spurgeon (24 dez 2026, noite), os seis textos dos Clássicos
+// completos — sem eles o cartão mostrava só "1 min de leitura",
+// diferente do Wesley (print de Genildo).
 // Texto monta, palavras reais batem com o metadado e a
 // cobertura declara o que há.
 const CLASSICOS_ESPERADOS: Record<string, { partes: number; cobertura: string }> = {
@@ -164,6 +167,30 @@ const CLASSICOS_ESPERADOS: Record<string, { partes: number; cobertura: string }>
     partes: 12,
     cobertura: 'Texto completo · Sermão 16',
   },
+  'spurgeon-cristo-imutavel': {
+    partes: 3,
+    cobertura: 'Texto completo · sermão nº 848 (1869)',
+  },
+  'spurgeon-ganhar-almas': {
+    partes: 3,
+    cobertura: 'Texto completo · sermão nº 850 (1869)',
+  },
+  'spurgeon-salvacao-graca': {
+    partes: 11,
+    cobertura: 'Texto completo · sermão nº 703 (1866)',
+  },
+  'spurgeon-viuva-importuna': {
+    partes: 3,
+    cobertura: 'Texto completo · sermão nº 856 (1869)',
+  },
+  'spurgeon-coracao-aberto': {
+    partes: 4,
+    cobertura: 'Texto completo · sermão nº 669 (1865)',
+  },
+  'spurgeon-devocional-descanso': {
+    partes: 2,
+    cobertura: 'Texto completo · Manhã e Noite, 1º de janeiro (manhã)',
+  },
 };
 afirmar(
   CLASSICOS_TEXTO_COMPLETO_METAS.length ===
@@ -199,7 +226,7 @@ for (const meta of CLASSICOS_TEXTO_COMPLETO_METAS) {
     `palavras reais de ${meta.fonteId}: ${palavras} = ${meta.palavras}`,
   );
   afirmar(
-    (minutosTextoCompletoClassico(meta.fonteId) ?? 0) >= 5,
+    (minutosTextoCompletoClassico(meta.fonteId) ?? 0) >= 2,
     `tempo do texto completo: ${meta.fonteId}`,
   );
   afirmar(

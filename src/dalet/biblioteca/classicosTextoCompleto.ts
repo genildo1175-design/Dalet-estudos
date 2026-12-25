@@ -16,18 +16,23 @@
  * duplicar; John Wesley, os quatro sermões da prateleira
  * completos — "Salvation by Faith" (Sermão 1, 1738), "The
  * Almost Christian" (Sermão 2, 1741), "The Means of Grace"
- * (Sermão 16) e "The New Birth" (Sermão 45). O resumo
- * atual fica como aba Resumo; o texto completo entra ao lado,
- * na aba Texto completo.
+ * (Sermão 16) e "The New Birth" (Sermão 45); Charles H.
+ * Spurgeon, os seis textos da prateleira completos — cinco
+ * sermões do "Metropolitan Tabernacle Pulpit" (nºs 848, 850,
+ * 703, 856 e 669) e a leitura de 1º de janeiro, manhã, de
+ * "Morning and Evening" sobre Josué 5:12. O resumo atual
+ * fica como aba Resumo; o texto completo entra ao lado, na
+ * aba Texto completo, e o cartão mostra os dois tempos.
  *
  * Fontes: edições Fleming H. Revell, originais em domínio
  * público, texto via Internet Archive; Wesley, "Sermons on
  * Several Occasions", texto da edição de 1872 via CCEL
  * (Christian Classics Ethereal Library). Andrew Murray
- * (1828–1917), D. L. Moody (1837–1899) e John Wesley
- * (1703–1791) morreram há mais de 70 anos: originais livres
- * também no Brasil. Tradução nossa por IA, não revisada;
- * nenhuma tradução portuguesa moderna foi consultada. Murray
+ * (1828–1917), D. L. Moody (1837–1899), John Wesley
+ * (1703–1791) e Charles H. Spurgeon (1834–1892) morreram
+ * há mais de 70 anos: originais livres também no Brasil.
+ * Tradução nossa por IA, não revisada; nenhuma tradução
+ * portuguesa moderna foi consultada. Murray
  * escreve na tradição devocional reformada de santidade (vida
  * de permanência e entrega total a Cristo); Moody, no
  * evangelismo prático e direto das suas campanhas; Wesley, na
@@ -140,6 +145,53 @@ export const CLASSICOS_TEXTO_COMPLETO_METAS: ClassicoTextoCompletoMeta[] = [
     selo: 'Tradução por IA · não revisada',
     credito:
       'John Wesley (1703–1791), “The Means of Grace”, Sermão 16 em “Sermons on Several Occasions”, sobre Malaquias 3:7. Original em domínio público, texto da edição de 1872 via CCEL (Christian Classics Ethereal Library). Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada.',
+  },  {
+    fonteId: 'spurgeon-cristo-imutavel',
+    cobertura: 'Texto completo · sermão nº 848 (1869)',
+    palavras: 7026,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'Charles H. Spurgeon (1834–1892), “Jesus Christ Immutable”, sermão nº 848, pregado em 3 de janeiro de 1869 no Metropolitan Tabernacle, sobre Hebreus 13:8. Original em domínio público, texto via CCEL (Christian Classics Ethereal Library). Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada.',
+  },
+  {
+    fonteId: 'spurgeon-ganhar-almas',
+    cobertura: 'Texto completo · sermão nº 850 (1869)',
+    palavras: 6547,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'Charles H. Spurgeon (1834–1892), “Soul-Winning”, sermão nº 850, pregado em 1869 no Metropolitan Tabernacle, sobre Provérbios 11:30. Original em domínio público, texto via CCEL (Christian Classics Ethereal Library). Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada.',
+  },
+  {
+    fonteId: 'spurgeon-salvacao-graca',
+    cobertura: 'Texto completo · sermão nº 703 (1866)',
+    palavras: 6990,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'Charles H. Spurgeon (1834–1892), “Salvation Altogether by Grace”, sermão nº 703, pregado em 29 de julho de 1866 no Metropolitan Tabernacle, sobre 2 Timóteo 1:9. Original em domínio público, texto via CCEL (Christian Classics Ethereal Library). Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada.',
+  },
+  {
+    fonteId: 'spurgeon-viuva-importuna',
+    cobertura: 'Texto completo · sermão nº 856 (1869)',
+    palavras: 6617,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'Charles H. Spurgeon (1834–1892), “The Importunate Widow”, sermão nº 856, pregado em 21 de fevereiro de 1869 no Metropolitan Tabernacle, sobre Lucas 18:1. Original em domínio público, texto via CCEL (Christian Classics Ethereal Library). Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada.',
+  },
+  {
+    fonteId: 'spurgeon-coracao-aberto',
+    cobertura: 'Texto completo · sermão nº 669 (1865)',
+    palavras: 6979,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'Charles H. Spurgeon (1834–1892), “Open Heart for the Great Savior”, sermão nº 669, pregado em 17 de dezembro de 1865 no Metropolitan Tabernacle, sobre João 1:12. Original em domínio público, texto via CCEL (Christian Classics Ethereal Library). Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada.',
+  },
+  {
+    fonteId: 'spurgeon-devocional-descanso',
+    cobertura: 'Texto completo · Manhã e Noite, 1º de janeiro (manhã)',
+    palavras: 364,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'Charles H. Spurgeon (1834–1892), “Morning and Evening”, leitura de 1º de janeiro, manhã, sobre Josué 5:12. Original em domínio público, texto via CCEL (Christian Classics Ethereal Library). Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada.',
   },
 ];
 
@@ -159,6 +211,17 @@ const CARREGADORES: Record<
   'wesley-quase-cristao': () => import('./classicos/wesleyQuaseCristao'),
   'wesley-salvacao-fe': () => import('./classicos/wesleySalvacaoFe'),
   'wesley-meios-graca': () => import('./classicos/wesleyMeiosGraca'),
+  'spurgeon-cristo-imutavel': () =>
+    import('./classicos/spurgeonCristoImutavel'),
+  'spurgeon-ganhar-almas': () => import('./classicos/spurgeonGanharAlmas'),
+  'spurgeon-salvacao-graca': () =>
+    import('./classicos/spurgeonSalvacaoGraca'),
+  'spurgeon-viuva-importuna': () =>
+    import('./classicos/spurgeonViuvaImportuna'),
+  'spurgeon-coracao-aberto': () =>
+    import('./classicos/spurgeonCoracaoAberto'),
+  'spurgeon-devocional-descanso': () =>
+    import('./classicos/spurgeonDevocionalDescanso'),
 };
 
 export function metaTextoCompletoClassico(
