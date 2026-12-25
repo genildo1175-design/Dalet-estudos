@@ -2,7 +2,8 @@
  * Personagens da Bíblia em texto completo (25 dez 2026, LOCAL).
  *
  * Registro leve: metadados das leituras completas de Abraão,
- * Jacó, José do Egito, Moisés, Elias, Isaías, Jeremias e Daniel. O texto de cada um mora em
+ * Jacó, José do Egito, Moisés, Elias, Isaías, Jeremias, Daniel,
+ * Saul, Davi, Salomão e Ezequias. O texto de cada um mora em
  * arquivo próprio (./personagens-completos/*.ts) e só baixa ao
  * abrir a leitura. Importar este registro NÃO baixa texto nenhum.
  *
@@ -101,6 +102,38 @@ export const PERSONAGENS_TEXTO_COMPLETO_METAS: PersonagemTextoCompletoMeta[] = [
     credito:
       'Estudo nosso a partir de Daniel e das demais passagens citadas em cada parte. Babilônia e Pérsia são apresentadas separadas do relato bíblico; data, autoria e identificações discutidas são ditas como discutidas.',
   },
+  {
+    fonteId: 'saul',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 2805,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de 1 Samuel 8–31 e das demais passagens citadas em cada parte. Monarquia inicial, tribos, filisteus e corte de Gibeá são apresentados separados do relato bíblico; cronologia, duração do reinado e divergências são ditas como discussão.',
+  },
+  {
+    fonteId: 'davi',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 2897,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de 1 Samuel 16–1 Reis 2, 1 Crônicas e das demais passagens citadas em cada parte. Corte, exército, Jerusalém, música e culto são apresentados separados do relato bíblico; cronologia, extensão do reino e autoria de salmos são ditas como discussão.',
+  },
+  {
+    fonteId: 'salomao',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 2877,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de 1 Reis 1–11, 2 Crônicas e das demais passagens citadas em cada parte. Corte, templo, comércio e sabedoria antiga são apresentados separados do relato bíblico; números grandes, cronologia e autoria sapiencial são ditos como discussão.',
+  },
+  {
+    fonteId: 'ezequias',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 2738,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de 2 Reis 18–20, Isaías 36–39, 2 Crônicas 29–32 e das demais passagens citadas em cada parte. Judá entre Assíria e Egito, cerco antigo e águas de Jerusalém são apresentados separados do relato bíblico; cronologia e números são ditos como discussão.',
+  },
 ];
 
 export function metaTextoCompletoPersonagem(
@@ -139,6 +172,14 @@ export async function carregarTextoCompletoPersonagem(
       return (await import('./personagens-completos/jeremias')).default;
     case 'daniel':
       return (await import('./personagens-completos/daniel')).default;
+    case 'saul':
+      return (await import('./personagens-completos/saul')).default;
+    case 'davi':
+      return (await import('./personagens-completos/davi')).default;
+    case 'salomao':
+      return (await import('./personagens-completos/salomao')).default;
+    case 'ezequias':
+      return (await import('./personagens-completos/ezequias')).default;
     default:
       return null;
   }
