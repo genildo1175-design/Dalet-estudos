@@ -9624,3 +9624,14 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Arquivos:** novo `src/dalet/biblioteca/classicos/murrayEscolaOracao.ts`; alterados `src/dalet/biblioteca/classicosTextoCompleto.ts`, `scripts/check-biblioteca.ts`, `scripts/check-tamanhos.mjs` e este registro. Sem imagem/áudio novo: publicar é só texto pelo GitHub e deploy manual na Vercel.
 - Leitura, abas e voz nos aparelhos de Genildo não testadas: teste dele.
 - App: https://dalet-estudos.vercel.app/
+
+## Nave e Easton completos nos Clássicos da fé — publicado (24 dez 2026)
+
+- Genildo pediu em 24 dez 2026 às 22:21 -03 completar os textos de Orville J. Nave e M. G. Easton. Preparado localmente e publicado com aprovação de Genildo às 22:23 -03; textos pelo GitHub e deploy manual na Vercel.
+- **"Estudo temático: a fé"** (`nave-estudo-fe`): verbete "Faith" de "Nave's Topical Bible" (1896) completo — é índice temático de referências, não ensaio: 12 partes (Escrituras gerais, Ordenada, Exemplificada, Instâncias, Fé em Cristo e exemplificada, Instâncias de fé em Cristo, Prova da fé e instâncias, Fortalecida por milagres, Soma total, Fraca), 120 parágrafos, 1.978 palavras, cerca de 11 min. Títulos, instâncias e remissões traduzidos; nomes dos livros bíblicos em português, capítulo/versículo/intervalos como na fonte. Trechos da fonte: "Conquests by" truncado na CCEL (traduzido "Conquistas por meio dela") e "S h) aron" lido como Sarona (Atos 9:35).
+- **"Estudo temático: a oração"** (`easton-estudo-oracao`): verbete "Prayer" do "Illustrated Bible Dictionary", terceira edição (Thomas Nelson, 1897), completo: 5 partes, 847 palavras, cerca de 5 min, incluindo a lista de orações respondidas e a citação final de Robinson.
+- Originais em domínio público via CCEL (Nave 1841–1917; Easton 1823–1894, mortos há mais de 70 anos, livres também no Brasil); tradução nossa por IA selada não revisada, nenhuma tradução portuguesa moderna consultada. Resumo fica como aba Resumo e texto completo ao lado; cartão passa a mostrar "Resumo 1 min · Texto completo X min"; cada texto só baixa ao abrir a leitura.
+- Com isso os **25 textos dos Clássicos da fé ficam completos**; nenhum segue só com 1 min.
+- **Arquivos:** novos `src/dalet/biblioteca/classicos/naveEstudoFe.ts` e `eastonEstudoOracao.ts`; alterados `src/dalet/biblioteca/classicosTextoCompleto.ts`, `scripts/check-biblioteca.ts` e este registro. Sem imagem/áudio novo: publicar é só texto pelo GitHub e deploy manual na Vercel. `npm run check` inteiro verde, build e tetos incluídos (total JS 9.526,4 KB de um teto de 9.550 KB, sem subir teto; pedaços novos preguiçosos no `dist`).
+- Leitura, abas e voz nos aparelhos de Genildo não testadas: teste dele.
+- App: https://dalet-estudos.vercel.app/
