@@ -326,6 +326,35 @@ check(
     DALET_MODULES.some((modulo) => modulo.id === 'comparador-traducoes') &&
     DALET_MODULES.some((modulo) => modulo.id === 'biblia-interlinear'),
 );
+// Pesquisa sem duplicidade (print de Genildo, 25 dez 2026 16:03):
+// Concordância (Departamento 02) e Busca avançada, Referências
+// cruzadas, Exegese e Hermenêutica (Departamento 04) já moram no
+// Centro de Estudos e não voltam como submenu de Pesquisa. Ficam
+// Descobrir, Simbolismo e tipologia e Assistente de investigação,
+// que não estão no Centro. Módulos seguem no registro.
+const categoriaPesquisa = DALET_NAVIGATION_CATEGORIES.find(
+  (categoria) => categoria.id === 'cat-pesquisa',
+)!;
+const modulosCentroPesquisa = [
+  'concordancia-biblica',
+  'pesquisa-avancada',
+  'referencias-cruzadas',
+  'laboratorio-exegese',
+  'laboratorio-hermeneutica',
+];
+check(
+  'Pesquisa só com Descobrir, Simbolismo e Assistente, sem duplicar o Centro',
+  categoriaPesquisa.items.map((item) => item.id).join(',') ===
+    'nav-descobrir,nav-simbolismo-tipologia,nav-assistente-investigacao' &&
+    !DALET_NAVIGATION_CATEGORIES.some((categoria) =>
+      categoria.items.some((item) =>
+        modulosCentroPesquisa.includes(item.targetModuleId),
+      ),
+    ) &&
+    modulosCentroPesquisa.every((id) =>
+      DALET_MODULES.some((modulo) => modulo.id === id),
+    ),
+);
 const itensLivros = DALET_NAVIGATION_CATEGORIES.flatMap((categoria) =>
   categoria.items
     .filter((item) => item.targetDestino?.tipo === 'livros')
