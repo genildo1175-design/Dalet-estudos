@@ -9807,3 +9807,10 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Verificação:** `check-radio` verde (doze faixas, crédito exato, áudio presente e leve). As duas provas antigas quebradas na `main` (capas versionadas da Linha do Tempo e pré-carga removida) fora da etapa, sem correção, aguardando decisão dele.
 - Escuta nos aparelhos de Genildo não testada: teste dele, pelo ouvido.
 - App: https://dalet-estudos.vercel.app/
+
+## Povos do Mundo: limpeza das imagens antigas sem uso — feito (25 dez 2026)
+
+- Genildo aprovou em 25 dez 2026 às 11:14 -03 a limpeza pela lista exata, junto do início da leva 1 dos Livros da Bíblia. Antes de apagar, reconferido sobre a `main` publicada `f4091c6`: zero referência no código aos 10 arquivos e total exato de 1.242.780 bytes.
+- **Apagados do repositório, somente estes 10:** `src/assets/images/civ_egypt_relief_1796666296499.jpg`, `civ_mesopotamia_relief_1796666296485.jpg`, `civ_classical_mediterranean_1796666296447.jpg`, `civ_levant_basalt_1796666297627.jpg`, `artifact_cyrus_cylinder_1796616302674.jpg`, `artifact_pilate_stone_1796616304326.jpg`, `artifact_tel_dan_stele_1796616302743.jpg`, `artifact_ancient_coin_pottery_1796616304831.jpg`, `public/biblioteca/capas/povos-assirios.jpg` e `public/biblioteca/capas/povos-mesopotamia.jpg`. Um commit por arquivo (`ce39019` a `b26ae0a`). Nenhum outro arquivo apagado; artes da Linha do Tempo/Personagens antes reaproveitadas continuam em uso lá e ficaram.
+- As 15 imagens novas dos Povos seguem como publicadas; a limpeza não muda a tela, só tira peso do servidor.
+- App: https://dalet-estudos.vercel.app/
