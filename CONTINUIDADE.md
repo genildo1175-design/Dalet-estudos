@@ -9984,3 +9984,10 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - Arquivos: novo `src/dalet/modules/EscatologiaModule.tsx`, novo `scripts/check-escatologia.ts`; alterados `navigation.ts`, `modulesRegistry.ts`, `navigationMenuData.ts`, `retornoRevista.ts`, `scripts/check-modo-app.ts` (39 módulos) e este registro. Amostra: `amostra-escatologia-lote1-2026-12-25.html`.
 - Verificação local verde: `check-escatologia` 7 verificações, `check-modo-app` 113, `tsc` sem erro. Nada apagado, sem SQL, sem binário novo. Sem prova nos aparelhos dele. Próximo lote 2 (profetas) só com aprovação dele, não preparado.
 - App: https://dalet-estudos.vercel.app/
+
+## DALET | ESCATOLOGIA lote 2 (profetas) — publicado (25 dez 2026)
+
+- Genildo aprovou preparar o lote 2 às 16:54 -03, sobre a `main` publicada `dd66404` (lote 1). Preparado localmente, aprovado por Genildo publicar às 16:55 -03. **Publicado**: código e prova em texto pelo GitHub, deploy manual de produção READY com alias principal.
+- Cinco seções novas na revista, no padrão Genealogias, com selo de evidência e referências clicáveis com janela completa e retorno exato: os profetas e o dia do Senhor (Amós, Joel citado no Pentecostes); Isaías (Sião, Príncipe da Paz, rebento de Jessé, morte tragada, Servo, novos céus e nova terra, debate de unidade/datação declarado); Jeremias e Ezequiel (nova aliança, Renovo, setenta anos, coração novo, ossos secos em camadas declaradas, Gogue e Magogue, rio do templo); profetas menores (Oséias, Miquéias/Belém, Habacuque, Sofonias, Ageu, Jonas); Zacarias e Malaquias (Rei humilde, trinta moedas, traspassado, fonte, monte das Oliveiras, mensageiro, sol da justiça, Elias). Sem duplicar Tempos de Deus nem Simbolismo e tipologia.
+- Arquivos: alterados `src/dalet/modules/EscatologiaModule.tsx`, `scripts/check-escatologia.ts` (lotes 1–2) e este registro. Amostra: `amostra-escatologia-lote2-2026-12-25.html`. Sem binário novo, nada apagado, sem SQL. Sem prova nos aparelhos dele.
+- App: https://dalet-estudos.vercel.app/
