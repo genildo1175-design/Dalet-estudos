@@ -561,6 +561,48 @@ afirmar(
   );
 }
 
+
+// Livros da Bíblia, leva 1 (Gênesis a 1 Reis): uma arte própria
+// por livro (25 dez 2026), sem repetição entre os 11 e sem
+// reaproveitar arte de outro assunto.
+{
+  const livrosLeva1: Array<[string, string]> = [
+    ['gen', 'pentateuco'], ['exo', 'pentateuco'],
+    ['lev', 'pentateuco'], ['num', 'pentateuco'],
+    ['deu', 'pentateuco'], ['jos', 'historicos'],
+    ['jui', 'historicos'], ['rut', 'historicos'],
+    ['1sa', 'historicos'], ['2sa', 'historicos'],
+    ['1re', 'historicos'],
+  ];
+  const fonteImagensLivros = readFileSync(
+    new URL('../src/dalet/biblioteca/bibliotecaCapasImagens.ts', import.meta.url),
+    'utf8',
+  );
+  const artesVistas = new Set<string>();
+  for (const [id, categoria] of livrosLeva1) {
+    const arte = arteDaChave(chaveArteLivro(categoria, id));
+    afirmar(Boolean(arte), `capa própria do livro existe: ${id}`);
+    afirmar(
+      arte!.id === `livro-${id}` && arte!.origem === 'gerada',
+      `arte do livro é a dele, gerada para o Dalet: ${id}`,
+    );
+    afirmar(!artesVistas.has(arte!.id), `sem repetição de arte entre livros da leva 1: ${id}`);
+    artesVistas.add(arte!.id);
+    afirmar(
+      fonteImagensLivros.includes(`livros/livro-${id}-v1.webp`),
+      `capa do livro resolve para o arquivo dele: ${id}`,
+    );
+    const bytes = readFileSync(
+      new URL(`../src/assets/images/livros/livro-${id}-v1.webp`, import.meta.url),
+    ).length;
+    afirmar(
+      bytes > 0 && bytes < 160_000,
+      `imagem do livro leve para o celular: ${id} (${bytes} bytes)`,
+    );
+  }
+  afirmar(artesVistas.size === 11, 'leva 1: onze livros, onze artes distintas');
+}
+
 // Rodapé de capa sem licença duplicada: o crédito exibido traz a
 // licença uma vez só, em todas as artes do acervo, e nenhuma tela
 // da Biblioteca acrescenta `licenca` por cima do crédito.
