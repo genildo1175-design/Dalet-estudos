@@ -28,7 +28,12 @@
  * Torrey, os três estudos da prateleira completos — Livro I,
  * capítulo I, "God as Spirit", e Livro IV, capítulos V e VI,
  * "Justification" e "The New Birth", de "What the Bible
- * Teaches" (1898). O resumo atual
+ * Teaches" (1898); Orville J. Nave, o verbete "Faith" de
+ * "Nave's Topical Bible" (1896) completo, índice temático de
+ * referências com divisões, exemplos e remissões; M. G.
+ * Easton, o verbete "Prayer" do "Illustrated Bible
+ * Dictionary" (1897) completo. Com isso os 25 textos dos
+ * Clássicos da fé ficam completos. O resumo atual
  * fica como aba Resumo; o texto completo entra ao lado, na
  * aba Texto completo, e o cartão mostra os dois tempos.
  *
@@ -38,7 +43,8 @@
  * (Christian Classics Ethereal Library). Andrew Murray
  * (1828–1917), D. L. Moody (1837–1899), John Wesley
  * (1703–1791), Charles H. Spurgeon (1834–1892), Charles G.
- * Finney (1792–1875) e R. A. Torrey (1856–1928) morreram
+ * Finney (1792–1875), R. A. Torrey (1856–1928), Orville J.
+ * Nave (1841–1917) e M. G. Easton (1823–1894) morreram
  * há mais de 70 anos: originais livres também no Brasil.
  * Tradução nossa por IA, não revisada; nenhuma tradução
  * portuguesa moderna foi consultada. Murray
@@ -258,6 +264,22 @@ export const CLASSICOS_TEXTO_COMPLETO_METAS: ClassicoTextoCompletoMeta[] = [
     credito:
       'R. A. Torrey (1856–1928), “The New Birth”, Livro IV, capítulo VI de “What the Bible Teaches” (1898). Original em domínio público, texto da edição de 1898 via Internet Archive. Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada.',
   },
+  {
+    fonteId: 'nave-estudo-fe',
+    cobertura: 'Texto completo · verbete “Fé” (1896)',
+    palavras: 1978,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'Orville J. Nave (1841–1917), verbete “Faith” de “Nave’s Topical Bible” (1896), índice temático de referências bíblicas com divisões, exemplos e remissões. Original em domínio público, texto via CCEL (Christian Classics Ethereal Library). Tradução nossa a partir do original inglês, com os nomes dos livros bíblicos em português; nenhuma tradução portuguesa moderna foi consultada.',
+  },
+  {
+    fonteId: 'easton-estudo-oracao',
+    cobertura: 'Texto completo · verbete “Oração” (1897)',
+    palavras: 847,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'M. G. Easton (1823–1894), verbete “Prayer” do “Illustrated Bible Dictionary”, terceira edição (Thomas Nelson, 1897). Original em domínio público, texto via CCEL (Christian Classics Ethereal Library). Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada.',
+  },
 ];
 
 const CARREGADORES: Record<
@@ -296,6 +318,8 @@ const CARREGADORES: Record<
   'torrey-justificacao': () => import('./classicos/torreyJustificacao'),
   'torrey-novo-nascimento': () =>
     import('./classicos/torreyNovoNascimento'),
+  'nave-estudo-fe': () => import('./classicos/naveEstudoFe'),
+  'easton-estudo-oracao': () => import('./classicos/eastonEstudoOracao'),
 };
 
 export function metaTextoCompletoClassico(

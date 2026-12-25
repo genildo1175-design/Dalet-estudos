@@ -219,6 +219,14 @@ const CLASSICOS_ESPERADOS: Record<string, { partes: number; cobertura: string }>
     partes: 4,
     cobertura: 'Texto completo · Livro IV, capítulo VI (1898)',
   },
+  'nave-estudo-fe': {
+    partes: 12,
+    cobertura: 'Texto completo · verbete “Fé” (1896)',
+  },
+  'easton-estudo-oracao': {
+    partes: 5,
+    cobertura: 'Texto completo · verbete “Oração” (1897)',
+  },
 };
 afirmar(
   CLASSICOS_TEXTO_COMPLETO_METAS.length ===
