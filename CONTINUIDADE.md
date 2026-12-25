@@ -9966,3 +9966,12 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Arquivos:** alterados `src/dalet/core/navigationMenuData.ts`, `scripts/check-modo-app.ts` (trava: Pesquisa só com os três, cinco fora de qualquer categoria e módulos vivos no registro) e este registro. Amostra antes/depois: `amostra-menu-pesquisa-sem-duplicidade-2026-12-25.html` (folha declarada, não captura).
 - Verificação local verde: `check-modo-app` 113 verificações, `check-centro-estudos` verde, `tsc` sem erro, build ok. Nada apagado, sem SQL. Sem prova nos aparelhos dele.
 - App: https://dalet-estudos.vercel.app/
+
+## Botões ↩/topo duplicados na Revista do Centro — correção publicada (25 dez 2026)
+
+- Print de Genildo às 16:37 -03 (Revista Dalet — Línguas Bíblicas, Caderno do estudante): botão de retorno ↩ e voltar ao topo duplicados no canto inferior direito, dois pares sobrepostos. Ordem dele: corrigir.
+- Causa achada: a Revista tem o par flutuante próprio da navegação editorial (↩ do ponto de leitura + topo, em `NavegacaoEditorialRevista`) e a área central (`CentralWorkspace`) desenha por cima as `SetasPadraoDalet` (último passo + topo) em todo módulo fora da lista de exceções — as revistas antigas (Genealogias, Santuário, Tempos, Nomes) estão na lista, mas `centro-estudos`, que abre a Revista por dentro, ficou de fora. Mesmo defeito valeria para qualquer módulo futuro que abra revista por dentro.
+- Preparada localmente sobre a `main` remota `5b95404`, aprovada por Genildo publicar às 16:38 -03. **Publicada**: código e prova em texto pelo GitHub, deploy manual de produção READY com alias principal. Correção: a navegação editorial marca a página (`data-revista-editorial`) e as `SetasPadraoDalet` se recolhem ao ver a marca, em qualquer módulo, sem depender de lista de exceções. Um par só: na Revista, ↩ do ponto de leitura e topo dela; fora dela (departamentos do Centro e demais páginas do padrão), o par do padrão continua igual. Nenhum botão funcional removido, nada apagado, sem SQL.
+- **Arquivos:** alterados `src/dalet/components/NavegacaoEditorialRevista.tsx` (marca + recolhimento), `scripts/check-centro-estudos.ts` (trava contra a duplicação voltar) e este registro. Amostra antes/depois: `amostra-botoes-retorno-duplicados-2026-12-25.html` (folha declarada, não captura).
+- Verificação local verde: `check-centro-estudos` verde com a trava nova, `check-padrao-genealogias` verde, `tsc` sem erro. Sem prova nos aparelhos dele.
+- App: https://dalet-estudos.vercel.app/
