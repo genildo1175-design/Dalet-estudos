@@ -70,6 +70,7 @@ const ReaderInterlinearStrip = lazy(() =>
 );
 
 const EMPTY_WORD_TONES: Record<number, VerseHighlightTone> = {};
+const EMPTY_WORD_METAS: Record<number, MarcaMeta> = {};
 const EMPTY_LINKED_CONTENT_INDEXES: ReadonlySet<number> = new Set();
 const EMPTY_INTERLINEAR_MEANINGS = new Map<string, string>();
 const EMPTY_STRONG_CODES: Record<number, string> = {};
@@ -616,6 +617,46 @@ export function ReaderVerseList({
     previousWordTonesRef.current = wordTonesByVerse;
   }, [wordTonesByVerse]);
 
+  // Estilo/categoria das marcas de palavra por versículo, com o
+  // mesmo reaproveitamento dos índices acima (25 dez 2026): antes
+  // cada linha recebia um Object.fromEntries novo a cada render da
+  // lista, o que furava a memoização da linha — qualquer mudança
+  // no Leitor (selecionar versículo, subtítulos chegando, narração
+  // andando) re-renderizava o capítulo inteiro, palavra por
+  // palavra. Agora objeto só muda no versículo cuja marca mudou.
+  const previousWordMetasRef = useRef(
+    new Map<number, Record<number, MarcaMeta>>(),
+  );
+  const wordMetasByVerse = useMemo(() => {
+    const result = new Map<number, Record<number, MarcaMeta>>();
+    for (const [verseNumber, tones] of wordTonesByVerse) {
+      const metas: Record<number, MarcaMeta> = {};
+      for (const idx of Object.keys(tones)) {
+        const meta = marcasMeta[makeWordKey(verseNumber, Number(idx))];
+        if (meta) metas[Number(idx)] = meta;
+      }
+      if (Object.keys(metas).length > 0) result.set(verseNumber, metas);
+    }
+    for (const [verseNumber, metas] of result) {
+      const previous = previousWordMetasRef.current.get(verseNumber);
+      if (
+        previous &&
+        Object.keys(previous).length === Object.keys(metas).length &&
+        Object.entries(metas).every(
+          ([idx, meta]) => previous[Number(idx)] === meta,
+        )
+      ) {
+        result.set(verseNumber, previous);
+      }
+    }
+    return result;
+    // makeWordKey só muda com livro/capítulo/edição, já nas dependências.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [wordTonesByVerse, marcasMeta, currentBook.id, currentChapter, currentEdition.id]);
+  useEffect(() => {
+    previousWordMetasRef.current = wordMetasByVerse;
+  }, [wordMetasByVerse]);
+
   const previousLinkedRef = useRef(new Map<number, ReadonlySet<number>>());
   const linkedContentIndexesByVerse = useMemo(() => {
     const result = new Map<number, Set<number>>();
@@ -800,16 +841,9 @@ export function ReaderVerseList({
                       wordTonesByVerse.get(verse.number) ?? EMPTY_WORD_TONES
                     }
                     verseMeta={marcasMeta[verseKey] ?? null}
-                    wordMetas={Object.fromEntries(
-                      Object.keys(
-                        wordTonesByVerse.get(verse.number) ?? EMPTY_WORD_TONES,
-                      )
-                        .map((idx) => [
-                          Number(idx),
-                          marcasMeta[makeWordKey(verse.number, Number(idx))],
-                        ])
-                        .filter(([, meta]) => meta),
-                    )}
+                    wordMetas={
+                      wordMetasByVerse.get(verse.number) ?? EMPTY_WORD_METAS
+                    }
                     faixaPendente={faixaInicio === verse.number}
                     showInterlinear={
                       showInterlinear && interlinearStatus === 'ready'

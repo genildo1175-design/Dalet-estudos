@@ -3534,8 +3534,17 @@ export default function LeituraBiblicaModule({
         onSelectVoice={handleSelectAudioVoice}
       />
 
-      {recursos.ferramentasAvancadas && (
-      <Suspense fallback={null}>
+      {/* Painel de estudo só monta com ferramenta pedida (25 dez
+          2026): montado fechado no Estudo, ele baixava e processava
+          na abertura do Leitor o painel inteiro e suas bases
+          (comentários clássicos, Mackintosh de Gênesis, introduções)
+          sem nada na tela — medido no build: 38 arquivos,
+          1.111.802 bytes (404.083 gzip) além do Leitor. Fechado, o
+          painel já devolvia null; agora nem monta. No Workspace o
+          pedido é consumido pelo ambiente, então a folha nem pisca.
+          Só o acionado carrega. */}
+      {recursos.ferramentasAvancadas && studyToolRequest && !studyModeEfetivo && (
+      <Suspense fallback={avisoCarregando('Carregando estudo…')}>
       <ReaderStudyPanel
         request={studyToolRequest}
         currentBook={currentBook}
