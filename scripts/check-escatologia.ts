@@ -10,4 +10,8 @@ check('referência clicável janela',mod.includes('JanelaVersiculoFlutuante')&&m
 check('menu História escatologia',menu.includes("id: 'nav-escatologia'")&&menu.includes("targetModuleId: 'escatologia'"));
 check('registro preguiçoso',reg.includes("id: 'escatologia'")&&reg.includes("import('../modules/EscatologiaModule')"));
 check('sem CPAD',mod.includes('nunca a edição CPAD'));
-console.log(`Escatologia lote 1 conferida: ${n} verificações.`);
+check('profetas dia do Senhor',mod.includes('esc-profetas')&&mod.includes('dia do Senhor'));
+check('Isaías novos céus',mod.includes('esc-isaias')&&mod.includes('novos céus e nova terra'));
+check('Jeremias Ezequiel',mod.includes('esc-jeremias-ezequiel')&&mod.includes('ossos secos'));
+check('menores Zacarias Malaquias',mod.includes('esc-menores')&&mod.includes('esc-zacarias-malaquias')&&mod.includes('sol da justiça'));
+console.log(`Escatologia lotes 1-2 conferida: ${n} verificações.`);
