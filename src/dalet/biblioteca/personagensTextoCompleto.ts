@@ -1,0 +1,105 @@
+/**
+ * Personagens da Bíblia em texto completo (25 dez 2026, LOCAL).
+ *
+ * Registro leve: metadados das leituras completas de Abraão,
+ * Jacó, José do Egito e Moisés. O texto de cada um mora em
+ * arquivo próprio (./personagens-completos/*.ts) e só baixa ao
+ * abrir a leitura. Importar este registro NÃO baixa texto nenhum.
+ *
+ * Desenho editorial: estudo nosso a partir das Escrituras, com
+ * referências exatas por parte; contexto cultural da época
+ * separado do relato bíblico e hipóteses/tradições rotuladas
+ * como tais, sem apresentar data, rota ou identificação
+ * discutida como certa. Selo visível: estudo gerado por IA,
+ * não revisado.
+ */
+
+export interface PersonagemTextoCompletoMeta {
+  fonteId: string;
+  cobertura: string;
+  palavras: number;
+  selo: string;
+  credito: string;
+}
+
+export interface PersonagemTextoCompletoParte {
+  titulo: string;
+  paragrafos: string[];
+  referencias?: string[];
+}
+
+export interface PersonagemTextoCompleto {
+  abertura: string;
+  partes: PersonagemTextoCompletoParte[];
+  conclusao: string;
+}
+
+const SELO = 'Estudo gerado por IA · não revisado';
+
+export const PERSONAGENS_TEXTO_COMPLETO_METAS: PersonagemTextoCompletoMeta[] = [
+  {
+    fonteId: 'abraao',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 2697,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de Gênesis 11–25 e das demais passagens citadas em cada parte. O contexto cultural (Mesopotâmia, Canaã e Egito no mundo seminômade dos patriarcas) é apresentado separado do relato bíblico; datas e identificações discutidas são ditas como discutidas.',
+  },
+  {
+    fonteId: 'jaco',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 2865,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de Gênesis 25–50 e das demais passagens citadas em cada parte. Costumes de família, primogenitura, casamento e rebanhos no mundo patriarcal são apresentados separados do relato bíblico; o que é hipótese é dito como hipótese.',
+  },
+  {
+    fonteId: 'jose-egito',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 2808,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de Gênesis 37–50 e das demais passagens citadas em cada parte. O contexto egípcio (administração, celeiros, nomes e costumes) é apresentado separado do relato bíblico; nenhum faraó é identificado como certo.',
+  },
+  {
+    fonteId: 'moises',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 2686,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de Êxodo a Deuteronômio e das demais passagens citadas em cada parte. Egito, Midiã, deserto, aliança e tabernáculo são apresentados com o relato bíblico à frente; rota e datas discutidas são ditas como discutidas.',
+  },
+];
+
+export function metaTextoCompletoPersonagem(
+  fonteId: string,
+): PersonagemTextoCompletoMeta | null {
+  return (
+    PERSONAGENS_TEXTO_COMPLETO_METAS.find((m) => m.fonteId === fonteId) ??
+    null
+  );
+}
+
+export function minutosTextoCompletoPersonagem(
+  fonteId: string,
+): number | null {
+  const meta = metaTextoCompletoPersonagem(fonteId);
+  return meta ? Math.max(1, Math.round(meta.palavras / 180)) : null;
+}
+
+export async function carregarTextoCompletoPersonagem(
+  fonteId: string,
+): Promise<PersonagemTextoCompleto | null> {
+  switch (fonteId) {
+    case 'abraao':
+      return (await import('./personagens-completos/abraao')).default;
+    case 'jaco':
+      return (await import('./personagens-completos/jaco')).default;
+    case 'jose-egito':
+      return (await import('./personagens-completos/joseEgito')).default;
+    case 'moises':
+      return (await import('./personagens-completos/moises')).default;
+    default:
+      return null;
+  }
+}
