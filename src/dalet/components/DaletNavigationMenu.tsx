@@ -137,12 +137,17 @@ export function DaletNavigationMenu({
   const rotuloItem = (item: DaletNavToolItem) =>
     item.id === 'nav-leitor-biblico' ? 'Ler a Bíblia' : item.label;
 
-  // Menu principal direto (correção de Genildo, 25 dez 2026):
+  // Menu principal direto (correções de Genildo, 25 dez 2026):
   // categoria de um item só com o mesmo nome do item — o Centro de
   // Estudos no lugar de "Idiomas Originais" — abre direto, sem
-  // submenu repetindo o que já mora dentro dele.
+  // submenu repetindo o que já mora dentro dele. Bíblia também:
+  // ficou só Ler a Bíblia (Comparação e Interlinear moram no
+  // Centro), então abre direto com esse rótulo, sem submenu de um
+  // item só.
   const itemDireto = (category: DaletNavCategory) =>
-    category.items.length === 1 && category.items[0].label === category.title
+    category.items.length === 1 &&
+    (category.items[0].label === category.title ||
+      category.id === 'cat-biblia')
       ? category.items[0]
       : null;
 
@@ -261,10 +266,16 @@ export function DaletNavigationMenu({
                   }`}
                 >
                   <span className="flex shrink-0 items-center justify-center h-6 w-6 text-[#E8C476]">
-                    <span aria-hidden="true" className="font-dalet-display text-[1.1rem] font-semibold leading-none">א</span>
+                    {category.id === 'cat-centro-estudos' ? (
+                      <span aria-hidden="true" className="font-dalet-display text-[1.1rem] font-semibold leading-none">א</span>
+                    ) : (
+                      <DaletIcon name={category.iconName} size={18} />
+                    )}
                   </span>
                   <span className="truncate whitespace-nowrap text-[13px] font-semibold tracking-normal">
-                    {category.title}
+                    {category.id === 'cat-biblia'
+                      ? rotuloItem(direto)
+                      : category.title}
                   </span>
                 </button>
               );

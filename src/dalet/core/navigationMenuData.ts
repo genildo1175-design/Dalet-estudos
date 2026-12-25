@@ -30,6 +30,13 @@ export interface DaletNavCategory {
  */
 export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
   {
+    // Correção de Genildo (25 dez 2026, print 15:56): dentro de
+    // Bíblia ficavam Comparação de traduções e Bíblia interlinear,
+    // que já moram no Departamento 01 do Centro de Estudos. No menu
+    // Bíblia fica só Ler a Bíblia, direto, sem submenu. Os módulos
+    // comparador-traducoes e biblia-interlinear continuam existindo
+    // e abrindo pelo Centro, pela busca e pela última tela salva —
+    // só a duplicação do menu saiu.
     id: 'cat-biblia',
     title: 'Bíblia',
     iconName: 'book',
@@ -41,22 +48,6 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
         targetModuleId: 'leitura-biblica',
         categoryLabel: 'Bíblia',
         description: 'Leitura textual contínua em coluna acadêmica com suporte a painel contextual.',
-      },
-      {
-        id: 'nav-comparacao-traducoes',
-        label: 'Comparação de traduções',
-        iconName: 'columns',
-        targetModuleId: 'comparador-traducoes',
-        categoryLabel: 'Bíblia',
-        description: 'Comparação lado a lado, por versículo, diferenças vocabulares e alinhamento interlinear.',
-      },
-      {
-        id: 'nav-biblia-interlinear',
-        label: 'Bíblia interlinear',
-        iconName: 'layers',
-        targetModuleId: 'biblia-interlinear',
-        categoryLabel: 'Bíblia',
-        description: 'Alinhamento palavra por palavra entre o texto original e a tradução.',
       },
     ],
   },
