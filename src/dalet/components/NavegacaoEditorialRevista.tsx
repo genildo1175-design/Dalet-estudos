@@ -201,6 +201,13 @@ export function NavegacaoEditorialRevista({
 
   return (
     <>
+      {/* Marcador (correção 25 dez 2026): página com navegação
+          editorial já tem o par flutuante próprio (↩ + topo);
+          as SetasPadraoDalet da área central se recolhem ao
+          ver este marcador, em qualquer módulo — sem lista de
+          exceções para esquecer (foi o defeito da Revista do
+          Centro de Estudos: dois pares sobrepostos). */}
+      <span data-revista-editorial hidden />
       {/*
         Faixa opaca colada ao topo da área de rolagem (correção
         do lote 8): sem ela, a linha de texto que passa por
@@ -399,6 +406,7 @@ export function BotaoRetornoRevista({
  */
 export function SetasPadraoDalet({ onUltimoPasso }: { onUltimoPasso?: () => void }) {
   const [mostrarTopo, setMostrarTopo] = useState(false);
+  const [revistaEditorialAberta, setRevistaEditorialAberta] = useState(false);
   useEffect(() => {
     const area = areaDeRolagem();
     if (!area) return;
@@ -407,6 +415,24 @@ export function SetasPadraoDalet({ onUltimoPasso }: { onUltimoPasso?: () => void
     area.addEventListener('scroll', atualizar, { passive: true });
     return () => area.removeEventListener('scroll', atualizar);
   }, []);
+  // Um par só (correção 25 dez 2026): se a página aberta tem
+  // navegação editorial de revista, o par dela (↩ do ponto de
+  // leitura + topo) é o único; estas setas se recolhem. Vale
+  // para qualquer módulo que abra uma revista por dentro, sem
+  // depender de lista de exceções na área central.
+  useEffect(() => {
+    const area = areaDeRolagem();
+    if (!area) return;
+    const conferir = () =>
+      setRevistaEditorialAberta(
+        Boolean(area.querySelector('[data-revista-editorial]')),
+      );
+    conferir();
+    const observador = new MutationObserver(conferir);
+    observador.observe(area, { childList: true, subtree: true });
+    return () => observador.disconnect();
+  }, []);
+  if (revistaEditorialAberta) return null;
   if (!onUltimoPasso && !mostrarTopo) return null;
   const classe =
     'flex h-[48px] w-[48px] items-center justify-center rounded-full border border-[#C69B3A] bg-[#14100A] text-[#DFB85C] shadow-xl hover:bg-[#241B0C] cursor-pointer';
