@@ -106,6 +106,25 @@ ok(modulo.includes('PALAVRA EM ESTUDO') && modulo.includes('↩'), 'Centro mostr
 ok(modulo.includes('abrirVersiculo(contexto.bookId, contexto.chapter, contexto.verse)'), 'retorno exato ao livro, capítulo e versículo');
 ok(modulo.includes('abrirStrong(contexto.code!)') && modulo.includes('abrirBusca(contexto.original!)'), 'ações diretas Strong e Concordância da palavra');
 
+// Lote 3: hebraico introdutório no departamento 05, com exercícios e
+// progresso somente neste aparelho, carregando só ao abrir.
+const hebraico = ler('src/dalet/centro/HebraicoIntrodutorio.tsx');
+ok(modulo.includes("lazy(() => import('../centro/HebraicoIntrodutorio'))"), 'aulas preguiçosas, só ao abrir');
+ok(modulo.includes("departamento.id === 'centro-aprendizagem'"), 'formação dentro do departamento 05');
+ok(modulo.includes('Hebraico introdutório'), 'cartão da formação no Centro');
+ok((hebraico.match(/id: '(direcao-alfabeto|vogais-niqqud|genesis-1-1|artigo-preposicoes|substantivo|raiz-verbo)'/g) ?? []).length === 6, 'seis aulas introdutórias');
+ok((hebraico.match(/pergunta: '/g) ?? []).length === 18, 'dezoito exercícios, três por aula');
+ok((hebraico.match(/certa: [0-2],/g) ?? []).length === 18, 'cada exercício com resposta certa');
+ok(hebraico.includes('Estudo gerado por IA · não revisado'), 'selo honesto do conteúdo gerado');
+ok(hebraico.includes('Gesenius') && hebraico.includes('1910') && hebraico.includes('domínio público'), 'fonte clássica livre citada');
+ok(hebraico.includes("'dalet-centro-hebraico-progresso-v1'"), 'progresso persistido neste aparelho');
+ok(hebraico.includes('neste aparelho'), 'progresso local declarado na tela');
+ok(hebraico.includes("onNavigateModule('laboratorio-idiomas')"), 'alfabeto reaproveita o Laboratório, sem duplicar');
+ok(hebraico.includes('abrirVersiculo('), 'passagens ligadas ao versículo exato');
+for (const proibido of ['em breve', 'piloto', 'login', 'sincroniz']) {
+  ok(!hebraico.toLowerCase().includes(proibido), `sem promessa/bastidor nas aulas: ${proibido}`);
+}
+
 if (falhas > 0) {
   console.error(`check-centro-estudos: ${falhas} falha(s)`);
   process.exit(1);
