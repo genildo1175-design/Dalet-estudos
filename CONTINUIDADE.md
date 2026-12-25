@@ -9729,3 +9729,15 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Arquivos:** novos `src/dalet/biblioteca/personagens-completos/{samuel,pedro,joaoApostolo,tiagoZebedeu}.ts`; alterados `personagensTextoCompleto.ts`, `scripts/check-biblioteca.ts`, `scripts/check-tamanhos.mjs` e este registro. Sem imagem/áudio novo (imagens atuais mantidas).
 - Leitura, abas e voz nos aparelhos de Genildo não testadas: teste dele.
 - App: https://dalet-estudos.vercel.app/
+
+## Personagens: Paulo, Estêvão, Barnabé e Timóteo em texto completo — publicado (25 dez 2026)
+
+- Genildo pediu em 25 dez 2026 às 08:21 -03, com print do celular, continuar o mesmo processo com os personagens do print: Paulo de Tarso (Saulo), Estêvão, Barnabé (José) e Timóteo. Preparado localmente sobre a `main` publicada `40f4e1e` (reconferida sem mudança) e **publicado com aprovação de Genildo às 08:24 -03**; textos pelo GitHub e deploy manual na Vercel. Imagem nova de Timóteo não pedida nesta etapa.
+- **Os quatro textos**, mesmo padrão extremamente profundo das levas anteriores, selo "Estudo gerado por IA · não revisado", resumo como aba Resumo e texto completo ao lado, cada um só baixando ao abrir a leitura: Paulo (14 partes, 28 parágrafos, 3.764 palavras, cerca de 21 min, 74 referências); Estêvão (14/28, 3.375, cerca de 19 min, 53); Barnabé (14/28, 3.490, cerca de 19 min, 34); Timóteo (14/28, 3.528, cerca de 20 min, 51). Com isso, 28 dos 43 personagens ficam completos.
+- **Honestidade editorial:** fato bíblico separado de cultura da época (Tarso e diáspora, helenistas e sinagogas, Chipre e Antioquia, Listra e Éfeso greco-judaicas); cronologia das viagens e dos primeiros anos de Paulo, autoria das deuteropaulinas, pastorais e cartas a Timóteo declaradas como debate; Hebreus não atribuída a Paulo; martírios, túmulos, relíquias e Epístola de Barnabé como tradição posterior.
+- **Imagem de Timóteo (ressalva para o olho dele):** a arte atual é panorâmica de pergaminhos (`inicio-descobrir-pergaminhos-azul-v2.webp`), metade esquerda escura e vazia, sem pessoa; no cartão do celular aparece escura/vazia, como no print dele. Mantida sem trocar, aguardando decisão dele sobre imagem própria.
+- **Teto de tamanho (decisão registrada):** teto total de JS sobe de 10,15 para 10,25 MB (textos preguiçosos; total medido 10.123,0 KB; entrada segue 164,2 KB).
+- **Verificação:** `check-biblioteca` 1.047, `tsc`, build e tamanhos verdes. As duas provas antigas quebradas na `main` (capas versionadas da Linha do Tempo e pré-carga removida) seguem fora da etapa, sem correção, aguardando decisão dele.
+- **Arquivos:** novos `src/dalet/biblioteca/personagens-completos/{paulo,estevao,barnabe,timoteo}.ts`; alterados `personagensTextoCompleto.ts`, `scripts/check-biblioteca.ts`, `scripts/check-tamanhos.mjs` e este registro. Sem imagem/áudio novo.
+- Leitura, abas e voz nos aparelhos de Genildo não testadas: teste dele.
+- App: https://dalet-estudos.vercel.app/
