@@ -189,7 +189,7 @@ export function BibliotecaLeituraView({
         ? povoVisivel
         : null;
     const classicoCompleto =
-      (item.colecaoId === 'classicos' || item.colecaoId === 'sermoes') &&
+      (item.colecaoId === 'classicos' || item.colecaoId === 'sermoes' || item.colecaoId === 'personagens') &&
       abaClassico === 'completo' &&
       leitura.textoCompleto
         ? leitura.textoCompleto
@@ -417,7 +417,7 @@ export function BibliotecaLeituraView({
             ),
             item.minutos,
           )
-      : (item.colecaoId === 'classicos' || item.colecaoId === 'sermoes') &&
+      : (item.colecaoId === 'classicos' || item.colecaoId === 'sermoes' || item.colecaoId === 'personagens') &&
           leitura.textoCompleto &&
           abaClassico === 'completo' &&
           item.minutosTextoCompleto
@@ -605,7 +605,7 @@ export function BibliotecaLeituraView({
             }
             resumo={corpoLeitura}
           />
-        ) : (item.colecaoId === 'classicos' || item.colecaoId === 'sermoes') && corpoCompletoClassico ? (
+        ) : (item.colecaoId === 'classicos' || item.colecaoId === 'sermoes' || item.colecaoId === 'personagens') && corpoCompletoClassico ? (
           <div>
             <div
               role="tablist"

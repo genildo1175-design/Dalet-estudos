@@ -20,6 +20,10 @@ import {
   carregarTextoCompletoClassico,
   metaTextoCompletoClassico,
 } from './classicosTextoCompleto';
+import {
+  carregarTextoCompletoPersonagem,
+  metaTextoCompletoPersonagem,
+} from './personagensTextoCompleto';
 import type {
   BibliotecaItem,
   BibliotecaLeitura,
@@ -270,6 +274,10 @@ async function leituraPersonagem(item: BibliotecaItem): Promise<BibliotecaLeitur
       referencias: referenciasDe(pessoa.similarNames.map((s) => s.reference)),
     });
   }
+  const metaCompletoPersonagem = metaTextoCompletoPersonagem(pessoa.id);
+  const completoPersonagem = metaCompletoPersonagem
+    ? await carregarTextoCompletoPersonagem(pessoa.id).catch(() => null)
+    : null;
   const linhasOriginal = [
     { rotulo: 'Nome no original', valor: pessoa.originalName.script },
     { rotulo: 'Transliteração', valor: pessoa.originalName.transliteration },
@@ -294,6 +302,23 @@ async function leituraPersonagem(item: BibliotecaItem): Promise<BibliotecaLeitur
       chapter: ref.chapter,
       verse: ref.verse,
     })),
+    textoCompleto:
+      metaCompletoPersonagem && completoPersonagem
+        ? {
+            cobertura: metaCompletoPersonagem.cobertura,
+            selo: metaCompletoPersonagem.selo,
+            credito: metaCompletoPersonagem.credito,
+            abertura: completoPersonagem.abertura,
+            partes: completoPersonagem.partes.map((parte) => ({
+              titulo: parte.titulo,
+              paragrafos: parte.paragrafos,
+              referencias: parte.referencias
+                ? referenciasDe(parte.referencias)
+                : undefined,
+            })),
+            conclusao: completoPersonagem.conclusao,
+          }
+        : undefined,
   };
 }
 

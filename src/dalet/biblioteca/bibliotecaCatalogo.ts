@@ -28,6 +28,10 @@ import {
   metaTextoCompletoClassico,
   minutosTextoCompletoClassico,
 } from './classicosTextoCompleto';
+import {
+  metaTextoCompletoPersonagem,
+  minutosTextoCompletoPersonagem,
+} from './personagensTextoCompleto';
 
 export interface BibliotecaFontes {
   classicos: ClassicContentItem[];
@@ -236,13 +240,18 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
 
   for (const pessoa of fontes.personagens) {
     const categoria = pessoa.categories[0] ?? 'personagens_historicos';
+    const completoPersonagem = metaTextoCompletoPersonagem(pessoa.id);
     itens.push({
       id: `personagens:${pessoa.id}`,
       colecaoId: 'personagens',
       titulo: pessoa.name,
-      etiqueta: rotulosCategoria[categoria] ?? 'Personagens',
+      etiqueta: completoPersonagem
+        ? `${rotulosCategoria[categoria] ?? 'Personagens'} · texto completo`
+        : rotulosCategoria[categoria] ?? 'Personagens',
       resumo: pessoa.summary,
-      selo: 'Estudo a partir das Escrituras e de referências históricas',
+      selo: completoPersonagem
+        ? 'Resumo e texto completo: estudo gerado por IA a partir das Escrituras · não revisado'
+        : 'Estudo a partir das Escrituras e de referências históricas',
       minutos: minutosDeLeitura([
         pessoa.summary,
         pessoa.historicalContext,
@@ -252,10 +261,13 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
       arteId: `personagens:${pessoa.id}`,
       variacao: variacaoDe(pessoa.id),
       busca: normalizarBusca(
-        `${pessoa.name} ${pessoa.nameMeaning} ${pessoa.historicalPeriod} ${pessoa.locations.join(' ')} personagens da biblia ${rotulosCategoria[categoria] ?? ''}`,
+        `${pessoa.name} ${pessoa.nameMeaning} ${pessoa.historicalPeriod} ${pessoa.locations.join(' ')} personagens da biblia ${rotulosCategoria[categoria] ?? ''}${completoPersonagem ? ' texto completo vida' : ''}`,
       ),
       filtro: rotulosCategoria[categoria] ?? 'Personagens',
       fonteId: pessoa.id,
+      textoCompleto: completoPersonagem ? true : undefined,
+      minutosTextoCompleto:
+        minutosTextoCompletoPersonagem(pessoa.id) ?? undefined,
     });
   }
 
