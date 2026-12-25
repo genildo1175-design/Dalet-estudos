@@ -8,6 +8,8 @@ import { DaletButton, DaletIcon, SumarioRevista, type DaletIconName } from '../u
 const HebraicoIntrodutorio = lazy(() => import('../centro/HebraicoIntrodutorio'));
 // Grego introdutório: idem, só baixa ao abrir a formação.
 const GregoIntrodutorio = lazy(() => import('../centro/GregoIntrodutorio'));
+// Biblioteca acadêmica: idem, só baixa ao abrir o catálogo.
+const BibliotecaAcademica = lazy(() => import('../centro/BibliotecaAcademica'));
 
 /**
  * Centro de Estudos — primeira etapa (25 dez 2026, aprovado por Genildo).
@@ -211,6 +213,11 @@ export default function CentroEstudosModule({ onNavigateModule, initialDestino, 
     false,
     (raw) => (typeof raw === 'boolean' ? raw : undefined),
   );
+  const [bibliotecaAberta, setBibliotecaAberta] = usePersistedState<boolean>(
+    'dalet-centro-biblioteca-aberta-v1',
+    false,
+    (raw) => (typeof raw === 'boolean' ? raw : undefined),
+  );
   const contexto = initialDestino?.tipo === 'centro-palavra' ? initialDestino : null;
   useEffect(() => {
     if (!contexto) return;
@@ -309,6 +316,33 @@ export default function CentroEstudosModule({ onNavigateModule, initialDestino, 
               </button>
             ))}
           </div>
+          {departamento.id === 'centro-pesquisa' && (
+            <div className="space-y-3">
+              <button
+                type="button"
+                aria-expanded={bibliotecaAberta}
+                onClick={() => setBibliotecaAberta((aberta) => !aberta)}
+                className="flex min-h-[96px] w-full cursor-pointer items-start gap-3 rounded-lg border border-[var(--dalet-gold-600)] bg-[var(--dalet-gold-100)] p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              >
+                <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--dalet-olive-100)] text-[var(--dalet-olive-800)]">
+                  <DaletIcon name="book-marked" size={17} />
+                </span>
+                <span className="min-w-0 space-y-1">
+                  <span className="block text-sm font-semibold leading-snug text-[var(--dalet-olive-950)]">
+                    Biblioteca acadêmica {bibliotecaAberta ? '▾' : '▸'}
+                  </span>
+                  <span className="block text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
+                    Gramáticas, léxicos e edições clássicas das línguas bíblicas em domínio público, com a fonte de cada obra.
+                  </span>
+                </span>
+              </button>
+              {bibliotecaAberta && (
+                <Suspense fallback={<p className="text-sm text-[var(--dalet-ink-muted)]">Carregando o catálogo…</p>}>
+                  <BibliotecaAcademica />
+                </Suspense>
+              )}
+            </div>
+          )}
           {departamento.id === 'centro-aprendizagem' && (
             <div className="space-y-3">
               <button
