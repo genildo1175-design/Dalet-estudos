@@ -18,9 +18,9 @@ for(let i=1;i<=12;i++)check('Daniel capítulo '+i,mod.includes(`esc-daniel-${i}`
 check('setenta semanas interpretações',mod.includes('setenta semanas')&&mod.includes('sem harmonização silenciosa'));
 check('Filho do homem e ressurreição',mod.includes('Filho do homem')&&mod.includes('ressuscitam'));
 check('impérios declarados',mod.includes('Média-Pérsia e Grécia são nomeadas'));
-const imagens=['esc-mapa-arco-v1','esc-isaias-novos-ceus-v1','esc-ezequiel-ossos-rio-v1','esc-zacarias-rei-v1','esc-daniel-estatua-v1','esc-daniel-feras-v1','esc-daniel-semanas-v1','esc-daniel-ressurreicao-v1','esc-monte-oliveiras-v1','esc-monte-figueira-v1','esc-monte-virgens-v1','esc-monte-juizo-v1','esc-apocalipse-nova-jerusalem-v1','esc-simbolos-cordeiro-v1','esc-interpretacoes-v1','esc-apoc-cristo-candelabros-v1','esc-apoc-trono-cordeiro-v1','esc-apoc-cavaleiros-v1','esc-apoc-multidao-v1','esc-apoc-trombetas-v1','esc-apoc-duas-testemunhas-v1','esc-apoc-mulher-dragao-v1','esc-apoc-feras-v1','esc-apoc-tacas-v1','esc-apoc-babilonia-v1','esc-apoc-cavaleiro-branco-v1','esc-apoc-milenio-juizo-v1','esc-ressurreicao-corpo-v1','esc-vinda-trombeta-v1','esc-estado-intermediario-v1','esc-milenio-reino-v1'];
+const imagens=['esc-mapa-arco-v1','esc-isaias-novos-ceus-v1','esc-ezequiel-ossos-rio-v1','esc-zacarias-rei-v1','esc-daniel-estatua-v1','esc-daniel-feras-v1','esc-daniel-semanas-v1','esc-daniel-ressurreicao-v1','esc-monte-oliveiras-v1','esc-monte-figueira-v1','esc-monte-virgens-v1','esc-monte-juizo-v1','esc-apocalipse-nova-jerusalem-v1','esc-simbolos-cordeiro-v1','esc-interpretacoes-v1','esc-apoc-cristo-candelabros-v1','esc-apoc-trono-cordeiro-v1','esc-apoc-cavaleiros-v1','esc-apoc-multidao-v1','esc-apoc-trombetas-v1','esc-apoc-duas-testemunhas-v1','esc-apoc-mulher-dragao-v1','esc-apoc-feras-v1','esc-apoc-tacas-v1','esc-apoc-babilonia-v1','esc-apoc-cavaleiro-branco-v1','esc-apoc-milenio-juizo-v1','esc-ressurreicao-corpo-v1','esc-vinda-trombeta-v1','esc-estado-intermediario-v1','esc-milenio-reino-v1','esc-classicos-biblioteca-v1'];
 for(const img of imagens)check('imagem '+img,mod.includes(`escatologia/${img}.webp`));
-check('trinta e uma figuras distintas',(mod.match(/<Figura src=/g)||[]).length===31);
+check('trinta e duas figuras distintas',(mod.match(/<Figura src=/g)||[]).length===32);
 for(const id of ['esc-monte-pergunta','esc-monte-sinais','esc-monte-tribulacao','esc-monte-vinda','esc-monte-figueira','esc-monte-virgens','esc-monte-talentos','esc-monte-juizo','esc-monte-sintese'])check('Monte seção '+id,mod.includes(id));
 check('Monte três versões',mod.includes('Mateus 24:15')&&mod.includes('Marcos 13:32-37')&&mod.includes('Lucas 21:20-24'));
 check('Monte dia e hora fechado',mod.includes('ninguém sabe')&&mod.includes('Marcar dia e hora contradiz'));
@@ -39,4 +39,9 @@ check('estado intermediário declarado',mod.includes('hoje estarás comigo no pa
 check('juízo final textos',mod.includes('tribunal de Cristo')&&mod.includes('livro da vida')&&mod.includes('morrerem uma vez'));
 check('escolas todas declaradas',mod.includes('pré-milenismo')&&mod.includes('pós-milenismo')&&mod.includes('amilenismo')&&mod.includes('preterismo')&&mod.includes('futurismo')&&mod.includes('historicismo')&&mod.includes('idealismo')&&mod.includes('nenhuma é a leitura oficial do Dalet'));
 check('sem resumo antigo interpretações',!mod.includes("id=\"esc-interpretacoes\""));
-console.log(`Escatologia lotes 1-7 e 31 imagens conferida: ${n} verificações.`);
+for(const id of ['esc-classicos','esc-glossario','esc-curiosidades','esc-bibliografia'])check('Lote 8 seção '+id,mod.includes(id));
+check('clássicos trechos e selo',mod.includes('tradução gerada por IA · não revisada')&&mod.includes('o dia amanhece e as sombras fogem')&&mod.includes('primícias são a prova de que há uma colheita')&&mod.includes('mil implica perfeição'));
+check('glossário termos',mod.includes('Parusia')&&mod.includes('Estado intermediário')&&mod.includes('Consumação'));
+check('bibliografia verificável',mod.includes('Commentary Critical and Explanatory')&&mod.includes('Nenhum título, autor ou citação foi inventado'));
+check('sem resumo antigo fontes',!mod.includes('id="esc-fontes"'));
+console.log(`Escatologia lotes 1-8 e 32 imagens conferida: ${n} verificações.`);
