@@ -18,4 +18,8 @@ for(let i=1;i<=12;i++)check('Daniel capítulo '+i,mod.includes(`esc-daniel-${i}`
 check('setenta semanas interpretações',mod.includes('setenta semanas')&&mod.includes('sem harmonização silenciosa'));
 check('Filho do homem e ressurreição',mod.includes('Filho do homem')&&mod.includes('ressuscitam'));
 check('impérios declarados',mod.includes('Média-Pérsia e Grécia são nomeadas'));
-console.log(`Escatologia lotes 1-3 conferida: ${n} verificações.`);
+const imagens=['esc-mapa-arco-v1','esc-isaias-novos-ceus-v1','esc-ezequiel-ossos-rio-v1','esc-zacarias-rei-v1','esc-daniel-estatua-v1','esc-daniel-feras-v1','esc-daniel-semanas-v1','esc-daniel-ressurreicao-v1','esc-monte-oliveiras-v1','esc-apocalipse-nova-jerusalem-v1','esc-simbolos-cordeiro-v1','esc-interpretacoes-v1'];
+for(const img of imagens)check('imagem '+img,mod.includes(`escatologia/${img}.webp`));
+check('doze figuras distintas',(mod.match(/<Figura src=/g)||[]).length===12);
+check('imagem preguiçosa sem selo sobre',mod.includes('loading="lazy"'));
+console.log(`Escatologia lotes 1-3 e 12 imagens conferida: ${n} verificações.`);
