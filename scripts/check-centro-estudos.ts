@@ -88,6 +88,24 @@ ok(modulo.includes('max-w-[1440px]'), 'contêiner único de 1440px');
 // Esboços e Chave Exegética intactos nesta leva.
 ok(lateralLeitor.includes("onNavigateModule('descobrir')"), 'Esboços do menu verde intacto');
 
+// Lote 2: Chave Exegética ligada aos departamentos, retorno exato.
+const chave = ler('src/dalet/components/reader/ReaderExegeticalKey.tsx');
+const painel = ler('src/dalet/components/reader/ReaderStudyPanel.tsx');
+const leitor = ler('src/dalet/modules/LeituraBiblicaModule.tsx');
+const destinosFonte = ler('src/dalet/core/destinos.ts');
+for (const dep of ['centro-texto-leitura', 'centro-lexico', 'centro-gramatica', 'centro-pesquisa']) {
+  ok(chave.includes(`departamento: '${dep}'`), `atalho da Chave para ${dep}`);
+  ok(modulo.includes(`id: '${dep}'`), `departamento existe no Centro: ${dep}`);
+}
+ok(chave.includes('aria-label={item.rotulo}') && chave.includes('title={item.rotulo}'), 'atalhos só com símbolo, nome no rótulo acessível');
+ok(chave.includes('Estudar este capítulo no Centro de Estudos'), 'capítulo sem Chave completa também liga ao Centro');
+ok(painel.includes('onOpenCentro={props.onOpenCentro}'), 'painel repassa o atalho');
+ok(leitor.includes("onNavigateModule('centro-estudos', abrirCentroPalavra({"), 'Leitor navega ao Centro com a palavra');
+ok(destinosFonte.includes("'centro-palavra'") && destinosFonte.includes("case 'centro':"), 'destino tipado centro-palavra com leitura do salvo');
+ok(modulo.includes('PALAVRA EM ESTUDO') && modulo.includes('↩'), 'Centro mostra a palavra e o retorno só com símbolo');
+ok(modulo.includes('abrirVersiculo(contexto.bookId, contexto.chapter, contexto.verse)'), 'retorno exato ao livro, capítulo e versículo');
+ok(modulo.includes('abrirStrong(contexto.code!)') && modulo.includes('abrirBusca(contexto.original!)'), 'ações diretas Strong e Concordância da palavra');
+
 if (falhas > 0) {
   console.error(`check-centro-estudos: ${falhas} falha(s)`);
   process.exit(1);
