@@ -9614,3 +9614,13 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Arquivos:** novos `src/dalet/biblioteca/classicos/torreyDeusEspirito.ts`, `torreyJustificacao.ts` e `torreyNovoNascimento.ts`; alterados `src/dalet/biblioteca/classicosTextoCompleto.ts`, `scripts/check-biblioteca.ts` e este registro. Sem imagem/áudio novo.
 - Leitura, abas e voz nos aparelhos de Genildo não testadas: teste dele.
 - App: https://dalet-estudos.vercel.app/
+
+## Murray completo nos Clássicos da fé — preparado, sem publicar (24 dez 2026)
+
+- Genildo pediu em 24 dez 2026 às 22:09 -03 completar o que faltava de Andrew Murray. Preparado localmente, **sem publicar**, aguardando aprovação dele.
+- **"Com Cristo na escola da oração: a condição que tudo abrange"** (`murray-escola-oracao`): "If ye abide in me; or, The All-Inclusive Condition", Lição XXI de "With Christ in the School of Prayer" (1885), edição Fleming H. Revell, sobre João 15:7, incluindo a oração final "Senhor, ensina-nos a orar" e a nota da lição. 7 partes, 19 parágrafos, 2.616 palavras, cerca de 15 min. Original em domínio público, texto via CCEL, conferido parágrafo a parágrafo nos limites início/fim; tradução nossa por IA selada não revisada, nenhuma tradução portuguesa moderna consultada. Resumo fica como aba Resumo e texto completo ao lado; cartão passa a mostrar "Resumo 1 min · Texto completo 15 min"; o texto só baixa ao abrir a leitura.
+- Com isso os dois textos de Murray da prateleira ficam completos e, dos 25 textos dos Clássicos da fé, 23 ficam completos; seguem só com 1 min: Nave (1) e Easton (1).
+- **Teto de tamanho (decisão registrada):** o total de JS estava em 9.490,7 KB de um teto de 9.500 KB; o texto novo é pedaço preguiçoso (só baixa ao abrir a leitura, entrada e inicialização inalteradas), então o teto total sobe de 9,50 para 9,55 MB em `scripts/check-tamanhos.mjs`, com o motivo registrado lá e aqui. Subir de novo exige nova decisão registrada.
+- **Arquivos:** novo `src/dalet/biblioteca/classicos/murrayEscolaOracao.ts`; alterados `src/dalet/biblioteca/classicosTextoCompleto.ts`, `scripts/check-biblioteca.ts`, `scripts/check-tamanhos.mjs` e este registro. Sem imagem/áudio novo: publicar é só texto pelo GitHub e deploy manual na Vercel.
+- Leitura, abas e voz nos aparelhos de Genildo não testadas: teste dele.
+- App: https://dalet-estudos.vercel.app/
