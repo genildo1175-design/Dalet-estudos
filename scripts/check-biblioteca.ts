@@ -425,11 +425,11 @@ afirmar(
     );
   }
   // Personagens em texto completo (25 dez 2026): Abraão, Jacó,
-  // José do Egito, Moisés, Elias, Isaías, Jeremias, Daniel, Saul, Davi, Salomão, Ezequias, Josias, Arão, Esdras, José Caifás, Zacarias (pai de João Batista), Débora, Gideão, Sansão, Samuel, Simão Pedro, João e Tiago (filhos de Zebedeu), Paulo de Tarso, Estêvão, Barnabé, Timóteo, Sara, Rute, Ester, Maria de Nazaré, Maria Madalena, Priscila, Faraó do Êxodo, Nabucodonosor II, Ciro II, Pôncio Pilatos, Herodes Antipas e Neemias, cerca de 15–22 min cada, preguiçosos.
+  // José do Egito, Moisés, Elias, Isaías, Jeremias, Daniel, Saul, Davi, Salomão, Ezequias, Josias, Arão, Esdras, José Caifás, Zacarias (pai de João Batista), Débora, Gideão, Sansão, Samuel, Simão Pedro, João e Tiago (filhos de Zebedeu), Paulo de Tarso, Estêvão, Barnabé, Timóteo, Sara, Rute, Ester, Maria de Nazaré, Maria Madalena, Priscila, Faraó do Êxodo, Nabucodonosor II, Ciro II, Pôncio Pilatos, Herodes Antipas, Neemias, João Batista, Gamaliel I (o Velho) e Herodes, o Grande — os 43 personagens, cerca de 15–22 min cada, preguiçosos.
   afirmar(
     PERSONAGENS_TEXTO_COMPLETO_METAS.map((m) => m.fonteId).join(',') ===
-      'abraao,jaco,jose-egito,moises,elias,isaias,jeremias,daniel,saul,davi,salomao,ezequias,josias,arao,esdras,caifas,zacarias-sacerdote,debora,gideao,sansao,samuel,pedro,joao-apostolo,tiago-zebedeu,paulo,estevao,barnabe,timoteo,sara,rute,ester,maria-nazare,maria-madalena,priscila,farao-exodo,nabucodonosor,ciro,pilatos,herodes-antipas,neemias',
-    'quarenta personagens com texto completo',
+      'abraao,jaco,jose-egito,moises,elias,isaias,jeremias,daniel,saul,davi,salomao,ezequias,josias,arao,esdras,caifas,zacarias-sacerdote,debora,gideao,sansao,samuel,pedro,joao-apostolo,tiago-zebedeu,paulo,estevao,barnabe,timoteo,sara,rute,ester,maria-nazare,maria-madalena,priscila,farao-exodo,nabucodonosor,ciro,pilatos,herodes-antipas,neemias,joao-batista,gamaliel,herodes-grande',
+    'quarenta e três personagens com texto completo (43/43)',
   );
   for (const meta of PERSONAGENS_TEXTO_COMPLETO_METAS) {
     const texto = await carregarTextoCompletoPersonagem(meta.fonteId);

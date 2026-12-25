@@ -30,14 +30,15 @@ const TETO_MAIOR_JS = [1_100_000, 300_000];
 // 9,65, para 9,75 e para 9,85, para 9,95, para 10,05, para 10,15, para 10,25, para 10,35 e para 10,55 MB em 25 dez 2026 (decisões registradas no
 // CONTINUIDADE.md): textos completos são pedaços preguiçosos
 // que só baixam ao abrir a leitura — Lição XXI de Murray e os
-// quarenta Personagens (Abraão, Jacó, José, Moisés, Elias, Isaías,
+// quarenta e três Personagens (Abraão, Jacó, José, Moisés, Elias, Isaías,
 // Jeremias, Daniel, Saul, Davi, Salomão, Ezequias, Josias,
 // Arão, Esdras, Caifás, Zacarias, Débora, Gideão, Sansão, Samuel,
 // Pedro, João, Tiago, Paulo, Estêvão, Barnabé, Timóteo, Sara,
 // Rute, Ester, Maria de Nazaré, Maria Madalena, Priscila,
-// Faraó do Êxodo, Nabucodonosor, Ciro, Pilatos, Herodes Antipas
-// e Neemias); entrada e
-// inicialização não mudam.
+// Faraó do Êxodo, Nabucodonosor, Ciro, Pilatos, Herodes Antipas,
+// Neemias, João Batista, Gamaliel I e Herodes, o Grande — 43/43,
+// total medido 10.477,4 KB, dentro do teto de 10,55 MB sem subir);
+// entrada e inicialização não mudam.
 const TETO_TOTAL_JS = 10_550_000;
 
 const arquivos = readdirSync('dist/assets');
