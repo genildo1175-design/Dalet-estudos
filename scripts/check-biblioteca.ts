@@ -508,43 +508,56 @@ afirmar(
   );
 }
 
-// Capa dos Assírios: lamassu de Khorsabad, não a Porta de
-// Ishtar (babilônica, de Nabucodonosor II), que fica com
-// Babilônios. Persas seguem na arte da macrorregião, sem
-// mudança nesta etapa — repetição só registrada.
+// Povos do Mundo: uma arte própria por povo (25 dez 2026,
+// caminho A aprovado por Genildo) — 15 artes distintas, a mesma
+// na Biblioteca e na tela dos Povos, sem repetição entre povos
+// e sem reaproveitar arte de outro assunto.
 {
-  const arteAssirios = arteDaChave(
-    chaveArtePovo('assirios', 'mesopotamia_iran'),
+  const povosIds = [
+    'egipcios', 'assirios', 'babilonios', 'persas', 'gregos',
+    'romanos', 'cananeus', 'filisteus', 'amorreus', 'hititas',
+    'moabitas', 'amonitas', 'edomitas', 'midianitas', 'fenicios',
+  ];
+  const fonteImagensPovos = readFileSync(
+    new URL('../src/dalet/biblioteca/bibliotecaCapasImagens.ts', import.meta.url),
+    'utf8',
   );
-  afirmar(Boolean(arteAssirios), 'capa dos Assírios existe');
+  const artesVistas = new Set<string>();
+  for (const id of povosIds) {
+    const arte = arteDaChave(chaveArtePovo(id));
+    afirmar(Boolean(arte), `capa própria do povo existe: ${id}`);
+    afirmar(
+      arte!.id === `povo-${id}` && arte!.origem === 'gerada',
+      `arte do povo é a dele, gerada para o Dalet: ${id}`,
+    );
+    afirmar(!artesVistas.has(arte!.id), `sem repetição de arte entre povos: ${id}`);
+    artesVistas.add(arte!.id);
+    afirmar(
+      fonteImagensPovos.includes(`povos/povo-${id}-v1.webp`),
+      `capa do povo resolve para o arquivo dele: ${id}`,
+    );
+    const bytes = readFileSync(
+      new URL(`../src/assets/images/povos/povo-${id}-v1.webp`, import.meta.url),
+    ).length;
+    afirmar(
+      bytes > 0 && bytes < 160_000,
+      `imagem do povo leve para o celular: ${id} (${bytes} bytes)`,
+    );
+  }
+  afirmar(artesVistas.size === 15, 'quinze povos, quinze artes distintas');
+  const fontePovos = readFileSync(
+    new URL('../src/dalet/civilizations/civilizationsData.ts', import.meta.url),
+    'utf8',
+  );
+  for (const id of povosIds) {
+    afirmar(
+      fontePovos.includes(`povos/povo-${id}-v1.webp`),
+      `tela dos Povos usa a mesma imagem da Biblioteca: ${id}`,
+    );
+  }
   afirmar(
-    arteAssirios!.arquivo === '/biblioteca/capas/povos-assirios.jpg' &&
-      arteAssirios!.tituloObra.includes('Lamassu') &&
-      arteAssirios!.credito.includes('Sargão II') &&
-      arteAssirios!.credito.includes('Luidger') &&
-      arteAssirios!.licenca === 'CC BY-SA 3.0' &&
-      !arteAssirios!.credito.includes('Ishtar'),
-    'Assírios com lamassu de Khorsabad, crédito de Luidger',
-  );
-  const bytesAssirios = readFileSync(
-    new URL('../public/biblioteca/capas/povos-assirios.jpg', import.meta.url),
-  ).length;
-  afirmar(
-    bytesAssirios > 0 && bytesAssirios < 100_000,
-    `capa dos Assírios leve para o celular: ${bytesAssirios} bytes`,
-  );
-  const arteBabilonios = arteDaChave(
-    chaveArtePovo('babilonios', 'mesopotamia_iran'),
-  );
-  afirmar(
-    arteBabilonios?.arquivo === '/biblioteca/capas/povos-mesopotamia.jpg' &&
-      arteBabilonios.tituloObra.includes('Ishtar'),
-    'Babilônios mantêm a Porta de Ishtar',
-  );
-  afirmar(
-    chaveArtePovo('persas', 'mesopotamia_iran') ===
-      'povos:mesopotamia_iran',
-    'Persas sem mudança nesta etapa (repetição registrada)',
+    !/civ_|artifact_/.test(fontePovos),
+    'tela dos Povos sem as imagens antigas repetidas',
   );
 }
 
