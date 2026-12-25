@@ -60,9 +60,9 @@ check(
 const paisagemLeve = statSync(
   'src/assets/images/inicio-paisagem-amanhecer-v3-leve.webp',
 ).size;
-const paisagemOriginal = statSync(
-  'src/assets/images/inicio-paisagem-amanhecer-v2.webp',
-).size;
+// Original apagado como órfão aprovado em 24 dez 2026; tamanho
+// registrado na lista de órfãos para manter a comparação honesta.
+const paisagemOriginal = 132_734;
 check(
   'paisagem da casca leve, mesma imagem e dimensões no CSS',
   cascaCss.includes('inicio-paisagem-amanhecer-v3-leve.webp') &&
@@ -71,9 +71,9 @@ check(
 const bibliaLeve = statSync(
   'src/assets/images/inicio-biblia-amanhecer-v3-leve.webp',
 ).size;
-const bibliaOriginal = statSync(
-  'src/assets/images/inicio-biblia-amanhecer-v2.webp',
-).size;
+// Original apagado como órfão aprovado em 24 dez 2026; tamanho
+// registrado na lista de órfãos para manter a comparação honesta.
+const bibliaOriginal = 91_870;
 check(
   'Bíblia da lateral leve para o cartão de 224px, lazy como antes',
   menuLateral.includes('inicio-biblia-amanhecer-v3-leve.webp') &&

@@ -366,11 +366,59 @@ afirmar(
     }
   }
   afirmar(
-    importados.length ===
-      Object.values(BIBLIOTECA_ARTES).filter((a) => a.origem === 'gerada')
-        .length,
-    'um arquivo da casa por arte gerada, sem binário sobrando',
+    new Set(importados).size === importados.length &&
+      importados.length <=
+        Object.values(BIBLIOTECA_ARTES).filter((a) => a.origem === 'gerada')
+          .length,
+    'arquivos da casa sem import duplicado; reaproveitar a mesma arte em outra capa não duplica binário',
   );
+  // Personagens (24 dez 2026): 43 personagens, 43 artes e 43
+  // arquivos diferentes — nada de voltar à arte por categoria,
+  // que repetia a mesma imagem em vários cartões.
+  {
+    const fontePersonagens = readFileSync(
+      new URL('../src/dalet/characters/characterData.ts', import.meta.url),
+      'utf8',
+    );
+    const ids = [
+      ...fontePersonagens.matchAll(/^    id: '([^']+)',$/gm),
+    ].map((m) => m[1]);
+    afirmar(ids.length === 43, `43 personagens no catálogo: ${ids.length}`);
+    const arteIds = ids.map((id) => arteDaChave(`personagens:${id}`)?.id);
+    afirmar(
+      arteIds.every(Boolean) && new Set(arteIds).size === 43,
+      'cada personagem com arte própria, sem repetição',
+    );
+    const varPorCaminho = new Map(
+      [
+        ...fonteImagens.matchAll(
+          /import (\w+) from '\.\.\/\.\.\/assets\/images\/([^']+)';/g,
+        ),
+      ].map((m) => [m[1], m[2]]),
+    );
+    const arquivos = arteIds.map((arteId) => {
+      const variavel = fonteImagens.match(
+        new RegExp(`'${arteId}': (\\w+),`),
+      )?.[1];
+      return variavel ? varPorCaminho.get(variavel) : undefined;
+    });
+    afirmar(
+      arquivos.every(Boolean) && new Set(arquivos).size === 43,
+      'cada personagem com arquivo de imagem diferente',
+    );
+    const fonteCatalogo = readFileSync(
+      new URL(
+        '../src/dalet/biblioteca/bibliotecaCatalogo.ts',
+        import.meta.url,
+      ),
+      'utf8',
+    );
+    afirmar(
+      fonteCatalogo.includes('arteId: `personagens:${pessoa.id}`') &&
+        !fonteCatalogo.includes('arteId: `personagens:${categoria}`'),
+      'catálogo liga a capa ao personagem, não à categoria',
+    );
+  }
   for (const caminho of importados) {
     const bytes = readFileSync(
       new URL(`../${caminho}`, import.meta.url),

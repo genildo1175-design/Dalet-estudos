@@ -249,7 +249,7 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
         pessoa.genealogySummary,
         ...pessoa.lifeline.map((m) => `${m.title} ${m.description}`),
       ]),
-      arteId: `personagens:${categoria}`,
+      arteId: `personagens:${pessoa.id}`,
       variacao: variacaoDe(pessoa.id),
       busca: normalizarBusca(
         `${pessoa.name} ${pessoa.nameMeaning} ${pessoa.historicalPeriod} ${pessoa.locations.join(' ')} personagens da biblia ${rotulosCategoria[categoria] ?? ''}`,

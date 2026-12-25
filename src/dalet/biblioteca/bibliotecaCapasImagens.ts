@@ -23,16 +23,6 @@ import imgMackintosh from '../../assets/images/autores-biblioteca/autor-c-h-mack
 import imgNave from '../../assets/images/autores-biblioteca/autor-orville-nave.webp';
 import imgEaston from '../../assets/images/autores-biblioteca/autor-m-g-easton.webp';
 import imgEdwards from '../../assets/images/autores-biblioteca/autor-jonathan-edwards.webp';
-import imgPatriarcas from '../../assets/images/genealogias/capa-abraao-patriarcas.webp';
-import imgProfetas from '../../assets/images/linha-do-tempo/era-profetas.webp';
-import imgReis from '../../assets/images/genealogias/capa-reis-israel-juda.webp';
-import imgSacerdotes from '../../assets/images/genealogias/sacerdotes-levitas-retorno.webp';
-import imgJuizes from '../../assets/images/linha-do-tempo/era-juizes.webp';
-import imgApostolos from '../../assets/images/linha-do-tempo/evento-pentecostes.webp';
-import imgDiscipulos from '../../assets/images/linha-do-tempo/era-jesus.webp';
-import imgMulheres from '../../assets/images/genealogias/mulheres-genealogia-jesus.webp';
-import imgGovernantes from '../../assets/images/linha-do-tempo/evento-ester-persia.webp';
-import imgHistoricos from '../../assets/images/genealogias/registro-das-familias.webp';
 import imgEgito from '../../assets/images/linha-do-tempo/evento-opressao-moises.webp';
 import imgLevante from '../../assets/images/linha-do-tempo/era-conquista.webp';
 import imgImperios from '../../assets/images/linha-do-tempo/evento-paulo-roma-70.webp';
@@ -42,6 +32,45 @@ import imgPoeticos from '../../assets/images/genealogias/rebento-jesse-belem.web
 import imgLivrosProfetas from '../../assets/images/linha-do-tempo/evento-profeta-ezequiel.webp';
 import imgEvangelhosAtos from '../../assets/images/genealogias/batismo-jordao-lucas.webp';
 import imgCartasApocalipse from '../../assets/images/tempos-de-deus/capa-festas-apocalipse.webp';
+import imgPersonagemAbraao from '../../assets/images/genealogias/capa-abraao-patriarcas.webp';
+import imgPersonagemJaco from '../../assets/images/linha-do-tempo/evento-jaco-israel.webp';
+import imgPersonagemJoseEgito from '../../assets/images/linha-do-tempo/evento-jose-egito.webp';
+import imgPersonagemElias from '../../assets/images/linha-do-tempo/evento-acabe-elias.webp';
+import imgPersonagemIsaias from '../../assets/images/linha-do-tempo/era-profetas.webp';
+import imgPersonagemJeremias from '../../assets/images/linha-do-tempo/evento-profeta-jeremias.webp';
+import imgPersonagemDaniel from '../../assets/images/linha-do-tempo/evento-profeta-daniel.webp';
+import imgPersonagemSaul from '../../assets/images/linha-do-tempo/evento-saul-rei.webp';
+import imgPersonagemDavi from '../../assets/images/genealogias/jesse-davi-samuel.webp';
+import imgPersonagemSalomao from '../../assets/images/linha-do-tempo/evento-salomao-templo.webp';
+import imgPersonagemEzequias from '../../assets/images/linha-do-tempo/evento-ezequias-senaqueribe.webp';
+import imgPersonagemJosias from '../../assets/images/genealogias/josias-livro-da-lei.webp';
+import imgPersonagemArao from '../../assets/images/tabernaculo/consagracao-arao.webp';
+import imgPersonagemEsdras from '../../assets/images/linha-do-tempo/evento-esdras-lei.webp';
+import imgPersonagemCaifas from '../../assets/images/tabernaculo/jesus-no-templo.webp';
+import imgPersonagemZacariasSacerdote from '../../assets/images/tabernaculo/altar-incenso-veu.webp';
+import imgPersonagemDebora from '../../assets/images/linha-do-tempo/evento-juiz-debora.webp';
+import imgPersonagemGideao from '../../assets/images/linha-do-tempo/era-juizes.webp';
+import imgPersonagemSansao from '../../assets/images/linha-do-tempo/evento-sansao.webp';
+import imgPersonagemSamuel from '../../assets/images/linha-do-tempo/evento-eli-samuel.webp';
+import imgPersonagemPedro from '../../assets/images/linha-do-tempo/evento-pentecostes.webp';
+import imgPersonagemJoaoApostolo from '../../assets/images/linha-do-tempo/era-jesus.webp';
+import imgPersonagemTiagoZebedeu from '../../assets/images/linha-do-tempo/evento-concilio-jerusalem.webp';
+import imgPersonagemEstevao from '../../assets/images/linha-do-tempo/evento-estevao-saulo.webp';
+import imgPersonagemBarnabe from '../../assets/images/linha-do-tempo/era-atos-v2.webp';
+import imgPersonagemTimoteo from '../../assets/images/inicio-descobrir-pergaminhos-azul-v2.webp';
+import imgPersonagemSara from '../../assets/images/genealogias/promessa-descendencia-abraao.webp';
+import imgPersonagemRute from '../../assets/images/genealogias/mulheres-genealogia-jesus.webp';
+import imgPersonagemEster from '../../assets/images/linha-do-tempo/evento-ester-persia.webp';
+import imgPersonagemMariaNazare from '../../assets/images/genealogias/jose-maria-belem.webp';
+import imgPersonagemMariaMadalena from '../../assets/images/tempos-de-deus/ministerio-ressurreicao-amanhecer.webp';
+import imgPersonagemPriscila from '../../assets/images/inicio-comunidade-v4.webp';
+import imgPersonagemNabucodonosor from '../../assets/images/linha-do-tempo/evento-deportacao-605.webp';
+import imgPersonagemCiro from '../../assets/images/genealogias/retorno-familias-jerusalem.webp';
+import imgPersonagemPilatos from '../../assets/images/linha-do-tempo/evento-ultima-semana.webp';
+import imgPersonagemHerodesAntipas from '../../assets/images/tabernaculo/capa-templo-herodes.webp';
+import imgPersonagemNeemias from '../../assets/images/linha-do-tempo/evento-neemias-muros.webp';
+import imgPersonagemGamaliel from '../../assets/images/linha-do-tempo/evento-septuaginta-sinagoga.webp';
+import imgPersonagemHerodesGrande from '../../assets/images/tabernaculo/herodes-complexo-aereo.webp';
 import type { BibliotecaArte } from './bibliotecaCapas';
 
 /** Id da arte gerada (bibliotecaCapas.ts) → arquivo da casa. */
@@ -60,16 +89,49 @@ const IMAGEM_GERADA_POR_ID: Record<string, string> = {
   'autor-orville-nave': imgNave,
   'autor-m-g-easton': imgEaston,
   'autor-jonathan-edwards': imgEdwards,
-  'personagens-patriarcas': imgPatriarcas,
-  'personagens-profetas': imgProfetas,
-  'personagens-reis': imgReis,
-  'personagens-sacerdotes': imgSacerdotes,
-  'personagens-juizes': imgJuizes,
-  'personagens-apostolos': imgApostolos,
-  'personagens-discipulos': imgDiscipulos,
-  'personagens-mulheres': imgMulheres,
-  'personagens-governantes-estrangeiros': imgGovernantes,
-  'personagens-historicos': imgHistoricos,
+  'personagem-abraao': imgPersonagemAbraao,
+  'personagem-jaco': imgPersonagemJaco,
+  'personagem-jose-egito': imgPersonagemJoseEgito,
+  'personagem-moises': imgPentateuco,
+  'personagem-elias': imgPersonagemElias,
+  'personagem-isaias': imgPersonagemIsaias,
+  'personagem-jeremias': imgPersonagemJeremias,
+  'personagem-daniel': imgPersonagemDaniel,
+  'personagem-saul': imgPersonagemSaul,
+  'personagem-davi': imgPersonagemDavi,
+  'personagem-salomao': imgPersonagemSalomao,
+  'personagem-ezequias': imgPersonagemEzequias,
+  'personagem-josias': imgPersonagemJosias,
+  'personagem-arao': imgPersonagemArao,
+  'personagem-esdras': imgPersonagemEsdras,
+  'personagem-caifas': imgPersonagemCaifas,
+  'personagem-zacarias-sacerdote': imgPersonagemZacariasSacerdote,
+  'personagem-debora': imgPersonagemDebora,
+  'personagem-gideao': imgPersonagemGideao,
+  'personagem-sansao': imgPersonagemSansao,
+  'personagem-samuel': imgPersonagemSamuel,
+  'personagem-pedro': imgPersonagemPedro,
+  'personagem-joao-apostolo': imgPersonagemJoaoApostolo,
+  'personagem-tiago-zebedeu': imgPersonagemTiagoZebedeu,
+  'personagem-paulo': imgImperios,
+  'personagem-estevao': imgPersonagemEstevao,
+  'personagem-barnabe': imgPersonagemBarnabe,
+  'personagem-timoteo': imgPersonagemTimoteo,
+  'personagem-sara': imgPersonagemSara,
+  'personagem-rute': imgPersonagemRute,
+  'personagem-ester': imgPersonagemEster,
+  'personagem-maria-nazare': imgPersonagemMariaNazare,
+  'personagem-maria-madalena': imgPersonagemMariaMadalena,
+  'personagem-priscila': imgPersonagemPriscila,
+  'personagem-farao-exodo': imgEgito,
+  'personagem-nabucodonosor': imgPersonagemNabucodonosor,
+  'personagem-ciro': imgPersonagemCiro,
+  'personagem-pilatos': imgPersonagemPilatos,
+  'personagem-herodes-antipas': imgPersonagemHerodesAntipas,
+  'personagem-neemias': imgPersonagemNeemias,
+  'personagem-joao-batista': imgEvangelhosAtos,
+  'personagem-gamaliel': imgPersonagemGamaliel,
+  'personagem-herodes-grande': imgPersonagemHerodesGrande,
   'povos-egito-nilo': imgEgito,
   'povos-levante-canaa': imgLevante,
   'povos-imperios': imgImperios,
