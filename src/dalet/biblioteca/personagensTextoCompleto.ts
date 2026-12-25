@@ -5,7 +5,8 @@
  * Jacó, José do Egito, Moisés, Elias, Isaías, Jeremias, Daniel,
  * Saul, Davi, Salomão, Ezequias, Josias, Arão, Esdras, José Caifás,
  * Zacarias (pai de João Batista), Débora, Gideão, Sansão, Samuel,
- * Simão Pedro, João e Tiago (filhos de Zebedeu). O texto de cada um mora em
+ * Simão Pedro, João e Tiago (filhos de Zebedeu), Paulo de Tarso,
+ * Estêvão, Barnabé e Timóteo. O texto de cada um mora em
  * arquivo próprio (./personagens-completos/*.ts) e só baixa ao
  * abrir a leitura. Importar este registro NÃO baixa texto nenhum.
  *
@@ -232,6 +233,38 @@ export const PERSONAGENS_TEXTO_COMPLETO_METAS: PersonagemTextoCompletoMeta[] = [
     credito:
       'Estudo nosso a partir dos Evangelhos, Atos e das demais passagens citadas em cada parte, distinguindo Tiago, filho de Zebedeu, do irmão do Senhor e do filho de Alfeu. Pesca galileia, honra e Herodes Agripa I são apresentados separados do relato bíblico; Espanha e Compostela são ditos como tradição posterior.',
   },
+  {
+    fonteId: 'paulo',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3764,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de Atos, das cartas de Paulo e das demais passagens citadas em cada parte. Tarso, diáspora, viagens e mundo greco-romano são apresentados separados do relato bíblico; cronologia, autoria das cartas e martírio são ditos como debate e tradição.',
+  },
+  {
+    fonteId: 'estevao',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3375,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de Atos 6–8 e das demais passagens citadas em cada parte. Helenistas, sinagogas, Segundo Templo e dispersão são apresentados separados do relato bíblico; relíquias, túmulo e festa são ditos como tradição posterior.',
+  },
+  {
+    fonteId: 'barnabe',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3490,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de Atos, Gálatas e das demais passagens citadas em cada parte. Chipre, diáspora e Antioquia são apresentados separados do relato bíblico; Epístola de Barnabé, martírio e túmulo são ditos como tradição posterior.',
+  },
+  {
+    fonteId: 'timoteo',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3528,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de Atos, das cartas de Paulo e das demais passagens citadas em cada parte. Listra, Éfeso e Ásia Menor greco-judaica são apresentados separados do relato bíblico; autoria das cartas a Timóteo, martírio e túmulo são ditos como debate e tradição.',
+  },
 ];
 
 export function metaTextoCompletoPersonagem(
@@ -302,6 +335,14 @@ export async function carregarTextoCompletoPersonagem(
       return (await import('./personagens-completos/joaoApostolo')).default;
     case 'tiago-zebedeu':
       return (await import('./personagens-completos/tiagoZebedeu')).default;
+    case 'paulo':
+      return (await import('./personagens-completos/paulo')).default;
+    case 'estevao':
+      return (await import('./personagens-completos/estevao')).default;
+    case 'barnabe':
+      return (await import('./personagens-completos/barnabe')).default;
+    case 'timoteo':
+      return (await import('./personagens-completos/timoteo')).default;
     default:
       return null;
   }
