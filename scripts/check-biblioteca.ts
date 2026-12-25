@@ -203,6 +203,18 @@ const CLASSICOS_ESPERADOS: Record<string, { partes: number; cobertura: string }>
     partes: 9,
     cobertura: 'Texto completo · Palestra XXII (1835)',
   },
+  'torrey-deus-espirito': {
+    partes: 4,
+    cobertura: 'Texto completo · Livro I, capítulo I (1898)',
+  },
+  'torrey-justificacao': {
+    partes: 5,
+    cobertura: 'Texto completo · Livro IV, capítulo V (1898)',
+  },
+  'torrey-novo-nascimento': {
+    partes: 4,
+    cobertura: 'Texto completo · Livro IV, capítulo VI (1898)',
+  },
 };
 afirmar(
   CLASSICOS_TEXTO_COMPLETO_METAS.length ===

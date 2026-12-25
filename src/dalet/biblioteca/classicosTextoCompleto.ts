@@ -23,7 +23,11 @@
  * "Morning and Evening" sobre Josué 5:12; Charles G. Finney,
  * as três palestras da prateleira completas — Palestras I, IV
  * e XXII de "Lectures on Revivals of Religion" (1835; texto
- * conforme a edição revista reproduzida pela CCEL). O resumo atual
+ * conforme a edição revista reproduzida pela CCEL); R. A.
+ * Torrey, os três estudos da prateleira completos — Livro I,
+ * capítulo I, "God as Spirit", e Livro IV, capítulos V e VI,
+ * "Justification" e "The New Birth", de "What the Bible
+ * Teaches" (1898). O resumo atual
  * fica como aba Resumo; o texto completo entra ao lado, na
  * aba Texto completo, e o cartão mostra os dois tempos.
  *
@@ -32,7 +36,8 @@
  * Several Occasions", texto da edição de 1872 via CCEL
  * (Christian Classics Ethereal Library). Andrew Murray
  * (1828–1917), D. L. Moody (1837–1899), John Wesley
- * (1703–1791) e Charles H. Spurgeon (1834–1892) e Charles G. Finney (1792–1875) morreram
+ * (1703–1791), Charles H. Spurgeon (1834–1892), Charles G.
+ * Finney (1792–1875) e R. A. Torrey (1856–1928) morreram
  * há mais de 70 anos: originais livres também no Brasil.
  * Tradução nossa por IA, não revisada; nenhuma tradução
  * portuguesa moderna foi consultada. Murray
@@ -220,6 +225,30 @@ export const CLASSICOS_TEXTO_COMPLETO_METAS: ClassicoTextoCompletoMeta[] = [
     credito:
       'Charles G. Finney (1792–1875), “Growth in Grace”, Palestra XXII de “Lectures on Revivals of Religion” (1835; texto conforme a edição revista reproduzida pela CCEL), sobre 2 Pedro 3:18. Original em domínio público, texto via CCEL (Christian Classics Ethereal Library). Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada.',
   },
+  {
+    fonteId: 'torrey-deus-espirito',
+    cobertura: 'Texto completo · Livro I, capítulo I (1898)',
+    palavras: 1724,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'R. A. Torrey (1856–1928), “God as Spirit”, Livro I, capítulo I de “What the Bible Teaches” (1898), sobre João 4:24. Original em domínio público, texto da edição de 1898 via Internet Archive. Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada. Torrey escreve no método indutivo: primeiro as declarações da Escritura, depois a proposição que as resume, com comentários.',
+  },
+  {
+    fonteId: 'torrey-justificacao',
+    cobertura: 'Texto completo · Livro IV, capítulo V (1898)',
+    palavras: 3493,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'R. A. Torrey (1856–1928), “Justification”, Livro IV, capítulo V de “What the Bible Teaches” (1898). Original em domínio público, texto da edição de 1898 via Internet Archive. Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada.',
+  },
+  {
+    fonteId: 'torrey-novo-nascimento',
+    cobertura: 'Texto completo · Livro IV, capítulo VI (1898)',
+    palavras: 4756,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'R. A. Torrey (1856–1928), “The New Birth”, Livro IV, capítulo VI de “What the Bible Teaches” (1898). Original em domínio público, texto da edição de 1898 via Internet Archive. Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada.',
+  },
 ];
 
 const CARREGADORES: Record<
@@ -253,6 +282,10 @@ const CARREGADORES: Record<
   'finney-oracao-prevalecente': () =>
     import('./classicos/finneyOracaoPrevalecente'),
   'finney-crescer-graca': () => import('./classicos/finneyCrescerGraca'),
+  'torrey-deus-espirito': () => import('./classicos/torreyDeusEspirito'),
+  'torrey-justificacao': () => import('./classicos/torreyJustificacao'),
+  'torrey-novo-nascimento': () =>
+    import('./classicos/torreyNovoNascimento'),
 };
 
 export function metaTextoCompletoClassico(
