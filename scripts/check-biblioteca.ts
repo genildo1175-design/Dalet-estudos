@@ -131,6 +131,10 @@ const CLASSICOS_ESPERADOS: Record<string, { partes: number; cobertura: string }>
     partes: 31,
     cobertura: 'Obra completa · 31 meditações',
   },
+  'murray-escola-oracao': {
+    partes: 7,
+    cobertura: 'Texto completo · Lição XXI (1885)',
+  },
   'moody-bencao-perdao': {
     partes: 5,
     cobertura: 'Texto completo · Short Talks (1900)',
