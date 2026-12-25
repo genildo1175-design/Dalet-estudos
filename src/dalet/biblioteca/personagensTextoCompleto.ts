@@ -8,7 +8,8 @@
  * Simão Pedro, João e Tiago (filhos de Zebedeu), Paulo de Tarso,
  * Estêvão, Barnabé, Timóteo, Sara, Rute, Ester, Maria de Nazaré,
  * Maria Madalena, Priscila, Faraó do Êxodo, Nabucodonosor II,
- * Ciro II, Pôncio Pilatos, Herodes Antipas e Neemias. O texto de cada um mora em
+ * Ciro II, Pôncio Pilatos, Herodes Antipas, Neemias, João Batista,
+ * Gamaliel I (o Velho) e Herodes, o Grande — os 43 personagens. O texto de cada um mora em
  * arquivo próprio (./personagens-completos/*.ts) e só baixa ao
  * abrir a leitura. Importar este registro NÃO baixa texto nenhum.
  *
@@ -363,6 +364,30 @@ export const PERSONAGENS_TEXTO_COMPLETO_METAS: PersonagemTextoCompletoMeta[] = [
     credito:
       'Estudo nosso a partir de Neemias e das demais passagens citadas em cada parte, com os papiros de Elefantina declarados como fonte histórica. Judá sob a Pérsia, muros e aliança são apresentados separados do relato bíblico; a cronologia de Esdras e Neemias é dita como debate.',
   },
+  {
+    fonteId: 'joao-batista',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3557,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir dos Evangelhos, Atos e das demais passagens citadas em cada parte, com Josefo declarado como fonte histórica. Deserto, batismo, purificações judaicas e corte de Antipas são apresentados separados do relato bíblico; formação essênia, relíquias, túmulo e mandeus são ditos como hipótese, tradição e debate.',
+  },
+  {
+    fonteId: 'gamaliel',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3533,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de Atos 5 e 22 e das demais passagens citadas em cada parte, com Josefo e a Mishná declarados como fonte histórica e tradição rabínica posterior. Fariseus, Sinédrio e escolas da Lei são apresentados separados do relato bíblico; parentesco com Hilel, ordenações, Teudas e tradições cristãs posteriores são ditos como tradição e debate.',
+  },
+  {
+    fonteId: 'herodes-grande',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3886,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de Mateus 2, Lucas 1:5, João 2:20 e das demais passagens citadas em cada parte, com Josefo declarado como fonte histórica principal fora da Bíblia e a arqueologia declarada onde usada. Rei cliente de Roma, obras e corte são apresentados separados do relato bíblico; estrela, matança dos inocentes, ano da morte e túmulo são ditos como debate.',
+  },
 ];
 
 export function metaTextoCompletoPersonagem(
@@ -465,6 +490,12 @@ export async function carregarTextoCompletoPersonagem(
       return (await import('./personagens-completos/herodesAntipas')).default;
     case 'neemias':
       return (await import('./personagens-completos/neemias')).default;
+    case 'joao-batista':
+      return (await import('./personagens-completos/joaoBatista')).default;
+    case 'gamaliel':
+      return (await import('./personagens-completos/gamaliel')).default;
+    case 'herodes-grande':
+      return (await import('./personagens-completos/herodesGrande')).default;
     default:
       return null;
   }
