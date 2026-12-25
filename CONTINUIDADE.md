@@ -9957,3 +9957,12 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Arquivos:** alterados `src/dalet/core/navigationMenuData.ts`, `src/dalet/components/DaletNavigationMenu.tsx` (item direto da Bíblia com ícone/rótulo próprios), `scripts/check-modo-app.ts` (trava: Bíblia só com Ler a Bíblia, Comparação/Interlinear fora do menu e módulos vivos no registro) e este registro. Amostra antes/depois: `amostra-menu-biblia-so-ler-2026-12-25.html` (folha declarada, não captura).
 - Verificação local verde: `check-modo-app` 112 verificações, `check-centro-estudos` verde, `tsc` sem erro, build ok. Nada apagado, sem SQL. Sem prova nos aparelhos dele.
 - App: https://dalet-estudos.vercel.app/
+
+## Menu Pesquisa sem duplicidade — publicado (25 dez 2026)
+
+- Print de Genildo às 16:03 -03 (Centro de Estudos, Departamento 02, menu Pesquisa aberto): também dentro do módulo Pesquisa tem duplicidade. Preparado localmente sobre a `main` remota `c3336c3` (correção da Bíblia publicada e reconferida), aprovado por Genildo publicar às 16:08 -03. **Publicado**: código e prova em texto pelo GitHub, deploy manual de produção READY com alias principal. História não mexida, sem ordem.
+- Varredura item a item de Pesquisa contra os departamentos do Centro: Concordância mora no Departamento 02 (Léxico e Vocabulário); Busca avançada, Referências cruzadas, Exegese (Laboratório de Exegese) e Hermenêutica moram no Departamento 04 (Laboratório de Pesquisa). Descobrir, Simbolismo e tipologia e Assistente de investigação não estão no Centro.
+- Correção publicada: saem do menu Pesquisa os cinco duplicados (`nav-concordancia`, `nav-busca-avancada`, `nav-referencias-cruzadas`, `nav-exegese`, `nav-hermeneutica`); ficam Descobrir, Simbolismo e tipologia e Assistente de investigação — três itens, submenu mantido. Nenhum módulo, rota ou destino apagado: os cinco continuam no registro e abrindo pelo Centro, pela busca e pela última tela salva.
+- **Arquivos:** alterados `src/dalet/core/navigationMenuData.ts`, `scripts/check-modo-app.ts` (trava: Pesquisa só com os três, cinco fora de qualquer categoria e módulos vivos no registro) e este registro. Amostra antes/depois: `amostra-menu-pesquisa-sem-duplicidade-2026-12-25.html` (folha declarada, não captura).
+- Verificação local verde: `check-modo-app` 113 verificações, `check-centro-estudos` verde, `tsc` sem erro, build ok. Nada apagado, sem SQL. Sem prova nos aparelhos dele.
+- App: https://dalet-estudos.vercel.app/
