@@ -9599,9 +9599,18 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Arquivos:** novos `src/dalet/biblioteca/classicos/finneyAvivamento.ts`, `finneyOracaoPrevalecente.ts` e `finneyCrescerGraca.ts`; alterados `src/dalet/biblioteca/classicosTextoCompleto.ts`, `scripts/check-biblioteca.ts` e este registro. Sem imagem/áudio novo: textos pelo GitHub e deploy manual na Vercel. Sem prova web/celular: leitura, abas e voz são teste dele.
 - App: https://dalet-estudos.vercel.app/
 
-## Áudio do texto bíblico: ouvir daqui e retomar posição — preparado, não publicado (24 dez 2026)
-- Genildo pediu em 24 dez 2026 às 21:48 -03 opção de iniciar o áudio de qualquer versículo ou capítulo, porque ao sair o áudio retornava ao início. Preparado localmente, sem publicar, aguardando aprovação dele.
+## Áudio do texto bíblico: ouvir daqui e retomar posição — publicado (24 dez 2026)
+- Genildo pediu em 24 dez 2026 às 21:48 -03 opção de iniciar o áudio de qualquer versículo ou capítulo, porque ao sair o áudio retornava ao início. Publicado com aprovação de Genildo às 21:51 -03; textos pelo GitHub e deploy manual na Vercel.
 - **Ouvir daqui:** tocar num versículo abre a barrinha de sempre, agora com "Ouvir daqui" nos Modos Simples e Estudo; a narração começa naquele versículo e segue normalmente, inclusive leitura contínua. Qualquer capítulo pelo seletor de sempre + fones começa no capítulo aberto, ou em qualquer versículo dele pelo "Ouvir daqui".
 - **Posição salva:** cada versículo narrado grava livro, capítulo, versículo e tradução no aparelho (`dalet_reader_audio_position_v1`). Pausar, parar/fechar, sair do Leitor ou fechar e reabrir não perde o lugar: ao voltar aparece "Continuar áudio de Livro capítulo:versículo", com botão de apagar a posição; os fones no mesmo capítulo também retomam o versículo salvo quando nenhum outro versículo foi escolhido. A voz do aparelho retoma no começo daquele versículo. Fim de capítulo com leitura contínua desligada aponta a retomada para o capítulo seguinte; fim da Bíblia limpa.
 - **Arquivos:** alterados `src/dalet/services/chapterAudioService.ts`, `src/dalet/modules/LeituraBiblicaModule.tsx`, `src/dalet/components/reader/ReaderVerseList.tsx`, `scripts/check-audio-continuo.ts` e este registro. Sem imagem/áudio novo. Som, toque e retomada nos aparelhos de Genildo não testados: teste dele.
+- App: https://dalet-estudos.vercel.app/
+
+## Torrey completo nos Clássicos da fé — publicado (24 dez 2026)
+
+- Genildo pediu em 24 dez 2026 às 21:59 -03 completar os textos de R. A. Torrey. Preparado localmente e publicado com aprovação dele às 22:01 -03; textos pelo GitHub e deploy manual na Vercel.
+- **Os três estudos completos**, de "What the Bible Teaches" (1898), original em domínio público, texto da edição de 1898 via Internet Archive, tradução nossa por IA selada não revisada, nenhuma tradução portuguesa moderna consultada, conferidos nos limites início/fim de cada capítulo: "O que a Bíblia ensina sobre Deus: Deus é Espírito" (Livro I, capítulo I, "God as Spirit", 4 partes, 1.724 palavras, cerca de 10 min); "O que a Bíblia ensina sobre a justificação" (Livro IV, capítulo V, "Justification", 5 partes, 3.493 palavras, cerca de 19 min); "O que a Bíblia ensina sobre o novo nascimento" (Livro IV, capítulo VI, "The New Birth", 4 partes, 4.756 palavras, cerca de 26 min). Todas as passagens citadas e proposições incluídas. Resumo fica como aba Resumo e texto completo ao lado; cartão passa a mostrar os dois tempos; cada texto só baixa ao abrir a leitura.
+- Dos 25 textos dos Clássicos da fé, 22 ficam completos; seguem só com 1 min: Murray "Com Cristo na escola da oração" (1), Nave (1) e Easton (1).
+- **Arquivos:** novos `src/dalet/biblioteca/classicos/torreyDeusEspirito.ts`, `torreyJustificacao.ts` e `torreyNovoNascimento.ts`; alterados `src/dalet/biblioteca/classicosTextoCompleto.ts`, `scripts/check-biblioteca.ts` e este registro. Sem imagem/áudio novo.
+- Leitura, abas e voz nos aparelhos de Genildo não testadas: teste dele.
 - App: https://dalet-estudos.vercel.app/
