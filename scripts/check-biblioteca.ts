@@ -191,6 +191,18 @@ const CLASSICOS_ESPERADOS: Record<string, { partes: number; cobertura: string }>
     partes: 2,
     cobertura: 'Texto completo · Manhã e Noite, 1º de janeiro (manhã)',
   },
+  'finney-avivamento': {
+    partes: 5,
+    cobertura: 'Texto completo · Palestra I (1835)',
+  },
+  'finney-oracao-prevalecente': {
+    partes: 6,
+    cobertura: 'Texto completo · Palestra IV (1835)',
+  },
+  'finney-crescer-graca': {
+    partes: 9,
+    cobertura: 'Texto completo · Palestra XXII (1835)',
+  },
 };
 afirmar(
   CLASSICOS_TEXTO_COMPLETO_METAS.length ===

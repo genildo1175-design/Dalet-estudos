@@ -20,7 +20,10 @@
  * Spurgeon, os seis textos da prateleira completos — cinco
  * sermões do "Metropolitan Tabernacle Pulpit" (nºs 848, 850,
  * 703, 856 e 669) e a leitura de 1º de janeiro, manhã, de
- * "Morning and Evening" sobre Josué 5:12. O resumo atual
+ * "Morning and Evening" sobre Josué 5:12; Charles G. Finney,
+ * as três palestras da prateleira completas — Palestras I, IV
+ * e XXII de "Lectures on Revivals of Religion" (1835; texto
+ * conforme a edição revista reproduzida pela CCEL). O resumo atual
  * fica como aba Resumo; o texto completo entra ao lado, na
  * aba Texto completo, e o cartão mostra os dois tempos.
  *
@@ -29,7 +32,7 @@
  * Several Occasions", texto da edição de 1872 via CCEL
  * (Christian Classics Ethereal Library). Andrew Murray
  * (1828–1917), D. L. Moody (1837–1899), John Wesley
- * (1703–1791) e Charles H. Spurgeon (1834–1892) morreram
+ * (1703–1791) e Charles H. Spurgeon (1834–1892) e Charles G. Finney (1792–1875) morreram
  * há mais de 70 anos: originais livres também no Brasil.
  * Tradução nossa por IA, não revisada; nenhuma tradução
  * portuguesa moderna foi consultada. Murray
@@ -193,6 +196,30 @@ export const CLASSICOS_TEXTO_COMPLETO_METAS: ClassicoTextoCompletoMeta[] = [
     credito:
       'Charles H. Spurgeon (1834–1892), “Morning and Evening”, leitura de 1º de janeiro, manhã, sobre Josué 5:12. Original em domínio público, texto via CCEL (Christian Classics Ethereal Library). Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada.',
   },
+  {
+    fonteId: 'finney-avivamento',
+    cobertura: 'Texto completo · Palestra I (1835)',
+    palavras: 5286,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'Charles G. Finney (1792–1875), “What a Revival of Religion Is”, Palestra I de “Lectures on Revivals of Religion” (1835), sobre Habacuque 3:2. Original em domínio público, texto via CCEL (Christian Classics Ethereal Library). Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada. Finney escreve na tradição do avivamento do século XIX: o avivamento como resultado do uso correto dos meios ordenados por Deus.',
+  },
+  {
+    fonteId: 'finney-oracao-prevalecente',
+    cobertura: 'Texto completo · Palestra IV (1835)',
+    palavras: 8171,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'Charles G. Finney (1792–1875), “Prevailing Prayer”, Palestra IV de “Lectures on Revivals of Religion” (1835), sobre Tiago 5:16. Original em domínio público, texto via CCEL (Christian Classics Ethereal Library). Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada.',
+  },
+  {
+    fonteId: 'finney-crescer-graca',
+    cobertura: 'Texto completo · Palestra XXII (1835)',
+    palavras: 7869,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'Charles G. Finney (1792–1875), “Growth in Grace”, Palestra XXII de “Lectures on Revivals of Religion” (1835; texto conforme a edição revista reproduzida pela CCEL), sobre 2 Pedro 3:18. Original em domínio público, texto via CCEL (Christian Classics Ethereal Library). Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada.',
+  },
 ];
 
 const CARREGADORES: Record<
@@ -222,6 +249,10 @@ const CARREGADORES: Record<
     import('./classicos/spurgeonCoracaoAberto'),
   'spurgeon-devocional-descanso': () =>
     import('./classicos/spurgeonDevocionalDescanso'),
+  'finney-avivamento': () => import('./classicos/finneyAvivamento'),
+  'finney-oracao-prevalecente': () =>
+    import('./classicos/finneyOracaoPrevalecente'),
+  'finney-crescer-graca': () => import('./classicos/finneyCrescerGraca'),
 };
 
 export function metaTextoCompletoClassico(
