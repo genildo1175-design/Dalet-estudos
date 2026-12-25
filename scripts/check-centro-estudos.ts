@@ -125,6 +125,25 @@ for (const proibido of ['em breve', 'piloto', 'login', 'sincroniz']) {
   ok(!hebraico.toLowerCase().includes(proibido), `sem promessa/bastidor nas aulas: ${proibido}`);
 }
 
+// Lote 4: grego introdutório no departamento 05, mesmo padrão do
+// hebraico, exercícios e progresso somente neste aparelho.
+const grego = ler('src/dalet/centro/GregoIntrodutorio.tsx');
+ok(modulo.includes("lazy(() => import('../centro/GregoIntrodutorio'))"), 'aulas de grego preguiçosas, só ao abrir');
+ok(modulo.includes('Grego introdutório'), 'cartão da formação de grego no Centro');
+ok(modulo.includes("'dalet-centro-grego-aberto-v1'"), 'abrir/fechar grego persiste');
+ok((grego.match(/id: '(alfabeto-koine|espiritos-acentos|joao-1-1|artigo-casos|substantivo-declinacoes|verbo-aspecto)'/g) ?? []).length === 6, 'seis aulas introdutórias de grego');
+ok((grego.match(/pergunta: '/g) ?? []).length === 18, 'dezoito exercícios de grego, três por aula');
+ok((grego.match(/certa: [0-2],/g) ?? []).length === 18, 'cada exercício de grego com resposta certa');
+ok(grego.includes('Estudo gerado por IA · não revisado'), 'selo honesto do conteúdo gerado de grego');
+ok(grego.includes('Robertson') && grego.includes('1914') && grego.includes('domínio público'), 'fonte clássica livre de grego citada');
+ok(grego.includes("'dalet-centro-grego-progresso-v1'"), 'progresso de grego persistido neste aparelho');
+ok(grego.includes('neste aparelho'), 'progresso local de grego declarado na tela');
+ok(grego.includes("onNavigateModule('laboratorio-idiomas')"), 'alfabeto grego reaproveita o Laboratório, sem duplicar');
+ok(grego.includes("livro: 'joa'"), 'passagens de grego ligadas ao versículo exato');
+for (const proibido of ['em breve', 'piloto', 'login', 'sincroniz']) {
+  ok(!grego.toLowerCase().includes(proibido), `sem promessa/bastidor nas aulas de grego: ${proibido}`);
+}
+
 if (falhas > 0) {
   console.error(`check-centro-estudos: ${falhas} falha(s)`);
   process.exit(1);
