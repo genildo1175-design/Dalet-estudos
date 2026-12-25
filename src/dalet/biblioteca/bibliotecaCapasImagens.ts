@@ -103,6 +103,17 @@ import imgLivroAmo from '../../assets/images/livros/livro-amo-v1.webp';
 import imgLivroOba from '../../assets/images/livros/livro-oba-v1.webp';
 import imgLivroJon from '../../assets/images/livros/livro-jon-v1.webp';
 import imgLivroMiq from '../../assets/images/livros/livro-miq-v1.webp';
+import imgLivroNau from '../../assets/images/livros/livro-nau-v1.webp';
+import imgLivroHab from '../../assets/images/livros/livro-hab-v1.webp';
+import imgLivroSof from '../../assets/images/livros/livro-sof-v1.webp';
+import imgLivroAge from '../../assets/images/livros/livro-age-v1.webp';
+import imgLivroZac from '../../assets/images/livros/livro-zac-v1.webp';
+import imgLivroMal from '../../assets/images/livros/livro-mal-v1.webp';
+import imgLivroMat from '../../assets/images/livros/livro-mat-v1.webp';
+import imgLivroMar from '../../assets/images/livros/livro-mar-v1.webp';
+import imgLivroLuc from '../../assets/images/livros/livro-luc-v1.webp';
+import imgLivroJoa from '../../assets/images/livros/livro-joa-v1.webp';
+import imgLivroAto from '../../assets/images/livros/livro-ato-v1.webp';
 import imgPovoEgipcios from '../../assets/images/povos/povo-egipcios-v1.webp';
 import imgPovoAssirios from '../../assets/images/povos/povo-assirios-v1.webp';
 import imgPovoBabilonios from '../../assets/images/povos/povo-babilonios-v1.webp';
@@ -227,6 +238,17 @@ const IMAGEM_GERADA_POR_ID: Record<string, string> = {
   'livro-oba': imgLivroOba,
   'livro-jon': imgLivroJon,
   'livro-miq': imgLivroMiq,
+  'livro-nau': imgLivroNau,
+  'livro-hab': imgLivroHab,
+  'livro-sof': imgLivroSof,
+  'livro-age': imgLivroAge,
+  'livro-zac': imgLivroZac,
+  'livro-mal': imgLivroMal,
+  'livro-mat': imgLivroMat,
+  'livro-mar': imgLivroMar,
+  'livro-luc': imgLivroLuc,
+  'livro-joa': imgLivroJoa,
+  'livro-ato': imgLivroAto,
   'livros-pentateuco': imgPentateuco,
   'livros-historicos': imgLivrosHistoricos,
   'livros-poeticos': imgPoeticos,
