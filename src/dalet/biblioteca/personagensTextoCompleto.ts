@@ -4,7 +4,8 @@
  * Registro leve: metadados das leituras completas de Abraão,
  * Jacó, José do Egito, Moisés, Elias, Isaías, Jeremias, Daniel,
  * Saul, Davi, Salomão, Ezequias, Josias, Arão, Esdras, José Caifás,
- * Zacarias (pai de João Batista), Débora, Gideão e Sansão. O texto de cada um mora em
+ * Zacarias (pai de João Batista), Débora, Gideão, Sansão, Samuel,
+ * Simão Pedro, João e Tiago (filhos de Zebedeu). O texto de cada um mora em
  * arquivo próprio (./personagens-completos/*.ts) e só baixa ao
  * abrir a leitura. Importar este registro NÃO baixa texto nenhum.
  *
@@ -199,6 +200,38 @@ export const PERSONAGENS_TEXTO_COMPLETO_METAS: PersonagemTextoCompletoMeta[] = [
     credito:
       'Estudo nosso a partir de Juízes 13–16 e das demais passagens citadas em cada parte. Filisteus, Pentápolis, Dã, Sefelá e nazireado são apresentados separados do relato bíblico; cronologia, localizações e números são ditos como debate.',
   },
+  {
+    fonteId: 'samuel',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3859,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de 1 Samuel 1–28 e das demais passagens citadas em cada parte. Siló, sacerdócio, filisteus, tribos e monarquia nascente são apresentados separados do relato bíblico; cronologia, Ramá, escolas de profetas e Endor são ditos como debate.',
+  },
+  {
+    fonteId: 'pedro',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3831,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir dos Evangelhos, Atos, Gálatas e das demais passagens citadas em cada parte. Pesca galileia, Segundo Templo, Roma e pureza alimentar são apresentados separados do relato bíblico; martírio, túmulo, primado e autoria das cartas são ditos como tradição e debate.',
+  },
+  {
+    fonteId: 'joao-apostolo',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3426,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir dos Evangelhos, Atos, Gálatas e das demais passagens citadas em cada parte. Pesca, honra, samaritanos e Ásia Menor são apresentados separados do relato bíblico; discípulo amado, autoria joanina, Éfeso e túmulo são ditos como tradição e debate.',
+  },
+  {
+    fonteId: 'tiago-zebedeu',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3614,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir dos Evangelhos, Atos e das demais passagens citadas em cada parte, distinguindo Tiago, filho de Zebedeu, do irmão do Senhor e do filho de Alfeu. Pesca galileia, honra e Herodes Agripa I são apresentados separados do relato bíblico; Espanha e Compostela são ditos como tradição posterior.',
+  },
 ];
 
 export function metaTextoCompletoPersonagem(
@@ -261,6 +294,14 @@ export async function carregarTextoCompletoPersonagem(
       return (await import('./personagens-completos/gideao')).default;
     case 'sansao':
       return (await import('./personagens-completos/sansao')).default;
+    case 'samuel':
+      return (await import('./personagens-completos/samuel')).default;
+    case 'pedro':
+      return (await import('./personagens-completos/pedro')).default;
+    case 'joao-apostolo':
+      return (await import('./personagens-completos/joaoApostolo')).default;
+    case 'tiago-zebedeu':
+      return (await import('./personagens-completos/tiagoZebedeu')).default;
     default:
       return null;
   }
