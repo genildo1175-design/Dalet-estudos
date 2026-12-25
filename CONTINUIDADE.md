@@ -9653,3 +9653,13 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Arquivos:** novos `src/dalet/data/marcadoresLeitorIndice.ts` e `scripts/gerar-indice-marcadores-leitor.ts`; alterados `InicioModule.tsx`, `LeituraBiblicaModule.tsx`, `ReaderSheets.tsx`, `WorkspaceHost.tsx`, `biblicalTextService.ts`, `public/sw.js`, `scripts/check-velocidade.ts` e este registro. Sem imagem/áudio novo.
 - Toque, velocidade e retomada nos aparelhos de Genildo não testados: teste dele.
 - App: https://dalet-estudos.vercel.app/
+
+## Menu verde: submenus fechados ao reiniciar — publicado (25 dez 2026)
+
+- Genildo relatou em 25 dez 2026 às 00:13 -03 que, ao atualizar/reiniciar, a barra verde abria submenus (Bíblia e Idiomas Originais abertos, outros não) e determinou: ao abrir o aplicativo aparecem só os menus principais (Bíblia, Idiomas Originais, Pesquisa, História, Biblioteca, Ouvir, Suas notas e Todas as ferramentas); submenu só abre quando clicado.
+- **Causa:** estado inicial de `expandedCategories` em `DaletNavigationMenu.tsx` nascia com `cat-biblia` e `cat-idiomas` em `true`.
+- Publicação aprovada por Genildo às 00:14 -03; textos pelo GitHub e deploy manual na Vercel.
+- **Correção publicada:** estado inicial vazio — todos os submenus fechados ao abrir/reiniciar, nos dois modos e também na folha do celular (mesmo corpo de navegação). Abrir/fechar continua pelo clique e vale na sessão; não persiste no aparelho, justamente para a próxima abertura voltar fechada como ele determinou (exceção declarada à persistência geral, por ordem expressa dele). Recolhimento da lateral inteira segue salvo como antes.
+- **Prova:** `scripts/check-velocidade.ts` reprova se algum submenu voltar a nascer aberto. Sem imagem/áudio novo: publicar é só texto pelo GitHub e deploy manual na Vercel.
+- Toque e visual nos aparelhos de Genildo não testados: teste dele.
+- App: https://dalet-estudos.vercel.app/
