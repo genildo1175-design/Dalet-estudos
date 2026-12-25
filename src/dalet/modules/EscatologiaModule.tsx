@@ -36,9 +36,10 @@ import imgRessurreicaoCorpo from '../../assets/images/escatologia/esc-ressurreic
 import imgVindaTrombeta from '../../assets/images/escatologia/esc-vinda-trombeta-v1.webp';
 import imgEstadoIntermediario from '../../assets/images/escatologia/esc-estado-intermediario-v1.webp';
 import imgMilenioReino from '../../assets/images/escatologia/esc-milenio-reino-v1.webp';
+import imgClassicos from '../../assets/images/escatologia/esc-classicos-biblioteca-v1.webp';
 
 /**
- * DALET | ESCATOLOGIA — lotes 1-7 preparados localmente em
+ * DALET | ESCATOLOGIA — lotes 1-8 preparados localmente em
  * 25 dez 2026, a pedido de Genildo: revista extremamente
  * completa em História, ao lado de Os Tempos de Deus, sem
  * duplicar Tempos (calendário/festas), Simbolismo e
@@ -103,7 +104,10 @@ const SECOES=[
  {id:'esc-milenio-escolas',titulo:'O milênio: pré, pós e amilenismo'},
  {id:'esc-escolas-apocalipse',titulo:'Como ler o Apocalipse: as quatro escolas'},
  {id:'esc-simbolos',titulo:'Símbolos, tipos e histórias'},
- {id:'esc-fontes',titulo:'Fontes clássicas livres'},
+ {id:'esc-classicos',titulo:'Comentários clássicos livres: Henry, Clarke, Barnes e Jamieson-Fausset-Brown'},
+ {id:'esc-glossario',titulo:'Glossário da escatologia'},
+ {id:'esc-curiosidades',titulo:'Você sabia? Curiosidades das últimas coisas'},
+ {id:'esc-bibliografia',titulo:'Bibliografia e fontes'},
 ];
 type Abrir=(r:ReferenciaJanelaVersiculo)=>void;
 function Ref({rotulo,livro,nome,capitulo,versiculo,assunto,abrir}:{rotulo:string;livro:string;nome:string;capitulo:number;versiculo:number;assunto:string;abrir:Abrir}){
@@ -374,8 +378,55 @@ export default function EscatologiaModule({onNavigateModule,onSelectTool}:DaletM
    <Figura src={imgSimbolos} alt="O Cordeiro, o templo, o rio e a árvore da vida" />
    <p>Os grandes símbolos escatológicos nascem de histórias reais: o cordeiro do êxodo, o templo de Salomão, Jerusalém, o rio do Éden e de Ezequiel 47, a árvore da vida. A rede completa de símbolos mora em Simbolismo e tipologia; aqui cada símbolo é estudado no seu papel nas últimas coisas, com o selo da ligação declarado caso a caso.</p>
   </Secao>
-  <Secao id="esc-fontes" etiqueta="FONTES" titulo="Comentários e historiadores em domínio público">
-   <p>Só entram obras livres também para o Brasil, conferidas autor a autor: Matthew Henry (1662–1714), no original inglês, nunca a edição CPAD; Adam Clarke (1762–1832); Albert Barnes (1798–1870), notas sobre Daniel e Apocalipse; Jamieson, Fausset e Brown (1871; autores falecidos em 1880, 1910 e 1897). Traduções novas dessas obras terão selo de tradução por IA não revisada. Obras protegidas são citadas só como referência bibliográfica, sem copiar texto.</p>
+  <Secao id="esc-classicos" etiqueta="COMENTÁRIOS CLÁSSICOS LIVRES" titulo="Henry, Clarke, Barnes e Jamieson-Fausset-Brown sobre as últimas coisas">
+   <Figura src={imgClassicos} alt="Mesa de estudo com comentários antigos, pergaminhos e lamparina, e a cidade celestial ao amanhecer ao fundo" />
+   <p>Só entram obras em domínio público também para o Brasil, conferidas autor a autor, sempre no original inglês: Matthew Henry (1662–1714), nunca a edição CPAD; Adam Clarke (1762–1832); Albert Barnes (1798–1870); e Jamieson, Fausset e Brown (1871; autores falecidos em 1880, 1910 e 1897). Os trechos abaixo são traduções curtas e fiéis dos originais, com selo honesto: <strong>tradução gerada por IA · não revisada</strong>. São vozes de outra época, com as teses e os limites do seu tempo, declarados sem correção silenciosa; nenhuma é a leitura oficial do Dalet.</p>
+   <p><strong>Matthew Henry, sobre Apocalipse 21</strong> <Ref rotulo="Apocalipse 21:1" livro="apo" nome="Apocalipse" capitulo={21} versiculo={1} assunto="Henry sobre Apocalipse 21" abrir={abrir}/>: “Até aqui a profecia deste livro nos apresentou uma mistura notável de luz e sombra, prosperidade e adversidade, misericórdia e juízo, no governo da Providência divina para com a igreja no mundo: agora, no fim de tudo, o dia amanhece e as sombras fogem; um mundo novo aparece, tendo o anterior passado.” Henry lê os dois capítulos finais, como ele mesmo declara, mais provavelmente como o estado perfeito e triunfante da igreja no céu, sem fechar a porta à leitura dos últimos dias na terra.</p>
+   <p><strong>Adam Clarke, sobre 1 Coríntios 15</strong> <Ref rotulo="1 Coríntios 15:20" livro="1co" nome="1 Coríntios" capitulo={15} versiculo={20} assunto="Clarke sobre 1 Coríntios 15" abrir={abrir}/>: “A ressurreição de Cristo foi demonstrada, e a nossa ressurreição segue necessariamente; assim como as primícias são a prova de que há uma colheita, assim certamente a ressurreição de Cristo é prova da nossa.” E Clarke fecha o capítulo com uma observação pastoral: a doutrina da ressurreição parece ter sido tida como muito mais importante entre os cristãos primitivos do que é agora.</p>
+   <p><strong>Albert Barnes, sobre Daniel 12</strong> <Ref rotulo="Daniel 12:2" livro="dan" nome="Daniel" capitulo={12} versiculo={2} assunto="Barnes sobre Daniel 12" abrir={abrir}/>: Barnes lê o capítulo primeiro no tempo de Antíoco e dos Macabeus, mas declara que a linguagem de Daniel 12:2-3 só se explica se a doutrina da ressurreição literal dos mortos já era conhecida e crida: “É impossível conceber que esta linguagem tivesse sido usada a menos que essas doutrinas fossem conhecidas e cridas.” Sobre Daniel descansar e levantar-se no fim dos dias, Barnes conclui que o profeta estaria presente nas cenas da ressurreição e do juízo final.</p>
+   <p><strong>Jamieson, Fausset e Brown, sobre Apocalipse 20</strong> <Ref rotulo="Apocalipse 20:2" livro="apo" nome="Apocalipse" capitulo={20} versiculo={2} assunto="Jamieson-Fausset-Brown sobre Apocalipse 20" abrir={abrir}/>: “Assim como sete, misticamente, implica universalidade, mil implica perfeição, seja no bem ou no mal. Mil simboliza que o mundo é perfeitamente levedado e permeado pelo divino; e pode denotar também, literalmente, mil anos.” O comentário mantém as duas possibilidades lado a lado e registra ainda a tradição judaica antiga dos seis mil anos do mundo seguidos do milênio sabático, declarada como tradição, não como fato.</p>
+   <p><Selo nivel={4} texto="interpretação"/> Os quatro clássicos divergem entre si sobre milênio, impérios e cronologias, e concordam no centro: ressurreição dos mortos, juízo, volta de Cristo e novos céus e nova terra. É assim que esta revista os usa: testemunhas antigas e livres, lidas com o selo de evidência, nunca como oráculo.</p>
+  </Secao>
+  <Secao id="esc-glossario" etiqueta="GLOSSÁRIO" titulo="Glossário da escatologia: as palavras das últimas coisas">
+   <p>Termos usados nesta revista, em linguagem simples. Onde o sentido é disputado entre escolas, a disputa é declarada.</p>
+   <ul className="list-disc space-y-1 pl-5">
+    <li><strong>Escatologia</strong> — do grego <em>eschatos</em>, último: o estudo das últimas coisas, da morte e da ressurreição à consumação.</li>
+    <li><strong>Parusia</strong> — a vinda ou presença de Cristo em glória, <Ref rotulo="Mateus 24:27" livro="mat" nome="Mateus" capitulo={24} versiculo={27} assunto="Glossário: parusia" abrir={abrir}/>.</li>
+    <li><strong>Dia do Senhor</strong> — nos profetas, o dia do juízo e da intervenção de Deus; no Novo Testamento, ligado à vinda de Cristo.</li>
+    <li><strong>Arrebatamento</strong> — o encontro dos vivos transformados com o Senhor nos ares, <Ref rotulo="1 Tessalonicenses 4:17" livro="1te" nome="1 Tessalonicenses" capitulo={4} versiculo={17} assunto="Glossário: arrebatamento" abrir={abrir}/>; se é etapa separada da vinda, é debate declarado.</li>
+    <li><strong>Grande tribulação</strong> — o sofrimento sem igual anunciado em <Ref rotulo="Mateus 24:21" livro="mat" nome="Mateus" capitulo={24} versiculo={21} assunto="Glossário: tribulação" abrir={abrir}/>; alcance e época disputados.</li>
+    <li><strong>Abominação da desolação</strong> — a profanação anunciada em Daniel e citada por Jesus, <Ref rotulo="Daniel 9:27" livro="dan" nome="Daniel" capitulo={9} versiculo={27} assunto="Glossário: abominação" abrir={abrir}/>.</li>
+    <li><strong>Setenta semanas</strong> — o período de Daniel 9, lido de formas diferentes pelas escolas, sem harmonização silenciosa.</li>
+    <li><strong>Homem do pecado</strong> — a figura de <Ref rotulo="2 Tessalonicenses 2:3" livro="2te" nome="2 Tessalonicenses" capitulo={2} versiculo={3} assunto="Glossário: homem do pecado" abrir={abrir}/>, sem identificação como fato.</li>
+    <li><strong>Anticristo</strong> — palavra de João para quem nega o Pai e o Filho, <Ref rotulo="1 João 2:22" livro="1jo" nome="1 João" capitulo={2} versiculo={22} assunto="Glossário: anticristo" abrir={abrir}/>; a ligação com a fera do Apocalipse é interpretação declarada.</li>
+    <li><strong>Apocalíptico</strong> — gênero de revelação por visões e símbolos, como Daniel 7–12 e o Apocalipse.</li>
+    <li><strong>Milênio</strong> — os mil anos de <Ref rotulo="Apocalipse 20:2" livro="apo" nome="Apocalipse" capitulo={20} versiculo={2} assunto="Glossário: milênio" abrir={abrir}/>.</li>
+    <li><strong>Pré-milenismo</strong> — Cristo volta antes do milênio. <strong>Pós-milenismo</strong> — volta depois de uma era de avanço do evangelho. <strong>Amilenismo</strong> — os mil anos são o reinado presente de Cristo com os seus.</li>
+    <li><strong>Preterismo, futurismo, historicismo e idealismo</strong> — as quatro escolas de leitura do Apocalipse, apresentadas nesta revista sem oficial.</li>
+    <li><strong>Recapitulação</strong> — a leitura em que selos, trombetas e taças recontam o mesmo período em ciclos crescentes.</li>
+    <li><strong>Primícias</strong> — a primeira parte da colheita que garante o resto: Cristo ressuscitado, <Ref rotulo="1 Coríntios 15:20" livro="1co" nome="1 Coríntios" capitulo={15} versiculo={20} assunto="Glossário: primícias" abrir={abrir}/>.</li>
+    <li><strong>Estado intermediário</strong> — a espera entre a morte e a ressurreição: dormir, paraíso e estar com Cristo.</li>
+    <li><strong>Segunda morte</strong> — o lago de fogo, <Ref rotulo="Apocalipse 20:14" livro="apo" nome="Apocalipse" capitulo={20} versiculo={14} assunto="Glossário: segunda morte" abrir={abrir}/>.</li>
+    <li><strong>Livro da vida</strong> — o registro dos que pertencem ao Cordeiro, decisivo na entrada da cidade.</li>
+    <li><strong>Babilônia, a grande</strong> — a cidade-símbolo de Apocalipse 17–18, interpretada em parte pelo próprio anjo.</li>
+    <li><strong>Gogue e Magogue</strong> — os inimigos de Ezequiel 38–39, retomados em <Ref rotulo="Apocalipse 20:8" livro="apo" nome="Apocalipse" capitulo={20} versiculo={8} assunto="Glossário: Gogue e Magogue" abrir={abrir}/>.</li>
+    <li><strong>Nova Jerusalém</strong> — a cidade-esposa que desce do céu, <Ref rotulo="Apocalipse 21:2" livro="apo" nome="Apocalipse" capitulo={21} versiculo={2} assunto="Glossário: Nova Jerusalém" abrir={abrir}/>.</li>
+    <li><strong>Tipo e tipologia</strong> — pessoa, objeto ou história real que aponta para uma realidade maior, com o selo da ligação declarado.</li>
+    <li><strong>Consumação</strong> — o fim completo da história: Deus tudo em todos, <Ref rotulo="1 Coríntios 15:28" livro="1co" nome="1 Coríntios" capitulo={15} versiculo={28} assunto="Glossário: consumação" abrir={abrir}/>.</li>
+   </ul>
+  </Secao>
+  <Secao id="esc-curiosidades" etiqueta="VOCÊ SABIA?" titulo="Curiosidades das últimas coisas">
+   <p><strong>Você sabia?</strong> A palavra “apocalipse” não significa catástrofe: é o grego <em>apokalypsis</em>, revelação, o véu retirado — é assim que o livro se apresenta na primeira linha, <Ref rotulo="Apocalipse 1:1" livro="apo" nome="Apocalipse" capitulo={1} versiculo={1} assunto="Curiosidades: apokalypsis" abrir={abrir}/>.</p>
+   <p><strong>Você sabia?</strong> O número sete atravessa o Apocalipse inteiro: sete igrejas, sete selos, sete trombetas, sete taças — e o próprio texto interpreta parte dos símbolos, como os candelabros e as estrelas de <Ref rotulo="Apocalipse 1:20" livro="apo" nome="Apocalipse" capitulo={1} versiculo={20} assunto="Curiosidades: sete" abrir={abrir}/>.</p>
+   <p><strong>Você sabia?</strong> Daniel e o Apocalipse foram escritos em línguas misturadas: Daniel tem trechos em aramaico, e o grego do Apocalipse carrega semitismos que os comentaristas clássicos já notavam.</p>
+   <p><strong>Você sabia?</strong> A promessa “eis que venho sem demora” fecha o Apocalipse três vezes no último capítulo, e a resposta da igreja virou oração antiga: “ora vem, Senhor Jesus”, <Ref rotulo="Apocalipse 22:20" livro="apo" nome="Apocalipse" capitulo={22} versiculo={20} assunto="Curiosidades: ora vem" abrir={abrir}/>.</p>
+   <p><Selo nivel={1} texto="declaração explícita"/> Curiosidade não é doutrina: cada item acima pode ser conferido no texto citado, e o que é tradição ou debate continua declarado como tal nesta revista.</p>
+  </Secao>
+  <Secao id="esc-bibliografia" etiqueta="BIBLIOGRAFIA" titulo="Bibliografia e fontes desta revista">
+   <p><strong>Fonte primária.</strong> O texto bíblico, citado com referência em cada dado e aberto na janela flutuante desta revista. Tradições Massorética, Samaritana e Septuaginta não são misturadas; divergências são declaradas sem correção silenciosa.</p>
+   <p><strong>Comentários clássicos em domínio público</strong>, consultados no original inglês: Matthew Henry, <em>Commentary on the Whole Bible</em> (1706–1721; autor falecido em 1714), nunca a edição CPAD; Adam Clarke, <em>Commentary on the Bible</em> (1810–1826; autor falecido em 1832); Albert Barnes, <em>Notes on the Bible</em>, incluindo Daniel e Apocalipse (1832 em diante; autor falecido em 1870); Robert Jamieson, A. R. Fausset e David Brown, <em>Commentary Critical and Explanatory on the Whole Bible</em> (1871; autores falecidos em 1880, 1910 e 1897).</p>
+   <p><strong>Regras de uso.</strong> Só domínio público ou licença aberta conferida obra a obra, com crédito; tradução tem direito próprio e as traduções curtas desta revista levam selo de tradução gerada por IA, não revisada. Obras protegidas, quando mencionadas, entram só como referência bibliográfica, sem copiar texto. Nenhum título, autor ou citação foi inventado: o que não pôde ser conferido não entrou.</p>
+   <p><Selo nivel={1} texto="declaração explícita"/> O centro declarado desta revista, do mapa ao glossário, é o que os textos afirmam: Cristo voltará, os mortos ressuscitarão, haverá juízo, e Deus fará novos céus e nova terra. O que é interpretação das escolas continua com nome e selo de interpretação — e a última palavra da revista é a do próprio Apocalipse: “ora vem, Senhor Jesus”.</p>
   </Secao>
   {versiculoAberto?<JanelaVersiculoFlutuante referencia={versiculoAberto} onFechar={()=>setVersiculoAberto(null)} onIrTextoCompleto={irAoTextoCompleto}/>:null}
  </div>;
