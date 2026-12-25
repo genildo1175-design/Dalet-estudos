@@ -39,7 +39,12 @@ const TETO_MAIOR_JS = [1_100_000, 300_000];
 // Neemias, João Batista, Gamaliel I e Herodes, o Grande — 43/43,
 // total medido 10.477,4 KB, dentro do teto de 10,55 MB sem subir);
 // entrada e inicialização não mudam.
-const TETO_TOTAL_JS = 10_550_000;
+// 25 dez 2026, lote 6 do Centro (Revista Dalet — Línguas
+// Bíblicas, edição nº 1, pedaço preguiçoso próprio que só baixa
+// ao abrir a revista): total medido 10.559,8 KB, teto sobe para
+// 10,60 MB com motivo registrado e declarado para aprovação de
+// Genildo na amostra do lote; entrada e inicialização não mudam.
+const TETO_TOTAL_JS = 10_600_000;
 
 const arquivos = readdirSync('dist/assets');
 const kb = (bytes) => `${(bytes / 1000).toFixed(1)} KB`;

@@ -161,6 +161,25 @@ for (const proibido of ['em breve', 'piloto', 'login', 'Strong SBB', 'Enhanced B
   ok(!biblioteca.includes(proibido), `sem promessa/obra protegida na biblioteca: ${proibido}`);
 }
 
+// Lote 6: Revista Dalet — Línguas Bíblicas, edição nº 1 curta no
+// departamento 05, padrão editorial das revistas, sem duplicar.
+const revista = ler('src/dalet/centro/RevistaLinguas.tsx');
+ok(modulo.includes("lazy(() => import('../centro/RevistaLinguas'))"), 'revista preguiçosa, só ao abrir');
+ok(modulo.includes('Revista Dalet — Línguas Bíblicas e Pesquisa'), 'cartão da revista no Centro');
+ok(modulo.includes("'dalet-centro-revista-aberta-v1'"), 'abrir/fechar revista persiste');
+for (const secao of ['revista-linguas-artigo','revista-linguas-palavra','revista-linguas-gramatica','revista-linguas-texto','revista-linguas-pesquisa','revista-linguas-caderno']) {
+  ok(revista.includes(`id: '${secao}'`) && revista.includes(`id="${secao}"`), `seção da revista com título correspondente: ${secao}`);
+}
+ok(revista.includes('NavegacaoEditorialRevista'), 'navegação editorial padrão com retorno ↩');
+ok(revista.includes('JanelaVersiculoFlutuante'), 'referência abre a janela flutuante completa');
+ok(revista.includes("guardarRetornoRevista('centro-estudos'"), 'retorno exato ao ponto de leitura da revista');
+ok(revista.includes('Estudo gerado por IA · não revisado'), 'selo honesto da revista');
+ok(revista.includes('Gesenius') && revista.includes('Robertson') && revista.includes('domínio público'), 'fontes da edição citadas');
+ok(revista.includes("'dalet-revista-linguas-exercicio-v1'"), 'resposta do exercício persiste neste aparelho');
+for (const proibido of ['em breve', 'piloto', 'login', 'Strong SBB']) {
+  ok(!revista.includes(proibido), `sem promessa/obra protegida na revista: ${proibido}`);
+}
+
 if (falhas > 0) {
   console.error(`check-centro-estudos: ${falhas} falha(s)`);
   process.exit(1);
