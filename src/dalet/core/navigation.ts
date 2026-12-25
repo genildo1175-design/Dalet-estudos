@@ -31,6 +31,7 @@ export type DaletModuleId =
   | 'arqueologia-biblica'
   | 'cronologia-biblica'
   | 'calendario-festas'
+  | 'escatologia'
   | 'tabernaculo-templo'
   | 'genealogias-biblicas'
   | 'dicionario-nomes'

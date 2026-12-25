@@ -11,7 +11,8 @@ export type ModuloRevista =
   | 'tabernaculo-templo'
   | 'calendario-festas'
   | 'dicionario-nomes'
-  | 'centro-estudos';
+  | 'centro-estudos'
+  | 'escatologia';
 
 export interface RetornoRevista {
   moduleId: ModuloRevista;
@@ -54,7 +55,8 @@ export function lerRetornoRevista(): RetornoRevista | null {
         retorno.moduleId !== 'tabernaculo-templo' &&
         retorno.moduleId !== 'calendario-festas' &&
         retorno.moduleId !== 'dicionario-nomes' &&
-        retorno.moduleId !== 'centro-estudos') ||
+        retorno.moduleId !== 'centro-estudos' &&
+        retorno.moduleId !== 'escatologia') ||
       typeof retorno.rotulo !== 'string' ||
       typeof retorno.scrollTop !== 'number' ||
       retorno.pendente !== true

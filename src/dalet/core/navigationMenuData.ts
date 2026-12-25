@@ -143,6 +143,14 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
         description: 'DALET | OS TEMPOS DE DEUS — da criação dos luminares às festas do Senhor e à consumação em Jesus Cristo.',
       },
       {
+        id: 'nav-escatologia',
+        label: 'Escatologia',
+        iconName: 'scroll',
+        targetModuleId: 'escatologia',
+        categoryLabel: 'História',
+        description: 'DALET | ESCATOLOGIA — Daniel, Apocalipse, Monte das Oliveiras, símbolos, ressurreição, juízo e novos céus e nova terra.',
+      },
+      {
         id: 'nav-tabernaculo-templo',
         label: 'Tabernáculo e templo',
         iconName: 'landmark',

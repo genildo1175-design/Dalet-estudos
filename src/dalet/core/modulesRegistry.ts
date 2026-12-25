@@ -377,6 +377,18 @@ export const DALET_MODULES: DaletModuleDefinition[] = [
     component: lazy(() => import('../modules/CalendarioFestasModule')),
   },
   {
+    id: 'escatologia',
+    label: 'DALET | ESCATOLOGIA',
+    shortLabel: 'Escatologia',
+    group: 'instrumentos',
+    description: 'Daniel, Apocalipse, Monte das Oliveiras, profetas, símbolos e tipos, ressurreição, juízo e novos céus e nova terra, com selo de evidência.',
+    iconName: 'scroll',
+    supportsContextPanel: false,
+    modos: ['estudo'],
+    defaultContextTitle: 'Escatologia Bíblica',
+    component: lazy(() => import('../modules/EscatologiaModule')),
+  },
+  {
     id: 'tabernaculo-templo',
     label: 'Tabernáculo e Templo',
     shortLabel: 'Tabernáculo',
