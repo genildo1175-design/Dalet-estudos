@@ -75,14 +75,13 @@ export function DaletNavigationMenu({
     DALET_MODULES,
     modo,
   );
-  const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({
-    'cat-biblia': true,
-    'cat-idiomas': true,
-    'cat-pesquisa': false,
-    'cat-historia': false,
-    'cat-biblioteca': false,
-    'cat-suas-notas': false,
-  });
+  // Regra de Genildo (25 dez 2026 às 00:13): ao abrir/reiniciar,
+  // só os menus principais aparecem; nenhum submenu nasce aberto.
+  // Abrir é só pelo clique e vale na sessão — não persiste, para a
+  // próxima abertura voltar fechada como ele determinou.
+  const [expandedCategories, setExpandedCategories] = useState<
+    Record<string, boolean>
+  >({});
 
   useEffect(() => {
     if (!mobileOpen) return;
