@@ -9718,3 +9718,14 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Arquivos velocidade:** alterados `src/dalet/modules/LeituraBiblicaModule.tsx`, `src/dalet/components/reader/ReaderVerseList.tsx`, `scripts/check-velocidade.ts`. **Arquivos personagens:** novos `src/dalet/biblioteca/personagens-completos/{zacariasPaiJoao,debora,gideao,sansao}.ts`; alterados `personagensTextoCompleto.ts`, `scripts/check-biblioteca.ts`, `scripts/check-tamanhos.mjs` e este registro. Sem imagem/áudio novo.
 - Velocidade, leitura, abas e voz nos aparelhos de Genildo não testadas: teste dele.
 - App: https://dalet-estudos.vercel.app/
+
+## Personagens: Samuel, Simão Pedro, João e Tiago em texto completo — publicado (25 dez 2026)
+
+- Genildo pediu em 25 dez 2026 às 08:05 -03, com print do celular, continuar os personagens do print com textos extremamente detalhados: Samuel, Simão Pedro (Cefas), João (filho de Zebedeu) e Tiago (filho de Zebedeu). Preparado localmente sobre a `main` publicada `483aaad` (reconferida sem mudança) e **publicado com aprovação de Genildo às 08:08 -03**; textos pelo GitHub e deploy manual na Vercel.
+- **Os quatro textos**, mesmo padrão profundo das levas anteriores, selo "Estudo gerado por IA · não revisado", resumo como aba Resumo e texto completo ao lado, cada um só baixando ao abrir a leitura: Samuel (14 partes, 28 parágrafos, 3.859 palavras, cerca de 21 min, 52 referências); Simão Pedro (14/28, 3.831, cerca de 21 min, 71); João, filho de Zebedeu (14/28, 3.426, cerca de 19 min, 56); Tiago, filho de Zebedeu (14/28, 3.614, cerca de 20 min, 54). Com isso, 24 dos 43 personagens ficam completos.
+- **Honestidade editorial:** fato bíblico separado de cultura da época (Siló, sacerdócio, filisteus e monarquia nascente; pesca galileia, Segundo Templo, Roma, pureza alimentar, honra e Herodes Agripa I); tradições posteriores e debates rotulados — Endor, Ramá e escolas de profetas; martírio, túmulo e primado de Pedro; discípulo amado, autoria joanina, Éfeso e túmulo de João; Espanha e Compostela de Tiago. Tiago, filho de Zebedeu, distinguido do irmão do Senhor e do filho de Alfeu; carta de Tiago não atribuída a ele.
+- **Teto de tamanho (decisão registrada):** teto total de JS sobe de 10,05 para 10,15 MB (textos preguiçosos; total medido 10.028,9 KB; entrada segue 164,2 KB).
+- **Verificação:** `check-biblioteca` 1.019, `tsc`, build e tamanhos verdes. As duas provas antigas quebradas na `main` (capas versionadas da Linha do Tempo e pré-carga removida) seguem fora da etapa, sem correção, aguardando decisão dele.
+- **Arquivos:** novos `src/dalet/biblioteca/personagens-completos/{samuel,pedro,joaoApostolo,tiagoZebedeu}.ts`; alterados `personagensTextoCompleto.ts`, `scripts/check-biblioteca.ts`, `scripts/check-tamanhos.mjs` e este registro. Sem imagem/áudio novo (imagens atuais mantidas).
+- Leitura, abas e voz nos aparelhos de Genildo não testadas: teste dele.
+- App: https://dalet-estudos.vercel.app/
