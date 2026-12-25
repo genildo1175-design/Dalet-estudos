@@ -1,11 +1,18 @@
-import egyptImg from '../../assets/images/civ_egypt_relief_1796666296499.jpg';
-import mesopotamiaImg from '../../assets/images/civ_mesopotamia_relief_1796666296485.jpg';
-import classicalImg from '../../assets/images/civ_classical_mediterranean_1796666296447.jpg';
-import levantImg from '../../assets/images/civ_levant_basalt_1796666297627.jpg';
-import cyrusImg from '../../assets/images/artifact_cyrus_cylinder_1796616302674.jpg';
-import pilateImg from '../../assets/images/artifact_pilate_stone_1796616304326.jpg';
-import telDanImg from '../../assets/images/artifact_tel_dan_stele_1796616302743.jpg';
-import potteryImg from '../../assets/images/artifact_ancient_coin_pottery_1796616304831.jpg';
+import imgPovoEgipcios from '../../assets/images/povos/povo-egipcios-v1.webp';
+import imgPovoAssirios from '../../assets/images/povos/povo-assirios-v1.webp';
+import imgPovoBabilonios from '../../assets/images/povos/povo-babilonios-v1.webp';
+import imgPovoPersas from '../../assets/images/povos/povo-persas-v1.webp';
+import imgPovoGregos from '../../assets/images/povos/povo-gregos-v1.webp';
+import imgPovoRomanos from '../../assets/images/povos/povo-romanos-v1.webp';
+import imgPovoCananeus from '../../assets/images/povos/povo-cananeus-v1.webp';
+import imgPovoFilisteus from '../../assets/images/povos/povo-filisteus-v1.webp';
+import imgPovoAmorreus from '../../assets/images/povos/povo-amorreus-v1.webp';
+import imgPovoHititas from '../../assets/images/povos/povo-hititas-v1.webp';
+import imgPovoMoabitas from '../../assets/images/povos/povo-moabitas-v1.webp';
+import imgPovoAmonitas from '../../assets/images/povos/povo-amonitas-v1.webp';
+import imgPovoEdomitas from '../../assets/images/povos/povo-edomitas-v1.webp';
+import imgPovoMidianitas from '../../assets/images/povos/povo-midianitas-v1.webp';
+import imgPovoFenicios from '../../assets/images/povos/povo-fenicios-v1.webp';
 import type { BiblicalCivilizationEntry } from './contracts';
 
 /**
@@ -75,8 +82,8 @@ export const BIBLICAL_CIVILIZATIONS: BiblicalCivilizationEntry[] = [
       { periodLabel: 'c. 925 a.C.', title: 'Campanha de Sheshonq I (Sisaque)', description: 'Incursão registrada em 1 Rs 14:25 e nos relevos de Karnak.', sourceKind: 'Bíblico' },
       { periodLabel: '609 a.C.', title: 'Neco II em Megido', description: 'Avanço egípcio rumo a Carquemis e morte do rei Josias.', sourceKind: 'Bíblico' },
     ],
-    imageUrl: egyptImg,
-    imageCaption: 'Colunata e estela hieroglífica egípcia em pedra calcária às margens do Nilo.',
+    imageUrl: imgPovoEgipcios,
+    imageCaption: 'Escriba e ceifeiros junto ao Nilo, com barcos de vela e pirâmides ao fundo. Imagem gerada para o Dalet Estudos.',
     epistemicDistinction: {
       biblicalData:
         'A Bíblia descreve a estada de Israel em Gósen, as dez pragas, a saída sob Moisés e intervenções posteriores de Sisaque, Sô, Tiraca, Neco II e Hofra.',
@@ -148,8 +155,8 @@ export const BIBLICAL_CIVILIZATIONS: BiblicalCivilizationEntry[] = [
       { periodLabel: '701 a.C.', title: 'Cerco a Laquis e Jerusalém', description: 'Senaqueribe toma 46 cidades fortificadas de Judá, mas Jerusalém permanece preservada.', sourceKind: 'Histórico' },
       { periodLabel: '612 a.C.', title: 'Queda de Nínive', description: 'Coalizão de babilônios e medos destrói a capital assíria.', sourceKind: 'Histórico' },
     ],
-    imageUrl: mesopotamiaImg,
-    imageCaption: 'Relevo palaciano assírio esculpido em alabastro e painel vidrado neobabilônico.',
+    imageUrl: imgPovoAssirios,
+    imageCaption: 'Rei assírio e escribas diante de Nínive, com lamassu guardando o portão. Imagem gerada para o Dalet Estudos.',
     epistemicDistinction: {
       biblicalData:
         'Relata a deportação de Israel, o resgate sob Ezequias atribuído ao anjo do Senhor, a missão de Jonas e os oráculos de Naum e Sofonias contra Nínive.',
@@ -220,8 +227,8 @@ export const BIBLICAL_CIVILIZATIONS: BiblicalCivilizationEntry[] = [
       { periodLabel: '586 a.C.', title: 'Queda de Jerusalém', description: 'Destruição do Primeiro Templo e exílio principal.', sourceKind: 'Bíblico' },
       { periodLabel: '539 a.C.', title: 'Conquista persa', description: 'Babilônia é tomada por forças de Ciro II.', sourceKind: 'Histórico' },
     ],
-    imageUrl: mesopotamiaImg,
-    imageCaption: 'Leão marchante em tijolo esmaltado da Via Processional da Babilônia e relevo mesopotâmico.',
+    imageUrl: imgPovoBabilonios,
+    imageCaption: 'Via Processional da Babilônia, Porta de Ishtar e zigurate ao entardecer. Imagem gerada para o Dalet Estudos.',
     epistemicDistinction: {
       biblicalData:
         'Descreve as invasões de Nabucodonosor, o cativeiro de 70 anos profetizado por Jeremias, a experiência na corte em Daniel e a simbolização apocalíptica posterior de "Babilônia".',
@@ -291,8 +298,8 @@ export const BIBLICAL_CIVILIZATIONS: BiblicalCivilizationEntry[] = [
       { periodLabel: 'c. 458 / 445 a.C.', title: 'Missões de Esdras e Neemias', description: 'Reorganização jurídica da Torá e reconstrução dos muros sob Artaxerxes I.', sourceKind: 'Bíblico' },
       { periodLabel: '331 a.C.', title: 'Queda diante de Alexandre', description: 'Batalha de Gaugamela encerra o domínio aquemênida.', sourceKind: 'Histórico' },
     ],
-    imageUrl: cyrusImg,
-    imageCaption: 'Cilindro de Ciro II em argila com inscrição cuneiforme acádia (Museu Britânico).',
+    imageUrl: imgPovoPersas,
+    imageCaption: 'Escadaria de Persépolis, guardas imortais e o decreto do retorno. Imagem gerada para o Dalet Estudos.',
     epistemicDistinction: {
       biblicalData:
         'Apresenta os reis persas como instrumentos providenciais na restauração de Judá, no Segundo Templo, na preservação relatada em Ester e na consolidação de Esdras-Neemias.',
@@ -361,8 +368,8 @@ export const BIBLICAL_CIVILIZATIONS: BiblicalCivilizationEntry[] = [
       { periodLabel: '167–164 a.C.', title: 'Crise selêucida e Macabeus', description: 'Profanação do Templo por Antíoco IV e rededicação (Hanuká).', sourceKind: 'Histórico' },
       { periodLabel: 'c. 50–51 d.C.', title: 'Missão paulina na Grécia', description: 'Fundação das comunidades de Filipos, Tessalônica e Corinto.', sourceKind: 'Bíblico' },
     ],
-    imageUrl: classicalImg,
-    imageCaption: 'Colunata clássica de mármore e ânforas voltadas para o mar Egeu.',
+    imageUrl: imgPovoGregos,
+    imageCaption: 'Filósofos e escribas gregos na ágora de Atenas, com o Partenon ao fundo. Imagem gerada para o Dalet Estudos.',
     epistemicDistinction: {
       biblicalData:
         'Daniel menciona Javã (Grécia) e a fragmentação do reino; o Novo Testamento distingue judeus e gregos (helenistas/gentios) e narra a pregação em Atenas e Corinto.',
@@ -433,8 +440,8 @@ export const BIBLICAL_CIVILIZATIONS: BiblicalCivilizationEntry[] = [
       { periodLabel: '49 / c. 60 d.C.', title: 'Edito de Cláudio e chegada de Paulo', description: 'Expulsão de judeus em Roma (At 18:2) e viagem final de Paulo.', sourceKind: 'Bíblico' },
       { periodLabel: '70 d.C.', title: 'Destruição de Jerusalém por Tito', description: 'Queda da cidade e do Segundo Templo na Primeira Guerra Judaica.', sourceKind: 'Histórico' },
     ],
-    imageUrl: pilateImg,
-    imageCaption: 'Inscrição monumental latina de Pôncio Pilatos descoberta em Cesareia Marítima.',
+    imageUrl: imgPovoRomanos,
+    imageCaption: 'Centurião e legionários romanos diante de Cesareia Marítima. Imagem gerada para o Dalet Estudos.',
     epistemicDistinction: {
       biblicalData:
         'Registra o domínio fiscal e militar romano na Judeia, o uso da cidadania por Paulo e a pregação cristã até a capital imperial.',
@@ -500,8 +507,8 @@ export const BIBLICAL_CIVILIZATIONS: BiblicalCivilizationEntry[] = [
       { periodLabel: 'séc. XIV a.C.', title: 'Arquivo de Tell el-Amarna', description: 'Reis cananeus escrevem ao faraó pedindo auxílio contra grupos habiru.', sourceKind: 'Arqueológico' },
       { periodLabel: 'c. 1200 a.C.', title: 'Transição Bronze–Ferro e Juízes', description: 'Destruições em centros urbanos e conflitos descritos em Josué e Juízes.', sourceKind: 'Bíblico' },
     ],
-    imageUrl: levantImg,
-    imageCaption: 'Blocos de fortificação em basalto e cerâmica da Idade do Bronze no Levante.',
+    imageUrl: imgPovoCananeus,
+    imageCaption: 'Cidade cananeia murada, templo de pedra e mercadores nas colinas de Canaã. Imagem gerada para o Dalet Estudos.',
     epistemicDistinction: {
       biblicalData:
         'Distingue os cananeus como habitantes pré-israelitas da terra, condenando suas práticas idolátricas e narrando tanto batalhas quanto convivência prolongada.',
@@ -568,8 +575,8 @@ export const BIBLICAL_CIVILIZATIONS: BiblicalCivilizationEntry[] = [
       { periodLabel: 'c. 990 a.C.', title: 'Contenção por Davi', description: 'Davi rompe a hegemonia filisteia e toma o controle da região fronteiriça.', sourceKind: 'Bíblico' },
       { periodLabel: '604 a.C.', title: 'Destruição por Nabucodonosor', description: 'Asquelom e demais cidades são arrasadas pela Babilônia.', sourceKind: 'Histórico' },
     ],
-    imageUrl: potteryImg,
-    imageCaption: 'Cerâmicas e peças da cultura material do Mediterrâneo oriental e do Levante.',
+    imageUrl: imgPovoFilisteus,
+    imageCaption: 'Guerreiros filisteus de elmo de penas na costa de Gaza. Imagem gerada para o Dalet Estudos.',
     epistemicDistinction: {
       biblicalData:
         'Retrata os filisteus como incircuncisos oriundos de Caftor e adversários centrais de Sansão, Samuel, Saul e Davi.',
@@ -635,8 +642,8 @@ export const BIBLICAL_CIVILIZATIONS: BiblicalCivilizationEntry[] = [
       { periodLabel: 'séc. XIV a.C.', title: 'Reino de Amurru na Síria', description: 'Estado tampão entre egípcios e hititas nas Cartas de Amarna.', sourceKind: 'Arqueológico' },
       { periodLabel: 'Período do Êxodo/Conquista', title: 'Derrota de Seom e Ogue', description: 'Israel ocupa a Transjordânia de Arnom até o Hermom.', sourceKind: 'Bíblico' },
     ],
-    imageUrl: levantImg,
-    imageCaption: 'Alvenaria antiga em pedra basáltica típica das regiões sírio-transjordanas.',
+    imageUrl: imgPovoAmorreus,
+    imageCaption: 'Caravana amorita e a cidade de Mari junto ao Eufrates. Imagem gerada para o Dalet Estudos.',
     epistemicDistinction: {
       biblicalData:
         'Usa "amorreu" tanto para reinos específicos a leste do Jordão (Seom e Ogue) quanto de modo amplo para os antigos povos das montanhas de Canaã.',
@@ -701,8 +708,8 @@ export const BIBLICAL_CIVILIZATIONS: BiblicalCivilizationEntry[] = [
       { periodLabel: 'c. 1180–717 a.C.', title: 'Reinos Neo-Hititas (Siro-Hititas)', description: 'Cidades-Estado como Carquemis preservam o nome "Terra de Hatti" até a conquista assíria.', sourceKind: 'Histórico' },
       { periodLabel: 'Séc. X–IX a.C.', title: 'Menções na Monarquia de Israel', description: 'Relações militares e comerciais sob Davi, Salomão e Jorão.', sourceKind: 'Bíblico' },
     ],
-    imageUrl: levantImg,
-    imageCaption: 'Alvenaria megalítica e vestígios em basalto da tradição arquitetônica sírio-anatólia.',
+    imageUrl: imgPovoHititas,
+    imageCaption: 'Portão dos Leões de Hatusa, rei hitita e carro de guerra. Imagem gerada para o Dalet Estudos.',
     epistemicDistinction: {
       biblicalData:
         'Menciona tanto grupos heteus vivendo localmente em Hebrom e Jerusalém quanto poderosos "reis dos heteus" ao norte da Síria.',
@@ -767,8 +774,8 @@ export const BIBLICAL_CIVILIZATIONS: BiblicalCivilizationEntry[] = [
       { periodLabel: 'c. 1000 a.C.', title: 'Submissão sob Davi', description: 'Moabe torna-se tributário da monarquia unida (2 Sm 8:2).', sourceKind: 'Bíblico' },
       { periodLabel: 'c. 840 a.C.', title: 'Revolta de Mesa', description: 'Rei moabita retoma cidades ao norte do Arnom (Estela de Mesa e 2 Rs 3).', sourceKind: 'Arqueológico' },
     ],
-    imageUrl: telDanImg,
-    imageCaption: 'Estela real levantina em basalto gravada com escrita semítica noroeste.',
+    imageUrl: imgPovoMoabitas,
+    imageCaption: 'Pastores moabitas no planalto sobre o mar Morto, junto à pedra de basalto. Imagem gerada para o Dalet Estudos.',
     epistemicDistinction: {
       biblicalData:
         'Apresenta os moabitas como descendentes de Ló, alternando episódios de conflito (Eglom, Mesa) com a inserção exemplar de Rute na genealogia davídica.',
@@ -835,8 +842,8 @@ export const BIBLICAL_CIVILIZATIONS: BiblicalCivilizationEntry[] = [
       { periodLabel: 'c. 995 a.C.', title: 'Tomada de Rabá por Davi', description: 'Vitória israelita sobre Hanum e coroa de Milcom/rei.', sourceKind: 'Bíblico' },
       { periodLabel: 'c. 586–582 a.C.', title: 'Reinado de Baalis', description: 'Atestado em Jeremias 40:14 e em bula arqueológica de Tell el-Umeiri.', sourceKind: 'Arqueológico' },
     ],
-    imageUrl: potteryImg,
-    imageCaption: 'Cerâmica e vestígios da Idade do Ferro da bacia levantino-transjordana.',
+    imageUrl: imgPovoAmonitas,
+    imageCaption: 'Rabá-Amom murada e guerreiros amonitas sobre o vale do Jaboque. Imagem gerada para o Dalet Estudos.',
     epistemicDistinction: {
       biblicalData:
         'Descreve os amonitas como descendentes de Ló, rivais constantes pela região de Gileade e adoradores de Milcom.',
@@ -901,8 +908,8 @@ export const BIBLICAL_CIVILIZATIONS: BiblicalCivilizationEntry[] = [
       { periodLabel: '586 a.C.', title: 'Avanço edomita ao sul de Judá', description: 'Após a queda de Jerusalém, grupos edomitas ocupam áreas até Hebrom (futura Idumeia).', sourceKind: 'Histórico' },
       { periodLabel: 'Séc. IV–I a.C.', title: 'Idumeus e dinastia herodiana', description: 'Convertidos ao judaísmo sob João Hircano; Herodes, o Grande, era de ascendência idumeia.', sourceKind: 'Histórico' },
     ],
-    imageUrl: levantImg,
-    imageCaption: 'Alvenaria rochosa e cerâmica do sul do Levante e fronteira árida do Arabá.',
+    imageUrl: imgPovoEdomitas,
+    imageCaption: 'Caravana edomita de cobre no desfiladeiro vermelho de Seir. Imagem gerada para o Dalet Estudos.',
     epistemicDistinction: {
       biblicalData:
         'Vincula Edom a Esaú, registra a recusa de passagem a Moisés, as guerras com Davi e Judá e denuncia a hostilidade edomita em 586 a.C.',
@@ -966,8 +973,8 @@ export const BIBLICAL_CIVILIZATIONS: BiblicalCivilizationEntry[] = [
       { periodLabel: 'Êxodo / Deserto', title: 'Aliança familiar com Jetro e conflito em Peor', description: 'Moisés casa-se com Zípora; mais tarde ocorre guerra contra cinco reis midianitas.', sourceKind: 'Bíblico' },
       { periodLabel: 'Período dos Juízes', title: 'Invasões no vale de Jezreel', description: 'Uso massivo de camelos contido por Gideão.', sourceKind: 'Bíblico' },
     ],
-    imageUrl: potteryImg,
-    imageCaption: 'Vasos cerâmicos pintados da Idade do Bronze Tardio e Ferro I no corredor sírio-arábico.',
+    imageUrl: imgPovoMidianitas,
+    imageCaption: 'Acampamento midianita no deserto, Jetro e pastores junto ao poço. Imagem gerada para o Dalet Estudos.',
     epistemicDistinction: {
       biblicalData:
         'Apresenta Midiã como parente distante via Quetura, ora como anfitriã acolhedora (Jetro), ora como ameaça nômade derrotada por Gideão.',
@@ -1032,8 +1039,8 @@ export const BIBLICAL_CIVILIZATIONS: BiblicalCivilizationEntry[] = [
       { periodLabel: 'Séc. IX a.C.', title: 'Expansão mediterrânea e aliança com Omri/Acabe', description: 'Fundação de Cartago (tradição 814 a.C.) e casamento de Acabe com Jezabel.', sourceKind: 'Histórico' },
       { periodLabel: '586–573 a.C. / 332 a.C.', title: 'Cercos de Nabucodonosor e Alexandre', description: 'Tiro continental e insular enfrenta cercos prolongados descritos em Ezequiel 26 e pela historiografia clássica.', sourceKind: 'Histórico' },
     ],
-    imageUrl: classicalImg,
-    imageCaption: 'Porto mediterrâneo antigo com vestígios de cantaria e ânforas comerciais.',
+    imageUrl: imgPovoFenicios,
+    imageCaption: 'Porto de Tiro, navios de cedro e artesãos da tintura púrpura. Imagem gerada para o Dalet Estudos.',
     epistemicDistinction: {
       biblicalData:
         'Destaca Tiro e Sidom tanto como parceiras materiais do Primeiro Templo quanto como foco de idolatria (Jezabel) e orgulho mercantil censurado pelos profetas.',

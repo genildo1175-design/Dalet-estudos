@@ -24,7 +24,6 @@ import imgNave from '../../assets/images/autores-biblioteca/autor-orville-nave.w
 import imgEaston from '../../assets/images/autores-biblioteca/autor-m-g-easton.webp';
 import imgEdwards from '../../assets/images/autores-biblioteca/autor-jonathan-edwards.webp';
 import imgEgito from '../../assets/images/linha-do-tempo/evento-opressao-moises.webp';
-import imgLevante from '../../assets/images/linha-do-tempo/era-conquista.webp';
 import imgImperios from '../../assets/images/linha-do-tempo/evento-paulo-roma-70.webp';
 import imgPentateuco from '../../assets/images/linha-do-tempo/evento-mar-vermelho.webp';
 import imgLivrosHistoricos from '../../assets/images/linha-do-tempo/evento-jordao-jerico.webp';
@@ -71,6 +70,21 @@ import imgPersonagemHerodesAntipas from '../../assets/images/tabernaculo/capa-te
 import imgPersonagemNeemias from '../../assets/images/linha-do-tempo/evento-neemias-muros.webp';
 import imgPersonagemGamaliel from '../../assets/images/linha-do-tempo/evento-septuaginta-sinagoga.webp';
 import imgPersonagemHerodesGrande from '../../assets/images/tabernaculo/herodes-complexo-aereo.webp';
+import imgPovoEgipcios from '../../assets/images/povos/povo-egipcios-v1.webp';
+import imgPovoAssirios from '../../assets/images/povos/povo-assirios-v1.webp';
+import imgPovoBabilonios from '../../assets/images/povos/povo-babilonios-v1.webp';
+import imgPovoPersas from '../../assets/images/povos/povo-persas-v1.webp';
+import imgPovoGregos from '../../assets/images/povos/povo-gregos-v1.webp';
+import imgPovoRomanos from '../../assets/images/povos/povo-romanos-v1.webp';
+import imgPovoCananeus from '../../assets/images/povos/povo-cananeus-v1.webp';
+import imgPovoFilisteus from '../../assets/images/povos/povo-filisteus-v1.webp';
+import imgPovoAmorreus from '../../assets/images/povos/povo-amorreus-v1.webp';
+import imgPovoHititas from '../../assets/images/povos/povo-hititas-v1.webp';
+import imgPovoMoabitas from '../../assets/images/povos/povo-moabitas-v1.webp';
+import imgPovoAmonitas from '../../assets/images/povos/povo-amonitas-v1.webp';
+import imgPovoEdomitas from '../../assets/images/povos/povo-edomitas-v1.webp';
+import imgPovoMidianitas from '../../assets/images/povos/povo-midianitas-v1.webp';
+import imgPovoFenicios from '../../assets/images/povos/povo-fenicios-v1.webp';
 import type { BibliotecaArte } from './bibliotecaCapas';
 
 /** Id da arte gerada (bibliotecaCapas.ts) → arquivo da casa. */
@@ -132,9 +146,21 @@ const IMAGEM_GERADA_POR_ID: Record<string, string> = {
   'personagem-joao-batista': imgEvangelhosAtos,
   'personagem-gamaliel': imgPersonagemGamaliel,
   'personagem-herodes-grande': imgPersonagemHerodesGrande,
-  'povos-egito-nilo': imgEgito,
-  'povos-levante-canaa': imgLevante,
-  'povos-imperios': imgImperios,
+  'povo-egipcios': imgPovoEgipcios,
+  'povo-assirios': imgPovoAssirios,
+  'povo-babilonios': imgPovoBabilonios,
+  'povo-persas': imgPovoPersas,
+  'povo-gregos': imgPovoGregos,
+  'povo-romanos': imgPovoRomanos,
+  'povo-cananeus': imgPovoCananeus,
+  'povo-filisteus': imgPovoFilisteus,
+  'povo-amorreus': imgPovoAmorreus,
+  'povo-hititas': imgPovoHititas,
+  'povo-moabitas': imgPovoMoabitas,
+  'povo-amonitas': imgPovoAmonitas,
+  'povo-edomitas': imgPovoEdomitas,
+  'povo-midianitas': imgPovoMidianitas,
+  'povo-fenicios': imgPovoFenicios,
   'livros-pentateuco': imgPentateuco,
   'livros-historicos': imgLivrosHistoricos,
   'livros-poeticos': imgPoeticos,

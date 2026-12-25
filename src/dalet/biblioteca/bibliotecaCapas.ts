@@ -7,11 +7,10 @@
  * `tempos-de-deus/` e da tela inicial — reaproveitadas só onde o
  * assunto bate de verdade com a coleção/categoria.
  *
- * Exceção declarada: Assírios e Mesopotâmia/Irã mantêm a arte
- * arqueológica em licença aberta (lamassu de Khorsabad e Porta de
- * Ishtar), cujo assunto é exato e não tem equivalente gerado na
- * casa; elas recebem o tratamento visual unificado da capa
- * (filtro quente, véu escuro/dourado e moldura) em BibliotecaCapa.
+ * Povos do Mundo: desde 25 dez 2026 cada povo tem arte própria
+ * gerada (pasta povos/), a mesma na Biblioteca e na tela dos
+ * Povos; as artes por macrorregião e as miniaturas arqueológicas
+ * antigas saíram de uso e aguardam a lista de limpeza aprovada.
  *
  * Crédito honesto por origem: arte gerada nunca recebe crédito de
  * domínio público, e arte em licença aberta nunca é chamada de
@@ -232,51 +231,24 @@ export const BIBLIOTECA_ARTES: Record<string, BibliotecaArte> = {
   'personagem-gamaliel': gerada('personagem-gamaliel', 'Sinagoga / mestres', 50),
   'personagem-herodes-grande': gerada('personagem-herodes-grande', 'Complexo de Herodes', 50),
 
-  // Povos e mundos, por macrorregião. Mesopotâmia/Irã e Assírios
-  // mantêm a arte arqueológica em licença aberta (assunto exato),
-  // com o tratamento unificado da capa.
-  'povos-mesopotamia': {
-    id: 'povos-mesopotamia',
-    origem: 'publica',
-    arquivo: '/biblioteca/capas/povos-mesopotamia.jpg',
-    tituloObra: 'Porta de Ishtar (Babilônia), detalhe',
-    artista: 'José Luiz (fotografia); Porta de Ishtar, Babilônia',
-    licenca: 'CC BY-SA 4.0',
-    credito:
-      'Porta de Ishtar (Babilônia), detalhe — José Luiz (fotografia); Porta de Ishtar, Babilônia (Porta c. 575 a.C.; foto 2017). CC BY-SA 4.0, via Wikimedia Commons.',
-    fonteUrl:
-      'https://commons.wikimedia.org/wiki/File%3ADetail_-_Ishtar_Gate_-_Pergamonmuseum_-_Berlin_-_Germany_2017.jpg',
-    focoX: 50,
-  },
-  'povos-assirios': {
-    id: 'povos-assirios',
-    origem: 'publica',
-    arquivo: '/biblioteca/capas/povos-assirios.jpg',
-    tituloObra: 'Lamassu de Khorsabad (Dur-Sharrukin)',
-    artista: 'Luidger (fotografia); palácio de Sargão II',
-    licenca: 'CC BY-SA 3.0',
-    credito:
-      'Lamassu do palácio de Sargão II em Khorsabad (Dur-Sharrukin), hoje no Louvre — foto de Luidger (2005), recortada e reduzida para a capa. CC BY-SA 3.0, via Wikimedia Commons.',
-    fonteUrl:
-      'https://commons.wikimedia.org/wiki/File:Human-headed_winged_bull_Khorsabad_facing_-_Louvre_01a.jpg',
-    focoX: 50,
-  },
-  'povos-egito-nilo': gerada(
-    'povos-egito-nilo',
-    'O trabalho no Egito, com as pirâmides e o Nilo',
-    68,
-  ),
-  'povos-levante-canaa': gerada(
-    'povos-levante-canaa',
-    'A conquista da terra de Canaã',
-    50,
-  ),
-  'povos-imperios': gerada(
-    'povos-imperios',
-    'Paulo escrevendo em Roma',
-    30,
-  ),
-
+  // Povos e mundos: uma arte própria por povo (25 dez 2026,
+  // caminho A aprovado por Genildo) — a mesma na Biblioteca e
+  // na tela dos Povos, sem repetição entre povos.
+  'povo-egipcios': gerada('povo-egipcios', 'Escribas e ceifeiros no Nilo', 62),
+  'povo-assirios': gerada('povo-assirios', 'O rei e o lamassu de Nínive', 58),
+  'povo-babilonios': gerada('povo-babilonios', 'A Via Processional e a Porta de Ishtar', 72),
+  'povo-persas': gerada('povo-persas', 'A escadaria de Persépolis', 48),
+  'povo-gregos': gerada('povo-gregos', 'A ágora de Atenas', 55),
+  'povo-romanos': gerada('povo-romanos', 'O centurião em Cesareia Marítima', 72),
+  'povo-cananeus': gerada('povo-cananeus', 'A cidade cananeia murada', 55),
+  'povo-filisteus': gerada('povo-filisteus', 'Os guerreiros de Gaza', 58),
+  'povo-amorreus': gerada('povo-amorreus', 'A caravana junto ao Eufrates', 78),
+  'povo-hititas': gerada('povo-hititas', 'O Portão dos Leões de Hatusa', 55),
+  'povo-moabitas': gerada('povo-moabitas', 'O planalto de Moabe sobre o mar Morto', 62),
+  'povo-amonitas': gerada('povo-amonitas', 'Rabá-Amom sobre o Jaboque', 82),
+  'povo-edomitas': gerada('povo-edomitas', 'O desfiladeiro vermelho de Seir', 40),
+  'povo-midianitas': gerada('povo-midianitas', 'O acampamento junto ao poço', 58),
+  'povo-fenicios': gerada('povo-fenicios', 'O porto de Tiro e a púrpura', 45),
   // Conheça cada livro, por grupo de livros.
   'livros-pentateuco': gerada(
     'livros-pentateuco',
@@ -378,14 +350,21 @@ export const ARTE_POR_CHAVE: Record<string, string> = {
   'personagens:joao-batista': 'personagem-joao-batista',
   'personagens:gamaliel': 'personagem-gamaliel',
   'personagens:herodes-grande': 'personagem-herodes-grande',
-  'povos:egito_norte_africa': 'povos-egito-nilo',
-  'povos:levante_anatolia': 'povos-levante-canaa',
-  'povos:mediterraneo_greco_romano': 'povos-imperios',
-  'povos:mesopotamia_iran': 'povos-mesopotamia',
-  // Assírios têm arte própria: a Porta de Ishtar é babilônica
-  // (Nabucodonosor II) e fica com Babilônios; o lamassu é do
-  // palácio de Sargão II em Khorsabad (Dur-Sharrukin).
-  'povos:assirios': 'povos-assirios',
+  'povos:egipcios': 'povo-egipcios',
+  'povos:assirios': 'povo-assirios',
+  'povos:babilonios': 'povo-babilonios',
+  'povos:persas': 'povo-persas',
+  'povos:gregos': 'povo-gregos',
+  'povos:romanos': 'povo-romanos',
+  'povos:cananeus': 'povo-cananeus',
+  'povos:filisteus': 'povo-filisteus',
+  'povos:amorreus': 'povo-amorreus',
+  'povos:hititas': 'povo-hititas',
+  'povos:moabitas': 'povo-moabitas',
+  'povos:amonitas': 'povo-amonitas',
+  'povos:edomitas': 'povo-edomitas',
+  'povos:midianitas': 'povo-midianitas',
+  'povos:fenicios': 'povo-fenicios',
 };
 
 export function arteDaChave(chave: string): BibliotecaArte | null {
