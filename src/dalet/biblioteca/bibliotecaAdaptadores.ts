@@ -123,18 +123,43 @@ async function leituraClassico(item: BibliotecaItem): Promise<BibliotecaLeitura 
   };
 }
 
+async function carregarCompletoSpurgeon(id: string): Promise<{
+  abertura: string;
+  partes: Array<{ titulo: string; paragrafos: string[] }>;
+  conclusao: string;
+} | null> {
+  switch (id) {
+    case 'spurgeon-luz-natural-espiritual': {
+      const m = await import('../pregacao/spurgeonLuz');
+      return { abertura: '', partes: m.SPURGEON_LUZ_PARTES, conclusao: '' };
+    }
+    case 'spurgeon-senhor-meu-pastor':
+      return (await import('./sermoes-completos/spurgeonSenhorMeuPastor')).default;
+    case 'spurgeon-amor-imensuravel':
+      return (await import('./sermoes-completos/spurgeonAmorImensuravel')).default;
+    case 'spurgeon-nenhuma-condenacao':
+      return (await import('./sermoes-completos/spurgeonNenhumaCondenacao')).default;
+    case 'spurgeon-recepcao-prodigo':
+      return (await import('./sermoes-completos/spurgeonRecepcaoProdigo')).default;
+    case 'spurgeon-descanso-cansados':
+      return (await import('./sermoes-completos/spurgeonDescansoCansados')).default;
+    default:
+      return null;
+  }
+}
+
 async function leituraSermao(item: BibliotecaItem): Promise<BibliotecaLeitura | null> {
   const fontes = await carregarFontesBiblioteca();
   const meta = fontes.sermoes.find((s) => s.id === item.fonteId);
   if (!meta) return null;
   const texto = await carregarTextoSermao(meta.id);
   if (!texto) return null;
-  // Texto completo ao lado do Resumo, reaproveitando o mesmo
-  // arquivo da seção Pregação, sem duplicar (Spurgeon, Luz).
+  // Texto completo ao lado do Resumo: "Luz" reaproveita o mesmo
+  // arquivo da seção Pregação, sem duplicar; os outros cinco
+  // sermões completos moram em sermoes-completos/ e só baixam
+  // ao abrir a leitura.
   const completo = meta.completoPalavras
-    ? await import('../pregacao/spurgeonLuz')
-        .then((m) => m.SPURGEON_LUZ_PARTES)
-        .catch(() => null)
+    ? await carregarCompletoSpurgeon(meta.id).catch(() => null)
     : null;
   return {
     abertura: texto.abertura,
@@ -150,16 +175,15 @@ async function leituraSermao(item: BibliotecaItem): Promise<BibliotecaLeitura | 
     referencias: referenciasDe([meta.referencia, ...meta.supportRefs]),
     textoCompleto: completo
       ? {
-          cobertura: 'Texto completo · sermão nº 660, 1865',
+          cobertura: `Texto completo · sermão nº ${meta.numero}`,
           selo: 'Tradução por IA · não revisada',
-          credito:
-            'Charles H. Spurgeon (1834–1892), “Light—Natural and Spiritual”, sermão nº 660, pregado em Bayswater, Londres, em 12 de novembro de 1865, sobre Gênesis 1:1–5. Original em domínio público, conferido no CCEL. Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada. O mesmo texto está na seção Pregação, com narração.',
-          abertura: '',
-          partes: completo.map((parte) => ({
+          credito: `Charles H. Spurgeon (1834–1892), “${meta.tituloOriginal}”, sermão nº ${meta.numero}, pregado em ${meta.pregadoEm}, sobre ${meta.referencia}. Original em domínio público, conferido no CCEL: ${meta.fonteUrl}. Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada.${meta.id === 'spurgeon-luz-natural-espiritual' ? ' O mesmo texto está na seção Pregação, com narração.' : ''}`,
+          abertura: completo.abertura,
+          partes: completo.partes.map((parte) => ({
             titulo: parte.titulo,
             paragrafos: parte.paragrafos,
           })),
-          conclusao: '',
+          conclusao: completo.conclusao,
         }
       : undefined,
   };

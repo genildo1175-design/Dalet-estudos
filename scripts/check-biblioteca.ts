@@ -92,6 +92,29 @@ for (const sermao of SERMOES_SPURGEON) {
   const texto = await carregarTextoSermao(sermao.id);
   afirmar(Boolean(texto) && (texto?.partes.length ?? 0) >= 3, `texto monta: ${sermao.id}`);
 }
+// Spurgeon completo (24 dez 2026): os 6 sermões da prateleira têm
+// texto integral traduzido; "Luz" reaproveita a Pregação e os
+// outros cinco moram em sermoes-completos/.
+afirmar(
+  SERMOES_SPURGEON.every((s) => (s.completoPalavras ?? 0) > 6000),
+  'os 6 sermões de Spurgeon têm texto completo',
+);
+for (const arquivo of [
+  'spurgeonSenhorMeuPastor',
+  'spurgeonAmorImensuravel',
+  'spurgeonNenhumaCondenacao',
+  'spurgeonRecepcaoProdigo',
+  'spurgeonDescansoCansados',
+]) {
+  const fonte = readFileSync(
+    new URL(
+      `../src/dalet/biblioteca/sermoes-completos/${arquivo}.ts`,
+      import.meta.url,
+    ),
+    'utf8',
+  );
+  afirmar(fonte.length > 30000, `texto completo existe: ${arquivo}`);
+}
 
 // Clássicos da fé em texto completo: Murray, "Abide in Christ"
 // completo (31 meditações); Moody lote 1 (23 dez 2026), os dois
