@@ -56,11 +56,9 @@ const VerseScopeSheet = lazy(() =>
   })),
 );
 
-// Seletor de livros sob demanda (20 dez 2026): montava sempre,
-// mesmo fechado, pesando a abertura do Leitor. Baixa em tempo
-// ocioso (sem economia de dados) ou no primeiro toque; depois de
-// aberto uma vez, continua montado como antes, com a mesma
-// animação de fechar.
+// Seletor de livros sob demanda: baixa só no primeiro toque que
+// abre o seletor — nada em segundo plano (24 dez 2026). Depois de
+// aberto uma vez, continua montado, com a mesma animação.
 const carregarSeletorLivros = () => import('../ReaderBookSelector');
 const ReaderBookSelector = lazy(() =>
   carregarSeletorLivros().then((m) => ({
@@ -406,28 +404,6 @@ export function ReaderSheets({
   useEffect(() => {
     if (bookSelectorOpen) setSeletorJaAbriu(true);
   }, [bookSelectorOpen]);
-  useEffect(() => {
-    const conexao = (navigator as Navigator & {
-      connection?: { saveData?: boolean };
-    }).connection;
-    if (conexao?.saveData) return;
-    const janela = window as Window & {
-      requestIdleCallback?: (
-        callback: () => void,
-        opcoes?: { timeout: number },
-      ) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-    const baixar = () => {
-      void carregarSeletorLivros().catch(() => undefined);
-    };
-    if (janela.requestIdleCallback) {
-      const id = janela.requestIdleCallback(baixar, { timeout: 3000 });
-      return () => janela.cancelIdleCallback?.(id);
-    }
-    const id = window.setTimeout(baixar, 2000);
-    return () => window.clearTimeout(id);
-  }, []);
   useEffect(() => {
     const query = window.matchMedia('(min-width: 1024px)');
     const onChange = (event: MediaQueryListEvent) =>

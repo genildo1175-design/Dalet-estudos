@@ -213,34 +213,9 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
     [config],
   );
 
-  // Pré-carga ociosa da Ficha da Palavra e do Strong (21 dez
-  // 2026): clicar numa palavra abre um dos dois; com o pedaço já
-  // no aparelho, a abertura não espera a rede. Nunca com
-  // economia de dados ligada.
-  useEffect(() => {
-    const conexao = (navigator as Navigator & {
-      connection?: { saveData?: boolean };
-    }).connection;
-    if (conexao?.saveData) return;
-    const janela = window as Window & {
-      requestIdleCallback?: (
-        callback: () => void,
-        opcoes?: { timeout: number },
-      ) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-    const baixar = () => {
-      void import('./panels/FichaPalavraPanel').catch(() => undefined);
-      void import('./panels/StrongPanel').catch(() => undefined);
-    };
-    if (janela.requestIdleCallback) {
-      const id = janela.requestIdleCallback(baixar, { timeout: 4000 });
-      return () => janela.cancelIdleCallback?.(id);
-    }
-    const id = window.setTimeout(baixar, 2000);
-    return () => window.clearTimeout(id);
-  }, []);
-
+  // Ficha da Palavra e Strong só baixam quando o painel é
+  // escolhido ou a palavra é clicada — nada em segundo plano
+  // (desempenho, 24 dez 2026).
   const effective = useMemo(
     () =>
       Array.from({ length: WORKSPACE_PANEL_SLOTS }, (_, slot) =>

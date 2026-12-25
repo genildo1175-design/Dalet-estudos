@@ -174,7 +174,7 @@ function totalFromContentRange(headers: Headers): number | null {
   return Number.isFinite(total) ? total : null;
 }
 
-const SESSION_CACHE_KEY = 'dalet_bible_chapters_cache_v1';
+const CHAPTER_CACHE_KEY = 'dalet_bible_chapters_cache_v1';
 const MAX_MEMORY_CHAPTERS = 120;
 const MAX_SESSION_CHAPTERS = 24;
 
@@ -183,10 +183,14 @@ interface SessionCachePayload {
   entries: Record<string, BibleChapterResult>;
 }
 
-function readSessionChapter(key: string): BibleChapterResult | null {
+function readStoredChapter(key: string): BibleChapterResult | null {
   try {
-    if (typeof window === 'undefined' || !window.sessionStorage) return null;
-    const raw = window.sessionStorage.getItem(SESSION_CACHE_KEY);
+    if (typeof window === 'undefined') return null;
+    // Aparelho manda: localStorage sobrevive a fechar o app;
+    // sessionStorage é só leitura do formato anterior.
+    const raw =
+      window.localStorage?.getItem(CHAPTER_CACHE_KEY) ??
+      window.sessionStorage?.getItem(CHAPTER_CACHE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as SessionCachePayload;
     const hit = parsed?.entries?.[key];
@@ -197,10 +201,10 @@ function readSessionChapter(key: string): BibleChapterResult | null {
   }
 }
 
-function writeSessionChapter(key: string, result: BibleChapterResult): void {
+function writeStoredChapter(key: string, result: BibleChapterResult): void {
   try {
-    if (typeof window === 'undefined' || !window.sessionStorage) return;
-    const raw = window.sessionStorage.getItem(SESSION_CACHE_KEY);
+    if (typeof window === 'undefined' || !window.localStorage) return;
+    const raw = window.localStorage.getItem(CHAPTER_CACHE_KEY);
     const parsed: SessionCachePayload = raw
       ? (JSON.parse(raw) as SessionCachePayload)
       : { order: [], entries: {} };
@@ -214,8 +218,8 @@ function writeSessionChapter(key: string, result: BibleChapterResult): void {
         nextEntries[k] = parsed.entries[k];
       }
     }
-    window.sessionStorage.setItem(
-      SESSION_CACHE_KEY,
+    window.localStorage.setItem(
+      CHAPTER_CACHE_KEY,
       JSON.stringify({ order: trimmedOrder, entries: nextEntries }),
     );
   } catch {
@@ -225,8 +229,8 @@ function writeSessionChapter(key: string, result: BibleChapterResult): void {
 
 function getSessionCacheCount(): number {
   try {
-    if (typeof window === 'undefined' || !window.sessionStorage) return 0;
-    const raw = window.sessionStorage.getItem(SESSION_CACHE_KEY);
+    if (typeof window === 'undefined' || !window.localStorage) return 0;
+    const raw = window.localStorage.getItem(CHAPTER_CACHE_KEY);
     if (!raw) return 0;
     const parsed = JSON.parse(raw) as SessionCachePayload;
     return Array.isArray(parsed?.order) ? parsed.order.length : 0;
@@ -371,11 +375,12 @@ class SupabaseBiblicalTextService implements BiblicalTextService {
       return { ...memHit, fromCache: true };
     }
 
-    // 2. Cache persistente na sessão
-    const sessionHit = readSessionChapter(cacheKey);
-    if (sessionHit && sessionHit.verses.length > 0) {
-      this.setMemoryCache(cacheKey, sessionHit);
-      return sessionHit;
+    // 2. Capítulo guardado no aparelho: retomar a leitura abre
+    // na hora, sem esperar a rede pelo texto já lido aqui.
+    const storedHit = readStoredChapter(cacheKey);
+    if (storedHit && storedHit.verses.length > 0) {
+      this.setMemoryCache(cacheKey, storedHit);
+      return storedHit;
     }
 
     // 3. Deduplicação de requisições simultâneas em voo
@@ -391,7 +396,7 @@ class SupabaseBiblicalTextService implements BiblicalTextService {
     )
       .then((result) => {
         this.setMemoryCache(cacheKey, result);
-        writeSessionChapter(cacheKey, result);
+        writeStoredChapter(cacheKey, result);
         return result;
       })
       .finally(() => {
@@ -513,7 +518,7 @@ class SupabaseBiblicalTextService implements BiblicalTextService {
     if (
       this.memoryCache.has(cacheKey) ||
       this.inFlightChapters.has(cacheKey) ||
-      readSessionChapter(cacheKey)
+      readStoredChapter(cacheKey)
     ) {
       const chapterData = await this.getChapterVerses(
         book.id,
@@ -737,8 +742,9 @@ class SupabaseBiblicalTextService implements BiblicalTextService {
     this.inFlightChapters.clear();
     this.inFlightVerses.clear();
     try {
-      if (typeof window !== 'undefined' && window.sessionStorage) {
-        window.sessionStorage.removeItem(SESSION_CACHE_KEY);
+      if (typeof window !== 'undefined') {
+        window.localStorage?.removeItem(CHAPTER_CACHE_KEY);
+        window.sessionStorage?.removeItem(CHAPTER_CACHE_KEY);
       }
     } catch {
       // Ignora erro de storage
