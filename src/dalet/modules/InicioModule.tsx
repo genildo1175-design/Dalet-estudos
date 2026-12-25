@@ -455,38 +455,9 @@ export default function InicioModule({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [simples]);
 
-  // Tempo ocioso: o quiz fica bem abaixo na inicial, então esperar a
-  // aproximação fazia o cartão parecer travado em "Carregando quiz…"
-  // sem nada baixando. Baixar no ocioso (com teto de espera) deixa o
-  // quiz pronto quando a pessoa rolar até ele, sem pesar a abertura.
-  // Com economia de dados ligada, não baixa sozinho: vale só a
-  // aproximação da tela ou o toque em "Carregar o quiz".
-  useEffect(() => {
-    if (quizPerto) return;
-    const conexao = (navigator as Navigator & {
-      connection?: { saveData?: boolean };
-    }).connection;
-    if (conexao?.saveData) return;
-    // Nem todo navegador tem requestIdleCallback (Safari antigo):
-    // tipado como opcional para o fallback abaixo valer de verdade.
-    const janela = window as Window & {
-      requestIdleCallback?: (
-        callback: () => void,
-        opcoes?: { timeout: number },
-      ) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-    if (janela.requestIdleCallback) {
-      const id = janela.requestIdleCallback(
-        () => setQuizPerto(true),
-        { timeout: 3000 },
-      );
-      return () => janela.cancelIdleCallback?.(id);
-    }
-    const id = window.setTimeout(() => setQuizPerto(true), 1500);
-    return () => window.clearTimeout(id);
-  }, [quizPerto]);
-
+  // Quiz só baixa quando o cartão se aproxima da tela ou no
+  // toque — nada em tempo ocioso competindo com o clique em
+  // "Retome a leitura" (desempenho, 24 dez 2026).
   // Aproximação do cartão do quiz: começa a baixar antes de ele
   // entrar na tela, sem pagar o pedaço na abertura da home.
   useEffect(() => {
