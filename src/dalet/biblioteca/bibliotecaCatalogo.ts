@@ -99,7 +99,8 @@ const LIVROS_COM_ARTE_PROPRIA = new Set([
   'est', 'jo', 'sal', 'pro', 'ecl', 'can', 'isa', 'jer',
   'lam', 'eze', 'dan', 'ose', 'joe', 'amo', 'oba', 'jon', 'miq',
   'nau', 'hab', 'sof', 'age', 'zac', 'mal', 'mat', 'mar',
-  'luc', 'joa', 'ato',
+  'luc', 'joa', 'ato', 'rom', '1co', '2co', 'gal', 'efe',
+  'fil', 'col', '1te', '2te', '1ti', '2ti',
 ]);
 
 export function chaveArteLivro(categoriaId: string, livroId?: string): string {
