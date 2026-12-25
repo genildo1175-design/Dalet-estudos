@@ -19,6 +19,7 @@ import {
   type ExegeticalChapter,
   type ExegeticalKeyword,
 } from '../../services/exegeticalKeyService';
+import { DaletIcon, type DaletIconName } from '../../ui';
 
 export interface ReaderExegeticalKeyProps {
   currentBook: BiblicalBook;
@@ -26,6 +27,8 @@ export interface ReaderExegeticalKeyProps {
   contextVerse: ReaderVerse | null;
   onOpenWord: (code: string, verse: ReaderVerse) => void;
   onJumpToReference: (bookId: string, chapter: number, verse: number) => void;
+  /** Atalho palavra → departamento do Centro de Estudos (lote 2). */
+  onOpenCentro?: (departamento: string, palavra?: { code: string; original: string; transliteration: string; meaning: string; verse: number }) => void;
   /** Chave anterior, usada em capítulo ainda sem lote completo. */
   fallback: ReactNode;
 }
@@ -163,7 +166,17 @@ export function ReaderExegeticalKey(props: ReaderExegeticalKeyProps) {
       </p>
     );
   }
-  if (data === null) return <>{props.fallback}</>;
+  if (data === null) return (<>
+      {props.onOpenCentro && (
+        <p className="mb-3">
+          <button type="button" onClick={() => props.onOpenCentro?.('centro-pesquisa')}
+            className="min-h-[36px] text-sm font-semibold text-[var(--dalet-gold-700)] underline underline-offset-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]">
+            Estudar este capítulo no Centro de Estudos
+          </button>
+        </p>
+      )}
+      {props.fallback}
+    </>);
 
   const isHebrew = currentBook.testament === 'AT';
   const rich = (text: string) => (
@@ -178,6 +191,27 @@ export function ReaderExegeticalKey(props: ReaderExegeticalKeyProps) {
     text,
     crossRefHints: [],
   });
+
+  const atalhosCentro = (palavra: { code: string; original: string; transliteration: string; meaning: string; verse: number }) => {
+    if (!props.onOpenCentro) return null;
+    const itens: { departamento: string; icone: DaletIconName; rotulo: string }[] = [
+      { departamento: 'centro-texto-leitura', icone: 'columns', rotulo: 'Texto e Leitura no Centro de Estudos' },
+      { departamento: 'centro-lexico', icone: 'book-marked', rotulo: 'Léxico e Vocabulário no Centro de Estudos' },
+      { departamento: 'centro-gramatica', icone: 'sliders', rotulo: 'Gramática e Análise no Centro de Estudos' },
+      { departamento: 'centro-pesquisa', icone: 'compass', rotulo: 'Laboratório de Pesquisa no Centro de Estudos' },
+    ];
+    return (
+      <span className="ml-2 inline-flex items-center gap-1 align-middle">
+        {itens.map((item) => (
+          <button key={item.departamento} type="button" aria-label={item.rotulo} title={item.rotulo}
+            onClick={() => props.onOpenCentro?.(item.departamento, palavra)}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--dalet-border)] text-[var(--dalet-gold-700)] cursor-pointer hover:border-[var(--dalet-gold-500)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]">
+            <DaletIcon name={item.icone} size={16} />
+          </button>
+        ))}
+      </span>
+    );
+  };
 
   const keywordCard = (
     keyword: ExegeticalKeyword,
@@ -218,6 +252,7 @@ export function ReaderExegeticalKey(props: ReaderExegeticalKeyProps) {
         >
           Abrir ficha Strong
         </button>
+        {atalhosCentro({ code: keyword.code, original: keyword.original, transliteration: keyword.transliteration, meaning: keyword.meaning, verse })}
       </li>
     );
   };
@@ -458,6 +493,7 @@ export function ReaderExegeticalKey(props: ReaderExegeticalKeyProps) {
                   >
                     Abrir ficha Strong
                   </button>
+                  {atalhosCentro({ code: term.code, original: term.original, transliteration: term.transliteration, meaning: term.meaning, verse: occurrence?.verses[0] ?? contextVerse?.number ?? 1 })}
                 </div>
               );
             })}

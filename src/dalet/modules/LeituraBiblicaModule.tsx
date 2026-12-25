@@ -1,4 +1,4 @@
-import { abrirPorId, abrirStrong, normalizarBookIdCanonico } from '../core/destinos';
+import { abrirCentroPalavra, abrirPorId, abrirStrong, normalizarBookIdCanonico } from '../core/destinos';
 import { reconhecerIdNomeNoTexto } from '../nomes/nomesIndiceLeve';
 import { radioLigada } from '../player/radioDalet';
 import { ASSISTANT_PREFILL_KEY } from '../assistant/contracts';
@@ -3574,6 +3574,20 @@ export default function LeituraBiblicaModule({
         onOpenLab={() => {
           setStudyToolRequest(null);
           handleOpenStudyTool('laboratorio-exegese');
+        }}
+        onOpenCentro={(departamento, palavra) => {
+          setStudyToolRequest(null);
+          onNavigateModule('centro-estudos', abrirCentroPalavra({
+            departamento,
+            code: palavra?.code,
+            original: palavra?.original,
+            transliteration: palavra?.transliteration,
+            meaning: palavra?.meaning,
+            bookId: currentBook.id,
+            bookName: currentBook.name,
+            chapter: currentChapter,
+            verse: palavra?.verse ?? contextVerse?.number,
+          }));
         }}
       />
       </Suspense>

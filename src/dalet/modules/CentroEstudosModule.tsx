@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import type { DaletModuleId, DaletModuleProps } from '../types/navigation';
+import { abrirBusca, abrirStrong, abrirVersiculo } from '../core/destinos';
 import { DaletButton, DaletIcon, SumarioRevista, type DaletIconName } from '../ui';
 
 /**
@@ -192,7 +194,13 @@ const DEPARTAMENTOS: DepartamentoCentro[] = [
   },
 ];
 
-export default function CentroEstudosModule({ onNavigateModule }: DaletModuleProps) {
+export default function CentroEstudosModule({ onNavigateModule, initialDestino, destinoRequestNonce }: DaletModuleProps) {
+  const contexto = initialDestino?.tipo === 'centro-palavra' ? initialDestino : null;
+  useEffect(() => {
+    if (!contexto) return;
+    document.getElementById(contexto.departamento)?.scrollIntoView({ block: 'start' });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [destinoRequestNonce]);
   return (
     <div className="mx-auto w-full min-w-0 max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6">
       <SumarioRevista
@@ -214,6 +222,36 @@ export default function CentroEstudosModule({ onNavigateModule }: DaletModulePro
           Idiomas originais · א α
         </span>
       </div>
+
+      {contexto && (
+        <section aria-label="Palavra em estudo" className="space-y-2 rounded-lg border border-[var(--dalet-gold-500)] bg-[var(--dalet-gold-100)] p-4">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-xs font-semibold tracking-[0.18em] text-[var(--dalet-gold-700)]">PALAVRA EM ESTUDO</p>
+              <p className="mt-1 text-[15px] leading-relaxed">
+                {contexto.original && <span className="font-serif text-xl text-[var(--dalet-olive-950)]">{contexto.original} </span>}
+                {contexto.transliteration && <span className="font-semibold">({contexto.transliteration}{contexto.meaning ? ` — “${contexto.meaning}”` : ''}) </span>}
+                {contexto.code && <span className="text-sm text-[var(--dalet-ink-muted)]">Strong {contexto.code} · </span>}
+                <span className="text-sm text-[var(--dalet-ink-muted)]">{contexto.bookName ?? contexto.bookId} {contexto.chapter}{contexto.verse ? `:${contexto.verse}` : ''}</span>
+              </p>
+            </div>
+            <button type="button" aria-label={`Voltar a ${contexto.bookName ?? contexto.bookId} ${contexto.chapter}${contexto.verse ? `:${contexto.verse}` : ''}`} title="Voltar ao ponto de leitura"
+              onClick={() => onNavigateModule('leitura-biblica', abrirVersiculo(contexto.bookId, contexto.chapter, contexto.verse))}
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--dalet-gold-600)] text-lg text-[var(--dalet-gold-700)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]">
+              ↩
+            </button>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {contexto.code && (
+              <DaletButton variant="ghost" size="sm" onClick={() => onNavigateModule('dicionario-strong', abrirStrong(contexto.code!))}>Ficha Strong</DaletButton>
+            )}
+            {contexto.original && (
+              <DaletButton variant="ghost" size="sm" onClick={() => onNavigateModule('concordancia-biblica', abrirBusca(contexto.original!))}>Concordância</DaletButton>
+            )}
+            <DaletButton variant="ghost" size="sm" onClick={() => onNavigateModule('biblia-interlinear', abrirVersiculo(contexto.bookId, contexto.chapter, contexto.verse))}>Interlinear do versículo</DaletButton>
+          </div>
+        </section>
+      )}
 
       {DEPARTAMENTOS.map((departamento) => (
         <section

@@ -85,6 +85,7 @@ export interface ReaderStudyPanelProps {
   onOpenAtlas?: () => void;
   /** Laboratório de Exegese completo, a partir do Até onde. */
   onOpenLab?: () => void;
+  onOpenCentro?: (departamento: string, palavra?: { code: string; original: string; transliteration: string; meaning: string; verse: number }) => void;
 }
 
 type PanelProps = Omit<ReaderStudyPanelProps, 'request'> & {
@@ -253,6 +254,7 @@ export function ReaderStudyPanelContent(
           contextVerse={props.contextVerse}
           onOpenWord={props.onOpenWord}
           onJumpToReference={props.onJumpToReference}
+          onOpenCentro={props.onOpenCentro}
           fallback={<ExegeticalKey {...props} />}
         />
       );

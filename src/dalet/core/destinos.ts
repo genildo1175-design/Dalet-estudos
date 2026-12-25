@@ -48,7 +48,8 @@ export type DaletDestino =
   | { tipo: 'elemento'; id: string }
   | { tipo: 'pessoa'; id: string }
   | { tipo: 'comparacao'; id: string }
-  | { tipo: 'nome'; id: string };
+  | { tipo: 'nome'; id: string }
+  | { tipo: 'centro-palavra'; departamento: string; code?: string; original?: string; transliteration?: string; meaning?: string; bookId: string; bookName?: string; chapter: number; verse?: number };
 
 
 /**
@@ -121,6 +122,7 @@ export const abrirFerramentaEstudo = (
   verse: verse || undefined,
   edition,
 });
+export const abrirCentroPalavra = (d: { departamento: string; code?: string; original?: string; transliteration?: string; meaning?: string; bookId: string; bookName?: string; chapter: number; verse?: number }): DaletDestino => ({ tipo: 'centro-palavra', ...d, bookId: normalizarBookIdCanonico(d.bookId) });
 export const abrirStrong = (code: string): DaletDestino => ({ tipo: 'strong', code });
 export const abrirBusca = (termo: string): DaletDestino => ({ tipo: 'busca', termo });
 export const abrirNota = (id: string): DaletDestino => ({ tipo: 'nota', id });
@@ -173,6 +175,7 @@ export function encodeDestino(destino: DaletDestino | null | undefined): string 
     case 'ferramenta-estudo':
       return `ferramenta-estudo:${destino.ferramentaId.replace(':', '/')}:${normalizarBookIdCanonico(destino.bookId)}:${destino.chapter}:${destino.verse ?? 0}${destino.edition ? `:${destino.edition}` : ''}`;
     case 'strong': return `strong:${destino.code}`;
+    case 'centro-palavra': return `centro:${destino.departamento}:${destino.code ?? ''}:${encodeURIComponent(destino.original ?? '')}:${encodeURIComponent(destino.transliteration ?? '')}:${encodeURIComponent(destino.meaning ?? '')}:${normalizarBookIdCanonico(destino.bookId)}:${encodeURIComponent(destino.bookName ?? '')}:${destino.chapter}:${destino.verse ?? 0}`;
     case 'busca': return `q:${encodeURIComponent(destino.termo)}`;
     case 'nota': return `nota:${destino.id}`;
     case 'estudo': return `estudo:${destino.id}`;
@@ -267,6 +270,12 @@ export function decodeDestinoLegado(
         inteiroPositivo(cap) ?? undefined,
         Number(vers) || undefined,
       );
+    }
+    case 'centro': {
+      const [departamento, code, original, transliteration, meaning, bookId, bookName, cap, vers] = resto.split(':');
+      const chapter = inteiroPositivo(cap);
+      if (!departamento || !bookId || chapter === null) return null;
+      return abrirCentroPalavra({ departamento, code: code || undefined, original: decodificar(original ?? '') || undefined, transliteration: decodificar(transliteration ?? '') || undefined, meaning: decodificar(meaning ?? '') || undefined, bookId, bookName: decodificar(bookName ?? '') || undefined, chapter, verse: Number(vers) || undefined });
     }
     case 'strong':
       return /^[HG]\d+$/i.test(resto.trim()) ? abrirStrong(resto.trim()) : null;
