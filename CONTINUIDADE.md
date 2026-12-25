@@ -9975,3 +9975,12 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Arquivos:** alterados `src/dalet/components/NavegacaoEditorialRevista.tsx` (marca + recolhimento), `scripts/check-centro-estudos.ts` (trava contra a duplicação voltar) e este registro. Amostra antes/depois: `amostra-botoes-retorno-duplicados-2026-12-25.html` (folha declarada, não captura).
 - Verificação local verde: `check-centro-estudos` verde com a trava nova, `check-padrao-genealogias` verde, `tsc` sem erro. Sem prova nos aparelhos dele.
 - App: https://dalet-estudos.vercel.app/
+
+## DALET | ESCATOLOGIA lote 1 — publicado (25 dez 2026)
+
+- Genildo pediu às 16:47 -03 escatologia extremamente completa em História, ao lado de Os Tempos de Deus, ligada aos textos, símbolos/tipos/histórias, Daniel, Apocalipse, comentários e historiadores de domínio público. Preparado localmente sobre a `main` publicada `1a3a349`, aprovado por Genildo publicar às 16:48 -03. **Publicado**: código e provas em texto pelo GitHub, deploy manual de produção READY com alias principal.
+- Varredura: Tempos de Deus é calendário/festas (lote 9 festas/Apocalipse segue não aprovado, não repetido); Simbolismo e tipologia é a rede de símbolos em Pesquisa; Linha do Tempo é cronologia. Escatologia não duplica nenhum: é a doutrina das últimas coisas.
+- Lote 1: novo módulo preguiçoso `escatologia` em História, revista padrão Genealogias com sumário/progresso/↩/topo, selo de evidência em 5 níveis, referências clicáveis com janela flutuante completa e retorno exato, seções reais de mapa, método, Daniel, Monte das Oliveiras, Apocalipse, símbolos/tipos, interpretações declaradas e fontes livres (Henry original nunca CPAD, Clarke, Barnes, Jamieson-Fausset-Brown, mortes conferidas). Plano em 8 lotes registrado na amostra.
+- Arquivos: novo `src/dalet/modules/EscatologiaModule.tsx`, novo `scripts/check-escatologia.ts`; alterados `navigation.ts`, `modulesRegistry.ts`, `navigationMenuData.ts`, `retornoRevista.ts`, `scripts/check-modo-app.ts` (39 módulos) e este registro. Amostra: `amostra-escatologia-lote1-2026-12-25.html`.
+- Verificação local verde: `check-escatologia` 7 verificações, `check-modo-app` 113, `tsc` sem erro. Nada apagado, sem SQL, sem binário novo. Sem prova nos aparelhos dele. Próximo lote 2 (profetas) só com aprovação dele, não preparado.
+- App: https://dalet-estudos.vercel.app/
