@@ -22,6 +22,7 @@ export type DaletModuleId =
   | 'biblia-interlinear'
   | 'exegese'
   | 'laboratorio-exegese'
+  | 'centro-estudos'
   | 'laboratorio-hermeneutica'
   | 'referencias-cruzadas'
   | 'simbolismo-tipologia'

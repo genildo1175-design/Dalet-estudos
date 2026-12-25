@@ -269,6 +269,18 @@ export const DALET_MODULES: DaletModuleDefinition[] = [
     component: lazy(() => import('../modules/LaboratorioExegeseModule')),
   },
   {
+    id: 'centro-estudos',
+    label: 'Centro de Estudos',
+    shortLabel: 'Centro',
+    group: 'instrumentos',
+    description: 'Hebraico e grego bíblicos em cinco departamentos: texto e leitura, léxico, gramática, pesquisa e aprendizagem.',
+    iconName: 'layers',
+    supportsContextPanel: false,
+    modos: ['estudo'],
+    defaultContextTitle: 'Centro de Estudos',
+    component: lazy(() => import('../modules/CentroEstudosModule')),
+  },
+  {
     id: 'laboratorio-hermeneutica',
     label: 'Laboratório de Hermenêutica',
     shortLabel: 'Hermenêutica',

@@ -66,6 +66,14 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
     iconName: 'lexicon',
     items: [
       {
+        id: 'nav-centro-estudos',
+        label: 'Centro de Estudos',
+        iconName: 'layers',
+        targetModuleId: 'centro-estudos',
+        categoryLabel: 'Idiomas Originais',
+        description: 'Os cinco departamentos das línguas bíblicas numa porta só: texto, léxico, gramática, pesquisa e aprendizagem.',
+      },
+      {
         id: 'nav-hebraico',
         label: 'Hebraico',
         iconName: 'scroll',

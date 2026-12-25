@@ -34,6 +34,7 @@ function resolveActiveTab(
   }
   if (activeModuleId === 'notas-estudo') return 'esbocos';
   if (
+    activeModuleId === 'centro-estudos' ||
     activeModuleId === 'laboratorio-exegese' ||
     activeModuleId === 'exegese' ||
     activeModuleId === 'laboratorio-hermeneutica'

@@ -463,7 +463,7 @@ export function DaletShell() {
       return;
     }
     if (tab === 'estudos') {
-      handleNavigateModule('laboratorio-exegese');
+      handleNavigateModule('centro-estudos');
       return;
     }
     if (tab === 'eu') {

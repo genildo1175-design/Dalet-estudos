@@ -127,7 +127,7 @@ export function ReaderWebSidebar({
           {
             label: 'Estudos',
             icon: 'layers' as DaletIconName,
-            onClick: () => onNavigateModule('laboratorio-exegese'),
+            onClick: () => onNavigateModule('centro-estudos'),
           },
         ]),
     {
