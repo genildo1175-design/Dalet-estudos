@@ -1,5 +1,5 @@
 /**
- * Prova da Rádio Dalet (doze faixas, 25 dez 2026).
+ * Prova da Rádio Dalet (treze faixas, 25 dez 2026).
  * Confere registro único, página no padrão Genealogias,
  * grade pelo relógio, crédito CC BY visível, áudio presente
  * e entrada única no menu Ouvir.
@@ -24,7 +24,7 @@ const motor = readFileSync('src/dalet/player/radioDalet.ts', 'utf8');
 const mini = readFileSync('src/dalet/player/RadioMiniPlayer.tsx', 'utf8');
 check('página no padrão Genealogias (SumarioRevista)', pagina.includes('SumarioRevista'));
 check('manchete DALET | RÁDIO', pagina.includes('DALET | RÁDIO'));
-check('doze faixas na grade', motor.includes('O Come All Ye Faithful') && motor.includes('Amazing Grace') && motor.includes('Ride On, Shining Glory') && motor.includes('Emotional Piano') && motor.includes('Hymnus - A Patre unigenite') && motor.includes('Hallelujah') && motor.includes('Flying Angels 2025') && motor.includes('Lift me up, sweet Jesus') && motor.includes('Angels We Have Heard (piano)') && motor.includes('Brandenburg Concerto No4-1 BWV1049') && motor.includes('Relent'));
+check('treze faixas na grade', motor.includes('O Come All Ye Faithful') && motor.includes('Amazing Grace') && motor.includes('Ride On, Shining Glory') && motor.includes('Emotional Piano') && motor.includes('Hymnus - A Patre unigenite') && motor.includes('Hallelujah') && motor.includes('Flying Angels 2025') && motor.includes('Lift me up, sweet Jesus') && motor.includes('Angels We Have Heard (piano)') && motor.includes('Brandenburg Concerto No4-1 BWV1049') && motor.includes('Relent') && motor.includes('Windswept'));
 check('crédito Sascha Ende CC BY visível', motor.includes('Sascha Ende') && motor.includes('ende.app'));
 check('crédito USAF domínio público visível', motor.includes('United States Air Force Band') && motor.includes('domínio público') && motor.includes('Wikimedia Commons'));
 check('crédito Scott Buckley CC BY visível',
@@ -32,6 +32,7 @@ check('crédito Scott Buckley CC BY visível',
   pagina.includes('creativecommons.org/licenses/by/4.0'));
 check('crédito Kevin MacLeod CC BY visível', motor.includes('Kevin MacLeod (incompetech.com)') && motor.includes('By Attribution 4.0'));
 check('crédito exato da Relent CC BY 4.0 visível', motor.includes('Relent — Kevin MacLeod (incompetech.com), CC BY 4.0'));
+check('crédito exato da Windswept CC BY 4.0 visível', motor.includes('Windswept — Kevin MacLeod (incompetech.com), CC BY 4.0'));
 check('rádio sem player grande nem adiantar/atrasar', !pagina.includes('PlayerDalet') && !pagina.includes('ListaFaixas') && pagina.includes('Ligar a rádio') && pagina.includes('Parar a rádio'));
 check('tocando agora na página', pagina.includes('Tocando agora'));
 check('sem explicação de bastidores do relógio', !pagina.includes('ponto do relógio'));
@@ -40,7 +41,7 @@ check('sem bastidores na tela',
     pagina.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, ''),
   ));
 
-for (const audio of ['public/radio/scott-buckley-o-come-all-ye-faithful.mp3', 'public/radio/amazing-grace-usaf-band.mp3', 'public/radio/sascha-ende-ride-on-shining-glory.mp3', 'public/radio/sascha-ende-amazing-grace.mp3', 'public/radio/sascha-ende-emotional-piano.mp3', 'public/radio/sascha-ende-hymnus-a-patre-unigenite.mp3', 'public/radio/sascha-ende-hallelujah.mp3', 'public/radio/sascha-ende-flying-angels-2025.mp3', 'public/radio/sascha-ende-lift-me-up-sweet-jesus.mp3', 'public/radio/kevin-macleod-angels-we-have-heard-piano.mp3', 'public/radio/kevin-macleod-brandenburg-no4-1-bwv1049.mp3', 'public/radio/kevin-macleod-relent.mp3']) {
+for (const audio of ['public/radio/scott-buckley-o-come-all-ye-faithful.mp3', 'public/radio/amazing-grace-usaf-band.mp3', 'public/radio/sascha-ende-ride-on-shining-glory.mp3', 'public/radio/sascha-ende-amazing-grace.mp3', 'public/radio/sascha-ende-emotional-piano.mp3', 'public/radio/sascha-ende-hymnus-a-patre-unigenite.mp3', 'public/radio/sascha-ende-hallelujah.mp3', 'public/radio/sascha-ende-flying-angels-2025.mp3', 'public/radio/sascha-ende-lift-me-up-sweet-jesus.mp3', 'public/radio/kevin-macleod-angels-we-have-heard-piano.mp3', 'public/radio/kevin-macleod-brandenburg-no4-1-bwv1049.mp3', 'public/radio/kevin-macleod-relent.mp3', 'public/radio/kevin-macleod-windswept.mp3']) {
   check(`áudio presente: ${audio}`, existsSync(audio));
   check(`áudio leve: ${audio}`, existsSync(audio) && statSync(audio).size < 15 * 1024 * 1024);
 }
@@ -71,4 +72,4 @@ if (falhas > 0) {
   console.error(`check-radio: ${falhas} falha(s)`);
   process.exit(1);
 }
-console.log('check-radio: Rádio Dalet com doze faixas conferida.');
+console.log('check-radio: Rádio Dalet com treze faixas conferida.');
