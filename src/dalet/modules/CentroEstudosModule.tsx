@@ -1,7 +1,11 @@
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import type { DaletModuleId, DaletModuleProps } from '../types/navigation';
 import { abrirBusca, abrirStrong, abrirVersiculo } from '../core/destinos';
+import { usePersistedState } from '../core/usePersistedState';
 import { DaletButton, DaletIcon, SumarioRevista, type DaletIconName } from '../ui';
+
+// Hebraico introdutório: só baixa quando o aluno abre a formação.
+const HebraicoIntrodutorio = lazy(() => import('../centro/HebraicoIntrodutorio'));
 
 /**
  * Centro de Estudos — primeira etapa (25 dez 2026, aprovado por Genildo).
@@ -195,6 +199,11 @@ const DEPARTAMENTOS: DepartamentoCentro[] = [
 ];
 
 export default function CentroEstudosModule({ onNavigateModule, initialDestino, destinoRequestNonce }: DaletModuleProps) {
+  const [hebraicoAberto, setHebraicoAberto] = usePersistedState<boolean>(
+    'dalet-centro-hebraico-aberto-v1',
+    false,
+    (raw) => (typeof raw === 'boolean' ? raw : undefined),
+  );
   const contexto = initialDestino?.tipo === 'centro-palavra' ? initialDestino : null;
   useEffect(() => {
     if (!contexto) return;
@@ -293,6 +302,33 @@ export default function CentroEstudosModule({ onNavigateModule, initialDestino, 
               </button>
             ))}
           </div>
+          {departamento.id === 'centro-aprendizagem' && (
+            <div className="space-y-3">
+              <button
+                type="button"
+                aria-expanded={hebraicoAberto}
+                onClick={() => setHebraicoAberto((aberto) => !aberto)}
+                className="flex min-h-[96px] w-full cursor-pointer items-start gap-3 rounded-lg border border-[var(--dalet-gold-600)] bg-[var(--dalet-gold-100)] p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              >
+                <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--dalet-olive-100)] font-serif text-lg text-[var(--dalet-olive-800)]">
+                  א
+                </span>
+                <span className="min-w-0 space-y-1">
+                  <span className="block text-sm font-semibold leading-snug text-[var(--dalet-olive-950)]">
+                    Hebraico introdutório {hebraicoAberto ? '▾' : '▸'}
+                  </span>
+                  <span className="block text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
+                    Seis aulas curtas com exercícios, do alfabeto à raiz do verbo, com o seu progresso guardado neste aparelho.
+                  </span>
+                </span>
+              </button>
+              {hebraicoAberto && (
+                <Suspense fallback={<p className="text-sm text-[var(--dalet-ink-muted)]">Carregando as aulas…</p>}>
+                  <HebraicoIntrodutorio onNavigateModule={onNavigateModule} />
+                </Suspense>
+              )}
+            </div>
+          )}
         </section>
       ))}
     </div>
