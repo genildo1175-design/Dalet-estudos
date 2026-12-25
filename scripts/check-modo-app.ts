@@ -303,6 +303,29 @@ check(
     categoriaSuasNotas.items[0].targetModuleId === 'notas-estudo' &&
     categoriaSuasNotas.items[0].targetDestino?.tipo === 'anotacoes',
 );
+// Bíblia só com Ler a Bíblia (print de Genildo, 25 dez 2026 15:56):
+// Comparação de traduções e Bíblia interlinear já moram no
+// Departamento 01 do Centro de Estudos e não voltam como submenu
+// de Bíblia. Os módulos continuam no registro (Centro, busca e
+// última tela salva abrem igual) — só o menu não duplica.
+const categoriaBiblia = DALET_NAVIGATION_CATEGORIES.find(
+  (categoria) => categoria.id === 'cat-biblia',
+)!;
+check(
+  'Bíblia no menu só com Ler a Bíblia, sem Comparação nem Interlinear',
+  categoriaBiblia.items.length === 1 &&
+    categoriaBiblia.items[0].id === 'nav-leitor-biblico' &&
+    categoriaBiblia.items[0].targetModuleId === 'leitura-biblica' &&
+    !DALET_NAVIGATION_CATEGORIES.some((categoria) =>
+      categoria.items.some(
+        (item) =>
+          item.targetModuleId === 'comparador-traducoes' ||
+          item.targetModuleId === 'biblia-interlinear',
+      ),
+    ) &&
+    DALET_MODULES.some((modulo) => modulo.id === 'comparador-traducoes') &&
+    DALET_MODULES.some((modulo) => modulo.id === 'biblia-interlinear'),
+);
 const itensLivros = DALET_NAVIGATION_CATEGORIES.flatMap((categoria) =>
   categoria.items
     .filter((item) => item.targetDestino?.tipo === 'livros')
