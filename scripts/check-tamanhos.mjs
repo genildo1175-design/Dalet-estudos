@@ -26,11 +26,13 @@ const TETOS = [
   ['CSS da entrada', /^index-[^.]+\.css$/, 265_000, 42_000],
 ];
 const TETO_MAIOR_JS = [1_100_000, 300_000];
-// Teto total subiu de 9,50 para 9,55 MB em 24 dez 2026
-// (decisão registrada no CONTINUIDADE.md): o texto completo
-// da Lição XXI de Murray é pedaço preguiçoso que só baixa ao
-// abrir a leitura; entrada e inicialização não mudam.
-const TETO_TOTAL_JS = 9_550_000;
+// Teto total subiu de 9,50 para 9,55 MB em 24 dez 2026 e para
+// 9,65 MB em 25 dez 2026 (decisões registradas no
+// CONTINUIDADE.md): textos completos são pedaços preguiçosos
+// que só baixam ao abrir a leitura — Lição XXI de Murray e os
+// quatro Personagens (Abraão, Jacó, José e Moisés); entrada e
+// inicialização não mudam.
+const TETO_TOTAL_JS = 9_650_000;
 
 const arquivos = readdirSync('dist/assets');
 const kb = (bytes) => `${(bytes / 1000).toFixed(1)} KB`;

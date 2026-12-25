@@ -21,6 +21,11 @@ import {
 } from '../src/dalet/biblioteca/classicosTextoCompleto.ts';
 import { readFileSync } from 'node:fs';
 import {
+  PERSONAGENS_TEXTO_COMPLETO_METAS,
+  carregarTextoCompletoPersonagem,
+  minutosTextoCompletoPersonagem,
+} from '../src/dalet/biblioteca/personagensTextoCompleto.ts';
+import {
   BIBLIOTECA_ARTES,
   arteDaChave,
   creditoCompleto,
@@ -417,6 +422,51 @@ afirmar(
       fonteCatalogo.includes('arteId: `personagens:${pessoa.id}`') &&
         !fonteCatalogo.includes('arteId: `personagens:${categoria}`'),
       'catálogo liga a capa ao personagem, não à categoria',
+    );
+  }
+  // Personagens em texto completo (25 dez 2026): Abraão, Jacó,
+  // José do Egito e Moisés, cerca de 15 min cada, preguiçosos.
+  afirmar(
+    PERSONAGENS_TEXTO_COMPLETO_METAS.map((m) => m.fonteId).join(',') ===
+      'abraao,jaco,jose-egito,moises',
+    'quatro personagens com texto completo',
+  );
+  for (const meta of PERSONAGENS_TEXTO_COMPLETO_METAS) {
+    const texto = await carregarTextoCompletoPersonagem(meta.fonteId);
+    afirmar(Boolean(texto), `texto completo monta: ${meta.fonteId}`);
+    afirmar((texto?.partes.length ?? 0) >= 6, `partes de ${meta.fonteId}`);
+    const palavras = [
+      texto?.abertura ?? '',
+      ...(texto?.partes.flatMap((parte) => [
+        parte.titulo,
+        ...parte.paragrafos,
+      ]) ?? []),
+      texto?.conclusao ?? '',
+    ]
+      .join(' ')
+      .split(/\s+/)
+      .filter(Boolean).length;
+    afirmar(
+      palavras >= 2400 && palavras <= 3300,
+      `cerca de 15 min: ${meta.fonteId} (${palavras} palavras)`,
+    );
+    afirmar(
+      Math.abs(palavras - meta.palavras) <= 5,
+      `palavras registradas de ${meta.fonteId}: ${meta.palavras} × ${palavras}`,
+    );
+    afirmar(
+      (minutosTextoCompletoPersonagem(meta.fonteId) ?? 0) >= 13 &&
+        (minutosTextoCompletoPersonagem(meta.fonteId) ?? 0) <= 18,
+      `minutos no cartão: ${meta.fonteId}`,
+    );
+    afirmar(
+      texto?.partes.every((parte) => (parte.referencias?.length ?? 0) > 0) ??
+        false,
+      `referências exatas por parte: ${meta.fonteId}`,
+    );
+    afirmar(
+      meta.selo.includes('IA') && meta.selo.includes('não revisado'),
+      `selo honesto: ${meta.fonteId}`,
     );
   }
   for (const caminho of importados) {
