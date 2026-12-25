@@ -270,7 +270,7 @@ export function GreekLexiconView({
           {!revista ? (
             <div className="min-w-0 max-w-2xl">
               <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold)]">
-                Idiomas Originais · Novo Testamento
+                Centro de Estudos · Novo Testamento
               </p>
               <h2 className="dalet-serif mt-1 text-2xl font-semibold text-[var(--dalet-text)]">
                 Léxico Grego

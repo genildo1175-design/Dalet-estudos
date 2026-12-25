@@ -232,7 +232,7 @@ export function MorphologyWorkspaceView({
           {!revista ? (
             <div className="max-w-2xl">
               <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--dalet-gold)]">
-                Idiomas Originais
+                Centro de Estudos
               </p>
               <h2 className="dalet-serif mt-1 text-2xl font-semibold text-[var(--dalet-text)]">
                 Análise Morfológica

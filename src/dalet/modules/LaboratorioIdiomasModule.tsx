@@ -226,7 +226,7 @@ export default function LaboratorioIdiomasModule({
         <div className="flex flex-col gap-4">
           <div
             role="tablist"
-            aria-label="Áreas do Laboratório de Idiomas Originais"
+            aria-label="Áreas do Laboratório de Idiomas"
             className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-md bg-[var(--dalet-ivory)] border border-[var(--dalet-border)] p-1 self-start"
           >
             <button

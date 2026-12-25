@@ -61,8 +61,15 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
     ],
   },
   {
-    id: 'cat-idiomas',
-    title: 'Idiomas Originais',
+    // Correção de Genildo (25 dez 2026, print): o Centro de Estudos
+    // é o menu principal no lugar de "Idiomas Originais". Hebraico,
+    // Grego, Strong, léxicos, Morfologia, Sintaxe e Laboratório de
+    // Idiomas já moram nos departamentos do Centro e não aparecem
+    // de novo como submenus fora dele. Os módulos e destinos antigos
+    // continuam existindo e abrindo pelo Centro, pela busca e pela
+    // última tela salva — só a duplicação do menu saiu.
+    id: 'cat-centro-estudos',
+    title: 'Centro de Estudos',
     iconName: 'lexicon',
     items: [
       {
@@ -70,72 +77,8 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
         label: 'Centro de Estudos',
         iconName: 'layers',
         targetModuleId: 'centro-estudos',
-        categoryLabel: 'Idiomas Originais',
+        categoryLabel: 'Centro de Estudos',
         description: 'Os cinco departamentos das línguas bíblicas numa porta só: texto, léxico, gramática, pesquisa e aprendizagem.',
-      },
-      {
-        id: 'nav-hebraico',
-        label: 'Hebraico',
-        iconName: 'scroll',
-        targetModuleId: 'hebraico-biblico',
-        categoryLabel: 'Idiomas Originais',
-        description: 'Texto massorético, pontuação vocálica e fundamentos do hebraico bíblico.',
-      },
-      {
-        id: 'nav-grego',
-        label: 'Grego',
-        iconName: 'lexicon',
-        targetModuleId: 'grego-biblico',
-        categoryLabel: 'Idiomas Originais',
-        description: 'Estudo do grego koiné e estrutura textual do Novo Testamento.',
-      },
-      {
-        id: 'nav-dicionario-strong',
-        label: 'Dicionário Strong',
-        iconName: 'book-marked',
-        targetModuleId: 'dicionario-strong',
-        categoryLabel: 'Idiomas Originais',
-        description: 'Verbetes numerados hebraicos (H) e gregos (G) com raízes e definições.',
-      },
-      {
-        id: 'nav-lexico-hebraico',
-        label: 'Léxico hebraico',
-        iconName: 'scroll',
-        targetModuleId: 'lexico-hebraico',
-        categoryLabel: 'Idiomas Originais',
-        description: 'Consulta lexical de raízes trilíteras e campos semânticos do Antigo Testamento.',
-      },
-      {
-        id: 'nav-lexico-grego',
-        label: 'Léxico grego',
-        iconName: 'book-marked',
-        targetModuleId: 'lexico-grego',
-        categoryLabel: 'Idiomas Originais',
-        description: 'Vocabulário, acepções e usos do grego clássico e koiné.',
-      },
-      {
-        id: 'nav-morfologia',
-        label: 'Morfologia',
-        iconName: 'sliders',
-        targetModuleId: 'analise-morfologica',
-        categoryLabel: 'Idiomas Originais',
-        description: 'Decomposição gramatical de formas nominais, verbais, modos e casos.',
-      },
-      {
-        id: 'nav-sintaxe',
-        label: 'Sintaxe',
-        iconName: 'git-fork',
-        targetModuleId: 'analise-sintatica',
-        categoryLabel: 'Idiomas Originais',
-        description: 'Relações entre orações, conjunções e estrutura sintática das perícopes.',
-      },
-      {
-        id: 'nav-laboratorio-idiomas',
-        label: 'Laboratório de idiomas',
-        iconName: 'lexicon',
-        targetModuleId: 'laboratorio-idiomas',
-        categoryLabel: 'Idiomas Originais',
-        description: 'Alfabeto hebraico (22 letras), alfabeto grego (24 letras), sinais massoréticos e morfologia.',
       },
     ],
   },

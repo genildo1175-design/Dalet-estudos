@@ -132,16 +132,19 @@ export function DaletNavigationMenu({
 
   // Rótulos e ícones da lateral seguem a imagem aprovada da
   // inicial (19 dez 2026 às 23:46) em todas as páginas: "Ler a
-  // Bíblia", estrela no Hebraico, Σ no Grego, א nos Idiomas
-  // Originais. Só o desenho/rótulo; o destino é o mesmo.
+  // Bíblia" e א no Centro de Estudos. Só o desenho/rótulo; o
+  // destino é o mesmo.
   const rotuloItem = (item: DaletNavToolItem) =>
     item.id === 'nav-leitor-biblico' ? 'Ler a Bíblia' : item.label;
-  const iconeItem = (item: DaletNavToolItem) => {
-    if (item.id === 'nav-hebraico') return 'star' as const;
-    if (item.id === 'nav-dicionario-strong') return 'book' as const;
-    if (item.id === 'nav-lexico-hebraico') return 'notes' as const;
-    return item.iconName;
-  };
+
+  // Menu principal direto (correção de Genildo, 25 dez 2026):
+  // categoria de um item só com o mesmo nome do item — o Centro de
+  // Estudos no lugar de "Idiomas Originais" — abre direto, sem
+  // submenu repetindo o que já mora dentro dele.
+  const itemDireto = (category: DaletNavCategory) =>
+    category.items.length === 1 && category.items[0].label === category.title
+      ? category.items[0]
+      : null;
 
   // Item ativo: pelo item tocado ou pelo destino tipado aberto
   // (aba da Biblioteca vinda da barra horizontal, busca ou última
@@ -214,14 +217,18 @@ export function DaletNavigationMenu({
         <div className="space-y-1.5">
           {categorias.map((category) => {
             const hasActiveChild = category.items.some(itemAtivo);
+            const direto = itemDireto(category);
 
             return (
               <button
                 key={category.id}
                 type="button"
-                onClick={() => handleCategoryRailClick(category)}
+                onClick={() =>
+                  direto ? handleToolClick(direto) : handleCategoryRailClick(category)
+                }
                 title={category.title}
-                aria-label={`Expandir categoria ${category.title}`}
+                aria-label={direto ? category.title : `Expandir categoria ${category.title}`}
+                aria-current={direto && hasActiveChild ? 'page' : undefined}
                 className={`w-full min-h-[44px] flex items-center justify-center px-2 py-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C476] rounded-full ${
                   hasActiveChild
                     ? 'bg-white/16 border border-[#E8C476]/70 text-white'
@@ -238,6 +245,30 @@ export function DaletNavigationMenu({
           {categorias.map((category) => {
             const isExpanded = !!expandedCategories[category.id];
             const hasActiveChild = category.items.some(itemAtivo);
+            const direto = itemDireto(category);
+
+            if (direto) {
+              return (
+                <button
+                  key={category.id}
+                  type="button"
+                  onClick={() => handleToolClick(direto)}
+                  aria-current={hasActiveChild ? 'page' : undefined}
+                  className={`w-full flex items-center gap-2.5 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C476] min-h-[42px] rounded-full px-3 py-1.5 ${
+                    hasActiveChild
+                      ? 'bg-[linear-gradient(90deg,#699A30,#4F7F29_55%,#3E6B25)] text-white font-semibold'
+                      : 'text-white hover:bg-white/8'
+                  }`}
+                >
+                  <span className="flex shrink-0 items-center justify-center h-6 w-6 text-[#E8C476]">
+                    <span aria-hidden="true" className="font-dalet-display text-[1.1rem] font-semibold leading-none">א</span>
+                  </span>
+                  <span className="truncate whitespace-nowrap text-[13px] font-semibold tracking-normal">
+                    {category.title}
+                  </span>
+                </button>
+              );
+            }
 
             return (
               <section
@@ -259,7 +290,7 @@ export function DaletNavigationMenu({
                 >
                   <span className="flex items-center gap-2.5 min-w-0">
                     <span className="flex shrink-0 items-center justify-center h-6 w-6 text-[#E8C476]">
-                      {category.id === 'cat-idiomas' ? (
+                      {category.id === 'cat-centro-estudos' ? (
                         <span aria-hidden="true" className="font-dalet-display text-[1.1rem] font-semibold leading-none">א</span>
                       ) : (
                         <DaletIcon name={category.iconName} size={18} />
@@ -299,15 +330,11 @@ export function DaletNavigationMenu({
                               : 'text-white/88 hover:bg-white/10 hover:text-white'
                           }`}
                         >
-                          {item.id === 'nav-grego' ? (
-                            <span aria-hidden="true" className="w-[16px] shrink-0 text-center font-dalet-display text-[1rem] font-semibold leading-none text-[#E8C476]">Σ</span>
-                          ) : (
                           <DaletIcon
-                            name={iconeItem(item)}
+                            name={item.iconName}
                             size={16}
                             className={isItemActive ? 'text-white' : 'text-[#E8C476]'}
                           />
-                          )}
                           <span className="flex-1 leading-snug">
                             {rotuloItem(item)}
                           </span>
