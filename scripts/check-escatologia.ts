@@ -1,0 +1,13 @@
+import { readFileSync } from 'node:fs';
+let n=0;const check=(nome:string,ok:boolean)=>{n++;if(!ok){console.error('FALHOU:',nome);process.exit(1);}};
+const mod=readFileSync('src/dalet/modules/EscatologiaModule.tsx','utf8');
+const menu=readFileSync('src/dalet/core/navigationMenuData.ts','utf8');
+const reg=readFileSync('src/dalet/core/modulesRegistry.ts','utf8');
+check('módulo existe com título',mod.includes('DALET | ESCATOLOGIA'));
+check('selo cinco níveis',mod.includes('Selo de evidência em cinco níveis'));
+check('Daniel e Apocalipse',mod.includes('Daniel:')&&mod.includes('Apocalipse:'));
+check('referência clicável janela',mod.includes('JanelaVersiculoFlutuante')&&mod.includes('guardarRetornoRevista'));
+check('menu História escatologia',menu.includes("id: 'nav-escatologia'")&&menu.includes("targetModuleId: 'escatologia'"));
+check('registro preguiçoso',reg.includes("id: 'escatologia'")&&reg.includes("import('../modules/EscatologiaModule')"));
+check('sem CPAD',mod.includes('nunca a edição CPAD'));
+console.log(`Escatologia lote 1 conferida: ${n} verificações.`);
