@@ -425,11 +425,11 @@ afirmar(
     );
   }
   // Personagens em texto completo (25 dez 2026): Abraão, Jacó,
-  // José do Egito, Moisés, Elias, Isaías, Jeremias, Daniel, Saul, Davi, Salomão, Ezequias, Josias, Arão, Esdras e José Caifás, cerca de 15–21 min cada, preguiçosos.
+  // José do Egito, Moisés, Elias, Isaías, Jeremias, Daniel, Saul, Davi, Salomão, Ezequias, Josias, Arão, Esdras, José Caifás, Zacarias (pai de João Batista), Débora, Gideão e Sansão, cerca de 15–21 min cada, preguiçosos.
   afirmar(
     PERSONAGENS_TEXTO_COMPLETO_METAS.map((m) => m.fonteId).join(',') ===
-      'abraao,jaco,jose-egito,moises,elias,isaias,jeremias,daniel,saul,davi,salomao,ezequias,josias,arao,esdras,caifas',
-    'dezesseis personagens com texto completo',
+      'abraao,jaco,jose-egito,moises,elias,isaias,jeremias,daniel,saul,davi,salomao,ezequias,josias,arao,esdras,caifas,zacarias-sacerdote,debora,gideao,sansao',
+    'vinte personagens com texto completo',
   );
   for (const meta of PERSONAGENS_TEXTO_COMPLETO_METAS) {
     const texto = await carregarTextoCompletoPersonagem(meta.fonteId);

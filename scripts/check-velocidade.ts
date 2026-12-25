@@ -14,7 +14,11 @@
  *   Palavra de hoje só sob demanda — nada em tempo ocioso;
  * - marcadores do Leitor pelo índice leve, sem baixar comentários;
  * - capítulo já lido guardado no aparelho, retomada sem rede;
- * - rolagem das revistas sem redesenho por fração invisível.
+ * - rolagem das revistas sem redesenho por fração invisível;
+ * - painel de estudo do Leitor só monta com ferramenta pedida
+ *   (fechado, baixava comentários/Mackintosh na abertura);
+ * - marcas de palavra por versículo estáveis, sem furar a
+ *   memoização da linha e re-renderizar o capítulo inteiro.
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 
@@ -141,6 +145,21 @@ check(
     !leitor.includes("import('../data/classicCommentary')") &&
     !leitor.includes("import('../data/classicSermonsStudies')") &&
     !leitor.includes("import('../data/verseScopePilots')"),
+);
+check(
+  'painel de estudo só monta com ferramenta pedida, fora do Workspace',
+  leitor.includes(
+    'recursos.ferramentasAvancadas && studyToolRequest && !studyModeEfetivo',
+  ) && leitor.includes("avisoCarregando('Carregando estudo…')"),
+);
+const listaVersiculos = read(
+  'src/dalet/components/reader/ReaderVerseList.tsx',
+);
+check(
+  'marcas de palavra estáveis por versículo, linha memoizada vale',
+  listaVersiculos.includes('const wordMetasByVerse = useMemo(') &&
+    listaVersiculos.includes('EMPTY_WORD_METAS') &&
+    !listaVersiculos.includes('wordMetas={Object.fromEntries('),
 );
 check(
   'capítulo guardado no aparelho e texto bíblico sem esperar rede',
