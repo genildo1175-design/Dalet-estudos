@@ -63,7 +63,7 @@ import {
   persistReaderStudyMode,
   type ReaderDisplayPrefs,
 } from '../services/readerDisplayPrefs';
-import { getBookIdLookupCandidates } from '../services/studyContextBridge';
+import { marcadoresCapituloLeitor } from '../data/marcadoresLeitorIndice';
 import type { VerseStrongOccurrence } from '../services/wordStudyService';
 import { parseBibleReference } from '../services/advancedSearchService';
 import type { ReaderInterlinearChapter } from '../services/readerInterlinearService';
@@ -227,11 +227,9 @@ const NomeVerbeteSheet = lazy(() =>
   })),
 );
 
-// Barra de anotações sob demanda (20 dez 2026): só aparece no modo
-// anotação, que nasce desligado — não precisa pesar a abertura do
-// Leitor. Baixa em tempo ocioso logo depois da abertura (sem
-// economia de dados) para o toque abrir sem espera; com economia
-// de dados, baixa no primeiro toque.
+// Barra de anotações sob demanda: só aparece no modo anotação,
+// que nasce desligado. Baixa só ao entrar no modo — nada em
+// segundo plano (desempenho, 24 dez 2026).
 const carregarBarraAnotacoes = () =>
   import('../components/reader/ReaderAnnotationBar');
 const ReaderAnnotationBar = lazy(() =>
@@ -239,29 +237,6 @@ const ReaderAnnotationBar = lazy(() =>
     default: m.ReaderAnnotationBar,
   })),
 );
-
-/** Agenda trabalho para o tempo ocioso do aparelho, com teto de
- *  espera e retorno de cancelamento. Economia de dados ligada:
- *  não agenda nada (quem chama decide o caminho do toque). */
-function agendarOcioso(tarefa: () => void, tetoMs: number): () => void {
-  const conexao = (navigator as Navigator & {
-    connection?: { saveData?: boolean };
-  }).connection;
-  if (conexao?.saveData) return () => undefined;
-  const janela = window as Window & {
-    requestIdleCallback?: (
-      callback: () => void,
-      opcoes?: { timeout: number },
-    ) => number;
-    cancelIdleCallback?: (id: number) => void;
-  };
-  if (janela.requestIdleCallback) {
-    const id = janela.requestIdleCallback(tarefa, { timeout: tetoMs });
-    return () => janela.cancelIdleCallback?.(id);
-  }
-  const id = window.setTimeout(tarefa, Math.min(tetoMs, 2000));
-  return () => window.clearTimeout(id);
-}
 
 /** Compartilhar versículo: texto + referência (antes só a referência). */
 /** Mapas vazios estáveis enquanto a faixa interlinear carrega. */
@@ -1097,49 +1072,6 @@ export default function LeituraBiblicaModule({
     };
   }, [bibleService, currentBook.id, currentChapter, selectedEditionId, reloadToken]);
 
-  // Barra de anotações em tempo ocioso: pronta para o toque sem
-  // pesar a abertura do Leitor (ver carregarBarraAnotacoes).
-  useEffect(() => agendarOcioso(() => {
-    void carregarBarraAnotacoes().catch(() => undefined);
-  }, 3000), []);
-
-  // Próximo capítulo em tempo ocioso (20 dez 2026): virar a página
-  // — e a leitura contínua por voz — não espera a rede pelo texto
-  // seguinte, que já fica na memória/sessão pelo caminho normal do
-  // serviço. Só o capítulo seguinte, só depois de o atual carregar,
-  // e nunca com economia de dados ligada.
-  useEffect(() => {
-    if (loadingChapter || chapterError) return;
-    if (
-      versesLoadedFor !==
-      `${currentBook.id}:${currentChapter}:${selectedEditionId}`
-    ) {
-      return;
-    }
-    const indiceLivro = BIBLICAL_BOOKS.findIndex((b) => b.id === currentBook.id);
-    const proximo =
-      currentChapter < currentBook.chapters
-        ? { bookId: currentBook.id, chapter: currentChapter + 1 }
-        : indiceLivro >= 0 && indiceLivro + 1 < BIBLICAL_BOOKS.length
-          ? { bookId: BIBLICAL_BOOKS[indiceLivro + 1].id, chapter: 1 }
-          : null;
-    if (!proximo) return;
-    return agendarOcioso(() => {
-      void bibleService
-        .getChapterVerses(proximo.bookId, proximo.chapter, selectedEditionId)
-        .catch(() => undefined);
-    }, 4000);
-  }, [
-    bibleService,
-    chapterError,
-    currentBook.chapters,
-    currentBook.id,
-    currentChapter,
-    loadingChapter,
-    selectedEditionId,
-    versesLoadedFor,
-  ]);
-
   // Carrega vozes em português disponíveis no aparelho e cancela narração ao desmontar
   useEffect(() => {
     if (!isChapterSpeechSupported()) return;
@@ -1648,80 +1580,24 @@ export default function LeituraBiblicaModule({
     verses[0] ??
     null;
   // Conteúdo extra do capítulo (marcadores, Versículo Vivo, Até
-  // onde o texto vai): só no Estudo, com os dados clássicos
-  // carregados sob demanda — abrir o Leitor simples não baixa
-  // comentários nem esboços (lote 3 do Modo Simples). No Estudo os
-  // marcadores aparecem assim que os dados chegam, como antes.
-  const [livingVerseAvailable, setLivingVerseAvailable] = useState(false);
-  const [verseScopeAvailable, setVerseScopeAvailable] = useState(false);
-  const [extraContentVerses, setExtraContentVerses] = useState<Set<number>>(
-    () => new Set(),
-  );
+  // onde o texto vai): só no Estudo, pelo índice leve de
+  // marcadores (cerca de 4 KB). Abrir o Leitor não baixa mais os
+  // comentários clássicos inteiros só para pintar marcador — a
+  // base completa só baixa ao abrir o painel que mostra o texto
+  // (desempenho, 24 dez 2026: só o acionado carrega).
   const contextVerseNumber = contextVerse?.number ?? null;
-  useEffect(() => {
-    if (modoSimples || verses.length === 0) {
-      setLivingVerseAvailable(false);
-      setVerseScopeAvailable(false);
-      setExtraContentVerses(new Set());
-      return;
-    }
-    let active = true;
-    Promise.all([
-      import('../data/classicSermonsStudies'),
-      import('../data/verseScopePilots'),
-      import('../data/classicCommentary'),
-    ])
-      .then(([sermons, scope, commentary]) => {
-        if (!active) return;
-        const classicos = [
-          ...sermons.CLASSIC_SERMON_OUTLINES,
-          ...sermons.CLASSIC_STUDIES,
-        ];
-        const temClassico = (verseNumber: number) =>
-          classicos.some(
-            (item) =>
-              item.bookId === currentBook.id &&
-              item.chapter === currentChapter &&
-              item.verse === verseNumber,
-          );
-        const temPiloto = (verseNumber: number) =>
-          scope.findVerseScopePilot(
-            getBookIdLookupCandidates(currentBook.id),
-            currentChapter,
-            verseNumber,
-          ) !== null;
-        setLivingVerseAvailable(
-          contextVerseNumber !== null && temClassico(contextVerseNumber),
-        );
-        setVerseScopeAvailable(
-          contextVerseNumber !== null && temPiloto(contextVerseNumber),
-        );
-        const result = new Set<number>();
-        for (const verse of verses) {
-          if (
-            commentary.classicCommentariesFor(
-              currentBook.id,
-              currentChapter,
-              verse.number,
-            ).length > 0 ||
-            temClassico(verse.number) ||
-            temPiloto(verse.number)
-          ) {
-            result.add(verse.number);
-          }
-        }
-        setExtraContentVerses(result);
-      })
-      .catch(() => {
-        if (!active) return;
-        setLivingVerseAvailable(false);
-        setVerseScopeAvailable(false);
-        setExtraContentVerses(new Set());
-      });
-    return () => {
-      active = false;
-    };
-  }, [modoSimples, verses, currentBook.id, currentChapter, contextVerseNumber]);
+  const marcadores = useMemo(
+    () =>
+      modoSimples
+        ? { extra: new Set<number>(), vivo: new Set<number>(), escopo: new Set<number>() }
+        : marcadoresCapituloLeitor(currentBook.id, currentChapter),
+    [modoSimples, currentBook.id, currentChapter],
+  );
+  const livingVerseAvailable =
+    contextVerseNumber !== null && marcadores.vivo.has(contextVerseNumber);
+  const verseScopeAvailable =
+    contextVerseNumber !== null && marcadores.escopo.has(contextVerseNumber);
+  const extraContentVerses = marcadores.extra;
 
   const currentEdition =
     BIBLE_TRANSLATIONS.find((item) => item.id === selectedEditionId) ??
@@ -2507,7 +2383,18 @@ export default function LeituraBiblicaModule({
       })
       .catch(() => undefined);
   };
-  useEffect(carregarMarcasDoCaderno, []);
+  // Base do Caderno só entra na abertura se já houver marca para
+  // pintar; sem marca, só ao entrar no modo anotações.
+  useEffect(() => {
+    if (
+      Object.keys(highlightsByKey).length > 0 ||
+      Object.keys(wordHighlightsByKey).length > 0
+    ) {
+      carregarMarcasDoCaderno();
+    }
+    // Só na abertura: entrar no modo anotações recarrega.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const enterAnnotationMode = () => {
     capturarRolagemCabecalho();
