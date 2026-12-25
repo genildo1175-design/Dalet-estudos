@@ -6,6 +6,9 @@
  * Originais em domínio público (Spurgeon, 1834–1892), consultados
  * no CCEL; leitura nossa, resumida e traduzida do original inglês,
  * com selo de não revisado. Nenhuma tradução moderna de terceiros.
+ * Os 6 sermões têm texto completo traduzido integralmente por IA
+ * (24 dez 2026): "Luz" reaproveita o arquivo da Pregação; os outros
+ * cinco moram em ./sermoes-completos/*.ts e só baixam ao abrir.
  */
 
 export interface SermaoSpurgeonMeta {
@@ -52,6 +55,7 @@ export const SERMOES_SPURGEON: SermaoSpurgeonMeta[] = [
     testamento: 'Antigo Testamento',
     supportRefs: ['Salmos 23:1', 'João 10:27', 'João 10:28', 'Isaías 40:11'],
     fonteUrl: 'https://www.ccel.org/ccel/spurgeon/sermons52.xxxix.html',
+    completoPalavras: 6750,
   },
   {
     id: 'spurgeon-amor-imensuravel',
@@ -67,6 +71,7 @@ export const SERMOES_SPURGEON: SermaoSpurgeonMeta[] = [
     testamento: 'Novo Testamento',
     supportRefs: ['João 3:16', 'Romanos 8:32', 'João 6:37', '1 João 5:13'],
     fonteUrl: 'https://ccel.org/ccel/spurgeon/sermons31/sermons31.vii_1.html',
+    completoPalavras: 6946,
   },
   {
     id: 'spurgeon-nenhuma-condenacao',
@@ -82,6 +87,7 @@ export const SERMOES_SPURGEON: SermaoSpurgeonMeta[] = [
     testamento: 'Novo Testamento',
     supportRefs: ['Romanos 8:1', 'Romanos 7:24', 'Romanos 8:4', 'João 3:18'],
     fonteUrl: 'https://www.ccel.org/ccel/spurgeon/sermons32.xli.html',
+    completoPalavras: 6828,
   },
   {
     id: 'spurgeon-luz-natural-espiritual',
@@ -113,6 +119,7 @@ export const SERMOES_SPURGEON: SermaoSpurgeonMeta[] = [
     testamento: 'Novo Testamento',
     supportRefs: ['Lucas 15:20', 'Lucas 15:7', 'Lucas 19:10', 'Romanos 5:8'],
     fonteUrl: 'https://ccel.org/ccel/spurgeon/sermons10.xlii.html',
+    completoPalavras: 6495,
   },
   {
     id: 'spurgeon-descanso-cansados',
@@ -128,6 +135,7 @@ export const SERMOES_SPURGEON: SermaoSpurgeonMeta[] = [
     testamento: 'Novo Testamento',
     supportRefs: ['Mateus 11:28', 'Mateus 11:29', 'Mateus 11:30', 'Jeremias 6:16'],
     fonteUrl: 'https://www.ccel.org/ccel/spurgeon/sermons22.lii.html',
+    completoPalavras: 6691,
   },
 ];
 
