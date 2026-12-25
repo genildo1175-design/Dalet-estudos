@@ -84,14 +84,24 @@ export function carregarFontesBiblioteca(): Promise<BibliotecaFontes> {
 export const LIVROS_COM_RESUMO_COMPLETO = ['gen', 'joa', 'rom'];
 
 /**
- * Agrupa as 10 categorias de livro nas 6 artes de capa.
+ * Livros da leva 1 (Gênesis a 1 Reis) têm arte própria por
+ * livro desde 25 dez 2026; os demais seguem agrupados nas
+ * 6 artes de capa por categoria até as próximas levas.
  * Exceção do Pentateuco: a arte da categoria é "A travessia do
  * Mar Vermelho" (tema de Êxodo 14); só a ficha de Êxodo a usa.
  * Gênesis, Levítico, Números e Deuteronômio usam a arte genérica
  * de livro, com legenda verdadeira, para a legenda não prometer
  * uma cena que não é a do livro.
  */
+const LIVROS_COM_ARTE_PROPRIA = new Set([
+  'gen', 'exo', 'lev', 'num', 'deu', 'jos', 'jui', 'rut',
+  '1sa', '2sa', '1re',
+]);
+
 export function chaveArteLivro(categoriaId: string, livroId?: string): string {
+  if (livroId && LIVROS_COM_ARTE_PROPRIA.has(livroId)) {
+    return `livros:${livroId}`;
+  }
   switch (categoriaId) {
     case 'pentateuco':
       return livroId === 'exo' ? 'livros:pentateuco' : 'colecao:livros';

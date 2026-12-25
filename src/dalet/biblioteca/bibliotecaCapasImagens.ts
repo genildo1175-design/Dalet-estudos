@@ -70,6 +70,17 @@ import imgPersonagemHerodesAntipas from '../../assets/images/tabernaculo/capa-te
 import imgPersonagemNeemias from '../../assets/images/linha-do-tempo/evento-neemias-muros.webp';
 import imgPersonagemGamaliel from '../../assets/images/linha-do-tempo/evento-septuaginta-sinagoga.webp';
 import imgPersonagemHerodesGrande from '../../assets/images/tabernaculo/herodes-complexo-aereo.webp';
+import imgLivroGen from '../../assets/images/livros/livro-gen-v1.webp';
+import imgLivroExo from '../../assets/images/livros/livro-exo-v1.webp';
+import imgLivroLev from '../../assets/images/livros/livro-lev-v1.webp';
+import imgLivroNum from '../../assets/images/livros/livro-num-v1.webp';
+import imgLivroDeu from '../../assets/images/livros/livro-deu-v1.webp';
+import imgLivroJos from '../../assets/images/livros/livro-jos-v1.webp';
+import imgLivroJui from '../../assets/images/livros/livro-jui-v1.webp';
+import imgLivroRut from '../../assets/images/livros/livro-rut-v1.webp';
+import imgLivro1sa from '../../assets/images/livros/livro-1sa-v1.webp';
+import imgLivro2sa from '../../assets/images/livros/livro-2sa-v1.webp';
+import imgLivro1re from '../../assets/images/livros/livro-1re-v1.webp';
 import imgPovoEgipcios from '../../assets/images/povos/povo-egipcios-v1.webp';
 import imgPovoAssirios from '../../assets/images/povos/povo-assirios-v1.webp';
 import imgPovoBabilonios from '../../assets/images/povos/povo-babilonios-v1.webp';
@@ -161,6 +172,17 @@ const IMAGEM_GERADA_POR_ID: Record<string, string> = {
   'povo-edomitas': imgPovoEdomitas,
   'povo-midianitas': imgPovoMidianitas,
   'povo-fenicios': imgPovoFenicios,
+  'livro-gen': imgLivroGen,
+  'livro-exo': imgLivroExo,
+  'livro-lev': imgLivroLev,
+  'livro-num': imgLivroNum,
+  'livro-deu': imgLivroDeu,
+  'livro-jos': imgLivroJos,
+  'livro-jui': imgLivroJui,
+  'livro-rut': imgLivroRut,
+  'livro-1sa': imgLivro1sa,
+  'livro-2sa': imgLivro2sa,
+  'livro-1re': imgLivro1re,
   'livros-pentateuco': imgPentateuco,
   'livros-historicos': imgLivrosHistoricos,
   'livros-poeticos': imgPoeticos,

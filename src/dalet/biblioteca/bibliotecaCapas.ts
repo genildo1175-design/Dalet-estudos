@@ -249,7 +249,21 @@ export const BIBLIOTECA_ARTES: Record<string, BibliotecaArte> = {
   'povo-edomitas': gerada('povo-edomitas', 'O desfiladeiro vermelho de Seir', 40),
   'povo-midianitas': gerada('povo-midianitas', 'O acampamento junto ao poço', 58),
   'povo-fenicios': gerada('povo-fenicios', 'O porto de Tiro e a púrpura', 45),
-  // Conheça cada livro, por grupo de livros.
+  // Livros da Bíblia, leva 1 (Gênesis a 1 Reis): uma arte
+  // própria por livro (25 dez 2026), sem repetição entre livros.
+  'livro-gen': gerada('livro-gen', 'A criação: luz sobre as águas', 50),
+  'livro-exo': gerada('livro-exo', 'A travessia do Mar Vermelho', 50),
+  'livro-lev': gerada('livro-lev', 'O altar do tabernáculo', 55),
+  'livro-num': gerada('livro-num', 'O acampamento das tribos no deserto', 50),
+  'livro-deu': gerada('livro-deu', 'Moisés no monte Nebo', 50),
+  'livro-jos': gerada('livro-jos', 'As muralhas de Jericó caindo', 55),
+  'livro-jui': gerada('livro-jui', 'Gideão com tocha e trombeta', 50),
+  'livro-rut': gerada('livro-rut', 'Rute respigando no campo de Boaz', 50),
+  'livro-1sa': gerada('livro-1sa', 'Samuel ungindo Davi em Belém', 50),
+  'livro-2sa': gerada('livro-2sa', 'A arca subindo a Jerusalém', 50),
+  'livro-1re': gerada('livro-1re', 'A inauguração do templo de Salomão', 50),
+  // Conheça cada livro, por grupo de livros (demais livros,
+  // até as próximas levas de imagem própria).
   'livros-pentateuco': gerada(
     'livros-pentateuco',
     'A travessia do Mar Vermelho',
@@ -301,6 +315,17 @@ export const ARTE_POR_CHAVE: Record<string, string> = {
   // Banner de autor conhecido: a arte gerada do próprio autor.
   'colecao:sermoes': 'autor-charles-spurgeon',
   'colecao:mackintosh': 'autor-c-h-mackintosh',
+  'livros:gen': 'livro-gen',
+  'livros:exo': 'livro-exo',
+  'livros:lev': 'livro-lev',
+  'livros:num': 'livro-num',
+  'livros:deu': 'livro-deu',
+  'livros:jos': 'livro-jos',
+  'livros:jui': 'livro-jui',
+  'livros:rut': 'livro-rut',
+  'livros:1sa': 'livro-1sa',
+  'livros:2sa': 'livro-2sa',
+  'livros:1re': 'livro-1re',
   'livros:cartas-apocalipse': 'livros-cartas-apocalipse',
   'livros:evangelhos-atos': 'livros-evangelhos-atos',
   'livros:historicos': 'livros-historicos',
