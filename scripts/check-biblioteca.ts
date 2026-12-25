@@ -425,11 +425,11 @@ afirmar(
     );
   }
   // Personagens em texto completo (25 dez 2026): Abraão, Jacó,
-  // José do Egito e Moisés, cerca de 15 min cada, preguiçosos.
+  // José do Egito, Moisés, Elias, Isaías, Jeremias e Daniel, cerca de 15 min cada, preguiçosos.
   afirmar(
     PERSONAGENS_TEXTO_COMPLETO_METAS.map((m) => m.fonteId).join(',') ===
-      'abraao,jaco,jose-egito,moises',
-    'quatro personagens com texto completo',
+      'abraao,jaco,jose-egito,moises,elias,isaias,jeremias,daniel',
+    'oito personagens com texto completo',
   );
   for (const meta of PERSONAGENS_TEXTO_COMPLETO_METAS) {
     const texto = await carregarTextoCompletoPersonagem(meta.fonteId);
