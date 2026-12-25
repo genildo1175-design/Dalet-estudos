@@ -204,6 +204,20 @@ for (const proibido of ['em breve', 'piloto', 'login', 'Strong SBB']) {
   ok(!revista.includes(proibido), `sem promessa/obra protegida na revista: ${proibido}`);
 }
 
+// Correção 25 dez 2026 (print de Genildo): botão ↩ e voltar
+// ao topo duplicados na Revista do Centro — o par editorial
+// da revista e as setas do padrão da área central ao mesmo
+// tempo. Trava: navegação editorial marca a página e as
+// setas do padrão se recolhem ao ver a marca, em qualquer
+// módulo, sem lista de exceções para esquecer.
+const navegacaoEditorial = ler('src/dalet/components/NavegacaoEditorialRevista.tsx');
+ok(navegacaoEditorial.includes('data-revista-editorial'), 'revista editorial marca a página');
+ok(
+  navegacaoEditorial.includes("querySelector('[data-revista-editorial]')") &&
+    navegacaoEditorial.includes('if (revistaEditorialAberta) return null;'),
+  'setas do padrão se recolhem com revista editorial aberta — um par só',
+);
+
 if (falhas > 0) {
   console.error(`check-centro-estudos: ${falhas} falha(s)`);
   process.exit(1);
