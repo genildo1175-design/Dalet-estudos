@@ -90,7 +90,7 @@ check(
   'menu verde nasce com todos os submenus fechados, abrir só pelo clique',
   menuLateral.includes('useState<\n    Record<string, boolean>\n  >({})') &&
     !menuLateral.includes("'cat-biblia': true") &&
-    !menuLateral.includes("'cat-idiomas': true"),
+    !menuLateral.includes("'cat-centro-estudos': true"),
 );
 
 // --- Pedaços do build ---

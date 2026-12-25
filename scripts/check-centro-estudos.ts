@@ -37,9 +37,33 @@ ok(
 ok(casca.includes("handleNavigateModule('centro-estudos')"), 'aba Estudos da barra inferior abre o Centro');
 ok(barraInferior.includes("activeModuleId === 'centro-estudos'"), 'barra inferior marca Estudos ativo no Centro');
 ok(
-  menuDados.includes("id: 'nav-centro-estudos'") &&
+  menuDados.includes("id: 'cat-centro-estudos'") &&
+    menuDados.includes("title: 'Centro de Estudos'") &&
+    menuDados.includes("id: 'nav-centro-estudos'") &&
     menuDados.includes("targetModuleId: 'centro-estudos'"),
-  'Idiomas Originais aponta para a mesma porta',
+  'Centro de Estudos é o menu principal no lugar de Idiomas Originais',
+);
+// Correção de Genildo (25 dez 2026, print): o que já mora nos
+// departamentos do Centro não aparece de novo como submenu fora.
+for (const fora of [
+  "title: 'Idiomas Originais'",
+  "id: 'cat-idiomas'",
+  "id: 'nav-hebraico'",
+  "id: 'nav-grego'",
+  "id: 'nav-dicionario-strong'",
+  "id: 'nav-lexico-hebraico'",
+  "id: 'nav-lexico-grego'",
+  "id: 'nav-morfologia'",
+  "id: 'nav-sintaxe'",
+  "id: 'nav-laboratorio-idiomas'",
+]) {
+  ok(!menuDados.includes(fora), `sem duplicação fora do Centro: ${fora}`);
+}
+const menuLateral = ler('src/dalet/components/DaletNavigationMenu.tsx');
+ok(
+  menuLateral.includes('itemDireto') &&
+    menuLateral.includes('handleToolClick(direto)'),
+  'menu principal do Centro abre direto, sem submenu repetido',
 );
 
 const departamentos = [

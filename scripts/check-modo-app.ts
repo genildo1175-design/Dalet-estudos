@@ -216,10 +216,10 @@ check(
   menuSimples.every((categoria) => categoria.items.length > 0),
 );
 check(
-  'menu simples sem Idiomas nem História (Atlas só no Estudo neste lote)',
+  'menu simples sem Centro de Estudos nem História (Atlas só no Estudo neste lote)',
   !menuSimples.some(
     (categoria) =>
-      categoria.id === 'cat-idiomas' || categoria.id === 'cat-historia',
+      categoria.id === 'cat-centro-estudos' || categoria.id === 'cat-historia',
   ),
 );
 check(
@@ -635,8 +635,8 @@ check(
 check(
   'inicial aprovada: itens e ícones dourados da lateral, sem contagem e sem duplicar a troca de modo',
   navFonte.includes("'Ler a Bíblia'") &&
-    navFonte.includes("'nav-hebraico'") &&
-    navFonte.includes('Σ') &&
+    navFonte.includes('itemDireto') &&
+    !navFonte.includes("'nav-hebraico'") &&
     navFonte.includes('א') &&
     navFonte.includes("{activeModuleId !== 'inicio' && (") &&
     navFonte.includes('sobreVerde'),
