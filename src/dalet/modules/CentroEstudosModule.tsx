@@ -6,6 +6,8 @@ import { DaletButton, DaletIcon, SumarioRevista, type DaletIconName } from '../u
 
 // Hebraico introdutório: só baixa quando o aluno abre a formação.
 const HebraicoIntrodutorio = lazy(() => import('../centro/HebraicoIntrodutorio'));
+// Grego introdutório: idem, só baixa ao abrir a formação.
+const GregoIntrodutorio = lazy(() => import('../centro/GregoIntrodutorio'));
 
 /**
  * Centro de Estudos — primeira etapa (25 dez 2026, aprovado por Genildo).
@@ -204,6 +206,11 @@ export default function CentroEstudosModule({ onNavigateModule, initialDestino, 
     false,
     (raw) => (typeof raw === 'boolean' ? raw : undefined),
   );
+  const [gregoAberto, setGregoAberto] = usePersistedState<boolean>(
+    'dalet-centro-grego-aberto-v1',
+    false,
+    (raw) => (typeof raw === 'boolean' ? raw : undefined),
+  );
   const contexto = initialDestino?.tipo === 'centro-palavra' ? initialDestino : null;
   useEffect(() => {
     if (!contexto) return;
@@ -325,6 +332,29 @@ export default function CentroEstudosModule({ onNavigateModule, initialDestino, 
               {hebraicoAberto && (
                 <Suspense fallback={<p className="text-sm text-[var(--dalet-ink-muted)]">Carregando as aulas…</p>}>
                   <HebraicoIntrodutorio onNavigateModule={onNavigateModule} />
+                </Suspense>
+              )}
+              <button
+                type="button"
+                aria-expanded={gregoAberto}
+                onClick={() => setGregoAberto((aberto) => !aberto)}
+                className="flex min-h-[96px] w-full cursor-pointer items-start gap-3 rounded-lg border border-[var(--dalet-gold-600)] bg-[var(--dalet-gold-100)] p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              >
+                <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--dalet-olive-100)] font-serif text-lg text-[var(--dalet-olive-800)]">
+                  α
+                </span>
+                <span className="min-w-0 space-y-1">
+                  <span className="block text-sm font-semibold leading-snug text-[var(--dalet-olive-950)]">
+                    Grego introdutório {gregoAberto ? '▾' : '▸'}
+                  </span>
+                  <span className="block text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
+                    Seis aulas curtas com exercícios, do alfabeto ao aspecto do verbo, com o seu progresso guardado neste aparelho.
+                  </span>
+                </span>
+              </button>
+              {gregoAberto && (
+                <Suspense fallback={<p className="text-sm text-[var(--dalet-ink-muted)]">Carregando as aulas…</p>}>
+                  <GregoIntrodutorio onNavigateModule={onNavigateModule} />
                 </Suspense>
               )}
             </div>
