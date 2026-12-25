@@ -6,7 +6,7 @@
  * Saul, Davi, Salomão, Ezequias, Josias, Arão, Esdras, José Caifás,
  * Zacarias (pai de João Batista), Débora, Gideão, Sansão, Samuel,
  * Simão Pedro, João e Tiago (filhos de Zebedeu), Paulo de Tarso,
- * Estêvão, Barnabé e Timóteo. O texto de cada um mora em
+ * Estêvão, Barnabé, Timóteo, Sara, Rute, Ester e Maria de Nazaré. O texto de cada um mora em
  * arquivo próprio (./personagens-completos/*.ts) e só baixa ao
  * abrir a leitura. Importar este registro NÃO baixa texto nenhum.
  *
@@ -265,6 +265,38 @@ export const PERSONAGENS_TEXTO_COMPLETO_METAS: PersonagemTextoCompletoMeta[] = [
     credito:
       'Estudo nosso a partir de Atos, das cartas de Paulo e das demais passagens citadas em cada parte. Listra, Éfeso e Ásia Menor greco-judaica são apresentados separados do relato bíblico; autoria das cartas a Timóteo, martírio e túmulo são ditos como debate e tradição.',
   },
+  {
+    fonteId: 'sara',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3427,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de Gênesis 11–23 e das demais passagens citadas em cada parte. Mundo seminômade, esterilidade e honra, costumes de família e sepultura são apresentados separados do relato bíblico; cronologia e datas absolutas são ditas como debate.',
+  },
+  {
+    fonteId: 'rute',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3754,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de Rute e das demais passagens citadas em cada parte. Moabe, viúvas, respigo, levirato e resgatador são apresentados separados do relato bíblico; data e autoria do livro são ditas como debate.',
+  },
+  {
+    fonteId: 'ester',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3683,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de Ester e das demais passagens citadas em cada parte. Corte persa, diáspora e Purim são apresentados separados do relato bíblico; historicidade, Assuero e acréscimos gregos são ditos como debate.',
+  },
+  {
+    fonteId: 'maria-nazare',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3576,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir dos Evangelhos, Atos 1 e das demais passagens citadas em cada parte. Galileia, noivado, honra e pureza são apresentados separados do relato bíblico; tradições e doutrinas posteriores sobre Maria são ditas como tradição posterior, não como texto bíblico.',
+  },
 ];
 
 export function metaTextoCompletoPersonagem(
@@ -343,6 +375,14 @@ export async function carregarTextoCompletoPersonagem(
       return (await import('./personagens-completos/barnabe')).default;
     case 'timoteo':
       return (await import('./personagens-completos/timoteo')).default;
+    case 'sara':
+      return (await import('./personagens-completos/sara')).default;
+    case 'rute':
+      return (await import('./personagens-completos/rute')).default;
+    case 'ester':
+      return (await import('./personagens-completos/ester')).default;
+    case 'maria-nazare':
+      return (await import('./personagens-completos/mariaNazare')).default;
     default:
       return null;
   }
