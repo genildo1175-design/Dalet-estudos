@@ -9796,3 +9796,14 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Arquivos da etapa:** novos 15 binários em `src/assets/images/povos/` (upload pelo navegador, commit `0b21a42`); alterados `src/dalet/biblioteca/bibliotecaCapas.ts`, `bibliotecaCapasImagens.ts`, `bibliotecaCatalogo.ts`, `src/dalet/civilizations/civilizationsData.ts`, `scripts/check-biblioteca.ts` e este registro. Sem `package-lock`/`dist`.
 - Prova nos aparelhos de Genildo não feita: ele aprova pelo olho na folha de contato e depois no celular/web.
 - App: https://dalet-estudos.vercel.app/
+
+## Rádio Dalet: faixa "Relent" (Kevin MacLeod) — publicado (25 dez 2026)
+
+- Genildo reenviou `Relent.mp3` e pediu às 10:54 -03: "da mesma forma coloque na rádio" — o binário subiu pelo navegador, como as 15 imagens dos Povos, sem ele mexer no GitHub (commit `9728775`, "Add files via upload", `public/radio/kevin-macleod-relent.mp3` conferido na pasta, 2.804.837 B). Preparado localmente sobre a `main` publicada `a2a6a1d` e **publicado** em seguida: código em texto pelo GitHub e deploy manual na Vercel.
+- **A faixa:** "Relent", Kevin MacLeod (incompetech.com), CC BY 4.0, harpa e clarinete, 2min55 (175 s) — 12ª faixa da grade (eram 11), só no Modo Estudo como as outras, pré-carga da próxima e fade já existentes, sem função nova nem duplicada.
+- **Versão leve:** original dele 7.013.475 B (6,7 MB, 320 kbps) → 2.804.837 B (2,7 MB, 128 kbps estéreo 44,1 kHz), mesma duração, crédito também nos metadados do MP3.
+- **Crédito visível exato** no lugar padrão dos créditos da rádio: "Relent — Kevin MacLeod (incompetech.com), CC BY 4.0. https://creativecommons.org/licenses/by/4.0/".
+- **Arquivos da etapa:** novo binário `public/radio/kevin-macleod-relent.mp3` (upload pelo navegador, commit `9728775`); alterados `src/dalet/player/radioDalet.ts`, `scripts/check-radio.ts` e este registro. Sem `package-lock`/`dist`.
+- **Verificação:** `check-radio` verde (doze faixas, crédito exato, áudio presente e leve). As duas provas antigas quebradas na `main` (capas versionadas da Linha do Tempo e pré-carga removida) fora da etapa, sem correção, aguardando decisão dele.
+- Escuta nos aparelhos de Genildo não testada: teste dele, pelo ouvido.
+- App: https://dalet-estudos.vercel.app/
