@@ -144,6 +144,23 @@ for (const proibido of ['em breve', 'piloto', 'login', 'sincroniz']) {
   ok(!grego.toLowerCase().includes(proibido), `sem promessa/bastidor nas aulas de grego: ${proibido}`);
 }
 
+// Lote 5: biblioteca acadêmica no departamento 04, catálogo pequeno
+// conferido obra a obra, só domínio público, link para a fonte.
+const biblioteca = ler('src/dalet/centro/BibliotecaAcademica.tsx');
+ok(modulo.includes("lazy(() => import('../centro/BibliotecaAcademica'))"), 'catálogo preguiçoso, só ao abrir');
+ok(modulo.includes("departamento.id === 'centro-pesquisa'"), 'biblioteca dentro do departamento 04');
+ok(modulo.includes('Biblioteca acadêmica'), 'cartão da biblioteca no Centro');
+ok(modulo.includes("'dalet-centro-biblioteca-aberta-v1'"), 'abrir/fechar biblioteca persiste');
+ok((biblioteca.match(/id: '(gesenius-gramatica|bdb-lexico|driver-tempos|strack-aramaico|wright-semitico|robertson-gramatica|thayer-lexico|moulton-prolegomena|burton-sintaxe|westcott-hort)'/g) ?? []).length === 10, 'dez obras catalogadas');
+ok((biblioteca.match(/Domínio público no Brasil:/g) ?? []).length === 10, 'situação jurídica registrada obra a obra');
+ok((biblioteca.match(/url: 'https?:\/\//g) ?? []).length === 10, 'link real da fonte em cada obra');
+ok(biblioteca.includes('sem tradução para o português verificada'), 'limite de idioma declarado na tela');
+ok(biblioteca.includes('target="_blank"'), 'fonte externa abre fora, sem hospedar arquivo');
+ok(biblioteca.includes("'dalet-centro-biblioteca-categoria-v1'"), 'filtro de categoria persiste');
+for (const proibido of ['em breve', 'piloto', 'login', 'Strong SBB', 'Enhanced BDB']) {
+  ok(!biblioteca.includes(proibido), `sem promessa/obra protegida na biblioteca: ${proibido}`);
+}
+
 if (falhas > 0) {
   console.error(`check-centro-estudos: ${falhas} falha(s)`);
   process.exit(1);
