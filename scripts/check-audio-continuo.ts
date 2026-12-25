@@ -213,6 +213,31 @@ check(
     leitor.includes('continueNextChapter={audioPrefs.continueNextChapter}'),
 );
 
+/* Ouvir daqui e retomada da posição salva (24 dez 2026). */
+audio.persistChapterAudioPosition({ bookId: 'joa', chapter: 3, verse: 16, editionId: 'ARC' });
+const posicao = audio.loadChapterAudioPosition();
+check('posição do áudio salva livro, capítulo, versículo e tradução',
+  posicao?.bookId === 'joa' && posicao.chapter === 3 && posicao.verse === 16 && posicao.editionId === 'ARC' &&
+  audio.audioPositionMatches(posicao, 'joa', 3, 'ARC') &&
+  !audio.audioPositionMatches(posicao, 'joa', 4, 'ARC'));
+check('posição inválida é recusada sem quebrar o Leitor',
+  audio.sanitizeChapterAudioPosition({ bookId: 'joa', chapter: 0, verse: 1, editionId: 'ARC' }) === null &&
+  audio.sanitizeChapterAudioPosition(null) === null);
+audio.persistChapterAudioPosition(null);
+check('apagar posição salva limpa a retomada', audio.loadChapterAudioPosition() === null);
+const listaVersiculos = readFileSync('src/dalet/components/reader/ReaderVerseList.tsx', 'utf8');
+check('barrinha do versículo tem Ouvir daqui nos dois modos',
+  listaVersiculos.includes('Ouvir daqui') &&
+  listaVersiculos.includes('handlers.startAudioFromVerse(verse.number)'));
+check('Leitor salva cada versículo narrado e oferece continuar áudio',
+  leitor.includes('rememberAudioPosition({') &&
+  leitor.includes('Continuar áudio de') &&
+  leitor.includes('handleResumeSavedAudio') &&
+  leitor.includes('handleStartAudioFromVerse={handleStartAudioFromVerse}'));
+check('retomada em outro capítulo arma o início no versículo salvo',
+  leitor.includes('verse: saved.verse') &&
+  leitor.includes('taken.verse ?? 1'));
+
 /* Remoção das épicas/medievais rejeitadas (18 dez 2026) */
 // Escolha salva numa faixa retirada, antes de importar o serviço:
 // tem de voltar para uma faixa válida, sem erro e sem perder o resto.

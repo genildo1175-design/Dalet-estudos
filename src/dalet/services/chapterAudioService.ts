@@ -19,6 +19,7 @@ export interface ChapterAudioPreferences {
 }
 
 const AUDIO_PREFS_STORAGE_KEY = 'dalet_reader_audio_prefs_v1';
+const AUDIO_POSITION_STORAGE_KEY = 'dalet_reader_audio_position_v1';
 
 const DEFAULT_AUDIO_PREFERENCES: ChapterAudioPreferences = {
   rate: 1,
@@ -98,6 +99,69 @@ export function persistChapterAudioPreferences(
   }
 }
 
+/** Posição salva da narração (pedido de Genildo, 24 dez 2026):
+ * sair do Leitor e voltar retoma o versículo, sem voltar ao início.
+ * A voz do aparelho retoma no começo daquele versículo. */
+export interface ChapterAudioPosition {
+  bookId: string;
+  chapter: number;
+  verse: number;
+  editionId: string;
+}
+
+export function sanitizeChapterAudioPosition(
+  value: unknown,
+): ChapterAudioPosition | null {
+  if (!value || typeof value !== 'object') return null;
+  const raw = value as Partial<ChapterAudioPosition>;
+  if (
+    typeof raw.bookId !== 'string' || !raw.bookId.trim() ||
+    typeof raw.editionId !== 'string' || !raw.editionId.trim() ||
+    !Number.isInteger(raw.chapter) || (raw.chapter ?? 0) < 1 ||
+    !Number.isInteger(raw.verse) || (raw.verse ?? 0) < 1
+  ) return null;
+  return {
+    bookId: raw.bookId.trim(),
+    chapter: raw.chapter as number,
+    verse: raw.verse as number,
+    editionId: raw.editionId.trim(),
+  };
+}
+
+export function loadChapterAudioPosition(): ChapterAudioPosition | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(AUDIO_POSITION_STORAGE_KEY);
+    return raw ? sanitizeChapterAudioPosition(JSON.parse(raw)) : null;
+  } catch { return null; }
+}
+
+export function persistChapterAudioPosition(
+  position: ChapterAudioPosition | null,
+): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const clean = sanitizeChapterAudioPosition(position);
+    if (clean) {
+      window.localStorage.setItem(AUDIO_POSITION_STORAGE_KEY, JSON.stringify(clean));
+    } else {
+      window.localStorage.removeItem(AUDIO_POSITION_STORAGE_KEY);
+    }
+  } catch {
+    // Falha silenciosa em modo privado / armazenamento cheio.
+  }
+}
+
+export function audioPositionMatches(
+  position: ChapterAudioPosition | null,
+  bookId: string,
+  chapter: number,
+  editionId: string,
+): boolean {
+  return position !== null && position.bookId === bookId &&
+    position.chapter === chapter && position.editionId === editionId;
+}
+
 export function listPortugueseVoices(): SpeechSynthesisVoice[] {
   if (!isChapterSpeechSupported()) return [];
   try {
@@ -148,6 +212,8 @@ export interface AudioBookRef {
 export interface AudioChapterTarget {
   bookId: string;
   chapter: number;
+  /** Versículo de retomada; ausente = primeiro do capítulo. */
+  verse?: number;
 }
 
 /**
