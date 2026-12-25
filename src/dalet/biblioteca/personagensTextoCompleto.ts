@@ -2,7 +2,7 @@
  * Personagens da Bíblia em texto completo (25 dez 2026, LOCAL).
  *
  * Registro leve: metadados das leituras completas de Abraão,
- * Jacó, José do Egito e Moisés. O texto de cada um mora em
+ * Jacó, José do Egito, Moisés, Elias, Isaías, Jeremias e Daniel. O texto de cada um mora em
  * arquivo próprio (./personagens-completos/*.ts) e só baixa ao
  * abrir a leitura. Importar este registro NÃO baixa texto nenhum.
  *
@@ -69,6 +69,38 @@ export const PERSONAGENS_TEXTO_COMPLETO_METAS: PersonagemTextoCompletoMeta[] = [
     credito:
       'Estudo nosso a partir de Êxodo a Deuteronômio e das demais passagens citadas em cada parte. Egito, Midiã, deserto, aliança e tabernáculo são apresentados com o relato bíblico à frente; rota e datas discutidas são ditas como discutidas.',
   },
+  {
+    fonteId: 'elias',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 2850,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de 1 Reis 17–2 Reis 2 e das demais passagens citadas em cada parte. Reino do Norte, Baal, Fenícia e cultura da época são apresentados separados do relato bíblico; localizações e tradições discutidas são ditas como discutidas.',
+  },
+  {
+    fonteId: 'isaias',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 2731,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de Isaías e das demais passagens citadas em cada parte. Judá, Assíria e Babilônia no horizonte do livro são apresentados separados do relato bíblico; autoria e tradição da morte são ditas como discussão e tradição.',
+  },
+  {
+    fonteId: 'jeremias',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 2783,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de Jeremias, Lamentações e das demais passagens citadas em cada parte. Judá entre Egito e Babilônia é apresentado separado do relato bíblico; datas convencionais e tradições são ditas como tais.',
+  },
+  {
+    fonteId: 'daniel',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 2771,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de Daniel e das demais passagens citadas em cada parte. Babilônia e Pérsia são apresentadas separadas do relato bíblico; data, autoria e identificações discutidas são ditas como discutidas.',
+  },
 ];
 
 export function metaTextoCompletoPersonagem(
@@ -99,6 +131,14 @@ export async function carregarTextoCompletoPersonagem(
       return (await import('./personagens-completos/joseEgito')).default;
     case 'moises':
       return (await import('./personagens-completos/moises')).default;
+    case 'elias':
+      return (await import('./personagens-completos/elias')).default;
+    case 'isaias':
+      return (await import('./personagens-completos/isaias')).default;
+    case 'jeremias':
+      return (await import('./personagens-completos/jeremias')).default;
+    case 'daniel':
+      return (await import('./personagens-completos/daniel')).default;
     default:
       return null;
   }
