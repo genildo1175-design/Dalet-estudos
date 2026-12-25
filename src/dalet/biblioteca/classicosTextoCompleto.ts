@@ -8,7 +8,8 @@
  * Importar este registro NÃO baixa texto nenhum.
  *
  * Cobertura honesta: Andrew Murray, "Abide in Christ" (1882),
- * obra completa, as 31 meditações; D. L. Moody, os quatro
+ * obra completa, as 31 meditações, e a Lição XXI de "With
+ * Christ in the School of Prayer" (1885) completa; D. L. Moody, os quatro
  * textos da prateleira completos — os dois de "Short Talks"
  * (1900), "Stones to Be Rolled Away" (1877) e "What Must
  * I Do?" (1877); Jonathan Edwards, "Pecadores nas mãos de um
@@ -81,6 +82,14 @@ export const CLASSICOS_TEXTO_COMPLETO_METAS: ClassicoTextoCompletoMeta[] = [
     selo: 'Tradução por IA · não revisada',
     credito:
       'Andrew Murray (1828–1917), “Abide in Christ: Thoughts on the Blessed Life of Fellowship with the Son of God” (1882), edição Fleming H. Revell, 1895. Original em domínio público, texto via Internet Archive. Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada. Murray escreve na tradição devocional reformada de santidade: a vida cristã como permanência e entrega total a Cristo.',
+  },
+  {
+    fonteId: 'murray-escola-oracao',
+    cobertura: 'Texto completo · Lição XXI (1885)',
+    palavras: 2616,
+    selo: 'Tradução por IA · não revisada',
+    credito:
+      'Andrew Murray (1828–1917), “If ye abide in me; or, The All-Inclusive Condition”, Lição XXI de “With Christ in the School of Prayer” (1885), edição Fleming H. Revell, sobre João 15:7, incluindo a oração final e a nota da lição. Original em domínio público, texto via CCEL (Christian Classics Ethereal Library). Tradução nossa a partir do original inglês; nenhuma tradução portuguesa moderna foi consultada.',
   },
   {
     fonteId: 'moody-bencao-perdao',
@@ -256,6 +265,7 @@ const CARREGADORES: Record<
   () => Promise<{ default: ClassicoTextoCompleto }>
 > = {
   'murray-permanecer-cristo': () => import('./classicos/murrayPermanecer'),
+  'murray-escola-oracao': () => import('./classicos/murrayEscolaOracao'),
   'moody-bencao-perdao': () => import('./classicos/moodyBencaoPerdao'),
   'moody-sete-andares': () => import('./classicos/moodySeteAndares'),
   'moody-pedra-removida': () => import('./classicos/moodyPedrasRemovidas'),
