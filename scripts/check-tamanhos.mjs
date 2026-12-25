@@ -27,7 +27,7 @@ const TETOS = [
 ];
 const TETO_MAIOR_JS = [1_100_000, 300_000];
 // Teto total subiu de 9,50 para 9,55 MB em 24 dez 2026 e para
-// 9,65, para 9,75 e para 9,85, para 9,95, para 10,05, para 10,15 e para 10,25 MB em 25 dez 2026 (decisões registradas no
+// 9,65, para 9,75 e para 9,85, para 9,95, para 10,05, para 10,15, para 10,25 e para 10,35 MB em 25 dez 2026 (decisões registradas no
 // CONTINUIDADE.md): textos completos são pedaços preguiçosos
 // que só baixam ao abrir a leitura — Lição XXI de Murray e os
 // vinte e oito Personagens (Abraão, Jacó, José, Moisés, Elias, Isaías,
@@ -35,7 +35,7 @@ const TETO_MAIOR_JS = [1_100_000, 300_000];
 // Arão, Esdras, Caifás, Zacarias, Débora, Gideão, Sansão, Samuel,
 // Pedro, João, Tiago, Paulo, Estêvão, Barnabé e Timóteo); entrada e
 // inicialização não mudam.
-const TETO_TOTAL_JS = 10_250_000;
+const TETO_TOTAL_JS = 10_350_000;
 
 const arquivos = readdirSync('dist/assets');
 const kb = (bytes) => `${(bytes / 1000).toFixed(1)} KB`;
