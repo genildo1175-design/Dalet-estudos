@@ -14,10 +14,10 @@
  *   música e tela só entram no aparelho quando a pessoa abre.
  * - Demais arquivos do próprio site (capas, músicas, ícones) e
  *   fontes: mostra o guardado e atualiza por trás.
- * - Texto bíblico e dados de leitura (Supabase, só leitura, GET):
- *   rede primeiro; sem rede, vale a última cópia do que já foi
- *   aberto (capítulo lido continua legível sem internet). O que
- *   nunca foi aberto não existe no aparelho — a tela avisa.
+ * - Texto bíblico já aberto (tabelas de versículos): cópia
+ *   guardada na hora, atualizada por trás — retomar a leitura
+ *   não espera a rede. Demais dados de leitura: rede primeiro;
+ *   sem rede, vale a última cópia do que já foi aberto.
  * - IA e serviços do servidor (/api/): só com internet, nunca
  *   guardados. Pedido que não é leitura (POST etc.) e pedido de
  *   pedaço de áudio (Range) passam direto, sem cache.
@@ -131,14 +131,14 @@ async function redePrimeiro(evento, cacheNome, teto) {
   }
 }
 
-async function guardadoPrimeiro(evento, atualizarPorTras) {
+async function guardadoPrimeiro(evento, atualizarPorTras, cacheNome = CACHE_RECURSOS, teto = TETO_RECURSOS, falharSemCopia = false) {
   const guardado = await caches.match(evento.request, { ignoreVary: true });
   // Arquivo com nome de versão já guardado: nem vai à rede.
   if (guardado && !atualizarPorTras) return guardado;
   const daRede = fetch(evento.request)
     .then((resposta) => {
       if (resposta.ok || resposta.type === 'opaque') {
-        evento.waitUntil(guardar(CACHE_RECURSOS, evento.request, resposta, TETO_RECURSOS));
+        evento.waitUntil(guardar(cacheNome, evento.request, resposta, teto));
       }
       return resposta;
     })
@@ -152,6 +152,8 @@ async function guardadoPrimeiro(evento, atualizarPorTras) {
   }
   const resposta = await daRede;
   if (resposta) return resposta;
+  // Dado nunca aberto sem internet: falha honesta, nada inventado.
+  if (falharSemCopia) throw new Error('sem internet e sem cópia guardada');
   return new Response('', { status: 504 });
 }
 
@@ -171,10 +173,14 @@ self.addEventListener('fetch', (evento) => {
   // IA e serviços do servidor: só com internet, nunca guardados.
   if (mesmoSite && url.pathname.startsWith('/api/')) return;
 
-  // Texto bíblico e dados de leitura: rede primeiro, cópia do que
-  // já foi aberto quando não há internet.
+  // Texto bíblico já aberto: guardado na hora, rede só atualiza
+  // por trás. Demais dados: rede primeiro, cópia sem internet.
   if (url.pathname.includes('/rest/v1/')) {
-    evento.respondWith(redePrimeiro(evento, CACHE_DADOS, TETO_DADOS));
+    if (/\/rest\/v1\/verses(?:_cvc)?$/.test(url.pathname)) {
+      evento.respondWith(guardadoPrimeiro(evento, true, CACHE_DADOS, TETO_DADOS, true));
+    } else {
+      evento.respondWith(redePrimeiro(evento, CACHE_DADOS, TETO_DADOS));
+    }
     return;
   }
 

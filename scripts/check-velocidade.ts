@@ -10,12 +10,13 @@
  * - versículo único sem baixar o capítulo inteiro, reaproveitando
  *   o capítulo já em mãos e sem guardar texto velho;
  * - vitrine do Descobrir com validade curta de 5 minutos;
- * - barra de anotações, seletor de livros e história da Palavra
- *   de hoje sob demanda, com pré-carga em tempo ocioso;
- * - próximo capítulo em tempo ocioso, nunca com economia de dados;
+ * - barra de anotações, seletor de livros, quiz e história da
+ *   Palavra de hoje só sob demanda — nada em tempo ocioso;
+ * - marcadores do Leitor pelo índice leve, sem baixar comentários;
+ * - capítulo já lido guardado no aparelho, retomada sem rede;
  * - rolagem das revistas sem redesenho por fração invisível.
  */
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 
 // Aparelho falso antes de importar os serviços.
 const sessionStore = new Map<string, string>();
@@ -96,7 +97,7 @@ check(
     !inicio.includes("import DailyWordStory from"),
 );
 check(
-  'barra de anotações sob demanda com pré-carga ociosa',
+  'barra de anotações sob demanda, só ao entrar no modo',
   leitor.includes("const carregarBarraAnotacoes = () =>") &&
     leitor.includes('const ReaderAnnotationBar = lazy(') &&
     !leitor.includes("import { ReaderAnnotationBar }") &&
@@ -115,13 +116,73 @@ check(
     !leitor.includes("import('../nomes/nomesData')") &&
     !leitor.includes('carregarNomeVerbeteSheet().catch'),
 );
+// Só o acionado carrega (24 dez 2026): nenhuma pré-carga ociosa
+// em tela nenhuma — quiz, seletor, barra, painéis e próximo
+// capítulo esperam o toque/aproximação.
+const arquivosSrc = readdirSync('src', { recursive: true })
+  .filter((nome) => /\.(ts|tsx)$/.test(String(nome)))
+  .map((nome) => read(`src/${nome}`))
+  .join('\n');
 check(
-  'próximo capítulo em tempo ocioso, nunca com economia de dados',
-  leitor.includes('Próximo capítulo em tempo ocioso') &&
-    leitor.includes('agendarOcioso') &&
-    leitor.includes('saveData') &&
-    leitor.includes('getChapterVerses(proximo.bookId, proximo.chapter, selectedEditionId)'),
+  'nenhuma pré-carga em tempo ocioso no aplicativo',
+  !arquivosSrc.includes('requestIdleCallback') &&
+    !arquivosSrc.includes('agendarOcioso'),
 );
+check(
+  'marcadores do Leitor pelo índice leve, sem baixar comentários',
+  leitor.includes("from '../data/marcadoresLeitorIndice'") &&
+    !leitor.includes("import('../data/classicCommentary')") &&
+    !leitor.includes("import('../data/classicSermonsStudies')") &&
+    !leitor.includes("import('../data/verseScopePilots')"),
+);
+check(
+  'capítulo guardado no aparelho e texto bíblico sem esperar rede',
+  textoBiblico.includes('window.localStorage?.getItem(CHAPTER_CACHE_KEY)') &&
+    read('public/sw.js').includes('verses(?:_cvc)?'),
+);
+
+// Equivalência do índice leve de marcadores com as bases completas.
+const { marcadoresCapituloLeitor } = await import(
+  '../src/dalet/data/marcadoresLeitorIndice'
+);
+const { CLASSIC_COMMENTARY_SECTIONS } = await import(
+  '../src/dalet/data/classicCommentary'
+);
+const { CLASSIC_SERMON_OUTLINES, CLASSIC_STUDIES } = await import(
+  '../src/dalet/data/classicSermonsStudies'
+);
+const { VERSE_SCOPE_PILOTS } = await import(
+  '../src/dalet/data/verseScopePilots'
+);
+const { normalizarBookIdCanonico } = await import('../src/dalet/core/destinos');
+let indiceEquivalente = true;
+for (const secao of CLASSIC_COMMENTARY_SECTIONS) {
+  const marcadores = marcadoresCapituloLeitor(
+    normalizarBookIdCanonico(secao.bookId),
+    secao.chapter,
+  );
+  for (let verso = secao.verseStart; verso <= secao.verseEnd; verso += 1) {
+    if (!marcadores.extra.has(verso)) indiceEquivalente = false;
+  }
+}
+for (const item of [...CLASSIC_SERMON_OUTLINES, ...CLASSIC_STUDIES]) {
+  const marcadores = marcadoresCapituloLeitor(
+    normalizarBookIdCanonico(item.bookId),
+    item.chapter,
+  );
+  if (!marcadores.extra.has(item.verse) || !marcadores.vivo.has(item.verse)) {
+    indiceEquivalente = false;
+  }
+}
+for (const chave of Object.keys(VERSE_SCOPE_PILOTS)) {
+  const [bookId, chapter, verse] = chave.split(':');
+  const marcadores = marcadoresCapituloLeitor(
+    normalizarBookIdCanonico(bookId),
+    Number(chapter),
+  );
+  if (!marcadores.escopo.has(Number(verse))) indiceEquivalente = false;
+}
+check('índice leve de marcadores equivalente às bases', indiceEquivalente);
 
 // --- Pedidos ao banco ---
 check(
@@ -135,7 +196,7 @@ check(
 check(
   'capítulo já em mãos é reaproveitado no versículo único',
   textoBiblico.includes('this.memoryCache.has(cacheKey)') &&
-    textoBiblico.includes('readSessionChapter(cacheKey)'),
+    textoBiblico.includes('readStoredChapter(cacheKey)'),
 );
 check(
   'vitrine do Descobrir com validade curta de 5 minutos',
