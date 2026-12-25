@@ -95,7 +95,8 @@ export const LIVROS_COM_RESUMO_COMPLETO = ['gen', 'joa', 'rom'];
  */
 const LIVROS_COM_ARTE_PROPRIA = new Set([
   'gen', 'exo', 'lev', 'num', 'deu', 'jos', 'jui', 'rut',
-  '1sa', '2sa', '1re',
+  '1sa', '2sa', '1re', '2re', '1cr', '2cr', 'esd', 'nee',
+  'est', 'jo', 'sal', 'pro', 'ecl', 'can',
 ]);
 
 export function chaveArteLivro(categoriaId: string, livroId?: string): string {
