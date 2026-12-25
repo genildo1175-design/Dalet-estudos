@@ -764,6 +764,38 @@ afirmar(
   afirmar(artesVistas.size === 11, 'leva 5: onze livros, onze artes distintas');
 }
 
+// Livros da Bíblia, leva 6 (Tito a Apocalipse): fecha os 66,
+// uma arte própria distinta por livro (25 dez 2026).
+{
+  const livrosLeva6: Array<[string, string]> = [
+    ['tit', 'cartas-paulinas'], ['flm', 'cartas-paulinas'],
+    ['heb', 'cartas-gerais'], ['tia', 'cartas-gerais'],
+    ['1pe', 'cartas-gerais'], ['2pe', 'cartas-gerais'],
+    ['1jo', 'cartas-gerais'], ['2jo', 'cartas-gerais'],
+    ['3jo', 'cartas-gerais'], ['jud', 'cartas-gerais'],
+    ['apo', 'apocaliptico'],
+  ];
+  const fonteImagensLivros = readFileSync(
+    new URL('../src/dalet/biblioteca/bibliotecaCapasImagens.ts', import.meta.url),
+    'utf8',
+  );
+  const artesVistas = new Set<string>();
+  for (const [id, categoria] of livrosLeva6) {
+    const arte = arteDaChave(chaveArteLivro(categoria, id));
+    afirmar(Boolean(arte), `capa própria do livro existe: ${id}`);
+    afirmar(arte!.id === `livro-${id}` && arte!.origem === 'gerada', `arte do livro é a dele: ${id}`);
+    afirmar(!artesVistas.has(arte!.id), `sem repetição na leva 6: ${id}`);
+    artesVistas.add(arte!.id);
+    afirmar(fonteImagensLivros.includes(`livros/livro-${id}-v1.webp`), `arquivo dele: ${id}`);
+    const bytes = readFileSync(new URL(`../src/assets/images/livros/livro-${id}-v1.webp`, import.meta.url)).length;
+    afirmar(bytes > 0 && bytes < 160_000, `imagem leve: ${id} (${bytes} bytes)`);
+  }
+  afirmar(artesVistas.size === 11, 'leva 6: onze livros, onze artes distintas');
+  const todos66 = ['gen','exo','lev','num','deu','jos','jui','rut','1sa','2sa','1re','2re','1cr','2cr','esd','nee','est','jo','sal','pro','ecl','can','isa','jer','lam','eze','dan','ose','joe','amo','oba','jon','miq','nau','hab','sof','age','zac','mal','mat','mar','luc','joa','ato','rom','1co','2co','gal','efe','fil','col','1te','2te','1ti','2ti','tit','flm','heb','tia','1pe','2pe','1jo','2jo','3jo','jud','apo'];
+  const artes66 = new Set(todos66.map((id) => arteDaChave(chaveArteLivro('cartas-gerais', id))!.id));
+  afirmar(todos66.length === 66 && artes66.size === 66, '66 livros, 66 artes distintas');
+}
+
 // Rodapé de capa sem licença duplicada: o crédito exibido traz a
 // licença uma vez só, em todas as artes do acervo, e nenhuma tela
 // da Biblioteca acrescenta `licenca` por cima do crédito.
