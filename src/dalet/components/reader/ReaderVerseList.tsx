@@ -85,6 +85,7 @@ interface ReaderVerseRowHandlers {
   toggleFavorite: (verse: ReaderVerse) => void;
   verseNumberClick: (verseNumber: number) => void;
   openVerseNote: (verseNumber: number) => void;
+  startAudioFromVerse: (verseNumber: number) => void;
   openPanelTab: ReaderVerseListProps['openPanelTab'];
   openWordStudy: ReaderVerseListProps['openWordStudy'];
   /** Prévia do número Strong (mouse sobre o número, só computador). */
@@ -197,6 +198,8 @@ export interface ReaderVerseListProps {
   openPanelTab: (tab: 'contexto' | 'salvos' | 'historico', options?: { focusNote?: boolean }) => void;
   /** Lápis da barrinha: abre o editor completo do Caderno neste versículo. */
   openVerseNote: (verseNumber: number) => void;
+  /** Ouvir daqui: narração começa neste versículo (24 dez 2026). */
+  handleStartAudioFromVerse: (verseNumber: number) => void;
   openWordStudy: (rawWord: string, verseNumber: number, verseText: string, initialStrongCode?: string, wordContentIndex?: number | null, origemToque?: 'palavra' | 'numero-strong') => void;
   selectedVerseNumber: number | null;
   setReloadToken: Dispatch<SetStateAction<number>>;
@@ -279,6 +282,7 @@ export function ReaderVerseList({
   notesByKey,
   openPanelTab,
   openVerseNote,
+  handleStartAudioFromVerse,
   openWordStudy,
   selectedVerseNumber,
   setReloadToken,
@@ -489,6 +493,7 @@ export function ReaderVerseList({
     handleVerseNumberClick,
     openPanelTab,
     openVerseNote,
+    handleStartAudioFromVerse,
     openWordStudy,
   });
   latestHandlersRef.current = {
@@ -503,6 +508,7 @@ export function ReaderVerseList({
     handleVerseNumberClick,
     openPanelTab,
     openVerseNote,
+    handleStartAudioFromVerse,
     openWordStudy,
   };
   const rowHandlers = useMemo<ReaderVerseRowHandlers>(
@@ -527,6 +533,8 @@ export function ReaderVerseList({
         latestHandlersRef.current.handleToggleFavorite(verse),
       verseNumberClick: (verseNumber) =>
         latestHandlersRef.current.handleVerseNumberClick(verseNumber),
+      startAudioFromVerse: (verseNumber) =>
+        latestHandlersRef.current.handleStartAudioFromVerse(verseNumber),
       openPanelTab: (tab, options) =>
         latestHandlersRef.current.openPanelTab(tab, options),
       openVerseNote: (verseNumber) =>
@@ -1498,6 +1506,18 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
             >
               <DaletIcon name="pencil" size={15} />
               <span>Anotar</span>
+            </button>
+
+
+            <button
+              type="button"
+              onClick={() => handlers.startAudioFromVerse(verse.number)}
+              aria-label={`Ouvir a partir do versículo ${verse.number}`}
+              title="Ouvir daqui"
+              className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full px-2 text-xs font-semibold text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+            >
+              <DaletIcon name="volume" size={15} />
+              <span>Ouvir daqui</span>
             </button>
 
             {!modoSimples && (
