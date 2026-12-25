@@ -14,4 +14,8 @@ check('profetas dia do Senhor',mod.includes('esc-profetas')&&mod.includes('dia d
 check('Isaías novos céus',mod.includes('esc-isaias')&&mod.includes('novos céus e nova terra'));
 check('Jeremias Ezequiel',mod.includes('esc-jeremias-ezequiel')&&mod.includes('ossos secos'));
 check('menores Zacarias Malaquias',mod.includes('esc-menores')&&mod.includes('esc-zacarias-malaquias')&&mod.includes('sol da justiça'));
-console.log(`Escatologia lotes 1-2 conferida: ${n} verificações.`);
+for(let i=1;i<=12;i++)check('Daniel capítulo '+i,mod.includes(`esc-daniel-${i}`)&&mod.includes(`Daniel ${i}:`));
+check('setenta semanas interpretações',mod.includes('setenta semanas')&&mod.includes('sem harmonização silenciosa'));
+check('Filho do homem e ressurreição',mod.includes('Filho do homem')&&mod.includes('ressuscitam'));
+check('impérios declarados',mod.includes('Média-Pérsia e Grécia são nomeadas'));
+console.log(`Escatologia lotes 1-3 conferida: ${n} verificações.`);
