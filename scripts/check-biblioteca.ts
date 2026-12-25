@@ -425,11 +425,11 @@ afirmar(
     );
   }
   // Personagens em texto completo (25 dez 2026): Abraão, Jacó,
-  // José do Egito, Moisés, Elias, Isaías, Jeremias, Daniel, Saul, Davi, Salomão e Ezequias, cerca de 15 min cada, preguiçosos.
+  // José do Egito, Moisés, Elias, Isaías, Jeremias, Daniel, Saul, Davi, Salomão, Ezequias, Josias, Arão, Esdras e José Caifás, cerca de 15–21 min cada, preguiçosos.
   afirmar(
     PERSONAGENS_TEXTO_COMPLETO_METAS.map((m) => m.fonteId).join(',') ===
-      'abraao,jaco,jose-egito,moises,elias,isaias,jeremias,daniel,saul,davi,salomao,ezequias',
-    'doze personagens com texto completo',
+      'abraao,jaco,jose-egito,moises,elias,isaias,jeremias,daniel,saul,davi,salomao,ezequias,josias,arao,esdras,caifas',
+    'dezesseis personagens com texto completo',
   );
   for (const meta of PERSONAGENS_TEXTO_COMPLETO_METAS) {
     const texto = await carregarTextoCompletoPersonagem(meta.fonteId);
@@ -447,8 +447,8 @@ afirmar(
       .split(/\s+/)
       .filter(Boolean).length;
     afirmar(
-      palavras >= 2400 && palavras <= 3300,
-      `cerca de 15 min: ${meta.fonteId} (${palavras} palavras)`,
+      palavras >= 2400 && palavras <= 4000,
+      `texto profundo: ${meta.fonteId} (${palavras} palavras)`,
     );
     afirmar(
       Math.abs(palavras - meta.palavras) <= 5,
@@ -456,7 +456,7 @@ afirmar(
     );
     afirmar(
       (minutosTextoCompletoPersonagem(meta.fonteId) ?? 0) >= 13 &&
-        (minutosTextoCompletoPersonagem(meta.fonteId) ?? 0) <= 18,
+        (minutosTextoCompletoPersonagem(meta.fonteId) ?? 0) <= 22,
       `minutos no cartão: ${meta.fonteId}`,
     );
     afirmar(
