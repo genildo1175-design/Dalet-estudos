@@ -9741,3 +9741,15 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Arquivos:** novos `src/dalet/biblioteca/personagens-completos/{paulo,estevao,barnabe,timoteo}.ts`; alterados `personagensTextoCompleto.ts`, `scripts/check-biblioteca.ts`, `scripts/check-tamanhos.mjs` e este registro. Sem imagem/áudio novo.
 - Leitura, abas e voz nos aparelhos de Genildo não testadas: teste dele.
 - App: https://dalet-estudos.vercel.app/
+
+## Personagens: Sara, Rute, Ester e Maria de Nazaré em texto completo — publicado (25 dez 2026)
+
+- Genildo pediu em 25 dez 2026 às 09:06 -03, com print do celular, continuar o mesmo processo com os personagens do print: Sara (Sarai), Rute (a Moabita), Ester (Hadassa) e Maria de Nazaré. Preparado localmente sobre a `main` publicada `ef03f38` (reconferida sem mudança) e **publicado com aprovação de Genildo às 09:14 -03**; textos pelo GitHub e deploy manual na Vercel.
+- **Os quatro textos**, mesmo padrão extremamente profundo das levas anteriores, selo "Estudo gerado por IA · não revisado", resumo como aba Resumo e texto completo ao lado, cada um só baixando ao abrir a leitura: Sara (14 partes, 28 parágrafos, 3.427 palavras, cerca de 19 min, 33 referências); Rute (14/28, 3.754, cerca de 21 min, 53); Ester (14/28, 3.683, cerca de 20 min, 26); Maria de Nazaré (14/28, 3.576, cerca de 20 min, 41). Com isso, 32 dos 43 personagens ficam completos.
+- **Honestidade editorial:** fato bíblico separado de cultura da época (mundo seminômade, esterilidade e honra; Moabe, viúvas, respigo, levirato e resgatador; corte persa, diáspora e Purim; Galileia, noivado, honra e pureza); debates declarados — cronologia e idades de Sara sem data absoluta, data e autoria de Rute, historicidade de Ester, Assuero, ausência do nome de Deus no texto hebraico e acréscimos gregos; tradições e doutrinas posteriores sobre Maria apresentadas como tradição posterior, nunca como texto bíblico, sem polêmica denominacional.
+- **Imagens:** atuais mantidas, rostos inteiros conferidos visualmente, nenhum binário novo. Ressalva: a arte de Rute é a das mulheres da genealogia de Jesus, com quatro mulheres e Rute com o feixe de cevada; a de Sara mostra Abraão e Sara sob as estrelas; a de Maria, José e Maria com o menino em Belém.
+- **Teto de tamanho (decisão registrada):** teto total de JS sobe de 10,25 para 10,35 MB (textos preguiçosos; total medido 10.213,5 KB; entrada segue 164,2 KB).
+- **Verificação:** `check-biblioteca` 1.075, `tsc`, build (quatro pedaços preguiçosos novos no `dist`) e tamanhos verdes. As duas provas antigas quebradas na `main` (capas versionadas da Linha do Tempo e pré-carga removida) seguem fora da etapa, sem correção, aguardando decisão dele.
+- **Arquivos:** novos `src/dalet/biblioteca/personagens-completos/{sara,rute,ester,mariaNazare}.ts`; alterados `personagensTextoCompleto.ts`, `scripts/check-biblioteca.ts`, `scripts/check-tamanhos.mjs` e este registro. Sem imagem/áudio novo.
+- Leitura, abas e voz nos aparelhos de Genildo não testadas: teste dele.
+- App: https://dalet-estudos.vercel.app/
