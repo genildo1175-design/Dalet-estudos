@@ -6,7 +6,9 @@
  * Saul, Davi, Salomão, Ezequias, Josias, Arão, Esdras, José Caifás,
  * Zacarias (pai de João Batista), Débora, Gideão, Sansão, Samuel,
  * Simão Pedro, João e Tiago (filhos de Zebedeu), Paulo de Tarso,
- * Estêvão, Barnabé, Timóteo, Sara, Rute, Ester e Maria de Nazaré. O texto de cada um mora em
+ * Estêvão, Barnabé, Timóteo, Sara, Rute, Ester, Maria de Nazaré,
+ * Maria Madalena, Priscila, Faraó do Êxodo, Nabucodonosor II,
+ * Ciro II, Pôncio Pilatos, Herodes Antipas e Neemias. O texto de cada um mora em
  * arquivo próprio (./personagens-completos/*.ts) e só baixa ao
  * abrir a leitura. Importar este registro NÃO baixa texto nenhum.
  *
@@ -297,6 +299,70 @@ export const PERSONAGENS_TEXTO_COMPLETO_METAS: PersonagemTextoCompletoMeta[] = [
     credito:
       'Estudo nosso a partir dos Evangelhos, Atos 1 e das demais passagens citadas em cada parte. Galileia, noivado, honra e pureza são apresentados separados do relato bíblico; tradições e doutrinas posteriores sobre Maria são ditas como tradição posterior, não como texto bíblico.',
   },
+  {
+    fonteId: 'maria-madalena',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3467,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir dos Evangelhos e das demais passagens citadas em cada parte. Galileia, mulheres seguidoras e sepultamento são apresentados separados do relato bíblico; a confusão com a pecadora de Lucas 7 e com Maria de Betânia, o título de apóstola dos apóstolos e as tradições da França e de Éfeso são ditos como tradição posterior.',
+  },
+  {
+    fonteId: 'priscila',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3524,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de Atos, das cartas de Paulo e das demais passagens citadas em cada parte. Diáspora judaica, ofício das tendas, hospitalidade e igreja em casa são apresentados separados do relato bíblico; a autoria da carta aos Hebreus e as tradições de martírio são ditas como hipótese e tradição.',
+  },
+  {
+    fonteId: 'farao-exodo',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3831,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de Êxodo e das demais passagens citadas em cada parte. Egito, corveia, tijolos, Delta e carros de guerra são apresentados separados do relato bíblico; o texto não dá nome ao faraó, e identidade, datas e silêncio das fontes egípcias são ditos como debate.',
+  },
+  {
+    fonteId: 'nabucodonosor',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3712,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de 2 Reis, Jeremias, Daniel e das demais passagens citadas em cada parte, com a crônica babilônica e as inscrições declaradas como fonte histórica. Babilônia, deportações e construções são apresentadas separadas do relato bíblico; jardins suspensos e loucura do rei são ditos como debate.',
+  },
+  {
+    fonteId: 'ciro',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3898,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de Esdras, Isaías, Daniel e das demais passagens citadas em cada parte, com o cilindro de Ciro e a crônica de Nabonido declarados como fonte histórica. Pérsia, queda da Babilônia e retorno são apresentados separados do relato bíblico; o debate sobre Isaías 40–55 é dito como debate.',
+  },
+  {
+    fonteId: 'pilatos',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3633,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir dos Evangelhos e das demais passagens citadas em cada parte, com Josefo, Fílon, Tácito e a pedra de Cesareia declarados como fonte histórica. Judeia sob prefeito romano é apresentada separada do relato bíblico; divergências dos evangelhos e tradições posteriores são ditas como tais.',
+  },
+  {
+    fonteId: 'herodes-antipas',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3616,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir dos Evangelhos e das demais passagens citadas em cada parte, com Josefo declarado como fonte histórica. Galileia e Pereia sob tetrarca cliente de Roma são apresentadas separadas do relato bíblico; divergências entre evangelhos e Josefo são ditas como divergências.',
+  },
+  {
+    fonteId: 'neemias',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3780,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de Neemias e das demais passagens citadas em cada parte, com os papiros de Elefantina declarados como fonte histórica. Judá sob a Pérsia, muros e aliança são apresentados separados do relato bíblico; a cronologia de Esdras e Neemias é dita como debate.',
+  },
 ];
 
 export function metaTextoCompletoPersonagem(
@@ -383,6 +449,22 @@ export async function carregarTextoCompletoPersonagem(
       return (await import('./personagens-completos/ester')).default;
     case 'maria-nazare':
       return (await import('./personagens-completos/mariaNazare')).default;
+    case 'maria-madalena':
+      return (await import('./personagens-completos/mariaMadalena')).default;
+    case 'priscila':
+      return (await import('./personagens-completos/priscila')).default;
+    case 'farao-exodo':
+      return (await import('./personagens-completos/faraoExodo')).default;
+    case 'nabucodonosor':
+      return (await import('./personagens-completos/nabucodonosor')).default;
+    case 'ciro':
+      return (await import('./personagens-completos/ciro')).default;
+    case 'pilatos':
+      return (await import('./personagens-completos/pilatos')).default;
+    case 'herodes-antipas':
+      return (await import('./personagens-completos/herodesAntipas')).default;
+    case 'neemias':
+      return (await import('./personagens-completos/neemias')).default;
     default:
       return null;
   }
