@@ -3,7 +3,8 @@
  *
  * Registro leve: metadados das leituras completas de Abraão,
  * Jacó, José do Egito, Moisés, Elias, Isaías, Jeremias, Daniel,
- * Saul, Davi, Salomão, Ezequias, Josias, Arão, Esdras e José Caifás. O texto de cada um mora em
+ * Saul, Davi, Salomão, Ezequias, Josias, Arão, Esdras, José Caifás,
+ * Zacarias (pai de João Batista), Débora, Gideão e Sansão. O texto de cada um mora em
  * arquivo próprio (./personagens-completos/*.ts) e só baixa ao
  * abrir a leitura. Importar este registro NÃO baixa texto nenhum.
  *
@@ -166,6 +167,38 @@ export const PERSONAGENS_TEXTO_COMPLETO_METAS: PersonagemTextoCompletoMeta[] = [
     credito:
       'Estudo nosso a partir dos Evangelhos, Atos e das demais passagens citadas em cada parte, com Josefo declarado como fonte histórica. Segundo Templo, saduceus, Sinédrio e Roma são apresentados separados do relato bíblico; divergências e identificações debatidas são ditas como tais.',
   },
+  {
+    fonteId: 'zacarias-sacerdote',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3465,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de Lucas 1 e das demais passagens citadas em cada parte. Turnos sacerdotais, Segundo Templo e expectativa messiânica são apresentados separados do relato bíblico; tradições posteriores e a identificação de Mateus 23:35 são ditas como tradição e debate.',
+  },
+  {
+    fonteId: 'debora',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3598,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de Juízes 4–5 e das demais passagens citadas em cada parte. Israel tribal e Canaã são apresentados separados do relato bíblico; cronologia, localizações e autoria/data do cântico são ditas como debate.',
+  },
+  {
+    fonteId: 'gideao',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3843,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de Juízes 6–9 e das demais passagens citadas em cada parte. Tribos, midianitas e culto local são apresentados separados do relato bíblico; cronologia, localizações e números são ditos como debate.',
+  },
+  {
+    fonteId: 'sansao',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3852,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de Juízes 13–16 e das demais passagens citadas em cada parte. Filisteus, Pentápolis, Dã, Sefelá e nazireado são apresentados separados do relato bíblico; cronologia, localizações e números são ditos como debate.',
+  },
 ];
 
 export function metaTextoCompletoPersonagem(
@@ -220,6 +253,14 @@ export async function carregarTextoCompletoPersonagem(
       return (await import('./personagens-completos/esdras')).default;
     case 'caifas':
       return (await import('./personagens-completos/caifas')).default;
+    case 'zacarias-sacerdote':
+      return (await import('./personagens-completos/zacariasPaiJoao')).default;
+    case 'debora':
+      return (await import('./personagens-completos/debora')).default;
+    case 'gideao':
+      return (await import('./personagens-completos/gideao')).default;
+    case 'sansao':
+      return (await import('./personagens-completos/sansao')).default;
     default:
       return null;
   }
