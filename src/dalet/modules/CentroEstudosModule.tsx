@@ -10,6 +10,8 @@ const HebraicoIntrodutorio = lazy(() => import('../centro/HebraicoIntrodutorio')
 const GregoIntrodutorio = lazy(() => import('../centro/GregoIntrodutorio'));
 // Biblioteca acadêmica: idem, só baixa ao abrir o catálogo.
 const BibliotecaAcademica = lazy(() => import('../centro/BibliotecaAcademica'));
+// Revista Dalet — Línguas Bíblicas: idem, só baixa ao abrir a edição.
+const RevistaLinguas = lazy(() => import('../centro/RevistaLinguas'));
 
 /**
  * Centro de Estudos — primeira etapa (25 dez 2026, aprovado por Genildo).
@@ -202,7 +204,7 @@ const DEPARTAMENTOS: DepartamentoCentro[] = [
   },
 ];
 
-export default function CentroEstudosModule({ onNavigateModule, initialDestino, destinoRequestNonce }: DaletModuleProps) {
+export default function CentroEstudosModule({ onNavigateModule, onSelectTool, initialDestino, destinoRequestNonce }: DaletModuleProps) {
   const [hebraicoAberto, setHebraicoAberto] = usePersistedState<boolean>(
     'dalet-centro-hebraico-aberto-v1',
     false,
@@ -215,6 +217,11 @@ export default function CentroEstudosModule({ onNavigateModule, initialDestino, 
   );
   const [bibliotecaAberta, setBibliotecaAberta] = usePersistedState<boolean>(
     'dalet-centro-biblioteca-aberta-v1',
+    false,
+    (raw) => (typeof raw === 'boolean' ? raw : undefined),
+  );
+  const [revistaAberta, setRevistaAberta] = usePersistedState<boolean>(
+    'dalet-centro-revista-aberta-v1',
     false,
     (raw) => (typeof raw === 'boolean' ? raw : undefined),
   );
@@ -389,6 +396,29 @@ export default function CentroEstudosModule({ onNavigateModule, initialDestino, 
               {gregoAberto && (
                 <Suspense fallback={<p className="text-sm text-[var(--dalet-ink-muted)]">Carregando as aulas…</p>}>
                   <GregoIntrodutorio onNavigateModule={onNavigateModule} />
+                </Suspense>
+              )}
+              <button
+                type="button"
+                aria-expanded={revistaAberta}
+                onClick={() => setRevistaAberta((aberta) => !aberta)}
+                className="flex min-h-[96px] w-full cursor-pointer items-start gap-3 rounded-lg border border-[var(--dalet-gold-600)] bg-[var(--dalet-gold-100)] p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+              >
+                <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--dalet-olive-100)] text-[var(--dalet-olive-800)]">
+                  <DaletIcon name="scroll" size={17} />
+                </span>
+                <span className="min-w-0 space-y-1">
+                  <span className="block text-sm font-semibold leading-snug text-[var(--dalet-olive-950)]">
+                    Revista Dalet — Línguas Bíblicas e Pesquisa {revistaAberta ? '▾' : '▸'}
+                  </span>
+                  <span className="block text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
+                    Edição nº 1: artigo, palavra em destaque, gramática na prática, texto em análise, pesquisa e caderno do estudante.
+                  </span>
+                </span>
+              </button>
+              {revistaAberta && (
+                <Suspense fallback={<p className="text-sm text-[var(--dalet-ink-muted)]">Carregando a revista…</p>}>
+                  <RevistaLinguas onNavigateModule={onNavigateModule} onSelectTool={onSelectTool} />
                 </Suspense>
               )}
             </div>
