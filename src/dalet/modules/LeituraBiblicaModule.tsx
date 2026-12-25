@@ -103,15 +103,20 @@ import {
   type ChapterAudioStatus,
 } from '../components/ChapterAudioBar';
 import {
+  audioPositionMatches,
   createPendingAudioAdvance,
   decideAudioChapterEnd,
   getNextAudioSpeed,
   isChapterSpeechSupported,
   listPortugueseVoices,
+  loadChapterAudioPosition,
   loadChapterAudioPreferences,
+  nextAudioChapter,
   normalizeVerseForSpeech,
+  persistChapterAudioPosition,
   persistChapterAudioPreferences,
   pickPreferredPortugueseVoice,
+  type ChapterAudioPosition,
   type ChapterAudioPreferences,
 } from '../services/chapterAudioService';
 import { useDaletHomeTheme } from '../services/homeTheme';
@@ -730,6 +735,8 @@ export default function LeituraBiblicaModule({
   // Bíblia; null = fim de capítulo comum.
   const [audioFinishedMessage, setAudioFinishedMessage] =
     useState<string | null>(null);
+  const [savedAudioPosition, setSavedAudioPosition] =
+    useState<ChapterAudioPosition | null>(() => loadChapterAudioPosition());
   const [audioPrefs, setAudioPrefs] = useState<ChapterAudioPreferences>(() =>
     loadChapterAudioPreferences(),
   );
@@ -747,6 +754,10 @@ export default function LeituraBiblicaModule({
   versesRef.current = verses;
   audioPrefsRef.current = audioPrefs;
   audioVoicesRef.current = audioVoices;
+  const rememberAudioPosition = (position: ChapterAudioPosition | null) => {
+    setSavedAudioPosition(position);
+    persistChapterAudioPosition(position);
+  };
 
   // Menu lateral web acompanha o livro aberto (aba do testamento e
   // grade de capítulos do livro atual).
@@ -1321,6 +1332,23 @@ export default function LeituraBiblicaModule({
           return;
         }
       }
+      // Fim do capítulo: a retomada aponta para o capítulo
+      // seguinte; no fim da Bíblia, limpa. Nunca volta ao início
+      // do capítulo que acabou de terminar.
+      if (decision.kind === 'finished-bible') {
+        rememberAudioPosition(null);
+      } else {
+        const next = nextAudioChapter(
+          BIBLICAL_BOOKS,
+          currentBook.order,
+          currentChapter,
+        );
+        rememberAudioPosition(
+          next
+            ? { ...next, verse: 1, editionId: selectedEditionId }
+            : null,
+        );
+      }
       // Concluída não salta: escondida continua escondida, e os
       // fones apagados mostram o fim ao toque.
       setAudioFinishedMessage(
@@ -1371,6 +1399,12 @@ export default function LeituraBiblicaModule({
         setAudioStatus('error');
       };
 
+      rememberAudioPosition({
+        bookId: currentBook.id,
+        chapter: currentChapter,
+        verse: target.number,
+        editionId: selectedEditionId,
+      });
       setAudioOpen(true);
       if (options?.newSession) setAudioBarVisible(true);
       setAudioError(null);
@@ -1408,7 +1442,8 @@ export default function LeituraBiblicaModule({
       selectedEditionId,
     );
     if (!taken) return;
-    speakVerseAtIndex(0);
+    const resumeIdx = verses.findIndex((v) => v.number === (taken.verse ?? 1));
+    speakVerseAtIndex(resumeIdx >= 0 ? resumeIdx : 0, { newSession: true });
     // speakVerseAtIndex lê refs e o capítulo atual; as dependências
     // acima são o gatilho certo (chegada dos versículos novos).
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1441,8 +1476,16 @@ export default function LeituraBiblicaModule({
       return;
     }
 
+    const savedHere = audioPositionMatches(
+      savedAudioPosition,
+      currentBook.id,
+      currentChapter,
+      selectedEditionId,
+    )
+      ? savedAudioPosition?.verse
+      : undefined;
     const startVerse =
-      selectedVerseNumber ?? focusedVerseNumber ?? verses[0]?.number ?? 1;
+      selectedVerseNumber ?? focusedVerseNumber ?? savedHere ?? verses[0]?.number ?? 1;
     const startIdx = verses.findIndex((v) => v.number === startVerse);
     speakVerseAtIndex(startIdx >= 0 ? startIdx : 0, { newSession: true });
   };
@@ -1463,6 +1506,57 @@ export default function LeituraBiblicaModule({
     speakVerseAtIndex(idx >= 0 ? idx : 0);
   };
 
+  const handleStartAudioFromVerse = (verseNumber: number) => {
+    if (loadingChapter || verses.length === 0 || !chapterVersesReady()) return;
+    const idx = verses.findIndex((v) => v.number === verseNumber);
+    if (idx < 0) return;
+    setFocusedVerseNumber(verseNumber);
+    speakVerseAtIndex(idx, { newSession: true });
+  };
+
+  const handleResumeSavedAudio = () => {
+    const saved = savedAudioPosition;
+    if (!saved || radioLigada()) return;
+    if (
+      audioPositionMatches(saved, currentBook.id, currentChapter, selectedEditionId)
+    ) {
+      handleStartAudioFromVerse(saved.verse);
+      return;
+    }
+    const book = BIBLICAL_BOOKS.find(
+      (b) => b.id === normalizarBookIdCanonico(saved.bookId),
+    );
+    if (!book) {
+      rememberAudioPosition(null);
+      return;
+    }
+    const chapter = Math.min(Math.max(1, saved.chapter), book.chapters);
+    const edition = BIBLE_TRANSLATIONS.some((t) => t.id === saved.editionId)
+      ? (saved.editionId as BibleTranslationId)
+      : selectedEditionId;
+    pendingAudioAdvanceRef.current.arm({
+      bookId: book.id,
+      chapter,
+      verse: saved.verse,
+      editionId: edition,
+    });
+    setAudioOpen(true);
+    setAudioBarVisible(true);
+    setAudioError(null);
+    setAudioFinishedMessage(null);
+    setAudioVerseNumber(saved.verse);
+    setAudioStatus('loading');
+    setSelectedVerseNumber(null);
+    setFocusedVerseNumber(saved.verse);
+    setStudyPanelOpen(false);
+    setCurrentBook(book);
+    setCurrentChapter(chapter);
+    setSelectedEditionId(edition);
+    commitLocationAndHistory(book, chapter, saved.verse, edition);
+  };
+
+  const handleClearSavedAudio = () => rememberAudioPosition(null);
+
   const handleAudioPreviousVerse = () => {
     if (verses.length === 0 || !chapterVersesReady()) return;
     const currentIdx = verses.findIndex((v) => v.number === (audioVerseNumber ?? 1));
@@ -1471,6 +1565,12 @@ export default function LeituraBiblicaModule({
       speakVerseAtIndex(prevIdx);
     } else {
       setAudioVerseNumber(verses[prevIdx].number);
+      rememberAudioPosition({
+        bookId: currentBook.id,
+        chapter: currentChapter,
+        verse: verses[prevIdx].number,
+        editionId: selectedEditionId,
+      });
       setAudioError(null);
       setAudioStatus('paused');
     }
@@ -1484,6 +1584,12 @@ export default function LeituraBiblicaModule({
       speakVerseAtIndex(nextIdx);
     } else {
       setAudioVerseNumber(verses[nextIdx].number);
+      rememberAudioPosition({
+        bookId: currentBook.id,
+        chapter: currentChapter,
+        verse: verses[nextIdx].number,
+        editionId: selectedEditionId,
+      });
       setAudioError(null);
       setAudioStatus('paused');
     }
@@ -3103,6 +3209,35 @@ export default function LeituraBiblicaModule({
       </Suspense>
       )}
 
+
+      {savedAudioPosition && !audioOpen && !annotationMode && !loadingChapter && verses.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-3 py-2 shadow-sm">
+          <button
+            type="button"
+            onClick={handleResumeSavedAudio}
+            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[var(--dalet-olive-900)] px-4 text-sm font-semibold text-[var(--dalet-ivory)] hover:bg-[var(--dalet-olive-800)] cursor-pointer touch-manipulation"
+          >
+            <DaletIcon name="volume" size={16} />
+            <span>
+              Continuar áudio de{' '}
+              {BIBLICAL_BOOKS.find(
+                (b) => b.id === normalizarBookIdCanonico(savedAudioPosition.bookId),
+              )?.name ?? savedAudioPosition.bookId}{' '}
+              {savedAudioPosition.chapter}:{savedAudioPosition.verse}
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={handleClearSavedAudio}
+            aria-label="Apagar posição salva do áudio"
+            title="Apagar posição salva"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] cursor-pointer touch-manipulation"
+          >
+            <DaletIcon name="close" size={17} />
+          </button>
+        </div>
+      )}
+
       <ReaderVerseList
         annotationMode={annotationMode}
         annotationTool={ferramentaEfetiva}
@@ -3140,6 +3275,7 @@ export default function LeituraBiblicaModule({
         notesByKey={notesByKey}
         openPanelTab={openPanelTab}
         openVerseNote={abrirAnotacaoVersiculo}
+        handleStartAudioFromVerse={handleStartAudioFromVerse}
         openWordStudy={openWordStudy}
         selectedVerseNumber={selectedVerseNumber}
         setReloadToken={setReloadToken}
