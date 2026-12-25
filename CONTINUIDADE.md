@@ -9942,3 +9942,9 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Verificação local verde:** `check-biblioteca` 1.886 verificações, `tsc`, build e tamanhos (total JS 10.563,8 KB; teto 10,60 MB). As duas provas antigas quebradas na `main` fora da etapa, sem correção, aguardando decisão dele.
 - **Não feito:** nada apagado, sem SQL. Sem prova nos aparelhos dele: tela dos Livros no celular/web é teste dele, pelo olho. Com as levas 1–6, os 66 livros têm imagem própria distinta; artes de categoria seguem só onde já eram usadas fora dos Livros.
 - App: https://dalet-estudos.vercel.app/
+
+## Rádio Dalet: "Windswept" — publicada, 13 faixas (25 dez 2026)
+
+- Genildo enviou `Windswept.mp3` e o link do Incompetech (ISRC USUAN1100757) em 25 dez 2026 às 15:29 -03, no contexto de colocar na Rádio Dalet, depois de perguntar por "500 Miles" (protegida, não entra). Licença conferida na fonte: "Windswept", Kevin MacLeod (incompetech.com), CC BY 4.0, violão e cordas. Genildo aprovou colocar na rádio às 15:30 -03; binário subido pelo navegador (upload `d165a22`, conferido em `public/radio`). **Publicada**: código e prova em texto pelo GitHub, deploy manual de produção READY com alias principal. Versão leve 128 kbps em `public/radio/kevin-macleod-windswept.mp3` (3.333.706 bytes, 208 s; original dele 8.335.980 bytes/320 kbps), 13ª faixa da grade, crédito exato "Windswept — Kevin MacLeod (incompetech.com), CC BY 4.0" no lugar padrão. Leva 6 dos Livros já publicada e reconferida antes de mexer.
+- **Arquivos:** novo binário `public/radio/kevin-macleod-windswept.mp3`; alterados `src/dalet/player/radioDalet.ts`, `scripts/check-radio.ts` (treze faixas, crédito e áudio) e este registro. Verificação: `check-radio` verde (treze faixas, crédito e áudio leve). Nada apagado, sem SQL. Sem prova nos aparelhos dele: escuta é teste dele, pelo ouvido.
+- App: https://dalet-estudos.vercel.app/
