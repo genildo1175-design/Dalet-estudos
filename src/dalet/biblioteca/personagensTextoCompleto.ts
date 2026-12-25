@@ -3,7 +3,7 @@
  *
  * Registro leve: metadados das leituras completas de Abraão,
  * Jacó, José do Egito, Moisés, Elias, Isaías, Jeremias, Daniel,
- * Saul, Davi, Salomão e Ezequias. O texto de cada um mora em
+ * Saul, Davi, Salomão, Ezequias, Josias, Arão, Esdras e José Caifás. O texto de cada um mora em
  * arquivo próprio (./personagens-completos/*.ts) e só baixa ao
  * abrir a leitura. Importar este registro NÃO baixa texto nenhum.
  *
@@ -134,6 +134,38 @@ export const PERSONAGENS_TEXTO_COMPLETO_METAS: PersonagemTextoCompletoMeta[] = [
     credito:
       'Estudo nosso a partir de 2 Reis 18–20, Isaías 36–39, 2 Crônicas 29–32 e das demais passagens citadas em cada parte. Judá entre Assíria e Egito, cerco antigo e águas de Jerusalém são apresentados separados do relato bíblico; cronologia e números são ditos como discussão.',
   },
+  {
+    fonteId: 'josias',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3715,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de 2 Reis 21–23, 2 Crônicas 33–35 e das demais passagens citadas em cada parte. Judá entre Assíria, Egito e Babilônia é apresentado separado do relato bíblico; cronologia, livro achado e divergências são ditos como discussão.',
+  },
+  {
+    fonteId: 'arao',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3757,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de Êxodo a Deuteronômio e das demais passagens citadas em cada parte. Sacerdócio, vestes, sacrifícios e cultura da época são apresentados separados do relato bíblico; tradições e hipóteses são ditas como tais.',
+  },
+  {
+    fonteId: 'esdras',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3726,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir de Esdras 7–10, Neemias 8–13 e das demais passagens citadas em cada parte. Judá sob a Pérsia é apresentado separado do relato bíblico; cronologia debatida e tradições posteriores são ditas como tais.',
+  },
+  {
+    fonteId: 'caifas',
+    cobertura: 'Texto completo · vida e época',
+    palavras: 3273,
+    selo: SELO,
+    credito:
+      'Estudo nosso a partir dos Evangelhos, Atos e das demais passagens citadas em cada parte, com Josefo declarado como fonte histórica. Segundo Templo, saduceus, Sinédrio e Roma são apresentados separados do relato bíblico; divergências e identificações debatidas são ditas como tais.',
+  },
 ];
 
 export function metaTextoCompletoPersonagem(
@@ -180,6 +212,14 @@ export async function carregarTextoCompletoPersonagem(
       return (await import('./personagens-completos/salomao')).default;
     case 'ezequias':
       return (await import('./personagens-completos/ezequias')).default;
+    case 'josias':
+      return (await import('./personagens-completos/josias')).default;
+    case 'arao':
+      return (await import('./personagens-completos/arao')).default;
+    case 'esdras':
+      return (await import('./personagens-completos/esdras')).default;
+    case 'caifas':
+      return (await import('./personagens-completos/caifas')).default;
     default:
       return null;
   }
