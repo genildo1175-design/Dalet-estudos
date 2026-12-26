@@ -30,6 +30,10 @@ import imgDaniel from '../../assets/images/devocional/dev-oracao-daniel-v1.webp'
 import imgNeemias from '../../assets/images/devocional/dev-oracao-neemias-v1.webp';
 import imgJesus from '../../assets/images/devocional/dev-oracao-jesus-v1.webp';
 import imgPaulo from '../../assets/images/devocional/dev-oracao-paulo-v1.webp';
+import imgPlanoSalmos from '../../assets/images/devocional/dev-plano-salmos-v1.webp';
+import imgPlanoJesus from '../../assets/images/devocional/dev-plano-jesus-v1.webp';
+import imgPlanoOracao from '../../assets/images/devocional/dev-plano-oracao-v1.webp';
+import imgPlanoPerseveranca from '../../assets/images/devocional/dev-plano-perseveranca-v1.webp';
 
 /**
  * DALET | DEVOCIONAL — preparado localmente em 26 dez 2026,
@@ -723,24 +727,84 @@ const PLANOS: { nome: string; descricao: string; dias: number[] }[] = [
   { nome: 'Luto e esperança', descricao: 'Lágrimas com futuro.', dias: [11, 12, 7] },
   { nome: 'Sabedoria para decidir', descricao: 'Calma, conselho e Palavra antes do passo.', dias: [13, 2, 8] },
 ];
+type PlanoLongo = {
+  id: string; nome: string; intro: string;
+  imagem: string; alt: string; legenda: string;
+  estudo: { original: string; contexto: string; perguntas: string[] };
+  passos: string;
+};
+const NOMES_LIVROS: Record<string, string> = { gen: 'Gênesis', exo: 'Êxodo', num: 'Números', deu: 'Deuteronômio', jos: 'Josué', '1sa': '1 Samuel', '2sa': '2 Samuel', '1re': '1 Reis', '1cr': '1 Crônicas', nee: 'Neemias', sal: 'Salmos', pro: 'Provérbios', isa: 'Isaías', jer: 'Jeremias', lam: 'Lamentações', dan: 'Daniel', mat: 'Mateus', mar: 'Marcos', luc: 'Lucas', joa: 'João', ato: 'Atos', rom: 'Romanos', '1co': '1 Coríntios', '2co': '2 Coríntios', efe: 'Efésios', fil: 'Filipenses', col: 'Colossenses', '1ts': '1 Tessalonicenses', heb: 'Hebreus', tia: 'Tiago', '1pe': '1 Pedro', apo: 'Apocalipse' };
+const PLANOS_LONGOS: PlanoLongo[] = [
+  {
+    id: 'dev-plano-salmos', nome: '30 dias nos Salmos',
+    intro: 'Os Salmos ensinam a orar com a vida inteira. Um passo por dia, com o salmista.',
+    imagem: imgPlanoSalmos, alt: 'Salmista com lira, rosto inteiro',
+    legenda: 'Representação artística — salmista e lira (Salmo 108:2).',
+    estudo: {
+      original: '«Salmos» é tehillîm (תְּהִלִּים), louvores. «Medita» (Sl 1:2) é hāgâ, murmurar repetindo a Palavra dia e noite.',
+      contexto: '150 cânticos em cinco livros: lamento e louvor se alternam, sem esconder a dor.',
+      perguntas: ['Que salmo combina com o seu momento?', 'Você ora os lamentos ou só os louvores?'],
+    },
+    passos: 'A árvore junto às águas|sal|1|3|Meditar dia e noite|12;O Rei estabelecido|sal|2|7|Deus reina|7;Dormi e acordei|sal|3|5|Sustentado no sono|6;Em paz me deitarei|sal|4|8|Entregar a noite|15;Pela manhã ouvirás a minha voz|sal|5|3|Começar em oração|0;Que é o homem?|sal|8|4|Grandeza e dignidade|5;Até quando, Senhor?|sal|13|1|Lamento com confiança|11;O caminho da vida|sal|16|11|Alegria na presença|0;Os céus declaram a glória|sal|19|1|Criação e Palavra revelam|12;Deus meu, por que me desamparaste?|sal|22|1|A cruz já ecoava aqui|21;O Senhor é o meu pastor|sal|23|1|Nada me faltará|6;Levantai as vossas cabeças|sal|24|7|O Rei da glória entra|5;Espera no Senhor|sal|27|14|Coragem para esperar|13;O choro dura uma noite|sal|30|5|A alegria vem pela manhã|11;Bem-aventurado o perdoado|sal|32|1|Confissão que liberta|4;Provai e vede|sal|34|8|Deus é bom, experimente|5;Entrega o teu caminho|sal|37|5|Confiar e descansar|1;Esperei com paciência|sal|40|1|Deus ouve e levanta|3;Por que estás abatida, alma?|sal|42|11|Pregar esperança a si mesmo|11;Deus é o nosso refúgio|sal|46|1|Aquietai-vos e sabei|2;Cria em mim um coração puro|sal|51|10|Arrependimento verdadeiro|4;A minha alma tem sede de ti|sal|63|1|Buscar a Deus na madrugada|0;Até que entrei no santuário|sal|73|17|A inveja curada na presença|12;Quão amáveis são os teus tabernáculos|sal|84|1|Saudade da casa de Deus|0;Ensina-nos a contar os dias|sal|90|12|Sabedoria sobre o tempo|12;À sombra do Onipotente|sal|91|1|Segurança em Deus|2;Bendize, ó minha alma|sal|103|1|Não esquecer os benefícios|5;Este é o dia que fez o Senhor|sal|118|24|Gratidão pelo dia de hoje|5;O teu guarda não dorme|sal|121|4|Cuidado na ida e na volta|1;Tu me sondas e me conheces|sal|139|1|Conhecido e amado por Deus|0',
+  },
+  {
+    id: 'dev-plano-jesus', nome: '30 dias com Jesus',
+    intro: 'Nascimento, ensino, cruz e ressurreição: um passo de discípulo por dia.',
+    imagem: imgPlanoJesus, alt: 'Jesus na Galileia, rosto inteiro',
+    legenda: 'Representação artística — Jesus na Galileia (Marcos 1:14).',
+    estudo: {
+      original: '«Segue-me» é akoloúthei moi (ἀκολούθει μοι), anda comigo. «Discípulo» é mathētḗs, aprendiz que vive com o mestre.',
+      contexto: 'Mateus, o Rei; Marcos, o Servo; Lucas, o Filho do homem; João, o Filho de Deus.',
+      perguntas: ['Que traço de Jesus mais confronta você?', 'Que palavra dele você vai obedecer hoje?'],
+    },
+    passos: 'Ele salvará o seu povo|mat|1|21|Jesus: Deus salva|7;Nasceu o Salvador|luc|2|7|A manjedoura e a glória|5;Vimos a sua estrela|mat|2|11|Adorar com presentes|5;Este é o meu Filho amado|mat|3|17|Identidade antes da missão|0;Nem só de pão viverá o homem|mat|4|4|Vencer com a Palavra|13;Eis o Cordeiro de Deus|joa|1|29|Apontar para Jesus|7;Bem-aventurados os pobres de espírito|mat|5|3|O reino começa por dentro|12;Assim orareis|mat|6|9|O modelo de oração|21;Buscai primeiro o reino|mat|6|33|Prioridade certa|2;A casa sobre a rocha|mat|7|24|Ouvir e praticar|12;Acalma a tempestade|mar|4|39|Quem é este?|2;Compadeceu-se das multidões|mat|9|36|Coração do Pastor|8;Eu sou o pão da vida|joa|6|35|Fome saciada|7;Sou eu, não temais|mat|14|27|Jesus sobre as águas|7;Grande é a tua fé|mat|15|28|Fé que insiste|7;Eu sou a luz do mundo|joa|8|12|Andar sem trevas|13;O bom samaritano|luc|10|33|Amar o próximo|8;Eu sou o bom pastor|joa|10|11|Vida pelas ovelhas|6;O pai que corre|luc|15|20|Filho recebido|4;Eu sou a ressurreição e a vida|joa|11|25|Esperança no túmulo|10;Deixai vir os pequeninos|mat|19|14|Reino dos que confiam|8;Lavou os pés dos discípulos|joa|13|14|Servir como ele|9;Hosana ao Filho de Davi|mat|21|9|O Rei humilde entra|5;Eu sou o caminho, a verdade e a vida|joa|14|6|Só por ele ao Pai|7;Não seja como eu quero|mat|26|39|Obediência na dor|21;Para isto vim ao mundo|joa|18|37|Verdade testemunhada|13;Deus meu, por que me desamparaste?|mat|27|46|A cruz por nós|10;Não está aqui, ressuscitou|luc|24|6|O túmulo vazio|11;Senhor meu e Deus meu|joa|20|28|Tomé confessa|7;Recebereis poder|ato|1|8|Até os confins|13',
+  },
+  {
+    id: 'dev-plano-oracao', nome: '30 dias de oração',
+    intro: 'Com os grandes orantes da Bíblia, um dia de cada vez.',
+    imagem: imgPlanoOracao, alt: 'Orando à noite, rosto inteiro',
+    legenda: 'Representação artística — oração da noite (Salmo 141:2).',
+    estudo: {
+      original: '«Orai sem cessar» é adialeíptōs proseúchesthe (ἀδιαλείπτως προσεύχεσθε). Pālal é levar a causa diante do Juiz justo.',
+      contexto: 'De Abraão a Paulo, cada crise virou conversa com Deus.',
+      perguntas: ['Que tipo de oração falta na sua vida?', 'Por quem você vai interceder neste mês?'],
+    },
+    passos: 'Abraão intercede por Sodoma|gen|18|23|Ousadia reverente|16;Não te deixarei, se não me abençoares|gen|32|26|Lutar em oração|13;Moisés intercede pelo povo|exo|32|11|Na brecha|16;Perdoa a iniquidade deste povo|num|14|19|À misericórdia|16;Ana derrama a alma|1sa|1|10|Em silêncio|17;Fala, Senhor, que o teu servo ouve|1sa|3|10|Escutar primeiro|12;Quem sou eu, Senhor Deus?|2sa|7|18|Gratidão humilde|5;Ouve do céu e perdoa|1re|8|30|Orar pela nação|18;Teu é o reino, Senhor|1cr|29|11|Louvor que entrega|5;Neemias chora e ora|nee|1|4|Orar antes|20;Pela manhã ouvirás a minha voz|sal|5|3|Primeira conversa do dia|0;Cria em mim um coração puro|sal|51|10|Confissão verdadeira|4;A minha alma tem sede de ti|sal|63|1|Na madrugada|0;Ensina-me o teu caminho|sal|86|11|Coração unido|12;Ezequias vira o rosto para a parede|isa|38|3|Orar na doença|3;Clama a mim, e responder-te-ei|jer|33|3|O convite de Deus|7;Daniel confessa e suplica|dan|9|18|Não na justiça própria|19;Assim orareis|mat|6|9|O modelo de Jesus|21;Pedi, e dar-se-vos-á|mat|7|7|Pedir e buscar|7;Tudo o que pedirdes, crendo|mar|11|24|Fé que recebe|7;Senhor, ensina-nos a orar|luc|11|1|O pedido dos discípulos|21;Ó Deus, sê propício a mim, pecador|luc|18|13|A oração que justifica|4;Tudo o que pedirdes em meu nome|joa|14|13|Em nome de Jesus|21;Que todos sejam um|joa|17|21|Ele ora por nós|21;Concede aos teus servos ousadia|ato|4|29|Orar por coragem|13;O Espírito intercede por nós|rom|8|26|Sem palavras|2;Dobro os joelhos|efe|3|14|Pela igreja|22;Não andeis ansiosos|fil|4|6|Ansiedade por oração|2;Perseverai na oração|col|4|2|Vigilância e gratidão|14;A oração do justo pode muito|tia|5|16|Orar uns pelos outros|8',
+  },
+  {
+    id: 'dev-plano-perseveranca', nome: '30 dias de perseverança',
+    intro: 'Para quem está cansado de esperar, um passo de cada vez.',
+    imagem: imgPlanoPerseveranca, alt: 'Peregrino na montanha, rosto inteiro',
+    legenda: 'Representação artística — subida à luz (Hebreus 12:1).',
+    estudo: {
+      original: '«Perseverança» é hypomonḗ (ὑπομονή), ficar sem fugir. Qāwāh é esperar como corda esticada, aguentando o peso.',
+      contexto: 'Hebreus 11–12: exemplos e a ordem de correr com paciência.',
+      perguntas: ['Onde você pensou em desistir?', 'Qual é o próximo passo, só o próximo?'],
+    },
+    passos: 'Não te deixarei, se não me abençoares|gen|32|26|Até a bênção|13;Aquietai-vos e vede|exo|14|13|Deus luta por vós|1;Sê forte e corajoso|jos|1|9|Deus é contigo|13;Davi diante de Golias|1sa|17|45|Em nome do Senhor|13;Elias ouve a voz mansa|1re|19|12|Deus no sussurro|6;O nosso Deus pelejará por nós|nee|4|14|Vigiar e reconstruir|20;Espera no Senhor, anima-te|sal|27|14|Coração fortalecido|13;Descansa no Senhor e espera nele|sal|37|7|Sem se irritar|6;Esperei com paciência no Senhor|sal|40|1|Ele ouviu|3;Confia no Senhor de todo o coração|pro|3|5|Não no próprio entendimento|1;Os que esperam renovarão as forças|isa|40|31|Como águias|3;Não temas, eu sou contigo|isa|41|10|Mão da justiça|2;Pensamentos de paz, não de mal|jer|29|11|Futuro com esperança|11;Bom é esperar em silêncio|lam|3|26|Misericórdia nova|0;O nosso Deus pode nos livrar|dan|3|17|Ainda assim, fiel|7;Quem perseverar até o fim será salvo|mat|10|22|Firme na pressão|13;Quem perseverar até ao fim|mat|24|13|Sem soltar|13;Eu creio, ajuda a minha incredulidade|mar|9|24|Fé honesta|7;Orar sempre e nunca desfalecer|luc|18|1|A viúva insistente|14;Permanecei em mim|joa|15|5|Fruto de quem fica|7;Alegres por sofrer pelo Nome|ato|5|41|Honra na prova|13;A tribulação produz perseverança|rom|5|3|Caráter forjado|3;Os sofrimentos não se comparam à glória|rom|8|18|Olhar adiante|11;Alegrai-vos na esperança, sede pacientes|rom|12|12|Constância|14;Sede firmes e constantes|1co|15|58|Trabalho não vão|9;Atribulados, mas não angustiados|2co|4|8|Não desanimados|3;O meu poder se aperfeiçoa na fraqueza|2co|12|9|Graça que basta|3;Prossigo para o alvo|fil|3|14|Sem olhar atrás|13;Não rejeiteis a vossa confiança|heb|10|35|Grande recompensa|7;Sê fiel até à morte|apo|2|10|A coroa da vida|11',
+  },
+];
+const ANCORAS_PLANOS = [...DIAS.map((d) => ({ id: d.id, rotulo: `Dia ${d.numero} · ${d.tema}` })), ...GUIADAS.map((g) => ({ id: g.id, rotulo: g.titulo }))];
+
 const SECOES = [
-  { id: 'dev-capa', titulo: 'Capa: o devocional de hoje' },
-  { id: 'dev-metodo', titulo: 'Método: como fazer o devocional' },
+  { id: 'dev-capa', titulo: 'Capa: hoje' },
+  { id: 'dev-metodo', titulo: 'Método' },
   ...DIAS.map((d) => ({ id: d.id, titulo: `Dia ${d.numero}: ${d.tema} — ${d.titulo}` })),
   ...GUIADAS.map((g) => ({ id: g.id, titulo: g.titulo })),
   { id: 'dev-planos', titulo: 'Planos e temas' },
-  { id: 'dev-progresso', titulo: 'Meu progresso neste aparelho' },
+  ...PLANOS_LONGOS.map((p) => ({ id: p.id, titulo: p.nome })),
+  { id: 'dev-progresso', titulo: 'Meu progresso' },
 ];
 const CHAVE_PROGRESSO = 'dalet-devocional-progresso-v1';
-type Progresso = { feitos: Record<string, string> };
+type Progresso = { feitos: Record<string, string>; planos: Record<string, string> };
 function lerProgresso(): Progresso {
   try {
     const bruto = window.localStorage.getItem(CHAVE_PROGRESSO);
-    if (!bruto) return { feitos: {} };
+    if (!bruto) return { feitos: {}, planos: {} };
     const dados = JSON.parse(bruto) as Partial<Progresso>;
-    return { feitos: dados.feitos && typeof dados.feitos === 'object' ? dados.feitos : {} };
+    return { feitos: dados.feitos && typeof dados.feitos === 'object' ? dados.feitos : {}, planos: dados.planos && typeof dados.planos === 'object' ? dados.planos : {} };
   } catch {
-    return { feitos: {} };
+    return { feitos: {}, planos: {} };
   }
 }
 function diaDeHoje(): number {
@@ -818,10 +882,33 @@ function VersiculoChave({ dia, abrir }: { dia: { chave: RefDados; numero?: numbe
     <p className="pt-2 text-sm"><Ref dados={dia.chave} assunto={dia.numero ? `Devocional dia ${dia.numero}: ${dia.tema}` : `Devocional: ${dia.titulo}`} abrir={abrir} /> <span className="text-[var(--dalet-ink-muted)]">· ARC — passe o mouse para ver, clique para abrir na Bíblia</span></p>
   </blockquote>;
 }
+function Aprofundamento({ estudo }: { estudo: { original: string; contexto: string; perguntas: string[] } }) {
+  return <div className="space-y-3 rounded-xl border border-[var(--dalet-border)] bg-white/40 p-4">
+    <p className="text-center text-xs font-semibold tracking-[0.14em] text-[var(--dalet-gold-700)]">APROFUNDAMENTO · MODO ESTUDO</p>
+    <p><strong>No original:</strong> {estudo.original}</p>
+    <p><strong>Contexto:</strong> {estudo.contexto}</p>
+    <div>
+      <p><strong>Perguntas para aprofundar:</strong></p>
+      <ul className="list-disc space-y-1 pl-5">{estudo.perguntas.map((pergunta) => <li key={pergunta}>{pergunta}</li>)}</ul>
+    </div>
+  </div>;
+}
+function OracaoAplicacao({ oracao, aplicacao }: { oracao: string; aplicacao: string[] }) {
+  return <>
+    <div className="rounded-xl border border-[var(--dalet-border)] bg-white/50 p-4">
+      <p className="text-center text-xs font-semibold tracking-[0.14em] text-[var(--dalet-gold-700)]">ORAÇÃO</p>
+      <p className="pt-2 font-dalet-display text-base italic leading-relaxed text-[var(--dalet-olive-950)]">{oracao}</p>
+    </div>
+    <div>
+      <p><strong>Aplicação de hoje:</strong></p>
+      <ul className="list-disc space-y-1 pl-5">{aplicacao.map((passo) => <li key={passo}>{passo}</li>)}</ul>
+    </div>
+  </>;
+}
 export default function DevocionalModule({ onNavigateModule, onSelectTool }: DaletModuleProps) {
   const { modo } = useModoApp();
   const retornoTratado = useRef(false);
-  const [progresso, setProgresso] = useState<Progresso>({ feitos: {} });
+  const [progresso, setProgresso] = useState<Progresso>({ feitos: {}, planos: {} });
   const hoje = useMemo(diaDeHoje, []);
   const diaHoje = DIAS[hoje - 1];
   useEffect(() => { setProgresso(lerProgresso()); }, []);
@@ -841,7 +928,18 @@ export default function DevocionalModule({ onNavigateModule, onSelectTool }: Dal
       const feitos = { ...atual.feitos };
       if (feitos[dia.id]) delete feitos[dia.id];
       else feitos[dia.id] = new Date().toISOString().slice(0, 10);
-      const novo = { feitos };
+      const novo = { feitos, planos: atual.planos };
+      try { window.localStorage.setItem(CHAVE_PROGRESSO, JSON.stringify(novo)); } catch { /* vale em memória */ }
+      return novo;
+    });
+  };
+  const alternarPasso = (planoId: string, passo: number) => {
+    setProgresso((atual) => {
+      const planos = { ...atual.planos };
+      const chave = `${planoId}:${passo}`;
+      if (planos[chave]) delete planos[chave];
+      else planos[chave] = new Date().toISOString().slice(0, 10);
+      const novo = { feitos: atual.feitos, planos };
       try { window.localStorage.setItem(CHAVE_PROGRESSO, JSON.stringify(novo)); } catch { /* vale em memória */ }
       return novo;
     });
@@ -852,14 +950,14 @@ export default function DevocionalModule({ onNavigateModule, onSelectTool }: Dal
     <header className="space-y-1 border-b border-[var(--dalet-border)] pb-3 text-center">
       <p className="text-xs font-semibold tracking-[0.18em] text-[var(--dalet-gold-700)]">LEITURA · REFLEXÃO · ORAÇÃO · APLICAÇÃO</p>
       <h3 className="font-dalet-display text-2xl text-[var(--dalet-olive-950)]">DALET | DEVOCIONAL</h3>
-      <p className="mx-auto max-w-4xl text-justify text-sm leading-relaxed text-[var(--dalet-ink-muted)] [hyphens:auto]">Encontro diário com Deus na Palavra: versículo, leitura, reflexão, oração e um passo prático. {modo === 'estudo' ? 'No Modo Estudo, cada dia traz também a palavra no original, o contexto e perguntas para aprofundar.' : 'Direto e completo, para começar o dia com Deus.'} Passe o mouse numa referência para ver o texto; clique para abrir na Bíblia, sem perder o lugar. Estudo gerado por IA · não revisado.</p>
+      <p className="mx-auto max-w-4xl text-justify text-sm leading-relaxed text-[var(--dalet-ink-muted)] [hyphens:auto]">Encontro diário com Deus: versículo, leitura, reflexão, oração e aplicação. {modo === 'estudo' ? 'No Modo Estudo, cada dia traz também a palavra no original, o contexto e perguntas para aprofundar.' : 'Direto e completo, para começar o dia com Deus.'} Passe o mouse na referência para ver o texto; clique para abrir na Bíblia sem perder o lugar. Estudo gerado por IA · não revisado.</p>
     </header>
 
     <Secao id="dev-capa" etiqueta="O DEVOCIONAL DE HOJE" titulo={`Dia ${diaHoje.numero} · ${diaHoje.tema}: ${diaHoje.titulo}`}>
-      <Figura src={imgCapa} alt="Amanhecer dourado sobre colinas com Bíblia aberta e lamparina em mesa de pedra" legenda="Representação artística — a manhã e a Palavra aberta: o encontro diário começa antes de o dia começar (Salmo 5:3)." />
+      <Figura src={imgCapa} alt="Amanhecer com Bíblia aberta e lamparina" legenda="Representação artística — a manhã e a Palavra aberta (Salmo 5:3)." />
       <VersiculoChave dia={diaHoje} abrir={abrir} />
       <p>{diaHoje.reflexao[0]}</p>
-      <p className="text-center"><a href={`#${diaHoje.id}`} className="font-semibold text-[var(--dalet-gold-700)] underline decoration-dotted underline-offset-2">Fazer o devocional de hoje ↓</a>{progresso.feitos[diaHoje.id] ? <span className="text-[var(--dalet-ink-muted)]"> · já feito neste aparelho ✓</span> : null}</p>
+      <p className="text-center"><a href={`#${diaHoje.id}`} className="font-semibold text-[var(--dalet-gold-700)] underline decoration-dotted underline-offset-2">Fazer o de hoje ↓</a>{progresso.feitos[diaHoje.id] ? <span className="text-[var(--dalet-ink-muted)]"> · já feito ✓</span> : null}</p>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {DIAS.map((d) => <a key={d.id} href={`#${d.id}`} className="rounded-xl border border-[var(--dalet-border)] bg-white/40 p-4 text-center no-underline">
           <p className="text-xs font-semibold tracking-[0.14em] text-[var(--dalet-gold-700)]">DIA {d.numero}{d.numero === hoje ? ' · HOJE' : ''}{progresso.feitos[d.id] ? ' · ✓' : ''}</p>
@@ -870,8 +968,8 @@ export default function DevocionalModule({ onNavigateModule, onSelectTool }: Dal
     </Secao>
 
     <Secao id="dev-metodo" etiqueta="MÉTODO" titulo="Como fazer o devocional: cinco movimentos">
-      <p><strong>1. Aquiete-se.</strong> Um minuto de silêncio: é encontro, não tarefa. <strong>2. Leia</strong> o versículo e as leituras do dia devagar, em voz alta se puder — clique nas referências para abrir o texto na Bíblia e voltar ao mesmo ponto. <strong>3. Reflita</strong> no que Deus está dizendo a você, não só no que o texto significou um dia. <strong>4. Ore</strong> respondendo com as suas palavras, usando a oração do dia como ponto de partida. <strong>5. Aplique</strong> um passo concreto hoje e marque o dia como feito: devocional que não vira atitude vira só informação.</p>
-      <p>{modo === 'estudo' ? 'No Modo Estudo, cada dia acrescenta original, contexto e perguntas — e o Caderno guarda sua anotação «devocional».' : 'Para aprofundar com original, contexto e perguntas, ative o Modo Estudo: o mesmo devocional ganha uma camada a mais.'}</p>
+      <p><strong>1. Aquiete-se:</strong> um minuto de silêncio; é encontro, não tarefa. <strong>2. Leia</strong> devagar, em voz alta se puder; clique nas referências e volte ao mesmo ponto. <strong>3. Reflita</strong> no que Deus diz a você hoje. <strong>4. Ore</strong> com as suas palavras, a partir da oração do dia. <strong>5. Aplique</strong> um passo concreto e marque o dia como feito.</p>
+      <p>{modo === 'estudo' ? 'No Estudo, cada dia acrescenta original, contexto e perguntas.' : 'Para original, contexto e perguntas, ative o Modo Estudo.'}</p>
     </Secao>
 
     {DIAS.map((dia) => <Secao key={dia.id} id={dia.id} etiqueta={`DIA ${dia.numero} · ${dia.tema.toUpperCase()}`} titulo={dia.titulo}>
@@ -879,23 +977,8 @@ export default function DevocionalModule({ onNavigateModule, onSelectTool }: Dal
       <VersiculoChave dia={dia} abrir={abrir} />
       <p><strong>Leitura do dia:</strong> {dia.leitura.map((r, i) => <span key={r.rotulo}>{i > 0 ? ' · ' : ''}<Ref dados={r} assunto={`Devocional dia ${dia.numero}: leitura`} abrir={abrir} /></span>)}</p>
       {dia.reflexao.map((paragrafo, i) => <p key={i}>{paragrafo}</p>)}
-      <div className="rounded-xl border border-[var(--dalet-border)] bg-white/50 p-4">
-        <p className="text-center text-xs font-semibold tracking-[0.14em] text-[var(--dalet-gold-700)]">ORAÇÃO</p>
-        <p className="pt-2 font-dalet-display text-base italic leading-relaxed text-[var(--dalet-olive-950)]">{dia.oracao}</p>
-      </div>
-      <div>
-        <p><strong>Aplicação de hoje:</strong></p>
-        <ul className="list-disc space-y-1 pl-5">{dia.aplicacao.map((passo) => <li key={passo}>{passo}</li>)}</ul>
-      </div>
-      {modo === 'estudo' ? <div className="space-y-3 rounded-xl border border-[var(--dalet-border)] bg-white/40 p-4">
-        <p className="text-center text-xs font-semibold tracking-[0.14em] text-[var(--dalet-gold-700)]">APROFUNDAMENTO · MODO ESTUDO</p>
-        <p><strong>No original:</strong> {dia.estudo.original}</p>
-        <p><strong>Contexto:</strong> {dia.estudo.contexto}</p>
-        <div>
-          <p><strong>Perguntas para aprofundar:</strong></p>
-          <ul className="list-disc space-y-1 pl-5">{dia.estudo.perguntas.map((pergunta) => <li key={pergunta}>{pergunta}</li>)}</ul>
-        </div>
-      </div> : null}
+      <OracaoAplicacao oracao={dia.oracao} aplicacao={dia.aplicacao} />
+      {modo === 'estudo' ? <Aprofundamento estudo={dia.estudo} /> : null}
       <p className="text-center">
         <button type="button" onClick={() => alternarFeito(dia)} aria-pressed={Boolean(progresso.feitos[dia.id])} className="cursor-pointer rounded-full border border-[var(--dalet-gold-700)] px-5 py-2 text-sm font-semibold text-[var(--dalet-gold-700)]">
           {progresso.feitos[dia.id] ? '✓ Devocional feito — tocar para desfazer' : 'Marcar devocional como feito'}
@@ -910,27 +993,12 @@ export default function DevocionalModule({ onNavigateModule, onSelectTool }: Dal
       <p><strong>Leitura:</strong> {g.leitura.map((r, i) => <span key={r.rotulo}>{i > 0 ? ' · ' : ''}<Ref dados={r} assunto={`Devocional: ${g.titulo}`} abrir={abrir} /></span>)}</p>
       {g.texto.map((paragrafo, i) => <p key={i}>{paragrafo}</p>)}
       {g.fonte ? <p className="text-center text-[13px] italic text-[var(--dalet-ink-muted)]">{g.fonte}</p> : null}
-      <div className="rounded-xl border border-[var(--dalet-border)] bg-white/50 p-4">
-        <p className="text-center text-xs font-semibold tracking-[0.14em] text-[var(--dalet-gold-700)]">ORAÇÃO</p>
-        <p className="pt-2 font-dalet-display text-base italic leading-relaxed text-[var(--dalet-olive-950)]">{g.oracao}</p>
-      </div>
-      <div>
-        <p><strong>Aplicação de hoje:</strong></p>
-        <ul className="list-disc space-y-1 pl-5">{g.aplicacao.map((passo) => <li key={passo}>{passo}</li>)}</ul>
-      </div>
-      {modo === 'estudo' ? <div className="space-y-3 rounded-xl border border-[var(--dalet-border)] bg-white/40 p-4">
-        <p className="text-center text-xs font-semibold tracking-[0.14em] text-[var(--dalet-gold-700)]">APROFUNDAMENTO · MODO ESTUDO</p>
-        <p><strong>No original:</strong> {g.estudo.original}</p>
-        <p><strong>Contexto:</strong> {g.estudo.contexto}</p>
-        <div>
-          <p><strong>Perguntas para aprofundar:</strong></p>
-          <ul className="list-disc space-y-1 pl-5">{g.estudo.perguntas.map((pergunta) => <li key={pergunta}>{pergunta}</li>)}</ul>
-        </div>
-      </div> : null}
+      <OracaoAplicacao oracao={g.oracao} aplicacao={g.aplicacao} />
+      {modo === 'estudo' ? <Aprofundamento estudo={g.estudo} /> : null}
     </Secao>)}
 
     <Secao id="dev-planos" etiqueta="PLANOS E TEMAS" titulo="Planos de leitura por tema">
-      <p>Os dias também se agrupam por necessidade: escolha o plano pelo seu momento e faça um dia de cada vez.</p>
+      <p>Escolha o plano pelo seu momento e faça um dia de cada vez.</p>
       <div className="grid gap-3 sm:grid-cols-2">
         {PLANOS.map((plano) => <div key={plano.nome} className="rounded-xl border border-[var(--dalet-border)] bg-white/40 p-4">
           <p className="text-center font-dalet-display text-base text-[var(--dalet-olive-950)]">{plano.nome}</p>
@@ -940,12 +1008,30 @@ export default function DevocionalModule({ onNavigateModule, onSelectTool }: Dal
       </div>
     </Secao>
 
-    <Secao id="dev-progresso" etiqueta="MEU PROGRESSO" titulo="Suas duas semanas com Deus, neste aparelho">
-      <p className="text-center">{totalFeitos === 0 ? 'Nenhum dia marcado ainda. Comece pelo devocional de hoje, na capa.' : totalFeitos === DIAS.length ? 'Jornada completa: os catorze dias feitos. Recomece ou escolha um plano por tema.' : `${totalFeitos} de ${DIAS.length} dias feitos. Continue um dia de cada vez.`}</p>
+
+    {PLANOS_LONGOS.map((plano) => { const passos = plano.passos.split(';'); const feitosPlano = passos.filter((_, i) => progresso.planos[`${plano.id}:${i + 1}`]).length; return <Secao key={plano.id} id={plano.id} etiqueta="PLANO LONGO · 30 DIAS" titulo={plano.nome}>
+      <Figura src={plano.imagem} alt={plano.alt} legenda={plano.legenda} />
+      <p>{plano.intro}</p>
+      <p className="text-center font-semibold text-[var(--dalet-olive-950)]">{feitosPlano === 0 ? 'Comece pelo dia 1.' : feitosPlano === 30 ? 'Completo: 30 de 30. Glória a Deus!' : `${feitosPlano} de 30 dias feitos aqui.`}</p>
+      {modo === 'estudo' ? <Aprofundamento estudo={plano.estudo} /> : null}
+      <ol className="space-y-2">
+        {passos.map((passo, i) => { const [titulo, livro, capituloS, versiculoS, foco, ancoraS] = passo.split('|'); const capitulo = Number(capituloS); const versiculo = Number(versiculoS); const ancora = Number(ancoraS); const feito = Boolean(progresso.planos[`${plano.id}:${i + 1}`]); const ligada = ANCORAS_PLANOS[ancora]; return <li key={i} className="flex flex-wrap items-baseline gap-x-2 rounded-xl border border-[var(--dalet-border)] bg-white/40 px-3 py-2">
+          <span className="text-xs font-semibold tracking-[0.12em] text-[var(--dalet-gold-700)]">DIA {i + 1}</span>
+          <span className="font-dalet-display text-[15px] text-[var(--dalet-olive-950)]">{titulo}</span>
+          <Ref dados={{ rotulo: `${NOMES_LIVROS[livro]} ${capitulo}:${versiculo}`, livro, nome: NOMES_LIVROS[livro], capitulo, versiculo }} assunto={`${plano.nome}, dia ${i + 1}`} abrir={abrir} />
+          <span className="text-[13px] text-[var(--dalet-ink-muted)]">{foco}</span>
+          <a href={`#${ligada.id}`} className="text-[13px] font-semibold text-[var(--dalet-gold-700)] underline decoration-dotted underline-offset-2">Ligado: {ligada.rotulo}</a>
+          <button type="button" onClick={() => alternarPasso(plano.id, i + 1)} aria-pressed={feito} aria-label={`Dia ${i + 1} de ${plano.nome}: marcar feito`} className="ml-auto cursor-pointer rounded-full border border-[var(--dalet-gold-700)] px-3 py-0.5 text-[13px] font-semibold text-[var(--dalet-gold-700)]">{feito ? '✓ Feito' : 'Marcar feito'}</button>
+        </li>; })}
+      </ol>
+    </Secao>; })}
+
+    <Secao id="dev-progresso" etiqueta="MEU PROGRESSO" titulo="Seu progresso, neste aparelho">
+      <p className="text-center">{totalFeitos === 0 ? 'Nenhum dia marcado. Comece pelo de hoje, na capa.' : totalFeitos === DIAS.length ? 'Jornada completa: catorze dias feitos. Recomece ou escolha um plano.' : `${totalFeitos} de ${DIAS.length} dias feitos. Continue.`}</p>
       <div className="flex flex-wrap justify-center gap-2">
         {DIAS.map((d) => <a key={d.id} href={`#${d.id}`} className="rounded-full border border-[var(--dalet-border)] bg-white/40 px-4 py-1.5 text-sm font-semibold text-[var(--dalet-olive-950)] no-underline">Dia {d.numero} · {d.tema}{progresso.feitos[d.id] ? ' ✓' : ''}</a>)}
       </div>
-      <p>O progresso fica salvo só neste aparelho e volta igual ao fechar e reabrir. Guarde o que Deus falou com você no Caderno, no tipo «devocional».</p>
+      <p>Progresso salvo só neste aparelho, igual ao fechar e reabrir, só mudando quando você marcar ou desmarcar. Guarde o que Deus falou no Caderno, tipo «devocional».</p>
     </Secao>
   </div>;
 }
