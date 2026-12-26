@@ -467,13 +467,36 @@ export function DaletShell() {
       return;
     }
     if (tab === 'eu') {
+      // Bonequinho = minha atividade (26 dez 2026): abre a inicial e
+      // rola até "Sua semana" (âncora minha-atividade-dalet no
+      // InicioModule). A inicial carrega sob demanda, então espera o
+      // bloco existir em vez de tentar uma vez só — era isso que fazia
+      // o bonequinho cair no topo, duplicado com a casinha. Toque ou
+      // rodinha do usuário cancelam: nunca rolar contra a mão dele.
+      // Quando o login existir, esta aba vira a tela da conta.
       handleNavigateModule('inicio');
       setBottomTabOverride('eu');
-      window.setTimeout(() => {
-        document
-          .getElementById('minha-atividade-dalet')
-          ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 120);
+      let cancelado = false;
+      const cancelar = () => {
+        cancelado = true;
+      };
+      window.addEventListener('wheel', cancelar, { once: true, passive: true });
+      window.addEventListener('touchstart', cancelar, {
+        once: true,
+        passive: true,
+      });
+      let tentativas = 0;
+      const procurar = () => {
+        if (cancelado) return;
+        const alvo = document.getElementById('minha-atividade-dalet');
+        if (alvo) {
+          alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        tentativas += 1;
+        if (tentativas < 25) window.setTimeout(procurar, 100);
+      };
+      window.setTimeout(procurar, 80);
     }
   };
 

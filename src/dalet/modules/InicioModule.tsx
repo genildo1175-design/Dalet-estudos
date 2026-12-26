@@ -856,7 +856,11 @@ export default function InicioModule({
             )}
           </div>
 
-          <div className="dalet-home-card relative overflow-hidden p-5 sm:p-6 pb-8 space-y-4">
+          {/* Âncora da aba "Eu" da barra inferior (26 dez 2026): o
+              bonequinho rola até aqui — sua semana, retome e estudos
+              recentes logo abaixo. Quando o login existir, este é o
+              lugar da conta; por enquanto, nada de "em breve". */}
+          <div id="minha-atividade-dalet" className="dalet-home-card relative overflow-hidden p-5 sm:p-6 pb-8 space-y-4 scroll-mt-28">
             <img src={imgSemana} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.16 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
             <div className="relative flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
               <h3 className="text-[13px] font-semibold uppercase tracking-wider text-[var(--home-ink-muted)]">Sua semana</h3>
