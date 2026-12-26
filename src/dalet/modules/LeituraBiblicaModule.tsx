@@ -2972,12 +2972,16 @@ export default function LeituraBiblicaModule({
   // painel principal do Workspace, sem duplicar.
   const readerColumn = (
       <div
-        className={`mx-auto mt-3 w-full space-y-3 ${
-          displayPrefs.textAlignment === 'justificado'
-            ? 'max-w-none px-2 sm:px-3 lg:px-4'
-            : displayPrefs.twoColumns
-              ? 'max-w-[1080px] px-4 sm:px-6 lg:px-4'
-              : 'max-w-[800px] px-4 sm:px-6 lg:px-0'
+        className={`mt-3 w-full space-y-3 ${
+          displayPrefs.textWide
+            ? 'mx-auto max-w-none px-1.5 sm:px-3 lg:px-4'
+            : displayPrefs.textAlignment === 'justificado'
+              ? 'mx-auto max-w-none px-2 sm:px-3 lg:px-4'
+              : displayPrefs.twoColumns
+                ? 'mx-auto max-w-[1080px] px-4 sm:px-6 lg:px-4'
+                : displayPrefs.textAlignment === 'direita'
+                  ? 'ml-auto mr-0 max-w-[800px] px-4 sm:px-6 lg:px-0'
+                  : 'mr-auto ml-0 max-w-[800px] px-4 sm:px-6 lg:px-0'
         }`}
         style={
           {
@@ -3172,6 +3176,7 @@ export default function LeituraBiblicaModule({
         headingFontFamily={displayPrefs.headingFontFamily}
         headingFontSizePercent={displayPrefs.headingFontSizePercent}
         textAlignment={displayPrefs.textAlignment}
+        textWide={displayPrefs.textWide}
         verseGapPx={verseGapPx}
         headingSpacingPercent={displayPrefs.headingSpacingPercent}
         cleanReading={displayPrefs.cleanReading}
