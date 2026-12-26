@@ -14,6 +14,13 @@ import imgDia4 from '../../assets/images/devocional/dev-dia4-forca-v1.webp';
 import imgDia5 from '../../assets/images/devocional/dev-dia5-perdao-v1.webp';
 import imgDia6 from '../../assets/images/devocional/dev-dia6-gratidao-v1.webp';
 import imgDia7 from '../../assets/images/devocional/dev-dia7-descanso-v1.webp';
+import imgDia8 from '../../assets/images/devocional/dev-dia8-fe-v1.webp';
+import imgDia9 from '../../assets/images/devocional/dev-dia9-familia-v1.webp';
+import imgDia10 from '../../assets/images/devocional/dev-dia10-trabalho-v1.webp';
+import imgDia11 from '../../assets/images/devocional/dev-dia11-luto-v1.webp';
+import imgDia12 from '../../assets/images/devocional/dev-dia12-esperanca-v1.webp';
+import imgDia13 from '../../assets/images/devocional/dev-dia13-sabedoria-v1.webp';
+import imgDia14 from '../../assets/images/devocional/dev-dia14-coragem-v1.webp';
 
 /**
  * DALET | DEVOCIONAL — preparado localmente em 26 dez 2026,
@@ -269,12 +276,241 @@ const DIAS: Dia[] = [
     alt: 'Pastor com ovelhas descansando sob oliveira grande ao entardecer sereno',
     legenda: 'Representação artística — ele me faz deitar em pastos verdejantes (Salmo 23:2).',
   },
+  {
+    id: 'dev-dia-8', numero: 8, tema: 'Fé', titulo: 'Crer no que ainda não se vê',
+    chave: { rotulo: 'Hebreus 11:1', livro: 'heb', nome: 'Hebreus', capitulo: 11, versiculo: 1 },
+    leitura: [
+      { rotulo: 'Hebreus 11:1-6', livro: 'heb', nome: 'Hebreus', capitulo: 11, versiculo: 1 },
+      { rotulo: 'Marcos 9:23-24', livro: 'mar', nome: 'Marcos', capitulo: 9, versiculo: 23 },
+      { rotulo: 'Romanos 10:17', livro: 'rom', nome: 'Romanos', capitulo: 10, versiculo: 17 },
+    ],
+    reflexao: [
+      'A fé bíblica não é otimismo nem força do pensamento: é certeza apoiada no caráter de Deus. Hebreus a chama de fundamento do que se espera e prova do que não se vê. Quem crê não finge que a promessa já chegou; vive hoje como quem sabe que ela é mais real do que o atraso.',
+      'O pai do menino em Marcos 9 fez a oração mais honesta da Bíblia: «eu creio; ajuda-me na minha incredulidade». Jesus não exigiu fé perfeita antes de agir; recebeu a fé misturada com medo e a fortaleceu no caminho. Deus não espera você parar de tremer para começar a confiar.',
+      'A fé vem pelo ouvir a Palavra, não por fabricar emoções. Quando a fé enfraquece, o remédio não é se culpar, é voltar ao texto: reler promessas, lembrar feitos, ouvir de novo. Hoje, dê um passo concreto na direção do que Deus já disse, mesmo sem ver o fim da estrada.',
+    ],
+    oracao: 'Senhor, eu creio; ajuda-me na minha incredulidade. Firma o meu coração nas tuas promessas e dá-me coragem para dar hoje o passo que a fé pede. Amém.',
+    aplicacao: [
+      'Releia uma promessa bíblica e ore sobre ela com as suas palavras.',
+      'Dê um passo prático de obediência que você vinha adiando por medo.',
+      'Conte a alguém um feito passado de Deus que sustenta a sua fé hoje.',
+    ],
+    estudo: {
+      original: '«Fé» é pístis (πίστις), confiança e fidelidade ao mesmo tempo. «Fundamento» é hypóstasis, aquilo que está por baixo sustentando; «prova» é élenchos, evidência que convence. A fé não cria a realidade: apoia-se nela.',
+      contexto: 'Hebreus 11 é a galeria dos que creram sem ver o cumprimento completo. O capítulo anterior termina com o justo vivendo pela fé; o 11 mostra essa fé em vidas concretas, de Abel aos profetas.',
+      perguntas: [
+        'Sua fé está apoiada no caráter de Deus ou no seu humor do dia?',
+        'Que passo de obediência a incredulidade tem adiado?',
+        'Que promessa você precisa ouvir de novo hoje?',
+      ],
+    },
+    imagem: imgDia8,
+    alt: 'Homem de costas caminhando por caminho de pedra sobre águas ao amanhecer dourado',
+    legenda: 'Representação artística — a fé que anda sobre o que ainda não se vê (Hebreus 11:1).',
+  },
+  {
+    id: 'dev-dia-9', numero: 9, tema: 'Família', titulo: 'Eu e a minha casa serviremos ao Senhor',
+    chave: { rotulo: 'Josué 24:15', livro: 'jos', nome: 'Josué', capitulo: 24, versiculo: 15 },
+    leitura: [
+      { rotulo: 'Josué 24:14-15', livro: 'jos', nome: 'Josué', capitulo: 24, versiculo: 14 },
+      { rotulo: 'Salmo 127:1-3', livro: 'sal', nome: 'Salmos', capitulo: 127, versiculo: 1 },
+      { rotulo: 'Efésios 6:1-4', livro: 'efe', nome: 'Efésios', capitulo: 6, versiculo: 1 },
+    ],
+    reflexao: [
+      'Josué, velho e diante de todo o povo, não impôs a fé à força: declarou a decisão da própria casa. Família forte nas Escrituras não nasce de controle, nasce de exemplo e de uma escolha renovada: «eu e a minha casa serviremos ao Senhor». Quem lidera em casa lidera primeiro com a própria vida.',
+      'O Salmo 127 lembra que casa é construção de Deus antes de ser projeto nosso: «se o Senhor não edificar a casa, em vão trabalham os que a edificam». Filhos são herança, não posse; cônjuge é aliança, não funcionário das nossas expectativas. Orar pela família é reconhecer quem é o verdadeiro construtor.',
+      'Paulo equilibra autoridade e ternura: filhos obedecem, pais não provocam à ira. Lar cristão não é lar sem conflito; é lar onde o conflito termina em perdão, a mesa tem gratidão e a Palavra tem lugar. Hoje, abençoe alguém da sua casa pelo nome, em voz alta.',
+    ],
+    oracao: 'Senhor, edifica a minha casa. Que a minha família te sirva com alegria, que haja perdão rápido, palavras de bênção e a tua presença à nossa mesa. Amém.',
+    aplicacao: [
+      'Ore hoje por cada pessoa da sua casa, pelo nome e por uma necessidade concreta.',
+      'Faça uma refeição ou conversa sem celular, com gratidão expressa.',
+      'Peça perdão ou libere perdão dentro de casa, sem adiar.',
+    ],
+    estudo: {
+      original: '«Casa» em Josué 24:15 é bayit (בַּיִת), que significa casa, família e linhagem ao mesmo tempo. «Serviremos» é ʿābad, servir e adorar: na Bíblia, culto e serviço são a mesma palavra.',
+      contexto: 'Josué 24 é a renovação da aliança em Siquém, no fim da vida de Josué. A declaração da casa vem depois de recontar tudo o que Deus fez: a decisão da família nasce da memória da graça.',
+      perguntas: [
+        'Sua casa vê em você o exemplo que você cobra dela?',
+        'Onde você tem tentado edificar sem o Senhor?',
+        'Quem da sua família precisa ouvir uma bênção sua hoje?',
+      ],
+    },
+    imagem: imgDia9,
+    alt: 'Família antiga à mesa com pão, lamparina e rostos inteiros em luz dourada',
+    legenda: 'Representação artística — a casa que serve ao Senhor, à mesa (Josué 24:15).',
+  },
+  {
+    id: 'dev-dia-10', numero: 10, tema: 'Trabalho', titulo: 'Trabalhar como para o Senhor',
+    chave: { rotulo: 'Colossenses 3:23', livro: 'col', nome: 'Colossenses', capitulo: 3, versiculo: 23 },
+    leitura: [
+      { rotulo: 'Colossenses 3:22-24', livro: 'col', nome: 'Colossenses', capitulo: 3, versiculo: 22 },
+      { rotulo: 'Provérbios 16:3', livro: 'pro', nome: 'Provérbios', capitulo: 16, versiculo: 3 },
+      { rotulo: 'Eclesiastes 9:10', livro: 'ecl', nome: 'Eclesiastes', capitulo: 9, versiculo: 10 },
+    ],
+    reflexao: [
+      'Paulo escreveu «fazei-o de todo o coração, como ao Senhor» para servos, gente cujo trabalho ninguém aplaudia. A Bíblia dignifica o trabalho comum: o valor dele não está no cargo, está em para quem é feito. Quem trabalha para Deus não precisa de plateia para fazer bem feito.',
+      'Provérbios manda entregar as obras ao Senhor antes de executá-las: consagração vem antes de estratégia. E Eclesiastes manda fazer com todas as forças o que a mão encontrar — diligência sem idolatria. Trabalho é chamado, não é deus: ele sustenta a vida, mas não pode ocupar o lugar do Autor da vida.',
+      'Há dias de trabalho invisível: cuidar da casa, estudar, procurar emprego, recomeçar. Nada disso é pequeno diante de Deus. Hoje, consagre a tarefa mais simples do seu dia e faça-a como oferta: com capricho, honestidade e descanso sem culpa ao final.',
+    ],
+    oracao: 'Senhor, entrego-te as minhas obras de hoje. Que eu trabalhe de todo o coração, como para ti, com honestidade nas mãos e paz no coração. Amém.',
+    aplicacao: [
+      'Consagre em oração a principal tarefa de hoje antes de começar.',
+      'Faça bem feito um serviço que ninguém vai notar.',
+      'Encerre o dia com descanso real, sem transformar trabalho em ídolo.',
+    ],
+    estudo: {
+      original: '«Fazei» em Colossenses 3:23 é ergázomai (ἐργάζομαι), trabalhar e produzir. No hebraico, ʿābad significa trabalhar, servir e adorar — o mesmo verbo do culto: trabalho consagrado é adoração com as mãos.',
+      contexto: 'Colossenses 3 trata da vida nova em casa e no trabalho, numa sociedade de senhores e servos. Paulo não romantiza a injustiça; dá ao trabalhador um Senhor maior que o patrão e uma recompensa maior que o salário.',
+      perguntas: [
+        'Você trabalha para aprovação de quem?',
+        'Que tarefa simples pode virar oferta hoje?',
+        'Seu trabalho tem servido à vida ou ocupado o lugar de Deus?',
+      ],
+    },
+    imagem: imgDia10,
+    alt: 'Carpinteiro antigo trabalhando madeira em oficina de pedra com luz dourada',
+    legenda: 'Representação artística — o trabalho das mãos feito como para o Senhor (Colossenses 3:23).',
+  },
+  {
+    id: 'dev-dia-11', numero: 11, tema: 'Luto', titulo: 'Eu sou a ressurreição e a vida',
+    chave: { rotulo: 'João 11:25', livro: 'joa', nome: 'João', capitulo: 11, versiculo: 25 },
+    leitura: [
+      { rotulo: 'João 11:21-27', livro: 'joa', nome: 'João', capitulo: 11, versiculo: 21 },
+      { rotulo: 'Salmo 34:18', livro: 'sal', nome: 'Salmos', capitulo: 34, versiculo: 18 },
+      { rotulo: '1 Tessalonicenses 4:13-14', livro: '1ts', nome: '1 Tessalonicenses', capitulo: 4, versiculo: 13 },
+    ],
+    reflexao: [
+      'Marta recebeu Jesus com a frase de todo enlutado: «se tu estivesses aqui, meu irmão não teria morrido». Jesus não repreendeu a dor nem apressou a explicação; declarou quem ele é: «eu sou a ressurreição e a vida». No luto, a maior resposta de Deus não é uma explicação, é uma presença com nome.',
+      'Pouco depois, Jesus chorou diante do túmulo de Lázaro — sabendo que o ressuscitaria minutos depois. Isso autoriza as suas lágrimas: chorar não é falta de fé. O Salmo 34 garante que o Senhor está perto dos que têm o coração quebrantado; perto, não distante esperando você melhorar.',
+      'Paulo não manda os cristãos não chorarem; manda não chorarem como os que não têm esperança. A diferença não é a ausência de dor, é a presença de futuro: quem dormiu em Jesus, Deus o trará com ele. Hoje, chore se precisar, lembre com gratidão e segure a promessa com as duas mãos.',
+    ],
+    oracao: 'Senhor Jesus, tu és a ressurreição e a vida. Consola o meu coração enlutado, fica perto de mim nas lágrimas e firma a minha esperança no reencontro que prometeste. Amém.',
+    aplicacao: [
+      'Fale com Deus, sem filtro, sobre quem você perdeu e o que mais dói.',
+      'Agradeça por três memórias concretas da pessoa amada.',
+      'Console hoje alguém enlutado com presença, não só com palavras.',
+    ],
+    estudo: {
+      original: '«Ressurreição» é anástasis (ἀνάστασις), levantar-se de novo. No Salmo 34:18, «quebrantado» é šābar, quebrado em pedaços: Deus se aproxima do coração partido, não do coração arrumado.',
+      contexto: 'João 11 é o maior sinal do evangelho e o que precipita a cruz: dar vida a Lázaro custou a vida de Jesus. Marta confessa Cristo antes do milagre — fé que crê na pessoa, não só no resultado.',
+      perguntas: [
+        'Você tem permitido a si mesmo chorar diante de Deus?',
+        'Sua esperança está numa explicação ou numa pessoa?',
+        'Quem precisa da sua presença consoladora hoje?',
+      ],
+    },
+    imagem: imgDia11,
+    alt: 'Mulher enlutada junto a túmulo de pedra ao amanhecer, rosto inteiro com lágrimas',
+    legenda: 'Representação artística — lágrimas diante do túmulo e a luz da ressurreição (João 11:25).',
+  },
+  {
+    id: 'dev-dia-12', numero: 12, tema: 'Esperança', titulo: 'Esperança que não decepciona',
+    chave: { rotulo: 'Romanos 15:13', livro: 'rom', nome: 'Romanos', capitulo: 15, versiculo: 13 },
+    leitura: [
+      { rotulo: 'Romanos 15:13', livro: 'rom', nome: 'Romanos', capitulo: 15, versiculo: 13 },
+      { rotulo: 'Salmo 42:11', livro: 'sal', nome: 'Salmos', capitulo: 42, versiculo: 11 },
+      { rotulo: 'Hebreus 6:19', livro: 'heb', nome: 'Hebreus', capitulo: 6, versiculo: 19 },
+    ],
+    reflexao: [
+      'Paulo ora para que o Deus da esperança encha os romanos de alegria e paz no crer, para transbordarem de esperança pelo poder do Espírito. Esperança bíblica não é torcida: é transbordamento de quem conhece o fim da história. Ela não nega a noite; sabe que a manhã vem.',
+      'O salmista do Salmo 42 conversa com a própria alma abatida: «espera em Deus, pois ainda o louvarei». Há dias em que a esperança precisa ser pregada para si mesmo. Hebreus a chama de âncora da alma, firme e segura, presa não no fundo do mar das circunstâncias, mas dentro do véu, onde Cristo já entrou.',
+      'Âncora não impede a tempestade; impede o naufrágio. Você pode balançar sem afundar. Hoje, prenda a alma de novo: relembre uma promessa, cante um louvor antigo e declare sobre o seu futuro o que Deus já declarou.',
+    ],
+    oracao: 'Deus da esperança, enche-me de alegria e paz no crer. Que a minha alma fique ancorada em ti, firme na tempestade, transbordando de esperança. Amém.',
+    aplicacao: [
+      'Declare em voz alta uma promessa de Deus sobre o seu futuro.',
+      'Cante ou ouça um louvor que já sustentou você antes.',
+      'Envie uma palavra de esperança a alguém desanimado.',
+    ],
+    estudo: {
+      original: '«Esperança» é elpís (ἐλπίς), expectativa confiante do bem futuro. No hebraico, tôḥelet e tiqwâ ligam esperar e corda: esperança é o fio que prende a alma ao futuro de Deus.',
+      contexto: 'Romanos 15:13 fecha a seção sobre judeus e gentios acolhendo-se mutuamente: a esperança comum sustenta a unidade. O Salmo 42 é lamento de exilado longe do templo, que se recusa a terminar em desespero.',
+      perguntas: [
+        'Sua esperança está ancorada onde?',
+        'Que promessa você precisa pregar para a própria alma?',
+        'Quem pode transbordar esperança através de você hoje?',
+      ],
+    },
+    imagem: imgDia12,
+    alt: 'Âncora antiga firme em porto de pedra ao amanhecer dourado',
+    legenda: 'Representação artística — a esperança como âncora da alma, firme e segura (Hebreus 6:19).',
+  },
+  {
+    id: 'dev-dia-13', numero: 13, tema: 'Sabedoria', titulo: 'Peça sabedoria a Deus',
+    chave: { rotulo: 'Tiago 1:5', livro: 'tia', nome: 'Tiago', capitulo: 1, versiculo: 5 },
+    leitura: [
+      { rotulo: 'Tiago 1:5-6', livro: 'tia', nome: 'Tiago', capitulo: 1, versiculo: 5 },
+      { rotulo: 'Provérbios 9:10', livro: 'pro', nome: 'Provérbios', capitulo: 9, versiculo: 10 },
+      { rotulo: 'Eclesiastes 7:12', livro: 'ecl', nome: 'Eclesiastes', capitulo: 7, versiculo: 12 },
+    ],
+    reflexao: [
+      'Tiago não manda os que enfrentam provações fingirem força; manda pedirem sabedoria. E descreve Deus como quem dá a todos liberalmente, sem lançar em rosto. Pedir sabedoria não é sinal de fraqueza espiritual: é o caminho que o próprio Deus abriu para quem não sabe o que fazer.',
+      'Sabedoria bíblica não é acúmulo de informação: é saber viver diante de Deus. Provérbios diz que ela começa no temor do Senhor — reverência que ordena os desejos. E Eclesiastes a chama de sombra protetora, como o dinheiro, mas melhor: ela preserva a vida de quem a possui.',
+      'Salomão pediu coração entendido e recebeu mais do que pediu. Hoje, antes de decidir no impulso, pare e peça: Deus não humilha quem pede. Depois, ouça conselho, confira a Palavra e decida com calma — sabedoria também é ritmo.',
+    ],
+    oracao: 'Senhor, falta-me sabedoria e eu te peço sem vergonha: dá-me entendimento para decidir bem, temor para viver certo e calma para não agir no impulso. Amém.',
+    aplicacao: [
+      'Apresente a Deus, pelo nome, a decisão que você precisa tomar.',
+      'Ouça hoje o conselho de alguém sábio e temente a Deus.',
+      'Confira na Bíblia se a sua decisão combina com a vontade revelada.',
+    ],
+    estudo: {
+      original: '«Sabedoria» é sophía (σοφία); no hebraico, ḥokmâ (חָכְמָה), habilidade de viver bem. «Liberalmente» em Tiago 1:5 é haplôs, com simplicidade generosa: Deus dá sem cálculo mesquinho.',
+      contexto: 'Tiago escreve a cristãos dispersos sob provação. A sabedoria pedida no capítulo 1 reaparece no capítulo 3 como sabedoria do alto: pura, pacífica, cheia de misericórdia — bem diferente da esperteza do mundo.',
+      perguntas: [
+        'Você tem pedido sabedoria ou só saída rápida?',
+        'Que decisão precisa de calma antes de ser tomada?',
+        'Quem é a voz sábia que você tem ignorado?',
+      ],
+    },
+    imagem: imgDia13,
+    alt: 'Anciã sábia com lamparina e pergaminho em branco, rosto inteiro em luz dourada',
+    legenda: 'Representação artística — a sabedoria pedida a Deus, luz para decidir (Tiago 1:5).',
+  },
+  {
+    id: 'dev-dia-14', numero: 14, tema: 'Coragem', titulo: 'Sê forte e corajoso',
+    chave: { rotulo: 'Josué 1:9', livro: 'jos', nome: 'Josué', capitulo: 1, versiculo: 9 },
+    leitura: [
+      { rotulo: 'Josué 1:6-9', livro: 'jos', nome: 'Josué', capitulo: 1, versiculo: 6 },
+      { rotulo: 'Deuteronômio 31:6', livro: 'deu', nome: 'Deuteronômio', capitulo: 31, versiculo: 6 },
+      { rotulo: '2 Timóteo 1:7', livro: '2ti', nome: '2 Timóteo', capitulo: 1, versiculo: 7 },
+    ],
+    reflexao: [
+      'Josué recebeu a ordem «sê forte e corajoso» três vezes no mesmo capítulo — porque Deus conhecia o tamanho do medo dele. Coragem bíblica não é ausência de medo: é obediência com o coração tremendo, apoiada numa promessa: «o Senhor teu Deus é contigo por onde quer que andares».',
+      'A coragem de Josué tinha fundamento e alimento: a Palavra meditada dia e noite. Deus não mandou Josué confiar no próprio ânimo; mandou guardar o livro e andar nele. Quem se alimenta da promessa tem de onde tirar força quando a margem do rio parece larga demais.',
+      'Paulo lembra a Timóteo que Deus não deu espírito de covardia, mas de poder, amor e equilíbrio. Coragem cristã não é gritaria: é firmeza com amor e cabeça no lugar. Hoje, atravesse o seu Jordão: faça a ligação, peça o perdão, comece o projeto, diga a verdade — Deus vai com você.',
+    ],
+    oracao: 'Senhor, eu ouço a tua ordem e a tua promessa: serei forte e corajoso porque tu és comigo. Tira a covardia, dá-me poder, amor e equilíbrio para obedecer hoje. Amém.',
+    aplicacao: [
+      'Identifique o «Jordão» que você vem adiando atravessar.',
+      'Medite hoje em Josué 1:9 em voz alta, três vezes, como Deus repetiu a Josué.',
+      'Dê o primeiro passo concreto antes do fim do dia.',
+    ],
+    estudo: {
+      original: '«Sê forte» é ḥāzaq (חָזַק), firmar-se, agarrar com força; «corajoso» é ʾāmaṣ, ser resoluto. Em 2 Timóteo 1:7, «covardia» é deilía, timidez que encolhe — o oposto do espírito que Deus deu.',
+      contexto: 'Josué assume a liderança após a morte de Moisés, diante do Jordão e de Jericó. A ordem de coragem vem ligada à obediência à lei: a força do líder nasce da Palavra, não do temperamento.',
+      perguntas: [
+        'Que medo tem governado as suas decisões?',
+        'Sua coragem está alimentada pela Palavra ou só pelo ânimo?',
+        'Qual é o primeiro passo do seu Jordão hoje?',
+      ],
+    },
+    imagem: imgDia14,
+    alt: 'Josué diante do rio Jordão ao amanhecer, rosto inteiro, povo ao fundo',
+    legenda: 'Representação artística — diante do Jordão, forte e corajoso (Josué 1:9).',
+  },
 ];
 const PLANOS: { nome: string; descricao: string; dias: number[] }[] = [
   { nome: 'Sete manhãs com Deus', descricao: 'A semana completa, um dia de cada vez.', dias: [1, 2, 3, 4, 5, 6, 7] },
   { nome: 'Quando a ansiedade aperta', descricao: 'Trocar o círculo da preocupação pela paz.', dias: [3, 2, 7] },
   { nome: 'Recomeço e coração limpo', descricao: 'Para quem precisa começar de novo.', dias: [5, 1, 6] },
   { nome: 'Força para continuar', descricao: 'Para quem está cansado de esperar.', dias: [2, 4, 7] },
+  { nome: 'Duas semanas com Deus', descricao: 'Os catorze dias, um de cada vez.', dias: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] },
+  { nome: 'Fé e coragem', descricao: 'Para atravessar o Jordão sem ver o fim.', dias: [8, 14, 2] },
+  { nome: 'Família e trabalho', descricao: 'A casa e as mãos consagradas.', dias: [9, 10, 13] },
+  { nome: 'Luto e esperança', descricao: 'Lágrimas com futuro.', dias: [11, 12, 7] },
+  { nome: 'Sabedoria para decidir', descricao: 'Calma, conselho e Palavra antes do passo.', dias: [13, 2, 8] },
 ];
 const SECOES = [
   { id: 'dev-capa', titulo: 'Capa: o devocional de hoje' },
@@ -466,8 +702,8 @@ export default function DevocionalModule({ onNavigateModule, onSelectTool }: Dal
       </div>
     </Secao>
 
-    <Secao id="dev-progresso" etiqueta="MEU PROGRESSO" titulo="Sua semana com Deus, neste aparelho">
-      <p className="text-center">{totalFeitos === 0 ? 'Nenhum dia marcado ainda. Comece pelo devocional de hoje, na capa.' : totalFeitos === DIAS.length ? 'Semana completa: os sete dias feitos. Recomece a semana ou escolha um plano por tema.' : `${totalFeitos} de ${DIAS.length} dias feitos. Continue um dia de cada vez.`}</p>
+    <Secao id="dev-progresso" etiqueta="MEU PROGRESSO" titulo="Suas duas semanas com Deus, neste aparelho">
+      <p className="text-center">{totalFeitos === 0 ? 'Nenhum dia marcado ainda. Comece pelo devocional de hoje, na capa.' : totalFeitos === DIAS.length ? 'Jornada completa: os catorze dias feitos. Recomece ou escolha um plano por tema.' : `${totalFeitos} de ${DIAS.length} dias feitos. Continue um dia de cada vez.`}</p>
       <div className="flex flex-wrap justify-center gap-2">
         {DIAS.map((d) => <a key={d.id} href={`#${d.id}`} className="rounded-full border border-[var(--dalet-border)] bg-white/40 px-4 py-1.5 text-sm font-semibold text-[var(--dalet-olive-950)] no-underline">Dia {d.numero} · {d.tema}{progresso.feitos[d.id] ? ' ✓' : ''}</a>)}
       </div>
