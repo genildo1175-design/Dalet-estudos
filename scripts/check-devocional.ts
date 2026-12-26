@@ -10,29 +10,29 @@ const retorno = readFileSync('src/dalet/components/retornoRevista.ts', 'utf8');
 check('revista com título', mod.includes('DALET | DEVOCIONAL'));
 check('capa do dia', mod.includes('dev-capa') && mod.includes('diaDeHoje') && mod.includes('O DEVOCIONAL DE HOJE'));
 check('método cinco movimentos', mod.includes('dev-metodo') && mod.includes('cinco movimentos'));
-for (const id of ['dev-dia-1', 'dev-dia-2', 'dev-dia-3', 'dev-dia-4', 'dev-dia-5', 'dev-dia-6', 'dev-dia-7'])
+for (const id of ['dev-dia-1', 'dev-dia-2', 'dev-dia-3', 'dev-dia-4', 'dev-dia-5', 'dev-dia-6', 'dev-dia-7', 'dev-dia-8', 'dev-dia-9', 'dev-dia-10', 'dev-dia-11', 'dev-dia-12', 'dev-dia-13', 'dev-dia-14'])
   check('dia ' + id, mod.includes(`id: '${id}'`));
-for (const tema of ['Presença', 'Confiança', 'Ansiedade', 'Força', 'Perdão', 'Gratidão', 'Descanso'])
+for (const tema of ['Presença', 'Confiança', 'Ansiedade', 'Força', 'Perdão', 'Gratidão', 'Descanso', 'Fé', 'Família', 'Trabalho', 'Luto', 'Esperança', 'Sabedoria', 'Coragem'])
   check('tema ' + tema, mod.includes(`tema: '${tema}'`));
 check('estrutura de cada dia', mod.includes('VersiculoChave') && mod.includes('Leitura do dia') && mod.includes('ORAÇÃO') && mod.includes('Aplicação de hoje'));
-check('reflexão profunda nos sete dias', (mod.match(/reflexao: \[/g) || []).length === 7);
-check('planos por tema', mod.includes('dev-planos') && mod.includes('Quando a ansiedade aperta') && mod.includes('Recomeço e coração limpo') && mod.includes('Força para continuar'));
+check('reflexão profunda nos catorze dias', (mod.match(/reflexao: \[/g) || []).length === 14);
+check('planos por tema', mod.includes('dev-planos') && mod.includes('Quando a ansiedade aperta') && mod.includes('Recomeço e coração limpo') && mod.includes('Força para continuar') && mod.includes('Duas semanas com Deus') && mod.includes('Fé e coragem') && mod.includes('Família e trabalho') && mod.includes('Luto e esperança') && mod.includes('Sabedoria para decidir'));
 check('progresso salvo no aparelho', mod.includes('dalet-devocional-progresso-v1') && mod.includes('localStorage.setItem(CHAVE_PROGRESSO') && mod.includes('Marcar devocional como feito'));
 check('simples direto estudo aprofundamento', mod.includes("modo === 'estudo'") && mod.includes('APROFUNDAMENTO · MODO ESTUDO') && mod.includes('No original:') && mod.includes('Perguntas para aprofundar'));
-check('original dos sete dias', mod.includes('pānîm') && mod.includes('bāṭaḥ') && mod.includes('merimnáō') && mod.includes('qāwāh') && mod.includes('bārāʾ') && mod.includes('eucharistéō') && mod.includes('anapaúō'));
+check('original dos catorze dias', mod.includes('pānîm') && mod.includes('bāṭaḥ') && mod.includes('merimnáō') && mod.includes('qāwāh') && mod.includes('bārāʾ') && mod.includes('eucharistéō') && mod.includes('anapaúō') && mod.includes('pístis') && mod.includes('bayit') && mod.includes('ergázomai') && mod.includes('anástasis') && mod.includes('elpís') && mod.includes('sophía') && mod.includes('ḥāzaq'));
 check('prévia ARC mouse e foco', mod.includes('onMouseEnter={mostrar}') && mod.includes('onFocus={mostrar}') && mod.includes("getPassage(livro, capitulo, inicial, final, 'ARC')"));
 check('clique direto e retorno exato', mod.includes('abrirVersiculo(referencia.bookId, referencia.chapter, referencia.verse)') && mod.includes("guardarRetornoRevista('devocional'") && mod.includes("consumirRetornoRevista('devocional')"));
 check('retorno registrado', retorno.includes("'devocional'"));
 check('banner margem a margem fundo claro', mod.includes('aspect-video w-full') && mod.includes('bg-[var(--dalet-ivory)]') && mod.includes('text-justify') && !mod.includes('bg-black') && !mod.includes('object-contain'));
-check('legendas com natureza', (mod.match(/Representação artística/g) || []).length >= 8);
-for (const img of ['dev-capa-amanhecer-v1', 'dev-dia1-presenca-v1', 'dev-dia2-confianca-v1', 'dev-dia3-ansiedade-v1', 'dev-dia4-forca-v1', 'dev-dia5-perdao-v1', 'dev-dia6-gratidao-v1', 'dev-dia7-descanso-v1']) {
+check('legendas com natureza', (mod.match(/Representação artística/g) || []).length >= 15);
+for (const img of ['dev-capa-amanhecer-v1', 'dev-dia1-presenca-v1', 'dev-dia2-confianca-v1', 'dev-dia3-ansiedade-v1', 'dev-dia4-forca-v1', 'dev-dia5-perdao-v1', 'dev-dia6-gratidao-v1', 'dev-dia7-descanso-v1', 'dev-dia8-fe-v1', 'dev-dia9-familia-v1', 'dev-dia10-trabalho-v1', 'dev-dia11-luto-v1', 'dev-dia12-esperanca-v1', 'dev-dia13-sabedoria-v1', 'dev-dia14-coragem-v1']) {
   check('imagem ligada ' + img, mod.includes(`devocional/${img}.webp`));
   check('imagem existe ' + img, existsSync(`src/assets/images/devocional/${img}.webp`));
 }
-check('oito imagens distintas sem repetição', new Set([...mod.matchAll(/devocional\/(dev-[a-z0-9-]+)\.webp/g)].map((m) => m[1])).size === 8);
+check('quinze imagens distintas sem repetição', new Set([...mod.matchAll(/devocional\/(dev-[a-z0-9-]+)\.webp/g)].map((m) => m[1])).size === 15);
 check('menu categoria própria um toque', menu.includes("id: 'cat-devocional'") && (menu.match(/nav-devocional/g) || []).length === 1);
 check('registro nos dois modos', registro.includes("id: 'devocional'") && registro.includes("modos: ['simples', 'estudo']") && registro.includes("import('../modules/DevocionalModule')"));
 check('id de módulo declarado', navegacao.includes("| 'devocional'"));
-check('sem bastidores na tela', !mod.includes('em breve') && !mod.includes('lote 1') && !mod.includes('piloto'));
+check('sem bastidores na tela', !mod.includes('em breve') && !mod.includes('lote 1') && !mod.includes('lote 2') && !mod.includes('piloto'));
 check('selo honesto', mod.includes('Estudo gerado por IA · não revisado'));
 console.log(`check-devocional: ${n} verificações verdes`);
