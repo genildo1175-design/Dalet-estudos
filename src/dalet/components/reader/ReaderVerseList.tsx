@@ -130,6 +130,8 @@ interface ReaderVerseRowProps {
   rowClass: string;
   /** Alinhamento do texto (menu Aa); justificado alarga a coluna. */
   textAlignment: ReaderTextAlignment;
+  /** Texto amplo (Aa): número perto do texto, margem mínima. */
+  textWide: boolean;
   /** Respiro acima deste versículo, já escalado pelo menu Aa. */
   verseGapPx: number;
   /** Espaço do subtítulo, % do de hoje (menu Aa). */
@@ -214,6 +216,8 @@ export interface ReaderVerseListProps {
   headingFontSizePercent: number;
   /** Alinhamento do texto bíblico (menu Aa). */
   textAlignment: ReaderTextAlignment;
+  /** Texto amplo (Aa): margem bem pequena, número perto do texto. */
+  textWide: boolean;
   /** Espaço entre versículos já escalado, em px (menu Aa). */
   verseGapPx: number;
   /** Espaço antes/depois do subtítulo, % do de hoje (menu Aa). */
@@ -293,6 +297,7 @@ export function ReaderVerseList({
   headingFontFamily,
   headingFontSizePercent,
   textAlignment,
+  textWide,
   verseGapPx,
   headingSpacingPercent,
   cleanReading,
@@ -820,6 +825,7 @@ export function ReaderVerseList({
                     headingFontFamily={headingFontFamily}
                     headingFontSizePercent={headingFontSizePercent}
                     textAlignment={textAlignment}
+                    textWide={textWide}
                     verseGapPx={verseGapPx}
                     headingSpacingPercent={headingSpacingPercent}
                     rowClass={verseDensityClasses.row}
@@ -983,6 +989,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
   headingFontFamily,
   headingFontSizePercent,
   textAlignment,
+  textWide,
   verseGapPx,
   headingSpacingPercent,
   rowClass,
@@ -1042,8 +1049,12 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                 : 'text-[var(--dalet-reader-heading)]'
             } ${
               textAlignment === 'direita'
-                  ? 'pl-1 pr-2 sm:pr-3'
-                  : 'pl-[46px] sm:pl-[54px] pr-1'
+                  ? textWide
+                    ? 'pl-1 pr-[30px] sm:pr-[34px]'
+                    : 'pl-1 pr-[46px] sm:pr-[54px]'
+                  : textWide
+                    ? 'pl-[30px] sm:pl-[34px] pr-1'
+                    : 'pl-[46px] sm:pl-[54px] pr-1'
             } leading-snug`}
             style={{
               fontSize: `${readerHeadingFontSizePx(fontSizePx, headingFontSizePercent)}px`,
@@ -1076,9 +1087,9 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
             : ''
         }`}
       >
-        <div className="flex items-start gap-2.5 sm:gap-3.5">
+        <div className={`flex items-start ${textAlignment === 'direita' ? 'flex-row-reverse ' : ''}${textWide ? 'gap-1.5 sm:gap-2' : 'gap-2.5 sm:gap-3.5'}`}>
           {/* Coluna esquerda: número discreto do versículo + pontinho de sinalização */}
-          <div className="w-7 shrink-0 pt-[0.26em] flex flex-col items-center gap-1 select-none">
+          <div className={`${textWide ? 'w-6' : 'w-7'} shrink-0 pt-[0.26em] flex flex-col items-center gap-1 select-none`}>
             <button
               type="button"
               onClick={(e) => {

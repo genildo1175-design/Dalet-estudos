@@ -379,8 +379,9 @@ export function ReaderReadingSettings({
           plusLabel="Aumentar espaço entre linhas"
         />
       </div>
-      {/* Alinhamento do texto e espaço entre versículos. No
-          justificado a coluna alarga para quase toda a largura. */}
+      {/* Alinhamento do texto, texto amplo e espaço entre
+          versículos. O amplo é interruptor próprio: margem bem
+          pequena e número perto do texto, com qualquer alinhamento. */}
       <div className="mt-2.5 grid grid-cols-1 gap-x-5 gap-y-2.5 border-t border-[var(--dalet-border)] pt-2.5 @min-[560px]:grid-cols-2">
         <div>
           <SectionLabel>Alinhamento do texto</SectionLabel>
@@ -410,6 +411,12 @@ export function ReaderReadingSettings({
               );
             })}
           </div>
+          <SwitchRow
+            title="Texto amplo"
+            description="Margem bem pequena: o texto ocupa quase toda a tela e o número fica perto do versículo."
+            checked={prefs.textWide}
+            onChange={(next) => onChangePrefs({ textWide: next })}
+          />
         </div>
         <Stepper
           label="Espaço entre versículos"

@@ -82,6 +82,14 @@ export interface ReaderDisplayPrefs {
    */
   textAlignment: ReaderTextAlignment;
   /**
+   * Texto amplo (26 dez 2026): margem bem pequena, texto ocupando
+   * quase toda a tela e número do versículo perto do texto.
+   * Interruptor próprio, separado do alinhamento, para valer com
+   * esquerda, justificado ou direita sem duplicar opção.
+   * Desligado por padrão; a escolha fica salva neste aparelho.
+   */
+  textWide: boolean;
+  /**
    * Espaço entre versículos, em porcentagem do respiro de hoje
    * (0% a 300%, passo 25). Padrão 100%: igual ao de sempre.
    */
@@ -156,6 +164,7 @@ export const DEFAULT_READER_DISPLAY_PREFS: ReaderDisplayPrefs = {
   headingFontSizePercent: 95,
   headingColor: 'padrao',
   textAlignment: 'esquerda',
+  textWide: false,
   verseSpacingPercent: 100,
   headingSpacingPercent: 100,
   lineSpacingValue: 1.8,
@@ -575,6 +584,7 @@ export function sanitizeReaderDisplayPrefs(raw: unknown): ReaderDisplayPrefs {
             )
           ? (value.textAlignment as ReaderTextAlignment)
           : DEFAULT_READER_DISPLAY_PREFS.textAlignment,
+    textWide: value.textWide === true,
     verseSpacingPercent: normalizeReaderSpacingPercent(
       value.verseSpacingPercent,
     ),
