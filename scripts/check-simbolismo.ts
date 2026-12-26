@@ -14,12 +14,12 @@ check('clique direto e retorno exato',mod.includes('abrirVersiculo(referencia.bo
 check('retorno registrado',retorno.includes("'simbolismo-tipologia'"));
 check('banner margem a margem fundo claro',mod.includes('aspect-video w-full')&&mod.includes('bg-[var(--dalet-ivory)]')&&mod.includes('text-justify')&&!mod.includes('bg-black')&&!mod.includes('object-contain'));
 check('legendas com natureza',mod.includes('Representação artística')&&mod.includes('Ilustração explicativa'));
-for(const img of ['simb-capa-cordeiro-v1','simb-cordeiro-servo-v1','simb-cordeiro-joao-v1','simb-mesa-estudo-simbolos-v1','simb-agua-viva-v1','simb-fogo-sarca-v1','simb-vento-luz-v1','simb-rocha-arvore-semente-v1','simb-leao-v1','simb-serpente-bronze-v1','simb-aguia-pomba-v1','simb-peixe-cavalo-bode-v1','simb-cajado-cetro-v1','simb-espada-escudo-v1','simb-coroa-selo-chave-v1','simb-porta-lampada-v1','simb-candelabro-calice-v1','simb-trono-manto-v1','simb-cores-tecidos-v1','simb-materiais-v1','simb-numeros-sete-v1','simb-numeros-doze-v1','simb-numeros-deserto-quarenta-v1','simb-eden-jardim-v1','simb-monte-v1','simb-vale-deserto-v1','simb-jordao-rio-v1','simb-jerusalem-siao-v1'])check('imagem '+img,mod.includes(`simbolismo/${img}.webp`));
-check('vinte e oito figuras distintas',(mod.match(/<Figura src=/g)||[]).length===28);
+for(const img of ['simb-capa-cordeiro-v1','simb-cordeiro-servo-v1','simb-cordeiro-joao-v1','simb-mesa-estudo-simbolos-v1','simb-agua-viva-v1','simb-fogo-sarca-v1','simb-vento-luz-v1','simb-rocha-arvore-semente-v1','simb-leao-v1','simb-serpente-bronze-v1','simb-aguia-pomba-v1','simb-peixe-cavalo-bode-v1','simb-cajado-cetro-v1','simb-espada-escudo-v1','simb-coroa-selo-chave-v1','simb-porta-lampada-v1','simb-candelabro-calice-v1','simb-trono-manto-v1','simb-cores-tecidos-v1','simb-materiais-v1','simb-numeros-sete-v1','simb-numeros-doze-v1','simb-numeros-deserto-quarenta-v1','simb-eden-jardim-v1','simb-monte-v1','simb-vale-deserto-v1','simb-jordao-rio-v1','simb-jerusalem-siao-v1','simb-tabernaculo-caminho-v1','simb-mesa-candelabro-v1','simb-arca-querubins-v1','simb-vestes-sacerdotais-v1','simb-pascoa-asmos-v1','simb-primicias-pentecostes-v1','simb-trombetas-expiacao-v1','simb-tabernaculos-dedicacao-v1'])check('imagem '+img,mod.includes(`simbolismo/${img}.webp`));
+check('trinta e seis figuras distintas',(mod.match(/<Figura src=/g)||[]).length===36);
 check('busca interna',mod.includes('Buscar símbolo, categoria ou assunto'));
 check('fontes domínio público',mod.includes('Fairbairn')&&mod.includes('Bullinger')&&mod.includes('Jukes')&&mod.includes('Lei 9.610/1998'));
 check('menu Pesquisa existente sem duplicar',menu.includes("id: 'nav-simbolismo-tipologia'")&&(menu.match(/nav-simbolismo-tipologia/g)||[]).length===1);
-check('referências no componente Ref',(mod.match(/<Ref /g)||[]).length>=320);
+check('referências no componente Ref',(mod.match(/<Ref /g)||[]).length>=390);
 for(const id of ['simb-agua','simb-fogo','simb-vento','simb-luz','simb-rocha','simb-arvore','simb-semente','simb-leao','simb-serpente','simb-aguia','simb-pomba','simb-peixe','simb-cavalo','simb-bode'])check('lote2 '+id,mod.includes(`id="${id}"`));
 check('lote2 línguas',mod.includes('Mayim')&&mod.includes('Rûaḥ')&&mod.includes('Nāḥāš')&&mod.includes('ʿAzāʾzēl'));
 check('lote2 evidência e erros',mod.includes('Transformar cada semente')&&mod.includes('Neustã'));
@@ -30,4 +30,9 @@ for(const id of ['simb-numeros-metodo','simb-numero-um-dois','simb-numero-tres-q
 check('lote4 línguas',mod.includes('Ševaʿ')&&mod.includes('ʿĒden')&&mod.includes('midbār')&&mod.includes('Ṣiyyôn'));
 check('lote4 numerologia nível E',mod.includes('Numerologia')&&mod.includes('códigos de barras'));
 check('lote4 666 hipótese declarada',mod.includes('Nero César')&&mod.includes('hipótese argumentada'));
+for(const id of ['simb-tab-caminho','simb-tab-mesa-candelabro','simb-tab-incenso-veu','simb-tab-arca-querubins','simb-tab-vestes','simb-festa-pascoa','simb-festa-primicias','simb-festa-trombetas','simb-festa-expiacao','simb-festa-tabernaculos','simb-festa-dedicacao-purim'])check('lote5 '+id,mod.includes(`id="${id}"`));
+check('lote5 línguas',mod.includes('Miškān')&&mod.includes('kappōret')&&mod.includes('ḥōšen')&&mod.includes('šābûʿôt')&&mod.includes('šôpār')&&mod.includes('sukkôt'));
+check('lote5 sem duplicar santuário e tempos',mod.includes('A planta e as peças moram no Santuário')&&mod.includes('O calendário das festas mora nos Tempos de Deus'));
+check('lote5 tradições declaradas',mod.includes('milagre do azeite')&&mod.includes('tradição posterior'));
+check('lote5 disposição leste-oeste',mod.includes('primeira peça que se encontra')&&mod.includes('entre ele e a porta da tenda'));
 console.log('check-simbolismo:',n,'verificações verdes');
