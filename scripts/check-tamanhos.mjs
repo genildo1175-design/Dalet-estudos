@@ -54,7 +54,12 @@ const TETO_MAIOR_JS = [1_100_000, 300_000];
 // a revista): total medido 10.663,2 KB, teto sobe para
 // 10,70 MB com motivo registrado e aprovado por Genildo junto
 // com o lote às 19:40 -03; entrada e inicialização não mudam.
-const TETO_TOTAL_JS = 10_700_000;
+// 25 dez 2026, lote 2 do Simbolismo e Tipologia (elementos
+// naturais e animais, pedaço preguiçoso que só baixa ao abrir
+// a revista): total medido 10.718,5 KB, teto sobe para
+// 10,75 MB com motivo registrado e aprovado por Genildo junto
+// com o lote às 23:28 -03; entrada e inicialização não mudam.
+const TETO_TOTAL_JS = 10_750_000;
 
 const arquivos = readdirSync('dist/assets');
 const kb = (bytes) => `${(bytes / 1000).toFixed(1)} KB`;

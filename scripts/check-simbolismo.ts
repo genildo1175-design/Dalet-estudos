@@ -14,10 +14,13 @@ check('clique direto e retorno exato',mod.includes('abrirVersiculo(referencia.bo
 check('retorno registrado',retorno.includes("'simbolismo-tipologia'"));
 check('banner margem a margem fundo claro',mod.includes('aspect-video w-full')&&mod.includes('bg-[var(--dalet-ivory)]')&&mod.includes('text-justify')&&!mod.includes('bg-black')&&!mod.includes('object-contain'));
 check('legendas com natureza',mod.includes('Representação artística')&&mod.includes('Ilustração explicativa'));
-for(const img of ['simb-capa-cordeiro-v1','simb-cordeiro-servo-v1','simb-cordeiro-joao-v1','simb-mesa-estudo-simbolos-v1'])check('imagem '+img,mod.includes(`simbolismo/${img}.webp`));
-check('quatro figuras distintas',(mod.match(/<Figura src=/g)||[]).length===4);
+for(const img of ['simb-capa-cordeiro-v1','simb-cordeiro-servo-v1','simb-cordeiro-joao-v1','simb-mesa-estudo-simbolos-v1','simb-agua-viva-v1','simb-fogo-sarca-v1','simb-vento-luz-v1','simb-rocha-arvore-semente-v1','simb-leao-v1','simb-serpente-bronze-v1','simb-aguia-pomba-v1','simb-peixe-cavalo-bode-v1'])check('imagem '+img,mod.includes(`simbolismo/${img}.webp`));
+check('doze figuras distintas',(mod.match(/<Figura src=/g)||[]).length===12);
 check('busca interna',mod.includes('Buscar símbolo, categoria ou assunto'));
 check('fontes domínio público',mod.includes('Fairbairn')&&mod.includes('Bullinger')&&mod.includes('Jukes')&&mod.includes('Lei 9.610/1998'));
 check('menu Pesquisa existente sem duplicar',menu.includes("id: 'nav-simbolismo-tipologia'")&&(menu.match(/nav-simbolismo-tipologia/g)||[]).length===1);
-check('referências no componente Ref',(mod.match(/<Ref /g)||[]).length>=25);
+check('referências no componente Ref',(mod.match(/<Ref /g)||[]).length>=130);
+for(const id of ['simb-agua','simb-fogo','simb-vento','simb-luz','simb-rocha','simb-arvore','simb-semente','simb-leao','simb-serpente','simb-aguia','simb-pomba','simb-peixe','simb-cavalo','simb-bode'])check('lote2 '+id,mod.includes(`id="${id}"`));
+check('lote2 línguas',mod.includes('Mayim')&&mod.includes('Rûaḥ')&&mod.includes('Nāḥāš')&&mod.includes('ʿAzāʾzēl'));
+check('lote2 evidência e erros',mod.includes('Transformar cada semente')&&mod.includes('Neustã'));
 console.log('check-simbolismo:',n,'verificações verdes');
