@@ -80,7 +80,12 @@ const TETO_MAIOR_JS = [1_100_000, 300_000];
 // revista): total medido 10.930,6 KB, teto sobe para
 // 10,95 MB com motivo registrado e aprovado por Genildo junto
 // com o lote às 10:00 -03; entrada e inicialização não mudam.
-const TETO_TOTAL_JS = 10_950_000;
+// 26 dez 2026, lote 9 do Simbolismo e Tipologia (glossário,
+// biblioteca e fechamento, pedaço preguiçoso que só baixa ao
+// abrir a revista): total medido 10.962,7 KB, teto sobe para
+// 11,00 MB com motivo registrado e aprovado por Genildo junto
+// com o lote às 10:15 -03; entrada e inicialização não mudam.
+const TETO_TOTAL_JS = 11_000_000;
 
 const arquivos = readdirSync('dist/assets');
 const kb = (bytes) => `${(bytes / 1000).toFixed(1)} KB`;
