@@ -163,7 +163,7 @@ function Secao({id,etiqueta,titulo,children}:{id:string;etiqueta:string;titulo:s
  return <section id={id} aria-label={titulo} className="scroll-mt-24 space-y-3"><p className="text-center text-xs font-semibold tracking-[0.18em] text-[var(--dalet-gold-700)]">{etiqueta}</p><h3 className="text-center font-dalet-display text-lg text-[var(--dalet-olive-950)] sm:text-xl">{titulo}</h3>{figura?<div className="grid overflow-hidden rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-ivory)] shadow-sm lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">{figura}<div className={painel}>{assuntos}</div></div>:<div className={`overflow-hidden rounded-2xl border border-[var(--dalet-border)] shadow-sm ${painel}`}>{assuntos}</div>}</section>;
 }
 function Figura({src,alt}:{src:string;alt:string}){
- return <figure className="flex min-h-64 items-center justify-center overflow-hidden bg-black lg:min-h-full"><img src={src} alt={alt} loading="lazy" className="aspect-video h-full w-full object-contain lg:aspect-auto" /></figure>;
+ return <figure className="aspect-video w-full self-start overflow-hidden lg:sticky lg:top-24"><img src={src} alt={alt} loading="lazy" className="h-full w-full object-cover object-center" /></figure>;
 }
 function Selo({nivel,texto}:{nivel:number;texto:string}){
  return <span className="mr-1 inline-block rounded-full border border-[var(--dalet-border)] px-2 py-0.5 text-xs font-semibold">Nível {nivel} · {texto}</span>;
