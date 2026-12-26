@@ -44,4 +44,8 @@ check('clássicos trechos e selo',mod.includes('tradução gerada por IA · não
 check('glossário termos',mod.includes('Parusia')&&mod.includes('Estado intermediário')&&mod.includes('Consumação'));
 check('bibliografia verificável',mod.includes('Commentary Critical and Explanatory')&&mod.includes('Nenhum título, autor ou citação foi inventado'));
 check('sem resumo antigo fontes',!mod.includes('id="esc-fontes"'));
-console.log(`Escatologia lotes 1-8 e 32 imagens conferida: ${n} verificações.`);
+check('banner grande e assuntos à direita',mod.includes('lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]')&&mod.includes('item.type===Figura'));
+check('texto justificado e títulos ao centro',mod.includes('[&_p]:text-justify')&&mod.includes('text-center font-dalet-display'));
+check('celular empilha sem cortar imagem',mod.includes('object-contain')&&!mod.includes('object-cover'));
+check('sem largura estreita antiga',!mod.includes('max-w-3xl'));
+console.log(`Escatologia lotes 1-8, 32 imagens e padrão banner grande conferida: ${n} verificações.`);
