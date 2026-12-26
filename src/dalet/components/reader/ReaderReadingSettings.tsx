@@ -11,7 +11,14 @@
  * outros: janela flutuante arrastável/gaveta/tela cheia no
  * computador, folha de baixo para cima no celular, com cor de fundo
  * própria do painel. Este componente é só o conteúdo — quem monta a
- * janela é o ReaderChapterHeader. Todas as escolhas ficam salvas
+ * janela é o ReaderChapterHeader. Classificação Simples × Estudo
+ * (regra de Genildo, 26 dez 2026): Simples = tamanho/espaços,
+ * alinhamento, texto amplo, fontes e cores do texto e do
+ * subtítulo, fundo, duas colunas e leitura limpa; Estudo = cor do
+ * original, marcadores nos números e número Strong acima da
+ * palavra (interruptor, tamanho e cor). Controle de Estudo não
+ * aparece no Simples e a preferência salva não é apagada. Todas as
+ * escolhas ficam salvas
  * neste aparelho e voltam iguais ao reiniciar, só mudando quando o
  * usuário mudar (readerDisplayPrefs + tema global + tamanho junto
  * da posição de leitura).
@@ -64,7 +71,7 @@ export interface ReaderReadingSettingsProps {
   onChangePrefs: (patch: Partial<ReaderDisplayPrefs>) => void;
   homeTheme: DaletHomeTheme;
   setHomeTheme: (theme: DaletHomeTheme) => void;
-  /** Modo Simples: sem cor do original nem marcadores técnicos. */
+  /** Modo Simples: só leitura e aparência — sem cor do original, marcadores nem número Strong (Estudo). */
   modoSimples?: boolean;
 }
 
@@ -635,10 +642,13 @@ export function ReaderReadingSettings({
         </div>
       </div>
 
-      {/* Número Strong acima da palavra e a cor dele: vale nos dois
-          modos, nasce desligado e a escolha/cor ficam salvas. Só
-          palavra com correspondência confirmada com o original
-          (hebraico e grego) ganha número. */}
+      {/* Número Strong acima da palavra, tamanho e cor: só no Modo
+          Estudo (regra de Genildo, 26 dez 2026) — no Simples a seção
+          inteira sai da tela e a preferência salva fica guardada,
+          voltando igual ao Estudo. Nasce desligado. Só palavra com
+          correspondência confirmada com o original (hebraico e
+          grego) ganha número. */}
+      {!modoSimples && (
       <div className="mt-2.5 grid grid-cols-1 gap-x-5 gap-y-2.5 border-t border-[var(--dalet-border)] pt-2.5 @min-[560px]:grid-cols-2">
         <div>
           <SwitchRow
@@ -704,6 +714,7 @@ export function ReaderReadingSettings({
           previewText="H430"
         />
       </div>
+      )}
     </div>
   );
 }

@@ -234,6 +234,16 @@ export interface RecursosLeitor {
   estudoExegese: boolean;
   /** Pontinho de conteúdo extra (comentário/estudo) no versículo. */
   marcadoresConteudoExtra: boolean;
+  /**
+   * Número Strong acima da palavra e os controles dele no Aa
+   * (interruptor, tamanho e cor). Regra de Genildo (26 dez 2026):
+   * funcionalidade que não pertence ao Modo Simples não aparece no
+   * Simples — nem na tela de configuração/Aa; aparece só no Estudo.
+   * Vale para toda funcionalidade nova: classificar Simples ou
+   * Estudo na criação. Esconder no Simples nunca apaga a preferência
+   * salva: ao voltar ao Estudo, volta como o usuário deixou.
+   */
+  numeroStrong: boolean;
 }
 
 export function recursosLeitorDoModo(modo: ModoApp): RecursosLeitor {
@@ -248,6 +258,7 @@ export function recursosLeitorDoModo(modo: ModoApp): RecursosLeitor {
     ferramentasAvancadas: estudo,
     estudoExegese: estudo,
     marcadoresConteudoExtra: estudo,
+    numeroStrong: estudo,
   };
 }
 

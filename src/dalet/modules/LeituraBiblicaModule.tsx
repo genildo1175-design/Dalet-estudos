@@ -741,11 +741,13 @@ export default function LeituraBiblicaModule({
     setSidebarExpandedBookId(currentBook.id);
   }, [currentBook.id, currentBook.testament]);
 
-  // Palavras ligadas ao original (Modo Estudo) e número Strong
-  // acima da palavra (Aa, 20 dez 2026) leem o MESMO mapa de
-  // códigos confirmados do capítulo, numa consulta só: pintar e
-  // numerar nunca divergem. A pintura continua só no Estudo com
-  // leitura limpa desligada; o número vale nos dois modos e mesmo
+  // Palavras ligadas ao original e número Strong acima da palavra
+  // (Aa, 20 dez 2026) leem o MESMO mapa de códigos confirmados do
+  // capítulo, numa consulta só: pintar e numerar nunca divergem.
+  // Os dois são do Modo Estudo (regra de Genildo, 26 dez 2026): no
+  // Simples não pintam, não numeram e nem são buscados — mas a
+  // preferência salva não é apagada e volta igual ao Estudo. A
+  // pintura pede ainda leitura limpa desligada; o número vale mesmo
   // na leitura limpa, porque é interruptor próprio ligado de
   // propósito. Desligados os dois, nada é buscado e o texto fica
   // limpo. Palavra sem correspondência confirmada não entra no
@@ -754,9 +756,11 @@ export default function LeituraBiblicaModule({
     studyModeEfetivo &&
     workspaceConfig.paintLinkedWords &&
     !displayPrefs.cleanReading;
+  const strongAboveEfetivo =
+    recursos.numeroStrong && displayPrefs.strongAboveWord;
   useEffect(() => {
     if (
-      (!paintLinked && !displayPrefs.strongAboveWord) ||
+      (!paintLinked && !strongAboveEfetivo) ||
       loadingChapter ||
       versesRef.current.length === 0
     ) {
@@ -788,7 +792,7 @@ export default function LeituraBiblicaModule({
     };
   }, [
     paintLinked,
-    displayPrefs.strongAboveWord,
+    strongAboveEfetivo,
     loadingChapter,
     currentBook.id,
     currentChapter,
@@ -3182,7 +3186,7 @@ export default function LeituraBiblicaModule({
         cleanReading={displayPrefs.cleanReading}
         lineHeight={displayPrefs.lineSpacingValue}
         twoColumns={displayPrefs.twoColumns}
-        strongAboveWord={displayPrefs.strongAboveWord}
+        strongAboveWord={strongAboveEfetivo}
         strongAboveWordSizePercent={displayPrefs.strongAboveWordSizePercent}
         strongAboveCodes={strongAboveCodes}
         interlinearEnabled={recursos.interlinear && displayPrefs.interlinear}
