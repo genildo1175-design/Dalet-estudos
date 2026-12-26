@@ -1,0 +1,38 @@
+import { existsSync, readFileSync } from 'node:fs';
+let n = 0;
+const check = (nome: string, ok: boolean) => { n++; if (!ok) { console.error('FALHOU:', nome); process.exit(1); } };
+const mod = readFileSync('src/dalet/modules/DevocionalModule.tsx', 'utf8');
+const menu = readFileSync('src/dalet/core/navigationMenuData.ts', 'utf8');
+const registro = readFileSync('src/dalet/core/modulesRegistry.ts', 'utf8');
+const navegacao = readFileSync('src/dalet/core/navigation.ts', 'utf8');
+const retorno = readFileSync('src/dalet/components/retornoRevista.ts', 'utf8');
+
+check('revista com título', mod.includes('DALET | DEVOCIONAL'));
+check('capa do dia', mod.includes('dev-capa') && mod.includes('diaDeHoje') && mod.includes('O DEVOCIONAL DE HOJE'));
+check('método cinco movimentos', mod.includes('dev-metodo') && mod.includes('cinco movimentos'));
+for (const id of ['dev-dia-1', 'dev-dia-2', 'dev-dia-3', 'dev-dia-4', 'dev-dia-5', 'dev-dia-6', 'dev-dia-7'])
+  check('dia ' + id, mod.includes(`id: '${id}'`));
+for (const tema of ['Presença', 'Confiança', 'Ansiedade', 'Força', 'Perdão', 'Gratidão', 'Descanso'])
+  check('tema ' + tema, mod.includes(`tema: '${tema}'`));
+check('estrutura de cada dia', mod.includes('VersiculoChave') && mod.includes('Leitura do dia') && mod.includes('ORAÇÃO') && mod.includes('Aplicação de hoje'));
+check('reflexão profunda nos sete dias', (mod.match(/reflexao: \[/g) || []).length === 7);
+check('planos por tema', mod.includes('dev-planos') && mod.includes('Quando a ansiedade aperta') && mod.includes('Recomeço e coração limpo') && mod.includes('Força para continuar'));
+check('progresso salvo no aparelho', mod.includes('dalet-devocional-progresso-v1') && mod.includes('localStorage.setItem(CHAVE_PROGRESSO') && mod.includes('Marcar devocional como feito'));
+check('simples direto estudo aprofundamento', mod.includes("modo === 'estudo'") && mod.includes('APROFUNDAMENTO · MODO ESTUDO') && mod.includes('No original:') && mod.includes('Perguntas para aprofundar'));
+check('original dos sete dias', mod.includes('pānîm') && mod.includes('bāṭaḥ') && mod.includes('merimnáō') && mod.includes('qāwāh') && mod.includes('bārāʾ') && mod.includes('eucharistéō') && mod.includes('anapaúō'));
+check('prévia ARC mouse e foco', mod.includes('onMouseEnter={mostrar}') && mod.includes('onFocus={mostrar}') && mod.includes("getPassage(livro, capitulo, inicial, final, 'ARC')"));
+check('clique direto e retorno exato', mod.includes('abrirVersiculo(referencia.bookId, referencia.chapter, referencia.verse)') && mod.includes("guardarRetornoRevista('devocional'") && mod.includes("consumirRetornoRevista('devocional')"));
+check('retorno registrado', retorno.includes("'devocional'"));
+check('banner margem a margem fundo claro', mod.includes('aspect-video w-full') && mod.includes('bg-[var(--dalet-ivory)]') && mod.includes('text-justify') && !mod.includes('bg-black') && !mod.includes('object-contain'));
+check('legendas com natureza', (mod.match(/Representação artística/g) || []).length >= 8);
+for (const img of ['dev-capa-amanhecer-v1', 'dev-dia1-presenca-v1', 'dev-dia2-confianca-v1', 'dev-dia3-ansiedade-v1', 'dev-dia4-forca-v1', 'dev-dia5-perdao-v1', 'dev-dia6-gratidao-v1', 'dev-dia7-descanso-v1']) {
+  check('imagem ligada ' + img, mod.includes(`devocional/${img}.webp`));
+  check('imagem existe ' + img, existsSync(`src/assets/images/devocional/${img}.webp`));
+}
+check('oito imagens distintas sem repetição', new Set([...mod.matchAll(/devocional\/(dev-[a-z0-9-]+)\.webp/g)].map((m) => m[1])).size === 8);
+check('menu categoria própria um toque', menu.includes("id: 'cat-devocional'") && (menu.match(/nav-devocional/g) || []).length === 1);
+check('registro nos dois modos', registro.includes("id: 'devocional'") && registro.includes("modos: ['simples', 'estudo']") && registro.includes("import('../modules/DevocionalModule')"));
+check('id de módulo declarado', navegacao.includes("| 'devocional'"));
+check('sem bastidores na tela', !mod.includes('em breve') && !mod.includes('lote 1') && !mod.includes('piloto'));
+check('selo honesto', mod.includes('Estudo gerado por IA · não revisado'));
+console.log(`check-devocional: ${n} verificações verdes`);

@@ -73,7 +73,7 @@ function fakeStorage(inicial: Record<string, string> = {}): ModoAppStorage & {
 }
 
 // --- Declaração no registro -------------------------------------------
-check('registro tem 39 módulos (Escatologia entra a pedido de Genildo, 25 dez 2026)', DALET_MODULES.length === 39 && !DALET_MODULES.some((m) => m.id === ('mapas-biblicos' as never)));
+check('registro tem 40 módulos (Devocional entra a pedido de Genildo, 26 dez 2026)', DALET_MODULES.length === 40 && DALET_MODULES.some((m) => m.id === 'devocional' && m.modos.includes('simples') && m.modos.includes('estudo')) && !DALET_MODULES.some((m) => m.id === ('mapas-biblicos' as never)));
 check(
   'todo módulo declara modo válido e sem repetição',
   DALET_MODULES.every(
@@ -99,6 +99,7 @@ const SIMPLES_ESPERADO = [
   'inicio',
   'descobrir',
   'leitura-biblica',
+  'devocional',
   'biblioteca-biblica',
   'assistente-investigacao',
   'notas-estudo',
