@@ -421,6 +421,24 @@ check(
   JSON.stringify(abasInferioresDoModo('simples')) ===
     JSON.stringify(['inicio', 'biblia', 'biblioteca', 'esbocos', 'eu']),
 );
+// Bonequinho "Eu" (26 dez 2026): a rolagem do shell procura a âncora
+// minha-atividade-dalet; ela precisa existir na inicial, senão a aba
+// cai no topo duplicada com a casinha (defeito apontado por Genildo).
+const shellFonteEu = readFileSync(
+  new URL('../src/dalet/components/DaletShell.tsx', import.meta.url),
+  'utf8',
+);
+const inicioFonteEu = readFileSync(
+  new URL('../src/dalet/modules/InicioModule.tsx', import.meta.url),
+  'utf8',
+);
+check(
+  'aba Eu rola para minha atividade: âncora existe na inicial e o shell espera carregar',
+  shellFonteEu.includes("getElementById('minha-atividade-dalet')") &&
+    inicioFonteEu.includes('id="minha-atividade-dalet"') &&
+    inicioFonteEu.includes('Sua semana') &&
+    shellFonteEu.includes('tentativas < 25'),
+);
 
 // --- Lote 2: destino só-estudo no simples convida, não quebra ----------
 const porId = (id: string) => DALET_MODULES.find((modulo) => modulo.id === id)!;
