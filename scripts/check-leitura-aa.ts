@@ -350,6 +350,40 @@ check(
     moduleSource.includes('max-w-none px-2 sm:px-3 lg:px-4'),
 );
 check(
+  'texto amplo: interruptor próprio, nasce desligado e persiste',
+  DEFAULT_READER_DISPLAY_PREFS.textWide === false &&
+    sanitizeReaderDisplayPrefs({}).textWide === false &&
+    sanitizeReaderDisplayPrefs({ textWide: true }).textWide === true &&
+    sanitizeReaderDisplayPrefs({ textWide: 'sim' as never }).textWide === false &&
+    settings.includes('title="Texto amplo"') &&
+    settings.includes('checked={prefs.textWide}') &&
+    moduleSource.includes('displayPrefs.textWide') &&
+    moduleSource.includes('mx-auto max-w-none px-1.5 sm:px-3 lg:px-4') &&
+    moduleSource.includes('textWide={displayPrefs.textWide}') &&
+    verseList.includes('textWide ?') &&
+    verseList.includes("gap-1.5 sm:gap-2") &&
+    verseList.includes("pl-[30px] sm:pl-[34px]"),
+);
+check(
+  'esquerda agrupa à esquerda e direita à direita, sem coluna no meio',
+  moduleSource.includes("'mr-auto ml-0 max-w-[800px]") &&
+    moduleSource.includes("'ml-auto mr-0 max-w-[800px]") &&
+    verseList.includes("textAlignment === 'direita' ? 'flex-row-reverse '") &&
+    verseList.includes("'justify'") &&
+    verseList.includes("'right'") &&
+    verseList.includes("'left'"),
+);
+persistReaderDisplayPrefs({
+  ...DEFAULT_READER_DISPLAY_PREFS,
+  textWide: true,
+  textAlignment: 'direita',
+});
+check(
+  'texto amplo e alinhamento relidos iguais ao fechar e reabrir',
+  loadReaderDisplayPrefs().textWide === true &&
+    loadReaderDisplayPrefs().textAlignment === 'direita',
+);
+check(
   'fontes manuscritas do subtítulo: 4 a mais, sem baixar nada, escolha salva vale',
   READER_HEADING_FONT_FAMILIES.length === 14 &&
     READER_HANDWRITING_FONT_FAMILIES.length === 4 &&
