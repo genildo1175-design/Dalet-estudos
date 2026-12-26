@@ -10062,3 +10062,11 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - Arquivos: alterados `src/dalet/modules/EscatologiaModule.tsx`, `scripts/check-escatologia.ts` (117 verificações, travas do padrão) e este registro como publicado. Amostra antes/depois: `amostra-escatologia-banner-grande-2026-12-25.html`.
 - Verificação local verde: `check-escatologia` 117, `tsc` sem erro, build ok, total JS 10.677,1 KB dentro do teto aprovado de 10,70 MB — sem subir teto. Sem prova nos aparelhos dele.
 - App: https://dalet-estudos.vercel.app/
+
+## Escatologia — painel de assuntos em fundo claro — publicado (25 dez 2026)
+
+- Pedido de Genildo às 21:20 -03 após a correção do banner grande: imagens excelentes, mas textos em fundo escuro; quer fundo claro. Preparado localmente sobre a `main` publicada `fedc733`; aprovado por Genildo publicar às 21:24 -03. **Publicado**: código e prova em texto pelo GitHub, deploy manual de produção READY com alias principal. Sem upload, nada apagado, sem SQL.
+- Correção no componente único de seção, valendo para as 56 seções: painel de assuntos em marfim claro (`--dalet-ivory`), texto escuro nítido (`--dalet-ink`), destaques em oliva escuro e referências em dourado escuro; banner grande intacto, títulos ao centro, textos justificados, celular empilha. Sem imagem nova.
+- Arquivos: alterados `src/dalet/modules/EscatologiaModule.tsx`, `scripts/check-escatologia.ts` (118 verificações, trava do painel claro) e este registro como publicado. Amostra antes/depois: `amostra-escatologia-fundo-claro-2026-12-25.html`.
+- Verificação local verde: `check-escatologia` 118, `tsc` sem erro, total JS dentro do teto aprovado de 10,70 MB — sem subir teto. Sem prova nos aparelhos dele.
+- App: https://dalet-estudos.vercel.app/
