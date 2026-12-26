@@ -49,7 +49,7 @@ check('bibliografia verificável',mod.includes('Commentary Critical and Explanat
 check('sem resumo antigo fontes',!mod.includes('id="esc-fontes"'));
 check('banner grande e assuntos à direita',mod.includes('lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]')&&mod.includes('item.type===Figura'));
 check('texto justificado e títulos ao centro',mod.includes('[&_p]:text-justify')&&mod.includes('text-center font-dalet-display'));
-check('celular empilha sem cortar imagem',mod.includes('object-contain')&&!mod.includes('object-cover'));
+check('banner 16:9 sem barras pretas',mod.includes('aspect-video w-full self-start overflow-hidden')&&mod.includes('h-full w-full object-cover object-center')&&!mod.includes('object-contain')&&!mod.includes('bg-black')&&!mod.includes('lg:aspect-auto'));
 check('sem largura estreita antiga',!mod.includes('max-w-3xl'));
 check('painel de assuntos em fundo claro',mod.includes('bg-[var(--dalet-ivory)]')&&mod.includes('text-[var(--dalet-ink)]')&&!mod.includes('bg-[#171208]')&&!mod.includes('text-stone-100'));
 console.log(`Escatologia lotes 1-8, 32 imagens, banner grande, painel claro e prévia ARC com clique direto conferida: ${n} verificações.`);
