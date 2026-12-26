@@ -10087,3 +10087,10 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - Arquivos: alterados `src/dalet/modules/EscatologiaModule.tsx`, `scripts/check-escatologia.ts` (trava nova: 16:9 sem barras, sem `object-contain`/`bg-black`) e este registro como publicado. Amostra antes/depois: `amostra-escatologia-sem-barras-2026-12-25.html`.
 - Verificação local verde: `check-escatologia` 121 verificações, `tsc` sem erro, build ok, total JS 10.680,0 KB dentro do teto aprovado de 10,70 MB — sem subir teto. Sem prova nos aparelhos dele.
 - App: https://dalet-estudos.vercel.app/
+
+## Escatologia — banner margem a margem, assunto embaixo — publicado (25 dez 2026)
+
+- Pedido de Genildo às 22:03 -03: deixar as imagens estilo banner tomando de uma margem a outra e o assunto embaixo da imagem. Preparado localmente sobre a `main` publicada `deb33ab` (sem barras); aprovado por Genildo publicar às 22:05 -03. **Publicado**: código e prova em texto pelo GitHub, deploy manual de produção READY com alias principal. Sem upload, nada apagado, sem SQL.
+- Correção no componente único de seção, valendo para as 56 seções: sai a grade banner à esquerda + painel à direita (`lg:grid-cols-[1.2fr_0.8fr]`, banner `lg:sticky`); seção com imagem vira coluna em largura total da margem única da revista — banner 16:9 de margem a margem, sem barras e sem corte (proporção exata das 32 imagens), painel claro com o assunto embaixo, textos justificados, títulos ao centro. Seção sem imagem segue painel claro em largura total. Celular no mesmo empilhamento. Referências, prévia ARC, clique direto, selos e retorno exato intactos.
+- Arquivos: alterados `src/dalet/modules/EscatologiaModule.tsx`, `scripts/check-escatologia.ts` (travas do banner margem a margem) e este registro como publicado. Amostra antes/depois: `amostra-escatologia-banner-margem-a-margem-2026-12-25.html`.
+- App: https://dalet-estudos.vercel.app/
