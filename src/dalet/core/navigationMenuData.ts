@@ -52,6 +52,26 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
     ],
   },
   {
+    // Devocional (26 dez 2026, pedido de Genildo): categoria
+    // própria logo depois de Bíblia, um toque direto, nos dois
+    // modos — no Simples direto, no Estudo com aprofundamento.
+    // Não duplica o tipo "devocional" do Caderno (anotação do
+    // usuário) nem o clássico de Spurgeon na Biblioteca.
+    id: 'cat-devocional',
+    title: 'Devocional',
+    iconName: 'star',
+    items: [
+      {
+        id: 'nav-devocional',
+        label: 'Devocional do dia',
+        iconName: 'star',
+        targetModuleId: 'devocional',
+        categoryLabel: 'Devocional',
+        description: 'Versículo, leitura, reflexão, oração e aplicação para cada dia; planos por tema e progresso neste aparelho.',
+      },
+    ],
+  },
+  {
     // Correção de Genildo (25 dez 2026, print): o Centro de Estudos
     // é o menu principal no lugar de "Idiomas Originais". Hebraico,
     // Grego, Strong, léxicos, Morfologia, Sintaxe e Laboratório de

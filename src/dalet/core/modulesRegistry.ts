@@ -53,6 +53,18 @@ export const DALET_MODULES: DaletModuleDefinition[] = [
     component: lazy(() => import('../modules/LeituraBiblicaModule')),
   },
   {
+    id: 'devocional',
+    label: 'DALET | DEVOCIONAL',
+    shortLabel: 'Devocional',
+    group: 'principal',
+    description: 'Encontro diário com Deus na Palavra: versículo, leitura, reflexão, oração e aplicação; no Estudo, original, contexto e perguntas.',
+    iconName: 'star',
+    supportsContextPanel: false,
+    modos: ['simples', 'estudo'],
+    defaultContextTitle: 'Devocional do Dia',
+    component: lazy(() => import('../modules/DevocionalModule')),
+  },
+  {
     id: 'comparador-traducoes',
     label: 'Comparador de Traduções',
     shortLabel: 'Traduções',
