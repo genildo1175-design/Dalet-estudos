@@ -470,7 +470,8 @@ check(
   !leitorSimples.cartoesTecnicos &&
     !leitorSimples.ferramentasAvancadas &&
     !leitorSimples.estudoExegese &&
-    !leitorSimples.marcadoresConteudoExtra,
+    !leitorSimples.marcadoresConteudoExtra &&
+    !leitorSimples.numeroStrong,
 );
 check(
   'Leitor simples tem significado simples da palavra',
@@ -486,6 +487,7 @@ check(
     leitorEstudo.ferramentasAvancadas &&
     leitorEstudo.estudoExegese &&
     leitorEstudo.marcadoresConteudoExtra &&
+    leitorEstudo.numeroStrong &&
     !leitorEstudo.significadoSimples,
 );
 

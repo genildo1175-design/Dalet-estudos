@@ -596,7 +596,7 @@ check(
   ),
 );
 check(
-  'interruptor e paleta únicos no Aa, nos dois modos, com aviso honesto',
+  'interruptor e paleta únicos no Aa, só no Estudo, com aviso honesto',
   settings.includes('title="Número Strong acima da palavra"') &&
     settings.includes('checked={prefs.strongAboveWord}') &&
     settings.includes('onChangePrefs({ strongAboveWord: next })') &&
@@ -610,7 +610,8 @@ check(
   'módulo busca uma vez só, aplica a cor e repassa ao texto',
   moduleSource.includes('fetchChapterWordStrongCodes') &&
     moduleSource.includes('applyReaderStrongAboveColor(displayPrefs.strongAboveWordColor)') &&
-    moduleSource.includes('strongAboveWord={displayPrefs.strongAboveWord}') &&
+    moduleSource.includes('strongAboveWord={strongAboveEfetivo}') &&
+    moduleSource.includes('recursos.numeroStrong && displayPrefs.strongAboveWord') &&
     moduleSource.includes('strongAboveCodes={strongAboveCodes}') &&
     !moduleSource.includes('fetchChapterLinkedWordKeys'),
 );
@@ -920,6 +921,40 @@ check(
       baixo.top + 230 <= 800 - 8
     );
   })(),
+);
+
+/* Simples × Estudo no Aa (regra de Genildo, 26 dez 2026, print da
+   tela Leitura): controle de Estudo não aparece no Simples — cor do
+   original, marcadores e a seção inteira do número Strong — e a
+   preferência salva não é apagada; leitura e aparência ficam nos
+   dois modos. */
+check(
+  'Aa: cor do original, marcadores e número Strong só no Estudo',
+  (settings.match(/\{!modoSimples && \(/g) ?? []).length === 3 &&
+    settings.indexOf('{!modoSimples && (') <
+      settings.indexOf('label="Cor do original"') &&
+    settings.lastIndexOf('{!modoSimples && (') <
+      settings.indexOf('title="Número Strong acima da palavra"') &&
+    settings.includes('label="Cor do número Strong"'),
+);
+check(
+  'Aa: leitura e aparência continuam no Simples',
+  [
+    'label="Tamanho da letra"',
+    'Alinhamento do texto',
+    'title="Texto amplo"',
+    'label="Modelo de fonte"',
+    'label="Cor da fonte"',
+    'title="Texto em duas colunas"',
+    'title="Leitura limpa"',
+  ].every((trecho) => settings.includes(trecho)),
+);
+check(
+  'esconder no Simples não apaga a preferência do Strong',
+  sanitizeReaderDisplayPrefs({ strongAboveWord: true }).strongAboveWord ===
+    true &&
+    moduleSource.includes('strongAboveEfetivo') &&
+    !moduleSource.includes('strongAboveWord: false'),
 );
 
 console.log(`\n${passed} verificações do popup de leitura passaram.`);
