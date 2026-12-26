@@ -10054,3 +10054,11 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - Arquivos: alterados `src/dalet/modules/EscatologiaModule.tsx`, `scripts/check-escatologia.ts` (lotes 1–8, 32 imagens, trava das quatro seções e da retirada do resumo) e este registro.
 - Verificação local verde: `check-escatologia` 113 verificações, `tsc` sem erro, build ok, `check-tamanhos` dentro dos tetos. As duas provas antigas quebradas na `main` seguem fora da etapa. Nada apagado, sem SQL. Sem prova nos aparelhos dele.
 - App: https://dalet-estudos.vercel.app/
+
+## DALET | ESCATOLOGIA — padrão banner grande — publicado (25 dez 2026)
+- Genildo apontou às 21:08 -03, com prints do Tabernáculo e da Escatologia, que o padrão da aplicação é banner grande com assuntos agrupados à direita, e pediu corrigir todas as imagens e textos da Escatologia nesse padrão, textos justificados ao centro. Preparado localmente sobre a `main` publicada `c401aa5`; aprovado por Genildo publicar às 21:09 -03. **Publicado**: código e prova em texto pelo GitHub, deploy manual de produção READY com alias principal. Sem upload, nada apagado, sem SQL.
+- Auditoria: 56 seções, 32 com imagem própria e 24 só texto; antes tudo em coluna estreita à esquerda (`max-w-3xl`), sobrando tela à direita na web.
+- Correção no componente único de seção, valendo para todas: título e etiqueta ao centro; seção com imagem vira banner grande à esquerda (imagem inteira, `object-contain`, sem cortar rosto) e painel escuro à direita com todos os assuntos agrupados; seção sem imagem usa o mesmo painel em largura total, sem repetir arte; parágrafos e itens justificados com hifenização; cabeçalho da revista ao centro com introdução justificada. No celular empilha banner sobre painel. Referências clicáveis, selos e retorno exato intactos; nenhuma função duplicada.
+- Arquivos: alterados `src/dalet/modules/EscatologiaModule.tsx`, `scripts/check-escatologia.ts` (117 verificações, travas do padrão) e este registro como publicado. Amostra antes/depois: `amostra-escatologia-banner-grande-2026-12-25.html`.
+- Verificação local verde: `check-escatologia` 117, `tsc` sem erro, build ok, total JS 10.677,1 KB dentro do teto aprovado de 10,70 MB — sem subir teto. Sem prova nos aparelhos dele.
+- App: https://dalet-estudos.vercel.app/
