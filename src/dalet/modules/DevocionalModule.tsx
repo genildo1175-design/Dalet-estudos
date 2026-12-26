@@ -21,6 +21,15 @@ import imgDia11 from '../../assets/images/devocional/dev-dia11-luto-v1.webp';
 import imgDia12 from '../../assets/images/devocional/dev-dia12-esperanca-v1.webp';
 import imgDia13 from '../../assets/images/devocional/dev-dia13-sabedoria-v1.webp';
 import imgDia14 from '../../assets/images/devocional/dev-dia14-coragem-v1.webp';
+import imgManha from '../../assets/images/devocional/dev-manha-spurgeon-v1.webp';
+import imgNoite from '../../assets/images/devocional/dev-noite-spurgeon-v1.webp';
+import imgMoises from '../../assets/images/devocional/dev-oracao-moises-v1.webp';
+import imgAna from '../../assets/images/devocional/dev-oracao-ana-v1.webp';
+import imgSalomao from '../../assets/images/devocional/dev-oracao-salomao-v1.webp';
+import imgDaniel from '../../assets/images/devocional/dev-oracao-daniel-v1.webp';
+import imgNeemias from '../../assets/images/devocional/dev-oracao-neemias-v1.webp';
+import imgJesus from '../../assets/images/devocional/dev-oracao-jesus-v1.webp';
+import imgPaulo from '../../assets/images/devocional/dev-oracao-paulo-v1.webp';
 
 /**
  * DALET | DEVOCIONAL — preparado localmente em 26 dez 2026,
@@ -501,6 +510,208 @@ const DIAS: Dia[] = [
     legenda: 'Representação artística — diante do Jordão, forte e corajoso (Josué 1:9).',
   },
 ];
+
+type Guiada = {
+  id: string; etiqueta: string; titulo: string; fonte?: string;
+  chave: RefDados; leitura: RefDados[]; texto: string[];
+  oracao: string; aplicacao: string[];
+  estudo: { original: string; contexto: string; perguntas: string[] };
+  imagem: string; alt: string; legenda: string;
+};
+const GUIADAS: Guiada[] = [
+  {
+    id: 'dev-manha-spurgeon', etiqueta: 'MANHÃ · CLÁSSICO LIVRE', titulo: 'Manhã: perseverai na oração',
+    fonte: 'Charles H. Spurgeon (1834–1892), “Morning and Evening”, leitura da manhã de 2 de janeiro, sobre Colossenses 4:2. Original em domínio público; tradução gerada por IA · não revisada, sem consultar tradução portuguesa moderna.',
+    chave: { rotulo: 'Colossenses 4:2', livro: 'col', nome: 'Colossenses', capitulo: 4, versiculo: 2 },
+    leitura: [
+      { rotulo: 'Colossenses 4:2-4', livro: 'col', nome: 'Colossenses', capitulo: 4, versiculo: 2 },
+      { rotulo: 'Lucas 18:1', livro: 'luc', nome: 'Lucas', capitulo: 18, versiculo: 1 },
+    ],
+    texto: [
+      'Spurgeon observa como grande parte das Escrituras é ocupada pela oração: exemplos, mandamentos e promessas. Logo no começo lemos que os homens começaram a invocar o nome do Senhor; perto do fim, o “amém” de uma súplica fervorosa ainda ecoa. Jacó lutando, Daniel orando três vezes ao dia, Davi clamando de todo o coração, Elias no monte, Paulo e Silas na prisão — o que isso ensina, senão a importância sagrada e a necessidade da oração?',
+      'Se Deus falou tanto de oração, é porque temos muita necessidade dela. Uma alma sem oração é uma alma sem Cristo, diz o pregador com franqueza: a oração é o balbucio da criança que crê, o grito do crente que luta e o descanso do santo que adormece em Jesus. Comece o dia assim: não com a pressa, mas com a conversa que sustenta todas as outras.',
+    ],
+    oracao: 'Senhor, ensina-me a perseverar na oração hoje: vigilante, agradecido e sem desistir. Que a primeira voz do meu dia seja a tua, e a minha primeira conversa, contigo. Amém.',
+    aplicacao: ['Ore antes de abrir mensagens e notícias.', 'Volte a Deus três vezes hoje, em pausas curtas, como Daniel.', 'Agradeça por uma resposta já recebida antes de pedir outra.'],
+    estudo: {
+      original: '«Perseverai» é proskarteréō (προσκαρτερέω), apegar-se com constância, não desistir. «Vigiando» é grēgoréō, estar acordado e atento: oração perseverante não é repetição vazia, é atenção amorosa.',
+      contexto: 'Colossenses 4 fecha a carta com pedidos de oração pela porta aberta ao evangelho. Paulo, preso, pede oração não primeiro pela liberdade, mas pela clareza da palavra — a oração ordena as prioridades.',
+      perguntas: ['Sua oração tem sido perseverança ou só emergência?', 'Que promessa de oração você precisa reler hoje?', 'Como a gratidão guarda a oração de virar só lista de medos?'],
+    },
+    imagem: imgManha, alt: 'Amanhecer pela janela de pedra com Bíblia aberta de páginas em branco e lamparina acesa',
+    legenda: 'Representação artística — a manhã e a oração perseverante (Colossenses 4:2). Páginas em branco de propósito, sem texto deformado.',
+  },
+  {
+    id: 'dev-noite-spurgeon', etiqueta: 'NOITE · CLÁSSICO LIVRE', titulo: 'Noite: renovai as vossas forças',
+    fonte: 'Charles H. Spurgeon (1834–1892), “Morning and Evening”, leitura da noite de 2 de janeiro, sobre Isaías 41:1. Original em domínio público; tradução gerada por IA · não revisada, sem consultar tradução portuguesa moderna.',
+    chave: { rotulo: 'Isaías 41:1', livro: 'isa', nome: 'Isaías', capitulo: 41, versiculo: 1 },
+    leitura: [
+      { rotulo: 'Isaías 40:31', livro: 'isa', nome: 'Isaías', capitulo: 40, versiculo: 31 },
+      { rotulo: 'Salmo 4:8', livro: 'sal', nome: 'Salmos', capitulo: 4, versiculo: 8 },
+    ],
+    texto: [
+      'Tudo na terra precisa ser renovado; nenhuma criatura continua por si mesma. Spurgeon lembra o salmista: “tu renovas a face da terra”. O dia que termina gastou forças do corpo, da mente e da fé — e a noite não é só pausa, é o lugar onde Deus renova o que o dia consumiu.',
+      'A promessa é para os que esperam no Senhor: renovarão as suas forças. Antes de dormir, endireite o caminho torto do coração: confesse o que pesou, entregue o que não se resolveu e aproxime-se do trono da misericórdia com súplica humilde. Quem entrega a noite a Deus acorda com forças que não fabricou.',
+    ],
+    oracao: 'Senhor, renova as minhas forças nesta noite. Recebe o que ficou por resolver, perdoa o que errei hoje e guarda o meu sono em paz. Amém.',
+    aplicacao: ['Confesse a Deus, pelo nome, o peso maior do dia.', 'Entregue por escrito ou em oração o que não se resolveu.', 'Durma repetindo uma promessa, em vez de repassar preocupações.'],
+    estudo: {
+      original: '«Renovar» em Isaías 40:31 é ḥālap (חָלַף), trocar, substituir: Deus não remenda a força velha, dá outra. No Salmo 4:8, «em paz me deitarei» usa šālôm, inteireza e segurança.',
+      contexto: 'Isaías 41 abre um tribunal cósmico em que Deus chama as nações e consola Israel: “não temas”. A renovação da noite anterior (40:31) prepara o povo para ouvir, sem medo, o Deus que o escolheu.',
+      perguntas: ['O que o dia consumiu em você que só Deus pode renovar?', 'Que caminho torto precisa ser endireitado antes de dormir?', 'Você entrega a noite a Deus ou leva o dia para a cama?'],
+    },
+    imagem: imgNoite, alt: 'Noite estrelada com lua pela janela, lamparina acesa e Bíblia aberta de páginas em branco',
+    legenda: 'Representação artística — a noite, o descanso e a força renovada (Isaías 41:1).',
+  },
+  {
+    id: 'dev-oracao-moises', etiqueta: 'ORAÇÕES DA BÍBLIA', titulo: 'Moisés: interceder pelo povo',
+    chave: { rotulo: 'Êxodo 32:11', livro: 'exo', nome: 'Êxodo', capitulo: 32, versiculo: 11 },
+    leitura: [
+      { rotulo: 'Êxodo 32:11-14', livro: 'exo', nome: 'Êxodo', capitulo: 32, versiculo: 11 },
+      { rotulo: 'Números 14:13-19', livro: 'num', nome: 'Números', capitulo: 14, versiculo: 13 },
+    ],
+    texto: [
+      'Diante do bezerro de ouro, Moisés não defendeu o próprio nome: defendeu o povo e a glória de Deus. “Por que se acenderá a tua ira contra o teu povo?” A intercessão verdadeira coloca-se entre o juízo merecido e a misericórdia prometida, lembrando a Deus — com reverência — as suas próprias promessas a Abraão, Isaque e Israel.',
+      'Moisés chegou a pedir para ser riscado do livro, se o povo não fosse perdoado. É o retrato antecipado do Mediador maior. Ore assim por quem você ama: não como espectador distante, mas como quem carrega nomes diante de Deus, com ousadia e lágrimas.',
+    ],
+    oracao: 'Senhor, intercedo hoje por quem amo e por quem se afastou. Lembra-te das tuas promessas, perdoa, restaura e não deixes o teu nome ser envergonhado. Amém.',
+    aplicacao: ['Ore pelo nome por três pessoas afastadas de Deus.', 'Lembre a Deus, em oração, uma promessa bíblica sobre elas.', 'Não desista de interceder porque a resposta demora.'],
+    estudo: {
+      original: '«Suplicou» em Êxodo 32:11 é ḥālal (חָלָה) no piel, adoecer de tanto rogar, apaziguar. Interceder também é pāgaʿ, encontrar-se e insistir: oração que se coloca no caminho.',
+      contexto: 'Êxodo 32 é a quebra da aliança logo depois dos Dez Mandamentos. A intercessão de Moisés não muda o caráter de Deus; revela o coração do mediador que Deus mesmo levantou para o povo.',
+      perguntas: ['Por quem você tem parado de interceder?', 'Sua oração defende o seu nome ou o nome de Deus?', 'Que promessa sustenta a sua intercessão?'],
+    },
+    imagem: imgMoises, alt: 'Moisés de barba branca no monte do deserto com as mãos erguidas e o povo distante no vale',
+    legenda: 'Representação artística — Moisés intercedendo pelo povo (Êxodo 32:11).',
+  },
+  {
+    id: 'dev-oracao-ana', etiqueta: 'ORAÇÕES DA BÍBLIA', titulo: 'Ana: a oração que Deus ouve em silêncio',
+    chave: { rotulo: '1 Samuel 1:10', livro: '1sa', nome: '1 Samuel', capitulo: 1, versiculo: 10 },
+    leitura: [
+      { rotulo: '1 Samuel 1:9-18', livro: '1sa', nome: '1 Samuel', capitulo: 1, versiculo: 9 },
+      { rotulo: '1 Samuel 2:1-2', livro: '1sa', nome: '1 Samuel', capitulo: 2, versiculo: 1 },
+    ],
+    texto: [
+      'Ana orou com a alma amargurada, chorando abundantemente, com os lábios se movendo e a voz sem sair. Eli a julgou embriagada; Deus a ouviu como mãe. Há orações que não têm volume, mas têm peso: o céu escuta o que a terra interpreta mal.',
+      'Ela fez um voto e o cumpriu: o filho pedido foi entregue ao Senhor. Depois, a mulher que chorava cantou um dos maiores cânticos da Bíblia. Deus transforma a oração sussurrada em louvor público. Traga a sua dor sem maquiagem: ele ouve o silêncio cheio de fé.',
+    ],
+    oracao: 'Senhor, ouve a oração que eu nem consigo dizer em voz alta. Recebe a minha dor, cumpre em mim a tua vontade e transforma o meu choro em cântico. Amém.',
+    aplicacao: ['Ore hoje, mesmo sem palavras bonitas, sobre a sua maior dor.', 'Entregue a Deus o que você pede, sem tentar controlar a resposta.', 'Agradeça antes de ver, como Ana fez ao sair do templo.'],
+    estudo: {
+      original: '«Pediu» em 1 Samuel 1 é šāʾal (שָׁאַל), pedir — raiz do nome Samuel, “pedido a Deus”. «Amargurada» é mar, amargo: a oração de Ana nasce da dor real, não de fórmula.',
+      contexto: 'Ana vive a vergonha da esterilidade numa cultura que a lia como juízo. O filho dela, Samuel, ungirá reis e encerrará o tempo dos juízes: a oração escondida muda a história pública.',
+      perguntas: ['Que oração silenciosa você tem vergonha de fazer?', 'Você entrega a Deus o que pede, ou só empresta?', 'Como a gratidão antes da resposta muda o coração?'],
+    },
+    imagem: imgAna, alt: 'Ana ajoelhada orando no templo antigo de pedra, com lágrimas e lamparinas ao fundo',
+    legenda: 'Representação artística — Ana derramando a alma diante do Senhor (1 Samuel 1:15).',
+  },
+  {
+    id: 'dev-oracao-salomao', etiqueta: 'ORAÇÕES DA BÍBLIA', titulo: 'Salomão: ouve do céu e perdoa',
+    chave: { rotulo: '1 Reis 8:30', livro: '1re', nome: '1 Reis', capitulo: 8, versiculo: 30 },
+    leitura: [
+      { rotulo: '1 Reis 8:22-30', livro: '1re', nome: '1 Reis', capitulo: 8, versiculo: 22 },
+      { rotulo: '2 Crônicas 7:14', livro: '2cr', nome: '2 Crônicas', capitulo: 7, versiculo: 14 },
+    ],
+    texto: [
+      'Na dedicação do templo, Salomão ajoelhou-se diante de todo o Israel e confessou a verdade maior: os céus dos céus não contêm Deus, quanto menos aquela casa. A oração grandiosa começa com humildade: Deus não cabe no nosso templo, mas se inclina a ouvir quem ora.',
+      'O pedido que se repete é: ouve do céu, perdoa e age. Salomão orou pelo povo, pelo estrangeiro, pelo derrotado, pelo exilado arrependido. Aprenda a orar grande: não só pelas suas necessidades, mas pela cidade, pela igreja e até por quem ainda não conhece Deus.',
+    ],
+    oracao: 'Senhor, os céus não te contêm, mas tu ouves quem te busca. Ouve do céu, perdoa o meu pecado e sara a minha terra, a minha casa e a minha igreja. Amém.',
+    aplicacao: ['Ore hoje pela sua cidade e pelas autoridades, pelo nome se puder.', 'Interceda por alguém de fora da fé.', 'Humilhe-se, ore e busque a face de Deus antes de pedir a cura da terra.'],
+    estudo: {
+      original: '«Ouve» é šāmaʿ (שָׁמַע), ouvir com atenção e responder. «Perdoa» é sālaḥ, termo usado só de Deus perdoando: a oração de Salomão sabe quem pode absolver.',
+      contexto: '1 Reis 8 é a dedicação do templo de Salomão. A oração antecipa o exílio e o arrependimento futuro: o rei ora já sabendo que o povo falhará — e que haverá caminho de volta.',
+      perguntas: ['Sua oração é do tamanho das suas necessidades ou do tamanho de Deus?', 'Por quem de fora você tem orado?', 'Humildade tem precedido os seus pedidos?'],
+    },
+    imagem: imgSalomao, alt: 'Salomão ajoelhado diante do altar do templo de pedra com as mãos erguidas ao céu',
+    legenda: 'Representação artística — Salomão dedicando o templo em oração (1 Reis 8:22).',
+  },
+  {
+    id: 'dev-oracao-daniel', etiqueta: 'ORAÇÕES DA BÍBLIA', titulo: 'Daniel: confissão e súplica no exílio',
+    chave: { rotulo: 'Daniel 9:18', livro: 'dan', nome: 'Daniel', capitulo: 9, versiculo: 18 },
+    leitura: [
+      { rotulo: 'Daniel 9:4-19', livro: 'dan', nome: 'Daniel', capitulo: 9, versiculo: 4 },
+      { rotulo: 'Daniel 6:10', livro: 'dan', nome: 'Daniel', capitulo: 6, versiculo: 10 },
+    ],
+    texto: [
+      'Daniel leu a profecia de Jeremias, entendeu o tempo e caiu de joelhos com jejum, pano de saco e cinza. A oração dele não começa com pedidos, mas com confissão: “pecamos, cometemos iniquidade”. Quem quer ver Deus agir na cidade começa concordando com Deus sobre o pecado.',
+      'O fundamento da súplica não é a justiça do povo, mas as grandes misericórdias de Deus: “não apresentamos as nossas súplicas confiados na nossa justiça”. E Daniel orava três vezes ao dia, com as janelas abertas, mesmo sob decreto de morte. Constância e confissão: o retrato da oração que move o céu.',
+    ],
+    oracao: 'Senhor, grande e temível, confesso o meu pecado e o do meu povo. Não confio na minha justiça, mas nas tuas grandes misericórdias: ouve, perdoa e age, por amor do teu nome. Amém.',
+    aplicacao: ['Confesse a Deus um pecado concreto, sem desculpas.', 'Ore em horários marcados hoje, como Daniel.', 'Interceda pela sua cidade confessando, não só acusando.'],
+    estudo: {
+      original: '«Súplicas» em Daniel 9:18 é taḥănûnîm (תַּחֲנוּנִים), pedidos de graça, de ḥānan, ser gracioso. Daniel apela ao caráter gracioso de Deus, não ao mérito do povo.',
+      contexto: 'Daniel 9 acontece no primeiro ano de Dario, lendo Jeremias 25 e 29 sobre os setenta anos. A resposta vem com Gabriel e a profecia das setenta semanas: oração e profecia andam juntas.',
+      perguntas: ['Sua oração começa com confissão ou com cobrança?', 'Você ora com constância ou só na crise?', 'Em que justiça você tem confiado ao pedir?'],
+    },
+    imagem: imgDaniel, alt: 'Daniel orando junto à janela aberta com Jerusalém distante e luz dourada',
+    legenda: 'Representação artística — Daniel orando com as janelas abertas (Daniel 6:10).',
+  },
+  {
+    id: 'dev-oracao-neemias', etiqueta: 'ORAÇÕES DA BÍBLIA', titulo: 'Neemias: oração antes da reconstrução',
+    chave: { rotulo: 'Neemias 1:4', livro: 'nee', nome: 'Neemias', capitulo: 1, versiculo: 4 },
+    leitura: [
+      { rotulo: 'Neemias 1:4-11', livro: 'nee', nome: 'Neemias', capitulo: 1, versiculo: 4 },
+      { rotulo: 'Neemias 2:4', livro: 'nee', nome: 'Neemias', capitulo: 2, versiculo: 4 },
+    ],
+    texto: [
+      'Ao ouvir que Jerusalém estava em ruínas, Neemias sentou-se, chorou, lamentou por dias, jejuou e orou. Antes de pedir ao rei, pediu ao Rei dos reis. Toda reconstrução verdadeira — de muros, de família, de vida — começa de joelhos, não com pressa.',
+      'A oração dele mistura adoração, confissão e memória das promessas: “lembra-te da palavra que ordenaste a Moisés”. E quando o rei perguntou o que ele queria, Neemias orou em silêncio, num instante, antes de responder. Ore longo em segredo e você saberá orar curto na hora decisiva.',
+    ],
+    oracao: 'Senhor, Deus dos céus, grande e temível, ouve a oração do teu servo. Lembra-te das tuas promessas e dá-me graça diante das pessoas e coragem para reconstruir. Amém.',
+    aplicacao: ['Chore e ore pela ruína que Deus colocou no seu coração.', 'Antes da conversa difícil de hoje, ore em silêncio por um instante.', 'Dê o primeiro passo prático depois de orar, como Neemias fez.'],
+    estudo: {
+      original: '«Lembra-te» é zākar (זָכַר), recordar agindo: na Bíblia, Deus lembrar é Deus intervir. «Graça» em Neemias 1:11 é raḥămîm, compaixões profundas.',
+      contexto: 'Neemias é copeiro do rei persa Artaxerxes, posição de confiança e risco. A oração de meses sustenta o pedido de segundos diante do rei: preparo espiritual e coragem pública.',
+      perguntas: ['Que ruína Deus tem mostrado a você?', 'Você ora antes de pedir às pessoas?', 'Sua oração longa sustenta as decisões curtas?'],
+    },
+    imagem: imgNeemias, alt: 'Neemias orando diante dos muros quebrados de Jerusalém com taça na mão e luz dourada',
+    legenda: 'Representação artística — Neemias diante dos muros em ruínas (Neemias 1:4).',
+  },
+  {
+    id: 'dev-oracao-jesus', etiqueta: 'ORAÇÕES DA BÍBLIA', titulo: 'Jesus: assim orareis',
+    chave: { rotulo: 'Mateus 6:9', livro: 'mat', nome: 'Mateus', capitulo: 6, versiculo: 9 },
+    leitura: [
+      { rotulo: 'Mateus 6:9-13', livro: 'mat', nome: 'Mateus', capitulo: 6, versiculo: 9 },
+      { rotulo: 'João 17:20-23', livro: 'joa', nome: 'João', capitulo: 17, versiculo: 20 },
+    ],
+    texto: [
+      'Jesus ensinou a orar chamando Deus de Pai, começando pelo nome, pelo reino e pela vontade dele — só depois vêm o pão, o perdão e a proteção. A ordem da oração do Senhor corrige a ordem dos nossos desejos: primeiro a glória de Deus, depois as nossas necessidades, que ele conhece e supre.',
+      'Na noite da cruz, Jesus orou também por você: “não rogo somente por estes, mas também por aqueles que crerem em mim”. A oração dele atravessou os séculos e chegou ao seu nome. Ore hoje com o modelo dele, devagar, frase por frase, deixando cada uma governar o dia.',
+    ],
+    oracao: 'Pai nosso que estás nos céus, santificado seja o teu nome. Venha o teu reino, seja feita a tua vontade. Dá-nos hoje o pão, perdoa-nos como perdoamos e livra-nos do mal. Amém.',
+    aplicacao: ['Ore o Pai Nosso devagar, parando em cada frase.', 'Perdoe hoje alguém, como condição viva da sua oração.', 'Peça o pão de hoje sem ansiedade pelo de amanhã.'],
+    estudo: {
+      original: '«Pai» é patḗr (πατήρ); em aramaico, abbá, palavra íntima de filho. «Pão de cada dia» é epioúsios, palavra rara: o pão necessário para o dia que vem — dependência diária, não estoque de ansiedade.',
+      contexto: 'Mateus 6 está no Sermão do Monte, entre o ensino sobre esmola e jejum: oração não é teatro para plateia, é conversa com o Pai que vê em secreto. João 17 é a oração sacerdotal, na véspera da cruz.',
+      perguntas: ['Sua oração começa pela glória de Deus ou pela sua lista?', 'Quem você precisa perdoar para orar o Pai Nosso com verdade?', 'Você crê que Jesus orou por você em João 17?'],
+    },
+    imagem: imgJesus, alt: 'Jesus orando no Getsêmani entre oliveiras à noite, rosto inteiro em luz suave',
+    legenda: 'Representação artística — Jesus em oração no Getsêmani (Mateus 26:39).',
+  },
+  {
+    id: 'dev-oracao-paulo', etiqueta: 'ORAÇÕES DA BÍBLIA', titulo: 'Paulo: de joelhos pela igreja',
+    chave: { rotulo: 'Efésios 3:14', livro: 'efe', nome: 'Efésios', capitulo: 3, versiculo: 14 },
+    leitura: [
+      { rotulo: 'Efésios 3:14-21', livro: 'efe', nome: 'Efésios', capitulo: 3, versiculo: 14 },
+      { rotulo: 'Filipenses 1:9-11', livro: 'fil', nome: 'Filipenses', capitulo: 1, versiculo: 9 },
+    ],
+    texto: [
+      'Paulo dobra os joelhos e pede pela igreja coisas que dinheiro não compra: fortalecimento no homem interior, Cristo habitando pela fé, raiz e fundamento no amor, plenitude de Deus. A oração apostólica mira alto porque conhece um Deus capaz de fazer infinitamente mais do que pedimos ou pensamos.',
+      'Aos filipenses, ele pede amor que cresce em conhecimento e percepção, para aprovar as coisas excelentes. Ore assim por quem você ama: não só por saúde e portas abertas, mas por profundidade espiritual. Quem ora pela plenitude dos outros descobre a própria sendo enchida.',
+    ],
+    oracao: 'Pai, dobra os meus joelhos diante de ti. Fortalece-me no homem interior, faz Cristo habitar em mim pela fé e enche-me de toda a tua plenitude. Amém.',
+    aplicacao: ['Ore Efésios 3:16-19 por alguém, colocando o nome da pessoa.', 'Peça amor com conhecimento para uma decisão de hoje.', 'Agradeça a Deus pelo que ele fará além do que você pediu.'],
+    estudo: {
+      original: '«Dobro os joelhos» é kámptō (κάμπτω), curvar-se em reverência. «Plenitude» é plḗrōma (πλήρωμα), aquilo que enche por completo: Paulo pede nada menos que a medida de Deus.',
+      contexto: 'Efésios 3 vem depois do mistério dos gentios incluídos: a oração responde à doutrina com adoração. Filipenses 1 é oração de prisão, cheia de gratidão — intercessão não depende de circunstâncias favoráveis.',
+      perguntas: ['Você ora pelos outros mirando alto ou só o urgente?', 'Cristo habita em você como dono ou como visita?', 'Que pedido você tem achado grande demais para Deus?'],
+    },
+    imagem: imgPaulo, alt: 'Paulo orando de joelhos em cela antiga de pedra com luz dourada e pergaminho em branco',
+    legenda: 'Representação artística — Paulo de joelhos pela igreja (Efésios 3:14).',
+  },
+];
+
 const PLANOS: { nome: string; descricao: string; dias: number[] }[] = [
   { nome: 'Sete manhãs com Deus', descricao: 'A semana completa, um dia de cada vez.', dias: [1, 2, 3, 4, 5, 6, 7] },
   { nome: 'Quando a ansiedade aperta', descricao: 'Trocar o círculo da preocupação pela paz.', dias: [3, 2, 7] },
@@ -516,6 +727,7 @@ const SECOES = [
   { id: 'dev-capa', titulo: 'Capa: o devocional de hoje' },
   { id: 'dev-metodo', titulo: 'Método: como fazer o devocional' },
   ...DIAS.map((d) => ({ id: d.id, titulo: `Dia ${d.numero}: ${d.tema} — ${d.titulo}` })),
+  ...GUIADAS.map((g) => ({ id: g.id, titulo: g.titulo })),
   { id: 'dev-planos', titulo: 'Planos e temas' },
   { id: 'dev-progresso', titulo: 'Meu progresso neste aparelho' },
 ];
@@ -591,7 +803,7 @@ function Secao({ id, etiqueta, titulo, children }: { id: string; etiqueta: strin
 function Figura({ src, alt, legenda }: { src: string; alt: string; legenda: string }) {
   return <figure className="w-full"><div className="aspect-video w-full overflow-hidden"><img src={src} alt={alt} loading="lazy" className="h-full w-full object-cover object-center" /></div><figcaption className="bg-[var(--dalet-ivory)] px-5 pt-3 text-center text-xs leading-relaxed text-[var(--dalet-ink-muted)]">{legenda}</figcaption></figure>;
 }
-function VersiculoChave({ dia, abrir }: { dia: Dia; abrir: Abrir }) {
+function VersiculoChave({ dia, abrir }: { dia: { chave: RefDados; numero?: number; tema?: string; titulo?: string }; abrir: Abrir }) {
   const [texto, setTexto] = useState<string | null>(null);
   useEffect(() => {
     let vivo = true;
@@ -603,7 +815,7 @@ function VersiculoChave({ dia, abrir }: { dia: Dia; abrir: Abrir }) {
   }, [dia]);
   return <blockquote className="rounded-xl border border-[var(--dalet-border)] bg-white/50 p-4 text-center">
     {texto ? <p className="font-dalet-display text-base italic leading-relaxed text-[var(--dalet-olive-950)]">«{texto}»</p> : <p className="text-sm text-[var(--dalet-ink-muted)]">Carregando o versículo…</p>}
-    <p className="pt-2 text-sm"><Ref dados={dia.chave} assunto={`Devocional dia ${dia.numero}: ${dia.tema}`} abrir={abrir} /> <span className="text-[var(--dalet-ink-muted)]">· ARC — passe o mouse para ver, clique para abrir na Bíblia</span></p>
+    <p className="pt-2 text-sm"><Ref dados={dia.chave} assunto={dia.numero ? `Devocional dia ${dia.numero}: ${dia.tema}` : `Devocional: ${dia.titulo}`} abrir={abrir} /> <span className="text-[var(--dalet-ink-muted)]">· ARC — passe o mouse para ver, clique para abrir na Bíblia</span></p>
   </blockquote>;
 }
 export default function DevocionalModule({ onNavigateModule, onSelectTool }: DaletModuleProps) {
@@ -689,6 +901,32 @@ export default function DevocionalModule({ onNavigateModule, onSelectTool }: Dal
           {progresso.feitos[dia.id] ? '✓ Devocional feito — tocar para desfazer' : 'Marcar devocional como feito'}
         </button>
       </p>
+    </Secao>)}
+
+
+    {GUIADAS.map((g) => <Secao key={g.id} id={g.id} etiqueta={g.etiqueta} titulo={g.titulo}>
+      <Figura src={g.imagem} alt={g.alt} legenda={g.legenda} />
+      <VersiculoChave dia={g} abrir={abrir} />
+      <p><strong>Leitura:</strong> {g.leitura.map((r, i) => <span key={r.rotulo}>{i > 0 ? ' · ' : ''}<Ref dados={r} assunto={`Devocional: ${g.titulo}`} abrir={abrir} /></span>)}</p>
+      {g.texto.map((paragrafo, i) => <p key={i}>{paragrafo}</p>)}
+      {g.fonte ? <p className="text-center text-[13px] italic text-[var(--dalet-ink-muted)]">{g.fonte}</p> : null}
+      <div className="rounded-xl border border-[var(--dalet-border)] bg-white/50 p-4">
+        <p className="text-center text-xs font-semibold tracking-[0.14em] text-[var(--dalet-gold-700)]">ORAÇÃO</p>
+        <p className="pt-2 font-dalet-display text-base italic leading-relaxed text-[var(--dalet-olive-950)]">{g.oracao}</p>
+      </div>
+      <div>
+        <p><strong>Aplicação de hoje:</strong></p>
+        <ul className="list-disc space-y-1 pl-5">{g.aplicacao.map((passo) => <li key={passo}>{passo}</li>)}</ul>
+      </div>
+      {modo === 'estudo' ? <div className="space-y-3 rounded-xl border border-[var(--dalet-border)] bg-white/40 p-4">
+        <p className="text-center text-xs font-semibold tracking-[0.14em] text-[var(--dalet-gold-700)]">APROFUNDAMENTO · MODO ESTUDO</p>
+        <p><strong>No original:</strong> {g.estudo.original}</p>
+        <p><strong>Contexto:</strong> {g.estudo.contexto}</p>
+        <div>
+          <p><strong>Perguntas para aprofundar:</strong></p>
+          <ul className="list-disc space-y-1 pl-5">{g.estudo.perguntas.map((pergunta) => <li key={pergunta}>{pergunta}</li>)}</ul>
+        </div>
+      </div> : null}
     </Secao>)}
 
     <Secao id="dev-planos" etiqueta="PLANOS E TEMAS" titulo="Planos de leitura por tema">
