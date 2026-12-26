@@ -48,4 +48,5 @@ check('banner grande e assuntos à direita',mod.includes('lg:grid-cols-[minmax(0
 check('texto justificado e títulos ao centro',mod.includes('[&_p]:text-justify')&&mod.includes('text-center font-dalet-display'));
 check('celular empilha sem cortar imagem',mod.includes('object-contain')&&!mod.includes('object-cover'));
 check('sem largura estreita antiga',!mod.includes('max-w-3xl'));
-console.log(`Escatologia lotes 1-8, 32 imagens e padrão banner grande conferida: ${n} verificações.`);
+check('painel de assuntos em fundo claro',mod.includes('bg-[var(--dalet-ivory)]')&&mod.includes('text-[var(--dalet-ink)]')&&!mod.includes('bg-[#171208]')&&!mod.includes('text-stone-100'));
+console.log(`Escatologia lotes 1-8, 32 imagens, banner grande e painel claro conferida: ${n} verificações.`);
