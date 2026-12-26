@@ -6,7 +6,10 @@ const reg=readFileSync('src/dalet/core/modulesRegistry.ts','utf8');
 check('módulo existe com título',mod.includes('DALET | ESCATOLOGIA'));
 check('selo cinco níveis',mod.includes('Selo de evidência em cinco níveis'));
 check('Daniel e Apocalipse',mod.includes('Daniel 1:')&&mod.includes('Apocalipse:'));
-check('referência clicável janela',mod.includes('JanelaVersiculoFlutuante')&&mod.includes('guardarRetornoRevista'));
+check('prévia ARC ao passar o mouse ou focar',mod.includes('onMouseEnter={mostrar}')&&mod.includes('onFocus={mostrar}')&&mod.includes("getPassage(livro,capitulo,inicial,final,'ARC')"));
+check('clique direto ao Leitor preservando tradução',mod.includes('abrirVersiculo(referencia.bookId,referencia.chapter,referencia.verse)')&&mod.includes('guardarRetornoRevista'));
+check('sem janela flutuante duplicada na Escatologia',!mod.includes('JanelaVersiculoFlutuante'));
+check('todas as 198 referências no componente Ref',(mod.match(/<Ref /g)||[]).length===198);
 check('menu História escatologia',menu.includes("id: 'nav-escatologia'")&&menu.includes("targetModuleId: 'escatologia'"));
 check('registro preguiçoso',reg.includes("id: 'escatologia'")&&reg.includes("import('../modules/EscatologiaModule')"));
 check('sem CPAD',mod.includes('nunca a edição CPAD'));
@@ -49,4 +52,4 @@ check('texto justificado e títulos ao centro',mod.includes('[&_p]:text-justify'
 check('celular empilha sem cortar imagem',mod.includes('object-contain')&&!mod.includes('object-cover'));
 check('sem largura estreita antiga',!mod.includes('max-w-3xl'));
 check('painel de assuntos em fundo claro',mod.includes('bg-[var(--dalet-ivory)]')&&mod.includes('text-[var(--dalet-ink)]')&&!mod.includes('bg-[#171208]')&&!mod.includes('text-stone-100'));
-console.log(`Escatologia lotes 1-8, 32 imagens, banner grande e painel claro conferida: ${n} verificações.`);
+console.log(`Escatologia lotes 1-8, 32 imagens, banner grande, painel claro e prévia ARC com clique direto conferida: ${n} verificações.`);
