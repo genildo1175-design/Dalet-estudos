@@ -176,7 +176,7 @@ export function aplicarEfeitosSalvos() {
 // Dois elementos só: o que toca e o que entra no fade de 5 segundos,
 // que continua tocando sem reiniciar (regra do player da casa). A
 // próxima faixa pré-carrega bem antes para a troca nunca esperar rede.
-const PRECARGA_SEGUNDOS = 25;
+const PRECARGA_SEGUNDOS = 12;
 const FADE_SEGUNDOS = 5;
 
 let atual: HTMLAudioElement | null = null;

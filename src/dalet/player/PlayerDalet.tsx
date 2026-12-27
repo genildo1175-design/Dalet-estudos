@@ -50,7 +50,7 @@ export function PlayerDalet({faixas,indice,aoTrocar,aoVoltar,rotuloVoltar='Volta
  const btn="flex h-11 w-11 items-center justify-center rounded-full border border-black/15 text-lg transition hover:bg-black/5";
  const ativo="bg-[#1d3a24] text-[#f3e9c8] border-transparent";
  return(<div className={telaCheia?'fixed inset-0 z-[70] overflow-y-auto overscroll-contain bg-[#14100a] lg:left-[224px] lg:top-[168px] lg:bg-black/20 lg:p-6':''} role={telaCheia?'dialog':undefined} aria-modal={telaCheia||undefined} aria-label={telaCheia?`Player em tela cheia: ${faixa.titulo}`:undefined}><div className={`flex flex-col overflow-hidden border border-black/10 bg-[#14100a] text-[#f7f0d8] shadow-lg ${telaCheia?'min-h-full w-full rounded-none lg:mx-auto lg:max-w-[1440px] lg:rounded-3xl':'rounded-3xl'}`}>
-  <audio ref={audioRef} src={faixa.audioSrc} preload="metadata" loop={repetir}
+  <audio ref={audioRef} src={faixa.audioSrc} preload="none" loop={repetir}
    onPlay={e=>{if(e.currentTarget===audioRef.current){setTocando(true);aoTocar?.(true);}}} onPause={e=>{if(e.currentTarget===audioRef.current){setTocando(false);aoTocar?.(false);}}}
    onEnded={e=>{if(e.currentTarget===audioRef.current&&!repetir&&!cruzandoRef.current)proxima();}}
    onLoadedMetadata={e=>{if(Number.isFinite(e.currentTarget.duration))setDuracao(e.currentTarget.duration);e.currentTarget.playbackRate=velocidade;if(e.currentTarget===audioRef.current&&!cruzandoRef.current)e.currentTarget.volume=volumeRef.current;}}

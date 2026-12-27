@@ -330,4 +330,15 @@ check(
   ),
 );
 
+// --- Revisão de desempenho 27 dez 2026 ---
+check('podcast/pregação não baixam áudio antes do toque (duração vem dos dados)',
+  read('src/dalet/player/PlayerDalet.tsx').includes('preload="none"') &&
+  !read('src/dalet/player/PlayerDalet.tsx').includes('preload="metadata"'));
+check('pré-carga da Rádio só nos 12s finais, fade de 5s intacto',
+  read('src/dalet/player/radioDalet.ts').includes('const PRECARGA_SEGUNDOS = 12;') &&
+  read('src/dalet/player/radioDalet.ts').includes('const FADE_SEGUNDOS = 5;'));
+check('imagens grandes da inicial/biblioteca recomprimidas abaixo de 160KB',
+  statSync('src/assets/images/inicio-ouvir-radio-pregacao-podcast-v1.webp').size < 160_000 &&
+  statSync('src/assets/images/biblioteca-estante-larga-seis-livros-v5.webp').size < 160_000);
+
 console.log(`\n${passed} verificações de velocidade passaram.`);
