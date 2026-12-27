@@ -40,6 +40,7 @@ export const FAIXAS_RADIO: FaixaRadio[] = [
   { id: 'virtutes-instrumenti', titulo: 'Virtutes Instrumenti', artista: 'Kevin MacLeod · música sacra antiga', audioSrc: '/radio/kevin-macleod-virtutes-instrumenti.mp3', duracaoSegundos: 262 },
   { id: 'childhood', titulo: 'Childhood', artista: 'Sascha Ende · piano e cordas', audioSrc: '/radio/sascha-ende-childhood.mp3', duracaoSegundos: 192 },
   { id: 'wake-up', titulo: 'Wake Up', artista: 'Sascha Ende · piano, violoncelo e violino', audioSrc: '/radio/sascha-ende-wake-up.mp3', duracaoSegundos: 182 },
+  { id: 'i-wish', titulo: 'I Wish', artista: 'Lee Wastler · gospel cantado', audioSrc: '/radio/lee-wastler-i-wish.mp3', duracaoSegundos: 245 },
 ];
 
 export const CREDITOS_RADIO = [
@@ -51,6 +52,7 @@ export const CREDITOS_RADIO = [
   "Windswept — Kevin MacLeod (incompetech.com), CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
   "\"Evening Fall (Piano)\" Kevin MacLeod (incompetech.com) - Licensed under Creative Commons: By Attribution 4.0 License. http://creativecommons.org/licenses/by/4.0/",
   "\"Virtutes Instrumenti\" Kevin MacLeod (incompetech.com) - Licensed under Creative Commons: By Attribution 4.0 License. http://creativecommons.org/licenses/by/4.0/",
+  "'I Wish' by Lee Wastler - released under CC-BY 4.0. Free Music Archive. https://freemusicarchive.org/music/lee-wastler/come-to-jesus/i-wish/",
 ];
 
 export const EVENTO_RADIO_LIGOU = 'dalet-radio-ligou';
