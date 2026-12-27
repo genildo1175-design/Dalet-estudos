@@ -79,11 +79,12 @@ export interface ReaderDisplayPrefs {
   /** Cor do subtítulo de seção; 'padrao' é o vinho de cada tema. */
   headingColor: ReaderTextColorId;
   /**
-   * Alinhamento do texto bíblico. 'esquerda' é o de sempre;
-   * 'centralizado' voltou em 26 dez 2026 a pedido de Genildo,
-   * ao lado de esquerda, justificado e direita: texto no centro,
-   * coluna centrada e margens iguais dos dois lados. O
-   * 'justificado' alarga a coluna para quase toda a largura.
+   * Alinhamento do texto bíblico. 'esquerda' e 'centralizado'
+   * usam coluna centrada com margens iguais dos dois lados
+   * (26 dez 2026, a pedido de Genildo): na esquerda as linhas
+   * encostam à esquerda dentro da coluna; no centralizado, cada
+   * linha fica no centro. O 'justificado' alarga a coluna para
+   * quase toda a largura.
    */
   textAlignment: ReaderTextAlignment;
   /**
