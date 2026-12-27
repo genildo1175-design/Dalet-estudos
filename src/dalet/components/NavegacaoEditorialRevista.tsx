@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { DaletIcon } from '../ui/DaletIcons';
+import { classeAcimaDaRadio, useRadioLigada } from '../player/useRadioLigada';
 import { garantirTitulosDoSumario } from '../ui/SumarioRevista';
 import {
   comportamentoRolagemRevista,
@@ -55,6 +56,7 @@ export function NavegacaoEditorialRevista({
   capturarEstado?: () => Record<string, unknown>;
   restaurarEstado?: (estado?: Record<string, unknown>) => void;
 }) {
+  const radioLigada = useRadioLigada();
   const [progresso, setProgresso] = useState(0);
   const [sumarioAberto, setSumarioAberto] = useState(false);
   const barraRef = useRef<HTMLDivElement>(null);
@@ -311,7 +313,7 @@ export function NavegacaoEditorialRevista({
       </div>
 
       {pontosGuardados > 0 || mostrarTopo ? (
-        <div className="fixed bottom-24 right-4 z-40 flex items-center gap-2 lg:bottom-8 print:hidden">
+        <div className={`fixed right-4 z-40 flex items-center gap-2 print:hidden ${classeAcimaDaRadio(radioLigada)}`}>
           {pontosGuardados > 0 ? (
             <button
               type="button"
@@ -405,6 +407,7 @@ export function BotaoRetornoRevista({
  * histórico do navegador/Android), sem duplicar navegação.
  */
 export function SetasPadraoDalet({ onUltimoPasso }: { onUltimoPasso?: () => void }) {
+  const radioLigada = useRadioLigada();
   const [mostrarTopo, setMostrarTopo] = useState(false);
   const [revistaEditorialAberta, setRevistaEditorialAberta] = useState(false);
   useEffect(() => {
@@ -437,7 +440,7 @@ export function SetasPadraoDalet({ onUltimoPasso }: { onUltimoPasso?: () => void
   const classe =
     'flex h-[48px] w-[48px] items-center justify-center rounded-full border border-[#C69B3A] bg-[#14100A] text-[#DFB85C] shadow-xl hover:bg-[#241B0C] cursor-pointer';
   return (
-    <div className="fixed bottom-24 right-4 z-40 flex items-center gap-2 lg:bottom-8 print:hidden">
+    <div className={`fixed right-4 z-40 flex items-center gap-2 print:hidden ${classeAcimaDaRadio(radioLigada)}`}>
       {onUltimoPasso ? (
         <button type="button" data-sem-retorno onClick={onUltimoPasso}
           aria-label="Voltar ao último passo" title="Voltar ao último passo" className={classe}>
