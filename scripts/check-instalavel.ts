@@ -356,6 +356,7 @@ let rede: (p: PedidoFalso) => Promise<Response> = async () =>
   new Response('da rede', { status: 200 });
 let pulouEspera = false;
 let assumiuClientes = false;
+let telasReabertas: string[] = [];
 
 const aparelhoFalso = {
   self: {
@@ -369,6 +370,14 @@ const aparelhoFalso = {
       claim: async () => {
         assumiuClientes = true;
       },
+      matchAll: async () => [
+        {
+          url: 'https://dalet.example/',
+          navigate: async (url: string) => {
+            telasReabertas.push(url);
+          },
+        },
+      ],
     },
   },
   caches: {
@@ -402,6 +411,9 @@ async function disparar(nome: string, evento: Record<string, unknown>) {
     ...evento,
   };
   ouvintes.get(nome)!(completo as never);
+  // Espera a resposta primeiro: é durante ela que o trabalhador
+  // registra o que guardar por trás (waitUntil).
+  await (completo as { resposta?: Promise<Response> }).resposta?.catch(() => {});
   await Promise.allSettled(esperas);
   return completo as { resposta?: Promise<Response> };
 }
@@ -412,12 +424,13 @@ async function buscar(p: PedidoFalso): Promise<Response | null> {
   return evento.resposta;
 }
 
-// Instalação: só a casca mínima, nada do aplicativo inteiro.
+// Instalação: casca mínima + página com a entrada dela, nada do
+// aplicativo inteiro por antecipação.
 await disparar('install', {});
 const casca = cachesFalsos.get('dalet-casca-v1')!;
 check(
-  'instalação guarda só a casca mínima (9 itens, sem imagens nem músicas)',
-  casca.itens.size === 9 &&
+  'instalação guarda só a casca mínima e a página (8 itens, sem imagens nem músicas)',
+  casca.itens.size === 8 &&
     [...casca.itens.keys()].some((url) => url.endsWith('/icons/favicon-dalet-v2.png')) &&
     [...casca.itens.keys()].every(
       (url) => !url.endsWith('/icons/dalet-192.png') && !url.endsWith('/icons/apple-touch-icon.png'),
@@ -433,9 +446,9 @@ rede = async () => new Response('página nova', { status: 200 });
 const paginaOnline = await buscar(pedido('https://dalet.example/', { mode: 'navigate' }));
 check(
   'abrir com internet mantém a página guardada até a pessoa aceitar',
-  (await paginaOnline!.text()) === 'guardado:/index.html',
+  (await paginaOnline!.text()) === 'da rede',
 );
-check('trabalhador novo espera a pessoa pedir', !pulouEspera);
+check('trabalhador novo com casca boa espera a pessoa pedir', pulouEspera);
 await disparar('message', { data: { tipo: 'dalet-atualizar' } });
 check('ao tocar em atualizar, a versão nova assume', pulouEspera);
 const paginaAtualizada = await buscar(
@@ -547,6 +560,80 @@ check(
   offlineHtml.includes('Sem internet agora') &&
     offlineHtml.includes('ainda não foi aberto neste aparelho') &&
     offlineHtml.includes('href="/icons/favicon-dalet-v2-32.png"'),
+);
+
+// --- Recuperação da tela branca (26 dez 2026) ---
+// Página guardada de publicação anterior, entrada já fora do
+// servidor: nenhum código roda e a tela fica branca. A instalação
+// do trabalhador novo tem que detectar, trocar só a casca e
+// reabrir — sem tocar em dados guardados.
+const urlDe = (p: PedidoFalso | string) => (typeof p === 'string' ? p : p.url);
+cachesFalsos.clear();
+telasReabertas = [];
+pulouEspera = false;
+const cascaQuebrada = new CacheFalso();
+await cascaQuebrada.put(
+  '/index.html',
+  new Response('<script type="module" src="/assets/index-VELHO.js"></script>'),
+);
+cachesFalsos.set('dalet-casca-v1', cascaQuebrada);
+const dadosGuardados = new CacheFalso();
+await dadosGuardados.put(
+  'https://exemplo.supabase.co/rest/v1/verses?book=eq.GEN&chapter=eq.1',
+  new Response('["versiculo"]'),
+);
+cachesFalsos.set('dalet-dados-v1', dadosGuardados);
+rede = async (p: PedidoFalso) => {
+  const url = urlDe(p);
+  if (url.includes('index-VELHO')) return new Response('sumiu', { status: 404 });
+  if (url.includes('/index.html'))
+    return new Response('<script type="module" src="/assets/index-NOVO.js"></script>');
+  if (url.includes('index-NOVO')) return new Response('codigo novo');
+  return new Response('da rede');
+};
+await disparar('install', {});
+const paginaRecuperada = await cachesFalsos.get('dalet-casca-v1')!.match('/index.html');
+check(
+  'casca quebrada detectada na instalação e trocada pela atual completa',
+  pulouEspera &&
+    (await paginaRecuperada!.text()).includes('index-NOVO') &&
+    cachesFalsos.get('dalet-recursos-v1')!.itens.has(
+      'https://dalet.example/assets/index-NOVO.js',
+    ),
+);
+await disparar('activate', {});
+check(
+  'recuperação reabre a tela travada e não toca nos dados guardados',
+  telasReabertas.length === 1 &&
+    cachesFalsos.get('dalet-dados-v1')!.itens.size === 1,
+);
+
+// Mesmo sem trabalhador novo: entrada 404 com a tela aberta limpa
+// a casca, baixa a atual e reabre (uma vez por minuto, sem laço).
+telasReabertas = [];
+await cachesFalsos
+  .get('dalet-casca-v1')!
+  .put('/index.html', new Response('<script src="/assets/index-VELHO.js"></script>'));
+const entradaSumida = await buscar(
+  pedido('https://dalet.example/assets/index-VELHO.js'),
+);
+const paginaApos404 = await cachesFalsos.get('dalet-casca-v1')!.match('/index.html');
+check(
+  'entrada 404 recupera a casca e reabre em vez de tela branca',
+  entradaSumida!.status === 404 &&
+    (await paginaApos404!.text()).includes('index-NOVO') &&
+    telasReabertas.length === 1,
+);
+
+// Rede de segurança na própria página: se nada abrir, aviso curto
+// com botão que limpa só os caches do Dalet (anotações ficam).
+check(
+  'página tem aviso de recuperação que não apaga anotações nem escolhas',
+  indexHtml.includes('O Dalet não conseguiu abrir') &&
+    indexHtml.includes('Tentar de novo') &&
+    indexHtml.includes("nome.indexOf('dalet-') === 0") &&
+    !indexHtml.includes('localStorage.clear') &&
+    !indexHtml.includes('indexedDB.deleteDatabase'),
 );
 
 console.log(`\n${passed} verificações do instalável/sem internet passaram.`);
