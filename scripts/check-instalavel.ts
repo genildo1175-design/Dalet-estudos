@@ -23,8 +23,11 @@
  * - arquivo com nome de versão guardado uma vez e reusado sem rede;
  * - capítulo/dado já aberto legível sem internet (rede primeiro,
  *   cópia depois), e dado nunca aberto falhando em vez de inventar;
- * - IA (/api/), pedido que não é leitura e pedaço de áudio (Range)
- *   nunca entram no cache;
+ * - IA (/api/) e pedido que não é leitura nunca entram no cache;
+ * - áudio da casa (Rádio, Pregação, Podcast, músicas) fora do
+ *   site oficial: arquivo local primeiro; faltando na cópia
+ *   (pacote leve do pendrive), o mesmo caminho é buscado no site
+ *   oficial com o mesmo Range, sem guardar no cache;
  * - atualização só assume quando a tela pede, apagando caches de
  *   versões anteriores;
  * - avisos na tela (instalar, sem internet, versão nova) com a
@@ -315,7 +318,7 @@ type PedidoFalso = {
   url: string;
   method: string;
   mode: string;
-  headers: { has: (nome: string) => boolean };
+  headers: { has: (nome: string) => boolean; get: (nome: string) => string | null };
 };
 const pedido = (
   url: string,
@@ -324,7 +327,10 @@ const pedido = (
   url,
   method: extra.method ?? 'GET',
   mode: extra.mode ?? 'cors',
-  headers: { has: (nome: string) => nome === 'range' && extra.range === true },
+  headers: {
+    has: (nome: string) => nome === 'range' && extra.range === true,
+    get: (nome: string) => (nome === 'range' && extra.range ? 'bytes=100-199' : null),
+  },
 });
 
 class CacheFalso {
@@ -352,7 +358,7 @@ class CacheFalso {
 
 const cachesFalsos = new Map<string, CacheFalso>();
 const ouvintes = new Map<string, (evento: never) => void>();
-let rede: (p: PedidoFalso) => Promise<Response> = async () =>
+let rede: (p: PedidoFalso | string, init?: { headers?: Record<string, string> }) => Promise<Response> = async () =>
   new Response('da rede', { status: 200 });
 let pulouEspera = false;
 let assumiuClientes = false;
@@ -395,7 +401,7 @@ const aparelhoFalso = {
     keys: async () => [...cachesFalsos.keys()],
     delete: async (nome: string) => cachesFalsos.delete(nome),
   },
-  fetch: (p: PedidoFalso) => rede(p),
+  fetch: (p: PedidoFalso | string, init?: { headers?: Record<string, string> }) => rede(p, init),
   URL,
   Response,
 };
@@ -525,8 +531,8 @@ check(
   (await buscar(pedido('https://dalet.example/api/x', { method: 'POST' }))) === null,
 );
 check(
-  'pedaço de áudio (Range) passa direto',
-  (await buscar(pedido('https://dalet.example/musicas/morning.mp3', { range: true }))) ===
+  'pedaço de áudio fora das pastas da casa passa direto',
+  (await buscar(pedido('https://dalet.example/outros/morning.mp3', { range: true }))) ===
     null,
 );
 
@@ -583,7 +589,7 @@ await dadosGuardados.put(
   new Response('["versiculo"]'),
 );
 cachesFalsos.set('dalet-dados-v1', dadosGuardados);
-rede = async (p: PedidoFalso) => {
+rede = async (p) => {
   const url = urlDe(p);
   if (url.includes('index-VELHO')) return new Response('sumiu', { status: 404 });
   if (url.includes('/index.html'))
@@ -634,6 +640,73 @@ check(
     indexHtml.includes("nome.indexOf('dalet-') === 0") &&
     !indexHtml.includes('localStorage.clear') &&
     !indexHtml.includes('indexedDB.deleteDatabase'),
+);
+
+
+// --- Reserva de áudio no site oficial (26 dez 2026) ---
+// Pacote leve do pendrive: os MP3 não estão na pasta, o servidor
+// local responde 404 e, com internet, o mesmo caminho tem que vir
+// do site oficial — Rádio, Pregação, Podcast e músicas, com o
+// Range preservado. Arquivo presente na cópia toca local, sem ir
+// ao site; sem internet e sem arquivo, falha honesta.
+const pedidosAudio: { url: string; range?: string }[] = [];
+rede = async (p, init) => {
+  const url = urlDe(p as PedidoFalso | string);
+  pedidosAudio.push({ url, range: init?.headers?.Range });
+  if (url.startsWith('https://dalet-estudos.vercel.app/'))
+    return new Response('audio do site oficial', { status: 206 });
+  return new Response('nao encontrado', { status: 404 });
+};
+for (const caminho of [
+  '/radio/kevin-macleod-relent.mp3',
+  '/pregacao/spurgeon-luz-natural-espiritual-v2.mp3',
+  '/podcast/moody-bencao-pecados-perdoados.mp3',
+  '/musicas/morning.mp3',
+]) {
+  const resposta = await buscar(
+    pedido(`https://dalet.example${caminho}`, { range: true }),
+  );
+  check(
+    `áudio ausente na cópia vem do site oficial: ${caminho}`,
+    resposta!.status === 206 &&
+      (await resposta!.text()) === 'audio do site oficial' &&
+      pedidosAudio.some(
+        (p) =>
+          p.url === `https://dalet-estudos.vercel.app${caminho}` &&
+          p.range === 'bytes=100-199',
+      ),
+  );
+}
+pedidosAudio.length = 0;
+rede = async (p) => {
+  pedidosAudio.push({ url: urlDe(p as PedidoFalso | string) });
+  return new Response('audio local', { status: 206 });
+};
+const audioLocal = await buscar(
+  pedido('https://dalet.example/radio/kevin-macleod-relent.mp3', { range: true }),
+);
+check(
+  'áudio presente na cópia toca local, sem ir ao site oficial',
+  (await audioLocal!.text()) === 'audio local' &&
+    pedidosAudio.length === 1 &&
+    !pedidosAudio[0].url.includes('dalet-estudos.vercel.app'),
+);
+rede = async (p) => {
+  const url = urlDe(p as PedidoFalso | string);
+  if (url.startsWith('https://dalet-estudos.vercel.app/'))
+    throw new Error('sem internet');
+  return new Response('nao encontrado', { status: 404 });
+};
+const audioSemRede = await buscar(
+  pedido('https://dalet.example/radio/kevin-macleod-relent.mp3', { range: true }),
+);
+check(
+  'sem internet e sem arquivo local, falha honesta sem inventar áudio',
+  audioSemRede!.status === 404,
+);
+check(
+  'no site oficial não há reserva para si mesmo',
+  read('public/sw.js').includes('self.location.origin !== SITE_OFICIAL'),
 );
 
 console.log(`\n${passed} verificações do instalável/sem internet passaram.`);
