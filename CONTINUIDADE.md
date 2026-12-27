@@ -10404,3 +10404,11 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - **Teto de JS:** total medido **11.051,8 KB, dentro do teto aprovado de 11,06 MB** — publicar não pede subir teto.
 - Arquivos: novos `public/radio/sascha-ende-a-solis-ortus-cardine.mp3` e `public/radio/sascha-ende-peace.mp3` (upload `3a7ac49`), alterados `src/dalet/player/radioDalet.ts`, `scripts/check-radio.ts` (vinte faixas, créditos, áudio presente/leve) e este registro como publicado. Verificação local verde: `npm run radio` (vinte faixas conferida), `tsc` sem erro, build ok, `check-tamanhos` dentro do teto, MP3s presentes no `dist/radio/`. As duas provas antigas quebradas na `main` seguem fora da etapa. Amostra: `amostra-radio-a-solis-peace-2026-12-27.html`. Sem prova nos aparelhos dele — ouvir na grade é teste dele, pelo ouvido.
 - App: https://dalet-estudos.vercel.app/
+
+## Revisão de desempenho — publicado (27 dez 2026)
+- Pedido de Genildo (01:04 -03): revisão de desempenho, limpeza sem quebrar, tirar só o sem uso, inicialização das páginas, atenção especial a Rádio, Palavra e podcasts. Preparado localmente e aprovado por Genildo às 01:09 -03 de 27 dez 2026 para publicar, sem incluir o Dicionário Strong unificado (etapa seguinte).
+- Auditoria: abertura ~176 KB gzip; módulos sob demanda; imagens 494/46,6 MB e áudios 198 MB no servidor, só baixa o acionado. **Nenhum arquivo sem uso em public/ ou src/assets/, nenhum duplicado — lista para apagar vazia.** Auditoria: `auditoria-desempenho-2026-12-27.md`.
+- Publicado: duas imagens grandes recomprimidas (526.282→111.432 e 302.880→144.870 bytes, mesma imagem; upload pelo navegador em `1b047b1`), PlayerDalet preload none (Podcast/Pregação só baixam no toque), pré-carga da Rádio 25s→12s com fade de 5s intacto; código e provas em `6e9aaca`. Nada apagado, sem SQL.
+- Proposta separada sem decisão: Rádio 320→128 kbps (~60% menos download, amostra antes); enxugar pesos de fonte mexe no visual.
+- Verificação verde: velocidade 31, rádio, podcast, pregação, tsc, build; total JS 11.051,7 KB dentro do teto 11,06 MB. Deploy manual de produção READY com alias principal. Amostra: `amostra-desempenho-2026-12-27.html`. Sem prova nos aparelhos dele.
+- App: https://dalet-estudos.vercel.app/
