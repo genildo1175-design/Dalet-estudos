@@ -27,7 +27,7 @@ import {
   type StudyHandoffContext,
 } from '../services/studyContextBridge';
 import type { DaletModuleProps } from '../types/navigation';
-import { DaletBottomSheet, DaletButton, DaletIcon, DaletSearchInput, EmptyState } from '../ui';
+import { DaletButton, DaletIcon, DaletSearchInput, EmptyState } from '../ui';
 import { SumarioRevista } from '../ui/SumarioRevista';
 
 const SEARCH_MODES: { id: StrongSearchMode; label: string; placeholder: string }[] = [
@@ -323,6 +323,34 @@ export default function DicionarioStrongModule({
     );
   };
 
+  // Página única do verbete (26 dez 2026): cartão clicado abre só a
+  // página completa, sem a busca/lista atrás e sem painel por cima.
+  if (selectedCode) {
+    return (
+      <div className="@container mx-auto w-full max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6 min-w-0 pb-8">
+        {selectedEntry ? (
+          <StrongEntryDetailView
+            entry={selectedEntry}
+            onBackToIndex={() => setSelectedCode(null)}
+            onSelectStrongCode={handleOpenCode}
+            onOpenVerseInReader={handleOpenVerseInReader}
+          />
+        ) : (
+          <section className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-5 space-y-4">
+            <p className="text-sm text-[var(--dalet-ink-muted)]" role="status">
+              {remoteSelectedMissing
+                ? `${selectedCode} não existe no dicionário Strong — número nunca atribuído.`
+                : `Abrindo o verbete ${selectedCode}…`}
+            </p>
+            <DaletButton variant="ghost" size="sm" onClick={() => setSelectedCode(null)}>
+              Voltar ao índice
+            </DaletButton>
+          </section>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className="@container mx-auto w-full max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6 min-w-0 pb-8">
       {/* Padrão revista Genealogias (22 dez 2026): barra de
@@ -476,17 +504,6 @@ export default function DicionarioStrongModule({
         </p>
       )}
 
-      {remoteSelectedMissing && selectedCode && (
-        <section className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-5">
-          <p className="text-sm text-[var(--dalet-ink-muted)]">
-            <span className="font-dalet-mono font-semibold text-[var(--dalet-gold-700)]">
-              {selectedCode}
-            </span>{' '}
-            é um código válido, mas não existe no dicionário Strong — esse número
-            nunca foi atribuído por Strong (ex.: G2717 e G3203–G3302).
-          </p>
-        </section>
-      )}
 
       {/* Acesso direto a qualquer código válido dentro da faixa H0001–H8674 / G0001–G5624 */}
       {directParsedEntry && !entries.some((e) => e.code === directParsedEntry.code) && (
@@ -611,35 +628,6 @@ export default function DicionarioStrongModule({
         )}
       </section>
 
-      <DaletBottomSheet
-        isOpen={Boolean(selectedEntry)}
-        onClose={() => setSelectedCode(null)}
-        size="xl"
-        subtitle={
-          selectedEntry
-            ? `Dicionário Strong · ${selectedEntry.area === 'hebraico' ? 'Hebraico' : 'Grego'} (${selectedEntry.code})`
-            : undefined
-        }
-        title={
-          selectedEntry
-            ? `${selectedEntry.originalWord} (${selectedEntry.transliteration})`
-            : 'Entrada Strong'
-        }
-        ariaLabel="Ficha lexical Strong"
-        contentClassName="p-4 sm:p-6"
-      >
-        {selectedEntry && (
-          <StrongEntryDetailView
-            entry={selectedEntry}
-            onBackToIndex={() => setSelectedCode(null)}
-            onSelectStrongCode={handleOpenCode}
-            onOpenVerseInReader={(occurrence, entry) => {
-              setSelectedCode(null);
-              handleOpenVerseInReader(occurrence, entry);
-            }}
-          />
-        )}
-      </DaletBottomSheet>
     </div>
   );
 }

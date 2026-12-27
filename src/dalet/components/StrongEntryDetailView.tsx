@@ -1,3 +1,6 @@
+import { useCallback, useEffect, useState } from 'react';
+import { BIBLICAL_BOOKS } from '../core/biblicalBooks';
+import { dataPortal } from '../core/dataPortal';
 import {
   GREEK_MAX_ID,
   HEBREW_MAX_ID,
@@ -6,319 +9,280 @@ import {
 } from '../core/strongService';
 import { DaletButton } from '../ui/DaletButton';
 import { DaletIcon } from '../ui/DaletIcons';
+import { SumarioRevista } from '../ui/SumarioRevista';
+import { NavegacaoEditorialRevista } from './NavegacaoEditorialRevista';
+import img01 from '../../assets/images/inicio-original-01-v4.webp';
+import img03 from '../../assets/images/inicio-original-03-v4.webp';
+import img05 from '../../assets/images/inicio-original-05-v4.webp';
+import img07 from '../../assets/images/inicio-original-07-v4.webp';
+import img09 from '../../assets/images/inicio-original-09-v4.webp';
 
-interface StrongEntryDetailViewProps {
+const ARTES = [img01, img03, img05, img07, img09];
+const SECOES = [
+  { id: 'strong-verbete-identificacao', titulo: 'Identificação e escrita' },
+  { id: 'strong-verbete-significado', titulo: 'Significado' },
+  { id: 'strong-verbete-raiz', titulo: 'Raiz e família da palavra' },
+  { id: 'strong-verbete-ocorrencias', titulo: 'Ocorrências bíblicas' },
+  { id: 'strong-verbete-fonte', titulo: 'Fonte e método' },
+];
+const PAGINA_OCORRENCIAS = 60;
+
+interface LinhaOcorrencia {
+  book_id: string;
+  chapter: number;
+  verse: number;
+  token_order: number;
+  original_word: string;
+  transliteration: string | null;
+  morphology_code: string | null;
+  morphology: string | null;
+  lexical_meaning: string | null;
+  part_of_speech: string | null;
+}
+
+const Arte = ({ src }: { src: string }) => (
+  <figure className="overflow-hidden rounded-lg border border-[var(--dalet-border)]">
+    <img src={src} alt="" loading="lazy" decoding="async" className="block h-44 w-full object-cover sm:h-64" />
+    <figcaption className="bg-[var(--dalet-surface)] px-4 py-2 text-center text-xs text-[var(--dalet-ink-subtle)]">Arte Dalet Estudos</figcaption>
+  </figure>
+);
+
+interface Props {
   entry: StrongLexicalEntry;
   onBackToIndex: () => void;
   onSelectStrongCode: (code: string) => void;
   onOpenVerseInReader: (occurrence: StrongOccurrenceItem, entry: StrongLexicalEntry) => void;
 }
 
-/**
- * Página individual da entrada lexical Strong (H0001–H8674 ou G0001–G5624).
- * Exibe todos os campos lexicais exigidos, lista de ocorrências, acesso aos versículos
- * e relação com palavras derivadas quando disponível nos dados.
- */
-export function StrongEntryDetailView({
-  entry,
-  onBackToIndex,
-  onSelectStrongCode,
-  onOpenVerseInReader,
-}: StrongEntryDetailViewProps) {
+export function StrongEntryDetailView({ entry, onBackToIndex, onSelectStrongCode, onOpenVerseInReader }: Props) {
   const isHebrew = entry.area === 'hebraico';
   const maxId = isHebrew ? HEBREW_MAX_ID : GREEK_MAX_ID;
   const prefix = isHebrew ? 'H' : 'G';
+  const prevCode = entry.numericId > 1 ? `${prefix}${String(entry.numericId - 1).padStart(4, '0')}` : null;
+  const nextCode = entry.numericId < maxId ? `${prefix}${String(entry.numericId + 1).padStart(4, '0')}` : null;
+  const lingua = isHebrew ? 'Hebraico' : 'Grego';
+  const total = entry.occurrencesCount ?? entry.occurrences.length;
+  const artes = [0, 2, 4].map((d) => ARTES[(entry.numericId + d) % ARTES.length]);
+  const sentidos = entry.definition.split(';').map((s) => s.trim()).filter(Boolean);
 
-  const prevCode =
-    entry.numericId > 1
-      ? `${prefix}${String(entry.numericId - 1).padStart(4, '0')}`
-      : null;
-  const nextCode =
-    entry.numericId < maxId
-      ? `${prefix}${String(entry.numericId + 1).padStart(4, '0')}`
-      : null;
+  const [ocorrencias, setOcorrencias] = useState<LinhaOcorrencia[]>([]);
+  const [carregando, setCarregando] = useState(false);
+  const [falhou, setFalhou] = useState(false);
+  const [esgotou, setEsgotou] = useState(false);
+
+  const buscar = useCallback(async (offset: number) => {
+    setCarregando(true);
+    const params = new URLSearchParams({
+      select: 'book_id,chapter,verse,token_order,original_word,transliteration,morphology_code,morphology,lexical_meaning,part_of_speech',
+      strong_number: `eq.${entry.code}`,
+      order: 'book_id.asc,chapter.asc,verse.asc,token_order.asc',
+      limit: String(PAGINA_OCORRENCIAS),
+      offset: String(offset),
+    });
+    const r = await dataPortal.table<LinhaOcorrencia[]>('interlinear_words', params);
+    setCarregando(false);
+    if (r.status !== 'ok') { setFalhou(true); return; }
+    setFalhou(false);
+    setOcorrencias((antes) => (offset === 0 ? r.data : [...antes, ...r.data]));
+    if (r.data.length < PAGINA_OCORRENCIAS) setEsgotou(true);
+  }, [entry.code]);
+
+  useEffect(() => {
+    setOcorrencias([]); setEsgotou(false); setFalhou(false);
+    if (entry.occurrences.length === 0 && dataPortal.isConfigured()) void buscar(0);
+    document.getElementById('dalet-workspace')?.scrollTo({ top: 0 });
+  }, [entry.code, entry.occurrences.length, buscar]);
+
+  const nomeLivro = (id: string) => BIBLICAL_BOOKS.find((b) => b.id === id)?.name ?? id;
+  const tituloSecao = 'font-dalet-display text-2xl sm:text-3xl font-semibold text-center text-[var(--dalet-olive-950)]';
+  const cartao = 'min-w-0 rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-4 sm:p-8 space-y-5 scroll-mt-24';
+  const texto = 'text-[17px] leading-relaxed text-justify [hyphens:auto] text-[var(--dalet-ink)]';
+
+  const navVerbete = (
+    <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
+      <DaletButton variant="ghost" size="sm" leadingIcon={<DaletIcon name="arrow-left" size={15} />} onClick={onBackToIndex}>
+        Voltar ao índice {lingua}
+      </DaletButton>
+      <div className="flex items-center gap-2">
+        <DaletButton variant="secondary" size="sm" disabled={!prevCode} leadingIcon={<DaletIcon name="chevron-left" size={14} />} onClick={() => prevCode && onSelectStrongCode(prevCode)}>
+          {prevCode ?? 'Início'}
+        </DaletButton>
+        <span className="font-dalet-mono text-sm text-[var(--dalet-ink-subtle)] px-1">{entry.code}</span>
+        <DaletButton variant="secondary" size="sm" disabled={!nextCode} trailingIcon={<DaletIcon name="chevron-right" size={14} />} onClick={() => nextCode && onSelectStrongCode(nextCode)}>
+          {nextCode ?? 'Fim'}
+        </DaletButton>
+      </div>
+    </div>
+  );
 
   return (
-    <div className="min-w-0 space-y-6">
-      {/* Barra superior de retorno e navegação sequencial entre identificadores */}
-      <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
-        <DaletButton
-          variant="ghost"
-          size="sm"
-          leadingIcon={<DaletIcon name="arrow-left" size={15} />}
-          onClick={onBackToIndex}
-        >
-          Voltar ao índice {isHebrew ? 'Hebraico' : 'Grego'}
-        </DaletButton>
+    <div className="min-w-0 space-y-5">
+      <NavegacaoEditorialRevista
+        rotulo={`DICIONÁRIO STRONG · ${entry.code}`}
+        sumarioId="strong-verbete-sumario"
+        secoes={SECOES}
+        moduleId="dicionario-strong"
+        capturarEstado={() => ({ code: entry.code })}
+        restaurarEstado={(estado) => {
+          const code = typeof estado?.code === 'string' ? estado.code : null;
+          if (code && code !== entry.code) onSelectStrongCode(code);
+        }}
+      />
+      <SumarioRevista
+        rotulo={`DALET | DICIONÁRIO STRONG · ${entry.code}`}
+        titulo={`DALET | ${entry.originalWord} (${entry.transliteration})`}
+        chamada={`${lingua} bíblico · ${entry.partOfSpeech} · ${total.toLocaleString('pt-BR')} ocorrências.`}
+        itens={SECOES.map((s) => ({ id: s.id, rotulo: s.titulo }))}
+      />
+      {navVerbete}
 
-        <div className="flex items-center gap-2">
-          <DaletButton
-            variant="secondary"
-            size="sm"
-            disabled={!prevCode}
-            leadingIcon={<DaletIcon name="chevron-left" size={14} />}
-            onClick={() => prevCode && onSelectStrongCode(prevCode)}
-          >
-            {prevCode ?? 'Início'}
-          </DaletButton>
-
-          <span className="font-dalet-mono text-sm text-[var(--dalet-ink-subtle)] px-1">
-            {entry.code}
+      {/* Banner margem a margem, assunto embaixo em painel claro. */}
+      <figure className="min-w-0 overflow-hidden rounded-lg border border-[var(--dalet-border)]">
+        <img src={artes[0]} alt="" loading="eager" decoding="async" className="block h-52 w-full object-cover sm:h-80" />
+        <figcaption className="bg-[var(--dalet-surface)] px-4 py-5 text-center sm:px-8">
+          <span dir={isHebrew ? 'rtl' : 'ltr'} lang={isHebrew ? 'he' : 'el'} className="block font-dalet-display text-5xl font-semibold break-words text-[var(--dalet-olive-950)] sm:text-6xl">
+            {entry.originalWord}
           </span>
+          <span className="mt-1 block text-xl italic text-[var(--dalet-olive-900)]">{entry.transliteration} · {entry.pronunciation}</span>
+          <span className="mt-2 block text-[15px] text-[var(--dalet-ink-muted)]">{entry.definition}</span>
+          <span className="mt-3 block text-xs text-[var(--dalet-ink-subtle)]">Arte Dalet Estudos</span>
+        </figcaption>
+      </figure>
 
-          <DaletButton
-            variant="secondary"
-            size="sm"
-            disabled={!nextCode}
-            trailingIcon={<DaletIcon name="chevron-right" size={14} />}
-            onClick={() => nextCode && onSelectStrongCode(nextCode)}
-          >
-            {nextCode ?? 'Fim'}
-          </DaletButton>
-        </div>
-      </div>
-
-      {/* Aviso de transparência sobre dados demonstrativos / dicionários licenciados */}
-      <div className="rounded-md bg-[var(--dalet-surface-subtle)] border border-[var(--dalet-gold-300)]/80 px-4 py-3 text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
-        <strong className="font-semibold text-[var(--dalet-gold-700)]">
-          Fonte:
-        </strong>{' '}
-        {entry.sourceNotice}
-      </div>
-
-      {/* Ficha principal da entrada lexical */}
-      <article className="min-w-0 rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-4 sm:p-8 space-y-6">
-        <header className="flex min-w-0 flex-col gap-4 pb-6 border-b border-[var(--dalet-border)] sm:flex-row sm:items-end sm:justify-between">
-          <div className="min-w-0 space-y-2">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm text-[var(--dalet-ink-subtle)]">
-              <span className="font-medium text-[var(--dalet-gold-700)]">
-                {isHebrew ? 'Hebraico Bíblico (H0001–H8674)' : 'Grego Bíblico (G0001–G5624)'}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span className="font-dalet-mono font-semibold text-[var(--dalet-olive-950)]">
-                {entry.code}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>
-                {entry.isDemonstrativeSample
-                  ? 'Exemplo'
-                  : 'Dicionário Strong'}
-              </span>
+      <section id="strong-verbete-identificacao" className={cartao}>
+        <h3 className={tituloSecao}>Identificação e escrita</h3>
+        <dl className="grid min-w-0 grid-cols-1 gap-x-8 gap-y-5 text-[17px] leading-relaxed md:grid-cols-2">
+          {[
+            ['Código Strong', entry.code],
+            ['Língua', isHebrew ? 'Hebraico bíblico (H0001–H8674)' : 'Grego bíblico (G0001–G5624)'],
+            ['Palavra original', entry.originalWord],
+            [isHebrew ? 'Escrita hebraica' : 'Escrita grega', entry.scriptText],
+            ['Transliteração', entry.transliteration],
+            ['Pronúncia', entry.pronunciation],
+            ['Classe gramatical', entry.partOfSpeech],
+            ['Ocorrências', total.toLocaleString('pt-BR')],
+          ].map(([rotulo, valor]) => (
+            <div key={rotulo} className="min-w-0 space-y-1 border-b border-[var(--dalet-border)] pb-4">
+              <dt className="text-sm font-medium text-[var(--dalet-ink-subtle)]">{rotulo}</dt>
+              <dd className="break-words font-medium text-[var(--dalet-ink)]">{valor}</dd>
             </div>
-
-            <h2
-              dir={isHebrew ? 'rtl' : 'ltr'}
-              lang={isHebrew ? 'he' : 'el'}
-              className="font-dalet-display text-5xl sm:text-5xl font-semibold break-words text-[var(--dalet-olive-950)]"
-            >
-              {entry.originalWord}
-            </h2>
-          </div>
-
-          <div className="min-w-0 text-left sm:text-right space-y-0.5">
-            <p className="text-sm text-[var(--dalet-ink-subtle)]">Transliteração</p>
-            <p className="text-xl font-medium italic break-words text-[var(--dalet-olive-900)]">
-              {entry.transliteration}
-            </p>
-          </div>
-        </header>
-
-        {/* Grade estruturada dos campos lexicais obrigatórios */}
-        <dl className="grid min-w-0 grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5 text-[17px] leading-relaxed">
-          <div className="min-w-0 space-y-1 pb-4 border-b border-[var(--dalet-border)]">
-            <dt className="text-sm font-medium text-[var(--dalet-ink-subtle)]">
-              Palavra original
-            </dt>
-            <dd
-              dir={isHebrew ? 'rtl' : 'ltr'}
-              lang={isHebrew ? 'he' : 'el'}
-              className="text-xl font-semibold text-[var(--dalet-olive-950)]"
-            >
-              {entry.originalWord}
-            </dd>
-          </div>
-
-          <div className="min-w-0 space-y-1 pb-4 border-b border-[var(--dalet-border)]">
-            <dt className="text-sm font-medium text-[var(--dalet-ink-subtle)]">
-              {isHebrew ? 'Escrita hebraica' : 'Escrita grega'}
-            </dt>
-            <dd
-              dir={isHebrew ? 'rtl' : 'ltr'}
-              lang={isHebrew ? 'he' : 'el'}
-              className="text-xl font-medium text-[var(--dalet-ink)]"
-            >
-              {entry.scriptText}
-            </dd>
-          </div>
-
-          <div className="min-w-0 space-y-1 pb-4 border-b border-[var(--dalet-border)]">
-            <dt className="text-sm font-medium text-[var(--dalet-ink-subtle)]">
-              Transliteração
-            </dt>
-            <dd className="italic break-words text-[var(--dalet-ink)]">{entry.transliteration}</dd>
-          </div>
-
-          <div className="min-w-0 space-y-1 pb-4 border-b border-[var(--dalet-border)]">
-            <dt className="text-sm font-medium text-[var(--dalet-ink-subtle)]">
-              Pronúncia
-            </dt>
-            <dd className="break-words text-[var(--dalet-ink)]">{entry.pronunciation}</dd>
-          </div>
-
-          <div className="min-w-0 space-y-1 pb-4 border-b border-[var(--dalet-border)]">
-            <dt className="text-sm font-medium text-[var(--dalet-ink-subtle)]">
-              Raiz
-            </dt>
-            <dd className="flex min-w-0 flex-wrap items-center gap-2 break-words text-[var(--dalet-ink)]">
-              <span>{entry.rootInfo}</span>
-              {entry.rootCode && (
-                <button
-                  type="button"
-                  onClick={() => onSelectStrongCode(entry.rootCode!)}
-                  className="font-dalet-mono text-sm font-medium text-[var(--dalet-gold-700)] hover:underline cursor-pointer"
-                >
-                  Abrir {entry.rootCode}
-                </button>
-              )}
-            </dd>
-          </div>
-
-          <div className="min-w-0 space-y-1 pb-4 border-b border-[var(--dalet-border)]">
-            <dt className="text-sm font-medium text-[var(--dalet-ink-subtle)]">
-              Classe gramatical
-            </dt>
-            <dd className="text-[var(--dalet-ink)]">{entry.partOfSpeech}</dd>
-          </div>
-
-          <div className="min-w-0 md:col-span-2 space-y-1.5">
-            <dt className="flex flex-wrap items-center gap-2 text-sm font-medium text-[var(--dalet-ink-subtle)]">
-              Definição
-              {entry.definitionPtStatus === 'ia' && (
-                <span className="rounded-full border border-[var(--dalet-gold-300)] bg-[var(--dalet-surface-subtle)] px-2 py-0.5 text-xs font-semibold text-[var(--dalet-gold-700)]">
-                  Português · traduzida por IA — não revisada
-                </span>
-              )}
-              {entry.definitionPtStatus === 'revisada' && (
-                <span className="rounded-full border border-[var(--dalet-gold-300)] bg-[var(--dalet-surface-subtle)] px-2 py-0.5 text-xs font-semibold text-[var(--dalet-gold-700)]">
-                  Português · revisada
-                </span>
-              )}
-            </dt>
-            <dd className="text-[18px] leading-relaxed break-words text-[var(--dalet-ink)]">
-              {entry.definition}
-            </dd>
-          </div>
+          ))}
         </dl>
-      </article>
-
-      {/* 5 & 6. Lista de ocorrências bíblicas + acesso aos versículos */}
-      <section
-        aria-labelledby="occurrences-heading"
-        className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] overflow-hidden"
-      >
-        <div className="px-4 sm:px-6 py-4 border-b border-[var(--dalet-border)] flex flex-wrap items-center justify-between gap-3">
-          <div className="min-w-0">
-            <h3
-              id="occurrences-heading"
-              className="font-dalet-display text-3xl font-semibold break-words text-[var(--dalet-olive-950)]"
-            >
-              Ocorrências bíblicas
-            </h3>
-            <p className="text-sm text-[var(--dalet-ink-muted)]">
-              {entry.isDemonstrativeSample
-                ? 'Exemplos de passagens com acesso direto ao Leitor Bíblico.'
-                : entry.occurrencesCount !== undefined
-                  ? `Este verbete ocorre ${entry.occurrencesCount.toLocaleString('pt-BR')} ${entry.occurrencesCount === 1 ? 'vez' : 'vezes'} no texto original (contagem do interlinear completo).`
-                  : 'Passagens onde o verbete ocorre no texto original.'}
-            </p>
-          </div>
-          <span className="font-dalet-mono text-base font-semibold text-[var(--dalet-gold-700)]">
-            {(entry.occurrencesCount ?? entry.occurrences.length).toLocaleString('pt-BR')}
-          </span>
-        </div>
-
-        {entry.occurrences.length > 0 ? (
-          <div className="divide-y divide-[var(--dalet-border)]">
-            {entry.occurrences.map((occ) => (
-              <div
-                key={occ.id}
-                className="px-4 sm:px-6 py-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <div className="min-w-0 space-y-1">
-                  <p className="font-dalet-display text-xl font-semibold break-words text-[var(--dalet-olive-950)]">
-                    {occ.reference}
-                  </p>
-                  <p className="text-sm break-words text-[var(--dalet-ink-muted)]">
-                    {occ.snippetNote}
-                  </p>
-                </div>
-
-                <DaletButton
-                  variant="subtle"
-                  size="sm"
-                  trailingIcon={<DaletIcon name="arrow-right" size={14} />}
-                  onClick={() => onOpenVerseInReader(occ, entry)}
-                >
-                  Acessar versículo
-                </DaletButton>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="px-6 py-8 text-base text-[var(--dalet-ink-muted)]">
-            {entry.isDemonstrativeSample
-              ? <>Sem lista de ocorrências neste verbete de exemplo.</>
-              : <>São <strong>{(entry.occurrencesCount ?? 0).toLocaleString('pt-BR')} ocorrências</strong> de {entry.code} no texto original. Para ver as passagens uma a uma, toque na palavra no Leitor Bíblico ou busque <strong>{entry.code}</strong> na Pesquisa Avançada / Concordância.</>}
-          </div>
-        )}
+        <p className={texto}>
+          O número {entry.code} identifica esta palavra no dicionário de James Strong (1894), para encontrar o verbete mesmo sem conhecer o alfabeto original. Aqui ele está desenvolvido por inteiro, sem repetir a busca nem a lista.
+        </p>
       </section>
 
-      {/* 7. Relação com palavras derivadas */}
-      <section
-        aria-labelledby="derived-heading"
-        className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-6 space-y-4"
-      >
-        <div>
-          <h3
-            id="derived-heading"
-            className="font-dalet-display text-3xl font-semibold text-[var(--dalet-olive-950)]"
-          >
-            Palavras derivadas e relacionadas
-          </h3>
-        </div>
+      <section id="strong-verbete-significado" className={cartao}>
+        <h3 className={tituloSecao}>Significado</h3>
+        {entry.definitionPtStatus === 'ia' && (
+          <p className="text-center text-sm font-semibold text-[var(--dalet-gold-700)]">Português · traduzida por IA — não revisada</p>
+        )}
+        <p className={texto}>{entry.definition}</p>
+        {sentidos.length > 1 && (
+          <>
+            <ol className="list-decimal space-y-2 pl-6 text-[17px] leading-relaxed text-[var(--dalet-ink)]">
+              {sentidos.map((s, i) => <li key={i} className="break-words">{s}</li>)}
+            </ol>
+          </>
+        )}
+        <p className={texto}>
+          O sentido certo depende do contexto de cada passagem. As ocorrências abaixo mostram a forma exata em cada versículo: é no uso que o significado se confirma.
+        </p>
+        <Arte src={artes[1]} />
+      </section>
 
+      <section id="strong-verbete-raiz" className={cartao}>
+        <h3 className={tituloSecao}>Raiz e família da palavra</h3>
+        <p className={texto}>
+          Raiz: {entry.rootInfo}
+          {entry.rootCode && (
+            <>
+              {' '}— verbete da raiz:{' '}
+              <button type="button" onClick={() => onSelectStrongCode(entry.rootCode!)} className="font-dalet-mono font-semibold text-[var(--dalet-gold-700)] hover:underline cursor-pointer">
+                {entry.rootCode}
+              </button>
+              .
+            </>
+          )}
+        </p>
+        <p className={texto}>A raiz mostra a família da palavra, mas não resume o sentido: cada derivado ganha significado próprio no uso, e o contexto decide.</p>
         {entry.derivedWords.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {entry.derivedWords.map((rel) => (
-              <button
-                key={rel.code}
-                type="button"
-                onClick={() => onSelectStrongCode(rel.code)}
-                className="min-w-0 rounded-md bg-[var(--dalet-ivory)]/80 border border-[var(--dalet-border)] p-4 text-left hover:border-[var(--dalet-olive-700)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-              >
-                <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-                  <span className="font-dalet-mono text-sm font-medium text-[var(--dalet-gold-700)]">
-                    {rel.code}
-                  </span>
-                  <span className="min-w-0 text-xl font-semibold break-words text-[var(--dalet-olive-950)]">
-                    {rel.originalWord}
-                  </span>
-                </div>
-                <p className="text-sm italic break-words text-[var(--dalet-ink-muted)] mt-1">
-                  {rel.transliteration}
-                </p>
-                <p className="text-sm break-words text-[var(--dalet-ink)] mt-1.5">
-                  {rel.relationLabel}
-                </p>
+              <button key={rel.code} type="button" onClick={() => onSelectStrongCode(rel.code)} className="min-w-0 rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/80 p-4 text-left transition-colors hover:border-[var(--dalet-olive-700)] cursor-pointer">
+                <span className="flex flex-wrap items-baseline justify-between gap-x-2">
+                  <span className="font-dalet-mono text-sm font-medium text-[var(--dalet-gold-700)]">{rel.code}</span>
+                  <span className="text-xl font-semibold break-words text-[var(--dalet-olive-950)]">{rel.originalWord}</span>
+                </span>
+                <span className="mt-1 block text-sm italic break-words text-[var(--dalet-ink-muted)]">{rel.transliteration}</span>
+                <span className="mt-1.5 block text-sm break-words text-[var(--dalet-ink)]">{rel.relationLabel}</span>
               </button>
             ))}
           </div>
         ) : (
-          <p className="text-base text-[var(--dalet-ink-muted)]">
-            Ainda não há dados de derivação para {entry.code}.
+          <p className={texto}>Ainda sem dados de derivação para {entry.code} nesta base.</p>
+        )}
+      </section>
+
+      <section id="strong-verbete-ocorrencias" className={`${cartao} !p-0 overflow-hidden`}>
+        <div className="space-y-2 px-4 pt-5 sm:px-8">
+          <h3 className={tituloSecao}>Ocorrências bíblicas</h3>
+          <p className={`${texto} text-center`}>
+            {total.toLocaleString('pt-BR')} {total === 1 ? 'ocorrência' : 'ocorrências'} de {entry.code} no texto
+            original, contadas no interlinear completo. Cada linha abre o livro, o capítulo e o versículo exatos no Leitor.
+          </p>
+        </div>
+        {(entry.occurrences.length > 0 || ocorrencias.length > 0) ? (
+          <>
+            <div className="divide-y divide-[var(--dalet-border)]">
+              {(entry.occurrences.length > 0
+                ? entry.occurrences
+                : ocorrencias.map((o) => {
+                    const forma = [o.original_word, o.transliteration, o.morphology_code ?? o.morphology, o.lexical_meaning].filter(Boolean).join(' · ');
+                    return { id: `${o.book_id}-${o.chapter}-${o.verse}-${o.token_order}`, reference: `${nomeLivro(o.book_id)} ${o.chapter}:${o.verse}`, bookName: nomeLivro(o.book_id), chapter: o.chapter, verse: o.verse, snippetNote: forma };
+                  })
+              ).map((occ) => (
+                <div key={occ.id} className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+                  <div className="min-w-0">
+                    <p className="font-dalet-display text-lg font-semibold break-words text-[var(--dalet-olive-950)]">{occ.reference}</p>
+                    <p className="text-sm break-words text-[var(--dalet-ink-muted)]">{occ.snippetNote}</p>
+                  </div>
+                  <DaletButton variant="subtle" size="sm" trailingIcon={<DaletIcon name="arrow-right" size={14} />} onClick={() => onOpenVerseInReader(occ, entry)}>
+                    Acessar versículo
+                  </DaletButton>
+                </div>
+              ))}
+            </div>
+            {entry.occurrences.length === 0 && !esgotou && (
+              <div className="px-4 py-4 text-center sm:px-8">
+                <DaletButton variant="secondary" size="sm" disabled={carregando} onClick={() => void buscar(ocorrencias.length)}>
+                  {carregando ? 'Carregando…' : `Mostrar mais ocorrências (${ocorrencias.length.toLocaleString('pt-BR')} de ${total.toLocaleString('pt-BR')})`}
+                </DaletButton>
+              </div>
+            )}
+          </>
+        ) : (
+          <p className={`${texto} px-4 pb-6 text-center sm:px-8`} role="status">
+            {carregando
+              ? 'Buscando ocorrências…'
+              : falhou
+                ? 'Não consegui buscar as ocorrências agora. Confira a conexão e tente de novo.'
+                : 'Sem ocorrências nesta base.'}
           </p>
         )}
       </section>
+
+      <section id="strong-verbete-fonte" className={cartao}>
+        <h3 className={tituloSecao}>Fonte e método</h3>
+        <Arte src={artes[2]} />
+        <p className={texto}>{entry.sourceNotice}</p>
+        <p className={texto}>
+          Método: os dados do verbete vêm da base Strong do Dalet; contagem e ocorrências, do interlinear completo. Campo ausente na base aparece declarado, nunca suposto. Bíblia Interlinear e Concordância já existem e não são repetidas aqui.
+        </p>
+      </section>
+
+      {navVerbete}
     </div>
   );
 }
