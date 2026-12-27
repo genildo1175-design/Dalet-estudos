@@ -37,6 +37,7 @@ export const FAIXAS_RADIO: FaixaRadio[] = [
   { id: 'relent', titulo: 'Relent', artista: 'Kevin MacLeod · harpa e clarinete', audioSrc: '/radio/kevin-macleod-relent.mp3', duracaoSegundos: 175 },
   { id: 'windswept', titulo: 'Windswept', artista: 'Kevin MacLeod · violão e cordas', audioSrc: '/radio/kevin-macleod-windswept.mp3', duracaoSegundos: 208 },
   { id: 'evening-fall-piano', titulo: 'Evening Fall (Piano)', artista: 'Kevin MacLeod · piano', audioSrc: '/radio/kevin-macleod-evening-fall-piano.mp3', duracaoSegundos: 165 },
+  { id: 'virtutes-instrumenti', titulo: 'Virtutes Instrumenti', artista: 'Kevin MacLeod · música sacra antiga', audioSrc: '/radio/kevin-macleod-virtutes-instrumenti.mp3', duracaoSegundos: 262 },
 ];
 
 export const CREDITOS_RADIO = [
@@ -47,6 +48,7 @@ export const CREDITOS_RADIO = [
   "Relent — Kevin MacLeod (incompetech.com), CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
   "Windswept — Kevin MacLeod (incompetech.com), CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
   "\"Evening Fall (Piano)\" Kevin MacLeod (incompetech.com) - Licensed under Creative Commons: By Attribution 4.0 License. http://creativecommons.org/licenses/by/4.0/",
+  "\"Virtutes Instrumenti\" Kevin MacLeod (incompetech.com) - Licensed under Creative Commons: By Attribution 4.0 License. http://creativecommons.org/licenses/by/4.0/",
 ];
 
 export const EVENTO_RADIO_LIGOU = 'dalet-radio-ligou';
