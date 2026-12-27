@@ -66,6 +66,7 @@ import imgRetomeAnotacoes from '../../assets/images/inicio-retome-anotacoes-v4.w
 import imgRetomeMarcacoes from '../../assets/images/inicio-retome-marcacoes-v4.webp';
 import imgRetomeFavoritos from '../../assets/images/inicio-retome-favoritos-v4.webp';
 import imgOuvir from '../../assets/images/inicio-ouvir-radio-pregacao-podcast-v1.webp';
+import imgDevocional from '../../assets/images/devocional/dev-capa-amanhecer-v1.webp';
 
 // Quiz sob demanda: não baixa na abertura da inicial. Baixa em tempo
 // ocioso logo depois dela (ver efeito no componente), ou antes se o
@@ -360,6 +361,12 @@ const ART_CARDS: Array<{
   { kicker: 'SERMÃO DO MONTE', title: 'Bem-aventurados', reference: 'Mateus 5:3', art: { src: imgDescSermao }, gradient: 'linear-gradient(135deg,#3E6B35,#1A524F)' },
 ];
 
+const SOMBRA_TEXTO = { textShadow: '0 1px 12px rgba(0,0,0,0.55)' };
+const CLASSE_CARTAO = 'dalet-home-vivid-card relative overflow-hidden rounded-[1.75rem] p-5 sm:p-6 text-left text-white cursor-pointer min-h-[11.5rem] lg:min-h-[12.5rem]';
+const CLASSE_ETIQUETA = 'text-[13px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]';
+const CLASSE_CTA = 'inline-flex min-h-[46px] items-center gap-2.5 rounded-full bg-[#F2C94C] px-6 text-[15px] font-bold shadow-lg';
+const CLASSE_TITULO_CARTAO = 'dalet-home-serif text-[1.5rem] sm:text-[1.65rem] lg:text-[1.8rem] leading-tight font-semibold mt-2';
+
 export default function InicioModule({
   onNavigateModule,
   onSelectTool,
@@ -564,12 +571,14 @@ export default function InicioModule({
     ? [
         { rotulo: `Continue em ${continueLabel}`, alvo: 'inicio-continuar' },
         { rotulo: 'Buscar na Bíblia', alvo: 'inicio-descobrir' },
+        { rotulo: 'Devocional de hoje', alvo: 'inicio-devocional' },
         { rotulo: 'Biblioteca', alvo: 'inicio-biblioteca' },
         { rotulo: 'Palavra de hoje', alvo: 'inicio-palavra-hoje' },
       ]
     : [
         { rotulo: `Continue em ${continueLabel}`, alvo: 'inicio-continuar' },
         { rotulo: 'Palavras no original', alvo: 'inicio-descobrir' },
+        { rotulo: 'Devocional de hoje', alvo: 'inicio-devocional' },
         { rotulo: 'Dicionário Strong', alvo: 'inicio-strong' },
         { rotulo: 'Bíblia Interlinear', alvo: 'inicio-interlinear' },
         { rotulo: 'Ouvir', alvo: 'inicio-ouvir' },
@@ -640,24 +649,38 @@ export default function InicioModule({
 
         {/* Continue lendo + próximo passo */}
         <section id="inicio-continuar" aria-label="Continue lendo" className="grid grid-cols-1 md:grid-cols-2 gap-4 scroll-mt-28">
-          <button type="button" onClick={() => onNavigateModule('leitura-biblica')} className="dalet-home-vivid-card relative overflow-hidden rounded-[1.75rem] p-5 sm:p-6 text-left text-white cursor-pointer min-h-[11.5rem] lg:min-h-[12.5rem]" style={{ background: 'linear-gradient(100deg,#173011,#2E5A1B 55%,#58862A)' }}>
+          <button type="button" onClick={() => onNavigateModule('leitura-biblica')} className={CLASSE_CARTAO} style={{ background: 'linear-gradient(100deg,#173011,#2E5A1B 55%,#58862A)' }}>
             <CardArt art={{ src: imgContinuar }} opacity={1} posicao="center 55%" veil="linear-gradient(90deg,rgba(16,38,8,0.68) 0%,rgba(24,52,12,0.34) 32%,rgba(24,52,12,0.02) 52%,rgba(24,52,12,0) 64%)" />
-            <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.55)' }}>
-            <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]">Seu próximo passo</p>
-            <h3 className="dalet-home-serif text-[1.5rem] sm:text-[1.65rem] lg:text-[1.8rem] leading-tight font-semibold mt-2">Continue em {continueLabel}</h3>
+            <span className="relative block" style={SOMBRA_TEXTO}>
+            <p className={CLASSE_ETIQUETA}>Seu próximo passo</p>
+            <h3 className={CLASSE_TITULO_CARTAO}>Continue em {continueLabel}</h3>
             <p className="text-[15px] leading-relaxed text-white/92 mt-2 max-w-[25rem]">Retome exatamente de onde parou, com áudio e anotações.</p>
-            <span className="inline-flex mt-4 min-h-[46px] items-center gap-2.5 rounded-full bg-[#F2C94C] px-7 text-base font-bold text-[#173F1B] shadow-lg"><span aria-hidden="true">▶</span> Continuar</span>
+            <span className={`${CLASSE_CTA} mt-4 px-7 text-base text-[#173F1B]`}><span aria-hidden="true">▶</span> Continuar</span>
             </span>
           </button>
-          <button id="inicio-descobrir" type="button" onClick={() => onNavigateModule('descobrir')} className="dalet-home-vivid-card scroll-mt-28 relative overflow-hidden rounded-[1.75rem] p-5 sm:p-6 text-left text-white cursor-pointer min-h-[11.5rem] lg:min-h-[12.5rem]" style={{ background: 'linear-gradient(100deg,#071F4D,#0B4F9E 55%,#1B7FB8)' }}>
+          <button id="inicio-descobrir" type="button" onClick={() => onNavigateModule('descobrir')} className={`${CLASSE_CARTAO} scroll-mt-28`} style={{ background: 'linear-gradient(100deg,#071F4D,#0B4F9E 55%,#1B7FB8)' }}>
             <CardArt art={{ src: imgDescobrir }} opacity={1} posicao="center" veil="linear-gradient(90deg,rgba(4,25,64,0.66) 0%,rgba(7,43,92,0.32) 32%,rgba(7,43,92,0.02) 52%,rgba(7,43,92,0) 64%)" />
-            <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.55)' }}>
-            <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]">Descobrir</p>
-            <h3 className="dalet-home-serif text-[1.5rem] sm:text-[1.65rem] lg:text-[1.8rem] leading-tight font-semibold mt-2">{simples ? 'Buscar na Bíblia' : 'Palavras no original, em português'}</h3>
+            <span className="relative block" style={SOMBRA_TEXTO}>
+            <p className={CLASSE_ETIQUETA}>Descobrir</p>
+            <h3 className={CLASSE_TITULO_CARTAO}>{simples ? 'Buscar na Bíblia' : 'Palavras no original, em português'}</h3>
             <p className="text-[14px] text-white/90 mt-1">{simples
               ? 'Encontre uma passagem, uma palavra ou um personagem.'
               : 'Hebraico e grego com Strong, ocorrências e referências cruzadas.'}</p>
-            <span className="inline-flex mt-4 min-h-[46px] items-center gap-2.5 rounded-full bg-[#F2C94C] px-7 text-base font-bold text-[#173F1B] shadow-lg"><Compass className="w-[18px] h-[18px]" /> Explorar</span>
+            <span className={`${CLASSE_CTA} mt-4 px-7 text-base text-[#173F1B]`}><Compass className="w-[18px] h-[18px]" /> Explorar</span>
+            </span>
+          </button>
+        </section>
+
+        {/* Devocional na inicial (26 dez 2026): banner nos dois
+            modos, imagem da capa do módulo, um toque abre. */}
+        <section id="inicio-devocional" aria-label="Devocional" className="scroll-mt-28">
+          <button type="button" onClick={() => onNavigateModule('devocional')} className="dalet-home-vivid-card relative w-full overflow-hidden rounded-[1.75rem] p-5 sm:p-8 text-left text-white cursor-pointer min-h-[13rem] sm:min-h-[15rem] flex items-center" style={{ background: 'linear-gradient(100deg,#2A1608,#5A3410 55%,#9A6206)' }}>
+            <CardArt art={{ src: imgDevocional }} sizes="100vw" opacity={1} posicao="72% center" veil="linear-gradient(90deg,rgba(34,18,4,.92),transparent 82%)" />
+            <span className="relative block" style={SOMBRA_TEXTO}>
+              <span className="flex items-center gap-2 text-[12px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]"><Flame className="w-[18px] h-[18px]" /> Devocional de hoje</span>
+              <span className="dalet-home-serif block text-[1.65rem] sm:text-3xl font-semibold mt-2 leading-tight">Encontro com Deus na Palavra</span>
+              <span className="block text-[14px] text-white/90 mt-2 max-w-xl">{simples ? 'Leitura, reflexão, oração e aplicação para o seu dia.' : 'Reflexão e oração — com original, contexto e perguntas.'}</span>
+              <span className={`${CLASSE_CTA} mt-5 text-[#3A2205]`}><Flame className="w-[18px] h-[18px]" /> Abrir o Devocional</span>
             </span>
           </button>
         </section>
@@ -668,22 +691,22 @@ export default function InicioModule({
             como os próprios módulos. */}
         {!simples && (
         <section aria-label="Dicionário Strong e Bíblia Interlinear" className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <button id="inicio-strong" type="button" onClick={() => onNavigateModule('dicionario-strong')} className="dalet-home-vivid-card scroll-mt-28 relative overflow-hidden rounded-[1.75rem] p-5 sm:p-6 text-left text-white cursor-pointer min-h-[11.5rem] lg:min-h-[12.5rem]" style={{ background: 'linear-gradient(100deg,#4A1020,#7A1730 55%,#A83246)' }}>
+          <button id="inicio-strong" type="button" onClick={() => onNavigateModule('dicionario-strong')} className={`${CLASSE_CARTAO} scroll-mt-28`} style={{ background: 'linear-gradient(100deg,#4A1020,#7A1730 55%,#A83246)' }}>
             <CardArt art={{ src: imgStrong }} opacity={1} posicao="center 68%" veil="linear-gradient(90deg,rgba(58,8,24,0.62) 0%,rgba(90,16,38,0.28) 34%,rgba(90,16,38,0.02) 54%,rgba(90,16,38,0) 66%)" />
-            <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.55)' }}>
-            <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]">Estudos avançados</p>
-            <h3 className="dalet-home-serif text-[1.5rem] sm:text-[1.65rem] lg:text-[1.8rem] leading-tight font-semibold mt-2">Dicionário Strong</h3>
+            <span className="relative block" style={SOMBRA_TEXTO}>
+            <p className={CLASSE_ETIQUETA}>Estudos avançados</p>
+            <h3 className={CLASSE_TITULO_CARTAO}>Dicionário Strong</h3>
             <p className="text-[15px] leading-relaxed text-white/92 mt-2 max-w-[25rem]">Verbetes hebraicos e gregos em português, com raízes e ocorrências.</p>
-            <span className="inline-flex mt-4 min-h-[46px] items-center rounded-full bg-[#F2C94C] px-6 text-[15px] font-bold text-[#3D0A18] shadow-lg">Abrir o dicionário</span>
+            <span className={`${CLASSE_CTA} mt-4 text-[#3D0A18]`}>Abrir o dicionário</span>
             </span>
           </button>
-          <button id="inicio-interlinear" type="button" onClick={() => onNavigateModule('biblia-interlinear')} className="dalet-home-vivid-card scroll-mt-28 relative overflow-hidden rounded-[1.75rem] p-5 sm:p-6 text-left text-white cursor-pointer min-h-[11.5rem] lg:min-h-[12.5rem]" style={{ background: 'linear-gradient(100deg,#2E1454,#4B2380 55%,#6B3FA8)' }}>
+          <button id="inicio-interlinear" type="button" onClick={() => onNavigateModule('biblia-interlinear')} className={`${CLASSE_CARTAO} scroll-mt-28`} style={{ background: 'linear-gradient(100deg,#2E1454,#4B2380 55%,#6B3FA8)' }}>
             <CardArt art={{ src: imgInterlinear }} opacity={1} posicao="center 55%" veil="linear-gradient(90deg,rgba(38,14,74,0.62) 0%,rgba(64,28,112,0.28) 34%,rgba(64,28,112,0.02) 54%,rgba(64,28,112,0) 66%)" />
-            <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.55)' }}>
-            <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]">Ferramentas</p>
-            <h3 className="dalet-home-serif text-[1.5rem] sm:text-[1.65rem] lg:text-[1.8rem] leading-tight font-semibold mt-2">Bíblia Interlinear</h3>
+            <span className="relative block" style={SOMBRA_TEXTO}>
+            <p className={CLASSE_ETIQUETA}>Ferramentas</p>
+            <h3 className={CLASSE_TITULO_CARTAO}>Bíblia Interlinear</h3>
             <p className="text-[15px] leading-relaxed text-white/92 mt-2 max-w-[25rem]">O texto original alinhado palavra por palavra com a tradução.</p>
-            <span className="inline-flex mt-4 min-h-[46px] items-center rounded-full bg-[#F2C94C] px-6 text-[15px] font-bold text-[#2E1454] shadow-lg">Abrir a interlinear</span>
+            <span className={`${CLASSE_CTA} mt-4 text-[#2E1454]`}>Abrir a interlinear</span>
             </span>
           </button>
         </section>
@@ -696,11 +719,11 @@ export default function InicioModule({
         <section id="inicio-biblioteca" aria-label="Biblioteca" className="scroll-mt-28">
           <button type="button" onClick={() => onNavigateModule('biblioteca-biblica', abrirLeitura())} className="dalet-home-vivid-card relative w-full overflow-hidden rounded-[1.75rem] p-5 sm:p-8 text-left text-white cursor-pointer" style={{ background: 'linear-gradient(100deg,#0B3A3A,#12524C 55%,#1B7A6B)' }}>
             <CardArt art={{ src: imgBiblioteca }} opacity={1} posicao="center 48%" veil="linear-gradient(90deg,rgba(6,42,40,0.70) 0%,rgba(10,66,60,0.34) 34%,rgba(10,66,60,0.02) 54%,rgba(10,66,60,0) 66%)" />
-            <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.55)' }}>
-              <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]">Biblioteca</p>
+            <span className="relative block" style={SOMBRA_TEXTO}>
+              <p className={CLASSE_ETIQUETA}>Biblioteca</p>
               <h3 className="dalet-home-serif text-[1.4rem] sm:text-2xl font-semibold mt-1">Prateleiras para ler</h3>
               <p className="text-[14px] text-white/90 mt-1 max-w-xl">Clássicos da fé, personagens, povos e mundos e a introdução de cada livro — com capas ilustradas e leitura em página.</p>
-              <span className="inline-flex mt-5 min-h-[46px] items-center rounded-full bg-[#F2C94C] px-6 text-[15px] font-bold text-[#3D0A18] shadow-lg">Abrir a Biblioteca</span>
+              <span className={`${CLASSE_CTA} mt-5 text-[#3D0A18]`}>Abrir a Biblioteca</span>
             </span>
           </button>
         </section>
@@ -726,7 +749,7 @@ export default function InicioModule({
                 <span className="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[#F2C94C]/70 bg-black/45 px-4 text-[13px] font-bold"><BookOpen className="w-4 h-4 text-[#F2C94C]" /> Pregação</span>
                 <span className="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[#F2C94C]/70 bg-black/45 px-4 text-[13px] font-bold"><Headphones className="w-4 h-4 text-[#F2C94C]" /> Podcast</span>
               </span>
-              <span className="inline-flex mt-5 min-h-[46px] items-center gap-2.5 rounded-full bg-[#F2C94C] px-6 text-[15px] font-bold text-[#173F1B] shadow-lg"><Headphones className="w-[18px] h-[18px]" /> Escolher</span>
+              <span className={`${CLASSE_CTA} mt-5 text-[#173F1B]`}><Headphones className="w-[18px] h-[18px]" /> Escolher</span>
             </span>
           </button>
           {escolhaOuvirAberta && (
@@ -815,7 +838,7 @@ export default function InicioModule({
                 {words.slice(0, 14).map((word, i) => (
                   <button key={word.code} type="button" onClick={() => openWord(word)} className="relative overflow-hidden w-52 shrink-0 snap-start rounded-3xl p-5 pb-8 text-left text-white cursor-pointer shadow-sm" style={{ background: ['linear-gradient(150deg,#1A524F,#0F3B4C)','linear-gradient(150deg,#6B4C9A,#3B2A5D)','linear-gradient(150deg,#9B4436,#7A2E4D)','linear-gradient(150deg,#224B79,#0F5E6B)'][i % 4] }}>
                     <CardArt art={ORIGINAL_ART[i % ORIGINAL_ART.length]} sizes="208px" opacity={0.74} veil="linear-gradient(165deg,rgba(0,0,0,0.20),rgba(0,0,0,0.40))" />
-                    <span className="relative block" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.55)' }}>
+                    <span className="relative block" style={SOMBRA_TEXTO}>
                     <span className="text-xs font-semibold tracking-wider text-white/80">{word.code} · {word.language === 'hebrew' ? 'Hebraico' : 'Grego'} · PT · IA</span>
                     <span className="block max-w-full text-[2.3rem] sm:text-[2.6rem] leading-tight font-semibold mt-2 [overflow-wrap:anywhere]" dir={word.language === 'hebrew' ? 'rtl' : 'ltr'}>{word.originalWord}</span>
                     <span className="block italic text-[15px] text-white/90">{word.transliteration}</span>
