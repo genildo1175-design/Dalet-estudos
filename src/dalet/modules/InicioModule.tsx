@@ -781,7 +781,7 @@ export default function InicioModule({
                 2026, print de Genildo): o recorte largo de ponta a
                 ponta cortava os rostos e clareava a pintura. Cena
                 inteira à direita, véu escuro à esquerda. */}
-            <img src={daily.art.src} srcSet={daily.art.srcSet} sizes="(max-width: 767px) 70vw, 45vw" alt={daily.art.credit} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-y-0 right-0 w-[72%] sm:w-[52%] h-full object-cover opacity-[0.96]" style={{ objectPosition: 'center 22%', filter: 'saturate(1.02) contrast(1.00) brightness(0.98)' }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+            {daily.art && <img src={daily.art.src} alt={daily.art.credit} loading="lazy" decoding="async" className="absolute inset-y-0 right-0 w-[72%] sm:w-[52%] h-full object-cover opacity-[0.96]" style={{ objectPosition: 'center 55%', filter: 'saturate(1.02) contrast(1.00) brightness(0.98)' }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />}
             <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg,rgba(12,26,18,0.94) 0%,rgba(14,34,20,0.82) 38%,rgba(14,34,20,0.28) 62%,rgba(14,34,20,0) 80%)' }} />
             <button type="button" onClick={() => setStoryOpen(true)} aria-label={`Abrir Palavra de hoje: ${daily.phrase} ${dailyReference}`} className="relative block w-full text-left p-5 sm:p-8 cursor-pointer">
               <p className="text-[11px] sm:text-xs font-semibold tracking-[0.14em] sm:tracking-[0.18em] uppercase text-[#E4C77B]">Story do dia · {daily.theme}</p>
@@ -790,7 +790,7 @@ export default function InicioModule({
             </button>
             <div className="relative px-5 sm:px-8 pb-5 sm:pb-6 flex flex-wrap items-center gap-3">
               <button type="button" onClick={() => openVerse(dailyReference)} className="min-h-[44px] rounded-full bg-white px-5 text-sm font-semibold text-[#241A3D] cursor-pointer">Abrir no Leitor</button>
-              <span className="text-xs text-white/75">{daily.art.credit}</span>
+              {daily.art && <span className="text-xs text-white/75">{daily.art.credit}</span>}
             </div>
           </div>
         </section>

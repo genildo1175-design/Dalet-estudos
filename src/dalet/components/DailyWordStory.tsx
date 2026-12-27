@@ -5,8 +5,8 @@ import type { DailyWordEntry } from '../data/dailyWord';
 /**
  * Palavra de hoje em formato story (9:16), no espírito do print que
  * Genildo mandou do Strong, com conteúdo nosso: tema, frase própria
- * com destaque, versículo real ARC, imagem em domínio público com
- * crédito e assinatura Dalet Estudos.
+ * com destaque, versículo real ARC, imagem própria gerada no padrão Dalet
+ * conforme o tema do dia (regra de 26 dez 2026) e assinatura Dalet Estudos.
  * Compartilhar gera a imagem em canvas (1080×1920) e usa
  * navigator.share com arquivo quando o aparelho suporta; senão baixa
  * a imagem e copia o texto. Nada de compartilhamento fingido.
@@ -72,7 +72,7 @@ async function renderStoryPng(
       resolve();
     };
     img.onerror = () => resolve();
-    img.src = entry.art.storySrc;
+    img.src = entry.art?.src ?? '';
   });
 
   // Véu escuro para legibilidade.
@@ -148,7 +148,7 @@ async function renderStoryPng(
   ctx.fillText('DALET ESTUDOS', margin, H - 130);
   ctx.font = '400 32px system-ui, sans-serif';
   ctx.fillStyle = 'rgba(255,255,255,0.75)';
-  ctx.fillText(entry.art.credit, margin, H - 74);
+  if (entry.art) ctx.fillText(entry.art.credit, margin, H - 74);
 
   return new Promise<Blob>((resolve, reject) => {
     canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('falha ao gerar imagem'))), 'image/png');
@@ -241,19 +241,18 @@ export default function DailyWordStory({ entry, reference, verseText, onClose, o
           className="relative w-full max-w-md rounded-[2rem] overflow-hidden shadow-2xl"
           style={{ aspectRatio: '9 / 16', background: entry.gradient }}
         >
-          <img
-            src={entry.art.src}
-            srcSet={entry.art.srcSet}
-            sizes="(max-width: 640px) 100vw, 420px"
-            alt={entry.art.credit}
-            loading="lazy"
-            decoding="async"
-            width={420}
-            height={747}
-            referrerPolicy="no-referrer"
-            className="absolute inset-0 w-full h-full object-cover"
-            onError={(e) => { e.currentTarget.style.display = 'none'; }}
-          />
+          {entry.art && (
+            <img
+              src={entry.art.src}
+              alt={entry.art.credit}
+              loading="lazy"
+              decoding="async"
+              width={420}
+              height={747}
+              className="absolute inset-0 w-full h-full object-cover"
+              onError={(e) => { e.currentTarget.style.display = 'none'; }}
+            />
+          )}
           <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg,rgba(10,8,20,0.72) 0%,rgba(10,8,20,0.45) 55%,rgba(10,8,20,0.85) 100%)' }} />
           <div className="relative h-full flex flex-col p-7 sm:p-9">
             <p className="text-[13px] font-semibold tracking-[0.22em] uppercase text-[#E4C77B]">
@@ -276,7 +275,7 @@ export default function DailyWordStory({ entry, reference, verseText, onClose, o
             <div className="mt-auto pt-8">
               <div className="border-t border-white/35 pt-4">
                 <p className="font-bold tracking-[0.14em]">DALET ESTUDOS</p>
-                <p className="text-xs text-white/75 mt-1">{entry.art.credit}</p>
+                {entry.art && <p className="text-xs text-white/75 mt-1">{entry.art.credit}</p>}
               </div>
             </div>
           </div>
