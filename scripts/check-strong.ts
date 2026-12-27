@@ -197,22 +197,33 @@ async function main() {
     );
   }
 
-  // Página única do verbete (26 dez 2026): sem painel sobre a lista.
+  // Página única do Dicionário Strong (27 dez 2026): índice,
+  // busca, verbete e outros verbetes na mesma página do mesmo
+  // módulo; card da inicial e Estudos são duas portas da mesma
+  // página, com volta certa por porta.
   {
     const modulo = readFileSync('src/dalet/modules/DicionarioStrongModule.tsx', 'utf8');
     const pagina = readFileSync('src/dalet/components/StrongEntryDetailView.tsx', 'utf8');
     const registro = readFileSync('src/dalet/core/modulesRegistry.ts', 'utf8');
+    const inicio = readFileSync('src/dalet/modules/InicioModule.tsx', 'utf8');
     check('verbete sem folha/painel sobre a lista', !modulo.includes('DaletBottomSheet'));
-    check('código selecionado abre só a página do verbete', modulo.includes('if (selectedCode)'));
-    check('página enciclopédia com seções do sumário', pagina.includes('SECOES') && pagina.includes('strong-verbete-ocorrencias'));
-    check('um sumário só no verbete, sem segunda barra', !pagina.includes('SumarioRevista') && pagina.includes('CabecalhoRevista'));
+    check('sem tela separada do verbete: nada de retorno antecipado', !/if \(selectedCode\) \{\s*return/.test(modulo));
+    check('verbete é seção da página única', modulo.includes('id="strong-verbete"') && modulo.includes('<StrongEntryDetailView'));
+    check('busca e verbete na mesma página', modulo.includes('id="strong-busca"') && modulo.indexOf('id="strong-busca"') < modulo.indexOf('id="strong-verbete"'));
+    check('página enciclopédia com seções do sumário', pagina.includes('SECOES_VERBETE_STRONG') && pagina.includes('strong-verbete-ocorrencias'));
+    check('seções do verbete no sumário único do módulo', modulo.includes('SECOES_VERBETE_STRONG'));
+    check('um sumário só: verbete sem barra nem manchete próprias', !pagina.includes('SumarioRevista') && !pagina.includes('NavegacaoEditorialRevista') && !pagina.includes('CabecalhoRevista'));
+    check('uma navegação editorial só no módulo', (modulo.match(/<NavegacaoEditorialRevista/g) ?? []).length === 1);
     check('ocorrências reais do interlinear por código', pagina.includes("strong_number: `eq.${entry.code}`"));
-    check('navegação editorial com retorno exato', pagina.includes('NavegacaoEditorialRevista'));
     check('anterior e próximo do verbete', pagina.includes('prevCode') && pagina.includes('nextCode'));
     check('três artes distintas sem repetir na página', pagina.includes('[0, 2, 4]'));
-    check('índice e verbete na mesma navegação editorial', modulo.includes('NavegacaoEditorialRevista') && !modulo.includes('SumarioRevista'));
     check('índice com banner e manchete do padrão enciclopédia', modulo.includes('imgBannerStrong') && modulo.includes('CabecalhoRevista'));
     check('cartões do índice com imagem própria em rotação', modulo.includes('ARTES_VERBETE[entry.numericId'));
+    check('verbete aberto não se repete como cartão na lista', modulo.includes('outrosVerbetes') && modulo.includes('entry.code !== selectedCode'));
+    check('origem do verbete guardada por porta', modulo.includes("origemVerbete") && modulo.includes("setOrigemVerbete('externa')"));
+    check('volta externa retorna ao ponto anterior', modulo.includes('voltarDoVerbete') && modulo.includes('onGoBack()'));
+    check('volta do índice fecha o verbete sem perder a busca', modulo.includes('setSelectedCode(null)') && modulo.includes('strong-busca'));
+    check('card da inicial cai no mesmo módulo com código', inicio.includes("onNavigateModule('dicionario-strong')") && inicio.includes("targetModuleId: 'dicionario-strong'"));
     check('um módulo Strong só no registro', (registro.match(/id: 'dicionario-strong'/g) ?? []).length === 1);
     check('Strong classificado só no Modo Estudo', /id: 'dicionario-strong',[\s\S]*?modos: \['estudo'\]/.test(registro));
   }
