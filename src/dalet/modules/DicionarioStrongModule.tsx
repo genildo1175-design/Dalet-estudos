@@ -28,7 +28,16 @@ import {
 } from '../services/studyContextBridge';
 import type { DaletModuleProps } from '../types/navigation';
 import { DaletButton, DaletIcon, DaletSearchInput, EmptyState } from '../ui';
-import { SumarioRevista } from '../ui/SumarioRevista';
+import { CabecalhoRevista } from '../ui/CabecalhoRevista';
+import { NavegacaoEditorialRevista } from '../components/NavegacaoEditorialRevista';
+import imgBannerStrong from '../../assets/images/inicio-strong-chave-vinho-v3.webp';
+import imgArte01 from '../../assets/images/inicio-original-01-v4.webp';
+import imgArte03 from '../../assets/images/inicio-original-03-v4.webp';
+import imgArte05 from '../../assets/images/inicio-original-05-v4.webp';
+import imgArte07 from '../../assets/images/inicio-original-07-v4.webp';
+import imgArte09 from '../../assets/images/inicio-original-09-v4.webp';
+
+const ARTES_VERBETE = [imgArte01, imgArte03, imgArte05, imgArte07, imgArte09];
 
 const SEARCH_MODES: { id: StrongSearchMode; label: string; placeholder: string }[] = [
   {
@@ -356,19 +365,35 @@ export default function DicionarioStrongModule({
       {/* Padrão revista Genealogias (22 dez 2026): barra de
           sumário escura, manchete DALET | página e o assunto.
           A faixa de contexto do Leitor entra depois da manchete. */}
-      <SumarioRevista
-        rotulo="DALET | DICIONÁRIO STRONG"
+      {/* Strong unificado (27 dez 2026): índice e verbete são a
+          mesma página/módulo, com a mesma navegação editorial,
+          manchete e banner — Centro de Estudos e cartões da
+          inicial caem aqui, sem segunda página. */}
+      <NavegacaoEditorialRevista
+        rotulo="DICIONÁRIO STRONG"
+        sumarioId="strong-indice-sumario"
+        secoes={[
+          { id: 'strong-busca', titulo: 'Busca no dicionário' },
+          { id: 'strong-entradas', titulo: 'Verbetes' },
+        ]}
+        moduleId="dicionario-strong"
+      />
+      <CabecalhoRevista
         titulo="DALET | DICIONÁRIO STRONG"
         chamada={
           usingSupabase
             ? 'Pesquise por código Strong, palavra original ou significado em português. Definições em português: traduzidas por IA, não revisadas.'
             : 'Pesquise por código Strong, palavra original ou significado em português. Exemplos:'
         }
-        itens={[
-          { id: 'strong-busca', rotulo: 'Busca no dicionário' },
-          { id: 'strong-entradas', rotulo: 'Verbetes' },
-        ]}
       />
+      <figure className="min-w-0 overflow-hidden rounded-lg border border-[var(--dalet-border)]">
+        <img src={imgBannerStrong} alt="" loading="eager" decoding="async" className="block h-52 w-full object-cover sm:h-80" />
+        <figcaption className="bg-[var(--dalet-surface)] px-4 py-5 text-center sm:px-8">
+          <span className="block font-dalet-display text-3xl font-semibold text-[var(--dalet-olive-950)] sm:text-4xl">Hebraico e grego, palavra por palavra</span>
+          <span className="mt-2 block text-[15px] text-[var(--dalet-ink-muted)]">14.197 verbetes numerados, com raiz, significado e ocorrências. Toque num verbete para abrir a página completa.</span>
+          <span className="mt-3 block text-xs text-[var(--dalet-ink-subtle)]">Arte Dalet Estudos</span>
+        </figcaption>
+      </figure>
 
       {incomingContext && (
         <StudyContextBanner
@@ -560,9 +585,10 @@ export default function DicionarioStrongModule({
               return (
                 <article
                   key={entry.code}
-                  className="min-w-0 rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-5 flex flex-col justify-between gap-4 hover:border-[var(--dalet-olive-700)]/70 transition-colors"
+                  className="min-w-0 overflow-hidden rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] flex flex-col justify-between gap-4 hover:border-[var(--dalet-olive-700)]/70 transition-colors"
                 >
-                  <div className="min-w-0 space-y-2.5">
+                  <img src={ARTES_VERBETE[entry.numericId % ARTES_VERBETE.length]} alt="" loading="lazy" decoding="async" className="block h-36 w-full object-cover" />
+                  <div className="min-w-0 space-y-2.5 px-5">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
                       <span className="font-dalet-mono text-xs font-semibold text-[var(--dalet-gold-700)]">
                         {entry.code}
@@ -594,7 +620,7 @@ export default function DicionarioStrongModule({
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-[var(--dalet-border)] flex flex-wrap items-center justify-between gap-3">
+                  <div className="mx-5 mb-5 pt-3 border-t border-[var(--dalet-border)] flex flex-wrap items-center justify-between gap-3">
                     <span className="min-w-0 font-dalet-mono text-xs break-words text-[var(--dalet-ink-subtle)]">
                       {(entry.occurrencesCount ?? entry.occurrences.length).toLocaleString('pt-BR')}{' '}
                       {(entry.occurrencesCount ?? entry.occurrences.length) === 1 ? 'ocorrência' : 'ocorrências'}

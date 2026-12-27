@@ -210,6 +210,10 @@ async function main() {
     check('navegação editorial com retorno exato', pagina.includes('NavegacaoEditorialRevista'));
     check('anterior e próximo do verbete', pagina.includes('prevCode') && pagina.includes('nextCode'));
     check('três artes distintas sem repetir na página', pagina.includes('[0, 2, 4]'));
+    check('índice e verbete na mesma navegação editorial', modulo.includes('NavegacaoEditorialRevista') && !modulo.includes('SumarioRevista'));
+    check('índice com banner e manchete do padrão enciclopédia', modulo.includes('imgBannerStrong') && modulo.includes('CabecalhoRevista'));
+    check('cartões do índice com imagem própria em rotação', modulo.includes('ARTES_VERBETE[entry.numericId'));
+    check('um módulo Strong só no registro', (registro.match(/id: 'dicionario-strong'/g) ?? []).length === 1);
     check('Strong classificado só no Modo Estudo', /id: 'dicionario-strong',[\s\S]*?modos: \['estudo'\]/.test(registro));
   }
 
