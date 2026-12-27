@@ -890,6 +890,18 @@ const modoBotaoFonte = readFileSync(
   'utf8',
 );
 check('inicial mobile: manchete do padrão cabe no celular', inicioFonte.includes('DALET | INÍCIO'));
+// Banner de troca de modo igual nos dois modos (print de Genildo em
+// 26 dez 2026): mesma cor/estrutura/destaque, só ícone e texto mudam.
+check(
+  'inicial: banner Simples e Estudo com mesmo destaque verde, só ícone e texto mudam',
+  inicioFonte.includes('<ModoAppButton variante="destaque" />') &&
+    !inicioFonte.includes("variante={simples ? 'destaque' : 'discreto'}") &&
+    modoBotaoFonte.includes("name={paraEstudo ? 'compass' : 'book'} size={22}") &&
+    modoBotaoFonte.includes('{rotulo}') &&
+    modoBotaoFonte.includes('from-[#173011] via-[#2E5A1B] to-[#58862A]') &&
+    modoBotaoFonte.includes("'Voltar ao modo simples'") &&
+    modoBotaoFonte.includes('Toque para voltar à leitura limpa.'),
+);
 
 check(
   'inicial mobile: exemplo da busca curto e legível no celular, exemplo longo preservado na web',
