@@ -31,14 +31,23 @@
  *   não espera a rede. Demais dados de leitura: rede primeiro;
  *   sem rede, vale a última cópia do que já foi aberto.
  * - IA e serviços do servidor (/api/): só com internet, nunca
- *   guardados. Pedido que não é leitura (POST etc.) e pedido de
- *   pedaço de áudio (Range) passam direto, sem cache.
+ *   guardados. Pedido que não é leitura (POST etc.) passa direto.
+ * - Áudio da casa (Rádio, Pregação, Podcast e músicas) fora do
+ *   site oficial — pacote leve do pendrive, por exemplo: tenta o
+ *   arquivo local primeiro (sem internet, o que está na pasta
+ *   toca); se ele não estiver na cópia (404) e houver internet,
+ *   busca o mesmo caminho no site oficial, com o mesmo pedaço
+ *   (Range) que o player pediu. Nada é baixado por antecipação
+ *   nem guardado no cache: só o áudio que a pessoa acionou, e
+ *   só quando ele falta na cópia. No site oficial, o áudio segue
+ *   o caminho de sempre, sem reserva para si mesmo.
  * - Atualização: trabalhador novo espera; a tela oferece
  *   "Atualizar agora" e só então ele assume, apagando os caches
  *   de versões anteriores. Para forçar a limpeza numa publicação,
  *   mudar VERSAO abaixo.
  */
 const VERSAO = 'v1';
+const SITE_OFICIAL = 'https://dalet-estudos.vercel.app';
 const CACHE_CASCA = `dalet-casca-${VERSAO}`;
 const CACHE_RECURSOS = `dalet-recursos-${VERSAO}`;
 const CACHE_DADOS = `dalet-dados-${VERSAO}`;
@@ -312,13 +321,61 @@ async function arquivoComVersao(evento) {
   return resposta;
 }
 
+
+// Áudio da casa com reserva no site oficial (26 dez 2026, print de
+// Genildo: pacote leve do pendrive com internet não tocava Rádio
+// nem Pregação, porque os MP3 não estão na pasta e o pedido caía
+// em 404 no servidor local, sem ninguém tentar o servidor de
+// verdade). Local primeiro: cópia completa toca sem internet.
+// Faltando na cópia, o mesmo caminho é buscado no site oficial,
+// preservando o Range para o player tocar, adiantar e retomar.
+// A resposta volta para o endereço local, então o equalizador
+// (Web Audio) continua funcionando. Sem internet e sem arquivo
+// local, falha honesta: nada inventado, nada guardado no cache.
+const PASTAS_AUDIO = /^\/(?:radio|pregacao|podcast|musicas)\//;
+const EXTENSOES_AUDIO = /\.(?:mp3|wav|ogg|m4a|aac|flac)$/i;
+
+function ehAudioDaCasa(url) {
+  return PASTAS_AUDIO.test(url.pathname) && EXTENSOES_AUDIO.test(url.pathname);
+}
+
+async function audioComReserva(evento, url) {
+  let local = null;
+  try {
+    local = await fetch(evento.request);
+    if (local.ok) return local;
+    if (local.status !== 404 && local.status !== 410) return local;
+  } catch {
+    local = null;
+  }
+  try {
+    const cabecalhos = {};
+    const pedaco = evento.request.headers.get('range');
+    if (pedaco) cabecalhos.Range = pedaco;
+    return await fetch(`${SITE_OFICIAL}${url.pathname}${url.search}`, {
+      headers: cabecalhos,
+      credentials: 'omit',
+    });
+  } catch {
+    return local ?? new Response('', { status: 504 });
+  }
+}
+
 self.addEventListener('fetch', (evento) => {
   const pedido = evento.request;
   if (pedido.method !== 'GET') return;
-  if (pedido.headers.has('range')) return;
 
   const url = new URL(pedido.url);
   const mesmoSite = url.origin === self.location.origin;
+
+  // Áudio da casa fora do site oficial: local primeiro, reserva
+  // no site oficial quando falta na cópia (inclusive Range).
+  if (mesmoSite && self.location.origin !== SITE_OFICIAL && ehAudioDaCasa(url)) {
+    evento.respondWith(audioComReserva(evento, url));
+    return;
+  }
+
+  if (pedido.headers.has('range')) return;
 
   if (pedido.mode === 'navigate') {
     evento.respondWith(pagina(evento));
