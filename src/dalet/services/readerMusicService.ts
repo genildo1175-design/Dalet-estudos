@@ -4,11 +4,12 @@
  * Loja externa simples, fora dos módulos: o elemento de áudio só é
  * criado no primeiro toque em tocar (nada baixa antes disso, nunca
  * há autoplay) e continua vivo quando a pessoa troca de capítulo ou
- * de tela, porque quem desenha a barra é o shell. Faixas de Kevin
- * MacLeod / Incompetech em CC BY 4.0, escolhidas de ouvido por
- * Genildo; créditos conferidos no catálogo e no gerador oficiais
- * em 13 dez 2026 (as 5 têm ISRC e entram no gerador Creative
- * Commons da página de licenças). Áudio recomprimido para 96 kbps.
+ * de tela, porque quem desenha a barra é o shell. Faixas CC BY 4.0 escolhidas de ouvido por Genildo: Kevin
+ * MacLeod / Incompetech (créditos conferidos no catálogo oficial
+ * em 13 dez 2026) e, desde 27 dez 2026, "Podcast Music Vol. 7
+ * [Emotional Piano]", de Sascha Ende (ende.app), enviada por ele
+ * para fundo dos textos bíblicos, podcasts e pregações — não
+ * para a Rádio. Áudio recomprimido para 96 kbps.
  *
  * Transição suave sem pausa (14 dez 2026, ligada por padrão): dois
  * elementos de áudio se alternam — o segundo só nasce quando uma
@@ -33,9 +34,11 @@ export interface ReaderMusicTrack {
   /** Arquivo local em public/musicas. */
   file: string;
   note?: string;
+  /** Autor/fonte quando não é Kevin MacLeod. */
+  credit?: string;
 }
 
-// Só as 5 faixas da leitura: as épicas/medievais acrescentadas em
+// Só as faixas da leitura/fundo: as épicas/medievais acrescentadas em
 // 18 dez 2026 foram retiradas no mesmo dia, a pedido de Genildo,
 // que não gostou de nenhuma. Escolha salva numa faixa retirada
 // volta para a primeira faixa válida (loadPrefs confere o id).
@@ -70,6 +73,14 @@ export const READER_MUSIC_TRACKS: ReaderMusicTrack[] = [
     file: 'meditation-impromptu-03.mp3',
   },
   {
+    id: 'piano-emocional',
+    label: 'Piano emocional',
+    title: 'Podcast Music Vol. 7 [Emotional Piano]',
+    durationLabel: '3:54',
+    file: 'piano-emocional.mp3',
+    credit: 'Sascha Ende (ende.app)',
+  },
+  {
     id: 'morning',
     label: 'Manhã',
     title: 'Morning',
@@ -83,7 +94,7 @@ export const READER_MUSIC_LICENSE_URL =
 
 /** Crédito da faixa, no formato oficial do Incompetech. */
 export function readerMusicCredit(track: ReaderMusicTrack): string {
-  return `"${track.title}" — Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0.`;
+  return `"${track.title}" — ${track.credit ?? 'Kevin MacLeod (incompetech.com)'}. Licensed under Creative Commons: By Attribution 4.0.`;
 }
 
 /**

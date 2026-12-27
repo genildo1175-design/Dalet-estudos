@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { SumarioRevista } from '../ui/SumarioRevista';
 import { PlayerDalet, type FaixaPlayer } from '../player/PlayerDalet';
+import { FundoMusical } from '../player/FundoMusical';
 import { abrirVersiculo } from '../core/destinos';
 import type { DaletModuleProps } from '../types/navigation';
 import type { PartePregacao } from '../pregacao/edwardsPecadores';
@@ -135,6 +136,7 @@ export default function PregacaoDaletModule({ onNavigateModule }: DaletModulePro
   const [indice, setIndice] = useState(0);
   const [partes, setPartes] = useState<PartePregacao[] | null>(null);
   const [erroTexto, setErroTexto] = useState(false);
+  const [tocando, setTocando] = useState(false);
   const pregacao = PREGACOES[indice];
 
   useEffect(() => {
@@ -204,6 +206,7 @@ export default function PregacaoDaletModule({ onNavigateModule }: DaletModulePro
             indice={indice}
             aoTrocar={setIndice}
             velocidadeControlavel
+            aoTocar={setTocando}
             aoVoltar={() => onNavigateModule('inicio')}
             rotuloVoltar="Voltar ao início"
             posicaoInicial={posicaoSalva(pregacao)}
@@ -219,6 +222,7 @@ export default function PregacaoDaletModule({ onNavigateModule }: DaletModulePro
             }}
           />
         </div>
+        <FundoMusical tocando={tocando} />
         <p className="mt-3 text-sm">
           Duração {formatarTempo(pregacao.duracaoSegundos)} · Narração por IA ·
           Tradução por IA · não revisada

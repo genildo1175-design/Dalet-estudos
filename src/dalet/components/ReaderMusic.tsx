@@ -53,7 +53,7 @@ function MusicPanelBody() {
               onClick={() => { pararMusicaHistoriaPelaLeitura(); toggleReaderMusic(item.id); }}
               aria-pressed={itemPlaying}
               aria-label={`${itemPlaying ? 'Pausar' : 'Tocar'} ${item.label}, ${item.durationLabel}`}
-              className={`flex min-h-[56px] w-full items-center gap-3 rounded-md px-2 py-2 text-left touch-manipulation cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+              className={`flex min-h-[56px] w-full items-center gap-3 rounded-md px-2 py-2 text-left ${
                 selected && music.status !== 'idle'
                   ? 'bg-[var(--dalet-ivory)]'
                   : ''
@@ -91,7 +91,7 @@ function MusicPanelBody() {
           <button
             type="button"
             onClick={() => { pararMusicaHistoriaPelaLeitura(); toggleReaderMusic(music.trackId); }}
-            className="min-h-[44px] rounded-md bg-[var(--dalet-olive-900)] px-3 text-sm font-semibold text-[var(--dalet-ivory)] cursor-pointer touch-manipulation"
+            className="min-h-[44px] rounded-md bg-[var(--dalet-olive-900)] px-3 text-sm font-semibold text-[var(--dalet-ivory)]"
           >
             Tentar de novo
           </button>
@@ -107,7 +107,7 @@ function MusicPanelBody() {
             type="button"
             aria-label="Diminuir volume"
             onClick={() => setReaderMusicVolume(Math.max(0, music.volume - 0.05))}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--dalet-border)] text-base font-bold cursor-pointer touch-manipulation"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--dalet-border)] text-base font-bold"
           >
             −
           </button>
@@ -126,7 +126,7 @@ function MusicPanelBody() {
             type="button"
             aria-label="Aumentar volume"
             onClick={() => setReaderMusicVolume(Math.min(1, music.volume + 0.05))}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--dalet-border)] text-base font-bold cursor-pointer touch-manipulation"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--dalet-border)] text-base font-bold"
           >
             +
           </button>
@@ -147,7 +147,7 @@ function MusicPanelBody() {
             type="button"
             aria-pressed={music.repeatOne === option.repeatOne}
             onClick={() => setReaderMusicRepeatOne(option.repeatOne)}
-            className={`min-h-[44px] rounded-lg border px-2 text-sm font-medium cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+            className={`min-h-[44px] rounded-lg border px-2 text-sm font-medium ${
               music.repeatOne === option.repeatOne
                 ? 'border-[var(--dalet-olive-900)] bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
                 : 'border-[var(--dalet-border)] text-[var(--dalet-olive-950)]'
@@ -163,7 +163,7 @@ function MusicPanelBody() {
         role="switch"
         aria-checked={music.crossfade}
         onClick={() => setReaderMusicCrossfade(!music.crossfade)}
-        className="mt-3 flex min-h-[56px] w-full items-center gap-3 rounded-lg border border-[var(--dalet-border)] px-3 py-2 text-left cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+        className="mt-3 flex min-h-[56px] w-full items-center gap-3 rounded-lg border border-[var(--dalet-border)] px-3 py-2 text-left"
       >
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-medium text-[var(--dalet-olive-950)]">
@@ -279,7 +279,7 @@ export function ReaderMusic() {
           <button
             type="button"
             onClick={() => setReaderMusicPanelOpen(true)}
-            className="min-h-[44px] min-w-0 flex-1 px-1 text-left cursor-pointer touch-manipulation"
+            className="min-h-[44px] min-w-0 flex-1 px-1 text-left"
             aria-label={`Abrir música instrumental — ${track.label}`}
           >
             <span className="block truncate text-sm font-semibold text-[var(--dalet-olive-950)]">
@@ -301,7 +301,7 @@ export function ReaderMusic() {
             aria-label={
               music.status === 'playing' ? 'Pausar música' : 'Tocar música'
             }
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)] cursor-pointer touch-manipulation"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]"
           >
             <DaletIcon
               name={music.status === 'playing' ? 'pause' : 'play'}
@@ -312,7 +312,7 @@ export function ReaderMusic() {
             type="button"
             onClick={() => { pararMusicaHistoriaPelaLeitura(); nextReaderMusicTrack(); }}
             aria-label="Próxima faixa"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-ivory)] cursor-pointer touch-manipulation"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-ivory)]"
           >
             <DaletIcon name="skip-forward" size={17} />
           </button>
@@ -326,7 +326,7 @@ export function ReaderMusic() {
             type="button"
             onClick={stopReaderMusic}
             aria-label="Parar música e fechar barra"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] cursor-pointer touch-manipulation"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)]"
           >
             <DaletIcon name="close" size={18} />
           </button>

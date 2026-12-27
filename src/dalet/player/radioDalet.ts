@@ -38,12 +38,14 @@ export const FAIXAS_RADIO: FaixaRadio[] = [
   { id: 'windswept', titulo: 'Windswept', artista: 'Kevin MacLeod · violão e cordas', audioSrc: '/radio/kevin-macleod-windswept.mp3', duracaoSegundos: 208 },
   { id: 'evening-fall-piano', titulo: 'Evening Fall (Piano)', artista: 'Kevin MacLeod · piano', audioSrc: '/radio/kevin-macleod-evening-fall-piano.mp3', duracaoSegundos: 165 },
   { id: 'virtutes-instrumenti', titulo: 'Virtutes Instrumenti', artista: 'Kevin MacLeod · música sacra antiga', audioSrc: '/radio/kevin-macleod-virtutes-instrumenti.mp3', duracaoSegundos: 262 },
+  { id: 'childhood', titulo: 'Childhood', artista: 'Sascha Ende · piano e cordas', audioSrc: '/radio/sascha-ende-childhood.mp3', duracaoSegundos: 192 },
+  { id: 'wake-up', titulo: 'Wake Up', artista: 'Sascha Ende · piano, violoncelo e violino', audioSrc: '/radio/sascha-ende-wake-up.mp3', duracaoSegundos: 182 },
 ];
 
 export const CREDITOS_RADIO = [
   "'O Come All Ye Faithful' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
   "'Amazing Grace' — United States Air Force Band Strolling Strings, domínio público, via Wikimedia Commons.",
-  "'Ride On, Shining Glory', 'Amazing Grace', 'Emotional Piano', 'Hymnus - A Patre unigenite', 'Hallelujah', 'Flying Angels 2025' e 'Lift me up, sweet Jesus' by Sascha Ende - released under CC-BY 4.0. ende.app",
+  "'Ride On, Shining Glory', 'Amazing Grace', 'Emotional Piano', 'Hymnus - A Patre unigenite', 'Hallelujah', 'Flying Angels 2025', 'Lift me up, sweet Jesus', 'Childhood' e 'Wake Up' by Sascha Ende - released under CC-BY 4.0. ende.app",
   "\"Angels We Have Heard (piano)\" e \"Brandenburg Concerto No4-1 BWV1049\" Kevin MacLeod (incompetech.com) - Licensed under Creative Commons: By Attribution 4.0 License. http://creativecommons.org/licenses/by/4.0/",
   "Relent — Kevin MacLeod (incompetech.com), CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
   "Windswept — Kevin MacLeod (incompetech.com), CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
