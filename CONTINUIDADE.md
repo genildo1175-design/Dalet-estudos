@@ -10369,3 +10369,12 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - Verificação local verde: `npm run podcast`, `npm run pregacao`, `npm run radio`, `npm run modo` 115, áudio contínuo 44, `tsc` sem erro, build ok, `check-tamanhos` dentro do teto, MP3 presente no `dist/musicas/`. As duas provas antigas quebradas na `main` seguem fora da etapa. Sem prova nos aparelhos dele — ouvir o fundo sob a voz é teste dele, pelo ouvido. Amostra: `amostra-fundo-piano-emocional-2026-12-27.html`.
 - App: https://dalet-estudos.vercel.app/
 
+## Verbete Strong — um sumário só — publicado (27 dez 2026)
+- Genildo apontou pelo print (H0430, 00:04 -03 de 27 dez 2026): a página do verbete ficou com dois sumários — barra "DICIONÁRIO STRONG · H0430" e barra "Identificação e escrita" empilhadas. Pedido: corrigir.
+- Causa: `StrongEntryDetailView` montava as duas peças juntas — `NavegacaoEditorialRevista` (barra escura com sumário, progresso e retorno ↩/topo) e `SumarioRevista` (segunda barra escura + manchete). As outras revistas (Genealogias, Tempos, Santuário, Escatologia, Simbolismo, Devocional, Nomes, Revista de Línguas) usam só a navegação editorial, com a manchete logo abaixo.
+- Conserto aprovado por Genildo às 00:07 -03 de 27 dez 2026 e publicado depois do fundo Piano emocional + Childhood (código `1a0aded`, prova `d751d23`): sai o `SumarioRevista` da página do verbete; fica a barra única da navegação editorial e a manchete entra pelo `CabecalhoRevista` (kicker, DALET | palavra (transliteração), chamada), igual ao padrão das revistas. Seções, anterior/próximo, voltar ao índice, imagens e retorno exato intactos.
+- Auditoria de casos parecidos: varredura em todo `src/dalet` — nenhum outro arquivo monta `NavegacaoEditorialRevista` e `SumarioRevista` juntos; o índice do Dicionário Strong (sem verbete aberto) continua com o sumário dele, um só. Nada apagado, sem SQL.
+- Arquivos: alterados `src/dalet/components/StrongEntryDetailView.tsx`, `scripts/check-strong.ts` (verificação nova "um sumário só") e este registro como publicado.
+- Verificação local verde: `npm run strong` 26 verificações, `tsc` sem erro, build ok, `check-tamanhos` dentro do teto (total JS local conjunto 11.049,9 KB). As duas provas antigas quebradas na `main` seguem fora da etapa. Amostra: `amostra-strong-um-sumario-2026-12-27.html`. Sem prova nos aparelhos dele.
+- App: https://dalet-estudos.vercel.app/
+
