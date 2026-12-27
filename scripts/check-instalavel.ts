@@ -15,8 +15,11 @@
  * - página ligada ao manifesto, com ícone e cor da barra;
  * - casca mínima guardada na instalação, sem baixar o aplicativo
  *   inteiro (nada de imagens/músicas por antecipação);
- * - página rede primeiro, com cópia guardada sem internet e aviso
- *   honesto quando nada foi aberto ainda;
+ * - página guardada primeiro, para a versão nova nunca entrar
+ *   calada: ao abrir com internet a tela confere versao.json e
+ *   pergunta "Atualizar agora / Depois" (PC instalado e pacote
+ *   do pendrive), a escolha fica guardada e vale só para aquela
+ *   abertura; só o toque em atualizar troca a página guardada;
  * - arquivo com nome de versão guardado uma vez e reusado sem rede;
  * - capítulo/dado já aberto legível sem internet (rede primeiro,
  *   cópia depois), e dado nunca aberto falhando em vez de inventar;
@@ -263,8 +266,38 @@ check(
 check(
   'versão nova só assume quando a pessoa toca em atualizar',
   instalavel.includes('Atualizar agora') &&
-    instalavel.includes("postMessage({ tipo: 'dalet-atualizar' })") &&
-    instalavel.includes('atualizacaoPedida'),
+    instalavel.includes('dalet-atualizar') &&
+    instalavel.includes('dalet-depois-v1'),
+);
+check(
+  'ao abrir confere a versão do site e pergunta, sem forçar',
+  instalavel.includes('Tem atualização do Dalet.') &&
+    instalavel.includes('Quer atualizar agora?') &&
+    instalavel.includes("meta[name=dalet-versao]") &&
+    instalavel.includes('/versao.json') &&
+    instalavel.includes("cache: 'no-store'") &&
+    instalavel.includes('registro.update()'),
+);
+check(
+  'Depois fica guardado e vale só para esta abertura',
+  instalavel.includes('dalet-depois-v1') &&
+    instalavel.includes('localStorage.setItem(') &&
+    instalavel.includes('sessionStorage.setItem(CHAVE_DEPOIS'),
+);
+check(
+  'cópia do pendrive confere no site oficial e abre a atualizada',
+  instalavel.includes("const SITE_OFICIAL = 'https://dalet-estudos.vercel.app'") &&
+    instalavel.includes('window.open(SITE_OFICIAL'),
+);
+const viteConfig = read('vite.config.ts');
+const vercelJson = read('vercel.json');
+check(
+  'publicação gera código de versão por conteúdo e versao.json',
+  viteConfig.includes('versao-dalet') &&
+    viteConfig.includes('dalet-versao') &&
+    viteConfig.includes("fileName: 'versao.json'") &&
+    vercelJson.includes('"/versao.json"') &&
+    vercelJson.includes('Access-Control-Allow-Origin'),
 );
 
 // --- Trabalhador de cache num aparelho falso ---
@@ -384,10 +417,28 @@ check(
     ),
 );
 
-// Página: rede primeiro e cópia atualizada.
+// Página: cópia guardada primeiro, mesmo com internet — a versão
+// nova não entra calada; a tela pergunta antes.
 rede = async () => new Response('página nova', { status: 200 });
 const paginaOnline = await buscar(pedido('https://dalet.example/', { mode: 'navigate' }));
-check('página com internet vem da rede', (await paginaOnline!.text()) === 'página nova');
+check(
+  'abrir com internet mantém a página guardada até a pessoa aceitar',
+  (await paginaOnline!.text()) === 'guardado:/index.html',
+);
+check('trabalhador novo espera a pessoa pedir', !pulouEspera);
+await disparar('message', { data: { tipo: 'dalet-atualizar' } });
+check('ao tocar em atualizar, a versão nova assume', pulouEspera);
+const paginaAtualizada = await buscar(
+  pedido('https://dalet.example/', { mode: 'navigate' }),
+);
+check(
+  'depois de aceitar, a página nova entra e fica guardada',
+  (await paginaAtualizada!.text()) === 'página nova',
+);
+check(
+  'conferência de versão passa direto, nunca guardada',
+  (await buscar(pedido('https://dalet.example/versao.json'))) === null,
+);
 
 // Página sem internet: abre a cópia guardada.
 rede = async () => {
@@ -456,10 +507,7 @@ check(
     null,
 );
 
-// Atualização: só assume quando a tela pede; caches velhos somem.
-check('trabalhador novo espera a pessoa pedir', !pulouEspera);
-await disparar('message', { data: { tipo: 'dalet-atualizar' } });
-check('ao pedir, a versão nova assume', pulouEspera);
+// Ativação: caches velhos somem.
 cachesFalsos.set('dalet-casca-v0', new CacheFalso());
 cachesFalsos.set('outro-aplicativo', new CacheFalso());
 await disparar('activate', {});
