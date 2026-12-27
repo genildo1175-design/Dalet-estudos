@@ -11,6 +11,15 @@
  *   quer atualizar; só com o toque em "Atualizar agora" a cópia
  *   guardada sai e a página nova entra. Sem cópia guardada
  *   (primeira abertura), a página vem da rede e fica guardada.
+ *   A página guardada nunca fica sozinha: os arquivos de entrada
+ *   dela (JS/CSS com nome de versão) são guardados junto, na
+ *   mesma operação. Sem isso, uma publicação nova apagava os
+ *   arquivos da página guardada no servidor e a abertura caía
+ *   numa tela branca sem nenhum código para se recuperar
+ *   (print de Genildo, 26 dez 2026, 22:15). Se a cópia guardada
+ *   já estiver quebrada assim, a recuperação troca só a casca
+ *   pela atual e reabre — atualização calada só quando abrir
+ *   era impossível; anotações e escolhas não são tocadas.
  * - Arquivos com nome de versão (/assets/...): guardados na
  *   primeira vez que são abertos e reusados sem baixar de novo.
  *   Nada é baixado por antecipação além da casca mínima: imagem,
@@ -36,10 +45,10 @@ const CACHE_DADOS = `dalet-dados-${VERSAO}`;
 const CACHES_ATUAIS = [CACHE_CASCA, CACHE_RECURSOS, CACHE_DADOS];
 
 // Casca mínima: só o necessário para abrir sem internet. O resto
-// entra sob demanda, quando a pessoa abre cada tela.
+// entra sob demanda, quando a pessoa abre cada tela. A página
+// (/index.html) entra à parte, junto com os arquivos de entrada
+// dela — página guardada sem os arquivos dela é tela branca.
 const CASCA_MINIMA = [
-  '/',
-  '/index.html',
   '/offline.html',
   '/manifest.webmanifest',
   '/icons/dalet-192-v2.png',
@@ -54,12 +63,98 @@ const CASCA_MINIMA = [
 const TETO_RECURSOS = 400;
 const TETO_DADOS = 300;
 
+// Arquivos de entrada citados pela página (JS/CSS com nome de
+// versão). São eles que fazem a página guardada abrir de verdade.
+function arquivosDaPagina(html) {
+  return [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map((m) => m[1]);
+}
+
+// Guarda a página junto com os arquivos de entrada dela, ou não
+// guarda a página: casca pela metade é o que gerava a tela branca.
+async function guardarPaginaCompleta(resposta) {
+  const html = await resposta.clone().text();
+  const recursos = await caches.open(CACHE_RECURSOS);
+  await Promise.all(
+    arquivosDaPagina(html).map(async (url) => {
+      if (await caches.match(url)) return;
+      const arquivo = await fetch(url);
+      if (!arquivo.ok) throw new Error(`entrada indisponível: ${url}`);
+      await recursos.put(url, arquivo);
+    }),
+  );
+  const casca = await caches.open(CACHE_CASCA);
+  await casca.put('/index.html', resposta);
+}
+
+// Baixa a página atual do servidor e guarda a casca completa.
+async function baixarCascaAtual() {
+  const resposta = await fetch('/index.html', { cache: 'reload' });
+  if (!resposta.ok) throw new Error('página atual indisponível');
+  await guardarPaginaCompleta(resposta);
+}
+
+// A cópia guardada está quebrada? Quebrada é: algum arquivo de
+// entrada dela não está guardado e já não existe no servidor
+// (404 de publicação anterior). Sem internet não dá para saber —
+// e sem internet a cópia guardada é o que a pessoa tem, então
+// nada é declarado quebrado. Arquivo que ainda existe é guardado
+// na hora, completando a casca boa.
+async function cascaGuardadaQuebrada() {
+  const guardada = await caches.match('/index.html');
+  if (!guardada) return false;
+  const html = await guardada.clone().text();
+  const recursos = await caches.open(CACHE_RECURSOS);
+  for (const url of arquivosDaPagina(html)) {
+    if (await caches.match(url)) continue;
+    let arquivo;
+    try {
+      arquivo = await fetch(url);
+    } catch {
+      return false;
+    }
+    if (!arquivo.ok) return true;
+    await recursos.put(url, arquivo);
+  }
+  return false;
+}
+
+// Recuperação da instalação travada na tela branca: troca só a
+// casca (página + entrada) pela atual e reabre as telas. Cache de
+// dados, anotações e escolhas ficam como estão.
+let recuperandoCasca = false;
+
+async function reabrirTelas() {
+  const telas = await self.clients.matchAll({
+    type: 'window',
+    includeUncontrolled: true,
+  });
+  await Promise.all(
+    telas.map((tela) => tela.navigate(tela.url).catch(() => {})),
+  );
+}
+
 self.addEventListener('install', (evento) => {
   evento.waitUntil(
-    caches.open(CACHE_CASCA).then(async (cache) => {
+    (async () => {
+      const cache = await caches.open(CACHE_CASCA);
       // Um por um: se um item falhar, os outros ainda entram.
       await Promise.allSettled(CASCA_MINIMA.map((url) => cache.add(url)));
-    }),
+      const tinhaPaginaGuardada = Boolean(await caches.match('/index.html'));
+      if (!tinhaPaginaGuardada) {
+        // Primeira instalação: guarda a casca completa e assume.
+        await baixarCascaAtual().catch(() => {});
+        await self.skipWaiting();
+      } else if (await cascaGuardadaQuebrada()) {
+        // Instalação travada na tela branca: a página guardada
+        // não abre mais. Recupera a casca e reabre, sem tocar
+        // em anotações, escolhas ou dados guardados.
+        recuperandoCasca = true;
+        await baixarCascaAtual().catch(() => {});
+        await self.skipWaiting();
+      }
+      // Casca boa guardada: trabalhador novo espera a pessoa
+      // tocar em "Atualizar", como sempre — nada calado.
+    })(),
   );
 });
 
@@ -73,6 +168,10 @@ self.addEventListener('activate', (evento) => {
           .map((nome) => caches.delete(nome)),
       );
       await self.clients.claim();
+      if (recuperandoCasca) {
+        recuperandoCasca = false;
+        await reabrirTelas();
+      }
     })(),
   );
 });
@@ -120,7 +219,9 @@ async function pagina(evento) {
   try {
     const resposta = await fetch(evento.request);
     if (resposta.ok) {
-      evento.waitUntil(guardar(CACHE_CASCA, '/index.html', resposta, 20));
+      // Guarda a casca completa (página + entrada), nunca a
+      // página sozinha.
+      evento.waitUntil(guardarPaginaCompleta(resposta.clone()).catch(() => {}));
     }
     return resposta;
   } catch {
@@ -173,6 +274,44 @@ async function guardadoPrimeiro(evento, atualizarPorTras, cacheNome = CACHE_RECU
   return new Response('', { status: 504 });
 }
 
+// Arquivo com nome de versão: guardado uma vez, reusado sem rede.
+// Se não está guardado e o servidor responde 404, a página que
+// pediu é de uma publicação anterior e não abre mais (tela
+// branca): a casca guardada sai, a atual entra e as telas
+// reabrem. No máximo uma recuperação por minuto, para nunca
+// entrar em laço se o servidor estiver quebrado. Anotações,
+// escolhas e dados guardados não são tocados.
+async function arquivoComVersao(evento) {
+  const guardado = await caches.match(evento.request, { ignoreVary: true });
+  if (guardado) return guardado;
+  let resposta;
+  try {
+    resposta = await fetch(evento.request);
+  } catch {
+    return new Response('', { status: 504 });
+  }
+  if (resposta.ok) {
+    evento.waitUntil(guardar(CACHE_RECURSOS, evento.request, resposta, TETO_RECURSOS));
+    return resposta;
+  }
+  if (resposta.status === 404) {
+    evento.waitUntil(
+      (async () => {
+        const casca = await caches.open(CACHE_CASCA);
+        const marca = await casca.match('/dalet-recuperacao');
+        const ultima = marca ? Number(await marca.text()) : 0;
+        if (Date.now() - ultima < 60_000) return;
+        await casca.put('/dalet-recuperacao', new Response(String(Date.now())));
+        await casca.delete('/');
+        await casca.delete('/index.html');
+        await baixarCascaAtual().catch(() => {});
+        await reabrirTelas();
+      })(),
+    );
+  }
+  return resposta;
+}
+
 self.addEventListener('fetch', (evento) => {
   const pedido = evento.request;
   if (pedido.method !== 'GET') return;
@@ -214,7 +353,7 @@ self.addEventListener('fetch', (evento) => {
 
   // Arquivos com nome de versão: uma vez guardados, não baixam de novo.
   if (url.pathname.startsWith('/assets/')) {
-    evento.respondWith(guardadoPrimeiro(evento, false));
+    evento.respondWith(arquivoComVersao(evento));
     return;
   }
 

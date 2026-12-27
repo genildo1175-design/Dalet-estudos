@@ -38,6 +38,66 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Rede de segurança da abertura (26 dez 2026): se o arquivo de
+         entrada não carregar (página guardada de publicação anterior
+         cujos arquivos já saíram do servidor), nenhum código do
+         aplicativo roda e a tela ficava branca sem saída. Este aviso
+         mora na própria página: aparece só se nada abrir em 9
+         segundos, e o botão limpa só os caches do Dalet — anotações
+         e escolhas guardadas neste aparelho não são tocadas. -->
+    <script>
+      (function () {
+        var aviso = null;
+        var vigia = setInterval(function () {
+          var raiz = document.getElementById('root');
+          if (raiz && raiz.children.length > 0) {
+            clearInterval(vigia);
+            if (aviso) aviso.remove();
+          }
+        }, 500);
+        setTimeout(function () {
+          var raiz = document.getElementById('root');
+          if (!raiz || raiz.children.length > 0) return;
+          aviso = document.createElement('div');
+          aviso.setAttribute('role', 'alert');
+          aviso.style.cssText =
+            'position:fixed;inset:auto 12px 96px 12px;max-width:360px;margin:0 auto;' +
+            'background:#fffdf6;color:#26301f;border:1px solid #d8d2bd;border-radius:16px;' +
+            'padding:16px;font:15px/1.45 system-ui,sans-serif;box-shadow:0 8px 28px rgba(38,48,31,.18);z-index:99';
+          aviso.innerHTML =
+            '<strong style="display:block;white-space:nowrap">O Dalet não conseguiu abrir</strong>' +
+            'Suas anotações e escolhas ficam guardadas. Toque para tentar de novo.' +
+            '<button type="button" style="display:block;width:100%;min-height:44px;margin-top:12px;' +
+            'border:0;border-radius:999px;background:#2c3b24;color:#f7f3e3;font:600 15px system-ui,sans-serif">' +
+            'Tentar de novo</button>';
+          aviso.querySelector('button').addEventListener('click', function () {
+            var limpar = [];
+            if ('caches' in window) {
+              limpar.push(
+                caches.keys().then(function (nomes) {
+                  return Promise.all(
+                    nomes
+                      .filter(function (nome) { return nome.indexOf('dalet-') === 0; })
+                      .map(function (nome) { return caches.delete(nome); }),
+                  );
+                }),
+              );
+            }
+            if ('serviceWorker' in navigator) {
+              limpar.push(
+                navigator.serviceWorker.getRegistrations().then(function (registros) {
+                  return Promise.all(
+                    registros.map(function (registro) { return registro.unregister(); }),
+                  );
+                }),
+              );
+            }
+            Promise.allSettled(limpar).then(function () { location.reload(); });
+          });
+          document.body.appendChild(aviso);
+        }, 9000);
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
