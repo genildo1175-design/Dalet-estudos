@@ -3,19 +3,14 @@ import App from './App.tsx';
 import {AvisosInstalavel, registrarInstalavel} from './instalavel.tsx';
 import './index.css';
 
-// Depois de uma publicação, uma página aberta há tempos pode pedir
-// um pedaço preguiçoso (chunk) da versão anterior, que já não
-// existe no servidor — a leitura então “não monta”. Ao detectar
-// essa falha de carregamento, recarrega uma vez para pegar a
-// versão atual; a trava por tempo evita laço de recarregamento.
+// Quem adiou a atualização pode abrir uma tela nunca aberta cuja
+// parte preguiçosa (chunk) da versão guardada já não existe no
+// servidor. Em vez de recarregar calado ou quebrar a leitura,
+// mostra o aviso de atualização para a pessoa decidir (26 dez
+// 2026: atualizar nunca é forçado).
 window.addEventListener('vite:preloadError', (evento) => {
-  const chave = 'dalet-recarregou-por-chunk';
-  const ultima = Number(sessionStorage.getItem(chave) ?? 0);
-  if (Date.now() - ultima > 30_000) {
-    evento.preventDefault();
-    sessionStorage.setItem(chave, String(Date.now()));
-    window.location.reload();
-  }
+  evento.preventDefault();
+  window.dispatchEvent(new Event('dalet-nova-versao'));
 });
 
 createRoot(document.getElementById('root')!).render(

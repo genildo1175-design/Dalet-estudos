@@ -13,7 +13,9 @@ import { useEffect, useState } from 'react';
  */
 
 const CHAVE_NAO_INSTALAR = 'dalet-nao-instalar-v1';
+const CHAVE_DEPOIS = 'dalet-depois-v1';
 const EVENTO_NOVA_VERSAO = 'dalet-nova-versao';
+const SITE_OFICIAL = 'https://dalet-estudos.vercel.app';
 
 interface PedidoInstalar extends Event {
   prompt: () => Promise<void>;
@@ -21,22 +23,19 @@ interface PedidoInstalar extends Event {
 }
 
 let registroAtual: ServiceWorkerRegistration | null = null;
-let atualizacaoPedida = false;
 
 export function registrarInstalavel() {
   if (!import.meta.env.PROD) return;
   if (!('serviceWorker' in navigator)) return;
-
-  // Só recarrega depois que a pessoa tocou em "Atualizar agora".
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (atualizacaoPedida) window.location.reload();
-  });
 
   const registrar = () => {
     navigator.serviceWorker
       .register('/sw.js', { scope: '/' })
       .then((registro) => {
         registroAtual = registro;
+        // Ao abrir, pergunta ao servidor se há trabalhador novo,
+        // sem esperar o navegador lembrar sozinho.
+        registro.update().catch(() => {});
         const avisar = () => window.dispatchEvent(new Event(EVENTO_NOVA_VERSAO));
         if (registro.waiting && navigator.serviceWorker.controller) avisar();
         registro.addEventListener('updatefound', () => {
@@ -59,25 +58,56 @@ export function registrarInstalavel() {
 }
 
 function jaInstalado(): boolean {
-  return (
-    window.matchMedia('(display-mode: standalone)').matches ||
-    (navigator as { standalone?: boolean }).standalone === true
-  );
+  return window.matchMedia('(display-mode: standalone)').matches;
 }
 
 export function AvisosInstalavel() {
   const [semInternet, setSemInternet] = useState(() => !navigator.onLine);
   const [avisoSemInternetFechado, setAvisoSemInternetFechado] = useState(false);
   const [pedidoInstalar, setPedidoInstalar] = useState<PedidoInstalar | null>(null);
-  const [novaVersao, setNovaVersao] = useState(false);
-  const [novaVersaoDepois, setNovaVersaoDepois] = useState(false);
+  const [novaVersao, setNovaVersao] = useState<string | null>(null);
+
+
+  // Compara a versão desta cópia (meta dalet-versao, gravada na
+  // publicação) com a versão do site. Vale no PC instalado e no
+  // pacote do pendrive: fora do site oficial, a conferência vai
+  // ao endereço oficial. Sem internet, nada é perguntado e o
+  // Dalet abre como está. "Depois" fica guardado neste aparelho
+  // e vale só para esta abertura: na próxima abertura com
+  // internet, pergunta de novo, sem forçar nunca.
+  const conferirVersao = () => {
+    const minha = document.querySelector<HTMLMetaElement>('meta[name=dalet-versao]')?.content;
+    if (!navigator.onLine || !minha) return;
+    fetch(
+      window.location.origin === SITE_OFICIAL
+        ? '/versao.json'
+        : `${SITE_OFICIAL}/versao.json`,
+      {
+      cache: 'no-store',
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((dados: { versao?: string } | null) => {
+        const doSite = dados?.versao;
+        if (!doSite || doSite === minha) {
+          localStorage.removeItem(CHAVE_DEPOIS);
+          return;
+        }
+        if (sessionStorage.getItem(CHAVE_DEPOIS) !== doSite) {
+          setNovaVersao(doSite);
+        }
+      })
+      .catch(() => {});
+  };
 
   useEffect(() => {
     const caiu = () => {
       setSemInternet(true);
       setAvisoSemInternetFechado(false);
     };
-    const voltou = () => setSemInternet(false);
+    const voltou = () => {
+      setSemInternet(false);
+      conferirVersao();
+    };
     const oferecerInstalar = (evento: Event) => {
       evento.preventDefault();
       if (jaInstalado()) return;
@@ -88,12 +118,13 @@ export function AvisosInstalavel() {
       }
       setPedidoInstalar(evento as PedidoInstalar);
     };
-    const versaoPronta = () => setNovaVersao(true);
+    const versaoPronta = () => setNovaVersao((atual) => atual ?? 'pronta');
 
     window.addEventListener('offline', caiu);
     window.addEventListener('online', voltou);
     window.addEventListener('beforeinstallprompt', oferecerInstalar);
     window.addEventListener(EVENTO_NOVA_VERSAO, versaoPronta);
+    conferirVersao();
     return () => {
       window.removeEventListener('offline', caiu);
       window.removeEventListener('online', voltou);
@@ -106,7 +137,6 @@ export function AvisosInstalavel() {
     if (!pedidoInstalar) return;
     setPedidoInstalar(null);
     await pedidoInstalar.prompt();
-    await pedidoInstalar.userChoice.catch(() => undefined);
   };
 
   const naoInstalar = () => {
@@ -119,37 +149,50 @@ export function AvisosInstalavel() {
   };
 
   const atualizar = () => {
-    atualizacaoPedida = true;
-    registroAtual?.waiting?.postMessage({ tipo: 'dalet-atualizar' });
-    // Se por algum motivo não houver trabalhador esperando, recarrega
-    // direto: a página nova vem da rede (rede primeiro).
-    if (!registroAtual?.waiting) window.location.reload();
+    // Cópia fora do site (pacote do pendrive): o navegador não
+    // pode reescrever os arquivos do pendrive, então abre a
+    // versão atualizada no site oficial. A cópia do pendrive
+    // continua como está, para usar sem internet.
+    if (window.location.origin !== SITE_OFICIAL) {
+      window.open(SITE_OFICIAL, '_blank');
+      setNovaVersao(null);
+      return;
+    }
+    (registroAtual?.waiting ?? navigator.serviceWorker?.controller)?.postMessage(
+      { tipo: 'dalet-atualizar' },
+    );
+    window.setTimeout(() => window.location.reload(), 1200);
+  };
+
+  const depois = () => {
+    localStorage.setItem(CHAVE_DEPOIS, `${novaVersao}:${Date.now()}`);
+    sessionStorage.setItem(CHAVE_DEPOIS, novaVersao ?? '');
+    setNovaVersao(null);
   };
 
   const mostrarSemInternet = semInternet && !avisoSemInternetFechado;
-  const mostrarNovaVersao = novaVersao && !novaVersaoDepois && !semInternet;
+  const mostrarNovaVersao = novaVersao !== null && !semInternet;
   const mostrarInstalar = pedidoInstalar !== null && !semInternet;
   if (!mostrarSemInternet && !mostrarNovaVersao && !mostrarInstalar) return null;
 
   const caixa =
-    'pointer-events-auto flex max-w-[calc(100vw-16px)] items-center gap-3 rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 py-3 text-left text-sm text-[var(--dalet-ink)] shadow-lg';
+    'pointer-events-auto flex max-w-[calc(100vw-16px)] items-center gap-3 rounded-2xl border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 py-3 text-sm text-[var(--dalet-ink)]';
   const botaoPrincipal =
-    'shrink-0 rounded-full bg-[var(--dalet-olive-900)] px-4 py-2 font-semibold text-[var(--dalet-on-dark)]';
-  const botaoDiscreto = 'shrink-0 rounded-full px-2 py-2 text-[var(--dalet-ink-muted)]';
+    'rounded-full bg-[var(--dalet-olive-900)] px-3 py-2 font-semibold text-[var(--dalet-on-dark)]';
+  const botaoDiscreto = 'rounded-full px-2 py-2 text-[var(--dalet-ink-muted)]';
 
   return (
-    <div className="pointer-events-none fixed bottom-24 left-1/2 z-[60] flex w-max max-w-full -translate-x-1/2 flex-col items-center gap-2 lg:bottom-8">
+    <div className="pointer-events-none fixed bottom-24 left-1/2 z-[60] flex w-max -translate-x-1/2 flex-col items-center gap-2 lg:bottom-8">
       {mostrarSemInternet && (
-        <div className={caixa} role="status">
-          <p className="m-0 leading-snug">
+        <div className={caixa}>
+          <p>
             <strong>Sem internet agora.</strong> O que você já abriu neste
-            aparelho continua disponível. Texto novo, busca e IA precisam de
-            internet.
+            aparelho continua. Texto novo, busca e IA precisam de internet.
           </p>
           <button
-            type="button"
+           
             className={botaoDiscreto}
-            aria-label="Fechar aviso de sem internet"
+           
             onClick={() => setAvisoSemInternetFechado(true)}
           >
             Fechar
@@ -157,33 +200,33 @@ export function AvisosInstalavel() {
         </div>
       )}
       {mostrarNovaVersao && (
-        <div className={caixa} role="status">
-          <p className="m-0 leading-snug">
-            <strong>Versão nova do Dalet pronta.</strong> Suas anotações e
-            escolhas ficam como estão.
+        <div className={caixa}>
+          <p>
+            <strong>Tem atualização do Dalet.</strong> Quer atualizar agora?
+            Suas anotações e escolhas ficam como estão.
           </p>
-          <button type="button" className={botaoPrincipal} onClick={atualizar}>
+          <button className={botaoPrincipal} onClick={atualizar}>
             Atualizar agora
           </button>
           <button
-            type="button"
+           
             className={botaoDiscreto}
-            onClick={() => setNovaVersaoDepois(true)}
+            onClick={depois}
           >
             Depois
           </button>
         </div>
       )}
       {mostrarInstalar && (
-        <div className={caixa} role="status">
-          <p className="m-0 leading-snug">
+        <div className={caixa}>
+          <p>
             <strong>Instalar o Dalet neste aparelho?</strong> Abre pelo ícone,
-            em tela cheia, e o que você abrir funciona sem internet.
+            em tela cheia, e o já aberto funciona sem internet.
           </p>
-          <button type="button" className={botaoPrincipal} onClick={instalar}>
+          <button className={botaoPrincipal} onClick={instalar}>
             Instalar
           </button>
-          <button type="button" className={botaoDiscreto} onClick={naoInstalar}>
+          <button className={botaoDiscreto} onClick={naoInstalar}>
             Agora não
           </button>
         </div>

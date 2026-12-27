@@ -5,9 +5,12 @@
  *
  * Estratégias, pensando em celular fraco e em nunca prender a
  * pessoa numa versão velha:
- * - Página (navegação): rede primeiro; sem rede, a cópia guardada
- *   da página inicial abre o aplicativo. Versão nova publicada
- *   entra na próxima abertura com internet.
+ * - Página (navegação): a cópia guardada abre o aplicativo, para
+ *   a versão nova nunca entrar calada. Ao abrir com internet, a
+ *   tela confere a versão do site (versao.json) e pergunta se
+ *   quer atualizar; só com o toque em "Atualizar agora" a cópia
+ *   guardada sai e a página nova entra. Sem cópia guardada
+ *   (primeira abertura), a página vem da rede e fica guardada.
  * - Arquivos com nome de versão (/assets/...): guardados na
  *   primeira vez que são abertos e reusados sem baixar de novo.
  *   Nada é baixado por antecipação além da casca mínima: imagem,
@@ -74,10 +77,20 @@ self.addEventListener('activate', (evento) => {
   );
 });
 
-// A tela pede a atualização quando a pessoa toca em "Atualizar agora".
+// A tela pede a atualização quando a pessoa toca em "Atualizar
+// agora": a cópia guardada da página sai (o resto — telas já
+// abertas, capítulos, músicas — fica) e a próxima abertura busca
+// a página nova na rede.
 self.addEventListener('message', (evento) => {
   if (evento.data && evento.data.tipo === 'dalet-atualizar') {
-    self.skipWaiting();
+    evento.waitUntil(
+      (async () => {
+        const cache = await caches.open(CACHE_CASCA);
+        await cache.delete('/');
+        await cache.delete('/index.html');
+        await self.skipWaiting();
+      })(),
+    );
   }
 });
 
@@ -99,6 +112,11 @@ async function guardar(cacheNome, pedido, resposta, teto) {
 }
 
 async function pagina(evento) {
+  // Cópia guardada primeiro: abrir nunca troca a versão sem a
+  // pessoa tocar em "Atualizar agora" (a tela pergunta ao abrir
+  // com internet, conferindo versao.json).
+  const casca = await caches.match('/index.html');
+  if (casca) return casca;
   try {
     const resposta = await fetch(evento.request);
     if (resposta.ok) {
@@ -106,8 +124,6 @@ async function pagina(evento) {
     }
     return resposta;
   } catch {
-    const casca = await caches.match('/index.html');
-    if (casca) return casca;
     const aviso = await caches.match('/offline.html');
     if (aviso) return aviso;
     return new Response('Sem internet e nada guardado neste aparelho ainda.', {
@@ -172,6 +188,10 @@ self.addEventListener('fetch', (evento) => {
 
   // IA e serviços do servidor: só com internet, nunca guardados.
   if (mesmoSite && url.pathname.startsWith('/api/')) return;
+
+  // Conferência de versão: sempre da rede, nunca guardada, para
+  // a pergunta de atualização ser sobre a versão de verdade.
+  if (mesmoSite && url.pathname === '/versao.json') return;
 
   // Texto bíblico já aberto: guardado na hora, rede só atualiza
   // por trás. Demais dados: rede primeiro, cópia sem internet.

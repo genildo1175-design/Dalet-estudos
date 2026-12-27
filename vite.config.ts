@@ -1,13 +1,68 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, type Plugin} from 'vite';
+import {createHash} from 'node:crypto';
+import {readdirSync, readFileSync, statSync} from 'node:fs';
+
+
+// Versão do aplicativo por conteúdo (26 dez 2026): cada publicação
+// gera um código curto a partir dos arquivos gerados e dos arquivos
+// públicos. O código vai na página (meta dalet-versao) e num
+// versao.json ao lado. Ao abrir, o Dalet compara o código dele com
+// o do site: se forem diferentes, pergunta se quer atualizar — no
+// PC instalado e no pacote do pendrive, sem atualizar calado.
+// Mesmo conteúdo gera o mesmo código, então pacote copiado da
+// mesma publicação não pede atualização à toa.
+function versaoDalet(): Plugin {
+  const codigo = (arquivos: string[]) => {
+    const hash = createHash('sha256');
+    for (const nome of arquivos.filter((n) => n !== 'index.html' && n !== 'versao.json').sort()) {
+      hash.update(nome);
+    }
+    const andar = (pasta: string) => {
+      for (const item of readdirSync(pasta).sort()) {
+        const caminho = path.join(pasta, item);
+        if (statSync(caminho).isDirectory()) andar(caminho);
+        else {
+          hash.update(caminho);
+          hash.update(readFileSync(caminho));
+        }
+      }
+    };
+    andar(path.resolve(__dirname, 'public'));
+    return hash.digest('hex').slice(0, 16);
+  };
+  return {
+    name: 'versao-dalet',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, ctx) {
+        if (!ctx.bundle) return html;
+        const versao = codigo(Object.keys(ctx.bundle));
+        return html.replace(
+          '</head>',
+          `<meta name="dalet-versao" content="${versao}" /></head>`,
+        );
+      },
+    },
+    generateBundle(_opcoes, bundle) {
+      const versao = codigo(Object.keys(bundle));
+      this.emitFile({
+        type: 'asset',
+        fileName: 'versao.json',
+        source: JSON.stringify({versao}),
+      });
+    },
+  };
+}
 
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
       tailwindcss(),
+      versaoDalet(),
     ],
     resolve: {
       alias: {
