@@ -349,9 +349,6 @@ check(
     moduleSource.includes("displayPrefs.textAlignment === 'justificado'") &&
     moduleSource.includes('max-w-none px-2 sm:px-3 lg:px-4') &&
     moduleSource.includes(
-      "displayPrefs.textAlignment === 'centralizado'",
-    ) &&
-    moduleSource.includes(
       "'mx-auto max-w-[800px] px-4 sm:px-6 lg:px-0'",
     ),
 );
@@ -371,13 +368,32 @@ check(
     verseList.includes("pl-[30px] sm:pl-[34px]"),
 );
 check(
-  'esquerda agrupa à esquerda e direita à direita, sem coluna no meio',
-  moduleSource.includes("'mr-auto ml-0 max-w-[800px]") &&
+  'esquerda em coluna centrada com linhas à esquerda; direita à direita',
+  // 26 dez 2026: Genildo escolheu a imagem do bloco centralizado
+  // com linhas encostadas à esquerda. A coluna é a mesma do
+  // centralizado (mx-auto, margens iguais); o que muda é só o
+  // textAlign das linhas. Direita continua agrupada à direita.
+  !moduleSource.includes("'mr-auto ml-0 max-w-[800px]") &&
+    moduleSource.includes(
+      "'mx-auto max-w-[800px] px-4 sm:px-6 lg:px-0'",
+    ) &&
     moduleSource.includes("'ml-auto mr-0 max-w-[800px]") &&
     verseList.includes("textAlignment === 'direita' ? 'flex-row-reverse '") &&
     verseList.includes("'justify'") &&
     verseList.includes("'right'") &&
-    verseList.includes("'left'"),
+    verseList.includes("'left'") &&
+    sanitizeReaderDisplayPrefs({ textAlignment: 'esquerda' })
+      .textAlignment === 'esquerda',
+);
+persistReaderDisplayPrefs({
+  ...DEFAULT_READER_DISPLAY_PREFS,
+  textAlignment: 'esquerda',
+  textWide: true,
+});
+check(
+  'esquerda com texto amplo relida igual ao fechar e reabrir',
+  loadReaderDisplayPrefs().textAlignment === 'esquerda' &&
+    loadReaderDisplayPrefs().textWide === true,
 );
 persistReaderDisplayPrefs({
   ...DEFAULT_READER_DISPLAY_PREFS,
