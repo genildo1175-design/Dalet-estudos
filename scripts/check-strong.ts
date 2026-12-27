@@ -7,6 +7,7 @@
  * "ficha não encontrada" — ausência real e falha são resultados
  * diferentes, e falha não fica guardada no cache.
  */
+import { readFileSync } from 'node:fs';
 import { createDataPortal } from '../src/dalet/core/dataPortal';
 import {
   createStrongService,
@@ -194,6 +195,21 @@ async function main() {
       'contagem de ocorrências vem do dono',
       counts.status === 'ok' && counts.data.H7225 === 51,
     );
+  }
+
+  // Página única do verbete (26 dez 2026): sem painel sobre a lista.
+  {
+    const modulo = readFileSync('src/dalet/modules/DicionarioStrongModule.tsx', 'utf8');
+    const pagina = readFileSync('src/dalet/components/StrongEntryDetailView.tsx', 'utf8');
+    const registro = readFileSync('src/dalet/core/modulesRegistry.ts', 'utf8');
+    check('verbete sem folha/painel sobre a lista', !modulo.includes('DaletBottomSheet'));
+    check('código selecionado abre só a página do verbete', modulo.includes('if (selectedCode)'));
+    check('página enciclopédia com seções do sumário', pagina.includes('SumarioRevista') && pagina.includes('strong-verbete-ocorrencias'));
+    check('ocorrências reais do interlinear por código', pagina.includes("strong_number: `eq.${entry.code}`"));
+    check('navegação editorial com retorno exato', pagina.includes('NavegacaoEditorialRevista'));
+    check('anterior e próximo do verbete', pagina.includes('prevCode') && pagina.includes('nextCode'));
+    check('três artes distintas sem repetir na página', pagina.includes('[0, 2, 4]'));
+    check('Strong classificado só no Modo Estudo', /id: 'dicionario-strong',[\s\S]*?modos: \['estudo'\]/.test(registro));
   }
 
   console.log(`\nStrong com dono único: ${passed} verificações aprovadas.`);
