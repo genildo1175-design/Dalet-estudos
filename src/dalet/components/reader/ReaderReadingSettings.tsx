@@ -395,7 +395,7 @@ export function ReaderReadingSettings({
           <div
             role="group"
             aria-label="Alinhamento do texto bíblico"
-            className="mt-1.5 grid grid-cols-3 gap-1.5"
+            className="mt-1.5 grid grid-cols-4 gap-1"
           >
             {READER_ALIGNMENT_OPTIONS.map((option) => {
               const active = prefs.textAlignment === option.id;
@@ -407,7 +407,7 @@ export function ReaderReadingSettings({
                     onChangePrefs({ textAlignment: option.id })
                   }
                   aria-pressed={active}
-                  className={`min-h-11 min-w-0 whitespace-nowrap rounded-lg border px-1 text-[13px] tracking-tight leading-tight transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                  className={`min-h-11 min-w-0 whitespace-nowrap rounded-lg border px-0.5 text-[11px] tracking-tight leading-tight transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
                     active
                       ? 'border-[var(--dalet-wine)] font-semibold text-[var(--dalet-wine)] ring-1 ring-[var(--dalet-wine)]'
                       : 'border-[var(--dalet-border-strong)] text-[var(--dalet-ink)] hover:border-[var(--dalet-wine)]'

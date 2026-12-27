@@ -1023,9 +1023,11 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
   const textAlign =
     textAlignment === 'justificado'
       ? 'justify'
-      : textAlignment === 'direita'
-        ? 'right'
-        : 'left';
+      : textAlignment === 'centralizado'
+        ? 'center'
+        : textAlignment === 'direita'
+          ? 'right'
+          : 'left';
   // Subtítulo: no justificado fica à esquerda, alinhado ao
   // início do texto (justificar título curto não faz sentido);
   // nos demais acompanha o alinhamento escolhido.
@@ -1048,7 +1050,9 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                 ? 'text-[var(--dalet-reader-text)]'
                 : 'text-[var(--dalet-reader-heading)]'
             } ${
-              textAlignment === 'direita'
+              textAlignment === 'centralizado'
+                ? 'px-1'
+                : textAlignment === 'direita'
                   ? textWide
                     ? 'pl-1 pr-[30px] sm:pr-[34px]'
                     : 'pl-1 pr-[46px] sm:pr-[54px]'

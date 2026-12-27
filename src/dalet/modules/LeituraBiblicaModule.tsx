@@ -2985,7 +2985,9 @@ export default function LeituraBiblicaModule({
                 ? 'mx-auto max-w-[1080px] px-4 sm:px-6 lg:px-4'
                 : displayPrefs.textAlignment === 'direita'
                   ? 'ml-auto mr-0 max-w-[800px] px-4 sm:px-6 lg:px-0'
-                  : 'mr-auto ml-0 max-w-[800px] px-4 sm:px-6 lg:px-0'
+                  : displayPrefs.textAlignment === 'centralizado'
+                    ? 'mx-auto max-w-[800px] px-4 sm:px-6 lg:px-0'
+                    : 'mr-auto ml-0 max-w-[800px] px-4 sm:px-6 lg:px-0'
         }`}
         style={
           {

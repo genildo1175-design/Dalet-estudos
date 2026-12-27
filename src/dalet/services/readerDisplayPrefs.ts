@@ -53,7 +53,11 @@ export type ReaderHeadingFontFamily =
   | ReaderFontFamily
   | ReaderHandwritingFontFamily;
 /** Alinhamento do texto bíblico (menu Aa). */
-export type ReaderTextAlignment = 'esquerda' | 'justificado' | 'direita';
+export type ReaderTextAlignment =
+  | 'esquerda'
+  | 'centralizado'
+  | 'justificado'
+  | 'direita';
 
 export interface ReaderDisplayPrefs {
   /** Texto de uma cor só: desliga a pintura das palavras ligadas. */
@@ -76,16 +80,17 @@ export interface ReaderDisplayPrefs {
   headingColor: ReaderTextColorId;
   /**
    * Alinhamento do texto bíblico. 'esquerda' é o de sempre;
-   * 'justificado' (trocou o 'centralizado' a pedido de Genildo
-   * em 17 dez 2026) também alarga a coluna para quase toda a
-   * largura, com margens mínimas, como ele pediu antes.
+   * 'centralizado' voltou em 26 dez 2026 a pedido de Genildo,
+   * ao lado de esquerda, justificado e direita: texto no centro,
+   * coluna centrada e margens iguais dos dois lados. O
+   * 'justificado' alarga a coluna para quase toda a largura.
    */
   textAlignment: ReaderTextAlignment;
   /**
    * Texto amplo (26 dez 2026): margem bem pequena, texto ocupando
    * quase toda a tela e número do versículo perto do texto.
    * Interruptor próprio, separado do alinhamento, para valer com
-   * esquerda, justificado ou direita sem duplicar opção.
+   * qualquer alinhamento sem duplicar opção.
    * Desligado por padrão; a escolha fica salva neste aparelho.
    */
   textWide: boolean;
@@ -510,6 +515,7 @@ export const READER_ALIGNMENT_OPTIONS: {
   label: string;
 }[] = [
   { id: 'esquerda', label: 'Esquerda' },
+  { id: 'centralizado', label: 'Centralizado' },
   { id: 'justificado', label: 'Justificado' },
   { id: 'direita', label: 'Direita' },
 ];
@@ -574,16 +580,14 @@ export function sanitizeReaderDisplayPrefs(raw: unknown): ReaderDisplayPrefs {
     )
       ? (value.headingColor as ReaderTextColorId)
       : DEFAULT_READER_DISPLAY_PREFS.headingColor,
-    // Migração sem perder a escolha: quem tinha 'centralizado'
-    // salvo passa para 'justificado', a opção que o substituiu.
+    // 'centralizado' voltou a ser opção válida (26 dez 2026):
+    // quem o tinha salvo volta a vê-lo; inválido volta à esquerda.
     textAlignment:
-      (value.textAlignment as string) === 'centralizado'
-        ? 'justificado'
-        : READER_ALIGNMENT_OPTIONS.some(
-              (item) => item.id === value.textAlignment,
-            )
-          ? (value.textAlignment as ReaderTextAlignment)
-          : DEFAULT_READER_DISPLAY_PREFS.textAlignment,
+      READER_ALIGNMENT_OPTIONS.some(
+        (item) => item.id === value.textAlignment,
+      )
+        ? (value.textAlignment as ReaderTextAlignment)
+        : DEFAULT_READER_DISPLAY_PREFS.textAlignment,
     textWide: value.textWide === true,
     verseSpacingPercent: normalizeReaderSpacingPercent(
       value.verseSpacingPercent,
