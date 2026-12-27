@@ -1,6 +1,7 @@
 import { abrirCentroPalavra, abrirPorId, abrirStrong, normalizarBookIdCanonico } from '../core/destinos';
 import { reconhecerIdNomeNoTexto } from '../nomes/nomesIndiceLeve';
 import { radioLigada } from '../player/radioDalet';
+import { classeAcimaDaRadio, useRadioLigada } from '../player/useRadioLigada';
 import { ASSISTANT_PREFILL_KEY } from '../assistant/contracts';
 import {
   lazy,
@@ -681,6 +682,7 @@ export default function LeituraBiblicaModule({
   // para uma referência em outro lugar do texto: o botão de
   // retorno devolve livro, capítulo, versículo em foco e
   // rolagem, sem perder onde estava (21 dez 2026).
+  const radioTocando = useRadioLigada();
   const [retornoNomeVerbete, setRetornoNomeVerbete] = useState<{
     bookId: string;
     bookName: string;
@@ -3774,7 +3776,7 @@ export default function LeituraBiblicaModule({
       )}
 
       {retornoNomeVerbete && !nomeVerbeteAbertoId && (
-        <div className="fixed bottom-24 right-4 z-[130] flex items-center gap-1 rounded-full border border-[#C69B3A] bg-[#14100A] p-1 shadow-xl lg:bottom-8 print:hidden">
+        <div className={`fixed right-4 z-[130] flex items-center gap-1 rounded-full border border-[#C69B3A] bg-[#14100A] p-1 shadow-xl print:hidden ${classeAcimaDaRadio(radioTocando)}`}>
           <button
             type="button"
             onClick={voltarAoPontoDoNome}
