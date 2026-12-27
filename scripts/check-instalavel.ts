@@ -253,9 +253,9 @@ check(
 );
 check(
   'aviso sem internet honesto: o aberto continua, o novo precisa de internet',
-  instalavel.includes('Sem internet agora.') &&
-    instalavel.includes('já abriu neste') &&
-    instalavel.includes('Texto novo, busca e IA precisam de'),
+  instalavel.includes('Sem internet agora') &&
+    instalavel.includes('O já aberto continua') &&
+    instalavel.includes('busca e IA precisam de internet'),
 );
 check(
   'instalar oferecido só quando o navegador oferece, escolha guardada',
@@ -265,18 +265,28 @@ check(
 );
 check(
   'versão nova só assume quando a pessoa toca em atualizar',
-  instalavel.includes('Atualizar agora') &&
+  instalavel.includes('>\n            Atualizar\n') &&
     instalavel.includes('dalet-atualizar') &&
     instalavel.includes('dalet-depois-v1'),
 );
 check(
   'ao abrir confere a versão do site e pergunta, sem forçar',
-  instalavel.includes('Tem atualização do Dalet.') &&
+  instalavel.includes('Atualização disponível') &&
     instalavel.includes('Quer atualizar agora?') &&
     instalavel.includes("meta[name=dalet-versao]") &&
     instalavel.includes('/versao.json') &&
     instalavel.includes("cache: 'no-store'") &&
     instalavel.includes('registro.update()'),
+);
+check(
+  'aviso curto e responsivo: largura contida, título numa linha e botões lado a lado',
+  instalavel.includes('inset-x-3') &&
+    instalavel.includes('max-w-sm') &&
+    instalavel.includes('grid-cols-2') &&
+    instalavel.includes('[&_strong]:whitespace-nowrap') &&
+    instalavel.includes('min-h-11 whitespace-nowrap') &&
+    instalavel.includes('aria-live="polite"') &&
+    !instalavel.includes('w-max'),
 );
 check(
   'Depois fica guardado e vale só para esta abertura',
