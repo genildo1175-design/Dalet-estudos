@@ -204,7 +204,8 @@ async function main() {
     const registro = readFileSync('src/dalet/core/modulesRegistry.ts', 'utf8');
     check('verbete sem folha/painel sobre a lista', !modulo.includes('DaletBottomSheet'));
     check('código selecionado abre só a página do verbete', modulo.includes('if (selectedCode)'));
-    check('página enciclopédia com seções do sumário', pagina.includes('SumarioRevista') && pagina.includes('strong-verbete-ocorrencias'));
+    check('página enciclopédia com seções do sumário', pagina.includes('SECOES') && pagina.includes('strong-verbete-ocorrencias'));
+    check('um sumário só no verbete, sem segunda barra', !pagina.includes('SumarioRevista') && pagina.includes('CabecalhoRevista'));
     check('ocorrências reais do interlinear por código', pagina.includes("strong_number: `eq.${entry.code}`"));
     check('navegação editorial com retorno exato', pagina.includes('NavegacaoEditorialRevista'));
     check('anterior e próximo do verbete', pagina.includes('prevCode') && pagina.includes('nextCode'));
