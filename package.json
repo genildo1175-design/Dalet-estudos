@@ -63,7 +63,8 @@
     "pregacao": "tsx scripts/check-pregacao.ts",
     "radio": "tsx scripts/check-radio.ts",
     "atlas-print": "tsx scripts/check-atlas-print.ts",
-    "devocional": "tsx scripts/check-devocional.ts"
+    "devocional": "tsx scripts/check-devocional.ts",
+    "palavra-hoje": "tsx scripts/check-palavra-hoje.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
