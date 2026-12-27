@@ -41,12 +41,14 @@ export const FAIXAS_RADIO: FaixaRadio[] = [
   { id: 'childhood', titulo: 'Childhood', artista: 'Sascha Ende · piano e cordas', audioSrc: '/radio/sascha-ende-childhood.mp3', duracaoSegundos: 192 },
   { id: 'wake-up', titulo: 'Wake Up', artista: 'Sascha Ende · piano, violoncelo e violino', audioSrc: '/radio/sascha-ende-wake-up.mp3', duracaoSegundos: 182 },
   { id: 'i-wish', titulo: 'I Wish', artista: 'Lee Wastler · gospel cantado', audioSrc: '/radio/lee-wastler-i-wish.mp3', duracaoSegundos: 245 },
+  { id: 'a-solis-ortus-cardine', titulo: 'A solis ortus cardine', artista: 'Sascha Ende · hino latino, coral e orquestra', audioSrc: '/radio/sascha-ende-a-solis-ortus-cardine.mp3', duracaoSegundos: 307 },
+  { id: 'peace', titulo: 'Peace', artista: 'Sascha Ende · voz e piano', audioSrc: '/radio/sascha-ende-peace.mp3', duracaoSegundos: 231 },
 ];
 
 export const CREDITOS_RADIO = [
   "'O Come All Ye Faithful' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
   "'Amazing Grace' — United States Air Force Band Strolling Strings, domínio público, via Wikimedia Commons.",
-  "'Ride On, Shining Glory', 'Amazing Grace', 'Emotional Piano', 'Hymnus - A Patre unigenite', 'Hallelujah', 'Flying Angels 2025', 'Lift me up, sweet Jesus', 'Childhood' e 'Wake Up' by Sascha Ende - released under CC-BY 4.0. ende.app",
+  "'Ride On, Shining Glory', 'Amazing Grace', 'Emotional Piano', 'Hymnus - A Patre unigenite', 'Hallelujah', 'Flying Angels 2025', 'Lift me up, sweet Jesus', 'Childhood', 'Wake Up', 'A solis ortus cardine' e 'Peace' by Sascha Ende - released under CC-BY 4.0. ende.app",
   "\"Angels We Have Heard (piano)\" e \"Brandenburg Concerto No4-1 BWV1049\" Kevin MacLeod (incompetech.com) - Licensed under Creative Commons: By Attribution 4.0 License. http://creativecommons.org/licenses/by/4.0/",
   "Relent — Kevin MacLeod (incompetech.com), CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
   "Windswept — Kevin MacLeod (incompetech.com), CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
