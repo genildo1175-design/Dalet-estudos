@@ -4,9 +4,10 @@ import { DaletIcon } from '../ui/DaletIcons';
 /**
  * Botão de troca Simples × Modo Estudo (lote 2 do Modo Simples,
  * 16 dez 2026). Um componente só para inicial e menu, lendo o
- * contrato do core: no simples convida para o Estudo bem visível;
- * no estudo oferece a volta ao simples sem esconder. A troca vale
- * na hora, fica salva neste aparelho e não recarrega a página.
+ * contrato do core: na inicial, o banner de troca tem o mesmo
+ * destaque verde nos dois modos (26 dez 2026) — muda só o ícone
+ * e o texto do modo; no menu, a troca segue compacta. A troca
+ * vale na hora, fica salva neste aparelho e não recarrega a página.
  */
 export function ModoAppButton({
   variante = 'menu',
@@ -14,7 +15,7 @@ export function ModoAppButton({
   onDepoisTrocar,
   sobreVerde = false,
 }: {
-  /** `destaque` na inicial simples; `menu` no menu; `discreto` no estudo. */
+  /** `destaque` na inicial, nos dois modos; `menu` no menu; `discreto` legado. */
   variante?: 'destaque' | 'menu' | 'discreto';
   /** Só o ícone, para o menu recolhido do desktop. */
   compacto?: boolean;
@@ -61,14 +62,14 @@ export function ModoAppButton({
       >
         <span className="flex items-center gap-4">
           <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#E8C476] text-[#173F1B]">
-            <DaletIcon name="compass" size={22} />
+            <DaletIcon name={paraEstudo ? 'compass' : 'book'} size={22} />
           </span>
           <span className="min-w-0 flex-1">
             <span className="block font-dalet-display text-[1.55rem] font-semibold leading-tight text-white">
-              Modo Estudo
+              {rotulo}
             </span>
             <span className="block text-sm text-white/88">
-              {descricao}. Toque para abrir tudo que é avançado.
+              {descricao}. {paraEstudo ? 'Toque para abrir tudo que é avançado.' : 'Toque para voltar à leitura limpa.'}
             </span>
           </span>
           <DaletIcon

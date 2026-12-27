@@ -642,9 +642,10 @@ export default function InicioModule({
           </button>
         </section>
 
-        {/* Troca de modo: destaque no simples, volta discreta no estudo */}
+        {/* Troca de modo: mesmo banner verde de destaque nos dois
+            modos (26 dez 2026); muda só ícone e texto. */}
         <section aria-label={simples ? 'Modo Estudo' : 'Modo simples'}>
-          <ModoAppButton variante={simples ? 'destaque' : 'discreto'} />
+          <ModoAppButton variante="destaque" />
         </section>
 
         {/* Continue lendo + próximo passo */}
