@@ -10437,3 +10437,9 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - Arquivos: novo `src/dalet/player/useRadioLigada.ts`; alterados `src/dalet/components/NavegacaoEditorialRevista.tsx`, `src/dalet/modules/LeituraBiblicaModule.tsx`, `src/dalet/components/reader/ReaderToolsRail.tsx`, `scripts/check-radio.ts` (1 verificação nova) e este registro. Nenhum para apagar.
 - Verificação local: `npm run radio` verde, `npm run tipos` sem erro, `npm run strong` 37, build ok, total JS **11.053,0 KB dentro do teto de 11,06 MB**. Publicado junto com a página única do Strong (commit `f1bca0b` já na `main`) num deploy manual de produção só. Sem prova nos aparelhos dele até ele clicar pelo olho.
 - App: https://dalet-estudos.vercel.app/
+
+### Rádio — quatro faixas gospel cantadas de Lee Wastler (publicado em 27 dez 2026)
+- Escolhidas e enviadas por Genildo em 27 dez 2026, publicação aprovada por ele (Grace Abound às 17:28; as demais na sequência; ordem confirmada às 17:48: as quatro agora, "Nature 17" depois, quando o arquivo chegar a este ambiente). Faixas 21–24 depois de "Peace": "Grace Abound" (3:20), "Glory to the King" (3:26), "I Worship Thee" (3:09) e "Dusty Streets" (4:52), Lee Wastler, gospel cantado em inglês.
+- Licença conferida faixa a faixa no Free Music Archive: CC BY-SA 4.0 (uso inclusive comercial, crédito na tela em CREDITOS_RADIO). Arquivos: `public/radio/lee-wastler-grace-abound.mp3`, `lee-wastler-glory-to-the-king.mp3`, `lee-wastler-i-worship-thee.mp3`, `lee-wastler-dusty-streets.mp3`.
+- Alterados: `src/dalet/player/radioDalet.ts`, `scripts/check-radio.ts` (vinte e quatro faixas) e este registro. Nenhum para apagar.
+- App: https://dalet-estudos.vercel.app/
