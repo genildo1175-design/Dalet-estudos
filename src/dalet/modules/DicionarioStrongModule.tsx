@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { abrirVersiculo } from '../core/destinos';
 import { parseBibleReference } from '../core/bibleReference';
-import { StrongEntryDetailView } from '../components/StrongEntryDetailView';
+import {
+  SECOES_VERBETE_STRONG,
+  StrongEntryDetailView,
+} from '../components/StrongEntryDetailView';
 import {
   loadPersistedValue,
   oneOf,
@@ -68,6 +71,7 @@ export default function DicionarioStrongModule({
   onSelectTool,
   initialDestino,
   destinoRequestNonce,
+  onGoBack,
 }: DaletModuleProps) {
   const [incomingContext, setIncomingContext] =
     useState<StudyHandoffContext | null>(() =>
@@ -102,6 +106,21 @@ export default function DicionarioStrongModule({
     return parseStrongCode(incomingContext.selectedTerm, area)?.code ?? null;
   });
 
+  // Porta de entrada do verbete (unificação, 27 dez 2026): quem
+  // veio de fora (card da inicial, Leitor, Centro, busca) volta
+  // ao ponto de onde veio; quem abriu pelo índice volta ao índice.
+  const [origemVerbete, setOrigemVerbete] = useState<'indice' | 'externa'>(
+    () =>
+      directSelectedCode ||
+      (incomingContext?.selectedTerm &&
+        parseStrongCode(
+          incomingContext.selectedTerm,
+          incomingContext.testament === 'NT' ? 'grego' : 'hebraico',
+        ))
+        ? 'externa'
+        : 'indice',
+  );
+
   useEffect(() => {
     // Cartões do Descobrir (e outras telas) podem abrir a ficha direto
     // pelo código Strong da ferramenta selecionada, sem depender de um
@@ -112,6 +131,7 @@ export default function DicionarioStrongModule({
         setActiveArea(parsed.area);
         setSearchQuery(parsed.code);
         setSelectedCode(parsed.code);
+        setOrigemVerbete('externa');
         return;
       }
     }
@@ -126,6 +146,7 @@ export default function DicionarioStrongModule({
       setSearchQuery(nextCtx.selectedTerm);
       const parsed = parseStrongCode(nextCtx.selectedTerm, nextArea);
       setSelectedCode(parsed ? parsed.code : null);
+      if (parsed) setOrigemVerbete('externa');
     }
   }, [selectedTool]);
 
@@ -142,6 +163,7 @@ export default function DicionarioStrongModule({
       setSearchMode('all');
       setSearchQuery(parsed.code);
       setSelectedCode(parsed.code);
+      setOrigemVerbete('externa');
       return;
     }
     if (initialDestino.tipo === 'busca') {
@@ -151,6 +173,7 @@ export default function DicionarioStrongModule({
       if (parsed) {
         setActiveArea(parsed.area);
         setSelectedCode(parsed.code);
+        setOrigemVerbete('externa');
       } else if (/[\u0370-\u03ff\u1f00-\u1fff]/.test(termo)) {
         setActiveArea('grego');
         setSelectedCode(null);
@@ -285,13 +308,55 @@ export default function DicionarioStrongModule({
   const activeModeMeta =
     SEARCH_MODES.find((m) => m.id === searchMode) ?? SEARCH_MODES[0];
 
-  const handleOpenCode = (code: string) => {
+  // Na página única, o verbete aberto não se repete como cartão
+  // na lista abaixo: a lista mostra os outros verbetes.
+  const outrosVerbetes = selectedCode
+    ? entries.filter((entry) => entry.code !== selectedCode)
+    : entries;
+
+  const handleOpenCode = (
+    code: string,
+    origem: 'indice' | 'externa' = 'indice',
+  ) => {
     const parsed = parseStrongCode(code, activeArea);
     if (parsed) {
       setActiveArea(parsed.area);
       setSelectedCode(parsed.code);
+      setOrigemVerbete(origem);
     }
   };
+
+  // Volta do verbete pela porta certa: externa volta ao ponto de
+  // onde veio (card da inicial → inicial, Leitor → leitura, com a
+  // rolagem guardada pela casca); do índice, fecha o verbete e
+  // volta à busca/lista como estavam (área, modo e termo salvos).
+  // No painel do Workspace não há pilha da casca: cai no índice
+  // do próprio painel, sem sair dele.
+  const voltarDoVerbete = () => {
+    if (origemVerbete === 'externa' && onGoBack) {
+      onGoBack();
+      return;
+    }
+    setSelectedCode(null);
+    window.setTimeout(() => {
+      document
+        .getElementById('strong-busca')
+        ?.scrollIntoView({ block: 'start' });
+    }, 60);
+  };
+
+  // Verbete aberto (por qualquer porta) entra em cena na mesma
+  // página: rola até a seção dele, com busca acima e os outros
+  // verbetes abaixo — uma página só, uma rolagem só.
+  useEffect(() => {
+    if (!selectedCode) return;
+    const timer = window.setTimeout(() => {
+      document
+        .getElementById('strong-verbete')
+        ?.scrollIntoView({ block: 'start' });
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [selectedCode]);
 
   const handleSearchSubmit = (event: FormEvent) => {
     event.preventDefault();
@@ -299,6 +364,7 @@ export default function DicionarioStrongModule({
     if (parsed) {
       setActiveArea(parsed.area);
       setSelectedCode(parsed.code);
+      setOrigemVerbete('indice');
     }
   };
 
@@ -332,51 +398,45 @@ export default function DicionarioStrongModule({
     );
   };
 
-  // Página única do verbete (26 dez 2026): cartão clicado abre só a
-  // página completa, sem a busca/lista atrás e sem painel por cima.
-  if (selectedCode) {
-    return (
-      <div className="@container mx-auto w-full max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6 min-w-0 pb-8">
-        {selectedEntry ? (
-          <StrongEntryDetailView
-            entry={selectedEntry}
-            onBackToIndex={() => setSelectedCode(null)}
-            onSelectStrongCode={handleOpenCode}
-            onOpenVerseInReader={handleOpenVerseInReader}
-          />
-        ) : (
-          <section className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-5 space-y-4">
-            <p className="text-sm text-[var(--dalet-ink-muted)]" role="status">
-              {remoteSelectedMissing
-                ? `${selectedCode} não existe no dicionário Strong — número nunca atribuído.`
-                : `Abrindo o verbete ${selectedCode}…`}
-            </p>
-            <DaletButton variant="ghost" size="sm" onClick={() => setSelectedCode(null)}>
-              Voltar ao índice
-            </DaletButton>
-          </section>
-        )}
-      </div>
-    );
-  }
-
   return (
     <div className="@container mx-auto w-full max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6 min-w-0 pb-8">
       {/* Padrão revista Genealogias (22 dez 2026): barra de
           sumário escura, manchete DALET | página e o assunto.
           A faixa de contexto do Leitor entra depois da manchete. */}
-      {/* Strong unificado (27 dez 2026): índice e verbete são a
-          mesma página/módulo, com a mesma navegação editorial,
-          manchete e banner — Centro de Estudos e cartões da
-          inicial caem aqui, sem segunda página. */}
+      {/* Strong em página única (27 dez 2026): índice, busca,
+          verbete e outros verbetes são a mesma página do mesmo
+          módulo, com sumário único — Centro de Estudos, card da
+          inicial e todos os outros caminhos caem aqui. */}
       <NavegacaoEditorialRevista
-        rotulo="DICIONÁRIO STRONG"
+        rotulo={
+          selectedCode
+            ? `DICIONÁRIO STRONG · ${selectedCode}`
+            : 'DICIONÁRIO STRONG'
+        }
         sumarioId="strong-indice-sumario"
         secoes={[
           { id: 'strong-busca', titulo: 'Busca no dicionário' },
-          { id: 'strong-entradas', titulo: 'Verbetes' },
+          ...(selectedCode ? SECOES_VERBETE_STRONG : []),
+          ...(outrosVerbetes.length > 0 || !selectedCode
+            ? [
+                {
+                  id: 'strong-entradas',
+                  titulo: selectedCode ? 'Outros verbetes' : 'Verbetes',
+                },
+              ]
+            : []),
         ]}
         moduleId="dicionario-strong"
+        capturarEstado={() => ({ code: selectedCode })}
+        restaurarEstado={(estado) => {
+          const code =
+            typeof estado?.code === 'string' ? estado.code : null;
+          if (code && code !== selectedCode) {
+            handleOpenCode(code, origemVerbete);
+          } else if (!code && selectedCode) {
+            setSelectedCode(null);
+          }
+        }}
       />
       <CabecalhoRevista
         titulo="DALET | DICIONÁRIO STRONG"
@@ -386,6 +446,7 @@ export default function DicionarioStrongModule({
             : 'Pesquise por código Strong, palavra original ou significado em português. Exemplos:'
         }
       />
+      {!selectedCode && (
       <figure className="min-w-0 overflow-hidden rounded-lg border border-[var(--dalet-border)]">
         <img src={imgBannerStrong} alt="" loading="eager" decoding="async" className="block h-52 w-full object-cover sm:h-80" />
         <figcaption className="bg-[var(--dalet-surface)] px-4 py-5 text-center sm:px-8">
@@ -394,8 +455,9 @@ export default function DicionarioStrongModule({
           <span className="mt-3 block text-xs text-[var(--dalet-ink-subtle)]">Arte Dalet Estudos</span>
         </figcaption>
       </figure>
+      )}
 
-      {incomingContext && (
+      {incomingContext && !selectedCode && (
         <StudyContextBanner
           context={incomingContext}
           onApplyTerm={(term) => {
@@ -523,6 +585,47 @@ export default function DicionarioStrongModule({
         </form>
       </header>
 
+      {/* Verbete na mesma página (unificação, 27 dez 2026): o
+          card da inicial e o índice de Estudos abrem esta mesma
+          seção; busca acima, outros verbetes abaixo, sumário
+          único no topo. Nada do índice nem do verbete se perde. */}
+      {selectedCode && (
+        <section
+          id="strong-verbete"
+          aria-label={`Verbete ${selectedCode}`}
+          className="scroll-mt-24 min-w-0"
+        >
+          {selectedEntry ? (
+            <StrongEntryDetailView
+              entry={selectedEntry}
+              onBack={voltarDoVerbete}
+              rotuloVoltar={
+                origemVerbete === 'externa' && onGoBack
+                  ? 'Voltar ao ponto anterior'
+                  : `Voltar ao índice ${selectedEntry.area === 'hebraico' ? 'Hebraico' : 'Grego'}`
+              }
+              onSelectStrongCode={(code) =>
+                handleOpenCode(code, origemVerbete)
+              }
+              onOpenVerseInReader={handleOpenVerseInReader}
+            />
+          ) : (
+            <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-5 space-y-4">
+              <p className="text-sm text-[var(--dalet-ink-muted)]" role="status">
+                {remoteSelectedMissing
+                  ? `${selectedCode} não existe no dicionário Strong — número nunca atribuído.`
+                  : `Abrindo o verbete ${selectedCode}…`}
+              </p>
+              <DaletButton variant="ghost" size="sm" onClick={voltarDoVerbete}>
+                {origemVerbete === 'externa' && onGoBack
+                  ? 'Voltar ao ponto anterior'
+                  : 'Voltar ao índice'}
+              </DaletButton>
+            </div>
+          )}
+        </section>
+      )}
+
       {isLoadingRemote && (
         <p className="text-xs text-[var(--dalet-ink-muted)]" role="status">
           Consultando o dicionário Strong…
@@ -531,7 +634,7 @@ export default function DicionarioStrongModule({
 
 
       {/* Acesso direto a qualquer código válido dentro da faixa H0001–H8674 / G0001–G5624 */}
-      {directParsedEntry && !entries.some((e) => e.code === directParsedEntry.code) && (
+      {!selectedCode && directParsedEntry && !entries.some((e) => e.code === directParsedEntry.code) && (
         <section className="min-w-0 rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-gold-300)] p-5 flex flex-col gap-3 @[560px]:flex-row @[560px]:items-center @[560px]:justify-between">
           <div className="min-w-0 space-y-1">
             <p className="font-dalet-mono text-xs font-semibold text-[var(--dalet-gold-700)]">
@@ -555,6 +658,7 @@ export default function DicionarioStrongModule({
       )}
 
       {/* Lista de entradas demonstrativas da área selecionada */}
+{(outrosVerbetes.length > 0 || !selectedCode) && (
       <section id="strong-entradas" aria-labelledby="strong-entries-heading" className="scroll-mt-24 space-y-4">
         <div className="flex flex-col gap-1 @[560px]:flex-row @[560px]:items-end @[560px]:justify-between">
           <div>
@@ -567,20 +671,20 @@ export default function DicionarioStrongModule({
               id="strong-entries-heading"
               className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]"
             >
-              {usingSupabase ? 'Verbetes' : 'Verbetes de exemplo'}
+              {selectedCode ? 'Outros verbetes' : usingSupabase ? 'Verbetes' : 'Verbetes de exemplo'}
             </h3>
           </div>
 
           <span className="min-w-0 font-dalet-mono text-xs break-words text-[var(--dalet-ink-subtle)]">
-            {entries.length} {entries.length === 1 ? 'entrada' : 'entradas'}{' '}
+            {outrosVerbetes.length} {outrosVerbetes.length === 1 ? 'entrada' : 'entradas'}{' '}
             {usingSupabase ? '' : 'de exemplo'}
             {remoteNotice ? ` · ${remoteNotice}` : ''}
           </span>
         </div>
 
-        {entries.length > 0 ? (
+        {outrosVerbetes.length > 0 ? (
           <div className="grid grid-cols-1 @[720px]:grid-cols-2 gap-4">
-            {entries.map((entry) => {
+            {outrosVerbetes.map((entry) => {
               const isHebrew = entry.area === 'hebraico';
               return (
                 <article
@@ -653,6 +757,7 @@ export default function DicionarioStrongModule({
           />
         )}
       </section>
+      )}
 
     </div>
   );
