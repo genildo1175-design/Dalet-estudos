@@ -9,7 +9,7 @@ import {
 } from '../core/strongService';
 import { DaletButton } from '../ui/DaletButton';
 import { DaletIcon } from '../ui/DaletIcons';
-import { SumarioRevista } from '../ui/SumarioRevista';
+import { CabecalhoRevista } from '../ui/CabecalhoRevista';
 import { NavegacaoEditorialRevista } from './NavegacaoEditorialRevista';
 import img01 from '../../assets/images/inicio-original-01-v4.webp';
 import img03 from '../../assets/images/inicio-original-03-v4.webp';
@@ -128,11 +128,12 @@ export function StrongEntryDetailView({ entry, onBackToIndex, onSelectStrongCode
           if (code && code !== entry.code) onSelectStrongCode(code);
         }}
       />
-      <SumarioRevista
-        rotulo={`DALET | DICIONÁRIO STRONG · ${entry.code}`}
+      {/* Um sumário só (print de Genildo, 27 dez 2026): a barra
+          escura é a da navegação editorial acima, como nas outras
+          revistas; aqui entra só a manchete, sem segunda barra. */}
+      <CabecalhoRevista
         titulo={`DALET | ${entry.originalWord} (${entry.transliteration})`}
         chamada={`${lingua} bíblico · ${entry.partOfSpeech} · ${total.toLocaleString('pt-BR')} ocorrências.`}
-        itens={SECOES.map((s) => ({ id: s.id, rotulo: s.titulo }))}
       />
       {navVerbete}
 
