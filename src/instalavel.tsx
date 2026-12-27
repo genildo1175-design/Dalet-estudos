@@ -176,23 +176,22 @@ export function AvisosInstalavel() {
   if (!mostrarSemInternet && !mostrarNovaVersao && !mostrarInstalar) return null;
 
   const caixa =
-    'pointer-events-auto flex max-w-[calc(100vw-16px)] items-center gap-3 rounded-2xl border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 py-3 text-sm text-[var(--dalet-ink)]';
+    'pointer-events-auto grid grid-cols-2 gap-2 rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 text-sm text-[var(--dalet-ink)] [&>p]:col-span-2 [&_strong]:block [&_strong]:whitespace-nowrap';
   const botaoPrincipal =
-    'rounded-full bg-[var(--dalet-olive-900)] px-3 py-2 font-semibold text-[var(--dalet-on-dark)]';
-  const botaoDiscreto = 'rounded-full px-2 py-2 text-[var(--dalet-ink-muted)]';
+    'min-h-11 whitespace-nowrap rounded-full bg-[var(--dalet-olive-900)] px-3 font-semibold text-[var(--dalet-on-dark)]';
+  const botaoDiscreto =
+    'min-h-11 whitespace-nowrap rounded-full px-3 text-[var(--dalet-ink-muted)]';
 
   return (
-    <div className="pointer-events-none fixed bottom-24 left-1/2 z-[60] flex w-max -translate-x-1/2 flex-col items-center gap-2 lg:bottom-8">
+    <div className="pointer-events-none fixed inset-x-3 bottom-24 z-[60] mx-auto flex max-w-sm flex-col gap-2 lg:bottom-8">
       {mostrarSemInternet && (
         <div className={caixa}>
           <p>
-            <strong>Sem internet agora.</strong> O que você já abriu neste
-            aparelho continua. Texto novo, busca e IA precisam de internet.
+            <strong>Sem internet agora</strong>O já aberto continua. Texto
+            novo, busca e IA precisam de internet.
           </p>
           <button
-           
-            className={botaoDiscreto}
-           
+            className={`${botaoDiscreto} col-span-2`}
             onClick={() => setAvisoSemInternetFechado(true)}
           >
             Fechar
@@ -200,34 +199,28 @@ export function AvisosInstalavel() {
         </div>
       )}
       {mostrarNovaVersao && (
-        <div className={caixa}>
+        <div className={caixa} role="status" aria-live="polite">
           <p>
-            <strong>Tem atualização do Dalet.</strong> Quer atualizar agora?
-            Suas anotações e escolhas ficam como estão.
+            <strong>Atualização disponível</strong>Quer atualizar agora? Suas anotações ficam.
           </p>
-          <button className={botaoPrincipal} onClick={atualizar}>
-            Atualizar agora
-          </button>
-          <button
-           
-            className={botaoDiscreto}
-            onClick={depois}
-          >
+          <button className={botaoDiscreto} onClick={depois}>
             Depois
+          </button>
+          <button className={botaoPrincipal} onClick={atualizar}>
+            Atualizar
           </button>
         </div>
       )}
       {mostrarInstalar && (
         <div className={caixa}>
           <p>
-            <strong>Instalar o Dalet neste aparelho?</strong> Abre pelo ícone,
-            em tela cheia, e o já aberto funciona sem internet.
+            <strong>Instalar o Dalet?</strong>Abre pelo ícone e funciona sem internet.
           </p>
-          <button className={botaoPrincipal} onClick={instalar}>
-            Instalar
-          </button>
           <button className={botaoDiscreto} onClick={naoInstalar}>
             Agora não
+          </button>
+          <button className={botaoPrincipal} onClick={instalar}>
+            Instalar
           </button>
         </div>
       )}
