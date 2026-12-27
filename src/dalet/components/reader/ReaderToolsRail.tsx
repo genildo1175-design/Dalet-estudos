@@ -12,6 +12,7 @@
  * motivo — nada inventado.
  */
 import { DaletIcon, type DaletIconName } from '../../ui';
+import { useRadioLigada } from '../../player/useRadioLigada';
 import type { BiblicalBook } from '../../data/biblicalBooks';
 import type {
   ReaderStudyToolId,
@@ -137,6 +138,7 @@ export function ReaderToolsRail({
   onOpenTool,
   onOpenVerseScope,
 }: ReaderToolsRailProps) {
+  const radioLigada = useRadioLigada();
   const items = buildReaderToolItems(
     currentBook,
     livingVerseAvailable,
@@ -193,7 +195,7 @@ export function ReaderToolsRail({
           onClick={enterAnnotationMode}
           aria-label="Abrir modo de anotações"
           title="Anotações — marcar e anotar no texto"
-          className="fixed bottom-6 right-6 z-30 hidden h-14 w-14 items-center justify-center rounded-full bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)] shadow-lg hover:opacity-90 lg:inline-flex cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+          className={`fixed right-6 z-30 hidden h-14 w-14 items-center justify-center rounded-full bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)] shadow-lg hover:opacity-90 lg:inline-flex cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${radioLigada ? 'bottom-[6.5rem]' : 'bottom-6'}`}
         >
           <DaletIcon name="notes" size={22} />
         </button>
