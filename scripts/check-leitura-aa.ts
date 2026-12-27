@@ -322,32 +322,38 @@ check(
     }).headingFontFamily === 'confortavel',
 );
 check(
-  'alinhamento: esquerda, justificado e direita; centralizado salvo migra',
+  'alinhamento: esquerda, centralizado, justificado e direita',
   READER_ALIGNMENT_OPTIONS.map((o) => o.id).join(',') ===
-    'esquerda,justificado,direita' &&
+    'esquerda,centralizado,justificado,direita' &&
     READER_ALIGNMENT_OPTIONS.map((o) => o.label).join(',') ===
-      'Esquerda,Justificado,Direita' &&
+      'Esquerda,Centralizado,Justificado,Direita' &&
     sanitizeReaderDisplayPrefs({ textAlignment: 'direita' })
       .textAlignment === 'direita' &&
     sanitizeReaderDisplayPrefs({ textAlignment: 'justificado' })
       .textAlignment === 'justificado' &&
-    // Quem tinha o centralizado salvo passa para justificado,
-    // sem perder a escolha; inválido volta à esquerda.
-    sanitizeReaderDisplayPrefs({
-      textAlignment: 'centralizado' as never,
-    }).textAlignment === 'justificado' &&
+    // Centralizado voltou (26 dez 2026): escolha salva vale de
+    // novo e persiste; inválido volta à esquerda.
+    sanitizeReaderDisplayPrefs({ textAlignment: 'centralizado' })
+      .textAlignment === 'centralizado' &&
     sanitizeReaderDisplayPrefs({ textAlignment: 'meio' as never })
       .textAlignment === 'esquerda' &&
     settings.includes('label="Alinhamento do texto"') === false &&
     settings.includes('Alinhamento do texto') &&
     settings.includes('whitespace-nowrap') &&
-    !settings.includes('Centralizado') &&
+    settings.includes('grid-cols-4') &&
     verseList.includes("textAlignment === 'justificado'") &&
     verseList.includes("'justify'") &&
     verseList.includes('headingTextAlign') &&
-    !verseList.includes('centralizado') &&
+    verseList.includes("textAlignment === 'centralizado'") &&
+    verseList.includes("'center'") &&
     moduleSource.includes("displayPrefs.textAlignment === 'justificado'") &&
-    moduleSource.includes('max-w-none px-2 sm:px-3 lg:px-4'),
+    moduleSource.includes('max-w-none px-2 sm:px-3 lg:px-4') &&
+    moduleSource.includes(
+      "displayPrefs.textAlignment === 'centralizado'",
+    ) &&
+    moduleSource.includes(
+      "'mx-auto max-w-[800px] px-4 sm:px-6 lg:px-0'",
+    ),
 );
 check(
   'texto amplo: interruptor próprio, nasce desligado e persiste',
@@ -376,12 +382,12 @@ check(
 persistReaderDisplayPrefs({
   ...DEFAULT_READER_DISPLAY_PREFS,
   textWide: true,
-  textAlignment: 'direita',
+  textAlignment: 'centralizado',
 });
 check(
-  'texto amplo e alinhamento relidos iguais ao fechar e reabrir',
+  'texto amplo e centralizado relidos iguais ao fechar e reabrir',
   loadReaderDisplayPrefs().textWide === true &&
-    loadReaderDisplayPrefs().textAlignment === 'direita',
+    loadReaderDisplayPrefs().textAlignment === 'centralizado',
 );
 check(
   'fontes manuscritas do subtítulo: 4 a mais, sem baixar nada, escolha salva vale',
