@@ -10412,3 +10412,11 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - Proposta separada sem decisão: Rádio 320→128 kbps (~60% menos download, amostra antes); enxugar pesos de fonte mexe no visual.
 - Verificação verde: velocidade 31, rádio, podcast, pregação, tsc, build; total JS 11.051,7 KB dentro do teto 11,06 MB. Deploy manual de produção READY com alias principal. Amostra: `amostra-desempenho-2026-12-27.html`. Sem prova nos aparelhos dele.
 - App: https://dalet-estudos.vercel.app/
+
+## Dicionário Strong unificado — publicado (27 dez 2026)
+- Genildo apontou (00:22 -03 de 27 dez 2026): Strong duplicado — Centro de Estudos abre uma página e os cartões da inicial abrem outra, enciclopédia com imagens; prints de 01:19 -03 confirmaram índice sem banner contra verbete com imagem. Auditoria: já era um módulo só (`dicionario-strong`, um registro, só Modo Estudo); o Centro abre o índice sem código e a inicial abre o verbete — a duplicação percebida era a identidade visual diferente do índice (barra `SumarioRevista`, sem banner, cartões sem imagem) contra a página enciclopédia do verbete.
+- Preparado localmente e aprovado por Genildo às 01:19 -03 de 27 dez 2026 para publicar, depois da revisão de desempenho, sem misturar as etapas. Nada apagado, sem SQL.
+- Como ficou: índice com a mesma `NavegacaoEditorialRevista` (sumário único, progresso, retorno ↩/topo), manchete `CabecalhoRevista`, banner margem a margem com assunto embaixo em painel claro (arte Strong existente) e cartões da lista com imagem própria em rotação das artes "No original". Verbete intacto; busca, áreas hebraico/grego, modos de busca salvos, anterior/próximo e voltar ao índice intactos. Menus: nenhuma entrada nova — Centro continua o caminho do menu e a inicial continua atalho por cartão, ambos no mesmo módulo.
+- Arquivos: alterados `src/dalet/modules/DicionarioStrongModule.tsx`, `scripts/check-strong.ts` (4 verificações novas) e este registro como publicado.
+- Verificação local verde: `npm run strong` 30 verificações, `tsc` sem erro, build ok, total JS 11.051,1 KB dentro do teto aprovado de 11,06 MB. Deploy manual de produção READY com alias principal. As duas provas antigas quebradas na `main` seguem fora da etapa. Amostra: `amostra-strong-unificado-2026-12-27.html`. Sem prova nos aparelhos dele.
+- App: https://dalet-estudos.vercel.app/
