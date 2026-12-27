@@ -43,6 +43,10 @@ export const FAIXAS_RADIO: FaixaRadio[] = [
   { id: 'i-wish', titulo: 'I Wish', artista: 'Lee Wastler · gospel cantado', audioSrc: '/radio/lee-wastler-i-wish.mp3', duracaoSegundos: 245 },
   { id: 'a-solis-ortus-cardine', titulo: 'A solis ortus cardine', artista: 'Sascha Ende · hino latino, coral e orquestra', audioSrc: '/radio/sascha-ende-a-solis-ortus-cardine.mp3', duracaoSegundos: 307 },
   { id: 'peace', titulo: 'Peace', artista: 'Sascha Ende · voz e piano', audioSrc: '/radio/sascha-ende-peace.mp3', duracaoSegundos: 231 },
+  { id: 'grace-abound', titulo: 'Grace Abound', artista: 'Lee Wastler · gospel cantado', audioSrc: '/radio/lee-wastler-grace-abound.mp3', duracaoSegundos: 200 },
+  { id: 'glory-to-the-king', titulo: 'Glory to the King', artista: 'Lee Wastler · gospel cantado', audioSrc: '/radio/lee-wastler-glory-to-the-king.mp3', duracaoSegundos: 207 },
+  { id: 'i-worship-thee', titulo: 'I Worship Thee', artista: 'Lee Wastler · gospel cantado', audioSrc: '/radio/lee-wastler-i-worship-thee.mp3', duracaoSegundos: 190 },
+  { id: 'dusty-streets', titulo: 'Dusty Streets', artista: 'Lee Wastler · gospel cantado', audioSrc: '/radio/lee-wastler-dusty-streets.mp3', duracaoSegundos: 292 },
 ];
 
 export const CREDITOS_RADIO = [
@@ -55,6 +59,7 @@ export const CREDITOS_RADIO = [
   "\"Evening Fall (Piano)\" Kevin MacLeod (incompetech.com) - Licensed under Creative Commons: By Attribution 4.0 License. http://creativecommons.org/licenses/by/4.0/",
   "\"Virtutes Instrumenti\" Kevin MacLeod (incompetech.com) - Licensed under Creative Commons: By Attribution 4.0 License. http://creativecommons.org/licenses/by/4.0/",
   "'I Wish' by Lee Wastler - released under CC-BY 4.0. Free Music Archive. https://freemusicarchive.org/music/lee-wastler/come-to-jesus/i-wish/",
+  "'Grace Abound', 'Glory to the King', 'I Worship Thee' e 'Dusty Streets' by Lee Wastler - released under CC-BY-SA 4.0. Free Music Archive. https://freemusicarchive.org/music/lee-wastler/",
 ];
 
 export const EVENTO_RADIO_LIGOU = 'dalet-radio-ligou';
