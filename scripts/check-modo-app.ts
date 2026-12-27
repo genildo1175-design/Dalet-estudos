@@ -905,7 +905,7 @@ check(
   'inicial mobile: casos parecidos conferidos (capa, balões, Palavra de hoje, original, semana, Descobrir, Retome, rodapé e volta ao simples)',
   inicioFonte.includes('max-w-full flex-wrap') &&
     inicioFonte.includes('text-[1.75rem] sm:text-[2.5rem]') &&
-    inicioFonte.split('text-[1.5rem] sm:text-[1.65rem] lg:text-[1.8rem]').length === 5 &&
+    inicioFonte.split('CLASSE_TITULO_CARTAO').length === 6 && inicioFonte.includes('text-[1.5rem] sm:text-[1.65rem] lg:text-[1.8rem]') &&
     inicioFonte.includes('text-[1.65rem] sm:text-4xl') &&
     inicioFonte.includes('[overflow-wrap:anywhere]') &&
     inicioFonte.includes('aspect-square w-full max-w-10 sm:max-w-12') &&
@@ -966,7 +966,7 @@ check(
   'correções 00:56: capa e quatro balões seguintes mais baixos, sem cortar texto/botão',
   inicioFonte.includes('min-h-[13.5rem] lg:min-h-[15.5rem]') &&
     !inicioFonte.includes('lg:min-h-[21rem]') &&
-    inicioFonte.split('min-h-[11.5rem] lg:min-h-[12.5rem]').length === 5 &&
+    inicioFonte.split('CLASSE_CARTAO').length === 6 && inicioFonte.includes('min-h-[11.5rem] lg:min-h-[12.5rem]') &&
     !inicioFonte.includes('lg:min-h-[16.5rem]') &&
     inicioFonte.includes('Continuar em {continueLabel}') &&
     inicioFonte.includes('Abrir o dicionário') &&

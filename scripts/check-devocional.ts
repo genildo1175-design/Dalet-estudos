@@ -6,6 +6,7 @@ const menu = readFileSync('src/dalet/core/navigationMenuData.ts', 'utf8');
 const registro = readFileSync('src/dalet/core/modulesRegistry.ts', 'utf8');
 const navegacao = readFileSync('src/dalet/core/navigation.ts', 'utf8');
 const retorno = readFileSync('src/dalet/components/retornoRevista.ts', 'utf8');
+const inicio = readFileSync('src/dalet/modules/InicioModule.tsx', 'utf8');
 
 check('revista com título', mod.includes('DALET | DEVOCIONAL'));
 check('capa do dia', mod.includes('dev-capa') && mod.includes('diaDeHoje') && mod.includes('O DEVOCIONAL DE HOJE'));
@@ -46,4 +47,7 @@ check('planos ligam aos dias existentes sem duplicar', mod.includes('ANCORAS_PLA
 check('progresso dos planos salvo no aparelho', mod.includes('planos: Record<string, string>') && mod.includes('alternarPasso') && mod.includes('de 30 dias feitos aqui'));
 check('original dos planos longos', mod.includes('tehillîm') && mod.includes('akoloúthei') && mod.includes('adialeíptōs') && mod.includes('hypomonḗ'));
 check('selo honesto', mod.includes('Estudo gerado por IA · não revisado'));
+check('banner devocional na inicial nos dois modos', inicio.includes('id="inicio-devocional"') && inicio.includes("onNavigateModule('devocional')") && inicio.includes('dev-capa-amanhecer-v1.webp') && inicio.includes('Devocional de hoje') && !inicio.includes("{!simples && (\n        <section id=\"inicio-devocional\""));
+check('banner no sumário dos dois modos', (inicio.match(/alvo: 'inicio-devocional'/g) || []).length === 2);
+check('banner sem duplicar menu', (menu.match(/nav-devocional/g) || []).length === 1 && (inicio.match(/onNavigateModule\('devocional'\)/g) || []).length === 1);
 console.log(`check-devocional: ${n} verificações verdes`);
