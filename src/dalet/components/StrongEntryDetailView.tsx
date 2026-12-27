@@ -9,8 +9,6 @@ import {
 } from '../core/strongService';
 import { DaletButton } from '../ui/DaletButton';
 import { DaletIcon } from '../ui/DaletIcons';
-import { CabecalhoRevista } from '../ui/CabecalhoRevista';
-import { NavegacaoEditorialRevista } from './NavegacaoEditorialRevista';
 import img01 from '../../assets/images/inicio-original-01-v4.webp';
 import img03 from '../../assets/images/inicio-original-03-v4.webp';
 import img05 from '../../assets/images/inicio-original-05-v4.webp';
@@ -18,7 +16,7 @@ import img07 from '../../assets/images/inicio-original-07-v4.webp';
 import img09 from '../../assets/images/inicio-original-09-v4.webp';
 
 const ARTES = [img01, img03, img05, img07, img09];
-const SECOES = [
+export const SECOES_VERBETE_STRONG = [
   { id: 'strong-verbete-identificacao', titulo: 'Identificação e escrita' },
   { id: 'strong-verbete-significado', titulo: 'Significado' },
   { id: 'strong-verbete-raiz', titulo: 'Raiz e família da palavra' },
@@ -49,12 +47,14 @@ const Arte = ({ src }: { src: string }) => (
 
 interface Props {
   entry: StrongLexicalEntry;
-  onBackToIndex: () => void;
+  /** Volta pela porta certa (ponto anterior ou índice). */
+  onBack: () => void;
+  rotuloVoltar: string;
   onSelectStrongCode: (code: string) => void;
   onOpenVerseInReader: (occurrence: StrongOccurrenceItem, entry: StrongLexicalEntry) => void;
 }
 
-export function StrongEntryDetailView({ entry, onBackToIndex, onSelectStrongCode, onOpenVerseInReader }: Props) {
+export function StrongEntryDetailView({ entry, onBack, rotuloVoltar, onSelectStrongCode, onOpenVerseInReader }: Props) {
   const isHebrew = entry.area === 'hebraico';
   const maxId = isHebrew ? HEBREW_MAX_ID : GREEK_MAX_ID;
   const prefix = isHebrew ? 'H' : 'G';
@@ -90,7 +90,8 @@ export function StrongEntryDetailView({ entry, onBackToIndex, onSelectStrongCode
   useEffect(() => {
     setOcorrencias([]); setEsgotou(false); setFalhou(false);
     if (entry.occurrences.length === 0 && dataPortal.isConfigured()) void buscar(0);
-    document.getElementById('dalet-workspace')?.scrollTo({ top: 0 });
+    // Quem rola até a seção do verbete é o módulo (página única):
+    // aqui nada de voltar ao topo, para não brigar com a rolagem.
   }, [entry.code, entry.occurrences.length, buscar]);
 
   const nomeLivro = (id: string) => BIBLICAL_BOOKS.find((b) => b.id === id)?.name ?? id;
@@ -100,8 +101,8 @@ export function StrongEntryDetailView({ entry, onBackToIndex, onSelectStrongCode
 
   const navVerbete = (
     <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
-      <DaletButton variant="ghost" size="sm" leadingIcon={<DaletIcon name="arrow-left" size={15} />} onClick={onBackToIndex}>
-        Voltar ao índice {lingua}
+      <DaletButton variant="ghost" size="sm" leadingIcon={<DaletIcon name="arrow-left" size={15} />} onClick={onBack}>
+        {rotuloVoltar}
       </DaletButton>
       <div className="flex items-center gap-2">
         <DaletButton variant="secondary" size="sm" disabled={!prevCode} leadingIcon={<DaletIcon name="chevron-left" size={14} />} onClick={() => prevCode && onSelectStrongCode(prevCode)}>
@@ -117,24 +118,21 @@ export function StrongEntryDetailView({ entry, onBackToIndex, onSelectStrongCode
 
   return (
     <div className="min-w-0 space-y-5">
-      <NavegacaoEditorialRevista
-        rotulo={`DICIONÁRIO STRONG · ${entry.code}`}
-        sumarioId="strong-verbete-sumario"
-        secoes={SECOES}
-        moduleId="dicionario-strong"
-        capturarEstado={() => ({ code: entry.code })}
-        restaurarEstado={(estado) => {
-          const code = typeof estado?.code === 'string' ? estado.code : null;
-          if (code && code !== entry.code) onSelectStrongCode(code);
-        }}
-      />
-      {/* Um sumário só (print de Genildo, 27 dez 2026): a barra
-          escura é a da navegação editorial acima, como nas outras
-          revistas; aqui entra só a manchete, sem segunda barra. */}
-      <CabecalhoRevista
-        titulo={`DALET | ${entry.originalWord} (${entry.transliteration})`}
-        chamada={`${lingua} bíblico · ${entry.partOfSpeech} · ${total.toLocaleString('pt-BR')} ocorrências.`}
-      />
+      {/* Página única do Dicionário Strong (27 dez 2026): o
+          sumário e a manchete são os do módulo, um só; aqui o
+          verbete é uma seção da mesma página, com título próprio
+          sem segunda barra nem segunda manchete. */}
+      <div className="space-y-1 text-center">
+        <p className="text-xs font-semibold tracking-[0.18em] text-[var(--dalet-gold-700)]">
+          VERBETE {entry.code}
+        </p>
+        <h2 className="font-dalet-display text-4xl font-semibold break-words text-[var(--dalet-olive-950)] sm:text-5xl">
+          {entry.originalWord} ({entry.transliteration})
+        </h2>
+        <p className="text-[15px] text-[var(--dalet-ink-muted)]">
+          {lingua} bíblico · {entry.partOfSpeech} · {total.toLocaleString('pt-BR')} ocorrências.
+        </p>
+      </div>
       {navVerbete}
 
       {/* Banner margem a margem, assunto embaixo em painel claro. */}
@@ -170,7 +168,7 @@ export function StrongEntryDetailView({ entry, onBackToIndex, onSelectStrongCode
           ))}
         </dl>
         <p className={texto}>
-          O número {entry.code} identifica esta palavra no dicionário de James Strong (1894), para encontrar o verbete mesmo sem conhecer o alfabeto original. Aqui ele está desenvolvido por inteiro, sem repetir a busca nem a lista.
+          O número {entry.code} identifica esta palavra no dicionário de James Strong (1894), para encontrar o verbete mesmo sem conhecer o alfabeto original. Aqui ele está desenvolvido por inteiro, na mesma página do dicionário: a busca fica acima e os outros verbetes, abaixo.
         </p>
       </section>
 
