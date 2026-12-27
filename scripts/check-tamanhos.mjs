@@ -90,7 +90,12 @@ const TETO_MAIOR_JS = [1_100_000, 300_000];
 // 11.017,7 KB, teto sobe para 11,05 MB com motivo registrado
 // e aprovado por Genildo junto com o lote às 20:26 -03;
 // entrada e inicialização não mudam.
-const TETO_TOTAL_JS = 11_050_000;
+// 27 dez 2026, fundo Piano emocional (textos/podcast/pregação)
+// + faixa 16 Childhood na Rádio: total conjunto medido
+// 11.050,7 KB, teto sobe para 11,06 MB com motivo registrado
+// e aprovado por Genildo às 00:04 -03; entrada e
+// inicialização não mudam.
+const TETO_TOTAL_JS = 11_060_000;
 
 const arquivos = readdirSync('dist/assets');
 const kb = (bytes) => `${(bytes / 1000).toFixed(1)} KB`;

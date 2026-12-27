@@ -75,12 +75,16 @@ check('escolha leva a Rádio, Pregação e Podcast', inicio.includes('ligarRadio
 check('Palavra de hoje com arte à direita e véu escuro', inicio.includes('inset-y-0 right-0') && inicio.includes('rgba(12,26,18,0.94)'));
 check('sumário da inicial aponta ao Ouvir', inicio.includes("{ rotulo: 'Ouvir', alvo: 'inicio-ouvir' }"));
 
-check('fundo musical desligado por padrão, escolha salva',
-  pagina.includes('dalet-podcast-fundo-musical-v1') && pagina.includes('useState(false)'));
-check('fundo musical Kevin MacLeod CC BY 4.0 com crédito',
-  pagina.includes('READER_MUSIC_TRACKS') && pagina.includes('readerMusicCredit') && pagina.includes('Licença CC BY 4.0'));
-check('fundo musical baixo sob a voz e só com episódio',
-  pagina.includes('VOLUME_FUNDO = 0.08') && pagina.includes('episodioTocando'));
+const fundo = readFileSync('src/dalet/player/FundoMusical.tsx', 'utf8');
+const servicoMusica = readFileSync('src/dalet/services/readerMusicService.ts', 'utf8');
+check('fundo musical único compartilhado, desligado por padrão, escolha salva',
+  pagina.includes("import { FundoMusical }") && fundo.includes('dalet-podcast-fundo-musical-v1') && fundo.includes('ligado: false'));
+check('fundo musical CC BY 4.0 com crédito por autor',
+  fundo.includes('READER_MUSIC_TRACKS') && fundo.includes('readerMusicCredit') && fundo.includes('CC BY 4.0') && servicoMusica.includes("credit: 'Sascha Ende (ende.app)'"));
+check('Piano emocional no fundo/leitura, fora da Rádio',
+  servicoMusica.includes("title: 'Podcast Music Vol. 7 [Emotional Piano]'") && existsSync('public/musicas/piano-emocional.mp3') && statSync('public/musicas/piano-emocional.mp3').size < 3 * 1024 * 1024 && !readFileSync('src/dalet/player/radioDalet.ts','utf8').includes('Podcast Music Vol. 7'));
+check('fundo musical baixo sob a voz, volume salvo e só com áudio tocando',
+  fundo.includes('volume: 0.08') && fundo.includes('Volume do fundo') && fundo.includes('tocando'));
 
 const menu = readFileSync('src/dalet/core/navigationMenuData.ts', 'utf8');
 check('entrada única do podcast no menu',

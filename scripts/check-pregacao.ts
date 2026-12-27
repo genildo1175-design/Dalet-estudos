@@ -29,6 +29,7 @@ check('manchete DALET | PREGAÇÃO', pagina.includes('DALET | PREGAÇÃO'));
 check('selo de narração e tradução por IA não revisada',
   pagina.includes('Narração por IA') && pagina.includes('Tradução por IA') && pagina.includes('não revisada'));
 check('player modular da casa com velocidade', pagina.includes('PlayerDalet') && pagina.includes('velocidadeControlavel'));
+check('fundo musical único compartilhado com o Podcast', pagina.includes("import { FundoMusical }") && pagina.includes('<FundoMusical tocando={tocando} />') && pagina.includes('aoTocar={setTocando}'));
 check('progresso salvo no aparelho', pagina.includes('dalet-pregacao-progresso-edwards-v1') && pagina.includes('dalet-pregacao-progresso-spurgeon-luz-v1'));
 check('sem bastidores na tela',
   !/piloto|em breve|em preparação|nenhuma pregação/i.test(
