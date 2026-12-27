@@ -10378,3 +10378,12 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - Verificação local verde: `npm run strong` 26 verificações, `tsc` sem erro, build ok, `check-tamanhos` dentro do teto (total JS local conjunto 11.049,9 KB). As duas provas antigas quebradas na `main` seguem fora da etapa. Amostra: `amostra-strong-um-sumario-2026-12-27.html`. Sem prova nos aparelhos dele.
 - App: https://dalet-estudos.vercel.app/
 
+
+## Rádio Dalet — "Wake Up" faixa 17 — publicado (27 dez 2026)
+- Genildo enviou `wake-up-by-ende-dot-app.mp3` às 00:11 -03 de 27 dez 2026 e disse: "para a rádio". Preparado localmente e aprovado por Genildo às 00:15 -03 de 27 dez 2026 para subir e publicar. Upload do MP3 pelo navegador confirmado em `0733cd8`; código e prova da faixa já estavam na `main` (`dd73297` e `37793a7`, junto da etapa anterior aprovada), sem incluir o Dicionário Strong unificado ainda não aprovado. Deploy manual de produção READY com alias principal. Nada apagado, sem SQL.
+- Arquivo e licença conferidos pelas etiquetas: "Wake Up", Sascha Ende, álbum ENDE.APP, gênero Cinematic/Piano/Classical, piano com violoncelo e violino, 3:02 (182 s), © 2026 Sascha Ende · **CC BY 4.0**, fonte oficial https://ende.app/en/song/13596-wake-up e licença https://ende.app/standard-license. SHA-256 `6e0140cc…3840f`.
+- Como ficou: faixa 17 da Rádio Dalet, depois de "Childhood" — id `wake-up`, "Sascha Ende · piano, violoncelo e violino", `/radio/sascha-ende-wake-up.mp3`, 182 s. Crédito CC BY 4.0 na linha do Sascha Ende em `CREDITOS_RADIO`. Grade pelo relógio, pré-carga e reserva de áudio do pendrive valem para ela; só baixa ao tocar/pré-carregar.
+- Peso: MP3 de 4.233.520 bytes (4,0 MB) em `public/radio/sascha-ende-wake-up.mp3` (upload `0733cd8`); no celular só baixa a faixa que toca.
+- **Teto de JS:** total medido **11.050,0 KB, dentro do teto aprovado de 11,06 MB** — publicar não pede subir teto.
+- Arquivos: novo `public/radio/sascha-ende-wake-up.mp3` (upload `0733cd8`), alterados `src/dalet/player/radioDalet.ts`, `scripts/check-radio.ts` (dezessete faixas, crédito, áudio presente/leve) e este registro como publicado. Verificação local verde: `npm run radio` (dezessete faixas conferida), `tsc` sem erro, build ok, `check-tamanhos` dentro do teto, MP3 presente no `dist/radio/`. As duas provas antigas quebradas na `main` seguem fora da etapa. Amostra: `amostra-radio-wake-up-2026-12-27.html`. Sem prova nos aparelhos dele — ouvir na grade é teste dele, pelo ouvido.
+- App: https://dalet-estudos.vercel.app/
