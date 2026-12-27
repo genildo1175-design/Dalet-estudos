@@ -36,6 +36,7 @@ export const FAIXAS_RADIO: FaixaRadio[] = [
   { id: 'brandenburg-no4-1-bwv1049', titulo: 'Brandenburg Concerto No4-1 BWV1049', artista: 'Kevin MacLeod · clássico', audioSrc: '/radio/kevin-macleod-brandenburg-no4-1-bwv1049.mp3', duracaoSegundos: 438 },
   { id: 'relent', titulo: 'Relent', artista: 'Kevin MacLeod · harpa e clarinete', audioSrc: '/radio/kevin-macleod-relent.mp3', duracaoSegundos: 175 },
   { id: 'windswept', titulo: 'Windswept', artista: 'Kevin MacLeod · violão e cordas', audioSrc: '/radio/kevin-macleod-windswept.mp3', duracaoSegundos: 208 },
+  { id: 'evening-fall-piano', titulo: 'Evening Fall (Piano)', artista: 'Kevin MacLeod · piano', audioSrc: '/radio/kevin-macleod-evening-fall-piano.mp3', duracaoSegundos: 165 },
 ];
 
 export const CREDITOS_RADIO = [
@@ -45,6 +46,7 @@ export const CREDITOS_RADIO = [
   "\"Angels We Have Heard (piano)\" e \"Brandenburg Concerto No4-1 BWV1049\" Kevin MacLeod (incompetech.com) - Licensed under Creative Commons: By Attribution 4.0 License. http://creativecommons.org/licenses/by/4.0/",
   "Relent — Kevin MacLeod (incompetech.com), CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
   "Windswept — Kevin MacLeod (incompetech.com), CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "\"Evening Fall (Piano)\" Kevin MacLeod (incompetech.com) - Licensed under Creative Commons: By Attribution 4.0 License. http://creativecommons.org/licenses/by/4.0/",
 ];
 
 export const EVENTO_RADIO_LIGOU = 'dalet-radio-ligou';
