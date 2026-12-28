@@ -14,6 +14,8 @@
  * aba em segundo plano frear os eventos. Trocar de página não
  * toca no motor: ele vive fora das telas, um só no app inteiro.
  */
+import { AMBIENTES, ambienteSalvo, criarLimitador, dbParaGanho, gerarImpulso, reforcoSalvo } from './ambientes';
+
 export type FaixaRadio = {
   id: string;
   titulo: string;
@@ -114,6 +116,11 @@ let nos: {
   agudo: BiquadFilterNode;
   molhado: GainNode;
   atraso: DelayNode;
+  convolucao: ConvolverNode;
+  ambienteMolhado: GainNode;
+  ambienteAtraso: DelayNode;
+  reforco: GainNode;
+  ambienteAtual: number;
 } | null = null;
 
 function garantirEfeitos() {
@@ -144,12 +151,19 @@ function garantirEfeitos() {
     const filtro = ctx.createBiquadFilter();
     filtro.type = 'highpass';
     filtro.frequency.value = 300;
+    const convolucao = ctx.createConvolver();
+    const ambienteMolhado = ctx.createGain();
+    ambienteMolhado.gain.value = 0;
+    const ambienteAtraso = ctx.createDelay(0.2);
+    const reforco = ctx.createGain();
+    reforco.connect(criarLimitador(ctx)).connect(ctx.destination);
     ctx.createMediaElementSource(atual).connect(grave);
     ctx.createMediaElementSource(entrante).connect(grave);
     grave.connect(medio).connect(agudo);
-    agudo.connect(seco).connect(ctx.destination);
-    agudo.connect(atraso).connect(filtro).connect(molhado).connect(ctx.destination);
-    nos = { grave, medio, agudo, molhado, atraso };
+    agudo.connect(seco).connect(reforco);
+    agudo.connect(atraso).connect(filtro).connect(molhado).connect(reforco);
+    agudo.connect(ambienteAtraso).connect(convolucao).connect(ambienteMolhado).connect(reforco);
+    nos = { grave, medio, agudo, molhado, atraso, convolucao, ambienteMolhado, ambienteAtraso, reforco, ambienteAtual: -1 };
     ctx.onstatechange = () => {
       if (estado.ligada && ctx?.state === 'suspended') {
         void ctx.resume().catch(() => undefined);
@@ -173,6 +187,15 @@ export function aplicarEfeitosSalvos() {
     const surround = Number(localStorage.getItem('dalet-player-surround-v1') ?? 0);
     nos.molhado.gain.value = [0, 0.18, 0.32, 0.48][surround] ?? 0;
     nos.atraso.delayTime.value = [0.012, 0.012, 0.02, 0.03][surround] ?? 0.012;
+    const indiceAmbiente = ambienteSalvo();
+    const ambiente = AMBIENTES[indiceAmbiente];
+    if (ctx && nos.ambienteAtual !== indiceAmbiente) {
+      nos.convolucao.buffer = gerarImpulso(ctx, ambiente);
+      nos.ambienteAtual = indiceAmbiente;
+    }
+    nos.ambienteMolhado.gain.value = ambiente.molhado;
+    nos.ambienteAtraso.delayTime.value = ambiente.preAtraso;
+    nos.reforco.gain.value = dbParaGanho(reforcoSalvo());
   } catch {
     /* sem armazenamento */
   }

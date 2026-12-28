@@ -7,6 +7,7 @@ import {
   estadoRadio,
   pararRadio,
 } from './radioDalet';
+import { AMBIENTES, CHAVE_AMBIENTE, CHAVE_REFORCO, REFORCOS_DB, ambienteSalvo, reforcoSalvo } from './ambientes';
 
 /**
  * Miniplayer da Rádio Dalet (24 dez 2026): canto inferior, sinal de
@@ -63,6 +64,8 @@ export function RadioMiniPlayer({ aoAbrirRadio }: { aoAbrirRadio: () => void }) 
       return 0;
     }
   });
+  const [ambiente, setAmbiente] = useState(ambienteSalvo);
+  const [reforco, setReforco] = useState(reforcoSalvo);
   const [volume, setVolume] = useState(() => {
     try {
       const v = Number(localStorage.getItem('dalet-player-volume-v1') ?? 1);
@@ -89,6 +92,16 @@ export function RadioMiniPlayer({ aoAbrirRadio }: { aoAbrirRadio: () => void }) 
   const mudarSurround = (valor: number) => {
     setSurround(valor);
     guardar('dalet-player-surround-v1', String(valor));
+    aplicarEfeitosSalvos();
+  };
+  const mudarAmbiente = (valor: number) => {
+    setAmbiente(valor);
+    guardar(CHAVE_AMBIENTE, String(valor));
+    aplicarEfeitosSalvos();
+  };
+  const mudarReforco = (valor: number) => {
+    setReforco(valor);
+    guardar(CHAVE_REFORCO, String(valor));
     aplicarEfeitosSalvos();
   };
   const mudarVolume = (valor: number) => {
@@ -155,6 +168,42 @@ export function RadioMiniPlayer({ aoAbrirRadio }: { aoAbrirRadio: () => void }) 
                 }`}
               >
                 {nome}
+              </button>
+            ))}
+          </div>
+          <p className="mt-3 text-[13px] font-semibold">Ambiente</p>
+          <div className="mt-1.5 flex flex-wrap gap-1.5" role="group" aria-label="Ambiente">
+            {AMBIENTES.map((item, valor) => (
+              <button
+                key={item.nome}
+                type="button"
+                aria-pressed={ambiente === valor}
+                onClick={() => mudarAmbiente(valor)}
+                className={`min-h-[36px] rounded-full px-3 text-[13px] font-semibold cursor-pointer ${
+                  ambiente === valor
+                    ? 'bg-[#F2C94C] text-[#173F1B]'
+                    : 'border border-white/25 text-white'
+                }`}
+              >
+                {item.nome}
+              </button>
+            ))}
+          </div>
+          <p className="mt-3 text-[13px] font-semibold">Reforço de volume</p>
+          <div className="mt-1.5 flex flex-wrap gap-1.5" role="group" aria-label="Reforço de volume">
+            {REFORCOS_DB.map((db) => (
+              <button
+                key={db}
+                type="button"
+                aria-pressed={reforco === db}
+                onClick={() => mudarReforco(db)}
+                className={`min-h-[36px] rounded-full px-3 text-[13px] font-semibold cursor-pointer ${
+                  reforco === db
+                    ? 'bg-[#F2C94C] text-[#173F1B]'
+                    : 'border border-white/25 text-white'
+                }`}
+              >
+                {db === 0 ? 'Desligado' : `+${db} dB`}
               </button>
             ))}
           </div>

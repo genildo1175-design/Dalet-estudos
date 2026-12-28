@@ -1,0 +1,81 @@
+/**
+ * Ambientes (reverberação) e reforço de volume do equalizador Dalet.
+ * Pedidos por Genildo em 27 dez 2026: concerto, ao vivo, sala de estar,
+ * hangar e auditório; reforço de volume independente do aparelho.
+ * A reverberação usa convolução com impulso gerado na hora (ruído com
+ * decaimento), sem arquivo externo e sem baixar nada.
+ */
+export type Ambiente = {
+  nome: string;
+  /** segundos de cauda da reverberação */
+  duracao: number;
+  /** quanto a cauda cai (maior = mais seca) */
+  decaimento: number;
+  /** volume da reverberação misturada (0 = desligado) */
+  molhado: number;
+  /** atraso antes da reverberação, em segundos */
+  preAtraso: number;
+};
+
+export const AMBIENTES: Ambiente[] = [
+  { nome: 'Desligado', duracao: 0, decaimento: 0, molhado: 0, preAtraso: 0 },
+  { nome: 'Sala de estar', duracao: 0.7, decaimento: 3.2, molhado: 0.16, preAtraso: 0.008 },
+  { nome: 'Ao vivo', duracao: 1.4, decaimento: 2.6, molhado: 0.24, preAtraso: 0.02 },
+  { nome: 'Auditório', duracao: 2.2, decaimento: 2.2, molhado: 0.3, preAtraso: 0.03 },
+  { nome: 'Concerto', duracao: 3.0, decaimento: 1.9, molhado: 0.36, preAtraso: 0.04 },
+  { nome: 'Hangar', duracao: 4.5, decaimento: 1.5, molhado: 0.44, preAtraso: 0.06 },
+];
+
+/** Reforço de volume em dB, por cima do volume do aparelho. */
+export const REFORCOS_DB = [0, 3, 6, 9, 12];
+
+export const CHAVE_AMBIENTE = 'dalet-player-ambiente-v1';
+export const CHAVE_REFORCO = 'dalet-player-reforco-v1';
+
+export function ambienteSalvo(): number {
+  try {
+    const v = Number(localStorage.getItem(CHAVE_AMBIENTE) ?? 0);
+    return Number.isInteger(v) && v >= 0 && v < AMBIENTES.length ? v : 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function reforcoSalvo(): number {
+  try {
+    const v = Number(localStorage.getItem(CHAVE_REFORCO) ?? 0);
+    return REFORCOS_DB.includes(v) ? v : 0;
+  } catch {
+    return 0;
+  }
+}
+
+/** Impulso estéreo de ruído com decaimento, gerado localmente. */
+export function gerarImpulso(ctx: BaseAudioContext, ambiente: Ambiente): AudioBuffer | null {
+  if (ambiente.duracao <= 0) return null;
+  const taxa = ctx.sampleRate;
+  const comprimento = Math.max(1, Math.floor(taxa * ambiente.duracao));
+  const buffer = ctx.createBuffer(2, comprimento, taxa);
+  for (let canal = 0; canal < 2; canal += 1) {
+    const dados = buffer.getChannelData(canal);
+    for (let i = 0; i < comprimento; i += 1) {
+      dados[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / comprimento, ambiente.decaimento);
+    }
+  }
+  return buffer;
+}
+
+/** Limitador suave para o reforço não distorcer nem estourar. */
+export function criarLimitador(ctx: BaseAudioContext): DynamicsCompressorNode {
+  const comp = ctx.createDynamicsCompressor();
+  comp.threshold.value = -6;
+  comp.knee.value = 12;
+  comp.ratio.value = 12;
+  comp.attack.value = 0.003;
+  comp.release.value = 0.25;
+  return comp;
+}
+
+export function dbParaGanho(db: number): number {
+  return Math.pow(10, db / 20);
+}
