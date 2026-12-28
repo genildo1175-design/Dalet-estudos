@@ -19,11 +19,11 @@ export type Ambiente = {
 
 export const AMBIENTES: Ambiente[] = [
   { nome: 'Desligado', duracao: 0, decaimento: 0, molhado: 0, preAtraso: 0 },
-  { nome: 'Sala de estar', duracao: 0.7, decaimento: 3.2, molhado: 0.16, preAtraso: 0.008 },
-  { nome: 'Ao vivo', duracao: 1.4, decaimento: 2.6, molhado: 0.24, preAtraso: 0.02 },
-  { nome: 'Auditório', duracao: 2.2, decaimento: 2.2, molhado: 0.3, preAtraso: 0.03 },
-  { nome: 'Concerto', duracao: 3.0, decaimento: 1.9, molhado: 0.36, preAtraso: 0.04 },
-  { nome: 'Hangar', duracao: 4.5, decaimento: 1.5, molhado: 0.44, preAtraso: 0.06 },
+  { nome: 'Sala de estar', duracao: 0.7, decaimento: 3.2, molhado: 0.38, preAtraso: 0.008 },
+  { nome: 'Ao vivo', duracao: 1.4, decaimento: 2.6, molhado: 0.55, preAtraso: 0.02 },
+  { nome: 'Auditório', duracao: 2.2, decaimento: 2.2, molhado: 0.7, preAtraso: 0.03 },
+  { nome: 'Concerto', duracao: 3.0, decaimento: 1.9, molhado: 0.85, preAtraso: 0.04 },
+  { nome: 'Hangar', duracao: 4.5, decaimento: 1.5, molhado: 1.05, preAtraso: 0.06 },
 ];
 
 /** Reforço de volume em dB, por cima do volume do aparelho. */

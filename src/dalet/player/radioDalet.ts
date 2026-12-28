@@ -217,8 +217,23 @@ let ultimoPreparoIndice = -1;
 let ultimoPreparoEm = 0;
 let errosSeguidos = 0;
 
+// Ordem aleatória (pedido de Genildo, 27 dez 2026): sorteia a próxima
+// faixa sem repetir até tocar todas; depois embaralha de novo.
+let filaAleatoria: number[] = [];
+let proximoSorteado: number | null = null;
+function embaralharFila(excluir: number) {
+  filaAleatoria = FAIXAS_RADIO.map((_, i) => i).filter((i) => i !== excluir);
+  for (let i = filaAleatoria.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [filaAleatoria[i], filaAleatoria[j]] = [filaAleatoria[j], filaAleatoria[i]];
+  }
+}
 function proximoIndice(): number {
-  return (estado.indice + 1) % FAIXAS_RADIO.length;
+  if (proximoSorteado === null) {
+    if (filaAleatoria.length === 0) embaralharFila(estado.indice);
+    proximoSorteado = filaAleatoria.shift() ?? estado.indice;
+  }
+  return proximoSorteado;
 }
 function duracaoAtual(): number {
   return atual && Number.isFinite(atual.duration)
@@ -287,6 +302,7 @@ function concluirTroca(indice: number) {
   preparadaIndice = null;
   atual.volume = volumeSalvo();
   estado = { ligada: true, indice };
+  proximoSorteado = null;
   atualizarMediaSession();
   emitir();
 }
@@ -353,6 +369,7 @@ function avancarAgora() {
     return;
   }
   const indice = proximoIndice();
+  proximoSorteado = null;
   estado = { ligada: true, indice };
   if (preparadaIndice === indice) {
     // Usa a pré-carregada: troca de elemento, sem baixar do zero.
@@ -468,6 +485,8 @@ export function ligarRadio() {
   }
   window.dispatchEvent(new Event(EVENTO_RADIO_LIGOU));
   const ponto = pontoDaGrade();
+  filaAleatoria = [];
+  proximoSorteado = null;
   estado = { ligada: true, indice: ponto.indice };
   cruzando = false;
   preparadaIndice = null;
