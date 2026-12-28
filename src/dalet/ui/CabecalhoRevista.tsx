@@ -8,6 +8,8 @@
  * topbar do sol e menu verde são da casca e não passam por aqui.
  */
 
+import { useState } from 'react';
+
 interface CabecalhoRevistaProps {
   /** Manchete completa, ex.: "DALET | DESCOBRIR". */
   titulo: string;
@@ -41,6 +43,8 @@ interface BannerRevistaProps {
   selo: string;
   titulo: string;
   onAbrir?: () => void;
+  /** Pré-carga leve do destino no hover/foco/toque inicial. */
+  onPrecarregar?: () => void;
   rotuloAcessivel?: string;
 }
 
@@ -55,8 +59,12 @@ export function BannerRevista({
   selo,
   titulo,
   onAbrir,
+  onPrecarregar,
   rotuloAcessivel,
 }: BannerRevistaProps) {
+  // Resposta imediata ao toque: sem isto o banner parecia travado
+  // enquanto o módulo destino baixava (28 dez 2026).
+  const [abrindo, setAbrindo] = useState(false);
   const conteudo = (
     <>
       <img
@@ -86,11 +94,26 @@ export function BannerRevista({
   return (
     <button
       type="button"
-      onClick={onAbrir}
+      aria-busy={abrindo}
+      onPointerEnter={onPrecarregar}
+      onPointerDown={onPrecarregar}
+      onFocus={onPrecarregar}
+      onClick={() => {
+        setAbrindo(true);
+        onAbrir();
+      }}
       aria-label={rotuloAcessivel ?? titulo}
-      className={`${classe} cursor-pointer text-left transition-transform active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]`}
+      className={`${classe} relative cursor-pointer text-left transition-transform active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${abrindo ? 'opacity-80' : ''}`}
     >
       {conteudo}
+      {abrindo && (
+        <span
+          role="status"
+          className="absolute right-3 top-3 rounded-full bg-[#14100A]/85 px-3 py-1 text-xs font-semibold text-[#F5EBD0]"
+        >
+          Abrindo…
+        </span>
+      )}
     </button>
   );
 }
