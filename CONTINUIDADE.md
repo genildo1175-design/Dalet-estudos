@@ -10443,3 +10443,8 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - Licença conferida faixa a faixa no Free Music Archive: CC BY-SA 4.0 (uso inclusive comercial, crédito na tela em CREDITOS_RADIO). Arquivos: `public/radio/lee-wastler-grace-abound.mp3`, `lee-wastler-glory-to-the-king.mp3`, `lee-wastler-i-worship-thee.mp3`, `lee-wastler-dusty-streets.mp3`.
 - Alterados: `src/dalet/player/radioDalet.ts`, `scripts/check-radio.ts` (vinte e quatro faixas) e este registro. Nenhum para apagar.
 - App: https://dalet-estudos.vercel.app/
+
+
+## Atualização — 27 dez 2026 (noite): ambientes e reforço de volume no equalizador
+
+- Pedidos por Genildo e aprovados para publicar depois das quatro faixas de Lee Wastler: ambientes de reverberação (Sala de estar, Ao vivo, Auditório, Concerto, Hangar) gerados no aparelho por convolução, sem arquivo externo; reforço de volume independente do aparelho (Desligado, +3, +6, +9, +12 dB) com limitador. Valem na Rádio e no player de Podcast/Pregação, um controle só, escolhas salvas (`dalet-player-ambiente-v1`, `dalet-player-reforco-v1`). Arquivos: novo `src/dalet/player/ambientes.ts`, `radioDalet.ts`, `RadioMiniPlayer.tsx`, `PlayerDalet.tsx`, `scripts/check-radio.ts`. Não testado nos aparelhos de Genildo até ele ouvir.
