@@ -3,7 +3,10 @@
  * áudio. A voz e a qualidade variam por aparelho e sistema — isso é
  * declarado na tela onde o botão aparece.
  */
-export function falarPronuncia(texto: string, idioma: 'he-IL' | 'el-GR' | 'pt-BR') {
+export function falarPronuncia(
+  texto: string,
+  idioma: 'he-IL' | 'el-GR' | 'pt-BR' | 'it-IT',
+) {
   try {
     const synth = window.speechSynthesis;
     if (!synth) return;
