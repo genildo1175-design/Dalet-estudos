@@ -14,7 +14,7 @@
  * aba em segundo plano frear os eventos. Trocar de página não
  * toca no motor: ele vive fora das telas, um só no app inteiro.
  */
-import { AMBIENTES, ambienteSalvo, criarLimitador, dbParaGanho, gerarImpulso, reforcoSalvo } from './ambientes';
+import { AMBIENTES, ambienteSalvo, criarLimitador, dbParaGanho, ganhoSecoPara, gerarImpulso, reforcoSalvo, suavizar } from './ambientes';
 
 export type FaixaRadio = {
   id: string;
@@ -116,6 +116,7 @@ let nos: {
   agudo: BiquadFilterNode;
   molhado: GainNode;
   atraso: DelayNode;
+  seco: GainNode;
   convolucao: ConvolverNode;
   ambienteMolhado: GainNode;
   ambienteAtraso: DelayNode;
@@ -163,7 +164,7 @@ function garantirEfeitos() {
     agudo.connect(seco).connect(reforco);
     agudo.connect(atraso).connect(filtro).connect(molhado).connect(reforco);
     agudo.connect(ambienteAtraso).connect(convolucao).connect(ambienteMolhado).connect(reforco);
-    nos = { grave, medio, agudo, molhado, atraso, convolucao, ambienteMolhado, ambienteAtraso, reforco, ambienteAtual: -1 };
+    nos = { grave, medio, agudo, seco, molhado, atraso, convolucao, ambienteMolhado, ambienteAtraso, reforco, ambienteAtual: -1 };
     ctx.onstatechange = () => {
       if (estado.ligada && ctx?.state === 'suspended') {
         void ctx.resume().catch(() => undefined);
@@ -181,21 +182,34 @@ export function aplicarEfeitosSalvos() {
   if (!nos) return;
   try {
     const eq = JSON.parse(localStorage.getItem('dalet-player-eq-v1') ?? '[0,0,0]') as number[];
-    nos.grave.gain.value = eq[0] ?? 0;
-    nos.medio.gain.value = eq[1] ?? 0;
-    nos.agudo.gain.value = eq[2] ?? 0;
     const surround = Number(localStorage.getItem('dalet-player-surround-v1') ?? 0);
-    nos.molhado.gain.value = [0, 0.18, 0.32, 0.48][surround] ?? 0;
-    nos.atraso.delayTime.value = [0.012, 0.012, 0.02, 0.03][surround] ?? 0.012;
     const indiceAmbiente = ambienteSalvo();
     const ambiente = AMBIENTES[indiceAmbiente];
-    if (ctx && nos.ambienteAtual !== indiceAmbiente) {
-      nos.convolucao.buffer = gerarImpulso(ctx, ambiente);
-      nos.ambienteAtual = indiceAmbiente;
+    if (!ctx) return;
+    // Tudo com rampa curta: salto seco com o som tocando estala.
+    suavizar(nos.grave.gain, eq[0] ?? 0, ctx);
+    suavizar(nos.medio.gain, eq[1] ?? 0, ctx);
+    suavizar(nos.agudo.gain, eq[2] ?? 0, ctx);
+    suavizar(nos.molhado.gain, [0, 0.18, 0.32, 0.48][surround] ?? 0, ctx);
+    suavizar(nos.atraso.delayTime, [0.012, 0.012, 0.02, 0.03][surround] ?? 0.012, ctx);
+    suavizar(nos.seco.gain, ganhoSecoPara(ambiente.molhado), ctx, 0.15);
+    suavizar(nos.ambienteAtraso.delayTime, ambiente.preAtraso, ctx, 0.15);
+    suavizar(nos.reforco.gain, dbParaGanho(reforcoSalvo()), ctx, 0.15);
+    if (nos.ambienteAtual !== indiceAmbiente) {
+      // Troca o impulso com o molhado zerado por rampa, para a
+      // troca de buffer nunca soar como estalo no meio da música.
+      const nosTroca = nos;
+      const ctxTroca = ctx;
+      suavizar(nosTroca.ambienteMolhado.gain, 0, ctxTroca, 0.09);
+      window.setTimeout(() => {
+        if (nos !== nosTroca) return;
+        nosTroca.convolucao.buffer = gerarImpulso(ctxTroca, ambiente);
+        nosTroca.ambienteAtual = indiceAmbiente;
+        suavizar(nosTroca.ambienteMolhado.gain, ambiente.molhado, ctxTroca, 0.25);
+      }, 100);
+    } else {
+      suavizar(nos.ambienteMolhado.gain, ambiente.molhado, ctx, 0.15);
     }
-    nos.ambienteMolhado.gain.value = ambiente.molhado;
-    nos.ambienteAtraso.delayTime.value = ambiente.preAtraso;
-    nos.reforco.gain.value = dbParaGanho(reforcoSalvo());
   } catch {
     /* sem armazenamento */
   }

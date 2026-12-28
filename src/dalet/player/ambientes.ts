@@ -68,14 +68,32 @@ export function gerarImpulso(ctx: BaseAudioContext, ambiente: Ambiente): AudioBu
 /** Limitador suave para o reforço não distorcer nem estourar. */
 export function criarLimitador(ctx: BaseAudioContext): DynamicsCompressorNode {
   const comp = ctx.createDynamicsCompressor();
-  comp.threshold.value = -6;
+  comp.threshold.value = -3;
   comp.knee.value = 12;
   comp.ratio.value = 12;
-  comp.attack.value = 0.003;
+  comp.attack.value = 0.001;
   comp.release.value = 0.25;
   return comp;
 }
 
 export function dbParaGanho(db: number): number {
   return Math.pow(10, db / 20);
+}
+
+/**
+ * Muda um parâmetro de áudio com rampa curta em vez de salto seco.
+ * Salto seco em ganho/atraso com o som tocando produz estalo
+ * (relato de Genildo, 28 dez 2026); a rampa de ~80ms some com ele
+ * sem o ouvido perceber atraso na resposta do botão.
+ */
+export function suavizar(param: AudioParam, valor: number, ctx: BaseAudioContext, segundos = 0.08) {
+  const agora = ctx.currentTime;
+  param.cancelScheduledValues(agora);
+  param.setValueAtTime(param.value, agora);
+  param.linearRampToValueAtTime(valor, agora + segundos);
+}
+
+/** Teto da soma seco+molhado: quanto mais reverberação, menos seco. */
+export function ganhoSecoPara(molhado: number): number {
+  return 1 / (1 + molhado * 0.55);
 }
