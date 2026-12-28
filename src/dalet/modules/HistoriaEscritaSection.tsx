@@ -17,7 +17,7 @@ export function HistoriaEscritaSection({
   onAbrirStrong: () => void;
 }) {
   return (
-    <div className="space-y-8">
+    <div className="min-w-0 max-w-full space-y-8 overflow-x-clip">
       <section
         id="laboratorio-escrita-historia"
         className="scroll-mt-24 space-y-4"
@@ -85,8 +85,8 @@ export function HistoriaEscritaSection({
             aparelho e sistema.
           </p>
         </div>
-        <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] overflow-x-auto">
-          <table className="w-full text-left border-collapse text-sm min-w-[720px]">
+        <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] max-w-full overflow-x-auto overscroll-x-contain">
+          <table className="w-full text-left border-collapse text-sm [overflow-wrap:anywhere] sm:min-w-[720px]">
             <thead>
               <tr className="border-b border-[var(--dalet-border)] text-xs text-[var(--dalet-ink-muted)]">
                 <th className="p-3 font-semibold">Letra</th>
@@ -104,7 +104,7 @@ export function HistoriaEscritaSection({
                   key={letra.nome}
                   className="border-b border-[var(--dalet-border)] align-top"
                 >
-                  <td className="p-3 whitespace-nowrap">
+                  <td className="p-3 break-words">
                     <span dir="rtl" lang="he" className="text-xl font-semibold text-[var(--dalet-olive-950)]">
                       {letra.hebraico}
                     </span>{' '}
@@ -118,8 +118,8 @@ export function HistoriaEscritaSection({
                   </td>
                   <td className="p-3">{letra.significadoNome}</td>
                   <td className="p-3 text-xl">{letra.fenicio}</td>
-                  <td className="p-3 whitespace-nowrap">{letra.grego}</td>
-                  <td className="p-3 text-xs whitespace-nowrap">
+                  <td className="p-3 break-words">{letra.grego}</td>
+                  <td className="p-3 text-xs break-words">
                     {ROTULO_EVIDENCIA[letra.evidencia]}
                   </td>
                   <td className="p-3">

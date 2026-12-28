@@ -45,7 +45,7 @@ export function EnciclopediaIdiomasSection({
   const [respostas, setRespostas] = useState<Record<number, number>>({});
 
   return (
-    <div className="space-y-8">
+    <div className="min-w-0 max-w-full space-y-8 overflow-x-clip">
       <section className="space-y-3">
         <h3 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">
           {titulo}
@@ -85,7 +85,7 @@ export function EnciclopediaIdiomasSection({
             {secao.blocos.map((bloco) => (
               <article
                 key={bloco.titulo}
-                className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-4 sm:p-5 space-y-3"
+                className="min-w-0 max-w-full rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-4 sm:p-5 space-y-3"
               >
                 <h4 className="font-dalet-display text-lg font-semibold text-[var(--dalet-olive-950)]">
                   {bloco.titulo}
@@ -94,8 +94,8 @@ export function EnciclopediaIdiomasSection({
                   {bloco.texto}
                 </p>
                 {bloco.tabela && (
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-left border-collapse text-sm min-w-[560px]">
+                  <div className="max-w-full overflow-x-auto overscroll-x-contain">
+                    <table className="w-full text-left border-collapse text-sm [overflow-wrap:anywhere] sm:min-w-[560px]">
                       <thead>
                         <tr className="border-b border-[var(--dalet-border)] text-xs text-[var(--dalet-ink-muted)]">
                           {bloco.tabela.cabecalho.map((coluna) => (
@@ -116,7 +116,7 @@ export function EnciclopediaIdiomasSection({
                                 key={indice}
                                 className={
                                   indice === 0
-                                    ? 'p-2 font-semibold whitespace-nowrap'
+                                    ? 'p-2 font-semibold break-words'
                                     : 'p-2'
                                 }
                               >
@@ -184,13 +184,13 @@ export function EnciclopediaIdiomasSection({
         {leitura.map((versiculo) => (
           <article
             key={versiculo.referencia}
-            className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-4 sm:p-5 space-y-3"
+            className="min-w-0 max-w-full rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-4 sm:p-5 space-y-3"
           >
             <h4 className="font-dalet-display text-lg font-semibold text-[var(--dalet-olive-950)]">
               {versiculo.referencia}
             </h4>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-sm min-w-[640px]">
+            <div className="max-w-full overflow-x-auto overscroll-x-contain">
+              <table className="w-full text-left border-collapse text-sm [overflow-wrap:anywhere] sm:min-w-[640px]">
                 <thead>
                   <tr className="border-b border-[var(--dalet-border)] text-xs text-[var(--dalet-ink-muted)]">
                     <th className="p-2 font-semibold">Palavra</th>
@@ -207,7 +207,7 @@ export function EnciclopediaIdiomasSection({
                       key={palavra.texto + palavra.transliteracao}
                       className="border-b border-[var(--dalet-border)] align-top"
                     >
-                      <td className="p-2 whitespace-nowrap">
+                      <td className="p-2 break-words">
                         <span
                           lang={langTexto}
                           dir={rtl ? 'rtl' : undefined}
@@ -219,7 +219,7 @@ export function EnciclopediaIdiomasSection({
                       <td className="p-2">{palavra.transliteracao}</td>
                       <td className="p-2">{palavra.analise}</td>
                       <td className="p-2">{palavra.significado}</td>
-                      <td className="p-2 whitespace-nowrap">{palavra.strong}</td>
+                      <td className="p-2 break-words">{palavra.strong}</td>
                       <td className="p-2">
                         <button
                           type="button"
@@ -263,7 +263,7 @@ export function EnciclopediaIdiomasSection({
             return (
               <article
                 key={exercicio.pergunta}
-                className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-4 sm:p-5 space-y-3"
+                className="min-w-0 max-w-full rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-4 sm:p-5 space-y-3"
               >
                 <p className="text-sm font-semibold text-[var(--dalet-ink)]">
                   {indice + 1}. {exercicio.pergunta}

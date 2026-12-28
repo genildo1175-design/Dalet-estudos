@@ -259,7 +259,7 @@ export default function LaboratorioIdiomasModule({
   ];
 
   return (
-    <div className="mx-auto w-full min-w-0 max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6">
+    <div className="mx-auto w-full min-w-0 max-w-[1440px] overflow-x-clip space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6">
       {/* Padrão revista Genealogias (22 dez 2026): barra escura,
           linha, manchete, linha e então o assunto. */}
       <SumarioRevista
@@ -419,7 +419,7 @@ export default function LaboratorioIdiomasModule({
 
       {/* ÁREA 1: HEBRAICO BÍBLICO */}
       {activeArea === 'hebraico' && (
-        <div className="space-y-8">
+        <div className="min-w-0 max-w-full space-y-8 overflow-x-clip">
           {!hasAnyHebrewMatches && (
             <EmptyState
               title="Nenhum elemento hebraico encontrado"
@@ -574,8 +574,8 @@ export default function LaboratorioIdiomasModule({
                 </p>
               </div>
 
-              <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] overflow-x-auto">
-                <table className="w-full text-left border-collapse text-sm">
+              <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] max-w-full overflow-x-auto overscroll-x-contain">
+                <table className="w-full text-left border-collapse text-sm [overflow-wrap:anywhere]">
                   <thead>
                     <tr className="border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 text-xs text-[var(--dalet-ink-muted)]">
                       <th className="py-3 px-4 font-semibold">Símbolo</th>
@@ -634,8 +634,8 @@ export default function LaboratorioIdiomasModule({
                 </h3>
               </div>
 
-              <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] overflow-x-auto">
-                <table className="w-full text-left border-collapse text-sm">
+              <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] max-w-full overflow-x-auto overscroll-x-contain">
+                <table className="w-full text-left border-collapse text-sm [overflow-wrap:anywhere]">
                   <thead>
                     <tr className="border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 text-xs text-[var(--dalet-ink-muted)]">
                       <th className="py-3 px-4 font-semibold">Sinal</th>
@@ -867,8 +867,8 @@ export default function LaboratorioIdiomasModule({
                 </p>
               </div>
 
-              <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] overflow-x-auto">
-                <table className="w-full text-left border-collapse text-sm">
+              <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] max-w-full overflow-x-auto overscroll-x-contain">
+                <table className="w-full text-left border-collapse text-sm [overflow-wrap:anywhere]">
                   <thead>
                     <tr className="border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 text-xs text-[var(--dalet-ink-muted)]">
                       <th className="py-3 px-4 font-semibold">Exemplo</th>
@@ -946,8 +946,8 @@ export default function LaboratorioIdiomasModule({
                 </div>
               </div>
 
-              <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] overflow-x-auto">
-                <table className="w-full text-left border-collapse text-sm">
+              <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] max-w-full overflow-x-auto overscroll-x-contain">
+                <table className="w-full text-left border-collapse text-sm [overflow-wrap:anywhere]">
                   <thead>
                     <tr className="border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 text-xs text-[var(--dalet-ink-muted)]">
                       <th className="py-3 px-4 font-semibold">Categoria</th>
