@@ -155,7 +155,10 @@ export function SentidosPanel({
         </h3>
         <p className="mt-0.5 text-xs text-[var(--dalet-ink-muted)]">
           {pagina.selo} A contagem é do código no interlinear; o mesmo
-          original pode ser traduzido de outros jeitos.
+          original pode ser traduzido de outros jeitos. Os versículos
+          abaixo de cada sentido são só uma amostra — a lista completa,
+          de Gênesis a Apocalipse, abre no botão “Ver todas as
+          ocorrências”.
         </p>
       </div>
 
@@ -208,6 +211,13 @@ export function SentidosPanel({
 
           {sentido.amostra.length > 0 && (
             <div className="mt-2 space-y-1.5">
+              <p className="text-[11px] font-semibold text-[var(--dalet-ink-subtle)]">
+                Amostra: {sentido.amostra.length}
+                {sentido.totalOcorrencias !== null
+                  ? ` de ${sentido.totalOcorrencias.toLocaleString('pt-BR')}`
+                  : ''}{' '}
+                ocorrência(s)
+              </p>
               {sentido.amostra.map((ocorrencia) => (
                 <button
                   key={`${ocorrencia.bookId}-${ocorrencia.chapter}-${ocorrencia.verse}`}
@@ -233,7 +243,11 @@ export function SentidosPanel({
               size="sm"
               onClick={() => onVerOcorrencias(sentido.code)}
             >
-              Ocorrências de {sentido.code}
+              Ver todas as{' '}
+              {sentido.totalOcorrencias !== null
+                ? `${sentido.totalOcorrencias.toLocaleString('pt-BR')} `
+                : ''}
+              ocorrências de {sentido.code} · Gênesis a Apocalipse
             </DaletButton>
             <DaletButton
               variant="secondary"
