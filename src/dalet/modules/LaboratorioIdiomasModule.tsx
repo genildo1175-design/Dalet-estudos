@@ -3,6 +3,9 @@ import { LanguageItemDetailView } from '../components/LanguageItemDetailView';
 import { falarPronuncia } from '../components/pronuncia';
 import { HistoriaEscritaSection } from './HistoriaEscritaSection';
 import { HebraicoAcademicoSection } from './HebraicoAcademicoSection';
+import { GregoAcademicoSection } from './GregoAcademicoSection';
+import { AramaicoBiblicoSection } from './AramaicoBiblicoSection';
+import { LatimCruzSection } from './LatimCruzSection';
 import { oneOf, usePersistedState } from '../core/usePersistedState';
 import {
   GREEK_ALPHABET,
@@ -32,8 +35,8 @@ export default function LaboratorioIdiomasModule({
   onNavigateModule,
 }: DaletModuleProps) {
   const [activeArea, setActiveArea] = usePersistedState<
-    LanguageLabArea | 'escrita' | 'hebraico-academico'
-  >('dalet-idiomas-area-v1', 'hebraico', oneOf(['hebraico', 'grego', 'escrita', 'hebraico-academico']));
+    LanguageLabArea | 'escrita' | 'hebraico-academico' | 'grego-academico' | 'aramaico' | 'latim'
+  >('dalet-idiomas-area-v1', 'hebraico', oneOf(['hebraico', 'grego', 'escrita', 'hebraico-academico', 'grego-academico', 'aramaico', 'latim']));
   const [searchQuery, setSearchQuery] = useState('');
   const [greekGrammarFilter, setGreekGrammarFilter] =
     usePersistedState<GreekGrammarFilter>(
@@ -166,7 +169,38 @@ export default function LaboratorioIdiomasModule({
   // a pesquisa: seção filtrada fora não entra no sumário.
   const itensSumario = [
     { id: 'laboratorio-busca', rotulo: 'Área e busca' },
-    ...(activeArea === 'hebraico-academico'
+    ...(activeArea === 'latim'
+      ? [
+          { id: 'laboratorio-lat-essencial', rotulo: 'Latim essencial' },
+          { id: 'laboratorio-lat-cruz', rotulo: 'O título da cruz' },
+          { id: 'laboratorio-lat-vulgata', rotulo: 'Vulgata e latim da igreja' },
+          { id: 'laboratorio-lat-leitura', rotulo: 'Leitura guiada: João 1.1' },
+          { id: 'laboratorio-lat-exercicios', rotulo: 'Exercícios' },
+          { id: 'laboratorio-lat-bibliografia', rotulo: 'Fontes e método' },
+        ]
+      : activeArea === 'aramaico'
+      ? [
+          { id: 'laboratorio-ara-historia', rotulo: 'História e dialetos' },
+          { id: 'laboratorio-ara-escrita', rotulo: 'Escrita e fonologia' },
+          { id: 'laboratorio-ara-nome', rotulo: 'Substantivo e estado enfático' },
+          { id: 'laboratorio-ara-verbo', rotulo: 'Sistema verbal' },
+          { id: 'laboratorio-ara-sintaxe', rotulo: 'Sintaxe e passagens' },
+          { id: 'laboratorio-ara-jesus', rotulo: 'Palavras de Jesus' },
+          { id: 'laboratorio-ara-leitura', rotulo: 'Leitura guiada: Daniel 7' },
+          { id: 'laboratorio-ara-exercicios', rotulo: 'Exercícios' },
+          { id: 'laboratorio-ara-bibliografia', rotulo: 'Fontes e método' },
+        ]
+      : activeArea === 'grego-academico'
+      ? [
+          { id: 'laboratorio-greac-fonologia', rotulo: 'Fonologia e pronúncia' },
+          { id: 'laboratorio-greac-nome', rotulo: 'Artigo, declinações e pronomes' },
+          { id: 'laboratorio-greac-verbo', rotulo: 'Sistema verbal' },
+          { id: 'laboratorio-greac-sintaxe', rotulo: 'Sintaxe' },
+          { id: 'laboratorio-greac-leitura', rotulo: 'Leitura guiada: João 1.1' },
+          { id: 'laboratorio-greac-exercicios', rotulo: 'Exercícios' },
+          { id: 'laboratorio-greac-bibliografia', rotulo: 'Fontes e método' },
+        ]
+      : activeArea === 'hebraico-academico'
       ? [
           { id: 'laboratorio-hebac-fonologia', rotulo: 'Fonologia' },
           { id: 'laboratorio-hebac-substantivo', rotulo: 'Substantivo, artigo e pronomes' },
@@ -231,7 +265,7 @@ export default function LaboratorioIdiomasModule({
       <SumarioRevista
         rotulo="DALET | LABORATÓRIO DE IDIOMAS"
         titulo="DALET | LABORATÓRIO DE IDIOMAS"
-        chamada="Letras, pontuação, morfologia e vocabulário do hebraico e do grego."
+        chamada="História da escrita, hebraico, grego, aramaico e latim: letras, morfologia, sintaxe e leitura guiada."
         itens={itensSumario}
       />
       {/* Alternância entre Hebraico Bíblico e Grego Bíblico e busca
@@ -310,6 +344,54 @@ export default function LaboratorioIdiomasModule({
             >
               Hebraico Acadêmico
             </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeArea === 'grego-academico'}
+              onClick={() => {
+                setActiveArea('grego-academico');
+                setSearchQuery('');
+              }}
+              className={`px-4 py-2 rounded text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                activeArea === 'grego-academico'
+                  ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                  : 'text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
+              }`}
+            >
+              Grego Acadêmico
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeArea === 'aramaico'}
+              onClick={() => {
+                setActiveArea('aramaico');
+                setSearchQuery('');
+              }}
+              className={`px-4 py-2 rounded text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                activeArea === 'aramaico'
+                  ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                  : 'text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
+              }`}
+            >
+              Aramaico Bíblico
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeArea === 'latim'}
+              onClick={() => {
+                setActiveArea('latim');
+                setSearchQuery('');
+              }}
+              className={`px-4 py-2 rounded text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                activeArea === 'latim'
+                  ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                  : 'text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
+              }`}
+            >
+              Latim e a Cruz
+            </button>
           </div>
         </div>
 
@@ -323,6 +405,12 @@ export default function LaboratorioIdiomasModule({
                 ? 'Pesquisar letra (ex.: Alfa, Sigma), acento, espírito, declinação ou verbo...'
                 : activeArea === 'hebraico-academico'
                   ? 'Hebraico acadêmico — role para estudar'
+                  : activeArea === 'grego-academico'
+                    ? 'Grego acadêmico — role para estudar'
+                    : activeArea === 'aramaico'
+                      ? 'Aramaico bíblico — role para estudar'
+                      : activeArea === 'latim'
+                        ? 'Latim e a inscrição da cruz — role para estudar'
                   : 'História da escrita e pictográfico — role para ler'
           }
           containerClassName="max-w-xl"
@@ -941,6 +1029,24 @@ export default function LaboratorioIdiomasModule({
 
       {activeArea === 'hebraico-academico' && (
         <HebraicoAcademicoSection
+          onAbrirStrong={() => onNavigateModule('dicionario-strong')}
+        />
+      )}
+
+      {activeArea === 'grego-academico' && (
+        <GregoAcademicoSection
+          onAbrirStrong={() => onNavigateModule('dicionario-strong')}
+        />
+      )}
+
+      {activeArea === 'aramaico' && (
+        <AramaicoBiblicoSection
+          onAbrirStrong={() => onNavigateModule('dicionario-strong')}
+        />
+      )}
+
+      {activeArea === 'latim' && (
+        <LatimCruzSection
           onAbrirStrong={() => onNavigateModule('dicionario-strong')}
         />
       )}
