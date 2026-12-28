@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { LanguageItemDetailView } from '../components/LanguageItemDetailView';
 import { falarPronuncia } from '../components/pronuncia';
 import { HistoriaEscritaSection } from './HistoriaEscritaSection';
+import { HebraicoAcademicoSection } from './HebraicoAcademicoSection';
 import { oneOf, usePersistedState } from '../core/usePersistedState';
 import {
   GREEK_ALPHABET,
@@ -31,8 +32,8 @@ export default function LaboratorioIdiomasModule({
   onNavigateModule,
 }: DaletModuleProps) {
   const [activeArea, setActiveArea] = usePersistedState<
-    LanguageLabArea | 'escrita'
-  >('dalet-idiomas-area-v1', 'hebraico', oneOf(['hebraico', 'grego', 'escrita']));
+    LanguageLabArea | 'escrita' | 'hebraico-academico'
+  >('dalet-idiomas-area-v1', 'hebraico', oneOf(['hebraico', 'grego', 'escrita', 'hebraico-academico']));
   const [searchQuery, setSearchQuery] = useState('');
   const [greekGrammarFilter, setGreekGrammarFilter] =
     usePersistedState<GreekGrammarFilter>(
@@ -165,7 +166,17 @@ export default function LaboratorioIdiomasModule({
   // a pesquisa: seção filtrada fora não entra no sumário.
   const itensSumario = [
     { id: 'laboratorio-busca', rotulo: 'Área e busca' },
-    ...(activeArea === 'escrita'
+    ...(activeArea === 'hebraico-academico'
+      ? [
+          { id: 'laboratorio-hebac-fonologia', rotulo: 'Fonologia' },
+          { id: 'laboratorio-hebac-substantivo', rotulo: 'Substantivo, artigo e pronomes' },
+          { id: 'laboratorio-hebac-verbo', rotulo: 'Sistema verbal: os sete troncos' },
+          { id: 'laboratorio-hebac-sintaxe', rotulo: 'Sintaxe' },
+          { id: 'laboratorio-hebac-leitura', rotulo: 'Leitura guiada: Gênesis 1' },
+          { id: 'laboratorio-hebac-exercicios', rotulo: 'Exercícios' },
+          { id: 'laboratorio-hebac-bibliografia', rotulo: 'Fontes e método' },
+        ]
+      : activeArea === 'escrita'
       ? [
           { id: 'laboratorio-escrita-historia', rotulo: 'História da escrita' },
           { id: 'laboratorio-escrita-pictografico', rotulo: 'Pictográfico: as 22 letras' },
@@ -283,6 +294,22 @@ export default function LaboratorioIdiomasModule({
             >
               História da Escrita
             </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeArea === 'hebraico-academico'}
+              onClick={() => {
+                setActiveArea('hebraico-academico');
+                setSearchQuery('');
+              }}
+              className={`px-4 py-2 rounded text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                activeArea === 'hebraico-academico'
+                  ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                  : 'text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
+              }`}
+            >
+              Hebraico Acadêmico
+            </button>
           </div>
         </div>
 
@@ -294,7 +321,9 @@ export default function LaboratorioIdiomasModule({
               ? 'Pesquisar letra (ex.: Dalet, Kaf), vogal, sinal massorético ou raiz...'
               : activeArea === 'grego'
                 ? 'Pesquisar letra (ex.: Alfa, Sigma), acento, espírito, declinação ou verbo...'
-                : 'História da escrita e pictográfico — role para ler'
+                : activeArea === 'hebraico-academico'
+                  ? 'Hebraico acadêmico — role para estudar'
+                  : 'História da escrita e pictográfico — role para ler'
           }
           containerClassName="max-w-xl"
         />
@@ -908,6 +937,12 @@ export default function LaboratorioIdiomasModule({
             </section>
           )}
         </div>
+      )}
+
+      {activeArea === 'hebraico-academico' && (
+        <HebraicoAcademicoSection
+          onAbrirStrong={() => onNavigateModule('dicionario-strong')}
+        />
       )}
 
       {activeArea === 'escrita' && (
