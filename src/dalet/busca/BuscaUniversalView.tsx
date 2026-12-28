@@ -26,7 +26,7 @@
  * declaração `modos` do registro; esta tela não decide sozinha.
  */
 
-import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { ArrowRight, Clock, Compass, Search, Sparkles, X } from 'lucide-react';
 import {
   grupoBuscaVisivelNoModo,
@@ -47,6 +47,15 @@ import {
 } from './buscaUniversalService';
 import { BUSCA_GRUPOS, type BuscaDestino, type BuscaGrupoId, type BuscaResposta, type BuscaResultado } from './buscaTipos';
 import { classificarConsultaBusca } from './perguntaBusca';
+import { nomeDaPerguntaQuem } from './respostaDireta';
+
+// Resposta direta "quem foi X?" do conteúdo do Dalet, sem IA: só
+// baixa quando a pergunta tem essa forma (28 dez 2026).
+const RespostaDiretaPersonagem = lazy(() =>
+  import('./RespostaDiretaPersonagem').then((m) => ({
+    default: m.RespostaDiretaPersonagem,
+  })),
+);
 import CAPA_BIBLIA from '../../assets/images/inicio-hoje-biblia-v4.webp';
 import CAPA_ORIGINAL from '../../assets/images/inicio-descobrir-sinai-v4.webp';
 import CAPA_PESSOAS from '../../assets/images/inicio-comunidade-v4.webp';
@@ -484,6 +493,25 @@ export function BuscaUniversalView({
             </button>
           ))}
         </div>
+      )}
+
+      {buscandoTexto && nomeDaPerguntaQuem(consulta) && (
+        <Suspense fallback={null}>
+          <RespostaDiretaPersonagem
+            consulta={consulta}
+            onAbrirDestino={(destino) => {
+              setRecentes(registrarRecente(consulta));
+              onAbrirDestino(destino, {
+                id: 'resposta-direta-personagem',
+                grupo: 'pessoas',
+                titulo: consulta.trim(),
+                caminho: ['Busca', 'Resposta direta'],
+                destino,
+                pontuacao: 0,
+              });
+            }}
+          />
+        </Suspense>
       )}
 
       {ehPergunta && (
