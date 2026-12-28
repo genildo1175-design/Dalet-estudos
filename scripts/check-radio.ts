@@ -77,6 +77,11 @@ check('motor da rádio fora das páginas: singleton no shell', motor.includes('l
 
 check('botões flutuantes sobem acima do miniplayer com a rádio ligada', (()=>{const hook=readFileSync('src/dalet/player/useRadioLigada.ts','utf8');const nav=readFileSync('src/dalet/components/NavegacaoEditorialRevista.tsx','utf8');const leitura=readFileSync('src/dalet/modules/LeituraBiblicaModule.tsx','utf8');const rail=readFileSync('src/dalet/components/reader/ReaderToolsRail.tsx','utf8');return hook.includes('bottom-[10.25rem] lg:bottom-[6.5rem]')&&(nav.match(/classeAcimaDaRadio\(radioLigada\)/g)??[]).length===2&&leitura.includes('classeAcimaDaRadio(radioTocando)')&&rail.includes("radioLigada ? 'bottom-[6.5rem]' : 'bottom-6'");})());
 
+// Ambientes e reforço de volume (27 dez 2026, pedido de Genildo).
+const ambientes = readFileSync('src/dalet/player/ambientes.ts', 'utf8');
+check('ambientes do equalizador', ['Concerto', 'Ao vivo', 'Sala de estar', 'Hangar', 'Auditório'].every((n) => ambientes.includes(n)) && ambientes.includes('REFORCOS_DB') && ambientes.includes('criarLimitador'));
+check('miniplayer com ambiente e reforço', mini.includes('Ambiente') && mini.includes('Reforço de volume'));
+
 if (falhas > 0) {
   console.error(`check-radio: ${falhas} falha(s)`);
   process.exit(1);
