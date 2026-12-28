@@ -10448,3 +10448,7 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 ## Atualização — 27 dez 2026 (noite): ambientes e reforço de volume no equalizador
 
 - Pedidos por Genildo e aprovados para publicar depois das quatro faixas de Lee Wastler: ambientes de reverberação (Sala de estar, Ao vivo, Auditório, Concerto, Hangar) gerados no aparelho por convolução, sem arquivo externo; reforço de volume independente do aparelho (Desligado, +3, +6, +9, +12 dB) com limitador. Valem na Rádio e no player de Podcast/Pregação, um controle só, escolhas salvas (`dalet-player-ambiente-v1`, `dalet-player-reforco-v1`). Arquivos: novo `src/dalet/player/ambientes.ts`, `radioDalet.ts`, `RadioMiniPlayer.tsx`, `PlayerDalet.tsx`, `scripts/check-radio.ts`. Não testado nos aparelhos de Genildo até ele ouvir.
+
+## Atualização — 27 dez 2026 (noite): Rádio aleatória e ambientes mais audíveis
+
+- A pedido de Genildo: a Rádio deixa de tocar uma faixa após a outra na ordem da grade; a próxima é sorteada sem repetir até tocar todas as 24, depois embaralha de novo (a entrada ao ligar continua no ponto da grade). Ambientes com reverberação bem mais presente (mistura reforçada em todos: Sala de estar, Ao vivo, Auditório, Concerto, Hangar), porque a primeira versão quase não mostrava diferença no ouvido dele. Arquivos: `src/dalet/player/radioDalet.ts`, `src/dalet/player/ambientes.ts`, CONTINUIDADE.md. Não testado nos aparelhos dele até ele ouvir.
