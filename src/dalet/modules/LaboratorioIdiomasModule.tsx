@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import { LanguageItemDetailView } from '../components/LanguageItemDetailView';
+import { falarPronuncia } from '../components/pronuncia';
+import { HistoriaEscritaSection } from './HistoriaEscritaSection';
 import { oneOf, usePersistedState } from '../core/usePersistedState';
 import {
   GREEK_ALPHABET,
@@ -28,11 +30,9 @@ type GreekGrammarFilter = 'Todos' | 'Substantivo' | 'Verbo' | 'Flexão';
 export default function LaboratorioIdiomasModule({
   onNavigateModule,
 }: DaletModuleProps) {
-  const [activeArea, setActiveArea] = usePersistedState<LanguageLabArea>(
-    'dalet-idiomas-area-v1',
-    'hebraico',
-    oneOf(['hebraico', 'grego']),
-  );
+  const [activeArea, setActiveArea] = usePersistedState<
+    LanguageLabArea | 'escrita'
+  >('dalet-idiomas-area-v1', 'hebraico', oneOf(['hebraico', 'grego', 'escrita']));
   const [searchQuery, setSearchQuery] = useState('');
   const [greekGrammarFilter, setGreekGrammarFilter] =
     usePersistedState<GreekGrammarFilter>(
@@ -165,8 +165,14 @@ export default function LaboratorioIdiomasModule({
   // a pesquisa: seção filtrada fora não entra no sumário.
   const itensSumario = [
     { id: 'laboratorio-busca', rotulo: 'Área e busca' },
-    ...(activeArea === 'hebraico'
+    ...(activeArea === 'escrita'
       ? [
+          { id: 'laboratorio-escrita-historia', rotulo: 'História da escrita' },
+          { id: 'laboratorio-escrita-pictografico', rotulo: 'Pictográfico: as 22 letras' },
+          { id: 'laboratorio-escrita-bibliografia', rotulo: 'Fontes e método' },
+        ]
+      : activeArea === 'hebraico'
+        ? [
           ...(filteredHebrewLetters.length > 0
             ? [{ id: 'laboratorio-heb-alfabeto', rotulo: 'Alfabeto hebraico (22 letras)' }]
             : []),
@@ -201,10 +207,10 @@ export default function LaboratorioIdiomasModule({
                 },
               ]
             : []),
-          ...(filteredWords.length > 0
-            ? [{ id: 'laboratorio-gre-exemplos', rotulo: 'Exemplos de palavras bíblicas' }]
-            : []),
-        ]),
+            ...(filteredWords.length > 0
+              ? [{ id: 'laboratorio-gre-exemplos', rotulo: 'Exemplos de palavras bíblicas' }]
+              : []),
+          ]),
   ];
 
   return (
@@ -261,6 +267,22 @@ export default function LaboratorioIdiomasModule({
             >
               Grego Bíblico (24 letras)
             </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeArea === 'escrita'}
+              onClick={() => {
+                setActiveArea('escrita');
+                setSearchQuery('');
+              }}
+              className={`px-4 py-2 rounded text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                activeArea === 'escrita'
+                  ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                  : 'text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
+              }`}
+            >
+              História da Escrita
+            </button>
           </div>
         </div>
 
@@ -270,7 +292,9 @@ export default function LaboratorioIdiomasModule({
           placeholder={
             activeArea === 'hebraico'
               ? 'Pesquisar letra (ex.: Dalet, Kaf), vogal, sinal massorético ou raiz...'
-              : 'Pesquisar letra (ex.: Alfa, Sigma), acento, espírito, declinação ou verbo...'
+              : activeArea === 'grego'
+                ? 'Pesquisar letra (ex.: Alfa, Sigma), acento, espírito, declinação ou verbo...'
+                : 'História da escrita e pictográfico — role para ler'
           }
           containerClassName="max-w-xl"
         />
@@ -350,6 +374,24 @@ export default function LaboratorioIdiomasModule({
                         <p className="text-xs italic text-[var(--dalet-ink-muted)] truncate">
                           {letter.transliteration}
                         </p>
+                        <span
+                          role="button"
+                          tabIndex={0}
+                          aria-label={`Ouvir a pronúncia da letra ${letter.name}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            falarPronuncia(letter.glyph, 'he-IL');
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter') {
+                              e.stopPropagation();
+                              falarPronuncia(letter.glyph, 'he-IL');
+                            }
+                          }}
+                          className="inline-block mt-1 rounded-md border border-[var(--dalet-border)] px-2 py-0.5 text-xs"
+                        >
+                          🔊 Ouvir
+                        </span>
                       </div>
                     </button>
                   );
@@ -668,6 +710,24 @@ export default function LaboratorioIdiomasModule({
                       <p className="text-xs italic text-[var(--dalet-ink-muted)] truncate">
                         {letter.transliteration}
                       </p>
+                      <span
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`Ouvir a pronúncia da letra ${letter.name}`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          falarPronuncia(letter.lowercase, 'el-GR');
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.stopPropagation();
+                            falarPronuncia(letter.lowercase, 'el-GR');
+                          }
+                        }}
+                        className="inline-block mt-1 rounded-md border border-[var(--dalet-border)] px-2 py-0.5 text-xs"
+                      >
+                        🔊 Ouvir
+                      </span>
                     </div>
                   </button>
                 ))}
@@ -848,6 +908,12 @@ export default function LaboratorioIdiomasModule({
             </section>
           )}
         </div>
+      )}
+
+      {activeArea === 'escrita' && (
+        <HistoriaEscritaSection
+          onAbrirStrong={() => onNavigateModule('dicionario-strong')}
+        />
       )}
 
       <DaletBottomSheet
