@@ -75,6 +75,7 @@ import imgDevocional from '../../assets/images/devocional/dev-capa-amanhecer-v1.
 // após uma falha, em vez de repetir o erro guardado do lazy.
 const criarQuizBiblico = () => lazy(() => import('../components/QuizBiblico'));
 import { ligarRadio } from '../player/radioDalet';
+import { propsPrecarga } from '../ui/precargaModulo';
 
 // História da Palavra de hoje sob demanda: só baixa ao tocar para
 // abrir (20 dez 2026); a inicial não paga o pedaço na abertura.
@@ -625,7 +626,7 @@ export default function InicioModule({
             posição salva — o mesmo destino do balão verde abaixo.
             Nada de artigo inventado. */}
         <section aria-label="Matéria de capa">
-          <button type="button" onClick={() => onNavigateModule('leitura-biblica')} aria-label={`Matéria de capa: retome a leitura de hoje em ${continueLabel}`} className="dalet-home-hero rounded-[1.75rem] dalet-revista-capa relative block w-full overflow-hidden text-left text-white cursor-pointer" style={{ background: 'linear-gradient(100deg,#07271F 0%,#0B3D2E 42%,#7A4A16 100%)' }}>
+          <button type="button" {...propsPrecarga('leitura-biblica')} onClick={() => onNavigateModule('leitura-biblica')} aria-label={`Matéria de capa: retome a leitura de hoje em ${continueLabel}`} className="dalet-home-hero rounded-[1.75rem] dalet-revista-capa relative block w-full overflow-hidden text-left text-white cursor-pointer" style={{ background: 'linear-gradient(100deg,#07271F 0%,#0B3D2E 42%,#7A4A16 100%)' }}>
             <CardArt art={{ src: heroAmanhecer }} sizes="(max-width: 1400px) 100vw, 1400px" opacity={1} posicao="center" prioridade veil="linear-gradient(90deg,rgba(3,31,27,0.84) 0%,rgba(3,31,27,0.72) 30%,rgba(4,38,32,0.42) 54%,rgba(4,38,32,0) 72%)" />
             {/* Véu localizado só atrás do texto: corrige o branco
                 sobre o céu claro sem escurecer a foto inteira. */}
@@ -650,7 +651,7 @@ export default function InicioModule({
 
         {/* Continue lendo + próximo passo */}
         <section id="inicio-continuar" aria-label="Continue lendo" className="grid grid-cols-1 md:grid-cols-2 gap-4 scroll-mt-28">
-          <button type="button" onClick={() => onNavigateModule('leitura-biblica')} className={CLASSE_CARTAO} style={{ background: 'linear-gradient(100deg,#173011,#2E5A1B 55%,#58862A)' }}>
+          <button type="button" {...propsPrecarga('leitura-biblica')} onClick={() => onNavigateModule('leitura-biblica')} className={CLASSE_CARTAO} style={{ background: 'linear-gradient(100deg,#173011,#2E5A1B 55%,#58862A)' }}>
             <CardArt art={{ src: imgContinuar }} opacity={1} posicao="center 55%" veil="linear-gradient(90deg,rgba(16,38,8,0.68) 0%,rgba(24,52,12,0.34) 32%,rgba(24,52,12,0.02) 52%,rgba(24,52,12,0) 64%)" />
             <span className="relative block" style={SOMBRA_TEXTO}>
             <p className={CLASSE_ETIQUETA}>Seu próximo passo</p>
@@ -659,7 +660,7 @@ export default function InicioModule({
             <span className={`${CLASSE_CTA} mt-4 px-7 text-base text-[#173F1B]`}><span aria-hidden="true">▶</span> Continuar</span>
             </span>
           </button>
-          <button id="inicio-descobrir" type="button" onClick={() => onNavigateModule('descobrir')} className={`${CLASSE_CARTAO} scroll-mt-28`} style={{ background: 'linear-gradient(100deg,#071F4D,#0B4F9E 55%,#1B7FB8)' }}>
+          <button id="inicio-descobrir" type="button" {...propsPrecarga('descobrir')} onClick={() => onNavigateModule('descobrir')} className={`${CLASSE_CARTAO} scroll-mt-28`} style={{ background: 'linear-gradient(100deg,#071F4D,#0B4F9E 55%,#1B7FB8)' }}>
             <CardArt art={{ src: imgDescobrir }} opacity={1} posicao="center" veil="linear-gradient(90deg,rgba(4,25,64,0.66) 0%,rgba(7,43,92,0.32) 32%,rgba(7,43,92,0.02) 52%,rgba(7,43,92,0) 64%)" />
             <span className="relative block" style={SOMBRA_TEXTO}>
             <p className={CLASSE_ETIQUETA}>Descobrir</p>
@@ -675,7 +676,7 @@ export default function InicioModule({
         {/* Devocional na inicial (26 dez 2026): banner nos dois
             modos, imagem da capa do módulo, um toque abre. */}
         <section id="inicio-devocional" aria-label="Devocional" className="scroll-mt-28">
-          <button type="button" onClick={() => onNavigateModule('devocional')} className="dalet-home-vivid-card relative w-full overflow-hidden rounded-[1.75rem] p-5 sm:p-8 text-left text-white cursor-pointer min-h-[13rem] sm:min-h-[15rem] flex items-center" style={{ background: 'linear-gradient(100deg,#2A1608,#5A3410 55%,#9A6206)' }}>
+          <button type="button" {...propsPrecarga('devocional')} onClick={() => onNavigateModule('devocional')} className="dalet-home-vivid-card relative w-full overflow-hidden rounded-[1.75rem] p-5 sm:p-8 text-left text-white cursor-pointer min-h-[13rem] sm:min-h-[15rem] flex items-center" style={{ background: 'linear-gradient(100deg,#2A1608,#5A3410 55%,#9A6206)' }}>
             <CardArt art={{ src: imgDevocional }} sizes="100vw" opacity={1} posicao="72% center" veil="linear-gradient(90deg,rgba(34,18,4,.92),transparent 82%)" />
             <span className="relative block" style={SOMBRA_TEXTO}>
               <span className="flex items-center gap-2 text-[12px] font-bold tracking-[0.18em] uppercase text-[#F2C94C]"><Flame className="w-[18px] h-[18px]" /> Devocional de hoje</span>
@@ -692,7 +693,7 @@ export default function InicioModule({
             como os próprios módulos. */}
         {!simples && (
         <section aria-label="Dicionário Strong e Bíblia Interlinear" className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <button id="inicio-strong" type="button" onClick={() => onNavigateModule('dicionario-strong')} className={`${CLASSE_CARTAO} scroll-mt-28`} style={{ background: 'linear-gradient(100deg,#4A1020,#7A1730 55%,#A83246)' }}>
+          <button id="inicio-strong" type="button" {...propsPrecarga('dicionario-strong')} onClick={() => onNavigateModule('dicionario-strong')} className={`${CLASSE_CARTAO} scroll-mt-28`} style={{ background: 'linear-gradient(100deg,#4A1020,#7A1730 55%,#A83246)' }}>
             <CardArt art={{ src: imgStrong }} opacity={1} posicao="center 68%" veil="linear-gradient(90deg,rgba(58,8,24,0.62) 0%,rgba(90,16,38,0.28) 34%,rgba(90,16,38,0.02) 54%,rgba(90,16,38,0) 66%)" />
             <span className="relative block" style={SOMBRA_TEXTO}>
             <p className={CLASSE_ETIQUETA}>Estudos avançados</p>
@@ -701,7 +702,7 @@ export default function InicioModule({
             <span className={`${CLASSE_CTA} mt-4 text-[#3D0A18]`}>Abrir o dicionário</span>
             </span>
           </button>
-          <button id="inicio-interlinear" type="button" onClick={() => onNavigateModule('biblia-interlinear')} className={`${CLASSE_CARTAO} scroll-mt-28`} style={{ background: 'linear-gradient(100deg,#2E1454,#4B2380 55%,#6B3FA8)' }}>
+          <button id="inicio-interlinear" type="button" {...propsPrecarga('biblia-interlinear')} onClick={() => onNavigateModule('biblia-interlinear')} className={`${CLASSE_CARTAO} scroll-mt-28`} style={{ background: 'linear-gradient(100deg,#2E1454,#4B2380 55%,#6B3FA8)' }}>
             <CardArt art={{ src: imgInterlinear }} opacity={1} posicao="center 55%" veil="linear-gradient(90deg,rgba(38,14,74,0.62) 0%,rgba(64,28,112,0.28) 34%,rgba(64,28,112,0.02) 54%,rgba(64,28,112,0) 66%)" />
             <span className="relative block" style={SOMBRA_TEXTO}>
             <p className={CLASSE_ETIQUETA}>Ferramentas</p>
@@ -718,7 +719,7 @@ export default function InicioModule({
             às 02:13), no lugar do códice aberto, para não repetir o
             livro dos balões vizinhos. */}
         <section id="inicio-biblioteca" aria-label="Biblioteca" className="scroll-mt-28">
-          <button type="button" onClick={() => onNavigateModule('biblioteca-biblica', abrirLeitura())} className="dalet-home-vivid-card relative w-full overflow-hidden rounded-[1.75rem] p-5 sm:p-8 text-left text-white cursor-pointer" style={{ background: 'linear-gradient(100deg,#0B3A3A,#12524C 55%,#1B7A6B)' }}>
+          <button type="button" {...propsPrecarga('biblioteca-biblica')} onClick={() => onNavigateModule('biblioteca-biblica', abrirLeitura())} className="dalet-home-vivid-card relative w-full overflow-hidden rounded-[1.75rem] p-5 sm:p-8 text-left text-white cursor-pointer" style={{ background: 'linear-gradient(100deg,#0B3A3A,#12524C 55%,#1B7A6B)' }}>
             <CardArt art={{ src: imgBiblioteca }} opacity={1} posicao="center 48%" veil="linear-gradient(90deg,rgba(6,42,40,0.70) 0%,rgba(10,66,60,0.34) 34%,rgba(10,66,60,0.02) 54%,rgba(10,66,60,0) 66%)" />
             <span className="relative block" style={SOMBRA_TEXTO}>
               <p className={CLASSE_ETIQUETA}>Biblioteca</p>
@@ -765,8 +766,8 @@ export default function InicioModule({
                 </div>
                 <div className="mt-5 grid gap-3">
                   <button type="button" onClick={() => { ligarRadio(); setEscolhaOuvirAberta(false); }} className="flex min-h-[56px] items-center gap-3 rounded-2xl border border-white/20 px-4 text-left font-semibold hover:bg-white/10"><Radio className="w-5 h-5 text-[#F2C94C]" /> Rádio</button>
-                  <button type="button" onClick={() => onNavigateModule('pregacao-dalet')} className="flex min-h-[56px] items-center gap-3 rounded-2xl border border-white/20 px-4 text-left font-semibold hover:bg-white/10"><BookOpen className="w-5 h-5 text-[#F2C94C]" /> Pregação</button>
-                  <button type="button" onClick={() => onNavigateModule('podcast-dalet')} className="flex min-h-[56px] items-center gap-3 rounded-2xl border border-white/20 px-4 text-left font-semibold hover:bg-white/10"><Headphones className="w-5 h-5 text-[#F2C94C]" /> Podcast</button>
+                  <button type="button" {...propsPrecarga('pregacao-dalet')} onClick={() => onNavigateModule('pregacao-dalet')} className="flex min-h-[56px] items-center gap-3 rounded-2xl border border-white/20 px-4 text-left font-semibold hover:bg-white/10"><BookOpen className="w-5 h-5 text-[#F2C94C]" /> Pregação</button>
+                  <button type="button" {...propsPrecarga('podcast-dalet')} onClick={() => onNavigateModule('podcast-dalet')} className="flex min-h-[56px] items-center gap-3 rounded-2xl border border-white/20 px-4 text-left font-semibold hover:bg-white/10"><Headphones className="w-5 h-5 text-[#F2C94C]" /> Podcast</button>
                 </div>
               </div>
             </div>
@@ -828,7 +829,7 @@ export default function InicioModule({
               <h2 id="original-heading" className={sectionTitle}>No original</h2>
               <p className="text-[15px] text-[var(--home-ink-muted)]">Toque numa palavra para abrir a ficha Strong em português.</p>
             </div>
-            <button type="button" onClick={() => onNavigateModule('descobrir')} className="text-sm font-semibold text-[var(--home-teal)] shrink-0 cursor-pointer">Ver todas →</button>
+            <button type="button" {...propsPrecarga('descobrir')} onClick={() => onNavigateModule('descobrir')} className="text-sm font-semibold text-[var(--home-teal)] shrink-0 cursor-pointer">Ver todas →</button>
           </div>
           {wordsError ? (
             <p className="dalet-home-card p-5 text-[15px] text-[var(--home-ink-muted)]">Não foi possível carregar as palavras agora. Confira a conexão e tente de novo.</p>
@@ -912,7 +913,7 @@ export default function InicioModule({
                 ? 'Sua leitura da semana.'
                 : 'Abra o Leitor para começar.'}
             </p>
-            <button type="button" onClick={() => onNavigateModule('leitura-biblica')} className="relative min-h-[42px] px-4 rounded-full text-sm font-semibold text-white cursor-pointer" style={{ backgroundColor: '#C2512C' }}>
+            <button type="button" {...propsPrecarga('leitura-biblica')} onClick={() => onNavigateModule('leitura-biblica')} className="relative min-h-[42px] px-4 rounded-full text-sm font-semibold text-white cursor-pointer" style={{ backgroundColor: '#C2512C' }}>
               Ler agora
             </button>
           </div>
@@ -946,25 +947,25 @@ export default function InicioModule({
         <section aria-labelledby="retome-heading" className="space-y-4">
           <h2 id="retome-heading" className={sectionTitle}>Retome de onde parou</h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            <button type="button" onClick={() => onNavigateModule('leitura-biblica')} className="dalet-home-card relative overflow-hidden p-4 sm:p-5 pb-6 sm:pb-7 text-left cursor-pointer min-h-[132px]">
+            <button type="button" {...propsPrecarga('leitura-biblica')} onClick={() => onNavigateModule('leitura-biblica')} className="dalet-home-card relative overflow-hidden p-4 sm:p-5 pb-6 sm:pb-7 text-left cursor-pointer min-h-[132px]">
               <img src={imgRetomeBiblia} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.2 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
               <BookOpen className="relative w-6 h-6 text-[#1A524F]" />
               <p className="relative font-semibold text-[var(--home-ink)] mt-3">Na Bíblia</p>
               <p className="relative text-[13px] text-[var(--home-ink-muted)] break-words">{continueLabel}</p>
             </button>
-            <button type="button" onClick={() => onNavigateModule('notas-estudo')} className="dalet-home-card relative overflow-hidden p-4 sm:p-5 pb-6 sm:pb-7 text-left cursor-pointer min-h-[132px]">
+            <button type="button" {...propsPrecarga('notas-estudo')} onClick={() => onNavigateModule('notas-estudo')} className="dalet-home-card relative overflow-hidden p-4 sm:p-5 pb-6 sm:pb-7 text-left cursor-pointer min-h-[132px]">
               <img src={imgRetomeAnotacoes} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.18 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
               <NotebookPen className="relative w-6 h-6 text-[#6B4C9A]" />
               <p className="relative font-semibold text-[var(--home-ink)] mt-3">Anotações</p>
               <p className="relative text-[13px] text-[var(--home-ink-muted)]">{notes.length === 0 ? 'Nenhuma nota ainda' : `${notes.length} ${notes.length === 1 ? 'nota' : 'notas'}`}</p>
             </button>
-            <button type="button" onClick={() => onNavigateModule('notas-estudo', abrirAnotacoes())} className="dalet-home-card relative overflow-hidden p-4 sm:p-5 pb-6 sm:pb-7 text-left cursor-pointer min-h-[132px]">
+            <button type="button" {...propsPrecarga('notas-estudo')} onClick={() => onNavigateModule('notas-estudo', abrirAnotacoes())} className="dalet-home-card relative overflow-hidden p-4 sm:p-5 pb-6 sm:pb-7 text-left cursor-pointer min-h-[132px]">
               <img src={imgRetomeMarcacoes} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.18 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
               <Sparkles className="relative w-6 h-6 text-[#C69B3A]" />
               <p className="relative font-semibold text-[var(--home-ink)] mt-3">Marcações</p>
               <p className="relative text-[13px] text-[var(--home-ink-muted)]">{Object.keys(highlights).length === 0 ? 'Nenhuma marcação ainda' : `${Object.keys(highlights).length} versículos marcados`}</p>
             </button>
-            <button type="button" onClick={() => onNavigateModule('biblioteca-biblica', abrirFavoritos())} className="dalet-home-card relative overflow-hidden p-4 sm:p-5 pb-6 sm:pb-7 text-left cursor-pointer min-h-[132px]">
+            <button type="button" {...propsPrecarga('biblioteca-biblica')} onClick={() => onNavigateModule('biblioteca-biblica', abrirFavoritos())} className="dalet-home-card relative overflow-hidden p-4 sm:p-5 pb-6 sm:pb-7 text-left cursor-pointer min-h-[132px]">
               <img src={imgRetomeFavoritos} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.18 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
               <Star className="relative w-6 h-6 text-[#9B4436]" fill="currentColor" />
               <p className="relative font-semibold text-[var(--home-ink)] mt-3">Favoritos</p>
@@ -974,7 +975,7 @@ export default function InicioModule({
           {notes.length > 0 && (
             <div className="dalet-home-card divide-y divide-[var(--home-border)] overflow-hidden">
               {notes.slice(0, 3).map((note) => (
-                <button key={note.id} type="button" onClick={() => onNavigateModule('notas-estudo')} className="w-full px-5 py-3.5 text-left cursor-pointer hover:bg-[var(--home-surface-soft)]">
+                <button key={note.id} type="button" {...propsPrecarga('notas-estudo')} onClick={() => onNavigateModule('notas-estudo')} className="w-full px-5 py-3.5 text-left cursor-pointer hover:bg-[var(--home-surface-soft)]">
                   <p className="text-[15px] font-medium text-[var(--home-ink)]">{note.title || 'Nota sem título'}</p>
                   <p className="text-[13px] text-[var(--home-ink-muted)]">{note.reference || 'Sem referência'}</p>
                 </button>
