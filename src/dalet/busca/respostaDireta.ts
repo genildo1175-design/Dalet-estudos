@@ -46,3 +46,22 @@ export function casarPersonagem<T extends { name: string }>(
     ) ?? null
   );
 }
+
+/**
+ * Reserva da resposta direta: nome de pessoa do Dicionário de Nomes
+ * (ex.: Anaque, fora dos 43 personagens). Casa só nome português
+ * exato normalizado e tipo pessoa — não adivinha.
+ */
+export function casarNomePessoa<
+  T extends { nomePt: string; tipo: string },
+>(nomePerguntado: string, verbetes: T[]): T | null {
+  const alvo = normalizarBusca(nomePerguntado).trim();
+  if (!alvo) return null;
+  return (
+    verbetes.find(
+      (verbete) =>
+        verbete.tipo === 'pessoa' &&
+        normalizarBusca(verbete.nomePt).trim() === alvo,
+    ) ?? null
+  );
+}

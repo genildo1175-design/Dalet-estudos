@@ -17,6 +17,8 @@
  */
 
 import {
+  Suspense,
+  lazy,
   useEffect,
   useMemo,
   useRef,
@@ -42,6 +44,15 @@ import {
   type PaginaConcordancia,
   type TraducaoConcordancia,
 } from './concordanciaPalavra';
+import { nomeDaPerguntaQuem } from './respostaDireta';
+
+// Resposta direta "quem foi X?" também na lupa do Leitor (28 dez
+// 2026), preguiçosa: só baixa quando a pergunta tem essa forma.
+const RespostaDiretaPersonagem = lazy(() =>
+  import('./RespostaDiretaPersonagem').then((m) => ({
+    default: m.RespostaDiretaPersonagem,
+  })),
+);
 
 export interface DestinoOcorrencia {
   bookId: string;
@@ -161,9 +172,12 @@ export function PalavraNaBibliaSheet({
   const aberturaTratadaRef = useRef(abertura.nonce);
 
   const consultaLimpa = consulta.trim();
+  // "quem foi Anaque?" procura ocorrências de "Anaque", não da frase.
+  const nomePergunta = nomeDaPerguntaQuem(consultaLimpa);
+  const termoBusca = nomePergunta ?? consultaLimpa;
   const codigoDigitado = codigoStrongDaConsulta(consultaLimpa);
   const strongAtivo = strongSelecionado ?? codigoDigitado;
-  const podeBuscar = codigoDigitado !== null || consultaLimpa.length >= 2;
+  const podeBuscar = codigoDigitado !== null || termoBusca.length >= 2;
 
   // Abertura nova: consulta nova, aba "Toda a Bíblia", lista do
   // começo. Tradução e variações são escolha lembrada e não
@@ -209,7 +223,7 @@ export function PalavraNaBibliaSheet({
     setErro(null);
     const timer = window.setTimeout(() => {
       void buscarOcorrenciasPalavra({
-        consulta: consultaLimpa,
+        consulta: termoBusca,
         traducao,
         incluirVariacoes,
         strongCode: strongSelecionado,
@@ -235,7 +249,7 @@ export function PalavraNaBibliaSheet({
               : 'Não foi possível buscar agora. Tente de novo.',
           );
         });
-      void buscarVerbetesPalavra(strongAtivo ?? consultaLimpa, controller.signal)
+      void buscarVerbetesPalavra(strongAtivo ?? termoBusca, controller.signal)
         .then((resultado) => {
           if (sequencia === sequenciaRef.current) setVerbetes(resultado);
         })
@@ -249,7 +263,7 @@ export function PalavraNaBibliaSheet({
     };
     // strongAtivo deriva de consulta/strongSelecionado, já nas deps.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [consultaLimpa, traducao, incluirVariacoes, strongSelecionado, podeBuscar]);
+  }, [termoBusca, traducao, incluirVariacoes, strongSelecionado, podeBuscar]);
 
   const mostrarMais = () => {
     if (!pagina || carregandoMais || itens.length >= pagina.total) return;
@@ -257,7 +271,7 @@ export function PalavraNaBibliaSheet({
     const sequencia = sequenciaRef.current;
     setCarregandoMais(true);
     void buscarOcorrenciasPalavra({
-      consulta: consultaLimpa,
+      consulta: termoBusca,
       traducao,
       incluirVariacoes,
       strongCode: strongSelecionado,
@@ -276,12 +290,12 @@ export function PalavraNaBibliaSheet({
 
   // Aba "Neste capítulo": o filtro que a lupa já tinha, intacto.
   const matchesCapitulo = useMemo(() => {
-    const q = consultaLimpa.toLowerCase();
+    const q = termoBusca.toLowerCase();
     if (!q) return verses.slice(0, 12);
     return verses.filter(
       (v) => v.text.toLowerCase().includes(q) || String(v.number) === q,
     );
-  }, [consultaLimpa, verses]);
+  }, [termoBusca, verses]);
 
   // Agrupa as ocorrências carregadas por livro, na ordem em que vêm
   // (ordem bíblica), com a contagem do livro quando a base a dá.
@@ -308,7 +322,7 @@ export function PalavraNaBibliaSheet({
     return saida;
   }, [itens]);
 
-  const formaDestacada = pagina?.formaBuscada ?? consultaLimpa;
+  const formaDestacada = pagina?.formaBuscada ?? termoBusca;
   const palavraInteira = pagina?.modo === 'palavra-inteira';
 
   const rotuloTotal = (() => {
@@ -363,7 +377,7 @@ export function PalavraNaBibliaSheet({
               size="sm"
               onClick={() => {
                 onClose();
-                onOpenPesquisaAvancada(strongAtivo ?? consultaLimpa);
+                onOpenPesquisaAvancada(strongAtivo ?? termoBusca);
               }}
             >
               Pesquisa Avançada
@@ -469,7 +483,7 @@ export function PalavraNaBibliaSheet({
           >
             {aba === 'sentidos' && renderSentidos ? (
               renderSentidos({
-                termo: consultaLimpa,
+                termo: termoBusca,
                 onVerOcorrencias: (code) => {
                   setStrongSelecionado(code);
                   setAba('toda');
@@ -504,7 +518,7 @@ export function PalavraNaBibliaSheet({
                               traducao,
                             },
                             !janela.isWeb,
-                            consultaLimpa || `${currentBook.name} ${currentChapter}`,
+                            termoBusca || `${currentBook.name} ${currentChapter}`,
                           )
                         }
                         className="w-full rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/50 px-3.5 py-2.5 text-left transition-colors cursor-pointer hover:border-[var(--dalet-gold-500)] hover:bg-[var(--dalet-ivory)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
@@ -515,7 +529,7 @@ export function PalavraNaBibliaSheet({
                         <span className="block font-serif text-sm leading-relaxed text-[var(--dalet-ink)]">
                           <TextoDestacado
                             texto={v.text}
-                            forma={consultaLimpa}
+                            forma={termoBusca}
                             palavraInteira={false}
                           />
                         </span>
@@ -524,7 +538,7 @@ export function PalavraNaBibliaSheet({
                   </div>
                 ) : (
                   <p className="rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] p-4 text-center text-sm text-[var(--dalet-ink-muted)]">
-                    Nenhuma ocorrência para “{consultaLimpa}” neste capítulo.
+                    Nenhuma ocorrência para “{termoBusca}” neste capítulo.
                     Veja na aba “Toda a Bíblia”.
                   </p>
                 )}
@@ -537,6 +551,21 @@ export function PalavraNaBibliaSheet({
               </p>
             ) : (
               <div className="space-y-3">
+                {nomePergunta && (
+                  <Suspense fallback={null}>
+                    <RespostaDiretaPersonagem
+                      consulta={consultaLimpa}
+                      onAbrirDestino={() => undefined}
+                      onAbrirVersiculo={(bookId, chapter, verse) =>
+                        onIrParaOcorrencia(
+                          { bookId, chapter, verse, traducao },
+                          !janela.isWeb,
+                          termoBusca,
+                        )
+                      }
+                    />
+                  </Suspense>
+                )}
                 {verbetes.length > 0 && (
                   <div className="space-y-2">
                     {verbetes.map((verbete) => (
@@ -592,7 +621,7 @@ export function PalavraNaBibliaSheet({
                         onClick={() => setStrongSelecionado(null)}
                         className="min-h-[44px] text-sm font-semibold text-[var(--dalet-gold-700)] underline-offset-2 cursor-pointer hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
                       >
-                        Voltar à palavra “{consultaLimpa}” em português
+                        Voltar à palavra “{termoBusca}” em português
                       </button>
                     )}
                   </div>
@@ -616,7 +645,7 @@ export function PalavraNaBibliaSheet({
                     <p className="text-sm font-semibold text-[var(--dalet-olive-950)]">
                       {rotuloTotal}
                     </p>
-                    {pagina.formaBuscada !== consultaLimpa && !strongAtivo && (
+                    {pagina.formaBuscada !== termoBusca && !strongAtivo && (
                       <p className="text-xs text-[var(--dalet-ink-muted)]">
                         A forma digitada não aparece; buscamos “{pagina.formaBuscada}”.
                       </p>
@@ -628,7 +657,7 @@ export function PalavraNaBibliaSheet({
                     )}
                     {pagina.total === 0 ? (
                       <p className="rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-surface-subtle)] p-4 text-center text-sm text-[var(--dalet-ink-muted)]">
-                        Nenhum versículo com “{consultaLimpa}” na {pagina.traducao}.
+                        Nenhum versículo com “{termoBusca}” na {pagina.traducao}.
                         Confira a grafia ou inclua as variações.
                       </p>
                     ) : (
@@ -653,7 +682,7 @@ export function PalavraNaBibliaSheet({
                                       traducao: pagina.traducao,
                                     },
                                     !janela.isWeb,
-                                    strongAtivo ?? consultaLimpa,
+                                    strongAtivo ?? termoBusca,
                                   )
                                 }
                                 className="w-full rounded-md border border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/50 px-3.5 py-2.5 text-left transition-colors cursor-pointer hover:border-[var(--dalet-gold-500)] hover:bg-[var(--dalet-ivory)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
