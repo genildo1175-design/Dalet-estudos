@@ -1,4 +1,5 @@
 import { falarPronuncia } from '../components/pronuncia';
+import { TabelaLaboratorio } from '../ui/TabelaLaboratorio';
 import {
   BIBLIOGRAFIA_ESCRITA,
   ETAPAS_ESCRITA,
@@ -85,57 +86,42 @@ export function HistoriaEscritaSection({
             aparelho e sistema.
           </p>
         </div>
-        <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] max-w-full overflow-x-auto overscroll-x-contain">
-          <table className="w-full text-left border-collapse text-sm [overflow-wrap:anywhere] sm:min-w-[720px]">
-            <thead>
-              <tr className="border-b border-[var(--dalet-border)] text-xs text-[var(--dalet-ink-muted)]">
-                <th className="p-3 font-semibold">Letra</th>
-                <th className="p-3 font-semibold">Desenho original</th>
-                <th className="p-3 font-semibold">Nome significa</th>
-                <th className="p-3 font-semibold">Fenício</th>
-                <th className="p-3 font-semibold">Herdeira grega</th>
-                <th className="p-3 font-semibold">Selo</th>
-                <th className="p-3 font-semibold">Ouvir</th>
-              </tr>
-            </thead>
-            <tbody>
-              {LETRAS_PICTOGRAFICAS.map((letra) => (
-                <tr
-                  key={letra.nome}
-                  className="border-b border-[var(--dalet-border)] align-top"
+        <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-3 sm:p-0 max-w-full">
+          <TabelaLaboratorio
+            cabecalho={['Letra', 'Desenho original', 'Nome significa', 'Fenício', 'Herdeira grega', 'Selo', 'Ouvir']}
+            larguraMinima={720}
+            cartoesNoCelular
+            densidade="confortavel"
+            linhas={LETRAS_PICTOGRAFICAS.map((letra) => ({
+              chave: letra.nome,
+              celulas: [
+                <>
+                  <span dir="rtl" lang="he" className="text-xl font-semibold text-[var(--dalet-olive-950)]">
+                    {letra.hebraico}
+                  </span>{' '}
+                  <span className="font-semibold">{letra.nome}</span>
+                </>,
+                <>
+                  {letra.desenho}
+                  <span className="block text-xs text-[var(--dalet-ink-muted)] mt-1">
+                    {letra.nota}
+                  </span>
+                </>,
+                letra.significadoNome,
+                <span className="text-xl">{letra.fenicio}</span>,
+                letra.grego,
+                <span className="text-xs">{ROTULO_EVIDENCIA[letra.evidencia]}</span>,
+                <button
+                  type="button"
+                  aria-label={`Ouvir o nome da letra ${letra.nome}`}
+                  onClick={() => falarPronuncia(letra.nome, 'pt-BR')}
+                  className="rounded-md border border-[var(--dalet-border)] px-2 py-1 text-xs cursor-pointer hover:border-[var(--dalet-olive-700)]"
                 >
-                  <td className="p-3 break-words">
-                    <span dir="rtl" lang="he" className="text-xl font-semibold text-[var(--dalet-olive-950)]">
-                      {letra.hebraico}
-                    </span>{' '}
-                    <span className="font-semibold">{letra.nome}</span>
-                  </td>
-                  <td className="p-3">
-                    {letra.desenho}
-                    <span className="block text-xs text-[var(--dalet-ink-muted)] mt-1">
-                      {letra.nota}
-                    </span>
-                  </td>
-                  <td className="p-3">{letra.significadoNome}</td>
-                  <td className="p-3 text-xl">{letra.fenicio}</td>
-                  <td className="p-3 break-words">{letra.grego}</td>
-                  <td className="p-3 text-xs break-words">
-                    {ROTULO_EVIDENCIA[letra.evidencia]}
-                  </td>
-                  <td className="p-3">
-                    <button
-                      type="button"
-                      aria-label={`Ouvir o nome da letra ${letra.nome}`}
-                      onClick={() => falarPronuncia(letra.nome, 'pt-BR')}
-                      className="rounded-md border border-[var(--dalet-border)] px-2 py-1 text-xs cursor-pointer hover:border-[var(--dalet-olive-700)]"
-                    >
-                      🔊
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                  🔊
+                </button>,
+              ],
+            }))}
+          />
         </div>
         <p className="text-sm text-[var(--dalet-ink-muted)]">
           Para o significado e as ocorrências de palavras formadas com

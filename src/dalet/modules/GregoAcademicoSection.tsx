@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { falarPronuncia } from '../components/pronuncia';
+import { TabelaLaboratorio } from '../ui/TabelaLaboratorio';
 import { ROTULO_SELO } from '../data/hebraicoAcademico';
 import {
   BIBLIOGRAFIA_GREGO,
@@ -79,42 +80,17 @@ export function GregoAcademicoSection({
                 <p className="text-sm leading-relaxed text-[var(--dalet-ink)] text-justify">
                   {bloco.texto}
                 </p>
-                {bloco.tabela && (
-                  <div className="max-w-full overflow-x-auto overscroll-x-contain">
-                    <table className="w-full text-left border-collapse text-sm [overflow-wrap:anywhere] sm:min-w-[560px]">
-                      <thead>
-                        <tr className="border-b border-[var(--dalet-border)] text-xs text-[var(--dalet-ink-muted)]">
-                          {bloco.tabela.cabecalho.map((coluna) => (
-                            <th key={coluna} className="p-2 font-semibold">
-                              {coluna}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {bloco.tabela.linhas.map((linha) => (
-                          <tr
-                            key={linha.join('|')}
-                            className="border-b border-[var(--dalet-border)] align-top"
-                          >
-                            {linha.map((celula, indice) => (
-                              <td
-                                key={indice}
-                                className={
-                                  indice === 0
-                                    ? 'p-2 font-semibold break-words'
-                                    : 'p-2'
-                                }
-                              >
-                                {celula}
-                              </td>
-                            ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
+                {
+                  bloco.tabela && (
+                    <TabelaLaboratorio
+                      cabecalho={bloco.tabela.cabecalho}
+                      linhas={bloco.tabela.linhas.map((linha) => ({
+                        chave: linha.join('|'),
+                        celulas: linha,
+                      }))}
+                    />
+                  )
+                }
                 {bloco.ouvir && (
                   <div className="flex flex-wrap gap-2">
                     {bloco.ouvir.map((palavra) => (
@@ -174,50 +150,31 @@ export function GregoAcademicoSection({
             <h4 className="font-dalet-display text-lg font-semibold text-[var(--dalet-olive-950)]">
               {versiculo.referencia}
             </h4>
-            <div className="max-w-full overflow-x-auto overscroll-x-contain">
-              <table className="w-full text-left border-collapse text-sm [overflow-wrap:anywhere] sm:min-w-[640px]">
-                <thead>
-                  <tr className="border-b border-[var(--dalet-border)] text-xs text-[var(--dalet-ink-muted)]">
-                    <th className="p-2 font-semibold">Palavra</th>
-                    <th className="p-2 font-semibold">Leitura</th>
-                    <th className="p-2 font-semibold">Análise</th>
-                    <th className="p-2 font-semibold">Significado</th>
-                    <th className="p-2 font-semibold">Strong</th>
-                    <th className="p-2 font-semibold">Ouvir</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {versiculo.palavras.map((palavra) => (
-                    <tr
-                      key={palavra.grego + palavra.transliteracao}
-                      className="border-b border-[var(--dalet-border)] align-top"
-                    >
-                      <td className="p-2 break-words">
-                        <span lang="el" className="text-lg font-semibold">
-                          {palavra.grego}
-                        </span>
-                      </td>
-                      <td className="p-2">{palavra.transliteracao}</td>
-                      <td className="p-2">{palavra.analise}</td>
-                      <td className="p-2">{palavra.significado}</td>
-                      <td className="p-2 break-words">{palavra.strong}</td>
-                      <td className="p-2">
-                        <button
-                          type="button"
-                          aria-label={`Ouvir ${palavra.transliteracao}`}
-                          onClick={() =>
-                            falarPronuncia(palavra.grego, 'el-GR')
-                          }
-                          className="rounded-md border border-[var(--dalet-border)] px-2 py-1 text-xs cursor-pointer hover:border-[var(--dalet-olive-700)]"
-                        >
-                          🔊
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <TabelaLaboratorio
+              cabecalho={['Palavra', 'Leitura', 'Análise', 'Significado', 'Strong', 'Ouvir']}
+              larguraMinima={640}
+              cartoesNoCelular
+              linhas={versiculo.palavras.map((palavra) => ({
+                chave: palavra.grego + palavra.transliteracao,
+                celulas: [
+                  <span lang="el" className="text-lg font-semibold">
+                    {palavra.grego}
+                  </span>,
+                  palavra.transliteracao,
+                  palavra.analise,
+                  palavra.significado,
+                  palavra.strong,
+                  <button
+                    type="button"
+                    aria-label={`Ouvir ${palavra.transliteracao}`}
+                    onClick={() => falarPronuncia(palavra.grego, 'el-GR')}
+                    className="rounded-md border border-[var(--dalet-border)] px-2 py-1 text-xs cursor-pointer hover:border-[var(--dalet-olive-700)]"
+                  >
+                    🔊
+                  </button>,
+                ],
+              }))}
+            />
           </article>
         ))}
       </section>

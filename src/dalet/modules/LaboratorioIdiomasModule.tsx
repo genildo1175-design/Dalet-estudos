@@ -28,6 +28,7 @@ import {
   EmptyState,
   SumarioRevista,
 } from '../ui';
+import { TabelaLaboratorio } from '../ui/TabelaLaboratorio';
 
 type GreekGrammarFilter = 'Todos' | 'Substantivo' | 'Verbo' | 'Flexão';
 
@@ -574,50 +575,29 @@ export default function LaboratorioIdiomasModule({
                 </p>
               </div>
 
-              <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] max-w-full overflow-x-auto overscroll-x-contain">
-                <table className="w-full text-left border-collapse text-sm [overflow-wrap:anywhere]">
-                  <thead>
-                    <tr className="border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 text-xs text-[var(--dalet-ink-muted)]">
-                      <th className="py-3 px-4 font-semibold">Símbolo</th>
-                      <th className="py-3 px-4 font-semibold">Nome</th>
-                      <th className="py-3 px-4 font-semibold">Classe</th>
-                      <th className="py-3 px-4 font-semibold">Transliteração</th>
-                      <th className="py-3 px-4 font-semibold">Pronúncia</th>
-                      <th className="py-3 px-4 font-semibold text-right">Ficha</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[var(--dalet-border)]">
-                    {filteredVowels.map((vowel) => (
-                      <tr
-                        key={vowel.id}
-                        onClick={() => setSelectedDetailId(vowel.id)}
-                        className="hover:bg-[var(--dalet-ivory)]/65 transition-colors cursor-pointer"
-                      >
-                        <td className="py-3 px-4 text-xl font-semibold text-[var(--dalet-olive-950)]">
-                          {vowel.symbol}
-                        </td>
-                        <td className="py-3 px-4 font-medium text-[var(--dalet-olive-950)]">
-                          {vowel.name}
-                        </td>
-                        <td className="py-3 px-4 text-xs text-[var(--dalet-ink-muted)]">
-                          {vowel.classType}
-                        </td>
-                        <td className="py-3 px-4 italic text-[var(--dalet-ink)]">
-                          {vowel.transliteration}
-                        </td>
-                        <td className="py-3 px-4 text-xs text-[var(--dalet-ink-muted)]">
-                          {vowel.pronunciation}
-                        </td>
-                        <td className="py-3 px-4 text-right">
-                          <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--dalet-gold-700)]">
-                            Abrir
-                            <DaletIcon name="chevron-right" size={14} />
-                          </span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-3 sm:p-0 max-w-full">
+                <TabelaLaboratorio
+                  cabecalho={['Símbolo', 'Nome', 'Classe', 'Transliteração', 'Pronúncia', 'Ficha']}
+                  larguraMinima={640}
+                  cartoesNoCelular
+                  densidade="confortavel"
+                  cabecalhoFundo
+                  linhas={filteredVowels.map((vowel) => ({
+                    chave: vowel.id,
+                    onClick: () => setSelectedDetailId(vowel.id),
+                    celulas: [
+                      <span className="text-xl font-semibold text-[var(--dalet-olive-950)]">{vowel.symbol}</span>,
+                      <span className="font-medium text-[var(--dalet-olive-950)]">{vowel.name}</span>,
+                      <span className="text-xs text-[var(--dalet-ink-muted)]">{vowel.classType}</span>,
+                      <span className="italic text-[var(--dalet-ink)]">{vowel.transliteration}</span>,
+                      <span className="text-xs text-[var(--dalet-ink-muted)]">{vowel.pronunciation}</span>,
+                      <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--dalet-gold-700)]">
+                        Abrir
+                        <DaletIcon name="chevron-right" size={14} />
+                      </span>,
+                    ],
+                  }))}
+                />
               </div>
             </section>
           )}
@@ -634,39 +614,24 @@ export default function LaboratorioIdiomasModule({
                 </h3>
               </div>
 
-              <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] max-w-full overflow-x-auto overscroll-x-contain">
-                <table className="w-full text-left border-collapse text-sm [overflow-wrap:anywhere]">
-                  <thead>
-                    <tr className="border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 text-xs text-[var(--dalet-ink-muted)]">
-                      <th className="py-3 px-4 font-semibold">Sinal</th>
-                      <th className="py-3 px-4 font-semibold">Nome</th>
-                      <th className="py-3 px-4 font-semibold">Categoria</th>
-                      <th className="py-3 px-4 font-semibold">Função</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[var(--dalet-border)]">
-                    {filteredMasoretic.map((sign) => (
-                      <tr
-                        key={sign.id}
-                        onClick={() => setSelectedDetailId(sign.id)}
-                        className="hover:bg-[var(--dalet-ivory)]/65 transition-colors cursor-pointer"
-                      >
-                        <td className="py-3 px-4 text-xl font-semibold text-[var(--dalet-olive-950)]">
-                          {sign.symbol}
-                        </td>
-                        <td className="py-3 px-4 font-medium text-[var(--dalet-olive-950)] whitespace-nowrap">
-                          {sign.name}
-                        </td>
-                        <td className="py-3 px-4 text-xs text-[var(--dalet-gold-700)] whitespace-nowrap">
-                          {sign.category}
-                        </td>
-                        <td className="py-3 px-4 text-xs text-[var(--dalet-ink-muted)] leading-relaxed">
-                          {sign.functionSummary}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-3 sm:p-0 max-w-full">
+                <TabelaLaboratorio
+                  cabecalho={['Sinal', 'Nome', 'Categoria', 'Função']}
+                  larguraMinima={640}
+                  cartoesNoCelular
+                  densidade="confortavel"
+                  cabecalhoFundo
+                  linhas={filteredMasoretic.map((sign) => ({
+                    chave: sign.id,
+                    onClick: () => setSelectedDetailId(sign.id),
+                    celulas: [
+                      <span className="text-xl font-semibold text-[var(--dalet-olive-950)]">{sign.symbol}</span>,
+                      <span className="font-medium text-[var(--dalet-olive-950)]">{sign.name}</span>,
+                      <span className="text-xs text-[var(--dalet-gold-700)]">{sign.category}</span>,
+                      <span className="text-xs text-[var(--dalet-ink-muted)] leading-relaxed">{sign.functionSummary}</span>,
+                    ],
+                  }))}
+                />
               </div>
             </section>
           )}
@@ -867,39 +832,24 @@ export default function LaboratorioIdiomasModule({
                 </p>
               </div>
 
-              <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] max-w-full overflow-x-auto overscroll-x-contain">
-                <table className="w-full text-left border-collapse text-sm [overflow-wrap:anywhere]">
-                  <thead>
-                    <tr className="border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 text-xs text-[var(--dalet-ink-muted)]">
-                      <th className="py-3 px-4 font-semibold">Exemplo</th>
-                      <th className="py-3 px-4 font-semibold">Nome</th>
-                      <th className="py-3 px-4 font-semibold">Tipo</th>
-                      <th className="py-3 px-4 font-semibold">Função</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[var(--dalet-border)]">
-                    {filteredDiacritics.map((dia) => (
-                      <tr
-                        key={dia.id}
-                        onClick={() => setSelectedDetailId(dia.id)}
-                        className="hover:bg-[var(--dalet-ivory)]/65 transition-colors cursor-pointer"
-                      >
-                        <td lang="el" className="py-3 px-4 text-lg font-semibold text-[var(--dalet-olive-950)]">
-                          {dia.symbol}
-                        </td>
-                        <td className="py-3 px-4 font-medium text-[var(--dalet-olive-950)] whitespace-nowrap">
-                          {dia.name}
-                        </td>
-                        <td className="py-3 px-4 text-xs text-[var(--dalet-gold-700)] whitespace-nowrap">
-                          {dia.category}
-                        </td>
-                        <td className="py-3 px-4 text-xs text-[var(--dalet-ink-muted)] leading-relaxed">
-                          {dia.functionSummary}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-3 sm:p-0 max-w-full">
+                <TabelaLaboratorio
+                  cabecalho={['Exemplo', 'Nome', 'Tipo', 'Função']}
+                  larguraMinima={640}
+                  cartoesNoCelular
+                  densidade="confortavel"
+                  cabecalhoFundo
+                  linhas={filteredDiacritics.map((dia) => ({
+                    chave: dia.id,
+                    onClick: () => setSelectedDetailId(dia.id),
+                    celulas: [
+                      <span lang="el" className="text-lg font-semibold text-[var(--dalet-olive-950)]">{dia.symbol}</span>,
+                      <span className="font-medium text-[var(--dalet-olive-950)]">{dia.name}</span>,
+                      <span className="text-xs text-[var(--dalet-gold-700)]">{dia.category}</span>,
+                      <span className="text-xs text-[var(--dalet-ink-muted)] leading-relaxed">{dia.functionSummary}</span>,
+                    ],
+                  }))}
+                />
               </div>
             </section>
           )}
@@ -946,39 +896,25 @@ export default function LaboratorioIdiomasModule({
                 </div>
               </div>
 
-              <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] max-w-full overflow-x-auto overscroll-x-contain">
-                <table className="w-full text-left border-collapse text-sm [overflow-wrap:anywhere]">
-                  <thead>
-                    <tr className="border-b border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 text-xs text-[var(--dalet-ink-muted)]">
-                      <th className="py-3 px-4 font-semibold">Categoria</th>
-                      <th className="py-3 px-4 font-semibold">Tópico</th>
-                      <th className="py-3 px-4 font-semibold">Elementos</th>
-                      <th className="py-3 px-4 font-semibold">Notas estruturais</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[var(--dalet-border)]">
-                    {filteredGreekGrammar.map((row) => (
-                      <tr
-                        key={row.id}
-                        onClick={() => setSelectedDetailId(row.id)}
-                        className="hover:bg-[var(--dalet-ivory)]/65 transition-colors cursor-pointer"
-                      >
-                        <td className="py-3 px-4 text-xs font-semibold text-[var(--dalet-gold-700)] whitespace-nowrap">
-                          {row.category}
-                        </td>
-                        <td className="py-3 px-4 font-medium text-[var(--dalet-olive-950)] whitespace-nowrap">
-                          {row.topic}
-                        </td>
-                        <td className="py-3 px-4 text-xs text-[var(--dalet-ink)] leading-relaxed">
-                          {row.paradigmElements}
-                        </td>
-                        <td className="py-3 px-4 text-xs text-[var(--dalet-ink-muted)] leading-relaxed">
-                          {row.structuralNotes}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <div className="rounded-lg bg-[var(--dalet-surface)] border border-[var(--dalet-border)] p-3 sm:p-0 max-w-full">
+                <TabelaLaboratorio
+                  cabecalho={['Categoria', 'Tópico', 'Elementos', 'Notas estruturais']}
+                  larguraMinima={640}
+                  cartoesNoCelular
+                  densidade="confortavel"
+                  cabecalhoFundo
+                  primeiraColunaDestaque={false}
+                  linhas={filteredGreekGrammar.map((row) => ({
+                    chave: row.id,
+                    onClick: () => setSelectedDetailId(row.id),
+                    celulas: [
+                      <span className="text-xs font-semibold text-[var(--dalet-gold-700)]">{row.category}</span>,
+                      <span className="font-medium text-[var(--dalet-olive-950)]">{row.topic}</span>,
+                      <span className="text-xs text-[var(--dalet-ink)] leading-relaxed">{row.paradigmElements}</span>,
+                      <span className="text-xs text-[var(--dalet-ink-muted)] leading-relaxed">{row.structuralNotes}</span>,
+                    ],
+                  }))}
+                />
               </div>
             </section>
           )}
