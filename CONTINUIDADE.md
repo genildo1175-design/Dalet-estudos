@@ -10772,3 +10772,42 @@ localmente e publicado com aprovação dele em 29 dez 2026 às 18:00 -03 (JSON e
 - Amostra folha de blocos declarada, não captura:
   `amostra-enoque-portugues-21-30-2026-12-29.html`. Não testado
   nos aparelhos de Genildo.
+
+## Atualização 29 dez 2026 — Enoque e Jasar completos em português + cabeçalho padrão (autorizado publicar)
+
+Genildo saiu e autorizou em 29 dez 2026 às 18:48 -03, como
+arquiteto, concluir os dois livros completamente e colocar o
+cabeçalho padrão (Tempos de Deus/Genealogias) nas páginas de
+Textos antigos, com autorização para publicar as etapas
+necessárias.
+
+- **Enoque completo em português: 108 capítulos, 920
+  versículos** (capítulos 31–108 traduzidos nesta etapa,
+  somados aos 1–30 já publicados), tradução nossa a partir de
+  R. H. Charles, 1917 (domínio público), selo "Tradução gerada
+  por IA · não revisada", fora do cânon, citado em Judas 14–15.
+- **Jasar completo em português: 91 capítulos, 3.910
+  versículos**, tradução nossa a partir de Moses Samuel, 1840
+  (domínio público), mesmo selo; obra hebraica medieval
+  impressa em Veneza, 1625 — não o Jasar perdido de Josué
+  10:13 e 2 Samuel 1:18, declarado na tela.
+- Correspondência versículo a versículo conferida por script
+  contra os ingleses integrais preservados
+  (`enoque-v1.json`, `jasar-v1.json`): mesmos capítulos,
+  números e quantidades, nenhum versículo vazio nem idêntico
+  ao inglês. PT arquivado no servidor
+  (`public/dados/enoque-pt-v1.json`,
+  `public/dados/jasar-pt-v1.json`), só baixa ao abrir em
+  português; inglês integral preservado; botão
+  Português/English na lista e nas leituras, escolha guardada
+  neste aparelho; só no Modo Estudo.
+- **Cabeçalho padrão revista** (Tempos de Deus/Genealogias) na
+  lista e nas leituras, reutilizando `SumarioRevista`/
+  `CabecalhoRevista`: barra de sumário escura fixa, kicker,
+  manchete serifada entre filetes, sem duplicar topbar do sol
+  nem barra verde da casca; celular sem rolar de lado.
+- Arquivos da etapa: `public/dados/enoque-pt-v1.json`,
+  `public/dados/jasar-pt-v1.json`,
+  `src/dalet/biblioteca/TextosAntigosView.tsx`,
+  `scripts/check-textos-antigos.ts`,
+  `scripts/check-tamanhos.mjs` e este registro.

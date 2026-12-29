@@ -1,5 +1,119 @@
 {
+ "versao": 1,
+ "fonte": "Tradução nossa a partir de R. H. Charles, 1917 (domínio público) · tradução gerada por IA · não revisada",
  "dados": {
+  "livro": "enoque",
+  "idioma": "pt",
+  "capitulosTraduzidos": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79,
+   80,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108
+  ],
   "capitulos": [
    {
     "capitulo": 1,
@@ -910,43 +1024,3317 @@
       "t": "E nos lados daqueles vales vi canela fragrante. E além destas prossegui para o leste."
      }
     ]
+   },
+   {
+    "capitulo": 31,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E vi outras montanhas, e entre elas havia ⌜bosques de⌝ árvores, e delas fluía néctar, que se chama sarara e gálbano."
+     },
+     {
+      "n": 2,
+      "t": "E além dessas montanhas vi outra montanha ⌜a leste dos confins da terra⌝, 〚onde havia árvores de aloés〛, e todas as árvores estavam cheias =de estacte=, sendo como amendoeiras."
+     },
+     {
+      "n": 3,
+      "t": "E quando alguém o =queimava=, cheirava mais doce do que qualquer odor fragrante. E"
+     }
+    ]
+   },
+   {
+    "capitulo": 32,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E depois desses odores fragrantes, enquanto olhava para o norte sobre as montanhas, vi sete montanhas cheias de nardo seleto e árvores fragrantes e canela e pimenta. G^g XXXII. 1. A nordeste contemplei sete montanhas cheias de nardo seleto e almácega e canela e pimenta."
+     },
+     {
+      "n": 2,
+      "t": "E dali fui sobre os cumes de ⌜todas⌝ essas montanhas, para longe, em direção ao leste ⌜da terra⌝, e passei acima do mar Eritreu, e fui para longe dele, e passei sobre 〚o anjo〛 Zotiel. E"
+     },
+     {
+      "n": 3,
+      "t": "E cheguei ao Jardim da Justiça, e vi além daquelas árvores muitas árvores grandes crescendo ali e de boa fragrância, grandes, muito belas e gloriosas, e a árvore da sabedoria, da qual comem e conhecem grande sabedoria. G^g 3. E cheguei ao Jardim da Justiça, e de longe árvores mais numerosas do que estas árvores e grandes — †duas† árvores ali, muito grandes, belas e gloriosas, e magníficas, e a árvore do conhecimento, cujo fruto santo comem e conhecem grande sabedoria."
+     },
+     {
+      "n": 4,
+      "t": "⌜Aquela árvore é em altura como o abeto, e suas folhas são⌝ como (as da) alfarrobeira: e seu fruto é como os cachos da videira, muito belo: e a fragrância da árvore penetra ao longe."
+     },
+     {
+      "n": 5,
+      "t": "Então eu disse: ‘⌜Como⌝ bela é a árvore, e como atraente é seu aspecto!’"
+     },
+     {
+      "n": 6,
+      "t": "Então Rafael, o santo anjo que estava comigo, respondeu-me 〚e disse〛: ‘Esta é a árvore da sabedoria, da qual teu pai velho (em anos) e tua mãe idosa, que foram antes de ti, comeram, e aprenderam sabedoria e seus olhos foram abertos, e souberam que estavam nus e foram expulsos do jardim.’"
+     }
+    ]
+   },
+   {
+    "capitulo": 33,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E dali fui aos confins da terra e vi ali grandes feras, e cada uma diferia da outra; e (vi) também aves diferentes em aparência e beleza e voz, uma diferindo da outra."
+     },
+     {
+      "n": 2,
+      "t": "E a leste daquelas feras vi os confins da terra sobre os quais o céu repousa, e os portais do céu abertos."
+     },
+     {
+      "n": 3,
+      "t": "E vi como as estrelas do céu saem, e contei os portais pelos quais elas procedem, e escrevi todas as suas saídas, de cada estrela individual por si mesma, segundo seu número e seus nomes, seus cursos e suas posições, e seus tempos e seus meses, como Uriel, o santo anjo que estava comigo, me mostrou."
+     },
+     {
+      "n": 4,
+      "t": "Ele me mostrou todas as coisas e as escreveu para mim: também seus nomes ele escreveu para mim, e suas leis e suas companhias."
+     }
+    ]
+   },
+   {
+    "capitulo": 34,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E dali fui em direção ao norte até os confins da terra, e ali vi um grande e glorioso engenho nos confins de toda a terra."
+     },
+     {
+      "n": 2,
+      "t": "E aqui vi três portais do céu abertos no céu: por cada um deles procedem ventos do norte: quando sopram há frio, granizo, geada, neve, orvalho e chuva."
+     },
+     {
+      "n": 3,
+      "t": "E de um portal eles sopram para o bem: mas quando sopram pelos outros dois portais, †é com violência e aflição sobre a terra, e sopram com violência.†"
+     }
+    ]
+   },
+   {
+    "capitulo": 35,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E dali fui em direção ao oeste até os confins da terra, e vi ali três portais do céu abertos tais como eu tinha visto no †leste†, o mesmo número de portais, e o mesmo número de saídas."
+     }
+    ]
+   },
+   {
+    "capitulo": 36,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E dali fui ao sul até os confins da terra, e vi ali três portais abertos do céu: e dali vêm orvalho, chuva, †e vento†."
+     },
+     {
+      "n": 2,
+      "t": "E dali fui ao leste até os confins do céu, e vi aqui os três portais orientais do céu abertos e pequenos portais acima deles."
+     },
+     {
+      "n": 3,
+      "t": "Por cada um desses pequenos portais passam as estrelas do céu e correm seu curso para o oeste pelo caminho que lhes é mostrado."
+     },
+     {
+      "n": 4,
+      "t": "E todas as vezes que vi, bendizia sempre o Senhor da Glória, e continuei a bendizer o Senhor da Glória, que operou grandes e gloriosas maravilhas, para mostrar a grandeza de Sua obra aos anjos e a =espíritos= e aos homens, para que louvassem Sua obra e toda a Sua criação: para que vissem a obra de Seu poder e louvassem a grande obra de Suas mãos e O bendissem para sempre. AS PARÁBOLAS. XXXVII–LXXI."
+     }
+    ]
+   },
+   {
+    "capitulo": 37,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "A segunda visão que ele viu, a visão da sabedoria — que Enoque, filho de Jarede, filho de Maalalel, filho de Cainã, filho de Enos, filho de Sete, filho de Adão, viu."
+     },
+     {
+      "n": 2,
+      "t": "E este é o começo das palavras de sabedoria que levantei minha voz para falar e dizer aos que habitam na terra: Ouvi, homens dos tempos antigos, e vede, vós que vindes depois, as palavras do Santo que falarei diante do Senhor dos Espíritos."
+     },
+     {
+      "n": 3,
+      "t": "Seria melhor declará-las (somente) aos homens dos tempos antigos, mas nem mesmo aos que vêm depois reteremos o começo da sabedoria."
+     },
+     {
+      "n": 4,
+      "t": "Até o dia presente tal sabedoria nunca foi dada =pelo= Senhor dos Espíritos como a que recebi segundo minha percepção, segundo o beneplácito do Senhor dos Espíritos, pelo qual a sorte da vida eterna me foi dada."
+     },
+     {
+      "n": 5,
+      "t": "Agora três parábolas me foram comunicadas, e levantei minha voz e as contei aos que habitam na terra."
+     }
+    ]
+   },
+   {
+    "capitulo": 38,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "A primeira Parábola. Quando a congregação dos justos aparecer, E os pecadores forem julgados por seus pecados, E forem expulsos da face da terra,"
+     },
+     {
+      "n": 2,
+      "t": "E quando o Justo aparecer diante dos olhos dos justos, Cujas obras eleitas dependem do Senhor dos Espíritos, E a luz aparecer aos justos e eleitos que habitam na terra, Onde então será a morada dos pecadores, E onde o lugar de descanso daqueles que negaram o Senhor dos Espíritos? Teria sido bom para eles se não tivessem nascido."
+     },
+     {
+      "n": 3,
+      "t": "Quando os segredos dos justos forem revelados e os pecadores julgados, E os ímpios expulsos da presença dos justos e eleitos,"
+     },
+     {
+      "n": 4,
+      "t": "Desde esse tempo os que possuem a terra não serão mais poderosos e exaltados: E não poderão contemplar a face dos santos, Pois o Senhor dos Espíritos =fez Sua luz aparecer= Sobre a face dos santos, justos e eleitos."
+     },
+     {
+      "n": 5,
+      "t": "Então os reis e os poderosos perecerão E serão entregues nas mãos dos justos e santos."
+     },
+     {
+      "n": 6,
+      "t": "E daí em diante ninguém buscará para si misericórdia do Senhor dos Espíritos: Pois sua vida chegou ao fim."
+     }
+    ]
+   },
+   {
+    "capitulo": 39,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "XXXIX. [1. E †sucederá naqueles dias que filhos eleitos e santos †descerão do alto céu, e sua semente †se tornará uma com os filhos dos homens."
+     },
+     {
+      "n": 2,
+      "t": "E naqueles dias Enoque recebeu livros de zelo e ira, e livros de inquietação e expulsão.] E misericórdia não lhes será concedida, diz o Senhor dos Espíritos."
+     },
+     {
+      "n": 3,
+      "t": "E naqueles dias um redemoinho me arrebatou da terra, E me pôs no fim dos céus."
+     },
+     {
+      "n": 4,
+      "t": "E ali vi outra visão, as moradas dos santos, E os lugares de descanso dos justos."
+     },
+     {
+      "n": 5,
+      "t": "Aqui meus olhos viram suas moradas com Seus anjos justos, E seus lugares de descanso com os santos. E eles suplicaram e intercederam e oraram pelos filhos dos homens. E a justiça fluía diante deles como água, E a misericórdia como orvalho sobre a terra: Assim é entre eles para todo o sempre. 6 a. E naquele lugar meus olhos viram o Eleito da justiça e da fé, 7 a. E vi sua morada sob as asas do Senhor dos Espíritos. 6 b. E a justiça prevalecerá em seus dias, E os justos e eleitos serão sem número diante dEle para todo o sempre. 7 b. E todos os justos e eleitos diante dEle serão †fortes† como luzes ígneas, E sua boca estará cheia de bênção, E seus lábios exaltarão o nome do Senhor dos Espíritos, E a justiça diante dEle nunca falhará, [E a retidão nunca falhará diante dEle]. 8. Ali desejei morar, E meu espírito ansiava por aquela morada: E ali até então tem sido minha porção, Pois assim foi estabelecido a meu respeito diante do Senhor dos Espíritos. 9. Naqueles dias louvei e exaltei o nome do Senhor dos Espíritos com bênçãos e louvores, porque Ele me destinou para bênção e glória segundo o beneplácito do Senhor dos Espíritos. 10. Por longo tempo meus olhos contemplaram aquele lugar, e O bendisse e O louvei, dizendo: ‘Bendito é Ele, e que Ele seja bendito desde o princípio e para todo o sempre. 11. E diante dEle não há cessação. Ele sabe, antes que o mundo fosse criado, o que é para sempre e o que será de geração em geração. 12. Aqueles que não dormem Te bendizem: eles estão diante de Tua glória e bendizem, louvam e exaltam, dizendo: “Santo, santo, santo, é o Senhor dos Espíritos: Ele enche a terra de espíritos.”’ 13. E aqui meus olhos viram todos aqueles que não dormem: eles estão diante dEle e bendizem e dizem: ‘Bendito sejas Tu, e bendito seja o nome do Senhor para todo o sempre.’ 14. E meu rosto foi mudado; pois eu não podia mais contemplar."
+     }
+    ]
+   },
+   {
+    "capitulo": 40,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E depois disso vi milhares de milhares e dez mil vezes dez mil, vi uma multidão além de número e cálculo, que estava diante do Senhor dos Espíritos."
+     },
+     {
+      "n": 2,
+      "t": "E nos quatro lados do Senhor dos Espíritos vi quatro presenças, diferentes daqueles que não dormem, e aprendi seus nomes: pois o anjo que ia comigo me fez conhecer seus nomes, e me mostrou todas as coisas ocultas."
+     },
+     {
+      "n": 3,
+      "t": "E ouvi as vozes daquelas quatro presenças enquanto proferiam louvores diante do Senhor da glória."
+     },
+     {
+      "n": 4,
+      "t": "A primeira voz bendiz o Senhor dos Espíritos para todo o sempre."
+     },
+     {
+      "n": 5,
+      "t": "E a segunda voz ouvi bendizendo o Eleito e os eleitos que dependem do Senhor dos Espíritos."
+     },
+     {
+      "n": 6,
+      "t": "E a terceira voz ouvi =orar e interceder= por aqueles que habitam na terra e =suplicar= em nome do Senhor dos Espíritos."
+     },
+     {
+      "n": 7,
+      "t": "E ouvi a quarta voz repelindo os Satanases e proibindo-os de vir diante do Senhor dos Espíritos para acusar aqueles que habitam na terra."
+     },
+     {
+      "n": 8,
+      "t": "Depois disso perguntei ao anjo da paz que ia comigo, que me mostrou tudo o que está oculto: ‘Quem são estas quatro presenças que vi e cujas palavras ouvi e escrevi?’"
+     },
+     {
+      "n": 9,
+      "t": "E ele me disse: ‘Este primeiro é Miguel, o misericordioso e longânimo: e o segundo, que é posto sobre todas as doenças e todas as feridas dos filhos dos homens, é Rafael: e o terceiro, que é posto sobre todos os poderes, é Gabriel: e o quarto, que é posto sobre o arrependimento para esperança daqueles que herdam a vida eterna, chama-se Fanuel.’"
+     },
+     {
+      "n": 10,
+      "t": "E estes são os quatro anjos do Senhor dos Espíritos e as quatro vozes que ouvi naqueles dias."
+     }
+    ]
+   },
+   {
+    "capitulo": 41,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E depois disso vi todos os segredos dos céus, e como o reino é dividido, e como as ações dos homens são pesadas na balança."
+     },
+     {
+      "n": 2,
+      "t": "E ali vi as mansões dos eleitos e as mansões dos santos, e meus olhos viram ali todos os pecadores sendo expulsos dali, que negam o nome do Senhor dos Espíritos, e sendo arrastados: e eles não podiam permanecer por causa do castigo que procede do Senhor dos Espíritos. XLI. 3–9. Segredos Astronômicos."
+     },
+     {
+      "n": 3,
+      "t": "E ali meus olhos viram os segredos do relâmpago e do trovão, e os segredos dos ventos, como são divididos para soprar sobre a terra, e os segredos das nuvens e do orvalho, e ali vi de onde procedem naquele lugar e de onde saturam a terra poeirenta."
+     },
+     {
+      "n": 4,
+      "t": "E ali vi câmaras fechadas das quais os ventos são divididos, a câmara do granizo e dos ventos, a câmara da névoa, e das nuvens, e sua nuvem paira sobre a terra desde o princípio do mundo."
+     },
+     {
+      "n": 5,
+      "t": "E vi as câmaras do sol e da lua, de onde procedem e para onde voltam, e seu retorno glorioso, e como um é superior ao outro, e sua órbita majestosa, e como não deixam sua órbita, e nada acrescentam à sua órbita e nada tiram dela, e mantêm fé um com o outro, de acordo com o juramento pelo qual estão ligados um ao outro."
+     },
+     {
+      "n": 6,
+      "t": "E primeiro o sol sai e atravessa seu caminho segundo o mandamento do Senhor dos Espíritos, e poderoso é Seu nome para todo o sempre."
+     },
+     {
+      "n": 7,
+      "t": "E depois disso vi o caminho oculto e o visível da lua, e ela cumpre o curso de seu caminho naquele lugar de dia e de noite — um mantendo uma posição oposta ao outro diante do Senhor dos Espíritos. E eles dão graças e louvam e não descansam; Pois para eles sua ação de graças é descanso."
+     },
+     {
+      "n": 8,
+      "t": "Pois o sol muda muitas vezes para bênção ou maldição, E o curso do caminho da lua é luz para os justos, E trevas para os pecadores em nome do Senhor, Que fez uma separação entre a luz e as trevas, E dividiu os espíritos dos homens, E fortaleceu os espíritos dos justos, Em nome de Sua justiça."
+     },
+     {
+      "n": 9,
+      "t": "Pois nenhum anjo impede e nenhum poder é capaz de impedir; pois Ele designa um juiz para todos eles e ele julga todos eles diante dEle."
+     }
+    ]
+   },
+   {
+    "capitulo": 42,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "A Sabedoria não encontrou lugar onde pudesse morar; Então uma morada lhe foi designada nos céus."
+     },
+     {
+      "n": 2,
+      "t": "A Sabedoria saiu para fazer sua morada entre os filhos dos homens, E não encontrou morada: A Sabedoria voltou ao seu lugar E tomou seu assento entre os anjos."
+     },
+     {
+      "n": 3,
+      "t": "E a injustiça saiu de suas câmaras: A quem ela não buscou, encontrou, E morou com eles, Como chuva num deserto, E orvalho numa terra sedenta."
+     }
+    ]
+   },
+   {
+    "capitulo": 43,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E vi outros relâmpagos e as estrelas do céu, e vi como Ele chamou todas elas por seus nomes e elas Lhe deram ouvidos."
+     },
+     {
+      "n": 2,
+      "t": "E vi como são pesadas numa balança justa segundo suas proporções de luz: (vi) a largura de seus espaços e o dia de seu aparecimento, e como sua revolução produz relâmpago: e (vi) sua revolução segundo o número dos anjos, e (como) mantêm fé umas com as outras."
+     },
+     {
+      "n": 3,
+      "t": "E perguntei ao anjo que ia comigo, que me mostrou o que estava oculto: ‘O que são estas?’"
+     },
+     {
+      "n": 4,
+      "t": "E ele me disse: ‘O Senhor dos Espíritos te mostrou seu significado parabólico (lit. ‘sua parábola’): estes são os nomes dos santos que habitam na terra e creem no nome do Senhor dos Espíritos para todo o sempre.’"
+     }
+    ]
+   },
+   {
+    "capitulo": 44,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Também outro fenômeno vi em relação aos relâmpagos: como algumas das estrelas surgem e se tornam relâmpagos e não podem separar-se de sua nova forma. XLV–LVII. =A Segunda Parábola.= A Sorte dos Apóstatas: O Novo Céu e a Nova Terra."
+     }
+    ]
+   },
+   {
+    "capitulo": 45,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E esta é a Segunda Parábola a respeito daqueles que negam o nome da morada dos santos e o Senhor dos Espíritos."
+     },
+     {
+      "n": 2,
+      "t": "E ao céu não subirão, E à terra não virão: Tal será a sorte dos pecadores Que negaram o nome do Senhor dos Espíritos, Que assim são preservados para o dia de sofrimento e tribulação."
+     },
+     {
+      "n": 3,
+      "t": "Naquele dia Meu Eleito se assentará no trono da glória E =provará= suas obras, E seus lugares de descanso serão inumeráveis. E suas almas se fortalecerão dentro deles quando virem Meus eleitos, E aqueles que invocaram Meu nome glorioso:"
+     },
+     {
+      "n": 4,
+      "t": "Então farei Meu Eleito morar entre eles. E transformarei o céu e o farei uma bênção e luz eternas,"
+     },
+     {
+      "n": 5,
+      "t": "E transformarei a terra e a farei uma bênção: E farei Meus eleitos morarem sobre ela: Mas os pecadores e malfeitores não porão o pé nela."
+     },
+     {
+      "n": 6,
+      "t": "Pois providenciei e satisfiz com paz Meus justos, E os fiz morar diante de Mim: Mas para os pecadores há juízo iminente comigo, De modo que os destruirei da face da terra."
+     }
+    ]
+   },
+   {
+    "capitulo": 46,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E ali vi Um, que tinha uma cabeça de dias, E Sua cabeça era branca como lã, E com Ele estava outro ser cuja aparência tinha o aspecto de um homem, E seu rosto era cheio de graça, como um dos santos anjos."
+     },
+     {
+      "n": 2,
+      "t": "E perguntei ao =anjo= que ia comigo e me mostrava todas as coisas ocultas, a respeito daquele Filho do Homem, quem ele era, e de onde era, (e) por que ia com a Cabeça de Dias?"
+     },
+     {
+      "n": 3,
+      "t": "E ele respondeu e me disse: Este é o Filho do Homem que tem justiça, Com quem mora a justiça, E que revela todos os tesouros daquilo que está oculto, Porque o Senhor dos Espíritos o escolheu, E cuja sorte tem a preeminência diante do Senhor dos Espíritos em retidão para sempre."
+     },
+     {
+      "n": 4,
+      "t": "E este Filho do Homem que viste †levantará† os reis e os poderosos de seus assentos, [E os fortes de seus tronos] E afrouxará as rédeas dos fortes, E quebrará os dentes dos pecadores; 5. [E derrubará os reis de seus tronos e reinos] Porque não O exaltam e louvam, Nem reconhecem humildemente de onde o reino lhes foi concedido. 6. E derrubará o semblante dos fortes, E os encherá de vergonha. E as trevas serão sua morada, E vermes serão sua cama, E não terão esperança de levantar-se de suas camas, Porque não exaltam o nome do Senhor dos Espíritos. 7. E estes são os que †julgam† as estrelas do céu, [E levantam suas mãos contra o Altíssimo], †E pisam a terra e moram sobre ela†. E todos os seus atos manifestam injustiça, E seu poder repousa sobre suas riquezas, E sua fé está nos †deuses† que fizeram com suas mãos, E negam o nome do Senhor dos Espíritos, 8. E perseguem as casas de Suas congregações, E os fiéis que dependem do nome do Senhor dos Espíritos."
+     }
+    ]
+   },
+   {
+    "capitulo": 47,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E naqueles dias terá subido a oração dos justos. E o sangue dos justos da terra diante do Senhor dos Espíritos."
+     },
+     {
+      "n": 2,
+      "t": "Naqueles dias os santos que moram acima nos céus Se unirão com uma só voz E suplicarão e orarão [e louvarão, E darão graças e bendirão o nome do Senhor dos Espíritos] Em favor do sangue dos justos que foi derramado, E para que a oração dos justos não seja em vão diante do Senhor dos Espíritos, Para que juízo seja feito a eles, E para que não tenham de sofrer para sempre."
+     },
+     {
+      "n": 3,
+      "t": "Naqueles dias vi a Cabeça de Dias quando Ele se assentou no trono de Sua glória, E os livros dos vivos foram abertos diante dEle: E todo o Seu exército que está no céu acima e Seus conselheiros estavam diante dEle,"
+     },
+     {
+      "n": 4,
+      "t": "E os corações dos santos se encheram de alegria; Porque o número dos justos =tinha sido oferecido=, E a oração dos justos tinha sido ouvida, E o sangue dos justos requerido diante do Senhor dos Espíritos."
+     }
+    ]
+   },
+   {
+    "capitulo": 48,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E naquele lugar vi a fonte da justiça, Que era inesgotável: E ao redor dela havia muitas fontes de sabedoria; E todos os sedentos beberam delas, E se encheram de sabedoria, E suas moradas eram com os justos e santos e eleitos."
+     },
+     {
+      "n": 2,
+      "t": "E naquela hora aquele Filho do Homem foi nomeado Na presença do Senhor dos Espíritos, E seu nome diante da Cabeça de Dias."
+     },
+     {
+      "n": 3,
+      "t": "Sim, antes que o sol e os sinais fossem criados, Antes que as estrelas do céu fossem feitas, Seu nome foi nomeado diante do Senhor dos Espíritos."
+     },
+     {
+      "n": 4,
+      "t": "Ele será um bordão para os justos, no qual se apoiarem e não caírem, E será a luz dos gentios, E a esperança dos atribulados de coração."
+     },
+     {
+      "n": 5,
+      "t": "Todos os que habitam na terra cairão e adorarão diante dele, E louvarão e bendirão e celebrarão com cântico o Senhor dos Espíritos."
+     },
+     {
+      "n": 6,
+      "t": "E por essa razão ele foi escolhido e ocultado diante dEle, Antes da criação do mundo e para todo o sempre."
+     },
+     {
+      "n": 7,
+      "t": "E a sabedoria do Senhor dos Espíritos o revelou aos santos e justos; Pois ele preservou a sorte dos justos; Porque odiaram e desprezaram este mundo de injustiça, E odiaram todas as suas obras e caminhos em nome do Senhor dos Espíritos: Pois em seu nome são salvos, E segundo seu beneplácito tem sido em relação à vida deles."
+     },
+     {
+      "n": 8,
+      "t": "Naqueles dias abatidos de semblante se terão tornado os reis da terra, E os fortes que possuem a terra por causa das obras de suas mãos; Pois no dia de sua angústia e aflição não poderão salvar-se,"
+     },
+     {
+      "n": 9,
+      "t": "E os entregarei nas mãos de Meus eleitos: Como palha no fogo, assim arderão diante da face dos santos: Como chumbo na água, afundarão diante da face dos justos, E nenhum vestígio deles será mais encontrado."
+     },
+     {
+      "n": 10,
+      "t": "E no dia de sua aflição haverá descanso sobre a terra, E diante deles cairão e não se levantarão de novo: E não haverá ninguém para tomá-los com suas mãos e levantá-los: Pois negaram o Senhor dos Espíritos e Seu Ungido. Bendito seja o nome do Senhor dos Espíritos."
+     }
+    ]
+   },
+   {
+    "capitulo": 49,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Pois a sabedoria é derramada como água, E a glória não falha diante dele para todo o sempre."
+     },
+     {
+      "n": 2,
+      "t": "Pois ele é poderoso em todos os segredos da justiça, E a injustiça desaparecerá como uma sombra, E não terá continuidade; Porque o Eleito está diante do Senhor dos Espíritos, E sua glória é para todo o sempre, E seu poder por todas as gerações."
+     },
+     {
+      "n": 3,
+      "t": "E nele mora o espírito de sabedoria, E o espírito que dá percepção, E o espírito de entendimento e de poder, E o espírito daqueles que adormeceram em justiça."
+     },
+     {
+      "n": 4,
+      "t": "E ele julgará as coisas secretas, E ninguém poderá proferir uma palavra mentirosa diante dele; Pois ele é o Eleito diante do Senhor dos Espíritos segundo Seu beneplácito."
+     }
+    ]
+   },
+   {
+    "capitulo": 50,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E naqueles dias uma mudança ocorrerá para os santos e eleitos, E a luz dos dias permanecerá sobre eles, E glória e honra se voltarão para os santos,"
+     },
+     {
+      "n": 2,
+      "t": "No dia de aflição em que o mal terá sido entesourado contra os pecadores. E os justos serão vitoriosos em nome do Senhor dos Espíritos: E Ele fará os outros testemunharem (isso), Para que se arrependam E abandonem as obras de suas mãos."
+     },
+     {
+      "n": 3,
+      "t": "Eles não terão honra pelo nome do Senhor dos Espíritos, Contudo por Seu nome serão salvos, E o Senhor dos Espíritos terá compaixão deles, Pois Sua compaixão é grande."
+     },
+     {
+      "n": 4,
+      "t": "E Ele é justo também em Seu juízo, E na presença de Sua glória a injustiça também não se manterá: Em Seu juízo os impenitentes perecerão diante dEle."
+     },
+     {
+      "n": 5,
+      "t": "E daqui em diante não terei misericórdia deles, diz o Senhor dos Espíritos."
+     }
+    ]
+   },
+   {
+    "capitulo": 51,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E naqueles dias também a terra devolverá o que lhe foi confiado, e também o Seol devolverá o que recebeu, e o inferno devolverá o que deve. 5 a. Pois naqueles dias o Eleito se levantará,"
+     },
+     {
+      "n": 2,
+      "t": "E ele escolherá os justos e santos dentre eles: pois aproximou-se o dia em que eles serão salvos."
+     },
+     {
+      "n": 3,
+      "t": "E o Eleito naqueles dias se assentará no Meu trono, e a sua boca derramará todos os segredos da sabedoria e do conselho: pois o Senhor dos Espíritos os deu a ele e o glorificou."
+     },
+     {
+      "n": 4,
+      "t": "E naqueles dias os montes saltarão como carneiros, e também as colinas pularão como cordeiros saciados de leite, e os rostos de [todos] os anjos no céu se iluminarão de alegria. 5 b. E a terra se alegrará, c. e os justos habitarão sobre ela, d. e os eleitos andarão sobre ela. LII. Os Sete Montes de Metal e o Eleito. [Somente seis são mencionados; veja a nota de Charles em sua grande edição.—EDD.]"
+     }
+    ]
+   },
+   {
+    "capitulo": 52,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E depois daqueles dias, naquele lugar onde eu tinha visto todas as visões daquilo que está oculto — pois eu havia sido levado num redemoinho e eles me haviam conduzido para o ocidente —"
+     },
+     {
+      "n": 2,
+      "t": "Ali os meus olhos viram todas as coisas secretas do céu que hão de ser, um monte de ferro, e um monte de cobre, e um monte de prata, e um monte de ouro, e um monte de metal macio, e um monte de chumbo."
+     },
+     {
+      "n": 3,
+      "t": "E perguntei ao anjo que ia comigo, dizendo: ‘Que coisas são estas que vi em segredo?’"
+     },
+     {
+      "n": 4,
+      "t": "E ele me disse: ‘Todas estas coisas que viste servirão ao domínio do Seu Ungido, para que ele seja potente e poderoso sobre a terra.’"
+     },
+     {
+      "n": 5,
+      "t": "E aquele anjo da paz respondeu, dizendo-me: ‘Espera um pouco e te serão reveladas todas as coisas secretas que rodeiam o Senhor dos Espíritos."
+     },
+     {
+      "n": 6,
+      "t": "E estes montes que os teus olhos viram, o monte de ferro, e o monte de cobre, e o monte de prata, e o monte de ouro, e o monte de metal macio, e o monte de chumbo, todos estes estarão na presença do Eleito, como cera diante do fogo, e como a água que corre de cima [sobre aqueles montes], e eles se tornarão impotentes diante dos seus pés."
+     },
+     {
+      "n": 7,
+      "t": "E acontecerá naqueles dias que ninguém será salvo, nem por ouro nem por prata, e ninguém poderá escapar."
+     },
+     {
+      "n": 8,
+      "t": "E não haverá ferro para a guerra, nem alguém se vestirá com uma couraça. O bronze não servirá para nada, e o estanho [não servirá para nada e] não será estimado, e o chumbo não será desejado."
+     },
+     {
+      "n": 9,
+      "t": "E todas estas coisas serão [negadas e] destruídas da superfície da terra, quando o Eleito aparecer diante da face do Senhor dos Espíritos.’"
+     }
+    ]
+   },
+   {
+    "capitulo": 53,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Ali os meus olhos viram um vale profundo com bocas abertas, e todos os que habitam sobre a terra e o mar e as ilhas lhe trarão dádivas e presentes e sinais de homenagem, mas aquele vale profundo não se encherá."
+     },
+     {
+      "n": 2,
+      "t": "E as suas mãos cometem atos sem lei, e os pecadores devoram todos aqueles que eles =oprimem= sem lei: contudo os pecadores serão destruídos diante da face do Senhor dos Espíritos, e serão banidos da face da Sua terra, e perecerão para sempre e sempre."
+     },
+     {
+      "n": 3,
+      "t": "Pois vi todos os anjos do castigo habitando (ali) e preparando todos os instrumentos de Satanás."
+     },
+     {
+      "n": 4,
+      "t": "E perguntei ao anjo da paz que ia comigo: ‘Para quem estão preparando estes instrumentos?’"
+     },
+     {
+      "n": 5,
+      "t": "E ele me disse: ‘Eles preparam estas coisas para os reis e os poderosos desta terra, para que por meio delas sejam destruídos."
+     },
+     {
+      "n": 6,
+      "t": "E depois disso o Justo e Eleito fará aparecer a casa da sua congregação: daí em diante eles não serão mais impedidos no nome do Senhor dos Espíritos."
+     },
+     {
+      "n": 7,
+      "t": "E estes montes não permanecerão como a terra diante da sua justiça, mas as colinas serão como uma fonte de água, e os justos terão descanso da opressão dos pecadores.’"
+     }
+    ]
+   },
+   {
+    "capitulo": 54,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E olhei e me voltei para outra parte da terra, e vi ali um vale profundo com fogo ardente."
+     },
+     {
+      "n": 2,
+      "t": "E eles trouxeram os reis e os poderosos, e começaram a lançá-los neste vale profundo."
+     },
+     {
+      "n": 3,
+      "t": "E ali os meus olhos viram como eles faziam estes seus instrumentos, correntes de ferro de peso imensurável."
+     },
+     {
+      "n": 4,
+      "t": "E perguntei ao anjo da paz que ia comigo, dizendo: ‘Para quem estão sendo preparadas estas correntes?’"
+     },
+     {
+      "n": 5,
+      "t": "E ele me disse: ‘Estas estão sendo preparadas para as hostes de Azazel, para que os tomem e os lancem no abismo da condenação completa, e cubram as suas mandíbulas com pedras ásperas, como o Senhor dos Espíritos ordenou."
+     },
+     {
+      "n": 6,
+      "t": "E Miguel, e Gabriel, e Rafael, e Fanuel os agarrarão naquele grande dia, e os lançarão naquele dia na fornalha ardente, para que o Senhor dos Espíritos se vingue deles por sua injustiça em se tornarem sujeitos a Satanás e desviarem aqueles que habitam sobre a terra.’ LIV. 7-LV. 2. Fragmento Noético sobre o primeiro Juízo do Mundo. 7. ‘E naqueles dias virá castigo do Senhor dos Espíritos, e Ele abrirá todas as câmaras das águas que estão acima dos céus, e das fontes que estão debaixo da terra. 8. E todas as águas se juntarão com as águas: a que está acima dos céus é a masculina, e a água que está debaixo da terra é a feminina. 9. E elas destruirão todos os que habitam sobre a terra e aqueles que habitam debaixo dos confins do céu. 10. E =quando= eles tiverem reconhecido a sua injustiça que praticaram sobre a terra, então por estas eles perecerão.’"
+     }
+    ]
+   },
+   {
+    "capitulo": 55,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E depois disso o Cabeça de Dias se arrependeu e disse: ‘Em vão destruí todos os que habitam sobre a terra.’"
+     },
+     {
+      "n": 2,
+      "t": "E Ele jurou pelo Seu grande nome: ‘Daqui em diante não farei assim a todos os que habitam sobre a terra, e porei um sinal no céu: e este será um penhor de boa-fé entre Mim e eles para sempre, enquanto o céu estiver acima da terra. E isto é conforme o Meu mandamento.’ LV. 3-LVI. 4. Juízo Final de Azazel, dos Vigilantes e de seus filhos. 3. ‘Quando Eu tiver desejado agarrá-los pela mão dos anjos no dia da tribulação e da dor =por causa= disto, farei o Meu castigo e a Minha ira permanecerem sobre eles, diz Deus, o Senhor dos Espíritos. 4. Vós, †reis poderosos† que habitais sobre a terra, tereis de contemplar o Meu Eleito, como ele se assenta no trono da glória e julga Azazel, e todos os seus associados, e todas as suas hostes, no nome do Senhor dos Espíritos.’"
+     }
+    ]
+   },
+   {
+    "capitulo": 56,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E vi ali as hostes dos anjos do castigo indo, e eles seguravam flagelos e correntes de ferro e bronze."
+     },
+     {
+      "n": 2,
+      "t": "E perguntei ao anjo da paz que ia comigo, dizendo: ‘Para quem vão estes que seguram os flagelos?’"
+     },
+     {
+      "n": 3,
+      "t": "E ele me disse: ‘Para os seus eleitos e amados, para que sejam lançados na fenda do abismo do vale."
+     },
+     {
+      "n": 4,
+      "t": "E então aquele vale se encherá com os seus eleitos e amados, e os dias das suas vidas chegarão ao fim, e os dias do seu desvio não serão daí em diante contados. LVI. 5-8. Última luta das Potências pagãs contra Israel."
+     },
+     {
+      "n": 5,
+      "t": "E naqueles dias os anjos voltarão e se lançarão para o oriente sobre os partos e os medos: eles incitarão os reis, de modo que um espírito de inquietação virá sobre eles, e os levantarão dos seus tronos, para que irrompam como leões dos seus covis, e como lobos famintos entre os seus rebanhos."
+     },
+     {
+      "n": 6,
+      "t": "E eles subirão e pisarão a terra dos Seus eleitos, [e a terra dos Seus eleitos será diante deles uma eira e uma estrada]:"
+     },
+     {
+      "n": 7,
+      "t": "Mas a cidade dos meus justos será um impedimento para os seus cavalos. E eles começarão a lutar entre si, e a sua mão direita será forte contra si mesmos, e um homem não conhecerá o seu irmão, nem um filho o seu pai ou a sua mãe, até que não haja número dos cadáveres por causa da sua matança, e o seu castigo não seja em vão."
+     },
+     {
+      "n": 8,
+      "t": "Naqueles dias o Seol abrirá as suas mandíbulas, e eles serão engolidos nele, e a sua destruição chegará ao fim; o Seol devorará os pecadores na presença dos eleitos.’"
+     }
+    ]
+   },
+   {
+    "capitulo": 57,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E aconteceu depois disso que vi outra hoste de carros, e homens cavalgando sobre eles, e vindo sobre os ventos do oriente, e do ocidente para o sul."
+     },
+     {
+      "n": 2,
+      "t": "E o ruído dos seus carros foi ouvido, e quando este tumulto aconteceu os santos do céu o notaram, e os pilares da terra foram movidos do seu lugar, e o som disso foi ouvido de uma extremidade do céu à outra, num só dia."
+     },
+     {
+      "n": 3,
+      "t": "E todos eles cairão e adorarão o Senhor dos Espíritos. E este é o fim da segunda Parábola."
+     }
+    ]
+   },
+   {
+    "capitulo": 58,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E comecei a falar a terceira Parábola a respeito dos justos e eleitos."
+     },
+     {
+      "n": 2,
+      "t": "Benditos sois vós, vós justos e eleitos, pois gloriosa será a vossa sorte."
+     },
+     {
+      "n": 3,
+      "t": "E os justos estarão na luz do sol, e os eleitos na luz da vida eterna: os dias da sua vida serão sem fim, e os dias dos santos sem número."
+     },
+     {
+      "n": 4,
+      "t": "E eles buscarão a luz e encontrarão justiça com o Senhor dos Espíritos: haverá paz para os justos no nome do Senhor Eterno."
+     },
+     {
+      "n": 5,
+      "t": "E depois disso será dito aos santos no céu que busquem os segredos da justiça, a herança da fé: pois ela se tornou brilhante como o sol sobre a terra, e as trevas passaram."
+     },
+     {
+      "n": 6,
+      "t": "E haverá uma luz que nunca =termina=, e a um limite (lit. ‘número’) de dias eles não chegarão, pois as trevas terão primeiro sido destruídas, [e a luz estabelecida diante do Senhor dos Espíritos] e a luz da retidão estabelecida para sempre diante do Senhor dos Espíritos. LIX. As Luzes e o Trovão."
+     }
+    ]
+   },
+   {
+    "capitulo": 59,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Naqueles dias os meus olhos viram os segredos dos relâmpagos, e das luzes, e os juízos que eles executam (lit. ‘o seu juízo’): e eles brilham para uma bênção ou uma maldição, como o Senhor dos Espíritos quer."
+     },
+     {
+      "n": 2,
+      "t": "E ali vi os segredos do trovão, e como, quando ele ressoa acima no céu, o seu som é ouvido, e ele me fez ver os =juízos= executados sobre a terra, sejam eles para bem-estar e bênção, ou para uma maldição, segundo a palavra do Senhor dos Espíritos."
+     },
+     {
+      "n": 3,
+      "t": "E depois disso todos os segredos das luzes e dos relâmpagos me foram mostrados, e eles brilham para bênção e para satisfação.] LX. =Livro de Noé — um Fragmento.= Tremor do Céu: Beemote e Leviatã: os Elementos."
+     }
+    ]
+   },
+   {
+    "capitulo": 60,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "No ano quinhentos, no sétimo mês, no décimo quarto dia do mês da vida de †Enoque†. Naquela Parábola vi como um poderoso tremor fez tremer o céu dos céus, e a hoste do Altíssimo, e os anjos, mil milhares e dez mil vezes dez mil, ficaram inquietos com uma grande inquietação."
+     },
+     {
+      "n": 2,
+      "t": "E o Cabeça de Dias se assentou no trono da Sua glória, e os anjos e os justos estavam ao redor Dele."
+     },
+     {
+      "n": 3,
+      "t": "E um grande tremor me tomou, e o medo se apoderou de mim, e os meus lombos cederam, e dissolveram-se os meus rins, e caí sobre o meu rosto."
+     },
+     {
+      "n": 4,
+      "t": "E Miguel enviou outro anjo dentre os santos e ele me levantou, e quando ele me levantou o meu espírito retornou; pois eu não tinha sido capaz de suportar a vista desta hoste, e a comoção e o tremor do céu."
+     },
+     {
+      "n": 5,
+      "t": "E Miguel me disse: ‘Por que estás inquieto com tal visão? Até este dia durou o dia da Sua misericórdia; e Ele tem sido misericordioso e longânimo para com aqueles que habitam sobre a terra."
+     },
+     {
+      "n": 6,
+      "t": "E quando vierem o dia, e o poder, e o castigo, e o juízo, que o Senhor dos Espíritos preparou para aqueles que não adoram a =lei= justa, e para aqueles que negam o juízo justo, e para aqueles que tomam o Seu nome em vão — aquele dia está preparado; para os eleitos uma aliança, mas para os pecadores uma inquisição. 5. Quando o castigo do Senhor dos Espíritos repousar sobre eles, ele repousará a fim de que o castigo do Senhor dos Espíritos não venha em vão, e ele matará os filhos com as suas mães e os filhos com os seus pais. Depois disso o juízo acontecerá segundo a Sua misericórdia e a Sua paciência.’"
+     },
+     {
+      "n": 7,
+      "t": "E naquele dia dois monstros foram separados, um monstro fêmea chamado Leviatã, para habitar nos abismos do oceano sobre as fontes das águas."
+     },
+     {
+      "n": 8,
+      "t": "Mas o macho se chama Beemote, que ocupava com o seu peito um deserto desolado chamado †Duidain†, a oriente do jardim onde os eleitos e justos habitam, onde meu avô foi elevado, o sétimo a partir de Adão, o primeiro homem que o Senhor dos Espíritos criou."
+     },
+     {
+      "n": 9,
+      "t": "E supliquei ao outro anjo que me mostrasse o poder daqueles monstros, como eles foram separados num só dia e lançados, um nos abismos do mar, e o outro sobre a terra seca do deserto."
+     },
+     {
+      "n": 10,
+      "t": "E ele me disse: ‘Tu, filho do homem, nisto buscas conhecer o que está oculto.’"
+     },
+     {
+      "n": 11,
+      "t": "E o outro anjo que ia comigo e me mostrou o que estava oculto me disse o que é primeiro e último no céu nas alturas, e debaixo da terra nas profundezas, e nos confins do céu, e no fundamento do céu."
+     },
+     {
+      "n": 12,
+      "t": "E as câmaras dos ventos, e como os ventos são divididos, e como são pesados, e (como) os =portais= dos ventos são contados, cada um segundo o poder do vento, e o poder das luzes da lua, e segundo o poder que é conveniente: e as divisões das estrelas segundo os seus nomes, e como todas as divisões são divididas."
+     },
+     {
+      "n": 13,
+      "t": "E os trovões segundo os lugares onde caem, e todas as divisões que são feitas entre os relâmpagos para que brilhe, e a sua hoste para que obedeçam de uma só vez."
+     },
+     {
+      "n": 14,
+      "t": "Pois o trovão tem †lugares de descanso† (que) lhe são designados enquanto espera pelo seu estrondo; e o trovão e o relâmpago são inseparáveis, e embora não sejam um e indivisos, ambos vão juntos através do espírito e não se separam."
+     },
+     {
+      "n": 15,
+      "t": "Pois quando o relâmpago brilha, o trovão emite a sua voz, e o espírito impõe uma pausa durante o estrondo, e divide igualmente entre eles; pois o tesouro dos seus estrondos é como a areia, e cada um deles, ao estrondar, é contido com um freio, e feito voltar pelo poder do espírito, e impelido para a frente segundo os muitos quadrantes da terra."
+     },
+     {
+      "n": 16,
+      "t": "E o espírito do mar é masculino e forte, e segundo a força do seu poder ele o puxa de volta com uma rédea, e do mesmo modo ele é impelido para a frente e se dispersa entre todos os montes da terra."
+     },
+     {
+      "n": 17,
+      "t": "E o espírito da geada é o seu próprio anjo, e o espírito do granizo é um anjo bom."
+     },
+     {
+      "n": 18,
+      "t": "E o espírito da neve abandonou (a sua câmara) por causa da sua força — há um espírito especial nela, e aquilo que sobe dela é como fumaça, e o seu nome é geada."
+     },
+     {
+      "n": 19,
+      "t": "E o espírito da névoa não está unido a eles nas suas câmaras, mas tem uma câmara especial; pois o seu curso é †glorioso† tanto na luz como nas trevas, e no inverno e no verão, e na sua câmara há um anjo."
+     },
+     {
+      "n": 20,
+      "t": "E o espírito do orvalho tem a sua morada nos confins do céu, e está ligado às câmaras da chuva, e o seu curso é no inverno e no verão: e as suas nuvens e as nuvens da névoa estão ligadas, e uma dá à outra."
+     },
+     {
+      "n": 21,
+      "t": "E quando o espírito da chuva sai da sua câmara, os anjos vêm e abrem a câmara e o conduzem para fora, e quando ele se difunde sobre toda a terra une-se com a água sobre a terra. E sempre que ele se une com a água sobre a terra...."
+     },
+     {
+      "n": 22,
+      "t": "Pois as águas são para aqueles que habitam sobre a terra; pois elas são alimento para a terra da parte do Altíssimo que está no céu: portanto há uma medida para a chuva, e os anjos tomam conta dela."
+     },
+     {
+      "n": 23,
+      "t": "E estas coisas vi em direção ao Jardim dos Justos."
+     },
+     {
+      "n": 24,
+      "t": "E o anjo da paz que estava comigo me disse: ‘Estes dois monstros, preparados, conforme a grandeza de Deus, se alimentarão....’"
+     }
+    ]
+   },
+   {
+    "capitulo": 61,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E vi naqueles dias como cordas longas foram dadas àqueles anjos, e eles tomaram para si asas e voaram, e foram para o norte."
+     },
+     {
+      "n": 2,
+      "t": "E perguntei ao anjo, dizendo-lhe: ‘Por que aqueles (anjos) tomaram estas cordas e partiram?’ E ele me disse: ‘Eles foram medir.’"
+     },
+     {
+      "n": 3,
+      "t": "E o anjo que ia comigo me disse: ‘Estes trarão as medidas dos justos, e as cordas dos justos aos justos, para que se apoiem no nome do Senhor dos Espíritos para sempre e sempre."
+     },
+     {
+      "n": 4,
+      "t": "Os eleitos começarão a habitar com os eleitos, e essas são as medidas que serão dadas à fé e que fortalecerão a justiça."
+     },
+     {
+      "n": 5,
+      "t": "E estas medidas revelarão todos os segredos das profundezas da terra, e aqueles que foram destruídos pelo deserto, e aqueles que foram devorados pelas feras, e aqueles que foram devorados pelos peixes do mar, para que retornem e se apoiem no dia do Eleito; pois ninguém será destruído diante do Senhor dos Espíritos, e ninguém pode ser destruído."
+     },
+     {
+      "n": 6,
+      "t": "E todos os que habitam acima no céu receberam um mandamento e poder e uma só voz e uma só luz semelhante ao fogo."
+     },
+     {
+      "n": 7,
+      "t": "E àquele Um (com) as suas primeiras palavras eles bendisseram, e exaltaram e louvaram com sabedoria, e foram sábios na fala e no espírito de vida."
+     },
+     {
+      "n": 8,
+      "t": "E o Senhor dos Espíritos colocou o Eleito no trono da glória. E ele julgará todas as obras dos santos acima no céu, e na balança as suas ações serão pesadas."
+     },
+     {
+      "n": 9,
+      "t": "E quando ele levantar o seu rosto para julgar os seus caminhos secretos segundo a palavra do nome do Senhor dos Espíritos, e o seu caminho segundo o caminho do juízo justo do Senhor dos Espíritos, então todos eles com uma só voz falarão e bendirão, e glorificarão e exaltarão e santificarão o nome do Senhor dos Espíritos."
+     },
+     {
+      "n": 10,
+      "t": "E Ele convocará toda a hoste dos céus, e todos os santos acima, e a hoste de Deus, os Querubins, Serafins e Ofanins, e todos os anjos de poder, e todos os anjos de principados, e o Eleito, e os outros poderes sobre a terra (e) sobre a água."
+     },
+     {
+      "n": 11,
+      "t": "Naquele dia eles levantarão uma só voz, e bendirão e glorificarão e exaltarão no espírito de fé, e no espírito de sabedoria, e no espírito de paciência, e no espírito de misericórdia, e no espírito de juízo e de paz, e no espírito de bondade, e todos dirão com uma só voz: “Bendito é Ele, e seja bendito o nome do Senhor dos Espíritos para sempre e sempre.”"
+     },
+     {
+      "n": 12,
+      "t": "Todos os que não dormem acima no céu O bendirão: todos os santos que estão no céu o bendirão, e todos os eleitos que habitam no jardim da vida: e todo espírito de luz que é capaz de bendizer, e glorificar, e exaltar, e santificar o Teu nome bendito, e toda a carne glorificará e bendirá além da medida o Teu nome para sempre e sempre."
+     },
+     {
+      "n": 13,
+      "t": "Pois grande é a misericórdia do Senhor dos Espíritos, e Ele é longânimo, e todas as Suas obras e tudo o que Ele criou Ele revelou aos justos e eleitos, no nome do Senhor dos Espíritos.’"
+     }
+    ]
+   },
+   {
+    "capitulo": 62,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E assim o Senhor ordenou aos reis e aos poderosos e aos exaltados, e àqueles que habitam sobre a terra, e disse: ‘Abri os vossos olhos e levantai os vossos chifres, se sois capazes de reconhecer o Eleito.’"
+     },
+     {
+      "n": 2,
+      "t": "E o Senhor dos Espíritos o assentou no trono da Sua glória, e o espírito de justiça foi derramado sobre ele, e a palavra da sua boca mata todos os pecadores, e todos os injustos são destruídos de diante do seu rosto."
+     },
+     {
+      "n": 3,
+      "t": "E naquele dia se levantarão todos os reis e os poderosos, e os exaltados e aqueles que possuem a terra, e eles verão e reconhecerão como ele se assenta no trono da sua glória, e a justiça é julgada diante dele, e nenhuma palavra mentirosa é falada diante dele."
+     },
+     {
+      "n": 4,
+      "t": "Então a dor virá sobre eles como sobre uma mulher em trabalho de parto, [e ela tem dor ao dar à luz] quando o seu filho entra na boca do útero, e ela tem dor ao dar à luz."
+     },
+     {
+      "n": 5,
+      "t": "E uma parte deles olhará para a outra, e eles ficarão aterrorizados, e ficarão de rosto abatido, e a dor os tomará, quando virem aquele Filho do Homem assentado no trono da sua glória."
+     },
+     {
+      "n": 6,
+      "t": "E os reis e os poderosos e todos os que possuem a terra bendirão e glorificarão e exaltarão aquele que governa sobre todos, que estava oculto."
+     },
+     {
+      "n": 7,
+      "t": "Pois desde o princípio o Filho do Homem estava oculto, e o Altíssimo o preservou na presença do Seu poder, e o revelou aos eleitos."
+     },
+     {
+      "n": 8,
+      "t": "E a congregação dos eleitos e santos será semeada, e todos os eleitos estarão diante dele naquele dia."
+     },
+     {
+      "n": 9,
+      "t": "E todos os reis e os poderosos e os exaltados e aqueles que governam a terra cairão diante dele sobre os seus rostos, e adorarão e porão a sua esperança naquele Filho do Homem, e lhe suplicarão e implorarão misericórdia das suas mãos."
+     },
+     {
+      "n": 10,
+      "t": "Contudo aquele Senhor dos Espíritos os pressionará de tal modo que eles sairão apressadamente da Sua presença, e os seus rostos se encherão de vergonha, e as trevas se tornarão mais profundas sobre os seus rostos."
+     },
+     {
+      "n": 11,
+      "t": "E =Ele os entregará= aos anjos para castigo, para executar vingança sobre eles porque oprimiram os Seus filhos e os Seus eleitos."
+     },
+     {
+      "n": 12,
+      "t": "E eles serão um espetáculo para os justos e para os Seus eleitos: eles se alegrarão sobre eles, porque a ira do Senhor dos Espíritos repousa sobre eles, e a Sua espada está embriagada com o sangue deles."
+     },
+     {
+      "n": 13,
+      "t": "E os justos e eleitos serão salvos naquele dia, e nunca mais verão o rosto dos pecadores e injustos."
+     },
+     {
+      "n": 14,
+      "t": "E o Senhor dos Espíritos habitará sobre eles, e com aquele Filho do Homem eles comerão e se deitarão e se levantarão para sempre e sempre."
+     },
+     {
+      "n": 15,
+      "t": "E os justos e eleitos terão se levantado da terra, e cessado de estar de rosto abatido."
+     },
+     {
+      "n": 16,
+      "t": "E eles terão sido vestidos com vestes de glória, e elas serão as vestes de vida da parte do Senhor dos Espíritos: e as vossas vestes não envelhecerão, nem a vossa glória passará diante do Senhor dos Espíritos."
+     }
+    ]
+   },
+   {
+    "capitulo": 63,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Naqueles dias os poderosos e os reis que possuem a terra implorarão (a Ele) que lhes conceda um pouco de alívio dos Seus anjos do castigo, a quem foram entregues, para que pudessem cair e adorar diante do Senhor dos Espíritos, e confessar os seus pecados diante Dele."
+     },
+     {
+      "n": 2,
+      "t": "E eles bendirão e glorificarão o Senhor dos Espíritos, e dirão: ‘Bendito é o Senhor dos Espíritos e o Senhor dos reis, e o Senhor dos poderosos e o Senhor dos ricos, e o Senhor da glória e o Senhor da sabedoria;"
+     },
+     {
+      "n": 3,
+      "t": "E esplêndido em toda coisa secreta é o Teu poder de geração em geração, e a Tua glória para sempre e sempre: profundos são todos os Teus segredos e inumeráveis, e a Tua justiça está além de cálculo."
+     },
+     {
+      "n": 4,
+      "t": "Agora aprendemos que devemos glorificar e bendizer o Senhor dos reis e Aquele que é Rei sobre todos os reis.’"
+     },
+     {
+      "n": 5,
+      "t": "E eles dirão: ‘Quem dera tivéssemos descanso para glorificar e dar graças e confessar a nossa fé diante da Sua glória!"
+     },
+     {
+      "n": 6,
+      "t": "E agora ansiamos por um pouco de descanso, mas não o encontramos: seguimos de perto (atrás dele) e não o obtemos: e a luz desapareceu de diante de nós, e as trevas são a nossa morada para sempre e sempre:"
+     },
+     {
+      "n": 7,
+      "t": "Pois não cremos diante Dele, nem glorificamos o nome do Senhor dos Espíritos, [nem glorificamos o nosso Senhor] mas a nossa esperança estava no cetro do nosso reino, e na nossa glória."
+     },
+     {
+      "n": 8,
+      "t": "E no dia do nosso sofrimento e tribulação Ele não nos salva, e não encontramos alívio para confessar que o nosso Senhor é verdadeiro em todas as Suas obras, e nos Seus juízos e na Sua justiça; e os Seus juízos não têm acepção de pessoas."
+     },
+     {
+      "n": 9,
+      "t": "E passamos de diante do Seu rosto por causa das nossas obras, e todos os nossos pecados são contados em justiça.’"
+     },
+     {
+      "n": 10,
+      "t": "Agora eles dirão a si mesmos: ‘As nossas almas estão cheias de ganho injusto, mas isso não nos impede de descer do meio dele para o †fardo† do Seol.’"
+     },
+     {
+      "n": 11,
+      "t": "E depois disso os seus rostos se encherão de trevas e vergonha diante daquele Filho do Homem, e eles serão expulsos da sua presença, e a espada permanecerá diante do seu rosto no meio deles."
+     },
+     {
+      "n": 12,
+      "t": "Assim falou o Senhor dos Espíritos: ‘Esta é a ordenança e o juízo a respeito dos poderosos e dos reis e dos exaltados e daqueles que possuem a terra diante do Senhor dos Espíritos.’"
+     }
+    ]
+   },
+   {
+    "capitulo": 64,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E outras formas vi ocultas naquele lugar."
+     },
+     {
+      "n": 2,
+      "t": "Ouvi a voz do anjo dizendo: ‘Estes são os anjos que desceram à terra, e revelaram o que estava oculto aos filhos dos homens, e seduziram os filhos dos homens a cometer pecado.’"
+     }
+    ]
+   },
+   {
+    "capitulo": 65,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E naqueles dias Noé viu a terra, que ela havia afundado e a sua destruição estava próxima."
+     },
+     {
+      "n": 2,
+      "t": "E ele se levantou dali e foi até os confins da terra, e clamou em alta voz ao seu avô Enoque: e Noé disse três vezes com voz amargurada: ‘Ouve-me, ouve-me, ouve-me.’"
+     },
+     {
+      "n": 3,
+      "t": "E eu lhe disse: ‘Dize-me o que está acontecendo sobre a terra, que a terra está em situação tão má e abalada, para que porventura eu não pereça com ela.’"
+     },
+     {
+      "n": 4,
+      "t": "E então houve uma grande comoção sobre a terra, e uma voz foi ouvida do céu, e caí sobre o meu rosto."
+     },
+     {
+      "n": 5,
+      "t": "E Enoque, meu avô, veio e ficou junto de mim, e me disse: ‘Por que clamaste a mim com um clamor amargo e choro?"
+     },
+     {
+      "n": 6,
+      "t": "E um mandamento saiu da presença do Senhor a respeito daqueles que habitam sobre a terra, de que a sua ruína está consumada porque eles aprenderam todos os segredos dos anjos, e toda a violência dos Satanases, e todos os seus poderes — os mais secretos — e todo o poder daqueles que praticam feitiçaria, e o poder da bruxaria, e o poder daqueles que fazem imagens fundidas para toda a terra:"
+     },
+     {
+      "n": 7,
+      "t": "E como a prata é produzida do pó da terra, e como o metal macio se origina na terra."
+     },
+     {
+      "n": 8,
+      "t": "Pois o chumbo e o estanho não são produzidos da terra como o primeiro: é uma fonte que os produz, e um anjo está nela, e aquele anjo é preeminente.’"
+     },
+     {
+      "n": 9,
+      "t": "E depois disso meu avô Enoque me tomou pela minha mão e me levantou, e me disse: ‘Vai, pois perguntei ao Senhor dos Espíritos a respeito desta comoção sobre a terra."
+     },
+     {
+      "n": 10,
+      "t": "E Ele me disse: “Por causa da sua injustiça o seu juízo foi determinado e não será =retido= por Mim para sempre. Por causa das =feitiçarias= que eles investigaram e aprenderam, a terra e aqueles que habitam sobre ela serão destruídos.”"
+     },
+     {
+      "n": 11,
+      "t": "E estes — eles não têm =lugar de arrependimento= para sempre, porque lhes mostraram o que estava oculto, e eles são os condenados: mas quanto a ti, meu filho, o Senhor dos Espíritos sabe que és puro, e sem culpa desta reprovação a respeito dos segredos."
+     },
+     {
+      "n": 12,
+      "t": "E Ele destinou o teu nome para estar entre os santos, e te preservará entre aqueles que habitam sobre a terra, e destinou a tua semente justa tanto para a realeza como para grandes honras, e da tua semente procederá uma fonte dos justos e santos sem número para sempre.’"
+     }
+    ]
+   },
+   {
+    "capitulo": 66,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E depois disso ele me mostrou os anjos do castigo que estão preparados para vir e soltar todos os poderes das águas que estão debaixo na terra, a fim de trazer juízo e destruição sobre todos os que [permanecem e] habitam sobre a terra."
+     },
+     {
+      "n": 2,
+      "t": "E o Senhor dos Espíritos deu mandamento aos anjos que estavam saindo, de que não fizessem =as águas= subirem, mas as contivessem; pois aqueles anjos estavam sobre os poderes das águas."
+     },
+     {
+      "n": 3,
+      "t": "E eu me afastei da presença de Enoque."
+     }
+    ]
+   },
+   {
+    "capitulo": 67,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E naqueles dias a palavra de Deus veio a mim, e Ele me disse: ‘Noé, a tua sorte subiu diante de Mim, uma sorte sem culpa, uma sorte de amor e retidão."
+     },
+     {
+      "n": 2,
+      "t": "E agora os anjos estão fazendo uma (construção) de madeira, e quando tiverem completado essa tarefa porei a Minha mão sobre ela e a preservarei, e dela sairá a semente da vida, e uma mudança se estabelecerá, de modo que a terra não ficará sem habitante."
+     },
+     {
+      "n": 3,
+      "t": "E firmarei a tua semente diante de mim para sempre e sempre, e espalharei aqueles que habitam contigo: ela não =será infrutífera= sobre a face da terra, mas será bendita e se multiplicará sobre a terra no nome do Senhor.’"
+     },
+     {
+      "n": 4,
+      "t": "E Ele aprisionará aqueles anjos que mostraram injustiça naquele vale ardente que meu avô Enoque anteriormente me havia mostrado no ocidente, entre os montes de ouro e prata e ferro e metal macio e estanho."
+     },
+     {
+      "n": 5,
+      "t": "E vi aquele vale no qual havia uma grande convulsão e uma convulsão das águas."
+     },
+     {
+      "n": 6,
+      "t": "E quando tudo isso aconteceu, daquele metal fundido ígneo e da sua convulsão naquele lugar, produziu-se um cheiro de enxofre, e ele se ligou àquelas águas, e aquele vale dos anjos que haviam desviado (a humanidade) ardeu debaixo daquela terra."
+     },
+     {
+      "n": 7,
+      "t": "E através dos seus vales procedem correntes de fogo, onde estes anjos são castigados, os que haviam desviado aqueles que habitam sobre a terra."
+     },
+     {
+      "n": 8,
+      "t": "Mas aquelas águas naqueles dias servirão para os reis e os poderosos e os exaltados, e aqueles que habitam sobre a terra, para a cura do corpo, mas para o castigo do espírito; agora o seu espírito está cheio de luxúria, para que sejam castigados no seu corpo, pois negaram o Senhor dos Espíritos e veem o seu castigo diariamente, e contudo não creem no Seu nome."
+     },
+     {
+      "n": 9,
+      "t": "E na proporção em que a queimadura dos seus corpos se torna severa, uma mudança correspondente acontecerá no seu espírito para sempre e sempre; pois diante do Senhor dos Espíritos ninguém proferirá uma palavra vã."
+     },
+     {
+      "n": 10,
+      "t": "Pois o juízo virá sobre eles, porque creem na luxúria do seu corpo e negam o Espírito do Senhor."
+     },
+     {
+      "n": 11,
+      "t": "E aquelas mesmas águas sofrerão uma mudança naqueles dias; pois quando aqueles anjos forem castigados nestas águas, estas fontes de água mudarão a sua temperatura, e quando os anjos subirem, esta água das fontes mudará e se tornará fria."
+     },
+     {
+      "n": 12,
+      "t": "E ouvi Miguel respondendo e dizendo: ‘Este juízo com que os anjos são julgados é um testemunho para os reis e os poderosos que possuem a terra.’"
+     },
+     {
+      "n": 13,
+      "t": "Porque estas águas de juízo servem para a cura do corpo dos =reis= e para a luxúria do seu corpo; portanto eles não verão e não crerão que aquelas águas mudarão e se tornarão um fogo que arde para sempre."
+     }
+    ]
+   },
+   {
+    "capitulo": 68,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E depois disso meu avô Enoque me deu o ensino de todos os segredos no livro e nas Parábolas que lhe haviam sido dados; e ele os reuniu para mim nas palavras do livro das Parábolas."
+     },
+     {
+      "n": 2,
+      "t": "E naquele dia Miguel respondeu a Rafael e disse: ‘O poder do espírito transporta e =me faz tremer= por causa da severidade do juízo dos segredos, o juízo dos anjos: quem pode suportar o juízo severo que foi executado, e diante do qual eles se derretem?’"
+     },
+     {
+      "n": 3,
+      "t": "E Miguel respondeu novamente, e disse a Rafael: ‘Quem é aquele cujo coração não se amolece a respeito disso, e cujos rins não se perturbam com esta palavra de juízo (que) saiu sobre eles por causa daqueles que assim os conduziram para fora?’"
+     },
+     {
+      "n": 4,
+      "t": "E aconteceu, quando ele estava diante do Senhor dos Espíritos, que Miguel disse assim a Rafael: ‘Não tomarei o partido deles debaixo do olho do Senhor; pois o Senhor dos Espíritos se irou com eles porque fazem como se fossem o Senhor."
+     },
+     {
+      "n": 5,
+      "t": "Portanto tudo o que está oculto virá sobre eles para sempre e sempre; pois nem anjo nem homem terá a sua porção (nisso), mas somente eles receberam o seu juízo para sempre e sempre.’"
+     }
+    ]
+   },
+   {
+    "capitulo": 69,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E depois deste juízo eles os aterrorizarão e os =farão= =tremer= porque mostraram isto àqueles que habitam sobre a terra."
+     },
+     {
+      "n": 2,
+      "t": "E eis os nomes daqueles anjos [e estes são os seus nomes: o primeiro deles é Samjaza, o segundo Artaqifa, e o terceiro Armen, o quarto Kokabel, o quinto †Turael†, o sexto Rumjal, o sétimo Danjal, o oitavo †Neqael†, o nono Baraqel, o décimo Azazel, o décimo primeiro Armaros, o décimo segundo Batarjal, o décimo terceiro †Busasejal†, o décimo quarto Hananel, o décimo quinto †Turel†, e o décimo sexto Simapesiel, o décimo sétimo Jetrel, o décimo oitavo Tumael, o décimo nono Turel, o vigésimo †Rumael†, o vigésimo primeiro †Azazel†."
+     },
+     {
+      "n": 3,
+      "t": "E estes são os chefes dos seus anjos e os seus nomes, e os seus chefes sobre centenas e sobre cinquentas e sobre dezenas.]"
+     },
+     {
+      "n": 4,
+      "t": "O nome do primeiro Jeqon: isto é, aquele que desviou [todos] os filhos de =Deus=, e os trouxe para baixo à terra, e os desviou por meio das filhas dos homens."
+     },
+     {
+      "n": 5,
+      "t": "E o segundo chamava-se Asbeel: ele transmitiu aos santos filhos de =Deus= conselho mau, e os desviou para que contaminassem os seus corpos com as filhas dos homens."
+     },
+     {
+      "n": 6,
+      "t": "E o terceiro chamava-se Gadreel: ele é quem mostrou aos filhos dos homens todos os golpes da morte, e ele desviou Eva, e mostrou [as armas da morte aos filhos dos homens] o escudo e a cota de malha, e a espada para a batalha, e todas as armas da morte aos filhos dos homens."
+     },
+     {
+      "n": 7,
+      "t": "E da sua mão eles procederam contra aqueles que habitam sobre a terra desde aquele dia e para sempre."
+     },
+     {
+      "n": 8,
+      "t": "E o quarto chamava-se Penemue: ele ensinou aos filhos dos homens o amargo e o doce, e ensinou-lhes todos os segredos da sua sabedoria."
+     },
+     {
+      "n": 9,
+      "t": "E ele instruiu a humanidade na escrita com tinta e papel, e por isso muitos pecaram desde a eternidade até a eternidade e até este dia."
+     },
+     {
+      "n": 10,
+      "t": "Pois os homens não foram criados para tal propósito, de dar confirmação à sua boa-fé com pena e tinta."
+     },
+     {
+      "n": 11,
+      "t": "Pois os homens foram criados exatamente como os anjos, com a intenção de que continuassem puros e justos, e a morte, que destrói tudo, não poderia ter se apoderado deles; mas por meio deste seu conhecimento eles estão perecendo, e por meio deste poder †ele está me consumindo†."
+     },
+     {
+      "n": 12,
+      "t": "E o quinto chamava-se Kasdeja: este é quem mostrou aos filhos dos homens todas as feridas más dos espíritos e demônios, e as feridas do embrião no útero, para que ele passe, e [as feridas da alma] as mordidas da serpente, e as feridas que acontecem por meio do calor do meio-dia, o filho da serpente chamado Tabaet."
+     },
+     {
+      "n": 13,
+      "t": "E esta é a =tarefa= de Kasbeel, o chefe do juramento que ele mostrou aos santos quando habitava no alto em glória, e o seu nome é Biqa."
+     },
+     {
+      "n": 14,
+      "t": "Este (anjo) pediu a Miguel que lhe mostrasse o nome oculto, para que ele pudesse enunciá-lo no juramento, de modo que tremessem diante daquele nome e juramento aqueles que revelaram tudo o que estava em segredo aos filhos dos homens."
+     },
+     {
+      "n": 15,
+      "t": "E este é o poder deste juramento, pois ele é poderoso e forte, e ele colocou este juramento Akae na mão de Miguel."
+     },
+     {
+      "n": 16,
+      "t": "E estes são os segredos deste juramento.... E eles são fortes por meio do seu juramento: e o céu foi suspenso antes de o mundo ser criado, e para sempre."
+     },
+     {
+      "n": 17,
+      "t": "E por meio dele a terra foi fundada sobre a água, e dos recessos secretos dos montes vêm águas belas, desde a criação do mundo e até a eternidade."
+     },
+     {
+      "n": 18,
+      "t": "E por meio daquele juramento o mar foi criado, e †como seu fundamento† Ele pôs para ele a areia contra o tempo da (sua) ira, e ele não ousa passar além dela desde a criação do mundo até a eternidade."
+     },
+     {
+      "n": 19,
+      "t": "E por meio daquele juramento as profundezas são firmadas, e permanecem e não se movem do seu lugar de eternidade em eternidade."
+     },
+     {
+      "n": 20,
+      "t": "E por meio daquele juramento o sol e a lua completam o seu curso, e não se desviam da sua ordenança de eternidade em eternidade."
+     },
+     {
+      "n": 21,
+      "t": "E por meio daquele juramento as estrelas completam o seu curso, e Ele as chama pelos seus nomes, e elas Lhe respondem de eternidade em eternidade. [22. E do mesmo modo os espíritos da água, e dos ventos, e de todos os zéfiros, e (os seus) caminhos de todos os quadrantes dos ventos. 23. E ali são preservadas as vozes do trovão e a luz dos relâmpagos: e ali são preservadas as câmaras do granizo e as câmaras da geada, e as câmaras da névoa, e as câmaras da chuva e do orvalho. 24. E todos estes creem e dão graças diante do Senhor dos Espíritos, e glorificam (a Ele) com todo o seu poder, e o seu alimento está em todo ato de ação de graças: eles agradecem e glorificam e exaltam o nome do Senhor dos Espíritos para sempre e sempre.] 25. E este juramento é poderoso sobre eles, e por meio dele [eles são preservados e] os seus caminhos são preservados, e o seu curso não é destruído. Fecho da Terceira Parábola. 26. E houve grande alegria entre eles, e eles bendisseram e glorificaram e exaltaram, porque o nome daquele Filho do Homem lhes havia sido revelado. 27. E ele se assentou no trono da sua glória, e a soma do juízo foi dada ao Filho do Homem, e ele fez os pecadores passarem e serem destruídos da face da terra, e aqueles que desviaram o mundo. 28. Com correntes eles serão amarrados, e no seu lugar de assembleia da destruição serão aprisionados, e todas as suas obras desaparecerão da face da terra. 29. E daqui em diante não haverá nada corruptível, pois aquele Filho do Homem apareceu, e se assentou no trono da sua glória, e todo o mal passará diante do seu rosto, e a palavra daquele Filho do Homem sairá e será forte diante do Senhor dos Espíritos."
+     }
+    ]
+   },
+   {
+    "capitulo": 70,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E aconteceu depois disso que o seu nome, durante a sua vida, foi elevado àquele Filho do Homem e ao Senhor dos Espíritos dentre aqueles que habitam sobre a terra."
+     },
+     {
+      "n": 2,
+      "t": "E ele foi elevado sobre os carros do espírito e o seu nome desapareceu entre eles."
+     },
+     {
+      "n": 3,
+      "t": "E desde aquele dia eu não fui mais contado entre eles; e ele me colocou entre os dois ventos, entre o norte e o ocidente, onde os anjos tomaram as cordas para medir para mim o lugar para os eleitos e justos."
+     },
+     {
+      "n": 4,
+      "t": "E ali vi os primeiros pais e os justos que desde o princípio habitam naquele lugar."
+     }
+    ]
+   },
+   {
+    "capitulo": 71,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E aconteceu depois disto que meu espírito foi trasladado e subiu aos céus: e vi os =santos filhos de Deus=. Eles pisavam chamas de fogo: suas vestes eram brancas [e suas roupas], e seus rostos brilhavam como neve."
+     },
+     {
+      "n": 2,
+      "t": "E vi dois rios de fogo, e a luz daquele fogo brilhava como jacinto, e caí sobre meu rosto diante do Senhor dos Espíritos."
+     },
+     {
+      "n": 3,
+      "t": "E o anjo Miguel [um dos arcanjos] me tomou pela mão direita, e me levantou e me conduziu a todos os segredos, e me mostrou todos os segredos da justiça."
+     },
+     {
+      "n": 4,
+      "t": "E ele me mostrou todos os segredos dos confins do céu, e todas as câmaras de todas as estrelas e de todos os luminares, de onde eles procedem diante da face dos santos."
+     },
+     {
+      "n": 5,
+      "t": "E ele trasladou meu espírito ao céu dos céus, e vi ali como que uma estrutura construída de cristais, e entre aqueles cristais línguas de fogo vivo."
+     },
+     {
+      "n": 6,
+      "t": "E meu espírito viu o cinturão que cingia aquela casa de fogo, e em seus quatro lados havia rios cheios de fogo vivo, e eles cingiam aquela casa."
+     },
+     {
+      "n": 7,
+      "t": "E ao redor estavam Serafins, Querubins e Ofanins: e estes são os que não dormem, e guardam o trono de Sua glória."
+     },
+     {
+      "n": 8,
+      "t": "E vi anjos que não podiam ser contados. Mil milhares, e dez mil vezes dez mil. Circundando aquela casa, e Miguel, e Rafael, e Gabriel, e Fanuel, e os santos anjos que estão acima dos céus, entram e saem daquela casa."
+     },
+     {
+      "n": 9,
+      "t": "E eles saíram daquela casa, e Miguel e Gabriel, Rafael e Fanuel, e muitos santos anjos sem número."
+     },
+     {
+      "n": 10,
+      "t": "E com eles o Cabeça de Dias, Sua cabeça branca e pura como lã, e Suas vestes indescritíveis."
+     },
+     {
+      "n": 11,
+      "t": "E caí sobre meu rosto, e todo o meu corpo ficou relaxado, e meu espírito foi transfigurado; e clamei com voz forte, com o espírito de poder, e abençoei e glorifiquei e exaltei."
+     },
+     {
+      "n": 12,
+      "t": "E estas bênçãos que saíram de minha boca foram bem agradáveis diante daquele Cabeça de Dias."
+     },
+     {
+      "n": 13,
+      "t": "E aquele Cabeça de Dias veio com Miguel e Gabriel, Rafael e Fanuel, milhares e dezenas de milhares de anjos sem número. [Trecho perdido no qual o Filho do Homem era descrito acompanhando o Cabeça de Dias, e Enoque perguntou a um dos anjos (como em 46^3) a respeito do Filho do Homem, quem ele era.]"
+     },
+     {
+      "n": 14,
+      "t": "E ele (isto é, o anjo) veio a mim e me saudou com Sua voz, e me disse: ‘=Este é= o Filho do Homem que nasceu para a justiça; e a justiça permanece sobre =ele=, e a justiça do Cabeça de Dias não o abandona.’"
+     },
+     {
+      "n": 15,
+      "t": "E ele me disse: ‘Ele te proclama paz no nome do mundo vindouro; pois daqui procedeu a paz desde a criação do mundo, e assim será para ti para sempre e para sempre e sempre."
+     },
+     {
+      "n": 16,
+      "t": "E todos andarão em =seus= caminhos, pois a justiça nunca o abandona: com =ele= estarão suas moradas, e com =ele= sua herança, e eles não serão separados =dele= para sempre e para sempre e sempre."
+     },
+     {
+      "n": 17,
+      "t": "E assim haverá longevidade de dias com aquele Filho do Homem, e os justos terão paz e um caminho reto, no nome do Senhor dos Espíritos para sempre e sempre.’"
+     }
+    ]
+   },
+   {
+    "capitulo": 72,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "O Livro dos cursos dos luminares do céu, as relações de cada um, segundo suas classes, seu domínio e suas estações, segundo seus nomes e lugares de origem, e segundo seus meses, que Uriel, o santo anjo que estava comigo, que é o guia deles, me mostrou; e ele me mostrou todas as suas leis exatamente como são, e como é com respeito a todos os anos do mundo e até a eternidade, até que se cumpra a nova criação que dura até a eternidade."
+     },
+     {
+      "n": 2,
+      "t": "E esta é a primeira lei dos luminares: o luminar Sol tem seu nascimento nos portais orientais do céu, e seu ocaso nos portais ocidentais do céu."
+     },
+     {
+      "n": 3,
+      "t": "E vi seis portais nos quais o sol nasce, e seis portais nos quais o sol se põe: e a lua nasce e se põe nesses portais, e os líderes das estrelas e aqueles que eles lideram: seis no oriente e seis no ocidente, e todos seguindo uns aos outros em ordem exatamente correspondente: também muitas janelas à direita e à esquerda desses portais."
+     },
+     {
+      "n": 4,
+      "t": "E primeiro sai o grande luminar, chamado Sol, e sua circunferência é como a circunferência do céu, e ele está totalmente cheio de fogo que ilumina e aquece."
+     },
+     {
+      "n": 5,
+      "t": "O carro no qual ele ascende, o vento o conduz, e o sol desce do céu e retorna pelo norte a fim de alcançar o oriente, e é guiado de modo que chega ao portal apropriado (lit. ‘aquele’) e brilha na face do céu."
+     },
+     {
+      "n": 6,
+      "t": "Desta maneira ele nasce no primeiro mês no grande portal, que é o quarto [daqueles seis portais no oriente]."
+     },
+     {
+      "n": 7,
+      "t": "E naquele quarto portal do qual o sol nasce no primeiro mês há doze aberturas de janela, das quais procede uma chama quando são abertas em sua estação."
+     },
+     {
+      "n": 8,
+      "t": "Quando o sol nasce no céu, ele sai por aquele quarto portal trinta manhãs sucessivas, e se põe exatamente no quarto portal no ocidente do céu."
+     },
+     {
+      "n": 9,
+      "t": "E durante este período o dia se torna diariamente mais longo e a noite, a cada noite, mais curta até a trigésima manhã."
+     },
+     {
+      "n": 10,
+      "t": "Naquele dia o dia é mais longo que a noite por uma nona parte, e o dia perfaz exatamente dez partes e a noite oito partes."
+     },
+     {
+      "n": 11,
+      "t": "E o sol nasce daquele quarto portal, e se põe no quarto e retorna ao quinto portal do oriente por trinta manhãs, e nasce dele e se põe no quinto portal."
+     },
+     {
+      "n": 12,
+      "t": "E então o dia se torna mais longo por †duas† partes e perfaz onze partes, e a noite se torna mais curta e perfaz sete partes."
+     },
+     {
+      "n": 13,
+      "t": "E ele retorna ao oriente e entra no sexto portal, e nasce e se põe no sexto portal por trinta e uma manhãs por causa de seu sinal."
+     },
+     {
+      "n": 14,
+      "t": "Naquele dia o dia se torna mais longo que a noite, e o dia se torna o dobro da noite, e o dia se torna doze partes, e a noite é encurtada e se torna seis partes."
+     },
+     {
+      "n": 15,
+      "t": "E o sol sobe para tornar o dia mais curto e a noite mais longa, e o sol retorna ao oriente e entra no sexto portal, e nasce dele e se põe por trinta manhãs."
+     },
+     {
+      "n": 16,
+      "t": "E quando trinta manhãs se cumprem, o dia diminui exatamente uma parte, e se torna onze partes, e a noite sete."
+     },
+     {
+      "n": 17,
+      "t": "E o sol sai daquele sexto portal no ocidente, e vai para o oriente e nasce no quinto portal por trinta manhãs, e se põe no ocidente novamente no quinto portal ocidental."
+     },
+     {
+      "n": 18,
+      "t": "Naquele dia o dia diminui †duas† partes, e perfaz dez partes e a noite oito partes."
+     },
+     {
+      "n": 19,
+      "t": "E o sol sai daquele quinto portal e se põe no quinto portal do ocidente, e nasce no quarto portal por trinta e uma manhãs por causa de seu sinal, e se põe no ocidente."
+     },
+     {
+      "n": 20,
+      "t": "Naquele dia o dia é igualado com a noite, [e se torna de igual duração], e a noite perfaz nove partes e o dia nove partes."
+     },
+     {
+      "n": 21,
+      "t": "E o sol nasce daquele portal e se põe no ocidente, e retorna ao oriente e nasce por trinta manhãs no terceiro portal e se põe no ocidente no terceiro portal."
+     },
+     {
+      "n": 22,
+      "t": "E naquele dia a noite se torna mais longa que o dia, e noite se torna mais longa que noite, e dia mais curto que dia até a trigésima manhã, e a noite perfaz exatamente dez partes e o dia oito partes."
+     },
+     {
+      "n": 23,
+      "t": "E o sol nasce daquele terceiro portal e se põe no terceiro portal no ocidente e retorna ao oriente, e por trinta manhãs nasce no segundo portal no oriente, e de maneira semelhante se põe no segundo portal no ocidente do céu."
+     },
+     {
+      "n": 24,
+      "t": "E naquele dia a noite perfaz onze partes e o dia sete partes."
+     },
+     {
+      "n": 25,
+      "t": "E o sol nasce naquele dia daquele segundo portal e se põe no ocidente no segundo portal, e retorna ao oriente ao primeiro portal por trinta e uma manhãs, e se põe no primeiro portal no ocidente do céu."
+     },
+     {
+      "n": 26,
+      "t": "E naquele dia a noite se torna mais longa e perfaz o dobro do dia: e a noite perfaz exatamente doze partes e o dia seis."
+     },
+     {
+      "n": 27,
+      "t": "E o sol (com isso) atravessou as divisões de sua órbita e volta novamente sobre aquelas divisões de sua órbita, e entra naquele portal por trinta manhãs e se põe também no ocidente oposto a ele."
+     },
+     {
+      "n": 28,
+      "t": "E naquela noite a noite diminuiu em duração por uma †nona† parte, e a noite se tornou onze partes e o dia sete partes."
+     },
+     {
+      "n": 29,
+      "t": "E o sol retornou e entrou no segundo portal no oriente, e retorna sobre aquelas suas divisões de sua órbita por trinta manhãs, nascendo e se pondo."
+     },
+     {
+      "n": 30,
+      "t": "E naquele dia a noite diminui em duração, e a noite perfaz dez partes e o dia oito."
+     },
+     {
+      "n": 31,
+      "t": "E naquele dia o sol nasce daquele portal, e se põe no ocidente, e retorna ao oriente, e nasce no terceiro portal por trinta e uma manhãs, e se põe no ocidente do céu."
+     },
+     {
+      "n": 32,
+      "t": "Naquele dia a noite diminui e perfaz nove partes, e o dia nove partes, e a noite é igual ao dia e o ano é exatamente quanto a seus dias trezentos e sessenta e quatro."
+     },
+     {
+      "n": 33,
+      "t": "E a duração do dia e da noite, e a brevidade do dia e da noite surgem — pelo curso do sol estas distinções são feitas (lit. ‘elas são separadas’)."
+     },
+     {
+      "n": 34,
+      "t": "Assim acontece que seu curso se torna diariamente mais longo, e seu curso noturno mais curto."
+     },
+     {
+      "n": 35,
+      "t": "E esta é a lei e o curso do sol, e seu retorno todas as vezes que ele retorna sessenta vezes e nasce, isto é, o grande luminar que se chama Sol, para sempre e sempre."
+     },
+     {
+      "n": 36,
+      "t": "E aquilo que (assim) nasce é o grande luminar, e é assim chamado segundo sua aparência, conforme o Senhor ordenou."
+     },
+     {
+      "n": 37,
+      "t": "Como ele nasce, assim ele se põe e não diminui, e não descansa, mas corre dia e noite, e sua luz é sete vezes mais brilhante que a da lua; mas quanto ao tamanho ambos são iguais."
+     }
+    ]
+   },
+   {
+    "capitulo": 73,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E depois desta lei vi outra lei tratando do luminar menor, que se chama Lua."
+     },
+     {
+      "n": 2,
+      "t": "E sua circunferência é como a circunferência do céu, e seu carro no qual ela cavalga é conduzido pelo vento, e luz lhe é dada em medida (definida)."
+     },
+     {
+      "n": 3,
+      "t": "E seu nascimento e ocaso mudam a cada mês: e seus dias são como os dias do sol, e quando sua luz é uniforme (isto é, cheia) ela perfaz a sétima parte da luz do sol."
+     },
+     {
+      "n": 4,
+      "t": "E assim ela nasce. E sua primeira fase no oriente sai na trigésima manhã: e naquele dia ela se torna visível, e constitui para vós a primeira fase da lua no trigésimo dia junto com o sol no portal onde o sol nasce."
+     },
+     {
+      "n": 5,
+      "t": "E uma metade dela sai por uma sétima parte, e toda a sua circunferência está vazia, sem luz, com exceção de uma sétima parte dela, (e) a décima quarta parte de sua luz."
+     },
+     {
+      "n": 6,
+      "t": "E quando ela recebe uma sétima parte da metade de sua luz, sua luz perfaz uma sétima parte e a metade dela."
+     },
+     {
+      "n": 7,
+      "t": "E ela se põe com o sol, e quando o sol nasce a lua nasce com ele e recebe a metade de uma parte de luz, e naquela noite no início de sua manhã [no começo do dia lunar] a lua se põe com o sol, e é invisível naquela noite com as catorze partes e a metade de uma delas."
+     },
+     {
+      "n": 8,
+      "t": "E ela nasce naquele dia com exatamente uma sétima parte, e sai e se afasta do nascimento do sol, e em seus dias restantes ela se torna brilhante nas (restantes) treze partes."
+     }
+    ]
+   },
+   {
+    "capitulo": 74,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E vi outro curso, uma lei para ela, (e) como segundo aquela lei ela realiza sua revolução mensal."
+     },
+     {
+      "n": 2,
+      "t": "E todas estas coisas Uriel, o santo anjo que é o líder de todos eles, me mostrou, e suas posições, e eu escrevi suas posições como ele me mostrou, e escrevi seus meses como eram, e a aparência de suas luzes até que quinze dias se cumpriram."
+     },
+     {
+      "n": 3,
+      "t": "Em sétimas partes individuais ela completa toda a sua luz no oriente, e em sétimas partes individuais completa toda a sua escuridão no ocidente."
+     },
+     {
+      "n": 4,
+      "t": "E em certos meses ela altera seus ocasos, e em certos meses ela segue seu próprio curso peculiar."
+     },
+     {
+      "n": 5,
+      "t": "Em dois meses a lua se põe com o sol naqueles dois portais do meio, o terceiro e o quarto."
+     },
+     {
+      "n": 6,
+      "t": "Ela sai por sete dias, e se volta e retorna novamente pelo portal onde o sol nasce, e completa toda a sua luz: e ela se afasta do sol, e em oito dias entra no sexto portal do qual o sol sai."
+     },
+     {
+      "n": 7,
+      "t": "E quando o sol sai do quarto portal ela sai por sete dias, até que sai do quinto e volta novamente em sete dias ao quarto portal e completa toda a sua luz: e ela se afasta e entra no primeiro portal em oito dias."
+     },
+     {
+      "n": 8,
+      "t": "E ela retorna novamente em sete dias ao quarto portal do qual o sol sai."
+     },
+     {
+      "n": 9,
+      "t": "Assim vi sua posição — como as luas nasceram e o sol se pôs naqueles dias."
+     },
+     {
+      "n": 10,
+      "t": "E se cinco anos são somados, o sol tem um excedente de trinta dias, e todos os dias que lhe acrescem por um daqueles cinco anos, quando estão completos, perfazem 364 dias."
+     },
+     {
+      "n": 11,
+      "t": "E o excedente do sol e das estrelas perfaz seis dias: em 5 anos 6 dias a cada ano chegam a 30 dias: e a lua fica atrás do sol e das estrelas no número de 30 dias."
+     },
+     {
+      "n": 12,
+      "t": "E =o sol= e as estrelas trazem todos os anos exatamente, de modo que não adiantam nem atrasam sua posição por um único dia até a eternidade; mas =completam= os anos com perfeita justiça em 364 dias."
+     },
+     {
+      "n": 13,
+      "t": "Em 3 anos há 1092 dias, e em 5 anos 1820 dias, de modo que em 8 anos há 2912 dias."
+     },
+     {
+      "n": 14,
+      "t": "Pois somente para a lua os dias perfazem em 3 anos 1062 dias, e em 5 anos ela fica 50 dias atrás: [isto é, à soma (de 1770) deve-se acrescentar (1000 e) 62 dias]."
+     },
+     {
+      "n": 15,
+      "t": "E em 5 anos há 1770 dias, de modo que para a lua os dias em 8 anos perfazem 2832 dias. 16. [Pois em 8 anos ela fica atrás na quantia de 80 dias], todos os dias em que ela fica atrás em 8 anos são 80. 17. E o ano é completado com exatidão em conformidade com suas estações do mundo e as estações do sol, que nascem dos portais pelos quais ele (o sol) nasce e se põe por 30 dias."
+     }
+    ]
+   },
+   {
+    "capitulo": 75,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E os líderes das cabeças dos milhares, que são postos sobre toda a criação e sobre todas as estrelas, têm também a ver com os quatro dias intercalares, sendo inseparáveis de seu ofício, segundo o cálculo do ano, e estes prestam serviço nos quatro dias que não são contados no cálculo do ano."
+     },
+     {
+      "n": 2,
+      "t": "E por causa deles os homens erram nisso, pois aqueles luminares verdadeiramente prestam serviço nas estações do mundo, um no primeiro portal, um no terceiro portal do céu, um no quarto portal, e um no sexto portal, e a exatidão do ano se cumpre através de suas trezentas e sessenta e quatro estações separadas."
+     },
+     {
+      "n": 3,
+      "t": "Pois os sinais e os tempos e os anos e os dias o anjo Uriel me mostrou, a quem o Senhor da glória pôs para sempre sobre todos os luminares do céu, no céu e no mundo, para que governem na face do céu e sejam vistos na terra, e sejam líderes para o dia e a noite, isto é, o sol, a lua e as estrelas, e todas as criaturas ministrantes que fazem sua revolução em todos os carros do céu."
+     },
+     {
+      "n": 4,
+      "t": "De maneira semelhante doze portas Uriel me mostrou, abertas na circunferência do carro do sol no céu, pelas quais os raios do sol irrompem: e delas o calor se difunde sobre a terra, quando são abertas em suas estações designadas. 5. [E para os ventos e o espírito do orvalho† quando são abertas, estando abertas nos céus nos confins.] 6. Quanto aos doze portais no céu, nos confins da terra, dos quais saem o sol, a lua e as estrelas, e todas as obras do céu no oriente e no ocidente. 7. Há muitas janelas abertas à esquerda e à direita deles, e uma janela em sua estação (designada) produz calor, correspondendo (como estas) àquelas portas das quais as estrelas saem conforme Ele lhes ordenou, e nas quais se põem correspondendo ao seu número. 8. E vi carros no céu, correndo no mundo, acima daqueles portais nos quais revolvem as estrelas que nunca se põem. 9. E um é maior que todos os demais, e é esse que faz seu curso por todo o mundo."
+     }
+    ]
+   },
+   {
+    "capitulo": 76,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E nos confins da terra vi doze portais abertos para todos os =quadrantes= (do céu), dos quais os ventos saem e sopram sobre a terra."
+     },
+     {
+      "n": 2,
+      "t": "Três deles estão abertos na face (isto é, o oriente) dos céus, e três no ocidente, e três à direita (isto é, o sul) do céu, e três à esquerda (isto é, o norte)."
+     },
+     {
+      "n": 3,
+      "t": "E os três primeiros são os do oriente, e três são do †norte, e três [depois daqueles à esquerda] do sul†, e três do ocidente."
+     },
+     {
+      "n": 4,
+      "t": "Por quatro destes vêm ventos de bênção e prosperidade, e daqueles oito vêm ventos nocivos: quando são enviados, trazem destruição sobre toda a terra e sobre a água sobre ela, e sobre todos os que nela habitam, e sobre tudo o que está na água e na terra."
+     },
+     {
+      "n": 5,
+      "t": "E o primeiro vento daqueles portais, chamado vento oriental, sai pelo primeiro portal que está no oriente, inclinando-se para o sul: dele saem desolação, seca, calor e destruição."
+     },
+     {
+      "n": 6,
+      "t": "E pelo segundo portal no meio vem o que é apropriado, e dele vêm chuva e fecundidade e prosperidade e orvalho; e pelo terceiro portal que fica para o norte vêm frio e seca."
+     },
+     {
+      "n": 7,
+      "t": "E depois destes saem os ventos do sul por três portais: pelo primeiro portal deles, inclinando-se para o oriente, sai um vento quente."
+     },
+     {
+      "n": 8,
+      "t": "E pelo portal do meio, próximo a ele, saem cheiros fragrantes, e orvalho e chuva, e prosperidade e saúde."
+     },
+     {
+      "n": 9,
+      "t": "E pelo terceiro portal, situado para o ocidente, saem orvalho e chuva, gafanhotos e desolação."
+     },
+     {
+      "n": 10,
+      "t": "E depois destes os ventos do norte: do sétimo portal no oriente vêm orvalho e chuva, gafanhotos e desolação."
+     },
+     {
+      "n": 11,
+      "t": "E do portal do meio vêm em direção direta saúde e chuva e orvalho e prosperidade; e pelo terceiro portal no ocidente vêm nuvem e geada branca, e neve e chuva, e orvalho e gafanhotos."
+     },
+     {
+      "n": 12,
+      "t": "E depois destes [quatro] estão os ventos do ocidente: pelo primeiro portal adjacente ao norte saem orvalho e geada branca, e frio e neve e geada."
+     },
+     {
+      "n": 13,
+      "t": "E do portal do meio saem orvalho e chuva, e prosperidade e bênção; e pelo último portal, que é adjacente ao sul, saem seca e desolação, e queimadura e destruição."
+     },
+     {
+      "n": 14,
+      "t": "E os doze portais dos quatro =quadrantes= do céu estão com isso completados, e todas as suas leis e todas as suas pragas e todos os seus benefícios eu te mostrei, meu filho Matusalém."
+     }
+    ]
+   },
+   {
+    "capitulo": 77,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E o primeiro =quadrante= é chamado oriente, porque é o primeiro: e o segundo, o sul, porque o Altíssimo =descerá= ali, sim, ali num sentido bem especial Aquele que é bendito para sempre =descerá=."
+     },
+     {
+      "n": 2,
+      "t": "E o =quadrante= ocidental é chamado o diminuído, porque ali todos os luminares do céu minguam e descem."
+     },
+     {
+      "n": 3,
+      "t": "E o quarto =quadrante=, chamado norte, é dividido em três partes: a primeira delas é para a habitação dos homens: e a segunda contém mares de água, e os abismos e florestas e rios, e escuridão e nuvens; e a terceira parte contém o jardim da justiça."
+     },
+     {
+      "n": 4,
+      "t": "Vi sete montes altos, mais altos que todos os montes que estão sobre a terra: e dali sai geada branca, e dias, estações e anos passam."
+     },
+     {
+      "n": 5,
+      "t": "Vi sete rios na terra maiores que todos os rios: um deles, vindo do †ocidente†, despeja suas águas no Grande Mar."
+     },
+     {
+      "n": 6,
+      "t": "E estes dois vêm do norte para o mar e despejam suas águas no Mar Eritreu no oriente."
+     },
+     {
+      "n": 7,
+      "t": "E os quatro restantes saem do lado do norte para seu próprio mar, ‹dois deles para› o Mar Eritreu, e dois no Grande Mar e ali se descarregam [e alguns dizem: no deserto]."
+     },
+     {
+      "n": 8,
+      "t": "Sete grandes ilhas vi no mar e no continente: duas no continente e cinco no Grande Mar."
+     }
+    ]
+   },
+   {
+    "capitulo": 78,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E os nomes do sol são os seguintes: o primeiro Orjârês, e o segundo Tômâs."
+     },
+     {
+      "n": 2,
+      "t": "E a lua tem quatro nomes: o primeiro nome é Asônjâ, o segundo Eblâ, o terceiro Benâsê, e o quarto Erâe."
+     },
+     {
+      "n": 3,
+      "t": "Estes são os dois grandes luminares: sua circunferência é como a circunferência do céu, e o tamanho da circunferência de ambos é semelhante."
+     },
+     {
+      "n": 4,
+      "t": "Na circunferência do sol há sete porções de luz que lhe são acrescentadas mais do que à lua, e em medidas definidas é transferida até que a sétima porção do sol se esgote."
+     },
+     {
+      "n": 5,
+      "t": "E eles se põem e entram nos portais do ocidente, e fazem sua revolução pelo norte, e saem pelos portais orientais na face do céu."
+     },
+     {
+      "n": 6,
+      "t": "E quando a lua nasce, uma décima quarta parte aparece no céu: [a luz se torna cheia nela]: no décimo quarto dia ela completa sua luz."
+     },
+     {
+      "n": 7,
+      "t": "E quinze partes de luz são transferidas para ela até o décimo quinto dia (quando) sua luz se completa, segundo o sinal do ano, e ela se torna quinze partes, e a lua cresce pelo (acréscimo de) décimas quartas partes."
+     },
+     {
+      "n": 8,
+      "t": "E em seu minguante (a lua) diminui no primeiro dia para catorze partes de sua luz, no segundo para treze partes de luz, no terceiro para doze, no quarto para onze, no quinto para dez, no sexto para nove, no sétimo para oito, no oitavo para sete, no nono para seis, no décimo para cinco, no décimo primeiro para quatro, no décimo segundo para três, no décimo terceiro para duas, no décimo quarto para a metade de uma sétima, e toda a sua luz restante desaparece totalmente no décimo quinto."
+     },
+     {
+      "n": 9,
+      "t": "E em certos meses o mês tem vinte e nove dias e uma vez vinte e oito."
+     },
+     {
+      "n": 10,
+      "t": "E Uriel me mostrou outra lei: quando a luz é transferida para a lua, e de que lado ela lhe é transferida pelo sol."
+     },
+     {
+      "n": 11,
+      "t": "Durante todo o período durante o qual a lua está crescendo em sua luz, ela a está transferindo para si quando oposta ao sol durante catorze dias [sua luz se completa no céu], e quando ela é iluminada por completo, sua luz se completa no céu."
+     },
+     {
+      "n": 12,
+      "t": "E no primeiro dia ela é chamada lua nova, pois naquele dia a luz nasce sobre ela."
+     },
+     {
+      "n": 13,
+      "t": "Ela se torna lua cheia exatamente no dia em que o sol se põe no ocidente, e do oriente ela nasce à noite, e a lua brilha a noite inteira até que o sol nasce defronte dela e a lua é vista defronte do sol."
+     },
+     {
+      "n": 14,
+      "t": "Do lado de onde a luz da lua sai, ali novamente ela mingua até que toda a luz desaparece e todos os dias do mês chegam ao fim, e sua circunferência fica vazia, desprovida de luz."
+     },
+     {
+      "n": 15,
+      "t": "E três meses ela faz de trinta dias, e em seu tempo ela faz três meses de vinte e nove dias cada um, nos quais ela completa seu minguante no primeiro período de tempo, e no primeiro portal por cento e setenta e sete dias."
+     },
+     {
+      "n": 16,
+      "t": "E no tempo de sua saída ela aparece por três meses (de) trinta dias cada um, e por três meses ela aparece (de) vinte e nove cada um."
+     },
+     {
+      "n": 17,
+      "t": "À noite ela aparece como um homem por vinte dias cada vez, e de dia ela aparece como o céu, e não há nada mais nela senão sua luz."
+     }
+    ]
+   },
+   {
+    "capitulo": 79,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E agora, meu filho, eu te mostrei tudo, e a lei de todas as estrelas do céu está completada."
+     },
+     {
+      "n": 2,
+      "t": "E ele me mostrou todas as leis destas para cada dia, e para cada estação de exercer domínio, e para cada ano, e para sua saída, e para a ordem prescrita para ela cada mês e cada semana:"
+     },
+     {
+      "n": 3,
+      "t": "E o minguante da lua que acontece no sexto portal: pois neste sexto portal sua luz se completa, e depois disso há o começo do minguante: 4. ‹E o minguante› que acontece no primeiro portal em sua estação, até que cento e setenta e sete dias se completem: contados segundo semanas, vinte e cinco (semanas) e dois dias. 5. Ela fica atrás do sol e da ordem das estrelas exatamente cinco dias no curso de um período, e quando este lugar que vês tiver sido atravessado. 6. Tal é o quadro e esboço de cada luminar que Uriel, o arcanjo, que é o líder deles, me mostrou."
+     }
+    ]
+   },
+   {
+    "capitulo": 80,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E naqueles dias o anjo Uriel respondeu e me disse: ‘Eis que eu te mostrei tudo, Enoque, e te revelei tudo para que visses este sol e esta lua, e os líderes das estrelas do céu e todos aqueles que as fazem girar, suas tarefas e tempos e partidas. LXXX. 2-8. Perversão da Natureza e dos corpos celestes por causa do Pecado dos Homens."
+     },
+     {
+      "n": 2,
+      "t": "E nos dias dos pecadores os anos serão encurtados, e sua semente será tardia em suas terras e campos, e todas as coisas na terra se alterarão, e não aparecerão em seu tempo: e a chuva será retida, e o céu a reterá."
+     },
+     {
+      "n": 3,
+      "t": "E naqueles tempos os frutos da terra estarão atrasados, e não crescerão em seu tempo, e os frutos das árvores serão retidos em seu tempo."
+     },
+     {
+      "n": 4,
+      "t": "E a lua alterará sua ordem, e não aparecerá em seu tempo. 5. [E naqueles dias o =sol= será visto e ele viajará à =noite= †na extremidade do grande carro no† ocidente] e brilhará mais intensamente do que corresponde à ordem da luz. 6. E muitos chefes das estrelas transgredirão a ordem (prescrita); e estes alterarão suas órbitas e tarefas, e não aparecerão nas estações prescritas para eles. 7. E toda a ordem das estrelas será ocultada dos pecadores, e os pensamentos daqueles que estão na terra errarão a respeito delas, [e eles serão alterados de todos os seus caminhos], sim, eles errarão e as tomarão por deuses. 8. E o mal se multiplicará sobre eles, e o castigo virá sobre eles de modo a destruir tudo.’"
+     }
+    ]
+   },
+   {
+    "capitulo": 81,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E ele me disse: ‘Observa, Enoque, estas tábuas celestes, e lê o que está escrito nelas, e marca cada fato individual.’"
+     },
+     {
+      "n": 2,
+      "t": "E observei as tábuas celestes, e li tudo o que estava escrito (nelas) e compreendi tudo, e li o livro de todos os feitos da humanidade, e de todos os filhos da carne que estarão sobre a terra até as gerações mais remotas."
+     },
+     {
+      "n": 3,
+      "t": "E imediatamente abençoei o grande Senhor, o Rei da glória para sempre, por Ele ter feito todas as obras do mundo. E exaltei o Senhor por causa de Sua paciência, e O abençoei por causa dos filhos dos homens."
+     },
+     {
+      "n": 4,
+      "t": "E depois disso eu disse: ‘Bendito é o homem que morre em justiça e bondade, a respeito de quem não há livro de injustiça escrito, e contra quem nenhum dia de juízo será achado.’"
+     },
+     {
+      "n": 5,
+      "t": "E aqueles sete santos me trouxeram e me colocaram na terra diante da porta de minha casa, e me disseram: ‘Declara tudo a teu filho Matusalém, e mostra a todos os teus filhos que nenhuma carne é justa aos olhos do Senhor, pois Ele é o Criador deles."
+     },
+     {
+      "n": 6,
+      "t": "Um ano te deixaremos com teu filho, até que dês tuas (últimas) ordens, para que ensines teus filhos e o registres para eles, e testifiques a todos os teus filhos; e no segundo ano eles te tirarão do meio deles."
+     },
+     {
+      "n": 7,
+      "t": "Sê forte em teu coração, pois o bom anunciará justiça ao bom; o justo com o justo se alegrará, e oferecerão felicitações um ao outro."
+     },
+     {
+      "n": 8,
+      "t": "Mas os pecadores morrerão com os pecadores, e o apóstata descerá com o apóstata."
+     },
+     {
+      "n": 9,
+      "t": "E aqueles que praticam a justiça morrerão por causa dos feitos dos homens, e serão levados por causa das obras dos ímpios.’"
+     },
+     {
+      "n": 10,
+      "t": "E naqueles dias eles cessaram de falar comigo, e vim ao meu povo, abençoando o Senhor do mundo."
+     }
+    ]
+   },
+   {
+    "capitulo": 82,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E agora, meu filho Matusalém, todas estas coisas estou te contando e escrevendo para ti, e te revelei tudo, e te dei livros a respeito de tudo isto: guarda, pois, meu filho Matusalém, os livros da mão de teu pai, e (vê) que os entregues às gerações do mundo."
+     },
+     {
+      "n": 2,
+      "t": "Dei sabedoria a ti e a teus filhos, [e teus filhos que serão para ti], para que a deem a seus filhos por gerações, esta sabedoria (a saber) que ultrapassa o pensamento deles."
+     },
+     {
+      "n": 3,
+      "t": "E aqueles que a entendem não dormirão, mas escutarão com o ouvido para que aprendam esta sabedoria, e ela agradará àqueles que dela comem mais do que boa comida."
+     },
+     {
+      "n": 4,
+      "t": "Benditos são todos os justos, benditos são todos aqueles que andam no caminho da justiça e não pecam como os pecadores no cálculo de todos os seus dias nos quais o sol atravessa o céu, entrando e saindo dos portais por trinta dias com as cabeças de milhares da ordem das estrelas, junto com os quatro que são intercalados, que dividem as quatro porções do ano, que os lideram e entram com eles quatro dias."
+     },
+     {
+      "n": 5,
+      "t": "Por causa deles os homens estarão em falta e não os contarão no =cálculo inteiro do ano=: sim, os homens estarão em falta, e não os reconhecerão com exatidão."
+     },
+     {
+      "n": 6,
+      "t": "Pois eles pertencem ao cálculo do ano e são verdadeiramente registrados (nele) para sempre, um no primeiro portal e um no terceiro, e um no quarto e um no sexto, e o ano se completa em trezentos e sessenta e quatro dias."
+     },
+     {
+      "n": 7,
+      "t": "E a conta disso é exata e o cálculo registrado disso preciso; pois os luminares, e meses e festivais, e anos e dias, Uriel me mostrou e revelou, =a quem= o Senhor de toda a criação do mundo =sujeitou= o exército do céu."
+     },
+     {
+      "n": 8,
+      "t": "E ele tem poder sobre a noite e o dia no céu para fazer a luz dar luz aos homens — sol, lua e estrelas, e todos os poderes do céu que revolvem em seus carros circulares."
+     },
+     {
+      "n": 9,
+      "t": "E estas são as ordens das estrelas, que se põem em seus lugares, e em suas estações e festivais e meses."
+     },
+     {
+      "n": 10,
+      "t": "E estes são os nomes daqueles que as lideram, que vigiam =para que elas= entrem em seus tempos, em suas ordens, em suas estações, em seus meses, em seus períodos de domínio, e em suas posições."
+     },
+     {
+      "n": 11,
+      "t": "Seus quatro líderes que dividem as quatro partes do ano entram primeiro; e depois deles os doze líderes das ordens que dividem os meses; e para os trezentos e sessenta (dias) há cabeças sobre milhares que dividem os dias; e para os quatro dias intercalares há os líderes que separam as quatro partes do ano."
+     },
+     {
+      "n": 12,
+      "t": "E estas cabeças sobre milhares são intercaladas entre líder e líder, cada uma atrás de uma estação, mas seus líderes fazem a divisão."
+     },
+     {
+      "n": 13,
+      "t": "E estes são os nomes dos líderes que dividem as quatro partes do ano que são ordenadas: Mîlkî’êl, Hel’emmêlêk, e Mêl’êjal, e Nârêl."
+     },
+     {
+      "n": 14,
+      "t": "E os nomes daqueles que os lideram: Adnâr’êl, e Îjâsûsa’êl, e ‘Elômê’êl — estes três seguem os líderes das ordens, e há um que segue os três líderes das ordens que seguem aqueles líderes de estações que dividem as quatro partes do ano."
+     },
+     {
+      "n": 15,
+      "t": "No começo do ano Melkejâl nasce primeiro e governa, que é chamado †Tam’âinî, e sol† e todos os dias de seu domínio enquanto ele exerce governo são noventa e um dias."
+     },
+     {
+      "n": 16,
+      "t": "E estes são os sinais dos dias que devem ser vistos na terra nos dias de seu domínio: suor, e calor, e calmarias; e todas as árvores dão fruto, e folhas são produzidas em todas as árvores, e a colheita do trigo, e as flores de rosa, e todas as flores que saem no campo, mas as árvores da estação do inverno ficam murchas."
+     },
+     {
+      "n": 17,
+      "t": "E estes são os nomes dos líderes que estão sob eles: Berka’êl, Zêlebs’êl, e outro que é acrescentado como cabeça de mil, chamado Hîlûjâsěph: e os dias do domínio deste (líder) chegaram ao fim."
+     },
+     {
+      "n": 18,
+      "t": "O próximo líder depois dele é Hêl’emmêlêk, a quem chamam o sol brilhante, e todos os dias de sua luz são noventa e um dias."
+     },
+     {
+      "n": 19,
+      "t": "E estes são os sinais dos (seus) dias na terra: calor ardente e secura, e as árvores amadurecem seus frutos e produzem todos os seus frutos maduros e prontos, e as ovelhas se acasalam e ficam prenhes, e todos os frutos da terra são recolhidos, e tudo o que está nos campos, e o lagar: estas coisas acontecem nos dias de seu domínio."
+     },
+     {
+      "n": 20,
+      "t": "Estes são os nomes, e as ordens, e os líderes daquelas cabeças de milhares: Gîdâ’îjal, Kê’êl, e Hê’êl, e o nome da cabeça de mil que lhes é acrescentada, Asfâ’êl’: e os dias de seu domínio chegaram ao fim. AS VISÕES DE SONHO. (LXXXIII-XC.)"
+     }
+    ]
+   },
+   {
+    "capitulo": 83,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E agora, meu filho Matusalém, te mostrarei todas as minhas visões que vi, contando-as diante de ti."
+     },
+     {
+      "n": 2,
+      "t": "Duas visões vi antes de tomar uma esposa, e uma era bem diferente da outra: a primeira quando eu estava aprendendo a escrever, a segunda antes de tomar tua mãe, (quando) vi uma visão terrível. E a respeito delas orei ao Senhor."
+     },
+     {
+      "n": 3,
+      "t": "Eu havia me deitado na casa de meu avô Maalalel, (quando) vi numa visão como o céu desmoronou e foi levado e caiu sobre a terra."
+     },
+     {
+      "n": 4,
+      "t": "E quando caiu sobre a terra, vi como a terra foi tragada num grande abismo, e montes foram suspensos sobre montes, e colinas afundaram sobre colinas, e árvores altas foram arrancadas de seus troncos, e lançadas para baixo e afundadas no abismo."
+     },
+     {
+      "n": 5,
+      "t": "E então uma palavra caiu em minha boca, e levantei (minha voz) para clamar em voz alta, e disse: ‘A terra está destruída.’"
+     },
+     {
+      "n": 6,
+      "t": "E meu avô Maalalel me acordou enquanto eu estava deitado perto dele, e me disse: ‘Por que clamas assim, meu filho, e por que fazes tal lamentação?’"
+     },
+     {
+      "n": 7,
+      "t": "E eu lhe contei toda a visão que tinha visto, e ele me disse: ‘Uma coisa terrível viste, meu filho, e de grave importância é tua visão de sonho quanto aos segredos de todo o pecado da terra: ela deve afundar no abismo e ser destruída com grande destruição."
+     },
+     {
+      "n": 8,
+      "t": "E agora, meu filho, levanta-te e faz súplica ao Senhor da glória, pois és um crente, para que um remanescente possa permanecer na terra, e que Ele não destrua toda a terra."
+     },
+     {
+      "n": 9,
+      "t": "Meu filho, do céu tudo isto virá sobre a terra, e sobre a terra haverá grande destruição.’"
+     },
+     {
+      "n": 10,
+      "t": "Depois disso levantei-me e orei e implorei e supliquei, e escrevi minha oração para as gerações do mundo, e te mostrarei tudo, meu filho Matusalém."
+     },
+     {
+      "n": 11,
+      "t": "E quando eu tinha saído abaixo e visto o céu, e o sol nascendo no oriente, e a lua se pondo no ocidente, e algumas estrelas, e toda a terra, e tudo como †Ele o tinha conhecido† no princípio, então abençoei o Senhor do juízo e O exaltei porque Ele tinha feito o sol sair das janelas do oriente, †e ele ascendeu e se levantou na face do céu, e partiu e continuou atravessando o caminho que lhe foi mostrado."
+     }
+    ]
+   },
+   {
+    "capitulo": 84,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E levantei minhas mãos em justiça e abençoei o Santo e Grande, e falei com o fôlego de minha boca, e com a língua de carne, que Deus fez para os filhos da carne dos homens, para que falassem com ela, e Ele lhes deu fôlego e uma língua e uma boca para que falassem com elas: 2. ‘Bendito sejas Tu, ó Senhor, Rei, Grande e poderoso em Tua grandeza, Senhor de toda a criação do céu, Rei dos reis e Deus de todo o mundo. E Teu poder e realeza e grandeza permanecem para sempre e sempre, e por todas as gerações Teu domínio: e todos os céus são Teu trono para sempre, e toda a terra Teu escabelo para sempre e sempre. 3. Pois Tu fizeste e Tu governas todas as coisas, e nada é difícil demais para Ti, a Sabedoria não se afasta =do lugar de Teu trono=, =nem se desvia= de Tua presença. E Tu conheces e vês e ouves tudo, e não há nada oculto de Ti [pois Tu vês tudo]. 4. E agora os anjos de Teus céus são culpados de transgressão, e sobre a carne dos homens permanece Tua ira até o grande dia do juízo. 5. E agora, ó Deus e Senhor e Grande Rei, eu Te imploro e suplico que cumpras minha oração, de me deixar uma posteridade na terra, e não destruir toda a carne do homem, e tornar a terra sem habitante, de modo que houvesse uma destruição eterna. 6. E agora, meu Senhor, destrói da terra a carne que despertou Tua ira, mas a carne da justiça e retidão estabelece como planta da semente eterna, e não escondas Teu rosto da oração de Teu servo, ó Senhor.’"
+     }
+    ]
+   },
+   {
+    "capitulo": 85,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E depois disto vi outro sonho, e te mostrarei todo o sonho, meu filho."
+     },
+     {
+      "n": 2,
+      "t": "E Enoque levantou (sua voz) e falou a seu filho Matusalém: ‘A ti, meu filho, falarei: ouve minhas palavras — inclina teu ouvido à visão de sonho de teu pai."
+     },
+     {
+      "n": 3,
+      "t": "Antes de tomar tua mãe Edna, vi numa visão em minha cama, e eis que um touro saiu da terra, e aquele touro era branco; e depois dele saiu uma novilha, e junto com esta (última) saíram dois touros, um deles preto e o outro vermelho."
+     },
+     {
+      "n": 4,
+      "t": "E aquele touro preto chifrou o vermelho e o perseguiu sobre a terra, e então eu não pude mais ver aquele touro vermelho."
+     },
+     {
+      "n": 5,
+      "t": "Mas aquele touro preto cresceu e aquela novilha foi com ele, e vi que muitos bois procederam dele, os quais se assemelhavam a ele e o seguiam."
+     },
+     {
+      "n": 6,
+      "t": "E aquela vaca, aquela primeira, saiu da presença daquele primeiro touro a fim de buscar aquele vermelho, mas não o encontrou, e lamentou com grande lamentação sobre ele e o buscou."
+     },
+     {
+      "n": 7,
+      "t": "E olhei até que aquele primeiro touro veio a ela e a aquietou, e desde aquele tempo em diante ela não chorou mais."
+     },
+     {
+      "n": 8,
+      "t": "E depois disso ela deu à luz outro touro branco, e depois dele ela deu à luz muitos touros e vacas pretas."
+     },
+     {
+      "n": 9,
+      "t": "E vi em meu sono aquele touro branco igualmente crescer e tornar-se um grande touro branco, e dele procederam muitos touros brancos, e eles se assemelhavam a ele."
+     },
+     {
+      "n": 10,
+      "t": "E eles começaram a gerar muitos touros brancos, que se assemelhavam a eles, um seguindo o outro, (até) muitos."
+     }
+    ]
+   },
+   {
+    "capitulo": 86,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E novamente vi com meus olhos enquanto dormia, e vi o céu acima, e eis que uma estrela caiu do céu, e ela se levantou e comeu e pastou entre aqueles bois."
+     },
+     {
+      "n": 2,
+      "t": "E depois disso vi os bois grandes e os pretos, e eis que todos eles mudaram seus estábulos e pastagens e seu gado, e começaram a viver uns com os outros."
+     },
+     {
+      "n": 3,
+      "t": "E novamente vi na visão, e olhei para o céu, e eis que vi muitas estrelas descerem e se lançarem do céu para aquela primeira estrela, e elas se tornaram touros entre aquele gado e pastaram com eles [entre eles]."
+     },
+     {
+      "n": 4,
+      "t": "E olhei para eles e vi, e eis que todos eles expuseram seus membros íntimos, como cavalos, e começaram a cobrir as vacas dos bois, e todas elas ficaram prenhes e deram à luz elefantes, camelos e jumentos."
+     },
+     {
+      "n": 5,
+      "t": "E todos os bois os temeram e ficaram amedrontados diante deles, e começaram a morder com seus dentes e a devorar, e a chifrar com seus chifres."
+     },
+     {
+      "n": 6,
+      "t": "E eles começaram além disso a devorar aqueles bois; e eis que todos os filhos da terra começaram a tremer e estremecer diante deles e a fugir deles."
+     }
+    ]
+   },
+   {
+    "capitulo": 87,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E novamente vi como eles começaram a chifrar uns aos outros e a devorar uns aos outros, e a terra começou a clamar em voz alta."
+     },
+     {
+      "n": 2,
+      "t": "E levantei meus olhos novamente para o céu, e vi na visão, e eis que saíram do céu seres que eram como homens brancos: e quatro saíram daquele lugar e três com eles."
+     },
+     {
+      "n": 3,
+      "t": "E aqueles três que tinham saído por último me agarraram pela mão e me levaram para cima, para longe das gerações da terra, e me levantaram a um lugar elevado, e me mostraram uma torre levantada bem acima da terra, e todas as colinas eram mais baixas."
+     },
+     {
+      "n": 4,
+      "t": "E um me disse: ‘Permanece aqui até que vejas tudo o que acontece àqueles elefantes, camelos e jumentos, e às estrelas e aos bois, e a todos eles.’"
+     }
+    ]
+   },
+   {
+    "capitulo": 88,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E vi um daqueles quatro que tinham saído primeiro, e ele agarrou aquela primeira estrela que tinha caído do céu, e a amarrou de mãos e pés e a lançou num abismo: ora, aquele abismo era estreito e profundo, e horrível e escuro."
+     },
+     {
+      "n": 2,
+      "t": "E um deles desembainhou uma espada, e a deu àqueles elefantes e camelos e jumentos: então eles começaram a ferir uns aos outros, e toda a terra tremeu por causa deles."
+     },
+     {
+      "n": 3,
+      "t": "E enquanto eu contemplava na visão, eis que um dos quatro que tinham saído apedrejou(-os) do céu, e ajuntou e tomou todas as grandes estrelas cujos membros íntimos eram como os de cavalos, e amarrou todas elas de mãos e pés, e as lançou num abismo da terra."
+     }
+    ]
+   },
+   {
+    "capitulo": 89,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E um daqueles quatro foi àquele touro branco e o instruiu num segredo, sem que ele ficasse aterrorizado: ele nasceu touro e se tornou homem, e construiu para si uma grande embarcação e habitou nela; e três touros habitaram com ele naquela embarcação e eles foram cobertos dentro."
+     },
+     {
+      "n": 2,
+      "t": "E novamente levantei meus olhos para o céu e vi um telhado elevado, com sete torrentes de água sobre ele, e aquelas torrentes fluíam com muita água para dentro de um cercado."
+     },
+     {
+      "n": 3,
+      "t": "E vi novamente, e eis que fontes foram abertas na superfície daquele grande cercado, e aquela água começou a inchar e subir sobre a superfície, e vi aquele cercado até que toda a sua superfície foi coberta de água."
+     },
+     {
+      "n": 4,
+      "t": "E a água, a escuridão e a névoa aumentaram sobre ele; e enquanto eu olhava a altura daquela água, aquela água tinha subido acima da altura daquele cercado, e estava correndo sobre aquele cercado, e ela ficou sobre a terra."
+     },
+     {
+      "n": 5,
+      "t": "E todo o gado daquele cercado foi ajuntado até que vi como eles afundaram e foram tragados e pereceram naquela água."
+     },
+     {
+      "n": 6,
+      "t": "Mas aquela embarcação flutuou sobre a água, enquanto todos os bois e elefantes e camelos e jumentos afundaram até o fundo com todos os animais, de modo que eu não pude mais vê-los, e eles não foram capazes de escapar, (mas) pereceram e afundaram nas profundezas."
+     },
+     {
+      "n": 7,
+      "t": "E novamente vi na visão até que aquelas torrentes de água foram removidas daquele telhado alto, e os abismos da terra foram nivelados e outros abismos foram abertos."
+     },
+     {
+      "n": 8,
+      "t": "Então a água começou a escoar para dentro destes, até que a terra se tornou visível; mas aquela embarcação se assentou sobre a terra, e a escuridão se retirou e a luz apareceu."
+     },
+     {
+      "n": 9,
+      "t": "Mas aquele touro branco que se tinha tornado homem saiu daquela embarcação, e os três touros com ele, e um daqueles três era branco como aquele touro, e um deles era vermelho como sangue, e um preto: e aquele touro branco se afastou deles. LXXXIX. 10-27. Da Morte de Noé ao Êxodo."
+     },
+     {
+      "n": 10,
+      "t": "E eles começaram a gerar feras do campo e aves, de modo que surgiram gêneros diferentes: leões, tigres, lobos, cães, hienas, javalis, raposas, esquilos, porcos, falcões, abutres, milhafres, águias e corvos; e entre eles nasceu um touro branco."
+     },
+     {
+      "n": 11,
+      "t": "E eles começaram a morder uns aos outros; mas aquele touro branco que nasceu entre eles gerou um jumento selvagem e um touro branco com ele, e os jumentos selvagens se multiplicaram."
+     },
+     {
+      "n": 12,
+      "t": "Mas aquele touro que nasceu dele gerou um javali preto e uma ovelha branca; e o primeiro gerou muitos javalis, mas aquela ovelha gerou doze ovelhas."
+     },
+     {
+      "n": 13,
+      "t": "E quando aquelas doze ovelhas cresceram, elas entregaram uma delas aos jumentos, e aqueles jumentos novamente entregaram aquela ovelha aos lobos, e aquela ovelha cresceu entre os lobos."
+     },
+     {
+      "n": 14,
+      "t": "E o Senhor trouxe as onze ovelhas para viver com ela e pastar com ela entre os lobos: e elas se multiplicaram e se tornaram muitos rebanhos de ovelhas."
+     },
+     {
+      "n": 15,
+      "t": "E os lobos começaram a temê-las, e as oprimiram até destruírem seus filhotes, e lançaram seus jovens num rio de muita água: mas aquelas ovelhas começaram a clamar em voz alta por causa de seus filhotes, e a se queixar ao seu Senhor."
+     },
+     {
+      "n": 16,
+      "t": "E uma ovelha que tinha sido salva dos lobos fugiu e escapou para os jumentos selvagens; e vi as ovelhas como elas lamentavam e choravam, e suplicavam ao seu Senhor com todas as suas forças, até que aquele Senhor das ovelhas desceu à voz das ovelhas de uma morada elevada, e veio a elas e as pastoreou."
+     },
+     {
+      "n": 17,
+      "t": "E Ele chamou aquela ovelha que tinha escapado dos lobos, e falou com ela a respeito dos lobos, que ela os advertisse a não tocar nas ovelhas."
+     },
+     {
+      "n": 18,
+      "t": "E a ovelha foi aos lobos segundo a palavra do Senhor, e outra ovelha a encontrou e foi com ela, e as duas foram e entraram juntas na assembleia daqueles lobos, e falaram com eles e os advertiram a não tocar nas ovelhas daí em diante."
+     },
+     {
+      "n": 19,
+      "t": "E então vi os lobos, e como eles oprimiam as ovelhas excessivamente com todo o seu poder; e as ovelhas clamaram em voz alta."
+     },
+     {
+      "n": 20,
+      "t": "E o Senhor veio às ovelhas e elas começaram a ferir aqueles lobos: e os lobos começaram a fazer lamentação; mas as ovelhas ficaram quietas e imediatamente cessaram de clamar."
+     },
+     {
+      "n": 21,
+      "t": "E vi as ovelhas até que elas partiram do meio dos lobos; mas os olhos dos lobos foram cegados, e aqueles lobos partiram em perseguição às ovelhas com todo o seu poder."
+     },
+     {
+      "n": 22,
+      "t": "E o Senhor das ovelhas foi com elas, como seu líder, e todas as Suas ovelhas O seguiram: e Seu rosto era deslumbrante e glorioso e terrível de contemplar."
+     },
+     {
+      "n": 23,
+      "t": "Mas os lobos começaram a perseguir aquelas ovelhas até que chegaram a um mar de água."
+     },
+     {
+      "n": 24,
+      "t": "E aquele mar foi dividido, e a água ficou deste lado e daquele diante da face delas, e seu Senhor as conduziu e Se colocou entre elas e os lobos."
+     },
+     {
+      "n": 25,
+      "t": "E como aqueles lobos ainda não viam as ovelhas, eles avançaram para o meio daquele mar, e os lobos seguiram as ovelhas, e [aqueles lobos] correram atrás delas para dentro daquele mar."
+     },
+     {
+      "n": 26,
+      "t": "E quando viram o Senhor das ovelhas, voltaram-se para fugir diante de Sua face, mas aquele mar se ajuntou novamente, e se tornou como tinha sido criado, e a água inchou e subiu até cobrir aqueles lobos."
+     },
+     {
+      "n": 27,
+      "t": "E vi até que todos os lobos que perseguiram aquelas ovelhas pereceram e se afogaram. LXXXIX. 28-40. Israel no Deserto, a Entrega da Lei, a Entrada na Palestina."
+     },
+     {
+      "n": 28,
+      "t": "Mas as ovelhas escaparam daquela água e saíram para um deserto, onde não havia água nem grama; e começaram a abrir seus olhos e a ver; e vi o Senhor das ovelhas pastoreando-as e dando-lhes água e grama, e aquela ovelha indo e liderando-as."
+     },
+     {
+      "n": 29,
+      "t": "E aquela ovelha ascendeu ao cume daquela rocha elevada, e o Senhor das ovelhas a enviou a elas."
+     },
+     {
+      "n": 30,
+      "t": "E depois disso vi o Senhor das ovelhas que estava diante delas, e Sua aparência era grande e terrível e majestosa, e todas aquelas ovelhas O viram e tiveram medo diante de Sua face."
+     },
+     {
+      "n": 31,
+      "t": "E todas elas temeram e tremeram por causa Dele, e clamaram àquela ovelha com elas [que estava entre elas]: “Não somos capazes de ficar diante de nosso Senhor nem de contemplá-Lo.”"
+     },
+     {
+      "n": 32,
+      "t": "E aquela ovelha que as liderava ascendeu novamente ao cume daquela rocha, mas as ovelhas começaram a ser cegadas e a se desviar do caminho que ele lhes tinha mostrado, mas aquela ovelha não sabia disso."
+     },
+     {
+      "n": 33,
+      "t": "E o Senhor das ovelhas ficou excessivamente irado contra elas, e aquela ovelha descobriu isso, e desceu do cume da rocha, e veio às ovelhas, e achou a maior parte delas cegada e caída."
+     },
+     {
+      "n": 34,
+      "t": "E quando a viram, temeram e tremeram em sua presença, e desejaram retornar aos seus apriscos."
+     },
+     {
+      "n": 35,
+      "t": "E aquela ovelha tomou outras ovelhas consigo, e veio àquelas ovelhas que tinham caído, e começou a matá-las; e as ovelhas temeram sua presença, e assim aquela ovelha trouxe de volta aquelas ovelhas que tinham caído, e elas retornaram aos seus apriscos."
+     },
+     {
+      "n": 36,
+      "t": "E vi nesta visão até que aquela ovelha se tornou homem e construiu uma casa para o Senhor das ovelhas, e colocou todas as ovelhas naquela casa."
+     },
+     {
+      "n": 37,
+      "t": "E vi até que esta ovelha que tinha encontrado aquela ovelha que as liderava adormeceu: e vi até que todas as grandes ovelhas pereceram e pequenas surgiram em seu lugar, e elas vieram a uma pastagem, e se aproximaram de um ribeiro de água."
+     },
+     {
+      "n": 38,
+      "t": "Então aquela ovelha, sua líder que se tinha tornado homem, retirou-se delas e adormeceu, e todas as ovelhas a buscaram e choraram sobre ela com grande choro."
+     },
+     {
+      "n": 39,
+      "t": "E vi até que elas deixaram de chorar por aquela ovelha e atravessaram aquele ribeiro de água, e surgiram as =duas= ovelhas como líderes no lugar daquelas que as tinham liderado e adormecido (lit. “tinham adormecido e as liderado”)."
+     },
+     {
+      "n": 40,
+      "t": "E vi até que as ovelhas chegaram a um lugar bom, e uma terra agradável e gloriosa, e vi até que aquelas ovelhas ficaram satisfeitas; e aquela casa ficou entre elas na terra agradável. LXXXIX. 41-50. Do Tempo dos Juízes até a Construção do Templo."
+     },
+     {
+      "n": 41,
+      "t": "E às vezes seus olhos eram abertos, e às vezes cegados, até que outra ovelha surgiu e as liderou e as trouxe todas de volta, e seus olhos foram abertos."
+     },
+     {
+      "n": 42,
+      "t": "E os cães e as raposas e os javalis começaram a devorar aquelas ovelhas até que o Senhor das ovelhas levantou [outra ovelha] um carneiro do meio delas, que as liderou."
+     },
+     {
+      "n": 43,
+      "t": "E aquele carneiro começou a chifrar de um lado e de outro aqueles cães, raposas e javalis até destruí-los †todos†."
+     },
+     {
+      "n": 44,
+      "t": "E aquela ovelha cujos olhos foram abertos viu aquele carneiro, que estava entre as ovelhas, =até= que ele †abandonou sua glória† e começou a chifrar aquelas ovelhas, e as pisoteou, e se comportou de maneira imprópria."
+     },
+     {
+      "n": 45,
+      "t": "E o Senhor das ovelhas enviou o =cordeiro= a outro =cordeiro= e o levantou para ser carneiro e líder das ovelhas em vez daquele carneiro que tinha †abandonado sua glória†."
+     },
+     {
+      "n": 46,
+      "t": "E ele foi até ele e lhe falou sozinho, e o levantou para ser carneiro, e o fez príncipe e líder das ovelhas; mas durante todas estas coisas aqueles cães oprimiam as ovelhas."
+     },
+     {
+      "n": 47,
+      "t": "E o primeiro carneiro perseguiu aquele segundo carneiro, e aquele segundo carneiro se levantou e fugiu diante dele; e vi até que aqueles cães derrubaram o primeiro carneiro."
+     },
+     {
+      "n": 48,
+      "t": "E aquele segundo carneiro se levantou e liderou as [pequenas] ovelhas."
+     },
+     {
+      "n": 49,
+      "t": "E aquelas ovelhas cresceram e se multiplicaram; mas todos os cães, e raposas, e javalis temeram e fugiram diante dele, e aquele carneiro chifrou e matou as feras selvagens, e aquelas feras selvagens não tinham mais nenhum poder entre as ovelhas e não as roubavam mais de coisa alguma. 48^b. E aquele carneiro gerou muitas ovelhas e adormeceu; e uma pequena ovelha se tornou carneiro em seu lugar, e se tornou príncipe e líder daquelas ovelhas."
+     },
+     {
+      "n": 50,
+      "t": "E aquela casa se tornou grande e larga, e foi construída para aquelas ovelhas: ‹e› uma torre elevada e grande foi construída sobre a casa para o Senhor das ovelhas, e aquela casa era baixa, mas a torre era elevada e alta, e o Senhor das ovelhas ficou sobre aquela torre e elas ofereceram uma mesa cheia diante Dele. LXXXIX. 51-67. Os Dois Reinos de Israel e Judá, até a Destruição de Jerusalém."
+     },
+     {
+      "n": 51,
+      "t": "E novamente vi aquelas ovelhas, que elas novamente erraram e foram por muitos caminhos, e abandonaram aquela sua casa, e o Senhor das ovelhas chamou algumas do meio das ovelhas e as enviou às ovelhas, mas as ovelhas começaram a matá-las."
+     },
+     {
+      "n": 52,
+      "t": "E uma delas foi salva e não foi morta, e se apressou para longe e clamou em voz alta sobre as ovelhas; e elas procuraram matá-la, mas o Senhor das ovelhas a salvou das ovelhas, e a trouxe para cima até mim, e fez com que habitasse ali."
+     },
+     {
+      "n": 53,
+      "t": "E muitas outras ovelhas Ele enviou àquelas ovelhas para testificar a elas e lamentar sobre elas."
+     },
+     {
+      "n": 54,
+      "t": "E depois disso vi que, quando elas abandonaram a casa do Senhor e Sua torre, elas caíram totalmente, e seus olhos foram cegados; e vi o Senhor das ovelhas, como Ele operou grande matança entre elas em seus rebanhos até que aquelas ovelhas convidaram aquela matança e traíram Seu lugar."
+     },
+     {
+      "n": 55,
+      "t": "E Ele as entregou nas mãos dos leões e tigres, e lobos e hienas, e na mão das raposas, e a todas as feras selvagens, e aquelas feras selvagens começaram a despedaçar aquelas ovelhas."
+     },
+     {
+      "n": 56,
+      "t": "E vi que Ele abandonou aquela sua casa e sua torre e as entregou todas na mão dos leões, para despedaçá-las e devorá-las, na mão de todas as feras selvagens."
+     },
+     {
+      "n": 57,
+      "t": "E comecei a clamar em voz alta com todo o meu poder, e a apelar ao Senhor das ovelhas, e a representá-Lhe a respeito das ovelhas, que elas eram devoradas por todas as feras selvagens."
+     },
+     {
+      "n": 58,
+      "t": "Mas Ele permaneceu impassível, embora visse isso, e se alegrou de que elas fossem devoradas e tragadas e roubadas, e as deixou para serem devoradas na mão de todas as feras."
+     },
+     {
+      "n": 59,
+      "t": "E Ele chamou setenta pastores, e lançou aquelas ovelhas a eles para que as pastoreassem, e falou aos pastores e seus companheiros: “Que cada um de vós pastoreie as ovelhas daqui em diante, e tudo o que eu vos ordenar, isso fazei."
+     },
+     {
+      "n": 60,
+      "t": "E eu as entregarei a vós devidamente contadas, e vos direi quais delas devem ser destruídas — e essas destruí.” E Ele entregou a eles aquelas ovelhas."
+     },
+     {
+      "n": 61,
+      "t": "E Ele chamou outro e lhe falou: “Observa e marca tudo o que os pastores farão àquelas ovelhas; pois eles destruirão mais delas do que eu lhes ordenei."
+     },
+     {
+      "n": 62,
+      "t": "E todo excesso e a destruição que será operada pelos pastores, registra (a saber) quantas eles destroem segundo minha ordem, e quantas segundo seu próprio capricho: registra contra cada pastor individual toda a destruição que ele efetua."
+     },
+     {
+      "n": 63,
+      "t": "E lê diante de mim por número quantas eles destroem, e quantas eles entregam para destruição, para que eu tenha isso como testemunho contra eles, e conheça cada feito dos pastores, para que eu =compreenda= e veja o que eles fazem, se cumprem ou não minha ordem que lhes ordenei."
+     },
+     {
+      "n": 64,
+      "t": "Mas eles não saberão disso, e tu não o declararás a eles, nem os advertirás, mas apenas registra contra cada indivíduo toda a destruição que os pastores efetuam, cada um em seu tempo, e põe tudo diante de mim.”"
+     },
+     {
+      "n": 65,
+      "t": "E vi até que aqueles pastores pastorearam em sua estação, e começaram a matar e a destruir mais do que lhes foi ordenado, e entregaram aquelas ovelhas na mão dos leões."
+     },
+     {
+      "n": 66,
+      "t": "E os leões e tigres comeram e devoraram a maior parte daquelas ovelhas, e os javalis comeram junto com eles; e eles queimaram aquela torre e demoliram aquela casa."
+     },
+     {
+      "n": 67,
+      "t": "E fiquei excessivamente triste por aquela torre, porque aquela casa das ovelhas foi demolida, e depois disso eu não pude ver se aquelas ovelhas entraram naquela casa. LXXXIX. 68-71. Primeiro Período dos Governantes Angélicos — da Destruição de Jerusalém ao Retorno do Cativeiro."
+     },
+     {
+      "n": 68,
+      "t": "E os pastores e seus associados entregaram aquelas ovelhas a todas as feras selvagens, para devorá-las, e cada um deles recebeu em seu tempo um número definido: foi escrito pelo outro num livro quantas cada um deles destruiu delas."
+     },
+     {
+      "n": 69,
+      "t": "E cada um matou e destruiu muitas mais do que foi prescrito; e comecei a chorar e lamentar por causa daquelas ovelhas."
+     },
+     {
+      "n": 70,
+      "t": "E assim na visão vi aquele que escrevia, como ele escrevia cada uma que era destruída por aqueles pastores, dia após dia, e levava para cima e depositava e mostrava realmente todo o livro ao Senhor das ovelhas — (até) tudo o que eles tinham feito, e tudo o que cada um deles tinha eliminado, e tudo o que tinham entregue à destruição."
+     },
+     {
+      "n": 71,
+      "t": "E o livro foi lido diante do Senhor das ovelhas, e Ele tomou o livro de sua mão e o leu e o selou e o depositou. LXXXIX. 72-77. Segundo Período — do tempo de Ciro ao de Alexandre, o Grande."
+     },
+     {
+      "n": 72,
+      "t": "E imediatamente vi como os pastores pastorearam por doze horas, e eis que três daquelas ovelhas voltaram e vieram e entraram e começaram a reconstruir tudo o que tinha caído daquela casa; mas os javalis tentaram impedi-las, mas não puderam."
+     },
+     {
+      "n": 73,
+      "t": "E elas começaram novamente a construir como antes, e levantaram aquela torre, e ela foi chamada a torre alta; e começaram novamente a colocar uma mesa diante da torre, mas todo o pão sobre ela estava poluído e não puro."
+     },
+     {
+      "n": 74,
+      "t": "E quanto a tudo isto, os olhos daquelas ovelhas estavam cegados, de modo que não viam, e (os olhos de) seus pastores igualmente; e elas as entregaram em grande número a seus pastores para destruição, e eles pisotearam as ovelhas com seus pés e as devoraram."
+     },
+     {
+      "n": 75,
+      "t": "E o Senhor das ovelhas permaneceu impassível até que todas as ovelhas foram dispersas sobre o campo e misturadas com elas (isto é, as feras), e eles (isto é, os pastores) não as salvaram da mão das feras."
+     },
+     {
+      "n": 76,
+      "t": "E este que escreveu o livro o levou para cima, e o mostrou e o leu diante do Senhor das ovelhas, e O implorou por causa delas, e O suplicou por causa delas enquanto Lhe mostrava todas as obras dos pastores, e deu testemunho diante Dele contra todos os pastores."
+     },
+     {
+      "n": 77,
+      "t": "E ele tomou o livro real e o depositou ao lado Dele e partiu."
+     }
+    ]
+   },
+   {
+    "capitulo": 90,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E vi até que desta maneira =trinta e cinco= pastores assumiram o pastoreio (das ovelhas), e eles completaram separadamente seus períodos como fizeram os primeiros; e outros as receberam em suas mãos para pastoreá-las por seu período, cada pastor em seu próprio período."
+     },
+     {
+      "n": 2,
+      "t": "E depois disso vi em minha visão todas as aves do céu vindo, as águias, os abutres, os milhafres, os corvos; mas as águias lideravam todas as aves; e elas começaram a devorar aquelas ovelhas, e a arrancar seus olhos e a devorar sua carne."
+     },
+     {
+      "n": 3,
+      "t": "E as ovelhas clamaram porque sua carne estava sendo devorada pelas aves, e quanto a mim, eu olhei e lamentei em meu sono por aquele pastor que pastoreava as ovelhas."
+     },
+     {
+      "n": 4,
+      "t": "E vi até que aquelas ovelhas foram devoradas pelos cães e águias e milhafres, e eles não deixaram nem carne nem pele nem tendão restante nelas até que só seus ossos ficaram ali: e seus ossos também caíram na terra e as ovelhas se tornaram poucas."
+     },
+     {
+      "n": 5,
+      "t": "E vi até que vinte e três tinham assumido o pastoreio e completado em seus vários períodos cinquenta e oito vezes. XC. 6-12. Quarto Período — da Dominação Greco-Síria à Revolta dos Macabeus."
+     },
+     {
+      "n": 6,
+      "t": "Mas eis que cordeiros foram gerados por aquelas ovelhas brancas, e eles começaram a abrir seus olhos e a ver, e a clamar às ovelhas."
+     },
+     {
+      "n": 7,
+      "t": "Sim, eles clamaram a elas, mas elas não deram ouvidos ao que eles lhes diziam, mas eram excessivamente surdas, e seus olhos estavam muito excessivamente cegados."
+     },
+     {
+      "n": 8,
+      "t": "E vi na visão como os corvos voaram sobre aqueles cordeiros, e tomaram um daqueles cordeiros, e despedaçaram as ovelhas e as devoraram."
+     },
+     {
+      "n": 9,
+      "t": "E vi até que chifres cresceram naqueles cordeiros, e os corvos derrubaram seus chifres; e vi até que brotou um grande chifre de uma daquelas ovelhas, e seus olhos foram abertos."
+     },
+     {
+      "n": 10,
+      "t": "E ele †olhou para† elas [e seus olhos se abriram], e clamou às ovelhas, e os carneiros o viram e todos correram para ele."
+     },
+     {
+      "n": 11,
+      "t": "E apesar de tudo isto, aquelas águias e abutres e corvos e milhafres ainda continuavam despedaçando as ovelhas e descendo sobre elas e devorando-as: ainda as ovelhas permaneceram em silêncio, mas os carneiros lamentavam e clamavam."
+     },
+     {
+      "n": 12,
+      "t": "E aqueles corvos lutaram e batalharam com ele e procuraram derrubar seu chifre, mas não tinham poder sobre ele. XC. 13-19. O último Assalto dos Gentios aos Judeus (onde os vv. 13-15 e 16-18 são duplicatas)."
+     },
+     {
+      "n": 13,
+      "t": "E vi até que os †pastores e† águias e aqueles abutres e milhafres vieram, e †eles clamaram aos corvos† que quebrassem o chifre daquele carneiro, e eles batalharam e lutaram com ele, e ele batalhou com eles e clamou para que sua ajuda viesse. 16. Todas as águias e abutres e corvos e milhafres foram ajuntados, e vieram com eles todas as ovelhas do campo, sim, todas vieram juntas, e ajudaram umas às outras a quebrar aquele chifre do carneiro. 19. E vi até que uma grande espada foi dada às ovelhas, e as ovelhas avançaram contra todas as feras do campo para matá-las, e todas as feras e as aves do céu fugiram diante de sua face."
+     },
+     {
+      "n": 14,
+      "t": "E vi até que aquele homem, que escreveu os nomes dos pastores [e] os levou para cima à presença do Senhor das ovelhas [veio e o ajudou e lhe mostrou tudo: ele tinha descido para a ajuda daquele carneiro]."
+     },
+     {
+      "n": 15,
+      "t": "E vi até que o Senhor das ovelhas veio a eles em ira, e todos os que O viram fugiram, e todos caíram †em Sua sombra† de diante de Sua face. 17. E vi aquele homem, que escreveu o livro segundo a ordem do Senhor, até que ele abriu aquele livro a respeito da destruição que aqueles doze últimos pastores tinham operado, e mostrou que eles tinham destruído muito mais do que seus predecessores, diante do Senhor das ovelhas. 18. E vi até que o Senhor das ovelhas veio a eles e tomou em Sua mão o cajado de sua ira, e feriu a terra, e a terra se fendeu, e todas as feras e todas as aves do céu caíram do meio daquelas ovelhas, e foram tragadas na terra e ela as cobriu. XC. 20-27. Juízo dos Anjos Caídos, dos Pastores e dos Apóstatas. 20. E vi até que um trono foi erguido na terra agradável, e o Senhor das ovelhas Se assentou nele, e =o outro= tomou os livros selados e abriu aqueles livros diante do Senhor das ovelhas. 21. E o Senhor chamou aqueles homens, os sete primeiros brancos, e ordenou que trouxessem diante Dele, começando com a primeira estrela que liderou o caminho, =todas as= estrelas cujos membros íntimos eram como os de cavalos, e eles trouxeram todas diante Dele. 22. E Ele disse àquele homem que escrevia diante Dele, sendo um daqueles sete brancos, e lhe disse: “Toma aqueles setenta pastores a quem entreguei as ovelhas, e que, tomando-as por sua própria autoridade, mataram mais do que eu lhes ordenei.” 23. E eis que todos estavam amarrados, vi, e todos ficaram diante Dele. 24. E o juízo foi realizado primeiro sobre as estrelas, e elas foram julgadas e achadas culpadas, e foram ao lugar de condenação, e foram lançadas num abismo, cheio de fogo e flamejante, e cheio de pilares de fogo. 25. E aqueles setenta pastores foram julgados e achados culpados, e foram lançados naquele abismo de fogo. 26. E vi naquele tempo como um abismo semelhante foi aberto no meio da terra, cheio de fogo, e trouxeram aquelas ovelhas cegadas, e todas foram julgadas e achadas culpadas e lançadas neste abismo de fogo, e elas queimaram; ora, este abismo ficava à direita daquela casa. 27. E vi aquelas ovelhas queimando †e seus ossos queimando†. XC. 28-38. A Nova Jerusalém, a Conversão dos Gentios sobreviventes, a Ressurreição dos Justos, o Messias. 28. E levantei-me para ver até que eles dobraram aquela casa antiga; e levaram todos os pilares, e todas as vigas e ornamentos da casa foram ao mesmo tempo dobrados com ela, e eles a levaram e a depositaram num lugar no sul da terra. 29. E vi até que o Senhor das ovelhas trouxe uma nova casa maior e mais elevada que aquela primeira, e a ergueu no lugar da primeira que tinha sido dobrada: todos os seus pilares eram novos, e seus ornamentos eram novos e maiores que os da primeira, a antiga que Ele tinha levado, e todas as ovelhas estavam dentro dela. 30. E vi todas as ovelhas que tinham restado, e todas as feras na terra, e todas as aves do céu, caindo e prestando homenagem àquelas ovelhas e fazendo súplica a elas e obedecendo-lhes em cada =coisa=. 31. E depois disso aqueles três que estavam vestidos de branco e me tinham agarrado pela mão [que me tinham levado para cima antes], e a mão daquele carneiro também me agarrando, eles me levaram para cima e me colocaram no meio daquelas ovelhas †antes que o juízo acontecesse†. 32. E aquelas ovelhas eram todas brancas, e sua lã era abundante e limpa. 33. E tudo o que tinha sido destruído e disperso, e todas as feras do campo, e todas as aves do céu, se ajuntaram naquela casa, e o Senhor das ovelhas Se alegrou com grande alegria porque todas eram boas e tinham retornado à Sua casa. 34. E vi até que eles depositaram aquela espada, que tinha sido dada às ovelhas, e a trouxeram de volta para dentro da casa, e ela foi selada diante da presença do Senhor, e todas as ovelhas foram convidadas para dentro daquela casa, mas ela não as comportava. 35. E os olhos de todas elas foram abertos, e elas viram o bem, e não havia uma entre elas que não visse. 36. E vi que aquela casa era grande e larga e muito cheia. 37. E vi que um touro branco nasceu, com grandes chifres, e todas as feras do campo e todas as aves do ar o temeram e lhe fizeram súplica todo o tempo. 38. E vi até que todas as suas gerações foram transformadas, e todas se tornaram touros brancos; e o primeiro entre eles se tornou um =cordeiro=, e aquele =cordeiro= se tornou um grande animal e tinha grandes chifres pretos em sua cabeça; e o Senhor das ovelhas Se alegrou sobre =ele= e sobre todos os bois. 39. E dormi no meio deles: e acordei e vi tudo. 40. Esta é a visão que vi enquanto dormia, e acordei e abençoei o Senhor da justiça e Lhe dei glória. 41. Então chorei com grande choro, e minhas lágrimas não cessaram até que eu não pude mais suportar: quando vi, elas fluíram por causa do que tinha visto; pois tudo virá e se cumprirá; e todos os feitos dos homens em sua ordem me foram mostrados. 42. Naquela noite lembrei-me do primeiro sonho, e por causa dele chorei e fiquei perturbado — porque tinha visto aquela visão.’ A SEÇÃO CONCLUSIVA DO LIVRO. (XCII-CV.)"
+     }
+    ]
+   },
+   {
+    "capitulo": 91,
+    "versiculos": [
+     {
+      "n": 2,
+      "t": "E então Metusalém foi e convocou para junto de si todos os seus irmãos e reuniu os seus parentes."
+     },
+     {
+      "n": 3,
+      "t": "E falou a todos os filhos da justiça e disse: ‘Ouvi, filhos de Enoque, todas as palavras de vosso pai, e escutai retamente a voz da minha boca; porque vos exorto e vos digo, amados: Amai a retidão e andai nela."
+     },
+     {
+      "n": 4,
+      "t": "E não vos aproximeis da retidão com coração dobrado, e não vos associeis aos de coração dobrado, mas andai em justiça, meus filhos. E ela vos guiará por bons caminhos, e a justiça será vossa companheira."
+     },
+     {
+      "n": 5,
+      "t": "Porque sei que a violência =deve= aumentar sobre a terra, e um grande castigo será executado sobre a terra, e toda injustiça chegará ao fim: sim, será cortada desde as suas raízes, e toda a sua estrutura será destruída."
+     },
+     {
+      "n": 6,
+      "t": "E a injustiça será outra vez consumada sobre a terra, e todos os feitos de injustiça e de violência e transgressão prevalecerão em grau dobrado."
+     },
+     {
+      "n": 7,
+      "t": "E quando o pecado e a injustiça e a blasfêmia e a violência em toda espécie de feitos aumentarem, e a apostasia e a transgressão e a impureza aumentarem, um grande castigo virá do céu sobre todos estes, e o santo Senhor sairá com ira e castigo para executar juízo sobre a terra."
+     },
+     {
+      "n": 8,
+      "t": "Naqueles dias a violência será cortada desde as suas raízes, e as raízes da injustiça juntamente com o engano, e serão destruídas de debaixo do céu."
+     },
+     {
+      "n": 9,
+      "t": "E todos os ídolos dos pagãos serão abandonados, e os templos queimados com fogo, e eles os removerão de toda a terra, e eles (isto é, os pagãos) serão lançados no juízo de fogo, e perecerão em ira e em terrível juízo para sempre."
+     },
+     {
+      "n": 10,
+      "t": "E os justos se levantarão do seu sono, e a sabedoria se levantará e lhes será dada. [11. E depois disso as raízes da injustiça serão cortadas, e os pecadores serão destruídos pela espada ... serão cortados dos blasfemadores em todo lugar, e os que planejam violência e os que cometem blasfêmia perecerão pela espada.] 18. E agora vos digo, meus filhos, e vos mostro os caminhos da justiça, e os caminhos da violência. Sim, vo-los mostrarei outra vez, para que saibais o que acontecerá. 19. E agora, escutai-me, meus filhos, e andai nos caminhos da justiça, e não andai nos caminhos da violência; porque todos os que andam nos caminhos da injustiça perecerão para =sempre=.’ XCIII, XCI. 12-17. O Apocalipse das Semanas."
+     }
+    ]
+   },
+   {
+    "capitulo": 92,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "O livro escrito por Enoque — [Enoque, na verdade, escreveu esta doutrina completa de sabedoria, (que é) louvada por todos os homens e juíza de toda a terra] para todos os meus filhos que habitarão sobre a terra; e para as gerações futuras que observarão a retidão e a paz."
+     },
+     {
+      "n": 2,
+      "t": "Não se turbe o vosso espírito por causa dos tempos; porque o Santo e Grande determinou dias para todas as coisas."
+     },
+     {
+      "n": 3,
+      "t": "E o justo se levantará do sono, [se levantará] e andará nos caminhos da justiça, e todo o seu caminho e conduta serão em bondade e graça eternas."
+     },
+     {
+      "n": 4,
+      "t": "Ele será gracioso para com o justo e lhe dará retidão eterna, e lhe dará poder para que seja (dotado) de bondade e justiça, e andará em luz eterna."
+     },
+     {
+      "n": 5,
+      "t": "E o pecado perecerá em trevas para sempre, e não será mais visto desde aquele dia para todo o sempre."
+     }
+    ]
+   },
+   {
+    "capitulo": 93,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E depois disso Enoque tanto †deu† como começou a relatar a partir dos livros."
+     },
+     {
+      "n": 2,
+      "t": "E Enoque disse: ‘A respeito dos filhos da justiça e a respeito dos eleitos do mundo, e a respeito da planta da retidão, falarei estas coisas, sim, eu, Enoque, vo-las declararei, meus filhos: segundo o que me apareceu na visão celestial, e o que conheci pela palavra dos santos anjos, e aprendi das tábuas celestiais.’"
+     },
+     {
+      "n": 3,
+      "t": "E Enoque começou a relatar a partir dos livros e disse: ‘Nasci o sétimo na primeira semana, enquanto o juízo e a justiça ainda perduravam."
+     },
+     {
+      "n": 4,
+      "t": "E depois de mim surgirá, na segunda semana, grande maldade, e o engano terá brotado; e nela haverá o primeiro fim. E nela um homem será salvo; e depois de ela terminar, a injustiça crescerá, e uma lei será feita para os pecadores."
+     },
+     {
+      "n": 5,
+      "t": "E depois disso, na terceira semana, no seu encerramento, um homem será eleito como a planta do juízo justo. E =a sua posteridade= se tornará a planta da justiça para todo o sempre."
+     },
+     {
+      "n": 6,
+      "t": "E depois disso, na quarta semana, no seu encerramento, visões dos santos e justos serão vistas, e uma lei para todas as gerações e um cercado serão feitos para eles."
+     },
+     {
+      "n": 7,
+      "t": "E depois disso, na quinta semana, no seu encerramento, a casa de glória e domínio será edificada para sempre."
+     },
+     {
+      "n": 8,
+      "t": "E depois disso, na sexta semana, todos os que nela vivem serão cegados, e os corações de todos eles abandonarão impiamente a sabedoria. E nela um homem ascenderá; e no seu encerramento a casa de domínio será queimada com fogo, e toda a raça da raiz escolhida será dispersa."
+     },
+     {
+      "n": 9,
+      "t": "E depois disso, na sétima semana, surgirá uma geração apóstata, e muitos serão os seus feitos, e todos os seus feitos serão apóstatas."
+     },
+     {
+      "n": 10,
+      "t": "E no seu encerramento serão eleitos os eleitos justos da planta eterna da justiça, para receber instrução sete vezes maior a respeito de toda a Sua criação. [11. Porque quem há, de todos os filhos dos homens, que seja capaz de ouvir a voz do Santo sem ficar perturbado? E quem pode pensar os Seus pensamentos? e quem há que possa contemplar todas as obras do céu? 12. E como haveria alguém que pudesse contemplar o céu, e quem há que pudesse compreender as coisas do céu e ver uma alma ou um espírito e pudesse contar a respeito disso, ou ascender e ver todos os seus fins e pensá-los ou fazer como eles? 13. E quem há, de todos os homens, que pudesse saber qual é a largura e o comprimento da terra, e a quem foi mostrada a medida de todas elas? 14. Ou há alguém que pudesse discernir o comprimento do céu e quão grande é a sua altura, e sobre o que ele está fundado, e quão grande é o número das estrelas, e onde todos os luminares repousam?] XCI. 12-17. As Três Últimas Semanas. 12. E depois disso haverá outra, a oitava semana, a da justiça, e uma espada lhe será dada para que um juízo justo possa ser executado sobre os opressores, e os pecadores serão entregues nas mãos dos justos. 13. E no seu encerramento eles adquirirão casas pela sua justiça, e uma casa será edificada para o Grande Rei em glória para todo o sempre, 14d. E toda a humanidade olhará para o caminho da retidão. 14a. E depois disso, na nona semana, o juízo justo será revelado a todo o mundo, b. E todas as obras dos ímpios desaparecerão de toda a terra, c. E o mundo será registrado para destruição. 15. E depois disso, na décima semana, na sétima parte, haverá o grande juízo eterno, no qual Ele executará vingança entre os anjos. 16. E o primeiro céu partirá e passará, e um novo céu aparecerá, e todos os poderes dos céus darão luz sete vezes maior. 17. E depois disso haverá muitas semanas sem número para sempre, e todas serão em bondade e justiça, e o pecado não será mais mencionado para sempre."
+     }
+    ]
+   },
+   {
+    "capitulo": 94,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E agora vos digo, meus filhos, amai a justiça e andai nela; porque os caminhos da justiça são dignos de aceitação, mas os caminhos da injustiça serão de repente destruídos e desaparecerão."
+     },
+     {
+      "n": 2,
+      "t": "E a certos homens de uma geração serão revelados os caminhos da violência e da morte, e eles se manterão afastados deles, e não os seguirão."
+     },
+     {
+      "n": 3,
+      "t": "E agora vos digo, ó justos: Não andai nos caminhos da maldade, nem nos caminhos da morte, e não vos aproximeis deles, para que não sejais destruídos."
+     },
+     {
+      "n": 4,
+      "t": "Mas buscai e escolhei para vós mesmos a justiça e uma vida eleita, e andai nos caminhos da paz, e vivereis e prosperareis."
+     },
+     {
+      "n": 5,
+      "t": "E guardai firmemente as minhas palavras nos pensamentos dos vossos corações, e não permitais que sejam apagadas dos vossos corações; porque sabei que os pecadores tentarão os homens a =maltratar= a sabedoria, de modo que nenhum lugar possa ser achado para ela, e nenhuma espécie de tentação possa diminuir. XCIV. 6-11. Ais para os Pecadores."
+     },
+     {
+      "n": 6,
+      "t": "Ai dos que constroem injustiça e opressão, e põem o engano como fundamento; porque serão de repente derrubados, e não terão paz."
+     },
+     {
+      "n": 7,
+      "t": "Ai dos que constroem as suas casas com pecado; porque desde todos os seus fundamentos serão derrubados, e pela espada cairão. [E os que adquirem ouro e prata em juízo de repente perecerão.]"
+     },
+     {
+      "n": 8,
+      "t": "Ai de vós, ó ricos, porque confiastes nas vossas riquezas, e das vossas riquezas partireis, porque não vos lembrastes do Altíssimo nos dias das vossas riquezas."
+     },
+     {
+      "n": 9,
+      "t": "Cometestes blasfêmia e injustiça, e vos tornastes prontos para o dia da matança, e o dia das trevas e o dia do grande juízo."
+     },
+     {
+      "n": 10,
+      "t": "Assim vos falo e declaro: Aquele que vos criou vos derrubará, e para a vossa queda não haverá compaixão, e o vosso Criador se alegrará com a vossa destruição."
+     },
+     {
+      "n": 11,
+      "t": "E os vossos justos naqueles dias serão uma censura para os pecadores e os ímpios."
+     }
+    ]
+   },
+   {
+    "capitulo": 95,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Oh, se os meus olhos fossem [uma nuvem de] águas, para que eu pudesse chorar sobre vós, e derramar as minhas lágrimas como uma nuvem †de† águas: para que assim eu pudesse descansar da minha perturbação de coração! 2. †Quem vos permitiu praticar censuras e maldade? E assim o juízo vos alcançará, pecadores.† 3. Não temais os pecadores, ó justos; porque outra vez o Senhor os entregará nas vossas mãos, para que executeis juízo sobre eles segundo os vossos desejos. 4. Ai de vós que fulminais anátemas que não podem ser revertidos: a cura, portanto, estará longe de vós por causa dos vossos pecados. 5. Ai de vós que retribuís ao vosso próximo com mal; porque sereis retribuídos segundo as vossas obras. 6. Ai de vós, testemunhas mentirosas, e dos que pesam injustiça, porque de repente perecereis. 7. Ai de vós, pecadores, porque perseguis os justos; porque sereis entregues e perseguidos por causa da injustiça, e pesado será o seu jugo sobre vós."
+     }
+    ]
+   },
+   {
+    "capitulo": 96,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Tende esperança, ó justos; porque de repente os pecadores perecerão diante de vós, e tereis domínio sobre eles segundo os vossos desejos. [2. E no dia da tribulação dos pecadores, os vossos filhos subirão e se levantarão como águias, e mais alto do que os abutres será o vosso ninho, e subireis e entrareis nas fendas da terra, e nas cavidades da rocha para sempre como coelhos diante dos injustos, e as sereias suspirarão por causa de vós e chorarão.] 3. Por isso não temais, vós que sofrestes; porque a cura será a vossa porção, e uma luz brilhante vos iluminará, e a voz do descanso ouvireis do céu. 4. Ai de vós, pecadores, porque as vossas riquezas vos fazem parecer justos, mas os vossos corações vos convencem de serdes pecadores, e este fato será um testemunho contra vós para memorial das (vossas) más obras. 5. Ai de vós que devorais o melhor do trigo, e bebeis =vinho em grandes taças=, e pisais os humildes com o vosso poder. 6. Ai de vós que bebeis água =de toda fonte=, porque de repente sereis consumidos e murchareis, porque abandonastes a fonte da vida. 7. Ai de vós que praticais injustiça, e engano e blasfêmia: será um memorial contra vós para o mal. 8. Ai de vós, ó poderosos, que com poder oprimis os justos; porque o dia da vossa destruição está vindo. Naqueles dias muitos e bons dias virão para os justos — no dia do vosso juízo."
+     }
+    ]
+   },
+   {
+    "capitulo": 97,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Crede, ó justos, que os pecadores se tornarão uma vergonha, e perecerão no dia da injustiça."
+     },
+     {
+      "n": 2,
+      "t": "Seja-vos conhecido (ó pecadores) que o Altíssimo se lembra da vossa destruição, e os anjos do céu se alegram com a vossa destruição."
+     },
+     {
+      "n": 3,
+      "t": "Que fareis, ó pecadores, e para onde fugireis naquele dia de juízo, quando ouvirdes a voz da oração dos justos?"
+     },
+     {
+      "n": 4,
+      "t": "Sim, vos saireis como aqueles contra quem esta palavra será um testemunho: “Fostes companheiros de pecadores.”"
+     },
+     {
+      "n": 5,
+      "t": "E naqueles dias a oração dos justos chegará ao Senhor. E para vós virão os dias do vosso juízo,"
+     },
+     {
+      "n": 6,
+      "t": "E todas as palavras da vossa injustiça serão lidas diante do Grande Santo; e os vossos rostos serão cobertos de vergonha, e Ele rejeitará toda obra que se funda na injustiça."
+     },
+     {
+      "n": 7,
+      "t": "Ai de vós, pecadores, que viveis no meio do oceano e sobre a terra seca, cuja lembrança é má contra vós."
+     },
+     {
+      "n": 8,
+      "t": "Ai de vós que adquiris prata e ouro em injustiça, e dizeis: “Tornamo-nos ricos com riquezas e temos posses, e adquirimos tudo o que desejamos."
+     },
+     {
+      "n": 9,
+      "t": "E agora façamos o que propusemos: porque juntamos prata, 9^d E muitos são os lavradores nas nossas casas, 9^c E os nossos celeiros estão (cheios até a borda) como com água.”"
+     },
+     {
+      "n": 10,
+      "t": "Sim, e como água as vossas mentiras escoarão; porque as vossas riquezas não permanecerão, mas subirão depressa de vós; porque adquiristes tudo isso em injustiça, e sereis entregues a uma grande maldição."
+     }
+    ]
+   },
+   {
+    "capitulo": 98,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E agora vos juro, aos sábios e aos tolos, porque tereis múltiplas experiências sobre a terra."
+     },
+     {
+      "n": 2,
+      "t": "Porque vós, homens, poreis mais adornos do que uma mulher, e vestes coloridas mais do que uma virgem: em realeza e em grandeza e em poder, e em prata e em ouro e em púrpura, e em esplendor e em alimento eles serão derramados como água."
+     },
+     {
+      "n": 3,
+      "t": "Portanto lhes faltarão doutrina e sabedoria, e perecerão por isso juntamente com as suas posses; e com toda a sua glória e o seu esplendor, e em vergonha e em matança e em grande destituição, os seus espíritos serão lançados na fornalha de fogo."
+     },
+     {
+      "n": 4,
+      "t": "Jurei-vos, ó pecadores, como uma montanha não se tornou escrava, e uma colina não se torna serva de uma mulher, assim mesmo o pecado não foi enviado sobre a terra, mas o homem por si mesmo o criou, e sob uma grande maldição cairão os que o cometem."
+     },
+     {
+      "n": 5,
+      "t": "E a esterilidade não foi dada à mulher, mas por causa das obras das suas próprias mãos ela morre sem filhos."
+     },
+     {
+      "n": 6,
+      "t": "Jurei-vos, ó pecadores, pelo Santo Grande, que todas as vossas más obras são reveladas nos céus, e que nenhuma das vossas obras de opressão está coberta e escondida."
+     },
+     {
+      "n": 7,
+      "t": "E não penseis no vosso espírito, nem digais no vosso coração, que não sabeis e que não vedes que todo pecado é todos os dias registrado no céu na presença do Altíssimo."
+     },
+     {
+      "n": 8,
+      "t": "Doravante sabeis que toda a vossa opressão com que oprimis é registrada todos os dias até o dia do vosso juízo."
+     },
+     {
+      "n": 9,
+      "t": "Ai de vós, ó tolos, porque pela vossa loucura perecereis: e transgredis contra os sábios, e assim a boa sorte não será a vossa porção."
+     },
+     {
+      "n": 10,
+      "t": "E agora, sabei que estais preparados para o dia da destruição: por isso não espereis viver, ó pecadores, mas partireis e morrereis; porque não conheceis resgate; porque estais preparados para o dia do grande juízo, para o dia de tribulação e grande vergonha para os vossos espíritos."
+     },
+     {
+      "n": 11,
+      "t": "Ai de vós, ó obstinados de coração, que praticais maldade e comeis sangue: De onde tendes coisas boas para comer e beber e vos fartar? De todas as coisas boas que o Senhor, o Altíssimo, pôs em abundância sobre a terra; portanto não tereis paz."
+     },
+     {
+      "n": 12,
+      "t": "Ai de vós que amais os feitos de injustiça: por que esperais boa sorte para vós mesmos? sabei que sereis entregues nas mãos dos justos, e eles cortarão os vossos pescoços e vos matarão, e não terão misericórdia de vós."
+     },
+     {
+      "n": 13,
+      "t": "Ai de vós que vos alegrais na tribulação dos justos; porque nenhuma sepultura será cavada para vós."
+     },
+     {
+      "n": 14,
+      "t": "Ai de vós que desprezais as palavras dos justos; porque não tereis esperança de vida."
+     },
+     {
+      "n": 15,
+      "t": "Ai de vós que registrais palavras mentirosas e ímpias; porque eles registram as suas mentiras para que os homens as ouçam e ajam impiamente para com o (seu) próximo."
+     },
+     {
+      "n": 16,
+      "t": "Portanto não terão paz, mas morrerão de morte súbita."
+     }
+    ]
+   },
+   {
+    "capitulo": 99,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Ai de vós que praticais impiedade, e vos gloriais na mentira, e as exaltais: perecereis, e nenhuma vida feliz será vossa."
+     },
+     {
+      "n": 2,
+      "t": "Ai daqueles que pervertem as palavras da retidão, e transgridem a lei eterna, e se transformam no que não eram [em pecadores]: serão pisados sobre a terra."
+     },
+     {
+      "n": 3,
+      "t": "Naqueles dias preparai-vos, ó justos, para levantar as vossas orações como =um= memorial, e colocai-as como testemunho diante dos anjos, para que eles coloquem o pecado dos pecadores como memorial diante do Altíssimo."
+     },
+     {
+      "n": 4,
+      "t": "Naqueles dias as nações serão agitadas, e as famílias das nações se levantarão no dia da destruição."
+     },
+     {
+      "n": 5,
+      "t": "E naqueles dias os destituídos sairão e levarão os seus filhos, e os abandonarão, de modo que os seus filhos perecerão por meio deles: sim, abandonarão os seus filhos (que ainda são) lactentes, e não voltarão a eles, e não terão piedade dos seus amados."
+     },
+     {
+      "n": 6,
+      "t": "E outra vez vos juro, ó pecadores, que o pecado está preparado para um dia de derramamento de sangue incessante."
+     },
+     {
+      "n": 7,
+      "t": "E os que adoram pedras, e gravam imagens de ouro e prata e madeira ‹e pedra› e barro, e os que adoram espíritos impuros e demônios, e toda espécie de ídolos não segundo o conhecimento, não obterão nenhuma espécie de ajuda deles."
+     },
+     {
+      "n": 8,
+      "t": "E se tornarão ímpios por causa da loucura dos seus corações, e os seus olhos serão cegados pelo temor dos seus corações, e por visões nos seus sonhos."
+     },
+     {
+      "n": 9,
+      "t": "Por meio destas se tornarão ímpios e medrosos; porque terão realizado toda a sua obra em mentira, e terão adorado uma pedra: portanto num instante perecerão."
+     },
+     {
+      "n": 10,
+      "t": "Mas naqueles dias benditos são todos os que aceitam as palavras da sabedoria, e as compreendem, e observam os caminhos do Altíssimo, e andam no caminho da Sua justiça, e não se tornam ímpios com os ímpios; porque serão salvos."
+     },
+     {
+      "n": 11,
+      "t": "Ai de vós que espalhais o mal aos vossos próximos; porque sereis mortos no Seol."
+     },
+     {
+      "n": 12,
+      "t": "Ai de vós que fazeis medidas enganosas e falsas, e (daqueles) que causam amargura sobre a terra; porque por isso serão totalmente consumidos."
+     },
+     {
+      "n": 13,
+      "t": "Ai de vós que construís as vossas casas pelo penoso trabalho de outros, e todos os seus materiais de construção são os tijolos e pedras do pecado; digo-vos que não tereis paz."
+     },
+     {
+      "n": 14,
+      "t": "Ai daqueles que rejeitam a medida e a herança eterna dos seus pais, e cujas almas seguem atrás de ídolos; porque não terão descanso."
+     },
+     {
+      "n": 15,
+      "t": "Ai daqueles que praticam injustiça e ajudam a opressão, e matam os seus próximos até o dia do grande juízo."
+     },
+     {
+      "n": 16,
+      "t": "Porque Ele derrubará a vossa glória, e trará aflição aos vossos corações, e despertará =a Sua feroz indignação=, e vos destruirá a todos com a espada; e todos os santos e justos se lembrarão dos vossos pecados."
+     }
+    ]
+   },
+   {
+    "capitulo": 100,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E naqueles dias, num só lugar, os pais juntamente com os seus filhos serão feridos, e irmãos uns com os outros cairão em morte, até que as correntes fluam com o seu sangue."
+     },
+     {
+      "n": 2,
+      "t": "Porque um homem não reterá a sua mão de matar os seus filhos e os filhos dos seus filhos, e o pecador não reterá a sua mão do seu irmão honrado: desde o amanhecer até o pôr do sol matarão uns aos outros."
+     },
+     {
+      "n": 3,
+      "t": "E o cavalo andará até o peito no sangue dos pecadores, e o carro será submerso até a sua altura."
+     },
+     {
+      "n": 4,
+      "t": "Naqueles dias os anjos descerão aos lugares secretos, e juntarão num só lugar todos os que trouxeram o pecado para baixo, e o Altíssimo se levantará naquele dia de Juízo, para executar grande juízo entre os pecadores."
+     },
+     {
+      "n": 5,
+      "t": "E sobre todos os justos e santos Ele designará guardiões dentre os santos anjos, para guardá-los como a menina de um olho, até que Ele ponha fim a toda maldade e todo pecado, e ainda que os justos durmam um longo sono, nada têm a temer."
+     },
+     {
+      "n": 6,
+      "t": "E (então) os filhos da terra verão os sábios =em segurança=, e compreenderão todas as palavras deste livro, e reconhecerão que as suas riquezas não serão capazes de salvá-los na derrubada dos seus pecados."
+     },
+     {
+      "n": 7,
+      "t": "Ai de vós, pecadores, no dia de forte angústia, =vós que= afligis os justos e os queimais com fogo: sereis retribuídos segundo as vossas obras."
+     },
+     {
+      "n": 8,
+      "t": "Ai de vós, ó obstinados de coração, que vigiais para planejar maldade: portanto o temor virá sobre vós, e não haverá ninguém para vos ajudar."
+     },
+     {
+      "n": 9,
+      "t": "Ai de vós, pecadores, por causa das palavras da vossa boca, e por causa dos feitos das vossas mãos que a vossa impiedade realizou, em chamas flamejantes queimando pior do que fogo queimareis."
+     },
+     {
+      "n": 10,
+      "t": "E agora, sabei que dos anjos Ele indagará quanto aos vossos feitos no céu, do sol e da lua e das estrelas em relação aos vossos pecados, porque sobre a terra executais juízo sobre os justos."
+     },
+     {
+      "n": 11,
+      "t": "E Ele convocará para testemunhar contra vós toda nuvem e névoa e orvalho e chuva; porque todos serão retidos por vossa causa de descer sobre vós, e se lembrarão dos vossos pecados."
+     },
+     {
+      "n": 12,
+      "t": "E agora dai presentes à chuva para que não seja retida de descer sobre vós, nem tampouco o orvalho, quando tiver recebido ouro e prata de vós para que desça."
+     },
+     {
+      "n": 13,
+      "t": "Quando a geada e a neve com o seu frio, e todas as tempestades de neve com todas as suas pragas caírem sobre vós, naqueles dias não sereis capazes de permanecer diante delas."
+     }
+    ]
+   },
+   {
+    "capitulo": 101,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Observai o céu, ó filhos do céu, e toda obra do Altíssimo, e temei-O e não pratiqueis mal na Sua presença."
+     },
+     {
+      "n": 2,
+      "t": "Se Ele fechar as janelas do céu, e retiver a chuva e o orvalho de descer sobre a terra por vossa causa, que fareis então?"
+     },
+     {
+      "n": 3,
+      "t": "E se Ele enviar a Sua ira sobre vós por causa dos vossos feitos, não podeis suplicar-Lhe; porque falastes palavras orgulhosas e insolentes contra a Sua justiça: portanto não tereis paz."
+     },
+     {
+      "n": 4,
+      "t": "E não vedes os =marinheiros= dos navios, como os seus navios são lançados de um lado para outro pelas ondas, e são sacudidos pelos ventos, e estão em grande tribulação?"
+     },
+     {
+      "n": 5,
+      "t": "E portanto eles temem, porque todas as suas boas posses vão sobre o mar com eles, e têm maus pressentimentos de coração de que o mar os engolirá e perecerão nele."
+     },
+     {
+      "n": 6,
+      "t": "Não são todo o mar e todas as suas águas, e todos os seus movimentos, obra do Altíssimo, e não pôs Ele limites aos seus atos, e o confinou por toda parte pela areia?"
+     },
+     {
+      "n": 7,
+      "t": "E à Sua repreensão ele teme e seca, e todos os seus peixes morrem e tudo o que nele há; mas vós, pecadores que estais sobre a terra, não O temeis."
+     },
+     {
+      "n": 8,
+      "t": "Não fez Ele o céu e a terra, e tudo o que neles há? Quem deu entendimento e sabedoria a tudo o que se move sobre a terra e no mar?"
+     },
+     {
+      "n": 9,
+      "t": "Não temem os =marinheiros= dos navios o mar? Contudo os pecadores não temem o Altíssimo."
+     }
+    ]
+   },
+   {
+    "capitulo": 102,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Naqueles dias, quando Ele tiver trazido um fogo terrível sobre vós, para onde fugireis, e onde achareis livramento? E quando Ele lançar a Sua palavra contra vós, não ficareis assustados e temereis?"
+     },
+     {
+      "n": 2,
+      "t": "E todos os luminares ficarão assustados com grande temor, e toda a terra ficará assustada e tremerá e ficará alarmada."
+     },
+     {
+      "n": 3,
+      "t": "E todos os †anjos executarão as suas ordens† e procurarão esconder-se da presença da Grande Glória, e os filhos da terra tremerão e se abalarão; e vós, pecadores, sereis amaldiçoados para sempre, e não tereis paz."
+     },
+     {
+      "n": 4,
+      "t": "Não temais, ó almas dos justos, e tende esperança, vós que morrestes em justiça."
+     },
+     {
+      "n": 5,
+      "t": "E não vos entristeçais se a vossa alma desceu ao Seol em tristeza, e que na vossa vida o vosso corpo não se saiu segundo a vossa bondade, mas =esperai= o dia do =juízo= dos pecadores, e o dia de maldição e castigo."
+     },
+     {
+      "n": 6,
+      "t": "E contudo, quando morreis, os pecadores falam sobre vós: “Como nós morremos, assim morrem os justos, e que benefício colhem pelos seus feitos?"
+     },
+     {
+      "n": 7,
+      "t": "Eis que, assim como nós, assim eles morrem em tristeza e trevas, e que têm eles mais do que nós? Doravante somos iguais."
+     },
+     {
+      "n": 8,
+      "t": "E o que receberão e o que verão para sempre? Eis que eles também morreram, e doravante para sempre não verão luz.”"
+     },
+     {
+      "n": 9,
+      "t": "Digo-vos, ó pecadores, estais contentes em comer e beber, e roubar e pecar, e despir os homens, e adquirir riqueza e ver bons dias."
+     },
+     {
+      "n": 10,
+      "t": "Vistes os justos, como o seu fim acontece, que nenhuma espécie de violência é achada neles até a sua morte?"
+     },
+     {
+      "n": 11,
+      "t": "“Contudo pereceram e se tornaram como se não tivessem existido, e os seus espíritos desceram ao Seol em tribulação.”"
+     }
+    ]
+   },
+   {
+    "capitulo": 103,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Agora, portanto, vos juro, ó justos, pela glória do Grande e Honrado e Poderoso em domínio, e pela Sua grandeza vos juro:"
+     },
+     {
+      "n": 2,
+      "t": "Conheço um mistério e li as tábuas celestiais, e vi os livros santos, e achei escrito neles e inscrito a respeito deles:"
+     },
+     {
+      "n": 3,
+      "t": "Que toda bondade e alegria e glória estão preparadas para eles, e registradas para os espíritos daqueles que morreram em justiça, e que múltiplo bem vos será dado em recompensa pelos vossos trabalhos, e que a vossa sorte está abundantemente além da sorte dos vivos."
+     },
+     {
+      "n": 4,
+      "t": "E os espíritos de vós que morrestes em justiça viverão e se alegrarão, e os seus espíritos não perecerão, nem o seu memorial de diante da face do Grande até todas as gerações do mundo: por isso não temais mais o seu desprezo."
+     },
+     {
+      "n": 5,
+      "t": "Ai de vós, pecadores, quando tiverdes morrido, se morrerdes na riqueza dos vossos pecados; e os que são como vós dizem a vosso respeito: “Benditos são os pecadores: viram todos os seus dias."
+     },
+     {
+      "n": 6,
+      "t": "E agora morreram em prosperidade e em riqueza, e não viram tribulação ou assassinato na sua vida; e morreram em honra, e juízo não foi executado sobre eles durante a sua vida.”"
+     },
+     {
+      "n": 7,
+      "t": "Sabei que as suas almas serão feitas descer ao Seol, e serão miseráveis na sua grande tribulação."
+     },
+     {
+      "n": 8,
+      "t": "E em trevas e cadeias e uma chama ardente onde há juízo terrível os vossos espíritos entrarão; e o grande juízo será para todas as gerações do mundo. Ai de vós, porque não tereis paz."
+     },
+     {
+      "n": 9,
+      "t": "Não digais a respeito dos justos e bons que estão em vida: “Nos nossos dias perturbados trabalhamos laboriosamente e experimentamos toda tribulação, e encontramos muito mal e fomos consumidos, e nos tornamos poucos e o nosso espírito pequeno."
+     },
+     {
+      "n": 10,
+      "t": "E fomos destruídos e não achamos ninguém para nos ajudar nem mesmo com uma palavra: fomos torturados [e destruídos], e não esperamos ver vida de dia para dia."
+     },
+     {
+      "n": 11,
+      "t": "Esperamos ser a cabeça e nos tornamos a cauda: trabalhamos laboriosamente e não tivemos satisfação no nosso trabalho; e nos tornamos o alimento dos pecadores e dos injustos, e eles puseram o seu jugo pesadamente sobre nós."
+     },
+     {
+      "n": 12,
+      "t": "Tiveram domínio sobre nós os que nos odiavam †e nos feriam; e àqueles que nos odiavam† curvamos os nossos pescoços, mas eles não tiveram piedade de nós."
+     },
+     {
+      "n": 13,
+      "t": "Desejamos afastar-nos deles para que pudéssemos escapar e estar em descanso, mas não achamos lugar para onde fugíssemos e estivéssemos seguros deles."
+     },
+     {
+      "n": 14,
+      "t": "E nos queixamos aos governantes na nossa tribulação, e clamamos contra os que nos devoravam; mas eles não atenderam aos nossos clamores, e não quiseram escutar a nossa voz."
+     },
+     {
+      "n": 15,
+      "t": "E ajudaram os que nos roubavam e nos devoravam e os que nos faziam poucos; e esconderam a sua opressão, e não removeram de nós o jugo daqueles que nos devoravam e nos dispersavam e nos assassinavam, e esconderam o seu assassinato, e não se lembraram de que tinham levantado as suas mãos contra nós.”"
+     }
+    ]
+   },
+   {
+    "capitulo": 104,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Juro-vos que no céu os anjos se lembram de vós para o bem diante da glória do Grande: e os vossos nomes estão escritos diante da glória do Grande."
+     },
+     {
+      "n": 2,
+      "t": "Tende esperança; porque antes fostes envergonhados por mal e aflição; mas agora brilhareis como as luzes do céu, brilhareis e sereis vistos, e os portais do céu serão abertos para vós."
+     },
+     {
+      "n": 3,
+      "t": "E no vosso clamor, clamai por juízo, e ele vos aparecerá; porque toda a vossa tribulação será visitada sobre os governantes, e sobre todos os que ajudaram os que vos saquearam."
+     },
+     {
+      "n": 4,
+      "t": "Tende esperança, e não lanceis fora a vossa esperança; porque tereis grande alegria como os anjos do céu."
+     },
+     {
+      "n": 5,
+      "t": "Que sereis obrigados a fazer? Não tereis de vos esconder no dia do grande juízo e não sereis achados como pecadores, e o juízo eterno estará longe de vós por todas as gerações do mundo."
+     },
+     {
+      "n": 6,
+      "t": "E agora não temais, ó justos, quando virdes os pecadores ficando fortes e prosperando nos seus caminhos: não sejais companheiros deles, mas mantende-vos afastados da sua violência; porque vos tornareis companheiros dos exércitos do céu."
+     },
+     {
+      "n": 7,
+      "t": "E, embora vós, pecadores, digais: “Todos os nossos pecados não serão investigados e registrados”, contudo eles registrarão todos os vossos pecados todos os dias."
+     },
+     {
+      "n": 8,
+      "t": "E agora vos mostro que a luz e as trevas, o dia e a noite, veem todos os vossos pecados."
+     },
+     {
+      "n": 9,
+      "t": "Não sejais ímpios nos vossos corações, e não mintais e não altereis as palavras da retidão, nem acuseis de mentira as palavras do Santo Grande, nem deis atenção aos vossos ídolos; porque toda a vossa mentira e toda a vossa impiedade não resultam em justiça, mas em grande pecado."
+     },
+     {
+      "n": 10,
+      "t": "E agora conheço este mistério, que os pecadores alterarão e perverterão as palavras da justiça de muitas maneiras, e falarão palavras más, e mentirão, e praticarão grandes enganos, e escreverão livros a respeito das suas palavras."
+     },
+     {
+      "n": 11,
+      "t": "Mas quando eles registrarem verdadeiramente todas as minhas palavras nas suas línguas, e não mudarem nem diminuírem nada das minhas palavras, mas as registrarem todas verdadeiramente — tudo o que primeiro testifiquei a respeito deles."
+     },
+     {
+      "n": 12,
+      "t": "Então, conheço outro mistério, que livros serão dados aos justos e aos sábios para se tornarem causa de alegria e retidão e muita sabedoria."
+     },
+     {
+      "n": 13,
+      "t": "E a eles serão dados os livros, e crerão neles e se alegrarão com eles, e então todos os justos que deles aprenderam todos os caminhos da retidão serão recompensados.’"
+     }
+    ]
+   },
+   {
+    "capitulo": 105,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Naqueles dias o Senhor ordenou (a eles) convocar e testificar aos filhos da terra a respeito da sua sabedoria: Mostrai(-a) a eles; porque sois os seus guias, e uma recompensa sobre toda a terra."
+     },
+     {
+      "n": 2,
+      "t": "Porque Eu e Meu Filho estaremos unidos a eles para sempre nos caminhos da retidão nas suas vidas; e tereis paz: alegrai-vos, ó filhos da retidão. Amém. FRAGMENTO DO LIVRO DE NOÉ. (CVI-CVII.)"
+     }
+    ]
+   },
+   {
+    "capitulo": 106,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E depois de alguns dias meu filho Metusalém tomou uma esposa para seu filho Lameque, e ela ficou grávida dele e deu à luz um filho."
+     },
+     {
+      "n": 2,
+      "t": "E o seu corpo era branco como neve e vermelho como o florescer de uma rosa, e o cabelo da sua cabeça †e as suas longas madeixas eram brancos como lã, e os seus olhos belos†. E quando ele abriu os olhos, iluminou toda a casa como o sol, e toda a casa ficou muito brilhante."
+     },
+     {
+      "n": 3,
+      "t": "E então ele se levantou nas mãos da parteira, abriu a boca, e †conversou com† o Senhor da justiça."
+     },
+     {
+      "n": 4,
+      "t": "E seu pai Lameque teve medo dele e fugiu, e veio a seu pai Metusalém."
+     },
+     {
+      "n": 5,
+      "t": "E disse-lhe: ‘Gerei um filho estranho, diverso e diferente do homem, e semelhante aos filhos do Deus do céu; e a sua natureza é diferente, e ele não é como nós, e os seus olhos são como os raios do sol, e o seu semblante é glorioso."
+     },
+     {
+      "n": 6,
+      "t": "E parece-me que ele não nasceu de mim, mas dos anjos, e temo que nos seus dias uma maravilha possa ser realizada sobre a terra."
+     },
+     {
+      "n": 7,
+      "t": "E agora, meu pai, estou aqui para te pedir e implorar que vás a Enoque, nosso pai, e aprendas dele a verdade, porque a sua morada é entre os anjos.’"
+     },
+     {
+      "n": 8,
+      "t": "E quando Metusalém ouviu as palavras do seu filho, veio a mim até os confins da terra; porque tinha ouvido que eu estava lá, e gritou em alta voz, e eu ouvi a sua voz e vim a ele. E disse-lhe: ‘Eis-me aqui, meu filho, =por que= vieste a mim?’"
+     },
+     {
+      "n": 9,
+      "t": "E ele respondeu e disse: ‘Por causa de uma grande causa de ansiedade vim a ti, e por causa de uma visão perturbadora me aproximei."
+     },
+     {
+      "n": 10,
+      "t": "E agora, meu pai, ouve-me: a Lameque, meu filho, nasceu um filho, como o qual não há nenhum, e a sua natureza não é como a natureza do homem, e a cor do seu corpo é mais branca do que a neve e mais vermelha do que a flor de uma rosa, e o cabelo da sua cabeça é mais branco do que a lã branca, e os seus olhos são como os raios do sol, e ele abriu os olhos e então iluminou toda a casa."
+     },
+     {
+      "n": 11,
+      "t": "E ele se levantou nas mãos da parteira, e abriu a boca e bendisse o Senhor do céu."
+     },
+     {
+      "n": 12,
+      "t": "E seu pai Lameque ficou com medo e fugiu para mim, e não creu que ele tinha nascido dele, mas que estava na semelhança dos anjos do céu; e eis que vim a ti para que me faças conhecer a verdade.’"
+     },
+     {
+      "n": 13,
+      "t": "E eu, Enoque, respondi e disse-lhe: ‘O Senhor fará uma coisa nova sobre a terra, e isto já vi numa visão, e faço-te conhecer que na geração do meu pai Jarede alguns dos =anjos= do céu transgrediram a palavra do Senhor."
+     },
+     {
+      "n": 14,
+      "t": "E eis que eles cometem pecado e transgridem a lei, e se uniram a mulheres e cometem pecado com elas, e se casaram com algumas delas, e geraram filhos por elas. 17. E produzirão sobre a terra gigantes não segundo o espírito, mas segundo a carne, e haverá um grande castigo sobre a terra, e a terra será purificada de toda impureza."
+     },
+     {
+      "n": 15,
+      "t": "Sim, virá uma grande destruição sobre toda a terra, e haverá um dilúvio e uma grande destruição por um ano."
+     },
+     {
+      "n": 16,
+      "t": "E este filho que vos nasceu será deixado sobre a terra, e os seus três filhos serão salvos com ele: quando toda a humanidade que está sobre a terra morrer [ele e os seus filhos serão salvos]. 18. E agora faze conhecer a teu filho Lameque que aquele que nasceu é em verdade seu filho, e chama o seu nome Noé; porque ele será deixado para vós, e ele e os seus filhos serão salvos da destruição, que virá sobre a terra por causa de todo o pecado e toda a injustiça, que será consumada sobre a terra nos seus dias. 19. E depois disso haverá ainda mais injustiça do que aquela que primeiro foi consumada sobre a terra; porque conheço os mistérios dos santos; porque Ele, o Senhor, mos mostrou e me informou, e os li nas tábuas celestiais."
+     }
+    ]
+   },
+   {
+    "capitulo": 107,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "E vi escrito nelas que geração após geração transgredirá, até que uma geração de justiça surja, e a transgressão seja destruída e o pecado passe da terra, e toda espécie de bem venha sobre ela."
+     },
+     {
+      "n": 2,
+      "t": "E agora, meu filho, vai e faze conhecer a teu filho Lameque que este filho, que nasceu, é em verdade seu filho, e que (isto) não é mentira.’"
+     },
+     {
+      "n": 3,
+      "t": "E quando Metusalém ouviu as palavras de seu pai Enoque — porque ele lhe tinha mostrado tudo em segredo — voltou e mostrou(-as) a ele e chamou o nome daquele filho Noé; porque ele consolará a terra depois de toda a destruição."
+     }
+    ]
+   },
+   {
+    "capitulo": 108,
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "UM APÊNDICE AO LIVRO DE ENOQUE. CVIII. 1. Outro livro que Enoque escreveu para seu filho Metusalém e para os que virão depois dele, e guardarão a lei nos últimos dias."
+     },
+     {
+      "n": 2,
+      "t": "Vós que fizestes o bem esperareis aqueles dias até que se ponha fim aos que praticam o mal, e fim ao poder dos transgressores."
+     },
+     {
+      "n": 3,
+      "t": "E esperai, na verdade, até que o pecado tenha passado, porque os seus nomes serão apagados do livro da vida e dos livros santos, e a sua semente será destruída para sempre, e os seus espíritos serão mortos, e clamarão e farão lamentação num lugar que é um deserto caótico, e =no fogo queimarão=; porque não há terra lá."
+     },
+     {
+      "n": 4,
+      "t": "E vi lá algo como uma nuvem invisível; porque por causa da sua profundidade não pude †olhar por cima†, e vi uma chama de fogo ardendo brilhantemente, e coisas como montanhas brilhantes circulando e varrendo de um lado para outro."
+     },
+     {
+      "n": 5,
+      "t": "E perguntei a um dos santos anjos que estava comigo e disse-lhe: ‘Que é esta coisa brilhante? porque não é um céu, mas apenas a chama de um fogo ardente, e a voz de choro e clamor e lamentação e forte dor.’"
+     },
+     {
+      "n": 6,
+      "t": "E ele me disse: ‘Este lugar que vês — aqui são lançados os espíritos dos pecadores e blasfemadores, e dos que praticam maldade, e dos que pervertem tudo o que o Senhor falou pela boca dos profetas — (até) as coisas que serão."
+     },
+     {
+      "n": 7,
+      "t": "Porque algumas delas estão escritas e inscritas acima no céu, para que os anjos as leiam e saibam o que sobrevirá aos pecadores, e os espíritos dos humildes, e dos que afligiram os seus corpos, e foram recompensados por Deus; e dos que foram envergonhados por homens maus:"
+     },
+     {
+      "n": 8,
+      "t": "Que amam a Deus e não amaram nem ouro nem prata nem nenhuma das coisas boas que há no mundo, mas entregaram os seus corpos à tortura."
+     },
+     {
+      "n": 9,
+      "t": "Que, desde que vieram à existência, não ansiaram por alimento terreno, mas consideraram tudo como um sopro passageiro, e viveram de acordo com isso, e o Senhor os provou muito, e os seus espíritos foram achados puros para que bendissessem o Seu nome."
+     },
+     {
+      "n": 10,
+      "t": "E todas as bênçãos destinadas a eles relatei nos livros. E Ele lhes atribuiu a sua recompensa, porque foram achados como os que amaram o céu mais do que a sua vida no mundo, e ainda que tenham sido pisados por homens maus, e experimentado abuso e injúria deles e sido envergonhados, contudo Me bendisseram."
+     },
+     {
+      "n": 11,
+      "t": "E agora convocarei os espíritos dos bons que pertencem à geração da luz, e transformarei os que nasceram em trevas, que na carne não foram recompensados com tal honra como a sua fidelidade merecia."
+     },
+     {
+      "n": 12,
+      "t": "E trarei em luz brilhante os que amaram o Meu santo nome, e assentarei cada um no trono da sua honra."
+     },
+     {
+      "n": 13,
+      "t": "E serão resplandecentes por tempos sem número; porque a justiça é o juízo de Deus; porque aos fiéis Ele dará fidelidade na habitação de caminhos retos."
+     },
+     {
+      "n": 14,
+      "t": "E verão os que nasceram em trevas conduzidos às trevas, enquanto os justos serão resplandecentes."
+     },
+     {
+      "n": 15,
+      "t": "E os pecadores clamarão em alta voz e os verão resplandecentes, e eles, na verdade, irão para onde dias e estações lhes são prescritos.’ IMPRESSO NA GRÃ-BRETANHA POR RICHARD CLAY AND COMPANY, LTD., BUNGAY, SUFFOLK. ● Notas do Transcritor: ○ Texto que estava em itálico está encerrado por sublinhados (itálico). ○ Texto que estava em negrito está encerrado por sinais de igual (=negrito=). ○ Texto que estava em sobrescrito é precedido por um sinal de acento circunflexo (^). Um único caractere em sobrescrito é simplesmente G^s; múltiplos caracteres em sobrescrito estão encerrados em chaves, como G^{s1}. ○ As notas de rodapé foram movidas para seguir os capítulos nos quais são referenciadas."
+     }
+    ]
    }
-  ],
-  "capitulosTraduzidos": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12,
-   13,
-   14,
-   15,
-   16,
-   17,
-   18,
-   19,
-   20,
-   21,
-   22,
-   23,
-   24,
-   25,
-   26,
-   27,
-   28,
-   29,
-   30
-  ],
-  "idioma": "pt",
-  "livro": "enoque"
- },
- "fonte": "Tradução nossa a partir de R. H. Charles, 1917 (domínio público) · tradução gerada por IA · não revisada",
- "versao": 1
+  ]
+ }
 }

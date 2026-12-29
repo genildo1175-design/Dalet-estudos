@@ -1,15 +1,18 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 let ok = 0;
 function afirmar(cond: boolean, msg: string) {
   if (!cond) throw new Error(`textos-antigos: ${msg}`);
   ok++;
 }
+const lerDados = (arquivo: string) =>
+  JSON.parse(readFileSync(new URL(`../public/dados/${arquivo}`, import.meta.url), 'utf8'));
+
 for (const [arquivo, caps, vers] of [
   ['enoque-v1.json', 108, 920],
   ['jasar-v1.json', 91, 3910],
 ] as const) {
-  const env = JSON.parse(readFileSync(new URL(`../public/dados/${arquivo}`, import.meta.url), 'utf8'));
+  const env = lerDados(arquivo);
   afirmar(env.versao === 1, `${arquivo} envelope v1`);
   afirmar(typeof env.fonte === 'string' && env.fonte.includes('domínio público'), `${arquivo} fonte`);
   const capitulos = env.dados.capitulos;
@@ -19,26 +22,69 @@ for (const [arquivo, caps, vers] of [
   afirmar(capitulos.every((c: any) => c.versiculos.every((v: any) => v.n >= 1 && typeof v.t === 'string' && v.t.length > 0)), `${arquivo} versículos íntegros`);
 }
 const view = readFileSync(new URL('../src/dalet/biblioteca/TextosAntigosView.tsx', import.meta.url), 'utf8');
-// Tradução do Enoque (lotes 1–10, 11–20 e 21–30): capítulos 1–30, versículo a
-// versículo contra o inglês integral, selo de IA não revisada.
-const envPt = JSON.parse(readFileSync(new URL('../public/dados/enoque-pt-v1.json', import.meta.url), 'utf8'));
-afirmar(envPt.versao === 1, 'enoque-pt envelope v1');
-afirmar(envPt.fonte.includes('tradução gerada por IA') && envPt.fonte.includes('não revisada'), 'enoque-pt selo');
-afirmar(envPt.dados.idioma === 'pt', 'enoque-pt idioma');
-const capsPt = envPt.dados.capitulos;
-afirmar(capsPt.length === 30 && capsPt.every((c: any, i: number) => c.capitulo === i + 1), 'enoque-pt capítulos 1–30');
-afirmar(JSON.stringify(envPt.dados.capitulosTraduzidos) === JSON.stringify(Array.from({ length: 30 }, (_, i) => i + 1)), 'enoque-pt cobertura declarada');
-const envEn = JSON.parse(readFileSync(new URL('../public/dados/enoque-v1.json', import.meta.url), 'utf8'));
-afirmar(capsPt.every((c: any, i: number) =>
-  JSON.stringify(c.versiculos.map((v: any) => v.n)) ===
-  JSON.stringify(envEn.dados.capitulos[i].versiculos.map((v: any) => v.n))), 'enoque-pt versículos correspondem ao inglês');
-afirmar(capsPt.reduce((s: number, c: any) => s + c.versiculos.length, 0) === 190, 'enoque-pt 190 versículos');
-afirmar(capsPt.every((c: any) => c.versiculos.every((v: any) => typeof v.t === 'string' && v.t.length > 0)), 'enoque-pt textos íntegros');
 
-for (const trecho of ['Fora do cânon', 'texto em inglês', 'obra medieval, Veneza 1625', 'carregarDadosServidor', 'enoque-v1.json', 'jasar-v1.json', 'enoque-pt-v1.json', 'Português', 'English', 'dalet-textos-antigos-idioma-v1', 'Tradução gerada por IA · não revisada', 'CAPITULOS_PT_ENOQUE = 30']) {
+// Português genérico dos dois livros: arquivo PT por livro, selo
+// de IA não revisada, capítulos declarados e versículo a
+// versículo contra o inglês integral. O Enoque PT já existe
+// (completo, 108 capítulos); o Jasar PT é validado do mesmo jeito quando
+// o arquivo entrar — a vista já o carrega e, sem ele, declara o
+// inglês na tela, sem prometer tradução que não está lá.
+function conferirPt(livro: string, arquivoPt: string, arquivoEn: string) {
+  const envPt = lerDados(arquivoPt);
+  afirmar(envPt.versao === 1, `${arquivoPt} envelope v1`);
+  afirmar(envPt.fonte.includes('tradução gerada por IA') && envPt.fonte.includes('não revisada'), `${arquivoPt} selo`);
+  afirmar(envPt.dados.livro === livro, `${arquivoPt} livro`);
+  afirmar(envPt.dados.idioma === 'pt', `${arquivoPt} idioma`);
+  const capsPt = envPt.dados.capitulos;
+  afirmar(capsPt.length > 0, `${arquivoPt} tem capítulos`);
+  afirmar(
+    JSON.stringify(envPt.dados.capitulosTraduzidos) ===
+      JSON.stringify(capsPt.map((c: any) => c.capitulo)),
+    `${arquivoPt} cobertura declarada`,
+  );
+  afirmar(
+    capsPt.every((c: any, i: number) => i === 0 || c.capitulo > capsPt[i - 1].capitulo),
+    `${arquivoPt} ordem`,
+  );
+  const envEn = lerDados(arquivoEn);
+  afirmar(capsPt.every((c: any) => {
+    const capEn = envEn.dados.capitulos.find((e: any) => e.capitulo === c.capitulo);
+    return capEn && JSON.stringify(c.versiculos.map((v: any) => v.n)) ===
+      JSON.stringify(capEn.versiculos.map((v: any) => v.n));
+  }), `${arquivoPt} versículos correspondem ao inglês`);
+  afirmar(capsPt.every((c: any) => c.versiculos.every((v: any) => typeof v.t === 'string' && v.t.length > 0)), `${arquivoPt} textos íntegros`);
+  return capsPt;
+}
+const capsPtEnoque = conferirPt('enoque', 'enoque-pt-v1.json', 'enoque-v1.json');
+afirmar(capsPtEnoque.length === 108 && capsPtEnoque.every((c: any, i: number) => c.capitulo === i + 1), 'enoque-pt capítulos 1–108');
+afirmar(capsPtEnoque.reduce((s: number, c: any) => s + c.versiculos.length, 0) === 920, 'enoque-pt 920 versículos');
+const jasarPtExiste = existsSync(new URL('../public/dados/jasar-pt-v1.json', import.meta.url));
+afirmar(jasarPtExiste, 'jasar-pt-v1.json existe');
+const capsPtJasar = conferirPt('jasar', 'jasar-pt-v1.json', 'jasar-v1.json');
+afirmar(capsPtJasar.length === 91 && capsPtJasar.every((c: any, i: number) => c.capitulo === i + 1), 'jasar-pt capítulos 1–91');
+afirmar(capsPtJasar.reduce((s: number, c: any) => s + c.versiculos.length, 0) === 3910, 'jasar-pt 3910 versículos');
+
+for (const trecho of [
+  // Selos honestos e ligação com os dados do servidor.
+  'Fora do cânon', 'obra medieval, Veneza 1625', 'carregarDadosServidor',
+  'enoque-v1.json', 'jasar-v1.json', 'enoque-pt-v1.json', 'jasar-pt-v1.json',
+  'arquivoPt', 'Tradução gerada por IA · não revisada',
+  'Este capítulo ainda está em inglês',
+  // Botão Português/English na lista e nas leituras, escolha salva.
+  'Português', 'English', 'dalet-textos-antigos-idioma-v1', 'BotoesIdioma',
+  // Cabeçalho padrão revista (barra escura fixa + kicker/manchete/filetes
+  // da peça única), nas páginas lista e leitura.
+  'SumarioRevista', 'rotulo="DALET | TEXTOS ANTIGOS"',
+  'titulo="DALET | TEXTOS ANTIGOS"', 'titulo={meta.titulo}',
+  // Celular sem rolar de lado.
+  'overflow-x-clip', 'grid-cols-1', 'min-w-0',
+]) {
   afirmar(view.includes(trecho), `selo/ligação: ${trecho}`);
 }
+// A vista não duplica a casca (topbar do sol / barra verde) nem o
+// contêiner padrão da Biblioteca que a hospeda.
+afirmar(!view.includes('max-w-[1440px]'), 'sem contêiner duplicado');
 const modulo = readFileSync(new URL('../src/dalet/modules/BibliotecaBiblicaModule.tsx', import.meta.url), 'utf8');
 afirmar(modulo.includes("a.id !== 'textos-antigos' || modo === 'estudo'"), 'aba só no Estudo');
 afirmar(modulo.includes("aba === 'textos-antigos' && modo === 'estudo'"), 'vista só no Estudo');
-console.log(`textos-antigos: ${ok} verificações verdes (Enoque 108/920, Jasar 91/3910, Enoque PT capítulos 1–30/190)`);
+console.log(`textos-antigos: ${ok} verificações verdes (Enoque 108/920, Jasar 91/3910, Enoque PT capítulos 1–108/920, Jasar PT ${jasarPtExiste ? `${capsPtJasar.length} capítulos` : 'ainda sem arquivo, inglês declarado'})`);
