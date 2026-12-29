@@ -142,7 +142,7 @@ check(
 check(
   'Nomes: nome clicado abre o verbete no painel, capítulo acompanha',
   painel('NomesPanel').includes('palavraClicada') &&
-    read('src/dalet/modules/DicionarioNomesModule.tsx').includes('reconhecerNomeNoTexto') &&
+    read('src/dalet/modules/DicionarioNomesModule.tsx').includes('reconhecerIdNomeNoTexto') &&
     painel('NomesPanel').includes('capituloAtual'),
 );
 check(

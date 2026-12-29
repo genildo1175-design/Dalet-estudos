@@ -17,12 +17,32 @@
 import { readFileSync } from 'node:fs';
 import {
   LETRAS_NOMES,
-  NOMES_AMOSTRA,
-  buscarNomes,
+  buscarNomes as buscarNomesBase,
+  carregarNomes,
   letraDoVerbete,
-  nomesNoTexto,
-  reconhecerNomeNoTexto,
+  nomesNoTexto as nomesNoTextoBase,
+  reconhecerNomeNoTexto as reconhecerNomeBase,
 } from '../src/dalet/nomes/nomesData';
+
+// Base no servidor (29 dez 2026): prova sem navegador lê o JSON público.
+const fetchOriginal = globalThis.fetch;
+globalThis.fetch = (async (entrada: string | URL | Request, init?: RequestInit) => {
+  const url = typeof entrada === 'string' ? entrada : entrada instanceof URL ? entrada.href : entrada.url;
+  if (url.startsWith('/dados/')) {
+    return new Response(readFileSync(`public${url}`, 'utf8'), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+  return fetchOriginal(entrada as never, init);
+}) as typeof fetch;
+const NOMES_AMOSTRA = await carregarNomes();
+const buscarNomes = (termo: string) => buscarNomesBase(termo, NOMES_AMOSTRA);
+const reconhecerNomeNoTexto = (palavra: string) =>
+  reconhecerNomeBase(palavra, NOMES_AMOSTRA);
+const nomesNoTexto = (
+  versiculos: readonly { number: number; text: string }[],
+) => nomesNoTextoBase(versiculos, NOMES_AMOSTRA);
 import { reconhecerIdNomeNoTexto } from '../src/dalet/nomes/nomesIndiceLeve';
 import { BIBLICAL_BOOKS } from '../src/dalet/core/biblicalBooks';
 

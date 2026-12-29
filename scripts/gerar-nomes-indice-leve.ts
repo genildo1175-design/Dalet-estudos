@@ -6,8 +6,14 @@
  * a base de Nomes mudar. A prova `check-nomes` confere a
  * equivalência verbete a verbete, então índice velho reprova.
  */
-import { writeFileSync } from 'node:fs';
-import { NOMES_AMOSTRA, normalizarNome } from '../src/dalet/nomes/nomesData';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { normalizarNome, type VerbeteNome } from '../src/dalet/nomes/nomesData';
+
+const NOMES_AMOSTRA = (
+  JSON.parse(readFileSync('public/dados/nomes-v1.json', 'utf8')) as {
+    dados: VerbeteNome[];
+  }
+).dados;
 
 const entradas = NOMES_AMOSTRA.map((verbete) => {
   const chave = normalizarNome(verbete.nomePt).replace(/ /g, '_');
@@ -33,7 +39,7 @@ const conteudo = `/**
  * regenerar com \`npx tsx scripts/gerar-nomes-indice-leve.ts\`).
  *
  * Só nome normalizado -> id do verbete (${NOMES_AMOSTRA.length} verbetes, cerca de
- * 17 KB; a base completa tem cerca de 712 KB no build). O Leitor
+ * 17 KB; a base completa mora no servidor, fora do JS). O Leitor
  * reconhece o toque com este índice, sem baixar a base inteira em
  * tempo ocioso; o verbete completo só baixa ao tocar num nome.
  * Entrada sem ':' tem id igual ao nome normalizado; '_' vale por
