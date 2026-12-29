@@ -384,6 +384,45 @@ async function audioComReserva(evento, url) {
   }
 }
 
+// Dados grandes em JSON versionado (/dados/*-vN.json, 29 dez
+// 2026): fora do JS, só baixam ao acionar a tela e a cópia fica
+// no aparelho para sem internet depois da primeira abertura.
+// Nome versionado nunca muda: guardado uma vez, não baixa de
+// novo. Fora do site oficial (pendrive antigo sem a pasta), a
+// reserva busca o mesmo arquivo no oficial e guarda a cópia.
+async function dadosComReserva(evento, url) {
+  const guardado = await caches.match(evento.request, { ignoreVary: true });
+  if (guardado) return guardado;
+  let resposta = null;
+  try {
+    resposta = await fetch(evento.request);
+  } catch {
+    resposta = null;
+  }
+  if (resposta?.ok) {
+    evento.waitUntil(guardar(CACHE_DADOS, evento.request, resposta, TETO_DADOS));
+    return resposta;
+  }
+  if (
+    self.location.origin !== SITE_OFICIAL &&
+    (!resposta || resposta.status === 404 || resposta.status === 410)
+  ) {
+    try {
+      const oficial = await fetch(`${SITE_OFICIAL}${url.pathname}${url.search}`, {
+        credentials: 'omit',
+      });
+      if (oficial.ok || oficial.type === 'opaque') {
+        evento.waitUntil(guardar(CACHE_DADOS, evento.request, oficial, TETO_DADOS));
+        return oficial;
+      }
+      return oficial;
+    } catch {
+      return resposta ?? new Response('', { status: 504 });
+    }
+  }
+  return resposta ?? new Response('', { status: 504 });
+}
+
 self.addEventListener('fetch', (evento) => {
   const pedido = evento.request;
   if (pedido.method !== 'GET') return;
@@ -437,6 +476,12 @@ self.addEventListener('fetch', (evento) => {
   }
 
   if (!mesmoSite) return;
+
+  // Dados grandes versionados: cópia no aparelho, reserva oficial.
+  if (/^\/dados\/[^/]+-v\d+\.json$/.test(url.pathname)) {
+    evento.respondWith(dadosComReserva(evento, url));
+    return;
+  }
 
   // Arquivos com nome de versão: uma vez guardados, não baixam de novo.
   if (url.pathname.startsWith('/assets/')) {
