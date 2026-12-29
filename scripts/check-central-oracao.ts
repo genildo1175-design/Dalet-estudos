@@ -177,6 +177,11 @@ check('texto privado não vai para IA/busca/servidor',
 check('Orar sobre isto no Devocional',
   (devocional.match(/Orar sobre isto/g) || []).length >= 2 &&
   devocional.includes('abrirCentralOracao'));
+check('cabeçalho no padrão revista (sumário escuro + manchete)',
+  modulo.includes('SumarioRevista') &&
+  modulo.includes('titulo="DALET | CENTRAL DE ORAÇÃO"') &&
+  modulo.includes('max-w-[1440px]') &&
+  !modulo.includes('linear-gradient(110deg,#12291B'));
 check('sem bastidores na tela',
   !modulo.includes('em breve') && !modulo.includes('lote 1') &&
   !modulo.includes('piloto'));
