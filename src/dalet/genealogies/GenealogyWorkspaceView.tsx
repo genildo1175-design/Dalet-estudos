@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import type { DaletDestino } from '../core/destinos';
 import { oneOf, usePersistedState } from '../core/usePersistedState';
 import { NavegacaoEditorialRevista } from '../components/NavegacaoEditorialRevista';
@@ -10,21 +10,67 @@ import {
   rolarParaPontoExatoRevista,
 } from '../components/retornoRevista';
 import { AlertCircle, GitFork, Search, ShieldCheck, X } from 'lucide-react';
-import { GenealogyPersonInspector } from './GenealogyPersonInspector';
-import { GenealogyTreeCanvas } from './GenealogyTreeCanvas';
 import {
   GenealogiasRevista,
   type CapituloGenealogias,
 } from './GenealogiasRevista';
-import { AdaoNoe } from './AdaoNoe';
-import { NoeAbraao } from './NoeAbraao';
-import { AbraaoPatriarcas } from './AbraaoPatriarcas';
-import { ReisIsraelJuda } from './ReisIsraelJuda';
-import { PosExilico } from './PosExilico';
-import { GenealogiaJesus } from './GenealogiaJesus';
-import { ProfeciasMessianicas } from './ProfeciasMessianicas';
-import { CuriosidadesGenealogicas } from './CuriosidadesGenealogicas';
-import { FechamentoGenealogias } from './FechamentoGenealogias';
+// Corte de peso lote 2: sumário e a publicação visível carregam
+// primeiro; cada publicação, a árvore, a ficha e o fechamento são
+// pedaços preguiçosos próprios, baixados só quando aparecem na
+// página. Nomes, visual, estado guardado e retorno exato intactos.
+const AdaoNoe = lazy(() =>
+  import('./AdaoNoe').then((m) => ({ default: m.AdaoNoe })),
+);
+const NoeAbraao = lazy(() =>
+  import('./NoeAbraao').then((m) => ({ default: m.NoeAbraao })),
+);
+const AbraaoPatriarcas = lazy(() =>
+  import('./AbraaoPatriarcas').then((m) => ({
+    default: m.AbraaoPatriarcas,
+  })),
+);
+const ReisIsraelJuda = lazy(() =>
+  import('./ReisIsraelJuda').then((m) => ({ default: m.ReisIsraelJuda })),
+);
+const PosExilico = lazy(() =>
+  import('./PosExilico').then((m) => ({ default: m.PosExilico })),
+);
+const GenealogiaJesus = lazy(() =>
+  import('./GenealogiaJesus').then((m) => ({ default: m.GenealogiaJesus })),
+);
+const ProfeciasMessianicas = lazy(() =>
+  import('./ProfeciasMessianicas').then((m) => ({
+    default: m.ProfeciasMessianicas,
+  })),
+);
+const CuriosidadesGenealogicas = lazy(() =>
+  import('./CuriosidadesGenealogicas').then((m) => ({
+    default: m.CuriosidadesGenealogicas,
+  })),
+);
+const GenealogyTreeCanvas = lazy(() =>
+  import('./GenealogyTreeCanvas').then((m) => ({
+    default: m.GenealogyTreeCanvas,
+  })),
+);
+const GenealogyPersonInspector = lazy(() =>
+  import('./GenealogyPersonInspector').then((m) => ({
+    default: m.GenealogyPersonInspector,
+  })),
+);
+const FechamentoGenealogias = lazy(() =>
+  import('./FechamentoGenealogias').then((m) => ({
+    default: m.FechamentoGenealogias,
+  })),
+);
+
+function CarregandoSecao() {
+  return (
+    <p className="py-10 text-center text-sm text-[#5C6458] dark:text-[#B5BDB6]">
+      Carregando…
+    </p>
+  );
+}
 import { GRUPOS_GENEALOGIAS, PERIODOS_GENEALOGIAS } from './fichasData';
 import { getPersonById } from './genealogyProvider';
 import type {
@@ -109,11 +155,20 @@ function textoSalvo(
 }
 
 function irParaAncora(id: string) {
-  window.setTimeout(() => {
-    document
-      .getElementById(id)
-      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, 90);
+  // A publicação de destino pode ainda estar carregando sob
+  // demanda: espera a âncora existir (até ~3 s) antes de rolar,
+  // em vez de desistir na primeira tentativa.
+  let tentativas = 0;
+  const tentar = () => {
+    const alvo = document.getElementById(id);
+    if (alvo) {
+      alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    tentativas += 1;
+    if (tentativas < 33) window.setTimeout(tentar, 90);
+  };
+  window.setTimeout(tentar, 90);
 }
 
 /**
@@ -451,35 +506,51 @@ export function GenealogyWorkspaceView({
       />
 
       {publicacaoId === 'adao-noe' ? (
-        <AdaoNoe hostBridge={hostBridge} />
+        <Suspense fallback={<CarregandoSecao />}>
+          <AdaoNoe hostBridge={hostBridge} />
+        </Suspense>
       ) : null}
 
       {publicacaoId === 'noe-abraao' ? (
-        <NoeAbraao hostBridge={hostBridge} />
+        <Suspense fallback={<CarregandoSecao />}>
+          <NoeAbraao hostBridge={hostBridge} />
+        </Suspense>
       ) : null}
 
       {publicacaoId === 'abraao-patriarcas' ? (
-        <AbraaoPatriarcas hostBridge={hostBridge} />
+        <Suspense fallback={<CarregandoSecao />}>
+          <AbraaoPatriarcas hostBridge={hostBridge} />
+        </Suspense>
       ) : null}
 
       {publicacaoId === 'reis-israel-juda' ? (
-        <ReisIsraelJuda hostBridge={hostBridge} />
+        <Suspense fallback={<CarregandoSecao />}>
+          <ReisIsraelJuda hostBridge={hostBridge} />
+        </Suspense>
       ) : null}
 
       {publicacaoId === 'pos-exilico' ? (
-        <PosExilico hostBridge={hostBridge} />
+        <Suspense fallback={<CarregandoSecao />}>
+          <PosExilico hostBridge={hostBridge} />
+        </Suspense>
       ) : null}
 
       {publicacaoId === 'genealogia-jesus' ? (
-        <GenealogiaJesus hostBridge={hostBridge} />
+        <Suspense fallback={<CarregandoSecao />}>
+          <GenealogiaJesus hostBridge={hostBridge} />
+        </Suspense>
       ) : null}
 
       {publicacaoId === 'profecias-messianicas' ? (
-        <ProfeciasMessianicas hostBridge={hostBridge} />
+        <Suspense fallback={<CarregandoSecao />}>
+          <ProfeciasMessianicas hostBridge={hostBridge} />
+        </Suspense>
       ) : null}
 
       {publicacaoId === 'curiosidades' ? (
-        <CuriosidadesGenealogicas hostBridge={hostBridge} />
+        <Suspense fallback={<CarregandoSecao />}>
+          <CuriosidadesGenealogicas hostBridge={hostBridge} />
+        </Suspense>
       ) : null}
 
       <section
@@ -596,12 +667,14 @@ export function GenealogyWorkspaceView({
             Carregando genealogias…
           </div>
         ) : selectedPerson ? (
-          <GenealogyTreeCanvas
-            focalPerson={selectedPerson}
-            orientation={orientation}
-            onChangeOrientation={setOrientation}
-            onSelectPerson={handleSelectPerson}
-          />
+          <Suspense fallback={<CarregandoSecao />}>
+            <GenealogyTreeCanvas
+              focalPerson={selectedPerson}
+              orientation={orientation}
+              onChangeOrientation={setOrientation}
+              onSelectPerson={handleSelectPerson}
+            />
+          </Suspense>
         ) : (
           <div className="space-y-2 rounded-2xl border border-[#E6E4DC] bg-white p-8 text-center dark:border-[#323B36] dark:bg-[#1D2320]">
             <p className="font-serif text-xl text-[#1D2618] dark:text-[#F0EDE4]">
@@ -638,11 +711,13 @@ export function GenealogyWorkspaceView({
               <X className="h-5 w-5" />
             </button>
           </div>
-          <GenealogyPersonInspector
-            person={selectedPerson}
-            onSelectPerson={handleSelectPerson}
-            hostBridge={hostBridge}
-          />
+          <Suspense fallback={<CarregandoSecao />}>
+            <GenealogyPersonInspector
+              person={selectedPerson}
+              onSelectPerson={handleSelectPerson}
+              hostBridge={hostBridge}
+            />
+          </Suspense>
         </section>
       ) : null}
 
@@ -718,11 +793,13 @@ export function GenealogyWorkspaceView({
       )}
 
 
-      <FechamentoGenealogias
-        hostBridge={hostBridge}
-        publicacaoId={publicacaoId}
-        onIrParaSecao={irParaSecaoFechamento}
-      />
+      <Suspense fallback={<CarregandoSecao />}>
+        <FechamentoGenealogias
+          hostBridge={hostBridge}
+          publicacaoId={publicacaoId}
+          onIrParaSecao={irParaSecaoFechamento}
+        />
+      </Suspense>
     </div>
   );
 }
