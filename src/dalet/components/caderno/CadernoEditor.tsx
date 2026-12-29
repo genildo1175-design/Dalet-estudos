@@ -797,11 +797,11 @@ export default function CadernoEditor({
         </div>
       )}
 
-      {draft.tipo === 'oracao' && (
+      {(draft.tipo === 'oracao' || draft.tipo === 'testemunho') && (
         <label className="flex items-center gap-2 text-sm text-[var(--dalet-ink)]">
           <input type="checkbox" checked={Boolean(draft.extra.respondidoEm)}
             onChange={(e) => setExtra('respondidoEm', e.target.checked ? new Date().toISOString() : '')} />
-          Pedido respondido{draft.extra.respondidoEm
+          {draft.tipo === 'testemunho' ? 'Oração respondida' : 'Pedido respondido'}{draft.extra.respondidoEm
             ? ` em ${new Date(draft.extra.respondidoEm).toLocaleDateString('pt-BR')}` : ''}
         </label>
       )}
