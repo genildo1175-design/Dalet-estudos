@@ -1,6 +1,10 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 let n=0;const check=(nome:string,ok:boolean)=>{n++;if(!ok){console.error('FALHOU:',nome);process.exit(1);}};
-const mod=readFileSync('src/dalet/modules/SimbolismoTipologiaModule.tsx','utf8');
+// Corte de peso lote 2: o texto mora na casca + categorias
+// preguiçosas em symbolism/revista/; o check lê o conjunto.
+const mod=readFileSync('src/dalet/modules/SimbolismoTipologiaModule.tsx','utf8')
+ +readdirSync('src/dalet/symbolism/revista').filter((f)=>f.endsWith('.tsx')).sort()
+  .map((f)=>readFileSync('src/dalet/symbolism/revista/'+f,'utf8')).join('\n');
 const menu=readFileSync('src/dalet/core/navigationMenuData.ts','utf8');
 const retorno=readFileSync('src/dalet/components/retornoRevista.ts','utf8');
 check('revista com título',mod.includes('SIMBOLISMO E TIPOLOGIA BÍBLICA'));
