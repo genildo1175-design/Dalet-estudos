@@ -35,6 +35,7 @@ import {
   abrirMinhaLeitura,
   abrirPorId,
   type DaletDestino, abrirVersiculo } from '../core/destinos';
+import { useModoApp } from '../core/modoApp';
 import { EVENTO_COPIA_IMPORTADA } from '../minha-biblioteca/eventoCopiaImportada';
 import type { DaletModuleProps } from '../types/navigation';
 import { EmptyState, LoadingState } from '../ui';
@@ -98,6 +99,11 @@ const FavoritosView = lazy(() =>
     default: m.FavoritosView,
   })),
 );
+const TextosAntigosView = lazy(() =>
+  import('../biblioteca/TextosAntigosView').then((m) => ({
+    default: m.TextosAntigosView,
+  })),
+);
 const HistoricoView = lazy(() =>
   import('../minha-biblioteca/HistoricoView').then((m) => ({
     default: m.HistoricoView,
@@ -137,7 +143,8 @@ type AbaBiblioteca =
   | 'comentarios'
   | 'minha-leitura'
   | 'favoritos'
-  | 'historico';
+  | 'historico'
+  | 'textos-antigos';
 
 type RotaInterna =
   | { tipo: 'vitrine' }
@@ -152,11 +159,13 @@ const ABAS: Array<{ id: AbaBiblioteca; rotulo: string }> = [
   { id: 'minha-leitura', rotulo: 'Minha leitura' },
   { id: 'favoritos', rotulo: 'Favoritos' },
   { id: 'historico', rotulo: 'Histórico' },
+  { id: 'textos-antigos', rotulo: 'Textos antigos' },
 ];
 
 export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
   const { onNavigateModule, onSelectTool, initialDestino, destinoRequestNonce } =
     props;
+  const { modo } = useModoApp();
   const [aba, setAba] = useState<AbaBiblioteca>('ler');
   const [rota, setRota] = useState<RotaInterna>({ tipo: 'vitrine' });
   const [itens, setItens] = useState<BibliotecaItem[] | null>(null);
@@ -176,7 +185,7 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
   const itemPendenteRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (aba === 'livros' || aba === 'comentarios' || itens) return;
+    if (aba === 'livros' || aba === 'comentarios' || aba === 'textos-antigos' || itens) return;
     let vivo = true;
     carregarCatalogoBiblioteca()
       .then((catalogo) => {
@@ -257,6 +266,9 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
       setAba(initialDestino.tipo);
       setRota({ tipo: 'vitrine' });
       setProgresso(carregarProgressoBiblioteca());
+    } else if (initialDestino.tipo === 'leitura' && initialDestino.colecao === 'textos-antigos') {
+      setAba('textos-antigos');
+      setRota({ tipo: 'vitrine' });
     } else if (initialDestino.tipo === 'leitura' && initialDestino.colecao) {
       abrirColecao(initialDestino.colecao as BibliotecaColecaoId);
     } else if (initialDestino.tipo === 'leitura') {
@@ -385,6 +397,8 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
         return abrirFavoritos();
       case 'historico':
         return abrirHistorico();
+      case 'textos-antigos':
+        return abrirLeitura('textos-antigos');
     }
   };
   const trocarAba = (nova: AbaBiblioteca) => {
@@ -451,7 +465,7 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
       }`}
     >
       <header className="flex flex-col gap-4">
-        {aba === 'livros' || aba === 'comentarios' ? null : (
+        {aba === 'livros' || aba === 'comentarios' ? null : aba === 'textos-antigos' ? null : (
           <CabecalhoRevistaMinhaBiblioteca
             selo={
               minhaBiblioteca
@@ -471,7 +485,7 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
           aria-label="Seções da Biblioteca"
           className="mb-sumario order-first flex items-center gap-1 overflow-x-auto p-1.5"
         >
-          {ABAS.map((itemAba) => {
+          {ABAS.filter((a) => a.id !== 'textos-antigos' || modo === 'estudo').map((itemAba) => {
             const ativa = aba === itemAba.id;
             return (
               <button
@@ -492,7 +506,11 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
         </nav>
       </header>
 
-      {aba === 'livros' ? (
+      {aba === 'textos-antigos' && modo === 'estudo' ? (
+        <Suspense fallback={<CarregandoVista />}>
+          <TextosAntigosView />
+        </Suspense>
+      ) : aba === 'livros' ? (
         <Suspense fallback={<CarregandoVista />}>
           <LivrosBibliaView {...props} />
         </Suspense>

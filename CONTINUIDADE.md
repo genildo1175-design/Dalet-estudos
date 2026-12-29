@@ -10642,3 +10642,44 @@ lupas); fidelidade-perguntas 84, cerebro-respostas 87, modo 115,
 sem-bastidores verdes. Amostra folha de blocos
 `amostra-dalet-perguntas-diretas.jpg`. Não testado nos aparelhos
 de Genildo nem publicado.
+
+## Atualização 29 dez 2026 — Textos antigos: Enoque e Jasar (PUBLICADO)
+
+Pedido de Genildo: baixar os dois apócrifos de domínio público
+(Enoque e Jasar) e colocar na Biblioteca, arquivados no servidor.
+Autorização específica dele em 29 dez 2026 às 13:00 -03 para
+seguir na cópia nova (base `c4e77c7` conferida, igual à main
+remota). Preparado localmente e publicado com aprovação dele em 29 dez 2026 às 13:06 -03, deploy manual na Vercel.
+
+- Nova aba "Textos antigos" na Biblioteca, só no Modo Estudo
+  (não aparece no Simples), uma entrada, vista preguiçosa
+  `src/dalet/biblioteca/TextosAntigosView.tsx`, padrão revista
+  (manchete DALET | TEXTOS ANTIGOS, cartões com capa própria
+  960×544, leitura por capítulo com anterior/próximo, grade de
+  capítulos, celular sem rolar de lado, último capítulo guardado
+  neste aparelho).
+- Textos integrais no servidor: `public/dados/enoque-v1.json`
+  (108 capítulos, 920 versículos; R. H. Charles, 1917, Project
+  Gutenberg 77935, domínio público) e `public/dados/jasar-v1.json`
+  (91 capítulos, 3.910 versículos; Moses Samuel, 1840, CCEL,
+  domínio público). Só baixam ao abrir o livro (carregador
+  `dadosServidor`, cópia no aparelho depois da primeira abertura).
+- Selos curtos na tela: fora do cânon, texto em inglês e, no
+  Jasar, obra medieval impressa em Veneza em 1625 — não o Jasar
+  perdido de Josué 10:13 / 2 Samuel 1:18. Enoque citado em
+  Judas 14–15 declarado no cartão.
+- Limite honesto: textos em inglês; tradução completa para
+  português (cerca de 187 mil palavras) é etapa própria, lote a
+  lote, com selo "tradução gerada por IA · não revisada".
+- Prova nova `scripts/check-textos-antigos.ts` (20 verdes,
+  contagens e selos) ligada ao `check`; `check-tamanhos` passa a
+  exigir os dois JSON no build. JS total 10.147,1 KB, dentro do
+  teto de 11.060 KB sem subir teto.
+- `npm run check` inteiro para na cerca de fronteiras (21
+  violações pré-existentes de outras frentes, nenhuma desta
+  etapa). Rodando o restante: verdes, exceto falhas antigas já
+  na base (modo: registro com 41 módulos contra prova de 40;
+  anotacoes: tipos do Caderno; leitura: fontes sob demanda;
+  linha-tempo: capas -v2; ligacao-paineis: pré-carga ociosa
+  revogada). Não testado nos aparelhos de Genildo.
+- Publicado nesta etapa: texto + 2 JSON + 2 capas WebP, deploy manual na Vercel aguardando READY e alias principal; verificação ao vivo registrada no relatório da etapa. Não testado nos aparelhos de Genildo.
