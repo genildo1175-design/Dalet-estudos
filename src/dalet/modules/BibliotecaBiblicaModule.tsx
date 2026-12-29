@@ -1,16 +1,16 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { carregarLeituraBiblioteca } from '../biblioteca/bibliotecaAdaptadores';
-import { carregarCatalogoBiblioteca } from '../biblioteca/bibliotecaCatalogo';
+import {
+  Suspense,
+  lazy,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import {
   BibliotecaCapa,
   rotuloTemposItem,
 } from '../biblioteca/BibliotecaCapa';
-import {
-  BibliotecaColecaoView,
-  BibliotecaItemView,
-} from '../biblioteca/BibliotecaColecaoView';
-import { BibliotecaLeituraView } from '../biblioteca/BibliotecaLeituraView';
-import { BibliotecaLerView } from '../biblioteca/BibliotecaLerView';
 import {
   alternarFavoritoItem,
   carregarProgressoBiblioteca,
@@ -25,8 +25,6 @@ import {
   type BibliotecaItem,
   type BibliotecaReferencia,
 } from '../biblioteca/bibliotecaTipos';
-import { LivrosBibliaView } from '../biblioteca/LivrosBibliaView';
-import { ComentariosBibliotecaView } from '../biblioteca/ComentariosBibliotecaView';
 import {
   abrirComentarios,
   abrirFavoritos,
@@ -37,10 +35,7 @@ import {
   abrirMinhaLeitura,
   abrirPorId,
   type DaletDestino, abrirVersiculo } from '../core/destinos';
-import { FavoritosView } from '../minha-biblioteca/FavoritosView';
-import { HistoricoView } from '../minha-biblioteca/HistoricoView';
-import { MinhaLeituraView } from '../minha-biblioteca/MinhaLeituraView';
-import { EVENTO_COPIA_IMPORTADA } from '../minha-biblioteca/copiaSeguranca';
+import { EVENTO_COPIA_IMPORTADA } from '../minha-biblioteca/eventoCopiaImportada';
 import type { DaletModuleProps } from '../types/navigation';
 import { EmptyState, LoadingState } from '../ui';
 import { CabecalhoRevistaMinhaBiblioteca } from '../minha-biblioteca/MinhaBibliotecaRevista';
@@ -50,6 +45,84 @@ import imgRevistaHistorico from '../../assets/images/inicio-retome-marcacoes-v4.
 import '../biblioteca/biblioteca.css';
 import '../minha-biblioteca/minha-biblioteca-revista.css';
 import '../biblioteca/biblioteca-revista.css';
+
+/**
+ * Corte de peso, lote 2 (29 dez 2026): a casca (cabeçalho, abas,
+ * destinos, progresso e retorno) carrega com o módulo; cada vista
+ * — Ler, prateleira, ficha, leitura, Livros da Bíblia,
+ * Comentários, Minha leitura, Favoritos e Histórico — só carrega
+ * quando é acionada. Nenhuma vista muda de visual, função,
+ * persistência ou retorno: são os mesmos componentes, com as
+ * mesmas propriedades, montados no mesmo lugar. Os dados pesados
+ * seguem onde já estavam: classicCommentary só entra ao abrir
+ * Comentários no Modo Estudo e o texto completo de cada clássico
+ * (ex.: Murray) só ao abrir aquela leitura.
+ */
+const BibliotecaLerView = lazy(() =>
+  import('../biblioteca/BibliotecaLerView').then((m) => ({
+    default: m.BibliotecaLerView,
+  })),
+);
+const BibliotecaColecaoView = lazy(() =>
+  import('../biblioteca/BibliotecaColecaoView').then((m) => ({
+    default: m.BibliotecaColecaoView,
+  })),
+);
+const BibliotecaItemView = lazy(() =>
+  import('../biblioteca/BibliotecaColecaoView').then((m) => ({
+    default: m.BibliotecaItemView,
+  })),
+);
+const BibliotecaLeituraView = lazy(() =>
+  import('../biblioteca/BibliotecaLeituraView').then((m) => ({
+    default: m.BibliotecaLeituraView,
+  })),
+);
+const LivrosBibliaView = lazy(() =>
+  import('../biblioteca/LivrosBibliaView').then((m) => ({
+    default: m.LivrosBibliaView,
+  })),
+);
+const ComentariosBibliotecaView = lazy(() =>
+  import('../biblioteca/ComentariosBibliotecaView').then((m) => ({
+    default: m.ComentariosBibliotecaView,
+  })),
+);
+const MinhaLeituraView = lazy(() =>
+  import('../minha-biblioteca/MinhaLeituraView').then((m) => ({
+    default: m.MinhaLeituraView,
+  })),
+);
+const FavoritosView = lazy(() =>
+  import('../minha-biblioteca/FavoritosView').then((m) => ({
+    default: m.FavoritosView,
+  })),
+);
+const HistoricoView = lazy(() =>
+  import('../minha-biblioteca/HistoricoView').then((m) => ({
+    default: m.HistoricoView,
+  })),
+);
+
+// Catálogo e adaptadores de leitura também só entram quando uma
+// aba que os usa é acionada (Livros da Bíblia e Comentários não
+// pagam esse peso ao abrir direto nelas).
+function carregarCatalogoBiblioteca() {
+  return import('../biblioteca/bibliotecaCatalogo').then((m) =>
+    m.carregarCatalogoBiblioteca(),
+  );
+}
+function carregarLeituraBiblioteca(item: BibliotecaItem) {
+  return import('../biblioteca/bibliotecaAdaptadores').then((m) =>
+    m.carregarLeituraBiblioteca(item),
+  );
+}
+
+function CarregandoVista() {
+  return (
+    <LoadingState title="Abrindo a Biblioteca" description="Carregando…" />
+  );
+}
 
 /**
  * Biblioteca do Dalet (transformada em 14 dez 2026): uma casa só com
@@ -420,14 +493,19 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
       </header>
 
       {aba === 'livros' ? (
-        <LivrosBibliaView {...props} />
+        <Suspense fallback={<CarregandoVista />}>
+          <LivrosBibliaView {...props} />
+        </Suspense>
       ) : aba === 'comentarios' ? (
-        <ComentariosBibliotecaView
-          key={JSON.stringify(pedidoComentarios)}
-          props={props}
-          pedidoInicial={pedidoComentarios}
-        />
+        <Suspense fallback={<CarregandoVista />}>
+          <ComentariosBibliotecaView
+            key={JSON.stringify(pedidoComentarios)}
+            props={props}
+            pedidoInicial={pedidoComentarios}
+          />
+        </Suspense>
       ) : aba === 'favoritos' ? (
+        <Suspense fallback={<CarregandoVista />}>
         <FavoritosView
           titulosLeitura={Object.fromEntries(
             (itens ?? []).map((item) => [item.id, item.titulo]),
@@ -439,7 +517,9 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
           }}
           onNavigateModule={onNavigateModule}
         />
+        </Suspense>
       ) : aba === 'minha-leitura' ? (
+        <Suspense fallback={<CarregandoVista />}>
         <MinhaLeituraView
           onNavigateModule={onNavigateModule}
           leiturasBiblioteca={
@@ -499,7 +579,9 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
             )
           }
         />
+        </Suspense>
       ) : aba === 'historico' ? (
+        <Suspense fallback={<CarregandoVista />}>
         <HistoricoView
           titulosLeitura={Object.fromEntries(
             (itens ?? []).map((item) => [item.id, item.titulo]),
@@ -511,6 +593,7 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
           }}
           onNavigateModule={onNavigateModule}
         />
+        </Suspense>
       ) : erroCatalogo ? (
         <EmptyState
           title="Não foi possível abrir as prateleiras"
@@ -529,6 +612,7 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
           description="Carregando…"
         />
       ) : rota.tipo === 'colecao' ? (
+        <Suspense fallback={<CarregandoVista />}>
         <BibliotecaColecaoView
           colecaoId={rota.colecaoId}
           filtroInicial={rota.filtroInicial}
@@ -536,7 +620,9 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
           onVoltar={() => setRota({ tipo: 'vitrine' })}
           onAbrirItem={abrirItem}
         />
+        </Suspense>
       ) : rota.tipo === 'item' ? (
+        <Suspense fallback={<CarregandoVista />}>
         <BibliotecaItemView
           item={rota.item}
           progresso={progresso}
@@ -545,7 +631,9 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
           onLer={lerItem}
           onAlternarFavorito={aoAlternarFavorito}
         />
+        </Suspense>
       ) : rota.tipo === 'leitura' ? (
+        <Suspense fallback={<CarregandoVista />}>
         <BibliotecaLeituraView
           item={rota.item}
           progresso={progresso}
@@ -556,14 +644,17 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
           onVerFichaCompleta={rotuloFicha(rota.item) ? fichaCompleta : undefined}
           rotuloFichaCompleta={rotuloFicha(rota.item)}
         />
+        </Suspense>
       ) : (
-        <BibliotecaLerView
-          itens={itens}
-          progresso={progresso}
-          onAbrirColecao={abrirColecao}
-          onAbrirItem={abrirItem}
-          onContinuarItem={lerItem}
-        />
+        <Suspense fallback={<CarregandoVista />}>
+          <BibliotecaLerView
+            itens={itens}
+            progresso={progresso}
+            onAbrirColecao={abrirColecao}
+            onAbrirItem={abrirItem}
+            onContinuarItem={lerItem}
+          />
+        </Suspense>
       )}
     </div>
   );
