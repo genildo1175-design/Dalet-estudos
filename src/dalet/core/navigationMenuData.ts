@@ -72,6 +72,25 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
     ],
   },
   {
+    // Central de Oração (28 dez 2026, decisão de Genildo):
+    // categoria própria logo depois do Devocional, um toque
+    // direto, nos dois modos. Os registros moram no Caderno;
+    // aqui é só a porta, sem duplicar Anotações.
+    id: 'cat-central-oracao',
+    title: 'Central de Oração',
+    iconName: 'flame',
+    items: [
+      {
+        id: 'nav-central-oracao',
+        label: 'Central de Oração',
+        iconName: 'flame',
+        targetModuleId: 'central-oracao',
+        categoryLabel: 'Central de Oração',
+        description: 'Orar agora, pedidos, intercessão, diário, testemunhos e gratidão, só neste aparelho.',
+      },
+    ],
+  },
+  {
     // Correção de Genildo (25 dez 2026, print): o Centro de Estudos
     // é o menu principal no lugar de "Idiomas Originais". Hebraico,
     // Grego, Strong, léxicos, Morfologia, Sintaxe e Laboratório de

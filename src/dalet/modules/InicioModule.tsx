@@ -6,7 +6,7 @@ import {
 } from 'react';
 import {
   ArrowRight, BookMarked, BookOpen, Compass, Flame, Headphones,
-  ChevronLeft, ChevronRight, History, Languages, NotebookPen, Radio, Search, Sparkles, Star,
+  ChevronLeft, ChevronRight, History, Languages, NotebookPen, Radio, Search, Sparkles, Star, X,
 } from 'lucide-react';
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
 import { loadStudyNotes } from '../notes/studyNotesStore';
@@ -76,6 +76,7 @@ import imgDevocional from '../../assets/images/devocional/dev-capa-amanhecer-v1.
 const criarQuizBiblico = () => lazy(() => import('../components/QuizBiblico'));
 import { ligarRadio } from '../player/radioDalet';
 import { propsPrecarga } from '../ui/precargaModulo';
+import { booleanValue, usePersistedState } from '../core/usePersistedState';
 
 // História da Palavra de hoje sob demanda: só baixa ao tocar para
 // abrir (20 dez 2026); a inicial não paga o pedaço na abertura.
@@ -385,6 +386,11 @@ export default function InicioModule({
   const simples = modo === 'simples';
   const [homeTheme] = useDaletHomeTheme();
   const [searchQuery, setSearchQuery] = useState('');
+  // Card da Central de Oração (28 dez 2026): discreto e
+  // dispensável; dispensar persiste neste aparelho.
+  const [cardOracaoDispensado, setCardOracaoDispensado] = usePersistedState(
+    'dalet-inicio-card-oracao-dispensado-v1', false, booleanValue,
+  );
   // Celular estreito (21 dez 2026, print de Genildo): o exemplo
   // longo da busca cortava na tela; abaixo de 640px o exemplo é
   // curto e cabe inteiro. Na web o exemplo de sempre não muda.
@@ -686,6 +692,25 @@ export default function InicioModule({
             </span>
           </button>
         </section>
+
+        {/* Central de Oração na inicial (28 dez 2026): card
+            discreto e dispensável, nos dois modos, um toque abre.
+            Dispensar persiste; o menu continua sendo a porta. */}
+        {!cardOracaoDispensado && (
+          <section id="inicio-central-oracao" aria-label="Central de Oração" className="scroll-mt-28">
+            <div className="relative overflow-hidden rounded-[1.75rem] p-5 sm:p-6 text-white" style={{ background: 'linear-gradient(110deg,#12291B,#1E5B3A 60%,#8A5A12)' }}>
+              <button type="button" aria-label="Dispensar o card da Central de Oração" onClick={() => setCardOracaoDispensado(true)} className="absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/15 cursor-pointer">
+                <X className="h-5 w-5" />
+              </button>
+              <p className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-[#F2C94C]"><Flame className="h-[18px] w-[18px]" /> Central de Oração</p>
+              <p className="dalet-home-serif mt-2 text-[1.4rem] font-semibold leading-tight">Um momento com Deus, agora</p>
+              <p className="mt-1.5 max-w-xl text-[14px] text-white/90">Ore guiado pela Palavra, guarde seus pedidos e veja Deus responder — só neste aparelho.</p>
+              <button type="button" {...propsPrecarga('central-oracao')} onClick={() => onNavigateModule('central-oracao')} className={`${CLASSE_CTA} mt-4 text-[#173F1B]`}>
+                <Flame className="h-[18px] w-[18px]" /> Orar agora
+              </button>
+            </div>
+          </section>
+        )}
 
         {/* Estudos avançados + ferramentas: os balões vinho e roxo
             da imagem aprovada, logo depois de continuar/descobrir.

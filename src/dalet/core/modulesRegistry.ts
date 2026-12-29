@@ -65,6 +65,21 @@ export const DALET_MODULES: DaletModuleDefinition[] = [
     component: lazy(() => import('../modules/DevocionalModule')),
   },
   {
+    // Central de Oração (28 dez 2026, decisão de Genildo):
+    // módulo isolado e preguiçoso, nos dois modos, visão sobre
+    // o Caderno existente — sem base, editor ou histórico novos.
+    id: 'central-oracao',
+    label: 'DALET | CENTRAL DE ORAÇÃO',
+    shortLabel: 'Oração',
+    group: 'principal',
+    description: 'Orar agora, pedidos, intercessão, diário, testemunhos e gratidão — guardados só neste aparelho, ligados ao Devocional e ao Leitor por referência.',
+    iconName: 'flame',
+    supportsContextPanel: false,
+    modos: ['simples', 'estudo'],
+    defaultContextTitle: 'Central de Oração',
+    component: lazy(() => import('../modules/CentralOracaoModule')),
+  },
+  {
     id: 'comparador-traducoes',
     label: 'Comparador de Traduções',
     shortLabel: 'Traduções',

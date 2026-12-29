@@ -50,6 +50,7 @@ export type CadernoTipo =
   | 'favorito'
   | 'devocional'
   | 'oracao'
+  | 'testemunho'
   | 'culto'
   | 'gratidao'
   | 'memorizacao'
@@ -63,7 +64,7 @@ export type CadernoTipo =
   | 'quadro';
 
 export const CADERNO_TIPOS: readonly CadernoTipo[] = [
-  'anotacao', 'destaque', 'favorito', 'devocional', 'oracao', 'culto',
+  'anotacao', 'destaque', 'favorito', 'devocional', 'oracao', 'testemunho', 'culto',
   'gratidao', 'memorizacao', 'projeto', 'esboco', 'modelo', 'palavra',
   'citacao', 'bibliografia', 'evento', 'quadro',
 ];
@@ -74,6 +75,7 @@ export const CADERNO_TIPO_LABELS: Record<CadernoTipo, string> = {
   favorito: 'Favorito',
   devocional: 'Devocional',
   oracao: 'Pedido de oração',
+  testemunho: 'Testemunho de oração respondida',
   culto: 'Anotação do culto',
   gratidao: 'Gratidão',
   memorizacao: 'Memorização',
@@ -103,7 +105,7 @@ export function rotuloModelo(nome: string): string {
 
 /** Tipos do essencial (Modo Simples); o Estudo abre todos. */
 export const CADERNO_TIPOS_SIMPLES: readonly CadernoTipo[] = [
-  'anotacao', 'destaque', 'favorito', 'devocional', 'oracao', 'culto',
+  'anotacao', 'destaque', 'favorito', 'devocional', 'oracao', 'testemunho', 'culto',
   'gratidao', 'memorizacao',
 ];
 

@@ -15,6 +15,7 @@ export type ModuloRevista =
   | 'escatologia'
   | 'simbolismo-tipologia'
   | 'devocional'
+  | 'central-oracao'
   | 'dicionario-strong';
 
 export interface RetornoRevista {
@@ -62,6 +63,7 @@ export function lerRetornoRevista(): RetornoRevista | null {
         retorno.moduleId !== 'escatologia' &&
         retorno.moduleId !== 'simbolismo-tipologia' &&
         retorno.moduleId !== 'devocional' &&
+        retorno.moduleId !== 'central-oracao' &&
         retorno.moduleId !== 'dicionario-strong') ||
       typeof retorno.rotulo !== 'string' ||
       typeof retorno.scrollTop !== 'number' ||
