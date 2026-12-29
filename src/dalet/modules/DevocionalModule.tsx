@@ -1,7 +1,8 @@
 import { Children, isValidElement, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { DaletModuleProps } from '../types/navigation';
-import { abrirVersiculo } from '../core/destinos';
+import { abrirCentralOracao, abrirVersiculo } from '../core/destinos';
+import { propsPrecarga } from '../ui/precargaModulo';
 import { useModoApp } from '../core/modoApp';
 import { getBiblicalTextService } from '../services/biblicalTextService';
 import { NavegacaoEditorialRevista } from '../components/NavegacaoEditorialRevista';
@@ -905,13 +906,26 @@ function OracaoAplicacao({ oracao, aplicacao }: { oracao: string; aplicacao: str
     </div>
   </>;
 }
-export default function DevocionalModule({ onNavigateModule, onSelectTool }: DaletModuleProps) {
+export default function DevocionalModule({ onNavigateModule, onSelectTool, initialDestino, destinoRequestNonce }: DaletModuleProps) {
   const { modo } = useModoApp();
   const retornoTratado = useRef(false);
   const [progresso, setProgresso] = useState<Progresso>({ feitos: {}, planos: {} });
   const hoje = useMemo(diaDeHoje, []);
   const diaHoje = DIAS[hoje - 1];
   useEffect(() => { setProgresso(lerProgresso()); }, []);
+  // Destino por referência (Central de Oração e busca): abre na
+  // seção exata do dia, da guiada ou do plano, sem copiar conteúdo.
+  useEffect(() => {
+    if (initialDestino?.tipo !== 'devocional' || !initialDestino.ref) return;
+    const alvo = document.getElementById(initialDestino.ref.id);
+    if (alvo) {
+      const t = window.setTimeout(
+        () => alvo.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+        80,
+      );
+      return () => window.clearTimeout(t);
+    }
+  }, [initialDestino, destinoRequestNonce]);
   useEffect(() => {
     if (retornoTratado.current) return;
     retornoTratado.current = true;
@@ -982,6 +996,9 @@ export default function DevocionalModule({ onNavigateModule, onSelectTool }: Dal
       <p className="text-center">
         <button type="button" onClick={() => alternarFeito(dia)} aria-pressed={Boolean(progresso.feitos[dia.id])} className="cursor-pointer rounded-full border border-[var(--dalet-gold-700)] px-5 py-2 text-sm font-semibold text-[var(--dalet-gold-700)]">
           {progresso.feitos[dia.id] ? '✓ Devocional feito — tocar para desfazer' : 'Marcar devocional como feito'}
+        </button>{' '}
+        <button type="button" {...propsPrecarga('central-oracao')} onClick={() => onNavigateModule('central-oracao', abrirCentralOracao('pedidos', undefined, { tipo: 'dia', id: dia.id }))} className="cursor-pointer rounded-full bg-[#1E5B3A] px-5 py-2 text-sm font-semibold text-white">
+          Orar sobre isto
         </button>
       </p>
     </Secao>)}
@@ -995,6 +1012,11 @@ export default function DevocionalModule({ onNavigateModule, onSelectTool }: Dal
       {g.fonte ? <p className="text-center text-[13px] italic text-[var(--dalet-ink-muted)]">{g.fonte}</p> : null}
       <OracaoAplicacao oracao={g.oracao} aplicacao={g.aplicacao} />
       {modo === 'estudo' ? <Aprofundamento estudo={g.estudo} /> : null}
+      <p className="text-center">
+        <button type="button" {...propsPrecarga('central-oracao')} onClick={() => onNavigateModule('central-oracao', abrirCentralOracao('pedidos', undefined, { tipo: 'guiada', id: g.id }))} className="cursor-pointer rounded-full bg-[#1E5B3A] px-5 py-2 text-sm font-semibold text-white">
+          Orar sobre isto
+        </button>
+      </p>
     </Secao>)}
 
     <Secao id="dev-planos" etiqueta="PLANOS E TEMAS" titulo="Planos de leitura por tema">
