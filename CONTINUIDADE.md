@@ -10550,3 +10550,42 @@ Genildo determinou o padrão único das Genealogias (revista eletrônica: fundo 
 - Parte B Leitor: ReaderSheets (15.532), ChapterAudioBar (9.646) e ReaderWebSidebar (9.380) preguiçosos; folhas e barra de áudio montam ao abrir e ficam montados (fechamento intacto), lateral web entra com reserva de largura igual (64/224px); texto/controles essenciais primeiro, persistência/retorno/lupa intactos; Workspace não foi adiado (fallback remontaria a coluna do Leitor). Chunk do Leitor 185.637 → 153.660 bytes (−31.977). Teste logo após: tsc sem erro, modo 115, audio 44, velocidade 31, persistencia 27, build ok. `leitura` (check-leitura-aa) falha em "nenhuma fonte nova para baixar", efeito da frente de fontes sob demanda do lote 3 já na árvore, não desta parte.
 - Parte C cache de áudio no service worker (`public/sw.js`): áudio da casa no site oficial nunca entra inteiro no cache nem baixa de novo por trás (pedido direto, Range intacto, cache HTTP do navegador cuida da repetição); reserva do pendrive intacta (local primeiro, oficial com Range quando falta); teto em bytes — item acima de 2,5 MB não entra no cache, recursos até 64 MB e dados até 32 MB com saída dos mais antigos. Teste logo após: instalavel 54 verdes (nova guarda), audio 44, radio 24 faixas, sintaxe do sw conferida, build ok.
 - Limites: JS total segue acima do teto (invólucros lazy; ganho é no caminho inicial); fronteiras com violações pré-existentes de outras frentes, nenhuma nova do lote 4; sem internet, áudio que só estava no cache antigo não é mais guardado pelo trabalhador (Range já passava direto antes); não testado em navegador nem nos aparelhos de Genildo. Amostra `amostra-dalet-corte-lote4.jpg`.
+
+## Atualização 29 dez 2026 — dados grandes no servidor (PREPARADO, NÃO PUBLICADO)
+
+Ordem do dono: "mande para o servidor, eu quero aplicação rápida",
+leve sem quebrar, teste logo após cada parte. Preparação local em
+`dalet-publicar-ambientes`, sem SQL e sem banco novo: bases de
+leitura/busca viraram JSON estático versionado em `public/dados/`
+(cache imutável na Vercel), fora do JS, baixando só ao abrir a tela
+ou buscar, com cópia no aparelho (Cache Storage + service worker)
+para sem internet depois da primeira abertura e erro honesto se
+não houver cópia nem rede. Pen drive sem o arquivo busca o mesmo
+caminho no site oficial e guarda a cópia.
+
+Movidos neste lote: Nomes (2.396 verbetes,
+`dados/nomes-v1.json`, 860.645 bytes), Murray — Permanecer em
+Cristo (31 partes, `dados/murray-permanecer-v1.json`, 304.969
+bytes; fonte TS apagada) e Personagens (43 fichas,
+`dados/personagens-v1.json`, 117.617 bytes; rótulos leves ficam
+em TS). Carregador comum em `src/dalet/core/dadosServidor.ts`.
+
+JS total do build: 11.247.456 bytes (479 pedaços) →
+10.124.155 bytes (480 pedaços), abaixo do teto de 11.060.000 com
+folga de 935.845 bytes. Testes logo após cada parte e no fecho:
+tsc, nomes (2.396), biblioteca (1.886), fidelidade (84), cérebro
+(87), semântica (23), modo (115), sem-bastidores, arqueologia
+fases 1–6, velocidade (31) e tamanhos — verdes. Falhas antigas
+separadas: `ligacao-paineis` para na pré-carga ociosa antiga;
+`fronteiras` aponta violações já existentes na cópia (pré-carga,
+idiomas, Devocional, resposta direta) — nenhuma nova desta etapa.
+
+NÃO movidos neste lote, de propósito: comentários clássicos
+(352.269 bytes no JS; imports síncronos no Leitor e leitura no
+servidor da IA — exige desenho próprio cliente+servidor) e
+Arqueologia (152.411 bytes; muitos consumidores síncronos e
+derivados em nível de módulo — exige portão assíncrono amplo).
+Cada um é lote próprio com aprovação.
+
+Limites: nada publicado; cache offline, reserva do pen drive e
+velocidade real dependem de publicação e do olho dele no celular.

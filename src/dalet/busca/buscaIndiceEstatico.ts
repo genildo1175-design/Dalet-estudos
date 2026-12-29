@@ -262,7 +262,7 @@ async function montarIndice(complemento = false): Promise<IndiceEstatico> {
     import('../symbolism/symbolismData'),
     import('../tabernacle/tabernacleData'),
     import('../genealogies/genealogyData'),
-    complemento ? import('../nomes/nomesData') : Promise.resolve(null),
+    complemento ? import('../nomes/nomesData').then((m) => m.carregarNomes().catch(() => [])) : Promise.resolve(null),
     import('../services/quizService'),
     import('../registry/modulesRegistry'),
   ]);
@@ -811,7 +811,7 @@ async function montarIndice(complemento = false): Promise<IndiceEstatico> {
 
   registrar(
     'nomesBiblicos',
-    (nomesMod?.NOMES_AMOSTRA ?? []).map((verbete) =>
+    (nomesMod ?? []).map((verbete) =>
       montarItem({
         id: `assuntos:nome:${verbete.id}`,
         grupo: 'assuntos',

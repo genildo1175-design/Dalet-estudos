@@ -15,7 +15,7 @@ import {
 } from '../components/retornoRevista';
 import type { BibleTranslationId } from '../services/biblicalTextService';
 import type { DaletModuleProps } from '../types/navigation';
-import { reconhecerNomeNoTexto } from '../nomes/nomesData';
+import { reconhecerIdNomeNoTexto } from '../nomes/nomesIndiceLeve';
 
 /**
  * Adaptador fino do DALET | NOMES (lote 1, 21 dez 2026).
@@ -121,7 +121,7 @@ export default function DicionarioNomesModule({
   const nomeDaPalavra =
     initialDestino?.tipo === 'nome' || !palavraClicada
       ? null
-      : reconhecerNomeNoTexto(palavraClicada);
+      : reconhecerIdNomeNoTexto(palavraClicada);
   return (
     <>
       <NomesWorkspaceView
@@ -129,7 +129,7 @@ export default function DicionarioNomesModule({
         initialNomeId={
           initialDestino?.tipo === 'nome'
             ? initialDestino.id
-            : (nomeDaPalavra?.id ?? null)
+            : (nomeDaPalavra ?? null)
         }
         destinoRequestNonce={
           initialDestino?.tipo === 'nome'

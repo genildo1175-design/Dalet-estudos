@@ -21,7 +21,7 @@ const TETOS = [
   ['React (vendor)', /^vendor-react-[^.]+\.js$/, 240_000, 75_000],
   ['página inicial', /^InicioModule-[^.]+\.js$/, 60_000, 17_000],
   ['Leitor', /^LeituraBiblicaModule-[^.]+\.js$/, 205_000, 60_000],
-  ['base de Nomes (só no toque)', /^nomesData-[^.]+\.js$/, 760_000, 185_000],
+  ['carregador de Nomes (base no servidor)', /^nomesData-[^.]+\.js$/, 10_000, 4_000],
   ['comentários clássicos', /^classicCommentary-[^.]+\.js$/, 390_000, 135_000],
   ['CSS da entrada', /^index-[^.]+\.css$/, 265_000, 42_000],
 ];
@@ -135,6 +135,17 @@ const totalJs = js.reduce(
   (soma, nome) => soma + statSync(`dist/assets/${nome}`).size,
   0,
 );
+// Dados grandes no servidor (29 dez 2026): JSON versionado em
+// dist/dados, fora do JS, com cópia no aparelho depois de abrir.
+for (const nome of ['nomes-v1.json', 'murray-permanecer-v1.json', 'personagens-v1.json']) {
+  try {
+    const bruto = statSync(`dist/dados/${nome}`).size;
+    console.log(`ok      dados no servidor: ${kb(bruto)} dados/${nome}`);
+  } catch {
+    falhas += 1;
+    console.log(`ESTOUROU dados no servidor: faltou dist/dados/${nome}`);
+  }
+}
 const totalEstourou = totalJs > TETO_TOTAL_JS;
 if (totalEstourou) falhas += 1;
 console.log(

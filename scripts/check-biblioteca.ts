@@ -60,6 +60,20 @@ import {
   tabelaPovo,
 } from '../src/dalet/data/povoApresentacao.ts';
 
+// Dados grandes no servidor (29 dez 2026): nesta prova sem navegador,
+// /dados/*.json lê o arquivo público local, igual ao que a Vercel entrega.
+const fetchOriginal = globalThis.fetch;
+globalThis.fetch = (async (entrada: string | URL | Request, init?: RequestInit) => {
+  const url = typeof entrada === 'string' ? entrada : entrada instanceof URL ? entrada.href : entrada.url;
+  if (url.startsWith('/dados/')) {
+    return new Response(readFileSync(`public${url}`, 'utf8'), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+  return fetchOriginal(entrada as never, init);
+}) as typeof fetch;
+
 let verificacoes = 0;
 function afirmar(condicao: boolean, rotulo: string) {
   verificacoes += 1;
@@ -381,13 +395,14 @@ afirmar(
   // arquivos diferentes — nada de voltar à arte por categoria,
   // que repetia a mesma imagem em vários cartões.
   {
-    const fontePersonagens = readFileSync(
-      new URL('../src/dalet/characters/characterData.ts', import.meta.url),
-      'utf8',
-    );
-    const ids = [
-      ...fontePersonagens.matchAll(/^    id: '([^']+)',$/gm),
-    ].map((m) => m[1]);
+    const ids = (
+      JSON.parse(
+        readFileSync(
+          new URL('../public/dados/personagens-v1.json', import.meta.url),
+          'utf8',
+        ),
+      ) as { dados: { personagens: { id: string }[] } }
+    ).dados.personagens.map((pessoa) => pessoa.id);
     afirmar(ids.length === 43, `43 personagens no catálogo: ${ids.length}`);
     const arteIds = ids.map((id) => arteDaChave(`personagens:${id}`)?.id);
     afirmar(

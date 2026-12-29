@@ -1,9 +1,9 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { usePersistedState } from '../core/usePersistedState';
 import {
-  NOMES_AMOSTRA,
   ROTULO_TIPO_NOME,
+  carregarNomes,
   type ReferenciaNome,
   type VerbeteNome,
   type VinculoNome,
@@ -157,7 +157,26 @@ export function NomeVerbeteSheet({
   hostBridge: NomesHostBridge;
   onFechar: () => void;
 }) {
-  const verbete = NOMES_AMOSTRA.find((item) => item.id === nomeId) ?? null;
+  const [verbete, setVerbete] = useState<VerbeteNome | null>(null);
+  const [estado, setEstado] = useState<'carregando' | 'pronto' | 'erro'>(
+    'carregando',
+  );
+  useEffect(() => {
+    let vivo = true;
+    setEstado('carregando');
+    carregarNomes()
+      .then((verbetes) => {
+        if (!vivo) return;
+        setVerbete(verbetes.find((item) => item.id === nomeId) ?? null);
+        setEstado('pronto');
+      })
+      .catch(() => {
+        if (vivo) setEstado('erro');
+      });
+    return () => {
+      vivo = false;
+    };
+  }, [nomeId]);
   const fecharRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -169,14 +188,14 @@ export function NomeVerbeteSheet({
     return () => window.removeEventListener('keydown', aoTeclar);
   }, [onFechar]);
 
-  if (!verbete) return null;
+  if (estado === 'pronto' && !verbete) return null;
 
   return (
     <div
       className="fixed inset-0 z-[140] flex items-end justify-center bg-black/50 sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
-      aria-label={`Dicionário de nomes: ${verbete.nomePt}`}
+      aria-label={verbete ? `Dicionário de nomes: ${verbete.nomePt}` : 'Dicionário de nomes'}
       data-dalet-bottom-sheet
       onClick={onFechar}
     >
@@ -198,7 +217,15 @@ export function NomeVerbeteSheet({
             <X size={19} />
           </button>
         </div>
-        <VerbeteNomeCompleto verbete={verbete} hostBridge={hostBridge} />
+        {verbete ? (
+          <VerbeteNomeCompleto verbete={verbete} hostBridge={hostBridge} />
+        ) : (
+          <p className="px-2 py-8 text-center text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
+            {estado === 'erro'
+              ? 'Não foi possível carregar este verbete agora. Confira a internet e toque no nome de novo.'
+              : 'Carregando o verbete…'}
+          </p>
+        )}
       </div>
     </div>
   );

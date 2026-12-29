@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { usePersistedState } from '../core/usePersistedState';
-import { NOMES_AMOSTRA, nomesNoTexto } from './nomesData';
+import { nomesNoTexto, type VerbeteNome } from './nomesData';
 
 /**
  * Nomes do capítulo aberto (ligação do DALET | NOMES com o
@@ -33,6 +33,7 @@ const MAXIMO_VERSICULOS_NO_NOME = 6;
 export function NomesNoCapitulo({
   rotuloCapitulo,
   versiculos,
+  verbetes,
   erro = false,
   versiculoFoco,
   onAbrirVerbete,
@@ -42,6 +43,8 @@ export function NomesNoCapitulo({
   rotuloCapitulo: string;
   /** Versículos já carregados; null enquanto o capítulo carrega. */
   versiculos: readonly { number: number; text: string }[] | null;
+  /** Base completa já carregada do servidor; null enquanto baixa. */
+  verbetes: readonly VerbeteNome[] | null;
   erro?: boolean;
   versiculoFoco?: number | null;
   onAbrirVerbete: (nomeId: string) => void;
@@ -53,8 +56,8 @@ export function NomesNoCapitulo({
     (raw) => (typeof raw === 'boolean' ? raw : undefined),
   );
   const nomes = useMemo(
-    () => (versiculos ? nomesNoTexto(versiculos) : []),
-    [versiculos],
+    () => (versiculos && verbetes ? nomesNoTexto(versiculos, verbetes) : []),
+    [versiculos, verbetes],
   );
 
   return (
@@ -75,7 +78,7 @@ export function NomesNoCapitulo({
           </span>
         </span>
         <span className="flex shrink-0 items-center gap-1.5 text-xs font-bold text-[#8A6D2F] dark:text-[#DFB85C]">
-          {versiculos
+          {versiculos && verbetes
             ? 'abrir'
             : erro
               ? 'não carregou'
@@ -85,7 +88,7 @@ export function NomesNoCapitulo({
       </button>
 
       {aberto ? (
-        versiculos === null ? (
+        versiculos === null || !verbetes ? (
           <p className="pb-1.5 text-sm text-[var(--dalet-ink-muted)]">
             {erro
               ? 'Não foi possível carregar o capítulo para procurar os nomes. O dicionário abaixo continua valendo.'
