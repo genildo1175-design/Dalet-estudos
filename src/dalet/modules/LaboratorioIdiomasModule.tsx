@@ -1,11 +1,23 @@
-import { useMemo, useState } from 'react';
+import { Suspense, lazy, useMemo, useState } from 'react';
 import { LanguageItemDetailView } from '../components/LanguageItemDetailView';
 import { falarPronuncia } from '../components/pronuncia';
-import { HistoriaEscritaSection } from './HistoriaEscritaSection';
-import { HebraicoAcademicoSection } from './HebraicoAcademicoSection';
-import { GregoAcademicoSection } from './GregoAcademicoSection';
-import { AramaicoBiblicoSection } from './AramaicoBiblicoSection';
-import { LatimCruzSection } from './LatimCruzSection';
+// Corte de peso lote 1: cada aba acadêmica é um pedaço preguiçoso próprio.
+// Abrir uma aba baixa só ela; as outras não entram no caminho inicial.
+const HistoriaEscritaSection = lazy(() =>
+  import('./HistoriaEscritaSection').then((m) => ({ default: m.HistoriaEscritaSection })),
+);
+const HebraicoAcademicoSection = lazy(() =>
+  import('./HebraicoAcademicoSection').then((m) => ({ default: m.HebraicoAcademicoSection })),
+);
+const GregoAcademicoSection = lazy(() =>
+  import('./GregoAcademicoSection').then((m) => ({ default: m.GregoAcademicoSection })),
+);
+const AramaicoBiblicoSection = lazy(() =>
+  import('./AramaicoBiblicoSection').then((m) => ({ default: m.AramaicoBiblicoSection })),
+);
+const LatimCruzSection = lazy(() =>
+  import('./LatimCruzSection').then((m) => ({ default: m.LatimCruzSection })),
+);
 import { oneOf, usePersistedState } from '../core/usePersistedState';
 import {
   GREEK_ALPHABET,
@@ -963,6 +975,7 @@ export default function LaboratorioIdiomasModule({
         </div>
       )}
 
+      <Suspense fallback={<p className="py-10 text-center text-sm text-[var(--dalet-ink-muted)]">Carregando…</p>}>
       {activeArea === 'hebraico-academico' && (
         <HebraicoAcademicoSection
           onAbrirStrong={() => onNavigateModule('dicionario-strong')}
@@ -992,6 +1005,7 @@ export default function LaboratorioIdiomasModule({
           onAbrirStrong={() => onNavigateModule('dicionario-strong')}
         />
       )}
+      </Suspense>
 
       <DaletBottomSheet
         isOpen={Boolean(selectedDetailItem)}
