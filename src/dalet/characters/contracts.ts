@@ -102,7 +102,7 @@ export interface CharacterPaginatedResult {
 export interface CharacterDataProvider {
   isSupabaseConfigured: () => boolean;
   queryCharacters: (params: CharacterQueryParams) => Promise<CharacterPaginatedResult>;
-  getCharacterById: (id: string) => BiblicalCharacterEntry | undefined;
+  getCharacterById: (id: string) => Promise<BiblicalCharacterEntry | undefined>;
 }
 
 export interface CharacterHostBridge {

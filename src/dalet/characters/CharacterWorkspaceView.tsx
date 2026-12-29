@@ -93,6 +93,15 @@ export function CharacterWorkspaceView({
           return res.items[0] ?? null;
         });
       })
+      .catch(() => {
+        if (!active) return;
+        setItems([]);
+        setTotal(0);
+        setTotalPages(1);
+        setNotice(
+          'Não foi possível carregar os personagens agora. Confira a internet e tente de novo.',
+        );
+      })
       .finally(() => {
         if (active) setLoading(false);
       });
@@ -115,11 +124,19 @@ export function CharacterWorkspaceView({
   };
 
   const handleSelectCharacterById = (id: string) => {
-    const target = provider.getCharacterById(id);
-    if (target) {
-      setSelectedCharacter(target);
-      setDossierOpen(true);
-    }
+    void provider
+      .getCharacterById(id)
+      .then((target) => {
+        if (target) {
+          setSelectedCharacter(target);
+          setDossierOpen(true);
+        }
+      })
+      .catch(() => {
+        setNotice(
+          'Não foi possível carregar esta ficha agora. Confira a internet e tente de novo.',
+        );
+      });
   };
 
   // Busca universal: `personagem:<id>` abre a ficha exata, limpando
@@ -127,14 +144,28 @@ export function CharacterWorkspaceView({
   useEffect(() => {
     if (initialDestino?.tipo !== 'personagem') return;
     const id = initialDestino.id;
-    const alvo = provider.getCharacterById(id);
-    if (!alvo) return;
-    buscaAlvoRef.current = id;
-    setSearchQuery('');
-    setCategory('todas');
-    setPage(1);
-    setSelectedCharacter(alvo);
-    setDossierOpen(true);
+    let vivo = true;
+    void provider
+      .getCharacterById(id)
+      .then((alvo) => {
+        if (!vivo || !alvo) return;
+        buscaAlvoRef.current = id;
+        setSearchQuery('');
+        setCategory('todas');
+        setPage(1);
+        setSelectedCharacter(alvo);
+        setDossierOpen(true);
+      })
+      .catch(() => {
+        if (vivo) {
+          setNotice(
+            'Não foi possível carregar esta ficha agora. Confira a internet e tente de novo.',
+          );
+        }
+      });
+    return () => {
+      vivo = false;
+    };
   }, [initialDestino, destinoRequestNonce, provider]);
 
   return (

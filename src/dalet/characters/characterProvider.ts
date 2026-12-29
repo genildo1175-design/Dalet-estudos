@@ -1,5 +1,5 @@
 import { dataPortal } from '../core/dataPortal';
-import { BIBLICAL_CHARACTERS } from './characterData';
+import { carregarPersonagens } from './characterData';
 import type {
   BiblicalCharacterEntry,
   CharacterDataProvider,
@@ -15,16 +15,15 @@ function normalizeText(value: string): string {
     .trim();
 }
 
-const CHARACTER_MAP = new Map<string, BiblicalCharacterEntry>(
-  BIBLICAL_CHARACTERS.map((item) => [item.id, item]),
-);
-
 export function createCharacterProvider(): CharacterDataProvider {
   const queryCache = new Map<string, CharacterPaginatedResult>();
 
   const isSupabaseConfigured = () => dataPortal.isConfigured();
 
-  const getCharacterById = (id: string) => CHARACTER_MAP.get(id);
+  const getCharacterById = async (id: string) => {
+    const personagens = await carregarPersonagens();
+    return personagens.find((item) => item.id === id);
+  };
 
   const queryCharacters = async (
     params: CharacterQueryParams,
@@ -37,7 +36,8 @@ export function createCharacterProvider(): CharacterDataProvider {
 
     const query = normalizeText(params.searchQuery);
 
-    const filtered = BIBLICAL_CHARACTERS.filter((character) => {
+    const personagens = await carregarPersonagens();
+    const filtered = personagens.filter((character) => {
       if (
         params.category !== 'todas' &&
         !character.categories.includes(params.category)
