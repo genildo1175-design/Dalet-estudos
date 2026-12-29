@@ -12,7 +12,7 @@ import { abrirStrong, abrirVersiculo } from '../core/destinos';
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
 import { parseBibleReference } from '../services/advancedSearchService';
 import { parseStrongCode } from '../core/strongService';
-import { carregarIndiceEstatico } from './buscaIndiceEstatico';
+import { carregarIndiceComplementar, carregarIndiceEstatico } from './buscaIndiceEstatico';
 import { carregarIndiceLocal } from './buscaLocal';
 import { buscarStrong, buscarVersiculos } from './buscaRemota';
 import {
@@ -235,6 +235,20 @@ export async function buscarUniversal(
           chip,
         ),
       ];
+      opcoes.onProgresso?.(montar());
+      // Complemento pesado (subtítulos + nomes) entra depois, sem
+      // travar a abertura nem a primeira resposta. Resultado final igual.
+      try {
+        const { itens: complementares } = await carregarIndiceComplementar();
+        if (!signal.aborted) {
+          resultados = [
+            ...resultados,
+            ...buscarNoIndice(complementares.map(prepararItem), consultaNorm, palavras, chip),
+          ];
+        }
+      } catch {
+        fontes.indice = 'erro';
+      }
     } catch {
       fontes.indice = 'erro';
     }

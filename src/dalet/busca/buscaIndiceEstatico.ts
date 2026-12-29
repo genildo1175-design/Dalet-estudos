@@ -130,15 +130,22 @@ interface SubtituloSecao {
  * com tsx, por exemplo) a chamada lança e a guarda devolve vazio —
  * o restante do índice continua de pé, sem fingir subtítulo.
  */
-function carregarSubtitulos(): Array<{ bookId: string; subtitulo: SubtituloSecao }> {
-  let modulos: Record<string, unknown>;
+async function carregarSubtitulos(): Promise<Array<{ bookId: string; subtitulo: SubtituloSecao }>> {
+  // Corte lote 1: glob preguiçoso — os 66 JSON só baixam na primeira
+  // busca (complemento), nunca ao abrir a tela de busca.
+  let carregadores: Record<string, () => Promise<unknown>>;
   try {
-    modulos = import.meta.glob('../data/sectionHeadings/*.json', { eager: true });
+    carregadores = import.meta.glob('../data/sectionHeadings/*.json');
   } catch {
     return [];
   }
+  const entradas = await Promise.all(
+    Object.entries(carregadores).map(async ([caminho, carregar]) => {
+      try { return [caminho, await carregar()] as const; } catch { return [caminho, null] as const; }
+    }),
+  );
   const saida: Array<{ bookId: string; subtitulo: SubtituloSecao }> = [];
-  for (const [caminho, modulo] of Object.entries(modulos)) {
+  for (const [caminho, modulo] of entradas) {
     const bookId = caminho.match(/\/([^/]+)\.json$/)?.[1];
     if (!bookId) continue;
     const dados = (modulo as { default?: unknown })?.default ?? modulo;
@@ -219,7 +226,7 @@ function corpoPovo(povo: BiblicalCivilizationEntry): string {
 /* Montagem do índice                                                  */
 /* ------------------------------------------------------------------ */
 
-async function montarIndice(): Promise<IndiceEstatico> {
+async function montarIndice(complemento = false): Promise<IndiceEstatico> {
   const [
     livrosMod,
     introducoesMod,
@@ -255,7 +262,7 @@ async function montarIndice(): Promise<IndiceEstatico> {
     import('../symbolism/symbolismData'),
     import('../tabernacle/tabernacleData'),
     import('../genealogies/genealogyData'),
-    import('../nomes/nomesData'),
+    complemento ? import('../nomes/nomesData') : Promise.resolve(null),
     import('../services/quizService'),
     import('../registry/modulesRegistry'),
   ]);
@@ -307,7 +314,7 @@ async function montarIndice(): Promise<IndiceEstatico> {
 
   registrar(
     'subtitulos',
-    carregarSubtitulos().map(({ bookId, subtitulo }) => {
+    (complemento ? await carregarSubtitulos() : []).map(({ bookId, subtitulo }) => {
       const livro = livroPorId.get(bookId);
       const referencia = `${nomeLivro(bookId)} ${subtitulo.chapter}:${subtitulo.verse}`;
       return montarItem({
@@ -804,7 +811,7 @@ async function montarIndice(): Promise<IndiceEstatico> {
 
   registrar(
     'nomesBiblicos',
-    nomesMod.NOMES_AMOSTRA.map((verbete) =>
+    (nomesMod?.NOMES_AMOSTRA ?? []).map((verbete) =>
       montarItem({
         id: `assuntos:nome:${verbete.id}`,
         grupo: 'assuntos',
@@ -866,6 +873,19 @@ async function montarIndice(): Promise<IndiceEstatico> {
     ),
   );
 
+  if (complemento) {
+    const complementares = itens.filter(
+      (item) => item.resultado.id.startsWith('biblia:subtitulo:') || item.resultado.id.startsWith('assuntos:nome:'),
+    );
+    return {
+      itens: complementares,
+      contagens: {
+        subtitulos: contagens.subtitulos ?? 0,
+        nomesBiblicos: contagens.nomesBiblicos ?? 0,
+        total: complementares.length,
+      },
+    };
+  }
   contagens.total = itens.length;
   return { itens, contagens };
 }
@@ -1032,4 +1052,22 @@ export function carregarIndiceEstatico(): Promise<IndiceEstatico> {
     });
   }
   return cacheIndice;
+}
+
+let cacheComplemento: Promise<IndiceEstatico> | null = null;
+
+/**
+ * Complemento pesado do índice (subtítulos dos 66 livros + Dicionário
+ * de Nomes): baixa depois do núcleo, na primeira busca, e entra nos
+ * resultados de forma progressiva. Resultado final é o mesmo de antes;
+ * abrir a tela de busca não baixa nada disto.
+ */
+export function carregarIndiceComplementar(): Promise<IndiceEstatico> {
+  if (!cacheComplemento) {
+    cacheComplemento = montarIndice(true).catch((erro: unknown) => {
+      cacheComplemento = null;
+      throw erro;
+    });
+  }
+  return cacheComplemento;
 }
