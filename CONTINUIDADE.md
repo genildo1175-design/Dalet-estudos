@@ -10742,3 +10742,33 @@ Português/English e capítulos 1–10 publicados), cópia
   outras frentes, nenhuma desta etapa. Amostra folha de blocos
   `amostra-enoque-portugues-11-20-2026-12-29.html`. Não testado
   nos aparelhos de Genildo.
+
+## Atualização 29 dez 2026 — Enoque em português, capítulos 21–30 + botão na lista (PUBLICADO)
+
+Genildo mandou continuar a tradução do Enoque em 29 dez 2026 às
+17:58 -03. Base conferida: main remota em `df4e614` (capítulos
+11–20 publicados), aplicativo HTTP 200, cópia
+`~/workspace/dalet-textos-antigos-2026-12-29`. Preparado
+localmente e publicado com aprovação dele em 29 dez 2026 às 18:00 -03 (JSON em `bfbb4ff`, textos e deploy na mesma etapa). Correção do defeito relatado por ele às 18:05 -03: botão Português/English também na lista de Textos antigos e na leitura do Jasar (aviso curto de que ainda está em inglês), não só dentro do Enoque.
+
+- **Cobertura exata deste lote: capítulos 21–30, 60 versículos**
+  (cerca de 1.850 palavras em português), tradução nossa a
+  partir de R. H. Charles, 1917 (domínio público), selo na tela
+  "Tradução gerada por IA · não revisada", correspondência
+  versículo a versículo conferida contra o inglês integral
+  preservado em `enoque-v1.json` (inclusive as variantes de
+  manuscritos embutidas nos capítulos 22 e 27, como na fonte).
+- **Total em português: capítulos 1–30, 190 versículos.**
+  **Restam 78 capítulos / 730 versículos do Enoque** e o Jasar
+  inteiro (91 capítulos / 3.910 versículos) para lotes seguintes,
+  cada um com aprovação própria. Capítulo ainda sem tradução
+  abre no inglês, com aviso curto.
+- Arquivos exatos desta etapa (4): `public/dados/enoque-pt-v1.json`
+  (ampliado, só baixa ao abrir em português),
+  `src/dalet/biblioteca/TextosAntigosView.tsx`
+  (`CAPITULOS_PT_ENOQUE = 30`), `scripts/check-textos-antigos.ts`
+  (cobertura 1–30/190) e este registro. Sem `.env`, chaves,
+  prints ou binários novos.
+- Amostra folha de blocos declarada, não captura:
+  `amostra-enoque-portugues-21-30-2026-12-29.html`. Não testado
+  nos aparelhos de Genildo.

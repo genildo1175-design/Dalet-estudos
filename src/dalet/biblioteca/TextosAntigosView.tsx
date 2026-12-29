@@ -50,13 +50,26 @@ const CHAVE = 'dalet-textos-antigos-v1';
 const CHAVE_IDIOMA = 'dalet-textos-antigos-idioma-v1';
 type Idioma = 'pt' | 'en';
 /** Capítulos do Enoque já traduzidos (enoque-pt-v1.json). */
-const CAPITULOS_PT_ENOQUE = 20;
+const CAPITULOS_PT_ENOQUE = 30;
 
 function validarLivro(dados: unknown): dados is LivroAntigo {
   if (!dados || typeof dados !== 'object') return false;
   const d = dados as LivroAntigo;
   return typeof d.livro === 'string' && Array.isArray(d.capitulos) &&
     d.capitulos.every((c) => typeof c?.capitulo === 'number' && Array.isArray(c.versiculos));
+}
+
+function BotoesIdioma({ idioma, trocarIdioma }: { idioma: Idioma; trocarIdioma: (novo: Idioma) => void }) {
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Idioma do texto">
+      {([['pt', 'Português'], ['en', 'English']] as const).map(([valor, rotulo]) => (
+        <button key={valor} type="button" onClick={() => trocarIdioma(valor)} aria-pressed={idioma === valor}
+          className={`min-h-[48px] cursor-pointer rounded-full px-6 text-sm font-semibold ${idioma === valor ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]' : 'border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink)]'}`}>
+          {rotulo}
+        </button>
+      ))}
+    </div>
+  );
 }
 
 export function TextosAntigosView() {
@@ -121,6 +134,7 @@ export function TextosAntigosView() {
             Escritos antigos fora do cânon, para estudo e comparação — nunca no lugar das Escrituras.
           </p>
         </div>
+        <BotoesIdioma idioma={idioma} trocarIdioma={trocarIdioma} />
         <div className="grid gap-6 sm:grid-cols-2">
           {LIVROS.map((l) => (
             <button key={l.id} type="button" onClick={() => setAberto(l.id)}
@@ -156,16 +170,7 @@ export function TextosAntigosView() {
         </button>
       </div>
 
-      {meta.id === 'enoque' && (
-        <div className="flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Idioma do texto">
-          {([['pt', 'Português'], ['en', 'English']] as const).map(([valor, rotulo]) => (
-            <button key={valor} type="button" onClick={() => trocarIdioma(valor)} aria-pressed={idioma === valor}
-              className={`min-h-[48px] cursor-pointer rounded-full px-6 text-sm font-semibold ${idioma === valor ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]' : 'border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink)]'}`}>
-              {rotulo}
-            </button>
-          ))}
-        </div>
-      )}
+      <BotoesIdioma idioma={idioma} trocarIdioma={trocarIdioma} />
 
       <nav aria-label="Capítulos" className="flex flex-wrap justify-center gap-1.5">
         {Array.from({ length: meta.capitulos }, (_, i) => i + 1).map((n) => (
@@ -183,6 +188,11 @@ export function TextosAntigosView() {
       ) : (
         <article className="mx-auto max-w-3xl space-y-4 rounded-2xl bg-[var(--dalet-surface)] p-5 sm:p-8">
           <h3 className="text-center font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">Capítulo {capitulo}</h3>
+          {meta.id === 'jasar' && (
+            <p className="text-center text-xs font-semibold text-[var(--dalet-ink-muted)]">
+              {idioma === 'pt' ? 'Este livro ainda está em inglês · Moses Samuel, 1840' : 'Texto em inglês · Moses Samuel, 1840, domínio público'}
+            </p>
+          )}
           {meta.id === 'enoque' && (
             <p className="text-center text-xs font-semibold text-[var(--dalet-ink-muted)]">
               {emPortugues
