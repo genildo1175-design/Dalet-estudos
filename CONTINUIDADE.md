@@ -10708,3 +10708,37 @@ continuar começando pelo Enoque. Base conferida: main remota em
   `enoque-pt-v1.json` no build. Amostra folha de blocos
   `amostra-enoque-portugues-2026-12-29.html`. Não testado nos
   aparelhos de Genildo.
+
+## Atualização 29 dez 2026 — Enoque em português, capítulos 11–20 (PUBLICADO)
+
+Genildo mandou continuar a tradução do Enoque em 29 dez 2026 às
+17:28 -03. Base conferida: main remota em `a69ebb1` (botão
+Português/English e capítulos 1–10 publicados), cópia
+`~/workspace/dalet-textos-antigos-2026-12-29`. Preparado localmente e publicado com aprovação dele em 29 dez 2026 às 17:42 -03 (JSON em `19392b1`, textos e deploy na mesma etapa).
+
+- **Cobertura exata deste lote: capítulos 11–20, 81 versículos**
+  (cerca de 2.380 palavras em português), tradução nossa a
+  partir de R. H. Charles, 1917 (domínio público), selo na tela
+  "Tradução gerada por IA · não revisada", correspondência
+  versículo a versículo conferida contra o inglês integral
+  preservado em `enoque-v1.json` (inclusive a numeração interna
+  dos capítulos 12, 15 e 18, como na fonte).
+- **Total em português: capítulos 1–20, 130 versículos.**
+  **Restam 88 capítulos / 790 versículos do Enoque** e o Jasar
+  inteiro (91 capítulos / 3.910 versículos) para lotes seguintes,
+  cada um com aprovação própria. Capítulo ainda sem tradução
+  abre no inglês, com aviso curto.
+- Arquivos exatos desta etapa (4): `public/dados/enoque-pt-v1.json`
+  (ampliado, 35,9 KB, só baixa ao abrir em português),
+  `src/dalet/biblioteca/TextosAntigosView.tsx`
+  (`CAPITULOS_PT_ENOQUE = 20`), `scripts/check-textos-antigos.ts`
+  (cobertura 1–20/130) e este registro. Sem `.env`, chaves,
+  prints ou binários novos; `dist` removido.
+- Verificação: `check-textos-antigos` 34 verdes, `tsc` sem erro,
+  build ok, `check-tamanhos` dentro do teto (JS total
+  10.148,4 KB de 11.060 KB, sem subir teto), sem-bastidores e
+  biblioteca (1.886) verdes. `npm run check` inteiro para na
+  cerca de fronteiras com as 21 violações pré-existentes de
+  outras frentes, nenhuma desta etapa. Amostra folha de blocos
+  `amostra-enoque-portugues-11-20-2026-12-29.html`. Não testado
+  nos aparelhos de Genildo.

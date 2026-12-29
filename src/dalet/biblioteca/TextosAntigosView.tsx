@@ -50,7 +50,7 @@ const CHAVE = 'dalet-textos-antigos-v1';
 const CHAVE_IDIOMA = 'dalet-textos-antigos-idioma-v1';
 type Idioma = 'pt' | 'en';
 /** Capítulos do Enoque já traduzidos (enoque-pt-v1.json). */
-const CAPITULOS_PT_ENOQUE = 10;
+const CAPITULOS_PT_ENOQUE = 20;
 
 function validarLivro(dados: unknown): dados is LivroAntigo {
   if (!dados || typeof dados !== 'object') return false;
