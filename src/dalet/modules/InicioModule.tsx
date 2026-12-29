@@ -67,6 +67,7 @@ import imgRetomeMarcacoes from '../../assets/images/inicio-retome-marcacoes-v4.w
 import imgRetomeFavoritos from '../../assets/images/inicio-retome-favoritos-v4.webp';
 import imgOuvir from '../../assets/images/inicio-ouvir-radio-pregacao-podcast-v1.webp';
 import imgDevocional from '../../assets/images/devocional/dev-capa-amanhecer-v1.webp';
+import imgCentralOracao from '../../assets/images/central-oracao-banner.webp';
 
 // Quiz sob demanda: não baixa na abertura da inicial. Baixa em tempo
 // ocioso logo depois dela (ver efeito no componente), ou antes se o
@@ -698,16 +699,19 @@ export default function InicioModule({
             Dispensar persiste; o menu continua sendo a porta. */}
         {!cardOracaoDispensado && (
           <section id="inicio-central-oracao" aria-label="Central de Oração" className="scroll-mt-28">
-            <div className="relative overflow-hidden rounded-[1.75rem] p-5 sm:p-6 text-white" style={{ background: 'linear-gradient(110deg,#12291B,#1E5B3A 60%,#8A5A12)' }}>
-              <button type="button" aria-label="Dispensar o card da Central de Oração" onClick={() => setCardOracaoDispensado(true)} className="absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/15 cursor-pointer">
+            <div className="dalet-home-vivid-card relative flex min-h-[13rem] items-center overflow-hidden rounded-[1.75rem] p-5 text-white sm:min-h-[15rem] sm:p-8" style={{ background: 'linear-gradient(110deg,#12291B,#1E5B3A 60%,#8A5A12)' }}>
+              <CardArt art={{ src: imgCentralOracao }} sizes="100vw" opacity={1} posicao="72% center" veil="linear-gradient(90deg,rgba(8,24,14,.94),rgba(8,24,14,.55) 55%,transparent 88%)" />
+              <button type="button" aria-label="Dispensar o card da Central de Oração" onClick={() => setCardOracaoDispensado(true)} className="absolute right-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/35 cursor-pointer">
                 <X className="h-5 w-5" />
               </button>
-              <p className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-[#F2C94C]"><Flame className="h-[18px] w-[18px]" /> Central de Oração</p>
-              <p className="dalet-home-serif mt-2 text-[1.4rem] font-semibold leading-tight">Um momento com Deus, agora</p>
-              <p className="mt-1.5 max-w-xl text-[14px] text-white/90">Ore guiado pela Palavra, guarde seus pedidos e veja Deus responder — só neste aparelho.</p>
-              <button type="button" {...propsPrecarga('central-oracao')} onClick={() => onNavigateModule('central-oracao')} className={`${CLASSE_CTA} mt-4 text-[#173F1B]`}>
-                <Flame className="h-[18px] w-[18px]" /> Orar agora
-              </button>
+              <div className="relative block" style={SOMBRA_TEXTO}>
+                <p className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-[#F2C94C]"><Flame className="h-[18px] w-[18px]" /> Central de Oração</p>
+                <p className="dalet-home-serif mt-2 text-[1.65rem] font-semibold leading-tight sm:text-3xl">Um momento com Deus, agora</p>
+                <p className="mt-2 max-w-xl text-[14px] text-white/90">Ore guiado pela Palavra, guarde seus pedidos e veja Deus responder — só neste aparelho.</p>
+                <button type="button" {...propsPrecarga('central-oracao')} onClick={() => onNavigateModule('central-oracao')} className={`${CLASSE_CTA} mt-5 text-[#173F1B]`}>
+                  <Flame className="h-[18px] w-[18px]" /> Orar agora
+                </button>
+              </div>
             </div>
           </section>
         )}
