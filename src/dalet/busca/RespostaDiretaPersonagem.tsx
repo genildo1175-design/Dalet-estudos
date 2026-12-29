@@ -43,8 +43,9 @@ export function RespostaDiretaPersonagem({
       return;
     }
     void import('../characters/characterData').then(
-      async ({ BIBLICAL_CHARACTERS }) => {
-        const casado = casarPersonagem(nome, BIBLICAL_CHARACTERS);
+      async ({ carregarPersonagens }) => {
+        const personagens = await carregarPersonagens().catch(() => []);
+        const casado = casarPersonagem(nome, personagens);
         if (!vivo) return;
         setPersonagem(casado);
         if (casado) {
@@ -53,8 +54,9 @@ export function RespostaDiretaPersonagem({
         }
         // Reserva: Dicionário de Nomes, só nome de pessoa e só o que
         // o verbete traz (significado, nota, referências).
-        const { NOMES_AMOSTRA } = await import('../nomes/nomesData');
-        if (vivo) setVerbeteNome(casarNomePessoa(nome, NOMES_AMOSTRA));
+        const { carregarNomes } = await import('../nomes/nomesData');
+        const verbetes = await carregarNomes().catch(() => []);
+        if (vivo) setVerbeteNome(casarNomePessoa(nome, verbetes));
       },
     );
     return () => {
