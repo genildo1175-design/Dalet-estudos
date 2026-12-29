@@ -10,6 +10,7 @@
  * da posição de leitura (readerPersistenceService) e o fundo/tema é o
  * tema global do app (homeTheme).
  */
+import { garantirFonteLora, garantirFonteMono } from '../core/fontesSobDemanda';
 
 export type ReaderFontFamily =
   | 'classica'
@@ -314,6 +315,8 @@ export function readerFontFamilyStyle(
   const option =
     READER_HEADING_FONT_FAMILIES.find((item) => item.id === id) ??
     READER_FONT_FAMILIES[0];
+  if (option.id === 'confortavel') garantirFonteLora();
+  if (option.id === 'monoespacada') garantirFonteMono();
   return {
     fontFamily: option.fontFamily,
     letterSpacing: option.letterSpacing,
