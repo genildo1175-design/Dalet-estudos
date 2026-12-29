@@ -709,4 +709,12 @@ check(
   read('public/sw.js').includes('self.location.origin !== SITE_OFICIAL'),
 );
 
+check(
+  'áudio da casa nunca entra inteiro no cache e há teto em bytes',
+  read('public/sw.js').includes('ehAudioDaCasa(url)) return') &&
+    read('public/sw.js').includes('TETO_BYTES_ITEM') &&
+    read('public/sw.js').includes('TETO_BYTES_RECURSOS') &&
+    !read('public/sw.js').includes('ico|mp3|woff2'),
+);
+
 console.log(`\n${passed} verificações do instalável/sem internet passaram.`);
