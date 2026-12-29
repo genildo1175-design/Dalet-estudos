@@ -17,6 +17,16 @@
  * pesar o pacote inicial.
  */
 
+import {
+  abaCentralOracaoValida,
+  codificarRefDevocional,
+  decodificarRefDevocional,
+  type AbaCentralOracao,
+  type RefDevocional,
+} from './integracaoDevocionalOracao';
+
+export type { AbaCentralOracao, RefDevocional };
+
 export type DaletDestino =
   | { tipo: 'versiculo'; bookId: string; chapter: number; verse?: number; edition?: 'ARC' | 'CVC' }
   | { tipo: 'comentario'; authorId: string; bookId: string; chapter: number; verse?: number }
@@ -49,6 +59,8 @@ export type DaletDestino =
   | { tipo: 'pessoa'; id: string }
   | { tipo: 'comparacao'; id: string }
   | { tipo: 'nome'; id: string }
+  | { tipo: 'devocional'; ref?: RefDevocional }
+  | { tipo: 'central-oracao'; aba?: AbaCentralOracao; entradaId?: string; refDevocional?: RefDevocional }
   | { tipo: 'centro-palavra'; departamento: string; code?: string; original?: string; transliteration?: string; meaning?: string; bookId: string; bookName?: string; chapter: number; verse?: number };
 
 
@@ -149,6 +161,18 @@ export const abrirFavoritos = (): DaletDestino => ({ tipo: 'favoritos' });
 export const abrirHistorico = (): DaletDestino => ({ tipo: 'historico' });
 export const abrirAnotacoes = (): DaletDestino => ({ tipo: 'anotacoes' });
 export const abrirQuiz = (): DaletDestino => ({ tipo: 'quiz' });
+/** Devocional na seção exata, por referência (sem copiar conteúdo). */
+export const abrirDevocional = (ref?: RefDevocional): DaletDestino => ({
+  tipo: 'devocional',
+  ref,
+});
+/** Central de Oração na aba/registro exatos; `refDevocional` é a
+ *  origem de "Orar sobre isto" vindo do Devocional. */
+export const abrirCentralOracao = (
+  aba?: AbaCentralOracao,
+  entradaId?: string,
+  refDevocional?: RefDevocional,
+): DaletDestino => ({ tipo: 'central-oracao', aba, entradaId, refDevocional });
 
 const ID_TIPOS = [
   'personagem', 'povo', 'lugar', 'evento', 'artefato', 'entidade-arqueologica', 'festa',
@@ -189,6 +213,12 @@ export function encodeDestino(destino: DaletDestino | null | undefined): string 
     case 'historico': return 'historico';
     case 'anotacoes': return 'anotacoes';
     case 'quiz': return 'quiz';
+    case 'devocional':
+      return destino.ref
+        ? `devocional:${codificarRefDevocional(destino.ref)}`
+        : 'devocional';
+    case 'central-oracao':
+      return `central-oracao:${destino.aba ?? ''}:${encodeURIComponent(destino.entradaId ?? '')}:${destino.refDevocional ? codificarRefDevocional(destino.refDevocional) : ''}`;
     case 'cidade': return `cidade:${encodeURIComponent(destino.nome)}`;
     case 'autor': return `autor:${encodeURIComponent(destino.nome)}`;
     case 'mes': return `mes:${encodeURIComponent(destino.valor)}`;
@@ -227,6 +257,8 @@ export function decodeDestinoLegado(
   if (valor === 'historico') return abrirHistorico();
   if (valor === 'anotacoes') return abrirAnotacoes();
   if (valor === 'quiz') return abrirQuiz();
+  if (valor === 'devocional') return abrirDevocional();
+  if (valor === 'central-oracao') return abrirCentralOracao();
   const corte = valor.indexOf(':');
   if (corte <= 0) return null;
   const prefixo = valor.slice(0, corte);
@@ -282,6 +314,25 @@ export function decodeDestinoLegado(
     case 'q': {
       const termo = decodificar(resto).trim();
       return termo ? abrirBusca(termo) : null;
+    }
+    case 'devocional': {
+      const ref = decodificarRefDevocional(resto);
+      return ref ? abrirDevocional(ref) : null;
+    }
+    case 'central-oracao': {
+      const [abaBruta, entradaBruta, ...refPartes] = resto.split(':');
+      const aba = abaBruta ? abaCentralOracaoValida(abaBruta) : undefined;
+      if (abaBruta && !aba) return null;
+      const refTexto = refPartes.join(':');
+      const refDevocional = refTexto
+        ? decodificarRefDevocional(refTexto) ?? undefined
+        : undefined;
+      if (refTexto && !refDevocional) return null;
+      return abrirCentralOracao(
+        aba ?? undefined,
+        decodificar(entradaBruta ?? '') || undefined,
+        refDevocional,
+      );
     }
     case 'nota': return abrirNota(resto);
     case 'estudo': return abrirEstudoSalvo(resto);

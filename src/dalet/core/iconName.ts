@@ -22,6 +22,7 @@ export type DaletIconName =
   | 'history'
   | 'scroll'
   | 'star'
+  | 'flame'
   | 'library'
   | 'landmark'
   | 'users'
