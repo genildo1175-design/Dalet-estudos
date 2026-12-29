@@ -10589,3 +10589,56 @@ Cada um é lote próprio com aprovação.
 
 Limites: nada publicado; cache offline, reserva do pen drive e
 velocidade real dependem de publicação e do olho dele no celular.
+
+## Atualização 29 dez 2026 — respostas diretas de perguntas frequentes (PREPARADO, NÃO PUBLICADO)
+
+Relato de Genildo: pergunta na lupa não respondia ("qual o menor
+versículo da Bíblia?" sem resposta) e pergunta se existe livro em
+domínio público de perguntas e respostas bíblicas. Causa: a pergunta
+era reconhecida, mas a resposta dependia do botão/Enter do painel de
+IA; a resposta direta sem IA só cobria "quem foi X?"; na lupa do
+Leitor a frase inteira virava busca de concordância.
+
+Novo `src/dalet/busca/perguntasFrequentes.ts` (base curada pura) +
+`RespostaDiretaPergunta.tsx` (cartão preguiçoso, selo "Resposta
+direta · conteúdo do Dalet, sem IA", referências clicáveis ao
+versículo exato), ligado na busca universal (pergunta coberta não
+exige mais o painel de IA; explorar continua abaixo) e na lupa do
+Leitor (ocorrências pelo termo da resposta, não pela frase). Dois
+modos. Cobertura: menor/maior versículo, menor/maior capítulo,
+maior/menor livro, versículo do meio, quantos livros/capítulos/
+versículos (total, testamentos e por livro), quantos salmos,
+primeiro/último livro e versículo, quem escreveu a Bíblia e cada
+livro (fichas existentes), quantos autores (sem cravar), línguas
+originais e "onde está escrito" para frases frequentes.
+
+Números medidos em 29 dez 2026 na base ARC pública do Dalet
+(referências canônicas, sem duplicata): 31.104 versículos
+(AT 23.148; NT 7.956), 1.189 capítulos; menor versículo por
+palavras empate de 2 ("Não matarás" Êx 20:13/Dt 5:17, "Não
+furtarás", "Não adulterarás", "Jesus chorou" Jo 11:35), por
+caracteres "Não matarás" (12); maior Ester 8:9 (90 palavras);
+maior capítulo Salmo 119 (176), menor Salmo 117 (2); maior livro
+Salmos (150 capítulos, 2.461 versículos), menor 2 João (13);
+centro entre Salmo 102:27 e 102:28 nesta contagem. Critério e
+tradução declarados na tela. Achado de base para decisão dele, sem
+mexer: a tabela `verses` tem 1 linha "Test 1:1" e duplicatas de
+Gênesis 1:1 com redações diferentes (31.107 linhas; 31.104
+referências canônicas).
+
+Livro em domínio público pesquisado, nada copiado: Breve Catecismo
+de Westminster (1647, 107 perguntas doutrinárias, domínio público);
+"Children's Bread: A Bible Catechism" (Samuel B. Schieffelin, séc.
+XIX, Archive.org); "Questions and Answers for Catechetical
+Instruction" (1900, explicação do Catecismo Menor de Lutero).
+"4000 Questions and Answers on the Bible" NÃO serve: copyright
+1925/1932 renovado. Lote futuro possível: catecismo clássico em
+português próprio a partir do texto livre, com selo de tradição.
+
+Testes logo após: tsc sem erro; novo
+`scripts/check-perguntas-frequentes.ts` 44 verdes (consultas reais
+na lógica, números fechando com o catálogo, ligação nas duas
+lupas); fidelidade-perguntas 84, cerebro-respostas 87, modo 115,
+sem-bastidores verdes. Amostra folha de blocos
+`amostra-dalet-perguntas-diretas.jpg`. Não testado nos aparelhos
+de Genildo nem publicado.
