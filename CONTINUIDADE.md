@@ -10683,3 +10683,28 @@ remota). Preparado localmente e publicado com aprovação dele em 29 dez 2026 à
   linha-tempo: capas -v2; ligacao-paineis: pré-carga ociosa
   revogada). Não testado nos aparelhos de Genildo.
 - Publicado nesta etapa: texto + 2 JSON + 2 capas WebP, deploy manual na Vercel aguardando READY e alias principal; verificação ao vivo registrada no relatório da etapa. Não testado nos aparelhos de Genildo.
+
+## Atualização 29 dez 2026 — Enoque em português, lote inicial (PUBLICADO)
+
+Pedido de Genildo: onde está o botão de tradução; ele mandou
+continuar começando pelo Enoque. Base conferida: main remota em
+`0bc06e8`, aplicativo HTTP 200. Preparado localmente e publicado com aprovação dele em 29 dez 2026 às 15:14 -03, deploy manual na Vercel.
+
+- Alternância **Português / English** no topo da leitura do
+  Enoque (só Modo Estudo, como a aba), escolha guardada neste
+  aparelho (`dalet-textos-antigos-idioma-v1`, nasce em português).
+- Tradução nossa a partir de R. H. Charles, 1917 (domínio
+  público), arquivada no servidor em `public/dados/enoque-pt-v1.json`,
+  só baixa ao abrir em português, com selo na tela "Tradução
+  gerada por IA · não revisada".
+- **Cobertura exata deste lote: capítulos 1–10, 49 versículos**
+  (correspondência versículo a versículo conferida contra o
+  inglês integral, que segue preservado em `enoque-v1.json`).
+  Capítulo ainda sem tradução abre no inglês, com aviso curto.
+  **Restam 98 capítulos / 871 versículos do Enoque** e o Jasar
+  inteiro (91 capítulos / 3.910 versículos) para lotes seguintes.
+- Prova `check-textos-antigos` ampliada (34 verdes: cobertura,
+  selo, correspondência e alternância); `check-tamanhos` exige
+  `enoque-pt-v1.json` no build. Amostra folha de blocos
+  `amostra-enoque-portugues-2026-12-29.html`. Não testado nos
+  aparelhos de Genildo.

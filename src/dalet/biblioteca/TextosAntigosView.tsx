@@ -9,9 +9,13 @@ import capaJasar from '../../assets/images/textos-antigos-jasar-v1.webp';
  * no Modo Estudo, fora do Leitor de 66 livros. O texto integral
  * mora no servidor (public/dados, JSON versionado) e só baixa ao
  * abrir o livro; a cópia fica no aparelho para ler sem internet
- * depois. Selos curtos declaram: fora do cânon, texto em inglês
- * (traduções clássicas em domínio público) e, no Jasar, obra
+ * depois. Selos curtos declaram: fora do cânon e, no Jasar, obra
  * medieval de 1625 — não o livro perdido citado na Bíblia.
+ * Enoque tem alternância Português/English (29 dez 2026): a
+ * tradução nossa a partir de Charles 1917 mora em
+ * enoque-pt-v1.json no servidor, com selo de IA não revisada;
+ * capítulo ainda sem tradução cai no inglês integral, declarado
+ * na tela. A escolha de idioma fica guardada neste aparelho.
  */
 
 interface VersiculoAntigo { n: number; t: string }
@@ -27,7 +31,7 @@ const LIVROS = [
     capitulos: 108,
     resumo:
       'Visões, juízo e os Vigilantes. Citado em Judas 14–15; não faz parte do cânon.',
-    selo: 'Fora do cânon · texto em inglês · R. H. Charles, 1917, domínio público',
+    selo: 'Fora do cânon · português e inglês · R. H. Charles, 1917, domínio público',
   },
   {
     id: 'jasar',
@@ -43,6 +47,10 @@ const LIVROS = [
 
 type LivroId = (typeof LIVROS)[number]['id'];
 const CHAVE = 'dalet-textos-antigos-v1';
+const CHAVE_IDIOMA = 'dalet-textos-antigos-idioma-v1';
+type Idioma = 'pt' | 'en';
+/** Capítulos do Enoque já traduzidos (enoque-pt-v1.json). */
+const CAPITULOS_PT_ENOQUE = 10;
 
 function validarLivro(dados: unknown): dados is LivroAntigo {
   if (!dados || typeof dados !== 'object') return false;
@@ -56,6 +64,16 @@ export function TextosAntigosView() {
   const [livro, setLivro] = useState<LivroAntigo | null>(null);
   const [capitulo, setCapitulo] = useState(1);
   const [erro, setErro] = useState(false);
+  const [idioma, setIdioma] = useState<Idioma>(() => {
+    try { return localStorage.getItem(CHAVE_IDIOMA) === 'en' ? 'en' : 'pt'; }
+    catch { return 'pt'; }
+  });
+  const [livroPt, setLivroPt] = useState<LivroAntigo | null>(null);
+
+  const trocarIdioma = (novo: Idioma) => {
+    setIdioma(novo);
+    try { localStorage.setItem(CHAVE_IDIOMA, novo); } catch { /* segue sem guardar */ }
+  };
 
   const meta = LIVROS.find((l) => l.id === aberto);
 
@@ -72,6 +90,15 @@ export function TextosAntigosView() {
       .catch(() => { if (vivo) setErro(true); });
     return () => { vivo = false; };
   }, [meta]);
+
+  useEffect(() => {
+    if (!meta || meta.id !== 'enoque' || idioma !== 'pt' || livroPt) return;
+    let vivo = true;
+    carregarDadosServidor('enoque-pt-v1.json', validarLivro)
+      .then((d) => { if (vivo) setLivroPt(d); })
+      .catch(() => { /* sem a tradução, o capítulo cai no inglês declarado */ });
+    return () => { vivo = false; };
+  }, [meta, idioma, livroPt]);
 
   const irCapitulo = (n: number) => {
     if (!meta) return;
@@ -111,7 +138,12 @@ export function TextosAntigosView() {
     );
   }
 
-  const cap = livro?.capitulos.find((c) => c.capitulo === capitulo);
+  const capEn = livro?.capitulos.find((c) => c.capitulo === capitulo);
+  const capPt = meta.id === 'enoque' && idioma === 'pt'
+    ? livroPt?.capitulos.find((c) => c.capitulo === capitulo)
+    : undefined;
+  const cap = capPt ?? capEn;
+  const emPortugues = Boolean(capPt);
   return (
     <section aria-label={meta.titulo} className="min-w-0 space-y-5">
       <img src={meta.capa} alt="" className="aspect-[16/9] w-full rounded-2xl object-cover" />
@@ -123,6 +155,17 @@ export function TextosAntigosView() {
           ← Textos antigos
         </button>
       </div>
+
+      {meta.id === 'enoque' && (
+        <div className="flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Idioma do texto">
+          {([['pt', 'Português'], ['en', 'English']] as const).map(([valor, rotulo]) => (
+            <button key={valor} type="button" onClick={() => trocarIdioma(valor)} aria-pressed={idioma === valor}
+              className={`min-h-[48px] cursor-pointer rounded-full px-6 text-sm font-semibold ${idioma === valor ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]' : 'border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink)]'}`}>
+              {rotulo}
+            </button>
+          ))}
+        </div>
+      )}
 
       <nav aria-label="Capítulos" className="flex flex-wrap justify-center gap-1.5">
         {Array.from({ length: meta.capitulos }, (_, i) => i + 1).map((n) => (
@@ -140,6 +183,17 @@ export function TextosAntigosView() {
       ) : (
         <article className="mx-auto max-w-3xl space-y-4 rounded-2xl bg-[var(--dalet-surface)] p-5 sm:p-8">
           <h3 className="text-center font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">Capítulo {capitulo}</h3>
+          {meta.id === 'enoque' && (
+            <p className="text-center text-xs font-semibold text-[var(--dalet-ink-muted)]">
+              {emPortugues
+                ? 'Tradução gerada por IA · não revisada · a partir de R. H. Charles, 1917'
+                : idioma === 'pt' && capitulo <= CAPITULOS_PT_ENOQUE
+                  ? 'Carregando a tradução…'
+                  : idioma === 'pt'
+                    ? 'Este capítulo ainda está em inglês · R. H. Charles, 1917'
+                  : 'Texto em inglês · R. H. Charles, 1917, domínio público'}
+            </p>
+          )}
           {cap?.versiculos.map((v) => (
             <p key={v.n} className="text-justify text-base leading-8 text-[var(--dalet-ink)]">
               <sup className="mr-1 text-xs font-bold text-[var(--dalet-gold-600)]">{v.n}</sup>{v.t}
