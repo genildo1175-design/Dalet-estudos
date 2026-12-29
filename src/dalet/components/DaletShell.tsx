@@ -11,19 +11,33 @@ import {
 import type { DaletNavToolItem } from '../navigation/navigationMenuData';
 import { DALET_MODULES, getDaletModuleById } from '../registry/modulesRegistry';
 import { booleanValue, usePersistedState } from '../core/usePersistedState';
+import { garantirFonteMono } from '../core/fontesSobDemanda';
 import type {
   DaletModuleId,
   DaletRecentStudy,
   DaletToolItem,
 } from '../types/navigation';
 import { CentralWorkspace } from './CentralWorkspace';
-import { ContextualPanel } from './ContextualPanel';
 import { parseBibleReference } from '../services/bibleReference';
 import { DaletBottomNav, type DaletBottomTabId } from './DaletBottomNav';
 import { DaletNavigationMenu } from './DaletNavigationMenu';
 import { WorkspaceHeader } from './WorkspaceHeader';
-import { ReaderMusic } from './ReaderMusic';
-import { RadioMiniPlayer } from '../player/RadioMiniPlayer';
+import { useRadioLigada } from '../player/useRadioLigada';
+import { useReaderMusic } from '../services/readerMusicService';
+
+// Peças fechadas da casca sob demanda (corte lote 3, 29 dez 2026):
+// painel contextual, música da leitura e miniplayer só baixam
+// quando acionados; uma vez abertos, ficam montados (persistência
+// e rádio tocando intactos).
+const ContextualPanel = lazy(() =>
+  import('./ContextualPanel').then((mod) => ({ default: mod.ContextualPanel })),
+);
+const ReaderMusic = lazy(() =>
+  import('./ReaderMusic').then((mod) => ({ default: mod.ReaderMusic })),
+);
+const RadioMiniPlayer = lazy(() =>
+  import('../player/RadioMiniPlayer').then((mod) => ({ default: mod.RadioMiniPlayer })),
+);
 // Folha do Descobrir sob demanda: ela arrasta os comentários clássicos
 // inteiros e as introduções dos livros, que só precisam carregar na
 // primeira abertura de uma passagem, nunca no pacote inicial.
@@ -79,6 +93,16 @@ export function DaletShell() {
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [contextPanelOpen, setContextPanelOpen] = useState(false);
+  const radioLigada = useRadioLigada();
+  const musicaLeitura = useReaderMusic();
+  const [painelJaAberto, setPainelJaAberto] = useState(false);
+  const [musicaJaAcionada, setMusicaJaAcionada] = useState(false);
+  const [radioJaLigada, setRadioJaLigada] = useState(false);
+  useEffect(() => { if (contextPanelOpen) setPainelJaAberto(true); }, [contextPanelOpen]);
+  useEffect(() => {
+    if (musicaLeitura.status !== 'idle' || musicaLeitura.panelOpen) setMusicaJaAcionada(true);
+  }, [musicaLeitura.status, musicaLeitura.panelOpen]);
+  useEffect(() => { if (radioLigada) setRadioJaLigada(true); }, [radioLigada]);
   const [selectedTool, setSelectedTool] = useState<DaletToolItem | null>(
     telaInicial?.selectedTool ?? null,
   );
@@ -120,6 +144,12 @@ export function DaletShell() {
   });
 
   const activeModule = getDaletModuleById(activeModuleId);
+
+  // JetBrains Mono sob demanda (corte lote 3): só telas de
+  // estudo/números usam mono; a inicial não pede essa fonte.
+  useEffect(() => {
+    if (activeModuleId !== 'inicio') garantirFonteMono();
+  }, [activeModuleId]);
 
   // Pilha de páginas para a seta de retorno (13 dez 2026), espelhada
   // no histórico do navegador: o voltar do navegador/Android volta
@@ -574,6 +604,8 @@ export function DaletShell() {
             </Suspense>
           ) : null}
 
+          {painelJaAberto && (
+          <Suspense fallback={null}>
           <ContextualPanel
             isOpen={
               contextPanelOpen &&
@@ -586,13 +618,21 @@ export function DaletShell() {
             selectedTool={selectedTool}
             onClearSelection={() => setSelectedTool(null)}
           />
+          </Suspense>
+          )}
         </div>
       </div>
 
       {/* Música da leitura no shell: continua entre telas. */}
-      <ReaderMusic />
+      {musicaJaAcionada && (
+        <Suspense fallback={null}><ReaderMusic /></Suspense>
+      )}
       {/* Rádio no canto: persiste entre telas até o usuário parar. */}
-      <RadioMiniPlayer aoAbrirRadio={() => handleNavigateModule('radio-dalet')} />
+      {radioJaLigada && (
+        <Suspense fallback={null}>
+          <RadioMiniPlayer aoAbrirRadio={() => handleNavigateModule('radio-dalet')} />
+        </Suspense>
+      )}
 
       <DaletBottomNav
         activeModuleId={activeModuleId}
