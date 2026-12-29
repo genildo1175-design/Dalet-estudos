@@ -1,4 +1,5 @@
 import { useCallback, useSyncExternalStore } from 'react';
+import { garantirFonteLora } from './fontesSobDemanda';
 
 /**
  * Aparência da letra do aplicativo inteiro (14 dez 2026, pedido de
@@ -98,6 +99,7 @@ function applyAppearanceToDocument(appearance: DaletAppearance): void {
     String(appearance.fontScalePercent / 100),
   );
   root.setAttribute('data-dalet-font-style', appearance.fontStyle);
+  if (appearance.fontStyle === 'confortavel') garantirFonteLora();
 }
 
 let currentAppearance: DaletAppearance = getStoredAppearance();
