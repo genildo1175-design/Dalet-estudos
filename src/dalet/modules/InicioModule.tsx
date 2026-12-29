@@ -83,6 +83,46 @@ import { booleanValue, usePersistedState } from '../core/usePersistedState';
 // abrir (20 dez 2026); a inicial não paga o pedaço na abertura.
 const DailyWordStory = lazy(() => import('../components/DailyWordStory'));
 
+// Cache curto da Inicial (corte lote 3, 29 dez 2026): versículo do
+// dia guardado por data+referência e vitrine Descobrir por 30 min,
+// para reabrir sem competir com a abertura. Dado velho nunca é
+// servido: fora da validade, busca de novo como antes.
+const CHAVE_VITRINE = 'dalet-inicio-vitrine-descobrir-v1';
+const VALIDADE_VITRINE_MS = 30 * 60_000;
+function lerVitrineGuardada(): DiscoverWord[] | null {
+  try {
+    const bruto = window.localStorage.getItem(CHAVE_VITRINE);
+    if (!bruto) return null;
+    const dados = JSON.parse(bruto) as { em?: number; palavras?: unknown };
+    if (!dados.em || Date.now() - dados.em > VALIDADE_VITRINE_MS) return null;
+    if (!Array.isArray(dados.palavras)) return null;
+    const palavras = dados.palavras.filter(
+      (w): w is DiscoverWord =>
+        !!w && typeof w === 'object'
+        && typeof (w as DiscoverWord).code === 'string'
+        && typeof (w as DiscoverWord).originalWord === 'string',
+    );
+    return palavras.length ? palavras : null;
+  } catch { return null; }
+}
+function guardarVitrine(palavras: DiscoverWord[]): void {
+  try {
+    window.localStorage.setItem(CHAVE_VITRINE, JSON.stringify({ em: Date.now(), palavras }));
+  } catch { /* sem espaço: segue sem cache */ }
+}
+function chavePalavraHoje(ref: string): string {
+  const hoje = new Date();
+  const data = `${hoje.getFullYear()}-${hoje.getMonth() + 1}-${hoje.getDate()}`;
+  return `dalet-palavra-hoje-v1:${data}:${ref}`;
+}
+function lerPalavraGuardada(ref: string): string | null {
+  try { return window.localStorage.getItem(chavePalavraHoje(ref)); } catch { return null; }
+}
+function guardarPalavra(ref: string, texto: string): void {
+  try { window.localStorage.setItem(chavePalavraHoje(ref), texto); } catch { /* segue sem cache */ }
+}
+
+
 /** Espaço do quiz antes/durante a baixa: mesma altura aproximada da
  *  tela de escolha de nível, para a página não pular (rem acompanha
  *  o Aa). `aguardando` é o estado honesto de quem ainda não começou
@@ -406,7 +446,7 @@ export default function InicioModule({
     consulta.addEventListener('change', aoMudar);
     return () => consulta.removeEventListener('change', aoMudar);
   }, []);
-  const [words, setWords] = useState<DiscoverWord[]>([]);
+  const [words, setWords] = useState<DiscoverWord[]>(() => lerVitrineGuardada() ?? []);
   const [wordsError, setWordsError] = useState(false);
   const [dailyText, setDailyText] = useState<string | null>(null);
   const [storyOpen, setStoryOpen] = useState(false);
@@ -457,15 +497,23 @@ export default function InicioModule({
 
   useEffect(() => {
     let alive = true;
-    if (!simples) {
+    if (!simples && !lerVitrineGuardada()) {
       fetchFeaturedDiscoverWords()
-        .then((w) => { if (alive) setWords(w); })
+        .then((w) => { guardarVitrine(w); if (alive) setWords(w); })
         .catch(() => { if (alive) setWordsError(true); });
     }
-    getBiblicalTextService()
-      .getVerse(daily.bookId, daily.chapter, daily.verse, 'ARC')
-      .then((v) => { if (alive && v) setDailyText(v.text); })
-      .catch(() => undefined);
+    const palavraGuardada = lerPalavraGuardada(dailyReference);
+    if (palavraGuardada) {
+      setDailyText(palavraGuardada);
+    } else {
+      getBiblicalTextService()
+        .getVerse(daily.bookId, daily.chapter, daily.verse, 'ARC')
+        .then((v) => {
+          if (v) guardarPalavra(dailyReference, v.text);
+          if (alive && v) setDailyText(v.text);
+        })
+        .catch(() => undefined);
+    }
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [simples]);
@@ -747,7 +795,7 @@ export default function InicioModule({
             biblioteca no padrão pintura clássica sóbria (20 dez 2026
             às 02:13), no lugar do códice aberto, para não repetir o
             livro dos balões vizinhos. */}
-        <section id="inicio-biblioteca" aria-label="Biblioteca" className="scroll-mt-28">
+        <section id="inicio-biblioteca" aria-label="Biblioteca" className="dalet-inicio-abaixo-dobra scroll-mt-28">
           <button type="button" {...propsPrecarga('biblioteca-biblica')} onClick={() => onNavigateModule('biblioteca-biblica', abrirLeitura())} className="dalet-home-vivid-card relative w-full overflow-hidden rounded-[1.75rem] p-5 sm:p-8 text-left text-white cursor-pointer" style={{ background: 'linear-gradient(100deg,#0B3A3A,#12524C 55%,#1B7A6B)' }}>
             <CardArt art={{ src: imgBiblioteca }} opacity={1} posicao="center 48%" veil="linear-gradient(90deg,rgba(6,42,40,0.70) 0%,rgba(10,66,60,0.34) 34%,rgba(10,66,60,0.02) 54%,rgba(10,66,60,0) 66%)" />
             <span className="relative block" style={SOMBRA_TEXTO}>
@@ -767,7 +815,7 @@ export default function InicioModule({
             duplicidade; os episódios continuam dentro de Podcast.
             Só no Modo Estudo, como os módulos. */}
         {!simples && (
-        <section id="inicio-ouvir" aria-label="Ouvir" className="scroll-mt-28 space-y-4">
+        <section id="inicio-ouvir" aria-label="Ouvir" className="dalet-inicio-abaixo-dobra scroll-mt-28 space-y-4">
           <h2 className={sectionTitle}>Ouvir</h2>
           <button type="button" onClick={() => setEscolhaOuvirAberta(true)} aria-haspopup="dialog" aria-label="Ouvir: escolher Rádio, Pregação ou Podcast" className="dalet-home-vivid-card relative w-full overflow-hidden rounded-[1.75rem] p-5 sm:p-8 text-left text-white cursor-pointer min-h-[17rem] sm:min-h-[19rem] flex items-center" style={{ background: 'linear-gradient(100deg,#10281A,#1D3A24 55%,#3A2E10)' }}>
             <CardArt art={{ src: imgOuvir }} sizes="(max-width: 1400px) 100vw, 1400px" opacity={1} posicao="72% center" veil="linear-gradient(90deg,rgba(8,28,18,0.90) 0%,rgba(8,28,18,0.62) 38%,rgba(8,28,18,0.08) 68%,rgba(8,28,18,0) 82%)" />
@@ -805,7 +853,7 @@ export default function InicioModule({
         )}
 
         {/* Palavra de hoje — cartão que abre o story compartilhável */}
-        <section id="inicio-palavra-hoje" aria-labelledby="palavra-hoje-heading" className="space-y-4 scroll-mt-28">
+        <section id="inicio-palavra-hoje" aria-labelledby="palavra-hoje-heading" className="dalet-inicio-abaixo-dobra space-y-4 scroll-mt-28">
           <h2 id="palavra-hoje-heading" className={sectionTitle}>Palavra de hoje</h2>
           <div className="rounded-3xl overflow-hidden relative text-white shadow-md" style={{ background: daily.gradient }}>
             {/* Arte à direita no padrão dos cartões da casa (23 dez
@@ -827,7 +875,7 @@ export default function InicioModule({
         </section>
 
         {/* Atalhos */}
-        <section aria-labelledby="atalhos-heading" className="space-y-4">
+        <section aria-labelledby="atalhos-heading" className="dalet-inicio-abaixo-dobra space-y-4">
           <h2 id="atalhos-heading" className={sectionTitle}>Para hoje</h2>
           <CarrosselInicio rotulo="Para hoje">
             {SHORTCUTS.filter((item) => {
@@ -852,7 +900,7 @@ export default function InicioModule({
 
         {/* No original — só no Estudo */}
         {!simples && (
-        <section aria-labelledby="original-heading" className="space-y-4">
+        <section aria-labelledby="original-heading" className="dalet-inicio-abaixo-dobra space-y-4">
           <div className="flex items-end justify-between gap-3">
             <div>
               <h2 id="original-heading" className={sectionTitle}>No original</h2>
@@ -887,7 +935,7 @@ export default function InicioModule({
         )}
 
         {/* Quiz bíblico em português (3 níveis) + Sua semana */}
-        <section className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+        <section className="dalet-inicio-abaixo-dobra grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
           <div
             ref={quizRef}
             className="lg:col-span-2 scroll-mt-24 rounded-3xl transition-shadow duration-500"
@@ -950,7 +998,7 @@ export default function InicioModule({
 
         {/* Descobrir — só no Estudo neste lote */}
         {!simples && (
-        <section aria-labelledby="arte-heading" className="space-y-4">
+        <section aria-labelledby="arte-heading" className="dalet-inicio-abaixo-dobra space-y-4">
           <div>
             <h2 id="arte-heading" className={sectionTitle}>Descobrir</h2>
             <p className="text-[15px] text-[var(--home-ink-muted)]">Passagens para descobrir — toque para ler no Leitor.</p>
@@ -973,7 +1021,7 @@ export default function InicioModule({
         )}
 
         {/* Retome de onde parou: marcações, notas, favoritos */}
-        <section aria-labelledby="retome-heading" className="space-y-4">
+        <section aria-labelledby="retome-heading" className="dalet-inicio-abaixo-dobra space-y-4">
           <h2 id="retome-heading" className={sectionTitle}>Retome de onde parou</h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             <button type="button" {...propsPrecarga('leitura-biblica')} onClick={() => onNavigateModule('leitura-biblica')} className="dalet-home-card relative overflow-hidden p-4 sm:p-5 pb-6 sm:pb-7 text-left cursor-pointer min-h-[132px]">

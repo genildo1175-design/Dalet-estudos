@@ -259,3 +259,11 @@
     max-width: 100%;
   }
 }
+
+/* Corte lote 3 (29 dez 2026): seções abaixo da dobra da Inicial
+   só pintam ao se aproximar da tela; altura reservada evita salto
+   e as âncoras do sumário continuam caindo no lugar. */
+.dalet-inicio-abaixo-dobra {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 480px;
+}
