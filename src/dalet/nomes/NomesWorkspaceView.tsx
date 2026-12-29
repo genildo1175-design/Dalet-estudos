@@ -10,11 +10,12 @@ import {
 import { CabecalhoRevista } from '../ui';
 import {
   LETRAS_NOMES,
-  NOMES_AMOSTRA,
   ROTULO_TIPO_NOME,
   buscarNomes,
+  carregarNomes,
   letraDoVerbete,
   type TipoNome,
+  type VerbeteNome,
 } from './nomesData';
 import {
   VerbeteNomeCompleto,
@@ -117,6 +118,8 @@ export function NomesWorkspaceView({
     { number: number; text: string }[] | null
   >(null);
   const [erroCapitulo, setErroCapitulo] = useState(false);
+  const [verbetes, setVerbetes] = useState<VerbeteNome[] | null>(null);
+  const [erroBase, setErroBase] = useState(false);
   const raizRef = useRef<HTMLDivElement>(null);
   const pontoDaListaRef = useRef<{ el: HTMLElement; top: number } | null>(
     null,
@@ -127,6 +130,22 @@ export function NomesWorkspaceView({
   useEffect(() => {
     guardarEstadoRevista(CHAVE_ESTADO, { letra, busca, tipo, abertoId });
   }, [letra, busca, tipo, abertoId]);
+
+  // Base completa no servidor: baixa ao abrir Nomes e fica no
+  // aparelho para sem internet depois da primeira abertura.
+  useEffect(() => {
+    let vivo = true;
+    carregarNomes()
+      .then((dados) => {
+        if (vivo) setVerbetes(dados);
+      })
+      .catch(() => {
+        if (vivo) setErroBase(true);
+      });
+    return () => {
+      vivo = false;
+    };
+  }, []);
 
   // Retorno do Leitor: restaura letra, busca, filtro, verbete e rolagem.
   useEffect(() => {
@@ -184,7 +203,7 @@ export function NomesWorkspaceView({
   // Busca universal / semente do painel: abre o verbete pedido, na letra dele.
   useEffect(() => {
     if (!initialNomeId) return;
-    const verbete = NOMES_AMOSTRA.find((item) => item.id === initialNomeId);
+    const verbete = verbetes?.find((item) => item.id === initialNomeId);
     if (!verbete) return;
     pontoDaListaRef.current = null;
     rolarAoAbrirRef.current = true;
@@ -192,7 +211,7 @@ export function NomesWorkspaceView({
     setBusca('');
     setTipo('todos');
     setAbertoId(verbete.id);
-  }, [initialNomeId, destinoRequestNonce]);
+  }, [initialNomeId, destinoRequestNonce, verbetes]);
 
   // Abrir verbete pelo toque: o detalhe nasce no topo da vista,
   // sem arrastar a rolagem da lista junto.
@@ -206,19 +225,19 @@ export function NomesWorkspaceView({
 
   const contagemPorLetra = useMemo(() => {
     const mapa = new Map<string, number>();
-    for (const verbete of NOMES_AMOSTRA) {
+    for (const verbete of verbetes ?? []) {
       const l = letraDoVerbete(verbete);
       mapa.set(l, (mapa.get(l) ?? 0) + 1);
     }
     return mapa;
-  }, []);
+  }, [verbetes]);
 
   const resultados = useMemo(() => {
-    let lista = buscarNomes(busca);
+    let lista = verbetes ? buscarNomes(busca, verbetes) : [];
     if (letra) lista = lista.filter((verbete) => letraDoVerbete(verbete) === letra);
     if (tipo !== 'todos') lista = lista.filter((verbete) => verbete.tipo === tipo);
     return [...lista].sort((a, b) => a.nomePt.localeCompare(b.nomePt, 'pt-BR'));
-  }, [busca, letra, tipo]);
+  }, [busca, letra, tipo, verbetes]);
 
   const grupos = useMemo(() => {
     const mapa = new Map<string, typeof resultados>();
@@ -232,7 +251,7 @@ export function NomesWorkspaceView({
   }, [resultados]);
 
   const verbeteAberto =
-    NOMES_AMOSTRA.find((item) => item.id === abertoId) ?? null;
+    verbetes?.find((item) => item.id === abertoId) ?? null;
   const indiceAberto = verbeteAberto
     ? resultados.findIndex((item) => item.id === verbeteAberto.id)
     : -1;
@@ -289,7 +308,8 @@ export function NomesWorkspaceView({
         <NomesNoCapitulo
           rotuloCapitulo={`${capituloAtual.bookName} ${capituloAtual.chapter}`}
           versiculos={versiculosCapitulo}
-          erro={erroCapitulo}
+          verbetes={verbetes}
+          erro={erroCapitulo || erroBase}
           versiculoFoco={capituloAtual.verse}
           onAbrirVerbete={abrirVerbete}
           onIrVersiculo={capituloAtual.onIrVersiculo}
@@ -499,7 +519,13 @@ export function NomesWorkspaceView({
           </header>
 
           <section id="nomes-lista" aria-live="polite" className="scroll-mt-24">
-            {resultados.length === 0 ? (
+            {!verbetes ? (
+              <div className="rounded-3xl border border-dashed border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 text-center text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
+                {erroBase
+                  ? 'Não foi possível carregar os nomes agora. Confira a internet e abra de novo.'
+                  : 'Carregando os nomes…'}
+              </div>
+            ) : resultados.length === 0 ? (
               <div className="rounded-3xl border border-dashed border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 text-center text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
                 Nenhum nome encontrado para esse recorte.
               </div>
