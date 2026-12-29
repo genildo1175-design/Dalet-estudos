@@ -66,10 +66,10 @@ import {
   NIVEL_MINHA_BIBLIOTECA_STORAGE_KEY,
   type NivelMinhaBiblioteca,
 } from './nivelMinhaBiblioteca';
+import { EVENTO_COPIA_IMPORTADA } from './eventoCopiaImportada';
 
 /** Aviso interno: as quatro telas relêem sem recarregar na mão. */
-export const EVENTO_COPIA_IMPORTADA =
-  'dalet-minha-biblioteca-copia-importada';
+export { EVENTO_COPIA_IMPORTADA };
 
 export function avisarCopiaImportada(): void {
   if (typeof window === 'undefined') return;
