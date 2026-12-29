@@ -50,7 +50,7 @@ export function carregarFontesBiblioteca(): Promise<BibliotecaFontes> {
   if (!fontesCache) {
     fontesCache = Promise.all([
       import('../data/classicSermonsStudies'),
-      import('../characters/characterData'),
+      import('../characters/characterData').then(async (m) => ({ BIBLICAL_CHARACTERS: await m.carregarPersonagens() })),
       import('../civilizations/civilizationsData'),
       import('../data/bibliotecaBiblicaData'),
       import('../data/bookIntroductions'),

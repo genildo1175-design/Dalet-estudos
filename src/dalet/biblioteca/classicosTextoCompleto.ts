@@ -54,6 +54,7 @@
  * tradição metodista, com a santidade de coração e vida como
  * fruto da fé.
  */
+import { carregarDadosServidor } from '../core/dadosServidor';
 
 export interface ClassicoTextoCompletoMeta {
   /** Id do item em classicSermonsStudies.ts. */
@@ -286,7 +287,19 @@ const CARREGADORES: Record<
   string,
   () => Promise<{ default: ClassicoTextoCompleto }>
 > = {
-  'murray-permanecer-cristo': () => import('./classicos/murrayPermanecer'),
+  'murray-permanecer-cristo': async () => ({
+    default: await carregarDadosServidor<ClassicoTextoCompleto>(
+      'murray-permanecer-v1.json',
+      (dados): dados is ClassicoTextoCompleto =>
+        Boolean(
+          dados &&
+            typeof dados === 'object' &&
+            typeof (dados as ClassicoTextoCompleto).abertura === 'string' &&
+            Array.isArray((dados as ClassicoTextoCompleto).partes) &&
+            typeof (dados as ClassicoTextoCompleto).conclusao === 'string',
+        ),
+    ),
+  }),
   'murray-escola-oracao': () => import('./classicos/murrayEscolaOracao'),
   'moody-bencao-perdao': () => import('./classicos/moodyBencaoPerdao'),
   'moody-sete-andares': () => import('./classicos/moodySeteAndares'),
