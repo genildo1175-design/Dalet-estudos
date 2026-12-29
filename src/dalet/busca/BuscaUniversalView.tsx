@@ -48,12 +48,20 @@ import {
 import { BUSCA_GRUPOS, type BuscaDestino, type BuscaGrupoId, type BuscaResposta, type BuscaResultado } from './buscaTipos';
 import { classificarConsultaBusca } from './perguntaBusca';
 import { nomeDaPerguntaQuem } from './respostaDireta';
+import { respostaPerguntaFrequente } from './perguntasFrequentes';
 
 // Resposta direta "quem foi X?" do conteúdo do Dalet, sem IA: só
 // baixa quando a pergunta tem essa forma (28 dez 2026).
 const RespostaDiretaPersonagem = lazy(() =>
   import('./RespostaDiretaPersonagem').then((m) => ({
     default: m.RespostaDiretaPersonagem,
+  })),
+);
+// Resposta direta de pergunta frequente, sem IA e sem botão
+// (29 dez 2026): só baixa quando a pergunta é uma das cobertas.
+const RespostaDiretaPergunta = lazy(() =>
+  import('./RespostaDiretaPergunta').then((m) => ({
+    default: m.RespostaDiretaPergunta,
   })),
 );
 import CAPA_BIBLIA from '../../assets/images/inicio-hoje-biblia-v4.webp';
@@ -295,8 +303,14 @@ export function BuscaUniversalView({
       }),
     [consulta],
   );
+  const respostaFrequente = useMemo(
+    () => respostaPerguntaFrequente(consulta),
+    [consulta],
+  );
   const ehPergunta =
-    classificacao.tipo === 'pergunta' && Boolean(renderRespostaPergunta);
+    classificacao.tipo === 'pergunta' &&
+    Boolean(renderRespostaPergunta) &&
+    !respostaFrequente;
   // Uma vez pergunta, o painel fica montado (oculto na busca comum)
   // para o seguimento não perder a conversa ao apagar e redigitar.
   const [conversaIniciada, setConversaIniciada] = useState(false);
@@ -493,6 +507,25 @@ export function BuscaUniversalView({
             </button>
           ))}
         </div>
+      )}
+
+      {buscandoTexto && respostaFrequente && (
+        <Suspense fallback={null}>
+          <RespostaDiretaPergunta
+            consulta={consulta}
+            onAbrirDestino={(destino) => {
+              setRecentes(registrarRecente(consulta));
+              onAbrirDestino(destino, {
+                id: 'resposta-direta-pergunta',
+                grupo: 'biblia',
+                titulo: consulta.trim(),
+                caminho: ['Busca', 'Resposta direta'],
+                destino,
+                pontuacao: 0,
+              });
+            }}
+          />
+        </Suspense>
       )}
 
       {buscandoTexto && nomeDaPerguntaQuem(consulta) && (

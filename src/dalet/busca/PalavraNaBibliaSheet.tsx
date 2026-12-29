@@ -45,12 +45,20 @@ import {
   type TraducaoConcordancia,
 } from './concordanciaPalavra';
 import { nomeDaPerguntaQuem } from './respostaDireta';
+import { respostaPerguntaFrequente } from './perguntasFrequentes';
 
 // Resposta direta "quem foi X?" também na lupa do Leitor (28 dez
 // 2026), preguiçosa: só baixa quando a pergunta tem essa forma.
 const RespostaDiretaPersonagem = lazy(() =>
   import('./RespostaDiretaPersonagem').then((m) => ({
     default: m.RespostaDiretaPersonagem,
+  })),
+);
+// Resposta direta de pergunta frequente também na lupa do Leitor
+// (29 dez 2026), preguiçosa e sem IA.
+const RespostaDiretaPergunta = lazy(() =>
+  import('./RespostaDiretaPergunta').then((m) => ({
+    default: m.RespostaDiretaPergunta,
   })),
 );
 
@@ -174,7 +182,10 @@ export function PalavraNaBibliaSheet({
   const consultaLimpa = consulta.trim();
   // "quem foi Anaque?" procura ocorrências de "Anaque", não da frase.
   const nomePergunta = nomeDaPerguntaQuem(consultaLimpa);
-  const termoBusca = nomePergunta ?? consultaLimpa;
+  const respostaFrequente = respostaPerguntaFrequente(consultaLimpa);
+  // Pergunta frequente procura o termo da resposta, não a frase.
+  const termoBusca =
+    nomePergunta ?? respostaFrequente?.termoBusca ?? consultaLimpa;
   const codigoDigitado = codigoStrongDaConsulta(consultaLimpa);
   const strongAtivo = strongSelecionado ?? codigoDigitado;
   const podeBuscar = codigoDigitado !== null || termoBusca.length >= 2;
@@ -551,6 +562,21 @@ export function PalavraNaBibliaSheet({
               </p>
             ) : (
               <div className="space-y-3">
+                {respostaFrequente && (
+                  <Suspense fallback={null}>
+                    <RespostaDiretaPergunta
+                      consulta={consultaLimpa}
+                      onAbrirDestino={() => undefined}
+                      onAbrirVersiculo={(bookId, chapter, verse) =>
+                        onIrParaOcorrencia(
+                          { bookId, chapter, verse, traducao },
+                          !janela.isWeb,
+                          termoBusca,
+                        )
+                      }
+                    />
+                  </Suspense>
+                )}
                 {nomePergunta && (
                   <Suspense fallback={null}>
                     <RespostaDiretaPersonagem
