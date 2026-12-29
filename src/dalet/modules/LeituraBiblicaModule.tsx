@@ -20,14 +20,12 @@ import { DaletIcon } from '../ui';
 import { DaletBackArrow } from '../ui/DaletBackArrow';
 import type { VerseAnnotation } from '../components/VerseStudyPanel';
 import type { WordStudyContext } from '../components/WordStudySheet';
-import { ReaderWebSidebar } from '../components/reader/ReaderWebSidebar';
 import { ReaderChapterHeader } from '../components/reader/ReaderChapterHeader';
 import { ReaderVerseList } from '../components/reader/ReaderVerseList';
 import { usePanelContext } from '../workspace/usePanelContext';
 import { useWorkspaceLeitor } from '../workspace/useWorkspaceLeitor';
 import { WORKSPACE_ALL_MODULES } from '../workspace/workspaceRegistro';
 import { WorkspaceArea } from '../workspace/WorkspaceArea';
-import { ReaderSheets } from '../components/reader/ReaderSheets';
 import {
   MAX_FONT_SIZE,
   MIN_FONT_SIZE,
@@ -99,10 +97,7 @@ import {
   type ReaderHistoryEntry,
   type ReaderPositionState,
 } from '../services/readerPersistenceService';
-import {
-  ChapterAudioBar,
-  type ChapterAudioStatus,
-} from '../components/ChapterAudioBar';
+import type { ChapterAudioStatus } from '../components/ChapterAudioBar';
 import {
   audioPositionMatches,
   createPendingAudioAdvance,
@@ -207,6 +202,19 @@ const ReaderStudyPanel = lazy(() =>
     default: m.ReaderStudyPanel,
   })),
 );
+// Corte de peso (29 dez 2026): folhas, barra de áudio e lateral web
+// fora do caminho inicial — texto e controles essenciais primeiro.
+// Folhas/áudio montam ao abrir e ficam montados (fechamento intacto);
+// a lateral só existe na web e entra com reserva de largura igual.
+const ReaderSheets = lazy(() =>
+  import('../components/reader/ReaderSheets').then((m) => ({ default: m.ReaderSheets })),
+);
+const ChapterAudioBar = lazy(() =>
+  import('../components/ChapterAudioBar').then((m) => ({ default: m.ChapterAudioBar })),
+);
+const ReaderWebSidebar = lazy(() =>
+  import('../components/reader/ReaderWebSidebar').then((m) => ({ default: m.ReaderWebSidebar })),
+);
 const SignificadoSimplesSheet = lazy(() =>
   import('../components/reader/SignificadoSimplesSheet').then((m) => ({
     default: m.SignificadoSimplesSheet,
@@ -298,6 +306,8 @@ export default function LeituraBiblicaModule({
   );
   const pendingFocusScrollRef = useRef<number | null>(null);
   const [bookSelectorOpen, setBookSelectorOpen] = useState<boolean>(false);
+  const [folhasJaAbertas, setFolhasJaAbertas] = useState<boolean>(false);
+  const [audioBarJaAberta, setAudioBarJaAberta] = useState<boolean>(false);
   const [studyPanelOpen, setStudyPanelOpen] = useState<boolean>(false);
   const [verseScopeOpen, setVerseScopeOpen] = useState<boolean>(false);
   // Painéis acima do texto (PLANO-TELA-LEITURA.md): um por vez;
@@ -704,6 +714,10 @@ export default function LeituraBiblicaModule({
   // ativa (versículo, destaque e rolagem seguem), audioBarVisible é
   // só a barra na tela. Esconder nunca pausa nem perde o lugar.
   const [audioOpen, setAudioOpen] = useState<boolean>(false);
+  useEffect(() => { if (audioOpen) setAudioBarJaAberta(true); }, [audioOpen]);
+  useEffect(() => {
+    if (bookSelectorOpen || studyPanelOpen || verseScopeOpen || wordStudy) setFolhasJaAbertas(true);
+  }, [bookSelectorOpen, studyPanelOpen, verseScopeOpen, wordStudy]);
   const [audioBarVisible, setAudioBarVisible] = useState<boolean>(true);
   const [audioStatus, setAudioStatus] = useState<ChapterAudioStatus>('idle');
   const [audioVerseNumber, setAudioVerseNumber] = useState<number | null>(null);
@@ -3265,6 +3279,7 @@ export default function LeituraBiblicaModule({
 
   return (
     <div className="-mx-4 -mt-6 sm:mx-0 sm:-mt-8 lg:mx-0 lg:mt-0 lg:flex lg:h-full lg:min-h-0">
+      <Suspense fallback={<aside aria-hidden="true" className={`relative hidden shrink-0 border-r border-[#0E240B] lg:flex ${displayPrefs.webSidebarCollapsed ? 'w-[64px]' : 'w-[224px]'}`} />}>
       <ReaderWebSidebar
         collapsed={displayPrefs.webSidebarCollapsed}
         onToggleCollapsed={() =>
@@ -3294,6 +3309,7 @@ export default function LeituraBiblicaModule({
         webSidebarNotice={webSidebarNotice}
         modoSimples={modoSimples}
       />
+      </Suspense>
 
       {cadernoVersiculoAlvo && (
         <Suspense fallback={avisoCarregando('Carregando o Caderno…')}>
@@ -3522,6 +3538,8 @@ export default function LeituraBiblicaModule({
       {readerColumnOrWorkspace}
 
       {/* Player inferior compacto de áudio do capítulo (Fase 3A) */}
+      {audioBarJaAberta && (
+      <Suspense fallback={null}>
       <ChapterAudioBar
         isVisible={audioOpen && audioBarVisible}
         status={audioStatus}
@@ -3547,6 +3565,8 @@ export default function LeituraBiblicaModule({
         onCycleSpeed={handleCycleAudioSpeed}
         onSelectVoice={handleSelectAudioVoice}
       />
+      </Suspense>
+      )}
 
       {/* Painel de estudo só monta com ferramenta pedida (25 dez
           2026): montado fechado no Estudo, ele baixava e processava
@@ -3702,6 +3722,8 @@ export default function LeituraBiblicaModule({
         </Suspense>
       )}
 
+      {folhasJaAbertas && (
+      <Suspense fallback={avisoCarregando('Carregando…')}>
       <ReaderSheets
         annotationsList={annotationsList}
         bookSelectorOpen={bookSelectorOpen}
@@ -3751,6 +3773,8 @@ export default function LeituraBiblicaModule({
           if (selectedVerse) abrirAnotacaoVersiculo(selectedVerse.number);
         }}
       />
+      </Suspense>
+      )}
 
       {modoSimples && significadoSimples && (
         <Suspense
