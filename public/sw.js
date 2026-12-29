@@ -71,6 +71,13 @@ const CASCA_MINIMA = [
 // passar do teto, os itens mais antigos saem primeiro.
 const TETO_RECURSOS = 400;
 const TETO_DADOS = 300;
+// Teto em bytes (corte de peso, 29 dez 2026): item maior que o
+// teto por item não entra no cache (a resposta segue normal) e
+// cada cache tem teto total — celular fraco não vira depósito
+// de MP3 inteiro nem de imagem gigante.
+const TETO_BYTES_ITEM = 2_500_000;
+const TETO_BYTES_RECURSOS = 64_000_000;
+const TETO_BYTES_DADOS = 32_000_000;
 
 // Arquivos de entrada citados pela página (JS/CSS com nome de
 // versão). São eles que fazem a página guardada abrir de verdade.
@@ -204,6 +211,8 @@ self.addEventListener('message', (evento) => {
 
 async function guardar(cacheNome, pedido, resposta, teto) {
   if (!resposta || (resposta.status !== 200 && resposta.type !== 'opaque')) return;
+  const tamanho = Number(resposta.headers.get('content-length') || 0);
+  if (tamanho > TETO_BYTES_ITEM) return;
   // Clonar já, antes de qualquer espera: depois que a tela lê a
   // resposta, clonar não é mais possível e a cópia se perderia.
   const copia = resposta.clone();
@@ -212,10 +221,24 @@ async function guardar(cacheNome, pedido, resposta, teto) {
   // usado de novo não é o primeiro a sair quando o teto aperta.
   await cache.delete(pedido);
   await cache.put(pedido, copia);
-  const chaves = await cache.keys();
+  let chaves = await cache.keys();
   const excesso = chaves.length - teto;
   if (excesso > 0) {
     await Promise.all(chaves.slice(0, excesso).map((chave) => cache.delete(chave)));
+    chaves = chaves.slice(excesso);
+  }
+  // Teto total em bytes pelos tamanhos declarados: os mais
+  // antigos saem primeiro até caber. Sem tamanho declarado
+  // (resposta opaca), o item não entra na conta.
+  const tetoBytes = cacheNome === CACHE_DADOS ? TETO_BYTES_DADOS : TETO_BYTES_RECURSOS;
+  const tamanhos = await Promise.all(chaves.map(async (chave) => {
+    const guardado = await cache.match(chave);
+    return Number(guardado?.headers.get('content-length') || 0);
+  }));
+  let total = tamanhos.reduce((soma, n) => soma + n, 0);
+  for (let i = 0; i < chaves.length && total > tetoBytes; i++) {
+    await cache.delete(chaves[i]);
+    total -= tamanhos[i];
   }
 }
 
@@ -377,6 +400,13 @@ self.addEventListener('fetch', (evento) => {
 
   if (pedido.headers.has('range')) return;
 
+  // Áudio da casa no site oficial (corte de peso, 29 dez 2026):
+  // nunca guardar o arquivo inteiro no cache nem baixar de novo
+  // por trás para atualizar. O pedido segue direto (o cache HTTP
+  // do navegador cuida da repetição) e o Range continua intacto.
+  // Fora do oficial, a reserva do pendrive acima já tratou.
+  if (mesmoSite && ehAudioDaCasa(url)) return;
+
   if (pedido.mode === 'navigate') {
     evento.respondWith(pagina(evento));
     return;
@@ -416,7 +446,7 @@ self.addEventListener('fetch', (evento) => {
 
   // Capas, músicas, ícones e demais arquivos do site: guardado na
   // hora, atualizado por trás.
-  if (/\.(?:png|jpe?g|webp|svg|ico|mp3|woff2?|css|js|webmanifest)$/.test(url.pathname)) {
+  if (/\.(?:png|jpe?g|webp|svg|ico|woff2?|css|js|webmanifest)$/.test(url.pathname)) {
     evento.respondWith(guardadoPrimeiro(evento, true));
   }
 });
