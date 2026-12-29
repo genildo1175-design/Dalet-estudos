@@ -29,6 +29,7 @@ import {
   type NaturezaOracao,
 } from '../oracao/consultasOracao';
 import { guardarRetornoRevista } from '../components/retornoRevista';
+import { SumarioRevista } from '../ui/SumarioRevista';
 import { FundoMusical } from '../player/FundoMusical';
 import { getBiblicalTextService } from '../services/biblicalTextService';
 import { propsPrecarga } from '../ui/precargaModulo';
@@ -190,7 +191,7 @@ export default function CentralOracaoModule({
         className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4"
       >
         <div className="flex flex-wrap items-start justify-between gap-2">
-          <h3 className="font-semibold text-[var(--dalet-ink)]">
+          <h3 className="font-dalet-display text-lg font-semibold text-[var(--dalet-olive-950)]">
             {entrada.titulo || 'Sem título'}
           </h3>
           <span className="text-xs text-[var(--dalet-ink-muted)]">
@@ -316,34 +317,36 @@ export default function CentralOracaoModule({
   const respondidos = pedidosRespondidos(base);
   const gratidaoHoje = gratidaoDeHoje(base, hojeLocal());
 
+  // Cabeçalho no padrão revista das Genealogias / Os Tempos de
+  // Deus (pedido de Genildo com prints, 28 dez 2026): barra de
+  // sumário escura fixa com as seções da Central, manchete
+  // serifada ao centro e chamada centrada — sem cartão verde
+  // gigante nem fonte fora do padrão. As abas viram
+  // as seções do sumário (mesma navegação, sem duplicar).
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-6">
-      <header
-        className="overflow-hidden rounded-[1.75rem] p-6 text-white sm:p-8"
-        style={{ background: 'linear-gradient(110deg,#12291B,#1E5B3A 55%,#8A5A12)' }}
-      >
-        <p className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-[#F2C94C]">
-          <Flame className="h-[18px] w-[18px]" /> Dalet | Central de Oração
-        </p>
-        <h1 className="mt-2 text-2xl font-semibold sm:text-3xl">
-          Um lugar para estar com Deus
-        </h1>
-        <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/90">
-          Ore, interceda, registre e veja Deus responder ao longo do
-          tempo. Seus pedidos e seu diário ficam só neste aparelho.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-          <span className="rounded-full bg-white/15 px-3 py-1.5">
-            {resumo.pedidosAbertos + resumo.intercessoesAbertas} em oração
-          </span>
-          <span className="rounded-full bg-white/15 px-3 py-1.5">
-            {resumo.respondidos} respondidos
-          </span>
-          <span className="rounded-full bg-white/15 px-3 py-1.5">
-            {resumo.testemunhos} testemunhos
-          </span>
-        </div>
-      </header>
+    <div className="mx-auto w-full min-w-0 max-w-[1440px] space-y-5 overflow-x-clip px-4 py-3 sm:px-5 sm:py-4 lg:px-6">
+      <SumarioRevista
+        rotulo="DALET | CENTRAL DE ORAÇÃO"
+        titulo="DALET | CENTRAL DE ORAÇÃO"
+        chamada="Um lugar para estar com Deus: ore, interceda, registre e veja Deus responder ao longo do tempo. Seus pedidos e seu diário ficam só neste aparelho."
+        secaoAtiva={`central-oracao-${aba}`}
+        acompanharRolagem={false}
+        itens={ABAS.map((a) => ({
+          id: `central-oracao-${a.id}`,
+          rotulo: a.rotulo,
+          onSelecionar: () => setAba(a.id),
+        }))}
+      />
+
+      <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-[var(--dalet-ink-muted)]">
+        {resumo.pedidosAbertos + resumo.intercessoesAbertas} em oração
+        {' · '}
+        {resumo.respondidos} respondidos
+        {' · '}
+        {resumo.testemunhos} testemunhos
+      </p>
+
+      <div className="mx-auto w-full min-w-0 max-w-3xl">
 
       {origemDevocional && (
         <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border border-[#E4C878] bg-[#FFF7E0] p-4 text-sm text-[#5A3D08]">
@@ -375,23 +378,6 @@ export default function CentralOracaoModule({
         </div>
       )}
 
-      <nav aria-label="Central de Oração" className="mt-5 flex flex-wrap gap-2">
-        {ABAS.map((a) => (
-          <button
-            key={a.id}
-            type="button"
-            aria-pressed={aba === a.id}
-            onClick={() => setAba(a.id)}
-            className={`min-h-[44px] rounded-full px-4 text-sm font-semibold cursor-pointer ${
-              aba === a.id
-                ? 'bg-[#1E5B3A] text-white'
-                : 'border border-[var(--dalet-border)] bg-[var(--dalet-surface)]'
-            }`}
-          >
-            {a.rotulo}
-          </button>
-        ))}
-      </nav>
 
       {aviso && (
         <p role="status" className="mt-4 rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 py-3 text-sm">
@@ -420,7 +406,7 @@ export default function CentralOracaoModule({
             )}
             {respondidos.length > 0 && (
               <section className="space-y-3">
-                <h2 className="text-lg font-semibold">Deus já respondeu</h2>
+                <h2 className="font-dalet-display text-center text-xl font-semibold text-[var(--dalet-olive-950)]">Deus já respondeu</h2>
                 {respondidos.map(cartao)}
               </section>
             )}
@@ -483,7 +469,7 @@ export default function CentralOracaoModule({
 
       {modoEstudo && (
         <section className="mt-8 rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5">
-          <h2 className="flex items-center gap-2 font-semibold">
+          <h2 className="font-dalet-display flex items-center justify-center gap-2 text-xl font-semibold text-[var(--dalet-olive-950)]">
             <Sprout className="h-5 w-5" /> Orações da Bíblia
           </h2>
           <p className="mt-1.5 text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
@@ -514,6 +500,7 @@ export default function CentralOracaoModule({
           </div>
         </section>
       )}
+      </div>
     </div>
   );
 }
@@ -574,7 +561,7 @@ function OrarAgora({
         Versículo para orar hoje
       </p>
       {texto && (
-        <blockquote className="mt-3 text-lg leading-relaxed text-[var(--dalet-ink)]">
+        <blockquote className="font-dalet-display mt-3 text-center text-xl italic leading-relaxed text-[var(--dalet-olive-950)]">
           “{texto}”
         </blockquote>
       )}
