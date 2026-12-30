@@ -10996,3 +10996,51 @@ Ouvir/PDF para cima.
 - Publicado com aprovação de Genildo em 29 dez 2026 às
   22:48 -03, junto com a leitura no padrão Clássicos.
   Não testado nos aparelhos dele.
+
+## Atualização 29 dez 2026 — Conheça cada livro: contexto amplo dos 66 (PUBLICADO)
+
+Pedido de Genildo em 29 dez 2026 às 23:05 -03: em Biblioteca →
+Ler → Conheça cada livro, Gênesis tinha contexto introdutório
+amplo e Êxodo só a ficha breve; fazer o mesmo nos demais livros,
+resumo do que o livro trata e seus pontos principais, sem ser a
+Bíblia completa.
+
+- Conferido: Gênesis, João e Romanos já têm o Resumo completo em
+  três módulos (`bookSummaryService`); não duplicados. Os outros
+  63 livros ganham contexto amplo novo (abertura, contexto
+  histórico em 2 parágrafos, estrutura por faixas de capítulos
+  cobrindo o livro inteiro sem buraco, 3 temas centrais, pessoas
+  e lugares, ligação com o restante da Bíblia e 5–10 referências
+  clicáveis ao Leitor exato), cerca de 600–930 palavras por
+  livro, autoria tradicional como tal, datas com "cerca de",
+  debates neutros. Selo na tela e no cartão: "Estudo gerado por
+  IA a partir das Escrituras · não revisado" / "Introdução ampla
+  · estudo gerado por IA, não revisado". Total: os 66 livros com
+  contexto amplo ou Resumo completo.
+- Texto no servidor: `public/dados/livros-contexto-v1.json`
+  (323,4 KB), só baixa ao abrir a leitura de um desses livros,
+  pelo carregador comum `dadosServidor`; falha de rede declara o
+  estado na tela. Ficha curta existente (autor/época/tema/
+  contexto) mantida como abertura da leitura, sem duplicar.
+- Arquivos exatos desta etapa (9): novos
+  `public/dados/livros-contexto-v1.json`,
+  `src/dalet/biblioteca/livrosContexto.ts`,
+  `scripts/check-livros-contexto.ts`; alterados
+  `src/dalet/biblioteca/bibliotecaAdaptadores.ts`,
+  `src/dalet/biblioteca/bibliotecaCatalogo.ts`,
+  `src/dalet/biblioteca/bibliotecaTipos.ts`, `package.json`
+  (prova `livros-contexto` na cadeia do check),
+  `scripts/check-tamanhos.mjs` (novo dado na lista) e este
+  registro. Sem binário novo; o JSON de dados sobe primeiro na
+  publicação, antes do texto.
+- Conferência: `livros-contexto` 3.880 verdes (cobertura 63 na
+  ordem canônica, faixas sem buraco, 512 referências legíveis em
+  livro/capítulo existentes), `biblioteca` 1.886 verdes,
+  `livros-capitulos` 82 verdes, `tsc` limpo, build ok, JS total
+  10.157,4 KB dentro do teto de 11.060 KB, sem subir teto.
+  Amostra folha de blocos declarada, não captura, Êxodo +
+  índice de cobertura:
+  `amostra-conheca-cada-livro-exodo-2026-12-29.html`.
+- PUBLICADO em 29 dez 2026 com aprovação de Genildo: JSON de
+  dados primeiro (`edc3fa0`), textos depois, deploy manual de
+  produção na Vercel. Não testado nos aparelhos dele.

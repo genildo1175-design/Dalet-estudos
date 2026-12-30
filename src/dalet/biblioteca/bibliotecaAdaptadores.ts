@@ -30,6 +30,10 @@ import type {
   BibliotecaParte,
   BibliotecaReferencia,
 } from './bibliotecaTipos';
+import {
+  carregarContextoLivro,
+  SELO_CONTEXTO_LIVRO,
+} from './livrosContexto';
 
 function referenciaDe(rotulo: string): BibliotecaReferencia | null {
   const parsed = parseBibleReference(rotulo);
@@ -472,6 +476,55 @@ async function leituraLivro(item: BibliotecaItem): Promise<BibliotecaLeitura | n
       partes.push({
         titulo: 'Sobre este resumo',
         paragrafos: [BOOK_SUMMARY_SEAL],
+      });
+    }
+  } else {
+    // Contexto amplo dos demais livros (29 dez 2026): mesmo
+    // espírito do Resumo de Gênesis — o que o livro trata, sua
+    // estrutura e seus pontos principais — sem duplicar os três
+    // livros que já têm o Resumo completo. O texto baixa do
+    // servidor só ao abrir esta leitura; falha de rede declara
+    // o estado na tela, sem inventar conteúdo.
+    try {
+      const contexto = await carregarContextoLivro(livro.id);
+      if (contexto) {
+        abertura = contexto.abertura;
+        partes.push({
+          titulo: 'O contexto do livro',
+          paragrafos: contexto.contexto,
+        });
+        for (const parte of contexto.estrutura) {
+          partes.push({
+            titulo: `${parte.titulo} (${parte.faixa})`,
+            paragrafos: [parte.texto],
+          });
+        }
+        partes.push({
+          titulo: 'Temas centrais',
+          paragrafos: contexto.temas.map(
+            (tema) => `${tema.titulo} — ${tema.texto}`,
+          ),
+        });
+        partes.push({
+          titulo: 'Pessoas e lugares',
+          paragrafos: [contexto.pessoasLugares],
+        });
+        partes.push({
+          titulo: 'Como este livro se liga ao restante da Bíblia',
+          paragrafos: [contexto.ligacao],
+        });
+        partes.push({
+          titulo: 'Sobre este contexto',
+          paragrafos: [SELO_CONTEXTO_LIVRO],
+        });
+        coletadas.push(...referenciasDe(contexto.referencias));
+      }
+    } catch {
+      partes.push({
+        titulo: 'Contexto amplo',
+        paragrafos: [
+          'Não foi possível carregar o contexto amplo deste livro agora. Confira a internet e tente de novo.',
+        ],
       });
     }
   }

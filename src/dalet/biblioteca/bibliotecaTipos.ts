@@ -144,7 +144,7 @@ export const BIBLIOTECA_COLECOES: BibliotecaColecao[] = [
     id: 'livros',
     titulo: 'Conheça cada livro',
     descricao:
-      'Uma introdução para cada um dos 66 livros: autor, época, tema e contexto — e Resumo completo de Gênesis, João e Romanos.',
+      'Um contexto amplo para cada um dos 66 livros: autor, época, tema, estrutura e pontos principais — e Resumo completo de Gênesis, João e Romanos.',
     arteId: 'colecao:livros',
   },
 ];

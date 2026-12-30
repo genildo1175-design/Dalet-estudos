@@ -328,10 +328,15 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
       resumo: intro ? intro.theme : livro.libraryCategoryLabel,
       selo: temResumo
         ? 'Introdução editorial · resumo com IA, não revisado'
-        : 'Leitura curta · introdução editorial',
-      minutos: intro
-        ? minutosDeLeitura([intro.theme, intro.context, intro.author, intro.era])
-        : 1,
+        : 'Introdução ampla · estudo gerado por IA, não revisado',
+      // Contexto amplo: cerca de 700 palavras por livro além da
+      // ficha curta (≈4 min). Os três com Resumo completo seguem
+      // contados pela ficha, como antes.
+      minutos: temResumo
+        ? intro
+          ? minutosDeLeitura([intro.theme, intro.context, intro.author, intro.era])
+          : 1
+        : 4,
       arteId: chaveArteLivro(livro.libraryCategoryId, livro.id),
       variacao: variacaoDe(livro.id),
       busca: normalizarBusca(
