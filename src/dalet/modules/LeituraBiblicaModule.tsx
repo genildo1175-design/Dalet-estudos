@@ -284,6 +284,9 @@ export default function LeituraBiblicaModule({
   const [telaDividida, setTelaDividida] = useState<boolean>(() => {
     try { return localStorage.getItem('dalet-tela-dividida-v1') === '1'; } catch { return false; }
   });
+  const [alturaPortugues, setAlturaPortugues] = useState<number>(() => {
+    try { const v = Number(localStorage.getItem('dalet-tela-dividida-altura-v1')); return v >= 30 && v <= 70 ? v : 45; } catch { return 45; }
+  });
   const [homeTheme, toggleHomeTheme, setHomeTheme] = useDaletHomeTheme();
   const bibleService = useMemo(() => getBiblicalTextService(), []);
   const [initialPosition] = useState<ReaderPositionState>(() => loadReaderPosition());
@@ -3159,14 +3162,14 @@ export default function LeituraBiblicaModule({
       {!annotationMode && !loadingChapter && verses.length > 0 && (
         <div className="flex justify-end">
           <button type="button" aria-pressed={telaDividida}
-            onClick={() => { const v = !telaDividida; setTelaDividida(v); try { localStorage.setItem('dalet-tela-dividida-v1', v ? '1' : '0'); } catch { /* segue sem guardar */ } }}
+            onClick={() => { const v = !telaDividida; setTelaDividida(v); try { localStorage.setItem('dalet-tela-dividida-v1', v ? '1' : '0'); } catch { /* segue sem guardar */ } if (v) window.setTimeout(() => document.getElementById('dalet-tela-dividida')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }}
             className="min-h-[44px] rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 text-sm font-semibold cursor-pointer touch-manipulation">
             {telaDividida ? 'Fechar divisão' : 'Dividir'}
           </button>
         </div>
       )}
-      <div className={telaDividida ? 'flex min-w-0 flex-col gap-4 lg:grid lg:grid-cols-2' : undefined}>
-      <div className="min-w-0">
+      <div id="dalet-tela-dividida" className={telaDividida ? 'flex h-[68dvh] min-h-[420px] min-w-0 scroll-mt-2 flex-col gap-2 lg:grid lg:h-auto lg:min-h-0 lg:grid-cols-2 lg:gap-4' : undefined}>
+      <div className={telaDividida ? 'min-h-0 min-w-0 overflow-y-auto overscroll-contain rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-3 lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent lg:px-0' : 'min-w-0'} style={telaDividida ? { flex: `0 0 ${alturaPortugues}%` } : undefined}>
       <ReaderVerseList
         annotationMode={annotationMode}
         annotationTool={ferramentaEfetiva}
@@ -3255,7 +3258,16 @@ export default function LeituraBiblicaModule({
       />
       </div>
       {telaDividida && (
-        <div className="order-first min-w-0 lg:order-none">
+        <label className="flex min-h-[36px] shrink-0 items-center gap-3 px-1 text-xs font-semibold lg:hidden">
+          <span>Ajustar divisão</span>
+          <input type="range" min={30} max={70} step={5} value={alturaPortugues} aria-label="Altura do texto em português"
+            onChange={(e) => { const v = Number(e.target.value); setAlturaPortugues(v); try { localStorage.setItem('dalet-tela-dividida-altura-v1', String(v)); } catch { /* segue sem guardar */ } }}
+            className="min-w-0 flex-1 accent-[var(--dalet-olive-900)]" />
+          <span>{alturaPortugues}%</span>
+        </label>
+      )}
+      {telaDividida && (
+        <div className="min-h-0 min-w-0 flex-1 lg:flex-none">
         <Suspense fallback={<p className="text-sm">Carregando…</p>}>
           <TelaDivididaOriginal bookId={currentBook.id} chapter={currentChapter} testament={currentBook.testament} modoSimples={modoSimples} traducaoAtual={selectedEditionId} fontSizePx={fontSizePx} />
         </Suspense>

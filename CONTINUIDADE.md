@@ -11068,3 +11068,11 @@ Bíblia completa.
   rolagem própria no celular; web/tablet lado a lado intacto. Prova
   originais 20 verdes, tsc limpo, build ok, JS 10.161,8 KB. Publicado
   com deploy manual de produção; não testado nos aparelhos dele.
+- Correção celular 30 dez 2026 (print Provérbios 8): o painel do
+  original ocupava a tela e o português não aparecia junto. Agora a
+  divisão no celular é simultânea e empilhada numa área de 68% da
+  altura da tela: português em cima e original embaixo, ambos visíveis,
+  cada um com rolagem própria, altura ajustável por controle e escolha
+  guardada no aparelho; ao abrir, a divisão rola para a tela. Web/tablet
+  lado a lado intacto. Publicado com deploy manual de produção; não
+  testado nos aparelhos dele.

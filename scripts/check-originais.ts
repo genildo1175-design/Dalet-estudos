@@ -25,7 +25,9 @@ const comp = readFileSync('src/dalet/components/reader/TelaDivididaOriginal.tsx'
 afirmar(comp.includes("dir={rtl ? 'rtl' : 'ltr'}"), 'RTL hebraico/aramaico');
 afirmar(comp.includes('modoSimples'), 'Simples só ARC x CVC');
 afirmar(comp.includes('CC BY 4.0'), 'créditos na tela');
-afirmar(leitor.includes('order-first') && leitor.includes('flex-col'), 'celular: segundo texto logo abaixo do botão');
-afirmar(comp.includes('max-h-[55dvh]') && comp.includes('overflow-y-auto'), 'celular: painel visível com rolagem própria');
+afirmar(leitor.includes('h-[68dvh]') && leitor.includes('flex-col'), 'celular: divisão simultânea empilhada');
+afirmar(leitor.includes('Ajustar divisão') && leitor.includes('dalet-tela-dividida-altura-v1'), 'celular: altura ajustável e guardada');
+afirmar((leitor.match(/overflow-y-auto/g) ?? []).length >= 1 && comp.includes('h-full') && comp.includes('overflow-y-auto'), 'celular: português e original com rolagem própria');
+afirmar(!leitor.includes('order-first'), 'celular: português não fica fora da tela');
 if (falhas.length) { console.error('FALHAS:', falhas); process.exit(1); }
 console.log(`originais: ${ok} verificações verdes`);
