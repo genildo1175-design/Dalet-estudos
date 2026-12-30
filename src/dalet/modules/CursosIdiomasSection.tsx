@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { falarPronuncia } from '../components/pronuncia';
+import { falarPronuncia, falarTexto, pararVoz } from '../components/pronuncia';
 import { usePersistedState } from '../core/usePersistedState';
 
 /**
@@ -76,6 +76,8 @@ export function CursosIdiomasSection() {
   const [aulaN, setAulaN] = useState<number | null>(null);
   const [tela, setTela] = useState(0);
   const [resposta, setResposta] = useState<number | null>(null);
+  const [semVoz, setSemVoz] = useState(false);
+  const [falando, setFalando] = useState(false);
   const [concluidas, setConcluidas] = usePersistedState<string[]>('dalet-cursos-concluidas-v1', []);
 
   useEffect(() => {
@@ -114,8 +116,18 @@ export function CursosIdiomasSection() {
     setResposta(null);
   };
   const irPara = (t: number) => {
+    pararVoz(); setFalando(false);
     setTela(Math.max(0, Math.min(TELAS.length - 1, t)));
     setResposta(null);
+  };
+
+  // Áudio do original no curso: sem voz do idioma no aparelho,
+  // lê a pronúncia escrita como aproximação declarada e avisa.
+  const ouvirOriginal = (texto: string, reservaPt?: string) => {
+    setSemVoz(false); setFalando(true);
+    void falarTexto(texto, voz, {
+      rate: 0.8, reservaPt, onFim: () => setFalando(false),
+    }).then((r) => { if (r !== 'falando') setSemVoz(true); });
   };
 
   const questao = (q: Questao, original: boolean) => (
@@ -226,7 +238,7 @@ export function CursosIdiomasSection() {
                   <button
                     key={e[0] + e[1]}
                     type="button"
-                    onClick={() => falarPronuncia(e[0], voz)}
+                    onClick={() => ouvirOriginal(e[0], e[1])}
                     className="cursor-pointer rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-ivory)] p-4 text-center"
                   >
                     <span dir={dir} className="block text-3xl leading-snug">
@@ -269,7 +281,7 @@ export function CursosIdiomasSection() {
                   <button
                     key={i}
                     type="button"
-                    onClick={() => falarPronuncia(fala[1], voz)}
+                    onClick={() => ouvirOriginal(fala[1], fala[2])}
                     className={`block w-full cursor-pointer rounded-lg border border-[var(--dalet-border)] p-4 text-left ${
                       i % 2 === 0 ? 'bg-[var(--dalet-ivory)]' : 'bg-[var(--dalet-surface)]'
                     }`}
@@ -325,15 +337,25 @@ export function CursosIdiomasSection() {
             {(tela === 0 || tela === 4 || ultima) && (
               <button
                 type="button"
-                onClick={() => falarPronuncia(tela === 4 ? aula.leitura[1] : aula.destaque, voz)}
+                onClick={() => ouvirOriginal(tela === 4 ? aula.leitura[1] : aula.destaque, tela === 4 ? aula.leitura[2] : aula.translit)}
                 className="cursor-pointer rounded-full border border-[var(--dalet-border)] px-5 py-2 text-sm font-semibold"
               >
                 Ouvir no original
               </button>
             )}
           </div>
+          {falando && (
+            <div className="mt-3 text-center">
+              <button type="button" onClick={() => { pararVoz(); setFalando(false); }}
+                className="min-h-[44px] cursor-pointer rounded-full border border-[var(--dalet-border)] px-5 text-sm font-semibold touch-manipulation">
+                ■ Parar áudio
+              </button>
+            </div>
+          )}
           <p className="mt-3 text-center text-xs text-[var(--dalet-ink-muted)]">
-            Áudio pela voz do aparelho; se ele não tiver voz em {idioma}, vale a pronúncia escrita.
+            {semVoz
+              ? `Este aparelho não tem voz em ${idioma} instalada: o que você ouviu foi a pronúncia escrita, como aproximação. No celular, a voz se instala nas configurações de texto para voz do Android.`
+              : `Áudio pela voz do aparelho${idioma === 'grego' ? ', na pronúncia moderna do grego' : ''}; se ele não tiver voz em ${idioma}, vale a pronúncia escrita.`}
           </p>
           <div className="mt-6 flex items-center justify-between">
             <button

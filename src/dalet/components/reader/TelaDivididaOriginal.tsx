@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { carregarDadosServidor } from '../../core/dadosServidor';
 import { getBiblicalTextService } from '../../services/biblicalTextService';
 import { readerStrongAboveLineHeight } from '../../services/readerDisplayPrefs';
+import { falarTexto, pararVoz } from '../pronuncia';
 import {
   casarStrongOriginal,
   type TokenOriginalStrong,
@@ -99,6 +100,26 @@ export default function TelaDivididaOriginal({ bookId, chapter, testament, modoS
     return out;
   }, [mostrarStrong, versos, tokensCapitulo]);
   const rtl = ladoEfetivo !== 'outra' && ARQUIVOS[ladoEfetivo].rtl;
+  // Áudio do original (30 dez 2026): ouvir o capítulo ou um
+  // versículo em hebraico/grego pela voz do aparelho. Aramaico
+  // (escrita siríaca) não tem voz nos aparelhos comuns: sem
+  // botão, com aviso honesto. Sem voz do idioma, aviso na tela
+  // em vez de leitura errada com voz portuguesa.
+  const idiomaVoz = ladoEfetivo === 'hebraico' ? 'he-IL' as const
+    : ladoEfetivo === 'grego' ? 'el-GR' as const : null;
+  const [ouvindo, setOuvindo] = useState<number | 'capitulo' | null>(null);
+  const [semVoz, setSemVoz] = useState(false);
+  useEffect(() => { pararVoz(); setOuvindo(null); setSemVoz(false); },
+    [bookId, chapter, ladoEfetivo]);
+  const ouvir = async (alvo: number | 'capitulo', texto: string) => {
+    if (!idiomaVoz) return;
+    if (ouvindo === alvo) { pararVoz(); setOuvindo(null); return; }
+    setSemVoz(false); setOuvindo(alvo);
+    const r = await falarTexto(texto, idiomaVoz, {
+      rate: 0.8, onFim: () => setOuvindo(null),
+    });
+    if (r !== 'falando') { setOuvindo(null); setSemVoz(true); }
+  };
   return (
     <section aria-label="Texto ao lado" className="h-full min-h-0 min-w-0 overflow-y-auto overscroll-contain rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 lg:h-auto lg:overflow-visible">
       <div className="mb-3 flex flex-wrap gap-2">
@@ -109,7 +130,17 @@ export default function TelaDivididaOriginal({ bookId, chapter, testament, modoS
             {o.rotulo}
           </button>
         ))}
+        {idiomaVoz && versos && versos.some(Boolean) && (
+          <button type="button" aria-pressed={ouvindo === 'capitulo'}
+            onClick={() => void ouvir('capitulo', versos.filter(Boolean).join(' '))}
+            className="min-h-[44px] rounded-full border border-[var(--dalet-border)] px-4 text-sm font-semibold cursor-pointer touch-manipulation">
+            {ouvindo === 'capitulo' ? '■ Parar' : `🔊 Ouvir capítulo em ${ladoEfetivo}`}
+          </button>
+        )}
       </div>
+      {semVoz && idiomaVoz && (
+        <p className="mb-3 text-sm">Este aparelho não tem voz em {ladoEfetivo} instalada, então o áudio do original não sai aqui. No celular, a voz se instala nas configurações de texto para voz do Android; no PC, nas vozes do sistema/navegador.</p>
+      )}
       {erro && <p className="text-sm">Não foi possível carregar este texto agora. Confira a internet e tente de novo.</p>}
       {!erro && versos === null && <p className="text-sm">Carregando…</p>}
       {!erro && versos !== null && versos.length === 0 && <p className="text-sm">Este capítulo não está nesta base.</p>}
@@ -122,6 +153,15 @@ export default function TelaDivididaOriginal({ bookId, chapter, testament, modoS
               className="mx-1 min-h-[32px] min-w-[32px] align-super text-[0.65em] font-bold text-[#9A7B2D] cursor-pointer touch-manipulation">
               {i + 1}
             </button>
+            {idiomaVoz && (
+              <button type="button"
+                aria-label={ouvindo === i + 1 ? `Parar o versículo ${i + 1}` : `Ouvir o versículo ${i + 1} em ${ladoEfetivo}`}
+                aria-pressed={ouvindo === i + 1}
+                onClick={() => void ouvir(i + 1, texto)}
+                className="mx-1 min-h-[32px] min-w-[32px] align-super text-[0.7em] cursor-pointer touch-manipulation">
+                {ouvindo === i + 1 ? '■' : '🔊'}
+              </button>
+            )}
             {texto.split(/(\s+)/).map((parte, j) => {
               if (!parte.trim()) return parte;
               const indice = texto.slice(0, texto.split(/(\s+)/).slice(0, j).join('').length)
@@ -154,6 +194,12 @@ export default function TelaDivididaOriginal({ bookId, chapter, testament, modoS
       </div>
       {strongOriginal && ladoEfetivo === 'aramaico' && (
         <p className="mt-3 text-xs opacity-75">Número Strong nos originais: hebraico e grego. O aramaico ainda não tem correspondência confirmada e fica sem número.</p>
+      )}
+      {ladoEfetivo === 'aramaico' && (
+        <p className="mt-3 text-xs opacity-75">Áudio: a escrita siríaca do aramaico não tem voz nos aparelhos comuns, por isso este lado fica sem botão de ouvir.</p>
+      )}
+      {idiomaVoz && (
+        <p className="mt-3 text-xs opacity-75">Áudio pela voz do aparelho{ladoEfetivo === 'grego' ? ', na pronúncia moderna do grego' : ''}; tocar numa palavra abre a ficha, onde também dá para ouvir a palavra.</p>
       )}
       {ladoEfetivo !== 'outra' && <p className="mt-3 text-xs opacity-75">{ARQUIVOS[ladoEfetivo].credito}</p>}
     </section>

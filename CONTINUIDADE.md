@@ -11200,3 +11200,19 @@ Bíblia completa.
   aparelhos dele. Para provar, enviar novo magic link
   (respeitando o limite de e-mails do Supabase) e tocar nele:
   deve abrir em Conta e Sincronização já entrado.
+
+- Áudio em hebraico e grego publicado em 30 dez 2026 com
+  aprovação de Genildo: serviço único de voz do aparelho
+  (espera a lista de vozes, limpa cantilação mantendo vogais,
+  quebra capítulo em pedaços, parar; sem voz do idioma não lê
+  o original com voz portuguesa — avisa na tela e lê a
+  pronúncia escrita como aproximação declarada). Texto bíblico
+  na tela dividida: ouvir capítulo e versículo em hebraico/
+  grego; aramaico (escrita siríaca) sem botão, com aviso
+  honesto. Ficha da palavra e ficha Strong do dicionário com
+  ouvir no original. Cursos: exemplos, Momento Conversação e
+  leitura com reserva pela pronúncia escrita, parar áudio e
+  aviso quando falta voz. Voz grega na pronúncia moderna,
+  declarada na tela. Prova audio-originais 10 verdes, tsc
+  limpo; deploy manual de produção na Vercel; não testado nos
+  aparelhos dele (som depende da voz instalada).

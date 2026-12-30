@@ -8,6 +8,7 @@ import {
   type StrongOccurrenceItem,
 } from '../core/strongService';
 import { DaletButton } from '../ui/DaletButton';
+import { falarTexto } from './pronuncia';
 import { DaletIcon } from '../ui/DaletIcons';
 import img01 from '../../assets/images/inicio-original-01-v4.webp';
 import img03 from '../../assets/images/inicio-original-03-v4.webp';
@@ -55,6 +56,7 @@ interface Props {
 }
 
 export function StrongEntryDetailView({ entry, onBack, rotuloVoltar, onSelectStrongCode, onOpenVerseInReader }: Props) {
+  const [semVozStrong, setSemVozStrong] = useState(false);
   const isHebrew = entry.area === 'hebraico';
   const maxId = isHebrew ? HEBREW_MAX_ID : GREEK_MAX_ID;
   const prefix = isHebrew ? 'H' : 'G';
@@ -143,6 +145,17 @@ export function StrongEntryDetailView({ entry, onBack, rotuloVoltar, onSelectStr
             {entry.originalWord}
           </span>
           <span className="mt-1 block text-xl italic text-[var(--dalet-olive-900)]">{entry.transliteration} · {entry.pronunciation}</span>
+          <button type="button"
+            aria-label={`Ouvir ${entry.originalWord} em ${lingua}`}
+            onClick={() => { setSemVozStrong(false); void falarTexto(entry.originalWord, isHebrew ? 'he-IL' : 'el-GR', { rate: 0.75, reservaPt: entry.pronunciation }).then((r) => { if (r !== 'falando') setSemVozStrong(true); }); }}
+            className="mt-3 min-h-[44px] cursor-pointer rounded-full border border-[var(--dalet-border)] px-5 text-sm font-semibold touch-manipulation">
+            🔊 Ouvir em {lingua}
+          </button>
+          {semVozStrong && (
+            <span className="mt-2 block text-sm text-[var(--dalet-ink-muted)]">
+              Este aparelho não tem voz em {lingua} instalada: o que você ouviu foi a pronúncia escrita, como aproximação.
+            </span>
+          )}
           <span className="mt-2 block text-[15px] text-[var(--dalet-ink-muted)]">{entry.definition}</span>
           <span className="mt-3 block text-xs text-[var(--dalet-ink-subtle)]">Arte Dalet Estudos</span>
         </figcaption>

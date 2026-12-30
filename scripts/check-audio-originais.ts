@@ -1,0 +1,44 @@
+import { readFileSync } from 'node:fs';
+import { limparParaVoz, pedacosParaVoz } from '../src/dalet/components/pronuncia';
+// Áudio hebraico/grego em toda a aplicação (pedido de Genildo,
+// 30 dez 2026): texto bíblico original, palavra/ficha e cursos
+// audíveis pela voz do aparelho, sem leitura errada quando o
+// aparelho não tem voz do idioma.
+const pronuncia = readFileSync('src/dalet/components/pronuncia.ts', 'utf8');
+const tela = readFileSync('src/dalet/components/reader/TelaDivididaOriginal.tsx', 'utf8');
+const palavra = readFileSync('src/dalet/components/WordStudySheet.tsx', 'utf8');
+const ficha = readFileSync('src/dalet/components/StrongEntryDetailView.tsx', 'utf8');
+const curso = readFileSync('src/dalet/modules/CursosIdiomasSection.tsx', 'utf8');
+
+const gen11 = limparParaVoz('בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים אֵ֥ת הַשָּׁמַ֖יִם', 'he-IL');
+const pedacos = pedacosParaVoz('Ἐν ἀρχῇ ἦν ὁ λόγος. '.repeat(30));
+
+const checks: Array<[string, boolean]> = [
+  ['cantilação sai, vogais ficam para a voz ler',
+    !/[֑-֯]/.test(gen11) && gen11.includes('בְּרֵאשִׁית')],
+  ['texto longo quebra em pedaços curtos',
+    pedacos.length > 1 && pedacos.every((p) => p.length <= 180)],
+  ['espera a lista de vozes do aparelho (voiceschanged)',
+    pronuncia.includes('voiceschanged')],
+  ['sem voz do idioma não lê o original com voz portuguesa',
+    pronuncia.includes("'sem-voz'") && pronuncia.includes('reservaPt')],
+  ['texto bíblico: ouvir capítulo e versículo no original',
+    tela.includes('Ouvir capítulo em') && tela.includes('Ouvir o versículo')],
+  ['aramaico sem botão, com aviso honesto',
+    tela.includes('escrita siríaca') && tela.includes("idiomaVoz = ladoEfetivo === 'hebraico'")],
+  ['palavra clicada ouve com reserva declarada',
+    palavra.includes('falarTexto') && palavra.includes('semVozOriginal')],
+  ['ficha Strong ganha botão de ouvir',
+    ficha.includes('Ouvir em {lingua}') && ficha.includes('falarTexto')],
+  ['curso ouve original com reserva e parar',
+    curso.includes('ouvirOriginal') && curso.includes('Parar áudio')],
+  ['pronúncia moderna do grego declarada',
+    tela.includes('pronúncia moderna do grego') && curso.includes('pronúncia moderna do grego')],
+];
+let falhas = 0;
+for (const [nome, ok] of checks) {
+  console.log(`${ok ? '✓' : '✗'} ${nome}`);
+  if (!ok) falhas++;
+}
+if (falhas) { console.error(`check-audio-originais: ${falhas} falha(s)`); process.exit(1); }
+console.log(`check-audio-originais: ${checks.length} verificações verdes.`);

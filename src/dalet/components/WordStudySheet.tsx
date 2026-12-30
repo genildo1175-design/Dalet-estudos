@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { radioLigada } from '../player/radioDalet';
+import { falarTexto } from './pronuncia';
 import { Volume2 } from 'lucide-react';
 import {
   enrichOccurrencesWithSamples,
@@ -297,20 +298,16 @@ export function WordStudySheet({
     initialStrongCode,
   ]);
 
-  /** Lê a palavra original com a síntese de voz do aparelho. */
-  const speakOriginal = (text: string, area: 'hebraico' | 'grego') => {
+  const [semVozOriginal, setSemVozOriginal] = useState(false);
+  /** Lê a palavra original com a voz do aparelho; sem voz do
+   *  idioma, lê a pronúncia escrita como aproximação declarada
+   *  e avisa na tela (nunca o original com voz portuguesa). */
+  const speakOriginal = (text: string, area: 'hebraico' | 'grego', reservaPt?: string) => {
     if (!speechSupported || !text || radioLigada()) return;
-    try {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = area === 'hebraico' ? 'he-IL' : 'el-GR';
-      utterance.onend = () => setSpeaking(false);
-      utterance.onerror = () => setSpeaking(false);
-      setSpeaking(true);
-      window.speechSynthesis.speak(utterance);
-    } catch {
-      setSpeaking(false);
-    }
+    setSpeaking(true); setSemVozOriginal(false);
+    void falarTexto(text, area === 'hebraico' ? 'he-IL' : 'el-GR', {
+      rate: 0.75, reservaPt, onFim: () => setSpeaking(false),
+    }).then((r) => { if (r !== 'falando') setSemVozOriginal(true); });
   };
 
   // Ocorrências do Strong selecionado.
@@ -827,7 +824,7 @@ export function WordStudySheet({
                   aria-label="Ouvir a palavra original"
                   title="Ouvir a palavra original (síntese de voz do aparelho)"
                   onClick={() =>
-                    speakOriginal(strongEntry.originalWord, strongEntry.area)
+                    speakOriginal(strongEntry.originalWord, strongEntry.area, strongEntry.pronunciation)
                   }
                   className="inline-flex items-center justify-center rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-ivory)]/60 p-2 text-[var(--dalet-olive-900)] hover:border-[var(--dalet-gold-500)] cursor-pointer"
                 >
@@ -838,6 +835,11 @@ export function WordStudySheet({
               {strongEntry.transliteration && (
                 <p className="font-serif italic text-2xl text-[var(--dalet-gold-700)] break-words">
                   {strongEntry.transliteration}
+                </p>
+              )}
+              {semVozOriginal && (
+                <p className="text-sm text-[var(--dalet-ink-muted)]">
+                  Este aparelho não tem voz em {strongEntry.area} instalada: o que você ouviu foi a pronúncia escrita, como aproximação.
                 </p>
               )}
             </header>
@@ -1145,7 +1147,7 @@ export function WordStudySheet({
                 aria-label="Ouvir a palavra original"
                 title="Ouvir a palavra original (síntese de voz do aparelho)"
                 onClick={() =>
-                  speakOriginal(strongEntry.originalWord, strongEntry.area)
+                  speakOriginal(strongEntry.originalWord, strongEntry.area, strongEntry.pronunciation)
                 }
                 className="inline-flex items-center justify-center rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-2.5 text-[var(--dalet-olive-900)] transition-colors hover:border-[var(--dalet-gold-500)] cursor-pointer"
               >
