@@ -3323,6 +3323,12 @@ export default function LeituraBiblicaModule({
             traducaoOriginal={displayPrefs.originalTranslation}
             previewTransliteration={displayPrefs.previewTransliteration}
             previewPronunciation={displayPrefs.previewPronunciation}
+            transliterationFontFamily={displayPrefs.originalTransliterationFontFamily}
+            transliterationColor={displayPrefs.originalTransliterationColor}
+            transliterationSizePercent={displayPrefs.originalTransliterationSizePercent}
+            pronunciationFontFamily={displayPrefs.originalPronunciationFontFamily}
+            pronunciationColor={displayPrefs.originalPronunciationColor}
+            pronunciationSizePercent={displayPrefs.originalPronunciationSizePercent}
             onAnotarVersiculo={abrirAnotacaoVersiculo}
             onEstudoVersiculo={() => openPanelTab('contexto')}
             onPalavra={(palavra, versiculo, _textoOriginal, indice, codigoConfirmado) => {

@@ -188,6 +188,13 @@ export interface ReaderDisplayPrefs {
   /** Prévia da ficha ao passar o mouse (30 dez 2026): transliteração e pronúncia só entram no balão se o usuário ligar no Aa. Nascem desligadas. */
   previewTransliteration: boolean;
   previewPronunciation: boolean;
+  /** Fonte, cor e tamanho próprios das linhas embaixo do original. */
+  originalTransliterationFontFamily: ReaderFontFamily;
+  originalTransliterationColor: ReaderTextColorId;
+  originalTransliterationSizePercent: number;
+  originalPronunciationFontFamily: ReaderFontFamily;
+  originalPronunciationColor: ReaderTextColorId;
+  originalPronunciationSizePercent: number;
 }
 
 /** Tradução embaixo do original na tela inteira (menu Aa). */
@@ -237,6 +244,12 @@ export const DEFAULT_READER_DISPLAY_PREFS: ReaderDisplayPrefs = {
   originalTranslation: 'atual',
   previewTransliteration: false,
   previewPronunciation: false,
+  originalTransliterationFontFamily: 'classica',
+  originalTransliterationColor: 'padrao',
+  originalTransliterationSizePercent: 100,
+  originalPronunciationFontFamily: 'classica',
+  originalPronunciationColor: 'padrao',
+  originalPronunciationSizePercent: 100,
 };
 
 /**
@@ -442,6 +455,19 @@ export function stepReaderStrongAboveSize(
   return normalizeReaderStrongAboveSize(
     current + direction * READER_STRONG_ABOVE_SIZE_STEP,
   );
+}
+
+/** Tamanho das linhas de transliteração/pronúncia: 70% a 160%. */
+export const READER_ORIGINAL_LINE_SIZE_MIN = 70;
+export const READER_ORIGINAL_LINE_SIZE_MAX = 160;
+export function normalizeReaderOriginalLineSize(value: unknown): number {
+  const numeric = typeof value === 'number' ? value : Number(value);
+  if (!Number.isFinite(numeric)) return 100;
+  const stepped = Math.round(numeric / 10) * 10;
+  return Math.min(READER_ORIGINAL_LINE_SIZE_MAX, Math.max(READER_ORIGINAL_LINE_SIZE_MIN, stepped));
+}
+export function stepReaderOriginalLineSize(current: number, direction: -1 | 1): number {
+  return normalizeReaderOriginalLineSize(current + direction * 10);
 }
 
 /**
@@ -696,6 +722,20 @@ export function sanitizeReaderDisplayPrefs(raw: unknown): ReaderDisplayPrefs {
       : DEFAULT_READER_DISPLAY_PREFS.originalTranslation,
     previewTransliteration: value.previewTransliteration === true,
     previewPronunciation: value.previewPronunciation === true,
+    originalTransliterationFontFamily: READER_FONT_FAMILIES.some((item) => item.id === value.originalTransliterationFontFamily)
+      ? (value.originalTransliterationFontFamily as ReaderFontFamily)
+      : DEFAULT_READER_DISPLAY_PREFS.originalTransliterationFontFamily,
+    originalTransliterationColor: READER_TEXT_COLORS.some((item) => item.id === value.originalTransliterationColor)
+      ? (value.originalTransliterationColor as ReaderTextColorId)
+      : DEFAULT_READER_DISPLAY_PREFS.originalTransliterationColor,
+    originalTransliterationSizePercent: normalizeReaderOriginalLineSize(value.originalTransliterationSizePercent),
+    originalPronunciationFontFamily: READER_FONT_FAMILIES.some((item) => item.id === value.originalPronunciationFontFamily)
+      ? (value.originalPronunciationFontFamily as ReaderFontFamily)
+      : DEFAULT_READER_DISPLAY_PREFS.originalPronunciationFontFamily,
+    originalPronunciationColor: READER_TEXT_COLORS.some((item) => item.id === value.originalPronunciationColor)
+      ? (value.originalPronunciationColor as ReaderTextColorId)
+      : DEFAULT_READER_DISPLAY_PREFS.originalPronunciationColor,
+    originalPronunciationSizePercent: normalizeReaderOriginalLineSize(value.originalPronunciationSizePercent),
   };
 }
 

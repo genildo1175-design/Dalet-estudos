@@ -1,7 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { carregarDadosServidor } from '../../core/dadosServidor';
 import { getBiblicalTextService } from '../../services/biblicalTextService';
-import { readerStrongAboveLineHeight, type ReaderOriginalTranslation } from '../../services/readerDisplayPrefs';
+import { readerFontFamilyStyle, readerStrongAboveLineHeight, type ReaderFontFamily, type ReaderOriginalTranslation, type ReaderTextColorId } from '../../services/readerDisplayPrefs';
+import { buildStrongPreview, strongPreviewPosition, type StrongPreviewContent } from '../../services/strongPreview';
+import { StrongPreviewBalloon } from './StrongPreviewBalloon';
 import { falarTexto, pararVoz } from '../pronuncia';
 import { VERSE_HIGHLIGHT_OPTIONS, type VerseHighlightTone } from '../../core/biblicalBooks';
 import { DaletIcon } from '../../ui';
@@ -20,7 +22,7 @@ const ARQUIVOS: Record<string, { arquivo: string; credito: string; rtl: boolean 
 const validar = (d: unknown): d is DadosOriginal =>
   !!d && typeof d === 'object' && 'livros' in (d as object);
 
-export default function TelaDivididaOriginal({ bookId, bookName, chapter, testament, modoSimples, traducaoAtual, fontSizePx, selectedVerseNumber, versosPortugues = [], onPalavra, strongOriginal = false, strongSizePercent = 100, traducaoOriginal = 'atual', previewTransliteration = false, previewPronunciation = false, onAnotarVersiculo, onEstudoVersiculo }: {
+export default function TelaDivididaOriginal({ bookId, bookName, chapter, testament, modoSimples, traducaoAtual, fontSizePx, selectedVerseNumber, versosPortugues = [], onPalavra, strongOriginal = false, strongSizePercent = 100, traducaoOriginal = 'atual', previewTransliteration = false, previewPronunciation = false, transliterationFontFamily = 'classica', transliterationColor = 'padrao', transliterationSizePercent = 100, pronunciationFontFamily = 'classica', pronunciationColor = 'padrao', pronunciationSizePercent = 100, onAnotarVersiculo, onEstudoVersiculo }: {
   bookId: string; bookName?: string; chapter: number; testament: 'AT' | 'NT'; modoSimples: boolean;
   /** Tradução em português por versículo (índice 0 = v.1), para a
    *  tela inteira do original mostrar a tradução embaixo de cada
@@ -46,6 +48,13 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
    *  original (correção de Genildo, 30 dez 2026) — não no balão. */
   previewTransliteration?: boolean;
   previewPronunciation?: boolean;
+  /** Aa: fonte, cor e tamanho próprios de cada linha embaixo. */
+  transliterationFontFamily?: ReaderFontFamily;
+  transliterationColor?: ReaderTextColorId;
+  transliterationSizePercent?: number;
+  pronunciationFontFamily?: ReaderFontFamily;
+  pronunciationColor?: ReaderTextColorId;
+  pronunciationSizePercent?: number;
   /** Mesma barrinha de propriedades do português (print de
    *  Genildo, 30 dez 2026): Anotar e Estudo & Exegese do
    *  versículo, vindos do Leitor. */
@@ -94,8 +103,8 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
   // buscado e o texto fica como sempre.
   const mostrarStrong =
     strongOriginal && (ladoEfetivo === 'hebraico' || ladoEfetivo === 'grego');
-  // Tokens também sem o número ligado: o balão ao passar o mouse
-  // (transliteração, pronúncia, resumo) precisa deles. Só busca
+  // Tokens também sem o número ligado: o balão da prévia da
+  // ficha ao passar o mouse precisa do código confirmado. Só busca
   // com o lado original aberto — nada em segundo plano.
   const buscarTokens = ladoEfetivo === 'hebraico' || ladoEfetivo === 'grego';
   const [tokensCarregados, setTokensCarregados] = useState(false);
@@ -123,15 +132,60 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
     });
     return out;
   }, [buscarTokens, versos, tokensCapitulo]);
-  // Balão da palavra (mouse/foco): transliteração, pronúncia e
-  // resumo curto do dicionário/interlinear, sem abrir a ficha.
-  const [balao, setBalao] = useState<{ x: number; y: number; abaixo: boolean; palavra: string; token: TokenOriginalStrong } | null>(null);
-  const mostrarBalao = (e: { currentTarget: HTMLElement }, palavra: string, token: TokenOriginalStrong | null) => {
-    if (!token) return;
+  // Balão da palavra (mouse/foco): MESMO cartão da prévia da
+  // ficha Strong do texto em português (print de Genildo, 30 dez
+  // 2026) — código, original, transliteração, pronúncia,
+  // definição, ocorrências e selo; clique abre a ficha completa.
+  const [balao, setBalao] = useState<{ code: string; left: number; top: number; side: 'acima' | 'abaixo'; content: StrongPreviewContent | null } | null>(null);
+  const balaoTimerRef = useRef<number | null>(null);
+  const balaoTokenRef = useRef(0);
+  const esconderBalao = useCallback(() => {
+    balaoTokenRef.current += 1;
+    if (balaoTimerRef.current !== null) {
+      window.clearTimeout(balaoTimerRef.current);
+      balaoTimerRef.current = null;
+    }
+    setBalao(null);
+  }, []);
+  const mostrarBalao = (e: { currentTarget: HTMLElement }, _palavra: string, token: TokenOriginalStrong | null) => {
+    if (!token?.code) return;
     const r = e.currentTarget.getBoundingClientRect();
-    const abaixo = r.top < 190;
-    setBalao({ x: Math.min(Math.max(r.left + r.width / 2, 130), window.innerWidth - 130), y: abaixo ? r.bottom + 8 : r.top - 8, abaixo, palavra, token });
+    const anchor = { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+    if (balaoTimerRef.current !== null) window.clearTimeout(balaoTimerRef.current);
+    const meuToken = balaoTokenRef.current + 1;
+    balaoTokenRef.current = meuToken;
+    balaoTimerRef.current = window.setTimeout(() => {
+      balaoTimerRef.current = null;
+      const position = strongPreviewPosition(anchor, { width: window.innerWidth, height: window.innerHeight });
+      setBalao({ code: token.code, ...position, content: null });
+      void import('../../services/wordStudyService')
+        .then(({ fetchStrongEntryResult }) => fetchStrongEntryResult(token.code))
+        .then((result) => {
+          if (balaoTokenRef.current !== meuToken) return;
+          setBalao((antes) => antes && antes.code === token.code
+            ? { ...antes, content: buildStrongPreview(token.code, result) } : antes);
+        })
+        .catch(() => {
+          if (balaoTokenRef.current !== meuToken) return;
+          setBalao((antes) => antes && antes.code === token.code
+            ? { ...antes, content: buildStrongPreview(token.code, { status: 'error', error: undefined as never }) } : antes);
+        });
+    }, 220);
   };
+  useEffect(() => { esconderBalao(); }, [bookId, chapter, ladoEfetivo, esconderBalao]);
+  useEffect(() => {
+    if (!balao) return;
+    const fechar = () => esconderBalao();
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') esconderBalao(); };
+    window.addEventListener('scroll', fechar, { capture: true, passive: true });
+    window.addEventListener('resize', fechar);
+    window.addEventListener('keydown', esc);
+    return () => {
+      window.removeEventListener('scroll', fechar, { capture: true });
+      window.removeEventListener('resize', fechar);
+      window.removeEventListener('keydown', esc);
+    };
+  }, [balao, esconderBalao]);
   const rtl = ladoEfetivo !== 'outra' && ARQUIVOS[ladoEfetivo].rtl;
   // Áudio do original (30 dez 2026): ouvir o capítulo ou um
   // versículo em hebraico/grego pela voz do aparelho. Aramaico
@@ -324,7 +378,7 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
   // Palavras clicáveis do original — MESMA renderização na
   // divisão e na tela inteira (antes a tela inteira era texto
   // puro e o Strong do Aa sumia lá). Mouse/foco abre o balão
-  // com transliteração, pronúncia e resumo; clique abre a ficha.
+  // com a prévia da ficha Strong; clique abre a ficha completa.
   const palavrasDoVerso = (texto: string, verso: number) => {
     let indice = -1;
     return texto.split(/(\s+)/).map((parte, j) => {
@@ -337,9 +391,9 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
         <button key={j} type="button"
           aria-label={codigo ? `${parte}: abrir o Strong ${codigo}` : `${parte}: abrir no Strong`}
           onMouseEnter={(e) => mostrarBalao(e, parte, token)}
-          onMouseLeave={() => setBalao(null)}
+          onMouseLeave={esconderBalao}
           onFocus={(e) => mostrarBalao(e, parte, token)}
-          onBlur={() => setBalao(null)}
+          onBlur={esconderBalao}
           onClick={() => onPalavra?.(parte, verso, texto, meuIndice, codigo ?? token?.code)}
           className="cursor-pointer rounded px-0.5 touch-manipulation hover:bg-[#F3E9C8] focus:bg-[#F3E9C8]">
           {parte}
@@ -369,16 +423,26 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
     if (!tokens?.some(Boolean)) return null;
     const linha = (campo: 'transliteration' | 'pronunciation') =>
       tokens.map((tk) => tk?.[campo]?.trim() || '—').join(' ');
+    const estiloLinha = (fonte: ReaderFontFamily, tamanho: number) => ({
+      ...readerFontFamilyStyle(fonte),
+      fontSize: `${(0.72 * tamanho) / 100}em`,
+    });
     return (
       <span dir="ltr" lang="pt-BR" className="mt-1 block text-left">
         {previewTransliteration && (
-          <span data-dalet-linha="transliteracao" className="block text-[0.72em] italic leading-snug opacity-80">
-            <span className="not-italic font-semibold">Transliteração:</span> {linha('transliteration')}
+          <span data-dalet-linha="transliteracao" data-dalet-linha-cor={transliterationColor}
+            aria-label={`Transliteração: ${linha('transliteration')}`}
+            className="dalet-linha-original block italic leading-snug"
+            style={estiloLinha(transliterationFontFamily, transliterationSizePercent)}>
+            {linha('transliteration')}
           </span>
         )}
         {previewPronunciation && (
-          <span data-dalet-linha="pronuncia" className="block text-[0.72em] italic leading-snug opacity-80">
-            <span className="not-italic font-semibold">Pronúncia:</span> {linha('pronunciation')}
+          <span data-dalet-linha="pronuncia" data-dalet-linha-cor={pronunciationColor}
+            aria-label={`Pronúncia: ${linha('pronunciation')}`}
+            className="dalet-linha-original block italic leading-snug"
+            style={estiloLinha(pronunciationFontFamily, pronunciationSizePercent)}>
+            {linha('pronunciation')}
           </span>
         )}
       </span>
@@ -509,13 +573,8 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
         </div>
       )}
       {balao && (
-        <div role="tooltip" dir="ltr"
-          className={`pointer-events-none fixed z-[210] w-[260px] -translate-x-1/2 rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-olive-900)] px-3 py-2 text-left text-[var(--dalet-ivory)] shadow-xl ${balao.abaixo ? '' : '-translate-y-full'}`}
-          style={{ left: balao.x, top: balao.y }}>
-          <p className="text-base font-bold">{balao.palavra} <span className="text-xs font-semibold opacity-80">{balao.token.code}</span></p>
-          {balao.token.lexicalMeaning && <p className="text-sm opacity-90">{balao.token.lexicalMeaning}</p>}
-          <p className="mt-1 text-[11px] opacity-70">Toque na palavra para abrir a ficha completa.</p>
-        </div>
+        <StrongPreviewBalloon code={balao.code} content={balao.content}
+          left={balao.left} top={balao.top} side={balao.side} zClass="z-[210]" />
       )}
     </section>
   );

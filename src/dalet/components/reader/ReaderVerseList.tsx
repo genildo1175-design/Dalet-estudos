@@ -39,6 +39,7 @@ import {
   strongPreviewPosition,
   type StrongPreviewContent,
 } from '../../services/strongPreview';
+import { StrongPreviewBalloon } from './StrongPreviewBalloon';
 import {
   readerFontFamilyStyle,
   readerHeadingFontSizePx,
@@ -919,46 +920,14 @@ export function ReaderVerseList({
       {/* Prévia do número Strong: balão pequeno um pouco acima da palavra, só leitura (o clique continua no número e
           abre o popup completo que já existe). */}
       {strongPreview && (
-        <div
-          role="tooltip"
-          aria-label={`Prévia do Strong ${strongPreview.code}`}
-          className={`pointer-events-none fixed z-50 w-[272px] max-w-[calc(100vw-16px)] rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-3 shadow-lg ${strongPreview.side === 'acima' ? '-translate-y-full' : ''}`}
-          style={{ left: strongPreview.left, top: strongPreview.top }}
-        >
-          <div className="flex items-baseline gap-2">
-            <span className="rounded-full bg-[var(--dalet-gold-100)] px-2 py-0.5 text-xs font-bold text-[var(--dalet-strong-above)]">
-              {strongPreview.code}
-            </span>
-            {strongPreview.content?.original && (
-              <span className="font-serif text-lg font-semibold leading-none text-[var(--dalet-ink)]">
-                {strongPreview.content.original}
-              </span>
-            )}
-          </div>
-          <p className="mt-1.5 text-sm leading-snug text-[var(--dalet-ink)]">
-            {strongPreview.content
-              ? strongPreview.content.text
-              : 'Buscando prévia…'}
-          </p>
-          {strongPreview.content?.occurrencesCount && (
-            <p className="mt-1 text-xs text-[var(--dalet-ink-muted)]">
-              {strongPreview.content.occurrencesCount.toLocaleString('pt-BR')}{' '}
-              {strongPreview.content.occurrencesCount === 1
-                ? 'ocorrência na Bíblia'
-                : 'ocorrências na Bíblia'}
-            </p>
-          )}
-          {strongPreview.content?.note && (
-            <p className="mt-1 text-[11px] leading-snug text-[var(--dalet-ink-muted)]">
-              {strongPreview.content.note}
-            </p>
-          )}
-          <p className="mt-2 border-t border-[var(--dalet-border)] pt-1.5 text-[11px] font-medium text-[var(--dalet-ink-muted)]">
-            {modoSimples
-              ? 'Clique na palavra para ver o significado completo.'
-              : 'Clique na palavra para abrir o verbete completo.'}
-          </p>
-        </div>
+        <StrongPreviewBalloon
+          code={strongPreview.code}
+          content={strongPreview.content}
+          left={strongPreview.left}
+          top={strongPreview.top}
+          side={strongPreview.side}
+          cliqueTexto={modoSimples ? 'Clique na palavra para ver o significado completo.' : 'Clique na palavra para abrir o verbete completo.'}
+        />
       )}
     </>
   );

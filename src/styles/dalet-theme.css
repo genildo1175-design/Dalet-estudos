@@ -467,6 +467,41 @@ html[data-dalet-reader-heading-color='vinho'] [data-dalet-panel-modo='escuro'] {
 html[data-dalet-reader-heading-color='marrom'] [data-dalet-panel-modo='claro'] { --dalet-reader-heading: #7A4A21; }
 html[data-dalet-reader-heading-color='marrom'] [data-dalet-panel-modo='escuro'] { --dalet-reader-heading: #E0B07F; }
 
+/* Linhas de transliteração/pronúncia embaixo do original (Aa):
+   cor própria por linha, mesma paleta conferida, tom conforme
+   tema e modo do painel. 'padrao' segue a tinta do texto. */
+.dalet-linha-original { color: var(--dalet-ink); opacity: .82; }
+.dalet-linha-original[data-dalet-linha-cor='petroleo'] { color: #2F5D62; opacity: 1; }
+.dalet-linha-original[data-dalet-linha-cor='azul'] { color: #2456A6; opacity: 1; }
+.dalet-linha-original[data-dalet-linha-cor='roxo'] { color: #6D3BB3; opacity: 1; }
+.dalet-linha-original[data-dalet-linha-cor='verde'] { color: #2E6B34; opacity: 1; }
+.dalet-linha-original[data-dalet-linha-cor='vinho'] { color: #9C2B3F; opacity: 1; }
+.dalet-linha-original[data-dalet-linha-cor='marrom'] { color: #7A4A21; opacity: 1; }
+html[data-dalet-theme='dark'] .dalet-linha-original[data-dalet-linha-cor='petroleo'],
+html[data-dalet-theme='black'] .dalet-linha-original[data-dalet-linha-cor='petroleo'],
+[data-dalet-panel-modo='escuro'] .dalet-linha-original[data-dalet-linha-cor='petroleo'] { color: #8FD0C2; }
+html[data-dalet-theme='dark'] .dalet-linha-original[data-dalet-linha-cor='azul'],
+html[data-dalet-theme='black'] .dalet-linha-original[data-dalet-linha-cor='azul'],
+[data-dalet-panel-modo='escuro'] .dalet-linha-original[data-dalet-linha-cor='azul'] { color: #8FB4F0; }
+html[data-dalet-theme='dark'] .dalet-linha-original[data-dalet-linha-cor='roxo'],
+html[data-dalet-theme='black'] .dalet-linha-original[data-dalet-linha-cor='roxo'],
+[data-dalet-panel-modo='escuro'] .dalet-linha-original[data-dalet-linha-cor='roxo'] { color: #C4A6F5; }
+html[data-dalet-theme='dark'] .dalet-linha-original[data-dalet-linha-cor='verde'],
+html[data-dalet-theme='black'] .dalet-linha-original[data-dalet-linha-cor='verde'],
+[data-dalet-panel-modo='escuro'] .dalet-linha-original[data-dalet-linha-cor='verde'] { color: #8FD69A; }
+html[data-dalet-theme='dark'] .dalet-linha-original[data-dalet-linha-cor='vinho'],
+html[data-dalet-theme='black'] .dalet-linha-original[data-dalet-linha-cor='vinho'],
+[data-dalet-panel-modo='escuro'] .dalet-linha-original[data-dalet-linha-cor='vinho'] { color: #F0A3B0; }
+html[data-dalet-theme='dark'] .dalet-linha-original[data-dalet-linha-cor='marrom'],
+html[data-dalet-theme='black'] .dalet-linha-original[data-dalet-linha-cor='marrom'],
+[data-dalet-panel-modo='escuro'] .dalet-linha-original[data-dalet-linha-cor='marrom'] { color: #E0B07F; }
+[data-dalet-panel-modo='claro'] .dalet-linha-original[data-dalet-linha-cor='petroleo'] { color: #2F5D62; }
+[data-dalet-panel-modo='claro'] .dalet-linha-original[data-dalet-linha-cor='azul'] { color: #2456A6; }
+[data-dalet-panel-modo='claro'] .dalet-linha-original[data-dalet-linha-cor='roxo'] { color: #6D3BB3; }
+[data-dalet-panel-modo='claro'] .dalet-linha-original[data-dalet-linha-cor='verde'] { color: #2E6B34; }
+[data-dalet-panel-modo='claro'] .dalet-linha-original[data-dalet-linha-cor='vinho'] { color: #9C2B3F; }
+[data-dalet-panel-modo='claro'] .dalet-linha-original[data-dalet-linha-cor='marrom'] { color: #7A4A21; }
+
 
 
 /*

@@ -71,9 +71,9 @@ const checks: Array<[string, boolean]> = [
     (tela.match(/palavrasDoVerso\(texto, i \+ 1\)/g) ?? []).length === 2],
   ['cabeçalho da tela inteira grudado no topo, acima da casca (fechar visível)',
     tela.includes('z-[200]') && tela.includes('sticky top-0')],
-  ['balão ao passar o mouse: transliteração, pronúncia e resumo',
-    tela.includes('onMouseEnter') && tela.includes('Transliteração:') &&
-    tela.includes('Pronúncia:') && tela.includes('role="tooltip"')],
+  ['balão ao passar o mouse: mesmo cartão da prévia do português',
+    tela.includes('onMouseEnter') && tela.includes('<StrongPreviewBalloon') &&
+    tela.includes('fetchStrongEntryResult(token.code)')],
   ['token casado traz transliteração/pronúncia/significado do interlinear',
     casarTokensOriginal(['אֱלֹהִים'], [{ originalWord: 'אֱלֹהִים', code: 'H0430', transliteration: 'elohim', pronunciation: 'el-o-heem', lexicalMeaning: 'Deus' }])[0]?.transliteration === 'elohim' &&
     servico.includes('pronunciation: t.pronunciation')],

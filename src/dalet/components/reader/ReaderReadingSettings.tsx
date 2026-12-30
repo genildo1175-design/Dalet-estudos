@@ -44,6 +44,8 @@ import {
   READER_LINE_SPACING_MAX,
   READER_LINE_SPACING_MIN,
   READER_LINKED_COLORS,
+  READER_ORIGINAL_LINE_SIZE_MAX,
+  READER_ORIGINAL_LINE_SIZE_MIN,
   READER_ORIGINAL_TRANSLATION_OPTIONS,
   READER_SPACING_PERCENT_MAX,
   READER_SPACING_PERCENT_MIN,
@@ -54,6 +56,7 @@ import {
   readerFontFamilyStyle,
   stepReaderHeadingFontSize,
   stepReaderLineSpacing,
+  stepReaderOriginalLineSize,
   stepReaderSpacingPercent,
   stepReaderStrongAboveSize,
   type ReaderDisplayPrefs,
@@ -346,6 +349,10 @@ export function ReaderReadingSettings({
   const headingColorLabel =
     READER_HEADING_COLORS.find((item) => item.id === prefs.headingColor)
       ?.label ?? '';
+  const transliterationColorLabel =
+    READER_TEXT_COLORS.find((item) => item.id === prefs.originalTransliterationColor)?.label ?? '';
+  const pronunciationColorLabel =
+    READER_TEXT_COLORS.find((item) => item.id === prefs.originalPronunciationColor)?.label ?? '';
   const headingPreviewFontFamily = readerFontFamilyStyle(
     prefs.headingFontFamily,
   ).fontFamily;
@@ -717,13 +724,13 @@ export function ReaderReadingSettings({
           />
           <SwitchRow
             title="Transliteração embaixo do original"
-            description="Ligada, a transliteração aparece embaixo de cada linha do hebraico/grego (divisão e tela inteira), antes da tradução em português. Não vai no balão da palavra."
+            description="Ligada, aparece embaixo de cada linha do hebraico/grego (divisão e tela inteira), antes da tradução em português, sem o nome antes da linha."
             checked={prefs.previewTransliteration}
             onChange={(next) => onChangePrefs({ previewTransliteration: next })}
           />
           <SwitchRow
             title="Pronúncia embaixo do original"
-            description="Ligada, a pronúncia aparece embaixo de cada linha do hebraico/grego (divisão e tela inteira), antes da tradução em português. Não vai no balão da palavra."
+            description="Ligada, aparece embaixo de cada linha do hebraico/grego (divisão e tela inteira), antes da tradução em português, sem o nome antes da linha."
             checked={prefs.previewPronunciation}
             onChange={(next) => onChangePrefs({ previewPronunciation: next })}
           />
@@ -783,6 +790,74 @@ export function ReaderReadingSettings({
           fontFamily={previewFontFamily}
           previewText="H430"
         />
+      </div>
+      )}
+
+      {/* Fonte, cor e tamanho próprios das linhas embaixo do
+          original (pedido de Genildo, 30 dez 2026): transliteração
+          e pronúncia separadas, escolhas salvas. Só Modo Estudo. */}
+      {!modoSimples && (
+      <div className="mt-2.5 grid grid-cols-1 gap-x-5 gap-y-4 border-t border-[var(--dalet-border)] pt-2.5 @min-[560px]:grid-cols-2">
+        <div className="min-w-0">
+          <FontGrid
+            label="Fonte da transliteração"
+            ariaLabel="Fonte da transliteração embaixo do original"
+            options={READER_FONT_FAMILIES}
+            value={prefs.originalTransliterationFontFamily}
+            onChange={(next) => onChangePrefs({ originalTransliterationFontFamily: next })}
+          />
+          <div className="mt-2.5">
+            <ColorSwatches<ReaderTextColorId>
+              label="Cor da transliteração"
+              selectedLabel={transliterationColorLabel}
+              options={READER_TEXT_COLORS}
+              value={prefs.originalTransliterationColor}
+              onChange={(next) => onChangePrefs({ originalTransliterationColor: next })}
+              isDarkTheme={isDarkTheme}
+              fontFamily={readerFontFamilyStyle(prefs.originalTransliterationFontFamily).fontFamily}
+            />
+          </div>
+          <Stepper
+            label="Tamanho da transliteração"
+            value={`${prefs.originalTransliterationSizePercent}%`}
+            onMinus={() => onChangePrefs({ originalTransliterationSizePercent: stepReaderOriginalLineSize(prefs.originalTransliterationSizePercent, -1) })}
+            onPlus={() => onChangePrefs({ originalTransliterationSizePercent: stepReaderOriginalLineSize(prefs.originalTransliterationSizePercent, 1) })}
+            minusDisabled={prefs.originalTransliterationSizePercent <= READER_ORIGINAL_LINE_SIZE_MIN}
+            plusDisabled={prefs.originalTransliterationSizePercent >= READER_ORIGINAL_LINE_SIZE_MAX}
+            minusLabel="Diminuir o tamanho da transliteração"
+            plusLabel="Aumentar o tamanho da transliteração"
+          />
+        </div>
+        <div className="min-w-0">
+          <FontGrid
+            label="Fonte da pronúncia do original"
+            ariaLabel="Fonte da pronúncia embaixo do original"
+            options={READER_FONT_FAMILIES}
+            value={prefs.originalPronunciationFontFamily}
+            onChange={(next) => onChangePrefs({ originalPronunciationFontFamily: next })}
+          />
+          <div className="mt-2.5">
+            <ColorSwatches<ReaderTextColorId>
+              label="Cor da pronúncia do original"
+              selectedLabel={pronunciationColorLabel}
+              options={READER_TEXT_COLORS}
+              value={prefs.originalPronunciationColor}
+              onChange={(next) => onChangePrefs({ originalPronunciationColor: next })}
+              isDarkTheme={isDarkTheme}
+              fontFamily={readerFontFamilyStyle(prefs.originalPronunciationFontFamily).fontFamily}
+            />
+          </div>
+          <Stepper
+            label="Tamanho da pronúncia do original"
+            value={`${prefs.originalPronunciationSizePercent}%`}
+            onMinus={() => onChangePrefs({ originalPronunciationSizePercent: stepReaderOriginalLineSize(prefs.originalPronunciationSizePercent, -1) })}
+            onPlus={() => onChangePrefs({ originalPronunciationSizePercent: stepReaderOriginalLineSize(prefs.originalPronunciationSizePercent, 1) })}
+            minusDisabled={prefs.originalPronunciationSizePercent <= READER_ORIGINAL_LINE_SIZE_MIN}
+            plusDisabled={prefs.originalPronunciationSizePercent >= READER_ORIGINAL_LINE_SIZE_MAX}
+            minusLabel="Diminuir o tamanho da pronúncia do original"
+            plusLabel="Aumentar o tamanho da pronúncia do original"
+          />
+        </div>
       </div>
       )}
     </div>
