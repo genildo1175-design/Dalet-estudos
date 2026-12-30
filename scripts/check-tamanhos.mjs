@@ -137,7 +137,7 @@ const totalJs = js.reduce(
 );
 // Dados grandes no servidor (29 dez 2026): JSON versionado em
 // dist/dados, fora do JS, com cópia no aparelho depois de abrir.
-for (const nome of ['nomes-v1.json', 'murray-permanecer-v1.json', 'personagens-v1.json', 'enoque-v1.json', 'jasar-v1.json', 'enoque-pt-v1.json', 'jasar-pt-v1.json', 'livros-contexto-v1.json']) {
+for (const nome of ['nomes-v1.json', 'murray-permanecer-v1.json', 'personagens-v1.json', 'enoque-v1.json', 'jasar-v1.json', 'enoque-pt-v1.json', 'jasar-pt-v1.json', 'livros-contexto-v1.json', 'original-hebraico-1-v1.json', 'original-hebraico-2-v1.json', 'original-hebraico-3-v1.json', 'original-grego-v1.json', 'original-aramaico-v1.json']) {
   try {
     const bruto = statSync(`dist/dados/${nome}`).size;
     console.log(`ok      dados no servidor: ${kb(bruto)} dados/${nome}`);

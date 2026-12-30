@@ -11044,3 +11044,20 @@ Bíblia completa.
 - PUBLICADO em 29 dez 2026 com aprovação de Genildo: JSON de
   dados primeiro (`edc3fa0`), textos depois, deploy manual de
   produção na Vercel. Não testado nos aparelhos dele.
+
+## Textos originais e tela dividida (29 dez 2026)
+- Autorização de Genildo até concluir e ver no app. Botão Dividir no
+  Leitor: português ao lado de ARC x CVC nos dois modos e, só no
+  Estudo, hebraico no AT e grego/aramaico no NT; web/tablet lado a
+  lado, celular empilhado sem rolar de lado, RTL no hebraico e no
+  aramaico, escolha guardada no aparelho, créditos na tela.
+- Dados no servidor, só baixam ao abrir: original-hebraico-1/2/3-v1.json
+  (39 livros, 23.213 versículos, WLC domínio público, OSHB CC BY
+  4.0), original-grego-v1.json (27 livros, 7.927, SBLGNT CC BY
+  4.0), original-aramaico-v1.json (27 livros, 7.957, Peshitta BFBS
+  1905 domínio público, edição digital CC BY 4.0).
+- Prova originais 16 verdes, tsc limpo, build ok, JS total
+  10.161,4 KB dentro do teto. Check geral para na cerca de
+  fronteiras pré-existente (21); leitura/modo têm asserções antigas
+  quebradas sem relação com esta etapa. Publicado com deploy manual
+  de produção; não testado nos aparelhos dele.

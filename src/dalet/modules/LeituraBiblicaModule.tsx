@@ -22,6 +22,7 @@ import type { VerseAnnotation } from '../components/VerseStudyPanel';
 import type { WordStudyContext } from '../components/WordStudySheet';
 import { ReaderChapterHeader } from '../components/reader/ReaderChapterHeader';
 import { ReaderVerseList } from '../components/reader/ReaderVerseList';
+const TelaDivididaOriginal = lazy(() => import('../components/reader/TelaDivididaOriginal'));
 import { usePanelContext } from '../workspace/usePanelContext';
 import { useWorkspaceLeitor } from '../workspace/useWorkspaceLeitor';
 import { WORKSPACE_ALL_MODULES } from '../workspace/workspaceRegistro';
@@ -280,6 +281,9 @@ export default function LeituraBiblicaModule({
   const { modo: modoApp, setModo: setModoApp } = useModoApp();
   const recursos = recursosLeitorDoModo(modoApp);
   const modoSimples = modoApp === 'simples';
+  const [telaDividida, setTelaDividida] = useState<boolean>(() => {
+    try { return localStorage.getItem('dalet-tela-dividida-v1') === '1'; } catch { return false; }
+  });
   const [homeTheme, toggleHomeTheme, setHomeTheme] = useDaletHomeTheme();
   const bibleService = useMemo(() => getBiblicalTextService(), []);
   const [initialPosition] = useState<ReaderPositionState>(() => loadReaderPosition());
@@ -3152,6 +3156,17 @@ export default function LeituraBiblicaModule({
         </div>
       )}
 
+      {!annotationMode && !loadingChapter && verses.length > 0 && (
+        <div className="flex justify-end">
+          <button type="button" aria-pressed={telaDividida}
+            onClick={() => { const v = !telaDividida; setTelaDividida(v); try { localStorage.setItem('dalet-tela-dividida-v1', v ? '1' : '0'); } catch { /* segue sem guardar */ } }}
+            className="min-h-[44px] rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 text-sm font-semibold cursor-pointer touch-manipulation">
+            {telaDividida ? 'Fechar divisão' : 'Dividir'}
+          </button>
+        </div>
+      )}
+      <div className={telaDividida ? 'grid min-w-0 gap-4 lg:grid-cols-2' : undefined}>
+      <div className="min-w-0">
       <ReaderVerseList
         annotationMode={annotationMode}
         annotationTool={ferramentaEfetiva}
@@ -3238,6 +3253,13 @@ export default function LeituraBiblicaModule({
         verses={verses}
         wordHighlightsByKey={wordHighlightsByKey}
       />
+      </div>
+      {telaDividida && (
+        <Suspense fallback={<p className="text-sm">Carregando…</p>}>
+          <TelaDivididaOriginal bookId={currentBook.id} chapter={currentChapter} testament={currentBook.testament} modoSimples={modoSimples} traducaoAtual={selectedEditionId} fontSizePx={fontSizePx} />
+        </Suspense>
+      )}
+      </div>
 
       {!annotationMode && !loadingChapter && verses.length > 0 && (
         <Suspense fallback={null}>
