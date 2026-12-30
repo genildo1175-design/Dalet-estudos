@@ -15,6 +15,9 @@ const GregoAcademicoSection = lazy(() =>
 const AramaicoBiblicoSection = lazy(() =>
   import('./AramaicoBiblicoSection').then((m) => ({ default: m.AramaicoBiblicoSection })),
 );
+const CursosIdiomasSection = lazy(() =>
+  import('./CursosIdiomasSection').then((m) => ({ default: m.CursosIdiomasSection })),
+);
 const LatimCruzSection = lazy(() =>
   import('./LatimCruzSection').then((m) => ({ default: m.LatimCruzSection })),
 );
@@ -48,8 +51,8 @@ export default function LaboratorioIdiomasModule({
   onNavigateModule,
 }: DaletModuleProps) {
   const [activeArea, setActiveArea] = usePersistedState<
-    LanguageLabArea | 'escrita' | 'hebraico-academico' | 'grego-academico' | 'aramaico' | 'latim'
-  >('dalet-idiomas-area-v1', 'hebraico', oneOf(['hebraico', 'grego', 'escrita', 'hebraico-academico', 'grego-academico', 'aramaico', 'latim']));
+    LanguageLabArea | 'escrita' | 'hebraico-academico' | 'grego-academico' | 'aramaico' | 'latim' | 'cursos'
+  >('dalet-idiomas-area-v1', 'hebraico', oneOf(['hebraico', 'grego', 'escrita', 'hebraico-academico', 'grego-academico', 'aramaico', 'latim', 'cursos']));
   const [searchQuery, setSearchQuery] = useState('');
   const [greekGrammarFilter, setGreekGrammarFilter] =
     usePersistedState<GreekGrammarFilter>(
@@ -182,7 +185,9 @@ export default function LaboratorioIdiomasModule({
   // a pesquisa: seção filtrada fora não entra no sumário.
   const itensSumario = [
     { id: 'laboratorio-busca', rotulo: 'Área e busca' },
-    ...(activeArea === 'latim'
+    ...(activeArea === 'cursos'
+      ? [{ id: 'laboratorio-cursos', rotulo: 'Cursos interativos' }]
+      : activeArea === 'latim'
       ? [
           { id: 'laboratorio-lat-essencial', rotulo: 'Latim essencial' },
           { id: 'laboratorio-lat-cruz', rotulo: 'O título da cruz' },
@@ -293,6 +298,22 @@ export default function LaboratorioIdiomasModule({
             aria-label="Áreas do Laboratório de Idiomas"
             className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-md bg-[var(--dalet-ivory)] border border-[var(--dalet-border)] p-1 self-start"
           >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeArea === 'cursos'}
+              onClick={() => {
+                setActiveArea('cursos');
+                setSearchQuery('');
+              }}
+              className={`px-4 py-2 rounded text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                activeArea === 'cursos'
+                  ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                  : 'text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
+              }`}
+            >
+              Cursos Interativos
+            </button>
             <button
               type="button"
               role="tab"
@@ -412,7 +433,9 @@ export default function LaboratorioIdiomasModule({
           value={searchQuery}
           onChange={setSearchQuery}
           placeholder={
-            activeArea === 'hebraico'
+            activeArea === 'cursos'
+              ? 'Cursos interativos de hebraico e grego — escolha uma aula'
+              : activeArea === 'hebraico'
               ? 'Pesquisar letra (ex.: Dalet, Kaf), vogal, sinal massorético ou raiz...'
               : activeArea === 'grego'
                 ? 'Pesquisar letra (ex.: Alfa, Sigma), acento, espírito, declinação ou verbo...'
@@ -429,6 +452,12 @@ export default function LaboratorioIdiomasModule({
           containerClassName="max-w-xl"
         />
       </header>
+
+      {activeArea === 'cursos' && (
+        <Suspense fallback={null}>
+          <CursosIdiomasSection />
+        </Suspense>
+      )}
 
       {/* ÁREA 1: HEBRAICO BÍBLICO */}
       {activeArea === 'hebraico' && (
