@@ -1,0 +1,1327 @@
+{
+ "versao": 1,
+ "fonte": "Tradução nossa a partir de William Whiston, 1737 (Project Gutenberg nº 2848, domínio público) · tradução gerada por IA · não revisada",
+ "dados": {
+  "livro": "josefo",
+  "autor": "Flávio Josefo",
+  "obra": "antiguidades",
+  "livroNumero": 2,
+  "titulo": "História dos Hebreus — Antiguidades Judaicas, Livro II",
+  "idioma": "pt",
+  "capitulosTraduzidos": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "capitulosDisponiveis": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "capitulosTotal": 16,
+  "capitulos": [
+   {
+    "capitulo": 1,
+    "subtitulo": "Como Esaú e Jacó, filhos de Isaque, dividiram suas moradas; e Esaú possuiu a Idumeia e Jacó, Canaã.",
+    "referenciasBiblicas": [
+     "Gênesis 25",
+     "Gênesis 35",
+     "Gênesis 36"
+    ],
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Depois da morte de Isaque, seus filhos dividiram suas moradas entre si; nem conservaram o que tinham antes; mas Esaú partiu da cidade de Hebrom, deixou-a para seu irmão, habitou em Seir e governou a Idumeia. Ele deu à terra esse nome a partir de si mesmo, pois era chamado Adom; apelido que recebeu na seguinte ocasião: um dia, voltando muito faminto do trabalho da caça — era quando ainda era criança em idade —, encontrou seu irmão preparando um ensopado de lentilhas para o jantar, que era de cor bem vermelha; por isso desejou-o ainda mais ardentemente e pediu-lhe que lhe desse um pouco para comer; mas ele tirou proveito da fome do irmão e forçou-o a ceder-lhe o direito de primogenitura; e ele, apertado pela fome, cedeu-o sob juramento. Daí veio que, por causa da vermelhidão desse ensopado, ele foi, em tom de brincadeira, chamado Adom pelos seus contemporâneos, pois os hebreus chamam de Adom o que é vermelho; e esse foi o nome dado à terra; mas os gregos deram-lhe uma pronúncia mais agradável e chamaram-na Idumeia.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 35,
+        "verseStart": 29,
+        "verseEnd": 29,
+        "rotulo": "Gênesis 35:29"
+       },
+       {
+        "bookId": "gen",
+        "chapter": 36,
+        "verseStart": 6,
+        "verseEnd": 8,
+        "rotulo": "Gênesis 36:6–8"
+       },
+       {
+        "bookId": "gen",
+        "chapter": 25,
+        "verseStart": 29,
+        "verseEnd": 34,
+        "rotulo": "Gênesis 25:29–34"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "t": "Ele se tornou pai de cinco filhos; dos quais Jeús, Jalão e Corá eram de uma esposa chamada Oolibama; dos demais, Elifaz nasceu-lhe de Ada, e Reuel, de Basemate: e esses foram os filhos de Esaú. Elifaz teve cinco filhos legítimos: Temã, Omar, Zefo, Gatã e Quenaz; pois Amaleque não era legítimo, mas filho de uma concubina chamada Timna. Esses habitaram naquela parte da Idumeia que se chama Gebalitis, e naquela que, por Amaleque, se denomina Amalequitis; pois a Idumeia era uma terra extensa e conservava então o nome do todo, enquanto em suas várias partes mantinha os nomes de seus habitantes particulares.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 36,
+        "verseStart": 1,
+        "verseEnd": 14,
+        "rotulo": "Gênesis 36:1–14"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "capitulo": 2,
+    "subtitulo": "Como José, o mais novo dos filhos de Jacó, foi invejado por seus irmãos, quando certos sonhos haviam prenunciado sua felicidade futura.",
+    "referenciasBiblicas": [
+     "Gênesis 37"
+    ],
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Aconteceu que Jacó chegou a uma felicidade tão grande como raramente outra pessoa alcançara. Era mais rico que os demais habitantes daquela terra; e era ao mesmo tempo invejado e admirado por filhos tão virtuosos, pois não lhes faltava nada, mas eram de grande alma, tanto para trabalhar com as mãos e suportar o esforço como também perspicazes no entendimento. E Deus exerceu tal providência sobre ele, e tal cuidado com sua felicidade, que lhe trouxe as maiores bênçãos, mesmo a partir do que parecia ser a condição mais triste; e fez dele a causa da saída de nossos antepassados do Egito, dele e de sua posteridade. A ocasião foi esta: quando nasceu a Jacó seu filho José, de Raquel, seu pai amou-o acima dos demais filhos, tanto pela beleza do corpo como pelas virtudes da mente, pois ele superava os demais em prudência. Esse afeto do pai despertou a inveja e o ódio de seus irmãos; como também os sonhos que ele viu e contou ao pai e a eles, que prenunciavam sua felicidade futura, sendo costume entre os homens invejar até os parentes mais próximos por tal prosperidade. Ora, as visões que José viu em seu sono foram estas:",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 37,
+        "verseStart": 2,
+        "verseEnd": 4,
+        "rotulo": "Gênesis 37:2–4"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "t": "Quando estavam no meio da colheita, e José foi enviado pelo pai, com seus irmãos, para recolher os frutos da terra, ele viu uma visão em sonho, mas que excedia muito as aparências costumeiras que vêm quando dormimos; a qual, ao se levantar, contou aos irmãos, para que julgassem o que ela prenunciava. Disse que vira na noite anterior que seu feixe de trigo permanecia parado no lugar onde o colocara, mas que os feixes deles corriam para se curvar diante dele, como servos se curvam diante de seus senhores. Mas, assim que perceberam que a visão prenunciava que ele obteria poder e grande riqueza, e que seu poder seria em oposição a eles, não deram interpretação alguma a José, como se o sonho não fosse entendido por eles; mas oraram para que nenhuma parte do que suspeitavam ser seu significado viesse a acontecer; e nutriram um ódio ainda maior contra ele por esse motivo.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 37,
+        "verseStart": 5,
+        "verseEnd": 8,
+        "rotulo": "Gênesis 37:5–8"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "t": "Mas Deus, em oposição à inveja deles, enviou uma segunda visão a José, muito mais maravilhosa que a anterior; pois pareceu-lhe que o sol tomou consigo a lua e as demais estrelas, desceu à terra e curvou-se diante dele. Ele contou a visão ao pai, e isso sem suspeitar de má vontade alguma de seus irmãos, quando eles também estavam ali, e pediu-lhe que interpretasse o que ela significava. Ora, Jacó ficou contente com o sonho: pois, considerando a predição em sua mente e adivinhando seu significado com perspicácia e sabedoria, alegrou-se com as grandes coisas por ela significadas, porque declarava a felicidade futura de seu filho; e que, pela bênção de Deus, chegaria o tempo em que ele seria honrado e considerado digno de veneração por seus pais e irmãos, supondo que a lua e o sol eram como sua mãe e seu pai: a primeira, como aquela que dá crescimento e alimento a todas as coisas; e o segundo, aquele que lhes dá forma e outros poderes; e que as estrelas eram como seus irmãos, visto que eram onze em número, como as estrelas que recebem seu poder do sol e da lua.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 37,
+        "verseStart": 9,
+        "verseEnd": 11,
+        "rotulo": "Gênesis 37:9–11"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "t": "E assim Jacó fez um juízo dessa visão, e um juízo perspicaz. Mas essas interpretações causaram grandíssima tristeza aos irmãos de José; e eles se afetaram para com ele como se fosse um certo estranho, destinado àquelas coisas boas significadas pelos sonhos, e não como um irmão, com quem era provável que fossem coparticipantes; e, assim como haviam sido parceiros na mesma filiação, assim deveriam ser na mesma felicidade. Resolveram também matar o rapaz; e, tendo plenamente ratificado essa intenção, assim que terminou a coleta dos frutos, foram para Siquém, que é uma terra boa para alimentar o gado e para pastagem; ali apascentaram seus rebanhos, sem informar o pai de sua mudança para lá; pelo que ele teve suspeitas melancólicas a respeito deles, por ignorar a condição dos filhos e não receber mensageiro algum dos rebanhos que pudesse informá-lo do verdadeiro estado em que estavam; assim, por estar com grande temor por eles, enviou José aos rebanhos, para saber em que circunstâncias estavam seus irmãos e trazer-lhe notícia de como estavam.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 37,
+        "verseStart": 11,
+        "verseEnd": 14,
+        "rotulo": "Gênesis 37:11–14"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "capitulo": 3,
+    "subtitulo": "Como José foi assim vendido por seus irmãos para o Egito, por causa do ódio deles contra ele; e como ali se tornou famoso e ilustre e teve seus irmãos sob seu poder.",
+    "referenciasBiblicas": [
+     "Gênesis 37"
+    ],
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Ora, esses irmãos se alegraram assim que viram seu irmão vindo até eles, não de fato como diante da presença de um parente próximo, ou como diante da presença de alguém enviado por seu pai, mas como diante da presença de um inimigo, e de alguém que pela Providência Divina fora entregue nas mãos deles; e já resolveram matá-lo e não deixar escapar a oportunidade que estava diante deles. Mas quando Rúben, o mais velho deles, viu-os assim dispostos, e que haviam concordado em executar seu propósito, tentou contê-los, mostrando-lhes a empresa hedionda que estavam prestes a fazer e sua natureza horrenda; que essa ação pareceria ímpia aos olhos de Deus e ímpia diante dos homens, mesmo que matassem alguém não aparentado com eles; mas muito mais flagrante e detestável seria parecer terem matado o próprio irmão, ato pelo qual o pai seria tratado injustamente na matança do filho, e a mãe também ficaria em perplexidade ao lamentar que seu filho lhe fosse tirado, e isso nem sequer de modo natural. Assim, rogou-lhes que tivessem consideração por suas próprias consciências e considerassem sabiamente que desgraça lhes sobreviria com a morte de um menino tão bom, e seu irmão mais novo; que também temessem a Deus, que já era tanto espectador como testemunha dos desígnios que tinham contra seu irmão; que ele os amaria se se abstivessem desse ato e se rendessem ao arrependimento e à emenda; mas, caso prosseguissem para praticar o fato, toda sorte de castigos os alcançaria da parte de Deus por esse assassinato de seu irmão, visto que poluíam sua providência, que estava presente em toda parte e não deixava de ver o que era feito, quer nos desertos, quer nas cidades; pois, onde quer que um homem esteja, ali deve supor que Deus também está. Disse-lhes ainda que suas consciências seriam suas inimigas se tentassem levar adiante uma empresa tão ímpia, das quais nunca poderiam escapar, quer fosse uma boa consciência, quer fosse aquela que teriam dentro de si uma vez que tivessem matado seu irmão. Acrescentou também, além do que já dissera, que não era coisa justa matar um irmão, ainda que ele os tivesse prejudicado; que é coisa boa esquecer as ações de amigos tão próximos, mesmo nas coisas em que pudessem parecer ter ofendido; mas que eles iam matar José, que não fora culpado de mal algum contra eles, em cujo caso a fraqueza de sua pouca idade deveria antes granjear-lhe misericórdia e movê-los a unir-se no cuidado de sua preservação. Que a causa de matá-lo tornava o próprio ato muito pior, enquanto determinavam eliminá-lo por inveja de sua prosperidade futura, de cuja igual parte eles naturalmente participariam enquanto ele a desfrutasse, visto que não eram estranhos para ele, mas os parentes mais próximos, pois poderiam contar como seu o que Deus concedesse a José; e que convinha crerem que a ira de Deus seria, por essa causa, mais severa sobre eles, se matassem aquele que fora julgado por Deus digno daquela prosperidade que se esperava; e enquanto, ao assassiná-lo, tornavam impossível que Deus lha concedesse.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 37,
+        "verseStart": 18,
+        "verseEnd": 22,
+        "rotulo": "Gênesis 37:18–22"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "t": "Rúben disse essas e muitas outras coisas, e usou súplicas para com eles, e assim se esforçou para desviá-los do assassinato de seu irmão. Mas, quando viu que seu discurso não os abrandara de modo algum, e que se apressavam para praticar o fato, aconselhou-os a aliviar a maldade que estavam prestes a fazer, no modo de eliminar José; pois, assim como primeiro os exortara, quando iam vingar-se, a se deixarem dissuadir de fazê-lo, assim, visto que a sentença de matar seu irmão prevalecera, disse que eles não seriam, contudo, tão grosseiramente culpados, se se deixassem persuadir a seguir seu conselho atual, que incluiria aquilo que tanto ansiavam, mas não era tão mau, sendo, na aflição em que estavam, de natureza mais leve. Rogou-lhes, portanto, que não matassem seu irmão com as próprias mãos, mas o lançassem na cisterna que estava ali perto, e assim o deixassem morrer; com o que ganhariam tanto que não manchariam as próprias mãos com seu sangue. Com isso os jovens prontamente concordaram; assim Rúben tomou o rapaz, amarrou-o a uma corda e desceu-o suavemente à cisterna, pois ela não tinha água alguma; e, tendo feito isso, foi embora procurar pastagem adequada para alimentar seus rebanhos.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 37,
+        "verseStart": 21,
+        "verseEnd": 24,
+        "rotulo": "Gênesis 37:21–24"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "t": "Mas Judá, sendo também um dos filhos de Jacó, vendo alguns árabes, da posteridade de Ismael, carregando especiarias e mercadorias sírias da terra de Gileade para os egípcios, depois que Rúben se foi, aconselhou seus irmãos a tirar José da cisterna e vendê-lo aos árabes; pois, se ele morresse entre estranhos, a grande distância, eles ficariam livres dessa ação bárbara. Isso, portanto, foi resolvido; assim tiraram José da cisterna e venderam-no aos mercadores por vinte libras. Ele tinha agora dezessete anos. Mas Rúben, vindo durante a noite à cisterna, resolveu salvar José, sem o conhecimento de seus irmãos; e quando, ao chamá-lo, ele não respondeu, temeu que o tivessem destruído depois que ele se fora; do que se queixou a seus irmãos; mas, quando lhe contaram o que haviam feito, Rúben cessou seu luto.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 37,
+        "verseStart": 25,
+        "verseEnd": 30,
+        "rotulo": "Gênesis 37:25–30"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "t": "Quando os irmãos de José lhe fizeram isso, consideraram o que deveriam fazer para escapar das suspeitas de seu pai. Ora, eles haviam tirado de José a túnica que ele vestia quando veio até eles, no momento em que o desceram à cisterna; assim acharam apropriado rasgar aquela túnica em pedaços, mergulhá-la em sangue de cabritos e então levá-la e mostrá-la ao pai, para que ele acreditasse que fora destruído por feras. E, tendo feito isso, vieram ao velho, mas isso não antes que o que acontecera a seu filho já tivesse chegado ao conhecimento dele. Então disseram que não tinham visto José, nem sabiam que infortúnio lhe acontecera; mas que haviam achado sua túnica ensanguentada e rasgada em pedaços, donde suspeitavam que ele caíra entre feras e assim perecera, se aquela era a túnica que vestia quando saiu de casa. Ora, Jacó tivera antes algumas esperanças melhores de que seu filho apenas fora feito cativo; mas agora abandonou essa ideia e supôs que aquela túnica era prova evidente de que ele estava morto, pois bem se lembrava de que era essa a túnica que ele vestia quando o enviara a seus irmãos; assim, daí em diante lamentou o rapaz como já morto, e como se tivesse sido pai de não mais que um, sem tomar consolo algum nos demais; e assim também fora afetado por seu infortúnio antes de encontrar os irmãos de José, quando também conjecturara que José fora destruído por feras. Sentou-se também vestido de pano de saco e em pesada aflição, de tal modo que não encontrou alívio quando seus filhos o consolavam, nem suas dores diminuíram com o passar do tempo.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 37,
+        "verseStart": 31,
+        "verseEnd": 35,
+        "rotulo": "Gênesis 37:31–35"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "capitulo": 4,
+    "subtitulo": "A respeito da notável castidade de José.",
+    "referenciasBiblicas": [
+     "Gênesis 37",
+     "Gênesis 39"
+    ],
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Ora, Potifar, um egípcio, que era cozinheiro-chefe do rei Faraó, comprou José dos mercadores, que lho venderam. Teve-o na maior honra, ensinou-lhe a instrução que convinha a um homem livre e deu-lhe permissão para usar uma alimentação melhor do que a destinada aos escravos. Confiou-lhe também o cuidado de sua casa. Assim ele desfrutou dessas vantagens, mas não abandonou aquela virtude que tinha antes, diante de tal mudança de sua condição; antes demonstrou que a sabedoria era capaz de governar as paixões inquietas da vida naqueles que a têm de verdade, e não apenas a exibem por ostentação, sob um estado presente de prosperidade.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 37,
+        "verseStart": 36,
+        "verseEnd": 36,
+        "rotulo": "Gênesis 37:36"
+       },
+       {
+        "bookId": "gen",
+        "chapter": 39,
+        "verseStart": 1,
+        "verseEnd": 6,
+        "rotulo": "Gênesis 39:1–6"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "t": "Pois, quando a esposa de seu senhor se apaixonou por ele, tanto por causa da beleza de seu corpo como de sua destreza na administração dos negócios, e supôs que, se lhe desse a conhecer isso, poderia facilmente persuadi-lo a vir deitar-se com ela, e que ele consideraria uma espécie de feliz fortuna que sua senhora lhe rogasse, tendo em vista aquele estado de escravidão em que estava, e não seu caráter moral, que continuou depois que sua condição mudou. Assim, ela deu a conhecer suas inclinações más e falou-lhe sobre deitar-se com ela. Contudo, ele rejeitou suas súplicas, não achando conforme à religião ceder a ela a ponto de fazer o que tenderia à afronta e ao prejuízo daquele que o comprara e lhe concedera tão grandes honras. Ao contrário, exortou-a a governar aquela paixão; e expôs-lhe a impossibilidade de ela obter seus desejos, a qual ele pensava que poderia ser vencida se ela não tivesse esperança de conseguir; e disse que, quanto a si, suportaria qualquer coisa antes de se deixar persuadir a isso; pois, embora conviesse a um escravo, como ele era, nada fazer contra sua senhora, ele bem poderia ser desculpado num caso em que a contradição fosse apenas a esse tipo de ordens. Mas essa oposição de José, quando ela não a esperava, tornou-a ainda mais violenta em seu amor por ele; e, como era duramente assediada por essa paixão má, resolveu alcançar seu desígnio por uma segunda tentativa.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 39,
+        "verseStart": 7,
+        "verseEnd": 10,
+        "rotulo": "Gênesis 39:7–10"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "t": "Quando, portanto, se aproximava uma festa pública, na qual era costume as mulheres virem à solenidade pública, ela fingiu ao marido que estava doente, tramando uma oportunidade de solidão e tempo livre, para poder rogar novamente a José. Obtida essa oportunidade, usou palavras mais amáveis para com ele do que antes; e disse que teria sido bom para ele ter cedido à sua primeira solicitação e não lhe ter dado repulsa, tanto por causa da reverência que devia ter para com a dignidade dela, que o solicitava, como por causa da veemência de sua paixão, pela qual era forçada, embora fosse sua senhora, a condescender abaixo de sua dignidade; mas que ele poderia agora, tomando um conselho mais prudente, apagar a imputação de sua loucura anterior; pois, quer fosse que ele esperava a repetição das solicitações que ela agora fazia, e isso com maior insistência do que antes, porque ela fingira doença exatamente por esse motivo e preferira a companhia dele à festa e sua solenidade; quer fosse que ele se opusera aos discursos anteriores dela, por não acreditar que ela pudesse falar sério; ela agora lhe dava garantia suficiente, ao repetir assim seu pedido, de que não pretendia de modo algum enganá-lo por fraude; e assegurou-lhe que, se ele cedesse às suas afeições, poderia esperar desfrutar das vantagens que já tinha; e, se fosse submisso a ela, teria vantagens ainda maiores; mas que deveria esperar vingança e ódio da parte dela, caso rejeitasse seus desejos e preferisse a reputação de castidade à sua senhora; pois nada ganharia com tal procedimento, porque ela então se tornaria sua acusadora e fingiria falsamente ao marido que ele atentara contra sua castidade; e que Potifar daria ouvidos às palavras dela, em vez das dele, por mais conformes à verdade que fossem as dele.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 39,
+        "verseStart": 7,
+        "verseEnd": 10,
+        "rotulo": "Gênesis 39:7–10"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "t": "Quando a mulher disse isso, e até com lágrimas nos olhos, nem a piedade dissuadiu José de sua castidade, nem o medo o compeliu a ceder a ela; mas ele se opôs às suas solicitações, não cedeu às suas ameaças, teve medo de fazer uma coisa má e escolheu suportar o castigo mais severo em vez de desfrutar suas vantagens presentes fazendo o que sua própria consciência sabia que justamente mereceria que ele morresse por isso. Ele também lhe lembrou que ela era uma mulher casada e que devia coabitar somente com seu marido; e pediu-lhe que permitisse que essas considerações tivessem mais peso para ela do que o breve prazer de uma brincadeira lasciva, que depois a levaria ao arrependimento, lhe causaria transtorno e, contudo, não repararia o que fora feito mal. Também lhe sugeriu o medo que ela teria de serem pegos; e que a vantagem da ocultação era incerta, e isso somente enquanto a maldade não fosse conhecida [haveria alguma tranquilidade para eles]; mas que ela poderia desfrutar da companhia de seu marido sem perigo algum. E disse-lhe que, na companhia de seu marido, ela poderia ter grande ousadia proveniente de uma boa consciência, tanto diante de Deus como diante dos homens. Mais ainda, que ela agiria melhor como senhora dele, e usaria melhor sua autoridade sobre ele enquanto persistisse em sua castidade, do que quando ambos estivessem envergonhados pela maldade de que tivessem sido culpados; e que é muito melhor [confiar] numa vida bem [vivida] e conhecida como tal, do que nas esperanças da ocultação de práticas más.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 39,
+        "verseStart": 7,
+        "verseEnd": 10,
+        "rotulo": "Gênesis 39:7–10"
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "t": "José, dizendo isso e mais, tentou conter a paixão violenta da mulher e reduzir suas afeições às regras da razão; mas ela se tornou mais ingovernável e insistente no assunto; e, como desesperou de persuadi-lo, pôs as mãos sobre ele e teve vontade de forçá-lo. Mas, assim que José escapou da ira dela, deixando também sua roupa com ela — pois deixou-a com ela e saltou para fora do quarto dela —, ela ficou com grande medo de que ele descobrisse sua lascívia ao marido, e muito perturbada pela afronta que ele lhe fizera; assim resolveu antecipar-se a ele e acusar José falsamente a Potifar, e por esse meio vingar-se dele por seu orgulho e desprezo por ela; e pensou ser coisa sábia em si mesma, e também própria de uma mulher, prevenir assim a acusação dele. Consequentemente, sentou-se triste e em confusão, compondo-se de modo tão hipócrita e irado, que a tristeza, que era realmente por ter sido frustrada em sua luxúria, pudesse parecer ser pelo atentado contra sua castidade; de modo que, quando seu marido chegou em casa, ficou perturbado ao vê-la e perguntou qual era a causa da desordem em que ela estava, ela começou a acusar José: e: “Ó marido”, disse ela, “não vivas um dia a mais se não castigares o escravo ímpio que desejou profanar teu leito; que nem se lembrou de quem era quando veio à nossa casa, para se comportar com modéstia; nem se lembrou dos favores que recebera de tua generosidade [como deve ser de fato um homem ingrato, a menos que, em todos os aspectos, se comporte de maneira agradável a nós]: este homem, digo eu, tramou um desígnio secreto para abusar de tua esposa, e isso no tempo de uma festa, observando quando estarias ausente. De modo que agora está claro que sua modéstia, como parecia ser antes, era apenas por causa da contenção em que estava por medo de ti, mas que ele não era realmente de boa disposição. Isso foi ocasionado por ele ter sido elevado a uma honra além do que merecia e do que esperava; tanto que concluiu que aquele que foi considerado digno de que lhe confiassem teu patrimônio e o governo de tua família, e foi preferido acima de teus servos mais antigos, poderia ter permissão para tocar também tua esposa.” Assim, quando terminou seu discurso, mostrou-lhe a roupa dele, como se ele então a tivesse deixado com ela quando tentou forçá-la. Mas Potifar, não podendo descrer do que as lágrimas de sua esposa mostravam, e do que sua esposa dizia, e do que ele mesmo via, e sendo seduzido por seu amor à esposa, não se pôs a examinar a verdade; mas, tomando como certo que sua esposa era uma mulher modesta e condenando José como homem ímpio, lançou-o na prisão dos malfeitores; e teve opinião ainda mais elevada de sua esposa, e deu testemunho de que ela era uma mulher de modéstia e castidade convenientes.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 39,
+        "verseStart": 12,
+        "verseEnd": 20,
+        "rotulo": "Gênesis 39:12–20"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "capitulo": 5,
+    "subtitulo": "O que aconteceu a José na prisão.",
+    "referenciasBiblicas": [
+     "Gênesis 39",
+     "Gênesis 40",
+     "Gênesis 41"
+    ],
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "José, então, confiando todos os seus assuntos a Deus, não se pôs a fazer a sua defesa, nem a dar conta das circunstâncias exatas do fato, mas suportou em silêncio as cadeias e a aflição em que estava, crendo firmemente que Deus, que conhecia a causa da sua aflição e a verdade do fato, seria mais poderoso do que aqueles que lhe infligiam os castigos; e depressa recebeu uma prova da providência dele, pois o carcereiro, percebendo o seu cuidado e a sua fidelidade nos serviços que lhe tinha encarregado, e a dignidade do seu semblante, afrouxou-lhe as cadeias e, com isso, tornou a sua pesada calamidade mais leve e mais suportável. Também lhe permitiu usar uma alimentação melhor do que a dos demais presos. Ora, como os seus companheiros de prisão, terminados os seus duros trabalhos, se punham a conversar uns com os outros, como costuma acontecer entre os que sofrem igualmente, e a perguntar uns aos outros quais eram os motivos de terem sido condenados à prisão, entre eles o copeiro do rei, homem que tinha sido respeitado por ele, foi posto em cadeias por causa da ira do rei contra ele. Esse homem estava sob as mesmas cadeias que José e tornou-se mais familiar com ele; e, observando que José tinha mais entendimento do que os outros, contou-lhe um sonho que tivera e pediu-lhe que interpretasse o seu sentido, queixando-se de que, além das aflições que sofria da parte do rei, Deus ainda lhe acrescentava tormento por meio dos seus sonhos.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 39,
+        "verseStart": 20,
+        "verseEnd": 23,
+        "rotulo": "Gênesis 39:20–23"
+       },
+       {
+        "bookId": "gen",
+        "chapter": 40,
+        "verseStart": 1,
+        "verseEnd": 4,
+        "rotulo": "Gênesis 40:1–4"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "t": "Disse ele, portanto, que no sono vira três cachos de uvas pendurados em três ramos de uma videira, já grandes e maduros para a colheita; e que os espremera numa taça que o rei tinha na mão; e, quando coou o vinho, deu-o ao rei para beber, e este o recebeu dele com semblante agradável. Isto, disse ele, foi o que viu; e pediu a José que, se tivesse alguma parcela de entendimento nesses assuntos, lhe dissesse o que aquela visão anunciava. José mandou que ele tivesse bom ânimo e esperasse ser solto das suas cadeias dentro de três dias, porque o rei desejava o seu serviço e estava para restabelecê-lo nele outra vez; pois fez-lhe saber que Deus concede o fruto da videira aos homens para o bem, vinho esse que é derramado para ele e é penhor de fidelidade e de confiança mútua entre os homens, e põe fim às suas contendas, tira a paixão e a tristeza da mente dos que o usam e os torna alegres. “Dizes que espremeste este vinho de três cachos de uvas com as tuas mãos, e que o rei o recebeu; sabe, portanto, que esta visão é para o teu bem e anuncia a libertação da tua presente aflição dentro do mesmo número de dias que tinham os ramos de onde colheste as tuas uvas no teu sono. Contudo, lembra-te da prosperidade que te anunciei quando a vires confirmada pela experiência; e, quando estiveres em autoridade, não nos desprezes nesta prisão, onde nos deixarás quando fores para o lugar que te anunciamos; pois não estamos na prisão por crime algum, mas por causa da nossa virtude e sobriedade fomos condenados a sofrer a pena dos malfeitores, e porque não queremos prejudicar aquele que assim nos afligiu, ainda que fosse para o nosso próprio prazer.” O copeiro, portanto, como era natural, alegrou-se ao ouvir tal interpretação do seu sonho e esperou o cumprimento do que assim lhe fora mostrado de antemão.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 40,
+        "verseStart": 5,
+        "verseEnd": 15,
+        "rotulo": "Gênesis 40:5–15"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "t": "Mas havia outro servo do rei, que tinha sido chefe dos padeiros e agora estava preso em cadeias com o copeiro; também ele estava com boa esperança, diante da interpretação que José dera da visão do outro, pois também vira um sonho; pediu, pois, que José lhe dissesse o que podiam significar as visões que vira na noite anterior. Eram estas: “Pareceu-me”, diz ele, “que eu carregava três cestos sobre a cabeça; dois estavam cheios de pães, e o terceiro cheio de doces e outras comidas, como as que se preparam para os reis; mas as aves vieram voando e comeram tudo, sem dar atenção à minha tentativa de enxotá-las.” E ele esperava uma predição semelhante à do copeiro. Mas José, considerando e raciocinando sobre o sonho, disse-lhe que de boa vontade seria para ele intérprete de acontecimentos bons, e não daqueles que o seu sonho lhe anunciava; mas disse-lhe que ele tinha apenas três dias ao todo para viver, pois é isso que os [três] cestos significam: que no terceiro dia seria crucificado e devorado pelas aves, sem poder socorrer a si mesmo. Ora, ambos esses sonhos tiveram os mesmos desfechos distintos que José anunciara que teriam, e isso para ambas as partes; pois no terceiro dia antes mencionado, quando o rei celebrou o seu aniversário, crucificou o chefe dos padeiros, mas soltou o copeiro das suas cadeias e o restabeleceu no seu ministério anterior.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 40,
+        "verseStart": 16,
+        "verseEnd": 22,
+        "rotulo": "Gênesis 40:16–22"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "t": "Mas Deus libertou José do seu confinamento, depois que ele suportara as suas cadeias por dois anos e não recebera auxílio algum do copeiro, que não se lembrou do que ele lhe dissera antes; e Deus preparou este meio de livramento para ele. Faraó, o rei, vira no sono, na mesma noite, duas visões; e, depois delas, tivera as interpretações de ambas dadas a ele. Ele esquecera estas últimas, mas conservava os próprios sonhos. Estando, portanto, perturbado com o que vira, pois tudo lhe parecia de natureza melancólica, no dia seguinte reuniu os mais sábios entre os egípcios, desejando aprender deles a interpretação dos seus sonhos. Mas, quando eles hesitaram a respeito deles, o rei ficou ainda mais perturbado. E foi então que a lembrança de José e da sua habilidade com sonhos veio à mente do copeiro do rei, quando viu a confusão em que Faraó estava; foi, pois, e mencionou José a ele, bem como a visão que vira na prisão e como o desfecho se provou conforme ele dissera; e também que o chefe dos padeiros fora crucificado no mesmo dia, e que isso também lhe acontecera segundo a interpretação de José. Que o próprio José fora posto em cadeias por Potifar, que era o seu chefe dos cozinheiros, como escravo; mas, disse ele, era um dos mais nobres da linhagem dos hebreus; e disse ainda que o pai dele vivia em grande esplendor. “Se, portanto, mandares chamá-lo e não o desprezares por causa das suas desgraças, aprenderás o que os teus sonhos significam.” Assim o rei ordenou que trouxessem José à sua presença; e os que receberam a ordem vieram e o trouxeram consigo, tendo cuidado com a sua roupa, para que fosse decente, como o rei lhes ordenara que fizessem.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 40,
+        "verseStart": 23,
+        "verseEnd": 23,
+        "rotulo": "Gênesis 40:23"
+       },
+       {
+        "bookId": "gen",
+        "chapter": 41,
+        "verseStart": 1,
+        "verseEnd": 14,
+        "rotulo": "Gênesis 41:1–14"
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "t": "Mas o rei tomou-o pela mão e disse: “Ó jovem, pois o meu servo testemunha que és, no presente, a pessoa melhor e mais hábil com quem posso consultar-me, concede-me os mesmos favores que concedeste a este meu servo e diz-me quais são os acontecimentos que as visões dos meus sonhos anunciam; e peço-te que não escondas nada por medo, nem me lisonjeies com palavras mentirosas ou com o que possa agradar-me, ainda que a verdade seja de natureza melancólica. Pois pareceu-me que, enquanto eu caminhava junto ao rio, vi vacas gordas e muito grandes, sete em número, indo do rio para os pântanos; e outras vacas, do mesmo número que elas, vieram ao seu encontro saindo dos pântanos, excessivamente magras e de má aparência, as quais comeram as vacas gordas e grandes e, contudo, não ficaram melhores do que antes, nem menos miseravelmente apertadas pela fome. Depois que vi esta visão, acordei do meu sono; e, estando perturbado e considerando comigo mesmo o que aquela aparição poderia ser, adormeci de novo e vi outro sonho, muito mais maravilhoso do que o anterior, que ainda mais me assustou e perturbou: vi sete espigas de trigo crescendo de uma só raiz, com as cabeças curvadas pelo peso dos grãos e dobrando-se com o fruto, que já estava maduro e pronto para a colheita; e perto destas vi outras sete espigas de trigo, fracas e débeis, por falta de chuva, que se puseram a comer e consumir aquelas que estavam prontas para a colheita, e me causaram grande espanto.”",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 41,
+        "verseStart": 15,
+        "verseEnd": 24,
+        "rotulo": "Gênesis 41:15–24"
+       }
+      ]
+     },
+     {
+      "n": 6,
+      "t": "Ao que José respondeu: “Este sonho, ó rei, embora visto sob duas formas, significa um só e mesmo acontecimento; pois, quando viste as vacas gordas — animal feito para o arado e para o trabalho — devoradas pelas vacas piores, e as espigas de trigo comidas pelas espigas menores, elas anunciam uma fome e a falta dos frutos da terra pelo mesmo número de anos, igual ao daqueles em que o Egito esteve em estado feliz; e isso a tal ponto que a abundância desses anos será consumida no mesmo número de anos de escassez, e essa escassez de provisões necessárias será muito difícil de remediar; como sinal disso, as vacas de má aparência, depois de devorarem as melhores, não puderam ficar satisfeitas. Mas Deus anuncia o que há de vir sobre os homens não para entristecê-los, mas para que, sabendo-o de antemão, possam, com prudência, tornar mais tolerável a experiência real do que foi anunciado. Se tu, portanto, dispuseres cuidadosamente das colheitas abundantes que virão nos primeiros anos, farás com que a calamidade futura não seja sentida pelos egípcios.”",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 41,
+        "verseStart": 25,
+        "verseEnd": 32,
+        "rotulo": "Gênesis 41:25–32"
+       }
+      ]
+     },
+     {
+      "n": 7,
+      "t": "Então o rei admirou-se da discrição e da sabedoria de José e perguntou-lhe por que meios poderia dispor das colheitas abundantes anteriores, nos anos felizes, de modo a tornar as colheitas miseráveis mais toleráveis. José acrescentou então este seu conselho: poupar as boas colheitas e não permitir que os egípcios as gastassem luxuosamente, mas reservar o que teriam gasto em luxo além da sua necessidade para o tempo da falta. Também o exortou a tomar o trigo dos lavradores e dar-lhes apenas o suficiente para o seu alimento. Assim, Faraó, surpreendido com José, não só pela interpretação do sonho, mas também pelo conselho que lhe dera, confiou-lhe a distribuição do trigo, com poder para fazer o que julgasse ser para o benefício do povo do Egito e para o benefício do rei, crendo que aquele que primeiro descobrira esse método de agir se mostraria o melhor supervisor dele. Mas José, tendo recebido esse poder do rei, com permissão para usar o seu selo e vestir púrpura, percorreu em seu carro toda a terra do Egito e tomou o trigo dos lavradores, repartindo a cada um o suficiente para semente e para alimento, mas sem revelar a ninguém a razão por que fazia isso.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 41,
+        "verseStart": 33,
+        "verseEnd": 49,
+        "rotulo": "Gênesis 41:33–49"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "capitulo": 6,
+    "subtitulo": "Como José, depois de se tornar famoso no Egito, teve seus irmãos sob seu poder.",
+    "referenciasBiblicas": [
+     "Gênesis 41",
+     "Gênesis 42",
+     "Gênesis 43",
+     "Gênesis 44",
+     "Gênesis 45"
+    ],
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "José já chegara aos trinta anos de idade e gozava de grandes honras da parte do rei, que o chamou Psothom Phanech, em consideração ao seu prodigioso grau de sabedoria, pois esse nome significa o revelador de segredos. Também se casou com uma esposa de qualidade muito elevada, pois se casou com a filha de Petephres, um dos sacerdotes de Heliópolis; ela era virgem e o seu nome era Asenate. Com ela teve filhos antes que a escassez viesse: Manassés, o mais velho, que significa esquecido, porque a sua felicidade presente o fez esquecer as suas desgraças anteriores; e Efraim, o mais novo, que significa restaurado, porque ele foi restaurado à liberdade dos seus antepassados. Ora, depois que o Egito passara felizmente sete anos, segundo a interpretação que José dera dos sonhos, a fome veio sobre eles no oitavo ano; e, porque essa desgraça caiu sobre eles quando não tinham dela nenhum pressentimento prévio, todos foram duramente afligidos por ela e vieram correndo às portas do rei; e ele chamou José, que lhes vendeu o trigo, tendo-se tornado confessadamente um salvador de toda a multidão dos egípcios. Nem abriu ele esse mercado de trigo somente para o povo daquela terra, mas os estrangeiros também tiveram liberdade para comprar, pois José queria que todos os homens, que são naturalmente parentes uns dos outros, recebessem auxílio daqueles que viviam em felicidade.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 41,
+        "verseStart": 45,
+        "verseEnd": 57,
+        "rotulo": "Gênesis 41:45–57"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "t": "Jacó também, quando entendeu que os estrangeiros podiam vir, enviou todos os seus filhos ao Egito para comprar trigo, pois a terra de Canaã estava duramente afligida pela fome, e essa grande miséria tocava todo o continente. Ele reteve apenas Benjamim, que lhe nascera de Raquel e era da mesma mãe que José. Esses filhos de Jacó vieram então ao Egito e se apresentaram a José, querendo comprar trigo; pois nada dessa espécie era feito sem a aprovação dele, visto que somente então a honra prestada ao próprio rei era vantajosa para as pessoas que a prestavam, quando cuidavam de honrar também a José. Ora, quando ele bem conheceu os seus irmãos, eles nada pensaram dele, pois ele era apenas um jovem quando os deixou e agora chegara a uma idade muito maior, de modo que os traços do seu rosto tinham mudado e ele não foi reconhecido por eles; além disso, a grandeza da dignidade em que aparecia não lhes permitia sequer suspeitar que fosse ele. Ele então pôs à prova quais eram os sentimentos deles acerca de assuntos da maior importância, pois recusou vender-lhes trigo e disse que tinham vindo como espiões dos assuntos do rei, e que vinham de vários países, tinham-se juntado e fingiam ser parentes, não sendo possível que um homem particular criasse tantos filhos, e de tão grande beleza de semblante como eles eram, pois tal educação de tantos filhos não é facilmente obtida nem pelos próprios reis. Ora, ele fez isso para descobrir o que dizia respeito ao seu pai e o que lhe acontecera depois da sua própria partida dele, e por desejar saber o que fora feito de Benjamim, seu irmão, pois temia que eles tivessem ousado contra ele a mesma empresa perversa que tinham feito contra si mesmo e o tivessem eliminado também.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 42,
+        "verseStart": 1,
+        "verseEnd": 13,
+        "rotulo": "Gênesis 42:1–13"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "t": "Ora, esses irmãos dele estavam em perturbação e terror e pensavam que um perigo muito grande pairava sobre eles; contudo, não refletindo de modo algum sobre o seu irmão José e mantendo-se firmes diante das acusações levantadas contra eles, fizeram a sua defesa por meio de Rúben, o mais velho deles, que agora se tornou o seu porta-voz: “Não viemos aqui”, disse ele, “com nenhum desígnio injusto, nem para causar qualquer dano aos assuntos do rei; queremos apenas ser preservados, supondo que a tua humanidade possa ser um refúgio para nós diante das misérias sob as quais o nosso país sofre, tendo ouvido que te propuseste vender trigo não só aos teus próprios compatriotas, mas também aos estrangeiros, e que determinaste conceder esse trigo a fim de preservar todos os que dele necessitam; mas que somos irmãos e do mesmo sangue comum, os traços peculiares dos nossos rostos, não muito diferentes uns dos outros, mostram claramente. O nome do nosso pai é Jacó, um homem hebreu, que teve doze de nós como filhos, de quatro esposas; e nós doze, enquanto estávamos todos vivos, éramos uma família feliz; mas, quando um dos nossos irmãos, cujo nome era José, morreu, os nossos assuntos mudaram para pior, pois o nosso pai não pôde deixar de fazer um longo lamento por ele; e estamos em aflição, tanto pela calamidade da morte do nosso irmão como pelo estado miserável do nosso pai idoso. Viemos agora, portanto, comprar trigo, tendo confiado o cuidado do nosso pai e a provisão para a nossa família a Benjamim, nosso irmão mais novo; e, se enviares à nossa casa, poderás saber se somos culpados da menor falsidade no que dizemos.”",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 42,
+        "verseStart": 13,
+        "verseEnd": 20,
+        "rotulo": "Gênesis 42:13–20"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "t": "E assim Rúben procurou persuadir José a ter melhor opinião deles. Mas, quando soube por eles que Jacó estava vivo e que o seu irmão não fora destruído por eles, por ora os pôs na prisão, pretendendo examinar mais os assuntos deles quando estivesse desocupado. Mas, no terceiro dia, trouxe-os para fora e disse-lhes: “Visto que afirmai constantemente que não viestes para causar qualquer dano aos assuntos do rei, que sois irmãos e filhos do pai que nomeastes, satisfareis-me quanto à verdade do que dizeis se deixardes um da vossa companhia comigo, que não sofrerá dano algum aqui; e se, quando tiverdes levado trigo ao vosso pai, voltardes a mim e trouxerdes convosco o vosso irmão, que dizeis ter deixado lá, pois isso será por mim estimado como garantia da verdade do que me dissestes.” Diante disso, eles ficaram em tristeza maior do que antes; choraram e lamentaram perpetuamente uns com os outros a calamidade de José e disseram que tinham caído naquela miséria como castigo infligido por Deus pelos maus desígnios que tinham tido contra ele. E Rúben foi extenso nas suas reprovações a eles pelo arrependimento tardio, do qual nenhum proveito advinha a José, e exortou-os ardentemente a suportar com paciência tudo o que sofressem, visto que era feito por Deus como castigo, por causa dele. Assim falavam uns com os outros, não imaginando que José entendesse a língua deles. Uma tristeza geral também se apoderou deles diante das palavras de Rúben, bem como arrependimento pelo que tinham feito; e condenaram a perversidade que tinham perpetrado, pela qual julgavam ser justamente castigados por Deus. Ora, quando José viu que eles estavam nessa aflição, ficou tão afetado que caiu em lágrimas e, não querendo que eles percebessem, retirou-se; e, depois de algum tempo, voltou a eles e, tomando Simeão para que fosse penhor do retorno dos seus irmãos, mandou que tomassem o trigo que tinham comprado e seguissem o seu caminho. Também ordenou secretamente ao seu mordomo que pusesse nos sacos deles o dinheiro que tinham trazido consigo para a compra do trigo e os despedisse com ele; e ele fez o que lhe fora ordenado.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 42,
+        "verseStart": 19,
+        "verseEnd": 28,
+        "rotulo": "Gênesis 42:19–28"
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "t": "Ora, quando os filhos de Jacó chegaram à terra de Canaã, contaram ao pai o que lhes acontecera no Egito, e que tinham sido tomados como se tivessem ido até lá como espiões do rei; e como disseram que eram irmãos e tinham deixado o décimo primeiro irmão com o pai, mas não foram acreditados; e como tinham deixado Simeão com o governador, até que Benjamim fosse até lá e fosse testemunho da verdade do que tinham dito; e suplicaram ao pai que nada temesse, mas enviasse o rapaz com eles. Mas Jacó não ficou satisfeito com nada do que os seus filhos tinham feito; e tomou como afronta a detenção de Simeão e, por isso, considerou tolice entregar também Benjamim. Nem cedeu à persuasão de Rúben, embora este lhe suplicasse e desse licença para que o avô, em retribuição, matasse os seus próprios filhos, caso algum mal viesse a Benjamim na viagem. Assim, estavam aflitos e não sabiam o que fazer; mais ainda, houve outro acidente que os perturbou ainda mais: o dinheiro que foi achado escondido nos seus sacos de trigo. Contudo, quando o trigo que tinham trazido lhes faltou, e quando a fome ainda os afligia e a necessidade os forçava, Jacó ainda [não] resolveu enviar Benjamim com os seus irmãos, embora não houvesse retorno ao Egito a menos que viessem com o que tinham prometido. Ora, crescendo a miséria a cada dia e suplicando-lhe os seus filhos, ele não tinha outro caminho a tomar nas suas circunstâncias presentes. E Judá, que em outras ocasiões era de temperamento ousado, falou-lhe a sua mente muito livremente: que não lhe convinha temer por causa do seu filho, nem suspeitar o pior, como fazia, pois nada podia acontecer ao seu filho senão pela determinação de Deus, o que certamente também aconteceria ainda que ele estivesse em casa com ele; que ele não devia condená-los a uma destruição tão manifesta, nem privá-los daquela abundância de alimento que podiam ter de Faraó, pelo seu medo irracional acerca do seu filho Benjamim, mas devia cuidar da preservação de Simeão, para que, ao tentar impedir a viagem de Benjamim, Simeão não perecesse. Exortou-o a confiar em Deus por ele e disse que ou traria o seu filho de volta a ele em segurança, ou, juntamente com o dele, perderia a sua própria vida. De modo que Jacó foi por fim persuadido e entregou-lhes Benjamim, com o preço do trigo dobrado; também enviou presentes a José dos frutos da terra de Canaã, bálsamo e resina, bem como terebinto e mel. Ora, o pai deles derramou muitas lágrimas na partida dos seus filhos, assim como eles mesmos. A preocupação dele era poder recebê-los de volta em segurança depois da viagem; e a preocupação deles era encontrar o pai bem e de modo algum afligido de tristeza por eles. E esse lamento durou um dia inteiro, de modo que o velho ficou por fim cansado de tristeza e ficou para trás; mas eles seguiram o seu caminho para o Egito, procurando mitigar a tristeza pelas suas desgraças presentes com a esperança de melhor sucesso no futuro.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 42,
+        "verseStart": 29,
+        "verseEnd": 38,
+        "rotulo": "Gênesis 42:29–38"
+       },
+       {
+        "bookId": "gen",
+        "chapter": 43,
+        "verseStart": 1,
+        "verseEnd": 15,
+        "rotulo": "Gênesis 43:1–15"
+       }
+      ]
+     },
+     {
+      "n": 6,
+      "t": "Logo que chegaram ao Egito, foram levados a José; mas aqui um medo não pequeno os perturbou, de que fossem acusados acerca do preço do trigo, como se tivessem enganado José. Fizeram então uma longa apologia ao mordomo de José e disseram-lhe que, quando chegaram em casa, encontraram o dinheiro nos seus sacos e que agora o tinham trazido consigo. Ele disse que não sabia o que eles queriam dizer; assim foram livrados daquele medo. E, quando soltou Simeão e o vestiu com roupa elegante, permitiu que estivesse com os seus irmãos; nesse momento José veio do seu serviço junto ao rei. Assim lhe ofereceram os seus presentes; e, ao perguntar ele acerca do pai deles, responderam que o tinham encontrado bem. Ele também, ao descobrir que Benjamim estava vivo, perguntou se aquele era o irmão mais novo deles, pois o tinha visto. Diante do que disseram que era; ele respondeu que o Deus sobre todos era o seu protetor. Mas, quando a afeição por ele o fez derramar lágrimas, retirou-se, desejando não ser visto naquele estado pelos seus irmãos. Então José levou-os para a ceia, e eles se assentaram na mesma ordem em que costumavam sentar-se à mesa do pai. E, embora José tratasse todos com bondade, enviou a Benjamim uma porção que era o dobro do que os demais convidados tinham como suas partes.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 43,
+        "verseStart": 15,
+        "verseEnd": 34,
+        "rotulo": "Gênesis 43:15–34"
+       }
+      ]
+     },
+     {
+      "n": 7,
+      "t": "Ora, quando, depois da ceia, eles se prepararam para dormir, José ordenou ao seu mordomo tanto que lhes desse as suas medidas de trigo e escondesse novamente o preço nos seus sacos, como também que pusesse no saco de Benjamim a taça de ouro da qual ele próprio gostava de beber — coisas que fez a fim de pôr à prova os seus irmãos, se ficariam ao lado de Benjamim quando ele fosse acusado de ter roubado a taça e parecesse estar em perigo, ou se o deixariam e, dependendo da sua própria inocência, iriam ao pai sem ele. Quando o servo fez o que lhe fora ordenado, os filhos de Jacó, sem saber nada de tudo isso, seguiram o seu caminho e levaram Simeão consigo, e tiveram dupla causa de alegria, tanto porque o tinham recebido de volta como porque levavam Benjamim de volta ao pai, como tinham prometido. Mas logo uma tropa de cavaleiros os cercou e trouxe consigo o servo de José, que pusera a taça no saco de Benjamim. Diante desse ataque inesperado dos cavaleiros, ficaram muito perturbados e perguntaram qual era a razão de virem assim sobre homens que, pouco antes, tinham sido considerados pelo senhor deles dignos de uma recepção honrosa e hospitaleira. Eles responderam chamando-os de miseráveis perversos, que tinham esquecido aquele tratamento tão hospitaleiro e bondoso que José lhes dera e não hesitaram em prejudicá-lo e levar aquela taça da qual ele, de maneira tão amigável, bebera à saúde deles, não levando em conta a amizade com José, nem o perigo em que estariam se fossem apanhados, em comparação com o ganho injusto. Diante disso, ele ameaçou que seriam castigados, pois, embora tivessem escapado ao conhecimento dele, que era apenas um servo, não tinham escapado ao conhecimento de Deus, nem tinham ido embora com o que roubaram; e, afinal, perguntou por que vinham sobre eles, como se nada soubessem do assunto; e disse-lhes que imediatamente o saberiam pelo seu castigo. Isto, e mais coisas da mesma natureza, disse o servo em tom de reprovação a eles; mas eles, sendo totalmente ignorantes de qualquer coisa ali que lhes dissesse respeito, riram do que ele disse e admiraram-se da linguagem injuriosa que o servo lhes dirigia, quando era tão atrevido a ponto de acusar aqueles que antes nem sequer retiveram o preço do seu trigo, que fora achado nos seus sacos, mas o trouxeram de volta, embora ninguém mais soubesse de tal coisa — tão longe estavam de oferecer voluntariamente qualquer injúria a José. Mas ainda, supondo que uma busca seria justificação mais segura de si mesmos do que a sua própria negação do fato, mandaram que ele os revistassem e que, se algum deles tivesse sido culpado do furto, castigasse todos eles; pois, não tendo consciência de crime algum, falaram com segurança e, como pensavam, também sem perigo para si mesmos. Os servos desejaram que se fizesse uma busca, mas disseram que o castigo se estenderia somente àquele que fosse achado culpado do furto. Assim fizeram a busca; e, tendo revistado todos os demais, chegaram por último a Benjamim, sabendo que era no saco de Benjamim que tinham escondido a taça, tendo revistado os demais apenas para aparência de exatidão; assim os demais ficaram livres do medo por si mesmos e agora estavam preocupados apenas com Benjamim, mas ainda bem seguros de que ele também seria achado inocente; e reprovaram aqueles que vieram atrás deles por os impedirem, enquanto eles, nesse meio-tempo, poderiam ter avançado bastante na sua viagem. Mas, logo que revistaram o saco de Benjamim, encontraram a taça e tiraram-na dele; e tudo se mudou em luto e lamentação. Rasgaram as suas roupas e choraram pelo castigo que o seu irmão teria de sofrer pelo seu furto e pelo engano que tinham feito ao pai, quando prometeram que trariam Benjamim em segurança a ele. O que acrescentou à sua miséria foi que esse acidente melancólico veio infelizmente num momento em que pensavam ter escapado livres; mas confessaram que essa desgraça do seu irmão, bem como a tristeza do pai por ele, devia-se a eles mesmos, visto que foram eles que forçaram o pai a enviá-lo com eles, quando ele era avesso a isso.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 44,
+        "verseStart": 1,
+        "verseEnd": 13,
+        "rotulo": "Gênesis 44:1–13"
+       }
+      ]
+     },
+     {
+      "n": 8,
+      "t": "Os cavaleiros, portanto, tomaram Benjamim e trouxeram-no a José, seguindo-o também os seus irmãos; e ele, quando o viu sob custódia, e a eles em traje de enlutados, disse: “Como viestes vós, miseráveis vis como sois, a ter uma noção tão estranha da minha bondade para convosco e da providência de Deus, a ponto de fazer impudentemente isto ao vosso benfeitor, que de maneira tão hospitaleira vos recebera?” Diante do que eles se entregaram para serem castigados, a fim de salvar Benjamim; e lembraram-se de que empresa perversa tinham sido culpados contra José. Também o declararam mais feliz do que eles mesmos, se estivesse morto, por estar livre das misérias desta vida; e, se estivesse vivo, por gozar do prazer de ver a vingança de Deus sobre eles. Disseram ainda que eram a praga do seu pai, visto que agora acrescentariam à aflição anterior dele por José esta outra aflição por Benjamim. Rúben também foi extenso em repreendê-los nessa ocasião. Mas José os despediu, pois disse que não tinham sido culpados de ofensa alguma e que se contentaria com o castigo do rapaz; pois disse que não era adequado deixá-lo livre por causa daqueles que não tinham ofendido, nem era adequado castigá-los juntamente com aquele que fora culpado de roubar. E, quando prometeu dar-lhes licença para partirem em segurança, os demais ficaram em grande consternação e não puderam dizer nada nessa triste ocasião. Mas Judá, que persuadira o pai a enviar o rapaz para longe dele, sendo também de outro modo homem muito ousado e ativo, resolveu arriscar-se pela preservação do seu irmão. “É verdade”, disse ele, “ó governador, que temos sido muito perversos para contigo e, por isso, merecemos castigo; até todos nós podemos justamente ser castigados, embora o furto não tenha sido cometido por todos, mas apenas por um de nós, e o mais novo também; mas ainda resta alguma esperança para nós, que de outro modo teríamos de desesperar por causa dele, e isso da tua bondade, que nos promete um livramento do nosso perigo presente. E agora peço que não olhes para nós, nem para aquele grande crime de que fomos culpados, mas para a tua própria natureza excelente, e tomes conselho da tua própria virtude, em vez daquela ira que tens contra nós; paixão essa que aqueles que, de outro modo, são de caráter inferior satisfazem, como fazem com a sua força, e isso não só em grandes ocasiões, mas também em ocasiões muito insignificantes. Vence, senhor, essa paixão e não te deixes subjugar por ela, nem permitas que ela mate aqueles que de outro modo não presumem da sua própria segurança, mas desejam aceitá-la de ti; pois não é esta a primeira vez que a concederás a nós, mas antes, quando viemos comprar trigo, nos concedeste grande abundância de alimento e nos deste licença para levar para casa, para a nossa família, tanto quanto a preservou de perecer de fome. Nem há diferença alguma entre não desprezar homens que estavam perecendo por falta do necessário e não castigar aqueles que parecem ser ofensores e tiveram a infelicidade de perder a vantagem daquela gloriosa beneficência que receberam de ti. Isto será um exemplo de favor igual, embora concedido de maneira diferente; pois salvarás por este caminho aqueles que alimentaste pelo outro; e assim preservarás vivos, pela tua própria generosidade, aquelas almas que não permitiste que fossem afligidas pela fome, sendo de fato, ao mesmo tempo, coisa maravilhosa e grande sustentar as nossas vidas com trigo e conceder-nos aquele perdão pelo qual, agora aflitos, podemos continuar essas vidas. E estou pronto a supor que Deus quer conceder-te esta oportunidade de mostrar a tua disposição virtuosa, trazendo-nos a esta calamidade, para que pareça que podes perdoar as injúrias que são feitas a ti mesmo e possas ser estimado bondoso para com outros, além daqueles que, por outros motivos, necessitam da tua ajuda; visto que é de fato coisa certa fazer bem aos que estão em aflição por falta de alimento, mas ainda mais glorioso salvar aqueles que merecem ser castigados, quando é por causa de ofensas hediondas contra ti mesmo; pois, se é coisa digna de louvor perdoar aqueles que foram culpados de pequenas ofensas, que tendem à perda de uma pessoa, e isso é louvável naquele que despreza tais ofensas, conter a paixão de um homem quanto a crimes que são capitais para o culpado é ser semelhante à natureza mais excelente do próprio Deus. E verdadeiramente, quanto a mim, se não tivéssemos um pai, que descobriu, por ocasião da morte de José, quão miseravelmente ele está sempre afligido com a perda dos seus filhos, eu não teria dito palavra alguma acerca da salvação das nossas próprias vidas; quero dizer, além do que seria um excelente caráter para ti mesmo, preservar até aqueles que não teriam ninguém para lamentá-los quando estivessem mortos, mas teríamos nos entregado para sofrer tudo o que te agradasse; mas agora [pois não pleiteamos misericórdia para nós mesmos, embora de fato, se morrermos, será enquanto somos jovens e antes de termos tido o gozo da vida] tem consideração pelo nosso pai e compadece-te da sua velhice, por cuja causa te fazemos estas súplicas. Pedimos que nos dês aquelas vidas que esta nossa perversidade tornou sujeitas ao teu castigo; e isso por causa dele, que não é ele mesmo perverso, nem o fato de ser nosso pai nos torna perversos. Ele é um homem bom e não merece ter tais provas da sua paciência; e agora, estando nós ausentes, ele está afligido de preocupação por nós. Mas, se ouvir falar das nossas mortes e de qual foi a causa delas, morrerá por isso uma morte prematura; e a maneira vergonhosa da nossa ruína apressará o seu fim e o matará diretamente; mais ainda, o levará a uma morte miserável, enquanto ele se apressará a livrar-se do mundo e a chegar a um estado de insensibilidade, antes que a triste história do nosso fim se espalhe pelo resto do mundo. Considera estas coisas desta maneira, embora a nossa perversidade agora te provoque com um desejo justo de castigar essa perversidade, e perdoa-a por causa do nosso pai; e faze com que a tua compaixão por ele pese mais contigo do que a nossa perversidade. Tem consideração pela velhice do nosso pai, que, se perecermos, ficará muito solitário enquanto viver e logo também morrerá. Concede este favor ao nome de pais, pois com isso honrarás aquele que te gerou e o concederás também a ti mesmo, que já gozas dessa denominação; então, por essa denominação, serás preservado por Deus, o Pai de todos — mostrando, quanto a isso, uma piedosa consideração no caso do nosso pai, parecerás honrar aquele que é chamado pelo mesmo nome; quero dizer, se tiveres esta compaixão pelo nosso pai, considerando quão miserável ele será se for privado dos seus filhos! É teu papel, portanto, conceder-nos o que Deus nos deu, quando está em teu poder tirá-lo, e assim assemelhar-te inteiramente a ele em caridade; pois é bom usar esse poder, que pode tanto dar como tirar, do lado misericordioso; e, quando está em teu poder destruir, esquecer que alguma vez tiveste esse poder e considerar-te apenas autorizado a usar o poder para preservação; e, quanto mais alguém estende esse poder, maior reputação ganha para si mesmo. Ora, ao perdoar ao nosso irmão o que ele infelizmente cometeu, preservarás todos nós; pois não podemos pensar em viver se ele for morto, visto que não ousamos mostrar-nos vivos ao nosso pai sem o nosso irmão, mas aqui devemos participar de uma só e mesma catástrofe da vida dele. E tanto te pedimos, ó governador, que, se condenares o nosso irmão a morrer, nos castigues juntamente com ele, como parceiros do seu crime — pois não consideraremos razoável sermos reservados para nos matarmos de tristeza pela morte do nosso irmão, mas morrer assim, antes, como igualmente culpados com ele desse crime. Deixarei contigo apenas esta consideração, e então não direi mais: que o nosso irmão cometeu esta falta quando era jovem e ainda não tinha sabedoria confirmada na sua conduta; e que os homens naturalmente perdoam tais jovens. E termino aqui, sem acrescentar o que mais tenho a dizer, para que, caso nos condenes, essa omissão possa ser suposta ter-nos prejudicado e permitido que tomasses o lado mais severo. Mas, caso nos libertes, que isso seja atribuído à tua própria bondade, da qual és interiormente consciente, de que nos libertas da condenação; e isso não apenas preservando-nos, mas concedendo-nos tal favor que nos fará parecer mais justos do que realmente somos, e representando a ti mesmo mais motivos para o nosso livramento do que somos capazes de produzir nós mesmos. Se, portanto, resolveres matá-lo, desejo que me mates em seu lugar e o envies de volta ao pai; ou, se te agradar retê-lo contigo como escravo, sou mais apto para trabalhar para o teu benefício nessa capacidade e, como vês, estou melhor preparado para qualquer um desses sofrimentos.” Assim Judá, estando muito disposto a suportar qualquer coisa pelo livramento do seu irmão, lançou-se aos pés de José e esforçou-se ardentemente para abrandar e pacificar a sua ira. Todos os seus irmãos também caíram diante dele, chorando e entregando-se à destruição pela preservação da vida de Benjamim.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 44,
+        "verseStart": 14,
+        "verseEnd": 34,
+        "rotulo": "Gênesis 44:14–34"
+       }
+      ]
+     },
+     {
+      "n": 9,
+      "t": "Mas José, vencido agora pelas suas afeições e não podendo mais representar um homem irado, ordenou que todos os presentes se retirassem, para que pudesse dar-se a conhecer aos seus irmãos quando estivessem a sós. E, quando os demais saíram, deu-se a conhecer aos seus irmãos e disse: “Louvo-vos pela vossa virtude e pela vossa bondade para com o nosso irmão; acho-vos homens melhores do que eu poderia esperar pelo que maquinastes acerca de mim. De fato, fiz tudo isso para provar o vosso amor ao vosso irmão; assim creio que não fostes perversos por natureza no que fizestes no meu caso, mas que tudo aconteceu segundo a vontade de Deus, que com isso nos proporcionou o gozo dos bens que temos; e, se ele continuar em disposição favorável, dos que esperamos para o futuro. Visto, portanto, que sei que o nosso pai está seguro e bem, além do que se esperava, e vejo que estais tão bem dispostos para com o vosso irmão, não me lembrarei mais de qualquer culpa que pareceis ter tido acerca de mim, mas deixarei de odiar-vos por aquela vossa perversidade; e, antes, vos agradeço por terdes concorrido com as intenções de Deus para trazer as coisas ao seu estado presente. Eu gostaria também que esquecêsseis o mesmo, visto que aquela vossa imprudência chegou a uma conclusão tão feliz, em vez de vos afligirdes e envergonhardes daquelas vossas ofensas. Não deixeis, portanto, que as vossas más intenções, quando me condenastes, e aquele amargo remorso que poderia seguir-se, sejam agora tristeza para vós, porque aquelas intenções foram frustradas. Ide, portanto, o vosso caminho, alegrando-vos com o que aconteceu pela Providência Divina, e informai o vosso pai disso, para que ele não se consuma de preocupações por vós e me prive da parte mais agradável da minha felicidade; quero dizer, para que ele não morra antes de vir à minha vista e gozar dos bens que agora temos. Trazei, portanto, convosco o nosso pai, e as vossas esposas e filhos, e todos os vossos parentes, e mudai as vossas habitações para cá; pois não é adequado que as pessoas mais queridas para mim vivam longe de mim, agora que os meus assuntos são tão prósperos, especialmente quando devem suportar mais cinco anos de fome.” Quando José disse isso, abraçou os seus irmãos, que estavam em lágrimas e tristeza; mas a generosa bondade do irmão deles parecia não deixar entre eles lugar para medo de que fossem castigados por causa do que tinham consultado e feito contra ele; e então estavam em festa. Ora, o rei, logo que ouviu que os irmãos de José tinham vindo a ele, alegrou-se excessivamente com isso, como se fosse parte da sua própria boa fortuna; e deu-lhes carros cheios de trigo, ouro e prata, para serem levados ao pai dele. Ora, quando receberam mais do irmão deles, parte para ser levada ao pai e parte como presentes gratuitos para cada um deles, tendo Benjamim ainda mais do que os demais, partiram.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 45,
+        "verseStart": 1,
+        "verseEnd": 28,
+        "rotulo": "Gênesis 45:1–28"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "capitulo": 7,
+    "subtitulo": "A mudança do pai de José, com toda a sua família, para junto dele, por causa da fome.",
+    "referenciasBiblicas": [
+     "Gênesis 45",
+     "Gênesis 46",
+     "Gênesis 47"
+    ],
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Logo que Jacó soube, pelos seus filhos que voltaram para casa, em que estado José estava — que ele não só escapara da morte, pela qual, contudo, vivera todo o tempo em luto, mas vivia em esplendor e felicidade e governava o Egito juntamente com o rei, e confiara ao seu cuidado quase todos os seus assuntos —, não considerou incrível nada do que lhe foi dito, considerando a grandeza das obras de Deus e a sua bondade para com ele, embora essa bondade, por algum tempo recente, tivesse sido interrompida; assim, imediatamente e zelosamente partiu em viagem para junto dele.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 45,
+        "verseStart": 25,
+        "verseEnd": 28,
+        "rotulo": "Gênesis 45:25–28"
+       },
+       {
+        "bookId": "gen",
+        "chapter": 46,
+        "verseStart": 1,
+        "verseEnd": 1,
+        "rotulo": "Gênesis 46:1"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "t": "Quando chegou ao Poço do Juramento [Berseba], ofereceu sacrifício a Deus; e, temendo que a felicidade que havia no Egito pudesse tentar a sua posteridade a apaixonar-se por ele, estabelecer-se nele e não pensar mais em mudar-se para a terra de Canaã e possuí-la, como Deus lhes prometera; temendo também que, se aquela descida ao Egito fosse feita sem a vontade de Deus, a sua família pudesse ser destruída lá; temendo ainda que ele partisse desta vida antes de chegar à vista de José, adormeceu, revolvendo essas dúvidas na sua mente.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 46,
+        "verseStart": 1,
+        "verseEnd": 1,
+        "rotulo": "Gênesis 46:1"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "t": "Mas Deus pôs-se junto a ele e chamou-o duas vezes pelo seu nome; e, quando ele perguntou quem era, Deus disse: “Não, certamente; não é justo que tu, Jacó, desconheças aquele Deus que sempre foi protetor e ajudador dos teus antepassados e, depois deles, de ti mesmo; pois, quando o teu pai quis privar-te do domínio, eu o dei a ti; e foi pela minha bondade que, quando foste enviado sozinho à Mesopotâmia, obtiveste boas esposas e voltaste com muitos filhos e muita riqueza. Toda a tua família também foi preservada pela minha providência; e fui eu quem conduziu José, teu filho, que deste por perdido, ao gozo de grande prosperidade. Também o fiz senhor do Egito, de modo que ele difere pouco de um rei. Assim, venho agora como guia para ti nesta viagem; e anuncio-te que morrerás nos braços de José; e informo-te que a tua posteridade estará por muitas eras em autoridade e glória, e que eu a estabelecerei na terra que lhes prometi.”",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 46,
+        "verseStart": 2,
+        "verseEnd": 4,
+        "rotulo": "Gênesis 46:2–4"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "t": "Jacó, encorajado por esse sonho, seguiu mais alegremente para o Egito com os seus filhos e todos os que lhes pertenciam. Ora, eram ao todo setenta. Eu, de fato, uma vez pensei ser melhor não registrar os nomes dessa família, especialmente por causa da sua pronúncia difícil [para os gregos]; mas, no conjunto, considero necessário mencionar esses nomes, para refutar aqueles que creem que não viemos originalmente da Mesopotâmia, mas somos egípcios. Ora, Jacó tinha doze filhos; destes, José já tinha vindo para lá antes. Registraremos, portanto, os nomes dos filhos e netos de Jacó. Rúben tinha quatro filhos: Anoch, Phallu, Assaron, Charmi. Simeão tinha seis: Jamuel, Jamin, Avod, Jachin, Soar, Saul. Levi tinha três filhos: Gersom, Caath, Merari. Judá tinha três filhos: Sala, Phares, Zerah; e, por Phares, dois netos, Esrom e Amar. Issacar tinha quatro filhos: Thola, Phua, Jasob, Samaron. Zebulom tinha consigo três filhos: Sarad, Helon, Jalel. Até aqui é a posteridade de Lia; com quem foi a sua filha Diná. Estes são trinta e três. Raquel tinha dois filhos, um dos quais, José, também tinha dois filhos, Manassés e Efraim. O outro, Benjamim, tinha dez filhos: Bolau, Bacchar, Asabel, Geras, Naaman, Jes, Ros, Momphis, Opphis, Arad. Estes catorze, acrescentados aos trinta e três antes enumerados, somam o número quarenta e sete. E esta era a posteridade legítima de Jacó. Ele tinha, além disso, por Bila, serva de Raquel, Dã e Neftali; este último tinha quatro filhos que o seguiram: Jesel, Guni, Issari e Sellim. Dã tinha um filho único, Usi. Se estes forem acrescentados aos antes mencionados, completam o número cinquenta e quatro. Gade e Aser eram filhos de Zilpa, que era serva de Lia. Estes tinham consigo, Gade sete: Saphoniah, Augis, Sunis, Azabon, Aerin, Erocd, Ariel. Aser tinha uma filha, Sara, e seis filhos homens, cujos nomes eram Jomne, Isus, Isoui, Baris, Abar e Melchiel. Se acrescentarmos estes, que são dezesseis, aos cinquenta e quatro, o número antes mencionado, 70, fica completo, não estando Jacó incluído nesse número.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 46,
+        "verseStart": 5,
+        "verseEnd": 27,
+        "rotulo": "Gênesis 46:5–27"
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "t": "Quando José entendeu que o seu pai vinha, pois Judá, seu irmão, viera antes dele e o informara da sua aproximação, saiu ao seu encontro; e encontraram-se em Heroópolis. Mas Jacó quase desmaiou diante dessa alegria inesperada e grande; contudo, José o reanimou, embora ele mesmo ainda não pudesse conter-se de ser afetado da mesma maneira, pelo prazer que agora tinha; contudo, não foi totalmente vencido pela sua paixão, como o pai. Depois disso, pediu que Jacó viajasse devagar; mas ele mesmo tomou cinco dos seus irmãos consigo e apressou-se para junto do rei, para dizer-lhe que Jacó e a sua família tinham vindo, o que foi uma notícia alegre para ele. Ele também mandou que José lhe dissesse que tipo de vida os seus irmãos gostavam de levar, para que pudesse dar-lhes licença para seguir a mesma; e ele disse-lhe que eram bons pastores e estavam acostumados a seguir nenhuma outra ocupação senão esta somente. Com isso ele providenciou para eles que não fossem separados, mas vivessem no mesmo lugar e cuidassem do pai; e também providenciou com isso que pudessem ser aceitáveis aos egípcios, não fazendo nada que lhes fosse comum com os egípcios; pois os egípcios são proibidos de se envolver com o pastoreio de ovelhas.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 46,
+        "verseStart": 28,
+        "verseEnd": 34,
+        "rotulo": "Gênesis 46:28–34"
+       }
+      ]
+     },
+     {
+      "n": 6,
+      "t": "Quando Jacó chegou ao rei, o saudou e desejou toda a prosperidade ao seu governo, Faraó perguntou-lhe quantos anos ele tinha agora; e, diante da sua resposta, de que tinha cento e trinta anos, admirou Jacó por causa da duração da sua vida. E, quando ele acrescentou que ainda não vivera tanto quanto os seus antepassados, deu-lhe licença para viver com os seus filhos em Heliópolis; pois nessa cidade os pastores do rei tinham o seu pasto.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 47,
+        "verseStart": 1,
+        "verseEnd": 12,
+        "rotulo": "Gênesis 47:1–12"
+       }
+      ]
+     },
+     {
+      "n": 7,
+      "t": "Contudo, a fome aumentou entre os egípcios, e esse pesado juízo tornou-se mais opressivo para eles, porque nem o rio transbordava sobre a terra, pois não subia à sua altura anterior, nem Deus enviava chuva sobre ela; nem eles, de fato, fizeram a menor provisão para si mesmos, tão ignorantes estavam do que devia ser feito; mas José vendeu-lhes trigo pelo seu dinheiro. Mas, quando o dinheiro lhes faltou, compraram trigo com o seu gado e os seus escravos; e, se algum deles tinha um pequeno pedaço de terra, entregava-o para comprar alimento, por meio do que o rei se tornou dono de todos os seus bens; e eles foram removidos, uns para um lugar e outros para outro, para que assim a posse do seu país ficasse firmemente assegurada ao rei, exceto as terras dos sacerdotes, pois o país deles continuou ainda em sua própria posse. E, de fato, essa dura fome tornou as suas mentes, bem como os seus corpos, escravos; e por fim os obrigou a procurar alimento suficiente por meios tão desonrosos. Mas, quando essa miséria cessou, e o rio transbordou sobre a terra, e a terra produziu os seus frutos abundantemente, José foi a cada cidade, reuniu o povo pertencente a ela e devolveu-lhes inteiramente a terra que, pelo seu próprio consentimento, o rei poderia ter possuído sozinho e sozinho gozado dos seus frutos. Também os exortou a considerá-la como posse de cada um e a dedicar-se à sua agricultura com alegria, e a pagar como tributo ao rei a quinta parte dos frutos pela terra que o rei, quando era sua, lhes restituiu. Esses homens alegraram-se por se tornarem inesperadamente donos das suas terras e observaram diligentemente o que lhes fora ordenado. E, por esse meio, José adquiriu para si maior autoridade entre os egípcios e maior amor ao rei da parte deles. Ora, essa lei, de que pagassem a quinta parte dos seus frutos como tributo, continuou até os seus reis posteriores.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 47,
+        "verseStart": 13,
+        "verseEnd": 26,
+        "rotulo": "Gênesis 47:13–26"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "capitulo": 8,
+    "subtitulo": "Da morte de Jacó e de José.",
+    "referenciasBiblicas": [
+     "Gênesis 47",
+     "Gênesis 48",
+     "Gênesis 49",
+     "Gênesis 50",
+     "Êxodo 13"
+    ],
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Ora, quando Jacó viveu dezessete anos no Egito, caiu enfermo e morreu na presença dos seus filhos; mas não antes de fazer as suas orações para que gozassem de prosperidade e de anunciar-lhes profeticamente como cada um deles havia de habitar na terra de Canaã. Mas isso aconteceu muitos anos depois. Ele também se estendeu nos louvores de José, como ele não se lembrara das más ações dos seus irmãos em seu prejuízo; mais ainda, pelo contrário, foi bondoso para com eles, concedendo-lhes tantos benefícios quantos raramente são concedidos aos próprios benfeitores dos homens. Então ordenou aos seus próprios filhos que admitissem os filhos de José, Efraim e Manassés, no seu número e dividissem a terra de Canaã em comum com eles; acerca dos quais trataremos depois. Contudo, fez o pedido de ser sepultado em Hebrom. Assim morreu, quando viveu cento e cinquenta anos completos, faltando apenas três, não tendo ficado atrás de nenhum dos seus antepassados em piedade para com Deus e tendo tal recompensa por isso como convinha que tivessem aqueles que foram tão bons como estes foram. Mas José, com a permissão do rei, levou o corpo morto do seu pai para Hebrom e ali o sepultou, com grande despesa. Ora, os seus irmãos a princípio não queriam voltar com ele, porque temiam que, agora que o pai deles estava morto, ele os castigasse pelas suas práticas secretas contra ele, visto que agora se fora aquele por cuja causa ele fora tão gracioso para com eles. Mas ele os persuadiu a não temer mal algum e a não ter suspeitas dele; assim os levou consigo, deu-lhes grandes posses e nunca deixou o seu cuidado particular por eles.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 47,
+        "verseStart": 28,
+        "verseEnd": 31,
+        "rotulo": "Gênesis 47:28–31"
+       },
+       {
+        "bookId": "gen",
+        "chapter": 48,
+        "verseStart": 1,
+        "verseEnd": 22,
+        "rotulo": "Gênesis 48:1–22"
+       },
+       {
+        "bookId": "gen",
+        "chapter": 49,
+        "verseStart": 1,
+        "verseEnd": 33,
+        "rotulo": "Gênesis 49:1–33"
+       },
+       {
+        "bookId": "gen",
+        "chapter": 50,
+        "verseStart": 1,
+        "verseEnd": 21,
+        "rotulo": "Gênesis 50:1–21"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "t": "José também morreu quando viveu cento e dez anos, tendo sido um homem de virtude admirável e conduzindo todos os seus assuntos pelas regras da razão; e usou a sua autoridade com moderação, o que foi a causa da sua tão grande felicidade entre os egípcios, mesmo quando veio de outro país, e isso em circunstâncias tão más também, como já descrevemos. Por fim os seus irmãos morreram, depois de terem vivido felizmente no Egito. Ora, a posteridade e os filhos desses homens, depois de algum tempo, levaram os seus corpos e os sepultaram em Hebrom; mas, quanto aos ossos de José, levaram-nos para a terra de Canaã depois, quando os hebreus saíram do Egito, pois assim José os fizera prometer-lhe sob juramento. Mas o que aconteceu a cada um desses homens, e por que trabalhos obtiveram a posse da terra de Canaã, será mostrado depois, quando eu tiver primeiro explicado por que motivo eles deixaram o Egito.",
+      "referencias": [
+       {
+        "bookId": "gen",
+        "chapter": 50,
+        "verseStart": 22,
+        "verseEnd": 26,
+        "rotulo": "Gênesis 50:22–26"
+       },
+       {
+        "bookId": "exo",
+        "chapter": 13,
+        "verseStart": 19,
+        "verseEnd": 19,
+        "rotulo": "Êxodo 13:19"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "capitulo": 9,
+    "subtitulo": "Sobre as aflições que sobrevieram aos hebreus no Egito durante quatrocentos anos",
+    "referenciasBiblicas": [
+     "Êxodo 1",
+     "Êxodo 2"
+    ],
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Aconteceu então que os egípcios se tornaram delicados e preguiçosos quanto ao esforço, e se entregaram a outros prazeres, e em particular ao amor do ganho. Tornaram-se também muito mal dispostos para com os hebreus, tocados de inveja de sua prosperidade; pois, quando viram como a nação dos israelitas florescia e já se tornara eminente em abundância de riqueza, que haviam adquirido por sua virtude e natural amor ao trabalho, pensaram que o crescimento deles era em detrimento próprio. E, com o passar do tempo, tendo esquecido os benefícios que haviam recebido de José, particularmente tendo a coroa passado agora para outra família, tornaram-se muito abusivos para com os israelitas e inventaram muitos modos de afligi-los; pois lhes ordenaram cavar grande número de canais para o rio e construir muros para suas cidades e baluartes, para que pudessem conter o rio e impedir que suas águas ficassem estagnadas, ao transbordar de suas próprias margens; puseram-nos também a construir pirâmides, e com tudo isso os desgastaram; e os forçaram a aprender toda sorte de artes mecânicas e a acostumar-se ao trabalho duro. E quatrocentos anos passaram sob essas aflições; pois contendiam uns contra os outros sobre quem alcançaria a supremacia, os egípcios desejando destruir os israelitas por esses trabalhos, e os israelitas desejando resistir até o fim sob eles.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 1,
+        "verseStart": 8,
+        "verseEnd": 14,
+        "rotulo": "Êxodo 1:8–14"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "t": "Estando os assuntos dos hebreus nessa condição, apresentou-se aos egípcios esta ocasião, que os tornou mais solícitos pela extinção de nossa nação. Um daqueles escribas sagrados, que são muito sagazes em predizer verdadeiramente os acontecimentos futuros, disse ao rei que por esse tempo nasceria aos israelitas uma criança que, se fosse criada, abateria o domínio egípcio e levantaria os israelitas; que excederia todos os homens em virtude e obteria uma glória que seria lembrada por todas as eras. Coisa que foi tão temida pelo rei que, segundo a opinião desse homem, ele ordenou que lançassem no rio e destruíssem toda criança do sexo masculino que nascesse aos israelitas; que, além disso, as parteiras egípcias vigiassem os trabalhos de parto das mulheres hebreias e observassem o que nascia, pois eram essas as mulheres encarregadas de fazer o ofício de parteiras para elas; e, por causa de sua relação com o rei, não transgrediriam suas ordens. Ordenou também que, se alguns pais lhe desobedecessem e ousassem salvar vivos seus filhos do sexo masculino, eles e suas famílias fossem destruídos. Esta foi, de fato, uma aflição severa para os que a sofreram, não só por serem privados de seus filhos e, sendo eles mesmos os pais, serem obrigados a servir à destruição de seus próprios filhos, mas por se supor que isso tendia à extirpação de sua nação, visto que, com a destruição de seus filhos e sua própria dissolução gradual, a calamidade se tornaria muito dura e inconsolável para eles. E este era o mau estado em que se encontravam. Mas ninguém pode ser mais forte do que o propósito de Deus, ainda que invente dez mil artifícios sutis para esse fim; pois esta criança, que o escriba sagrado predisse, foi criada e escondida dos observadores designados pelo rei; e aquele que a predisse não se enganou quanto às consequências de sua preservação, as quais se cumpriram da maneira seguinte:—",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 1,
+        "verseStart": 15,
+        "verseEnd": 22,
+        "rotulo": "Êxodo 1:15–22"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "t": "Um homem cujo nome era Anrão, um dos mais nobres dos hebreus, temia por toda a sua nação, receando que ela viesse a faltar, por falta de jovens para serem criados depois, e estava muito inquieto com isso, estando sua esposa então grávida, e ele não sabia o que fazer. Diante disso, recorreu à oração a Deus; e lhe rogou que tivesse compaixão daqueles homens que de modo algum haviam transgredido as leis de sua adoração, e lhes concedesse livramento das misérias que então suportavam, e tornasse abortivas as esperanças de seus inimigos quanto à destruição de sua nação. Deus, portanto, teve misericórdia dele e se moveu por sua súplica. Pôs-se junto a ele em seu sono e o exortou a não desesperar de seus favores futuros. Disse ainda que não esquecia a piedade deles para com ele, e sempre os recompensaria por ela, assim como outrora concedera seu favor a seus antepassados e os fizera crescer de poucos a tão grande multidão. Fez-lhe lembrar que, quando Abraão viera sozinho da Mesopotâmia para Canaã, fora feito feliz, não só em outros aspectos, mas também porque sua esposa, a princípio estéril, depois fora por ele capacitada a conceber semente e lhe dera filhos. Que ele deixara a Ismael e à sua posteridade a terra da Arábia; como também a seus filhos por Quetura, a Troglodítide; e a Isaque, Canaã. Que por minha ajuda, disse ele, ele fez grandes feitos na guerra, os quais, a menos que vós mesmos sejais ímpios, ainda deveis lembrar. Quanto a Jacó, ele se tornou bem conhecido também dos estrangeiros, pela grandeza daquela prosperidade em que viveu, e deixou a seus filhos, que vieram ao Egito com não mais de setenta almas, ao passo que vós agora vos tornastes mais de seiscentos mil. Sabei, portanto, que providenciarei para todos vós em comum o que é para o vosso bem, e particularmente para ti o que te tornará famoso; pois aquela criança, por temor de cujo nascimento os egípcios condenaram as crianças israelitas à destruição, será esta tua criança, e será escondida daqueles que vigiam para destruí-la; e, quando for criada de maneira surpreendente, livrará a nação hebreia da angústia sob a qual se encontra por causa dos egípcios. Sua memória será famosa enquanto o mundo durar; e isso não só entre os hebreus, mas também entre os estrangeiros:—tudo o que será efeito de meu favor para contigo e para tua posteridade. Ele terá também um irmão tal que ele mesmo obterá meu sacerdócio, e sua posteridade o terá depois dele até o fim do mundo.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 2,
+        "verseStart": 1,
+        "verseEnd": 2,
+        "rotulo": "Êxodo 2:1–2"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "t": "Quando a visão lhe informou essas coisas, Anrão despertou e as contou a Joquebede, que era sua esposa. E agora o temor aumentou sobre eles por causa da predição no sonho de Anrão; pois estavam preocupados não só pela criança, mas também por causa da grande felicidade que havia de vir sobre ela. Contudo, o trabalho de parto da mãe foi tal que proporcionou uma confirmação do que fora predito por Deus; pois não foi percebido por aqueles que a vigiavam, pela facilidade de suas dores, e porque as contrações de seu parto não caíram sobre ela com violência. E agora nutriram a criança em casa, em particular, por três meses; mas, depois desse tempo, Anrão, temendo ser descoberto e, caindo sob o desagrado do rei, perecerem tanto ele quanto sua criança, e assim tornar sem efeito a promessa de Deus, determinou confiar antes a segurança e o cuidado da criança a Deus do que depender de seu próprio escondimento dela, o que ele considerava coisa incerta, e pelo qual tanto a criança, a ser nutrida tão em particular, quanto ele mesmo estariam em perigo iminente; mas acreditava que Deus de algum modo certamente providenciaria a segurança da criança, a fim de assegurar a verdade de suas próprias predições. Tendo assim determinado, fizeram uma arca de juncos, à maneira de um berço, e de tamanho suficiente para que um infante fosse posto nela, sem ficar demasiado apertado; untaram-na então com betume, que naturalmente impediria a água de entrar entre os juncos, puseram nela o infante e, pondo-a a flutuar sobre o rio, deixaram sua preservação a Deus; assim o rio recebeu a criança e a levou consigo. Mas Miriã, irmã da criança, passava ao longo da margem defronte dela, como sua mãe lhe ordenara, para ver para onde a arca seria levada, onde Deus demonstrou que a sabedoria humana não era nada, mas que o Ser Supremo é capaz de fazer tudo o que lhe apraz: que aqueles que, para sua própria segurança, condenam outros à destruição e empregam grandes esforços nisso, falham em seu propósito; mas que outros são preservados de maneira surpreendente e obtêm uma condição próspera quase do próprio meio de suas calamidades; refiro-me àqueles cujos perigos surgem por designação de Deus. E, de fato, tal providência foi exercida no caso desta criança, que mostrou o poder de Deus.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 2,
+        "verseStart": 2,
+        "verseEnd": 3,
+        "rotulo": "Êxodo 2:2–3"
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "t": "Térmutis era filha do rei. Ela estava então se divertindo junto às margens do rio; e, vendo um berço levado pela correnteza, enviou alguns que sabiam nadar e lhes ordenou que lhe trouxessem o berço. Quando os enviados nessa incumbência vieram a ela com o berço, e ela viu a criancinha, enamorou-se muito dela, por causa de seu tamanho e beleza; pois Deus tivera tão grande cuidado na formação de Moisés que fez com que ele fosse considerado digno de ser criado e provido por todos aqueles que haviam tomado as resoluções mais fatais, por temor de seu nascimento, para a destruição do restante da nação hebreia. Térmutis ordenou que lhe trouxessem uma mulher que pudesse oferecer o peito à criança; contudo a criança não quis admitir seu peito, mas se afastou dele, e fez o mesmo com muitas outras mulheres. Ora, Miriã estava presente quando isso aconteceu, não parecendo estar ali de propósito, mas apenas como quem ficava para ver a criança; e disse: “É em vão que tu, ó rainha, chamas estas mulheres para nutrir a criança, as quais não têm nenhum parentesco com ela; mas ainda assim, se ordenares que uma das mulheres hebreias seja trazida, talvez ela admita o peito de uma de sua própria nação.” Ora, como ela pareceu falar bem, Térmutis ordenou-lhe que arranjasse uma tal e trouxesse uma daquelas mulheres hebreias que davam de mamar. Assim, quando ela recebeu tal autoridade, voltou e trouxe a mãe, que não era conhecida por ninguém ali. E agora a criança admitiu de bom grado o peito e pareceu apegar-se a ele; e assim foi que, a desejo da rainha, a amamentação da criança foi inteiramente confiada à mãe.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 2,
+        "verseStart": 5,
+        "verseEnd": 9,
+        "rotulo": "Êxodo 2:5–9"
+       }
+      ]
+     },
+     {
+      "n": 6,
+      "t": "Diante disso foi que Térmutis lhe impôs este nome, Mouses, pelo que acontecera quando ele fora posto no rio; pois os egípcios chamam a água pelo nome de Mo, e os que são salvos dela pelo nome de Uses: assim, juntando essas duas palavras, impuseram-lhe este nome. E ele era, pela confissão de todos, segundo a predição de Deus, tanto por sua grandeza de mente quanto por seu desprezo das dificuldades, o melhor de todos os hebreus, pois Abraão era seu antepassado da sétima geração. Pois Moisés era filho de Anrão, que era filho de Coate, cujo pai Levi era filho de Jacó, que era filho de Isaque, que era filho de Abraão. Ora, o entendimento de Moisés tornou-se superior à sua idade, sim, muito além desse padrão; e, quando era ensinado, demonstrava maior rapidez de apreensão do que era usual em sua idade, e suas ações naquele tempo prometiam maiores, quando chegasse à idade de homem. Deus também lhe deu aquela estatura, quando tinha apenas três anos, que era maravilhosa. E quanto à sua beleza, não havia ninguém tão inculto que, ao ver Moisés, não ficasse muito surpreso com a beleza de seu semblante; sim, acontecia frequentemente que aqueles que o encontravam, enquanto era levado pelo caminho, eram obrigados a voltar-se ao ver a criança; que deixavam o que estavam fazendo e ficavam parados por muito tempo a olhá-lo; pois a beleza da criança era tão notável e natural nela, em muitos aspectos, que detinha os espectadores e os fazia ficar mais tempo a olhá-lo.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 2,
+        "verseStart": 10,
+        "verseEnd": 10,
+        "rotulo": "Êxodo 2:10"
+       },
+       {
+        "bookId": "exo",
+        "chapter": 6,
+        "verseStart": 16,
+        "verseEnd": 20,
+        "rotulo": "Êxodo 6:16–20"
+       }
+      ]
+     },
+     {
+      "n": 7,
+      "t": "Térmutis, portanto, percebendo que ele era uma criança tão notável, adotou-o por seu filho, não tendo filho próprio. E quando certa vez levou Moisés a seu pai, mostrou-o a ele e disse que pensava fazê-lo seu sucessor, se agradasse a Deus que ela não tivesse filho legítimo próprio; e a ele: “Criei uma criança que é de forma divina e de mente generosa; e, como a recebi da generosidade do rio, achei apropriado adotá-la como meu filho e herdeiro de teu reino.” E, tendo dito isso, pôs o infante nas mãos de seu pai; assim ele o tomou e o abraçou contra o peito; e, por causa de sua filha, de maneira agradável, pôs seu diadema sobre a cabeça dele; mas Moisés o lançou ao chão e, em humor pueril, enrolou-o e o pisou com os pés, o que pareceu trazer consigo mau presságio acerca do reino do Egito. Mas quando o escriba sagrado viu isso [ele era a pessoa que predissera que seu nascimento abateria o domínio daquele reino], fez uma tentativa violenta de matá-lo; e, gritando de maneira assustadora, disse: “Esta, ó rei! esta criança é aquele de quem Deus predisse que, se o matarmos, não estaremos em perigo; ele mesmo oferece um testemunho da predição da mesma coisa, ao pisar sobre teu governo e pisar sobre teu diadema. Tira-o, portanto, do caminho e livra os egípcios do temor em que estão por causa dele; e priva os hebreus da esperança de serem encorajados por ele.” Mas Térmutis o impediu e arrebatou a criança. E o rei não se apressou a matá-lo, inclinando-o o próprio Deus, cuja providência protegia Moisés, a poupá-lo. Ele foi, portanto, educado com grande cuidado. Assim os hebreus dependiam dele e tinham boas esperanças de que grandes coisas seriam feitas por ele; mas os egípcios estavam desconfiados do que se seguiria a tal educação dele. Contudo, porque, se Moisés tivesse sido morto, não havia ninguém, nem parente nem adotado, que tivesse algum oráculo a seu favor para pretender à coroa do Egito e que provavelmente fosse de maior vantagem para eles, abstiveram-se de matá-lo.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 2,
+        "verseStart": 10,
+        "verseEnd": 11,
+        "rotulo": "Êxodo 2:10–11"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "capitulo": 10,
+    "subtitulo": "Como Moisés fez guerra aos etíopes",
+    "referenciasBiblicas": [
+     "Êxodo 2"
+    ],
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Moisés, portanto, tendo nascido e sido criado da maneira anterior, e chegado à idade da maturidade, manifestou sua virtude aos egípcios; e mostrou que nascera para abatê-los e levantar os israelitas. E a ocasião de que se aproveitou foi esta:—Os etíopes, que são os vizinhos mais próximos dos egípcios, fizeram uma incursão em seu país, do qual se apoderaram, e levaram os bens dos egípcios, que, em sua ira, lutaram contra eles e vingaram as afrontas que haviam recebido deles; mas, sendo vencidos em batalha, alguns deles foram mortos e os restantes fugiram de maneira vergonhosa, e por esse meio se salvaram; diante do que os etíopes os seguiram na perseguição e, pensando que seria sinal de covardia se não subjugassem todo o Egito, prosseguiram em subjugar o restante com maior veemência; e, tendo provado as doçuras do país, nunca deixaram de prosseguir a guerra; e, como as partes mais próximas não tiveram coragem no princípio para lutar com eles, avançaram até Mênfis e o próprio mar, enquanto nenhuma das cidades era capaz de opor-se a eles. Os egípcios, sob essa triste opressão, recorreram a seus oráculos e profecias; e, tendo Deus lhes dado este conselho, de fazer uso de Moisés, o hebreu, e tomar sua ajuda, o rei ordenou à sua filha que o apresentasse, para que ele pudesse ser o general de seu exército. Diante do que, tendo ela feito com que ele jurasse que não lhe faria mal, entregou-o ao rei e supôs que sua ajuda seria de grande vantagem para eles. Ela, ao mesmo tempo, repreendeu o sacerdote, que, quando antes haviam advertido os egípcios a matá-lo, não se envergonhava agora de reconhecer sua necessidade da ajuda dele.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 2,
+        "verseStart": 11,
+        "verseEnd": 11,
+        "rotulo": "Êxodo 2:11"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "t": "Assim Moisés, por persuasão tanto de Térmutis quanto do próprio rei, empreendeu alegremente o negócio; e os escribas sagrados de ambas as nações ficaram contentes: os dos egípcios, porque de uma só vez venceriam seus inimigos por seu valor e, pelo mesmo arranjo, Moisés seria morto; mas os dos hebreus, porque escapariam dos egípcios, visto que Moisés havia de ser seu general. Mas Moisés se antecipou aos inimigos, e tomou e conduziu seu exército antes que aqueles inimigos percebessem seu ataque a eles; pois não marchou pelo rio, mas por terra, onde deu uma demonstração maravilhosa de sua sagacidade; pois, quando o terreno era difícil de atravessar, por causa da multidão de serpentes [que ele produz em vastos números e, de fato, é singular em algumas dessas produções, que outros países não criam, e ainda assim tais que são piores que outras em poder e dano, e de uma ferocidade incomum de vista, algumas das quais sobem da terra sem serem vistas e também voam no ar, e assim caem sobre os homens de surpresa e lhes fazem dano], Moisés inventou um estratagema maravilhoso para preservar o exército seguro e sem dano; pois fez cestos, semelhantes a arcas, de junco, encheu-os de íbis e os levou consigo; animal que é o maior inimigo das serpentes que se pode imaginar, pois elas fogem deles quando se aproximam; e, ao fugir, são apanhadas e devoradas por eles, como se fosse feito pelos veados; mas os íbis são criaturas mansas e só inimigos da espécie serpentina; mas acerca desses íbis nada mais digo no presente, visto que os próprios gregos não desconhecem essa espécie de ave. Tão logo, portanto, Moisés chegou à terra que era criadora dessas serpentes, soltou os íbis e, por meio deles, repeliu a espécie serpentina, e os usou como seus ajudantes antes que o exército chegasse àquele terreno. Tendo, portanto, prosseguido assim em sua jornada, caiu sobre os etíopes antes que eles o esperassem; e, travando batalha com eles, venceu-os e os privou das esperanças que tinham de sucesso contra os egípcios, e prosseguiu derrubando suas cidades e, de fato, fez grande matança desses etíopes. Ora, quando o exército egípcio uma vez provou esse sucesso próspero, por meio de Moisés, não afrouxou sua diligência, a ponto de os etíopes estarem em perigo de serem reduzidos à escravidão e a toda sorte de destruição; e, por fim, retiraram-se para Sabá, que era uma cidade real da Etiópia, que Cambises depois chamou de Mero, pelo nome de sua própria irmã. O lugar havia de ser sitiado com muito grande dificuldade, visto que era cercado pelo Nilo ao redor, e os outros rios, Astapo e Astabora, tornavam muito difícil para os que tentassem atravessá-los; pois a cidade estava situada em lugar retirado e era habitada à maneira de uma ilha, sendo cercada por um forte muro e tendo os rios para guardá-los de seus inimigos, e tendo grandes baluartes entre o muro e os rios, a ponto de, quando as águas vêm com a maior violência, nunca poder ser inundada; baluartes que tornam quase impossível, mesmo para os que atravessaram os rios, tomar a cidade. Contudo, enquanto Moisés estava inquieto com o exército estar ocioso [pois os inimigos não ousavam vir à batalha], aconteceu este acidente:—Tarbis era filha do rei dos etíopes; aconteceu que ela viu Moisés enquanto ele conduzia o exército perto dos muros e lutava com grande coragem; e, admirando a sutileza de seus empreendimentos e acreditando que ele era o autor do sucesso dos egípcios, quando antes haviam desesperado de recuperar sua liberdade, e a causa do grande perigo em que os etíopes se encontravam, quando antes haviam se gabado de seus grandes feitos, apaixonou-se profundamente por ele; e, pela prevalência dessa paixão, enviou-lhe o mais fiel de todos os seus servos para tratar com ele acerca de seu casamento. Ele, então, aceitou a oferta, sob a condição de que ela providenciasse a entrega da cidade; e deu-lhe a garantia de um juramento de tomá-la por esposa; e que, quando uma vez tomasse posse da cidade, não quebraria seu juramento para com ela. Mal foi feito o acordo, ele teve efeito imediatamente; e, quando Moisés cortou os etíopes, deu graças a Deus, consumou seu casamento e conduziu os egípcios de volta à sua própria terra.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 2,
+        "verseStart": 11,
+        "verseEnd": 11,
+        "rotulo": "Êxodo 2:11"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "capitulo": 11,
+    "subtitulo": "Como Moisés fugiu do Egito para Midiã",
+    "referenciasBiblicas": [
+     "Êxodo 2"
+    ],
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Ora, os egípcios, depois de terem sido preservados por Moisés, nutriram ódio contra ele e estavam muito ansiosos por consumar seus desígnios contra ele, por suspeitarem que ele aproveitaria a ocasião, a partir de seu bom sucesso, para levantar uma sedição e introduzir inovações no Egito; e disseram ao rei que ele devia ser morto. O rei também tinha algumas intenções próprias com o mesmo propósito, e isso tanto por inveja de sua gloriosa expedição à frente de seu exército quanto por medo de ser abatido por ele; e, sendo instigado pelos escribas sagrados, estava pronto a empreender matar Moisés; mas, tendo ele sabido de antemão quais eram as tramas contra ele, partiu em particular; e, como as estradas públicas eram vigiadas, tomou sua fuga pelos desertos, e por onde seus inimigos não podiam suspeitar que ele viajaria; e, embora estivesse destituído de alimento, prosseguiu e desprezou corajosamente essa dificuldade; e, quando chegou à cidade de Midiã, que ficava junto ao Mar Vermelho e era assim denominada a partir de um dos filhos de Abraão por Quetura, sentou-se junto a certo poço e ali descansou depois de sua laboriosa jornada e da aflição em que estivera. Não ficava longe da cidade, e a hora do dia era meio-dia, onde ele teve uma ocasião que lhe foi oferecida pelo costume do país de fazer o que recomendava sua virtude e lhe proporcionava uma oportunidade de melhorar suas circunstâncias.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 2,
+        "verseStart": 15,
+        "verseEnd": 15,
+        "rotulo": "Êxodo 2:15"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "t": "Pois, tendo aquele país pouca água, os pastores costumavam apoderar-se dos poços antes que outros chegassem, para que seus rebanhos não ficassem sem água e para que ela não fosse gasta por outros antes de chegarem. Vieram agora, portanto, a este poço sete irmãs que eram virgens, filhas de Raguel, um sacerdote e alguém considerado digno pelo povo do país de grande honra. Estas virgens, que cuidavam dos rebanhos de seu pai, espécie de trabalho que era costumeiro e muito familiar às mulheres fazerem no país dos trogloditas, vieram primeiro de todos e tiraram água do poço em quantidade suficiente para seus rebanhos, para dentro de bebedouros, que eram feitos para a recepção dessa água; mas, quando os pastores caíram sobre as donzelas e as expulsaram, para que eles mesmos tivessem o comando da água, Moisés, pensando que seria uma terrível repreensão para ele se negligenciasse as jovens sob opressão injusta e permitisse que a violência dos homens prevalecesse sobre o direito das donzelas, expulsou os homens, que queriam mais do que sua parte, e prestou assistência apropriada às mulheres; as quais, tendo recebido tal benefício dele, vieram a seu pai e lhe contaram como haviam sido afrontadas pelos pastores e assistidas por um estranho, e rogaram que ele não deixasse essa ação generosa ser feita em vão, nem ficar sem recompensa. Ora, o pai recebeu bem de suas filhas que elas estivessem tão desejosas de recompensar seu benfeitor; e ordenou-lhes que trouxessem Moisés à sua presença, para que ele pudesse ser recompensado como merecia. E, quando Moisés veio, ele lhe disse qual testemunho suas filhas davam dele, de que as assistira; e que, como o admirava por sua virtude, disse que Moisés prestara tal assistência a pessoas não insensíveis aos benefícios, mas onde eram tanto capazes quanto dispostas a retribuir a bondade, e até mesmo a exceder a medida de sua generosidade. Assim, fez dele seu filho e lhe deu uma de suas filhas em casamento; e o designou para ser guardião e superintendente de seu gado; pois, antigamente, toda a riqueza dos bárbaros estava nesses gados.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 2,
+        "verseStart": 16,
+        "verseEnd": 22,
+        "rotulo": "Êxodo 2:16–22"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "capitulo": 12,
+    "subtitulo": "Sobre a sarça ardente e o cajado de Moisés",
+    "referenciasBiblicas": [
+     "Êxodo 3",
+     "Êxodo 4"
+    ],
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Ora, Moisés, tendo obtido o favor de Jetro, pois esse era um dos nomes de Raguel, permaneceu ali e apascentou seu rebanho; mas, algum tempo depois, tomando sua estação no monte chamado Sinai, conduziu seus rebanhos para lá para apascentá-los. Ora, este é o mais alto de todos os montes ali ao redor e o melhor para pastagem, sendo ali boa a erva; e não fora antes apascentado, por causa da opinião que os homens tinham de que Deus habitava ali, não ousando os pastores subir a ele; e aqui foi que um prodígio maravilhoso aconteceu a Moisés; pois um fogo se alimentava de uma sarça, contudo as folhas verdes e as flores continuavam intactas, e o fogo não consumia de modo algum os ramos frutíferos, embora a chama fosse grande e feroz. Moisés ficou amedrontado com essa visão estranha, como lhe era; mas ficou ainda mais espantado quando o fogo emitiu uma voz e o chamou pelo nome, e lhe falou palavras, pelas quais significou quão ousado ele fora em aventurar-se a vir a um lugar aonde nenhum homem jamais viera antes, porque o lugar era divino; e o aconselhou a afastar-se muito da chama e contentar-se com o que vira; e, embora ele mesmo fosse um homem bom e descendente de grandes homens, contudo que não investigasse mais; e lhe predisse que ele teria glória e honra entre os homens, pela bênção de Deus sobre ele. Ordenou-lhe também que partisse dali com confiança para o Egito, a fim de ser o comandante e condutor do corpo dos hebreus e livrar seu próprio povo das injúrias que ali sofriam: “Pois”, disse Deus, “eles habitarão esta terra feliz que vosso antepassado Abraão habitou, e terão o gozo de todas as coisas boas.” Mas ainda lhes ordenou que, quando ele tirasse os hebreus da terra do Egito, viessem àquele lugar e oferecessem ali sacrifícios de ação de graças. Tais foram os oráculos divinos que foram entregues do fogo.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 3,
+        "verseStart": 1,
+        "verseEnd": 10,
+        "rotulo": "Êxodo 3:1–10"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "t": "Mas Moisés ficou espantado com o que viu, e muito mais com o que ouviu; e disse: “Penso que seria exemplo de loucura demasiado grande, ó Senhor, para alguém com a consideração que te tenho, desconfiar de teu poder, visto que eu mesmo o adoro e sei que ele se manifestou a meus progenitores; mas ainda estou em dúvida sobre como eu, que sou um homem particular e sem habilidades, deveria ou persuadir meus próprios compatriotas a deixar o país que agora habitam e seguir-me para uma terra para onde eu os conduzo; ou, se fossem persuadidos, como posso forçar Faraó a permitir que partam, visto que eles aumentam sua própria riqueza e prosperidade pelos trabalhos e obras que lhes impõem?”",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 3,
+        "verseStart": 11,
+        "verseEnd": 11,
+        "rotulo": "Êxodo 3:11"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "t": "Mas Deus o persuadiu a ser corajoso em todas as ocasiões e prometeu estar com ele e assisti-lo em suas palavras, quando houvesse de persuadir os homens; e em seus feitos, quando houvesse de realizar prodígios. Ordenou-lhe também que tomasse um sinal da verdade do que dizia, lançando seu cajado ao chão, o qual, quando ele o fez, rastejou e se tornou uma serpente, enrolou-se em suas voltas e ergueu a cabeça, como pronta a vingar-se dos que a atacassem; depois do que se tornou um cajado novamente, como era antes. Depois disso, Deus ordenou a Moisés que pusesse a mão direita em seu seio; ele obedeceu, e, quando a tirou, estava branca e, na cor, semelhante a giz, mas depois voltou novamente à sua cor habitual. Ele também, por ordem de Deus, tomou um pouco da água que estava perto dele, derramou-a no chão e viu que a cor era a de sangue. Diante do espanto que Moisés mostrou por esses sinais, Deus o exortou a ter bom ânimo e a estar seguro de que ele seria seu maior apoio; e ordenou-lhe que fizesse uso daqueles sinais, a fim de obter crença entre todos os homens, de que “tu és enviado por mim e fazes todas as coisas segundo minhas ordens. Portanto, ordeno-te que não faças mais demoras, mas te apresses para o Egito e viajes noite e dia, e não prolongues o tempo, fazendo assim durar mais a escravidão dos hebreus e seus sofrimentos.”",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 3,
+        "verseStart": 12,
+        "verseEnd": 12,
+        "rotulo": "Êxodo 3:12"
+       },
+       {
+        "bookId": "exo",
+        "chapter": 4,
+        "verseStart": 1,
+        "verseEnd": 9,
+        "rotulo": "Êxodo 4:1–9"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "t": "Tendo Moisés agora visto e ouvido esses prodígios que o asseguravam da verdade dessas promessas de Deus, não lhe restava lugar para descrer delas; rogou-lhe que lhe concedesse aquele poder quando estivesse no Egito; e suplicou-lhe que se dignasse conceder-lhe o conhecimento de seu próprio nome; e, visto que o ouvira e vira, que também lhe dissesse seu nome, para que, quando oferecesse sacrifício, pudesse invocá-lo por tal nome em suas oblações. Diante do que Deus lhe declarou seu nome santo, que nunca fora descoberto aos homens antes; acerca do qual não me é lícito dizer mais. Ora, esses sinais acompanharam Moisés, não só então, mas sempre que ele orava por eles; de todos os quais sinais ele atribuiu o assentimento mais firme ao fogo na sarça; e, acreditando que Deus seria um apoiador gracioso para ele, esperava ser capaz de livrar sua própria nação e trazer calamidades sobre os egípcios.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 3,
+        "verseStart": 13,
+        "verseEnd": 15,
+        "rotulo": "Êxodo 3:13–15"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "capitulo": 13,
+    "subtitulo": "Como Moisés e Arão voltaram ao Egito, a Faraó.",
+    "referenciasBiblicas": [
+     "Êxodo 4",
+     "Êxodo 5",
+     "Êxodo 7"
+    ],
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Moisés, então, quando soube que o Faraó em cujo reinado havia fugido estava morto, pediu licença a Raguel para ir ao Egito, em benefício do seu próprio povo. E levou consigo Zípora, filha de Raguel, com quem se casara, e os filhos que tivera dela, Gérson e Eleazar, e apressou-se para o Egito. Ora, o primeiro desses nomes, Gérson, na língua hebraica, significa que ele estava em terra estranha; e Eleazar, que, pelo auxílio do Deus de seus pais, escapara dos egípcios. Quando já estavam perto das fronteiras, Arão, seu irmão, por ordem de Deus, veio ao seu encontro; e Moisés lhe declarou o que lhe acontecera no monte e as ordens que Deus lhe dera. Mas, enquanto avançavam, os principais homens entre os hebreus, tendo sabido que eles vinham, vieram ao seu encontro; e Moisés lhes declarou os sinais que vira; e, como eles não podiam crer neles, ele os fez vê-los. Assim, tomaram ânimo diante dessas vistas surpreendentes e inesperadas e tiveram boa esperança da sua libertação completa, crendo agora que Deus cuidava da preservação deles.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 4,
+        "verseStart": 18,
+        "verseEnd": 31,
+        "rotulo": "Êxodo 4:18–31"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "t": "Visto, então, que Moisés achou que os hebreus seriam obedientes a tudo o que ele ordenasse, como prometeram ser, e estavam enamorados da liberdade, ele foi ao rei, que havia, de fato, recebido o governo havia pouco tempo, e lhe disse quanto fizera pelo bem dos egípcios quando eles eram desprezados pelos etíopes e a terra deles era devastada por estes; e como ele fora o comandante das forças deles e trabalhara por eles como se fossem o seu próprio povo; e informou-o do perigo em que estivera durante aquela expedição, sem receber nenhuma recompensa adequada, como merecia. Também o informou distintamente das coisas que lhe aconteceram no monte Sinai, e do que Deus lhe disse, e dos sinais que foram feitos por Deus para lhe assegurar a autoridade daquelas ordens que ele lhe dera. Também o exortou a não descrer do que ele lhe dizia, nem a opor-se à vontade de Deus.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 5,
+        "verseStart": 1,
+        "verseEnd": 5,
+        "rotulo": "Êxodo 5:1–5"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "t": "Mas, quando o rei zombou de Moisés, ele o fez ver, de fato, os sinais que haviam sido feitos no monte Sinai. Contudo, o rei ficou muito irado com ele e o chamou de homem mau, que antes fugira da sua escravidão egípcia e agora voltava com truques enganosos, prodígios e artes mágicas, para assustá-lo. E, tendo dito isso, ordenou aos sacerdotes que o fizessem ver as mesmas vistas maravilhosas, sabendo que os egípcios eram hábeis nesse tipo de saber e que ele não era a única pessoa que as conhecia e pretendia que fossem divinas; e também lhe disse que, quando ele trouxesse tais vistas maravilhosas diante dele, só seria crido pelos ignorantes. Então, quando os sacerdotes lançaram ao chão os seus bordões, eles se tornaram serpentes. Mas Moisés não se intimidou com isso; e disse: “Ó rei, eu mesmo não desprezo a sabedoria dos egípcios, mas digo que o que eu faço é tão superior ao que estes fazem por artes mágicas e truques quanto o poder divino excede o poder do homem; mas demonstrarei que o que faço não é feito por artifício, nem fingindo o que não é realmente verdadeiro, mas que estas coisas aparecem pela providência e pelo poder de Deus.” E, tendo dito isso, lançou o seu bordão ao chão e ordenou-lhe que se transformasse em serpente. Ele lhe obedeceu, deu a volta ao redor e devorou os bordões dos egípcios, que pareciam dragões, até consumi-los todos. Depois voltou à sua própria forma, e Moisés o tomou de novo na mão.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 7,
+        "verseStart": 8,
+        "verseEnd": 13,
+        "rotulo": "Êxodo 7:8–13"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "t": "Contudo, o rei não ficou mais comovido quando isso foi feito do que antes; e, muito irado, disse que ele nada ganharia com essa sua astúcia e esperteza contra os egípcios; e ordenou àquele que era o principal capataz sobre os hebreus que não lhes desse nenhum alívio dos seus trabalhos, mas os obrigasse a submeter-se a opressões maiores do que antes; e, embora antes lhes permitisse palha para fazer os seus tijolos, não mais lha permitiria, mas os fez trabalhar duramente na fabricação de tijolos durante o dia e ajuntar palha durante a noite. Ora, quando o trabalho deles foi assim dobrado sobre eles, lançaram a culpa sobre Moisés, porque o trabalho e a miséria deles se haviam tornado, por causa dele, mais severos para eles. Mas Moisés não deixou o seu ânimo abater-se pelas ameaças do rei, nem diminuiu o seu zelo por causa das queixas dos hebreus; antes, sustentou-se e pôs resolutamente a sua alma contra ambos, e usou toda a sua diligência para obter liberdade para os seus compatriotas. Assim, foi ao rei e o persuadiu a deixar os hebreus irem ao monte Sinai e ali sacrificarem a Deus, porque Deus lhes ordenara que assim fizessem. Persuadiu-o também a não contrariar os desígnios de Deus, mas a estimar o favor dele acima de todas as coisas e a permitir que partissem, para que, antes de se dar conta, ele não pusesse um obstáculo no caminho das ordens divinas e, assim, ocasionasse o seu próprio sofrimento de tais castigos como era provável que sofresse qualquer um que contrariasse as ordens divinas, visto que as aflições mais severas surgem de todos os lados para aqueles que provocam a ira divina contra si; pois tais pessoas não têm nem a terra nem o ar como amigos; nem os frutos do ventre são segundo a natureza, mas tudo lhes é hostil e adverso. Disse ainda que os egípcios saberiam disso por triste experiência; e que, além disso, o povo hebreu sairia da terra deles sem o consentimento deles.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 5,
+        "verseStart": 6,
+        "verseEnd": 23,
+        "rotulo": "Êxodo 5:6–23"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "capitulo": 14,
+    "subtitulo": "A respeito das dez pragas que vieram sobre os egípcios.",
+    "referenciasBiblicas": [
+     "Êxodo 7",
+     "Êxodo 8",
+     "Êxodo 9",
+     "Êxodo 10",
+     "Êxodo 12"
+    ],
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Mas, quando o rei desprezou as palavras de Moisés e não lhes deu atenção alguma, pragas graves acometeram os egípcios; cada uma das quais descreverei, tanto porque nenhuma praga como essas jamais aconteceu a qualquer outra nação como os egípcios agora sentiram, quanto porque quero demonstrar que Moisés não falhou em nenhuma das coisas que lhes predisse; e porque é para o bem da humanidade que aprendam esta cautela: não fazer nada que possa desagradar a Deus, para que ele não seja provocado à ira e vingue as suas iniquidades sobre eles. Pois o rio egípcio correu com água sangrenta por ordem de Deus, de tal modo que não podia ser bebida, e eles também não tinham nenhuma outra fonte de água; porque a água não era apenas da cor de sangue, mas trazia grandes dores e amargo tormento àqueles que se atreviam a bebê-la. Assim era o rio para os egípcios; mas era doce e próprio para beber para os hebreus, e em nada diferente do que naturalmente costumava ser. Como, portanto, o rei não sabia o que fazer nessas circunstâncias surpreendentes e estava com medo pelos egípcios, deu licença aos hebreus para partirem; mas, quando a praga cessou, mudou de ideia outra vez e não permitiu que eles fossem.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 7,
+        "verseStart": 14,
+        "verseEnd": 25,
+        "rotulo": "Êxodo 7:14–25"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "t": "Mas, quando Deus viu que ele era ingrato e, ao cessar essa calamidade, não se tornava mais sábio, enviou outra praga sobre os egípcios: uma multidão inumerável de rãs consumiu o fruto da terra; o rio também estava cheio delas, de tal modo que aqueles que tiravam água a tinham estragada pelo sangue desses animais, enquanto eles morriam nela e eram destruídos pela água; e a terra estava cheia de lodo imundo, enquanto elas nasciam e enquanto morriam; elas também estragavam os vasos nas casas deles, que eles usavam, e eram achadas entre o que comiam e o que bebiam, e vinham em grande número sobre as camas deles. Havia também um cheiro desagradável, e um fedor se levantava delas, enquanto nasciam e enquanto morriam ali. Ora, quando os egípcios estavam sob a opressão dessas misérias, o rei ordenou a Moisés que tomasse os hebreus consigo e partisse. Com isso, toda a multidão das rãs desapareceu; e tanto a terra quanto o rio voltaram às suas naturezas anteriores. Mas, assim que Faraó viu a terra livre dessa praga, esqueceu a causa dela e reteve os hebreus; e, como se tivesse vontade de experimentar a natureza de mais juízos como esses, ainda não permitiu que Moisés e o seu povo partissem, tendo concedido aquela liberdade mais por medo do que por qualquer boa consideração.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 8,
+        "verseStart": 1,
+        "verseEnd": 15,
+        "rotulo": "Êxodo 8:1–15"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "t": "Por conseguinte, Deus castigou a falsidade dele com outra praga, acrescentada à anterior; pois surgiu dos corpos dos egípcios uma quantidade inumerável de piolhos, pelos quais, maus como eram, eles pereceram miseravelmente, não podendo destruir essa espécie de vermes nem com lavagens nem com unguentos. Diante desse juízo terrível, o rei do Egito ficou perturbado, pelo medo a que ele mesmo se levou pelo raciocínio, de que o seu povo fosse destruído, e de que o modo dessa morte também fosse vergonhoso, de modo que foi forçado, em parte, a recobrar-se do seu mau temperamento para uma mente mais sã, pois deu licença para que os próprios hebreus partissem. Mas, quando a praga, com isso, cessou, ele achou apropriado exigir que eles deixassem para trás os seus filhos e as suas esposas, como penhores do seu retorno; pelo que provocou Deus a irar-se mais veementemente contra ele, como se pensasse em impor-se à providência dele, e como se fosse apenas Moisés, e não Deus, quem castigava os egípcios por causa dos hebreus; pois ele encheu aquela terra de várias espécies de criaturas pestilentas, com as suas várias propriedades, tais, de fato, como nunca haviam vindo à vista dos homens antes, por meio das quais os próprios homens pereceram, e a terra ficou destituída de lavradores para o seu cultivo; mas, se alguma coisa escapava da destruição por elas, era morta por uma enfermidade que os homens também sofriam.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 8,
+        "verseStart": 16,
+        "verseEnd": 32,
+        "rotulo": "Êxodo 8:16–32"
+       },
+       {
+        "bookId": "exo",
+        "chapter": 9,
+        "verseStart": 1,
+        "verseEnd": 7,
+        "rotulo": "Êxodo 9:1–7"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "t": "Mas, quando Faraó nem mesmo então cedeu à vontade de Deus, mas, embora desse licença aos maridos para levarem as suas esposas consigo, insistiu, contudo, que os filhos fossem deixados para trás, Deus resolveu imediatamente castigar a maldade dele com várias espécies de calamidades, e essas piores do que as anteriores, que, contudo, os haviam afligido tão geralmente; pois os corpos deles tinham úlceras terríveis, rompendo-se com pústulas, enquanto já estavam interiormente consumidos; e grande parte dos egípcios pereceu desse modo. Mas, quando o rei não foi levado à razão por essa praga, saraiva foi enviada do céu; e era tal saraiva como o clima do Egito nunca sofrera antes, nem era semelhante à que cai em outros climas no tempo do inverno, mas era maior do que a que cai no meio da primavera para aqueles que habitam nas regiões do norte e do noroeste. Essa saraiva quebrou os ramos deles carregados de fruto. Depois disso, uma tribo de gafanhotos consumiu a semente que não fora prejudicada pela saraiva; de modo que, para os egípcios, todas as esperanças dos frutos futuros da terra se perderam inteiramente.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 9,
+        "verseStart": 8,
+        "verseEnd": 35,
+        "rotulo": "Êxodo 9:8–35"
+       },
+       {
+        "bookId": "exo",
+        "chapter": 10,
+        "verseStart": 1,
+        "verseEnd": 20,
+        "rotulo": "Êxodo 10:1–20"
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "t": "Pensar-se-ia que as calamidades mencionadas poderiam ter sido suficientes para alguém que fosse apenas tolo, sem maldade, tornar-se sábio e perceber o que era para a sua vantagem. Mas Faraó, levado não tanto pela sua tolice quanto pela sua maldade, mesmo quando viu a causa das suas misérias, ainda contendeu com Deus e abandonou voluntariamente a causa da virtude; assim, mandou Moisés levar os hebreus, com as suas esposas e filhos, deixando para trás o gado deles, visto que o próprio gado deles fora destruído. Mas, quando Moisés disse que o que ele desejava era injusto, visto que eles eram obrigados a oferecer a Deus sacrifícios daquele gado, e o tempo foi prolongado por essa razão, uma treva espessa, sem a menor luz, espalhou-se sobre os egípcios, pelo que, obstruída a vista deles e impedida a respiração pela espessura do ar, eles morreram miseravelmente, e sob o terror de serem engolidos pela nuvem escura. Além disso, quando a treva, depois de três dias e outras tantas noites, foi dissipada, e quando Faraó ainda não se arrependeu e não deixou os hebreus partirem, Moisés veio a ele e disse: “Até quando serás desobediente à ordem de Deus? Pois ele te ordena que deixes os hebreus partirem; nem há outro modo de seres livrado das calamidades sob as quais estás, a menos que o faças.” Mas o rei se irou com o que ele disse e ameaçou cortar-lhe a cabeça se ele viesse outra vez importuná-lo com essas coisas. Diante disso, Moisés disse que não lhe falaria mais a respeito delas, pois ele mesmo, juntamente com os principais homens entre os egípcios, desejaria que os hebreus partissem. Assim, quando Moisés disse isso, foi-se embora.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 10,
+        "verseStart": 21,
+        "verseEnd": 29,
+        "rotulo": "Êxodo 10:21–29"
+       }
+      ]
+     },
+     {
+      "n": 6,
+      "t": "Mas, quando Deus significou que, com uma só praga, obrigaria os egípcios a deixar os hebreus partirem, ordenou a Moisés que dissesse ao povo que tivessem um sacrifício pronto e se preparassem no décimo dia do mês de Xântico, para o décimo quarto [mês que é chamado Farmute pelos egípcios e Nisã pelos hebreus; mas os macedônios o chamam Xântico], e que ele levasse os hebreus com tudo o que tinham. Por conseguinte, tendo deixado os hebreus prontos para a partida e tendo ordenado o povo em tribos, manteve-os juntos em um só lugar; mas, quando chegou o décimo quarto dia e todos estavam prontos para partir, ofereceram o sacrifício e purificaram as suas casas com o sangue, usando feixes de hissopo para esse fim; e, quando haviam ceado, queimaram o restante da carne, como quem estava prestes a partir. Daí vem que ainda oferecemos esse sacrifício do mesmo modo até hoje e chamamos essa festa de Páscoa, que significa a festa da passagem; porque, naquele dia, Deus passou por nós e enviou a praga sobre os egípcios; pois a destruição dos primogênitos veio sobre os egípcios naquela noite, de modo que muitos dos egípcios que viviam perto do palácio do rei persuadiram Faraó a deixar os hebreus partirem. Por conseguinte, ele chamou Moisés e mandou que eles partissem, supondo que, se os hebreus uma vez saíssem da terra, o Egito seria livrado das suas misérias. Eles também honraram os hebreus com presentes: alguns, para fazê-los partir rapidamente; outros, por causa da vizinhança e da amizade que tinham com eles.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 12,
+        "verseStart": 1,
+        "verseEnd": 36,
+        "rotulo": "Êxodo 12:1–36"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "capitulo": 15,
+    "subtitulo": "Como os hebreus, sob a condução de Moisés, deixaram o Egito.",
+    "referenciasBiblicas": [
+     "Êxodo 12",
+     "Êxodo 13",
+     "Êxodo 14",
+     "Gênesis 50"
+    ],
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Assim, os hebreus saíram do Egito, enquanto os egípcios choravam e se arrependiam de os terem tratado tão duramente. Ora, eles fizeram a sua viagem por Letópolis, lugar naquela época deserto, mas onde Babilônia foi construída depois, quando Cambises devastou o Egito; mas, como partiram apressadamente, no terceiro dia chegaram a um lugar chamado Beelzefon, junto ao mar Vermelho; e, quando não tinham alimento da terra, porque era um deserto, comeram pães amassados de farinha, apenas aquecidos por um calor suave; e fizeram uso desse alimento por trinta dias, pois o que trouxeram consigo do Egito não lhes bastaria por mais tempo; e isso somente enquanto o distribuíam a cada pessoa, para usar apenas tanto quanto bastasse para a necessidade, mas não para a saciedade. Daí vem que, em memória da carência em que então estávamos, guardamos uma festa por oito dias, que é chamada a festa dos pães sem fermento. Ora, toda a multidão dos que saíram, incluindo as mulheres e as crianças, não era fácil de contar, mas aqueles que tinham idade própria para a guerra eram seiscentos mil.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 12,
+        "verseStart": 37,
+        "verseEnd": 42,
+        "rotulo": "Êxodo 12:37–42"
+       },
+       {
+        "bookId": "exo",
+        "chapter": 13,
+        "verseStart": 3,
+        "verseEnd": 10,
+        "rotulo": "Êxodo 13:3–10"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "t": "Eles deixaram o Egito no mês de Xântico, no décimo quinto dia do mês lunar, quatrocentos e trinta anos depois que o nosso antepassado Abraão veio a Canaã, mas apenas duzentos e quinze anos depois que Jacó se mudou para o Egito. Era o octogésimo ano da idade de Moisés, e o de Arão tinha três a mais. Eles também levaram consigo os ossos de José, como ele ordenara aos seus filhos que fizessem.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 12,
+        "verseStart": 40,
+        "verseEnd": 41,
+        "rotulo": "Êxodo 12:40–41"
+       },
+       {
+        "bookId": "exo",
+        "chapter": 13,
+        "verseStart": 19,
+        "verseEnd": 19,
+        "rotulo": "Êxodo 13:19"
+       },
+       {
+        "bookId": "gen",
+        "chapter": 50,
+        "verseStart": 24,
+        "verseEnd": 26,
+        "rotulo": "Gênesis 50:24–26"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "t": "Mas os egípcios logo se arrependeram de que os hebreus tivessem partido; e o rei também ficou grandemente preocupado porque isso fora obtido pelas artes mágicas de Moisés; assim, resolveram ir atrás deles. Por conseguinte, tomaram as suas armas e outros apetrechos de guerra e os perseguiram, a fim de trazê-los de volta, se uma vez os alcançassem, porque agora eles não teriam pretexto para orar a Deus contra eles, visto que já lhes fora permitido sair; e pensaram que facilmente os venceriam, pois eles não tinham armadura e estariam cansados da viagem; assim, apressaram-se na perseguição e perguntavam a todos os que encontravam por qual caminho eles haviam ido. E, de fato, aquela terra era difícil de percorrer, não só por exércitos, mas também por pessoas sozinhas. Ora, Moisés conduziu os hebreus por esse caminho para que, caso os egípcios se arrependessem e desejassem persegui-los, sofressem o castigo da sua maldade e da quebra daquelas promessas que lhes haviam feito. Também os conduziu por esse caminho por causa dos filisteus, que haviam disputado com eles e os odiavam de antigamente, para que, de modo algum, soubessem da partida deles, pois a terra deles é vizinha da do Egito; e foi por isso que Moisés não os conduziu pela estrada que levava à terra dos filisteus, mas desejou que fossem pelo deserto, para que, depois de uma longa viagem e depois de muitas aflições, entrassem na terra de Canaã. Outra razão disso foi que Deus lhe ordenou que levasse o povo ao monte Sinai, para que ali lhe oferecessem sacrifícios. Ora, quando os egípcios alcançaram os hebreus, prepararam-se para lutar contra eles e, pela sua multidão, os empurraram para um lugar estreito; pois o número dos que os perseguiam era de seiscentos carros, com cinquenta mil cavaleiros e duzentos mil homens de infantaria, todos armados. Eles também se apoderaram das passagens pelas quais imaginavam que os hebreus poderiam fugir, encerrando-os entre precipícios inacessíveis e o mar; pois havia, de cada lado, uma cadeia de montes que terminava no mar, os quais eram intransponíveis por causa da sua aspereza e obstruíam a fuga deles; por isso, ali apertaram os hebreus com o seu exército, onde as cadeias de montes se fechavam com o mar, exército que colocaram nas gargantas dos montes, para assim privá-los de qualquer passagem para a planície.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 13,
+        "verseStart": 17,
+        "verseEnd": 22,
+        "rotulo": "Êxodo 13:17–22"
+       },
+       {
+        "bookId": "exo",
+        "chapter": 14,
+        "verseStart": 5,
+        "verseEnd": 9,
+        "rotulo": "Êxodo 14:5–9"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "t": "Quando os hebreus, portanto, não podiam resistir, estando assim, por assim dizer, sitiados, porque lhes faltavam provisões, nem viam nenhum modo possível de escapar; e, se tivessem pensado em lutar, não tinham armas; esperavam uma destruição geral, a menos que se entregassem aos egípcios. Assim, lançaram a culpa sobre Moisés e esqueceram todos os sinais que haviam sido operados por Deus para a recuperação da liberdade deles; e isso a tal ponto que a incredulidade deles os levou a atirar pedras no profeta, enquanto ele os encorajava e lhes prometia livramento; e resolveram que se entregariam aos egípcios. Assim, houve tristeza e lamentação entre as mulheres e as crianças, que nada tinham senão a destruição diante dos olhos, enquanto estavam cercados por montes, pelo mar e pelos seus inimigos, e não discernia nenhum modo de fugir deles.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 14,
+        "verseStart": 10,
+        "verseEnd": 12,
+        "rotulo": "Êxodo 14:10–12"
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "t": "Mas Moisés, embora a multidão olhasse ferozmente para ele, não abandonou, contudo, o cuidado deles, mas desprezou todos os perigos, pela sua confiança em Deus, o qual, assim como lhes concedera os vários passos já dados para a recuperação da liberdade deles, que ele lhes predissera, não permitiria agora que fossem subjugados pelos seus inimigos, para serem feitos escravos ou mortos por eles; e, de pé no meio deles, disse: “Não é justo de nossa parte desconfiar até mesmo de homens, quando eles até aqui administraram bem os nossos assuntos, como se não fossem os mesmos daqui em diante; mas não é nada melhor do que loucura, neste momento, desesperar da providência de Deus, por cujo poder todas aquelas coisas que ele prometeu foram realizadas, quando vocês não esperavam tais coisas: quero dizer, tudo aquilo em que estive envolvido para o livramento e a fuga da escravidão. Antes, quando estamos na maior aflição, como vocês veem, devemos esperar tanto mais que Deus nos socorra, por cuja operação é que estamos agora neste lugar estreito, para que ele, de tais dificuldades que de outro modo são insuperáveis e das quais nem vocês nem os seus inimigos esperam que vocês possam ser livrados, demonstre de uma vez o seu próprio poder e a sua providência sobre nós. Nem Deus costuma dar o seu auxílio em pequenas dificuldades àqueles a quem favorece, mas em tais casos em que ninguém pode ver como qualquer esperança no homem pode melhorar a condição deles. Dependam, portanto, de tal Protetor, que é capaz de tornar grandes as coisas pequenas e de mostrar que esta força poderosa contra vocês nada é senão fraqueza; e não fiquem assustados com o exército egípcio, nem desesperem de serem preservados, porque o mar à frente e os montes atrás não lhes oferecem oportunidade de fugir, pois até mesmo estes montes, se Deus assim o quiser, podem ser tornados terra plana para vocês, e o mar tornar-se terra seca.”",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 14,
+        "verseStart": 13,
+        "verseEnd": 14,
+        "rotulo": "Êxodo 14:13–14"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "capitulo": 16,
+    "subtitulo": "Como o mar se dividiu para os hebreus, quando foram perseguidos pelos egípcios, e assim lhes deu oportunidade de escapar deles.",
+    "referenciasBiblicas": [
+     "Êxodo 14",
+     "Êxodo 15"
+    ],
+    "versiculos": [
+     {
+      "n": 1,
+      "t": "Quando Moisés disse isso, conduziu-os ao mar, enquanto os egípcios observavam, pois estavam à vista. Ora, estes estavam tão aflitos pelo esforço da perseguição que acharam apropriado adiar a luta até o dia seguinte. Mas, quando Moisés chegou à margem do mar, tomou o seu bordão, fez súplica a Deus e o invocou para que fosse o ajudador e assistente deles; e disse: “Não ignoras, ó Senhor, que está além da força humana e do artifício humano evitar as dificuldades sob as quais estamos agora; mas deve ser inteiramente obra tua obter livramento para este exército, que deixou o Egito por tua ordem. Desesperamos de qualquer outro auxílio ou artifício e recorremos apenas àquela esperança que temos em ti; e, se há algum meio que possa nos prometer uma fuga pela tua providência, olhamos para ti por ele. E que venha depressa e manifeste o teu poder a nós; e levanta este povo a bom ânimo e esperança de livramento, que está profundamente afundado em um estado de espírito desolado. Estamos em um lugar desamparado, mas ainda é um lugar que tu possuis; ainda o mar é teu, os montes também que nos encerram são teus; de modo que estes montes se abrirão se tu lhes ordenares, e o mar também, se tu lhe ordenares, se tornará terra seca. Antes, poderíamos escapar por uma fuga pelo ar, se tu determinasses que tivéssemos esse caminho de salvação.”",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 14,
+        "verseStart": 15,
+        "verseEnd": 18,
+        "rotulo": "Êxodo 14:15–18"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "t": "Quando Moisés assim se dirigiu a Deus, feriu o mar com o seu bordão, o qual se dividiu ao golpe e, recebendo aquelas águas em si mesmo, deixou o chão seco, como uma estrada e um lugar de fuga para os hebreus. Ora, quando Moisés viu essa manifestação de Deus, e que o mar saiu do seu próprio lugar e deixou terra seca, ele entrou primeiro nele e mandou os hebreus segui-lo por aquela estrada divina e alegrar-se com o perigo em que estavam os inimigos deles que os seguiam; e deu graças a Deus por esse livramento tão surpreendente que aparecia da parte dele.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 14,
+        "verseStart": 21,
+        "verseEnd": 22,
+        "rotulo": "Êxodo 14:21–22"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "t": "Ora, enquanto esses hebreus não faziam parada, mas avançavam com empenho, como conduzidos pela presença de Deus com eles, os egípcios supuseram primeiro que eles estavam fora de si e iam precipitadamente para uma destruição evidente. Mas, quando viram que eles iam longe sem nenhum dano e que nenhum obstáculo ou dificuldade caía na viagem deles, apressaram-se a persegui-los, esperando que o mar estivesse calmo também para eles. Puseram os seus cavalos na frente e desceram eles mesmos ao mar. Ora, os hebreus, enquanto estes estavam colocando a sua armadura e nisso gastando o seu tempo, adiantaram-se a eles, escaparam deles e chegaram primeiro à terra do outro lado sem nenhum dano. Com isso, os outros foram encorajados e os perseguiram mais corajosamente, esperando que nenhum dano lhes viesse tampouco; mas os egípcios não perceberam que iam por uma estrada feita para os hebreus, e não para outros; que essa estrada fora feita para o livramento daqueles em perigo, mas não para aqueles que estavam empenhados em usá-la para a destruição dos outros. Assim que, portanto, todo o exército egípcio esteve dentro dela, o mar fluiu para o seu próprio lugar e desceu com uma torrente levantada por tempestades de vento e cercou os egípcios. Chuvas também desceram do céu, e trovões e relâmpagos terríveis, com clarões de fogo. Raios também foram lançados sobre eles. Nem houve coisa alguma que costuma ser enviada por Deus sobre os homens, como indicações da sua ira, que não acontecesse neste momento, pois uma noite escura e sombria os oprimiu. E assim todos esses homens pereceram, de modo que não restou um só homem para ser mensageiro dessa calamidade aos demais egípcios.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 14,
+        "verseStart": 23,
+        "verseEnd": 28,
+        "rotulo": "Êxodo 14:23–28"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "t": "Mas os hebreus não puderam conter-se de alegria pelo seu livramento maravilhoso e pela destruição dos seus inimigos, supondo agora, de fato, que estavam firmemente livrados, quando aqueles que os teriam forçado à escravidão foram destruídos e quando acharam que tinham Deus tão evidentemente como protetor deles. E agora esses hebreus, tendo escapado do perigo em que estavam, desse modo, e além disso vendo os seus inimigos castigados de tal maneira como nunca se registra de quaisquer outros homens, passaram toda a noite ocupados em cantar hinos e em alegria. Moisés também compôs um cântico a Deus, contendo os seus louvores e uma ação de graças pela sua bondade, em versos hexâmetros.",
+      "referencias": [
+       {
+        "bookId": "exo",
+        "chapter": 15,
+        "verseStart": 1,
+        "verseEnd": 21,
+        "rotulo": "Êxodo 15:1–21"
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "t": "Quanto a mim, entreguei cada parte desta história como a achei nos livros sagrados; nem ninguém se admire da estranheza da narrativa se um caminho foi descoberto para aqueles homens dos tempos antigos, que estavam livres da maldade das eras modernas, quer tenha acontecido pela vontade de Deus, quer tenha acontecido por si mesmo; visto que, por causa daqueles que acompanharam Alexandre, rei da Macedônia, que ainda viveu, comparativamente, há pouco tempo, o mar da Panfília se retirou e lhes ofereceu uma passagem através de si mesmo, quando eles não tinham outro caminho para ir; quero dizer, quando foi vontade de Deus destruir a monarquia dos persas; e isso é confessado como verdadeiro por todos os que escreveram sobre os feitos de Alexandre. Mas, quanto a esses acontecimentos, que cada um determine como quiser.",
+      "referencias": []
+     },
+     {
+      "n": 6,
+      "t": "No dia seguinte, Moisés ajuntou as armas dos egípcios, que foram trazidas ao acampamento dos hebreus pela corrente do mar e pela força dos ventos que resistiam a ela; e conjecturou que isso também aconteceu pela Providência Divina, para que assim não ficassem destituídos de armas. Assim, quando ordenou aos hebreus que se armassem com elas, conduziu-os ao monte Sinai, a fim de oferecer sacrifício a Deus e render oblações pela salvação da multidão, como lhe fora ordenado fazer de antemão.",
+      "referencias": []
+     }
+    ]
+   }
+  ]
+ }
+}
