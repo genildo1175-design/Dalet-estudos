@@ -23,7 +23,7 @@ const ARQUIVOS: Record<string, { arquivo: string; credito: string; rtl: boolean 
 const validar = (d: unknown): d is DadosOriginal =>
   !!d && typeof d === 'object' && 'livros' in (d as object);
 
-export default function TelaDivididaOriginal({ bookId, bookName, chapter, testament, modoSimples, traducaoAtual, fontSizePx, selectedVerseNumber, versosPortugues = [], onPalavra, strongOriginal = false, strongSizePercent = 100, traducaoOriginal = 'atual', previewTransliteration = false, previewPronunciation = false, transliterationFontFamily = 'classica', transliterationColor = 'padrao', transliterationSizePercent = 100, pronunciationFontFamily = 'classica', pronunciationColor = 'padrao', pronunciationSizePercent = 100, onAnotarVersiculo, onEstudoVersiculo }: {
+export default function TelaDivididaOriginal({ bookId, bookName, chapter, testament, modoSimples, traducaoAtual, fontSizePx, selectedVerseNumber, versosPortugues = [], onPalavra, strongOriginal = false, strongSizePercent = 100, traducaoOriginal = 'atual', previewTransliteration = false, previewPronunciation = false, transliterationFontFamily = 'classica', transliterationColor = 'padrao', transliterationSizePercent = 100, pronunciationFontFamily = 'classica', pronunciationColor = 'padrao', pronunciationSizePercent = 100, onAnotarVersiculo, onEstudoVersiculo, ladoForcado, principal = false }: {
   bookId: string; bookName?: string; chapter: number; testament: 'AT' | 'NT'; modoSimples: boolean;
   /** Tradução em português por versículo (índice 0 = v.1), para a
    *  tela inteira do original mostrar a tradução embaixo de cada
@@ -61,6 +61,11 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
    *  versículo, vindos do Leitor. */
   onAnotarVersiculo?: (versiculo: number) => void;
   onEstudoVersiculo?: (versiculo: number) => void;
+  /** Bíblia principal escolhida na barra do Leitor (30 dez 2026):
+   *  hebraico/grego/aramaico como leitura, sem duplicar a tela.
+   *  Forçado, some o seletor interno deste lado. */
+  ladoForcado?: LadoDividido;
+  principal?: boolean;
 }) {
   const opcoes: { id: LadoDividido; rotulo: string }[] = [
     { id: 'outra', rotulo: traducaoAtual === 'ARC' ? 'CVC' : 'ARC' },
@@ -71,7 +76,7 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
     try { const s = localStorage.getItem('dalet-tela-dividida-lado-v1'); if (s) return s as LadoDividido; } catch { /* aparelho sem armazenamento */ }
     return modoSimples ? 'outra' : testament === 'AT' ? 'hebraico' : 'grego';
   });
-  const ladoEfetivo = opcoes.some((o) => o.id === lado) ? lado : opcoes[0].id;
+  const ladoEfetivo = ladoForcado ?? (opcoes.some((o) => o.id === lado) ? lado : opcoes[0].id);
   const [versos, setVersos] = useState<string[] | null>(null);
   const [erro, setErro] = useState(false);
   useEffect(() => {
@@ -451,9 +456,9 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
   };
 
   return (
-    <section aria-label="Texto ao lado" className="h-full min-h-0 min-w-0 overflow-y-auto overscroll-contain rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 lg:h-auto lg:overflow-visible">
+    <section aria-label={principal ? `Bíblia em ${ladoEfetivo}` : "Texto ao lado"} className="h-full min-h-0 min-w-0 overflow-y-auto overscroll-contain rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 lg:h-auto lg:overflow-visible">
       <div className="mb-3 flex flex-wrap gap-2">
-        {opcoes.map((o) => (
+        {!ladoForcado && opcoes.map((o) => (
           <button key={o.id} type="button" aria-pressed={ladoEfetivo === o.id}
             onClick={() => { setLado(o.id); try { localStorage.setItem('dalet-tela-dividida-lado-v1', o.id); } catch { /* segue sem guardar */ } }}
             className={`min-h-[44px] rounded-full px-4 text-sm font-semibold cursor-pointer touch-manipulation ${ladoEfetivo === o.id ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]' : 'border border-[var(--dalet-border)] text-[var(--dalet-ink)]'}`}>
@@ -468,6 +473,7 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
           </button>
         )}
       </div>
+      {!principal && (
       <div className="mb-3 flex flex-wrap gap-2">
         <button type="button" onClick={() => setTelaInteira(true)} disabled={!versos?.some(Boolean)}
           className="min-h-[44px] rounded-full border border-[var(--dalet-border)] px-4 text-sm font-semibold cursor-pointer touch-manipulation disabled:opacity-50">
@@ -475,6 +481,10 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
         </button>
         <span className="self-center text-xs opacity-75">Toque no número do versículo para ouvir, marcar, copiar e compartilhar só neste lado.</span>
       </div>
+      )}
+      {principal && (
+        <p className="mb-3 text-xs opacity-75">Toque no número do versículo para ouvir, marcar, copiar e compartilhar. A tradução embaixo de cada linha segue a escolha do Aa.</p>
+      )}
       {aviso && <p role="status" className="mb-3 text-sm">{aviso}</p>}
       {semVoz && idiomaVoz && (
         <p className="mb-3 text-sm">Este aparelho não tem voz em {ladoEfetivo} instalada, então o áudio do original não sai aqui. No celular, a voz se instala nas configurações de texto para voz do Android; no PC, nas vozes do sistema/navegador.</p>
@@ -502,6 +512,11 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
             )}
             {palavrasDoVerso(texto, i + 1)}
             {linhasEmbaixo(i + 1)}
+            {principal && versosTraducao[i] && (
+              <span dir="ltr" lang="pt-BR" className="mt-1 block text-left opacity-90" style={{ fontSize: fontSizePx }}>
+                {versosTraducao[i]}
+              </span>
+            )}
             {versoSel === i + 1 && barraVerso(i + 1)}
           </p>
         ) : null)}

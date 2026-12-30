@@ -285,6 +285,20 @@ export default function LeituraBiblicaModule({
   const [telaDividida, setTelaDividida] = useState<boolean>(() => {
     try { return localStorage.getItem('dalet-tela-dividida-v1') === '1'; } catch { return false; }
   });
+  // Bíblia de leitura escolhida na barra (Genildo, 30 dez 2026):
+  // português, hebraico, grego ou aramaico como leitura principal
+  // no Modo Estudo, sem precisar duplicar a tela. Escolha salva.
+  const [bibliaLeitura, setBibliaLeitura] = useState<'portugues' | 'hebraico' | 'grego' | 'aramaico'>(() => {
+    try {
+      const v = localStorage.getItem('dalet-biblia-leitura-v1');
+      if (v === 'hebraico' || v === 'grego' || v === 'aramaico') return v;
+    } catch { /* aparelho sem armazenamento */ }
+    return 'portugues';
+  });
+  const escolherBibliaLeitura = (v: 'portugues' | 'hebraico' | 'grego' | 'aramaico') => {
+    setBibliaLeitura(v);
+    try { localStorage.setItem('dalet-biblia-leitura-v1', v); } catch { /* segue sem guardar */ }
+  };
   const [alturaPortugues, setAlturaPortugues] = useState<number>(() => {
     try { const v = Number(localStorage.getItem('dalet-tela-dividida-altura-v1')); return v >= 30 && v <= 70 ? v : 45; } catch { return 45; }
   });
@@ -3033,6 +3047,51 @@ export default function LeituraBiblicaModule({
 
   // Coluna de leitura: mesmo conteúdo no modo normal e como
   // painel principal do Workspace, sem duplicar.
+  // Hebraico é do Antigo Testamento; grego e aramaico (Peshitta),
+  // do Novo. Ao cruzar o testamento lendo o original, entra o
+  // original daquele testamento e a escolha salva volta depois.
+  const bibliaEfetiva: 'portugues' | 'hebraico' | 'grego' | 'aramaico' =
+    modoSimples || bibliaLeitura === 'portugues' ? 'portugues'
+    : currentBook.testament === 'AT' ? 'hebraico'
+    : bibliaLeitura === 'hebraico' ? 'grego' : bibliaLeitura;
+  const elementoOriginal = (principal: boolean) => (
+        <Suspense fallback={<p className="text-sm">Carregando…</p>}>
+          <TelaDivididaOriginal bookId={currentBook.id} bookName={currentBook.name} chapter={currentChapter} versosPortugues={verses.reduce<string[]>((acc, v) => { acc[v.number - 1] = v.text; return acc; }, [])} testament={currentBook.testament} modoSimples={modoSimples} traducaoAtual={selectedEditionId} fontSizePx={fontSizePx}
+            ladoForcado={principal ? bibliaEfetiva as 'hebraico' | 'grego' | 'aramaico' : undefined}
+            principal={principal}
+            selectedVerseNumber={selectedVerseNumber}
+            onNumeroVersiculo={handleVerseNumberClick}
+            strongOriginal={!modoSimples && displayPrefs.strongAboveOriginal}
+            strongSizePercent={displayPrefs.strongAboveWordSizePercent}
+            traducaoOriginal={displayPrefs.originalTranslation}
+            previewTransliteration={displayPrefs.previewTransliteration}
+            previewPronunciation={displayPrefs.previewPronunciation}
+            transliterationFontFamily={displayPrefs.originalTransliterationFontFamily}
+            transliterationColor={displayPrefs.originalTransliterationColor}
+            transliterationSizePercent={displayPrefs.originalTransliterationSizePercent}
+            pronunciationFontFamily={displayPrefs.originalPronunciationFontFamily}
+            pronunciationColor={displayPrefs.originalPronunciationColor}
+            pronunciationSizePercent={displayPrefs.originalPronunciationSizePercent}
+            onAnotarVersiculo={abrirAnotacaoVersiculo}
+            onEstudoVersiculo={() => openPanelTab('contexto')}
+            onPalavra={(palavra, versiculo, _textoOriginal, indice, codigoConfirmado) => {
+              const textoPortugues = verses.find((v) => v.number === versiculo)?.text ?? '';
+              if (codigoConfirmado) {
+                openWordStudy(palavra, versiculo, textoPortugues, codigoConfirmado, indice, 'numero-strong');
+                return;
+              }
+              void import('../services/wordStudyService')
+                .then(async ({ fetchVerseStrongTokens }) => {
+                  const { tokens, orderedTokens } = await fetchVerseStrongTokens(currentBook.id, currentChapter, versiculo);
+                  const limpar = (t: string) => t.replace(/[^\p{L}\p{M}]/gu, '');
+                  const porPalavra = tokens.find((t) => limpar(t.originalWord) === limpar(palavra));
+                  const codigo = porPalavra?.code ?? orderedTokens[indice]?.code;
+                  openWordStudy(palavra, versiculo, textoPortugues, codigo, indice, 'numero-strong');
+                })
+                .catch(() => openWordStudy(palavra, versiculo, textoPortugues, undefined, indice, 'numero-strong'));
+            }} />
+        </Suspense>
+  );
   const readerColumn = (
       <div
         className={`mt-3 w-full space-y-3 ${
@@ -3202,14 +3261,41 @@ export default function LeituraBiblicaModule({
       )}
 
       {!annotationMode && !loadingChapter && verses.length > 0 && (
-        <div className="flex justify-end">
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Bíblia de leitura">
+          {!modoSimples && (
+            <>
+              <span className="text-sm font-bold">Bíblia:</span>
+              {([
+                { id: 'portugues', rotulo: 'Português', disponivel: true, motivo: '' },
+                { id: 'hebraico', rotulo: 'Hebraico', disponivel: currentBook.testament === 'AT', motivo: 'Antigo Testamento' },
+                { id: 'grego', rotulo: 'Grego', disponivel: currentBook.testament === 'NT', motivo: 'Novo Testamento' },
+                { id: 'aramaico', rotulo: 'Aramaico', disponivel: currentBook.testament === 'NT', motivo: 'Novo Testamento (Peshitta)' },
+              ] as const).map((o) => (
+                <button key={o.id} type="button" disabled={!o.disponivel}
+                  aria-pressed={bibliaEfetiva === o.id}
+                  title={o.disponivel ? `Ler a Bíblia em ${o.rotulo.toLowerCase()}` : `${o.rotulo}: ${o.motivo}`}
+                  onClick={() => escolherBibliaLeitura(o.id)}
+                  className={`min-h-[44px] rounded-full px-4 text-sm font-semibold touch-manipulation disabled:cursor-not-allowed disabled:opacity-45 ${bibliaEfetiva === o.id ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)] cursor-pointer' : 'border border-[var(--dalet-border)] bg-[var(--dalet-surface)] cursor-pointer'}`}>
+                  {o.rotulo}
+                </button>
+              ))}
+              {bibliaLeitura !== 'portugues' && bibliaEfetiva !== bibliaLeitura && (
+                <span className="text-xs opacity-75">
+                  {bibliaLeitura === 'hebraico' ? 'Hebraico é do Antigo Testamento; neste livro, grego.' : `${bibliaLeitura === 'grego' ? 'Grego' : 'Aramaico'} é do Novo Testamento; neste livro, hebraico.`}
+                </span>
+              )}
+            </>
+          )}
+          {bibliaEfetiva === 'portugues' && (
           <button type="button" aria-pressed={telaDividida}
             onClick={() => { const v = !telaDividida; setTelaDividida(v); try { localStorage.setItem('dalet-tela-dividida-v1', v ? '1' : '0'); } catch { /* segue sem guardar */ } if (v) window.setTimeout(() => document.getElementById('dalet-tela-dividida')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }}
-            className="min-h-[44px] rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 text-sm font-semibold cursor-pointer touch-manipulation">
+            className="ml-auto min-h-[44px] rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 text-sm font-semibold cursor-pointer touch-manipulation">
             {telaDividida ? 'Fechar divisão' : 'Dividir'}
           </button>
+          )}
         </div>
       )}
+      {bibliaEfetiva !== 'portugues' ? elementoOriginal(true) : (
       <div id="dalet-tela-dividida" className={telaDividida ? 'flex h-[68dvh] min-h-[420px] min-w-0 scroll-mt-2 flex-col gap-2 lg:grid lg:h-auto lg:min-h-0 lg:grid-cols-2 lg:gap-4' : undefined}>
       <div className={telaDividida ? 'min-h-0 min-w-0 overflow-y-auto overscroll-contain rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-3 lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent lg:px-0' : 'min-w-0'} style={telaDividida ? { flex: `0 0 ${alturaPortugues}%` } : undefined}>
       <ReaderVerseList
@@ -3314,43 +3400,11 @@ export default function LeituraBiblicaModule({
       )}
       {telaDividida && (
         <div className="min-h-0 min-w-0 flex-1 lg:flex-none">
-        <Suspense fallback={<p className="text-sm">Carregando…</p>}>
-          <TelaDivididaOriginal bookId={currentBook.id} bookName={currentBook.name} chapter={currentChapter} versosPortugues={verses.reduce<string[]>((acc, v) => { acc[v.number - 1] = v.text; return acc; }, [])} testament={currentBook.testament} modoSimples={modoSimples} traducaoAtual={selectedEditionId} fontSizePx={fontSizePx}
-            selectedVerseNumber={selectedVerseNumber}
-            onNumeroVersiculo={handleVerseNumberClick}
-            strongOriginal={!modoSimples && displayPrefs.strongAboveOriginal}
-            strongSizePercent={displayPrefs.strongAboveWordSizePercent}
-            traducaoOriginal={displayPrefs.originalTranslation}
-            previewTransliteration={displayPrefs.previewTransliteration}
-            previewPronunciation={displayPrefs.previewPronunciation}
-            transliterationFontFamily={displayPrefs.originalTransliterationFontFamily}
-            transliterationColor={displayPrefs.originalTransliterationColor}
-            transliterationSizePercent={displayPrefs.originalTransliterationSizePercent}
-            pronunciationFontFamily={displayPrefs.originalPronunciationFontFamily}
-            pronunciationColor={displayPrefs.originalPronunciationColor}
-            pronunciationSizePercent={displayPrefs.originalPronunciationSizePercent}
-            onAnotarVersiculo={abrirAnotacaoVersiculo}
-            onEstudoVersiculo={() => openPanelTab('contexto')}
-            onPalavra={(palavra, versiculo, _textoOriginal, indice, codigoConfirmado) => {
-              const textoPortugues = verses.find((v) => v.number === versiculo)?.text ?? '';
-              if (codigoConfirmado) {
-                openWordStudy(palavra, versiculo, textoPortugues, codigoConfirmado, indice, 'numero-strong');
-                return;
-              }
-              void import('../services/wordStudyService')
-                .then(async ({ fetchVerseStrongTokens }) => {
-                  const { tokens, orderedTokens } = await fetchVerseStrongTokens(currentBook.id, currentChapter, versiculo);
-                  const limpar = (t: string) => t.replace(/[^\p{L}\p{M}]/gu, '');
-                  const porPalavra = tokens.find((t) => limpar(t.originalWord) === limpar(palavra));
-                  const codigo = porPalavra?.code ?? orderedTokens[indice]?.code;
-                  openWordStudy(palavra, versiculo, textoPortugues, codigo, indice, 'numero-strong');
-                })
-                .catch(() => openWordStudy(palavra, versiculo, textoPortugues, undefined, indice, 'numero-strong'));
-            }} />
-        </Suspense>
+        {elementoOriginal(false)}
         </div>
       )}
       </div>
+      )}
 
       {!annotationMode && !loadingChapter && verses.length > 0 && (
         <Suspense fallback={null}>
