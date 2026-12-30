@@ -87,6 +87,10 @@ for (const trecho of [
   'setSeletorAberto(false); irCapitulo(n)',
   // Subtítulo do capítulo aparece quando a base o traz.
   'cap?.subtitulo',
+  // Clicar no capítulo vai ao começo do texto dele, não ao
+  // topo da tela/sumário (relato Jasar 1 → 2, 29 dez 2026).
+  'textos-antigos-inicio-capitulo', 'rolarAoInicioDoCapitulo',
+  'inicioCapituloRef', 'ALTURA_BARRA_SUMARIO', 'preventScroll',
 ]) {
   afirmar(view.includes(trecho), `selo/ligação: ${trecho}`);
 }
@@ -98,6 +102,7 @@ afirmar(!view.includes('max-w-[1440px]'), 'sem contêiner duplicado');
 afirmar(!view.includes('Idioma do texto'), 'sem rótulo Idioma do texto');
 afirmar(!view.includes('BotoesIdioma'), 'sem botões PT/EN sempre visíveis');
 afirmar((view.match(/Capítulo \{capitulo\}/g) ?? []).length === 1, 'capítulo só no botão');
+afirmar(!view.includes("scrollTo({ top: 0 })"), 'capítulo não volta ao topo da tela');
 const modulo = readFileSync(new URL('../src/dalet/modules/BibliotecaBiblicaModule.tsx', import.meta.url), 'utf8');
 afirmar(modulo.includes("a.id !== 'textos-antigos' || modo === 'estudo'"), 'aba só no Estudo');
 afirmar(modulo.includes("aba === 'textos-antigos' && modo === 'estudo'"), 'vista só no Estudo');

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { carregarDadosServidor } from '../core/dadosServidor';
 import { EmptyState, LoadingState, SumarioRevista } from '../ui';
 import capaEnoque from '../../assets/images/textos-antigos-enoque-v1.webp';
@@ -168,15 +168,47 @@ export function TextosAntigosView() {
     return () => { vivo = false; };
   }, [meta, idioma, temPt]);
 
+  // Clicar num capítulo vai ao começo do texto daquele capítulo,
+  // não ao topo da tela (relato de Genildo, 29 dez 2026, Jasar
+  // 1 → 2 caindo na barra de menus/sumário). A rolagem espera a
+  // grade fechar e o capítulo novo renderizar (altura muda), e
+  // desconta a barra de sumário fixa para o primeiro versículo
+  // não ficar escondido atrás dela.
+  const inicioCapituloRef = useRef<HTMLElement | null>(null);
+  const rolarPendenteRef = useRef(false);
+  const rolarAoInicioDoCapitulo = () => {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const area = document.getElementById('dalet-workspace');
+      const alvo = inicioCapituloRef.current;
+      if (!area || !alvo) return;
+      const ALTURA_BARRA_SUMARIO = 76;
+      const destino = area.scrollTop + alvo.getBoundingClientRect().top
+        - area.getBoundingClientRect().top - ALTURA_BARRA_SUMARIO;
+      area.scrollTo({ top: Math.max(0, destino) });
+      alvo.focus({ preventScroll: true });
+    }));
+  };
+  useEffect(() => {
+    if (!rolarPendenteRef.current) return;
+    rolarPendenteRef.current = false;
+    rolarAoInicioDoCapitulo();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [capitulo]);
+
   const irCapitulo = (n: number) => {
     if (!meta) return;
     const alvo = Math.min(Math.max(1, n), meta.capitulos);
-    setCapitulo(alvo);
     try {
       const salvo = JSON.parse(localStorage.getItem(CHAVE) ?? '{}');
       localStorage.setItem(CHAVE, JSON.stringify({ ...salvo, [meta.id]: alvo }));
     } catch { /* leitura segue sem guardar */ }
-    document.getElementById('dalet-workspace')?.scrollTo({ top: 0 });
+    if (alvo === capitulo) {
+      // Mesmo capítulo: sem troca de estado, rola direto.
+      rolarAoInicioDoCapitulo();
+    } else {
+      rolarPendenteRef.current = true;
+      setCapitulo(alvo);
+    }
   };
 
   if (!meta) {
@@ -272,7 +304,9 @@ export function TextosAntigosView() {
       <section id="textos-antigos-texto" className="dalet-sumario-secao min-w-0">
         {/* Sem título de capítulo repetido no texto: o capítulo
             aparece só no botão Capítulo, como Genildo pediu. */}
-        <article className="mx-auto w-full min-w-0 max-w-3xl space-y-4 rounded-2xl bg-[var(--dalet-surface)] p-5 sm:p-8">
+        <article ref={inicioCapituloRef} id="textos-antigos-inicio-capitulo" tabIndex={-1}
+          aria-label={`${meta.titulo}, capítulo ${capitulo}`}
+          className="mx-auto w-full min-w-0 max-w-3xl space-y-4 rounded-2xl bg-[var(--dalet-surface)] p-5 outline-none sm:p-8">
           {cap?.subtitulo && (
             <h3 className="break-words text-center font-dalet-display text-lg font-semibold text-[var(--dalet-olive-900)]">{cap.subtitulo}</h3>
           )}

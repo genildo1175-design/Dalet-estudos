@@ -10882,3 +10882,36 @@ daí"); nome "Textos antigos" de volta à lista mantido.
   `amostra-textos-antigos-sem-duplicacao-2026-12-29.html`.
   Publicado com aprovação de Genildo em 29 dez 2026 às
   22:23 -03. Não testado nos aparelhos dele.
+
+## Atualização 29 dez 2026 — Textos antigos: capítulo vai ao começo do texto (PUBLICADO)
+
+Relato de Genildo em 29 dez 2026 às 22:32 -03 no Jasar:
+clicar do capítulo 1 para o 2 voltava ao topo da tela
+(barra de menus e barra de sumário), em vez de ir ao começo
+do capítulo escolhido.
+
+- Causa: `irCapitulo` rolava a área central para `top: 0`.
+- Correção local sobre a `main` `0ec6378` conferida ao vivo,
+  aplicativo HTTP 200: clicar na grade, em Anterior ou em
+  Próximo rola até o começo do texto do capítulo
+  (`textos-antigos-inicio-capitulo`), depois de a grade fechar
+  e o capítulo renderizar, descontando a barra de sumário
+  fixa (76px) para o primeiro versículo não ficar atrás dela;
+  foco vai ao início do capítulo sem rolar de novo. Clicar no
+  capítulo em que já está também pousa no começo dele.
+  Vale para Enoque e Jasar; persistência, tradutor por ícone,
+  cabeçalho padrão revista e celular sem rolar de lado
+  intactos.
+- Arquivos exatos desta etapa (3):
+  `src/dalet/biblioteca/TextosAntigosView.tsx`,
+  `scripts/check-textos-antigos.ts` e este registro.
+- Conferência: `textos-antigos` 80 verdes (inclui prova de
+  que a vista não rola mais para `top: 0`), `tsc` limpo,
+  build ok, JS total 10.151,9 KB dentro do teto de
+  11.060 KB. `npm run check` inteiro para na cerca de
+  fronteiras com as 21 violações pré-existentes de outras
+  frentes, nenhuma desta etapa.
+- Amostra folha de blocos declarada, não captura:
+  `amostra-textos-antigos-capitulo-inicio-2026-12-29.html`.
+  Publicado com aprovação de Genildo em 29 dez 2026 às
+  22:34 -03. Não testado nos aparelhos dele.
