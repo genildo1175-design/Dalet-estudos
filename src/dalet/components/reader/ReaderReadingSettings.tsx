@@ -716,14 +716,14 @@ export function ReaderReadingSettings({
             onChange={(next) => onChangePrefs({ strongAboveOriginal: next })}
           />
           <SwitchRow
-            title="Transliteração na prévia da palavra"
-            description="Ao passar o mouse na palavra, em português ou no original, o balão da ficha Strong mostra também a transliteração."
+            title="Transliteração embaixo do original"
+            description="Ligada, a transliteração aparece embaixo de cada linha do hebraico/grego (divisão e tela inteira), antes da tradução em português. Não vai no balão da palavra."
             checked={prefs.previewTransliteration}
             onChange={(next) => onChangePrefs({ previewTransliteration: next })}
           />
           <SwitchRow
-            title="Pronúncia na prévia da palavra"
-            description="Ao passar o mouse na palavra, em português ou no original, o balão da ficha Strong mostra também a pronúncia."
+            title="Pronúncia embaixo do original"
+            description="Ligada, a pronúncia aparece embaixo de cada linha do hebraico/grego (divisão e tela inteira), antes da tradução em português. Não vai no balão da palavra."
             checked={prefs.previewPronunciation}
             onChange={(next) => onChangePrefs({ previewPronunciation: next })}
           />

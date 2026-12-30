@@ -3271,8 +3271,6 @@ export default function LeituraBiblicaModule({
         strongAboveWord={strongAboveEfetivo}
         strongAboveWordSizePercent={displayPrefs.strongAboveWordSizePercent}
         strongAboveCodes={strongAboveCodes}
-        previewTransliteration={displayPrefs.previewTransliteration}
-        previewPronunciation={displayPrefs.previewPronunciation}
         jesusTrechosByVerse={jesusTrechosByVerse}
         interlinearEnabled={recursos.interlinear && displayPrefs.interlinear}
         interlinearStatus={

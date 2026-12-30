@@ -42,7 +42,8 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
    *  2026): 'atual' acompanha a leitura, ARC/CVC fixa, 'nenhuma'
    *  mostra só o original. */
   traducaoOriginal?: ReaderOriginalTranslation;
-  /** Aa: transliteração/pronúncia no balão da prévia (opt-in). */
+  /** Aa: transliteração/pronúncia EMBAIXO de cada linha do
+   *  original (correção de Genildo, 30 dez 2026) — não no balão. */
   previewTransliteration?: boolean;
   previewPronunciation?: boolean;
   /** Mesma barrinha de propriedades do português (print de
@@ -356,6 +357,34 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
     });
   };
 
+
+  // Transliteração/pronúncia embaixo de cada linha do original
+  // (Aa ligado): linha própria por versículo, na ordem das
+  // palavras, antes da tradução em português na tela inteira.
+  // Palavra sem correspondência confirmada entra como '—', sem
+  // inventar. Aramaico não tem essa base: sem linha, com aviso.
+  const linhasEmbaixo = (verso: number) => {
+    if (!previewTransliteration && !previewPronunciation) return null;
+    const tokens = tokensPorVerso.get(verso);
+    if (!tokens?.some(Boolean)) return null;
+    const linha = (campo: 'transliteration' | 'pronunciation') =>
+      tokens.map((tk) => tk?.[campo]?.trim() || '—').join(' ');
+    return (
+      <span dir="ltr" lang="pt-BR" className="mt-1 block text-left">
+        {previewTransliteration && (
+          <span data-dalet-linha="transliteracao" className="block text-[0.72em] italic leading-snug opacity-80">
+            <span className="not-italic font-semibold">Transliteração:</span> {linha('transliteration')}
+          </span>
+        )}
+        {previewPronunciation && (
+          <span data-dalet-linha="pronuncia" className="block text-[0.72em] italic leading-snug opacity-80">
+            <span className="not-italic font-semibold">Pronúncia:</span> {linha('pronunciation')}
+          </span>
+        )}
+      </span>
+    );
+  };
+
   return (
     <section aria-label="Texto ao lado" className="h-full min-h-0 min-w-0 overflow-y-auto overscroll-contain rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 lg:h-auto lg:overflow-visible">
       <div className="mb-3 flex flex-wrap gap-2">
@@ -407,6 +436,7 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
               </button>
             )}
             {palavrasDoVerso(texto, i + 1)}
+            {linhasEmbaixo(i + 1)}
             {versoSel === i + 1 && barraVerso(i + 1)}
           </p>
         ) : null)}
@@ -417,6 +447,9 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
       )}
       {strongOriginal && ladoEfetivo === 'aramaico' && (
         <p className="mt-3 text-xs opacity-75">Número Strong nos originais: hebraico e grego. O aramaico ainda não tem correspondência confirmada e fica sem número.</p>
+      )}
+      {(previewTransliteration || previewPronunciation) && ladoEfetivo === 'aramaico' && (
+        <p className="mt-3 text-xs opacity-75">Transliteração/pronúncia embaixo da linha: hebraico e grego. O aramaico ainda não tem essa base confirmada.</p>
       )}
       {ladoEfetivo === 'aramaico' && (
         <p className="mt-3 text-xs opacity-75">Áudio: a escrita siríaca do aramaico não tem voz nos aparelhos comuns, por isso este lado fica sem botão de ouvir.</p>
@@ -462,6 +495,7 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
                   </button>
                   {palavrasDoVerso(texto, i + 1)}
                 </p>
+                {linhasEmbaixo(i + 1)}
                 {traducaoEmbaixo && versosTraducao[i] && (
                   <p dir="ltr" lang="pt-BR" className="mt-1 text-left text-[0.95em] opacity-90" style={{ fontSize: fontSizePx }}>
                     {versosTraducao[i]}
@@ -479,8 +513,6 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
           className={`pointer-events-none fixed z-[210] w-[260px] -translate-x-1/2 rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-olive-900)] px-3 py-2 text-left text-[var(--dalet-ivory)] shadow-xl ${balao.abaixo ? '' : '-translate-y-full'}`}
           style={{ left: balao.x, top: balao.y }}>
           <p className="text-base font-bold">{balao.palavra} <span className="text-xs font-semibold opacity-80">{balao.token.code}</span></p>
-          {previewTransliteration && balao.token.transliteration && <p className="text-sm">Transliteração: {balao.token.transliteration}</p>}
-          {previewPronunciation && balao.token.pronunciation && <p className="text-sm">Pronúncia: {balao.token.pronunciation}</p>}
           {balao.token.lexicalMeaning && <p className="text-sm opacity-90">{balao.token.lexicalMeaning}</p>}
           <p className="mt-1 text-[11px] opacity-70">Toque na palavra para abrir a ficha completa.</p>
         </div>

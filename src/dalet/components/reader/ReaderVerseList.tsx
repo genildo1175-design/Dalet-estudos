@@ -152,8 +152,6 @@ interface ReaderVerseRowProps {
   strongAboveWordSizePercent: number;
   /** contentIndex → código Strong confirmado, só deste versículo. */
   strongCodes: Record<number, string>;
-  previewTransliteration: boolean;
-  previewPronunciation: boolean;
   /** Trechos de fala de Jesus neste versículo (Aa, dois modos). */
   jesusTrechos?: TrechosJesus;
   wordTones: Record<number, VerseHighlightTone>;
@@ -242,8 +240,6 @@ export interface ReaderVerseListProps {
   strongAboveWordSizePercent: number;
   /** `${versículo}:${contentIndex}` → código Strong confirmado. */
   strongAboveCodes: Map<string, string>;
-  previewTransliteration?: boolean;
-  previewPronunciation?: boolean;
   /** Versículo → trechos de fala de Jesus (vazio = desligado/AT). */
   jesusTrechosByVerse: Record<string, TrechosJesus>;
   /** Botão do original (א/α) ligado: faixa interlinear sob cada versículo. */
@@ -318,8 +314,6 @@ export function ReaderVerseList({
   strongAboveWord,
   strongAboveWordSizePercent,
   strongAboveCodes,
-  previewTransliteration = false,
-  previewPronunciation = false,
   jesusTrechosByVerse,
   interlinearEnabled,
   interlinearStatus,
@@ -859,8 +853,6 @@ export function ReaderVerseList({
                       strongCodesByVerse.get(verse.number) ??
                       EMPTY_STRONG_CODES
                     }
-                    previewTransliteration={previewTransliteration}
-                    previewPronunciation={previewPronunciation}
                     jesusTrechos={jesusTrechosByVerse[String(verse.number)]}
                     wordTones={
                       wordTonesByVerse.get(verse.number) ?? EMPTY_WORD_TONES
@@ -942,17 +934,7 @@ export function ReaderVerseList({
                 {strongPreview.content.original}
               </span>
             )}
-            {previewTransliteration && strongPreview.content?.transliteration && (
-              <span className="truncate text-sm text-[var(--dalet-ink-muted)]">
-                {strongPreview.content.transliteration}
-              </span>
-            )}
           </div>
-          {previewPronunciation && strongPreview.content?.pronunciation && (
-            <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">
-              Pronúncia: {strongPreview.content.pronunciation}
-            </p>
-          )}
           <p className="mt-1.5 text-sm leading-snug text-[var(--dalet-ink)]">
             {strongPreview.content
               ? strongPreview.content.text
