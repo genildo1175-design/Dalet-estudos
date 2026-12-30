@@ -54,6 +54,7 @@ import { oneOf, usePersistedState } from '../core/usePersistedState';
 import {
   applyReaderHeadingColor,
   applyReaderLinkedColor,
+  applyReaderJesusWordsColor,
   applyReaderStrongAboveColor,
   applyReaderTextColor,
   readerVerseGapBasePx,
@@ -434,6 +435,37 @@ export default function LeituraBiblicaModule({
   useEffect(() => {
     applyReaderStrongAboveColor(displayPrefs.strongAboveWordColor);
   }, [displayPrefs.strongAboveWordColor]);
+  useEffect(() => {
+    applyReaderJesusWordsColor(displayPrefs.jesusWordsColor);
+  }, [displayPrefs.jesusWordsColor]);
+  // Palavras de Jesus em cor: base só carrega com a opção ligada
+  // e livro do Novo Testamento (só o acionado carrega).
+  const [jesusTrechosByVerse, setJesusTrechosByVerse] = useState<
+    Record<string, [number, number][]>
+  >({});
+  useEffect(() => {
+    if (!displayPrefs.jesusWords || currentBook.testament !== 'NT') {
+      setJesusTrechosByVerse({});
+      return;
+    }
+    let vivo = true;
+    import('../services/palavrasJesus').then(async (mod) => {
+      const base = await mod.carregarPalavrasJesus();
+      if (vivo) {
+        setJesusTrechosByVerse(
+          mod.trechosDoCapitulo(base, currentBook.id, currentChapter),
+        );
+      }
+    });
+    return () => {
+      vivo = false;
+    };
+  }, [
+    displayPrefs.jesusWords,
+    currentBook.id,
+    currentBook.testament,
+    currentChapter,
+  ]);
   const toolbarPopoversRef = useRef<HTMLDivElement | null>(null);
   // Cabeçalho fixo no topo; cartões e texto rolam por baixo
   // (Genildo, 14 dez 2026). A altura medida alimenta o
@@ -3232,6 +3264,7 @@ export default function LeituraBiblicaModule({
         strongAboveWord={strongAboveEfetivo}
         strongAboveWordSizePercent={displayPrefs.strongAboveWordSizePercent}
         strongAboveCodes={strongAboveCodes}
+        jesusTrechosByVerse={jesusTrechosByVerse}
         interlinearEnabled={recursos.interlinear && displayPrefs.interlinear}
         interlinearStatus={
           !recursos.interlinear || !displayPrefs.interlinear

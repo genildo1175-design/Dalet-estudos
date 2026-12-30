@@ -49,6 +49,10 @@ import {
   type ReaderTextAlignment,
 } from '../../services/readerDisplayPrefs';
 import type { InterlinearWordToken } from '../../data/interlinearData';
+import {
+  indicesPalavrasJesus,
+  type TrechosJesus,
+} from '../../services/palavrasJesus';
 import type { ReaderInterlinearStatus } from '../../services/readerInterlinearService';
 import {
   HIGHLIGHT_STROKE_CLASS,
@@ -148,6 +152,8 @@ interface ReaderVerseRowProps {
   strongAboveWordSizePercent: number;
   /** contentIndex → código Strong confirmado, só deste versículo. */
   strongCodes: Record<number, string>;
+  /** Trechos de fala de Jesus neste versículo (Aa, dois modos). */
+  jesusTrechos?: TrechosJesus;
   wordTones: Record<number, VerseHighlightTone>;
   /** Estilo/categoria da marca do versículo (Estudo). */
   verseMeta: MarcaMeta | null;
@@ -234,6 +240,8 @@ export interface ReaderVerseListProps {
   strongAboveWordSizePercent: number;
   /** `${versículo}:${contentIndex}` → código Strong confirmado. */
   strongAboveCodes: Map<string, string>;
+  /** Versículo → trechos de fala de Jesus (vazio = desligado/AT). */
+  jesusTrechosByVerse: Record<string, TrechosJesus>;
   /** Botão do original (א/α) ligado: faixa interlinear sob cada versículo. */
   interlinearEnabled: boolean;
   interlinearStatus: 'idle' | 'loading' | ReaderInterlinearStatus;
@@ -306,6 +314,7 @@ export function ReaderVerseList({
   strongAboveWord,
   strongAboveWordSizePercent,
   strongAboveCodes,
+  jesusTrechosByVerse,
   interlinearEnabled,
   interlinearStatus,
   interlinearTokensByVerse,
@@ -843,6 +852,7 @@ export function ReaderVerseList({
                       strongCodesByVerse.get(verse.number) ??
                       EMPTY_STRONG_CODES
                     }
+                    jesusTrechos={jesusTrechosByVerse[String(verse.number)]}
                     wordTones={
                       wordTonesByVerse.get(verse.number) ?? EMPTY_WORD_TONES
                     }
@@ -1001,6 +1011,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
   strongAboveWord,
   strongAboveWordSizePercent,
   strongCodes,
+  jesusTrechos,
   wordTones,
   verseMeta,
   wordMetas,
@@ -1217,6 +1228,12 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
               */}
               <span className="select-text">
                 {splitVerseWords(verse.text).map((part, idx) => {
+                  const isJesusWord =
+                    !cleanReading &&
+                    indicesPalavrasJesus(verse.text, jesusTrechos).has(idx);
+                  const jesusClass = isJesusWord
+                    ? 'text-[var(--dalet-jesus-words)]'
+                    : '';
                   if (part.isSpace) return <span key={idx}>{part.text}</span>;
                   const wordTone = wordTones[idx] ?? 'none';
                   const wordMeta = wordMetas[idx];
@@ -1334,7 +1351,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                                   ? `Marcar faixa a partir do versículo ${verse.number}`
                                   : `Destacar a palavra ${part.text}`
                         }
-                        className={`cursor-pointer rounded-sm hover:outline hover:outline-1 hover:outline-[var(--dalet-gold-600)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${wordClass}`}
+                        className={`cursor-pointer rounded-sm hover:outline hover:outline-1 hover:outline-[var(--dalet-gold-600)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${wordClass} ${jesusClass}`}
                       >
                         {wordContent}
                       </button>
@@ -1342,7 +1359,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                   }
                   if (!part.clean)
                     return (
-                      <span key={idx} className={wordClass}>
+                      <span key={idx} className={`${wordClass} ${jesusClass}`}>
                         {wordContent}
                       </span>
                     );
@@ -1418,9 +1435,11 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                             : ''
                           : 'hover:bg-[var(--dalet-gold-100)] hover:text-[var(--dalet-olive-950)]'
                       } ${
-                        isLinkedWord && !palavraSelecionada
-                          ? 'text-[var(--dalet-linked-word)]'
-                          : ''
+                        isJesusWord && !palavraSelecionada
+                          ? 'text-[var(--dalet-jesus-words)]'
+                          : isLinkedWord && !palavraSelecionada
+                            ? 'text-[var(--dalet-linked-word)]'
+                            : ''
                       }`}
                     >
                       {wordContent}

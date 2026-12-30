@@ -11166,3 +11166,21 @@ Bíblia completa.
   sem par confirmado também fica sem número. Desligado, nada é
   buscado. Prova strong-originais 11 verdes, tsc limpo. Deploy
   manual de produção na Vercel; não testado nos aparelhos dele.
+
+- Palavras de Jesus em cor publicado em 30 dez 2026 com aprovação
+  de Genildo: Aa → "Palavras de Jesus em cor" + paleta de 8 cores,
+  nasce ligado em vermelho, vale nos dois modos, escolha salva no
+  aparelho; leitura limpa continua uma cor só. Base de trechos
+  marcados (\wj) da Bíblia Portuguesa Mundial (eBible.org, domínio
+  público declarado no pacote), Novo Testamento inteiro: 2.059
+  versículos com fala de Jesus, 2.164 trechos, incluindo Atos,
+  citações nas cartas (1Co 11:24-25, 2Co 12:9, 1Tm 5:18) e
+  Apocalipse; livros sem fala marcada ficam sem cor. Base em
+  public/dados/palavras-jesus-v1.json (44 KB), só carrega com a
+  opção ligada e livro do NT. Em versículo misto só a fala ganha
+  cor, com limite aproximado pela fração da fonte ajustada nos
+  dois-pontos; casos discutidos seguem a fonte (João 3:16-21 vem
+  marcado como fala de Jesus). Cor da fala tem prioridade sobre a
+  cor da palavra ligada ao original. JSON primeiro, textos depois,
+  deploy manual de produção na Vercel. Prova palavras-jesus 16
+  verdes, tsc limpo; não testado nos aparelhos dele.

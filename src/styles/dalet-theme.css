@@ -524,6 +524,43 @@ html[data-dalet-strong-above-color='roxo'] [data-dalet-panel-modo='escuro'] { --
 html[data-dalet-strong-above-color='rosa'] [data-dalet-panel-modo='claro'] { --dalet-strong-above: #9D174D; }
 html[data-dalet-strong-above-color='rosa'] [data-dalet-panel-modo='escuro'] { --dalet-strong-above: #FFA8C5; }
 
+
+/* Palavras de Jesus em cor (30 dez 2026): mesma paleta viva do
+   número Strong, token próprio para escolhas independentes. */
+:root { --dalet-jesus-words: #991B1B; }
+html[data-dalet-jesus-color='vermelho'] { --dalet-jesus-words: #991B1B; }
+html[data-dalet-theme='dark'][data-dalet-jesus-color='vermelho'], html[data-dalet-theme='black'][data-dalet-jesus-color='vermelho'] { --dalet-jesus-words: #FFA39E; }
+html[data-dalet-jesus-color='vermelho'] [data-dalet-panel-modo='claro'] { --dalet-jesus-words: #991B1B; }
+html[data-dalet-jesus-color='vermelho'] [data-dalet-panel-modo='escuro'] { --dalet-jesus-words: #FFA39E; }
+html[data-dalet-jesus-color='laranja'] { --dalet-jesus-words: #9A3412; }
+html[data-dalet-theme='dark'][data-dalet-jesus-color='laranja'], html[data-dalet-theme='black'][data-dalet-jesus-color='laranja'] { --dalet-jesus-words: #FFB74D; }
+html[data-dalet-jesus-color='laranja'] [data-dalet-panel-modo='claro'] { --dalet-jesus-words: #9A3412; }
+html[data-dalet-jesus-color='laranja'] [data-dalet-panel-modo='escuro'] { --dalet-jesus-words: #FFB74D; }
+html[data-dalet-jesus-color='ambar'] { --dalet-jesus-words: #92400E; }
+html[data-dalet-theme='dark'][data-dalet-jesus-color='ambar'], html[data-dalet-theme='black'][data-dalet-jesus-color='ambar'] { --dalet-jesus-words: #FFD54F; }
+html[data-dalet-jesus-color='ambar'] [data-dalet-panel-modo='claro'] { --dalet-jesus-words: #92400E; }
+html[data-dalet-jesus-color='ambar'] [data-dalet-panel-modo='escuro'] { --dalet-jesus-words: #FFD54F; }
+html[data-dalet-jesus-color='verde'] { --dalet-jesus-words: #166534; }
+html[data-dalet-theme='dark'][data-dalet-jesus-color='verde'], html[data-dalet-theme='black'][data-dalet-jesus-color='verde'] { --dalet-jesus-words: #69F0AE; }
+html[data-dalet-jesus-color='verde'] [data-dalet-panel-modo='claro'] { --dalet-jesus-words: #166534; }
+html[data-dalet-jesus-color='verde'] [data-dalet-panel-modo='escuro'] { --dalet-jesus-words: #69F0AE; }
+html[data-dalet-jesus-color='turquesa'] { --dalet-jesus-words: #115E59; }
+html[data-dalet-theme='dark'][data-dalet-jesus-color='turquesa'], html[data-dalet-theme='black'][data-dalet-jesus-color='turquesa'] { --dalet-jesus-words: #64FFDA; }
+html[data-dalet-jesus-color='turquesa'] [data-dalet-panel-modo='claro'] { --dalet-jesus-words: #115E59; }
+html[data-dalet-jesus-color='turquesa'] [data-dalet-panel-modo='escuro'] { --dalet-jesus-words: #64FFDA; }
+html[data-dalet-jesus-color='azul'] { --dalet-jesus-words: #1D4ED8; }
+html[data-dalet-theme='dark'][data-dalet-jesus-color='azul'], html[data-dalet-theme='black'][data-dalet-jesus-color='azul'] { --dalet-jesus-words: #A8C7FA; }
+html[data-dalet-jesus-color='azul'] [data-dalet-panel-modo='claro'] { --dalet-jesus-words: #1D4ED8; }
+html[data-dalet-jesus-color='azul'] [data-dalet-panel-modo='escuro'] { --dalet-jesus-words: #A8C7FA; }
+html[data-dalet-jesus-color='roxo'] { --dalet-jesus-words: #6D28D9; }
+html[data-dalet-theme='dark'][data-dalet-jesus-color='roxo'], html[data-dalet-theme='black'][data-dalet-jesus-color='roxo'] { --dalet-jesus-words: #D1B3FF; }
+html[data-dalet-jesus-color='roxo'] [data-dalet-panel-modo='claro'] { --dalet-jesus-words: #6D28D9; }
+html[data-dalet-jesus-color='roxo'] [data-dalet-panel-modo='escuro'] { --dalet-jesus-words: #D1B3FF; }
+html[data-dalet-jesus-color='rosa'] { --dalet-jesus-words: #9D174D; }
+html[data-dalet-theme='dark'][data-dalet-jesus-color='rosa'], html[data-dalet-theme='black'][data-dalet-jesus-color='rosa'] { --dalet-jesus-words: #FFA8C5; }
+html[data-dalet-jesus-color='rosa'] [data-dalet-panel-modo='claro'] { --dalet-jesus-words: #9D174D; }
+html[data-dalet-jesus-color='rosa'] [data-dalet-panel-modo='escuro'] { --dalet-jesus-words: #FFA8C5; }
+
 /*
  * Cores da formatação do Caderno (17 dez 2026): paleta do
  * aplicativo + cores vivas (vermelho vivo, azul vivo, amarelo

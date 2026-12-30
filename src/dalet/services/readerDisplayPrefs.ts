@@ -169,6 +169,15 @@ export interface ReaderDisplayPrefs {
    * são os mesmos do número no português.
    */
   strongAboveOriginal: boolean;
+  /**
+   * Palavras de Jesus em cor (30 dez 2026, pedido de Genildo):
+   * Novo Testamento inteiro, trechos da Bíblia Portuguesa
+   * Mundial (domínio público). Nasce ligado em vermelho;
+   * desligar ou trocar a cor fica salvo neste aparelho.
+   * Vale nos dois modos; leitura limpa continua uma cor só.
+   */
+  jesusWords: boolean;
+  jesusWordsColor: ReaderStrongAboveColorId;
 }
 
 export const READER_DISPLAY_PREFS_KEY = 'dalet_reader_display_prefs_v1';
@@ -200,6 +209,8 @@ export const DEFAULT_READER_DISPLAY_PREFS: ReaderDisplayPrefs = {
   strongAboveWordColor: 'vermelho',
   strongAboveWordSizePercent: 100,
   strongAboveOriginal: false,
+  jesusWords: true,
+  jesusWordsColor: 'vermelho',
 };
 
 /**
@@ -646,6 +657,12 @@ export function sanitizeReaderDisplayPrefs(raw: unknown): ReaderDisplayPrefs {
       value.strongAboveWordSizePercent,
     ),
     strongAboveOriginal: value.strongAboveOriginal === true,
+    jesusWords: value.jesusWords !== false,
+    jesusWordsColor: READER_STRONG_ABOVE_COLORS.some(
+      (item) => item.id === value.jesusWordsColor,
+    )
+      ? (value.jesusWordsColor as ReaderStrongAboveColorId)
+      : DEFAULT_READER_DISPLAY_PREFS.jesusWordsColor,
   };
 }
 
@@ -755,4 +772,12 @@ export function applyReaderStrongAboveColor(
     'data-dalet-strong-above-color',
     color,
   );
+}
+
+/** Cor das palavras de Jesus: atributo no <html>, token no CSS. */
+export function applyReaderJesusWordsColor(
+  color: ReaderStrongAboveColorId,
+): void {
+  if (typeof document === 'undefined') return;
+  document.documentElement.setAttribute('data-dalet-jesus-color', color);
 }

@@ -334,6 +334,10 @@ export function ReaderReadingSettings({
   const linkedColorLabel =
     READER_LINKED_COLORS.find((item) => item.id === prefs.linkedColor)
       ?.label ?? '';
+  const jesusWordsColorLabel =
+    READER_STRONG_ABOVE_COLORS.find(
+      (item) => item.id === prefs.jesusWordsColor,
+    )?.label ?? 'Vermelho vivo';
   const strongAboveColorLabel =
     READER_STRONG_ABOVE_COLORS.find(
       (item) => item.id === prefs.strongAboveWordColor,
@@ -640,6 +644,28 @@ export function ReaderReadingSettings({
             />
           )}
         </div>
+      </div>
+
+      {/* Palavras de Jesus em cor: nos dois modos (30 dez 2026).
+          Trechos da Bíblia Portuguesa Mundial (domínio público),
+          Novo Testamento inteiro. */}
+      <div className="mt-2.5 grid grid-cols-1 gap-x-5 gap-y-2.5 border-t border-[var(--dalet-border)] pt-2.5 @min-[560px]:grid-cols-2">
+        <SwitchRow
+          title="Palavras de Jesus em cor"
+          description="No Novo Testamento inteiro, inclusive Atos, citações nas cartas e Apocalipse. Trechos marcados na Bíblia Portuguesa Mundial, de domínio público."
+          checked={prefs.jesusWords}
+          onChange={(next) => onChangePrefs({ jesusWords: next })}
+        />
+        <ColorSwatches<ReaderStrongAboveColorId>
+          label="Cor das palavras de Jesus"
+          selectedLabel={jesusWordsColorLabel}
+          options={READER_STRONG_ABOVE_COLORS}
+          value={prefs.jesusWordsColor}
+          onChange={(next) => onChangePrefs({ jesusWordsColor: next })}
+          isDarkTheme={isDarkTheme}
+          fontFamily={previewFontFamily}
+          previewText="Eu sou"
+        />
       </div>
 
       {/* Número Strong acima da palavra, tamanho e cor: só no Modo
