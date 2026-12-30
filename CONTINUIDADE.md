@@ -11106,3 +11106,10 @@ Bíblia completa.
   Genildo, CC BY 4.0 com crédito visível, 227 segundos, sem duplicar
   Amazing Grace. MP3 primeiro, texto depois, deploy manual de
   produção na Vercel; não testado nos aparelhos dele.
+
+- Rádio faixa 26 publicada em 30 dez 2026 com aprovação de Genildo:
+  'Those Left Behind' de Sascha Ende, MP3 enviado por Genildo,
+  CC BY 4.0 com crédito visível, 124 segundos. MP3 primeiro, texto
+  depois, deploy manual de produção na Vercel; não testado nos
+  aparelhos dele.
+
