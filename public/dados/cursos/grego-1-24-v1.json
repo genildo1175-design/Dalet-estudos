@@ -1,0 +1,2258 @@
+[
+  {
+    "n": 1,
+    "titulo": "O alfabeto grego I",
+    "nivel": "Básico",
+    "objetivo": "Reconhecer e pronunciar as treze primeiras letras do alfabeto grego, de alfa a ni.",
+    "destaque": "ἀλφάβητος",
+    "translit": "alphabētos",
+    "conceitos": [
+      [
+        "As primeiras letras",
+        "O grego koiné usa 24 letras. Nesta aula você aprende as 13 primeiras: α β γ δ ε ζ η θ ι κ λ μ ν, com os nomes alfa, beta, gama, delta, épsilon, zeta, eta, teta, iota, capa, lambda, mi e ni. Aprenda nome, forma maiúscula e minúscula e som ao mesmo tempo, porque no Novo Testamento você lerá quase sempre a forma minúscula."
+      ],
+      [
+        "Vogais e consoantes",
+        "Entre as treze primeiras há cinco vogais: α (a), ε (e breve), η (e longo, transcrito ē), ι (i) e, mais adiante, ο, υ, ω. As demais são consoantes: β=b, γ=g, δ=d, ζ=z, θ=th aspirado, κ=k, λ=l, μ=m, ν=n. O γ antes de κ, γ, χ ou ξ soa como n nasal, como em ἄγγελος (ángelos, anjo)."
+      ]
+    ],
+    "exemplos": [
+      [
+        "α Α",
+        "alfa",
+        "a"
+      ],
+      [
+        "β Β",
+        "beta",
+        "b"
+      ],
+      [
+        "θ Θ",
+        "teta",
+        "th aspirado"
+      ],
+      [
+        "ν Ν",
+        "ni",
+        "n"
+      ]
+    ],
+    "leitura": [
+      "Mateus 1:1",
+      "Βίβλος γενέσεως Ἰησοῦ Χριστοῦ",
+      "Bíblos genéseōs Iēsou Christou",
+      "Livro da genealogia de Jesus Cristo",
+      "Reconheça β, ι, λ, ο, ς em Βίβλος e γ, ε, ν em γενέσεως; você já lê o começo do Novo Testamento."
+    ],
+    "dialogo": [
+      [
+        "Professor",
+        "Χαῖρε! Τί ἐστιν τὸ πρῶτον γράμμα;",
+        "Chaîre! Tí estin tò prôton grámma?",
+        "Saudações! Qual é a primeira letra?"
+      ],
+      [
+        "Aluno",
+        "Τὸ πρῶτον γράμμά ἐστιν ἄλφα.",
+        "Tò prôton grámmá estin álpha.",
+        "A primeira letra é alfa."
+      ],
+      [
+        "Professor",
+        "Καὶ τί ἐστιν τὸ δεύτερον;",
+        "Kaì tí estin tò deúteron?",
+        "E qual é a segunda?"
+      ],
+      [
+        "Aluno",
+        "Τὸ δεύτερον γράμμά ἐστιν βῆτα.",
+        "Tò deúteron grámmá estin bêta.",
+        "A segunda letra é beta."
+      ]
+    ],
+    "resposta": {
+      "pergunta": "Momento Conversação — O professor pergunta: «Τί ἐστιν τὸ πρῶτον γράμμα;» Como você responde?",
+      "opcoes": [
+        "Ἄλφα ἐστίν.",
+        "Βῆτα ἐστίν.",
+        "Νῦ ἐστίν."
+      ],
+      "certa": 0,
+      "explicacao": "ἄλφα é a primeira letra do alfabeto; βῆτα é a segunda e νῦ é a décima terceira."
+    },
+    "exercicio": {
+      "pergunta": "Qual letra representa o som th aspirado, como em θεός (Deus)?",
+      "opcoes": [
+        "τ",
+        "θ",
+        "δ"
+      ],
+      "certa": 1,
+      "explicacao": "θ (teta) é o th aspirado; τ (tau) é t simples e δ (delta) é d."
+    },
+    "revisao": "Você aprendeu as letras de alfa a ni e já reconhece palavras reais de Mateus 1:1. Na próxima aula completamos o alfabeto, de xi a ômega, e lemos palavras inteiras."
+  },
+  {
+    "n": 2,
+    "titulo": "O alfabeto grego II",
+    "nivel": "Básico",
+    "objetivo": "Completar o alfabeto com as onze letras restantes, de xi a ômega, e ler palavras inteiras.",
+    "destaque": "ἀπὸ ξ ἕως ὦ",
+    "translit": "apò x héōs ō",
+    "conceitos": [
+      [
+        "As letras finais",
+        "As onze letras restantes são ξ (xi, ks), ο (ômicron, o breve), π (pi, p), ρ (rô, r), σ/ς (sigma, s), τ (tau, t), υ (ípsilon, y/u), φ (fi, ph), χ (qui, ch aspirado), ψ (psi, ps) e ω (ômega, o longo, ō). O sigma tem duas formas: σ no meio da palavra e ς no fim, como em λόγος."
+      ],
+      [
+        "Ditongos",
+        "Duas vogais juntas formam ditongos: αι=ai, ει=ei, οι=oi, ου=ou (som de u), αυ=au, ευ=eu, υι=yi. O ου é muito frequente: οὐρανός (ouranós, céu) lê-se uranós. Quando a segunda vogal leva trema (ϊ, ϋ), as vogais se separam, como em Μωϋσῆς (Moisés)."
+      ]
+    ],
+    "exemplos": [
+      [
+        "ξ Ξ",
+        "xi",
+        "ks"
+      ],
+      [
+        "σ ς Σ",
+        "sigma",
+        "s (ς no fim da palavra)"
+      ],
+      [
+        "χ Χ",
+        "qui",
+        "ch aspirado"
+      ],
+      [
+        "ω Ω",
+        "ômega",
+        "o longo (ō)"
+      ]
+    ],
+    "leitura": [
+      "Apocalipse 22:13",
+      "ἐγὼ τὸ Ἄλφα καὶ τὸ Ὦ",
+      "egṑ tò Álpha kaì tò Ō",
+      "Eu sou o Alfa e o Ômega",
+      "Jesus se apresenta com a primeira e a última letra do alfabeto: princípio e fim de tudo."
+    ],
+    "dialogo": [
+      [
+        "Professor",
+        "Πόσα γράμματα ἔχει τὸ ἀλφάβητον;",
+        "Pósa grámmata échei tò alphabēton?",
+        "Quantas letras tem o alfabeto?"
+      ],
+      [
+        "Aluno",
+        "Εἴκοσι τέσσαρα γράμματα ἔχει.",
+        "Eíkosi téssara grámmata échei.",
+        "Tem vinte e quatro letras."
+      ],
+      [
+        "Professor",
+        "Τί ἐστιν τὸ ἔσχατον γράμμα;",
+        "Tí estin tò éschaton grámma?",
+        "Qual é a última letra?"
+      ],
+      [
+        "Aluno",
+        "Τὸ ἔσχατον γράμμά ἐστιν ὦ.",
+        "Tò éschaton grámmá estin ō.",
+        "A última letra é ômega."
+      ]
+    ],
+    "resposta": {
+      "pergunta": "Momento Conversação — «Τί ἐστιν τὸ ἔσχατον γράμμα;» Responda em grego:",
+      "opcoes": [
+        "Ἄλφα ἐστίν.",
+        "Ὦ ἐστίν.",
+        "Ξῖ ἐστίν."
+      ],
+      "certa": 1,
+      "explicacao": "ὦ (ômega) fecha o alfabeto; ἄλφα abre e ξῖ fica no meio."
+    },
+    "exercicio": {
+      "pergunta": "Como se lê a palavra οὐρανός (céu)?",
+      "opcoes": [
+        "oranós",
+        "ouranós (uranós)",
+        "yranós"
+      ],
+      "certa": 1,
+      "explicacao": "O ditongo ου soa como u: ouranós, pronunciado uranós."
+    },
+    "revisao": "Alfabeto completo: 24 letras, ditongos e o sigma final. Na próxima aula entram os espíritos e os acentos, que dizem como respirar e onde pôr a força da voz."
+  },
+  {
+    "n": 3,
+    "titulo": "Espíritos, acentos e pronúncia",
+    "nivel": "Básico",
+    "objetivo": "Ler qualquer palavra grega com espírito, acento e sílaba tônica corretos.",
+    "destaque": "πνεῦμα καὶ τόνος",
+    "translit": "pneûma kaì tónos",
+    "conceitos": [
+      [
+        "Espírito áspero e suave",
+        "Toda palavra que começa com vogal leva um espírito sobre ela: o áspero (῾) acrescenta som de h, como em ἅγιος (hágios, santo) e ὁ (ho, o); o suave (᾿) indica ausência de h, como em ἀγάπη (agápē, amor). O ρ inicial sempre leva espírito áspero: ῥῆμα (rhêma, palavra). Nos ditongos iniciais, o espírito vai sobre a segunda vogal: αὐτός (autós, ele mesmo)."
+      ],
+      [
+        "Os três acentos",
+        "O acento agudo (´) pode cair nas três últimas sílabas: λόγος, ἀγάπη. O circunflexo (῀) só cai sobre vogal longa ou ditongo nas duas últimas sílabas: πνεῦμα, δῶρον. O grave (`) é um agudo enfraquecido no fim da palavra quando outra palavra vem depois: ὁ λόγος τοῦ θεοῦ. A sílaba acentuada é a mais forte na leitura."
+      ]
+    ],
+    "exemplos": [
+      [
+        "ἅγιος",
+        "hágios",
+        "santo (espírito áspero = h)"
+      ],
+      [
+        "ἀγάπη",
+        "agápē",
+        "amor (espírito suave, sem h)"
+      ],
+      [
+        "πνεῦμα",
+        "pneûma",
+        "espírito, vento (circunflexo)"
+      ],
+      [
+        "δῶρον",
+        "dôron",
+        "dom, presente"
+      ]
+    ],
+    "leitura": [
+      "João 1:14",
+      "ὁ λόγος σὰρξ ἐγένετο",
+      "ho lógos sàrx egéneto",
+      "O Verbo se fez carne",
+      "Note o espírito áspero em ὁ, o grave em σὰρξ antes de outra palavra e o agudo em ἐγένετο."
+    ],
+    "dialogo": [
+      [
+        "Professor",
+        "Πῶς λέγεις «ἅγιος»;",
+        "Pôs légeis «hágios»?",
+        "Como você diz «hágios»?"
+      ],
+      [
+        "Aluno",
+        "Λέγω «ἅγιος» μετὰ πνεύματος δασέος.",
+        "Légō «hágios» metà pneúmatos daséos.",
+        "Digo «hágios» com espírito áspero (o som de h)."
+      ],
+      [
+        "Professor",
+        "Καλῶς! Καὶ «ἀγάπη»;",
+        "Kalôs! Kaì «agápē»?",
+        "Muito bem! E «agápē»?"
+      ],
+      [
+        "Aluno",
+        "«Ἀγάπη» ἄνευ πνεύματος δασέος λέγω.",
+        "«Agápē» áneu pneúmatos daséos légō.",
+        "Digo «agápē» sem espírito áspero, sem o h."
+      ]
+    ],
+    "resposta": {
+      "pergunta": "Momento Conversação — Qual palavra você pronuncia com som de h no começo?",
+      "opcoes": [
+        "ἀγάπη",
+        "ἅγιος",
+        "ἀδελφός"
+      ],
+      "certa": 1,
+      "explicacao": "ἅγιος tem espírito áspero (hágios); ἀγάπη e ἀδελφός têm espírito suave, sem h."
+    },
+    "exercicio": {
+      "pergunta": "Onde pode cair o acento circunflexo?",
+      "opcoes": [
+        "Em qualquer sílaba",
+        "Só sobre vogal longa ou ditongo, nas duas últimas sílabas",
+        "Só na primeira sílaba"
+      ],
+      "certa": 1,
+      "explicacao": "O circunflexo exige vogal longa ou ditongo e fica nas duas últimas sílabas, como em πνεῦμα."
+    },
+    "revisao": "Espíritos dizem se há h; acentos dizem onde está a força. Com isso você já pode ler em voz alta — e é exatamente o que faremos com João 1:1 na próxima aula."
+  },
+  {
+    "n": 4,
+    "titulo": "Leitura de João 1:1",
+    "nivel": "Básico",
+    "objetivo": "Ler, transliterar e traduzir palavra por palavra o primeiro versículo do Evangelho de João.",
+    "destaque": "Ἐν ἀρχῇ ἦν ὁ λόγος",
+    "translit": "En archê ên ho lógos",
+    "conceitos": [
+      [
+        "O versículo inteiro",
+        "Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος. São três orações curtas ligadas por καί (e). Repare no iota subscrito em ἀρχῇ: o ι pequeno sob o η não se pronuncia, mas faz parte da forma da palavra."
+      ],
+      [
+        "Palavra por palavra",
+        "Ἐν = em; ἀρχῇ = princípio (com iota subscrito); ἦν = era/estava (passado de εἰμί, ser); ὁ = o (artigo); λόγος = palavra, Verbo; πρός = junto a, com; τὸν θεόν = Deus (objeto de πρός); θεός sem artigo, antes do verbo, descreve a natureza: «o Verbo era Deus». A ordem das palavras em grego é flexível; quem manda é a terminação."
+      ]
+    ],
+    "exemplos": [
+      [
+        "ἀρχή",
+        "archḗ",
+        "princípio, começo"
+      ],
+      [
+        "λόγος",
+        "lógos",
+        "palavra, Verbo, razão"
+      ],
+      [
+        "ἦν",
+        "ên",
+        "era, estava"
+      ],
+      [
+        "πρός",
+        "prós",
+        "junto a, para, com"
+      ]
+    ],
+    "leitura": [
+      "João 1:1",
+      "καὶ θεὸς ἦν ὁ λόγος",
+      "kaì theòs ên ho lógos",
+      "e o Verbo era Deus",
+      "θεός sem artigo e antes de ἦν funciona como predicado: diz o que o Verbo era, não quem ele era em relação ao Pai."
+    ],
+    "dialogo": [
+      [
+        "Professor",
+        "Τί ἦν ἐν ἀρχῇ;",
+        "Tí ên en archê?",
+        "O que havia no princípio?"
+      ],
+      [
+        "Aluno",
+        "Ἐν ἀρχῇ ἦν ὁ λόγος.",
+        "En archê ên ho lógos.",
+        "No princípio era o Verbo."
+      ],
+      [
+        "Professor",
+        "Καὶ πρὸς τίνα ἦν ὁ λόγος;",
+        "Kaì pròs tína ên ho lógos?",
+        "E junto a quem estava o Verbo?"
+      ],
+      [
+        "Aluno",
+        "Ὁ λόγος ἦν πρὸς τὸν θεόν.",
+        "Ho lógos ên pròs tòn theón.",
+        "O Verbo estava junto de Deus."
+      ]
+    ],
+    "resposta": {
+      "pergunta": "Momento Conversação — «Τί ἦν ἐν ἀρχῇ;» Responda com o texto de João:",
+      "opcoes": [
+        "Ὁ λόγος ἦν.",
+        "Ἡ γῆ ἦν.",
+        "Ὁ ἄνθρωπος ἦν."
+      ],
+      "certa": 0,
+      "explicacao": "João 1:1 abre com Ἐν ἀρχῇ ἦν ὁ λόγος — no princípio era o Verbo."
+    },
+    "exercicio": {
+      "pergunta": "Em ἀρχῇ, o que é o ι pequeno sob o η?",
+      "opcoes": [
+        "Um acento",
+        "O iota subscrito, que não se pronuncia",
+        "Um espírito"
+      ],
+      "certa": 1,
+      "explicacao": "É o iota subscrito: faz parte da grafia da forma, mas não é pronunciado."
+    },
+    "revisao": "Você leu e entendeu João 1:1 inteiro. O ὁ que apareceu três vezes é o artigo definido — tema da próxima aula, com todas as suas formas."
+  },
+  {
+    "n": 5,
+    "titulo": "Artigo definido",
+    "nivel": "Básico",
+    "objetivo": "Dominar as formas do artigo ὁ, ἡ, τό nos três gêneros e usá-lo para identificar gênero, número e caso.",
+    "destaque": "ὁ, ἡ, τό",
+    "translit": "ho, hē, tó",
+    "conceitos": [
+      [
+        "Um artigo, três gêneros",
+        "O grego só tem artigo definido (não há «um, uma»): masculino ὁ, feminino ἡ, neutro τό no nominativo singular. Ele concorda com o substantivo em gênero, número e caso: ὁ λόγος (o Verbo), ἡ ἀγάπη (o amor), τὸ πνεῦμα (o espírito). Sem artigo, o substantivo pode ser indefinido ou qualitativo, como θεός em João 1:1."
+      ],
+      [
+        "O artigo como mapa",
+        "Como o artigo muda de forma a cada caso — τοῦ, τῷ, τόν; τῆς, τῇ, τήν; οἱ, αἱ, τά — ele funciona como um mapa: mesmo sem conhecer o substantivo, o artigo revela gênero, número e caso dele. Por isso decorar a tabela do artigo é o maior atalho do grego bíblico."
+      ]
+    ],
+    "exemplos": [
+      [
+        "ὁ λόγος",
+        "ho lógos",
+        "o Verbo (masculino)"
+      ],
+      [
+        "ἡ ἀλήθεια",
+        "hē alḗtheia",
+        "a verdade (feminino)"
+      ],
+      [
+        "τὸ φῶς",
+        "tò phôs",
+        "a luz (neutro)"
+      ],
+      [
+        "οἱ μαθηταί",
+        "hoi mathētaí",
+        "os discípulos (plural)"
+      ]
+    ],
+    "leitura": [
+      "João 8:12",
+      "ἐγώ εἰμι τὸ φῶς τοῦ κόσμου",
+      "egṓ eimi tò phôs toû kósmou",
+      "Eu sou a luz do mundo",
+      "τὸ φῶς é neutro; τοῦ κόσμου, com τοῦ, está no genitivo: «do mundo»."
+    ],
+    "dialogo": [
+      [
+        "Professor",
+        "Τί ἐστιν ὁ Ἰησοῦς;",
+        "Tí estin ho Iēsoûs?",
+        "Quem é Jesus?"
+      ],
+      [
+        "Aluno",
+        "Ὁ Ἰησοῦς ἐστιν τὸ φῶς τοῦ κόσμου.",
+        "Ho Iēsoûs estin tò phôs toû kósmou.",
+        "Jesus é a luz do mundo."
+      ],
+      [
+        "Professor",
+        "Καὶ τί ἐστιν ἡ ἀλήθεια;",
+        "Kaì tí estin hē alḗtheia?",
+        "E o que é a verdade?"
+      ],
+      [
+        "Aluno",
+        "Ἡ ἀλήθεια ἐλευθεροῖ ἡμᾶς.",
+        "Hē alḗtheia eleutheroî hēmâs.",
+        "A verdade nos liberta."
+      ]
+    ],
+    "resposta": {
+      "pergunta": "Momento Conversação — Complete com o artigo certo: «___ ἀγάπη τοῦ θεοῦ» (o amor de Deus).",
+      "opcoes": [
+        "ὁ",
+        "ἡ",
+        "τό"
+      ],
+      "certa": 1,
+      "explicacao": "ἀγάπη é feminino; no nominativo singular o artigo é ἡ."
+    },
+    "exercicio": {
+      "pergunta": "Em τοῦ κόσμου, o artigo τοῦ indica que κόσμος está em que caso?",
+      "opcoes": [
+        "Nominativo",
+        "Genitivo",
+        "Acusativo"
+      ],
+      "certa": 1,
+      "explicacao": "τοῦ é a forma de genitivo masculino/neutro singular: «do mundo»."
+    },
+    "revisao": "O artigo virou seu mapa de gênero, número e caso. Na próxima aula você entende o que cada caso faz na frase."
+  },
+  {
+    "n": 6,
+    "titulo": "Substantivo: casos e funções",
+    "nivel": "Básico",
+    "objetivo": "Entender os cinco casos gregos e a função de cada um na frase.",
+    "destaque": "πτώσεις",
+    "translit": "ptṓseis",
+    "conceitos": [
+      [
+        "Cinco casos, cinco funções",
+        "O grego marca a função do substantivo pela terminação, não pela posição. Nominativo: sujeito (ὁ λόγος ἦν). Genitivo: posse e relação, «de» (ὁ λόγος τοῦ θεοῦ). Dativo: objeto indireto, meio e lugar, «a/para/com/em» (τῷ λόγῳ). Acusativo: objeto direto (ἀκούω τὸν λόγον). Vocativo: chamamento (κύριε!, Senhor!)."
+      ],
+      [
+        "Por que isso importa",
+        "Como a terminação carrega a função, a ordem das palavras fica livre para dar ênfase. Em θεὸς ἦν ὁ λόγος, θεός vem primeiro para destacar a natureza do Verbo, mas quem é o sujeito continua sendo ὁ λόγος, no nominativo com artigo. Ler grego é, antes de tudo, ler terminações."
+      ]
+    ],
+    "exemplos": [
+      [
+        "ὁ κύριος",
+        "ho kýrios",
+        "o Senhor (nominativo, sujeito)"
+      ],
+      [
+        "τοῦ κυρίου",
+        "toû kyríou",
+        "do Senhor (genitivo)"
+      ],
+      [
+        "τῷ κυρίῳ",
+        "tô kyríō",
+        "ao Senhor (dativo)"
+      ],
+      [
+        "τὸν κύριον",
+        "tòn kýrion",
+        "o Senhor (acusativo, objeto)"
+      ]
+    ],
+    "leitura": [
+      "Romanos 10:9",
+      "Ἰησοῦν κύριον",
+      "Iēsoun kýrion",
+      "Jesus como Senhor",
+      "Em «confessares Jesus como Senhor», Ἰησοῦν e κύριον estão no acusativo: são o objeto da confissão."
+    ],
+    "dialogo": [
+      [
+        "Professor",
+        "Τίς ἐστιν ὁ κύριος;",
+        "Tís estin ho kýrios?",
+        "Quem é o Senhor?"
+      ],
+      [
+        "Aluno",
+        "Ὁ Ἰησοῦς ἐστιν ὁ κύριος.",
+        "Ho Iēsoûs estin ho kýrios.",
+        "Jesus é o Senhor."
+      ],
+      [
+        "Professor",
+        "Τίνα ἀκούεις;",
+        "Tína akoúeis?",
+        "A quem você ouve?"
+      ],
+      [
+        "Aluno",
+        "Ἀκούω τὸν κύριον.",
+        "Akoúō tòn kýrion.",
+        "Ouço o Senhor."
+      ]
+    ],
+    "resposta": {
+      "pergunta": "Momento Conversação — «Τίνα ἀκούεις;» (A quem você ouve?) Responda no acusativo:",
+      "opcoes": [
+        "Ὁ κύριος.",
+        "Τὸν κύριον.",
+        "Τοῦ κυρίου."
+      ],
+      "certa": 1,
+      "explicacao": "O objeto direto de ἀκούω vai para o acusativo: τὸν κύριον."
+    },
+    "exercicio": {
+      "pergunta": "Qual caso expressa posse, como em «a palavra de Deus»?",
+      "opcoes": [
+        "Dativo",
+        "Vocativo",
+        "Genitivo"
+      ],
+      "certa": 2,
+      "explicacao": "O genitivo marca posse e relação: ὁ λόγος τοῦ θεοῦ."
+    },
+    "revisao": "Você sabe o que cada caso faz. Agora vêm as declinações: os modelos de terminação, começando pela primeira, dos substantivos em -α e -η."
+  },
+  {
+    "n": 7,
+    "titulo": "Primeira declinação",
+    "nivel": "Básico",
+    "objetivo": "Declinar substantivos femininos (e alguns masculinos) em -α e -η, como ἀγάπη e καρδία.",
+    "destaque": "ἡ ἀγάπη, τῆς ἀγάπης",
+    "translit": "hē agápē, tês agápēs",
+    "conceitos": [
+      [
+        "O modelo em -η",
+        "Substantivos como ἀγάπη (amor), ζωή (vida), φωνή (voz) fazem: nominativo ἀγάπη, genitivo ἀγάπης, dativo ἀγάπῃ, acusativo ἀγάπην; plural ἀγάπαι, ἀγαπῶν, ἀγάπαις, ἀγάπας. O η se mantém em todo o singular. O artigo acompanha: ἡ, τῆς, τῇ, τήν."
+      ],
+      [
+        "O modelo em -α",
+        "Depois de ε, ι ou ρ, o singular usa α: καρδία (coração), ἡμέρα (dia), δόξα (glória) — καρδίας, καρδίᾳ, καρδίαν. Alguns masculinos da primeira declinação terminam em -ας ou -ης: προφήτης (profeta), μαθητής (discípulo), com genitivo em -ου: τοῦ προφήτου."
+      ]
+    ],
+    "exemplos": [
+      [
+        "ἡ ζωή",
+        "hē zōḗ",
+        "a vida"
+      ],
+      [
+        "ἡ καρδία",
+        "hē kardía",
+        "o coração"
+      ],
+      [
+        "ἡ ἡμέρα",
+        "hē hēméra",
+        "o dia"
+      ],
+      [
+        "ὁ προφήτης",
+        "ho prophḗtēs",
+        "o profeta"
+      ]
+    ],
+    "leitura": [
+      "João 14:6",
+      "ἐγώ εἰμι ἡ ὁδὸς καὶ ἡ ἀλήθεια καὶ ἡ ζωή",
+      "egṓ eimi hē hodòs kaì hē alḗtheia kaì hē zōḗ",
+      "Eu sou o caminho, a verdade e a vida",
+      "ἀλήθεια e ζωή são da primeira declinação, ambas no nominativo com artigo ἡ."
+    ],
+    "dialogo": [
+      [
+        "Professor",
+        "Τί ἐστιν ἡ ζωή;",
+        "Tí estin hē zōḗ?",
+        "O que é a vida?"
+      ],
+      [
+        "Aluno",
+        "Ὁ Ἰησοῦς ἐστιν ἡ ζωή.",
+        "Ho Iēsoûs estin hē zōḗ.",
+        "Jesus é a vida."
+      ],
+      [
+        "Professor",
+        "Ποῦ ἐστιν ἡ ἀγάπη τοῦ θεοῦ;",
+        "Poû estin hē agápē toû theoû?",
+        "Onde está o amor de Deus?"
+      ],
+      [
+        "Aluno",
+        "Ἡ ἀγάπη τοῦ θεοῦ ἐστιν ἐν ταῖς καρδίαις ἡμῶν.",
+        "Hē agápē toû theoû estin en taîs kardíais hēmôn.",
+        "O amor de Deus está em nossos corações."
+      ]
+    ],
+    "resposta": {
+      "pergunta": "Momento Conversação — Complete: «ἡ ἀγάπη ἐστιν ἐν τῇ ___» (no coração).",
+      "opcoes": [
+        "καρδία",
+        "καρδίᾳ",
+        "καρδίαν"
+      ],
+      "certa": 1,
+      "explicacao": "Depois de ἐν vem dativo: ἐν τῇ καρδίᾳ, com iota subscrito."
+    },
+    "exercicio": {
+      "pergunta": "Qual é o genitivo singular de ζωή (vida)?",
+      "opcoes": [
+        "ζωήν",
+        "ζωῆς",
+        "ζωαί"
+      ],
+      "certa": 1,
+      "explicacao": "Modelo em -η: genitivo ζωῆς, dativo ζωῇ, acusativo ζωήν."
+    },
+    "revisao": "Primeira declinação dominada: -η e -α, com os masculinos em -της. Na próxima, a segunda declinação, de λόγος e δῶρον."
+  },
+  {
+    "n": 8,
+    "titulo": "Segunda declinação",
+    "nivel": "Básico",
+    "objetivo": "Declinar substantivos masculinos em -ος e neutros em -ον, os mais frequentes do Novo Testamento.",
+    "destaque": "ὁ λόγος, τὸ δῶρον",
+    "translit": "ho lógos, tò dôron",
+    "conceitos": [
+      [
+        "Masculinos em -ος",
+        "λόγος (palavra), θεός (Deus), ἄνθρωπος (homem): nominativo λόγος, genitivo λόγου, dativo λόγῳ, acusativo λόγον, vocativo λόγε; plural λόγοι, λόγων, λόγοις, λόγους. É a declinação mais comum do Novo Testamento — quem a domina lê grande parte do texto."
+      ],
+      [
+        "Neutros em -ον",
+        "δῶρον (dom), ἔργον (obra), εὐαγγέλιον (evangelho): nominativo e acusativo iguais (δῶρον), genitivo δώρου, dativo δώρῳ; plural δῶρα, δώρων, δώροις. Regra de ouro dos neutros: nominativo e acusativo sempre idênticos, e o plural termina em -α."
+      ]
+    ],
+    "exemplos": [
+      [
+        "ὁ θεός",
+        "ho theós",
+        "Deus"
+      ],
+      [
+        "ὁ ἄνθρωπος",
+        "ho ánthrōpos",
+        "o homem, a pessoa"
+      ],
+      [
+        "τὸ εὐαγγέλιον",
+        "tò euangélion",
+        "o evangelho"
+      ],
+      [
+        "τὸ ἔργον",
+        "tò érgon",
+        "a obra"
+      ]
+    ],
+    "leitura": [
+      "Efésios 2:8",
+      "θεοῦ τὸ δῶρον",
+      "theoû tò dôron",
+      "é dom de Deus",
+      "θεοῦ está no genitivo (de Deus) e τὸ δῶρον, neutro, no nominativo: «é o dom de Deus»."
+    ],
+    "dialogo": [
+      [
+        "Professor",
+        "Τί ἐστιν τὸ εὐαγγέλιον;",
+        "Tí estin tò euangélion?",
+        "O que é o evangelho?"
+      ],
+      [
+        "Aluno",
+        "Τὸ εὐαγγέλιόν ἐστιν ὁ λόγος τοῦ θεοῦ.",
+        "Tò euangélión estin ho lógos toû theoû.",
+        "O evangelho é a palavra de Deus."
+      ],
+      [
+        "Professor",
+        "Τίνα ἀγαπᾷ ὁ θεός;",
+        "Tína agapâ ho theós?",
+        "A quem Deus ama?"
+      ],
+      [
+        "Aluno",
+        "Ὁ θεὸς ἀγαπᾷ τὸν ἄνθρωπον.",
+        "Ho theòs agapâ tòn ánthrōpon.",
+        "Deus ama o homem."
+      ]
+    ],
+    "resposta": {
+      "pergunta": "Momento Conversação — «Τίνα ἀγαπᾷ ὁ θεός;» Responda no acusativo:",
+      "opcoes": [
+        "ὁ ἄνθρωπος",
+        "τὸν ἄνθρωπον",
+        "τοῦ ἀνθρώπου"
+      ],
+      "certa": 1,
+      "explicacao": "Objeto direto de ἀγαπᾷ: acusativo τὸν ἄνθρωπον."
+    },
+    "exercicio": {
+      "pergunta": "Qual é o plural de τὸ δῶρον?",
+      "opcoes": [
+        "οἱ δῶροι",
+        "τὰ δῶρα",
+        "τοὺς δώρους"
+      ],
+      "certa": 1,
+      "explicacao": "Neutros fazem plural em -α: τὰ δῶρα."
+    },
+    "revisao": "Segunda declinação pronta: -ος masculino e -ον neutro. Falta a terceira, a mais variada, com temas em consoante — começamos na próxima aula."
+  },
+  {
+    "n": 9,
+    "titulo": "Terceira declinação I",
+    "nivel": "Intermediário",
+    "objetivo": "Reconhecer substantivos de tema em consoante, como σάρξ, πνεῦμα e χάρις, pelo genitivo.",
+    "destaque": "ἡ σάρξ, τῆς σαρκός",
+    "translit": "hē sárx, tês sarkós",
+    "conceitos": [
+      [
+        "O segredo está no genitivo",
+        "Na terceira declinação o nominativo esconde o tema; quem o revela é o genitivo singular. σάρξ (carne), genitivo σαρκός: tema σαρκ-. πνεῦμα (espírito), genitivo πνεύματος: tema πνευματ-. Por isso os dicionários citam nominativo e genitivo juntos: σάρξ, σαρκός, ἡ."
+      ],
+      [
+        "As terminações comuns",
+        "Singular: nominativo variado, genitivo -ος, dativo -ι, acusativo -α (ou -ν nos temas em vogal). Plural: nominativo -ες, genitivo -ων, dativo -σι(ν), acusativo -ας. Neutros como πνεῦμα e σῶμα fazem nominativo/acusativo em -α e plural em -ατα: πνεύματα."
+      ]
+    ],
+    "exemplos": [
+      [
+        "ἡ σάρξ",
+        "hē sárx",
+        "a carne"
+      ],
+      [
+        "τὸ πνεῦμα",
+        "tò pneûma",
+        "o espírito"
+      ],
+      [
+        "ἡ χάρις",
+        "hē cháris",
+        "a graça"
+      ],
+      [
+        "τὸ σῶμα",
+        "tò sôma",
+        "o corpo"
+      ]
+    ],
+    "leitura": [
+      "João 1:14",
+      "ὁ λόγος σὰρξ ἐγένετο",
+      "ho lógos sàrx egéneto",
+      "O Verbo se fez carne",
+      "σὰρξ está no nominativo como predicado de ἐγένετο: o Verbo tornou-se carne."
+    ],
+    "dialogo": [
+      [
+        "Professor",
+        "Τί ἐγένετο ὁ λόγος;",
+        "Tí egéneto ho lógos?",
+        "O que o Verbo se tornou?"
+      ],
+      [
+        "Aluno",
+        "Ὁ λόγος σὰρξ ἐγένετο.",
+        "Ho lógos sàrx egéneto.",
+        "O Verbo se fez carne."
+      ],
+      [
+        "Professor",
+        "Καὶ τί ἐστιν ἡ χάρις;",
+        "Kaì tí estin hē cháris?",
+        "E o que é a graça?"
+      ],
+      [
+        "Aluno",
+        "Ἡ χάρις ἐστιν δῶρον τοῦ θεοῦ.",
+        "Hē cháris estin dôron toû theoû.",
+        "A graça é dom de Deus."
+      ]
+    ],
+    "resposta": {
+      "pergunta": "Momento Conversação — Complete: «ὁ λόγος ___ ἐγένετο» (fez-se carne).",
+      "opcoes": [
+        "σαρκός",
+        "σὰρξ",
+        "σαρκί"
+      ],
+      "certa": 1,
+      "explicacao": "O predicado de ἐγένετο fica no nominativo: σὰρξ."
+    },
+    "exercicio": {
+      "pergunta": "Por que o dicionário cita σάρξ, σαρκός?",
+      "opcoes": [
+        "Para mostrar o plural",
+        "Porque o genitivo revela o tema σαρκ-",
+        "Porque são duas palavras"
+      ],
+      "certa": 1,
+      "explicacao": "Na terceira declinação o genitivo singular mostra o tema verdadeiro da palavra."
+    },
+    "revisao": "Terceira declinação I: tema revelado pelo genitivo. Na próxima aula, os tipos mais frequentes: -ις, -ευς, temas em -ντ e palavras irregulares como πατήρ."
+  },
+  {
+    "n": 10,
+    "titulo": "Terceira declinação II",
+    "nivel": "Intermediário",
+    "objetivo": "Dominar os tipos frequentes da terceira declinação: πίστις, βασιλεύς, πᾶς e πατήρ.",
+    "destaque": "ἡ πίστις, τῆς πίστεως",
+    "translit": "hē pístis, tês písteōs",
+    "conceitos": [
+      [
+        "Temas em -ι e -ευ",
+        "πίστις (fé), πόλις (cidade): genitivo πίστεως, dativo πίστει, acusativo πίστιν, plural πίστεις. βασιλεύς (rei), ἱερεύς (sacerdote): genitivo βασιλέως, dativo βασιλεῖ, acusativo βασιλέα, plural βασιλεῖς. São palavras centrais: fé, cidade, rei, sacerdote."
+      ],
+      [
+        "Temas em -ντ e irregulares",
+        "πᾶς (todo), genitivo παντός, neutro πᾶν; ἄρχων (autoridade), genitivo ἄρχοντος. E os parentescos antigos: πατήρ (pai), genitivo πατρός, dativo πατρί, acusativo πατέρα; μήτηρ (mãe), θυγάτηρ (filha) seguem o mesmo caminho. ἀνήρ (homem), genitivo ἀνδρός, também é frequente."
+      ]
+    ],
+    "exemplos": [
+      [
+        "ἡ πίστις",
+        "hē pístis",
+        "a fé"
+      ],
+      [
+        "ὁ βασιλεύς",
+        "ho basileús",
+        "o rei"
+      ],
+      [
+        "ὁ πατήρ",
+        "ho patḗr",
+        "o pai"
+      ],
+      [
+        "πᾶς, πᾶσα, πᾶν",
+        "pâs, pâsa, pân",
+        "todo, toda, tudo"
+      ]
+    ],
+    "leitura": [
+      "Hebreus 11:1",
+      "Ἔστιν δὲ πίστις ἐλπιζομένων ὑπόστασις",
+      "Éstin dè pístis elpizoménōn hypóstasis",
+      "Ora, a fé é a certeza das coisas que se esperam",
+      "πίστις e ὑπόστασις são da terceira declinação em -ις, ambas no nominativo."
+    ],
+    "dialogo": [
+      [
+        "Professor",
+        "Τίς ἐστιν ὁ βασιλεύς;",
+        "Tís estin ho basileús?",
+        "Quem é o rei?"
+      ],
+      [
+        "Aluno",
+        "Ὁ Ἰησοῦς ἐστιν ὁ βασιλεὺς τῶν βασιλέων.",
+        "Ho Iēsoûs estin ho basileùs tôn basiléōn.",
+        "Jesus é o Rei dos reis."
+      ],
+      [
+        "Professor",
+        "Τί ἐστιν ἡ πίστις;",
+        "Tí estin hē pístis?",
+        "O que é a fé?"
+      ],
+      [
+        "Aluno",
+        "Ἡ πίστις ἐστιν ὑπόστασις ἐλπιζομένων.",
+        "Hē pístis estin hypóstasis elpizoménōn.",
+        "A fé é a certeza das coisas que se esperam."
+      ]
+    ],
+    "resposta": {
+      "pergunta": "Momento Conversação — Complete: «ὁ βασιλεὺς τῶν ___» (Rei dos reis).",
+      "opcoes": [
+        "βασιλεῖς",
+        "βασιλέων",
+        "βασιλέα"
+      ],
+      "certa": 1,
+      "explicacao": "«Dos reis» pede genitivo plural: τῶν βασιλέων."
+    },
+    "exercicio": {
+      "pergunta": "Qual é o genitivo de πατήρ (pai)?",
+      "opcoes": [
+        "πατέρα",
+        "πατρός",
+        "πατρί"
+      ],
+      "certa": 1,
+      "explicacao": "πατήρ, πατρός, πατρί, πατέρα — tema πατρ-."
+    },
+    "revisao": "Terceira declinação completa nos tipos principais. Com os substantivos sob controle, a próxima aula veste-os com adjetivos que concordam em gênero, número e caso."
+  },
+  {
+    "n": 11,
+    "titulo": "Adjetivos e concordância",
+    "nivel": "Intermediário",
+    "objetivo": "Fazer adjetivos concordarem com substantivos e distinguir uso atributivo e predicativo.",
+    "destaque": "ἀγαθὸς ὁ θεός",
+    "translit": "agathòs ho theós",
+    "conceitos": [
+      [
+        "Concordância total",
+        "O adjetivo copia gênero, número e caso do substantivo: ὁ ἀγαθὸς λόγος (a boa palavra), ἡ ἀγαθὴ ζωή (a boa vida), τὸ ἀγαθὸν ἔργον (a boa obra). A maioria segue a primeira e a segunda declinação: ἀγαθός, ἀγαθή, ἀγαθόν. Outros têm duas terminações: ἀληθής, ἀληθές (verdadeiro)."
+      ],
+      [
+        "Atributivo x predicativo",
+        "Com artigo repetido ou dentro do grupo do artigo, o adjetivo descreve: ὁ λόγος ὁ ἀγαθός / ὁ ἀγαθὸς λόγος = «a boa palavra». Fora do artigo, ele afirma: ἀγαθὸς ὁ λόγος = «a palavra é boa», com o verbo «ser» subentendido. Essa posição muda a tradução — e a teologia, como em «Deus é amor» (ὁ θεὸς ἀγάπη ἐστίν)."
+      ]
+    ],
+    "exemplos": [
+      [
+        "ἀγαθός, -ή, -όν",
+        "agathós, -ḗ, -ón",
+        "bom"
+      ],
+      [
+        "ἅγιος, -α, -ον",
+        "hágios, -a, -on",
+        "santo"
+      ],
+      [
+        "μέγας, μεγάλη, μέγα",
+        "mégas, megálē, méga",
+        "grande"
+      ],
+      [
+        "ἀληθής, -ές",
+        "alēthḗs, -és",
+        "verdadeiro"
+      ]
+    ],
+    "leitura": [
+      "Marcos 10:18",
+      "οὐδεὶς ἀγαθὸς εἰ μὴ εἷς ὁ θεός",
+      "oudeìs agathòs ei mḕ heîs ho theós",
+      "Ninguém é bom senão um só: Deus",
+      "ἀγαθός está em posição predicativa: afirma que ninguém é bom, exceto Deus."
+    ],
+    "dialogo": [
+      [
+        "Professor",
+        "Ἀγαθός ἐστιν ὁ θεός;",
+        "Agathós estin ho theós?",
+        "Deus é bom?"
+      ],
+      [
+        "Aluno",
+        "Ναί, ἀγαθός ἐστιν ὁ θεός.",
+        "Naí, agathós estin ho theós.",
+        "Sim, Deus é bom."
+      ],
+      [
+        "Professor",
+        "Καὶ ἅγιός ἐστιν;",
+        "Kaì hágiós estin?",
+        "E ele é santo?"
+      ],
+      [
+        "Aluno",
+        "Ἅγιός ἐστιν ὁ θεὸς ἡμῶν.",
+        "Hágiós estin ho theòs hēmôn.",
+        "Santo é o nosso Deus."
+      ]
+    ],
+    "resposta": {
+      "pergunta": "Momento Conversação — Como você diz «Deus é santo» em grego?",
+      "opcoes": [
+        "ὁ ἅγιος θεός",
+        "ἅγιος ὁ θεός",
+        "τοῦ ἁγίου θεοῦ"
+      ],
+      "certa": 1,
+      "explicacao": "Adjetivo fora do artigo é predicativo: ἅγιος ὁ θεός = Deus é santo. ὁ ἅγιος θεός seria «o Deus santo»."
+    },
+    "exercicio": {
+      "pergunta": "Em ἡ ἀγαθὴ ζωή, por que ἀγαθή termina em -ή?",
+      "opcoes": [
+        "Porque concorda com ζωή, feminino nominativo singular",
+        "Porque é plural",
+        "Porque é genitivo"
+      ],
+      "certa": 0,
+      "explicacao": "O adjetivo copia gênero, número e caso do substantivo: feminino, singular, nominativo."
+    },
+    "revisao": "Adjetivos concordam e a posição decide entre descrever e afirmar. Na próxima aula, pronomes: eu, tu, ele, este, aquele."
+  },
+  {
+    "n": 12,
+    "titulo": "Pronomes pessoais e demonstrativos",
+    "nivel": "Intermediário",
+    "objetivo": "Usar ἐγώ, σύ, αὐτός e os demonstrativos οὗτος e ἐκεῖνος com suas declinações.",
+    "destaque": "ἐγώ εἰμι",
+    "translit": "egṓ eimi",
+    "conceitos": [
+      [
+        "Pessoas: ἐγώ, σύ, αὐτός",
+        "ἐγώ (eu), genitivo ἐμοῦ/μου, dativo ἐμοί/μοι, acusativo ἐμέ/με; σύ (tu), σοῦ/σου, σοί/σοι, σέ/σε. As formas curtas (μου, μοι, με) são átonas e comuns. αὐτός (ele/ela/ele mesmo) declina como adjetivo: αὐτοῦ, αὐτῷ, αὐτόν; no plural αὐτοί, αὐταί, αὐτά. ἡμεῖς (nós) e ὑμεῖς (vós) completam o quadro."
+      ],
+      [
+        "Demonstrativos: este e aquele",
+        "οὗτος, αὕτη, τοῦτο = este (perto); ἐκεῖνος, ἐκείνη, ἐκεῖνο = aquele (longe). Eles concordam com o substantivo e ficam fora do artigo: οὗτος ὁ λόγος (esta palavra). Atenção: αὐτός com artigo significa «o mesmo»: ὁ αὐτὸς λόγος."
+      ]
+    ],
+    "exemplos": [
+      [
+        "ἐγώ, σύ",
+        "egṓ, sý",
+        "eu, tu"
+      ],
+      [
+        "αὐτός, -ή, -ό",
+        "autós, -ḗ, -ó",
+        "ele, ela, ele mesmo"
+      ],
+      [
+        "οὗτος, αὕτη, τοῦτο",
+        "hoûtos, haútē, toûto",
+        "este, esta, isto"
+      ],
+      [
+        "ἐκεῖνος, -η, -ο",
+        "ekeînos, -ē, -o",
+        "aquele, aquela, aquilo"
+      ]
+    ],
+    "leitura": [
+      "João 8:58",
+      "πρὶν Ἀβραὰμ γενέσθαι ἐγὼ εἰμί",
+      "prìn Abraàm genésthai egṑ eimí",
+      "Antes que Abraão existisse, eu sou",
+      "O ἐγὼ εἰμί de Jesus ecoa o nome divino de Êxodo 3:14 na Septuaginta."
+    ],
+    "dialogo": [
+      [
+        "Professor",
+        "Τίς εἶ σύ;",
+        "Tís eî sý?",
+        "Quem é você?"
+      ],
+      [
+        "Aluno",
+        "Ἐγώ εἰμι μαθητὴς τοῦ Ἰησοῦ.",
+        "Egṓ eimi mathētḕs toû Iēsou.",
+        "Eu sou discípulo de Jesus."
+      ],
+      [
+        "Professor",
+        "Καὶ τίς ἐστιν οὗτος;",
+        "Kaì tís estin hoûtos?",
+        "E quem é este?"
+      ],
+      [
+        "Aluno",
+        "Οὗτός ἐστιν ὁ διδάσκαλος ἡμῶν.",
+        "Hoûtós estin ho didáskalos hēmôn.",
+        "Este é o nosso mestre."
+      ]
+    ],
+    "resposta": {
+      "pergunta": "Momento Conversação — «Τίς εἶ σύ;» Como você responde «Eu sou discípulo»?",
+      "opcoes": [
+        "Σὺ εἶ μαθητής.",
+        "Ἐγώ εἰμι μαθητής.",
+        "Αὐτός ἐστιν μαθητής."
+      ],
+      "certa": 1,
+      "explicacao": "Primeira pessoa: ἐγώ εἰμι (eu sou). σὺ εἶ é «tu és» e αὐτός ἐστιν, «ele é»."
+    },
+    "exercicio": {
+      "pergunta": "O que significa ὁ αὐτὸς λόγος?",
+      "opcoes": [
+        "esta palavra",
+        "a mesma palavra",
+        "aquela palavra"
+      ],
+      "certa": 1,
+      "explicacao": "αὐτός com artigo significa «o mesmo»: a mesma palavra."
+    },
+    "revisao": "Pronomes pessoais e demonstrativos prontos. Na próxima aula, as preposições — e por que o caso depois delas muda o sentido."
+  },
+  {
+    "n": 13,
+    "titulo": "Preposições e casos",
+    "nivel": "Intermediário",
+    "objetivo": "Ler preposições com genitivo, dativo e acusativo e perceber como o caso muda o sentido.",
+    "destaque": "ἐν Χριστῷ",
+    "translit": "en Christô",
+    "conceitos": [
+      [
+        "O caso completa a preposição",
+        "Algumas preposições pedem um só caso: ἐν (em) e σύν (com) pedem dativo; εἰς (para dentro) pede acusativo; ἐκ (de dentro) e ἀπό (de, desde) pedem genitivo. Outras mudam de sentido conforme o caso: διά + genitivo = através de; διά + acusativo = por causa de. παρά + genitivo = de junto de; + dativo = junto a; + acusativo = para junto de."
+      ],
+      [
+        "As mais frequentes",
+        "ἐν Χριστῷ (em Cristo) é a assinatura de Paulo. κατὰ σάρκα (segundo a carne) x κατὰ πνεῦμα (segundo o Espírito). ὑπὲρ ἡμῶν (em favor de nós) x ὑπὲρ πᾶν ὄνομα (acima de todo nome). Antes de traduzir a preposição, olhe o caso da palavra seguinte."
+      ]
+    ],
+    "exemplos": [
+      [
+        "ἐν + dativo",
+        "en",
+        "em, dentro de"
+      ],
+      [
+        "εἰς + acusativo",
+        "eis",
+        "para, em direção a"
+      ],
+      [
+        "ἐκ + genitivo",
+        "ek",
+        "de dentro de, a partir de"
+      ],
+      [
+        "διά + gen./acus.",
+        "diá",
+        "através de / por causa de"
+      ]
+    ],
+    "leitura": [
+      "Romanos 8:1",
+      "τοῖς ἐν Χριστῷ Ἰησοῦ",
+      "toîs en Christô Iēsou",
+      "aos que estão em Cristo Jesus",
+      "ἐν pede dativo: Χριστῷ e Ἰησοῦ estão no dativo."
+    ],
+    "dialogo": [
+      [
+        "Professor",
+        "Ποῦ εἶ;",
+        "Poû eî?",
+        "Onde você está?"
+      ],
+      [
+        "Aluno",
+        "Ἐν Χριστῷ εἰμι.",
+        "En Christô eimi.",
+        "Estou em Cristo."
+      ],
+      [
+        "Professor",
+        "Καὶ ποῦ πορεύῃ;",
+        "Kaì poû poreúē?",
+        "E para onde você vai?"
+      ],
+      [
+        "Aluno",
+        "Εἰς τὴν ἐκκλησίαν πορεύομαι.",
+        "Eis tḕn ekklēsían poreúomai.",
+        "Vou para a igreja."
+      ]
+    ],
+    "resposta": {
+      "pergunta": "Momento Conversação — Complete: «εἰς τὴν ___» (para a igreja).",
+      "opcoes": [
+        "ἐκκλησία",
+        "ἐκκλησίας",
+        "ἐκκλησίαν"
+      ],
+      "certa": 2,
+      "explicacao": "εἰς pede acusativo: εἰς τὴν ἐκκλησίαν."
+    },
+    "exercicio": {
+      "pergunta": "διά + acusativo significa:",
+      "opcoes": [
+        "através de",
+        "por causa de",
+        "em"
+      ],
+      "certa": 1,
+      "explicacao": "διά com genitivo é «através de»; com acusativo, «por causa de»."
+    },
+    "revisao": "Preposições lidas pelo caso que governam. Agora entramos nos verbos: o presente do indicativo, com suas terminações pessoais."
+  },
+  {
+    "n": 14,
+    "titulo": "Verbo: presente do indicativo",
+    "nivel": "Intermediário",
+    "objetivo": "Conjugar verbos em -ω no presente e entender o aspecto contínuo da ação.",
+    "destaque": "λύω, λύεις, λύει",
+    "translit": "lýō, lýeis, lýei",
+    "conceitos": [
+      [
+        "As terminações pessoais",
+        "Verbos temáticos em -ω: λύω (soltar) faz λύω, λύεις, λύει, λύομεν, λύετε, λύουσι(ν). A vogal temática ο/ε liga tema e terminação: λύ-ο-μεν, λύ-ε-τε. O sujeito já está na terminação — por isso o pronome só aparece para ênfase, como ἐγὼ εἰμί."
+      ],
+      [
+        "Aspecto: ação em curso",
+        "O presente grego descreve ação em andamento ou habitual, não só «agora»: ὁ πιστεύων (o que crê, continuamente). Em João 3:16, πᾶς ὁ πιστεύων é «todo aquele que crê» como postura de vida. εἰμί (ser) é irregular: εἰμί, εἶ, ἐστίν, ἐσμέν, ἐστέ, εἰσίν."
+      ]
+    ],
+    "exemplos": [
+      [
+        "λύω",
+        "lýō",
+        "eu solto"
+      ],
+      [
+        "πιστεύω",
+        "pisteúō",
+        "eu creio"
+      ],
+      [
+        "ἀγαπῶ",
+        "agapô",
+        "eu amo (verbo contraído)"
+      ],
+      [
+        "εἰμί",
+        "eimí",
+        "eu sou / estou"
+      ]
+    ],
+    "leitura": [
+      "João 3:16",
+      "πᾶς ὁ πιστεύων εἰς αὐτόν",
+      "pâs ho pisteúōn eis autón",
+      "todo aquele que nele crê",
+      "πιστεύων é particípio presente: fé como atitude contínua, não ato isolado."
+    ],
+    "dialogo": [
+      [
+        "Professor",
+        "Πιστεύεις εἰς τὸν Ἰησοῦν;",
+        "Pisteúeis eis tòn Iēsoun?",
+        "Você crê em Jesus?"
+      ],
+      [
+        "Aluno",
+        "Ναί, πιστεύω εἰς αὐτόν.",
+        "Naí, pisteúō eis autón.",
+        "Sim, creio nele."
+      ],
+      [
+        "Professor",
+        "Καὶ ἀγαπᾷς τὸν θεόν;",
+        "Kaì agapâs tòn theón?",
+        "E você ama a Deus?"
+      ],
+      [
+        "Aluno",
+        "Ἀγαπῶ τὸν θεὸν καὶ τοὺς ἀδελφούς.",
+        "Agapô tòn theòn kaì toùs adelphoús.",
+        "Amo a Deus e aos irmãos."
+      ]
+    ],
+    "resposta": {
+      "pergunta": "Momento Conversação — «Πιστεύεις;» (Você crê?) Responda «eu creio»:",
+      "opcoes": [
+        "πιστεύεις",
+        "πιστεύω",
+        "πιστεύει"
+      ],
+      "certa": 1,
+      "explicacao": "Primeira pessoa do singular: πιστεύω. πιστεύεις é «tu crês» e πιστεύει, «ele crê»."
+    },
+    "exercicio": {
+      "pergunta": "O presente grego destaca principalmente:",
+      "opcoes": [
+        "ação concluída",
+        "ação em curso ou habitual",
+        "ação futura"
+      ],
+      "certa": 1,
+      "explicacao": "O aspecto do presente é contínuo: ação em andamento ou habitual."
+    },
+    "revisao": "Presente conjugado e aspecto entendido. Na próxima aula, o passado contínuo (imperfeito) e o futuro."
+  },
+  {
+    "n": 15,
+    "titulo": "Imperfeito e futuro",
+    "nivel": "Intermediário",
+    "objetivo": "Formar o imperfeito com aumento e o futuro com sigma, lendo narrativa e promessa.",
+    "destaque": "ἔλυον, λύσω",
+    "translit": "élyon, lýsō",
+    "conceitos": [
+      [
+        "Imperfeito: passado em curso",
+        "O imperfeito acrescenta aumento (ἐ-) ao tema e usa terminações secundárias: ἔλυον, ἔλυες, ἔλυεν, ἐλύομεν, ἐλύετε, ἔλυον. Descreve ação passada contínua ou repetida: ἐδίδασκεν (ele ensinava, dia após dia). Vogal inicial alonga: ἀκούω → ἤκουον."
+      ],
+      [
+        "Futuro: sigma e promessa",
+        "O futuro insere σ entre tema e terminação: λύσω, λύσεις, λύσει. Consoantes se fundem: γράφω → γράψω; πιστεύω → πιστεύσω. Alguns futuros são de outro tema: λέγω → ἐρῶ (direi); ἔρχομαι → ἐλεύσομαι (virei). É o tempo das promessas: σωθήσεται (será salvo)."
+      ]
+    ],
+    "exemplos": [
+      [
+        "ἐδίδασκεν",
+        "edídasken",
+        "ele ensinava (imperfeito)"
+      ],
+      [
+        "ἤκουον",
+        "ḗkouon",
+        "eu ouvia / eles ouviam"
+      ],
+      [
+        "πιστεύσω",
+        "pisteúsō",
+        "eu crerei (futuro)"
+      ],
+      [
+        "ἐλεύσομαι",
+        "eleúsomai",
+        "eu virei"
+      ]
+    ],
+    "leitura": [
+      "Marcos 1:21",
+      "ἐδίδασκεν εἰς τὴν συναγωγήν",
+      "edídasken eis tḕn synagōgḗn",
+      "ensinava na sinagoga",
+      "O imperfeito ἐδίδασκεν mostra o ensino como prática contínua de Jesus."
+    ],
+    "dialogo": [
+      [
+        "Professor",
+        "Τί ἐποίει ὁ Ἰησοῦς ἐν τῇ συναγωγῇ;",
+        "Tí epoíei ho Iēsoûs en tê synagōgê?",
+        "O que Jesus fazia na sinagoga?"
+      ],
+      [
+        "Aluno",
+        "Ἐδίδασκεν τὸν λαόν.",
+        "Edídasken tòn laón.",
+        "Ele ensinava o povo."
+      ],
+      [
+        "Professor",
+        "Καὶ τί ποιήσει ὁ κύριος;",
+        "Kaì tí poiḗsei ho kýrios?",
+        "E o que o Senhor fará?"
+      ],
+      [
+        "Aluno",
+        "Ὁ κύριος ἐλεύσεται πάλιν.",
+        "Ho kýrios eleúsetai pálin.",
+        "O Senhor virá outra vez."
+      ]
+    ],
+    "resposta": {
+      "pergunta": "Momento Conversação — Complete no futuro: «ὁ κύριος ___ πάλιν» (virá outra vez).",
+      "opcoes": [
+        "ἔρχεται",
+        "ἐλεύσεται",
+        "ἦλθεν"
+      ],
+      "certa": 1,
+      "explicacao": "O futuro de ἔρχομαι é ἐλεύσομαι; terceira pessoa: ἐλεύσεται."
+    },
+    "exercicio": {
+      "pergunta": "O que o aumento ἐ- indica em ἔλυον?",
+      "opcoes": [
+        "Futuro",
+        "Passado (imperfeito/aoristo)",
+        "Negação"
+      ],
+      "certa": 1,
+      "explicacao": "O aumento marca tempo passado no indicativo: imperfeito e aoristo."
+    },
+    "revisao": "Imperfeito narra o passado em curso; futuro anuncia a promessa. Na próxima aula, o aoristo: o passado como fato completo, o tempo mais usado da narrativa."
+  },
+  {
+    "n": 16,
+    "titulo": "Aoristo I",
+    "nivel": "Intermediário",
+    "objetivo": "Formar e reconhecer o aoristo sigmático e ler a narrativa do Novo Testamento.",
+    "destaque": "ἔλυσα",
+    "translit": "élysa",
+    "conceitos": [
+      [
+        "Aoristo: fato completo",
+        "O aoristo apresenta a ação como um todo, sem detalhar duração: ἔλυσεν (ele soltou). O aoristo sigmático (primeiro aoristo) tem aumento + σ + terminações: ἔλυσα, ἔλυσας, ἔλυσεν, ἐλύσαμεν, ἐλύσατε, ἔλυσαν. É o tempo padrão da narrativa: εἶπεν, ἦλθεν, ἐποίησεν."
+      ],
+      [
+        "Fusões com sigma",
+        "Tema terminado em consoante funde com o σ: πιστεύω → ἐπίστευσα (sem fusão, vogal); γράφω → ἔγραψα (φ+σ=ψ); ἀκούω → ἤκουσα; βαπτίζω → ἐβάπτισα. Verbos líquidos (λ, ρ, μ, ν) alongam a vogal em vez do σ: μένω → ἔμεινα; κρίνω → ἔκρινα."
+      ]
+    ],
+    "exemplos": [
+      [
+        "ἔγραψα",
+        "égrapsa",
+        "eu escrevi"
+      ],
+      [
+        "ἐπίστευσα",
+        "epísteusa",
+        "eu cri"
+      ],
+      [
+        "ἤκουσα",
+        "ḗkousa",
+        "eu ouvi"
+      ],
+      [
+        "ἔμεινα",
+        "émeina",
+        "eu permaneci"
+      ]
+    ],
+    "leitura": [
+      "João 20:31",
+      "ταῦτα δὲ γέγραπται ἵνα πιστεύσητε",
+      "taûta dè gégraptai hína pisteúsēte",
+      "estas coisas foram escritas para que creiais",
+      "πιστεύσητε é aoristo do subjuntivo: crer como decisão completa."
+    ],
+    "dialogo": [
+      [
+        "Professor",
+        "Τί ἐποίησεν ὁ θεὸς ἐν ἀρχῇ;",
+        "Tí epoíēsen ho theòs en archê?",
+        "O que Deus fez no princípio?"
+      ],
+      [
+        "Aluno",
+        "Ὁ θεὸς ἐποίησεν τὸν οὐρανὸν καὶ τὴν γῆν.",
+        "Ho theòs epoíēsen tòn ouranòn kaì tḕn gên.",
+        "Deus fez o céu e a terra."
+      ],
+      [
+        "Professor",
+        "Καὶ τί εἶπεν ὁ θεός;",
+        "Kaì tí eîpen ho theós?",
+        "E o que Deus disse?"
+      ],
+      [
+        "Aluno",
+        "Εἶπεν· Γενηθήτω φῶς.",
+        "Eîpen· Genēthḗtō phôs.",
+        "Ele disse: Haja luz."
+      ]
+    ],
+    "resposta": {
+      "pergunta": "Momento Conversação — «Τί ἐποίησεν ὁ θεός;» Responda com Gênesis 1:1:",
+      "opcoes": [
+        "Ποιεῖ τὸν οὐρανόν.",
+        "Ἐποίησεν τὸν οὐρανὸν καὶ τὴν γῆν.",
+        "Ποιήσει τὸν οὐρανόν."
+      ],
+      "certa": 1,
+      "explicacao": "Aoristo ἐποίησεν: ação completa no passado, como narra Gênesis 1:1."
+    },
+    "exercicio": {
+      "pergunta": "O aoristo apresenta a ação como:",
+      "opcoes": [
+        "em andamento",
+        "um todo completo",
+        "habitual"
+      ],
+      "certa": 1,
+      "explicacao": "Aspecto aoristo: a ação vista inteira, sem foco na duração."
+    },
+    "revisao": "Aoristo sigmático dominado. Na próxima aula, o aoristo segundo (εἶπον, ἦλθον) e o perfeito, que liga passado e presente."
+  },
+  {
+    "n": 17,
+    "titulo": "Aoristo II e perfeito",
+    "nivel": "Avançado",
+    "objetivo": "Reconhecer o aoristo segundo de tema diferente e o perfeito de resultado presente.",
+    "destaque": "ἦλθον, γέγραπται",
+    "translit": "êlthon, gégraptai",
+    "conceitos": [
+      [
+        "Aoristo segundo",
+        "Alguns verbos formam o aoristo com tema diferente e terminações do imperfeito: λέγω → εἶπον (eu disse), ἔρχομαι → ἦλθον (eu vim), ὁράω → εἶδον (eu vi), λαμβάνω → ἔλαβον (eu recebi), γινώσκω → ἔγνων (eu conheci). O sentido é o mesmo do aoristo sigmático; muda só a forma, que se aprende verbo a verbo."
+      ],
+      [
+        "Perfeito: resultado que permanece",
+        "O perfeito usa reduplicação (γέ-γραφα) e descreve ação passada com resultado presente: γέγραπται (está escrito — e continua valendo), τέθνηκεν (morreu e está morto), ἕστηκεν (está de pé). É o tempo de «está escrito» nas citações e de τετέλεσται (está consumado, João 19:30)."
+      ]
+    ],
+    "exemplos": [
+      [
+        "εἶπον",
+        "eîpon",
+        "eu disse (aoristo II)"
+      ],
+      [
+        "ἦλθον",
+        "êlthon",
+        "eu vim (aoristo II)"
+      ],
+      [
+        "γέγραπται",
+        "gégraptai",
+        "está escrito (perfeito)"
+      ],
+      [
+        "τετέλεσται",
+        "tetélestai",
+        "está consumado (perfeito)"
+      ]
+    ],
+    "leitura": [
+      "João 19:30",
+      "τετέλεσται",
+      "tetélestai",
+      "Está consumado",
+      "Perfeito de τελέω: a obra foi concluída e o resultado permanece para sempre."
+    ],
+    "dialogo": [
+      [
+        "Professor",
+        "Τί εἶπεν ὁ Ἰησοῦς ἐπὶ τοῦ σταυροῦ;",
+        "Tí eîpen ho Iēsoûs epì toû stauroû?",
+        "O que Jesus disse na cruz?"
+      ],
+      [
+        "Aluno",
+        "Εἶπεν· Τετέλεσται.",
+        "Eîpen· Tetélestai.",
+        "Ele disse: Está consumado."
+      ],
+      [
+        "Professor",
+        "Καὶ τί γέγραπται περὶ αὐτοῦ;",
+        "Kaì tí gégraptai perì autoû?",
+        "E o que está escrito sobre ele?"
+      ],
+      [
+        "Aluno",
+        "Γέγραπται ὅτι ἀνέστη ἐκ νεκρῶν.",
+        "Gégraptai hóti anéstē ek nekrôn.",
+        "Está escrito que ele ressuscitou dos mortos."
+      ]
+    ],
+    "resposta": {
+      "pergunta": "Momento Conversação — «Τί εἶπεν ὁ Ἰησοῦς;» Responda:",
+      "opcoes": [
+        "Λέγει· Τετέλεσται.",
+        "Εἶπεν· Τετέλεσται.",
+        "Ἐρεῖ· Τετέλεσται."
+      ],
+      "certa": 1,
+      "explicacao": "εἶπεν é aoristo II de λέγω: ele disse. λέγει é presente e ἐρεῖ, futuro."
+    },
+    "exercicio": {
+      "pergunta": "O perfeito γέγραπται comunica:",
+      "opcoes": [
+        "escreverá um dia",
+        "foi escrito e continua válido",
+        "escrevia antigamente"
+      ],
+      "certa": 1,
+      "explicacao": "Perfeito = ação passada com resultado presente: está escrito."
+    },
+    "revisao": "Aoristo II e perfeito lidos com segurança. Na próxima aula, as vozes média e passiva: quem age, quem recebe e quem age em si mesmo."
+  },
+  {
+    "n": 18,
+    "titulo": "Voz média e passiva",
+    "nivel": "Avançado",
+    "objetivo": "Distinguir voz ativa, média e passiva e ler formas como βαπτίζεται e ἐσώθημεν.",
+    "destaque": "ἐσώθημεν",
+    "translit": "esṓthēmen",
+    "conceitos": [
+      [
+        "Três vozes",
+        "Ativa: o sujeito age (λύει, ele solta). Passiva: o sujeito recebe (λύεται, ele é solto). Média: o sujeito age com envolvimento próprio (λούεται, ele se banha; πορεύεται, ele vai). No presente e imperfeito, média e passiva têm a mesma forma; o contexto decide. Muitos verbos só existem na média: ἔρχομαι (vir), γίνομαι (tornar-se), προσεύχομαι (orar)."
+      ],
+      [
+        "Passiva do aoristo e do futuro",
+        "No aoristo, a passiva ganha forma própria com -θη-: ἐλύθην (fui solto), ἐβαπτίσθη (foi batizado), ἐσώθημεν (fomos salvos). O agente vem com ὑπό + genitivo: ἐβαπτίσθη ὑπὸ Ἰωάννου (foi batizado por João). O futuro passivo: σωθήσεται (será salvo)."
+      ]
+    ],
+    "exemplos": [
+      [
+        "βαπτίζεται",
+        "baptízetai",
+        "ele é batizado / batiza-se"
+      ],
+      [
+        "ἐβαπτίσθη",
+        "ebaptísthē",
+        "ele foi batizado"
+      ],
+      [
+        "ἐσώθημεν",
+        "esṓthēmen",
+        "fomos salvos"
+      ],
+      [
+        "προσεύχομαι",
+        "proseúchomai",
+        "eu oro (médio)"
+      ]
+    ],
+    "leitura": [
+      "Efésios 2:8",
+      "τῇ γὰρ χάριτί ἐστε σεσῳσμένοι",
+      "tê gàr chárití este sesōsménoi",
+      "pois pela graça sois salvos",
+      "σεσῳσμένοι é particípio perfeito passivo: salvos, com resultado permanente."
+    ],
+    "dialogo": [
+      [
+        "Professor",
+        "Πῶς ἐσώθημεν;",
+        "Pôs esṓthēmen?",
+        "Como fomos salvos?"
+      ],
+      [
+        "Aluno",
+        "Τῇ χάριτι ἐσώθημεν διὰ πίστεως.",
+        "Tê cháriti esṓthēmen dià písteōs.",
+        "Fomos salvos pela graça, mediante a fé."
+      ],
+      [
+        "Professor",
+        "Καὶ βαπτίζῃ;",
+        "Kaì baptízē?",
+        "E você é batizado?"
+      ],
+      [
+        "Aluno",
+        "Ναί, βαπτίζομαι εἰς τὸ ὄνομα τοῦ Ἰησοῦ.",
+        "Naí, baptízomai eis tò ónoma toû Iēsou.",
+        "Sim, sou batizado em nome de Jesus."
+      ]
+    ],
+    "resposta": {
+      "pergunta": "Momento Conversação — «Πῶς ἐσώθημεν;» Responda:",
+      "opcoes": [
+        "Τῇ χάριτι ἐσώθημεν.",
+        "Σῴζομεν ἑαυτούς.",
+        "Σώσει ὁ θεός."
+      ],
+      "certa": 0,
+      "explicacao": "ἐσώθημεν é aoristo passivo: fomos salvos — pela graça, não por nós mesmos."
+    },
+    "exercicio": {
+      "pergunta": "Em ἐβαπτίσθη ὑπὸ Ἰωάννου, quem é o agente?",
+      "opcoes": [
+        "o batizado",
+        "João",
+        "ninguém"
+      ],
+      "certa": 1,
+      "explicacao": "ὑπό + genitivo indica o agente da passiva: por João."
+    },
+    "revisao": "Vozes distinguidas, inclusive a passiva em -θη-. Na próxima aula, imperativo e subjuntivo: ordens, pedidos e propósitos."
+  },
+  {
+    "n": 19,
+    "titulo": "Imperativo e subjuntivo",
+    "nivel": "Avançado",
+    "objetivo": "Usar o imperativo para ordens e o subjuntivo com ἵνα e ἐάν para propósito e condição.",
+    "destaque": "ἵνα πιστεύητε",
+    "translit": "hína pisteúēte",
+    "conceitos": [
+      [
+        "Imperativo: ordem e pedido",
+        "Presente: λῦε (solta, continua soltando), λύετε; aoristo: λῦσον, λύσατε (solta de uma vez). Terceira pessoa: λυέτω (que ele solte). Negação com μή: μὴ φοβοῦ (não temas, Lucas 1:30). O imperativo presente tende a ordem contínua; o aoristo, a ato definido — diferença fina, mas real em textos como «orai sem cessar» (προσεύχεσθε)."
+      ],
+      [
+        "Subjuntivo: propósito e possibilidade",
+        "O subjuntivo alonga a vogal temática (λύω → λύῃ) e aparece depois de ἵνα (para que), ἐάν (se), ὅταν (quando) e μή (para que não). ἵνα πιστεύητε (para que creiais, João 20:31). Também exorta na primeira pessoa do plural: ἀγαπῶμεν ἀλλήλους (amemo-nos uns aos outros)."
+      ]
+    ],
+    "exemplos": [
+      [
+        "μὴ φοβοῦ",
+        "mḕ phoboû",
+        "não temas"
+      ],
+      [
+        "προσεύχεσθε",
+        "proseúchesthe",
+        "orai (continuamente)"
+      ],
+      [
+        "ἵνα πιστεύητε",
+        "hína pisteúēte",
+        "para que creiais"
+      ],
+      [
+        "ἀγαπῶμεν",
+        "agapômen",
+        "amemos (exortação)"
+      ]
+    ],
+    "leitura": [
+      "Lucas 1:30",
+      "μὴ φοβοῦ, Μαριάμ",
+      "mḕ phoboû, Mariám",
+      "Não temas, Maria",
+      "Imperativo presente médio de φοβέομαι com μή: pare de temer, não temas."
+    ],
+    "dialogo": [
+      [
+        "Professor",
+        "Τί λέγει ὁ ἄγγελος τῇ Μαριάμ;",
+        "Tí légei ho ángelos tê Mariám?",
+        "O que o anjo diz a Maria?"
+      ],
+      [
+        "Aluno",
+        "Λέγει· Μὴ φοβοῦ, Μαριάμ.",
+        "Légei· Mḕ phoboû, Mariám.",
+        "Ele diz: Não temas, Maria."
+      ],
+      [
+        "Professor",
+        "Καὶ τί ποιῶμεν ἡμεῖς;",
+        "Kaì tí poiômen hēmeîs?",
+        "E o que devemos fazer nós?"
+      ],
+      [
+        "Aluno",
+        "Πιστεύωμεν καὶ ἀγαπῶμεν ἀλλήλους.",
+        "Pisteúōmen kaì agapômen allḗlous.",
+        "Creiamos e amemo-nos uns aos outros."
+      ]
+    ],
+    "resposta": {
+      "pergunta": "Momento Conversação — Exorte a turma: «Amemo-nos uns aos outros!»",
+      "opcoes": [
+        "Ἀγαπᾶτε ἀλλήλους.",
+        "Ἀγαπῶμεν ἀλλήλους.",
+        "Ἀγαπῶσιν ἀλλήλους."
+      ],
+      "certa": 1,
+      "explicacao": "Primeira pessoa do plural do subjuntivo exortativo: ἀγαπῶμεν."
+    },
+    "exercicio": {
+      "pergunta": "Depois de ἵνα (para que), o verbo vai para:",
+      "opcoes": [
+        "indicativo",
+        "subjuntivo",
+        "imperativo"
+      ],
+      "certa": 1,
+      "explicacao": "ἵνα de propósito pede subjuntivo: ἵνα πιστεύητε."
+    },
+    "revisao": "Imperativo ordena; subjuntivo propõe propósito e exortação. Na próxima aula, o infinitivo: «crer», «amar», «ser» como substantivo verbal."
+  },
+  {
+    "n": 20,
+    "titulo": "Infinitivo",
+    "nivel": "Avançado",
+    "objetivo": "Ler infinitivos presentes, aoristos e perfeitos e suas funções na frase.",
+    "destaque": "πιστεύειν",
+    "translit": "pisteúein",
+    "conceitos": [
+      [
+        "Formas do infinitivo",
+        "Presente ativo: λύειν (soltar), πιστεύειν (crer); médio/passivo: λύεσθαι. Aoristo ativo: λῦσαι, πιστεῦσαι; aoristo II: εἰπεῖν (dizer), ἐλθεῖν (vir). Perfeito: λελυκέναι. O infinitivo não tem pessoa nem número; carrega aspecto e voz. εἶναι é o infinitivo de εἰμί (ser)."
+      ],
+      [
+        "Funções",
+        "Depois de verbos de querer, poder e dever: θέλω πιστεύειν (quero crer), δύναμαι ἐλθεῖν (posso vir). Com artigo neutro vira substantivo: τὸ πιστεύειν (o crer), ἐν τῷ προσεύχεσθαι (ao orar). Com ὥστε indica resultado; com πρίν, «antes de»: πρὶν Ἀβραὰμ γενέσθαι (antes que Abraão existisse)."
+      ]
+    ],
+    "exemplos": [
+      [
+        "πιστεύειν",
+        "pisteúein",
+        "crer"
+      ],
+      [
+        "εἰπεῖν",
+        "eipeîn",
+        "dizer (aoristo II)"
+      ],
+      [
+        "εἶναι",
+        "eînai",
+        "ser"
+      ],
+      [
+        "τὸ ζῆν",
+        "tò zên",
+        "o viver"
+      ]
+    ],
+    "leitura": [
+      "Filipenses 1:21",
+      "ἐμοὶ γὰρ τὸ ζῆν Χριστὸς καὶ τὸ ἀποθανεῖν κέρδος",
+      "emoì gàr tò zên Christòs kaì tò apothaneîn kérdos",
+      "pois para mim o viver é Cristo, e o morrer é lucro",
+      "τὸ ζῆν e τὸ ἀποθανεῖν são infinitivos com artigo, funcionando como substantivos."
+    ],
+    "dialogo": [
+      [
+        "Professor",
+        "Τί θέλεις ποιεῖν;",
+        "Tí théleis poieîn?",
+        "O que você quer fazer?"
+      ],
+      [
+        "Aluno",
+        "Θέλω πιστεύειν καὶ ἀγαπᾶν.",
+        "Thélō pisteúein kaì agapân.",
+        "Quero crer e amar."
+      ],
+      [
+        "Professor",
+        "Δύνασαι προσεύχεσθαι;",
+        "Dýnasai proseúchesthai?",
+        "Você pode orar?"
+      ],
+      [
+        "Aluno",
+        "Δύναμαι προσεύχεσθαι ἐν τῷ πνεύματι.",
+        "Dýnamai proseúchesthai en tô pneúmati.",
+        "Posso orar no Espírito."
+      ]
+    ],
+    "resposta": {
+      "pergunta": "Momento Conversação — «Τί θέλεις ποιεῖν;» Responda com infinitivo:",
+      "opcoes": [
+        "Θέλω πιστεύω.",
+        "Θέλω πιστεύειν.",
+        "Θέλω πίστις."
+      ],
+      "certa": 1,
+      "explicacao": "Depois de θέλω vem infinitivo: θέλω πιστεύειν (quero crer)."
+    },
+    "exercicio": {
+      "pergunta": "Em τὸ ζῆν Χριστός, τὸ ζῆν funciona como:",
+      "opcoes": [
+        "verbo conjugado",
+        "substantivo (o viver)",
+        "advérbio"
+      ],
+      "certa": 1,
+      "explicacao": "Infinitivo com artigo neutro age como substantivo: o viver."
+    },
+    "revisao": "Infinitivo lido em todas as funções. Na próxima aula, o particípio I: o adjetivo verbal que enche as páginas do Novo Testamento."
+  },
+  {
+    "n": 21,
+    "titulo": "Particípio I",
+    "nivel": "Avançado",
+    "objetivo": "Reconhecer particípios presentes e aoristos e traduzi-los com concordância.",
+    "destaque": "ὁ πιστεύων",
+    "translit": "ho pisteúōn",
+    "conceitos": [
+      [
+        "Adjetivo verbal",
+        "O particípio é verbo e adjetivo ao mesmo tempo: tem tempo/aspecto e voz de verbo, mas concorda em gênero, número e caso como adjetivo. Presente ativo: λύων, λύουσα, λῦον (soltando); médio/passivo: λυόμενος, -η, -ον. Aoristo ativo: λύσας, λύσασα, λῦσαν; passivo: λυθείς, λυθεῖσα, λυθέν."
+      ],
+      [
+        "Usos principais",
+        "Com artigo, vira substantivo: ὁ πιστεύων (o que crê), οἱ ἀκούοντες (os que ouvem). Sem artigo, descreve circunstância: ἀκούσας ταῦτα (tendo ouvido isso), πορευόμενοι (enquanto iam). O particípio presente é simultâneo ao verbo principal; o aoristo, geralmente anterior."
+      ]
+    ],
+    "exemplos": [
+      [
+        "ὁ πιστεύων",
+        "ho pisteúōn",
+        "o que crê"
+      ],
+      [
+        "ἀκούσας",
+        "akoúsas",
+        "tendo ouvido"
+      ],
+      [
+        "λυθείς",
+        "lytheís",
+        "tendo sido solto"
+      ],
+      [
+        "οἱ μαθηταὶ πορευόμενοι",
+        "hoi mathētaì poreuómenoi",
+        "os discípulos, enquanto iam"
+      ]
+    ],
+    "leitura": [
+      "João 6:47",
+      "ὁ πιστεύων ἔχει ζωὴν αἰώνιον",
+      "ho pisteúōn échei zōḕn aiṓnion",
+      "quem crê tem a vida eterna",
+      "ὁ πιστεύων: particípio presente com artigo, sujeito da frase."
+    ],
+    "dialogo": [
+      [
+        "Professor",
+        "Τίς ἔχει ζωὴν αἰώνιον;",
+        "Tís échei zōḕn aiṓnion?",
+        "Quem tem a vida eterna?"
+      ],
+      [
+        "Aluno",
+        "Ὁ πιστεύων ἔχει ζωὴν αἰώνιον.",
+        "Ho pisteúōn échei zōḕn aiṓnion.",
+        "Quem crê tem a vida eterna."
+      ],
+      [
+        "Professor",
+        "Τί ἐποίησας ἀκούσας τὸν λόγον;",
+        "Tí epoíēsas akoúsas tòn lógon?",
+        "O que você fez ao ouvir a palavra?"
+      ],
+      [
+        "Aluno",
+        "Ἀκούσας τὸν λόγον ἐπίστευσα.",
+        "Akoúsas tòn lógon epísteusa.",
+        "Tendo ouvido a palavra, cri."
+      ]
+    ],
+    "resposta": {
+      "pergunta": "Momento Conversação — «Τίς ἔχει ζωὴν αἰώνιον;» Responda:",
+      "opcoes": [
+        "ὁ ἀκούσας",
+        "ὁ πιστεύων",
+        "ὁ λυθείς"
+      ],
+      "certa": 1,
+      "explicacao": "João 6:47: ὁ πιστεύων ἔχει ζωὴν αἰώνιον."
+    },
+    "exercicio": {
+      "pergunta": "O particípio aoristo ἀκούσας indica ação:",
+      "opcoes": [
+        "simultânea e contínua",
+        "anterior ao verbo principal",
+        "futura"
+      ],
+      "certa": 1,
+      "explicacao": "Particípio aoristo costuma ser anterior: tendo ouvido, depois cri."
+    },
+    "revisao": "Particípio I: forma e uso com e sem artigo. Na próxima aula, particípio II: genitivo absoluto e as construções que mais aparecem na narrativa."
+  },
+  {
+    "n": 22,
+    "titulo": "Particípio II e genitivo absoluto",
+    "nivel": "Avançado",
+    "objetivo": "Ler o genitivo absoluto e particípios circunstanciais de tempo, causa e concessão.",
+    "destaque": "ταῦτα εἰπόντος αὐτοῦ",
+    "translit": "taûta eipóntos autoû",
+    "conceitos": [
+      [
+        "Genitivo absoluto",
+        "Quando o particípio tem sujeito próprio, diferente do sujeito da oração principal, os dois vão para o genitivo: ταῦτα εἰπόντος αὐτοῦ (tendo ele dito isso), ἡμέρας γενομένης (chegando o dia). É a construção favorita dos Evangelhos para mudar de cena: «enquanto ele falava», «tendo chegado a tarde»."
+      ],
+      [
+        "Circunstâncias do particípio",
+        "Sem conjunção, o particípio pode indicar tempo (ἐλθὼν εἶδεν, ao chegar, viu), causa (γινώσκων ὅτι..., sabendo que...), meio, condição e concessão (καίπερ ὢν υἱός, embora sendo Filho, Hebreus 5:8). A tradução escolhe a relação que o contexto pede; o grego deixa a ligação aberta de propósito."
+      ]
+    ],
+    "exemplos": [
+      [
+        "ταῦτα εἰπόντος αὐτοῦ",
+        "taûta eipóntos autoû",
+        "tendo ele dito isso"
+      ],
+      [
+        "ὀψίας γενομένης",
+        "opsías genoménēs",
+        "chegando a tarde"
+      ],
+      [
+        "καίπερ ὢν υἱός",
+        "kaíper ṑn hyiós",
+        "embora sendo Filho"
+      ],
+      [
+        "γινώσκων",
+        "ginṓskōn",
+        "sabendo"
+      ]
+    ],
+    "leitura": [
+      "Mateus 14:15",
+      "ὀψίας δὲ γενομένης προσῆλθον αὐτῷ οἱ μαθηταί",
+      "opsías dè genoménēs prosêlthon autô hoi mathētaí",
+      "chegando a tarde, os discípulos se aproximaram dele",
+      "ὀψίας γενομένης é genitivo absoluto: sujeito próprio (a tarde) no genitivo com particípio."
+    ],
+    "dialogo": [
+      [
+        "Professor",
+        "Τί ἐγένετο ὀψίας γενομένης;",
+        "Tí egéneto opsías genoménēs?",
+        "O que aconteceu ao chegar a tarde?"
+      ],
+      [
+        "Aluno",
+        "Οἱ μαθηταὶ προσῆλθον τῷ Ἰησοῦ.",
+        "Hoi mathētaì prosêlthon tô Iēsou.",
+        "Os discípulos se aproximaram de Jesus."
+      ],
+      [
+        "Professor",
+        "Καὶ ταῦτα εἰπόντος αὐτοῦ, τί ἐποίησαν;",
+        "Kaì taûta eipóntos autoû, tí epoíēsan?",
+        "E, tendo ele dito isso, o que fizeram?"
+      ],
+      [
+        "Aluno",
+        "Ἐπίστευσαν τῷ λόγῳ αὐτοῦ.",
+        "Epísteusan tô lógō autoû.",
+        "Creram na palavra dele."
+      ]
+    ],
+    "resposta": {
+      "pergunta": "Momento Conversação — Complete o genitivo absoluto: «ὀψίας ___» (chegando a tarde).",
+      "opcoes": [
+        "γενομένη",
+        "γενομένης",
+        "γενομένην"
+      ],
+      "certa": 1,
+      "explicacao": "Sujeito e particípio no genitivo: ὀψίας γενομένης."
+    },
+    "exercicio": {
+      "pergunta": "O genitivo absoluto se reconhece porque:",
+      "opcoes": [
+        "o particípio concorda com o sujeito principal",
+        "tem sujeito próprio no genitivo, distinto do principal",
+        "usa artigo sempre"
+      ],
+      "certa": 1,
+      "explicacao": "Sujeito próprio no genitivo + particípio no genitivo = construção absoluta."
+    },
+    "revisao": "Particípios dominados, inclusive o genitivo absoluto. Na próxima aula, os verbos em -μι: δίδωμι, τίθημι, ἵστημι — pequenos, mas onipresentes."
+  },
+  {
+    "n": 23,
+    "titulo": "Verbos em -μι",
+    "nivel": "Professor",
+    "objetivo": "Conjugar os verbos atemáticos δίδωμι, τίθημι, ἵστημι e δείκνυμι nos tempos principais.",
+    "destaque": "δίδωμι",
+    "translit": "dídōmi",
+    "conceitos": [
+      [
+        "Atemáticos: sem vogal de ligação",
+        "Os verbos em -μι ligam a terminação direto ao tema, com reduplicação no presente: δίδωμι (dar), τίθημι (pôr), ἵστημι (pôr de pé), ἀφίημι (perdoar/deixar). δίδωμι faz δίδωμι, δίδως, δίδωσιν, δίδομεν, δίδοτε, διδόασιν. O aoristo é em -κα: ἔδωκα (dei), ἔθηκα (pus)."
+      ],
+      [
+        "Por que importam",
+        "São verbos de altíssima frequência e peso teológico: δίδωμι (Deus deu o Filho), ἀφίημι (perdoa-nos as dívidas), ἵστημι/ἀνίστημι (ressuscitar), δείκνυμι (mostrar). O infinitivo presente termina em -ναι: διδόναι, τιθέναι, ἱστάναι; o particípio, em -ς: διδούς, τιθείς, ἱστάς."
+      ]
+    ],
+    "exemplos": [
+      [
+        "δίδωμι",
+        "dídōmi",
+        "eu dou"
+      ],
+      [
+        "τίθημι",
+        "títhēmi",
+        "eu ponho"
+      ],
+      [
+        "ἵστημι",
+        "hístēmi",
+        "eu ponho de pé"
+      ],
+      [
+        "ἀφίημι",
+        "aphíēmi",
+        "eu perdoo, deixo"
+      ]
+    ],
+    "leitura": [
+      "João 3:16",
+      "τὸν υἱὸν τὸν μονογενῆ ἔδωκεν",
+      "tòn hyiòn tòn monogenê édōken",
+      "deu o seu Filho unigênito",
+      "ἔδωκεν é aoristo de δίδωμι: Deus deu, fato completo e decisivo."
+    ],
+    "dialogo": [
+      [
+        "Professor",
+        "Τί ἔδωκεν ὁ θεὸς τῷ κόσμῳ;",
+        "Tí édōken ho theòs tô kósmō?",
+        "O que Deus deu ao mundo?"
+      ],
+      [
+        "Aluno",
+        "Ἔδωκεν τὸν υἱὸν αὐτοῦ.",
+        "Édōken tòn hyiòn autoû.",
+        "Ele deu o seu Filho."
+      ],
+      [
+        "Professor",
+        "Καὶ τί δίδωσιν ἡμῖν ὁ Ἰησοῦς;",
+        "Kaì tí dídōsin hēmîn ho Iēsoûs?",
+        "E o que Jesus nos dá?"
+      ],
+      [
+        "Aluno",
+        "Δίδωσιν ἡμῖν ζωὴν αἰώνιον.",
+        "Dídōsin hēmîn zōḕn aiṓnion.",
+        "Ele nos dá a vida eterna."
+      ]
+    ],
+    "resposta": {
+      "pergunta": "Momento Conversação — «Τί ἔδωκεν ὁ θεός;» Responda no aoristo:",
+      "opcoes": [
+        "Δίδωσιν τὸν υἱόν.",
+        "Ἔδωκεν τὸν υἱόν.",
+        "Δώσει τὸν υἱόν."
+      ],
+      "certa": 1,
+      "explicacao": "ἔδωκεν é o aoristo de δίδωμι, como em João 3:16."
+    },
+    "exercicio": {
+      "pergunta": "O infinitivo presente de δίδωμι é:",
+      "opcoes": [
+        "δίδειν",
+        "διδόναι",
+        "δοῦναι"
+      ],
+      "certa": 1,
+      "explicacao": "Verbos em -μι fazem infinitivo em -ναι: διδόναι (δοῦναι é o aoristo)."
+    },
+    "revisao": "Verbos em -μι sob controle. Na última aula desta etapa, advérbios e partículas: as palavrinhas que dão tom, ligação e ênfase ao texto."
+  },
+  {
+    "n": 24,
+    "titulo": "Advérbios e partículas",
+    "nivel": "Professor",
+    "objetivo": "Ler advérbios e partículas como δέ, γάρ, οὖν, μέν e ἄν e perceber o fluxo do argumento.",
+    "destaque": "δέ, γάρ, οὖν",
+    "translit": "dé, gár, oûn",
+    "conceitos": [
+      [
+        "Partículas: o fluxo do texto",
+        "δέ marca desenvolvimento ou contraste suave («e, mas, ora») e nunca abre a frase; γάρ explica («pois, porque»); οὖν conclui («portanto, então»); μέν...δέ opõe dois lados («por um lado... por outro»); ἀλλά é o «mas» forte. Quem ignora as partículas lê frases soltas; quem as segue, lê o argumento de Paulo."
+      ],
+      [
+        "Advérbios essenciais",
+        "νῦν (agora), τότε (então), πάλιν (novamente), ἤδη (já), οὐκέτι (não mais), μᾶλλον (mais, antes), οὕτως (assim), πῶς (como?), ποῦ (onde?), σήμερον (hoje), αὔριον (amanhã). Negativas: οὐ nega fato no indicativo; μή nega vontade, ordem e hipótese. ἄν com subjuntivo marca indefinição: ὃς ἄν (todo aquele que)."
+      ]
+    ],
+    "exemplos": [
+      [
+        "δέ",
+        "dé",
+        "e, mas, ora (desenvolvimento)"
+      ],
+      [
+        "γάρ",
+        "gár",
+        "pois, porque"
+      ],
+      [
+        "οὖν",
+        "oûn",
+        "portanto, então"
+      ],
+      [
+        "νῦν",
+        "nŷn",
+        "agora"
+      ]
+    ],
+    "leitura": [
+      "Romanos 8:1",
+      "Οὐδὲν ἄρα νῦν κατάκριμα",
+      "Oudèn ára nŷn katákrima",
+      "Portanto, agora nenhuma condenação há",
+      "ἄρα conclui o argumento e νῦν marca o novo tempo: agora, em Cristo."
+    ],
+    "dialogo": [
+      [
+        "Professor",
+        "Τί οὖν λέγομεν;",
+        "Tí oûn légomen?",
+        "Que diremos, pois?"
+      ],
+      [
+        "Aluno",
+        "Λέγομεν ὅτι ὁ θεὸς ἀγάπη ἐστίν.",
+        "Légomen hóti ho theòs agápē estín.",
+        "Dizemos que Deus é amor."
+      ],
+      [
+        "Professor",
+        "Καὶ νῦν τί ποιοῦμεν;",
+        "Kaì nŷn tí poioûmen?",
+        "E agora, o que fazemos?"
+      ],
+      [
+        "Aluno",
+        "Νῦν πιστεύομεν καὶ ἀγαπῶμεν ἀλλήλους.",
+        "Nŷn pisteúomen kaì agapômen allḗlous.",
+        "Agora cremos e amamos uns aos outros."
+      ]
+    ],
+    "resposta": {
+      "pergunta": "Momento Conversação — Complete com a partícula de conclusão: «Τί ___ λέγομεν;» (Que diremos, pois?)",
+      "opcoes": [
+        "γάρ",
+        "οὖν",
+        "δέ"
+      ],
+      "certa": 1,
+      "explicacao": "οὖν tira a conclusão do argumento: τί οὖν λέγομεν; (Romanos 8:31)."
+    },
+    "exercicio": {
+      "pergunta": "Qual negativa acompanha o imperativo, como em μὴ φοβοῦ?",
+      "opcoes": [
+        "οὐ",
+        "μή",
+        "οὐδέ"
+      ],
+      "certa": 1,
+      "explicacao": "μή nega ordens e vontades; οὐ nega fatos no indicativo."
+    },
+    "revisao": "Você fechou as 24 aulas: alfabeto, casos, declinações, verbos, particípios e partículas. A próxima etapa aprofunda sintaxe e leitura corrida de textos inteiros do Novo Testamento."
+  }
+]
