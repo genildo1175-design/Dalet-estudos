@@ -1,0 +1,2354 @@
+[
+ {
+  "n": 25,
+  "titulo": "Sintaxe do verbo e ordem das palavras",
+  "nivel": "Intermediário",
+  "objetivo": "Reconhecer a ordem básica da frase hebraica e o papel do verbo na narrativa bíblica.",
+  "destaque": "וַיֹּאמֶר אֱלֹהִים",
+  "translit": "vayyōʾmer ʾĕlōhîm",
+  "conceitos": [
+   [
+    "A ordem mais comum: verbo, sujeito, objeto",
+    "Na prosa narrativa, o hebraico bíblico costuma colocar o verbo primeiro, depois o sujeito e depois o complemento: וַיֹּאמֶר אֱלֹהִים, 'e disse Deus'. Isso é diferente do português, que prefere sujeito antes do verbo. Quando você lê, procure primeiro o verbo: ele ancora a ação e muitas vezes já indica pessoa, número e gênero do sujeito."
+   ],
+   [
+    "Quando o sujeito vem antes, há ênfase ou contraste",
+    "Se um nome ou pronome aparece antes do verbo, geralmente não é acaso: pode marcar tema, contraste ou mudança de foco. Em Gênesis 1:2, וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ, 'e a terra era sem forma e vazia', a terra vem antes porque o narrador muda o foco de Deus para a terra. Pergunte sempre: por que o autor colocou esta palavra na frente?"
+   ],
+   [
+    "O wayyiqtol move a história",
+    "A forma וַיֹּאמֶר, com vav seguido de verbo no prefixo, é o motor da narrativa: 'e então disse', 'e aconteceu'. Uma sequência de wayyiqtol faz a história andar passo a passo. Já formas sem esse vav podem dar fundo, explicação ou circunstância. Distinguir primeiro plano e fundo muda a leitura de qualquer capítulo narrativo."
+   ]
+  ],
+  "exemplos": [
+   [
+    "וַיֹּאמֶר אֱלֹהִים יְהִי אוֹר",
+    "vayyōʾmer ʾĕlōhîm yĕhî ʾôr",
+    "E disse Deus: haja luz (Gn 1:3)"
+   ],
+   [
+    "בְּרֵאשִׁית בָּרָא אֱלֹהִים",
+    "bĕrēʾšît bārāʾ ʾĕlōhîm",
+    "No princípio criou Deus (Gn 1:1)"
+   ],
+   [
+    "וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ",
+    "wĕhāʾāreṣ hāyĕtâ tōhû wābōhû",
+    "E a terra era sem forma e vazia (Gn 1:2)"
+   ],
+   [
+    "אָנֹכִי יְהוָה אֱלֹהֶיךָ",
+    "ʾānōkî YHWH ʾĕlōheykā",
+    "Eu sou o SENHOR, teu Deus (Êx 20:2)"
+   ]
+  ],
+  "leitura": [
+   "Gênesis 1:3",
+   "וַיֹּאמֶר אֱלֹהִים יְהִי אוֹר וַיְהִי־אוֹר",
+   "vayyōʾmer ʾĕlōhîm yĕhî ʾôr vayhî-ʾôr",
+   "E disse Deus: haja luz. E houve luz.",
+   "Note os dois wayyiqtol: וַיֹּאמֶר (e disse) e וַיְהִי (e houve). A ordem divina e o cumprimento vêm colados, sem intervalo: a palavra de Deus realiza o que diz."
+  ],
+  "dialogo": [
+   [
+    "Professor",
+    "מַה הַסֵּדֶר בַּמִּשְׁפָּט הַזֶּה?",
+    "mâ hasēder bammišpāṭ hazzeh?",
+    "Qual é a ordem nesta frase?"
+   ],
+   [
+    "Aluno",
+    "הַפּוֹעַל בָּא רִאשׁוֹן, וְאַחֲרָיו הַנּוֹשֵׂא.",
+    "happōʿal bāʾ rîšôn, wĕʾaḥărāyw hannôsēʾ.",
+    "O verbo vem primeiro, e depois dele o sujeito."
+   ],
+   [
+    "Professor",
+    "טוֹב. וּמִי הַנּוֹשֵׂא בְּוַיֹּאמֶר אֱלֹהִים?",
+    "ṭôb. ûmî hannôsēʾ bĕvayyōʾmer ʾĕlōhîm?",
+    "Bom. E quem é o sujeito em 'e disse Deus'?"
+   ],
+   [
+    "Aluno",
+    "אֱלֹהִים הוּא הַנּוֹשֵׂא.",
+    "ʾĕlōhîm hûʾ hannôsēʾ.",
+    "Deus é o sujeito."
+   ]
+  ],
+  "resposta": {
+   "pergunta": "אֵיפֹה הַפּוֹעַל בַּמִּשְׁפָּט וַיֹּאמֶר אֱלֹהִים? (Onde está o verbo na frase?)",
+   "opcoes": [
+    "הַפּוֹעַל בָּא רִאשׁוֹן",
+    "הַפּוֹעַל בָּא בַּסּוֹף",
+    "אֵין פּוֹעַל בַּמִּשְׁפָּט"
+   ],
+   "certa": 0,
+   "explicacao": "וַיֹּאמֶר é o verbo e abre a frase, como é comum na narrativa hebraica."
+  },
+  "exercicio": {
+   "pergunta": "Em וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ (Gn 1:2), por que הָאָרֶץ vem antes do verbo?",
+   "opcoes": [
+    "Porque o narrador muda o foco para a terra",
+    "Porque hebraico nunca põe verbo primeiro",
+    "Porque הָאָרֶץ é o verbo"
+   ],
+   "certa": 0,
+   "explicacao": "Sujeito antes do verbo costuma marcar tema, contraste ou mudança de foco; aqui o foco passa para a terra."
+  },
+  "revisao": "Você aprendeu a ler a frase hebraica a partir do verbo, a reconhecer o wayyiqtol narrativo e a perceber ênfase quando algo vem antes do verbo. Na próxima aula, as partículas pequenas que negam, perguntam e ligam tudo isso."
+ },
+ {
+  "n": 26,
+  "titulo": "Partículas, negação e perguntas",
+  "nivel": "Intermediário",
+  "objetivo": "Usar as partículas de negação, pergunta e ligação que aparecem em quase todo versículo.",
+  "destaque": "לֹא תִרְצָח",
+  "translit": "lōʾ tirṣāḥ",
+  "conceitos": [
+   [
+    "לֹא e אַל: duas negações diferentes",
+    "לֹא nega fatos e mandamentos permanentes: לֹא תִרְצָח, 'não matarás' (Êx 20:13), é proibição absoluta. אַל nega pedidos e proibições imediatas, geralmente com jussivo: אַל־תִּירָא, 'não temas' (Gn 15:1). Trocar uma pela outra muda o tom: לֹא é lei; אַל é apelo dirigido a alguém numa situação concreta."
+   ],
+   [
+    "הֲ, מִי, מַה, אֵיפֹה: como perguntar",
+    "A partícula הֲ no início transforma a frase em pergunta de sim ou não: הֲשֹׁמֵר אָחִי אָנֹכִי, 'sou eu guardador do meu irmão?' (Gn 4:9). Para perguntas abertas usam-se מִי (quem), מַה (o quê), אֵיפֹה (onde), מָתַי (quando) e לָמָּה (por quê). Repare que a pergunta hebraica dispensa ponto de interrogação no texto antigo: quem pergunta é a partícula."
+   ],
+   [
+    "אֲשֶׁר, כִּי, הִנֵּה: as costuras do texto",
+    "אֲשֶׁר introduz oração relativa ('que, o qual'), כִּי pode ser 'porque', 'que' ou 'quando' conforme o contexto, e הִנֵּה ('eis que') chama a atenção para algo novo ou surpreendente. Essas palavrinhas são as costuras do texto: quem as domina para de traduzir palavra por palavra e começa a enxergar frases inteiras."
+   ]
+  ],
+  "exemplos": [
+   [
+    "לֹא תִרְצָח",
+    "lōʾ tirṣāḥ",
+    "Não matarás (Êx 20:13)"
+   ],
+   [
+    "אַל־תִּירָא אַבְרָם",
+    "ʾal-tîrāʾ ʾAbrām",
+    "Não temas, Abrão (Gn 15:1)"
+   ],
+   [
+    "הֲשֹׁמֵר אָחִי אָנֹכִי",
+    "hăšōmēr ʾāḥî ʾānōkî",
+    "Sou eu guardador do meu irmão? (Gn 4:9)"
+   ],
+   [
+    "אַיֶּכָּה",
+    "ʾayyekkāh",
+    "Onde estás? (Gn 3:9)"
+   ]
+  ],
+  "leitura": [
+   "Gênesis 3:9",
+   "וַיִּקְרָא יְהוָה אֱלֹהִים אֶל־הָאָדָם וַיֹּאמֶר לוֹ אַיֶּכָּה",
+   "vayyiqrāʾ YHWH ʾĕlōhîm ʾel-hāʾādām vayyōʾmer lô ʾayyekkāh",
+   "E chamou o SENHOR Deus ao homem e disse-lhe: Onde estás?",
+   "אַיֶּכָּה é אַיֵּה (onde) + sufixo 'tu': uma palavra só carrega a pergunta inteira. Deus não pergunta por ignorância, mas para chamar Adão a se apresentar."
+  ],
+  "dialogo": [
+   [
+    "Professor",
+    "הֲאַתָּה מֵבִין אֶת הַשְּׁאֵלָה?",
+    "hăʾattâ mēbîn ʾet haššĕʾēlâ?",
+    "Você entende a pergunta?"
+   ],
+   [
+    "Aluno",
+    "כֵּן, אֲנִי מֵבִין. הַהֵא שׁוֹאֶלֶת.",
+    "kēn, ʾănî mēbîn. hahēʾ šôʾelet.",
+    "Sim, entendo. O hê faz a pergunta."
+   ],
+   [
+    "Professor",
+    "וּמַה הַהֶבְדֵּל בֵּין לֹא וְאַל?",
+    "ûmâ hahebdēl bên lōʾ wĕʾal?",
+    "E qual é a diferença entre lōʾ e ʾal?"
+   ],
+   [
+    "Aluno",
+    "לֹא לְחֹק, וְאַל לְבַקָּשָׁה.",
+    "lōʾ lĕḥōq, wĕʾal lĕbaqqāšâ.",
+    "Lōʾ é para lei, e ʾal para pedido."
+   ]
+  ],
+  "resposta": {
+   "pergunta": "הֲאַתָּה לוֹמֵד עִבְרִית הַיּוֹם? (Você estuda hebraico hoje?)",
+   "opcoes": [
+    "כֵּן, אֲנִי לוֹמֵד עִבְרִית הַיּוֹם",
+    "לֹא, אֲנִי אוֹכֵל לֶחֶם",
+    "אֵיפֹה הַסֵּפֶר?"
+   ],
+   "certa": 0,
+   "explicacao": "A pergunta começa com הֲ e pede sim ou não; a primeira opção responde diretamente."
+  },
+  "exercicio": {
+   "pergunta": "Qual negação aparece em לֹא תִרְצָח (Êx 20:13) e o que ela indica?",
+   "opcoes": [
+    "לֹא, proibição permanente, como lei",
+    "אַל, pedido momentâneo",
+    "הֲ, pergunta"
+   ],
+   "certa": 0,
+   "explicacao": "Os Dez Mandamentos usam לֹא + imperfeito para proibições duradouras."
+  },
+  "revisao": "Partículas pequenas, efeito grande: לֹא e אַל negam de modos distintos, הֲ pergunta, e אֲשֶׁר, כִּי e הִנֵּה costuram as frases. Na próxima aula saímos da prosa e entramos na poesia, onde a ordem das palavras ganha ritmo."
+ },
+ {
+  "n": 27,
+  "titulo": "Poesia hebraica e paralelismo",
+  "nivel": "Intermediário",
+  "objetivo": "Ler os Salmos e os profetas percebendo o paralelismo, a alma da poesia hebraica.",
+  "destaque": "שָׁמַיִם מְסַפְּרִים כְּבוֹד־אֵל",
+  "translit": "šāmayim mĕsappĕrîm kĕbôd-ʾēl",
+  "conceitos": [
+   [
+    "Paralelismo: a segunda linha responde à primeira",
+    "A poesia hebraica não rima sons; ela rima ideias. Na forma mais comum, a segunda linha repete a primeira com outras palavras: 'Os céus declaram a glória de Deus, e o firmamento anuncia a obra das suas mãos' (Sl 19:1). Ler poesia é ouvir esse eco: o que a segunda linha acrescenta, esclarece ou intensifica em relação à primeira?"
+   ],
+   [
+    "Sinônimo, antítese e avanço",
+    "No paralelismo sinonímico, as linhas dizem o mesmo de outro jeito. No antitético, comum em Provérbios, a segunda linha contrasta: 'O filho sábio alegra o pai, mas o filho tolo é tristeza para a mãe' (Pv 10:1). No sintético ou de avanço, a segunda linha completa ou desenvolve a primeira. Identificar o tipo evita ler repetição onde há progresso de pensamento."
+   ],
+   [
+    "Imagens concretas e verbos enxutos",
+    "A poesia hebraica prefere imagens do corpo, da natureza e da guerra a conceitos abstratos: Deus é rocha, escudo, pastor. Também omite palavras que a prosa exigiria, como o verbo 'ser' e o artigo. Por isso um salmo pode parecer 'telegráfico': cada palavra carrega peso, e a tradução precisa respeitar a imagem antes de explicá-la."
+   ]
+  ],
+  "exemplos": [
+   [
+    "הַשָּׁמַיִם מְסַפְּרִים כְּבוֹד־אֵל",
+    "haššāmayim mĕsappĕrîm kĕbôd-ʾēl",
+    "Os céus declaram a glória de Deus (Sl 19:1)"
+   ],
+   [
+    "וּמַעֲשֵׂה יָדָיו מַגִּיד הָרָקִיעַ",
+    "ûmaʿăśēh yādāyw maggîd hārāqîaʿ",
+    "E o firmamento anuncia a obra das suas mãos (Sl 19:1)"
+   ],
+   [
+    "בֵּן חָכָם יְשַׂמַּח־אָב",
+    "bēn ḥākām yĕśammaḥ-ʾāb",
+    "O filho sábio alegra o pai (Pv 10:1)"
+   ],
+   [
+    "יְהוָה רֹעִי לֹא אֶחְסָר",
+    "YHWH rōʿî lōʾ ʾeḥsār",
+    "O SENHOR é o meu pastor; nada me faltará (Sl 23:1)"
+   ]
+  ],
+  "leitura": [
+   "Salmo 19:1",
+   "הַשָּׁמַיִם מְסַפְּרִים כְּבוֹד־אֵל וּמַעֲשֵׂה יָדָיו מַגִּיד הָרָקִיעַ",
+   "haššāmayim mĕsappĕrîm kĕbôd-ʾēl ûmaʿăśēh yādāyw maggîd hārāqîaʿ",
+   "Os céus declaram a glória de Deus, e o firmamento anuncia a obra das suas mãos.",
+   "Paralelismo sinonímico perfeito: céus/firmamento, declaram/anunciam, glória de Deus/obra das suas mãos. A segunda linha não repete à toa: aproxima Deus, de 'glória' para 'suas mãos'."
+  ],
+  "dialogo": [
+   [
+    "Professor",
+    "מַה עוֹשָׂה הַשּׁוּרָה הַשְּׁנִיָּה בַּמִּזְמוֹר?",
+    "mâ ʿôśâ haššûrâ haššĕnîyâ bammizmôr?",
+    "O que faz a segunda linha no salmo?"
+   ],
+   [
+    "Aluno",
+    "הִיא אוֹמֶרֶת אֶת הַדָּבָר בְּמִלִּים אֲחֵרוֹת.",
+    "hîʾ ʾômeret ʾet haddābār bĕmillîm ʾăḥērôt.",
+    "Ela diz a mesma coisa com outras palavras."
+   ],
+   [
+    "Professor",
+    "וּבְמִשְׁלֵי, מַה קּוֹרֶה לִפְעָמִים?",
+    "ûbĕmišlê, mâ qôreh lipʿāmîm?",
+    "E em Provérbios, o que acontece às vezes?"
+   ],
+   [
+    "Aluno",
+    "הַשּׁוּרָה הַשְּׁנִיָּה מְנַגֶּדֶת לָרִאשׁוֹנָה.",
+    "haššûrâ haššĕnîyâ mĕnaggedet lārîšônâ.",
+    "A segunda linha contrasta com a primeira."
+   ]
+  ],
+  "resposta": {
+   "pergunta": "אֵיךְ קוֹרְאִים שִׁירָה עִבְרִית? (Como se lê poesia hebraica?)",
+   "opcoes": [
+    "שׁוֹמְעִים אֶת הַהֵד בֵּין הַשּׁוּרוֹת",
+    "מְחַפְּשִׂים חֲרוּזִים בְּסוֹף הַשּׁוּרָה",
+    "קוֹרְאִים רַק אֶת הַשּׁוּרָה הָרִאשׁוֹנָה"
+   ],
+   "certa": 0,
+   "explicacao": "A poesia hebraica rima ideias: ouve-se o eco, o paralelismo, entre as linhas."
+  },
+  "exercicio": {
+   "pergunta": "Em Provérbios 10:1, filho sábio que alegra o pai × filho tolo que entristece a mãe é exemplo de:",
+   "opcoes": [
+    "Paralelismo antitético",
+    "Paralelismo sinonímico",
+    "Narrativa com wayyiqtol"
+   ],
+   "certa": 0,
+   "explicacao": "A segunda linha contrasta com a primeira: sábio/tolo, alegria/tristeza, pai/mãe."
+  },
+  "revisao": "Poesia hebraica é pensamento em eco: paralelismo sinonímico, antitético e de avanço, com imagens concretas. Com isso na mão, a próxima aula lê um salmo inteiro: o Salmo 1."
+ },
+ {
+  "n": 28,
+  "titulo": "Leitura guiada: Salmo 1",
+  "nivel": "Intermediário",
+  "objetivo": "Ler o Salmo 1 no original, palavra por palavra, entendendo a imagem dos dois caminhos.",
+  "destaque": "אַשְׁרֵי־הָאִישׁ",
+  "translit": "ʾašrê-hāʾîš",
+  "conceitos": [
+   [
+    "אַשְׁרֵי: 'feliz' é mais que sentimento",
+    "O salmo abre com אַשְׁרֵי־הָאִישׁ, 'feliz o homem'. אַשְׁרֵי não descreve uma emoção passageira, mas uma condição de vida abençoada e aprovada. É a mesma palavra das bem-aventuranças: quem vive assim está no caminho certo, ainda que passe por dificuldade. A forma é plural construto: literalmente, 'felicidades de...', como se a bênção fosse múltipla."
+   ],
+   [
+    "Três verbos, três degraus: andar, deter-se, assentar-se",
+    "O versículo 1 usa três verbos em progressão: לֹא הָלַךְ (não andou), לֹא עָמָד (não se deteve), לֹא יָשָׁב (não se assentou). E três companhias: ímpios, pecadores, escarnecedores. A poesia mostra a queda como processo: primeiro passa junto, depois para, por fim senta e pertence. O justo se define primeiro pelo que recusa."
+   ],
+   [
+    "A árvore plantada e a palha ao vento",
+    "O justo é כְּעֵץ שָׁתוּל, 'como árvore plantada' junto a correntes de água: plantada, não nascida ao acaso; regada sempre, frutífera no tempo certo. O ímpio é כַּמֹּץ, 'como a palha' que o vento espalha: sem raiz, sem peso, sem permanência. Todo o salmo cabe nesse contraste de imagens, típico da sabedoria hebraica."
+   ]
+  ],
+  "exemplos": [
+   [
+    "אַשְׁרֵי־הָאִישׁ אֲשֶׁר לֹא הָלַךְ",
+    "ʾašrê-hāʾîš ʾăšer lōʾ hālak",
+    "Feliz o homem que não anda (Sl 1:1)"
+   ],
+   [
+    "כִּי אִם בְּתוֹרַת יְהוָה חֶפְצוֹ",
+    "kî ʾim bĕtôrat YHWH ḥepṣô",
+    "Antes, na lei do SENHOR está o seu prazer (Sl 1:2)"
+   ],
+   [
+    "וְהָיָה כְּעֵץ שָׁתוּל עַל־פַּלְגֵי מָיִם",
+    "wĕhāyâ kĕʿēṣ šātûl ʿal-palgê māyim",
+    "E será como árvore plantada junto a correntes de água (Sl 1:3)"
+   ],
+   [
+    "לֹא־כֵן הָרְשָׁעִים כִּי אִם־כַּמֹּץ",
+    "lōʾ-kēn hārĕšāʿîm kî ʾim-kammōṣ",
+    "Não assim os ímpios; antes são como a palha (Sl 1:4)"
+   ]
+  ],
+  "leitura": [
+   "Salmo 1:2",
+   "כִּי אִם בְּתוֹרַת יְהוָה חֶפְצוֹ וּבְתוֹרָתוֹ יֶהְגֶּה יוֹמָם וָלָיְלָה",
+   "kî ʾim bĕtôrat YHWH ḥepṣô ûbĕtôrātô yehgeh yômām wālāylâ",
+   "Antes, na lei do SENHOR está o seu prazer, e na sua lei medita de dia e de noite.",
+   "יֶהְגֶּה, 'medita', também significa murmurar, recitar em voz baixa: meditar, aqui, é repetir a Palavra com a boca, dia e noite, até ela morar dentro."
+  ],
+  "dialogo": [
+   [
+    "Professor",
+    "מִי הוּא הָאִישׁ הַמְאֻשָּׁר בַּמִּזְמוֹר?",
+    "mî hûʾ hāʾîš hamĕʾuššār bammizmôr?",
+    "Quem é o homem feliz no salmo?"
+   ],
+   [
+    "Aluno",
+    "הָאִישׁ אֲשֶׁר חֶפְצוֹ בְּתוֹרַת יְהוָה.",
+    "hāʾîš ʾăšer ḥepṣô bĕtôrat YHWH.",
+    "O homem cujo prazer está na lei do SENHOR."
+   ],
+   [
+    "Professor",
+    "וּלְמַה הוּא דּוֹמֶה?",
+    "ûlĕmâ hûʾ dômeh?",
+    "E a que ele se parece?"
+   ],
+   [
+    "Aluno",
+    "לְעֵץ שָׁתוּל עַל־פַּלְגֵי מָיִם.",
+    "lĕʿēṣ šātûl ʿal-palgê māyim.",
+    "A uma árvore plantada junto a correntes de água."
+   ]
+  ],
+  "resposta": {
+   "pergunta": "בַּמֶּה הוֹגֶה הַצַּדִּיק יוֹמָם וָלָיְלָה? (Em que medita o justo dia e noite?)",
+   "opcoes": [
+    "בְּתוֹרַת יְהוָה",
+    "בְּדֶרֶךְ הָרְשָׁעִים",
+    "בַּמֹּץ אֲשֶׁר־תִּדְּפֶנּוּ רוּחַ"
+   ],
+   "certa": 0,
+   "explicacao": "Salmo 1:2: na lei do SENHOR está o seu prazer, e nela medita dia e noite."
+  },
+  "exercicio": {
+   "pergunta": "A sequência andar, deter-se, assentar-se (Sl 1:1) mostra:",
+   "opcoes": [
+    "Uma progressão: passar junto, parar e por fim pertencer",
+    "Três sinônimos sem diferença",
+    "Três tipos de oração"
+   ],
+   "certa": 0,
+   "explicacao": "Os três verbos e as três companhias descrevem envolvimento crescente com o mal."
+  },
+  "revisao": "Você leu o Salmo 1 no original: אַשְׁרֵי, os três degraus, a árvore e a palha. Na próxima aula, o texto mais famoso da Bíblia: Gênesis 1."
+ },
+ {
+  "n": 29,
+  "titulo": "Leitura guiada: Gênesis 1",
+  "nivel": "Intermediário",
+  "objetivo": "Ler Gênesis 1 percebendo estrutura, repetições e o vocabulário da criação.",
+  "destaque": "בְּרֵאשִׁית בָּרָא אֱלֹהִים",
+  "translit": "bĕrēʾšît bārāʾ ʾĕlōhîm",
+  "conceitos": [
+   [
+    "בְּרֵאשִׁית e בָּרָא: o começo e o criar",
+    "בְּרֵאשִׁית é 'no princípio', da raiz de רֹאשׁ, cabeça: o início é a 'cabeça' do tempo. בָּרָא, 'criou', no qal tem sempre Deus como sujeito no Antigo Testamento: criar assim, do nada e com autoridade, só Deus faz. A primeira frase já coloca Deus como sujeito absoluto da história."
+   ],
+   [
+    "A estrutura dos dias: palavra, cumprimento, aprovação",
+    "Cada dia segue um molde: וַיֹּאמֶר אֱלֹהִים (e disse Deus), o cumprimento וַיְהִי־כֵן (e assim foi), a aprovação וַיַּרְא אֱלֹהִים כִּי־טוֹב (e viu Deus que era bom) e o fecho וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר (e houve tarde e manhã). Reconhecer o molde transforma um capítulo longo em leitura guiada: você sabe onde está em cada versículo."
+   ],
+   [
+    "צֶלֶם אֱלֹהִים: imagem de Deus",
+    "Em Gênesis 1:26-27, o homem é feito בְּצַלְמֵנוּ כִּדְמוּתֵנוּ, 'à nossa imagem, conforme a nossa semelhança'. צֶלֶם é imagem, representação visível; דְּמוּת é semelhança. O texto repete בָּרָא três vezes no versículo 27, marcando o ser humano, homem e mulher, como o ápice da criação."
+   ]
+  ],
+  "exemplos": [
+   [
+    "בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ",
+    "bĕrēʾšît bārāʾ ʾĕlōhîm ʾēt haššāmayim wĕʾēt hāʾāreṣ",
+    "No princípio criou Deus os céus e a terra (Gn 1:1)"
+   ],
+   [
+    "וְרוּחַ אֱלֹהִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם",
+    "wĕrûaḥ ʾĕlōhîm mĕraḥepet ʿal-pĕnê hammāyim",
+    "E o Espírito de Deus pairava sobre a face das águas (Gn 1:2)"
+   ],
+   [
+    "וַיַּרְא אֱלֹהִים אֶת־הָאוֹר כִּי־טוֹב",
+    "vayyarʾ ʾĕlōhîm ʾet-hāʾôr kî-ṭôb",
+    "E viu Deus que a luz era boa (Gn 1:4)"
+   ],
+   [
+    "נַעֲשֶׂה אָדָם בְּצַלְמֵנוּ כִּדְמוּתֵנוּ",
+    "naʿăśeh ʾādām bĕṣalmēnû kidmûtēnû",
+    "Façamos o homem à nossa imagem, conforme a nossa semelhança (Gn 1:26)"
+   ]
+  ],
+  "leitura": [
+   "Gênesis 1:27",
+   "וַיִּבְרָא אֱלֹהִים אֶת־הָאָדָם בְּצַלְמוֹ בְּצֶלֶם אֱלֹהִים בָּרָא אֹתוֹ זָכָר וּנְקֵבָה בָּרָא אֹתָם",
+   "vayyibrāʾ ʾĕlōhîm ʾet-hāʾādām bĕṣalmô bĕṣelem ʾĕlōhîm bārāʾ ʾōtô zākār ûnĕqēbâ bārāʾ ʾōtām",
+   "E criou Deus o homem à sua imagem; à imagem de Deus o criou; homem e mulher os criou.",
+   "Três vezes בָּרָא num versículo só, e a estrutura em paralelismo: o texto canta a criação do homem como poema dentro da narrativa."
+  ],
+  "dialogo": [
+   [
+    "Professor",
+    "מַה בָּרָא אֱלֹהִים בַּהַתְחָלָה?",
+    "mâ bārāʾ ʾĕlōhîm bahatḥālāh?",
+    "O que Deus criou no princípio?"
+   ],
+   [
+    "Aluno",
+    "אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ.",
+    "ʾēt haššāmayim wĕʾēt hāʾāreṣ.",
+    "Os céus e a terra."
+   ],
+   [
+    "Professor",
+    "וּמַה אָמַר אֱלֹהִים עַל הָאוֹר?",
+    "ûmâ ʾāmar ʾĕlōhîm ʿal hāʾôr?",
+    "E o que Deus disse sobre a luz?"
+   ],
+   [
+    "Aluno",
+    "כִּי־טוֹב הָאוֹר.",
+    "kî-ṭôb hāʾôr.",
+    "Que a luz era boa."
+   ]
+  ],
+  "resposta": {
+   "pergunta": "מִי בָּרָא אֶת הָאָדָם? (Quem criou o homem?)",
+   "opcoes": [
+    "אֱלֹהִים בָּרָא אֶת הָאָדָם",
+    "הָאָדָם בָּרָא אֶת עַצְמוֹ",
+    "הָאָרֶץ בָּרְאָה אֶת הָאָדָם"
+   ],
+   "certa": 0,
+   "explicacao": "Gênesis 1:27 repete três vezes que Deus criou o homem, à sua imagem."
+  },
+  "exercicio": {
+   "pergunta": "O molde repetido de cada dia da criação inclui:",
+   "opcoes": [
+    "Disse Deus, e assim foi, viu que era bom, tarde e manhã",
+    "Pergunta, resposta e silêncio",
+    "Sonho, interpretação e cumprimento"
+   ],
+   "certa": 0,
+   "explicacao": "A repetição estruturada é a marca literária de Gênesis 1."
+  },
+  "revisao": "Gênesis 1 lido com estrutura: בְּרֵאשִׁית, בָּרָא, o molde dos dias e a imagem de Deus. Na próxima aula, a voz de Deus no Sinai: Êxodo 20."
+ },
+ {
+  "n": 30,
+  "titulo": "Leitura guiada: Êxodo 20",
+  "nivel": "Intermediário",
+  "objetivo": "Ler os Dez Mandamentos no original, entendendo a forma das ordens e proibições.",
+  "destaque": "אָנֹכִי יְהוָה אֱלֹהֶיךָ",
+  "translit": "ʾānōkî YHWH ʾĕlōheykā",
+  "conceitos": [
+   [
+    "A lei começa com graça, não com ordem",
+    "Antes de qualquer mandamento, Deus se apresenta: אָנֹכִי יְהוָה אֱלֹהֶיךָ אֲשֶׁר הוֹצֵאתִיךָ מֵאֶרֶץ מִצְרַיִם, 'Eu sou o SENHOR teu Deus, que te tirei da terra do Egito' (Êx 20:2). A obediência responde à libertação já feita. Quem lê só as proibições perde a moldura: primeiro Deus salva, depois ensina como viver livre."
+   ],
+   [
+    "לֹא + imperfeito: a forma da proibição",
+    "As proibições usam לֹא com verbo no imperfeito, segunda pessoa: לֹא תִרְצָח, לֹא תִנְאָף, לֹא תִגְנֹב. Não é futuro ('não matarás' como previsão), mas ordem permanente. Já os mandamentos positivos usam imperativo ou infinitivo absoluto: זָכוֹר, 'lembra-te' do sábado (Êx 20:8); כַּבֵּד, 'honra' pai e mãe (Êx 20:12)."
+   ],
+   [
+    "קָדוֹשׁ e שַׁבָּת: separar para Deus",
+    "O sábado é לְקַדְּשׁוֹ, 'para santificá-lo': קדשׁ é separar, consagrar. שַׁבָּת vem de שָׁבַת, cessar, descansar. O mandamento não manda apenas parar de trabalhar; manda separar um tempo como santo, lembrando que Deus descansou e que Israel foi escravo e foi libertado."
+   ]
+  ],
+  "exemplos": [
+   [
+    "אָנֹכִי יְהוָה אֱלֹהֶיךָ",
+    "ʾānōkî YHWH ʾĕlōheykā",
+    "Eu sou o SENHOR teu Deus (Êx 20:2)"
+   ],
+   [
+    "לֹא יִהְיֶה־לְךָ אֱלֹהִים אֲחֵרִים",
+    "lōʾ yihyeh-lĕkā ʾĕlōhîm ʾăḥērîm",
+    "Não terás outros deuses (Êx 20:3)"
+   ],
+   [
+    "זָכוֹר אֶת־יוֹם הַשַּׁבָּת לְקַדְּשׁוֹ",
+    "zākôr ʾet-yôm haššabbāt lĕqaddĕšô",
+    "Lembra-te do dia de sábado, para o santificar (Êx 20:8)"
+   ],
+   [
+    "כַּבֵּד אֶת־אָבִיךָ וְאֶת־אִמֶּךָ",
+    "kabbēd ʾet-ʾābîkā wĕʾet-ʾimmekā",
+    "Honra a teu pai e a tua mãe (Êx 20:12)"
+   ]
+  ],
+  "leitura": [
+   "Êxodo 20:2",
+   "אָנֹכִי יְהוָה אֱלֹהֶיךָ אֲשֶׁר הוֹצֵאתִיךָ מֵאֶרֶץ מִצְרַיִם מִבֵּית עֲבָדִים",
+   "ʾānōkî YHWH ʾĕlōheykā ʾăšer hôṣēʾtîkā mēʾereṣ Miṣrayim mibbêt ʿăbādîm",
+   "Eu sou o SENHOR teu Deus, que te tirei da terra do Egito, da casa da servidão.",
+   "הוֹצֵאתִיךָ é hifil de יצא: 'fiz sair a ti'. Deus não diz 'que te darei' se obedeceres; diz 'que te tirei': a libertação já aconteceu."
+  ],
+  "dialogo": [
+   [
+    "Professor",
+    "מַה אָמַר יְהוָה בַּהַתְחָלָה?",
+    "mâ ʾāmar YHWH bahatḥālāh?",
+    "O que disse o SENHOR no começo?"
+   ],
+   [
+    "Aluno",
+    "אָנֹכִי יְהוָה אֱלֹהֶיךָ.",
+    "ʾānōkî YHWH ʾĕlōheykā.",
+    "Eu sou o SENHOR teu Deus."
+   ],
+   [
+    "Professor",
+    "וּמֵאַיִן הוֹצִיא אֶת יִשְׂרָאֵל?",
+    "ûmēʾayin hôṣîʾ ʾet Yiśrāʾēl?",
+    "E de onde ele tirou Israel?"
+   ],
+   [
+    "Aluno",
+    "מֵאֶרֶץ מִצְרַיִם, מִבֵּית עֲבָדִים.",
+    "mēʾereṣ Miṣrayim, mibbêt ʿăbādîm.",
+    "Da terra do Egito, da casa da servidão."
+   ]
+  ],
+  "resposta": {
+   "pergunta": "מַה צִוָּה יְהוָה עַל יוֹם הַשַּׁבָּת? (O que o SENHOR ordenou sobre o sábado?)",
+   "opcoes": [
+    "זָכוֹר אֶת־יוֹם הַשַּׁבָּת לְקַדְּשׁוֹ",
+    "לֹא תִזְכֹּר אֶת הַשַּׁבָּת",
+    "עֲבֹד בַּשַּׁבָּת כְּבַחֹל"
+   ],
+   "certa": 0,
+   "explicacao": "Êxodo 20:8: lembra-te do dia de sábado, para o santificar."
+  },
+  "exercicio": {
+   "pergunta": "לֹא תִגְנֹב (Êx 20:15) é gramaticalmente:",
+   "opcoes": [
+    "לֹא + imperfeito, proibição permanente",
+    "Imperativo positivo",
+    "Pergunta com הֲ"
+   ],
+   "certa": 0,
+   "explicacao": "É a forma clássica das proibições do Decálogo: 'não furtarás'."
+  },
+  "revisao": "Êxodo 20 lido na moldura certa: Deus liberta, depois ordena; proibições com לֹא, ordens com imperativo. Na próxima aula, um dos textos mais profundos do Antigo Testamento: Isaías 53."
+ },
+ {
+  "n": 31,
+  "titulo": "Leitura guiada: Isaías 53",
+  "nivel": "Avançado",
+  "objetivo": "Ler o cântico do Servo sofredor no original, percebendo vocabulário e estrutura.",
+  "destaque": "וַיהוָה הִפְגִּיעַ בּוֹ אֵת עֲוֹן כֻּלָּנוּ",
+  "translit": "waYHWH hipgîaʿ bô ʾēt ʿăwôn kullānû",
+  "conceitos": [
+   [
+    "O Servo: עֶבֶד יְהוָה",
+    "Isaías 53 é o quarto cântico do Servo (עֶבֶד). O capítulo descreve alguém desprezado, נִבְזֶה, e rejeitado, חֲדַל אִישִׁים, mas que carrega as dores dos outros. O contraste é o coração do poema: 'nós o estimamos por aflito', mas 'ele foi ferido pelas nossas transgressões'. Ler no original mostra como os pronomes alternam: ele, nós, nossas."
+   ],
+   [
+    "סָבַל, נָשָׂא, חָלָה: carregar e sofrer",
+    "O vocabulário do sofrimento substitutivo é preciso: נָשָׂא é carregar, levantar peso; סָבַל é suportar carga; מְחֹלָל é traspassado, perfurado. Em Isaías 53:5, וְהוּא מְחֹלָל מִפְּשָׁעֵנוּ, 'ele foi traspassado pelas nossas transgressões': a preposição מִן indica causa. Não é sofrimento genérico; é sofrimento por causa e em lugar de outros."
+   ],
+   [
+    "כַּשֶּׂה לַטֶּבַח יוּבָל: o cordeiro silencioso",
+    "Isaías 53:7 compara o Servo a שֶׂה, cordeiro levado ao matadouro, e a רָחֵל, ovelha muda diante dos tosquiadores: וְלֹא יִפְתַּח־פִּיו, 'e não abriu a sua boca', repetido duas vezes. A repetição é paralelismo e também teologia: o silêncio do Servo é voluntário, não impotência."
+   ]
+  ],
+  "exemplos": [
+   [
+    "נִבְזֶה וַחֲדַל אִישִׁים אִישׁ מַכְאֹבוֹת",
+    "nibzeh waḥădal ʾîšîm ʾîš makʾōbôt",
+    "Desprezado e rejeitado pelos homens, homem de dores (Is 53:3)"
+   ],
+   [
+    "אָכֵן חֳלָיֵנוּ הוּא נָשָׂא",
+    "ʾākēn ḥŏlāyēnû hûʾ nāśāʾ",
+    "Verdadeiramente ele tomou sobre si as nossas enfermidades (Is 53:4)"
+   ],
+   [
+    "וְהוּא מְחֹלָל מִפְּשָׁעֵנוּ מְדֻכָּא מֵעֲוֹנֹתֵינוּ",
+    "wĕhûʾ mĕḥōlāl mippešāʿēnû mĕdukkāʾ mēʿăwōnōtêynû",
+    "Ele foi traspassado pelas nossas transgressões, moído pelas nossas iniquidades (Is 53:5)"
+   ],
+   [
+    "כַּשֶּׂה לַטֶּבַח יוּבָל",
+    "kaśśeh laṭṭebaḥ yûbāl",
+    "Como cordeiro foi levado ao matadouro (Is 53:7)"
+   ]
+  ],
+  "leitura": [
+   "Isaías 53:6",
+   "כֻּלָּנוּ כַּצֹּאן תָּעִינוּ אִישׁ לְדַרְכּוֹ פָּנִינוּ וַיהוָה הִפְגִּיעַ בּוֹ אֵת עֲוֹן כֻּלָּנוּ",
+   "kullānû kaṣṣōʾn tāʿînû ʾîš lĕdarkô pānînû waYHWH hipgîaʿ bô ʾēt ʿăwôn kullānû",
+   "Todos nós andávamos desgarrados como ovelhas; cada um se desviava pelo seu caminho; mas o SENHOR fez cair sobre ele a iniquidade de nós todos.",
+   "הִפְגִּיעַ é hifil de פגע: 'fez encontrar, fez cair sobre'. Deus é o sujeito ativo: a iniquidade de todos encontra o Servo por ação do próprio SENHOR."
+  ],
+  "dialogo": [
+   [
+    "Professor",
+    "מִי סָבַל אֶת חֳלָיֵנוּ בִּישַׁעְיָהוּ?",
+    "mî sābal ʾet ḥŏlāyēnû bîšaʿyāhû?",
+    "Quem suportou as nossas enfermidades em Isaías?"
+   ],
+   [
+    "Aluno",
+    "הָעֶבֶד סָבַל אוֹתָם.",
+    "hāʿebed sābal ʾôtām.",
+    "O Servo as suportou."
+   ],
+   [
+    "Professor",
+    "וּלְמַה הוּא דּוֹמֶה בַּפָּסוּק הַשְּׁבִיעִי?",
+    "ûlĕmâ hûʾ dômeh bappāsûq haššĕbîʿî?",
+    "E a que ele se parece no versículo sete?"
+   ],
+   [
+    "Aluno",
+    "לְשֶׂה הוּבָל לַטֶּבַח, וְלֹא פָּתַח פִּיו.",
+    "lĕśeh hûbāl laṭṭebaḥ, wĕlōʾ pātaḥ pîw.",
+    "A um cordeiro levado ao matadouro, e não abriu a boca."
+   ]
+  ],
+  "resposta": {
+   "pergunta": "לָמָּה נִפְגַּע הָעֶבֶד? (Por que o Servo foi ferido?)",
+   "opcoes": [
+    "מִפְּשָׁעֵנוּ וּמֵעֲוֹנֹתֵינוּ",
+    "כִּי הוּא חָטָא",
+    "בְּלִי סִבָּה"
+   ],
+   "certa": 0,
+   "explicacao": "Isaías 53:5: pelas nossas transgressões e iniquidades, não pelas dele."
+  },
+  "exercicio": {
+   "pergunta": "Em וַיהוָה הִפְגִּיעַ בּוֹ (Is 53:6), o sujeito da ação é:",
+   "opcoes": [
+    "O SENHOR, que fez cair sobre ele a iniquidade de todos",
+    "As ovelhas desgarradas",
+    "O matadouro"
+   ],
+   "certa": 0,
+   "explicacao": "הִפְגִּיעַ é hifil: Deus faz a iniquidade encontrar o Servo."
+  },
+  "revisao": "Isaías 53 no original: o Servo desprezado que carrega, em silêncio, a iniquidade de todos. Na próxima aula mudamos de tom: a fidelidade de Rute, em Rute 1."
+ },
+ {
+  "n": 32,
+  "titulo": "Leitura guiada: Rute 1",
+  "nivel": "Avançado",
+  "objetivo": "Ler Rute 1 percebendo diálogo, hesed e a declaração de fidelidade de Rute.",
+  "destaque": "עַמֵּךְ עַמִּי וֵאלֹהַיִךְ אֱלֹהָי",
+  "translit": "ʿammēk ʿammî wēʾlōhayik ʾĕlōhāy",
+  "conceitos": [
+   [
+    "חֶסֶד: a palavra-chave de Rute",
+    "חֶסֶד é amor leal, fidelidade que age: bondade comprometida dentro de uma relação. Noemi pede que o SENHOR faça חֶסֶד com as noras como elas fizeram com os mortos e com ela (Rt 1:8). Todo o livro mostra חֶסֶד humano e divino se encontrando: Rute com Noemi, Boaz com Rute, Deus com Israel."
+   ],
+   [
+    "O diálogo carrega a história",
+    "Rute 1 é quase todo diálogo: Noemi insiste para as noras voltarem, Orfa volta, Rute fica. O hebraico marca a decisão com verbos de movimento: שׁוּב (voltar), הָלַךְ (ir), דָּבַק (apegar-se, Rt 1:14). דָּבַק é o mesmo verbo de Gênesis 2:24, 'apegar-se-á à sua mulher': Rute se apega a Noemi com força de aliança."
+   ],
+   [
+    "A declaração de Rute: poesia dentro da prosa",
+    "Rute 1:16-17 é poesia em paralelismo: 'aonde quer que fores, irei; onde pousares, pousarei; o teu povo é o meu povo, o teu Deus é o meu Deus'. Cada linha amarra um destino: caminho, morada, povo, Deus, morte e sepultura. É juramento, com fórmula de maldição sobre si mesma: כֹּה יַעֲשֶׂה יְהוָה לִי, 'assim me faça o SENHOR'."
+   ]
+  ],
+  "exemplos": [
+   [
+    "וַתִּדְבַּק רוּת בָּהּ",
+    "wattidbaq Rût bāh",
+    "Mas Rute se apegou a ela (Rt 1:14)"
+   ],
+   [
+    "אַל־תִּפְגְּעִי־בִי לְעָזְבֵךְ",
+    "ʾal-tipgĕʿî-bî lĕʿozbēk",
+    "Não me instes para que te deixe (Rt 1:16)"
+   ],
+   [
+    "כִּי אֶל־אֲשֶׁר תֵּלְכִי אֵלֵךְ",
+    "kî ʾel-ʾăšer tēlkî ʾēlēk",
+    "Porque aonde quer que fores, irei eu (Rt 1:16)"
+   ],
+   [
+    "עַמֵּךְ עַמִּי וֵאלֹהַיִךְ אֱלֹהָי",
+    "ʿammēk ʿammî wēʾlōhayik ʾĕlōhāy",
+    "O teu povo é o meu povo, o teu Deus é o meu Deus (Rt 1:16)"
+   ]
+  ],
+  "leitura": [
+   "Rute 1:16",
+   "אַל־תִּפְגְּעִי־בִי לְעָזְבֵךְ לָשׁוּב מֵאַחֲרָיִךְ כִּי אֶל־אֲשֶׁר תֵּלְכִי אֵלֵךְ וּבַאֲשֶׁר תָּלִינִי אָלִין עַמֵּךְ עַמִּי וֵאלֹהַיִךְ אֱלֹהָי",
+   "ʾal-tipgĕʿî-bî lĕʿozbēk lāšûb mēʾaḥărāyik kî ʾel-ʾăšer tēlkî ʾēlēk ûbaʾăšer tālînî ʾālîn ʿammēk ʿammî wēʾlōhayik ʾĕlōhāy",
+   "Não me instes para que te deixe e volte de seguir-te; porque aonde quer que fores, irei; onde pousares, pousarei; o teu povo é o meu povo, o teu Deus é o meu Deus.",
+   "Note os pares de verbos: תֵּלְכִי/אֵלֵךְ (fores/irei), תָּלִינִי/אָלִין (pousares/pousarei). Rute conjuga o futuro dela a partir do futuro de Noemi."
+  ],
+  "dialogo": [
+   [
+    "Professor",
+    "מִי נִשְׁאֲרָה עִם נָעֳמִי?",
+    "mî nišʾărâ ʿim Nāʿŏmî?",
+    "Quem ficou com Noemi?"
+   ],
+   [
+    "Aluno",
+    "רוּת נִשְׁאֲרָה וְדָבְקָה בָּהּ.",
+    "Rût nišʾărâ wĕdābĕqâ bāh.",
+    "Rute ficou e se apegou a ela."
+   ],
+   [
+    "Professor",
+    "וּמַה אָמְרָה רוּת לְנָעֳמִי?",
+    "ûmâ ʾāmĕrâ Rût lĕNāʿŏmî?",
+    "E o que Rute disse a Noemi?"
+   ],
+   [
+    "Aluno",
+    "עַמֵּךְ עַמִּי וֵאלֹהַיִךְ אֱלֹהָי.",
+    "ʿammēk ʿammî wēʾlōhayik ʾĕlōhāy.",
+    "O teu povo é o meu povo, o teu Deus é o meu Deus."
+   ]
+  ],
+  "resposta": {
+   "pergunta": "מַה עָשְׂתָה רוּת כַּאֲשֶׁר שָׁבָה עָרְפָּה? (O que Rute fez quando Orfa voltou?)",
+   "opcoes": [
+    "דָּבְקָה בְּנָעֳמִי",
+    "שָׁבָה גַּם הִיא",
+    "בָּכְתָה וְהָלְכָה"
+   ],
+   "certa": 0,
+   "explicacao": "Rute 1:14: Orfa beijou a sogra e voltou; Rute se apegou a ela."
+  },
+  "exercicio": {
+   "pergunta": "חֶסֶד, palavra-chave de Rute, significa principalmente:",
+   "opcoes": [
+    "Amor leal que age com fidelidade",
+    "Sentimento passageiro",
+    "Medo reverente apenas"
+   ],
+   "certa": 0,
+   "explicacao": "חֶסֶד é bondade comprometida, fidelidade prática dentro da relação."
+  },
+  "revisao": "Rute 1: חֶסֶד, diálogo que decide destinos e a declaração poética de fidelidade. Na próxima aula, o salmo mais amado: o Salmo 23."
+ },
+ {
+  "n": 33,
+  "titulo": "Leitura guiada: Salmo 23",
+  "nivel": "Avançado",
+  "objetivo": "Ler o Salmo 23 no original, seguindo as imagens do pastor e do anfitrião.",
+  "destaque": "יְהוָה רֹעִי לֹא אֶחְסָר",
+  "translit": "YHWH rōʿî lōʾ ʾeḥsār",
+  "conceitos": [
+   [
+    "רֹעִי: 'meu pastor', com sufixo de intimidade",
+    "O salmo abre com יְהוָה רֹעִי, 'o SENHOR é o meu pastor'. רֹעֶה é particípio de רעה, apascentar; o sufixo ִי, 'meu', torna a confissão pessoal. E לֹא אֶחְסָר, 'nada me faltará', é literalmente 'não terei falta': a suficiência vem de quem pastoreia, não do tamanho do pasto."
+   ],
+   [
+    "Do vale à mesa: duas imagens, um Deus",
+    "Nos versículos 1-4, Deus é pastor: conduz, restaura (יְשׁוֹבֵב נַפְשִׁי, 'refrigera a minha alma'), guia por veredas de justiça e acompanha no vale da sombra da morte, צַלְמָוֶת. Nos versículos 5-6, Deus é anfitrião: prepara mesa, תַּעֲרֹךְ שֻׁלְחָן, unge a cabeça com óleo e o cálice transborda. O salmo avança do campo para a casa, do caminho para a permanência."
+   ],
+   [
+    "שִׁבְטְךָ וּמִשְׁעַנְתֶּךָ: vara e cajado",
+    "'A tua vara e o teu cajado me consolam' (Sl 23:4). שֵׁבֶט é a vara de defesa contra feras; מִשְׁעֶנֶת é o cajado de apoio e resgate da ovelha. Consolo, aqui, não é palavra doce: é equipamento de pastor presente. E o verbo muda de pessoa no vale: antes 'ele me guia', no vale 'tu estás comigo', כִּי־אַתָּה עִמָּדִי. Na escuridão, a teologia vira conversa direta."
+   ]
+  ],
+  "exemplos": [
+   [
+    "יְהוָה רֹעִי לֹא אֶחְסָר",
+    "YHWH rōʿî lōʾ ʾeḥsār",
+    "O SENHOR é o meu pastor; nada me faltará (Sl 23:1)"
+   ],
+   [
+    "בִּנְאוֹת דֶּשֶׁא יַרְבִּיצֵנִי",
+    "binʾôt dešeʾ yarbîṣēnî",
+    "Ele me faz repousar em pastos verdejantes (Sl 23:2)"
+   ],
+   [
+    "גַּם כִּי־אֵלֵךְ בְּגֵיא צַלְמָוֶת לֹא־אִירָא רָע",
+    "gam kî-ʾēlēk bĕgêʾ ṣalmāwet lōʾ-ʾîrāʾ rāʿ",
+    "Ainda que eu ande pelo vale da sombra da morte, não temerei mal algum (Sl 23:4)"
+   ],
+   [
+    "תַּעֲרֹךְ לְפָנַי שֻׁלְחָן",
+    "taʿărōk lĕpānay šulḥān",
+    "Preparas uma mesa perante mim (Sl 23:5)"
+   ]
+  ],
+  "leitura": [
+   "Salmo 23:4",
+   "גַּם כִּי־אֵלֵךְ בְּגֵיא צַלְמָוֶת לֹא־אִירָא רָע כִּי־אַתָּה עִמָּדִי שִׁבְטְךָ וּמִשְׁעַנְתֶּךָ הֵמָּה יְנַחֲמֻנִי",
+   "gam kî-ʾēlēk bĕgêʾ ṣalmāwet lōʾ-ʾîrāʾ rāʿ kî-ʾattâ ʿimmādî šibṭĕkā ûmišʿantekā hēmmâ yĕnaḥămûnî",
+   "Ainda que eu ande pelo vale da sombra da morte, não temerei mal algum, porque tu estás comigo; a tua vara e o teu cajado me consolam.",
+   "Repare na troca de pessoa: o salmo falava de Deus ('ele'), no vale fala com Deus ('tu estás comigo'). A gramática mostra a intimidade crescendo na crise."
+  ],
+  "dialogo": [
+   [
+    "Professor",
+    "מִי הוּא הָרֹעֶה שֶׁל דָּוִד?",
+    "mî hûʾ hārōʿeh šel Dāwîd?",
+    "Quem é o pastor de Davi?"
+   ],
+   [
+    "Aluno",
+    "יְהוָה הוּא רֹעִי, אָמַר דָּוִד.",
+    "YHWH hûʾ rōʿî, ʾāmar Dāwîd.",
+    "O SENHOR é o meu pastor, disse Davi."
+   ],
+   [
+    "Professor",
+    "וּמַה קּוֹרֶה בְּגֵיא צַלְמָוֶת?",
+    "ûmâ qôreh bĕgêʾ ṣalmāwet?",
+    "E o que acontece no vale da sombra da morte?"
+   ],
+   [
+    "Aluno",
+    "לֹא אִירָא רָע, כִּי יְהוָה עִמִּי.",
+    "lōʾ ʾîrāʾ rāʿ, kî YHWH ʿimmî.",
+    "Não temerei mal algum, porque o SENHOR está comigo."
+   ]
+  ],
+  "resposta": {
+   "pergunta": "לָמָּה לֹא יֶחְסַר לְדָוִד דָּבָר? (Por que nada faltará a Davi?)",
+   "opcoes": [
+    "כִּי יְהוָה רֹעוֹ",
+    "כִּי יֵשׁ לוֹ כֶּסֶף רַב",
+    "כִּי הוּא מֶלֶךְ חָזָק"
+   ],
+   "certa": 0,
+   "explicacao": "Salmo 23:1: a suficiência vem de o SENHOR ser o pastor."
+  },
+  "exercicio": {
+   "pergunta": "No Salmo 23:4, a mudança de 'ele' para 'tu estás comigo' indica:",
+   "opcoes": [
+    "Intimidade maior justamente no vale escuro",
+    "Erro de copista",
+    "Mudança de autor"
+   ],
+   "certa": 0,
+   "explicacao": "No vale, falar de Deus vira falar com Deus: כִּי־אַתָּה עִמָּדִי."
+  },
+  "revisao": "Salmo 23: pastor e anfitrião, vara e cajado, e a gramática da intimidade no vale. Na próxima aula, a sabedoria prática de Provérbios."
+ },
+ {
+  "n": 34,
+  "titulo": "Leitura guiada: Provérbios",
+  "nivel": "Avançado",
+  "objetivo": "Ler Provérbios no original, entendendo o provérbio como unidade de sabedoria.",
+  "destaque": "יִרְאַת יְהוָה רֵאשִׁית דָּעַת",
+  "translit": "yirʾat YHWH rēʾšît dāʿat",
+  "conceitos": [
+   [
+    "מָשָׁל: o provérbio como comparação que ensina",
+    "Provérbios se chama מִשְׁלֵי שְׁלֹמֹה, 'provérbios de Salomão'. מָשָׁל é comparação, dito que coloca uma coisa ao lado de outra para ensinar. Cada provérbio é uma unidade curta, geralmente dois versos em paralelismo, feita para memorizar e aplicar. Ler Provérbios é colecionar lentes para enxergar a vida, não seguir uma história."
+   ],
+   [
+    "יִרְאַת יְהוָה: o temor que é começo",
+    "יִרְאַת יְהוָה רֵאשִׁית דָּעַת, 'o temor do SENHOR é o princípio do conhecimento' (Pv 1:7). יִרְאָה aqui não é pavor, mas reverência que reconhece quem Deus é e obedece. רֵאשִׁית é começo e também parte principal: o temor é a porta e o fundamento de todo saber. חָכְמָה, sabedoria, é habilidade de viver bem diante de Deus."
+   ],
+   [
+    "O sábio e o tolo: חָכָם × כְּסִיל",
+    "Provérbios contrasta personagens: חָכָם (sábio), כְּסִיל (tolo), עָצֵל (preguiçoso), צַדִּיק (justo), רָשָׁע (ímpio). O tolo não é quem sabe pouco, mas quem recusa correção: 'os tolos desprezam a sabedoria e a instrução' (Pv 1:7). O paralelismo antitético coloca os dois lado a lado para o leitor escolher de que lado está."
+   ]
+  ],
+  "exemplos": [
+   [
+    "יִרְאַת יְהוָה רֵאשִׁית דָּעַת",
+    "yirʾat YHWH rēʾšît dāʿat",
+    "O temor do SENHOR é o princípio do conhecimento (Pv 1:7)"
+   ],
+   [
+    "בְּטַח אֶל־יְהוָה בְּכָל־לִבֶּךָ",
+    "bĕṭaḥ ʾel-YHWH bĕkol-libbekā",
+    "Confia no SENHOR de todo o teu coração (Pv 3:5)"
+   ],
+   [
+    "וְאֶל־בִּינָתְךָ אַל־תִּשָּׁעֵן",
+    "wĕʾel-bînātĕkā ʾal-tiššāʿēn",
+    "E não te apoies no teu próprio entendimento (Pv 3:5)"
+   ],
+   [
+    "מַעֲנֶה־רַּךְ יָשִׁיב חֵמָה",
+    "maʿăneh-rak yāšîb ḥēmâ",
+    "A resposta branda desvia o furor (Pv 15:1)"
+   ]
+  ],
+  "leitura": [
+   "Provérbios 3:5-6",
+   "בְּטַח אֶל־יְהוָה בְּכָל־לִבֶּךָ וְאֶל־בִּינָתְךָ אַל־תִּשָּׁעֵן בְּכָל־דְּרָכֶיךָ דָעֵהוּ וְהוּא יְיַשֵּׁר אֹרְחֹתֶיךָ",
+   "bĕṭaḥ ʾel-YHWH bĕkol-libbekā wĕʾel-bînātĕkā ʾal-tiššāʿēn bĕkol-dĕrākeykā dāʿēhû wĕhûʾ yĕyaššēr ʾōrḥōteykā",
+   "Confia no SENHOR de todo o teu coração e não te apoies no teu próprio entendimento. Reconhece-o em todos os teus caminhos, e ele endireitará as tuas veredas.",
+   "בְּטַח é imperativo de בטח, confiar apoiando o peso. דָעֵהוּ, 'reconhece-o/conhece-o', é de ידע: conhecer por relação, não só por informação."
+  ],
+  "dialogo": [
+   [
+    "Professor",
+    "מַה הִיא רֵאשִׁית דָּעַת?",
+    "mâ hîʾ rēʾšît dāʿat?",
+    "O que é o princípio do conhecimento?"
+   ],
+   [
+    "Aluno",
+    "יִרְאַת יְהוָה הִיא רֵאשִׁית דָּעַת.",
+    "yirʾat YHWH hîʾ rēʾšît dāʿat.",
+    "O temor do SENHOR é o princípio do conhecimento."
+   ],
+   [
+    "Professor",
+    "וּבְמִי נִבְטַח בְּכָל־לִבֵּנוּ?",
+    "ûbĕmî nibṭaḥ bĕkol-libbēnû?",
+    "E em quem confiaremos de todo o coração?"
+   ],
+   [
+    "Aluno",
+    "נִבְטַח בַּיהוָה בְּכָל־לִבֵּנוּ.",
+    "nibṭaḥ baYHWH bĕkol-libbēnû.",
+    "Confiaremos no SENHOR de todo o nosso coração."
+   ]
+  ],
+  "resposta": {
+   "pergunta": "מַה עוֹשֶׂה מַעֲנֶה־רַּךְ? (O que faz a resposta branda?)",
+   "opcoes": [
+    "יָשִׁיב חֵמָה",
+    "יַעֲלֶה־אָף",
+    "יִשְׁבֹּר לֵב"
+   ],
+   "certa": 0,
+   "explicacao": "Provérbios 15:1: a resposta branda desvia o furor."
+  },
+  "exercicio": {
+   "pergunta": "Em Provérbios, o כְּסִיל (tolo) é principalmente quem:",
+   "opcoes": [
+    "Recusa correção e despreza a sabedoria",
+    "Nasceu com pouca inteligência",
+    "É pobre"
+   ],
+   "certa": 0,
+   "explicacao": "Pv 1:7: os tolos desprezam a sabedoria e a instrução; é questão de postura, não de capacidade."
+  },
+  "revisao": "Provérbios: מָשָׁל, temor do SENHOR e o contraste sábio × tolo. Fechamos as leituras guiadas; na próxima aula, como o texto hebraico chegou até nós: o texto massorético."
+ },
+ {
+  "n": 35,
+  "titulo": "Crítica textual: o texto massorético",
+  "nivel": "Avançado",
+  "objetivo": "Entender o que é o texto massorético, os massoretas e o niqqud que você usa em cada aula.",
+  "destaque": "מַסֹּרֶת",
+  "translit": "masōret",
+  "conceitos": [
+   [
+    "Quem foram os massoretas",
+    "Entre os séculos VI e X d.C., escribas judeus chamados massoretas, sobretudo em Tiberíades, fixaram a leitura do texto hebraico: acrescentaram vogais (o niqqud), acentos de cantilação e notas de margem, a massorá. Eles não inventaram o texto; registraram com precisão milimétrica a tradição de leitura que receberam. Os códices de Alepo e de Leningrado são os testemunhos mais famosos desse trabalho."
+   ],
+   [
+    "Consoantes antigas, vogais registradas depois",
+    "O hebraico antigo se escrevia quase só com consoantes. O niqqud massorético preserva a pronúncia tradicional, mas em alguns lugares a vocalização é interpretação: as mesmas consoantes podem ser lidas de mais de um modo. Por isso o estudante avançado distingue o esqueleto consonantal, muito antigo, da vocalização, registrada séculos depois, ainda que fiel a uma tradição antiga."
+   ],
+   [
+    "Qerê e ketiv: o que está escrito e o que se lê",
+    "Nas margens, os massoretas anotaram casos em que a leitura tradicional (qerê, 'lê-se') difere do escrito no texto (ketiv, 'está escrito'). Eles não apagaram nada: mantiveram o ketiv no corpo e o qerê na margem. Isso mostra reverência e honestidade textual: preservar tudo e sinalizar a divergência, em vez de corrigir em silêncio."
+   ]
+  ],
+  "exemplos": [
+   [
+    "בְּרֵאשִׁית",
+    "bĕrēʾšît",
+    "No princípio: consoantes בראשית com niqqud massorético (Gn 1:1)"
+   ],
+   [
+    "וַיֹּאמֶר",
+    "vayyōʾmer",
+    "E disse: o pataḥ sob o vav marca o wayyiqtol narrativo"
+   ],
+   [
+    "יְהוָה",
+    "YHWH",
+    "O nome divino com vogais de אֲדֹנָי, sinal para ler 'Adonai'"
+   ],
+   [
+    "שְׁמַע יִשְׂרָאֵל יְהוָה אֱלֹהֵינוּ יְהוָה אֶחָד",
+    "šĕmaʿ Yiśrāʾēl YHWH ʾĕlōhêynû YHWH ʾeḥād",
+    "Ouve, Israel: o SENHOR nosso Deus é o único SENHOR (Dt 6:4)"
+   ]
+  ],
+  "leitura": [
+   "Deuteronômio 6:4",
+   "שְׁמַע יִשְׂרָאֵל יְהוָה אֱלֹהֵינוּ יְהוָה אֶחָד",
+   "šĕmaʿ Yiśrāʾēl YHWH ʾĕlōhêynû YHWH ʾeḥād",
+   "Ouve, Israel: o SENHOR nosso Deus é o único SENHOR.",
+   "O nome יְהוָה traz as consoantes do nome sagrado com vogais que indicam ler אֲדֹנָי. É o qerê perpétuo mais famoso: escrito de um jeito, lido de outro, por reverência."
+  ],
+  "dialogo": [
+   [
+    "Professor",
+    "מִי שָׁמַר אֶת הַטֶּקְסְט הָעִבְרִי?",
+    "mî šāmar ʾet haṭṭeqsṭ hāʿibrî?",
+    "Quem guardou o texto hebraico?"
+   ],
+   [
+    "Aluno",
+    "הַמַּסֹּרְתִים שָׁמְרוּ אוֹתוֹ בְּדִיּוּק.",
+    "hammasōrĕtîm šāmĕrû ʾôtô bĕdiyyûq.",
+    "Os massoretas o guardaram com precisão."
+   ],
+   [
+    "Professor",
+    "וּמַה הֵם הוֹסִיפוּ לַטֶּקְסְט?",
+    "ûmâ hēm hôsîpû laṭṭeqsṭ?",
+    "E o que eles acrescentaram ao texto?"
+   ],
+   [
+    "Aluno",
+    "הֵם הוֹסִיפוּ נִקּוּד וְטְעָמִים.",
+    "hēm hôsîpû niqqûd ûṭĕʿāmîm.",
+    "Eles acrescentaram vogais e acentos."
+   ]
+  ],
+  "resposta": {
+   "pergunta": "מַה הוּא הַנִּקּוּד? (O que é o niqqud?)",
+   "opcoes": [
+    "סִימָנֵי הַתְּנוּעוֹת שֶׁל הַמַּסֹּרְתִים",
+    "שֵׁם שֶׁל סֵפֶר",
+    "מֶלֶךְ בְּיִשְׂרָאֵל"
+   ],
+   "certa": 0,
+   "explicacao": "O niqqud é o sistema de sinais vocálicos registrado pelos massoretas."
+  },
+  "exercicio": {
+   "pergunta": "Qerê e ketiv significam, respectivamente:",
+   "opcoes": [
+    "O que se lê e o que está escrito",
+    "O que se apaga e o que se inventa",
+    "Vogal e consoante"
+   ],
+   "certa": 0,
+   "explicacao": "Os massoretas mantinham o ketiv no texto e anotavam o qerê na margem."
+  },
+  "revisao": "Texto massorético: consoantes antigas, niqqud e massorá dos escribas de Tiberíades, qerê e ketiv. Na próxima aula, os outros testemunhos: Qumran e a Septuaginta."
+ },
+ {
+  "n": 36,
+  "titulo": "Qumran, Septuaginta e variantes",
+  "nivel": "Avançado",
+  "objetivo": "Comparar o texto massorético com os manuscritos de Qumran e a tradução grega antiga.",
+  "destaque": "קוֹל קוֹרֵא בַּמִּדְבָּר פַּנּוּ דֶּרֶךְ יְהוָה",
+  "translit": "qôl qôrēʾ bammidbār pannû derek YHWH",
+  "conceitos": [
+   [
+    "Qumran: manuscritos mil anos mais velhos",
+    "Os Manuscritos do Mar Morto, achados a partir de 1947 nas cavernas de Qumran, incluem cópias bíblicas de cerca de 250 a.C. a 68 d.C., mil anos antes dos códices massoréticos medievais. O grande rolo de Isaías (1QIsaª) é impressionantemente próximo do texto massorético, o que confirma a fidelidade da transmissão; ao mesmo tempo, há variantes reais que o estudante deve conhecer sem medo."
+   ],
+   [
+    "A Septuaginta: tradução que vira testemunha",
+    "A Septuaginta (LXX) é a tradução grega do Antigo Testamento feita em Alexandria a partir do século III a.C. Como foi traduzida de um texto hebraico antigo, às vezes ela testemunha uma leitura hebraica diferente da massorética. Foi a Bíblia mais citada pelos autores do Novo Testamento. Comparar LXX e texto massorético é comparar duas janelas para o texto antigo."
+   ],
+   [
+    "Variante não é escândalo: é dado",
+    "Variantes são diferenças de leitura entre testemunhos: uma palavra, um número, uma frase a mais ou a menos. Exemplo clássico: Isaías 40:3, onde a pontuação muda o sentido, 'voz que clama no deserto' (LXX e Novo Testamento) ou 'voz que clama: no deserto preparai o caminho' (pontuação massorética). A crítica textual pesa os testemunhos com critérios, em vez de esconder as diferenças."
+   ]
+  ],
+  "exemplos": [
+   [
+    "קוֹל קוֹרֵא בַּמִּדְבָּר פַּנּוּ דֶּרֶךְ יְהוָה",
+    "qôl qôrēʾ bammidbār pannû derek YHWH",
+    "Voz que clama: no deserto preparai o caminho do SENHOR (Is 40:3, pontuação massorética)"
+   ],
+   [
+    "הִנֵּה הָעַלְמָה הָרָה וְיֹלֶדֶת בֵּן",
+    "hinnēh hāʿalmâ hārâ wĕyōledet bēn",
+    "Eis que a jovem conceberá e dará à luz um filho (Is 7:14)"
+   ],
+   [
+    "וַיְהִי־כֵן",
+    "vayhî-kēn",
+    "E assim foi: fórmula estável em Gênesis 1 nos testemunhos"
+   ],
+   [
+    "שְׁמַע יִשְׂרָאֵל",
+    "šĕmaʿ Yiśrāʾēl",
+    "Ouve, Israel (Dt 6:4), texto estável em Qumran e na massorá"
+   ]
+  ],
+  "leitura": [
+   "Isaías 40:3",
+   "קוֹל קוֹרֵא בַּמִּדְבָּר פַּנּוּ דֶּרֶךְ יְהוָה יַשְּׁרוּ בָּעֲרָבָה מְסִלָּה לֵאלֹהֵינוּ",
+   "qôl qôrēʾ bammidbār pannû derek YHWH yaššĕrû bāʿărābâ mĕsillâ lēʾlōhêynû",
+   "Voz que clama: no deserto preparai o caminho do SENHOR; endireitai no ermo vereda ao nosso Deus.",
+   "As consoantes permitem duas pontuações. A Septuaginta e o Novo Testamento leem 'voz que clama no deserto'. O paralelismo com 'no ermo' favorece a pontuação massorética. Bom exemplo de variante discutida com critérios, não com pânico."
+  ],
+  "dialogo": [
+   [
+    "Professor",
+    "אֵיפֹה נִמְצְאוּ הַמְּגִלּוֹת הָעַתִּיקוֹת?",
+    "ʾêpôh nimṣĕʾû hammĕgillôt hāʿattîqôt?",
+    "Onde foram achados os rolos antigos?"
+   ],
+   [
+    "Aluno",
+    "בַּמְּעָרוֹת שֶׁל קוּמְרָאן, לְיַד יַם הַמֶּלַח.",
+    "bammĕʿārôt šel Qûmrān, lĕyad Yam Hammelaḥ.",
+    "Nas cavernas de Qumran, junto ao Mar Morto."
+   ],
+   [
+    "Professor",
+    "וּמַה הִיא הַשִּׁבְעִים?",
+    "ûmâ hîʾ haššibʿîm?",
+    "E o que é a Septuaginta?"
+   ],
+   [
+    "Aluno",
+    "תַּרְגּוּם יְוָנִי עַתִּיק שֶׁל הַתַּנַ\"ךְ.",
+    "targûm yĕwānî ʿattîq šel hattanakh.",
+    "Uma tradução grega antiga do Antigo Testamento."
+   ]
+  ],
+  "resposta": {
+   "pergunta": "מַה לִמְּדוּ אוֹתָנוּ מְגִלּוֹת קוּמְרָאן? (O que os rolos de Qumran nos ensinaram?)",
+   "opcoes": [
+    "שֶׁהַטֶּקְסְט נִשְׁמַר בְּנֶאֱמָנוּת רַבָּה",
+    "שֶׁאֵין טֶקְסְט עַתִּיק",
+    "שֶׁהַמַּסֹּרְתִים הִמְצִיאוּ הַכֹּל"
+   ],
+   "certa": 0,
+   "explicacao": "Qumran, mil anos mais antigo, confirma em geral a fidelidade da transmissão massorética, com variantes pontuais."
+  },
+  "exercicio": {
+   "pergunta": "A Septuaginta é importante para a crítica textual porque:",
+   "opcoes": [
+    "Foi traduzida de um texto hebraico antigo e pode testemunhar leituras diferentes",
+    "É o manuscrito hebraico mais antigo",
+    "Substitui o texto hebraico"
+   ],
+   "certa": 0,
+   "explicacao": "Tradução antiga é testemunha indireta do texto hebraico de sua época."
+  },
+  "revisao": "Qumran confirma e a Septuaginta testemunha: variantes se pesam com critérios. Na próxima aula, a língua irmã que aparece dentro do próprio Antigo Testamento: o aramaico bíblico."
+ },
+ {
+  "n": 37,
+  "titulo": "Aramaico bíblico",
+  "nivel": "Avançado",
+  "objetivo": "Reconhecer as porções aramaicas de Daniel e Esdras e suas diferenças do hebraico.",
+  "destaque": "בָּרֵךְ שְׁמֵהּ דִּי־אֱלָהָא",
+  "translit": "bārēk šĕmēh dî-ʾĕlāhāʾ",
+  "conceitos": [
+   [
+    "Aramaico dentro da Bíblia hebraica",
+    "Partes de Daniel (2:4b-7:28) e de Esdras (4:8-6:18; 7:12-26), além de um versículo em Jeremias 10:11 e duas palavras em Gênesis 31:47, estão em aramaico, a língua franca do Império Persa. Quem lê hebraico já entende muito: mesmo alfabeto, raízes aparentadas, mas gramática própria. Reconhecer onde a língua muda evita 'corrigir' o que é aramaico correto."
+   ],
+   [
+    "Diferenças que saltam aos olhos",
+    "No aramaico, o artigo definido é sufixo ־ָא no fim da palavra: מַלְכָּא, 'o rei', contra הַמֶּלֶךְ hebraico. O relativo é דִּי em vez de אֲשֶׁר. O plural masculino termina em ־ִין, como שְׁמַיִן, céus. E muitas raízes trocam consoante: hebraico זָהָב, ouro, vira aramaico דְּהַב. Com meia dúzia de sinais, você identifica a língua em segundos."
+   ],
+   [
+    "Por que Daniel muda de língua",
+    "Daniel começa em hebraico, muda para aramaico quando os sábios babilônios falam ao rei (Dn 2:4) e volta ao hebraico no capítulo 8. A mudança acompanha o cenário: corte estrangeira e impérios, em aramaico; visões para o povo de Deus, em hebraico. A língua também prega: Deus fala à corte pagã na língua da corte."
+   ]
+  ],
+  "exemplos": [
+   [
+    "בָּרֵךְ שְׁמֵהּ דִּי־אֱלָהָא מִן־עָלְמָא וְעַד־עָלְמָא",
+    "bārēk šĕmēh dî-ʾĕlāhāʾ min-ʿālĕmāʾ wĕʿad-ʿālĕmāʾ",
+    "Bendito seja o nome de Deus, de eternidade em eternidade (Dn 2:20)"
+   ],
+   [
+    "מַלְכָּא לְעָלְמִין חֱיִי",
+    "malkāʾ lĕʿālĕmîn ḥĕyî",
+    "Ó rei, vive para sempre (Dn 2:4)"
+   ],
+   [
+    "אֱלָהּ שְׁמַיָּא יְקִים מַלְכוּ",
+    "ʾĕlāh šĕmayyāʾ yĕqîm malkû",
+    "O Deus do céu levantará um reino (Dn 2:44)"
+   ],
+   [
+    "מְנֵא מְנֵא תְּקֵל וּפַרְסִין",
+    "mĕnēʾ mĕnēʾ tĕqēl ûparsîn",
+    "Contado, contado, pesado e dividido (Dn 5:25)"
+   ]
+  ],
+  "leitura": [
+   "Daniel 2:20",
+   "עָנֵה דָנִיֵּאל וְאָמַר לֶהֱוֵא שְׁמֵהּ דִּי־אֱלָהָא מְבָרַךְ מִן־עָלְמָא וְעַד־עָלְמָא דִּי חָכְמְתָא וּגְבוּרְתָא דִּי־לֵהּ־הִיא",
+   "ʿānēh Dāniyyēʾl wĕʾāmar lehĕwēʾ šĕmēh dî-ʾĕlāhāʾ mĕbārak min-ʿālĕmāʾ wĕʿad-ʿālĕmāʾ dî ḥokmĕtāʾ ûgĕbûrtāʾ dî-lēh-hîʾ",
+   "Respondeu Daniel e disse: Bendito seja o nome de Deus, de eternidade em eternidade, porque dele são a sabedoria e o poder.",
+   "Veja os sinais do aramaico: דִּי (relativo), שְׁמֵהּ (o nome dele, com sufixo), עָלְמָא (a eternidade, com artigo no fim)."
+  ],
+  "dialogo": [
+   [
+    "Professor",
+    "בְּאֵיזוֹ שָׂפָה כָּתוּב דָּנִיֵּאל בְּפֶרֶק שְׁתַּיִם?",
+    "bĕʾêzô śāpâ kātûb Dāniyyēʾl bĕpereq šĕtayim?",
+    "Em que língua está escrito Daniel no capítulo dois?"
+   ],
+   [
+    "Aluno",
+    "חֵלֶק בְּעִבְרִית וְחֵלֶק בַּאֲרָמִית.",
+    "ḥēleq bĕʿibrît wĕḥēleq baʾărāmît.",
+    "Parte em hebraico e parte em aramaico."
+   ],
+   [
+    "Professor",
+    "וְאֵיךְ אַתָּה מַכִּיר אֶת הָאֲרָמִית?",
+    "wĕʾêk ʾattâ makkîr ʾet hāʾărāmît?",
+    "E como você reconhece o aramaico?"
+   ],
+   [
+    "Aluno",
+    "לְפִי דִּי וּלְפִי הָאָלֶף בְּסוֹף הַמִּלָּה.",
+    "lĕpî dî ûlĕpî hāʾālep bĕsôp hammillâ.",
+    "Pelo dî e pelo álef no fim da palavra."
+   ]
+  ],
+  "resposta": {
+   "pergunta": "מַה הַהֶבְדֵּל בֵּין הַמֶּלֶךְ וּמַלְכָּא? (Qual a diferença entre hammelek e malkāʾ?)",
+   "opcoes": [
+    "הָרִאשׁוֹן עִבְרִית וְהַשֵּׁנִי אֲרָמִית",
+    "אֵין הֶבְדֵּל",
+    "הַשֵּׁנִי יְוָנִית"
+   ],
+   "certa": 0,
+   "explicacao": "Hebraico põe o artigo no início (הַ־); aramaico, no fim (־ָא)."
+  },
+  "exercicio": {
+   "pergunta": "As grandes porções aramaicas do Antigo Testamento estão em:",
+   "opcoes": [
+    "Daniel e Esdras",
+    "Gênesis e Êxodo",
+    "Salmos e Provérbios"
+   ],
+   "certa": 0,
+   "explicacao": "Dn 2:4b-7:28 e Ed 4:8-6:18; 7:12-26 são aramaico bíblico."
+  },
+  "revisao": "Aramaico bíblico reconhecido: artigo no fim, דִּי, plurais em ־ִין. Na próxima aula, a viagem longa da língua: do hebraico bíblico ao rabínico e ao moderno."
+ },
+ {
+  "n": 38,
+  "titulo": "Do hebraico bíblico ao rabínico e moderno",
+  "nivel": "Avançado",
+  "objetivo": "Situar o hebraico bíblico na história da língua e reconhecer o que mudou e o que permaneceu.",
+  "destaque": "וְשָׁמְרוּ בְנֵי־יִשְׂרָאֵל אֶת־הַשַּׁבָּת",
+  "translit": "wĕšāmĕrû bĕnê-Yiśrāʾēl ʾet-haššabbāt",
+  "conceitos": [
+   [
+    "Três grandes estações da língua",
+    "O hebraico bíblico é a língua do Antigo Testamento. O hebraico rabínico (mishnaico) é o da Mishná e dos rabinos, com sintaxe mais próxima do aramaico e vocabulário novo. O hebraico moderno, revivido como língua falada a partir do fim do século XIX, sobretudo com Eliezer Ben-Yehuda, bebe das duas fontes e cria palavras para o mundo novo. Quem lê a Bíblia reconhece a espinha dorsal das três."
+   ],
+   [
+    "O que mudou: tempos, ordem e palavras novas",
+    "No hebraico moderno, o sistema verbal se organizou em passado, presente e futuro mais regulares, e o wayyiqtol narrativo desapareceu da fala. A ordem sujeito-verbo-objeto ficou dominante. Palavras novas nasceram de raízes antigas: מַחְשֵׁב, computador, da raiz חשׁב, pensar; טֶלֶפוֹן é empréstimo. Mas שָׁלוֹם, סֵפֶר, מַיִם e לֶחֶם continuam os mesmos há três mil anos."
+   ],
+   [
+    "Por que isso importa para exegese",
+    "Saber a estação da língua evita anacronismo: não se lê uma palavra bíblica com o sentido que ela ganhou no hebraico moderno. Exemplo: חַשְׁמַל em Ezequiel 1:4 é algo brilhante e misterioso; no moderno, virou 'eletricidade'. O sentido bíblico se decide pelo uso bíblico, não pelo dicionário de hoje."
+   ]
+  ],
+  "exemplos": [
+   [
+    "שָׁלוֹם",
+    "šālôm",
+    "Paz, bem-estar: igual na Bíblia e hoje"
+   ],
+   [
+    "סֵפֶר",
+    "sēper",
+    "Livro: igual na Bíblia e hoje"
+   ],
+   [
+    "מַחְשֵׁב",
+    "maḥšēb",
+    "Computador, palavra moderna da raiz חשׁב, pensar"
+   ],
+   [
+    "וְשָׁמְרוּ בְנֵי־יִשְׂרָאֵל אֶת־הַשַּׁבָּת",
+    "wĕšāmĕrû bĕnê-Yiśrāʾēl ʾet-haššabbāt",
+    "E guardarão os filhos de Israel o sábado (Êx 31:16)"
+   ]
+  ],
+  "leitura": [
+   "Êxodo 31:16",
+   "וְשָׁמְרוּ בְנֵי־יִשְׂרָאֵל אֶת־הַשַּׁבָּת לַעֲשׂוֹת אֶת־הַשַּׁבָּת לְדֹרֹתָם בְּרִית עוֹלָם",
+   "wĕšāmĕrû bĕnê-Yiśrāʾēl ʾet-haššabbāt laʿăśôt ʾet-haššabbāt lĕdōrōtām bĕrît ʿôlām",
+   "E guardarão os filhos de Israel o sábado, celebrando-o nas suas gerações como aliança perpétua.",
+   "שַׁבָּת, בְּרִית e עוֹלָם atravessaram os milênios e vivem no hebraico de hoje com os mesmos sentidos centrais."
+  ],
+  "dialogo": [
+   [
+    "Professor",
+    "הַאִם הָעִבְרִית שֶׁל הַיּוֹם הִיא אוֹתָהּ שָׂפָה?",
+    "haʾim hāʿibrît šel hayyôm hîʾ ʾôtâh śāpâ?",
+    "O hebraico de hoje é a mesma língua?"
+   ],
+   [
+    "Aluno",
+    "הִיא אוֹתָהּ שָׂפָה, אֲבָל הִיא הִשְׁתַּנְּתָה.",
+    "hîʾ ʾôtâh śāpâ, ʾăbāl hîʾ hištannĕtâ.",
+    "É a mesma língua, mas ela mudou."
+   ],
+   [
+    "Professor",
+    "תֵּן לִי מִלָּה חֲדָשָׁה מִשֹּׁרֶשׁ עַתִּיק.",
+    "tēn lî millâ ḥădāšâ miššōreš ʿattîq.",
+    "Dê-me uma palavra nova de raiz antiga."
+   ],
+   [
+    "Aluno",
+    "מַחְשֵׁב, מִן הַשֹּׁרֶשׁ חָשַׁב.",
+    "maḥšēb, min haššōreš ḥāšab.",
+    "Computador, da raiz 'pensar'."
+   ]
+  ],
+  "resposta": {
+   "pergunta": "מַה קָרָה לַוַּיִּקְטֹל בָּעִבְרִית הַחֲדָשָׁה? (O que aconteceu com o wayyiqtol no hebraico moderno?)",
+   "opcoes": [
+    "הוּא נֶעֱלַם מִן הַדִּבּוּר",
+    "הוּא נִשְׁאַר כְּמוֹ בַּתַּנַ\"ךְ",
+    "הוּא נַעֲשָׂה שֵׁם עֶצֶם"
+   ],
+   "certa": 0,
+   "explicacao": "O hebraico moderno organizou passado, presente e futuro sem o wayyiqtol narrativo."
+  },
+  "exercicio": {
+   "pergunta": "Ler חַשְׁמַל (Ez 1:4) como 'eletricidade' seria erro de:",
+   "opcoes": [
+    "Anacronismo: sentido moderno projetado no texto bíblico",
+    "Paralelismo",
+    "Crítica textual"
+   ],
+   "certa": 0,
+   "explicacao": "O sentido bíblico se decide pelo uso bíblico, não pelo hebraico de hoje."
+  },
+  "revisao": "Três estações, uma língua: bíblico, rabínico e moderno, com continuidade e mudança. Na próxima aula começa o trabalho do exegeta: exegese e tradução I."
+ },
+ {
+  "n": 39,
+  "titulo": "Exegese e tradução I",
+  "nivel": "Avançado",
+  "objetivo": "Aplicar um método simples e honesto de exegese: texto, gramática, contexto e sentido.",
+  "destaque": "וּבְתוֹרָתוֹ יֶהְגֶּה יוֹמָם וָלָיְלָה",
+  "translit": "ûbĕtôrātô yehgeh yômām wālāylâ",
+  "conceitos": [
+   [
+    "Exegese é tirar do texto, não pôr no texto",
+    "Exegese vem do grego exēgéomai, conduzir para fora: extrair o sentido que o texto tem. O contrário é eisegese: enfiar no texto a ideia que já tínhamos. O método protege contra isso: primeiro o texto estabelecido, depois a gramática, depois o contexto literário e histórico, e só então a aplicação. Quem pula etapas prega a própria opinião com versículo de enfeite."
+   ],
+   [
+    "Quatro perguntas em ordem",
+    "Diante de um versículo, pergunte: 1) O texto está firme ou há variantes? 2) O que a gramática diz: verbos, ordem, partículas? 3) O que o contexto imediato e o livro inteiro dizem? 4) O que as palavras significam no uso da época? Exemplo: יֶהְגֶּה em Salmo 1:2 não é meditação silenciosa moderna; é murmurar, recitar. A gramática e o uso corrigem a imaginação."
+   ],
+   [
+    "Tradução: fiel ao sentido, natural na língua",
+    "Traduzir é recriar o sentido em outra língua, não trocar palavra por palavra. Às vezes a forma hebraica deve ceder: 'fez cair sobre ele a iniquidade' (Is 53:6) pode virar 'fez recair sobre ele'. Mas imagens centrais se preservam: pastor continua pastor, árvore continua árvore. Boa tradução é transparente: o leitor vê o texto, não o tradutor."
+   ]
+  ],
+  "exemplos": [
+   [
+    "וּבְתוֹרָתוֹ יֶהְגֶּה יוֹמָם וָלָיְלָה",
+    "ûbĕtôrātô yehgeh yômām wālāylâ",
+    "E na sua lei medita de dia e de noite (Sl 1:2)"
+   ],
+   [
+    "וְהָגִיתָ בּוֹ יוֹמָם וָלָיְלָה",
+    "wĕhāgîtā bô yômām wālāylâ",
+    "E nele meditarás de dia e de noite (Js 1:8)"
+   ],
+   [
+    "כִּי־אַתָּה עִמָּדִי",
+    "kî-ʾattâ ʿimmādî",
+    "Porque tu estás comigo (Sl 23:4)"
+   ],
+   [
+    "בְּרֵאשִׁית בָּרָא אֱלֹהִים",
+    "bĕrēʾšît bārāʾ ʾĕlōhîm",
+    "No princípio criou Deus (Gn 1:1)"
+   ]
+  ],
+  "leitura": [
+   "Salmo 1:2",
+   "כִּי אִם בְּתוֹרַת יְהוָה חֶפְצוֹ וּבְתוֹרָתוֹ יֶהְגֶּה יוֹמָם וָלָיְלָה",
+   "kî ʾim bĕtôrat YHWH ḥepṣô ûbĕtôrātô yehgeh yômām wālāylâ",
+   "Antes, na lei do SENHOR está o seu prazer, e na sua lei medita de dia e de noite.",
+   "Exegese em ação: יֶהְגֶּה, de הגה, é murmurar/recitar em voz baixa (compare Js 1:8). Meditar é falar a Palavra até ela morar dentro, não esvaziar a mente."
+  ],
+  "dialogo": [
+   [
+    "Professor",
+    "מַה הִיא אֶקְסֶגֶזָה טוֹבָה?",
+    "mâ hîʾ ʾeqsegezâ ṭôbâ?",
+    "O que é uma boa exegese?"
+   ],
+   [
+    "Aluno",
+    "לְהוֹצִיא אֶת הַמַּשְׁמָעוּת מִן הַטֶּקְסְט.",
+    "lĕhôṣîʾ ʾet hammašmāʿût min haṭṭeqsṭ.",
+    "Tirar o sentido do texto."
+   ],
+   [
+    "Professor",
+    "וּמַה לֹא עוֹשִׂים?",
+    "ûmâ lōʾ ʿôśîm?",
+    "E o que não se faz?"
+   ],
+   [
+    "Aluno",
+    "לֹא מַכְנִיסִים רַעְיוֹן שֶׁלָּנוּ לַטֶּקְסְט.",
+    "lōʾ maknîsîm raʿyôn šellānû laṭṭeqsṭ.",
+    "Não se enfia uma ideia nossa no texto."
+   ]
+  ],
+  "resposta": {
+   "pergunta": "מַה הַצַּעַד הָרִאשׁוֹן בְּאֶקְסֶגֶזָה? (Qual é o primeiro passo na exegese?)",
+   "opcoes": [
+    "לִבְדֹּק אֶת הַטֶּקְסְט וְהַדִּקְדּוּק",
+    "לְהָכִין אֶת הַדְּרָשָׁה",
+    "לְחַפֵּשׂ סִפּוּר יָפֶה"
+   ],
+   "certa": 0,
+   "explicacao": "Primeiro texto e gramática; aplicação vem depois, a partir do sentido."
+  },
+  "exercicio": {
+   "pergunta": "יֶהְגֶּה (Sl 1:2) significa, pelo uso bíblico:",
+   "opcoes": [
+    "Murmurar, recitar em voz baixa",
+    "Esvaziar a mente",
+    "Dormir profundamente"
+   ],
+   "certa": 0,
+   "explicacao": "הגה é emitir som baixo, recitar; meditar é repetir a Palavra."
+  },
+  "revisao": "Exegese I: tirar o sentido do texto com método, em quatro perguntas ordenadas. Na próxima aula, exegese II: gêneros literários, contexto histórico e os erros mais comuns."
+ },
+ {
+  "n": 40,
+  "titulo": "Exegese e tradução II",
+  "nivel": "Avançado",
+  "objetivo": "Interpretar conforme o gênero literário e evitar os erros clássicos de leitura e tradução.",
+  "destaque": "הַשָּׁמַיִם מְסַפְּרִים כְּבוֹד־אֵל",
+  "translit": "haššāmayim mĕsappĕrîm kĕbôd-ʾēl",
+  "conceitos": [
+   [
+    "Gênero manda na leitura",
+    "Narrativa conta, lei ordena, poesia canta, provérbio aconselha, profecia anuncia e denuncia, apocalíptica revela com símbolos. Ler poesia como relatório científico ou provérbio como promessa absoluta gera erro: 'os céus declaram' (Sl 19:1) é imagem poética, não astronomia; provérbio descreve o caminho geral da vida, não garantia mecânica caso a caso. Antes de perguntar 'o que significa', pergunte 'que tipo de texto é este'."
+   ],
+   [
+    "Contexto histórico sem achismo",
+    "O texto nasceu num mundo concreto: agricultura, realeza, exílio, culto no templo. Conhecer esse mundo ilumina imagens como pastor, vindima e porta da cidade. Mas contexto se prova com fontes, não com imaginação: cada afirmação histórica precisa de base. O bom exegeta separa o que o texto diz, o que o contexto confirma e o que é hipótese declarada como hipótese."
+   ],
+   [
+    "Erros clássicos a evitar",
+    "Três erros frequentes: 1) falácia da raiz, achar que o sentido vem só da raiz, ignorando o uso; 2) totalidade ilegítima, enfiar todos os sentidos de uma palavra num só versículo; 3) prova por versículo solto, fora do contexto. Antídoto: uso real da palavra na época, contexto imediato e humildade para dizer 'aqui há debate'."
+   ]
+  ],
+  "exemplos": [
+   [
+    "הַשָּׁמַיִם מְסַפְּרִים כְּבוֹד־אֵל",
+    "haššāmayim mĕsappĕrîm kĕbôd-ʾēl",
+    "Os céus declaram a glória de Deus: poesia, não relatório (Sl 19:1)"
+   ],
+   [
+    "חֲנֹךְ לַנַּעַר עַל־פִּי דַרְכּוֹ",
+    "ḥănōk lannaʿar ʿal-pî darkô",
+    "Instrui o menino no caminho em que deve andar: provérbio, princípio geral (Pv 22:6)"
+   ],
+   [
+    "לֹא תִרְצָח",
+    "lōʾ tirṣāḥ",
+    "Não matarás: lei, ordem direta (Êx 20:13)"
+   ],
+   [
+    "וַיֹּאמֶר אֱלֹהִים יְהִי אוֹר",
+    "vayyōʾmer ʾĕlōhîm yĕhî ʾôr",
+    "E disse Deus: haja luz: narrativa (Gn 1:3)"
+   ]
+  ],
+  "leitura": [
+   "Provérbios 22:6",
+   "חֲנֹךְ לַנַּעַר עַל־פִּי דַרְכּוֹ גַּם כִּי־יַזְקִין לֹא־יָסוּר מִמֶּנָּה",
+   "ḥănōk lannaʿar ʿal-pî darkô gam kî-yazqîn lōʾ-yāsûr mimmennâ",
+   "Instrui o menino no caminho em que deve andar, e, até quando envelhecer, não se desviará dele.",
+   "É provérbio: princípio geral da sabedoria, não promessa mecânica que anule liberdade e exceções. O gênero define como aplicar."
+  ],
+  "dialogo": [
+   [
+    "Professor",
+    "לָמָּה חָשׁוּב לָדַעַת אֶת הַסּוּג הַסִּפְרוּתִי?",
+    "lāmmâ ḥāšûb lādaʿat ʾet hassûg hassifrûtî?",
+    "Por que é importante saber o gênero literário?"
+   ],
+   [
+    "Aluno",
+    "כִּי שִׁירָה לֹא נִקְרֵאת כְּדוּ\"חַ.",
+    "kî šîrâ lōʾ niqrēʾt kĕdûaḥ.",
+    "Porque poesia não se lê como relatório."
+   ],
+   [
+    "Professor",
+    "וּמָשָׁל, הַאִם הוּא הַבְטָחָה מֻחְלֶטֶת?",
+    "ûmāšāl, haʾim hûʾ habṭāḥâ muḥleṭet?",
+    "E o provérbio, é promessa absoluta?"
+   ],
+   [
+    "Aluno",
+    "לֹא, הוּא עִקָּרוֹן כְּלָלִי שֶׁל חָכְמָה.",
+    "lōʾ, hûʾ ʿiqqārôn kĕlālî šel ḥokmâ.",
+    "Não, é princípio geral de sabedoria."
+   ]
+  ],
+  "resposta": {
+   "pergunta": "אֵיךְ קוֹרְאִים מָשָׁל? (Como se lê um provérbio?)",
+   "opcoes": [
+    "כְּעִקָּרוֹן כְּלָלִי, לֹא כְּהַבְטָחָה מְכָנִית",
+    "כְּחֹק שֶׁל בֵּית מִשְׁפָּט",
+    "כְּסִפּוּר הִיסְטוֹרִי"
+   ],
+   "certa": 0,
+   "explicacao": "Provérbio descreve o caminho geral da vida; aplicar exige sabedoria caso a caso."
+  },
+  "exercicio": {
+   "pergunta": "A 'falácia da raiz' consiste em:",
+   "opcoes": [
+    "Derivar o sentido só da raiz, ignorando o uso real da palavra",
+    "Consultar um dicionário",
+    "Ler o contexto imediato"
+   ],
+   "certa": 0,
+   "explicacao": "Sentido vem do uso na época e no contexto, não apenas da raiz."
+  },
+  "revisao": "Exegese II: gênero, contexto provado e erros clássicos evitados. Na próxima aula, o estudo fino das palavras: semântica e campos lexicais."
+ },
+ {
+  "n": 41,
+  "titulo": "Semântica e campos lexicais",
+  "nivel": "Avançado",
+  "objetivo": "Estudar o sentido das palavras em rede: campos lexicais, sinônimos e nuances.",
+  "destaque": "חֶסֶד וֶאֱמֶת",
+  "translit": "ḥesed weʾĕmet",
+  "conceitos": [
+   [
+    "Palavra vive em rede: o campo lexical",
+    "Nenhuma palavra significa sozinha. חֶסֶד (amor leal) vive ao lado de אֱמֶת (fidelidade/verdade), רַחֲמִים (compaixão), אַהֲבָה (amor) e בְּרִית (aliança). Estudar o campo lexical é mapear os vizinhos: o que cada um cobre, onde se sobrepõem e onde se distinguem. A dupla חֶסֶד וֶאֱמֶת, 'misericórdia e verdade', aparece juntas dezenas de vezes como retrato do caráter de Deus."
+   ],
+   [
+    "Sinônimo perfeito quase não existe",
+    "Quando duas palavras parecem iguais, o texto costuma usá-las com nuance diferente. חַטָּאת é pecado como erro que erra o alvo; עָוֹן é iniquidade como culpa e torção; פֶּשַׁע é transgressão como rebelião. Isaías 53 usa os três com precisão. Traduzir tudo por 'pecado' apaga o desenho; o estudo semântico devolve as cores."
+   ],
+   [
+    "Sentido se prova pelo uso, não pelo desejo",
+    "Para afirmar o sentido de uma palavra, junte as ocorrências, veja os contextos, os paralelos e as traduções antigas. Uma ocorrência isolada não sustenta doutrina nova. E cuidado com o contrário: palavra rara, como חַשְׁמַל, pede humildade declarada. Semântica séria separa sentido comprovado, sentido provável e palpite."
+   ]
+  ],
+  "exemplos": [
+   [
+    "רַב־חֶסֶד וֶאֱמֶת",
+    "rab-ḥesed weʾĕmet",
+    "Grande em misericórdia e verdade (Êx 34:6)"
+   ],
+   [
+    "וְהוּא מְחֹלָל מִפְּשָׁעֵנוּ מְדֻכָּא מֵעֲוֹנֹתֵינוּ",
+    "wĕhûʾ mĕḥōlāl mippešāʿēnû mĕdukkāʾ mēʿăwōnōtêynû",
+    "Traspassado pelas nossas transgressões, moído pelas nossas iniquidades (Is 53:5)"
+   ],
+   [
+    "וַיהוָה הִפְגִּיעַ בּוֹ אֵת עֲוֹן כֻּלָּנוּ",
+    "waYHWH hipgîaʿ bô ʾēt ʿăwôn kullānû",
+    "O SENHOR fez cair sobre ele a iniquidade de nós todos (Is 53:6)"
+   ],
+   [
+    "חֶסֶד וֶאֱמֶת נִפְגָּשׁוּ צֶדֶק וְשָׁלוֹם נָשָׁקוּ",
+    "ḥesed weʾĕmet nipgāšû ṣedeq wĕšālôm nāšāqû",
+    "A misericórdia e a verdade se encontraram; a justiça e a paz se beijaram (Sl 85:10)"
+   ]
+  ],
+  "leitura": [
+   "Êxodo 34:6",
+   "יְהוָה יְהוָה אֵל רַחוּם וְחַנּוּן אֶרֶךְ אַפַּיִם וְרַב־חֶסֶד וֶאֱמֶת",
+   "YHWH YHWH ʾēl raḥûm wĕḥannûn ʾerek ʾappayim wĕrab-ḥesed weʾĕmet",
+   "O SENHOR, o SENHOR Deus misericordioso e piedoso, tardio em irar-se e grande em misericórdia e verdade.",
+   "O campo lexical do caráter de Deus num versículo: רַחוּם (compassivo), חַנּוּן (gracioso), אֶרֶךְ אַפַּיִם (tardio em irar-se, literalmente 'longo de narinas'), חֶסֶד e אֱמֶת."
+  ],
+  "dialogo": [
+   [
+    "Professor",
+    "מַה הַהֶבְדֵּל בֵּין חַטָּאת וּפֶשַׁע?",
+    "mâ hahebdēl bên ḥaṭṭāʾt wāpešaʿ?",
+    "Qual a diferença entre ḥaṭṭāʾt e pešaʿ?"
+   ],
+   [
+    "Aluno",
+    "חַטָּאת הִיא שְׁגִיאָה, וּפֶשַׁע הוּא מֶרֶד.",
+    "ḥaṭṭāʾt hîʾ šĕgîʾâ, ûpešaʿ hûʾ mered.",
+    "Ḥaṭṭāʾt é erro; pešaʿ é rebelião."
+   ],
+   [
+    "Professor",
+    "וְאֵילוּ מִלִּים הוֹלְכוֹת עִם חֶסֶד?",
+    "wĕʾêlû millîm hôlĕkôt ʿim ḥesed?",
+    "E quais palavras andam com ḥesed?"
+   ],
+   [
+    "Aluno",
+    "אֱמֶת, רַחֲמִים וּבְרִית.",
+    "ʾĕmet, raḥămîm ûbĕrît.",
+    "Verdade, compaixão e aliança."
+   ]
+  ],
+  "resposta": {
+   "pergunta": "אֵיךְ לוֹמְדִים מַשְׁמָעוּת שֶׁל מִלָּה? (Como se estuda o sentido de uma palavra?)",
+   "opcoes": [
+    "בּוֹדְקִים אֶת כָּל הַהוֹפָעוֹת וְהַהֶקְשֵׁרִים",
+    "מְנַחֲשִׁים מִן הַשֹּׁרֶשׁ בִּלְבַד",
+    "בּוֹחֲרִים אֶת הַמַּשְׁמָעוּת הַיָּפָה"
+   ],
+   "certa": 0,
+   "explicacao": "Sentido se prova pelo conjunto dos usos e contextos, não por palpite."
+  },
+  "exercicio": {
+   "pergunta": "חֶסֶד וֶאֱמֶת juntas descrevem:",
+   "opcoes": [
+    "Amor leal e fidelidade, retrato do caráter de Deus",
+    "Dois tipos de sacrifício",
+    "Dois reis de Israel"
+   ],
+   "certa": 0,
+   "explicacao": "A dupla é fórmula clássica do caráter de Deus, como em Êxodo 34:6."
+  },
+  "revisao": "Semântica: campos lexicais, nuances entre sinônimos e prova pelo uso. Na próxima aula, as ferramentas desse trabalho: lexicografia e uso do Strong."
+ },
+ {
+  "n": 42,
+  "titulo": "Lexicografia e uso do Strong",
+  "nivel": "Avançado",
+  "objetivo": "Usar dicionários e a concordância de Strong com proveito e sem cair nas armadilhas.",
+  "destaque": "דָּרַשׁ",
+  "translit": "dāraš",
+  "conceitos": [
+   [
+    "O que é lexicografia",
+    "Lexicografia é a arte de fazer dicionários: reunir ocorrências, distinguir sentidos, datar usos e citar exemplos. Um bom léxico hebraico, como BDB ou HALOT, mostra a palavra em ação nos textos, não só uma tradução curta. Para o aluno, a regra é: dicionário bom mostra ocorrências; desconfie de lista de sentidos sem exemplos."
+   ],
+   [
+    "Strong: porta de entrada, não destino",
+    "A numeração de Strong atribui um número a cada palavra hebraica e grega, ligando tradução, concordância e dicionário breve. É excelente para achar onde a palavra ocorre e comparar usos, mesmo sem dominar a língua. Mas a glosa curta do Strong não é estudo completo: ela resume, às vezes com sentidos de épocas diferentes misturados. Use o Strong para chegar às ocorrências; decida o sentido pelo contexto de cada uma."
+   ],
+   [
+    "Roteiro seguro de estudo de palavra",
+    "1) Ache a forma e a raiz. 2) Liste as ocorrências principais. 3) Leia cada contexto, não só a palavra isolada. 4) Compare paralelos e traduções antigas. 5) Formule o sentido com o grau de certeza honesto. Quem segue esse roteiro usa o Strong como mapa, e não como oráculo."
+   ]
+  ],
+  "exemplos": [
+   [
+    "דָּרַשׁ",
+    "dāraš",
+    "Buscar, consultar, exigir: sentido varia com o contexto"
+   ],
+   [
+    "שָׁלוֹם",
+    "šālôm",
+    "Paz, bem-estar, integridade (Strong H7965)"
+   ],
+   [
+    "חֶסֶד",
+    "ḥesed",
+    "Amor leal, misericórdia (Strong H2617)"
+   ],
+   [
+    "דָּרְשׁוּ יְהוָה בְּהִמָּצְאוֹ",
+    "diršû YHWH bĕhimmāṣĕʾô",
+    "Buscai o SENHOR enquanto se pode achar (Is 55:6)"
+   ]
+  ],
+  "leitura": [
+   "Isaías 55:6",
+   "דִּרְשׁוּ יְהוָה בְּהִמָּצְאוֹ קְרָאֻהוּ בִּהְיוֹתוֹ קָרוֹב",
+   "diršû YHWH bĕhimmāṣĕʾô qĕrāʾuhû bihyôtô qārôb",
+   "Buscai o SENHOR enquanto se pode achar; invocai-o enquanto está perto.",
+   "דִּרְשׁוּ é imperativo plural de דרשׁ. No campo religioso, דרשׁ é buscar a Deus, consultar; em contexto jurídico, pode ser exigir contas. O contexto decide."
+  ],
+  "dialogo": [
+   [
+    "Professor",
+    "לְמַה טוֹב מִסְפַּר סְטְרוֹנְג?",
+    "lĕmâ ṭôb mispar Sṭrông?",
+    "Para que serve o número de Strong?"
+   ],
+   [
+    "Aluno",
+    "לִמְצֹא אֶת כָּל הַהוֹפָעוֹת שֶׁל הַמִּלָּה.",
+    "limṣôʾ ʾet kol hahôpāʿôt šel hammillâ.",
+    "Para achar todas as ocorrências da palavra."
+   ],
+   [
+    "Professor",
+    "וְהַאִם הַהֶסְבֵּר הַקָּצָר מַסְפִּיק?",
+    "wĕhaʾim hahesbēr haqqāṣār maspîq?",
+    "E a explicação curta basta?"
+   ],
+   [
+    "Aluno",
+    "לֹא, צָרִיךְ לִקְרֹא כָּל הֶקְשֵׁר.",
+    "lōʾ, ṣārîk liqrôʾ kol heqšēr.",
+    "Não, é preciso ler cada contexto."
+   ]
+  ],
+  "resposta": {
+   "pergunta": "מַה הַצַּעַד הָאַחֲרוֹן בְּלִמּוּד מִלָּה? (Qual o último passo no estudo de uma palavra?)",
+   "opcoes": [
+    "לְנַסֵּחַ אֶת הַמַּשְׁמָעוּת בְּיֹשֶׁר",
+    "לְהַעְתִּיק אֶת הַסְּטְרוֹנְג",
+    "לִבְחֹר מַשְׁמָעוּת חֲדָשָׁה"
+   ],
+   "certa": 0,
+   "explicacao": "Depois das ocorrências e contextos, formula-se o sentido com certeza honesta."
+  },
+  "exercicio": {
+   "pergunta": "A maior armadilha no uso do Strong é:",
+   "opcoes": [
+    "Tratar a glosa curta como estudo completo da palavra",
+    "Usar o número para achar ocorrências",
+    "Comparar contextos"
+   ],
+   "certa": 0,
+   "explicacao": "Strong é mapa para as ocorrências; o sentido se decide em cada contexto."
+  },
+  "revisao": "Lexicografia e Strong usados com método: ocorrências, contextos, certeza honesta. Você fecha o bloco avançado; na próxima aula começa a virada para professor: didática do hebraico I."
+ },
+ {
+  "n": 43,
+  "titulo": "Didática do hebraico I",
+  "nivel": "Professor",
+  "objetivo": "Ensinar hebraico bíblico a iniciantes com progressão, leitura desde o início e revisão espaçada.",
+  "destaque": "וְשִׁנַּנְתָּם לְבָנֶיךָ",
+  "translit": "wĕšinnantām lĕbāneykā",
+  "conceitos": [
+   [
+    "Ensinar é fazer o aluno ler, não ouvir sobre ler",
+    "A maior armadilha do ensino de línguas bíblicas é gastar meses em gramática sem ler texto. O bom professor põe o aluno diante de versículos reais desde cedo, nem que sejam frases curtas como יְהוָה רֹעִי. Gramática entra a serviço da leitura: cada regra nova destrava um texto novo. Aluno que lê toda aula não desanima; aluno que só decora tabela, sim."
+   ],
+   [
+    "Progressão pequena e revisão espaçada",
+    "Ensine uma coisa de cada vez, em degraus que o aluno consegue subir: alfabeto, vogais, leitura de sílabas, palavras frequentes, verbos mais comuns. E revise em intervalos crescentes: hoje, amanhã, em uma semana, em um mês. A memória de língua se constrói por reencontros, não por maratona. וְשִׁנַּנְתָּם, 'inculcarás' (Dt 6:7), é repetir até gravar, falando em casa e no caminho."
+   ],
+   [
+    "Frequência manda no vocabulário",
+    "Poucas centenas de palavras cobrem a maior parte do texto bíblico. Ensine primeiro as mais frequentes: preposições, אֲשֶׁר, כִּי, אָמַר, הָיָה, אֱלֹהִים, יְהוָה. O aluno que domina o vocabulário frequente lê páginas inteiras reconhecendo quase tudo, e a confiança dele cresce. Palavra rara se aprende quando aparece, com dicionário na mão."
+   ]
+  ],
+  "exemplos": [
+   [
+    "וְשִׁנַּנְתָּם לְבָנֶיךָ וְדִבַּרְתָּ בָּם",
+    "wĕšinnantām lĕbāneykā wĕdibbartā bām",
+    "E as inculcarás a teus filhos, e delas falarás (Dt 6:7)"
+   ],
+   [
+    "יְהוָה רֹעִי לֹא אֶחְסָר",
+    "YHWH rōʿî lōʾ ʾeḥsār",
+    "O SENHOR é o meu pastor: frase curta para a primeira leitura (Sl 23:1)"
+   ],
+   [
+    "שְׁמַע יִשְׂרָאֵל",
+    "šĕmaʿ Yiśrāʾēl",
+    "Ouve, Israel: duas palavras que abrem um mundo (Dt 6:4)"
+   ],
+   [
+    "בְּרֵאשִׁית בָּרָא אֱלֹהִים",
+    "bĕrēʾšît bārāʾ ʾĕlōhîm",
+    "No princípio criou Deus: a primeira frase da Bíblia (Gn 1:1)"
+   ]
+  ],
+  "leitura": [
+   "Deuteronômio 6:7",
+   "וְשִׁנַּנְתָּם לְבָנֶיךָ וְדִבַּרְתָּ בָּם בְּשִׁבְתְּךָ בְּבֵיתֶךָ וּבְלֶכְתְּךָ בַדֶּרֶךְ וּבְשָׁכְבְּךָ וּבְקוּמֶךָ",
+   "wĕšinnantām lĕbāneykā wĕdibbartā bām bĕšibtĕkā bĕbêteykā ûbĕlektĕkā badderek ûbĕšokbĕkā ûbĕqûmeykā",
+   "E as inculcarás a teus filhos, e delas falarás assentado em tua casa, andando pelo caminho, ao deitar-te e ao levantar-te.",
+   "וְשִׁנַּנְתָּם é piel de שנן, afiar/repetir: ensinar é passar a palavra muitas vezes, em todos os momentos do dia. É a didática mais antiga: repetição viva, não só sala de aula."
+  ],
+  "dialogo": [
+   [
+    "Professor",
+    "אֵיךְ מַתְחִילִים לְלַמֵּד עִבְרִית?",
+    "ʾêk matḥîlîm lĕlammēd ʿibrît?",
+    "Como se começa a ensinar hebraico?"
+   ],
+   [
+    "Aluno",
+    "קוֹרְאִים פָּסוּק קָצָר מִן הַיּוֹם הָרִאשׁוֹן.",
+    "qôrĕʾîm pāsûq qāṣār min hayyôm hārîšôn.",
+    "Lê-se um versículo curto desde o primeiro dia."
+   ],
+   [
+    "Professor",
+    "וְאֵילוּ מִלִּים לוֹמְדִים רִאשׁוֹנָה?",
+    "wĕʾêlû millîm lômĕdîm rîšônâ?",
+    "E quais palavras se aprendem primeiro?"
+   ],
+   [
+    "Aluno",
+    "אֶת הַמִּלִּים הַשְּׁכִיחוֹת בְּיוֹתֵר.",
+    "ʾet hammillîm haššĕkîḥôt bĕyôtēr.",
+    "As palavras mais frequentes."
+   ]
+  ],
+  "resposta": {
+   "pergunta": "מַה עוֹשֶׂה תַּלְמִיד טוֹב בְּכָל שִׁעוּר? (O que um bom aluno faz em cada aula?)",
+   "opcoes": [
+    "קוֹרֵא טֶקְסְט אֲמִתִּי בְּעִבְרִית",
+    "מַעְתִּיק טַבְלָאוֹת בִּלְבַד",
+    "מְחַכֶּה לַסּוֹף כְּדֵי לִקְרֹא"
+   ],
+   "certa": 0,
+   "explicacao": "Leitura real desde cedo, com gramática a serviço do texto."
+  },
+  "exercicio": {
+   "pergunta": "Revisão espaçada significa:",
+   "opcoes": [
+    "Rever em intervalos crescentes: hoje, amanhã, em uma semana, em um mês",
+    "Estudar tudo na véspera",
+    "Nunca rever o que já foi dado"
+   ],
+   "certa": 0,
+   "explicacao": "A memória de língua se fixa por reencontros espaçados."
+  },
+  "revisao": "Didática I: ler desde o início, degraus pequenos, revisão espaçada e vocabulário frequente. Na próxima aula, didática II: erros dos alunos, motivação e como corrigir sem desanimar."
+ },
+ {
+  "n": 44,
+  "titulo": "Didática do hebraico II",
+  "nivel": "Professor",
+  "objetivo": "Diagnosticar erros comuns, corrigir com encorajamento e manter o aluno motivado até a leitura fluente.",
+  "destaque": "חֲנֹךְ לַנַּעַר עַל־פִּי דַרְכּוֹ",
+  "translit": "ḥănōk lannaʿar ʿal-pî darkô",
+  "conceitos": [
+   [
+    "Erros que todo iniciante comete",
+    "Os tropeços são previsíveis: confundir letras parecidas (ד/ר, ה/ח/ת, ב/כ), ler da esquerda para a direita por hábito, ignorar o niqqud ou depender dele para sempre, traduzir palavra por palavra na ordem do português. O professor que conhece o mapa dos erros antecipa, treina o ponto fraco com exercícios curtos e não se surpreende nem irrita quando o erro aparece."
+   ],
+   [
+    "Corrigir sem apagar a coragem",
+    "Correção boa aponta o erro, mostra o certo e faz o aluno repetir certo na hora, terminando em acerto. Elogio específico ('você leu o wayyiqtol certinho') vale mais que elogio vago. Nunca exponha o aluno ao ridículo por errar leitura em voz alta: quem tem vergonha de ler para de ler, e quem para de ler não aprende língua."
+   ],
+   [
+    "Motivação se alimenta de vitória visível",
+    "Mostre progresso com marcos: primeiro versículo lido sozinho, primeiro capítulo, primeiro salmo inteiro. Conecte a língua ao propósito do aluno: pregar melhor, estudar a Bíblia, ensinar outros. חֲנֹךְ לַנַּעַר עַל־פִּי דַרְכּוֹ, 'instrui o menino no caminho dele' (Pv 22:6): ensine conforme o aluno, no ritmo e no caminho dele, sem abandonar o padrão."
+   ]
+  ],
+  "exemplos": [
+   [
+    "חֲנֹךְ לַנַּעַר עַל־פִּי דַרְכּוֹ",
+    "ḥănōk lannaʿar ʿal-pî darkô",
+    "Instrui o menino no caminho em que deve andar (Pv 22:6)"
+   ],
+   [
+    "דֶּרֶךְ",
+    "derek",
+    "Caminho: ד com canto, não confundir com ר"
+   ],
+   [
+    "רֶגֶל",
+    "regel",
+    "Pé: ר arredondado, diferente de ד"
+   ],
+   [
+    "לֵב טוֹב",
+    "lēb ṭôb",
+    "Coração bom: leitura curta para treinar confiança"
+   ]
+  ],
+  "leitura": [
+   "Provérbios 22:6",
+   "חֲנֹךְ לַנַּעַר עַל־פִּי דַרְכּוֹ גַּם כִּי־יַזְקִין לֹא־יָסוּר מִמֶּנָּה",
+   "ḥănōk lannaʿar ʿal-pî darkô gam kî-yazqîn lōʾ-yāsûr mimmennâ",
+   "Instrui o menino no caminho em que deve andar, e, até quando envelhecer, não se desviará dele.",
+   "עַל־פִּי דַרְכּוֹ, 'conforme o caminho dele': didática que respeita o aluno concreto, seu ritmo e seu modo de aprender, sem baixar o alvo."
+  ],
+  "dialogo": [
+   [
+    "Professor",
+    "מַה הַשְּׁגִיאָה הַשְּׁכִיחָה בְּיוֹתֵר?",
+    "mâ haššĕgîʾâ haššĕkîḥâ bĕyôtēr?",
+    "Qual é o erro mais comum?"
+   ],
+   [
+    "Aluno",
+    "לְבַלְבֵּל בֵּין דָּלֶת וְרֵישׁ.",
+    "lĕbalbēl bên dālet wĕrêš.",
+    "Confundir dálet e rêsh."
+   ],
+   [
+    "Professor",
+    "וְאֵיךְ מְתַקְּנִים בְּלִי לְבַיֵּשׁ?",
+    "wĕʾêk mĕtaqqĕnîm bĕlî lĕbayyēš?",
+    "E como corrigir sem envergonhar?"
+   ],
+   [
+    "Aluno",
+    "מַרְאִים אֶת הַנָּכוֹן וְחוֹזְרִים יַחַד.",
+    "marʾîm ʾet hannākôn wĕḥôzĕrîm yaḥad.",
+    "Mostra-se o certo e repete-se junto."
+   ]
+  ],
+  "resposta": {
+   "pergunta": "מַה עוֹשֶׂה הַמּוֹרֶה כְּשֶׁהַתַּלְמִיד טוֹעֶה בִּקְרִיאָה? (O que o professor faz quando o aluno erra na leitura?)",
+   "opcoes": [
+    "מְתַקֵּן בְּרֹךְ וּמְסַיֵּם בְּהַצְלָחָה",
+    "צוֹחֵק עַל הַשְּׁגִיאָה",
+    "מַפְסִיק אֶת הַקְּרִיאָה"
+   ],
+   "certa": 0,
+   "explicacao": "Corrige-se com firmeza e ternura, terminando em acerto do aluno."
+  },
+  "exercicio": {
+   "pergunta": "Confundir ד e ר é erro típico de:",
+   "opcoes": [
+    "Letras parecidas, treinável com exercícios curtos",
+    "Falta de vocação",
+    "Excesso de leitura"
+   ],
+   "certa": 0,
+   "explicacao": "Letras semelhantes são o tropeço clássico inicial; treino dirigido resolve."
+  },
+  "revisao": "Didática II: mapa dos erros, correção que encoraja e motivação por vitórias visíveis. Na próxima aula, montar e ministrar uma aula completa."
+ },
+ {
+  "n": 45,
+  "titulo": "Preparar e ministrar uma aula",
+  "nivel": "Professor",
+  "objetivo": "Planejar uma aula de hebraico com objetivo claro, abertura, desenvolvimento, prática e fechamento.",
+  "destaque": "לִמַּד־דַּעַת אֶת־הָעָם",
+  "translit": "limmad-daʿat ʾet-hāʿām",
+  "conceitos": [
+   [
+    "Aula boa nasce de um objetivo só",
+    "Antes de escolher material, escreva o objetivo em uma frase: 'ao fim, o aluno lerá e traduzirá Salmo 23:1-3 reconhecendo sufixos pronominais'. Objetivo único e verificável guia tudo: o que entra, o que fica para depois, como avaliar. Aula com cinco objetivos não alcança nenhum; aula com um objetivo bem servido deixa o aluno com sensação de avanço."
+   ],
+   [
+    "Estrutura em cinco tempos",
+    "1) Abertura breve que conecta com a aula anterior e desperta curiosidade. 2) Apresentação do conteúdo novo, curto e com exemplos do texto. 3) Prática guiada, com o professor junto. 4) Prática independente, aluno sozinho ou em pares, incluindo conversação. 5) Fechamento com resumo do próprio aluno e ponte para a próxima aula. Quem ministra sem estrutura fala muito e ensina pouco."
+   ],
+   [
+    "Material enxuto e tempo respeitado",
+    "Prepare texto impresso ou na tela, lista curta de vocabulário novo, dois ou três exercícios e a pergunta de conversação. Cronometre as partes e proteja o tempo de prática: é nela que o aluno aprende. Termine no horário com a revisão feita, em vez de correr conteúdo novo no fim. Professor preparado improvisa bem; professor despreparado só improvisa."
+   ]
+  ],
+  "exemplos": [
+   [
+    "לִמַּד־דַּעַת אֶת־הָעָם",
+    "limmad-daʿat ʾet-hāʿām",
+    "Ensinou conhecimento ao povo (Ec 12:9)"
+   ],
+   [
+    "יְהוָה רֹעִי לֹא אֶחְסָר",
+    "YHWH rōʿî lōʾ ʾeḥsār",
+    "Texto-alvo de uma aula: Salmo 23:1"
+   ],
+   [
+    "מַה לָמַדְנוּ הַיּוֹם?",
+    "mâ lāmadnû hayyôm?",
+    "O que aprendemos hoje? Pergunta de fechamento"
+   ],
+   [
+    "בַּשִּׁעוּר הַבָּא נִקְרָא אֶת הַמִּזְמוֹר כֻּלּוֹ",
+    "baššiʿûr habbāʾ niqrāʾ ʾet hammizmôr kullô",
+    "Na próxima aula leremos o salmo inteiro: ponte"
+   ]
+  ],
+  "leitura": [
+   "Eclesiastes 12:9",
+   "וְיֹתֵר שֶׁהָיָה קֹהֶלֶת חָכָם עוֹד לִמַּד־דַּעַת אֶת־הָעָם וְאִזֵּן וְחִקֵּר תִּקֵּן מְשָׁלִים הַרְבֵּה",
+   "wĕyôtēr šehāyâ Qōhelet ḥākām ʿôd limmad-daʿat ʾet-hāʿām wĕʾizzēn wĕḥiqqēr tiqqēn mĕšālîm harbēh",
+   "Além de sábio, o Pregador ensinou conhecimento ao povo; ponderou, investigou e compôs muitos provérbios.",
+   "O retrato do professor: ensina, pondera, investiga e compõe. Preparação e pesquisa vêm antes da aula, não durante."
+  ],
+  "dialogo": [
+   [
+    "Professor",
+    "מַה הַמַּטָּרָה שֶׁל הַשִּׁעוּר הַיּוֹם?",
+    "mâ hammaṭṭārâ šel haššiʿûr hayyôm?",
+    "Qual é o objetivo da aula de hoje?"
+   ],
+   [
+    "Aluno",
+    "לִקְרֹא אֶת מִזְמוֹר כ\"ג בְּעִבְרִית.",
+    "liqrôʾ ʾet mizmôr kôf-gîmel bĕʿibrît.",
+    "Ler o Salmo 23 em hebraico."
+   ],
+   [
+    "Professor",
+    "וּמַה נַעֲשֶׂה בַּסּוֹף הַשִּׁעוּר?",
+    "ûmâ naʿăśeh bĕsôp haššiʿûr?",
+    "E o que faremos no fim da aula?"
+   ],
+   [
+    "Aluno",
+    "נְסַכֵּם וּנְדַבֵּר בְּעִבְרִית.",
+    "nĕsakkēm ûnĕdabbēr bĕʿibrît.",
+    "Resumiremos e conversaremos em hebraico."
+   ]
+  ],
+  "resposta": {
+   "pergunta": "מַה בָּא אַחֲרֵי הַהַצָּגָה בַּשִּׁעוּר? (O que vem depois da apresentação na aula?)",
+   "opcoes": [
+    "תִּרְגּוּל מֻדְרָךְ וְאַחֲרָיו תִּרְגּוּל עַצְמָאִי",
+    "סִיּוּם מִיָּדִי",
+    "בְּחִינָה אֲרֻכָּה"
+   ],
+   "certa": 0,
+   "explicacao": "Depois de apresentar, pratica-se com ajuda e depois com autonomia."
+  },
+  "exercicio": {
+   "pergunta": "O objetivo de aula bem formulado é:",
+   "opcoes": [
+    "Único, claro e verificável ao fim da aula",
+    "Amplo, para caber tudo",
+    "Secreto, só do professor"
+   ],
+   "certa": 0,
+   "explicacao": "Um objetivo verificável guia conteúdo, prática e avaliação."
+  },
+  "revisao": "Preparar e ministrar: objetivo único, cinco tempos, material enxuto e prática protegida. Na próxima aula, como avaliar e revisar o aluno sem transformar prova em ameaça."
+ },
+ {
+  "n": 46,
+  "titulo": "Avaliação e revisão do aluno",
+  "nivel": "Professor",
+  "objetivo": "Avaliar leitura, vocabulário e gramática com critérios justos e revisar a partir dos resultados.",
+  "destaque": "בְּחָנֵנִי אֵל",
+  "translit": "bĕḥānēnî ʾēl",
+  "conceitos": [
+   [
+    "Avaliar para ensinar melhor, não para punir",
+    "Avaliação boa responde: o que o aluno já domina, onde tropeça e o que ensinar em seguida. Prova que só classifica e assusta não melhora ninguém. Por isso avalie em doses pequenas e frequentes: leitura em voz alta de trecho conhecido, cinco palavras do vocabulário, uma frase para traduzir. Resultado vira plano de revisão, não sentença."
+   ],
+   [
+    "Critérios claros antes da prova",
+    "O aluno deve saber antes o que será cobrado e como: ler com niqqud trecho estudado, traduzir sem dicionário palavras frequentes, reconhecer formas verbais trabalhadas. Critério surpresa é injustiça e gera ansiedade que mascara o saber real. Mostre exemplos do formato e treine no mesmo formato: prova justa mede hebraico, não adivinhação."
+   ],
+   [
+    "Revisão a partir do erro",
+    "Junte os erros da turma e revise o padrão, não só o caso: se muitos confundem sufixos, a próxima aula revisa sufixos com texto novo. Devolva a prova corrigida com comentários que ensinam, e dê nova chance de demonstrar o que foi revisado. בְּחָנֵנִי, 'prova-me' (Sl 139:23), mostra exame como caminho de conhecimento, não de condenação."
+   ]
+  ],
+  "exemplos": [
+   [
+    "בְּחָנֵנִי אֵל וְדַע לְבָבִי",
+    "bĕḥānēnî ʾēl wĕdaʿ lĕbābî",
+    "Sonda-me, ó Deus, e conhece o meu coração (Sl 139:23)"
+   ],
+   [
+    "קְרָא אֶת הַפָּסוּק בְּקוֹל",
+    "qĕrāʾ ʾet happāsûq bĕqôl",
+    "Leia o versículo em voz alta: item de avaliação"
+   ],
+   [
+    "תַּרְגֵּם בְּלִי מִלּוֹן",
+    "targēm bĕlî millôn",
+    "Traduza sem dicionário: critério declarado antes"
+   ],
+   [
+    "מַה הַשֹּׁרֶשׁ שֶׁל וַיֹּאמֶר?",
+    "mâ haššōreš šel vayyōʾmer?",
+    "Qual é a raiz de vayyōʾmer? (אמר)"
+   ]
+  ],
+  "leitura": [
+   "Salmo 139:23",
+   "חָקְרֵנִי אֵל וְדַע לְבָבִי בְּחָנֵנִי וְדַע שַׂרְעַפָּי",
+   "ḥāqrēnî ʾēl wĕdaʿ lĕbābî bĕḥānēnî wĕdaʿ śarʿappāy",
+   "Sonda-me, ó Deus, e conhece o meu coração; prova-me e conhece os meus pensamentos.",
+   "בְּחָנֵנִי, de בחן, testar metal no fogo para revelar qualidade. Avaliar é revelar o estado real para tratar, como o ourives com o ouro."
+  ],
+  "dialogo": [
+   [
+    "Professor",
+    "הַאִם אַתָּה מוּכָן לַבְּחִינָה הַקְּצָרָה?",
+    "haʾim ʾattâ mûkān labbĕḥînâ haqqĕṣārâ?",
+    "Você está pronto para a provinha?"
+   ],
+   [
+    "Aluno",
+    "כֵּן, חָזַרְתִּי עַל הַמִּלִּים וְהַפְּסוּקִים.",
+    "kēn, ḥāzartî ʿal hammillîm wĕhappĕsûqîm.",
+    "Sim, revisei as palavras e os versículos."
+   ],
+   [
+    "Professor",
+    "קְרָא לִי אֶת הַפָּסוּק הָרִאשׁוֹן.",
+    "qĕrāʾ lî ʾet happāsûq hārîšôn.",
+    "Leia para mim o primeiro versículo."
+   ],
+   [
+    "Aluno",
+    "יְהוָה רֹעִי לֹא אֶחְסָר.",
+    "YHWH rōʿî lōʾ ʾeḥsār.",
+    "O SENHOR é o meu pastor; nada me faltará."
+   ]
+  ],
+  "resposta": {
+   "pergunta": "לָמָּה מְעָרִיכִים אֶת הַתַּלְמִיד? (Por que se avalia o aluno?)",
+   "opcoes": [
+    "כְּדֵי לָדַעַת מַה לְלַמֵּד הָלְאָה",
+    "כְּדֵי לְהַפְחִיד אוֹתוֹ",
+    "כְּדֵי לְסַיֵּם אֶת הַקּוּרְס"
+   ],
+   "certa": 0,
+   "explicacao": "Avaliação serve para diagnosticar e planejar o ensino seguinte."
+  },
+  "exercicio": {
+   "pergunta": "Critério de prova justo é aquele que:",
+   "opcoes": [
+    "O aluno conhece antes e treinou no mesmo formato",
+    "É surpresa total",
+    "Cobra conteúdo nunca ensinado"
+   ],
+   "certa": 0,
+   "explicacao": "Transparência prévia faz a prova medir hebraico, não ansiedade."
+  },
+  "revisao": "Avaliação e revisão: doses pequenas, critérios claros, erro virando plano. Na próxima aula, prática de ensino com leitura comentada diante de alunos de verdade."
+ },
+ {
+  "n": 47,
+  "titulo": "Prática de ensino: leitura comentada",
+  "nivel": "Professor",
+  "objetivo": "Conduzir uma leitura comentada de texto bíblico, equilibrando língua, sentido e participação.",
+  "destaque": "וַיִּקְרְאוּ בַסֵּפֶר בְּתוֹרַת הָאֱלֹהִים",
+  "translit": "vayyiqrĕʾû bassēper bĕtôrat hāʾĕlōhîm",
+  "conceitos": [
+   [
+    "O modelo de Neemias 8: ler e dar o sentido",
+    "Quando Esdras leu a Lei, os levitas 'liam no livro, na lei de Deus, e davam explicações, de maneira que se entendesse a leitura' (Ne 8:8): וַיִּקְרְאוּ בַסֵּפֶר בְּתוֹרַת הָאֱלֹהִים מְפֹרָשׁ וְשׂוֹם שֶׂכֶל. Leitura comentada é isso: texto lido em voz alta, explicado por partes, até o ouvinte entender. É o formato ideal para ensinar hebraico a quem já ama a Bíblia."
+   ],
+   [
+    "Ritmo da leitura comentada",
+    "Leia um versículo ou dois no hebraico, traduza com a turma, comente só o que destrava o sentido: uma forma verbal, uma palavra-chave, uma imagem. Pergunte antes de explicar: 'quem é o sujeito aqui?' faz o aluno trabalhar. Não comente tudo: comentário que cobre o texto inteiro sufoca a leitura. O texto é o prato; o comentário é o tempero."
+   ],
+   [
+    "Participação sem exposição",
+    "Alterne leitura em coro, leitura de voluntários e leitura do professor. Faça perguntas com resposta alcançável e celebre acertos parciais. Quem participa aprende o dobro de quem só ouve, mas ninguém deve ser forçado a ler sozinho diante de todos antes de estar pronto. Segurança e desafio na dose certa fazem a turma voltar na semana seguinte."
+   ]
+  ],
+  "exemplos": [
+   [
+    "וַיִּקְרְאוּ בַסֵּפֶר בְּתוֹרַת הָאֱלֹהִים מְפֹרָשׁ",
+    "vayyiqrĕʾû bassēper bĕtôrat hāʾĕlōhîm mĕpōrāš",
+    "E leram no livro, na lei de Deus, claramente (Ne 8:8)"
+   ],
+   [
+    "וְשׂוֹם שֶׂכֶל וַיָּבִינוּ בַּמִּקְרָא",
+    "wĕśôm śekel vayyābînû bammiqrāʾ",
+    "E dando explicações, entenderam a leitura (Ne 8:8)"
+   ],
+   [
+    "מִי הַנּוֹשֵׂא בַּפָּסוּק הַזֶּה?",
+    "mî hannôsēʾ bappāsûq hazzeh?",
+    "Quem é o sujeito neste versículo? Pergunta de condução"
+   ],
+   [
+    "קִרְאוּ יַחַד בְּקוֹל",
+    "qirʾû yaḥad bĕqôl",
+    "Leiam juntos em voz alta: leitura em coro"
+   ]
+  ],
+  "leitura": [
+   "Neemias 8:8",
+   "וַיִּקְרְאוּ בַסֵּפֶר בְּתוֹרַת הָאֱלֹהִים מְפֹרָשׁ וְשׂוֹם שֶׂכֶל וַיָּבִינוּ בַּמִּקְרָא",
+   "vayyiqrĕʾû bassēper bĕtôrat hāʾĕlōhîm mĕpōrāš wĕśôm śekel vayyābînû bammiqrāʾ",
+   "E leram no livro, na lei de Deus, claramente, dando explicações, de maneira que se entendesse a leitura.",
+   "מְפֹרָשׁ é 'com clareza, por partes'; שׂוֹם שֶׂכֶל, 'pondo entendimento'. O alvo final é וַיָּבִינוּ, 'e entenderam': leitura comentada só termina quando a turma entende."
+  ],
+  "dialogo": [
+   [
+    "Professor",
+    "נִקְרָא יַחַד אֶת הַפָּסוּק, וְאַחַר כָּךְ נְבָאֵר.",
+    "niqrāʾ yaḥad ʾet happāsûq, wĕʾaḥar kāk nĕbāʾēr.",
+    "Leremos juntos o versículo, e depois explicaremos."
+   ],
+   [
+    "Aluno",
+    "בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ.",
+    "bĕrēʾšît bārāʾ ʾĕlōhîm ʾēt haššāmayim wĕʾēt hāʾāreṣ.",
+    "No princípio criou Deus os céus e a terra."
+   ],
+   [
+    "Professor",
+    "טוֹב מְאֹד. מִי בָּרָא, וּמַה בָּרָא?",
+    "ṭôb mĕʾōd. mî bārāʾ, ûmâ bārāʾ?",
+    "Muito bem. Quem criou, e o que criou?"
+   ],
+   [
+    "Aluno",
+    "אֱלֹהִים בָּרָא אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ.",
+    "ʾĕlōhîm bārāʾ ʾēt haššāmayim wĕʾēt hāʾāreṣ.",
+    "Deus criou os céus e a terra."
+   ]
+  ],
+  "resposta": {
+   "pergunta": "מַה הַמַּטָּרָה שֶׁל קְרִיאָה מְבֹאֶרֶת? (Qual o objetivo da leitura comentada?)",
+   "opcoes": [
+    "שֶׁהַתַּלְמִידִים יָבִינוּ אֶת הַמִּקְרָא",
+    "שֶׁהַמּוֹרֶה יְדַבֵּר כָּל הַזְּמַן",
+    "לְסַיֵּם מַהֵר"
+   ],
+   "certa": 0,
+   "explicacao": "Como em Neemias 8:8: ler claramente até entenderem a leitura."
+  },
+  "exercicio": {
+   "pergunta": "Na leitura comentada, o comentário deve:",
+   "opcoes": [
+    "Destravar o sentido sem sufocar o texto",
+    "Explicar cada palavra sem exceção",
+    "Substituir a leitura do texto"
+   ],
+   "certa": 0,
+   "explicacao": "Comenta-se o que abre o sentido; o texto continua no centro."
+  },
+  "revisao": "Prática de ensino: leitura comentada no modelo de Neemias 8, com ritmo e participação segura. Na próxima e última aula, o projeto final: ensinar Gênesis 1."
+ },
+ {
+  "n": 48,
+  "titulo": "Projeto final: ensinar Gênesis 1",
+  "nivel": "Professor",
+  "objetivo": "Planejar e apresentar uma aula completa ensinando Gênesis 1 a partir do hebraico.",
+  "destaque": "וַיַּרְא אֱלֹהִים כִּי־טוֹב",
+  "translit": "vayyarʾ ʾĕlōhîm kî-ṭôb",
+  "conceitos": [
+   [
+    "O projeto: uma aula, um texto, alunos reais",
+    "O projeto final reúne tudo: você prepara e ministra uma aula sobre Gênesis 1 para alunos de verdade ou simulados, com objetivo único, por exemplo: 'ler e traduzir Gênesis 1:1-5 reconhecendo wayyiqtol e o molde dos dias'. Entregue plano escrito de uma página, material do aluno e, depois da aula, uma autoavaliação honesta: o que funcionou, onde os alunos travaram, o que mudará."
+   ],
+   [
+    "Escolher o recorte certo de Gênesis 1",
+    "O capítulo inteiro é demais para uma aula de iniciantes. Recorte com sabedoria: versículos 1-5 mostram בְּרֵאשִׁית, בָּרָא, וַיֹּאמֶר, יְהִי אוֹר e כִּי־טוֹב; ou o versículo 27, para a imagem de Deus. Recorte pequeno lido com profundidade ensina mais que capítulo inteiro passado às pressas. Aponte o caminho para o restante como tarefa de leitura guiada."
+   ],
+   [
+    "Critérios de uma aula aprovada",
+    "A aula cumpre o objetivo declarado; os alunos leem hebraico de verdade, não só ouvem; há prática guiada, prática independente e momento de conversação; a correção encoraja; o fechamento resume e aponta o próximo passo. E o conteúdo é fiel ao texto: nada inventado, selo honesto onde houver debate, como na duração dos dias. Ensinar assim é multiplicar o que você recebeu neste curso."
+   ]
+  ],
+  "exemplos": [
+   [
+    "בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ",
+    "bĕrēʾšît bārāʾ ʾĕlōhîm ʾēt haššāmayim wĕʾēt hāʾāreṣ",
+    "No princípio criou Deus os céus e a terra (Gn 1:1)"
+   ],
+   [
+    "וַיֹּאמֶר אֱלֹהִים יְהִי אוֹר וַיְהִי־אוֹר",
+    "vayyōʾmer ʾĕlōhîm yĕhî ʾôr vayhî-ʾôr",
+    "E disse Deus: haja luz. E houve luz (Gn 1:3)"
+   ],
+   [
+    "וַיַּרְא אֱלֹהִים אֶת־הָאוֹר כִּי־טוֹב",
+    "vayyarʾ ʾĕlōhîm ʾet-hāʾôr kî-ṭôb",
+    "E viu Deus que a luz era boa (Gn 1:4)"
+   ],
+   [
+    "וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם אֶחָד",
+    "vayhî-ʿereb vayhî-bōqer yôm ʾeḥād",
+    "E houve tarde e manhã: dia primeiro (Gn 1:5)"
+   ]
+  ],
+  "leitura": [
+   "Gênesis 1:1-3",
+   "בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם וְרוּחַ אֱלֹהִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם וַיֹּאמֶר אֱלֹהִים יְהִי אוֹר וַיְהִי־אוֹר",
+   "bĕrēʾšît bārāʾ ʾĕlōhîm ʾēt haššāmayim wĕʾēt hāʾāreṣ wĕhāʾāreṣ hāyĕtâ tōhû wābōhû wĕḥōšek ʿal-pĕnê tĕhôm wĕrûaḥ ʾĕlōhîm mĕraḥepet ʿal-pĕnê hammāyim vayyōʾmer ʾĕlōhîm yĕhî ʾôr vayhî-ʾôr",
+   "No princípio criou Deus os céus e a terra. E a terra era sem forma e vazia, e havia trevas sobre a face do abismo, e o Espírito de Deus pairava sobre a face das águas. E disse Deus: haja luz. E houve luz.",
+   "Este é o recorte sugerido para a aula final: três versículos que contêm criação, caos, Espírito e palavra que cria. Ensine-os devagar, com leitura, tradução e conversação."
+  ],
+  "dialogo": [
+   [
+    "Professor",
+    "הַיּוֹם אַתָּה הַמּוֹרֶה. מַה תְּלַמֵּד?",
+    "hayyôm ʾattâ hammôreh. mâ tĕlammēd?",
+    "Hoje você é o professor. O que ensinará?"
+   ],
+   [
+    "Aluno",
+    "אֲלַמֵּד אֶת בְּרֵאשִׁית פֶּרֶק אֶחָד, פְּסוּקִים אֶחָד עַד חָמֵשׁ.",
+    "ʾălammēd ʾet Bĕrēʾšît pereq ʾeḥād, pĕsûqîm ʾeḥād ʿad ḥāmēš.",
+    "Ensinarei Gênesis capítulo um, versículos um a cinco."
+   ],
+   [
+    "Professor",
+    "וּמַה הַמַּטָּרָה שֶׁל הַשִּׁעוּר?",
+    "ûmâ hammaṭṭārâ šel haššiʿûr?",
+    "E qual é o objetivo da aula?"
+   ],
+   [
+    "Aluno",
+    "שֶׁהַתַּלְמִידִים יִקְרְאוּ וִיתַרְגְּמוּ אֶת הַפְּסוּקִים.",
+    "šehhattalmîdîm yiqrĕʾû wîtargĕmû ʾet happĕsûqîm.",
+    "Que os alunos leiam e traduzam os versículos."
+   ]
+  ],
+  "resposta": {
+   "pergunta": "מַה אַתָּה מְלַמֵּד בַּפְּרוֹיֶקְט הַסּוֹפִי? (O que você ensina no projeto final?)",
+   "opcoes": [
+    "אֶת בְּרֵאשִׁית אֶחָד מִן הָעִבְרִית",
+    "רַק דִּקְדּוּק בְּלִי טֶקְסְט",
+    "שִׁיר חָדָשׁ"
+   ],
+   "certa": 0,
+   "explicacao": "O projeto final é ensinar Gênesis 1 a partir do texto hebraico."
+  },
+  "exercicio": {
+   "pergunta": "Um bom recorte para a aula final sobre Gênesis 1 é:",
+   "opcoes": [
+    "Versículos 1-5, lidos com profundidade",
+    "O capítulo inteiro às pressas para iniciantes",
+    "Nenhum versículo, só teoria"
+   ],
+   "certa": 0,
+   "explicacao": "Recorte pequeno e profundo ensina mais que cobertura apressada."
+  },
+  "revisao": "Você concluiu o curso: da sintaxe à poesia, das leituras guiadas à crítica textual, da exegese à sala de aula. Agora ensine Gênesis 1, avalie com honestidade e continue lendo: professor de hebraico é, para sempre, aluno do texto."
+ }
+]
