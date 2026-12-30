@@ -78,6 +78,13 @@ for (const trecho of [
   'titulo="DALET | TEXTOS ANTIGOS"', 'titulo={meta.titulo}',
   // Celular sem rolar de lado.
   'overflow-x-clip', 'grid-cols-1', 'min-w-0',
+  // Seletor de capítulos como no texto bíblico: botão Capítulo
+  // abre grade embutida, tocar vai ao capítulo e fecha.
+  'seletorAberto', 'aria-expanded', 'textos-antigos-grade-capitulos',
+  'Toque no capítulo', 'grid-cols-5', 'sm:grid-cols-6',
+  'setSeletorAberto(false); irCapitulo(n)',
+  // Subtítulo do capítulo aparece quando a base o traz.
+  'cap?.subtitulo',
 ]) {
   afirmar(view.includes(trecho), `selo/ligação: ${trecho}`);
 }

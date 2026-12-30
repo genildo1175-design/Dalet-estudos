@@ -10811,3 +10811,41 @@ necessárias.
   `src/dalet/biblioteca/TextosAntigosView.tsx`,
   `scripts/check-textos-antigos.ts`,
   `scripts/check-tamanhos.mjs` e este registro.
+
+## Atualização 29 dez 2026 — Seletor de capítulos em Textos antigos (PUBLICADO)
+
+Publicado com aprovação de Genildo em 29 dez 2026 às 21:40 -03,
+sobre a `main` `6a7f384` conferida ao vivo; deploy manual de
+produção na Vercel READY com alias principal, verificado ao
+vivo. Não testado nos aparelhos de Genildo.
+
+Pedido de Genildo em 29 dez 2026 às 21:39 -03: os números dos
+capítulos não ficam todos à vista; como no texto bíblico, botão
+Capítulo na leitura abre a grade embutida, tocar num número vai
+direto àquele capítulo e fecha, fechar sem escolher volta à
+leitura; subtítulos dos livros aparecem quando existirem.
+
+- Preparado localmente sobre a `main`
+  `6a7f384` conferida ao vivo. Grade sempre visível removida;
+  botão **Capítulo N ▾** abre painel embutido com grade
+  5 colunas no celular / 6 em tela maior (padrão do seletor do
+  Leitor), rolagem só dentro do painel, capítulo atual
+  destacado, botão ✕ fecha sem mudar de capítulo.
+- Persistência intacta: capítulo escolhido continua guardado
+  neste aparelho por livro; idioma e cabeçalho padrão revista
+  intactos; celular sem rolar de lado.
+- **Subtítulos:** as bases atuais dos dois livros não trazem
+  campo de subtítulo por capítulo (conferido nos 4 JSON);
+  a leitura já mostra `subtitulo` quando a base o trouxer,
+  sem inventar título. O apêndice do Enoque 108 segue no
+  próprio texto, como na fonte.
+- Arquivos exatos desta etapa (3):
+  `src/dalet/biblioteca/TextosAntigosView.tsx`,
+  `scripts/check-textos-antigos.ts` e este registro.
+- Conferência: `textos-antigos` 67 verdes, `tsc` limpo, build
+  ok, JS total 10.151,7 KB dentro do teto de 11.060 KB.
+  `npm run check` inteiro para na cerca de fronteiras com as
+  21 violações pré-existentes, nenhuma desta etapa.
+- Amostra folha de blocos declarada, não captura:
+  `amostra-seletor-capitulos-textos-antigos-2026-12-29.html`.
+  Não testado nos aparelhos de Genildo.

@@ -33,7 +33,7 @@ import capaJasar from '../../assets/images/textos-antigos-jasar-v1.webp';
  */
 
 interface VersiculoAntigo { n: number; t: string }
-interface CapituloAntigo { capitulo: number; versiculos: VersiculoAntigo[] }
+interface CapituloAntigo { capitulo: number; subtitulo?: string; versiculos: VersiculoAntigo[] }
 interface LivroAntigo {
   livro: string;
   /** Só no arquivo PT: 'pt' e os capítulos já traduzidos. */
@@ -105,6 +105,7 @@ export function TextosAntigosView() {
   const [aberto, setAberto] = useState<LivroId | null>(null);
   const [livro, setLivro] = useState<LivroAntigo | null>(null);
   const [capitulo, setCapitulo] = useState(1);
+  const [seletorAberto, setSeletorAberto] = useState(false);
   const [erro, setErro] = useState(false);
   const [idioma, setIdioma] = useState<Idioma>(() => {
     try { return localStorage.getItem(CHAVE_IDIOMA) === 'en' ? 'en' : 'pt'; }
@@ -129,7 +130,7 @@ export function TextosAntigosView() {
   useEffect(() => {
     if (!meta) return;
     let vivo = true;
-    setLivro(null); setErro(false);
+    setLivro(null); setErro(false); setSeletorAberto(false);
     try {
       const salvo = JSON.parse(localStorage.getItem(CHAVE) ?? '{}');
       setCapitulo(Math.min(Math.max(1, salvo[meta.id] ?? 1), meta.capitulos));
@@ -216,7 +217,7 @@ export function TextosAntigosView() {
         chamada={meta.chamada}
         itens={[
           { id: 'textos-antigos-leitura-idioma', rotulo: 'Idioma do texto' },
-          { id: 'textos-antigos-capitulos', rotulo: 'Capítulos' },
+          { id: 'textos-antigos-capitulos', rotulo: `Capítulo ${capitulo}` },
           { id: 'textos-antigos-texto', rotulo: `Capítulo ${capitulo}` },
         ]}
       />
@@ -233,16 +234,38 @@ export function TextosAntigosView() {
         <BotoesIdioma idioma={idioma} trocarIdioma={trocarIdioma} />
       </section>
 
-      <section id="textos-antigos-capitulos" className="dalet-sumario-secao min-w-0 space-y-3">
-        <h2 className="text-center font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">Capítulos</h2>
-        <nav aria-label="Capítulos" className="flex flex-wrap justify-center gap-1.5">
-          {Array.from({ length: meta.capitulos }, (_, i) => i + 1).map((n) => (
-            <button key={n} type="button" onClick={() => irCapitulo(n)} aria-current={n === capitulo ? 'page' : undefined}
-              className={`min-h-[44px] min-w-[44px] cursor-pointer rounded-full px-2 text-sm font-semibold ${n === capitulo ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]' : 'border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink)]'}`}>
-              {n}
-            </button>
-          ))}
-        </nav>
+      {/* Seletor de capítulos como no texto bíblico: os números
+          não ficam todos à vista; o botão Capítulo abre a grade
+          embutida sobre a leitura, tocar num número vai direto
+          àquele capítulo e fecha; fechar sem escolher volta à
+          leitura no mesmo ponto. */}
+      <section id="textos-antigos-capitulos" className="dalet-sumario-secao relative min-w-0 text-center">
+        <button type="button" onClick={() => setSeletorAberto((v) => !v)}
+          aria-expanded={seletorAberto} aria-controls="textos-antigos-grade-capitulos"
+          className="min-h-[48px] cursor-pointer rounded-full bg-[var(--dalet-olive-900)] px-6 text-sm font-semibold text-[var(--dalet-ivory)]">
+          Capítulo {capitulo} {seletorAberto ? '▴' : '▾'}
+        </button>
+        {seletorAberto && (
+          <div id="textos-antigos-grade-capitulos" role="dialog" aria-label={`Capítulos de ${meta.titulo}`}
+            className="mx-auto mt-3 w-full min-w-0 max-w-2xl rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 text-left shadow-lg sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">{meta.titulo}</h2>
+              <button type="button" onClick={() => setSeletorAberto(false)} aria-label="Fechar capítulos"
+                className="min-h-[48px] min-w-[48px] cursor-pointer rounded-full border border-[var(--dalet-border)] text-base font-semibold text-[var(--dalet-ink)]">✕</button>
+            </div>
+            <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">Toque no capítulo (1–{meta.capitulos}) para abrir</p>
+            <nav aria-label="Capítulos" className="mt-3 grid max-h-[50vh] grid-cols-5 gap-1.5 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-6">
+              {Array.from({ length: meta.capitulos }, (_, i) => i + 1).map((n) => (
+                <button key={n} type="button" aria-label={`Capítulo ${n}`}
+                  onClick={() => { setSeletorAberto(false); irCapitulo(n); }}
+                  aria-current={n === capitulo ? 'page' : undefined}
+                  className={`h-12 cursor-pointer rounded-md font-dalet-mono text-base font-medium ${n === capitulo ? 'border border-[var(--dalet-olive-900)] bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]' : 'border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink)]'}`}>
+                  {n}
+                </button>
+              ))}
+            </nav>
+          </div>
+        )}
       </section>
 
       <section id="textos-antigos-texto" className="dalet-sumario-secao min-w-0">
@@ -251,6 +274,9 @@ export function TextosAntigosView() {
             sem duplicar quando o texto chega. */}
         <article className="mx-auto w-full min-w-0 max-w-3xl space-y-4 rounded-2xl bg-[var(--dalet-surface)] p-5 sm:p-8">
           <h2 className="text-center font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">Capítulo {capitulo}</h2>
+          {cap?.subtitulo && (
+            <h3 className="break-words text-center font-dalet-display text-lg font-semibold text-[var(--dalet-olive-900)]">{cap.subtitulo}</h3>
+          )}
           {erro ? (
             <EmptyState title="Não foi possível abrir o texto" description="Confira a internet e tente de novo. Depois da primeira abertura, ele fica guardado neste aparelho." actionLabel="Tentar de novo" onAction={() => { setErro(false); setAberto(null); setTimeout(() => setAberto(meta.id), 0); }} />
           ) : !livro ? (
