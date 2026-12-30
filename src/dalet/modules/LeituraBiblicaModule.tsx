@@ -3002,10 +3002,16 @@ export default function LeituraBiblicaModule({
         className={`mt-3 w-full space-y-3 ${
           displayPrefs.textWide
             ? 'mx-auto max-w-none px-1.5 sm:px-3 lg:px-4'
-            : displayPrefs.textAlignment === 'justificado'
-              ? 'mx-auto max-w-none px-2 sm:px-3 lg:px-4'
-              : displayPrefs.twoColumns
-                ? 'mx-auto max-w-[1080px] px-4 sm:px-6 lg:px-4'
+            : // Tela dividida (português × original/outra tradução)
+              // usa a MESMA largura do texto em duas colunas
+              // (1080px), mesmo com duas colunas desligadas no Aa:
+              // sem isto ela caía na coluna de 800px e os dois
+              // textos ficavam estreitos, com sobra dos lados
+              // (print de Genildo, 30 dez 2026).
+              telaDividida || displayPrefs.twoColumns
+              ? 'mx-auto max-w-[1080px] px-4 sm:px-6 lg:px-4'
+              : displayPrefs.textAlignment === 'justificado'
+                ? 'mx-auto max-w-none px-2 sm:px-3 lg:px-4'
                 : displayPrefs.textAlignment === 'direita'
                   ? 'ml-auto mr-0 max-w-[800px] px-4 sm:px-6 lg:px-0'
                   : // Esquerda e centralizado: coluna centrada com
@@ -3222,7 +3228,7 @@ export default function LeituraBiblicaModule({
         headingSpacingPercent={displayPrefs.headingSpacingPercent}
         cleanReading={displayPrefs.cleanReading}
         lineHeight={displayPrefs.lineSpacingValue}
-        twoColumns={displayPrefs.twoColumns}
+        twoColumns={displayPrefs.twoColumns && !telaDividida}
         strongAboveWord={strongAboveEfetivo}
         strongAboveWordSizePercent={displayPrefs.strongAboveWordSizePercent}
         strongAboveCodes={strongAboveCodes}

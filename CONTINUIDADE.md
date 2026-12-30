@@ -11145,3 +11145,12 @@ Bíblia completa.
   sincronização 24 verdes, tsc limpo. Deploy manual de produção
   na Vercel; não testado nos aparelhos dele. Para provar, enviar
   novo magic link (limite de e-mails do Supabase) e tocar nele.
+
+- Correção da largura da tela dividida publicada em 30 dez 2026 com
+  aprovação de Genildo (prints dele): a divisão português × original
+  usa a mesma largura do texto em duas colunas (1080px), mesmo com
+  duas colunas desligadas no Aa; antes caía na coluna de 800px e os
+  dois textos ficavam estreitos. Dentro da divisão o português fica
+  em uma coluna; celular empilhado intacto. Prova largura-divisao
+  5 verdes, tsc limpo. Deploy manual de produção na Vercel; não
+  testado nos aparelhos dele.
