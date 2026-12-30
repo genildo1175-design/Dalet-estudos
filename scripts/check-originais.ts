@@ -29,5 +29,10 @@ afirmar(leitor.includes('h-[68dvh]') && leitor.includes('flex-col'), 'celular: d
 afirmar(leitor.includes('Ajustar divisão') && leitor.includes('dalet-tela-dividida-altura-v1'), 'celular: altura ajustável e guardada');
 afirmar((leitor.match(/overflow-y-auto/g) ?? []).length >= 1 && comp.includes('h-full') && comp.includes('overflow-y-auto'), 'celular: português e original com rolagem própria');
 afirmar(!leitor.includes('order-first'), 'celular: português não fica fora da tela');
+afirmar(comp.includes('onPalavra') && comp.includes('abrir no Strong'), 'original: palavra clicável abre Strong');
+afirmar(comp.includes('onNumeroVersiculo') && comp.includes('barra do versículo'), 'original: número abre a barrinha');
+afirmar(leitor.includes('fetchVerseStrongTokens') && leitor.includes("'numero-strong'"), 'leitor: palavra do original resolve Strong do versículo');
+afirmar(leitor.includes('onNumeroVersiculo={handleVerseNumberClick}'), 'leitor: número do original usa a mesma barrinha');
+afirmar(comp.includes('selectedVerseNumber === i + 1'), 'original: versículo selecionado destacado');
 if (falhas.length) { console.error('FALHAS:', falhas); process.exit(1); }
 console.log(`originais: ${ok} verificações verdes`);

@@ -12,9 +12,15 @@ const ARQUIVOS: Record<string, { arquivo: string; credito: string; rtl: boolean 
 const validar = (d: unknown): d is DadosOriginal =>
   !!d && typeof d === 'object' && 'livros' in (d as object);
 
-export default function TelaDivididaOriginal({ bookId, chapter, testament, modoSimples, traducaoAtual, fontSizePx }: {
+export default function TelaDivididaOriginal({ bookId, chapter, testament, modoSimples, traducaoAtual, fontSizePx, selectedVerseNumber, onPalavra, onNumeroVersiculo }: {
   bookId: string; chapter: number; testament: 'AT' | 'NT'; modoSimples: boolean;
   traducaoAtual: 'ARC' | 'CVC'; fontSizePx: number;
+  /** Originais como Bíblia principal (30 dez 2026): palavra abre o
+   *  Strong e o número abre a barrinha do versículo, como no texto
+   *  em português. */
+  selectedVerseNumber?: number | null;
+  onPalavra?: (palavra: string, versiculo: number, textoVersiculo: string, indicePalavra: number) => void;
+  onNumeroVersiculo?: (versiculo: number) => void;
 }) {
   const opcoes: { id: LadoDividido; rotulo: string }[] = [
     { id: 'outra', rotulo: traducaoAtual === 'ARC' ? 'CVC' : 'ARC' },
@@ -71,7 +77,26 @@ export default function TelaDivididaOriginal({ bookId, chapter, testament, modoS
       <div dir={rtl ? 'rtl' : 'ltr'} lang={ladoEfetivo === 'hebraico' ? 'he' : ladoEfetivo === 'grego' ? 'el' : ladoEfetivo === 'aramaico' ? 'syc' : 'pt-BR'}
         className={rtl ? 'text-right' : 'text-left'} style={{ fontSize: fontSizePx, lineHeight: 1.75 }}>
         {versos?.map((texto, i) => texto ? (
-          <p key={i} className="mb-2"><sup className="mx-1 text-[0.65em] font-bold text-[#9A7B2D]">{i + 1}</sup>{texto}</p>
+          <p key={i} className={`mb-2 rounded-lg px-1 ${selectedVerseNumber === i + 1 ? 'bg-[#F3E9C8] outline outline-1 outline-[#C9A227]' : ''}`}>
+            <button type="button" aria-label={`Versículo ${i + 1}: abrir a barra do versículo`}
+              onClick={() => onNumeroVersiculo?.(i + 1)}
+              className="mx-1 min-h-[32px] min-w-[32px] align-super text-[0.65em] font-bold text-[#9A7B2D] cursor-pointer touch-manipulation">
+              {i + 1}
+            </button>
+            {texto.split(/(\s+)/).map((parte, j) => {
+              if (!parte.trim()) return parte;
+              const indice = texto.slice(0, texto.split(/(\s+)/).slice(0, j).join('').length)
+                .split(/\s+/).filter(Boolean).length;
+              return (
+                <button key={j} type="button"
+                  aria-label={`${parte}: abrir no Strong`}
+                  onClick={() => onPalavra?.(parte, i + 1, texto, indice)}
+                  className="cursor-pointer rounded px-0.5 touch-manipulation hover:bg-[#F3E9C8] focus:bg-[#F3E9C8]">
+                  {parte}
+                </button>
+              );
+            })}
+          </p>
         ) : null)}
       </div>
       {ladoEfetivo !== 'outra' && <p className="mt-3 text-xs opacity-75">{ARQUIVOS[ladoEfetivo].credito}</p>}

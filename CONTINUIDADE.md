@@ -11076,3 +11076,27 @@ Bíblia completa.
   guardada no aparelho; ao abrir, a divisão rola para a tela. Web/tablet
   lado a lado intacto. Publicado com deploy manual de produção; não
   testado nos aparelhos dele.
+- Sincronização entre aparelhos + originais como Bíblia principal
+  30 dez 2026 (autorização de Genildo: rodar todos os SQL e concluir
+  tudo): módulo Conta e Sincronização nos dois modos, conta somente
+  por convite no Supabase existente, motor REST sem biblioteca nova;
+  anotações, favoritos, progresso, planos e escolhas sincronizam,
+  conflito guarda cópia local, oração privada nasce desligada e só
+  sincroniza com opt-in, limite de 2 aparelhos imposto no banco.
+  SQL 001–004 preparados em
+  `~/workspace/dalet-sincronizacao-preparo-2026-12-30/sql/` para
+  Genildo rodar um por vez no painel do Supabase (regra do projeto:
+  escrita no Supabase só por SQL rodado por ele); sem os SQL e sem
+  convite/autorização do e-mail, a tela declara o estado e nada
+  local se perde. Originais como Bíblia principal: na tela dividida,
+  clicar numa palavra do hebraico/grego/aramaico abre a ficha Strong
+  (código resolvido pelo interlinear do versículo, por palavra ou
+  posição) e clicar no número abre a mesma barrinha do versículo,
+  com o versículo destacado no original. Provas: sincronização 15
+  verdes (dois aparelhos simulados, oração fora sem opt-in),
+  originais 27 verdes, tsc limpo, build ok, JS 10.177,6 KB dentro
+  do teto. Não testado nos aparelhos dele nem com conta real —
+  depende dos SQL rodados por ele e do convite.
+  Publicado em 30 dez 2026 com aprovação de Genildo ("tenta de novo
+  publicar"), deploy manual de produção na Vercel; SQL 001–004 seguem
+  para ele rodar um por vez depois.

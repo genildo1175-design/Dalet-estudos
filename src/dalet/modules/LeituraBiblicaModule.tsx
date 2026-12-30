@@ -3269,7 +3269,21 @@ export default function LeituraBiblicaModule({
       {telaDividida && (
         <div className="min-h-0 min-w-0 flex-1 lg:flex-none">
         <Suspense fallback={<p className="text-sm">Carregando…</p>}>
-          <TelaDivididaOriginal bookId={currentBook.id} chapter={currentChapter} testament={currentBook.testament} modoSimples={modoSimples} traducaoAtual={selectedEditionId} fontSizePx={fontSizePx} />
+          <TelaDivididaOriginal bookId={currentBook.id} chapter={currentChapter} testament={currentBook.testament} modoSimples={modoSimples} traducaoAtual={selectedEditionId} fontSizePx={fontSizePx}
+            selectedVerseNumber={selectedVerseNumber}
+            onNumeroVersiculo={handleVerseNumberClick}
+            onPalavra={(palavra, versiculo, _textoOriginal, indice) => {
+              const textoPortugues = verses.find((v) => v.number === versiculo)?.text ?? '';
+              void import('../services/wordStudyService')
+                .then(async ({ fetchVerseStrongTokens }) => {
+                  const { tokens, orderedTokens } = await fetchVerseStrongTokens(currentBook.id, currentChapter, versiculo);
+                  const limpar = (t: string) => t.replace(/[^\p{L}\p{M}]/gu, '');
+                  const porPalavra = tokens.find((t) => limpar(t.originalWord) === limpar(palavra));
+                  const codigo = porPalavra?.code ?? orderedTokens[indice]?.code;
+                  openWordStudy(palavra, versiculo, textoPortugues, codigo, indice, 'numero-strong');
+                })
+                .catch(() => openWordStudy(palavra, versiculo, textoPortugues, undefined, indice, 'numero-strong'));
+            }} />
         </Suspense>
         </div>
       )}

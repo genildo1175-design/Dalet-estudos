@@ -91,6 +91,21 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
     ],
   },
   {
+    id: 'cat-conta',
+    title: 'Conta',
+    iconName: 'users',
+    items: [
+      {
+        id: 'nav-conta-sincronizacao',
+        label: 'Conta e sincronização',
+        iconName: 'users',
+        targetModuleId: 'conta-sincronizacao',
+        categoryLabel: 'Conta',
+        description: 'Entrar por convite e sincronizar anotações, favoritos, progresso, planos e escolhas entre aparelhos.',
+      },
+    ],
+  },
+  {
     // Correção de Genildo (25 dez 2026, print): o Centro de Estudos
     // é o menu principal no lugar de "Idiomas Originais". Hebraico,
     // Grego, Strong, léxicos, Morfologia, Sintaxe e Laboratório de

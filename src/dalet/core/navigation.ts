@@ -9,6 +9,7 @@ export type DaletModuleId =
   | 'leitura-biblica'
   | 'devocional'
   | 'central-oracao'
+  | 'conta-sincronizacao'
   | 'comparador-traducoes'
   | 'biblioteca-biblica'
   | 'pesquisa-avancada'

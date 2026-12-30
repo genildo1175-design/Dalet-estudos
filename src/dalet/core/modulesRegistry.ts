@@ -80,6 +80,20 @@ export const DALET_MODULES: DaletModuleDefinition[] = [
     component: lazy(() => import('../modules/CentralOracaoModule')),
   },
   {
+    // Conta e sincronização (30 dez 2026, autorização de Genildo):
+    // conta somente por convite, nos dois modos, módulo preguiçoso.
+    id: 'conta-sincronizacao',
+    label: 'DALET | CONTA E SINCRONIZAÇÃO',
+    shortLabel: 'Conta',
+    group: 'principal',
+    description: 'Anotações, favoritos, progresso, planos e escolhas sincronizados entre os seus aparelhos, por convite.',
+    iconName: 'users',
+    supportsContextPanel: false,
+    modos: ['simples', 'estudo'],
+    defaultContextTitle: 'Conta e Sincronização',
+    component: lazy(() => import('../modules/ContaSincronizacaoModule')),
+  },
+  {
     id: 'comparador-traducoes',
     label: 'Comparador de Traduções',
     shortLabel: 'Traduções',
