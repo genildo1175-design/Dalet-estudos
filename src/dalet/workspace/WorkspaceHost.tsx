@@ -331,14 +331,23 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
       } else {
         const docked = dockTreeSlots(effectiveDockTree(config));
         if (target < 0 || !docked.includes(target)) {
-          target =
-            docked.find(
-              (slot) =>
-                slot !== fromSlot &&
-                panelModuleIds[slot] !== WORKSPACE_PRIMARY_MODULE.id,
-            ) ??
-            docked.find((slot) => slot !== fromSlot) ??
-            fromSlot;
+          const primarySlot = Math.max(
+            0,
+            panelModuleIds.indexOf(WORKSPACE_PRIMARY_MODULE.id),
+          );
+          const visibleTarget = docked.find(
+            (slot) =>
+              slot !== fromSlot &&
+              slot !== primarySlot &&
+              panelModuleIds[slot] !== WORKSPACE_PRIMARY_MODULE.id,
+          );
+          // Correção 30 dez 2026: em tela única, a ficha/Strong
+          // nunca ocupa o lugar da Bíblia (antes fechava o texto e
+          // abria em tela inteira, sem as opções do painel). Abre a
+          // divisão dupla: texto de um lado, ficha do outro, com
+          // flutuar/fechar no cabeçalho do painel.
+          target = visibleTarget ?? (primarySlot === 1 ? 0 : 1);
+          const abreDivisao = visibleTarget === undefined;
           const atual = panelModuleIds.indexOf(moduleId);
           const panelWordStudies = { ...config.panelWordStudies };
           if (atual >= 0 && atual !== target) {
@@ -353,7 +362,18 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
             delete panelWordStudies[target];
           }
           panelModuleIds[target] = moduleId;
-          next = { ...config, panelModuleIds, panelWordStudies };
+          next = abreDivisao
+            ? {
+                ...config,
+                layout: 'dupla-vertical',
+                dockTree: null,
+                closedSlots: (config.closedSlots ?? []).filter(
+                  (slot) => slot !== target,
+                ),
+                panelModuleIds,
+                panelWordStudies,
+              }
+            : { ...config, panelModuleIds, panelWordStudies };
         }
       }
       // Ficha da Palavra aberta entra no contrato do ambiente:

@@ -11117,3 +11117,12 @@ Bíblia completa.
   'Hymn' de Scott Buckley, MP3 enviado por Genildo, CC BY 4.0 com
   crédito visível, 121 segundos. MP3 primeiro, texto depois, deploy
   manual de produção na Vercel; não testado nos aparelhos dele.
+
+- Correção do painel Strong publicada em 30 dez 2026 com aprovação
+  de Genildo: no Leitor, clicar numa palavra não fecha mais o texto
+  bíblico nem abre a ficha em tela inteira. No Workspace em tela
+  única, abre a divisão dupla com a Bíblia de um lado e a ficha do
+  outro, com flutuar/fechar no cabeçalho; fora do Workspace, a ficha
+  abre em gaveta à direita de 460px, com janela flutuante e tela
+  cheia. Prova painel-strong 5 verdes, tsc limpo. Deploy manual de
+  produção na Vercel; não testado nos aparelhos dele.

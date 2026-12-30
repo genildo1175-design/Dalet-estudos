@@ -676,6 +676,8 @@ setStudyPanelOpen(false);
               : 'Estudo da palavra'
         }
         ariaLabel="Estudo da palavra clicada"
+        webInitialMode="drawer"
+        webDrawerWidth={460}
         contentClassName="p-4 sm:p-5"
       >
         {!modoSimples && wordStudy && (
