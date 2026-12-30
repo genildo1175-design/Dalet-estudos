@@ -1,6 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { loadReaderPosition } from '../services/readerPersistenceService';
+import { radioLigada } from '../player/radioDalet';
+import { DaletIcon } from '../ui';
+import { TextoComReferencias } from '../components/TextoComReferencias';
+import type { BibliotecaReferencia } from './bibliotecaTipos';
 import { carregarDadosServidor } from '../core/dadosServidor';
-import { EmptyState, LoadingState, SumarioRevista } from '../ui';
+import { EmptyState, LoadingState } from '../ui';
 import capaEnoque from '../../assets/images/textos-antigos-enoque-v1.webp';
 import capaJasar from '../../assets/images/textos-antigos-jasar-v1.webp';
 
@@ -13,14 +18,12 @@ import capaJasar from '../../assets/images/textos-antigos-jasar-v1.webp';
  * depois. Selos curtos declaram: fora do cânon e, no Jasar, obra
  * medieval de 1625 — não o livro perdido citado na Bíblia.
  *
- * Cabeçalho no padrão revista das Genealogias / Os Tempos de
- * Deus, reutilizando a peça única da casa: SumarioRevista traz
- * a barra de sumário escura fixa e, com `titulo`/`chamada`, o
- * CabecalhoRevista (kicker, manchete serifada entre filetes).
- * A margem e o contêiner padrão das revistas já vêm do módulo
- * da Biblioteca que hospeda esta vista — como Livros e
- * Comentários, ela não repete o
- * contêiner nem a topbar do sol / barra verde da casca.
+ * Cabeçalho no padrão da Biblioteca / Clássicos da fé (print
+ * de Genildo, 29 dez 2026): o módulo hospedeiro mostra as abas
+ * da Biblioteca e a manchete DALET | BIBLIOTECA; esta vista não
+ * repete barra de sumário nem manchete própria. Na leitura, a
+ * barra voltar/Ouvir/favorito/PDF com a linha meio transparente
+ * de progresso vem logo abaixo da manchete, como no Wesley.
  *
  * Português genérico para os dois livros: cada um tem o seu
  * arquivo PT no servidor (enoque-pt-v1.json, jasar-pt-v1.json),
@@ -118,7 +121,10 @@ function Tradutor({ idioma, trocarIdioma }: { idioma: Idioma; trocarIdioma: (nov
   );
 }
 
-export function TextosAntigosView() {
+export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (referencia: BibliotecaReferencia) => void } = {}) {
+  const fontSizePx = loadReaderPosition().fontSizePx;
+  const [voz, setVoz] = useState<'parada'|'falando'|'pausada'>('parada');
+  const [favoritos, setFavoritos] = useState<string[]>(() => { try { return JSON.parse(localStorage.getItem('dalet-textos-antigos-favoritos-v1') ?? '[]'); } catch { return []; } });
   const [aberto, setAberto] = useState<LivroId | null>(null);
   const [livro, setLivro] = useState<LivroAntigo | null>(null);
   const [capitulo, setCapitulo] = useState(1);
@@ -140,6 +146,9 @@ export function TextosAntigosView() {
     try { localStorage.setItem(CHAVE_IDIOMA, novo); } catch { /* segue sem guardar */ }
   };
 
+  const pararVoz = useCallback(() => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); setVoz('parada'); }, []);
+  useEffect(() => pararVoz, [pararVoz, aberto, capitulo, idioma]);
+  const alternarFavorito = (id: LivroId) => setFavoritos((antes) => { const novo = antes.includes(id) ? antes.filter((x) => x !== id) : [...antes, id]; try { localStorage.setItem('dalet-textos-antigos-favoritos-v1', JSON.stringify(novo)); } catch {} return novo; });
   const meta = LIVROS.find((l) => l.id === aberto);
   const livroPt = meta ? ptPorLivro[meta.id] : undefined;
   const temPt = Boolean(livroPt);
@@ -172,18 +181,19 @@ export function TextosAntigosView() {
   // não ao topo da tela (relato de Genildo, 29 dez 2026, Jasar
   // 1 → 2 caindo na barra de menus/sumário). A rolagem espera a
   // grade fechar e o capítulo novo renderizar (altura muda), e
-  // desconta a barra de sumário fixa para o primeiro versículo
+  // desconta a barra fixa da leitura para o primeiro versículo
   // não ficar escondido atrás dela.
   const inicioCapituloRef = useRef<HTMLElement | null>(null);
+  const barraLeituraRef = useRef<HTMLElement | null>(null);
   const rolarPendenteRef = useRef(false);
   const rolarAoInicioDoCapitulo = () => {
     requestAnimationFrame(() => requestAnimationFrame(() => {
       const area = document.getElementById('dalet-workspace');
       const alvo = inicioCapituloRef.current;
       if (!area || !alvo) return;
-      const ALTURA_BARRA_SUMARIO = 76;
+      const alturaBarraLeitura = (barraLeituraRef.current?.getBoundingClientRect().height ?? 0) + 8;
       const destino = area.scrollTop + alvo.getBoundingClientRect().top
-        - area.getBoundingClientRect().top - ALTURA_BARRA_SUMARIO;
+        - area.getBoundingClientRect().top - alturaBarraLeitura;
       area.scrollTo({ top: Math.max(0, destino) });
       alvo.focus({ preventScroll: true });
     }));
@@ -211,16 +221,20 @@ export function TextosAntigosView() {
     }
   };
 
+  const ouvirCapitulo = () => {
+    const capAtual = (idioma === 'pt' ? ptPorLivro[meta?.id as LivroId] : undefined)?.capitulos.find((c) => c.capitulo === capitulo) ?? livro?.capitulos.find((c) => c.capitulo === capitulo);
+    if (!meta || !capAtual || !('speechSynthesis' in window) || radioLigada()) return;
+    if (voz === 'falando') { window.speechSynthesis.pause(); setVoz('pausada'); return; }
+    if (voz === 'pausada') { window.speechSynthesis.resume(); setVoz('falando'); return; }
+    window.speechSynthesis.cancel();
+    for (const v of capAtual.versiculos) { const fala = new SpeechSynthesisUtterance(v.t); fala.lang = idioma === 'pt' ? 'pt-BR' : 'en-US'; fala.onend = () => { if (!window.speechSynthesis.speaking && !window.speechSynthesis.pending) setVoz('parada'); }; window.speechSynthesis.speak(fala); }
+    setVoz('falando');
+  };
   if (!meta) {
     return (
       <section aria-label="Textos antigos" className="min-w-0 max-w-full space-y-5 overflow-x-clip">
-        <SumarioRevista
-          rotulo="DALET | TEXTOS ANTIGOS"
-          titulo="DALET | TEXTOS ANTIGOS"
-          chamada="Escritos antigos fora do cânon, para estudo e comparação — nunca no lugar das Escrituras."
-          itens={[{ id: 'textos-antigos-livros', rotulo: 'Livros' }]}
-        />
-        <section id="textos-antigos-livros" className="dalet-sumario-secao min-w-0 space-y-4">
+        <p className="text-center text-base leading-relaxed text-[var(--dalet-ink-muted)]">Escritos antigos fora do cânon, para estudo e comparação — nunca no lugar das Escrituras.</p>
+        <section id="textos-antigos-livros" className="min-w-0 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">Livros</h2>
             <Tradutor idioma={idioma} trocarIdioma={trocarIdioma} />
@@ -252,61 +266,85 @@ export function TextosAntigosView() {
   const carregandoPt = idioma === 'pt' && !temPt && !ptAusente[meta.id];
   return (
     <section aria-label={meta.titulo} className="min-w-0 max-w-full space-y-5 overflow-x-clip">
-      <SumarioRevista
-        rotulo="DALET | TEXTOS ANTIGOS"
-        titulo={meta.titulo}
-        chamada={meta.chamada}
-        itens={[{ id: 'textos-antigos-texto', rotulo: 'Leitura' }]}
-      />
-      <img src={meta.capa} alt="" className="aspect-[16/9] w-full min-w-0 rounded-2xl object-cover" />
-      <div className="text-center">
-        <button type="button" onClick={() => setAberto(null)}
-          className="min-h-[48px] cursor-pointer rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-5 text-sm font-semibold text-[var(--dalet-ink)]">
-          ← Textos antigos
-        </button>
-      </div>
-
-      {/* Seletor de capítulos como no texto bíblico: os números
-          não ficam todos à vista; o botão Capítulo abre a grade
-          embutida sobre a leitura, tocar num número vai direto
-          àquele capítulo e fecha; fechar sem escolher volta à
-          leitura no mesmo ponto. */}
-      <section id="textos-antigos-capitulos" className="dalet-sumario-secao relative min-w-0 text-center">
-        <button type="button" onClick={() => setSeletorAberto((v) => !v)}
-          aria-expanded={seletorAberto} aria-controls="textos-antigos-grade-capitulos"
-          className="min-h-[48px] cursor-pointer rounded-full bg-[var(--dalet-olive-900)] px-6 text-sm font-semibold text-[var(--dalet-ivory)]">
-          Capítulo {capitulo} {seletorAberto ? '▴' : '▾'}
-        </button>{' '}
-        <Tradutor idioma={idioma} trocarIdioma={trocarIdioma} />
-        {seletorAberto && (
-          <div id="textos-antigos-grade-capitulos" role="dialog" aria-label={`Capítulos de ${meta.titulo}`}
-            className="mx-auto mt-3 w-full min-w-0 max-w-2xl rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 text-left shadow-lg sm:p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">{meta.titulo}</h2>
-              <button type="button" onClick={() => setSeletorAberto(false)} aria-label="Fechar capítulos"
-                className="min-h-[48px] min-w-[48px] cursor-pointer rounded-full border border-[var(--dalet-border)] text-base font-semibold text-[var(--dalet-ink)]">✕</button>
+      {/* Barra da leitura no mesmo padrão dos Clássicos da fé
+          (print de Genildo, Wesley): voltar com o título, Ouvir,
+          favorito e Imprimir/PDF; abaixo, o botão Capítulo com a
+          grade e o tradutor por ícone, sem duplicar função. */}
+      <section id="textos-antigos-capitulos" ref={barraLeituraRef} className="dalet-biblioteca-nao-imprimir sticky top-0 z-10 -mx-1 space-y-2 bg-[var(--dalet-ivory)] px-1 pb-3 pt-1">
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" onClick={() => { pararVoz(); setAberto(null); }}
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 text-sm font-semibold text-[var(--dalet-ink)]">
+            <DaletIcon name="arrow-left" size={15} /> {meta.titulo}
+          </button>
+          <span className="flex-1" />
+          <button type="button" onClick={ouvirCapitulo} aria-label={voz === 'falando' ? 'Pausar a leitura em voz alta' : 'Ouvir este capítulo'}
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 text-sm font-semibold text-[var(--dalet-ink)]">
+            <DaletIcon name={voz === 'falando' ? 'pause' : 'headphones'} size={15} />
+            {voz === 'falando' ? 'Pausar' : voz === 'pausada' ? 'Continuar ouvindo' : 'Ouvir'}
+          </button>
+          {voz !== 'parada' && (
+            <button type="button" onClick={pararVoz} aria-label="Parar a leitura em voz alta"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 text-sm font-semibold text-[var(--dalet-ink)]">
+              <DaletIcon name="stop" size={15} /> Parar
+            </button>
+          )}
+          <button type="button" onClick={() => alternarFavorito(meta.id)} aria-pressed={favoritos.includes(meta.id)}
+            aria-label={favoritos.includes(meta.id) ? 'Remover dos favoritos' : 'Favoritar este livro'}
+            className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink)]">
+            <DaletIcon name="star" size={16} />
+          </button>
+          <button type="button" onClick={() => window.print()}
+            className="inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 text-sm font-semibold text-[var(--dalet-ink)]">
+            Imprimir / salvar em PDF
+          </button>
+        </div>
+        <div className="h-1 overflow-hidden rounded-full bg-[var(--dalet-border)]/60" role="progressbar" aria-label="Progresso no livro" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round((capitulo / meta.capitulos) * 100)}>
+          <div className="h-full rounded-full bg-[var(--dalet-gold-600)]/70 transition-[width] duration-150" style={{ width: `${(capitulo / meta.capitulos) * 100}%` }} />
+        </div>
+        <div className="relative flex flex-wrap items-center gap-2">
+          <button type="button" onClick={() => setSeletorAberto((v) => !v)}
+            aria-expanded={seletorAberto} aria-controls="textos-antigos-grade-capitulos"
+            className="min-h-[48px] cursor-pointer rounded-full bg-[var(--dalet-olive-900)] px-6 text-sm font-semibold text-[var(--dalet-ivory)]">
+            Capítulo {capitulo} {seletorAberto ? '▴' : '▾'}
+          </button>
+          <Tradutor idioma={idioma} trocarIdioma={trocarIdioma} />
+          {seletorAberto && (
+            <div id="textos-antigos-grade-capitulos" role="dialog" aria-label={`Capítulos de ${meta.titulo}`}
+              className="absolute left-0 top-full z-20 mt-2 w-full min-w-0 max-w-2xl rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 text-left shadow-lg sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">{meta.titulo}</h2>
+                <button type="button" onClick={() => setSeletorAberto(false)} aria-label="Fechar capítulos"
+                  className="min-h-[48px] min-w-[48px] cursor-pointer rounded-full border border-[var(--dalet-border)] text-base font-semibold text-[var(--dalet-ink)]">✕</button>
+              </div>
+              <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">Toque no capítulo (1–{meta.capitulos}) para abrir</p>
+              <nav aria-label="Capítulos" className="mt-3 grid max-h-[50vh] grid-cols-5 gap-1.5 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-6">
+                {Array.from({ length: meta.capitulos }, (_, i) => i + 1).map((n) => (
+                  <button key={n} type="button" aria-label={`Capítulo ${n}`}
+                    onClick={() => { setSeletorAberto(false); irCapitulo(n); }}
+                    aria-current={n === capitulo ? 'page' : undefined}
+                    className={`h-12 cursor-pointer rounded-md font-dalet-mono text-base font-medium ${n === capitulo ? 'border border-[var(--dalet-olive-900)] bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]' : 'border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink)]'}`}>
+                    {n}
+                  </button>
+                ))}
+              </nav>
             </div>
-            <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">Toque no capítulo (1–{meta.capitulos}) para abrir</p>
-            <nav aria-label="Capítulos" className="mt-3 grid max-h-[50vh] grid-cols-5 gap-1.5 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-6">
-              {Array.from({ length: meta.capitulos }, (_, i) => i + 1).map((n) => (
-                <button key={n} type="button" aria-label={`Capítulo ${n}`}
-                  onClick={() => { setSeletorAberto(false); irCapitulo(n); }}
-                  aria-current={n === capitulo ? 'page' : undefined}
-                  className={`h-12 cursor-pointer rounded-md font-dalet-mono text-base font-medium ${n === capitulo ? 'border border-[var(--dalet-olive-900)] bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]' : 'border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink)]'}`}>
-                  {n}
-                </button>
-              ))}
-            </nav>
-          </div>
-        )}
+          )}
+        </div>
       </section>
 
-      <section id="textos-antigos-texto" className="dalet-sumario-secao min-w-0">
+      <header className="mx-auto w-full min-w-0 max-w-[760px] space-y-3">
+        <img src={meta.capa} alt="" className="aspect-[16/9] w-full min-w-0 rounded-2xl object-cover" />
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--dalet-gold-700)]">Textos antigos · {meta.capitulos} capítulos</p>
+        <h2 className="font-dalet-display break-words text-4xl font-semibold leading-tight text-[var(--dalet-olive-950)]">{meta.titulo}</h2>
+        <p className="break-words text-base leading-relaxed text-[var(--dalet-ink-muted)]">{meta.chamada}</p>
+      </header>
+      <section id="textos-antigos-texto" className="min-w-0">
         {/* Sem título de capítulo repetido no texto: o capítulo
             aparece só no botão Capítulo, como Genildo pediu. */}
         <article ref={inicioCapituloRef} id="textos-antigos-inicio-capitulo" tabIndex={-1}
           aria-label={`${meta.titulo}, capítulo ${capitulo}`}
-          className="mx-auto w-full min-w-0 max-w-3xl space-y-4 rounded-2xl bg-[var(--dalet-surface)] p-5 outline-none sm:p-8">
+          className="dalet-biblioteca-imprimivel mx-auto w-full min-w-0 max-w-[760px] space-y-4 bg-[var(--dalet-ivory)] px-1 py-2 text-[var(--dalet-ink)] outline-none sm:px-2"
+          style={{ fontSize: `${fontSizePx}px`, lineHeight: 1.75 }}>
           {cap?.subtitulo && (
             <h3 className="break-words text-center font-dalet-display text-lg font-semibold text-[var(--dalet-olive-900)]">{cap.subtitulo}</h3>
           )}
@@ -326,8 +364,9 @@ export function TextosAntigosView() {
                     : `Texto em inglês · ${meta.fonteEn}, domínio público`}
             </p>
             {cap?.versiculos.map((v) => (
-              <p key={v.n} className="break-words text-justify text-base leading-8 text-[var(--dalet-ink)]">
-                <sup className="mr-1 text-xs font-bold text-[var(--dalet-gold-600)]">{v.n}</sup>{v.t}
+              <p key={v.n} className="break-words text-justify">
+                <sup className="mr-1 text-[0.65em] font-bold text-[var(--dalet-gold-700)]">{v.n}</sup>
+                <TextoComReferencias text={v.t} onOpenReference={(ref) => onAbrirReferencia?.({ bookId: ref.bookId, chapter: ref.chapter, verse: ref.verseStart, rotulo: ref.canonical })} />
               </p>
             ))}
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2">

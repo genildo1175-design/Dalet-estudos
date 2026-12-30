@@ -465,7 +465,7 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
       }`}
     >
       <header className="flex flex-col gap-4">
-        {aba === 'livros' || aba === 'comentarios' ? null : aba === 'textos-antigos' ? null : (
+        {aba === 'livros' || aba === 'comentarios' ? null : (
           <CabecalhoRevistaMinhaBiblioteca
             selo={
               minhaBiblioteca
@@ -474,7 +474,7 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
             }
             titulo={tituloAtual}
             subtitulo={
-              aba === 'ler'
+              aba === 'ler' || aba === 'textos-antigos'
                 ? 'Clássicos da fé, sermões, notas, personagens, povos e cada livro da Bíblia — para ler e estudar, no seu ritmo.'
                 : undefined
             }
@@ -508,7 +508,7 @@ export default function BibliotecaBiblicaModule(props: DaletModuleProps) {
 
       {aba === 'textos-antigos' && modo === 'estudo' ? (
         <Suspense fallback={<CarregandoVista />}>
-          <TextosAntigosView />
+          <TextosAntigosView onAbrirReferencia={abrirReferencia} />
         </Suspense>
       ) : aba === 'livros' ? (
         <Suspense fallback={<CarregandoVista />}>

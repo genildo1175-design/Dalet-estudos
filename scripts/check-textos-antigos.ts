@@ -73,11 +73,13 @@ for (const trecho of [
   // Tradutor por ícone (tipo Chrome) na lista e nas leituras:
   // sem rótulo visível, hover "Tradutor", clique abre PT/EN.
   'Português', 'English', 'dalet-textos-antigos-idioma-v1', 'Tradutor',
-  'title="Tradutor"', "rotulo: 'Livros'", "rotulo: 'Leitura'", 'Capítulo {capitulo}',
-  // Cabeçalho padrão revista (barra escura fixa + kicker/manchete/filetes
-  // da peça única), nas páginas lista e leitura.
-  'SumarioRevista', 'rotulo="DALET | TEXTOS ANTIGOS"',
-  'titulo="DALET | TEXTOS ANTIGOS"', 'titulo={meta.titulo}',
+  'title="Tradutor"', 'Capítulo {capitulo}',
+  // Cabeçalho padrão Biblioteca/Wesley: sem barra de sumário
+  // própria; manchete DALET | BIBLIOTECA vem do módulo, barra
+  // voltar/Ouvir/favorito/PDF com linha de progresso meio
+  // transparente logo abaixo dela.
+  'Progresso no livro', 'barraLeituraRef', 'alturaBarraLeitura',
+  'Escritos antigos fora do cânon', '{meta.chamada}',
   // Celular sem rolar de lado.
   'overflow-x-clip', 'grid-cols-1', 'min-w-0',
   // Seletor de capítulos como no texto bíblico: botão Capítulo
@@ -90,7 +92,7 @@ for (const trecho of [
   // Clicar no capítulo vai ao começo do texto dele, não ao
   // topo da tela/sumário (relato Jasar 1 → 2, 29 dez 2026).
   'textos-antigos-inicio-capitulo', 'rolarAoInicioDoCapitulo',
-  'inicioCapituloRef', 'ALTURA_BARRA_SUMARIO', 'preventScroll',
+  'inicioCapituloRef', 'preventScroll',
 ]) {
   afirmar(view.includes(trecho), `selo/ligação: ${trecho}`);
 }
@@ -106,4 +108,10 @@ afirmar(!view.includes("scrollTo({ top: 0 })"), 'capítulo não volta ao topo da
 const modulo = readFileSync(new URL('../src/dalet/modules/BibliotecaBiblicaModule.tsx', import.meta.url), 'utf8');
 afirmar(modulo.includes("a.id !== 'textos-antigos' || modo === 'estudo'"), 'aba só no Estudo');
 afirmar(modulo.includes("aba === 'textos-antigos' && modo === 'estudo'"), 'vista só no Estudo');
+for (const trecho of ['max-w-[760px]','bg-[var(--dalet-ivory)]','fontSizePx','lineHeight: 1.75','TextoComReferencias','onAbrirReferencia','Ouvir','Imprimir / salvar em PDF','dalet-textos-antigos-favoritos-v1','dalet-biblioteca-imprimivel','text-justify']) afirmar(view.includes(trecho), `leitura classicos: ${trecho}`);
+afirmar(!view.includes('max-w-3xl space-y-4 rounded-2xl bg-[var(--dalet-surface)]'), 'sem card branco grande');
+afirmar(modulo.includes('<TextosAntigosView onAbrirReferencia={abrirReferencia} />'), 'referencias ligadas ao Leitor');
+afirmar(!view.includes('SumarioRevista'), 'sem barra de sumário em Textos antigos');
+afirmar(!modulo.includes("aba === 'textos-antigos' ? null"), 'manchete Biblioteca aparece em Textos antigos');
+afirmar(modulo.includes("aba === 'ler' || aba === 'textos-antigos'"), 'subtítulo Biblioteca em Textos antigos');
 console.log(`textos-antigos: ${ok} verificações verdes (Enoque 108/920, Jasar 91/3910, Enoque PT capítulos 1–108/920, Jasar PT ${jasarPtExiste ? `${capsPtJasar.length} capítulos` : 'ainda sem arquivo, inglês declarado'})`);

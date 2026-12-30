@@ -10915,3 +10915,84 @@ do capítulo escolhido.
   `amostra-textos-antigos-capitulo-inicio-2026-12-29.html`.
   Publicado com aprovação de Genildo em 29 dez 2026 às
   22:34 -03. Não testado nos aparelhos dele.
+
+## Atualização 29 dez 2026 — Textos antigos: leitura no padrão Clássicos da fé (PUBLICADO)
+
+Pedido de Genildo em 29 dez 2026 às 22:40–22:41 -03, com
+print da leitura de John Wesley em Clássicos da fé ("DESSE
+JEITO"): Enoque e Jasar com a mesma página creme, fonte e
+texto corrido daquela leitura, sem o card branco grande.
+
+- Base: `main` remota `f3d2332` conferida ao vivo
+  (`git ls-remote`), cópia `dalet-textos-antigos-2026-12-29`.
+- Leitura reaproveitando o padrão de
+  `BibliotecaLeituraView` (Clássicos): coluna de 760px sobre
+  fundo marfim (`--dalet-ivory`), tamanho de fonte do leitor
+  (`fontSizePx`, escolha do Aa) com entrelinha 1,75, texto
+  justificado, número do versículo dourado e referências
+  bíblicas no meio do texto clicáveis em vinho pelo
+  componente único `TextoComReferencias`, ligadas ao Leitor
+  exato pelo `abrirReferencia` que o módulo da Biblioteca já
+  passa às outras leituras (sem duplicar destino).
+- Barra da leitura igual à dos Clássicos: voltar com o
+  título do livro, Ouvir/Pausar/Parar (voz do aparelho, lê o
+  capítulo aberto no idioma aberto, para ao trocar de
+  capítulo/idioma/livro e não fala com a Rádio ligada),
+  favorito guardado neste aparelho
+  (`dalet-textos-antigos-favoritos-v1`) e Imprimir/salvar em
+  PDF (`dalet-biblioteca-imprimivel`, barra fora da
+  impressão). Abaixo, botão Capítulo com grade e tradutor
+  por ícone intactos; cabeçalho padrão revista, banner,
+  selos e rolagem ao começo do capítulo intactos. Saiu o
+  botão centrado "← Textos antigos" (o voltar da barra faz
+  o mesmo, sem duplicar).
+- Arquivos exatos desta etapa (4):
+  `src/dalet/biblioteca/TextosAntigosView.tsx`,
+  `src/dalet/modules/BibliotecaBiblicaModule.tsx` (uma
+  linha: passa `onAbrirReferencia`),
+  `scripts/check-textos-antigos.ts` e este registro.
+- Conferência: `textos-antigos` 93 verdes, `tsc` limpo,
+  build ok. `npm run check` inteiro para na cerca de
+  fronteiras com as 21 violações pré-existentes de outras
+  frentes, nenhuma desta etapa.
+- Amostra folha de blocos declarada, não captura, lado a
+  lado antes/depois com texto real do Jasar 1:
+  `amostra-textos-antigos-leitura-classicos-2026-12-29.html`.
+- Publicado com aprovação de Genildo em 29 dez 2026 às
+  22:48 -03, junto com o cabeçalho sem sumário. Não testado
+  nos aparelhos dele (fonte, toque, voz e PDF no
+  celular/web são prova dele).
+
+## Atualização 29 dez 2026 — Textos antigos: cabeçalho padrão Biblioteca/Wesley (PUBLICADO)
+
+Pedido de Genildo em 29 dez 2026 às 22:46 -03, com dois
+prints: tirar a barra de sumário do cabeçalho de Textos
+antigos (imagem 2, Jasar) e deixar o padrão da imagem 1
+(Biblioteca/Wesley) da linha meio transparente abaixo de
+Ouvir/PDF para cima.
+
+- Sobre a etapa anterior (leitura Clássicos, preparada e não
+  publicada): a vista não usa mais `SumarioRevista` — sem
+  barra escura "Sumário / Leitura" nem manchete própria na
+  lista e na leitura. O módulo da Biblioteca volta a mostrar
+  abas + manchete DALET | BIBLIOTECA com o subtítulo da
+  Biblioteca também na aba Textos antigos.
+- Na leitura, logo abaixo da manchete: barra voltar com
+  título / Ouvir / favorito / Imprimir-PDF, linha meio
+  transparente de progresso no livro (capítulo atual sobre o
+  total), botão Capítulo com grade e tradutor por ícone;
+  depois capa, título e chamada com selos. Lista mantém
+  chamada curta fora do cânon, Livros, tradutor e cartões.
+- Rolagem ao começo do capítulo desconta a altura real da
+  barra fixa da leitura (sem barra de sumário). Capítulo,
+  tradutor, selos, persistência e celular sem rolar de lado
+  intactos.
+- Arquivos desta etapa (4, com a leitura Clássicos):
+  `src/dalet/biblioteca/TextosAntigosView.tsx`,
+  `src/dalet/modules/BibliotecaBiblicaModule.tsx`,
+  `scripts/check-textos-antigos.ts` e este registro.
+- Amostra folha de blocos declarada, não captura:
+  `amostra-textos-antigos-cabecalho-biblioteca-2026-12-29.html`.
+- Publicado com aprovação de Genildo em 29 dez 2026 às
+  22:48 -03, junto com a leitura no padrão Clássicos.
+  Não testado nos aparelhos dele.
