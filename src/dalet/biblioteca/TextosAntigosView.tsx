@@ -8,6 +8,11 @@ import { carregarDadosServidor } from '../core/dadosServidor';
 import { EmptyState, LoadingState } from '../ui';
 import capaEnoque from '../../assets/images/textos-antigos-enoque-v1.webp';
 import capaJasar from '../../assets/images/textos-antigos-jasar-v1.webp';
+import {
+  JOSEFO_ARQUIVO_EN,
+  JOSEFO_ARQUIVO_PT,
+  consumirPedidoJosefo,
+} from '../core/josefoDados';
 
 /**
  * Textos antigos (29 dez 2026): Enoque e Jasar na Biblioteca, só
@@ -25,7 +30,17 @@ import capaJasar from '../../assets/images/textos-antigos-jasar-v1.webp';
  * barra voltar/Ouvir/favorito/PDF com a linha meio transparente
  * de progresso vem logo abaixo da manchete, como no Wesley.
  *
- * Português genérico para os dois livros: cada um tem o seu
+ * Josefo (30 dez 2026) entra na mesma vista, sem vista nova:
+ * História dos Hebreus (Antiguidades, Livro I completo, 22
+ * capítulos) em public/dados/josefo/, em português e inglês,
+ * ligado a Gênesis 1–35; os demais livros das Antiguidades e
+ * a Guerra Judaica ainda não estão aqui e a chamada declara
+ * isso. Sem capa própria ainda, o
+ * cartão usa painel tipográfico — imagem de outro livro não
+ * se empresta. O Leitor chega aqui pelo botão "Ler em Josefo"
+ * do painel Comentários, já na seção exata.
+ *
+ * Português genérico para os livros: cada um tem o seu
  * arquivo PT no servidor (enoque-pt-v1.json, jasar-pt-v1.json),
  * tradução nossa a partir da fonte em domínio público, com selo
  * de IA não revisada. Capítulo ainda sem tradução — ou arquivo
@@ -35,7 +50,8 @@ import capaJasar from '../../assets/images/textos-antigos-jasar-v1.webp';
  * e fica guardada neste aparelho.
  */
 
-interface VersiculoAntigo { n: number; t: string }
+interface ReferenciaAntiga { bookId: string; chapter: number; verseStart: number; verseEnd: number; rotulo: string }
+interface VersiculoAntigo { n: number; t: string; referencias?: ReferenciaAntiga[] }
 interface CapituloAntigo { capitulo: number; subtitulo?: string; versiculos: VersiculoAntigo[] }
 interface LivroAntigo {
   livro: string;
@@ -57,6 +73,9 @@ const LIVROS = [
     resumo:
       'Visões, juízo e os Vigilantes. Citado em Judas 14–15; não faz parte do cânon.',
     selo: 'Fora do cânon · R. H. Charles, 1917, domínio público',
+    seloLeitura: 'fora do cânon',
+    capitulosDisponiveis: null as readonly number[] | null,
+    marcadorSecao: false,
     chamada:
       'Visões, juízo e os Vigilantes — fora do cânon, citado em Judas 14–15. Fonte: R. H. Charles, 1917, domínio público.',
   },
@@ -71,8 +90,28 @@ const LIVROS = [
     resumo:
       'Da criação aos juízes, recontando as histórias antigas. Não é o Jasar perdido citado em Josué 10:13 e 2 Samuel 1:18.',
     selo: 'Fora do cânon · obra medieval, Veneza 1625 · Moses Samuel, 1840, domínio público',
+    seloLeitura: 'fora do cânon · obra medieval, Veneza 1625',
+    capitulosDisponiveis: null as readonly number[] | null,
+    marcadorSecao: false,
     chamada:
       'Da criação aos juízes — fora do cânon e obra medieval, Veneza 1625; não é o Jasar perdido citado em Josué 10:13 e 2 Samuel 1:18. Fonte: Moses Samuel, 1840, domínio público.',
+  },
+  {
+    id: 'josefo',
+    titulo: 'História dos Hebreus',
+    arquivo: JOSEFO_ARQUIVO_EN,
+    arquivoPt: JOSEFO_ARQUIVO_PT,
+    capa: undefined,
+    capitulos: 22,
+    fonteEn: 'William Whiston, 1737',
+    resumo:
+      'Flávio Josefo conta a história do povo hebreu. Antiguidades Judaicas, Livro I completo: 22 capítulos em português e inglês, da criação à morte de Isaque, ligado a Gênesis 1–35.',
+    selo: 'Fonte histórica · não faz parte do cânon · Whiston, 1737, domínio público',
+    seloLeitura: 'fonte histórica · não faz parte do cânon',
+    capitulosDisponiveis: null as readonly number[] | null,
+    marcadorSecao: true,
+    chamada:
+      'Flávio Josefo, Antiguidades Judaicas, Livro I completo — fonte histórica, não faz parte do cânon. Os 22 capítulos, da criação à morte de Isaque, em português e inglês; os demais livros ainda não estão aqui. Fonte: William Whiston, 1737, domínio público.',
   },
 ] as const;
 
@@ -125,9 +164,12 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
   const fontSizePx = loadReaderPosition().fontSizePx;
   const [voz, setVoz] = useState<'parada'|'falando'|'pausada'>('parada');
   const [favoritos, setFavoritos] = useState<string[]>(() => { try { return JSON.parse(localStorage.getItem('dalet-textos-antigos-favoritos-v1') ?? '[]'); } catch { return []; } });
-  const [aberto, setAberto] = useState<LivroId | null>(null);
+  // "Ler em Josefo" (painel Comentários do Leitor): abre direto
+  // no Josefo, no capítulo/seção pedidos, uma vez só.
+  const [pedidoJosefo] = useState(consumirPedidoJosefo);
+  const [aberto, setAberto] = useState<LivroId | null>(pedidoJosefo ? 'josefo' : null);
   const [livro, setLivro] = useState<LivroAntigo | null>(null);
-  const [capitulo, setCapitulo] = useState(1);
+  const [capitulo, setCapitulo] = useState(pedidoJosefo?.capitulo ?? 1);
   const [seletorAberto, setSeletorAberto] = useState(false);
   const [erro, setErro] = useState(false);
   const [idioma, setIdioma] = useState<Idioma>(() => {
@@ -205,9 +247,22 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [capitulo]);
 
+  // Seção pedida pelo Leitor: quando o texto carrega, pousa nela.
+  const secaoPedidaRef = useRef<number | null>(pedidoJosefo?.secao ?? null);
+  useEffect(() => {
+    if (!livro || secaoPedidaRef.current === null) return;
+    const alvo = document.getElementById(`textos-antigos-secao-${secaoPedidaRef.current}`);
+    if (!alvo) return;
+    secaoPedidaRef.current = null;
+    requestAnimationFrame(() => alvo.scrollIntoView({ block: 'start' }));
+  }, [livro, capitulo]);
+
   const irCapitulo = (n: number) => {
     if (!meta) return;
     const alvo = Math.min(Math.max(1, n), meta.capitulos);
+    // Capítulo ainda não disponível não abre
+    // página em branco: o seletor já o mostra desativado.
+    if (meta.capitulosDisponiveis && !meta.capitulosDisponiveis.includes(alvo)) return;
     try {
       const salvo = JSON.parse(localStorage.getItem(CHAVE) ?? '{}');
       localStorage.setItem(CHAVE, JSON.stringify({ ...salvo, [meta.id]: alvo }));
@@ -243,7 +298,14 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
             {LIVROS.map((l) => (
               <button key={l.id} type="button" onClick={() => setAberto(l.id)}
                 className="min-w-0 cursor-pointer overflow-hidden rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]">
-                <img src={l.capa} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />
+                {l.capa ? (
+                  <img src={l.capa} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />
+                ) : (
+                  <span className="flex aspect-[16/9] w-full flex-col items-center justify-center gap-1 bg-[var(--dalet-olive-900)] px-6 text-center">
+                    <span className="font-dalet-display text-3xl font-semibold text-[var(--dalet-ivory)]">{l.titulo}</span>
+                    <span className="text-sm font-semibold text-[var(--dalet-gold-500)]">Flávio Josefo · Antiguidades Judaicas</span>
+                  </span>
+                )}
                 <span className="block space-y-2 p-5">
                   <span className="block break-words font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">{l.titulo}</span>
                   <span className="block break-words text-sm leading-6 text-[var(--dalet-ink)]">{l.resumo}</span>
@@ -316,13 +378,14 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
                 <button type="button" onClick={() => setSeletorAberto(false)} aria-label="Fechar capítulos"
                   className="min-h-[48px] min-w-[48px] cursor-pointer rounded-full border border-[var(--dalet-border)] text-base font-semibold text-[var(--dalet-ink)]">✕</button>
               </div>
-              <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">Toque no capítulo (1–{meta.capitulos}) para abrir</p>
+              <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">Toque no capítulo (1–{meta.capitulos}) para abrir{meta.capitulosDisponiveis ? ` · disponível agora: capítulo ${meta.capitulosDisponiveis.join(', ')}` : ''}</p>
               <nav aria-label="Capítulos" className="mt-3 grid max-h-[50vh] grid-cols-5 gap-1.5 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-6">
                 {Array.from({ length: meta.capitulos }, (_, i) => i + 1).map((n) => (
-                  <button key={n} type="button" aria-label={`Capítulo ${n}`}
+                  <button key={n} type="button" aria-label={meta.capitulosDisponiveis && !meta.capitulosDisponiveis.includes(n) ? `Capítulo ${n}, ainda não disponível` : `Capítulo ${n}`}
+                    disabled={Boolean(meta.capitulosDisponiveis && !meta.capitulosDisponiveis.includes(n))}
                     onClick={() => { setSeletorAberto(false); irCapitulo(n); }}
                     aria-current={n === capitulo ? 'page' : undefined}
-                    className={`h-12 cursor-pointer rounded-md font-dalet-mono text-base font-medium ${n === capitulo ? 'border border-[var(--dalet-olive-900)] bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]' : 'border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink)]'}`}>
+                    className={`h-12 cursor-pointer rounded-md font-dalet-mono text-base font-medium disabled:cursor-default disabled:opacity-35 ${n === capitulo ? 'border border-[var(--dalet-olive-900)] bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]' : 'border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink)]'}`}>
                     {n}
                   </button>
                 ))}
@@ -333,7 +396,14 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
       </section>
 
       <header className="mx-auto w-full min-w-0 max-w-[760px] space-y-3">
-        <img src={meta.capa} alt="" className="aspect-[16/9] w-full min-w-0 rounded-2xl object-cover" />
+        {meta.capa ? (
+          <img src={meta.capa} alt="" className="aspect-[16/9] w-full min-w-0 rounded-2xl object-cover" />
+        ) : (
+          <div className="flex aspect-[16/9] w-full min-w-0 flex-col items-center justify-center gap-1 rounded-2xl bg-[var(--dalet-olive-900)] px-6 text-center">
+            <span className="font-dalet-display text-4xl font-semibold text-[var(--dalet-ivory)]">{meta.titulo}</span>
+            <span className="text-sm font-semibold text-[var(--dalet-gold-500)]">Flávio Josefo · Antiguidades Judaicas, Livro I</span>
+          </div>
+        )}
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--dalet-gold-700)]">Textos antigos · {meta.capitulos} capítulos</p>
         <h2 className="font-dalet-display break-words text-4xl font-semibold leading-tight text-[var(--dalet-olive-950)]">{meta.titulo}</h2>
         <p className="break-words text-base leading-relaxed text-[var(--dalet-ink-muted)]">{meta.chamada}</p>
@@ -356,23 +426,37 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
             <>
             <p className="break-words text-center text-xs font-semibold text-[var(--dalet-ink-muted)]">
               {emPortugues
-                ? `Tradução gerada por IA · não revisada · a partir de ${meta.fonteEn} · fora do cânon${meta.id === 'jasar' ? ' · obra medieval, Veneza 1625' : ''}`
+                ? `Tradução gerada por IA · não revisada · a partir de ${meta.fonteEn} · ${meta.seloLeitura}`
                 : carregandoPt
                   ? 'Carregando a tradução…'
                   : idioma === 'pt'
-                    ? `Este capítulo ainda está em inglês · ${meta.fonteEn}, domínio público`
-                    : `Texto em inglês · ${meta.fonteEn}, domínio público`}
+                    ? `Este capítulo ainda está em inglês · ${meta.fonteEn}, domínio público · ${meta.seloLeitura}`
+                    : `Texto em inglês · ${meta.fonteEn}, domínio público · ${meta.seloLeitura}`}
             </p>
             {cap?.versiculos.map((v) => (
-              <p key={v.n} className="break-words text-justify">
-                <sup className="mr-1 text-[0.65em] font-bold text-[var(--dalet-gold-700)]">{v.n}</sup>
-                <TextoComReferencias text={v.t} onOpenReference={(ref) => onAbrirReferencia?.({ bookId: ref.bookId, chapter: ref.chapter, verse: ref.verseStart, rotulo: ref.canonical })} />
-              </p>
+              <div key={v.n} id={`textos-antigos-secao-${v.n}`} className="scroll-mt-40 space-y-1">
+                <p className="break-words text-justify">
+                  <sup className="mr-1 text-[0.65em] font-bold text-[var(--dalet-gold-700)]">{meta.marcadorSecao ? `§${v.n}` : v.n}</sup>
+                  <TextoComReferencias text={v.t} onOpenReference={(ref) => onAbrirReferencia?.({ bookId: ref.bookId, chapter: ref.chapter, verse: ref.verseStart, rotulo: ref.canonical })} />
+                </p>
+                {v.referencias && v.referencias.length > 0 && (
+                  <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--dalet-ink-muted)]" style={{ fontSize: '13px', lineHeight: 1.5 }}>
+                    <span>Texto bíblico:</span>
+                    {v.referencias.map((ref) => (
+                      <button key={ref.rotulo} type="button"
+                        onClick={() => onAbrirReferencia?.({ bookId: ref.bookId, chapter: ref.chapter, verse: ref.verseStart, rotulo: ref.rotulo })}
+                        className="min-h-[36px] cursor-pointer font-semibold text-[var(--dalet-wine)] underline-offset-2 hover:underline">
+                        {ref.rotulo}
+                      </button>
+                    ))}
+                  </p>
+                )}
+              </div>
             ))}
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
               <button type="button" disabled={capitulo <= 1} onClick={() => irCapitulo(capitulo - 1)}
                 className="min-h-[48px] cursor-pointer rounded-full border border-[var(--dalet-border)] px-5 text-sm font-semibold text-[var(--dalet-ink)] disabled:opacity-40">← Anterior</button>
-              <button type="button" disabled={capitulo >= meta.capitulos} onClick={() => irCapitulo(capitulo + 1)}
+              <button type="button" disabled={capitulo >= meta.capitulos || Boolean(meta.capitulosDisponiveis && !meta.capitulosDisponiveis.includes(capitulo + 1))} onClick={() => irCapitulo(capitulo + 1)}
                 className="min-h-[48px] cursor-pointer rounded-full border border-[var(--dalet-border)] px-5 text-sm font-semibold text-[var(--dalet-ink)] disabled:opacity-40">Próximo →</button>
             </div>
             </>

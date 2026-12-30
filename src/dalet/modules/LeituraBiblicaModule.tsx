@@ -1,4 +1,4 @@
-import { abrirCentroPalavra, abrirPorId, abrirStrong, normalizarBookIdCanonico } from '../core/destinos';
+import { abrirCentroPalavra, abrirLeitura, abrirPorId, abrirStrong, normalizarBookIdCanonico } from '../core/destinos';
 import { reconhecerIdNomeNoTexto } from '../nomes/nomesIndiceLeve';
 import { radioLigada } from '../player/radioDalet';
 import { classeAcimaDaRadio, useRadioLigada } from '../player/useRadioLigada';
@@ -3700,6 +3700,10 @@ export default function LeituraBiblicaModule({
         onOpenAtlas={() => {
           setStudyToolRequest(null);
           onNavigateModule('atlas-biblico');
+        }}
+        onOpenJosefo={() => {
+          setStudyToolRequest(null);
+          onNavigateModule('biblioteca-biblica', abrirLeitura('textos-antigos'));
         }}
         onOpenLab={() => {
           setStudyToolRequest(null);

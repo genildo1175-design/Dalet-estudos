@@ -68,6 +68,9 @@ for (const trecho of [
   // Selos honestos e ligação com os dados do servidor.
   'Fora do cânon', 'obra medieval, Veneza 1625', 'carregarDadosServidor',
   'enoque-v1.json', 'jasar-v1.json', 'enoque-pt-v1.json', 'jasar-pt-v1.json',
+  // Josefo na mesma vista (30 dez 2026): dados em public/dados/josefo/.
+  'História dos Hebreus', 'JOSEFO_ARQUIVO_PT', 'JOSEFO_ARQUIVO_EN',
+  'Fonte histórica · não faz parte do cânon', 'Livro I completo',
   'arquivoPt', 'Tradução gerada por IA · não revisada',
   'Este capítulo ainda está em inglês',
   // Tradutor por ícone (tipo Chrome) na lista e nas leituras:

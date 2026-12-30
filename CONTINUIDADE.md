@@ -11237,3 +11237,26 @@ Bíblia completa.
   sincroniza ainda); na tela inteira a palavra não abre a ficha.
   Prova original-independente 16 verdes, tsc limpo; deploy
   manual de produção na Vercel; não testado nos aparelhos dele.
+
+- História dos Hebreus (Josefo) lote 2 publicado em 30 dez 2026
+  com aprovação de Genildo: Antiguidades Judaicas, Livro I
+  completo (22 capítulos, 81 seções) em português nosso por IA
+  não revisada (18.205 palavras) e inglês integral de William
+  Whiston, 1737, domínio público (Project Gutenberg nº 2848,
+  20.207 palavras; notas de Whiston fora do corpo), em
+  `public/dados/josefo/` no servidor, só baixando ao abrir.
+  Biblioteca → Textos antigos (só Estudo) ganha "História dos
+  Hebreus" com seletor de capítulos, Português/English, ouvir,
+  favorito e referências bíblicas clicáveis por seção; painel
+  Comentários do Leitor ganha a fonte Josefo fora do catálogo
+  dos 9 comentaristas clássicos (604 seções intactas), com selo
+  "Fonte histórica · não faz parte do cânon" e botão "Ler em
+  Josefo" abrindo a seção exata; índice leve de 103 ligações
+  Gênesis 1–35 espelhando as referências dos dados. A tradução
+  brasileira da CPAD nunca foi copiada nem consultada. Os
+  demais livros das Antiguidades (II–XX) e a Guerra Judaica
+  ainda não estão no aparelho, declarado na tela. Prova josefo
+  229 verdes, textos-antigos 99, tsc limpo, build ok, JS total
+  dentro do teto; cerca de fronteiras (23) e ligacao-paineis já
+  falhavam antes desta etapa, sem relação com Josefo. Deploy
+  manual de produção na Vercel; não testado nos aparelhos dele.

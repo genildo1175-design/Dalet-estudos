@@ -30,6 +30,8 @@ import {
   classicCommentariesForChapter,
 } from '../../data/classicCommentary';
 import { HenryAbas } from './HenryCompletoPanel';
+import { JosefoComentariosCard } from './JosefoPanel';
+import { JOSEFO_AUTOR_ID } from '../../core/josefoDados';
 import { HENRY_AUTHOR_ID } from './henryCompletoProvider';
 import {
   CLASSIC_CONTENT_SEAL,
@@ -83,6 +85,8 @@ export interface ReaderStudyPanelProps {
   onOpenWord: (code: string, verse: ReaderVerse) => void;
   onJumpToReference: (bookId: string, chapter: number, verse: number) => void;
   onOpenAtlas?: () => void;
+  /** Biblioteca → Textos antigos, já na seção de Josefo. */
+  onOpenJosefo?: () => void;
   /** Laboratório de Exegese completo, a partir do Até onde. */
   onOpenLab?: () => void;
   onOpenCentro?: (departamento: string, palavra?: { code: string; original: string; transliteration: string; meaning: string; verse: number }) => void;
@@ -1295,6 +1299,18 @@ function Commentaries(props: PanelProps) {
           );
         })}
       </div>
+      {/* Josefo fora do acordeão dos comentaristas: fonte
+          histórica ligada à passagem, só quando há seção dele
+          para este capítulo/versículo. */}
+      <JosefoComentariosCard
+        bookId={currentBook.id}
+        chapter={currentChapter}
+        verse={contextVerse?.number ?? null}
+        scope={request.scope}
+        abertoInicial={request.focusAuthorId === JOSEFO_AUTOR_ID}
+        onJumpToReference={props.onJumpToReference}
+        onOpenJosefo={props.onOpenJosefo}
+      />
     </div>
   );
 }
