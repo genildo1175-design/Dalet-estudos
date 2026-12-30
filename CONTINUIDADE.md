@@ -10849,3 +10849,36 @@ leitura; subtítulos dos livros aparecem quando existirem.
 - Amostra folha de blocos declarada, não captura:
   `amostra-seletor-capitulos-textos-antigos-2026-12-29.html`.
   Não testado nos aparelhos de Genildo.
+
+## Atualização 29 dez 2026 — Textos antigos sem duplicação e tradutor por ícone (PUBLICADO)
+
+Relato de Genildo em 29 dez 2026 às 22:21 -03 na página do
+Jasar: barra de sumário duplicando idioma/capítulo, capítulo
+repetido no botão e no texto, e "Idioma do texto" com
+Português/English sempre visíveis. Selo fora do cânon / obra
+medieval Veneza 1625 mantido por decisão dele ("deixa esse
+daí"); nome "Textos antigos" de volta à lista mantido.
+
+- Preparado localmente sobre a `main` `b2dc02e` conferida ao
+  vivo, aplicativo HTTP 200. Sumário da lista só com "Livros"
+  e da leitura só com "Leitura"; título "Capítulo N" removido
+  do texto, ficando só no botão Capítulo; seções "Idioma do
+  texto" removidas da lista e da leitura.
+- Tradutor por ícone (tipo Chrome) ao lado de "Livros" na
+  lista e ao lado do botão Capítulo na leitura: sem rótulo
+  visível, passar o mouse mostra "Tradutor", clicar abre
+  Português/English, clicar de novo fecha; escolha segue
+  guardada neste aparelho; cabeçalho padrão revista e celular
+  sem rolar de lado intactos.
+- Arquivos exatos desta etapa (3):
+  `src/dalet/biblioteca/TextosAntigosView.tsx`,
+  `scripts/check-textos-antigos.ts` e este registro.
+- Conferência: `textos-antigos` 74 verdes, `tsc` limpo, build
+  ok, JS total 10.151,5 KB dentro do teto de 11.060 KB.
+  `npm run check` inteiro para na cerca de fronteiras com as
+  violações pré-existentes de outras frentes, nenhuma desta
+  etapa.
+- Amostra folha de blocos declarada, não captura:
+  `amostra-textos-antigos-sem-duplicacao-2026-12-29.html`.
+  Publicado com aprovação de Genildo em 29 dez 2026 às
+  22:23 -03. Não testado nos aparelhos dele.

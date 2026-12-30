@@ -88,16 +88,33 @@ function validarLivroDe(id: LivroId) {
   };
 }
 
-function BotoesIdioma({ idioma, trocarIdioma }: { idioma: Idioma; trocarIdioma: (novo: Idioma) => void }) {
+/** Ícone de tradução (tipo Chrome): sem rótulo visível; passar
+ * o mouse mostra "Tradutor", clicar abre Português/English,
+ * clicar de novo fecha. A escolha segue guardada no aparelho. */
+function Tradutor({ idioma, trocarIdioma }: { idioma: Idioma; trocarIdioma: (novo: Idioma) => void }) {
+  const [aberto, setAberto] = useState(false);
   return (
-    <div className="flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Idioma do texto">
-      {([['pt', 'Português'], ['en', 'English']] as const).map(([valor, rotulo]) => (
-        <button key={valor} type="button" onClick={() => trocarIdioma(valor)} aria-pressed={idioma === valor}
-          className={`min-h-[48px] cursor-pointer rounded-full px-6 text-sm font-semibold ${idioma === valor ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]' : 'border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink)]'}`}>
-          {rotulo}
-        </button>
-      ))}
-    </div>
+    <span className="relative inline-flex">
+      <button type="button" title="Tradutor" aria-label="Tradutor" aria-expanded={aberto}
+        onClick={() => setAberto((v) => !v)}
+        className="flex min-h-[48px] min-w-[48px] cursor-pointer items-center justify-center rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink)]">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M4 5h9M8.5 3v2c0 3.5-2.2 6.8-5 8.5M6 8.5c1.2 2.3 3.4 4.4 6 5.5" />
+          <path d="M12.5 21l4.5-10 4.5 10M14.2 17h5.6" />
+        </svg>
+      </button>
+      {aberto && (
+        <span className="absolute right-0 top-full z-20 mt-2 flex flex-col gap-1 rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-2 shadow-lg" role="group" aria-label="Tradutor">
+          {([['pt', 'Português'], ['en', 'English']] as const).map(([valor, rotulo]) => (
+            <button key={valor} type="button" aria-pressed={idioma === valor}
+              onClick={() => { trocarIdioma(valor); setAberto(false); }}
+              className={`min-h-[48px] cursor-pointer whitespace-nowrap rounded-full px-6 text-left text-sm font-semibold ${idioma === valor ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]' : 'text-[var(--dalet-ink)]'}`}>
+              {rotulo}
+            </button>
+          ))}
+        </span>
+      )}
+    </span>
   );
 }
 
@@ -169,21 +186,13 @@ export function TextosAntigosView() {
           rotulo="DALET | TEXTOS ANTIGOS"
           titulo="DALET | TEXTOS ANTIGOS"
           chamada="Escritos antigos fora do cânon, para estudo e comparação — nunca no lugar das Escrituras."
-          itens={[
-            { id: 'textos-antigos-idioma', rotulo: 'Idioma do texto' },
-            { id: 'textos-antigos-livros', rotulo: 'Livros' },
-          ]}
+          itens={[{ id: 'textos-antigos-livros', rotulo: 'Livros' }]}
         />
-        <section id="textos-antigos-idioma" className="dalet-sumario-secao min-w-0 space-y-3">
-          <h2 className="text-center font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">Idioma do texto</h2>
-          <BotoesIdioma idioma={idioma} trocarIdioma={trocarIdioma} />
-          <p className="mx-auto max-w-2xl break-words text-center text-xs font-semibold leading-5 text-[var(--dalet-ink-muted)]">
-            Português: tradução gerada por IA · não revisada, capítulo a capítulo.
-            Onde ainda não há tradução, o capítulo abre em inglês, declarado na tela.
-          </p>
-        </section>
         <section id="textos-antigos-livros" className="dalet-sumario-secao min-w-0 space-y-4">
-          <h2 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">Livros</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">Livros</h2>
+            <Tradutor idioma={idioma} trocarIdioma={trocarIdioma} />
+          </div>
           <div className="grid min-w-0 grid-cols-1 gap-6 sm:grid-cols-2">
             {LIVROS.map((l) => (
               <button key={l.id} type="button" onClick={() => setAberto(l.id)}
@@ -215,11 +224,7 @@ export function TextosAntigosView() {
         rotulo="DALET | TEXTOS ANTIGOS"
         titulo={meta.titulo}
         chamada={meta.chamada}
-        itens={[
-          { id: 'textos-antigos-leitura-idioma', rotulo: 'Idioma do texto' },
-          { id: 'textos-antigos-capitulos', rotulo: `Capítulo ${capitulo}` },
-          { id: 'textos-antigos-texto', rotulo: `Capítulo ${capitulo}` },
-        ]}
+        itens={[{ id: 'textos-antigos-texto', rotulo: 'Leitura' }]}
       />
       <img src={meta.capa} alt="" className="aspect-[16/9] w-full min-w-0 rounded-2xl object-cover" />
       <div className="text-center">
@@ -228,11 +233,6 @@ export function TextosAntigosView() {
           ← Textos antigos
         </button>
       </div>
-
-      <section id="textos-antigos-leitura-idioma" className="dalet-sumario-secao min-w-0 space-y-3">
-        <h2 className="text-center font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">Idioma do texto</h2>
-        <BotoesIdioma idioma={idioma} trocarIdioma={trocarIdioma} />
-      </section>
 
       {/* Seletor de capítulos como no texto bíblico: os números
           não ficam todos à vista; o botão Capítulo abre a grade
@@ -244,7 +244,8 @@ export function TextosAntigosView() {
           aria-expanded={seletorAberto} aria-controls="textos-antigos-grade-capitulos"
           className="min-h-[48px] cursor-pointer rounded-full bg-[var(--dalet-olive-900)] px-6 text-sm font-semibold text-[var(--dalet-ivory)]">
           Capítulo {capitulo} {seletorAberto ? '▴' : '▾'}
-        </button>
+        </button>{' '}
+        <Tradutor idioma={idioma} trocarIdioma={trocarIdioma} />
         {seletorAberto && (
           <div id="textos-antigos-grade-capitulos" role="dialog" aria-label={`Capítulos de ${meta.titulo}`}
             className="mx-auto mt-3 w-full min-w-0 max-w-2xl rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 text-left shadow-lg sm:p-5">
@@ -269,11 +270,9 @@ export function TextosAntigosView() {
       </section>
 
       <section id="textos-antigos-texto" className="dalet-sumario-secao min-w-0">
-        {/* O título do capítulo fica sempre montado, também
-            carregando/erro: é o título que o sumário anuncia,
-            sem duplicar quando o texto chega. */}
+        {/* Sem título de capítulo repetido no texto: o capítulo
+            aparece só no botão Capítulo, como Genildo pediu. */}
         <article className="mx-auto w-full min-w-0 max-w-3xl space-y-4 rounded-2xl bg-[var(--dalet-surface)] p-5 sm:p-8">
-          <h2 className="text-center font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">Capítulo {capitulo}</h2>
           {cap?.subtitulo && (
             <h3 className="break-words text-center font-dalet-display text-lg font-semibold text-[var(--dalet-olive-900)]">{cap.subtitulo}</h3>
           )}

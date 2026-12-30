@@ -70,8 +70,10 @@ for (const trecho of [
   'enoque-v1.json', 'jasar-v1.json', 'enoque-pt-v1.json', 'jasar-pt-v1.json',
   'arquivoPt', 'Tradução gerada por IA · não revisada',
   'Este capítulo ainda está em inglês',
-  // Botão Português/English na lista e nas leituras, escolha salva.
-  'Português', 'English', 'dalet-textos-antigos-idioma-v1', 'BotoesIdioma',
+  // Tradutor por ícone (tipo Chrome) na lista e nas leituras:
+  // sem rótulo visível, hover "Tradutor", clique abre PT/EN.
+  'Português', 'English', 'dalet-textos-antigos-idioma-v1', 'Tradutor',
+  'title="Tradutor"', "rotulo: 'Livros'", "rotulo: 'Leitura'", 'Capítulo {capitulo}',
   // Cabeçalho padrão revista (barra escura fixa + kicker/manchete/filetes
   // da peça única), nas páginas lista e leitura.
   'SumarioRevista', 'rotulo="DALET | TEXTOS ANTIGOS"',
@@ -91,6 +93,11 @@ for (const trecho of [
 // A vista não duplica a casca (topbar do sol / barra verde) nem o
 // contêiner padrão da Biblioteca que a hospeda.
 afirmar(!view.includes('max-w-[1440px]'), 'sem contêiner duplicado');
+// Sem duplicação relatada por Genildo: nada de "Idioma do texto",
+// sumário sem idioma/capítulo repetidos e capítulo só no botão.
+afirmar(!view.includes('Idioma do texto'), 'sem rótulo Idioma do texto');
+afirmar(!view.includes('BotoesIdioma'), 'sem botões PT/EN sempre visíveis');
+afirmar((view.match(/Capítulo \{capitulo\}/g) ?? []).length === 1, 'capítulo só no botão');
 const modulo = readFileSync(new URL('../src/dalet/modules/BibliotecaBiblicaModule.tsx', import.meta.url), 'utf8');
 afirmar(modulo.includes("a.id !== 'textos-antigos' || modo === 'estudo'"), 'aba só no Estudo');
 afirmar(modulo.includes("aba === 'textos-antigos' && modo === 'estudo'"), 'vista só no Estudo');
