@@ -11061,3 +11061,10 @@ Bíblia completa.
   fronteiras pré-existente (21); leitura/modo têm asserções antigas
   quebradas sem relação com esta etapa. Publicado com deploy manual
   de produção; não testado nos aparelhos dele.
+- Correção celular 30 dez 2026: defeito relatado por Genildo, botão
+  Dividir aparecia mas não dividia no aparelho. Causa: no empilhado o
+  segundo texto nascia depois do capítulo inteiro, fora da tela.
+  Agora aparece logo abaixo do botão, com altura de 55% da tela e
+  rolagem própria no celular; web/tablet lado a lado intacto. Prova
+  originais 20 verdes, tsc limpo, build ok, JS 10.161,8 KB. Publicado
+  com deploy manual de produção; não testado nos aparelhos dele.

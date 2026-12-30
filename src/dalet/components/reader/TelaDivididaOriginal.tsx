@@ -55,7 +55,7 @@ export default function TelaDivididaOriginal({ bookId, chapter, testament, modoS
   }, [bookId, chapter, ladoEfetivo, traducaoAtual]);
   const rtl = ladoEfetivo !== 'outra' && ARQUIVOS[ladoEfetivo].rtl;
   return (
-    <section aria-label="Texto ao lado" className="min-w-0 rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4">
+    <section aria-label="Texto ao lado" className="max-h-[55dvh] min-w-0 overflow-y-auto overscroll-contain rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 lg:max-h-none lg:overflow-visible">
       <div className="mb-3 flex flex-wrap gap-2">
         {opcoes.map((o) => (
           <button key={o.id} type="button" aria-pressed={ladoEfetivo === o.id}

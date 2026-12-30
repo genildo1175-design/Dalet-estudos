@@ -3165,7 +3165,7 @@ export default function LeituraBiblicaModule({
           </button>
         </div>
       )}
-      <div className={telaDividida ? 'grid min-w-0 gap-4 lg:grid-cols-2' : undefined}>
+      <div className={telaDividida ? 'flex min-w-0 flex-col gap-4 lg:grid lg:grid-cols-2' : undefined}>
       <div className="min-w-0">
       <ReaderVerseList
         annotationMode={annotationMode}
@@ -3255,9 +3255,11 @@ export default function LeituraBiblicaModule({
       />
       </div>
       {telaDividida && (
+        <div className="order-first min-w-0 lg:order-none">
         <Suspense fallback={<p className="text-sm">Carregando…</p>}>
           <TelaDivididaOriginal bookId={currentBook.id} chapter={currentChapter} testament={currentBook.testament} modoSimples={modoSimples} traducaoAtual={selectedEditionId} fontSizePx={fontSizePx} />
         </Suspense>
+        </div>
       )}
       </div>
 
