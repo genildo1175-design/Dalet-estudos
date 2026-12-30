@@ -3260,6 +3260,9 @@ export default function LeituraBiblicaModule({
         headingSpacingPercent={displayPrefs.headingSpacingPercent}
         cleanReading={displayPrefs.cleanReading}
         lineHeight={displayPrefs.lineSpacingValue}
+        // Na tela dividida o português é UMA coluna ao lado do
+        // original; duas colunas do Aa voltam ao fechar a divisão
+        // (a escolha salva não muda).
         twoColumns={displayPrefs.twoColumns && !telaDividida}
         strongAboveWord={strongAboveEfetivo}
         strongAboveWordSizePercent={displayPrefs.strongAboveWordSizePercent}
@@ -3314,6 +3317,8 @@ export default function LeituraBiblicaModule({
             strongOriginal={!modoSimples && displayPrefs.strongAboveOriginal}
             strongSizePercent={displayPrefs.strongAboveWordSizePercent}
             traducaoOriginal={displayPrefs.originalTranslation}
+            onAnotarVersiculo={abrirAnotacaoVersiculo}
+            onEstudoVersiculo={() => openPanelTab('contexto')}
             onPalavra={(palavra, versiculo, _textoOriginal, indice, codigoConfirmado) => {
               const textoPortugues = verses.find((v) => v.number === versiculo)?.text ?? '';
               if (codigoConfirmado) {

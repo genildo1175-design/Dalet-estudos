@@ -3,6 +3,8 @@ import { carregarDadosServidor } from '../../core/dadosServidor';
 import { getBiblicalTextService } from '../../services/biblicalTextService';
 import { readerStrongAboveLineHeight, type ReaderOriginalTranslation } from '../../services/readerDisplayPrefs';
 import { falarTexto, pararVoz } from '../pronuncia';
+import { VERSE_HIGHLIGHT_OPTIONS, type VerseHighlightTone } from '../../core/biblicalBooks';
+import { DaletIcon } from '../../ui';
 import {
   casarTokensOriginal,
   type TokenOriginalStrong,
@@ -18,7 +20,7 @@ const ARQUIVOS: Record<string, { arquivo: string; credito: string; rtl: boolean 
 const validar = (d: unknown): d is DadosOriginal =>
   !!d && typeof d === 'object' && 'livros' in (d as object);
 
-export default function TelaDivididaOriginal({ bookId, bookName, chapter, testament, modoSimples, traducaoAtual, fontSizePx, selectedVerseNumber, versosPortugues = [], onPalavra, strongOriginal = false, strongSizePercent = 100, traducaoOriginal = 'atual' }: {
+export default function TelaDivididaOriginal({ bookId, bookName, chapter, testament, modoSimples, traducaoAtual, fontSizePx, selectedVerseNumber, versosPortugues = [], onPalavra, strongOriginal = false, strongSizePercent = 100, traducaoOriginal = 'atual', onAnotarVersiculo, onEstudoVersiculo }: {
   bookId: string; bookName?: string; chapter: number; testament: 'AT' | 'NT'; modoSimples: boolean;
   /** Tradução em português por versículo (índice 0 = v.1), para a
    *  tela inteira do original mostrar a tradução embaixo de cada
@@ -40,6 +42,11 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
    *  2026): 'atual' acompanha a leitura, ARC/CVC fixa, 'nenhuma'
    *  mostra só o original. */
   traducaoOriginal?: ReaderOriginalTranslation;
+  /** Mesma barrinha de propriedades do português (print de
+   *  Genildo, 30 dez 2026): Anotar e Estudo & Exegese do
+   *  versículo, vindos do Leitor. */
+  onAnotarVersiculo?: (versiculo: number) => void;
+  onEstudoVersiculo?: (versiculo: number) => void;
 }) {
   const opcoes: { id: LadoDividido; rotulo: string }[] = [
     { id: 'outra', rotulo: traducaoAtual === 'ARC' ? 'CVC' : 'ARC' },
@@ -173,27 +180,57 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
     : versosOutraTraducao ?? [];
   const [aviso, setAviso] = useState('');
   const chaveMarcas = `dalet-original-marcas-v1:${ladoEfetivo}:${bookId}:${chapter}`;
-  const [marcas, setMarcas] = useState<Record<number, string>>(() => {
-    try { return JSON.parse(localStorage.getItem(chaveMarcas) ?? '{}') as Record<number, string>; } catch { return {}; }
+  // Marca guarda o tom (mesmas bolinhas do português); marcas
+  // antigas em hexadecimal são convertidas para o tom mais perto.
+  const lerMarcas = (): Record<number, VerseHighlightTone> => {
+    try {
+      const bruto = JSON.parse(localStorage.getItem(chaveMarcas) ?? '{}') as Record<number, string>;
+      const legado: Record<string, VerseHighlightTone> = {
+        '#F7E08B': 'amarelo-vivo', '#BFE3B4': 'verde-vivo',
+        '#F5C6D6': 'rosa-vivo', '#BDD7F2': 'azul-vivo',
+      };
+      const out: Record<number, VerseHighlightTone> = {};
+      for (const [v, valor] of Object.entries(bruto)) {
+        const tom = legado[valor] ?? (valor as VerseHighlightTone);
+        if (VERSE_HIGHLIGHT_OPTIONS.some((o) => o.id === tom && o.id !== 'none')) out[Number(v)] = tom;
+      }
+      return out;
+    } catch { return {}; }
+  };
+  const [marcas, setMarcas] = useState<Record<number, VerseHighlightTone>>(lerMarcas);
+  const chaveFavoritos = `dalet-original-favoritos-v1:${ladoEfetivo}:${bookId}:${chapter}`;
+  const [favoritos, setFavoritos] = useState<number[]>(() => {
+    try { return JSON.parse(localStorage.getItem(chaveFavoritos) ?? '[]') as number[]; } catch { return []; }
   });
   useEffect(() => {
-    try { setMarcas(JSON.parse(localStorage.getItem(chaveMarcas) ?? '{}') as Record<number, string>); } catch { setMarcas({}); }
+    setMarcas(lerMarcas());
+    try { setFavoritos(JSON.parse(localStorage.getItem(chaveFavoritos) ?? '[]') as number[]); } catch { setFavoritos([]); }
     setVersoSel(null);
-  }, [chaveMarcas]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chaveMarcas, chaveFavoritos]);
   useEffect(() => {
     if (!telaInteira) return;
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setTelaInteira(false); };
     window.addEventListener('keydown', esc);
     return () => window.removeEventListener('keydown', esc);
   }, [telaInteira]);
-  const CORES_MARCA = ['#F7E08B', '#BFE3B4', '#F5C6D6', '#BDD7F2'];
-  const marcar = (verso: number) => {
+  // Bolinha tocada marca naquela cor; tocar na mesma cor ou na
+  // bolinha vazia (sem marcação) apaga — igual ao português.
+  const marcar = (verso: number, tom: VerseHighlightTone) => {
     setMarcas((antes) => {
       const proxima = { ...antes };
-      const atual = CORES_MARCA.indexOf(proxima[verso]);
-      if (atual === CORES_MARCA.length - 1) delete proxima[verso];
-      else proxima[verso] = CORES_MARCA[atual + 1];
+      if (tom === 'none' || proxima[verso] === tom) delete proxima[verso];
+      else proxima[verso] = tom;
       try { localStorage.setItem(chaveMarcas, JSON.stringify(proxima)); } catch { /* segue sem guardar */ }
+      return proxima;
+    });
+  };
+  const classeMarca = (verso: number) =>
+    VERSE_HIGHLIGHT_OPTIONS.find((o) => o.id === marcas[verso])?.surfaceClass ?? '';
+  const alternarFavorito = (verso: number) => {
+    setFavoritos((antes) => {
+      const proxima = antes.includes(verso) ? antes.filter((v) => v !== verso) : [...antes, verso];
+      try { localStorage.setItem(chaveFavoritos, JSON.stringify(proxima)); } catch { /* segue sem guardar */ }
       return proxima;
     });
   };
@@ -214,30 +251,69 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
       else { await navigator.clipboard.writeText(texto); setAviso(`Versículo ${verso} copiado para compartilhar.`); }
     } catch { /* pessoa cancelou o compartilhamento */ }
   };
+  // Barrinha de propriedades do versículo IGUAL à do português
+  // (print de Genildo, 30 dez 2026): bolinhas coloridas,
+  // compartilhar, copiar, favorito, Anotar, Ouvir daqui e, no
+  // Estudo, Estudo & Exegese — tudo deste lado, sem mexer no
+  // português. Quebra em linhas no celular, sem rolar de lado.
   const barraVerso = (verso: number) => (
-    <span dir="ltr" className="mx-1 inline-flex flex-wrap items-center gap-1 align-middle">
-      {idiomaVoz && (
-        <button type="button" aria-label={`Ouvir o versículo ${verso} em ${ladoEfetivo}`}
-          onClick={() => void ouvir(verso, versos?.[verso - 1] ?? '')}
-          className="min-h-[36px] rounded-full border border-[var(--dalet-border)] px-3 text-xs font-semibold cursor-pointer touch-manipulation">
-          {ouvindo === verso ? '■ Parar' : '🔊 Ouvir'}
+    <span dir="ltr" data-dalet-verse-bar="original"
+      className="mt-1.5 flex max-w-full flex-wrap items-center gap-1 rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-1.5 py-1 text-left shadow-sm sm:rounded-full">
+      {VERSE_HIGHLIGHT_OPTIONS.map((opt) => {
+        const ativa = (marcas[verso] ?? 'none') === opt.id;
+        return (
+          <button key={opt.id} type="button"
+            onClick={() => marcar(verso, opt.id)}
+            aria-pressed={ativa} aria-label={opt.label} title={opt.label}
+            className={`h-6 w-6 shrink-0 rounded-full border transition-transform cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${opt.swatchClass} ${ativa ? 'ring-2 ring-[var(--dalet-olive-900)] scale-110' : 'hover:scale-110'}`} />
+        );
+      })}
+      <span aria-hidden="true" className="mx-0.5 h-5 w-px shrink-0 bg-[var(--dalet-border)]" />
+      <button type="button" onClick={() => void compartilhar(verso)}
+        aria-label="Compartilhar versículo" title="Compartilhar versículo"
+        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]">
+        <DaletIcon name="share" size={15} />
+      </button>
+      <button type="button" onClick={() => void copiar(verso)}
+        aria-label="Copiar versículo" title="Copiar versículo"
+        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]">
+        <DaletIcon name="copy" size={15} />
+      </button>
+      <button type="button" onClick={() => alternarFavorito(verso)}
+        aria-label={favoritos.includes(verso) ? 'Remover favorito' : 'Favoritar versículo'}
+        aria-pressed={favoritos.includes(verso)}
+        title={favoritos.includes(verso) ? 'Remover favorito' : 'Favoritar'}
+        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]">
+        <DaletIcon name="star" size={15}
+          className={favoritos.includes(verso) ? 'fill-[var(--dalet-gold-500)] text-[var(--dalet-gold-600)]' : ''} />
+      </button>
+      {onAnotarVersiculo && (
+        <button type="button" onClick={() => onAnotarVersiculo(verso)}
+          aria-label="Anotar este versículo no Caderno" title="Anotar no Caderno"
+          className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full px-2 text-xs font-semibold text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]">
+          <DaletIcon name="pencil" size={15} /><span>Anotar</span>
         </button>
       )}
-      <button type="button" aria-label={`Marcar o versículo ${verso} no original`}
-        onClick={() => marcar(verso)}
-        className="min-h-[36px] rounded-full border border-[var(--dalet-border)] px-3 text-xs font-semibold cursor-pointer touch-manipulation">
-        🖍 Marcar
-      </button>
-      <button type="button" aria-label={`Copiar o versículo ${verso} no original`}
-        onClick={() => void copiar(verso)}
-        className="min-h-[36px] rounded-full border border-[var(--dalet-border)] px-3 text-xs font-semibold cursor-pointer touch-manipulation">
-        Copiar
-      </button>
-      <button type="button" aria-label={`Compartilhar o versículo ${verso} no original`}
-        onClick={() => void compartilhar(verso)}
-        className="min-h-[36px] rounded-full border border-[var(--dalet-border)] px-3 text-xs font-semibold cursor-pointer touch-manipulation">
-        Compartilhar
-      </button>
+      {idiomaVoz && (
+        <button type="button"
+          onClick={() => void ouvir(verso, (versos ?? []).slice(verso - 1).filter(Boolean).join(' '))}
+          aria-label={`Ouvir a partir do versículo ${verso} em ${ladoEfetivo}`}
+          title="Ouvir daqui"
+          className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full px-2 text-xs font-semibold text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]">
+          <DaletIcon name="volume" size={15} />
+          <span>{ouvindo === verso ? 'Parar' : 'Ouvir daqui'}</span>
+        </button>
+      )}
+      {!modoSimples && onEstudoVersiculo && (
+        <>
+          <span aria-hidden="true" className="mx-0.5 h-5 w-px shrink-0 bg-[var(--dalet-border)]" />
+          <button type="button" onClick={() => onEstudoVersiculo(verso)}
+            aria-label="Abrir Estudo e Exegese deste versículo" title="Estudo & Exegese"
+            className="inline-flex h-8 shrink-0 items-center gap-1 rounded-full px-2 text-xs font-semibold text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]">
+            <DaletIcon name="compass" size={15} /><span>Estudo &amp; Exegese</span>
+          </button>
+        </>
+      )}
     </span>
   );
   // Palavras clicáveis do original — MESMA renderização na
@@ -311,7 +387,7 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
       <div dir={rtl ? 'rtl' : 'ltr'} lang={ladoEfetivo === 'hebraico' ? 'he' : ladoEfetivo === 'grego' ? 'el' : ladoEfetivo === 'aramaico' ? 'syc' : 'pt-BR'}
         className={rtl ? 'text-right' : 'text-left'} style={{ fontSize: fontSizePx, lineHeight: mostrarStrong ? readerStrongAboveLineHeight(1.75, strongSizePercent) : 1.75 }}>
         {versos?.map((texto, i) => texto ? (
-          <p key={i} style={marcas[i + 1] ? { backgroundColor: marcas[i + 1] } : undefined} className={`mb-2 rounded-lg px-1 ${versoSel === i + 1 ? 'outline outline-2 outline-[#C9A227]' : selectedVerseNumber === i + 1 ? 'bg-[#F3E9C8] outline outline-1 outline-[#C9A227]' : ''}`}>
+          <p key={i} className={`mb-2 rounded-lg px-1 ${classeMarca(i + 1)} ${versoSel === i + 1 ? 'outline outline-2 outline-[#C9A227]' : selectedVerseNumber === i + 1 ? 'bg-[#F3E9C8] outline outline-1 outline-[#C9A227]' : ''}`}>
             <button type="button" aria-label={`Versículo ${i + 1}: opções deste lado (ouvir, marcar, copiar, compartilhar)`} aria-expanded={versoSel === i + 1}
               onClick={() => setVersoSel((a) => (a === i + 1 ? null : i + 1))}
               className="mx-1 min-h-[32px] min-w-[32px] align-super text-[0.65em] font-bold text-[#9A7B2D] cursor-pointer touch-manipulation">
@@ -370,8 +446,8 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
             </div>
             {aviso && <p role="status" className="mb-3 text-sm">{aviso}</p>}
             {versos.map((texto, i) => texto ? (
-              <div key={i} style={marcas[i + 1] ? { backgroundColor: marcas[i + 1] } : undefined}
-                className={`mb-4 rounded-lg px-2 py-1 ${versoSel === i + 1 ? 'outline outline-2 outline-[#C9A227]' : ''}`}>
+              <div key={i}
+                className={`mb-4 rounded-lg px-2 py-1 ${classeMarca(i + 1)} ${versoSel === i + 1 ? 'outline outline-2 outline-[#C9A227]' : ''}`}>
                 <p dir={rtl ? 'rtl' : 'ltr'} lang={ladoEfetivo === 'hebraico' ? 'he' : ladoEfetivo === 'grego' ? 'el' : ladoEfetivo === 'aramaico' ? 'syc' : 'pt-BR'}
                   className={rtl ? 'text-right' : 'text-left'} style={{ fontSize: fontSizePx + 4, lineHeight: 1.8 }}>
                   <button type="button" aria-label={`Versículo ${i + 1}: opções deste lado`}

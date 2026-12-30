@@ -10,13 +10,13 @@ const checks: Array<[string, boolean]> = [
   ['seleção própria do original, sem dirigir o português',
     tela.includes('versoSel') && !tela.includes('onNumeroVersiculo?.(')],
   ['marcação própria salva por lado/livro/capítulo',
-    tela.includes('dalet-original-marcas-v1') && tela.includes('CORES_MARCA')],
+    tela.includes('dalet-original-marcas-v1') && tela.includes('VERSE_HIGHLIGHT_OPTIONS.map')],
   ['copiar leva original + referência + tradução',
     tela.includes('navigator.clipboard.writeText(textoParaLevar')],
   ['compartilhar com reserva de copiar',
     tela.includes('navigator.share') && tela.includes('copiado para compartilhar')],
   ['ouvir na barra do versículo do original',
-    tela.includes('barraVerso') && tela.includes('🔊 Ouvir')],
+    tela.includes('barraVerso') && tela.includes('Ouvir daqui')],
   ['botão de tela inteira do hebraico/grego',
     tela.includes('Tela inteira do') && tela.includes('role="dialog"')],
   ['tradução embaixo de cada linha, ligável/desligável',
@@ -37,8 +37,16 @@ const checks: Array<[string, boolean]> = [
     tela.includes("traducaoEscolhida === 'nenhuma' ? []") && tela.includes('(${traducaoEscolhida})')],
   ['módulo passa a escolha do Aa ao lado dos originais',
     modulo.includes('traducaoOriginal={displayPrefs.originalTranslation}')],
+  ['barrinha do original igual à do português: bolinhas e ícones',
+    tela.includes('data-dalet-verse-bar="original"') && tela.includes('opt.swatchClass') &&
+    tela.includes('name="share"') && tela.includes('name="copy"') && tela.includes('name="star"')],
+  ['Anotar, Ouvir daqui e Estudo & Exegese na barrinha do original',
+    tela.includes('onAnotarVersiculo') && tela.includes('Estudo &amp; Exegese') &&
+    modulo.includes('onAnotarVersiculo={abrirAnotacaoVersiculo}')],
+  ['bolinha marca na cor tocada e mesma cor apaga; favorito próprio',
+    tela.includes("proxima[verso] === tom") && tela.includes('dalet-original-favoritos-v1')],
   ['palavra continua abrindo a ficha Strong',
-    tela.includes('onPalavra?.(parte, i + 1, texto, indice')],
+    tela.includes('onPalavra?.(parte, verso, texto, meuIndice')],
 ];
 let falhas = 0;
 for (const [nome, ok] of checks) {
