@@ -173,6 +173,11 @@ export function WorkspaceLayoutMenu({
                       ...config,
                       layout: variante.id,
                       dockTree: null,
+                      // Correção 30 dez 2026: escolher modelo
+                      // reabre os lugares dele. Antes, lugares
+                      // fechados de antes continuavam fechados e
+                      // dupla/tripla/até cinco pareciam não funcionar.
+                      closedSlots: [],
                     });
                     // Escolheu, recolhe: a área de trabalho volta
                     // a ser só dos painéis.
