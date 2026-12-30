@@ -1,5 +1,7 @@
 import { abrirLeitura, type DaletDestino } from '../core/destinos';
-import { guardarUltimaTela, lerUltimaTela } from '../core/ultimaTela';
+import {
+  guardarUltimaTela, lerUltimaTela, linkDeContaNoEndereco,
+} from '../core/ultimaTela';
 import { moduloVisivelNoModo, useModoApp } from '../core/modoApp';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
@@ -66,8 +68,20 @@ export function DaletShell() {
   // Última tela (21 dez 2026): fechar e reabrir volta exatamente
   // onde estava — módulo, destino, ferramenta, aba e rolagem —
   // não à inicial. Sem retrato salvo válido, nasce na inicial.
+  // Exceção: link do e-mail da Conta abre em Conta e
+  // Sincronização, onde a sessão é adotada e sincroniza — a
+  // última tela guardada não pode engolir o link.
   const [telaInicial] = useState(() =>
-    lerUltimaTela(new Set(DALET_MODULES.map((item) => item.id))),
+    typeof window !== 'undefined' && linkDeContaNoEndereco(window.location.hash)
+      ? {
+          moduleId: 'conta-sincronizacao' as DaletModuleId,
+          navItemId: 'nav-conta-sincronizacao',
+          destino: null,
+          selectedTool: null,
+          bottomTabOverride: null,
+          scrollTop: 0,
+        }
+      : lerUltimaTela(new Set(DALET_MODULES.map((item) => item.id))),
   );
   const [activeModuleId, setActiveModuleId] = useState<DaletModuleId>(
     telaInicial?.moduleId ?? 'inicio',
@@ -292,6 +306,26 @@ export function DaletShell() {
     }
     applyPage(next);
   };
+
+  // Link do e-mail com o aplicativo já aberto: o endereço muda
+  // sem recarregar; mesmo assim a tela certa é a Conta.
+  useEffect(() => {
+    const aoMudarEndereco = () => {
+      if (!linkDeContaNoEndereco(window.location.hash)) return;
+      navigateToPage({
+        moduleId: 'conta-sincronizacao',
+        navItemId: 'nav-conta-sincronizacao',
+        destino: null,
+        selectedTool: null,
+        bottomTabOverride: null,
+        scrollTop: 0,
+      });
+    };
+    window.addEventListener('hashchange', aoMudarEndereco);
+    return () => window.removeEventListener('hashchange', aoMudarEndereco);
+    // navigateToPage lê os refs vivos.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleGoBack = () => {
     if (navHistoryRef.current.past.length > 0) {

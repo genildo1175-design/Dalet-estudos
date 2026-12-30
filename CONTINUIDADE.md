@@ -11184,3 +11184,19 @@ Bíblia completa.
   cor da palavra ligada ao original. JSON primeiro, textos depois,
   deploy manual de produção na Vercel. Prova palavras-jesus 16
   verdes, tsc limpo; não testado nos aparelhos dele.
+
+- Correção do destino do link da Conta publicada em 30 dez 2026
+  com aprovação de Genildo (relato dele: o link caía na última
+  tela em que o aplicativo esteve aberto): endereço com sessão do
+  link do e-mail (convite/magic link) ou erro do link abre direto
+  em Conta e Sincronização, ignorando a última tela só nessa
+  abertura; lá a sessão é adotada, entra sem senha e sincroniza,
+  com mensagem em português. Link vencido também abre na Conta,
+  com aviso em português. Link tocado com o aplicativo já aberto
+  troca para a Conta mesmo sem recarregar; novo link com a Conta
+  já aberta também entra e sincroniza. Abertura comum continua
+  voltando à última tela. Prova sincronizacao 30 verdes, tsc
+  limpo. Deploy manual de produção na Vercel; não testado nos
+  aparelhos dele. Para provar, enviar novo magic link
+  (respeitando o limite de e-mails do Supabase) e tocar nele:
+  deve abrir em Conta e Sincronização já entrado.

@@ -20,6 +20,18 @@ import type { DaletPageSnapshot } from './navigationHistory';
 
 export const ULTIMA_TELA_STORAGE_KEY = 'dalet-ultima-tela-v1';
 
+/**
+ * Link do e-mail da Conta (convite/magic link) manda na abertura:
+ * a sessão vem no endereço depois do # e a tela certa é Conta e
+ * Sincronização, não a última tela guardada. Sem isto, quem tocava
+ * no link caía onde o aplicativo tinha ficado e a sessão nunca era
+ * adotada (defeito relatado por Genildo em 30 dez 2026).
+ */
+export function linkDeContaNoEndereco(hash: string): boolean {
+  return /(?:^#|&)(?:access_token|error_description|error_code)=/.test(hash)
+    || /(?:^#|&)error=access_denied(?:&|$)/.test(hash);
+}
+
 function texto(valor: unknown): string | null {
   return typeof valor === 'string' && valor.trim() ? valor : null;
 }

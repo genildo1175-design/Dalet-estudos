@@ -23,7 +23,7 @@ export default function ContaSincronizacaoModule() {
   const [oracao, setOracao] = useState<boolean>(() => oracaoSyncLigada());
   const [aparelhos, setAparelhos] = useState<AparelhoSync[]>([]);
   const [novaSenha, setNovaSenha] = useState('');
-  const linkTratado = useRef(false);
+  const linkTratado = useRef('');
 
   const carregarAparelhos = useCallback(async () => {
     setAparelhos(await listarAparelhos().catch(() => []));
@@ -34,8 +34,10 @@ export default function ContaSincronizacaoModule() {
   // Link do e-mail (convite/magic link): a sessão vem no endereço.
   // Entrar direto e sincronizar, sem pedir senha que ainda não existe.
   useEffect(() => {
-    if (linkTratado.current) return;
-    linkTratado.current = true;
+    const tratarLink = () => {
+    const endereco = window.location.hash;
+    if (!endereco || linkTratado.current === endereco) return;
+    linkTratado.current = endereco;
     void (async () => {
       try {
         const doLink = await adotarSessaoDoLink();
@@ -53,6 +55,11 @@ export default function ContaSincronizacaoModule() {
         setEstado(erro instanceof Error ? erro.message : 'Este link não funcionou. Peça um novo link ao dono do Dalet.');
       }
     })();
+    };
+    tratarLink();
+    // Novo link com esta tela já aberta também entra e sincroniza.
+    window.addEventListener('hashchange', tratarLink);
+    return () => window.removeEventListener('hashchange', tratarLink);
   }, [carregarAparelhos]);
 
   async function acao(fn: () => Promise<string>) {

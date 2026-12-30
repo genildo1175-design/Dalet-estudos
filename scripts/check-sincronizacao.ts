@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import {
   chavesSincronizaveis, extrairTokensDoLink, juntarOracaoNoCaderno, separarCaderno, traduzirErroAuth,
 } from '../src/dalet/sincronizacao/sincronizacao.ts';
+import { linkDeContaNoEndereco } from '../src/dalet/core/ultimaTela.ts';
 
 let verdes = 0;
 function check(nome: string, condicao: boolean) {
@@ -67,5 +68,14 @@ check('tela adota sessão do link e sincroniza', tela.includes('adotarSessaoDoLi
 check('senha opcional na tela', tela.includes('Senha (opcional)') && tela.includes('definirSenha'));
 check('motor limpa o endereço depois do link', motor.includes('history.replaceState'));
 check('nenhuma mensagem crua em inglês na tela', !tela.includes('Invalid login'));
+
+// Destino do link: Conta manda na abertura, não a última tela.
+const casca = readFileSync('src/dalet/components/DaletShell.tsx', 'utf8');
+check('link com sessão é reconhecido no endereço', linkDeContaNoEndereco('#access_token=AAA&refresh_token=BBB&type=magiclink'));
+check('link vencido também vai para a Conta', linkDeContaNoEndereco('#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired'));
+check('endereço comum não desvia da última tela', !linkDeContaNoEndereco('') && !linkDeContaNoEndereco('#genesis-1') && !linkDeContaNoEndereco('#error=outra-coisa'));
+check('abertura pelo link nasce na Conta', casca.includes('linkDeContaNoEndereco(window.location.hash)') && casca.includes("moduleId: 'conta-sincronizacao'"));
+check('link com app aberto troca para a Conta', casca.includes("window.addEventListener('hashchange', aoMudarEndereco)"));
+check('novo link nesta tela entra e sincroniza', tela.includes("window.addEventListener('hashchange', tratarLink)") && tela.includes('sincronizarAgora()'));
 
 console.log(`\n${verdes} verificações verdes`);
