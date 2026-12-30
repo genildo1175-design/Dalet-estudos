@@ -44,6 +44,7 @@ import {
   READER_LINE_SPACING_MAX,
   READER_LINE_SPACING_MIN,
   READER_LINKED_COLORS,
+  READER_ORIGINAL_TRANSLATION_OPTIONS,
   READER_SPACING_PERCENT_MAX,
   READER_SPACING_PERCENT_MIN,
   READER_STRONG_ABOVE_COLORS,
@@ -667,6 +668,31 @@ export function ReaderReadingSettings({
           previewText="Eu sou"
         />
       </div>
+
+      {/* Tradução embaixo do original na tela inteira: escolha no
+          Aa (30 dez 2026). Só Modo Estudo, onde vivem os originais. */}
+      {!modoSimples && (
+      <div className="mt-2.5 border-t border-[var(--dalet-border)] pt-2.5">
+        <SectionLabel>Tradução embaixo do original</SectionLabel>
+        <p className="mt-0.5 text-xs leading-snug text-[var(--dalet-ink-muted)]">
+          Na tela inteira do hebraico/grego, qual tradução aparece
+          embaixo de cada linha. A escolha fica salva.
+        </p>
+        <div role="group" aria-label="Tradução embaixo do original"
+          className="mt-1.5 grid grid-cols-2 gap-1.5 @min-[460px]:grid-cols-4">
+          {READER_ORIGINAL_TRANSLATION_OPTIONS.map((option) => {
+            const active = prefs.originalTranslation === option.id;
+            return (
+              <button key={option.id} type="button" aria-pressed={active}
+                onClick={() => onChangePrefs({ originalTranslation: option.id })}
+                className={`min-h-11 rounded-lg border px-2 text-[13px] leading-tight transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${active ? 'border-[var(--dalet-wine)] font-semibold text-[var(--dalet-wine)] ring-1 ring-[var(--dalet-wine)]' : 'border-[var(--dalet-border-strong)] text-[var(--dalet-ink)] hover:border-[var(--dalet-wine)]'}`}>
+                {option.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      )}
 
       {/* Número Strong acima da palavra, tamanho e cor: só no Modo
           Estudo (regra de Genildo, 26 dez 2026) — no Simples a seção

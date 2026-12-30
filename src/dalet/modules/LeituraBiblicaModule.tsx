@@ -3308,11 +3308,12 @@ export default function LeituraBiblicaModule({
       {telaDividida && (
         <div className="min-h-0 min-w-0 flex-1 lg:flex-none">
         <Suspense fallback={<p className="text-sm">Carregando…</p>}>
-          <TelaDivididaOriginal bookId={currentBook.id} chapter={currentChapter} testament={currentBook.testament} modoSimples={modoSimples} traducaoAtual={selectedEditionId} fontSizePx={fontSizePx}
+          <TelaDivididaOriginal bookId={currentBook.id} bookName={currentBook.name} chapter={currentChapter} versosPortugues={verses.reduce<string[]>((acc, v) => { acc[v.number - 1] = v.text; return acc; }, [])} testament={currentBook.testament} modoSimples={modoSimples} traducaoAtual={selectedEditionId} fontSizePx={fontSizePx}
             selectedVerseNumber={selectedVerseNumber}
             onNumeroVersiculo={handleVerseNumberClick}
             strongOriginal={!modoSimples && displayPrefs.strongAboveOriginal}
             strongSizePercent={displayPrefs.strongAboveWordSizePercent}
+            traducaoOriginal={displayPrefs.originalTranslation}
             onPalavra={(palavra, versiculo, _textoOriginal, indice, codigoConfirmado) => {
               const textoPortugues = verses.find((v) => v.number === versiculo)?.text ?? '';
               if (codigoConfirmado) {

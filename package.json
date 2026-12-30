@@ -39,6 +39,7 @@
     "persistencia": "tsx scripts/check-persistencia.ts",
     "audio": "tsx scripts/check-audio-continuo.ts",
     "audio-originais": "tsx scripts/check-audio-originais.ts",
+    "original-independente": "tsx scripts/check-original-independente.ts",
     "caderno": "tsx scripts/check-caderno.ts",
     "nomes": "tsx scripts/check-nomes.ts",
     "linha-tempo": "tsx scripts/check-linha-tempo.ts",

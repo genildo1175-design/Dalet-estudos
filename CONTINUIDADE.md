@@ -11216,3 +11216,24 @@ Bíblia completa.
   declarada na tela. Prova audio-originais 10 verdes, tsc
   limpo; deploy manual de produção na Vercel; não testado nos
   aparelhos dele (som depende da voz instalada).
+
+- Original independente publicado em 30 dez 2026 com aprovação
+  de Genildo: lado dos originais na tela dividida independente
+  do português — tocar no número do versículo abre barra própria
+  deste lado (ouvir, marcar com ciclo de 4 cores salvo no
+  aparelho por lado/livro/capítulo, copiar e compartilhar com
+  original + referência + tradução; sem compartilhamento no
+  aparelho, copia com aviso), sem mexer na seleção/marca do
+  português. Botão de tela inteira do hebraico/grego (também
+  aramaico e outra tradução): capítulo só do original, tradução
+  embaixo de cada linha ligável/desligável, ouvir capítulo,
+  mesma barra por versículo, fechar por botão ou Esc voltando
+  ao ponto de leitura. Aa (só Estudo) escolhe a tradução
+  embaixo do original: a da leitura (nasce assim), ARC, CVC ou
+  sem tradução, escolha salva; a outra só é buscada quando
+  fixada e diferente da leitura. Palavra continua abrindo a
+  ficha Strong
+  na divisão. Marcação do original é local deste aparelho (não
+  sincroniza ainda); na tela inteira a palavra não abre a ficha.
+  Prova original-independente 16 verdes, tsc limpo; deploy
+  manual de produção na Vercel; não testado nos aparelhos dele.

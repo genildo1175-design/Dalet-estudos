@@ -178,7 +178,27 @@ export interface ReaderDisplayPrefs {
    */
   jesusWords: boolean;
   jesusWordsColor: ReaderStrongAboveColorId;
+  /**
+   * Tradução mostrada embaixo de cada linha na tela inteira do
+   * original (30 dez 2026, pedido de Genildo: escolher no Aa).
+   * 'atual' acompanha a tradução da leitura; ARC/CVC fixa uma;
+   * 'nenhuma' mostra só o original. Escolha salva neste aparelho.
+   */
+  originalTranslation: ReaderOriginalTranslation;
 }
+
+/** Tradução embaixo do original na tela inteira (menu Aa). */
+export type ReaderOriginalTranslation = 'atual' | 'ARC' | 'CVC' | 'nenhuma';
+
+export const READER_ORIGINAL_TRANSLATION_OPTIONS: {
+  id: ReaderOriginalTranslation;
+  label: string;
+}[] = [
+  { id: 'atual', label: 'A da leitura' },
+  { id: 'ARC', label: 'ARC' },
+  { id: 'CVC', label: 'CVC' },
+  { id: 'nenhuma', label: 'Sem tradução' },
+];
 
 export const READER_DISPLAY_PREFS_KEY = 'dalet_reader_display_prefs_v1';
 
@@ -211,6 +231,7 @@ export const DEFAULT_READER_DISPLAY_PREFS: ReaderDisplayPrefs = {
   strongAboveOriginal: false,
   jesusWords: true,
   jesusWordsColor: 'vermelho',
+  originalTranslation: 'atual',
 };
 
 /**
@@ -663,6 +684,11 @@ export function sanitizeReaderDisplayPrefs(raw: unknown): ReaderDisplayPrefs {
     )
       ? (value.jesusWordsColor as ReaderStrongAboveColorId)
       : DEFAULT_READER_DISPLAY_PREFS.jesusWordsColor,
+    originalTranslation: READER_ORIGINAL_TRANSLATION_OPTIONS.some(
+      (item) => item.id === value.originalTranslation,
+    )
+      ? (value.originalTranslation as ReaderOriginalTranslation)
+      : DEFAULT_READER_DISPLAY_PREFS.originalTranslation,
   };
 }
 

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { carregarDadosServidor } from '../../core/dadosServidor';
 import { getBiblicalTextService } from '../../services/biblicalTextService';
-import { readerStrongAboveLineHeight } from '../../services/readerDisplayPrefs';
+import { readerStrongAboveLineHeight, type ReaderOriginalTranslation } from '../../services/readerDisplayPrefs';
 import { falarTexto, pararVoz } from '../pronuncia';
 import {
   casarStrongOriginal,
@@ -18,8 +18,12 @@ const ARQUIVOS: Record<string, { arquivo: string; credito: string; rtl: boolean 
 const validar = (d: unknown): d is DadosOriginal =>
   !!d && typeof d === 'object' && 'livros' in (d as object);
 
-export default function TelaDivididaOriginal({ bookId, chapter, testament, modoSimples, traducaoAtual, fontSizePx, selectedVerseNumber, onPalavra, onNumeroVersiculo, strongOriginal = false, strongSizePercent = 100 }: {
-  bookId: string; chapter: number; testament: 'AT' | 'NT'; modoSimples: boolean;
+export default function TelaDivididaOriginal({ bookId, bookName, chapter, testament, modoSimples, traducaoAtual, fontSizePx, selectedVerseNumber, versosPortugues = [], onPalavra, strongOriginal = false, strongSizePercent = 100, traducaoOriginal = 'atual' }: {
+  bookId: string; bookName?: string; chapter: number; testament: 'AT' | 'NT'; modoSimples: boolean;
+  /** Tradução em português por versículo (índice 0 = v.1), para a
+   *  tela inteira do original mostrar a tradução embaixo de cada
+   *  linha. Sem ela, a tela inteira mostra só o original. */
+  versosPortugues?: string[];
   traducaoAtual: 'ARC' | 'CVC'; fontSizePx: number;
   /** Originais como Bíblia principal (30 dez 2026): palavra abre o
    *  Strong e o número abre a barrinha do versículo, como no texto
@@ -32,6 +36,10 @@ export default function TelaDivididaOriginal({ bookId, chapter, testament, modoS
    *  Aramaico fica sem número. Cor/tamanho: os mesmos do Aa. */
   strongOriginal?: boolean;
   strongSizePercent?: number;
+  /** Aa → tradução embaixo do original na tela inteira (30 dez
+   *  2026): 'atual' acompanha a leitura, ARC/CVC fixa, 'nenhuma'
+   *  mostra só o original. */
+  traducaoOriginal?: ReaderOriginalTranslation;
 }) {
   const opcoes: { id: LadoDividido; rotulo: string }[] = [
     { id: 'outra', rotulo: traducaoAtual === 'ARC' ? 'CVC' : 'ARC' },
@@ -120,6 +128,105 @@ export default function TelaDivididaOriginal({ bookId, chapter, testament, modoS
     });
     if (r !== 'falando') { setOuvindo(null); setSemVoz(true); }
   };
+
+  // Original independente do português (pedido de Genildo, 30 dez
+  // 2026): seleção, marcação, copiar e compartilhar próprios deste
+  // lado, sem mexer na seleção/marca do texto em português.
+  const [versoSel, setVersoSel] = useState<number | null>(null);
+  const [telaInteira, setTelaInteira] = useState(false);
+  const [traducaoEmbaixo, setTraducaoEmbaixo] = useState(true);
+  // Tradução escolhida no Aa: busca a outra só quando fixada e
+  // diferente da leitura; 'atual'/igual usa os versos já em tela,
+  // 'nenhuma' não mostra nem busca nada.
+  const traducaoEscolhida = traducaoOriginal === 'atual' ? traducaoAtual : traducaoOriginal;
+  const [versosOutraTraducao, setVersosOutraTraducao] = useState<string[] | null>(null);
+  useEffect(() => {
+    if (traducaoEscolhida === 'nenhuma' || traducaoEscolhida === traducaoAtual) {
+      setVersosOutraTraducao(null); return;
+    }
+    let ativo = true;
+    getBiblicalTextService().getChapterVerses(bookId, chapter, traducaoEscolhida)
+      .then((r) => {
+        if (!ativo) return;
+        const arr: string[] = [];
+        for (const v of r.verses) arr[v.verseNumber - 1] = v.text;
+        setVersosOutraTraducao(arr);
+      })
+      .catch(() => { if (ativo) setVersosOutraTraducao([]); });
+    return () => { ativo = false; };
+  }, [bookId, chapter, traducaoEscolhida, traducaoAtual]);
+  const versosTraducao = traducaoEscolhida === 'nenhuma' ? []
+    : traducaoEscolhida === traducaoAtual ? versosPortugues
+    : versosOutraTraducao ?? [];
+  const [aviso, setAviso] = useState('');
+  const chaveMarcas = `dalet-original-marcas-v1:${ladoEfetivo}:${bookId}:${chapter}`;
+  const [marcas, setMarcas] = useState<Record<number, string>>(() => {
+    try { return JSON.parse(localStorage.getItem(chaveMarcas) ?? '{}') as Record<number, string>; } catch { return {}; }
+  });
+  useEffect(() => {
+    try { setMarcas(JSON.parse(localStorage.getItem(chaveMarcas) ?? '{}') as Record<number, string>); } catch { setMarcas({}); }
+    setVersoSel(null);
+  }, [chaveMarcas]);
+  useEffect(() => {
+    if (!telaInteira) return;
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setTelaInteira(false); };
+    window.addEventListener('keydown', esc);
+    return () => window.removeEventListener('keydown', esc);
+  }, [telaInteira]);
+  const CORES_MARCA = ['#F7E08B', '#BFE3B4', '#F5C6D6', '#BDD7F2'];
+  const marcar = (verso: number) => {
+    setMarcas((antes) => {
+      const proxima = { ...antes };
+      const atual = CORES_MARCA.indexOf(proxima[verso]);
+      if (atual === CORES_MARCA.length - 1) delete proxima[verso];
+      else proxima[verso] = CORES_MARCA[atual + 1];
+      try { localStorage.setItem(chaveMarcas, JSON.stringify(proxima)); } catch { /* segue sem guardar */ }
+      return proxima;
+    });
+  };
+  const referencia = (verso: number) => `${bookName ?? bookId} ${chapter}:${verso}`;
+  const textoParaLevar = (verso: number) => {
+    const original = versos?.[verso - 1] ?? '';
+    const pt = versosTraducao[verso - 1];
+    return `${original}\n${referencia(verso)} (${ladoEfetivo})${pt ? `\n${pt} (${traducaoEscolhida})` : ''}`;
+  };
+  const copiar = async (verso: number) => {
+    try { await navigator.clipboard.writeText(textoParaLevar(verso)); setAviso(`Versículo ${verso} copiado.`); }
+    catch { setAviso('Não foi possível copiar neste aparelho.'); }
+  };
+  const compartilhar = async (verso: number) => {
+    const texto = textoParaLevar(verso);
+    try {
+      if (navigator.share) await navigator.share({ title: 'DALET ESTUDOS', text: texto });
+      else { await navigator.clipboard.writeText(texto); setAviso(`Versículo ${verso} copiado para compartilhar.`); }
+    } catch { /* pessoa cancelou o compartilhamento */ }
+  };
+  const barraVerso = (verso: number) => (
+    <span dir="ltr" className="mx-1 inline-flex flex-wrap items-center gap-1 align-middle">
+      {idiomaVoz && (
+        <button type="button" aria-label={`Ouvir o versículo ${verso} em ${ladoEfetivo}`}
+          onClick={() => void ouvir(verso, versos?.[verso - 1] ?? '')}
+          className="min-h-[36px] rounded-full border border-[var(--dalet-border)] px-3 text-xs font-semibold cursor-pointer touch-manipulation">
+          {ouvindo === verso ? '■ Parar' : '🔊 Ouvir'}
+        </button>
+      )}
+      <button type="button" aria-label={`Marcar o versículo ${verso} no original`}
+        onClick={() => marcar(verso)}
+        className="min-h-[36px] rounded-full border border-[var(--dalet-border)] px-3 text-xs font-semibold cursor-pointer touch-manipulation">
+        🖍 Marcar
+      </button>
+      <button type="button" aria-label={`Copiar o versículo ${verso} no original`}
+        onClick={() => void copiar(verso)}
+        className="min-h-[36px] rounded-full border border-[var(--dalet-border)] px-3 text-xs font-semibold cursor-pointer touch-manipulation">
+        Copiar
+      </button>
+      <button type="button" aria-label={`Compartilhar o versículo ${verso} no original`}
+        onClick={() => void compartilhar(verso)}
+        className="min-h-[36px] rounded-full border border-[var(--dalet-border)] px-3 text-xs font-semibold cursor-pointer touch-manipulation">
+        Compartilhar
+      </button>
+    </span>
+  );
   return (
     <section aria-label="Texto ao lado" className="h-full min-h-0 min-w-0 overflow-y-auto overscroll-contain rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 lg:h-auto lg:overflow-visible">
       <div className="mb-3 flex flex-wrap gap-2">
@@ -138,6 +245,14 @@ export default function TelaDivididaOriginal({ bookId, chapter, testament, modoS
           </button>
         )}
       </div>
+      <div className="mb-3 flex flex-wrap gap-2">
+        <button type="button" onClick={() => setTelaInteira(true)} disabled={!versos?.some(Boolean)}
+          className="min-h-[44px] rounded-full border border-[var(--dalet-border)] px-4 text-sm font-semibold cursor-pointer touch-manipulation disabled:opacity-50">
+          ⛶ Tela inteira do {ladoEfetivo === 'outra' ? 'texto ao lado' : ladoEfetivo}
+        </button>
+        <span className="self-center text-xs opacity-75">Toque no número do versículo para ouvir, marcar, copiar e compartilhar só neste lado.</span>
+      </div>
+      {aviso && <p role="status" className="mb-3 text-sm">{aviso}</p>}
       {semVoz && idiomaVoz && (
         <p className="mb-3 text-sm">Este aparelho não tem voz em {ladoEfetivo} instalada, então o áudio do original não sai aqui. No celular, a voz se instala nas configurações de texto para voz do Android; no PC, nas vozes do sistema/navegador.</p>
       )}
@@ -147,9 +262,9 @@ export default function TelaDivididaOriginal({ bookId, chapter, testament, modoS
       <div dir={rtl ? 'rtl' : 'ltr'} lang={ladoEfetivo === 'hebraico' ? 'he' : ladoEfetivo === 'grego' ? 'el' : ladoEfetivo === 'aramaico' ? 'syc' : 'pt-BR'}
         className={rtl ? 'text-right' : 'text-left'} style={{ fontSize: fontSizePx, lineHeight: mostrarStrong ? readerStrongAboveLineHeight(1.75, strongSizePercent) : 1.75 }}>
         {versos?.map((texto, i) => texto ? (
-          <p key={i} className={`mb-2 rounded-lg px-1 ${selectedVerseNumber === i + 1 ? 'bg-[#F3E9C8] outline outline-1 outline-[#C9A227]' : ''}`}>
-            <button type="button" aria-label={`Versículo ${i + 1}: abrir a barra do versículo`}
-              onClick={() => onNumeroVersiculo?.(i + 1)}
+          <p key={i} style={marcas[i + 1] ? { backgroundColor: marcas[i + 1] } : undefined} className={`mb-2 rounded-lg px-1 ${versoSel === i + 1 ? 'outline outline-2 outline-[#C9A227]' : selectedVerseNumber === i + 1 ? 'bg-[#F3E9C8] outline outline-1 outline-[#C9A227]' : ''}`}>
+            <button type="button" aria-label={`Versículo ${i + 1}: opções deste lado (ouvir, marcar, copiar, compartilhar)`} aria-expanded={versoSel === i + 1}
+              onClick={() => setVersoSel((a) => (a === i + 1 ? null : i + 1))}
               className="mx-1 min-h-[32px] min-w-[32px] align-super text-[0.65em] font-bold text-[#9A7B2D] cursor-pointer touch-manipulation">
               {i + 1}
             </button>
@@ -189,6 +304,7 @@ export default function TelaDivididaOriginal({ bookId, chapter, testament, modoS
                 </ruby>
               ) : botao;
             })}
+            {versoSel === i + 1 && barraVerso(i + 1)}
           </p>
         ) : null)}
       </div>
@@ -202,6 +318,55 @@ export default function TelaDivididaOriginal({ bookId, chapter, testament, modoS
         <p className="mt-3 text-xs opacity-75">Áudio pela voz do aparelho{ladoEfetivo === 'grego' ? ', na pronúncia moderna do grego' : ''}; tocar numa palavra abre a ficha, onde também dá para ouvir a palavra.</p>
       )}
       {ladoEfetivo !== 'outra' && <p className="mt-3 text-xs opacity-75">{ARQUIVOS[ladoEfetivo].credito}</p>}
+
+      {telaInteira && versos && (
+        <div role="dialog" aria-modal="true" aria-label={`Tela inteira: ${ladoEfetivo}, ${bookName ?? bookId} ${chapter}`}
+          className="fixed inset-0 z-[90] overflow-y-auto bg-[var(--dalet-surface)] p-4 sm:p-8">
+          <div className="mx-auto max-w-3xl">
+            <div className="mb-4 flex flex-wrap items-center gap-2">
+              <h2 className="mr-auto text-lg font-bold">{bookName ?? bookId} {chapter} · {ladoEfetivo === 'outra' ? 'Texto ao lado' : ladoEfetivo}</h2>
+              {idiomaVoz && (
+                <button type="button" onClick={() => void ouvir('capitulo', versos.filter(Boolean).join(' '))}
+                  className="min-h-[44px] rounded-full border border-[var(--dalet-border)] px-4 text-sm font-semibold cursor-pointer touch-manipulation">
+                  {ouvindo === 'capitulo' ? '■ Parar' : `🔊 Ouvir capítulo em ${ladoEfetivo}`}
+                </button>
+              )}
+              <button type="button" aria-pressed={traducaoEmbaixo}
+                onClick={() => setTraducaoEmbaixo((a) => !a)}
+                className="min-h-[44px] rounded-full border border-[var(--dalet-border)] px-4 text-sm font-semibold cursor-pointer touch-manipulation">
+                {traducaoEscolhida === 'nenhuma' ? 'Sem tradução (escolha no Aa)' : `Tradução ${traducaoEscolhida} embaixo: ${traducaoEmbaixo ? 'ligada' : 'desligada'}`}
+              </button>
+              <button type="button" onClick={() => setTelaInteira(false)}
+                className="min-h-[44px] rounded-full bg-[var(--dalet-olive-900)] px-4 text-sm font-semibold text-[var(--dalet-ivory)] cursor-pointer touch-manipulation">
+                ✕ Fechar
+              </button>
+            </div>
+            {aviso && <p role="status" className="mb-3 text-sm">{aviso}</p>}
+            {versos.map((texto, i) => texto ? (
+              <div key={i} style={marcas[i + 1] ? { backgroundColor: marcas[i + 1] } : undefined}
+                className={`mb-4 rounded-lg px-2 py-1 ${versoSel === i + 1 ? 'outline outline-2 outline-[#C9A227]' : ''}`}>
+                <p dir={rtl ? 'rtl' : 'ltr'} lang={ladoEfetivo === 'hebraico' ? 'he' : ladoEfetivo === 'grego' ? 'el' : ladoEfetivo === 'aramaico' ? 'syc' : 'pt-BR'}
+                  className={rtl ? 'text-right' : 'text-left'} style={{ fontSize: fontSizePx + 4, lineHeight: 1.8 }}>
+                  <button type="button" aria-label={`Versículo ${i + 1}: opções deste lado`}
+                    aria-expanded={versoSel === i + 1}
+                    onClick={() => setVersoSel((a) => (a === i + 1 ? null : i + 1))}
+                    className="mx-1 min-h-[32px] min-w-[32px] align-super text-[0.65em] font-bold text-[#9A7B2D] cursor-pointer touch-manipulation">
+                    {i + 1}
+                  </button>
+                  {texto}
+                </p>
+                {traducaoEmbaixo && versosTraducao[i] && (
+                  <p dir="ltr" lang="pt-BR" className="mt-1 text-left text-[0.95em] opacity-90" style={{ fontSize: fontSizePx }}>
+                    {versosTraducao[i]}
+                  </p>
+                )}
+                {versoSel === i + 1 && <p className="mt-1">{barraVerso(i + 1)}</p>}
+              </div>
+            ) : null)}
+            {ladoEfetivo !== 'outra' && <p className="mt-4 text-xs opacity-75">{ARQUIVOS[ladoEfetivo].credito}</p>}
+          </div>
+        </div>
+      )}
     </section>
   );
 }
