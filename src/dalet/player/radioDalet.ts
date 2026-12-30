@@ -49,12 +49,13 @@ export const FAIXAS_RADIO: FaixaRadio[] = [
   { id: 'glory-to-the-king', titulo: 'Glory to the King', artista: 'Lee Wastler · gospel cantado', audioSrc: '/radio/lee-wastler-glory-to-the-king.mp3', duracaoSegundos: 207 },
   { id: 'i-worship-thee', titulo: 'I Worship Thee', artista: 'Lee Wastler · gospel cantado', audioSrc: '/radio/lee-wastler-i-worship-thee.mp3', duracaoSegundos: 190 },
   { id: 'dusty-streets', titulo: 'Dusty Streets', artista: 'Lee Wastler · gospel cantado', audioSrc: '/radio/lee-wastler-dusty-streets.mp3', duracaoSegundos: 292 },
+  { id: 'like-the-deer-instrumental', titulo: 'Like The Deer (instrumental)', artista: 'Sascha Ende · instrumental devocional', audioSrc: '/radio/sascha-ende-like-the-deer-instrumental.mp3', duracaoSegundos: 227 },
 ];
 
 export const CREDITOS_RADIO = [
   "'O Come All Ye Faithful' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
   "'Amazing Grace' — United States Air Force Band Strolling Strings, domínio público, via Wikimedia Commons.",
-  "'Ride On, Shining Glory', 'Amazing Grace', 'Emotional Piano', 'Hymnus - A Patre unigenite', 'Hallelujah', 'Flying Angels 2025', 'Lift me up, sweet Jesus', 'Childhood', 'Wake Up', 'A solis ortus cardine' e 'Peace' by Sascha Ende - released under CC-BY 4.0. ende.app",
+  "'Ride On, Shining Glory', 'Amazing Grace', 'Emotional Piano', 'Hymnus - A Patre unigenite', 'Hallelujah', 'Flying Angels 2025', 'Lift me up, sweet Jesus', 'Childhood', 'Wake Up', 'A solis ortus cardine', 'Peace' e 'Like The Deer (instrumental)' by Sascha Ende - released under CC-BY 4.0. ende.app",
   "\"Angels We Have Heard (piano)\" e \"Brandenburg Concerto No4-1 BWV1049\" Kevin MacLeod (incompetech.com) - Licensed under Creative Commons: By Attribution 4.0 License. http://creativecommons.org/licenses/by/4.0/",
   "Relent — Kevin MacLeod (incompetech.com), CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
   "Windswept — Kevin MacLeod (incompetech.com), CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",

@@ -11100,3 +11100,9 @@ Bíblia completa.
   Publicado em 30 dez 2026 com aprovação de Genildo ("tenta de novo
   publicar"), deploy manual de produção na Vercel; SQL 001–004 seguem
   para ele rodar um por vez depois.
+
+- Rádio faixa 25 publicada em 30 dez 2026 com aprovação de Genildo:
+  'Like The Deer (instrumental)' de Sascha Ende, MP3 enviado por
+  Genildo, CC BY 4.0 com crédito visível, 227 segundos, sem duplicar
+  Amazing Grace. MP3 primeiro, texto depois, deploy manual de
+  produção na Vercel; não testado nos aparelhos dele.
