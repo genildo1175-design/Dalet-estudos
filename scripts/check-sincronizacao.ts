@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import {
-  chavesSincronizaveis, juntarOracaoNoCaderno, separarCaderno,
+  chavesSincronizaveis, extrairTokensDoLink, juntarOracaoNoCaderno, separarCaderno, traduzirErroAuth,
 } from '../src/dalet/sincronizacao/sincronizacao.ts';
 
 let verdes = 0;
@@ -53,5 +53,19 @@ check('oração nasce desligada na tela', tela.includes('Nasce desligado'));
 check('módulo nos dois modos', registro.includes("id: 'conta-sincronizacao'") && registro.includes("modos: ['simples', 'estudo']"));
 check('conflito guarda cópia sem perder texto', motor.includes('-conflito-'));
 check('limite de aparelhos declarado', motor.includes('já tem 2 aparelhos'));
+
+// Link do e-mail: sessão no endereço entra direto, sem pedir senha.
+const doLink = extrairTokensDoLink('#access_token=AAA&expires_at=1893456000&expires_in=3600&refresh_token=BBB&token_type=bearer&type=magiclink');
+check('magic link extrai access e refresh', doLink?.accessToken === 'AAA' && doLink?.refreshToken === 'BBB');
+check('magic link guarda o vencimento', doLink?.expiraEm === 1893456000000 && doLink?.tipo === 'magiclink');
+check('endereço sem link não inventa sessão', extrairTokensDoLink('#/conta') === null);
+let erroLink = '';
+try { extrairTokensDoLink('#error=access_denied&error_description=Email+link+is+invalid+or+has+expired'); } catch (e) { erroLink = e instanceof Error ? e.message : ''; }
+check('link vencido vira mensagem em português', erroLink.includes('venceu'));
+check('Invalid login vira português', traduzirErroAuth('Invalid login credentials').includes('não conferem'));
+check('tela adota sessão do link e sincroniza', tela.includes('adotarSessaoDoLink') && tela.includes('Você entrou pelo link do e-mail'));
+check('senha opcional na tela', tela.includes('Senha (opcional)') && tela.includes('definirSenha'));
+check('motor limpa o endereço depois do link', motor.includes('history.replaceState'));
+check('nenhuma mensagem crua em inglês na tela', !tela.includes('Invalid login'));
 
 console.log(`\n${verdes} verificações verdes`);

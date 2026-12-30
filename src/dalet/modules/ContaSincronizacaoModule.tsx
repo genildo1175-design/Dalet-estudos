@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { SumarioRevista } from '../ui/SumarioRevista';
 import {
-  apagarOracaoDaNuvem, aparelhoId, entrar, listarAparelhos, oracaoSyncLigada,
+  adotarSessaoDoLink, apagarOracaoDaNuvem, aparelhoId, definirSenha, entrar,
+  listarAparelhos, oracaoSyncLigada,
   removerAparelho, sair, sessaoAtual, sincronizarAgora,
   SYNC_ORACAO_KEY, type AparelhoSync, type SessaoSync,
 } from '../sincronizacao/sincronizacao';
@@ -21,12 +22,38 @@ export default function ContaSincronizacaoModule() {
   const [ocupado, setOcupado] = useState(false);
   const [oracao, setOracao] = useState<boolean>(() => oracaoSyncLigada());
   const [aparelhos, setAparelhos] = useState<AparelhoSync[]>([]);
+  const [novaSenha, setNovaSenha] = useState('');
+  const linkTratado = useRef(false);
 
   const carregarAparelhos = useCallback(async () => {
     setAparelhos(await listarAparelhos().catch(() => []));
   }, []);
 
   useEffect(() => { if (sessao) void carregarAparelhos(); }, [sessao, carregarAparelhos]);
+
+  // Link do e-mail (convite/magic link): a sessão vem no endereço.
+  // Entrar direto e sincronizar, sem pedir senha que ainda não existe.
+  useEffect(() => {
+    if (linkTratado.current) return;
+    linkTratado.current = true;
+    void (async () => {
+      try {
+        const doLink = await adotarSessaoDoLink();
+        if (!doLink) return;
+        setSessao(doLink);
+        setOcupado(true);
+        try {
+          const resultado = await sincronizarAgora();
+          await carregarAparelhos();
+          setEstado(`Você entrou pelo link do e-mail. ${resultado.mensagem} Se quiser, defina uma senha abaixo para entrar sem link da próxima vez.`);
+        } catch (erro) {
+          setEstado(`Você entrou pelo link do e-mail. ${erro instanceof Error ? erro.message : ''}`.trim());
+        } finally { setOcupado(false); }
+      } catch (erro) {
+        setEstado(erro instanceof Error ? erro.message : 'Este link não funcionou. Peça um novo link ao dono do Dalet.');
+      }
+    })();
+  }, [carregarAparelhos]);
 
   async function acao(fn: () => Promise<string>) {
     setOcupado(true);
@@ -60,7 +87,7 @@ export default function ContaSincronizacaoModule() {
           <section className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5">
             <h2 className="text-lg font-semibold">Entrar</h2>
             <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">
-              Use o e-mail do convite. Sem convite, o Dalet continua completo neste aparelho.
+              Use o e-mail do convite e a senha que você definiu. Se recebeu um link por e-mail, toque nele: você entra direto, sem senha. Sem convite, o Dalet continua completo neste aparelho.
             </p>
             <label className="mt-4 block text-sm font-semibold" htmlFor="conta-email">E-mail</label>
             <input
@@ -112,6 +139,31 @@ export default function ContaSincronizacaoModule() {
                   Sair
                 </button>
               </div>
+            </section>
+
+            <section className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5">
+              <h2 className="text-lg font-semibold">Senha (opcional)</h2>
+              <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">
+                Quem entrou pelo link do e-mail não precisa de senha. Defina uma só se quiser
+                entrar digitando e-mail e senha da próxima vez.
+              </p>
+              <label className="mt-4 block text-sm font-semibold" htmlFor="conta-nova-senha">Nova senha</label>
+              <input
+                id="conta-nova-senha" type="password" autoComplete="new-password" value={novaSenha}
+                onChange={(e) => setNovaSenha(e.target.value)}
+                className="mt-1 min-h-[48px] w-full rounded-xl border border-[var(--dalet-border)] bg-transparent px-3"
+              />
+              <button
+                type="button" disabled={ocupado || novaSenha.length < 6}
+                onClick={() => void acao(async () => {
+                  await definirSenha(novaSenha);
+                  setNovaSenha('');
+                  return 'Senha definida. Da próxima vez você pode entrar com e-mail e senha, ou pelo link.';
+                })}
+                className="mt-4 min-h-[48px] rounded-full border border-[var(--dalet-border)] px-5 font-semibold disabled:opacity-50 cursor-pointer"
+              >
+                Definir senha
+              </button>
             </section>
 
             <section className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5">

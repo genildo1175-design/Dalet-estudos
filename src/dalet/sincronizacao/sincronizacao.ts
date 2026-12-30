@@ -128,6 +128,83 @@ async function chamar(caminho: string, init: RequestInit, sessao?: SessaoSync | 
   });
 }
 
+/** Mensagens do servidor de conta, sempre em português na tela. */
+export function traduzirErroAuth(bruta?: string): string {
+  const m = (bruta ?? '').toLowerCase();
+  if (m.includes('invalid login credentials')) return 'E-mail ou senha não conferem. Se você entrou pelo link do e-mail, não precisa de senha: peça um novo link ou defina uma senha depois de entrar.';
+  if (m.includes('email not confirmed')) return 'Este e-mail ainda não foi confirmado. Abra o link enviado para ele.';
+  if (m.includes('rate limit') || m.includes('too many')) return 'Muitos pedidos em pouco tempo. Aguarde alguns minutos e tente de novo.';
+  if (m.includes('expired') || m.includes('invalid or has expired')) return 'Este link venceu ou já foi usado. Peça um novo link ao dono do Dalet.';
+  if (m.includes('password') && (m.includes('at least') || m.includes('weak') || m.includes('short'))) return 'Senha curta demais. Use pelo menos 6 caracteres.';
+  if (m.includes('already registered') || m.includes('already been registered')) return 'Este e-mail já tem conta. Entre com a senha ou pelo link do e-mail.';
+  return 'Não foi possível agora. Confira e tente de novo.';
+}
+
+export interface TokensDoLink { accessToken: string; refreshToken: string; expiraEm: number; tipo: string }
+
+/**
+ * Link do e-mail (convite/magic link) volta com a sessão no endereço,
+ * depois do #: access_token, refresh_token, expires_in, type.
+ * Sem isso a tela pedia senha de uma conta que ainda não tem senha.
+ */
+export function extrairTokensDoLink(hash: string): TokensDoLink | null {
+  const inicio = hash.indexOf('access_token=');
+  const erroInicio = hash.indexOf('error=');
+  if (inicio < 0 && erroInicio < 0) return null;
+  const params = new URLSearchParams(hash.slice(inicio >= 0 ? inicio : erroInicio));
+  const erro = params.get('error_description') || params.get('error');
+  if (erro) throw new Error(traduzirErroAuth(erro));
+  const accessToken = params.get('access_token');
+  const refreshToken = params.get('refresh_token');
+  if (!accessToken || !refreshToken) return null;
+  const expiresAt = Number(params.get('expires_at'));
+  const expiresIn = Number(params.get('expires_in'));
+  return {
+    accessToken,
+    refreshToken,
+    expiraEm: expiresAt > 0 ? expiresAt * 1000 : Date.now() + (expiresIn > 0 ? expiresIn : 3600) * 1000,
+    tipo: params.get('type') ?? '',
+  };
+}
+
+/** Adota a sessão vinda do link do e-mail, guarda e limpa o endereço. */
+export async function adotarSessaoDoLink(): Promise<SessaoSync | null> {
+  let tokens: TokensDoLink | null;
+  try {
+    tokens = extrairTokensDoLink(window.location.hash);
+  } catch (erro) {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+    throw erro;
+  }
+  if (!tokens) return null;
+  const parcial: SessaoSync = { ...tokens, email: '', userId: '' };
+  const resposta = await chamar('/auth/v1/user', { method: 'GET' }, parcial);
+  const dados = await resposta.json().catch(() => ({}));
+  history.replaceState(null, '', window.location.pathname + window.location.search);
+  if (!resposta.ok || !dados.id) {
+    throw new Error('Este link venceu ou já foi usado. Peça um novo link ao dono do Dalet.');
+  }
+  const sessao: SessaoSync = { ...parcial, email: dados.email ?? '', userId: dados.id };
+  localStorage.setItem(SYNC_SESSAO_KEY, JSON.stringify(sessao));
+  return sessao;
+}
+
+/** Senha opcional: quem entrou pelo link pode definir uma para depois. */
+export async function definirSenha(novaSenha: string): Promise<void> {
+  const inicial = sessaoAtual();
+  if (!inicial) throw new Error('Entre na sua conta para definir a senha.');
+  if (novaSenha.length < 6) throw new Error('Senha curta demais. Use pelo menos 6 caracteres.');
+  const sessao = await renovarSePreciso(inicial);
+  const resposta = await chamar('/auth/v1/user', {
+    method: 'PUT',
+    body: JSON.stringify({ password: novaSenha }),
+  }, sessao);
+  if (!resposta.ok) {
+    const dados = await resposta.json().catch(() => ({}));
+    throw new Error(traduzirErroAuth(dados.msg || dados.error_description || dados.message));
+  }
+}
+
 export async function entrar(email: string, senha: string): Promise<SessaoSync> {
   const resposta = await chamar('/auth/v1/token?grant_type=password', {
     method: 'POST',
@@ -135,7 +212,7 @@ export async function entrar(email: string, senha: string): Promise<SessaoSync> 
   });
   const dados = await resposta.json().catch(() => ({}));
   if (!resposta.ok) {
-    throw new Error(dados.error_description || dados.msg || 'Não foi possível entrar. Confira e-mail e senha, ou peça um convite.');
+    throw new Error(traduzirErroAuth(dados.error_description || dados.msg));
   }
   const sessao: SessaoSync = {
     accessToken: dados.access_token,

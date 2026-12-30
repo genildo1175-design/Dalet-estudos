@@ -11126,3 +11126,22 @@ Bíblia completa.
   abre em gaveta à direita de 460px, com janela flutuante e tela
   cheia. Prova painel-strong 5 verdes, tsc limpo. Deploy manual de
   produção na Vercel; não testado nos aparelhos dele.
+
+- Correção dos modelos de painel publicada em 30 dez 2026 com
+  aprovação de Genildo: escolher qualquer modelo do Workspace
+  (tela única, dupla, tripla até cinco painéis) reabre os lugares
+  dele, que antes continuavam fechados e faziam a troca parecer
+  não funcionar. Prova modelos-workspace 9 variantes verdes, tsc
+  limpo. Deploy manual de produção na Vercel; não testado nos
+  aparelhos dele.
+
+- Correção da Conta (link do e-mail) publicada em 30 dez 2026 com
+  aprovação de Genildo: o link de convite/magic link abre o Dalet
+  com a sessão no endereço e agora a tela reconhece, entra direto
+  e sincroniza, sem pedir senha que ainda não existe; senha
+  opcional na área logada para entrar sem link depois; erros de
+  conta em português (antes "Invalid login credentials" cru);
+  endereço limpo depois de entrar, sem token na barra. Prova
+  sincronização 24 verdes, tsc limpo. Deploy manual de produção
+  na Vercel; não testado nos aparelhos dele. Para provar, enviar
+  novo magic link (limite de e-mails do Supabase) e tocar nele.
