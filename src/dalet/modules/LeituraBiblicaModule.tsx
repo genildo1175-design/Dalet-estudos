@@ -3278,8 +3278,14 @@ export default function LeituraBiblicaModule({
           <TelaDivididaOriginal bookId={currentBook.id} chapter={currentChapter} testament={currentBook.testament} modoSimples={modoSimples} traducaoAtual={selectedEditionId} fontSizePx={fontSizePx}
             selectedVerseNumber={selectedVerseNumber}
             onNumeroVersiculo={handleVerseNumberClick}
-            onPalavra={(palavra, versiculo, _textoOriginal, indice) => {
+            strongOriginal={!modoSimples && displayPrefs.strongAboveOriginal}
+            strongSizePercent={displayPrefs.strongAboveWordSizePercent}
+            onPalavra={(palavra, versiculo, _textoOriginal, indice, codigoConfirmado) => {
               const textoPortugues = verses.find((v) => v.number === versiculo)?.text ?? '';
+              if (codigoConfirmado) {
+                openWordStudy(palavra, versiculo, textoPortugues, codigoConfirmado, indice, 'numero-strong');
+                return;
+              }
               void import('../services/wordStudyService')
                 .then(async ({ fetchVerseStrongTokens }) => {
                   const { tokens, orderedTokens } = await fetchVerseStrongTokens(currentBook.id, currentChapter, versiculo);

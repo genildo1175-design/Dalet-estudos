@@ -68,7 +68,8 @@
     "textos-antigos": "tsx scripts/check-textos-antigos.ts",
     "livros-contexto": "tsx scripts/check-livros-contexto.ts",
     "originais": "tsx scripts/check-originais.ts",
-    "sincronizacao": "tsx scripts/check-sincronizacao.ts"
+    "sincronizacao": "tsx scripts/check-sincronizacao.ts",
+    "strong-originais": "tsx scripts/check-strong-originais.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

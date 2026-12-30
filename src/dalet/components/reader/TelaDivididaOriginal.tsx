@@ -1,6 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { carregarDadosServidor } from '../../core/dadosServidor';
 import { getBiblicalTextService } from '../../services/biblicalTextService';
+import { readerStrongAboveLineHeight } from '../../services/readerDisplayPrefs';
+import {
+  casarStrongOriginal,
+  type TokenOriginalStrong,
+} from './strongOriginal';
 
 export type LadoDividido = 'outra' | 'hebraico' | 'grego' | 'aramaico';
 interface DadosOriginal { livros: Record<string, Record<string, string[]>> }
@@ -12,15 +17,20 @@ const ARQUIVOS: Record<string, { arquivo: string; credito: string; rtl: boolean 
 const validar = (d: unknown): d is DadosOriginal =>
   !!d && typeof d === 'object' && 'livros' in (d as object);
 
-export default function TelaDivididaOriginal({ bookId, chapter, testament, modoSimples, traducaoAtual, fontSizePx, selectedVerseNumber, onPalavra, onNumeroVersiculo }: {
+export default function TelaDivididaOriginal({ bookId, chapter, testament, modoSimples, traducaoAtual, fontSizePx, selectedVerseNumber, onPalavra, onNumeroVersiculo, strongOriginal = false, strongSizePercent = 100 }: {
   bookId: string; chapter: number; testament: 'AT' | 'NT'; modoSimples: boolean;
   traducaoAtual: 'ARC' | 'CVC'; fontSizePx: number;
   /** Originais como Bíblia principal (30 dez 2026): palavra abre o
    *  Strong e o número abre a barrinha do versículo, como no texto
    *  em português. */
   selectedVerseNumber?: number | null;
-  onPalavra?: (palavra: string, versiculo: number, textoVersiculo: string, indicePalavra: number) => void;
+  onPalavra?: (palavra: string, versiculo: number, textoVersiculo: string, indicePalavra: number, codigoConfirmado?: string) => void;
   onNumeroVersiculo?: (versiculo: number) => void;
+  /** Aa → número Strong também nos originais (30 dez 2026): só
+   *  hebraico e grego, onde o interlinear confirma a palavra.
+   *  Aramaico fica sem número. Cor/tamanho: os mesmos do Aa. */
+  strongOriginal?: boolean;
+  strongSizePercent?: number;
 }) {
   const opcoes: { id: LadoDividido; rotulo: string }[] = [
     { id: 'outra', rotulo: traducaoAtual === 'ARC' ? 'CVC' : 'ARC' },
@@ -59,6 +69,35 @@ export default function TelaDivididaOriginal({ bookId, chapter, testament, modoS
     carregar().then((v) => { if (ativo) setVersos(v); }).catch(() => { if (ativo) setErro(true); });
     return () => { ativo = false; };
   }, [bookId, chapter, ladoEfetivo, traducaoAtual]);
+  // Número Strong nos originais: busca os tokens do capítulo só
+  // com a opção ligada e lado hebraico/grego; desligado, nada é
+  // buscado e o texto fica como sempre.
+  const mostrarStrong =
+    strongOriginal && (ladoEfetivo === 'hebraico' || ladoEfetivo === 'grego');
+  const [tokensCapitulo, setTokensCapitulo] = useState<
+    Map<number, TokenOriginalStrong[]>
+  >(new Map());
+  useEffect(() => {
+    if (!mostrarStrong) { setTokensCapitulo(new Map()); return; }
+    let ativo = true;
+    import('../../services/wordStudyService')
+      .then(({ fetchChapterOriginalStrongTokens }) =>
+        fetchChapterOriginalStrongTokens(bookId, chapter),
+      )
+      .then((mapa) => { if (ativo) setTokensCapitulo(mapa); })
+      .catch(() => { if (ativo) setTokensCapitulo(new Map()); });
+    return () => { ativo = false; };
+  }, [mostrarStrong, bookId, chapter]);
+  const codigosPorVerso = useMemo(() => {
+    const out = new Map<number, (string | null)[]>();
+    if (!mostrarStrong || !versos) return out;
+    versos.forEach((texto, i) => {
+      if (!texto) return;
+      const palavras = texto.split(/\s+/).filter(Boolean);
+      out.set(i + 1, casarStrongOriginal(palavras, tokensCapitulo.get(i + 1) ?? []));
+    });
+    return out;
+  }, [mostrarStrong, versos, tokensCapitulo]);
   const rtl = ladoEfetivo !== 'outra' && ARQUIVOS[ladoEfetivo].rtl;
   return (
     <section aria-label="Texto ao lado" className="h-full min-h-0 min-w-0 overflow-y-auto overscroll-contain rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 lg:h-auto lg:overflow-visible">
@@ -75,7 +114,7 @@ export default function TelaDivididaOriginal({ bookId, chapter, testament, modoS
       {!erro && versos === null && <p className="text-sm">Carregando…</p>}
       {!erro && versos !== null && versos.length === 0 && <p className="text-sm">Este capítulo não está nesta base.</p>}
       <div dir={rtl ? 'rtl' : 'ltr'} lang={ladoEfetivo === 'hebraico' ? 'he' : ladoEfetivo === 'grego' ? 'el' : ladoEfetivo === 'aramaico' ? 'syc' : 'pt-BR'}
-        className={rtl ? 'text-right' : 'text-left'} style={{ fontSize: fontSizePx, lineHeight: 1.75 }}>
+        className={rtl ? 'text-right' : 'text-left'} style={{ fontSize: fontSizePx, lineHeight: mostrarStrong ? readerStrongAboveLineHeight(1.75, strongSizePercent) : 1.75 }}>
         {versos?.map((texto, i) => texto ? (
           <p key={i} className={`mb-2 rounded-lg px-1 ${selectedVerseNumber === i + 1 ? 'bg-[#F3E9C8] outline outline-1 outline-[#C9A227]' : ''}`}>
             <button type="button" aria-label={`Versículo ${i + 1}: abrir a barra do versículo`}
@@ -87,18 +126,35 @@ export default function TelaDivididaOriginal({ bookId, chapter, testament, modoS
               if (!parte.trim()) return parte;
               const indice = texto.slice(0, texto.split(/(\s+)/).slice(0, j).join('').length)
                 .split(/\s+/).filter(Boolean).length;
-              return (
+              const codigo = mostrarStrong
+                ? codigosPorVerso.get(i + 1)?.[indice] ?? null
+                : null;
+              const botao = (
                 <button key={j} type="button"
-                  aria-label={`${parte}: abrir no Strong`}
-                  onClick={() => onPalavra?.(parte, i + 1, texto, indice)}
+                  aria-label={codigo ? `${parte}: abrir o Strong ${codigo}` : `${parte}: abrir no Strong`}
+                  onClick={() => onPalavra?.(parte, i + 1, texto, indice, codigo ?? undefined)}
                   className="cursor-pointer rounded px-0.5 touch-manipulation hover:bg-[#F3E9C8] focus:bg-[#F3E9C8]">
                   {parte}
                 </button>
               );
+              // Número sobre a palavra original, mesmo desenho do
+              // português; tocar no número abre a mesma ficha.
+              return codigo ? (
+                <ruby key={j} className="dalet-strong-ruby dalet-strong-interativo">
+                  {botao}
+                  <rt aria-hidden="true"
+                    onClick={() => onPalavra?.(parte, i + 1, texto, indice, codigo)}>
+                    {codigo}
+                  </rt>
+                </ruby>
+              ) : botao;
             })}
           </p>
         ) : null)}
       </div>
+      {strongOriginal && ladoEfetivo === 'aramaico' && (
+        <p className="mt-3 text-xs opacity-75">Número Strong nos originais: hebraico e grego. O aramaico ainda não tem correspondência confirmada e fica sem número.</p>
+      )}
       {ladoEfetivo !== 'outra' && <p className="mt-3 text-xs opacity-75">{ARQUIVOS[ladoEfetivo].credito}</p>}
     </section>
   );

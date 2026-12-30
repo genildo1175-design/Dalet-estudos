@@ -657,6 +657,12 @@ export function ReaderReadingSettings({
             checked={prefs.strongAboveWord}
             onChange={(next) => onChangePrefs({ strongAboveWord: next })}
           />
+          <SwitchRow
+            title="Número Strong também nos originais"
+            description="Na tela dividida, sobre a palavra em hebraico e grego onde a correspondência é confirmada. O aramaico ainda não tem essa base e fica sem número."
+            checked={prefs.strongAboveOriginal}
+            onChange={(next) => onChangePrefs({ strongAboveOriginal: next })}
+          />
           <Stepper
             label="Tamanho do número Strong"
             value={`${prefs.strongAboveWordSizePercent}%`}

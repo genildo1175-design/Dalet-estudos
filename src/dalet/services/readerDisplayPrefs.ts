@@ -160,6 +160,15 @@ export interface ReaderDisplayPrefs {
    * igual ao fechar e reabrir (20 dez 2026).
    */
   strongAboveWordSizePercent: number;
+  /**
+   * Número Strong acima da palavra também nos originais da tela
+   * dividida (30 dez 2026, pedido de Genildo): hebraico e grego,
+   * só onde o interlinear confirma a correspondência palavra a
+   * palavra. Aramaico (Peshitta) não tem essa base: fica sem
+   * número, nunca inventado. Desligado por padrão; cor e tamanho
+   * são os mesmos do número no português.
+   */
+  strongAboveOriginal: boolean;
 }
 
 export const READER_DISPLAY_PREFS_KEY = 'dalet_reader_display_prefs_v1';
@@ -190,6 +199,7 @@ export const DEFAULT_READER_DISPLAY_PREFS: ReaderDisplayPrefs = {
   strongAboveWord: false,
   strongAboveWordColor: 'vermelho',
   strongAboveWordSizePercent: 100,
+  strongAboveOriginal: false,
 };
 
 /**
@@ -635,6 +645,7 @@ export function sanitizeReaderDisplayPrefs(raw: unknown): ReaderDisplayPrefs {
     strongAboveWordSizePercent: normalizeReaderStrongAboveSize(
       value.strongAboveWordSizePercent,
     ),
+    strongAboveOriginal: value.strongAboveOriginal === true,
   };
 }
 

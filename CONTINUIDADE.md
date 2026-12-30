@@ -11154,3 +11154,15 @@ Bíblia completa.
   em uma coluna; celular empilhado intacto. Prova largura-divisao
   5 verdes, tsc limpo. Deploy manual de produção na Vercel; não
   testado nos aparelhos dele.
+
+- Strong também nos originais publicado em 30 dez 2026 com
+  aprovação de Genildo: Aa → "Número Strong também nos originais"
+  (só Modo Estudo, nasce desligado, escolha salva; cor e tamanho os
+  mesmos do número no português). Na tela dividida, número sobre a
+  palavra em hebraico e grego só onde o interlinear confirma a
+  correspondência palavra a palavra; tocar na palavra ou no número
+  abre a ficha daquele Strong sem fechar o texto. Aramaico fica sem
+  número, com aviso honesto na tela, por não ter essa base; palavra
+  sem par confirmado também fica sem número. Desligado, nada é
+  buscado. Prova strong-originais 11 verdes, tsc limpo. Deploy
+  manual de produção na Vercel; não testado nos aparelhos dele.

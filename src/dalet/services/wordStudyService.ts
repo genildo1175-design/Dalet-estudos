@@ -260,6 +260,38 @@ export async function fetchChapterWordStrongCodes(
 }
 
 /**
+ * Tokens do interlinear do capítulo inteiro (palavra original +
+ * Strong, na ordem), por versículo — fonte do número Strong sobre
+ * a palavra dos originais na tela dividida (30 dez 2026). Uma
+ * consulta só, a mesma do capítulo interlinear. Sem rede/base,
+ * mapa vazio e o original fica sem número, sem inventar.
+ */
+export async function fetchChapterOriginalStrongTokens(
+  bookId: string,
+  chapter: number,
+): Promise<Map<number, { originalWord: string; code: string }[]>> {
+  const out = new Map<number, { originalWord: string; code: string }[]>();
+  try {
+    const provider = createInterlinearProvider();
+    const result = await provider.getChapter(bookId, chapter);
+    for (const [verse, tokens] of result.tokensByVerse) {
+      out.set(
+        verse,
+        tokens
+          .filter((t) => (t.strongCode ?? '').trim())
+          .map((t) => ({
+            originalWord: t.originalWord,
+            code: t.strongCode.trim().toUpperCase(),
+          })),
+      );
+    }
+  } catch {
+    return new Map();
+  }
+  return out;
+}
+
+/**
  * Palavras do capítulo com ligação confirmada ao original, para o
  * "Modo Estudo" pintar só o que tem correspondência real — as
  * chaves do mesmo mapa de códigos acima, sem segunda consulta.
