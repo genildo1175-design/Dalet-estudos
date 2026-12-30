@@ -11113,3 +11113,7 @@ Bíblia completa.
   depois, deploy manual de produção na Vercel; não testado nos
   aparelhos dele.
 
+- Rádio faixa 27 publicada em 30 dez 2026 com aprovação de Genildo:
+  'Hymn' de Scott Buckley, MP3 enviado por Genildo, CC BY 4.0 com
+  crédito visível, 121 segundos. MP3 primeiro, texto depois, deploy
+  manual de produção na Vercel; não testado nos aparelhos dele.
