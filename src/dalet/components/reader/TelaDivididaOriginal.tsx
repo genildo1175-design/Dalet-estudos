@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { carregarDadosServidor } from '../../core/dadosServidor';
 import { getBiblicalTextService } from '../../services/biblicalTextService';
 import { readerFontFamilyStyle, readerStrongAboveLineHeight, type ReaderFontFamily, type ReaderOriginalTranslation, type ReaderTextColorId } from '../../services/readerDisplayPrefs';
@@ -523,7 +524,10 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
       )}
       {ladoEfetivo !== 'outra' && <p className="mt-3 text-xs opacity-75">{ARQUIVOS[ladoEfetivo].credito}</p>}
 
-      {telaInteira && versos && (
+      {/* Portal para a raiz da página: dentro do painel, a barra
+          superior da casca cobria o cabeçalho e o botão de fechar
+          (print de Genildo, 30 dez 2026). */}
+      {telaInteira && versos && createPortal(
         <div role="dialog" aria-modal="true" aria-label={`Tela inteira: ${ladoEfetivo}, ${bookName ?? bookId} ${chapter}`}
           className="fixed inset-0 z-[200] overflow-y-auto overscroll-contain bg-[var(--dalet-surface)] px-4 pb-4 sm:px-8 sm:pb-8">
           <div className="mx-auto max-w-3xl">
@@ -570,12 +574,10 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
             ) : null)}
             {ladoEfetivo !== 'outra' && <p className="mt-4 text-xs opacity-75">{ARQUIVOS[ladoEfetivo].credito}</p>}
           </div>
-        </div>
-      )}
-      {balao && (
+        </div>, document.body)}
+      {balao && createPortal(
         <StrongPreviewBalloon code={balao.code} content={balao.content}
-          left={balao.left} top={balao.top} side={balao.side} zClass="z-[210]" />
-      )}
+          left={balao.left} top={balao.top} side={balao.side} zClass="z-[210]" />, document.body)}
     </section>
   );
 }

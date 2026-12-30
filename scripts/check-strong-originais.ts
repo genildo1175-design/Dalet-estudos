@@ -70,7 +70,7 @@ const checks: Array<[string, boolean]> = [
   ['tela inteira usa as mesmas palavras clicáveis (Strong não some lá)',
     (tela.match(/palavrasDoVerso\(texto, i \+ 1\)/g) ?? []).length === 2],
   ['cabeçalho da tela inteira grudado no topo, acima da casca (fechar visível)',
-    tela.includes('z-[200]') && tela.includes('sticky top-0')],
+    tela.includes('z-[200]') && tela.includes('sticky top-0') && tela.includes('createPortal(') && tela.includes('document.body')],
   ['balão ao passar o mouse: mesmo cartão da prévia do português',
     tela.includes('onMouseEnter') && tela.includes('<StrongPreviewBalloon') &&
     tela.includes('fetchStrongEntryResult(token.code)')],
