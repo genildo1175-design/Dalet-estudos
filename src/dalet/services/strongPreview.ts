@@ -1,7 +1,7 @@
 /**
  * Prévia curta do número Strong acima da palavra (20 dez 2026):
- * ao passar o mouse sobre o número, um cartão pequeno ao lado e um
- * pouco mais para cima mostra o essencial do verbete real; clicar
+ * ao passar o mouse sobre o número, um balão pequeno um pouco
+ * acima da palavra mostra o essencial do verbete real; clicar
  * abre o popup completo que já existe (verbete no Estudo,
  * significado no Simples) — este arquivo não cria popup novo, só
  * decide posição e texto da prévia, de forma pura e provável.
@@ -89,42 +89,41 @@ export function buildStrongPreview(
 export interface StrongPreviewPosition {
   left: number;
   top: number;
-  /** Lado em que o cartão ficou em relação ao número. */
-  side: 'direita' | 'esquerda';
+  /** Balão um pouco acima da palavra; abaixo só sem espaço no topo. */
+  side: 'acima' | 'abaixo';
 }
 
 export const STRONG_PREVIEW_WIDTH = 272;
 const PREVIEW_MARGIN = 8;
 const PREVIEW_GAP = 10;
 /** O cartão nasce um pouco acima do número, como pedido. */
-const PREVIEW_RISE = 30;
 /** Altura máxima reservada para o cartão não sair da tela. */
 const PREVIEW_MAX_HEIGHT = 230;
 
 /**
- * Posição do cartão: ao lado do número (preferência à direita,
- * virando para a esquerda perto da borda) e um pouco mais para
- * cima, sempre dentro da tela.
+ * Posição do balão: centrado um pouco acima da palavra (pedido de
+ * Genildo, 30 dez 2026), preso às bordas da tela; sem espaço no
+ * topo, nasce logo abaixo para não sair da tela. Com side 'acima',
+ * o componente aplica -translate-y-full sobre `top`.
  */
 export function strongPreviewPosition(
-  anchor: { left: number; right: number; top: number },
+  anchor: { left: number; right: number; top: number; bottom?: number },
   viewport: { width: number; height: number },
   cardWidth: number = STRONG_PREVIEW_WIDTH,
 ): StrongPreviewPosition {
   const width = Math.min(cardWidth, viewport.width - PREVIEW_MARGIN * 2);
-  let side: StrongPreviewPosition['side'] = 'direita';
-  let left = anchor.right + PREVIEW_GAP;
-  if (left + width > viewport.width - PREVIEW_MARGIN) {
-    side = 'esquerda';
-    left = anchor.left - PREVIEW_GAP - width;
-  }
-  left = Math.min(
-    Math.max(PREVIEW_MARGIN, left),
+  const center = (anchor.left + anchor.right) / 2;
+  const left = Math.min(
+    Math.max(PREVIEW_MARGIN, center - width / 2),
     Math.max(PREVIEW_MARGIN, viewport.width - PREVIEW_MARGIN - width),
   );
-  const top = Math.min(
-    Math.max(PREVIEW_MARGIN, anchor.top - PREVIEW_RISE),
-    Math.max(PREVIEW_MARGIN, viewport.height - PREVIEW_MARGIN - PREVIEW_MAX_HEIGHT),
-  );
-  return { left, top, side };
+  if (anchor.top >= PREVIEW_MAX_HEIGHT + PREVIEW_GAP) {
+    return { left, top: anchor.top - PREVIEW_GAP, side: 'acima' };
+  }
+  const bottom = anchor.bottom ?? anchor.top + 24;
+  return {
+    left,
+    top: Math.min(bottom + PREVIEW_GAP, Math.max(PREVIEW_MARGIN, viewport.height - PREVIEW_MARGIN - PREVIEW_MAX_HEIGHT)),
+    side: 'abaixo',
+  };
 }

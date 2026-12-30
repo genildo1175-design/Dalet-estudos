@@ -124,11 +124,12 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
   }, [buscarTokens, versos, tokensCapitulo]);
   // Balão da palavra (mouse/foco): transliteração, pronúncia e
   // resumo curto do dicionário/interlinear, sem abrir a ficha.
-  const [balao, setBalao] = useState<{ x: number; y: number; palavra: string; token: TokenOriginalStrong } | null>(null);
+  const [balao, setBalao] = useState<{ x: number; y: number; abaixo: boolean; palavra: string; token: TokenOriginalStrong } | null>(null);
   const mostrarBalao = (e: { currentTarget: HTMLElement }, palavra: string, token: TokenOriginalStrong | null) => {
     if (!token) return;
     const r = e.currentTarget.getBoundingClientRect();
-    setBalao({ x: Math.min(Math.max(r.left + r.width / 2, 130), window.innerWidth - 130), y: r.top, palavra, token });
+    const abaixo = r.top < 190;
+    setBalao({ x: Math.min(Math.max(r.left + r.width / 2, 130), window.innerWidth - 130), y: abaixo ? r.bottom + 8 : r.top - 8, abaixo, palavra, token });
   };
   const rtl = ladoEfetivo !== 'outra' && ARQUIVOS[ladoEfetivo].rtl;
   // Áudio do original (30 dez 2026): ouvir o capítulo ou um
@@ -475,8 +476,8 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
       )}
       {balao && (
         <div role="tooltip" dir="ltr"
-          className="pointer-events-none fixed z-[210] w-[260px] -translate-x-1/2 -translate-y-full rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-olive-900)] px-3 py-2 text-left text-[var(--dalet-ivory)] shadow-xl"
-          style={{ left: balao.x, top: Math.max(balao.y - 8, 8) }}>
+          className={`pointer-events-none fixed z-[210] w-[260px] -translate-x-1/2 rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-olive-900)] px-3 py-2 text-left text-[var(--dalet-ivory)] shadow-xl ${balao.abaixo ? '' : '-translate-y-full'}`}
+          style={{ left: balao.x, top: balao.y }}>
           <p className="text-base font-bold">{balao.palavra} <span className="text-xs font-semibold opacity-80">{balao.token.code}</span></p>
           {previewTransliteration && balao.token.transliteration && <p className="text-sm">Transliteração: {balao.token.transliteration}</p>}
           {previewPronunciation && balao.token.pronunciation && <p className="text-sm">Pronúncia: {balao.token.pronunciation}</p>}

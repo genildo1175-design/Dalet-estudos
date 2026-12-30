@@ -915,32 +915,27 @@ check(
     }).text.startsWith('Prévia indisponível agora.'),
 );
 check(
-  'prévia nasce ao lado e um pouco acima, virando na borda e dentro da tela',
+  'prévia nasce um pouco acima da palavra, centrada e dentro da tela',
   (() => {
-    const direita = strongPreviewPosition(
-      { left: 100, right: 140, top: 200 },
+    const acima = strongPreviewPosition(
+      { left: 500, right: 560, top: 400, bottom: 428 },
       { width: 1200, height: 800 },
     );
-    const esquerda = strongPreviewPosition(
-      { left: 1100, right: 1140, top: 200 },
+    const borda = strongPreviewPosition(
+      { left: 1150, right: 1190, top: 400, bottom: 428 },
       { width: 1200, height: 800 },
     );
     const topo = strongPreviewPosition(
-      { left: 100, right: 140, top: 10 },
-      { width: 1200, height: 800 },
-    );
-    const baixo = strongPreviewPosition(
-      { left: 100, right: 140, top: 790 },
+      { left: 500, right: 560, top: 40, bottom: 68 },
       { width: 1200, height: 800 },
     );
     return (
-      direita.side === 'direita' &&
-      direita.left === 150 &&
-      direita.top === 170 &&
-      esquerda.side === 'esquerda' &&
-      esquerda.left + 272 <= 1200 - 8 &&
-      topo.top === 8 &&
-      baixo.top + 230 <= 800 - 8
+      acima.side === 'acima' &&
+      acima.left === 530 - 136 &&
+      acima.top === 390 &&
+      borda.left + 272 <= 1200 - 8 &&
+      topo.side === 'abaixo' &&
+      topo.top === 78
     );
   })(),
 );

@@ -96,7 +96,7 @@ interface ReaderVerseRowHandlers {
   /** Prévia do número Strong (mouse sobre o número, só computador). */
   showStrongPreview: (
     code: string,
-    anchor: { left: number; right: number; top: number },
+    anchor: { left: number; right: number; top: number; bottom?: number },
   ) => void;
   hideStrongPreview: () => void;
   toggleInterlinearVerse: (verseNumber: number) => void;
@@ -341,8 +341,8 @@ export function ReaderVerseList({
 
   /*
    * Prévia do número Strong acima da palavra (20 dez 2026): passar
-   * o mouse sobre o número abre um cartão pequeno ao lado e um
-   * pouco mais para cima, com o essencial do verbete real (mesma
+   * o mouse sobre o número abre um balão pequeno um pouco
+   * acima da palavra, com o essencial do verbete real (mesma
    * busca/cache da ficha completa); clicar no número abre o popup
    * completo que já existe — nenhum popup novo. Só com mouse de
    * verdade (hover + ponteiro fino): no celular o toque no número
@@ -355,6 +355,7 @@ export function ReaderVerseList({
     code: string;
     left: number;
     top: number;
+    side: 'acima' | 'abaixo';
     content: StrongPreviewContent | null;
   } | null>(null);
   const strongPreviewTimerRef = useRef<number | null>(null);
@@ -370,7 +371,7 @@ export function ReaderVerseList({
   const showStrongPreview = useCallback(
     (
       code: string,
-      anchor: { left: number; right: number; top: number },
+      anchor: { left: number; right: number; top: number; bottom?: number },
     ) => {
       if (
         typeof window === 'undefined' ||
@@ -923,14 +924,13 @@ export function ReaderVerseList({
 
       </div>
 
-      {/* Prévia do número Strong: cartão pequeno ao lado e um pouco
-          acima do número, só leitura (o clique continua no número e
+      {/* Prévia do número Strong: balão pequeno um pouco acima da palavra, só leitura (o clique continua no número e
           abre o popup completo que já existe). */}
       {strongPreview && (
         <div
           role="tooltip"
           aria-label={`Prévia do Strong ${strongPreview.code}`}
-          className="pointer-events-none fixed z-50 w-[272px] max-w-[calc(100vw-16px)] rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-3 shadow-lg"
+          className={`pointer-events-none fixed z-50 w-[272px] max-w-[calc(100vw-16px)] rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-3 shadow-lg ${strongPreview.side === 'acima' ? '-translate-y-full' : ''}`}
           style={{ left: strongPreview.left, top: strongPreview.top }}
         >
           <div className="flex items-baseline gap-2">
@@ -1279,7 +1279,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                   // verbete completo dele (21 dez 2026).
                   // Seleção separada: mouse na palavra pinta só a
                   // palavra; mouse no número pinta só o número e
-                  // abre a prévia ao lado e um pouco acima. No modo
+                  // abre a prévia um pouco acima da palavra. No modo
                   // de anotações nada disso entra: o toque continua
                   // marcando/anotando como sempre.
                   const codigoConfirmado =
@@ -1310,7 +1310,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                             setHoverStrong({ idx, kind: 'palavra' });
                             const rect = e.currentTarget.getBoundingClientRect();
                             handlers.showStrongPreview(codigoConfirmado!, {
-                              left: rect.left, right: rect.right, top: rect.top,
+                              left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom,
                             });
                           }}
                         >
@@ -1336,6 +1336,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                                   left: rect.left,
                                   right: rect.right,
                                   top: rect.top,
+                                  bottom: rect.bottom,
                                 });
                               }
                             : undefined
@@ -1396,7 +1397,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                           ? (e) => {
                               const rect = e.currentTarget.getBoundingClientRect();
                               handlers.showStrongPreview(codigoConfirmado!, {
-                                left: rect.left, right: rect.right, top: rect.top,
+                                left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom,
                               });
                             }
                           : undefined
@@ -1406,7 +1407,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                           ? (e) => {
                               const rect = e.currentTarget.getBoundingClientRect();
                               handlers.showStrongPreview(codigoConfirmado!, {
-                                left: rect.left, right: rect.right, top: rect.top,
+                                left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom,
                               });
                             }
                           : undefined
