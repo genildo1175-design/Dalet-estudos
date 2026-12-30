@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { loadReaderPosition } from '../services/readerPersistenceService';
 import { radioLigada } from '../player/radioDalet';
 import { DaletIcon } from '../ui';
@@ -11,6 +11,7 @@ import capaJasar from '../../assets/images/textos-antigos-jasar-v1.webp';
 import {
   JOSEFO_ARQUIVO_EN,
   JOSEFO_ARQUIVO_PT,
+  JOSEFO_LIVROS,
   consumirPedidoJosefo,
 } from '../core/josefoDados';
 
@@ -105,13 +106,13 @@ const LIVROS = [
     capitulos: 22,
     fonteEn: 'William Whiston, 1737',
     resumo:
-      'Flávio Josefo conta a história do povo hebreu. Antiguidades Judaicas, Livro I completo: 22 capítulos em português e inglês, da criação à morte de Isaque, ligado a Gênesis 1–35.',
+      'Flávio Josefo conta a história do povo hebreu. Antiguidades Judaicas, Livros I e II completos em português e inglês, da criação ao êxodo do Egito, ligados a Gênesis 1–50 e Êxodo 1–15.',
     selo: 'Fonte histórica · não faz parte do cânon · Whiston, 1737, domínio público',
     seloLeitura: 'fonte histórica · não faz parte do cânon',
     capitulosDisponiveis: null as readonly number[] | null,
     marcadorSecao: true,
     chamada:
-      'Flávio Josefo, Antiguidades Judaicas, Livro I completo — fonte histórica, não faz parte do cânon. Os 22 capítulos, da criação à morte de Isaque, em português e inglês; os demais livros ainda não estão aqui. Fonte: William Whiston, 1737, domínio público.',
+      'Flávio Josefo, Antiguidades Judaicas, Livros I e II completos — fonte histórica, não faz parte do cânon. Da criação ao êxodo do Egito, em português e inglês; os demais livros ainda não estão aqui. Fonte: William Whiston, 1737, domínio público.',
   },
 ] as const;
 
@@ -168,6 +169,9 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
   // no Josefo, no capítulo/seção pedidos, uma vez só.
   const [pedidoJosefo] = useState(consumirPedidoJosefo);
   const [aberto, setAberto] = useState<LivroId | null>(pedidoJosefo ? 'josefo' : null);
+  // Josefo tem mais de um livro das Antiguidades no servidor:
+  // o seletor Livro I/II troca o arquivo, sem vista nova.
+  const [livroJosefo, setLivroJosefo] = useState(pedidoJosefo?.livroNumero ?? 1);
   const [livro, setLivro] = useState<LivroAntigo | null>(null);
   const [capitulo, setCapitulo] = useState(pedidoJosefo?.capitulo ?? 1);
   const [seletorAberto, setSeletorAberto] = useState(false);
@@ -180,8 +184,8 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
   // português; `ptAusente` marca arquivo ainda não publicado ou
   // falha de rede, para a tela declarar o inglês em vez de
   // ficar "carregando" para sempre. Trocar o idioma tenta de novo.
-  const [ptPorLivro, setPtPorLivro] = useState<Partial<Record<LivroId, LivroAntigo>>>({});
-  const [ptAusente, setPtAusente] = useState<Partial<Record<LivroId, boolean>>>({});
+  const [ptPorLivro, setPtPorLivro] = useState<Partial<Record<string, LivroAntigo>>>({});
+  const [ptAusente, setPtAusente] = useState<Partial<Record<string, boolean>>>({});
 
   const trocarIdioma = (novo: Idioma) => {
     setIdioma(novo);
@@ -191,8 +195,26 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
   const pararVoz = useCallback(() => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); setVoz('parada'); }, []);
   useEffect(() => pararVoz, [pararVoz, aberto, capitulo, idioma]);
   const alternarFavorito = (id: LivroId) => setFavoritos((antes) => { const novo = antes.includes(id) ? antes.filter((x) => x !== id) : [...antes, id]; try { localStorage.setItem('dalet-textos-antigos-favoritos-v1', JSON.stringify(novo)); } catch {} return novo; });
-  const meta = LIVROS.find((l) => l.id === aberto);
-  const livroPt = meta ? ptPorLivro[meta.id] : undefined;
+  const metaBase = LIVROS.find((l) => l.id === aberto);
+  const meta = useMemo(() => {
+    if (!metaBase) return undefined;
+    if (metaBase.id !== 'josefo') return metaBase;
+    const livro = JOSEFO_LIVROS.find((l) => l.numero === livroJosefo) ?? JOSEFO_LIVROS[0];
+    return {
+      ...metaBase,
+      arquivo: livro.arquivoEn,
+      arquivoPt: livro.arquivoPt,
+      capitulos: livro.capitulos,
+    };
+  }, [metaBase, livroJosefo]);
+  // Chave de posição/cache: Josefo guarda por livro (I e II
+  // têm capítulos próprios); os demais, pelo id como sempre.
+  const chaveLivro = meta
+    ? meta.id === 'josefo'
+      ? `josefo-livro${livroJosefo}`
+      : meta.id
+    : '';
+  const livroPt = meta ? ptPorLivro[chaveLivro] : undefined;
   const temPt = Boolean(livroPt);
 
   useEffect(() => {
@@ -201,22 +223,25 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
     setLivro(null); setErro(false); setSeletorAberto(false);
     try {
       const salvo = JSON.parse(localStorage.getItem(CHAVE) ?? '{}');
-      setCapitulo(Math.min(Math.max(1, salvo[meta.id] ?? 1), meta.capitulos));
+      const guardado = salvo[chaveLivro] ?? (chaveLivro === 'josefo-livro1' ? salvo.josefo : undefined);
+      setCapitulo(Math.min(Math.max(1, guardado ?? 1), meta.capitulos));
     } catch { setCapitulo(1); }
     carregarDadosServidor(meta.arquivo, validarLivroDe(meta.id))
       .then((d) => { if (vivo) setLivro(d); })
       .catch(() => { if (vivo) setErro(true); });
     return () => { vivo = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [meta]);
 
   useEffect(() => {
     if (!meta || idioma !== 'pt' || temPt) return;
     let vivo = true;
-    setPtAusente((antes) => ({ ...antes, [meta.id]: false }));
+    setPtAusente((antes) => ({ ...antes, [chaveLivro]: false }));
     carregarDadosServidor(meta.arquivoPt, validarLivroDe(meta.id))
-      .then((d) => { if (vivo) setPtPorLivro((antes) => ({ ...antes, [meta.id]: d })); })
-      .catch(() => { if (vivo) setPtAusente((antes) => ({ ...antes, [meta.id]: true })); });
+      .then((d) => { if (vivo) setPtPorLivro((antes) => ({ ...antes, [chaveLivro]: d })); })
+      .catch(() => { if (vivo) setPtAusente((antes) => ({ ...antes, [chaveLivro]: true })); });
     return () => { vivo = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [meta, idioma, temPt]);
 
   // Clicar num capítulo vai ao começo do texto daquele capítulo,
@@ -265,7 +290,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
     if (meta.capitulosDisponiveis && !meta.capitulosDisponiveis.includes(alvo)) return;
     try {
       const salvo = JSON.parse(localStorage.getItem(CHAVE) ?? '{}');
-      localStorage.setItem(CHAVE, JSON.stringify({ ...salvo, [meta.id]: alvo }));
+      localStorage.setItem(CHAVE, JSON.stringify({ ...salvo, [chaveLivro]: alvo }));
     } catch { /* leitura segue sem guardar */ }
     if (alvo === capitulo) {
       // Mesmo capítulo: sem troca de estado, rola direto.
@@ -277,7 +302,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
   };
 
   const ouvirCapitulo = () => {
-    const capAtual = (idioma === 'pt' ? ptPorLivro[meta?.id as LivroId] : undefined)?.capitulos.find((c) => c.capitulo === capitulo) ?? livro?.capitulos.find((c) => c.capitulo === capitulo);
+    const capAtual = (idioma === 'pt' ? ptPorLivro[chaveLivro] : undefined)?.capitulos.find((c) => c.capitulo === capitulo) ?? livro?.capitulos.find((c) => c.capitulo === capitulo);
     if (!meta || !capAtual || !('speechSynthesis' in window) || radioLigada()) return;
     if (voz === 'falando') { window.speechSynthesis.pause(); setVoz('pausada'); return; }
     if (voz === 'pausada') { window.speechSynthesis.resume(); setVoz('falando'); return; }
@@ -309,7 +334,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
                 <span className="block space-y-2 p-5">
                   <span className="block break-words font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">{l.titulo}</span>
                   <span className="block break-words text-sm leading-6 text-[var(--dalet-ink)]">{l.resumo}</span>
-                  <span className="block break-words text-xs font-semibold text-[var(--dalet-ink-muted)]">{l.capitulos} capítulos · {l.selo}</span>
+                  <span className="block break-words text-xs font-semibold text-[var(--dalet-ink-muted)]">{l.id === 'josefo' ? 'Livros I e II · 38 capítulos' : `${l.capitulos} capítulos`} · {l.selo}</span>
                 </span>
               </button>
             ))}
@@ -325,7 +350,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
     : undefined;
   const cap = capPt ?? capEn;
   const emPortugues = Boolean(capPt);
-  const carregandoPt = idioma === 'pt' && !temPt && !ptAusente[meta.id];
+  const carregandoPt = idioma === 'pt' && !temPt && !ptAusente[chaveLivro];
   return (
     <section aria-label={meta.titulo} className="min-w-0 max-w-full space-y-5 overflow-x-clip">
       {/* Barra da leitura no mesmo padrão dos Clássicos da fé
@@ -369,6 +394,17 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
             className="min-h-[48px] cursor-pointer rounded-full bg-[var(--dalet-olive-900)] px-6 text-sm font-semibold text-[var(--dalet-ivory)]">
             Capítulo {capitulo} {seletorAberto ? '▴' : '▾'}
           </button>
+          {meta.id === 'josefo' && (
+            <span className="inline-flex flex-wrap gap-1" role="group" aria-label="Livro das Antiguidades">
+              {JOSEFO_LIVROS.map((l) => (
+                <button key={l.numero} type="button" aria-pressed={livroJosefo === l.numero}
+                  onClick={() => { pararVoz(); setSeletorAberto(false); setLivroJosefo(l.numero); }}
+                  className={`min-h-[48px] cursor-pointer rounded-full px-5 text-sm font-semibold ${livroJosefo === l.numero ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]' : 'border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink)]'}`}>
+                  {l.rotulo}
+                </button>
+              ))}
+            </span>
+          )}
           <Tradutor idioma={idioma} trocarIdioma={trocarIdioma} />
           {seletorAberto && (
             <div id="textos-antigos-grade-capitulos" role="dialog" aria-label={`Capítulos de ${meta.titulo}`}
@@ -401,10 +437,10 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
         ) : (
           <div className="flex aspect-[16/9] w-full min-w-0 flex-col items-center justify-center gap-1 rounded-2xl bg-[var(--dalet-olive-900)] px-6 text-center">
             <span className="font-dalet-display text-4xl font-semibold text-[var(--dalet-ivory)]">{meta.titulo}</span>
-            <span className="text-sm font-semibold text-[var(--dalet-gold-500)]">Flávio Josefo · Antiguidades Judaicas, Livro I</span>
+            <span className="text-sm font-semibold text-[var(--dalet-gold-500)]">Flávio Josefo · Antiguidades Judaicas, {livroJosefo === 2 ? 'Livro II' : 'Livro I'}</span>
           </div>
         )}
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--dalet-gold-700)]">Textos antigos · {meta.capitulos} capítulos</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--dalet-gold-700)]">Textos antigos · {meta.id === 'josefo' ? `${livroJosefo === 2 ? 'Livro II' : 'Livro I'} · ` : ''}{meta.capitulos} capítulos</p>
         <h2 className="font-dalet-display break-words text-4xl font-semibold leading-tight text-[var(--dalet-olive-950)]">{meta.titulo}</h2>
         <p className="break-words text-base leading-relaxed text-[var(--dalet-ink-muted)]">{meta.chamada}</p>
       </header>

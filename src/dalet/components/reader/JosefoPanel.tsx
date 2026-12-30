@@ -40,7 +40,7 @@ export function JosefoComentariosCard({
 }) {
   const ligacoes = josefoParaPassagem(bookId, chapter, verse, scope);
   const [aberto, setAberto] = useState(Boolean(abertoInicial));
-  const [livro, setLivro] = useState<JosefoLivro | null>(null);
+  const [livros, setLivros] = useState<Partial<Record<number, JosefoLivro>>>({});
   const [erro, setErro] = useState(false);
 
   // Passagem mudou com o painel aberto: o cartão acompanha o
@@ -50,13 +50,18 @@ export function JosefoComentariosCard({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bookId, chapter, verse, scope]);
 
+  // Baixa só o(s) livro(s) das Antiguidades ligados a esta
+  // passagem (Livro I e/ou II), ao abrir o cartão.
+  const livrosNecessarios = [...new Set(ligacoes.map((l) => l.livroNumero))];
   useEffect(() => {
-    if (!aberto || livro) return;
+    if (!aberto) return;
+    const faltando = livrosNecessarios.filter((n) => !livros[n]);
+    if (faltando.length === 0) return;
     let vivo = true;
     setErro(false);
-    carregarJosefo('pt')
-      .then((d) => {
-        if (vivo) setLivro(d);
+    Promise.all(faltando.map((n) => carregarJosefo('pt', n).then((d) => [n, d] as const)))
+      .then((pares) => {
+        if (vivo) setLivros((antes) => ({ ...antes, ...Object.fromEntries(pares) }));
       })
       .catch(() => {
         if (vivo) setErro(true);
@@ -64,12 +69,16 @@ export function JosefoComentariosCard({
     return () => {
       vivo = false;
     };
-  }, [aberto, livro]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [aberto, livrosNecessarios.join(','), livros]);
 
   if (ligacoes.length === 0) return null;
 
+  const carregando = livrosNecessarios.some((n) => !livros[n]);
   const secoes = ligacoes.flatMap((ligacao) => {
-    const cap = livro?.capitulos.find((c) => c.capitulo === ligacao.capitulo);
+    const cap = livros[ligacao.livroNumero]?.capitulos.find(
+      (c) => c.capitulo === ligacao.capitulo,
+    );
     const secao = cap?.versiculos.find((s) => s.n === ligacao.secao);
     return secao ? [{ ligacao, secao }] : [];
   });
@@ -106,7 +115,7 @@ export function JosefoComentariosCard({
               toque de novo; depois da primeira abertura, ele fica
               guardado neste aparelho.
             </p>
-          ) : !livro ? (
+          ) : carregando ? (
             <p role="status" className="text-[var(--dalet-ink-muted)]">
               Abrindo Josefo…
             </p>
@@ -117,7 +126,7 @@ export function JosefoComentariosCard({
             </p>
           ) : (
             secoes.map(({ ligacao, secao }) => (
-              <div key={`${ligacao.capitulo}:${ligacao.secao}`} className="space-y-2">
+              <div key={`${ligacao.livroNumero}:${ligacao.capitulo}:${ligacao.secao}`} className="space-y-2">
                 <p className="text-xs font-semibold text-[var(--dalet-wine)]">
                   {ligacao.rotulo}
                 </p>
@@ -148,7 +157,7 @@ export function JosefoComentariosCard({
                   <button
                     type="button"
                     onClick={() => {
-                      pedirAbrirJosefo(ligacao.capitulo, ligacao.secao);
+                      pedirAbrirJosefo(ligacao.capitulo, ligacao.secao, ligacao.livroNumero);
                       onOpenJosefo();
                     }}
                     className="min-h-[44px] rounded-full border border-[var(--dalet-border)] px-5 text-sm font-semibold text-[var(--dalet-ink)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"

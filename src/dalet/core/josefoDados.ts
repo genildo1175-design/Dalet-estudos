@@ -12,17 +12,32 @@
  * onde ele aparece, e ele NÃO entra no catálogo dos
  * comentaristas clássicos (9 autores/604 seções intactos).
  *
- * Cobertura honesta de hoje: Antiguidades, Livro I completo
- * (22 capítulos, 81 seções) em português e inglês, ligado a
- * Gênesis 1–35. Os demais livros das Antiguidades (II–XX) e a
- * Guerra Judaica ainda não estão no aparelho e a tela declara
- * isso, sem prometer o que falta.
+ * Cobertura honesta de hoje: Antiguidades, Livros I e II
+ * completos (22 + 16 capítulos, 81 + 76 seções) em português
+ * e inglês, ligados a Gênesis 1–50 e Êxodo 1–15. Os demais
+ * livros das Antiguidades (III–XX) e a Guerra Judaica ainda
+ * não estão no aparelho e a tela declara isso, sem prometer
+ * o que falta.
  */
 import { carregarDadosServidor } from './dadosServidor';
 
 export const JOSEFO_AUTOR_ID = 'flavio-josefo';
 export const JOSEFO_ARQUIVO_PT = 'josefo/antiguidades-livro01-pt-v1.json';
 export const JOSEFO_ARQUIVO_EN = 'josefo/antiguidades-livro01-en-v1.json';
+export const JOSEFO_ARQUIVO_LIVRO02_PT = 'josefo/antiguidades-livro02-pt-v1.json';
+export const JOSEFO_ARQUIVO_LIVRO02_EN = 'josefo/antiguidades-livro02-en-v1.json';
+
+/** Livros das Antiguidades já no servidor, um arquivo por
+ * livro e idioma; só baixa o livro aberto. */
+export const JOSEFO_LIVROS = [
+  { numero: 1, rotulo: 'Livro I', capitulos: 22, arquivoPt: JOSEFO_ARQUIVO_PT, arquivoEn: JOSEFO_ARQUIVO_EN },
+  { numero: 2, rotulo: 'Livro II', capitulos: 16, arquivoPt: JOSEFO_ARQUIVO_LIVRO02_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO02_EN },
+] as const;
+
+export function josefoArquivo(idioma: 'pt' | 'en', livroNumero: number): string {
+  const livro = JOSEFO_LIVROS.find((l) => l.numero === livroNumero) ?? JOSEFO_LIVROS[0];
+  return idioma === 'pt' ? livro.arquivoPt : livro.arquivoEn;
+}
 export const JOSEFO_SELO =
   'Fonte histórica · não faz parte do cânon · tradução gerada por IA · não revisada';
 export const JOSEFO_CREDITO =
@@ -88,11 +103,11 @@ export function validarJosefo(dados: unknown): dados is JosefoLivro {
   );
 }
 
-export function carregarJosefo(idioma: 'pt' | 'en'): Promise<JosefoLivro> {
-  return carregarDadosServidor(
-    idioma === 'pt' ? JOSEFO_ARQUIVO_PT : JOSEFO_ARQUIVO_EN,
-    validarJosefo,
-  );
+export function carregarJosefo(
+  idioma: 'pt' | 'en',
+  livroNumero = 1,
+): Promise<JosefoLivro> {
+  return carregarDadosServidor(josefoArquivo(idioma, livroNumero), validarJosefo);
 }
 
 /**
@@ -219,6 +234,99 @@ export const JOSEFO_LIGACOES: JosefoLigacao[] = [
   { bookId: 'gen', chapter: 35, verseStart: 1, verseEnd: 8, livroNumero: 1, capitulo: 21, secao: 2, rotulo: 'Antiguidades I.21 §2' },
   { bookId: 'gen', chapter: 35, verseStart: 16, verseEnd: 26, livroNumero: 1, capitulo: 21, secao: 3, rotulo: 'Antiguidades I.21 §3' },
   { bookId: 'gen', chapter: 35, verseStart: 27, verseEnd: 29, livroNumero: 1, capitulo: 22, secao: 1, rotulo: 'Antiguidades I.22 §1' },
+  { bookId: 'gen', chapter: 35, verseStart: 29, verseEnd: 29, livroNumero: 2, capitulo: 1, secao: 1, rotulo: 'Antiguidades II.1 §1' },
+  { bookId: 'gen', chapter: 36, verseStart: 6, verseEnd: 8, livroNumero: 2, capitulo: 1, secao: 1, rotulo: 'Antiguidades II.1 §1' },
+  { bookId: 'gen', chapter: 25, verseStart: 29, verseEnd: 34, livroNumero: 2, capitulo: 1, secao: 1, rotulo: 'Antiguidades II.1 §1' },
+  { bookId: 'gen', chapter: 36, verseStart: 1, verseEnd: 14, livroNumero: 2, capitulo: 1, secao: 2, rotulo: 'Antiguidades II.1 §2' },
+  { bookId: 'gen', chapter: 37, verseStart: 2, verseEnd: 4, livroNumero: 2, capitulo: 2, secao: 1, rotulo: 'Antiguidades II.2 §1' },
+  { bookId: 'gen', chapter: 37, verseStart: 5, verseEnd: 8, livroNumero: 2, capitulo: 2, secao: 2, rotulo: 'Antiguidades II.2 §2' },
+  { bookId: 'gen', chapter: 37, verseStart: 9, verseEnd: 11, livroNumero: 2, capitulo: 2, secao: 3, rotulo: 'Antiguidades II.2 §3' },
+  { bookId: 'gen', chapter: 37, verseStart: 11, verseEnd: 14, livroNumero: 2, capitulo: 2, secao: 4, rotulo: 'Antiguidades II.2 §4' },
+  { bookId: 'gen', chapter: 37, verseStart: 18, verseEnd: 22, livroNumero: 2, capitulo: 3, secao: 1, rotulo: 'Antiguidades II.3 §1' },
+  { bookId: 'gen', chapter: 37, verseStart: 21, verseEnd: 24, livroNumero: 2, capitulo: 3, secao: 2, rotulo: 'Antiguidades II.3 §2' },
+  { bookId: 'gen', chapter: 37, verseStart: 25, verseEnd: 30, livroNumero: 2, capitulo: 3, secao: 3, rotulo: 'Antiguidades II.3 §3' },
+  { bookId: 'gen', chapter: 37, verseStart: 31, verseEnd: 35, livroNumero: 2, capitulo: 3, secao: 4, rotulo: 'Antiguidades II.3 §4' },
+  { bookId: 'gen', chapter: 37, verseStart: 36, verseEnd: 36, livroNumero: 2, capitulo: 4, secao: 1, rotulo: 'Antiguidades II.4 §1' },
+  { bookId: 'gen', chapter: 39, verseStart: 1, verseEnd: 6, livroNumero: 2, capitulo: 4, secao: 1, rotulo: 'Antiguidades II.4 §1' },
+  { bookId: 'gen', chapter: 39, verseStart: 7, verseEnd: 10, livroNumero: 2, capitulo: 4, secao: 2, rotulo: 'Antiguidades II.4 §2' },
+  { bookId: 'gen', chapter: 39, verseStart: 7, verseEnd: 10, livroNumero: 2, capitulo: 4, secao: 3, rotulo: 'Antiguidades II.4 §3' },
+  { bookId: 'gen', chapter: 39, verseStart: 7, verseEnd: 10, livroNumero: 2, capitulo: 4, secao: 4, rotulo: 'Antiguidades II.4 §4' },
+  { bookId: 'gen', chapter: 39, verseStart: 12, verseEnd: 20, livroNumero: 2, capitulo: 4, secao: 5, rotulo: 'Antiguidades II.4 §5' },
+  { bookId: 'gen', chapter: 39, verseStart: 20, verseEnd: 23, livroNumero: 2, capitulo: 5, secao: 1, rotulo: 'Antiguidades II.5 §1' },
+  { bookId: 'gen', chapter: 40, verseStart: 1, verseEnd: 4, livroNumero: 2, capitulo: 5, secao: 1, rotulo: 'Antiguidades II.5 §1' },
+  { bookId: 'gen', chapter: 40, verseStart: 5, verseEnd: 15, livroNumero: 2, capitulo: 5, secao: 2, rotulo: 'Antiguidades II.5 §2' },
+  { bookId: 'gen', chapter: 40, verseStart: 16, verseEnd: 22, livroNumero: 2, capitulo: 5, secao: 3, rotulo: 'Antiguidades II.5 §3' },
+  { bookId: 'gen', chapter: 40, verseStart: 23, verseEnd: 23, livroNumero: 2, capitulo: 5, secao: 4, rotulo: 'Antiguidades II.5 §4' },
+  { bookId: 'gen', chapter: 41, verseStart: 1, verseEnd: 14, livroNumero: 2, capitulo: 5, secao: 4, rotulo: 'Antiguidades II.5 §4' },
+  { bookId: 'gen', chapter: 41, verseStart: 15, verseEnd: 24, livroNumero: 2, capitulo: 5, secao: 5, rotulo: 'Antiguidades II.5 §5' },
+  { bookId: 'gen', chapter: 41, verseStart: 25, verseEnd: 32, livroNumero: 2, capitulo: 5, secao: 6, rotulo: 'Antiguidades II.5 §6' },
+  { bookId: 'gen', chapter: 41, verseStart: 33, verseEnd: 49, livroNumero: 2, capitulo: 5, secao: 7, rotulo: 'Antiguidades II.5 §7' },
+  { bookId: 'gen', chapter: 41, verseStart: 45, verseEnd: 57, livroNumero: 2, capitulo: 6, secao: 1, rotulo: 'Antiguidades II.6 §1' },
+  { bookId: 'gen', chapter: 42, verseStart: 1, verseEnd: 13, livroNumero: 2, capitulo: 6, secao: 2, rotulo: 'Antiguidades II.6 §2' },
+  { bookId: 'gen', chapter: 42, verseStart: 13, verseEnd: 20, livroNumero: 2, capitulo: 6, secao: 3, rotulo: 'Antiguidades II.6 §3' },
+  { bookId: 'gen', chapter: 42, verseStart: 19, verseEnd: 28, livroNumero: 2, capitulo: 6, secao: 4, rotulo: 'Antiguidades II.6 §4' },
+  { bookId: 'gen', chapter: 42, verseStart: 29, verseEnd: 38, livroNumero: 2, capitulo: 6, secao: 5, rotulo: 'Antiguidades II.6 §5' },
+  { bookId: 'gen', chapter: 43, verseStart: 1, verseEnd: 15, livroNumero: 2, capitulo: 6, secao: 5, rotulo: 'Antiguidades II.6 §5' },
+  { bookId: 'gen', chapter: 43, verseStart: 15, verseEnd: 34, livroNumero: 2, capitulo: 6, secao: 6, rotulo: 'Antiguidades II.6 §6' },
+  { bookId: 'gen', chapter: 44, verseStart: 1, verseEnd: 13, livroNumero: 2, capitulo: 6, secao: 7, rotulo: 'Antiguidades II.6 §7' },
+  { bookId: 'gen', chapter: 44, verseStart: 14, verseEnd: 34, livroNumero: 2, capitulo: 6, secao: 8, rotulo: 'Antiguidades II.6 §8' },
+  { bookId: 'gen', chapter: 45, verseStart: 1, verseEnd: 28, livroNumero: 2, capitulo: 6, secao: 9, rotulo: 'Antiguidades II.6 §9' },
+  { bookId: 'gen', chapter: 45, verseStart: 25, verseEnd: 28, livroNumero: 2, capitulo: 7, secao: 1, rotulo: 'Antiguidades II.7 §1' },
+  { bookId: 'gen', chapter: 46, verseStart: 1, verseEnd: 1, livroNumero: 2, capitulo: 7, secao: 1, rotulo: 'Antiguidades II.7 §1' },
+  { bookId: 'gen', chapter: 46, verseStart: 1, verseEnd: 1, livroNumero: 2, capitulo: 7, secao: 2, rotulo: 'Antiguidades II.7 §2' },
+  { bookId: 'gen', chapter: 46, verseStart: 2, verseEnd: 4, livroNumero: 2, capitulo: 7, secao: 3, rotulo: 'Antiguidades II.7 §3' },
+  { bookId: 'gen', chapter: 46, verseStart: 5, verseEnd: 27, livroNumero: 2, capitulo: 7, secao: 4, rotulo: 'Antiguidades II.7 §4' },
+  { bookId: 'gen', chapter: 46, verseStart: 28, verseEnd: 34, livroNumero: 2, capitulo: 7, secao: 5, rotulo: 'Antiguidades II.7 §5' },
+  { bookId: 'gen', chapter: 47, verseStart: 1, verseEnd: 12, livroNumero: 2, capitulo: 7, secao: 6, rotulo: 'Antiguidades II.7 §6' },
+  { bookId: 'gen', chapter: 47, verseStart: 13, verseEnd: 26, livroNumero: 2, capitulo: 7, secao: 7, rotulo: 'Antiguidades II.7 §7' },
+  { bookId: 'gen', chapter: 47, verseStart: 28, verseEnd: 31, livroNumero: 2, capitulo: 8, secao: 1, rotulo: 'Antiguidades II.8 §1' },
+  { bookId: 'gen', chapter: 48, verseStart: 1, verseEnd: 22, livroNumero: 2, capitulo: 8, secao: 1, rotulo: 'Antiguidades II.8 §1' },
+  { bookId: 'gen', chapter: 49, verseStart: 1, verseEnd: 33, livroNumero: 2, capitulo: 8, secao: 1, rotulo: 'Antiguidades II.8 §1' },
+  { bookId: 'gen', chapter: 50, verseStart: 1, verseEnd: 21, livroNumero: 2, capitulo: 8, secao: 1, rotulo: 'Antiguidades II.8 §1' },
+  { bookId: 'gen', chapter: 50, verseStart: 22, verseEnd: 26, livroNumero: 2, capitulo: 8, secao: 2, rotulo: 'Antiguidades II.8 §2' },
+  { bookId: 'exo', chapter: 13, verseStart: 19, verseEnd: 19, livroNumero: 2, capitulo: 8, secao: 2, rotulo: 'Antiguidades II.8 §2' },
+  { bookId: 'exo', chapter: 1, verseStart: 8, verseEnd: 14, livroNumero: 2, capitulo: 9, secao: 1, rotulo: 'Antiguidades II.9 §1' },
+  { bookId: 'exo', chapter: 1, verseStart: 15, verseEnd: 22, livroNumero: 2, capitulo: 9, secao: 2, rotulo: 'Antiguidades II.9 §2' },
+  { bookId: 'exo', chapter: 2, verseStart: 1, verseEnd: 2, livroNumero: 2, capitulo: 9, secao: 3, rotulo: 'Antiguidades II.9 §3' },
+  { bookId: 'exo', chapter: 2, verseStart: 2, verseEnd: 3, livroNumero: 2, capitulo: 9, secao: 4, rotulo: 'Antiguidades II.9 §4' },
+  { bookId: 'exo', chapter: 2, verseStart: 5, verseEnd: 9, livroNumero: 2, capitulo: 9, secao: 5, rotulo: 'Antiguidades II.9 §5' },
+  { bookId: 'exo', chapter: 2, verseStart: 10, verseEnd: 10, livroNumero: 2, capitulo: 9, secao: 6, rotulo: 'Antiguidades II.9 §6' },
+  { bookId: 'exo', chapter: 6, verseStart: 16, verseEnd: 20, livroNumero: 2, capitulo: 9, secao: 6, rotulo: 'Antiguidades II.9 §6' },
+  { bookId: 'exo', chapter: 2, verseStart: 10, verseEnd: 11, livroNumero: 2, capitulo: 9, secao: 7, rotulo: 'Antiguidades II.9 §7' },
+  { bookId: 'exo', chapter: 2, verseStart: 11, verseEnd: 11, livroNumero: 2, capitulo: 10, secao: 1, rotulo: 'Antiguidades II.10 §1' },
+  { bookId: 'exo', chapter: 2, verseStart: 11, verseEnd: 11, livroNumero: 2, capitulo: 10, secao: 2, rotulo: 'Antiguidades II.10 §2' },
+  { bookId: 'exo', chapter: 2, verseStart: 15, verseEnd: 15, livroNumero: 2, capitulo: 11, secao: 1, rotulo: 'Antiguidades II.11 §1' },
+  { bookId: 'exo', chapter: 2, verseStart: 16, verseEnd: 22, livroNumero: 2, capitulo: 11, secao: 2, rotulo: 'Antiguidades II.11 §2' },
+  { bookId: 'exo', chapter: 3, verseStart: 1, verseEnd: 10, livroNumero: 2, capitulo: 12, secao: 1, rotulo: 'Antiguidades II.12 §1' },
+  { bookId: 'exo', chapter: 3, verseStart: 11, verseEnd: 11, livroNumero: 2, capitulo: 12, secao: 2, rotulo: 'Antiguidades II.12 §2' },
+  { bookId: 'exo', chapter: 3, verseStart: 12, verseEnd: 12, livroNumero: 2, capitulo: 12, secao: 3, rotulo: 'Antiguidades II.12 §3' },
+  { bookId: 'exo', chapter: 4, verseStart: 1, verseEnd: 9, livroNumero: 2, capitulo: 12, secao: 3, rotulo: 'Antiguidades II.12 §3' },
+  { bookId: 'exo', chapter: 3, verseStart: 13, verseEnd: 15, livroNumero: 2, capitulo: 12, secao: 4, rotulo: 'Antiguidades II.12 §4' },
+  { bookId: 'exo', chapter: 4, verseStart: 18, verseEnd: 31, livroNumero: 2, capitulo: 13, secao: 1, rotulo: 'Antiguidades II.13 §1' },
+  { bookId: 'exo', chapter: 5, verseStart: 1, verseEnd: 5, livroNumero: 2, capitulo: 13, secao: 2, rotulo: 'Antiguidades II.13 §2' },
+  { bookId: 'exo', chapter: 7, verseStart: 8, verseEnd: 13, livroNumero: 2, capitulo: 13, secao: 3, rotulo: 'Antiguidades II.13 §3' },
+  { bookId: 'exo', chapter: 5, verseStart: 6, verseEnd: 23, livroNumero: 2, capitulo: 13, secao: 4, rotulo: 'Antiguidades II.13 §4' },
+  { bookId: 'exo', chapter: 7, verseStart: 14, verseEnd: 25, livroNumero: 2, capitulo: 14, secao: 1, rotulo: 'Antiguidades II.14 §1' },
+  { bookId: 'exo', chapter: 8, verseStart: 1, verseEnd: 15, livroNumero: 2, capitulo: 14, secao: 2, rotulo: 'Antiguidades II.14 §2' },
+  { bookId: 'exo', chapter: 8, verseStart: 16, verseEnd: 32, livroNumero: 2, capitulo: 14, secao: 3, rotulo: 'Antiguidades II.14 §3' },
+  { bookId: 'exo', chapter: 9, verseStart: 1, verseEnd: 7, livroNumero: 2, capitulo: 14, secao: 3, rotulo: 'Antiguidades II.14 §3' },
+  { bookId: 'exo', chapter: 9, verseStart: 8, verseEnd: 35, livroNumero: 2, capitulo: 14, secao: 4, rotulo: 'Antiguidades II.14 §4' },
+  { bookId: 'exo', chapter: 10, verseStart: 1, verseEnd: 20, livroNumero: 2, capitulo: 14, secao: 4, rotulo: 'Antiguidades II.14 §4' },
+  { bookId: 'exo', chapter: 10, verseStart: 21, verseEnd: 29, livroNumero: 2, capitulo: 14, secao: 5, rotulo: 'Antiguidades II.14 §5' },
+  { bookId: 'exo', chapter: 12, verseStart: 1, verseEnd: 36, livroNumero: 2, capitulo: 14, secao: 6, rotulo: 'Antiguidades II.14 §6' },
+  { bookId: 'exo', chapter: 12, verseStart: 37, verseEnd: 42, livroNumero: 2, capitulo: 15, secao: 1, rotulo: 'Antiguidades II.15 §1' },
+  { bookId: 'exo', chapter: 13, verseStart: 3, verseEnd: 10, livroNumero: 2, capitulo: 15, secao: 1, rotulo: 'Antiguidades II.15 §1' },
+  { bookId: 'exo', chapter: 12, verseStart: 40, verseEnd: 41, livroNumero: 2, capitulo: 15, secao: 2, rotulo: 'Antiguidades II.15 §2' },
+  { bookId: 'exo', chapter: 13, verseStart: 19, verseEnd: 19, livroNumero: 2, capitulo: 15, secao: 2, rotulo: 'Antiguidades II.15 §2' },
+  { bookId: 'gen', chapter: 50, verseStart: 24, verseEnd: 26, livroNumero: 2, capitulo: 15, secao: 2, rotulo: 'Antiguidades II.15 §2' },
+  { bookId: 'exo', chapter: 13, verseStart: 17, verseEnd: 22, livroNumero: 2, capitulo: 15, secao: 3, rotulo: 'Antiguidades II.15 §3' },
+  { bookId: 'exo', chapter: 14, verseStart: 5, verseEnd: 9, livroNumero: 2, capitulo: 15, secao: 3, rotulo: 'Antiguidades II.15 §3' },
+  { bookId: 'exo', chapter: 14, verseStart: 10, verseEnd: 12, livroNumero: 2, capitulo: 15, secao: 4, rotulo: 'Antiguidades II.15 §4' },
+  { bookId: 'exo', chapter: 14, verseStart: 13, verseEnd: 14, livroNumero: 2, capitulo: 15, secao: 5, rotulo: 'Antiguidades II.15 §5' },
+  { bookId: 'exo', chapter: 14, verseStart: 15, verseEnd: 18, livroNumero: 2, capitulo: 16, secao: 1, rotulo: 'Antiguidades II.16 §1' },
+  { bookId: 'exo', chapter: 14, verseStart: 21, verseEnd: 22, livroNumero: 2, capitulo: 16, secao: 2, rotulo: 'Antiguidades II.16 §2' },
+  { bookId: 'exo', chapter: 14, verseStart: 23, verseEnd: 28, livroNumero: 2, capitulo: 16, secao: 3, rotulo: 'Antiguidades II.16 §3' },
+  { bookId: 'exo', chapter: 15, verseStart: 1, verseEnd: 21, livroNumero: 2, capitulo: 16, secao: 4, rotulo: 'Antiguidades II.16 §4' },
 ];
 
 /**
@@ -245,7 +353,8 @@ export function josefoParaPassagem(
     porSecao.set(`${l.livroNumero}:${l.capitulo}:${l.secao}`, l);
   }
   return [...porSecao.values()].sort(
-    (a, b) => a.capitulo - b.capitulo || a.secao - b.secao,
+    (a, b) =>
+      a.livroNumero - b.livroNumero || a.capitulo - b.capitulo || a.secao - b.secao,
   );
 }
 
@@ -258,16 +367,20 @@ const CHAVE_POSICAO = 'dalet-textos-antigos-v1';
  * direto na seção exata, e grava a posição de leitura do
  * Josefo na mesma chave dos outros Textos antigos.
  */
-export function pedirAbrirJosefo(capitulo: number, secao: number): void {
+export function pedirAbrirJosefo(
+  capitulo: number,
+  secao: number,
+  livroNumero = 1,
+): void {
   try {
     localStorage.setItem(
       CHAVE_ABRIR,
-      JSON.stringify({ capitulo, secao, quando: Date.now() }),
+      JSON.stringify({ capitulo, secao, livroNumero, quando: Date.now() }),
     );
     const salvo = JSON.parse(localStorage.getItem(CHAVE_POSICAO) ?? '{}');
     localStorage.setItem(
       CHAVE_POSICAO,
-      JSON.stringify({ ...salvo, josefo: capitulo }),
+      JSON.stringify({ ...salvo, [`josefo-livro${livroNumero}`]: capitulo }),
     );
   } catch {
     /* sem guardar, a Biblioteca abre na lista e a pessoa toca */
@@ -275,7 +388,11 @@ export function pedirAbrirJosefo(capitulo: number, secao: number): void {
 }
 
 /** Consome o pedido (uma vez só); pedido velho não reabre sozinho. */
-export function consumirPedidoJosefo(): { capitulo: number; secao: number } | null {
+export function consumirPedidoJosefo(): {
+  capitulo: number;
+  secao: number;
+  livroNumero: number;
+} | null {
   try {
     const bruto = localStorage.getItem(CHAVE_ABRIR);
     if (!bruto) return null;
@@ -283,6 +400,7 @@ export function consumirPedidoJosefo(): { capitulo: number; secao: number } | nu
     const pedido = JSON.parse(bruto) as {
       capitulo?: number;
       secao?: number;
+      livroNumero?: number;
       quando?: number;
     };
     if (
@@ -293,7 +411,11 @@ export function consumirPedidoJosefo(): { capitulo: number; secao: number } | nu
     ) {
       return null;
     }
-    return { capitulo: pedido.capitulo, secao: pedido.secao };
+    return {
+      capitulo: pedido.capitulo,
+      secao: pedido.secao,
+      livroNumero: pedido.livroNumero === 2 ? 2 : 1,
+    };
   } catch {
     return null;
   }
