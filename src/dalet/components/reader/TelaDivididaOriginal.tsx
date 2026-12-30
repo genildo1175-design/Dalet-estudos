@@ -20,7 +20,7 @@ const ARQUIVOS: Record<string, { arquivo: string; credito: string; rtl: boolean 
 const validar = (d: unknown): d is DadosOriginal =>
   !!d && typeof d === 'object' && 'livros' in (d as object);
 
-export default function TelaDivididaOriginal({ bookId, bookName, chapter, testament, modoSimples, traducaoAtual, fontSizePx, selectedVerseNumber, versosPortugues = [], onPalavra, strongOriginal = false, strongSizePercent = 100, traducaoOriginal = 'atual', onAnotarVersiculo, onEstudoVersiculo }: {
+export default function TelaDivididaOriginal({ bookId, bookName, chapter, testament, modoSimples, traducaoAtual, fontSizePx, selectedVerseNumber, versosPortugues = [], onPalavra, strongOriginal = false, strongSizePercent = 100, traducaoOriginal = 'atual', previewTransliteration = false, previewPronunciation = false, onAnotarVersiculo, onEstudoVersiculo }: {
   bookId: string; bookName?: string; chapter: number; testament: 'AT' | 'NT'; modoSimples: boolean;
   /** Tradução em português por versículo (índice 0 = v.1), para a
    *  tela inteira do original mostrar a tradução embaixo de cada
@@ -42,6 +42,9 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
    *  2026): 'atual' acompanha a leitura, ARC/CVC fixa, 'nenhuma'
    *  mostra só o original. */
   traducaoOriginal?: ReaderOriginalTranslation;
+  /** Aa: transliteração/pronúncia no balão da prévia (opt-in). */
+  previewTransliteration?: boolean;
+  previewPronunciation?: boolean;
   /** Mesma barrinha de propriedades do português (print de
    *  Genildo, 30 dez 2026): Anotar e Estudo & Exegese do
    *  versículo, vindos do Leitor. */
@@ -475,8 +478,8 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
           className="pointer-events-none fixed z-[210] w-[260px] -translate-x-1/2 -translate-y-full rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-olive-900)] px-3 py-2 text-left text-[var(--dalet-ivory)] shadow-xl"
           style={{ left: balao.x, top: Math.max(balao.y - 8, 8) }}>
           <p className="text-base font-bold">{balao.palavra} <span className="text-xs font-semibold opacity-80">{balao.token.code}</span></p>
-          {balao.token.transliteration && <p className="text-sm">Transliteração: {balao.token.transliteration}</p>}
-          {balao.token.pronunciation && <p className="text-sm">Pronúncia: {balao.token.pronunciation}</p>}
+          {previewTransliteration && balao.token.transliteration && <p className="text-sm">Transliteração: {balao.token.transliteration}</p>}
+          {previewPronunciation && balao.token.pronunciation && <p className="text-sm">Pronúncia: {balao.token.pronunciation}</p>}
           {balao.token.lexicalMeaning && <p className="text-sm opacity-90">{balao.token.lexicalMeaning}</p>}
           <p className="mt-1 text-[11px] opacity-70">Toque na palavra para abrir a ficha completa.</p>
         </div>

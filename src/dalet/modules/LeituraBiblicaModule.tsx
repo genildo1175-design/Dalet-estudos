@@ -813,9 +813,12 @@ export default function LeituraBiblicaModule({
     !displayPrefs.cleanReading;
   const strongAboveEfetivo =
     recursos.numeroStrong && displayPrefs.strongAboveWord;
+  // Prévia da ficha no hover da palavra (30 dez 2026): precisa do
+  // mapa de códigos mesmo com o número acima desligado.
+  const previaStrongEfetiva = recursos.numeroStrong && studyModeEfetivo;
   useEffect(() => {
     if (
-      (!paintLinked && !strongAboveEfetivo) ||
+      (!paintLinked && !strongAboveEfetivo && !previaStrongEfetiva) ||
       loadingChapter ||
       versesRef.current.length === 0
     ) {
@@ -848,6 +851,7 @@ export default function LeituraBiblicaModule({
   }, [
     paintLinked,
     strongAboveEfetivo,
+    previaStrongEfetiva,
     loadingChapter,
     currentBook.id,
     currentChapter,
@@ -3267,6 +3271,8 @@ export default function LeituraBiblicaModule({
         strongAboveWord={strongAboveEfetivo}
         strongAboveWordSizePercent={displayPrefs.strongAboveWordSizePercent}
         strongAboveCodes={strongAboveCodes}
+        previewTransliteration={displayPrefs.previewTransliteration}
+        previewPronunciation={displayPrefs.previewPronunciation}
         jesusTrechosByVerse={jesusTrechosByVerse}
         interlinearEnabled={recursos.interlinear && displayPrefs.interlinear}
         interlinearStatus={
@@ -3317,6 +3323,8 @@ export default function LeituraBiblicaModule({
             strongOriginal={!modoSimples && displayPrefs.strongAboveOriginal}
             strongSizePercent={displayPrefs.strongAboveWordSizePercent}
             traducaoOriginal={displayPrefs.originalTranslation}
+            previewTransliteration={displayPrefs.previewTransliteration}
+            previewPronunciation={displayPrefs.previewPronunciation}
             onAnotarVersiculo={abrirAnotacaoVersiculo}
             onEstudoVersiculo={() => openPanelTab('contexto')}
             onPalavra={(palavra, versiculo, _textoOriginal, indice, codigoConfirmado) => {

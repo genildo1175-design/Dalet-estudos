@@ -19,6 +19,7 @@ export interface StrongPreviewContent {
   /** Palavra no original (hebraico/grego); vazio sem verbete. */
   original: string;
   transliteration: string;
+  pronunciation: string;
   /** Definição curta real ou estado honesto curto. */
   text: string;
   /** Selo curto do idioma da definição; vazio sem verbete. */
@@ -47,6 +48,7 @@ export function buildStrongPreview(
       code: entry.code,
       original: entry.originalWord || entry.scriptText,
       transliteration: entry.transliteration.trim(),
+      pronunciation: entry.pronunciation.trim(),
       text: shortenDefinition(entry.definition),
       note:
         entry.definitionPtStatus === 'ia'
@@ -66,6 +68,7 @@ export function buildStrongPreview(
       code,
       original: '',
       transliteration: '',
+      pronunciation: '',
       text: 'Sem verbete nesta base para este número.',
       note: '',
       occurrencesCount: null,
@@ -76,6 +79,7 @@ export function buildStrongPreview(
     code,
     original: '',
     transliteration: '',
+    pronunciation: '',
     text: 'Prévia indisponível agora. Clique no número para tentar abrir o verbete.',
     note: '',
     occurrencesCount: null,

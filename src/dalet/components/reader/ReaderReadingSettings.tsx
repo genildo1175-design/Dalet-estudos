@@ -715,6 +715,18 @@ export function ReaderReadingSettings({
             checked={prefs.strongAboveOriginal}
             onChange={(next) => onChangePrefs({ strongAboveOriginal: next })}
           />
+          <SwitchRow
+            title="Transliteração na prévia da palavra"
+            description="Ao passar o mouse na palavra, em português ou no original, o balão da ficha Strong mostra também a transliteração."
+            checked={prefs.previewTransliteration}
+            onChange={(next) => onChangePrefs({ previewTransliteration: next })}
+          />
+          <SwitchRow
+            title="Pronúncia na prévia da palavra"
+            description="Ao passar o mouse na palavra, em português ou no original, o balão da ficha Strong mostra também a pronúncia."
+            checked={prefs.previewPronunciation}
+            onChange={(next) => onChangePrefs({ previewPronunciation: next })}
+          />
           <Stepper
             label="Tamanho do número Strong"
             value={`${prefs.strongAboveWordSizePercent}%`}

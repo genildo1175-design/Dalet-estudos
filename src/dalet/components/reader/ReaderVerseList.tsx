@@ -152,6 +152,8 @@ interface ReaderVerseRowProps {
   strongAboveWordSizePercent: number;
   /** contentIndex → código Strong confirmado, só deste versículo. */
   strongCodes: Record<number, string>;
+  previewTransliteration: boolean;
+  previewPronunciation: boolean;
   /** Trechos de fala de Jesus neste versículo (Aa, dois modos). */
   jesusTrechos?: TrechosJesus;
   wordTones: Record<number, VerseHighlightTone>;
@@ -240,6 +242,8 @@ export interface ReaderVerseListProps {
   strongAboveWordSizePercent: number;
   /** `${versículo}:${contentIndex}` → código Strong confirmado. */
   strongAboveCodes: Map<string, string>;
+  previewTransliteration?: boolean;
+  previewPronunciation?: boolean;
   /** Versículo → trechos de fala de Jesus (vazio = desligado/AT). */
   jesusTrechosByVerse: Record<string, TrechosJesus>;
   /** Botão do original (א/α) ligado: faixa interlinear sob cada versículo. */
@@ -314,6 +318,8 @@ export function ReaderVerseList({
   strongAboveWord,
   strongAboveWordSizePercent,
   strongAboveCodes,
+  previewTransliteration = false,
+  previewPronunciation = false,
   jesusTrechosByVerse,
   interlinearEnabled,
   interlinearStatus,
@@ -709,7 +715,7 @@ export function ReaderVerseList({
   );
   const strongCodesByVerse = useMemo(() => {
     const result = new Map<number, Record<number, string>>();
-    if (strongAboveWord) {
+    {
       for (const [key, code] of strongAboveCodes) {
         const [versePart, indexPart] = key.split(':');
         const verseNumber = Number(versePart);
@@ -735,7 +741,7 @@ export function ReaderVerseList({
       }
     }
     return result;
-  }, [strongAboveWord, strongAboveCodes]);
+  }, [strongAboveCodes]);
   useEffect(() => {
     previousStrongRef.current = strongCodesByVerse;
   }, [strongCodesByVerse]);
@@ -852,6 +858,8 @@ export function ReaderVerseList({
                       strongCodesByVerse.get(verse.number) ??
                       EMPTY_STRONG_CODES
                     }
+                    previewTransliteration={previewTransliteration}
+                    previewPronunciation={previewPronunciation}
                     jesusTrechos={jesusTrechosByVerse[String(verse.number)]}
                     wordTones={
                       wordTonesByVerse.get(verse.number) ?? EMPTY_WORD_TONES
@@ -934,12 +942,17 @@ export function ReaderVerseList({
                 {strongPreview.content.original}
               </span>
             )}
-            {strongPreview.content?.transliteration && (
+            {previewTransliteration && strongPreview.content?.transliteration && (
               <span className="truncate text-sm text-[var(--dalet-ink-muted)]">
                 {strongPreview.content.transliteration}
               </span>
             )}
           </div>
+          {previewPronunciation && strongPreview.content?.pronunciation && (
+            <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">
+              Pronúncia: {strongPreview.content.pronunciation}
+            </p>
+          )}
           <p className="mt-1.5 text-sm leading-snug text-[var(--dalet-ink)]">
             {strongPreview.content
               ? strongPreview.content.text
@@ -960,8 +973,8 @@ export function ReaderVerseList({
           )}
           <p className="mt-2 border-t border-[var(--dalet-border)] pt-1.5 text-[11px] font-medium text-[var(--dalet-ink-muted)]">
             {modoSimples
-              ? 'Clique no número para ver o significado completo.'
-              : 'Clique no número para abrir o verbete completo.'}
+              ? 'Clique na palavra para ver o significado completo.'
+              : 'Clique na palavra para abrir o verbete completo.'}
           </p>
         </div>
       )}
@@ -1269,12 +1282,15 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                   // abre a prévia ao lado e um pouco acima. No modo
                   // de anotações nada disso entra: o toque continua
                   // marcando/anotando como sempre.
-                  const strongCode =
-                    strongAboveWord && part.contentIndex !== null
+                  const codigoConfirmado =
+                    part.contentIndex !== null
                       ? strongCodes[part.contentIndex]
                       : undefined;
+                  const strongCode = strongAboveWord ? codigoConfirmado : undefined;
                   const strongInterativo =
                     !!strongCode && !!part.clean && !annotationMode;
+                  const previaInterativa =
+                    !!codigoConfirmado && !!part.clean && !annotationMode;
                   const numeroSelecionado =
                     strongInterativo &&
                     hoverStrong?.idx === idx &&
@@ -1290,9 +1306,12 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                       {wordSymbol}
                       {strongInterativo ? (
                         <span
-                          onMouseEnter={() => {
+                          onMouseEnter={(e) => {
                             setHoverStrong({ idx, kind: 'palavra' });
-                            handlers.hideStrongPreview();
+                            const rect = e.currentTarget.getBoundingClientRect();
+                            handlers.showStrongPreview(codigoConfirmado!, {
+                              left: rect.left, right: rect.right, top: rect.top,
+                            });
                           }}
                         >
                           {part.text}
@@ -1372,8 +1391,29 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                     <button
                       key={idx}
                       type="button"
+                      onMouseEnter={
+                        previaInterativa && !strongCode
+                          ? (e) => {
+                              const rect = e.currentTarget.getBoundingClientRect();
+                              handlers.showStrongPreview(codigoConfirmado!, {
+                                left: rect.left, right: rect.right, top: rect.top,
+                              });
+                            }
+                          : undefined
+                      }
+                      onFocus={
+                        previaInterativa
+                          ? (e) => {
+                              const rect = e.currentTarget.getBoundingClientRect();
+                              handlers.showStrongPreview(codigoConfirmado!, {
+                                left: rect.left, right: rect.right, top: rect.top,
+                              });
+                            }
+                          : undefined
+                      }
+                      onBlur={previaInterativa ? () => handlers.hideStrongPreview() : undefined}
                       onMouseLeave={
-                        strongInterativo
+                        previaInterativa
                           ? () => {
                               setHoverStrong((prev) =>
                                 prev?.idx === idx ? null : prev,
@@ -1397,18 +1437,18 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                           part.clean,
                           verse.number,
                           verse.text,
-                          strongCode,
+                          codigoConfirmado,
                           part.contentIndex,
                           tocouNumero ? 'numero-strong' : 'palavra',
                         );
                       }}
                       aria-label={
                         modoSimples
-                          ? strongCode
-                            ? `Ver o significado de ${part.clean}, Strong ${strongCode}`
+                          ? codigoConfirmado
+                            ? `Ver o significado de ${part.clean}, Strong ${codigoConfirmado}`
                             : `Ver o significado de ${part.clean}`
-                          : strongCode
-                            ? `Estudar a palavra ${part.clean}, Strong ${strongCode}`
+                          : codigoConfirmado
+                            ? `Estudar a palavra ${part.clean}, Strong ${codigoConfirmado}`
                             : `Estudar a palavra ${part.clean}`
                       }
                       // Com número Strong, sem título nativo: a
@@ -1419,7 +1459,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
                       // clique no popup completo seguem iguais.
                       // Sem número, o título de sempre continua.
                       title={
-                        strongCode
+                        codigoConfirmado
                           ? undefined
                           : modoSimples
                             ? `Significado de “${part.clean}”`

@@ -185,6 +185,9 @@ export interface ReaderDisplayPrefs {
    * 'nenhuma' mostra só o original. Escolha salva neste aparelho.
    */
   originalTranslation: ReaderOriginalTranslation;
+  /** Prévia da ficha ao passar o mouse (30 dez 2026): transliteração e pronúncia só entram no balão se o usuário ligar no Aa. Nascem desligadas. */
+  previewTransliteration: boolean;
+  previewPronunciation: boolean;
 }
 
 /** Tradução embaixo do original na tela inteira (menu Aa). */
@@ -232,6 +235,8 @@ export const DEFAULT_READER_DISPLAY_PREFS: ReaderDisplayPrefs = {
   jesusWords: true,
   jesusWordsColor: 'vermelho',
   originalTranslation: 'atual',
+  previewTransliteration: false,
+  previewPronunciation: false,
 };
 
 /**
@@ -689,6 +694,8 @@ export function sanitizeReaderDisplayPrefs(raw: unknown): ReaderDisplayPrefs {
     )
       ? (value.originalTranslation as ReaderOriginalTranslation)
       : DEFAULT_READER_DISPLAY_PREFS.originalTranslation,
+    previewTransliteration: value.previewTransliteration === true,
+    previewPronunciation: value.previewPronunciation === true,
   };
 }
 
