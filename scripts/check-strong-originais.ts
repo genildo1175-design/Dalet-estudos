@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { casarStrongOriginal } from '../src/dalet/components/reader/strongOriginal';
+import { casarStrongOriginal, casarTokensOriginal } from '../src/dalet/components/reader/strongOriginal';
 // Número Strong também nos originais (pedido de Genildo, 30 dez
 // 2026): opção própria no Aa, número sobre a palavra em hebraico
 // e grego só onde o interlinear confirma a mesma palavra, clique
@@ -54,7 +54,7 @@ const checks: Array<[string, boolean]> = [
   ['Aa tem o interruptor próprio, só no Estudo',
     aa.includes('Número Strong também nos originais') &&
     aa.includes('prefs.strongAboveOriginal')],
-  ['busca só com opção ligada e lado hebraico/grego',
+  ['tokens só com lado hebraico/grego aberto (número gated pelo Aa)',
     tela.includes("ladoEfetivo === 'hebraico' || ladoEfetivo === 'grego'") &&
     tela.includes('fetchChapterOriginalStrongTokens')],
   ['aramaico sem número, com aviso honesto',
@@ -62,11 +62,23 @@ const checks: Array<[string, boolean]> = [
     tela.includes('ainda não tem correspondência confirmada')],
   ['número sobre a palavra, clique abre a ficha do Strong',
     tela.includes('dalet-strong-ruby') &&
-    tela.includes('codigo ?? undefined') &&
+    tela.includes('codigo ?? token?.code') &&
     leitor.includes('codigoConfirmado')],
   ['Leitor passa a opção e o tamanho do Aa, fora do Simples',
     leitor.includes('strongOriginal={!modoSimples && displayPrefs.strongAboveOriginal}') &&
     leitor.includes('strongSizePercent={displayPrefs.strongAboveWordSizePercent}')],
+  ['tela inteira usa as mesmas palavras clicáveis (Strong não some lá)',
+    (tela.match(/palavrasDoVerso\(texto, i \+ 1\)/g) ?? []).length === 2],
+  ['cabeçalho da tela inteira grudado no topo, acima da casca (fechar visível)',
+    tela.includes('z-[200]') && tela.includes('sticky top-0')],
+  ['balão ao passar o mouse: transliteração, pronúncia e resumo',
+    tela.includes('onMouseEnter') && tela.includes('Transliteração:') &&
+    tela.includes('Pronúncia:') && tela.includes('role="tooltip"')],
+  ['token casado traz transliteração/pronúncia/significado do interlinear',
+    casarTokensOriginal(['אֱלֹהִים'], [{ originalWord: 'אֱלֹהִים', code: 'H0430', transliteration: 'elohim', pronunciation: 'el-o-heem', lexicalMeaning: 'Deus' }])[0]?.transliteration === 'elohim' &&
+    servico.includes('pronunciation: t.pronunciation')],
+  ['Strong ligado sem resposta da base avisa na tela, sem sumir calado',
+    tela.includes('não respondeu para este capítulo')],
   ['tokens vêm do interlinear do capítulo, uma consulta',
     servico.includes('fetchChapterOriginalStrongTokens') &&
     servico.includes('provider.getChapter(bookId, chapter)')],

@@ -15,6 +15,9 @@
 export interface TokenOriginalStrong {
   originalWord: string;
   code: string;
+  transliteration?: string;
+  pronunciation?: string;
+  lexicalMeaning?: string;
 }
 
 /** Tira marcas combinantes (vogais/acentos/cantilação), pontuação
@@ -36,16 +39,16 @@ export function normalizarPalavraOriginal(palavra: string): string {
  * tokens seguidos (prefixo colado, ex.: בְּ + רֵאשִׁית): nesse
  * caso o número é o do último token, o da palavra principal.
  */
-export function casarStrongOriginal(
+export function casarTokensOriginal(
   palavras: string[],
   tokens: TokenOriginalStrong[],
-): (string | null)[] {
+): (TokenOriginalStrong | null)[] {
   const limpos = tokens
     .map((t) => ({
       forma: normalizarPalavraOriginal(t.originalWord),
-      code: t.code.trim().toUpperCase(),
+      token: { ...t, code: t.code.trim().toUpperCase() },
     }))
-    .filter((t) => t.forma && t.code);
+    .filter((t) => t.forma && t.token.code);
   let pos = 0;
   return palavras.map((palavra) => {
     const forma = normalizarPalavraOriginal(palavra);
@@ -54,17 +57,24 @@ export function casarStrongOriginal(
       const i = pos + salto;
       if (limpos[i].forma === forma) {
         pos = i + 1;
-        return limpos[i].code;
+        return limpos[i].token;
       }
       if (
         i + 1 < limpos.length &&
         limpos[i].forma + limpos[i + 1].forma === forma
       ) {
-        const code = limpos[i + 1].code;
+        const token = limpos[i + 1].token;
         pos = i + 2;
-        return code;
+        return token;
       }
     }
     return null;
   });
+}
+
+export function casarStrongOriginal(
+  palavras: string[],
+  tokens: TokenOriginalStrong[],
+): (string | null)[] {
+  return casarTokensOriginal(palavras, tokens).map((t) => t?.code ?? null);
 }

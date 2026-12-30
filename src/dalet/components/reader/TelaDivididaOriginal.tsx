@@ -4,7 +4,7 @@ import { getBiblicalTextService } from '../../services/biblicalTextService';
 import { readerStrongAboveLineHeight, type ReaderOriginalTranslation } from '../../services/readerDisplayPrefs';
 import { falarTexto, pararVoz } from '../pronuncia';
 import {
-  casarStrongOriginal,
+  casarTokensOriginal,
   type TokenOriginalStrong,
 } from './strongOriginal';
 
@@ -83,30 +83,43 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
   // buscado e o texto fica como sempre.
   const mostrarStrong =
     strongOriginal && (ladoEfetivo === 'hebraico' || ladoEfetivo === 'grego');
+  // Tokens também sem o número ligado: o balão ao passar o mouse
+  // (transliteração, pronúncia, resumo) precisa deles. Só busca
+  // com o lado original aberto — nada em segundo plano.
+  const buscarTokens = ladoEfetivo === 'hebraico' || ladoEfetivo === 'grego';
+  const [tokensCarregados, setTokensCarregados] = useState(false);
   const [tokensCapitulo, setTokensCapitulo] = useState<
     Map<number, TokenOriginalStrong[]>
   >(new Map());
   useEffect(() => {
-    if (!mostrarStrong) { setTokensCapitulo(new Map()); return; }
-    let ativo = true;
+    if (!buscarTokens) { setTokensCapitulo(new Map()); setTokensCarregados(false); return; }
+    let ativo = true; setTokensCarregados(false);
     import('../../services/wordStudyService')
       .then(({ fetchChapterOriginalStrongTokens }) =>
         fetchChapterOriginalStrongTokens(bookId, chapter),
       )
-      .then((mapa) => { if (ativo) setTokensCapitulo(mapa); })
-      .catch(() => { if (ativo) setTokensCapitulo(new Map()); });
+      .then((mapa) => { if (ativo) { setTokensCapitulo(mapa); setTokensCarregados(true); } })
+      .catch(() => { if (ativo) { setTokensCapitulo(new Map()); setTokensCarregados(true); } });
     return () => { ativo = false; };
-  }, [mostrarStrong, bookId, chapter]);
-  const codigosPorVerso = useMemo(() => {
-    const out = new Map<number, (string | null)[]>();
-    if (!mostrarStrong || !versos) return out;
+  }, [buscarTokens, bookId, chapter]);
+  const tokensPorVerso = useMemo(() => {
+    const out = new Map<number, (TokenOriginalStrong | null)[]>();
+    if (!buscarTokens || !versos) return out;
     versos.forEach((texto, i) => {
       if (!texto) return;
       const palavras = texto.split(/\s+/).filter(Boolean);
-      out.set(i + 1, casarStrongOriginal(palavras, tokensCapitulo.get(i + 1) ?? []));
+      out.set(i + 1, casarTokensOriginal(palavras, tokensCapitulo.get(i + 1) ?? []));
     });
     return out;
-  }, [mostrarStrong, versos, tokensCapitulo]);
+  }, [buscarTokens, versos, tokensCapitulo]);
+  // Balão da palavra (mouse/foco): transliteração, pronúncia e
+  // resumo curto do dicionário/interlinear, sem abrir a ficha.
+  const [balao, setBalao] = useState<{ x: number; y: number; palavra: string; token: TokenOriginalStrong } | null>(null);
+  const mostrarBalao = (e: { currentTarget: HTMLElement }, palavra: string, token: TokenOriginalStrong | null) => {
+    if (!token) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    setBalao({ x: Math.min(Math.max(r.left + r.width / 2, 130), window.innerWidth - 130), y: r.top, palavra, token });
+  };
   const rtl = ladoEfetivo !== 'outra' && ARQUIVOS[ladoEfetivo].rtl;
   // Áudio do original (30 dez 2026): ouvir o capítulo ou um
   // versículo em hebraico/grego pela voz do aparelho. Aramaico
@@ -227,6 +240,42 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
       </button>
     </span>
   );
+  // Palavras clicáveis do original — MESMA renderização na
+  // divisão e na tela inteira (antes a tela inteira era texto
+  // puro e o Strong do Aa sumia lá). Mouse/foco abre o balão
+  // com transliteração, pronúncia e resumo; clique abre a ficha.
+  const palavrasDoVerso = (texto: string, verso: number) => {
+    let indice = -1;
+    return texto.split(/(\s+)/).map((parte, j) => {
+      if (!parte.trim()) return parte;
+      indice += 1;
+      const meuIndice = indice;
+      const token = tokensPorVerso.get(verso)?.[meuIndice] ?? null;
+      const codigo = mostrarStrong ? token?.code ?? null : null;
+      const botao = (
+        <button key={j} type="button"
+          aria-label={codigo ? `${parte}: abrir o Strong ${codigo}` : `${parte}: abrir no Strong`}
+          onMouseEnter={(e) => mostrarBalao(e, parte, token)}
+          onMouseLeave={() => setBalao(null)}
+          onFocus={(e) => mostrarBalao(e, parte, token)}
+          onBlur={() => setBalao(null)}
+          onClick={() => onPalavra?.(parte, verso, texto, meuIndice, codigo ?? token?.code)}
+          className="cursor-pointer rounded px-0.5 touch-manipulation hover:bg-[#F3E9C8] focus:bg-[#F3E9C8]">
+          {parte}
+        </button>
+      );
+      return codigo ? (
+        <ruby key={j} className="dalet-strong-ruby dalet-strong-interativo">
+          {botao}
+          <rt aria-hidden="true"
+            onClick={() => onPalavra?.(parte, verso, texto, meuIndice, codigo)}>
+            {codigo}
+          </rt>
+        </ruby>
+      ) : botao;
+    });
+  };
+
   return (
     <section aria-label="Texto ao lado" className="h-full min-h-0 min-w-0 overflow-y-auto overscroll-contain rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 lg:h-auto lg:overflow-visible">
       <div className="mb-3 flex flex-wrap gap-2">
@@ -277,37 +326,15 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
                 {ouvindo === i + 1 ? '■' : '🔊'}
               </button>
             )}
-            {texto.split(/(\s+)/).map((parte, j) => {
-              if (!parte.trim()) return parte;
-              const indice = texto.slice(0, texto.split(/(\s+)/).slice(0, j).join('').length)
-                .split(/\s+/).filter(Boolean).length;
-              const codigo = mostrarStrong
-                ? codigosPorVerso.get(i + 1)?.[indice] ?? null
-                : null;
-              const botao = (
-                <button key={j} type="button"
-                  aria-label={codigo ? `${parte}: abrir o Strong ${codigo}` : `${parte}: abrir no Strong`}
-                  onClick={() => onPalavra?.(parte, i + 1, texto, indice, codigo ?? undefined)}
-                  className="cursor-pointer rounded px-0.5 touch-manipulation hover:bg-[#F3E9C8] focus:bg-[#F3E9C8]">
-                  {parte}
-                </button>
-              );
-              // Número sobre a palavra original, mesmo desenho do
-              // português; tocar no número abre a mesma ficha.
-              return codigo ? (
-                <ruby key={j} className="dalet-strong-ruby dalet-strong-interativo">
-                  {botao}
-                  <rt aria-hidden="true"
-                    onClick={() => onPalavra?.(parte, i + 1, texto, indice, codigo)}>
-                    {codigo}
-                  </rt>
-                </ruby>
-              ) : botao;
-            })}
+            {palavrasDoVerso(texto, i + 1)}
             {versoSel === i + 1 && barraVerso(i + 1)}
           </p>
         ) : null)}
       </div>
+      {mostrarStrong && tokensCarregados && versos?.some(Boolean) &&
+        ![...tokensPorVerso.values()].some((lista) => lista.some(Boolean)) && (
+        <p className="mt-3 text-xs opacity-75">Número Strong nos originais está ligado no Aa, mas a base do interlinear não respondeu para este capítulo agora; confira a internet e reabra a divisão.</p>
+      )}
       {strongOriginal && ladoEfetivo === 'aramaico' && (
         <p className="mt-3 text-xs opacity-75">Número Strong nos originais: hebraico e grego. O aramaico ainda não tem correspondência confirmada e fica sem número.</p>
       )}
@@ -321,9 +348,9 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
 
       {telaInteira && versos && (
         <div role="dialog" aria-modal="true" aria-label={`Tela inteira: ${ladoEfetivo}, ${bookName ?? bookId} ${chapter}`}
-          className="fixed inset-0 z-[90] overflow-y-auto bg-[var(--dalet-surface)] p-4 sm:p-8">
+          className="fixed inset-0 z-[200] overflow-y-auto overscroll-contain bg-[var(--dalet-surface)] px-4 pb-4 sm:px-8 sm:pb-8">
           <div className="mx-auto max-w-3xl">
-            <div className="mb-4 flex flex-wrap items-center gap-2">
+            <div className="sticky top-0 z-10 -mx-1 mb-4 flex flex-wrap items-center gap-2 bg-[var(--dalet-surface)] px-1 py-3 shadow-[0_1px_0_var(--dalet-border)]">
               <h2 className="mr-auto text-lg font-bold">{bookName ?? bookId} {chapter} · {ladoEfetivo === 'outra' ? 'Texto ao lado' : ladoEfetivo}</h2>
               {idiomaVoz && (
                 <button type="button" onClick={() => void ouvir('capitulo', versos.filter(Boolean).join(' '))}
@@ -353,7 +380,7 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
                     className="mx-1 min-h-[32px] min-w-[32px] align-super text-[0.65em] font-bold text-[#9A7B2D] cursor-pointer touch-manipulation">
                     {i + 1}
                   </button>
-                  {texto}
+                  {palavrasDoVerso(texto, i + 1)}
                 </p>
                 {traducaoEmbaixo && versosTraducao[i] && (
                   <p dir="ltr" lang="pt-BR" className="mt-1 text-left text-[0.95em] opacity-90" style={{ fontSize: fontSizePx }}>
@@ -365,6 +392,17 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
             ) : null)}
             {ladoEfetivo !== 'outra' && <p className="mt-4 text-xs opacity-75">{ARQUIVOS[ladoEfetivo].credito}</p>}
           </div>
+        </div>
+      )}
+      {balao && (
+        <div role="tooltip" dir="ltr"
+          className="pointer-events-none fixed z-[210] w-[260px] -translate-x-1/2 -translate-y-full rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-olive-900)] px-3 py-2 text-left text-[var(--dalet-ivory)] shadow-xl"
+          style={{ left: balao.x, top: Math.max(balao.y - 8, 8) }}>
+          <p className="text-base font-bold">{balao.palavra} <span className="text-xs font-semibold opacity-80">{balao.token.code}</span></p>
+          {balao.token.transliteration && <p className="text-sm">Transliteração: {balao.token.transliteration}</p>}
+          {balao.token.pronunciation && <p className="text-sm">Pronúncia: {balao.token.pronunciation}</p>}
+          {balao.token.lexicalMeaning && <p className="text-sm opacity-90">{balao.token.lexicalMeaning}</p>}
+          <p className="mt-1 text-[11px] opacity-70">Toque na palavra para abrir a ficha completa.</p>
         </div>
       )}
     </section>

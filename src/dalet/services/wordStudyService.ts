@@ -269,8 +269,8 @@ export async function fetchChapterWordStrongCodes(
 export async function fetchChapterOriginalStrongTokens(
   bookId: string,
   chapter: number,
-): Promise<Map<number, { originalWord: string; code: string }[]>> {
-  const out = new Map<number, { originalWord: string; code: string }[]>();
+): Promise<Map<number, { originalWord: string; code: string; transliteration: string; pronunciation: string; lexicalMeaning: string }[]>> {
+  const out = new Map<number, { originalWord: string; code: string; transliteration: string; pronunciation: string; lexicalMeaning: string }[]>();
   try {
     const provider = createInterlinearProvider();
     const result = await provider.getChapter(bookId, chapter);
@@ -282,6 +282,9 @@ export async function fetchChapterOriginalStrongTokens(
           .map((t) => ({
             originalWord: t.originalWord,
             code: t.strongCode.trim().toUpperCase(),
+            transliteration: t.transliteration ?? '',
+            pronunciation: t.pronunciation ?? '',
+            lexicalMeaning: t.lexicalMeaning ?? '',
           })),
       );
     }
