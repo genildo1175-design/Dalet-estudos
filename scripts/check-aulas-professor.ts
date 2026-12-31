@@ -1,14 +1,14 @@
-// Prova das 12 aulas: print sem cortes, voz IA por cena, controles só
+// Prova das 16 aulas: print sem cortes, voz IA por cena, controles só
 // com símbolos, barra de controles rolando para os lados no celular,
 // só o índice ☰ para escolher a aula (sem balões de aulas no topo),
 // retorno sobre a animação ao sair da tela inteira ou restaurar da
 // direita, sem sumário duplicado, curso único substituindo o antigo.
 import { existsSync, readFileSync, statSync } from 'node:fs';
-const dados = JSON.parse(readFileSync('public/dados/cursos/professor-12-v1.json', 'utf8'));
+const dados = JSON.parse(readFileSync('public/dados/cursos/professor-16-v1.json', 'utf8'));
 const comp = readFileSync('src/dalet/modules/AulasProfessorSection.tsx', 'utf8');
 const cursos = readFileSync('src/dalet/modules/CursosIdiomasSection.tsx', 'utf8');
 let n = 0; const ok = (c: boolean, m: string) => { n++; if (!c) throw new Error(m); };
-ok(dados.aulas.length === 12, '12 aulas');
+ok(dados.aulas.length === 16, '16 aulas');
 for (const a of dados.aulas) {
   ok(a.scenes.length === 6, `${a.num} 6 cenas`);
   const palavras = a.scenes.reduce((t: number, s: { s: string }) => t + s.s.split(/\s+/).length, 0);
@@ -34,7 +34,7 @@ ok(dados.aulas.every((a: { title: string; objective: string }) => a.title && a.o
 for (const rotulo of ['Iniciar', 'Anterior', 'Próxima', 'Automático', 'Música de fundo', 'Anotações', 'Tela inteira']) {
   ok(!comp.includes(`>${rotulo}</button>`) && !comp.includes(`${rotulo}:`), `controle só símbolo: ${rotulo}`);
 }
-ok(comp.includes('height:min(72dvh,740px)') && comp.includes('bottom:27%') && comp.includes('bottom:25%'), 'quadro e professor sem corte');
+ok(comp.includes('height:min(72dvh,740px)') && comp.includes('bottom:27%') && comp.includes('bottom:23%'), 'quadro e professor sem corte');
 ok(comp.includes('.controls{display:flex;gap:5px;align-items:center;flex-wrap:nowrap;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden'), 'barra de controles rola para os lados, sem cortar símbolo');
 ok(!comp.includes('.controls{display:flex;gap:5px;align-items:center;flex-wrap:nowrap;overflow:hidden}'), 'barra de controles sem overflow escondido');
 ok(comp.includes('-webkit-overflow-scrolling:touch') && comp.includes('touch-action:pan-x pan-y') && comp.includes('overscroll-behavior-x:contain'), 'arraste lateral no celular, sem arrastar a página junto');
@@ -43,7 +43,7 @@ ok(!comp.includes('drop-shadow'), 'sem sombra pesada na animação');
 ok(comp.includes('prefers-reduced-motion'), 'movimento reduzido respeitado');
 ok(cursos.includes('AulasProfessorSection') && !cursos.includes('carregarCurso') && !cursos.includes('hebraico-1-24'), 'curso único, antigo substituído');
 ok(comp.includes('dalet-curso-anotacoes-v1'), 'anotações do curso salvas');
-ok(comp.includes('professor-12-v1.json'), 'componente lê os dados das 12 aulas');
+ok(comp.includes('professor-16-v1.json'), 'componente lê os dados das 16 aulas');
 ok(!comp.includes('className="tabs"') && !comp.includes('.dalet-prof .tab{') && !comp.includes('repeat(8,minmax(0,1fr))'), 'sem balões/cards de aulas no topo');
 ok((comp.match(/indexbtn/g) ?? []).length >= 2 && comp.includes('onClick={() => choose(i)}'), 'só o índice escolhe a aula, clique abre direto');
 ok(comp.includes('voltarParaAnimacao') && comp.includes("scrollIntoView({ block: 'start', behavior: 'auto' })"), 'retorno rola até o começo da animação/aula');
@@ -52,5 +52,13 @@ ok(comp.includes('estavaEmTelaInteira') && comp.includes('if (estavaEmTelaInteir
 ok(comp.includes('alternarDiminuir') && comp.includes('if (restaurar) voltarParaAnimacao()') && comp.includes('onClick={alternarDiminuir}'), 'restaurar da direita volta sobre a animação');
 ok(!comp.includes('onClick={() => setDocked(!docked)}'), 'diminuir/restaurar passa pela correção de retorno');
 const titulos = dados.aulas.map((a: { lang: string; num: string }) => `${a.lang} ${a.num}`);
-ok(new Set(titulos).size === 12, 'sem aula duplicada');
+ok(new Set(titulos).size === 16, 'sem aula duplicada');
 console.log(`check-aulas-professor: ${n} verificações verdes`);
+
+ok(comp.includes('className="desk"') && comp.includes('daletDesk') && comp.includes('Professor sentado à mesa de professor'), 'professor sentado à mesa de professor');
+ok(!comp.includes('M178 470') && !comp.includes('viewBox="0 0 420 640"'), 'professor não está mais em pé');
+ok(comp.includes('createMediaElementSource') && comp.includes('createAnalyser') && comp.includes('getByteTimeDomainData'), 'boca mede o nível real da voz');
+ok(comp.includes("setProperty('--boca'") && comp.includes('scaleY(var(--boca'), 'abertura da boca segue o áudio');
+ok(!comp.includes('daletViseme'), 'sem animação labial solta, fora do áudio');
+ok(comp.includes('sincronizarBoca(audio)') && comp.includes('pararBoca()'), 'sincronização liga ao tocar e fecha ao parar');
+console.log(`check-aulas-professor sentado+labial: ${n} verificações verdes no total`);
