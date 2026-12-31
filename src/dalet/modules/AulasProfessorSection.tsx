@@ -6,10 +6,10 @@ import { usePersistedState } from '../core/usePersistedState';
  * Primeiras 4 aulas publicadas; os dados ficam no servidor e só baixam
  * ao abrir os cursos. Tela fixa sem rolagem, tela inteira, diminuir
  * encaixando do lado direito e anotações próprias do curso, guardadas
- * neste aparelho por aula. A voz é a do aparelho nesta etapa.
+ * neste aparelho por aula. A voz de cada cena é gerada por IA e só baixa ao tocar a cena.
  */
 
-interface Cena { g: string; gaze: string; h: string; b: string; s: string }
+interface Cena { g: string; gaze: string; h: string; b: string; s: string; audio: string }
 interface AulaProf {
   lang: string; num: string; title: string; objective: string;
   quiz: { q: string; o: string[]; a: number; why: string };
@@ -17,41 +17,39 @@ interface AulaProf {
 }
 
 const CSS = `
-.dalet-prof{font-family:Inter,Arial,sans-serif;background:#101a0d;color:#f4ecd7;display:grid;grid-template-rows:auto 1fr auto;gap:8px;padding:8px;height:min(82dvh,860px);border-radius:16px;overflow:hidden}
-.dalet-prof:fullscreen{height:100dvh;border-radius:0}
-.dalet-prof.docked{position:fixed;top:0;right:0;bottom:0;width:min(560px,96vw);height:100dvh;z-index:90;border-radius:16px 0 0 16px;box-shadow:-18px 0 40px #0008}
-.dalet-prof .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.dalet-prof .tab{border:1px solid #ffffff2a;background:#1b2b15;color:#f4ecd7;border-radius:12px;padding:9px 11px;text-align:left;cursor:pointer;min-width:0}
-.dalet-prof .tab small{display:block;color:#e7c65a;letter-spacing:.1em;text-transform:uppercase;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dalet-prof .tab strong{display:block;font-family:Georgia,serif;font-size:15px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dalet-prof{font-family:Inter,Arial,sans-serif;background:#101a0d;color:#f4ecd7;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;padding:6px;height:min(72dvh,740px);min-height:470px;border-radius:14px;overflow:hidden}
+.dalet-prof:fullscreen{height:100dvh;min-height:0;border-radius:0}
+.dalet-prof.docked{position:fixed;top:0;right:0;bottom:0;width:min(560px,96vw);height:100dvh;min-height:0;z-index:90;border-radius:14px 0 0 14px}
+.dalet-prof .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.dalet-prof .tab{border:1px solid #ffffff2a;background:#1b2b15;color:#f4ecd7;border-radius:10px;padding:6px 8px;text-align:left;cursor:pointer;min-width:0}
+.dalet-prof .tab small{display:block;color:#e7c65a;letter-spacing:.08em;text-transform:uppercase;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dalet-prof .tab strong{display:block;font-family:Georgia,serif;font-size:13px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dalet-prof .tab.active{background:#e9dfc4;color:#1d2b16}
-.dalet-prof .body{display:flex;gap:8px;min-height:0}
-.dalet-prof .notes{width:min(340px,42%);flex:none;background:#f7f1de;color:#26301d;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;min-height:0}
-.dalet-prof .notes h4{margin:0;font-family:Georgia,serif;font-size:19px}
-.dalet-prof .notes textarea{flex:1;min-height:0;resize:none;border:1px solid #33461f55;border-radius:12px;padding:11px;font:15px/1.5 Georgia,serif;background:#fffdf6;color:#26301d}
-.dalet-prof .stage{position:relative;flex:1;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#ded2b4 0 74%,#7b5a36 74%);min-height:0;min-width:0}
-.dalet-prof .board{position:absolute;left:2.5%;top:4%;width:64%;height:64%;background:linear-gradient(145deg,#1d3120,#2b4729);border:8px solid #5d4125;border-radius:10px;padding:clamp(12px,2.4vw,28px);color:#fff8df;overflow:hidden}
-.dalet-prof .kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#e7c65a}
-.dalet-prof .board h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(22px,3.2vw,42px);line-height:1.08;margin:8px 0}
-.dalet-prof .board p{font-family:Georgia,serif;font-size:clamp(15px,1.8vw,22px);line-height:1.4;margin:7px 0}
-.dalet-prof .big{font-size:clamp(42px,6vw,82px);line-height:1.1;text-align:center}
-.dalet-prof .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:10px 0}
-.dalet-prof .cell{border:1px solid #fff8df66;border-radius:12px;padding:10px;text-align:center;background:#ffffff0d}
-.dalet-prof .cell b{display:block;font-size:clamp(20px,3.2vw,40px);font-weight:500}
-.dalet-prof .cell span{font-size:13px;color:#e9dfc4}
-.dalet-prof .hl{color:#e7c65a}.dalet-prof .rule{height:1px;background:#fff8df55;margin:12px 0}
-.dalet-prof .prof{position:absolute;right:1%;bottom:2%;height:88%;aspect-ratio:420/640;filter:drop-shadow(0 18px 18px #0005)}
-.dalet-prof .prof svg{display:block;width:100%;height:100%;overflow:visible}
-.dalet-prof .torso{transform-origin:210px 470px;animation:daletBreath 4.8s ease-in-out infinite}
-@keyframes daletBreath{50%{transform:translateY(-2px)}}
-.dalet-prof .head{transform-origin:210px 205px;transition:transform 1.1s}
+.dalet-prof .body{display:flex;gap:6px;min-height:0;position:relative}
+.dalet-prof .notes{width:min(320px,42%);flex:none;background:#f7f1de;color:#26301d;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:0}
+.dalet-prof .notes h4{margin:0;font-family:Georgia,serif;font-size:17px}
+.dalet-prof .notes textarea{flex:1;min-height:0;resize:none;border:1px solid #33461f55;border-radius:10px;padding:10px;font:15px/1.5 Georgia,serif;background:#fffdf6;color:#26301d}
+.dalet-prof .stage{position:relative;flex:1;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#ded2b4 0 76%,#7b5a36 76%);min-height:0;min-width:0}
+.dalet-prof .board{position:absolute;left:2%;top:3%;width:63%;bottom:27%;background:#22391f;border:6px solid #5d4125;border-radius:10px;padding:clamp(10px,2vw,22px);color:#fff8df;overflow:hidden}
+.dalet-prof .kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#e7c65a}
+.dalet-prof .board h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(20px,2.8vw,36px);line-height:1.08;margin:6px 0}
+.dalet-prof .board p{font-family:Georgia,serif;font-size:clamp(14px,1.6vw,20px);line-height:1.35;margin:6px 0}
+.dalet-prof .big{font-size:clamp(36px,5vw,68px);line-height:1.1;text-align:center}
+.dalet-prof .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}
+.dalet-prof .cell{border:1px solid #fff8df66;border-radius:10px;padding:8px;text-align:center}
+.dalet-prof .cell b{display:block;font-size:clamp(18px,2.8vw,34px);font-weight:500}
+.dalet-prof .cell span{font-size:12px;color:#e9dfc4}
+.dalet-prof .hl{color:#e7c65a}.dalet-prof .rule{height:1px;background:#fff8df55;margin:10px 0}
+.dalet-prof .prof{position:absolute;right:1%;bottom:25%;height:72%;aspect-ratio:420/640}
+.dalet-prof .prof svg{display:block;width:100%;height:100%}
+.dalet-prof .head{transform-origin:210px 205px;transition:transform .8s}
 .dalet-prof [data-gaze=board] .head{transform:rotate(-4deg) translateX(-3px)}
 .dalet-prof [data-gaze=student] .head{transform:rotate(1.5deg)}
-.dalet-prof .eyes{transition:transform 1s}.dalet-prof [data-gaze=board] .eyes{transform:translateX(-3px)}
+.dalet-prof .eyes{transition:transform .8s}.dalet-prof [data-gaze=board] .eyes{transform:translateX(-3px)}
 .dalet-prof .lid{transform-origin:center;animation:daletBlink 5.6s infinite}
 @keyframes daletBlink{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
-.dalet-prof .armR{transform-origin:286px 302px;transition:transform 1.15s}
-.dalet-prof .armL{transform-origin:134px 302px;transition:transform 1.15s}
+.dalet-prof .armR{transform-origin:286px 302px;transition:transform .9s}
+.dalet-prof .armL{transform-origin:134px 302px;transition:transform .9s}
 .dalet-prof [data-gesture=point] .armR{transform:rotate(-24deg)}
 .dalet-prof [data-gesture=write] .armR{transform:rotate(-13deg)}
 .dalet-prof [data-gesture=open] .armR{transform:rotate(-8deg)}
@@ -60,21 +58,19 @@ const CSS = `
 .dalet-prof .mouth{transform-origin:210px 187px}
 .dalet-prof .speaking .mouth{animation:daletViseme .28s ease-in-out infinite alternate}
 @keyframes daletViseme{from{transform:scaleY(.28)}to{transform:scaleY(1)}}
-.dalet-prof .caption{position:absolute;left:2.5%;right:2.5%;bottom:10px;background:#101a0df2;border:1px solid #e7c65a55;border-radius:14px;padding:11px 14px;font-size:clamp(14px,1.7vw,19px);line-height:1.35;max-height:24%;overflow:hidden}
+.dalet-prof .caption{position:absolute;left:2%;right:2%;bottom:8px;height:23%;background:#101a0df2;border:1px solid #e7c65a55;border-radius:12px;padding:9px 12px;font-size:clamp(13px,1.5vw,17px);line-height:1.32;overflow-y:auto}
 .dalet-prof .caption b{color:#e7c65a}
-.dalet-prof .controls{display:flex;gap:7px;align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-.dalet-prof .btn{border:0;border-radius:999px;padding:10px 14px;background:#e9dfc4;color:#1d2b16;font-weight:700;cursor:pointer;white-space:nowrap}
-.dalet-prof .btn.primary{background:#c9a227}.dalet-prof .btn.on{background:#7a9a4d;color:#fff}
-.dalet-prof .progress{height:8px;background:#ffffff22;border-radius:99px;overflow:hidden;flex:1;min-width:70px}
+.dalet-prof .controls{display:flex;gap:5px;align-items:center;flex-wrap:nowrap;overflow:hidden}
+.dalet-prof .btn{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:#e9dfc4;color:#1d2b16;font-size:16px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.dalet-prof .btn.primary{background:#c9a227;width:46px;height:46px;font-size:18px}
+.dalet-prof .btn.on{background:#7a9a4d;color:#fff}
+.dalet-prof .progress{height:6px;background:#ffffff22;border-radius:99px;overflow:hidden;flex:1;min-width:36px}
 .dalet-prof .progress i{display:block;height:100%;background:#c9a227;transition:width .4s}
-.dalet-prof .meta{font-size:13px;color:#d8cfae;white-space:nowrap}
-.dalet-prof dialog{border:0;border-radius:18px;background:#f7f1de;color:#26301d;width:min(560px,92vw);max-height:88dvh;padding:20px}
-.dalet-prof dialog::backdrop{background:#000a}
-.dalet-prof dialog h3{font-family:Georgia,serif;margin:0 0 12px;font-size:24px}
-.dalet-prof .sum{display:block;width:100%;text-align:left;margin:8px 0;padding:13px;border-radius:12px;border:1px solid #33461f55;background:#fffdf6;cursor:pointer;font-size:16px}
-.dalet-prof .quiz button{display:block;width:100%;text-align:left;margin:7px 0;padding:10px;border-radius:10px;border:0;cursor:pointer}
+.dalet-prof .meta{font-size:12px;color:#d8cfae;white-space:nowrap}
+.dalet-prof .quiz button{display:block;width:100%;text-align:left;margin:6px 0;padding:8px;border-radius:9px;border:0;cursor:pointer}
 .dalet-prof .correct{background:#dce8c9}.dalet-prof .wrong{background:#f0d2c9}
-@media(max-width:700px){.dalet-prof .tab strong{font-size:12px}.dalet-prof .board{width:94%;height:52%}.dalet-prof .prof{height:52%;bottom:18%}.dalet-prof .caption{max-height:30%}.dalet-prof .grid{gap:6px}.dalet-prof .cell{padding:7px}.dalet-prof .notes{position:absolute;left:8px;right:8px;bottom:64px;width:auto;height:52%;z-index:5;box-shadow:0 18px 40px #0009}}
+@media(max-width:700px){.dalet-prof{height:min(76dvh,680px);min-height:440px}.dalet-prof .tab strong{font-size:11px}.dalet-prof .board{width:66%}.dalet-prof .prof{height:58%;bottom:26%}.dalet-prof .grid{gap:5px}.dalet-prof .cell{padding:6px}.dalet-prof .notes{position:absolute;left:6px;right:6px;bottom:6px;width:auto;height:56%;z-index:5}.dalet-prof .btn{width:36px;height:36px}}
+@media(prefers-reduced-motion:reduce){.dalet-prof *{animation:none!important;transition:none!important}}
 `;
 
 function Professor() {
@@ -127,15 +123,18 @@ export function AulasProfessorSection() {
   const [notes, setNotes] = usePersistedState<Record<string, string>>('dalet-curso-anotacoes-v1', {});
   const [answer, setAnswer] = useState<number | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
-  const dlgRef = useRef<HTMLDialogElement>(null);
   const timer = useRef<number | undefined>(undefined);
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const audioBlobRef = useRef('');
+  const audioSeqRef = useRef(0);
+  const [audioErro, setAudioErro] = useState(false);
   const musicRef = useRef<{ ctx: AudioContext; nodes: AudioNode[] } | null>(null);
   const stateRef = useRef({ li, si, auto, rate, aulas });
   stateRef.current = { li, si, auto, rate, aulas };
 
   useEffect(() => {
     let vivo = true;
-    fetch('/dados/cursos/professor-4-v1.json')
+    fetch('/dados/cursos/professor-4-v2.json')
       .then((r) => { if (!r.ok) throw new Error('dados'); return r.json(); })
       .then((d) => { if (vivo) setAulas(d.aulas as AulaProf[]); })
       .catch(() => { if (vivo) setErro(true); });
@@ -144,8 +143,9 @@ export function AulasProfessorSection() {
 
   const stop = useCallback(() => {
     setPlaying(false); setSpeaking(false);
+    audioSeqRef.current++;
     window.clearTimeout(timer.current);
-    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    audioRef.current?.pause();
   }, []);
 
   useEffect(() => () => { stop(); musicRef.current?.nodes.forEach((n) => { try { (n as OscillatorNode).stop(); } catch { /* já parado */ } }); }, [stop]);
@@ -158,20 +158,36 @@ export function AulasProfessorSection() {
   const speak = useCallback((done?: () => void) => {
     const { li: l, si: s, rate: r, aulas: lista } = stateRef.current;
     const cena = lista[l]?.scenes[s];
-    if (!cena) return;
+    const audio = audioRef.current;
+    if (!cena || !audio) return;
+    setAudioErro(false);
+    audio.onended = () => { setSpeaking(false); done?.(); };
+    audio.onerror = () => { setSpeaking(false); setAudioErro(true); setPlaying(false); };
     setSpeaking(true);
-    if (!('speechSynthesis' in window)) {
-      timer.current = window.setTimeout(() => { setSpeaking(false); done?.(); }, 9000 / r);
-      return;
-    }
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(cena.s);
-    u.lang = 'pt-BR'; u.rate = r;
-    const v = speechSynthesis.getVoices().find((x) => x.lang?.toLowerCase().startsWith('pt'));
-    if (v) u.voice = v;
-    u.onend = () => { setSpeaking(false); done?.(); };
-    u.onerror = () => { setSpeaking(false); };
-    speechSynthesis.speak(u);
+    const seq = ++audioSeqRef.current;
+    void (async () => {
+      try {
+        if (audio.dataset.cena !== cena.audio) {
+          // A voz da cena viaja como texto e vira áudio aqui, só ao tocar.
+          const resp = await fetch(cena.audio);
+          if (!resp.ok) throw new Error('voz');
+          const bin = atob((await resp.text()).trim());
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          if (seq !== audioSeqRef.current) return;
+          if (audioBlobRef.current) URL.revokeObjectURL(audioBlobRef.current);
+          audioBlobRef.current = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
+          audio.src = audioBlobRef.current;
+          audio.dataset.cena = cena.audio;
+        }
+        if (seq !== audioSeqRef.current) return;
+        audio.playbackRate = r;
+        audio.preservesPitch = true;
+        await audio.play();
+      } catch {
+        if (seq === audioSeqRef.current) { setSpeaking(false); setAudioErro(true); setPlaying(false); }
+      }
+    })();
   }, []);
 
   const advance = useCallback(() => {
@@ -189,10 +205,11 @@ export function AulasProfessorSection() {
     setPlaying(true);
     speak(() => { if (stateRef.current.auto) timer.current = window.setTimeout(advance, 500); else stop(); });
   };
-  const choose = (i: number) => { stop(); setLi(i); setSi(0); setAnswer(null); dlgRef.current?.close(); };
+  const choose = (i: number) => { stop(); setLi(i); setSi(0); setAnswer(null); };
   const prev = () => { stop(); setAnswer(null); if (si > 0) setSi(si - 1); else if (li > 0) { setLi(li - 1); setSi(aulas[li - 1].scenes.length - 1); } };
   const next = () => { stop(); setAnswer(null); if (si < aulas[li].scenes.length - 1) setSi(si + 1); else if (li < aulas.length - 1) { setLi(li + 1); setSi(0); } };
 
+  useEffect(() => { if (audioRef.current) audioRef.current.playbackRate = rate; }, [rate]);
   const toggleMusic = () => {
     const ligar = !musicOn;
     setMusicOn(ligar);
@@ -249,10 +266,10 @@ export function AulasProfessorSection() {
               placeholder="Escreva aqui o que você quer guardar desta aula. Fica salvo neste aparelho, só para o curso."
               aria-label={`Anotações de ${aula.lang} ${aula.num}`}
             />
-            <button type="button" className="btn" onClick={() => setNotes({ ...notes, [chaveNota]: `${notes[chaveNota] ?? ''}${notes[chaveNota] ? '\n' : ''}[${cena.h}] ` })}>
-              Anotar nesta cena
-            </button>
-            <button type="button" className="btn" onClick={() => setNotesOpen(false)}>Fechar anotações</button>
+            <div style={{ display: 'flex', gap: 6 }}>
+              <button type="button" className="btn" title="Anotar nesta cena" aria-label="Anotar nesta cena" onClick={() => setNotes({ ...notes, [chaveNota]: `${notes[chaveNota] ?? ''}${notes[chaveNota] ? '\n' : ''}[${cena.h}] ` })}>＋</button>
+              <button type="button" className="btn" title="Fechar anotações" aria-label="Fechar anotações" onClick={() => setNotesOpen(false)}>✕</button>
+            </div>
           </aside>
         )}
         <section className={`stage${speaking ? ' speaking' : ''}`} data-gaze={cena.gaze} data-gesture={cena.g}>
@@ -271,32 +288,25 @@ export function AulasProfessorSection() {
             )}
           </div>
           <div className="prof" aria-hidden="true"><Professor /></div>
-          <div className="caption"><b>Professor:</b> {cena.s}</div>
+          <div className="caption"><b>Professor:</b> {cena.s}{audioErro && <span> (áudio desta cena indisponível agora)</span>}</div>
+          <audio ref={audioRef} preload="none" />
         </section>
       </div>
       <div className="controls">
-        <button type="button" className="btn primary" onClick={() => (playing ? stop() : start())}>{playing ? '⏸ Pausar' : '▶ Iniciar'}</button>
-        <button type="button" className="btn" onClick={prev}>← Anterior</button>
-        <button type="button" className="btn" onClick={next}>Próxima →</button>
-        <button type="button" className={`btn${auto ? ' on' : ''}`} onClick={() => { const v = !auto; setAuto(v); if (v && !playing) { setPlaying(true); speak(() => { timer.current = window.setTimeout(advance, 500); }); } }}>Automático: {auto ? 'ligado' : 'desligado'}</button>
-        <button type="button" className={`btn${musicOn ? ' on' : ''}`} onClick={toggleMusic}>Música: {musicOn ? 'ligada' : 'desligada'}</button>
-        <button type="button" className="btn" onClick={() => setRate(Math.max(0.6, +(rate - 0.1).toFixed(2)))}>− Lento</button>
+        <button type="button" className="btn primary" title={playing ? 'Pausar' : 'Iniciar'} aria-label={playing ? 'Pausar' : 'Iniciar'} onClick={() => (playing ? stop() : start())}>{playing ? '⏸' : '▶'}</button>
+        <button type="button" className="btn" title="Anterior" aria-label="Anterior" onClick={prev}>⏮</button>
+        <button type="button" className="btn" title="Próxima" aria-label="Próxima" onClick={next}>⏭</button>
+        <button type="button" className={`btn${auto ? ' on' : ''}`} title="Automático" aria-label="Automático" aria-pressed={auto} onClick={() => { const v = !auto; setAuto(v); if (v && !playing) { setPlaying(true); speak(() => { timer.current = window.setTimeout(advance, 500); }); } }}>🔁</button>
+        <button type="button" className={`btn${musicOn ? ' on' : ''}`} title="Música de fundo" aria-label="Música de fundo" aria-pressed={musicOn} onClick={toggleMusic}>♫</button>
+        <button type="button" className="btn" title="Mais lento" aria-label="Mais lento" onClick={() => setRate(Math.max(0.6, +(rate - 0.1).toFixed(2)))}>−</button>
         <span className="meta">{rate.toFixed(2).replace('.', ',')}×</span>
-        <button type="button" className="btn" onClick={() => setRate(Math.min(1.6, +(rate + 0.1).toFixed(2)))}>Rápido +</button>
-        <button type="button" className={`btn${notesOpen ? ' on' : ''}`} onClick={() => setNotesOpen(!notesOpen)}>✎ Anotações</button>
-        <button type="button" className="btn" onClick={() => dlgRef.current?.showModal()}>☰ Sumário</button>
-        <button type="button" className="btn" onClick={() => { setDocked(!docked); }}>{docked ? '⤢ Restaurar' : '⤡ Diminuir à direita'}</button>
-        <button type="button" className="btn" onClick={toggleFull}>{full ? '⛶ Sair da tela inteira' : '⛶ Tela inteira'}</button>
+        <button type="button" className="btn" title="Mais rápido" aria-label="Mais rápido" onClick={() => setRate(Math.min(1.6, +(rate + 0.1).toFixed(2)))}>＋</button>
+        <button type="button" className={`btn${notesOpen ? ' on' : ''}`} title="Anotações" aria-label="Anotações" aria-pressed={notesOpen} onClick={() => setNotesOpen(!notesOpen)}>✎</button>
+        <button type="button" className="btn" title={docked ? 'Restaurar' : 'Diminuir à direita'} aria-label={docked ? 'Restaurar' : 'Diminuir à direita'} onClick={() => setDocked(!docked)}>{docked ? '⤢' : '⤡'}</button>
+        <button type="button" className="btn" title={full ? 'Sair da tela inteira' : 'Tela inteira'} aria-label={full ? 'Sair da tela inteira' : 'Tela inteira'} onClick={toggleFull}>⛶</button>
         <div className="progress"><i style={{ width: `${((si + 1) / aula.scenes.length) * 100}%` }} /></div>
         <span className="meta">{si + 1}/{aula.scenes.length}</span>
       </div>
-      <dialog ref={dlgRef}>
-        <h3>Sumário das aulas</h3>
-        {aulas.map((a, i) => (
-          <button key={a.lang + a.num} type="button" className="sum" onClick={() => choose(i)}><b>{a.lang} · {a.num}</b><br />{a.title}</button>
-        ))}
-        <button type="button" className="btn" onClick={() => dlgRef.current?.close()}>Fechar</button>
-      </dialog>
     </div>
   );
 }

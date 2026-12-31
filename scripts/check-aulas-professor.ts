@@ -1,6 +1,7 @@
-// Prova da etapa: 4 aulas com professor, tela inteira, diminuir à direita e anotações do curso.
-import { readFileSync } from 'node:fs';
-const dados = JSON.parse(readFileSync('public/dados/cursos/professor-4-v1.json', 'utf8'));
+// Prova da correção: print sem cortes, voz IA por cena, controles só
+// com símbolos, sem sumário duplicado, curso único substituindo o antigo.
+import { existsSync, readFileSync, statSync } from 'node:fs';
+const dados = JSON.parse(readFileSync('public/dados/cursos/professor-4-v2.json', 'utf8'));
 const comp = readFileSync('src/dalet/modules/AulasProfessorSection.tsx', 'utf8');
 const cursos = readFileSync('src/dalet/modules/CursosIdiomasSection.tsx', 'utf8');
 let n = 0; const ok = (c: boolean, m: string) => { n++; if (!c) throw new Error(m); };
@@ -9,11 +10,22 @@ for (const a of dados.aulas) {
   ok(a.scenes.length === 6, `${a.num} 6 cenas`);
   const palavras = a.scenes.reduce((t: number, s: { s: string }) => t + s.s.split(/\s+/).length, 0);
   ok(palavras >= 340 && palavras <= 420, `${a.lang} ${a.num} roteiro ~3min (${palavras})`);
-  ok(a.quiz.o.length === 3 && a.quiz.a >= 0 && a.quiz.a < 3, 'verificação');
+  for (const s of a.scenes) {
+    ok(typeof s.audio === 'string' && s.audio.startsWith('/audio/cursos/professor/') && s.audio.endsWith('.mp3.b64.txt'), 'áudio da cena');
+    const f = 'public' + s.audio;
+    ok(existsSync(f) && statSync(f).size > 10000, `arquivo de voz ${s.audio}`);
+  }
 }
-ok(comp.includes('requestFullscreen') && comp.includes('Tela inteira'), 'tela inteira');
-ok(comp.includes('docked') && comp.includes('Diminuir à direita'), 'diminuir à direita');
-ok(comp.includes('dalet-curso-anotacoes-v1') && comp.includes('Anotações do curso'), 'anotações do curso salvas');
-ok(comp.includes('Automático') && comp.includes('Música') && comp.includes('Sumário'), 'controles da amostra');
-ok(cursos.includes('AulasProfessorSection') && cursos.includes('Aulas com professor'), 'ligado nos cursos');
+ok(!comp.includes('speechSynthesis'), 'sem voz do aparelho');
+ok(comp.includes('preload="none"') && comp.includes('preservesPitch'), 'áudio só da cena, velocidade sem mudar o tom');
+ok(comp.includes('atob') && comp.includes("type: 'audio/mpeg'"), 'voz da cena decodificada ao tocar');
+ok(!comp.includes('Sumário') && !comp.includes('<dialog'), 'sem sumário duplicado');
+for (const rotulo of ['Iniciar', 'Anterior', 'Próxima', 'Automático', 'Música de fundo', 'Anotações', 'Tela inteira']) {
+  ok(!comp.includes(`>${rotulo}</button>`) && !comp.includes(`${rotulo}:`), `controle só símbolo: ${rotulo}`);
+}
+ok(comp.includes('height:min(72dvh,740px)') && comp.includes('bottom:27%') && comp.includes('bottom:25%'), 'quadro e professor sem corte');
+ok(!comp.includes('drop-shadow'), 'sem sombra pesada na animação');
+ok(comp.includes('prefers-reduced-motion'), 'movimento reduzido respeitado');
+ok(cursos.includes('AulasProfessorSection') && !cursos.includes('carregarCurso') && !cursos.includes('hebraico-1-24'), 'curso único, antigo substituído');
+ok(comp.includes('dalet-curso-anotacoes-v1'), 'anotações do curso salvas');
 console.log(`check-aulas-professor: ${n} verificações verdes`);
