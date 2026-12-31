@@ -35,7 +35,7 @@ import {
  *
  * Josefo (30 dez 2026) entra na mesma vista, sem vista nova:
  * História dos Hebreus (Antiguidades completas, Livros I a XX,
- * 256 capítulos, e Guerra Judaica, Livros I e II, 55 capítulos)
+ * 256 capítulos, e Guerra Judaica, Livros I a IV, 76 capítulos)
  * em public/dados/josefo/, em português e inglês, ligado de
  * Gênesis a Ester, Daniel e aos paralelos do Novo Testamento;
  * os demais livros da Guerra Judaica ainda não estão aqui
@@ -108,16 +108,16 @@ const LIVROS = [
     arquivo: JOSEFO_ARQUIVO_EN,
     arquivoPt: JOSEFO_ARQUIVO_PT,
     capa: capaJosefo,
-    capitulos: 22,
+    capitulos: 24,
     fonteEn: 'William Whiston, 1737',
     resumo:
-      'Flávio Josefo conta a história do povo hebreu. Antiguidades Judaicas completas, Livros I a XX, e Guerra Judaica, Livros I e II, em português e inglês, da criação a Vespasiano enviado contra os judeus.',
+      'Flávio Josefo conta a história do povo hebreu. Antiguidades Judaicas completas, Livros I a XX, e Guerra Judaica, Livros I a IV, em português e inglês, da criação a Tito enviado a cercar Jerusalém.',
     selo: 'Fonte histórica · não faz parte do cânon · Whiston, 1737, domínio público',
     seloLeitura: 'fonte histórica · não faz parte do cânon',
     capitulosDisponiveis: null as readonly number[] | null,
     marcadorSecao: true,
     chamada:
-      'Flávio Josefo — fonte histórica, não faz parte do cânon. Antiguidades Judaicas completas, Livros I a XX, e Guerra Judaica, Livros I e II, em português e inglês; os demais livros da Guerra Judaica ainda não estão aqui. Fonte: William Whiston, 1737, domínio público.',
+      'Flávio Josefo — fonte histórica, não faz parte do cânon. Antiguidades Judaicas completas, Livros I a XX, e Guerra Judaica, Livros I a IV, em português e inglês; os demais livros da Guerra Judaica ainda não estão aqui. Fonte: William Whiston, 1737, domínio público.',
   },
 ] as const;
 
@@ -175,7 +175,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
   const [pedidoJosefo] = useState(consumirPedidoJosefo);
   const [aberto, setAberto] = useState<LivroId | null>(pedidoJosefo ? 'josefo' : null);
   // Josefo tem as duas obras no servidor: o seletor Livros
-  // troca o arquivo (Antiguidades I-XX, Guerra I-II), sem vista nova.
+  // troca o arquivo (Antiguidades I-XX, Guerra I-IV), sem vista nova.
   const [livroJosefo, setLivroJosefo] = useState(pedidoJosefo?.livroNumero ?? 1);
   const [livro, setLivro] = useState<LivroAntigo | null>(null);
   const [capitulo, setCapitulo] = useState(pedidoJosefo?.capitulo ?? 1);
@@ -343,7 +343,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
                 <span className="block space-y-2 p-5">
                   <span className="block break-words font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">{l.titulo}</span>
                   <span className="block break-words text-sm leading-6 text-[var(--dalet-ink)]">{l.resumo}</span>
-                  <span className="block break-words text-xs font-semibold text-[var(--dalet-ink-muted)]">{l.id === 'josefo' ? 'Antiguidades I a XX · Guerra I e II · 311 capítulos' : `${l.capitulos} capítulos`} · {l.selo}</span>
+                  <span className="block break-words text-xs font-semibold text-[var(--dalet-ink-muted)]">{l.id === 'josefo' ? 'Antiguidades I a XX · Guerra I a IV · 332 capítulos' : `${l.capitulos} capítulos`} · {l.selo}</span>
                 </span>
               </button>
             ))}
