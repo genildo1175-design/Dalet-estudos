@@ -14,12 +14,12 @@
  *
  * Cobertura honesta de hoje: Antiguidades completas, Livros
  * I a XX (256 capítulos, 1433 seções), e Guerra Judaica,
- * Livros I a IV (76 capítulos, 531 seções), em português e inglês,
+ * Livros I a VI (99 capítulos, 648 seções), em português e inglês,
  * ligados de Gênesis a Ester, Daniel e aos paralelos diretos
- * do Novo Testamento; os demais livros da Guerra Judaica
- * ainda não estão aqui e a tela declara isso, sem prometer
+ * do Novo Testamento; o Livro VII da Guerra Judaica
+ * ainda não está aqui e a tela declara isso, sem prometer
  * o que falta. No catálogo, `numero` é a chave interna única
- * (Antiguidades 1-20, Guerra 21-24 nesta etapa); `livroNumero`
+ * (Antiguidades 1-20, Guerra 21-26 nesta etapa); `livroNumero`
  * é o número do livro dentro da obra.
  */
 import { carregarDadosServidor } from './dadosServidor';
@@ -73,11 +73,15 @@ export const JOSEFO_ARQUIVO_GUERRA03_PT = 'josefo/guerra-livro03-pt-v1.json';
 export const JOSEFO_ARQUIVO_GUERRA03_EN = 'josefo/guerra-livro03-en-v1.json';
 export const JOSEFO_ARQUIVO_GUERRA04_PT = 'josefo/guerra-livro04-pt-v1.json';
 export const JOSEFO_ARQUIVO_GUERRA04_EN = 'josefo/guerra-livro04-en-v1.json';
+export const JOSEFO_ARQUIVO_GUERRA05_PT = 'josefo/guerra-livro05-pt-v1.json';
+export const JOSEFO_ARQUIVO_GUERRA05_EN = 'josefo/guerra-livro05-en-v1.json';
+export const JOSEFO_ARQUIVO_GUERRA06_PT = 'josefo/guerra-livro06-pt-v1.json';
+export const JOSEFO_ARQUIVO_GUERRA06_EN = 'josefo/guerra-livro06-en-v1.json';
 
 /** Livros de Josefo já no servidor, um arquivo por livro e
  * idioma; só baixa o livro aberto. `numero` é chave interna
  * única entre as duas obras; `livroNumero` é o número dentro
- * da obra (Guerra I a IV são 21 a 24 no catálogo). */
+ * da obra (Guerra I a VI são 21 a 26 no catálogo). */
 export const JOSEFO_LIVROS = [
   { numero: 1, obra: 'antiguidades', livroNumero: 1, rotuloObra: 'Antiguidades Judaicas', rotulo: 'Antiguidades I', capitulos: 22, arquivoPt: JOSEFO_ARQUIVO_PT, arquivoEn: JOSEFO_ARQUIVO_EN },
   { numero: 2, obra: 'antiguidades', livroNumero: 2, rotuloObra: 'Antiguidades Judaicas', rotulo: 'Antiguidades II', capitulos: 16, arquivoPt: JOSEFO_ARQUIVO_LIVRO02_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO02_EN },
@@ -103,6 +107,8 @@ export const JOSEFO_LIVROS = [
   { numero: 22, obra: 'guerra', livroNumero: 2, rotuloObra: 'Guerra Judaica', rotulo: 'Guerra II', capitulos: 22, arquivoPt: JOSEFO_ARQUIVO_GUERRA02_PT, arquivoEn: JOSEFO_ARQUIVO_GUERRA02_EN },
   { numero: 23, obra: 'guerra', livroNumero: 3, rotuloObra: 'Guerra Judaica', rotulo: 'Guerra III', capitulos: 10, arquivoPt: JOSEFO_ARQUIVO_GUERRA03_PT, arquivoEn: JOSEFO_ARQUIVO_GUERRA03_EN },
   { numero: 24, obra: 'guerra', livroNumero: 4, rotuloObra: 'Guerra Judaica', rotulo: 'Guerra IV', capitulos: 11, arquivoPt: JOSEFO_ARQUIVO_GUERRA04_PT, arquivoEn: JOSEFO_ARQUIVO_GUERRA04_EN },
+  { numero: 25, obra: 'guerra', livroNumero: 5, rotuloObra: 'Guerra Judaica', rotulo: 'Guerra V', capitulos: 13, arquivoPt: JOSEFO_ARQUIVO_GUERRA05_PT, arquivoEn: JOSEFO_ARQUIVO_GUERRA05_EN },
+  { numero: 26, obra: 'guerra', livroNumero: 6, rotuloObra: 'Guerra Judaica', rotulo: 'Guerra VI', capitulos: 10, arquivoPt: JOSEFO_ARQUIVO_GUERRA06_PT, arquivoEn: JOSEFO_ARQUIVO_GUERRA06_EN },
 ] as const;
 
 export function josefoArquivo(idioma: 'pt' | 'en', livroNumero: number): string {
@@ -195,7 +201,7 @@ export interface JosefoLigacao {
   verseStart: number;
   verseEnd: number;
   /** Chave interna do livro no catálogo JOSEFO_LIVROS
-   * (Antiguidades 1-20; Guerra I-IV = 21-24). */
+   * (Antiguidades 1-20; Guerra I-VI = 21-26). */
   livroNumero: number;
   capitulo: number;
   secao: number;
@@ -1720,6 +1726,15 @@ export const JOSEFO_LIGACOES: JosefoLigacao[] = [
   { bookId: 'jos', chapter: 6, verseStart: 1, verseEnd: 27, livroNumero: 24, capitulo: 8, secao: 3, rotulo: 'Guerra IV.8 §3' },
   { bookId: '2re', chapter: 2, verseStart: 19, verseEnd: 22, livroNumero: 24, capitulo: 8, secao: 3, rotulo: 'Guerra IV.8 §3' },
   { bookId: 'gen', chapter: 19, verseStart: 24, verseEnd: 25, livroNumero: 24, capitulo: 8, secao: 4, rotulo: 'Guerra IV.8 §4' },
+  { bookId: 'luc', chapter: 19, verseStart: 43, verseEnd: 44, livroNumero: 25, capitulo: 12, secao: 2, rotulo: 'Guerra V.12 §2' },
+  { bookId: 'deu', chapter: 28, verseStart: 52, verseEnd: 57, livroNumero: 25, capitulo: 12, secao: 3, rotulo: 'Guerra V.12 §3' },
+  { bookId: 'deu', chapter: 28, verseStart: 53, verseEnd: 57, livroNumero: 26, capitulo: 3, secao: 4, rotulo: 'Guerra VI.3 §4' },
+  { bookId: 'lam', chapter: 4, verseStart: 10, verseEnd: 10, livroNumero: 26, capitulo: 3, secao: 4, rotulo: 'Guerra VI.3 §4' },
+  { bookId: 'mat', chapter: 24, verseStart: 1, verseEnd: 2, livroNumero: 26, capitulo: 4, secao: 5, rotulo: 'Guerra VI.4 §5' },
+  { bookId: 'luc', chapter: 21, verseStart: 5, verseEnd: 6, livroNumero: 26, capitulo: 4, secao: 5, rotulo: 'Guerra VI.4 §5' },
+  { bookId: 'mat', chapter: 24, verseStart: 24, verseEnd: 24, livroNumero: 26, capitulo: 5, secao: 3, rotulo: 'Guerra VI.5 §3' },
+  { bookId: 'dan', chapter: 9, verseStart: 26, verseEnd: 27, livroNumero: 26, capitulo: 10, secao: 1, rotulo: 'Guerra VI.10 §1' },
+  { bookId: 'luc', chapter: 21, verseStart: 20, verseEnd: 24, livroNumero: 26, capitulo: 10, secao: 1, rotulo: 'Guerra VI.10 §1' },
 ];
 
 /**
