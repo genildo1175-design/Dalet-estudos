@@ -48,7 +48,7 @@ const PREGACOES: Pregacao[] = [
     id: 'edwards-pecadores',
     titulo: 'Pecadores nas mãos de um Deus irado',
     artista: 'Jonathan Edwards · Enfield, 8 de julho de 1741',
-    audioSrc: '/pregacao/edwards-pecadores-maos-deus-irado-v2.mp3',
+    audioSrc: '/api/audio?f=pregacao/edwards-pecadores-maos-deus-irado-v2.mp3',
     duracaoSegundos: 3166,
     capa: capaEdwards,
     capaAlt:
@@ -88,7 +88,7 @@ const PREGACOES: Pregacao[] = [
     id: 'spurgeon-luz',
     titulo: 'Luz — natural e espiritual',
     artista: 'Charles H. Spurgeon · sermão nº 660, 12 de novembro de 1865',
-    audioSrc: '/pregacao/spurgeon-luz-natural-espiritual-v2.mp3',
+    audioSrc: '/api/audio?f=pregacao/spurgeon-luz-natural-espiritual-v2.mp3',
     duracaoSegundos: 3396,
     capa: capaSpurgeon,
     capaAlt:

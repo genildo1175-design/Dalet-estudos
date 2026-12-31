@@ -354,6 +354,7 @@ function applyVolume() {
 
 function createPlayer(): Player {
   const element = new Audio();
+  element.crossOrigin = 'anonymous';
   element.preload = 'none';
   return { element, token: 0, trackId: null, multiplier: 1, detach: null };
 }
@@ -418,7 +419,7 @@ function assignPlayer(
     element.removeEventListener('ended', onEnded);
   };
   element.preload = options.preload;
-  element.src = `${import.meta.env.BASE_URL}musicas/${track.file}`;
+  element.src = `${import.meta.env.BASE_URL}api/audio?f=musicas/${track.file}`;
   element.load();
   applyVolume();
 }

@@ -359,7 +359,10 @@ const PASTAS_AUDIO = /^\/(?:radio|pregacao|podcast|musicas)\//;
 const EXTENSOES_AUDIO = /\.(?:mp3|wav|ogg|m4a|aac|flac)$/i;
 
 function ehAudioDaCasa(url) {
-  return PASTAS_AUDIO.test(url.pathname) && EXTENSOES_AUDIO.test(url.pathname);
+  if (PASTAS_AUDIO.test(url.pathname) && EXTENSOES_AUDIO.test(url.pathname)) return true;
+  if (url.pathname !== '/api/audio') return false;
+  const f = url.searchParams.get('f') ?? '';
+  return /^(?:radio|pregacao|podcast|musicas)\/[a-z0-9][a-z0-9-]*\.(?:mp3|wav|ogg|m4a|aac|flac)$/i.test(f);
 }
 
 async function audioComReserva(evento, url) {

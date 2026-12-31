@@ -25,33 +25,33 @@ export type FaixaRadio = {
 };
 
 export const FAIXAS_RADIO: FaixaRadio[] = [
-  { id: 'o-come-all-ye-faithful', titulo: 'O Come All Ye Faithful', artista: 'Scott Buckley · instrumental', audioSrc: '/radio/scott-buckley-o-come-all-ye-faithful.mp3', duracaoSegundos: 146 },
-  { id: 'amazing-grace-usaf-band', titulo: 'Amazing Grace', artista: 'Banda da Força Aérea dos EUA · cordas', audioSrc: '/radio/amazing-grace-usaf-band.mp3', duracaoSegundos: 125 },
-  { id: 'ride-on-shining-glory', titulo: 'Ride On, Shining Glory', artista: 'Sascha Ende', audioSrc: '/radio/sascha-ende-ride-on-shining-glory.mp3', duracaoSegundos: 310 },
-  { id: 'amazing-grace-sascha-ende', titulo: 'Amazing Grace', artista: 'Sascha Ende · instrumental', audioSrc: '/radio/sascha-ende-amazing-grace.mp3', duracaoSegundos: 360 },
-  { id: 'emotional-piano', titulo: 'Emotional Piano', artista: 'Sascha Ende · piano', audioSrc: '/radio/sascha-ende-emotional-piano.mp3', duracaoSegundos: 168 },
-  { id: 'hymnus-a-patre-unigenite', titulo: 'Hymnus - A Patre unigenite', artista: 'Sascha Ende · coral', audioSrc: '/radio/sascha-ende-hymnus-a-patre-unigenite.mp3', duracaoSegundos: 229 },
-  { id: 'hallelujah-sascha-ende', titulo: 'Hallelujah', artista: 'Sascha Ende · coral gospel', audioSrc: '/radio/sascha-ende-hallelujah.mp3', duracaoSegundos: 135 },
-  { id: 'flying-angels-2025', titulo: 'Flying Angels 2025', artista: 'Sascha Ende · orquestra e coral', audioSrc: '/radio/sascha-ende-flying-angels-2025.mp3', duracaoSegundos: 206 },
-  { id: 'lift-me-up-sweet-jesus', titulo: 'Lift me up, sweet Jesus', artista: 'Sascha Ende · voz e coral gospel', audioSrc: '/radio/sascha-ende-lift-me-up-sweet-jesus.mp3', duracaoSegundos: 207 },
-  { id: 'angels-we-have-heard-piano', titulo: 'Angels We Have Heard (piano)', artista: 'Kevin MacLeod · piano', audioSrc: '/radio/kevin-macleod-angels-we-have-heard-piano.mp3', duracaoSegundos: 244 },
-  { id: 'brandenburg-no4-1-bwv1049', titulo: 'Brandenburg Concerto No4-1 BWV1049', artista: 'Kevin MacLeod · clássico', audioSrc: '/radio/kevin-macleod-brandenburg-no4-1-bwv1049.mp3', duracaoSegundos: 438 },
-  { id: 'relent', titulo: 'Relent', artista: 'Kevin MacLeod · harpa e clarinete', audioSrc: '/radio/kevin-macleod-relent.mp3', duracaoSegundos: 175 },
-  { id: 'windswept', titulo: 'Windswept', artista: 'Kevin MacLeod · violão e cordas', audioSrc: '/radio/kevin-macleod-windswept.mp3', duracaoSegundos: 208 },
-  { id: 'evening-fall-piano', titulo: 'Evening Fall (Piano)', artista: 'Kevin MacLeod · piano', audioSrc: '/radio/kevin-macleod-evening-fall-piano.mp3', duracaoSegundos: 165 },
-  { id: 'virtutes-instrumenti', titulo: 'Virtutes Instrumenti', artista: 'Kevin MacLeod · música sacra antiga', audioSrc: '/radio/kevin-macleod-virtutes-instrumenti.mp3', duracaoSegundos: 262 },
-  { id: 'childhood', titulo: 'Childhood', artista: 'Sascha Ende · piano e cordas', audioSrc: '/radio/sascha-ende-childhood.mp3', duracaoSegundos: 192 },
-  { id: 'wake-up', titulo: 'Wake Up', artista: 'Sascha Ende · piano, violoncelo e violino', audioSrc: '/radio/sascha-ende-wake-up.mp3', duracaoSegundos: 182 },
-  { id: 'i-wish', titulo: 'I Wish', artista: 'Lee Wastler · gospel cantado', audioSrc: '/radio/lee-wastler-i-wish.mp3', duracaoSegundos: 245 },
-  { id: 'a-solis-ortus-cardine', titulo: 'A solis ortus cardine', artista: 'Sascha Ende · hino latino, coral e orquestra', audioSrc: '/radio/sascha-ende-a-solis-ortus-cardine.mp3', duracaoSegundos: 307 },
-  { id: 'peace', titulo: 'Peace', artista: 'Sascha Ende · voz e piano', audioSrc: '/radio/sascha-ende-peace.mp3', duracaoSegundos: 231 },
-  { id: 'grace-abound', titulo: 'Grace Abound', artista: 'Lee Wastler · gospel cantado', audioSrc: '/radio/lee-wastler-grace-abound.mp3', duracaoSegundos: 200 },
-  { id: 'glory-to-the-king', titulo: 'Glory to the King', artista: 'Lee Wastler · gospel cantado', audioSrc: '/radio/lee-wastler-glory-to-the-king.mp3', duracaoSegundos: 207 },
-  { id: 'i-worship-thee', titulo: 'I Worship Thee', artista: 'Lee Wastler · gospel cantado', audioSrc: '/radio/lee-wastler-i-worship-thee.mp3', duracaoSegundos: 190 },
-  { id: 'dusty-streets', titulo: 'Dusty Streets', artista: 'Lee Wastler · gospel cantado', audioSrc: '/radio/lee-wastler-dusty-streets.mp3', duracaoSegundos: 292 },
-  { id: 'like-the-deer-instrumental', titulo: 'Like The Deer (instrumental)', artista: 'Sascha Ende · instrumental devocional', audioSrc: '/radio/sascha-ende-like-the-deer-instrumental.mp3', duracaoSegundos: 227 },
-  { id: 'those-left-behind', titulo: 'Those Left Behind', artista: 'Sascha Ende · instrumental solene', audioSrc: '/radio/sascha-ende-those-left-behind.mp3', duracaoSegundos: 124 },
-  { id: 'hymn-scott-buckley', titulo: 'Hymn', artista: 'Scott Buckley · piano e orquestra', audioSrc: '/radio/scott-buckley-hymn.mp3', duracaoSegundos: 121 },
+  { id: 'o-come-all-ye-faithful', titulo: 'O Come All Ye Faithful', artista: 'Scott Buckley · instrumental', audioSrc: '/api/audio?f=radio/scott-buckley-o-come-all-ye-faithful.mp3', duracaoSegundos: 146 },
+  { id: 'amazing-grace-usaf-band', titulo: 'Amazing Grace', artista: 'Banda da Força Aérea dos EUA · cordas', audioSrc: '/api/audio?f=radio/amazing-grace-usaf-band.mp3', duracaoSegundos: 125 },
+  { id: 'ride-on-shining-glory', titulo: 'Ride On, Shining Glory', artista: 'Sascha Ende', audioSrc: '/api/audio?f=radio/sascha-ende-ride-on-shining-glory.mp3', duracaoSegundos: 310 },
+  { id: 'amazing-grace-sascha-ende', titulo: 'Amazing Grace', artista: 'Sascha Ende · instrumental', audioSrc: '/api/audio?f=radio/sascha-ende-amazing-grace.mp3', duracaoSegundos: 360 },
+  { id: 'emotional-piano', titulo: 'Emotional Piano', artista: 'Sascha Ende · piano', audioSrc: '/api/audio?f=radio/sascha-ende-emotional-piano.mp3', duracaoSegundos: 168 },
+  { id: 'hymnus-a-patre-unigenite', titulo: 'Hymnus - A Patre unigenite', artista: 'Sascha Ende · coral', audioSrc: '/api/audio?f=radio/sascha-ende-hymnus-a-patre-unigenite.mp3', duracaoSegundos: 229 },
+  { id: 'hallelujah-sascha-ende', titulo: 'Hallelujah', artista: 'Sascha Ende · coral gospel', audioSrc: '/api/audio?f=radio/sascha-ende-hallelujah.mp3', duracaoSegundos: 135 },
+  { id: 'flying-angels-2025', titulo: 'Flying Angels 2025', artista: 'Sascha Ende · orquestra e coral', audioSrc: '/api/audio?f=radio/sascha-ende-flying-angels-2025.mp3', duracaoSegundos: 206 },
+  { id: 'lift-me-up-sweet-jesus', titulo: 'Lift me up, sweet Jesus', artista: 'Sascha Ende · voz e coral gospel', audioSrc: '/api/audio?f=radio/sascha-ende-lift-me-up-sweet-jesus.mp3', duracaoSegundos: 207 },
+  { id: 'angels-we-have-heard-piano', titulo: 'Angels We Have Heard (piano)', artista: 'Kevin MacLeod · piano', audioSrc: '/api/audio?f=radio/kevin-macleod-angels-we-have-heard-piano.mp3', duracaoSegundos: 244 },
+  { id: 'brandenburg-no4-1-bwv1049', titulo: 'Brandenburg Concerto No4-1 BWV1049', artista: 'Kevin MacLeod · clássico', audioSrc: '/api/audio?f=radio/kevin-macleod-brandenburg-no4-1-bwv1049.mp3', duracaoSegundos: 438 },
+  { id: 'relent', titulo: 'Relent', artista: 'Kevin MacLeod · harpa e clarinete', audioSrc: '/api/audio?f=radio/kevin-macleod-relent.mp3', duracaoSegundos: 175 },
+  { id: 'windswept', titulo: 'Windswept', artista: 'Kevin MacLeod · violão e cordas', audioSrc: '/api/audio?f=radio/kevin-macleod-windswept.mp3', duracaoSegundos: 208 },
+  { id: 'evening-fall-piano', titulo: 'Evening Fall (Piano)', artista: 'Kevin MacLeod · piano', audioSrc: '/api/audio?f=radio/kevin-macleod-evening-fall-piano.mp3', duracaoSegundos: 165 },
+  { id: 'virtutes-instrumenti', titulo: 'Virtutes Instrumenti', artista: 'Kevin MacLeod · música sacra antiga', audioSrc: '/api/audio?f=radio/kevin-macleod-virtutes-instrumenti.mp3', duracaoSegundos: 262 },
+  { id: 'childhood', titulo: 'Childhood', artista: 'Sascha Ende · piano e cordas', audioSrc: '/api/audio?f=radio/sascha-ende-childhood.mp3', duracaoSegundos: 192 },
+  { id: 'wake-up', titulo: 'Wake Up', artista: 'Sascha Ende · piano, violoncelo e violino', audioSrc: '/api/audio?f=radio/sascha-ende-wake-up.mp3', duracaoSegundos: 182 },
+  { id: 'i-wish', titulo: 'I Wish', artista: 'Lee Wastler · gospel cantado', audioSrc: '/api/audio?f=radio/lee-wastler-i-wish.mp3', duracaoSegundos: 245 },
+  { id: 'a-solis-ortus-cardine', titulo: 'A solis ortus cardine', artista: 'Sascha Ende · hino latino, coral e orquestra', audioSrc: '/api/audio?f=radio/sascha-ende-a-solis-ortus-cardine.mp3', duracaoSegundos: 307 },
+  { id: 'peace', titulo: 'Peace', artista: 'Sascha Ende · voz e piano', audioSrc: '/api/audio?f=radio/sascha-ende-peace.mp3', duracaoSegundos: 231 },
+  { id: 'grace-abound', titulo: 'Grace Abound', artista: 'Lee Wastler · gospel cantado', audioSrc: '/api/audio?f=radio/lee-wastler-grace-abound.mp3', duracaoSegundos: 200 },
+  { id: 'glory-to-the-king', titulo: 'Glory to the King', artista: 'Lee Wastler · gospel cantado', audioSrc: '/api/audio?f=radio/lee-wastler-glory-to-the-king.mp3', duracaoSegundos: 207 },
+  { id: 'i-worship-thee', titulo: 'I Worship Thee', artista: 'Lee Wastler · gospel cantado', audioSrc: '/api/audio?f=radio/lee-wastler-i-worship-thee.mp3', duracaoSegundos: 190 },
+  { id: 'dusty-streets', titulo: 'Dusty Streets', artista: 'Lee Wastler · gospel cantado', audioSrc: '/api/audio?f=radio/lee-wastler-dusty-streets.mp3', duracaoSegundos: 292 },
+  { id: 'like-the-deer-instrumental', titulo: 'Like The Deer (instrumental)', artista: 'Sascha Ende · instrumental devocional', audioSrc: '/api/audio?f=radio/sascha-ende-like-the-deer-instrumental.mp3', duracaoSegundos: 227 },
+  { id: 'those-left-behind', titulo: 'Those Left Behind', artista: 'Sascha Ende · instrumental solene', audioSrc: '/api/audio?f=radio/sascha-ende-those-left-behind.mp3', duracaoSegundos: 124 },
+  { id: 'hymn-scott-buckley', titulo: 'Hymn', artista: 'Scott Buckley · piano e orquestra', audioSrc: '/api/audio?f=radio/scott-buckley-hymn.mp3', duracaoSegundos: 121 },
 ];
 
 export const CREDITOS_RADIO = [
@@ -464,6 +464,8 @@ function prepararElementos() {
   if (atual && entrante) return;
   atual = new Audio();
   entrante = new Audio();
+  atual.crossOrigin = 'anonymous';
+  entrante.crossOrigin = 'anonymous';
   atual.preload = 'auto';
   entrante.preload = 'none';
   for (const elemento of [atual, entrante]) {
