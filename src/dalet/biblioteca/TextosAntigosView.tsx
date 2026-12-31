@@ -60,6 +60,22 @@ import {
  * e fica guardada neste aparelho.
  */
 
+/**
+ * Nome visível dos livros de Josefo (pedido de Genildo,
+ * 31 dez 2026): no índice Livros da História dos Hebreus os
+ * livros se chamam História dos Hebreus I a XX, não
+ * Antiguidades. O nome acadêmico da obra segue só na
+ * descrição/crédito da fonte e nas citações dos Comentários.
+ */
+const rotuloLivroVisivel = (livro?: { obra: string; rotulo: string }) =>
+  !livro ? '' : livro.obra === 'antiguidades'
+    ? livro.rotulo.replace('Antiguidades', 'História dos Hebreus')
+    : livro.rotulo;
+const rotuloObraVisivel = (livro?: { obra: string; rotuloObra: string }) =>
+  !livro ? 'História dos Hebreus' : livro.obra === 'antiguidades'
+    ? 'História dos Hebreus'
+    : livro.rotuloObra;
+
 interface ReferenciaAntiga { bookId: string; chapter: number; verseStart: number; verseEnd: number; rotulo: string }
 interface VersiculoAntigo { n: number; t: string; referencias?: ReferenciaAntiga[] }
 interface CapituloAntigo { capitulo: number; subtitulo?: string; versiculos: VersiculoAntigo[] }
@@ -391,7 +407,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
                 <span className="block space-y-2 p-5">
                   <span className="block break-words font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">{l.titulo}</span>
                   <span className="block break-words text-sm leading-6 text-[var(--dalet-ink)]">{l.resumo}</span>
-                  <span className="block break-words text-xs font-semibold text-[var(--dalet-ink-muted)]">{l.id === 'josefo' ? 'Antiguidades I a XX · 256 capítulos' : l.id === 'guerra' ? 'Livros I a IV · 76 capítulos' : `${l.capitulos} capítulos`} · {l.selo}</span>
+                  <span className="block break-words text-xs font-semibold text-[var(--dalet-ink-muted)]">{l.id === 'josefo' ? 'História dos Hebreus I a XX · 256 capítulos' : l.id === 'guerra' ? 'Livros I a IV · 76 capítulos' : `${l.capitulos} capítulos`} · {l.selo}</span>
                 </span>
               </button>
             ))}
@@ -479,7 +495,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
                     aria-current={livroJosefo === l.numero ? 'page' : undefined}
                     onClick={() => { pararVoz(); setSeletorAberto(null); abrirLivroJosefo(l.numero); }}
                     className={`min-h-[56px] cursor-pointer rounded-md px-3 text-sm font-semibold ${livroJosefo === l.numero ? 'border border-[var(--dalet-olive-900)] bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]' : 'border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink)]'}`}>
-                    {l.rotulo}
+                    {rotuloLivroVisivel(l)}
                     <span className="block text-xs font-medium opacity-80">{l.capitulos} capítulos</span>
                   </button>
                 ))}
@@ -494,7 +510,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
                 <button type="button" onClick={() => setSeletorAberto(null)} aria-label="Fechar capítulos"
                   className="min-h-[48px] min-w-[48px] cursor-pointer rounded-full border border-[var(--dalet-border)] text-base font-semibold text-[var(--dalet-ink)]">✕</button>
               </div>
-              <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">{meta.obra ? `${JOSEFO_LIVROS.find((l) => l.numero === livroJosefo)?.rotulo ?? ''} · ` : ''}Toque no capítulo (1–{meta.capitulos}) para abrir{meta.capitulosDisponiveis ? ` · disponível agora: capítulo ${meta.capitulosDisponiveis.join(', ')}` : ''}</p>
+              <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">{meta.obra ? `${rotuloLivroVisivel(JOSEFO_LIVROS.find((l) => l.numero === livroJosefo))} · ` : ''}Toque no capítulo (1–{meta.capitulos}) para abrir{meta.capitulosDisponiveis ? ` · disponível agora: capítulo ${meta.capitulosDisponiveis.join(', ')}` : ''}</p>
               <nav aria-label="Capítulos" className="mt-3 grid max-h-[50vh] grid-cols-5 gap-1.5 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-6">
                 {Array.from({ length: meta.capitulos }, (_, i) => i + 1).map((n) => (
                   <button key={n} type="button" aria-label={meta.capitulosDisponiveis && !meta.capitulosDisponiveis.includes(n) ? `Capítulo ${n}, ainda não disponível` : `Capítulo ${n}`}
@@ -517,10 +533,10 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
         ) : (
           <div className="flex aspect-[16/9] w-full min-w-0 flex-col items-center justify-center gap-1 rounded-2xl bg-[var(--dalet-olive-900)] px-6 text-center">
             <span className="font-dalet-display text-4xl font-semibold text-[var(--dalet-ivory)]">{meta.titulo}</span>
-            <span className="text-sm font-semibold text-[var(--dalet-gold-500)]">Flávio Josefo · {JOSEFO_LIVROS.find((l) => l.numero === livroJosefo)?.rotuloObra ?? 'Antiguidades Judaicas'}, {JOSEFO_LIVROS.find((l) => l.numero === livroJosefo)?.rotulo ?? 'Antiguidades I'}</span>
+            <span className="text-sm font-semibold text-[var(--dalet-gold-500)]">Flávio Josefo · {rotuloObraVisivel(JOSEFO_LIVROS.find((l) => l.numero === livroJosefo))}, {rotuloLivroVisivel(JOSEFO_LIVROS.find((l) => l.numero === livroJosefo)) || 'História dos Hebreus I'}</span>
           </div>
         )}
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--dalet-gold-700)]">Textos antigos · {meta.obra ? `${JOSEFO_LIVROS.find((l) => l.numero === livroJosefo)?.rotulo ?? ''} · ` : ''}{meta.capitulos} capítulos</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--dalet-gold-700)]">Textos antigos · {meta.obra ? `${rotuloLivroVisivel(JOSEFO_LIVROS.find((l) => l.numero === livroJosefo))} · ` : ''}{meta.capitulos} capítulos</p>
         <h2 className="font-dalet-display break-words text-4xl font-semibold leading-tight text-[var(--dalet-olive-950)]">{meta.titulo}</h2>
         <p className="break-words text-base leading-relaxed text-[var(--dalet-ink-muted)]">{meta.chamada}</p>
       </header>
