@@ -74,7 +74,7 @@ export function CentralWorkspace({
       <div
         className={`mx-auto w-full ${
           activeModule.id === 'leitura-biblica'
-            ? `max-w-[1160px] px-4 pt-6 sm:px-6 sm:pt-8 lg:h-full lg:max-w-none lg:px-0 lg:py-0 ${telaLimpaLeitor ? 'flex min-h-full flex-col pb-0 sm:pb-0' : 'pb-24 sm:pb-24'}`
+            ? `max-w-[1160px] px-4 pt-6 sm:px-6 sm:pt-8 lg:h-full lg:max-w-none lg:px-0 lg:py-0 ${telaLimpaLeitor ? 'min-h-full pb-0 sm:pb-0' : 'pb-24 sm:pb-24'}`
             : activeModule.id === 'atlas-biblico'
               ? // Atlas em tela cheia, desenho próprio aprovado:
                 // exceção fundamentada à regra do padrão revista.

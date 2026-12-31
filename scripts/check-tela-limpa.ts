@@ -30,12 +30,12 @@ ok(casca.includes('leitorTelaLimpa') && casca.includes('{!leitorTelaLimpa && (')
   'barra inferior some só no Leitor em tela limpa');
 ok(casca.includes('mobileOpen={mobileMenuOpen && !leitorTelaLimpa}'),
   'menu móvel não abre por cima da tela limpa');
-ok(central.includes('flex min-h-full flex-col pb-0'),
-  'sem tarja inferior: área do Leitor ocupa toda a altura');
-ok(modulo.includes("telaLimpa ? 'min-h-0 flex-1' : 'h-[68dvh]"),
-  'tela dividida em tela limpa cresce até o fim da tela, sem altura fixa');
-ok(modulo.includes("telaLimpa && telaDividida && bibliaEfetiva === 'portugues' ? 'mt-1 flex min-h-0 flex-1 flex-col' : telaLimpa ? 'mt-1'"),
-  'sem divisão, fluxo natural: texto rola na página, sem travar');
+ok(central.includes('min-h-full pb-0') && !central.includes('flex min-h-full flex-col'),
+  'sem tarja e sem cadeia flexível: fluxo natural, texto rola');
+ok(modulo.includes("telaLimpa ? 'h-[calc(100dvh-190px)] min-h-[420px]'"),
+  'tela dividida em tela limpa com altura explícita até o fim da tela');
+ok(!modulo.includes('flex min-h-0 flex-1 flex-col') && modulo.includes("telaLimpa ? 'mt-1' : 'mt-3'"),
+  'sem cadeia flexível de altura: texto rola na página, sem travar');
 ok(modulo.includes('flex-1 overflow-y-auto overscroll-contain'),
   'lado do original na divisão rola por dentro');
 ok((cabecalho.match(/Tela limpa — esconder os menus/g) ?? []).length >= 2,
