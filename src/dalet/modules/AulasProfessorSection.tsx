@@ -4,8 +4,11 @@ import { usePersistedState } from '../core/usePersistedState';
 /**
  * Aulas profissionais com professor animado (hebraico e grego bíblico).
  * Oito aulas (Hebraico 1-4 e Grego 1-4); os dados ficam no servidor e só baixam
- * ao abrir os cursos. Índice das aulas para o usuário escolher (agrupado
- * por idioma, com busca; rola só dentro do painel). Tela fixa sem rolagem da página
+ * ao abrir os cursos. Só o índice ☰ escolhe a aula (agrupado por idioma,
+ * com busca; rola só dentro do painel) — sem balões de aulas no topo, para
+ * a tela não poluir conforme o curso cresce. Ao voltar da tela inteira ou
+ * da tela diminuída à direita, a página retorna sobre a animação/aula, não
+ * para o cabeçalho. Tela fixa sem rolagem da página
  * (a barra de controles rola para os lados no celular, para nenhum símbolo ficar cortado), tela inteira, diminuir
  * encaixando do lado direito e anotações próprias do curso, guardadas
  * neste aparelho por aula. A voz de cada cena é gerada por IA e só baixa ao tocar a cena.
@@ -19,14 +22,14 @@ interface AulaProf {
 }
 
 const CSS = `
-.dalet-prof{font-family:Inter,Arial,sans-serif;background:#101a0d;color:#f4ecd7;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;padding:6px;height:min(72dvh,740px);min-height:470px;border-radius:14px;overflow:hidden}
+.dalet-prof{font-family:Inter,Arial,sans-serif;background:#101a0d;color:#f4ecd7;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;padding:6px;height:min(72dvh,740px);min-height:470px;border-radius:14px;overflow:hidden;scroll-margin-top:6rem}
 .dalet-prof:fullscreen{height:100dvh;min-height:0;border-radius:0}
 .dalet-prof.docked{position:fixed;top:0;right:0;bottom:0;width:min(560px,96vw);height:100dvh;min-height:0;z-index:90;border-radius:14px 0 0 14px}
-.dalet-prof .topbar{display:flex;gap:6px;align-items:stretch}
-.dalet-prof .indexbtn{flex:none;border:1px solid #e7c65a88;background:#2a3d1e;color:#f4ecd7;border-radius:10px;padding:6px 10px;cursor:pointer;font-size:14px;line-height:1.1}
-.dalet-prof .indexbtn small{display:block;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#e7c65a}
+.dalet-prof .topbar{display:flex;gap:6px;align-items:center}
+.dalet-prof .indexbtn{flex:none;border:1px solid #e7c65a88;background:#2a3d1e;color:#f4ecd7;border-radius:10px;padding:6px 12px;cursor:pointer;font-size:16px;line-height:1.1;display:flex;align-items:center;gap:7px}
+.dalet-prof .indexbtn small{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#e7c65a}
 .dalet-prof .indexbtn.on{background:#e9dfc4;color:#1d2b16}
-.dalet-prof .tabs{flex:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;min-width:0}
+.dalet-prof .indexbtn.on small{color:#7a5c14}
 .dalet-prof .index{width:min(340px,44%);flex:none;background:#f7f1de;color:#26301d;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:0}
 .dalet-prof .index h4{margin:0;font-family:Georgia,serif;font-size:17px}
 .dalet-prof .index .busca{border:1px solid #33461f55;border-radius:10px;padding:8px 10px;font-size:14px;background:#fffdf6;color:#26301d;width:100%;box-sizing:border-box}
@@ -40,10 +43,6 @@ const CSS = `
 .dalet-prof .index .item.active small{color:#e7c65a}
 .dalet-prof .index .item.active span{color:#d8cfae}
 .dalet-prof .index .vazio{font-size:14px;color:#4c5a3c;margin:8px 0}
-.dalet-prof .tab{border:1px solid #ffffff2a;background:#1b2b15;color:#f4ecd7;border-radius:10px;padding:6px 8px;text-align:left;cursor:pointer;min-width:0}
-.dalet-prof .tab small{display:block;color:#e7c65a;letter-spacing:.08em;text-transform:uppercase;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dalet-prof .tab strong{display:block;font-family:Georgia,serif;font-size:13px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dalet-prof .tab.active{background:#e9dfc4;color:#1d2b16}
 .dalet-prof .body{display:flex;gap:6px;min-height:0;position:relative}
 .dalet-prof .notes{width:min(320px,42%);flex:none;background:#f7f1de;color:#26301d;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:0}
 .dalet-prof .notes h4{margin:0;font-family:Georgia,serif;font-size:17px}
@@ -90,7 +89,7 @@ const CSS = `
 .dalet-prof .meta{flex:none;font-size:12px;color:#d8cfae;white-space:nowrap}
 .dalet-prof .quiz button{display:block;width:100%;text-align:left;margin:6px 0;padding:8px;border-radius:9px;border:0;cursor:pointer}
 .dalet-prof .correct{background:#dce8c9}.dalet-prof .wrong{background:#f0d2c9}
-@media(max-width:700px){.dalet-prof{height:min(76dvh,680px);min-height:440px}.dalet-prof .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.dalet-prof .tab strong{font-size:11px}.dalet-prof .board{width:66%}.dalet-prof .prof{height:58%;bottom:26%}.dalet-prof .grid{gap:5px}.dalet-prof .cell{padding:6px}.dalet-prof .notes{position:absolute;left:6px;right:6px;bottom:6px;width:auto;height:56%;z-index:5}.dalet-prof .index{position:absolute;left:6px;right:6px;top:6px;bottom:6px;width:auto;z-index:6;box-shadow:0 10px 30px #0008}.dalet-prof .btn{width:36px;height:36px}}
+@media(max-width:700px){.dalet-prof{height:min(76dvh,680px);min-height:440px}.dalet-prof .board{width:66%}.dalet-prof .prof{height:58%;bottom:26%}.dalet-prof .grid{gap:5px}.dalet-prof .cell{padding:6px}.dalet-prof .notes{position:absolute;left:6px;right:6px;bottom:6px;width:auto;height:56%;z-index:5}.dalet-prof .index{position:absolute;left:6px;right:6px;top:6px;bottom:6px;width:auto;z-index:6;box-shadow:0 10px 30px #0008}.dalet-prof .btn{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){.dalet-prof *{animation:none!important;transition:none!important}}
 `;
 
@@ -172,11 +171,34 @@ export function AulasProfessorSection() {
   }, []);
 
   useEffect(() => () => { stop(); musicRef.current?.nodes.forEach((n) => { try { (n as OscillatorNode).stop(); } catch { /* já parado */ } }); }, [stop]);
+
+  // Voltar sobre a animação/aula, nunca para o cabeçalho da página:
+  // ao diminuir à direita a tela sai do fluxo e a rolagem da página
+  // cai no topo; ao sair da tela inteira acontece o mesmo. Espera
+  // dois quadros para o tamanho normal já estar desenhado e rola
+  // até o começo da aula (a margem de rolagem deixa a aula abaixo
+  // da barra fixa do sumário).
+  const voltarParaAnimacao = useCallback(() => {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      rootRef.current?.scrollIntoView({ block: 'start', behavior: 'auto' });
+    }));
+  }, []);
+  const estavaEmTelaInteira = useRef(false);
   useEffect(() => {
-    const onFs = () => setFull(Boolean(document.fullscreenElement));
+    const onFs = () => {
+      const agora = Boolean(document.fullscreenElement);
+      setFull(agora);
+      if (estavaEmTelaInteira.current && !agora) voltarParaAnimacao();
+      estavaEmTelaInteira.current = agora;
+    };
     document.addEventListener('fullscreenchange', onFs);
     return () => document.removeEventListener('fullscreenchange', onFs);
-  }, []);
+  }, [voltarParaAnimacao]);
+  const alternarDiminuir = () => {
+    const restaurar = docked;
+    setDocked(!docked);
+    if (restaurar) voltarParaAnimacao();
+  };
 
   const speak = useCallback((done?: () => void) => {
     const { li: l, si: s, rate: r, aulas: lista } = stateRef.current;
@@ -287,13 +309,6 @@ export function AulasProfessorSection() {
         <button type="button" className={`indexbtn${indexOpen ? ' on' : ''}`} title="Índice das aulas" aria-label="Índice das aulas" aria-expanded={indexOpen} onClick={toggleIndex}>
           ☰<small>Índice</small>
         </button>
-        <nav className="tabs" aria-label="Aulas com professor">
-          {aulas.map((a, i) => (
-            <button key={a.lang + a.num} type="button" className={`tab${i === li ? ' active' : ''}`} onClick={() => choose(i)}>
-              <small>{a.lang} · {a.num}</small><strong>{a.title}</strong>
-            </button>
-          ))}
-        </nav>
       </div>
       <div className="body">
         {indexOpen && (
@@ -384,7 +399,7 @@ export function AulasProfessorSection() {
         <span className="meta">{rate.toFixed(2).replace('.', ',')}×</span>
         <button type="button" className="btn" title="Mais rápido" aria-label="Mais rápido" onClick={() => setRate(Math.min(1.6, +(rate + 0.1).toFixed(2)))}>＋</button>
         <button type="button" className={`btn${notesOpen ? ' on' : ''}`} title="Anotações" aria-label="Anotações" aria-pressed={notesOpen} onClick={() => { const v = !notesOpen; setNotesOpen(v); if (v) setIndexOpen(false); }}>✎</button>
-        <button type="button" className="btn" title={docked ? 'Restaurar' : 'Diminuir à direita'} aria-label={docked ? 'Restaurar' : 'Diminuir à direita'} onClick={() => setDocked(!docked)}>{docked ? '⤢' : '⤡'}</button>
+        <button type="button" className="btn" title={docked ? 'Restaurar' : 'Diminuir à direita'} aria-label={docked ? 'Restaurar' : 'Diminuir à direita'} onClick={alternarDiminuir}>{docked ? '⤢' : '⤡'}</button>
         <button type="button" className="btn" title={full ? 'Sair da tela inteira' : 'Tela inteira'} aria-label={full ? 'Sair da tela inteira' : 'Tela inteira'} onClick={toggleFull}>⛶</button>
         <div className="progress"><i style={{ width: `${((si + 1) / aula.scenes.length) * 100}%` }} /></div>
         <span className="meta">{si + 1}/{aula.scenes.length}</span>

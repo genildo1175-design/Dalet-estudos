@@ -1,7 +1,8 @@
 // Prova das 8 aulas: print sem cortes, voz IA por cena, controles só
 // com símbolos, barra de controles rolando para os lados no celular,
-// índice das aulas para escolha, sem sumário duplicado,
-// curso único substituindo o antigo.
+// só o índice ☰ para escolher a aula (sem balões de aulas no topo),
+// retorno sobre a animação ao sair da tela inteira ou restaurar da
+// direita, sem sumário duplicado, curso único substituindo o antigo.
 import { existsSync, readFileSync, statSync } from 'node:fs';
 const dados = JSON.parse(readFileSync('public/dados/cursos/professor-8-v1.json', 'utf8'));
 const comp = readFileSync('src/dalet/modules/AulasProfessorSection.tsx', 'utf8');
@@ -43,7 +44,13 @@ ok(comp.includes('prefers-reduced-motion'), 'movimento reduzido respeitado');
 ok(cursos.includes('AulasProfessorSection') && !cursos.includes('carregarCurso') && !cursos.includes('hebraico-1-24'), 'curso único, antigo substituído');
 ok(comp.includes('dalet-curso-anotacoes-v1'), 'anotações do curso salvas');
 ok(comp.includes('professor-8-v1.json'), 'componente lê os dados das 8 aulas');
-ok(comp.includes('repeat(8,minmax(0,1fr))'), '8 cards em uma fileira na tela larga');
+ok(!comp.includes('className="tabs"') && !comp.includes('.dalet-prof .tab{') && !comp.includes('repeat(8,minmax(0,1fr))'), 'sem balões/cards de aulas no topo');
+ok((comp.match(/indexbtn/g) ?? []).length >= 2 && comp.includes('onClick={() => choose(i)}'), 'só o índice escolhe a aula, clique abre direto');
+ok(comp.includes('voltarParaAnimacao') && comp.includes("scrollIntoView({ block: 'start', behavior: 'auto' })"), 'retorno rola até o começo da animação/aula');
+ok(comp.includes('scroll-margin-top:6rem'), 'retorno pousa abaixo da barra fixa, sobre a aula');
+ok(comp.includes('estavaEmTelaInteira') && comp.includes('if (estavaEmTelaInteira.current && !agora) voltarParaAnimacao()'), 'sair da tela inteira volta sobre a animação');
+ok(comp.includes('alternarDiminuir') && comp.includes('if (restaurar) voltarParaAnimacao()') && comp.includes('onClick={alternarDiminuir}'), 'restaurar da direita volta sobre a animação');
+ok(!comp.includes('onClick={() => setDocked(!docked)}'), 'diminuir/restaurar passa pela correção de retorno');
 const titulos = dados.aulas.map((a: { lang: string; num: string }) => `${a.lang} ${a.num}`);
 ok(new Set(titulos).size === 8, 'sem aula duplicada');
 console.log(`check-aulas-professor: ${n} verificações verdes`);
