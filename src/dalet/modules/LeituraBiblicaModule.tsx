@@ -3156,7 +3156,7 @@ export default function LeituraBiblicaModule({
   );
   const readerColumn = (bibliaNoPainel: boolean) => (
       <div
-        className={`${telaLimpa ? 'mt-1 flex min-h-0 flex-1 flex-col' : 'mt-3'} w-full space-y-3 ${
+        className={`${telaLimpa && telaDividida && bibliaEfetiva === 'portugues' ? 'mt-1 flex min-h-0 flex-1 flex-col' : telaLimpa ? 'mt-1' : 'mt-3'} w-full space-y-3 ${
           displayPrefs.textWide
             ? 'mx-auto max-w-none px-1.5 sm:px-3 lg:px-4'
             : // Tela dividida (português × original/outra tradução)
@@ -3429,7 +3429,7 @@ export default function LeituraBiblicaModule({
         </label>
       )}
       {telaDividida && (
-        <div className="min-h-0 min-w-0 flex-1 lg:flex-none">
+        <div className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain lg:flex-none lg:overflow-visible">
         {elementoOriginal(false)}
         </div>
       )}
@@ -3493,7 +3493,7 @@ export default function LeituraBiblicaModule({
   );
 
   return (
-    <div className={`-mx-4 -mt-6 sm:mx-0 sm:-mt-8 lg:mx-0 lg:mt-0 lg:flex lg:h-full lg:min-h-0 ${telaLimpa ? 'flex min-h-0 flex-1 flex-col' : ''}`}>
+    <div className={`-mx-4 -mt-6 sm:mx-0 sm:-mt-8 lg:mx-0 lg:mt-0 lg:flex lg:h-full lg:min-h-0 ${telaLimpa && telaDividida && bibliaEfetiva === 'portugues' ? 'flex min-h-0 flex-1 flex-col' : ''}`}>
       {!telaLimpa && (
       <Suspense fallback={<aside aria-hidden="true" className={`relative hidden shrink-0 border-r border-[#0E240B] lg:flex ${displayPrefs.webSidebarCollapsed ? 'w-[64px]' : 'w-[224px]'}`} />}>
       <ReaderWebSidebar
@@ -3557,7 +3557,7 @@ export default function LeituraBiblicaModule({
 
       {/* Respiro superior dentro do bloco fixo, para o texto não vazar por cima do cabeçalho. */}
       <div
-        className={`relative min-w-0 flex-1 lg:pt-0 ${telaLimpa ? 'flex min-h-0 flex-col' : ''} ${
+        className={`relative min-w-0 flex-1 lg:pt-0 ${telaLimpa && telaDividida && bibliaEfetiva === 'portugues' ? 'flex min-h-0 flex-col' : ''} ${
           studyModeEfetivo
             ? // Ambiente de Estudo: respiro esquerdo pequeno; em xl,
               // reserva a faixa da fileira fixa de ferramentas.

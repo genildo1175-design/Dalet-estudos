@@ -34,8 +34,10 @@ ok(central.includes('flex min-h-full flex-col pb-0'),
   'sem tarja inferior: área do Leitor ocupa toda a altura');
 ok(modulo.includes("telaLimpa ? 'min-h-0 flex-1' : 'h-[68dvh]"),
   'tela dividida em tela limpa cresce até o fim da tela, sem altura fixa');
-ok(modulo.includes('mt-1 flex min-h-0 flex-1 flex-col'),
-  'coluna de leitura preenche o espaço dos menus recolhidos');
+ok(modulo.includes("telaLimpa && telaDividida && bibliaEfetiva === 'portugues' ? 'mt-1 flex min-h-0 flex-1 flex-col' : telaLimpa ? 'mt-1'"),
+  'sem divisão, fluxo natural: texto rola na página, sem travar');
+ok(modulo.includes('flex-1 overflow-y-auto overscroll-contain'),
+  'lado do original na divisão rola por dentro');
 ok((cabecalho.match(/Tela limpa — esconder os menus/g) ?? []).length >= 2,
   'botão Tela limpa no computador e no celular');
 ok(modulo.includes('Tela limpa — esconder os menus'),
