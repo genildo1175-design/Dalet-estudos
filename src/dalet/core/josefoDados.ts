@@ -12,11 +12,10 @@
  * onde ele aparece, e ele NÃO entra no catálogo dos
  * comentaristas clássicos (9 autores/604 seções intactos).
  *
- * Cobertura honesta de hoje: Antiguidades, Livros I a X
- * completos (22 + 16 + 15 + 8 + 11 + 14 + 15 + 15 + 14 + 11
- * capítulos, 81 + 76 + 79 + 87 + 98 + 83 + 75 + 85 + 54 + 52
- * seções) em português e inglês, ligados de Gênesis a Daniel.
- * Os demais livros das Antiguidades (XI–XX) e a Guerra Judaica ainda
+ * Cobertura honesta de hoje: Antiguidades, Livros I a XII
+ * completos (160 capítulos, 891 seções) em português e inglês,
+ * ligados de Gênesis a Ester e Daniel.
+ * Os demais livros das Antiguidades (XIII–XX) e a Guerra Judaica ainda
  * não estão no aparelho e a tela declara isso, sem prometer
  * o que falta.
  */
@@ -43,6 +42,10 @@ export const JOSEFO_ARQUIVO_LIVRO09_PT = 'josefo/antiguidades-livro09-pt-v1.json
 export const JOSEFO_ARQUIVO_LIVRO09_EN = 'josefo/antiguidades-livro09-en-v1.json';
 export const JOSEFO_ARQUIVO_LIVRO10_PT = 'josefo/antiguidades-livro10-pt-v1.json';
 export const JOSEFO_ARQUIVO_LIVRO10_EN = 'josefo/antiguidades-livro10-en-v1.json';
+export const JOSEFO_ARQUIVO_LIVRO11_PT = 'josefo/antiguidades-livro11-pt-v1.json';
+export const JOSEFO_ARQUIVO_LIVRO11_EN = 'josefo/antiguidades-livro11-en-v1.json';
+export const JOSEFO_ARQUIVO_LIVRO12_PT = 'josefo/antiguidades-livro12-pt-v1.json';
+export const JOSEFO_ARQUIVO_LIVRO12_EN = 'josefo/antiguidades-livro12-en-v1.json';
 
 /** Livros das Antiguidades já no servidor, um arquivo por
  * livro e idioma; só baixa o livro aberto. */
@@ -57,6 +60,8 @@ export const JOSEFO_LIVROS = [
   { numero: 8, rotulo: 'Livro VIII', capitulos: 15, arquivoPt: JOSEFO_ARQUIVO_LIVRO08_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO08_EN },
   { numero: 9, rotulo: 'Livro IX', capitulos: 14, arquivoPt: JOSEFO_ARQUIVO_LIVRO09_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO09_EN },
   { numero: 10, rotulo: 'Livro X', capitulos: 11, arquivoPt: JOSEFO_ARQUIVO_LIVRO10_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO10_EN },
+  { numero: 11, rotulo: 'Livro XI', capitulos: 8, arquivoPt: JOSEFO_ARQUIVO_LIVRO11_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO11_EN },
+  { numero: 12, rotulo: 'Livro XII', capitulos: 11, arquivoPt: JOSEFO_ARQUIVO_LIVRO12_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO12_EN },
 ] as const;
 
 export function josefoArquivo(idioma: 'pt' | 'en', livroNumero: number): string {
@@ -1526,6 +1531,96 @@ export const JOSEFO_LIGACOES: JosefoLigacao[] = [
   { bookId: 'dan', chapter: 6, verseStart: 25, verseEnd: 28, livroNumero: 10, capitulo: 11, secao: 7, rotulo: 'Antiguidades X.11 §7' },
   { bookId: 'dan', chapter: 8, verseStart: 1, verseEnd: 26, livroNumero: 10, capitulo: 11, secao: 7, rotulo: 'Antiguidades X.11 §7' },
   { bookId: 'dan', chapter: 9, verseStart: 26, verseEnd: 27, livroNumero: 10, capitulo: 11, secao: 7, rotulo: 'Antiguidades X.11 §7' },
+  { bookId: 'esd', chapter: 1, verseStart: 1, verseEnd: 3, livroNumero: 11, capitulo: 1, secao: 1, rotulo: 'Antiguidades XI.1 §1' },
+  { bookId: '2cr', chapter: 36, verseStart: 21, verseEnd: 23, livroNumero: 11, capitulo: 1, secao: 1, rotulo: 'Antiguidades XI.1 §1' },
+  { bookId: 'jer', chapter: 25, verseStart: 11, verseEnd: 12, livroNumero: 11, capitulo: 1, secao: 1, rotulo: 'Antiguidades XI.1 §1' },
+  { bookId: 'jer', chapter: 29, verseStart: 10, verseEnd: 10, livroNumero: 11, capitulo: 1, secao: 1, rotulo: 'Antiguidades XI.1 §1' },
+  { bookId: 'isa', chapter: 44, verseStart: 28, verseEnd: 28, livroNumero: 11, capitulo: 1, secao: 2, rotulo: 'Antiguidades XI.1 §2' },
+  { bookId: 'isa', chapter: 45, verseStart: 1, verseEnd: 4, livroNumero: 11, capitulo: 1, secao: 2, rotulo: 'Antiguidades XI.1 §2' },
+  { bookId: 'esd', chapter: 1, verseStart: 2, verseEnd: 3, livroNumero: 11, capitulo: 1, secao: 2, rotulo: 'Antiguidades XI.1 §2' },
+  { bookId: 'esd', chapter: 1, verseStart: 3, verseEnd: 11, livroNumero: 11, capitulo: 1, secao: 3, rotulo: 'Antiguidades XI.1 §3' },
+  { bookId: 'esd', chapter: 6, verseStart: 3, verseEnd: 5, livroNumero: 11, capitulo: 1, secao: 3, rotulo: 'Antiguidades XI.1 §3' },
+  { bookId: 'esd', chapter: 2, verseStart: 64, verseEnd: 65, livroNumero: 11, capitulo: 1, secao: 3, rotulo: 'Antiguidades XI.1 §3' },
+  { bookId: 'esd', chapter: 4, verseStart: 1, verseEnd: 16, livroNumero: 11, capitulo: 2, secao: 1, rotulo: 'Antiguidades XI.2 §1' },
+  { bookId: 'esd', chapter: 4, verseStart: 17, verseEnd: 24, livroNumero: 11, capitulo: 2, secao: 2, rotulo: 'Antiguidades XI.2 §2' },
+  { bookId: 'esd', chapter: 6, verseStart: 1, verseEnd: 12, livroNumero: 11, capitulo: 3, secao: 8, rotulo: 'Antiguidades XI.3 §8' },
+  { bookId: 'esd', chapter: 3, verseStart: 7, verseEnd: 7, livroNumero: 11, capitulo: 3, secao: 8, rotulo: 'Antiguidades XI.3 §8' },
+  { bookId: 'esd', chapter: 2, verseStart: 1, verseEnd: 2, livroNumero: 11, capitulo: 3, secao: 9, rotulo: 'Antiguidades XI.3 §9' },
+  { bookId: 'nee', chapter: 7, verseStart: 6, verseEnd: 7, livroNumero: 11, capitulo: 3, secao: 9, rotulo: 'Antiguidades XI.3 §9' },
+  { bookId: 'esd', chapter: 2, verseStart: 1, verseEnd: 70, livroNumero: 11, capitulo: 3, secao: 10, rotulo: 'Antiguidades XI.3 §10' },
+  { bookId: 'nee', chapter: 7, verseStart: 6, verseEnd: 73, livroNumero: 11, capitulo: 3, secao: 10, rotulo: 'Antiguidades XI.3 §10' },
+  { bookId: 'esd', chapter: 3, verseStart: 1, verseEnd: 7, livroNumero: 11, capitulo: 4, secao: 1, rotulo: 'Antiguidades XI.4 §1' },
+  { bookId: 'esd', chapter: 3, verseStart: 8, verseEnd: 13, livroNumero: 11, capitulo: 4, secao: 2, rotulo: 'Antiguidades XI.4 §2' },
+  { bookId: 'age', chapter: 2, verseStart: 3, verseEnd: 3, livroNumero: 11, capitulo: 4, secao: 2, rotulo: 'Antiguidades XI.4 §2' },
+  { bookId: 'esd', chapter: 4, verseStart: 1, verseEnd: 3, livroNumero: 11, capitulo: 4, secao: 3, rotulo: 'Antiguidades XI.4 §3' },
+  { bookId: 'esd', chapter: 4, verseStart: 4, verseEnd: 5, livroNumero: 11, capitulo: 4, secao: 4, rotulo: 'Antiguidades XI.4 §4' },
+  { bookId: 'esd', chapter: 5, verseStart: 3, verseEnd: 17, livroNumero: 11, capitulo: 4, secao: 4, rotulo: 'Antiguidades XI.4 §4' },
+  { bookId: 'esd', chapter: 5, verseStart: 1, verseEnd: 2, livroNumero: 11, capitulo: 4, secao: 5, rotulo: 'Antiguidades XI.4 §5' },
+  { bookId: 'age', chapter: 1, verseStart: 12, verseEnd: 15, livroNumero: 11, capitulo: 4, secao: 5, rotulo: 'Antiguidades XI.4 §5' },
+  { bookId: 'zac', chapter: 4, verseStart: 6, verseEnd: 10, livroNumero: 11, capitulo: 4, secao: 5, rotulo: 'Antiguidades XI.4 §5' },
+  { bookId: 'esd', chapter: 6, verseStart: 1, verseEnd: 5, livroNumero: 11, capitulo: 4, secao: 6, rotulo: 'Antiguidades XI.4 §6' },
+  { bookId: '2cr', chapter: 36, verseStart: 22, verseEnd: 23, livroNumero: 11, capitulo: 4, secao: 6, rotulo: 'Antiguidades XI.4 §6' },
+  { bookId: 'esd', chapter: 6, verseStart: 8, verseEnd: 12, livroNumero: 11, capitulo: 4, secao: 6, rotulo: 'Antiguidades XI.4 §6' },
+  { bookId: 'esd', chapter: 6, verseStart: 6, verseEnd: 18, livroNumero: 11, capitulo: 4, secao: 7, rotulo: 'Antiguidades XI.4 §7' },
+  { bookId: 'zac', chapter: 4, verseStart: 8, verseEnd: 10, livroNumero: 11, capitulo: 4, secao: 7, rotulo: 'Antiguidades XI.4 §7' },
+  { bookId: 'esd', chapter: 6, verseStart: 19, verseEnd: 22, livroNumero: 11, capitulo: 4, secao: 8, rotulo: 'Antiguidades XI.4 §8' },
+  { bookId: 'esd', chapter: 6, verseStart: 8, verseEnd: 10, livroNumero: 11, capitulo: 4, secao: 9, rotulo: 'Antiguidades XI.4 §9' },
+  { bookId: 'esd', chapter: 7, verseStart: 1, verseEnd: 26, livroNumero: 11, capitulo: 5, secao: 1, rotulo: 'Antiguidades XI.5 §1' },
+  { bookId: 'esd', chapter: 7, verseStart: 27, verseEnd: 28, livroNumero: 11, capitulo: 5, secao: 2, rotulo: 'Antiguidades XI.5 §2' },
+  { bookId: 'esd', chapter: 8, verseStart: 15, verseEnd: 36, livroNumero: 11, capitulo: 5, secao: 2, rotulo: 'Antiguidades XI.5 §2' },
+  { bookId: 'esd', chapter: 9, verseStart: 1, verseEnd: 15, livroNumero: 11, capitulo: 5, secao: 3, rotulo: 'Antiguidades XI.5 §3' },
+  { bookId: 'esd', chapter: 10, verseStart: 1, verseEnd: 19, livroNumero: 11, capitulo: 5, secao: 4, rotulo: 'Antiguidades XI.5 §4' },
+  { bookId: 'nee', chapter: 8, verseStart: 1, verseEnd: 18, livroNumero: 11, capitulo: 5, secao: 5, rotulo: 'Antiguidades XI.5 §5' },
+  { bookId: 'nee', chapter: 1, verseStart: 1, verseEnd: 11, livroNumero: 11, capitulo: 5, secao: 5, rotulo: 'Antiguidades XI.5 §5' },
+  { bookId: 'nee', chapter: 2, verseStart: 1, verseEnd: 8, livroNumero: 11, capitulo: 5, secao: 5, rotulo: 'Antiguidades XI.5 §5' },
+  { bookId: 'nee', chapter: 2, verseStart: 9, verseEnd: 20, livroNumero: 11, capitulo: 5, secao: 6, rotulo: 'Antiguidades XI.5 §6' },
+  { bookId: 'nee', chapter: 3, verseStart: 1, verseEnd: 32, livroNumero: 11, capitulo: 5, secao: 6, rotulo: 'Antiguidades XI.5 §6' },
+  { bookId: 'nee', chapter: 4, verseStart: 1, verseEnd: 23, livroNumero: 11, capitulo: 5, secao: 7, rotulo: 'Antiguidades XI.5 §7' },
+  { bookId: 'nee', chapter: 6, verseStart: 1, verseEnd: 16, livroNumero: 11, capitulo: 5, secao: 7, rotulo: 'Antiguidades XI.5 §7' },
+  { bookId: 'nee', chapter: 12, verseStart: 27, verseEnd: 43, livroNumero: 11, capitulo: 5, secao: 7, rotulo: 'Antiguidades XI.5 §7' },
+  { bookId: 'nee', chapter: 11, verseStart: 1, verseEnd: 2, livroNumero: 11, capitulo: 5, secao: 7, rotulo: 'Antiguidades XI.5 §7' },
+  { bookId: 'nee', chapter: 12, verseStart: 44, verseEnd: 47, livroNumero: 11, capitulo: 5, secao: 7, rotulo: 'Antiguidades XI.5 §7' },
+  { bookId: 'est', chapter: 1, verseStart: 1, verseEnd: 22, livroNumero: 11, capitulo: 6, secao: 1, rotulo: 'Antiguidades XI.6 §1' },
+  { bookId: 'est', chapter: 2, verseStart: 1, verseEnd: 18, livroNumero: 11, capitulo: 6, secao: 2, rotulo: 'Antiguidades XI.6 §2' },
+  { bookId: 'est', chapter: 4, verseStart: 11, verseEnd: 11, livroNumero: 11, capitulo: 6, secao: 3, rotulo: 'Antiguidades XI.6 §3' },
+  { bookId: 'est', chapter: 2, verseStart: 21, verseEnd: 23, livroNumero: 11, capitulo: 6, secao: 4, rotulo: 'Antiguidades XI.6 §4' },
+  { bookId: 'est', chapter: 3, verseStart: 1, verseEnd: 9, livroNumero: 11, capitulo: 6, secao: 5, rotulo: 'Antiguidades XI.6 §5' },
+  { bookId: 'est', chapter: 3, verseStart: 10, verseEnd: 15, livroNumero: 11, capitulo: 6, secao: 6, rotulo: 'Antiguidades XI.6 §6' },
+  { bookId: 'est', chapter: 4, verseStart: 1, verseEnd: 17, livroNumero: 11, capitulo: 6, secao: 7, rotulo: 'Antiguidades XI.6 §7' },
+  { bookId: 'est', chapter: 4, verseStart: 16, verseEnd: 17, livroNumero: 11, capitulo: 6, secao: 8, rotulo: 'Antiguidades XI.6 §8' },
+  { bookId: 'est', chapter: 5, verseStart: 1, verseEnd: 8, livroNumero: 11, capitulo: 6, secao: 9, rotulo: 'Antiguidades XI.6 §9' },
+  { bookId: 'est', chapter: 5, verseStart: 9, verseEnd: 14, livroNumero: 11, capitulo: 6, secao: 10, rotulo: 'Antiguidades XI.6 §10' },
+  { bookId: 'est', chapter: 6, verseStart: 1, verseEnd: 13, livroNumero: 11, capitulo: 6, secao: 10, rotulo: 'Antiguidades XI.6 §10' },
+  { bookId: 'est', chapter: 6, verseStart: 14, verseEnd: 14, livroNumero: 11, capitulo: 6, secao: 11, rotulo: 'Antiguidades XI.6 §11' },
+  { bookId: 'est', chapter: 7, verseStart: 1, verseEnd: 10, livroNumero: 11, capitulo: 6, secao: 11, rotulo: 'Antiguidades XI.6 §11' },
+  { bookId: 'est', chapter: 8, verseStart: 1, verseEnd: 14, livroNumero: 11, capitulo: 6, secao: 12, rotulo: 'Antiguidades XI.6 §12' },
+  { bookId: 'est', chapter: 8, verseStart: 15, verseEnd: 17, livroNumero: 11, capitulo: 6, secao: 13, rotulo: 'Antiguidades XI.6 §13' },
+  { bookId: 'est', chapter: 9, verseStart: 1, verseEnd: 32, livroNumero: 11, capitulo: 6, secao: 13, rotulo: 'Antiguidades XI.6 §13' },
+  { bookId: 'est', chapter: 10, verseStart: 2, verseEnd: 3, livroNumero: 11, capitulo: 6, secao: 13, rotulo: 'Antiguidades XI.6 §13' },
+  { bookId: 'nee', chapter: 12, verseStart: 10, verseEnd: 11, livroNumero: 11, capitulo: 7, secao: 1, rotulo: 'Antiguidades XI.7 §1' },
+  { bookId: 'nee', chapter: 12, verseStart: 22, verseEnd: 23, livroNumero: 11, capitulo: 7, secao: 1, rotulo: 'Antiguidades XI.7 §1' },
+  { bookId: 'nee', chapter: 12, verseStart: 11, verseEnd: 11, livroNumero: 11, capitulo: 7, secao: 2, rotulo: 'Antiguidades XI.7 §2' },
+  { bookId: 'nee', chapter: 12, verseStart: 22, verseEnd: 22, livroNumero: 11, capitulo: 7, secao: 2, rotulo: 'Antiguidades XI.7 §2' },
+  { bookId: 'nee', chapter: 13, verseStart: 28, verseEnd: 28, livroNumero: 11, capitulo: 7, secao: 2, rotulo: 'Antiguidades XI.7 §2' },
+  { bookId: 'dan', chapter: 8, verseStart: 5, verseEnd: 7, livroNumero: 11, capitulo: 8, secao: 1, rotulo: 'Antiguidades XI.8 §1' },
+  { bookId: 'dan', chapter: 8, verseStart: 21, verseEnd: 21, livroNumero: 11, capitulo: 8, secao: 1, rotulo: 'Antiguidades XI.8 §1' },
+  { bookId: 'dan', chapter: 11, verseStart: 3, verseEnd: 3, livroNumero: 11, capitulo: 8, secao: 1, rotulo: 'Antiguidades XI.8 §1' },
+  { bookId: 'nee', chapter: 13, verseStart: 23, verseEnd: 28, livroNumero: 11, capitulo: 8, secao: 2, rotulo: 'Antiguidades XI.8 §2' },
+  { bookId: 'mal', chapter: 2, verseStart: 11, verseEnd: 12, livroNumero: 11, capitulo: 8, secao: 2, rotulo: 'Antiguidades XI.8 §2' },
+  { bookId: 'zac', chapter: 9, verseStart: 1, verseEnd: 8, livroNumero: 11, capitulo: 8, secao: 3, rotulo: 'Antiguidades XI.8 §3' },
+  { bookId: 'dan', chapter: 8, verseStart: 5, verseEnd: 7, livroNumero: 11, capitulo: 8, secao: 3, rotulo: 'Antiguidades XI.8 §3' },
+  { bookId: 'dan', chapter: 8, verseStart: 5, verseEnd: 7, livroNumero: 11, capitulo: 8, secao: 5, rotulo: 'Antiguidades XI.8 §5' },
+  { bookId: 'dan', chapter: 8, verseStart: 20, verseEnd: 21, livroNumero: 11, capitulo: 8, secao: 5, rotulo: 'Antiguidades XI.8 §5' },
+  { bookId: 'dan', chapter: 11, verseStart: 2, verseEnd: 3, livroNumero: 11, capitulo: 8, secao: 5, rotulo: 'Antiguidades XI.8 §5' },
+  { bookId: 'dan', chapter: 11, verseStart: 32, verseEnd: 32, livroNumero: 12, capitulo: 5, secao: 1, rotulo: 'Antiguidades XII.5 §1' },
+  { bookId: 'dan', chapter: 11, verseStart: 25, verseEnd: 30, livroNumero: 12, capitulo: 5, secao: 2, rotulo: 'Antiguidades XII.5 §2' },
+  { bookId: 'dan', chapter: 11, verseStart: 30, verseEnd: 30, livroNumero: 12, capitulo: 5, secao: 3, rotulo: 'Antiguidades XII.5 §3' },
+  { bookId: 'dan', chapter: 11, verseStart: 31, verseEnd: 35, livroNumero: 12, capitulo: 5, secao: 4, rotulo: 'Antiguidades XII.5 §4' },
+  { bookId: 'dan', chapter: 8, verseStart: 11, verseEnd: 14, livroNumero: 12, capitulo: 5, secao: 4, rotulo: 'Antiguidades XII.5 §4' },
+  { bookId: 'dan', chapter: 12, verseStart: 11, verseEnd: 11, livroNumero: 12, capitulo: 5, secao: 4, rotulo: 'Antiguidades XII.5 §4' },
+  { bookId: 'dan', chapter: 8, verseStart: 13, verseEnd: 14, livroNumero: 12, capitulo: 7, secao: 6, rotulo: 'Antiguidades XII.7 §6' },
+  { bookId: 'dan', chapter: 11, verseStart: 31, verseEnd: 31, livroNumero: 12, capitulo: 7, secao: 6, rotulo: 'Antiguidades XII.7 §6' },
+  { bookId: 'dan', chapter: 12, verseStart: 11, verseEnd: 11, livroNumero: 12, capitulo: 7, secao: 6, rotulo: 'Antiguidades XII.7 §6' },
 ];
 
 /**

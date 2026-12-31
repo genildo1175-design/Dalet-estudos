@@ -33,8 +33,8 @@ import {
  * de progresso vem logo abaixo da manchete, como no Wesley.
  *
  * Josefo (30 dez 2026) entra na mesma vista, sem vista nova:
- * História dos Hebreus (Antiguidades, Livros I a X completos,
- * 141 capítulos) em public/dados/josefo/, em português e
+ * História dos Hebreus (Antiguidades, Livros I a XII completos,
+ * 160 capítulos) em public/dados/josefo/, em português e
  * inglês, ligado de Gênesis a Daniel; os demais livros das
  * Antiguidades e
  * a Guerra Judaica ainda não estão aqui e a chamada declara
@@ -108,13 +108,13 @@ const LIVROS = [
     capitulos: 22,
     fonteEn: 'William Whiston, 1737',
     resumo:
-      'Flávio Josefo conta a história do povo hebreu. Antiguidades Judaicas, Livros I a X completos em português e inglês, da criação a Daniel e ao fim do reino de Judá, ligados de Gênesis a Daniel.',
+      'Flávio Josefo conta a história do povo hebreu. Antiguidades Judaicas, Livros I a XII completos em português e inglês, da criação à morte de Judas Macabeu, ligados de Gênesis a Ester e Daniel.',
     selo: 'Fonte histórica · não faz parte do cânon · Whiston, 1737, domínio público',
     seloLeitura: 'fonte histórica · não faz parte do cânon',
     capitulosDisponiveis: null as readonly number[] | null,
     marcadorSecao: true,
     chamada:
-      'Flávio Josefo, Antiguidades Judaicas, Livros I a X completos — fonte histórica, não faz parte do cânon. Da criação a Daniel e ao fim do reino de Judá, em português e inglês; os demais livros ainda não estão aqui. Fonte: William Whiston, 1737, domínio público.',
+      'Flávio Josefo, Antiguidades Judaicas, Livros I a XII completos — fonte histórica, não faz parte do cânon. Da criação à morte de Judas Macabeu, em português e inglês; os demais livros ainda não estão aqui. Fonte: William Whiston, 1737, domínio público.',
   },
 ] as const;
 
@@ -336,7 +336,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
                 <span className="block space-y-2 p-5">
                   <span className="block break-words font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">{l.titulo}</span>
                   <span className="block break-words text-sm leading-6 text-[var(--dalet-ink)]">{l.resumo}</span>
-                  <span className="block break-words text-xs font-semibold text-[var(--dalet-ink-muted)]">{l.id === 'josefo' ? 'Livros I a X · 141 capítulos' : `${l.capitulos} capítulos`} · {l.selo}</span>
+                  <span className="block break-words text-xs font-semibold text-[var(--dalet-ink-muted)]">{l.id === 'josefo' ? 'Livros I a XII · 160 capítulos' : `${l.capitulos} capítulos`} · {l.selo}</span>
                 </span>
               </button>
             ))}
