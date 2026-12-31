@@ -107,13 +107,13 @@ const LIVROS = [
     capitulos: 22,
     fonteEn: 'William Whiston, 1737',
     resumo:
-      'Flávio Josefo conta a história do povo hebreu. Antiguidades Judaicas, Livros I e II completos em português e inglês, da criação ao êxodo do Egito, ligados a Gênesis 1–50 e Êxodo 1–15.',
+      'Flávio Josefo conta a história do povo hebreu. Antiguidades Judaicas, Livros I a IV completos em português e inglês, da criação à morte de Moisés, ligados de Gênesis a Deuteronômio.',
     selo: 'Fonte histórica · não faz parte do cânon · Whiston, 1737, domínio público',
     seloLeitura: 'fonte histórica · não faz parte do cânon',
     capitulosDisponiveis: null as readonly number[] | null,
     marcadorSecao: true,
     chamada:
-      'Flávio Josefo, Antiguidades Judaicas, Livros I e II completos — fonte histórica, não faz parte do cânon. Da criação ao êxodo do Egito, em português e inglês; os demais livros ainda não estão aqui. Fonte: William Whiston, 1737, domínio público.',
+      'Flávio Josefo, Antiguidades Judaicas, Livros I a IV completos — fonte histórica, não faz parte do cânon. Da criação à morte de Moisés, em português e inglês; os demais livros ainda não estão aqui. Fonte: William Whiston, 1737, domínio público.',
   },
 ] as const;
 
@@ -335,7 +335,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
                 <span className="block space-y-2 p-5">
                   <span className="block break-words font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">{l.titulo}</span>
                   <span className="block break-words text-sm leading-6 text-[var(--dalet-ink)]">{l.resumo}</span>
-                  <span className="block break-words text-xs font-semibold text-[var(--dalet-ink-muted)]">{l.id === 'josefo' ? 'Livros I e II · 38 capítulos' : `${l.capitulos} capítulos`} · {l.selo}</span>
+                  <span className="block break-words text-xs font-semibold text-[var(--dalet-ink-muted)]">{l.id === 'josefo' ? 'Livros I a IV · 61 capítulos' : `${l.capitulos} capítulos`} · {l.selo}</span>
                 </span>
               </button>
             ))}
@@ -438,7 +438,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
                 <button type="button" onClick={() => setSeletorAberto(null)} aria-label="Fechar capítulos"
                   className="min-h-[48px] min-w-[48px] cursor-pointer rounded-full border border-[var(--dalet-border)] text-base font-semibold text-[var(--dalet-ink)]">✕</button>
               </div>
-              <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">{meta.id === 'josefo' ? `${livroJosefo === 2 ? 'Livro II' : 'Livro I'} · ` : ''}Toque no capítulo (1–{meta.capitulos}) para abrir{meta.capitulosDisponiveis ? ` · disponível agora: capítulo ${meta.capitulosDisponiveis.join(', ')}` : ''}</p>
+              <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">{meta.id === 'josefo' ? `${JOSEFO_LIVROS.find((l) => l.numero === livroJosefo)?.rotulo ?? 'Livro I'} · ` : ''}Toque no capítulo (1–{meta.capitulos}) para abrir{meta.capitulosDisponiveis ? ` · disponível agora: capítulo ${meta.capitulosDisponiveis.join(', ')}` : ''}</p>
               <nav aria-label="Capítulos" className="mt-3 grid max-h-[50vh] grid-cols-5 gap-1.5 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-6">
                 {Array.from({ length: meta.capitulos }, (_, i) => i + 1).map((n) => (
                   <button key={n} type="button" aria-label={meta.capitulosDisponiveis && !meta.capitulosDisponiveis.includes(n) ? `Capítulo ${n}, ainda não disponível` : `Capítulo ${n}`}
@@ -461,10 +461,10 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
         ) : (
           <div className="flex aspect-[16/9] w-full min-w-0 flex-col items-center justify-center gap-1 rounded-2xl bg-[var(--dalet-olive-900)] px-6 text-center">
             <span className="font-dalet-display text-4xl font-semibold text-[var(--dalet-ivory)]">{meta.titulo}</span>
-            <span className="text-sm font-semibold text-[var(--dalet-gold-500)]">Flávio Josefo · Antiguidades Judaicas, {livroJosefo === 2 ? 'Livro II' : 'Livro I'}</span>
+            <span className="text-sm font-semibold text-[var(--dalet-gold-500)]">Flávio Josefo · Antiguidades Judaicas, {JOSEFO_LIVROS.find((l) => l.numero === livroJosefo)?.rotulo ?? 'Livro I'}</span>
           </div>
         )}
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--dalet-gold-700)]">Textos antigos · {meta.id === 'josefo' ? `${livroJosefo === 2 ? 'Livro II' : 'Livro I'} · ` : ''}{meta.capitulos} capítulos</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--dalet-gold-700)]">Textos antigos · {meta.id === 'josefo' ? `${JOSEFO_LIVROS.find((l) => l.numero === livroJosefo)?.rotulo ?? 'Livro I'} · ` : ''}{meta.capitulos} capítulos</p>
         <h2 className="font-dalet-display break-words text-4xl font-semibold leading-tight text-[var(--dalet-olive-950)]">{meta.titulo}</h2>
         <p className="break-words text-base leading-relaxed text-[var(--dalet-ink-muted)]">{meta.chamada}</p>
       </header>

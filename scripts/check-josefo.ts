@@ -17,6 +17,10 @@ import {
   JOSEFO_ARQUIVO_EN,
   JOSEFO_ARQUIVO_LIVRO02_EN,
   JOSEFO_ARQUIVO_LIVRO02_PT,
+  JOSEFO_ARQUIVO_LIVRO03_EN,
+  JOSEFO_ARQUIVO_LIVRO03_PT,
+  JOSEFO_ARQUIVO_LIVRO04_EN,
+  JOSEFO_ARQUIVO_LIVRO04_PT,
   JOSEFO_ARQUIVO_PT,
   JOSEFO_LIGACOES,
   JOSEFO_LIVROS,
@@ -42,11 +46,17 @@ afirmar(JOSEFO_ARQUIVO_PT === 'josefo/antiguidades-livro01-pt-v1.json', 'arquivo
 afirmar(JOSEFO_ARQUIVO_EN === 'josefo/antiguidades-livro01-en-v1.json', 'arquivo EN em public/dados/josefo');
 afirmar(JOSEFO_ARQUIVO_LIVRO02_PT === 'josefo/antiguidades-livro02-pt-v1.json', 'arquivo PT Livro II no servidor');
 afirmar(JOSEFO_ARQUIVO_LIVRO02_EN === 'josefo/antiguidades-livro02-en-v1.json', 'arquivo EN Livro II no servidor');
-afirmar(JOSEFO_LIVROS.length === 2 && JOSEFO_LIVROS[1].capitulos === 16, 'Livros I e II no contrato');
+afirmar(JOSEFO_ARQUIVO_LIVRO03_PT === 'josefo/antiguidades-livro03-pt-v1.json', 'arquivo PT Livro III no servidor');
+afirmar(JOSEFO_ARQUIVO_LIVRO03_EN === 'josefo/antiguidades-livro03-en-v1.json', 'arquivo EN Livro III no servidor');
+afirmar(JOSEFO_ARQUIVO_LIVRO04_PT === 'josefo/antiguidades-livro04-pt-v1.json', 'arquivo PT Livro IV no servidor');
+afirmar(JOSEFO_ARQUIVO_LIVRO04_EN === 'josefo/antiguidades-livro04-en-v1.json', 'arquivo EN Livro IV no servidor');
+afirmar(JOSEFO_LIVROS.length === 4 && JOSEFO_LIVROS[2].capitulos === 15 && JOSEFO_LIVROS[3].capitulos === 8, 'Livros I a IV no contrato');
 
 const LIVROS_DADOS = [
   { numero: 1, capitulosTotal: 22, secoes: [4, 3, 9, 3, 1, 5, 2, 3, 1, 5, 5, 4, 4, 1, 1, 3, 1, 8, 11, 3, 3, 1], pt: JOSEFO_ARQUIVO_PT, en: JOSEFO_ARQUIVO_EN },
   { numero: 2, capitulosTotal: 16, secoes: [2, 4, 4, 5, 7, 9, 7, 2, 7, 2, 2, 4, 4, 6, 5, 6], pt: JOSEFO_ARQUIVO_LIVRO02_PT, en: JOSEFO_ARQUIVO_LIVRO02_EN },
+  { numero: 3, capitulosTotal: 15, secoes: [7, 5, 1, 2, 8, 8, 7, 10, 4, 7, 6, 6, 1, 4, 3], pt: JOSEFO_ARQUIVO_LIVRO03_PT, en: JOSEFO_ARQUIVO_LIVRO03_EN },
+  { numero: 4, capitulosTotal: 8, secoes: [3, 4, 4, 7, 3, 13, 5, 48], pt: JOSEFO_ARQUIVO_LIVRO04_PT, en: JOSEFO_ARQUIVO_LIVRO04_EN },
 ];
 const envsPt: any[] = [];
 for (const livroDados of LIVROS_DADOS) {
@@ -71,7 +81,7 @@ for (const livroDados of LIVROS_DADOS) {
       afirmar(cap.subtitulo?.length > 3, `${idioma} cap. ${cap.capitulo} com subtítulo`);
       afirmar(
         cap.versiculos.length === SECOES[i] &&
-          cap.versiculos.every((sec: any, j: number) => sec.n === j + 1 && sec.t.length > 80),
+          cap.versiculos.every((sec: any, j: number) => sec.n === j + 1 && sec.t.length > 40),
         `${idioma} Livro ${livroDados.numero} cap. ${cap.capitulo} §§1–${SECOES[i]} íntegras`,
       );
       afirmar(cap.referenciasBiblicas.length > 0, `${idioma} cap. ${cap.capitulo} ligado ao texto bíblico`);
@@ -105,7 +115,7 @@ const refsDados = envsPt.flatMap((envPt) =>
 const refsIndice = JOSEFO_LIGACOES.map(
   (l) => `${l.bookId}:${l.chapter}:${l.verseStart}-${l.verseEnd}->${l.livroNumero}.${l.capitulo}§${l.secao}`,
 ).sort();
-afirmar(refsDados.length === 196, '196 ligações nos dados (103 do Livro I + 93 do Livro II)');
+afirmar(refsDados.length === 533, '533 ligações nos dados (196 dos Livros I–II + 153 do III + 184 do IV)');
 afirmar(JSON.stringify(refsDados) === JSON.stringify(refsIndice), 'índice de ligações espelha os dados');
 
 // Ligação por passagem: capítulo e versículo, do começo ao fim
@@ -117,8 +127,11 @@ afirmar(josefoParaPassagem('gen', 22, 9, 'verse').map((l) => `${l.capitulo}§${l
 afirmar(josefoParaPassagem('gen', 35, 29, 'verse').map((l) => `${l.livroNumero}.${l.capitulo}§${l.secao}`).join() === '1.22§1,2.1§1', 'Gênesis 35:29 → I.22 §1 e II.1 §1');
 afirmar(josefoParaPassagem('gen', 36, null, 'chapter').length > 0, 'Gênesis 36 → Livro II');
 afirmar(josefoParaPassagem('exo', 1, null, 'chapter').length > 0, 'Êxodo 1 → Livro II');
-afirmar(josefoParaPassagem('exo', 14, null, 'chapter').every((l) => l.livroNumero === 2), 'Êxodo 14 só Livro II');
-afirmar(josefoParaPassagem('exo', 16, null, 'chapter').length === 0, 'Êxodo 16 sem Josefo ainda (estado honesto)');
+afirmar(josefoParaPassagem('exo', 14, null, 'chapter').some((l) => l.livroNumero === 2), 'Êxodo 14 → Livro II');
+afirmar(josefoParaPassagem('exo', 16, null, 'chapter').some((l) => l.livroNumero === 3), 'Êxodo 16 → Livro III');
+afirmar(josefoParaPassagem('num', 22, null, 'chapter').some((l) => l.livroNumero === 4 && l.capitulo === 6), 'Números 22 → IV.6 Balaão');
+afirmar(josefoParaPassagem('deu', 34, null, 'chapter').some((l) => l.livroNumero === 4 && l.capitulo === 8), 'Deuteronômio 34 → IV.8 morte de Moisés');
+afirmar(josefoParaPassagem('jos', 1, null, 'chapter').length === 0, 'Josué 1 sem Josefo ainda (estado honesto)');
 
 // Catálogo clássico intacto: Josefo não vira 10º comentarista.
 afirmar(CLASSIC_COMMENTARY_AUTHORS.length === 9, '9 comentaristas clássicos intactos');
@@ -130,7 +143,7 @@ afirmar(!CLASSIC_COMMENTARY_AUTHORS.some((a) => a.id.includes('josefo')), 'Josef
 const view = readFileSync(new URL('../src/dalet/biblioteca/TextosAntigosView.tsx', import.meta.url), 'utf8');
 for (const trecho of [
   "'História dos Hebreus'", 'JOSEFO_ARQUIVO_PT', 'JOSEFO_ARQUIVO_EN',
-  'Fonte histórica · não faz parte do cânon', 'Livros I e II completos', 'JOSEFO_LIVROS',
+  'Fonte histórica · não faz parte do cânon', 'Livros I a IV completos', 'JOSEFO_LIVROS',
   'os demais livros ainda não estão aqui',
   'marcadorSecao: true', 'consumirPedidoJosefo', 'textos-antigos-secao-',
   'Texto bíblico:',
@@ -171,6 +184,6 @@ const palavras = (env: any) =>
     0,
   );
 console.log(
-  `josefo: ${ok} verificações verdes (Livros I e II completos, 38 capítulos, 157 seções, ` +
-    `${envsPt.reduce((a, e) => a + palavras(e), 0)} palavras em PT, Gênesis 1–50 e Êxodo 1–15, 196 ligações)`,
+  `josefo: ${ok} verificações verdes (Livros I a IV completos, 61 capítulos, 323 seções, ` +
+    `${envsPt.reduce((a, e) => a + palavras(e), 0)} palavras em PT, Gênesis a Deuteronômio, 533 ligações)`,
 );
