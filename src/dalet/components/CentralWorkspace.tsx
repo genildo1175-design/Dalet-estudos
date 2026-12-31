@@ -155,9 +155,13 @@ export function CentralWorkspace({
           botão visível no Leitor para voltar à publicação no
           ponto exato de leitura. */}
       {/* Setas do padrão (último passo + topo): exceções são
-          Leitor, Atlas e Linha do Tempo (desenho próprio) e as
-          revistas que já têm o par flutuante próprio. */}
-      {!['leitura-biblica','atlas-biblico','cronologia-biblica','genealogias-biblicas','calendario-festas','dicionario-nomes','tabernaculo-templo'].includes(activeModule.id) ? (
+          Atlas e Linha do Tempo (desenho próprio) e as revistas
+          que já têm o par flutuante próprio. No Leitor entra só
+          a seta de retorno ao topo, como nas outras páginas
+          (ordem de Genildo, 30 dez 2026), sem o último passo. */}
+      {activeModule.id === 'leitura-biblica' ? (
+        <SetasPadraoDalet />
+      ) : !['atlas-biblico','cronologia-biblica','genealogias-biblicas','calendario-festas','dicionario-nomes','tabernaculo-templo'].includes(activeModule.id) ? (
         <SetasPadraoDalet onUltimoPasso={onGoBack} />
       ) : null}
       <BotaoRetornoRevista

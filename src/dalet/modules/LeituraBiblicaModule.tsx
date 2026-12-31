@@ -16,7 +16,7 @@ import {
   type Dispatch,
   type SetStateAction,
 } from 'react';
-import { DaletIcon } from '../ui';
+import { DaletButton, DaletIcon } from '../ui';
 import { DaletBackArrow } from '../ui/DaletBackArrow';
 import type { VerseAnnotation } from '../components/VerseStudyPanel';
 import type { WordStudyContext } from '../components/WordStudySheet';
@@ -175,11 +175,6 @@ const SentidosPanel = lazy(() =>
 const ReaderChapterCards = lazy(() =>
   import('../components/reader/ReaderChapterCards').then((m) => ({
     default: m.ReaderChapterCards,
-  })),
-);
-const ReaderCadernoCapitulo = lazy(() =>
-  import('../components/reader/ReaderCadernoCapitulo').then((m) => ({
-    default: m.ReaderCadernoCapitulo,
   })),
 );
 // Editor completo do Caderno no lápis do versículo: preguiçoso,
@@ -3415,19 +3410,36 @@ export default function LeituraBiblicaModule({
       </div>
       )}
 
-      {!annotationMode && !loadingChapter && verses.length > 0 && (
-        <Suspense fallback={null}>
-          <ReaderCadernoCapitulo
-            key={`${currentBook.id}:${currentChapter}`}
-            bookId={currentBook.id}
-            bookName={currentBook.name}
-            chapter={currentChapter}
-            carregarLugares={carregarLugaresAtlas}
-            onAbrirLugar={(id) =>
-              onNavigateModule('atlas-biblico', abrirPorId('lugar', id))}
-            onOpenCaderno={() => onNavigateModule('notas-estudo')}
-          />
-        </Suspense>
+      {/* Fim do capítulo (ordem de Genildo, 30 dez 2026): sem a
+          faixa do Caderno no fim do texto — anotar continua no
+          versículo clicado. No português, anterior/próximo já
+          fecham a lista de versículos; no original como leitura
+          principal, o mesmo rodapé fecha aqui. A seta de retorno
+          ao topo é a do padrão das outras páginas (área central). */}
+      {bibliaEfetiva !== 'portugues' && !annotationMode &&
+        !loadingChapter && verses.length > 0 && (
+        <footer className="flex items-center justify-between gap-2 border-t border-[var(--dalet-border)] pt-4">
+          <DaletButton
+            variant="secondary"
+            size="sm"
+            disabled={isAtBeginning}
+            leadingIcon={<DaletIcon name="chevron-left" size={15} />}
+            onClick={handlePreviousChapter}
+          >
+            <span className="sm:hidden">Anterior</span>
+            <span className="hidden sm:inline">Capítulo anterior</span>
+          </DaletButton>
+          <DaletButton
+            variant="primary"
+            size="sm"
+            disabled={isAtEnd}
+            trailingIcon={<DaletIcon name="chevron-right" size={15} />}
+            onClick={handleNextChapter}
+          >
+            <span className="sm:hidden">Próximo</span>
+            <span className="hidden sm:inline">Próximo capítulo</span>
+          </DaletButton>
+        </footer>
       )}
 
       </div>

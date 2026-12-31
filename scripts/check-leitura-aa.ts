@@ -537,7 +537,7 @@ check(
   DEFAULT_READER_DISPLAY_PREFS.twoColumns === false &&
     moduleSource.includes('max-w-[800px] px-4 sm:px-6 lg:px-0') &&
     moduleSource.includes('<ReaderToolsRail') &&
-    moduleSource.includes('<ReaderCadernoCapitulo') &&
+    !moduleSource.includes('ReaderCadernoCapitulo') &&
     verseList.includes('handlePreviousChapter') &&
     verseList.includes('handleNextChapter'),
 );

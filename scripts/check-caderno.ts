@@ -171,8 +171,9 @@ check('editor tem voz com estado honesto, lembrete, anexos e imagem',
   editor.includes('SpeechRecognition') && editor.includes('não está disponível neste aparelho') &&
   editor.includes('lembreteEm') && editor.includes('compartilharComoImagem') &&
   editor.includes('Histórico de versões'));
-check('capítulo do Leitor mostra o caderno ligado e anota sem sair',
-  leitor.includes('ReaderCadernoCapitulo'));
+check('fim do capítulo sem faixa do Caderno; anotar segue no versículo (30 dez 2026)',
+  !leitor.includes('ReaderCadernoCapitulo') &&
+  leitor.includes('ReaderCadernoVersiculo'));
 check('painel do Workspace registrado no catálogo',
   registro.includes("catalogo:caderno"));
 
