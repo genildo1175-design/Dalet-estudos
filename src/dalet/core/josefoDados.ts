@@ -6,22 +6,21 @@
  * do Leitor; nada entra no pacote inicial.
  *
  * Fonte: William Whiston, 1737, domínio público (Project
- * Gutenberg nº 2848). A tradução brasileira da CPAD nunca é
+ * Gutenberg nº 2848; Guerra Judaica, nº 2850). A tradução brasileira da CPAD nunca é
  * copiada nem consultada. Português nosso por IA, com selo.
  * Josefo é fonte histórica, não Escritura: o selo curto vai
  * onde ele aparece, e ele NÃO entra no catálogo dos
  * comentaristas clássicos (9 autores/604 seções intactos).
  *
  * Cobertura honesta de hoje: Antiguidades completas, Livros
- * I a XX (256 capítulos, 1433 seções) em português e inglês,
+ * I a XX (256 capítulos, 1433 seções), e Guerra Judaica,
+ * Livros I e II (55 capítulos, 365 seções), em português e inglês,
  * ligados de Gênesis a Ester, Daniel e aos paralelos diretos
- * do Novo Testamento nos Livros XVII a XX (morte de Herodes,
- * censo de Quirino, Judas, o galileu, Cristo diante de Pilatos,
- * João Batista, morte de Agripa, Teudas, Félix e Drusila,
- * Festo, Berenice e Tiago, irmão de Jesus); os Livros XIII
- * a XVI (hasmoneus e Herodes) não têm paralelo direto no
- * cânon de 66 livros. A Guerra Judaica ainda não está no
- * aparelho e a tela declara isso, sem prometer o que falta.
+ * do Novo Testamento; os demais livros da Guerra Judaica
+ * ainda não estão aqui e a tela declara isso, sem prometer
+ * o que falta. No catálogo, `numero` é a chave interna única
+ * (Antiguidades 1-20, Guerra 21-22 nesta etapa); `livroNumero`
+ * é o número do livro dentro da obra.
  */
 import { carregarDadosServidor } from './dadosServidor';
 
@@ -66,30 +65,38 @@ export const JOSEFO_ARQUIVO_LIVRO19_PT = 'josefo/antiguidades-livro19-pt-v1.json
 export const JOSEFO_ARQUIVO_LIVRO19_EN = 'josefo/antiguidades-livro19-en-v1.json';
 export const JOSEFO_ARQUIVO_LIVRO20_PT = 'josefo/antiguidades-livro20-pt-v1.json';
 export const JOSEFO_ARQUIVO_LIVRO20_EN = 'josefo/antiguidades-livro20-en-v1.json';
+export const JOSEFO_ARQUIVO_GUERRA01_PT = 'josefo/guerra-livro01-pt-v1.json';
+export const JOSEFO_ARQUIVO_GUERRA01_EN = 'josefo/guerra-livro01-en-v1.json';
+export const JOSEFO_ARQUIVO_GUERRA02_PT = 'josefo/guerra-livro02-pt-v1.json';
+export const JOSEFO_ARQUIVO_GUERRA02_EN = 'josefo/guerra-livro02-en-v1.json';
 
-/** Livros das Antiguidades já no servidor, um arquivo por
- * livro e idioma; só baixa o livro aberto. */
+/** Livros de Josefo já no servidor, um arquivo por livro e
+ * idioma; só baixa o livro aberto. `numero` é chave interna
+ * única entre as duas obras; `livroNumero` é o número dentro
+ * da obra (Guerra I e II são 21 e 22 no catálogo). */
 export const JOSEFO_LIVROS = [
-  { numero: 1, rotulo: 'Livro I', capitulos: 22, arquivoPt: JOSEFO_ARQUIVO_PT, arquivoEn: JOSEFO_ARQUIVO_EN },
-  { numero: 2, rotulo: 'Livro II', capitulos: 16, arquivoPt: JOSEFO_ARQUIVO_LIVRO02_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO02_EN },
-  { numero: 3, rotulo: 'Livro III', capitulos: 15, arquivoPt: JOSEFO_ARQUIVO_LIVRO03_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO03_EN },
-  { numero: 4, rotulo: 'Livro IV', capitulos: 8, arquivoPt: JOSEFO_ARQUIVO_LIVRO04_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO04_EN },
-  { numero: 5, rotulo: 'Livro V', capitulos: 11, arquivoPt: JOSEFO_ARQUIVO_LIVRO05_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO05_EN },
-  { numero: 6, rotulo: 'Livro VI', capitulos: 14, arquivoPt: JOSEFO_ARQUIVO_LIVRO06_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO06_EN },
-  { numero: 7, rotulo: 'Livro VII', capitulos: 15, arquivoPt: JOSEFO_ARQUIVO_LIVRO07_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO07_EN },
-  { numero: 8, rotulo: 'Livro VIII', capitulos: 15, arquivoPt: JOSEFO_ARQUIVO_LIVRO08_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO08_EN },
-  { numero: 9, rotulo: 'Livro IX', capitulos: 14, arquivoPt: JOSEFO_ARQUIVO_LIVRO09_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO09_EN },
-  { numero: 10, rotulo: 'Livro X', capitulos: 11, arquivoPt: JOSEFO_ARQUIVO_LIVRO10_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO10_EN },
-  { numero: 11, rotulo: 'Livro XI', capitulos: 8, arquivoPt: JOSEFO_ARQUIVO_LIVRO11_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO11_EN },
-  { numero: 12, rotulo: 'Livro XII', capitulos: 11, arquivoPt: JOSEFO_ARQUIVO_LIVRO12_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO12_EN },
-  { numero: 13, rotulo: 'Livro XIII', capitulos: 16, arquivoPt: JOSEFO_ARQUIVO_LIVRO13_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO13_EN },
-  { numero: 14, rotulo: 'Livro XIV', capitulos: 16, arquivoPt: JOSEFO_ARQUIVO_LIVRO14_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO14_EN },
-  { numero: 15, rotulo: 'Livro XV', capitulos: 11, arquivoPt: JOSEFO_ARQUIVO_LIVRO15_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO15_EN },
-  { numero: 16, rotulo: 'Livro XVI', capitulos: 11, arquivoPt: JOSEFO_ARQUIVO_LIVRO16_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO16_EN },
-  { numero: 17, rotulo: 'Livro XVII', capitulos: 13, arquivoPt: JOSEFO_ARQUIVO_LIVRO17_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO17_EN },
-  { numero: 18, rotulo: 'Livro XVIII', capitulos: 9, arquivoPt: JOSEFO_ARQUIVO_LIVRO18_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO18_EN },
-  { numero: 19, rotulo: 'Livro XIX', capitulos: 9, arquivoPt: JOSEFO_ARQUIVO_LIVRO19_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO19_EN },
-  { numero: 20, rotulo: 'Livro XX', capitulos: 11, arquivoPt: JOSEFO_ARQUIVO_LIVRO20_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO20_EN },
+  { numero: 1, obra: 'antiguidades', livroNumero: 1, rotuloObra: 'Antiguidades Judaicas', rotulo: 'Antiguidades I', capitulos: 22, arquivoPt: JOSEFO_ARQUIVO_PT, arquivoEn: JOSEFO_ARQUIVO_EN },
+  { numero: 2, obra: 'antiguidades', livroNumero: 2, rotuloObra: 'Antiguidades Judaicas', rotulo: 'Antiguidades II', capitulos: 16, arquivoPt: JOSEFO_ARQUIVO_LIVRO02_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO02_EN },
+  { numero: 3, obra: 'antiguidades', livroNumero: 3, rotuloObra: 'Antiguidades Judaicas', rotulo: 'Antiguidades III', capitulos: 15, arquivoPt: JOSEFO_ARQUIVO_LIVRO03_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO03_EN },
+  { numero: 4, obra: 'antiguidades', livroNumero: 4, rotuloObra: 'Antiguidades Judaicas', rotulo: 'Antiguidades IV', capitulos: 8, arquivoPt: JOSEFO_ARQUIVO_LIVRO04_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO04_EN },
+  { numero: 5, obra: 'antiguidades', livroNumero: 5, rotuloObra: 'Antiguidades Judaicas', rotulo: 'Antiguidades V', capitulos: 11, arquivoPt: JOSEFO_ARQUIVO_LIVRO05_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO05_EN },
+  { numero: 6, obra: 'antiguidades', livroNumero: 6, rotuloObra: 'Antiguidades Judaicas', rotulo: 'Antiguidades VI', capitulos: 14, arquivoPt: JOSEFO_ARQUIVO_LIVRO06_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO06_EN },
+  { numero: 7, obra: 'antiguidades', livroNumero: 7, rotuloObra: 'Antiguidades Judaicas', rotulo: 'Antiguidades VII', capitulos: 15, arquivoPt: JOSEFO_ARQUIVO_LIVRO07_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO07_EN },
+  { numero: 8, obra: 'antiguidades', livroNumero: 8, rotuloObra: 'Antiguidades Judaicas', rotulo: 'Antiguidades VIII', capitulos: 15, arquivoPt: JOSEFO_ARQUIVO_LIVRO08_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO08_EN },
+  { numero: 9, obra: 'antiguidades', livroNumero: 9, rotuloObra: 'Antiguidades Judaicas', rotulo: 'Antiguidades IX', capitulos: 14, arquivoPt: JOSEFO_ARQUIVO_LIVRO09_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO09_EN },
+  { numero: 10, obra: 'antiguidades', livroNumero: 10, rotuloObra: 'Antiguidades Judaicas', rotulo: 'Antiguidades X', capitulos: 11, arquivoPt: JOSEFO_ARQUIVO_LIVRO10_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO10_EN },
+  { numero: 11, obra: 'antiguidades', livroNumero: 11, rotuloObra: 'Antiguidades Judaicas', rotulo: 'Antiguidades XI', capitulos: 8, arquivoPt: JOSEFO_ARQUIVO_LIVRO11_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO11_EN },
+  { numero: 12, obra: 'antiguidades', livroNumero: 12, rotuloObra: 'Antiguidades Judaicas', rotulo: 'Antiguidades XII', capitulos: 11, arquivoPt: JOSEFO_ARQUIVO_LIVRO12_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO12_EN },
+  { numero: 13, obra: 'antiguidades', livroNumero: 13, rotuloObra: 'Antiguidades Judaicas', rotulo: 'Antiguidades XIII', capitulos: 16, arquivoPt: JOSEFO_ARQUIVO_LIVRO13_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO13_EN },
+  { numero: 14, obra: 'antiguidades', livroNumero: 14, rotuloObra: 'Antiguidades Judaicas', rotulo: 'Antiguidades XIV', capitulos: 16, arquivoPt: JOSEFO_ARQUIVO_LIVRO14_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO14_EN },
+  { numero: 15, obra: 'antiguidades', livroNumero: 15, rotuloObra: 'Antiguidades Judaicas', rotulo: 'Antiguidades XV', capitulos: 11, arquivoPt: JOSEFO_ARQUIVO_LIVRO15_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO15_EN },
+  { numero: 16, obra: 'antiguidades', livroNumero: 16, rotuloObra: 'Antiguidades Judaicas', rotulo: 'Antiguidades XVI', capitulos: 11, arquivoPt: JOSEFO_ARQUIVO_LIVRO16_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO16_EN },
+  { numero: 17, obra: 'antiguidades', livroNumero: 17, rotuloObra: 'Antiguidades Judaicas', rotulo: 'Antiguidades XVII', capitulos: 13, arquivoPt: JOSEFO_ARQUIVO_LIVRO17_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO17_EN },
+  { numero: 18, obra: 'antiguidades', livroNumero: 18, rotuloObra: 'Antiguidades Judaicas', rotulo: 'Antiguidades XVIII', capitulos: 9, arquivoPt: JOSEFO_ARQUIVO_LIVRO18_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO18_EN },
+  { numero: 19, obra: 'antiguidades', livroNumero: 19, rotuloObra: 'Antiguidades Judaicas', rotulo: 'Antiguidades XIX', capitulos: 9, arquivoPt: JOSEFO_ARQUIVO_LIVRO19_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO19_EN },
+  { numero: 20, obra: 'antiguidades', livroNumero: 20, rotuloObra: 'Antiguidades Judaicas', rotulo: 'Antiguidades XX', capitulos: 11, arquivoPt: JOSEFO_ARQUIVO_LIVRO20_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO20_EN },
+  { numero: 21, obra: 'guerra', livroNumero: 1, rotuloObra: 'Guerra Judaica', rotulo: 'Guerra I', capitulos: 33, arquivoPt: JOSEFO_ARQUIVO_GUERRA01_PT, arquivoEn: JOSEFO_ARQUIVO_GUERRA01_EN },
+  { numero: 22, obra: 'guerra', livroNumero: 2, rotuloObra: 'Guerra Judaica', rotulo: 'Guerra II', capitulos: 22, arquivoPt: JOSEFO_ARQUIVO_GUERRA02_PT, arquivoEn: JOSEFO_ARQUIVO_GUERRA02_EN },
 ] as const;
 
 export function josefoArquivo(idioma: 'pt' | 'en', livroNumero: number): string {
@@ -99,7 +106,7 @@ export function josefoArquivo(idioma: 'pt' | 'en', livroNumero: number): string 
 export const JOSEFO_SELO =
   'Fonte histórica · não faz parte do cânon · tradução gerada por IA · não revisada';
 export const JOSEFO_CREDITO =
-  'Flávio Josefo (séc. I) · Antiguidades Judaicas · a partir de William Whiston, 1737, domínio público';
+  'Flávio Josefo (séc. I) · Antiguidades Judaicas e Guerra Judaica · a partir de William Whiston, 1737, domínio público';
 
 export interface JosefoReferencia {
   bookId: string;
@@ -181,7 +188,8 @@ export interface JosefoLigacao {
   chapter: number;
   verseStart: number;
   verseEnd: number;
-  /** Antiguidades, livro e capítulo de Josefo. */
+  /** Chave interna do livro no catálogo JOSEFO_LIVROS
+   * (Antiguidades 1-20; Guerra I-II = 21-22). */
   livroNumero: number;
   capitulo: number;
   secao: number;
@@ -1690,6 +1698,19 @@ export const JOSEFO_LIGACOES: JosefoLigacao[] = [
   { bookId: 'ato', chapter: 25, verseStart: 1, verseEnd: 12, livroNumero: 20, capitulo: 8, secao: 10, rotulo: 'Antiguidades XX.8 §10' },
   { bookId: 'ato', chapter: 25, verseStart: 1, verseEnd: 12, livroNumero: 20, capitulo: 8, secao: 11, rotulo: 'Antiguidades XX.8 §11' },
   { bookId: 'gal', chapter: 1, verseStart: 19, verseEnd: 19, livroNumero: 20, capitulo: 9, secao: 1, rotulo: 'Antiguidades XX.9 §1' },
+  { bookId: 'dan', chapter: 11, verseStart: 31, verseEnd: 31, livroNumero: 21, capitulo: 1, secao: 1, rotulo: 'Guerra I.1 §1' },
+  { bookId: 'lev', chapter: 25, verseStart: 3, verseEnd: 5, livroNumero: 21, capitulo: 2, secao: 4, rotulo: 'Guerra I.2 §4' },
+  { bookId: 'exo', chapter: 20, verseStart: 4, verseEnd: 5, livroNumero: 21, capitulo: 33, secao: 2, rotulo: 'Guerra I.33 §2' },
+  { bookId: 'mat', chapter: 2, verseStart: 19, verseEnd: 19, livroNumero: 21, capitulo: 33, secao: 8, rotulo: 'Guerra I.33 §8' },
+  { bookId: 'mat', chapter: 2, verseStart: 22, verseEnd: 22, livroNumero: 21, capitulo: 33, secao: 8, rotulo: 'Guerra I.33 §8' },
+  { bookId: 'luc', chapter: 3, verseStart: 1, verseEnd: 1, livroNumero: 21, capitulo: 33, secao: 8, rotulo: 'Guerra I.33 §8' },
+  { bookId: 'luc', chapter: 3, verseStart: 1, verseEnd: 1, livroNumero: 22, capitulo: 6, secao: 3, rotulo: 'Guerra II.6 §3' },
+  { bookId: 'ato', chapter: 5, verseStart: 37, verseEnd: 37, livroNumero: 22, capitulo: 8, secao: 1, rotulo: 'Guerra II.8 §1' },
+  { bookId: 'ato', chapter: 23, verseStart: 8, verseEnd: 8, livroNumero: 22, capitulo: 8, secao: 14, rotulo: 'Guerra II.8 §14' },
+  { bookId: 'luc', chapter: 3, verseStart: 1, verseEnd: 1, livroNumero: 22, capitulo: 9, secao: 1, rotulo: 'Guerra II.9 §1' },
+  { bookId: 'ato', chapter: 12, verseStart: 19, verseEnd: 23, livroNumero: 22, capitulo: 11, secao: 6, rotulo: 'Guerra II.11 §6' },
+  { bookId: 'ato', chapter: 21, verseStart: 38, verseEnd: 38, livroNumero: 22, capitulo: 13, secao: 5, rotulo: 'Guerra II.13 §5' },
+  { bookId: 'ato', chapter: 24, verseStart: 27, verseEnd: 27, livroNumero: 22, capitulo: 14, secao: 1, rotulo: 'Guerra II.14 §1' },
 ];
 
 /**

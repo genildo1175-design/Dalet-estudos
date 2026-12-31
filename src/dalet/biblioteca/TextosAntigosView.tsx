@@ -9,6 +9,7 @@ import { EmptyState, LoadingState } from '../ui';
 import capaEnoque from '../../assets/images/textos-antigos-enoque-v1.webp';
 import capaJasar from '../../assets/images/textos-antigos-jasar-v1.webp';
 import capaJosefo from '../../assets/images/textos-antigos-josefo-v1.webp';
+import capaGuerra from '../../assets/images/textos-antigos-guerra-judaica-v1.svg';
 import {
   JOSEFO_ARQUIVO_EN,
   JOSEFO_ARQUIVO_PT,
@@ -34,12 +35,15 @@ import {
  *
  * Josefo (30 dez 2026) entra na mesma vista, sem vista nova:
  * História dos Hebreus (Antiguidades completas, Livros I a XX,
- * 256 capítulos) em public/dados/josefo/, em português e
- * inglês, ligado de Gênesis a Ester, Daniel e aos paralelos
- * do Novo Testamento; a Guerra Judaica ainda não está aqui
- * e a chamada declara isso. Capa própria (textos-antigos-josefo-v1.webp): Josefo
- * escrevendo, Jerusalém ao fundo — imagem de outro livro não
- * se empresta. O Leitor chega aqui pelo botão "Ler em Josefo"
+ * 256 capítulos, e Guerra Judaica, Livros I e II, 55 capítulos)
+ * em public/dados/josefo/, em português e inglês, ligado de
+ * Gênesis a Ester, Daniel e aos paralelos do Novo Testamento;
+ * os demais livros da Guerra Judaica ainda não estão aqui
+ * e a chamada declara isso. Capas próprias: Antiguidades
+ * (textos-antigos-josefo-v1.webp), Josefo escrevendo, e Guerra
+ * Judaica (textos-antigos-guerra-judaica-v1.svg), Josefo diante
+ * de Jerusalém e do acampamento romano — imagem de outro livro
+ * não se empresta. O Leitor chega aqui pelo botão "Ler em Josefo"
  * do painel Comentários, já na seção exata.
  *
  * Português genérico para os livros: cada um tem o seu
@@ -107,13 +111,13 @@ const LIVROS = [
     capitulos: 22,
     fonteEn: 'William Whiston, 1737',
     resumo:
-      'Flávio Josefo conta a história do povo hebreu. Antiguidades Judaicas completas, Livros I a XX em português e inglês, da criação a Floro, na véspera da guerra com Roma, ligadas de Gênesis a Ester, Daniel e aos paralelos do Novo Testamento.',
+      'Flávio Josefo conta a história do povo hebreu. Antiguidades Judaicas completas, Livros I a XX, e Guerra Judaica, Livros I e II, em português e inglês, da criação a Vespasiano enviado contra os judeus.',
     selo: 'Fonte histórica · não faz parte do cânon · Whiston, 1737, domínio público',
     seloLeitura: 'fonte histórica · não faz parte do cânon',
     capitulosDisponiveis: null as readonly number[] | null,
     marcadorSecao: true,
     chamada:
-      'Flávio Josefo, Antiguidades Judaicas completas, Livros I a XX — fonte histórica, não faz parte do cânon. Da criação a Floro, na véspera da guerra com Roma, em português e inglês; a Guerra Judaica ainda não está aqui. Fonte: William Whiston, 1737, domínio público.',
+      'Flávio Josefo — fonte histórica, não faz parte do cânon. Antiguidades Judaicas completas, Livros I a XX, e Guerra Judaica, Livros I e II, em português e inglês; os demais livros da Guerra Judaica ainda não estão aqui. Fonte: William Whiston, 1737, domínio público.',
   },
 ] as const;
 
@@ -170,8 +174,8 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
   // no Josefo, no capítulo/seção pedidos, uma vez só.
   const [pedidoJosefo] = useState(consumirPedidoJosefo);
   const [aberto, setAberto] = useState<LivroId | null>(pedidoJosefo ? 'josefo' : null);
-  // Josefo tem mais de um livro das Antiguidades no servidor:
-  // o seletor Livro I/II troca o arquivo, sem vista nova.
+  // Josefo tem as duas obras no servidor: o seletor Livros
+  // troca o arquivo (Antiguidades I-XX, Guerra I-II), sem vista nova.
   const [livroJosefo, setLivroJosefo] = useState(pedidoJosefo?.livroNumero ?? 1);
   const [livro, setLivro] = useState<LivroAntigo | null>(null);
   const [capitulo, setCapitulo] = useState(pedidoJosefo?.capitulo ?? 1);
@@ -205,7 +209,11 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
       ...metaBase,
       arquivo: livro.arquivoEn,
       arquivoPt: livro.arquivoPt,
+      capa: livro.obra === 'guerra' ? capaGuerra : metaBase.capa,
       capitulos: livro.capitulos,
+      chamada: livro.obra === 'guerra'
+        ? `Flávio Josefo, Guerra Judaica, ${livro.rotulo.replace('Guerra ', 'Livro ')} — fonte histórica, não faz parte do cânon. Em português e inglês; os demais livros da Guerra Judaica ainda não estão aqui. Fonte: William Whiston, 1737, domínio público.`
+        : metaBase.chamada,
     };
   }, [metaBase, livroJosefo]);
   // Chave de posição/cache: Josefo guarda por livro (I e II
@@ -329,13 +337,13 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
                 ) : (
                   <span className="flex aspect-[16/9] w-full flex-col items-center justify-center gap-1 bg-[var(--dalet-olive-900)] px-6 text-center">
                     <span className="font-dalet-display text-3xl font-semibold text-[var(--dalet-ivory)]">{l.titulo}</span>
-                    <span className="text-sm font-semibold text-[var(--dalet-gold-500)]">Flávio Josefo · Antiguidades Judaicas</span>
+                    <span className="text-sm font-semibold text-[var(--dalet-gold-500)]">Flávio Josefo · Antiguidades e Guerra Judaica</span>
                   </span>
                 )}
                 <span className="block space-y-2 p-5">
                   <span className="block break-words font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">{l.titulo}</span>
                   <span className="block break-words text-sm leading-6 text-[var(--dalet-ink)]">{l.resumo}</span>
-                  <span className="block break-words text-xs font-semibold text-[var(--dalet-ink-muted)]">{l.id === 'josefo' ? 'Livros I a XX · 256 capítulos' : `${l.capitulos} capítulos`} · {l.selo}</span>
+                  <span className="block break-words text-xs font-semibold text-[var(--dalet-ink-muted)]">{l.id === 'josefo' ? 'Antiguidades I a XX · Guerra I e II · 311 capítulos' : `${l.capitulos} capítulos`} · {l.selo}</span>
                 </span>
               </button>
             ))}
@@ -409,7 +417,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
           </button>
           <Tradutor idioma={idioma} trocarIdioma={trocarIdioma} />
           {seletorAberto === 'livros' && meta.id === 'josefo' && (
-            <div id="textos-antigos-grade-livros" role="dialog" aria-label="Livros das Antiguidades"
+            <div id="textos-antigos-grade-livros" role="dialog" aria-label="Livros de Josefo"
               className="absolute left-0 top-full z-20 mt-2 w-full min-w-0 max-w-2xl rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 text-left shadow-lg sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">{meta.titulo}</h2>
@@ -438,7 +446,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
                 <button type="button" onClick={() => setSeletorAberto(null)} aria-label="Fechar capítulos"
                   className="min-h-[48px] min-w-[48px] cursor-pointer rounded-full border border-[var(--dalet-border)] text-base font-semibold text-[var(--dalet-ink)]">✕</button>
               </div>
-              <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">{meta.id === 'josefo' ? `${JOSEFO_LIVROS.find((l) => l.numero === livroJosefo)?.rotulo ?? 'Livro I'} · ` : ''}Toque no capítulo (1–{meta.capitulos}) para abrir{meta.capitulosDisponiveis ? ` · disponível agora: capítulo ${meta.capitulosDisponiveis.join(', ')}` : ''}</p>
+              <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">{meta.id === 'josefo' ? `${JOSEFO_LIVROS.find((l) => l.numero === livroJosefo)?.rotulo ?? 'Antiguidades I'} · ` : ''}Toque no capítulo (1–{meta.capitulos}) para abrir{meta.capitulosDisponiveis ? ` · disponível agora: capítulo ${meta.capitulosDisponiveis.join(', ')}` : ''}</p>
               <nav aria-label="Capítulos" className="mt-3 grid max-h-[50vh] grid-cols-5 gap-1.5 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-6">
                 {Array.from({ length: meta.capitulos }, (_, i) => i + 1).map((n) => (
                   <button key={n} type="button" aria-label={meta.capitulosDisponiveis && !meta.capitulosDisponiveis.includes(n) ? `Capítulo ${n}, ainda não disponível` : `Capítulo ${n}`}
@@ -461,10 +469,10 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
         ) : (
           <div className="flex aspect-[16/9] w-full min-w-0 flex-col items-center justify-center gap-1 rounded-2xl bg-[var(--dalet-olive-900)] px-6 text-center">
             <span className="font-dalet-display text-4xl font-semibold text-[var(--dalet-ivory)]">{meta.titulo}</span>
-            <span className="text-sm font-semibold text-[var(--dalet-gold-500)]">Flávio Josefo · Antiguidades Judaicas, {JOSEFO_LIVROS.find((l) => l.numero === livroJosefo)?.rotulo ?? 'Livro I'}</span>
+            <span className="text-sm font-semibold text-[var(--dalet-gold-500)]">Flávio Josefo · {JOSEFO_LIVROS.find((l) => l.numero === livroJosefo)?.rotuloObra ?? 'Antiguidades Judaicas'}, {JOSEFO_LIVROS.find((l) => l.numero === livroJosefo)?.rotulo ?? 'Antiguidades I'}</span>
           </div>
         )}
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--dalet-gold-700)]">Textos antigos · {meta.id === 'josefo' ? `${JOSEFO_LIVROS.find((l) => l.numero === livroJosefo)?.rotulo ?? 'Livro I'} · ` : ''}{meta.capitulos} capítulos</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--dalet-gold-700)]">Textos antigos · {meta.id === 'josefo' ? `${JOSEFO_LIVROS.find((l) => l.numero === livroJosefo)?.rotulo ?? 'Antiguidades I'} · ` : ''}{meta.capitulos} capítulos</p>
         <h2 className="font-dalet-display break-words text-4xl font-semibold leading-tight text-[var(--dalet-olive-950)]">{meta.titulo}</h2>
         <p className="break-words text-base leading-relaxed text-[var(--dalet-ink-muted)]">{meta.chamada}</p>
       </header>
