@@ -3,7 +3,7 @@ import { usePersistedState } from '../core/usePersistedState';
 
 /**
  * Aulas profissionais com professor animado (hebraico e grego bíblico).
- * Oito aulas (Hebraico 1-4 e Grego 1-4); os dados ficam no servidor e só baixam
+ * Doze aulas (Hebraico 1-6 e Grego 1-6); os dados ficam no servidor e só baixam
  * ao abrir os cursos. Só o índice ☰ escolhe a aula (agrupado por idioma,
  * com busca; rola só dentro do painel) — sem balões de aulas no topo, para
  * a tela não poluir conforme o curso cresce. Ao voltar da tela inteira ou
@@ -156,7 +156,7 @@ export function AulasProfessorSection() {
 
   useEffect(() => {
     let vivo = true;
-    fetch('/dados/cursos/professor-8-v1.json')
+    fetch('/dados/cursos/professor-12-v1.json')
       .then((r) => { if (!r.ok) throw new Error('dados'); return r.json(); })
       .then((d) => { if (vivo) setAulas(d.aulas as AulaProf[]); })
       .catch(() => { if (vivo) setErro(true); });
