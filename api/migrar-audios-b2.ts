@@ -96,7 +96,10 @@ const HASH_VAZIO = createHash('sha256').update('').digest('hex');
 async function cabeca(chaveObjeto: string) {
   const { url, cabecalhos } = assinar('HEAD', chaveObjeto, HASH_VAZIO);
   const r = await fetch(url, { method: 'HEAD', headers: cabecalhos });
-  if (r.status === 404) return null;
+  // S3/B2 responde 403 (não 404) para objeto ausente quando a chave
+  // não tem permissão de listar o bucket; tratar como ausente e deixar
+  // o PUT revelar o erro real, se houver.
+  if (r.status === 404 || r.status === 403) return null;
   if (!r.ok) throw new Error(`HEAD ${chaveObjeto}: HTTP ${r.status}`);
   return {
     bytes: Number(r.headers.get('content-length')),
