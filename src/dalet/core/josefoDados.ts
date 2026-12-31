@@ -12,10 +12,12 @@
  * onde ele aparece, e ele NÃO entra no catálogo dos
  * comentaristas clássicos (9 autores/604 seções intactos).
  *
- * Cobertura honesta de hoje: Antiguidades, Livros I a XII
- * completos (160 capítulos, 891 seções) em português e inglês,
- * ligados de Gênesis a Ester e Daniel.
- * Os demais livros das Antiguidades (XIII–XX) e a Guerra Judaica ainda
+ * Cobertura honesta de hoje: Antiguidades, Livros I a XIV
+ * completos (192 capítulos, 1089 seções) em português e inglês,
+ * ligados de Gênesis a Ester e Daniel; os Livros XIII e XIV
+ * (hasmoneus a Herodes) têm paralelo em 1 Macabeus, fora do
+ * cânon de 66 livros, por isso sem ligação nova no índice.
+ * Os demais livros das Antiguidades (XV–XX) e a Guerra Judaica ainda
  * não estão no aparelho e a tela declara isso, sem prometer
  * o que falta.
  */
@@ -46,6 +48,10 @@ export const JOSEFO_ARQUIVO_LIVRO11_PT = 'josefo/antiguidades-livro11-pt-v1.json
 export const JOSEFO_ARQUIVO_LIVRO11_EN = 'josefo/antiguidades-livro11-en-v1.json';
 export const JOSEFO_ARQUIVO_LIVRO12_PT = 'josefo/antiguidades-livro12-pt-v1.json';
 export const JOSEFO_ARQUIVO_LIVRO12_EN = 'josefo/antiguidades-livro12-en-v1.json';
+export const JOSEFO_ARQUIVO_LIVRO13_PT = 'josefo/antiguidades-livro13-pt-v1.json';
+export const JOSEFO_ARQUIVO_LIVRO13_EN = 'josefo/antiguidades-livro13-en-v1.json';
+export const JOSEFO_ARQUIVO_LIVRO14_PT = 'josefo/antiguidades-livro14-pt-v1.json';
+export const JOSEFO_ARQUIVO_LIVRO14_EN = 'josefo/antiguidades-livro14-en-v1.json';
 
 /** Livros das Antiguidades já no servidor, um arquivo por
  * livro e idioma; só baixa o livro aberto. */
@@ -62,6 +68,8 @@ export const JOSEFO_LIVROS = [
   { numero: 10, rotulo: 'Livro X', capitulos: 11, arquivoPt: JOSEFO_ARQUIVO_LIVRO10_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO10_EN },
   { numero: 11, rotulo: 'Livro XI', capitulos: 8, arquivoPt: JOSEFO_ARQUIVO_LIVRO11_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO11_EN },
   { numero: 12, rotulo: 'Livro XII', capitulos: 11, arquivoPt: JOSEFO_ARQUIVO_LIVRO12_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO12_EN },
+  { numero: 13, rotulo: 'Livro XIII', capitulos: 16, arquivoPt: JOSEFO_ARQUIVO_LIVRO13_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO13_EN },
+  { numero: 14, rotulo: 'Livro XIV', capitulos: 16, arquivoPt: JOSEFO_ARQUIVO_LIVRO14_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO14_EN },
 ] as const;
 
 export function josefoArquivo(idioma: 'pt' | 'en', livroNumero: number): string {
