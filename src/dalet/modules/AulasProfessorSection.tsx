@@ -5,7 +5,8 @@ import { usePersistedState } from '../core/usePersistedState';
  * Aulas profissionais com professor animado (hebraico e grego bíblico).
  * Oito aulas (Hebraico 1-4 e Grego 1-4); os dados ficam no servidor e só baixam
  * ao abrir os cursos. Índice das aulas para o usuário escolher (agrupado
- * por idioma, com busca; rola só dentro do painel). Tela fixa sem rolagem, tela inteira, diminuir
+ * por idioma, com busca; rola só dentro do painel). Tela fixa sem rolagem da página
+ * (a barra de controles rola para os lados no celular, para nenhum símbolo ficar cortado), tela inteira, diminuir
  * encaixando do lado direito e anotações próprias do curso, guardadas
  * neste aparelho por aula. A voz de cada cena é gerada por IA e só baixa ao tocar a cena.
  */
@@ -78,13 +79,15 @@ const CSS = `
 @keyframes daletViseme{from{transform:scaleY(.28)}to{transform:scaleY(1)}}
 .dalet-prof .caption{position:absolute;left:2%;right:2%;bottom:8px;height:23%;background:#101a0df2;border:1px solid #e7c65a55;border-radius:12px;padding:9px 12px;font-size:clamp(13px,1.5vw,17px);line-height:1.32;overflow-y:auto}
 .dalet-prof .caption b{color:#e7c65a}
-.dalet-prof .controls{display:flex;gap:5px;align-items:center;flex-wrap:nowrap;overflow:hidden}
-.dalet-prof .btn{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:#e9dfc4;color:#1d2b16;font-size:16px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.dalet-prof .controls{display:flex;gap:5px;align-items:center;flex-wrap:nowrap;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scrollbar-width:thin;padding:2px 2px 5px}
+.dalet-prof .controls::-webkit-scrollbar{height:4px}
+.dalet-prof .controls::-webkit-scrollbar-thumb{background:#e7c65a66;border-radius:99px}
+.dalet-prof .btn{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:#e9dfc4;color:#1d2b16;font-size:16px;line-height:1;cursor:pointer;display:grid;place-items:center;touch-action:pan-x pan-y}
 .dalet-prof .btn.primary{background:#c9a227;width:46px;height:46px;font-size:18px}
 .dalet-prof .btn.on{background:#7a9a4d;color:#fff}
-.dalet-prof .progress{height:6px;background:#ffffff22;border-radius:99px;overflow:hidden;flex:1;min-width:36px}
+.dalet-prof .progress{height:6px;background:#ffffff22;border-radius:99px;overflow:hidden;flex:1 0 64px;min-width:64px}
 .dalet-prof .progress i{display:block;height:100%;background:#c9a227;transition:width .4s}
-.dalet-prof .meta{font-size:12px;color:#d8cfae;white-space:nowrap}
+.dalet-prof .meta{flex:none;font-size:12px;color:#d8cfae;white-space:nowrap}
 .dalet-prof .quiz button{display:block;width:100%;text-align:left;margin:6px 0;padding:8px;border-radius:9px;border:0;cursor:pointer}
 .dalet-prof .correct{background:#dce8c9}.dalet-prof .wrong{background:#f0d2c9}
 @media(max-width:700px){.dalet-prof{height:min(76dvh,680px);min-height:440px}.dalet-prof .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.dalet-prof .tab strong{font-size:11px}.dalet-prof .board{width:66%}.dalet-prof .prof{height:58%;bottom:26%}.dalet-prof .grid{gap:5px}.dalet-prof .cell{padding:6px}.dalet-prof .notes{position:absolute;left:6px;right:6px;bottom:6px;width:auto;height:56%;z-index:5}.dalet-prof .index{position:absolute;left:6px;right:6px;top:6px;bottom:6px;width:auto;z-index:6;box-shadow:0 10px 30px #0008}.dalet-prof .btn{width:36px;height:36px}}

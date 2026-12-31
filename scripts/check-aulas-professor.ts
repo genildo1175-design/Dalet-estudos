@@ -1,5 +1,6 @@
 // Prova das 8 aulas: print sem cortes, voz IA por cena, controles só
-// com símbolos, índice das aulas para escolha, sem sumário duplicado,
+// com símbolos, barra de controles rolando para os lados no celular,
+// índice das aulas para escolha, sem sumário duplicado,
 // curso único substituindo o antigo.
 import { existsSync, readFileSync, statSync } from 'node:fs';
 const dados = JSON.parse(readFileSync('public/dados/cursos/professor-8-v1.json', 'utf8'));
@@ -33,6 +34,10 @@ for (const rotulo of ['Iniciar', 'Anterior', 'Próxima', 'Automático', 'Música
   ok(!comp.includes(`>${rotulo}</button>`) && !comp.includes(`${rotulo}:`), `controle só símbolo: ${rotulo}`);
 }
 ok(comp.includes('height:min(72dvh,740px)') && comp.includes('bottom:27%') && comp.includes('bottom:25%'), 'quadro e professor sem corte');
+ok(comp.includes('.controls{display:flex;gap:5px;align-items:center;flex-wrap:nowrap;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden'), 'barra de controles rola para os lados, sem cortar símbolo');
+ok(!comp.includes('.controls{display:flex;gap:5px;align-items:center;flex-wrap:nowrap;overflow:hidden}'), 'barra de controles sem overflow escondido');
+ok(comp.includes('-webkit-overflow-scrolling:touch') && comp.includes('touch-action:pan-x pan-y') && comp.includes('overscroll-behavior-x:contain'), 'arraste lateral no celular, sem arrastar a página junto');
+ok(comp.includes('.progress{height:6px') && comp.includes('flex:1 0 64px;min-width:64px') && comp.includes('.meta{flex:none;'), 'progresso e textos não esmagam dentro da barra que rola');
 ok(!comp.includes('drop-shadow'), 'sem sombra pesada na animação');
 ok(comp.includes('prefers-reduced-motion'), 'movimento reduzido respeitado');
 ok(cursos.includes('AulasProfessorSection') && !cursos.includes('carregarCurso') && !cursos.includes('hebraico-1-24'), 'curso único, antigo substituído');
