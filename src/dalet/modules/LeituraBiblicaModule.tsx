@@ -3156,7 +3156,7 @@ export default function LeituraBiblicaModule({
   );
   const readerColumn = (bibliaNoPainel: boolean) => (
       <div
-        className={`${telaLimpa ? 'mt-1' : 'mt-3'} w-full space-y-3 ${
+        className={`${telaLimpa ? 'mt-1 flex min-h-0 flex-1 flex-col' : 'mt-3'} w-full space-y-3 ${
           displayPrefs.textWide
             ? 'mx-auto max-w-none px-1.5 sm:px-3 lg:px-4'
             : // Tela dividida (português × original/outra tradução)
@@ -3326,7 +3326,7 @@ export default function LeituraBiblicaModule({
 
       {!bibliaNoPainel && controlesBibliaLeitura(telaLimpa)}
       {bibliaEfetiva !== 'portugues' ? elementoOriginal(true) : (
-      <div id="dalet-tela-dividida" className={telaDividida ? 'flex h-[68dvh] min-h-[420px] min-w-0 scroll-mt-2 flex-col gap-2 lg:grid lg:h-auto lg:min-h-0 lg:grid-cols-2 lg:gap-4' : undefined}>
+      <div id="dalet-tela-dividida" className={telaDividida ? `flex min-w-0 scroll-mt-2 flex-col gap-2 lg:grid lg:h-auto lg:min-h-0 lg:grid-cols-2 lg:gap-4 ${telaLimpa ? 'min-h-0 flex-1' : 'h-[68dvh] min-h-[420px]'}` : undefined}>
       <div className={telaDividida ? 'min-h-0 min-w-0 overflow-y-auto overscroll-contain rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-3 lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent lg:px-0' : 'min-w-0'} style={telaDividida ? { flex: `0 0 ${alturaPortugues}%` } : undefined}>
       <ReaderVerseList
         annotationMode={annotationMode}
@@ -3493,7 +3493,7 @@ export default function LeituraBiblicaModule({
   );
 
   return (
-    <div className="-mx-4 -mt-6 sm:mx-0 sm:-mt-8 lg:mx-0 lg:mt-0 lg:flex lg:h-full lg:min-h-0">
+    <div className={`-mx-4 -mt-6 sm:mx-0 sm:-mt-8 lg:mx-0 lg:mt-0 lg:flex lg:h-full lg:min-h-0 ${telaLimpa ? 'flex min-h-0 flex-1 flex-col' : ''}`}>
       {!telaLimpa && (
       <Suspense fallback={<aside aria-hidden="true" className={`relative hidden shrink-0 border-r border-[#0E240B] lg:flex ${displayPrefs.webSidebarCollapsed ? 'w-[64px]' : 'w-[224px]'}`} />}>
       <ReaderWebSidebar
@@ -3557,7 +3557,7 @@ export default function LeituraBiblicaModule({
 
       {/* Respiro superior dentro do bloco fixo, para o texto não vazar por cima do cabeçalho. */}
       <div
-        className={`relative min-w-0 flex-1 lg:pt-0 ${
+        className={`relative min-w-0 flex-1 lg:pt-0 ${telaLimpa ? 'flex min-h-0 flex-col' : ''} ${
           studyModeEfetivo
             ? // Ambiente de Estudo: respiro esquerdo pequeno; em xl,
               // reserva a faixa da fileira fixa de ferramentas.
