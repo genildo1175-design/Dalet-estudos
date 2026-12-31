@@ -1,4 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+
+const AulasProfessorSection = lazy(() =>
+  import('./AulasProfessorSection').then((m) => ({ default: m.AulasProfessorSection })),
+);
 import { falarPronuncia, falarTexto, pararVoz } from '../components/pronuncia';
 import { usePersistedState } from '../core/usePersistedState';
 
@@ -397,6 +401,12 @@ export function CursosIdiomasSection() {
 
   return (
     <section id="laboratorio-cursos" className="scroll-mt-24 space-y-5">
+      <div>
+        <h3 className="mb-2 text-xl font-bold">Aulas com professor: hebraico e grego bíblico</h3>
+        <Suspense fallback={<p className="text-sm">Carregando as aulas com professor…</p>}>
+          <AulasProfessorSection />
+        </Suspense>
+      </div>
       <div className="rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 sm:p-6">
         <h3 className="text-xl font-bold">Cursos interativos: do básico ao professor</h3>
         <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">
