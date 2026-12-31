@@ -5,6 +5,8 @@ import { readFileSync } from 'node:fs';
 
 const leitor = readFileSync('src/dalet/modules/LeituraBiblicaModule.tsx', 'utf8');
 const original = readFileSync('src/dalet/components/reader/TelaDivididaOriginal.tsx', 'utf8');
+const area = readFileSync('src/dalet/workspace/WorkspaceArea.tsx', 'utf8');
+const host = readFileSync('src/dalet/workspace/WorkspaceHost.tsx', 'utf8');
 let ok = 0;
 const conferir = (nome: string, cond: boolean) => {
   if (!cond) throw new Error(`FALHOU: ${nome}`);
@@ -39,5 +41,19 @@ conferir('tradução embaixo de cada linha na leitura principal (Aa)',
 conferir('áudio, barrinha e balão seguem no principal',
   original.includes('Ouvir capítulo em') && original.includes('barraVerso(i + 1)') &&
   original.includes('StrongPreviewBalloon'));
+
+conferir('controles na barra do painel, ao lado do seletor Bíblia',
+  leitor.includes('primaryHeaderExtra={controlesBibliaLeitura(true)}') &&
+  area.includes('primaryHeaderExtra={props.primaryHeaderExtra}') &&
+  host.includes('{isPrimary && props.primaryHeaderExtra}'));
+conferir('faixa acima do texto some com o Workspace ligado',
+  leitor.includes('{!bibliaNoPainel && controlesBibliaLeitura(false)}') &&
+  area.includes('props.primary(false)') && area.includes('props.primary(true)'));
+conferir('um grupo só de controles, compacto no painel',
+  (leitor.match(/aria-label="Bíblia de leitura"/g) ?? []).length === 1 &&
+  leitor.includes("compacto ? 'min-h-[40px] px-3 text-xs'"));
+conferir('barra do painel quebra sem rolar de lado',
+  host.includes("isPrimary && props.primaryHeaderExtra ? 'flex-wrap'") &&
+  host.includes('min-w-[130px] flex-[0_1_180px]'));
 
 console.log(`\ncheck-biblia-leitura: ${ok} verificações verdes`);

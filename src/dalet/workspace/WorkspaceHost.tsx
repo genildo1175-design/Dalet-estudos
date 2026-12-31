@@ -115,6 +115,8 @@ export interface WorkspaceHostProps {
   contextLabel: string;
   /** Coluna de leitura atual, sem duplicar. */
   primary: ReactNode;
+  /** Controles da Bíblia de leitura, na barra do painel principal. */
+  primaryHeaderExtra?: ReactNode;
   currentBook: BiblicalBook;
   currentChapter: number;
   contextVerse: ReaderVerse | null;
@@ -491,7 +493,7 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
       workspaceModuleEntry(moduleId).kind === 'leitor';
     const { reference } = effective[slot];
     return (
-      <div className="flex shrink-0 items-center gap-2 border-b border-[var(--dalet-border)] px-3 py-1.5">
+      <div className={`flex shrink-0 items-center gap-2 border-b border-[var(--dalet-border)] px-3 py-1.5 ${isPrimary && props.primaryHeaderExtra ? 'flex-wrap' : ''}`}>
         <label
           htmlFor={`dalet-workspace-module-${slot}`}
           className="shrink-0 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--dalet-gold-700)]"
@@ -503,7 +505,7 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
           aria-label={`Ferramenta do painel ${slot + 1}`}
           value={moduleId}
           onChange={(event) => selectModule(slot, event.target.value)}
-          className="min-h-[40px] min-w-0 flex-1 rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-2 text-sm text-[var(--dalet-ink)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+          className={`min-h-[40px] rounded-lg border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-2 text-sm text-[var(--dalet-ink)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${isPrimary && props.primaryHeaderExtra ? 'min-w-[130px] flex-[0_1_180px]' : 'min-w-0 flex-1'}`}
         >
           {WORKSPACE_MODULE_CATEGORIES.map((category) => {
             const entries = WORKSPACE_ALL_MODULES.filter(
@@ -521,6 +523,7 @@ export function WorkspaceHost(props: WorkspaceHostProps) {
             );
           })}
         </select>
+        {isPrimary && props.primaryHeaderExtra}
         <PanelColorPicker panelId={workspacePanelColorId(moduleId)} />
         {!isPrimary && (
           <WorkspaceSyncControl

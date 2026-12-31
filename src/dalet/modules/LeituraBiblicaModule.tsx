@@ -3092,7 +3092,50 @@ export default function LeituraBiblicaModule({
             }} />
         </Suspense>
   );
-  const readerColumn = (
+  // Bíblia de leitura + Dividir (30 dez 2026): com o Workspace
+  // ligado, estes controles moram na barra do painel principal,
+  // ao lado do seletor "Bíblia", para não ocupar uma faixa acima
+  // do texto. Sem Workspace (celular ou interruptor desligado),
+  // o mesmo grupo aparece na coluna de leitura. Um grupo só,
+  // nunca duplicado na tela.
+  const controlesBibliaLeitura = (compacto: boolean) => (
+    !annotationMode && !loadingChapter && verses.length > 0 ? (
+        <div className={`flex flex-wrap items-center ${compacto ? 'gap-1.5' : 'gap-2'}`} role="group" aria-label="Bíblia de leitura">
+          {!modoSimples && (
+            <>
+              {!compacto && <span className="text-sm font-bold">Bíblia:</span>}
+              {([
+                { id: 'portugues', rotulo: 'Português', disponivel: true, motivo: '' },
+                { id: 'hebraico', rotulo: 'Hebraico', disponivel: currentBook.testament === 'AT', motivo: 'Antigo Testamento' },
+                { id: 'grego', rotulo: 'Grego', disponivel: currentBook.testament === 'NT', motivo: 'Novo Testamento' },
+                { id: 'aramaico', rotulo: 'Aramaico', disponivel: currentBook.testament === 'NT', motivo: 'Novo Testamento (Peshitta)' },
+              ] as const).map((o) => (
+                <button key={o.id} type="button" disabled={!o.disponivel}
+                  aria-pressed={bibliaEfetiva === o.id}
+                  title={o.disponivel ? `Ler a Bíblia em ${o.rotulo.toLowerCase()}` : `${o.rotulo}: ${o.motivo}`}
+                  onClick={() => escolherBibliaLeitura(o.id)}
+                  className={`${compacto ? 'min-h-[40px] px-3 text-xs' : 'min-h-[44px] px-4 text-sm'} rounded-full font-semibold touch-manipulation disabled:cursor-not-allowed disabled:opacity-45 ${bibliaEfetiva === o.id ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)] cursor-pointer' : 'border border-[var(--dalet-border)] bg-[var(--dalet-surface)] cursor-pointer'}`}>
+                  {o.rotulo}
+                </button>
+              ))}
+              {bibliaLeitura !== 'portugues' && bibliaEfetiva !== bibliaLeitura && (
+                <span className={compacto ? 'text-[11px] opacity-75' : 'text-xs opacity-75'}>
+                  {bibliaLeitura === 'hebraico' ? 'Hebraico é do Antigo Testamento; neste livro, grego.' : `${bibliaLeitura === 'grego' ? 'Grego' : 'Aramaico'} é do Novo Testamento; neste livro, hebraico.`}
+                </span>
+              )}
+            </>
+          )}
+          {bibliaEfetiva === 'portugues' && (
+          <button type="button" aria-pressed={telaDividida}
+            onClick={() => { const v = !telaDividida; setTelaDividida(v); try { localStorage.setItem('dalet-tela-dividida-v1', v ? '1' : '0'); } catch { /* segue sem guardar */ } if (v) window.setTimeout(() => document.getElementById('dalet-tela-dividida')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }}
+            className={`${compacto ? 'min-h-[40px] px-3 text-xs' : 'ml-auto min-h-[44px] px-4 text-sm'} rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] font-semibold cursor-pointer touch-manipulation`}>
+            {telaDividida ? 'Fechar divisão' : 'Dividir'}
+          </button>
+          )}
+        </div>
+    ) : null
+  );
+  const readerColumn = (bibliaNoPainel: boolean) => (
       <div
         className={`mt-3 w-full space-y-3 ${
           displayPrefs.textWide
@@ -3260,41 +3303,7 @@ export default function LeituraBiblicaModule({
         </div>
       )}
 
-      {!annotationMode && !loadingChapter && verses.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Bíblia de leitura">
-          {!modoSimples && (
-            <>
-              <span className="text-sm font-bold">Bíblia:</span>
-              {([
-                { id: 'portugues', rotulo: 'Português', disponivel: true, motivo: '' },
-                { id: 'hebraico', rotulo: 'Hebraico', disponivel: currentBook.testament === 'AT', motivo: 'Antigo Testamento' },
-                { id: 'grego', rotulo: 'Grego', disponivel: currentBook.testament === 'NT', motivo: 'Novo Testamento' },
-                { id: 'aramaico', rotulo: 'Aramaico', disponivel: currentBook.testament === 'NT', motivo: 'Novo Testamento (Peshitta)' },
-              ] as const).map((o) => (
-                <button key={o.id} type="button" disabled={!o.disponivel}
-                  aria-pressed={bibliaEfetiva === o.id}
-                  title={o.disponivel ? `Ler a Bíblia em ${o.rotulo.toLowerCase()}` : `${o.rotulo}: ${o.motivo}`}
-                  onClick={() => escolherBibliaLeitura(o.id)}
-                  className={`min-h-[44px] rounded-full px-4 text-sm font-semibold touch-manipulation disabled:cursor-not-allowed disabled:opacity-45 ${bibliaEfetiva === o.id ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)] cursor-pointer' : 'border border-[var(--dalet-border)] bg-[var(--dalet-surface)] cursor-pointer'}`}>
-                  {o.rotulo}
-                </button>
-              ))}
-              {bibliaLeitura !== 'portugues' && bibliaEfetiva !== bibliaLeitura && (
-                <span className="text-xs opacity-75">
-                  {bibliaLeitura === 'hebraico' ? 'Hebraico é do Antigo Testamento; neste livro, grego.' : `${bibliaLeitura === 'grego' ? 'Grego' : 'Aramaico'} é do Novo Testamento; neste livro, hebraico.`}
-                </span>
-              )}
-            </>
-          )}
-          {bibliaEfetiva === 'portugues' && (
-          <button type="button" aria-pressed={telaDividida}
-            onClick={() => { const v = !telaDividida; setTelaDividida(v); try { localStorage.setItem('dalet-tela-dividida-v1', v ? '1' : '0'); } catch { /* segue sem guardar */ } if (v) window.setTimeout(() => document.getElementById('dalet-tela-dividida')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }}
-            className="ml-auto min-h-[44px] rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-4 text-sm font-semibold cursor-pointer touch-manipulation">
-            {telaDividida ? 'Fechar divisão' : 'Dividir'}
-          </button>
-          )}
-        </div>
-      )}
+      {!bibliaNoPainel && controlesBibliaLeitura(false)}
       {bibliaEfetiva !== 'portugues' ? elementoOriginal(true) : (
       <div id="dalet-tela-dividida" className={telaDividida ? 'flex h-[68dvh] min-h-[420px] min-w-0 scroll-mt-2 flex-col gap-2 lg:grid lg:h-auto lg:min-h-0 lg:grid-cols-2 lg:gap-4' : undefined}>
       <div className={telaDividida ? 'min-h-0 min-w-0 overflow-y-auto overscroll-contain rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-3 lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent lg:px-0' : 'min-w-0'} style={telaDividida ? { flex: `0 0 ${alturaPortugues}%` } : undefined}>
@@ -3431,6 +3440,7 @@ export default function LeituraBiblicaModule({
       onConfigChange={setWorkspaceConfig}
       context={panelContext}
       primary={readerColumn}
+      primaryHeaderExtra={controlesBibliaLeitura(true)}
       currentBook={currentBook}
       currentChapter={currentChapter}
       contextVerse={contextVerse}

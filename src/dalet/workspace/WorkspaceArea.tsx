@@ -28,8 +28,11 @@ export interface WorkspaceAreaProps {
   config: WorkspaceConfig;
   onConfigChange: (config: WorkspaceConfig) => void;
   context: PanelContext;
-  /** Coluna de leitura atual, sem cópia. */
-  primary: ReactNode;
+  /** Coluna de leitura atual, sem cópia. Recebe se os controles
+   * da Bíblia já estão na barra do painel (Workspace ligado). */
+  primary: (bibliaNoPainel: boolean) => ReactNode;
+  /** Controles da Bíblia de leitura para a barra do painel principal. */
+  primaryHeaderExtra?: ReactNode;
   currentBook: BiblicalBook;
   currentChapter: number;
   contextVerse: ReaderVerse | null;
@@ -70,7 +73,7 @@ export function WorkspaceArea(props: WorkspaceAreaProps) {
     query.addEventListener('change', update);
     return () => query.removeEventListener('change', update);
   }, []);
-  if (!props.studyMode || !desktop) return <>{props.primary}</>;
+  if (!props.studyMode || !desktop) return <>{props.primary(false)}</>;
   const { currentBook, currentChapter, contextVerse } = props;
   return (
     <Suspense
@@ -92,7 +95,8 @@ export function WorkspaceArea(props: WorkspaceAreaProps) {
             ? `${currentBook.name} ${currentChapter}:${contextVerse.number}`
             : `${currentBook.name} ${currentChapter}`
         }
-        primary={props.primary}
+        primary={props.primary(true)}
+        primaryHeaderExtra={props.primaryHeaderExtra}
         currentBook={currentBook}
         currentChapter={currentChapter}
         contextVerse={contextVerse}
