@@ -26,6 +26,7 @@ import { DaletNavigationMenu } from './DaletNavigationMenu';
 import { WorkspaceHeader } from './WorkspaceHeader';
 import { useRadioLigada } from '../player/useRadioLigada';
 import { useReaderMusic } from '../services/readerMusicService';
+import { useTelaLimpaLeitor } from '../services/telaLimpaLeitor';
 
 // Peças fechadas da casca sob demanda (corte lote 3, 29 dez 2026):
 // painel contextual, música da leitura e miniplayer só baixam
@@ -565,6 +566,12 @@ export function DaletShell() {
   };
 
   const showWorkspaceHeader = activeModuleId !== 'leitura-biblica';
+  // Tela limpa do Leitor (30 dez 2026): no texto bíblico, a barra
+  // inferior e o menu móvel somem; fora do Leitor, tudo volta ao
+  // normal sem apagar a escolha salva.
+  const telaLimpaLeitor = useTelaLimpaLeitor();
+  const leitorTelaLimpa =
+    telaLimpaLeitor && activeModuleId === 'leitura-biblica';
 
   return (
     <div className="dalet-linen-texture flex h-full min-h-0 w-full overflow-hidden bg-[var(--dalet-ivory)] text-[var(--dalet-ink)]">
@@ -577,7 +584,7 @@ export function DaletShell() {
         onSelectSystemModule={(id) => handleNavigateModule(id)}
         collapsed={sidebarCollapsed}
         onToggleCollapse={() => setSidebarCollapsed((prev) => !prev)}
-        mobileOpen={mobileMenuOpen}
+        mobileOpen={mobileMenuOpen && !leitorTelaLimpa}
         onCloseMobile={() => setMobileMenuOpen(false)}
         desktopHidden={activeModuleId === 'leitura-biblica'}
       />
@@ -668,12 +675,14 @@ export function DaletShell() {
         </Suspense>
       )}
 
-      <DaletBottomNav
-        activeModuleId={activeModuleId}
-        activeTabOverride={bottomTabOverride}
-        onSelectHome={handleBottomHome}
-        onSelectTab={handleBottomTab}
-      />
+      {!leitorTelaLimpa && (
+        <DaletBottomNav
+          activeModuleId={activeModuleId}
+          activeTabOverride={bottomTabOverride}
+          onSelectHome={handleBottomHome}
+          onSelectTab={handleBottomTab}
+        />
+      )}
     </div>
   );
 }

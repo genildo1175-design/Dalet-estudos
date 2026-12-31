@@ -47,7 +47,7 @@ conferir('controles na barra do painel, ao lado do seletor Bíblia',
   area.includes('primaryHeaderExtra={props.primaryHeaderExtra}') &&
   host.includes('{isPrimary && props.primaryHeaderExtra}'));
 conferir('faixa acima do texto some com o Workspace ligado',
-  leitor.includes('{!bibliaNoPainel && controlesBibliaLeitura(false)}') &&
+  leitor.includes('{!bibliaNoPainel && controlesBibliaLeitura(telaLimpa)}') &&
   area.includes('props.primary(false)') && area.includes('props.primary(true)'));
 conferir('um grupo só de controles, compacto no painel',
   (leitor.match(/aria-label="Bíblia de leitura"/g) ?? []).length === 1 &&

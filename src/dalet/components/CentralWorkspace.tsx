@@ -14,6 +14,7 @@ import {
 import { DaletIcon } from '../ui/DaletIcons';
 import { LoadingState } from '../ui/LoadingState';
 import { BotaoRetornoRevista, SetasPadraoDalet } from './NavegacaoEditorialRevista';
+import { useTelaLimpaLeitor } from '../services/telaLimpaLeitor';
 
 interface CentralWorkspaceProps {
   activeModule: DaletModuleDefinition;
@@ -59,6 +60,9 @@ export function CentralWorkspace({
   onVoltarInicio,
 }: CentralWorkspaceProps) {
   const ModuleComponent = activeModule.component;
+  // Tela limpa: sem barra inferior, o respiro de baixo do Leitor
+  // encolhe e o texto ganha a altura que era do menu.
+  const telaLimpaLeitor = useTelaLimpaLeitor();
   const convidarEstudo =
     decisaoDestinoNoModo(activeModule, modo) === 'convidar-estudo';
 
@@ -70,7 +74,7 @@ export function CentralWorkspace({
       <div
         className={`mx-auto w-full ${
           activeModule.id === 'leitura-biblica'
-            ? 'max-w-[1160px] px-4 pt-6 pb-24 sm:px-6 sm:pt-8 sm:pb-24 lg:h-full lg:max-w-none lg:px-0 lg:py-0'
+            ? `max-w-[1160px] px-4 pt-6 sm:px-6 sm:pt-8 lg:h-full lg:max-w-none lg:px-0 lg:py-0 ${telaLimpaLeitor ? 'pb-6 sm:pb-6' : 'pb-24 sm:pb-24'}`
             : activeModule.id === 'atlas-biblico'
               ? // Atlas em tela cheia, desenho próprio aprovado:
                 // exceção fundamentada à regra do padrão revista.

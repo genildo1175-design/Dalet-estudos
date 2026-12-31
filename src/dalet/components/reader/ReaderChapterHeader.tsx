@@ -100,6 +100,9 @@ export interface ReaderChapterHeaderProps {
   setTypographyOpen: Dispatch<SetStateAction<boolean>>;
   setVerseScopeOpen: Dispatch<SetStateAction<boolean>>;
   studyMode: boolean;
+  /** Tela limpa (30 dez 2026): faixa fina só com o necessário. */
+  telaLimpa?: boolean;
+  onToggleTelaLimpa?: () => void;
   /** Modo Simples (lote 3): sem interruptor, interlinear nem chave de boca. */
   modoSimples?: boolean;
   setHomeTheme: (theme: DaletHomeTheme) => void;
@@ -156,6 +159,8 @@ export function ReaderChapterHeader({
   setTypographyOpen,
   setVerseScopeOpen,
   studyMode,
+  telaLimpa = false,
+  onToggleTelaLimpa,
   modoSimples = false,
   setHomeTheme,
   toolbarPopoversRef,
@@ -183,6 +188,129 @@ export function ReaderChapterHeader({
       modoSimples={modoSimples}
     />
   );
+
+
+  // Tela limpa (30 dez 2026, pedido de Genildo): some o cabeçalho
+  // inteiro e fica uma faixa fina só com o necessário para ler —
+  // voltar, livro/capítulo, capítulo anterior/próximo, busca,
+  // áudio, Aa e sair da tela limpa. A barra inferior e a lateral
+  // somem na casca/módulo; a divisão e os painéis continuam.
+  if (telaLimpa) {
+    return (
+      <>
+        <div ref={toolbarPopoversRef} className="relative">
+          <section
+            aria-label="Tela limpa — controles necessários da leitura"
+            className="flex min-h-[44px] items-center gap-1"
+          >
+            {onGoBack && <DaletBackArrow onGoBack={onGoBack} dark />}
+            <button
+              type="button"
+              onClick={openBookSelector}
+              aria-label={`Selecionar livro e capítulo — atual: ${currentBook.name} ${currentChapter}`}
+              aria-haspopup="dialog"
+              title="Selecionar livro e capítulo"
+              className="flex min-h-[44px] min-w-0 flex-1 items-center gap-1.5 rounded-md px-1 text-left cursor-pointer touch-manipulation hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+            >
+              <span className="min-w-0 truncate font-dalet-display text-lg font-semibold leading-none text-[var(--dalet-olive-950)]">
+                {currentBook.name}
+              </span>
+              <span className="font-dalet-display text-lg font-semibold leading-none text-[var(--dalet-gold-600)]">
+                {currentChapter}
+              </span>
+              <DaletIcon
+                name="chevron-down"
+                size={16}
+                className="shrink-0 text-[var(--dalet-gold-700)]"
+              />
+            </button>
+            <button
+              type="button"
+              disabled={isAtBeginning}
+              onClick={handlePreviousChapter}
+              aria-label="Capítulo anterior"
+              title="Capítulo anterior"
+              className="inline-flex h-[44px] w-[40px] shrink-0 items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] disabled:opacity-30 disabled:pointer-events-none cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+            >
+              <DaletIcon name="chevron-left" size={20} />
+            </button>
+            <button
+              type="button"
+              disabled={isAtEnd}
+              onClick={handleNextChapter}
+              aria-label="Próximo capítulo"
+              title="Próximo capítulo"
+              className="inline-flex h-[44px] w-[40px] shrink-0 items-center justify-center rounded-full text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] disabled:opacity-30 disabled:pointer-events-none cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+            >
+              <DaletIcon name="chevron-right" size={20} />
+            </button>
+            <button
+              type="button"
+              onClick={onOpenPalavraNaBiblia}
+              aria-expanded={palavraNaBibliaOpen}
+              aria-label={
+                modoSimples
+                  ? 'Buscar referência ou palavra na Bíblia'
+                  : 'Palavra na Bíblia — onde a palavra aparece nos 66 livros'
+              }
+              title={modoSimples ? 'Buscar na Bíblia' : 'Palavra na Bíblia'}
+              className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+            >
+              <DaletIcon name="search" size={20} />
+            </button>
+            <NarrationStatusButton
+              active={audioOpen}
+              status={audioStatus}
+              barVisible={audioBarVisible}
+              onPress={handleToggleAudioFromHeader}
+              showWhenIdle
+              startDisabled={loadingChapter || verses.length === 0}
+              iconSize={20}
+              className="h-[44px] w-[44px] shrink-0"
+            />
+            <button
+              type="button"
+              onClick={() => {
+                setSettingsOpen(false);
+                setTypographyOpen((prev) => !prev);
+              }}
+              aria-expanded={typographyOpen}
+              aria-label="Leitura — tamanho da letra e aparência"
+              title={`Leitura · letra ${fontSizePx}px`}
+              className={`inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full text-[17px] font-serif font-bold leading-none cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                typographyOpen
+                  ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                  : 'text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-ivory)]'
+              }`}
+            >
+              Aa
+            </button>
+            <button
+              type="button"
+              onClick={onToggleTelaLimpa}
+              aria-pressed="true"
+              aria-label="Sair da tela limpa — mostrar os menus"
+              title="Sair da tela limpa"
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full bg-[var(--dalet-olive-900)] px-3 text-sm font-semibold text-[var(--dalet-ivory)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+            >
+              <DaletIcon name="fullscreen" size={16} />
+              <span className="hidden sm:inline">Sair</span>
+            </button>
+          </section>
+          <DaletBottomSheet
+            isOpen={typographyOpen}
+            onClose={() => setTypographyOpen(false)}
+            title="Leitura"
+            ariaLabel="Leitura — tamanho da letra e aparência"
+            panelColorId="leitura-aa"
+            size="md"
+          >
+            {readingSettings}
+          </DaletBottomSheet>
+        </div>
+      </>
+    );
+  }
 
   return (
     <>
@@ -447,6 +575,17 @@ export function ReaderChapterHeader({
               </button>
             </div>
 
+            <button
+              type="button"
+              onClick={onToggleTelaLimpa}
+              aria-pressed={telaLimpa}
+              aria-label="Tela limpa — esconder os menus e ler só o texto"
+              title="Tela limpa"
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-3 text-sm font-semibold text-[var(--dalet-olive-950)] hover:bg-[var(--dalet-ivory)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+            >
+              <DaletIcon name="fullscreen" size={16} />
+              Tela limpa
+            </button>
             {/* Recolher o cabeçalho no computador: dentro da grade,
                 no fim da fileira de ferramentas e no mesmo centro
                 dos vizinhos (17 dez 2026, verificação visual: antes
@@ -685,6 +824,16 @@ export function ReaderChapterHeader({
               }`}
             >
               Aa
+            </button>
+            <button
+              type="button"
+              onClick={onToggleTelaLimpa}
+              aria-pressed={telaLimpa}
+              aria-label="Tela limpa — esconder os menus e ler só o texto"
+              title="Tela limpa"
+              className="inline-flex h-[44px] min-w-0 max-w-[44px] flex-1 items-center justify-center rounded-full text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+            >
+              <DaletIcon name="fullscreen" size={20} />
             </button>
             <button
               type="button"

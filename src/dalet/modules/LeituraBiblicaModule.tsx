@@ -118,6 +118,10 @@ import {
   type ChapterAudioPreferences,
 } from '../services/chapterAudioService';
 import { useDaletHomeTheme } from '../services/homeTheme';
+import {
+  definirTelaLimpaLeitor,
+  useTelaLimpaLeitor,
+} from '../services/telaLimpaLeitor';
 import { setReaderNarrationState } from '../services/readerMusicService';
 import {
   MusicStatusButton,
@@ -577,6 +581,26 @@ export default function LeituraBiblicaModule({
     updateDisplayPrefs({ headerCollapsed: !readerHeaderCollapsed });
   };
   useLayoutEffect(compensarRolagemCabecalho, [readerHeaderCollapsed]);
+  // Tela limpa (30 dez 2026): estado próprio, salvo no aparelho,
+  // sem mexer no cabeçalho recolhido/expandido que o usuário
+  // deixou — sair da tela limpa devolve o cabeçalho como estava.
+  const telaLimpa = useTelaLimpaLeitor();
+  const alternarTelaLimpa = () => {
+    capturarRolagemCabecalho();
+    setTypographyOpen(false);
+    setSettingsOpen(false);
+    setToolsMenuOpen(false);
+    definirTelaLimpaLeitor(!telaLimpa);
+  };
+  useLayoutEffect(compensarRolagemCabecalho, [telaLimpa]);
+  useEffect(() => {
+    if (!telaLimpa) return;
+    const aoTeclar = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') definirTelaLimpaLeitor(false);
+    };
+    window.addEventListener('keydown', aoTeclar);
+    return () => window.removeEventListener('keydown', aoTeclar);
+  }, [telaLimpa]);
 
   const [verses, setVerses] = useState<ReaderVerse[]>([]);
   // De qual livro/capítulo/tradução são os versículos na tela: a
@@ -3132,7 +3156,7 @@ export default function LeituraBiblicaModule({
   );
   const readerColumn = (bibliaNoPainel: boolean) => (
       <div
-        className={`mt-3 w-full space-y-3 ${
+        className={`${telaLimpa ? 'mt-1' : 'mt-3'} w-full space-y-3 ${
           displayPrefs.textWide
             ? 'mx-auto max-w-none px-1.5 sm:px-3 lg:px-4'
             : // Tela dividida (português × original/outra tradução)
@@ -3159,7 +3183,8 @@ export default function LeituraBiblicaModule({
         }
       >
       {/* Cartões do capítulo fora do bloco fixo: rolam com o texto (14 dez 2026); somem só nas anotações. */}
-      {recursos.cartoesTecnicos &&
+      {!telaLimpa &&
+        recursos.cartoesTecnicos &&
         !annotationMode &&
         !loadingChapter &&
         verses.length > 0 && (
@@ -3190,7 +3215,8 @@ export default function LeituraBiblicaModule({
         </div>
       )}
 
-      {recursos.ferramentasAvancadas &&
+      {!telaLimpa &&
+        recursos.ferramentasAvancadas &&
         !readerHeaderCollapsed &&
         !annotationMode &&
         !loadingChapter &&
@@ -3298,7 +3324,7 @@ export default function LeituraBiblicaModule({
         </div>
       )}
 
-      {!bibliaNoPainel && controlesBibliaLeitura(false)}
+      {!bibliaNoPainel && controlesBibliaLeitura(telaLimpa)}
       {bibliaEfetiva !== 'portugues' ? elementoOriginal(true) : (
       <div id="dalet-tela-dividida" className={telaDividida ? 'flex h-[68dvh] min-h-[420px] min-w-0 scroll-mt-2 flex-col gap-2 lg:grid lg:h-auto lg:min-h-0 lg:grid-cols-2 lg:gap-4' : undefined}>
       <div className={telaDividida ? 'min-h-0 min-w-0 overflow-y-auto overscroll-contain rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] px-3 lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent lg:px-0' : 'min-w-0'} style={telaDividida ? { flex: `0 0 ${alturaPortugues}%` } : undefined}>
@@ -3468,6 +3494,7 @@ export default function LeituraBiblicaModule({
 
   return (
     <div className="-mx-4 -mt-6 sm:mx-0 sm:-mt-8 lg:mx-0 lg:mt-0 lg:flex lg:h-full lg:min-h-0">
+      {!telaLimpa && (
       <Suspense fallback={<aside aria-hidden="true" className={`relative hidden shrink-0 border-r border-[#0E240B] lg:flex ${displayPrefs.webSidebarCollapsed ? 'w-[64px]' : 'w-[224px]'}`} />}>
       <ReaderWebSidebar
         collapsed={displayPrefs.webSidebarCollapsed}
@@ -3499,6 +3526,7 @@ export default function LeituraBiblicaModule({
         modoSimples={modoSimples}
       />
       </Suspense>
+      )}
 
       {cadernoVersiculoAlvo && (
         <Suspense fallback={avisoCarregando('Carregando o Caderno…')}>
@@ -3571,7 +3599,7 @@ export default function LeituraBiblicaModule({
                 'border-b border-[var(--dalet-border)] pb-1 pt-1 lg:pb-2 lg:pt-2'
         }`}
       >
-        {readerHeaderCollapsed && !(annotationMode && barraCompacta) && (
+        {!telaLimpa && readerHeaderCollapsed && !(annotationMode && barraCompacta) && (
           // Faixa recolhida na mesma grade: voltar, título,
           // nota/fones e a seta de expandir no fim da fileira,
           // dentro da barra e no mesmo centro (17 dez 2026,
@@ -3611,6 +3639,16 @@ export default function LeituraBiblicaModule({
             />
             <button
               type="button"
+              onClick={alternarTelaLimpa}
+              aria-pressed={telaLimpa}
+              aria-label="Tela limpa — esconder os menus e ler só o texto"
+              title="Tela limpa"
+              className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full text-[var(--dalet-ink-muted)] hover:bg-[var(--dalet-ivory-soft)] hover:text-[var(--dalet-olive-950)] transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+            >
+              <DaletIcon name="fullscreen" size={20} />
+            </button>
+            <button
+              type="button"
               onClick={toggleReaderHeaderCollapsed}
               aria-expanded="false"
               aria-controls="dalet-reader-fixed-header"
@@ -3623,7 +3661,7 @@ export default function LeituraBiblicaModule({
           </div>
         )}
 
-        {!readerHeaderCollapsed && !(annotationMode && barraCompacta) && (
+        {(telaLimpa || !readerHeaderCollapsed) && !(annotationMode && barraCompacta) && (
           <div>
       <ReaderChapterHeader
         annotationMode={annotationMode}
@@ -3675,6 +3713,8 @@ export default function LeituraBiblicaModule({
         setVerseScopeOpen={setVerseScopeOpen}
         setHomeTheme={setHomeTheme}
         studyMode={studyModeEfetivo}
+        telaLimpa={telaLimpa}
+        onToggleTelaLimpa={alternarTelaLimpa}
         modoSimples={modoSimples}
         toolbarPopoversRef={toolbarPopoversRef}
         typographyOpen={typographyOpen}
