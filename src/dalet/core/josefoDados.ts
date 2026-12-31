@@ -12,16 +12,16 @@
  * onde ele aparece, e ele NÃO entra no catálogo dos
  * comentaristas clássicos (9 autores/604 seções intactos).
  *
- * Cobertura honesta de hoje: Antiguidades, Livros I a XVIII
- * completos (236 capítulos, 1334 seções) em português e inglês,
+ * Cobertura honesta de hoje: Antiguidades completas, Livros
+ * I a XX (256 capítulos, 1433 seções) em português e inglês,
  * ligados de Gênesis a Ester, Daniel e aos paralelos diretos
- * do Novo Testamento nos Livros XVII e XVIII (morte de Herodes,
- * censo de Quirino, Judas, o galileu, Cristo diante de Pilatos
- * e João Batista); os Livros XIII a XVI (hasmoneus e Herodes)
- * não têm paralelo direto no cânon de 66 livros.
- * Os demais livros das Antiguidades (XIX–XX) e a Guerra Judaica ainda
- * não estão no aparelho e a tela declara isso, sem prometer
- * o que falta.
+ * do Novo Testamento nos Livros XVII a XX (morte de Herodes,
+ * censo de Quirino, Judas, o galileu, Cristo diante de Pilatos,
+ * João Batista, morte de Agripa, Teudas, Félix e Drusila,
+ * Festo, Berenice e Tiago, irmão de Jesus); os Livros XIII
+ * a XVI (hasmoneus e Herodes) não têm paralelo direto no
+ * cânon de 66 livros. A Guerra Judaica ainda não está no
+ * aparelho e a tela declara isso, sem prometer o que falta.
  */
 import { carregarDadosServidor } from './dadosServidor';
 
@@ -62,6 +62,10 @@ export const JOSEFO_ARQUIVO_LIVRO17_PT = 'josefo/antiguidades-livro17-pt-v1.json
 export const JOSEFO_ARQUIVO_LIVRO17_EN = 'josefo/antiguidades-livro17-en-v1.json';
 export const JOSEFO_ARQUIVO_LIVRO18_PT = 'josefo/antiguidades-livro18-pt-v1.json';
 export const JOSEFO_ARQUIVO_LIVRO18_EN = 'josefo/antiguidades-livro18-en-v1.json';
+export const JOSEFO_ARQUIVO_LIVRO19_PT = 'josefo/antiguidades-livro19-pt-v1.json';
+export const JOSEFO_ARQUIVO_LIVRO19_EN = 'josefo/antiguidades-livro19-en-v1.json';
+export const JOSEFO_ARQUIVO_LIVRO20_PT = 'josefo/antiguidades-livro20-pt-v1.json';
+export const JOSEFO_ARQUIVO_LIVRO20_EN = 'josefo/antiguidades-livro20-en-v1.json';
 
 /** Livros das Antiguidades já no servidor, um arquivo por
  * livro e idioma; só baixa o livro aberto. */
@@ -84,6 +88,8 @@ export const JOSEFO_LIVROS = [
   { numero: 16, rotulo: 'Livro XVI', capitulos: 11, arquivoPt: JOSEFO_ARQUIVO_LIVRO16_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO16_EN },
   { numero: 17, rotulo: 'Livro XVII', capitulos: 13, arquivoPt: JOSEFO_ARQUIVO_LIVRO17_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO17_EN },
   { numero: 18, rotulo: 'Livro XVIII', capitulos: 9, arquivoPt: JOSEFO_ARQUIVO_LIVRO18_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO18_EN },
+  { numero: 19, rotulo: 'Livro XIX', capitulos: 9, arquivoPt: JOSEFO_ARQUIVO_LIVRO19_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO19_EN },
+  { numero: 20, rotulo: 'Livro XX', capitulos: 11, arquivoPt: JOSEFO_ARQUIVO_LIVRO20_PT, arquivoEn: JOSEFO_ARQUIVO_LIVRO20_EN },
 ] as const;
 
 export function josefoArquivo(idioma: 'pt' | 'en', livroNumero: number): string {
@@ -1657,6 +1663,33 @@ export const JOSEFO_LIGACOES: JosefoLigacao[] = [
   { bookId: 'mat', chapter: 14, verseStart: 3, verseEnd: 12, livroNumero: 18, capitulo: 5, secao: 2, rotulo: 'Antiguidades XVIII.5 §2' },
   { bookId: 'mar', chapter: 6, verseStart: 17, verseEnd: 29, livroNumero: 18, capitulo: 5, secao: 2, rotulo: 'Antiguidades XVIII.5 §2' },
   { bookId: 'luc', chapter: 3, verseStart: 19, verseEnd: 20, livroNumero: 18, capitulo: 5, secao: 2, rotulo: 'Antiguidades XVIII.5 §2' },
+  { bookId: 'ato', chapter: 12, verseStart: 20, verseEnd: 23, livroNumero: 19, capitulo: 8, secao: 2, rotulo: 'Antiguidades XIX.8 §2' },
+  { bookId: 'ato', chapter: 11, verseStart: 28, verseEnd: 30, livroNumero: 20, capitulo: 2, secao: 5, rotulo: 'Antiguidades XX.2 §5' },
+  { bookId: 'ato', chapter: 5, verseStart: 36, verseEnd: 36, livroNumero: 20, capitulo: 5, secao: 1, rotulo: 'Antiguidades XX.5 §1' },
+  { bookId: 'ato', chapter: 5, verseStart: 37, verseEnd: 37, livroNumero: 20, capitulo: 5, secao: 2, rotulo: 'Antiguidades XX.5 §2' },
+  { bookId: 'ato', chapter: 24, verseStart: 24, verseEnd: 27, livroNumero: 20, capitulo: 7, secao: 1, rotulo: 'Antiguidades XX.7 §1' },
+  { bookId: 'ato', chapter: 25, verseStart: 13, verseEnd: 13, livroNumero: 20, capitulo: 7, secao: 1, rotulo: 'Antiguidades XX.7 §1' },
+  { bookId: 'ato', chapter: 25, verseStart: 23, verseEnd: 23, livroNumero: 20, capitulo: 7, secao: 1, rotulo: 'Antiguidades XX.7 §1' },
+  { bookId: 'ato', chapter: 26, verseStart: 30, verseEnd: 30, livroNumero: 20, capitulo: 7, secao: 1, rotulo: 'Antiguidades XX.7 §1' },
+  { bookId: 'ato', chapter: 24, verseStart: 24, verseEnd: 27, livroNumero: 20, capitulo: 7, secao: 2, rotulo: 'Antiguidades XX.7 §2' },
+  { bookId: 'ato', chapter: 25, verseStart: 13, verseEnd: 13, livroNumero: 20, capitulo: 7, secao: 2, rotulo: 'Antiguidades XX.7 §2' },
+  { bookId: 'ato', chapter: 25, verseStart: 23, verseEnd: 23, livroNumero: 20, capitulo: 7, secao: 2, rotulo: 'Antiguidades XX.7 §2' },
+  { bookId: 'ato', chapter: 26, verseStart: 30, verseEnd: 30, livroNumero: 20, capitulo: 7, secao: 2, rotulo: 'Antiguidades XX.7 §2' },
+  { bookId: 'ato', chapter: 25, verseStart: 13, verseEnd: 13, livroNumero: 20, capitulo: 7, secao: 3, rotulo: 'Antiguidades XX.7 §3' },
+  { bookId: 'ato', chapter: 25, verseStart: 23, verseEnd: 23, livroNumero: 20, capitulo: 7, secao: 3, rotulo: 'Antiguidades XX.7 §3' },
+  { bookId: 'ato', chapter: 26, verseStart: 30, verseEnd: 30, livroNumero: 20, capitulo: 7, secao: 3, rotulo: 'Antiguidades XX.7 §3' },
+  { bookId: 'ato', chapter: 25, verseStart: 13, verseEnd: 13, livroNumero: 20, capitulo: 8, secao: 4, rotulo: 'Antiguidades XX.8 §4' },
+  { bookId: 'ato', chapter: 25, verseStart: 23, verseEnd: 23, livroNumero: 20, capitulo: 8, secao: 4, rotulo: 'Antiguidades XX.8 §4' },
+  { bookId: 'ato', chapter: 26, verseStart: 30, verseEnd: 30, livroNumero: 20, capitulo: 8, secao: 4, rotulo: 'Antiguidades XX.8 §4' },
+  { bookId: 'ato', chapter: 24, verseStart: 24, verseEnd: 27, livroNumero: 20, capitulo: 8, secao: 5, rotulo: 'Antiguidades XX.8 §5' },
+  { bookId: 'ato', chapter: 21, verseStart: 38, verseEnd: 38, livroNumero: 20, capitulo: 8, secao: 6, rotulo: 'Antiguidades XX.8 §6' },
+  { bookId: 'ato', chapter: 24, verseStart: 1, verseEnd: 27, livroNumero: 20, capitulo: 8, secao: 6, rotulo: 'Antiguidades XX.8 §6' },
+  { bookId: 'ato', chapter: 24, verseStart: 1, verseEnd: 27, livroNumero: 20, capitulo: 8, secao: 7, rotulo: 'Antiguidades XX.8 §7' },
+  { bookId: 'ato', chapter: 24, verseStart: 1, verseEnd: 27, livroNumero: 20, capitulo: 8, secao: 9, rotulo: 'Antiguidades XX.8 §9' },
+  { bookId: 'ato', chapter: 25, verseStart: 1, verseEnd: 12, livroNumero: 20, capitulo: 8, secao: 9, rotulo: 'Antiguidades XX.8 §9' },
+  { bookId: 'ato', chapter: 25, verseStart: 1, verseEnd: 12, livroNumero: 20, capitulo: 8, secao: 10, rotulo: 'Antiguidades XX.8 §10' },
+  { bookId: 'ato', chapter: 25, verseStart: 1, verseEnd: 12, livroNumero: 20, capitulo: 8, secao: 11, rotulo: 'Antiguidades XX.8 §11' },
+  { bookId: 'gal', chapter: 1, verseStart: 19, verseEnd: 19, livroNumero: 20, capitulo: 9, secao: 1, rotulo: 'Antiguidades XX.9 §1' },
 ];
 
 /**

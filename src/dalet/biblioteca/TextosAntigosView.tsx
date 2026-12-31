@@ -33,12 +33,11 @@ import {
  * de progresso vem logo abaixo da manchete, como no Wesley.
  *
  * Josefo (30 dez 2026) entra na mesma vista, sem vista nova:
- * História dos Hebreus (Antiguidades, Livros I a XVIII completos,
- * 236 capítulos) em public/dados/josefo/, em português e
- * inglês, ligado de Gênesis a Daniel; os demais livros das
- * Antiguidades e
- * a Guerra Judaica ainda não estão aqui e a chamada declara
- * isso. Capa própria (textos-antigos-josefo-v1.webp): Josefo
+ * História dos Hebreus (Antiguidades completas, Livros I a XX,
+ * 256 capítulos) em public/dados/josefo/, em português e
+ * inglês, ligado de Gênesis a Ester, Daniel e aos paralelos
+ * do Novo Testamento; a Guerra Judaica ainda não está aqui
+ * e a chamada declara isso. Capa própria (textos-antigos-josefo-v1.webp): Josefo
  * escrevendo, Jerusalém ao fundo — imagem de outro livro não
  * se empresta. O Leitor chega aqui pelo botão "Ler em Josefo"
  * do painel Comentários, já na seção exata.
@@ -108,13 +107,13 @@ const LIVROS = [
     capitulos: 22,
     fonteEn: 'William Whiston, 1737',
     resumo:
-      'Flávio Josefo conta a história do povo hebreu. Antiguidades Judaicas, Livros I a XVIII completos em português e inglês, da criação aos judeus da Babilônia sob Caio, ligados de Gênesis a Ester, Daniel e aos paralelos do Novo Testamento.',
+      'Flávio Josefo conta a história do povo hebreu. Antiguidades Judaicas completas, Livros I a XX em português e inglês, da criação a Floro, na véspera da guerra com Roma, ligadas de Gênesis a Ester, Daniel e aos paralelos do Novo Testamento.',
     selo: 'Fonte histórica · não faz parte do cânon · Whiston, 1737, domínio público',
     seloLeitura: 'fonte histórica · não faz parte do cânon',
     capitulosDisponiveis: null as readonly number[] | null,
     marcadorSecao: true,
     chamada:
-      'Flávio Josefo, Antiguidades Judaicas, Livros I a XVIII completos — fonte histórica, não faz parte do cânon. Da criação aos judeus da Babilônia sob Caio, em português e inglês; os demais livros ainda não estão aqui. Fonte: William Whiston, 1737, domínio público.',
+      'Flávio Josefo, Antiguidades Judaicas completas, Livros I a XX — fonte histórica, não faz parte do cânon. Da criação a Floro, na véspera da guerra com Roma, em português e inglês; a Guerra Judaica ainda não está aqui. Fonte: William Whiston, 1737, domínio público.',
   },
 ] as const;
 
@@ -336,7 +335,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
                 <span className="block space-y-2 p-5">
                   <span className="block break-words font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">{l.titulo}</span>
                   <span className="block break-words text-sm leading-6 text-[var(--dalet-ink)]">{l.resumo}</span>
-                  <span className="block break-words text-xs font-semibold text-[var(--dalet-ink-muted)]">{l.id === 'josefo' ? 'Livros I a XVIII · 236 capítulos' : `${l.capitulos} capítulos`} · {l.selo}</span>
+                  <span className="block break-words text-xs font-semibold text-[var(--dalet-ink-muted)]">{l.id === 'josefo' ? 'Livros I a XX · 256 capítulos' : `${l.capitulos} capítulos`} · {l.selo}</span>
                 </span>
               </button>
             ))}

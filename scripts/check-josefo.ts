@@ -49,6 +49,10 @@ import {
   JOSEFO_ARQUIVO_LIVRO17_PT,
   JOSEFO_ARQUIVO_LIVRO18_EN,
   JOSEFO_ARQUIVO_LIVRO18_PT,
+  JOSEFO_ARQUIVO_LIVRO19_EN,
+  JOSEFO_ARQUIVO_LIVRO19_PT,
+  JOSEFO_ARQUIVO_LIVRO20_EN,
+  JOSEFO_ARQUIVO_LIVRO20_PT,
   JOSEFO_ARQUIVO_PT,
   JOSEFO_LIGACOES,
   JOSEFO_LIVROS,
@@ -98,7 +102,9 @@ afirmar(JOSEFO_ARQUIVO_LIVRO15_PT === 'josefo/antiguidades-livro15-pt-v1.json', 
 afirmar(JOSEFO_ARQUIVO_LIVRO16_PT === 'josefo/antiguidades-livro16-pt-v1.json', 'arquivo PT Livro XVI');
 afirmar(JOSEFO_ARQUIVO_LIVRO17_PT === 'josefo/antiguidades-livro17-pt-v1.json', 'arquivo PT Livro XVII');
 afirmar(JOSEFO_ARQUIVO_LIVRO18_PT === 'josefo/antiguidades-livro18-pt-v1.json', 'arquivo PT Livro XVIII');
-afirmar(JOSEFO_LIVROS.length === 18 && JOSEFO_LIVROS[16].capitulos === 13 && JOSEFO_LIVROS[17].capitulos === 9, 'Livros I a XVIII no contrato');
+afirmar(JOSEFO_ARQUIVO_LIVRO19_PT === 'josefo/antiguidades-livro19-pt-v1.json', 'arquivo PT Livro XIX');
+afirmar(JOSEFO_ARQUIVO_LIVRO20_PT === 'josefo/antiguidades-livro20-pt-v1.json', 'arquivo PT Livro XX');
+afirmar(JOSEFO_LIVROS.length === 20 && JOSEFO_LIVROS[18].capitulos === 9 && JOSEFO_LIVROS[19].capitulos === 11, 'Livros I a XX no contrato');
 
 const LIVROS_DADOS = [
   { numero: 1, capitulosTotal: 22, secoes: [4, 3, 9, 3, 1, 5, 2, 3, 1, 5, 5, 4, 4, 1, 1, 3, 1, 8, 11, 3, 3, 1], pt: JOSEFO_ARQUIVO_PT, en: JOSEFO_ARQUIVO_EN },
@@ -119,6 +125,8 @@ const LIVROS_DADOS = [
   { numero: 16, capitulosTotal: 11, secoes: [2, 4, 3, 6, 4, 8, 6, 6, 4, 9, 8], pt: JOSEFO_ARQUIVO_LIVRO16_PT, en: JOSEFO_ARQUIVO_LIVRO16_EN },
   { numero: 17, capitulosTotal: 13, secoes: [3, 4, 3, 3, 8, 6, 1, 4, 7, 10, 5, 2, 5], pt: JOSEFO_ARQUIVO_LIVRO17_PT, en: JOSEFO_ARQUIVO_LIVRO17_EN },
   { numero: 18, capitulosTotal: 9, secoes: [6, 5, 5, 6, 4, 11, 2, 9, 9], pt: JOSEFO_ARQUIVO_LIVRO18_PT, en: JOSEFO_ARQUIVO_LIVRO18_EN },
+  { numero: 19, capitulosTotal: 9, secoes: [20, 5, 4, 6, 3, 4, 5, 3, 2], pt: JOSEFO_ARQUIVO_LIVRO19_PT, en: JOSEFO_ARQUIVO_LIVRO19_EN },
+  { numero: 20, capitulosTotal: 11, secoes: [3, 5, 4, 3, 4, 3, 3, 11, 7, 1, 3], pt: JOSEFO_ARQUIVO_LIVRO20_PT, en: JOSEFO_ARQUIVO_LIVRO20_EN },
 ];
 const envsPt: any[] = [];
 for (const livroDados of LIVROS_DADOS) {
@@ -177,7 +185,7 @@ const refsDados = envsPt.flatMap((envPt) =>
 const refsIndice = JOSEFO_LIGACOES.map(
   (l) => `${l.bookId}:${l.chapter}:${l.verseStart}-${l.verseEnd}->${l.livroNumero}.${l.capitulo}§${l.secao}`,
 ).sort();
-afirmar(refsDados.length === 1474, '1474 ligações nos dados (14 novas nos Livros XVII e XVIII: paralelos diretos do Novo Testamento)');
+afirmar(refsDados.length === 1501, '1501 ligações nos dados (27 novas nos Livros XIX e XX: Agripa, Helena, Teudas, Félix, Festo, Berenice e Tiago)');
 afirmar(JSON.stringify(refsDados) === JSON.stringify(refsIndice), 'índice de ligações espelha os dados');
 
 // Ligação por passagem: capítulo e versículo, do começo ao fim
@@ -216,8 +224,8 @@ afirmar(!CLASSIC_COMMENTARY_AUTHORS.some((a) => a.id.includes('josefo')), 'Josef
 const view = readFileSync(new URL('../src/dalet/biblioteca/TextosAntigosView.tsx', import.meta.url), 'utf8');
 for (const trecho of [
   "'História dos Hebreus'", 'JOSEFO_ARQUIVO_PT', 'JOSEFO_ARQUIVO_EN',
-  'Fonte histórica · não faz parte do cânon', 'Livros I a XVIII completos', 'JOSEFO_LIVROS',
-  'os demais livros ainda não estão aqui',
+  'Fonte histórica · não faz parte do cânon', 'Antiguidades Judaicas completas, Livros I a XX', 'JOSEFO_LIVROS',
+  'a Guerra Judaica ainda não está aqui',
   'marcadorSecao: true', 'consumirPedidoJosefo', 'textos-antigos-secao-',
   'Texto bíblico:',
 ]) afirmar(view.includes(trecho), `vista: ${trecho}`);
@@ -257,6 +265,6 @@ const palavras = (env: any) =>
     0,
   );
 console.log(
-  `josefo: ${ok} verificações verdes (Livros I a XVIII completos, 236 capítulos, 1334 seções, ` +
-    `${envsPt.reduce((a, e) => a + palavras(e), 0)} palavras em PT, Gênesis a Ester, Daniel e Novo Testamento, 1474 ligações)`,
+  `josefo: ${ok} verificações verdes (Antiguidades completas, Livros I a XX, 256 capítulos, 1433 seções, ` +
+    `${envsPt.reduce((a, e) => a + palavras(e), 0)} palavras em PT, Gênesis a Ester, Daniel e Novo Testamento, 1501 ligações)`,
 );
